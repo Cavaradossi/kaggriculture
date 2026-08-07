@@ -1,0 +1,13 @@
+{
+  "env_version": "1.32.4",
+  "source_hash": "9741c0470a8db98a70644491d5121ae6295413343d1a08ef9fcee35e0b76f2c5",
+  "capabilities": {
+    "CAP_ACTION_SCHEMA":            {"state": "version_specific", "source_location": "kaggriculture.py:891", "note": "non-dict action -> {} (PASS); malformed sub-action -> no-op"},
+    "CAP_SELL_SOURCE":             {"state": "version_specific", "source_location": "kaggriculture.py:SELL-handler?", "note": "SELL reads private.shed only; non-shed source -> no-op"},
+    "CAP_HIRE_TIMING":             {"state": "version_specific", "source_location": "kaggriculture.py:hire-handler?", "note": "hire hand costs FARM_HAND_COST_MULT * fib; unaffordable -> no-op"},
+    "CAP_SHED_ACCESS_CONCURRENCY": {"state": "version_specific", "source_location": "kaggriculture.py:SHED_CAPACITY?", "note": "shed cap 100; BUY blocked when projected_shed+inbound > 100"},
+    "CAP_PLANT_ATOMICITY":         {"state": "version_specific", "source_location": "kaggriculture.py:897-910", "note": "PLANT over seed supply -> entire crop's PLANT silently dropped (atomic)"},
+    "CAP_BUY_USE_ORDER":           {"state": "version_specific", "source_location": "kaggriculture.py:890-918", "note": "unit actions before market; same-turn BUY cannot feed same-turn PLANT/PLACE"},
+    "CAP_UNIT_INVENTORY_CAP":      {"state": "version_specific", "source_location": "blueprint §5 L132", "note": "current wheel: NO per-unit inventory cap check; re-verify on version change"}
+  }
+}
