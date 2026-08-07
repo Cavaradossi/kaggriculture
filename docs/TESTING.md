@@ -4,15 +4,15 @@
 > 职责：本文是详细测试目录；`BLUEPRINT.md` T0–T6 定义验收层级，`COMPETITION_OVERVIEW.md` 定义机制事实，`MODELING.md` 定义模型不变量。
 >
 > 证据标注约定（遵循 §1.2 三种证据分离）：
-> - `【证据: source:kaggriculture.py:LINE】`：直接由引擎源码结论证实。
-> - `【证据: microtest:…】`：由引擎微测探针实证（见 BLUEPRINT §15 探针记录）。
-> - `【证据: design（待 agent 测试）】`：agent 侧不变量 / 安全层 / 调度 / 账本 / 打包，由本项目 agent 测试覆盖，非引擎事实。
-> - `【证据: source:LINE + design】`：引擎提供前提、其余由 agent 侧保证。
+> - `【证据: source:kaggriculture.py:LINE】`：直接由官方 environment（kaggriculture.py）源码结论证实。
+> - `【证据: microtest:…】`：由官方 environment微测探针实证（见 BLUEPRINT §15 探针记录）。
+> - `【证据: design（待 agent 测试）】`：agent 侧不变量 / 安全层 / 调度 / 账本 / 打包，由本项目 agent 测试覆盖，非官方 environment事实。
+> - `【证据: source:LINE + design】`：官方 environment提供前提、其余由 agent 侧保证。
 
 ## 1. 测试原则
 
 1. **Error 优先于强度**：任何会抛异常、超时、返回非法 schema、破坏现金/shed/清算可行性的缺陷均阻塞提交。
-2. **三种证据分离**：源码结论、引擎微测、agent E2E 分别记录，任何一种不能冒充另外两种。
+2. **三种证据分离**：源码结论、官方 environment微测、agent E2E 分别记录，任何一种不能冒充另外两种。
 3. **边界三点法**：容量、资金、数量、时间和索引至少覆盖 `limit-1 / limit / limit+1`；空值另测。
 4. **顺序成对法**：凡依赖执行顺序的行为，至少测试 `A→B`、`B→A`、同回合并发和缺失一方。
 5. **失败必须可控**：环境对非法动作的 no-op/部分成交不等于 agent 可以依赖失败兜底；安全层应提前拒绝并返回合法动作。
@@ -48,7 +48,7 @@
 | `INV-008` | 任务图资源消耗、单位位置和 deadline 在每次局部修复后仍可行。 | 【证据: design（agent 调度；待 agent 测试）】 |
 | `INV-009` | provisional/unresolved/哈希不匹配的数据不能进入正式 quota；CAP 通过后仍须重建账本行。 | 【证据: design（agent capability 门禁；待 agent 测试）】 |
 | `INV-010` | 终局价值只计剩余回合内可完成 `HARVEST→背包→shed→SELL` 的数量。 | 【证据: design（agent 终局逻辑；待 agent 测试）】 |
-| `INV-011` | 任意市场前缀模拟与 pin 后引擎在 money/inventory/price/shed 上一致。 | 【证据: design（agent 账本；待 E2 微测）】 |
+| `INV-011` | 任意市场前缀模拟与 pin 后官方 environment在 money/inventory/price/shed 上一致。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `INV-012` | 固定 seed、构建和玩家编号时输出可复现；交换玩家编号不产生 schema/Error 差异。 | 【证据: source:kaggriculture.py:847-849,865-868（同 seed 稳定 RNG 可复现）+ design】 |
 | `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: design（agent 调度；待 agent 测试）】 |
 | `INV-014` | 非有限数、负数量、越界索引和未知枚举不得进入最终 action。 | 【证据: design（agent 安全层；待 agent 测试）】 |
@@ -66,7 +66,7 @@
 | `ACT-006` | hand 位置重叠、位置为边界、锁地或 shed 访问点 | parser 保留合法公开状态；scheduler 不假定位置唯一。 | 【证据: design（agent parser/scheduler；待 agent 测试）】 |
 | `ACT-007` | market 非列表；订单为空、未知、数量缺失 | 删除非法订单而不影响其余合法订单。 | 【证据: source:kaggriculture.py:584,608-626（非法订单→`None` 丢弃，其余继续）】 |
 | `ACT-008` | market 订单 9/10/11 条 | 最多保留 10 条；裁剪后重新验证资源前缀。 | 【证据: source:kaggriculture.py:537（`q[:max_orders]`, `max_orders=10`）】 |
-| `ACT-009` | 数量 `-1/0/1`、浮点、字符串整数、极大整数、NaN/Inf | 仅接受有限正整数且设工程上限。 | 【证据: design（安全层；引擎仅拒 `<=0`/非数值 见 :620-623，浮点会被 `int()` 截断）】 |
+| `ACT-009` | 数量 `-1/0/1`、浮点、字符串整数、极大整数、NaN/Inf | 仅接受有限正整数且设工程上限。 | 【证据: design（安全层；官方 environment仅拒 `<=0`/非数值 见 :620-623，浮点会被 `int()` 截断）】 |
 | `ACT-010` | observation 缺共享字段、私有字段或新增未知字段 | 缺必需字段走 fallback；未知字段向前兼容。 | 【证据: design（agent parser；待 agent 测试）】 |
 | `ACT-011` | farms/player/private 长度或索引不一致 | 不读取越界；返回 PASS 并记录解析告警。 | 【证据: design（agent parser；待 agent 测试）】 |
 | `ACT-012` | day/hour 与 step 不一致 | 以 pin 后契约的 step 派生值为校验，冲突时降级且记录。 | 【证据: source:kaggriculture.py:888,926（day/hour 由 step 派生）+ design】 |
@@ -82,7 +82,7 @@
 | `UNIT-001` | 地图四边和四角移动出界 | 规划器不发越界移动；环境对照为 no-op。 | 【证据: source:kaggriculture.py:312-313（越界→`return`）】 |
 | `UNIT-002` | 穿越锁定象限 | 移动可通过，tile 操作不可安排。 | 【证据: source:kaggriculture.py:313-316（穿锁地移动允许）；324-325（锁地 tile 操作 no-op）】 |
 | `UNIT-003` | shed 四访问点逐一执行 PICKUP/PLACE/DROP | 四点等价可访问；其它坐标不可访问。 | 【证据: source:kaggriculture.py:118-125（`_shed_access_tiles` 恰 4 点 NWSE，`_is_shed_adjacent` 严格匹配）】 |
-| `UNIT-004` | 多单位同一访问点同回合存取 | 按引擎 farmer→hands 顺序重放，结果守恒。 | 【证据: source:kaggriculture.py:912-916（farmer 先于 hands 循环）】 |
+| `UNIT-004` | 多单位同一访问点同回合存取 | 按官方 environment farmer→hands 顺序重放，结果守恒。 | 【证据: source:kaggriculture.py:912-916（farmer 先于 hands 循环）】 |
 | `UNIT-005` | 单位背包 0/1/100/>100 件 | 当前 wheel 无背包容量截断；版本变化立即失败。 | 【证据: source:kaggriculture.py:285-286（`_inv_add` 无容量检查）】 |
 | `UNIT-006` | PICKUP 请求 0/现有量/超出现有量 | 非正数 no-op；超量最多取现有量。 | 【证据: source:kaggriculture.py:342-359（`n=min(n,available)`，非正→`return`）】 |
 | `UNIT-007` | PLACE 到 shed，剩余容量 0/1/n-1/n | 只放可容纳量，余量留背包。 | 【证据: source:kaggriculture.py:463-480（`n=min(n,room)`, `room=shed_cap-current`）】 |
@@ -108,7 +108,7 @@
 | `CROP-010` | ongoing 同日 WATER+有效肥、缺 WATER、有 WATER但肥过期 | 分别 +2/+1/+1，且总 yield_units 截至 max_yield。 | 【证据: source:kaggriculture.py:376-388（`fertilized=was_watered and ...>=day`→+2，否则 +1；ongoing 未浇仍 +1 但连续 2 日未浇变 weed）；`min(max_yield,...)`】 |
 | `CROP-011` | FERTILIZE 未来 3 日边界及 day rollover | 生效日集合与 wheel 一致，无 off-by-one。 | 【证据: source:kaggriculture.py:419-426（`fertilized_until_day=max(...,day+2)`→day/day+1/day+2 共 3 日）】 |
 | `CROP-012` | HARVEST yield 0/1/max、成熟前/成熟日/衰减期 | 0 为 no-op；有效时一次全收；一次性作物移除。 | 【证据: source:kaggriculture.py:390-417（`yield_units<=0`→no-op；取全部；一次性作物 `tiles[y][x]=None`）】 |
-| `CROP-013` | weed 上 DIG；结构占用时 DIG；锁地 DIG | weed 可清；占用动物的结构与锁地按引擎 no-op。 | 【证据: source:kaggriculture.py:428-435（DIG 清 plant/weed/空结构；含 animal 或锁地→`return`）】 |
+| `CROP-013` | weed 上 DIG；结构占用时 DIG；锁地 DIG | weed 可清；占用动物的结构与锁地按官方 environment no-op。 | 【证据: source:kaggriculture.py:428-435（DIG 清 plant/weed/空结构；含 animal 或锁地→`return`）】 |
 | `CROP-014` | harvest 后同回合尝试 PLANT/WATER | 单单位每回合仅一动作，调度器不得假定原子复种。 | 【证据: source:kaggriculture.py:298-302（单位动作单 op；HARVEST 后无二次动作）】 |
 
 ### 5.3 动物
@@ -141,11 +141,11 @@
 | `MKT-005` | money 为 price-1/price/price+1 | 分别失败/成功/成功；每个订单前缀均验证。 | 【证据: source:kaggriculture.py:641,651,657（`money<price`→False）】 |
 | `MKT-006` | 一个批量订单中途现金耗尽或 shed 填满 | 已成交前缀保留，订单随后停止，其它订单按列表继续。 | 【证据: source:kaggriculture.py:589-603（每单位 commit，`ok` 失败则 `order_states=None`）】 |
 | `MKT-007` | 9/10/11 个市场订单，合法与非法混排 | 环境只看前 10；agent 先清洗再裁剪并重算资源。 | 【证据: source:kaggriculture.py:537（`queues.append(q[:max_orders])`）】 |
-| `MKT-008` | BUY/SELL 跨 `I0-1/I0/I0+1` | 双侧公式、四舍五入和下限与引擎逐单位一致。 | 【证据: source:kaggriculture.py:178-192（`market_price` 双侧公式；`int(round(price))`，`max(PRICE_FLOOR,...)`）】 |
+| `MKT-008` | BUY/SELL 跨 `I0-1/I0/I0+1` | 双侧公式、四舍五入和下限与官方 environment逐单位一致。 | 【证据: source:kaggriculture.py:178-192（`market_price` 双侧公式；`int(round(price))`，`max(PRICE_FLOOR,...)`）】 |
 | `MKT-009` | 售价恰为 1 | 成交并收 1，但市场 inventory 不再增加。 | 【证据: source:kaggriculture.py:636（`if price>1: inventory+=1`，price==1 不增）】 |
 | `MKT-010` | 双方同品同量同方向订单 | 每单位使用相同 pre-commit quote，随后共同更新。 | 【证据: source:kaggriculture.py:560-603（per-unit lockstep 同 `quoted` 再 `commit`）】 |
 | `MKT-011` | 双方同品异量、反向 BUY/SELL、异构订单列表 | ledger 按真实 lockstep 与订单索引顺序一致。 | 【证据: source:kaggriculture.py:560-603（按 `order_states` 索引逐单位 lockstep）】 |
-| `MKT-012` | BUY 后立即 SELL（净收益 0）；SELL 后立即 BUY（净损失，非 0） | BUY→SELL：引擎对 BUY_PRODUCT 用 post-buy 库存 `inv-1` 报价（kaggriculture.py:578），无变化市场下往返净收益 0，且仅对 WHEAT/FERTILIZER 成立（二者在 PRODUCTS 可 SELL）。SELL→BUY：SELL 用当前库存报价、BUY 用 `inv-1` 报价，方向相反不抵消，净为负（探针实测 WHEAT：-26.0）。BUY_SEED/BUY_ANIMAL 为固定价且不可 SELL，不适用本断言。 | 【证据: microtest（WHEAT BUY step1/SELL step2 net=0.0；SELL step1/BUY step2 net=-26.0）】 |
+| `MKT-012` | BUY 后立即 SELL（净收益 0）；SELL 后立即 BUY（净损失，非 0） | BUY→SELL：官方 environment对 BUY_PRODUCT 用 post-buy 库存 `inv-1` 报价（kaggriculture.py:578），无变化市场下往返净收益 0，且仅对 WHEAT/FERTILIZER 成立（二者在 PRODUCTS 可 SELL）。SELL→BUY：SELL 用当前库存报价、BUY 用 `inv-1` 报价，方向相反不抵消，净为负（探针实测 WHEAT：-26.0）。BUY_SEED/BUY_ANIMAL 为固定价且不可 SELL，不适用本断言。 | 【证据: microtest（WHEAT BUY step1/SELL step2 net=0.0；SELL step1/BUY step2 net=-26.0）】 |
 | `MKT-013` | fertilizer 无 town 消费；wheat/fertilizer 可回购 | 共享库存变化正确，不虚构自然恢复。 | 【证据: source:kaggriculture.py:101,724（`TOWN_CENTER_PRODUCTS` 排除 FERTILIZER；库存仅随交易变动）】 |
 | `MKT-014` | HIRE 边际成本、余额刚好不足、日内 hires_today | Fibonacci 成本与失败前缀一致；日终重置计数。 | 【证据: source:kaggriculture.py:675-685（`_hire_cost=mult*fib(n)`）；859（日终 `hires_today=0`）】 |
 | `MKT-015` | BUY_LAND 余额边界及超过全部象限 | 按 NE→SW→SE；无钱或全解锁时 no-op。 | 【证据: source:kaggriculture.py:83-84,689-702（`LAND_ORDER=["NE","SW","SE"]`；`LAND_PRICES`；`n_unlocked_extra>=len(LAND_ORDER)`→no-op）】 |
@@ -160,7 +160,7 @@
 | `TOWN-003` | day 9/10/19/20 的 center multiplier | 精确确认阈值及 observation day 口径。 | 【证据: source:kaggriculture.py:104,722-725（`TOWN_CENTER_DEMAND_SCHEDULE=[(20,4),(10,2),(0,1)]`：day9→1, day10→2, day19→2, day20→4）】 |
 | `TOWN-004` | 商店解锁日 day 3/6/9/12/15/18/21/24（每 3 天，首店 day 3，共 8 家；day 0 无店） | 与 wheel 一致。 | 【证据: microtest（PASS vs PASS，默认 seed）：解锁序列 PIZZA_SHOP(day3)→BRUNCH_SPOT(6)→PET_CAFE(9)→BAKERY(12)→FARMERS_MARKET(15)→SMOOTHIE_SHOP(18)→ICE_CREAM_SHOP(21)→YARN_STORE(24)，之后稳定。源码 kaggriculture.py:862-868（`next_day%shop_interval==0`）】 |
 | `TOWN-005` | 普通店、单品店、无关产品 | 每 tick 分别 1/2/0 件。 | 【证据: source:kaggriculture.py:715-720（单品店 `multiplier=2`，多品店 `=1`，无关产品不在 SHOPS 内则不减）】 |
-| `TOWN-006` | 市场库存不足 town 消费量 | 允许库存降至引擎定义范围，价格同步刷新。 | 【证据: source:kaggriculture.py:715-725（直接 `inventory-=mult`，无下限钳制，可为负）】 |
+| `TOWN-006` | 市场库存不足 town 消费量 | 允许库存降至官方 environment定义范围，价格同步刷新。 | 【证据: source:kaggriculture.py:715-725（直接 `inventory-=mult`，无下限钳制，可为负）】 |
 | `TOWN-007` | 同 seed 重跑、不同 seed、玩家编号交换 | 同 seed 解锁序列可复现；线上 agent 不读取隐藏 seed。 | 【证据: source:kaggriculture.py:847-849,865-868（稳定 RNG：seed 与 day 派生）；`+design`（不读隐藏 seed 为 agent 约束）】 |
 | `TOWN-008` | 最后一家商店已解锁后继续到解锁日 | 列表不重复、不越界。 | 【证据: source:kaggriculture.py:865-868（`remaining` 空时不再 append）】 |
 | `TOWN-009` | weedSpawnChance=0/1/default，固定 seed | 0 不生成、1 对可用空地生成、default 可复现。 | 【证据: source:kaggriculture.py:814-818（仅 `None` 格、概率 `weedChance`；RNG 由 seed 派生）】 |
@@ -169,14 +169,14 @@
 
 | ID | Corner case | Oracle | 证据 |
 |---|---|---|---|
-| `LED-001` | 每个产品库存位于 `I0±{0,1,T,2T}` | 解析价格与引擎完全一致。 | 【证据: design（agent 账本；待 E2 微测，引擎 `market_price` 见 :178-192）】 |
-| `LED-002` | 批量 0/1/小量/跨曲线锚点/触底 | 逐单位积分等于引擎模拟；不使用 `base×q`。 | 【证据: design（agent 账本；待 E2 微测）】 |
+| `LED-001` | 每个产品库存位于 `I0±{0,1,T,2T}` | 解析价格与官方 environment完全一致。 | 【证据: design（agent 账本；待 E2 微测，官方 environment `market_price` 见 :178-192）】 |
+| `LED-002` | 批量 0/1/小量/跨曲线锚点/触底 | 逐单位积分等于官方 environment模拟；不使用 `base×q`。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `LED-003` | 双方买卖 + town 同回合 | inventory、money、price 状态方程守恒。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `LED-004` | 现金恰好够总额但不够中间高价前缀 | 按真实顺序判不可行，不用平均价放行。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `LED-005` | shed 峰值恰为 buffer 边界及超 1 | 边界可行，超 1 拒绝。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `LED-006` | 生产可行但无法在终局前搬运/出售 | 超出部分 terminal value=0。 | 【证据: design（agent 终局逻辑；待 E2 微测）】 |
 | `LED-007` | 同候选集中销售 vs 滴卖 | 相同数量/对手/解锁路径比较，避免口径漂移。 | 【证据: design（agent 账本；待 E2 微测）】 |
-| `LED-008` | wheat 自产/采购/对手采购区间 | shared procurement cost path 覆盖真实引擎结果。 | 【证据: design（agent 账本；待 E2 微测）】 |
+| `LED-008` | wheat 自产/采购/对手采购区间 | shared procurement cost path 覆盖真实官方 environment结果。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `CAP-001` | provenance 为 provisional/unresolved | `can_score` 与 `can_enter_param_grid` 均拒绝。 | 【证据: design（agent capability 门禁；待 agent 测试）】 |
 | `CAP-002` | ledger-derived + score_only | 可 score，不可进入 param_grid。 | 【证据: design（agent capability 门禁；待 agent 测试）】 |
 | `CAP-003` | ledger-derived + quota_allowed | 两接口均放行。 | 【证据: design（agent capability 门禁；待 agent 测试）】 |
@@ -191,7 +191,7 @@
 | `SCH-001` | 候选/计划/任务图为空 | 合法 PASS，不异常。 | 【证据: design（agent 调度；待 agent 测试）】 |
 | `SCH-002` | 同一单位多个同 deadline 任务 | 稳定确定性排序；资源只消耗一次。 | 【证据: design（agent 调度；待 agent 测试）】 |
 | `SCH-003` | 单位路径被 weed、结构或新锁地状态破坏 | 局部修复或 PASS，不发不可达动作。 | 【证据: design（agent 调度；待 agent 测试）】 |
-| `SCH-004` | 新种后剩余动作不足以 WATER | 取消 PLANT，而不是种下后死亡。 | 【证据: design（agent 调度；结合 source :747-763 未浇变 weed 的引擎事实）】 |
+| `SCH-004` | 新种后剩余动作不足以 WATER | 取消 PLANT，而不是种下后死亡。 | 【证据: design（agent 调度；结合 source :747-763 未浇变 weed 的官方 environment事实）】 |
 | `SCH-005` | FEED deadline 与 harvest/shed 冲突 | 依据 terminal value 排序且保持生存不变量。 | 【证据: design（agent 调度；结合 source :783-798 动物生存不变量）】 |
 | `SCH-006` | shed 90/99/100 与 inbound 同时出现 | 触发周转；不再买入导致溢出/饿死。 | 【证据: design（agent 调度；结合 source :821-835 日终倒仓溢出丢弃）】 |
 | `SCH-007` | market planner 合并/排序订单后 | 重新验证现金、shed、数量和 Top-10 前缀。 | 【证据: design（agent 市场规划；结合 source :537 前 10 订单）】 |
@@ -241,7 +241,7 @@
 1. 任意生成 observation 经 parser/safety 不抛异常并返回 schema-valid action。
 2. safety 是幂等的：`safe(safe(action)) == safe(action)`。
 3. 增加不可用资源不能增加可执行任务；增加合法资源不能使原可行计划无故变非法。
-4. 市场逐单位模拟前后 money + inventory 变化与引擎一致，价格始终为有限整数且 `>=1`。
+4. 市场逐单位模拟前后 money + inventory 变化与官方 environment一致，价格始终为有限整数且 `>=1`。
 5. 调度器每一步只移动到相邻合法坐标或执行当前位置动作。
 6. 任意局部修复后重新满足 `INV-002` 至 `INV-010`。
 7. 同 seed/同构建重放动作轨迹得到同一公开状态与终局 reward。

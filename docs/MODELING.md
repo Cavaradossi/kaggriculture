@@ -139,7 +139,7 @@ $$
 
 ### 3.4 吸收与共享份额
 
-状态：商店每次消费数量为 `ledger-derived`；线上未揭示解锁序列下的整季期望为 `provisional`；day10/day20 边界端点为 `gated(CAP_TOWN_BOUNDARY)`。引擎对固定 seed 可复现解锁序列，但 seed 不暴露给 agent：离线 benchmark 可精确枚举，线上仍只能把期望作为情景标签，不能作为开局产能目标或候选网格输入。
+状态：商店每次消费数量为 `ledger-derived`；线上未揭示解锁序列下的整季期望为 `provisional`；day10/day20 边界端点为 `gated(CAP_TOWN_BOUNDARY)`。官方 environment（kaggriculture.py）对固定 seed 可复现解锁序列，但 seed 不暴露给 agent：离线 benchmark 可精确枚举，线上仍只能把期望作为情景标签，不能作为开局产能目标或候选网格输入。
 
 数值账本统一表示为：
 
@@ -252,7 +252,7 @@ $$
 
 动物布局使用 shed 周边紧凑 feeding tour。对 milk/wool 等浅品，“可用共享吸收量 ÷ 经校准的单头可售产量”只表示需求等价规模；对 egg 等深品，规模主要由动作、土地、wheat 价格路径和边际售价决定，不以 town 吸收量作为上限。
 
-2026-08-06 pin 后 wheel 引擎已确认：每次计划产出 base 为 1；每日同时 fed+cared 时 bank `+1`；下一次 fed 的计划产出加入全部 bank 后清零；`HARVEST` 一次取走当前全部 `yield_units`。在每日 FEED+CARE、及时 HARVEST、进入稳态且不撞 `max_held` 的条件下：
+2026-08-06 pin 后 wheel 官方 environment已确认：每次计划产出 base 为 1；每日同时 fed+cared 时 bank `+1`；下一次 fed 的计划产出加入全部 bank 后清零；`HARVEST` 一次取走当前全部 `yield_units`。在每日 FEED+CARE、及时 HARVEST、进入稳态且不撞 `max_held` 的条件下：
 
 | 动物 | 无 CARE 基础产出 | 连续 CARE 稳态产出 | 产品 base 产值/格·日 | 产品动作/日 | 产品毛产值/动作 |
 |---|---:|---:|---:|---:|---:|

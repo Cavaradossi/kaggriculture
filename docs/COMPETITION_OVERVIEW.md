@@ -105,7 +105,7 @@ Evaluation 页面没有公开 rating 的数值初始值、内部更新系数、`
 | Sheep / Wool | 持续 | 500 | 200 | 6 天 | N/A | 每三天 | 6 | 1 + 建 pasture 1 |
 | Fertilizer | N/A | 100 | N/A | N/A | N/A | N/A | N/A | 1 |
 
-注意：上表是 2026-08-06 复核后的官方口径。当前 “Yield / tile / day” 对 goose/cow/sheep 为 `1.00/0.50/0.33`，表示基础产出 `1 / interval`；不是含 CARE 的策略吞吐量。引擎每次计划产出的 base 恒为 1，CARE 在每日同时 fed+cared 时 bank `+1`，于下一次 fed 的计划产出整笔兑现并清零。
+注意：上表是 2026-08-06 复核后的官方口径。当前 “Yield / tile / day” 对 goose/cow/sheep 为 `1.00/0.50/0.33`，表示基础产出 `1 / interval`；不是含 CARE 的策略吞吐量。官方 environment（kaggriculture.py）每次计划产出的 base 恒为 1，CARE 在每日同时 fed+cared 时 bank `+1`，于下一次 fed 的计划产出整笔兑现并清零。
 
 ## 5. 动作协议
 
@@ -145,7 +145,7 @@ agent 返回一个字典，典型形式：
 
 ### 5.2 市场动作
 
-每回合最多处理 `maxMarketOrdersPerTurn=10` 个订单，超出部分静默丢弃。订单按列表顺序处理；双方订单逐单位并发推进：若双方首单都是 `SELL CARROT 10`，引擎先按当前价格各成交 1 个、市场库存增加 2，再重新定价并继续。订单顺序和对手订单因此都会影响结果。
+每回合最多处理 `maxMarketOrdersPerTurn=10` 个订单，超出部分静默丢弃。订单按列表顺序处理；双方订单逐单位并发推进：若双方首单都是 `SELL CARROT 10`，官方 environment先按当前价格各成交 1 个、市场库存增加 2，再重新定价并继续。订单顺序和对手订单因此都会影响结果。
 
 - `BUY_SEED <crop> <n>`：买种子；
 - `BUY_ANIMAL <animal> <n>`：逐单位买入 shed，shed 已满时订单停止；之后仍需搬运并放置；
@@ -208,7 +208,7 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 
 ### 7.2 城镇商店
 
-`townShopUnlockInterval=3` 明确规定首家商店在引擎 `day == 3` 时解锁；之后每隔 3 天从尚未出现的商店中随机解锁一个，新商店永久生效。该选择对固定 episode seed 可复现，但 seed 不暴露给 agent，因此只可用于本地 benchmark，线上不可提前知道未来顺序。每 4 回合所有已解锁商店发生一次消费；一家普通 wheat 商店每天消耗 \(24/4=6\) 件，单品商店每次消费 2 件即每天 12 件。town center 每 12 回合消费除 fertilizer 外的每种产品：默认每种 1 件，第 10 天后提升为 2 件，第 20 天后提升为 4 件。day 边界仍应按 observation 的 0-based 字段和当前引擎微测确认。
+`townShopUnlockInterval=3` 明确规定首家商店在官方 environment `day == 3` 时解锁；之后每隔 3 天从尚未出现的商店中随机解锁一个，新商店永久生效。该选择对固定 episode seed 可复现，但 seed 不暴露给 agent，因此只可用于本地 benchmark，线上不可提前知道未来顺序。每 4 回合所有已解锁商店发生一次消费；一家普通 wheat 商店每天消耗 \(24/4=6\) 件，单品商店每次消费 2 件即每天 12 件。town center 每 12 回合消费除 fertilizer 外的每种产品：默认每种 1 件，第 10 天后提升为 2 件，第 20 天后提升为 4 件。day 边界仍应按 observation 的 0-based 字段和当前官方 environment微测确认。
 
 | 商店 | 增加需求的商品 |
 |---|---|
@@ -348,7 +348,7 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 
 ## 12. 2026-08-06 机制勘误与剩余版本风险
 
-2026-08-04 更新后的官方 README/AGENTS 与 upstream 引擎已经收敛。以下不再作为竞争假设：
+2026-08-04 更新后的官方 README/AGENTS 与 upstream 官方 environment已经收敛。以下不再作为竞争假设：
 
 1. 动物计划产出 base 恒为 1；每日同时 fed+cared 时 `pending_care_bonus += 1`，在下一次 fed 的计划产出兑现。
 2. 所有产品（包括 fertilizer）均可 `SELL`；`SELL` 只从 shed 取货。
@@ -357,13 +357,13 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 5. 动物 `Yield / tile / day` 为 `1/interval`，即 goose/cow/sheep 的 `1.00/0.50/0.33`；不包含 CARE bonus。
 6. Shed 四个访问点固定为 `(4,4)`、`(5,4)`、`(4,5)`、`(5,5)`。
 7. 锁地可通行，tile 操作为 no-op；额外土地顺序固定为 `NE → SW → SE`。
-8. 引擎接受 `DROP`；其溢出会丢弃。`PLACE` 只移动可容纳部分，余量留在背包。
+8. 官方 environment接受 `DROP`；其溢出会丢弃。`PLACE` 只移动可容纳部分，余量留在背包。
 9. `HARVEST` 一次取走 tile 当前全部 `yield_units`。
 10. `BUY_PRODUCT` 与 `BUY_ANIMAL` 逐单位进入 shed；shed 满时对应订单停止。
 
 上述机制已绑定到本地 PyPI wheel `1.32.4` 及其源码哈希，证据见 `MODELING.md` B.3。仍需版本化处理的是 Kaggle 线上后台是否部署相同构建；Notebook UI 与 CLI submission artifact 的差异也仍需通过空目录打包冒烟确认。
 
-商店解锁在引擎内部对固定 seed 可复现，但 seed 从 configuration 读取后被清除，不暴露给 agent。因此可用于本地 deterministic benchmark，不能让线上 agent 预知未来商店；在线仍只能依据已经公开的 `town.unlocked_shops` 更新计划。
+商店解锁在官方 environment内部对固定 seed 可复现，但 seed 从 configuration 读取后被清除，不暴露给 agent。因此可用于本地 deterministic benchmark，不能让线上 agent 预知未来商店；在线仍只能依据已经公开的 `town.unlocked_shops` 更新计划。
 
 ## 13. 数据、公开代码与社区资源
 
@@ -386,7 +386,7 @@ kaggle competitions download kaggriculture -p kaggriculture-data
 - 公开 Notebook 中已出现 2,300-2,600+ 分的方案，说明官方 starter 只适合验证接口，不能代表竞争基线。
 - 热门研究方向从标题即可看到：closed-loop、future holdout、market gate、replay diagnosis、engine teardown、adaptive agent。
 - 置顶讨论包括：最终评测说明、Daily Top Episodes Dataset、Getting Started + 官方 Discord。
-- 热门讨论已集中在：引擎差异、hand 卡在锁地、共享市场对手作用、melon 价格崩溃、episode/replay 分析。
+- 热门讨论已集中在：官方 environment差异、hand 卡在锁地、共享市场对手作用、melon 价格崩溃、episode/replay 分析。
 
 不要盲目复制公开 notebook。其 score 是动态匹配结果，且可能依赖当时对手池；应抽取机制、做消融，并在本地对多种 opponent/seed 评测。
 
@@ -461,7 +461,7 @@ kaggle competitions leaderboard kaggriculture -s
 7. `safety_layer`：动作合法性、资源预留、背包/仓库容量、订单上限、异常 fallback。
 8. `sim_harness`：多 seed、多 opponent、镜像、自对弈、回放与指标汇总。
 
-第一阶段不应直接上复杂搜索或学习模型。先实现一个确定性、无非法动作、能完整跑完 720 回合且会最终清仓的 baseline，再用微测试校准引擎机制。
+第一阶段不应直接上复杂搜索或学习模型。先实现一个确定性、无非法动作、能完整跑完 720 回合且会最终清仓的 baseline，再用微测试校准官方 environment机制。
 
 ## 16. 推荐评测协议
 
@@ -522,6 +522,6 @@ kaggle competitions leaderboard kaggriculture -s
 Kaggle Staff / 社区补充：
 
 - 最终评测官方说明：<https://www.kaggle.com/competitions/kaggriculture/discussion/731587>
-- 文档与引擎差异讨论（社区报告，Staff 正在调查）：<https://www.kaggle.com/competitions/kaggriculture/discussion/732450>
+- 文档与官方 environment差异讨论（社区报告，Staff 正在调查）：<https://www.kaggle.com/competitions/kaggriculture/discussion/732450>
 
 引用格式：Bovard Doerschuk-Tiberi, Domino Weir, and María Cruz. *Kaggriculture*. Kaggle, 2026. <https://kaggle.com/competitions/kaggriculture>.
