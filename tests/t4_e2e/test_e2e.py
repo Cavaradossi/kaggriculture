@@ -25,5 +25,7 @@ def test_e2e_full_run():
     reward_p0 = env.state[0].reward
     assert reward_p0 != 3000, f"agent idle (reward={reward_p0}) - false green not fixed"
 
-    # Stronger gate (enable once L1 economy is tuned to net positive):
-    # assert reward_p0 > 3000, f"L1 reference not profitable (reward={reward_p0})"
+    # Stronger gate: L1 economy must be net positive once harvest is wired.
+    # Validated ~4030-4176 across seeds after the _is_mature fix; 3500 leaves
+    # headroom for seed variance while still catching economic regressions.
+    assert reward_p0 > 3500, f"L1 reference not profitable (reward={reward_p0})"

@@ -1,7 +1,13 @@
 import json
+import os
 import sys
 import time
 from kaggle_environments import make
+
+# Ensure project root is importable so `from src.agent...` resolves when we
+# exec() main.py below (exec does not add the caller's directory to sys.path).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 
 
 def load_agent(spec):

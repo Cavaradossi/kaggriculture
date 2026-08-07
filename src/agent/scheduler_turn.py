@@ -5,11 +5,13 @@ def _is_plant(tile):
     return isinstance(tile, dict) and tile.get("kind") == "PLANT"
 
 
-def _is_mature(tile):
+def _is_mature(tile, day):
     """Only harvest when it actually pays off.
 
-    - Non-ongoing (WHEAT/CARROT/MELON): wait until full yield (max_yield).
-      Harvesting early discards the remaining yield_units and ends the plant.
+    - Non-ongoing (WHEAT/CARROT/MELON): wait until the yield window has closed
+      (day - planted_day >= max_yield_day). At that point yield_units is at its
+      peak (4 for unfertilized wheat, 3 for carrot). Reaching max_yield requires
+      fertilizer, which L1 does not apply, so gating on max_yield would never fire.
     - Ongoing (TOMATO/STRAWBERRY): harvest on each production event.
     """
     crop = tile.get("crop")
@@ -18,7 +20,10 @@ def _is_mature(tile):
         return tile.get("yield_units", 0) > 0
     if spec.get("ongoing"):
         return tile.get("yield_units", 0) > 0
-    return tile.get("yield_units", 0) >= spec["max_yield"]
+    planted = tile.get("planted_day", 0)
+    age = day - planted
+    return tile.get("yield_units", 0) > 0 and age >= spec["max_yield_day"]
+
 
 
 def _crop_to_plant(state, plan):
@@ -58,7 +63,7 @@ def _nearest_task(pos, state, plan):
             if _is_plant(tile):
                 if not tile.get("watered_today", False):
                     unwatered.append((x, y))
-                elif _is_mature(tile):
+                elif _is_mature(tile, state.day):
                     mature.append((x, y))
             elif tile is None and state.in_nw(x, y):
                 free.append((x, y))
@@ -73,7 +78,7 @@ def _unit_action(pos, state, plan):
     x, y = pos
     tile = state.tile(x, y)
     # 1) Harvest in place ONLY when the crop is mature (Bug C fix)
-    if _is_plant(tile) and _is_mature(tile):
+    if _is_plant(tile) and _is_mature(tile, state.day):
         return ["HARVEST"]
     # 2) Water an unwatered planted tile in place
     if _is_plant(tile) and not tile.get("watered_today", False):
