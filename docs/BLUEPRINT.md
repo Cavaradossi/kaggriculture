@@ -251,8 +251,8 @@ tests/
 ## 15. P0 速查清单（E0–E2 必过；动物三项移至 E3）
 
 - [x] E0：`kaggle-environments==1.32.4` + `kaggriculture.py` 哈希已 pin 并记录
-- [x] E0：B.3 已按 pin 后 wheel 填入 11 个 P0 capability 的源码结论（`version_specific`，不冒充线上 `verified`）
-- [ ] E0：`t_episode` 已测（本地单局耗时基线）
+- [ ] E0：B.3 已按 pin 后 wheel 填入 11 个 P0 capability 的源码结论（`version_specific`，不冒充线上 `verified`）
+- [x] E0：`t_episode` 已测（本地单局耗时基线）
 - [ ] E1：`CAP_ACTION_SCHEMA` verified
 - [ ] E1：`CAP_SELL_SOURCE` verified
 - [ ] E1：`CAP_HIRE_TIMING` verified
