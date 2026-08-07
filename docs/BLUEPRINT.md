@@ -1,7 +1,7 @@
 # Kaggriculture 工程化方案（Blueprint）
 
-> 对齐真源：MODELING.md / COMPETITION_OVERVIEW.md（本仓库 `docs/` 下真源链）机制复核 2026-08-06
-> 版本追踪：E0 冻结时一并记录 `docs/MODELING.md` / `docs/COMPETITION_OVERVIEW.md` 内容哈希与 `kaggriculture.py` 哈希，供 BUILD_ID 反查与防漂移。
+> 对齐真源：MODELING.md / COMPETITION_OVERVIEW.md 机制复核 2026-08-06；TESTING.md 风险目录复核 2026-08-07
+> 版本追踪：E0 冻结时一并记录 MODELING.md / COMPETITION_OVERVIEW.md / TESTING.md 内容哈希与 `kaggriculture.py` 哈希，供 BUILD_ID 反查与防漂移。
 > 适用：单人 + AI coding agent；仅保留技术依赖与门禁，不含开发排期
 > 本地正式基线：PyPI `kaggle-environments==1.32.4`，wheel 内 `kaggriculture.py` SHA-256 `9741c0470a8db98a70644491d5121ae6295413343d1a08ef9fcee35e0b76f2c5`；与 upstream commit `fa8a021ebf33802cc4f756568e5dd90e088933cf` 内容一致。已完成环境创建与双 `PASS` 720 回合冒烟；线上后台版本仍须由 replay/提交确认。
 
@@ -23,6 +23,7 @@
 4. **离线构造、线上查表**：archetype 离线生成并序列化；线上只启发式 DP / 滚动缓存 / 局部修复。
 5. **真源链（冲突时调查而非盲信）**：当前正式环境的可执行行为为最高证据；pin 后源码与针对性微测应相互验证；其次 README / AGENTS；再次 OVERVIEW 转述；最后 Staff / 社区。源码与微测冲突时，先查测试前提与版本，不无条件采信任一方。
 6. **显式"不做"清单**（§12）。
+7. **Corner-case 目录**：详细用例、属性测试和 fuzz 域以 `TESTING.md` 为唯一目录；本文 T0–T6 只定义验收层级和提交门槛。
 
 ## 3. 模块契约（对齐 MODELING §7）
 
@@ -93,18 +94,7 @@ tools/
 tests/
   t0_contract/ t1_capability/ t2_ledger/ t3_consumption/
   t4_e2e/     t5_mirror/     t6_stress/
-docs/                        # 真源链 + 运维文档 + 构建产物；**不进入提交 tar.gz**
-  COMPETITION_OVERVIEW.md    # 真源链：比赛事实
-  MODELING.md                # 真源链：建模方案
-  BLUEPRINT.md               # 施工蓝图（含 B.3 capability 表）
-  AGENTS.md                  # 运维：约束卡（E2 前生成）
-  SUBMISSIONS.md             # 运维：提交台账
-  SUBMIT_CHECKLIST           # 运维：提交清单
-  generated/                 # E2 后 ledger.pack 等构建产物（§7）
-README.md                    # 根索引：指向 docs/ 与各入口
 ```
-
-**打包范围（显式白名单）**：提交 `tar.gz` 只含 `main.py` + `src/`（必要时含 `src/agent/params/` 与 `tools/ledger/` 依赖）；`docs/`、`README.md`、`.venv/`、`tests/`、`.DS_Store` 一律排除。文档治理与代码提交物理隔离，`docs/` 任何改动不影响 submission 产物。
 
 **边界规则**（~几十行检查，非重框架）：
 
@@ -174,7 +164,7 @@ README.md                    # 根索引：指向 docs/ 与各入口
 ## 7. 单一账本生成源（`ledger/core.py`）
 
 - `ledger/core.py`：纯函数公共入口，实现 MODELING §3 全部联立（生产账本、双侧价格曲线、共享吸收与共享采购成本路径、资金与资本爬坡、情景可清算前沿）；可拆分 `ledger/{prices,production,absorption,cashflow,logistics}.py` 子模块，**仅 `core.py` 组合并对外输出版本化账本**，禁止他处计算经济数值。
-- `tools/ledger/build.py`（序列化 `ledger.pack` 到 `docs/generated/`）与 T2 hash CI **推迟到 E2 通过后再建**；E0–E2 用 `caps.json` + 少量 `constants` SOURCE + 能跑的 L1。`docs/` 同时托管手写治理文档（OVERVIEW / MODELING / BLUEPRINT / AGENTS / SUBMISSIONS / SUBMIT_CHECKLIST）与 `generated/` 构建产物，二者均**不进入提交 tar.gz**（见 §4 打包白名单）。
+- `tools/ledger/build.py`（序列化 `ledger.pack` + `docs/generated`）与 T2 hash CI **推迟到 E2 通过后再建**；E0–E2 用 `caps.json` + 少量 `constants` SOURCE + 能跑的 L1。
 - `ledger.pack` 契约：必须带 **schema 版本号 + 内容哈希 + 大小上限**（上限写进 `budget.json`，超限即打包失败）；只序列化"小范围整数区间前缀缓存 + 参数"，**不得**试图落盘全库存域价格前缀和。
 - 禁止把 §3.1 / §3.3 / §3.4 手工静态表当新真源——派生表必须由同一账本生成。
 
@@ -190,15 +180,17 @@ README.md                    # 根索引：指向 docs/ 与各入口
 
 ## 9. 测试七层 T0–T6
 
+详细测试 ID、oracle、边界值、并发顺序、属性测试和有状态 fuzz 见 `TESTING.md`。任何新增机制、状态字段、fallback 或市场分支必须先更新该目录；T0–T6 不允许只凭代码覆盖率判定通过。
+
 | 层 | 目标 | 关键断言 |
 |---|---|---|
-| T0 契约 | action/observation schema | farmer/hands/market 三键合法，非法子动作范围；`entrypoint.agent` 签名与 pin 后契约一致 |
+| T0 契约 | action/observation schema | `TESTING.md` `ACT-*` + `INV-001/002/014` 全绿；`entrypoint.agent` 签名与 pin 后契约一致 |
 | T1 Capability | **11 项均有源码结论；仅歧义项有微测回归** | B.3 中 11 个 P0 CAP 每项填有 `source_location` 与源码结论；**只对源码歧义或版本相关项**写最小微测（避免为源码已明确的行为堆脆弱测试）；结果回填 `caps.json` 三态（含 `version_specific` 哈希绑定） |
 | T2 账本正确性 | 单一源正确且可复现 | hash 一致（E2 后启用）**+** 双侧价格分支与锚点 `P_wheat(I0−400)=45`；逐单位积分 vs 直接模拟差分；市场库存守恒；共享库存状态方程含双方买卖；**订单队列每个前缀 `cash_after_prefix >= reserve`**；**规划解满足 `projected_shed + inbound + feed_reserve <= capacity − safety_buffer`**；终局清算量只计可在剩余回合完成 `背包→shed→SELL` 的货；`provisional`/`gated` 输入不生成正式 quota；固定小场景对照 pin 后引擎 |
 | T3 消费门禁 | 两接口语义正确 | `can_score` 放行 `score_only` 的 `ledger-derived` 值，`can_enter_param_grid` 拒之；`gated` 未 verified 两接口全拒；**CAP 翻 verified 但未重建账本行仍拒**；`provisional`/`unresolved`/版本不匹配被拒；`version_specific` 哈希匹配放行重建 |
-| T4 E2E | 720 回合闭环 + **运行时安全不变量** | 跑满、0 Error/非法、终局可清算；解压空目录仅经 `main.py` 调用；**逐回合断言**：① 当日新种 tile 当日必收到 `WATER`；② 每笔市场订单前缀现金非负；③ shed 容量不变量成立且采购前保留空位；④ `SELL` 量不超过 shed 对应库存，背包货先经访问点入仓；⑤ 普通回合全量账本重算计数 = 0；⑥ 订单合并/排序仍资源可行（不得靠订单失败兜底） |
-| T5 Mirror | **结构性自毁专项** | exact + 参数扰动 + 玩家编号交换均不 self-destruct：价格崩塌、未售库存堆积、终局余额下界、互相踩踏的清算路径 |
-| T6 强度 | 性能 / 竞争回归 / 打包压力 **三类** | ① 性能与降级：p99/overage/fallback 在 `budget.json` 内，**planner 超时注入时必须返回 cached feasible action 且不 Error**，普通回合无全量重算；② 竞争回归：固定 seed + 玩家编号交换 + 冻结对手集，win/draw/loss 稳定（E3 起必过）；③ 打包 artifact：边界扫描 + 空目录冒烟 + `ledger.pack` 大小/版本校验 |
+| T4 E2E | 720 回合闭环 + **运行时安全不变量** | `TESTING.md` `INV-*`、`SCH-*`、`END-*`、`E2E-001/002` 全绿；跑满、0 Error/非法、终局可清算；解压空目录仅经 `main.py` 调用；不得靠环境 no-op/部分失败兜底 |
+| T5 Mirror | **结构性自毁专项** | `TESTING.md` `E2E-003/004/005`：exact + 参数扰动 + 玩家编号交换均不 self-destruct |
+| T6 强度 | 性能 / 竞争回归 / 打包压力 **三类** | `TESTING.md` `PERF-*`、`PKG-*` 与 `E2E-006` 全绿；planner 超时注入仍返回 cached feasible action/PASS 且不 Error |
 
 ## 10. 依赖阶梯 E0–E7（对齐 L1–L3，MODELING C.3）
 
@@ -219,10 +211,10 @@ README.md                    # 根索引：指向 docs/ 与各入口
 
 ## 11. 运维最小集
 
-- `docs/AGENTS.md`（≤200 行约束卡）：仓库地图；不可违反条款（提交边界、预算、fallback、坐标系、SOURCE、capability、**禁消费 provisional 配额**、**CAP verified 后须重建账本行**）；六命令；按改动类型的必读索引；实验记录要求。
-- `docs/SUBMISSIONS.md` 台账：date / kaggle id / tag / git+config+caps+env / pool hash / 摘要 / 本地指标 / **已知回归** / 线上状态。
+- `AGENTS.md`（≤200 行约束卡）：仓库地图；不可违反条款（提交边界、预算、fallback、坐标系、SOURCE、capability、**禁消费 provisional 配额**、**CAP verified 后须重建账本行**）；六命令；按改动类型的必读索引；实验记录要求；涉及机制/状态/fallback/市场分支时强制读取 `TESTING.md`。
+- `SUBMISSIONS.md` 台账：date / kaggle id / tag / git+config+caps+env / pool hash / 摘要 / 本地指标 / **已知回归** / 线上状态。
 - tag 约定：`sub/YYYY-MM-DD-a`、`baseline/vX.Y`、`final/1`、`final/2`；**回滚 = 重提旧 tag**（非 git revert，线上跟踪最近 2 个 submission）。
-- `docs/SUBMIT_CHECKLIST`：BUILD_ID 打印 / 边界扫描通过 / 720 满 / 0 Error / 终局可清算 / 已知回归已记录。
+- `SUBMIT_CHECKLIST`：BUILD_ID 打印 / `TESTING.md` 提交强制集通过 / 边界扫描通过 / 720 满 / 0 Error / 终局可清算 / 已知回归已记录。
 - 不可变竞赛事实仅一行备注（Join 09-23 前 / Submit 09-30）；**不写开发排期**。
 
 ## 12. 显式"不做"清单
@@ -271,12 +263,13 @@ README.md                    # 根索引：指向 docs/ 与各入口
 - [ ] E2：`main.py` 经 `entrypoint.agent` 暴露 `agent()`，相对导入正确，空目录解压冒烟通过
 - [ ] E2：L0 starter 基线跑通
 - [ ] E2：L1 纯作物参考策略（16 wheat + 4 carrot 脚手架，A.1）
-- [ ] E2：T4 验收（跑满/0 Error/闭环/终局清算 + 五条运行时不变量）通过
+- [ ] E2：T4 验收（跑满/0 Error/闭环/终局清算 + `TESTING.md` `INV-*`/`SCH-*`/`END-*`）通过
+- [ ] E2：`TESTING.md` 中纯作物相关 P0、属性测试和多 seed 720 回合压力集通过
 - [ ] E2：day 0 不买地/动物/fertilizer（A.1 约束）
 - [ ] E2：shed 不等式 `projected_shed + inbound + feed_reserve <= capacity − buffer` 生效（90 为预警阈值）
 - [ ] 消费门禁：`can_score` / `can_enter_param_grid` 双接口按 T3 全部用例通过
 - [ ] RunMode 打包为 ONLINE（零 assert）
-- [ ] `docs/AGENTS.md` / `docs/SUBMISSIONS.md` / `docs/SUBMIT_CHECKLIST` 模板就位
+- [ ] `AGENTS.md` / `SUBMISSIONS.md` / `SUBMIT_CHECKLIST` 模板就位
 - [ ] E3 前：`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` verified 并重建账本行（与 `CAP_ONGOING_FERT_CAP` 一并）
 - [ ] E4 前：`CAP_TOWN_BOUNDARY` verified 并重建吸收行
 - [ ] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记
