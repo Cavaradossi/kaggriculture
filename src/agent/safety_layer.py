@@ -1,0 +1,83 @@
+from src.agent.constants import MAX_MARKET_ORDERS, PRODUCTS, CROPS, ANIMALS
+from src.agent.contracts import empty_action
+
+
+_FARMER_OPS = {"NORTH", "SOUTH", "EAST", "WEST", "PASS", "PICKUP", "PLANT",
+               "WATER", "HARVEST", "FERTILIZE", "DIG", "BUILD_COOP",
+               "BUILD_PASTURE", "PLACE", "FEED", "COLLECT_FERTILIZER", "CARE"}
+_MARKET_OPS = {"BUY_SEED", "BUY_PRODUCT", "BUY_ANIMAL", "SELL", "HIRE", "BUY_LAND"}
+
+
+def _finite_pos_int(n):
+    try:
+        f = float(n)
+    except Exception:
+        return None
+    if not (f == int(f) and f > 0 and f == f):  # finite, positive integer
+        return None
+    return int(f)
+
+
+def _clean_unit(action):
+    if not isinstance(action, list) or not action:
+        return ["PASS"]
+    op = action[0]
+    if op not in _FARMER_OPS:
+        return ["PASS"]
+    if op in ("PLANT", "BUILD_COOP", "BUILD_PASTURE", "PLACE", "PICKUP",
+              "FEED", "COLLECT_FERTILIZER", "CARE", "FERTILIZE"):
+        item = action[1] if len(action) > 1 else None
+        valid_item = (item in CROPS) or (item in ANIMALS) or (item in PRODUCTS)
+        if not valid_item:
+            return ["PASS"]
+        n = _finite_pos_int(action[2]) if len(action) > 2 else 1
+        if op in ("PICKUP", "PLACE", "FERTILIZE") and n is None:
+            return ["PASS"]
+        return [op, item] + ([n] if n is not None else [])
+    return [op]
+
+
+def _clean_market(state, orders):
+    shed = state.shed() if state is not None else {}
+    out = []
+    for o in (orders or []):
+        if not isinstance(o, list) or not o:
+            continue
+        op = o[0]
+        if op not in _MARKET_OPS:
+            continue
+        if op in ("BUY_SEED", "BUY_PRODUCT", "BUY_ANIMAL", "SELL"):
+            item = o[1] if len(o) > 1 else None
+            ok_item = (item in CROPS) or (item in PRODUCTS) or (item in ANIMALS)
+            if not ok_item:
+                continue
+            n = _finite_pos_int(o[2]) if len(o) > 2 else 1
+            if n is None:
+                continue
+            if op == "SELL":
+                n = min(n, int(shed.get(item, 0)))  # INV-005
+                if n <= 0:
+                    continue
+            out.append([op, item, n])
+        else:  # HIRE / BUY_LAND
+            out.append([op])
+    return out[:MAX_MARKET_ORDERS]  # INV-002
+
+
+def sanitize(action, state=None):
+    """Idempotent schema/feasibility cleaner. Never raises (INV-001/015)."""
+    if not isinstance(action, dict):
+        return empty_action()
+    farmer = _clean_unit(action.get("farmer"))
+    n_hands = len(state.unit_positions()) - 1 if state is not None else 0
+    hands_in = action.get("hands", []) if isinstance(action.get("hands"), list) else []
+    hands = [_clean_unit(h) for h in hands_in]
+    while len(hands) < n_hands:
+        hands.append(["PASS"])
+    hands = hands[:n_hands] if n_hands > 0 else []
+    market = _clean_market(state, action.get("market"))
+    return {"farmer": farmer, "hands": hands, "market": market}
+
+
+def fallback():
+    return empty_action()

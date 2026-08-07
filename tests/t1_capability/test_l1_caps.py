@@ -75,16 +75,20 @@ def test_sell_source_shed():
 
 # CAP_SHED_ACCESS_CONCURRENCY: fill shed to 100, extra BUY no-ops
 def test_shed_access_cap():
+    rec = {}
     def agent(obs, config):
         s = obs["step"]
-        shed = obs["private"]["shed"].get("WHEAT", 0)
-        if shed < 100 and s < 120:
+        rec[s] = obs["private"]["shed"].get("WHEAT", 0)
+        if rec[s] < 100 and s < 120:
             return {"market": [["BUY_PRODUCT", "WHEAT", 100]]}
         return {}
     env = _run(agent)
-    final = env.state[0]
-    # shed must never exceed 100
-    assert final.status == "DONE"
+    # CONC-001: the env enforces the 100-unit shed cap; our agent must never
+    # observe a shed above the limit. The old assertion only checked DONE,
+    # which masked a broken cap as a false green.
+    assert env.state[0].status == "DONE"
+    assert max(rec.values()) <= 100
+
 
 
 # CAP_HIRE_TIMING: hire hand early -> no crash, no-op if unaffordable

@@ -188,7 +188,7 @@ tests/
 | T1 Capability | **11 项均有源码结论；仅歧义项有微测回归** | B.3 中 11 个 P0 CAP 每项填有 `source_location` 与源码结论；**只对源码歧义或版本相关项**写最小微测（避免为源码已明确的行为堆脆弱测试）；结果回填 `caps.json` 三态（含 `version_specific` 哈希绑定） |
 | T2 账本正确性 | 单一源正确且可复现 | hash 一致（E2 后启用）**+** 双侧价格分支与锚点 `P_wheat(I0−400)=45`；逐单位积分 vs 直接模拟差分；市场库存守恒；共享库存状态方程含双方买卖；**订单队列每个前缀 `cash_after_prefix >= reserve`**；**规划解满足 `projected_shed + inbound + feed_reserve <= capacity − safety_buffer`**；终局清算量只计可在剩余回合完成 `背包→shed→SELL` 的货；`provisional`/`gated` 输入不生成正式 quota；固定小场景对照 pin 后官方 environment（kaggriculture.py） |
 | T3 消费门禁 | 两接口语义正确 | `can_score` 放行 `score_only` 的 `ledger-derived` 值，`can_enter_param_grid` 拒之；`gated` 未 verified 两接口全拒；**CAP 翻 verified 但未重建账本行仍拒**；`provisional`/`unresolved`/版本不匹配被拒；`version_specific` 哈希匹配放行重建 |
-| T4 E2E | 720 回合闭环 + **运行时安全不变量** | `TESTING.md` `INV-*`、`SCH-*`、`END-*`、`E2E-001/002` 全绿；跑满、0 Error/非法、终局可清算；解压空目录仅经 `main.py` 调用；不得靠环境 no-op/部分失败兜底 |
+| T4 E2E | 720 回合闭环 + **运行时安全不变量** | `TESTING.md` `INV-*`、`SCH-*`、`END-*`、`E2E-001/002` 全绿；跑满、0 Error/非法、终局可清算；解压空目录仅经 `main.py` 调用；不得靠官方 environment no-op/部分失败兜底 |
 | T5 Mirror | **结构性自毁专项** | `TESTING.md` `E2E-003/004/005`：exact + 参数扰动 + 玩家编号交换均不 self-destruct |
 | T6 强度 | 性能 / 竞争回归 / 打包压力 **三类** | `TESTING.md` `PERF-*`、`PKG-*` 与 `E2E-006` 全绿；planner 超时注入仍返回 cached feasible action/PASS 且不 Error |
 
