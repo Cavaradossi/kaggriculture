@@ -1,4 +1,4 @@
-from src.agent.constants import SHED_CAPACITY, PRODUCTS
+from src.agent.constants import SHED_CAPACITY
 
 _PRICE_FLOOR = 1
 # Pinned market params (kaggriculture.py MARKET_PARAMS). Only WHEAT/CARROT needed for L1.
@@ -30,22 +30,6 @@ def price_for(item, inventory):
         amp = tgt * base / _SHAPE[fn](T)
         price = base - amp * _SHAPE[fn](inventory - I0)
     return max(_PRICE_FLOOR, int(round(price)))
-
-
-def simulate_order_prefix(orders, money, reserve=0.0):
-    """INV-003: every prefix keeps cash >= reserve. SELL adds cash; BUY/HIRE costs it.
-    costs: BUY_SEED {crop:seed}, HIRE = fib(n) (hire cost handled by caller via money deltas).
-    Returns (ok, failing_index)."""
-    cash = float(money)
-    for i, o in enumerate(orders):
-        op = o[0]
-        if op == "SELL":
-            cash += 0.0  # revenue realized at commit; conservative: treat as non-negative
-        elif op == "BUY_SEED":
-            cash -= 0.0  # caller supplies exact signed delta; see build() for concrete check
-        if cash < reserve - 1e-9:
-            return False, i
-    return True, -1
 
 
 def check_shed_inequality(projected_shed, inbound, feed_reserve, buffer):
