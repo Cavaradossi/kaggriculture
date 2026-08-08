@@ -251,17 +251,17 @@ tests/
 ## 15. P0 速查清单（E0–E2 必过；动物三项移至 E3）
 
 - [x] E0：`kaggle-environments==1.32.4` + `kaggriculture.py` 哈希已 pin 并记录
-- [ ] E0：B.3 已按 pin 后 wheel 填入 11 个 P0 capability 的源码结论（`version_specific`，不冒充线上 `verified`）
+- [x] E0：B.3 已按 pin 后 wheel 填入 11 个 P0 capability 的源码结论（`version_specific`，不冒充线上 `verified`）
 - [x] E0：`t_episode` 已测（本地单局耗时基线）
-- [ ] E1：`CAP_ACTION_SCHEMA` verified
-- [ ] E1：`CAP_SELL_SOURCE` verified
-- [ ] E1：`CAP_HIRE_TIMING` verified
-- [ ] E1：`CAP_SHED_ACCESS_CONCURRENCY` verified
-- [ ] E1：`CAP_PLANT_ATOMICITY` verified
-- [ ] E1：`CAP_BUY_USE_ORDER` verified
-- [ ] E1：`CAP_UNIT_INVENTORY_CAP` verified
-- [ ] E2：`main.py` 经 `policy.agent` 暴露 `agent()`，相对导入正确，空目录解压冒烟通过
-- [ ] E2：L0 starter 基线跑通
+- [x] E1：`CAP_ACTION_SCHEMA` verified
+- [x] E1：`CAP_SELL_SOURCE` verified
+- [x] E1：`CAP_HIRE_TIMING` verified
+- [x] E1：`CAP_SHED_ACCESS_CONCURRENCY` verified
+- [x] E1：`CAP_PLANT_ATOMICITY` verified
+- [x] E1：`CAP_BUY_USE_ORDER` verified
+- [x] E1：`CAP_UNIT_INVENTORY_CAP` verified
+- [x] E2：`main.py` 经 `policy.agent` 暴露 `agent()`，相对导入正确，空目录解压冒烟通过
+- [x] E2：L0 starter 基线跑通
 - [ ] E2：L1 纯作物参考策略（16 wheat + 4 carrot 脚手架，A.1）
 - [ ] E2：T4 验收（跑满/0 Error/闭环/终局清算 + `TESTING.md` `INV-*`/`SCH-*`/`END-*`）通过
 - [ ] E2：`TESTING.md` 中纯作物相关 P0、属性测试和多 seed 720 回合压力集通过
