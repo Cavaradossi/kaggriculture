@@ -1,7 +1,7 @@
 import os
 
 from src.agent.capability import CAP_ID
-from src.agent.market_planner import build as build_market
+from src.agent.market_planner import build_market_orders as build_market
 
 
 from src.agent.consumption import (LedgerValue, Provenance, Usage,

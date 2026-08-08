@@ -1,1 +1,1 @@
-from src.agent.entrypoint import agent
+from src.agent.policy import agent

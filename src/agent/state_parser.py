@@ -24,8 +24,21 @@ class GameState:
             return tiles[y][x]
         return "LOCKED"
 
-    def in_nw(self, x, y):
-        return 0 <= x < BOARD_SIZE // 2 and 0 <= y < BOARD_SIZE // 2
+    def quadrant_of(self, x, y):
+        col = "W" if x < BOARD_SIZE // 2 else "E"
+        row = "N" if y < BOARD_SIZE // 2 else "S"
+        return f"{row}{col}"  # "NW", "NE", "SW", "SE"
+
+    def in_quadrant(self, x, y, quad):
+        return self.quadrant_of(x, y) == quad
+
+    def is_unlocked(self, x, y):
+        # Respect the observation instead of hardcoding NW. Once NE/SW/SE are
+        # bought via BUY_LAND they appear in unlocked_quadrants and become
+        # plantable automatically (no code change needed at expansion time).
+        unlocked = self.farm.get("unlocked_quadrants", ["NW"])
+        return self.quadrant_of(x, y) in unlocked
+
 
     # --- units ---
     def unit_positions(self):

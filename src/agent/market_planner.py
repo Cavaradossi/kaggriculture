@@ -2,7 +2,8 @@ from src.agent.constants import CROPS, MAX_MARKET_ORDERS, L1_CROP_CAPS
 from src.agent.capability import CAP_ID
 
 
-def build(state, plan, budget, profile):
+def build_market_orders(state, plan, budget, profile):
+
     orders = []
     if plan["bootstrap_day0"]:
         # CONS-001: only spend on seeds whose capability is consumable. If the

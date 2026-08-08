@@ -63,11 +63,11 @@ observation
 ## 4. 目录结构
 
 ```text
-main.py                      # shim: from src.agent.entrypoint import agent; 暴露 agent()
+main.py                      # shim: from src.agent.policy import agent; 暴露 agent()
 src/__init__.py
 src/agent/
   __init__.py
-  entrypoint.py              # def agent(observation, configuration): ...（签名以 pin 后环境实际调用为准）
+  policy.py                  # def agent(observation, configuration): ...（签名以 pin 后环境实际调用为准）
   contracts.py               # action/observation schema, RunMode enum
   constants.py               # pin 后常量 + SOURCE 三态
   capability.py              # CAP_ID 注册表 + 三态 + 阻塞矩阵
@@ -103,7 +103,7 @@ tests/
 
   | 层 | 模块 |
   |---|---|
-  | 6（最上） | `main.py` / `entrypoint.py` |
+  | 6（最上） | `main.py` / `policy.py` |
   | 5 | `safety_layer` |
   | 4 | `scheduler_turn` / `market_planner` |
   | 3 | `planner_day` / `archetypes` |
@@ -184,7 +184,7 @@ tests/
 
 | 层 | 目标 | 关键断言 |
 |---|---|---|
-| T0 契约 | action/observation schema | `TESTING.md` `ACT-*` + `INV-001/002/014` 全绿；`entrypoint.agent` 签名与 pin 后契约一致 |
+| T0 契约 | action/observation schema | `TESTING.md` `ACT-*` + `INV-001/002/014` 全绿；`policy.agent` 签名与 pin 后契约一致 |
 | T1 Capability | **11 项均有源码结论；仅歧义项有微测回归** | B.3 中 11 个 P0 CAP 每项填有 `source_location` 与源码结论；**只对源码歧义或版本相关项**写最小微测（避免为源码已明确的行为堆脆弱测试）；结果回填 `caps.json` 三态（含 `version_specific` 哈希绑定） |
 | T2 账本正确性 | 单一源正确且可复现 | hash 一致（E2 后启用）**+** 双侧价格分支与锚点 `P_wheat(I0−400)=45`；逐单位积分 vs 直接模拟差分；市场库存守恒；共享库存状态方程含双方买卖；**订单队列每个前缀 `cash_after_prefix >= reserve`**；**规划解满足 `projected_shed + inbound + feed_reserve <= capacity − safety_buffer`**；终局清算量只计可在剩余回合完成 `背包→shed→SELL` 的货；`provisional`/`gated` 输入不生成正式 quota；固定小场景对照 pin 后官方 environment（kaggriculture.py） |
 | T3 消费门禁 | 两接口语义正确 | `can_score` 放行 `score_only` 的 `ledger-derived` 值，`can_enter_param_grid` 拒之；`gated` 未 verified 两接口全拒；**CAP 翻 verified 但未重建账本行仍拒**；`provisional`/`unresolved`/版本不匹配被拒；`version_specific` 哈希匹配放行重建 |
@@ -260,7 +260,7 @@ tests/
 - [ ] E1：`CAP_PLANT_ATOMICITY` verified
 - [ ] E1：`CAP_BUY_USE_ORDER` verified
 - [ ] E1：`CAP_UNIT_INVENTORY_CAP` verified
-- [ ] E2：`main.py` 经 `entrypoint.agent` 暴露 `agent()`，相对导入正确，空目录解压冒烟通过
+- [ ] E2：`main.py` 经 `policy.agent` 暴露 `agent()`，相对导入正确，空目录解压冒烟通过
 - [ ] E2：L0 starter 基线跑通
 - [ ] E2：L1 纯作物参考策略（16 wheat + 4 carrot 脚手架，A.1）
 - [ ] E2：T4 验收（跑满/0 Error/闭环/终局清算 + `TESTING.md` `INV-*`/`SCH-*`/`END-*`）通过

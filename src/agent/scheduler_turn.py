@@ -65,7 +65,7 @@ def _nearest_task(pos, state, plan):
                     unwatered.append((x, y))
                 elif _is_mature(tile, state.day):
                     mature.append((x, y))
-            elif tile is None and state.in_nw(x, y):
+            elif tile is None and state.is_unlocked(x, y):
                 free.append((x, y))
     for bucket in (unwatered, mature, free):
         candidate = _nearest(pos, bucket)
@@ -84,7 +84,7 @@ def _unit_action(pos, state, plan):
     if _is_plant(tile) and not tile.get("watered_today", False):
         return ["WATER"]
     # 3) Plant in place if the tile is free and planting is allowed
-    if tile is None and state.in_nw(x, y):
+    if tile is None and state.is_unlocked(x, y):
         crop = _crop_to_plant(state, plan)
         if crop is not None and state.hour <= 22:
             return ["PLANT", crop]
@@ -95,5 +95,6 @@ def _unit_action(pos, state, plan):
     return ["PASS"]
 
 
-def build(state, plan):
+def build_turn_actions(state, plan):
     return [_unit_action(pos, state, plan) for pos in state.unit_positions()]
+
