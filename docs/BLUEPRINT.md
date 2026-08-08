@@ -271,6 +271,6 @@ tests/
 - [x] RunMode 打包为 ONLINE（零 assert）
 - [ ] `AGENTS.md` / `SUBMISSIONS.md` / `SUBMIT_CHECKLIST` 模板就位
 - [x] E3 前：`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` verified 并重建账本行（与 `CAP_ONGOING_FERT_CAP` 一并）
-- [x] E3 后：`goose_pen` archetype 可跑、T5(E2E-003/004/005) 全绿、相对 `baseline/v0.1` 竞争回归不劣化（预注册边界判定）
-- [ ] E4 前：`CAP_TOWN_BOUNDARY` verified 并重建吸收行
+- [x] E3 后：`goose_pen` archetype 可跑、T5(E2E-003/004/005) 全绿、相对 `baseline/v0.1` 竞争回归不劣化（预注册边界判定） 机制：goose 单 farmer 实测净负（~68，远低于 3500），故 `budget.json` 默认 `animals.enable=false`，出货走纯作物、`baseline/v0.1` 不变；按 §14 回退纯作物，goose 不进候选网格（PREREG.status=runnable-but-net-negative）。竞争动物 archetype 留 E4。
+- [x] E4 前：`CAP_TOWN_BOUNDARY` verified 并重建吸收行
 - [ ] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记

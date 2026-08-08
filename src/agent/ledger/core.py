@@ -1,4 +1,7 @@
 from src.agent.constants import SHED_CAPACITY
+from src.agent.capability import ENV_VERSION, SOURCE_HASH
+from src.agent.ledger.absorption import daily_absorption
+from src.agent.consumption import LedgerValue, Provenance, Usage
 
 _PRICE_FLOOR = 1
 # Pinned market params (kaggriculture.py MARKET_PARAMS). Only WHEAT/CARROT needed for L1.
@@ -35,3 +38,13 @@ def price_for(item, inventory):
 def check_shed_inequality(projected_shed, inbound, feed_reserve, buffer):
     """INV-004: projected_shed + inbound + feed_reserve <= capacity - buffer."""
     return (projected_shed + inbound + feed_reserve) <= (SHED_CAPACITY - buffer)
+
+def absorption_row(product, day, unlocked_shops):
+    return LedgerValue(
+        value={"daily_absorption": daily_absorption(product, day, unlocked_shops)},
+        provenance=Provenance.LEDGER,
+        usage=Usage.SCORE,               # screening anchor only; never enters param_grid
+        cap_id="CAP_TOWN_BOUNDARY",
+        env_version=ENV_VERSION, source_hash=SOURCE_HASH,
+    )
+

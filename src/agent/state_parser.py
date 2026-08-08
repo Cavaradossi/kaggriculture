@@ -109,3 +109,8 @@ class GameState:
     def is_animal_tile(self, x, y):
         t = self.tile(x, y)
         return isinstance(t, dict) and t.get("kind") in self.ANIMAL_STRUCTURES
+
+    def unlocked_shops(self):
+        """Town shops unlocked so far this episode (online-readable, not seed-dependent)."""
+        return list(self.town.get("unlocked_shops", []) or [])
+

@@ -19,6 +19,20 @@ CROPS = {
     "MELON":      {"seed": 80, "first_yield_day": 10, "max_yield_day": 12, "max_yield": 6, "ongoing": False},
 }
 
+SHOPS = {
+    "BAKERY": ["EGG", "WHEAT"], "PIZZA_SHOP": ["MILK", "TOMATO", "WHEAT"],
+    "BRUNCH_SPOT": ["EGG", "WHEAT", "STRAWBERRY"], "YARN_STORE": ["WOOL"],
+    "ICE_CREAM_SHOP": ["STRAWBERRY", "MILK", "WHEAT"], "PET_CAFE": ["CARROT"],
+    "SMOOTHIE_SHOP": ["STRAWBERRY", "MILK"],
+    "FARMERS_MARKET": ["WHEAT", "CARROT", "TOMATO", "STRAWBERRY"],
+}
+
+TOWN_CENTER_PRODUCTS = [p for p in PRODUCTS if p != "FERTILIZER"]
+TOWN_CENTER_DEMAND_SCHEDULE = [(20, 4), (10, 2), (0, 1)]
+# Town consume cadence (kaggriculture.py _town_consume, pinned env 1.32.4).
+TOWN_SHOP_SELL_INTERVAL = 4     # towns consume from shops every N turns
+TOWN_CENTER_SELL_INTERVAL = 12  # town center consumes every N turns
+
 ANIMALS = {"GOOSE": "COOP", "COW": "PASTURE", "SHEEP": "PASTURE"}
 # BUY_ANIMAL cash cost, mirrored from kaggriculture.py ANIMALS[item]["cost"]
 # (our ANIMALS maps species->structure-string, so cost lives here separately).
