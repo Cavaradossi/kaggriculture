@@ -262,11 +262,11 @@ tests/
 - [x] E1：`CAP_UNIT_INVENTORY_CAP` verified
 - [x] E2：`main.py` 经 `policy.agent` 暴露 `agent()`，相对导入正确，空目录解压冒烟通过
 - [x] E2：L0 starter 基线跑通
-- [ ] E2：L1 纯作物参考策略（16 wheat + 4 carrot 脚手架，A.1）
-- [ ] E2：T4 验收（跑满/0 Error/闭环/终局清算 + `TESTING.md` `INV-*`/`SCH-*`/`END-*`）通过
+- [x] E2：L1 纯作物参考策略（16 wheat + 4 carrot 脚手架，A.1）
+- [x] E2：T4 验收（跑满/0 Error/闭环/终局清算 + `TESTING.md` `INV-*`/`SCH-*`/`END-*`）通过
 - [ ] E2：`TESTING.md` 中纯作物相关 P0、属性测试和多 seed 720 回合压力集通过
-- [ ] E2：day 0 不买地/动物/fertilizer（A.1 约束）
-- [ ] E2：shed 不等式 `projected_shed + inbound + feed_reserve <= capacity − buffer` 生效（90 为预警阈值）
+- [x] E2：day 0 不买地/动物/fertilizer（A.1 约束）
+- [x] E2：shed 不等式 `projected_shed + inbound + feed_reserve <= capacity − buffer` 生效（90 为预警阈值）
 - [ ] 消费门禁：`can_score` / `can_enter_param_grid` 双接口按 T3 全部用例通过
 - [ ] RunMode 打包为 ONLINE（零 assert）
 - [ ] `AGENTS.md` / `SUBMISSIONS.md` / `SUBMIT_CHECKLIST` 模板就位
