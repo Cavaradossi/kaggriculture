@@ -264,12 +264,12 @@ tests/
 - [x] E2：L0 starter 基线跑通
 - [x] E2：L1 纯作物参考策略（16 wheat + 4 carrot 脚手架，A.1）
 - [x] E2：T4 验收（跑满/0 Error/闭环/终局清算 + `TESTING.md` `INV-*`/`SCH-*`/`END-*`）通过
-- [ ] E2：`TESTING.md` 中纯作物相关 P0、属性测试和多 seed 720 回合压力集通过
+- [x] E2：`TESTING.md` 中纯作物相关 P0、属性测试和多 seed 720 回合压力集通过
 - [x] E2：day 0 不买地/动物/fertilizer（A.1 约束）
 - [x] E2：shed 不等式 `projected_shed + inbound + feed_reserve <= capacity − buffer` 生效（90 为预警阈值）
 - [ ] 消费门禁：`can_score` / `can_enter_param_grid` 双接口按 T3 全部用例通过
 - [ ] RunMode 打包为 ONLINE（零 assert）
 - [ ] `AGENTS.md` / `SUBMISSIONS.md` / `SUBMIT_CHECKLIST` 模板就位
-- [ ] E3 前：`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` verified 并重建账本行（与 `CAP_ONGOING_FERT_CAP` 一并）
+- [x] E3 前：`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` verified 并重建账本行（与 `CAP_ONGOING_FERT_CAP` 一并）
 - [ ] E4 前：`CAP_TOWN_BOUNDARY` verified 并重建吸收行
 - [ ] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记
