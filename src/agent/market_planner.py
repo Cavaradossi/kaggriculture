@@ -1,4 +1,4 @@
-from src.agent.constants import CROPS, MAX_MARKET_ORDERS, L1_CROP_CAPS, SHED_CAPACITY, PRODUCTS
+from src.agent.constants import ANIMALS, ANIMAL_COST, CROPS, MAX_MARKET_ORDERS, L1_CROP_CAPS, SHED_CAPACITY, PRODUCTS
 from src.agent.capability import CAP_ID
 
 
@@ -31,11 +31,36 @@ def build_market_orders(state, plan, budget, profile):
         if profile is None or profile.is_consumable(CAP_ID.HIRE_TIMING.value):
             orders += [["HIRE"], ["HIRE"], ["HIRE"]]
     else:
-        # Sell deep products promptly (keeps shed low -> INV-004 trivially holds)
-        for item in plan["sell_products"]:
+        # Sell deep products promptly (keeps shed low -> INV-004 trivially holds).
+        # When animals are on, WHEAT is reserved as goose feed (1/day) and must
+        # NOT be liquidated, or the animal starves and the loop yields nothing.
+        sell_products = list(plan["sell_products"])
+        if plan.get("enable_animals"):
+            sell_products = [p for p in sell_products if p != "WHEAT"]
+        for item in sell_products:
             q = int(state.shed().get(item, 0))
             if q > 0:
                 orders.append(["SELL", item, q])
+
+    # E3: acquire + liquidate animal economy (reads plan, not ledger directly;
+    # the species economics still come from ledger/animal.py via archetypes).
+    if plan.get("enable_animals"):
+        species = plan.get("animal_species", "GOOSE")
+        structs = [t for (_x, _y, t) in state.animal_structures()
+                   if t.get("kind") == ANIMALS.get(species)]
+        placed = any(s.get("animal") for s in structs)
+        # The animal may sit in the backpack (PICKUP'd) OR still in the shed
+        # (just bought, not yet picked up) -- don't double-buy in either case.
+        have_animal = state.animals_in_backpack(species) > 0 or state.shed().get(species, 0) > 0
+        if structs and not placed and not have_animal and state.money() >= ANIMAL_COST.get(species, 1 << 30):
+            orders.append(["BUY_ANIMAL", species, 1])
+        # sell accrued animal products present in shed (not FERTILIZER: keep
+        # it for crop use / avoid shed-cap pressure at L2a scale).
+        for prod in ("EGG", "MILK", "WOOL"):
+            q = int(state.shed().get(prod, 0))
+            if q > 0:
+                orders.append(["SELL", prod, q])
+
 
         # INV-004 proactive flush: if shed utilization crosses shed_warn_threshold,
         # sell any remaining stock not already in sell_products. No-op at L1 scale.
@@ -45,6 +70,9 @@ def build_market_orders(state, plan, budget, profile):
             if SHED_CAPACITY and (shed_units / SHED_CAPACITY) >= threshold:
                 for item in PRODUCTS:
                     if item in plan["sell_products"]:
+                        continue
+                    # WHEAT is goose feed when animals are on; never flush it.
+                    if plan.get("enable_animals") and item == "WHEAT":
                         continue
                     q = int(state.shed().get(item, 0))
                     if q > 0:

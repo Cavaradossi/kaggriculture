@@ -24,8 +24,7 @@ def _clean_unit(action):
     op = action[0]
     if op not in _FARMER_OPS:
         return ["PASS"]
-    if op in ("PLANT", "BUILD_COOP", "BUILD_PASTURE", "PLACE", "PICKUP",
-              "FEED", "COLLECT_FERTILIZER", "CARE", "FERTILIZE"):
+    if op in ("PLANT", "PICKUP", "PLACE"):  # only these three take an item arg
         item = action[1] if len(action) > 1 else None
         valid_item = (item in CROPS) or (item in ANIMALS) or (item in PRODUCTS)
         if not valid_item:

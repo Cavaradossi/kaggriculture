@@ -20,6 +20,9 @@ CROPS = {
 }
 
 ANIMALS = {"GOOSE": "COOP", "COW": "PASTURE", "SHEEP": "PASTURE"}
+# BUY_ANIMAL cash cost, mirrored from kaggriculture.py ANIMALS[item]["cost"]
+# (our ANIMALS maps species->structure-string, so cost lives here separately).
+ANIMAL_COST = {"GOOSE": 300, "COW": 400, "SHEEP": 500}
 
 # L1 scaffold caps (A.1)
 L1_CROP_CAPS = {"WHEAT": 16, "CARROT": 4}

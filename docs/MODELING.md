@@ -198,7 +198,7 @@ $$
 
 ### 3.5 Wheat、动物与 fertilizer
 
-状态：Wheat 价格公式为 `ledger-derived`；动物表为 `gated(CAP_ANIMAL_ECONOMY, CAP_FEED_COST, CAP_HARVEST_GRANULARITY)`，当前仍是 provisional 先验。
+状态：Wheat 价格公式为 `ledger-derived`；`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` 已在 pin 后 wheel 下 `version_specific`（哈希匹配即可消费），动物账本行已按实测口径重建为 `ledger-derived`（见 BLUEPRINT 273 / `ledger/animal.py`）。但单 farmer 养 goose 经济净负（实测 ~68，远低于 ~4000 作物基线），故 `budget.json` 默认 `animals.enable=false`，按 §14 回退纯作物；竞争动物 archetype（含多 hand 专养）留 E4。
 
 Wheat 执行 make-or-buy：
 

@@ -71,3 +71,41 @@ class GameState:
                 if isinstance(t, dict) and t.get("kind") == "PLANT" and t.get("crop") == crop:
                     n += 1
         return n
+
+    ANIMAL_STRUCTURES = ("COOP", "PASTURE")
+
+    def animal_structures(self):
+        """Return list of (x, y, tile) for COOP/PASTURE tiles. Defensive: any
+        non-dict tile is skipped, so a schema drift never raises in ONLINE."""
+        out = []
+        for y, row in enumerate(self.farm.get("tiles", [])):
+            for x, t in enumerate(row):
+                if isinstance(t, dict) and t.get("kind") in self.ANIMAL_STRUCTURES:
+                    out.append((x, y, t))
+        return out
+
+    def shed_access_tiles(self):
+        """Four inner-corner tiles around the shed (kaggriculture._shed_access_tiles)."""
+        half = BOARD_SIZE // 2
+        return [(half - 1, half - 1), (half, half - 1), (half - 1, half), (half, half)]
+
+    def is_shed_access(self, x, y):
+        return (x, y) in self.shed_access_tiles()
+
+    def farmer_inventory(self, idx=0):
+        """Per-farmer backpack; kaggriculture stores it as private['inventories'][idx]
+        (idx 0 = main farmer, hands appended). FEED/PLACE consume from here, so the
+        unit must PICKUP from the shed before feeding/placing."""
+        invs = self.private.get("inventories", []) or []
+        if idx < len(invs):
+            return invs[idx]
+        return {}
+
+    def animals_in_backpack(self, species, idx=0):
+        """Animals available to PLACE live in the per-farmer backpack (PICKUP'd
+        from the shed after BUY_ANIMAL, which deposits the animal in private['shed'])."""
+        return self.farmer_inventory(idx).get(species, 0)
+
+    def is_animal_tile(self, x, y):
+        t = self.tile(x, y)
+        return isinstance(t, dict) and t.get("kind") in self.ANIMAL_STRUCTURES
