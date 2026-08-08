@@ -273,4 +273,5 @@ tests/
 - [x] E3 前：`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` verified 并重建账本行（与 `CAP_ONGOING_FERT_CAP` 一并）
 - [x] E3 后：`goose_pen` archetype 可跑、T5(E2E-003/004/005) 全绿、相对 `baseline/v0.1` 竞争回归不劣化（预注册边界判定） 机制：goose 单 farmer 实测净负（~68，远低于 3500），故 `budget.json` 默认 `animals.enable=false`，出货走纯作物、`baseline/v0.1` 不变；按 §14 回退纯作物，goose 不进候选网格（PREREG.status=runnable-but-net-negative）。竞争动物 archetype 留 E4。
 - [x] E4 前：`CAP_TOWN_BOUNDARY` verified 并重建吸收行
+- [x] E4 后：L2b `param_grid` 已建（`src/agent/ledger/param_grid.py`）；每个入网格候选通过 `can_enter_param_grid`；胜出候选 `WHEAT16+CARROT8+fert10` 相对 `baseline/v0.1`（16+4）满足预注册非回归边界（`experiments/prereg/e4_l2b.json`，uplift_boundary_pct=0.0）；动物候选因 `score_only` 账本行在消费门禁被剪除（162/324），竞争多 hand 动物循环按 §14.3 推迟；T2 `test_param_grid.py` 全绿
 - [ ] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记

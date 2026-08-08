@@ -1,0 +1,60 @@
+"""T2 ledger correctness for the E4 L2b param_grid (BLUEPRINT E4).
+
+Verifies: (1) every candidate that ENTERS the grid passes can_enter_param_grid;
+(2) score_only screening rows are rejected by the gate (BLUEPRINT 13 red line 2);
+(3) the scoring table carries the required 3.6 fields; (4) the winner is the
+max-terminal-value feasible candidate; (5) the winner meets the preregistered
+non-regression boundary vs the E2 baseline.
+"""
+import sys, os, json
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+from src.agent.ledger.param_grid import build_param_grid
+from src.agent.ledger.core import absorption_row
+from src.agent.consumption import can_enter_param_grid, can_score
+
+_PREREG = os.path.join(os.path.dirname(__file__),
+    "..", "..", "src", "agent", "experiments", "prereg", "e4_l2b.json")
+with open(_PREREG) as f:
+    PREREG = json.load(f)
+
+
+def test_every_grid_candidate_passes_gate():
+    res = build_param_grid()
+    for c in res["feasible"]:
+        assert c["gated"] is True
+        assert c["score"] is not None
+    # Non-feasible (pruned) candidates must NOT have entered the grid.
+    pruned = [c for c in res["candidates"] if not c["gated"]]
+    assert pruned, "expected at least the animal candidates to be pruned"
+
+
+def test_score_only_rejected_by_gate():
+    # absorption_row is score_only -> must be rejected from param_grid (red line 2).
+    row = absorption_row("WHEAT", 5, ["BAKERY"])
+    assert can_score(row) is True
+    assert can_enter_param_grid(row) is False
+
+
+def test_scoring_table_has_required_fields():
+    res = build_param_grid()
+    assert res["winner"] is not None
+    s = res["winner"]["score"]
+    for field in ("binding_constraint", "clearable_revenue",
+                  "clearable_revenue_per_tile", "clearable_revenue_per_action",
+                  "shared_procurement_cost_path", "terminal_value",
+                  "shed_peak", "latest_commitment_day"):
+        assert field in s
+
+
+def test_winner_is_max_terminal_value():
+    res = build_param_grid()
+    best = max(res["feasible"], key=lambda c: c["score"]["terminal_value"])
+    assert res["winner"]["params"] == best["params"]
+
+
+def test_winner_meets_preregistered_boundary():
+    res = build_param_grid()
+    boundary = PREREG["uplift_boundary_pct"]
+    required = res["baseline_terminal_value"] * (1 + boundary)
+    assert res["winner"]["score"]["terminal_value"] >= required

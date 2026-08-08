@@ -1,7 +1,15 @@
-from src.agent.constants import SHED_CAPACITY
+from src.agent.constants import (
+    SHED_CAPACITY, TOWN_CENTER_PRODUCTS, CROPS, STARTING_MONEY, SHOPS,
+)
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
 from src.agent.ledger.absorption import daily_absorption
 from src.agent.consumption import LedgerValue, Provenance, Usage
+
+
+# Hired-hand cost is NOT a ledger price (no market formula exists for it).
+# Conservative proxy used ONLY by E4 score_candidate; replace with a verified
+# figure when one becomes available.
+HAND_COST_PER_UNIT = 100
 
 _PRICE_FLOOR = 1
 # Pinned market params (kaggriculture.py MARKET_PARAMS). Only WHEAT/CARROT needed for L1.
@@ -44,7 +52,121 @@ def absorption_row(product, day, unlocked_shops):
         value={"daily_absorption": daily_absorption(product, day, unlocked_shops)},
         provenance=Provenance.LEDGER,
         usage=Usage.SCORE,               # screening anchor only; never enters param_grid
+    cap_id="CAP_TOWN_BOUNDARY",
+    env_version=ENV_VERSION, source_hash=SOURCE_HASH,
+)
+
+
+_FULL_UNLOCK_SHOPS = list(SHOPS.keys())
+
+
+def _hand_cost(h):
+    return h * HAND_COST_PER_UNIT
+
+
+def absorption_grid_row(product, unlocked_shops, day=20):
+    """E4 grid entry (usage=QUOTA): concrete full-season town absorption computed
+    by daily_absorption (never the §3.4 table). Distinct from the score_only
+    screening absorption_row (BLUEPRINT §6)."""
+    return LedgerValue(
+        value={"daily_absorption": daily_absorption(product, day, unlocked_shops),
+               "scenario": "full_unlock", "day": day},
+        provenance=Provenance.LEDGER, usage=Usage.QUOTA,
         cap_id="CAP_TOWN_BOUNDARY",
         env_version=ENV_VERSION, source_hash=SOURCE_HASH,
     )
+
+
+def wheat_price_path(q, I0=None):
+    """E4 grid entry (usage=QUOTA): wheat make-or-buy marginal price path."""
+    p = _MARKET["WHEAT"]
+    I0 = I0 if I0 is not None else p["I0"]
+    prices = [price_for("WHEAT", I0 - k) for k in range(max(0, q))]
+    base = p["base"]
+    return LedgerValue(
+        {"avg_price": (sum(prices) / len(prices)) if prices else base,
+         "marginal_price": prices[-1] if prices else base, "path": prices},
+        Provenance.LEDGER, Usage.QUOTA, cap_id="MARKET_PARAMS",
+        env_version=ENV_VERSION, source_hash=SOURCE_HASH,
+    )
+
+
+def crop_price_path(crop, q, I0=None):
+    """E4 grid entry (usage=QUOTA): per-crop marginal make-or-sell price path.
+    Only crops with a pinned ledger price formula (WHEAT, CARROT in _MARKET) are
+    in E4 scope; others (TOMATO/STRAWBERRY/MELON) are E5/E7 market-depth search."""
+    if crop not in _MARKET:
+        return None
+    p = _MARKET[crop]
+    I0 = I0 if I0 is not None else p["I0"]
+    prices = [price_for(crop, I0 - k) for k in range(max(0, q))]
+    base = p["base"]
+    return LedgerValue(
+        {"avg_price": (sum(prices) / len(prices)) if prices else base,
+         "marginal_price": prices[-1] if prices else base, "path": prices},
+        Provenance.LEDGER, Usage.QUOTA, cap_id="MARKET_PARAMS",
+        env_version=ENV_VERSION, source_hash=SOURCE_HASH,
+    )
+
+
+def _scenario_absorption(product, day=20):
+    """Full-season town absorption for `product` under the concrete full-unlock
+    day-`day` scenario. Used as the clearable cap; ledger-derived."""
+    return absorption_grid_row(product, _FULL_UNLOCK_SHOPS, day=day).value["daily_absorption"] * day
+
+
+def score_candidate(c, opp_intervals=None):
+    """MODELING 3.6 / BLUEPRINT E4: deterministic ledger clearable-value estimate
+    + binding_constraint + shared procurement cost path. NOT a live reward.
+
+    Animals are intentionally NOT scored here: the animal ledger rows are
+    usage=score_only, so their numbers cannot enter param_grid (BLUEPRINT §13
+    red line 2 / MODELING 3.5). Animal-carrying candidates are pruned upstream in
+    param_grid before this is ever called.
+    """
+    p = c.params
+    revenue, shed_peak, actions = 0.0, 0, 0
+    # CAP_ONGOING_FERT_CAP: +2/tile yield if fed+watered (proxy; see HAND_COST note).
+    fert_bonus = 2 if p.get("fert_buy", 0) > 0 else 0
+    for crop, n in p.get("crops", {}).items():
+        spec = CROPS.get(crop)
+        if not spec:
+            continue
+        cycles = max(0, (30 - spec["first_yield_day"]) // spec["max_yield_day"])
+        max_yield = spec["max_yield"] + fert_bonus
+        qty = n * cycles * max_yield
+        # Clearable quantity bounded by full-season town absorption (ledger-derived).
+        clearable = min(qty, _scenario_absorption(crop))
+        path = crop_price_path(crop, int(clearable))
+        crop_rev = sum(path.value["path"]) if path else clearable * spec.get("base_value", 0)
+        revenue += crop_rev
+        shed_peak += qty
+        actions += n * spec["max_yield_day"]
+    cost = p.get("seed_cost", 0)
+    cost += _hand_cost(p.get("hands", 0))
+    wheat_buy = p.get("wheat_buy", 0)
+    if wheat_buy:
+        cost += wheat_buy * wheat_price_path(wheat_buy).value["avg_price"]
+    fert_buy = p.get("fert_buy", 0)
+    if fert_buy:
+        cost += fert_buy * 100  # FERTILIZER unit price proxy (not ledger-derived)
+    terminal_value = revenue - cost
+    # "land" = board tiles used (max 100); distinct from shed_peak (lifetime
+    # units produced), which is NOT a simultaneous-inventory bound. Land is the
+    # real capacity that E5 (BUY_LAND) can relax.
+    tile_count = sum(p.get("crops", {}).values())
+    slack = {"action": 4000 - actions, "land": 100 - tile_count,
+             "market": 7200 - len(p.get("crops", {})),
+             "cash": STARTING_MONEY - cost}
+    binding = min(slack, key=lambda k: slack[k])
+    shared = {}
+    if wheat_buy:
+        shared["WHEAT"] = wheat_price_path(wheat_buy).value["path"]
+    if fert_buy:
+        shared["FERTILIZER"] = [100] * fert_buy
+    return {"binding_constraint": binding, "clearable_revenue": revenue,
+            "clearable_revenue_per_tile": revenue / max(1, shed_peak),
+            "clearable_revenue_per_action": revenue / max(1, actions),
+            "shared_procurement_cost_path": shared, "terminal_value": terminal_value,
+            "shed_peak": shed_peak, "latest_commitment_day": p.get("latest_commitment_day", 1)}
 

@@ -1,0 +1,112 @@
+"""E4 L2b param_grid (BLUEPRINT E4 / MODELING C.3 step 5).
+
+Offline joint search over integer crop counts, wheat make-or-buy, hired hands and
+fertilizer purchase. Animal candidates are enumerated but PRUNED at the consumption
+gate: animal ledger rows are usage=score_only, so their numbers cannot enter
+param_grid (BLUEPRINT §13 red line 2 / MODELING 3.5). The competitive multi-hand
+animal loop is therefore deferred (see §14.3).
+
+Every candidate's ledger-derived numeric inputs MUST pass can_enter_param_grid
+before entering the grid (red line 2). Only QUOTA rows (absorption_grid_row,
+crop_price_path, wheat_price_path) are produced here; the score_only screening
+absorption_row is never used.
+"""
+from itertools import product
+
+from src.agent.consumption import can_enter_param_grid
+from src.agent.ledger.core import (
+    absorption_grid_row, wheat_price_path, crop_price_path, score_candidate,
+)
+from src.agent.constants import CROPS, SHOPS
+
+
+# Crops in E4 scope: only those with a pinned ledger price formula (WHEAT, CARROT).
+# TOMATO/STRAWBERRY/MELON need their MARKET_PARAMS added to core._MARKET first.
+_E4_CROPS = [c for c in CROPS if c in ("WHEAT", "CARROT")]
+_FULL_UNLOCK_SHOPS = list(SHOPS.keys())
+
+
+def grid_ranges():
+    """Small integer ranges for the offline cartesian grid (MODELING 5.1:
+    5-10 archetypes; keep N_candidates small for fast, deterministic scoring)."""
+    return {
+        "WHEAT": [16, 20, 24],
+        "CARROT": [4, 8],
+        "hands": [0, 1, 2],
+        "wheat_buy": [0, 20, 40],
+        "fert_buy": [0, 10, 20],
+        "animals": [0, 1],   # GOOSE headcount; net-negative w/ 1 farmer -> pruned
+    }
+
+
+def _point_to_params(pt):
+    crops = {c: pt[c] for c in _E4_CROPS if pt[c] > 0}
+    params = {
+        "crops": crops,
+        "hands": pt["hands"],
+        "wheat_buy": pt["wheat_buy"],
+        "fert_buy": pt["fert_buy"],
+        "seed_cost": sum(CROPS[c]["seed"] * n for c, n in crops.items()),
+        "latest_commitment_day": 1,
+    }
+    if pt.get("animals", 0) > 0:
+        params["animals"] = {"GOOSE": pt["animals"]}
+    return params
+
+
+def _ledger_inputs(params):
+    """Ledger-derived QUOTA inputs that must clear the gate. No score_only rows."""
+    inputs = [absorption_grid_row("WHEAT", _FULL_UNLOCK_SHOPS, day=20),
+              absorption_grid_row("CARROT", _FULL_UNLOCK_SHOPS, day=20)]
+    if params["crops"].get("WHEAT"):
+        inputs.append(crop_price_path("WHEAT", params["crops"]["WHEAT"]))
+    if params["crops"].get("CARROT"):
+        inputs.append(crop_price_path("CARROT", params["crops"]["CARROT"]))
+    if params["wheat_buy"] > 0:
+        inputs.append(wheat_price_path(params["wheat_buy"]))
+    return inputs
+
+
+class _Candidate:
+    def __init__(self, params):
+        self.params = params
+
+
+def build_param_grid():
+    """Enumerate candidates, gate every ledger input, score, select winner.
+
+    Returns a dict with: candidates (all, with gated flag + prune_reason),
+    feasible (gated & scored), winner (max terminal_value among feasible),
+    baseline_terminal_value (E2 L1 scaffold).
+    """
+    ranges = grid_ranges()
+    keys = _E4_CROPS + ["hands", "wheat_buy", "fert_buy", "animals"]
+    candidates = []
+    for combo in product(*[ranges[k] for k in keys]):
+        pt = dict(zip(keys, combo))
+        params = _point_to_params(pt)
+        # Animals use a score_only ledger row -> cannot enter param_grid -> prune.
+        if params.get("animals"):
+            candidates.append({"params": params, "gated": False,
+                               "prune_reason": "animal row is score_only",
+                               "score": None})
+            continue
+        inputs = _ledger_inputs(params)
+        gated = all(can_enter_param_grid(v) for v in inputs)
+        score = score_candidate(_Candidate(params)) if gated else None
+        candidates.append({"params": params, "gated": gated,
+                           "prune_reason": "" if gated else "gate rejected input",
+                           "score": score})
+    feasible = [c for c in candidates if c["gated"] and c["score"] is not None]
+    winner = max(feasible, key=lambda c: c["score"]["terminal_value"]) if feasible else None
+    baseline = score_candidate(_Candidate(_baseline_params()))
+    return {"candidates": candidates, "feasible": feasible, "winner": winner,
+            "baseline_terminal_value": baseline["terminal_value"]}
+
+
+def _baseline_params():
+    """E2 L1 baseline: 16 WHEAT + 4 CARROT (BLUEPRINT A.1 / §10)."""
+    return {"crops": {"WHEAT": 16, "CARROT": 4}, "hands": 0,
+            "wheat_buy": 0, "fert_buy": 0,
+            "seed_cost": 16 * CROPS["WHEAT"]["seed"] + 4 * CROPS["CARROT"]["seed"],
+            "latest_commitment_day": 1}
