@@ -159,6 +159,10 @@ def score_candidate(c, opp_intervals=None):
 
     binding = min(slack, key=lambda k: slack[k])
     shared = {}
+    # Opponent net BUY per product, in units removed from shared market
+    # inventory. Captured here so our OWN procurement paths below can start from
+    # the opponent-adjusted inventory instead of discarding the signal.
+    opp_net_buy = {}
     if opp_intervals:
         for prod, lv in opp_intervals.items():
             # Defensive: opponent intervals may cover products that have no pinned
@@ -167,15 +171,31 @@ def score_candidate(c, opp_intervals=None):
             if prod not in _MARKET:
                 continue
             qb, qs = lv.value["Q_buy_opp"], lv.value["Q_sell_opp"]
-            net = (qb[0] + qb[1]) / 2 - (qs[0] + qs[1]) / 2   # +buy / -sell raises our price
-            path = crop_price_path(prod, 1, I0=_MARKET[prod]["I0"] + int(net))
+            net = (qb[0] + qb[1]) / 2 - (qs[0] + qs[1]) / 2   # >0 = opponent net buyer
+            # A net BUY removes units from the shared pool (kaggriculture.py:648),
+            # and price_for decreases in inventory below I0, so the effective
+            # inventory must go DOWN for our price to go UP.
+            opp_net_buy[prod] = int(net)
+            path = crop_price_path(prod, 1, I0=_MARKET[prod]["I0"] - int(net))
             if path is None:
                 continue
             shared[prod] = path.value["path"]
+    # Our own procurement is priced from the opponent-adjusted inventory: MERGE
+    # both signals rather than letting our own quantity overwrite the opponent
+    # one (the overwrite silently dropped the opponent path in exactly the case
+    # where shared-pool competition matters most).
     if wheat_buy:
-        shared["WHEAT"] = wheat_price_path(wheat_buy).value["path"]
+        i0 = _MARKET["WHEAT"]["I0"] - opp_net_buy.get("WHEAT", 0)
+        shared["WHEAT"] = wheat_price_path(wheat_buy, I0=i0).value["path"]
     if fert_buy:
-        shared["FERTILIZER"] = [100] * fert_buy
+        i0 = _MARKET.get("FERTILIZER", {}).get("I0", 0) - opp_net_buy.get("FERTILIZER", 0)
+        fp = crop_price_path("FERTILIZER", fert_buy, I0=i0)
+        # Fall back to the flat unit proxy when no pinned formula exists. NOTE:
+        # the `cost` term above still uses the flat 100 proxy on purpose -- that
+        # number feeds terminal_value/param_grid, and repricing it here would
+        # move the reward, which is out of E6 scope.
+        shared["FERTILIZER"] = (fp.value["path"] if fp is not None
+                                else [100] * fert_buy)
     return {"binding_constraint": binding, "clearable_revenue": revenue,
             "clearable_revenue_per_tile": revenue / max(1, shed_peak),
             "clearable_revenue_per_action": revenue / max(1, actions),

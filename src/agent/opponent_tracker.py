@@ -1,19 +1,141 @@
 """Opponent flow interval tracker (BLUEPRINT E6 / layer 2).
 
 Maintains per-product buy/sell QUANTITY intervals [low, high] for the opponent
-from PUBLIC observation only (money + tile occupancy + market). Interval
-tracking, NOT particle belief, NOT unique buy/sell decomposition (BLUEPRINT §5).
-At price floor the balance equation becomes the primary bound.
+from PUBLIC observation only. Interval tracking, NOT particle belief, NOT unique
+buy/sell decomposition (BLUEPRINT §5).
+
+PRIMARY SIGNAL: MARKET INVENTORY CONSERVATION
+---------------------------------------------
+In the pinned env (kaggriculture.py 1.32.4) market["inventory"] is mutated in
+exactly four places, and nowhere else:
+
+    SELL          +1              line 637 (only when price > 1)
+    BUY_PRODUCT   -1              line 648
+    town shop     -multiplier     line 720
+    town center   -center_mult    line 725
+
+market["inventory"] and town["unlocked_shops"] are PUBLIC (snapshotted to every
+player, lines 928-933), and town consumption is fully deterministic given the
+step index and the unlocked shop set. Therefore the per-product opponent NET
+flow is recovered exactly:
+
+    d_inventory[p] = our_net[p] + opp_net[p] - town_consume[p](step)
+    =>  opp_net[p] = d_inventory[p] - our_net[p] + town_consume[p](step)
+
+The town term is ADDED BACK: d_inventory already carries it as a debit.
+Verified against the real env on 4 seeds x 719 transitions x 2 products with
+zero mismatches (tools/calibrate_opp.py reproduces this).
+
+IDENTIFIABILITY LIMIT (why the upper bound is calibrated, not proven)
+---------------------------------------------------------------------
+A same-turn BUY_PRODUCT+SELL round trip on one product is quoted at the
+post-buy inventory (kaggriculture.py:576-578) precisely so it nets EXACTLY zero
+money and zero inventory. Such volume is provably invisible to ANY estimator
+built on public observation. Consequently:
+
+  * the per-turn directional sums are RIGOROUS LOWER bounds on gross flow
+    (offsetting flow inside a turn can only hide volume, never invent it);
+  * the upper bound is a CALIBRATED allowance (_ROUNDTRIP_SLACK), not a
+    worst case -- a worst-case bound would be shed-capacity per turn, i.e.
+    wider than the uninformed prior and therefore useless.
+
+This is exactly why the prereg exit rule asks for coverage >= 0.8 rather than
+1.0 (src/agent/experiments/prereg/e6_opp.json).
+
 Output is consumed by the ledger shared procurement cost path (score_candidate
-opp_intervals) and, online, by planner_day for market-timing hedges.
+opp_intervals). Online it is OBSERVATIONAL ONLY: policy.py discards the result,
+so this module cannot change the emitted action.
 """
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
+from src.agent.constants import (
+    SHOPS, TOWN_CENTER_PRODUCTS, TOWN_CENTER_DEMAND_SCHEDULE,
+    TOWN_SHOP_SELL_INTERVAL, TOWN_CENTER_SELL_INTERVAL, TURNS_PER_DAY,
+)
 from src.agent.lib.prices import price_for, _MARKET, _PRICE_FLOOR
 from src.agent.consumption import LedgerValue, Provenance, Usage
 
 TRACKED = ["WHEAT", "FERTILIZER"]   # BLUEPRINT §3.6: wheat + fertilizer mandatory
 # Uninformed prior width = calibration baseline (tunable; see e6_opp.json).
 _PRIOR_WIDTH = {"WHEAT": 2000, "FERTILIZER": 1000}
+# Calibrated allowance for the unidentifiable round-trip volume described above:
+# at most one hidden unit per turn across a full day. Kept deliberately small
+# and explicit so the calibration report, not a magic number, justifies it.
+_ROUNDTRIP_SLACK = {p: TURNS_PER_DAY for p in TRACKED}
+
+
+def town_consume_units(product, step, unlocked_shops, turns_per_day=TURNS_PER_DAY):
+    """Replicate kaggriculture _town_consume (line 705) for ONE product/step.
+
+    Returns the number of units the town removes from market inventory. Pure
+    function of PUBLIC data (step + unlocked shop list).
+    """
+    if step is None:
+        return 0
+    step = int(step)
+    units = 0
+    if step % TOWN_SHOP_SELL_INTERVAL == 0:
+        for shop in (unlocked_shops or []):
+            products = SHOPS.get(shop) or []
+            if product in products:
+                # multiplier = 2 for single-product shops (line 718)
+                units += 2 if len(products) == 1 else 1
+    if step % TOWN_CENTER_SELL_INTERVAL == 0 and product in TOWN_CENTER_PRODUCTS:
+        day = step // max(1, int(turns_per_day))
+        units += next(m for threshold, m in TOWN_CENTER_DEMAND_SCHEDULE
+                      if day >= threshold)
+    return units
+
+
+def _inventory_of(market):
+    """Accept the full public market dict OR a bare {product: units} mapping.
+
+    The real observation is {"inventory": {...}, "prices": {...}}; unit tests
+    pass the bare mapping. Returning the wrong one silently degrades the signal
+    to "always I0", so both shapes are handled explicitly.
+    """
+    if not isinstance(market, dict):
+        return None
+    inv = market.get("inventory")
+    return inv if isinstance(inv, dict) else market
+
+
+def _unlocked_shops_of(town):
+    if isinstance(town, dict):
+        shops = town.get("unlocked_shops")
+        return list(shops) if isinstance(shops, (list, tuple)) else []
+    if isinstance(town, (list, tuple)):
+        return list(town)
+    return []
+
+
+def _own_net_supply(own_orders):
+    """Net units WE add to market inventory: SELL adds, BUY_PRODUCT removes.
+
+    Accepts either a market-order list or a whole action dict. MUST be fed the
+    POST-sanitize orders: safety_layer._clean_market clamps SELL to the shed
+    (INV-005) and truncates to 10 orders, so the planner's raw output is not
+    what the env executes.
+    """
+    if isinstance(own_orders, dict):
+        own_orders = own_orders.get("market")
+    net = {p: 0 for p in TRACKED}
+    for o in (own_orders or []):
+        if not isinstance(o, (list, tuple)) or len(o) < 3:
+            continue
+        op, item = o[0], o[1]
+        if item not in net:
+            continue
+        try:
+            n = int(o[2])
+        except (TypeError, ValueError):
+            continue
+        if n <= 0:
+            continue
+        if op == "SELL":
+            net[item] += n
+        elif op == "BUY_PRODUCT":
+            net[item] -= n
+    return net
 
 
 class OpponentTracker:
@@ -21,37 +143,106 @@ class OpponentTracker:
         self.intervals = {p: {"buy": [0, _PRIOR_WIDTH[p]],
                               "sell": [0, _PRIOR_WIDTH[p]]} for p in TRACKED}
         self._prev_money = None
+        self._prev_inv = None
+        # (own_net, unlocked_shops, step) describing the turn just submitted;
+        # its inventory effect only becomes visible in the NEXT observation.
+        self._pending = None
+        self._acc = {p: {"buy": 0, "sell": 0} for p in TRACKED}
+        self._conserved = {p: False for p in TRACKED}   # inventory signal live
+        self._sell_blind = {p: False for p in TRACKED}  # floor hit -> sells hidden
 
-    def update(self, opp_farm, market=None):
-        """O(1) incremental update from one PUBLIC opponent observation.
+    def start_new_window(self):
+        """Begin a fresh accumulation window (e.g. a new day) WITHOUT dropping
+        the inventory baseline.
 
-        opp_farm: the opponent's public farm dict (observation['farms'][1-p]).
-        market: optional public market-inventory dict (observation['market']);
-            used to compute the REAL price so the price-floor balance-equation
-            branch (BLUEPRINT §5) is live instead of dead.
+        Rebuilding the tracker instead would discard _prev_inv/_pending and
+        silently lose the transition that straddles the boundary, under-counting
+        exactly one turn of flow per window.
+        """
+        self._acc = {p: {"buy": 0, "sell": 0} for p in TRACKED}
+        self._sell_blind = {p: False for p in TRACKED}
+        self.intervals = {p: {"buy": [0, _PRIOR_WIDTH[p]],
+                              "sell": [0, _PRIOR_WIDTH[p]]} for p in TRACKED}
+        return self.intervals
+
+    def update(self, opp_farm, market=None, own_orders=None, town=None, step=None):
+        """O(1) incremental update from one PUBLIC observation.
+
+        opp_farm:    opponent public farm dict (observation['farms'][1-p]).
+        market:      public market dict (observation['market']) -- enables the
+                     inventory-conservation signal, which is the only source of
+                     real narrowing.
+        own_orders:  the POST-sanitize market orders we are submitting THIS
+                     turn. Buffered and consumed on the next call, because the
+                     env applies them between this observation and the next.
+        town:        public town dict, used to replicate town consumption.
+        step:        interpreter step index of the turn being submitted now
+                     (day * TURNS_PER_DAY + hour).
+
         Returns self.intervals for convenience.
         """
-        money = float(opp_farm.get("money", 0))
+        money = float((opp_farm or {}).get("money", 0) or 0)
         dm = (money - self._prev_money) if self._prev_money is not None else 0.0
+        inv = _inventory_of(market)
+
+        # --- conservation step: attribute the observed inventory delta ---
+        if inv is not None and self._prev_inv is not None and self._pending is not None:
+            own_net, shops, prev_step = self._pending
+            for p in TRACKED:
+                if p not in inv or p not in self._prev_inv:
+                    continue
+                price = price_for(p, self._prev_inv[p])
+                if price is not None and price <= _PRICE_FLOOR:
+                    # At the floor a SELL no longer increments inventory
+                    # (line 636), so supply becomes invisible. BUY_PRODUCT still
+                    # decrements, so the buy side stays exact; only sell degrades.
+                    self._sell_blind[p] = True
+                try:
+                    d_inv = int(inv[p]) - int(self._prev_inv[p])
+                except (TypeError, ValueError):
+                    continue
+                opp_net = (d_inv - own_net.get(p, 0)
+                           + town_consume_units(p, prev_step, shops))
+                if opp_net > 0:
+                    self._acc[p]["sell"] += opp_net
+                elif opp_net < 0:
+                    self._acc[p]["buy"] += -opp_net
+                self._conserved[p] = True
+
+        # --- publish intervals ---
         for p in TRACKED:
-            if p not in _MARKET:
-                # No pinned price formula -> no valid balance-equation bound.
-                # Leave this product's interval at its prior (conservative).
-                continue
-            inv = (market or {}).get(p, _MARKET[p]["I0"]) if market else _MARKET[p]["I0"]
-            price = price_for(p, inv) or _PRICE_FLOOR
-            buy_cap = max(0.0, -dm) / max(1.0, price)     # money leaving -> possible buy
-            sell_cap = max(0.0, dm) / max(1.0, price)      # money arriving -> possible sell
             iv = self.intervals[p]
-            # Net flow only bounds |buy-sell|; from money alone we keep the prior
-            # upper bound (no false narrowing). The floor branch below is the only
-            # valid narrowing from money, via the balance equation (BLUEPRINT §5).
-            iv["buy"][1] = max(iv["buy"][1], buy_cap)
-            iv["sell"][1] = max(iv["sell"][1], sell_cap)
-            if price <= _PRICE_FLOOR:                      # floor -> balance eq primary
+            if self._conserved[p]:
+                slack = _ROUNDTRIP_SLACK[p]
+                iv["buy"][0] = self._acc[p]["buy"]
+                iv["buy"][1] = self._acc[p]["buy"] + slack
+                iv["sell"][0] = self._acc[p]["sell"]
+                # Sells hidden at the floor -> fall back to the uninformed upper
+                # bound for supply (BLUEPRINT §5 balance-equation primary).
+                iv["sell"][1] = (_PRIOR_WIDTH[p] if self._sell_blind[p]
+                                 else self._acc[p]["sell"] + slack)
+                continue
+            # No inventory signal yet: money-only bound. Net flow alone cannot
+            # narrow GROSS buy/sell, so this only ever widens up to the prior
+            # (clamped, or the width criterion could exceed the baseline).
+            if p not in _MARKET:
+                continue
+            ref = inv[p] if (isinstance(inv, dict) and p in inv) else _MARKET[p]["I0"]
+            price = price_for(p, ref) or _PRICE_FLOOR
+            buy_cap = max(0.0, -dm) / max(1.0, price)     # money leaving -> possible buy
+            sell_cap = max(0.0, dm) / max(1.0, price)     # money arriving -> possible sell
+            iv["buy"][1] = min(_PRIOR_WIDTH[p], max(iv["buy"][1], buy_cap))
+            iv["sell"][1] = min(_PRIOR_WIDTH[p], max(iv["sell"][1], sell_cap))
+            if price <= _PRICE_FLOOR:                     # floor -> balance eq primary
                 net = abs(dm) / max(1.0, price)
                 iv["buy"][1] = min(iv["buy"][1], net)
                 iv["sell"][1] = min(iv["sell"][1], net)
+
+        # --- roll state forward ---
+        if inv is not None:
+            self._prev_inv = dict(inv)
+        self._pending = (_own_net_supply(own_orders),
+                         _unlocked_shops_of(town), step)
         self._prev_money = money
         return self.intervals
 

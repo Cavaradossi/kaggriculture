@@ -17,10 +17,32 @@ from src.agent.scheduler_turn import build_turn_actions
 from src.agent.market_planner import build_market_orders
 from src.agent.safety_layer import sanitize
 from src.agent.consumption import CapabilityProfile
+from src.agent.constants import TURNS_PER_DAY
 import json
 import os
 
 _PROFILE = None
+# E6 opponent trackers, keyed by player index. Module scope (not per-call) so the
+# inventory-conservation signal can actually accumulate across turns; keyed by
+# player because self-play runs BOTH seats through this same function.
+_TRACKERS = {}
+
+
+def _tracker_for(player, step):
+    """Persistent per-player OpponentTracker, reset at episode start.
+
+    A new episode is detected by the step counter restarting or moving
+    backwards, which also keeps repeated in-process runs (self-play harnesses,
+    tests) from leaking belief state between episodes.
+    """
+    from src.agent.opponent_tracker import OpponentTracker
+    entry = _TRACKERS.get(player)
+    if entry is None or step is None or step <= 0 or step <= entry[0]:
+        entry = [-1 if step is None else int(step), OpponentTracker()]
+        _TRACKERS[player] = entry
+    else:
+        entry[0] = int(step)
+    return entry[1]
 
 
 def _caps_path():
@@ -61,24 +83,45 @@ def _load_budget():
         return {"cash_reserve": 0.0, "shed_buffer": 10, "shed_warn_threshold": 90}
 
 
+def _track_opponent(observation, state, action):
+    """E6: update opponent flow intervals from the PUBLIC observation.
+
+    Runs AFTER sanitize on purpose: safety_layer._clean_market rewrites the
+    market orders (SELL clamped to shed, list truncated), and the
+    inventory-conservation signal must subtract what the env will ACTUALLY
+    execute, not what the planner proposed.
+
+    Observational only -- nothing downstream reads the intervals, so a failure
+    here must never cost a live turn. Errors are contained online and surfaced
+    everywhere else so tests cannot go false-green.
+    """
+    try:
+        if not isinstance(observation, dict):
+            return
+        farms = observation.get("farms") or []
+        opp_idx = 1 - state.player
+        opp_public = farms[opp_idx] if 0 <= opp_idx < len(farms) else {}
+        # The env reads its step counter as day*turnsPerDay + hour
+        # (kaggriculture.py:887,926-927); both fields are public.
+        step = (int(observation.get("day", 0)) * TURNS_PER_DAY
+                + int(observation.get("hour", 0)))
+        _tracker_for(state.player, step).update(
+            opp_public or {},
+            market=observation.get("market"),
+            own_orders=action.get("market"),
+            town=observation.get("town"),
+            step=step,
+        )
+    except Exception:
+        if get_run_mode() != RunMode.ONLINE:
+            raise
+
+
 def agent(observation, configuration):
     # ONLINE: never raise; deterministic fallback to PASS (INV-001/015).
     # Other modes: surface the exception instead of masking it as a false green.
-    from src.agent.opponent_tracker import OpponentTracker
-    _TRACKER = None
-    def _tracker():
-        nonlocal _TRACKER
-        if _TRACKER is None:
-            _TRACKER = OpponentTracker()
-        return _TRACKER
-
     try:
         state = GameState(observation)
-        # E6: track opponent flow intervals from the public observation. Must run
-        # after state is built because state.player is needed for the opponent index.
-        opp_idx = 1 - state.player
-        opp_public = (observation.get("farms") or [])[opp_idx] if isinstance(observation, dict) else {}
-        _tracker().update(opp_public or {})
         plan = decide(state)
         profile = _profile()
         budget = _load_budget()
@@ -89,7 +132,9 @@ def agent(observation, configuration):
             "hands": unit_actions[1:] if len(unit_actions) > 1 else [],
             "market": market,
         }
-        return sanitize(action, state)
+        action = sanitize(action, state)
+        _track_opponent(observation, state, action)
+        return action
     except Exception:
         if get_run_mode() == RunMode.ONLINE:
             return empty_action()
