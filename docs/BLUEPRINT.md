@@ -269,9 +269,10 @@ tests/
 - [x] E2：shed 不等式 `projected_shed + inbound + feed_reserve <= capacity − buffer` 生效（90 为预警阈值）
 - [x] 消费门禁：`can_score` / `can_enter_param_grid` 双接口按 T3 全部用例通过
 - [x] RunMode 打包为 ONLINE（零 assert）
-- [ ] `AGENTS.md` / `SUBMISSIONS.md` / `SUBMIT_CHECKLIST` 模板就位
+- [x] `AGENTS.md` / `SUBMISSIONS.md` / `SUBMIT_CHECKLIST` 模板就位
 - [x] E3 前：`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` verified 并重建账本行（与 `CAP_ONGOING_FERT_CAP` 一并）
 - [x] E3 后：`goose_pen` archetype 可跑、T5(E2E-003/004/005) 全绿、相对 `baseline/v0.1` 竞争回归不劣化（预注册边界判定） 机制：goose 单 farmer 实测净负（~68，远低于 3500），故 `budget.json` 默认 `animals.enable=false`，出货走纯作物、`baseline/v0.1` 不变；按 §14 回退纯作物，goose 不进候选网格（PREREG.status=runnable-but-net-negative）。竞争动物 archetype 留 E4。
 - [x] E4 前：`CAP_TOWN_BOUNDARY` verified 并重建吸收行
 - [x] E4 后：L2b `param_grid` 已建（`src/agent/ledger/param_grid.py`）；每个入网格候选通过 `can_enter_param_grid`；胜出候选 `WHEAT16+CARROT8+fert10` 相对 `baseline/v0.1`（16+4）满足预注册非回归边界（`experiments/prereg/e4_l2b.json`，uplift_boundary_pct=0.0）；动物候选因 `score_only` 账本行在消费门禁被剪除（162/324），竞争多 hand 动物循环按 §14.3 推迟；T2 `test_param_grid.py` 全绿
+- [x] E5 后：`BUY_LAND` 已接 live 管线（`planner_day` 消费 `param_grid` 赢家、`buy_land` 按种子后余钱封顶、`market_planner` 按 `plan['plant_caps']` 补种 WHEAT、`scheduler_turn` 在解锁 tile 自动种植；新象限无杂草）；新增可清算利润 > 累计地价（账本口径，`experiments/prereg/e5_land.json` 退出判据）；T4 不变量全绿、reward 相对 E4 基线提升（实测 seed0 reward=5241 > E4 基线 ~4000）；`tests/t2_ledger/test_e5_land.py` + `tests/t4_e2e` 全绿（27 passed，commit `169b33a`）
 - [ ] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记
