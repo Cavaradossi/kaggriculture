@@ -1,11 +1,31 @@
+import json
 import os
 
-from src.agent.capability import CAP_ID
+import pytest
+
+from src.agent.capability import CAP_ID, ENV_VERSION, SOURCE_HASH
+from src.agent.constants import SHED_CAPACITY
 from src.agent.market_planner import build_market_orders as build_market
+from src.agent.state_parser import GameState
 
 
 from src.agent.consumption import (LedgerValue, Provenance, Usage,
                                     can_score, can_enter_param_grid, CapabilityProfile)
+
+
+CAPS_PATH = os.path.abspath(os.path.join(
+    os.path.dirname(__file__), "..", "..", "src", "agent", "params", "caps.json"))
+
+
+def _caps_doc():
+    with open(CAPS_PATH) as f:
+        return json.load(f)
+
+
+def _write_caps(tmp_path, doc):
+    p = tmp_path / "caps.json"
+    p.write_text(json.dumps(doc) if not isinstance(doc, str) else doc)
+    return str(p)
 
 def test_cap002_score_only():
     v = LedgerValue(1.0, Provenance.LEDGER, Usage.SCORE)
@@ -28,23 +48,137 @@ def test_profile_parses_capabilities():
     # CONS-001 regression: CapabilityProfile must read the nested "capabilities"
     # block. Otherwise is_consumable() returns False for every cap and the agent
     # silently stops buying seeds (the E1 false green).
-    here = os.path.dirname(__file__)
-    path = os.path.abspath(os.path.join(here, "..", "..", "src", "agent", "params", "caps.json"))
-    prof = CapabilityProfile(path)
+    prof = CapabilityProfile(CAPS_PATH)
     assert prof.is_consumable(CAP_ID.BUY_USE_ORDER.value) is True
     assert prof.is_consumable(CAP_ID.HIRE_TIMING.value) is True
     assert prof.is_consumable("DOES_NOT_EXIST") is False
 
 
-def _stub_state(seeds, money):
-    class _S:
-        def seeds(self):
-            return seeds
-        def money(self):
-            return money
-        def shed(self):
-            return {}
-    return _S()
+# --- CAP-005: version_specific hash match / mismatch ------------------------
+# Every entry in the shipped caps.json is state=version_specific, so the whole
+# capability set hangs off one hash comparison. This is the gate that was
+# supposed to catch the 1.32.4 -> 1.32.6 drift and had no test at all.
+
+def test_cap005_shipped_caps_are_pinned_to_the_code_constants():
+    # THE drift gate. If the engine pin moves and caps.json is not re-derived,
+    # every version_specific cap silently stops being consumable and the agent
+    # quietly degrades instead of failing loudly.
+    doc = _caps_doc()
+    assert doc["env_version"] == ENV_VERSION, (
+        f"caps.json pins {doc['env_version']!r} but capability.py pins "
+        f"{ENV_VERSION!r} -- re-derive caps.json, do not edit the constant")
+    assert doc["source_hash"] == SOURCE_HASH, (
+        "caps.json source_hash is stale -- run tools/pin_env.py and re-derive")
+
+
+def test_cap005_every_shipped_cap_is_consumable_under_a_matching_pin():
+    prof = CapabilityProfile(CAPS_PATH)
+    caps = _caps_doc()["capabilities"]
+    assert caps, "caps.json has no capabilities"
+    for cap_id in caps:
+        assert prof.is_consumable(cap_id) is True, cap_id
+
+
+@pytest.mark.parametrize("field, bad", [
+    ("env_version", "1.32.4"),
+    ("source_hash", "9741c0470a8db98a70644491d5121ae6295413343d1a08ef9fcee35e0b76f2c5"),
+])
+def test_cap005_a_mismatched_pin_revokes_every_version_specific_cap(tmp_path, field, bad):
+    # A version_specific cap under a foreign pin is unresolved, not verified.
+    # The mismatch values are the REAL previous pin, so this is the exact drift
+    # that shipped: 1.32.4 caps read by 1.32.6 code.
+    doc = _caps_doc()
+    doc[field] = bad
+    prof = CapabilityProfile(_write_caps(tmp_path, doc))
+    assert all(prof.is_consumable(c) is False for c in doc["capabilities"])
+
+
+def test_cap005_verified_survives_a_pin_mismatch(tmp_path):
+    # Only version_specific is pin-bound. A truly verified cap must NOT be
+    # revoked by a bump, otherwise every engine release would disarm the agent.
+    doc = _caps_doc()
+    doc["env_version"] = "0.0.0"
+    doc["source_hash"] = "deadbeef"
+    doc["capabilities"]["CAP_ALWAYS"] = {"state": "verified"}
+    prof = CapabilityProfile(_write_caps(tmp_path, doc))
+    assert prof.is_consumable("CAP_ALWAYS") is True
+    assert prof.is_consumable(CAP_ID.BUY_USE_ORDER.value) is False
+
+
+def test_cap005_per_entry_pin_overrides_the_file_pin(tmp_path):
+    # is_consumable falls back to the file-level pin only when the entry omits
+    # its own. An entry carrying a stale pin must still be revoked.
+    doc = _caps_doc()
+    doc["capabilities"]["CAP_STALE"] = {
+        "state": "version_specific", "env_version": "1.32.4", "source_hash": SOURCE_HASH}
+    prof = CapabilityProfile(_write_caps(tmp_path, doc))
+    assert prof.is_consumable("CAP_STALE") is False
+    assert prof.is_consumable(CAP_ID.BUY_USE_ORDER.value) is True
+
+
+# --- CAP-006: schema corruption must fail closed ----------------------------
+
+@pytest.mark.parametrize("doc", [
+    "{ this is not json",                      # unparseable
+    "[]",                                       # valid JSON, wrong root type
+    '"a string"',                               # valid JSON, wrong root type
+    json.dumps({"env_version": ENV_VERSION}),   # no capabilities block
+    json.dumps({"capabilities": []}),           # capabilities is not a mapping
+    json.dumps({"capabilities": {"CAP_X": "verified"}}),   # entry is not a mapping
+])
+def test_cap006_corrupt_caps_never_raise_and_grant_nothing(tmp_path, doc):
+    # Fail CLOSED, not loud: raising here propagates through policy._compose to
+    # agent(), which answers empty_action() on every turn of the episode -- 720
+    # PASSes and a [3000, 3000] false green. Refusing every cap keeps the unit
+    # layer alive while blocking gated spend.
+    prof = CapabilityProfile(_write_caps(tmp_path, doc))
+    assert prof.is_consumable(CAP_ID.BUY_USE_ORDER.value) is False
+    assert prof.is_consumable("CAP_X") is False
+
+
+def test_cap006_unknown_state_is_refused(tmp_path):
+    doc = _caps_doc()
+    doc["capabilities"]["CAP_WEIRD"] = {"state": "probably_fine"}
+    prof = CapabilityProfile(_write_caps(tmp_path, doc))
+    assert prof.is_consumable("CAP_WEIRD") is False
+
+
+def test_cap006_missing_file_grants_nothing():
+    prof = CapabilityProfile("/nonexistent/caps.json")
+    assert prof.is_consumable(CAP_ID.BUY_USE_ORDER.value) is False
+    assert prof.corrupt is False          # absent is not corrupt, just empty
+
+
+def test_cap006_corruption_is_observable(tmp_path):
+    assert CapabilityProfile(_write_caps(tmp_path, "{ nope")).corrupt is True
+    assert CapabilityProfile(CAPS_PATH).corrupt is False
+
+
+def test_cap006_a_corrupt_profile_still_produces_a_legal_turn(tmp_path):
+    # The fallback has to be usable, not merely non-raising: with no consumable
+    # cap the planner must still emit a well-formed (empty of gated buys) order
+    # list rather than blowing up the turn.
+    prof = CapabilityProfile(_write_caps(tmp_path, "{ nope"))
+    plan = {"bootstrap_day0": True, "sell_products": [], "plant_caps": {"WHEAT": 16}}
+    orders = build_market(_stub_state({"WHEAT": 0}, 3000), plan, _BUDGET, prof)
+    assert all(o[0] not in ("BUY_SEED", "HIRE") for o in orders), orders
+    assert all(isinstance(o, list) and o for o in orders), orders
+
+
+def _stub_state(seeds, money, shed=None, inventories=None):
+    """A real GameState, not a duck-type. The previous hand-rolled stub only
+    implemented seeds/money/shed and silently went stale whenever the planner
+    started reading another accessor (it broke on unit_positions()); building the
+    observation is barely longer and cannot drift."""
+    obs = {
+        "player": 0, "day": 0, "hour": 0, "step": 0,
+        "farms": [{"money": money, "tiles": [[None] * 10 for _ in range(10)],
+                   "unlocked_quadrants": ["NW"], "farmer": [4, 4], "hands": []}],
+        "private": {"shed": dict(shed or {}), "seeds": dict(seeds),
+                    "inventories": [dict(i) for i in (inventories or [{}])]},
+        "market": {}, "town": {},
+    }
+    return GameState(obs)
 
 
 def test_market_planner_respects_profile():
@@ -59,3 +193,88 @@ def test_market_planner_respects_profile():
     orders = build_market(_stub_state({"WHEAT": 0, "CARROT": 0}, 3000),
                           plan, {"cash_reserve": 0.0}, _BlockedProfile())
     assert all(o[0] != "BUY_SEED" for o in orders)
+
+
+# --- INV-004: the shed inequality must reach the EMITTED orders -------------
+# check_shed_inequality() was ledger-only until now: it was unit-tested in
+# t2_ledger but nothing consumed it, so a violation could not actually be
+# prevented. These tests pin the wiring, not the formula.
+
+_ANIMAL_PLAN = {
+    "bootstrap_day0": False,
+    "sell_products": [],
+    "enable_animals": True,
+    "animal_species": "GOOSE",
+    "plant_caps": {},
+}
+_BUDGET = {"cash_reserve": 0.0, "shed_buffer": 10, "shed_warn_threshold": 90}
+
+
+def _with_coop(state):
+    """Put an empty COOP on the board so the BUY_ANIMAL branch is reachable."""
+    state.farm["tiles"][0][0] = {"kind": "COOP"}
+    return state
+
+
+def test_inv004_blocks_buy_animal_when_shed_has_no_headroom():
+    # shed at capacity - buffer: one more inbound unit breaks the invariant.
+    shed = {"WHEAT": SHED_CAPACITY - _BUDGET["shed_buffer"]}
+    state = _with_coop(_stub_state({}, 5000, shed=shed))
+    orders = build_market(state, _ANIMAL_PLAN, _BUDGET, None)
+    assert all(o[0] != "BUY_ANIMAL" for o in orders), orders
+
+
+def test_inv004_allows_buy_animal_when_headroom_exists():
+    state = _with_coop(_stub_state({}, 5000, shed={"WHEAT": 5}))
+    orders = build_market(state, _ANIMAL_PLAN, _BUDGET, None)
+    assert ["BUY_ANIMAL", "GOOSE", 1] in orders, orders
+
+
+def test_inv004_counts_backpack_inbound_not_just_the_shed():
+    # The shed alone looks fine, but end-of-day _drop_inventories_to_shed will
+    # push these backpacks in and overflow gets silently DISCARDED. A shed-only
+    # check would wave the buy through; the invariant must not.
+    shed = {"WHEAT": 40}
+    packs = [{"CARROT": 30}, {"TOMATO": 20}]     # 40 + 50 = 90 = cap - buffer
+    state = _with_coop(_stub_state({}, 5000, shed=shed, inventories=packs))
+    orders = build_market(state, _ANIMAL_PLAN, _BUDGET, None)
+    assert all(o[0] != "BUY_ANIMAL" for o in orders), orders
+
+
+def test_inv004_credits_sells_that_precede_the_buy():
+    # _process_market walks the queue by index, so the SELL emitted first frees
+    # room before the BUY is quoted. A naive point check against the current
+    # shed would reject this buy; the sequential projection must accept it.
+    # (Not WHEAT: with animals on it is stripped from sell_products as feed.)
+    shed = {"TOMATO": SHED_CAPACITY - _BUDGET["shed_buffer"]}
+    plan = dict(_ANIMAL_PLAN, sell_products=["TOMATO"])
+    state = _with_coop(_stub_state({}, 5000, shed=shed))
+    orders = build_market(state, plan, _BUDGET, None)
+    ops = [o[0] for o in orders]
+    assert "BUY_ANIMAL" in ops, orders
+    assert ops.index("SELL") < ops.index("BUY_ANIMAL"), orders
+
+
+def test_inv004_proactive_flush_is_live_outside_the_animal_branch():
+    # Regression: the flush used to be nested under `enable_animals`, which is
+    # False in params/budget.json -- i.e. it never ran. With animals off and the
+    # shed over the warn threshold it must still liquidate.
+    shed = {"TOMATO": 95}
+    plan = {"bootstrap_day0": False, "sell_products": [], "plant_caps": {}}
+    orders = build_market(_stub_state({}, 100, shed=shed), plan, _BUDGET, None)
+    assert ["SELL", "TOMATO", 95] in orders, orders
+
+
+def test_inv004_flush_does_not_duplicate_an_existing_sell():
+    shed = {"TOMATO": 95}
+    plan = {"bootstrap_day0": False, "sell_products": ["TOMATO"], "plant_caps": {}}
+    orders = build_market(_stub_state({}, 100, shed=shed), plan, _BUDGET, None)
+    assert [o for o in orders if o[0] == "SELL"] == [["SELL", "TOMATO", 95]], orders
+
+
+def test_inv004_flush_never_liquidates_the_feed_reserve():
+    # WHEAT is goose feed; flushing it starves the animal and the loop yields 0.
+    state = _stub_state({}, 100, shed={"WHEAT": 95})
+    state.farm["tiles"][0][0] = {"kind": "COOP", "animal": "GOOSE"}
+    orders = build_market(state, _ANIMAL_PLAN, _BUDGET, None)
+    assert all(not (o[0] == "SELL" and o[1] == "WHEAT") for o in orders), orders

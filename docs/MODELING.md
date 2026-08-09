@@ -616,12 +616,16 @@ fallback:
 
 ### B.2 P1/P2 Gates
 
-P1：
+P1（每条须**显式指派到测试层**，否则等同未覆盖）：
 
-- `CAP_TOWN_BOUNDARY`：Market/Town 顺序、订单交错和 day10/day20 阶跃；
-- `CAP_OPP_FLOW_IDENTIFIABILITY`：安排己方连续若干回合零市场交易，用公开生产、town 消费、市场库存和余额变化测量对手净流量残差；价格触底时改以余额方程为主。该实验只标定区间宽度，不要求从可买可卖品中恢复唯一的买卖分解；
-- 作物生产次数、未 harvest 衰减及 fertilizer 生效边界；
-- 价格为 1 时的库存更新、Top-10 截断和异构订单交错。
+| # | Gate | 内容 | 指派层 | 守护测试 |
+|---|---|---|---|---|
+| 1 | `CAP_TOWN_BOUNDARY` | Market/Town 顺序、订单交错；**1.32.6 起 town center 为恒定速率，1.32.4 的 day10/day20 阶跃已随 `TOWN_CENTER_DEMAND_SCHEDULE` 删除**，改验「有放回解锁 → `unlocked_shops` 多重集」与 `center_interval=24` | T1 + T2 | `tests/t1_capability/test_cap_town_boundary.py`；`tests/t2_ledger/test_absorption.py` |
+| 2 | `CAP_OPP_FLOW_IDENTIFIABILITY` | 己方连续零市场交易，用公开生产、town 消费、市场库存与余额变化测对手净流量残差；价格触底改以余额方程为主。只标定区间宽度，不要求唯一买卖分解 | T2 | `tests/t2_ledger/test_e6_opp.py`；`tools/calibrate_opp.py`（B.4 实测） |
+| 3 | 作物生产次数、未 harvest 衰减、fertilizer 生效边界 | 一次性作物的 WATER 窗口 `[⌈max_yield_day/2⌉, max_yield_day]` 与 max_yield 截断；ongoing 作物的计划事件耗尽；fertilizer 三日窗口且**须当日浇水**方生效；连续 2 日未浇水成 WEED；过 `max_lifespan_step` 后每 2 步掉 1 单位直至 WEED | T1 | `tests/t1_capability/test_crop_lifecycle.py`（10 项，含引擎哈希门；5 个引擎变异全部被捕获） |
+| 4 | 价格为 1 时的库存更新、Top-10 截断、异构订单交错 | `price<=1` 的 SELL 不回吐市场库存；`INV-002` 按 `MAX_MARKET_ORDERS=10` 截断且**丢尾不丢头**；异构订单按 `_process_market` 逐 index 交错 | T0 + T2 | `tests/t0_contract/test_schema.py`（`INV-002` 4 项）；`tests/t2_ledger/test_e6_opp.py`（价格触底致盲卖方） |
+
+第 3 条为本轮新增（此前无任何测试触及作物衰减/施肥边界，属真实缺口而非登记遗漏）。第 4 条的 Top-10 截断此前只有一条 `len(market) <= 10` 的**空断言**（输入仅 2 单，恒真），已替换为真实截断/优先级/计数断言。
 
 P2：
 
@@ -630,23 +634,32 @@ P2：
 
 ### B.3 结果表
 
-本地已 pin PyPI wheel `kaggle-environments==1.32.4`。wheel 内 `kaggriculture.py` SHA-256 为 `9741c0470a8db98a70644491d5121ae6295413343d1a08ef9fcee35e0b76f2c5`，与 upstream commit `fa8a021ebf33802cc4f756568e5dd90e088933cf` 内容一致。已实际创建环境并完成双 `PASS` 720 回合（双方 `DONE`、reward 3000）；这证明本地运行链可用，但不证明 Kaggle 线上后台部署相同构建。下表的 `version_specific` 表示结论已由该源码哈希确定，升级 wheel 或线上指纹不匹配时必须回退为 `unresolved`。
+本地已 pin PyPI wheel `kaggle-environments==1.32.6`（wheel 发布于 2026-08-07T17:20:19Z）。wheel 内 `kaggriculture.py` SHA-256 为 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`，经 GitHub contents API 逐字节核对，与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394，2026-08-07T16:42:16Z）**内容完全一致**（39801 bytes）。已实际创建环境并完成 720 回合冒烟；这证明本地运行链可用，但不证明 Kaggle 线上后台部署相同构建。下表的 `version_specific` 表示结论已由该源码哈希确定，升级 wheel 或线上指纹不匹配时必须回退为 `unresolved`。
+
+**1.32.4 → 1.32.6 的引擎增量**（`compare fa8a021e...1fa13d78`，仅 2 个 commit 触及 `kaggriculture.py`，共 +56/−46 行）：
+
+1. `0528e46c`（#1392，2026-08-06）**允许从 LOCKED 的 shed 访问格执行 shed 动作** —— DROP/PLACE 的 shed 分支被移到 `tile == "LOCKED"` 卫语句（行 401）之前。
+2. `1fa13d78`（#1394，2026-08-07）**town 再平衡** —— ①删除 `TOWN_CENTER_DEMAND_SCHEDULE` 爬坡，town center 改为**恒定** 1/product/event；②`kaggriculture.json` 的 `townCenterSellInterval` 默认值 **12 → 24**（配合 `turnsPerDay=24`，即由每日 2 次降为每日 1 次）；③shops 改为**有放回抽取**（`unlocked_shops` 是多重集，重复解锁正常，上限 `MAX_SHOP_INSTANCES=8`），单品类店铺仍 ×2。
+
+②是本轮唯一的**经济量级**变化：town center 日吸收减半且不再随天数爬坡。实测健康局 seed0 reward 由 5241.0 降为 5135.0（−106，−2.0%，纯引擎侧差异，见 `tests/t6_stress/test_degrade.py`）。`constants.py:TOWN_CENTER_SELL_INTERVAL` 与 `ledger/absorption.py` 已按此重建（§3.4）。
+
+下表 13 行已于 2026-08-10 逐条对新哈希重新核对源码位置（1.32.4 时代的行号已全部失效并修正；`caps.json` 中原有的 `SELL-handler?` / `hire-handler?` / `blueprint §5 L132` 三个占位符已替换为实测行号）。
 
 | 环境版本 | 源码哈希 | Capability | 源码位置/结论 | 最小动作序列/seed | 实测 | 状态 | 日期 |
 |---|---|---|---|---|---|---|---|
-| 1.32.4 | `9741c047...f2c5` | `CAP_ACTION_SCHEMA` | `kaggriculture.json` action；解释器 890–916：三键 schema，缺省 farmer/hands/market 可安全退化；hands 长度不匹配仍须单独负例测试 | 环境创建 + 双 PASS 720 回合 | 合法 schema 可用，整局 DONE；非法边界未宣称已验证 | `version_specific` | 2026-08-06 |
-| 1.32.4 | `9741c047...f2c5` | `CAP_SELL_SOURCE` | `kaggriculture.py:629–638`：SELL 仅扣 shed，不读取单位背包；不足时该订单停止 | 源码分支 + 环境冒烟 | 与文档一致 | `version_specific` | 2026-08-06 |
-| 1.32.4 | `9741c047...f2c5` | `CAP_HIRE_TIMING` | `kaggriculture.py:510–518,548–555,912–916`：市场阶段生成 hand；本回合单位阶段已结束，下一回合可行动；每日清除 | 源码执行顺序 | 与文档一致 | `version_specific` | 2026-08-06 |
-| 1.32.4 | `9741c047...f2c5` | `CAP_SHED_ACCESS_CONCURRENCY` | `kaggriculture.py:510–518`：hand 可共享四个访问点，按占用数选点；单位动作按 farmer→hands 顺序执行 | 源码执行顺序 | 同格不构成互斥锁 | `version_specific` | 2026-08-06 |
-| 1.32.4 | `9741c047...f2c5` | `CAP_PLANT_ATOMICITY` | `kaggriculture.py:897–916`：同作物 PLANT 总需求超过现有 seeds 时，该作物本回合全部 PLANT 转 PASS | 源码执行顺序 | 全组原子失败 | `version_specific` | 2026-08-06 |
-| 1.32.4 | `9741c047...f2c5` | `CAP_BUY_USE_ORDER` | `kaggriculture.py:912–919`：单位动作先于市场；同回合买入 seed/product/animal 不能被该回合单位动作使用 | 源码执行顺序 | 不可同回合买后即用 | `version_specific` | 2026-08-06 |
-| 1.32.4 | `9741c047...f2c5` | `CAP_UNIT_INVENTORY_CAP` | `kaggriculture.py:278–290,342–358,390–415`：单位背包为无容量检查的字典；shed 单独受 100 限制 | 源码分支 | 当前版本无单位背包上限 | `version_specific` | 2026-08-06 |
-| 1.32.4 | `9741c047...f2c5` | `CAP_ONGOING_FERT_CAP` | `kaggriculture.py:767–780`：按计划事件计数；施肥且当日浇水时该次 +2，否则 +1；总 `yield_units` 截至 max_yield | 源码日终刷新 | 与正文模型一致 | `version_specific` | 2026-08-06 |
-| 1.32.4 | `9741c047...f2c5` | `CAP_ANIMAL_ECONOMY` | `kaggriculture.py:783–811`：base=1；fed+cared 日 bank +1；fed 的计划产出兑现 bank；max_held 截断；fertilizer 每日刷新不累积 | 源码日终刷新 | 与 §3.5 固定语义一致 | `version_specific` | 2026-08-06 |
-| 1.32.4 | `9741c047...f2c5` | `CAP_FEED_COST` | `kaggriculture.py:482–490`：从执行单位背包扣 1 wheat；shed wheat 需先 PICKUP | 源码分支 | 每次有效 FEED 消耗 1 | `version_specific` | 2026-08-06 |
-| 1.32.4 | `9741c047...f2c5` | `CAP_HARVEST_GRANULARITY` | `kaggriculture.py:390–415`：一次转移当前全部 yield_units 并清零；一次性作物随后移除 | 源码分支 | 作物/动物均全收 | `version_specific` | 2026-08-06 |
-| 1.32.4 | `9741c047...f2c5` | `CAP_TOWN_BOUNDARY` | `kaggriculture.py:710–725,845–868`：town consume 读 `town.unlocked_shops`；center 倍率经 `TOWN_CENTER_DEMAND_SCHEDULE`（day≥阈值）；shops 每 `townShopUnlockInterval`(3) 天解锁；`TOWN_CENTER_PRODUCTS` 排除 FERTILIZER | 源码分支 + E4 网格搜索（melon 候选因此可定，SHOPS 0 次出现） | 与 §3.4 一致；melon 不再受门禁阻断 | `version_specific` | 2026-08-06 |
-| 1.32.4 | `9741c047...f2c5` | `CAP_OPP_FLOW_IDENTIFIABILITY` | `kaggriculture.py:observation-schema + tools/calibrate_opp.py`：公开 obs（money/tiles/market）界定对手净流量；宽度在冻结 replay 上标定；价格触底时余额方程为主；同回合 BUY+SELL 公开信息下可证不可辨识 | `tools/calibrate_opp.py` 标定（4 seeds × 719 transitions × 2 products） | 上界可行、非唯一分解；实测见 B.4（E6） | `version_specific` | 2026-08-06 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_ACTION_SCHEMA` | `kaggriculture.py:901–905`：非 dict action → `{}`（PASS）；非 list hands → `[]`；三键 schema 缺省可安全退化；hands 长度不匹配仍须单独负例测试 | 环境创建 + 720 回合冒烟 | 合法 schema 可用，整局 DONE；非法边界未宣称已验证 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_SELL_SOURCE` | `kaggriculture.py:640–647`：`_commit_unit` 的 SELL 分支只扣 `private["shed"]`，不读单位背包；shed 不足返回 False 并终止该订单剩余量；`price<=1` 的卖出不回吐市场库存 | 源码分支 + 环境冒烟 | 与文档一致 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_HIRE_TIMING` | `kaggriculture.py:559–564,689–698,520–528`：HIRE 是市场阶段的原子单，在本回合单位阶段之后执行，故新 hand 下一回合才可行动；`cost = farmHandCostMult * _fib(hires_today)`；`hands`/`hires_today` 于 `_end_of_day` 清除 | 源码执行顺序 | 与文档一致 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_SHED_ACCESS_CONCURRENCY` | `kaggriculture.py:119–127,330–344,364–396,401,520–528`：四个访问点共享无互斥，`_spawn_hand` 仅按占用数与 NWSE 次序破平；单位动作按 farmer→hands 顺序执行。**1.32.6 变更**：DROP/PLACE 的 shed 路径已移到 `tile == "LOCKED"` 卫语句之前，故 LOCKED 访问格亦可存取 shed；PLACE 仍按 `shedCapacity` 余量截断 | 源码执行顺序 + 差分（`0528e46c`） | 同格不构成互斥锁；LOCKED 访问格可用 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_PLANT_ATOMICITY` | `kaggriculture.py:907–925`：先跨 farmer+hands 汇总同作物 PLANT 需求，超过现有 seeds 时该作物本回合全部 PLANT 转 PASS | 源码执行顺序 | 全组原子失败 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_BUY_USE_ORDER` | `kaggriculture.py:922–928`：单位动作（922–926）先于 `_process_market`（928）；同回合买入 seed/product/animal 不能被该回合单位动作使用 | 源码执行顺序 | 不可同回合买后即用 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_UNIT_INVENTORY_CAP` | `kaggriculture.py:279–297,649–673`：`_farmer_inventory`/`_inv_add` 为无容量检查的普通 dict；仅 shed 在 `_commit_unit` 受 100 限制 | 源码分支 | 当前版本无单位背包上限 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_ONGOING_FERT_CAP` | `kaggriculture.py:773–789`：按计划事件计数（`production_count > max_yield` 即跳过）；施肥且当日浇水时该次 +2，否则 +1；总 `yield_units` 截至 max_yield | 源码日终刷新 | 与正文模型一致 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_ANIMAL_ECONOMY` | `kaggriculture.py:808–820`：base=1；fed+cared 日 bank +1；fed 的计划产出兑现 bank；max_held 截断；fertilizer 每日刷新不累积 | 源码日终刷新 | 与 §3.5 固定语义一致 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_FEED_COST` | `kaggriculture.py:492–499`：经 `_inv_take` 从执行单位背包扣 1 wheat；shed wheat 需先 PICKUP；当日已喂则 no-op | 源码分支 | 每次有效 FEED 消耗 1 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_HARVEST_GRANULARITY` | `kaggriculture.py:433–460`：一次转移当前全部 yield_units 并清零；一次性作物随后移除；动物分支同构 | 源码分支 | 作物/动物均全收 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_TOWN_BOUNDARY` | `kaggriculture.py:715–736,847–878`：town consume 读 `town.unlocked_shops`（**多重集**）；center 每 `townCenterSellInterval`(**24**) 回合**恒定**移除 1/product（1.32.4 的 `TOWN_CENTER_DEMAND_SCHEDULE` 爬坡已删除）；shops 每 `townShopSellInterval`(4) 回合消费、单品类 ×2；每 `townShopUnlockInterval`(3) 天**有放回**解锁 1 个实例、上限 `MAX_SHOP_INSTANCES`(8)，故重复正常、不保证品类齐全；`TOWN_CENTER_PRODUCTS` 排除 FERTILIZER | 源码分支 + 差分（`1fa13d78`）+ E4 网格搜索 | 与重建后的 §3.4 一致；吸收行已按 `center_interval=24` 重建 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_OPP_FLOW_IDENTIFIABILITY` | `kaggriculture.py:observation-schema + tools/calibrate_opp.py`：公开 obs（money/tiles/market）界定对手净流量；宽度在冻结 replay 上标定；价格触底时余额方程为主；同回合 BUY+SELL 公开信息下可证不可辨识 | `tools/calibrate_opp.py` 标定（4 seeds × 719 transitions × 2 products） | 上界可行、非唯一分解；实测见 B.4（E6） | `version_specific` | 2026-08-10 |
 
 ### B.4 实验结果表（E4/E5/E6）
 
@@ -654,9 +667,9 @@ P2：
 
 | 实验 | 预注册 | 验证内容 | 关键指标 | 状态 | 来源 |
 |---|---|---|---|---|---|
-| E4（L2b `param_grid`） | `experiments/prereg/e4_l2b.json`（`uplift_boundary_pct=0.0`） | 胜出候选经 `can_enter_param_grid`；相对 `baseline/v0.1`（16+4）满足非回归边界；动物候选 `score_only` 账本行被消费门禁剪除（162/324），多 hand 动物循环按 §14.3 推迟 | 胜出 `WHEAT16+CARROT8+fert10`；`tests/t2_ledger/test_param_grid.py` 全绿 | done | BLUEPRINT §15 E4 后；`param_grid.py` |
-| E5（`BUY_LAND` live 管线） | `experiments/prereg/e5_land.json`（退出判据：可清算利润 > 累计地价） | `planner_day` 消费 `param_grid` 赢家、`buy_land` 按种子后余钱封顶、`market_planner` 补种 WHEAT、`scheduler_turn` 解锁 tile 自动种植；新象限无杂草 | seed0 reward = 5241 > E4 基线 ~4000；T4 不变量全绿；`tests/t2_ledger/test_e5_land.py` + `tests/t4_e2e` 全绿（27 passed，commit `169b33a`） | done | BLUEPRINT §15 E5 后 |
-| E6（对手流量追踪器） | `experiments/prereg/e6_opp.json`（`coverage_lower_bound=0.8`、`width_narrowing_factor=0.5`、`p99_update_budget_ms=1.0`） | 市场库存守恒信号 `opp_net = Δinventory − own_net + town_consume`；价格触底仅致盲卖方、买方精确；同回合 BUY+SELL 不可辨识 → 方向和为严格下界、上界取标定余量 `_ROUNDTRIP_SLACK` | 5752 次恒等式校验 0 失配；`tools/calibrate_opp.py` coverage=1.000、mean_interval_width=24.0（先验 1500，窄化 0.016）、p99_update=0.029ms、exact_on_nonzero=1.000(n=52)/mae=0.000；二阶验证 `reward_p0=5241.0` 不变、6 组配置动作指纹 SHA256 一致；`pytest` 67 passed（E6 时，当前 216） | done（观测性挂载，无下游消费者） | BLUEPRINT §15 E6 后；`opponent_tracker.py` |
+| E4（L2b `param_grid`） | `experiments/prereg/e4_l2b.json`（`uplift_boundary_pct=0.0`） | 胜出候选经 `can_enter_param_grid`；相对 `baseline/v0.1`（16+4）满足非回归边界；动物候选 `score_only` 账本行被消费门禁剪除（162/324），多 hand 动物循环按 §14.3 推迟 | 胜出 `WHEAT16+CARROT8+fert10`；`tests/t2_ledger/test_param_grid.py` 全绿 | 待重验（1.32.6 重建账本后） | BLUEPRINT §15 E4 后；`param_grid.py` |
+| E5（`BUY_LAND` live 管线） | `experiments/prereg/e5_land.json`（退出判据：可清算利润 > 累计地价） | `planner_day` 消费 `param_grid` 赢家、`buy_land` 按种子后余钱封顶、`market_planner` 补种 WHEAT、`scheduler_turn` 解锁 tile 自动种植；新象限无杂草 | seed0 reward = 5135 > E4 基线 ~4000（1.32.4 时为 5241）；T4 不变量全绿；`tests/t2_ledger/test_e5_land.py` + `tests/t4_e2e` 全绿（27 passed，commit `169b33a`） | 待重验（1.32.6 重建账本后） | BLUEPRINT §15 E5 后 |
+| E6（对手流量追踪器） | `experiments/prereg/e6_opp.json`（`coverage_lower_bound=0.8`、`width_narrowing_factor=0.5`、`p99_update_budget_ms=1.0`） | 市场库存守恒信号 `opp_net = Δinventory − own_net + town_consume`；价格触底仅致盲卖方、买方精确；同回合 BUY+SELL 不可辨识 → 方向和为严格下界、上界取标定余量 `_ROUNDTRIP_SLACK` | 5752 次恒等式校验 0 失配；`tools/calibrate_opp.py` coverage=1.000、mean_interval_width=24.0（先验 1500，窄化 0.016）、p99_update=0.029ms、exact_on_nonzero=1.000(n=52)/mae=0.000；二阶验证 `reward_p0=5135.0` 不变、6 组配置动作指纹 SHA256 一致；`pytest` 67 passed（E6 时，当前 266） | 待重验（1.32.6 重建账本后；观测性挂载，无下游消费者） | BLUEPRINT §15 E6 后；`opponent_tracker.py` |
 
 ## 附录 C：评测与实施
 

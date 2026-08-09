@@ -1,13 +1,23 @@
 """Capability registry: CAP_ID enum, three-state, source binding.
 
-Source of truth: kaggle-environments==1.32.4, kaggriculture.py SHA-256
-9741c0470a8db98a70644491d5121ae6295413343d1a08ef9fcee35e0b76f2c5
+Source of truth: kaggle-environments==1.32.6, kaggriculture.py SHA-256
+fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf
+
+Pin history: 1.32.4 (9741c047...) -> 1.32.6 (fb9215c5...), the "8/6 balance
+changes" release. Three mechanism changes are load-bearing for this agent:
+  1. Town-center demand flattened: TOWN_CENTER_DEMAND_SCHEDULE is gone, the
+     center now removes exactly 1 unit per product per event and the default
+     townCenterSellInterval moved 12 -> 24 (i.e. 1 event/day, not 2).
+  2. Shops unlock WITH replacement, capped at MAX_SHOP_INSTANCES=8. Variety is
+     no longer guaranteed; duplicate instances consume independently.
+  3. PLACE / shed DROP moved ahead of the `tile == "LOCKED"` guard in
+     _apply_unit_action, so the shed is reachable from LOCKED-adjacent tiles.
 """
 from enum import Enum
 from dataclasses import dataclass
 
-ENV_VERSION = "1.32.4"
-SOURCE_HASH = "9741c0470a8db98a70644491d5121ae6295413343d1a08ef9fcee35e0b76f2c5"
+ENV_VERSION = "1.32.6"
+SOURCE_HASH = "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
 
 
 class CapState(str, Enum):

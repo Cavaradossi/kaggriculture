@@ -62,6 +62,26 @@ def test_pkg001_archive_layout_is_submission_safe(archive):
     assert "src/agent/params/caps.json" in info["names"]
 
 
+def test_pkg001_no_os_junk_ships(archive):
+    """Four .DS_Store files were riding along in the submission tarball. They do
+    not break the runtime, which is exactly why nothing caught them: unreviewed
+    bytes in the artifact, and a tree that hashes differently per machine."""
+    junk = [n for n in pkg.inspect(archive)["names"]
+            if os.path.basename(n) in pkg.EXCLUDE_NAMES]
+    assert junk == [], "OS/editor droppings in the archive: %s" % junk
+
+
+def test_pkg001_every_shipped_package_has_an_init(archive):
+    """src/agent/lib shipped as an implicit namespace package while every
+    sibling carried an __init__.py. It imported fine on CPython 3, but it is
+    the kind of asymmetry that stops working under a stricter loader."""
+    names = set(pkg.inspect(archive)["names"])
+    pkg_dirs = {os.path.dirname(n) for n in names
+                if n.endswith(".py") and os.path.dirname(n).startswith("src")}
+    missing = sorted(d for d in pkg_dirs if d + "/__init__.py" not in names)
+    assert missing == [], "shipped package dirs without __init__.py: %s" % missing
+
+
 def test_pkg001_extracted_package_runs_from_an_empty_dir(archive, obs_cfg):
     obs, cfg = obs_cfg
     res = pkg.smoke(archive, obs, cfg)

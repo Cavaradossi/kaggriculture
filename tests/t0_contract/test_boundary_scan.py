@@ -70,6 +70,23 @@ def test_layer_table_covers_every_first_party_module():
     assert missing == [], f"modules missing from the §4 LAYER table: {missing}"
 
 
+def test_layer_table_has_no_entry_without_a_module():
+    """The dual of the test above, and the one that was missing.
+
+    `src.agent.logmin` sat in the table for the whole project without ever
+    existing on disk. A dead entry cannot go false-green by itself, but it
+    pre-authorises a future module at a layer nobody reviewed. The same check
+    then caught `src.agent.lib`, which was shipping as an implicit namespace
+    package while every sibling had an __init__.py.
+    """
+    assert bs.check_layer_table() == []
+
+
+def test_layer_table_self_check_actually_fires(monkeypatch):
+    monkeypatch.setitem(bs.LAYER, "src.agent.does_not_exist", 0)
+    assert bs.check_layer_table() != []
+
+
 # --------------------------------------------------------------------------
 # 2. every rule must still fire (mutation cases)
 # --------------------------------------------------------------------------

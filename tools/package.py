@@ -29,6 +29,11 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEMBERS = ("main.py", "src")
 EXCLUDE_DIRS = {"__pycache__", ".venv", ".git", ".pytest_cache"}
+# Editor / OS droppings. Four .DS_Store files were shipping inside the tarball
+# until the §4 boundary-table audit surfaced them: harmless at runtime, but they
+# are not source, they are not reviewed, and they make the archive differ across
+# machines for an otherwise identical tree.
+EXCLUDE_NAMES = {".DS_Store", "Thumbs.db", ".gitkeep"}
 MAX_BYTES = 100 * 1024 * 1024  # Kaggle submission ceiling
 SMOKE_MARKER = "PKG_SMOKE "
 
@@ -39,6 +44,8 @@ CAPS_REQUIRED = ("env_version", "source_hash", "capabilities")
 def _filter(info):
     parts = info.name.split("/")
     if any(p in EXCLUDE_DIRS for p in parts):
+        return None
+    if any(p in EXCLUDE_NAMES for p in parts):
         return None
     if info.name.endswith(".pyc"):
         return None

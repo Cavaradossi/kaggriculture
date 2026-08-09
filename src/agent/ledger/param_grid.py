@@ -23,7 +23,11 @@ from src.agent.constants import CROPS, SHOPS
 # Crops in E4 scope: only those with a pinned ledger price formula (WHEAT, CARROT).
 # TOMATO/STRAWBERRY/MELON need their MARKET_PARAMS added to core._MARKET first.
 _E4_CROPS = [c for c in CROPS if c in ("WHEAT", "CARROT")]
-_FULL_UNLOCK_SHOPS = list(SHOPS.keys())
+# Mean-field shop composition at MAX_SHOP_INSTANCES; see ledger.core
+# _EXPECTED_SHOPS_AT_CAP for why one copy of each shop is the EXPECTED (not
+# guaranteed) multiset under 1.32.6 with-replacement unlocking. Used here only to
+# produce a well-formed QUOTA row for the gate, never as a number.
+_EXPECTED_SHOPS_AT_CAP = list(SHOPS.keys())
 
 
 def grid_ranges():
@@ -57,8 +61,8 @@ def _point_to_params(pt):
 
 def _ledger_inputs(params):
     """Ledger-derived QUOTA inputs that must clear the gate. No score_only rows."""
-    inputs = [absorption_grid_row("WHEAT", _FULL_UNLOCK_SHOPS, day=20),
-              absorption_grid_row("CARROT", _FULL_UNLOCK_SHOPS, day=20)]
+    inputs = [absorption_grid_row("WHEAT", _EXPECTED_SHOPS_AT_CAP, day=20),
+              absorption_grid_row("CARROT", _EXPECTED_SHOPS_AT_CAP, day=20)]
     if params["crops"].get("WHEAT"):
         inputs.append(crop_price_path("WHEAT", params["crops"]["WHEAT"]))
     if params["crops"].get("CARROT"):

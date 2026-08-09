@@ -96,10 +96,18 @@ class GameState:
         """Per-farmer backpack; kaggriculture stores it as private['inventories'][idx]
         (idx 0 = main farmer, hands appended). FEED/PLACE consume from here, so the
         unit must PICKUP from the shed before feeding/placing."""
-        invs = self.private.get("inventories", []) or []
+        invs = self.unit_inventories()
         if idx < len(invs):
             return invs[idx]
         return {}
+
+    def unit_inventories(self):
+        """Every backpack, as the engine stores them. _drop_inventories_to_shed
+        iterates private['inventories'] directly (kaggriculture.py:834) -- not
+        farm['hands'] -- so INV-004 must size end-of-day inbound off THIS list.
+        The two are kept in lockstep by _do_hire, but this one is authoritative."""
+        invs = self.private.get("inventories", []) or []
+        return [i for i in invs if isinstance(i, dict)]
 
     def animals_in_backpack(self, species, idx=0):
         """Animals available to PLACE live in the per-farmer backpack (PICKUP'd

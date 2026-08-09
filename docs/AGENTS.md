@@ -5,7 +5,7 @@
 - `src/agent/ledger/{core,absorption,animal,param_grid}.py` 单一账本源（价格/吸收/动物/网格）；`src/agent/lib/prices.py` 价格前缀缓存
 - `src/agent/params/{caps,budget}.json` 冻结真源；`experiments/prereg/{e4_l2b,e5_land,e6_opp}.json` 预注册
 - `tools/*` 离线工具（不进提交包）：`package.py`(出包)/`perf_baseline.py`(基线)/`boundary_scan.py`(门禁)/`smoke720.py`(720 冒烟)/`run_episode.py`(对手矩阵基准)/`print_build_id.py`(BUILD_ID)/`calibrate_opp.py`(E6 标定)/`pin_env.py`
-- `tests/t0..t6_*` 七层测试（当前 216 passed）
+- `tests/t0..t6_*` 七层测试（当前 266 passed）
 
 ## 不可违反条款
 1. 提交边界：仅经根目录 `main.py` 调 `agent()`；禁绝对路径/侧车依赖

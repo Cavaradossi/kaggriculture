@@ -55,7 +55,6 @@ LAYER = {
     "src.agent.consumption": 0,
     "src.agent.budget": 0,
     "src.agent.degrade": 0,
-    "src.agent.logmin": 0,
     "src.agent.build_id": 0,
     "src.agent.lib": 0,
     "src.agent": 0,  # package __init__ must stay inert
@@ -230,6 +229,27 @@ def check_runtime(tree, path):
     return v
 
 
+def check_layer_table(root=ROOT):
+    """The §4 table must describe the tree, in BOTH directions.
+
+    ``check_imports`` already rejects a module that is missing from the table.
+    This is the dual: a table entry with no module behind it. ``src.agent.logmin``
+    sat here for exactly that reason -- never created, never hit, never noticed.
+    A dead entry cannot cause a false green on its own, but it silently licenses
+    a future module to be created at an unreviewed layer.
+
+    Deliberately NOT part of ``scan()``: scan() is pointed at synthetic fixture
+    trees by the t0 tests, which legitimately contain only a couple of modules.
+    """
+    bad = []
+    for mod in sorted(LAYER):
+        if mod in ("src", "src.agent"):
+            continue                      # package roots, checked via __init__
+        if not is_module_on_disk(mod, root):
+            bad.append(f"§4 LAYER registers '{mod}' but no such module exists on disk")
+    return bad
+
+
 def scan(agent_dir=AGENT, root=ROOT):
     """Scan a tree. ``root`` is the import root used to derive module names,
     so tests can point both at a synthetic ``<tmp>/src/agent`` fixture."""
@@ -249,7 +269,7 @@ def scan(agent_dir=AGENT, root=ROOT):
 
 
 def main():
-    bad = scan()
+    bad = check_layer_table() + scan()
     if bad:
         print("BOUNDARY SCAN FAILED:")
         for b in bad:

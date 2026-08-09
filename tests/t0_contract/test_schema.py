@@ -1,11 +1,12 @@
+from src.agent.constants import MAX_MARKET_ORDERS
 from src.agent.safety_layer import sanitize, fallback
 from src.agent.state_parser import GameState
 
-def _stub_state():
+def _stub_state(shed=None):
     # minimal fake state so sanitize normalizes hands count
     class S:
         def unit_positions(self): return [(0,0)]
-        def shed(self): return {"WHEAT": 5}
+        def shed(self): return {"WHEAT": 5} if shed is None else shed
     return S()
 
 def test_idempotent():
@@ -13,7 +14,42 @@ def test_idempotent():
     s = sanitize(a, _stub_state())
     assert sanitize(s, _stub_state()) == s          # INV: idempotent
     assert s["market"][0] == ["SELL","WHEAT",3]     # valid kept, invalid dropped
-    assert len(s["market"]) <= 10
 
 def test_fallback_schema():
     assert fallback() == {"farmer":["PASS"],"hands":[],"market":[]}
+
+
+# --- INV-002: market orders are truncated to the engine's per-turn cap -------
+# MODELING B.2 P1 "Top-10 truncation". This was previously only asserted as
+# `len(market) <= 10` against a two-order input -- vacuously true, so the
+# truncation in safety_layer._clean_market shipped unverified.
+
+def test_inv002_matches_the_engine_cap():
+    # kaggriculture.py:538 -- get(cfg, "maxMarketOrdersPerTurn", 10). Ours must
+    # not be looser, or the engine drops the tail and we never notice.
+    assert MAX_MARKET_ORDERS == 10
+
+
+def test_inv002_truncates_an_over_long_market_list():
+    over = MAX_MARKET_ORDERS + 5
+    a = {"farmer": ["PASS"], "hands": [], "market": [["HIRE"] for _ in range(over)]}
+    s = sanitize(a, _stub_state())
+    assert len(s["market"]) == MAX_MARKET_ORDERS
+
+
+def test_inv002_keeps_the_highest_priority_prefix():
+    # The engine consumes the queue front-to-back, so truncation must drop the
+    # TAIL. Keeping a suffix would silently reorder the agent's priorities.
+    market = [["SELL", "WHEAT", 1]] + [["HIRE"] for _ in range(MAX_MARKET_ORDERS + 3)]
+    s = sanitize({"farmer": ["PASS"], "hands": [], "market": market}, _stub_state())
+    assert s["market"][0] == ["SELL", "WHEAT", 1]
+    assert len(s["market"]) == MAX_MARKET_ORDERS
+
+
+def test_inv002_counts_survivors_not_candidates():
+    # Truncation happens AFTER invalid orders are dropped, so a list padded with
+    # junk must still deliver a full complement of real orders.
+    junk = [["NOPE"], ["SELL", "NOT_A_THING", 2], ["SELL", "WHEAT", 0]]
+    market = junk + [["HIRE"] for _ in range(MAX_MARKET_ORDERS)]
+    s = sanitize({"farmer": ["PASS"], "hands": [], "market": market}, _stub_state())
+    assert s["market"] == [["HIRE"]] * MAX_MARKET_ORDERS

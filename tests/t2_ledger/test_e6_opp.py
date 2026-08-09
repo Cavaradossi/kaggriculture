@@ -73,15 +73,34 @@ def test_tracker_adds_back_deterministic_town_consumption():
 
 
 def test_town_consume_units_matches_env_rules():
-    # step 4: shop cadence only (4 % 4 == 0, 4 % 12 != 0)
+    # Pinned to 1.32.6: shop interval 4, center interval 24 (was 12), center
+    # demand FLAT at 1 unit/product/event (the day-threshold ramp is deleted).
+    # step 4: shop cadence only (4 % 4 == 0, 4 % 24 != 0)
     assert town_consume_units("WHEAT", 4, ["BAKERY"]) == 1
     assert town_consume_units("WHEAT", 4, ["YARN_STORE"]) == 0      # WOOL only
     assert town_consume_units("WOOL", 4, ["YARN_STORE"]) == 2       # single-product x2
-    # step 12: shop + town-center; day 0 -> center multiplier 1
-    assert town_consume_units("WHEAT", 12, []) == 1
+    # step 12 is NO LONGER a center event under the 24-turn interval.
+    assert town_consume_units("WHEAT", 12, []) == 0
+    # step 24 is both a shop and a center event; center contributes exactly 1.
+    assert town_consume_units("WHEAT", 24, []) == 1
+    assert town_consume_units("WHEAT", 24, ["BAKERY"]) == 2         # center + shop
     # FERTILIZER is excluded from TOWN_CENTER_PRODUCTS and sold by no shop
-    assert town_consume_units("FERTILIZER", 12, list(["BAKERY"])) == 0
+    assert town_consume_units("FERTILIZER", 24, ["BAKERY"]) == 0
     assert town_consume_units("WHEAT", 5, ["BAKERY"]) == 0          # off-cadence
+
+
+def test_town_consume_center_term_does_not_ramp_with_day():
+    """Drift guard: under 1.32.4 the center term stepped 1 -> 2 (day 10) -> 4
+    (day 20). If that ramp ever comes back, the E6 residual silently over-states
+    town demand late season and reads as opponent selling."""
+    for step in (24, 24 * 10, 24 * 20, 24 * 29):
+        assert town_consume_units("WHEAT", step, []) == 1, step
+
+
+def test_town_consume_counts_duplicate_shop_instances():
+    """unlocked_shops is a multiset in 1.32.6; deduping would under-count."""
+    assert town_consume_units("WHEAT", 4, ["BAKERY", "BAKERY"]) == 2
+    assert town_consume_units("WOOL", 4, ["YARN_STORE"] * 3) == 6
 
 
 def test_tracker_floor_blinds_sell_side_only():

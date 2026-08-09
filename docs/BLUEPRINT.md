@@ -3,7 +3,7 @@
 > 对齐真源：MODELING.md / COMPETITION_OVERVIEW.md 机制复核 2026-08-06；TESTING.md 风险目录复核 2026-08-07
 > 版本追踪：E0 冻结时一并记录 MODELING.md / COMPETITION_OVERVIEW.md / TESTING.md 内容哈希与 `kaggriculture.py` 哈希，供 BUILD_ID 反查与防漂移。
 > 适用：单人 + AI coding agent；仅保留技术依赖与门禁，不含开发排期
-> 本地正式基线：PyPI `kaggle-environments==1.32.4`，wheel 内 `kaggriculture.py` SHA-256 `9741c0470a8db98a70644491d5121ae6295413343d1a08ef9fcee35e0b76f2c5`；与 upstream commit `fa8a021ebf33802cc4f756568e5dd90e088933cf` 内容一致。已完成环境创建与双 `PASS` 720 回合冒烟；线上后台版本仍须由 replay/提交确认。
+> 本地正式基线：PyPI `kaggle-environments==1.32.6`，wheel 内 `kaggriculture.py` SHA-256 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`；与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394）内容逐字节一致。相对 1.32.4 的引擎增量仅 2 个 commit（`0528e46c` LOCKED 访问格可用 shed、`1fa13d78` town 再平衡），其中 `townCenterSellInterval` 默认值 12→24 且 town center 爬坡被删除，属经济量级变化——详见 MODELING B.3。已完成环境创建与 720 回合冒烟；线上后台版本仍须由 replay/提交确认。
 
 ## 1. 硬约束（来自 OVERVIEW，工程必须服从）
 
@@ -112,10 +112,11 @@ tests/
   t4_e2e/     t5_mirror/     t6_stress/
 ```
 
-**尚未建立、但已在别处登记的条目**（避免"文档写了=已存在"的误读）：
+**登记与磁盘的一致性**（避免"文档写了=已存在"的误读）：
 
-- `tools/ledger/build.py`（序列化 `ledger.pack`）——见 §7，条件已满足但仍未建，属**逾期未兑现**。
-- `src/agent/logmin.py`——从未建立，但仍挂在 `boundary_scan.py:58` 的 `LAYER` 表里，是**死条目**。它不会造成假绿（磁盘上无此模块，键永不命中），但与判定口径 #2 的对偶原则相悖：登记了不存在的模块。清理属代码改动，本次文档审核不动，在此登记。
+- `tools/ledger/build.py`（序列化 `ledger.pack`）——**本轮结项，不再列为逾期**。依据三条客观证据：①`BUILD_ID` 的 `LEDGER_SHA8` 取的是 `src/agent/ledger` **源码树**内容哈希（`build_id.py:41`），从不读 pack；②全仓对 `ledger.pack` 的引用只剩 `lib/prices.py:60` 的一行注释，无任何代码依赖；③`budget.json` 现有 6 个键（`cash_reserve`/`shed_buffer`/`shed_warn_threshold`/`animals`/`perf_budget_s`/`overage_degrade_threshold`）中没有 §7 要求的 size-cap 键，即该契约从未开工。其唯一实质用途——小范围整数区间前缀缓存——已由 `lib/prices.py` 的**进程内**形式满足（step0 0.637s→0.051s，预算 0.5s）。结论：**功能已被包含，落盘形态无支撑，撤销该待办**（§7 同步改写）。
+- `src/agent/logmin.py`——从未建立却挂在 `boundary_scan.py` 的 `LAYER` 表里，是**死条目**。**本轮已删除**，并补上该表的对偶自检 `check_layer_table()`：`LAYER` 每个键都必须在磁盘上有对应模块。该自检上线即抓出第二个真实缺陷——`src/agent/lib` 已登记却没有 `__init__.py`（PEP 420 命名空间包），已补建空 `__init__.py`。
+- 打包侧同批修正：`tools/package.py` 新增 `EXCLUDE_NAMES`（`.DS_Store`/`Thumbs.db`/`.gitkeep`），此前有 4 个 `.DS_Store` 随提交包发布（41→38 members）。
 
 **边界规则**（~几十行检查，非重框架）：
 
@@ -132,7 +133,7 @@ tests/
   | 1 | `state_parser` |
   | 0（最底） | `contracts` / `constants` / `capability` / `consumption` / `budget` / `degrade` / `build_id` / `lib/*` |
 
-  本表与 `boundary_scan.py` 的 `LAYER` 常量必须逐项一致。**唯一已知不一致**：`LAYER` 多一个 `src.agent.logmin`，磁盘上无对应文件（见上文死条目登记）。`ledger` 与 `lib` 是仅有的两个允许子模块继承包层级的包（判定口径 #2）。
+  本表与 `boundary_scan.py` 的 `LAYER` 常量必须逐项一致，**双向**：`check_imports()` 查"用到但未登记"，`check_layer_table()` 查"登记但不存在"，两者都进 `boundary_scan.main()` 的返回码。当前无已知不一致。`ledger` 与 `lib` 是仅有的两个允许子模块继承包层级的包（判定口径 #2），故二者都必须是**真包**（带 `__init__.py`），否则登记项在磁盘上无锚点。
 
 - `safety_layer` 只依赖第 0–1 层与 capability profile，**不依赖对手区间细化与 L3 deny**（保证降级路径不被上层污染）。
 - `degrade` 置于第 0 层同理：降级控制器只可依赖 `contracts` / `budget`，若它反向依赖 planner/ledger，则"预算不足时剥离上层"会先执行一遍被剥离的上层，自相矛盾。
@@ -188,8 +189,8 @@ tests/
 ## 7. 单一账本生成源（`ledger/core.py`）
 
 - `ledger/core.py`：纯函数公共入口，实现 MODELING §3 全部联立（生产账本、双侧价格曲线、共享吸收与共享采购成本路径、资金与资本爬坡、情景可清算前沿）；可拆分 `ledger/{prices,production,absorption,cashflow,logistics}.py` 子模块，**仅 `core.py` 组合并对外输出版本化账本**，禁止他处计算经济数值。
-- `tools/ledger/build.py`（序列化 `ledger.pack` + `docs/generated`）与 T2 hash CI **原定 E2 通过后再建；现 E2 条件已满足但 `build.py` 仍未建（逾期未兑现，见 §4 目录注记）**；E0–E2 用 `caps.json` + 少量 `constants` SOURCE + 能跑的 L1。
-- `ledger.pack` 契约：必须带 **schema 版本号 + 内容哈希 + 大小上限**（上限写进 `budget.json`，超限即打包失败）；只序列化"小范围整数区间前缀缓存 + 参数"，**不得**试图落盘全库存域价格前缀和。
+- ~~`tools/ledger/build.py`（序列化 `ledger.pack` + `docs/generated`）~~ **已撤销**（§4 给出三条证据：`LEDGER_SHA8` 取源码树哈希、全仓无 pack 依赖、`budget.json` 无 size-cap 键）。版本可追溯性由 `BUILD_ID` 的源码树哈希承担，落盘 pack 不再是前置条件；E0–E2 用 `caps.json` + 少量 `constants` SOURCE + 能跑的 L1。
+- `ledger.pack` 契约（**仅在未来确有落盘需求时才恢复**）：必须带 **schema 版本号 + 内容哈希 + 大小上限**（上限写进 `budget.json`，超限即打包失败）；只序列化"小范围整数区间前缀缓存 + 参数"，**不得**试图落盘全库存域价格前缀和。
 - **前缀缓存已落地（内存态）**：`lib/prices.py:price_path` 是上述"小范围整数区间前缀缓存"的进程内形式——边际价格路径 `[P(I0), P(I0−1), …]` 是 `(item, I0)` 的纯函数且**前缀可复用**，E4 网格搜索会重复索取约 2.6k 次。缓存前 step0 = 0.637s（超 `budget.json` 的 0.5s），缓存后 = 0.051s。双向设界：**仅缓存默认 `I0`**（移位 `I0` 由对手实时净流量决定，缓存键会无界增长），且长度不超过 `_MAX_PREFIX`；越界请求直接计算不入缓存。等价性由 `tests/t2_ledger/test_price_path_cache.py` 逐点对齐朴素表达式并做变异验证。序列化落盘的 `ledger.pack` 仍按本节延后。
 - 禁止把 §3.1 / §3.3 / §3.4 手工静态表当新真源——派生表必须由同一账本生成。
 
@@ -225,17 +226,21 @@ tests/
 | T5 Mirror | **结构性自毁专项** | `TESTING.md` `E2E-003/004/005`：exact + 参数扰动 + 玩家编号交换均不 self-destruct |
 | T6 强度 | 性能 / 竞争回归 / 打包压力 **三类** | `TESTING.md` `PERF-*`、`PKG-*` 与 `E2E-006` 全绿；planner 超时注入仍返回 cached feasible action/PASS 且不 Error |
 
-**T6 实测基线**（`tools/perf_baseline.py`，seed=0，719 回合，`kaggle-environments==1.32.4`）：
+**T6 实测基线**（`tools/perf_baseline.py`，seed=0，719 回合，`kaggle-environments==1.32.6`）：
 
 | 桶 | p50 | p99 | max | budget | 结论 |
 |---|---|---|---|---|---|
-| step0（独立冷进程） | — | 0.0509 | 0.0509 | 0.500 | PASS |
-| day_boundary | 0.00012 | 0.00017 | 0.00017 | 0.100 | PASS |
-| normal | 0.00012 | 0.00031 | 0.00035 | 0.050 | PASS |
+| step0（独立冷进程） | — | 0.1352 | 0.1352 | 0.500 | PASS |
+| day_boundary | 0.00015 | 0.00043 | 0.00043 | 0.100 | PASS |
+| normal | 0.00015 | 0.00036 | 0.00045 | 0.050 | PASS |
 
-`param_grid` 每局重建 1 次（PERF-002 要求 ≤1）；整局 wall 2.74s；reward `[5241, 3000]`。step0 必须在**新进程**里测——同进程复测量到的是热缓存，会假绿。
+`param_grid` 每局重建 1 次（PERF-002 要求 ≤1）；整局 wall 2.900s；reward `[5135.0, 3000.0]`。step0 必须在**新进程**里测——同进程复测量到的是热缓存，会假绿。step0 在 1.32.6 下约 0.12–0.16s（1.32.4 ~0.05s）：吸收重算无 memo（~5.3 万次 `daily_absorption` 调用），仍在 0.5s 预算内，本轮不优化。
 
-**E2E-006 不能钉死 seed→首店表**：env 的 `_end_of_day` 里 `_spawn_weeds` 与首店抽取**共用同一个 rng**，而 `if tile is None and rng.random() < chance` 的短路语义使抽取次数正比于空地块数，即随双方 agent 行为变化。同一 seed 0，`["pass","pass"]` 得 `YARN_STORE`，本方 agent 得 `ICE_CREAM_SHOP`。因此改为**运行时自发现**：用真实 agent 扫 seed 直到 8 家店全覆盖（当前 0..30 足够），只断言覆盖度与逐店存活，不断言具体映射。
+**E2E-006 既不能钉死 seed→首店表，也不能穷举"8 家店全覆盖"**：
+
+- *不能钉死映射*：env 的 `_end_of_day` 里 `_spawn_weeds` 与首店抽取**共用同一个 rng**，而 `if tile is None and rng.random() < chance` 的短路语义使抽取次数正比于空地块数，即随双方 agent 行为变化。同一 seed 0，`["pass","pass"]` 得 `YARN_STORE`，本方 agent 得 `ICE_CREAM_SHOP`。故映射改为**运行时自发现**。
+- *不能穷举覆盖*：1.32.6 起店铺**有放回**解锁（`unlocked_shops` 是多重集，上限 `MAX_SHOP_INSTANCES=8`），"本局见过 8 家店"不再是可达性质。即便只要求"首店抽取在 48 个 seed 内覆盖全部 8 家"，也是一场 coupon-collector 赌局：单店漏掉的概率 `(7/8)^48 ≈ 0.16%`，并集界给出约 **1.3% 的无故失败率**（约每 75 次跑挂 1 次）。故改为**分布式断言**：门槛设为 `len(SHOPS) - 2`，漏 2 家的概率 `C(8,2)·(6/8)^48 ≈ 3e-5` —— 失败即意味着抽取真的坏了，而非运气差。未被抽中的店对应的存活用例 `skip`（有意为之，覆盖度由上一条断言兜底）。
+- 另加两条 1.32.6 形状断言：整局结束时 `len(unlocked_shops) == 8` 且 **distinct < 8**（8 家互不相同在有放回抽取下是 ~0.24% 事件；若常态失败说明引擎退回了无放回解锁，吸收模型即刻过期）。
 
 **seed 擦除语义**：`resolve_episode_seed` **不删除** key，而是 `config["seed"] = None`（`kaggle_environments/utils.py:227-230`）。故 `"seed" in configuration` 恒为真、值为 `None`——`configuration.get("seed", 0)` 会拿到 `None` 而非 `0`，任何算术都会在 1s actTimeout 内抛异常。源码扫描据此只针对 `configuration`/`cfg`/`env`/`info` 根名，不再匹配 `CROPS[crop]["seed"]`（那是作物**种子售价**）。
 
@@ -297,7 +302,7 @@ tests/
 
 ## 15. P0 速查清单（E0–E2 必过；动物三项移至 E3）
 
-- [x] E0：`kaggle-environments==1.32.4` + `kaggriculture.py` 哈希已 pin 并记录
+- [x] E0：`kaggle-environments==1.32.6` + `kaggriculture.py` 哈希已 pin 并记录（upstream commit `1fa13d78`，逐字节一致）
 - [x] E0：B.3 已按 pin 后 wheel 填入 11 个 P0 capability 的源码结论（`version_specific`，不冒充线上 `verified`）
 - [x] E0：`t_episode` 已测（本地单局耗时基线）
 - [x] E1：`CAP_ACTION_SCHEMA` verified
@@ -313,14 +318,14 @@ tests/
 - [x] E2：T4 验收（跑满/0 Error/闭环/终局清算 + `TESTING.md` `INV-*`/`SCH-*`/`END-*`）通过
 - [x] E2：`TESTING.md` 中纯作物相关 P0、属性测试和多 seed 720 回合压力集通过
 - [x] E2：day 0 不买地/动物/fertilizer（A.1 约束）
-- [x] E2：shed 不等式 `projected_shed + inbound + feed_reserve <= capacity − buffer` **已实现 `check_shed_inequality`（ledger/core.py:23）并经 `tests/t2_ledger/test_ledger.py:9-10` 以字面量 `(80,5,0,10)` 单测；但生产路径零调用（未接线保护），非"全面生效"；90 为预警阈值（INV-004）**
-- [x] 消费门禁：`can_score` / `can_enter_param_grid` 双接口经 `tests/t3_consumption/test_consumption.py` 覆盖 `cap001`–`cap004` 通过；**但 `CAP-005`（版本特定哈希匹配/不匹配）与 `CAP-006`（schema 损坏）无测试覆盖，"全部用例"不成立——缺口登记于 TESTING.md `CAP-005`/`CAP-006`**
+- [x] E2：shed 不等式 `projected_shed + inbound + feed_reserve <= capacity − buffer` **已实现 `check_shed_inequality`（ledger/core.py:23）并经 `tests/t2_ledger/test_ledger.py:9-10` 以字面量 `(80,5,0,10)` 单测；已接线进 `market_planner.py`（:70、:157）生产路径；90 为预警阈值（INV-004，覆盖见 `tests/t3_consumption/test_consumption.py`）**
+- [x] 消费门禁：`can_score` / `can_enter_param_grid` 双接口经 `tests/t3_consumption/test_consumption.py` 覆盖 `cap001`–`cap006` 通过（含 `CAP-005` 版本特定哈希匹配/不匹配、`CAP-006` schema 损坏 fail-closed）；"全部用例"成立
 - [x] RunMode 打包为 ONLINE（零 assert）
 - [x] `AGENTS.md` / `SUBMISSIONS.md` / `SUBMIT_CHECKLIST` 模板就位
 - [x] E3 前：`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` verified 并重建账本行（与 `CAP_ONGOING_FERT_CAP` 一并）
 - [x] E3 后：`goose_pen` archetype 可跑、T5(E2E-003/004/005) 全绿、相对 `baseline/v0.1` 竞争回归不劣化（预注册边界判定） 机制：goose 单 farmer 实测净负（~68，远低于 3500），故 `budget.json` 默认 `animals.enable=false`，出货走纯作物、`baseline/v0.1` 不变；按 §14 回退纯作物，goose 不进候选网格（PREREG.status=runnable-but-net-negative）。竞争动物 archetype 留 E4。
 - [x] E4 前：`CAP_TOWN_BOUNDARY` verified 并重建吸收行
-- [x] E4 后：L2b `param_grid` 已建（`src/agent/ledger/param_grid.py`）；每个入网格候选通过 `can_enter_param_grid`；胜出候选 `WHEAT16+CARROT8+fert10` 相对 `baseline/v0.1`（16+4）满足预注册非回归边界（`experiments/prereg/e4_l2b.json`，uplift_boundary_pct=0.0）；动物候选因 `score_only` 账本行在消费门禁被剪除（162/324），竞争多 hand 动物循环按 §14.3 推迟；T2 `test_param_grid.py` 全绿
-- [x] E5 后：`BUY_LAND` 已接 live 管线（`planner_day` 消费 `param_grid` 赢家、`buy_land` 按种子后余钱封顶、`market_planner` 按 `plan['plant_caps']` 补种 WHEAT、`scheduler_turn` 在解锁 tile 自动种植；新象限无杂草）；新增可清算利润 > 累计地价（账本口径，`experiments/prereg/e5_land.json` 退出判据）；T4 不变量全绿、reward 相对 E4 基线提升（实测 seed0 reward=5241 > E4 基线 ~4000）；`tests/t2_ledger/test_e5_land.py` + `tests/t4_e2e` 全绿（27 passed，commit `169b33a`）
+- [ ] E4 后（待重验，记录指标基于 1.32.4，1.32.6 重建账本后须重验）：L2b `param_grid` 已建（`src/agent/ledger/param_grid.py`）；每个入网格候选通过 `can_enter_param_grid`；胜出候选 `WHEAT16+CARROT8+fert10` 相对 `baseline/v0.1`（16+4）满足预注册非回归边界（`experiments/prereg/e4_l2b.json`，uplift_boundary_pct=0.0）；动物候选因 `score_only` 账本行在消费门禁被剪除（162/324），竞争多 hand 动物循环按 §14.3 推迟；T2 `test_param_grid.py` 全绿
+- [ ] E5 后（待重验，记录指标基于 1.32.4，1.32.6 重建账本后须重验）：`BUY_LAND` 已接 live 管线（`planner_day` 消费 `param_grid` 赢家、`buy_land` 按种子后余钱封顶、`market_planner` 按 `plan['plant_caps']` 补种 WHEAT、`scheduler_turn` 在解锁 tile 自动种植；新象限无杂草）；新增可清算利润 > 累计地价（账本口径，`experiments/prereg/e5_land.json` 退出判据）；T4 不变量全绿、reward 相对 E4 基线提升（实测 seed0 reward=5241 > E4 基线 ~4000）；`tests/t2_ledger/test_e5_land.py` + `tests/t4_e2e` 全绿（27 passed，commit `169b33a`）
 - [x] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记（`src/agent/experiments/prereg/e6_opp.json`：coverage_lower_bound=0.8、width_narrowing_factor=0.5、p99_update_budget_ms=1.0）
-- [x] E6 后：追踪器改用**市场库存守恒**信号（`opp_net = Δinventory − own_net + town_consume`，own_net 取 post-sanitize 订单；4 seeds × 719 transitions × 2 products 共 5752 次恒等式校验 0 失配）；`tools/calibrate_opp.py` 实测 `coverage=1.000`、`mean_interval_width=24.0`（先验均值 1500，窄化因子 0.016 ≪ 0.5）、`p99_update=0.029ms`，并加入抗假绿指标 `exact_on_nonzero=1.000 (n=52)` / `mae=0.000`（仅在真值非零样本上评分，空壳估计器会得 0）；价格触底时按 §5 仅致盲卖方、买方仍精确（SELL 在 price≤1 不再增库存，BUY_PRODUCT 恒减库存）；同回合 BUY+SELL 往返在公开信息下可证不可辨识，故方向和为严格下界、上界取标定余量 `_ROUNDTRIP_SLACK`。追踪器在 `policy.py` 中为**观测性挂载**（无下游消费者），二阶验证：6 组配置（seed 0/1/2 × pass/self）动作指纹 SHA256 逐字节一致、`reward_p0=5241.0` 不变、`pytest tests/ -q` 67 passed（E6 落地时验证；当前全集 216 passed）
+- [ ] E6 后（待重验，记录指标基于 1.32.4，1.32.6 重建账本后须重验）：追踪器改用**市场库存守恒**信号（`opp_net = Δinventory − own_net + town_consume`，own_net 取 post-sanitize 订单；4 seeds × 719 transitions × 2 products 共 5752 次恒等式校验 0 失配）；`tools/calibrate_opp.py` 实测 `coverage=1.000`、`mean_interval_width=24.0`（先验均值 1500，窄化因子 0.016 ≪ 0.5）、`p99_update=0.029ms`，并加入抗假绿指标 `exact_on_nonzero=1.000 (n=52)` / `mae=0.000`（仅在真值非零样本上评分，空壳估计器会得 0）；价格触底时按 §5 仅致盲卖方、买方仍精确（SELL 在 price≤1 不再增库存，BUY_PRODUCT 恒减库存）；同回合 BUY+SELL 往返在公开信息下可证不可辨识，故方向和为严格下界、上界取标定余量 `_ROUNDTRIP_SLACK`。追踪器在 `policy.py` 中为**观测性挂载**（无下游消费者），二阶验证：6 组配置（seed 0/1/2 × pass/self）动作指纹 SHA256 逐字节一致、`reward_p0=5241.0` 不变、`pytest tests/ -q` 67 passed（E6 落地时验证；当前全集 266 passed）

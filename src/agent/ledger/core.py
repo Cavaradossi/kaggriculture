@@ -1,14 +1,15 @@
 from src.agent.constants import (
     SHED_CAPACITY, TOWN_CENTER_PRODUCTS, CROPS, STARTING_MONEY, SHOPS,
+    MAX_SHOP_INSTANCES,
 )
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
-from src.agent.ledger.absorption import daily_absorption
+from src.agent.ledger.absorption import daily_absorption, unlocked_instance_count
 from src.agent.consumption import LedgerValue, Provenance, Usage
 # price_for is re-exported: tests/t2_ledger pins the LED-001 anchor through
 # ledger.core, which stays the single public face of the ledger (BLUEPRINT §7).
 from src.agent.lib.prices import price_for, price_path, _MARKET  # noqa: F401
 
-# Land economics — source: kaggriculture.py:83-84 (pinned 1.32.4).
+# Land economics — source: kaggriculture.py:82-83 (pinned 1.32.6).
 LAND_ORDER = ["NE", "SW", "SE"]          # unlock order beyond NW
 LAND_PRICES = [1000, 2000, 4000]         # cost of 1st/2nd/3rd extra quadrant
 TILES_PER_QUADRANT = 25                   # boardSize=10 -> 5x5 per quadrant
@@ -34,7 +35,18 @@ def absorption_row(product, day, unlocked_shops):
 )
 
 
-_FULL_UNLOCK_SHOPS = list(SHOPS.keys())
+# Offline scenario composition. Shops unlock WITH replacement in 1.32.6, so
+# "all 8 distinct shops are live" is not just unlikely -- it is unreachable in
+# practice (seed 0 finishes the season with 8 instances over 5 distinct shops).
+# What survives is the MEAN: each of the MAX_SHOP_INSTANCES draws is uniform over
+# SHOPS, so E[multiplicity of shop s] = MAX_SHOP_INSTANCES / len(SHOPS) = 1.
+# One copy of every shop is therefore the *expected* composition at the cap --
+# same list as the old _FULL_UNLOCK_SHOPS, but it now means "mean-field at cap",
+# not "guaranteed variety". Any realized season is a draw around this point.
+# The len(SHOPS) == MAX_SHOP_INSTANCES coincidence that makes this exact is
+# pinned by tests/t2_ledger/test_absorption.py (asserts are forbidden here --
+# ONLINE runs assert-free, see tools/boundary_scan.py).
+_EXPECTED_SHOPS_AT_CAP = list(SHOPS.keys())
 
 
 def _hand_cost(h):
@@ -42,12 +54,12 @@ def _hand_cost(h):
 
 
 def absorption_grid_row(product, unlocked_shops, day=20):
-    """E4 grid entry (usage=QUOTA): concrete full-season town absorption computed
-    by daily_absorption (never the §3.4 table). Distinct from the score_only
+    """E4 grid entry (usage=QUOTA): concrete town absorption computed by
+    daily_absorption (never the §3.4 table). Distinct from the score_only
     screening absorption_row (BLUEPRINT §6)."""
     return LedgerValue(
         value={"daily_absorption": daily_absorption(product, day, unlocked_shops),
-               "scenario": "full_unlock", "day": day},
+               "scenario": "expected_at_cap", "day": day},
         provenance=Provenance.LEDGER, usage=Usage.QUOTA,
         cap_id="CAP_TOWN_BOUNDARY",
         env_version=ENV_VERSION, source_hash=SOURCE_HASH,
@@ -84,10 +96,30 @@ def crop_price_path(crop, q, I0=None):
     )
 
 
+def _expected_daily_absorption(product, day):
+    """Mean-field daily absorption on `day`, accounting for the unlock RAMP.
+
+    Only `unlocked_instance_count(day)` of the MAX_SHOP_INSTANCES draws exist
+    yet, and each is uniform over SHOPS, so the shop term scales linearly in the
+    instance count. The center term does not (it is live from step 0).
+    """
+    at_cap = daily_absorption(product, day, _EXPECTED_SHOPS_AT_CAP)
+    center_only = daily_absorption(product, day, [])
+    live = unlocked_instance_count(day)
+    return center_only + (at_cap - center_only) * live / MAX_SHOP_INSTANCES
+
+
 def _scenario_absorption(product, day=20):
-    """Full-season town absorption for `product` under the concrete full-unlock
-    day-`day` scenario. Used as the clearable cap; ledger-derived."""
-    return absorption_grid_row(product, _FULL_UNLOCK_SHOPS, day=day).value["daily_absorption"] * day
+    """Season-to-`day` town absorption for `product`. Used as the clearable cap.
+
+    Was `daily_absorption(full 8 shops, day) * day`, which double-counted twice
+    under 1.32.6: it charged the day-`day` rate to every earlier day (shops
+    unlock one per 3 days, so the cap is not reached until day 24) and it
+    inherited the deleted center ramp. Now it INTEGRATES the ramped expected
+    rate. Horizon stays 20 days on purpose -- absorption is a clearable upper
+    bound, so under-counting is the safe direction.
+    """
+    return sum(_expected_daily_absorption(product, d) for d in range(max(0, int(day))))
 
 
 def score_candidate(c, opp_intervals=None):

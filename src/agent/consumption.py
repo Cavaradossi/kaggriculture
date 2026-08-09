@@ -32,19 +32,42 @@ class CapabilityProfile:
         self.entries = {}
         self.env_version = None
         self.source_hash = None
+        self.corrupt = False
         if caps_json_path and os.path.exists(caps_json_path):
-            with open(caps_json_path) as f:
-                data = json.load(f)
+            try:
+                with open(caps_json_path) as f:
+                    data = json.load(f)
+            except (OSError, ValueError):
+                # CAP-006: an unreadable or malformed caps file must not take the
+                # turn down with it. Raising here propagates through _compose to
+                # agent(), which answers empty_action() -- and since _PROFILE stays
+                # None it does so on EVERY turn: 720 PASSes and a [3000, 3000]
+                # false green. Fail closed instead. Nothing is consumable, so every
+                # gated purchase is skipped, but the unit layer (water / harvest /
+                # plant) keeps running, which is the conservative fallback CAP-006
+                # actually asks for.
+                data = None
+            if not isinstance(data, dict):
+                self.corrupt = True
+                data = {}
             # Real capability definitions live under "capabilities" in caps.json.
             # (Previously we iterated the top-level keys, so is_consumable() could
             # never find a cap -> every gate returned False: a silent false green.)
-            self.entries = dict(data.get("capabilities", {}))
+            caps = data.get("capabilities")
+            if caps is None:
+                caps = {}
+            elif not isinstance(caps, dict):
+                self.corrupt = True
+                caps = {}
+            self.entries = dict(caps)
             self.env_version = data.get("env_version")
             self.source_hash = data.get("source_hash")
 
     def is_consumable(self, cap_id):
         e = self.entries.get(cap_id)
-        if not e:
+        # A non-dict entry is schema corruption (CAP-006), not a capability:
+        # e.get(...) would raise and kill the turn. Refuse it instead.
+        if not e or not isinstance(e, dict):
             return False
         st = e.get("state")
         if st == "verified":

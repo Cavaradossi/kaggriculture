@@ -1,6 +1,6 @@
 # Kaggriculture 测试与 Corner-Case 目录
 
-> 适用基线：`kaggle-environments==1.32.4`；`kaggriculture.py` SHA-256 `9741c0470a8db98a70644491d5121ae6295413343d1a08ef9fcee35e0b76f2c5`。
+> 适用基线：`kaggle-environments==1.32.6`；`kaggriculture.py` SHA-256 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`（与 upstream commit `1fa13d78` 逐字节一致）。
 > 职责：本文是详细测试目录；`BLUEPRINT.md` T0–T6 定义验收层级，`COMPETITION_OVERVIEW.md` 定义机制事实，`MODELING.md` 定义模型不变量。
 >
 > 证据标注约定（遵循 §1.2 三种证据分离）：
@@ -50,7 +50,7 @@
 | `INV-010` | 终局价值只计剩余回合内可完成 `HARVEST→背包→shed→SELL` 的数量。 | 【证据: design（agent 终局逻辑；待 agent 测试）】 |
 | `INV-011` | 任意市场前缀模拟与 pin 后官方 environment在 money/inventory/price/shed 上一致。 | 【证据: design（**无针对官方 `kaggriculture.py:market_price` 的差分测试——`market_price` 在 `tests/` 出现 0 次；仅锚点断言，缺口**）】 |
 | `INV-012` | 固定 seed、构建和玩家编号时输出可复现；交换玩家编号不产生 schema/Error 差异。 | 【证据: source:kaggriculture.py:847-849,865-868（同 seed 稳定 RNG 可复现）+ design】 |
-| `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: implemented 前半句 `tests/t6_stress/test_perf.py::test_perf002_normal_turns_do_not_recompute_the_grid`（`param_grid` 每局重建计数 = 1，用计数器而非秒表）；后半句 `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`（剥离前缀 + safety 恒开 + 健康整局 `floor/peak_level/overruns` 全 0 且 reward 仍为 5241，证明阶梯在无压力时零副作用）】 |
+| `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: implemented 前半句 `tests/t6_stress/test_perf.py::test_perf002_normal_turns_do_not_recompute_the_grid`（`param_grid` 每局重建计数 = 1，用计数器而非秒表）；后半句 `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`（剥离前缀 + safety 恒开 + 健康整局 `floor/peak_level/overruns` 全 0 且 reward 仍为 5135，证明阶梯在无压力时零副作用）】 |
 | `INV-014` | 非有限数、负数量、越界索引和未知枚举不得进入最终 action。 | 【证据: design（agent 安全层；待 agent 测试）】 |
 | `INV-015` | 任意完整 episode 最终状态不是 `ERROR`/`INVALID`，且无未记录 fallback 风暴。 | 【证据: design（agent 安全层；待 E2E 测试）】 |
 

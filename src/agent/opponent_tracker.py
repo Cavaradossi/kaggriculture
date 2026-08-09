@@ -48,7 +48,7 @@ so this module cannot change the emitted action.
 """
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
 from src.agent.constants import (
-    SHOPS, TOWN_CENTER_PRODUCTS, TOWN_CENTER_DEMAND_SCHEDULE,
+    SHOPS, TOWN_CENTER_PRODUCTS, TOWN_CENTER_DEMAND_PER_EVENT,
     TOWN_SHOP_SELL_INTERVAL, TOWN_CENTER_SELL_INTERVAL, TURNS_PER_DAY,
 )
 from src.agent.lib.prices import price_for, _MARKET, _PRICE_FLOOR
@@ -63,11 +63,18 @@ _PRIOR_WIDTH = {"WHEAT": 2000, "FERTILIZER": 1000}
 _ROUNDTRIP_SLACK = {p: TURNS_PER_DAY for p in TRACKED}
 
 
-def town_consume_units(product, step, unlocked_shops, turns_per_day=TURNS_PER_DAY):
-    """Replicate kaggriculture _town_consume (line 705) for ONE product/step.
+def town_consume_units(product, step, unlocked_shops):
+    """Replicate kaggriculture _town_consume (1.32.6, line 715) for ONE product/step.
 
     Returns the number of units the town removes from market inventory. Pure
     function of PUBLIC data (step + unlocked shop list).
+
+    Getting this wrong silently corrupts the E6 conservation residual: the whole
+    signal is `observed inventory delta - town_consume_units - our own flow`, so
+    an over-stated town term is indistinguishable from opponent selling. The
+    1.32.6 center term is FLAT (1 unit/product/event, once per 24-turn day); the
+    1.32.4 day-threshold ramp is gone. `unlocked_shops` is a multiset -- iterate
+    it, never dedupe.
     """
     if step is None:
         return 0
@@ -77,12 +84,10 @@ def town_consume_units(product, step, unlocked_shops, turns_per_day=TURNS_PER_DA
         for shop in (unlocked_shops or []):
             products = SHOPS.get(shop) or []
             if product in products:
-                # multiplier = 2 for single-product shops (line 718)
+                # multiplier = 2 for single-product shops (line 726)
                 units += 2 if len(products) == 1 else 1
     if step % TOWN_CENTER_SELL_INTERVAL == 0 and product in TOWN_CENTER_PRODUCTS:
-        day = step // max(1, int(turns_per_day))
-        units += next(m for threshold, m in TOWN_CENTER_DEMAND_SCHEDULE
-                      if day >= threshold)
+        units += TOWN_CENTER_DEMAND_PER_EVENT
     return units
 
 

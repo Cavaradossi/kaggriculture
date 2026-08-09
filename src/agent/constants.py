@@ -1,10 +1,10 @@
-"""Pinned constants for kaggle-environments==1.32.4 (source hash 9741c047...)."""
+"""Pinned constants for kaggle-environments==1.32.6 (source hash fb9215c5...)."""
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
 
 BOARD_SIZE = 10
 TILES_PER_QUADRANT = BOARD_SIZE * BOARD_SIZE // 4   # 10*10/4 = 25
 
-# Land economics — source: kaggriculture.py (pinned kaggle_environments==1.32.4).
+# Land economics — source: kaggriculture.py (pinned kaggle_environments==1.32.6).
 # NOTE: also defined locally in src/agent/ledger/core.py (LEDGER-owned). This copy
 # exists so the live planner can import land params without crossing into the ledger
 # package. Values MUST stay in sync with core.LAND_PRICES / core.LAND_ORDER until the
@@ -38,10 +38,22 @@ SHOPS = {
 }
 
 TOWN_CENTER_PRODUCTS = [p for p in PRODUCTS if p != "FERTILIZER"]
-TOWN_CENTER_DEMAND_SCHEDULE = [(20, 4), (10, 2), (0, 1)]
-# Town consume cadence (kaggriculture.py _town_consume, pinned env 1.32.4).
+# Town center demand is FLAT in 1.32.6: `market["inventory"][item] -= 1` for every
+# TOWN_CENTER_PRODUCTS item, once per center event. The 1.32.4 day-threshold ramp
+# (TOWN_CENTER_DEMAND_SCHEDULE = [(20,4),(10,2),(0,1)]) was deleted upstream.
+TOWN_CENTER_DEMAND_PER_EVENT = 1
+# Town consume cadence (kaggriculture.py _town_consume, pinned env 1.32.6).
 TOWN_SHOP_SELL_INTERVAL = 4     # towns consume from shops every N turns
-TOWN_CENTER_SELL_INTERVAL = 12  # town center consumes every N turns
+TOWN_CENTER_SELL_INTERVAL = 24  # town center consumes every N turns (was 12 in 1.32.4)
+
+# Shop unlock (kaggriculture.py _end_of_day, pinned env 1.32.6).
+# One instance is drawn every TOWN_SHOP_UNLOCK_INTERVAL days, WITH REPLACEMENT,
+# until MAX_SHOP_INSTANCES instances exist. `unlocked_shops` is therefore a
+# MULTISET: duplicates are normal and each copy consumes independently. Do not
+# assume the 8 distinct shops are ever all live (empirically seed 0 ends the
+# season with 8 instances spanning only 5 distinct shops).
+TOWN_SHOP_UNLOCK_INTERVAL = 3
+MAX_SHOP_INSTANCES = 8
 
 ANIMALS = {"GOOSE": "COOP", "COW": "PASTURE", "SHEEP": "PASTURE"}
 # BUY_ANIMAL cash cost, mirrored from kaggriculture.py ANIMALS[item]["cost"]

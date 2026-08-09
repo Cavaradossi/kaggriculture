@@ -4,7 +4,7 @@
 > 调研日期：2026-08-04（Asia/Shanghai）；机制刷新复核：2026-08-06  
 > 赛事主页：<https://www.kaggle.com/competitions/kaggriculture>  
 > 文档定位：供后续 coding agent 快速建立完整赛事上下文。本文优先记录官方页面与 Kaggle Staff 信息；社区发现会明确标为“待实测”。
-> 本轮正式本地基线：PyPI `kaggle-environments==1.32.4`；wheel 内 `kaggriculture.py` SHA-256 为 `9741c0470a8db98a70644491d5121ae6295413343d1a08ef9fcee35e0b76f2c5`。该内容与 upstream commit `fa8a021ebf33802cc4f756568e5dd90e088933cf`（2026-08-04 18:02 UTC）一致。已用该 wheel 创建环境并完成双 `PASS` 720 回合冒烟；线上后台是否部署同一构建仍须由 replay/提交产物确认。
+> 本轮正式本地基线：PyPI `kaggle-environments==1.32.6`；wheel 内 `kaggriculture.py` SHA-256 为 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`。该内容与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394，2026-08-07 16:42 UTC）逐字节一致。已用该 wheel 创建环境并完成双 `PASS` 720 回合冒烟；线上后台是否部署同一构建仍须由 replay/提交产物确认。
 
 ## 1. 一页结论
 
@@ -361,7 +361,7 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 9. `HARVEST` 一次取走 tile 当前全部 `yield_units`。
 10. `BUY_PRODUCT` 与 `BUY_ANIMAL` 逐单位进入 shed；shed 满时对应订单停止。
 
-上述机制已绑定到本地 PyPI wheel `1.32.4` 及其源码哈希，证据见 `MODELING.md` B.3。仍需版本化处理的是 Kaggle 线上后台是否部署相同构建；Notebook UI 与 CLI submission artifact 的差异也仍需通过空目录打包冒烟确认。
+上述机制已绑定到本地 PyPI wheel `1.32.6` 及其源码哈希，证据见 `MODELING.md` B.3。仍需版本化处理的是 Kaggle 线上后台是否部署相同构建；Notebook UI 与 CLI submission artifact 的差异也仍需通过空目录打包冒烟确认。
 
 商店解锁在官方 environment内部对固定 seed 可复现，但 seed 从 configuration 读取后被清除，不暴露给 agent。因此可用于本地 deterministic benchmark，不能让线上 agent 预知未来商店；在线仍只能依据已经公开的 `town.unlocked_shops` 更新计划。
 

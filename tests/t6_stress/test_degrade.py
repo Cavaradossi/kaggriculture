@@ -442,6 +442,19 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 
 # ============================================================ no-pressure guard
 
+# Exact seed-0 reward of the healthy reference episode. This number is a
+# function of the ENGINE, not just of our agent, so it moves whenever the pin
+# moves and must be RE-DERIVED (never "fixed" by nudging) on every bump:
+#   1.32.4 -> 5241.0
+#   1.32.6 -> 5135.0  (-106, -2.0%)
+# The drop is the flattened town centre: 1.32.4 consumed on a 12-turn interval
+# with a 1/2/4 day-ramp multiplier, 1.32.6 consumes a flat 1 unit on a 24-turn
+# interval. Less town absorption -> market inventory climbs -> prices decay ->
+# lower terminal balance. Verified identical with the pre- and post-INV-004
+# market_planner, so the delta is engine-only.
+HEALTHY_SEED0_REWARD = 5135.0
+
+
 def test_degrade_is_inert_on_a_healthy_episode():
     """INV-013's other half: the ladder must cost nothing when nothing is wrong.
 
@@ -449,14 +462,17 @@ def test_degrade_is_inert_on_a_healthy_episode():
     and must reproduce the pre-ladder reward exactly.
     """
     from kaggle_environments import make
+    from src.agent.capability import ENV_VERSION
     import main
 
     env = make("kaggriculture", configuration={"seed": 0})
     env.run([main.agent, "pass"])
 
     assert [s.status for s in env.state] == ["DONE", "DONE"]
-    assert [s.reward for s in env.state] == [5241.0, 3000.0], (
-        "the degrade ladder changed behaviour on a healthy episode")
+    assert [s.reward for s in env.state] == [HEALTHY_SEED0_REWARD, 3000.0], (
+        "either the degrade ladder changed behaviour on a healthy episode, or "
+        f"the engine drifted off the {ENV_VERSION} pin -- run tools/pin_env.py "
+        "before touching HEALTHY_SEED0_REWARD")
     sessions = list(policy._SESSIONS.values())
     assert sessions, "no session was recorded -- the spy is looking at the wrong object"
     for s in sessions:
