@@ -4,7 +4,9 @@ from src.agent.constants import (
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
 from src.agent.ledger.absorption import daily_absorption
 from src.agent.consumption import LedgerValue, Provenance, Usage
-from src.agent.lib.prices import price_for, _MARKET
+# price_for is re-exported: tests/t2_ledger pins the LED-001 anchor through
+# ledger.core, which stays the single public face of the ledger (BLUEPRINT §7).
+from src.agent.lib.prices import price_for, price_path, _MARKET  # noqa: F401
 
 # Land economics — source: kaggriculture.py:83-84 (pinned 1.32.4).
 LAND_ORDER = ["NE", "SW", "SE"]          # unlock order beyond NW
@@ -55,8 +57,7 @@ def absorption_grid_row(product, unlocked_shops, day=20):
 def wheat_price_path(q, I0=None):
     """E4 grid entry (usage=QUOTA): wheat make-or-buy marginal price path."""
     p = _MARKET["WHEAT"]
-    I0 = I0 if I0 is not None else p["I0"]
-    prices = [price_for("WHEAT", I0 - k) for k in range(max(0, q))]
+    prices = price_path("WHEAT", q, I0)
     base = p["base"]
     return LedgerValue(
         {"avg_price": (sum(prices) / len(prices)) if prices else base,
@@ -73,8 +74,7 @@ def crop_price_path(crop, q, I0=None):
     if crop not in _MARKET:
         return None
     p = _MARKET[crop]
-    I0 = I0 if I0 is not None else p["I0"]
-    prices = [price_for(crop, I0 - k) for k in range(max(0, q))]
+    prices = price_path(crop, q, I0)
     base = p["base"]
     return LedgerValue(
         {"avg_price": (sum(prices) / len(prices)) if prices else base,

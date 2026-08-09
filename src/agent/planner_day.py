@@ -2,6 +2,7 @@ import os
 from src.agent.constants import (
     L1_CROP_CAPS, CROPS, STARTING_MONEY, LAND_PRICES, TILES_PER_QUADRANT,
 )
+from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
 
 SELL_PRODUCTS = ["WHEAT", "CARROT"]  # deep products: sell promptly (A.2)
@@ -13,16 +14,8 @@ ANIMAL_CFG_PATH_HINT = os.path.join(
 _WINNER_CACHE = None
 
 def _load_animal_cfg():
-    base = globals().get("__file__") or os.path.join(
-        os.getcwd(), "src", "agent", "planner_day.py"
-    )
-    path = os.path.join(os.path.dirname(base), "params", "budget.json")
-    try:
-        import json
-        with open(path) as f:
-            return json.load(f).get("animals", {}) or {}
-    except FileNotFoundError:
-        return {}
+    # Delegates to the layer-0 budget loader (single parse + cache).
+    return budget_mod.animals()
 
 def _land_winner_buy():
     """E5: how many extra quadrants the ledger search wants (0/1/2)."""

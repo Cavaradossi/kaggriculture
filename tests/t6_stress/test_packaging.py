@@ -1,0 +1,271 @@
+"""T6 packaging (TESTING.md PKG-001..004).
+
+The archive is rebuilt from the working tree for every run, so these assertions
+describe what would actually be submitted right now -- not a stale sub.tar.gz.
+"""
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from src.agent import budget as budget_mod  # noqa: E402
+from src.agent.contracts import RunMode, get_run_mode, set_run_mode  # noqa: E402
+
+
+def _load_tool(name):
+    spec = importlib.util.spec_from_file_location(
+        name, os.path.join(ROOT, "tools", name + ".py")
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+pkg = _load_tool("package")
+
+
+@pytest.fixture(scope="module")
+def archive(tmp_path_factory):
+    dest = tmp_path_factory.mktemp("pkg") / "sub.tar.gz"
+    pkg.build(str(dest))
+    return str(dest)
+
+
+@pytest.fixture(scope="module")
+def obs_cfg():
+    from kaggle_environments import make
+    env = make("kaggriculture", configuration={"seed": 0})
+    # Plain dicts: the child must not need kaggle_environments to be importable.
+    return (json.loads(json.dumps(env.state[0].observation)),
+            json.loads(json.dumps(env.configuration)))
+
+
+# ---------------------------------------------------------------- PKG-001
+
+def test_pkg001_archive_layout_is_submission_safe(archive):
+    info = pkg.inspect(archive)
+    assert info["has_root_main"], "main.py must sit at the archive root"
+    assert info["escaping"] == [], "absolute or parent-relative members: %s" % info["escaping"]
+    assert info["pycache"] == [], "__pycache__/.pyc must not ship: %s" % info["pycache"]
+    assert info["size"] <= pkg.MAX_BYTES, info["size"]
+    assert any(n.startswith("src/agent/") for n in info["names"])
+    # params/ must ride along, otherwise the agent silently falls back to defaults
+    assert "src/agent/params/budget.json" in info["names"]
+    assert "src/agent/params/caps.json" in info["names"]
+
+
+def test_pkg001_extracted_package_runs_from_an_empty_dir(archive, obs_cfg):
+    obs, cfg = obs_cfg
+    res = pkg.smoke(archive, obs, cfg)
+    assert res["ok"], res
+    assert res["keys"] == ["farmer", "hands", "market"], res["keys"]
+
+
+def test_pkg001_no_parent_directory_dependency(archive, obs_cfg):
+    """The child runs with cwd = extract dir and an empty PYTHONPATH, so a
+    surviving dependency on the repo checkout would raise ImportError."""
+    obs, cfg = obs_cfg
+    res = pkg.smoke(archive, obs, cfg)
+    outside = [p for p in res["outside"] if ROOT in p]
+    assert outside == [], "loaded modules from the source checkout: %s" % outside
+
+
+# ---------------------------------------------------------------- PKG-002
+
+def test_pkg002_full_episode_without_network_or_project_env_and_zero_writes(archive, tmp_path):
+    """720 turns in the extracted package: no network, no project env vars,
+    and not one byte written to the package directory."""
+    import tarfile
+    work = tmp_path / "run"
+    work.mkdir()
+    with tarfile.open(archive, "r:gz") as tar:
+        try:
+            tar.extractall(str(work), filter="data")
+        except TypeError:  # pragma: no cover
+            tar.extractall(str(work))
+
+    def snapshot(base):
+        out = {}
+        for cur, dirs, files in os.walk(base):
+            for fn in files:
+                p = os.path.join(cur, fn)
+                st = os.stat(p)
+                out[os.path.relpath(p, base)] = (st.st_size, st.st_mtime_ns)
+        return out
+
+    before = snapshot(str(work))
+
+    child = r"""
+import os, sys
+sys.path.insert(0, os.getcwd())
+import kaggle_environments            # import BEFORE the socket ban
+import socket
+def _blocked(*a, **k):
+    raise OSError("network access is forbidden inside a submission")
+socket.socket = _blocked
+socket.create_connection = _blocked
+socket.getaddrinfo = _blocked
+from kaggle_environments import make
+import main
+env = make("kaggriculture", configuration={"seed": 0})
+env.run([main.agent, "pass"])
+print("PKG2 " + repr([s.status for s in env.state]) + " " + repr([s.reward for s in env.state]))
+"""
+    # Scrub every project variable; keep only what the interpreter needs.
+    env = {
+        "PATH": os.environ.get("PATH", ""),
+        "HOME": os.environ.get("HOME", ""),
+        "PYTHONDONTWRITEBYTECODE": "1",  # interpreter writes are not agent writes
+        "PYTHONPATH": "",
+    }
+    assert not any(k.startswith("KAGG") for k in env)
+
+    out = subprocess.run([sys.executable, "-c", child], cwd=str(work),
+                         capture_output=True, text=True, env=env, timeout=900)
+    line = [l for l in out.stdout.splitlines() if l.startswith("PKG2 ")]
+    assert line, "child failed\nstdout:\n%s\nstderr:\n%s" % (out.stdout, out.stderr)
+    assert "['DONE', 'DONE']" in line[0], line[0]
+    assert "3000.0" != line[0].split()[-1], line[0]
+
+    after = snapshot(str(work))
+    created = sorted(set(after) - set(before))
+    modified = sorted(k for k in set(after) & set(before) if after[k] != before[k])
+    assert created == [], "agent wrote new files: %s" % created
+    assert modified == [], "agent modified files: %s" % modified
+
+
+# ---------------------------------------------------------------- PKG-003
+
+def test_pkg003_runs_without_site_packages(archive, obs_cfg):
+    """`-S` disables site, so any accidental third-party import fails here."""
+    obs, cfg = obs_cfg
+    res = pkg.smoke(archive, obs, cfg, no_site=True)
+    assert res["ok"], res
+
+
+# An absolute path anchored at a machine root, or a reference to an interpreter's
+# package dir. A bare ".venv" substring is deliberately NOT a pattern here: it
+# legitimately appears as a *relative* os.walk skip filter (build_id.py), and
+# flagging it made this test fail on correct code.
+_DEV_PATH_PATTERNS = (
+    ROOT,               # this checkout's absolute path
+    "/Users/",
+    "/home/",
+    "site-packages",
+    "dist-packages",
+)
+
+
+def test_pkg003_no_absolute_dev_paths_in_shipped_sources():
+    """PKG-003: shipped code must locate itself relative to __file__, never via a
+    path that only exists on the dev machine or inside this virtualenv."""
+    offenders = []
+    for cur, dirs, files in os.walk(os.path.join(ROOT, "src")):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        for fn in files:
+            if not fn.endswith(".py"):
+                continue
+            p = os.path.join(cur, fn)
+            with open(p) as f:
+                src = f.read()
+            hits = [pat for pat in _DEV_PATH_PATTERNS if pat in src]
+            # Windows drive-absolute form, e.g. "C:\\Users\\..."
+            if re.search(r"[A-Za-z]:\\\\", src):
+                hits.append("drive-absolute")
+            if hits:
+                offenders.append((os.path.relpath(p, ROOT), hits))
+    assert offenders == [], "hardcoded machine paths in shipped sources: %s" % offenders
+
+
+def test_pkg003_dev_path_scan_actually_fires(tmp_path):
+    """Mutation guard: the scan above is only meaningful if it still catches a
+    real offender. Without this, narrowing the patterns could silently disarm it."""
+    src_dir = tmp_path / "src" / "agent"
+    src_dir.mkdir(parents=True)
+    (src_dir / "bad.py").write_text('CAPS = "%s/src/agent/params/caps.json"\n' % ROOT)
+
+    offenders = []
+    for cur, dirs, files in os.walk(str(tmp_path / "src")):
+        for fn in files:
+            src = open(os.path.join(cur, fn)).read()
+            if any(pat in src for pat in _DEV_PATH_PATTERNS):
+                offenders.append(fn)
+    assert offenders == ["bad.py"]
+
+
+# ---------------------------------------------------------------- PKG-004
+
+def test_pkg004_verify_params_passes_on_the_real_tree():
+    assert pkg.verify_params() == []
+
+
+@pytest.mark.parametrize("broken", ["missing", "corrupt", "incomplete"])
+def test_pkg004_build_mode_blocks_a_broken_budget(tmp_path, broken):
+    """BUILD must refuse; the point of PKG-004 is that a bad file cannot be
+    silently replaced by defaults on the way into an artifact."""
+    path = tmp_path / "budget.json"
+    if broken == "corrupt":
+        path.write_text("{not json,,,")
+    elif broken == "incomplete":
+        path.write_text(json.dumps({"cash_reserve": 0.0}))
+    # "missing": leave the file absent
+
+    prev = get_run_mode()
+    try:
+        set_run_mode(RunMode.BUILD)
+        budget_mod.reset_cache()
+        with pytest.raises(ValueError):
+            budget_mod.load(str(path), force=True)
+    finally:
+        set_run_mode(prev)
+        budget_mod.reset_cache()
+
+
+@pytest.mark.parametrize("broken", ["missing", "corrupt", "incomplete"])
+def test_pkg004_online_degrades_to_defaults_but_records_the_error(tmp_path, broken):
+    """ONLINE must never raise -- but it must not pretend the file was fine
+    either, otherwise a bad artifact runs a whole episode unnoticed."""
+    path = tmp_path / "budget.json"
+    if broken == "corrupt":
+        path.write_text("{not json,,,")
+    elif broken == "incomplete":
+        path.write_text(json.dumps({"cash_reserve": 0.0}))
+
+    prev = get_run_mode()
+    try:
+        set_run_mode(RunMode.ONLINE)
+        budget_mod.reset_cache()
+        data = budget_mod.load(str(path), force=True)
+        assert data["shed_buffer"] == budget_mod.DEFAULTS["shed_buffer"]
+        assert budget_mod.last_error(), "a broken budget must be recorded, not swallowed"
+    finally:
+        set_run_mode(prev)
+        budget_mod.reset_cache()
+
+
+@pytest.mark.parametrize("broken", ["missing", "corrupt", "no_capabilities"])
+def test_pkg004_verify_params_detects_a_broken_caps_file(tmp_path, broken):
+    """Mutation cases: verify_params() must actually fire, not just return []."""
+    fake = tmp_path / "src" / "agent" / "params"
+    fake.mkdir(parents=True)
+    # a valid budget so the caps problem is the only one reported
+    real_budget = os.path.join(ROOT, "src", "agent", "params", "budget.json")
+    (fake / "budget.json").write_text(open(real_budget).read())
+
+    if broken == "corrupt":
+        (fake / "caps.json").write_text("{[]")
+    elif broken == "no_capabilities":
+        (fake / "caps.json").write_text(json.dumps(
+            {"env_version": "x", "source_hash": "y", "capabilities": {}}))
+
+    problems = pkg.verify_params(root=str(tmp_path))
+    assert problems, "verify_params() missed a broken caps.json (%s)" % broken
+    assert any("caps.json" in p for p in problems), problems

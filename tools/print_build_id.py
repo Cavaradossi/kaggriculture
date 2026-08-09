@@ -3,10 +3,17 @@
 Run with the project .venv active. NOT shipped in the submission (keeps the
 ONLINE path free of subprocess per §4).
 """
-import subprocess, os
-from src.agent.build_id import _sha8_of_file, _tree_hash
+import os
+import subprocess
+import sys
 
+# SUBMIT_CHECKLIST item 1 runs this as `python tools/print_build_id.py`, which puts
+# tools/ on sys.path -- not the repo root -- so `src` would not resolve.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from src.agent.build_id import VERSION, _sha8_of_file, _tree_hash  # noqa: E402
 try:
     sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"],
                                   cwd=ROOT).decode().strip()
@@ -18,4 +25,4 @@ except Exception:
 caps8 = _sha8_of_file(os.path.join(ROOT, "src", "agent", "params", "caps.json"))
 ledger8 = _tree_hash(os.path.join(ROOT, "src", "agent", "ledger"), 8)
 budget8 = _sha8_of_file(os.path.join(ROOT, "src", "agent", "params", "budget.json"))
-print(f"0.1+{vcs7}.{caps8}.{ledger8}.{budget8}")
+print(f"{VERSION}+{vcs7}.{caps8}.{ledger8}.{budget8}")

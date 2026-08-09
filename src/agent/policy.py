@@ -18,7 +18,7 @@ from src.agent.market_planner import build_market_orders
 from src.agent.safety_layer import sanitize
 from src.agent.consumption import CapabilityProfile
 from src.agent.constants import TURNS_PER_DAY
-import json
+from src.agent import budget as budget_mod
 import os
 
 _PROFILE = None
@@ -59,13 +59,6 @@ def _caps_path():
     return os.path.join(os.path.dirname(base), "params", "caps.json")
 
 
-def _budget_path():
-    base = globals().get("__file__") or os.path.join(
-        os.getcwd(), "src", "agent", "policy.py"
-    )
-    return os.path.join(os.path.dirname(base), "params", "budget.json")
-
-
 def _profile():
     global _PROFILE
     if _PROFILE is None:
@@ -74,13 +67,11 @@ def _profile():
 
 
 def _load_budget():
-    # Single source of truth: load params/budget.json instead of a hardcoded stub.
-    # Note: budget.json uses "shed_warn_threshold" (not the old broken "shed_warn").
-    try:
-        with open(_budget_path()) as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return {"cash_reserve": 0.0, "shed_buffer": 10, "shed_warn_threshold": 90}
+    # Single source of truth: src.agent.budget owns parsing, validation and
+    # caching. Reading params/budget.json here on every turn cost two disk
+    # reads per turn (this call plus planner_day's animal config) and left no
+    # single place to enforce PKG-004's "do not ship a broken artifact".
+    return budget_mod.load()
 
 
 def _track_opponent(observation, state, action):

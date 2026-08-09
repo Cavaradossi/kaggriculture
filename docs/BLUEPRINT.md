@@ -166,6 +166,7 @@ tests/
 - `ledger/core.py`：纯函数公共入口，实现 MODELING §3 全部联立（生产账本、双侧价格曲线、共享吸收与共享采购成本路径、资金与资本爬坡、情景可清算前沿）；可拆分 `ledger/{prices,production,absorption,cashflow,logistics}.py` 子模块，**仅 `core.py` 组合并对外输出版本化账本**，禁止他处计算经济数值。
 - `tools/ledger/build.py`（序列化 `ledger.pack` + `docs/generated`）与 T2 hash CI **推迟到 E2 通过后再建**；E0–E2 用 `caps.json` + 少量 `constants` SOURCE + 能跑的 L1。
 - `ledger.pack` 契约：必须带 **schema 版本号 + 内容哈希 + 大小上限**（上限写进 `budget.json`，超限即打包失败）；只序列化"小范围整数区间前缀缓存 + 参数"，**不得**试图落盘全库存域价格前缀和。
+- **前缀缓存已落地（内存态）**：`lib/prices.py:price_path` 是上述"小范围整数区间前缀缓存"的进程内形式——边际价格路径 `[P(I0), P(I0−1), …]` 是 `(item, I0)` 的纯函数且**前缀可复用**，E4 网格搜索会重复索取约 2.6k 次。缓存前 step0 = 0.637s（超 `budget.json` 的 0.5s），缓存后 = 0.051s。双向设界：**仅缓存默认 `I0`**（移位 `I0` 由对手实时净流量决定，缓存键会无界增长），且长度不超过 `_MAX_PREFIX`；越界请求直接计算不入缓存。等价性由 `tests/t2_ledger/test_price_path_cache.py` 逐点对齐朴素表达式并做变异验证。序列化落盘的 `ledger.pack` 仍按本节延后。
 - 禁止把 §3.1 / §3.3 / §3.4 手工静态表当新真源——派生表必须由同一账本生成。
 
 ## 8. RunMode 与 BUILD_ID
@@ -177,6 +178,12 @@ tests/
 - `VCS7` 优先取 Git commit SHA 前 7 位（工作区脏时追加 `-dirty`）；**无 Git 仓库时回落为源码树内容哈希前 7 位并加 `t` 前缀**（如 `ta1b2c3d`）。版本可追溯性由内容哈希保证，**打包合法性不依赖 `.git` 是否存在**。
 
 **边界扫描**（`tools/boundary_scan.py`，CI 门禁）：禁第三方 import（白名单外）、禁写盘、禁线上热路径 `assert`、禁读 env var / 网络、检查 §4 的 import 方向表。
+
+判定口径（三条，均为踩过坑后固化）：
+1. **方向检查只对一方模块生效**。标准库不参与层比较——早期把未知模块默认成第 2 层，导致第 0 层的 `from enum import Enum` 被报成"下层 import 上层"。
+2. **未登记的一方模块 = 硬违规**，不做最长前缀猜测。只有 `ledger` / `lib` 两个包允许子模块继承包层级（§4 明确允许 `ledger/core.py` 组合同包子模块）；其余模块必须逐个登记，否则新增模块会静默绕过门禁。
+3. **禁用调用走 AST 而非子串匹配**。`build_id.py` 文档字符串里写着"no subprocess"曾被误判为违规。
+扫描器自身由 `tests/t0_contract/test_boundary_scan.py` 用变异用例守护：每条规则都有一个"故意违规的合成模块"证明它仍会触发，另有历史误报的回归用例。
 
 ## 9. 测试七层 T0–T6
 
@@ -191,6 +198,20 @@ tests/
 | T4 E2E | 720 回合闭环 + **运行时安全不变量** | `TESTING.md` `INV-*`、`SCH-*`、`END-*`、`E2E-001/002` 全绿；跑满、0 Error/非法、终局可清算；解压空目录仅经 `main.py` 调用；不得靠官方 environment no-op/部分失败兜底 |
 | T5 Mirror | **结构性自毁专项** | `TESTING.md` `E2E-003/004/005`：exact + 参数扰动 + 玩家编号交换均不 self-destruct |
 | T6 强度 | 性能 / 竞争回归 / 打包压力 **三类** | `TESTING.md` `PERF-*`、`PKG-*` 与 `E2E-006` 全绿；planner 超时注入仍返回 cached feasible action/PASS 且不 Error |
+
+**T6 实测基线**（`tools/perf_baseline.py`，seed=0，719 回合，`kaggle-environments==1.32.4`）：
+
+| 桶 | p50 | p99 | max | budget | 结论 |
+|---|---|---|---|---|---|
+| step0（独立冷进程） | — | 0.0509 | 0.0509 | 0.500 | PASS |
+| day_boundary | 0.00012 | 0.00017 | 0.00017 | 0.100 | PASS |
+| normal | 0.00012 | 0.00031 | 0.00035 | 0.050 | PASS |
+
+`param_grid` 每局重建 1 次（PERF-002 要求 ≤1）；整局 wall 2.74s；reward `[5241, 3000]`。step0 必须在**新进程**里测——同进程复测量到的是热缓存，会假绿。
+
+**E2E-006 不能钉死 seed→首店表**：env 的 `_end_of_day` 里 `_spawn_weeds` 与首店抽取**共用同一个 rng**，而 `if tile is None and rng.random() < chance` 的短路语义使抽取次数正比于空地块数，即随双方 agent 行为变化。同一 seed 0，`["pass","pass"]` 得 `YARN_STORE`，本方 agent 得 `ICE_CREAM_SHOP`。因此改为**运行时自发现**：用真实 agent 扫 seed 直到 8 家店全覆盖（当前 0..30 足够），只断言覆盖度与逐店存活，不断言具体映射。
+
+**seed 擦除语义**：`resolve_episode_seed` **不删除** key，而是 `config["seed"] = None`（`kaggle_environments/utils.py:227-230`）。故 `"seed" in configuration` 恒为真、值为 `None`——`configuration.get("seed", 0)` 会拿到 `None` 而非 `0`，任何算术都会在 1s actTimeout 内抛异常。源码扫描据此只针对 `configuration`/`cfg`/`env`/`info` 根名，不再匹配 `CROPS[crop]["seed"]`（那是作物**种子售价**）。
 
 ## 10. 依赖阶梯 E0–E7（对齐 L1–L3，MODELING C.3）
 

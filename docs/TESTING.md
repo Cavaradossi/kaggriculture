@@ -214,15 +214,15 @@
 | `E2E-003` | exact mirror | 不出现双方共同 shed 溢出、不可清算囤货或异常价格自毁。 | 【证据: design（agent E2E；待 E2E 测试）】 |
 | `E2E-004` | 参数轻微扰动 mirror | 策略切换不振荡，风险指标在预注册阈值内。 | 【证据: design（agent E2E；待 E2E 测试）】 |
 | `E2E-005` | 对手极端早卖/晚卖/不卖/大量买 wheat | 己方仍保持现金、shed、feed 和清算可行。 | 【证据: design（agent E2E；待 E2E 测试）】 |
-| `E2E-006` | 多 seed 覆盖所有首店及解锁排列代表 | 不依赖隐藏 seed；观测驱动承诺正确。 | 【证据: design（agent E2E；结合 source :847-849 稳定 RNG）】 |
-| `PERF-001` | step 0 冷启动 | import、初始化和首动作在预算内；不在线建大表/JIT。 | 【证据: design（agent 性能；待 PERF 测试）】 |
-| `PERF-002` | 普通/日界/事件触发回合 | 分别记录 p50/p95/p99/max；普通回合无全量重算。 | 【证据: design（agent 性能；待 PERF 测试）】 |
+| `E2E-006` | 多 seed 覆盖所有首店及解锁排列代表 | 不依赖隐藏 seed；观测驱动承诺正确。 | 【证据: implemented `tests/t6_stress/test_seed_coverage.py`（首店映射**运行时自发现**，不可钉表：source :813-817/:847-868 中 `_spawn_weeds` 与首店抽取共用同一 rng，抽取位置随 agent 行为漂移。seed 擦除为置 `None` 而非删键，见 `utils.py:227-230`）】 |
+| `PERF-001` | step 0 冷启动 | import、初始化和首动作在预算内；不在线建大表/JIT。 | 【证据: implemented `tests/t6_stress/test_perf.py`（**必须新进程测**，同进程会量到热缓存假绿）；实测 0.0509s / budget 0.500s】 |
+| `PERF-002` | 普通/日界/事件触发回合 | 分别记录 p50/p95/p99/max；普通回合无全量重算。 | 【证据: implemented `tests/t6_stress/test_perf.py` + `tools/perf_baseline.py`；normal p99 0.00031s / day_boundary p99 0.00017s；`param_grid` 每局重建计数 = 1】 |
 | `PERF-003` | overage 60/阈值/0 | 按固定顺序降级，safety 永不被关闭。 | 【证据: design（agent 性能；待 PERF 测试）】 |
 | `PERF-004` | 人工注入慢 ledger/planner | 超时返回 cache/PASS，episode 不 Error。 | 【证据: design（agent 性能；结合 ACT/SCH 安全层；待 PERF 测试）】 |
-| `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: design（agent 打包；待 PKG 测试）】 |
-| `PKG-002` | 禁网络、只读 cwd、无项目环境变量 | 720 回合可运行且零写盘。 | 【证据: design（agent 打包；待 PKG 测试）】 |
-| `PKG-003` | 仅提交白名单依赖 | 无本地 `.venv`、绝对路径或隐式 site-packages 依赖。 | 【证据: design（agent 打包；待 PKG 测试）】 |
-| `PKG-004` | caps/ledger/budget 缺失或损坏 | BUILD 阻断；ONLINE artifact 冒烟不得静默带坏文件。 | 【证据: design（agent 打包/构建；待 PKG 测试）】 |
+| `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `tools/package.py`；31.7 KiB / 40 members】 |
+| `PKG-002` | 禁网络、只读 cwd、无项目环境变量 | 720 回合可运行且零写盘。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（socket 打桩为抛异常 + 清空 env + 前后文件快照比对）】 |
+| `PKG-003` | 仅提交白名单依赖 | 无本地 `.venv`、绝对路径或隐式 site-packages 依赖。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（`-S` 无 site 冒烟 + 绝对路径扫描）。扫描口径为**真实机器绝对路径**：裸 `.venv` 子串会误伤 `build_id.py` 中的相对 walk 过滤器】 |
+| `PKG-004` | caps/ledger/budget 缺失或损坏 | BUILD 阻断；ONLINE artifact 冒烟不得静默带坏文件。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `src/agent/budget.py`（BUILD/LOCAL_DEV 抛错、SIM_EVAL/ONLINE 降级到 DEFAULTS 并留 `last_error()`）】 |
 
 ## 9. 属性测试与有状态 Fuzz
 
