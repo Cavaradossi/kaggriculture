@@ -13,16 +13,32 @@ ANIMAL_CFG_PATH_HINT = os.path.join(
 
 _WINNER_CACHE = None
 
+#: Pinned mirror of the E5 grid winner's ``buy_land``, used only when the
+#: degrade ladder strips the candidate re-score (BLUEPRINT §3 rung 3) before the
+#: real search has ever run. It is NOT a second source of truth:
+#: ``test_degrade.py`` fails if the live grid winner ever drifts away from it,
+#: so the fallback cannot quietly go stale.
+FALLBACK_BUY_LAND = 1
+
 def _load_animal_cfg():
     # Delegates to the layer-0 budget loader (single parse + cache).
     return budget_mod.animals()
 
-def _land_winner_buy():
-    """E5: how many extra quadrants the ledger search wants (0/1/2)."""
+def _land_winner_buy(allow_rescore=True):
+    """E5: how many extra quadrants the ledger search wants (0/1/2).
+
+    ``allow_rescore=False`` is the degrade path: return the warm cache if we
+    have one (free), otherwise the pinned fallback. The cache is deliberately
+    left unpopulated in that case, so a later healthy turn still runs the real
+    search instead of freezing the guess for the rest of the episode.
+    """
     global _WINNER_CACHE
-    if _WINNER_CACHE is None:
-        w = build_param_grid().get("winner")
-        _WINNER_CACHE = w["params"].get("buy_land", 0) if w else 0
+    if _WINNER_CACHE is not None:
+        return _WINNER_CACHE
+    if not allow_rescore:
+        return FALLBACK_BUY_LAND
+    w = build_param_grid().get("winner")
+    _WINNER_CACHE = w["params"].get("buy_land", 0) if w else 0
     return _WINNER_CACHE
 
 def _affordable_land(seed_cost):
@@ -37,11 +53,11 @@ def _affordable_land(seed_cost):
             break
     return k
 
-def decide(state):
+def decide(state, allow_rescore=True):
     bootstrap = (state.step == 0)
     acfg = _load_animal_cfg()
     seed_cost = sum(CROPS[c]["seed"] * n for c, n in L1_CROP_CAPS.items())
-    want = _land_winner_buy()
+    want = _land_winner_buy(allow_rescore=allow_rescore)
     # Joint cash constraint: cannot buy land we can't afford after seeds.
     buy_land = min(want, _affordable_land(seed_cost)) if bootstrap else 0
     plant_caps = dict(L1_CROP_CAPS)

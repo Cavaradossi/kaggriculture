@@ -2,7 +2,8 @@
 
 Owns the `agent(observation, configuration)` entry function plus the RunMode
 safety guard. It composes the deterministic pipeline
-(planner_day -> scheduler_turn + market_planner -> safety_layer).
+(planner_day -> scheduler_turn + market_planner -> safety_layer) and applies the
+BLUEPRINT §3 degrade ladder on top of it.
 
 The word "policy" here matches MODELING.md's usage (cached/crop/sell policy):
 it is the agent's rule-based strategy, not a trained mapping pi(a|s). If a
@@ -19,30 +20,58 @@ from src.agent.safety_layer import sanitize
 from src.agent.consumption import CapabilityProfile
 from src.agent.constants import TURNS_PER_DAY
 from src.agent import budget as budget_mod
+from src.agent import degrade
 import os
 
 _PROFILE = None
-# E6 opponent trackers, keyed by player index. Module scope (not per-call) so the
-# inventory-conservation signal can actually accumulate across turns; keyed by
-# player because self-play runs BOTH seats through this same function.
-_TRACKERS = {}
 
 
-def _tracker_for(player, step):
-    """Persistent per-player OpponentTracker, reset at episode start.
+class _Session:
+    """Per-seat, per-episode scratch state.
 
-    A new episode is detected by the step counter restarting or moving
+    Module scope (not per-call) so the E6 inventory-conservation signal can
+    accumulate across turns and the degrade controller can latch across turns.
+    Keyed by player because self-play runs BOTH seats through this function.
+    """
+
+    __slots__ = ("turn", "_tracker", "controller", "plan")
+
+    def __init__(self, turn):
+        self.turn = turn
+        self._tracker = None
+        self.controller = degrade.DegradeController()
+        self.plan = None
+
+    def tracker(self):
+        # Imported lazily: PERF-001 forbids paying for E6 at import time.
+        if self._tracker is None:
+            from src.agent.opponent_tracker import OpponentTracker
+            self._tracker = OpponentTracker()
+        return self._tracker
+
+
+_SESSIONS = {}
+
+
+def reset_sessions():
+    """Test hook: forget every seat's belief/degrade/plan state."""
+    _SESSIONS.clear()
+
+
+def _session_for(player, turn):
+    """Persistent per-player session, reset at episode start.
+
+    A new episode is detected by the turn counter restarting or moving
     backwards, which also keeps repeated in-process runs (self-play harnesses,
     tests) from leaking belief state between episodes.
     """
-    from src.agent.opponent_tracker import OpponentTracker
-    entry = _TRACKERS.get(player)
-    if entry is None or step is None or step <= 0 or step <= entry[0]:
-        entry = [-1 if step is None else int(step), OpponentTracker()]
-        _TRACKERS[player] = entry
+    s = _SESSIONS.get(player)
+    if s is None or turn is None or turn <= 0 or turn <= s.turn:
+        s = _Session(-1 if turn is None else int(turn))
+        _SESSIONS[player] = s
     else:
-        entry[0] = int(step)
-    return entry[1]
+        s.turn = int(turn)
+    return s
 
 
 def _caps_path():
@@ -74,7 +103,7 @@ def _load_budget():
     return budget_mod.load()
 
 
-def _track_opponent(observation, state, action):
+def _track_opponent(observation, state, action, session):
     """E6: update opponent flow intervals from the PUBLIC observation.
 
     Runs AFTER sanitize on purpose: safety_layer._clean_market rewrites the
@@ -84,7 +113,8 @@ def _track_opponent(observation, state, action):
 
     Observational only -- nothing downstream reads the intervals, so a failure
     here must never cost a live turn. Errors are contained online and surfaced
-    everywhere else so tests cannot go false-green.
+    everywhere else so tests cannot go false-green. That same property is why
+    this is the first *implemented* rung of the degrade ladder.
     """
     try:
         if not isinstance(observation, dict):
@@ -94,9 +124,8 @@ def _track_opponent(observation, state, action):
         opp_public = farms[opp_idx] if 0 <= opp_idx < len(farms) else {}
         # The env reads its step counter as day*turnsPerDay + hour
         # (kaggriculture.py:887,926-927); both fields are public.
-        step = (int(observation.get("day", 0)) * TURNS_PER_DAY
-                + int(observation.get("hour", 0)))
-        _tracker_for(state.player, step).update(
+        step = state.day * TURNS_PER_DAY + state.hour
+        session.tracker().update(
             opp_public or {},
             market=observation.get("market"),
             own_orders=action.get("market"),
@@ -108,24 +137,59 @@ def _track_opponent(observation, state, action):
             raise
 
 
+def _compose(observation, state, session):
+    """Build one turn's action under the current degrade level.
+
+    The level is re-read before each optional stage rather than frozen at turn
+    start: a planner that ate the whole allowance must not also be granted the
+    market layer. Because the ladder is a prefix of a fixed list, re-reading can
+    only ever strip more, never resurrect an already-cut stage.
+    """
+    ctl = session.controller
+    profile = _profile()
+    budget = _load_budget()
+
+    if ctl.stage_on(degrade.STAGE_CACHED_L1):
+        plan = decide(state, allow_rescore=ctl.stage_on(degrade.STAGE_CANDIDATE_RESCORE))
+        session.plan = plan
+    else:
+        plan = session.plan
+        if plan is None:
+            # Starved before any plan was ever cached. PASS is the documented
+            # last resort (TESTING.md PERF-004 "cache/PASS"), and it still goes
+            # out through safety so the schema guarantee is unchanged.
+            return sanitize(empty_action(), state)
+
+    if ctl.stage_on(degrade.STAGE_CACHED_L1):
+        market = build_market_orders(state, plan, budget, profile)
+    else:
+        market = []
+
+    unit_actions = build_turn_actions(state, plan)
+    action = {
+        "farmer": unit_actions[0] if unit_actions else ["PASS"],
+        "hands": unit_actions[1:] if len(unit_actions) > 1 else [],
+        "market": market,
+    }
+    # safety_layer is NOT a rung -- BLUEPRINT §3 "最后才动 safety".
+    action = sanitize(action, state)
+    if ctl.stage_on(degrade.STAGE_OPP_INTERVAL):
+        _track_opponent(observation, state, action, session)
+    return action
+
+
 def agent(observation, configuration):
     # ONLINE: never raise; deterministic fallback to PASS (INV-001/015).
     # Other modes: surface the exception instead of masking it as a false green.
     try:
         state = GameState(observation)
-        plan = decide(state)
-        profile = _profile()
-        budget = _load_budget()
-        market = build_market_orders(state, plan, budget, profile)
-        unit_actions = build_turn_actions(state, plan)
-        action = {
-            "farmer": unit_actions[0] if unit_actions else ["PASS"],
-            "hands": unit_actions[1:] if len(unit_actions) > 1 else [],
-            "market": market,
-        }
-        action = sanitize(action, state)
-        _track_opponent(observation, state, action)
-        return action
+        session = _session_for(state.player, state.day * TURNS_PER_DAY + state.hour)
+        ctl = session.controller
+        ctl.begin_turn(state.remaining_overage, state.step, state.hour)
+        try:
+            return _compose(observation, state, session)
+        finally:
+            ctl.end_turn()
     except Exception:
         if get_run_mode() == RunMode.ONLINE:
             return empty_action()

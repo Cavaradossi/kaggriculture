@@ -54,6 +54,7 @@ LAYER = {
     "src.agent.capability": 0,
     "src.agent.consumption": 0,
     "src.agent.budget": 0,
+    "src.agent.degrade": 0,
     "src.agent.logmin": 0,
     "src.agent.build_id": 0,
     "src.agent.lib": 0,
@@ -122,7 +123,20 @@ def resolve(node, own_mod):
     return ".".join(base + ([node.module] if node.module else []))
 
 
-def check_imports(mod_name, tree, path):
+def is_module_on_disk(mod, root):
+    """True when ``mod`` is an importable file/package under ``root``.
+
+    Used to tell ``from pkg import submodule`` apart from ``from mod import
+    SYMBOL``. Name-only heuristics cannot do this: ``layer_of`` resolves via
+    package prefixes, so ``score_candidate`` in
+    ``from src.agent.ledger.core import score_candidate`` would answer "layer 2"
+    and be mistaken for a module.
+    """
+    rel = os.path.join(root, mod.replace(".", os.sep))
+    return os.path.isfile(rel + ".py") or os.path.isfile(os.path.join(rel, "__init__.py"))
+
+
+def check_imports(mod_name, tree, path, root=ROOT):
     v = []
     own_layer = layer_of(mod_name)
     if own_layer is None:
@@ -133,7 +147,28 @@ def check_imports(mod_name, tree, path):
         if isinstance(node, ast.Import):
             targets += [(a.name, False) for a in node.names]
         elif isinstance(node, ast.ImportFrom):
-            targets.append((resolve(node, mod_name), True))
+            base = resolve(node, mod_name)
+            # `from pkg import submodule` is an edge to pkg.submodule, NOT to the
+            # inert pkg/__init__. Recording only the base let the direction rule
+            # be bypassed by spelling: `from src.agent import safety_layer`
+            # inside layer-3 planner_day resolved to `src.agent` (layer 0) and
+            # passed the gate, while the equivalent
+            # `from src.agent.safety_layer import sanitize` was correctly
+            # rejected. Same hole for `from src.agent import policy` in a
+            # layer-2 module.
+            subs = []
+            if base and is_first_party(base):
+                for a in node.names:
+                    if a.name == "*":
+                        continue
+                    sub = base + "." + a.name
+                    if is_module_on_disk(sub, root):
+                        subs.append(sub)
+            # When the names are real submodules the package edge itself carries
+            # no dependency (the __init__ must stay inert per §4), so it is
+            # replaced rather than added -- otherwise every layer-0 sibling
+            # import would trip the same-layer cross-package rule against `src`.
+            targets += [(s, True) for s in subs] or [(base, True)]
 
     for target, is_from in targets:
         if not target:
@@ -208,7 +243,7 @@ def scan(agent_dir=AGENT, root=ROOT):
             with open(path) as f:
                 tree = ast.parse(f.read(), filename=path)
             mod_name = module_name_of(path, root)
-            bad += check_imports(mod_name, tree, path)
+            bad += check_imports(mod_name, tree, path, root=root)
             bad += check_runtime(tree, path)
     return bad
 

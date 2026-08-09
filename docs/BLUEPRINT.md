@@ -109,9 +109,10 @@ tests/
   | 3 | `planner_day` / `archetypes` |
   | 2 | `ledger/*` / `opponent_tracker` |
   | 1 | `state_parser` |
-  | 0（最底） | `contracts` / `constants` / `capability` / `consumption` / `budget` / `logmin` / `lib` |
+  | 0（最底） | `contracts` / `constants` / `capability` / `consumption` / `budget` / `degrade` / `logmin` / `lib` |
 
 - `safety_layer` 只依赖第 0–1 层与 capability profile，**不依赖对手区间细化与 L3 deny**（保证降级路径不被上层污染）。
+- `degrade` 置于第 0 层同理：降级控制器只可依赖 `contracts` / `budget`，若它反向依赖 planner/ledger，则"预算不足时剥离上层"会先执行一遍被剥离的上层，自相矛盾。
 
 **打包冒烟**：将 `tar.gz` 解压到空目录后，仅经根目录 `main.py` 调用 `agent()`，断言无任何隐式路径/绝对路径/侧车文件依赖；环境注入 `observation`/`configuration` 以 pin 后契约为准。
 
@@ -175,14 +176,16 @@ tests/
 
 **BUILD_ID**：`{VERSION}+{VCS7}.{CAPS_SHA8}.{LEDGER_SHA8}.{BUDGET_SHA8}`，step0 打印首行（含 env 指纹）。任一段变即代表可复现单元变。
 
-- `VCS7` 优先取 Git commit SHA 前 7 位（工作区脏时追加 `-dirty`）；**无 Git 仓库时回落为源码树内容哈希前 7 位并加 `t` 前缀**（如 `ta1b2c3d`）。版本可追溯性由内容哈希保证，**打包合法性不依赖 `.git` 是否存在**。
+- `VCS7` 分线上/线下两种口径：**随包发布的 `src/agent/build_id.py` 恒取源码树内容哈希前 7 位并加 `t` 前缀**（如 `ta1b2c3d`）——它不得 `subprocess`、不得读 `.git`（§4 边界），所以线上永远是 `t` 形；**线下的 `tools/print_build_id.py`（不随包发布）才取 Git commit SHA 前 7 位**（工作区脏时追加 `-dirty`），供 `SUBMISSIONS.md` 记账用，取不到时同样回落 `t` 形。版本可追溯性由内容哈希保证，**打包合法性不依赖 `.git` 是否存在**。
 
 **边界扫描**（`tools/boundary_scan.py`，CI 门禁）：禁第三方 import（白名单外）、禁写盘、禁线上热路径 `assert`、禁读 env var / 网络、检查 §4 的 import 方向表。
 
-判定口径（三条，均为踩过坑后固化）：
+判定口径（四条，均为踩过坑后固化）：
 1. **方向检查只对一方模块生效**。标准库不参与层比较——早期把未知模块默认成第 2 层，导致第 0 层的 `from enum import Enum` 被报成"下层 import 上层"。
 2. **未登记的一方模块 = 硬违规**，不做最长前缀猜测。只有 `ledger` / `lib` 两个包允许子模块继承包层级（§4 明确允许 `ledger/core.py` 组合同包子模块）；其余模块必须逐个登记，否则新增模块会静默绕过门禁。
 3. **禁用调用走 AST 而非子串匹配**。`build_id.py` 文档字符串里写着"no subprocess"曾被误判为违规。
+4. **`from pkg import submodule` 必须解析到子模块**。原实现只读 `ImportFrom.node.module`，于是 `from src.agent import safety_layer` 只被记成对包 `src.agent`（第 0 层）的依赖——第 3 层的 `planner_day` 借这种写法 import 第 5 层的 `safety_layer` 可以静默过闸，是**真漏洞不是误报**。现在对 `node.names` 逐个判定：若 `<base>.<name>` 在磁盘上确实存在（`<mod>.py` 或 `<mod>/__init__.py`，见 `is_module_on_disk`），就用该子模块边替换掉裸包边；符号（函数/常量）名磁盘上不存在，仍退回包边，不误伤。
+
 扫描器自身由 `tests/t0_contract/test_boundary_scan.py` 用变异用例守护：每条规则都有一个"故意违规的合成模块"证明它仍会触发，另有历史误报的回归用例。
 
 ## 9. 测试七层 T0–T6

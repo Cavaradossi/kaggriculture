@@ -28,11 +28,22 @@ _spec.loader.exec_module(bs)
 
 def _fixture(tmp_path, rel_name, source):
     """Write one synthetic module under <tmp>/src/agent/ and scan that tree."""
+    return _fixture_tree(tmp_path, {rel_name: source})
+
+
+def _fixture_tree(tmp_path, files):
+    """Multi-module variant.
+
+    Needed for the `from pkg import submodule` rules: the scanner decides
+    whether an imported name is a module by looking for the file, so a fixture
+    that only writes the importer cannot exercise those paths.
+    """
     agent_dir = tmp_path / "src" / "agent"
     agent_dir.mkdir(parents=True, exist_ok=True)
-    target = agent_dir / rel_name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(textwrap.dedent(source))
+    for rel_name, source in files.items():
+        target = agent_dir / rel_name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(textwrap.dedent(source))
     return bs.scan(agent_dir=str(agent_dir), root=str(tmp_path))
 
 
@@ -191,4 +202,63 @@ def test_intra_package_same_layer_import_is_allowed(tmp_path):
     """§4 explicitly allows ledger/core.py to compose ledger sub-modules."""
     out = _fixture(tmp_path, os.path.join("ledger", "core.py"),
                    "from src.agent.ledger.absorption import absorb\n")
+    assert out == [], out
+
+
+# --------------------------------------------------------------------------
+# 4. `from pkg import submodule` must not bypass the direction rule
+# --------------------------------------------------------------------------
+# The scanner used to resolve an ImportFrom to node.module only, so the edge for
+# `from src.agent import safety_layer` was recorded against the inert package
+# `src.agent` (layer 0) instead of `src.agent.safety_layer` (layer 5). The
+# headline "反向即失败" rule was therefore bypassable by spelling alone, while
+# the equivalent `from src.agent.safety_layer import sanitize` was rejected.
+
+@pytest.mark.parametrize("importer,imported,expect", [
+    ("planner_day.py", "safety_layer", "(5>3)"),   # layer 3 -> 5
+    ("opponent_tracker.py", "policy", "(6>2)"),    # layer 2 -> 6
+    ("state_parser.py", "market_planner", "(4>1)"),  # layer 1 -> 4
+])
+def test_detects_upper_layer_import_written_as_from_package_import_module(
+        tmp_path, importer, imported, expect):
+    out = _fixture_tree(tmp_path, {
+        importer: "from src.agent import %s\n" % imported,
+        imported + ".py": "X = 1\n",
+    })
+    assert any("UPPER layer" in v and expect in v for v in out), out
+
+
+def test_from_package_import_module_agrees_with_the_direct_spelling(tmp_path):
+    """Both spellings of the same edge must produce the same verdict."""
+    indirect = _fixture_tree(tmp_path / "a", {
+        "planner_day.py": "from src.agent import safety_layer\n",
+        "safety_layer.py": "X = 1\n",
+    })
+    direct = _fixture_tree(tmp_path / "b", {
+        "planner_day.py": "from src.agent.safety_layer import sanitize\n",
+        "safety_layer.py": "def sanitize(a):\n    return a\n",
+    })
+    assert len(indirect) == len(direct) == 1, (indirect, direct)
+    assert "UPPER layer src.agent.safety_layer (5>3)" in indirect[0]
+    assert "UPPER layer src.agent.safety_layer (5>3)" in direct[0]
+
+
+def test_layer0_sibling_import_via_the_package_form_is_allowed(tmp_path):
+    """`from src.agent import budget` inside a layer-0 module is an edge to the
+    sibling, not a cross-package edge to `src.agent` -- degrade.py relies on it."""
+    out = _fixture_tree(tmp_path, {
+        "degrade.py": "from src.agent import budget\n",
+        "budget.py": "X = 1\n",
+    })
+    assert out == [], out
+
+
+def test_symbol_import_is_not_mistaken_for_a_submodule(tmp_path):
+    """`from src.agent.constants import CROPS` must not register an edge to a
+    non-existent `src.agent.constants.CROPS`; layer_of() would happily resolve
+    such a name through a package prefix and invent a violation."""
+    out = _fixture_tree(tmp_path, {
+        "planner_day.py": "from src.agent.constants import CROPS\n",
+        "constants.py": "CROPS = {}\n",
+    })
     assert out == [], out
