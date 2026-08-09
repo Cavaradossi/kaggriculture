@@ -8,7 +8,7 @@ Output is consumed by the ledger shared procurement cost path (score_candidate
 opp_intervals) and, online, by planner_day for market-timing hedges.
 """
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
-from src.agent.lib.prices import price_for, _MARKET, _PRICE_FLOOR, _FIXED_PRICE
+from src.agent.lib.prices import price_for, _MARKET, _PRICE_FLOOR
 from src.agent.consumption import LedgerValue, Provenance, Usage
 
 TRACKED = ["WHEAT", "FERTILIZER"]   # BLUEPRINT §3.6: wheat + fertilizer mandatory
@@ -34,13 +34,12 @@ class OpponentTracker:
         money = float(opp_farm.get("money", 0))
         dm = (money - self._prev_money) if self._prev_money is not None else 0.0
         for p in TRACKED:
-            if p in _MARKET:
-                inv = (market or {}).get(p, _MARKET[p]["I0"]) if market else _MARKET[p]["I0"]
-                price = price_for(p, inv) or _PRICE_FLOOR
-            else:
-                # Fixed-price good (e.g. FERTILIZER): no market inventory, constant
-                # unit price. Balance-equation caps use this price directly.
-                price = _FIXED_PRICE.get(p, _PRICE_FLOOR)
+            if p not in _MARKET:
+                # No pinned price formula -> no valid balance-equation bound.
+                # Leave this product's interval at its prior (conservative).
+                continue
+            inv = (market or {}).get(p, _MARKET[p]["I0"]) if market else _MARKET[p]["I0"]
+            price = price_for(p, inv) or _PRICE_FLOOR
             buy_cap = max(0.0, -dm) / max(1.0, price)     # money leaving -> possible buy
             sell_cap = max(0.0, dm) / max(1.0, price)      # money arriving -> possible sell
             iv = self.intervals[p]

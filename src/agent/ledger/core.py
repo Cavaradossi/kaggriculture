@@ -161,9 +161,16 @@ def score_candidate(c, opp_intervals=None):
     shared = {}
     if opp_intervals:
         for prod, lv in opp_intervals.items():
+            # Defensive: opponent intervals may cover products that have no pinned
+            # price formula. Without one we cannot price the inventory shift, so
+            # skip rather than KeyError on _MARKET[prod].
+            if prod not in _MARKET:
+                continue
             qb, qs = lv.value["Q_buy_opp"], lv.value["Q_sell_opp"]
             net = (qb[0] + qb[1]) / 2 - (qs[0] + qs[1]) / 2   # +buy / -sell raises our price
             path = crop_price_path(prod, 1, I0=_MARKET[prod]["I0"] + int(net))
+            if path is None:
+                continue
             shared[prod] = path.value["path"]
     if wheat_buy:
         shared["WHEAT"] = wheat_price_path(wheat_buy).value["path"]

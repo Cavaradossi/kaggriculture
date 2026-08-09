@@ -6,10 +6,18 @@ import ban (BLUEPRINT §4). Only this module computes economic price numbers.
 """
 
 _PRICE_FLOOR = 1
-# Pinned market params (kaggriculture.py MARKET_PARAMS). Only WHEAT/CARROT needed for L1.
+# Pinned market params (kaggriculture.py MARKET_PARAMS, lines 41-51).
+# WHEAT/CARROT are the L1 crop scope; FERTILIZER is pinned because E6 tracks
+# opponent fertilizer flow and the ledger shared path prices it. Products still
+# absent here (TOMATO/STRAWBERRY/MELON/EGG/MILK/WOOL) are deliberately out of
+# scope: `crop_price_path` uses membership in this dict as the scope gate.
 _MARKET = {
     "WHEAT":  {"base": 25, "I0": 10000, "T": 400, "below": ("sqrt", 0.80), "above": ("log", 0.20)},
     "CARROT": {"base": 35, "I0": 10000, "T": 450, "below": ("log", 0.20), "above": ("sqrt", 0.70)},
+    # FERTILIZER IS market-priced (kaggriculture.py:50); it is merely excluded
+    # from TOWN_CENTER_PRODUCTS (line 101), which is a demand-side exclusion,
+    # not a pricing one. base=100 matches the fert unit-cost proxy in ledger.core.
+    "FERTILIZER": {"base": 100, "I0": 10000, "T": 200, "below": ("linear", 0.40), "above": ("linear", 0.40)},
 }
 _SHAPE = {
     "linear": lambda x: x,
@@ -18,10 +26,6 @@ _SHAPE = {
     "log": lambda x: __import__("math").log1p(x),
     "log10": lambda x: __import__("math").log10(1 + x),
 }
-
-# Fixed-price goods (not market-priced). Used by opponent_tracker for FERTILIZER,
-# which has no market inventory and a constant unit buy price.
-_FIXED_PRICE = {"FERTILIZER": 50}
 
 
 def price_for(item, inventory):
