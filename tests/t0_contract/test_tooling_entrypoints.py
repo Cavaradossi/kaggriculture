@@ -58,6 +58,26 @@ def test_offline_and_shipped_build_ids_agree_on_the_pinned_segments():
     assert offline.split(".")[-3:] == shipped.split(".")[-3:], (offline, shipped)
 
 
+def test_run_episode_accepts_every_builtin_opponent_the_env_registers():
+    """run_episode.py whitelisted only pass/random, so `--p1 starter` fell
+    through to open("starter") and died with FileNotFoundError -- the strongest
+    built-in opponent was silently unbenchmarkable. The whitelist must be
+    derived from, and stay in sync with, what the environment actually
+    registers (COMPETITION_OVERVIEW §16 minimum opponent matrix)."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from kaggle_environments import make
+
+    import run_episode
+
+    registered = set(make("kaggriculture").agents.keys())
+    assert registered <= set(run_episode.BUILTIN_AGENTS), (
+        "env registers opponents the harness cannot load: %s"
+        % sorted(registered - set(run_episode.BUILTIN_AGENTS))
+    )
+    for name in registered:
+        assert run_episode.load_agent(name) == name
+
+
 def test_every_checklist_tool_reference_exists():
     """Catches a checklist that names a script the repo no longer has."""
     with open(CHECKLIST) as f:

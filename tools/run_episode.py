@@ -10,9 +10,15 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 
+# Registered by the env itself (make("kaggriculture").agents). "starter" was
+# missing from this whitelist, so the strongest built-in opponent could not be
+# benchmarked at all -- it fell through to open(spec) and raised FileNotFound.
+BUILTIN_AGENTS = ("pass", "random", "starter")
+
+
 def load_agent(spec):
-    """spec: 'pass' | 'random' | <path>.py"""
-    if spec in ("pass", "random"):
+    """spec: 'pass' | 'random' | 'starter' | <path>.py"""
+    if spec in BUILTIN_AGENTS:
         return spec
     namespace = {}
     code = open(spec).read()
