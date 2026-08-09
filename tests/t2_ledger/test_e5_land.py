@@ -22,3 +22,31 @@ def test_e5_exit_marginal_profit_exceeds_land_cost():
     land_cost = sum(LAND_PRICES[:n])
     delta = best_land["score"]["terminal_value"] - best_no_land["score"]["terminal_value"]
     assert delta > land_cost, f"E5 exit violated: delta={delta} <= land_cost={land_cost}"
+
+from src.agent.constants import TILES_PER_QUADRANT
+from src.agent.planner_day import decide as planner_decide
+from src.agent.market_planner import build_market_orders
+from src.agent.state_parser import GameState
+
+def _fake_state(step=0, money=3000):
+    class Obs(dict): pass
+    obs = Obs()
+    obs["player"] = 0; obs["day"] = 0; obs["hour"] = 0; obs["step"] = step
+    tiles = [[None] * 10 for _ in range(10)]
+    obs["farms"] = [{"money": money, "tiles": tiles,
+                    "unlocked_quadrants": ["NW"], "farmer": [4, 4], "hands": []}]
+    obs["private"] = {"shed": {}, "seeds": {}, "inventories": [{}]}
+    obs["market"] = {}; obs["town"] = {}
+    return GameState(obs)
+
+def test_e5_planner_buys_affordable_land():
+    plan = planner_decide(_fake_state(step=0))
+    assert plan["buy_land"] == 1, plan          # winner wants 2 but only 1 affordable
+    assert plan["plant_caps"]["WHEAT"] == 16 + TILES_PER_QUADRANT
+
+def test_e5_market_emits_buy_land_on_bootstrap():
+    plan = planner_decide(_fake_state(step=0))
+    orders = build_market_orders(_fake_state(step=0), plan, {"cash_reserve": 0.0}, None)
+    lands = [o for o in orders if o[0] == "BUY_LAND"]
+    assert len(lands) == 1 and lands[0] == ["BUY_LAND"]
+

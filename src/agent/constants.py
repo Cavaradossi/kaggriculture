@@ -2,6 +2,16 @@
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
 
 BOARD_SIZE = 10
+TILES_PER_QUADRANT = BOARD_SIZE * BOARD_SIZE // 4   # 10*10/4 = 25
+
+# Land economics — source: kaggriculture.py (pinned kaggle_environments==1.32.4).
+# NOTE: also defined locally in src/agent/ledger/core.py (LEDGER-owned). This copy
+# exists so the live planner can import land params without crossing into the ledger
+# package. Values MUST stay in sync with core.LAND_PRICES / core.LAND_ORDER until the
+# two are consolidated to a single source of truth (see governance note in chat).
+LAND_ORDER = ["NE", "SW", "SE"]      # unlock order for the 3 extra quadrants (beyond NW)
+LAND_PRICES = [1000, 2000, 4000]     # cash cost of 1st / 2nd / 3rd extra quadrant
+
 TURNS_PER_DAY = 24
 SHED_CAPACITY = 100
 MAX_MARKET_ORDERS = 10

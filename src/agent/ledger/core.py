@@ -150,8 +150,10 @@ def score_candidate(c, opp_intervals=None):
 
     # --- E5: BUY_LAND as a knob (MODELING L2c) ---
     # Screening estimate: assumes the extra quadrant is planted to WHEAT at the
-    # same intensity. The live planner does not yet buy/plant on new land, so this
-    # is an optimistic upper bound, not a realized reward (BLUEPRINT E5 wiring TBD).
+    # same intensity. The live planner now wires this (planner_day raises
+    # plant_caps["WHEAT"] by TILES_PER_QUADRANT and market_planner buys the extra
+    # seeds + emits BUY_LAND on bootstrap), so this is an optimistic upper bound
+    # (it omits the extra WHEAT seed cost), not a realized reward.
     n_land = p.get("buy_land", 0)
     land_cost = 0
     if n_land:

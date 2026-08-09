@@ -1,4 +1,4 @@
-from src.agent.constants import ANIMALS, ANIMAL_COST, CROPS, MAX_MARKET_ORDERS, L1_CROP_CAPS, SHED_CAPACITY, PRODUCTS
+from src.agent.constants import ANIMALS, ANIMAL_COST, CROPS, MAX_MARKET_ORDERS, SHED_CAPACITY, PRODUCTS
 from src.agent.capability import CAP_ID
 
 
@@ -21,7 +21,11 @@ def build_market_orders(state, plan, budget, profile):
         # never acts on an unverified capability (E1 consumption gate). A None
         # profile is treated as permissive to keep fallback paths safe.
         if profile is None or profile.is_consumable(CAP_ID.BUY_USE_ORDER.value):
-            for crop, target in L1_CROP_CAPS.items():        # {"WHEAT": 16, "CARROT": 4}
+            # Seed to plan["plant_caps"], NOT L1_CROP_CAPS: when E5 buys extra
+            # land, plant_caps["WHEAT"] is raised by TILES_PER_QUADRANT so the new
+            # quadrant is actually filled (otherwise BUY_LAND spends 1000 on empty
+            # land and the agent regresses below the 3500 gate).
+            for crop, target in plan["plant_caps"].items():
                 have = state.seeds().get(crop, 0)
                 need = target - have
                 cost = need * CROPS[crop]["seed"]
@@ -30,6 +34,10 @@ def build_market_orders(state, plan, budget, profile):
         # CONS-002: only HIRE when the hire-timing cap is consumable.
         if profile is None or profile.is_consumable(CAP_ID.HIRE_TIMING.value):
             orders += [["HIRE"], ["HIRE"], ["HIRE"]]
+        # E5: unlock extra quadrants (NE->SW->SE). Env no-ops if unaffordable.
+        for _ in range(int(plan.get("buy_land", 0))):
+            orders.append(["BUY_LAND"])
+
     else:
         # Sell deep products promptly (keeps shed low -> INV-004 trivially holds).
         # When animals are on, WHEAT is reserved as goose feed (1/day) and must
