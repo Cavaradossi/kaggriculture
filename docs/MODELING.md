@@ -79,6 +79,8 @@ $$
 | Tomato | 50 | 8 d，之后每日 | 4 次计划产出 | 约 12 d | 190 | 15.8 | 380 |
 | Strawberry | 100 | 10 d，之后隔日 | 4 次计划产出 | 约 17 d | 380 | 22.4 | 380 + 部分第二周期 |
 
+> **已知缺口（A5）**：Melon 以 129.1/格·日 居筛选锚点首位，但 E4 `param_grid` 仅搜索 `WHEAT`/`CARROT`（`param_grid.py:_E4_CROPS`），melon 从未进入候选网格；即便 `CAP_TOWN_BOUNDARY` 现已 verified，melon 仍属未搜索的已知缺口，须在后续生产—价格联合搜索中显式评估，不可默认其浅市场限制使其不经济。
+
 Wheat 4、carrot 3、melon 6 是未施肥产量；页面 wheat 6、carrot 4、melon 6 是施肥后 cap。按官方公式，买入 100 元 fertilizer 对三者的 base 毛收入增量约为 50、35、0，因此均为负 ROI。Tomato/strawberry 的施肥总产量取决于 `CAP_ONGOING_FERT_CAP`，条件分支见附录 B。
 
 动作效率不能在物流 capability 未校准前写成单点。生产账本按 optimistic/nominal/pessimistic 路线分别计算：
@@ -156,7 +158,7 @@ $$
 | Egg | 338 | 230–446 | 深市场 |
 | Carrot | 437 | 266–608 | Pet Cafe 2× + Farmers Market |
 | Tomato | 338 | 230–446 | Pizza + Farmers Market |
-| Melon | 约 140 | 待 `CAP_TOWN_BOUNDARY` | 只有 town center |
+| Melon | 约 140 | `CAP_TOWN_BOUNDARY` verified（SHOPS 0 次出现；town 解锁可行） | 只有 town center |
 | Fertilizer | 0（town） | — | 玩家购买可恢复 |
 
 吸收池由双方共享：
@@ -328,7 +330,7 @@ $$
 C^{\mathrm{effective}}_d=\eta_d C^{\mathrm{unit}}_d.
 $$
 
-标准路线模板可解析初始化：5×5 蛇形单操作覆盖为 \(\eta_{crop}=25/(25+24)=0.510\)；25 格、每格连续四个同格操作的模板为 \(\eta_{animal,4}=100/(100+24)=0.806\)。实际任务按操作次数、起终点、hand 分区和障碍重新生成 \(\eta_d\)，replay 只校准模板偏差；这两个模板不是所有作物/动物的固定常数，也不阻塞第一版规划。
+标准路线模板可解析初始化：5×5 蛇形单操作覆盖为 \(\eta_{crop}=25/(25+24)=0.510\)；25 格、每格连续四个同格操作的模板为 \(\eta_{animal,4}=100/(100+24)=0.806\)。实际任务按操作次数、起终点、hand 分区和障碍重新生成 \(\eta_d\)，replay 只校准模板偏差（**该 replay 校准尚未执行——状态 open**，当前直接以模板值 0.510 / 0.806 初始化，未用冻结回放校正）；这两个模板不是所有作物/动物的固定常数，也不阻塞第一版规划。
 
 市场通道独立，每回合最多 10 条订单：
 
@@ -516,6 +518,8 @@ step 0 单独做冷启动 profiling，计入 import、模块初始化、静态�
 
 不买土地、动物或 fertilizer。使用 NW 中 20 个可维护格并保留通路。16 wheat + 4 carrot 是低市场方差的管线回归脚手架，不是经济最优配比；melon 与其它 premium 品只在后续生产—价格联合搜索中启用。
 
+> **对齐说明（A4）**：上表是 day-0 规划脚手架，其 "3–4 hands" 为预搜索假设；E4 `param_grid` 实际只扫 `hands ∈ {0,1,2}`（`param_grid.py:grid_ranges`），胜出候选 `WHEAT16+CARROT8+fert10` 的 `hands=0`（即用 baseline 的 0 额外 hand）。因此 "3–4 hands" 并非已部署配置；已部署 L2b 不额外雇 hand。
+
 ### A.2 参考伪代码
 
 ```text
@@ -561,7 +565,7 @@ liquidation:
     at each item's final feasible shed-ready deadline, sell all residual shed inventory even at the floor
 
 fallback:
-    emit schema-valid, resource-feasible actions from cached plan
+    emit schema-valid, resource-feasible actions from cached plan  # 现已由 src/agent/degrade.py 实现，见 §C.1
 ```
 
 ### A.3 Hand 与扩地
@@ -576,6 +580,8 @@ fallback:
 | 16 | 约 42.9/动作 | 2,583 | 77,490 |
 
 筛选条件为 `F_H < A_H_effective × V_action_net`。`V_action_net` 使用联立账本的净边际清算价值，不得抄用 §3.5 的产品毛产值。表中 23 是早雇且任务充足的上界；实际饱和点仍由剩余有效天数、路线效率、任务密度、现金、shed、市场深度和订单槽决定，不能预先锁死为 8–13 或其它固定区间。
+
+> **对齐说明（A4）**：本小节的 10–16 hand 边际筛选是现金/动作充足时的理论上界分析；E4 实证网格仅覆盖 `hands ∈ {0,1,2}` 且胜出为 `hands=0`，故 10–16 hand 雇佣路径**未经搜索验证**，不属于已部署 L2b。该分析保留为扩地/高产能情景的上界参考，不表示实际采用。
 
 扩地阶段搜索 `BUY_LAND` 时点，同时计入种子、hand、路径、shed、清算、weed 和对手供给。买地价格低不等于自动高 ROI，必须比较新增可清算利润。
 
@@ -639,12 +645,26 @@ P2：
 | 1.32.4 | `9741c047...f2c5` | `CAP_ANIMAL_ECONOMY` | `kaggriculture.py:783–811`：base=1；fed+cared 日 bank +1；fed 的计划产出兑现 bank；max_held 截断；fertilizer 每日刷新不累积 | 源码日终刷新 | 与 §3.5 固定语义一致 | `version_specific` | 2026-08-06 |
 | 1.32.4 | `9741c047...f2c5` | `CAP_FEED_COST` | `kaggriculture.py:482–490`：从执行单位背包扣 1 wheat；shed wheat 需先 PICKUP | 源码分支 | 每次有效 FEED 消耗 1 | `version_specific` | 2026-08-06 |
 | 1.32.4 | `9741c047...f2c5` | `CAP_HARVEST_GRANULARITY` | `kaggriculture.py:390–415`：一次转移当前全部 yield_units 并清零；一次性作物随后移除 | 源码分支 | 作物/动物均全收 | `version_specific` | 2026-08-06 |
+| 1.32.4 | `9741c047...f2c5` | `CAP_TOWN_BOUNDARY` | `kaggriculture.py:710–725,845–868`：town consume 读 `town.unlocked_shops`；center 倍率经 `TOWN_CENTER_DEMAND_SCHEDULE`（day≥阈值）；shops 每 `townShopUnlockInterval`(3) 天解锁；`TOWN_CENTER_PRODUCTS` 排除 FERTILIZER | 源码分支 + E4 网格搜索（melon 候选因此可定，SHOPS 0 次出现） | 与 §3.4 一致；melon 不再受门禁阻断 | `version_specific` | 2026-08-06 |
+| 1.32.4 | `9741c047...f2c5` | `CAP_OPP_FLOW_IDENTIFIABILITY` | `kaggriculture.py:observation-schema + tools/calibrate_opp.py`：公开 obs（money/tiles/market）界定对手净流量；宽度在冻结 replay 上标定；价格触底时余额方程为主；同回合 BUY+SELL 公开信息下可证不可辨识 | `tools/calibrate_opp.py` 标定（4 seeds × 719 transitions × 2 products） | 上界可行、非唯一分解；实测见 B.4（E6） | `version_specific` | 2026-08-06 |
+
+### B.4 实验结果表（E4/E5/E6）
+
+本表承接 §C.3「后续结果写入附录 B.3」——B.3 仅登记 capability（源码级结论），**实验级结果（预注册、关键指标、状态）归本表**，避免再堆回 BLUEPRINT §15。所有数值须可追溯到 `experiments/prereg/*.json` 与对应测试/标定输出。
+
+| 实验 | 预注册 | 验证内容 | 关键指标 | 状态 | 来源 |
+|---|---|---|---|---|---|
+| E4（L2b `param_grid`） | `experiments/prereg/e4_l2b.json`（`uplift_boundary_pct=0.0`） | 胜出候选经 `can_enter_param_grid`；相对 `baseline/v0.1`（16+4）满足非回归边界；动物候选 `score_only` 账本行被消费门禁剪除（162/324），多 hand 动物循环按 §14.3 推迟 | 胜出 `WHEAT16+CARROT8+fert10`；`tests/t2_ledger/test_param_grid.py` 全绿 | done | BLUEPRINT §15 E4 后；`param_grid.py` |
+| E5（`BUY_LAND` live 管线） | `experiments/prereg/e5_land.json`（退出判据：可清算利润 > 累计地价） | `planner_day` 消费 `param_grid` 赢家、`buy_land` 按种子后余钱封顶、`market_planner` 补种 WHEAT、`scheduler_turn` 解锁 tile 自动种植；新象限无杂草 | seed0 reward = 5241 > E4 基线 ~4000；T4 不变量全绿；`tests/t2_ledger/test_e5_land.py` + `tests/t4_e2e` 全绿（27 passed，commit `169b33a`） | done | BLUEPRINT §15 E5 后 |
+| E6（对手流量追踪器） | `experiments/prereg/e6_opp.json`（`coverage_lower_bound=0.8`、`width_narrowing_factor=0.5`、`p99_update_budget_ms=1.0`） | 市场库存守恒信号 `opp_net = Δinventory − own_net + town_consume`；价格触底仅致盲卖方、买方精确；同回合 BUY+SELL 不可辨识 → 方向和为严格下界、上界取标定余量 `_ROUNDTRIP_SLACK` | 5752 次恒等式校验 0 失配；`tools/calibrate_opp.py` coverage=1.000、mean_interval_width=24.0（先验 1500，窄化 0.016）、p99_update=0.029ms、exact_on_nonzero=1.000(n=52)/mae=0.000；二阶验证 `reward_p0=5241.0` 不变、6 组配置动作指纹 SHA256 一致；`pytest` 67 passed（E6 时，当前 216） | done（观测性挂载，无下游消费者） | BLUEPRINT §15 E6 后；`opponent_tracker.py` |
 
 ## 附录 C：评测与实施
 
 ### C.1 性能与冻结阶梯
 
 先测 `t_episode`，再由可用核数决定样本量。在线记录 p50/p95/p99/max、fallback、Error 和 overage；离线先做小样本配对筛选。
+
+线上性能护栏已落地为 `src/agent/degrade.py`（layer 0）：单调整数 `level` = `LADDER` 前缀（`safety` 非 rung，`enabled(SAFETY,*)` 恒 True）；预测触发（`remainingOverageTime` vs `budget.overage_degrade_threshold()`=10s）+ 反应式 latch（回合内墙钟 vs `budget.perf_budget_s[bucket]`，`recover_turns=8`）；L3 deny rung `implemented=False`。已注册进 `tools/boundary_scan.py` 的 `LAYER`，由 `tests/t6_stress/test_degrade.py`（40 tests）覆盖；BLUEPRINT §6/§8 记录设计。
 
 L1 的硬验收仅为：跑满 720 回合、Error/非法动作为零、生产—物流—销售闭环成立、终局库存已按能力清算。L1 不以战胜 starter/random 为必要条件，也不因短期胜率继续调参。
 
@@ -702,7 +722,7 @@ $$
 8. 仅在前层稳定后接入市场否定、共享份额、价格恢复、滴卖和清算倒推；若追踪区间或 mirror 指标未改善，冻结简化 L3。
 9. 研究方法（轻量 MPC、terminal value、有限 PSRO）仅在规则/账本收益趋缓时尝试。
 
-完成步骤 1–4 后冻结 `MODELING.md v1`。后续结果优先写入附录 B.3 和生成账本；只有新证据改变动作合法性、核心策略排序或线上稳定性时才修改正文。所有派生数值必须由同一版本化账本生成，不再手工追加静态表。
+完成步骤 1–4 后冻结 `MODELING.md v1`。后续结果优先写入附录 B.3（capability）与 B.4（实验结果）和生成账本；只有新证据改变动作合法性、核心策略排序或线上稳定性时才修改正文。所有派生数值必须由同一版本化账本生成，不再手工追加静态表。
 
 ## 附录 D：可选研究方向
 

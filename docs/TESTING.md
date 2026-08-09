@@ -5,7 +5,7 @@
 >
 > 证据标注约定（遵循 §1.2 三种证据分离）：
 > - `【证据: source:kaggriculture.py:LINE】`：直接由官方 environment（kaggriculture.py）源码结论证实。
-> - `【证据: microtest:…】`：由官方 environment微测探针实证（见 BLUEPRINT §15 探针记录）。
+> - `【证据: microtest:…】`：由官方 environment 微测探针实证（见 BLUEPRINT §15 验收清单与 `tests/` 对应用例）。
 > - `【证据: design（待 agent 测试）】`：agent 侧不变量 / 安全层 / 调度 / 账本 / 打包，由本项目 agent 测试覆盖，非官方 environment事实。
 > - `【证据: source:LINE + design】`：官方 environment提供前提、其余由 agent 侧保证。
 
@@ -38,17 +38,17 @@
 
 | ID | 不变量 | 证据 |
 |---|---|---|
-| `INV-001` | `agent(obs, cfg)` 在任何可解析输入上返回对象；ONLINE 模式不向外抛异常。 | 【证据: design（agent 不变量；待 agent 测试）】 |
+| `INV-001` | `agent(obs, cfg)` 在任何可解析输入上返回对象；ONLINE 模式不向外抛异常。 | 【证据: implemented `tests/t6_stress/test_degrade.py::test_perf004_a_raising_planner_still_yields_a_valid_action_online`（raise 路径下仍返回合法动作 `{"farmer":["PASS"],"hands":[],"market":[]}`，ONLINE 不抛）】 |
 | `INV-002` | 返回值始终满足 action schema；market 订单数 `<=10`，hands 动作数不越过公开 hand 数。 | 【证据: source:kaggriculture.py:537（`q[:max_orders]`, `maxMarketOrdersPerTurn=10`）+ design（schema 由安全层保证）】 |
 | `INV-003` | 计划订单每个执行前缀的预计现金均 `>= cash_reserve >= 0`。 | 【证据: design（agent 账本；待 agent 测试）】 |
-| `INV-004` | `projected_shed + inbound + feed_reserve <= shedCapacity - safety_buffer`。 | 【证据: design（agent 账本；待 agent 测试）】 |
+| `INV-004` | `projected_shed + inbound + feed_reserve <= shedCapacity - safety_buffer`。 | 【证据: design（`check_shed_inequality` 已实现于 `ledger/core.py:23` 并经 `tests/t2_ledger/test_ledger.py:8-10` 以字面量 `(80,5,0,10)` 单测；但生产路径零调用，未接线保护——见 BLUEPRINT §15）】 |
 | `INV-005` | `SELL(item,n)` 的 n 不超过当前 shed 可售量；背包货先经过 shed。 | 【证据: source:kaggriculture.py:631（SELL 仅查 `private["shed"]`，背包货不成交）+ design】 |
 | `INV-006` | 新种作物在种植日结束前必须被 WATER；否则该 PLANT 不得发出。 | 【证据: source:kaggriculture.py:747-763（未浇当晚/连续 2 日变 weed）+ design】 |
 | `INV-007` | 有终局价值的动物不得达到连续两日未喂；无 wheat 时不创建虚假 FEED 任务。 | 【证据: source:kaggriculture.py:783-798（连续未喂 2 日逃跑）+ design】 |
 | `INV-008` | 任务图资源消耗、单位位置和 deadline 在每次局部修复后仍可行。 | 【证据: design（agent 调度；待 agent 测试）】 |
 | `INV-009` | provisional/unresolved/哈希不匹配的数据不能进入正式 quota；CAP 通过后仍须重建账本行。 | 【证据: design（agent capability 门禁；待 agent 测试）】 |
 | `INV-010` | 终局价值只计剩余回合内可完成 `HARVEST→背包→shed→SELL` 的数量。 | 【证据: design（agent 终局逻辑；待 agent 测试）】 |
-| `INV-011` | 任意市场前缀模拟与 pin 后官方 environment在 money/inventory/price/shed 上一致。 | 【证据: design（agent 账本；待 E2 微测）】 |
+| `INV-011` | 任意市场前缀模拟与 pin 后官方 environment在 money/inventory/price/shed 上一致。 | 【证据: design（**无针对官方 `kaggriculture.py:market_price` 的差分测试——`market_price` 在 `tests/` 出现 0 次；仅锚点断言，缺口**）】 |
 | `INV-012` | 固定 seed、构建和玩家编号时输出可复现；交换玩家编号不产生 schema/Error 差异。 | 【证据: source:kaggriculture.py:847-849,865-868（同 seed 稳定 RNG 可复现）+ design】 |
 | `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: implemented 前半句 `tests/t6_stress/test_perf.py::test_perf002_normal_turns_do_not_recompute_the_grid`（`param_grid` 每局重建计数 = 1，用计数器而非秒表）；后半句 `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`（剥离前缀 + safety 恒开 + 健康整局 `floor/peak_level/overruns` 全 0 且 reward 仍为 5241，证明阶梯在无压力时零副作用）】 |
 | `INV-014` | 非有限数、负数量、越界索引和未知枚举不得进入最终 action。 | 【证据: design（agent 安全层；待 agent 测试）】 |
@@ -169,20 +169,20 @@
 
 | ID | Corner case | Oracle | 证据 |
 |---|---|---|---|
-| `LED-001` | 每个产品库存位于 `I0±{0,1,T,2T}` | 解析价格与官方 environment完全一致。 | 【证据: design（agent 账本；待 E2 微测，官方 environment `market_price` 见 :178-192）】 |
+| `LED-001` | 每个产品库存位于 `I0±{0,1,T,2T}` | 解析价格与官方 environment 锚点一致（`price_for(WHEAT,10000-400)==45`、`price_for(WHEAT,10000)==25`）。**注意：仅锚点断言，无针对官方 `market_price` 的差分测试（INV-011 缺口）**。 | 【证据: implemented `tests/t2_ledger/test_ledger.py::test_wheat_anchor`】 |
 | `LED-002` | 批量 0/1/小量/跨曲线锚点/触底 | 逐单位积分等于官方 environment模拟；不使用 `base×q`。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `LED-003` | 双方买卖 + town 同回合 | inventory、money、price 状态方程守恒。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `LED-004` | 现金恰好够总额但不够中间高价前缀 | 按真实顺序判不可行，不用平均价放行。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `LED-005` | shed 峰值恰为 buffer 边界及超 1 | 边界可行，超 1 拒绝。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `LED-006` | 生产可行但无法在终局前搬运/出售 | 超出部分 terminal value=0。 | 【证据: design（agent 终局逻辑；待 E2 微测）】 |
 | `LED-007` | 同候选集中销售 vs 滴卖 | 相同数量/对手/解锁路径比较，避免口径漂移。 | 【证据: design（agent 账本；待 E2 微测）】 |
-| `LED-008` | wheat 自产/采购/对手采购区间 | shared procurement cost path 覆盖真实官方 environment结果。 | 【证据: design（agent 账本；待 E2 微测）】 |
-| `CAP-001` | provenance 为 provisional/unresolved | `can_score` 与 `can_enter_param_grid` 均拒绝。 | 【证据: design（agent capability 门禁；待 agent 测试）】 |
-| `CAP-002` | ledger-derived + score_only | 可 score，不可进入 param_grid。 | 【证据: design（agent capability 门禁；待 agent 测试）】 |
-| `CAP-003` | ledger-derived + quota_allowed | 两接口均放行。 | 【证据: design（agent capability 门禁；待 agent 测试）】 |
-| `CAP-004` | CAP verified 但账本行未重建 | 仍拒绝。 | 【证据: design（agent capability 门禁；待 agent 测试）】 |
-| `CAP-005` | version_specific 哈希匹配/不匹配 | 匹配才允许重建；不匹配回 unresolved。 | 【证据: design（agent capability 门禁；待 agent 测试）】 |
-| `CAP-006` | caps/ledger schema 版本未知或内容哈希损坏 | 构建失败；ONLINE 使用最保守内置 fallback。 | 【证据: design（agent capability 门禁；待 agent 测试）】 |
+| `LED-008` | wheat 自产/采购/对手采购区间 | shared procurement cost path 覆盖真实官方 environment 结果。 | 【证据: implemented `tests/t2_ledger/test_e6_opp.py`（`test_led008_shared_path_uses_opp_intervals` 等 5 项）】 |
+| `CAP-001` | provenance 为 provisional/unresolved | `can_score` 与 `can_enter_param_grid` 均拒绝。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_cap001_provisional`】 |
+| `CAP-002` | ledger-derived + score_only | 可 score，不可进入 param_grid。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_cap002_score_only`】 |
+| `CAP-003` | ledger-derived + quota_allowed | 两接口均放行。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_cap003_quota`】 |
+| `CAP-004` | CAP verified 但账本行未重建 | 仍拒绝。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_cap004_gated_unverified`】 |
+| `CAP-005` | version_specific 哈希匹配/不匹配 | 匹配才允许重建；不匹配回 unresolved。 | 【证据: design（**无测试覆盖**——缺口，见 BLUEPRINT §15）】 |
+| `CAP-006` | caps/ledger schema 版本未知或内容哈希损坏 | 构建失败；ONLINE 使用最保守内置 fallback。 | 【证据: design（**无测试覆盖**——缺口，见 BLUEPRINT §15）】 |
 
 ## 7. T4：调度、安全层与终局
 
@@ -209,17 +209,17 @@
 
 | ID | Corner case | Oracle | 证据 |
 |---|---|---|---|
-| `E2E-001` | agent vs PASS，固定 seed 集 | 720 回合、0 Error、所有全局不变量成立。 | 【证据: design（agent E2E；待 E2E 测试）】 |
+| `E2E-001` | agent vs PASS，固定 seed 集 | 720 回合、0 Error、所有全局不变量成立。 | 【证据: implemented `tests/t4_e2e/test_e2e.py::test_e2e_full_run`】 |
 | `E2E-002` | agent vs starter/random/冻结版本 | 交换玩家编号均跑满；不以环境失败制造胜局。 | 【证据: design（agent E2E；结合 source :928-933 玩家状态对称共享）】 |
-| `E2E-003` | exact mirror | 不出现双方共同 shed 溢出、不可清算囤货或异常价格自毁。 | 【证据: design（agent E2E；待 E2E 测试）】 |
-| `E2E-004` | 参数轻微扰动 mirror | 策略切换不振荡，风险指标在预注册阈值内。 | 【证据: design（agent E2E；待 E2E 测试）】 |
-| `E2E-005` | 对手极端早卖/晚卖/不卖/大量买 wheat | 己方仍保持现金、shed、feed 和清算可行。 | 【证据: design（agent E2E；待 E2E 测试）】 |
+| `E2E-003` | agent 自博弈（vs `pass`），固定 seed | 不自我崩坏（双方 DONE/DONE）；**注意：实为 agent vs PASS，非真正 exact mirror（agent vs 相同 agent）；true exact-mirror 未覆盖** | 【证据: implemented `tests/t5_mirror/test_animal_archetype.py::test_e2e003_exact_mirror`】 |
+| `E2E-004` | agent vs PASS 跨 seed（seed=7）稳定性 | 策略切换不振荡（双方 DONE/DONE）；**注意：实为 agent vs PASS 换 seed，非 agent 参数扰动 mirror；true param-perturbation 未覆盖** | 【证据: implemented `tests/t5_mirror/test_animal_archetype.py::test_e2e004_param_perturb`】 |
+| `E2E-005` | 对手极端（`random` agent）早卖/晚卖/不卖/大量买 wheat | 己方仍保持现金、shed、feed 和清算可行（双方 DONE/DONE）。 | 【证据: implemented `tests/t5_mirror/test_animal_archetype.py::test_e2e005_opponent_extreme`】 |
 | `E2E-006` | 多 seed 覆盖所有首店及解锁排列代表 | 不依赖隐藏 seed；观测驱动承诺正确。 | 【证据: implemented `tests/t6_stress/test_seed_coverage.py`（首店映射**运行时自发现**，不可钉表：source :813-817/:847-868 中 `_spawn_weeds` 与首店抽取共用同一 rng，抽取位置随 agent 行为漂移。seed 擦除为置 `None` 而非删键，见 `utils.py:227-230`）】 |
 | `PERF-001` | step 0 冷启动 | import、初始化和首动作在预算内；不在线建大表/JIT。 | 【证据: implemented `tests/t6_stress/test_perf.py`（**必须新进程测**，同进程会量到热缓存假绿）；实测 0.0509s / budget 0.500s】 |
 | `PERF-002` | 普通/日界/事件触发回合 | 分别记录 p50/p95/p99/max；普通回合无全量重算。 | 【证据: implemented `tests/t6_stress/test_perf.py` + `tools/perf_baseline.py`；normal p99 0.00031s / day_boundary p99 0.00017s；`param_grid` 每局重建计数 = 1】 |
 | `PERF-003` | overage 60/阈值/0 | 按固定顺序降级，safety 永不被关闭。 | 【证据: implemented `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`。剥离集恒为固定序列的**前缀**（`stripped_stages` 断言），故「跳序剥离」在结构上不可能；`safety` 不是 rung，`enabled(SAFETY, *)` 恒 True。档位表实测：overage 60→L0、10（阈值）→L1、5→L2、2.5→L3、0→L4；断言打在 `decide`/`build_market_orders`/`_track_opponent`/`sanitize` 四个**真实调用点**上而非控制器自述。L3 deny 标记 `implemented=False`（E7 未落地，不虚报保护）】 |
 | `PERF-004` | 人工注入慢 ledger/planner | 超时返回 cache/PASS，episode 不 Error。 | 【证据: implemented `tests/t6_stress/test_degrade.py`。**差分实验**：同一注入慢 planner（60ms > normal 预算 50ms），对照组把预算抬到 999s 使阶梯无法触发→40/40 回合全额支付；处理组 <20/40 且 ≥1（保留再探测）。整局 720 回合注入下 status `DONE/DONE`、reward 非 None、框架自身记账的 `remainingOverageTime` 仍 >0。无缓存计划时返回 schema-valid PASS，有缓存则复用计划并丢弃市场层】 |
-| `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `tools/package.py`；31.7 KiB / 40 members】 |
+| `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `tools/package.py`；37.2 KiB / 41 members】 |
 | `PKG-002` | 禁网络、只读 cwd、无项目环境变量 | 720 回合可运行且零写盘。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（socket 打桩为抛异常 + 清空 env + 前后文件快照比对）】 |
 | `PKG-003` | 仅提交白名单依赖 | 无本地 `.venv`、绝对路径或隐式 site-packages 依赖。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（`-S` 无 site 冒烟 + 绝对路径扫描）。扫描口径为**真实机器绝对路径**：裸 `.venv` 子串会误伤 `build_id.py` 中的相对 walk 过滤器】 |
 | `PKG-004` | caps/ledger/budget 缺失或损坏 | BUILD 阻断；ONLINE artifact 冒烟不得静默带坏文件。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `src/agent/budget.py`（BUILD/LOCAL_DEV 抛错、SIM_EVAL/ONLINE 降级到 DEFAULTS 并留 `last_error()`）】 |

@@ -41,7 +41,7 @@ observation
 |---|---|---|
 | `state_parser.py` | observation, env 版本 | 规范化公开/私有状态 |
 | `ledger/core.py` | 状态、候选产量、情景、`opponent_intervals` | 可清算曲线 + 硬约束违反；**纯函数**；须输出 `binding_constraint` / `clearable_revenue_per_tile` / `clearable_revenue_per_action` / 各约束松弛量 / 逐日现金路径 / 终局余额区间 / `sale_timing_value_gap` / `latest_commitment_day`（MODELING §3.6 / §4.3 / §5.1）；**双侧共享量见下** |
-| `opponent_tracker.py` | 公开农场、余额、市场变化 | 各产品供给/库存区间（区间追踪 / NoOp；**非粒子 belief**） |
+| `opponent_tracker.py` | 公开农场、余额、市场变化 | 仅 `WHEAT`/`FERTILIZER` 供给/库存区间（`TRACKED=["WHEAT","FERTILIZER"]`，opponent_tracker.py:57；区间追踪 / NoOp；**非粒子 belief**） |
 | `planner_day.py` | 账本、`opponent_intervals`、缓存 | 目标/配额/deadline/计划 |
 | `scheduler_turn.py` | 计划、单位、地图 | farmer/hands 单位动作 |
 | `market_planner.py` | 配额、库存、订单槽 | ≤10 条订单 |
@@ -62,18 +62,27 @@ observation
 
 ## 4. 目录结构
 
+本节是**磁盘实况的镜像**，不是愿景稿。新增/删除模块必须同步改这里、`tools/boundary_scan.py` 的 `LAYER` 表和下方层级表，三者任一不同步都算漂移。
+
 ```text
-main.py                      # shim: from src.agent.policy import agent; 暴露 agent()
+main.py                      # 入口 shim：默认 from src.agent.policy import agent；
+                             # KAGG_AGENT=l0 时改载 l0_starter；随后 print_build_id()
 src/__init__.py
 src/agent/
   __init__.py
-  policy.py                  # def agent(observation, configuration): ...（签名以 pin 后环境实际调用为准）
+  policy.py                  # agent(observation, configuration)；per-seat _Session + 降级门控
+  l0_starter.py              # 冻结的 L0 starter 基线（备用顶层入口，KAGG_AGENT=l0）
   contracts.py               # action/observation schema, RunMode enum
   constants.py               # pin 后常量 + SOURCE 三态
   capability.py              # CAP_ID 注册表 + 三态 + 阻塞矩阵
   consumption.py             # provenance/usage 两字段 + can_score/can_enter_param_grid + prune()
   state_parser.py
-  ledger/core.py             # 纯函数公共入口（可拆分 prices/production/absorption/cashflow/logistics 子模块，仅 core.py 组合并对外输出版本化账本）
+  ledger/
+    __init__.py
+    core.py                  # 纯函数公共入口，组合并对外输出版本化账本
+    absorption.py            # 逐日 town 吸收（读 town.unlocked_shops）
+    animal.py                # 动物账本行（base=1 / CARE+1 / HARVEST 全收）
+    param_grid.py            # E4 L2b 联合网格搜索 + E5 buy_land 轴
   opponent_tracker.py
   archetypes.py              # generate/prune/score/select
   planner_day.py
@@ -81,20 +90,32 @@ src/agent/
   market_planner.py
   safety_layer.py
   budget.py                  # 读 params/budget.json (profiling 冻结)
-  logmin.py
-  lib/                       # 纯辅助
+  degrade.py                 # 降级阶梯控制器（第 0 层，理由见下）
+  build_id.py                # BUILD_ID 组装；随包发布，恒用源码树内容哈希（§8）
+  lib/
+    prices.py                # 价格与前缀缓存（§7）
   params/
-    caps.json                # capability 三态结果 (B.3)
+    caps.json                # capability 三态结果 (B.3)，13 条
     budget.json              # profiling 冻结预算
-  experiments/prereg/        # 预注册实验（E2 后启用）
-tools/
+  experiments/prereg/        # 预注册实验：e4_l2b.json / e5_land.json / e6_opp.json
+tools/                       # 均不随包发布
   pin_env.py                 # pin + 记哈希
-  ledger/build.py            # 序列化 ledger.pack（E2 后启用）
   boundary_scan.py           # CI 边界扫描
+  package.py                 # 打包 + artifact 校验（PKG-001..004）
+  perf_baseline.py           # T6 性能基线（PERF-001/002）
+  calibrate_opp.py           # E6 对手区间标定报告
+  smoke720.py                # 720 回合冒烟
+  run_episode.py             # 对手矩阵基准（pass/random/starter/自定义 + --seed）
+  print_build_id.py          # 线下 BUILD_ID（取 Git SHA，供 SUBMISSIONS.md 记账）
 tests/
   t0_contract/ t1_capability/ t2_ledger/ t3_consumption/
   t4_e2e/     t5_mirror/     t6_stress/
 ```
+
+**尚未建立、但已在别处登记的条目**（避免"文档写了=已存在"的误读）：
+
+- `tools/ledger/build.py`（序列化 `ledger.pack`）——见 §7，条件已满足但仍未建，属**逾期未兑现**。
+- `src/agent/logmin.py`——从未建立，但仍挂在 `boundary_scan.py:58` 的 `LAYER` 表里，是**死条目**。它不会造成假绿（磁盘上无此模块，键永不命中），但与判定口径 #2 的对偶原则相悖：登记了不存在的模块。清理属代码改动，本次文档审核不动，在此登记。
 
 **边界规则**（~几十行检查，非重框架）：
 
@@ -103,13 +124,15 @@ tests/
 
   | 层 | 模块 |
   |---|---|
-  | 6（最上） | `main.py` / `policy.py` |
+  | 6（最上） | `main.py` / `policy.py` / `l0_starter` |
   | 5 | `safety_layer` |
   | 4 | `scheduler_turn` / `market_planner` |
   | 3 | `planner_day` / `archetypes` |
   | 2 | `ledger/*` / `opponent_tracker` |
   | 1 | `state_parser` |
-  | 0（最底） | `contracts` / `constants` / `capability` / `consumption` / `budget` / `degrade` / `logmin` / `lib` |
+  | 0（最底） | `contracts` / `constants` / `capability` / `consumption` / `budget` / `degrade` / `build_id` / `lib/*` |
+
+  本表与 `boundary_scan.py` 的 `LAYER` 常量必须逐项一致。**唯一已知不一致**：`LAYER` 多一个 `src.agent.logmin`，磁盘上无对应文件（见上文死条目登记）。`ledger` 与 `lib` 是仅有的两个允许子模块继承包层级的包（判定口径 #2）。
 
 - `safety_layer` 只依赖第 0–1 层与 capability profile，**不依赖对手区间细化与 L3 deny**（保证降级路径不被上层污染）。
 - `degrade` 置于第 0 层同理：降级控制器只可依赖 `contracts` / `budget`，若它反向依赖 planner/ledger，则"预算不足时剥离上层"会先执行一遍被剥离的上层，自相矛盾。
@@ -165,7 +188,7 @@ tests/
 ## 7. 单一账本生成源（`ledger/core.py`）
 
 - `ledger/core.py`：纯函数公共入口，实现 MODELING §3 全部联立（生产账本、双侧价格曲线、共享吸收与共享采购成本路径、资金与资本爬坡、情景可清算前沿）；可拆分 `ledger/{prices,production,absorption,cashflow,logistics}.py` 子模块，**仅 `core.py` 组合并对外输出版本化账本**，禁止他处计算经济数值。
-- `tools/ledger/build.py`（序列化 `ledger.pack` + `docs/generated`）与 T2 hash CI **推迟到 E2 通过后再建**；E0–E2 用 `caps.json` + 少量 `constants` SOURCE + 能跑的 L1。
+- `tools/ledger/build.py`（序列化 `ledger.pack` + `docs/generated`）与 T2 hash CI **原定 E2 通过后再建；现 E2 条件已满足但 `build.py` 仍未建（逾期未兑现，见 §4 目录注记）**；E0–E2 用 `caps.json` + 少量 `constants` SOURCE + 能跑的 L1。
 - `ledger.pack` 契约：必须带 **schema 版本号 + 内容哈希 + 大小上限**（上限写进 `budget.json`，超限即打包失败）；只序列化"小范围整数区间前缀缓存 + 参数"，**不得**试图落盘全库存域价格前缀和。
 - **前缀缓存已落地（内存态）**：`lib/prices.py:price_path` 是上述"小范围整数区间前缀缓存"的进程内形式——边际价格路径 `[P(I0), P(I0−1), …]` 是 `(item, I0)` 的纯函数且**前缀可复用**，E4 网格搜索会重复索取约 2.6k 次。缓存前 step0 = 0.637s（超 `budget.json` 的 0.5s），缓存后 = 0.051s。双向设界：**仅缓存默认 `I0`**（移位 `I0` 由对手实时净流量决定，缓存键会无界增长），且长度不超过 `_MAX_PREFIX`；越界请求直接计算不入缓存。等价性由 `tests/t2_ledger/test_price_path_cache.py` 逐点对齐朴素表达式并做变异验证。序列化落盘的 `ledger.pack` 仍按本节延后。
 - 禁止把 §3.1 / §3.3 / §3.4 手工静态表当新真源——派生表必须由同一账本生成。
@@ -290,8 +313,8 @@ tests/
 - [x] E2：T4 验收（跑满/0 Error/闭环/终局清算 + `TESTING.md` `INV-*`/`SCH-*`/`END-*`）通过
 - [x] E2：`TESTING.md` 中纯作物相关 P0、属性测试和多 seed 720 回合压力集通过
 - [x] E2：day 0 不买地/动物/fertilizer（A.1 约束）
-- [x] E2：shed 不等式 `projected_shed + inbound + feed_reserve <= capacity − buffer` 生效（90 为预警阈值）
-- [x] 消费门禁：`can_score` / `can_enter_param_grid` 双接口按 T3 全部用例通过
+- [x] E2：shed 不等式 `projected_shed + inbound + feed_reserve <= capacity − buffer` **已实现 `check_shed_inequality`（ledger/core.py:23）并经 `tests/t2_ledger/test_ledger.py:9-10` 以字面量 `(80,5,0,10)` 单测；但生产路径零调用（未接线保护），非"全面生效"；90 为预警阈值（INV-004）**
+- [x] 消费门禁：`can_score` / `can_enter_param_grid` 双接口经 `tests/t3_consumption/test_consumption.py` 覆盖 `cap001`–`cap004` 通过；**但 `CAP-005`（版本特定哈希匹配/不匹配）与 `CAP-006`（schema 损坏）无测试覆盖，"全部用例"不成立——缺口登记于 TESTING.md `CAP-005`/`CAP-006`**
 - [x] RunMode 打包为 ONLINE（零 assert）
 - [x] `AGENTS.md` / `SUBMISSIONS.md` / `SUBMIT_CHECKLIST` 模板就位
 - [x] E3 前：`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` verified 并重建账本行（与 `CAP_ONGOING_FERT_CAP` 一并）
@@ -300,4 +323,4 @@ tests/
 - [x] E4 后：L2b `param_grid` 已建（`src/agent/ledger/param_grid.py`）；每个入网格候选通过 `can_enter_param_grid`；胜出候选 `WHEAT16+CARROT8+fert10` 相对 `baseline/v0.1`（16+4）满足预注册非回归边界（`experiments/prereg/e4_l2b.json`，uplift_boundary_pct=0.0）；动物候选因 `score_only` 账本行在消费门禁被剪除（162/324），竞争多 hand 动物循环按 §14.3 推迟；T2 `test_param_grid.py` 全绿
 - [x] E5 后：`BUY_LAND` 已接 live 管线（`planner_day` 消费 `param_grid` 赢家、`buy_land` 按种子后余钱封顶、`market_planner` 按 `plan['plant_caps']` 补种 WHEAT、`scheduler_turn` 在解锁 tile 自动种植；新象限无杂草）；新增可清算利润 > 累计地价（账本口径，`experiments/prereg/e5_land.json` 退出判据）；T4 不变量全绿、reward 相对 E4 基线提升（实测 seed0 reward=5241 > E4 基线 ~4000）；`tests/t2_ledger/test_e5_land.py` + `tests/t4_e2e` 全绿（27 passed，commit `169b33a`）
 - [x] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记（`src/agent/experiments/prereg/e6_opp.json`：coverage_lower_bound=0.8、width_narrowing_factor=0.5、p99_update_budget_ms=1.0）
-- [x] E6 后：追踪器改用**市场库存守恒**信号（`opp_net = Δinventory − own_net + town_consume`，own_net 取 post-sanitize 订单；4 seeds × 719 transitions × 2 products 共 5752 次恒等式校验 0 失配）；`tools/calibrate_opp.py` 实测 `coverage=1.000`、`mean_interval_width=24.0`（先验均值 1500，窄化因子 0.016 ≪ 0.5）、`p99_update=0.029ms`，并加入抗假绿指标 `exact_on_nonzero=1.000 (n=52)` / `mae=0.000`（仅在真值非零样本上评分，空壳估计器会得 0）；价格触底时按 §5 仅致盲卖方、买方仍精确（SELL 在 price≤1 不再增库存，BUY_PRODUCT 恒减库存）；同回合 BUY+SELL 往返在公开信息下可证不可辨识，故方向和为严格下界、上界取标定余量 `_ROUNDTRIP_SLACK`。追踪器在 `policy.py` 中为**观测性挂载**（无下游消费者），二阶验证：6 组配置（seed 0/1/2 × pass/self）动作指纹 SHA256 逐字节一致、`reward_p0=5241.0` 不变、`pytest tests/ -q` 67 passed
+- [x] E6 后：追踪器改用**市场库存守恒**信号（`opp_net = Δinventory − own_net + town_consume`，own_net 取 post-sanitize 订单；4 seeds × 719 transitions × 2 products 共 5752 次恒等式校验 0 失配）；`tools/calibrate_opp.py` 实测 `coverage=1.000`、`mean_interval_width=24.0`（先验均值 1500，窄化因子 0.016 ≪ 0.5）、`p99_update=0.029ms`，并加入抗假绿指标 `exact_on_nonzero=1.000 (n=52)` / `mae=0.000`（仅在真值非零样本上评分，空壳估计器会得 0）；价格触底时按 §5 仅致盲卖方、买方仍精确（SELL 在 price≤1 不再增库存，BUY_PRODUCT 恒减库存）；同回合 BUY+SELL 往返在公开信息下可证不可辨识，故方向和为严格下界、上界取标定余量 `_ROUNDTRIP_SLACK`。追踪器在 `policy.py` 中为**观测性挂载**（无下游消费者），二阶验证：6 组配置（seed 0/1/2 × pass/self）动作指纹 SHA256 逐字节一致、`reward_p0=5241.0` 不变、`pytest tests/ -q` 67 passed（E6 落地时验证；当前全集 216 passed）
