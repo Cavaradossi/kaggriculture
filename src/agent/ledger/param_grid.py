@@ -27,16 +27,16 @@ _FULL_UNLOCK_SHOPS = list(SHOPS.keys())
 
 
 def grid_ranges():
-    """Small integer ranges for the offline cartesian grid (MODELING 5.1:
-    5-10 archetypes; keep N_candidates small for fast, deterministic scoring)."""
     return {
         "WHEAT": [16, 20, 24],
         "CARROT": [4, 8],
         "hands": [0, 1, 2],
         "wheat_buy": [0, 20, 40],
         "fert_buy": [0, 10, 20],
-        "animals": [0, 1],   # GOOSE headcount; net-negative w/ 1 farmer -> pruned
+        "animals": [0, 1],
+        "buy_land": [0, 1, 2],   # E5: 0/1/2 extra quadrants (cost 1000/3000)
     }
+
 
 
 def _point_to_params(pt):
@@ -48,6 +48,7 @@ def _point_to_params(pt):
         "fert_buy": pt["fert_buy"],
         "seed_cost": sum(CROPS[c]["seed"] * n for c, n in crops.items()),
         "latest_commitment_day": 1,
+        "buy_land": pt.get("buy_land", 0),   # E5: extra quadrants (0/1/2)
     }
     if pt.get("animals", 0) > 0:
         params["animals"] = {"GOOSE": pt["animals"]}
@@ -80,7 +81,7 @@ def build_param_grid():
     baseline_terminal_value (E2 L1 scaffold).
     """
     ranges = grid_ranges()
-    keys = _E4_CROPS + ["hands", "wheat_buy", "fert_buy", "animals"]
+    keys = _E4_CROPS + ["hands", "wheat_buy", "fert_buy", "animals", "buy_land"]
     candidates = []
     for combo in product(*[ranges[k] for k in keys]):
         pt = dict(zip(keys, combo))

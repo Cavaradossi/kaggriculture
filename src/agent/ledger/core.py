@@ -5,6 +5,11 @@ from src.agent.capability import ENV_VERSION, SOURCE_HASH
 from src.agent.ledger.absorption import daily_absorption
 from src.agent.consumption import LedgerValue, Provenance, Usage
 
+# Land economics — source: kaggriculture.py:83-84 (pinned 1.32.4).
+LAND_ORDER = ["NE", "SW", "SE"]          # unlock order beyond NW
+LAND_PRICES = [1000, 2000, 4000]         # cost of 1st/2nd/3rd extra quadrant
+TILES_PER_QUADRANT = 25                   # boardSize=10 -> 5x5 per quadrant
+
 
 # Hired-hand cost is NOT a ledger price (no market formula exists for it).
 # Conservative proxy used ONLY by E4 score_candidate; replace with a verified
@@ -142,7 +147,27 @@ def score_candidate(c, opp_intervals=None):
         revenue += crop_rev
         shed_peak += qty
         actions += n * spec["max_yield_day"]
-    cost = p.get("seed_cost", 0)
+
+    # --- E5: BUY_LAND as a knob (MODELING L2c) ---
+    # Screening estimate: assumes the extra quadrant is planted to WHEAT at the
+    # same intensity. The live planner does not yet buy/plant on new land, so this
+    # is an optimistic upper bound, not a realized reward (BLUEPRINT E5 wiring TBD).
+    n_land = p.get("buy_land", 0)
+    land_cost = 0
+    if n_land:
+        extra_tiles = n_land * TILES_PER_QUADRANT
+        ws = CROPS["WHEAT"]
+        w_cycles = max(0, (30 - ws["first_yield_day"]) // ws["max_yield_day"])
+        w_max = ws["max_yield"] + fert_bonus
+        extra_qty = extra_tiles * w_cycles * w_max
+        extra_clear = min(extra_qty, _scenario_absorption("WHEAT"))
+        wp = crop_price_path("WHEAT", int(extra_clear))
+        revenue += sum(wp.value["path"]) if wp else extra_clear * ws.get("base_value", 0)
+        shed_peak += extra_qty
+        actions += extra_tiles * ws["max_yield_day"]
+        land_cost = sum(LAND_PRICES[:n_land])   # cumulative land cost
+
+    cost = p.get("seed_cost", 0) + land_cost
     cost += _hand_cost(p.get("hands", 0))
     wheat_buy = p.get("wheat_buy", 0)
     if wheat_buy:
@@ -155,9 +180,11 @@ def score_candidate(c, opp_intervals=None):
     # units produced), which is NOT a simultaneous-inventory bound. Land is the
     # real capacity that E5 (BUY_LAND) can relax.
     tile_count = sum(p.get("crops", {}).values())
-    slack = {"action": 4000 - actions, "land": 100 - tile_count,
+    tiles_used = sum(p.get("crops", {}).values()) + n_land * TILES_PER_QUADRANT
+    slack = {"action": 4000 - actions, "land": 100 - tiles_used,
              "market": 7200 - len(p.get("crops", {})),
              "cash": STARTING_MONEY - cost}
+
     binding = min(slack, key=lambda k: slack[k])
     shared = {}
     if wheat_buy:
