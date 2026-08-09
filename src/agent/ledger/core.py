@@ -4,6 +4,7 @@ from src.agent.constants import (
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
 from src.agent.ledger.absorption import daily_absorption
 from src.agent.consumption import LedgerValue, Provenance, Usage
+from src.agent.lib.prices import price_for, _MARKET
 
 # Land economics — source: kaggriculture.py:83-84 (pinned 1.32.4).
 LAND_ORDER = ["NE", "SW", "SE"]          # unlock order beyond NW
@@ -15,37 +16,6 @@ TILES_PER_QUADRANT = 25                   # boardSize=10 -> 5x5 per quadrant
 # Conservative proxy used ONLY by E4 score_candidate; replace with a verified
 # figure when one becomes available.
 HAND_COST_PER_UNIT = 100
-
-_PRICE_FLOOR = 1
-# Pinned market params (kaggriculture.py MARKET_PARAMS). Only WHEAT/CARROT needed for L1.
-_MARKET = {
-    "WHEAT":  {"base": 25, "I0": 10000, "T": 400, "below": ("sqrt", 0.80), "above": ("log", 0.20)},
-    "CARROT": {"base": 35, "I0": 10000, "T": 450, "below": ("log", 0.20), "above": ("sqrt", 0.70)},
-}
-_SHAPE = {
-    "linear": lambda x: x,
-    "sq": lambda x: x * x,
-    "sqrt": lambda x: x ** 0.5,
-    "log": lambda x: __import__("math").log1p(x),
-    "log10": lambda x: __import__("math").log10(1 + x),
-}
-
-
-def price_for(item, inventory):
-    """LED-001/002: replicate kaggriculture.py market_price (anchor P(I0-400)=45 for WHEAT)."""
-    p = _MARKET.get(item)
-    if p is None:
-        return None
-    I0, base, T = p["I0"], p["base"], p["T"]
-    if inventory < I0:
-        fn, tgt = p["below"]
-        amp = tgt * base / _SHAPE[fn](T)
-        price = base + amp * _SHAPE[fn](I0 - inventory)
-    else:
-        fn, tgt = p["above"]
-        amp = tgt * base / _SHAPE[fn](T)
-        price = base - amp * _SHAPE[fn](inventory - I0)
-    return max(_PRICE_FLOOR, int(round(price)))
 
 
 def check_shed_inequality(projected_shed, inbound, feed_reserve, buffer):
@@ -189,6 +159,12 @@ def score_candidate(c, opp_intervals=None):
 
     binding = min(slack, key=lambda k: slack[k])
     shared = {}
+    if opp_intervals:
+        for prod, lv in opp_intervals.items():
+            qb, qs = lv.value["Q_buy_opp"], lv.value["Q_sell_opp"]
+            net = (qb[0] + qb[1]) / 2 - (qs[0] + qs[1]) / 2   # +buy / -sell raises our price
+            path = crop_price_path(prod, 1, I0=_MARKET[prod]["I0"] + int(net))
+            shared[prod] = path.value["path"]
     if wheat_buy:
         shared["WHEAT"] = wheat_price_path(wheat_buy).value["path"]
     if fert_buy:

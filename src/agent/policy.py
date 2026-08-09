@@ -64,8 +64,21 @@ def _load_budget():
 def agent(observation, configuration):
     # ONLINE: never raise; deterministic fallback to PASS (INV-001/015).
     # Other modes: surface the exception instead of masking it as a false green.
+    from src.agent.opponent_tracker import OpponentTracker
+    _TRACKER = None
+    def _tracker():
+        nonlocal _TRACKER
+        if _TRACKER is None:
+            _TRACKER = OpponentTracker()
+        return _TRACKER
+
     try:
         state = GameState(observation)
+        # E6: track opponent flow intervals from the public observation. Must run
+        # after state is built because state.player is needed for the opponent index.
+        opp_idx = 1 - state.player
+        opp_public = (observation.get("farms") or [])[opp_idx] if isinstance(observation, dict) else {}
+        _tracker().update(opp_public or {})
         plan = decide(state)
         profile = _profile()
         budget = _load_budget()

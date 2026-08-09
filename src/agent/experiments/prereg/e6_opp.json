@@ -1,0 +1,13 @@
+{
+  "id": "e6_opp",
+  "stage": "E6",
+  "scope": "Interval-tracking of opponent WHEAT/FERTILIZER buy&sell flows from public observation; feeds shared procurement cost path (BLUEPRINT §3.6).",
+  "exit_rule": "On frozen self-play replays with known ground truth: for WHEAT and FERTILIZER, coverage(Q_buy_opp) AND coverage(Q_sell_opp) >= coverage_lower_bound; mean interval width < prior_width*width_narrowing_factor. Online update O(1)/turn, p99 <= p99_update_budget_ms.",
+  "baseline_tag": "baseline/v0.1",
+  "thresholds": {
+    "coverage_lower_bound": 0.8,
+    "width_narrowing_factor": 0.5,
+    "p99_update_budget_ms": 1.0
+  },
+  "note": "Interval tracking only (no unique buy/sell decomposition); at price floor switch to balance-equation primary (BLUEPRINT §5)."
+}

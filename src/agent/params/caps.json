@@ -2,17 +2,70 @@
   "env_version": "1.32.4",
   "source_hash": "9741c0470a8db98a70644491d5121ae6295413343d1a08ef9fcee35e0b76f2c5",
   "capabilities": {
-    "CAP_ACTION_SCHEMA":            {"state": "version_specific", "source_location": "kaggriculture.py:891", "note": "non-dict action -> {} (PASS); malformed sub-action -> no-op"},
-    "CAP_SELL_SOURCE":             {"state": "version_specific", "source_location": "kaggriculture.py:SELL-handler?", "note": "SELL reads private.shed only; non-shed source -> no-op"},
-    "CAP_HIRE_TIMING":             {"state": "version_specific", "source_location": "kaggriculture.py:hire-handler?", "note": "hire hand costs FARM_HAND_COST_MULT * fib; unaffordable -> no-op"},
-    "CAP_SHED_ACCESS_CONCURRENCY": {"state": "version_specific", "source_location": "kaggriculture.py:SHED_CAPACITY?", "note": "shed cap 100; BUY blocked when projected_shed+inbound > 100"},
-    "CAP_PLANT_ATOMICITY":         {"state": "version_specific", "source_location": "kaggriculture.py:897-910", "note": "PLANT over seed supply -> entire crop's PLANT silently dropped (atomic)"},
-    "CAP_BUY_USE_ORDER":           {"state": "version_specific", "source_location": "kaggriculture.py:890-918", "note": "unit actions before market; same-turn BUY cannot feed same-turn PLANT/PLACE"},
-    "CAP_UNIT_INVENTORY_CAP":      {"state": "version_specific", "source_location": "blueprint §5 L132", "note": "current wheel: NO per-unit inventory cap check; re-verify on version change"},
-    "CAP_ONGOING_FERT_CAP":        {"state": "version_specific", "source_location": "kaggriculture.py:767-780", "note": "ongoing lifecycle counted by planned events; fert only changes current yield_units (+2 if fed+watered, else +1), does not add planned events"},
-    "CAP_ANIMAL_ECONOMY":          {"state": "version_specific", "source_location": "kaggriculture.py:783-811", "note": "base=1; fed+cared day banks +1 to pending_care_bonus; next fed planned yield cashes the bank; max_held clamps; fertilizer refreshes daily, non-cumulative"},
-    "CAP_FEED_COST":               {"state": "version_specific", "source_location": "kaggriculture.py:482-490", "note": "FEED consumes 1 wheat from executing unit's backpack; shed wheat must PICKUP first"},
-    "CAP_HARVEST_GRANULARITY":     {"state": "version_specific", "source_location": "kaggriculture.py:390-415", "note": "one HARVEST moves all current yield_units and zeroes; one-time crop removed after"},
-    "CAP_TOWN_BOUNDARY":           {"state": "version_specific", "source_location": "kaggriculture.py:710-725,845-868", "note": "town consume reads town.unlocked_shops; center mult via TOWN_CENTER_DEMAND_SCHEDULE (day>=threshold); shops unlock every townShopUnlockInterval(3) days; TOWN_CENTER_PRODUCTS excludes FERTILIZER"}
+    "CAP_ACTION_SCHEMA": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:891",
+      "note": "non-dict action -> {} (PASS); malformed sub-action -> no-op"
+    },
+    "CAP_SELL_SOURCE": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:SELL-handler?",
+      "note": "SELL reads private.shed only; non-shed source -> no-op"
+    },
+    "CAP_HIRE_TIMING": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:hire-handler?",
+      "note": "hire hand costs FARM_HAND_COST_MULT * fib; unaffordable -> no-op"
+    },
+    "CAP_SHED_ACCESS_CONCURRENCY": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:SHED_CAPACITY?",
+      "note": "shed cap 100; BUY blocked when projected_shed+inbound > 100"
+    },
+    "CAP_PLANT_ATOMICITY": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:897-910",
+      "note": "PLANT over seed supply -> entire crop's PLANT silently dropped (atomic)"
+    },
+    "CAP_BUY_USE_ORDER": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:890-918",
+      "note": "unit actions before market; same-turn BUY cannot feed same-turn PLANT/PLACE"
+    },
+    "CAP_UNIT_INVENTORY_CAP": {
+      "state": "version_specific",
+      "source_location": "blueprint §5 L132",
+      "note": "current wheel: NO per-unit inventory cap check; re-verify on version change"
+    },
+    "CAP_ONGOING_FERT_CAP": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:767-780",
+      "note": "ongoing lifecycle counted by planned events; fert only changes current yield_units (+2 if fed+watered, else +1), does not add planned events"
+    },
+    "CAP_ANIMAL_ECONOMY": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:783-811",
+      "note": "base=1; fed+cared day banks +1 to pending_care_bonus; next fed planned yield cashes the bank; max_held clamps; fertilizer refreshes daily, non-cumulative"
+    },
+    "CAP_FEED_COST": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:482-490",
+      "note": "FEED consumes 1 wheat from executing unit's backpack; shed wheat must PICKUP first"
+    },
+    "CAP_HARVEST_GRANULARITY": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:390-415",
+      "note": "one HARVEST moves all current yield_units and zeroes; one-time crop removed after"
+    },
+    "CAP_TOWN_BOUNDARY": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:710-725,845-868",
+      "note": "town consume reads town.unlocked_shops; center mult via TOWN_CENTER_DEMAND_SCHEDULE (day>=threshold); shops unlock every townShopUnlockInterval(3) days; TOWN_CENTER_PRODUCTS excludes FERTILIZER"
+    },
+    "CAP_OPP_FLOW_IDENTIFIABILITY": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:observation-schema + tools/calibrate_opp.py report",
+      "note": "public obs (money/tiles/market) bounds opponent net flow; width calibrated on frozen replays; at price floor balance-eq primary. Not a unique decomposition."
+    }
   }
 }
