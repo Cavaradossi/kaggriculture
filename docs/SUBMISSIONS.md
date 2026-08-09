@@ -2,7 +2,7 @@
 
 | date | kaggle id | tag | git | caps/env | pool hash | 摘要 | 本地指标 | 已知缺口 | 线上状态 |
 |------|-----------|-----|-----|----------|-----------|------|----------|----------|----------|
-| 2026-08-10 | — | l2b-e6+repin | 97525e3 | 1.32.6/fb9215c5 | — | WHEAT16+CARROT8+fert10+land1（E4 `param_grid` 胜出 + E5 `BUY_LAND` live + E6 对手追踪器，观测性挂载）；**本轮将引擎从 1.32.4 重钉至 1.32.6（upstream `1fa13d78`，逐字节一致），重建吸收账本（center_interval=24），接线 INV-004，补 CAP-005/006/INV-002/crop-lifecycle 测试** | 266 passed, 720 OK, PACKAGE 39.0 KiB/38 | 见下「已知缺口」 | 待提交 |
+| 2026-08-10 | — | l2b-e6+repin | 4316077 | 1.32.6/fb9215c5 | — | WHEAT16+CARROT8+fert10+land1（E4 `param_grid` 胜出 + E5 `BUY_LAND` live + E6 对手追踪器，观测性挂载）；**本轮将引擎从 1.32.4 重钉至 1.32.6（upstream `1fa13d78`，逐字节一致），重建吸收账本（center_interval=24），接线 INV-004，补 CAP-005/006/INV-002/crop-lifecycle 测试** | 266 passed, 720 OK, PACKAGE 39.0 KiB/38 | 见下「已知缺口」 | 待提交 |
 | （回归基线） | — | baseline/v0.1 | 52d3abe | 1.32.6/fb9215c5 | — | pure-crop 16W+4C | 50 passed（历史，已按 1.32.6 重跑） | 无 | 历史 |
 
 ## 已知缺口（提交前须知晓，不阻塞提交）
