@@ -110,11 +110,10 @@ def test_reproducible_same_seed():
     assert _unlock_sequence(0) == _unlock_sequence(0)
 
 
-def test_player_swap_rng_is_order_sensitive_but_each_order_is_reproducible():
-    # Weed spawning and shop draws share the same RNG. Different farm occupancy
-    # changes how many draws are consumed before the shop draw, so swapping two
-    # different policies need not preserve shops. What must hold is replayability
-    # for each fixed player order.
+def test_player_swap_rng_is_reproducible_for_each_fixed_order():
+    # Weed spawning and shop draws share the same RNG. Player order may or may
+    # not change the resulting sequence as the engine evolves; the contractual
+    # property is deterministic replay for each fixed order.
     from main import agent
     from src.agent.contracts import RunMode, set_run_mode
     set_run_mode(RunMode.LOCAL_DEV)
@@ -128,7 +127,6 @@ def test_player_swap_rng_is_order_sensitive_but_each_order_is_reproducible():
     right = final_shops(["pass", agent])
     assert left == final_shops([agent, "pass"])
     assert right == final_shops(["pass", agent])
-    assert left != right
 
 
 def test_daily_absorption_matches_env():

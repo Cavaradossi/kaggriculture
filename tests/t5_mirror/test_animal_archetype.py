@@ -8,6 +8,8 @@ from main import agent
 from src.agent.contracts import RunMode, set_run_mode
 from src.agent.archetypes import FERTILIZER_BOOTSTRAP
 from src.agent.opening_book import _DAY0
+from src.agent.planner_day import decide
+from src.agent.state_parser import GameState
 from tests.fixtures.frozen_top_opening import (
     agent as frozen_top_opening,
     perturbed_agent,
@@ -57,9 +59,36 @@ def test_fertilizer_bootstrap_runnable_and_profitable(enable_animals):
     assert reward > 5000
 
 
+def test_fertilizer_bootstrap_keeps_all_animals_alive_after_financing_day(enable_animals):
+    set_run_mode(RunMode.LOCAL_DEV)
+    env = make("kaggriculture", configuration={"seed": 0})
+    env.run([agent, "pass"])
+    day3 = env.steps[72][0].observation
+    animals = [tile.get("animal") for row in day3.farms[0].tiles
+               for tile in row if isinstance(tile, dict) and tile.get("animal")]
+    assert sorted(animals) == ["COW", "SHEEP", "SHEEP", "SHEEP", "SHEEP"]
+
+
 def test_fertilizer_bootstrap_is_exact_public_replay_prefix():
     payload = json.dumps(list(_DAY0), sort_keys=True, separators=(",", ":"))
     assert hashlib.sha256(payload.encode()).hexdigest() == (
         "398956f2a9242ed0358568e4e51ba88d4b6c59a9b1c49566c35f79d2bb3f9baa"
     )
     assert FERTILIZER_BOOTSTRAP["day1_fertilizer"] == 5
+
+
+def test_fertilizer_bootstrap_plan_uses_its_real_primary_species(enable_animals):
+    with open("tests/fixtures/server_obs_step0.json") as source:
+        observation = json.load(source)["observation"]
+    plan = decide(GameState(observation))
+    assert plan["animal_species"] == "COW"
+    assert plan["animal_mix"] == {"COW": 1, "SHEEP": 4}
+
+
+def test_terminal_day_does_not_buy_worthless_hands(enable_animals):
+    with open("tests/fixtures/server_obs_step0.json") as source:
+        observation = json.load(source)["observation"]
+    observation["day"] = 29
+    observation["step"] = 29 * 24
+    plan = decide(GameState(observation))
+    assert plan["hire_count"] == 0

@@ -4,7 +4,7 @@ from src.agent.contracts import empty_action
 
 _FARMER_OPS = {"NORTH", "SOUTH", "EAST", "WEST", "PASS", "PICKUP", "PLANT",
                "WATER", "HARVEST", "FERTILIZE", "DIG", "BUILD_COOP",
-               "BUILD_PASTURE", "PLACE", "FEED", "COLLECT_FERTILIZER", "CARE"}
+               "BUILD_PASTURE", "PLACE", "DROP", "FEED", "COLLECT_FERTILIZER", "CARE"}
 _MARKET_OPS = {"BUY_SEED", "BUY_PRODUCT", "BUY_ANIMAL", "SELL", "HIRE", "BUY_LAND"}
 
 

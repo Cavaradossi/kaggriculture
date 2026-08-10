@@ -16,13 +16,16 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 def _tree_hash(directory: str, n: int) -> str:
     """Deterministic content hash over .py files in `directory` (skips .venv/.git)."""
     parts = []
-    for root, _, files in os.walk(directory):
+    for root, dirs, files in os.walk(directory):
+        dirs[:] = sorted(d for d in dirs if d not in (".venv", ".git", "__pycache__"))
         if "/.venv" in root or "/.git" in root or "__pycache__" in root:
             continue
         for fn in sorted(files):
             if fn.endswith(".py"):
-                with open(os.path.join(root, fn), "rb") as f:
-                    parts.append(f.read())
+                path = os.path.join(root, fn)
+                relative = os.path.relpath(path, directory).replace(os.sep, "/")
+                with open(path, "rb") as f:
+                    parts.append(relative.encode("utf-8") + b"\0" + f.read())
     return hashlib.sha256(b"".join(parts)).hexdigest()[:n]
 
 

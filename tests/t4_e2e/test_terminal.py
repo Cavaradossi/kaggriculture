@@ -3,17 +3,18 @@ from src.agent.scheduler_turn import build_turn_actions
 from src.agent.state_parser import GameState
 
 
-def _state(day=29, hour=22, shed=None, tile=None):
+def _state(day=29, hour=22, shed=None, tile=None, farmer=(4, 4), inventory=None):
     tiles = [[None] * 10 for _ in range(10)]
-    tiles[4][4] = tile
+    tiles[farmer[1]][farmer[0]] = tile
     obs = {
         "player": 0,
         "day": day,
         "hour": hour,
         "step": day * 24 + hour,
-        "farms": [{"money": 1000, "tiles": tiles, "farmer": [4, 4],
+        "farms": [{"money": 1000, "tiles": tiles, "farmer": list(farmer),
                    "hands": [], "unlocked_quadrants": ["NW"]}],
-        "private": {"shed": shed or {}, "seeds": {}, "inventories": [{}]},
+        "private": {"shed": shed or {}, "seeds": {},
+                    "inventories": [inventory or {}]},
         "market": {"prices": {p: 1 for p in (shed or {})},
                    "inventory": {}},
         "town": {"unlocked_shops": []},
@@ -27,11 +28,25 @@ def _plan(products):
             "enable_animals": False, "bootstrap_day0": False}
 
 
-def test_end001_final_day_does_not_create_unshippable_backpack_inventory():
+def test_end001_final_day_harvests_when_round_trip_can_finish():
     mature = {"kind": "PLANT", "crop": "WHEAT", "planted_day": 20,
               "watered_today": True, "consecutive_unwatered": 0,
               "yield_units": 4}
-    assert build_turn_actions(_state(tile=mature), _plan([])) == [["PASS"]]
+    assert build_turn_actions(_state(hour=18, tile=mature), _plan([])) == [["HARVEST"]]
+
+
+def test_end001_final_day_routes_backpack_to_shed_and_drops_it():
+    state = _state(hour=20, farmer=(3, 4), inventory={"WHEAT": 4})
+    assert build_turn_actions(state, _plan(["WHEAT"])) == [["EAST"]]
+    state = _state(hour=21, farmer=(4, 4), inventory={"WHEAT": 4})
+    assert build_turn_actions(state, _plan(["WHEAT"])) == [["DROP"]]
+
+
+def test_end001_final_day_skips_harvest_when_round_trip_cannot_finish():
+    mature = {"kind": "PLANT", "crop": "WHEAT", "planted_day": 20,
+              "watered_today": True, "consecutive_unwatered": 0,
+              "yield_units": 4}
+    assert build_turn_actions(_state(hour=22, tile=mature), _plan([])) == [["PASS"]]
 
 
 def test_end002_end003_liquidate_all_shed_products_even_at_price_floor():
@@ -52,4 +67,3 @@ def test_end006_day28_harvest_still_has_a_day_end_drop():
               "yield_units": 4}
     assert build_turn_actions(_state(day=28, hour=23, tile=mature),
                               _plan([])) == [["HARVEST"]]
-

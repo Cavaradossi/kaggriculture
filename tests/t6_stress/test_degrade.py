@@ -463,9 +463,10 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 # Exact seed-0 reward of the current healthy agent-vs-PASS reference episode.
 # This is a joint code/config/engine anchor, so any intentional strategy change
 # must re-derive it and explain the new behavior rather than mechanically nudging
-# the number. The historical pure-crop 1.32.6 anchor was 5135.0; the current
-# cow/sheep financing strategy is 25282.0.
-HEALTHY_SEED0_REWARD = 25282.0
+# the number. The historical pure-crop 1.32.6 anchor was 5135.0; the previous
+# cow/sheep financing strategy was 25282.0. The current terminal logistics and
+# recovery implementation produces 76222.0 on this pinned seed.
+HEALTHY_SEED0_REWARD = 76222.0
 
 
 def test_degrade_is_inert_on_a_healthy_episode():

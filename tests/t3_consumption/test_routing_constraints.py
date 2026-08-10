@@ -1,5 +1,5 @@
 from src.agent.routing import greedy_assignment, hungarian_assignment
-from src.agent.scheduler_turn import _plant_budget, _routing_tasks
+from src.agent.scheduler_turn import _plant_budget, _routing_tasks, build_turn_actions
 from src.agent.state_parser import GameState
 
 
@@ -58,3 +58,18 @@ def test_incompatible_nearest_task_does_not_steal_assignment():
         {"target": (9, 9), "rank": 1, "kind": "public", "compatible": {0, 1}},
     ]
     assert hungarian_assignment(units, tasks) == [1, 0]
+
+
+def test_colocated_units_do_not_duplicate_an_in_place_harvest():
+    state = _state([{}, {}])
+    state.farm["tiles"][0][0] = {
+        "kind": "PLANT", "crop": "WHEAT", "planted_day": 0,
+        "yield_units": 4, "watered_today": True,
+        "consecutive_unwatered": 0,
+    }
+    state.farm["farmer"] = [0, 0]
+    state.farm["hands"] = [[0, 0]]
+    actions = build_turn_actions(
+        state, {"enable_animals": False, "plant_caps": {}, "max_planted": 0}
+    )
+    assert sum(action == ["HARVEST"] for action in actions) == 1

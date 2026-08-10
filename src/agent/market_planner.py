@@ -1,6 +1,7 @@
 from src.agent.constants import (
     ANIMALS, ANIMAL_COST, CROPS, MAX_MARKET_ORDERS, SHED_CAPACITY, PRODUCTS,
     LAND_PRICES, HANDS_PER_DAY, TILES_PER_QUADRANT, SELL_PRICE_FLOOR_FRAC,
+    WORKING_CAPITAL,
 )
 
 # From this day on, dump the shed at any price: reward is final money, so goods
@@ -26,6 +27,7 @@ _FIB = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
 # it is near capacity (to avoid end-of-day discard), so this cap only shapes
 # the steady-state cadence.
 SELL_CAP_PER_TURN = 8
+FEED_STOCK_DAYS = 3
 
 # A quadrant's worth of WHEAT, funded before anything else. Wheat is the cash
 # ENGINE: 10/seed, 4-day cycle, 4 units at base 25 => ~10x return per cycle,
@@ -38,8 +40,6 @@ WHEAT_ENGINE_TILES = 25
 # Never spend the farm below this at the seed counter. The next morning has to
 # afford 8 hires (54) plus a margin; running dry is what silently disabled the
 # entire hand-hiring system.
-WORKING_CAPITAL = 500
-
 # Crops served after the wheat engine, best net-value-per-tile-day first
 # (MELON 118.3 >> CARROT 28.3 > STRAWBERRY 23.8 > TOMATO 17.3). WHEAT then runs
 # a second time to soak up whatever tiles and cash are left over.
@@ -133,14 +133,15 @@ def _backpack_inbound(state):
 
 
 def _feed_reserve(state, plan):
-    """WHEAT held back as feed: each placed animal eats 1/day."""
+    """Shed WHEAT held for the next few animal-maintenance days."""
     if not plan.get("enable_animals"):
         return 0
-    species = plan.get("animal_species", "GOOSE")
-    kind = ANIMALS.get(species)
-    placed = sum(1 for (_x, _y, t) in state.animal_structures()
-                 if t.get("kind") == kind and t.get("animal"))
-    return min(placed, int(state.shed().get("WHEAT", 0)))
+    placed = _placed_animals(state)
+    remaining_feed_days = max(0, 29 - int(state.day))
+    target = placed * min(FEED_STOCK_DAYS, remaining_feed_days)
+    backpack_wheat = sum(int(inv.get("WHEAT", 0)) for inv in state.unit_inventories())
+    shed_target = max(0, target - backpack_wheat)
+    return min(shed_target, int(state.shed().get("WHEAT", 0)))
 
 
 def _placed_animals(state):
@@ -220,8 +221,6 @@ def build_market_orders(state, plan, budget, profile):
     # Deep products first; WHEAT is reserved as feed when animals are on.
     # Capped per turn so we don't crash the market price (see SELL_CAP_PER_TURN).
     sell_products = list(plan.get("sell_products", []))
-    if plan.get("enable_animals"):
-        sell_products = [p for p in sell_products if p != "WHEAT"]
     # Endgame: unsold goods score nothing (reward == final money), so on the
     # last days we liquidate everything regardless of price.
     liquidate = state.day >= LIQUIDATE_FROM_DAY
@@ -238,6 +237,8 @@ def build_market_orders(state, plan, budget, profile):
     projected_sale_cash = 0.0
     for item in sale_items:
         q = int(state.shed().get(item, 0))
+        if item == "WHEAT" and plan.get("enable_animals"):
+            q = max(0, q - feed_reserve)
         if q <= 0:
             continue
         # Price gate: market inventory only recovers via slow town consumption,
@@ -260,9 +261,9 @@ def build_market_orders(state, plan, budget, profile):
             for item in PRODUCTS:
                 if item in already_selling:
                     continue
-                if plan.get("enable_animals") and item == "WHEAT":
-                    continue
                 q = int(state.shed().get(item, 0))
+                if item == "WHEAT" and plan.get("enable_animals"):
+                    q = max(0, q - feed_reserve)
                 if q > 0:
                     orders.append(["SELL", item, q])
 

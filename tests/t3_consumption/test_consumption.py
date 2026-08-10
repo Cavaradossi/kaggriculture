@@ -216,12 +216,14 @@ def _with_coop(state):
     return state
 
 
-def test_inv004_blocks_buy_animal_when_shed_has_no_headroom():
-    # shed at capacity - buffer: one more inbound unit breaks the invariant.
+def test_inv004_sells_excess_wheat_before_buying_animal_at_shed_limit():
+    # A preceding excess-WHEAT sale may create safe headroom for the animal.
     shed = {"WHEAT": SHED_CAPACITY - _BUDGET["shed_buffer"]}
     state = _with_coop(_stub_state({}, 5000, shed=shed))
     orders = build_market(state, _ANIMAL_PLAN, _BUDGET, None)
-    assert all(o[0] != "BUY_ANIMAL" for o in orders), orders
+    assert ["SELL", "WHEAT", 90] in orders
+    assert ["BUY_ANIMAL", "GOOSE", 1] in orders
+    assert orders.index(["SELL", "WHEAT", 90]) < orders.index(["BUY_ANIMAL", "GOOSE", 1])
 
 
 def test_inv004_allows_buy_animal_when_headroom_exists():
@@ -230,7 +232,7 @@ def test_inv004_allows_buy_animal_when_headroom_exists():
     assert ["BUY_ANIMAL", "GOOSE", 1] in orders, orders
 
 
-def test_inv004_counts_backpack_inbound_not_just_the_shed():
+def test_inv004_counts_backpack_inbound_and_sells_before_buying():
     # The shed alone looks fine, but end-of-day _drop_inventories_to_shed will
     # push these backpacks in and overflow gets silently DISCARDED. A shed-only
     # check would wave the buy through; the invariant must not.
@@ -238,7 +240,8 @@ def test_inv004_counts_backpack_inbound_not_just_the_shed():
     packs = [{"CARROT": 30}, {"TOMATO": 20}]     # 40 + 50 = 90 = cap - buffer
     state = _with_coop(_stub_state({}, 5000, shed=shed, inventories=packs))
     orders = build_market(state, _ANIMAL_PLAN, _BUDGET, None)
-    assert all(o[0] != "BUY_ANIMAL" for o in orders), orders
+    assert ["SELL", "WHEAT", 40] in orders
+    assert ["BUY_ANIMAL", "GOOSE", 1] in orders
 
 
 def test_inv004_credits_sells_that_precede_the_buy():
@@ -273,8 +276,21 @@ def test_inv004_flush_does_not_duplicate_an_existing_sell():
 
 
 def test_inv004_flush_never_liquidates_the_feed_reserve():
-    # WHEAT is goose feed; flushing it starves the animal and the loop yields 0.
+    # Keep three days of goose feed while turning the excess into cash/headroom.
     state = _stub_state({}, 100, shed={"WHEAT": 95})
     state.farm["tiles"][0][0] = {"kind": "COOP", "animal": "GOOSE"}
     orders = build_market(state, _ANIMAL_PLAN, _BUDGET, None)
-    assert all(not (o[0] == "SELL" and o[1] == "WHEAT") for o in orders), orders
+    assert ["SELL", "WHEAT", 92] in orders
+
+
+def test_mixed_pasture_animals_reserve_feed_but_sell_excess_wheat():
+    state = _stub_state({}, 100, shed={"WHEAT": 20})
+    for x, animal in enumerate(("COW", "SHEEP", "SHEEP", "SHEEP", "SHEEP")):
+        state.farm["tiles"][0][x] = {
+            "kind": "PASTURE", "animal": animal, "fed_today": False,
+        }
+    plan = dict(_ANIMAL_PLAN, animal_species="COW", animal_mix={"COW": 1, "SHEEP": 4},
+                sell_products=["WHEAT"])
+    state.hour = 2
+    orders = build_market(state, plan, _BUDGET, None)
+    assert ["SELL", "WHEAT", 5] in orders

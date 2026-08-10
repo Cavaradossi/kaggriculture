@@ -1,7 +1,7 @@
 import os
 from src.agent.constants import (
     L1_CROP_CAPS, CROPS, STARTING_MONEY, LAND_PRICES, TILES_PER_QUADRANT,
-    HANDS_PER_DAY, TILES_PER_ACTOR,
+    HANDS_PER_DAY, TILES_PER_ACTOR, WORKING_CAPITAL,
 )
 from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
@@ -90,7 +90,7 @@ def _hire_count(money, reserve=80):
     return k
 
 SEASON_DAYS = 30        # 720 turns / 24 turns-per-day; valid days are 0..29
-LAND_CASH_RESERVE = 400  # keep this much working capital after a land buy
+LAND_CASH_RESERVE = WORKING_CAPITAL
 ANIMAL_MAX_EXTRA_LAND = 1  # live route-cost ablation; independent of ledger winner
 # The tracker remains live, but the decision consumer is opt-in.  The paired
 # ablation found no response against the reactive champion and seed-dependent
@@ -104,11 +104,23 @@ E6_WHEAT_TILE_SHIFT = 5
 def _plant_deadline(crop):
     """Last day on which planting `crop` can still reach a harvest.
 
-    A crop yields at planted_day + first_yield_day and HARVEST is refused before
-    that (engine:440), so anything planted later is a pure seed write-off. One
-    day of margin is kept so the harvest isn't racing the final turn.
+    Production must reach the live scheduler's harvest condition by day 28 so
+    the regular end-of-day drop can put it in the shed for day-29 liquidation.
+    Non-ongoing crops that cannot reach their cap without fertilizer use the
+    max-yield age gate; melon reaches its cap early under daily watering.
     """
-    return SEASON_DAYS - 2 - CROPS[crop]["first_yield_day"]
+    spec = CROPS[crop]
+    harvest_age = spec["first_yield_day"]
+    if not spec.get("ongoing"):
+        units = 1
+        window_start = (spec["max_yield_day"] + 1) // 2
+        harvest_age = spec["max_yield_day"]
+        for age in range(window_start, spec["max_yield_day"] + 1):
+            units = min(spec["max_yield"], units + 1)
+            if units >= spec["max_yield"] and age >= spec["first_yield_day"]:
+                harvest_age = age
+                break
+    return SEASON_DAYS - 2 - harvest_age
 
 
 def _live_land_target(state, seed_cost, want, bootstrap):
@@ -212,6 +224,13 @@ def decide(state, allow_rescore=True, opp_intervals=None):
         hire_count = min(HANDS_PER_DAY, max(1, state.day))
     else:
         hire_count = _hire_count(state.money())
+    if state.day >= SEASON_DAYS - 1:
+        # Planting deadlines keep planned crops harvestable by day 28. Hiring
+        # on day 29 therefore buys no additional production window and only
+        # burns Fibonacci wages; terminal routing uses the existing crew.
+        hire_count = 0
+    animal_mix = dict(FERTILIZER_BOOTSTRAP["animals"]) if bootstrap_animals else {}
+    primary_species = acfg.get("species") or next(iter(animal_mix), "GOOSE")
     return {
         "plant_caps": plant_caps,
         # Hard ceiling on simultaneously planted tiles, sized by the crew that
@@ -224,7 +243,7 @@ def decide(state, allow_rescore=True, opp_intervals=None):
         "hire_count": hire_count,
         "bootstrap_day0": bootstrap,
         "enable_animals": bool(acfg.get("enable", False)),
-        "animal_species": acfg.get("species", "GOOSE"),
-        "animal_mix": dict(FERTILIZER_BOOTSTRAP["animals"]) if bootstrap_animals else {},
+        "animal_species": primary_species,
+        "animal_mix": animal_mix,
         "opening_book": FERTILIZER_BOOTSTRAP["opening_book"] if bootstrap_animals else None,
     }

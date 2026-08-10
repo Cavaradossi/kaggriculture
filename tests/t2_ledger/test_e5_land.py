@@ -56,7 +56,10 @@ def test_e5_live_route_cost_guard_prefers_one_extra_quadrant(monkeypatch):
     assert rewards[1] > rewards[2], rewards
 
 from src.agent.constants import TILES_PER_QUADRANT
-from src.agent.planner_day import decide as planner_decide
+from src.agent.constants import WORKING_CAPITAL
+from src.agent.planner_day import (
+    decide as planner_decide, LAND_CASH_RESERVE, _plant_deadline,
+)
 from src.agent.market_planner import build_market_orders
 from src.agent.state_parser import GameState
 
@@ -81,3 +84,15 @@ def test_e5_market_emits_buy_land_on_bootstrap():
     orders = build_market_orders(_fake_state(step=0), plan, {"cash_reserve": 0.0}, None)
     lands = [o for o in orders if o[0] == "BUY_LAND"]
     assert len(lands) == 1 and lands[0] == ["BUY_LAND"]
+
+
+def test_live_land_and_seed_planners_share_one_working_capital_reserve():
+    assert LAND_CASH_RESERVE == WORKING_CAPITAL == 500
+
+
+def test_plant_deadlines_leave_day_29_for_liquidation():
+    assert _plant_deadline("WHEAT") == 24
+    assert _plant_deadline("CARROT") == 25
+    assert _plant_deadline("MELON") == 18
+    assert _plant_deadline("TOMATO") == 20
+    assert _plant_deadline("STRAWBERRY") == 18

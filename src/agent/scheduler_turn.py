@@ -1,4 +1,4 @@
-from src.agent.constants import CROPS, ANIMALS, _CROP_PLANT_PRIORITY
+from src.agent.constants import CROPS, ANIMALS, SHED_CAPACITY, _CROP_PLANT_PRIORITY
 from src.agent.routing import assign
 
 
@@ -195,6 +195,68 @@ def _step_toward(pos, target):
     return ["PASS"]
 
 
+def _nearest_shed_access(pos, state):
+    return _nearest(pos, state.shed_access_tiles())
+
+
+def _terminal_turns_left(state):
+    # The final callable observation is hour 22; hour 23 is recorded DONE.
+    return max(0, 23 - int(state.hour))
+
+
+def _terminal_product_units(state, unit_idx):
+    inv = state.farmer_inventory(unit_idx)
+    return sum(max(0, int(inv.get(item, 0))) for item in inv if item in CROPS or item in (
+        "EGG", "MILK", "WOOL", "FERTILIZER"
+    ))
+
+
+def _terminal_action(pos, state, plan, claimed, acted, unit_idx):
+    """Finish only harvest -> shed -> sell chains that fit before DONE."""
+    turns_left = _terminal_turns_left(state)
+    if turns_left <= 0:
+        return ["PASS"]
+    carried = _terminal_product_units(state, unit_idx)
+    if carried > 0:
+        target = _nearest_shed_access(pos, state)
+        distance = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if distance + 2 > turns_left:  # move + DROP + next-observation SELL
+            return ["PASS"]
+        if state.is_shed_access(*pos):
+            free = SHED_CAPACITY - sum(int(v) for v in state.shed().values())
+            if free >= carried and pos not in acted:
+                acted.add(pos)
+                return ["DROP"]
+            return ["PASS"]
+        return _step_toward(pos, target)
+
+    tile = state.tile(*pos)
+    if pos not in acted and _is_plant(tile) and _is_mature(tile, state.day):
+        target = _nearest_shed_access(pos, state)
+        distance = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if distance + 3 <= turns_left:  # HARVEST + route + DROP + SELL
+            acted.add(pos)
+            return ["HARVEST"]
+
+    candidates = []
+    for y, row in enumerate(state.farm.get("tiles", [])):
+        for x, candidate in enumerate(row):
+            target_pos = (x, y)
+            if target_pos in claimed or not _is_plant(candidate) \
+                    or not _is_mature(candidate, state.day):
+                continue
+            shed = _nearest_shed_access(target_pos, state)
+            cost = (abs(pos[0] - x) + abs(pos[1] - y) + 1
+                    + abs(x - shed[0]) + abs(y - shed[1]) + 2)
+            if cost <= turns_left:
+                candidates.append(target_pos)
+    target = _nearest(pos, candidates)
+    if target is not None:
+        claimed.add(target)
+        return _step_toward(pos, target)
+    return ["PASS"]
+
+
 def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0):
     urgent_animal = _nearest_animal_task(pos, state, plan, claimed=claimed,
                                          unit_idx=unit_idx, urgent_only=True)
@@ -239,38 +301,42 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0):
 
 
 def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
-                 preferred_task=None):
+                 preferred_task=None, acted=None, pickup_batch=1):
     x, y = pos
     tile = state.tile(x, y)
     if claimed is None:
         claimed = set()
+    if acted is None:
+        acted = set()
     if budget is None:
         budget = _plant_budget(state)
     under_cap = _under_planted_capacity(state, plan, budget)
-    # On the final day no newly harvested backpack item can reach the shed: the
-    # episode is marked DONE before another day-end drop.  Preserve only market
-    # liquidation and stop creating zero-value inventory.
     if state.day >= 29:
-        return ["PASS"]
+        return _terminal_action(pos, state, plan, claimed, acted, unit_idx)
+    can_act_here = pos not in acted
     # 1) Harvest mature crop in place (crop priority)
-    if _is_plant(tile) and _is_mature(tile, state.day):
+    if can_act_here and _is_plant(tile) and _is_mature(tile, state.day):
+        acted.add(pos)
         claimed.add(pos)
         return ["HARVEST"]
     # 2) Water in place: death prevention OR yield-window accumulation.
     #    Outranks everything except harvesting -- an unwatered tile either dies
     #    or silently yields less, and both are worse than any move we could make.
-    if _is_plant(tile) and _needs_water(tile, state.day):
+    if can_act_here and _is_plant(tile) and _needs_water(tile, state.day):
+        acted.add(pos)
         claimed.add(pos)
         return ["WATER"]
     # 2b) Standing on a WEED: clear it. A weeded tile is dead board space until
     #     someone digs it, and reclaiming one costs a single action.
-    if _is_weed(tile) and state.is_unlocked(x, y) and not state.is_shed_access(x, y):
+    if can_act_here and _is_weed(tile) and state.is_unlocked(x, y) and not state.is_shed_access(x, y):
+        acted.add(pos)
         claimed.add(pos)
         return ["DIG"]
     # 3) Free unlocked tile: build coop (animals) or plant.
-    if tile is None and state.is_unlocked(x, y) and not state.is_shed_access(x, y):
+    if can_act_here and tile is None and state.is_unlocked(x, y) and not state.is_shed_access(x, y):
         if plan.get("enable_animals") and not state.animal_structures():
             struct = ANIMALS.get(plan.get("animal_species", "GOOSE"), "COOP")
+            acted.add(pos)
             claimed.add(pos)
             return ["BUILD_" + struct]          # BUILD_COOP / BUILD_PASTURE
         # hour<=22 leaves a turn to water: a crop planted and left dry dies the
@@ -278,12 +344,16 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
         if under_cap and state.hour <= 22:
             crop = _crop_to_plant(state, plan, budget)
             if crop is not None:
+                acted.add(pos)
                 claimed.add(pos)
                 _commit_plant(budget, crop)
                 return ["PLANT", crop]
     # 4) Animal in-place (LOWER priority than crops; protects 3500 baseline)
-    a = _animal_in_place(pos, state, plan, unit_idx=unit_idx)
+    a = (_animal_in_place(pos, state, plan, unit_idx=unit_idx,
+                          pickup_batch=pickup_batch) if can_act_here else None)
     if a is not None:
+        acted.add(pos)
+        claimed.add(pos)
         return a
     # 5) Move to the most valuable open task. _nearest_task orders the board as
     #    dying > mature > thirsty > free > weed, so TENDING OUTRANKS EXPANSION.
@@ -402,37 +472,56 @@ def build_turn_actions(state, plan, routing_mode=None):
     turn and the crew does one farmer's worth of work.
     """
     claimed = set()
+    acted = set()
     budget = _plant_budget(state)
     units = state.unit_positions()
+    placed = max(1, _placed_animal_count(state))
+    pickup_batch = max(1, (placed + max(1, len(units)) - 1) // max(1, len(units)))
     mode = routing_mode or plan.get("routing_mode") or ROUTING_MODE
     tasks = [] if mode == "legacy" else _routing_tasks(state, plan, budget)
     assignment = ([None] * len(units) if mode == "legacy"
                   else assign(units, tasks, mode))
     return [_unit_action(pos, state, plan, claimed, budget, idx,
-                         tasks[assignment[idx]] if assignment[idx] is not None else None)
+                         tasks[assignment[idx]] if assignment[idx] is not None else None,
+                         acted, pickup_batch)
             for idx, pos in enumerate(units)]
 
-def _animal_in_place(pos, state, plan, unit_idx=0):
+def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1):
     if not plan.get("enable_animals"):
         return None
     x, y = pos
-    # 0) On a shed-access tile: pull what the animal loop needs into the backpack.
+    t = state.tile(x, y)
+    inv = state.farmer_inventory(unit_idx)
+    # An animal may occupy a shed-access tile. Service it before treating the
+    # position as a generic depot, otherwise it can never be fed.
+    if isinstance(t, dict) and t.get("kind") in ("COOP", "PASTURE"):
+        if t.get("animal") is None:
+            for species, structure in ANIMALS.items():
+                if structure == t.get("kind") and state.animals_in_backpack(species, unit_idx) > 0:
+                    return ["PLACE", species]
+        elif t.get("yield_units", 0) > 0:
+            return ["HARVEST"]
+        elif not t.get("fed_today", False) and inv.get("WHEAT", 0) > 0:
+            return ["FEED"]
+        elif t.get("fed_today", False) and not t.get("cared_today", False):
+            return ["CARE"]
+        elif t.get("fed_today", False) and t.get("fertilizer_available", False):
+            return ["COLLECT_FERTILIZER"]
+
+    # On a shed-access tile, pull what the animal loop needs into the backpack.
     #    BUY_ANIMAL deposits the animal in private['shed']; FEED wants WHEAT from
     #    the backpack -- both must be PICKUP'd here before PLACE/FEED can fire.
     if state.is_shed_access(x, y):
-        inv = state.farmer_inventory(unit_idx)
         # Empty structures may still need an animal from the shed (non-book
         # fallback).  Pick a species whose structure matches an empty tile.
         for species in ("COW", "SHEEP", "GOOSE"):
             if inv.get(species, 0) == 0 and state.shed().get(species, 0) > 0:
                 return ["PICKUP", species, 1]
         if inv.get("WHEAT", 0) == 0 and state.shed().get("WHEAT", 0) > 0:
-            n = min(int(state.shed().get("WHEAT", 0)),
-                    max(1, _placed_animal_count(state)))
+            n = min(int(state.shed().get("WHEAT", 0)), max(1, int(pickup_batch)))
             return ["PICKUP", "WHEAT", n]
         return None
     # 1) On an animal structure tile: place / tend.
-    t = state.tile(x, y)
     if not (isinstance(t, dict) and t.get("kind") in ("COOP", "PASTURE")):
         return None
     # empty structure + animal in backpack -> PLACE
