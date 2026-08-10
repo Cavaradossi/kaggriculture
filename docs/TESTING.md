@@ -50,7 +50,7 @@
 | `INV-010` | 终局价值只计剩余回合内可完成 `HARVEST→背包→shed→SELL` 的数量。 | 【证据: design（agent 终局逻辑；待 agent 测试）】 |
 | `INV-011` | 任意市场前缀模拟与 pin 后官方 environment在 money/inventory/price/shed 上一致。 | 【证据: design（**无针对官方 `kaggriculture.py:market_price` 的差分测试——`market_price` 在 `tests/` 出现 0 次；仅锚点断言，缺口**）】 |
 | `INV-012` | 固定 seed、构建和玩家编号时输出可复现；交换玩家编号不产生 schema/Error 差异。 | 【证据: source:kaggriculture.py:847-849,865-868（同 seed 稳定 RNG 可复现）+ design】 |
-| `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: implemented 前半句 `tests/t6_stress/test_perf.py::test_perf002_normal_turns_do_not_recompute_the_grid`（`param_grid` 每局重建计数 = 1，用计数器而非秒表）；后半句 `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`（剥离前缀 + safety 恒开 + 健康整局 `floor/peak_level/overruns` 全 0 且 reward 仍为 5135，证明阶梯在无压力时零副作用）】 |
+| `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: implemented 前半句 `tests/t6_stress/test_perf.py::test_perf002_normal_turns_do_not_recompute_the_grid`（`param_grid` 每局重建计数 = 1）；后半句 `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`（剥离前缀 + safety 恒开 + 健康 seed0 reward 25,282，阶梯无压力时零副作用）】 |
 | `INV-014` | 非有限数、负数量、越界索引和未知枚举不得进入最终 action。 | 【证据: design（agent 安全层；待 agent 测试）】 |
 | `INV-015` | 任意完整 episode 最终状态不是 `ERROR`/`INVALID`，且无未记录 fallback 风暴。 | 【证据: design（agent 安全层；待 E2E 测试）】 |
 
@@ -198,12 +198,12 @@
 | `SCH-008` | 事件触发切换但新 archetype capability 不满足 | prune 后留在旧可行计划或 fallback。 | 【证据: design（agent 调度；待 agent 测试）】 |
 | `SCH-009` | planner 抛异常、超时、返回半成品/非法动作 | safety 返回 cached feasible action；无缓存则 PASS。 | 【证据: design（agent 安全层；待 agent 测试）】 |
 | `SCH-010` | cached plan 与最新状态漂移 | 每回合轻量校验；失效任务局部删除，不盲执行。 | 【证据: design（agent 调度；待 agent 测试）】 |
-| `END-001` | step 718/719 背包有货、shed 有/无空间 | 只安排仍可完成入仓和销售的数量。 | 【证据: design（agent 终局；结合 source :821-835 倒仓与 :937-940 DONE 结算）】 |
-| `END-002` | 最终回合 shed 多产品且订单种类 9/10/11 | Top-10 选择最大可清算价值，未入选货价值为 0。 | 【证据: design（agent 终局；结合 source :537 前 10 订单）】 |
-| `END-003` | 最终销售价格为 1 | 仍出售，严格优于持有归零。 | 【证据: design（agent 终局；结合 source :636 价=1 仍成交）】 |
+| `END-001` | step 718/719 背包有货、shed 有/无空间 | day 29 禁止新增无法再经日终入 shed 的收获。 | 【证据: implemented `tests/t4_e2e/test_terminal.py::test_end001_final_day_does_not_create_unshippable_backpack_inventory`】 |
+| `END-002` | 最终回合 shed 多产品且订单种类 9/10/11 | Top-10 选择最大可清算价值，未入选货价值为 0。 | 【证据: partially implemented；9 类正式产品不超过 10 槽的全清算已覆盖，11 类合成输入仍待 safety 单测】 |
+| `END-003` | 最终销售价格为 1 | 仍出售，严格优于持有归零。 | 【证据: implemented `tests/t4_e2e/test_terminal.py::test_end002_end003_liquidate_all_shed_products_even_at_price_floor`】 |
 | `END-004` | 最后生产事件发生但无运输回合 | 不计虚假 terminal value。 | 【证据: design（agent 终局；待 agent 测试）】 |
 | `END-005` | 维护已无后续可清算产出 | 可停止 WATER/FEED/CARE，释放动作。 | 【证据: design（agent 终局；结合 source :747-763,783-798 产出/生存窗口）】 |
-| `END-006` | 日终自动倒仓与 episode 结束同边界 | 以真实 interpreter 顺序决定能否再 SELL，不作乐观假设。 | 【证据: design（agent 终局；结合 source :918-923 市场→town→日终顺序）】 |
+| `END-006` | 日终自动倒仓与 episode 结束同边界 | day 28 hour 23 仍可收获并在日终入仓；day 29 无下一次倒仓。 | 【证据: implemented `tests/t4_e2e/test_terminal.py::test_end006_day28_harvest_still_has_a_day_end_drop` + END-001】 |
 
 ## 8. T5/T6：整局、镜像、性能与打包
 
@@ -211,14 +211,14 @@
 |---|---|---|---|
 | `E2E-001` | agent vs PASS，固定 seed 集 | 720 回合、0 Error、所有全局不变量成立。 | 【证据: implemented `tests/t4_e2e/test_e2e.py::test_e2e_full_run`】 |
 | `E2E-002` | agent vs starter/random/冻结版本 | 交换玩家编号均跑满；不以环境失败制造胜局。 | 【证据: design（agent E2E；结合 source :928-933 玩家状态对称共享）】 |
-| `E2E-003` | agent 自博弈（vs `pass`），固定 seed | 不自我崩坏（双方 DONE/DONE）；**注意：实为 agent vs PASS，非真正 exact mirror（agent vs 相同 agent）；true exact-mirror 未覆盖** | 【证据: implemented `tests/t5_mirror/test_animal_archetype.py::test_e2e003_exact_mirror`】 |
-| `E2E-004` | agent vs PASS 跨 seed（seed=7）稳定性 | 策略切换不振荡（双方 DONE/DONE）；**注意：实为 agent vs PASS 换 seed，非 agent 参数扰动 mirror；true param-perturbation 未覆盖** | 【证据: implemented `tests/t5_mirror/test_animal_archetype.py::test_e2e004_param_perturb`】 |
+| `E2E-003` | agent 精确自博弈，固定 seed | 双方调用相同 `agent`，均 DONE 且己方余额 >3000。 | 【证据: implemented `tests/t5_mirror/test_animal_archetype.py::test_e2e003_exact_mirror`】 |
+| `E2E-004` | 同 archetype 小参数扰动 | 对手少买 1 melon seed，其余继续走 live policy；双方 DONE/DONE。 | 【证据: implemented `tests/fixtures/frozen_top_opening.py::perturbed_agent` + `test_e2e004_param_perturb`】 |
 | `E2E-005` | 对手极端（`random` agent）早卖/晚卖/不卖/大量买 wheat | 己方仍保持现金、shed、feed 和清算可行（双方 DONE/DONE）。 | 【证据: implemented `tests/t5_mirror/test_animal_archetype.py::test_e2e005_opponent_extreme`】 |
 | `E2E-006` | 多 seed 覆盖所有首店及解锁排列代表 | 不依赖隐藏 seed；观测驱动承诺正确。 | 【证据: implemented `tests/t6_stress/test_seed_coverage.py`（首店映射**运行时自发现**，不可钉表：source :813-817/:847-868 中 `_spawn_weeds` 与首店抽取共用同一 rng，抽取位置随 agent 行为漂移。seed 擦除为置 `None` 而非删键，见 `utils.py:227-230`）】 |
 | `PERF-001` | step 0 冷启动 | import、初始化和首动作在预算内；不在线建大表/JIT。 | 【证据: implemented `tests/t6_stress/test_perf.py`（**必须新进程测**，同进程会量到热缓存假绿）；实测 0.0509s / budget 0.500s】 |
 | `PERF-002` | 普通/日界/事件触发回合 | 分别记录 p50/p95/p99/max；普通回合无全量重算。 | 【证据: implemented `tests/t6_stress/test_perf.py` + `tools/perf_baseline.py`；normal p99 0.00031s / day_boundary p99 0.00017s；`param_grid` 每局重建计数 = 1】 |
 | `PERF-003` | overage 60/阈值/0 | 按固定顺序降级，safety 永不被关闭。 | 【证据: implemented `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`。剥离集恒为固定序列的**前缀**（`stripped_stages` 断言），故「跳序剥离」在结构上不可能；`safety` 不是 rung，`enabled(SAFETY, *)` 恒 True。档位表实测：overage 60→L0、10（阈值）→L1、5→L2、2.5→L3、0→L4；断言打在 `decide`/`build_market_orders`/`_track_opponent`/`sanitize` 四个**真实调用点**上而非控制器自述。L3 deny 标记 `implemented=False`（E7 未落地，不虚报保护）】 |
-| `PERF-004` | 人工注入慢 ledger/planner | 超时返回 cache/PASS，episode 不 Error。 | 【证据: implemented `tests/t6_stress/test_degrade.py`。**差分实验**：同一注入慢 planner（60ms > normal 预算 50ms），对照组把预算抬到 999s 使阶梯无法触发→40/40 回合全额支付；处理组 <20/40 且 ≥1（保留再探测）。整局 720 回合注入下 status `DONE/DONE`、reward 非 None、框架自身记账的 `remainingOverageTime` 仍 >0。无缓存计划时返回 schema-valid PASS，有缓存则复用计划并丢弃市场层】 |
+| `PERF-004` | 人工注入慢 ledger/planner | 超时返回 cache/PASS，episode 不 Error。 | 【证据: implemented `tests/t6_stress/test_degrade.py`。差分实验注入 360ms planner（超过冻结 normal 300ms）；对照组预算抬至 999s，处理组必须显著减少慢调用并保留再探测；整局 status `DONE/DONE`、reward 非 None】 |
 | `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `tools/package.py`；37.2 KiB / 41 members】 |
 | `PKG-002` | 禁网络、只读 cwd、无项目环境变量 | 720 回合可运行且零写盘。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（socket 打桩为抛异常 + 清空 env + 前后文件快照比对）】 |
 | `PKG-003` | 仅提交白名单依赖 | 无本地 `.venv`、绝对路径或隐式 site-packages 依赖。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（`-S` 无 site 冒烟 + 绝对路径扫描）。扫描口径为**真实机器绝对路径**：裸 `.venv` 子串会误伤 `build_id.py` 中的相对 walk 过滤器】 |

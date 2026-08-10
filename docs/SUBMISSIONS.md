@@ -40,10 +40,10 @@ args = args[: agent.__code__.co_argcount]              # agent.py:153/172
 - `tools/ledger/build.py`：经证据关闭——`budget.json` 无 size-cap 键、代码中无 pack 依赖、既有 `LEDGER_SHA8` 用源码树哈希已满足版本治理，无需新建序列化（BLUEPRINT §7）。
 
 ### 仍开放
-- **`PERF-GAP`（新，最高优先级）**：修复入口后自博弈 reward 仅 `4555.0`，而同 seed 线上对手为 `54387`（hnhyhj）/`37849`（Jimmer）/`28266`（Eura73），差距约 6–12x；且 259/720 回合仍输出 PASS。零动作缺陷此前**完全掩盖**了策略侧的真实水平，此前所有"本地指标达标"结论（E4 `winner_terminal=20914.0`、E5 `seed0 reward=5135.0`）都只在 agent-vs-PASS 口径下成立，从未与真实对手比较。首要动作：以线上 replay 中对手的开局序列为基准做差分分析（对手 step 1 即 `BUILD_PASTURE` + 买 MELON/WHEAT 种子 + SHEEP，step 2 起 `HIRE`×3），定位我方 PASS 回合的成因。
-- `INV-011` / `LED-001`：价格仅锚点断言，无针对官方 `kaggriculture.py:market_price` 的差分测试。
-- `E2E-003` / `E2E-004`：标称 exact mirror / param perturbation，实为 agent vs `pass`（跨 seed），true mirror/perturbation 未覆盖。
+- **`PERF-GAP`（仍开放）**：本轮引入冻结 cow+4 sheep fertilizer 融资开局并修复多单位调度；最终本地对 PASS seeds 0/1/2 为 `25282/25286/17915`，exact self-play 为 `17754:16833 / 16659:16659 / 17317:17317`。已消除 4555 的主要结构性退化，但仍显著低于高分 replay 的 70k–100k，后半程路线/配比仍是主缺口。
+- ~~`INV-011` / `LED-001`~~：已新增针对官方解释器的 9 产品价格曲线、BUY/SELL 方向和作物生命周期差分测试。
+- ~~`E2E-003` / `E2E-004`~~：已改为真正 exact self-play、少 1 melon seed 的 live 参数扰动，并加入冻结高分 opening 对手。
 - `A5`：melon 以 129.1/格·日为筛选锚点首位，但 E4 `param_grid`（`_E4_CROPS`）从未搜索（仅 WHEAT/CARROT）。
 - `A4`：§A.1/A.3 的 hands 10–16 雇佣分析未经搜索；E4 实证 `hands ∈ {0,1,2}`、胜出 `hands=0`。
 - `η` replay 校准未执行（§4.1，状态 open）。
-- ~~`E4/E5/E6` 下游结论**待重验**~~：**已于 2026-08-10 基于 1.32.6 重建账本重验并翻回 `done`**（E4 `winner_terminal=20914.0 ≥ baseline=13645.0` 非回归成立；E5 seed0 reward=5135.0 > 基线且 `land_delta > land_cost`；E6 `coverage=1.000`/`mean_width=24.0`/`p99=0.0353ms` 全达标）。见 BLUEPRINT §15 E4后/E5后/E6后、MODELING §B.4。
+- `E4/E5` **重新打开**：发现旧 scorer 把 SELL 走成采购方向，且土地退出测试是同源 false green；修复后的 scorer 仍缺逐回合 cash/route/shed 联立。E6 守恒标定保留，WHEAT 区间已有 live 消费者，但尚待开关消融。

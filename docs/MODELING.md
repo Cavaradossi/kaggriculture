@@ -1,7 +1,7 @@
 ﻿# Kaggriculture 建模方案
 
 > 文档作者：OpenAI Codex（GPT-5）  
-> 修订日期：2026-08-05
+> 修订日期：2026-08-10
 
 ## 1. 文档职责
 
@@ -149,7 +149,7 @@ $$
 <期望值> ± <区间> | <capability-condition>
 ```
 
-| 产品 | 期望吸收 | 解锁顺序粗区间 | 条件/解释 |
+| 产品 | 八店型各一份上界 | 解锁顺序粗区间 | 条件/解释 |
 |---|---:|---:|---|
 | Strawberry | 536 | 392–680 | town 边界校准后更新 |
 | Milk | 437 | 302–572 | 同上 |
@@ -161,7 +161,7 @@ $$
 | Melon | 约 140 | `CAP_TOWN_BOUNDARY` verified（SHOPS 0 次出现；town 解锁可行） | 只有 town center |
 | Fertilizer | 0（town） | — | 玩家购买可恢复 |
 
-> 注（有放回抽取）：以上 `期望吸收` 按 8 家店全部出现计（上界）；PR #1394 起商店**有放回**抽取，`unlocked_shops` 为多重集、上限 8 实例，8 次抽取期望约覆盖 5.5/8 种店型，故某品专属店（如 Wool→Yarn、Carrot→Pet Cafe）可能整季不出现，实际吸收低于表值且方差更大。线上必须以实际 `town.unlocked_shops` 为准。
+> 注（有放回抽取）：上表按八种店型各出现一次计算，只是构成上界，不是统计期望。PR #1394 起商店**有放回**抽取，`unlocked_shops` 为多重集、上限 8 实例；单个店型的期望重数恰为 1，但把各品总吸收的这一均值场景称为“期望吸收”会掩盖很大的路径方差。某品专属店（如 Wool→Yarn、Carrot→Pet Cafe）可能整季不出现，线上必须以实际 `town.unlocked_shops` 为准。
 
 吸收池由双方共享：
 
@@ -202,7 +202,7 @@ $$
 
 ### 3.5 Wheat、动物与 fertilizer
 
-状态：Wheat 价格公式为 `ledger-derived`；`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` 已在 pin 后 wheel 下 `version_specific`（哈希匹配即可消费），动物账本行已按实测口径重建为 `ledger-derived`（见 BLUEPRINT 273 / `ledger/animal.py`）。但单 farmer 养 goose 经济净负（实测 ~68，远低于 ~4000 作物基线），故 `budget.json` 默认 `animals.enable=false`，按 §14 回退纯作物；竞争动物 archetype（含多 hand 专养）留 E4。
+状态：Wheat 价格公式为 `ledger-derived`；`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` 已在 pin 后 wheel 下 `version_specific`（哈希匹配即可消费），动物账本行已按实测口径重建为 `ledger-derived`（见 `ledger/animal.py`）。单 farmer goose 仍是负例；当前默认改为经公共高分回放验证的 `1 cow + 4 sheep` 瞬态启动 archetype，不能再用 goose 稳态 ROI 代表整个动物策略空间。
 
 Wheat 执行 make-or-buy：
 
@@ -291,6 +291,26 @@ $$
 
 Fertilizer 是无 town 自然恢复、双方竞争的高价值价格池：线性曲线下前 100/200 单位平均售价约 90/80。它不严格零和，但先卖会永久占用高价区间；倾销到地板又可能让对手以 1 元回购。规划器必须将“抢卖、保价、施肥自用、对手低价回购”作为独立分支，而不是把 fertilizer 混入普通浅品。
 
+#### 3.5.1 瞬态动物—fertilizer 启动现金流
+
+稳态 ROI 不能解释高分开局。正式账本新增离散启动状态 (z_t=(B_t,H_t,A_t,S_t,I_t))，至少逐回合结算市场订单前缀、逐日结算 fertilizer 刷新和背包入 shed：
+
+$$
+B_{t+1}=B_t+R_t^{sell}-C_t^{hire}-C_t^{animal}-C_t^{seed}-C_t^{feed}-C_t^{land},
+\qquad B_t\ge0.
+$$
+
+当前冻结 archetype 为：day 0 雇 4 hand，买 1 cow、4 sheep、5 wheat seed、5 melon seed 和 5 wheat product；建立 5 个 pasture，完成放置、首日 FEED/CARE，并种植/浇水 5 wheat 与 5 melon。每个存活动物在 day 0 日终刷新一个不可累积 fertilizer；day 1 收集 5 个并在日终入 shed；day 2 第一条市场订单出售 5 fertilizer，再用同一订单队列的后续前缀雇人和补 wheat。因而现金桥是：
+
+```text
+day 0 近乎满额投入 -> day 1 收集 5 fertilizer -> day 2 先卖后买恢复周转金
+                                      -> day 6/8 后 wool/milk 开始兑现
+```
+
+这一路径的价值来自“短期联产品融资 + 延迟动物产品 + 作物/饲料协同”，不是把 5 头动物的稳态毛值相加。候选可行性必须检查：day 0 每个订单前缀不透支、day 1 即使不 FEED 动物也不会逃逸、day 2 必须在第二个未喂日结束前补粮、fertilizer 已经由背包入 shed 才可出售。任一条件失败都剪枝。
+
+证据集为公共 episodes `91566965/91566966/91569740/91600096`；其中 `91600096` 是 GiovanniCR 对 THUNDER THUNDER 的高分直接对局（终局 79,620 / 88,223），双方前 49 个可执行动作逐字一致，冻结前缀 SHA-256 为 `398956f2...f9baa`。固定 book 只覆盖经验证的融资桥，之后必须回到观测驱动调度，不能把整局 replay 当作跨 seed 的开环策略。
+
 ### 3.6 情景可清算前沿
 
 禁止用单一“季度收入天花板”替代多约束联立。账本对每个资源和情景生成：
@@ -311,6 +331,8 @@ R_r^{\mathrm{clearable}}(\omega)
 $$
 
 账本还必须输出每个候选的 `binding_constraint`、`clearable_revenue_per_tile`、`clearable_revenue_per_action`、`sale_timing_value_gap`、`latest_commitment_day` 和各资源松弛量，使 §3.1、§3.3、§3.4 真正联立。`sale_timing_value_gap` 必须在相同产量、对手情景和解锁路径下比较集中销售与滴卖，不能拿“卖到地板的少量货”与“整季吸收的全部货”作比。该输出只能由 verified capability、实际解锁状态和明确的对手份额情景生成；不得用“双方均分整季吸收 + 全程 base 成交”替代价格路径积分。
+
+当前实现边界：`ledger/core.py` 已对齐全部官方价格曲线、Wheat/Carrot 未施肥产量 4/3、完整周期 5/4 天、Fibonacci hand 成本、fertilizer 有限覆盖和“价格到 1 仍可卖”的销售路径；`tests/t2_ledger/test_official_differential.py` 直接以安装的官方解释器为 oracle。尚未实现逐日 town 恢复、逐格路线、逐回合现金和真实 shed 峰值的统一求解，因此 `score_candidate` 仍只是筛选器，不能单独证明 E4/E5 已完成。旧的 E4/E5 `done` 结论和手工 winner 数值作废，重新标为 `reopened`。
 
 至少生成 CARE 开/关、wheat 自种/买入、无对手/同赛道对手和 optimistic/nominal/pessimistic 路线情景；CARE 增量固定为当前 wheel 已确认的 `+1/合格日`，不再生成 `+2` 机制分支。输出产品组合的动作、土地、shed 峰值、逐日销售、现金路径和终局余额区间。所有派生表由同一账本生成，禁止人工复制计算后作为新真源。
 
@@ -669,9 +691,10 @@ P2：
 
 | 实验 | 预注册 | 验证内容 | 关键指标 | 状态 | 来源 |
 |---|---|---|---|---|---|
-| E4（L2b `param_grid`） | `experiments/prereg/e4_l2b.json`（`uplift_boundary_pct=0.0`） | 胜出候选经 `can_enter_param_grid`；相对 `baseline/v0.1`（16+4）满足非回归边界；动物候选 `score_only` 账本行被消费门禁剪除（162/324），多 hand 动物循环按 §14.3 推迟 | 胜出 `WHEAT16+CARROT8+fert0/hands0/seed_cost320/buy_land:1`；`build_param_grid()` 实测 `winner_terminal_value=20914.0` ≥ `baseline_terminal_value=13645.0`（非回归边界成立）；`tests/t2_ledger/test_param_grid.py` + `test_absorption.py` + `test_ledger.py` 全绿（17 passed） | done | BLUEPRINT §15 E4 后；`param_grid.py` |
-| E5（`BUY_LAND` live 管线） | `experiments/prereg/e5_land.json`（退出判据：可清算利润 > 累计地价） | `planner_day` 消费 `param_grid` 赢家、`buy_land` 按种子后余钱封顶、`market_planner` 补种 WHEAT、`scheduler_turn` 解锁 tile 自动种植；新象限无杂草 | seed0 reward = 5135.0 > E4 基线 ~4000（`test_e5_exit_marginal_profit_exceeds_land_cost` 断言 `land_delta > land_cost`；1.32.4 时为 5241.0，纯引擎侧 town rebalance，非回归）；T4 不变量全绿；`tests/t2_ledger/test_e5_land.py` + `tests/t4_e2e` 全绿（8 passed） | done | BLUEPRINT §15 E5 后 |
-| E6（对手流量追踪器） | `experiments/prereg/e6_opp.json`（`coverage_lower_bound=0.8`、`width_narrowing_factor=0.5`、`p99_update_budget_ms=1.0`） | 市场库存守恒信号 `opp_net = Δinventory − own_net + town_consume`；价格触底仅致盲卖方、买方精确；同回合 BUY+SELL 不可辨识 → 方向和为严格下界、上界取标定余量 `_ROUNDTRIP_SLACK` | 5752 次恒等式校验 0 失配；`tools/calibrate_opp.py` coverage=1.000、mean_interval_width=24.0（先验 1500，窄化 0.016）、p99_update=0.0353ms、exact_on_nonzero=1.000(n=52)/mae=0.000；二阶验证 `reward_p0=5135.0` 不变、6 组配置动作指纹 SHA256 一致；`pytest` 67 passed（E6 时，当前 266） | done | BLUEPRINT §15 E6 后；`opponent_tracker.py` |
+| E4（L2b `param_grid`） | 原 `experiments/prereg/e4_l2b.json` 保留作历史记录 | 已修正 SELL/BUY 路径方向、作物产量/周期、hand 成本与 fertilizer 覆盖；旧 oracle 会让己方供给越多售价越高，故退出结论失效 | 官方差分测试覆盖 9 产品价格曲线及 Wheat/Carrot/Melon 生命周期；完整现金/路线/shed 联立仍缺 | reopened | `ledger/core.py`；`test_official_differential.py` |
+| E5（`BUY_LAND` live 管线） | 原 `experiments/prereg/e5_land.json` 保留作历史记录 | 旧退出测试与实现共用同一乐观 scorer，未计路线和现金时序，属于同源 false green | 当前动物策略对 PASS、seed 0 扩地上限消融：0/1/2/3 个额外象限约 16.3k/25.3k/13.3k/10.8k；暂锁 1 个额外象限，待多 seed 配对重验 | reopened | `planner_day.py`；本轮本地消融 |
+| E6（对手流量追踪器） | `experiments/prereg/e6_opp.json` | 守恒信号与区间标定保持不变；新增真实决策消费者 | 当对手 WHEAT 净采购区间中点超过 12，日计划把 5 格从浅市场 melon 转向 wheat；exact self-play 与冻结高分开局进入 T5 门禁 | implemented, needs ablation | `opponent_tracker.py`；`planner_day.py` |
+| 动物融资启动 | 冻结公共高分 replay 前缀 | `1 cow + 4 sheep -> day 1 fertilizer -> day 2 sale` 的现金桥、入口哈希和多单位执行 | 对 PASS seeds 0/1/2 约 25.3k/25.3k/17.9k（扩地上限 1）；仍显著低于高分 replay 的 70k–100k，后半程路线仍待优化 | implemented | `opening_book.py`；`test_animal_archetype.py` |
 
 ## 附录 C：评测与实施
 
@@ -741,7 +764,15 @@ $$
 
 ## 附录 D：可选研究方向
 
-- RL：学习 terminal value、OR baseline residual 或 opponent supply prediction；不从原始动作空间端到端起步。
-- PSRO：仅在稳定策略池和充足算力下用于离线鲁棒性，不声称求得完整 POSG Nash equilibrium。
-- 对偶：LP relaxation 的影子价值可用于动作、土地、shed、wheat 和 deadline 排序；整数、非凸市场和非平稳对手使 KKT 只适用于凸化子问题。
-- Stackelberg/MPEC：仅用于离线小规模分析。
+- **动态规划 / 滚动时域**：适合日级 cohort、现金和 `latest_commitment_day`，状态压缩为余额区间、各品库存桶、土地/动物数和剩余日；精确 DP 只做离线 oracle，线上使用截断 beam 或缓存的 2–5 天滚动修正。原始地图与两方私有库存直接入状态会爆炸，不可行。
+- **图论**：单位到任务的路径是带障碍最短路；多单位到浇水/收获/喂养任务是二分匹配或最小费用流。它比当前 greedy-nearest 更直接地解决重复目标、路线冲突和 deadline，且 10×10 地图规模足以在线增量求解，是下一项优先研究。
+- **网络流 / 时间扩展网络**：可把 hand-hour、shed 入库、市场订单槽和任务 deadline 表为容量边，离线检验一个生产计划是否真的可执行；完整 720 层网络不进热路径，可按日滚动或只在事件触发时解小窗口。
+- **整数规划 / CP-SAT**：适合离线生成 5–10 个 archetype、联立土地/动物/cohort/hand；非线性价格先离散为分段边际收益。它用于生产候选和反例，不在线求整局。
+- **模拟退火 / 禁忌搜索**：适合离线调整布局、cohort 和参数组合，尤其当离散价格、weed 和路线让目标非凸时；必须用冻结 seed 与 champion/challenger 评测防止过拟合。模拟退火可作为网格搜索之后的局部邻域优化。
+- **蚁群算法**：原则上可用于多单位巡回路线，但本题地图很小、任务持续变化、且最短路加最小费用匹配有更强的可解释性和确定性；除非基准显示经典图算法成为瓶颈，否则不采用。
+- **RL**：学习 terminal value、OR baseline residual 或 opponent supply prediction；不从原始动作空间端到端起步。
+- **PSRO**：仅在稳定策略池和充足算力下用于离线鲁棒性，不声称求得完整 POSG Nash equilibrium。
+- **对偶**：LP relaxation 的影子价值可用于动作、土地、shed、wheat 和 deadline 排序；整数、非凸市场和非平稳对手使 KKT 只适用于凸化子问题。
+- **Stackelberg/MPEC**：仅用于离线小规模分析。
+
+上线顺序为：最短路/匹配 → 小窗口网络流或滚动 DP → 离线 CP-SAT/模拟退火 → terminal-value 学习/PSRO。任何在线方法都必须保留确定性超时、cached plan 和 safety；蚁群、整局 MCTS、端到端 RL 不进入当前 submission 热路径。

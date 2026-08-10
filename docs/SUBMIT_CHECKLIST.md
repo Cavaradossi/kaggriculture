@@ -1,7 +1,7 @@
 # SUBMIT_CHECKLIST（每次提交前逐项勾）
 
 - [ ] `python tools/print_build_id.py` 记录 BUILD_ID（四段式：VERSION+VCS7.CAPS_SHA8.LEDGER_SHA8.BUDGET_SHA8）
-- [ ] T0–T6 对应强制集全绿（`.venv/bin/python -m pytest tests -q` → 当前 266 passed）
+- [ ] T0–T6 对应强制集全绿（`.venv/bin/python -m pytest tests -q` → 当前 324 passed）
 - [ ] `python tools/boundary_scan.py` 通过（导入方向 + `LAYER` 一致性门禁）
 - [ ] `python tools/smoke720.py` 720 满、0 Error、终局可清算
 - [ ] 打包冒烟：`python tools/package.py` 生成 `sub.tar.gz`，校验根目录 `main.py`、无越界成员、无 `__pycache__`（PACKAGE OK；当前 39.0 KiB / 38 members）
