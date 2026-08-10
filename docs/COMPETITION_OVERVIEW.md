@@ -208,7 +208,7 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 
 ### 7.2 城镇商店
 
-`townShopUnlockInterval=3` 明确规定首家商店在官方 environment `day == 3` 时解锁；之后每隔 3 天从尚未出现的商店中随机解锁一个，新商店永久生效。该选择对固定 episode seed 可复现，但 seed 不暴露给 agent，因此只可用于本地 benchmark，线上不可提前知道未来顺序。每 4 回合所有已解锁商店发生一次消费；一家普通 wheat 商店每天消耗 \(24/4=6\) 件，单品商店每次消费 2 件即每天 12 件。town center 每 12 回合消费除 fertilizer 外的每种产品：默认每种 1 件，第 10 天后提升为 2 件，第 20 天后提升为 4 件。day 边界仍应按 observation 的 0-based 字段和当前官方 environment微测确认。
+`townShopUnlockInterval=3` 明确规定首家商店在官方 environment `day == 3` 时解锁；之后每隔 3 天从全部商店中**有放回**随机抽取一个解锁（同一商店可重复出现，每个副本独立消费），新商店永久生效。该选择对固定 episode seed 可复现，但 seed 不暴露给 agent，因此只可用于本地 benchmark，线上不可提前知道未来顺序。每 4 回合所有已解锁商店发生一次消费；一家普通 wheat 商店每天消耗 \(24/4=6\) 件，单品商店每次消费 2 件即每天 12 件。town center 每 **24** 回合（每天 1 次）消费除 fertilizer 外的每种产品，**固定每种 1 件，全程无阶梯增量**。day 边界仍应按 observation 的 0-based 字段和当前官方 environment微测确认。
 
 | 商店 | 增加需求的商品 |
 |---|---|
@@ -222,6 +222,8 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 | Farmers Market | wheat, carrots, tomatoes, strawberries |
 
 策略上应把 `town.unlocked_shops`、当前库存和当前价格作为销售时机输入，而不是只按固定日程清仓。
+
+注：以上 town center（每 24 回合、固定每种 1 件）与商店（有放回抽取、上限 `MAX_SHOP_INSTANCES=8` 个副本）机制自 PR #1394「Kaggriculture town rebalance」起生效，与本文 L7 声明的 wheel 1.32.6 基线逐字节一致；旧版为每 12 回合且第 10/20 天后 2×/4× 递增、商店不放回。
 
 ## 8. 回合结算顺序
 
@@ -293,7 +295,7 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 | `weedSpawnChance` | 0.005 | 日终空地生杂草概率 |
 | `townShopUnlockInterval` | 3 | 商店解锁间隔（天） |
 | `townShopSellInterval` | 4 | 商店消费间隔（回合） |
-| `townCenterSellInterval` | 12 | town center 消费间隔（回合） |
+| `townCenterSellInterval` | 24 | town center 消费间隔（回合），默认每天 1 次、固定每种 1 件 |
 | `seed` | null | 可选确定性 episode seed；读取后从配置清除，不暴露给 agent |
 | `farmHandCostMult` | 1 | Fibonacci 雇工成本序列的倍率 |
 | `marketParams` | `{}` | 按资源稀疏覆盖市场曲线；缺失值继承 `MARKET_PARAMS` |
