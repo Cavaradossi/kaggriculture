@@ -73,8 +73,8 @@ def test_requests_beyond_the_cap_are_exact_and_do_not_grow_the_cache():
 
 
 def test_unknown_item_returns_none():
-    assert price_path("TOMATO", 10) is None
-    assert price_for("TOMATO", 10) is None
+    assert price_path("NOT_A_PRODUCT", 10) is None
+    assert price_for("NOT_A_PRODUCT", 10) is None
 
 
 def test_negative_quantity_is_empty_not_an_error():
@@ -95,5 +95,6 @@ def test_ledger_price_path_rows_are_unchanged(q):
         assert row.value["marginal_price"] == expect_marg
 
 
-def test_crop_price_path_scope_gate_still_rejects_unpinned_crops():
-    assert crop_price_path("MELON", 5) is None
+def test_crop_price_path_covers_every_official_product():
+    for item in _MARKET:
+        assert crop_price_path(item, 5) is not None

@@ -28,8 +28,9 @@ Design notes that matter for review
      ``actTimeout`` and are heading for a hard timeout.
    * *Reactive* -- our own wall clock against ``budget.perf_budget_s[bucket]``.
      The overage bank only moves after a turn breaches the full 1s actTimeout,
-     which is far too late; the self-imposed per-bucket allowance (0.05s on a
-     normal turn) trips ~20x earlier and gives us room to shed load first.
+     which is far too late; the self-imposed per-bucket allowance (0.30s on a
+     normal turn in the current profile) trips before actTimeout and gives us
+     room to shed load first.
 
    The reactive trigger works at two timescales: *within* a turn it escalates
    immediately (a slow planner must not also buy us a slow market layer), and
@@ -66,8 +67,8 @@ LADDER = (
          "E7 has not landed. The rung is reserved so the documented order does "
          "not shift under later work; nothing queries it yet."),
     Rung(STAGE_OPP_INTERVAL, True,
-         "opponent_tracker.update -- observational only, nothing downstream "
-         "reads the intervals, so this rung is free to drop."),
+         "opponent_tracker.update; the day planner keeps the last cached "
+         "intervals while fresh refinement is stripped."),
     Rung(STAGE_CANDIDATE_RESCORE, True,
          "the ledger param-grid search; falls back to the pinned winner."),
     Rung(STAGE_CACHED_L1, True,

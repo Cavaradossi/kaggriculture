@@ -42,9 +42,9 @@ built on public observation. Consequently:
 This is exactly why the prereg exit rule asks for coverage >= 0.8 rather than
 1.0 (src/agent/experiments/prereg/e6_opp.json).
 
-Output is consumed by the ledger shared procurement cost path (score_candidate
-opp_intervals). Online it is OBSERVATIONAL ONLY: policy.py discards the result,
-so this module cannot change the emitted action.
+Output is consumed by the ledger shared procurement cost path and by the live
+day planner.  The online consumer is intentionally small: sufficiently strong
+observed WHEAT net-buy pressure shifts five planned tiles from melon to wheat.
 """
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
 from src.agent.constants import (

@@ -46,6 +46,7 @@ LAYER = {
     "src.agent.market_planner": 4,
     "src.agent.planner_day": 3,
     "src.agent.archetypes": 3,
+    "src.agent.opening_book": 3,
     "src.agent.ledger": 2,
     "src.agent.opponent_tracker": 2,
     "src.agent.state_parser": 1,

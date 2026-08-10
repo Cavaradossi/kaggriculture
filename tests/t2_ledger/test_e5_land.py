@@ -13,7 +13,7 @@ def test_land_candidates_enumerated_and_gated():
                 if c["params"].get("buy_land", 0) > 0]
     assert has_land, "expected gated buy_land candidates"
 
-def test_e5_exit_marginal_profit_exceeds_land_cost():
+def test_e5_screening_model_reports_land_margin_but_is_not_an_exit_oracle():
     best_no_land = _best(lambda p: p.get("buy_land", 0) == 0)
     best_land = _best(lambda p: p.get("buy_land", 0) > 0)
     if best_land is None:
@@ -22,6 +22,32 @@ def test_e5_exit_marginal_profit_exceeds_land_cost():
     land_cost = sum(LAND_PRICES[:n])
     delta = best_land["score"]["terminal_value"] - best_no_land["score"]["terminal_value"]
     assert delta > land_cost, f"E5 exit violated: delta={delta} <= land_cost={land_cost}"
+
+
+def test_e5_live_route_cost_guard_prefers_one_extra_quadrant(monkeypatch):
+    """Independent engine-level check for the live cap.
+
+    The old test only asked the same scoring function to prove its own land
+    decision.  This runs the official environment twice and changes only the
+    maximum extra quadrants available to the planner.
+    """
+    from kaggle_environments import make
+    from main import agent
+    import src.agent.planner_day as planner
+    from src.agent.policy import reset_sessions
+    from src.agent.contracts import RunMode, set_run_mode
+
+    set_run_mode(RunMode.LOCAL_DEV)
+    rewards = {}
+    for cap in (1, 2):
+        with monkeypatch.context() as m:
+            m.setattr(planner, "ANIMAL_MAX_EXTRA_LAND", cap)
+            planner._WINNER_CACHE = None
+            reset_sessions()
+            env = make("kaggriculture", configuration={"seed": 0})
+            env.run([agent, "pass"])
+            rewards[cap] = env.state[0].reward
+    assert rewards[1] > rewards[2], rewards
 
 from src.agent.constants import TILES_PER_QUADRANT
 from src.agent.planner_day import decide as planner_decide
@@ -49,4 +75,3 @@ def test_e5_market_emits_buy_land_on_bootstrap():
     orders = build_market_orders(_fake_state(step=0), plan, {"cash_reserve": 0.0}, None)
     lands = [o for o in orders if o[0] == "BUY_LAND"]
     assert len(lands) == 1 and lands[0] == ["BUY_LAND"]
-

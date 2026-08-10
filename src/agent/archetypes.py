@@ -43,10 +43,9 @@ ANIMAL_ARCHETYPES = generate_animals()
 # `min_reward` is the TARGET if the loop were enabled. It is NOT met with a single
 # farmer (the goose economy is net-negative vs the ~4000 pure-crop baseline:
 # reserving WHEAT + farmer time >> egg value -- measured ~68 when fully tended).
-# Per BLUEPRINT S14 the competitive bar therefore falls back to pure crops, and
-# the shipped agent keeps `animals.enable=false` (baseline preserved). The archetype
-# is verified *runnable* (coop builds, goose places, T5 green) but gated off by
-# default; a competitive loop needs a dedicated hired hand (E4 scope).
+# This historical goose archetype remains gated off by default. The shipped
+# strategy now uses the separate transient cow/sheep bootstrap below; that does
+# not retroactively make the single-goose steady-state experiment profitable.
 PREREG = {
     "goose_pen": {
         "species": "GOOSE",
@@ -57,6 +56,23 @@ PREREG = {
         "expected_product": "EGG",
         "feed_per_day": 1,         # WHEAT consumed from unit backpack
     }
+}
+
+
+# Transient financing archetype reconstructed from public top-vs-top replays.
+# Unlike the old steady-state-only animal rows, this explicitly records the
+# causal bridge: five animals create five fertilizer on day 1, which is sold at
+# the start of day 2 to restore working capital before milk/wool matures.
+FERTILIZER_BOOTSTRAP = {
+    "name": "cow_4sheep_fertilizer_bootstrap",
+    "opening_hands": 4,
+    "animals": {"COW": 1, "SHEEP": 4},
+    "seeds": {"WHEAT": 5, "MELON": 5},
+    "feed_purchase": 5,
+    "day1_fertilizer": 5,
+    "financing_sale_day": 2,
+    "opening_book": "top-vs-top-91600096-day0",
+    "evidence_episodes": [91566965, 91566966, 91569740, 91600096],
 }
 
 

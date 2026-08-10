@@ -21,6 +21,7 @@ from src.agent.consumption import CapabilityProfile
 from src.agent.constants import TURNS_PER_DAY
 from src.agent import budget as budget_mod
 from src.agent import degrade
+from src.agent.opening_book import opening_action
 import os
 
 _PROFILE = None
@@ -111,10 +112,9 @@ def _track_opponent(observation, state, action, session):
     inventory-conservation signal must subtract what the env will ACTUALLY
     execute, not what the planner proposed.
 
-    Observational only -- nothing downstream reads the intervals, so a failure
-    here must never cost a live turn. Errors are contained online and surfaced
-    everywhere else so tests cannot go false-green. That same property is why
-    this is the first *implemented* rung of the degrade ladder.
+    The next turn's day planner may consume the intervals, but tracker failure
+    must still never cost a live turn. Errors are contained online and surfaced
+    everywhere else so tests cannot go false-green.
     """
     try:
         if not isinstance(observation, dict):
@@ -150,7 +150,11 @@ def _compose(observation, state, session):
     budget = _load_budget()
 
     if ctl.stage_on(degrade.STAGE_CACHED_L1):
-        plan = decide(state, allow_rescore=ctl.stage_on(degrade.STAGE_CANDIDATE_RESCORE))
+        opp_intervals = (session._tracker.as_ledger_values()
+                         if session._tracker is not None else None)
+        plan = decide(state,
+                      allow_rescore=ctl.stage_on(degrade.STAGE_CANDIDATE_RESCORE),
+                      opp_intervals=opp_intervals)
         session.plan = plan
     else:
         plan = session.plan
@@ -159,6 +163,13 @@ def _compose(observation, state, session):
             # last resort (TESTING.md PERF-004 "cache/PASS"), and it still goes
             # out through safety so the schema guarantee is unchanged.
             return sanitize(empty_action(), state)
+
+    book = opening_action(state, plan)
+    if book is not None:
+        action = sanitize(book, state)
+        if ctl.stage_on(degrade.STAGE_OPP_INTERVAL):
+            _track_opponent(observation, state, action, session)
+        return action
 
     if ctl.stage_on(degrade.STAGE_CACHED_L1):
         market = build_market_orders(state, plan, budget, profile)

@@ -7,7 +7,7 @@ from src.agent.ledger.absorption import daily_absorption, unlocked_instance_coun
 from src.agent.consumption import LedgerValue, Provenance, Usage
 # price_for is re-exported: tests/t2_ledger pins the LED-001 anchor through
 # ledger.core, which stays the single public face of the ledger (BLUEPRINT §7).
-from src.agent.lib.prices import price_for, price_path, _MARKET  # noqa: F401
+from src.agent.lib.prices import price_for, price_path, sale_price_path, _MARKET  # noqa: F401
 
 # Land economics — source: kaggriculture.py:82-83 (pinned 1.32.6).
 LAND_ORDER = ["NE", "SW", "SE"]          # unlock order beyond NW
@@ -15,10 +15,7 @@ LAND_PRICES = [1000, 2000, 4000]         # cost of 1st/2nd/3rd extra quadrant
 TILES_PER_QUADRANT = 25                   # boardSize=10 -> 5x5 per quadrant
 
 
-# Hired-hand cost is NOT a ledger price (no market formula exists for it).
-# Conservative proxy used ONLY by E4 score_candidate; replace with a verified
-# figure when one becomes available.
-HAND_COST_PER_UNIT = 100
+_FIB = (1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987)
 
 
 def check_shed_inequality(projected_shed, inbound, feed_reserve, buffer):
@@ -50,7 +47,49 @@ _EXPECTED_SHOPS_AT_CAP = list(SHOPS.keys())
 
 
 def _hand_cost(h):
-    return h * HAND_COST_PER_UNIT
+    """Exact cumulative same-day hire cost from the pinned interpreter."""
+    h = max(0, int(h))
+    return sum(_FIB[:h])
+
+
+def crop_cycle_days(crop):
+    """Tile occupancy of one non-ongoing crop cycle.
+
+    ``max_yield_day`` is an age, not a duration.  A wheat planted on day d is
+    harvested at age 4 and can be replanted afterwards, so the complete cycle
+    occupies five calendar days (ages 0..4); carrot occupies four.
+    """
+    spec = CROPS[crop]
+    if spec.get("ongoing"):
+        return spec["first_yield_day"] + spec["interval"] * (spec["max_yield"] - 1) + 2
+    units = 1
+    window_start = (spec["max_yield_day"] + 1) // 2
+    for age in range(window_start, spec["max_yield_day"] + 1):
+        units = min(spec["max_yield"], units + 1)
+        if units >= spec["max_yield"] and age >= spec["first_yield_day"]:
+            return age + 1
+    return spec["max_yield_day"] + 1
+
+
+def crop_yield(crop, fertilized=False):
+    """Reachable per-harvest yield under daily watering, matching the engine."""
+    spec = CROPS[crop]
+    if spec.get("ongoing"):
+        return spec["max_yield"]
+    window_start = (spec["max_yield_day"] + 1) // 2
+    watering_events = spec["max_yield_day"] - window_start + 1
+    increment = 2 if fertilized else 1
+    return min(spec["max_yield"], 1 + watering_events * increment)
+
+
+def crop_season_quantity(crop, tiles, season_days=30, fertilized=False):
+    """Deterministic production quantity before route/logistics losses."""
+    spec = CROPS[crop]
+    tiles = max(0, int(tiles))
+    if spec.get("ongoing"):
+        return tiles * spec["max_yield"]
+    cycles = max(0, int(season_days) // crop_cycle_days(crop))
+    return tiles * cycles * crop_yield(crop, fertilized=fertilized)
 
 
 def absorption_grid_row(product, unlocked_shops, day=20):
@@ -96,6 +135,20 @@ def crop_price_path(crop, q, I0=None):
     )
 
 
+def crop_sale_price_path(crop, q, I0=None):
+    """Marginal sale path; inventory rises once for every successful SELL."""
+    if crop not in _MARKET:
+        return None
+    p = _MARKET[crop]
+    prices = sale_price_path(crop, q, I0)
+    return LedgerValue(
+        {"avg_price": (sum(prices) / len(prices)) if prices else p["base"],
+         "marginal_price": prices[-1] if prices else p["base"], "path": prices},
+        Provenance.LEDGER, Usage.QUOTA, cap_id="MARKET_PARAMS",
+        env_version=ENV_VERSION, source_hash=SOURCE_HASH,
+    )
+
+
 def _expected_daily_absorption(product, day):
     """Mean-field daily absorption on `day`, accounting for the unlock RAMP.
 
@@ -132,59 +185,58 @@ def score_candidate(c, opp_intervals=None):
     param_grid before this is ever called.
     """
     p = c.params
-    revenue, shed_peak, actions = 0.0, 0, 0
-    # CAP_ONGOING_FERT_CAP: +2/tile yield if fed+watered (proxy; see HAND_COST note).
-    fert_bonus = 2 if p.get("fert_buy", 0) > 0 else 0
-    for crop, n in p.get("crops", {}).items():
+    revenue, actions, seed_cost = 0.0, 0, 0.0
+    n_land = max(0, int(p.get("buy_land", 0)))
+    crop_tiles = dict(p.get("crops", {}))
+    crop_tiles["WHEAT"] = crop_tiles.get("WHEAT", 0) + n_land * TILES_PER_QUADRANT
+    fert_remaining = max(0, int(p.get("fert_buy", 0)))
+    production = {}
+    for crop, n in crop_tiles.items():
         spec = CROPS.get(crop)
-        if not spec:
+        if not spec or n <= 0:
             continue
-        cycles = max(0, (30 - spec["first_yield_day"]) // spec["max_yield_day"])
-        max_yield = spec["max_yield"] + fert_bonus
-        qty = n * cycles * max_yield
-        # Clearable quantity bounded by full-season town absorption (ledger-derived).
-        clearable = min(qty, _scenario_absorption(crop))
-        path = crop_price_path(crop, int(clearable))
-        crop_rev = sum(path.value["path"]) if path else clearable * spec.get("base_value", 0)
-        revenue += crop_rev
-        shed_peak += qty
-        actions += n * spec["max_yield_day"]
+        if spec.get("ongoing"):
+            cycles = 1
+            base_qty = n * spec["max_yield"]
+            seed_cost += n * spec["seed"]
+            actions += n * (1 + spec["max_yield"] + spec["first_yield_day"])
+        else:
+            cycles = max(0, 30 // crop_cycle_days(crop))
+            base_qty = n * cycles * crop_yield(crop, fertilized=False)
+            seed_cost += n * cycles * spec["seed"]
+            actions += n * cycles * (crop_cycle_days(crop) + 2)
+        # One fertilizer application covers one crop-cycle opportunity.  It
+        # cannot fertilize every tile merely because ``fert_buy > 0``.
+        delta = max(0, crop_yield(crop, fertilized=True)
+                    - crop_yield(crop, fertilized=False))
+        opportunities = n * cycles
+        used = min(fert_remaining, opportunities) if delta else 0
+        fert_remaining -= used
+        actions += used
+        production[crop] = base_qty + used * delta
 
-    # --- E5: BUY_LAND as a knob (MODELING L2c) ---
-    # Screening estimate: assumes the extra quadrant is planted to WHEAT at the
-    # same intensity. The live planner now wires this (planner_day raises
-    # plant_caps["WHEAT"] by TILES_PER_QUADRANT and market_planner buys the extra
-    # seeds + emits BUY_LAND on bootstrap), so this is an optimistic upper bound
-    # (it omits the extra WHEAT seed cost), not a realized reward.
-    n_land = p.get("buy_land", 0)
-    land_cost = 0
-    if n_land:
-        extra_tiles = n_land * TILES_PER_QUADRANT
-        ws = CROPS["WHEAT"]
-        w_cycles = max(0, (30 - ws["first_yield_day"]) // ws["max_yield_day"])
-        w_max = ws["max_yield"] + fert_bonus
-        extra_qty = extra_tiles * w_cycles * w_max
-        extra_clear = min(extra_qty, _scenario_absorption("WHEAT"))
-        wp = crop_price_path("WHEAT", int(extra_clear))
-        revenue += sum(wp.value["path"]) if wp else extra_clear * ws.get("base_value", 0)
-        shed_peak += extra_qty
-        actions += extra_tiles * ws["max_yield_day"]
-        land_cost = sum(LAND_PRICES[:n_land])   # cumulative land cost
+    # Town demand improves later quotes but never caps volume.  Until a full
+    # sale schedule is represented, integrate the conservative no-recovery SELL
+    # path once per product (not once per land tranche).
+    for crop, qty in production.items():
+        path = crop_sale_price_path(crop, int(qty))
+        revenue += sum(path.value["path"]) if path else 0.0
 
-    cost = p.get("seed_cost", 0) + land_cost
-    cost += _hand_cost(p.get("hands", 0))
+    lifetime_production = sum(production.values())
+    land_cost = sum(LAND_PRICES[:n_land])
+    cost = seed_cost + land_cost
+    cost += 30 * _hand_cost(p.get("hands", 0))
     wheat_buy = p.get("wheat_buy", 0)
     if wheat_buy:
-        cost += wheat_buy * wheat_price_path(wheat_buy).value["avg_price"]
+        cost += sum(wheat_price_path(wheat_buy).value["path"])
     fert_buy = p.get("fert_buy", 0)
     if fert_buy:
-        cost += fert_buy * 100  # FERTILIZER unit price proxy (not ledger-derived)
+        cost += sum(crop_price_path("FERTILIZER", fert_buy).value["path"])
     terminal_value = revenue - cost
     # "land" = board tiles used (max 100); distinct from shed_peak (lifetime
     # units produced), which is NOT a simultaneous-inventory bound. Land is the
     # real capacity that E5 (BUY_LAND) can relax.
-    tile_count = sum(p.get("crops", {}).values())
-    tiles_used = sum(p.get("crops", {}).values()) + n_land * TILES_PER_QUADRANT
+    tiles_used = sum(crop_tiles.values())
     slack = {"action": 4000 - actions, "land": 100 - tiles_used,
              "market": 7200 - len(p.get("crops", {})),
              "cash": STARTING_MONEY - cost}
@@ -222,15 +274,13 @@ def score_candidate(c, opp_intervals=None):
     if fert_buy:
         i0 = _MARKET.get("FERTILIZER", {}).get("I0", 0) - opp_net_buy.get("FERTILIZER", 0)
         fp = crop_price_path("FERTILIZER", fert_buy, I0=i0)
-        # Fall back to the flat unit proxy when no pinned formula exists. NOTE:
-        # the `cost` term above still uses the flat 100 proxy on purpose -- that
-        # number feeds terminal_value/param_grid, and repricing it here would
-        # move the reward, which is out of E6 scope.
-        shared["FERTILIZER"] = (fp.value["path"] if fp is not None
-                                else [100] * fert_buy)
+        shared["FERTILIZER"] = fp.value["path"] if fp is not None else []
     return {"binding_constraint": binding, "clearable_revenue": revenue,
-            "clearable_revenue_per_tile": revenue / max(1, shed_peak),
+            "clearable_revenue_per_tile": revenue / max(1, tiles_used),
             "clearable_revenue_per_action": revenue / max(1, actions),
             "shared_procurement_cost_path": shared, "terminal_value": terminal_value,
-            "shed_peak": shed_peak, "latest_commitment_day": p.get("latest_commitment_day", 1)}
-
+            # Backward-compatible field name; this is a lifetime-production
+            # upper bound until the day-indexed shed simulation lands.
+            "shed_peak": lifetime_production,
+            "lifetime_production": lifetime_production,
+            "latest_commitment_day": p.get("latest_commitment_day", 1)}

@@ -214,3 +214,23 @@ def test_led008_tracker_output_feeds_score_candidate():
     c = _C({"crops": {"WHEAT": 16}, "seed_cost": 320, "wheat_buy": 5, "fert_buy": 0})
     r = score_candidate(c, opp_intervals=tr.as_ledger_values())
     assert len(r["shared_procurement_cost_path"]["WHEAT"]) == 5
+
+
+def test_e6_wheat_pressure_changes_the_live_day_plan(monkeypatch):
+    from src.agent.planner_day import decide
+    from src.agent.state_parser import GameState
+
+    tiles = [[None] * 10 for _ in range(10)]
+    state = GameState({
+        "player": 0, "day": 5, "hour": 0, "step": 120,
+        "farms": [{"money": 3000, "tiles": tiles, "farmer": [4, 4],
+                   "hands": [], "unlocked_quadrants": ["NW"]}],
+        "private": {"shed": {}, "seeds": {}, "inventories": [{}]},
+        "market": {}, "town": {},
+    })
+    monkeypatch.setattr("src.agent.planner_day._land_winner_buy", lambda **_: 0)
+    monkeypatch.setattr("src.agent.planner_day._load_animal_cfg", lambda: {"enable": False})
+    neutral = decide(state, opp_intervals=_opp(buy=(0, 0), sell=(0, 0)))
+    pressure = decide(state, opp_intervals=_opp(buy=(50, 50), sell=(0, 0)))
+    assert pressure["plant_caps"]["WHEAT"] == neutral["plant_caps"]["WHEAT"] + 5
+    assert pressure["plant_caps"]["MELON"] == neutral["plant_caps"]["MELON"] - 5

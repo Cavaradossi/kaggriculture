@@ -62,3 +62,69 @@ ANIMAL_COST = {"GOOSE": 300, "COW": 400, "SHEEP": 500}
 
 # L1 scaffold caps (A.1)
 L1_CROP_CAPS = {"WHEAT": 16, "CARROT": 4}
+
+# Hands are wiped at day-end by the engine (kaggriculture.py:867), so the agent
+# must (re)hire them every morning. Cost grows as fib(n): 1,1,2,3,5,8,13,21,...
+# => 8 hands/day = 54 cash, trivial next to the throughput it unlocks. The
+# winning opponent in the scored episodes hired 8/day; that is the throughput
+# ceiling this board can use (9 actors x 1 unit-action/turn).
+# PERF-GAP root cause: the old agent hired hands ONLY on step 0, then ran a solo
+# farmer for 29 days -- 1 actor vs the opponent's 9. See PERF-GAP post-mortem.
+HANDS_PER_DAY = 8
+
+# Planted tiles PER ACTOR (farmer + hands); the crew-size safety valve behind
+# plan["max_planted"] = TILES_PER_ACTOR * (1 + hands).
+#
+# This started at 7 to stop a "seed shredder" trace (1761 PLANT vs 226 HARVEST).
+# That diagnosis was right about the symptom and wrong about the cause: the
+# over-planting came from every unit reading the SAME stale board snapshot
+# inside one turn, so 9 actors all planted into the last free slot under a cap.
+# scheduler_turn._plant_budget now tracks commitments within the turn, which
+# fixes the shredder at its source; the per-crop caps then bind correctly and a
+# global tile ceiling only costs us yield. Measured on seed 0 after that fix:
+#   T=6 33117 | T=7 34087 | T=8 34453 | T=9 33122 | T=10 34670 | T>=12 35674
+# 12 gives 12*9 = 108 > 100 board tiles, i.e. deliberately NON-BINDING at full
+# crew. The knob is kept (not deleted) because it still bounds a degraded crew:
+# if hiring fails, a solo farmer is held to 12 tiles instead of planting a board
+# it cannot possibly water.
+#
+# Deliberately a literal, not an env read: BOUNDARY forbids os.environ in the
+# agent package (the submission runs with no environment we control), so the
+# sweep harness that produced the table above is not something the shipped agent
+# may depend on.
+TILES_PER_ACTOR = 12
+
+# Plant priority when filling free tiles. Ordered by NET VALUE PER TILE-DAY
+# (computed from the engine's CROPS + MARKET_PARAMS at base price):
+#     MELON 118.3 >> CARROT 28.3 > STRAWBERRY 23.8 > WHEAT 22.5 > TOMATO 17.3
+# MELON leads by ~4x: 6 units/tile at base 250 = 1500 gross off an 80 seed.
+# Seeds are only bought per market_planner._allocate_seeds, so this ordering
+# just decides who gets a free tile when several seed types are on hand.
+_CROP_PLANT_PRIORITY = ["MELON", "WHEAT", "CARROT", "TOMATO", "STRAWBERRY"]
+
+# Base market prices (kaggriculture.MARKET_PARAMS[item]["base"]). Used to make
+# selling price-aware: we stop dumping a product once its quote falls below a
+# fraction of base, instead of cratering the market.
+MARKET_BASE = {
+    "WHEAT": 25, "CARROT": 35, "TOMATO": 60, "STRAWBERRY": 120, "MELON": 250,
+    "EGG": 50, "MILK": 160, "WOOL": 200, "FERTILIZER": 100,
+}
+
+# How many units of each product the market can absorb before the price decays
+# to roughly half of base. Derived by integrating market_price() upward from
+# I0=10000 (see PERF-GAP post-mortem):
+#     WHEAT/EGG  -> "log" decay, above_target 0.20: essentially glut-proof
+#                   (1000 units still quote 19 / 38). Volume backbone.
+#     MELON      -> "sq" decay but huge base: 150 units = 26.4k, then saturated.
+#     CARROT/TOMATO -> "sqrt": useful mid-volume diversification.
+#     STRAWBERRY/MILK/WOOL -> "linear"/"sq" on a small T: price hits the floor
+#                   after ~50 units. Selling volume here is what collapsed an
+#                   earlier tuning run to reward 212. Keep these tiny.
+MARKET_ABSORB = {
+    "WHEAT": 1200, "EGG": 1200, "MELON": 150, "CARROT": 300,
+    "TOMATO": 200, "STRAWBERRY": 50, "MILK": 50, "WOOL": 50,
+}
+
+# Stop selling a product once its quote drops below this fraction of base.
+# Protects the melon/strawberry markets from being dumped into the floor.
+SELL_PRICE_FLOOR_FRAC = 0.45

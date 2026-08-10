@@ -1,4 +1,4 @@
-from src.agent.constants import BOARD_SIZE
+from src.agent.constants import BOARD_SIZE, MARKET_BASE
 
 
 class GameState:
@@ -117,6 +117,28 @@ class GameState:
     def is_animal_tile(self, x, y):
         t = self.tile(x, y)
         return isinstance(t, dict) and t.get("kind") in self.ANIMAL_STRUCTURES
+
+    def price(self, item):
+        """Current market quote for `item`, falling back to the base price.
+
+        The observation carries market["prices"]; tests build fake states with
+        an empty market dict, so we degrade to MARKET_BASE rather than raising.
+        """
+        prices = self.market.get("prices", {}) or {}
+        try:
+            p = prices.get(item)
+        except AttributeError:
+            p = None
+        if p is None:
+            return float(MARKET_BASE.get(item, 0))
+        return float(p)
+
+    def price_ratio(self, item):
+        """Quote as a fraction of base price (1.0 == unglutted market)."""
+        base = float(MARKET_BASE.get(item, 0))
+        if base <= 0:
+            return 1.0
+        return self.price(item) / base
 
     def unlocked_shops(self):
         """Town shops unlocked so far this episode (online-readable, not seed-dependent)."""

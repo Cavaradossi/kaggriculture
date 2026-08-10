@@ -8,16 +8,19 @@ import math
 
 _PRICE_FLOOR = 1
 # Pinned market params (kaggriculture.py MARKET_PARAMS, lines 41-51).
-# WHEAT/CARROT are the L1 crop scope; FERTILIZER is pinned because E6 tracks
-# opponent fertilizer flow and the ledger shared path prices it. Products still
-# absent here (TOMATO/STRAWBERRY/MELON/EGG/MILK/WOOL) are deliberately out of
-# scope: `crop_price_path` uses membership in this dict as the scope gate.
+# Keep the complete official table here.  The previous partial table forced the
+# ledger to value six products at a flat base-price proxy, which made shallow
+# markets look much deeper than they are and prevented differential testing of
+# the products used by the live strategy.
 _MARKET = {
     "WHEAT":  {"base": 25, "I0": 10000, "T": 400, "below": ("sqrt", 0.80), "above": ("log", 0.20)},
     "CARROT": {"base": 35, "I0": 10000, "T": 450, "below": ("log", 0.20), "above": ("sqrt", 0.70)},
-    # FERTILIZER IS market-priced (kaggriculture.py:50); it is merely excluded
-    # from TOWN_CENTER_PRODUCTS (line 101), which is a demand-side exclusion,
-    # not a pricing one. base=100 matches the fert unit-cost proxy in ledger.core.
+    "TOMATO": {"base": 60, "I0": 10000, "T": 200, "below": ("linear", 0.40), "above": ("sqrt", 0.60)},
+    "STRAWBERRY": {"base": 120, "I0": 10000, "T": 100, "below": ("sqrt", 0.70), "above": ("linear", 1.60)},
+    "MELON": {"base": 250, "I0": 10000, "T": 300, "below": ("log", 0.20), "above": ("sq", 3.60)},
+    "EGG": {"base": 50, "I0": 10000, "T": 332, "below": ("linear", 0.40), "above": ("log", 0.20)},
+    "MILK": {"base": 160, "I0": 10000, "T": 122, "below": ("sqrt", 0.60), "above": ("linear", 1.60)},
+    "WOOL": {"base": 200, "I0": 10000, "T": 105, "below": ("log", 0.20), "above": ("sq", 3.20)},
     "FERTILIZER": {"base": 100, "I0": 10000, "T": 200, "below": ("linear", 0.40), "above": ("linear", 0.40)},
 }
 _SHAPE = {
@@ -61,6 +64,7 @@ def price_for(item, inventory):
 # deferred; this is the in-memory form of exactly the object it would carry.
 _MAX_PREFIX = 4096
 _PATH_CACHE = {}
+_SALE_PATH_CACHE = {}
 
 
 def price_path(item, q, I0=None):
@@ -83,6 +87,28 @@ def price_path(item, q, I0=None):
     return cache[:q]
 
 
+def sale_price_path(item, q, I0=None):
+    """Marginal SELL quotes at inventories ``I0, I0+1, ...``.
+
+    This direction must remain distinct from :func:`price_path`, whose
+    ``I0-k`` sequence is a procurement path.  Reusing the buy path for revenue
+    made additional supply appear to raise its own sale price.
+    """
+    p = _MARKET.get(item)
+    if p is None:
+        return None
+    q = max(0, int(q))
+    base_i0 = p["I0"]
+    if (I0 is not None and I0 != base_i0) or q > _MAX_PREFIX:
+        origin = base_i0 if I0 is None else I0
+        return [price_for(item, origin + k) for k in range(q)]
+    cache = _SALE_PATH_CACHE.setdefault(item, [])
+    if len(cache) < q:
+        cache.extend(price_for(item, base_i0 + k) for k in range(len(cache), q))
+    return cache[:q]
+
+
 def reset_path_cache():
     """Test hook: drop the prefix cache so cold-start cost can be measured."""
     _PATH_CACHE.clear()
+    _SALE_PATH_CACHE.clear()

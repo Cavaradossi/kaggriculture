@@ -1,45 +1,181 @@
-from src.agent.constants import CROPS, ANIMALS
+from src.agent.constants import CROPS, ANIMALS, _CROP_PLANT_PRIORITY
 
 
 def _is_plant(tile):
     return isinstance(tile, dict) and tile.get("kind") == "PLANT"
 
 
+def _is_weed(tile):
+    """A dead crop. WEED tiles are permanent until DIG'd (engine:471-477).
+
+    This matters more than it looks: a crop that misses two waterings becomes a
+    WEED, and without DIG the tile is lost for the rest of the season. Traces
+    showed 45 of 50 tiles weeded out by day 29 -- the board choked and the farm
+    had nowhere left to plant.
+    """
+    return isinstance(tile, dict) and tile.get("kind") == "WEED"
+
+
 def _is_mature(tile, day):
     """Only harvest when it actually pays off.
 
-    - Non-ongoing (WHEAT/CARROT/MELON): wait until the yield window has closed
-      (day - planted_day >= max_yield_day). At that point yield_units is at its
-      peak (4 for unfertilized wheat, 3 for carrot). Reaching max_yield requires
-      fertilizer, which L1 does not apply, so gating on max_yield would never fire.
+    HARVEST is refused by the engine before first_yield_day (kaggriculture.py:440),
+    and it frees the tile for a replant, so the goal is to harvest at PEAK yield
+    and not one day later.
+
+    - Non-ongoing: yield_units starts at 1 and each WATER inside the window
+      [(max_yield_day+1)//2, max_yield_day] adds +1 (engine:427-430). So the
+      moment yield_units hits max_yield there is nothing left to gain -- harvest
+      and recycle the tile. MELON matters here: max_yield 6 is reachable by
+      age 10 (its first_yield_day) but max_yield_day is 12, so the old
+      `age >= max_yield_day` rule wasted 2 days per melon tile.
+      Unfertilized WHEAT/CARROT can't reach max_yield, so they still fall
+      through to the age gate exactly as before.
     - Ongoing (TOMATO/STRAWBERRY): harvest on each production event.
     """
     crop = tile.get("crop")
     spec = CROPS.get(crop)
+    units = tile.get("yield_units", 0)
     if spec is None:
-        return tile.get("yield_units", 0) > 0
+        return units > 0
+    if units <= 0:
+        return False
+    age = day - tile.get("planted_day", 0)
+    if age < spec["first_yield_day"]:
+        return False        # engine would reject the HARVEST
     if spec.get("ongoing"):
-        return tile.get("yield_units", 0) > 0
-    planted = tile.get("planted_day", 0)
-    age = day - planted
-    return tile.get("yield_units", 0) > 0 and age >= spec["max_yield_day"]
+        return True
+    return units >= spec["max_yield"] or age >= spec["max_yield_day"]
+
+
+def _needs_water(tile, day):
+    """Should this plant be watered right now?
+
+    Two independent reasons, both worth an action:
+      1. DEATH: consecutive_unwatered >= 1 means one more dry day-end turns the
+         tile into a WEED (engine:770). Note _new_plant seeds this at 1, so a
+         crop MUST be watered on its planting day or it dies that night.
+      2. YIELD: for non-ongoing crops every water inside the yield window adds
+         +1 unit. Watering only to dodge death (the old behaviour) waters every
+         OTHER day and so collects roughly half the window -- ~25% of wheat and
+         ~33% of melon yield left on the table.
+    Ongoing crops gain no yield from water, so they only trigger reason 1.
+    """
+    if tile.get("watered_today", False):
+        return False
+    if tile.get("consecutive_unwatered", 0) >= 1:
+        return True
+    spec = CROPS.get(tile.get("crop"))
+    if spec is None or spec.get("ongoing"):
+        return False
+    age = day - tile.get("planted_day", 0)
+    window_start = (spec["max_yield_day"] + 1) // 2
+    return window_start <= age <= spec["max_yield_day"]
 
 
 
-def _crop_to_plant(state, plan):
-    seeds = state.seeds()
-    caps = plan["plant_caps"]
-    if state.crop_count("WHEAT") < caps.get("WHEAT", 0) and seeds.get("WHEAT", 0) > 0:
-        return "WHEAT"
-    if state.crop_count("CARROT") < caps.get("CARROT", 0) and seeds.get("CARROT", 0) > 0:
-        return "CARROT"
+def _planted_total(state):
+    return sum(state.crop_count(c) for c in CROPS)
+
+
+def _plant_budget(state):
+    """Mutable per-turn tally of planted tiles and seeds on hand.
+
+    The observation is a SNAPSHOT: it does not change while the 9 units of one
+    turn are being scheduled. Reading tile/seed counts straight off `state`
+    therefore lets every unit independently see the same "one slot left under
+    the cap" and plant into it -- overshooting every cap by up to (actors-1)
+    tiles per turn, and issuing PLANTs for seeds the bag no longer holds (the
+    engine rejects those, so the action is simply burned).
+
+    Threading this ledger through the turn makes the caps mean what they say.
+    """
+    per_crop = {c: state.crop_count(c) for c in CROPS}
+    return {
+        "total": sum(per_crop.values()),
+        "per_crop": per_crop,
+        "seeds": dict(state.seeds() or {}),
+    }
+
+
+def _commit_plant(budget, crop):
+    """Record a PLANT committed earlier in this same turn."""
+    budget["total"] += 1
+    budget["per_crop"][crop] = budget["per_crop"].get(crop, 0) + 1
+    budget["seeds"][crop] = budget["seeds"].get(crop, 0) - 1
+
+
+def _crop_to_plant(state, plan, budget=None):
+    """Next crop to plant on a free tile, by fixed priority (cheap/fast first).
+
+    The caps are ceilings; with 9 actors filling a board the cheap crops soak up
+    the early NW-only space and the high-value ones (STRAWBERRY/MELON/TOMATO)
+    kick in as extra quadrants unlock. Only plants what seeds are actually on
+    hand, so a partial morning seed-buy still makes progress.
+    """
+    if budget is None:
+        budget = _plant_budget(state)
+    caps = plan.get("plant_caps", {})
+    max_planted = plan.get("max_planted")
+    if max_planted is not None and budget["total"] >= max_planted:
+        return None     # crew is already at its watering limit
+    for crop in _CROP_PLANT_PRIORITY:
+        if crop not in CROPS:
+            continue
+        if (budget["per_crop"].get(crop, 0) < caps.get(crop, 0)
+                and budget["seeds"].get(crop, 0) > 0):
+            return crop
     return None
 
 
-def _nearest(pos, candidates):
+def _nearest(pos, candidates, claimed=None):
+    """Closest candidate, skipping tiles another unit already took this turn.
+
+    Without the `claimed` filter every hand independently picks the SAME
+    nearest task, so 9 actors do 1 actor's work and the farm never keeps up
+    with watering.
+    """
+    if claimed:
+        candidates = [c for c in candidates if c not in claimed]
     if not candidates:
         return None
     return min(candidates, key=lambda c: abs(c[0] - pos[0]) + abs(c[1] - pos[1]))
+
+
+def _under_planted_capacity(state, plan, budget=None):
+    """True while any crop still has both headroom (caps) and seeds to plant.
+
+    Drives the fill-vs-maintain split: while True the units walk out to free
+    tiles and plant; once the farm is built they switch to tending. Without
+    this the greedy nearest-task router sends every hand to fuss over the 2
+    already-planted tiles and the farm never grows past them (the PERF-GAP
+    deadlock: 8 hired hands, 2 tiles, reward ~1500).
+
+    Reads the same intra-turn ledger as `_crop_to_plant`, so once this turn's
+    plantings have used up the headroom the remaining units switch to tending
+    instead of queueing behind a slot that is already spoken for.
+    """
+    if budget is None:
+        budget = _plant_budget(state)
+    caps = plan.get("plant_caps", {})
+    max_planted = plan.get("max_planted")
+    if max_planted is not None and budget["total"] >= max_planted:
+        return False
+    for c, cap in caps.items():
+        if budget["per_crop"].get(c, 0) < cap and budget["seeds"].get(c, 0) > 0:
+            return True
+    return False
+
+
+def _nearest_free(state, pos, claimed=None):
+    """Nearest free, unlocked, non-shed-access tile (a plantable spot)."""
+    cands = []
+    for y in range(len(state.farm.get("tiles", []))):
+        for x in range(len(state.farm["tiles"][y])):
+            tile = state.farm["tiles"][y][x]
+            if tile is None and state.is_unlocked(x, y) and not state.is_shed_access(x, y):
+                cands.append((x, y))
+    return _nearest(pos, cands, claimed)
 
 
 def _step_toward(pos, target):
@@ -55,64 +191,105 @@ def _step_toward(pos, target):
     return ["PASS"]
 
 
-def _nearest_task(pos, state, plan):
-    # Deliver an owned animal into an empty coop FIRST (one-time placement).
-    # Without this the goose stays stranded in the backpack -- _nearest_task
-    # otherwise always routes the unit back to crops, so PLACE never fires and
-    # the loop never completes. Placement is one-shot, so it does not starve
-    # the crop economy long-term.
-    if plan.get("enable_animals"):
-        species = plan.get("animal_species", "GOOSE")
-        if state.animals_in_backpack(species) > 0:
-            for (sx, sy, stt) in state.animal_structures():
-                if stt.get("animal") is None:
-                    return (sx, sy)
-    unwatered, mature, free = [], [], []
+def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0):
+    urgent_animal = _nearest_animal_task(pos, state, plan, claimed=claimed,
+                                         unit_idx=unit_idx, urgent_only=True)
+    if urgent_animal is not None:
+        return urgent_animal
+    # Bucket order encodes what is most expensive to lose:
+    #   dying   -- one dry day-end away from becoming a WEED (total loss)
+    #   mature  -- yield banked + tile recycled, so it compounds
+    #   thirsty -- in the yield window; each skipped water is -1 unit
+    #   free    -- expansion
+    dying, mature, thirsty, free, weeds = [], [], [], [], []
     for y in range(len(state.farm.get("tiles", []))):
         for x in range(len(state.farm["tiles"][y])):
+            if not state.is_unlocked(x, y):
+                continue
             tile = state.farm["tiles"][y][x]
             if _is_plant(tile):
-                if not tile.get("watered_today", False):
-                    unwatered.append((x, y))
-                elif _is_mature(tile, state.day):
+                if _is_mature(tile, state.day):
                     mature.append((x, y))
-            elif tile is None and state.is_unlocked(x, y) and not state.is_shed_access(x, y):
+                elif _needs_water(tile, state.day):
+                    if tile.get("consecutive_unwatered", 0) >= 1:
+                        dying.append((x, y))
+                    else:
+                        thirsty.append((x, y))
+            elif _is_weed(tile) and not state.is_shed_access(x, y):
+                weeds.append((x, y))
+            elif tile is None and not state.is_shed_access(x, y):
                 free.append((x, y))
-    for bucket in (unwatered, mature, free):
-        candidate = _nearest(pos, bucket)
+    # Only walk to empty ground if we actually have seeds and headroom to use
+    # it; otherwise a unit would park on a free tile doing nothing.
+    if not under_cap:
+        free = []
+    for bucket in (dying, mature, thirsty, free, weeds):
+        candidate = _nearest(pos, bucket, claimed)
         if candidate is not None:
             return candidate
-    atask = _nearest_animal_task(pos, state, plan)
+    atask = _nearest_animal_task(pos, state, plan, claimed=claimed,
+                                 unit_idx=unit_idx)
     if atask is not None:
         return atask
     return None
 
 
-def _unit_action(pos, state, plan):
+def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0):
     x, y = pos
     tile = state.tile(x, y)
+    if claimed is None:
+        claimed = set()
+    if budget is None:
+        budget = _plant_budget(state)
+    under_cap = _under_planted_capacity(state, plan, budget)
+    # On the final day no newly harvested backpack item can reach the shed: the
+    # episode is marked DONE before another day-end drop.  Preserve only market
+    # liquidation and stop creating zero-value inventory.
+    if state.day >= 29:
+        return ["PASS"]
     # 1) Harvest mature crop in place (crop priority)
     if _is_plant(tile) and _is_mature(tile, state.day):
+        claimed.add(pos)
         return ["HARVEST"]
-    # 2) Water unwatered crop in place
-    if _is_plant(tile) and not tile.get("watered_today", False):
+    # 2) Water in place: death prevention OR yield-window accumulation.
+    #    Outranks everything except harvesting -- an unwatered tile either dies
+    #    or silently yields less, and both are worse than any move we could make.
+    if _is_plant(tile) and _needs_water(tile, state.day):
+        claimed.add(pos)
         return ["WATER"]
-    # 3) Free unlocked tile: build coop (animals) BEFORE planting -- never on a
-    #    shed-access tile (would block the shed).
+    # 2b) Standing on a WEED: clear it. A weeded tile is dead board space until
+    #     someone digs it, and reclaiming one costs a single action.
+    if _is_weed(tile) and state.is_unlocked(x, y) and not state.is_shed_access(x, y):
+        claimed.add(pos)
+        return ["DIG"]
+    # 3) Free unlocked tile: build coop (animals) or plant.
     if tile is None and state.is_unlocked(x, y) and not state.is_shed_access(x, y):
         if plan.get("enable_animals") and not state.animal_structures():
             struct = ANIMALS.get(plan.get("animal_species", "GOOSE"), "COOP")
+            claimed.add(pos)
             return ["BUILD_" + struct]          # BUILD_COOP / BUILD_PASTURE
-        crop = _crop_to_plant(state, plan)
-        if crop is not None and state.hour <= 22:
-            return ["PLANT", crop]
+        # hour<=22 leaves a turn to water: a crop planted and left dry dies the
+        # same night (consecutive_unwatered starts at 1).
+        if under_cap and state.hour <= 22:
+            crop = _crop_to_plant(state, plan, budget)
+            if crop is not None:
+                claimed.add(pos)
+                _commit_plant(budget, crop)
+                return ["PLANT", crop]
     # 4) Animal in-place (LOWER priority than crops; protects 3500 baseline)
-    a = _animal_in_place(pos, state, plan)
+    a = _animal_in_place(pos, state, plan, unit_idx=unit_idx)
     if a is not None:
         return a
-    # 5) Move toward nearest task (crops first, animals as fallback)
-    target = _nearest_task(pos, state, plan)
+    # 5) Move to the most valuable open task. _nearest_task orders the board as
+    #    dying > mature > thirsty > free > weed, so TENDING OUTRANKS EXPANSION.
+    #    An earlier version jumped straight to the nearest free tile whenever we
+    #    were under the planting caps -- and since the caps are large that was
+    #    almost always. The crew then planted 2767 times, watered 665 and
+    #    harvested 121: every crop died of thirst, turned to WEED, got dug up
+    #    and replanted. Planting is worthless without the water to finish it.
+    target = _nearest_task(pos, state, plan, claimed, under_cap, unit_idx)
     if target is not None:
+        claimed.add(target)
         return _step_toward(pos, target)
     return ["PASS"]
 
@@ -120,22 +297,35 @@ def _unit_action(pos, state, plan):
 
 
 def build_turn_actions(state, plan):
-    return [_unit_action(pos, state, plan) for pos in state.unit_positions()]
+    """One action per unit (index 0 = farmer, 1+ = hands).
 
-def _animal_in_place(pos, state, plan):
+    `claimed` is threaded through so units pick DISTINCT targets: the router is
+    greedy-nearest, and without it all 9 actors converge on the same tile every
+    turn and the crew does one farmer's worth of work.
+    """
+    claimed = set()
+    budget = _plant_budget(state)
+    return [_unit_action(pos, state, plan, claimed, budget, idx)
+            for idx, pos in enumerate(state.unit_positions())]
+
+def _animal_in_place(pos, state, plan, unit_idx=0):
     if not plan.get("enable_animals"):
         return None
-    species = plan.get("animal_species", "GOOSE")
     x, y = pos
     # 0) On a shed-access tile: pull what the animal loop needs into the backpack.
     #    BUY_ANIMAL deposits the animal in private['shed']; FEED wants WHEAT from
     #    the backpack -- both must be PICKUP'd here before PLACE/FEED can fire.
     if state.is_shed_access(x, y):
-        inv = state.farmer_inventory()
-        if inv.get(species, 0) == 0 and state.shed().get(species, 0) > 0:
-            return ["PICKUP", species, 1]
+        inv = state.farmer_inventory(unit_idx)
+        # Empty structures may still need an animal from the shed (non-book
+        # fallback).  Pick a species whose structure matches an empty tile.
+        for species in ("COW", "SHEEP", "GOOSE"):
+            if inv.get(species, 0) == 0 and state.shed().get(species, 0) > 0:
+                return ["PICKUP", species, 1]
         if inv.get("WHEAT", 0) == 0 and state.shed().get("WHEAT", 0) > 0:
-            return ["PICKUP", "WHEAT", 1]
+            n = min(int(state.shed().get("WHEAT", 0)),
+                    max(1, _placed_animal_count(state)))
+            return ["PICKUP", "WHEAT", n]
         return None
     # 1) On an animal structure tile: place / tend.
     t = state.tile(x, y)
@@ -143,14 +333,15 @@ def _animal_in_place(pos, state, plan):
         return None
     # empty structure + animal in backpack -> PLACE
     if t.get("animal") is None:
-        if state.animals_in_backpack(species) > 0:
-            return ["PLACE", species]
+        for species, structure in ANIMALS.items():
+            if structure == t.get("kind") and state.animals_in_backpack(species, unit_idx) > 0:
+                return ["PLACE", species]
         return None
     # occupied: harvest product, feed, care, collect fertilizer (priority order)
     if t.get("yield_units", 0) > 0:
         return ["HARVEST"]
     if not t.get("fed_today", False):
-        if state.farmer_inventory().get("WHEAT", 0) > 0:
+        if state.farmer_inventory(unit_idx).get("WHEAT", 0) > 0:
             return ["FEED"]
         return None  # no WHEAT in backpack -> movement layer routes to shed
     if not t.get("cared_today", False):
@@ -160,7 +351,18 @@ def _animal_in_place(pos, state, plan):
     return None
 
 
-def _nearest_animal_task(pos, state, plan):
+def _placed_animal_count(state):
+    return sum(1 for (_x, _y, tile) in state.animal_structures()
+               if tile.get("animal"))
+
+
+def _animal_urgent(tile):
+    return (tile.get("animal") and not tile.get("fed_today", False)
+            and int(tile.get("consecutive_unfed", 0)) >= 1)
+
+
+def _nearest_animal_task(pos, state, plan, claimed=None, unit_idx=0,
+                         urgent_only=False):
     """Route the unit to build / place / tend the animal structure.
 
     Returns a target tile, or None if there is nothing animal-related to do this
@@ -169,7 +371,6 @@ def _nearest_animal_task(pos, state, plan):
     """
     if not plan.get("enable_animals"):
         return None
-    species = plan.get("animal_species", "GOOSE")
     structs = state.animal_structures()
     if not structs:
         # No coop yet -> go build on a free unlocked tile that is NOT a
@@ -182,25 +383,34 @@ def _nearest_animal_task(pos, state, plan):
                             and not state.is_shed_access(x, y)):
                         return (x, y)
         return None
-    sx, sy, st = structs[0]  # single-species (goose) design for E3 step 3
-    # need to place the animal?
-    if st.get("animal") is None:
-        if state.animals_in_backpack(species) > 0:
-            return (sx, sy)
-        if state.shed().get(species, 0) > 0:
-            return _nearest(pos, state.shed_access_tiles())
-        return None
-    # occupied: tend it
-    if st.get("yield_units", 0) > 0:
-        return (sx, sy)
-    if not st.get("fed_today", False):
-        if state.farmer_inventory().get("WHEAT", 0) > 0:
-            return (sx, sy)
-        if state.shed().get("WHEAT", 0) > 0:
-            return _nearest(pos, state.shed_access_tiles())
-        return None
-    if not st.get("cared_today", False):
-        return (sx, sy)
-    if st.get("fertilizer_available", False):
-        return (sx, sy)
+    inv = state.farmer_inventory(unit_idx)
+    actionable = []
+    needs_wheat = False
+    for sx, sy, st in structs:
+        if claimed and (sx, sy) in claimed:
+            continue
+        if urgent_only and not _animal_urgent(st):
+            continue
+        if st.get("animal") is None:
+            if urgent_only:
+                continue
+            for species, structure in ANIMALS.items():
+                if structure == st.get("kind") and inv.get(species, 0) > 0:
+                    actionable.append((sx, sy))
+                    break
+            continue
+        if st.get("yield_units", 0) > 0:
+            actionable.append((sx, sy))
+        elif not st.get("fed_today", False):
+            if inv.get("WHEAT", 0) > 0:
+                actionable.append((sx, sy))
+            elif state.shed().get("WHEAT", 0) > 0:
+                needs_wheat = True
+        elif not st.get("cared_today", False) or st.get("fertilizer_available", False):
+            actionable.append((sx, sy))
+    target = _nearest(pos, actionable, claimed)
+    if target is not None:
+        return target
+    if needs_wheat:
+        return _nearest(pos, state.shed_access_tiles(), claimed)
     return None

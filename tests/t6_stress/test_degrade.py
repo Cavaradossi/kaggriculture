@@ -15,7 +15,7 @@ claim easy to fake:
     instead of passing under a weaker claim.
 
 PERF-004 claims "超时返回 cache/PASS，episode 不 Error". Asserting "no Error"
-alone is false green: with actTimeout=1s a planner sleeping 60ms never errors
+alone is false green: with actTimeout=1s a planner sleeping 360ms never errors
 with or without a ladder, so the assertion would hold on a ladder that does
 nothing. The differential test therefore runs the SAME injected slowness twice,
 once with the budget raised out of reach so the ladder cannot engage, and
@@ -80,10 +80,11 @@ def spy(monkeypatch):
 
     real_decide = policy.decide
 
-    def decide(state, allow_rescore=True):
+    def decide(state, allow_rescore=True, opp_intervals=None):
         calls["decide"] += 1
         calls["rescore_allowed"].append(allow_rescore)
-        return real_decide(state, allow_rescore=allow_rescore)
+        return real_decide(state, allow_rescore=allow_rescore,
+                           opp_intervals=opp_intervals)
 
     real_track = policy._track_opponent
 
@@ -231,7 +232,10 @@ _LEVEL_TABLE = [
 def test_perf003_agent_strips_exactly_the_documented_stages(
         base_obs, spy, overage, level, track, rescore, market, decide):
     obs, cfg = base_obs
-    action = policy.agent(_obs(obs, overage=overage), cfg)
+    # Use the first post-book turn. During the frozen opening market actions are
+    # intentionally supplied by opening_book rather than market_planner, so a
+    # step-0 spy would not exercise this ladder boundary.
+    action = policy.agent(_obs(obs, day=2, hour=1, overage=overage), cfg)
 
     assert degrade.level_for_overage(overage, THRESHOLD) == level
     assert (spy["decide"] > 0) is decide, spy
@@ -259,9 +263,9 @@ def test_perf003_max_degrade_reuses_the_cached_plan(base_obs, spy):
     """With a plan already cached, rung 4 keeps the unit actions running off it
     and only drops the market layer."""
     obs, cfg = base_obs
-    policy.agent(_obs(obs, day=0, hour=0, overage=60.0), cfg)   # warm the cache
+    policy.agent(_obs(obs, day=2, hour=1, overage=60.0), cfg)   # warm post-book cache
     assert spy["decide"] == 1
-    action = policy.agent(_obs(obs, day=0, hour=1, overage=0.0), cfg)
+    action = policy.agent(_obs(obs, day=2, hour=2, overage=0.0), cfg)
     assert spy["decide"] == 1, "rung 4 must not re-plan"
     assert spy["market"] == 1, "rung 4 must not compose market orders"
     assert action["market"] == []
@@ -292,10 +296,9 @@ def test_perf003_pinned_fallback_matches_the_live_grid_winner():
     assert planner_day.FALLBACK_BUY_LAND == winner["params"].get("buy_land")
 
 
-def test_perf003_observational_rungs_do_not_change_the_action(base_obs):
-    """Rungs 1-2 strip work nothing downstream reads, so they must be free:
-    same action, same everything. If this ever fails, the tracker has grown a
-    side effect on the action path and BLUEPRINT §4's isolation claim is broken."""
+def test_perf003_frozen_opening_survives_early_degrade_rungs(base_obs):
+    """The verified opening action remains available when optional refinement
+    and candidate re-scoring are stripped."""
     obs, cfg = base_obs
     a0 = policy.agent(_obs(obs, overage=60.0), cfg)
     policy.reset_sessions()
@@ -315,10 +318,11 @@ def _drive(base, cfg, turns, sleep_s, budgets=None, monkeypatch=None):
     calls = {"n": 0}
     real_decide = policy.decide
 
-    def slow_decide(state, allow_rescore=True):
+    def slow_decide(state, allow_rescore=True, opp_intervals=None):
         calls["n"] += 1
         time.sleep(sleep_s)
-        return real_decide(state, allow_rescore=allow_rescore)
+        return real_decide(state, allow_rescore=allow_rescore,
+                           opp_intervals=opp_intervals)
 
     monkeypatch.setattr(policy, "decide", slow_decide)
     if budgets is not None:
@@ -331,7 +335,7 @@ def _drive(base, cfg, turns, sleep_s, budgets=None, monkeypatch=None):
 
 
 TURNS = 40
-SLEEP = 0.06  # > the 0.05s normal-turn allowance in budget.json
+SLEEP = 0.36  # > the frozen 0.30s normal-turn allowance in budget.json
 
 
 def test_perf004_slow_planner_is_shed_instead_of_being_paid_every_turn(
@@ -409,10 +413,11 @@ def test_perf004_episode_survives_a_slow_planner_without_error(monkeypatch):
     real_decide = policy.decide
     calls = {"n": 0}
 
-    def slow_decide(state, allow_rescore=True):
+    def slow_decide(state, allow_rescore=True, opp_intervals=None):
         calls["n"] += 1
         time.sleep(SLEEP)
-        return real_decide(state, allow_rescore=allow_rescore)
+        return real_decide(state, allow_rescore=allow_rescore,
+                           opp_intervals=opp_intervals)
 
     monkeypatch.setattr(policy, "decide", slow_decide)
 
@@ -442,17 +447,12 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 
 # ============================================================ no-pressure guard
 
-# Exact seed-0 reward of the healthy reference episode. This number is a
-# function of the ENGINE, not just of our agent, so it moves whenever the pin
-# moves and must be RE-DERIVED (never "fixed" by nudging) on every bump:
-#   1.32.4 -> 5241.0
-#   1.32.6 -> 5135.0  (-106, -2.0%)
-# The drop is the flattened town centre: 1.32.4 consumed on a 12-turn interval
-# with a 1/2/4 day-ramp multiplier, 1.32.6 consumes a flat 1 unit on a 24-turn
-# interval. Less town absorption -> market inventory climbs -> prices decay ->
-# lower terminal balance. Verified identical with the pre- and post-INV-004
-# market_planner, so the delta is engine-only.
-HEALTHY_SEED0_REWARD = 5135.0
+# Exact seed-0 reward of the current healthy agent-vs-PASS reference episode.
+# This is a joint code/config/engine anchor, so any intentional strategy change
+# must re-derive it and explain the new behavior rather than mechanically nudging
+# the number. The historical pure-crop 1.32.6 anchor was 5135.0; the current
+# cow/sheep financing strategy is 25282.0.
+HEALTHY_SEED0_REWARD = 25282.0
 
 
 def test_degrade_is_inert_on_a_healthy_episode():

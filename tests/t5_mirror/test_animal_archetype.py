@@ -1,10 +1,17 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 import pytest
+import hashlib
+import json
 from kaggle_environments import make
 from main import agent
 from src.agent.contracts import RunMode, set_run_mode
-from src.agent.archetypes import PREREG
+from src.agent.archetypes import FERTILIZER_BOOTSTRAP
+from src.agent.opening_book import _DAY0
+from tests.fixtures.frozen_top_opening import (
+    agent as frozen_top_opening,
+    perturbed_agent,
+)
 
 
 def _run(opp, seed=0):
@@ -16,21 +23,26 @@ def _run(opp, seed=0):
 
 @pytest.fixture
 def enable_animals(monkeypatch):
-    """Flip the preregistered flag on without touching budget.json (default off)."""
+    """Pin the competitive transient animal archetype for this test module."""
     monkeypatch.setattr(
         "src.agent.planner_day._load_animal_cfg",
-        lambda: {"enable": True, "species": "GOOSE"},
+        lambda: {"enable": True, "archetype": FERTILIZER_BOOTSTRAP["name"]},
     )
 
 
 def test_e2e003_exact_mirror(enable_animals):
-    status, _ = _run("pass")
+    status, reward = _run(agent)
     assert status == ["DONE", "DONE"]          # no self-destruct on exact mirror
+    assert reward > 3000
 
 
 def test_e2e004_param_perturb(enable_animals):
-    # minor perturbation: same agent vs itself on another seed
-    status, _ = _run("pass", seed=7)
+    status, _ = _run(perturbed_agent, seed=7)
+    assert status == ["DONE", "DONE"]
+
+
+def test_frozen_top_opening_opponent(enable_animals):
+    status, _ = _run(frozen_top_opening, seed=7)
     assert status == ["DONE", "DONE"]
 
 
@@ -39,21 +51,15 @@ def test_e2e005_opponent_extreme(enable_animals):
     assert status == ["DONE", "DONE"]
 
 
-def test_goose_loop_runnable(enable_animals):
-    """E3 step 3 acceptance = *runnable archetype*, not profitability.
-
-    The goose archetype is verified runnable: when enabled the agent builds the
-    coop, places the goose, and -- critically -- does NOT self-destruct (T5 green:
-    E2E-003 exact / E2E-004 perturb / E2E-005 opponent all DONE/DONE).
-
-    It is deliberately NOT asserted to beat the crop baseline. With a single
-    farmer the goose economy is net-negative vs the ~4000 pure-crop baseline
-    (reserving WHEAT + farmer time far exceeds egg value -- measured ~68 when
-    fully tended). The shipped agent therefore keeps `animals.enable=false` and
-    the competitive bar falls back to pure crops per BLUEPRINT S14. A competitive
-    goose loop needs a dedicated hired hand (multi-unit role assignment) -- that
-    is E4 scope, not step 3. See PREREG["goose_pen"]["status"].
-    """
+def test_fertilizer_bootstrap_runnable_and_profitable(enable_animals):
     status, reward = _run("pass")
-    assert status == ["DONE", "DONE"]          # T5: no structural self-destruct
-    assert reward != 3000                       # active, not a false-green idle agent
+    assert status == ["DONE", "DONE"]
+    assert reward > 5000
+
+
+def test_fertilizer_bootstrap_is_exact_public_replay_prefix():
+    payload = json.dumps(list(_DAY0), sort_keys=True, separators=(",", ":"))
+    assert hashlib.sha256(payload.encode()).hexdigest() == (
+        "398956f2a9242ed0358568e4e51ba88d4b6c59a9b1c49566c35f79d2bb3f9baa"
+    )
+    assert FERTILIZER_BOOTSTRAP["day1_fertilizer"] == 5

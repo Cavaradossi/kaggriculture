@@ -1,11 +1,24 @@
 import os
 from src.agent.constants import (
     L1_CROP_CAPS, CROPS, STARTING_MONEY, LAND_PRICES, TILES_PER_QUADRANT,
+    HANDS_PER_DAY, TILES_PER_ACTOR,
 )
 from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
+from src.agent.archetypes import FERTILIZER_BOOTSTRAP
 
-SELL_PRODUCTS = ["WHEAT", "CARROT"]  # deep products: sell promptly (A.2)
+# Products we liquidate, highest unit value first. Order matters: market orders
+# are truncated to MAX_MARKET_ORDERS per turn (INV-002), so the valuable goods
+# must be queued ahead of the cheap ones. Every crop we plant is listed --
+# leaving MELON/TOMATO out (the old ["WHEAT","CARROT"]) meant the highest-value
+# harvest just accumulated in the shed and was never converted to reward.
+SELL_PRODUCTS = ["MELON", "TOMATO", "CARROT", "WOOL", "MILK", "EGG",
+                 "FERTILIZER", "WHEAT", "STRAWBERRY"]
+
+# n-th hire of the day costs fib(n) (kaggriculture.py:_hire_cost). Cumulative cost
+# of k hires = sum(_FIB[:k]). Used both here (to size the morning hire) and in
+# market_planner (to re-check affordability at emit time).
+_FIB = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
 
 ANIMAL_CFG_PATH_HINT = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "params", "budget.json"
@@ -18,7 +31,7 @@ _WINNER_CACHE = None
 #: real search has ever run. It is NOT a second source of truth:
 #: ``test_degrade.py`` fails if the live grid winner ever drifts away from it,
 #: so the fallback cannot quietly go stale.
-FALLBACK_BUY_LAND = 1
+FALLBACK_BUY_LAND = 2
 
 def _load_animal_cfg():
     # Delegates to the layer-0 budget loader (single parse + cache).
@@ -53,21 +66,157 @@ def _affordable_land(seed_cost):
             break
     return k
 
-def decide(state, allow_rescore=True):
+def _hire_count(money, reserve=80):
+    """How many hands we can (re)hire this morning, capped at HANDS_PER_DAY.
+
+    Hands do NOT persist across days (kaggriculture.py:867), so this runs every
+    morning. Cost is fib(n); we stop once the next hire would breach the cash
+    reserve we keep for land/seeds. PERF-GAP: the old agent skipped this after
+    step 0, leaving a solo farmer for the rest of the season.
+
+    The reserve is deliberately SMALL. A full crew of 8 costs 54 total and
+    multiplies the day's throughput by 9 -- it is the cheapest thing on the
+    board. A 300 reserve (the previous value) meant that any day opening under
+    301 cash ran a solo farmer, which is exactly how the mid-season collapse
+    happened: crops went unwatered and half the board turned to WEED.
+    """
+    k = 0
+    spent = 0
+    while k < HANDS_PER_DAY:
+        c = _FIB[k]  # cost of the (k+1)-th hire this day
+        if money - (spent + c) - reserve < 0:
+            break
+        spent += c
+        k += 1
+    return k
+
+SEASON_DAYS = 30        # 720 turns / 24 turns-per-day; valid days are 0..29
+LAND_CASH_RESERVE = 400  # keep this much working capital after a land buy
+ANIMAL_MAX_EXTRA_LAND = 1  # live route-cost ablation; independent of ledger winner
+
+
+def _plant_deadline(crop):
+    """Last day on which planting `crop` can still reach a harvest.
+
+    A crop yields at planted_day + first_yield_day and HARVEST is refused before
+    that (engine:440), so anything planted later is a pure seed write-off. One
+    day of margin is kept so the harvest isn't racing the final turn.
+    """
+    return SEASON_DAYS - 2 - CROPS[crop]["first_yield_day"]
+
+
+def _live_land_target(state, seed_cost, want, bootstrap):
+    """How many extra quadrants we should own by now.
+
+    At bootstrap this is the ledger grid's answer, clamped by opening cash
+    (test_e5_land pins it at 1). After that it is re-derived from LIVE money
+    every morning: land is the single highest-leverage purchase in the game --
+    each quadrant is 25 tiles and melon nets ~118/tile/day -- so we keep
+    unlocking NE/SW/SE the moment the cash is there, rather than freezing at
+    the opening-cash answer of 1 quadrant (50 tiles instead of 100).
+    """
+    if bootstrap:
+        return min(want, _affordable_land(seed_cost))
+    owned = max(0, len(list(state.farm.get("unlocked_quadrants", ["NW"]))) - 1)
+    money = state.money()
+    k = owned
+    for price in LAND_PRICES[owned:]:
+        if k >= want:
+            break
+        if money - price < LAND_CASH_RESERVE:
+            break
+        money -= price
+        k += 1
+    return k
+
+
+def _opponent_wheat_pressure(opp_intervals):
+    """Signed midpoint pressure: positive means the opponent is a net buyer."""
+    if not opp_intervals or "WHEAT" not in opp_intervals:
+        return 0.0
+    value = opp_intervals["WHEAT"].value
+    buy = value.get("Q_buy_opp", (0, 0))
+    sell = value.get("Q_sell_opp", (0, 0))
+    return (buy[0] + buy[1] - sell[0] - sell[1]) / 2.0
+
+
+def decide(state, allow_rescore=True, opp_intervals=None):
     bootstrap = (state.step == 0)
     acfg = _load_animal_cfg()
+    bootstrap_animals = bool(acfg.get("enable")) and (
+        acfg.get("archetype") == FERTILIZER_BOOTSTRAP["name"]
+    )
     seed_cost = sum(CROPS[c]["seed"] * n for c, n in L1_CROP_CAPS.items())
     want = _land_winner_buy(allow_rescore=allow_rescore)
     # Joint cash constraint: cannot buy land we can't afford after seeds.
     buy_land = min(want, _affordable_land(seed_cost)) if bootstrap else 0
+    # Progressive land target: recomputed every turn as money grows, so we keep
+    # buying NE/SW/SE the moment we can afford them (not just on step 0).
+    buy_land_target = _live_land_target(state, seed_cost, want, bootstrap)
+    if bootstrap_animals:
+        # Current router/maintenance capacity cannot monetize more than one
+        # extra quadrant.  Paired local ablation (seeds 0..2) gave cap-1
+        # 17.9k..25.3k versus cap-2 13.1k..18.3k.  Keep this empirical guard
+        # separate from the ledger winner until route costs enter that oracle.
+        buy_land_target = min(buy_land_target, ANIMAL_MAX_EXTRA_LAND)
     plant_caps = dict(L1_CROP_CAPS)
-    # Realize the model's "new quadrant planted to WHEAT" assumption.
-    plant_caps["WHEAT"] = plant_caps.get("WHEAT", 0) + buy_land * TILES_PER_QUADRANT
+    # Realize the model's "new quadrant planted to WHEAT" assumption. The
+    # WHEAT formula MUST stay `16 + buy_land_target*25` -- test_e5_land pins it
+    # at step 0 (buy_land == buy_land_target == 1 there). NOTE: caps are built
+    # from buy_land_TARGET (the persistent total we aim to own), NOT the
+    # per-turn `buy_land` buy count -- the latter is 0 on every non-bootstrap
+    # turn, and zeroing the caps there would silently kill the diversified
+    # crops (STRAWBERRY/MELON/TOMATO) for the whole season. PERF-GAP.
+    plant_caps["WHEAT"] = plant_caps.get("WHEAT", 0) + buy_land_target * TILES_PER_QUADRANT
+    # Diversification sized by MARKET ABSORPTION, not by tile count. Each
+    # product has its own price curve, and dumping past its absorption band
+    # drives the quote to PRICE_FLOOR (=1). Caps below are "tiles whose total
+    # season output stays inside the band":
+    #   MELON  -- 150 units absorbed / 6 per tile-cycle => ~25 tiles. Best crop
+    #             in the game by 4x, so we want the full band.
+    #   CARROT -- 300 units / 3 per cycle, ~8 cycles     => ~12 tiles
+    #   TOMATO -- 200 units / 4 per cycle (ongoing, 11d) => ~8 tiles
+    #   STRAWBERRY -- absorbs only ~50 units before the price hits the floor.
+    #             A strawberry-heavy build scored 212 (worse than doing
+    #             nothing); it is kept as a token 3 tiles.
+    # WHEAT is deliberately uncapped-ish (formula above): its "log" price decay
+    # means 1000 units still quote 19, so it is the volume backbone.
+    plant_caps["MELON"] = 26
+    plant_caps["CARROT"] = plant_caps.get("CARROT", 0) + buy_land_target * 4
+    plant_caps["TOMATO"] = 8
+    plant_caps["STRAWBERRY"] = 3
+    # E6 now has a real decision consumer.  If the public conservation tracker
+    # says the opponent is a net WHEAT buyer, protect feed/cash supply by moving
+    # five tiles from shallow melon into wheat.  A net seller leaves the neutral
+    # plan unchanged because cheap market wheat is then available.
+    if _opponent_wheat_pressure(opp_intervals) > 12:
+        plant_caps["WHEAT"] += 5
+        plant_caps["MELON"] = max(0, plant_caps["MELON"] - 5)
+    # Past a crop's planting deadline the seed can never mature -- zero the cap
+    # so neither the seed buyer nor the scheduler wastes cash/actions on it.
+    for crop in list(plant_caps):
+        if crop in CROPS and state.day > _plant_deadline(crop):
+            plant_caps[crop] = 0
+    if bootstrap_animals:
+        # Top replay skeleton grows the crew by one per day after the four-hand
+        # opening.  This avoids spending the day-1 liquidity needed to preserve
+        # the five-animal loop, while converging to full throughput later.
+        hire_count = min(HANDS_PER_DAY, max(1, state.day))
+    else:
+        hire_count = _hire_count(state.money())
     return {
         "plant_caps": plant_caps,
+        # Hard ceiling on simultaneously planted tiles, sized by the crew that
+        # has to water them. Land and seed caps say what we MAY plant; this
+        # says what we can actually keep alive.
+        "max_planted": TILES_PER_ACTOR * (1 + hire_count),
         "sell_products": list(SELL_PRODUCTS),
         "buy_land": buy_land,
+        "buy_land_target": buy_land_target,
+        "hire_count": hire_count,
         "bootstrap_day0": bootstrap,
         "enable_animals": bool(acfg.get("enable", False)),
         "animal_species": acfg.get("species", "GOOSE"),
+        "animal_mix": dict(FERTILIZER_BOOTSTRAP["animals"]) if bootstrap_animals else {},
+        "opening_book": FERTILIZER_BOOTSTRAP["opening_book"] if bootstrap_animals else None,
     }
