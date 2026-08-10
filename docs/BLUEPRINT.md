@@ -265,7 +265,7 @@ tests/
 
 - `AGENTS.md`（≤200 行约束卡）：仓库地图；不可违反条款（提交边界、预算、fallback、坐标系、SOURCE、capability、**禁消费 provisional 配额**、**CAP verified 后须重建账本行**）；六命令；按改动类型的必读索引；实验记录要求；涉及机制/状态/fallback/市场分支时强制读取 `TESTING.md`。
 - `SUBMISSIONS.md` 台账：date / kaggle id / tag / git+config+caps+env / pool hash / 摘要 / 本地指标 / **已知回归** / 线上状态。
-- tag 约定：`sub/YYYY-MM-DD-a`、`baseline/vX.Y`、`final/1`、`final/2`；**回滚 = 重提旧 tag**（非 git revert，线上跟踪最近 2 个 submission）。
+- tag 约定：`sub/YYYY-MM-DD-a`（普通提交，按时间顺序，全部可用）、`baseline/vX.Y`、`bt/1`、`bt/2`（**Bradley-Terry 入围提交** = 进入终评的末两次；用"角色"代替 `final` 语义，避免过早宣称终局，也契合"回滚 = 重提旧 tag"）；**回滚 = 重提旧 tag**（非 git revert，线上跟踪最近 2 个 submission）。
 - `SUBMIT_CHECKLIST`：BUILD_ID 打印 / `TESTING.md` 提交强制集通过 / 边界扫描通过 / 720 满 / 0 Error / 终局可清算 / 已知回归已记录。
 - 不可变竞赛事实仅一行备注（Join 09-23 前 / Submit 09-30）；**不写开发排期**。
 
