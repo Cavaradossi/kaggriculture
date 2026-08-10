@@ -141,7 +141,7 @@ $$
 
 ### 3.4 吸收与共享份额
 
-状态：商店每次消费数量为 `ledger-derived`；线上未揭示解锁序列下的整季期望为 `provisional`；day10/day20 边界端点为 `gated(CAP_TOWN_BOUNDARY)`。官方 environment（kaggriculture.py）对固定 seed 可复现解锁序列，但 seed 不暴露给 agent：离线 benchmark 可精确枚举，线上仍只能把期望作为情景标签，不能作为开局产能目标或候选网格输入。
+状态：商店每次消费数量为 `ledger-derived`；线上未揭示解锁序列下的整季期望为 `provisional`；town center 为 `gated(CAP_TOWN_BOUNDARY)` 的恒定 1/事件（无 day10/day20 边界）。官方 environment（kaggriculture.py）对固定 seed 可复现解锁序列，但 seed 不暴露给 agent：离线 benchmark 可精确枚举，线上仍只能把期望作为情景标签，不能作为开局产能目标或候选网格输入。
 
 数值账本统一表示为：
 
@@ -160,6 +160,8 @@ $$
 | Tomato | 338 | 230–446 | Pizza + Farmers Market |
 | Melon | 约 140 | `CAP_TOWN_BOUNDARY` verified（SHOPS 0 次出现；town 解锁可行） | 只有 town center |
 | Fertilizer | 0（town） | — | 玩家购买可恢复 |
+
+> 注（有放回抽取）：以上 `期望吸收` 按 8 家店全部出现计（上界）；PR #1394 起商店**有放回**抽取，`unlocked_shops` 为多重集、上限 8 实例，8 次抽取期望约覆盖 5.5/8 种店型，故某品专属店（如 Wool→Yarn、Carrot→Pet Cafe）可能整季不出现，实际吸收低于表值且方差更大。线上必须以实际 `town.unlocked_shops` 为准。
 
 吸收池由双方共享：
 
@@ -180,21 +182,21 @@ D_{r,d}=D^{\mathrm{center}}_{r,d}
 A_{r,d:d+H}=\sum_{\tau=d}^{d+H}D_{r,\tau}.
 $$
 
-正式规则规定普通商店每次每品消费 1 件、单品店 2 件，因此分别约为 6/12 件每天；town center 每 12 回合消费 1 件，并在 day10/day20 后提升为 2/4 件。以下端点仍受边界和结算顺序校准约束，不是正式配额；`CAP_TOWN_BOUNDARY=verified` 前，`daily_absorption` 必须读取实际 `town.unlocked_shops` 并禁止把表值写入 `param_grid`。全商店解锁后的双方共享日吸收为：
+正式规则规定普通商店每次每品消费 1 件、单品店 2 件，因此分别约为 6/12 件每天（每 `townShopSellInterval=4` 回合一次）；town center 每 **24** 回合（每天 1 次）消费除 FERTILIZER 外的每种产品 **固定 1 件，全程无 day10/day20 阶跃**（`TOWN_CENTER_DEMAND_SCHEDULE` 已于 PR #1394 删除，见 B.3）。以下端点仅为参考、不是正式配额；线上 `daily_absorption` 必须读取实际 `town.unlocked_shops`（**多重集**，有放回抽取）并禁止把表值写入 `param_grid`。全商店解锁后的双方共享日吸收（按 `center_interval=24` 恒定）为：
 
-| 产品 | 仅 town 初期 | 全解锁且 day20 后 |
+| 产品 | 仅 town 初期（center 1/天） | 全解锁（8 实例上限，center 恒定 1/天） |
 |---|---:|---:|
-| Wheat | 2 | 38 |
-| Egg | 2 | 20 |
-| Carrot | 2 | 26 |
-| Tomato | 2 | 20 |
-| Strawberry | 2 | 32 |
-| Milk | 2 | 26 |
-| Wool | 2 | 20 |
-| Melon | 2 | 8 |
+| Wheat | 1 | 31 |
+| Egg | 1 | 13 |
+| Carrot | 1 | 19 |
+| Tomato | 1 | 13 |
+| Strawberry | 1 | 25 |
+| Milk | 1 | 19 |
+| Wool | 1 | 13 |
+| Melon | 1 | 1 |
 | Fertilizer | 0 | 0 |
 
-该函数读取实际 `town.unlocked_shops`，表中端点不能替代在线计算。`CAP_TOWN_BOUNDARY` 只校准 day10/day20 使用 `>=` 还是 `>`、day refresh 与消费 tick 的先后，以及订单交错边界，不再把正式规则已明确的每次消费数量列为竞争假设。verified 前，任何端点都不得直接写入正式生产 quota 或动物规模。
+该函数读取实际 `town.unlocked_shops`，表中端点不能替代在线计算。`CAP_TOWN_BOUNDARY` 校准 `center_interval=24` 与 day refresh / 商店消费 tick 的先后、以及订单交错边界，不再把正式规则已明确的每次消费数量（center 恒定 1、shop 1 或 2×）列为竞争假设；有放回抽取下 `unlocked_shops` 为多重集，重复正常、不保证品类齐全。verified 后，任何端点仍不得直接写入正式生产 quota 或动物规模。
 
 浅品采用观测驱动的分阶段承诺，而不是按 16.5 天期望一次性配满：相关商店未解锁时只保留 town-safe 的基础暴露，并根据剩余商店集合、成熟提前期和解锁概率决定是否预投；商店实际解锁后才扩容。等待商店出现不是硬规则，因为 cow/strawberry 等长周期资产需要提前布局；晚解锁时则停止新的长周期承诺。
 
@@ -348,7 +350,7 @@ $$
 
 ### 4.2 土地、路径、库存与期限
 
-- 农场为 10×10，土地按固定 `NW → NE → SW → SE` 顺序解锁；锁地可通行但不能承载 tile 操作；
+- 农场为 10×10；开局 `NW` 恒解锁（免费），额外土地按固定 `NE → SW → SE` 顺序购买（`LAND_ORDER`，价格 `1000/2000/4000`），不能自选象限；锁地可通行但不能承载 tile 操作；
 - shed 非种子容量 100，日终溢出方案不可行。规划器必须满足 `projected_shed + projected_inbound + required_feed_reserve <= shedCapacity - safety_buffer`；90 只能作为预警阈值。shed 满时 `BUY_PRODUCT`/`BUY_ANIMAL` 订单停止，因此持有策略必须同时保留采购余量，动物路线尤其需要按日 JIT 管理 wheat、产物和 fertilizer。
 - `SELL` 只从 shed 出货；背包产品必须先在访问点 `PLACE/DROP` 或日终自动倒仓。可清算量受生产、背包→shed 搬运、100 容量、物流和市场情景约束；市场订单按“不同产品/命令条目数”竞争每回合 10 个槽，`SELL item N` 的件数本身不逐件占槽；
 - 生存 deadline、作物衰减、动物喂养、最后成熟日和清算期限是硬时序约束；
