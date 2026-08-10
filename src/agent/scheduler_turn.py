@@ -1,4 +1,4 @@
-from src.agent.constants import CROPS, ANIMALS, SHED_CAPACITY, _CROP_PLANT_PRIORITY
+from src.agent.constants import CROPS, ANIMALS, ANIMAL_COST, SHED_CAPACITY, _CROP_PLANT_PRIORITY
 from src.agent.routing import assign
 
 
@@ -334,11 +334,18 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
         return ["DIG"]
     # 3) Free unlocked tile: build coop (animals) or plant.
     if can_act_here and tile is None and state.is_unlocked(x, y) and not state.is_shed_access(x, y):
-        if plan.get("enable_animals") and not state.animal_structures():
-            struct = ANIMALS.get(plan.get("animal_species", "GOOSE"), "COOP")
-            acted.add(pos)
-            claimed.add(pos)
-            return ["BUILD_" + struct]          # BUILD_COOP / BUILD_PASTURE
+        if plan.get("enable_animals"):
+            # Expand the herd: build a new pasture whenever we are below the
+            # day-indexed target and could still afford the animal. (Legacy code
+            # built only when NO structures existed, so the herd froze at 5.)
+            species = plan.get("animal_species", "GOOSE")
+            target = int(plan.get("animal_target", 5))
+            if (len(state.animal_structures()) < target
+                    and state.money() >= ANIMAL_COST.get(species, 1 << 30)):
+                struct = ANIMALS.get(species, "COOP")
+                acted.add(pos)
+                claimed.add(pos)
+                return ["BUILD_" + struct]          # BUILD_COOP / BUILD_PASTURE
         # hour<=22 leaves a turn to water: a crop planted and left dry dies the
         # same night (consecutive_unwatered starts at 1).
         if under_cap and state.hour <= 22:
@@ -443,9 +450,11 @@ def _routing_tasks(state, plan, budget):
         elif tile.get("fertilizer_available", False):
             add(pos, 3, "fertilizer")
 
-    if plan.get("enable_animals") and not structures and state.day >= 1:
-        for pos in free:
-            add(pos, 1, "build")
+    if plan.get("enable_animals"):
+        target = int(plan.get("animal_target", 5))
+        if len(structures) < target and state.day >= 1:
+            for pos in free:
+                add(pos, 1, "build")
     elif under_cap:
         for pos in free:
             add(pos, 3, "free")

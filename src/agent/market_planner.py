@@ -336,12 +336,17 @@ def build_market_orders(state, plan, budget, profile):
     # --- 3) Animal acquisition (any turn; sheds-inbound, gated by INV-004) -
     if plan.get("enable_animals"):
         species = plan.get("animal_species", "GOOSE")
+        target = int(plan.get("animal_target", 5))
         structs = [t for (_x, _y, t) in state.animal_structures()
                    if t.get("kind") == ANIMALS.get(species)]
-        placed = any(s.get("animal") for s in structs)
+        placed = sum(1 for s in structs if s.get("animal"))
+        empty = [s for s in structs if not s.get("animal")]
         have_animal = state.animals_in_backpack(species) > 0 or state.shed().get(species, 0) > 0
-        if (structs and not placed and not have_animal
-                and state.money() >= ANIMAL_COST.get(species, 1 << 30)):
+        # Buy one animal per turn to fill an empty pasture, up to the expansion
+        # target. Legacy code only bought when NO structure had an animal, so
+        # once the opening five were filled it never bought again -> herd froze.
+        if (placed < target and empty and not have_animal
+                and state.money() - cash_reserve >= ANIMAL_COST.get(species, 1 << 30)):
             orders.append(["BUY_ANIMAL", species, 1])
 
     orders = _enforce_shed_inequality(orders, state, feed_reserve, shed_buffer)

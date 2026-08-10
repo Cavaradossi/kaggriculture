@@ -231,6 +231,16 @@ def decide(state, allow_rescore=True, opp_intervals=None):
         hire_count = 0
     animal_mix = dict(FERTILIZER_BOOTSTRAP["animals"]) if bootstrap_animals else {}
     primary_species = acfg.get("species") or next(iter(animal_mix), "GOOSE")
+    # Animal expansion target. The frozen opening plants exactly five animals
+    # and the legacy planner never requested more, so throughput was hard-capped
+    # at the day-0 herd (all 26 submission replays sit at 5 animals). Top replay
+    # templates grow the herd to ~13 by mid-game: more animals => more fertilizer
+    # => more plantable tiles => higher throughput. Expand toward a day-indexed
+    # target; the scheduler only builds a new pasture (and market_planner only
+    # buys the animal) when cash + a free tile allow.
+    animal_target = 5
+    if bool(acfg.get("enable", False)):
+        animal_target = min(13, 5 + max(0, state.day) // 2)
     return {
         "plant_caps": plant_caps,
         # Hard ceiling on simultaneously planted tiles, sized by the crew that
@@ -244,6 +254,7 @@ def decide(state, allow_rescore=True, opp_intervals=None):
         "bootstrap_day0": bootstrap,
         "enable_animals": bool(acfg.get("enable", False)),
         "animal_species": primary_species,
+        "animal_target": animal_target,
         "animal_mix": animal_mix,
         "opening_book": FERTILIZER_BOOTSTRAP["opening_book"] if bootstrap_animals else None,
     }
