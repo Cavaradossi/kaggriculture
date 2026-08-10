@@ -68,10 +68,13 @@ _SALE_PATH_CACHE = {}
 
 
 def price_path(item, q, I0=None):
-    """Marginal prices for inventories I0-0 .. I0-(q-1).
+    """Marginal BUY quotes for inventories I0-1 .. I0-q.
 
+    The official interpreter quotes a BUY_PRODUCT at the post-buy inventory
+    (``market_inventory - 1``) before committing each unit.  Keeping that
+    direction explicit prevents a one-unit optimistic cash error at every buy.
     Returns a fresh list (callers may mutate it), or None if `item` has no pinned
-    formula. Identical output to [price_for(item, I0 - k) for k in range(q)].
+    formula. Identical output to ``[price_for(item, I0 - k) for k in 1..q]``.
     """
     p = _MARKET.get(item)
     if p is None:
@@ -80,10 +83,10 @@ def price_path(item, q, I0=None):
     base_i0 = p["I0"]
     if (I0 is not None and I0 != base_i0) or q > _MAX_PREFIX:
         origin = base_i0 if I0 is None else I0
-        return [price_for(item, origin - k) for k in range(q)]
+        return [price_for(item, origin - k) for k in range(1, q + 1)]
     cache = _PATH_CACHE.setdefault(item, [])
     if len(cache) < q:
-        cache.extend(price_for(item, base_i0 - k) for k in range(len(cache), q))
+        cache.extend(price_for(item, base_i0 - k) for k in range(len(cache) + 1, q + 1))
     return cache[:q]
 
 

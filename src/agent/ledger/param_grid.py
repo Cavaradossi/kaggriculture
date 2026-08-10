@@ -28,13 +28,14 @@ _E4_CROPS = [c for c in CROPS if c in ("WHEAT", "CARROT")]
 # guaranteed) multiset under 1.32.6 with-replacement unlocking. Used here only to
 # produce a well-formed QUOTA row for the gate, never as a number.
 _EXPECTED_SHOPS_AT_CAP = list(SHOPS.keys())
+_DETAILED_CACHE = None
 
 
 def grid_ranges():
     return {
         "WHEAT": [16, 20, 24],
         "CARROT": [4, 8],
-        "hands": [0, 1, 2],
+        "hands": [4, 6, 8],
         "wheat_buy": [0, 20, 40],
         "fert_buy": [0, 10, 20],
         "animals": [0, 1],
@@ -77,13 +78,30 @@ class _Candidate:
         self.params = params
 
 
-def build_param_grid():
+def build_param_grid(detailed=True):
     """Enumerate candidates, gate every ledger input, score, select winner.
 
     Returns a dict with: candidates (all, with gated flag + prune_reason),
     feasible (gated & scored), winner (max terminal_value among feasible),
     baseline_terminal_value (E2 L1 scaffold).
     """
+    global _DETAILED_CACHE
+    if not detailed:
+        # ONLINE only needs a deterministic land target.  The complete
+        # day-indexed E4/E5 timeline is intentionally an offline experiment.
+        params = _point_to_params({"WHEAT": 16, "CARROT": 4, "hands": 0,
+                                   "wheat_buy": 0, "fert_buy": 0,
+                                   "animals": 0, "buy_land": 1})
+        score = score_candidate(_Candidate(params), detailed=False)
+        return {"candidates": [{"params": params, "gated": True,
+                                 "prune_reason": "online-proxy", "score": score}],
+                "feasible": [{"params": params, "gated": True,
+                               "prune_reason": "online-proxy", "score": score}],
+                "winner": {"params": params, "gated": True,
+                           "prune_reason": "online-proxy", "score": score},
+                "baseline_terminal_value": score["terminal_value"]}
+    if _DETAILED_CACHE is not None:
+        return _DETAILED_CACHE
     ranges = grid_ranges()
     keys = _E4_CROPS + ["hands", "wheat_buy", "fert_buy", "animals", "buy_land"]
     candidates = []
@@ -100,13 +118,18 @@ def build_param_grid():
         gated = all(can_enter_param_grid(v) for v in inputs)
         score = score_candidate(_Candidate(params)) if gated else None
         candidates.append({"params": params, "gated": gated,
-                           "prune_reason": "" if gated else "gate rejected input",
+                           "prune_reason": ("" if gated and score and score.get("feasible")
+                                            else "timeline infeasible" if gated
+                                            else "gate rejected input"),
                            "score": score})
-    feasible = [c for c in candidates if c["gated"] and c["score"] is not None]
+    feasible = [c for c in candidates if c["gated"] and c["score"] is not None
+                and c["score"].get("feasible", False)]
     winner = max(feasible, key=lambda c: c["score"]["terminal_value"]) if feasible else None
     baseline = score_candidate(_Candidate(_baseline_params()))
-    return {"candidates": candidates, "feasible": feasible, "winner": winner,
-            "baseline_terminal_value": baseline["terminal_value"]}
+    _DETAILED_CACHE = {"candidates": candidates, "feasible": feasible,
+                       "winner": winner,
+                       "baseline_terminal_value": baseline["terminal_value"]}
+    return _DETAILED_CACHE
 
 
 def _baseline_params():

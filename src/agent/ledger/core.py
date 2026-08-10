@@ -8,6 +8,7 @@ from src.agent.consumption import LedgerValue, Provenance, Usage
 # price_for is re-exported: tests/t2_ledger pins the LED-001 anchor through
 # ledger.core, which stays the single public face of the ledger (BLUEPRINT §7).
 from src.agent.lib.prices import price_for, price_path, sale_price_path, _MARKET  # noqa: F401
+from src.agent.ledger.timeline import day_indexed_ledger, route_bounds
 
 # Land economics — source: kaggriculture.py:82-83 (pinned 1.32.6).
 LAND_ORDER = ["NE", "SW", "SE"]          # unlock order beyond NW
@@ -175,7 +176,190 @@ def _scenario_absorption(product, day=20):
     return sum(_expected_daily_absorption(product, d) for d in range(max(0, int(day))))
 
 
-def score_candidate(c, opp_intervals=None):
+def _candidate_schedule(crop_tiles, fert_buy, season_days=30):
+    """Explicit plant/water/harvest cohorts for the E4 screening crops.
+
+    A harvested one-shot tile may be replanted later on the same game day, so
+    repeated cohorts are generated from concrete plant/harvest dates rather
+    than by dividing the season length by a lifecycle label.  The daily action
+    spike is retained for the route/capacity gate below.
+    """
+    seed_orders = {day: [] for day in range(season_days)}
+    inbound = {day: {} for day in range(season_days)}
+    consumption = {day: {} for day in range(season_days)}
+    tasks = [0 for _ in range(season_days)]
+    production = {}
+    fert_remaining = max(0, int(fert_buy))
+    latest_commitment = 0
+    for crop, raw_tiles in crop_tiles.items():
+        tiles = max(0, int(raw_tiles))
+        spec = CROPS.get(crop)
+        if not spec or tiles <= 0:
+            continue
+        production[crop] = 0
+        if spec.get("ongoing"):
+            final_yield_day = (spec["first_yield_day"]
+                               + spec["interval"] * (spec["max_yield"] - 1))
+            if final_yield_day > season_days - 2:
+                continue
+            seed_orders[0].append(["BUY_SEED", crop, tiles])
+            tasks[0] += tiles
+            # Water every other day is the minimum survival schedule. Include
+            # all planned-yield days as well, then harvest once at the cap.
+            water_days = set(range(1, final_yield_day + 1, 2))
+            water_days.update(spec["first_yield_day"] + spec["interval"] * k
+                              for k in range(spec["max_yield"]))
+            for day in water_days:
+                tasks[day] += tiles
+            tasks[final_yield_day] += tiles
+            qty = tiles * spec["max_yield"]
+            inbound[final_yield_day][crop] = qty
+            production[crop] += qty
+            continue
+
+        harvest_age = crop_cycle_days(crop) - 1
+        window_start = (spec["max_yield_day"] + 1) // 2
+        plant_day = 0
+        while plant_day + harvest_age <= season_days - 2:
+            harvest_day = plant_day + harvest_age
+            seed_orders[plant_day].append(["BUY_SEED", crop, tiles])
+            tasks[plant_day] += tiles
+            for day in range(plant_day + window_start, harvest_day + 1):
+                tasks[day] += tiles
+            used = min(fert_remaining, tiles)
+            fert_remaining -= used
+            if used:
+                fert_day = plant_day + window_start
+                tasks[fert_day] += used
+                consumption[fert_day]["FERTILIZER"] = (
+                    consumption[fert_day].get("FERTILIZER", 0) + used
+                )
+            base = crop_yield(crop, fertilized=False)
+            bonus = crop_yield(crop, fertilized=True) - base
+            qty = tiles * base + used * bonus
+            inbound[harvest_day][crop] = inbound[harvest_day].get(crop, 0) + qty
+            production[crop] += qty
+            latest_commitment = max(latest_commitment, plant_day)
+            # Replant after harvesting later on the same day. The action spike
+            # is visible in tasks[day] and can make the cohort infeasible.
+            plant_day = harvest_day
+    return {
+        "seed_orders": seed_orders, "inbound": inbound,
+        "consumption": consumption, "tasks": tasks,
+        "production": production, "fertilizer_unused": fert_remaining,
+        "latest_commitment_day": latest_commitment,
+    }
+
+
+def _mean_field_shop_schedule(season_days=30):
+    """Deterministic nominal unlock path; not a claim about a realized seed."""
+    shops = list(SHOPS)
+    return {day: shops[:unlocked_instance_count(day)] for day in range(season_days)}
+
+
+def _timeline_score(params, crop_tiles, opp_intervals=None):
+    schedule = _candidate_schedule(crop_tiles, params.get("fert_buy", 0))
+    day_orders = {}
+    produced = sorted(schedule["production"])
+    for day in range(30):
+        turns = []
+        for hour in range(24):
+            queue = [] if hour == 0 else [["SELL", crop, 8] for crop in produced]
+            if hour == 0:
+                if day == 0:
+                    queue.extend([["BUY_LAND"] for _ in range(max(0, int(params.get("buy_land", 0))))])
+                    wheat = max(0, int(params.get("wheat_buy", 0)))
+                    fert = max(0, int(params.get("fert_buy", 0)))
+                    if wheat:
+                        queue.append(["BUY_PRODUCT", "WHEAT", wheat])
+                    if fert:
+                        queue.append(["BUY_PRODUCT", "FERTILIZER", fert])
+                queue.extend([["HIRE"] for _ in range(max(0, int(params.get("hands", 0))))])
+            if hour == 1:
+                queue.extend(schedule["seed_orders"].get(day, ()))
+            turns.append(queue)
+        day_orders[day] = turns
+
+    initial_market = {item: data["I0"] for item, data in _MARKET.items()}
+    if opp_intervals:
+        for item, lv in opp_intervals.items():
+            if item not in initial_market:
+                continue
+            buy = lv.value.get("Q_buy_opp", (0, 0))
+            sell = lv.value.get("Q_sell_opp", (0, 0))
+            net_buy = int((buy[0] + buy[1] - sell[0] - sell[1]) / 2)
+            initial_market[item] -= net_buy
+
+    turn_inbound = {}
+    for day, goods in schedule["inbound"].items():
+        hours = [{} for _ in range(24)]
+        for item, quantity in goods.items():
+            base, extra = divmod(int(quantity), 24)
+            for hour in range(24):
+                amount = base + (1 if hour < extra else 0)
+                if amount:
+                    hours[hour][item] = amount
+        turn_inbound[day] = hours
+    ledger = day_indexed_ledger(
+        market_inventory=initial_market,
+        day_orders=day_orders,
+        turn_inbound=turn_inbound,
+        day_consumption={d: goods for d, goods in schedule["consumption"].items() if goods},
+        day_shops=_mean_field_shop_schedule(),
+    )
+    hands = max(0, int(params.get("hands", 0)))
+    route_days = [route_bounds(task_count, 1 + hands, 0.510)
+                  for task_count in schedule["tasks"]]
+    # HIRE is processed after unit actions at hour 0, so each new hand has 23
+    # usable turns that day; only the farmer has all 24.
+    capacity = 24 + 23 * hands
+    route_violations = [day for day, bounds in enumerate(route_days)
+                        if bounds["nominal"] > capacity]
+    buy_failures = [failure for failure in ledger["failed_orders"]
+                    if failure.get("op") != "SELL"]
+    violations = []
+    if buy_failures:
+        violations.append("cash_or_order_execution")
+    if ledger["overflow"]:
+        violations.append("shed_capacity")
+    if route_violations:
+        violations.append("nominal_route_capacity")
+    max_orders = max((len(queue) for turns in day_orders.values() for queue in turns),
+                     default=0)
+    return ledger, schedule, route_days, route_violations, violations, max_orders
+
+
+def _fast_score_candidate(c):
+    """Cheap online fallback; the detailed timeline is offline-only."""
+    p = c.params
+    tiles = sum(int(v) for v in p.get("crops", {}).values())
+    land = max(0, int(p.get("buy_land", 0)))
+    revenue = 0.0
+    actions = 0
+    for crop, n in p.get("crops", {}).items():
+        if crop not in CROPS:
+            continue
+        qty = crop_season_quantity(crop, int(n), fertilized=False)
+        path = crop_sale_price_path(crop, qty)
+        revenue += sum(path.value["path"]) if path else 0.0
+        actions += max(1, int(n))
+    cost = sum(LAND_PRICES[:land]) + 30 * _hand_cost(p.get("hands", 0))
+    return {"binding_constraint": "online-proxy", "constraint_slack": {},
+            "clearable_revenue": revenue,
+            "clearable_revenue_per_tile": revenue / max(1, tiles),
+            "clearable_revenue_per_action": revenue / max(1, actions),
+            "shared_procurement_cost_path": {}, "terminal_value": revenue - cost,
+            "terminal_balance": STARTING_MONEY + revenue - cost,
+            "min_cash_balance": STARTING_MONEY - cost,
+            "cash_path": [], "daily_sales": revenue,
+            "shed_peak": 0, "shed_overflow": 0, "lifetime_production": 0,
+            "sale_timing_value_gap": 0, "latest_commitment_day": 1,
+            "route_days": [], "route_violation_days": [], "feasible": True,
+            "violations": [], "uncertain": ["online_proxy"],
+            "ledger_schema_version": 1}
+
+
+def score_candidate(c, opp_intervals=None, detailed=True):
     """MODELING 3.6 / BLUEPRINT E4: deterministic ledger clearable-value estimate
     + binding_constraint + shared procurement cost path. NOT a live reward.
 
@@ -184,64 +368,37 @@ def score_candidate(c, opp_intervals=None):
     red line 2 / MODELING 3.5). Animal-carrying candidates are pruned upstream in
     param_grid before this is ever called.
     """
+    if not detailed:
+        return _fast_score_candidate(c)
     p = c.params
-    revenue, actions, seed_cost = 0.0, 0, 0.0
     n_land = max(0, int(p.get("buy_land", 0)))
     crop_tiles = dict(p.get("crops", {}))
     crop_tiles["WHEAT"] = crop_tiles.get("WHEAT", 0) + n_land * TILES_PER_QUADRANT
-    fert_remaining = max(0, int(p.get("fert_buy", 0)))
-    production = {}
-    for crop, n in crop_tiles.items():
-        spec = CROPS.get(crop)
-        if not spec or n <= 0:
-            continue
-        if spec.get("ongoing"):
-            cycles = 1
-            base_qty = n * spec["max_yield"]
-            seed_cost += n * spec["seed"]
-            actions += n * (1 + spec["max_yield"] + spec["first_yield_day"])
-        else:
-            cycles = max(0, 30 // crop_cycle_days(crop))
-            base_qty = n * cycles * crop_yield(crop, fertilized=False)
-            seed_cost += n * cycles * spec["seed"]
-            actions += n * cycles * (crop_cycle_days(crop) + 2)
-        # One fertilizer application covers one crop-cycle opportunity.  It
-        # cannot fertilize every tile merely because ``fert_buy > 0``.
-        delta = max(0, crop_yield(crop, fertilized=True)
-                    - crop_yield(crop, fertilized=False))
-        opportunities = n * cycles
-        used = min(fert_remaining, opportunities) if delta else 0
-        fert_remaining -= used
-        actions += used
-        production[crop] = base_qty + used * delta
-
-    # Town demand improves later quotes but never caps volume.  Until a full
-    # sale schedule is represented, integrate the conservative no-recovery SELL
-    # path once per product (not once per land tranche).
-    for crop, qty in production.items():
-        path = crop_sale_price_path(crop, int(qty))
-        revenue += sum(path.value["path"]) if path else 0.0
-
+    ledger, schedule, route_days, route_violations, violations, max_orders = _timeline_score(
+        p, crop_tiles, opp_intervals=opp_intervals,
+    )
+    production = schedule["production"]
     lifetime_production = sum(production.values())
-    land_cost = sum(LAND_PRICES[:n_land])
-    cost = seed_cost + land_cost
-    cost += 30 * _hand_cost(p.get("hands", 0))
-    wheat_buy = p.get("wheat_buy", 0)
-    if wheat_buy:
-        cost += sum(wheat_price_path(wheat_buy).value["path"])
-    fert_buy = p.get("fert_buy", 0)
-    if fert_buy:
-        cost += sum(crop_price_path("FERTILIZER", fert_buy).value["path"])
-    terminal_value = revenue - cost
-    # "land" = board tiles used (max 100); distinct from shed_peak (lifetime
-    # units produced), which is NOT a simultaneous-inventory bound. Land is the
-    # real capacity that E5 (BUY_LAND) can relax.
+    actions = sum(schedule["tasks"])
+    revenue = ledger["sales_revenue"]
+    terminal_balance = ledger["terminal_cash"][0]
+    terminal_value = terminal_balance - STARTING_MONEY
     tiles_used = sum(crop_tiles.values())
-    slack = {"action": 4000 - actions, "land": 100 - tiles_used,
-             "market": 7200 - len(p.get("crops", {})),
-             "cash": STARTING_MONEY - cost}
-
-    binding = min(slack, key=lambda k: slack[k])
+    route_slack = min(24 + 23 * max(0, int(p.get("hands", 0))) - day["nominal"]
+                      for day in route_days)
+    slack = {"action": route_slack, "land": 100 - tiles_used,
+             "market": 10 - max_orders,
+             "cash": ledger["min_cash"],
+             "shed": SHED_CAPACITY - ledger["shed_peak"]}
+    capacity = 24 + 23 * max(0, int(p.get("hands", 0)))
+    normalized = {
+        "action": slack["action"] / max(1, capacity),
+        "land": slack["land"] / 100,
+        "market": slack["market"] / 10,
+        "cash": slack["cash"] / STARTING_MONEY,
+        "shed": slack["shed"] / SHED_CAPACITY,
+    }
+    binding = min(normalized, key=lambda k: normalized[k])
     shared = {}
     # Opponent net BUY per product, in units removed from shared market
     # inventory. Captured here so our OWN procurement paths below can start from
@@ -264,6 +421,8 @@ def score_candidate(c, opp_intervals=None):
             if path is None:
                 continue
             shared[prod] = path.value["path"]
+    wheat_buy = p.get("wheat_buy", 0)
+    fert_buy = p.get("fert_buy", 0)
     # Our own procurement is priced from the opponent-adjusted inventory: MERGE
     # both signals rather than letting our own quantity overwrite the opponent
     # one (the overwrite silently dropped the opponent path in exactly the case
@@ -275,12 +434,24 @@ def score_candidate(c, opp_intervals=None):
         i0 = _MARKET.get("FERTILIZER", {}).get("I0", 0) - opp_net_buy.get("FERTILIZER", 0)
         fp = crop_price_path("FERTILIZER", fert_buy, I0=i0)
         shared["FERTILIZER"] = fp.value["path"] if fp is not None else []
-    return {"binding_constraint": binding, "clearable_revenue": revenue,
+    concentrated = 0
+    for crop, qty in production.items():
+        path = crop_sale_price_path(crop, int(qty))
+        concentrated += sum(path.value["path"]) if path else 0
+    return {"binding_constraint": binding, "constraint_slack": slack,
+            "clearable_revenue": revenue,
             "clearable_revenue_per_tile": revenue / max(1, tiles_used),
             "clearable_revenue_per_action": revenue / max(1, actions),
             "shared_procurement_cost_path": shared, "terminal_value": terminal_value,
-            # Backward-compatible field name; this is a lifetime-production
-            # upper bound until the day-indexed shed simulation lands.
-            "shed_peak": lifetime_production,
+            "terminal_balance": terminal_balance,
+            "min_cash_balance": ledger["min_cash"],
+            "cash_path": [row["cash"][0] for row in ledger["days"]],
+            "daily_sales": ledger["sales_revenue"],
+            "shed_peak": ledger["shed_peak"], "shed_overflow": ledger["overflow"],
             "lifetime_production": lifetime_production,
-            "latest_commitment_day": p.get("latest_commitment_day", 1)}
+            "sale_timing_value_gap": revenue - concentrated,
+            "latest_commitment_day": schedule["latest_commitment_day"],
+            "route_days": route_days, "route_violation_days": route_violations,
+            "feasible": not violations, "violations": violations,
+            "uncertain": ["realized_shop_unlocks", "weed_workload", "task_geometry"],
+            "ledger_schema_version": ledger["schema_version"]}

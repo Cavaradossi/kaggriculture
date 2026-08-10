@@ -43,8 +43,13 @@ def test_scoring_table_has_required_fields():
     for field in ("binding_constraint", "clearable_revenue",
                   "clearable_revenue_per_tile", "clearable_revenue_per_action",
                   "shared_procurement_cost_path", "terminal_value",
-                  "shed_peak", "latest_commitment_day"):
+                  "shed_peak", "latest_commitment_day", "min_cash_balance",
+                  "cash_path", "sale_timing_value_gap", "route_days",
+                  "constraint_slack", "feasible", "ledger_schema_version"):
         assert field in s
+    assert s["feasible"] is True
+    assert s["shed_overflow"] == 0
+    assert not s["route_violation_days"]
 
 
 def test_winner_is_max_terminal_value():

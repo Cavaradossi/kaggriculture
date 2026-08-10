@@ -2,7 +2,7 @@
 
 from kaggle_environments.envs.kaggriculture import kaggriculture as official
 
-from src.agent.ledger.core import crop_cycle_days, crop_yield
+from src.agent.ledger.core import _candidate_schedule, crop_cycle_days, crop_yield
 from src.agent.lib.prices import price_for, price_path, sale_price_path
 
 
@@ -18,7 +18,7 @@ def test_buy_and_sell_paths_move_inventory_in_opposite_directions():
     for item, params in official.MARKET_PARAMS.items():
         i0 = params["I0"]
         assert price_path(item, 32) == [
-            official.market_price(item, i0 - k) for k in range(32)
+            official.market_price(item, i0 - k) for k in range(1, 33)
         ]
         assert sale_price_path(item, 32) == [
             official.market_price(item, i0 + k) for k in range(32)
@@ -48,3 +48,23 @@ def test_crop_yield_and_cycle_match_official_interpreter():
     assert crop_cycle_days("WHEAT") == 5
     assert crop_cycle_days("CARROT") == 4
     assert crop_cycle_days("MELON") == 11  # reaches cap at age 10, before max age 12
+
+
+def test_replant_schedule_uses_same_day_harvest_then_plant_cadence():
+    """Lifecycle length and repeated-cohort start interval are not synonyms."""
+    schedule = _candidate_schedule({"WHEAT": 1, "CARROT": 1}, fert_buy=0)
+    wheat_days = [day for day, goods in schedule["inbound"].items()
+                  if goods.get("WHEAT")]
+    carrot_days = [day for day, goods in schedule["inbound"].items()
+                   if goods.get("CARROT")]
+    assert wheat_days[:3] == [4, 8, 12]
+    assert carrot_days[:3] == [3, 6, 9]
+
+    tile = official._new_plant("WHEAT", day=0, turns_per_day=24)
+    farm = {"farmer": [0, 0], "hands": [], "tiles": [[tile]]}
+    private = {"inventories": [{}], "seeds": {"WHEAT": 1}, "shed": {}}
+    for day in (2, 3, 4):
+        official._apply_unit_action(farm, private, 0, ["WATER"], 1, day, 24, 100)
+    official._apply_unit_action(farm, private, 0, ["HARVEST"], 1, 4, 24, 100)
+    official._apply_unit_action(farm, private, 0, ["PLANT", "WHEAT"], 1, 4, 24, 100)
+    assert farm["tiles"][0][0]["planted_day"] == 4

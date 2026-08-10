@@ -5,7 +5,7 @@ recomputing the same ~300-element marginal price path ~800k times during the E4
 grid search). Speed is worthless if the numbers moved, so every test here pins
 the cached result against the naive expression it replaced:
 
-    [price_for(item, I0 - k) for k in range(q)]
+    [price_for(item, I0 - k) for k in range(1, q + 1)]
 
 The cache is a mutable module global, so the aliasing and bounding properties are
 pinned too -- a caller mutating a returned path must not be able to poison the
@@ -22,7 +22,7 @@ ITEMS = sorted(_MARKET)
 
 def _naive(item, q, I0=None):
     origin = _MARKET[item]["I0"] if I0 is None else I0
-    return [price_for(item, origin - k) for k in range(max(0, int(q)))]
+    return [price_for(item, origin - k) for k in range(1, max(0, int(q)) + 1)]
 
 
 @pytest.fixture(autouse=True)

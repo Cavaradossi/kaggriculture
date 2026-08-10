@@ -42,8 +42,11 @@ def test_e5_live_route_cost_guard_prefers_one_extra_quadrant(monkeypatch):
     for cap in (1, 2):
         with monkeypatch.context() as m:
             m.setattr(planner, "ANIMAL_MAX_EXTRA_LAND", cap)
-            planner._WINNER_CACHE = None
             reset_sessions()
+            # Force the upstream target to request two quadrants so this test
+            # changes the cap itself; the production fallback now correctly
+            # freezes the promoted one-land winner.
+            planner._WINNER_CACHE = 2
             env = make("kaggriculture", configuration={"seed": 0})
             env.run([agent, "pass"])
             rewards[cap] = env.state[0].reward

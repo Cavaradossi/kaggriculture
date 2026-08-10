@@ -31,7 +31,7 @@ _WINNER_CACHE = None
 #: real search has ever run. It is NOT a second source of truth:
 #: ``test_degrade.py`` fails if the live grid winner ever drifts away from it,
 #: so the fallback cannot quietly go stale.
-FALLBACK_BUY_LAND = 2
+FALLBACK_BUY_LAND = 1
 
 def _load_animal_cfg():
     # Delegates to the layer-0 budget loader (single parse + cache).
@@ -50,7 +50,7 @@ def _land_winner_buy(allow_rescore=True):
         return _WINNER_CACHE
     if not allow_rescore:
         return FALLBACK_BUY_LAND
-    w = build_param_grid().get("winner")
+    w = build_param_grid(detailed=False).get("winner")
     _WINNER_CACHE = w["params"].get("buy_land", 0) if w else 0
     return _WINNER_CACHE
 
