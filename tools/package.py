@@ -122,22 +122,48 @@ def verify_params(root=ROOT):
     return problems
 
 
+# SUB-001. This child must resolve the agent the way Kaggle does, not the way a
+# developer would. `import main; main.agent(...)` is the obvious spelling and it
+# is exactly what let the zero-action submission through: it asks for the
+# function by NAME, whereas kaggle_environments.agent.get_last_callable asks for
+#
+#     [v for v in env.values() if callable(v)][-1]
+#
+# -- the last callable bound at module scope, whatever it happens to be -- and
+# then calls it with `args[: fn.__code__.co_argcount]`. When main.py ended with
+# `print_build_id`, Kaggle selected that, called it with zero arguments, got
+# None back, and the engine substituted the default PASS for all 720 turns. The
+# name-based smoke test stayed green throughout. So: resolve by position, assert
+# the winner really is `agent/2`, and reject the default action as a result.
+_EMPTY_ACTION = {"farmer": ["PASS"], "hands": [], "market": []}
+
 _SMOKE_CHILD = r'''
 import json, os, sys
 sys.path.insert(0, os.getcwd())
 obs = json.load(open(sys.argv[1]))
 cfg = json.load(open(sys.argv[2]))
-import main
-a = main.agent(obs, cfg)
+
+raw = open("main.py").read()
+env = {}
+exec(compile(raw, os.path.abspath("main.py"), "exec"), env)
+callables = [v for v in env.values() if callable(v)]
+sel = callables[-1] if callables else None
+name = getattr(sel, "__name__", None)
+argcount = getattr(getattr(sel, "__code__", None), "co_argcount", None)
+
+a = sel(*[obs, cfg][:argcount]) if sel is not None and argcount is not None else None
 ok = isinstance(a, dict) and set(("farmer", "hands", "market")) <= set(a)
+empty = a == {"farmer": ["PASS"], "hands": [], "market": []}
 ext = [m for m in sys.modules.values()
        if getattr(m, "__file__", None)
        and not m.__file__.startswith(sys.prefix)
        and not m.__file__.startswith(os.getcwd())
        and "lib/python" not in m.__file__]
-print("{marker}" + json.dumps({{"ok": bool(ok), "keys": sorted(a) if isinstance(a, dict) else None,
-                               "outside": [m.__file__ for m in ext]}}))
-'''.replace("{marker}", SMOKE_MARKER).replace("{{", "{").replace("}}", "}")
+print("__MARKER__" + json.dumps({"ok": bool(ok), "selected": name, "argcount": argcount,
+                                 "empty": bool(empty),
+                                 "keys": sorted(a) if isinstance(a, dict) else None,
+                                 "outside": [m.__file__ for m in ext]}))
+'''.replace("__MARKER__", SMOKE_MARKER)
 
 
 def smoke(archive, observation, configuration, python=None, no_site=True):
@@ -208,11 +234,29 @@ def main():
     cfg = json.loads(json.dumps(env.configuration))
     res = smoke(args.out, obs, cfg)
     print("smoke (-S, empty dir) : ok=%s keys=%s" % (res["ok"], res["keys"]))
+    print("kaggle-selected callable : %s/%s" % (res["selected"], res["argcount"]))
     if res["outside"]:
         print("FAIL: modules loaded from outside the package: %s" % res["outside"])
         return 1
+    # SUB-001: Kaggle takes the LAST callable in main.py's globals and truncates
+    # the args to its co_argcount. Anything other than `agent` taking exactly
+    # (observation, configuration) means the submission will run something else.
+    if res["selected"] != "agent" or res["argcount"] != 2:
+        print("FAIL: Kaggle would call %r with %s arg(s), not agent(observation, "
+              "configuration). `agent` must be the LAST callable bound in main.py."
+              % (res["selected"], res["argcount"]))
+        return 1
     if not res["ok"]:
         print("FAIL: packaged agent did not return a valid action")
+        return 1
+    # A schema-valid action is not enough: the engine's default PASS is also
+    # schema-valid, which is precisely how 720 no-op turns scored as a green
+    # package. On a fresh board the agent has money and empty land, so a
+    # do-nothing first turn means the pipeline is not actually running.
+    if res["empty"]:
+        print("FAIL: packaged agent returned the default PASS action on step 0 "
+              "(farmer PASS, no hands, no market). This is the zero-action "
+              "signature -- the agent pipeline is not running.")
         return 1
     print("PACKAGE OK")
     return 0

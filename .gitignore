@@ -5,3 +5,6 @@ __pycache__/
 docs/generated/
 # submission artifact, rebuilt from the working tree by tools/package.py
 sub.tar.gz
+# Raw Kaggle episode dumps (~13 MB each). Downloaded ad hoc for diagnosis; the
+# durable slice lives in tests/fixtures/server_obs_step0.json instead.
+replay/
