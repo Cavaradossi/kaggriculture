@@ -1,7 +1,7 @@
 # Kaggriculture 赛事初探
 
 > 文档作者：OpenAI Codex（GPT-5）  
-> 调研日期：2026-08-04（Asia/Shanghai）；机制刷新复核：2026-08-06  
+> 调研日期：2026-08-04（Asia/Shanghai）；机制刷新复核：2026-08-06；页面信息复核：2026-08-10
 > 赛事主页：<https://www.kaggle.com/competitions/kaggriculture>  
 > 文档定位：供后续 coding agent 快速建立完整赛事上下文。本文优先记录官方页面与 Kaggle Staff 信息；社区发现会明确标为“待实测”。
 > 本轮正式本地基线：PyPI `kaggle-environments==1.32.6`；wheel 内 `kaggriculture.py` SHA-256 为 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`。该内容与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394，2026-08-07 16:42 UTC）逐字节一致。已用该 wheel 创建环境并完成双 `PASS` 720 回合冒烟；线上后台是否部署同一构建仍须由 replay/提交产物确认。
@@ -23,13 +23,14 @@ Kaggriculture 不是传统的表格预测赛，而是 Kaggle Featured Simulation
 
 1 秒的逐回合时限会直接约束技术路线：不适合在 720 个回合中反复运行深度搜索、重型 MCTS 或大模型推理。优先采用规则策略、轻量前瞻、增量状态维护、跨回合计划缓存，并为最坏路径设置硬性时间预算。
 
-2026-08-04 再次复核时，比赛页面显示约 4,235 entrants、1,038 participants、1,010 teams、1,822 submissions；这些数字会持续变化。
+参赛人数、团队数和提交数增长很快，应以比赛主页实时显示为准；历史快照只适合观察比赛热度，不应作为稳定赛事参数维护。
 
 ## 2. 基本信息与时间线
 
 | 项目 | 内容 |
 |---|---|
-| 主办方 | Kaggle |
+| 赛事赞助方 | Google LLC |
+| 承办平台 / Competition Host | Kaggle |
 | 类型 | Featured Simulation Competition |
 | 总奖金 | USD 50,000 |
 | 奖励结构 | 第 1 至第 10 名各 USD 5,000 |
@@ -97,8 +98,8 @@ Evaluation 页面没有公开 rating 的数值初始值、内部更新系数、`
 |---|---:|---:|---:|---:|---:|---|---:|---:|
 | Wheat | 一次性 | 10 | 25 | 2 天 | 4 天 | 无 | 6 | 1 |
 | Carrot | 一次性 | 20 | 35 | 2 天 | 3 天 | 无 | 4 | 1 |
-| Tomato | 持续 | 50 | 60 | 8 天 | N/A | 每天 | 4 | 1 |
-| Strawberry | 持续 | 100 | 120 | 10 天 | N/A | 隔天 | 4 | 1 |
+| Tomato | 持续 | 50 | 60 | 8 天 | 11 天 | 每天，共 4 次 | 4 | 1 |
+| Strawberry | 持续 | 100 | 120 | 10 天 | 16 天 | 隔天，共 4 次 | 4 | 1 |
 | Melon | 一次性 | 80 | 250 | 10 天 | 10 天达到 cap | 无 | 6 | 1 |
 | Goose / Egg | 持续 | 300 | 50 | 4 天 | N/A | 每天 | 4 | 1 + 建 coop 1 |
 | Cow / Milk | 持续 | 400 | 160 | 8 天 | N/A | 每两天 | 6 | 1 + 建 pasture 1 |
@@ -336,6 +337,7 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 ### 11.4 获奖许可与复现义务
 
 - Winner License Type 为 CC-BY 4.0；获奖 submission 及其生成源码需要按规则授予 Sponsor 相应许可。
+- CC-BY 4.0 通常用于作品许可，并不是 OSI 批准的软件许可证，而 Rules 正文又包含 OSI-approved license 的模板化表述。潜在获奖者在确定代码仓库许可证和交付方式前，应向 Kaggle/主办方确认具体口径，不应自行把获奖代码简单标成某个软件许可证。
 - 商业通用软件、以及许可证不兼容的输入数据/预训练模型存在规则列明的例外，但必须如实识别并说明获取方式和复现参数。
 - 潜在获奖者需提供可复现的方法说明，可能包括架构、预处理、损失、训练细节、超参数、完整代码仓库和详细运行说明。
 - Sponsor 可要求通过录制电话或 panel 讨论结果，并要求签署资格、许可、免责声明和税务文件。
@@ -371,12 +373,12 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 
 ### 13.1 Competition Data
 
-2026-08-04 初次快照显示 2 个文件、约 34.97 kB、Apache 2.0；官方随后更新了正文，因此该大小不再作为当前版本标识，施工前必须重新下载并记录文件哈希：
+2026-08-10 页面快照显示 2 个文件、约 39.43 kB、Apache 2.0。文件大小会随官方更新变化，不应作为长期版本标识；施工前必须重新下载并记录文件哈希：
 
 - `AGENTS.md`
-- `kaggriculture/README.md`
+- `README.md`
 
-登录并接受规则后已读取两份正文。`kaggriculture/README.md` 是完整游戏规则、价格函数、城镇需求和结算顺序；`AGENTS.md` 是面向 agent 作者的入门规范，明确了 observation/action 协议、本地测试、CLI、打包、回放与日志流程。本文第 4 至第 10 节已吸收其关键内容。
+登录并接受规则后已读取两份正文。`README.md` 是完整游戏规则、价格函数、城镇需求和结算顺序；`AGENTS.md` 是面向 agent 作者的入门规范，明确了 observation/action 协议、本地测试、CLI、打包、回放与日志流程。本文第 4 至第 10 节已吸收其关键内容。
 
 ```bash
 kaggle competitions download kaggriculture -p kaggriculture-data
@@ -391,6 +393,10 @@ kaggle competitions download kaggriculture -p kaggriculture-data
 - 热门讨论已集中在：官方 environment差异、hand 卡在锁地、共享市场对手作用、melon 价格崩溃、episode/replay 分析。
 
 不要盲目复制公开 notebook。其 score 是动态匹配结果，且可能依赖当时对手池；应抽取机制、做消融，并在本地对多种 opponent/seed 评测。
+
+### 13.3 动态排行榜快照
+
+2026-08-10 未登录页面快照中，榜首 rating 约为 3215.1，前十门槛约为 3096.9。该快照只用于判断当时公开竞争强度，rating 会随持续配对显著变化，不能作为稳定目标值或跨日期实验基准。
 
 ## 14. 本地运行、打包与提交
 
@@ -429,6 +435,7 @@ beginner.run([my_agent, "random"])
 - 多文件需打成 `tar.gz`，并确保 `main.py` 位于压缩包根目录；
 - 线上文件位于 `/kaggle_simulations/agent/`，相对导入必须按此设计；
 - submission 最大 100 MiB；资源约为 8 GiB HDD、6.5 GiB RAM、1.6 vCPU。
+- 最终截止前不要用未经充分本地验证和线上回放检查的实验版本覆盖最近两个 submission 槽位；Evaluation 明确说明 latest 2 会被跟踪并用于最终评测。
 
 ```bash
 kaggle competitions submit kaggriculture -f main.py -m "baseline v1"
@@ -484,11 +491,10 @@ kaggle competitions leaderboard kaggriculture -s
 
 登录授权已经确认 Rules 页和 Competition Data 正文。以下动态信息或实现行为仍未核实：
 
-- 登录后排行榜的完整队名与实时分数；
 - Daily Top Episodes Dataset 的字段和使用许可；
-- 当前 PyPI 环境版本是否已经修复第 12 节差异；
 - Rules 中通用资格限制对当前参赛者个人情况的适用性；
-- 页面文档、下载 kit 和当前 PyPI wheel 是否完全同版本。
+- Kaggle 线上评测后端是否部署与本地 `kaggle-environments==1.32.6` 完全相同的环境构建；仍需通过 submission replay 与日志验证。
+- 页面文档、下载 kit、本地 PyPI wheel 和线上评测后端是否完全同版本。
 
 下载官方 kit 后，下一位 agent 应按此顺序推进：
 
