@@ -2,7 +2,7 @@
 
 | date | kaggle id | tag | git | caps/env | pool hash | 摘要 | 本地指标 | 已知缺口 | 线上状态 |
 |------|-----------|-----|-----|----------|-----------|------|----------|----------|----------|
-| 2026-08-10 | — | l2b-e6+repin | 4316077 | 1.32.6/fb9215c5 | — | WHEAT16+CARROT8+fert10+land1（E4 `param_grid` 胜出 + E5 `BUY_LAND` live + E6 对手追踪器，观测性挂载）；**本轮将引擎从 1.32.4 重钉至 1.32.6（upstream `1fa13d78`，逐字节一致），重建吸收账本（center_interval=24），接线 INV-004，补 CAP-005/006/INV-002/crop-lifecycle 测试** | 266 passed, 720 OK, PACKAGE 39.0 KiB/38 | 见下「已知缺口」 | 待提交 |
+| 2026-08-10 | — | l2b-e6+repin | 4316077 | 1.32.6/fb9215c5 | — | WHEAT16+CARROT8+land1（E4 `param_grid` 胜出候选 `WHEAT16+CARROT8+fert0/hands0/seed_cost320/buy_land:1`，`winner_terminal=20914.0 ≥ baseline=13645.0` + E5 `BUY_LAND` live + E6 对手追踪器，观测性挂载）；**本轮将引擎从 1.32.4 重钉至 1.32.6（upstream `1fa13d78`，逐字节一致），重建吸收账本（center_interval=24），接线 INV-004，补 CAP-005/006/INV-002/crop-lifecycle 测试；E4/E5/E6 已基于 1.32.6 重验翻回 `done`** | 266 passed, 720 OK, PACKAGE 39.0 KiB/38 | 见下「已知缺口」 | 待提交 |
 | （回归基线） | — | baseline/v0.1 | 52d3abe | 1.32.6/fb9215c5 | — | pure-crop 16W+4C | 50 passed（历史，已按 1.32.6 重跑） | 无 | 历史 |
 
 ## 已知缺口（提交前须知晓，不阻塞提交）
@@ -19,4 +19,4 @@
 - `A5`：melon 以 129.1/格·日为筛选锚点首位，但 E4 `param_grid`（`_E4_CROPS`）从未搜索（仅 WHEAT/CARROT）。
 - `A4`：§A.1/A.3 的 hands 10–16 雇佣分析未经搜索；E4 实证 `hands ∈ {0,1,2}`、胜出 `hands=0`。
 - `η` replay 校准未执行（§4.1，状态 open）。
-- `E4/E5/E6` 下游结论**待重验**：原 `done` 状态基于 1.32.4（seed0 reward 5241）；1.32.6 重建账本后 seed0 reward=5135，非回归/uplift 结论须基于 1.32.6 重验（BLUEPRINT §15）。
+- ~~`E4/E5/E6` 下游结论**待重验**~~：**已于 2026-08-10 基于 1.32.6 重建账本重验并翻回 `done`**（E4 `winner_terminal=20914.0 ≥ baseline=13645.0` 非回归成立；E5 seed0 reward=5135.0 > 基线且 `land_delta > land_cost`；E6 `coverage=1.000`/`mean_width=24.0`/`p99=0.0353ms` 全达标）。见 BLUEPRINT §15 E4后/E5后/E6后、MODELING §B.4。

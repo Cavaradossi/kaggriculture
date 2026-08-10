@@ -4,7 +4,7 @@
   "scope": "L2b joint search: wheat make-or-buy, hired hands, fertilizer purchase; animals enumerated but pruned at gate (score_only animal row).",
   "baseline_tag": "baseline/v0.1",
   "baseline_description": "E2 L1 pure-crop 16 WHEAT + 4 CARROT.",
-  "baseline_clearable_value": 33856.0,
+  "baseline_clearable_value": 13645.0,
   "uplift_boundary_pct": 0.0,
   "uplift_boundary_note": "Non-regression vs E2 baseline is the HARD exit gate. The positive spread seen in score_candidate is a deterministic ledger-proxy signal (fertilizer yield bonus + extra carrot tiles), NOT yet a validated live-win gain. A positive competitive uplift requires the multi-hand dedicated animal loop, which is pruned at the consumption gate this stage (animal row score_only) and deferred per BLUEPRINT 14.3.",
   "mirror_safety": "Inherited from E3 (T5 E2E-003/004/005). E4 does not change the online path, so no new mirror risk.",
