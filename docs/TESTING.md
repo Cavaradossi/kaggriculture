@@ -198,6 +198,8 @@
 | `SCH-008` | 事件触发切换但新 archetype capability 不满足 | prune 后留在旧可行计划或 fallback。 | 【证据: design（agent 调度；待 agent 测试）】 |
 | `SCH-009` | planner 抛异常、超时、返回半成品/非法动作 | safety 返回 cached feasible action；无缓存则 PASS。 | 【证据: design（agent 安全层；待 agent 测试）】 |
 | `SCH-010` | cached plan 与最新状态漂移 | 每回合轻量校验；失效任务局部删除，不盲执行。 | 【证据: design（agent 调度；待 agent 测试）】 |
+| `SCH-011` | 多单位 FEED/PLACE/PICKUP 与私有背包不匹配 | 任务只分配给实际持有对应物品的单位；当前 wheel 无背包容量上限，携带其它货不构成不可分配。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py` + `CAP_UNIT_INVENTORY_CAP`】 |
+| `SCH-012` | legacy/greedy/Hungarian 或 E6 开关的实验结果与生产默认漂移 | 版本化结果文件的 decision 必须与 `ROUTING_MODE` / land cap / E6 默认一致。 | 【证据: implemented `tests/t6_stress/test_experiment_decisions.py`】 |
 | `END-001` | step 718/719 背包有货、shed 有/无空间 | day 29 禁止新增无法再经日终入 shed 的收获。 | 【证据: implemented `tests/t4_e2e/test_terminal.py::test_end001_final_day_does_not_create_unshippable_backpack_inventory`】 |
 | `END-002` | 最终回合 shed 多产品且订单种类 9/10/11 | Top-10 选择最大可清算价值，未入选货价值为 0。 | 【证据: partially implemented；9 类正式产品不超过 10 槽的全清算已覆盖，11 类合成输入仍待 safety 单测】 |
 | `END-003` | 最终销售价格为 1 | 仍出售，严格优于持有归零。 | 【证据: implemented `tests/t4_e2e/test_terminal.py::test_end002_end003_liquidate_all_shed_products_even_at_price_floor`】 |

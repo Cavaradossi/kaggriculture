@@ -41,15 +41,17 @@ args = args[: agent.__code__.co_argcount]              # agent.py:153/172
 - `CAP-005` / `CAP-006`：已补测试（`tests/t3_consumption/test_consumption.py` cap005/cap006），版本特定哈希匹配与 schema 损坏 fail-closed 均覆盖。
 - `INV-002`（Top-10 市场截断 `MAX_MARKET_ORDERS=10`）：已接线（`market_planner.py:170`）并覆盖（`tests/t0_contract/test_schema.py`）。
 - `tools/ledger/build.py`：经证据关闭——`budget.json` 无 size-cap 键、代码中无 pack 依赖、既有 `LEDGER_SHA8` 用源码树哈希已满足版本治理，无需新建序列化（BLUEPRINT §7）。
+- `E4`（2026-08-11）：`1 cow + 4 sheep` 经 quota 重建进入与作物相同的逐回合 cash/task/feed/fertilizer/product 时间线；972 候选中 33 feasible，动物候选胜出。名义 67,692 仅是 mean-field 可行性分数，不是 live reward 预测。
+- `E5`（2026-08-11）：cap 0/1 × 10 seeds × 玩家换位 × reactive cap-1 champion 共 40 局；cap1 平均 reward +1,029.2、margin +1,873.75，关闭并冻结生产上限 1。
+- `E6` 消融（2026-08-11）：修复上一日区间跨 day boundary 丢失后完成 84 局。`12/*` 与 off 无可观测差异，`6/5` 在 pressure replay 上 seed-dependent；消费者拒绝晋级并默认关闭，tracker 继续观测。
+- 在线匹配（2026-08-11）：接入真实任务与每单位 FEED/PLACE/PICKUP 背包兼容，完成 constrained greedy/Hungarian reward A/B；二者均未过门禁，生产继续 `legacy`。
 
 ### 仍开放
 - **`PERF-GAP`（仍开放）**：本轮引入冻结 cow+4 sheep fertilizer 融资开局并修复多单位调度；最终本地对 PASS seeds 0/1/2 为 `25282/25286/17915`，exact self-play 为 `17754:16833 / 16659:16659 / 17317:17317`。已消除 4555 的主要结构性退化，但仍显著低于高分 replay 的 70k–100k，后半程路线/配比仍是主缺口。
 - ~~`INV-011` / `LED-001`~~：已新增针对官方解释器的 9 产品价格曲线、BUY/SELL 方向和作物生命周期差分测试。
 - ~~`E2E-003` / `E2E-004`~~：已改为真正 exact self-play、少 1 melon seed 的 live 参数扰动，并加入冻结高分 opening 对手。
 - `A5`：melon 以 129.1/格·日为筛选锚点首位，但 E4 `param_grid`（`_E4_CROPS`）从未搜索（仅 WHEAT/CARROT）。
-- `A4`：§A.1/A.3 的 hands 10–16 雇佣分析仍未经搜索；重开的 crop-only E4 实证仅覆盖 `hands ∈ {4,6,8}`、胜出 `hands=8`，且尚未晋级 live 动物策略。
+- `A4`：§A.1/A.3 的 hands 10–16 雇佣分析仍未经搜索；统一 E4 只覆盖 `hands ∈ {4,6,8}`，动物 winner 为 4 hands，不能外推更大 crew。
 - `η` replay 校准未执行（§4.1，状态 open）。
-- `E4` **live promotion 仍开放**：schema v1 时间线已联立逐回合 BUY/SELL/town/cash/shed/Top-10，并完成 972 个 crop-only 候选筛选；动物-fertilizer archetype 尚未进入同一 quota 网格，路线 geometry、weed 和实际商店路径仍属 `uncertain`。
-- `E5` **动态门禁仍开放**：90 局配对消融已稳定排除 cap=2，cap=1 暂为 live champion；cap=0/1 仍须由 reactive 冻结对手或真实 submission replay 做条件性 A/B，开放环 replay 不可充当反事实 oracle。
-- `E6` 守恒标定保留，WHEAT 区间已有 live 消费者，但尚待开关消融。
-- 在线 Hungarian 匹配仅完成 6 场、720 状态的 kernel 离线实验；私有背包兼容、真实任务提取、尾延迟预算和 reward A/B 均未关闭。
+- `ROUTING-GAP`：真实约束与 reward A/B 已完成，但 constrained greedy/Hungarian 均未晋级；后半程 task geometry、weed 路径和 deadline-aware 小窗口流仍开放。
+- `E6-CONSUMER`：消融已关闭且默认 off；尚无通过门禁的阈值/切换量，不能宣称 opponent-aware 策略收益。

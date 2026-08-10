@@ -1,6 +1,6 @@
 # Kaggriculture 工程化方案（Blueprint）
 
-> 对齐真源：MODELING.md / COMPETITION_OVERVIEW.md 机制复核 2026-08-10；TESTING.md 风险目录复核 2026-08-10
+> 对齐真源：MODELING.md / COMPETITION_OVERVIEW.md 机制复核 2026-08-11；TESTING.md 风险目录复核 2026-08-11
 > 版本追踪：E0 冻结时一并记录 MODELING.md / COMPETITION_OVERVIEW.md / TESTING.md 内容哈希与 `kaggriculture.py` 哈希，供 BUILD_ID 反查与防漂移。
 > 适用：单人 + AI coding agent；仅保留技术依赖与门禁，不含开发排期
 > 本地正式基线：PyPI `kaggle-environments==1.32.6`，wheel 内 `kaggriculture.py` SHA-256 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`；与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394）内容逐字节一致。相对 1.32.4 的引擎增量仅 2 个 commit（`0528e46c` LOCKED 访问格可用 shed、`1fa13d78` town 再平衡），其中 `townCenterSellInterval` 默认值 12→24 且 town center 爬坡被删除，属经济量级变化——详见 MODELING B.3。已完成环境创建与 720 回合冒烟；线上后台版本仍须由 replay/提交确认。
@@ -41,9 +41,9 @@ observation
 |---|---|---|
 | `state_parser.py` | observation, env 版本 | 规范化公开/私有状态 |
 | `ledger/core.py` + `ledger/timeline.py` | 状态、候选产量、显式订单/入仓日程、情景、`opponent_intervals` | schema v1 时间线逐回合重放买后报价、同价锁步、town、现金、shed 与 Top-10；组合层输出 `binding_constraint` / `clearable_revenue_per_tile` / `clearable_revenue_per_action` / 各约束松弛量 / 逐日现金路径 / 终局余额 / `sale_timing_value_gap` / `latest_commitment_day`（MODELING §3.6 / §4.3 / §5.1）；路线保留 lower/nominal 界与 `uncertain` 标签 |
-| `opponent_tracker.py` | 公开农场、余额、市场变化 | `WHEAT`/`FERTILIZER` 供给/库存区间；WHEAT 区间已有轻量计划消费者，**非粒子 belief** |
+| `opponent_tracker.py` | 公开农场、余额、市场变化 | `WHEAT`/`FERTILIZER` 供给/库存区间；实验消费者可开关且生产默认关闭，**非粒子 belief** |
 | `planner_day.py` | 账本、`opponent_intervals`、缓存 | 目标/配额/deadline/计划 |
-| `scheduler_turn.py` | 计划、单位、地图 | farmer/hands 单位动作 |
+| `scheduler_turn.py` + `routing.py` | 计划、单位、地图、每单位私有背包 | farmer/hands 单位动作；生产用 legacy，constrained greedy/Hungarian 保留为实验模式 |
 | `market_planner.py` | 配额、库存、订单槽 | ≤10 条订单 |
 | `safety_layer.py` | capability profile、资源 | 合法动作或确定性 fallback |
 
@@ -88,6 +88,7 @@ src/agent/
   archetypes.py              # generate/prune/score/select
   planner_day.py
   scheduler_turn.py
+  routing.py                 # 受背包兼容约束的 greedy/Hungarian 实验 kernel
   market_planner.py
   safety_layer.py
   budget.py                  # 读 params/budget.json (profiling 冻结)
@@ -105,6 +106,10 @@ tools/                       # 均不随包发布
   package.py                 # 打包 + artifact 校验（PKG-001..004）
   perf_baseline.py           # T6 性能基线（PERF-001/002）
   calibrate_opp.py           # E6 对手区间标定报告
+  evaluate_e4.py             # E4 统一时间线结果
+  evaluate_e5.py             # E5 reactive land cap A/B
+  evaluate_e6.py             # E6 threshold/shift 开关消融
+  evaluate_routing_live.py   # 真实任务 routing reward A/B
   smoke720.py                # 720 回合冒烟
   run_episode.py             # 对手矩阵基准（pass/random/starter/自定义 + --seed）
   print_build_id.py          # 线下 BUILD_ID（取 Git SHA，供 SUBMISSIONS.md 记账）
@@ -128,7 +133,7 @@ tests/
   |---|---|
   | 6（最上） | `main.py` / `policy.py` / `l0_starter` |
   | 5 | `safety_layer` |
-  | 4 | `scheduler_turn` / `market_planner` |
+  | 4 | `scheduler_turn` / `routing` / `market_planner` |
   | 3 | `planner_day` / `archetypes` |
   | 2 | `ledger/*` / `opponent_tracker` |
   | 1 | `state_parser` |
@@ -256,8 +261,8 @@ tests/
 | **E2** | E1 | 实现并冻结 L0/L1：跑满 720、0 Error、闭环、终局清算 | 可提交 `tar.gz` + 冻结基线 tag（**E3 起所有竞争回归的对照基线**） | T0/T2/T3/T4 全绿（不卡胜率） |
 | **E3** | 动物三项 + `CAP_ONGOING_FERT_CAP` 已验证，且动物账本行已按固定 `base=1/CARE+1/HARVEST全收` 语义重建为 `ledger-derived` | 最小动物 L2a 闭环 | ≥1 个可跑动物 archetype + 预注册记录 | T5 全绿（无结构性自毁）；相对 E2 冻结基线的竞争回归**不劣化**（预注册边界判定）；未达成则按 §14 回退深品 ± 限量 melon |
 | **E4** | `CAP_TOWN_BOUNDARY` verified 且吸收行已重建为 `ledger-derived` | 整数排程—价格—逐日吸收—动作联立账本；L2b 搜动物/wheat/hand/fertilizer | L2b `param_grid` + 候选账本打分表（含 `binding_constraint` 与共享采购成本路径） | T2 全绿；**每个入网格候选均通过 `can_enter_param_grid`**；胜出候选相对 E2 基线的终局可清算价值提升越过预注册边界 |
-| **E5** | E4 | 在胜出核心上搜 `BUY_LAND`/通路/shed/weed | 扩地/通路候选集 + 对照记录 | 胜出候选的**新增可清算利润 > 新增成本**（账本口径，非买地单价）；T4 不变量全绿、T6 性能预算不回退 |
-| **E6** | `CAP_OPP_FLOW_IDENTIFIABILITY` 实验已执行并登记 | 建带来源/许可/版本/哈希的对手区间库，校准追踪器 | `opponent_intervals` 更新规则 + 冻结回放集上的标定报告 | 在真值已知的自博弈回放集上，wheat/fertilizer 的 `Q_buy_opp/Q_sell_opp` **区间覆盖率 ≥ 预注册下界**且**宽度显著窄于无信息先验**；线上为常数级增量更新，p99 仍在 `budget.json` 内 |
+| **E5** | E4 | 在胜出核心上搜 `BUY_LAND`/通路/shed/weed | 扩地/通路候选集 + reactive champion 配对记录 | 账本只作筛选；生产 land cap 必须在相同 seed/座位/对手的 0/1 live A/B 中同时改善 reward 与 margin，且 T4/T6 不回退 |
+| **E6** | `CAP_OPP_FLOW_IDENTIFIABILITY` 实验已执行并登记 | 建带来源/许可/版本/哈希的对手区间库，校准追踪器并对消费者做开关消融 | `opponent_intervals` 更新规则 + 标定报告 + threshold/shift 配对结果 | tracker 覆盖率/宽度/p99 通过；消费者只有在每类对手均有 reward 增益、无 margin 回退且无负配对时才上线，否则保留观测并默认关闭 |
 | **E7** | E5 且 E6 | 接 L3 市场否定/共享份额/滴卖/清算倒推 | L3 分支开关 + 预注册对照 | 四条红线全过；T6 三类全绿；相对 E5 冻结基线竞争回归不劣化；未达成则冻结简化 L3（§14） |
 
 每层同时做广度搜索；无人过上一层先 widen 不 deepen。任一层退出判据未达成时，回退动作由 §14 指定，**不得**降低判据。
@@ -326,7 +331,7 @@ tests/
 - [x] E3 前：`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` verified 并重建账本行（与 `CAP_ONGOING_FERT_CAP` 一并）
 - [x] E3 后：单 goose 负例保留；默认升级为 `1 cow + 4 sheep` fertilizer 融资 archetype。公共高分 episode 91600096 的前 49 个可执行动作已哈希冻结，T5 使用真正 agent-vs-agent 与冻结高分开局，不再以 PASS 冒充 exact mirror。
 - [x] E4 前：`CAP_TOWN_BOUNDARY` verified 并重建吸收行
-- [ ] E4 后（screening complete / live promotion pending，2026-08-10）：旧 winner 已废弃；schema v1 timeline 已联立 BUY/SELL/town/cash/shed/Top-10，并以官方解释器差分。972 候选中 156 feasible，crop-only winner 为 `24W+4C/8 hands/wheat_buy40/land1`。仍不勾选：live 动物-fertilizer archetype 的动物行尚未从 `score_only` 升为 quota 并进入同一时间线；路线 task geometry 与 weed 仍是 nominal/uncertain。
-- [ ] E5 后（reopened 2026-08-10）：90 局官方环境配对消融已完成，cap=2 稳定劣化并排除；cap=1 对 PASS/冻结 champion 最好并继续作为 live 默认，但开放环高分动作压力在 0/1 间给出条件性排序，且开放环并非 reactive agent。关闭条件改为：动物 live 核心上用 reactive 冻结版本或真实 submission replay 完成 0/1 动态门禁 A/B。
+- [x] E4 后（closed 2026-08-11）：`1 cow + 4 sheep` 已经 quota 重建并进入 crop 共用的逐回合 cash/task/feed/fertilizer/product 时间线；972 候选中 33 feasible，动物候选胜出。路线 geometry、weed、实际商店仍显式 uncertain，名义余额不当 live reward 预测。
+- [x] E5 后（closed 2026-08-11）：cap 0/1 × 10 seeds × 玩家换位 × reactive cap-1 champion 共 40 局；cap1 平均 reward +1,029.2、margin +1,873.75，生产上限固定为 1。
 - [x] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记（`src/agent/experiments/prereg/e6_opp.json`：coverage_lower_bound=0.8、width_narrowing_factor=0.5、p99_update_budget_ms=1.0）
-- [ ] E6 后：守恒标定结果保留；`planner_day` 已消费 WHEAT 净采购压力（阈值 12，5 格 melon→wheat），不再是 NoOp。仍须完成开关消融，证明该消费者相对仅看现价确有收益后再勾选。
+- [x] E6 后（ablation closed 2026-08-11）：日界窗口消费链已修复并完成 84 局开关/阈值/切换量消融。`12/*` 与 off 无可观测差异，`6/5` 对压力 replay 有 seed-dependent 正负结果，未过晋级门禁；tracker 保留，消费者默认关闭。

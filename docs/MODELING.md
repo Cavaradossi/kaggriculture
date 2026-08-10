@@ -336,7 +336,7 @@ $$
 
 当前实现边界：`ledger/core.py` 已对齐全部官方价格曲线、Wheat/Carrot 未施肥产量 4/3、完整生命周期 5/4 天、同日收获后复种的 4/3 天 cohort 起始间隔、Fibonacci hand 成本、fertilizer 有限覆盖和“价格到 1 仍可卖”的销售路径；`ledger/timeline.py` 以 schema v1 逐回合重放订单前缀、买后报价、双方同价锁步、town tick、现金、真实同时 shed 峰值和溢出，并输出逐日 cash path。`tests/t2_ledger/test_official_differential.py` / `test_timeline.py` 直接以安装的官方解释器为 oracle。路线目前输出 `lower/nominal` 界，真实 task geometry、weed 工作量和实际商店解锁路径仍标为 `uncertain`，不声称最短路最优证明；完整账本只在离线 `build_param_grid(detailed=True)` 运行，ONLINE 使用冻结轻量结论以守住 1 秒冷启动。
 
-2026-08-10 重跑 E4：972 个 crop-only 候选中 156 个通过现金、Top-10、shed 与名义路线门禁；winner 为 `WHEAT=24, CARROT=4, hands=8, wheat_buy=40, fert_buy=0, buy_land=1`，名义终局余额 27,476、最低现金 454、shed 峰值 40。HIRE 在 hour 0 单位动作后才生效，按 `24 + 23×hands` 计容量后，该 winner 的名义动作余量和市场槽余量都恰为 0，属于脆弱边界而非宽松最优。该结果只完成 **crop-only screening**：当前 live `1 cow + 4 sheep` fertilizer archetype 的动物行仍为 `score_only`，没有进入同一联立网格，因此不能由此宣称 E4 live promotion 完成，也不能直接用该 winner 覆盖线上策略。完整结果见 `src/agent/experiments/results/e4_l2b.json`。
+2026-08-11 重跑 E4：固定 live `1 cow + 4 sheep` archetype 已通过由 verified capability 重建的 quota 行，进入与作物候选相同的逐回合现金、市场、shed、任务、feed、fertilizer 和动物产品时间线。972 个候选中 33 个通过全部门禁；winner 为 `1 cow + 4 sheep + 5 wheat + 5 melon, hands=4, land=0`，名义终局余额 67,692、最低现金 143、shed 峰值 53、无名义路线超载。E4 因此以“统一时间线可行性筛选”关闭。67,692 是 mean-field 商店路径和 nominal 路线下的离线清算分数，明显高于当前 live reward，不是实战收益预测；实际商店、weed 和 task geometry 仍在 `uncertain` 中，不能据此宣称全局最优。完整结果见 `src/agent/experiments/results/e4_l2b.json`。
 
 至少生成 CARE 开/关、wheat 自种/买入、无对手/同赛道对手和 optimistic/nominal/pessimistic 路线情景；CARE 增量固定为当前 wheel 已确认的 `+1/合格日`，不再生成 `+2` 机制分支。输出产品组合的动作、土地、shed 峰值、逐日销售、现金路径和终局余额区间。所有派生表由同一账本生成，禁止人工复制计算后作为新真源。
 
@@ -546,7 +546,7 @@ step 0 单独做冷启动 profiling，计入 import、模块初始化、静态�
 
 不买土地、动物或 fertilizer。使用 NW 中 20 个可维护格并保留通路。16 wheat + 4 carrot 是低市场方差的管线回归脚手架，不是经济最优配比；melon 与其它 premium 品只在后续生产—价格联合搜索中启用。
 
-> **对齐说明（A4）**：上表是 day-0 规划脚手架，其 "3 hands" 不是 live 固定值。2026-08-10 重开的 E4 离线网格改扫 `hands ∈ {4,6,8}`，因为旧 `{0,1,2}` 在逐日路线门禁下没有足够吞吐；crop-only winner 为 8 hands。live 动物策略仍按现金和启动期逐日爬坡，不直接消费这个 crop-only hand 数。
+> **对齐说明（A4）**：上表是 day-0 规划脚手架，其 "3 hands" 不是 live 固定值。E4 离线网格扫描 `hands ∈ {4,6,8}`；历史 crop-only winner 为 8 hands，统一时间线中的动物 winner 为 4 hands。live 动物策略仍按启动现金逐日爬坡，E4 的 hand 轴是可执行性筛选，不是固定在线配额。
 
 ### A.2 参考伪代码
 
@@ -695,10 +695,10 @@ P2：
 
 | 实验 | 预注册 | 验证内容 | 关键指标 | 状态 | 来源 |
 |---|---|---|---|---|---|
-| E4（L2b `param_grid`） | 原 `experiments/prereg/e4_l2b.json` 保留作历史记录；重开结果单列 | schema v1 时间线逐回合联立 BUY/SELL/town/cash/shed/Top-10；显式 cohort 日程；路线为 nominal bound | 972 候选、156 feasible；crop-only winner `24W+4C, 8 hands, wheat_buy40, land1`，名义余额 27,476；官方差分通过 | screening complete；live promotion pending（动物行未入网格） | `ledger/{core,timeline}.py`；`experiments/results/e4_l2b.json` |
-| E5（`BUY_LAND` live 管线） | 0/1/2 cap × 3 seeds × 玩家换位 × PASS/champion/3 个开放环高分回放，共 90 局 | 全部 DONE；总体均值 cap 0/1/2 = 13,597/14,015/9,284。对 PASS 与冻结 cap=1 champion，cap=1 最优；两个开放环回放偏 cap=0，另一个偏 cap=1；开放环对手余额异常升至 100k–180k，不能当真实反事实 agent | cap=2 可拒绝；cap=1 保留为 live champion；0/1 的动态选择仍未闭合 | reopened（条件性土地门禁待 reactive opponent / live A-B） | `experiments/results/e5_land.json`；`tools/evaluate_e5.py` |
-| 在线匹配 kernel | 高分回放每 12 步抽样，greedy vs Hungarian 最小费用分配 | 6 场、720 个公开状态；26.25% 状态改善，平均少 2.29 个 Manhattan 步；本轮单次运行 p95/p99/max = 1.79/5.77/28.15 ms | kernel 有研究价值，但未处理私有背包兼容，也未做 reward A/B；尾延迟有抖动，接入前须在真实任务提取器上做预算与 reward 配对消融 | experiment only | `tools/evaluate_routing.py`；`experiments/results/routing_matching.json` |
-| E6（对手流量追踪器） | `experiments/prereg/e6_opp.json` | 守恒信号与区间标定保持不变；新增真实决策消费者 | 当对手 WHEAT 净采购区间中点超过 12，日计划把 5 格从浅市场 melon 转向 wheat；exact self-play 与冻结高分开局进入 T5 门禁 | implemented, needs ablation | `opponent_tracker.py`；`planner_day.py` |
+| E4（L2b `param_grid`） | 原 `experiments/prereg/e4_l2b.json` 保留作历史记录；统一时间线结果单列 | schema v1 时间线逐回合联立 BUY/SELL/town/cash/shed/Top-10、作物 cohort 与动物 feed/care/fertilizer/product；路线为 nominal bound | 972 候选、33 feasible；winner `1 cow + 4 sheep + 5W + 5M, 4 hands, land0`，名义余额 67,692、最低现金 143、shed 53、无名义路线超载 | closed：统一时间线可行性筛选；分数不是 live reward 预测 | `ledger/{core,timeline,animal,param_grid}.py`；`experiments/results/e4_l2b.json` |
+| E5（`BUY_LAND` live 管线） | cap 0/1 × 10 seeds × 玩家换位 × reactive cap-1 champion，共 40 局 | 全部 DONE；cap 0/1 平均 reward = 15,805.05/16,834.25，平均 margin = -1,873.75/0 | cap1 相对 cap0：reward +1,029.2、margin +1,873.75；生产上限固定为 1 | closed-reactive-paired-ab | `experiments/results/e5_land.json`；`tools/evaluate_e5.py` |
+| 在线任务匹配 | 真实任务提取 + 每单位私有背包 FEED/PLACE/PICKUP 兼容；相同 seed/座位/对手做 reward A/B | constrained greedy vs legacy 20 局：均值 reward +340.95，但中位数 -624.5、胜率 40%；Hungarian vs greedy 30 局：均值 reward -46.77、margin -1,411.07，max 90.18ms | 两个 challenger 均未过晋级门禁；当前 wheel 无单位背包容量上限，约束只要求执行单位实际持货 | experiment implemented；production=`legacy` | `routing.py`；`tools/evaluate_routing_live.py`；`experiments/results/routing_*_ab.json` |
+| E6（对手流量追踪器） | `experiments/prereg/e6_opp.json` + 7 个 off/threshold/shift 配置 × 3 seeds × 双座位 × reactive/pressure 对手，共 84 局 | 修复日界窗口：先折叠 hour23→0，再冻结上一日区间供次日 seed 计划；reactive champion 对所有配置同轨；压力 replay 中 `6/5` 前两 seed 增益、seed2 反向，`12/*` 与 off 无可观测差异 | 经验规则未通过“每类对手有正收益、无负配对”的晋级门禁；tracker 保留观测，消费者生产默认关闭 | ablation closed；consumer off | `opponent_tracker.py`；`policy.py`；`planner_day.py`；`experiments/results/e6_consumer_ab.json` |
 | 动物融资启动 | 冻结公共高分 replay 前缀 | `1 cow + 4 sheep -> day 1 fertilizer -> day 2 sale` 的现金桥、入口哈希和多单位执行 | 对 PASS seeds 0/1/2 约 25.3k/25.3k/17.9k（扩地上限 1）；仍显著低于高分 replay 的 70k–100k，后半程路线仍待优化 | implemented | `opening_book.py`；`test_animal_archetype.py` |
 
 ## 附录 C：评测与实施
