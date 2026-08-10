@@ -40,7 +40,7 @@ observation
 | 模块(文件) | 输入 | 输出 |
 |---|---|---|
 | `state_parser.py` | observation, env 版本 | 规范化公开/私有状态 |
-| `ledger/core.py` | 状态、候选产量、情景、`opponent_intervals` | 可清算曲线 + 硬约束违反；**纯函数**；须输出 `binding_constraint` / `clearable_revenue_per_tile` / `clearable_revenue_per_action` / 各约束松弛量 / 逐日现金路径 / 终局余额区间 / `sale_timing_value_gap` / `latest_commitment_day`（MODELING §3.6 / §4.3 / §5.1）；**双侧共享量见下** |
+| `ledger/core.py` + `ledger/timeline.py` | 状态、候选产量、显式订单/入仓日程、情景、`opponent_intervals` | schema v1 时间线逐回合重放买后报价、同价锁步、town、现金、shed 与 Top-10；组合层输出 `binding_constraint` / `clearable_revenue_per_tile` / `clearable_revenue_per_action` / 各约束松弛量 / 逐日现金路径 / 终局余额 / `sale_timing_value_gap` / `latest_commitment_day`（MODELING §3.6 / §4.3 / §5.1）；路线保留 lower/nominal 界与 `uncertain` 标签 |
 | `opponent_tracker.py` | 公开农场、余额、市场变化 | `WHEAT`/`FERTILIZER` 供给/库存区间；WHEAT 区间已有轻量计划消费者，**非粒子 belief** |
 | `planner_day.py` | 账本、`opponent_intervals`、缓存 | 目标/配额/deadline/计划 |
 | `scheduler_turn.py` | 计划、单位、地图 | farmer/hands 单位动作 |
@@ -192,7 +192,7 @@ tests/
 - `ledger/core.py`：纯函数公共入口，实现 MODELING §3 全部联立（生产账本、双侧价格曲线、共享吸收与共享采购成本路径、资金与资本爬坡、情景可清算前沿）；可拆分 `ledger/{prices,production,absorption,cashflow,logistics}.py` 子模块，**仅 `core.py` 组合并对外输出版本化账本**，禁止他处计算经济数值。
 - ~~`tools/ledger/build.py`（序列化 `ledger.pack` + `docs/generated`）~~ **已撤销**（§4 给出三条证据：`LEDGER_SHA8` 取源码树哈希、全仓无 pack 依赖、`budget.json` 无 size-cap 键）。版本可追溯性由 `BUILD_ID` 的源码树哈希承担，落盘 pack 不再是前置条件；E0–E2 用 `caps.json` + 少量 `constants` SOURCE + 能跑的 L1。
 - `ledger.pack` 契约（**仅在未来确有落盘需求时才恢复**）：必须带 **schema 版本号 + 内容哈希 + 大小上限**（上限写进 `budget.json`，超限即打包失败）；只序列化"小范围整数区间前缀缓存 + 参数"，**不得**试图落盘全库存域价格前缀和。
-- **前缀缓存已落地（内存态）**：`lib/prices.py:price_path` 是上述"小范围整数区间前缀缓存"的进程内形式——边际价格路径 `[P(I0), P(I0−1), …]` 是 `(item, I0)` 的纯函数且**前缀可复用**，E4 网格搜索会重复索取约 2.6k 次。缓存前 step0 = 0.637s（超 `budget.json` 的 0.5s），缓存后 = 0.051s。双向设界：**仅缓存默认 `I0`**（移位 `I0` 由对手实时净流量决定，缓存键会无界增长），且长度不超过 `_MAX_PREFIX`；越界请求直接计算不入缓存。等价性由 `tests/t2_ledger/test_price_path_cache.py` 逐点对齐朴素表达式并做变异验证。序列化落盘的 `ledger.pack` 仍按本节延后。
+- **前缀缓存已落地（内存态）**：`lib/prices.py:price_path` 是官方 `BUY_PRODUCT` 的边际报价前缀 `[P(I0−1), P(I0−2), …]`；销售路径另用 `[P(I0), P(I0+1), …]`。两者是 `(item, I0)` 的纯函数且**前缀可复用**，E4 网格搜索会重复索取约 2.6k 次。缓存前 step0 = 0.637s（超 `budget.json` 的 0.5s），缓存后 = 0.051s。双向设界：**仅缓存默认 `I0`**（移位 `I0` 由对手实时净流量决定，缓存键会无界增长），且长度不超过 `_MAX_PREFIX`；越界请求直接计算不入缓存。等价性由 `tests/t2_ledger/test_price_path_cache.py` 逐点对齐朴素表达式并做变异验证。序列化落盘的 `ledger.pack` 仍按本节延后。
 - 禁止把 §3.1 / §3.3 / §3.4 手工静态表当新真源——派生表必须由同一账本生成。
 
 ## 8. RunMode 与 BUILD_ID
@@ -326,7 +326,7 @@ tests/
 - [x] E3 前：`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` verified 并重建账本行（与 `CAP_ONGOING_FERT_CAP` 一并）
 - [x] E3 后：单 goose 负例保留；默认升级为 `1 cow + 4 sheep` fertilizer 融资 archetype。公共高分 episode 91600096 的前 49 个可执行动作已哈希冻结，T5 使用真正 agent-vs-agent 与冻结高分开局，不再以 PASS 冒充 exact mirror。
 - [x] E4 前：`CAP_TOWN_BOUNDARY` verified 并重建吸收行
-- [ ] E4 后（reopened 2026-08-10）：旧 scorer 把 SELL 错走成 `I0-k` 的采购路径，并把少量 fertilizer 扩散到全部作物，旧 winner/退出数值作废。现已修正全部 9 品价格方向、4/3 产量、5/4 周期、hand/Fertilizer 成本并加官方差分测试；逐日 cash/route/shed 联立未完成前不得重新勾选。
-- [ ] E5 后（reopened 2026-08-10）：旧土地退出测试与实现共用同一乐观函数，是同源 false green。当前 live 消融显示动物策略以 1 个额外象限最稳，临时封顶为 1；需用多 seed、玩家换位和冻结对手完成独立退出验证。
+- [ ] E4 后（screening complete / live promotion pending，2026-08-10）：旧 winner 已废弃；schema v1 timeline 已联立 BUY/SELL/town/cash/shed/Top-10，并以官方解释器差分。972 候选中 156 feasible，crop-only winner 为 `24W+4C/8 hands/wheat_buy40/land1`。仍不勾选：live 动物-fertilizer archetype 的动物行尚未从 `score_only` 升为 quota 并进入同一时间线；路线 task geometry 与 weed 仍是 nominal/uncertain。
+- [ ] E5 后（reopened 2026-08-10）：90 局官方环境配对消融已完成，cap=2 稳定劣化并排除；cap=1 对 PASS/冻结 champion 最好并继续作为 live 默认，但开放环高分动作压力在 0/1 间给出条件性排序，且开放环并非 reactive agent。关闭条件改为：动物 live 核心上用 reactive 冻结版本或真实 submission replay 完成 0/1 动态门禁 A/B。
 - [x] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记（`src/agent/experiments/prereg/e6_opp.json`：coverage_lower_bound=0.8、width_narrowing_factor=0.5、p99_update_budget_ms=1.0）
 - [ ] E6 后：守恒标定结果保留；`planner_day` 已消费 WHEAT 净采购压力（阈值 12，5 格 melon→wheat），不再是 NoOp。仍须完成开关消融，证明该消费者相对仅看现价确有收益后再勾选。

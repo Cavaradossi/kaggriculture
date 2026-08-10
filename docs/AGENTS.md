@@ -2,10 +2,10 @@
 
 ## 仓库地图
 - `main.py` 提交入口；`src/agent/{policy,l0_starter,scheduler_turn,market_planner,safety_layer,planner_day,state_parser,opponent_tracker,archetypes,degrade,build_id,budget}.py` 流水线
-- `src/agent/ledger/{core,absorption,animal,param_grid}.py` 单一账本源（价格/吸收/动物/网格）；`src/agent/lib/prices.py` 价格前缀缓存
+- `src/agent/ledger/{core,timeline,absorption,animal,param_grid}.py` 单一账本源（价格/逐回合现金与仓储/吸收/动物/网格）；`src/agent/lib/prices.py` 价格前缀缓存
 - `src/agent/params/{caps,budget}.json` 冻结真源；`experiments/prereg/{e4_l2b,e5_land,e6_opp}.json` 预注册
-- `tools/*` 离线工具（不进提交包）：`package.py`(出包)/`perf_baseline.py`(基线)/`boundary_scan.py`(门禁)/`smoke720.py`(720 冒烟)/`run_episode.py`(对手矩阵基准)/`print_build_id.py`(BUILD_ID)/`calibrate_opp.py`(E6 标定)/`pin_env.py`
-- `tests/t0..t6_*` 七层测试（当前 324 passed）
+- `tools/*` 离线工具（不进提交包）：除出包/门禁/冒烟/性能工具外，`evaluate_e4.py`/`evaluate_e5.py`/`evaluate_routing.py` 生成版本化实验结果，`build_replay_pool.py` 生成压缩公开回放池
+- `tests/t0..t6_*` 七层测试（当前 333 passed）
 
 ## 不可违反条款
 1. 提交边界：仅经根目录 `main.py` 调 `agent()`；禁绝对路径/侧车依赖

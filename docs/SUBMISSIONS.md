@@ -7,6 +7,8 @@
 > **命名说明**：本次不打 `final/*`——截止 09-30 尚有 5 个开放缺口（INV-011/LED-001、E2E-003/004、A5、A4、η），且 Kaggle 终评取**最后 2 次**提交进 Bradley-Terry，故用蓝图既有 `sub/YYYY-MM-DD-a` 普通提交命名；`bt/1`/`bt/2`（Bradley-Terry 入围提交）留待截止日前锁定末两次时再打。详见 BLUEPRINT §11。
 | （回归基线） | — | baseline/v0.1 | 52d3abe | 1.32.6/fb9215c5 | — | pure-crop 16W+4C | 50 passed（历史，已按 1.32.6 重跑） | 无 | 历史 |
 
+> **历史口径说明**：首行中的 E4/E5/E6 `done` 是该次提交时的结论，后续经官方解释器差分和独立消融判定为 false green；当前状态以下方“仍开放”和 `MODELING.md` B.4 为准。
+
 ## 事故复盘：`SUB-001` 入口绑定顺序（2026-08-10）
 
 **现象**：55397849 三局全部 720 回合零动作，终局 reward 恰为 3000.0（初始现金），状态 `DONE`（非 `ERROR`），agent log 无任何 stderr，每回合耗时 ~10ms，每步打印一行 `BUILD_ID=`（step 0 打印两次）。
@@ -44,6 +46,9 @@ args = args[: agent.__code__.co_argcount]              # agent.py:153/172
 - ~~`INV-011` / `LED-001`~~：已新增针对官方解释器的 9 产品价格曲线、BUY/SELL 方向和作物生命周期差分测试。
 - ~~`E2E-003` / `E2E-004`~~：已改为真正 exact self-play、少 1 melon seed 的 live 参数扰动，并加入冻结高分 opening 对手。
 - `A5`：melon 以 129.1/格·日为筛选锚点首位，但 E4 `param_grid`（`_E4_CROPS`）从未搜索（仅 WHEAT/CARROT）。
-- `A4`：§A.1/A.3 的 hands 10–16 雇佣分析未经搜索；E4 实证 `hands ∈ {0,1,2}`、胜出 `hands=0`。
+- `A4`：§A.1/A.3 的 hands 10–16 雇佣分析仍未经搜索；重开的 crop-only E4 实证仅覆盖 `hands ∈ {4,6,8}`、胜出 `hands=8`，且尚未晋级 live 动物策略。
 - `η` replay 校准未执行（§4.1，状态 open）。
-- `E4/E5` **重新打开**：发现旧 scorer 把 SELL 走成采购方向，且土地退出测试是同源 false green；修复后的 scorer 仍缺逐回合 cash/route/shed 联立。E6 守恒标定保留，WHEAT 区间已有 live 消费者，但尚待开关消融。
+- `E4` **live promotion 仍开放**：schema v1 时间线已联立逐回合 BUY/SELL/town/cash/shed/Top-10，并完成 972 个 crop-only 候选筛选；动物-fertilizer archetype 尚未进入同一 quota 网格，路线 geometry、weed 和实际商店路径仍属 `uncertain`。
+- `E5` **动态门禁仍开放**：90 局配对消融已稳定排除 cap=2，cap=1 暂为 live champion；cap=0/1 仍须由 reactive 冻结对手或真实 submission replay 做条件性 A/B，开放环 replay 不可充当反事实 oracle。
+- `E6` 守恒标定保留，WHEAT 区间已有 live 消费者，但尚待开关消融。
+- 在线 Hungarian 匹配仅完成 6 场、720 状态的 kernel 离线实验；私有背包兼容、真实任务提取、尾延迟预算和 reward A/B 均未关闭。

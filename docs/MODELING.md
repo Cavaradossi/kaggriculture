@@ -311,6 +311,8 @@ day 0 近乎满额投入 -> day 1 收集 5 fertilizer -> day 2 先卖后买恢�
 
 证据集为公共 episodes `91566965/91566966/91569740/91600096`；其中 `91600096` 是 GiovanniCR 对 THUNDER THUNDER 的高分直接对局（终局 79,620 / 88,223），双方前 49 个可执行动作逐字一致，冻结前缀 SHA-256 为 `398956f2...f9baa`。固定 book 只覆盖经验证的融资桥，之后必须回到观测驱动调度，不能把整局 replay 当作跨 seed 的开环策略。
 
+另建 6 场压缩动作池 `91537595/91542164/91600096/91603791/91614855/91620377`，均为 1.32.6、`DONE/DONE` 且双方终局余额至少 69,096；前三场覆盖当时榜一/榜二/榜三互相直赛。每场记录 action SHA-256，原始 159MB+ replay 留在 gitignored `replay/`，版本库只存约 83KB gzip 动作与可读 manifest。该池用于复现市场/任务压力，不是原 agent 可执行代码：反事实局面下动作不会响应新状态，E5 实验中开放环对手甚至得到 100k–180k，故不得把它的胜负或余额当作真实高分 opponent oracle。
+
 ### 3.6 情景可清算前沿
 
 禁止用单一“季度收入天花板”替代多约束联立。账本对每个资源和情景生成：
@@ -332,7 +334,9 @@ $$
 
 账本还必须输出每个候选的 `binding_constraint`、`clearable_revenue_per_tile`、`clearable_revenue_per_action`、`sale_timing_value_gap`、`latest_commitment_day` 和各资源松弛量，使 §3.1、§3.3、§3.4 真正联立。`sale_timing_value_gap` 必须在相同产量、对手情景和解锁路径下比较集中销售与滴卖，不能拿“卖到地板的少量货”与“整季吸收的全部货”作比。该输出只能由 verified capability、实际解锁状态和明确的对手份额情景生成；不得用“双方均分整季吸收 + 全程 base 成交”替代价格路径积分。
 
-当前实现边界：`ledger/core.py` 已对齐全部官方价格曲线、Wheat/Carrot 未施肥产量 4/3、完整周期 5/4 天、Fibonacci hand 成本、fertilizer 有限覆盖和“价格到 1 仍可卖”的销售路径；`tests/t2_ledger/test_official_differential.py` 直接以安装的官方解释器为 oracle。尚未实现逐日 town 恢复、逐格路线、逐回合现金和真实 shed 峰值的统一求解，因此 `score_candidate` 仍只是筛选器，不能单独证明 E4/E5 已完成。旧的 E4/E5 `done` 结论和手工 winner 数值作废，重新标为 `reopened`。
+当前实现边界：`ledger/core.py` 已对齐全部官方价格曲线、Wheat/Carrot 未施肥产量 4/3、完整生命周期 5/4 天、同日收获后复种的 4/3 天 cohort 起始间隔、Fibonacci hand 成本、fertilizer 有限覆盖和“价格到 1 仍可卖”的销售路径；`ledger/timeline.py` 以 schema v1 逐回合重放订单前缀、买后报价、双方同价锁步、town tick、现金、真实同时 shed 峰值和溢出，并输出逐日 cash path。`tests/t2_ledger/test_official_differential.py` / `test_timeline.py` 直接以安装的官方解释器为 oracle。路线目前输出 `lower/nominal` 界，真实 task geometry、weed 工作量和实际商店解锁路径仍标为 `uncertain`，不声称最短路最优证明；完整账本只在离线 `build_param_grid(detailed=True)` 运行，ONLINE 使用冻结轻量结论以守住 1 秒冷启动。
+
+2026-08-10 重跑 E4：972 个 crop-only 候选中 156 个通过现金、Top-10、shed 与名义路线门禁；winner 为 `WHEAT=24, CARROT=4, hands=8, wheat_buy=40, fert_buy=0, buy_land=1`，名义终局余额 27,476、最低现金 454、shed 峰值 40。HIRE 在 hour 0 单位动作后才生效，按 `24 + 23×hands` 计容量后，该 winner 的名义动作余量和市场槽余量都恰为 0，属于脆弱边界而非宽松最优。该结果只完成 **crop-only screening**：当前 live `1 cow + 4 sheep` fertilizer archetype 的动物行仍为 `score_only`，没有进入同一联立网格，因此不能由此宣称 E4 live promotion 完成，也不能直接用该 winner 覆盖线上策略。完整结果见 `src/agent/experiments/results/e4_l2b.json`。
 
 至少生成 CARE 开/关、wheat 自种/买入、无对手/同赛道对手和 optimistic/nominal/pessimistic 路线情景；CARE 增量固定为当前 wheel 已确认的 `+1/合格日`，不再生成 `+2` 机制分支。输出产品组合的动作、土地、shed 峰值、逐日销售、现金路径和终局余额区间。所有派生表由同一账本生成，禁止人工复制计算后作为新真源。
 
@@ -542,7 +546,7 @@ step 0 单独做冷启动 profiling，计入 import、模块初始化、静态�
 
 不买土地、动物或 fertilizer。使用 NW 中 20 个可维护格并保留通路。16 wheat + 4 carrot 是低市场方差的管线回归脚手架，不是经济最优配比；melon 与其它 premium 品只在后续生产—价格联合搜索中启用。
 
-> **对齐说明（A4）**：上表是 day-0 规划脚手架，其 "3–4 hands" 为预搜索假设；E4 `param_grid` 实际只扫 `hands ∈ {0,1,2}`（`param_grid.py:grid_ranges`），胜出候选 `WHEAT16+CARROT8+fert10` 的 `hands=0`（即用 baseline 的 0 额外 hand）。因此 "3–4 hands" 并非已部署配置；已部署 L2b 不额外雇 hand。
+> **对齐说明（A4）**：上表是 day-0 规划脚手架，其 "3 hands" 不是 live 固定值。2026-08-10 重开的 E4 离线网格改扫 `hands ∈ {4,6,8}`，因为旧 `{0,1,2}` 在逐日路线门禁下没有足够吞吐；crop-only winner 为 8 hands。live 动物策略仍按现金和启动期逐日爬坡，不直接消费这个 crop-only hand 数。
 
 ### A.2 参考伪代码
 
@@ -605,7 +609,7 @@ fallback:
 
 筛选条件为 `F_H < A_H_effective × V_action_net`。`V_action_net` 使用联立账本的净边际清算价值，不得抄用 §3.5 的产品毛产值。表中 23 是早雇且任务充足的上界；实际饱和点仍由剩余有效天数、路线效率、任务密度、现金、shed、市场深度和订单槽决定，不能预先锁死为 8–13 或其它固定区间。
 
-> **对齐说明（A4）**：本小节的 10–16 hand 边际筛选是现金/动作充足时的理论上界分析；E4 实证网格仅覆盖 `hands ∈ {0,1,2}` 且胜出为 `hands=0`，故 10–16 hand 雇佣路径**未经搜索验证**，不属于已部署 L2b。该分析保留为扩地/高产能情景的上界参考，不表示实际采用。
+> **对齐说明（A4）**：本小节的 10–16 hand 边际筛选仍只是现金/动作充足时的理论上界。重开的 E4 实证网格覆盖 `hands ∈ {4,6,8}`，winner 为 8；10–16 仍未经联合搜索，不属于已部署配置。
 
 扩地阶段搜索 `BUY_LAND` 时点，同时计入种子、hand、路径、shed、清算、weed 和对手供给。买地价格低不等于自动高 ROI，必须比较新增可清算利润。
 
@@ -691,8 +695,9 @@ P2：
 
 | 实验 | 预注册 | 验证内容 | 关键指标 | 状态 | 来源 |
 |---|---|---|---|---|---|
-| E4（L2b `param_grid`） | 原 `experiments/prereg/e4_l2b.json` 保留作历史记录 | 已修正 SELL/BUY 路径方向、作物产量/周期、hand 成本与 fertilizer 覆盖；旧 oracle 会让己方供给越多售价越高，故退出结论失效 | 官方差分测试覆盖 9 产品价格曲线及 Wheat/Carrot/Melon 生命周期；完整现金/路线/shed 联立仍缺 | reopened | `ledger/core.py`；`test_official_differential.py` |
-| E5（`BUY_LAND` live 管线） | 原 `experiments/prereg/e5_land.json` 保留作历史记录 | 旧退出测试与实现共用同一乐观 scorer，未计路线和现金时序，属于同源 false green | 当前动物策略对 PASS、seed 0 扩地上限消融：0/1/2/3 个额外象限约 16.3k/25.3k/13.3k/10.8k；暂锁 1 个额外象限，待多 seed 配对重验 | reopened | `planner_day.py`；本轮本地消融 |
+| E4（L2b `param_grid`） | 原 `experiments/prereg/e4_l2b.json` 保留作历史记录；重开结果单列 | schema v1 时间线逐回合联立 BUY/SELL/town/cash/shed/Top-10；显式 cohort 日程；路线为 nominal bound | 972 候选、156 feasible；crop-only winner `24W+4C, 8 hands, wheat_buy40, land1`，名义余额 27,476；官方差分通过 | screening complete；live promotion pending（动物行未入网格） | `ledger/{core,timeline}.py`；`experiments/results/e4_l2b.json` |
+| E5（`BUY_LAND` live 管线） | 0/1/2 cap × 3 seeds × 玩家换位 × PASS/champion/3 个开放环高分回放，共 90 局 | 全部 DONE；总体均值 cap 0/1/2 = 13,597/14,015/9,284。对 PASS 与冻结 cap=1 champion，cap=1 最优；两个开放环回放偏 cap=0，另一个偏 cap=1；开放环对手余额异常升至 100k–180k，不能当真实反事实 agent | cap=2 可拒绝；cap=1 保留为 live champion；0/1 的动态选择仍未闭合 | reopened（条件性土地门禁待 reactive opponent / live A-B） | `experiments/results/e5_land.json`；`tools/evaluate_e5.py` |
+| 在线匹配 kernel | 高分回放每 12 步抽样，greedy vs Hungarian 最小费用分配 | 6 场、720 个公开状态；26.25% 状态改善，平均少 2.29 个 Manhattan 步；本轮单次运行 p95/p99/max = 1.79/5.77/28.15 ms | kernel 有研究价值，但未处理私有背包兼容，也未做 reward A/B；尾延迟有抖动，接入前须在真实任务提取器上做预算与 reward 配对消融 | experiment only | `tools/evaluate_routing.py`；`experiments/results/routing_matching.json` |
 | E6（对手流量追踪器） | `experiments/prereg/e6_opp.json` | 守恒信号与区间标定保持不变；新增真实决策消费者 | 当对手 WHEAT 净采购区间中点超过 12，日计划把 5 格从浅市场 melon 转向 wheat；exact self-play 与冻结高分开局进入 T5 门禁 | implemented, needs ablation | `opponent_tracker.py`；`planner_day.py` |
 | 动物融资启动 | 冻结公共高分 replay 前缀 | `1 cow + 4 sheep -> day 1 fertilizer -> day 2 sale` 的现金桥、入口哈希和多单位执行 | 对 PASS seeds 0/1/2 约 25.3k/25.3k/17.9k（扩地上限 1）；仍显著低于高分 replay 的 70k–100k，后半程路线仍待优化 | implemented | `opening_book.py`；`test_animal_archetype.py` |
 
