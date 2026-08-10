@@ -55,6 +55,25 @@ def test_two_players_receive_same_precommit_quote_per_unit():
     assert simulated["market_inventory"] == official["market"]
 
 
+def test_animal_bootstrap_market_prefix_matches_official_interpreter():
+    market = [
+        ["HIRE"], ["HIRE"], ["HIRE"], ["HIRE"],
+        ["BUY_ANIMAL", "COW", 1], ["BUY_ANIMAL", "SHEEP", 4],
+        ["BUY_SEED", "WHEAT", 5], ["BUY_SEED", "MELON", 5],
+        ["BUY_PRODUCT", "WHEAT", 5],
+    ]
+    actions = [{"farmer": ["PASS"], "hands": [], "market": market}, PASS]
+    official = _official_step(actions)
+    simulated = simulate_market_turn(
+        [{"cash": 3000, "shed": {}}, {"cash": 3000, "shed": {}}],
+        None, [market, []], step=0,
+    )
+    assert [p["cash"] for p in simulated["players"]] == official["cash"]
+    for item in ("COW", "SHEEP", "WHEAT"):
+        assert simulated["players"][0]["shed"].get(item, 0) == official["shed"][0][item]
+    assert simulated["market_inventory"] == official["market"]
+
+
 def test_sell_then_buy_cash_prefix_and_shed_are_order_sensitive():
     player = {"cash": 0, "shed": {"FERTILIZER": 1}}
     good = simulate_market_turn(
@@ -82,6 +101,15 @@ def test_day_ledger_reports_real_peak_and_overflow_at_capacity_boundaries():
     assert at_capacity["schema_version"] == SCHEMA_VERSION
     assert at_capacity["shed_peak"] == 100 and at_capacity["overflow"] == 0
     assert overflow["shed_peak"] == 100 and overflow["overflow"] == 1
+
+
+def test_backpack_harvest_enters_shed_only_after_same_day_market_closes():
+    sell_every_turn = {0: [[["SELL", "WHEAT", 10]] for _ in range(24)]}
+    ledger = day_indexed_ledger(
+        day_orders=sell_every_turn, day_inbound={0: {"WHEAT": 10}}, season_days=1,
+    )
+    assert ledger["terminal_cash"] == [3000]
+    assert ledger["days"][0]["shed"] == [10]
 
 
 def test_route_bounds_are_labelled_estimates_not_optimality_proofs():

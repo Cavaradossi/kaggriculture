@@ -9,6 +9,7 @@ from src.agent.consumption import LedgerValue, Provenance, Usage
 # ledger.core, which stays the single public face of the ledger (BLUEPRINT §7).
 from src.agent.lib.prices import price_for, price_path, sale_price_path, _MARKET  # noqa: F401
 from src.agent.ledger.timeline import day_indexed_ledger, route_bounds
+from src.agent.ledger.animal import animal_quota_row
 
 # Land economics — source: kaggriculture.py:82-83 (pinned 1.32.6).
 LAND_ORDER = ["NE", "SW", "SE"]          # unlock order beyond NW
@@ -176,7 +177,63 @@ def _scenario_absorption(product, day=20):
     return sum(_expected_daily_absorption(product, d) for d in range(max(0, int(day))))
 
 
-def _candidate_schedule(crop_tiles, fert_buy, season_days=30):
+def _animal_schedule(animal_mix, season_days=30):
+    """Day-indexed tasks, feed and joint products for the live E3 archetype."""
+    tasks = [0 for _ in range(season_days)]
+    inbound = {day: {} for day in range(season_days)}
+    consumption = {day: {} for day in range(season_days)}
+    production = {}
+    total = sum(max(0, int(n)) for n in (animal_mix or {}).values())
+    if total <= 0:
+        return {"tasks": tasks, "inbound": inbound, "consumption": consumption,
+                "production": production}
+
+    # Four opening backpack operations plus BUILD/PLACE/FEED/CARE per animal.
+    # Movement is represented by the shared route bound, not hidden here.
+    tasks[0] += 4 + 4 * total
+    consumption[0]["WHEAT"] = total
+    for species, quantity in (animal_mix or {}).items():
+        consumption[0][species] = max(0, int(quantity))
+    for day in range(1, min(season_days, 29)):
+        fed = day != 1  # verified financing bridge deliberately skips day-1 feed
+        tasks[day] += 2 * total  # CARE + COLLECT_FERTILIZER
+        if fed:
+            tasks[day] += total
+            consumption[day]["WHEAT"] = total
+        inbound[day]["FERTILIZER"] = total
+        production["FERTILIZER"] = production.get("FERTILIZER", 0) + total
+
+    for species, raw_count in (animal_mix or {}).items():
+        count = max(0, int(raw_count))
+        row = animal_quota_row(species)
+        if count <= 0 or row is None:
+            continue
+        spec = row.value
+        pending_bonus = 0
+        for day in range(min(season_days - 1, 29)):
+            fed = day != 1
+            next_day = day + 1
+            since_first = next_day - int(spec["first_yield_day"])
+            if since_first >= 0 and since_first % int(spec["interval_days"]) == 0:
+                per_animal = min(int(spec["max_held"]),
+                                 1 + (pending_bonus if fed else 0))
+                harvest_day = day + 1
+                if harvest_day < season_days and harvest_day <= 28:
+                    product = spec["product"]
+                    quantity = count * per_animal
+                    inbound[harvest_day][product] = (
+                        inbound[harvest_day].get(product, 0) + quantity
+                    )
+                    production[product] = production.get(product, 0) + quantity
+                    tasks[harvest_day] += count
+                pending_bonus = 0
+            if fed:
+                pending_bonus += 1
+    return {"tasks": tasks, "inbound": inbound, "consumption": consumption,
+            "production": production}
+
+
+def _candidate_schedule(crop_tiles, fert_buy, season_days=30, animal_mix=None):
     """Explicit plant/water/harvest cohorts for the E4 screening crops.
 
     A harvested one-shot tile may be replanted later on the same game day, so
@@ -203,7 +260,7 @@ def _candidate_schedule(crop_tiles, fert_buy, season_days=30):
             if final_yield_day > season_days - 2:
                 continue
             seed_orders[0].append(["BUY_SEED", crop, tiles])
-            tasks[0] += tiles
+            tasks[0] += 2 * tiles
             # Water every other day is the minimum survival schedule. Include
             # all planned-yield days as well, then harvest once at the cap.
             water_days = set(range(1, final_yield_day + 1, 2))
@@ -223,9 +280,12 @@ def _candidate_schedule(crop_tiles, fert_buy, season_days=30):
         while plant_day + harvest_age <= season_days - 2:
             harvest_day = plant_day + harvest_age
             seed_orders[plant_day].append(["BUY_SEED", crop, tiles])
-            tasks[plant_day] += tiles
-            for day in range(plant_day + window_start, harvest_day + 1):
-                tasks[day] += tiles
+            tasks[plant_day] += 2 * tiles
+            for day in range(plant_day + 1, harvest_day + 1):
+                age = day - plant_day
+                if age % 2 == 0 or age >= window_start:
+                    tasks[day] += tiles
+            tasks[harvest_day] += tiles
             used = min(fert_remaining, tiles)
             fert_remaining -= used
             if used:
@@ -243,6 +303,15 @@ def _candidate_schedule(crop_tiles, fert_buy, season_days=30):
             # Replant after harvesting later on the same day. The action spike
             # is visible in tasks[day] and can make the cohort infeasible.
             plant_day = harvest_day
+    animals = _animal_schedule(animal_mix or {}, season_days)
+    for day in range(season_days):
+        tasks[day] += animals["tasks"][day]
+        for item, quantity in animals["inbound"][day].items():
+            inbound[day][item] = inbound[day].get(item, 0) + quantity
+        for item, quantity in animals["consumption"][day].items():
+            consumption[day][item] = consumption[day].get(item, 0) + quantity
+    for item, quantity in animals["production"].items():
+        production[item] = production.get(item, 0) + quantity
     return {
         "seed_orders": seed_orders, "inbound": inbound,
         "consumption": consumption, "tasks": tasks,
@@ -258,7 +327,9 @@ def _mean_field_shop_schedule(season_days=30):
 
 
 def _timeline_score(params, crop_tiles, opp_intervals=None):
-    schedule = _candidate_schedule(crop_tiles, params.get("fert_buy", 0))
+    animal_mix = dict(params.get("animals", {}))
+    schedule = _candidate_schedule(crop_tiles, params.get("fert_buy", 0),
+                                   animal_mix=animal_mix)
     day_orders = {}
     produced = sorted(schedule["production"])
     for day in range(30):
@@ -267,14 +338,28 @@ def _timeline_score(params, crop_tiles, opp_intervals=None):
             queue = [] if hour == 0 else [["SELL", crop, 8] for crop in produced]
             if hour == 0:
                 if day == 0:
-                    queue.extend([["BUY_LAND"] for _ in range(max(0, int(params.get("buy_land", 0))))])
+                    if not animal_mix:
+                        queue.extend([["BUY_LAND"] for _ in range(max(0, int(params.get("buy_land", 0))))])
+                    for species, quantity in sorted(animal_mix.items()):
+                        if quantity:
+                            queue.append(["BUY_ANIMAL", species, int(quantity)])
                     wheat = max(0, int(params.get("wheat_buy", 0)))
                     fert = max(0, int(params.get("fert_buy", 0)))
+                    if animal_mix:
+                        wheat += sum(int(n) for n in animal_mix.values())
                     if wheat:
                         queue.append(["BUY_PRODUCT", "WHEAT", wheat])
                     if fert:
                         queue.append(["BUY_PRODUCT", "FERTILIZER", fert])
-                queue.extend([["HIRE"] for _ in range(max(0, int(params.get("hands", 0))))])
+                elif animal_mix:
+                    queue.append(["SELL", "FERTILIZER", 8])
+                    if day != 1:
+                        queue.append(["BUY_PRODUCT", "WHEAT",
+                                      sum(int(n) for n in animal_mix.values())])
+                hires = (4 if animal_mix and day == 0 else
+                         min(max(0, int(params.get("hands", 0))), max(1, day))
+                         if animal_mix else max(0, int(params.get("hands", 0))))
+                queue.extend([["HIRE"] for _ in range(hires)])
             if hour == 1:
                 queue.extend(schedule["seed_orders"].get(day, ()))
             turns.append(queue)
@@ -290,31 +375,24 @@ def _timeline_score(params, crop_tiles, opp_intervals=None):
             net_buy = int((buy[0] + buy[1] - sell[0] - sell[1]) / 2)
             initial_market[item] -= net_buy
 
-    turn_inbound = {}
-    for day, goods in schedule["inbound"].items():
-        hours = [{} for _ in range(24)]
-        for item, quantity in goods.items():
-            base, extra = divmod(int(quantity), 24)
-            for hour in range(24):
-                amount = base + (1 if hour < extra else 0)
-                if amount:
-                    hours[hour][item] = amount
-        turn_inbound[day] = hours
     ledger = day_indexed_ledger(
         market_inventory=initial_market,
         day_orders=day_orders,
-        turn_inbound=turn_inbound,
+        day_inbound=schedule["inbound"],
         day_consumption={d: goods for d, goods in schedule["consumption"].items() if goods},
         day_shops=_mean_field_shop_schedule(),
     )
     hands = max(0, int(params.get("hands", 0)))
-    route_days = [route_bounds(task_count, 1 + hands, 0.510)
-                  for task_count in schedule["tasks"]]
+    active_hands = [(4 if animal_mix and day == 0 else
+                     min(hands, max(1, day)) if animal_mix else hands)
+                    for day in range(30)]
+    route_days = [route_bounds(task_count, 1 + active_hands[day], 0.510)
+                  for day, task_count in enumerate(schedule["tasks"])]
     # HIRE is processed after unit actions at hour 0, so each new hand has 23
     # usable turns that day; only the farmer has all 24.
-    capacity = 24 + 23 * hands
+    capacities = [24 + 23 * value for value in active_hands]
     route_violations = [day for day, bounds in enumerate(route_days)
-                        if bounds["nominal"] > capacity]
+                        if bounds["nominal"] > capacities[day]]
     buy_failures = [failure for failure in ledger["failed_orders"]
                     if failure.get("op") != "SELL"]
     violations = []
@@ -363,10 +441,8 @@ def score_candidate(c, opp_intervals=None, detailed=True):
     """MODELING 3.6 / BLUEPRINT E4: deterministic ledger clearable-value estimate
     + binding_constraint + shared procurement cost path. NOT a live reward.
 
-    Animals are intentionally NOT scored here: the animal ledger rows are
-    usage=score_only, so their numbers cannot enter param_grid (BLUEPRINT §13
-    red line 2 / MODELING 3.5). Animal-carrying candidates are pruned upstream in
-    param_grid before this is ever called.
+    Animal candidates use quota-promoted rows derived from the same verified
+    capability anchors and run through this exact cash/shed/task timeline.
     """
     if not detailed:
         return _fast_score_candidate(c)
@@ -384,13 +460,18 @@ def score_candidate(c, opp_intervals=None, detailed=True):
     terminal_balance = ledger["terminal_cash"][0]
     terminal_value = terminal_balance - STARTING_MONEY
     tiles_used = sum(crop_tiles.values())
-    route_slack = min(24 + 23 * max(0, int(p.get("hands", 0))) - day["nominal"]
-                      for day in route_days)
+    animal_mix = dict(p.get("animals", {}))
+    hands = max(0, int(p.get("hands", 0)))
+    capacities = [24 + 23 * (4 if animal_mix and day == 0 else
+                             min(hands, max(1, day)) if animal_mix else hands)
+                  for day in range(len(route_days))]
+    route_slack = min(capacities[index] - day["nominal"]
+                      for index, day in enumerate(route_days))
     slack = {"action": route_slack, "land": 100 - tiles_used,
              "market": 10 - max_orders,
              "cash": ledger["min_cash"],
              "shed": SHED_CAPACITY - ledger["shed_peak"]}
-    capacity = 24 + 23 * max(0, int(p.get("hands", 0)))
+    capacity = max(capacities)
     normalized = {
         "action": slack["action"] / max(1, capacity),
         "land": slack["land"] / 100,

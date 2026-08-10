@@ -24,9 +24,21 @@ def test_every_grid_candidate_passes_gate():
     for c in res["feasible"]:
         assert c["gated"] is True
         assert c["score"] is not None
-    # Non-feasible (pruned) candidates must NOT have entered the grid.
+    # Noncanonical animal axis combinations are explicitly pruned rather than
+    # counted as repeated evidence for the same fixed opening.
     pruned = [c for c in res["candidates"] if not c["gated"]]
-    assert pruned, "expected at least the animal candidates to be pruned"
+    assert pruned
+
+
+def test_live_cow_sheep_archetype_enters_the_same_feasible_timeline():
+    res = build_param_grid()
+    animals = [c for c in res["feasible"] if c["params"].get("animals")]
+    assert animals
+    assert res["winner"]["params"]["animals"] == {"COW": 1, "SHEEP": 4}
+    score = res["winner"]["score"]
+    assert score["min_cash_balance"] >= 0
+    assert score["shed_overflow"] == 0
+    assert score["route_violation_days"] == []
 
 
 def test_score_only_rejected_by_gate():

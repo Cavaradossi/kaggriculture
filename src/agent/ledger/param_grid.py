@@ -1,10 +1,7 @@
 """E4 L2b param_grid (BLUEPRINT E4 / MODELING C.3 step 5).
 
 Offline joint search over integer crop counts, wheat make-or-buy, hired hands and
-fertilizer purchase. Animal candidates are enumerated but PRUNED at the consumption
-gate: animal ledger rows are usage=score_only, so their numbers cannot enter
-param_grid (BLUEPRINT §13 red line 2 / MODELING 3.5). The competitive multi-hand
-animal loop is therefore deferred (see §14.3).
+fertilizer purchase, plus the fixed live cow/sheep financing archetype.
 
 Every candidate's ledger-derived numeric inputs MUST pass can_enter_param_grid
 before entering the grid (red line 2). Only QUOTA rows (absorption_grid_row,
@@ -18,6 +15,7 @@ from src.agent.ledger.core import (
     absorption_grid_row, wheat_price_path, crop_price_path, score_candidate,
 )
 from src.agent.constants import CROPS, SHOPS
+from src.agent.ledger.animal import animal_quota_row, fertilizer_quota_row
 
 
 # Crops in E4 scope: only those with a pinned ledger price formula (WHEAT, CARROT).
@@ -56,20 +54,22 @@ def _point_to_params(pt):
         "buy_land": pt.get("buy_land", 0),   # E5: extra quadrants (0/1/2)
     }
     if pt.get("animals", 0) > 0:
-        params["animals"] = {"GOOSE": pt["animals"]}
+        params["animals"] = {"COW": 1, "SHEEP": 4}
     return params
 
 
 def _ledger_inputs(params):
     """Ledger-derived QUOTA inputs that must clear the gate. No score_only rows."""
-    inputs = [absorption_grid_row("WHEAT", _EXPECTED_SHOPS_AT_CAP, day=20),
-              absorption_grid_row("CARROT", _EXPECTED_SHOPS_AT_CAP, day=20)]
-    if params["crops"].get("WHEAT"):
-        inputs.append(crop_price_path("WHEAT", params["crops"]["WHEAT"]))
-    if params["crops"].get("CARROT"):
-        inputs.append(crop_price_path("CARROT", params["crops"]["CARROT"]))
+    inputs = []
+    for crop, quantity in params["crops"].items():
+        inputs.append(absorption_grid_row(crop, _EXPECTED_SHOPS_AT_CAP, day=20))
+        inputs.append(crop_price_path(crop, quantity))
     if params["wheat_buy"] > 0:
         inputs.append(wheat_price_path(params["wheat_buy"]))
+    for species in params.get("animals", {}):
+        inputs.append(animal_quota_row(species))
+    if params.get("animals"):
+        inputs.append(fertilizer_quota_row())
     return inputs
 
 
@@ -108,12 +108,20 @@ def build_param_grid(detailed=True):
     for combo in product(*[ranges[k] for k in keys]):
         pt = dict(zip(keys, combo))
         params = _point_to_params(pt)
-        # Animals use a score_only ledger row -> cannot enter param_grid -> prune.
-        if params.get("animals"):
+        # The live animal archetype has one canonical crop/cash opening. Avoid
+        # counting duplicate axis combinations as independent evidence.
+        if params.get("animals") and not (
+                pt["WHEAT"] == 16 and pt["CARROT"] == 4
+                and pt["wheat_buy"] == 0 and pt["fert_buy"] == 0
+                and pt["buy_land"] == 0):
             candidates.append({"params": params, "gated": False,
-                               "prune_reason": "animal row is score_only",
+                               "prune_reason": "noncanonical animal opening",
                                "score": None})
             continue
+        if params.get("animals"):
+            params["crops"] = {"WHEAT": 5, "MELON": 5}
+            params["seed_cost"] = (5 * CROPS["WHEAT"]["seed"]
+                                   + 5 * CROPS["MELON"]["seed"])
         inputs = _ledger_inputs(params)
         gated = all(can_enter_param_grid(v) for v in inputs)
         score = score_candidate(_Candidate(params)) if gated else None

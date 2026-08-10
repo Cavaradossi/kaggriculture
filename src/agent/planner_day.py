@@ -26,11 +26,10 @@ ANIMAL_CFG_PATH_HINT = os.path.join(
 
 _WINNER_CACHE = None
 
-#: Pinned mirror of the E5 grid winner's ``buy_land``, used only when the
-#: degrade ladder strips the candidate re-score (BLUEPRINT §3 rung 3) before the
-#: real search has ever run. It is NOT a second source of truth:
-#: ``test_degrade.py`` fails if the live grid winner ever drifts away from it,
-#: so the fallback cannot quietly go stale.
+#: Pinned mirror of the promoted E5 live A/B cap and the online lightweight
+#: proxy, used only when the degrade ladder strips candidate re-score before
+#: the proxy has run. The detailed E4 mean-field winner is intentionally not
+#: authoritative for this live route-cost decision.
 FALLBACK_BUY_LAND = 1
 
 def _load_animal_cfg():
@@ -93,6 +92,13 @@ def _hire_count(money, reserve=80):
 SEASON_DAYS = 30        # 720 turns / 24 turns-per-day; valid days are 0..29
 LAND_CASH_RESERVE = 400  # keep this much working capital after a land buy
 ANIMAL_MAX_EXTRA_LAND = 1  # live route-cost ablation; independent of ledger winner
+# The tracker remains live, but the decision consumer is opt-in.  The paired
+# ablation found no response against the reactive champion and seed-dependent
+# gains/losses against the pressure replay, so no empirical threshold is safe
+# enough to ship as a production default yet.
+E6_ENABLED = False
+E6_WHEAT_PRESSURE_THRESHOLD = 12
+E6_WHEAT_TILE_SHIFT = 5
 
 
 def _plant_deadline(crop):
@@ -185,13 +191,15 @@ def decide(state, allow_rescore=True, opp_intervals=None):
     plant_caps["CARROT"] = plant_caps.get("CARROT", 0) + buy_land_target * 4
     plant_caps["TOMATO"] = 8
     plant_caps["STRAWBERRY"] = 3
-    # E6 now has a real decision consumer.  If the public conservation tracker
+    # E6 experimental consumer. If enabled and the public conservation tracker
     # says the opponent is a net WHEAT buyer, protect feed/cash supply by moving
-    # five tiles from shallow melon into wheat.  A net seller leaves the neutral
-    # plan unchanged because cheap market wheat is then available.
-    if _opponent_wheat_pressure(opp_intervals) > 12:
-        plant_caps["WHEAT"] += 5
-        plant_caps["MELON"] = max(0, plant_caps["MELON"] - 5)
+    # tiles from shallow melon into wheat. The production default stays off
+    # until a threshold/shift pair clears the paired promotion gate.
+    if (E6_ENABLED
+            and _opponent_wheat_pressure(opp_intervals) > E6_WHEAT_PRESSURE_THRESHOLD):
+        shift = max(0, int(E6_WHEAT_TILE_SHIFT))
+        plant_caps["WHEAT"] += shift
+        plant_caps["MELON"] = max(0, plant_caps["MELON"] - shift)
     # Past a crop's planting deadline the seed can never mature -- zero the cap
     # so neither the seed buyer nor the scheduler wastes cash/actions on it.
     for crop in list(plant_caps):

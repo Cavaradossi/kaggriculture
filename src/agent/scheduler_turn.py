@@ -1,4 +1,8 @@
 from src.agent.constants import CROPS, ANIMALS, _CROP_PLANT_PRIORITY
+from src.agent.routing import assign
+
+
+ROUTING_MODE = "legacy"
 
 
 def _is_plant(tile):
@@ -234,7 +238,8 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0):
     return None
 
 
-def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0):
+def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
+                 preferred_task=None):
     x, y = pos
     tile = state.tile(x, y)
     if claimed is None:
@@ -287,7 +292,14 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0):
     #    almost always. The crew then planted 2767 times, watered 665 and
     #    harvested 121: every crop died of thirst, turned to WEED, got dug up
     #    and replanted. Planting is worthless without the water to finish it.
-    target = _nearest_task(pos, state, plan, claimed, under_cap, unit_idx)
+    target = None
+    if preferred_task is not None:
+        candidate = preferred_task["target"]
+        kind = preferred_task.get("kind")
+        if candidate not in claimed and (kind != "free" or under_cap):
+            target = candidate
+    if target is None:
+        target = _nearest_task(pos, state, plan, claimed, under_cap, unit_idx)
     if target is not None:
         claimed.add(target)
         return _step_toward(pos, target)
@@ -296,7 +308,93 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0):
 
 
 
-def build_turn_actions(state, plan):
+def _routing_tasks(state, plan, budget):
+    """Extract live tasks with per-backpack compatibility constraints."""
+    tasks = []
+    units = state.unit_positions()
+    all_units = set(range(len(units)))
+    under_cap = _under_planted_capacity(state, plan, budget)
+
+    def add(target, rank, kind, compatible=None):
+        compatible = all_units if compatible is None else set(compatible)
+        if compatible:
+            tasks.append({"target": target, "rank": rank, "kind": kind,
+                          "compatible": compatible})
+
+    free = []
+    for y, row in enumerate(state.farm.get("tiles", [])):
+        for x, tile in enumerate(row):
+            if not state.is_unlocked(x, y):
+                continue
+            pos = (x, y)
+            if _is_plant(tile):
+                if _is_mature(tile, state.day):
+                    add(pos, 1, "harvest")
+                elif _needs_water(tile, state.day):
+                    rank = 0 if tile.get("consecutive_unwatered", 0) >= 1 else 2
+                    add(pos, rank, "water")
+            elif _is_weed(tile) and not state.is_shed_access(x, y):
+                add(pos, 4, "weed")
+            elif tile is None and not state.is_shed_access(x, y):
+                free.append(pos)
+
+    structures = state.animal_structures() if plan.get("enable_animals") else []
+    needs_wheat = False
+    needs_species = set()
+    for x, y, tile in structures:
+        pos = (x, y)
+        animal = tile.get("animal")
+        if animal is None:
+            compatible = []
+            for unit_index in all_units:
+                inventory = state.farmer_inventory(unit_index)
+                if any(ANIMALS.get(species) == tile.get("kind")
+                       and inventory.get(species, 0) > 0 for species in ANIMALS):
+                    compatible.append(unit_index)
+            if compatible:
+                add(pos, 1, "place", compatible)
+            else:
+                for species, structure in ANIMALS.items():
+                    if structure == tile.get("kind") and state.shed().get(species, 0) > 0:
+                        needs_species.add(species)
+            continue
+        if tile.get("yield_units", 0) > 0:
+            add(pos, 0, "animal_harvest")
+        elif not tile.get("fed_today", False):
+            compatible = [index for index in all_units
+                          if state.farmer_inventory(index).get("WHEAT", 0) > 0]
+            if compatible:
+                rank = 0 if int(tile.get("consecutive_unfed", 0)) >= 1 else 2
+                add(pos, rank, "feed", compatible)
+            elif state.shed().get("WHEAT", 0) > 0:
+                needs_wheat = True
+        elif not tile.get("cared_today", False):
+            add(pos, 2, "care")
+        elif tile.get("fertilizer_available", False):
+            add(pos, 3, "fertilizer")
+
+    if plan.get("enable_animals") and not structures and state.day >= 1:
+        for pos in free:
+            add(pos, 1, "build")
+    elif under_cap:
+        for pos in free:
+            add(pos, 3, "free")
+
+    shed_targets = state.shed_access_tiles()
+    if needs_wheat:
+        compatible = [index for index in all_units
+                      if state.farmer_inventory(index).get("WHEAT", 0) <= 0]
+        for pos in shed_targets:
+            add(pos, 1, "pickup_wheat", compatible)
+    for species in sorted(needs_species):
+        compatible = [index for index in all_units
+                      if state.farmer_inventory(index).get(species, 0) <= 0]
+        for pos in shed_targets:
+            add(pos, 1, "pickup_" + species.lower(), compatible)
+    return tasks
+
+
+def build_turn_actions(state, plan, routing_mode=None):
     """One action per unit (index 0 = farmer, 1+ = hands).
 
     `claimed` is threaded through so units pick DISTINCT targets: the router is
@@ -305,8 +403,14 @@ def build_turn_actions(state, plan):
     """
     claimed = set()
     budget = _plant_budget(state)
-    return [_unit_action(pos, state, plan, claimed, budget, idx)
-            for idx, pos in enumerate(state.unit_positions())]
+    units = state.unit_positions()
+    mode = routing_mode or plan.get("routing_mode") or ROUTING_MODE
+    tasks = [] if mode == "legacy" else _routing_tasks(state, plan, budget)
+    assignment = ([None] * len(units) if mode == "legacy"
+                  else assign(units, tasks, mode))
+    return [_unit_action(pos, state, plan, claimed, budget, idx,
+                         tasks[assignment[idx]] if assignment[idx] is not None else None)
+            for idx, pos in enumerate(units)]
 
 def _animal_in_place(pos, state, plan, unit_idx=0):
     if not plan.get("enable_animals"):

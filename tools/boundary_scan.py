@@ -43,6 +43,7 @@ LAYER = {
     "src.agent.l0_starter": 6,  # alternate top-level entry point (KAGG_AGENT=l0)
     "src.agent.safety_layer": 5,
     "src.agent.scheduler_turn": 4,
+    "src.agent.routing": 4,
     "src.agent.market_planner": 4,
     "src.agent.planner_day": 3,
     "src.agent.archetypes": 3,

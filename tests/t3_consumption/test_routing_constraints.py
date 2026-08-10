@@ -1,0 +1,60 @@
+from src.agent.routing import greedy_assignment, hungarian_assignment
+from src.agent.scheduler_turn import _plant_budget, _routing_tasks
+from src.agent.state_parser import GameState
+
+
+def _state(inventories, shed=None, animal=None):
+    tiles = [[None] * 10 for _ in range(10)]
+    tiles[0][0] = {
+        "kind": "PASTURE", "animal": animal or "COW", "yield_units": 0,
+        "fed_today": False, "cared_today": False,
+        "fertilizer_available": False, "consecutive_unfed": 1,
+    }
+    return GameState({
+        "player": 0, "day": 5, "hour": 2, "step": 122,
+        "farms": [{"money": 3000, "tiles": tiles, "farmer": [0, 1],
+                   "hands": [[0, 0]], "unlocked_quadrants": ["NW"]}],
+        "private": {"shed": shed or {}, "seeds": {}, "inventories": inventories},
+        "market": {}, "town": {},
+    })
+
+
+def _plan():
+    return {"enable_animals": True, "plant_caps": {}, "max_planted": 0}
+
+
+def test_feed_task_is_compatible_only_with_the_backpack_holding_wheat():
+    state = _state([{}, {"WHEAT": 1}])
+    tasks = _routing_tasks(state, _plan(), _plant_budget(state))
+    feed_index = next(i for i, task in enumerate(tasks) if task["kind"] == "feed")
+    assert tasks[feed_index]["compatible"] == {1}
+    units = state.unit_positions()
+    assert greedy_assignment(units, tasks)[1] == feed_index
+    assert hungarian_assignment(units, tasks)[1] == feed_index
+
+
+def test_missing_backpack_wheat_creates_compatible_shed_pickup_tasks():
+    state = _state([{}, {}], shed={"WHEAT": 5})
+    tasks = _routing_tasks(state, _plan(), _plant_budget(state))
+    assert not any(task["kind"] == "feed" for task in tasks)
+    pickup = [task for task in tasks if task["kind"] == "pickup_wheat"]
+    assert len(pickup) == 4
+    assert all(task["compatible"] == {0, 1} for task in pickup)
+
+
+def test_other_backpack_goods_do_not_create_a_false_capacity_constraint():
+    # CAP_UNIT_INVENTORY_CAP: 1.32.6 backpacks are unbounded dicts. A unit that
+    # already carries wool remains eligible to PICKUP the wheat it needs.
+    state = _state([{"WOOL": 99}, {}], shed={"WHEAT": 5})
+    tasks = _routing_tasks(state, _plan(), _plant_budget(state))
+    pickup = [task for task in tasks if task["kind"] == "pickup_wheat"]
+    assert pickup and all(task["compatible"] == {0, 1} for task in pickup)
+
+
+def test_incompatible_nearest_task_does_not_steal_assignment():
+    units = [(0, 0), (9, 9)]
+    tasks = [
+        {"target": (0, 0), "rank": 0, "kind": "private", "compatible": {1}},
+        {"target": (9, 9), "rank": 1, "kind": "public", "compatible": {0, 1}},
+    ]
+    assert hungarian_assignment(units, tasks) == [1, 0]

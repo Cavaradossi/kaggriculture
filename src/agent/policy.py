@@ -35,13 +35,14 @@ class _Session:
     Keyed by player because self-play runs BOTH seats through this function.
     """
 
-    __slots__ = ("turn", "_tracker", "controller", "plan")
+    __slots__ = ("turn", "_tracker", "controller", "plan", "opp_window")
 
     def __init__(self, turn):
         self.turn = turn
         self._tracker = None
         self.controller = degrade.DegradeController()
         self.plan = None
+        self.opp_window = None
 
     def tracker(self):
         # Imported lazily: PERF-001 forbids paying for E6 at import time.
@@ -125,13 +126,19 @@ def _track_opponent(observation, state, action, session):
         # The env reads its step counter as day*turnsPerDay + hour
         # (kaggriculture.py:887,926-927); both fields are public.
         step = state.day * TURNS_PER_DAY + state.hour
-        session.tracker().update(
+        tracker = session.tracker()
+        tracker.update(
             opp_public or {},
             market=observation.get("market"),
             own_orders=action.get("market"),
             town=observation.get("town"),
             step=step,
         )
+        # Fold the hour-23 -> hour-0 transition first, then begin the new daily
+        # window while preserving the inventory baseline and pending action.
+        if state.day > 0 and state.hour == 0:
+            session.opp_window = tracker.as_ledger_values()
+            tracker.start_new_window()
     except Exception:
         if get_run_mode() != RunMode.ONLINE:
             raise
@@ -150,8 +157,9 @@ def _compose(observation, state, session):
     budget = _load_budget()
 
     if ctl.stage_on(degrade.STAGE_CACHED_L1):
-        opp_intervals = (session._tracker.as_ledger_values()
-                         if session._tracker is not None else None)
+        opp_intervals = session.opp_window if state.hour <= 1 else None
+        if opp_intervals is None and session._tracker is not None:
+            opp_intervals = session._tracker.as_ledger_values()
         plan = decide(state,
                       allow_rescore=ctl.stage_on(degrade.STAGE_CANDIDATE_RESCORE),
                       opp_intervals=opp_intervals)

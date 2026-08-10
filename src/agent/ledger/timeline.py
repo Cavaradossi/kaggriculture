@@ -13,7 +13,7 @@ from math import ceil
 from src.agent.constants import (
     CROPS, PRODUCTS, SHED_CAPACITY, STARTING_MONEY, TURNS_PER_DAY,
     MAX_MARKET_ORDERS, LAND_PRICES, LAND_ORDER,
-    SHOPS, TOWN_SHOP_SELL_INTERVAL, TOWN_CENTER_SELL_INTERVAL,
+    SHOPS, TOWN_SHOP_SELL_INTERVAL, TOWN_CENTER_SELL_INTERVAL, ANIMAL_COST,
 )
 from src.agent.lib.prices import price_for
 
@@ -97,6 +97,15 @@ def _quote_and_commit(player, order, market, shed_capacity, quoted_price=None):
         shed[item] = shed.get(item, 0) + 1
         market[item] -= 1
         return {"op": op, "item": item, "price": price}
+    if op == "BUY_ANIMAL" and item in ANIMAL_COST:
+        if _shed_total(shed) >= shed_capacity:
+            return False
+        price = ANIMAL_COST[item]
+        if cash < price:
+            return False
+        player["cash"] -= price
+        shed[item] = shed.get(item, 0) + 1
+        return {"op": op, "item": item, "price": price}
     if op == "SELL" and item in PRODUCTS:
         if shed.get(item, 0) <= 0:
             return False
@@ -163,6 +172,8 @@ def simulate_market_turn(players, market_inventory, orders, step=0,
                     quotes.append(price_for(order[1], market[order[1]]))
                 elif order[0] == "BUY_PRODUCT" and order[1] in ("WHEAT", "FERTILIZER"):
                     quotes.append(price_for(order[1], market[order[1]] - 1))
+                elif order[0] == "BUY_ANIMAL" and order[1] in ANIMAL_COST:
+                    quotes.append(ANIMAL_COST[order[1]])
                 else:
                     quotes.append(None)
             committed = False

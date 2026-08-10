@@ -1,0 +1,1766 @@
+{
+  "configs": [
+    {
+      "enabled": false,
+      "name": "off",
+      "shift": 0,
+      "threshold": 0
+    },
+    {
+      "enabled": true,
+      "name": "12:3",
+      "shift": 3,
+      "threshold": 12
+    },
+    {
+      "enabled": true,
+      "name": "12:5",
+      "shift": 5,
+      "threshold": 12
+    },
+    {
+      "enabled": true,
+      "name": "12:8",
+      "shift": 8,
+      "threshold": 12
+    },
+    {
+      "enabled": true,
+      "name": "24:5",
+      "shift": 5,
+      "threshold": 24
+    },
+    {
+      "enabled": true,
+      "name": "6:3",
+      "shift": 3,
+      "threshold": 6
+    },
+    {
+      "enabled": true,
+      "name": "6:5",
+      "shift": 5,
+      "threshold": 6
+    }
+  ],
+  "decision": {
+    "gate": "DONE=100%; positive mean reward against every opponent; no mean margin regression against any opponent; no negative paired reward.",
+    "production_enabled": false,
+    "rejected": {
+      "12:3": [
+        "no_reward_uplift:champion:off",
+        "no_reward_uplift:replay:91600096:1"
+      ],
+      "12:5": [
+        "no_reward_uplift:champion:off",
+        "no_reward_uplift:replay:91600096:1"
+      ],
+      "12:8": [
+        "no_reward_uplift:champion:off",
+        "no_reward_uplift:replay:91600096:1"
+      ],
+      "24:5": [
+        "no_reward_uplift:champion:off",
+        "no_reward_uplift:replay:91600096:1"
+      ],
+      "6:3": [
+        "no_reward_uplift:champion:off"
+      ],
+      "6:5": [
+        "negative_paired_reward",
+        "no_reward_uplift:champion:off"
+      ]
+    },
+    "selected": "off",
+    "status": "closed-ablation-production-off"
+  },
+  "deltas_vs_off": {
+    "12:3": {
+      "mean_margin_delta_vs_off": 0.0,
+      "mean_reward_delta_vs_off": 0.0
+    },
+    "12:5": {
+      "mean_margin_delta_vs_off": 0.0,
+      "mean_reward_delta_vs_off": 0.0
+    },
+    "12:8": {
+      "mean_margin_delta_vs_off": 0.0,
+      "mean_reward_delta_vs_off": 0.0
+    },
+    "24:5": {
+      "mean_margin_delta_vs_off": 0.0,
+      "mean_reward_delta_vs_off": 0.0
+    },
+    "6:3": {
+      "mean_margin_delta_vs_off": 31.25,
+      "mean_reward_delta_vs_off": 31.25
+    },
+    "6:5": {
+      "mean_margin_delta_vs_off": 604.6666666666642,
+      "mean_reward_delta_vs_off": 283.58333333333394
+    },
+    "off": {
+      "mean_margin_delta_vs_off": 0.0,
+      "mean_reward_delta_vs_off": 0.0
+    }
+  },
+  "design": "paired config x seed x player swap x fixed opponent",
+  "environment": "kaggriculture 1.32.6",
+  "opponents": [
+    "champion:off",
+    "replay:91600096:1"
+  ],
+  "paired_deltas": {
+    "12:3": {
+      "mean_margin_delta": 0.0,
+      "mean_reward_delta": 0.0,
+      "median_reward_delta": 0.0,
+      "min_reward_delta": 0.0,
+      "n": 12,
+      "negative_reward_pairs": 0,
+      "rows": [
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 2
+        }
+      ]
+    },
+    "12:5": {
+      "mean_margin_delta": 0.0,
+      "mean_reward_delta": 0.0,
+      "median_reward_delta": 0.0,
+      "min_reward_delta": 0.0,
+      "n": 12,
+      "negative_reward_pairs": 0,
+      "rows": [
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 2
+        }
+      ]
+    },
+    "12:8": {
+      "mean_margin_delta": 0.0,
+      "mean_reward_delta": 0.0,
+      "median_reward_delta": 0.0,
+      "min_reward_delta": 0.0,
+      "n": 12,
+      "negative_reward_pairs": 0,
+      "rows": [
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 2
+        }
+      ]
+    },
+    "24:5": {
+      "mean_margin_delta": 0.0,
+      "mean_reward_delta": 0.0,
+      "median_reward_delta": 0.0,
+      "min_reward_delta": 0.0,
+      "n": 12,
+      "negative_reward_pairs": 0,
+      "rows": [
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 2
+        }
+      ]
+    },
+    "6:3": {
+      "mean_margin_delta": 31.25,
+      "mean_reward_delta": 31.25,
+      "median_reward_delta": 0.0,
+      "min_reward_delta": 0.0,
+      "n": 12,
+      "negative_reward_pairs": 0,
+      "rows": [
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 126.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 126.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 123.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 123.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 126.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 126.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 2
+        }
+      ]
+    },
+    "6:5": {
+      "mean_margin_delta": 604.6666666666666,
+      "mean_reward_delta": 283.5833333333333,
+      "median_reward_delta": 0.0,
+      "min_reward_delta": -3097.0,
+      "n": 12,
+      "negative_reward_pairs": 2,
+      "rows": [
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 2725.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 3250.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 0
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 4168.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": 3174.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 3571.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": 3173.0,
+          "seed": 1
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 0,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": -1604.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 0,
+          "reward_delta": -3097.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": 0.0,
+          "opponent": "champion:off",
+          "play_seat": 1,
+          "reward_delta": 0.0,
+          "seed": 2
+        },
+        {
+          "margin_delta": -1604.0,
+          "opponent": "replay:91600096:1",
+          "play_seat": 1,
+          "reward_delta": -3097.0,
+          "seed": 2
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "config": "off",
+      "margin": 921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16833.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17754.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "6:3",
+      "margin": 921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16833.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17754.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "6:5",
+      "margin": 921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16833.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17754.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "12:3",
+      "margin": 921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16833.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17754.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "12:5",
+      "margin": 921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16833.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17754.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "12:8",
+      "margin": 921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16833.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17754.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "24:5",
+      "margin": 921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16833.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17754.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "off",
+      "margin": -921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17754.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16833.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "6:3",
+      "margin": -921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17754.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16833.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "6:5",
+      "margin": -921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17754.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16833.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "12:3",
+      "margin": -921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17754.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16833.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "12:5",
+      "margin": -921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17754.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16833.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "12:8",
+      "margin": -921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17754.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16833.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "24:5",
+      "margin": -921.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17754.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16833.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "off",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "6:3",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "6:5",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "12:3",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "12:5",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "12:8",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "24:5",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "off",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "6:3",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "6:5",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "12:3",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "12:5",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "12:8",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "24:5",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "off",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "6:3",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "6:5",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "12:3",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "12:5",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "12:8",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "24:5",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "off",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "6:3",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "6:5",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "12:3",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "12:5",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "12:8",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "24:5",
+      "margin": 0.0,
+      "opponent": "champion:off",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "off",
+      "margin": -112920.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 121387.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 8467.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "6:3",
+      "margin": -112794.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 121387.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 8593.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "6:5",
+      "margin": -110195.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 121912.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 11717.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "12:3",
+      "margin": -112920.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 121387.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 8467.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "12:5",
+      "margin": -112920.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 121387.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 8467.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "12:8",
+      "margin": -112920.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 121387.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 8467.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "24:5",
+      "margin": -112920.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 121387.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 8467.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "off",
+      "margin": -104599.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 115166.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 10567.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "6:3",
+      "margin": -104599.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 115166.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 10567.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "6:5",
+      "margin": -104599.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 115166.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 10567.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "12:3",
+      "margin": -104599.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 115166.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 10567.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "12:5",
+      "margin": -104599.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 115166.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 10567.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "12:8",
+      "margin": -104599.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 115166.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 10567.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "24:5",
+      "margin": -104599.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 115166.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 10567.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "config": "off",
+      "margin": -139887.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 148033.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 8146.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "6:3",
+      "margin": -139764.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 148033.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 8269.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "6:5",
+      "margin": -135719.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 147039.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 11320.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "12:3",
+      "margin": -139887.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 148033.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 8146.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "12:5",
+      "margin": -139887.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 148033.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 8146.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "12:8",
+      "margin": -139887.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 148033.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 8146.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "24:5",
+      "margin": -139887.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 148033.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 8146.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "off",
+      "margin": -129836.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 137984.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 8148.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "6:3",
+      "margin": -129710.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 137984.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 8274.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "6:5",
+      "margin": -126265.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 137586.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 11321.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "12:3",
+      "margin": -129836.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 137984.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 8148.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "12:5",
+      "margin": -129836.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 137984.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 8148.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "12:8",
+      "margin": -129836.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 137984.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 8148.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "24:5",
+      "margin": -129836.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 137984.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 8148.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "config": "off",
+      "margin": -75432.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 89135.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 13703.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "6:3",
+      "margin": -75432.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 89135.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 13703.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "6:5",
+      "margin": -77036.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 87642.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 10606.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "12:3",
+      "margin": -75432.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 89135.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 13703.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "12:5",
+      "margin": -75432.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 89135.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 13703.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "12:8",
+      "margin": -75432.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 89135.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 13703.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "24:5",
+      "margin": -75432.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 89135.0,
+      "opponent_status": "DONE",
+      "play_seat": 0,
+      "reward": 13703.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "off",
+      "margin": -75432.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 89135.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 13703.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "6:3",
+      "margin": -75432.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 89135.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 13703.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "6:5",
+      "margin": -77036.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 87642.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 10606.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "12:3",
+      "margin": -75432.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 89135.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 13703.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "12:5",
+      "margin": -75432.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 89135.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 13703.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "12:8",
+      "margin": -75432.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 89135.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 13703.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "config": "24:5",
+      "margin": -75432.0,
+      "opponent": "replay:91600096:1",
+      "opponent_reward": 89135.0,
+      "opponent_status": "DONE",
+      "play_seat": 1,
+      "reward": 13703.0,
+      "seed": 2,
+      "status": "DONE"
+    }
+  ],
+  "schema_version": 1,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "summary": {
+    "12:3": {
+      "done_rate": 1.0,
+      "mean_margin": -53175.5,
+      "mean_reward": 13772.75,
+      "median_reward": 15181.0,
+      "n": 12
+    },
+    "12:5": {
+      "done_rate": 1.0,
+      "mean_margin": -53175.5,
+      "mean_reward": 13772.75,
+      "median_reward": 15181.0,
+      "n": 12
+    },
+    "12:8": {
+      "done_rate": 1.0,
+      "mean_margin": -53175.5,
+      "mean_reward": 13772.75,
+      "median_reward": 15181.0,
+      "n": 12
+    },
+    "24:5": {
+      "done_rate": 1.0,
+      "mean_margin": -53175.5,
+      "mean_reward": 13772.75,
+      "median_reward": 15181.0,
+      "n": 12
+    },
+    "6:3": {
+      "done_rate": 1.0,
+      "mean_margin": -53144.25,
+      "mean_reward": 13804.0,
+      "median_reward": 15181.0,
+      "n": 12
+    },
+    "6:5": {
+      "done_rate": 1.0,
+      "mean_margin": -52570.833333333336,
+      "mean_reward": 14056.333333333334,
+      "median_reward": 14188.0,
+      "n": 12
+    },
+    "off": {
+      "done_rate": 1.0,
+      "mean_margin": -53175.5,
+      "mean_reward": 13772.75,
+      "median_reward": 15181.0,
+      "n": 12
+    }
+  },
+  "summary_by_opponent": {
+    "champion:off": {
+      "12:3": {
+        "done_rate": 1.0,
+        "mean_margin": 0.0,
+        "mean_reward": 17089.833333333332,
+        "median_reward": 17075.0,
+        "n": 6
+      },
+      "12:5": {
+        "done_rate": 1.0,
+        "mean_margin": 0.0,
+        "mean_reward": 17089.833333333332,
+        "median_reward": 17075.0,
+        "n": 6
+      },
+      "12:8": {
+        "done_rate": 1.0,
+        "mean_margin": 0.0,
+        "mean_reward": 17089.833333333332,
+        "median_reward": 17075.0,
+        "n": 6
+      },
+      "24:5": {
+        "done_rate": 1.0,
+        "mean_margin": 0.0,
+        "mean_reward": 17089.833333333332,
+        "median_reward": 17075.0,
+        "n": 6
+      },
+      "6:3": {
+        "done_rate": 1.0,
+        "mean_margin": 0.0,
+        "mean_reward": 17089.833333333332,
+        "median_reward": 17075.0,
+        "n": 6
+      },
+      "6:5": {
+        "done_rate": 1.0,
+        "mean_margin": 0.0,
+        "mean_reward": 17089.833333333332,
+        "median_reward": 17075.0,
+        "n": 6
+      },
+      "off": {
+        "done_rate": 1.0,
+        "mean_margin": 0.0,
+        "mean_reward": 17089.833333333332,
+        "median_reward": 17075.0,
+        "n": 6
+      }
+    },
+    "replay:91600096:1": {
+      "12:3": {
+        "done_rate": 1.0,
+        "mean_margin": -106351.0,
+        "mean_reward": 10455.666666666666,
+        "median_reward": 9517.0,
+        "n": 6
+      },
+      "12:5": {
+        "done_rate": 1.0,
+        "mean_margin": -106351.0,
+        "mean_reward": 10455.666666666666,
+        "median_reward": 9517.0,
+        "n": 6
+      },
+      "12:8": {
+        "done_rate": 1.0,
+        "mean_margin": -106351.0,
+        "mean_reward": 10455.666666666666,
+        "median_reward": 9517.0,
+        "n": 6
+      },
+      "24:5": {
+        "done_rate": 1.0,
+        "mean_margin": -106351.0,
+        "mean_reward": 10455.666666666666,
+        "median_reward": 9517.0,
+        "n": 6
+      },
+      "6:3": {
+        "done_rate": 1.0,
+        "mean_margin": -106288.5,
+        "mean_reward": 10518.166666666666,
+        "median_reward": 9580.0,
+        "n": 6
+      },
+      "6:5": {
+        "done_rate": 1.0,
+        "mean_margin": -105141.66666666667,
+        "mean_reward": 11022.833333333334,
+        "median_reward": 10963.0,
+        "n": 6
+      },
+      "off": {
+        "done_rate": 1.0,
+        "mean_margin": -106351.0,
+        "mean_reward": 10455.666666666666,
+        "median_reward": 9517.0,
+        "n": 6
+      }
+    }
+  }
+}

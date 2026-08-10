@@ -287,13 +287,26 @@ def test_perf003_full_strength_turn_still_runs_the_search(base_obs, spy):
 
 
 def test_perf003_pinned_fallback_matches_the_live_grid_winner():
-    """Anti-drift: the degrade fallback is a mirror of the E5 winner, not an
-    independent guess. If the ledger ever picks a different buy_land, this
-    fails instead of the agent quietly planting a wrong-sized farm."""
+    """Anti-drift: fallback, online proxy, and promoted E5 A/B must agree.
+
+    The detailed E4 winner is a mean-field feasibility score and may select a
+    different land count; it must not overwrite the independent live E5 gate.
+    """
+    import json
+    import os
     from src.agent.ledger.param_grid import build_param_grid
-    winner = build_param_grid().get("winner")
+    winner = build_param_grid(detailed=False).get("winner")
     assert winner is not None
-    assert planner_day.FALLBACK_BUY_LAND == winner["params"].get("buy_land")
+    result_path = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+        "src", "agent", "experiments", "results", "e5_land.json",
+    )
+    with open(result_path, encoding="utf-8") as handle:
+        selected = json.load(handle)["decision"]["selected_cap"]
+    assert (planner_day.FALLBACK_BUY_LAND
+            == winner["params"].get("buy_land")
+            == planner_day.ANIMAL_MAX_EXTRA_LAND
+            == selected)
 
 
 def test_perf003_frozen_opening_survives_early_degrade_rungs(base_obs):

@@ -9,9 +9,12 @@ def _best(pred):
     return max(cands, key=lambda c: c["score"]["terminal_value"]) if cands else None
 
 def test_land_candidates_enumerated_and_gated():
-    has_land = [c for c in build_param_grid()["feasible"]
-                if c["params"].get("buy_land", 0) > 0]
-    assert has_land, "expected gated buy_land candidates"
+    has_land = [c for c in build_param_grid()["candidates"]
+                if c["params"].get("buy_land", 0) > 0 and c["gated"]]
+    assert has_land, "expected land candidates to enter timeline screening"
+    # Corrected backpack/action accounting can reject every static land cohort;
+    # E5 promotion is therefore decided by the independent reactive engine A/B.
+    assert all(c["score"] is not None for c in has_land)
 
 def test_e5_screening_model_reports_land_margin_but_is_not_an_exit_oracle():
     best_no_land = _best(lambda p: p.get("buy_land", 0) == 0)

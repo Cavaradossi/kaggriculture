@@ -13,6 +13,7 @@ if ROOT not in sys.path:
 from kaggle_environments import make  # noqa: E402
 from main import agent as live_agent  # noqa: E402
 import src.agent.planner_day as planner  # noqa: E402
+import src.agent.scheduler_turn as scheduler  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
 from tests.fixtures.replay_opponents import replay_agent  # noqa: E402
@@ -20,11 +21,20 @@ from tests.fixtures.replay_opponents import replay_agent  # noqa: E402
 
 def capped_agent(cap):
     def agent(obs, config):
-        planner.ANIMAL_MAX_EXTRA_LAND = int(cap)
-        # The production proxy is the promoted cap=1 winner. Experiments must
-        # force a two-land upstream request or cap=2 would silently equal cap=1.
-        planner._WINNER_CACHE = 2
-        return live_agent(obs, config)
+        old_cap = planner.ANIMAL_MAX_EXTRA_LAND
+        old_winner = planner._WINNER_CACHE
+        old_routing = scheduler.ROUTING_MODE
+        try:
+            planner.ANIMAL_MAX_EXTRA_LAND = int(cap)
+            # Force an upstream request above both treatments; otherwise cap=1
+            # can silently equal cap=0 because of the cached online proxy.
+            planner._WINNER_CACHE = 2
+            scheduler.ROUTING_MODE = "legacy"
+            return live_agent(obs, config)
+        finally:
+            planner.ANIMAL_MAX_EXTRA_LAND = old_cap
+            planner._WINNER_CACHE = old_winner
+            scheduler.ROUTING_MODE = old_routing
     return agent
 
 
@@ -99,21 +109,29 @@ def summarize_by_opponent(rows):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--caps", nargs="+", type=int, default=(0, 1, 2))
-    parser.add_argument("--seeds", nargs="+", type=int, default=(0, 1, 2))
-    parser.add_argument("--opponents", nargs="+", default=(
-        "pass", "champion:1", "replay:91537595:0",
-        "replay:91542164:0", "replay:91600096:1",
-    ))
+    parser.add_argument("--caps", nargs="+", type=int, default=(0, 1))
+    parser.add_argument("--seeds", nargs="+", type=int, default=tuple(range(10)))
+    parser.add_argument("--opponents", nargs="+", default=("champion:1",))
     parser.add_argument("--output", default="src/agent/experiments/results/e5_land.json")
     args = parser.parse_args()
     rows = run(args.caps, args.seeds, args.opponents)
     report = {
         "schema_version": 1, "stage": "E5", "environment": "kaggriculture 1.32.6",
-        "design": "paired caps x seeds x player swap x opponent pool",
+        "design": "paired cap 0/1 x seeds x player swap x reactive cap-1 champion",
         "caps": args.caps, "seeds": args.seeds, "opponents": args.opponents,
         "summary": summarize(rows), "summary_by_opponent": summarize_by_opponent(rows),
         "rows": rows,
+    }
+    zero, one = report["summary"].get("0", {}), report["summary"].get("1", {})
+    report["decision"] = {
+        "selected_cap": 1 if one.get("mean_reward", 0) >= zero.get("mean_reward", 0) else 0,
+        "mean_reward_delta_cap1_minus_cap0": (
+            one.get("mean_reward", 0) - zero.get("mean_reward", 0)
+        ),
+        "mean_margin_delta_cap1_minus_cap0": (
+            one.get("mean_margin", 0) - zero.get("mean_margin", 0)
+        ),
+        "status": "closed-reactive-paired-ab",
     }
     os.makedirs(os.path.dirname(args.output), exist_ok=True)
     with open(args.output, "w", encoding="utf-8") as handle:

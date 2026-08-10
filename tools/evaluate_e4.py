@@ -48,10 +48,13 @@ def main():
         "top_candidates": [compact(candidate) for candidate in ranked[:10]],
         "violation_counts": {"|".join(key) if key else "none": value
                              for key, value in violations.items()},
-        "status": "screening-complete-live-promotion-pending",
-        "promotion_blocker": (
-            "The live fertilizer-animal archetype is not in this crop-only grid; "
-            "a winner here cannot replace the live policy without a separate paired ablation."
+        "status": "closed-unified-timeline-screening",
+        "interpretation": (
+            "The live 1 COW + 4 SHEEP archetype now shares the crop candidates' "
+            "turn-ordered cash, market, shed, task, feed, fertilizer and product "
+            "timeline. Terminal balance is a mean-field feasibility score, not a "
+            "prediction of live reward; realized shops, weeds and route geometry "
+            "remain explicit uncertainties."
         ),
     }
     os.makedirs(os.path.dirname(args.output), exist_ok=True)

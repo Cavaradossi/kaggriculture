@@ -13,6 +13,7 @@ via cap_id linkage, not the Provenance.GATED enum.
 """
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
 from src.agent.consumption import LedgerValue, Provenance, Usage
+from src.agent.constants import ANIMALS, ANIMAL_COST
 
 # Per-animal anchors straight from MODELING.md 3.5 (pin-verified 2026-08-06).
 # interval_days mirrors the official "Yield / tile / day" of 1.00/0.50/0.33
@@ -34,6 +35,8 @@ _ANIMAL_ROWS = {
         "product": "MILK",
         "base_yield_per_event": 1,
         "interval_days": 2,
+        "first_yield_day": 8,
+        "max_held": 6,
         "no_care_yield_per_interval": 1,            # 1 milk/2d
         "steady_with_care_yield_per_interval": 3,   # 3 milk/2d
         "product_base_value_per_tile_day": 240,
@@ -46,6 +49,8 @@ _ANIMAL_ROWS = {
         "product": "WOOL",
         "base_yield_per_event": 1,
         "interval_days": 3,
+        "first_yield_day": 6,
+        "max_held": 6,
         "no_care_yield_per_interval": 1,            # 1 wool/3d
         "steady_with_care_yield_per_interval": 4,   # 4 wool/3d
         "product_base_value_per_tile_day": 267,
@@ -99,6 +104,28 @@ def get_animal_row(animal):
 
 def get_fertilizer_row():
     return _FERTILIZER_ROW
+
+
+def animal_quota_row(animal):
+    """Verified animal row promoted for the unified E4 quota experiment."""
+    key = str(animal).lower()
+    row = ANIMAL_LEDGER.get(key)
+    if row is None:
+        return None
+    value = dict(row.value)
+    species = key.upper()
+    value.update({"species": species, "cost": ANIMAL_COST[species],
+                  "structure": ANIMALS[species]})
+    return LedgerValue(value=value, provenance=Provenance.LEDGER,
+                       usage=Usage.QUOTA, cap_id=row.cap_id,
+                       env_version=row.env_version, source_hash=row.source_hash)
+
+
+def fertilizer_quota_row():
+    row = _FERTILIZER_ROW
+    return LedgerValue(value=dict(row.value), provenance=Provenance.LEDGER,
+                       usage=Usage.QUOTA, cap_id=row.cap_id,
+                       env_version=row.env_version, source_hash=row.source_hash)
 
 
 def steady_state_yield(base_yield_per_event, interval_days):

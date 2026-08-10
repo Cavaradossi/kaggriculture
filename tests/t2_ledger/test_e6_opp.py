@@ -149,6 +149,26 @@ def test_start_new_window_keeps_inventory_baseline():
     assert iv["WHEAT"]["sell"][0] == 9       # would be 0 if the baseline was lost
 
 
+def test_live_policy_resets_tracker_after_folding_day_boundary(monkeypatch):
+    from src.agent.policy import _Session, _track_opponent
+    from src.agent.state_parser import GameState
+
+    observation = {
+        "player": 0, "day": 1, "hour": 0, "step": 24,
+        "farms": [{"money": 3000}, {"money": 3000}],
+        "private": {}, "market": _mkt(10000), "town": {"unlocked_shops": []},
+    }
+    state = GameState(observation)
+    session = _Session(24)
+    tracker = session.tracker()
+    tracker._acc["WHEAT"]["buy"] = 99
+    tracker.intervals["WHEAT"]["buy"] = [99, 123]
+    _track_opponent(observation, state, {"market": []}, session)
+    assert session.opp_window["WHEAT"].value["Q_buy_opp"][0] == 99
+    assert tracker._acc["WHEAT"]["buy"] == 0
+    assert tracker.intervals["WHEAT"]["buy"] == [0, _PRIOR_WIDTH["WHEAT"]]
+
+
 # --- LED-008 shared procurement cost path -----------------------------------
 
 def test_led008_shared_path_uses_opp_intervals():
@@ -230,6 +250,7 @@ def test_e6_wheat_pressure_changes_the_live_day_plan(monkeypatch):
     })
     monkeypatch.setattr("src.agent.planner_day._land_winner_buy", lambda **_: 0)
     monkeypatch.setattr("src.agent.planner_day._load_animal_cfg", lambda: {"enable": False})
+    monkeypatch.setattr("src.agent.planner_day.E6_ENABLED", True)
     neutral = decide(state, opp_intervals=_opp(buy=(0, 0), sell=(0, 0)))
     pressure = decide(state, opp_intervals=_opp(buy=(50, 50), sell=(0, 0)))
     assert pressure["plant_caps"]["WHEAT"] == neutral["plant_caps"]["WHEAT"] + 5
