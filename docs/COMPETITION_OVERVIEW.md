@@ -65,13 +65,34 @@ Kaggriculture 不是传统的表格预测赛，而是 Kaggle Featured Simulation
 - 排行榜只展示本队分数最高的 bot，但 Submissions 页可看所有提交。
 - 击败高 rating 对手带来的 rating 增幅通常更大；平局倾向拉近两者 rating。
 
-Evaluation 页面没有公开 rating 的数值初始值、内部更新系数、`mu`/`sigma` 展示口径或其他 Glicko/TrueSkill 参数。建模时只能把 rating 当作匹配与评测抽样机制，不能从本文推导具体 rating 更新公式。
+Evaluation 页面没有公开 rating 的数值初始值、内部更新系数、`mu`/`sigma` 展示口径或其他 Glicko/TrueSkill 参数。社区/回放中偶尔看到新 bot 约为 600 的分数，只能作为平台观测，不能写成官方初始常量。实时 ladder 更像持续的在线技能评级更新；官方没有说它本身就是 Bradley–Terry，也不能用实时分数反推出 BT 参数。
+
+官方额度应以 CLI 实时查询为准，而不是根据历史提交数推算：
+
+```bash
+.venv/bin/kaggle competitions submission-limits kaggriculture --json
+```
+
+该命令返回 `numToday`、`numTotal` 和 `numAllowedNow` 等字段。额度是上限，且
+提交后会滚动最近两个被跟踪的 submission；连续实验可能把稳定版本挤出 active 槽位。
 
 ### 3.3 最终评测的特殊点
 
 最终截止后不再允许新提交，但已有提交继续跑约两周，以降低估计不确定性，尤其是新 bot 的不确定性。之后，官方会基于这些 episodes 统一进行一次 Bradley-Terry tournament。Kaggle Staff 明确说明，此举是为了降低短期“hot streak”对最终结果的影响。
 
 工程含义：不要只追求短期 leaderboard spike；应保存可复现版本，并评估对手分布上的稳定胜率。由于最后两版会进入最终评测，最后提交的版本管理非常关键。
+
+### 3.4 评分机制的证据边界
+
+可以确认的链条是：validation episode 只检查运行错误；通过后以默认 rating
+加入相近 rating 的匹配池；后续 episode 按胜/负/平更新在线分数；截止后继续运行
+并将 episode 统一放入 Bradley–Terry tournament。Bradley–Terry 是官方明确的
+终评聚合模型，不等于已公开的实时 ladder 更新公式。当前没有公开接口提供完整
+rating 历史、置信度或配对权重，因此只能用胜负、对手分层和 replay 做近似分析。
+
+截至 2026-08-11 的 CLI 动态快照中，`55422258` 约为 676.2，`55413748` 约为
+619.8，`55405320` 约为 469.0，`55397849` 约为 198.9；这些值会重算，
+仅用于记录时间点，不能视为单调收益或稳定排名。
 
 ## 4. 世界、单位与资源
 
@@ -437,7 +458,7 @@ beginner.run([my_agent, "random"])
 - 多文件需打成 `tar.gz`，并确保 `main.py` 位于压缩包根目录；
 - 线上文件位于 `/kaggle_simulations/agent/`，相对导入必须按此设计；
 - submission 最大 100 MiB；资源约为 8 GiB HDD、6.5 GiB RAM、1.6 vCPU。
-- 最终截止前不要用未经充分本地验证和线上回放检查的实验版本覆盖最近两个 submission 槽位；Evaluation 明确说明 latest 2 会被跟踪并用于最终评测。
+- 最终截止前不要用未经充分本地验证和线上回放检查的实验版本覆盖最近两个 submission 槽位；Evaluation 明确说明 latest 2 会被跟踪并用于最终评测。最后两次提交前应保留一版冻结 champion，避免两个槽位同时变成未经验证的实验版。
 
 ```bash
 kaggle competitions submit kaggriculture -f main.py -m "baseline v1"

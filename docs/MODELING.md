@@ -763,6 +763,20 @@ $$
 
 采用 champion/challenger：最近两次提交保留一个冻结 champion，另一个槽只给通过内部门槛的 challenger。每日额度是上限而非目标；截止前预留锁版和故障修复额度，并锁定两版可复现 artifact、依赖和哈希。
 
+线上提交战术必须服从 latest-2 的滚动语义。每天开始先读取官方
+`submission-limits --json`，再读取 submissions 状态；不依赖上下文猜测“每天 5 次”。
+建议的五槽预算是候选 A、重提 champion、候选 B、再次重提 champion、日终锁定的
+最佳安全版本，但不是强制把额度用满。一天最多推进 1–2 个有实质差异的 challenger，
+其余额度用于入口/故障修复、精确重提 champion 和锁版。连续提交 challenger 时必须
+穿插重提 champion，否则两个 active 槽会同时变成实验版。
+
+晋级不能依据刚过 validation 的默认分或单个早期 score；应等待预注册的最小真实
+episode 数，使用相同 seed/座位/对手的 paired replay、错误率、p99、fallback、
+shed 损失和胜负区间共同判断。由于对手抽样、在线更新和重算，公开 score 不保证
+逐次单调上升；失败或不确定的 challenger 应回滚为重提已知 tag，而不是继续堆叠实验。
+日终目标是保持 `[champion, best challenger]` 两个可复现安全版本，截止前再锁定
+两份独立 artifact。
+
 ### C.3 实施顺序
 
 实施顺序只表达依赖，不规定日历；每一步都应产出、降级或停止：

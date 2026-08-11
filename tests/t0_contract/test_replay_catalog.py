@@ -95,10 +95,15 @@ def test_catalog_audit_rejects_an_uncataloged_replay(tmp_path):
     assert failures == ["uncataloged raw replay: episode-8-replay.json"]
 
 
-def test_submission_sync_requires_the_complete_episode_listing():
+def test_submission_sync_requires_coverage_of_current_episode_window():
     document = {"episodes": [{"episode_id": 7}]}
     with pytest.raises(sync_replays.ReplayError, match=r"missing=\[8\]"):
-        sync_replays.require_complete_listing(document, [{"id": "7"}, {"id": "8"}])
+        sync_replays.require_listing_coverage(document, [{"id": "7"}, {"id": "8"}])
+
+
+def test_submission_sync_allows_historical_episodes_outside_current_window():
+    document = {"episodes": [{"episode_id": 7}, {"episode_id": 8}, {"episode_id": 9}]}
+    sync_replays.require_listing_coverage(document, [{"id": "8"}, {"id": "9"}])
 
 
 def test_frozen_pool_builder_enforces_its_declared_quality_floor(tmp_path):

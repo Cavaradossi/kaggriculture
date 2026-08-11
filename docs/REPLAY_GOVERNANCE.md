@@ -5,7 +5,7 @@
 
 ## 本轮可验收目标
 
-1. 对齐 `55413748` 之后的提交、代码和 Git 变更，完整下载 `55422258` 对局。
+1. 对齐 `55413748` 之后的提交、代码和 Git 变更，增量同步 `55422258` 当前可见对局窗口。
 2. 区分 submission、手工高分样本和冻结压力池，形成稳定目录契约。
 3. catalog 必须记录 lineage、精确座位、回报、哈希、扩地时点和生产峰值；
    build/audit/sync 对部分下载、重复、损坏、未编目和 drift fail-closed。
@@ -36,7 +36,9 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
 
 ## 分类规则
 
-- submission catalog 必须覆盖 Kaggle API 列出的全部 episode。
+- submission catalog 必须覆盖 Kaggle API 当前返回窗口中的全部 episode；API 未提供
+  生命周期分页/结束标志，因此不能声称 catalog 等于该 submission 的全部历史对局。
+  当前窗口之外的历史 episode 只要已下载且哈希未漂移，应允许继续保留。
 - 队伍只按完整名称精确匹配。自博弈记录为 `self_play=true`、
   `our_seats=[0,1]`、`our_seat=null`，不猜主座位，也不计普通胜率。
 - reference replay 必须是 `DONE/DONE` 并保留原始来源与哈希。冻结池还要求
@@ -69,14 +71,34 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
 
 ## 留存与复核
 
-本地保留 submission raw 供复盘；Git 只保存 catalog、压缩冻结夹具和简洁报告。
+不建议机械地只保留最近一次 submission：Evaluation 只跟踪最近两次，保留
+`latest-2` 才能做 champion/challenger 回归和最终锁版。采用三层留存：
+
+- **Hot**：最近两次 submission 保留当前 API 窗口 raw、catalog、lineage 和事故局；
+- **Warm**：退出 latest-2 的版本保留 catalog、代表性/失败归因 episode 与 logs；
+- **Cold**：其余完整 raw 在 catalog 与代表样本核验后压缩归档，释放工作盘空间；
+  本轮默认 dry-run，不自动删除任何已有 raw。
+
+`reference/` 不随 submission retention 清理。手工高分样本必须记录
+`captured_at`、当时可见的 rank/score（若可得）、环境版本、选择规则和策略簇；
+按行为聚类去重，并拆分 tuning 与 holdout。当前 reference 适合研究双扩地、
+高产和开放环压力，但不是无偏的 top benchmark，也不能直接当 reactive 胜率 oracle。
+若我方进入 top10，自有 replay 仍放在 `submissions/<id>` 并保留 lineage，只增加
+逻辑标签 `self_top`；不得复制成 external reference，也不得把它用于自己的
+holdout。外部 top 样本继续独立保留，避免把自有策略的成功局当作泛化证据。
+
 raw 变化后必须重建并审查 diff，不得手改 episode record 掩盖变化。Kaggle 分数
 是动态快照，不是稳定机制结论。live 前固定包哈希并审计对应 catalog，未经验证
 的实验不得覆盖最终两个 submission 槽位。
 
+同步快照使用以下字段表达 API 语义：`episode_listing_window`、
+`episode_listing_scope="latest_api_window"`、`episode_listing_count` 和
+`listing_complete=false`。旧字段不得再解释为生命周期全量。
+
 ## 2026-08-11 快照
 
-`55422258` 共 29 局，其中 28 局真实匹配、1 局自博弈：12/28 胜，平均余额
-66,126。`55413748` 有 25 局真实匹配：13/25 胜，平均余额 56,733。三局手工
+截至该快照，`55422258` catalog 曾记录 29 局，其中 28 局真实匹配、1 局自博弈：
+12/28 胜，平均余额 66,126；该数字是历史窗口快照，不是生命周期总数。
+`55413748` 曾记录 25 局真实匹配：13/25 胜，平均余额 56,733。三局手工
 高分样本中，所有 70k–102k 高分座位都达到 3 象限，第一、第二块新地通常约在
 day 6/day 10 解锁。这足以要求重测 cap2，但不能直接授权修改生产上限。

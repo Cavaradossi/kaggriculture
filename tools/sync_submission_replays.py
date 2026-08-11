@@ -73,14 +73,18 @@ def episode_listing(submission_id):
     return sorted(rows, key=lambda row: int(row["id"]))
 
 
-def require_complete_listing(document, listing):
+def require_listing_coverage(document, listing):
+    """Require coverage of the API's current window, not lifecycle equality.
+
+    Kaggle's episodes endpoint returns a bounded recent window.  A catalog may
+    legitimately contain older episodes that have fallen out of that window.
+    """
     listed_ids = {int(row["id"]) for row in listing}
     cataloged_ids = {record["episode_id"] for record in document["episodes"]}
-    if cataloged_ids != listed_ids:
+    if not listed_ids <= cataloged_ids:
         raise ReplayError(
-            "episode listing/catalog mismatch: "
-            f"missing={sorted(listed_ids - cataloged_ids)}, "
-            f"extra={sorted(cataloged_ids - listed_ids)}"
+            "episode listing/catalog coverage failure: "
+            f"missing={sorted(listed_ids - cataloged_ids)}"
         )
 
 
@@ -111,7 +115,11 @@ def main():
         run_cli("competitions", "replay", episode_id, "-p", destination)
 
     snapshot = submission_snapshot(args.submission_id)
-    snapshot["episode_listing"] = listing
+    snapshot["episode_listing_window"] = listing
+    snapshot["episode_listing_scope"] = "latest_api_window"
+    snapshot["episode_listing_count"] = len(listing)
+    # The API does not expose a lifecycle-complete flag or pagination contract.
+    snapshot["listing_complete"] = False
     lineage = {key: value for key, value in {
         "git_commit": args.git_commit,
         "tag": args.tag,
@@ -122,7 +130,7 @@ def main():
         destination, "submission", args.submission_id, team=args.team,
         lineage=lineage, snapshot=snapshot,
     )
-    require_complete_listing(document, listing)
+    require_listing_coverage(document, listing)
     output = os.path.join(
         args.catalog_root, "submissions", f"{args.submission_id}.json"
     )
