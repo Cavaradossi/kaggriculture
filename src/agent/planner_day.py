@@ -158,6 +158,17 @@ def _opponent_wheat_pressure(opp_intervals):
     return (buy[0] + buy[1] - sell[0] - sell[1]) / 2.0
 
 
+def _animal_target(day):
+    """Conservative hard target pending a conditional fast-ramp policy.
+
+    Top replays reach 13 around day 11, but an unconditional replay-shaped ramp
+    regressed the minimum paired reward. Keep the promoted gradual schedule;
+    the scheduler's intra-turn commitment still makes this a real hard ceiling.
+    """
+    day = max(0, int(day))
+    return min(13, 5 + day // 2)
+
+
 def decide(state, allow_rescore=True, opp_intervals=None):
     bootstrap = (state.step == 0)
     acfg = _load_animal_cfg()
@@ -208,8 +219,13 @@ def decide(state, allow_rescore=True, opp_intervals=None):
     # being swallowed by the WHEAT glut-proof filler.
     if buy_land_target > 1:
         plant_priority = ["MELON", "STRAWBERRY", "CARROT", "TOMATO", "WHEAT"]
+        seed_priority = ["STRAWBERRY", "CARROT", "TOMATO", "MELON", "WHEAT"]
     else:
         plant_priority = ["MELON", "WHEAT", "CARROT", "TOMATO", "STRAWBERRY"]
+        # Purchasing and planting solve different constraints. Preserve the
+        # promoted one-land cash allocation instead of letting a second WHEAT
+        # tranche consume all diversified-crop seed cash.
+        seed_priority = ["MELON", "CARROT", "TOMATO", "STRAWBERRY", "WHEAT"]
     # E6 experimental consumer. If enabled and the public conservation tracker
     # says the opponent is a net WHEAT buyer, protect feed/cash supply by moving
     # tiles from shallow melon into wheat. The production default stays off
@@ -245,12 +261,11 @@ def decide(state, allow_rescore=True, opp_intervals=None):
     # => more plantable tiles => higher throughput. Expand toward a day-indexed
     # target; the scheduler only builds a new pasture (and market_planner only
     # buys the animal) when cash + a free tile allow.
-    animal_target = 5
-    if bool(acfg.get("enable", False)):
-        animal_target = min(13, 5 + max(0, state.day) // 2)
+    animal_target = _animal_target(state.day) if bool(acfg.get("enable", False)) else 5
     return {
         "plant_caps": plant_caps,
         "plant_priority": plant_priority,
+        "seed_priority": seed_priority,
         # Hard ceiling on simultaneously planted tiles, sized by the crew that
         # has to water them. Land and seed caps say what we MAY plant; this
         # says what we can actually keep alive.

@@ -4,6 +4,7 @@
 - `main.py` 提交入口；`src/agent/{policy,l0_starter,scheduler_turn,routing,market_planner,safety_layer,planner_day,state_parser,opponent_tracker,archetypes,degrade,build_id,budget}.py` 流水线
 - `src/agent/ledger/{core,timeline,absorption,animal,param_grid}.py` 单一账本源（价格/逐回合现金与仓储/吸收/动物/网格）；`src/agent/lib/prices.py` 价格前缀缓存
 - `src/agent/params/{caps,budget}.json` 冻结真源；`experiments/prereg/{e4_l2b,e5_land,e6_opp}.json` 预注册
+- `replay/` 是 gitignored 原始复盘缓存；`replay_catalog/` 是 tracked manifest。使用 `tools/replay_catalog.py`、`tools/sync_submission_replays.py` 做下载、构建和审计
 - `tools/*` 离线工具（不进提交包）：除出包/门禁/冒烟/性能工具外，`evaluate_e4.py`/`evaluate_e5.py`/`evaluate_e6.py`/`evaluate_routing*.py` 生成版本化实验结果，`build_replay_pool.py` 生成压缩公开回放池
 - `tests/t0..t6_*` 七层测试（数量以最近一次全量验收为准）
 
@@ -24,6 +25,7 @@
 - `python tools/print_build_id.py` 离线 BUILD_ID
 - `python tools/run_episode.py --p0 <a> --p1 <b> --seed N` 对手矩阵基准（pass/random/starter 或自定 `.py`；测 reward 与时延）
 - `python tools/package.py` 出包（**禁止手搓 `tar`**——会带入 `__pycache__` 且缺 `package.py`/`perf_baseline.py`）
+- 提交或复盘分析前必须对相应 `replay_catalog/*.json` 运行 `audit`；开放环 replay 只能作为压力输入，不能充当胜率 oracle
 
 ## 必读索引（改机制/状态/fallback/市场分支前读 TESTING.md）
 ## 实验记录：每次提交填 `SUBMISSIONS.md`

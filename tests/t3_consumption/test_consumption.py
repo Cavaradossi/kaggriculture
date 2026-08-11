@@ -5,7 +5,9 @@ import pytest
 
 from src.agent.capability import CAP_ID, ENV_VERSION, SOURCE_HASH
 from src.agent.constants import SHED_CAPACITY
-from src.agent.market_planner import build_market_orders as build_market
+from src.agent.market_planner import (
+    _allocate_seeds, build_market_orders as build_market,
+)
 from src.agent.state_parser import GameState
 
 
@@ -179,6 +181,21 @@ def _stub_state(seeds, money, shed=None, inventories=None):
         "market": {}, "town": {},
     }
     return GameState(obs)
+
+
+def test_seed_allocator_consumes_the_plan_priority_after_the_wheat_floor():
+    # The expansion plan can only diversify if scarce seed cash buys the same
+    # crops that the scheduler intends to plant. Existing WHEAT seeds satisfy
+    # the mandatory cash-engine floor, leaving exactly 100 for one strawberry.
+    state = _stub_state({"WHEAT": 25}, 3000)
+    alloc = _allocate_seeds(
+        state,
+        {"WHEAT": 25, "MELON": 10, "STRAWBERRY": 10},
+        free_tiles=10,
+        budget=600,
+        priority=["STRAWBERRY", "MELON", "WHEAT"],
+    )
+    assert alloc == {"STRAWBERRY": 1}
 
 
 def test_market_planner_respects_profile():

@@ -49,6 +49,58 @@ def _opponent(spec):
     raise ValueError(f"unknown opponent {spec}")
 
 
+def _seat_metrics(env, seat):
+    buy_land_orders = 0
+    land_unlocks = []
+    peak_plants = peak_structures = peak_animals = max_quadrants = 0
+    previous_quadrants = 0
+    for index, row in enumerate(env.steps):
+        if not isinstance(row, list) or len(row) <= seat or not isinstance(row[seat], dict):
+            continue
+        item = row[seat]
+        observation = item.get("observation") or {}
+        farms = observation.get("farms") or []
+        if len(farms) <= seat or not isinstance(farms[seat], dict):
+            continue
+        farm = farms[seat]
+        quadrants = len(farm.get("unlocked_quadrants") or [])
+        max_quadrants = max(max_quadrants, quadrants)
+        if quadrants > previous_quadrants:
+            land_unlocks.append({
+                "step": index,
+                "day": observation.get("day"),
+                "hour": observation.get("hour"),
+                "total_quadrants": quadrants,
+            })
+            previous_quadrants = quadrants
+        plants = structures = animals = 0
+        for tile_row in farm.get("tiles") or []:
+            for tile in tile_row:
+                if not isinstance(tile, dict):
+                    continue
+                if tile.get("kind") == "PLANT":
+                    plants += 1
+                elif tile.get("kind") in ("COOP", "PASTURE"):
+                    structures += 1
+                    animals += int(bool(tile.get("animal")))
+        peak_plants = max(peak_plants, plants)
+        peak_structures = max(peak_structures, structures)
+        peak_animals = max(peak_animals, animals)
+        action = item.get("action") or {}
+        buy_land_orders += sum(
+            isinstance(order, list) and bool(order) and order[0] == "BUY_LAND"
+            for order in action.get("market", [])
+        )
+    return {
+        "buy_land_orders": buy_land_orders,
+        "land_unlocks": land_unlocks,
+        "max_quadrants": max_quadrants,
+        "peak_plants": peak_plants,
+        "peak_structures": peak_structures,
+        "peak_animals": peak_animals,
+    }
+
+
 def run(caps, seeds, opponents):
     set_run_mode(RunMode.LOCAL_DEV)
     rows = []
@@ -75,6 +127,7 @@ def run(caps, seeds, opponents):
                         "status": env.state[play_seat].status,
                         "opponent_status": env.state[opponent_seat].status,
                         "elapsed_s": round(elapsed, 6),
+                        **_seat_metrics(env, play_seat),
                     }
                     rows.append(row)
                     print(json.dumps(row, sort_keys=True), flush=True)
@@ -96,6 +149,14 @@ def summarize(rows):
             "median_margin": statistics.median(margins),
             "done_rate": sum(r["status"] == "DONE" for r in items) / len(items),
             "mean_elapsed_s": statistics.fmean(r["elapsed_s"] for r in items),
+            "mean_max_quadrants": statistics.fmean(
+                r["max_quadrants"] for r in items
+            ),
+            "mean_peak_plants": statistics.fmean(r["peak_plants"] for r in items),
+            "mean_peak_animals": statistics.fmean(r["peak_animals"] for r in items),
+            "mean_peak_structures": statistics.fmean(
+                r["peak_structures"] for r in items
+            ),
         }
     return summary
 
@@ -117,21 +178,41 @@ def main():
     rows = run(args.caps, args.seeds, args.opponents)
     report = {
         "schema_version": 1, "stage": "E5", "environment": "kaggriculture 1.32.6",
-        "design": "paired cap 0/1 x seeds x player swap x reactive cap-1 champion",
+        "design": (
+            f"paired caps {list(args.caps)} x seeds x player swap x "
+            f"opponents {list(args.opponents)}"
+        ),
         "caps": args.caps, "seeds": args.seeds, "opponents": args.opponents,
         "summary": summarize(rows), "summary_by_opponent": summarize_by_opponent(rows),
         "rows": rows,
     }
-    zero, one = report["summary"].get("0", {}), report["summary"].get("1", {})
+    selected = max(
+        args.caps,
+        key=lambda cap: report["summary"].get(str(cap), {}).get("mean_reward", float("-inf")),
+    )
+    baseline = min(args.caps)
+    challenger = max(args.caps)
+    baseline_summary = report["summary"][str(baseline)]
+    challenger_summary = report["summary"][str(challenger)]
     report["decision"] = {
-        "selected_cap": 1 if one.get("mean_reward", 0) >= zero.get("mean_reward", 0) else 0,
-        "mean_reward_delta_cap1_minus_cap0": (
-            one.get("mean_reward", 0) - zero.get("mean_reward", 0)
+        "selected_cap": selected,
+        "baseline_cap": baseline,
+        "challenger_cap": challenger,
+        "mean_reward_delta_challenger_minus_baseline": (
+            challenger_summary["mean_reward"] - baseline_summary["mean_reward"]
         ),
-        "mean_margin_delta_cap1_minus_cap0": (
-            one.get("mean_margin", 0) - zero.get("mean_margin", 0)
+        "mean_margin_delta_challenger_minus_baseline": (
+            challenger_summary["mean_margin"] - baseline_summary["mean_margin"]
         ),
-        "status": "closed-reactive-paired-ab",
+        "min_reward_delta_challenger_minus_baseline": (
+            challenger_summary["min_reward"] - baseline_summary["min_reward"]
+        ),
+        "promotion_rule": "challenger mean reward and minimum reward must not regress",
+        "promoted": (
+            challenger_summary["mean_reward"] >= baseline_summary["mean_reward"]
+            and challenger_summary["min_reward"] >= baseline_summary["min_reward"]
+        ),
+        "status": "paired-reactive-ab",
     }
     os.makedirs(os.path.dirname(args.output), exist_ok=True)
     with open(args.output, "w", encoding="utf-8") as handle:

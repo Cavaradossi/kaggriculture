@@ -99,6 +99,15 @@ def test_e5_market_emits_buy_land_on_bootstrap():
     assert len(lands) == 1 and lands[0] == ["BUY_LAND"]
 
 
+def test_e5_market_stages_multiple_land_targets_one_purchase_per_turn():
+    state = _fake_state(step=24, money=10000)
+    state.hour = 0
+    plan = {"buy_land_target": 2, "hire_count": 0, "plant_caps": {},
+            "sell_products": [], "enable_animals": False}
+    orders = build_market_orders(state, plan, {"cash_reserve": 0.0}, None)
+    assert [order for order in orders if order[0] == "BUY_LAND"] == [["BUY_LAND"]]
+
+
 def test_live_land_and_seed_planners_share_one_working_capital_reserve():
     assert LAND_CASH_RESERVE == WORKING_CAPITAL == 500
 

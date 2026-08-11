@@ -58,15 +58,16 @@ def _free_tiles(state):
     return n
 
 
-def _allocate_seeds(state, caps, free_tiles, budget):
+def _allocate_seeds(state, caps, free_tiles, budget, priority=None):
     """How many EXTRA seeds to buy of each crop this morning.
 
     Bounded jointly by three real constraints, in this order:
       - the crop's cap (absorption-derived; see planner_day.decide),
       - tiles actually available to plant into,
       - cash on hand after the reserve.
-    Crops are served in _SEED_ORDER so the scarce early cash goes to melon
-    before it goes to wheat. Returns {crop: n_to_buy}.
+    The mandatory WHEAT cash-engine floor is funded first. Remaining cash uses
+    the plan's planting priority, so a land-specific crop mix is executable
+    rather than merely aspirational. Returns {crop: n_to_buy}.
     """
     alloc = {}
     seeds = state.seeds()
@@ -100,7 +101,11 @@ def _allocate_seeds(state, caps, free_tiles, budget):
         free_tiles -= want
 
     take("WHEAT", WHEAT_ENGINE_TILES)   # cash engine first, always
-    for crop in _SEED_ORDER:
+    order = []
+    for crop in list(priority or _SEED_ORDER) + list(_SEED_ORDER):
+        if crop not in order:
+            order.append(crop)
+    for crop in order:
         take(crop)                      # then value crops, then wheat again
     return alloc
 
@@ -276,13 +281,16 @@ def build_market_orders(state, plan, budget, profile):
         # Land must also leave working capital behind: a quadrant that costs us
         # the next morning's hands is a bad trade (25 idle tiles).
         land_reserve = max(cash_reserve, WORKING_CAPITAL)
-        while len(unlocked) < 1 + target and (len(unlocked) - 1) < len(LAND_PRICES):
+        land_buys = 0
+        while (land_buys < 1 and len(unlocked) < 1 + target
+               and (len(unlocked) - 1) < len(LAND_PRICES)):
             price = LAND_PRICES[len(unlocked) - 1]
             if money - price - land_reserve < 0:
                 break
             orders.append(["BUY_LAND"])
             money -= price
             unlocked.append("X")
+            land_buys += 1
         # 2b) Hands: re-hire every morning (they are wiped at day-end). The
         #     dominant PERF-GAP lever -- 9 actors vs the old solo farmer.
         can_hire = profile is None or profile.is_consumable(CAP_ID.HIRE_TIMING.value)
@@ -326,8 +334,10 @@ def build_market_orders(state, plan, budget, profile):
             if max_planted is not None:
                 planted = sum(state.crop_count(c) for c in CROPS)
                 free_tiles = min(free_tiles, max(0, int(max_planted) - planted))
-            alloc = _allocate_seeds(state, plan.get("plant_caps", {}),
-                                    free_tiles, money - cash_reserve)
+            alloc = _allocate_seeds(
+                state, plan.get("plant_caps", {}), free_tiles,
+                money - cash_reserve, priority=plan.get("seed_priority"),
+            )
             for crop, need in alloc.items():
                 unit = CROPS[crop]["seed"]
                 orders.append(["BUY_SEED", crop, int(need)])

@@ -12,6 +12,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from src.agent.constants import CROPS  # noqa: E402
+from tools.replay_io import find_episode_file  # noqa: E402
 
 
 EPISODES = (91537595, 91542164, 91600096, 91603791, 91614855, 91620377)
@@ -19,7 +20,7 @@ SHED_ACCESS = {(4, 4), (5, 4), (4, 5), (5, 5)}
 
 
 def _source(replay_dir, episode_id):
-    return os.path.join(replay_dir, f"episode-{episode_id}-replay.json")
+    return find_episode_file(replay_dir, episode_id)
 
 
 def _tasks(farm, day):

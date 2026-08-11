@@ -8,7 +8,7 @@ from main import agent
 from src.agent.contracts import RunMode, set_run_mode
 from src.agent.archetypes import FERTILIZER_BOOTSTRAP
 from src.agent.opening_book import _DAY0
-from src.agent.planner_day import decide
+from src.agent.planner_day import _animal_target, decide
 from src.agent.state_parser import GameState
 from tests.fixtures.frozen_top_opening import (
     agent as frozen_top_opening,
@@ -92,3 +92,9 @@ def test_terminal_day_does_not_buy_worthless_hands(enable_animals):
     observation["step"] = 29 * 24
     plan = decide(GameState(observation))
     assert plan["hire_count"] == 0
+
+
+def test_animal_target_is_bounded_pending_a_conditional_fast_ramp():
+    assert [_animal_target(day) for day in (0, 4, 5, 6, 7, 8, 10, 11, 29)] == [
+        5, 7, 7, 8, 8, 9, 10, 10, 13,
+    ]

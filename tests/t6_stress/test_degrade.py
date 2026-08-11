@@ -466,9 +466,9 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 # the number. The historical pure-crop 1.32.6 anchor was 5135.0; the previous
 # cow/sheep financing strategy was 25282.0; the no-expansion terminal-logistics
 # implementation produced 76222.0. Animal mid-game expansion (herd 5 -> 13 by
-# day 24, more fertilizer => more plantable tiles) raises the pinned seed-0
-# reward to 80825.0.
-HEALTHY_SEED0_REWARD = 80825.0
+# day 16 under the conservative target; the same-observation structure
+# commitment removes the old occasional overbuild, so this is a new anchor.
+HEALTHY_SEED0_REWARD = 69723.0
 
 
 def test_degrade_is_inert_on_a_healthy_episode():

@@ -202,14 +202,15 @@ $$
 
 #### 3.4.1 线上作物混合落地（planner_day，2026-08-11 P1）
 
-§3.4 的吸收原则在 `planner_day.decide()` 中落地为「吸收感知配比」：`decide()` 同时输出 `plant_caps` 与 per-plan `plant_priority`，两者被 scheduler 与 `market_planner._allocate_seeds` 共用（caps 既驱动种植也驱动买种）。设计如下：
+§3.4 的吸收原则在 `planner_day.decide()` 中落地为「吸收感知配比」：`decide()` 输出 `plant_caps`、scheduler 使用的 `plant_priority`，以及采购端使用的 `seed_priority`。采购与种植面临不同的现金/库存约束，不能假设一个优先级同时适用于两者。旧实现只接通 scheduler，种子仍按固定 `_SEED_ORDER` 采购，属于文档—代码断层；2026-08-11 已补齐独立消费路径与测试。设计如下：
 
 - **MELON 钉死 26 tile，不随 land 扩张**：仅 town center 吸收 ~1/天、约 150 单位即触底价，多扩张只崩价；26 tile 已到饱和带。
 - **WHEAT 体量支柱**：log 衰减、近似 glut-proof，按 `buy_land_target` 线性扩张（`+25/象限`）。
 - **CARROT/TOMATO/STRAWBERRY 为吸收感知多样化品**：1-land 沿用回归安全值（CARROT `4·land`、TOMATO 8、STRAWBERRY 3）；2+ land 按 `extra = land−1` 扩张（CARROT `+4·extra`、TOMATO `+2·extra`、STRAWBERRY `+9·extra`）。STRAWBERRY 在 1.32.6 再平衡后是实盈利多样化品（base 120、4 次收获 ≈ 480 毛/株），不再当作退化倾销——旧「scored 212」为 pre-1.32.6 假象，已于 `constants.py` 注释澄清。
 - **`plant_priority` 随 land 数切换**：1-land 维持 `MELON→WHEAT→CARROT→TOMATO→STRAWBERRY`；2+ land 改为 `MELON→STRAWBERRY→CARROT→TOMATO→WHEAT`，使扩张田真正多样化而非被 WHEAT 填充吞没。
+- **`seed_priority` 单独排序现金承诺**：WHEAT 最低 feed/cash-engine 数量先满足；其余预算在 1-land 优先 MELON，在 2+ land 优先 STRAWBERRY/CARROT/TOMATO，防止额外 WHEAT 采购先耗尽扩张田的多样化现金。
 
-该配比在 1-land 上与 golden 完全一致（seed0 reward = 80825，无回归）；但 2-land 均值仍不优于 1-land（mean −5.4%，见 E5 改写后的均值守护测试 `tests/t2_ledger/test_e5_land.py`），故土地上限仍冻结在 1（`ANIMAL_MAX_EXTRA_LAND=1`）。
+最终 cap1/2 配对实验使用 5 seeds、双座位和 reactive cap-1 champion。cap1/cap2 mean reward 为 53,970.4/42,896.0，min 为 34,049/22,163；cap2 峰值作物由 38.4 提高到 55.9，并按 day 8/day 10–11 分阶段买到两块新地，但产出未被路线和销售变现。因此 `ANIMAL_MAX_EXTRA_LAND=1` 仍是生产默认。三局 70k–102k 顶尖 replay 的高分座位均在约 day 6/day 10 达到 3 象限，说明双扩地仍是 reopened 研究方向，而非已被理论否定。类似地，replay 形状的 day5–11 快速扩群与旧 target 直接对打虽平均 +2,066.9，但只有 5/10 胜且最差 −2,673，故当前理论不能把“顶尖时点”直接变成无条件线上规则。structure commitment 修复后的当前 seed0 对 PASS golden 为 69,723，旧 80,825 仅作历史快照。
 
 ### 3.5 Wheat、动物与 fertilizer
 
@@ -710,7 +711,7 @@ P2：
 | E5（`BUY_LAND` live 管线） | cap 0/1 × 10 seeds × 玩家换位 × reactive cap-1 champion，共 40 局 | 全部 DONE；cap 0/1 平均 reward = 15,805.05/16,834.25，平均 margin = -1,873.75/0 | cap1 相对 cap0：reward +1,029.2、margin +1,873.75；生产上限固定为 1 | closed-reactive-paired-ab | `experiments/results/e5_land.json`；`tools/evaluate_e5.py` |
 | 在线任务匹配 | 真实任务提取 + 每单位私有背包 FEED/PLACE/PICKUP 兼容；相同 seed/座位/对手做 reward A/B | constrained greedy vs legacy 20 局：均值 reward +340.95，但中位数 -624.5、胜率 40%；Hungarian vs greedy 30 局：均值 reward -46.77、margin -1,411.07，max 90.18ms | 两个 challenger 均未过晋级门禁；当前 wheel 无单位背包容量上限，约束只要求执行单位实际持货 | experiment implemented；production=`legacy` | `routing.py`；`tools/evaluate_routing_live.py`；`experiments/results/routing_*_ab.json` |
 | E6（对手流量追踪器） | `experiments/prereg/e6_opp.json` + 7 个 off/threshold/shift 配置 × 3 seeds × 双座位 × reactive/pressure 对手，共 84 局 | 修复日界窗口：先折叠 hour23→0，再冻结上一日区间供次日 seed 计划；reactive champion 对所有配置同轨；压力 replay 中 `6/5` 前两 seed 增益、seed2 反向，`12/*` 与 off 无可观测差异 | 经验规则未通过“每类对手有正收益、无负配对”的晋级门禁；tracker 保留观测，消费者生产默认关闭 | ablation closed；consumer off | `opponent_tracker.py`；`policy.py`；`planner_day.py`；`experiments/results/e6_consumer_ab.json` |
-| 动物融资启动与恢复期 | 冻结公共高分 replay 前缀 + live recovery 回归 | `1 cow + 4 sheep -> day 1 fertilizer -> day 2 sale` 的现金桥、实际 feed/task 约束、WHEAT 余量销售、土地现金储备统一和 day-29 终局物流 | PASS seeds 0/1/2/3/4 = 76.2k/75.7k/77.4k/66.4k/64.2k；冻结 6 场 replay、24 个 seat/side 组合 mean 55,039、median 55,137、min 40,708、全 24 场 DONE；仍显著低于高分 replay 的 70k–100k，后半程路线仍待优化 | implemented; candidate live gate | `opening_book.py`；`scheduler_turn.py`；`market_planner.py`；`test_animal_archetype.py`；`tools/run_replay_pool.py` |
+| 动物融资启动与恢复期 | 冻结公共高分 replay 前缀 + live recovery 回归 | `1 cow + 4 sheep -> day 1 fertilizer -> day 2 sale` 的现金桥、实际 feed/task 约束、WHEAT 余量销售、土地现金储备统一和 day-29 终局物流；当前保留渐进 animal target 与同一 observation 内 structure commitment，快速 day5–11 target 仅为待条件化实验 | seed0 对 PASS = 69,723；快速 target 与旧 target 直接对打 10 局仅 5 胜、mean margin +2,066.9、min −2,673，未通过晋级门禁；高分 replay 的扩群窗口仍是研究证据，后半程路线与销售待优化 | implemented; candidate live gate | `opening_book.py`；`planner_day.py::_animal_target`；`scheduler_turn.py`；`market_planner.py`；`test_animal_archetype.py` |
 
 ## 附录 C：评测与实施
 

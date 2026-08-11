@@ -261,7 +261,7 @@ tests/
 | **E2** | E1 | 实现并冻结 L0/L1：跑满 720、0 Error、闭环、终局清算 | 可提交 `tar.gz` + 冻结基线 tag（**E3 起所有竞争回归的对照基线**） | T0/T2/T3/T4 全绿（不卡胜率） |
 | **E3** | 动物三项 + `CAP_ONGOING_FERT_CAP` 已验证，且动物账本行已按固定 `base=1/CARE+1/HARVEST全收` 语义重建为 `ledger-derived` | 最小动物 L2a 闭环 | ≥1 个可跑动物 archetype + 预注册记录 | T5 全绿（无结构性自毁）；相对 E2 冻结基线的竞争回归**不劣化**（预注册边界判定）；未达成则按 §14 回退深品 ± 限量 melon |
 | **E4** | `CAP_TOWN_BOUNDARY` verified 且吸收行已重建为 `ledger-derived` | 整数排程—价格—逐日吸收—动作联立账本；L2b 搜动物/wheat/hand/fertilizer | L2b `param_grid` + 候选账本打分表（含 `binding_constraint` 与共享采购成本路径） | T2 全绿；**每个入网格候选均通过 `can_enter_param_grid`**；胜出候选相对 E2 基线的终局可清算价值提升越过预注册边界 |
-| **E5** | E4 | 在胜出核心上搜 `BUY_LAND`/通路/shed/weed | 扩地/通路候选集 + reactive champion 配对记录 | 账本只作筛选；生产 land cap 必须在相同 seed/座位/对手的 0/1 live A/B 中同时改善 reward 与 margin，且 T4/T6 不回退；**2026-08-11 P1（吸收感知作物组合含 STRAWBERRY）落地后重测：2-land 均值仍 −5.4%（seeds 0–4），故 `ANIMAL_MAX_EXTRA_LAND` 维持 1，由 `tests/t2_ledger/test_e5_land.py` 均值守护** |
+| **E5** | E4 | 在胜出核心上搜 `BUY_LAND`/通路/shed/weed | 扩地/通路候选集 + reactive champion 配对记录 | 账本只作筛选；生产 land cap 必须在相同 seed/座位/对手 A/B 中同时不回退 mean/min reward，且 T4/T6 全绿。2026-08-11 修复 seed-priority 和分回合买地后，cap1/2 × 5 seeds × 双座位 × reactive champion：mean 53,970.4/42,896.0、min 34,049/22,163，cap2 不晋级。顶尖 replay 常见 day6/day10 双扩地，故 E5 的“第二块新地”保持 reopened，下一次实验需捆绑路线/销售策略而非只抬 cap。 |
 | **E6** | `CAP_OPP_FLOW_IDENTIFIABILITY` 实验已执行并登记 | 建带来源/许可/版本/哈希的对手区间库，校准追踪器并对消费者做开关消融 | `opponent_intervals` 更新规则 + 标定报告 + threshold/shift 配对结果 | tracker 覆盖率/宽度/p99 通过；消费者只有在每类对手均有 reward 增益、无 margin 回退且无负配对时才上线，否则保留观测并默认关闭 |
 | **E7** | E5 且 E6 | 接 L3 市场否定/共享份额/滴卖/清算倒推 | L3 分支开关 + 预注册对照 | 四条红线全过；T6 三类全绿；相对 E5 冻结基线竞争回归不劣化；未达成则冻结简化 L3（§14） |
 
@@ -333,5 +333,7 @@ tests/
 - [x] E4 前：`CAP_TOWN_BOUNDARY` verified 并重建吸收行
 - [x] E4 后（closed 2026-08-11）：`1 cow + 4 sheep` 已经 quota 重建并进入 crop 共用的逐回合 cash/task/feed/fertilizer/product 时间线；972 候选中 33 feasible，动物候选胜出。路线 geometry、weed、实际商店仍显式 uncertain，名义余额不当 live reward 预测。
 - [x] E5 后（closed 2026-08-11）：cap 0/1 × 10 seeds × 玩家换位 × reactive cap-1 champion 共 40 局；cap1 平均 reward +1,029.2、margin +1,873.75，生产上限固定为 1。
+- [x] replay 治理（2026-08-11）：原始数据迁移到 `replay/{submissions,reference}`，tracked catalog 记录 hash/seat/lineage/land/峰值指标；build/audit/sync 对缺失、未编目、重复、损坏和 drift fail-closed。
+- [ ] E5 二次实现：在扩张田专用多回合任务、运输和分品销售完成后，重新做 cap1/2 paired reactive A/B；当前 cap1 是生产默认，不是对双扩地价值的理论否定。
 - [x] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记（`src/agent/experiments/prereg/e6_opp.json`：coverage_lower_bound=0.8、width_narrowing_factor=0.5、p99_update_budget_ms=1.0）
 - [x] E6 后（ablation closed 2026-08-11）：日界窗口消费链已修复并完成 84 局开关/阈值/切换量消融。`12/*` 与 off 无可观测差异，`6/5` 对压力 replay 有 seed-dependent 正负结果，未过晋级门禁；tracker 保留，消费者默认关闭。

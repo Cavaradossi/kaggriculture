@@ -73,3 +73,28 @@ def test_colocated_units_do_not_duplicate_an_in_place_harvest():
         state, {"enable_animals": False, "plant_caps": {}, "max_planted": 0}
     )
     assert sum(action == ["HARVEST"] for action in actions) == 1
+
+
+def test_herd_expansion_commits_only_remaining_structure_slots_per_turn():
+    tiles = [[None] * 10 for _ in range(10)]
+    for x in range(5):
+        for y in range(3):
+            if len([t for row in tiles for t in row if t is not None]) >= 12:
+                break
+            tiles[y][x] = {
+                "kind": "PASTURE", "animal": "COW", "yield_units": 0,
+                "fed_today": True, "cared_today": True,
+                "fertilizer_available": False, "consecutive_unfed": 0,
+            }
+    positions = [[x, 4] for x in range(1, 9)]
+    state = GameState({
+        "player": 0, "day": 20, "hour": 2, "step": 482,
+        "farms": [{"money": 10000, "tiles": tiles, "farmer": [0, 4],
+                   "hands": positions, "unlocked_quadrants": ["NW", "NE"]}],
+        "private": {"shed": {}, "seeds": {}, "inventories": [{} for _ in range(9)]},
+        "market": {}, "town": {},
+    })
+    plan = {"enable_animals": True, "animal_species": "COW",
+            "animal_target": 13, "plant_caps": {}, "max_planted": 0}
+    actions = build_turn_actions(state, plan)
+    assert sum(action == ["BUILD_PASTURE"] for action in actions) == 1

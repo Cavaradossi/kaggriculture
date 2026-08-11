@@ -5,29 +5,33 @@ import hashlib
 import io
 import json
 import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from tools.replay_io import find_episode_file, load_episode  # noqa: E402
 
 
 DEFAULT_EPISODES = (91537595, 91542164, 91600096, 91603791, 91614855, 91620377)
 
 
 def _path(replay_dir, episode_id):
-    candidates = (
-        os.path.join(replay_dir, f"episode-{episode_id}-replay.json"),
-        os.path.join(replay_dir, f"{episode_id}.json"),
-    )
-    return next((p for p in candidates if os.path.exists(p)), candidates[0])
+    return find_episode_file(replay_dir, episode_id)
 
 
 def build(replay_dir, episode_ids):
     episodes = []
     for episode_id in episode_ids:
         source = _path(replay_dir, episode_id)
-        with open(source, encoding="utf-8") as handle:
-            replay = json.load(handle)
+        replay = load_episode(source)
         statuses = list(replay.get("statuses", ()))
         rewards = list(replay.get("rewards", ()))
         if statuses != ["DONE", "DONE"] or len(rewards) != 2:
             raise ValueError(f"episode {episode_id} is not a completed two-player game")
+        if min(rewards) < 60000:
+            raise ValueError(f"episode {episode_id} does not meet the 60000 quality floor")
         # Replay row 0 is the initialized state. The action returned for
         # observation.step == s is stored on replay row s+1.
         actions = [[seat.get("action") for seat in step]

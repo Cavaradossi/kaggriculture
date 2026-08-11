@@ -10,10 +10,16 @@ Usage:
   .venv/bin/python tools/summarize_replays.py <replay_dir_or_file> [--ours NAME]
 """
 import argparse
-import glob
-import json
 import os
 import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from tools.replay_io import (  # noqa: E402
+    ReplayError, discover_episode_files, load_episode, team_seat,
+)
 
 CROP_NAMES = ["WHEAT", "CARROT", "TOMATO", "STRAWBERRY", "MELON",
               "PUMPKIN", "CORN", "SUGAR"]
@@ -41,10 +47,7 @@ def collect_ops(action):
 
 def detect_our_seat(replay, force_name=None):
     if force_name:
-        names = replay.get("info", {}).get("TeamNames", [])
-        for i, n in enumerate(names):
-            if n == force_name:
-                return i
+        return team_seat(replay, force_name)
     steps = replay.get("steps", ())
     for seat in (0, 1):
         for step in steps[1:60]:
@@ -111,24 +114,21 @@ def seat_stats(replay, seat):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("path", help="replay file or directory")
-    ap.add_argument("--ours", default=None, help="force our team name")
+    ap.add_argument("--ours", required=True, help="exact team name; no silent seat fallback")
     args = ap.parse_args()
-    paths = []
-    if os.path.isdir(args.path):
-        paths = sorted(glob.glob(os.path.join(args.path, "*.json")))
-    else:
-        paths = [args.path]
+    paths = discover_episode_files(args.path)
 
     print(f"{'ep':>9} {'seed':>10} {'our':>7} {'opp':>7} {'W/L':>3} "
           f"{'cross':>5} {'anml':>4} {'pl2h':>4} {'sell':>4}  crops")
     tot = won = 0
     for p in paths:
-        replay = json.load(open(p, encoding="utf-8"))
+        replay = load_episode(p)
         names = replay.get("info", {}).get("TeamNames", ["?", "?"])
         rewards = replay.get("rewards", [0, 0])
-        our = detect_our_seat(replay, args.ours)
-        if our is None:
-            our = 0
+        try:
+            our = detect_our_seat(replay, args.ours)
+        except ReplayError as exc:
+            raise SystemExit(f"{p}: {exc}") from exc
         opp = 1 - our
         st = seat_stats(replay, our)
         opp_st = seat_stats(replay, opp)

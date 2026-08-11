@@ -50,7 +50,7 @@
 | `INV-010` | 终局价值只计剩余回合内可完成 `HARVEST→背包→shed→SELL` 的数量。 | 【证据: implemented `src/agent/scheduler_turn.py::_terminal_action` + `tests/t4_e2e/test_terminal.py` END-001/006 cases】 |
 | `INV-011` | 任意市场前缀模拟与 pin 后官方 environment在 money/inventory/price/shed 上一致。 | 【证据: implemented `tests/t2_ledger/test_official_differential.py`（9 产品曲线、BUY/SELL 方向）+ `test_timeline.py`（买后报价、town 顺序、双方同价锁步）】 |
 | `INV-012` | 固定 seed、构建和玩家编号时输出可复现；交换玩家编号不产生 schema/Error 差异。 | 【证据: source:kaggriculture.py:847-849,865-868（同 seed 稳定 RNG 可复现）+ design】 |
-| `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: implemented 前半句 `tests/t6_stress/test_perf.py::test_perf002_normal_turns_do_not_recompute_the_grid`（`param_grid` 每局重建计数 = 1）；后半句 `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`（剥离前缀 + safety 恒开 + 健康 seed0 reward 76,222，阶梯无压力时零副作用）】 |
+| `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: implemented 前半句 `tests/t6_stress/test_perf.py::test_perf002_normal_turns_do_not_recompute_the_grid`（`param_grid` 每局重建计数 = 1）；后半句 `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`（剥离前缀 + safety 恒开 + 健康 seed0 reward 69,723，阶梯无压力时零副作用）】 |
 | `INV-014` | 非有限数、负数量、越界索引和未知枚举不得进入最终 action。 | 【证据: design（agent 安全层；待 agent 测试）】 |
 | `INV-015` | 任意完整 episode 最终状态不是 `ERROR`/`INVALID`，且无未记录 fallback 风暴。 | 【证据: design（agent 安全层；待 E2E 测试）】 |
 
@@ -72,6 +72,15 @@
 | `ACT-012` | day/hour 与 step 不一致 | 以 pin 后契约的 step 派生值为校验，冲突时降级且记录。 | 【证据: source:kaggriculture.py:888,926（day/hour 由 step 派生）+ design】 |
 | `ACT-013` | money/price/inventory 为负、超大或非有限 | 不进入 ledger/action；安全 fallback。 | 【证据: design（agent 安全层；待 agent 测试）】 |
 | `ACT-014` | `remainingOverageTime` 缺失、0、负数、非有限 | 使用最保守预算档，不抛异常。 | 【证据: design（agent 预算档；待 agent 测试）】 |
+
+### 4.1 Replay 治理门禁
+
+| ID | Corner case | Oracle | 证据 |
+|---|---|---|---|
+| `RPL-001` | team 不存在、重复命名或 self-play | 只接受 exact match；self-play 记录双座位且不猜主座位、不计普通胜率。 | 【证据: implemented `tests/t0_contract/test_replay_catalog.py`】 |
+| `RPL-002` | 同 episode 重复、JSON 损坏、raw 缺失或新增 raw 未入 catalog | build/audit fail-closed，不静默跳过或产生部分统计。 | 【证据: implemented `tools/replay_io.py`、`tools/replay_catalog.py` + catalog tests】 |
+| `RPL-003` | raw 内容或解析指标变化 | SHA-256、字节数和全部派生 episode record 必须逐项匹配；drift 阻断分析/提交。 | 【证据: implemented `replay_catalog.py audit`；当前 6 个 catalog 对 68 局 raw 全通过】 |
+| `RPL-004` | Kaggle episode listing 与本地下载不完整 | sync 后 listed IDs 必须与 catalog IDs 完全相等，否则失败。 | 【证据: implemented `tools/sync_submission_replays.py`】 |
 
 ## 5. T1：环境 Capability 边界
 
@@ -221,7 +230,7 @@
 | `PERF-002` | 普通/日界/事件触发回合 | 分别记录 p50/p95/p99/max；普通回合无全量重算。 | 【证据: implemented `tests/t6_stress/test_perf.py` + `tools/perf_baseline.py`；2026-08-11 normal p99 0.00137s / day_boundary p99 0.00048s；`param_grid` 每局重建计数 = 1】 |
 | `PERF-003` | overage 60/阈值/0 | 按固定顺序降级，safety 永不被关闭。 | 【证据: implemented `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`。剥离集恒为固定序列的**前缀**（`stripped_stages` 断言），故「跳序剥离」在结构上不可能；`safety` 不是 rung，`enabled(SAFETY, *)` 恒 True。档位表实测：overage 60→L0、10（阈值）→L1、5→L2、2.5→L3、0→L4；断言打在 `decide`/`build_market_orders`/`_track_opponent`/`sanitize` 四个**真实调用点**上而非控制器自述。L3 deny 标记 `implemented=False`（E7 未落地，不虚报保护）】 |
 | `PERF-004` | 人工注入慢 ledger/planner | 超时返回 cache/PASS，episode 不 Error。 | 【证据: implemented `tests/t6_stress/test_degrade.py`。差分实验注入 360ms planner（超过冻结 normal 300ms）；对照组预算抬至 999s，处理组必须显著减少慢调用并保留再探测；整局 status `DONE/DONE`、reward 非 None】 |
-| `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `tools/package.py`；2026-08-11 为 71.6 KiB / 48 members】 |
+| `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `tools/package.py`；2026-08-11 本轮为 74.3 KiB / 49 members】 |
 | `PKG-002` | 禁网络、只读 cwd、无项目环境变量 | 720 回合可运行且零写盘。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（socket 打桩为抛异常 + 清空 env + 前后文件快照比对）】 |
 | `PKG-003` | 仅提交白名单依赖 | 无本地 `.venv`、绝对路径或隐式 site-packages 依赖。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（`-S` 无 site 冒烟 + 绝对路径扫描）。扫描口径为**真实机器绝对路径**：裸 `.venv` 子串会误伤 `build_id.py` 中的相对 walk 过滤器】 |
 | `PKG-004` | caps/ledger/budget 缺失或损坏 | BUILD 阻断；ONLINE artifact 冒烟不得静默带坏文件。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `src/agent/budget.py`（BUILD/LOCAL_DEV 抛错、SIM_EVAL/ONLINE 降级到 DEFAULTS 并留 `last_error()`）】 |

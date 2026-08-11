@@ -2,7 +2,7 @@
 
 | date | kaggle id | tag | git | caps/env | pool hash | 摘要 | 本地指标 | 已知缺口 | 线上状态 |
 |------|-----------|-----|-----|----------|-----------|------|----------|----------|----------|
-| 2026-08-11 | 55422258 | sub/2026-08-11-b | bdb5889 | 1.32.6/fb9215c5 | 7d69e63b | **verify: 动物扩张 5→13 线上验证**：仅 planner_day/scheduler_turn/market_planner 接入 day 索引 animal_target（5→13 by day24），草莓/TOMATO 仍未实现；BUILD_ID 沿用 bdb5889 | 354 passed；冻结池 24/24 DONE，our mean 59,436 / opp 130,041、0 win（开放环仅方向性）；seed0 vs PASS = 80,825 命中 golden | 仍无 STRAWBERRY/TOMATO；后半程种植峰值 35–36 vs 顶尖 58–62；SELL 84–104 vs 顶尖 165–207；冻结池仍 0 胜 | **COMPLETE**：CLI API 于 2026-08-11 显示 public_score=735，相对 55413748（616.5） +118.5 / +19.2%；9 局回放实测动物全 13、胜率 5/9=56%、作物 CARROT,MELON,WHEAT |
+| 2026-08-11 | 55422258 | sub/2026-08-11-b | bdb5889 | 1.32.6/fb9215c5 | 7d69e63b | **动物扩张 5→13 线上验证**：旧 target 约 day16 才到 13，且同回合 snapshot race 偶发超建；该线上包尚未包含本轮 day5–11 加速扩群、严格 structure commitment 和 seed-priority 修复 | 完整 catalog 29 局，其中 28 局真实匹配：12/28 胜，平均余额 66,126；另 1 局 Hoo Woo 自博弈不计胜率；我方 28/28 均为 2 象限 | 后半程峰值作物仍约 35–36；对手在 28 局中的最终象限分布为 1/2/3/4 = 4/8/12/5，说明 production cap=1 与强手常见双扩地存在结构差距 | **COMPLETE**：2026-08-11 catalog 快照 `public_score=663.0`，高于 55413748 的 619.9；动态分数以 Kaggle 实时显示为准 |
 | 2026-08-11 | 55413748 | sub/2026-08-11-a | 84d490f | 1.32.6/fb9215c5 | 7d69e63b | **live recovery candidate**：修复混合 PASTURE 主类型、shed-access 动物饲喂、同格重复动作、WHEAT 永久锁仓、统一 working-capital、真实种植 deadline、day-29 `HARVEST→DROP→SELL` 与无效雇工；BUILD_ID `0.1+84d490f.07ad3a03.6b188456.c1660af2` | 354 passed；BOUNDARY/SMOKE720/PERF/PACKAGE 全过；PASS seed0=76,222；冻结池 24/24 DONE、mean=55,039、min=40,708；71.6 KiB/48；包 SHA-256 `9aa615a5...fa4be4c` | 高分动作池为开放环压力源，不能解释真实胜率；ROUTING-GAP、A4/A5、η、E6 consumer 仍开放 | **COMPLETE**：CLI API 于 2026-08-11 显示 public_score=616.5（动态值，以线上为准；上传时间 `2026-08-10 18:19:53 UTC`） |
 | 2026-08-10 | 55405320 | sub/2026-08-10-b | ce45fd0 | 1.32.6/fb9215c5 | 7d69e63b | **诊断提交**：入口已修复；live `1 cow + 4 sheep` fertilizer 融资开局；土地上限 1；纳入 E4 schema-v1 时间线修复、六局回放压力池和价格差分测试，但未把 crop-only E4 winner 覆盖到 live 策略 | 333 passed；BOUNDARY/SMOKE720/PERF/PACKAGE 全过；62.9 KiB/44；包 SHA-256 `89defbfe...a03d` | E4 动物行未进统一 quota；E5 cap=0/1 动态门禁、E6 消融、终局物流和在线匹配 reward A/B 仍开放 | **COMPLETE**：CLI API 于 2026-08-11 显示 `public_score=477.5`（动态值，以线上为准；上传时间 `2026-08-10 11:42:34 UTC`） |
 | 2026-08-10 | 55397849 | sub/2026-08-10-a | fbd29c3 | 1.32.6/fb9215c5 | — | **【作废：入口未接线，全 720 回合空动作】** WHEAT16+CARROT8+land1（E4 `param_grid` 胜出候选 `WHEAT16+CARROT8+fert0/hands0/seed_cost320/buy_land:1`，`winner_terminal=20914.0 ≥ baseline=13645.0` + E5 `BUY_LAND` live + E6 对手追踪器，观测性挂载）；**本轮将引擎从 1.32.4 重钉至 1.32.6（upstream `1fa13d78`，逐字节一致），重建吸收账本（center_interval=24），接线 INV-004，补 CAP-005/006/INV-002/crop-lifecycle 测试；E4/E5/E6 已基于 1.32.6 重验翻回 `done`** | 266 passed, 720 OK, PACKAGE 39.0 KiB/38 | 见下「已知缺口」 | **COMPLETE / 已作废**：首次记录 `public_score=372.9`，2026-08-10 CLI API 当前返回 `217.6`（疑似赛方重算，动态值以线上为准）。三局 replay（91554731 / 91555655 / 91557526）reward 均恰为 `3000.0`＝初始现金分文未动，对手 54387 / 28266 / 37849。**根因非策略，而是入口绑定顺序，见下「事故复盘 SUB-001」** |
@@ -11,6 +11,14 @@
 | （回归基线） | — | baseline/v0.1 | 52d3abe | 1.32.6/fb9215c5 | — | pure-crop 16W+4C | 50 passed（历史，已按 1.32.6 重跑） | 无 | 历史 |
 
 > **历史口径说明**：首行中的 E4/E5/E6 `done` 是该次提交时的结论，后续经官方解释器差分和独立消融判定为 false green；当前状态以下方“仍开放”和 `MODELING.md` B.4 为准。
+
+## 55422258 完整复盘与本轮修正（2026-08-11）
+
+- `replay/submissions/55422258/episodes` 已补齐 29 局；catalog 以 exact team seat 识别并明确排除 1 局双座位自博弈。旧的“5/9=56%”只是未完整下载时的样本，不能继续作为胜率结论。
+- 对照 `55413748` 的 25 局真实匹配，平均余额由 56,733 提高到 66,126，但完整胜率由 13/25 变为 12/28。余额提升与 Bradley-Terry 排名提升不是同一个指标。
+- 三局手工高分 replay 中，70k–102k 的高分座位全部达到 3 象限，常见解锁时点约 day 6 与 day 10；`91566965` 的 102,671 座位分别在 day 6 hour 17、day 10 hour 1 解锁。
+- 本轮修复 seed 采购未消费 land-specific priority 的文档—代码断层，并把多块地采购限制为每回合最多一块；cap 1/2 × 5 seeds × 双座位 × reactive cap-1 champion 的 20 局配对实验中，cap1/cap2 平均 reward 为 53,970.4/42,896.0，最低 reward 为 34,049/22,163，cap2 不晋级。cap2 仍把峰值作物由 38.4 提高到 55.9，并在 day 8/day 10–11 分阶段解锁，证明失败点是现有物流/市场变现能力，而不是土地没有买到或没有种上。
+- 因此生产 `ANIMAL_MAX_EXTRA_LAND` 暂时保持 1。准确结论仅是“当前执行策略下 cap2 未通过门禁”；不能外推为“第二块新地没有价值”。下一轮应先优化扩张田任务时序、运输与分品销售，再重新 A/B。
 
 ## 事故复盘：`SUB-001` 入口绑定顺序（2026-08-10）
 
@@ -70,7 +78,7 @@ args = args[: agent.__code__.co_argcount]              # agent.py:153/172
 - **改动**（`planner_day.decide` + `constants._CROP_PLANT_PRIORITY` + `scheduler_turn._crop_to_plant`）：
   - **STRAWBERRY 入组合**：1-land 维持回归安全值 3；2+ land 按 `extra = land−1` 扩为 `3 + 9·extra`（不再是 token 钉死 3）。
   - **MELON/TOMATO/CARROT 上限改为吸收感知**：MELON 钉死 26（仅 town center 吸收 ~1/天、~150 单位即触底价，多扩张只崩价）；CARROT `4·land + 4·extra`、TOMATO `8 + 2·extra`，随 land 数扩张而非倒进饱和带。
-  - **新增 per-plan `plant_priority`**：1-land 维持 `MELON→WHEAT→CARROT→TOMATO→STRAWBERRY`；2+ land 改为 `MELON→STRAWBERRY→CARROT→TOMATO→WHEAT`，使扩张田真正多样化而非被 WHEAT 填充吞没；scheduler 与 `market_planner._allocate_seeds` 共用该字段（caps 既驱动种植也驱动买种）。
-- **回归安全**：1-land 与 golden 完全一致，seed0 reward = **80825**（无回归，`test_degrade_is_inert_on_a_healthy_episode` 通过）。
-- **土地 A/B 重测（同改动下，seeds 0–4）**：cap1 均值 **81957** vs cap2 均值 **77783（−5.4%）**，2-land 仍不转盈——扩地田仍被 WHEAT/MELON 主导、多样化增量不足以回收 2000 地价。故 `ANIMAL_MAX_EXTRA_LAND=1` 维持冻结。原单 seed 守护测试（`rewards[1] > rewards[2]`）因 seed0 翻转（82567 > 80825）而改为**均值守护**（seeds 0–4），见 `tests/t2_ledger/test_e5_land.py`。
-- **下一步**：抬土地上限需先做「扩张田专用配比」（如纯 STRAWBERRY/CARROT 象限、独立滴卖节奏），而非复用 1-land 混合；届时再捆绑抬 `ANIMAL_MAX_EXTRA_LAND` 与 `_land_winner_buy` 账本胜者参数并重测。
+  - **per-plan 优先级**：scheduler 消费 `plant_priority`；采购端必须独立消费 `seed_priority`。旧实现只做了前者，`_allocate_seeds` 仍按固定 `_SEED_ORDER` 买种，导致文档所称的扩张田配比并未真正执行。本轮已接线并新增消费测试。
+- **扩群实验未晋级**：顶尖 replay 的 day5–11 快速扩群被做成候选，但与旧渐进 target 的 5 seeds × 双座位直接对打只有 5/10 胜，平均 margin **+2,066.9**，最差 **−2,673**；按 mean/min 双门禁不进入 production。当前只保留同回合 structure commitment 修复和旧渐进 target；该修复移除旧偶发超建后，seed0 对 PASS 的新 golden 为 **69,723**，不能与旧 80,825 快照混用。
+- **正式 cap1/2 配对重测**：5 seeds × 双座位 × reactive cap-1 champion 共 20 局；cap1/cap2 mean = **53,970.4/42,896.0**，min = **34,049/22,163**，cap2 在均值与下界均回退。cap2 峰值作物已达 55.9（cap1 为 38.4），故当前瓶颈已从“扩张田未执行”收敛为“路线、任务时序与销售未把增产变现”。
+- **下一步**：保持 cap1 与渐进扩群 production 默认；将双扩地和条件化快速扩群作为 reopened 研究方向，先实现现金/市场条件、扩张田专用运输/销售与更晚的第二次融资窗口，再用相同 seed、座位和 reactive 对手重测。旧对 PASS A/B 仅保留为历史筛选，不再作为生产门禁。
