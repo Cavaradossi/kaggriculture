@@ -22,12 +22,18 @@ from src.agent.strategy import L_MARKET_IMPACT, is_enabled, params as strategy_p
 DEFAULT_SELL_CAP = 8
 
 
-def advise(state, plan, cfg=None, liquidate=False):
+def advise(state, plan, cfg=None, liquidate=False, opp_contrib=None):
     """Per-product max units we may SELL this turn.
 
     Returns ``{product: int}`` for every product in ``plan['sell_products']``.
-    The cap is ``DEFAULT_SELL_CAP`` normally, tightened when the shared book for
-    that product is glutted (inventory above ``inventory_throttle_frac * I0``).
+    The cap is ``DEFAULT_SELL_CAP`` normally, tightened only when the glut in the
+    SHARED book is driven by the OPPONENT (``opp_contrib``), not by our own
+    harvest we still need to liquidate.
+
+    ``opp_contrib`` is the opponent's share of ``market['inventory']`` per
+    product (shared inventory minus our own shed/backpack holdings). When it is
+    omitted we fall back to the raw shared inventory so the layer degrades to a
+    safe conservative throttle rather than silently disabling itself.
 
     During end-game liquidation the cap is left at full: unsold goods score
     nothing, so dumping beats holding even into a weak price.
@@ -44,14 +50,25 @@ def advise(state, plan, cfg=None, liquidate=False):
     caps = {}
     for p in plan.get("sell_products", []):
         i0 = market_i0(p)
+        if not i0:
+            caps[p] = DEFAULT_SELL_CAP
+            continue
         shared = inv.get(p)
-        if isinstance(shared, (int, float)) and i0:
-            # Glutted shared book: the opponent (and our own past sells) have
-            # pushed inventory above the reference level. Dumping more now only
-            # deepens the discount. Throttle to the glut cap.
-            if i0 and (shared / i0) > throttle_frac:
-                caps[p] = glut_cap
-                continue
+        if not isinstance(shared, (int, float)):
+            caps[p] = DEFAULT_SELL_CAP
+            continue
+        # OPPONENT-GATED: only throttle when the opponent is the one pouring
+        # product into the shared book. If the glut is mostly our own harvest
+        # we must keep selling to realise reward -- throttling here is pure
+        # self-harm (it stranded our own liquidation and regressed the gate).
+        opp = None
+        if isinstance(opp_contrib, dict):
+            opp = opp_contrib.get(p)
+        if opp is None:
+            opp = shared  # safe fallback: treat the whole book as the signal
+        if opp > 0 and (opp / i0) > throttle_frac:
+            caps[p] = glut_cap
+            continue
         caps[p] = DEFAULT_SELL_CAP
     return caps
 

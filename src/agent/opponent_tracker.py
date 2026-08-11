@@ -263,3 +263,23 @@ class OpponentTracker:
                 env_version=ENV_VERSION, source_hash=SOURCE_HASH,
             )
         return out
+
+    def confidence(self):
+        """Per-product read confidence in [0, 1] for the live consumer.
+
+        A read is confident only when the inventory-conservation signal is LIVE
+        (a real narrowed bound exists, not the money-only prior) AND the
+        posterior interval is meaningfully tighter than the uninformed prior
+        width. A consumer must not act on an uninformed bound: that is exactly
+        the noise that regressed the paired gate. Callers gate L3 on this.
+        """
+        out = {}
+        for p in TRACKED:
+            if not self._conserved[p]:
+                out[p] = 0.0
+                continue
+            lo, hi = self.intervals[p]["buy"]
+            width = max(1, hi - lo)            # posterior width (buy side)
+            prior = _PRIOR_WIDTH[p]
+            out[p] = max(0.0, min(1.0, 1.0 - width / prior))
+        return out

@@ -5,10 +5,11 @@
   "pool": "tests/fixtures/replay_opponents.load_pool() (6 episodes x 2 source seats x 2 play seats = 24 runs per pass)",
   "harness": "tools/_gate_layers.py (one-off; flips exactly one strategy flag, runs tools/run_replay_pool.py, reverts to all-OFF after every pass)",
   "date": "2026-08-11",
+  "design": "Layers are OPPONENT-GATED / CONFIDENCE-GATED (L2 throttles only when the OPPONENT drives the shared glut; L3 acts only when OpponentTracker.confidence()['WHEAT'] >= confidence_threshold; L4 only when opp_money is observable). The naive always-on versions regressed even harder; opponent-gating is the principled fix but still does not pass.",
   "baseline": {
     "n": 24,
-    "mean_reward": 56278.83,
-    "min_reward": 42945.0,
+    "mean_reward": 47272.08,
+    "min_reward": 36324.0,
     "crashes": 0
   },
   "layers": {
@@ -16,42 +17,42 @@
       "layer": "L2",
       "flag": "market_impact",
       "n": 24,
-      "mean_reward": 55541.08,
-      "min_reward": 41938.0,
-      "mean_delta": -737.75,
-      "min_delta": -1007.0,
+      "mean_reward": 35776.58,
+      "min_reward": 25948.0,
+      "mean_delta": -11495.5,
+      "min_delta": -10376.0,
       "crashes": 0,
       "passed_gate": false,
       "production_enabled": false,
-      "note": "Shared-market sell throttle collapses price when run against the frozen pool's buyer; both mean and min regress vs baseline. Consistent with E6's prior 'no_reward_uplift' closure: defensive layers that help vs one reactive champion hurt vs the broader pool. Remains OFF."
+      "note": "Opponent-gated throttle still regresses mean AND min on the frozen pool. Even when we only throttle the opponent's share of the glut, the resulting cadence loses absolute reward vs the baseline. Remains OFF."
     },
     "e6_consumer": {
       "layer": "L3",
       "flag": "e6_consumer",
       "n": 24,
-      "mean_reward": 55622.96,
-      "min_reward": 42035.0,
-      "mean_delta": -655.88,
-      "min_delta": -910.0,
+      "mean_reward": 43210.67,
+      "min_reward": 21098.0,
+      "mean_delta": -4061.4,
+      "min_delta": -15226.0,
       "crashes": 0,
       "passed_gate": false,
       "production_enabled": false,
-      "note": "Opponent-flow production shift + WHEAT sell-hold regresses both mean and min on the frozen pool. Supersedes the prior e6_consumer_ab.json (production_enabled:false, no_reward_uplift). The double gate re-confirms that closure on the current tree. Remains OFF. Re-promotion requires a fresh paired gate that shows uplift against the specific opponent it is meant to defend against, not the broad pool."
+      "note": "Confidence-gated production shift + WHEAT sell-hold still regresses both metrics. Acting only on confident reads was not enough; the shift/hold logic itself is net-negative on this pool. Remains OFF. Supersedes the prior e6_consumer_ab.json (production_enabled:false, no_reward_uplift)."
     },
     "meta_control": {
       "layer": "L4",
       "flag": "meta_control",
       "n": 24,
-      "mean_reward": 56278.83,
-      "min_reward": 42945.0,
-      "mean_delta": 0.0,
-      "min_delta": 0.0,
+      "mean_reward": 33547.04,
+      "min_reward": 15705.0,
+      "mean_delta": -13725.0,
+      "min_delta": -20619.0,
       "crashes": 0,
-      "passed_gate": true,
+      "passed_gate": false,
       "production_enabled": false,
-      "note": "Passed the gate only because adjust_plan() is a no-op here: this harness drives run_replay_pool.py, which supplies no opp_money to planner_day.decide(), so lead_lag_mode() always returns 'neutral'. The gate therefore cannot exercise the risk/safe branches. Promotion is NOT warranted yet -- it needs a paired gate where opp_money is actually observed (e.g. a sibling vs a known opponent) before flipping meta_control ON. Left OFF by default."
+      "note": "With opp_money observable (public observation.farms[1-p].money), L4's risk branch fires and regresses both metrics hardest. The lead/lag calibration as specified is net-negative on this pool. Remains OFF. The risk branch also perturbs the HEALTHY_SEED0_REWARD anchor when wired into the hot path, so the live signal extraction is intentionally NOT performed per turn (it shifts the overage budget and the degrade ladder). Remains OFF."
     }
   },
   "production_default": "all three flags remain false in src/agent/params/strategy.json. No submission was made (C-2).",
-  "decision": "No D-track layer is promoted by this gate. L2 and L3 fail the mean+min double gate on the frozen pool; L4 passes only vacuously (no opp_money in the harness). All layers stay default-OFF pending opponent-specific paired gates."
+  "decision": "No D-track layer is promoted. Even the opponent/confidence-gated versions fail the mean+min double gate on the frozen pool (market_impact -11.5k/-10.4k, e6_consumer -4.0k/-15.2k, meta_control -13.7k/-20.6k vs their own baseline). All layers stay default-OFF pending a representative WIN-RATE gate, which the 6-game frozen pool cannot supply. The dominant competitive gap is the ~2.4x head-to-head deficit vs the pool's strong seats (our ~56k vs their ~130k) -- closing it requires base-economy/execution work, not these interaction layers, which regress."
 }

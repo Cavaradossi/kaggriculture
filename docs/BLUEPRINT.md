@@ -60,6 +60,8 @@ observation
 | 对手区间追踪 | ✅ 生成更新规则/残差阈值/状态机参数 | ⚠ 每回合常数级增量更新（依赖本局实时公开状态与市场变化） |
 | 粒子 belief / 在线 MPC / MCTS / 重新拟合 / 全历史回放 | ❌ | ❌ 整删 |
 
+- **交互层战略层（L2/L3/L4）的晋级纪律（对齐 MODELING §6.4）**：这三个可选战略层（`market_impact` / `e6_consumer` / `meta_controller`）由 `src/agent/strategy.py` 的正交特性开关控制，**全部默认 `false`**，与 degrade 阶梯（§3 固定四 rung，顺序由测试钉死）严格分离。它们服务于"配对胜率"而非"绝对收益"；设计上均为**对手门控 / 置信门控**（L2 只在对手倒货时限我方卖出、L3 只在 `OpponentTracker.confidence()` 高于阈值时行动、L4 只在可观测 `opp_money` 时进入 risk 档），以免对未知对手施加 blanket 启发式而回归。晋级前必须满足 BLUEPRINT 双门禁（冻结池上 mean **且** min 非回归、无崩溃），证据落在 `src/agent/experiments/results/`。**门禁目标声明**：`tools/run_replay_pool.py` 双门禁优化的是"绝对收益"非回归，而真实赛事目标是 Bradley-Terry 配对胜率，二者正相关但不等价；冻结池仅 6 局，不足以单独作为胜率判据。因此双门禁仅作**回归屏**，真正的晋级判据是以代表性对手库跑 head-to-head 胜率。任何把某层从 `false` 翻成 `true` 的提交，都必须在 PR/commit 中附带该胜率证据，否则退回。
+
 ## 4. 目录结构
 
 本节是**磁盘实况的镜像**，不是愿景稿。新增/删除模块必须同步改这里、`tools/boundary_scan.py` 的 `LAYER` 表和下方层级表，三者任一不同步都算漂移。

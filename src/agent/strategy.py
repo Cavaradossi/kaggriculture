@@ -55,6 +55,10 @@ PARAM_DEFAULTS = {
         # If opponent net WHEAT *sell* midpoint exceeds this, hold our own WHEAT
         # sales this turn (don't compound the price crash they are causing).
         "wheat_sell_hold_threshold": 12,
+        # Minimum opponent-read confidence (OpponentTracker.confidence, 0..1)
+        # required before L3 acts at all. Acting on an uninformed bound is what
+        # regressed the paired gate, so a weak/absent read is a no-op.
+        "confidence_threshold": 0.5,
     },
     L_META_CONTROL: {
         "enabled": False,

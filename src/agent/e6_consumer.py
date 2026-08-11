@@ -66,14 +66,40 @@ def wheat_net_sell(opp_intervals):
     return _signed_midpoint(lv, "Q_sell_opp") - _signed_midpoint(lv, "Q_buy_opp")
 
 
-def apply_production(plan, opp_intervals, cfg=None, force=False):
+def _confidence_for(confidence, product):
+    """Resolve a per-product confidence in [0,1].
+
+    ``confidence`` may be:
+      * None            -> treat as confident (callers that don't pass a read,
+                           and the legacy A/B harness, act unconditionally);
+      * a dict          -> looked up by product (missing == 0.0, i.e. act only
+                           when a real read exists);
+      * an OpponentTracker -> its ``confidence()`` accessor is used.
+    """
+    if confidence is None:
+        return 1.0
+    if hasattr(confidence, "confidence"):
+        try:
+            return float(confidence.confidence().get(product, 0.0))
+        except Exception:
+            return 0.0
+    if isinstance(confidence, dict):
+        return float(confidence.get(product, 0.0))
+    return 0.0
+
+
+def apply_production(plan, opp_intervals, cfg=None, force=False, confidence=None):
     """Return a NEW plan with WHEAT/MELON tiles shifted on net-buy pressure.
 
-    Conservative: only moves a small number of tiles and only when the signal
-    passes ``wheat_pressure_threshold``. Absent/weak signal -> unchanged plan.
+    Conservative: only moves a small number of tiles, only when the signal
+    passes ``wheat_pressure_threshold``, AND only when the opponent read is
+    CONFIDENT (``confidence[WHEAT]`` above ``confidence_threshold``). Acting on
+    an uninformed bound is exactly what regressed the paired gate, so a weak or
+    absent read is a no-op.
 
-    ``force=True`` bypasses the strategy flag (used by the legacy A/B harness
-    that toggles the module-level ``planner_day.E6_ENABLED`` directly).
+    ``force=True`` bypasses the strategy flag AND the confidence gate (legacy
+    A/B harness / tools/evaluate_e6.py, which toggle the module-level
+    ``planner_day.E6_ENABLED`` directly).
     """
     if not (force or strategy_is_enabled(L_E6_CONSUMER)):
         return plan
@@ -82,7 +108,10 @@ def apply_production(plan, opp_intervals, cfg=None, force=False):
     cfg = cfg or strategy_params(L_E6_CONSUMER)
     threshold = float(cfg.get("wheat_pressure_threshold", 12))
     shift = int(cfg.get("wheat_tile_shift", 5))
+    conf_thr = float(cfg.get("confidence_threshold", 0.5))
     if shift <= 0:
+        return plan
+    if not force and _confidence_for(confidence, "WHEAT") < conf_thr:
         return plan
     pressure = wheat_net_buy(opp_intervals)
     if pressure <= threshold:
@@ -96,14 +125,16 @@ def apply_production(plan, opp_intervals, cfg=None, force=False):
     return new_plan
 
 
-def sell_hold_products(opp_intervals, cfg=None, force=False):
+def sell_hold_products(opp_intervals, cfg=None, force=False, confidence=None):
     """Products whose sales we should HOLD this turn (don't compound a crash).
 
-    Returns a set of product names. Default: hold nothing. Currently keys off
-    the opponent's WHEAT net-sell signal (they are dumping WHEAT onto the shared
-    book, so our WHEAT sales would only deepen the glut).
+    Returns a set of product names. Default: hold nothing. Keys off the
+    opponent's WHEAT net-sell signal (they are dumping WHEAT onto the shared
+    book, so our WHEAT sales would only deepen the glut). Only acts on a
+    CONFIDENT read; a weak/absent read holds nothing.
 
-    ``force=True`` bypasses the strategy flag (legacy A/B harness).
+    ``force=True`` bypasses the strategy flag AND the confidence gate (legacy
+    A/B harness).
     """
     if not (force or strategy_is_enabled(L_E6_CONSUMER)):
         return set()
@@ -111,6 +142,9 @@ def sell_hold_products(opp_intervals, cfg=None, force=False):
         return set()
     cfg = cfg or strategy_params(L_E6_CONSUMER)
     threshold = float(cfg.get("wheat_sell_hold_threshold", 12))
+    conf_thr = float(cfg.get("confidence_threshold", 0.5))
+    if not force and _confidence_for(confidence, "WHEAT") < conf_thr:
+        return set()
     if wheat_net_sell(opp_intervals) > threshold:
         return {"WHEAT"}
     return set()
