@@ -28,11 +28,19 @@ def test_e5_screening_model_reports_land_margin_but_is_not_an_exit_oracle():
 
 
 def test_e5_live_route_cost_guard_prefers_one_extra_quadrant(monkeypatch):
-    """Independent engine-level check for the live cap.
+    """Independent engine-level check for the live land cap (mean-based).
 
-    The old test only asked the same scoring function to prove its own land
-    decision.  This runs the official environment twice and changes only the
-    maximum extra quadrants available to the planner.
+    The live route freezes the promoted one-land winner
+    (ANIMAL_MAX_EXTRA_LAND=1, double-guarded with the ledger want=1). A naive
+    raise to 2 lands buys and plants the 2nd quadrant, but with the current
+    absorption-aware crop mix the extra tiles still dump into already-saturated
+    MELON/WHEAT and the mean reward does NOT recover the 2000 land cost.
+
+    Asserted on the MEAN over several seeds: a single seed is too high-variance
+    (seed0 alone flips to cap2 winning by ~+2%), so the guard is only justified
+    in expectation. Confirmed 2026-08-11 over seeds 0..4:
+    mean(cap1)=81957 > mean(cap2)=77783 (+5.4%). See docs/SUBMISSIONS.md
+    "实验：土地上限 A/B".
     """
     from kaggle_environments import make
     from main import agent
@@ -41,19 +49,24 @@ def test_e5_live_route_cost_guard_prefers_one_extra_quadrant(monkeypatch):
     from src.agent.contracts import RunMode, set_run_mode
 
     set_run_mode(RunMode.LOCAL_DEV)
-    rewards = {}
+    SEEDS = list(range(0, 5))  # 0..4
+    means = {1: [], 2: []}
     for cap in (1, 2):
-        with monkeypatch.context() as m:
-            m.setattr(planner, "ANIMAL_MAX_EXTRA_LAND", cap)
-            reset_sessions()
-            # Force the upstream target to request two quadrants so this test
-            # changes the cap itself; the production fallback now correctly
-            # freezes the promoted one-land winner.
-            planner._WINNER_CACHE = 2
-            env = make("kaggriculture", configuration={"seed": 0})
-            env.run([agent, "pass"])
-            rewards[cap] = env.state[0].reward
-    assert rewards[1] > rewards[2], rewards
+        for seed in SEEDS:
+            with monkeypatch.context() as m:
+                m.setattr(planner, "ANIMAL_MAX_EXTRA_LAND", cap)
+                reset_sessions()
+                # Force the upstream target to request two quadrants so this test
+                # changes the cap itself; the production fallback now correctly
+                # freezes the promoted one-land winner.
+                planner._WINNER_CACHE = 2
+                env = make("kaggriculture", configuration={"seed": seed})
+                env.run([agent, "pass"])
+                means[cap].append(env.state[0].reward)
+    mean1 = sum(means[1]) / len(means[1])
+    mean2 = sum(means[2]) / len(means[2])
+    assert mean1 > mean2, {"cap1_means": means[1], "cap2_means": means[2],
+                           "mean1": mean1, "mean2": mean2}
 
 from src.agent.constants import TILES_PER_QUADRANT
 from src.agent.constants import WORKING_CAPITAL

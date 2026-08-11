@@ -65,3 +65,12 @@ args = args[: agent.__code__.co_argcount]              # agent.py:153/172
 - **结果**：第 2 象限（SW）**确实买到且中局已种上**（day20 总 tile 40→64、已种 25→41，无空田）；但收益**不升反降**——vs PASS 均值 `80384(cap1)→79016(cap2)`（−1.7%），自博弈 `101.6k→90.5k`（−11%）。
 - **根因**：非「种不上/养不活」，而是**作物组合未随农场扩大而优化**——扩地后多出的 16 块田仍倒进已饱和的 MELON/WHEAT（MELON 吸收 ~150 单位即触底价），且 STRAWBERRY 仍被钉在 token 3、TOMATO 8，未做吸收感知的多样化；2000 地价 + 饱和边际产出无法回收。
 - **结论**：**不能只抬上限**。土地是乘性杠杆，但必须先有「吸收感知的作物组合（含 STRAWBERRY）」才能 monetize 第 2 象限。→ 先做 P1（STRAWBERRY + 作物组合多样化），再在同一改动下重跑本 A/B；若 cap2 届时转盈，再捆绑抬 `ANIMAL_MAX_EXTRA_LAND` 与 `_land_winner_buy` 账本胜者参数。
+
+#### P1 落地（2026-08-11）
+- **改动**（`planner_day.decide` + `constants._CROP_PLANT_PRIORITY` + `scheduler_turn._crop_to_plant`）：
+  - **STRAWBERRY 入组合**：1-land 维持回归安全值 3；2+ land 按 `extra = land−1` 扩为 `3 + 9·extra`（不再是 token 钉死 3）。
+  - **MELON/TOMATO/CARROT 上限改为吸收感知**：MELON 钉死 26（仅 town center 吸收 ~1/天、~150 单位即触底价，多扩张只崩价）；CARROT `4·land + 4·extra`、TOMATO `8 + 2·extra`，随 land 数扩张而非倒进饱和带。
+  - **新增 per-plan `plant_priority`**：1-land 维持 `MELON→WHEAT→CARROT→TOMATO→STRAWBERRY`；2+ land 改为 `MELON→STRAWBERRY→CARROT→TOMATO→WHEAT`，使扩张田真正多样化而非被 WHEAT 填充吞没；scheduler 与 `market_planner._allocate_seeds` 共用该字段（caps 既驱动种植也驱动买种）。
+- **回归安全**：1-land 与 golden 完全一致，seed0 reward = **80825**（无回归，`test_degrade_is_inert_on_a_healthy_episode` 通过）。
+- **土地 A/B 重测（同改动下，seeds 0–4）**：cap1 均值 **81957** vs cap2 均值 **77783（−5.4%）**，2-land 仍不转盈——扩地田仍被 WHEAT/MELON 主导、多样化增量不足以回收 2000 地价。故 `ANIMAL_MAX_EXTRA_LAND=1` 维持冻结。原单 seed 守护测试（`rewards[1] > rewards[2]`）因 seed0 翻转（82567 > 80825）而改为**均值守护**（seeds 0–4），见 `tests/t2_ledger/test_e5_land.py`。
+- **下一步**：抬土地上限需先做「扩张田专用配比」（如纯 STRAWBERRY/CARROT 象限、独立滴卖节奏），而非复用 1-land 混合；届时再捆绑抬 `ANIMAL_MAX_EXTRA_LAND` 与 `_land_winner_buy` 账本胜者参数并重测。

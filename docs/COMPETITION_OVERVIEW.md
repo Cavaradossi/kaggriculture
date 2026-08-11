@@ -193,6 +193,8 @@ log(x) = ln(1 + x)
 
 官方特别指出，base > 100 的 premium resources（strawberry、melon、milk、wool）使用 `above_target > 1`，轻微过剩就可能跌至 1，因此分批、捆绑和销售择时对它们比对主粮更重要。
 
+> **策略注释（2026-08-11）**：strawberry 的 `above_target=1.60`（极浅，约 62 单位即触地板）要求「少量 + 滴卖 + 择时」，但 1.32.6 城镇再平衡后它仍是实盈利多样化品（base 120、4 次收获 ≈ 480 毛/株），顶级选手均种植。旧的「strawberry 退化倾销 scored 212（不如不种）」是 pre-1.32.6 假象，曾误导把 STRAWBERRY 钉死为 token 3；现已改为吸收感知的动态上限（见 MODELING §3.4.1 与 `planner_day.decide`）。
+
 | 资源 | Base | T | 低库存函数/目标 | 高库存函数/目标 | P(I0-T) | P(I0+T) | P(I0+2T) |
 |---|---:|---:|---|---|---:|---:|---:|
 | Wheat | 25 | 400 | sqrt / 0.80 | log / 0.20 | 45 | 20 | 19 |

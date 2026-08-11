@@ -200,6 +200,17 @@ $$
 
 浅品采用观测驱动的分阶段承诺，而不是按 16.5 天期望一次性配满：相关商店未解锁时只保留 town-safe 的基础暴露，并根据剩余商店集合、成熟提前期和解锁概率决定是否预投；商店实际解锁后才扩容。等待商店出现不是硬规则，因为 cow/strawberry 等长周期资产需要提前布局；晚解锁时则停止新的长周期承诺。
 
+#### 3.4.1 线上作物混合落地（planner_day，2026-08-11 P1）
+
+§3.4 的吸收原则在 `planner_day.decide()` 中落地为「吸收感知配比」：`decide()` 同时输出 `plant_caps` 与 per-plan `plant_priority`，两者被 scheduler 与 `market_planner._allocate_seeds` 共用（caps 既驱动种植也驱动买种）。设计如下：
+
+- **MELON 钉死 26 tile，不随 land 扩张**：仅 town center 吸收 ~1/天、约 150 单位即触底价，多扩张只崩价；26 tile 已到饱和带。
+- **WHEAT 体量支柱**：log 衰减、近似 glut-proof，按 `buy_land_target` 线性扩张（`+25/象限`）。
+- **CARROT/TOMATO/STRAWBERRY 为吸收感知多样化品**：1-land 沿用回归安全值（CARROT `4·land`、TOMATO 8、STRAWBERRY 3）；2+ land 按 `extra = land−1` 扩张（CARROT `+4·extra`、TOMATO `+2·extra`、STRAWBERRY `+9·extra`）。STRAWBERRY 在 1.32.6 再平衡后是实盈利多样化品（base 120、4 次收获 ≈ 480 毛/株），不再当作退化倾销——旧「scored 212」为 pre-1.32.6 假象，已于 `constants.py` 注释澄清。
+- **`plant_priority` 随 land 数切换**：1-land 维持 `MELON→WHEAT→CARROT→TOMATO→STRAWBERRY`；2+ land 改为 `MELON→STRAWBERRY→CARROT→TOMATO→WHEAT`，使扩张田真正多样化而非被 WHEAT 填充吞没。
+
+该配比在 1-land 上与 golden 完全一致（seed0 reward = 80825，无回归）；但 2-land 均值仍不优于 1-land（mean −5.4%，见 E5 改写后的均值守护测试 `tests/t2_ledger/test_e5_land.py`），故土地上限仍冻结在 1（`ANIMAL_MAX_EXTRA_LAND=1`）。
+
 ### 3.5 Wheat、动物与 fertilizer
 
 状态：Wheat 价格公式为 `ledger-derived`；`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` 已在 pin 后 wheel 下 `version_specific`（哈希匹配即可消费），动物账本行已按实测口径重建为 `ledger-derived`（见 `ledger/animal.py`）。单 farmer goose 仍是负例；当前默认改为经公共高分回放验证的 `1 cow + 4 sheep` 瞬态启动 archetype，不能再用 goose 稳态 ROI 代表整个动物策略空间。

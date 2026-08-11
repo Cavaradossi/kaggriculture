@@ -186,23 +186,30 @@ def decide(state, allow_rescore=True, opp_intervals=None):
     # turn, and zeroing the caps there would silently kill the diversified
     # crops (STRAWBERRY/MELON/TOMATO) for the whole season. PERF-GAP.
     plant_caps["WHEAT"] = plant_caps.get("WHEAT", 0) + buy_land_target * TILES_PER_QUADRANT
-    # Diversification sized by MARKET ABSORPTION, not by tile count. Each
-    # product has its own price curve, and dumping past its absorption band
-    # drives the quote to PRICE_FLOOR (=1). Caps below are "tiles whose total
-    # season output stays inside the band":
-    #   MELON  -- 150 units absorbed / 6 per tile-cycle => ~25 tiles. Best crop
-    #             in the game by 4x, so we want the full band.
-    #   CARROT -- 300 units / 3 per cycle, ~8 cycles     => ~12 tiles
-    #   TOMATO -- 200 units / 4 per cycle (ongoing, 11d) => ~8 tiles
-    #   STRAWBERRY -- absorbs only ~50 units before the price hits the floor.
-    #             A strawberry-heavy build scored 212 (worse than doing
-    #             nothing); it is kept as a token 3 tiles.
-    # WHEAT is deliberately uncapped-ish (formula above): its "log" price decay
-    # means 1000 units still quote 19, so it is the volume backbone.
+    extra = max(0, buy_land_target - 1)   # 0 on 1-land, grows on 2+ lands
+    # MELON pinned at its proven 1-land value and held FLAT across land counts:
+    # ~150 units already saturate the market (town-center-only buyer), so 26
+    # tiles reach that ceiling -- growing MELON would only crash the price.
     plant_caps["MELON"] = 26
-    plant_caps["CARROT"] = plant_caps.get("CARROT", 0) + buy_land_target * 4
-    plant_caps["TOMATO"] = 8
-    plant_caps["STRAWBERRY"] = 3
+    # Diversifiers keep their PROVEN 1-land values and then GROW with `extra`
+    # (the number of expansion quadrants). So 1-land reproduces the
+    # regression-free baseline exactly, and a 2+ land board diversifies into
+    # STRAWBERRY/CARROT/TOMATO instead of over-planting MELON into a crashed
+    # market. Per-season sustainable tiles (absorption units / per-tile season
+    # output): MELON ~25 (150/6), CARROT ~75 (300/4), TOMATO ~50 (200/4),
+    # STRAWBERRY ~12 (50/4) -- top players all run STRAWBERRY (base 120, 4
+    # harvests = 480 gross/plant); kept modest but NON-TOKEN on expansion tiles.
+    plant_caps["CARROT"] = plant_caps.get("CARROT", 0) + buy_land_target * 4 + extra * 4
+    plant_caps["TOMATO"] = 8 + extra * 2
+    plant_caps["STRAWBERRY"] = 3 + extra * 9
+    # Plant priority is land-aware (see constants._CROP_PLANT_PRIORITY for the
+    # rationale). 1-land keeps the proven MELON-then-WHEAT order; 2+ lands lead
+    # with STRAWBERRY so the expansion tiles actually diversify rather than
+    # being swallowed by the WHEAT glut-proof filler.
+    if buy_land_target > 1:
+        plant_priority = ["MELON", "STRAWBERRY", "CARROT", "TOMATO", "WHEAT"]
+    else:
+        plant_priority = ["MELON", "WHEAT", "CARROT", "TOMATO", "STRAWBERRY"]
     # E6 experimental consumer. If enabled and the public conservation tracker
     # says the opponent is a net WHEAT buyer, protect feed/cash supply by moving
     # tiles from shallow melon into wheat. The production default stays off
@@ -243,6 +250,7 @@ def decide(state, allow_rescore=True, opp_intervals=None):
         animal_target = min(13, 5 + max(0, state.day) // 2)
     return {
         "plant_caps": plant_caps,
+        "plant_priority": plant_priority,
         # Hard ceiling on simultaneously planted tiles, sized by the crew that
         # has to water them. Land and seed caps say what we MAY plant; this
         # says what we can actually keep alive.

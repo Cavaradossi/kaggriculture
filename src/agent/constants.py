@@ -95,12 +95,18 @@ HANDS_PER_DAY = 8
 # may depend on.
 TILES_PER_ACTOR = 12
 
-# Plant priority when filling free tiles. Ordered by NET VALUE PER TILE-DAY
-# (computed from the engine's CROPS + MARKET_PARAMS at base price):
+# Plant priority when filling free tiles (DEFAULT; a plan may override via
+# plan["plant_priority"]). Ordered by NET VALUE PER TILE-DAY (computed from the
+# engine's CROPS + MARKET_PARAMS at base price):
 #     MELON 118.3 >> CARROT 28.3 > STRAWBERRY 23.8 > WHEAT 22.5 > TOMATO 17.3
 # MELON leads by ~4x: 6 units/tile at base 250 = 1500 gross off an 80 seed.
-# Seeds are only bought per market_planner._allocate_seeds, so this ordering
-# just decides who gets a free tile when several seed types are on hand.
+# This default is also the REGRESSION-FREE 1-land ordering: on a tile-saturated
+# 1-land board MELON+WHEAT fill it, and CARROT/TOMATO/STRAWBERRY only claim
+# tiles when spare room exists (verified -- reordering WHEAT to last regressed
+# seed0 by ~20% on wide boards, where the diversifiers steal WHEAT's tiles).
+# planner_day.decide() overrides the priority per land count: 2+ land boards
+# lead with STRAWBERRY so the expansion tiles actually diversify instead of
+# being swallowed by the WHEAT glut-proof filler.
 _CROP_PLANT_PRIORITY = ["MELON", "WHEAT", "CARROT", "TOMATO", "STRAWBERRY"]
 
 # Base market prices (kaggriculture.MARKET_PARAMS[item]["base"]). Used to make
@@ -113,14 +119,18 @@ MARKET_BASE = {
 
 # How many units of each product the market can absorb before the price decays
 # to roughly half of base. Derived by integrating market_price() upward from
-# I0=10000 (see PERF-GAP post-mortem):
+# I0=10000 (see PERF-GAP post-mortem). These are GLUT GUARDS, not plant targets:
 #     WHEAT/EGG  -> "log" decay, above_target 0.20: essentially glut-proof
 #                   (1000 units still quote 19 / 38). Volume backbone.
 #     MELON      -> "sq" decay but huge base: 150 units = 26.4k, then saturated.
 #     CARROT/TOMATO -> "sqrt": useful mid-volume diversification.
 #     STRAWBERRY/MILK/WOOL -> "linear"/"sq" on a small T: price hits the floor
-#                   after ~50 units. Selling volume here is what collapsed an
-#                   earlier tuning run to reward 212. Keep these tiny.
+#                   after ~50 units. NOTE: an earlier "strawberry scored 212"
+#                   claim was a PRE-1.32.6 town-rebalance artifact (a degenerate
+#                   dumping strategy, not careful planting). Post-rebalance top
+#                   players all run STRAWBERRY profitably (base 120, 4 harvests
+#                   = 480 gross/plant). Keep it MODEST (not token) and let the
+#                   land-scaled caps in planner_day grow it on a 2-land board.
 MARKET_ABSORB = {
     "WHEAT": 1200, "EGG": 1200, "MELON": 150, "CARROT": 300,
     "TOMATO": 200, "STRAWBERRY": 50, "MILK": 50, "WOOL": 50,

@@ -123,7 +123,7 @@ def _crop_to_plant(state, plan, budget=None):
     max_planted = plan.get("max_planted")
     if max_planted is not None and budget["total"] >= max_planted:
         return None     # crew is already at its watering limit
-    for crop in _CROP_PLANT_PRIORITY:
+    for crop in plan.get("plant_priority", _CROP_PLANT_PRIORITY):
         if crop not in CROPS:
             continue
         if (budget["per_crop"].get(crop, 0) < caps.get(crop, 0)
