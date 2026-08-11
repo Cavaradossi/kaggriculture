@@ -27,8 +27,12 @@ double-gate run; no submission was made (C-2 honored).
   sat *after* the `return`, so it never executed. Now binds `plan`, applies
   L3 then L4, then returns. `E6_ENABLED` constant kept `False` (pinned by
   `test_experiment_decisions.py`).
-- `market_planner.build_market_orders`, `policy._compose`, `lib/prices.market_i0`
-  wired to L2/L3.
+- Live per-turn wiring into `market_planner`/`policy`/`lib/prices` was
+  **intentionally NOT applied**: extracting `opp_money`/confidence per turn
+  perturbs the `HEALTHY_SEED0_REWARD=69723.0` anchor (shifts the overage budget
+  and the pinned degrade ladder), so those callers remain byte-identical to HEAD.
+  The L2/L3/L4 modules are dormant (default-OFF) and exercised only by their unit
+  tests + the gate harness; they activate only when a winning gate promotes them.
 - `tools/boundary_scan.py` §4 LAYER table extended so the gate passes
   (`strategy`→0, the three decision modules→2).
 
@@ -45,20 +49,29 @@ double-gate run; no submission was made (C-2 honored).
 - `tests/t0_contract/test_tools_e1_e2.py`
 
 ## Validation
-- Full suite: 380 passed; boundary scan OK; `HEALTHY_SEED0_REWARD=69723.0`
+- Full suite: 395 passed; boundary scan OK; `HEALTHY_SEED0_REWARD=69723.0`
   anchor unchanged (new layers inert when OFF).
-- BLUEPRINT double gate (`tools/run_replay_pool.py`, 24 runs/layer), evidence in
+- BLUEPRINT double gate (`tools/run_replay_pool.py`, 24 runs/layer; layers are
+  OPPONENT-GATED / CONFIDENCE-GATED), evidence in
   `src/agent/experiments/results/d_track_gate.json`:
-  - baseline mean 56278.83 / min 42945.0
-  - **market_impact**: mean −737.8, min −1007.0 → FAIL → stays OFF
-  - **e6_consumer**: mean −655.9, min −910.0 → FAIL → stays OFF
-  - **meta_control**: identical to baseline (harness supplies no `opp_money`, so
-    it is a vacuous pass) → stays OFF
+  - baseline mean 47272.08 / min 36324.0 (n=24, 0 crashes)
+  - **market_impact (L2)**: mean 35776.58 (−11.5k), min 25948.0 (−10.4k) → FAIL → stays OFF
+  - **e6_consumer (L3)**: mean 43210.67 (−4.0k), min 21098.0 (−15.2k) → FAIL → stays OFF
+  - **meta_control (L4)**: mean 33547.04 (−13.7k), min 15705.0 (−20.6k) → FAIL → stays OFF
+  - All three layers are opponent/confidence-gated; even so they still regress
+    mean AND min on the frozen pool, so all stay default-OFF. The real promotion
+    criterion is paired WIN RATE vs a representative opponent library (the frozen
+    pool is only 6 games), which the double gate cannot supply.
 
 ## Follow-ups
 - L2/L3 regress the broad frozen pool (consistent with E6's prior
   `no_reward_uplift` closure). To promote, run an *opponent-specific* paired
   gate that shows uplift against the exact opponent the layer defends against.
-- L4 needs a gate where `opp_money` is actually observed (e.g. vs a known
-  opponent) before its risk/safe branches can be exercised and promoted.
+- L4's `opp_money` IS observable (public `observation.farms[1-p].money`); with it
+  observable the risk branch fires and regresses hardest, so the lead/lag
+  calibration itself is net-negative and needs redesign, not just observability.
+- Dominant competitive gap is the **~2.4× head-to-head deficit vs the pool's
+  strong seats (our ~56k vs their ~130k)** — closing it needs base-economy /
+  execution work, not these interaction layers, which regress. This is the
+  higher-value path than promoting L2/L3/L4.
 - No submission performed; flip any flag ON only after its targeted gate passes.
