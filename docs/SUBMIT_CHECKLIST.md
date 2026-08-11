@@ -4,6 +4,7 @@
 - [x] T0–T6 对应强制集全绿（`.venv/bin/python -m pytest tests -q` → 395 passed）
 - [x] `python tools/boundary_scan.py` 通过（导入方向 + `LAYER` 一致性门禁）
 - [x] `python tools/smoke720.py` 720 满、0 Error、终局可清算
+- [ ] 胜率门禁（**行为改动后必跑**，仅文档/测试改动可跳过）：`python tools/winrate_gate.py --pool --baseline-json <上轮提交基线 .json>` 判定 `STRICTLY_BETTER`（配对胜率 Wilson95% ci_low>0.5 且 mean 不回归）方可打包；结果落盘为下一轮 `--baseline-json`
 - [x] 打包冒烟：`python tools/package.py` 生成 `sub.tar.gz`，校验根目录 `main.py`、无越界成员、无 `__pycache__`（PACKAGE OK；当前 84.0 KiB / 55 members）
 - [x] `python tools/perf_baseline.py` 记录性能基线（cold 28.3ms；normal p99 1.49ms；day-boundary p99 0.33ms；status DONE/DONE）
 - [x] 已知缺口已写入 `SUBMISSIONS.md`：E4/E5 已关闭；E6 消融关闭但消费者默认 off；routing A/B 完成但生产仍 legacy；A5、A4、η 和后半程路线/市场模型仍开放；终局物流与 day-29 雇工浪费已修复
