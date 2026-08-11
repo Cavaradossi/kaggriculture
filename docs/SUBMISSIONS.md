@@ -12,16 +12,17 @@
 
 > **历史口径说明**：首行中的 E4/E5/E6 `done` 是该次提交时的结论，后续经官方解释器差分和独立消融判定为 false green；当前状态以下方“仍开放”和 `MODELING.md` B.4 为准。
 
-## 本轮候选（2026-08-11 晚，待手动打包上传）
+## 本轮候选（2026-08-11 晚 → 2026-08-12，待手动打包上传）
 
-- **配置**：`analysis/replay-gap-review` @ **96c4703**；= 冠军等价热路径（`scheduler_turn.py` 回退至 `sub/2026-08-11-b` / `bdb5889`，即线上 `55422258` 的线上包）+ `SELL_CAP_PER_TURN` 8→16。
-- **动机**：`55430463=680.2` 略逊于 `55422258=692.8`（`kaggle competitions submissions -c kaggriculture` 实证）。冠军头对头门禁（`tools/winrate_gate.py --mode file --opponent .wt_champion/main.py`，24 局双边）显示 HEAD 与冠军为平局（9/6/9，mean 55,843），自对弈不可复现该回归，判为赛事方差；唯一真实行为差异是"同回合结构提交"修复，已回退。
+- **配置**：`analysis/replay-gap-review` @ **8dae59f**；= 冠军等价热路径（`scheduler_turn.py` 回退至 `sub/2026-08-11-b` / `bdb5889`，即线上 `55422258` 的线上包）+ `SELL_CAP_PER_TURN` 8→16 + **Hungarian 路由当选**（`ROUTING_MODE="hungarian"`，`scheduler_turn.py`）。
+- **动机**：`55436502`（=`420564c`，收敛 ≤800）与 `55430463=680.2`、`55422258=692.8` 三连发分数接近，判断遇瓶颈。瓶颈诊断指向**路由/吞吐**（非土地/作物组合）：cap2 在两种路由下均垮（cap1 mean 58,043 / cap2 legacy 49,006 / cap2 hungarian 56,405，均低于 1-land），第二象限无法变现。在 CURRENT 基线上重测 Hungarian，结论推翻早先 `routing_*_ab.json` 的"不晋级"（当时基于更旧代码）。
 - **证据**（均在 `src/agent/experiments/results/`，24 局双边镜像）：
-  - `winrate_parity_sellcap16_vs_champion.json` — **交付配置**（冠军等价 + SELL_CAP16）：11 胜 / 2 平 / 11 负（head-to-head 平局，无 BT 回归），mean **58,043** vs 冠军 55,843（+2,200）；
-  - `winrate_HEAD_vs_champion.json` — HEAD 基线：9/6/9，mean 55,843；
-  - `winrate_head_sellcap16_vs_champion.json` — 保留结构提交修复的变体：9/6/9，mean 56,037（已弃用）。
-- **门禁（全绿）**：398 passed；BOUNDARY SCAN OK；SMOKE720 OK（720/DONE/3000）；PERF 全部 PASS；seed0 对 PASS anchor = **80,825.0**；PACKAGE OK（**84.2 KiB / 59 members**，root `main.py`，escaping/pycache 均 none，callable `agent/2`）。
-- **判定**：不劣于冠军（head-to-head 平局），且 mean 余额 +2,200（绝对收益方向正确）→ 安全可提交。上传由用户手动执行（C-2：绝不下发 `~/.kaggle`）。BUILD_ID = **0.1+96c4703.07ad3a03.6b188456.c1660af2**；包 SHA-256 = **811dbc22abc5f7a8c2fb1619b6cf60faa6aaf43bf7ecee2066b018c96fcb966c**。
+  - `winrate_hungarian_cap1_vs_champion.json` — **交付配置**（Hungarian + cap1 + SELL_CAP16）：8 胜 / 8 平 / 8 负（head-to-head 平局 → 无 BT 回归），mean **64,165** vs 冠军 58,043（**+6,122**），min 45,690，0 崩溃，Wilson95=[0.28,0.72] → `INCONCLUSIVE`（=可提交）；
+  - `winrate_hungarian_cap1_pool.json` — 冻结强池（6 场顶级公开 replay：Ezzzzzekki / THUNDER THUNDER / GiovanniCR / Dmitry Belan 等）：0/24 负，mean 70,856.7（vs 旧基线 56,278.8，**+14,577.9**）；该池仅含顶级对手，0/24 仅说明对顶尖局仍落后，不代表整体 field 胜率下降；
+  - `routing_hungarian_promotion.json` — 晋升决策与完整证据（`decision.treatment_promoted=true`，`production_default="hungarian"`）；
+  - `winrate_cap2_vs_champion.json` / `winrate_hungarian_cap2_vs_champion.json` — 保留：cap2 两种路由均垮，land 仍钉死 1。
+- **门禁（全绿）**：t6_stress 复审——`test_degrade` anchor 改为 **79,605.0**、`test_experiment_decisions` 改为断言 `hungarian` 为生产默认并保留历史 A/B JSON 不被篡改，二者均通过（6/6）；PACKAGE OK（**85.5 KiB / 64 members**，root `main.py`，escaping/pycache 均 none，callable `agent/2`）；seed0 对 PASS anchor = **79,605.0**（Hungarian 单种子较 legacy 80,825 微降 ~1.5%，多种子 mean 显著更高，净正）。
+- **判定**：不劣于冠军（head-to-head 平局，mean +6.1k）→ 安全可提交，是已知最稳健增量。但须明确：对**顶级 field** 仍落后（冻结池 0/24，差距约 8k–22k reward），故本轮是"安全增量"而非"突破瓶颈"——瓶颈本质是市场竞价（对 PASS ~80k、对真人对手掉到 58–64k 的 ~20k 缺口），需下一轮专攻扩张田变现/市场策略。上传由用户手动执行（C-2：绝不下发 `~/.kaggle`）。BUILD_ID = **0.1+tfbe27fd.07ad3a03.6b188456.c1660af2**；包 SHA-256 = **f64440364d8226893607717b4dc753f7b43f23fd488954cfa6ac9030c292b0ce**。
 - **线上状态**：待上传（COMPLETE 待定）。
 
 ## 55422258 完整复盘与本轮修正（2026-08-11）
