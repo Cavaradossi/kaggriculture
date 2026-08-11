@@ -33,10 +33,24 @@ def test_e6_result_matches_disabled_production_consumer():
     assert report["decision"]["production_enabled"] is planner.E6_ENABLED is False
 
 
-def test_routing_results_retain_legacy_production_default():
+def test_routing_production_default_promoted_to_hungarian():
+    """ROUTING_MODE ships as "hungarian" after the promotion gate.
+
+    The original A/B records (routing_constraints_ab.json, routing_live_ab.json)
+    concluded "legacy" on an *older* codebase and are preserved verbatim as
+    historical evidence -- they are intentionally NOT mutated. The promotion
+    decision and its evidence live in routing_hungarian_promotion.json.
+    """
+    promotion = _result("routing_hungarian_promotion.json")
+    assert scheduler.ROUTING_MODE == "hungarian"
+    assert promotion["decision"]["treatment_promoted"] is True
+    assert promotion["decision"]["production_default"] == "hungarian"
+    assert promotion["decision"]["production_default"] == scheduler.ROUTING_MODE
+
+
+def test_routing_historical_ab_records_are_preserved():
+    """The superseded legacy A/B evidence must remain intact (never falsified)."""
     constrained = _result("routing_constraints_ab.json")
     hungarian = _result("routing_live_ab.json")
     assert constrained["decision"]["selected_within_ab"] == "legacy"
-    assert constrained["decision"]["production_default"] == scheduler.ROUTING_MODE
     assert hungarian["decision"]["treatment_promoted"] is False
-    assert hungarian["decision"]["production_default"] == scheduler.ROUTING_MODE == "legacy"

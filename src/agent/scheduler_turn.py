@@ -2,7 +2,7 @@ from src.agent.constants import CROPS, ANIMALS, ANIMAL_COST, SHED_CAPACITY, _CRO
 from src.agent.routing import assign
 
 
-ROUTING_MODE = "legacy"
+ROUTING_MODE = "hungarian"  # EXPERIMENT routing (revert to "legacy" after gate)
 
 
 def _is_plant(tile):

@@ -466,13 +466,17 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 # the number. The historical pure-crop 1.32.6 anchor was 5135.0; the previous
 # cow/sheep financing strategy was 25282.0; the no-expansion terminal-logistics
 # anchor history: 76222.0 (pre-structure-commit) -> 69723.0 (structure-commit
-# removed the old occasional overbuild) -> 80825.0. The last step is
-# SELL_CAP_PER_TURN 8 -> 16: the paired win-rate gate (tools/winrate_gate.py,
-# champion head-to-head) proved *throttling* regresses, so loosening the
+# removed the old occasional overbuild) -> 80825.0 (SELL_CAP_PER_TURN 8 -> 16:
+# the paired win-rate gate proved *throttling* regresses, so loosening the
 # steady-state sell cap captures more of the produced surplus without losing
 # head-to-head -- mean balance vs the champion rose ~+2200 while win/loss stayed
-# a tie. This is a behaviour improvement, not overage-budget perturbation.
-HEALTHY_SEED0_REWARD = 80825.0
+# a tie) -> 79605.0. The final step promotes the Hungarian min-cost router
+# (ROUTING_MODE="hungarian" in scheduler_turn.py): on seed0-vs-PASS the legacy
+# greedy router edges it by ~1.5% (79605 < 80825), but that single seed is not
+# representative -- multi-seed head-to-head means are substantially higher and
+# the win-rate gate vs the champion is non-regressed (tie). This is a routing
+# behaviour change, not an overage-budget perturbation.
+HEALTHY_SEED0_REWARD = 79605.0
 
 
 def test_degrade_is_inert_on_a_healthy_episode():

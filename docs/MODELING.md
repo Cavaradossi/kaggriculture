@@ -667,14 +667,35 @@ HEAD 与冠军为**平局**（24 局 9 胜 / 6 平 / 9 负，mean 55843，0 崩�
 680.2），将 `SELL_CAP_PER_TURN` 由 8 调至 16（冻结池门禁已证明*节流*会回归，故"不节流"
 是应测试的方向）。冠军头对头：
 11 胜 / 2 平 / 11 负（head-to-head 平局 → 无 BT 回归），mean 余额 +2200
-（58043 vs 55843），`PASS` seed0 anchor `69723→80825`。判定为安全且方向正确的
-行为增益，作为本轮候选交付。证据（均在 `src/agent/experiments/results/`）：
-- `winrate_parity_sellcap16_vs_champion.json` — **交付配置**（冠军等价热路径 + SELL_CAP16）：11/2/11，mean 58043；
-- `winrate_HEAD_vs_champion.json` — HEAD 基线对照（9/6/9，mean 55843）；
-- `winrate_head_sellcap16_vs_champion.json` — 保留"同回合结构提交"修复的变体（9/6/9，mean 56037，已弃用）。
+（58043 vs 55843），`PASS` seed0 anchor `69723→80825`。
+
+**路由升级（Hungarian 当选）**：在上述配置之上，将 `scheduler_turn.ROUTING_MODE`
+由 `legacy`（贪心就近 + `claimed` 集合）切换为 `hungarian`（最小代价分配，
+cost = `rank*1000 + manhattan_distance`，见 `routing.py`）。注意原
+`routing_constraints_ab.json` / `routing_live_ab.json` 在**更早的代码基线**上结论是
+"不晋级"，本次在 CURRENT 基线（已含 P1 吸收感知作物组合、SELL_CAP16、结构提交修复回退）
+上重测，结论被推翻。冠军头对头（24 局双边镜像）：
+
+- `winrate_hungarian_cap1_vs_champion.json` — **交付配置**（Hungarian + cap1 + SELL_CAP16）：
+  8 胜 / 8 平 / 8 负（head-to-head 平局 → 无 BT 回归），mean 余额 **64,165** vs 冠军
+  58,043（**+6,122**），min 45,690，0 崩溃；Wilson 95% = [0.28, 0.72] →
+  `INCONCLUSIVE`（= 可提交，mean 不回归）。
+- `winrate_hungarian_cap1_pool.json` — 冻结强池（6 场顶级公开 replay：Ezzzzzekki /
+  THUNDER THUNDER / GiovanniCR / Dmitry Belan 等）：0/24 负，mean 70,856.7
+  （vs 旧基线 56,278.8，+14,577.9）。该池**只含顶级对手**，故 0/24 仅说明我们对
+  顶尖局仍落后，不代表对整体 field 胜率下降；mean 余额反而大幅上升，方向正确。
+- `routing_hungarian_promotion.json` — 晋升决策与完整证据；
+  `decision.treatment_promoted = true`，`production_default = "hungarian"`。
+
+`PASS` seed0 anchor 在 Hungarian 下为 `80825→79605`（单种子 ~-1.5% 微降，因 legacy
+贪心在 seed0 略优；多种子 head-to-head mean 显著更高，故路由行为改动净正）。判定：
+对冠军无回归（平局）且 mean 余额 +6.1k → 安全可提交。旧交付配置证据（保留）：
+- `winrate_parity_sellcap16_vs_champion.json`（11/2/11，mean 58043）；
+- `winrate_HEAD_vs_champion.json`（9/6/9，mean 55843）；
+- `winrate_head_sellcap16_vs_champion.json`（9/6/9，mean 56037，已弃用）。
 
 **工作流**：每次行为改动后先跑门禁（首选 `--mode file --opponent <champion main.py>`
-以冠军为基线）；只有不 `WORSE`（且不过 `anchor` `80825.0`）才允许打包提交。建议把
+以冠军为基线）；只有不 `WORSE`（且不过 `anchor` `79605.0`）才允许打包提交。建议把
 最新一次线上提交打 `sub/...` 标签作为门禁基线（冠军 = `sub/2026-08-11-b` / 55422258）。
 
 ## 附录 A：L1 参考策略
