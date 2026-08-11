@@ -14,14 +14,14 @@
 
 ## 本轮候选（2026-08-11 晚，待手动打包上传）
 
-- **配置**：`analysis/replay-gap-review` @ **（提交后填 SHA）**；= 冠军等价热路径（`scheduler_turn.py` 回退至 `sub/2026-08-11-b` / `bdb5889`，即线上 `55422258` 的线上包）+ `SELL_CAP_PER_TURN` 8→16。
+- **配置**：`analysis/replay-gap-review` @ **96c4703**；= 冠军等价热路径（`scheduler_turn.py` 回退至 `sub/2026-08-11-b` / `bdb5889`，即线上 `55422258` 的线上包）+ `SELL_CAP_PER_TURN` 8→16。
 - **动机**：`55430463=680.2` 略逊于 `55422258=692.8`（`kaggle competitions submissions -c kaggriculture` 实证）。冠军头对头门禁（`tools/winrate_gate.py --mode file --opponent .wt_champion/main.py`，24 局双边）显示 HEAD 与冠军为平局（9/6/9，mean 55,843），自对弈不可复现该回归，判为赛事方差；唯一真实行为差异是"同回合结构提交"修复，已回退。
 - **证据**（均在 `src/agent/experiments/results/`，24 局双边镜像）：
   - `winrate_parity_sellcap16_vs_champion.json` — **交付配置**（冠军等价 + SELL_CAP16）：11 胜 / 2 平 / 11 负（head-to-head 平局，无 BT 回归），mean **58,043** vs 冠军 55,843（+2,200）；
   - `winrate_HEAD_vs_champion.json` — HEAD 基线：9/6/9，mean 55,843；
   - `winrate_head_sellcap16_vs_champion.json` — 保留结构提交修复的变体：9/6/9，mean 56,037（已弃用）。
 - **门禁（全绿）**：398 passed；BOUNDARY SCAN OK；SMOKE720 OK（720/DONE/3000）；PERF 全部 PASS；seed0 对 PASS anchor = **80,825.0**；PACKAGE OK（**84.2 KiB / 59 members**，root `main.py`，escaping/pycache 均 none，callable `agent/2`）。
-- **判定**：不劣于冠军（head-to-head 平局），且 mean 余额 +2,200（绝对收益方向正确）→ 安全可提交。上传由用户手动执行（C-2：绝不下发 `~/.kaggle`）。BUILD_ID = **（提交后填）**；包 SHA-256 = **（提交后填）**。
+- **判定**：不劣于冠军（head-to-head 平局），且 mean 余额 +2,200（绝对收益方向正确）→ 安全可提交。上传由用户手动执行（C-2：绝不下发 `~/.kaggle`）。BUILD_ID = **0.1+96c4703.07ad3a03.6b188456.c1660af2**；包 SHA-256 = **811dbc22abc5f7a8c2fb1619b6cf60faa6aaf43bf7ecee2066b018c96fcb966c**。
 - **线上状态**：待上传（COMPLETE 待定）。
 
 ## 55422258 完整复盘与本轮修正（2026-08-11）
