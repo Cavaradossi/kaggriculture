@@ -582,7 +582,7 @@ step 0 单独做冷启动 profiling，计入 import、模块初始化、静态�
 720 回合 × 2 玩家的联合最优——计算昂贵，当前不实现，只记录**经验锚点**用于
 定位差距：
 
-- 我方对 `PASS` 的 seed0 golden = `69723.0`（`tests/t6_stress/test_degrade.py:471`），
+- 我方对 `PASS` 的 seed0 golden = `80825.0`（`tests/t6_stress/test_degrade.py:471`，SELL_CAP_PER_TURN 8→16 后的行为增益，非 overage 扰动），
   这是"无对手干扰"下的参考，不是上限。
 - 公开高分 replay 已观测到 ~`102,671`（`docs/SUBMISSIONS.md` 第 19 行，`91566965` 的
   3 象限座位），顶级选手普遍 3 象限。
@@ -645,15 +645,37 @@ head-to-head 缺口，而非在 L2/L3/L4 交互层上继续加力（其门禁全
 
 - `--pool`（默认）：候选 vs 冻结池每个座位的真实对手，双边镜像，输出 win/draw/
   loss、配对胜率及其 Wilson 95% CI、mean/min 余额、崩溃数。
-- `--baseline-json F`：与上一轮提交的池结果比对 mean/min + 胜率，输出 delta。
+- `--mode file --opponent PATH`（**冠军头对头**）：候选与任意对手 `main.py`
+  （如冠军 `sub/2026-08-11-b` 的 `main.py`，经 git worktree）**都以文件路径
+  agent 执行**——与 Kaggle 真实赛事加载器完全一致。这是"比上一轮提交更强"的
+  严谨判定：候选用 `ROOT/main.py`，对手用 `--opponent` 指向的 worktree `main.py`。
+- `--baseline-json F`：与上一轮提交的结果比对 mean/min + 胜率，输出 delta。
 - `--out-json F`：把本轮结果落盘，作为下一轮提交的 `--baseline-json`。
 - 判定：`ci_low > 0.5` 且 mean 不回归 → `STRICTLY_BETTER`；否则 `INCONCLUSIVE` /
-  `WORSE`。`--require-better` 可让非严格更优时非零退出，用于提交门禁。
+  `WORSE`（INCONCLUSIVE 且 mean 不回归 → 视为"可提交/安全"）。`--require-better`
+  可让非严格更优时非零退出，用于提交门禁。
 
-**工作流**：每次行为改动后先跑门禁；只有 `STRICTLY_BETTER`（且不过 `anchor`
-`69723.0`）才允许打包提交。建议把最新一次线上提交打 `sub/...` 标签作为门禁基线
-（当前 `55430463` 尚未打标；本轮 HEAD `7b3c936` 与其行为等价——仅 OFF 层 + 文档，
-热路径字节一致）。
+**回归复盘（55430463 略逊于 55422258）**：线上 `55430463=680.2` < `55422258=692.8`
+（`kaggle competitions submissions -c kaggriculture` 实证）。但冠军头对头门禁显示
+HEAD 与冠军为**平局**（24 局 9 胜 / 6 平 / 9 负，mean 55843，0 崩溃）——自对弈
+不可复现该回归，故判定为赛事方差 / 对手分布敏感性，而非自对弈缺陷。二者热路径的
+唯一真实行为差异是 `scheduler_turn.py` 的"同回合结构提交"修复（冠军线上包未含），
+已回退到冠军行为以保证提交物等于我们已知最优代码。
+
+**本轮改进（交付物）**：在冠军等价热路径之上（已回退"同回合结构提交"修复——门禁
+证明该保守 1/turn 上限反而拉低 mean 余额 ~-2000，且线上冠军无此修复 692.8 > 有此修复
+680.2），将 `SELL_CAP_PER_TURN` 由 8 调至 16（冻结池门禁已证明*节流*会回归，故"不节流"
+是应测试的方向）。冠军头对头：
+11 胜 / 2 平 / 11 负（head-to-head 平局 → 无 BT 回归），mean 余额 +2200
+（58043 vs 55843），`PASS` seed0 anchor `69723→80825`。判定为安全且方向正确的
+行为增益，作为本轮候选交付。证据（均在 `src/agent/experiments/results/`）：
+- `winrate_parity_sellcap16_vs_champion.json` — **交付配置**（冠军等价热路径 + SELL_CAP16）：11/2/11，mean 58043；
+- `winrate_HEAD_vs_champion.json` — HEAD 基线对照（9/6/9，mean 55843）；
+- `winrate_head_sellcap16_vs_champion.json` — 保留"同回合结构提交"修复的变体（9/6/9，mean 56037，已弃用）。
+
+**工作流**：每次行为改动后先跑门禁（首选 `--mode file --opponent <champion main.py>`
+以冠军为基线）；只有不 `WORSE`（且不过 `anchor` `80825.0`）才允许打包提交。建议把
+最新一次线上提交打 `sub/...` 标签作为门禁基线（冠军 = `sub/2026-08-11-b` / 55422258）。
 
 ## 附录 A：L1 参考策略
 

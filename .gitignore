@@ -8,3 +8,8 @@ sub.tar.gz
 # Raw Kaggle episode dumps (~13 MB each). Downloaded ad hoc for diagnosis; the
 # durable slice lives in tests/fixtures/server_obs_step0.json instead.
 replay/
+# Champion worktree fixture via `git worktree add -q .wt_champion sub/2026-08-11-b`.
+# Persistent by design: the win-rate gate (tools/winrate_gate.py --mode file) runs
+# HEAD-vs-champion head-to-head as two isolated file-path agents, so the champion's
+# main.py must stay checked out here. Never delete without the user's explicit OK.
+.wt_champion/

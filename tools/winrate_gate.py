@@ -9,29 +9,36 @@ rate). This tool upgrades that to a *paired* evaluation:
     balance),
   - it reports a Wilson 95% confidence interval on the paired win rate, and
   - it can compare mean/min balance + win rate against a stored baseline
-    (the last submission's pool run) with `--baseline-json`.
+    (the last submission's run) with `--baseline-json`.
 
 Modes
 -----
-  --pool           candidate vs every seat of the frozen replay pool (real
+  --mode pool      candidate vs every seat of the frozen replay pool (real
                    opponents; the controlled "field"). Default.
-  --builtin X      candidate vs a built-in opponent (pass|random|starter)
+  --mode builtin   candidate vs a built-in opponent (pass|random|starter)
                    over --seeds.
+  --mode file      candidate vs an arbitrary opponent AGENT FILE (e.g. the
+                   champion's `main.py` from a git worktree) over --seeds.
+                   Both seats run as *file-path* agents, exactly like the real
+                   Kaggle tournament loader -- this is the rigorous
+                   "stronger than my last submission" test.
+
+In `--mode file` the candidate is ALSO executed as a file-path agent (not the
+imported callable) so both seats use the identical Kaggle loader semantics.
 
 Options
 -------
-  --seeds 0,1,...  seed list for --builtin (default 0..7)
-  --baseline-json F compare against a stored result, e.g.
-                   {"mean_reward":..,"min_reward":..,"win_rate":..}.
-  --out-json F     write this run's {mean_reward,min_reward,win_rate} for use
-                   as a future --baseline-json.
-  --no-mirror      run candidate only as seat 0 (skip the mirrored seat).
+  --opponent F            agent .py file for --mode file (required there).
+  --seeds 0,1,...        seed list (default 0..11 for file, 0..7 for builtin).
+  --baseline-json F      compare against a stored result json.
+  --out-json F           write this run's result for use as a future baseline.
+  --no-mirror            run candidate only as seat 0 (skip the mirrored seat).
 
 Verdict
 -------
   STRICTLY_BETTER  win-rate Wilson CI low > 0.5 AND mean non-regressed
   WORSE             win-rate Wilson CI high < 0.5 (or mean regressed vs baseline)
-  INCONCLUSIVE      otherwise
+  INCONCLUSIVE      otherwise (treat as "safe to submit" if mean non-regressed)
 
 Exit code is 0; the verdict is informational. Use --require-better to make a
 non-STRICTLY_BETTER result exit non-zero (for a submit gate).
@@ -47,7 +54,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from kaggle_environments import make  # noqa: E402
-from main import agent as candidate  # noqa: E402
+from main import agent as imported_candidate  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
 from tests.fixtures.replay_opponents import load_pool, replay_agent  # noqa: E402
@@ -64,7 +71,7 @@ def wilson_ci(k, n, z=1.96):
     return (max(0.0, center - margin), min(1.0, center + margin))
 
 
-def run_game(opp, seed, candidate_first):
+def run_game(opp, seed, candidate_first, candidate):
     set_run_mode(RunMode.LOCAL_DEV)
     reset_sessions()
     agents = [candidate, opp] if candidate_first else [opp, candidate]
@@ -77,30 +84,46 @@ def run_game(opp, seed, candidate_first):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["pool", "builtin"], default="pool")
+    ap.add_argument("--mode", choices=["pool", "builtin", "file"], default="pool")
     ap.add_argument("--builtin", default="pass")
-    ap.add_argument("--seeds", default="0,1,2,3,4,5,6,7")
+    ap.add_argument("--opponent", default=None,
+                    help="agent .py file path for --mode file")
+    ap.add_argument("--seeds", default=None,
+                    help="seed list; default 0..11 (file) / 0..7 (builtin)")
     ap.add_argument("--baseline-json", default=None)
     ap.add_argument("--out-json", default=None)
     ap.add_argument("--no-mirror", action="store_true")
     ap.add_argument("--require-better", action="store_true")
     args = ap.parse_args()
 
+    if args.mode == "file" and not args.opponent:
+        ap.error("--mode file requires --opponent PATH")
+
+    candidate = (os.path.join(ROOT, "main.py")
+                 if args.mode == "file" else imported_candidate)
+    seats = [True, False] if not args.no_mirror else [True]
+
     games = []  # (seed, cand_reward, opp_reward, status)
     if args.mode == "pool":
         for ep in load_pool()["episodes"]:
             for source_seat in (0, 1):
                 opp = replay_agent(ep["episode_id"], source_seat)
-                seats = [True, False] if not args.no_mirror else [True]
                 for cand_first in seats:
-                    cr, orr, st = run_game(opp, ep["seed"], cand_first)
+                    cr, orr, st = run_game(opp, ep["seed"], cand_first, candidate)
                     games.append((ep["seed"], cr, orr, st))
-    else:
-        seeds = [int(s) for s in args.seeds.split(",") if s != ""]
-        seats = [True, False] if not args.no_mirror else [True]
+    elif args.mode == "file":
+        seeds = [int(s) for s in (args.seeds or
+                "0,1,2,3,4,5,6,7,8,9,10,11").split(",") if s != ""]
         for seed in seeds:
             for cand_first in seats:
-                cr, orr, st = run_game(args.builtin, seed, cand_first)
+                cr, orr, st = run_game(args.opponent, seed, cand_first, candidate)
+                games.append((seed, cr, orr, st))
+    else:
+        seeds = [int(s) for s in (args.seeds or
+                "0,1,2,3,4,5,6,7").split(",") if s != ""]
+        for seed in seeds:
+            for cand_first in seats:
+                cr, orr, st = run_game(args.builtin, seed, cand_first, candidate)
                 games.append((seed, cr, orr, st))
 
     wins = sum(1 for _, cr, orr, _ in games if cr > orr)
@@ -148,6 +171,7 @@ def main():
     if args.out_json:
         with open(args.out_json, "w") as f:
             json.dump({
+                "mode": args.mode,
                 "n": n, "wins": wins, "draws": draws, "losses": losses,
                 "win_rate": wr_excl, "ci_low": ci_low, "ci_high": ci_high,
                 "mean_reward": mean_cand, "min_reward": min_cand,

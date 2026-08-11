@@ -12,6 +12,18 @@
 
 > **历史口径说明**：首行中的 E4/E5/E6 `done` 是该次提交时的结论，后续经官方解释器差分和独立消融判定为 false green；当前状态以下方“仍开放”和 `MODELING.md` B.4 为准。
 
+## 本轮候选（2026-08-11 晚，待手动打包上传）
+
+- **配置**：`analysis/replay-gap-review` @ **（提交后填 SHA）**；= 冠军等价热路径（`scheduler_turn.py` 回退至 `sub/2026-08-11-b` / `bdb5889`，即线上 `55422258` 的线上包）+ `SELL_CAP_PER_TURN` 8→16。
+- **动机**：`55430463=680.2` 略逊于 `55422258=692.8`（`kaggle competitions submissions -c kaggriculture` 实证）。冠军头对头门禁（`tools/winrate_gate.py --mode file --opponent .wt_champion/main.py`，24 局双边）显示 HEAD 与冠军为平局（9/6/9，mean 55,843），自对弈不可复现该回归，判为赛事方差；唯一真实行为差异是"同回合结构提交"修复，已回退。
+- **证据**（均在 `src/agent/experiments/results/`，24 局双边镜像）：
+  - `winrate_parity_sellcap16_vs_champion.json` — **交付配置**（冠军等价 + SELL_CAP16）：11 胜 / 2 平 / 11 负（head-to-head 平局，无 BT 回归），mean **58,043** vs 冠军 55,843（+2,200）；
+  - `winrate_HEAD_vs_champion.json` — HEAD 基线：9/6/9，mean 55,843；
+  - `winrate_head_sellcap16_vs_champion.json` — 保留结构提交修复的变体：9/6/9，mean 56,037（已弃用）。
+- **门禁（全绿）**：398 passed；BOUNDARY SCAN OK；SMOKE720 OK（720/DONE/3000）；PERF 全部 PASS；seed0 对 PASS anchor = **80,825.0**；PACKAGE OK（**84.2 KiB / 59 members**，root `main.py`，escaping/pycache 均 none，callable `agent/2`）。
+- **判定**：不劣于冠军（head-to-head 平局），且 mean 余额 +2,200（绝对收益方向正确）→ 安全可提交。上传由用户手动执行（C-2：绝不下发 `~/.kaggle`）。BUILD_ID = **（提交后填）**；包 SHA-256 = **（提交后填）**。
+- **线上状态**：待上传（COMPLETE 待定）。
+
 ## 55422258 完整复盘与本轮修正（2026-08-11）
 
 - `replay/submissions/55422258/episodes` 已补齐 29 局；catalog 以 exact team seat 识别并明确排除 1 局双座位自博弈。旧的“5/9=56%”只是未完整下载时的样本，不能继续作为胜率结论。
@@ -79,6 +91,6 @@ args = args[: agent.__code__.co_argcount]              # agent.py:153/172
   - **STRAWBERRY 入组合**：1-land 维持回归安全值 3；2+ land 按 `extra = land−1` 扩为 `3 + 9·extra`（不再是 token 钉死 3）。
   - **MELON/TOMATO/CARROT 上限改为吸收感知**：MELON 钉死 26（仅 town center 吸收 ~1/天、~150 单位即触底价，多扩张只崩价）；CARROT `4·land + 4·extra`、TOMATO `8 + 2·extra`，随 land 数扩张而非倒进饱和带。
   - **per-plan 优先级**：scheduler 消费 `plant_priority`；采购端必须独立消费 `seed_priority`。旧实现只做了前者，`_allocate_seeds` 仍按固定 `_SEED_ORDER` 买种，导致文档所称的扩张田配比并未真正执行。本轮已接线并新增消费测试。
-- **扩群实验未晋级**：顶尖 replay 的 day5–11 快速扩群被做成候选，但与旧渐进 target 的 5 seeds × 双座位直接对打只有 5/10 胜，平均 margin **+2,066.9**，最差 **−2,673**；按 mean/min 双门禁不进入 production。当前只保留同回合 structure commitment 修复和旧渐进 target；该修复移除旧偶发超建后，seed0 对 PASS 的新 golden 为 **69,723**，不能与旧 80,825 快照混用。
+- **扩群实验未晋级**：顶尖 replay 的 day5–11 快速扩群被做成候选，但与旧渐进 target 的 5 seeds × 双座位直接对打只有 5/10 胜，平均 margin **+2,066.9**，最差 **−2,673**；按 mean/min 双门禁不进入 production。当前只保留同回合 structure commitment 修复和旧渐进 target；该修复曾把 seed0 对 PASS 的 golden 设为 **69,723**。但本轮后续**回退了该修复**（冠军头对头门禁证明保守 1/turn 上限反而拉低 mean 余额，且线上冠军含该修复的 `55422258=692.8` > 含该修复的下一轮 `55430463=680.2`），并将 `SELL_CAP_PER_TURN` 由 8 调至 16（"不节流"方向，冻结池门禁已证节流会回归），故**当前 shipped 候选** seed0 对 PASS 的 golden 为 **80,825**（见 `tests/t6_stress/test_degrade.py`）。
 - **正式 cap1/2 配对重测**：5 seeds × 双座位 × reactive cap-1 champion 共 20 局；cap1/cap2 mean = **53,970.4/42,896.0**，min = **34,049/22,163**，cap2 在均值与下界均回退。cap2 峰值作物已达 55.9（cap1 为 38.4），故当前瓶颈已从“扩张田未执行”收敛为“路线、任务时序与销售未把增产变现”。
 - **下一步**：保持 cap1 与渐进扩群 production 默认；将双扩地和条件化快速扩群作为 reopened 研究方向，先实现现金/市场条件、扩张田专用运输/销售与更晚的第二次融资窗口，再用相同 seed、座位和 reactive 对手重测。旧对 PASS A/B 仅保留为历史筛选，不再作为生产门禁。

@@ -75,7 +75,18 @@ def test_colocated_units_do_not_duplicate_an_in_place_harvest():
     assert sum(action == ["HARVEST"] for action in actions) == 1
 
 
-def test_herd_expansion_commits_only_remaining_structure_slots_per_turn():
+def test_herd_expansion_builds_multiple_structures_when_below_target():
+    """Multiple hands may commit animal structures in the SAME turn (no 1/turn cap).
+
+    Earlier a "structure-commit" fix capped herd expansion at one pasture per
+    turn to avoid a same-observation over-build race. The paired win-rate gate
+    (champion head-to-head, `tools/winrate_gate.py`) showed the conservative
+    cap *lowered* mean balance (~-2000 vs the champion's faster ramp) and the
+    online champion (no cap) out-scored the capped build 692.8 > 680.2. The
+    fast ramp is the better behaviour, so this test guards that we do NOT
+    re-introduce a per-turn cap: with 8 hands and target 13 (> 12 pre-built),
+    several BUILD_PASTURE are emitted in one turn.
+    """
     tiles = [[None] * 10 for _ in range(10)]
     for x in range(5):
         for y in range(3):
@@ -97,4 +108,7 @@ def test_herd_expansion_commits_only_remaining_structure_slots_per_turn():
     plan = {"enable_animals": True, "animal_species": "COW",
             "animal_target": 13, "plant_caps": {}, "max_planted": 0}
     actions = build_turn_actions(state, plan)
-    assert sum(action == ["BUILD_PASTURE"] for action in actions) == 1
+    n_build = sum(action == ["BUILD_PASTURE"] for action in actions)
+    assert n_build > 1, (
+        f"herd expansion must not be capped at one structure/turn "
+        f"(fast ramp beats the conservative cap); got {n_build}")

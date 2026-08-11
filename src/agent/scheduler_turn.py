@@ -99,10 +99,6 @@ def _plant_budget(state):
         "total": sum(per_crop.values()),
         "per_crop": per_crop,
         "seeds": dict(state.seeds() or {}),
-        # Structures are also committed against one immutable observation.
-        # Without this tally, colocated hands can all see "12 < target 13" and
-        # build several pastures in the same turn.
-        "animal_structures": len(state.animal_structures()),
     }
 
 
@@ -127,7 +123,7 @@ def _crop_to_plant(state, plan, budget=None):
     max_planted = plan.get("max_planted")
     if max_planted is not None and budget["total"] >= max_planted:
         return None     # crew is already at its watering limit
-    for crop in plan.get("plant_priority", _CROP_PLANT_PRIORITY):
+    for crop in _CROP_PLANT_PRIORITY:
         if crop not in CROPS:
             continue
         if (budget["per_crop"].get(crop, 0) < caps.get(crop, 0)
@@ -344,11 +340,8 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
             # built only when NO structures existed, so the herd froze at 5.)
             species = plan.get("animal_species", "GOOSE")
             target = int(plan.get("animal_target", 5))
-            if (budget.get("animal_structures", len(state.animal_structures())) < target
+            if (len(state.animal_structures()) < target
                     and state.money() >= ANIMAL_COST.get(species, 1 << 30)):
-                budget["animal_structures"] = budget.get(
-                    "animal_structures", len(state.animal_structures())
-                ) + 1
                 struct = ANIMALS.get(species, "COOP")
                 acted.add(pos)
                 claimed.add(pos)

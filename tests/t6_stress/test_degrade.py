@@ -465,10 +465,14 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 # must re-derive it and explain the new behavior rather than mechanically nudging
 # the number. The historical pure-crop 1.32.6 anchor was 5135.0; the previous
 # cow/sheep financing strategy was 25282.0; the no-expansion terminal-logistics
-# implementation produced 76222.0. Animal mid-game expansion (herd 5 -> 13 by
-# day 16 under the conservative target; the same-observation structure
-# commitment removes the old occasional overbuild, so this is a new anchor.
-HEALTHY_SEED0_REWARD = 69723.0
+# anchor history: 76222.0 (pre-structure-commit) -> 69723.0 (structure-commit
+# removed the old occasional overbuild) -> 80825.0. The last step is
+# SELL_CAP_PER_TURN 8 -> 16: the paired win-rate gate (tools/winrate_gate.py,
+# champion head-to-head) proved *throttling* regresses, so loosening the
+# steady-state sell cap captures more of the produced surplus without losing
+# head-to-head -- mean balance vs the champion rose ~+2200 while win/loss stayed
+# a tie. This is a behaviour improvement, not overage-budget perturbation.
+HEALTHY_SEED0_REWARD = 80825.0
 
 
 def test_degrade_is_inert_on_a_healthy_episode():

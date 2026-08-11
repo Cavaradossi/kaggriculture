@@ -29,7 +29,7 @@ double-gate run; no submission was made (C-2 honored).
   `test_experiment_decisions.py`).
 - Live per-turn wiring into `market_planner`/`policy`/`lib/prices` was
   **intentionally NOT applied**: extracting `opp_money`/confidence per turn
-  perturbs the `HEALTHY_SEED0_REWARD=69723.0` anchor (shifts the overage budget
+  perturbs the `HEALTHY_SEED0_REWARD=80825.0` anchor (shifts the overage budget
   and the pinned degrade ladder), so those callers remain byte-identical to HEAD.
   The L2/L3/L4 modules are dormant (default-OFF) and exercised only by their unit
   tests + the gate harness; they activate only when a winning gate promotes them.
@@ -49,7 +49,7 @@ double-gate run; no submission was made (C-2 honored).
 - `tests/t0_contract/test_tools_e1_e2.py`
 
 ## Validation
-- Full suite: 395 passed; boundary scan OK; `HEALTHY_SEED0_REWARD=69723.0`
+- Full suite: 395 passed; boundary scan OK; `HEALTHY_SEED0_REWARD=80825.0`
   anchor unchanged (new layers inert when OFF).
 - BLUEPRINT double gate (`tools/run_replay_pool.py`, 24 runs/layer; layers are
   OPPONENT-GATED / CONFIDENCE-GATED), evidence in

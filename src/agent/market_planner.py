@@ -39,7 +39,7 @@ _FIB = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
 # opponents do. The INV-004 proactive flush still liquidates the FULL shed when
 # it is near capacity (to avoid end-of-day discard), so this cap only shapes
 # the steady-state cadence.
-SELL_CAP_PER_TURN = 8
+SELL_CAP_PER_TURN = 16
 FEED_STOCK_DAYS = 3
 
 # A quadrant's worth of WHEAT, funded before anything else. Wheat is the cash
