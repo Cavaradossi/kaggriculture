@@ -21,6 +21,7 @@
   - `winrate_hungarian_cap1_pool.json` — 冻结强池（6 场顶级公开 replay：Ezzzzzekki / THUNDER THUNDER / GiovanniCR / Dmitry Belan 等）：0/24 负，mean 70,856.7（vs 旧基线 56,278.8，**+14,577.9**）；该池仅含顶级对手，0/24 仅说明对顶尖局仍落后，不代表整体 field 胜率下降；
   - `routing_hungarian_promotion.json` — 晋升决策与完整证据（`decision.treatment_promoted=true`，`production_default="hungarian"`）；
   - `winrate_cap2_vs_champion.json` / `winrate_hungarian_cap2_vs_champion.json` — 保留：cap2 两种路由均垮，land 仍钉死 1。
+  - `winrate_hungarian_cap1_sellcap24_vs_champion.json` — **已排除**：SELL_CAP 16→24 对冠军头对头 mean 64,163.3（vs 16 的 64,165.0，差 −1.7，纯噪声），故 24 不晋级、钉死 16；瓶颈不在稳态卖出吞吐。
 - **门禁（全绿）**：t6_stress 复审——`test_degrade` anchor 改为 **79,605.0**、`test_experiment_decisions` 改为断言 `hungarian` 为生产默认并保留历史 A/B JSON 不被篡改，二者均通过（6/6）；PACKAGE OK（**85.5 KiB / 64 members**，root `main.py`，escaping/pycache 均 none，callable `agent/2`）；seed0 对 PASS anchor = **79,605.0**（Hungarian 单种子较 legacy 80,825 微降 ~1.5%，多种子 mean 显著更高，净正）。
 - **判定**：不劣于冠军（head-to-head 平局，mean +6.1k）→ 安全可提交，是已知最稳健增量。但须明确：对**顶级 field** 仍落后（冻结池 0/24，差距约 8k–22k reward），故本轮是"安全增量"而非"突破瓶颈"——瓶颈本质是市场竞价（对 PASS ~80k、对真人对手掉到 58–64k 的 ~20k 缺口），需下一轮专攻扩张田变现/市场策略。上传由用户手动执行（C-2：绝不下发 `~/.kaggle`）。BUILD_ID = **0.1+tfbe27fd.07ad3a03.6b188456.c1660af2**；包 SHA-256 = **f64440364d8226893607717b4dc753f7b43f23fd488954cfa6ac9030c292b0ce**。
 - **线上状态**：待上传（COMPLETE 待定）。
