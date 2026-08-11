@@ -50,6 +50,11 @@ LAYER = {
     "src.agent.opening_book": 3,
     "src.agent.ledger": 2,
     "src.agent.opponent_tracker": 2,
+    # Takeover D-track strategy layers (import only layer-0 config; called by
+    # planner_day=3 and market_planner=4, so they sit at layer 2):
+    "src.agent.e6_consumer": 2,   # L3 opponent-flow consumer
+    "src.agent.market_impact": 2,  # L2 shared-market price coordination
+    "src.agent.meta_controller": 2,  # L4 tournament meta-control
     "src.agent.state_parser": 1,
     "src.agent.contracts": 0,
     "src.agent.constants": 0,
@@ -57,6 +62,7 @@ LAYER = {
     "src.agent.consumption": 0,
     "src.agent.budget": 0,
     "src.agent.degrade": 0,
+    "src.agent.strategy": 0,  # takeover D-track feature-flag config primitive
     "src.agent.build_id": 0,
     "src.agent.lib": 0,
     "src.agent": 0,  # package __init__ must stay inert

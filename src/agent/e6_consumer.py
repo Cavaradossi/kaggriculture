@@ -1,0 +1,116 @@
+"""L3 opponent-flow consumer (takeover addition: D-track).
+
+Supersedes the inline E6 block that previously lived in ``planner_day.py``.
+The opponent flow intervals come from ``opponent_tracker.OpponentTracker``
+(public-observation inventory conservation). This module turns those intervals
+into two decisions:
+
+  1. ``apply_production`` -- shift a few planned tiles from shallow MELON into
+     WHEAT when the opponent is a net WHEAT *buyer* (defends our feed/cash
+     supply; the original, AB-tested behaviour). Pure and testable.
+  2. ``sell_hold_products`` -- when the opponent is a net WHEAT *seller*
+     (dumping), hold our own WHEAT sales this turn so we do not compound the
+     price crash they are causing. This is the "drive selling" half the
+     game-designer review asked for and the original consumer lacked.
+
+Both are gated by the ``e6_consumer`` strategy flag and by the presence of a
+usable interval signal. They never raise; on missing data they are no-ops.
+
+The E6 A/B (src/agent/experiments/results/e6_consumer_ab.json) closed as
+``production_enabled: false`` with ``no_reward_uplift`` -- so this layer ships
+OFF by default and is promoted only after a fresh paired gate passes.
+"""
+from src.agent.strategy import (
+    L_E6_CONSUMER,
+    is_enabled as strategy_is_enabled,
+    params as strategy_params,
+)
+
+
+def is_enabled():
+    """Convenience: is the e6_consumer strategy layer promoted?"""
+    return strategy_is_enabled(L_E6_CONSUMER)
+
+
+def _signed_midpoint(ledger_value, key):
+    """Signed midpoint of an opponent flow interval.
+
+    ``key`` is ``"Q_buy_opp"`` or ``"Q_sell_opp"``. A WHEAT net-buy signal is
+    ``buy - sell``; a net-sell signal is ``sell - buy``. Returns 0.0 when the
+    interval is absent or malformed.
+    """
+    if ledger_value is None:
+        return 0.0
+    value = getattr(ledger_value, "value", None)
+    if not isinstance(value, dict):
+        return 0.0
+    iv = value.get(key)
+    if not isinstance(iv, (list, tuple)) or len(iv) < 2:
+        return 0.0
+    try:
+        lo, hi = float(iv[0]), float(iv[1])
+    except (TypeError, ValueError):
+        return 0.0
+    return (lo + hi) / 2.0
+
+
+def wheat_net_buy(opp_intervals):
+    """Opponent signed WHEAT midpoint: positive = net buyer."""
+    lv = (opp_intervals or {}).get("WHEAT")
+    return _signed_midpoint(lv, "Q_buy_opp") - _signed_midpoint(lv, "Q_sell_opp")
+
+
+def wheat_net_sell(opp_intervals):
+    """Opponent signed WHEAT midpoint: positive = net seller (dumping)."""
+    lv = (opp_intervals or {}).get("WHEAT")
+    return _signed_midpoint(lv, "Q_sell_opp") - _signed_midpoint(lv, "Q_buy_opp")
+
+
+def apply_production(plan, opp_intervals, cfg=None, force=False):
+    """Return a NEW plan with WHEAT/MELON tiles shifted on net-buy pressure.
+
+    Conservative: only moves a small number of tiles and only when the signal
+    passes ``wheat_pressure_threshold``. Absent/weak signal -> unchanged plan.
+
+    ``force=True`` bypasses the strategy flag (used by the legacy A/B harness
+    that toggles the module-level ``planner_day.E6_ENABLED`` directly).
+    """
+    if not (force or strategy_is_enabled(L_E6_CONSUMER)):
+        return plan
+    if not opp_intervals:
+        return plan
+    cfg = cfg or strategy_params(L_E6_CONSUMER)
+    threshold = float(cfg.get("wheat_pressure_threshold", 12))
+    shift = int(cfg.get("wheat_tile_shift", 5))
+    if shift <= 0:
+        return plan
+    pressure = wheat_net_buy(opp_intervals)
+    if pressure <= threshold:
+        return plan
+    new_plan = dict(plan)
+    plant_caps = dict(plan.get("plant_caps", {}))
+    shift = max(0, int(shift))
+    plant_caps["WHEAT"] = plant_caps.get("WHEAT", 0) + shift
+    plant_caps["MELON"] = max(0, plant_caps.get("MELON", 0) - shift)
+    new_plan["plant_caps"] = plant_caps
+    return new_plan
+
+
+def sell_hold_products(opp_intervals, cfg=None, force=False):
+    """Products whose sales we should HOLD this turn (don't compound a crash).
+
+    Returns a set of product names. Default: hold nothing. Currently keys off
+    the opponent's WHEAT net-sell signal (they are dumping WHEAT onto the shared
+    book, so our WHEAT sales would only deepen the glut).
+
+    ``force=True`` bypasses the strategy flag (legacy A/B harness).
+    """
+    if not (force or strategy_is_enabled(L_E6_CONSUMER)):
+        return set()
+    if not opp_intervals:
+        return set()
+    cfg = cfg or strategy_params(L_E6_CONSUMER)
+    threshold = float(cfg.get("wheat_sell_hold_threshold", 12))
+    if wheat_net_sell(opp_intervals) > threshold:
+        return {"WHEAT"}
+    return set()

@@ -180,7 +180,8 @@ def _compose(observation, state, session):
         return action
 
     if ctl.stage_on(degrade.STAGE_CACHED_L1):
-        market = build_market_orders(state, plan, budget, profile)
+        market = build_market_orders(state, plan, budget, profile,
+                                     opp_intervals=opp_intervals)
     else:
         market = []
 

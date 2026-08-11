@@ -31,12 +31,42 @@ def kaggle_executable():
     return found
 
 
-def run_cli(*args):
-    result = subprocess.run(
-        [kaggle_executable(), *map(str, args)], cwd=ROOT,
-        text=True, capture_output=True, check=True,
-    )
-    return result.stdout
+def run_cli(*args, attempts=4, base_backoff=1.5, max_backoff=20.0):
+    """Run a Kaggle CLI command, retrying transient failures with backoff (E3).
+
+    Kaggle's API intermittently returns 5xx / network errors that abort the
+    whole sync. We retry idempotent read/list commands with exponential backoff
+    and a small jitter, giving up only after ``attempts`` tries. A non-zero exit
+    that is NOT a transient error (e.g. auth failure) is surfaced immediately on
+    the last attempt.
+    """
+    import time
+    last = None
+    for attempt in range(1, attempts + 1):
+        try:
+            result = subprocess.run(
+                [kaggle_executable(), *map(str, args)], cwd=ROOT,
+                text=True, capture_output=True, check=True,
+            )
+            return result.stdout
+        except subprocess.CalledProcessError as exc:  # noqa: PERF401 - need exc
+            last = exc
+            if attempt >= attempts:
+                break
+            # Transient if the server replied 5xx or the process was killed /
+            # timed out. Auth/usage errors (4xx) are not worth retrying.
+            out = (exc.stderr or "") + (exc.stdout or "")
+            transient = ("500" in out or "502" in out or "503" in out
+                         or "504" in out or "timed out" in out.lower()
+                         or "reset by peer" in out.lower()
+                         or "connection" in out.lower())
+            if not transient:
+                raise
+            sleep_for = min(max_backoff, base_backoff * (2 ** (attempt - 1)))
+            # deterministic-ish jitter without importing random at module top
+            sleep_for += (attempt * 0.137)
+            time.sleep(sleep_for)
+    raise last
 
 
 def csv_rows(output, id_field):

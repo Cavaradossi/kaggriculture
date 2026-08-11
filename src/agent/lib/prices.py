@@ -32,6 +32,15 @@ _SHAPE = {
 }
 
 
+def market_i0(item):
+    """Reference inventory at which a product's price equals its base (BLUEPRINT E6).
+
+    Used by the L2 market-impact layer to detect a glutted shared book.
+    """
+    p = _MARKET.get(item)
+    return p["I0"] if p else None
+
+
 def price_for(item, inventory):
     """LED-001/002: replicate kaggriculture.py market_price (anchor P(I0-400)=45 for WHEAT)."""
     p = _MARKET.get(item)

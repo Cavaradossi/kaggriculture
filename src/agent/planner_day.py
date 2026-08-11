@@ -6,6 +6,8 @@ from src.agent.constants import (
 from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
 from src.agent.archetypes import FERTILIZER_BOOTSTRAP
+from src.agent import e6_consumer  # L3 opponent-flow consumer (takeover D-track)
+from src.agent import meta_controller  # L4 tournament meta-control (takeover D-track)
 
 # Products we liquidate, highest unit value first. Order matters: market orders
 # are truncated to MAX_MARKET_ORDERS per turn (INV-002), so the valuable goods
@@ -169,7 +171,7 @@ def _animal_target(day):
     return min(13, 5 + day // 2)
 
 
-def decide(state, allow_rescore=True, opp_intervals=None):
+def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     bootstrap = (state.step == 0)
     acfg = _load_animal_cfg()
     bootstrap_animals = bool(acfg.get("enable")) and (
@@ -226,15 +228,12 @@ def decide(state, allow_rescore=True, opp_intervals=None):
         # promoted one-land cash allocation instead of letting a second WHEAT
         # tranche consume all diversified-crop seed cash.
         seed_priority = ["MELON", "CARROT", "TOMATO", "STRAWBERRY", "WHEAT"]
-    # E6 experimental consumer. If enabled and the public conservation tracker
-    # says the opponent is a net WHEAT buyer, protect feed/cash supply by moving
-    # tiles from shallow melon into wheat. The production default stays off
-    # until a threshold/shift pair clears the paired promotion gate.
-    if (E6_ENABLED
-            and _opponent_wheat_pressure(opp_intervals) > E6_WHEAT_PRESSURE_THRESHOLD):
-        shift = max(0, int(E6_WHEAT_TILE_SHIFT))
-        plant_caps["WHEAT"] += shift
-        plant_caps["MELON"] = max(0, plant_caps["MELON"] - shift)
+    # L3 opponent-flow consumer (takeover D-track). Delegated to e6_consumer,
+    # which shifts WHEAT/MELON tiles when the public conservation tracker says
+    # the opponent is a net WHEAT buyer. Gated by the ``e6_consumer`` strategy
+    # flag; the legacy module-level E6_ENABLED stays False (pinned by
+    # tests/t6_stress/test_experiment_decisions.py) as the documented production
+    # default. The layer promotes only after the BLUEPRINT double gate passes.
     # Past a crop's planting deadline the seed can never mature -- zero the cap
     # so neither the seed buyer nor the scheduler wastes cash/actions on it.
     for crop in list(plant_caps):
@@ -262,7 +261,7 @@ def decide(state, allow_rescore=True, opp_intervals=None):
     # target; the scheduler only builds a new pasture (and market_planner only
     # buys the animal) when cash + a free tile allow.
     animal_target = _animal_target(state.day) if bool(acfg.get("enable", False)) else 5
-    return {
+    plan = {
         "plant_caps": plant_caps,
         "plant_priority": plant_priority,
         "seed_priority": seed_priority,
@@ -281,3 +280,21 @@ def decide(state, allow_rescore=True, opp_intervals=None):
         "animal_mix": animal_mix,
         "opening_book": FERTILIZER_BOOTSTRAP["opening_book"] if bootstrap_animals else None,
     }
+    # L3: opponent-flow-driven production shift (gated by e6_consumer flag OR
+    # the legacy module-level E6_ENABLED constant, so the A/B harness
+    # tools/evaluate_e6.py still works). When the legacy constant is the active
+    # switch we use the legacy threshold/shift constants.
+    e6_active = bool(E6_ENABLED) or e6_consumer.is_enabled()
+    if e6_active and opp_intervals:
+        if E6_ENABLED:
+            e6_cfg = {"wheat_pressure_threshold": E6_WHEAT_PRESSURE_THRESHOLD,
+                      "wheat_tile_shift": E6_WHEAT_TILE_SHIFT}
+            force = True
+        else:
+            e6_cfg = None
+            force = False
+        plan = e6_consumer.apply_production(plan, opp_intervals, cfg=e6_cfg, force=force)
+    # L4: tournament meta-control -- calibrate risk to the live money lead/lag
+    # (gated by meta_control flag). No-op unless enabled.
+    plan, _meta_mode = meta_controller.adjust_plan(plan, state.money(), opp_money)
+    return plan

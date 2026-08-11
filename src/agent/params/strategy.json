@@ -1,0 +1,23 @@
+{
+  "layers": {
+    "market_impact": false,
+    "e6_consumer": false,
+    "meta_control": false
+  },
+  "params": {
+    "market_impact": {
+      "inventory_throttle_frac": 0.5,
+      "glut_sell_cap": 3
+    },
+    "e6_consumer": {
+      "wheat_pressure_threshold": 12,
+      "wheat_tile_shift": 5,
+      "wheat_sell_hold_threshold": 12
+    },
+    "meta_control": {
+      "lead_frac_safe": 0.25,
+      "lag_frac_risk": -0.1
+    }
+  },
+  "_note": "All layers default OFF. Promotion requires the BLUEPRINT double gate (mean+min non-regression on the frozen replay pool) recorded under src/agent/experiments/results/. See AC-D."
+}

@@ -1,0 +1,156 @@
+"""Strategy feature-flag layer (takeover addition: D-track L2/L3/L4).
+
+This is deliberately ORTHOGONAL to the degrade ladder in ``degrade.py``. The
+ladder is about shedding expensive stages when the turn budget is exhausted;
+these flags are about *promoting* optional strategic layers (market impact,
+opponent-flow consumer, tournament meta-control) that have passed the BLUEPRINT
+double gate (mean + min non-regression on the frozen replay pool).
+
+Promotion discipline (BLUEPRINT §3 / AC-D):
+  * Every flag defaults to ``false``. Shipping a new layer ON by default would
+    change the ``HEALTHY_SEED0_REWARD`` anchor and silently re-open a closed
+    experiment, so the production default is always off.
+  * A layer may be flipped on only after the paired replay-pool gate shows no
+    mean AND no min regression against every pool opponent. The evidence lives
+    in ``src/agent/experiments/results/``.
+
+The loader mirrors ``budget.py``: cached, RunMode-aware, never raises ONLINE.
+"""
+import json
+import os
+
+from src.agent.contracts import RunMode, get_run_mode
+
+# Layer keys. Keep in sync with params/strategy.json.
+L_MARKET_IMPACT = "market_impact"   # L2: shared-price coordination / sell cadence
+L_E6_CONSUMER = "e6_consumer"       # L3: opponent-flow-driven production + sell hold
+L_META_CONTROL = "meta_control"     # L4: in-game lead/lag risk calibration
+
+ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL)
+
+DEFAULTS = {
+    L_MARKET_IMPACT: False,
+    L_E6_CONSUMER: False,
+    L_META_CONTROL: False,
+}
+
+# Per-layer tunables. These are the conservative starting points used by the
+# promotion gates; they are NOT the final promoted values (those land in
+# experiments/results and, if promoted, in this file with a recorded reason).
+PARAM_DEFAULTS = {
+    L_MARKET_IMPACT: {
+        # Fraction of a product's shared-market inventory (relative to its I0)
+        # above which we throttle our own selling of that product.
+        "inventory_throttle_frac": 0.5,
+        # Hard cap on units of any product we push into the market per turn when
+        # the shared book is already glutted (in addition to SELL_CAP_PER_TURN).
+        "glut_sell_cap": 3,
+    },
+    L_E6_CONSUMER: {
+        "enabled": False,
+        # Signed midpoint (buy - sell) of opponent WHEAT flow above which we
+        # shift tiles from shallow MELON into WHEAT to defend feed/cash supply.
+        "wheat_pressure_threshold": 12,
+        "wheat_tile_shift": 5,
+        # If opponent net WHEAT *sell* midpoint exceeds this, hold our own WHEAT
+        # sales this turn (don't compound the price crash they are causing).
+        "wheat_sell_hold_threshold": 12,
+    },
+    L_META_CONTROL: {
+        "enabled": False,
+        # Money lead (self - opp) as a fraction of max(self, opp, 1) above which
+        # we de-risk: lock the proven plan, stop aggressive land/later crops.
+        "lead_frac_safe": 0.25,
+        # Money lag below which we take more risk: push a higher-value crop mix
+        # and one extra land when affordable.
+        "lag_frac_risk": -0.10,
+    },
+}
+
+_CACHE = None
+_LAST_ERROR = None
+
+
+def default_path():
+    base = globals().get("__file__") or os.path.join(
+        os.getcwd(), "src", "agent", "strategy.py"
+    )
+    return os.path.join(os.path.dirname(base), "params", "strategy.json")
+
+
+def reset_cache():
+    global _CACHE, _LAST_ERROR
+    _CACHE = None
+    _LAST_ERROR = None
+
+
+def last_error():
+    return _LAST_ERROR
+
+
+def _validate(data, path):
+    if not isinstance(data, dict):
+        return "strategy.json must contain a JSON object, got %s" % type(data).__name__
+    layers = data.get("layers")
+    if not isinstance(layers, dict):
+        return "strategy.json %s missing 'layers' object" % path
+    for key in ALL_LAYERS:
+        if key not in layers:
+            return "strategy.json %s missing layer flag %r" % (path, key)
+    return None
+
+
+def load(path=None, force=False):
+    global _CACHE, _LAST_ERROR
+    if _CACHE is not None and not force and path is None:
+        return _CACHE
+
+    target = path or default_path()
+    err = None
+    data = None
+    try:
+        with open(target) as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        err = "strategy.json not found at %s" % target
+    except (ValueError, OSError) as exc:
+        err = "strategy.json at %s is unreadable: %s" % (target, exc)
+
+    if err is None:
+        err = _validate(data, target)
+
+    if err is not None:
+        mode = get_run_mode()
+        if mode in (RunMode.BUILD, RunMode.LOCAL_DEV):
+            raise ValueError(err)
+        _LAST_ERROR = err
+        merged = {
+            "layers": dict(DEFAULTS),
+            "params": {k: dict(v) for k, v in PARAM_DEFAULTS.items()},
+        }
+    else:
+        _LAST_ERROR = None
+        layers = dict(DEFAULTS)
+        layers.update({k: bool(data["layers"].get(k, DEFAULTS[k])) for k in ALL_LAYERS})
+        params = {k: dict(v) for k, v in PARAM_DEFAULTS.items()}
+        for k in params:
+            if isinstance(data.get("params", {}).get(k), dict):
+                params[k].update(data["params"][k])
+        merged = {"layers": layers, "params": params}
+
+    if path is None:
+        _CACHE = merged
+    return merged
+
+
+def is_enabled(layer, path=None):
+    return bool(load(path).get("layers", {}).get(layer, False))
+
+
+def params(layer, path=None):
+    return dict(load(path).get("params", {}).get(layer, {}))
+
+
+def reset_for_test():
+    """Force a reload on next access (test hook)."""
+    reset_cache()

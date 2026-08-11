@@ -7,8 +7,21 @@ from src.agent.constants import (
 # From this day on, dump the shed at any price: reward is final money, so goods
 # still on hand at the final turn are worth exactly nothing.
 LIQUIDATE_FROM_DAY = 28
+
+
+def _legacy_e6_enabled():
+    """Lazily read the legacy module-level E6_ENABLED constant.
+
+    Imported lazily to avoid a top-level cycle (planner_day imports this
+    module's siblings). Lets the L3 sell-hold honour tools/evaluate_e6.py's
+    monkeypatching of planner_day.E6_ENABLED without a separate code path.
+    """
+    from src.agent import planner_day
+    return bool(planner_day.E6_ENABLED)
 from src.agent.capability import CAP_ID
 from src.agent.ledger.core import check_shed_inequality
+from src.agent.strategy import is_enabled as strategy_is_enabled, params as strategy_params
+from src.agent import market_impact, e6_consumer  # L2 / L3 sell-side layers
 
 # n-th hire of the day costs fib(n) (matches planner_day._FIB / engine _hire_cost).
 _FIB = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
@@ -193,7 +206,7 @@ def _enforce_shed_inequality(orders, state, feed_reserve, buffer):
     return kept
 
 
-def build_market_orders(state, plan, budget, profile):
+def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     """Compose the market orders for one turn.
 
     `budget` is a live input:
@@ -229,6 +242,14 @@ def build_market_orders(state, plan, budget, profile):
     # Endgame: unsold goods score nothing (reward == final money), so on the
     # last days we liquidate everything regardless of price.
     liquidate = state.day >= LIQUIDATE_FROM_DAY
+    # L2/L3 sell-side coordination (takeover D-track). Both are no-ops unless
+    # their strategy flags are on (L3 also honours the legacy E6_ENABLED
+    # constant so tools/evaluate_e6.py still works). During end-game liquidation
+    # we ignore the hold signal: dumping beats holding when goods score nothing.
+    mi_caps = market_impact.advise(state, plan, liquidate=liquidate)
+    e6_hold = e6_consumer.sell_hold_products(
+        opp_intervals, force=_legacy_e6_enabled())
+    hold_set = set() if liquidate else set(e6_hold)
     # At hour 0 the 10-order budget is reserved for land + hires. SELLs are
     # emitted first (INV-004 ordering), so letting them run here would truncate
     # away the hires and cost us the whole day's throughput. There are 23 other
@@ -241,6 +262,8 @@ def build_market_orders(state, plan, budget, profile):
         sale_items = ["FERTILIZER"] if plan.get("enable_animals") else []
     projected_sale_cash = 0.0
     for item in sale_items:
+        if item in hold_set:
+            continue
         q = int(state.shed().get(item, 0))
         if item == "WHEAT" and plan.get("enable_animals"):
             q = max(0, q - feed_reserve)
@@ -253,7 +276,8 @@ def build_market_orders(state, plan, budget, profile):
         # exactly this.
         if not liquidate and state.price_ratio(item) < SELL_PRICE_FLOOR_FRAC:
             continue
-        sell_n = q if liquidate else min(q, SELL_CAP_PER_TURN)
+        cap = mi_caps.get(item, SELL_CAP_PER_TURN)
+        sell_n = q if liquidate else min(q, cap)
         orders.append(["SELL", item, sell_n])
         projected_sale_cash += sell_n * state.price(item)
     # INV-004 proactive flush (unconditional; was dead code under enable_animals).
@@ -265,6 +289,8 @@ def build_market_orders(state, plan, budget, profile):
             already_selling = {o[1] for o in orders if o[0] == "SELL"}
             for item in PRODUCTS:
                 if item in already_selling:
+                    continue
+                if item in hold_set:
                     continue
                 q = int(state.shed().get(item, 0))
                 if item == "WHEAT" and plan.get("enable_animals"):

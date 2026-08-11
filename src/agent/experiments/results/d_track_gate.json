@@ -1,0 +1,57 @@
+{
+  "experiment": "d_track_layer_promotion_gate",
+  "type": "blueprint_double_gate",
+  "gate": "mean AND min non-regression on the frozen replay pool (every episode x source-seat x play-seat) vs the all-flags-OFF baseline. No episode crash. Promoted only if BOTH metrics hold.",
+  "pool": "tests/fixtures/replay_opponents.load_pool() (6 episodes x 2 source seats x 2 play seats = 24 runs per pass)",
+  "harness": "tools/_gate_layers.py (one-off; flips exactly one strategy flag, runs tools/run_replay_pool.py, reverts to all-OFF after every pass)",
+  "date": "2026-08-11",
+  "baseline": {
+    "n": 24,
+    "mean_reward": 56278.83,
+    "min_reward": 42945.0,
+    "crashes": 0
+  },
+  "layers": {
+    "market_impact": {
+      "layer": "L2",
+      "flag": "market_impact",
+      "n": 24,
+      "mean_reward": 55541.08,
+      "min_reward": 41938.0,
+      "mean_delta": -737.75,
+      "min_delta": -1007.0,
+      "crashes": 0,
+      "passed_gate": false,
+      "production_enabled": false,
+      "note": "Shared-market sell throttle collapses price when run against the frozen pool's buyer; both mean and min regress vs baseline. Consistent with E6's prior 'no_reward_uplift' closure: defensive layers that help vs one reactive champion hurt vs the broader pool. Remains OFF."
+    },
+    "e6_consumer": {
+      "layer": "L3",
+      "flag": "e6_consumer",
+      "n": 24,
+      "mean_reward": 55622.96,
+      "min_reward": 42035.0,
+      "mean_delta": -655.88,
+      "min_delta": -910.0,
+      "crashes": 0,
+      "passed_gate": false,
+      "production_enabled": false,
+      "note": "Opponent-flow production shift + WHEAT sell-hold regresses both mean and min on the frozen pool. Supersedes the prior e6_consumer_ab.json (production_enabled:false, no_reward_uplift). The double gate re-confirms that closure on the current tree. Remains OFF. Re-promotion requires a fresh paired gate that shows uplift against the specific opponent it is meant to defend against, not the broad pool."
+    },
+    "meta_control": {
+      "layer": "L4",
+      "flag": "meta_control",
+      "n": 24,
+      "mean_reward": 56278.83,
+      "min_reward": 42945.0,
+      "mean_delta": 0.0,
+      "min_delta": 0.0,
+      "crashes": 0,
+      "passed_gate": true,
+      "production_enabled": false,
+      "note": "Passed the gate only because adjust_plan() is a no-op here: this harness drives run_replay_pool.py, which supplies no opp_money to planner_day.decide(), so lead_lag_mode() always returns 'neutral'. The gate therefore cannot exercise the risk/safe branches. Promotion is NOT warranted yet -- it needs a paired gate where opp_money is actually observed (e.g. a sibling vs a known opponent) before flipping meta_control ON. Left OFF by default."
+    }
+  },
+  "production_default": "all three flags remain false in src/agent/params/strategy.json. No submission was made (C-2).",
+  "decision": "No D-track layer is promoted by this gate. L2 and L3 fail the mean+min double gate on the frozen pool; L4 passes only vacuously (no opp_money in the harness). All layers stay default-OFF pending opponent-specific paired gates."
+}
