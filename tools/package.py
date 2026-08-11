@@ -28,7 +28,11 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEMBERS = ("main.py", "src")
-EXCLUDE_DIRS = {"__pycache__", ".venv", ".git", ".pytest_cache"}
+EXCLUDE_DIRS = {"__pycache__", ".venv", ".git", ".pytest_cache", "experiments"}
+# `src/agent/experiments/*` are dev-only evidence JSONs (win-rate gates, A/B
+# reports). They are not imported by the agent at runtime (verified: no runtime
+# `import ...experiments`), so they must never ship in the submission. Bundling
+# them also made the archive SHA drift every time an evidence file was added.
 # Editor / OS droppings. Four .DS_Store files were shipping inside the tarball
 # until the §4 boundary-table audit surfaced them: harmless at runtime, but they
 # are not source, they are not reviewed, and they make the archive differ across
