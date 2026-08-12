@@ -357,6 +357,8 @@ tests/
 
 > 本节是 2026-08-12 接管时**逐文件核对 `planner_day` / `market_planner` / `scheduler_turn` / `constants` / `strategy.json` 与三份基座文档**后登记的真实偏差。规则：文档不是真理；发现偏移即在此忠实登记，并注明代码真相与证据 `file:line`。后续若改动代码使文档重新对齐，须同步更新本节的 `状态`。
 
+> **土地术语约定（2026-08-13）**：`buy_land_target` 和 `ANIMAL_MAX_EXTRA_LAND` 表示新增的付费象限数；生产 `cap1` / `1-land` = 1 个付费象限（通常 NW+NE，共 2 个已解锁象限），`cap0` = 仅 NW，`cap2` = 2 个付费象限（通常 3 个已解锁象限）。只有在明确讨论“仅 NW”时才使用 `NW-only`，不得把 `cap1` 写成一象限。
+
 ### 16.1 作物配比常量（MODELING §3.4.1 vs 代码）
 - **D1 MELON 上限**：§3.4.1 写「MELON 钉死 26 tile，不随 land 扩张」；代码 `constants.ONE_LAND_MELON_CAP = 15`（`planner_day.py:101`），且 `plant_caps["MELON"]` 固定为 15，不随 land 变化。§8.5 的 `25W/15M/12C/8T/12S` 与代码一致（15M）。**结论：§3.4.1 的 26 已过期，代码真相=15。**
 - **D2 WHEAT 每象限增量**：§3.4.1 写「WHEAT +25/象限」；代码 `ONE_LAND_WHEAT_BONUS = 9`（`planner_day.py:100`），即 `WHEAT = 16 + buy_land_target*9`（1-land=25、2-land=34）。**代码真相=+9/象限。**
@@ -520,8 +522,7 @@ day10 LAND_3）+ 草莓 cohort + 辖区 + crew 缩放」展开，用 `winrate_ga
   （`zone_penalty=6`/`shed_penalty=4`，默认 OFF）；`src/agent/params/strategy.json` 仅加 `route_zone`
   参数块，**`routing_mode` 保持 `hungarian`**。
 - `src/agent/scheduler_turn.build_turn_actions`：`mode=="zone"` 时按 `unlocked_quadrants` 计算
-  `home_quadrants` 并传入 `assign`。**1-land（仅 NW）时所有单位家象限同为 NW，zone penalty 永不触发，
-  故 zone 与 hungarian 字节级一致 → cap1 生产路径零影响**（已用 `assign(...,"hungarian")==
+  `home_quadrants` 并传入 `assign`。**NW-only（cap0）时所有单位家象限同为 NW，zone penalty 永不触发；生产 cap1 已有 NE，不能套用这一结论**（已用 `assign(...,"hungarian")==
   assign(...,"zone",...)` 单测验证）。
 
 **测量（关键：先发现并修掉了 in-process 跨局缓存泄漏）**：首版 A/B 在单进程内循环跑多局，
