@@ -286,7 +286,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     plant_caps["MELON"] = ONE_LAND_MELON_CAP
     plant_caps["CARROT"] = plant_caps.get("CARROT", 0) + buy_land_target * 4 + extra * 4
     plant_caps["TOMATO"] = 8 + extra * 2
-    plant_caps["STRAWBERRY"] = ONE_LAND_STRAWBERRY_CAP + extra * 9
+    plant_caps["STRAWBERRY"] = ONE_LAND_STRAWBERRY_CAP
     # Plant priority is land-aware (see constants._CROP_PLANT_PRIORITY for the
     # rationale). Both paths bring STRAWBERRY forward so early capacity is not
     # swallowed by MELON/WHEAT before the diversified seeds are planted.

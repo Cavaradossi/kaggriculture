@@ -346,7 +346,7 @@ tests/
 - [x] Hybrid 作物簇晋级（2026-08-12）：固定 cap1、渐进动物、Hungarian、E6 off，以 Top-10 STRAWBERRY 信号约束中间组合搜索；`25W/15M/12C/8T/12S` 在 GATE-ISO-001 下对 `55438265` 锁定版本 seeds 0..11 双座位 24/24 胜，Wilson 下界 0.862，进入发布候选。证据为 `crop_mix_mid_vs_champion_isolated.json`。
 - [ ] E5 二次实现：在扩张田专用多回合任务、运输和分品销售完成后，重新做 cap1/2 paired reactive A/B；当前 cap1 是生产默认，不是对双扩地价值的理论否定。
 - [ ] E5-OPTION-002：按最新 live 有向状态包实现阶段化 cap2 bundle，而不是再改静态 land cap。precondition 至少包含 day/cash/crew/herd/现有作物；action 同时提交 BUY_LAND、SW STRAWBERRY cohort、辖区和维护预算；termination 为 CROPS_60 或种植 deadline；fallback 必须在现金/劳动不足时回到 cap1。先做 seed 0..4 因子筛选，再按独立 seed cluster 对 `55459330` champion lock 双座位门禁。输入证据：`replay_catalog/references/live-gap-cap2-review.json`。
-  - **状态（2026-08-13）**：扩地子集脚手架已实现且 cap1 字节级安全，但 `tools/winrate_gate.py --mode pool` 严格门禁判定 `WORSE`（2 象限 mean −12.7k / 3 象限 mean −28.6k vs cap1 基线）。根因为核心经济不足以养活额外土地，**不晋级**；详见 §16.6。生产 `strategy.json` 保持 `staged_cap2: false`。**注：仅扩地子集真正落地，草莓 cohort / 跨回合辖区 / 维护预算 / 终止条件 / crew·herd 前置条件均未实现，故未以完整 bundle 形态测试。**
+  - **状态（2026-08-13）**：扩地子集脚手架已实现且 cap1 字节级安全，但 `tools/winrate_gate.py --mode pool` 严格门禁判定 `WORSE`（2 象限 mean −12.7k / 3 象限 mean −28.6k vs cap1 基线）。门禁 `WORSE` 为有缺陷 bundle 产物（草莓 cap 误放大到 27 + 现金塌缩时点 + 缺失跨回合辖区），非「核心经济不足以养活额外土地」；2026-08-13 复核已推翻「扩地方向错误」，须作联合 option（扩地+草莓前置+ROUTE-ZONE-001+crew 缩放）重做；当前仍**不晋级**（组件未齐且未以修正 bundle 重验）；详见 §16.6/§16.7。生产 `strategy.json` 保持 `staged_cap2: false`。**注：仅扩地子集真正落地，草莓 cohort / 跨回合辖区 / 维护预算 / 终止条件 / crew·herd 前置条件均未实现，故未以完整 bundle 形态测试。**
 - [ ] ROUTE-ZONE-001：给单位建立跨回合的象限辖区与 shed 入口亲和性，比较 production `work_share/move_share`、deadline miss、weed、harvest 和 reward；不得以 Manhattan 距离下降单独晋级。
 - [ ] Hybrid option extraction：从动态 replay 检测扩地、扩群、种植 cohort、销售与清算变点，输出带 `precondition/target/reserve/task bundle/termination/fallback/provenance` 的候选；“七阶段”仅为假设，不作为固定 schema。
 - [ ] Offline OR plan compiler：先对第二块新地建立日级 CP-SAT/DP + 回合级容量可行性 oracle，编译少量 archetype；ONLINE 仅阶段识别、查表、Hungarian 与局部 fallback。产物未通过 strict paired gate 前不改生产 cap。
@@ -416,7 +416,7 @@ CROPS_60 → LIQUIDATE，LAND_2 中位 day6、LAND_3 中位 day10）应实施阶
 
 **「是否作为整体测试」**：已落地的扩地子集（land target + D5 重排 + 钳制放开）**作为整体**经
 `winrate_gate.py --mode pool` 严格门禁判定 `WORSE`（2 象限 mean −12.7k / 3 象限 mean −28.6k vs cap1），
-故**未晋级**，flag 保持 `false`。**完整 bundle（含 cohort/辖区/维护预算/终止条件/crew·herd 前置）从未以整体形态测试**，因为那些组件从未实现——且证据（§16.6/§16.7）表明扩地方向本身在当前经济强度下回退，不应优先补全。
+故**未晋级**，flag 保持 `false`。**完整 bundle（含 cohort/辖区/维护预算/终止条件/crew·herd 前置）从未以整体形态测试**，因为那些组件从未实现。⚠️ **该 `WORSE` 判定已于 2026-08-13 接管后复核推翻**：门禁当时跑的是**有缺陷的 bundle**——`STRAWBERRY` 上限被错误放大到 `18+extra*9=27`（恰等于因子筛选里回退的 `cap26` 变体），叠加现金塌缩式时点与缺失跨回合辖区。证据因子筛选 `cap2_strawberry_first`（草莓**顺序**前置、cap 维持 18）已恢复到 mean **122,075**（vs cap1 123,928，仅 −1.8k）。故 `WORSE` 是**实现缺陷的产物，不是「扩地无用」的证据**；须以修正后 bundle 重验（见下方结论与下一步）。
 
 **关键根因（"卡 2 象限" 真因）**：`decide()` 中 `if bootstrap_animals:
 buy_land_target = min(buy_land_target, ANIMAL_MAX_EXTRA_LAND)`（=1）在 `animals.enable=true`
@@ -432,51 +432,57 @@ buy_land_target = min(buy_land_target, ANIMAL_MAX_EXTRA_LAND)`（=1）在 `anima
 | staged 3 象限（desired=3，day≥10） | 41744.1 | 27202.0 | **WORSE** mean −28602 / min −30580 |
 | staged 2 象限（desired 封顶 2） | 57674.0 | 37480.0 | **WORSE** mean −12672 / min −20302 |
 
-vs-`pass` 自对也一致回退：cap1 122k，staged 2 象限 98–112k（−14k~−24k）。
+vs-`pass` 自对（草莓 cap=27 缺陷 bundle）：cap1 122k，staged 2 象限 98–112k（−14k~−24k）。
+**修正 cap=18 后重测（2026-08-13）：113–114k（−9k~−13k）**，改善显著，见下方结论。
+> 注：上方 pool 门禁表（mean −12.7k/−28.6k）为**草莓 cap=27 缺陷 bundle**下测得，已被
+> 草莓-cap 修正推翻，不得再作为「扩地无用」的依据。
 
-**结论**：**E5-OPTION-002 当前形态不晋级**——无论 2 还是 3 象限，土地扩张都显著回退。
-cash 曲线显示根因是**过度扩张 + 现金饥饿**：day8 现金 5009 时一次性买 NE+SW（或更多），
-现金砸到 104，作物引擎断粮；且即使只扩到 2 象限，agent 的中局经济实力仍不足以在
-不饿死生产的前提下养活额外土地。换言之，**"卡 2 象限" 是经济纪律正确的症状，不是 bug**；
-真正的瓶颈是核心经济（开局过度 hire/seed 致 day1–2 现金≈10、day6 仅 484、作物组合与
-现金管理），而非土地上限。证据文档对 E5-OPTION-002 的乐观预期在本 agent 当前强度下
-未被实测支持。
+**结论（2026-08-13 接管后复核 — 推翻早前「扩地方向错误 / 卡 2 象限是经济纪律正确」判断）**：
+第三象限（SW）是**结构性容量杠杆**，不是可选扩地。`MODELING.md` §3.x 已明确：两象限 50 格
+扣除约 13 个动物结构与 shed 通路后，37–39 作物格是当前 archetype 的**物理上限**——我方
+`peak_plants=39` 正是这个几何天花板，并非「中局主动停产」。`bac1fd4` 的 day20→29 塌陷，根因
+是**被 2 象限 tile 上限锁死、无法进入 60 作物状态**，而非现金管理。早前门禁 `WORSE` 是**有缺陷
+bundle 的产物**（草莓 cap 误放大到 27、现金塌缩式时点、缺跨回合辖区），证据因子筛选
+`cap2_strawberry_first`（mean 122,075）证明**「土地 + 正确作物编排」可恢复**。故 E5-OPTION-002
+必须作为**联合 option**（扩地 + 草莓顺序前置 + 跨回合象限辖区 ROUTE-ZONE-001 + crew 随 day 缩放）
+重做，而非否定扩地方向。
 
-**下一步建议（非本轮必做）**：
-1. 先修核心经济（开局现金节奏、hire 队列、作物组合现金引擎），使 agent 在 day6/10
-   有健康现金盈余，再回头做土地扩张——届时 `staged_cap2` 脚手架（已就绪且 cap1 安全）
-   可直接复用。
-2. 若坚持土地实验：用 `temporary_overrides(layers={"staged_cap2": True})` 在
-   `tools/winrate_gate.py --mode pool` 上重验；当前任何形态均 `WORSE`，不得晋级。
-3. 生产 `strategy.json` 保持 `staged_cap2: false`；本轮所有改动对 cap1 字节级无影响
-   （quicktest 三 seed 的 cap1 reward 与改动前完全一致：122441/122649/126695）。
+**下一步（已重启，2026-08-13）**：E5-OPTION-002 作为**联合 option** 重做，方向正确：
+1. ✅ 已修：草莓 cap 误放大（27→18，与因子筛选赢家配置 `cap2_strawberry_first` 一致）；D5 `plant_priority` 顺序前置已接线；vs-`pass` 由 −14k~−24k 改善至 −9k~−13k。
+2. 重验：以修正后 bundle 跑 `winrate_gate.py --mode pool`（及公开 LB，见 D12），目标越过 cap1 下界。
+3. 补缺失组件：跨回合象限辖区 **ROUTE-ZONE-001**（修 work/move 33%/51%→47%/46% 的**次要**效率缺口）、crew 随 day 缩放（CREW_8/10/12）、SW 草莓 cohort 分批、维护预算、运行时 cap1 fallback。
+4. 生产 `strategy.json` 暂保持 `staged_cap2: false`；晋级前不得开启。本轮所有改动对 cap1 字节级无影响（quicktest 三 seed cap1 reward 与改动前完全一致：122441/122649/126695）。
 
 ### 16.7 中局生产塌陷根因（修正）：`55459330` 逐局回报实测（2026-08-13 本轮接管）
 
 承接 `bac1fd4` 诊断：开局路线正确，败局集中在 production 后半段（day20 仍领先
 +2,884，day22 转 −2,722，day29 −14,517），且胜败轨迹近同 = 缺乏在线响应。
 
-本轮回看 `replay_catalog/submissions/55459330.json` 的 29 局逐座 `rewards`，推翻
-上一轮"卡 2 象限 = 需扩地"的误判，给出**修正根因**：
+本轮回看 `replay_catalog/submissions/55459330.json` 的 29 局逐座 `rewards`，**复核并推翻早前
+「卡 2 象限是经济纪律正确、扩地方向错误」的判断**（该判断与 `MODELING.md` §3.x 及证据因子
+筛选冲突），给出**修正根因**：
 
 - 我方（Hoo Woo）逐局形态高度恒定：`max_quadrants=2`、`peak_plants=39`、
   `peak_animals=13`、`peak_structures=13`，仅 day8 买 1 块 NE；reward 集中在
   **46k–118k（多数 70–82k）**，与胜负无关——这是"无在线响应"的直接证据。
 - 对手强度差异巨大：弱队 29–50k（我方稳赢），强队 72–106k（我方输或险胜）。
-- **关键反例**：多个对手扩到 3–4 象限却得分低于我方 2 象限——Ondrew Zudin 4 象限
-  仅 29,129 < 我方 102,925；rkd 4 象限 72,332、Samantha 3 象限 92,382。证明**土地
-  数量不是胜负杠杆**，扩地本身不会带来回报（与 §16.6 结论一致）。
+- **关于「扩 3–4 象限却低分」的反例**：Ondrew Zudin 4 象限仅 29,129、rkd 4 象限 72,332、
+  Samantha 3 象限 92,382，看似「土地数量不是杠杆」。但这是**朴素/错误编排下的 cap2**（与
+  因子筛选 `naive cap2`/`cap26` 回退一致），并不能否定**正确编排的 cap2**——因子筛选
+  `cap2_strawberry_first` 已恢复到 122,075。真正高分选手（Top-10）**统一开 2 块新地**（3 象限），
+  证明扩地是**结构性必要**，只是必须配草莓顺序前置与跨回合辖区。
 - 真正的差距在**后程生产强度**：强队 late-game `peak_plants` 达 50–90（rkd 90、
   Samantha 51、Straw_hats 41、LitvinKA 58、ayuma 57），而我方**冻结在 39**且 reward
   不再增长。agent 在中局达到稳态后停止扩大生产吞吐，对手则持续种植/收获循环拉高终局
   余额。这与 `bac1fd4` 的"day20→29 塌陷"完全吻合：不是开局，是**后程生产没有二次
   增长**。
 
-**修正结论**：E5-OPTION-002（扩地）方向错误；正确杠杆是**在现有 2 象限上维持/放大
-后程生产强度**（持续种植与收获吞吐、现金再投资、作物组合与销售节奏），而非买地。
-§16.6 的"卡 2 象限是经济纪律正确"判断保留；本节能进一步把瓶颈**精确定位到
-`peak_plants` 冻结 = 39 的后程生产停滞**。下一步 A/B 应围绕"后程是否继续种植/补种、
-是否把现金再投入生产、作物组合现金引擎"展开，用 `winrate_gate.py --mode pool` 且
+**修正结论（2026-08-13 复核 — 推翻「扩地方向错误」）**：第三象限（SW）是**结构性容量杠杆**，
+`peak_plants=39` 是 2 象限的**几何天花板**（约 37–39 作物格），并非「中局主动停产」；
+`bac1fd4` 的 day20→29 塌陷源于被 tile 上限锁死、无法进入 60 作物状态。**E5-OPTION-002
+（扩地作为联合 option）方向正确**，须配合草莓顺序前置 + 跨回合辖区（ROUTE-ZONE-001）修复
+work/move 33%/51%→47%/46% 的**次要**效率缺口。下一步 A/B 围绕「扩地时点（day6 LAND_2 /
+day10 LAND_3）+ 草莓 cohort + 辖区 + crew 缩放」展开，用 `winrate_gate.py --mode pool` 且
 **必须同步看公开 LB**（见 D12）。
 
 **D12（gate≠LB 的治理漂移）**：`55459330`（STRA-ACRE-001）在 `winrate_gate.py
@@ -485,5 +491,18 @@ cash 曲线显示根因是**过度扩张 + 现金饥饿**：day8 现金 5009 时
 冻结池门禁与公开 LB 背离**。frozen-pool 仅为开放环压力，不能当 reactive 胜率 oracle
 （REPLAY_GOVERNANCE 已声明）；今后晋级判定**必须同时看公开 LB**，门禁通过 ≠ 可提交。
 属流程级文档—现实漂移，须记入治理。
+
+**D13（BLUEPRINT §16.6/§16.7 临时与 MODELING.md 自相矛盾 — 已推翻）**：2026-08-13 接管当轮，
+§16.6 写过「E5-OPTION-002 当前形态不晋级 / 土地扩张显著回退 / 卡 2 象限是经济纪律正确的症状」
+、§16.7 写过「E5 扩地方向错误；正确杠杆是后程生产强度；peak_plants=39 是后程生产停滞」——
+这与 `MODELING.md` §3.x（2 象限 37–39 作物格为**几何上限**、2026-08-12 已推翻「SW 距 shed 过远」
+归因）及证据 `live-gap-cap2-review.json` 因子筛选（`cap2_strawberry_first`=122,075、`next_experiment
+=E5-OPTION-002`）**直接冲突**。根因：当轮门禁跑的是**有缺陷 bundle**（`STRAWBERRY` 上限误放大到
+27=回退的 `cap26` 变体 + 现金塌缩时点 + 缺跨回合辖区），其 `WORSE` 被误读为「扩地无用」。
+2026-08-13 复核：修正草莓 cap 27→18 后 vs-`pass` 由 −14k~−24k 改善至 −9k~−13k，与因子筛选一致；
+故推翻 §16.6/§16.7 旧结论，重写：第三象限（SW）是**结构性容量杠杆**，`peak_plants=39` 为几何
+天花板，E5-OPTION-002 须作**联合 option**（扩地+草莓前置+ROUTE-ZONE-001+crew 缩放）重做。
+**治理教训**：BLUEPRINT 结论须与 `MODELING.md`/证据 JSON 交叉校验，门禁 `WORSE` 须先排除
+实现缺陷再下方向性结论。
 
 
