@@ -8,6 +8,12 @@ from src.agent.constants import (
 # still on hand at the final turn are worth exactly nothing.
 LIQUIDATE_FROM_DAY = 28
 
+# Opponent-aware sell-HOLD (L3 e6_consumer) only withholds a crop when its quote
+# is already SOFT (below this fraction of base), i.e. the opponent is actively
+# crashing that market. If the price is still healthy we sell and capture it --
+# holding a high-quoting crop would just forfeit revenue, not protect anything.
+HOLD_SOFT_FRAC = 0.85
+
 
 def _legacy_e6_enabled():
     """Lazily read the legacy module-level E6_ENABLED constant.
@@ -262,7 +268,9 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         sale_items = ["FERTILIZER"] if plan.get("enable_animals") else []
     projected_sale_cash = 0.0
     for item in sale_items:
-        if item in hold_set:
+        # L3 opponent-aware hold: withhold only when the opponent is dumping AND
+        # the quote is already soft -- never sit on a crop that still quotes well.
+        if item in hold_set and state.price_ratio(item) < HOLD_SOFT_FRAC:
             continue
         q = int(state.shed().get(item, 0))
         if item == "WHEAT" and plan.get("enable_animals"):

@@ -1,7 +1,7 @@
 {
   "layers": {
     "market_impact": false,
-    "e6_consumer": false,
+    "e6_consumer": true,
     "meta_control": false
   },
   "params": {
@@ -12,7 +12,8 @@
     "e6_consumer": {
       "wheat_pressure_threshold": 12,
       "wheat_tile_shift": 5,
-      "wheat_sell_hold_threshold": 12
+      "wheat_sell_hold_threshold": 12,
+      "sell_hold_products": ["WHEAT", "MELON", "STRAWBERRY", "TOMATO", "CARROT"]
     },
     "meta_control": {
       "lead_frac_safe": 0.25,

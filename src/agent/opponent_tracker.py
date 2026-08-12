@@ -54,9 +54,19 @@ from src.agent.constants import (
 from src.agent.lib.prices import price_for, _MARKET, _PRICE_FLOOR
 from src.agent.consumption import LedgerValue, Provenance, Usage
 
-TRACKED = ["WHEAT", "FERTILIZER"]   # BLUEPRINT §3.6: wheat + fertilizer mandatory
+# BLUEPRINT §3.6: wheat + fertilizer mandatory. Extended to the price-sensitive
+# SELLABLE crops so the L3 sell-hold (market-timing) lever can react to the
+# opponent dumping MELON/STRAWBERRY/TOMATO/CARROAT -- not just the glut-proof
+# WHEAT. The conservation math in update() is product-agnostic (it only needs a
+# market entry + town consumption, both present for every TOWN_CENTER_PRODUCT),
+# so adding products here is sufficient; _own_net_supply / town_consume_units /
+# price_for already cover them. Prior widths are conservative upper bounds on
+# daily flow (wider = more cautious reads); the inventory-conservation signal
+# still narrows them live. Re-verify with tools/calibrate_opp.py after edits.
+TRACKED = ["WHEAT", "FERTILIZER", "MELON", "STRAWBERRY", "TOMATO", "CARROT"]
 # Uninformed prior width = calibration baseline (tunable; see e6_opp.json).
-_PRIOR_WIDTH = {"WHEAT": 2000, "FERTILIZER": 1000}
+_PRIOR_WIDTH = {"WHEAT": 2000, "FERTILIZER": 1000,
+                "MELON": 300, "STRAWBERRY": 200, "TOMATO": 300, "CARROT": 400}
 # Calibrated allowance for the unidentifiable round-trip volume described above:
 # at most one hidden unit per turn across a full day. Kept deliberately small
 # and explicit so the calibration report, not a magic number, justifies it.

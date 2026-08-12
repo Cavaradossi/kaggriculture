@@ -125,16 +125,28 @@ def apply_production(plan, opp_intervals, cfg=None, force=False, confidence=None
     return new_plan
 
 
+def net_sell(opp_intervals, product):
+    """Opponent signed net-SELL midpoint for `product` (positive = dumping)."""
+    lv = (opp_intervals or {}).get(product)
+    return _signed_midpoint(lv, "Q_sell_opp") - _signed_midpoint(lv, "Q_buy_opp")
+
+
 def sell_hold_products(opp_intervals, cfg=None, force=False, confidence=None):
     """Products whose sales we should HOLD this turn (don't compound a crash).
 
-    Returns a set of product names. Default: hold nothing. Keys off the
-    opponent's WHEAT net-sell signal (they are dumping WHEAT onto the shared
-    book, so our WHEAT sales would only deepen the glut). Only acts on a
-    CONFIDENT read; a weak/absent read holds nothing.
+    Returns a set of product names. Default (no config): hold nothing.
 
-    ``force=True`` bypasses the strategy flag AND the confidence gate (legacy
-    A/B harness).
+    Reacts to the opponent's net-SELL signal PER PRODUCT -- when they dump a
+    crop onto the shared book, our own sales of that crop would only deepen the
+    price crash, so we wait and sell later (when the price recovers or at
+    end-game liquidation). Covers the price-sensitive sellable crops
+    (MELON/STRAWBERRY/TOMATO/CARROT) plus WHEAT, configured via
+    ``sell_hold_products`` in params/e6_consumer.
+
+    Only acts on a CONFIDENT read when not forced; a weak/absent read holds
+    nothing. The live market_planner path additionally guards the hold behind a
+    price-soft check (state.price_ratio < HOLD_SOFT_FRAC) so we never withhold a
+    crop that is still quoting well.
     """
     if not (force or strategy_is_enabled(L_E6_CONSUMER)):
         return set()
@@ -143,8 +155,13 @@ def sell_hold_products(opp_intervals, cfg=None, force=False, confidence=None):
     cfg = cfg or strategy_params(L_E6_CONSUMER)
     threshold = float(cfg.get("wheat_sell_hold_threshold", 12))
     conf_thr = float(cfg.get("confidence_threshold", 0.5))
-    if not force and _confidence_for(confidence, "WHEAT") < conf_thr:
-        return set()
-    if wheat_net_sell(opp_intervals) > threshold:
-        return {"WHEAT"}
-    return set()
+    products = cfg.get("sell_hold_products") or ["WHEAT"]
+    held = set()
+    for product in products:
+        if product == "FERTILIZER":
+            continue  # we never sell fertilizer; nothing to hold
+        if not force and _confidence_for(confidence, product) < conf_thr:
+            continue
+        if net_sell(opp_intervals, product) > threshold:
+            held.add(product)
+    return held
