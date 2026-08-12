@@ -529,7 +529,31 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 #   5/5 seeds improved, worst +6985, mean +9651. The paired design matters: the
 #   single-seed number alone is indistinguishable from a seed lottery, which is
 #   how the 14-hand candidate previously fooled us.
-HEALTHY_SEED0_REWARD = 122717.0
+#
+# STRAW-ACRE-001 re-pin (122717 -> 122441): planner_day.ONE_LAND_STRAWBERRY_CAP
+#   12 -> 18. The 12-tile cap predates the pair lever above, when a strawberry
+#   settle produced 1 unit; it now produces 2, so the cap was no longer the
+#   argmax of its own objective. tools/strawberry_acreage_sweep.py over
+#   (straw, melon) found (18, 15) best on the min-over-seeds rule:
+#       (12,15) min 118215 mean 121797   <- previous
+#       (18,15) min 122441 mean 123928   <- adopted
+#       (24,15) byte-identical to (18,15) -> 18 is an interior optimum; the
+#                planner asked for more tiles and the board had none left.
+#   Dropping MELON to 8 raised the FERTILIZE count but LOWERED reward: melon's
+#   250 base still beats a marginal strawberry tile, so this is not "more
+#   strawberry is better".
+#
+#   NOTE seed 0 gets slightly WORSE (122717 -> 122441) while the min over seeds
+#   improves by +4226. Promotion was decided by the gate, not by seed 0:
+#   tools/winrate_gate.py --mode file vs the FERT-PAIR-001 build (af14b0f),
+#   seeds 0..11 -> 17W/0D/7L, paired 0.708, Wilson95% [0.508, 0.851],
+#   0 crashes, VERDICT=STRICTLY_BETTER. Sum of paired deltas +31964 over 24
+#   games (~+1.6%/game). Caveat for whoever revisits this: the Wilson lower
+#   bound is only just clear of 0.5, and seeds 0/4/6/10/11 returned identical
+#   results in both seat orientations, so the effective independent sample is
+#   nearer 12 than 24. This is a real but SMALL edge -- do not treat it as
+#   settled headroom, and re-measure it if the crop mix moves again.
+HEALTHY_SEED0_REWARD = 122441.0
 
 
 def test_degrade_is_inert_on_a_healthy_episode():

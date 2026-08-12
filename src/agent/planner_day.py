@@ -110,7 +110,7 @@ ANIMAL_MAX_EXTRA_LAND = 1  # live route-cost ablation; independent of ledger win
 # capacities.  One-land totals are 25W/15M/12C/8T/12S.
 ONE_LAND_WHEAT_BONUS = 9
 ONE_LAND_MELON_CAP = 15
-ONE_LAND_STRAWBERRY_CAP = 12
+ONE_LAND_STRAWBERRY_CAP = 18
 # The tracker remains live, but the decision consumer is opt-in.  The paired
 # ablation found no response against the reactive champion and seed-dependent
 # gains/losses against the pressure replay, so no empirical threshold is safe
