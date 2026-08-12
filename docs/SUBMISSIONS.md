@@ -9,6 +9,14 @@
 | 2026-08-10 | 55397849 | sub/2026-08-10-a | fbd29c3 | 1.32.6/fb9215c5 | — | **【作废：入口未接线，全 720 回合空动作】** WHEAT16+CARROT8+land1（E4 `param_grid` 胜出候选 `WHEAT16+CARROT8+fert0/hands0/seed_cost320/buy_land:1`，`winner_terminal=20914.0 ≥ baseline=13645.0` + E5 `BUY_LAND` live + E6 对手追踪器，观测性挂载）；**本轮将引擎从 1.32.4 重钉至 1.32.6（upstream `1fa13d78`，逐字节一致），重建吸收账本（center_interval=24），接线 INV-004，补 CAP-005/006/INV-002/crop-lifecycle 测试；E4/E5/E6 已基于 1.32.6 重验翻回 `done`** | 266 passed, 720 OK, PACKAGE 39.0 KiB/38 | 见下「已知缺口」 | **COMPLETE / 已作废**：首次记录 `public_score=372.9`，2026-08-10 CLI API 当前返回 `217.6`（疑似赛方重算，动态值以线上为准）。三局 replay（91554731 / 91555655 / 91557526）reward 均恰为 `3000.0`＝初始现金分文未动，对手 54387 / 28266 / 37849。**根因非策略，而是入口绑定顺序，见下「事故复盘 SUB-001」** |
 
 > **命名说明**：本次不打 `final/*`——截止 09-30 尚有 5 个开放缺口（INV-011/LED-001、E2E-003/004、A5、A4、η），且 Kaggle 终评取**最后 2 次**提交进 Bradley-Terry，故用蓝图既有 `sub/YYYY-MM-DD-a` 普通提交命名；`bt/1`/`bt/2`（Bradley-Terry 入围提交）留待截止日前锁定末两次时再打。详见 BLUEPRINT §11。
+
+> **门禁证据校正（GATE-ISO-001，2026-08-12）**：修复前 `tools/winrate_gate.py
+> --mode file` 在同一解释器加载两个 worktree，因共享 `sys.modules` 而可能让两边执行
+> 同一套 `src.agent.*`。历史 `8/8/8`、`11/2/11` 等 file-mode 记录继续保留用于追溯，
+> 但**不能授权晋升、证明无回归或支持 `STRICTLY_BETTER`**。线上 score/replay 和开放环
+> replay pool 数据不受影响。此后只有通过独立进程版 `IsolatedFileAgent` 生成的结果才是
+> 合格的冠军头对头证据；旧 JSON 不得作为新门禁 baseline。
+
 | （回归基线） | — | baseline/v0.1 | 52d3abe | 1.32.6/fb9215c5 | — | pure-crop 16W+4C | 50 passed（历史，已按 1.32.6 重跑） | 无 | 历史 |
 
 > **历史口径说明**：首行中的 E4/E5/E6 `done` 是该次提交时的结论，后续经官方解释器差分和独立消融判定为 false green；当前状态以下方“仍开放”和 `MODELING.md` B.4 为准。

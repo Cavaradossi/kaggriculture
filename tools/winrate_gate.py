@@ -49,8 +49,10 @@ exits non-zero. Use --allow-inconclusive only for challenger research runs.
 import argparse
 import json
 import math
+import multiprocessing as mp
 import os
 import sys
+import traceback
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -61,6 +63,86 @@ from main import agent as imported_candidate  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
 from tests.fixtures.replay_opponents import load_pool, replay_agent  # noqa: E402
+
+
+def _isolated_agent_worker(path, connection):
+    """Load one file agent in a dedicated interpreter and serve actions."""
+    try:
+        root = os.path.dirname(os.path.abspath(path))
+        os.chdir(root)
+        # ``spawn`` imports this module before entering the worker, so the
+        # parent repository's ``main``/``src.*`` may already be cached. Remove
+        # them and the parent ROOT path before executing the target worktree.
+        for name in list(sys.modules):
+            if name == "main" or name == "src" or name.startswith("src."):
+                del sys.modules[name]
+        sys.path[:] = [entry for entry in sys.path
+                       if os.path.abspath(entry or os.curdir) != ROOT]
+        sys.path.insert(0, root)
+        namespace = {"__file__": path, "__name__": "__isolated_agent__"}
+        with open(path, encoding="utf-8") as source:
+            exec(compile(source.read(), path, "exec"), namespace)
+        callables = [value for value in namespace.values() if callable(value)]
+        if not callables:
+            raise RuntimeError(f"no callable found in {path}")
+        agent = callables[-1]
+        connection.send(("ready", None))
+        while True:
+            message = connection.recv()
+            if message is None:
+                break
+            observation, configuration = message
+            connection.send(("action", agent(observation, configuration)))
+    except BaseException:
+        connection.send(("error", traceback.format_exc()))
+    finally:
+        connection.close()
+
+
+class IsolatedFileAgent:
+    """Callable proxy whose imports cannot leak across competing worktrees."""
+
+    def __init__(self, path):
+        context = mp.get_context("spawn")
+        parent, child = context.Pipe()
+        self._connection = parent
+        self._process = context.Process(
+            target=_isolated_agent_worker, args=(os.path.abspath(path), child),
+            daemon=True,
+        )
+        self._process.start()
+        kind, payload = self._connection.recv()
+        if kind != "ready":
+            self.close()
+            raise RuntimeError(payload)
+
+    def __call__(self, observation, configuration):
+        self._connection.send((observation, configuration))
+        kind, payload = self._connection.recv()
+        if kind == "error":
+            raise RuntimeError(payload)
+        return payload
+
+    def close(self):
+        if getattr(self, "_connection", None) is not None:
+            try:
+                self._connection.send(None)
+            except (BrokenPipeError, EOFError, OSError):
+                pass
+            self._connection.close()
+            self._connection = None
+        if getattr(self, "_process", None) is not None:
+            self._process.join(timeout=2)
+            if self._process.is_alive():
+                self._process.terminate()
+                self._process.join(timeout=2)
+            self._process = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
 
 
 def wilson_ci(k, n, z=1.96):
@@ -109,6 +191,13 @@ def run_game(opp, seed, candidate_first, candidate):
     return env.state[own].reward, env.state[other].reward, env.state[own].status
 
 
+def run_file_game(opponent_path, candidate_path, seed, candidate_first):
+    """Run file agents in separate interpreters to isolate same-name imports."""
+    with IsolatedFileAgent(candidate_path) as candidate, \
+            IsolatedFileAgent(opponent_path) as opponent:
+        return run_game(opponent, seed, candidate_first, candidate)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["pool", "builtin", "file"], default="pool")
@@ -146,7 +235,9 @@ def main():
                 "0,1,2,3,4,5,6,7,8,9,10,11").split(",") if s != ""]
         for seed in seeds:
             for cand_first in seats:
-                cr, orr, st = run_game(args.opponent, seed, cand_first, candidate)
+                cr, orr, st = run_file_game(
+                    args.opponent, candidate, seed, cand_first
+                )
                 games.append((seed, cr, orr, st))
     else:
         seeds = [int(s) for s in (args.seeds or

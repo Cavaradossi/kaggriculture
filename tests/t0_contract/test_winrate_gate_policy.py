@@ -1,4 +1,6 @@
-from tools.winrate_gate import classify_verdict, wilson_ci
+import os
+
+from tools.winrate_gate import IsolatedFileAgent, classify_verdict, wilson_ci
 
 
 def test_inconclusive_never_promotes_champion():
@@ -23,3 +25,27 @@ def test_significant_non_regressing_candidate_promotes():
 
 def test_crash_always_blocks_promotion():
     assert classify_verdict(0.70, 0.90, 90000, 80000, 1) == "WORSE (crash)"
+
+
+def test_file_agents_isolate_same_named_packages(tmp_path):
+    def build(name, marker):
+        root = tmp_path / name
+        package = root / "shared"
+        package.mkdir(parents=True)
+        (package / "__init__.py").write_text("", encoding="utf-8")
+        (package / "policy.py").write_text(
+            f"def choose(): return {{'marker': {marker!r}}}\n", encoding="utf-8"
+        )
+        main = root / "main.py"
+        main.write_text(
+            "from shared.policy import choose\n"
+            "def agent(observation, configuration): return choose()\n",
+            encoding="utf-8",
+        )
+        return os.fspath(main)
+
+    left = build("left", "LEFT")
+    right = build("right", "RIGHT")
+    with IsolatedFileAgent(left) as left_agent, IsolatedFileAgent(right) as right_agent:
+        assert left_agent({}, {}) == {"marker": "LEFT"}
+        assert right_agent({}, {}) == {"marker": "RIGHT"}

@@ -662,9 +662,10 @@ head-to-head 缺口，而非在 L2/L3/L4 交互层上继续加力（其门禁全
 - `--pool`（默认）：候选 vs 冻结池每个座位的真实对手，双边镜像，输出 win/draw/
   loss、配对胜率及其 Wilson 95% CI、mean/min 余额、崩溃数。
 - `--mode file --opponent PATH`（**冠军头对头**）：候选与任意对手 `main.py`
-  （如冠军 `sub/2026-08-11-b` 的 `main.py`，经 git worktree）**都以文件路径
-  agent 执行**——与 Kaggle 真实赛事加载器完全一致。这是"比上一轮提交更强"的
-  严谨判定：候选用 `ROOT/main.py`，对手用 `--opponent` 指向的 worktree `main.py`。
+  （如冠军 tag 的 `main.py`，经 git worktree）分别在**独立、常驻的 spawn 子进程**
+  中加载和执行；每局进程内连续服务 720 回合，两个 worktree 不共享 Python import
+  状态。这是"比上一轮提交更强"的严谨判定：候选用 `ROOT/main.py`，对手用
+  `--opponent` 指向的冠军锁定 worktree `main.py`。
 - `--baseline-json F`：与上一轮提交的结果比对 mean/min + 胜率，输出 delta。
 - `--out-json F`：把本轮结果落盘，作为下一轮提交的 `--baseline-json`。
 - 判定：平局按半胜计入 paired score；`ci_low > 0.5` 且 mean、min、崩溃率均不回归 →
@@ -672,21 +673,32 @@ head-to-head 缺口，而非在 L2/L3/L4 交互层上继续加力（其门禁全
   challenger，不能替换 champion 或污染 latest-2。严格模式现在是默认行为；仅离线研究可用
   `--allow-inconclusive`。
 
-**回归复盘（55430463 略逊于 55422258）**：线上 `55430463=680.2` < `55422258=692.8`
+**证据校正（GATE-ISO-001，2026-08-12）**：旧 file-mode 在同一解释器依次 `exec`
+两个 worktree。虽然两个文件各有独立 globals，Python 的 `sys.modules` 却是共享的；二者
+都导入同名 `src.agent.*` 时，后加载的 agent 会复用先加载模块，造成候选/冠军实际执行
+同一套实现。交换座位只会精确交换 reward，且日志会出现相同 BUILD_ID。修复后每个文件
+agent 使用独立 spawn 解释器，并在导入目标前清除继承的 `main` / `src` / `src.*` 缓存和
+父仓库路径；回归测试用两个同名 package、不同 marker 的临时 worktree 锁定隔离契约。
+因此，**修复前所有 worktree file-mode 头对头结果只能作为历史筛选，不能构成
+`STRICTLY_BETTER`、无回归或晋升证据**。线上 score/replay 与不并置两个 worktree
+模块的开放环冻结池结果不受该污染影响。
+
+**历史回归复盘（证据已降级）**：线上 `55430463=680.2` < `55422258=692.8`
 （`kaggle competitions submissions -c kaggriculture` 实证）。但冠军头对头门禁显示
 HEAD 与冠军为**平局**（24 局 9 胜 / 6 平 / 9 负，mean 55843，0 崩溃）——自对弈
-不可复现该回归，故判定为赛事方差 / 对手分布敏感性，而非自对弈缺陷。二者热路径的
+当时未复现该回归；该旧 file-mode 结果受 GATE-ISO-001 污染，现不能据此排除代码回归
+或归因为赛事方差 / 对手分布敏感性。二者热路径的
 唯一真实行为差异是 `scheduler_turn.py` 的"同回合结构提交"修复（冠军线上包未含），
 已回退到冠军行为以保证提交物等于我们已知最优代码。
 
-**本轮改进（交付物）**：在冠军等价热路径之上（已回退"同回合结构提交"修复——门禁
-证明该保守 1/turn 上限反而拉低 mean 余额 ~-2000，且线上冠军无此修复 692.8 > 有此修复
+**历史改进记录（证据已降级）**：在冠军等价热路径之上（已回退"同回合结构提交"修复；
+旧门禁曾显示该保守 1/turn 上限拉低 mean 余额 ~-2000，且线上冠军无此修复 692.8 > 有此修复
 680.2），将 `SELL_CAP_PER_TURN` 由 8 调至 16（冻结池门禁已证明*节流*会回归，故"不节流"
 是应测试的方向）。冠军头对头：
 11 胜 / 2 平 / 11 负（head-to-head 平局 → 无 BT 回归），mean 余额 +2200
 （58043 vs 55843），`PASS` seed0 anchor `69723→80825`。
 
-**路由升级（Hungarian 当选）**：在上述配置之上，将 `scheduler_turn.ROUTING_MODE`
+**路由升级历史（线上结果保留，旧头对头证据已降级）**：在上述配置之上，将 `scheduler_turn.ROUTING_MODE`
 由 `legacy`（贪心就近 + `claimed` 集合）切换为 `hungarian`（最小代价分配，
 cost = `rank*1000 + manhattan_distance`，见 `routing.py`）。注意原
 `routing_constraints_ab.json` / `routing_live_ab.json` 在**更早的代码基线**上结论是
@@ -705,15 +717,16 @@ cost = `rank*1000 + manhattan_distance`，见 `routing.py`）。注意原
   `decision.treatment_promoted = true`，`production_default = "hungarian"`。
 
 `PASS` seed0 anchor 在 Hungarian 下为 `80825→79605`（单种子 ~-1.5% 微降，因 legacy
-贪心在 seed0 略优；多种子 head-to-head mean 显著更高，故路由行为改动净正）。判定：
-对冠军无回归（平局）且 mean 余额 +6.1k → 安全可提交。旧交付配置证据（保留）：
+贪心在 seed0 略优）。以下旧交付配置结果保留作档案，但 GATE-ISO-001 后均不得证明
+"对冠军无回归"或授权新提交：
 - `winrate_parity_sellcap16_vs_champion.json`（11/2/11，mean 58043）；
 - `winrate_HEAD_vs_champion.json`（9/6/9，mean 55843）；
 - `winrate_head_sellcap16_vs_champion.json`（9/6/9，mean 56037，已弃用）。
 
-**工作流**：每次行为改动后先跑门禁（首选 `--mode file --opponent <champion main.py>`
-以冠军为基线）；只有不 `WORSE`（且不过 `anchor` `79605.0`）才允许打包提交。建议把
-最新一次线上提交打 `sub/...` 标签作为门禁基线（冠军 = `sub/2026-08-11-b` / 55422258）。
+**工作流**：每次行为改动后先跑修复后的门禁（首选 `--mode file --opponent
+<champion-lock/main.py>` 以当前线上冠军的锁定 worktree 为基线）；只有
+`STRICTLY_BETTER` 且不破坏 anchor 才允许打包提交。线上冠军变化时先更新 champion lock
+的提交 ID、commit/tag 和 worktree，再生成新的隔离门禁证据；不得复用修复前 JSON。
 
 ## 附录 A：L1 参考策略
 
