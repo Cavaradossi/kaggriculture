@@ -43,7 +43,7 @@ observation
 | `ledger/core.py` + `ledger/timeline.py` | 状态、候选产量、显式订单/入仓日程、情景、`opponent_intervals` | schema v1 时间线逐回合重放买后报价、同价锁步、town、现金、shed 与 Top-10；组合层输出 `binding_constraint` / `clearable_revenue_per_tile` / `clearable_revenue_per_action` / 各约束松弛量 / 逐日现金路径 / 终局余额 / `sale_timing_value_gap` / `latest_commitment_day`（MODELING §3.6 / §4.3 / §5.1）；路线保留 lower/nominal 界与 `uncertain` 标签 |
 | `opponent_tracker.py` | 公开农场、余额、市场变化 | `WHEAT`/`FERTILIZER` 供给/库存区间；实验消费者可开关且生产默认关闭，**非粒子 belief** |
 | `planner_day.py` | 账本、`opponent_intervals`、缓存 | 目标/配额/deadline/计划 |
-| `scheduler_turn.py` + `routing.py` | 计划、单位、地图、每单位私有背包 | farmer/hands 单位动作；生产用 legacy，constrained greedy/Hungarian 保留为实验模式 |
+| `scheduler_turn.py` + `routing.py` | 计划、单位、地图、每单位私有背包 | farmer/hands 单位动作；生产用 `hungarian`（`ROUTING_MODE="hungarian"`，已晋升，见 MODELING §8.4 / SUBMISSIONS），`legacy` 保留为回退模式 |
 | `market_planner.py` | 配额、库存、订单槽 | ≤10 条订单 |
 | `safety_layer.py` | capability profile、资源 | 合法动作或确定性 fallback |
 
