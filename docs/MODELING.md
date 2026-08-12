@@ -728,6 +728,24 @@ cost = `rank*1000 + manhattan_distance`，见 `routing.py`）。注意原
 `STRICTLY_BETTER` 且不破坏 anchor 才允许打包提交。线上冠军变化时先更新 champion lock
 的提交 ID、commit/tag 和 worktree，再生成新的隔离门禁证据；不得复用修复前 JSON。
 
+### 8.5 机制约束的作物簇晋级（2026-08-12）
+
+动态 Top-10 replay 显示强手中期稳定使用 STRAWBERRY，而线上冠军的一地组合约为
+`41W/26M/12C/8T/3S`，明显偏向 WHEAT/MELON；极端照抄 `13W/5M/20S` 虽提升对 PASS，
+却在修正后的隔离门禁中输给冠军。由此采用 hybrid 方法：以顶尖策略簇提出方向，以
+共享市场吸收和现金引擎约束搜索中间组合，保留 CARROT/TOMATO，不把相关性直接当因果。
+
+当选的一地上限为 `25W/15M/12C/8T/12S`，并把 STRAWBERRY 提前到种植和采购优先级。
+土地上限、动物节奏、Hungarian 路由和 E6 off 均保持不变。对线上冠军 `55438265` 的
+锁定 commit `0443629`，修复后的 GATE-ISO-001 在 seeds 0..11、双座位共 24 局取得
+**24 胜 / 0 平 / 0 负**，Wilson 95% `[0.862, 1.000]`，candidate mean `72,110.7`、
+min `44,858`、0 崩溃，判定 `STRICTLY_BETTER`。对 PASS seed0 为 `101,457`（旧冠军
+`79,605`）。证据：`src/agent/experiments/results/crop_mix_mid_vs_champion_isolated.json`。
+
+该结果支持的因果解释是“降低 MELON/WHEAT 的共享盘拥堵、增加可变现多样作物”，而非
+“顶尖 replay 的精确配比普遍最优”。当前只晋级这一中间点；第二块新地和动物加速仍需
+独立门禁，不与本次提交捆绑。
+
 ## 附录 A：L1 参考策略
 
 本附录是接口连通性规格，不是可长期调参的经济策略。L1 只验收跑满 720 回合、零 Error/非法动作、生产—物流—销售闭环和终局可清算；验收通过后进入 L2a，不在低效配比上继续寻优。

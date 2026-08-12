@@ -21,6 +21,15 @@
 
 > **历史口径说明**：首行中的 E4/E5/E6 `done` 是该次提交时的结论，后续经官方解释器差分和独立消融判定为 false green；当前状态以下方“仍开放”和 `MODELING.md` B.4 为准。
 
+## 发布候选：hybrid 作物簇（2026-08-12）
+
+- **单一策略改动**：保持 cap1、渐进动物 target、Hungarian 路由、SELL_CAP16、E6 off；一地作物上限由约 `41W/26M/12C/8T/3S` 调整为 `25W/15M/12C/8T/12S`，并提前 STRAWBERRY 的 seed/plant priority。
+- **研究链**：顶尖策略簇提供“少 MELON、多 STRAWBERRY”的 top-down 信号；共享市场吸收、现金与多样化约束提供 bottom-up 边界。极端 `13W/5M/20S` 已被正确隔离门禁否决，本候选是保留 CARROT/TOMATO 与 WHEAT 现金引擎的中间点。
+- **严格门禁**：对当前线上冠军 `55438265` 的锁定 commit `0443629`，GATE-ISO-001、seeds 0..11、双座位：**24/0/0**，Wilson95 `[0.862,1.000]`，mean `72,110.7`、min `44,858`、0 crash，`STRICTLY_BETTER`。证据：`src/agent/experiments/results/crop_mix_mid_vs_champion_isolated.json`。
+- **健康 anchor**：对 PASS seed0 `79,605 → 101,457`，720 回合 DONE/DONE，712 个非空动作。该变化来自作物组合，不是 degrade ladder 漂移。
+- **发布验收**：409 passed；BOUNDARY/PACKAGE/PERF 全绿；包 71.4 KiB / 41 members，SHA-256 `2c32f383bfde49ca4d901022facc4372cef03f74e3586e3a68819d7831eb7471`；cold step0 `0.0301s`，normal p99 `0.00722s`。
+- **判定**：允许形成一次新提交；不捆绑 cap2、快速扩群、E6 或新物流。线上 ID/score 在实际上传完成后回填表格并建立新 tag。
+
 ## 本轮候选（2026-08-12，待手动打包上传）
 
 - **配置**：`analysis/replay-gap-review` @ **b8edfba**；= Hungarian 当选基线（`8dae59f`：=线上 `55422258` 等价热路径 + `SELL_CAP_PER_TURN` 8→16 + `ROUTING_MODE="hungarian"`）叠加本轮 **e6 市场时机策略晋升**。具体改动：

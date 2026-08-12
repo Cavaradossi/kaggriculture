@@ -337,6 +337,7 @@ tests/
 - [x] E5 后（closed 2026-08-11）：cap 0/1 × 10 seeds × 玩家换位 × reactive cap-1 champion 共 40 局；cap1 平均 reward +1,029.2、margin +1,873.75，生产上限固定为 1。
 - [x] replay 治理（2026-08-11）：原始数据迁移到 `replay/{submissions,reference}`，tracked catalog 记录 hash/seat/lineage/land/峰值指标；build/audit/sync 对缺失、未编目、重复、损坏和 drift fail-closed。
 - [x] 动态 Top-10 治理（2026-08-12）：leaderboard `teamId` → 与榜单分数匹配的 active submission → 每队最近 3 个 public episode；10 队/30 座位/29 个累计去重 replay，tracked snapshot + hash catalog + 49/96/161/213 前缀聚类。不得用最新上传替代当前榜单版本。
+- [x] Hybrid 作物簇晋级（2026-08-12）：固定 cap1、渐进动物、Hungarian、E6 off，以 Top-10 STRAWBERRY 信号约束中间组合搜索；`25W/15M/12C/8T/12S` 在 GATE-ISO-001 下对 `55438265` 锁定版本 seeds 0..11 双座位 24/24 胜，Wilson 下界 0.862，进入发布候选。证据为 `crop_mix_mid_vs_champion_isolated.json`。
 - [ ] E5 二次实现：在扩张田专用多回合任务、运输和分品销售完成后，重新做 cap1/2 paired reactive A/B；当前 cap1 是生产默认，不是对双扩地价值的理论否定。
 - [ ] Hybrid option extraction：从动态 replay 检测扩地、扩群、种植 cohort、销售与清算变点，输出带 `precondition/target/reserve/task bundle/termination/fallback/provenance` 的候选；“七阶段”仅为假设，不作为固定 schema。
 - [ ] Offline OR plan compiler：先对第二块新地建立日级 CP-SAT/DP + 回合级容量可行性 oracle，编译少量 archetype；ONLINE 仅阶段识别、查表、Hungarian 与局部 fallback。产物未通过 strict paired gate 前不改生产 cap。

@@ -475,8 +475,10 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 # greedy router edges it by ~1.5% (79605 < 80825), but that single seed is not
 # representative -- multi-seed head-to-head means are substantially higher and
 # the win-rate gate vs the champion is non-regressed (tie). This is a routing
-# behaviour change, not an overage-budget perturbation.
-HEALTHY_SEED0_REWARD = 79605.0
+# behaviour change, not an overage-budget perturbation. The corrected isolated
+# gate then promoted the diversified 25W/15M/12C/8T/12S one-land crop mix;
+# seed0-vs-PASS rose from 79605 to 101457 without changing the degrade ladder.
+HEALTHY_SEED0_REWARD = 101457.0
 
 
 def test_degrade_is_inert_on_a_healthy_episode():

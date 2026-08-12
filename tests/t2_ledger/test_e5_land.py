@@ -90,7 +90,8 @@ def _fake_state(step=0, money=3000):
 def test_e5_planner_buys_affordable_land():
     plan = planner_decide(_fake_state(step=0))
     assert plan["buy_land"] == 1, plan          # winner wants 2 but only 1 affordable
-    assert plan["plant_caps"]["WHEAT"] == 16 + TILES_PER_QUADRANT
+    from src.agent.planner_day import ONE_LAND_WHEAT_BONUS
+    assert plan["plant_caps"]["WHEAT"] == 16 + ONE_LAND_WHEAT_BONUS
 
 def test_e5_market_emits_buy_land_on_bootstrap():
     plan = planner_decide(_fake_state(step=0))

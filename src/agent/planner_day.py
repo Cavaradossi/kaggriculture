@@ -94,6 +94,12 @@ def _hire_count(money, reserve=80):
 SEASON_DAYS = 30        # 720 turns / 24 turns-per-day; valid days are 0..29
 LAND_CASH_RESERVE = WORKING_CAPITAL
 ANIMAL_MAX_EXTRA_LAND = 1  # live route-cost ablation; independent of ledger winner
+# Production crop mix selected by the corrected isolated champion gate.  Keep
+# these explicit: they are strategy parameters, not geometry-derived quadrant
+# capacities.  One-land totals are 25W/15M/12C/8T/12S.
+ONE_LAND_WHEAT_BONUS = 9
+ONE_LAND_MELON_CAP = 15
+ONE_LAND_STRAWBERRY_CAP = 12
 # The tracker remains live, but the decision consumer is opt-in.  The paired
 # ablation found no response against the reactive champion and seed-dependent
 # gains/losses against the pressure replay, so no empirical threshold is safe
@@ -191,43 +197,35 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         # separate from the ledger winner until route costs enter that oracle.
         buy_land_target = min(buy_land_target, ANIMAL_MAX_EXTRA_LAND)
     plant_caps = dict(L1_CROP_CAPS)
-    # Realize the model's "new quadrant planted to WHEAT" assumption. The
-    # WHEAT formula MUST stay `16 + buy_land_target*25` -- test_e5_land pins it
-    # at step 0 (buy_land == buy_land_target == 1 there). NOTE: caps are built
+    # Use the isolated-gate crop cluster rather than filling a new quadrant
+    # with WHEAT. NOTE: caps are built
     # from buy_land_TARGET (the persistent total we aim to own), NOT the
     # per-turn `buy_land` buy count -- the latter is 0 on every non-bootstrap
     # turn, and zeroing the caps there would silently kill the diversified
     # crops (STRAWBERRY/MELON/TOMATO) for the whole season. PERF-GAP.
-    plant_caps["WHEAT"] = plant_caps.get("WHEAT", 0) + buy_land_target * TILES_PER_QUADRANT
+    plant_caps["WHEAT"] = (
+        plant_caps.get("WHEAT", 0) + buy_land_target * ONE_LAND_WHEAT_BONUS
+    )
     extra = max(0, buy_land_target - 1)   # 0 on 1-land, grows on 2+ lands
-    # MELON pinned at its proven 1-land value and held FLAT across land counts:
-    # ~150 units already saturate the market (town-center-only buyer), so 26
-    # tiles reach that ceiling -- growing MELON would only crash the price.
-    plant_caps["MELON"] = 26
-    # Diversifiers keep their PROVEN 1-land values and then GROW with `extra`
-    # (the number of expansion quadrants). So 1-land reproduces the
-    # regression-free baseline exactly, and a 2+ land board diversifies into
-    # STRAWBERRY/CARROT/TOMATO instead of over-planting MELON into a crashed
-    # market. Per-season sustainable tiles (absorption units / per-tile season
-    # output): MELON ~25 (150/6), CARROT ~75 (300/4), TOMATO ~50 (200/4),
-    # STRAWBERRY ~12 (50/4) -- top players all run STRAWBERRY (base 120, 4
-    # harvests = 480 gross/plant); kept modest but NON-TOKEN on expansion tiles.
+    # MELON is held below the former 26-tile glut while STRAWBERRY receives a
+    # material allocation. This intermediate mix retains CARROT/TOMATO rather
+    # than copying the extreme top-cluster replay mix verbatim.
+    plant_caps["MELON"] = ONE_LAND_MELON_CAP
     plant_caps["CARROT"] = plant_caps.get("CARROT", 0) + buy_land_target * 4 + extra * 4
     plant_caps["TOMATO"] = 8 + extra * 2
-    plant_caps["STRAWBERRY"] = 3 + extra * 9
+    plant_caps["STRAWBERRY"] = ONE_LAND_STRAWBERRY_CAP + extra * 9
     # Plant priority is land-aware (see constants._CROP_PLANT_PRIORITY for the
-    # rationale). 1-land keeps the proven MELON-then-WHEAT order; 2+ lands lead
-    # with STRAWBERRY so the expansion tiles actually diversify rather than
-    # being swallowed by the WHEAT glut-proof filler.
+    # rationale). Both paths bring STRAWBERRY forward so early capacity is not
+    # swallowed by MELON/WHEAT before the diversified seeds are planted.
     if buy_land_target > 1:
         plant_priority = ["MELON", "STRAWBERRY", "CARROT", "TOMATO", "WHEAT"]
         seed_priority = ["STRAWBERRY", "CARROT", "TOMATO", "MELON", "WHEAT"]
     else:
-        plant_priority = ["MELON", "WHEAT", "CARROT", "TOMATO", "STRAWBERRY"]
+        plant_priority = ["MELON", "STRAWBERRY", "WHEAT", "CARROT", "TOMATO"]
         # Purchasing and planting solve different constraints. Preserve the
         # promoted one-land cash allocation instead of letting a second WHEAT
         # tranche consume all diversified-crop seed cash.
-        seed_priority = ["MELON", "CARROT", "TOMATO", "STRAWBERRY", "WHEAT"]
+        seed_priority = ["MELON", "STRAWBERRY", "CARROT", "TOMATO", "WHEAT"]
     # L3 opponent-flow consumer (takeover D-track). Delegated to e6_consumer,
     # which shifts WHEAT/MELON tiles when the public conservation tracker says
     # the opponent is a net WHEAT buyer. Gated by the ``e6_consumer`` strategy
