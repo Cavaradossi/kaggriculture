@@ -55,6 +55,48 @@ $$
 - 动物喂养、CARE、产物及 fertilizer 收集；
 - 每回合至多 10 条市场订单及其优先级。
 
+### 2.3 研究方法：机制约束的模仿学习
+
+本仓库采用 **机制约束的模仿学习**，把顶尖 replay 的 top-down 观察与环境模型的
+bottom-up 验证合成一条研究协议：
+
+```text
+Observe -> Infer -> Explain -> Synthesize -> Falsify
+```
+
+Top-down 用于快速发现重复出现的节奏、里程碑和条件分支，但观察到的相关性只生成候选，
+不直接授权生产。Bottom-up 使用官方环境机制、版本化账本、容量与动作可行性分析解释候选，
+并通过反事实实验主动证伪。只做前者容易逐字照抄黑盒动作，只做后者则容易在错误或过窄的
+模型中缓慢优化；两者必须在同一证据链中闭环。
+
+1. **Observe（观察事件）**：从顶尖与败局 replay 提取状态事件，而非只比较逐回合动作字符串。
+   事件至少包括动物数里程碑、第一/第二块新地时点及购前现金、作物峰值和组合、每日 crew、
+   集中销售起点、分品销售量与市场条件。`tools/phase_profile.py` 的阶段侧写和同日里程碑有向图
+   是当前入口；报告窗口及相关系数只用于发现候选。
+2. **Infer（推断阶段）**：由事件、变点和有向转移频次提出有限阶段或 option，并推断转移条件。
+   `BOOTSTRAP / FERTILIZER_FINANCE / HERD_RAMP / LAND_1_EXPANSION /
+   LAND_2_EXPANSION / STEADY_PRODUCTION / TERMINAL_LIQUIDATION` 是可修订的研究假设，
+   不是固定 schema 或环境真实隐状态。
+3. **Explain（机制解释）**：检查为什么是某日而非相邻日，以及回收期、现金储备、维护动作、
+   animal/crop/shed 容量、产品吸收和对手供给能否共同支持该推断。无法由引擎、账本或可复现
+   实验解释的规则标为 `empirical_hypothesis`，不得直接上线。
+4. **Synthesize（策略合成）**：把通过解释的候选蒸馏为三层控制器：阶段状态机 -> 每日目标与
+   资本配额 -> 实时任务调度与 safety。每个 option 至少携带 `precondition`、`target`、
+   `resource_reserve`、`task_bundle`、`termination`、`fallback` 和 `provenance`，使 agent 能在
+   杂草、对手和市场轨迹偏离 replay 时重新规划，而非继续播放固定脚本。
+5. **Falsify（主动证伪）**：查找“败局触发却失败”和“胜局未触发反而更好”的反例；检查相同
+   seed 双方换位、独立 seed cluster、champion/普通对手/强 replay 压力输入，并区分胜率提升与
+   仅绝对余额提升。生产晋级仍须满足 §8.4 的 paired gate 和 replay/local 双重验证。
+
+候选证据状态依次为 `observed -> inferred -> explained -> synthesized -> promoted`；任一步发现
+反例均可标为 `falsified` 并退回修订，不允许跨级。每条记录还应保存适用时间口径、证据路径和
+已知 `counterexamples`。例如双扩地研究先观察到 Top-10 的 `LAND_3+CROPS_60` 主干，继而推断
+阶段化 cap2 option；机制复核确认土地缓解动物设施与作物争格，却否定“SW 远离唯一 shed 入口”
+解释；naive cap2 和静态 cap/crew 反事实随后回退。因此当前证据只授权合成
+`E5-OPTION-002`，不授权把顶尖时点或 cap2 常量直接搬入生产。证据见
+`replay_catalog/references/top-live-phase-profile.json` 和
+`replay_catalog/references/live-gap-cap2-review.json`（2026-08-12 快照）。
+
 ## 3. 解析经济模型
 
 所有数值表必须声明消费状态：
