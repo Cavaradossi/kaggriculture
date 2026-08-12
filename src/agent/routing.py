@@ -22,6 +22,66 @@ def task_cost(unit_index, position, task):
             + abs(position[0] - tx) + abs(position[1] - ty))
 
 
+def unit_home_quadrant(unit_index, unlocked_quadrants):
+    """Stable cross-turn home quadrant for a unit INDEX.
+
+    Unit indices are STABLE across turns (the farmer is always 0; hired hands
+    keep their positions in ``farm['hands']``), so keying the home zone on the
+    index -- rather than on the transient unit position -- is what makes a unit
+    *stay* in its quadrant from one turn to the next.  Round-robin over the
+    currently unlocked quadrants means the mapping only shifts when a new
+    quadrant is bought (a one-off realignment), never from frame-to-frame
+    jitter.  On a single unlocked quadrant (NW) every unit is homed NW, so the
+    zone penalty below can never fire and ``zone`` mode is byte-identical to
+    ``hungarian`` -- the production cap1 path is therefore untouched.
+    """
+    quads = unlocked_quadrants or ["NW"]
+    return quads[unit_index % len(quads)]
+
+
+def zone_task_cost(unit_index, position, task, home_quadrants, quadrant_of,
+                   zone_penalty, shed_penalty):
+    """Assignment cost with cross-turn quadrant zoning + shed-entry affinity.
+
+    Same urgency ranking as ``task_cost`` (so a dying tile still outranks any
+    travel saving -- zoning can never let a crop die for a shorter walk), plus:
+
+      * ZONE PENALTY: tasks outside the unit's home quadrant cost extra.  This
+        is what keeps each hand working inside its own quadrant across turns
+        instead of crisscrossing the board toward the nearest tile, which is
+        the move_share leak ROUTE-ZONE-001 targets.
+      * SHED AFFINITY: the four shed-access tiles sit one-per-quadrant at the
+        inner corners.  A shed pickup task is discounted for the unit homed in
+        THAT corner's quadrant, so each quadrant ferries its own wheat /
+        fertilizer / animal load rather than N hands detouring through the
+        centre every morning.
+    """
+    compatible = task.get("compatible")
+    if compatible is not None and unit_index not in compatible:
+        return INCOMPATIBLE_COST
+    tx, ty = task["target"]
+    base = (int(task.get("rank", 0)) * PRIORITY_SCALE
+            + abs(position[0] - tx) + abs(position[1] - ty))
+    tq = quadrant_of(tx, ty)
+    hq = home_quadrants[unit_index]
+    if tq != hq:
+        base += zone_penalty
+    kind = task.get("kind", "")
+    if kind.startswith("pickup") and tq == hq:
+        # local ferrier for this quadrant's shed corner
+        base -= shed_penalty
+    return base
+
+
+def zone_assignment(units, tasks, home_quadrants, quadrant_of,
+                    zone_penalty=6, shed_penalty=4):
+    """Minimum-cost assignment under the zone cost (see ``zone_task_cost``)."""
+    def cost_fn(i, j):
+        return zone_task_cost(i, units[i], tasks[j], home_quadrants,
+                              quadrant_of, zone_penalty, shed_penalty)
+    return hungarian_assignment(units, tasks, cost_fn=cost_fn)
+
+
 def greedy_assignment(units, tasks):
     """Sequential constrained nearest-task baseline."""
     available = set(range(len(tasks)))
@@ -40,8 +100,12 @@ def greedy_assignment(units, tasks):
     return assigned
 
 
-def hungarian_assignment(units, tasks):
-    """Minimum-cost assignment with explicit PASS columns, O(U^2*(T+U))."""
+def hungarian_assignment(units, tasks, cost_fn=None):
+    """Minimum-cost assignment with explicit PASS columns, O(U^2*(T+U)).
+
+    ``cost_fn(i, j)`` overrides the default ``task_cost`` (used by the zone
+    routing mode to fold in quadrant / shed-affinity penalties).
+    """
     n = len(units)
     if n == 0:
         return []
@@ -51,6 +115,8 @@ def hungarian_assignment(units, tasks):
     def cost(i, j):
         if j >= real:
             return PASS_COST
+        if cost_fn is not None:
+            return cost_fn(i, j)
         return task_cost(i, units[i], tasks[j])
 
     u = [0] * (n + 1)
@@ -102,7 +168,11 @@ def hungarian_assignment(units, tasks):
     return assigned
 
 
-def assign(units, tasks, mode):
+def assign(units, tasks, mode, zone_params=None):
     if mode == "hungarian":
         return hungarian_assignment(units, tasks)
+    if mode == "zone":
+        if zone_params is None:
+            return hungarian_assignment(units, tasks)
+        return zone_assignment(units, tasks, **zone_params)
     return greedy_assignment(units, tasks)

@@ -20,6 +20,10 @@
     "meta_control": {
       "lead_frac_safe": 0.25,
       "lag_frac_risk": -0.1
+    },
+    "route_zone": {
+      "zone_penalty": 6,
+      "shed_penalty": 4
     }
   },
   "_note": "All layers default OFF. The layers are implemented and OPPONENT-GATED / CONFIDENCE-GATED (L2 throttles only when the OPPONENT drives the shared glut; L3 acts only when OpponentTracker.confidence()['WHEAT'] >= confidence_threshold; L4 only when opp_money is observable). Promotion requires the BLUEPRINT double gate (mean+min non-regression on the frozen replay pool), recorded under src/agent/experiments/results/d_track_gate.json. IMPORTANT: the double gate (even with opponent-gating) shows all three layers REGRESS absolute reward on the frozen pool (market_impact -11.5k/-10.4k, e6_consumer -4.0k/-15.2k, meta_control -13.7k/-20.6k vs their own baseline), so they remain OFF. NOTE: the double gate optimizes absolute reward; the real promotion criterion is paired WIN RATE vs a representative opponent library (frozen pool is only 6 games). See MODELING §6.4 / BLUEPRINT §3 / AC-D."

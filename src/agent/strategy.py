@@ -45,7 +45,7 @@ DEFAULTS = {
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
-ROUTING_MODES = ("legacy", "greedy", "hungarian")
+ROUTING_MODES = ("legacy", "greedy", "hungarian", "zone")
 
 # Per-layer tunables. These are the conservative starting points used by the
 # promotion gates; they are NOT the final promoted values (those land in
@@ -81,6 +81,19 @@ PARAM_DEFAULTS = {
         # Money lag below which we take more risk: push a higher-value crop mix
         # and one extra land when affordable.
         "lag_frac_risk": -0.10,
+    },
+    # ROUTE-ZONE-001: cross-turn quadrant zones + shed-entry affinity. OFF by
+    # default; promoted only after the pool gate shows reward + work_share
+    # improvement WITHOUT a move_share regression (Manhattan drop alone is not
+    # sufficient evidence per BLUEPRINT §16.6).
+    "route_zone": {
+        # Extra assignment cost for a task outside the unit's home quadrant.
+        # ~ one quadrant crossing; large enough to keep hands in-zone, small
+        # enough to overflow when a quadrant has no work.
+        "zone_penalty": 6,
+        # Discount for the unit homed in a shed corner's quadrant on shed
+        # pickup tasks (each quadrant ferries its own load).
+        "shed_penalty": 4,
     },
 }
 
@@ -178,6 +191,11 @@ def params(layer, path=None):
 
 def routing_mode(path=None):
     return load(path).get("routing_mode", DEFAULT_ROUTING_MODE)
+
+
+def route_zone_params(path=None):
+    """Tunables for the ``zone`` routing mode (ROUTE-ZONE-001)."""
+    return dict(load(path).get("params", {}).get("route_zone", {}))
 
 
 @contextmanager

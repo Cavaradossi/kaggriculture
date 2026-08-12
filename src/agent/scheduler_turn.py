@@ -3,7 +3,9 @@ from src.agent.constants import (CROPS, ANIMALS, ANIMAL_COST, SHED_CAPACITY,
                                  is_production_day, is_fertilizer_day,
                                  ripening_window)
 from src.agent.routing import assign
+from src.agent.routing import unit_home_quadrant
 from src.agent.strategy import routing_mode as strategy_routing_mode
+from src.agent.strategy import route_zone_params
 
 
 
@@ -676,8 +678,19 @@ def build_turn_actions(state, plan, routing_mode=None):
     pickup_batch = max(1, (placed + max(1, len(units)) - 1) // max(1, len(units)))
     mode = routing_mode or plan.get("routing_mode") or strategy_routing_mode()
     tasks = [] if mode == "legacy" else _routing_tasks(state, plan, budget)
+    zone_params = None
+    if mode == "zone":
+        rp = route_zone_params()
+        unlocked = state.farm.get("unlocked_quadrants", ["NW"])
+        zone_params = {
+            "home_quadrants": [unit_home_quadrant(i, unlocked)
+                               for i in range(len(units))],
+            "quadrant_of": state.quadrant_of,
+            "zone_penalty": int(rp.get("zone_penalty", 6)),
+            "shed_penalty": int(rp.get("shed_penalty", 4)),
+        }
     assignment = ([None] * len(units) if mode == "legacy"
-                  else assign(units, tasks, mode))
+                  else assign(units, tasks, mode, zone_params))
     return [_unit_action(pos, state, plan, claimed, budget, idx,
                          tasks[assignment[idx]] if assignment[idx] is not None else None,
                          acted, pickup_batch)

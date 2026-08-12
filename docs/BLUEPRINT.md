@@ -347,7 +347,7 @@ tests/
 - [ ] E5 二次实现：在扩张田专用多回合任务、运输和分品销售完成后，重新做 cap1/2 paired reactive A/B；当前 cap1 是生产默认，不是对双扩地价值的理论否定。
 - [ ] E5-OPTION-002：按最新 live 有向状态包实现阶段化 cap2 bundle，而不是再改静态 land cap。precondition 至少包含 day/cash/crew/herd/现有作物；action 同时提交 BUY_LAND、SW STRAWBERRY cohort、辖区和维护预算；termination 为 CROPS_60 或种植 deadline；fallback 必须在现金/劳动不足时回到 cap1。先做 seed 0..4 因子筛选，再按独立 seed cluster 对 `55459330` champion lock 双座位门禁。输入证据：`replay_catalog/references/live-gap-cap2-review.json`。
   - **状态（2026-08-13）**：扩地子集脚手架已实现且 cap1 字节级安全，但 `tools/winrate_gate.py --mode pool` 严格门禁判定 `WORSE`（2 象限 mean −12.7k / 3 象限 mean −28.6k vs cap1 基线）。门禁 `WORSE` 为有缺陷 bundle 产物（草莓 cap 误放大到 27 + 现金塌缩时点 + 缺失跨回合辖区），非「核心经济不足以养活额外土地」；2026-08-13 复核已推翻「扩地方向错误」，须作联合 option（扩地+草莓前置+ROUTE-ZONE-001+crew 缩放）重做；当前仍**不晋级**（组件未齐且未以修正 bundle 重验）；详见 §16.6/§16.7。生产 `strategy.json` 保持 `staged_cap2: false`。**注：仅扩地子集真正落地，草莓 cohort / 跨回合辖区 / 维护预算 / 终止条件 / crew·herd 前置条件均未实现，故未以完整 bundle 形态测试。**
-- [ ] ROUTE-ZONE-001：给单位建立跨回合的象限辖区与 shed 入口亲和性，比较 production `work_share/move_share`、deadline miss、weed、harvest 和 reward；不得以 Manhattan 距离下降单独晋级。
+- [x] ROUTE-ZONE-001：给单位建立跨回合的象限辖区与 shed 入口亲和性，比较 production `work_share/move_share`、deadline miss、weed、harvest 和 reward；不得以 Manhattan 距离下降单独晋级。**状态（2026-08-13 实测，未晋级）**：象限辖区机制已实现（`routing.py` `zone_assignment` + `unit_home_quadrant`，`strategy.routing_mode="zone"` 默认 OFF，1-land 时与 `hungarian` 字节级一致）。但干净 A/B（每局独立子进程，排除 `_WINNER_CACHE`/`_CACHE` 跨局泄漏）显示它**未达成 §16.6 假设的 33%/51%→47%/46% shift**：`zone`(pen6) 在 cap2 板 move_share 仅 −1.2pp、work_share +0.9pp、reward +705（seed0 −2565/seed1 −650/seed2 +5332，即 2/3 seed 回退）；`pen>=10` 明显更差（cap2 −3454，move_share 反升）。精英池 `winrate_gate --mode pool` 严格门禁判 **WORSE（24/24 全负，mean 77193，Wilson [0,0.243]）**——`pass` 对手下看似中性只是因为对手不争夺棋盘。结论：单位索引→象限辖区的 zoning 不足以修复 work/move 缺口，须改从未实现的「种植簇空间布局」或 E5 联合 option 的其它组件切入；zone 维持 OFF，不得晋级。证据 `replay_catalog/references/route-zone-{cap1,cap2,pool-zone}.json`。详见 §16.8。
 - [ ] Hybrid option extraction：从动态 replay 检测扩地、扩群、种植 cohort、销售与清算变点，输出带 `precondition/target/reserve/task bundle/termination/fallback/provenance` 的候选；“七阶段”仅为假设，不作为固定 schema。
 - [ ] Offline OR plan compiler：先对第二块新地建立日级 CP-SAT/DP + 回合级容量可行性 oracle，编译少量 archetype；ONLINE 仅阶段识别、查表、Hungarian 与局部 fallback。产物未通过 strict paired gate 前不改生产 cap。
 - [x] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记（`src/agent/experiments/prereg/e6_opp.json`：coverage_lower_bound=0.8、width_narrowing_factor=0.5、p99_update_budget_ms=1.0）
@@ -508,5 +508,54 @@ day10 LAND_3）+ 草莓 cohort + 辖区 + crew 缩放」展开，用 `winrate_ga
 天花板，E5-OPTION-002 须作**联合 option**（扩地+草莓前置+ROUTE-ZONE-001+crew 缩放）重做。
 **治理教训**：BLUEPRINT 结论须与 `MODELING.md`/证据 JSON 交叉校验，门禁 `WORSE` 须先排除
 实现缺陷再下方向性结论。
+
+### 16.8 ROUTE-ZONE-001 实测（2026-08-13）：辖区机制实现，但未达 throughput 目标，门禁 WORSE
+
+**做了什么**：按 §16.6 的 ROUTE-ZONE-001 规格实现了「跨回合象限辖区 + shed 入口亲和性」：
+- `src/agent/routing.py`：新增 `unit_home_quadrant`（按**稳定单位索引** round-robin 映射到家象限，
+  不随每帧位置抖动 → 单位跨回合停留辖区）、`zone_task_cost`（辖区外任务 +`zone_penalty`、
+  shed 取货任务给同象限单位 −`shed_penalty`）、`zone_assignment`，并让 `hungarian_assignment`
+  接受可选 `cost_fn`、`assign` 接受 `mode="zone"`。
+- `src/agent/strategy.py`：`ROUTING_MODES` 加入 `"zone"`，新增 `route_zone_params`
+  （`zone_penalty=6`/`shed_penalty=4`，默认 OFF）；`src/agent/params/strategy.json` 仅加 `route_zone`
+  参数块，**`routing_mode` 保持 `hungarian`**。
+- `src/agent/scheduler_turn.build_turn_actions`：`mode=="zone"` 时按 `unlocked_quadrants` 计算
+  `home_quadrants` 并传入 `assign`。**1-land（仅 NW）时所有单位家象限同为 NW，zone penalty 永不触发，
+  故 zone 与 hungarian 字节级一致 → cap1 生产路径零影响**（已用 `assign(...,"hungarian")==
+  assign(...,"zone",...)` 单测验证）。
+
+**测量（关键：先发现并修掉了 in-process 跨局缓存泄漏）**：首版 A/B 在单进程内循环跑多局，
+`planner_day._WINNER_CACHE` 与 `strategy._CACHE` 在局间泄漏，导致 cap2 配置数字失真（zone_p6+cap2
+一度与 cap1 完全相同）。改为 `tools/_route_zone_game.py` **每局独立子进程** + `tools/route_zone_ab.py`
+聚合，数字才可信。证据 `replay_catalog/references/route-zone-cap1.json`（默认 2 象限）、
+`route-zone-cap2.json`（staged_cap2 3 象限）、`route-zone-pool-zone.json`（精英池）。
+
+| 配置 | reward Δ vs hungarian | work_share | move_share | idle | 备注 |
+|---|---|---|---|---|---|
+| 默认板 zone(pen6) | +2161（seed0 −682） | −0.6pp | −0.9pp | +1.5pp | 中性偏正、seed0 回退 |
+| 默认板 zone_p10 | −3115 | +0.3pp | **+1.0pp** | −1.4pp | 明显更差 |
+| cap2 板 zone(pen6) | +705（seed0 −2565/seed1 −650/seed2 +5332） | +0.9pp | −1.2pp | +0.3pp | 中性、2/3 seed 回退 |
+| cap2 板 zone_p10 | −3454 | +0.9pp | −0.6pp | −0.3pp | 明显更差 |
+
+**精英池严格门禁（`winrate_gate --mode pool`，临时翻 `routing_mode=zone` 跑完即还原）**：
+`games=24 wins=0 losses=24`，clustered `0/12`，Wilson `[0.000,0.243]`，mean 77193 / min 60074，
+**VERDICT=WORSE**。即 zoning 在真实对手下 24 局全负——`pass` 对手下的「中性」只是对手不争夺棋盘的假象。
+
+**结论（推翻 §16.6 的隐含假设）**：§16.6/§16.7 把 `work/move 33%/51%→47%/46%` 的「**次要**效率缺口」
+归因于「跨回合象限辖区」，实测**不支持**该归因——单位索引→象限辖区的 zoning 在 cap2 板上仅把
+move_share 降 ~1pp、work_share 几乎不动，且对真实对手严格更差。根因：匈牙利每回合已按当前位置做
+最优指派，加入辖区约束只能**覆盖**最优指派、抬高总行走（pen≥10 时 move_share 反升），跨回合持续性
+能榨出的 travel 节省本就极小（~1pp 即天花板）。真正 33%/51%→47%/46% 的缺口极可能来自**种植簇的
+空间布局**（把同批作物种在相邻格、让单位在少数相邻格内连浇），而非路由辖区；或本就是 E5 联合 option
+里「land+crew 缩放+时点」的副产物，而非独立杠杆。
+
+**处置**：ROUTE-ZONE-001 机制保留为 OFF 实验（`routing_mode="zone"` 可经 `temporary_overrides` 复测），
+**不晋级**生产；`strategy.json` 维持 `routing_mode="hungarian"`、`staged_cap2=false`。下一步若再攻
+throughput 缺口，应从「种植簇空间布局」或补齐 E5 联合 option 的 crew 缩放/SW 草莓 cohort 入手，而非
+强化路由辖区。
+
+**D14（ROUTE-ZONE-001 文档—证据漂移）**：§16.6 写「须配合…跨回合辖区（ROUTE-ZONE-001）修复
+work/move 33%/51%→47%/46% 的次要效率缺口」——实测 zoning 未达成该 shift（见上表），属文档对机制杠杆的
+过度归因。治理教训同 D13：方向性结论须以干净 A/B + 严格门禁为据，不得仅凭因子筛选的标签式归因。
 
 
