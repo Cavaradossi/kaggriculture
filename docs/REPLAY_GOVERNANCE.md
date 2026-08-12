@@ -23,10 +23,11 @@ replay/
   submissions/<submission-id>/episodes/*.json   # CLI 下载的原始对局
   submissions/<submission-id>/logs/*            # 可选 agent logs
   reference/top/*.json                          # 手工选择的高分对局
+  reference/top-live/episodes/*.json            # 动态 Top-N 累计原始对局
   reference/frozen-pool/*.json                  # 测试使用的压力池来源
 replay_catalog/
   submissions/<submission-id>.json              # tracked 派生 manifest
-  references/{top-manual,frozen-pool}.json
+  references/{top-manual,top-live,top-live-branches,frozen-pool}.json
 ```
 
 原始文件可能达到数百 MB，不进入 Git。catalog 记录 episode ID、seed、队伍、
@@ -69,6 +70,24 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
 元数据漂移、重复 ID、损坏 JSON、合法 raw 未入 catalog 都必须阻断。审计通过
 后，才能用 `build_replay_pool.py` 生成压缩、版本化的开放环测试夹具。
 
+动态 Top-N 快照与分支分析：
+
+```text
+.venv/bin/python tools/sync_top_replays.py --top 10 --episodes-per-team 3
+.venv/bin/python tools/analyze_top_branches.py \
+  --output replay_catalog/references/top-live-branches.json
+.venv/bin/python tools/replay_catalog.py audit \
+  replay_catalog/references/top-live.json \
+  --raw-root replay/reference/top-live/episodes
+```
+
+同步器必须按 leaderboard `teamId` 查询 active submissions，并优先选择分数与榜单
+快照匹配的 submission；最新上传不等于当前榜单版本。每队选择最近 completed public
+episodes，直赛 replay 只存一份，队伍 seat 放在 selection 记录中。manifest 的
+`leaderboard` 是当前选择集，`episodes` 是累计已采集集；榜单滚动不得让旧证据变成
+uncataloged raw。分析器同时比较逐字动作和去坐标宏动作，49/96/161/213 只是聚类与
+变点观察点，不是预设策略阶段。
+
 ## 留存与复核
 
 不建议机械地只保留最近一次 submission：Evaluation 只跟踪最近两次，保留
@@ -102,3 +121,12 @@ raw 变化后必须重建并审查 diff，不得手改 episode record 掩盖变�
 `55413748` 曾记录 25 局真实匹配：13/25 胜，平均余额 56,733。三局手工
 高分样本中，所有 70k–102k 高分座位都达到 3 象限，第一、第二块新地通常约在
 day 6/day 10 解锁。这足以要求重测 cap2，但不能直接授权修改生产上限。
+
+## 2026-08-12 动态 Top-10 快照
+
+真源为 `replay_catalog/references/top-live.json`，采集时间以其 `captured_at` 为准；
+`top-live-branches.json` 由同一选择集再生。该快照覆盖 10 队、30 条当前顶尖座位序列，
+catalog 累计 29 个去重 replay，hash audit 已通过。混合全部策略时公共逐字前缀只有
+step 0，0–48 两两逐字相似率中位数 12.2%；这否定“当前 Top-10 统一使用同一 49 步”，
+但前缀哈希显示多个内部稳定策略簇。30/30 座位均至少达到 3 象限，28 条为 3 象限、
+2 条为 4 象限；这是双扩地的强观察证据，不是直接修改 production cap 的授权。

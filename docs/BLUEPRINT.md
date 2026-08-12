@@ -60,7 +60,7 @@ observation
 | 对手区间追踪 | ✅ 生成更新规则/残差阈值/状态机参数 | ⚠ 每回合常数级增量更新（依赖本局实时公开状态与市场变化） |
 | 粒子 belief / 在线 MPC / MCTS / 重新拟合 / 全历史回放 | ❌ | ❌ 整删 |
 
-- **交互层战略层（L2/L3/L4）的晋级纪律（对齐 MODELING §6.4）**：这三个可选战略层（`market_impact` / `e6_consumer` / `meta_controller`）由 `src/agent/strategy.py` 的正交特性开关控制，**全部默认 `false`**，与 degrade 阶梯（§3 固定四 rung，顺序由测试钉死）严格分离。它们服务于"配对胜率"而非"绝对收益"；设计上均为**对手门控 / 置信门控**（L2 只在对手倒货时限我方卖出、L3 只在 `OpponentTracker.confidence()` 高于阈值时行动、L4 只在可观测 `opp_money` 时进入 risk 档），以免对未知对手施加 blanket 启发式而回归。晋级前必须满足 BLUEPRINT 双门禁（冻结池上 mean **且** min 非回归、无崩溃），证据落在 `src/agent/experiments/results/`。**门禁目标声明**：`tools/run_replay_pool.py` 双门禁优化的是"绝对收益"非回归，而真实赛事目标是 Bradley-Terry 配对胜率，二者正相关但不等价；冻结池仅 6 局，不足以单独作为胜率判据。因此双门禁仅作**回归屏**，真正的晋级判据是以代表性对手库跑 head-to-head 胜率。任何把某层从 `false` 翻成 `true` 的提交，都必须在 PR/commit 中附带该胜率证据，否则退回。
+- **交互层战略层（L2/L3/L4）的晋级纪律（对齐 MODELING §6.4）**：三个可选战略层默认 `false`。E6 曾以统计不显著的 8/8/8 结果临时上线，但线上 score 713.3 低于 Hungarian champion 780.3，现已回退为 challenger/off。任何层从 `false` 翻成 `true`，必须在代表性对手库达到 `STRICTLY_BETTER`，不能再以 `INCONCLUSIVE` 晋级。
 
 ## 4. 目录结构
 
@@ -336,6 +336,9 @@ tests/
 - [x] E4 后（closed 2026-08-11）：`1 cow + 4 sheep` 已经 quota 重建并进入 crop 共用的逐回合 cash/task/feed/fertilizer/product 时间线；972 候选中 33 feasible，动物候选胜出。路线 geometry、weed、实际商店仍显式 uncertain，名义余额不当 live reward 预测。
 - [x] E5 后（closed 2026-08-11）：cap 0/1 × 10 seeds × 玩家换位 × reactive cap-1 champion 共 40 局；cap1 平均 reward +1,029.2、margin +1,873.75，生产上限固定为 1。
 - [x] replay 治理（2026-08-11）：原始数据迁移到 `replay/{submissions,reference}`，tracked catalog 记录 hash/seat/lineage/land/峰值指标；build/audit/sync 对缺失、未编目、重复、损坏和 drift fail-closed。
+- [x] 动态 Top-10 治理（2026-08-12）：leaderboard `teamId` → 与榜单分数匹配的 active submission → 每队最近 3 个 public episode；10 队/30 座位/29 个累计去重 replay，tracked snapshot + hash catalog + 49/96/161/213 前缀聚类。不得用最新上传替代当前榜单版本。
 - [ ] E5 二次实现：在扩张田专用多回合任务、运输和分品销售完成后，重新做 cap1/2 paired reactive A/B；当前 cap1 是生产默认，不是对双扩地价值的理论否定。
+- [ ] Hybrid option extraction：从动态 replay 检测扩地、扩群、种植 cohort、销售与清算变点，输出带 `precondition/target/reserve/task bundle/termination/fallback/provenance` 的候选；“七阶段”仅为假设，不作为固定 schema。
+- [ ] Offline OR plan compiler：先对第二块新地建立日级 CP-SAT/DP + 回合级容量可行性 oracle，编译少量 archetype；ONLINE 仅阶段识别、查表、Hungarian 与局部 fallback。产物未通过 strict paired gate 前不改生产 cap。
 - [x] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记（`src/agent/experiments/prereg/e6_opp.json`：coverage_lower_bound=0.8、width_narrowing_factor=0.5、p99_update_budget_ms=1.0）
 - [x] E6 后（ablation closed 2026-08-11）：日界窗口消费链已修复并完成 84 局开关/阈值/切换量消融。`12/*` 与 off 无可观测差异，`6/5` 对压力 replay 有 seed-dependent 正负结果，未过晋级门禁；tracker 保留，消费者默认关闭。

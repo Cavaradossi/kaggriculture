@@ -212,6 +212,14 @@ $$
 
 最终 cap1/2 配对实验使用 5 seeds、双座位和 reactive cap-1 champion。cap1/cap2 mean reward 为 53,970.4/42,896.0，min 为 34,049/22,163；cap2 峰值作物由 38.4 提高到 55.9，并按 day 8/day 10–11 分阶段买到两块新地，但产出未被路线和销售变现。因此 `ANIMAL_MAX_EXTRA_LAND=1` 仍是生产默认。三局 70k–102k 顶尖 replay 的高分座位均在约 day 6/day 10 达到 3 象限，说明双扩地仍是 reopened 研究方向，而非已被理论否定。类似地，replay 形状的 day5–11 快速扩群与旧 target 直接对打虽平均 +2,066.9，但只有 5/10 胜且最差 −2,673，故当前理论不能把“顶尖时点”直接变成无条件线上规则。structure commitment 修复后的当前 seed0 对 PASS golden 为 69,723，旧 80,825 仅作历史快照。
 
+latest-2 败局复盘进一步定位了容量约束。`55438265` 败局对手平均达到 2.88 象限、
+峰值作物 51.2，我方为 38.2；`55445472` 败局对手为 2.86 象限、46.6，我方为
+38.1，而该版本胜局对手仅为 2.29 象限、29.7。两象限 50 格扣除约 13 个动物结构和
+shed 通路后，37–39 作物格是当前 archetype 的物理上限。条件化 day12/cash≥8000
+cap2 候选虽买到并种上第二块新地，对 champion 24 局仍为 10/4/10，mean 58,387、
+min 37,944；限制峰值约 50 的版本 mean 58,740、min 32,555，均被 strict gate 拒绝。
+因此根因不是“没有 BUY_LAND”，而是资本目标、扩张田任务、运输与吸收没有形成联合 option。
+
 ### 3.5 Wheat、动物与 fertilizer
 
 状态：Wheat 价格公式为 `ledger-derived`；`CAP_ANIMAL_ECONOMY` / `CAP_FEED_COST` / `CAP_HARVEST_GRANULARITY` 已在 pin 后 wheel 下 `version_specific`（哈希匹配即可消费），动物账本行已按实测口径重建为 `ledger-derived`（见 `ledger/animal.py`）。单 farmer goose 仍是负例；当前默认改为经公共高分回放验证的 `1 cow + 4 sheep` 瞬态启动 archetype，不能再用 goose 稳态 ROI 代表整个动物策略空间。
@@ -322,6 +330,14 @@ day 0 近乎满额投入 -> day 1 收集 5 fertilizer -> day 2 先卖后买恢�
 这一路径的价值来自“短期联产品融资 + 延迟动物产品 + 作物/饲料协同”，不是把 5 头动物的稳态毛值相加。候选可行性必须检查：day 0 每个订单前缀不透支、day 1 即使不 FEED 动物也不会逃逸、day 2 必须在第二个未喂日结束前补粮、fertilizer 已经由背包入 shed 才可出售。任一条件失败都剪枝。
 
 证据集为公共 episodes `91566965/91566966/91569740/91600096`；其中 `91600096` 是 GiovanniCR 对 THUNDER THUNDER 的高分直接对局（终局 79,620 / 88,223），双方前 49 个可执行动作逐字一致，冻结前缀 SHA-256 为 `398956f2...f9baa`。固定 book 只覆盖经验证的融资桥，之后必须回到观测驱动调度，不能把整局 replay 当作跨 seed 的开环策略。
+
+2026-08-12 动态 Top-10 的 30 条座位序列显示，历史 THUNDER book 仍是一个活跃策略
+簇，但不是榜单公共开局：混合全部队伍的公共逐字前缀仅 step 0。THUNDER 两条序列
+仍与旧 book 前 96 步完全一致，并分别到 step 129/162 才分歧，另一条却在 step 3
+分歧；同队三局中也同时存在 Suda 720 步一致和 Kaito/Nikita 约 step 2 即分支的形态。
+粗状态签名的 1,673 个重复状态中，宏动作分支数 1/2/3/4 分别为 1,433/213/23/4。
+这支持“有限 option/状态机”作为可检验假设，但不能宣称 IF/ELSE 已穷尽；签名尚未完整
+表达空间任务、单位角色、市场轨迹和资本目标。固定 book 不扩展到 96/161/213。
 
 另建 6 场压缩动作池 `91537595/91542164/91600096/91603791/91614855/91620377`，均为 1.32.6、`DONE/DONE` 且双方终局余额至少 69,096；前三场覆盖当时榜一/榜二/榜三互相直赛。每场记录 action SHA-256，原始 159MB+ replay 留在 gitignored `replay/`，版本库只存约 83KB gzip 动作与可读 manifest。该池用于复现市场/任务压力，不是原 agent 可执行代码：反事实局面下动作不会响应新状态，E5 实验中开放环对手甚至得到 100k–180k，故不得把它的胜负或余额当作真实高分 opponent oracle。
 
@@ -651,9 +667,10 @@ head-to-head 缺口，而非在 L2/L3/L4 交互层上继续加力（其门禁全
   严谨判定：候选用 `ROOT/main.py`，对手用 `--opponent` 指向的 worktree `main.py`。
 - `--baseline-json F`：与上一轮提交的结果比对 mean/min + 胜率，输出 delta。
 - `--out-json F`：把本轮结果落盘，作为下一轮提交的 `--baseline-json`。
-- 判定：`ci_low > 0.5` 且 mean 不回归 → `STRICTLY_BETTER`；否则 `INCONCLUSIVE` /
-  `WORSE`（INCONCLUSIVE 且 mean 不回归 → 视为"可提交/安全"）。`--require-better`
-  可让非严格更优时非零退出，用于提交门禁。
+- 判定：平局按半胜计入 paired score；`ci_low > 0.5` 且 mean、min、崩溃率均不回归 →
+  `STRICTLY_BETTER`。否则为 `INCONCLUSIVE` 或 `WORSE`；`INCONCLUSIVE` 只能保留为
+  challenger，不能替换 champion 或污染 latest-2。严格模式现在是默认行为；仅离线研究可用
+  `--allow-inconclusive`。
 
 **回归复盘（55430463 略逊于 55422258）**：线上 `55430463=680.2` < `55422258=692.8`
 （`kaggle competitions submissions -c kaggriculture` 实证）。但冠军头对头门禁显示
@@ -679,7 +696,7 @@ cost = `rank*1000 + manhattan_distance`，见 `routing.py`）。注意原
 - `winrate_hungarian_cap1_vs_champion.json` — **交付配置**（Hungarian + cap1 + SELL_CAP16）：
   8 胜 / 8 平 / 8 负（head-to-head 平局 → 无 BT 回归），mean 余额 **64,165** vs 冠军
   58,043（**+6,122**），min 45,690，0 崩溃；Wilson 95% = [0.28, 0.72] →
-  `INCONCLUSIVE`（= 可提交，mean 不回归）。
+  `INCONCLUSIVE`（仅 challenger 研究，不得替换 champion；线上回归说明该证据不足）。
 - `winrate_hungarian_cap1_pool.json` — 冻结强池（6 场顶级公开 replay：Ezzzzzekki /
   THUNDER THUNDER / GiovanniCR / Dmitry Belan 等）：0/24 负，mean 70,856.7
   （vs 旧基线 56,278.8，+14,577.9）。该池**只含顶级对手**，故 0/24 仅说明我们对
@@ -967,3 +984,27 @@ shed 损失和胜负区间共同判断。由于对手抽样、在线更新和重
 - **Stackelberg/MPEC**：仅用于离线小规模分析。
 
 上线顺序为：最短路/匹配 → 小窗口网络流或滚动 DP → 离线 CP-SAT/模拟退火 → terminal-value 学习/PSRO。任何在线方法都必须保留确定性超时、cached plan 和 safety；蚁群、整局 MCTS、端到端 RL 不进入当前 submission 热路径。
+
+### D.1 Mechanistic Imitation 与离线计划编译
+
+2026-08-12 动态 Top-10 样本显示，不存在覆盖全部榜首队伍的 49 步公共脚本，但存在
+队内长前缀和跨队策略簇；同时 30/30 顶尖座位均至少买两块新地。研究对象因此从
+“复制动作”改为“恢复生成动作的 option 与阶段状态”。Top-down 只负责提出
+`precondition/target/reserve/task bundle/termination/fallback` 候选；Bottom-up
+账本、官方环境差分和 paired A/B 负责证伪。固定 opening book 不扩展到 96/161/213，
+这些边界仅作为聚类与变点观察点。
+
+OR 求解器作为**离线计划编译器**：CP-SAT/MILP/DP/时间扩展网络联合搜索土地时点、
+动物与作物目标、hand、现金储备、销售窗口和任务容量，输出少量带来源与适用条件的
+archetype。ONLINE 只执行阶段识别、宏任务查表、Hungarian 分配和局部恢复；禁止每回合
+全局 MILP、整局 MCTS、网络或跨 episode 写盘。首个目标不是最大化模型内收益，而是
+为第二块新地生成一个可执行的运输/种植/销售 bundle，并在 strict gate 中击败 champion。
+
+此前提出的“融资、填充、第一次扩地、第二轮扩张、第二次扩地、中期维护、终局清算”
+七段仅是 replay 宏事件的研究分解，不是真实隐状态或固定 schema。option 候选统一记录
+`precondition/target/resource_reserve/task_bundle/termination/fallback/provenance`，
+阶段数由事件检测、变点和反事实验证决定。Top-down 负责发现候选，Bottom-up 负责证伪。
+
+排行榜可视为多个启发式搜索器共享信息后的群体搜索，但复制和同质化可能使全体停在局部
+最优。保留独立 exploration lane，至少搜索少动物高作物、不同扩地时点、四象限和不同
+市场品类；主流 replay 共识只能生成假设，不能证明全局最优。

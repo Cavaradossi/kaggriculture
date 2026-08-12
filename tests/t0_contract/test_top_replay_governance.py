@@ -1,0 +1,38 @@
+from tools.sync_top_replays import csv_rows, select_episodes, select_submission
+
+
+def test_csv_rows_ignores_cli_pagination_notice():
+    output = "Next Page Token = opaque\nteamId,teamName,score\n12,alpha,3.0\n"
+    assert csv_rows(output, "teamId") == [
+        {"teamId": "12", "teamName": "alpha", "score": "3.0"}
+    ]
+
+
+def test_select_submission_matches_leaderboard_not_latest_upload():
+    rows = [
+        {"id": "2", "dateSubmitted": "2026-08-12", "publicScore": "2600.0"},
+        {"id": "1", "dateSubmitted": "2026-08-11", "publicScore": "3100.0"},
+    ]
+    assert select_submission(rows, 3100.0)["id"] == "1"
+
+
+def test_select_submission_uses_best_active_as_score_fallback():
+    rows = [
+        {"id": "2", "dateSubmitted": "2026-08-12", "publicScore": "2900.0"},
+        {"id": "1", "dateSubmitted": "2026-08-11", "publicScore": "3100.0"},
+    ]
+    assert select_submission(rows, 3100.1)["id"] == "1"
+
+
+def test_select_episodes_uses_latest_completed_public_only():
+    rows = [
+        {"id": "4", "endTime": "2026-08-12T04:00", "state": "EpisodeState.COMPLETED",
+         "type": "EpisodeType.EPISODE_TYPE_VALIDATION"},
+        {"id": "3", "endTime": "2026-08-12T03:00", "state": "EpisodeState.COMPLETED",
+         "type": "EpisodeType.EPISODE_TYPE_PUBLIC"},
+        {"id": "2", "endTime": "2026-08-12T02:00", "state": "EpisodeState.ERRORED",
+         "type": "EpisodeType.EPISODE_TYPE_PUBLIC"},
+        {"id": "1", "endTime": "2026-08-12T01:00", "state": "EpisodeState.COMPLETED",
+         "type": "EpisodeType.EPISODE_TYPE_PUBLIC"},
+    ]
+    assert [row["id"] for row in select_episodes(rows, 2)] == ["3", "1"]

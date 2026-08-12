@@ -8,6 +8,13 @@
 - `tools/*` 离线工具（不进提交包）：除出包/门禁/冒烟/性能工具外，`evaluate_e4.py`/`evaluate_e5.py`/`evaluate_e6.py`/`evaluate_routing*.py` 生成版本化实验结果，`build_replay_pool.py` 生成压缩公开回放池
 - `tests/t0..t6_*` 七层测试（数量以最近一次全量验收为准）
 
+## 文档归属
+- 文档基座只有 `COMPETITION_OVERVIEW.md`（稳定赛事事实）、`MODELING.md`（机制、证据与研究结论）和 `BLUEPRINT.md`（实施状态、依赖与验收项）
+- `SUBMISSIONS.md` 只记录版本、实验和线上结果；`REPLAY_GOVERNANCE.md` 只定义 replay 来源、快照、留存与审计；`TESTING.md` / `SUBMIT_CHECKLIST.md` 只定义验证契约
+- `replay_catalog/` 与 `src/agent/experiments/results/` 是可再生、可审计证据，不是叙事文档
+- 禁止新增日期型 takeover/gap/review 临时报告。确需新文档时，必须先在 `BLUEPRINT.md` 定义 owner、单一职责、更新触发、生命周期、与现有真源的关系及退役条件
+- 新结论必须同时带证据路径和时间口径；动态榜单/分数不得写成永久事实
+
 ## 不可违反条款
 1. 提交边界：仅经根目录 `main.py` 调 `agent()`；禁绝对路径/侧车依赖
 2. 预算：`actTimeout=1s`、60s overage；禁线上重搜索/MCTS/大模型推理
