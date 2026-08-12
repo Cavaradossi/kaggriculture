@@ -47,13 +47,13 @@ def rotation_plan(submissions_today, limits, champion_id, candidate_id):
     Returns a dict: {next_role, recommend_id, blocked, reason, warn}.
     """
     num_today = int(submissions_today)
-    num_allowed = int(limits.get("numAllowedNow", 0))
-    if num_today >= num_allowed:
+    remaining = int(limits.get("numAllowedNow", 0))
+    if remaining <= 0:
         return {
             "next_role": None,
             "recommend_id": None,
             "blocked": True,
-            "reason": "daily submission limit reached (%d/%d)" % (num_today, num_allowed),
+            "reason": "no submissions currently allowed (used today=%d)" % num_today,
             "warn": None,
         }
     role = next_role(num_today)
@@ -113,7 +113,11 @@ def main(argv=None):
         if cli:
             limits.update({k: cli.get(k, limits[k]) for k in ("numToday", "numAllowedNow", "numTotal")})
             print("(read limits from Kaggle CLI)")
-    plan = rotation_plan(args.num_today, limits, args.champion_id, args.candidate_id)
+    # The CLI's numAllowedNow is the number of submissions REMAINING now, not
+    # the daily ceiling.  Use the CLI's numToday as well when --read-limits is
+    # selected so the slot role cannot drift from the real day state.
+    effective_today = int(limits.get("numToday", args.num_today))
+    plan = rotation_plan(effective_today, limits, args.champion_id, args.candidate_id)
     print(json.dumps(plan, indent=2))
     if plan["warn"]:
         print("WARNING:", plan["warn"])

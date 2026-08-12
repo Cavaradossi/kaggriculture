@@ -101,11 +101,18 @@ def test_next_role_negative_returns_none():
 
 
 def test_rotation_plan_blocks_when_limit_reached():
-    limits = {"numToday": 5, "numAllowedNow": 5, "numTotal": 30}
+    limits = {"numToday": 5, "numAllowedNow": 0, "numTotal": 30}
     r = rotation_plan(5, limits, champion_id="C", candidate_id="X")
     assert r["blocked"] is True
     assert r["next_role"] is None
     assert r["recommend_id"] is None
+
+
+def test_rotation_plan_treats_num_allowed_now_as_remaining_slots():
+    limits = {"numToday": 3, "numAllowedNow": 2, "numTotal": 30}
+    r = rotation_plan(3, limits, champion_id="CHAMP", candidate_id="CAND")
+    assert r["blocked"] is False
+    assert r["next_role"] == "champion"
 
 
 def test_rotation_plan_champion_slot_uses_champion_id():

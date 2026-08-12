@@ -33,15 +33,18 @@ Options
   --baseline-json F      compare against a stored result json.
   --out-json F           write this run's result for use as a future baseline.
   --no-mirror            run candidate only as seat 0 (skip the mirrored seat).
+  --allow-inconclusive   research-only escape hatch; an inconclusive candidate
+                         still cannot replace the champion.
 
 Verdict
 -------
   STRICTLY_BETTER  win-rate Wilson CI low > 0.5 AND mean non-regressed
   WORSE             win-rate Wilson CI high < 0.5 (or mean regressed vs baseline)
-  INCONCLUSIVE      otherwise (treat as "safe to submit" if mean non-regressed)
+  INCONCLUSIVE      otherwise; candidate may remain a challenger, but cannot
+                     replace the champion or be treated as an upgrade
 
-Exit code is 0; the verdict is informational. Use --require-better to make a
-non-STRICTLY_BETTER result exit non-zero (for a submit gate).
+Strict submit-gate semantics are the default: anything except STRICTLY_BETTER
+exits non-zero. Use --allow-inconclusive only for challenger research runs.
 """
 import argparse
 import json
@@ -71,6 +74,30 @@ def wilson_ci(k, n, z=1.96):
     return (max(0.0, center - margin), min(1.0, center + margin))
 
 
+def classify_verdict(ci_low, ci_high, mean_reward, min_reward, crashes,
+                     baseline=None):
+    """Return the promotion verdict under the champion/challenger contract.
+
+    A candidate is an upgrade only when the paired score is significantly over
+    0.5 and both mean and lower-tail reward do not regress against the recorded
+    champion.  INCONCLUSIVE is never an upgrade.
+    """
+    if crashes:
+        return "WORSE (crash)"
+    if baseline:
+        bmean = baseline.get("mean_reward")
+        bmin = baseline.get("min_reward")
+        if bmean is not None and mean_reward < bmean:
+            return "WORSE (mean regressed)"
+        if bmin is not None and min_reward < bmin:
+            return "WORSE (min regressed)"
+    if ci_low > 0.5:
+        return "STRICTLY_BETTER"
+    if ci_high < 0.5:
+        return "WORSE"
+    return "INCONCLUSIVE"
+
+
 def run_game(opp, seed, candidate_first, candidate):
     set_run_mode(RunMode.LOCAL_DEV)
     reset_sessions()
@@ -93,7 +120,10 @@ def main():
     ap.add_argument("--baseline-json", default=None)
     ap.add_argument("--out-json", default=None)
     ap.add_argument("--no-mirror", action="store_true")
-    ap.add_argument("--require-better", action="store_true")
+    ap.add_argument("--require-better", action="store_true",
+                    help="deprecated compatibility alias; strict is the default")
+    ap.add_argument("--allow-inconclusive", action="store_true",
+                    help="research mode: do not fail on INCONCLUSIVE")
     args = ap.parse_args()
 
     if args.mode == "file" and not args.opponent:
@@ -130,8 +160,10 @@ def main():
     draws = sum(1 for _, cr, orr, _ in games if cr == orr)
     losses = sum(1 for _, cr, orr, _ in games if cr < orr)
     n = len(games)
-    wr_excl = wins / (wins + losses) if (wins + losses) else 0.0
-    ci_low, ci_high = wilson_ci(wins, wins + losses)
+    # Bradley-Terry treats a tie as information, so score it as half a win
+    # instead of dropping every draw from the statistical sample.
+    paired_score = (wins + 0.5 * draws) / n if n else 0.0
+    ci_low, ci_high = wilson_ci(wins + 0.5 * draws, n)
     mean_cand = sum(cr for _, cr, _, _ in games) / n if n else 0.0
     min_cand = min((cr for _, cr, _, _ in games), default=0.0)
     crashes = sum(1 for _, _, _, st in games if st != "DONE")
@@ -141,30 +173,27 @@ def main():
         print(f"{seed},{cr},{orr},{st}")
     print("---")
     print(f"games={n} wins={wins} draws={draws} losses={losses}")
-    print(f"paired_win_rate(excl draws)={wr_excl:.3f} "
+    print(f"paired_score(draw=0.5)={paired_score:.3f} "
           f"Wilson95%=[{ci_low:.3f},{ci_high:.3f}]")
     print(f"mean_cand={mean_cand:.1f} min_cand={min_cand:.1f} crashes={crashes}")
 
-    verdict = "INCONCLUSIVE"
-    if ci_low > 0.5:
-        verdict = "STRICTLY_BETTER"
-    elif ci_high < 0.5:
-        verdict = "WORSE"
+    baseline = None
 
     if args.baseline_json:
         with open(args.baseline_json) as f:
-            base = json.load(f)
-        bmean = base.get("mean_reward")
-        bmin = base.get("min_reward")
-        bwr = base.get("win_rate")
+            baseline = json.load(f)
+        bmean = baseline.get("mean_reward")
+        bmin = baseline.get("min_reward")
+        bwr = baseline.get("paired_score", baseline.get("win_rate"))
         if bmean is not None:
             print(f"baseline mean={bmean:.1f} delta_mean={mean_cand - bmean:+.1f}")
         if bmin is not None:
             print(f"baseline min={bmin:.1f} delta_min={min_cand - bmin:+.1f}")
         if bwr is not None:
-            print(f"baseline win_rate={bwr:.3f} delta_win_rate={wr_excl - bwr:+.3f}")
-        if bmean is not None and mean_cand < bmean:
-            verdict = "WORSE (mean regressed)"
+            print(f"baseline paired_score={bwr:.3f} delta={paired_score - bwr:+.3f}")
+
+    verdict = classify_verdict(ci_low, ci_high, mean_cand, min_cand,
+                               crashes, baseline)
 
     print(f"VERDICT={verdict}")
 
@@ -173,13 +202,15 @@ def main():
             json.dump({
                 "mode": args.mode,
                 "n": n, "wins": wins, "draws": draws, "losses": losses,
-                "win_rate": wr_excl, "ci_low": ci_low, "ci_high": ci_high,
+                "paired_score": paired_score, "win_rate": paired_score,
+                "ci_low": ci_low, "ci_high": ci_high,
                 "mean_reward": mean_cand, "min_reward": min_cand,
                 "crashes": crashes,
             }, f, indent=2)
         print(f"wrote {args.out_json}")
 
-    sys.exit(1 if (args.require_better and verdict != "STRICTLY_BETTER") else 0)
+    strict = not args.allow_inconclusive
+    sys.exit(1 if (strict and verdict != "STRICTLY_BETTER") else 0)
 
 
 if __name__ == "__main__":

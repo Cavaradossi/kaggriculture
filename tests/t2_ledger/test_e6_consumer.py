@@ -50,8 +50,7 @@ def test_shift_on_strong_buy_pressure_forced():
 
 
 def test_no_shift_when_flag_off_and_not_forced(monkeypatch):
-    # Explicitly disable the layer (production default is now ON); without force
-    # the plan is unchanged.
+    # Explicitly disable the layer; without force the plan is unchanged.
     import src.agent.e6_consumer as ec
     monkeypatch.setattr(ec, "strategy_is_enabled", lambda layer: False)
     plan = apply_production(_plan(), _intervals(buy=(50, 50)))
@@ -64,8 +63,7 @@ def test_sell_hold_on_opponent_dump_forced():
 
 
 def test_no_sell_hold_when_flag_off(monkeypatch):
-    # Explicitly disable the layer (production default is now ON); without force
-    # nothing is held.
+    # Explicitly disable the layer; without force nothing is held.
     import src.agent.e6_consumer as ec
     monkeypatch.setattr(ec, "strategy_is_enabled", lambda layer: False)
     held = sell_hold_products(_intervals(buy=(0, 0), sell=(50, 50)))
