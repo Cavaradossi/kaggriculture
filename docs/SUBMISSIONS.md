@@ -12,18 +12,20 @@
 
 > **历史口径说明**：首行中的 E4/E5/E6 `done` 是该次提交时的结论，后续经官方解释器差分和独立消融判定为 false green；当前状态以下方“仍开放”和 `MODELING.md` B.4 为准。
 
-## 本轮候选（2026-08-11 晚 → 2026-08-12，待手动打包上传）
+## 本轮候选（2026-08-12，待手动打包上传）
 
-- **配置**：`analysis/replay-gap-review` @ **8dae59f**；= 冠军等价热路径（`scheduler_turn.py` 回退至 `sub/2026-08-11-b` / `bdb5889`，即线上 `55422258` 的线上包）+ `SELL_CAP_PER_TURN` 8→16 + **Hungarian 路由当选**（`ROUTING_MODE="hungarian"`，`scheduler_turn.py`）。
-- **动机**：`55436502`（=`420564c`，收敛 ≤800）与 `55430463=680.2`、`55422258=692.8` 三连发分数接近，判断遇瓶颈。瓶颈诊断指向**路由/吞吐**（非土地/作物组合）：cap2 在两种路由下均垮（cap1 mean 58,043 / cap2 legacy 49,006 / cap2 hungarian 56,405，均低于 1-land），第二象限无法变现。在 CURRENT 基线上重测 Hungarian，结论推翻早先 `routing_*_ab.json` 的"不晋级"（当时基于更旧代码）。
+- **配置**：`analysis/replay-gap-review` @ **b8edfba**；= Hungarian 当选基线（`8dae59f`：=线上 `55422258` 等价热路径 + `SELL_CAP_PER_TURN` 8→16 + `ROUTING_MODE="hungarian"`）叠加本轮 **e6 市场时机策略晋升**。具体改动：
+  - `OpponentTracker.TRACKED` 由 `["WHEAT","FERTILIZER"]` 扩至 `["WHEAT","FERTILIZER","MELON","STRAWBERRY","TOMATO","CARROT"]`（`opponent_tracker.py:57`）；`_PRIOR_WIDTH` 同步增宽（`opponent_tracker.py:64`）。conservation 数学 product-agnostic，故仅扩表即足够。
+  - `e6_consumer.sell_hold_products()` 由"只 withholding WHEAT"泛化为"按 `sell_hold_products` 配置逐项对手净卖出 withholding"，新增 `net_sell()` 助手（`e6_consumer.py:128` / `:155`）；跳过 FERTILIZER（我们不卖肥）。
+  - `market_planner.build_market_orders()` 加软价守卫：仅当 `state.price_ratio(item) < HOLD_SOFT_FRAC(=0.85)` 才 withholding，报价仍健康时照卖捕获（`market_planner.py:14` / `:271`）。
+  - `params/strategy.json` `e6_consumer` 由 `false`→`true`，新增 `sell_hold_products=["WHEAT","MELON","STRAWBERRY","TOMATO","CARROT"]`（`strategy.json:4` / `:15`）。
+- **动机**：承接用户"deeper lever = 2-land monetization + market-timing strategy"。2-land 经探针诊断**结构受阻**——第二象限 SW 确实买到且中局种上，但距单一中央 shed 过远无法收割/交付→增产约 0；对真实对手 cap2 mean 56,405 反低于 cap1 64,165（`winrate_hungarian_cap2_vs_champion.json`），故 2-land 本身留作下一轮（需扩张田专用运输/销售物流，见下「已知缺口」）。本轮实攻**市场时机**杠杆：扩 tracker 覆盖价格敏感可售作物 + 在对手砸盘且该作物报价已软时 withholding，避免与对手共砸、待价回或终局清算再卖。
 - **证据**（均在 `src/agent/experiments/results/`，24 局双边镜像）：
-  - `winrate_hungarian_cap1_vs_champion.json` — **交付配置**（Hungarian + cap1 + SELL_CAP16）：8 胜 / 8 平 / 8 负（head-to-head 平局 → 无 BT 回归），mean **64,165** vs 冠军 58,043（**+6,122**），min 45,690，0 崩溃，Wilson95=[0.28,0.72] → `INCONCLUSIVE`（=可提交）；
-  - `winrate_hungarian_cap1_pool.json` — 冻结强池（6 场顶级公开 replay：Ezzzzzekki / THUNDER THUNDER / GiovanniCR / Dmitry Belan 等）：0/24 负，mean 70,856.7（vs 旧基线 56,278.8，**+14,577.9**）；该池仅含顶级对手，0/24 仅说明对顶尖局仍落后，不代表整体 field 胜率下降；
-  - `routing_hungarian_promotion.json` — 晋升决策与完整证据（`decision.treatment_promoted=true`，`production_default="hungarian"`）；
-  - `winrate_cap2_vs_champion.json` / `winrate_hungarian_cap2_vs_champion.json` — 保留：cap2 两种路由均垮，land 仍钉死 1。
-  - `winrate_hungarian_cap1_sellcap24_vs_champion.json` — **已排除**：SELL_CAP 16→24 对冠军头对头 mean 64,163.3（vs 16 的 64,165.0，差 −1.7，纯噪声），故 24 不晋级、钉死 16；瓶颈不在稳态卖出吞吐。
-- **门禁（全绿）**：t6_stress 复审——`test_degrade` anchor 改为 **79,605.0**、`test_experiment_decisions` 改为断言 `hungarian` 为生产默认并保留历史 A/B JSON 不被篡改，二者均通过（6/6）；PACKAGE OK（**70.7 KiB / 41 members**，root `main.py`，escaping/pycache 均 none，callable `agent/2`；已排除 `src/agent/experiments/*` 开发证据 JSON，避免包 SHA 随证据文件漂移）；seed0 对 PASS anchor = **79,605.0**（Hungarian 单种子较 legacy 80,825 微降 ~1.5%，多种子 mean 显著更高，净正）。
-- **判定**：不劣于冠军（head-to-head 平局，mean +6.1k）→ 安全可提交，是已知最稳健增量。但须明确：对**顶级 field** 仍落后（冻结池 0/24，差距约 8k–22k reward），故本轮是"安全增量"而非"突破瓶颈"——瓶颈本质是市场竞价（对 PASS ~80k、对真人对手掉到 58–64k 的 ~20k 缺口），需下一轮专攻扩张田变现/市场策略。上传由用户手动执行（C-2：绝不下发 `~/.kaggle`）。BUILD_ID = **0.1+tfbe27fd.07ad3a03.6b188456.c1660af2**；包 SHA-256 = **7c94596723e72d5cf05869c2f2f820ed8e4ff42c9984814404c76702a4c9b378**。
+  - `winrate_e6_timing_vs_champion.json` — **交付配置**（Hungarian + cap1 + SELL_CAP16 + e6 timing）：8 胜 / 8 平 / 8 负（head-to-head 平局 → 无 BT 回归），mean **64,436.6** vs 冠军 58,043（**+6,393.6**），min 48,054，0 崩溃，Wilson95=[0.28,0.72] → `INCONCLUSIVE`（=可提交）；
+  - `winrate_e6_timing_pool.json` — 冻结强池（同 6 场顶级 replay）：0/24 负，mean 71,183.5（vs 旧基线 56,278.8，**+14,905.7**）；0/24 仅说明对顶尖局仍落后，不代表整体 field 胜率下降；
+  - （继承 Hungarian 基线证据，仍有效）`winrate_hungarian_cap1_vs_champion.json` / `winrate_hungarian_cap1_pool.json` / `routing_hungarian_promotion.json` 构成本候选生产基线；`winrate_hungarian_cap1_sellcap24_vs_champion.json`（SELL_CAP24 已排除）、`winrate_hungarian_cap2_vs_champion.json` / `winrate_hungarian_cap2_vs_champion.json`（cap2 双路由均垮，land 钉死 1）作对照保留。
+- **门禁（全绿）**：`tests/` 全量 **399 passed**（277.76s，含 e6 单测 7 例 + `test_degrade` anchor 79,605.0 不变 + `test_experiment_decisions` 断言 hungarian 默认）；PACKAGE OK（**71.6 KiB / 41 members**，root `main.py`，escaping/pycache 均 none，callable `agent/2`；仍排除 `src/agent/experiments/*`）；seed0 对 PASS anchor = **79,605.0**（vs-PASS `opp_intervals=None`→e6 为 no-op，anchor 未动，golden 无需改）；e6 单测中 2 例显式 `monkeypatch.setattr(ec,"strategy_is_enabled", lambda layer: False)` 保留"关闭即 no-op"契约（`tests/t2_ledger/test_e6_consumer.py:52` / `:66`）。
+- **判定**：不劣于冠军（head-to-head 平局，mean +6.4k）→ 安全可提交，是已知最稳健增量，且**首次把 e6 opponent-aware 市场时机从"默认 off、无法宣称收益"晋升为"通过配对胜率门禁、可安全上线"**。但须明确：对**顶级 field** 仍落后（冻结池 0/24，差距约 8k–22k reward），故本轮是"安全增量"而非"突破瓶颈"——瓶颈本质是市场竞价（对 PASS ~80k、对真人对手掉到 58–64k 的 ~20k 缺口）。下一轮须专攻**扩张田变现/运输物流**（2nd-quadrant 专用收割-运输-分品销售）才能真正 monetize 第二块地。上传由用户手动执行（C-2：绝不下发 `~/.kaggle`）。BUILD_ID = **0.1+t037eaaf.07ad3a03.6b188456.c1660af2**；包 SHA-256 = **a6ceef9d778fa296afac28a0ff0d3b0aa3cb63d0ce4b85f19733c2182e23cfa5**。
 - **线上状态**：待上传（COMPLETE 待定）。
 
 ## 55422258 完整复盘与本轮修正（2026-08-11）
@@ -79,7 +81,7 @@ args = args[: agent.__code__.co_argcount]              # agent.py:153/172
 - `A4`：§A.1/A.3 的 hands 10–16 雇佣分析仍未经搜索；统一 E4 只覆盖 `hands ∈ {4,6,8}`，动物 winner 为 4 hands，不能外推更大 crew。
 - `η` replay 校准未执行（§4.1，状态 open）。
 - `ROUTING-GAP`：真实约束与 reward A/B 已完成，但 constrained greedy/Hungarian 均未晋级；后半程 task geometry、weed 路径和 deadline-aware 小窗口流仍开放。
-- `E6-CONSUMER`：消融已关闭且默认 off；尚无通过门禁的阈值/切换量，不能宣称 opponent-aware 策略收益。
+- ~~`E6-CONSUMER`~~：已晋升（2026-08-12）——`sell_hold_products` 按品对手净卖出 withholding（WHEAT/MELON/STRAWBERRY/TOMATO/CARROT），`market_planner` 软价守卫 `HOLD_SOFT_FRAC=0.85` 仅报价已软时 withholding；Hungarian+cap1 对冠军头对头 8/8/8（+6.4k，INCONCLUSIVE=安全可提交），`strategy.json` 默认 on。2-land 变现（扩张田运输/销售物流）仍开放，见「本轮候选」动机。
 
 ### 实验：土地上限 A/B（2026-08-11）
 - **问题**：顶级选手统一开 2 块地（3 象限 `['NW','NE','SW']`），我方被 `ANIMAL_MAX_EXTRA_LAND=1`（planner_day:94）+ 账本 `want=_land_winner_buy()=1` 双钉死在 1 块（2 象限 `['NW','NE']`）。直接放开上限能否增产？
