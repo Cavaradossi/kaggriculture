@@ -21,14 +21,110 @@ WORKING_CAPITAL = 500
 PRODUCTS = ["WHEAT", "CARROT", "TOMATO", "STRAWBERRY", "MELON",
             "EGG", "MILK", "WOOL", "FERTILIZER"]
 
+
+# --- hire pricing (single source of truth) ---------------------------------
+# The n-th hire of a day costs fib(n) where fib = 1, 1, 2, 3, 5, 8, ...
+# (kaggriculture ``_hire_cost``/``_fib``, engine line 685).
+#
+# HIRE-FIB-001: this used to be a FIXED 11-entry list, duplicated verbatim in
+# both planner_day and market_planner. Raising HANDS_PER_DAY past 11 made
+# market_planner index ``_FIB[11]`` and raise IndexError; policy.agent's ONLINE
+# catch-all swallowed it and returned PASS for the WHOLE turn, so from day 12 the
+# farm was never watered and rotted to 29 weed tiles (seed-0 reward 11534 vs
+# 101457). A growing memo removes the length hazard entirely, and both callers
+# now share this one implementation.
+_FIB_MEMO = [1, 1]
+
+
+def hire_cost(n):
+    """Cash cost of the (n+1)-th hire made today (0-indexed)."""
+    n = int(n)
+    if n < 0:
+        return 0
+    while len(_FIB_MEMO) <= n:
+        _FIB_MEMO.append(_FIB_MEMO[-1] + _FIB_MEMO[-2])
+    return _FIB_MEMO[n]
+
+
+def cumulative_hire_cost(k):
+    """Total cash to take the crew from 0 to `k` hands in one morning."""
+    return sum(hire_cost(i) for i in range(max(0, int(k))))
+
 # Verified against kaggriculture.py CROPS (B.3, source hash bound).
+# `interval` was MISSING from this mirror until the 2026-08-12 take-over (see
+# BLUEPRINT §16 D9). It is the production CADENCE of an ongoing crop: the engine
+# produces on ages first_yield_day + k*interval for k < max_yield
+# (kaggriculture.py:776-784). Without it there is no way to know WHICH day a
+# tomato/strawberry tile actually pays out on, and the fertilizer bonus is
+# settled only on those days -- so the field is load-bearing, not decorative.
+# It is 0 for non-ongoing crops (the engine never reads it for them).
 CROPS = {
-    "WHEAT":      {"seed": 10, "first_yield_day": 2, "max_yield_day": 4, "max_yield": 6, "ongoing": False},
-    "CARROT":     {"seed": 20, "first_yield_day": 2, "max_yield_day": 3, "max_yield": 4, "ongoing": False},
-    "TOMATO":     {"seed": 50, "first_yield_day": 8, "max_yield_day": 8, "max_yield": 4, "ongoing": True},
-    "STRAWBERRY": {"seed": 100, "first_yield_day": 10, "max_yield_day": 10, "max_yield": 4, "ongoing": True},
-    "MELON":      {"seed": 80, "first_yield_day": 10, "max_yield_day": 12, "max_yield": 6, "ongoing": False},
+    "WHEAT":      {"seed": 10, "first_yield_day": 2, "max_yield_day": 4, "max_yield": 6, "interval": 0, "ongoing": False},
+    "CARROT":     {"seed": 20, "first_yield_day": 2, "max_yield_day": 3, "max_yield": 4, "interval": 0, "ongoing": False},
+    "TOMATO":     {"seed": 50, "first_yield_day": 8, "max_yield_day": 8, "max_yield": 4, "interval": 1, "ongoing": True},
+    "STRAWBERRY": {"seed": 100, "first_yield_day": 10, "max_yield_day": 10, "max_yield": 4, "interval": 2, "ongoing": True},
+    "MELON":      {"seed": 80, "first_yield_day": 10, "max_yield_day": 12, "max_yield": 6, "interval": 0, "ongoing": False},
 }
+
+# Crops where spending a FERTILIZER unit beats selling it. DERIVED from engine
+# arithmetic (tools/fertilizer_roi.py), not copied from top replays -- the
+# replays told us fertilizer matters, they did not tell us WHY or on WHAT.
+#
+# The mechanism is narrow and easy to get wrong. An ongoing production event
+# settles as (kaggriculture.py:786-787):
+#     fertilized = was_watered and fertilized_until_day >= current_day
+#     yield_units = min(max_yield, yield_units + (2 if fertilized else 1))
+# so water ALONE is worth nothing and fertilizer ALONE is worth nothing: only
+# the PAIR pays, and only on a settle day. That is the latent variable behind
+# the top seats' throughput -- not their tile count, which we already match.
+#
+# One FERTILIZE covers day..day+2 inclusive (engine:468), so a single unit
+# covers as many production events as fall in a 3-day window:
+#     STRAWBERRY interval 2 -> events at ages 10,12,14,16 -> 2 events/unit
+#                              2 x 120 = 240 gross, 2 units per tile -> +280/tile
+#     TOMATO     interval 1 -> events at ages 8,9,10,11   -> 3 then 1 event
+#                              3 x 60 = 180 on unit one, 60 on unit two -> +40/tile
+# The one-shot crops all LOSE (WHEAT -50, CARROT -65, MELON -300): they are
+# clamped by max_yield, which daily watering already reaches, so the doubling is
+# thrown away.
+#
+# Both numbers above charge fertilizer at its 100 base, which OVERSTATES the
+# cost: FERTILIZER is excluded from TOWN_CENTER_PRODUCTS and appears in no shop,
+# so it has NO town sink and only our own dumping moves its quote. Selling ~8/day
+# walks the quote down the `above` linear branch toward 0.40*base = 40. The true
+# opportunity cost is therefore well under 100 and the real margin is wider.
+#
+# TOMATO is kept OUT deliberately. +40/tile is inside the noise of price
+# depression and needs perfect 3-event timing to realise; STRAWBERRY at +280 is
+# a 7x thicker edge. Adding tomato later is a separate, separately-gated change.
+FERTILIZE_CROPS = {"STRAWBERRY"}
+
+
+def is_production_day(tile, day, spec=None):
+    """Does an ONGOING tile settle a production event at the END of `day`?
+
+    Mirrors kaggriculture.py:_daily_refresh_plants (776-787) exactly, including
+    its off-by-one: the engine settles the night that CLOSES `day` using
+    next_day = day + 1, so the age it compares against is (day+1) - planted_day.
+
+    Lives here, next to the CROPS mirror it reads, because BOTH the scheduler
+    (which decides where to send a hand) and the market planner (which decides
+    how much FERTILIZER to hold back) have to agree on which days pay. Two
+    copies of this predicate would drift, which is precisely how the duplicated
+    _FIB tables produced HIRE-FIB-001.
+    """
+    if not (isinstance(tile, dict) and tile.get("kind") == "PLANT"):
+        return False
+    spec = spec or CROPS.get(tile.get("crop"))
+    if spec is None or not spec.get("ongoing"):
+        return False
+    interval = int(spec.get("interval", 0) or 0)
+    if interval <= 0:
+        return False
+    days_since_first = (day + 1) - tile.get("planted_day", 0) - spec["first_yield_day"]
+    if days_since_first < 0 or days_since_first % interval != 0:
+        return False
+    return (days_since_first // interval + 1) <= spec["max_yield"]
 
 SHOPS = {
     "BAKERY": ["EGG", "WHEAT"], "PIZZA_SHOP": ["MILK", "TOMATO", "WHEAT"],
@@ -66,12 +162,42 @@ L1_CROP_CAPS = {"WHEAT": 16, "CARROT": 4}
 
 # Hands are wiped at day-end by the engine (kaggriculture.py:867), so the agent
 # must (re)hire them every morning. Cost grows as fib(n): 1,1,2,3,5,8,13,21,...
-# => 8 hands/day = 54 cash, trivial next to the throughput it unlocks. The
-# winning opponent in the scored episodes hired 8/day; that is the throughput
-# ceiling this board can use (9 actors x 1 unit-action/turn).
 # PERF-GAP root cause: the old agent hired hands ONLY on step 0, then ran a solo
 # farmer for 29 days -- 1 actor vs the opponent's 9. See PERF-GAP post-mortem.
-HANDS_PER_DAY = 8
+#
+# LABOUR-CEILING (2026-08-12 take-over, measured): the previous comment here
+# asserted "the winning opponent hired 8/day; that is the throughput ceiling this
+# board can use". That claim is FALSE and it was capping our score. Evidence:
+#   * The engine imposes NO cap on hands -- ``_do_hire`` appends unconditionally
+#     and only checks that fib(hires_today) is affordable (kaggriculture.py:689).
+#   * Direct measurement of replay/reference/top-live (4 episodes, both seats):
+#     top players run 7 hands by day 9, 10-11 by day 12, and 12-14 through
+#     days 15-24. Nobody stops at 8.
+#   * Our own seed-0 trace watered only 511 times against their ~990 with a
+#     comparable board, i.e. each of our tiles got water every OTHER day. Yield
+#     for non-ongoing crops accrues per WATERED day inside the ripening window
+#     (kaggriculture.py:425), so half the watering is literally half the harvest.
+#   * The cash was there and idle: we held 4.9k on day 7 and 15.7k on day 11
+#     while top players spend down to near-zero every morning.
+# The 8-ceiling is nevertheless the wrong FIX, because copying the top seats'
+# head count ignores what makes it affordable for them. Measured dose-response
+# (tools/hand_land_sweep.py, seeds 0/1/2, min over seeds | mean over seeds):
+#     crew  4:  71462 |  82901        crew 10: 106366 | 110526   <-- argmax
+#     crew  6:  89940 |  96883        crew 12: 102547 | 105221
+#     crew  8: 103025 | 105629        crew 14:  91968 (seed 0)
+# The curve has an INTERIOR optimum at 10 and 10 wins on all three seeds
+# individually, so this is not seed luck. The reason is that the wage ladder is
+# convex while our board is not: cumulative fib is 54 for eight hands, 143 for
+# ten, 376 for twelve, 986 for fourteen, i.e. hands 11-14 cost 843/day between
+# them, whereas the 50 tiles of a 2-quadrant farm are already saturated by ten
+# actors. Buying more land to feed a bigger crew does NOT rescue it -- measured
+# at crew 10, seed 0: 1 extra quadrant 111948, 2 extra 102066, 3 extra 89310.
+# So hands and land are NOT the complements the replays suggest; the binding
+# constraint past ten actors is yield PER TILE (fertilizer, watering cadence),
+# not tile count or head count.
+# ``_hire_count`` still gates every additional hire on the live cash reserve, so
+# this is a ceiling, not a quota: a poor morning still hires fewer.
+HANDS_PER_DAY = 10
 
 # Planted tiles PER ACTOR (farmer + hands); the crew-size safety valve behind
 # plan["max_planted"] = TILES_PER_ACTOR * (1 + hands).

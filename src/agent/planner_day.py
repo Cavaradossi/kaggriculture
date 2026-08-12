@@ -1,7 +1,7 @@
 import os
 from src.agent.constants import (
     L1_CROP_CAPS, CROPS, STARTING_MONEY, LAND_PRICES, TILES_PER_QUADRANT,
-    HANDS_PER_DAY, TILES_PER_ACTOR, WORKING_CAPITAL,
+    HANDS_PER_DAY, TILES_PER_ACTOR, WORKING_CAPITAL, hire_cost,
 )
 from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
@@ -17,10 +17,10 @@ from src.agent import meta_controller  # L4 tournament meta-control (takeover D-
 SELL_PRODUCTS = ["MELON", "TOMATO", "CARROT", "WOOL", "MILK", "EGG",
                  "FERTILIZER", "WHEAT", "STRAWBERRY"]
 
-# n-th hire of the day costs fib(n) (kaggriculture.py:_hire_cost). Cumulative cost
-# of k hires = sum(_FIB[:k]). Used both here (to size the morning hire) and in
-# market_planner (to re-check affordability at emit time).
-_FIB = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
+# Hire pricing now lives in constants.hire_cost (HIRE-FIB-001): the engine puts
+# NO cap on hands (``_do_hire`` simply appends, kaggriculture.py:689), so the only
+# limit is the fib price, and a fixed-length table silently broke the turn once
+# HANDS_PER_DAY passed its length. Cumulative cost: 8->54, 11->232, 14->986.
 
 ANIMAL_CFG_PATH_HINT = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "params", "budget.json"
@@ -67,13 +67,24 @@ def _affordable_land(seed_cost):
             break
     return k
 
-def _hire_count(money, reserve=80):
-    """How many hands we can (re)hire this morning, capped at HANDS_PER_DAY.
+def _hire_count(money, reserve=80, already=0):
+    """TARGET crew size for today, capped at HANDS_PER_DAY.
 
     Hands do NOT persist across days (kaggriculture.py:867), so this runs every
     morning. Cost is fib(n); we stop once the next hire would breach the cash
     reserve we keep for land/seeds. PERF-GAP: the old agent skipped this after
     step 0, leaving a solo farmer for the rest of the season.
+
+    `already` is `hires_today` -- the hands bought earlier in this same day.
+    The env prices the (n+1)-th hire of the day at fib(n), so a mid-morning
+    top-up must start the ladder at index `already`.  HIRE-QUEUE-001: hires are
+    now spread over the opening hours (the ten-order market queue cannot carry
+    a 14-hire burst), which makes this function a *top-up* query; pricing it
+    from fib(0) every call over-promised the remaining hires badly once the
+    crew passed ~8 (fib(0..5) sum to 20, fib(8..13) sum to 932).
+
+    The return value is the total crew target INCLUDING `already`, so callers
+    can treat it as an idempotent set-point rather than an increment.
 
     The reserve is deliberately SMALL. A full crew of 8 costs 54 total and
     multiplies the day's throughput by 9 -- it is the cheapest thing on the
@@ -81,10 +92,10 @@ def _hire_count(money, reserve=80):
     301 cash ran a solo farmer, which is exactly how the mid-season collapse
     happened: crops went unwatered and half the board turned to WEED.
     """
-    k = 0
+    k = max(0, int(already))
     spent = 0
     while k < HANDS_PER_DAY:
-        c = _FIB[k]  # cost of the (k+1)-th hire this day
+        c = hire_cost(k)  # cost of the (k+1)-th hire this day
         if money - (spent + c) - reserve < 0:
             break
         spent += c
@@ -243,7 +254,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         # the five-animal loop, while converging to full throughput later.
         hire_count = min(HANDS_PER_DAY, max(1, state.day))
     else:
-        hire_count = _hire_count(state.money())
+        # Set-point, not an increment: pass the hands already bought today so
+        # the Fibonacci ladder is priced from the right index (HIRE-QUEUE-001).
+        hire_count = _hire_count(state.money(), already=state.hires_today())
     if state.day >= SEASON_DAYS - 1:
         # Planting deadlines keep planned crops harvestable by day 28. Hiring
         # on day 29 therefore buys no additional production window and only

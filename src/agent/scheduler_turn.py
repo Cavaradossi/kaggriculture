@@ -1,4 +1,6 @@
-from src.agent.constants import CROPS, ANIMALS, ANIMAL_COST, SHED_CAPACITY, _CROP_PLANT_PRIORITY
+from src.agent.constants import (CROPS, ANIMALS, ANIMAL_COST, SHED_CAPACITY,
+                                 _CROP_PLANT_PRIORITY, FERTILIZE_CROPS,
+                                 is_production_day)
 from src.agent.routing import assign
 
 
@@ -52,26 +54,125 @@ def _is_mature(tile, day):
     return units >= spec["max_yield"] or age >= spec["max_yield_day"]
 
 
+def _is_production_day(tile, day, spec=None):
+    """Settle-day predicate. Single source of truth in constants (engine mirror).
+
+    It is exactly on these days that the fertilizer bonus is decided; on any
+    other day, watering an ongoing tile buys nothing but death-avoidance.
+    """
+    return is_production_day(tile, day, spec)
+
+
+def _fertilizer_pays(crop):
+    """Is FERTILIZE on this crop worth more than selling the unit?
+
+    Derived, not imitated -- see tools/fertilizer_roi.py for the arithmetic.
+    Net value of the whole per-tile programme at base prices:
+        STRAWBERRY +280   TOMATO +40   WHEAT -50   CARROT -65   MELON -300
+    Only the ONGOING crops pay. The one-shot crops are clamped by max_yield
+    (MELON already reaches its cap of 6 under daily watering, so the doubling is
+    thrown away) or too cheap per unit to beat the fertilizer's own base of 100.
+    """
+    return crop in FERTILIZE_CROPS
+
+
+def _needs_fertilizer(tile, day, inv=None):
+    """Should this plant be fertilized right now, on THIS day?
+
+    One FERTILIZE covers day..day+2 inclusive (engine:468). The obvious reading
+    -- "fertilize whenever a production day falls in the next 3 days" -- throws
+    away half the value, because WHERE the window starts decides how many
+    settle days it catches. For STRAWBERRY (interval 2, events at ages
+    10,12,14,16):
+
+        fertilize ON age 10  -> covers 10,11,12 -> catches events 10 AND 12
+        fertilize ON age  9  -> covers  9,10,11 -> catches event 10 only
+
+    Same unit, half the return. So the rule is: spend only when TODAY is itself
+    a settle day and today is not already covered. For any interval that lands
+    the window on an event and reaches as far forward as the interval allows,
+    which is the maximum a single unit can do. Two units then cover all four
+    strawberry events (ages 10 and 14), which is the +280/tile in
+    tools/fertilizer_roi.py.
+
+    The cost of this precision is that a tile missed on its settle day loses
+    that event outright -- there is no early-fertilize safety net. That is a
+    deliberate throughput bet, and it is what the measurement has to justify.
+    """
+    if not _is_plant(tile):
+        return False
+    if not _fertilizer_pays(tile.get("crop")):
+        return False
+    if inv is not None and int(inv.get("FERTILIZER", 0) or 0) <= 0:
+        return False
+    if int(tile.get("fertilized_until_day", -1)) >= day:
+        return False            # today's settle is already paid for
+    return _is_production_day(tile, day)
+
+
+def _fertilizer_demand(state):
+    """How many tiles want a FERTILIZER unit today (ignoring who carries it)."""
+    n = 0
+    for y, row in enumerate(state.farm.get("tiles", [])):
+        for x, tile in enumerate(row):
+            if state.is_unlocked(x, y) and _needs_fertilizer(tile, state.day):
+                n += 1
+    return n
+
+
+def _fertilizer_pickup(state, unit_idx, n_units=1):
+    """Units of FERTILIZER this unit should lift off the shed, or 0.
+
+    Sized to today's actual settle-day demand split across the crew, so a
+    single unit does not walk off with the whole stock and leave the other
+    hands empty-handed in front of tiles that pay 120 tonight.
+    """
+    inv = state.farmer_inventory(unit_idx)
+    if int(inv.get("FERTILIZER", 0) or 0) > 0:
+        return 0
+    stock = int(state.shed().get("FERTILIZER", 0) or 0)
+    if stock <= 0:
+        return 0
+    demand = _fertilizer_demand(state)
+    if demand <= 0:
+        return 0
+    share = -(-demand // max(1, int(n_units)))       # ceil
+    return max(1, min(stock, share))
+
+
 def _needs_water(tile, day):
     """Should this plant be watered right now?
 
-    Two independent reasons, both worth an action:
+    Three reasons, all worth an action:
       1. DEATH: consecutive_unwatered >= 1 means one more dry day-end turns the
          tile into a WEED (engine:770). Note _new_plant seeds this at 1, so a
          crop MUST be watered on its planting day or it dies that night.
-      2. YIELD: for non-ongoing crops every water inside the yield window adds
-         +1 unit. Watering only to dodge death (the old behaviour) waters every
-         OTHER day and so collects roughly half the window -- ~25% of wheat and
-         ~33% of melon yield left on the table.
-    Ongoing crops gain no yield from water, so they only trigger reason 1.
+      2. YIELD (non-ongoing): every water inside the yield window adds +1 unit.
+         Watering only to dodge death (the old behaviour) waters every OTHER day
+         and so collects roughly half the window -- ~25% of wheat and ~33% of
+         melon yield left on the table.
+      3. YIELD (ongoing, NEW): the old comment here claimed "ongoing crops gain
+         no yield from water". That is half true and it cost us the single
+         largest per-tile lever on the board. The engine settles an ongoing
+         production event as
+             yield += 2 if (was_watered and fertilized) else 1     (engine:786)
+         so water alone gives +1 and fertilizer alone gives +1 -- but the PAIR
+         gives +2. Water is therefore worthless on a bare ongoing tile and
+         doubles a fertilized one, on its production day only. STRAWBERRY is
+         base 120, so that pair is worth +280/tile net of the fertilizer
+         (tools/fertilizer_roi.py).
     """
     if tile.get("watered_today", False):
         return False
     if tile.get("consecutive_unwatered", 0) >= 1:
         return True
     spec = CROPS.get(tile.get("crop"))
-    if spec is None or spec.get("ongoing"):
+    if spec is None:
         return False
+    if spec.get("ongoing"):
+        # Only on a settle day, and only if the fertilizer half is already paid.
+        return (_is_production_day(tile, day, spec)
+                and int(tile.get("fertilized_until_day", -1)) >= day)
     age = day - tile.get("planted_day", 0)
     window_start = (spec["max_yield_day"] + 1) // 2
     return window_start <= age <= spec["max_yield_day"]
@@ -267,7 +368,8 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0):
     #   mature  -- yield banked + tile recycled, so it compounds
     #   thirsty -- in the yield window; each skipped water is -1 unit
     #   free    -- expansion
-    dying, mature, thirsty, free, weeds = [], [], [], [], []
+    dying, mature, thirsty, fertilize, free, weeds = [], [], [], [], [], []
+    carrying_fert = state.farmer_inventory(unit_idx).get("FERTILIZER", 0) > 0
     for y in range(len(state.farm.get("tiles", []))):
         for x in range(len(state.farm["tiles"][y])):
             if not state.is_unlocked(x, y):
@@ -281,6 +383,8 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0):
                         dying.append((x, y))
                     else:
                         thirsty.append((x, y))
+                elif carrying_fert and _needs_fertilizer(tile, state.day):
+                    fertilize.append((x, y))
             elif _is_weed(tile) and not state.is_shed_access(x, y):
                 weeds.append((x, y))
             elif tile is None and not state.is_shed_access(x, y):
@@ -289,7 +393,10 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0):
     # it; otherwise a unit would park on a free tile doing nothing.
     if not under_cap:
         free = []
-    for bucket in (dying, mature, thirsty, free, weeds):
+    # A settle day cannot be deferred: the bonus is decided tonight and the
+    # window is gone tomorrow. So fertilize outranks expansion, but never
+    # outranks a dying tile or a harvest that recycles the board.
+    for bucket in (dying, mature, thirsty, fertilize, free, weeds):
         candidate = _nearest(pos, bucket, claimed)
         if candidate is not None:
             return candidate
@@ -297,6 +404,10 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0):
                                  unit_idx=unit_idx)
     if atask is not None:
         return atask
+    # Nothing else to do: go stock up on FERTILIZER for the next settle day.
+    if (not carrying_fert and state.shed().get("FERTILIZER", 0) > 0
+            and _fertilizer_demand(state) > 0):
+        return _nearest(pos, state.shed_access_tiles(), claimed)
     return None
 
 
@@ -326,6 +437,16 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
         acted.add(pos)
         claimed.add(pos)
         return ["WATER"]
+    # 2a) Fertilize in place on a settle day. Ranked BELOW water because water
+    #     is half of the same pair and also prevents death, so if only one of
+    #     the two fits today, water is the half that cannot be skipped.
+    #     Both still fit in practice: a day is 24 turns, so the tile can be
+    #     watered at one hour and fertilized at another.
+    if (can_act_here and _is_plant(tile)
+            and _needs_fertilizer(tile, state.day, state.farmer_inventory(unit_idx))):
+        acted.add(pos)
+        claimed.add(pos)
+        return ["FERTILIZE"]
     # 2b) Standing on a WEED: clear it. A weeded tile is dead board space until
     #     someone digs it, and reclaiming one costs a single action.
     if can_act_here and _is_weed(tile) and state.is_unlocked(x, y) and not state.is_shed_access(x, y):
@@ -362,6 +483,14 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
         acted.add(pos)
         claimed.add(pos)
         return a
+    # 4b) Standing on the shed with settle-day tiles waiting: load FERTILIZER.
+    #     Placed after the animal block so a hungry herd still gets its WHEAT
+    #     first -- an unfed animal escapes, a missed fertilize only costs yield.
+    if can_act_here and state.is_shed_access(x, y):
+        want = _fertilizer_pickup(state, unit_idx, len(state.unit_positions()))
+        if want > 0:
+            acted.add(pos)
+            return ["PICKUP", "FERTILIZER", want]
     # 5) Move to the most valuable open task. _nearest_task orders the board as
     #    dying > mature > thirsty > free > weed, so TENDING OUTRANKS EXPANSION.
     #    An earlier version jumped straight to the nearest free tile whenever we
@@ -399,6 +528,9 @@ def _routing_tasks(state, plan, budget):
                           "compatible": compatible})
 
     free = []
+    needs_fert_pickup = False
+    fert_carriers = [i for i in all_units
+                     if state.farmer_inventory(i).get("FERTILIZER", 0) > 0]
     for y, row in enumerate(state.farm.get("tiles", [])):
         for x, tile in enumerate(row):
             if not state.is_unlocked(x, y):
@@ -410,6 +542,17 @@ def _routing_tasks(state, plan, budget):
                 elif _needs_water(tile, state.day):
                     rank = 0 if tile.get("consecutive_unwatered", 0) >= 1 else 2
                     add(pos, rank, "water")
+                elif _needs_fertilizer(tile, state.day):
+                    # The elif chain is load-bearing and self-sequencing here.
+                    # On a settle day _needs_water is False until the tile is
+                    # fertilized (water alone buys nothing on an ongoing tile),
+                    # so this fires first; once a unit has fertilized, the
+                    # water task appears on a later turn of the SAME day and
+                    # the pair closes before the night settle.
+                    if fert_carriers:
+                        add(pos, 2, "fertilize", fert_carriers)
+                    elif state.shed().get("FERTILIZER", 0) > 0:
+                        needs_fert_pickup = True
             elif _is_weed(tile) and not state.is_shed_access(x, y):
                 add(pos, 4, "weed")
             elif tile is None and not state.is_shed_access(x, y):
@@ -465,6 +608,13 @@ def _routing_tasks(state, plan, budget):
                       if state.farmer_inventory(index).get("WHEAT", 0) <= 0]
         for pos in shed_targets:
             add(pos, 1, "pickup_wheat", compatible)
+    if needs_fert_pickup:
+        # Rank 2, same as the fertilize task it feeds: a settle day is a
+        # use-it-or-lose-it event, but it must never outrank a dying tile.
+        compatible = [index for index in all_units
+                      if state.farmer_inventory(index).get("FERTILIZER", 0) <= 0]
+        for pos in shed_targets:
+            add(pos, 2, "pickup_fertilizer", compatible)
     for species in sorted(needs_species):
         compatible = [index for index in all_units
                       if state.farmer_inventory(index).get(species, 0) <= 0]

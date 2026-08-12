@@ -210,6 +210,8 @@ $$
 - **`plant_priority` 随 land 数切换**：1-land 维持 `MELON→WHEAT→CARROT→TOMATO→STRAWBERRY`；2+ land 改为 `MELON→STRAWBERRY→CARROT→TOMATO→WHEAT`，使扩张田真正多样化而非被 WHEAT 填充吞没。
 - **`seed_priority` 单独排序现金承诺**：WHEAT 最低 feed/cash-engine 数量先满足；其余预算在 1-land 优先 MELON，在 2+ land 优先 STRAWBERRY/CARROT/TOMATO，防止额外 WHEAT 采购先耗尽扩张田的多样化现金。
 
+> **文档—代码漂移（2026-08-12 接管复核）**：本节数值描述 2026-08-11 状态。2026-08-12 hybrid 作物簇已改为代码常量 `ONE_LAND_MELON_CAP=15`（非 26）、`ONE_LAND_WHEAT_BONUS=9`（非 +25/象限）、`ONE_LAND_STRAWBERRY_CAP=12`（非 3）；`planner_day` 中 `CARROT = L1_CROP_CAPS["CARROT"](=4) + buy_land_target*4`（1-land=8、2-land=12）。这些与 §8.5 的 `25W/15M/12C/8T/12S` 一致，完整登记见 BLUEPRINT §16。
+
 最终 cap1/2 配对实验使用 5 seeds、双座位和 reactive cap-1 champion。cap1/cap2 mean reward 为 53,970.4/42,896.0，min 为 34,049/22,163；cap2 峰值作物由 38.4 提高到 55.9，并按 day 8/day 10–11 分阶段买到两块新地，但产出未被路线和销售变现。因此 `ANIMAL_MAX_EXTRA_LAND=1` 仍是生产默认。三局 70k–102k 顶尖 replay 的高分座位均在约 day 6/day 10 达到 3 象限，说明双扩地仍是 reopened 研究方向，而非已被理论否定。类似地，replay 形状的 day5–11 快速扩群与旧 target 直接对打虽平均 +2,066.9，但只有 5/10 胜且最差 −2,673，故当前理论不能把“顶尖时点”直接变成无条件线上规则。structure commitment 修复后的当前 seed0 对 PASS golden 为 69,723，旧 80,825 仅作历史快照。
 
 latest-2 败局复盘进一步定位了容量约束。`55438265` 败局对手平均达到 2.88 象限、

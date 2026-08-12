@@ -1,6 +1,6 @@
 from src.agent.constants import (
     SHED_CAPACITY, TOWN_CENTER_PRODUCTS, CROPS, STARTING_MONEY, SHOPS,
-    MAX_SHOP_INSTANCES,
+    MAX_SHOP_INSTANCES, cumulative_hire_cost,
 )
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
 from src.agent.ledger.absorption import daily_absorption, unlocked_instance_count
@@ -15,9 +15,6 @@ from src.agent.ledger.animal import animal_quota_row
 LAND_ORDER = ["NE", "SW", "SE"]          # unlock order beyond NW
 LAND_PRICES = [1000, 2000, 4000]         # cost of 1st/2nd/3rd extra quadrant
 TILES_PER_QUADRANT = 25                   # boardSize=10 -> 5x5 per quadrant
-
-
-_FIB = (1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987)
 
 
 def check_shed_inequality(projected_shed, inbound, feed_reserve, buffer):
@@ -49,9 +46,14 @@ _EXPECTED_SHOPS_AT_CAP = list(SHOPS.keys())
 
 
 def _hand_cost(h):
-    """Exact cumulative same-day hire cost from the pinned interpreter."""
-    h = max(0, int(h))
-    return sum(_FIB[:h])
+    """Exact cumulative same-day hire cost from the pinned interpreter.
+
+    HIRE-FIB-001: delegates to constants.cumulative_hire_cost. This module used
+    to keep a 16-entry fib tuple of its own; three independent copies of the
+    same ladder is how a 14-hand crew turned into a silent IndexError in the
+    live order path.
+    """
+    return cumulative_hire_cost(h)
 
 
 def crop_cycle_days(crop):

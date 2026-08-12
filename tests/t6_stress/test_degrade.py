@@ -478,7 +478,58 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 # behaviour change, not an overage-budget perturbation. The corrected isolated
 # gate then promoted the diversified 25W/15M/12C/8T/12S one-land crop mix;
 # seed0-vs-PASS rose from 79605 to 101457 without changing the degrade ladder.
-HEALTHY_SEED0_REWARD = 101457.0
+#
+# 101457 -> 111948 (2026-08-12 take-over, two independent causal fixes; the
+# degrade ladder itself is untouched -- both tests below still assert inertness):
+#
+#   1. HIRE-QUEUE-001 (+5738, measured in isolation at the OLD crew size of 8).
+#      Only MAX_MARKET_ORDERS==10 orders are honoured per turn and the engine
+#      silently DROPS the rest. The entire morning hire batch was emitted at
+#      hour 0 ahead of the animal feed and BUY_ANIMAL orders, so on any day the
+#      crew exceeded ~7 the feed order fell off the end of the queue and the
+#      herd went unfed. Hires are now spread over hours 0..HIRE_LAST_HOUR with
+#      the SELL side reserving room for them, and plan["hire_count"] became a
+#      set-point (target crew) that prices the Fibonacci ladder from the live
+#      `hires_today` instead of restarting it at fib(0) on every top-up call.
+#
+#   2. HANDS_PER_DAY 8 -> 10 (+4753 on this seed). Measured dose-response, NOT
+#      replay imitation: tools/hand_land_sweep.py over seeds 0/1/2 gives
+#      min-over-seeds 103025 (crew 8), 106366 (crew 10), 102547 (crew 12), and
+#      91968 (crew 14, seed 0) -- an INTERIOR optimum at 10 that wins on all
+#      three seeds individually. The hire ladder is convex (cumulative fib 54 /
+#      143 / 376 / 986 for crews of 8/10/12/14) while the 50 tiles of a
+#      2-quadrant farm are already saturated at about ten actors, so hands 11+
+#      are pure wage burn. Buying land to feed a larger crew does not rescue it
+#      either (crew 10, seed 0: 1 extra quadrant 111948, 2 extra 102066, 3 extra
+#      89310), which is why the replay-shaped "top seats run 14 hands and 3-4
+#      quadrants" reading was rejected rather than copied.
+#
+# 111948 -> 122717 (2026-08-12, FERT-PAIR-001: the strawberry fertilizer pair).
+#   The engine settles an ongoing production event as
+#       yield_units += 2 if (was_watered and fertilized_until_day >= day) else 1
+#   (kaggriculture.py:786-787), so water ALONE is worth nothing on an ongoing
+#   tile and fertilizer ALONE is worth nothing: only the PAIR pays, and only on
+#   a settle day. We were doing neither -- `_needs_water` explicitly skipped
+#   ongoing tiles ("ongoing crops gain no yield from water", half true and
+#   therefore expensive) and market_planner SOLD every collected FERTILIZER,
+#   despite FERTILIZER having NO town sink (excluded from TOWN_CENTER_PRODUCTS,
+#   listed by no shop) so that our own dumping walked its quote toward
+#   0.40*base. We were converting a 240-per-unit input into ~40-70 of cash.
+#
+#   Derived before it was measured (tools/fertilizer_roi.py): STRAWBERRY +280
+#   per tile, TOMATO +40, and every one-shot crop NEGATIVE because max_yield
+#   clamps away the doubling. Only STRAWBERRY was adopted -- see FERTILIZE_CROPS
+#   in constants.py for why tomato's +40 is inside the noise.
+#
+#   Paired ablation, lever as the ONLY difference (tools/fertilizer_ablation.py,
+#   replay_catalog/references/fertilizer-ablation.json):
+#       seed 0  111948 -> 122717  (+9.62%)      seed 3  123876 -> 130861 (+5.64%)
+#       seed 1  106366 -> 118215 (+11.14%)      seed 4  107328 -> 114788 (+6.95%)
+#       seed 2  113265 -> 124459  (+9.88%)
+#   5/5 seeds improved, worst +6985, mean +9651. The paired design matters: the
+#   single-seed number alone is indistinguishable from a seed lottery, which is
+#   how the 14-hand candidate previously fooled us.
+HEALTHY_SEED0_REWARD = 122717.0
 
 
 def test_degrade_is_inert_on_a_healthy_episode():

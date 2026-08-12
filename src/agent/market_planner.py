@@ -1,8 +1,13 @@
 from src.agent.constants import (
     ANIMALS, ANIMAL_COST, CROPS, MAX_MARKET_ORDERS, SHED_CAPACITY, PRODUCTS,
     LAND_PRICES, HANDS_PER_DAY, TILES_PER_QUADRANT, SELL_PRICE_FLOOR_FRAC,
-    WORKING_CAPITAL,
+    WORKING_CAPITAL, hire_cost, FERTILIZE_CROPS, is_production_day,
 )
+
+# How far ahead the FERTILIZER reserve looks when deciding what NOT to sell.
+# One strawberry settle window is 3 days wide (engine:468) and its interval is 2,
+# so a 4-day horizon covers the next window for every tile without hoarding.
+FERT_STOCK_DAYS = 4
 
 # From this day on, dump the shed at any price: reward is final money, so goods
 # still on hand at the final turn are worth exactly nothing.
@@ -29,8 +34,20 @@ from src.agent.ledger.core import check_shed_inequality
 from src.agent.strategy import is_enabled as strategy_is_enabled, params as strategy_params
 from src.agent import market_impact, e6_consumer  # L2 / L3 sell-side layers
 
-# n-th hire of the day costs fib(n) (matches planner_day._FIB / engine _hire_cost).
-_FIB = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
+# Hire pricing comes from constants.hire_cost (HIRE-FIB-001). This module used to
+# carry its OWN 11-entry copy of the fib table; when HANDS_PER_DAY was raised to
+# 14 the copy went out of range, IndexError propagated into policy.agent's ONLINE
+# catch-all, and the agent silently PASSed every turn from day 12 on.
+
+# Hires are emitted at most this many per turn. The engine honours only
+# MAX_MARKET_ORDERS (10) orders per turn, and hour 0 also has to fit the
+# FERTILIZER sale, BUY_LAND, the animals' WHEAT feed and BUY_ANIMAL. A 12-hire
+# morning would fill the queue and silently drop the feed order, starving the
+# herd. Hires are therefore spread over the opening hours of the day: a hand
+# hired at hour 3 still works the remaining 21 turns.
+HIRE_ORDERS_PER_TURN = 5
+# Last hour at which hiring is still worth the wage (hands are wiped nightly).
+HIRE_LAST_HOUR = 5
 
 # A crop dies after 2 consecutive unwatered days (kaggriculture.py:770), so the
 # sustained farm size is bounded by how many tiles the actors can water: each
@@ -168,6 +185,42 @@ def _feed_reserve(state, plan):
     return min(shed_target, int(state.shed().get("WHEAT", 0)))
 
 
+def _fertilizer_reserve(state, plan):
+    """Shed FERTILIZER held back for upcoming STRAWBERRY settle days.
+
+    Until now every collected unit was sold (see the `sale_items` branch below),
+    which is a straight value leak: FERTILIZER is excluded from
+    TOWN_CENTER_PRODUCTS and stocked by no shop, so it has no town sink and our
+    own dumping walks its quote down toward 0.40*base. We were converting a
+    240-per-unit input into ~40-70 of cash.
+
+    The reserve is sized off REAL demand -- tiles that actually settle inside the
+    next FERT_STOCK_DAYS days -- not off a flat guess, so a farm with no
+    strawberries still liquidates exactly as it did before and the change stays
+    neutral where it should be neutral.
+    """
+    if not FERTILIZE_CROPS:
+        return 0
+    day = int(state.day)
+    need = 0
+    for y, row in enumerate(state.farm.get("tiles", [])):
+        for x, tile in enumerate(row):
+            if not isinstance(tile, dict) or tile.get("kind") != "PLANT":
+                continue
+            if tile.get("crop") not in FERTILIZE_CROPS:
+                continue
+            covered_to = int(tile.get("fertilized_until_day", -1))
+            for d in range(day, day + FERT_STOCK_DAYS):
+                if d <= covered_to:
+                    continue
+                if is_production_day(tile, d):
+                    need += 1
+                    break       # one unit covers this tile's next settle window
+    backpack = sum(int(inv.get("FERTILIZER", 0)) for inv in state.unit_inventories())
+    shed_target = max(0, need - backpack)
+    return min(shed_target, int(state.shed().get("FERTILIZER", 0)))
+
+
 def _placed_animals(state):
     return sum(1 for (_x, _y, tile) in state.animal_structures()
                if tile.get("animal"))
@@ -229,6 +282,7 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     cash_reserve = float(budget.get("cash_reserve", 0.0)) if budget else 0.0
     shed_buffer = int(budget.get("shed_buffer", 0)) if budget else 0
     feed_reserve = _feed_reserve(state, plan)
+    fert_reserve = _fertilizer_reserve(state, plan)
 
     # Day-start setup is SPLIT ACROSS TWO TURNS on purpose. Only
     # MAX_MARKET_ORDERS (10) orders are honoured per turn (engine:538) and the
@@ -240,6 +294,21 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     setup_land_hire = (hour == 0)
     setup_seeds = (hour == 1)
     new_day = setup_land_hire or setup_seeds
+
+    # HIRE-QUEUE-001. `plan["hire_count"]` is a SET-POINT (target crew for the
+    # day, including hands already bought this morning), so the owed count is a
+    # plain difference. Spreading matters because ten orders per turn cannot
+    # carry a 14-hire burst plus land/feed/animal; hours 0..HIRE_LAST_HOUR each
+    # queue up to HIRE_ORDERS_PER_TURN of them.
+    hires_done = state.hires_today() if hasattr(state, "hires_today") else 0
+    hires_owed = max(0, int(plan.get("hire_count", 0)) - int(hires_done))
+    hire_turn = hires_owed > 0 and 0 <= hour <= HIRE_LAST_HOUR
+    # On a spread-hire turn the SELLs must not eat the slots the hires need
+    # (SELLs are emitted first for INV-004). Reserve this turn's hire slots plus
+    # one trailing buy; the other ~18 turns of the day still sell unthrottled.
+    sell_slots = MAX_MARKET_ORDERS
+    if hire_turn and not setup_land_hire:
+        sell_slots = max(1, MAX_MARKET_ORDERS - HIRE_ORDERS_PER_TURN - 1)
 
     # --- 1) SELL (gradual, every turn) -------------------------------------
     # Deep products first; WHEAT is reserved as feed when animals are on.
@@ -268,6 +337,8 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         sale_items = ["FERTILIZER"] if plan.get("enable_animals") else []
     projected_sale_cash = 0.0
     for item in sale_items:
+        if len(orders) >= sell_slots:
+            break  # HIRE-QUEUE-001 reservation
         # L3 opponent-aware hold: withhold only when the opponent is dumping AND
         # the quote is already soft -- never sit on a crop that still quotes well.
         if item in hold_set and state.price_ratio(item) < HOLD_SOFT_FRAC:
@@ -275,6 +346,8 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         q = int(state.shed().get(item, 0))
         if item == "WHEAT" and plan.get("enable_animals"):
             q = max(0, q - feed_reserve)
+        if item == "FERTILIZER" and not liquidate:
+            q = max(0, q - fert_reserve)
         if q <= 0:
             continue
         # Price gate: market inventory only recovers via slow town consumption,
@@ -296,6 +369,8 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         if over_warn or not check_shed_inequality(projected, 0, feed_reserve, shed_buffer):
             already_selling = {o[1] for o in orders if o[0] == "SELL"}
             for item in PRODUCTS:
+                if len(orders) >= sell_slots:
+                    break  # HIRE-QUEUE-001 reservation
                 if item in already_selling:
                     continue
                 if item in hold_set:
@@ -303,6 +378,8 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
                 q = int(state.shed().get(item, 0))
                 if item == "WHEAT" and plan.get("enable_animals"):
                     q = max(0, q - feed_reserve)
+                if item == "FERTILIZER" and not liquidate:
+                    q = max(0, q - fert_reserve)
                 if q > 0:
                     orders.append(["SELL", item, q])
 
@@ -325,19 +402,26 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
             money -= price
             unlocked.append("X")
             land_buys += 1
-        # 2b) Hands: re-hire every morning (they are wiped at day-end). The
-        #     dominant PERF-GAP lever -- 9 actors vs the old solo farmer.
+    # 2b) Hands: re-hire every morning (they are wiped at day-end). The
+    #     dominant PERF-GAP lever -- a 14-hand crew vs the old solo farmer.
+    #     HIRE-QUEUE-001: emitted over hours 0..HIRE_LAST_HOUR rather than dumped
+    #     at hour 0, so the ten-order queue still has room for the feed/animal
+    #     orders behind them. Costs come from constants.hire_cost (unbounded
+    #     memo) priced from `hires_done` -- the env charges fib(hires_today).
+    if hire_turn:
         can_hire = profile is None or profile.is_consumable(CAP_ID.HIRE_TIMING.value)
         if can_hire:
-            want_hire = int(plan.get("hire_count", 0))
             k = 0
-            while k < want_hire:
-                c = _FIB[k]
+            while k < hires_owed and k < HIRE_ORDERS_PER_TURN:
+                if len(orders) >= MAX_MARKET_ORDERS:
+                    break
+                c = hire_cost(int(hires_done) + k)
                 if money - c - cash_reserve < 0:
                     break
                 orders.append(["HIRE"])
                 money -= c
                 k += 1
+    if setup_land_hire:
         # Five placed animals consume at most five wheat/day.  Buy only the
         # shortage after accounting for shed and all backpacks; the preceding
         # fertilizer sale can finance this order in the same market queue.

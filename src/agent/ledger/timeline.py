@@ -14,17 +14,20 @@ from src.agent.constants import (
     CROPS, PRODUCTS, SHED_CAPACITY, STARTING_MONEY, TURNS_PER_DAY,
     MAX_MARKET_ORDERS, LAND_PRICES, LAND_ORDER,
     SHOPS, TOWN_SHOP_SELL_INTERVAL, TOWN_CENTER_SELL_INTERVAL, ANIMAL_COST,
+    hire_cost, cumulative_hire_cost,
 )
 from src.agent.lib.prices import price_for
 
 
 SCHEMA_VERSION = 1
-_FIB = (1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233)
+# HIRE-FIB-001: the fib ladder lives in constants.hire_cost. The 13-entry tuple
+# this module used to carry did not raise on a 14-hand crew -- it silently
+# CLAMPED (`_FIB[-1]`), quoting hire #14 at 233 instead of 377, which made the
+# offline ledger cheaper than the live env it is supposed to bound.
 
 
 def _fib_cost(n):
-    n = max(0, int(n))
-    return sum(_FIB[:n])
+    return cumulative_hire_cost(n)
 
 
 def _market_state(inventory=None):
@@ -64,7 +67,7 @@ def _quote_and_commit(player, order, market, shed_capacity, quoted_price=None):
     cash = player["cash"]
     shed = player["shed"]
     if op == "HIRE":
-        cost = _FIB[player["hires"]] if player["hires"] < len(_FIB) else _FIB[-1]
+        cost = hire_cost(player["hires"])
         if cash < cost:
             return False
         player["cash"] -= cost

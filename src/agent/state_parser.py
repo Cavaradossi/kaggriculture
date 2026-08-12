@@ -64,6 +64,26 @@ class GameState:
         except Exception:
             return 0.0
 
+    def hires_today(self):
+        """Hands already hired THIS day (env resets it at day rollover:868).
+
+        The env prices the (n+1)-th hire of the day at fib(n) and exposes the
+        counter verbatim in `observation.farms[i]` (kaggriculture.py:939), so a
+        mid-morning top-up can price itself correctly instead of restarting the
+        Fibonacci ladder at 1.
+        """
+        try:
+            return max(0, int(self.farm.get("hires_today", 0) or 0))
+        except Exception:
+            return 0
+
+    def hand_count(self):
+        hands = self.farm.get("hands", []) or []
+        try:
+            return len(hands)
+        except Exception:
+            return 0
+
     def crop_count(self, crop):
         n = 0
         for row in self.farm.get("tiles", []):
