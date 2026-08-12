@@ -2,6 +2,7 @@ from src.agent.constants import (
     ANIMALS, ANIMAL_COST, CROPS, MAX_MARKET_ORDERS, SHED_CAPACITY, PRODUCTS,
     LAND_PRICES, HANDS_PER_DAY, TILES_PER_QUADRANT, SELL_PRICE_FLOOR_FRAC,
     WORKING_CAPITAL, hire_cost, FERTILIZE_CROPS, is_production_day,
+    is_fertilizer_day,
 )
 
 # How far ahead the FERTILIZER reserve looks when deciding what NOT to sell.
@@ -186,7 +187,7 @@ def _feed_reserve(state, plan):
 
 
 def _fertilizer_reserve(state, plan):
-    """Shed FERTILIZER held back for upcoming STRAWBERRY settle days.
+    """Shed FERTILIZER held back for upcoming fertilizer days.
 
     Until now every collected unit was sold (see the `sale_items` branch below),
     which is a straight value leak: FERTILIZER is excluded from
@@ -198,6 +199,16 @@ def _fertilizer_reserve(state, plan):
     next FERT_STOCK_DAYS days -- not off a flat guess, so a farm with no
     strawberries still liquidates exactly as it did before and the change stays
     neutral where it should be neutral.
+
+    FERT-ONESHOT-001: the demand scan asks is_fertilizer_day, not
+    is_production_day. The latter is a SETTLE predicate and answers False for
+    every one-shot crop, so the moment any one-shot crop enters FERTILIZE_CROPS
+    this loop would reserve nothing for it while the scheduler happily asked for
+    it, and the sale branch below would dump the very stock that was about to be
+    needed. FERTILIZE_CROPS is {STRAWBERRY} today, so the two predicates agree
+    either way right now -- this is kept aligned so the reserve cannot silently
+    disagree with the scheduler if that set changes. Keeping both sides on one
+    shared predicate is the whole reason it lives in constants.
     """
     if not FERTILIZE_CROPS:
         return 0
@@ -213,7 +224,7 @@ def _fertilizer_reserve(state, plan):
             for d in range(day, day + FERT_STOCK_DAYS):
                 if d <= covered_to:
                     continue
-                if is_production_day(tile, d):
+                if is_fertilizer_day(tile, d):
                     need += 1
                     break       # one unit covers this tile's next settle window
     backpack = sum(int(inv.get("FERTILIZER", 0)) for inv in state.unit_inventories())

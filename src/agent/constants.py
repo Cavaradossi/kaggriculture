@@ -84,17 +84,77 @@ CROPS = {
 #                              2 x 120 = 240 gross, 2 units per tile -> +280/tile
 #     TOMATO     interval 1 -> events at ages 8,9,10,11   -> 3 then 1 event
 #                              3 x 60 = 180 on unit one, 60 on unit two -> +40/tile
-# The one-shot crops all LOSE (WHEAT -50, CARROT -65, MELON -300): they are
+# FERT-ONESHOT-001 -- the one-shot crops do NOT all lose. This block previously
+# read "the one-shot crops all LOSE (WHEAT -50, CARROT -65, MELON -300): they are
 # clamped by max_yield, which daily watering already reaches, so the doubling is
-# thrown away.
+# thrown away." That sentence is true of MELON and FALSE of WHEAT and CARROT, and
+# it hid half of this lever for several submissions. Two separate errors:
 #
-# Both numbers above charge fertilizer at its 100 base, which OVERSTATES the
-# cost: FERTILIZER is excluded from TOWN_CENTER_PRODUCTS and appears in no shop,
-# so it has NO town sink and only our own dumping moves its quote. Selling ~8/day
-# walks the quote down the `above` linear branch toward 0.40*base = 40. The true
-# opportunity cost is therefore well under 100 and the real margin is wider.
+#   1. WRONG ENGINE PATH. One-shot crops are never touched by the settle loop
+#      (`if not cd["ongoing"]: continue`, engine:773). Their yield is paid by the
+#      WATER HANDLER itself, once per watered day inside the ripening window:
+#          bonus = 2 if fertilized_until_day >= day else 1        (engine:429)
+#      So "fertilizer needs a settle day" simply does not apply to them, and
+#      is_production_day() -- a settle predicate -- returns False for all three,
+#      which made them look mechanically unfertilizable.
 #
-# TOMATO is kept OUT deliberately. +40/tile is inside the noise of price
+#   2. THE CLAMP CUTS THE OTHER WAY. Only MELON's window reaches the cap
+#      unfertilized. The other two windows are SHORTER than their caps, so
+#      unfertilized they can never fill:
+#          WHEAT  ages 2..4, cap 6:  plain 1+1+1+1 = 4   fert 1+2+2+1 = 6  (+2)
+#          CARROT ages 2..3, cap 4:  plain 1+1+1   = 3   fert 1+2+2   = 4  (+1)
+#          MELON  ages 6..12, cap 6: plain already 6     fert 6            (+0)
+#      i.e. the clamp is what makes MELON worthless, and it is ALSO what makes
+#      wheat's short 2-day cover sufficient (see is_fertilizer_day).
+#
+# The per-tile arithmetic for the one-shot crops is therefore:
+#     WHEAT   +2 units at a REALISED 46.2/unit (tools/flow_gap.py, seed 0 -- the
+#             25 base understates it; market inventory sits below I0 all season)
+#             = +92 against a marginal fertilizer, and wheat is our largest
+#             planting (93 of 125 tiles). It is also our biggest flow gap by far:
+#             56 units delivered vs the top-20's 665.
+#     CARROT  +1 unit at 41.0 realised, and we plant 3 tiles.
+#     MELON   +0 units, on arithmetic alone.
+#
+# AND YET WHEAT IS NOT ADOPTED. The per-tile margin is real and the wiring
+# fires (FERTILIZE 27 -> 99, i.e. ~72 wheat applications landed), but the paired
+# ablation REJECTED it -- tools/fertilizer_ablation.py with CONTROL={STRAWBERRY}
+# vs CANDIDATE={STRAWBERRY,WHEAT}, replay_catalog/references/
+# fertilizer-oneshot-ablation.json:
+#     seed 0  122441 -> 121503   -938  (-0.77%)
+#     seed 1  122649 -> 127891  +5242  (+4.27%)
+#     seed 2  126695 -> 134123  +7428  (+5.86%)
+#     seed 3  130653 -> 120052 -10601  (-8.11%)
+#     seed 4  124235 -> 111715 -12520 (-10.08%)
+#     2/5 seeds improved, mean -2278, worst -12520  -> REJECT
+#
+# Three SYSTEM costs, none of them visible in a per-tile NPV, eat the margin:
+#   1. LABOUR. Those 72 FERTILIZE turns are taken from watering, and labour is
+#      our proven binding constraint -- tools/land_cap_sweep.py showed adding
+#      land (i.e. more work per hand) costs 7-25%. A per-tile margin computed at
+#      zero labour cost is not the margin we actually face.
+#   2. FERTILIZER REVENUE. Fertilizer sales are 13.8% of revenue (242 units at
+#      71.7 avg = 18200). Diverting 72 units forgoes ~5162 of that, and the
+#      offsetting wheat is worth 46.2/unit against fertilizer's 71.7.
+#   3. SHED CONTENTION. shedCapacity is 100 and end-of-day overflow is
+#      DISCARDED (engine:_drop_inventories_to_shed). +144 wheat units at 46.2
+#      crowd out STRAWBERRY/MILK/WOOL at 185-273, so the marginal wheat unit can
+#      have NEGATIVE value once the shed binds.
+# Keep this as the standing reason not to retry wheat on per-tile arithmetic
+# alone. It would need a shed-aware and labour-aware trigger, not a crop-set
+# flip, and that is a separate change with its own gate.
+#
+# On the cost side, charging 100 (the base) per unit is what produced the old
+# -50/-65 verdicts, and it is the wrong price for OUR fertilizer. We do not buy
+# it: we collect 269 units/season free off the animals (COLLECT_FERTILIZER is a
+# pure faucet -- `fertilizer_available` is reset to True unconditionally every
+# night, engine:817) and spend only 27. The other 242 are DUMPED, and because
+# FERTILIZER has no town sink (absent from TOWN_CENTER_PRODUCTS, listed by no
+# shop) our own dumping is the only thing moving its quote, so the marginal unit
+# sells for far less than the 71.7 season average we realise. The correct cost of
+# the next fertilizer applied is that depressed marginal price, not 100.
+#
+# TOMATO is still kept OUT deliberately. +40/tile is inside the noise of price
 # depression and needs perfect 3-event timing to realise; STRAWBERRY at +280 is
 # a 7x thicker edge. Adding tomato later is a separate, separately-gated change.
 FERTILIZE_CROPS = {"STRAWBERRY"}
@@ -125,6 +185,61 @@ def is_production_day(tile, day, spec=None):
     if days_since_first < 0 or days_since_first % interval != 0:
         return False
     return (days_since_first // interval + 1) <= spec["max_yield"]
+
+
+def ripening_window(spec):
+    """[first, last] tile AGE over which WATER adds yield to a one-shot crop.
+
+    engine:427 -- `window_start = (max_yield_day + 1) // 2`, and the bonus
+    applies for `window_start <= age_days <= max_yield_day`.
+        WHEAT  ages 2..4   CARROT ages 2..3   MELON ages 6..12
+    """
+    return (spec["max_yield_day"] + 1) // 2, spec["max_yield_day"]
+
+
+def is_fertilizer_day(tile, day, spec=None):
+    """The single day on which a FERTILIZER should be spent on this tile.
+
+    The two crop families pay through DIFFERENT engine paths, and conflating
+    them is how the one-shot half of this lever stayed hidden:
+
+      * ONGOING (strawberry/tomato) -- the NIGHTLY SETTLE pays:
+            yield += 2 if (was_watered and fertilized) else 1   (engine:786)
+        so the fertilizer must be down on the settle day itself.
+
+      * ONE-SHOT (wheat/carrot/melon) -- the WATER HANDLER pays, once per
+        watered day inside the ripening window:
+            bonus = 2 if fertilized_until_day >= day else 1     (engine:429)
+        This is NOT a settle-night effect at all, which is why
+        is_production_day() (a settle predicate) returns False for these crops
+        and why they looked unfertilizable.
+
+    Timing for one-shot crops: FERTILIZE covers day..day+2 (engine:462-468), so
+    we apply at age `window_start - 1`. Two reasons it is the day BEFORE:
+      1. No intra-turn race. Applying ON `window_start` competes with that same
+         day's WATER; if the water resolves first it takes bonus 1 and that
+         unit of fertilizer is wasted. At window_start-1 the flag is already set
+         when the first in-window water lands, so ordering cannot matter.
+      2. Nothing is lost to the short cover. WHEAT's window is 3 days and the
+         cover only reaches the first 2 of them, but max_yield CLAMPS the total:
+             fertilized   1 + 2 + 2 + 1 = 6 = max_yield
+             plain        1 + 1 + 1 + 1 = 4
+         so the third day's doubling would have been thrown away regardless.
+         CARROT's 2-day window is covered entirely (1 + 2 + 2 -> clamp 4).
+
+    MELON is excluded by FERTILIZE_CROPS, not by this predicate: its 7-day
+    window already reaches the cap of 6 unfertilized, so the doubling buys
+    literally zero units (tools/fertilizer_roi.py: net -300).
+    """
+    if not (isinstance(tile, dict) and tile.get("kind") == "PLANT"):
+        return False
+    spec = spec or CROPS.get(tile.get("crop"))
+    if spec is None:
+        return False
+    if spec.get("ongoing"):
+        return is_production_day(tile, day, spec)
+    window_start, _last = ripening_window(spec)
+    return (day - tile.get("planted_day", 0)) == window_start - 1
 
 SHOPS = {
     "BAKERY": ["EGG", "WHEAT"], "PIZZA_SHOP": ["MILK", "TOMATO", "WHEAT"],

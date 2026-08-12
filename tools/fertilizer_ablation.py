@@ -56,8 +56,17 @@ def _set_lever(crops):
     market_planner.FERTILIZE_CROPS = crops
 
 
+#: Arm definitions. `enabled=False` is the CONTROL arm, `True` the CANDIDATE.
+#: Parameterised (rather than hardcoded to {"STRAWBERRY"} / set()) so the same
+#: paired design can measure an INCREMENT to an already-promoted lever -- e.g.
+#: FERT-ONESHOT-001 adds WHEAT on top of the shipped STRAWBERRY programme, and
+#: its control has to be "strawberry only", not "no fertilizer at all".
+CONTROL_CROPS = {"STRAWBERRY"}
+CANDIDATE_CROPS = {"STRAWBERRY", "WHEAT"}
+
+
 def run_cell(seed, enabled):
-    _set_lever({"STRAWBERRY"} if enabled else set())
+    _set_lever(set(CANDIDATE_CROPS) if enabled else set(CONTROL_CROPS))
 
     # In-process agent: env.run([<file>, ...]) re-imports main.py in a fresh
     # namespace and would discard the patch above.

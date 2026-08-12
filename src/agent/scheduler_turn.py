@@ -1,6 +1,7 @@
 from src.agent.constants import (CROPS, ANIMALS, ANIMAL_COST, SHED_CAPACITY,
                                  _CROP_PLANT_PRIORITY, FERTILIZE_CROPS,
-                                 is_production_day)
+                                 is_production_day, is_fertilizer_day,
+                                 ripening_window)
 from src.agent.routing import assign
 
 
@@ -66,12 +67,21 @@ def _is_production_day(tile, day, spec=None):
 def _fertilizer_pays(crop):
     """Is FERTILIZE on this crop worth more than selling the unit?
 
-    Derived, not imitated -- see tools/fertilizer_roi.py for the arithmetic.
-    Net value of the whole per-tile programme at base prices:
-        STRAWBERRY +280   TOMATO +40   WHEAT -50   CARROT -65   MELON -300
-    Only the ONGOING crops pay. The one-shot crops are clamped by max_yield
-    (MELON already reaches its cap of 6 under daily watering, so the doubling is
-    thrown away) or too cheap per unit to beat the fertilizer's own base of 100.
+    Derived, not imitated -- see tools/fertilizer_roi.py for the arithmetic and
+    the FERTILIZE_CROPS block in constants.py for why that tool's verdict on the
+    one-shot crops was wrong. Short version: it charged every unit at the 100
+    base, but we never buy fertilizer -- we collect ~269/season free off the
+    animals and dump 242 into a market with no town sink, so the marginal unit is
+    worth far less than 100 and WHEAT's +2 units (at a realised 46.2, not the 25
+    base) clear it ON PER-TILE ARITHMETIC. MELON genuinely gains nothing (+0
+    units, its window already reaches the cap); CARROT clears by too little on 3
+    tiles to be worth routing.
+
+    WHEAT is nevertheless NOT in the set: the paired ablation rejected it 2/5
+    seeds, mean -2278, because labour, forgone fertilizer sales and shed overflow
+    eat a margin that a per-tile NPV cannot see. Read the constants.py block
+    before ever flipping it back -- the arithmetic there is an argument FOR wheat
+    and the measurement below it is the argument that beat the arithmetic.
     """
     return crop in FERTILIZE_CROPS
 
@@ -98,6 +108,16 @@ def _needs_fertilizer(tile, day, inv=None):
     The cost of this precision is that a tile missed on its settle day loses
     that event outright -- there is no early-fertilize safety net. That is a
     deliberate throughput bet, and it is what the measurement has to justify.
+
+    FERT-ONESHOT-001: the "which day" question is now delegated to
+    constants.is_fertilizer_day, because the two crop families are paid by
+    DIFFERENT engine paths and therefore want different days:
+        ongoing  -> the settle night pays  -> spend ON the settle day
+        one-shot -> the WATER handler pays -> spend the day BEFORE the ripening
+                    window opens, so the flag is already down when the first
+                    in-window water lands and cannot lose an intra-turn race.
+    Using the settle predicate for both (the old behaviour) silently answered
+    "never" for every one-shot crop.
     """
     if not _is_plant(tile):
         return False
@@ -107,7 +127,7 @@ def _needs_fertilizer(tile, day, inv=None):
         return False
     if int(tile.get("fertilized_until_day", -1)) >= day:
         return False            # today's settle is already paid for
-    return _is_production_day(tile, day)
+    return is_fertilizer_day(tile, day)
 
 
 def _fertilizer_demand(state):
@@ -174,8 +194,8 @@ def _needs_water(tile, day):
         return (_is_production_day(tile, day, spec)
                 and int(tile.get("fertilized_until_day", -1)) >= day)
     age = day - tile.get("planted_day", 0)
-    window_start = (spec["max_yield_day"] + 1) // 2
-    return window_start <= age <= spec["max_yield_day"]
+    window_start, window_end = ripening_window(spec)
+    return window_start <= age <= window_end
 
 
 
