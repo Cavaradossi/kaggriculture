@@ -1,4 +1,5 @@
-from src.agent.routing import greedy_assignment, hungarian_assignment
+from src.agent.routing import (greedy_assignment, hungarian_assignment,
+                               unit_home_quadrant, zone_assignment)
 from src.agent.scheduler_turn import _plant_budget, _routing_tasks, build_turn_actions
 from src.agent.state_parser import GameState
 
@@ -58,6 +59,20 @@ def test_incompatible_nearest_task_does_not_steal_assignment():
         {"target": (9, 9), "rank": 1, "kind": "public", "compatible": {0, 1}},
     ]
     assert hungarian_assignment(units, tasks) == [1, 0]
+
+
+def test_zone_assignment_is_unmodified_with_only_nw_unlocked():
+    """The zone experiment must be a no-op before any expansion is unlocked."""
+    units = [(0, 0), (4, 4)]
+    tasks = [
+        {"target": (1, 1), "rank": 0, "kind": "work"},
+        {"target": (4, 4), "rank": 1, "kind": "pickup_wheat"},
+    ]
+    homes = [unit_home_quadrant(i, ["NW"]) for i in range(len(units))]
+    assert homes == ["NW", "NW"]
+    assert zone_assignment(
+        units, tasks, homes, lambda x, y: "NW", zone_penalty=6, shed_penalty=4
+    ) == hungarian_assignment(units, tasks)
 
 
 def test_colocated_units_do_not_duplicate_an_in_place_harvest():
