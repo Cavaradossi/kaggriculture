@@ -13,7 +13,7 @@ if ROOT not in sys.path:
 from kaggle_environments import make  # noqa: E402
 from main import agent as live_agent  # noqa: E402
 import src.agent.planner_day as planner  # noqa: E402
-import src.agent.scheduler_turn as scheduler  # noqa: E402
+from src.agent.strategy import temporary_overrides  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
 from tests.fixtures.replay_opponents import replay_agent  # noqa: E402
@@ -23,18 +23,16 @@ def capped_agent(cap):
     def agent(obs, config):
         old_cap = planner.ANIMAL_MAX_EXTRA_LAND
         old_winner = planner._WINNER_CACHE
-        old_routing = scheduler.ROUTING_MODE
         try:
             planner.ANIMAL_MAX_EXTRA_LAND = int(cap)
             # Force an upstream request above both treatments; otherwise cap=1
             # can silently equal cap=0 because of the cached online proxy.
             planner._WINNER_CACHE = 2
-            scheduler.ROUTING_MODE = "legacy"
-            return live_agent(obs, config)
+            with temporary_overrides(routing="legacy"):
+                return live_agent(obs, config)
         finally:
             planner.ANIMAL_MAX_EXTRA_LAND = old_cap
             planner._WINNER_CACHE = old_winner
-            scheduler.ROUTING_MODE = old_routing
     return agent
 
 

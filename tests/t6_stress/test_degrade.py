@@ -471,7 +471,7 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 # steady-state sell cap captures more of the produced surplus without losing
 # head-to-head -- mean balance vs the champion rose ~+2200 while win/loss stayed
 # a tie) -> 79605.0. The final step promotes the Hungarian min-cost router
-# (ROUTING_MODE="hungarian" in scheduler_turn.py): on seed0-vs-PASS the legacy
+# (routing_mode="hungarian" in strategy.json): on seed0-vs-PASS the legacy
 # greedy router edges it by ~1.5% (79605 < 80825), but that single seed is not
 # representative -- multi-seed head-to-head means are substantially higher and
 # the win-rate gate vs the champion is non-regressed (tie). This is a routing

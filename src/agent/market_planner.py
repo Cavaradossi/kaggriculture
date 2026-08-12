@@ -21,15 +21,6 @@ LIQUIDATE_FROM_DAY = 28
 HOLD_SOFT_FRAC = 0.85
 
 
-def _legacy_e6_enabled():
-    """Lazily read the legacy module-level E6_ENABLED constant.
-
-    Imported lazily to avoid a top-level cycle (planner_day imports this
-    module's siblings). Lets the L3 sell-hold honour tools/evaluate_e6.py's
-    monkeypatching of planner_day.E6_ENABLED without a separate code path.
-    """
-    from src.agent import planner_day
-    return bool(planner_day.E6_ENABLED)
 from src.agent.capability import CAP_ID
 from src.agent.ledger.core import check_shed_inequality
 from src.agent.strategy import is_enabled as strategy_is_enabled, params as strategy_params
@@ -328,13 +319,11 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     # Endgame: unsold goods score nothing (reward == final money), so on the
     # last days we liquidate everything regardless of price.
     liquidate = state.day >= LIQUIDATE_FROM_DAY
-    # L2/L3 sell-side coordination (takeover D-track). Both are no-ops unless
-    # their strategy flags are on (L3 also honours the legacy E6_ENABLED
-    # constant so tools/evaluate_e6.py still works). During end-game liquidation
-    # we ignore the hold signal: dumping beats holding when goods score nothing.
+    # L2/L3 sell-side coordination. Both are no-ops unless their unified
+    # strategy flags are on. During end-game liquidation we ignore the hold
+    # signal: dumping beats holding when goods score nothing.
     mi_caps = market_impact.advise(state, plan, liquidate=liquidate)
-    e6_hold = e6_consumer.sell_hold_products(
-        opp_intervals, force=_legacy_e6_enabled())
+    e6_hold = e6_consumer.sell_hold_products(opp_intervals)
     hold_set = set() if liquidate else set(e6_hold)
     # At hour 0 the 10-order budget is reserved for land + hires. SELLs are
     # emitted first (INV-004 ordering), so letting them run here would truncate

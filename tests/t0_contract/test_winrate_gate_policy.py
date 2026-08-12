@@ -1,6 +1,7 @@
 import os
 
-from tools.winrate_gate import IsolatedFileAgent, classify_verdict, wilson_ci
+from tools.winrate_gate import (IsolatedFileAgent, classify_verdict,
+                                seed_cluster_summary, wilson_ci)
 
 
 def test_inconclusive_never_promotes_champion():
@@ -25,6 +26,20 @@ def test_significant_non_regressing_candidate_promotes():
 
 def test_crash_always_blocks_promotion():
     assert classify_verdict(0.70, 0.90, 90000, 80000, 1) == "WORSE (crash)"
+
+
+def test_mirrored_games_are_clustered_by_seed_before_wilson_interval():
+    games = [
+        (0, 110, 100, "DONE"), (0, 90, 100, "DONE"),
+        (1, 120, 100, "DONE"), (1, 105, 100, "DONE"),
+        (2, 80, 100, "DONE"), (2, 95, 100, "DONE"),
+    ]
+    report = seed_cluster_summary(games)
+    assert report["n"] == 3
+    assert (report["wins"], report["draws"], report["losses"]) == (1, 1, 1)
+    assert report["paired_score"] == 0.5
+    assert [row["games"] for row in report["rows"]] == [2, 2, 2]
+    assert [row["cluster"] for row in report["rows"]] == [0, 1, 2]
 
 
 def test_file_agents_isolate_same_named_packages(tmp_path):

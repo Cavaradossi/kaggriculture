@@ -250,8 +250,9 @@ def test_e6_wheat_pressure_changes_the_live_day_plan(monkeypatch):
     })
     monkeypatch.setattr("src.agent.planner_day._land_winner_buy", lambda **_: 0)
     monkeypatch.setattr("src.agent.planner_day._load_animal_cfg", lambda: {"enable": False})
-    monkeypatch.setattr("src.agent.planner_day.E6_ENABLED", True)
-    neutral = decide(state, opp_intervals=_opp(buy=(0, 0), sell=(0, 0)))
-    pressure = decide(state, opp_intervals=_opp(buy=(50, 50), sell=(0, 0)))
+    from src.agent.strategy import L_E6_CONSUMER, temporary_overrides
+    with temporary_overrides(layers={L_E6_CONSUMER: True}):
+        neutral = decide(state, opp_intervals=_opp(buy=(0, 0), sell=(0, 0)))
+        pressure = decide(state, opp_intervals=_opp(buy=(50, 50), sell=(0, 0)))
     assert pressure["plant_caps"]["WHEAT"] == neutral["plant_caps"]["WHEAT"] + 5
     assert pressure["plant_caps"]["MELON"] == neutral["plant_caps"]["MELON"] - 5

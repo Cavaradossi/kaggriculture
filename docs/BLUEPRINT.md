@@ -43,7 +43,7 @@ observation
 | `ledger/core.py` + `ledger/timeline.py` | 状态、候选产量、显式订单/入仓日程、情景、`opponent_intervals` | schema v1 时间线逐回合重放买后报价、同价锁步、town、现金、shed 与 Top-10；组合层输出 `binding_constraint` / `clearable_revenue_per_tile` / `clearable_revenue_per_action` / 各约束松弛量 / 逐日现金路径 / 终局余额 / `sale_timing_value_gap` / `latest_commitment_day`（MODELING §3.6 / §4.3 / §5.1）；路线保留 lower/nominal 界与 `uncertain` 标签 |
 | `opponent_tracker.py` | 公开农场、余额、市场变化 | `WHEAT`/`FERTILIZER` 供给/库存区间；实验消费者可开关且生产默认关闭，**非粒子 belief** |
 | `planner_day.py` | 账本、`opponent_intervals`、缓存 | 目标/配额/deadline/计划 |
-| `scheduler_turn.py` + `routing.py` | 计划、单位、地图、每单位私有背包 | farmer/hands 单位动作；生产用 `hungarian`（`ROUTING_MODE="hungarian"`，已晋升，见 MODELING §8.4 / SUBMISSIONS），`legacy` 保留为回退模式 |
+| `scheduler_turn.py` + `routing.py` | 计划、单位、地图、每单位私有背包 | farmer/hands 单位动作；生产用 `hungarian`（`strategy.json:routing_mode`，已晋升，见 MODELING §8.4 / SUBMISSIONS），`legacy` 保留为回退模式 |
 | `market_planner.py` | 配额、库存、订单槽 | ≤10 条订单 |
 | `safety_layer.py` | capability profile、资源 | 合法动作或确定性 fallback |
 
@@ -341,6 +341,7 @@ tests/
 - [x] E5 后（closed 2026-08-11）：cap 0/1 × 10 seeds × 玩家换位 × reactive cap-1 champion 共 40 局；cap1 平均 reward +1,029.2、margin +1,873.75，生产上限固定为 1。
 - [x] replay 治理（2026-08-11）：原始数据迁移到 `replay/{submissions,reference}`，tracked catalog 记录 hash/seat/lineage/land/峰值指标；build/audit/sync 对缺失、未编目、重复、损坏和 drift fail-closed。
 - [x] 动态 Top-10 治理（2026-08-12）：leaderboard `teamId` → 与榜单分数匹配的 active submission → 每队最近 3 个 public episode；10 队/30 座位/29 个累计去重 replay，tracked snapshot + hash catalog + 49/96/161/213 前缀聚类。不得用最新上传替代当前榜单版本。
+- [x] 阶段化侧写（2026-08-12）：`phase_profile.py` 将 30 个 Top-10 座位按四个可解释窗口汇总 labour/空置/作物/动物/土地/市场流，并生成同日里程碑状态包的有向转移图。当前快照中 opening/expansion/production/liquidation 的整回合 PASS 率约为 14.1%/1.5%/0.3%/0.5%，unit-slot idle 率约为 30.2%/14.8%/9.6%/12.9%；二者不得混用。证据 `top-live-phase-profile.json` 仅为相关性侧写。
 - [x] Hybrid 作物簇晋级（2026-08-12）：固定 cap1、渐进动物、Hungarian、E6 off，以 Top-10 STRAWBERRY 信号约束中间组合搜索；`25W/15M/12C/8T/12S` 在 GATE-ISO-001 下对 `55438265` 锁定版本 seeds 0..11 双座位 24/24 胜，Wilson 下界 0.862，进入发布候选。证据为 `crop_mix_mid_vs_champion_isolated.json`。
 - [ ] E5 二次实现：在扩张田专用多回合任务、运输和分品销售完成后，重新做 cap1/2 paired reactive A/B；当前 cap1 是生产默认，不是对双扩地价值的理论否定。
 - [ ] Hybrid option extraction：从动态 replay 检测扩地、扩群、种植 cohort、销售与清算变点，输出带 `precondition/target/reserve/task bundle/termination/fallback/provenance` 的候选；“七阶段”仅为假设，不作为固定 schema。
@@ -355,7 +356,7 @@ tests/
 ### 16.1 作物配比常量（MODELING §3.4.1 vs 代码）
 - **D1 MELON 上限**：§3.4.1 写「MELON 钉死 26 tile，不随 land 扩张」；代码 `constants.ONE_LAND_MELON_CAP = 15`（`planner_day.py:101`），且 `plant_caps["MELON"]` 固定为 15，不随 land 变化。§8.5 的 `25W/15M/12C/8T/12S` 与代码一致（15M）。**结论：§3.4.1 的 26 已过期，代码真相=15。**
 - **D2 WHEAT 每象限增量**：§3.4.1 写「WHEAT +25/象限」；代码 `ONE_LAND_WHEAT_BONUS = 9`（`planner_day.py:100`），即 `WHEAT = 16 + buy_land_target*9`（1-land=25、2-land=34）。**代码真相=+9/象限。**
-- **D3 STRAWBERRY 一地上限**：§3.4.1 写「STRAWBERRY 3」；代码 `ONE_LAND_STRAWBERRY_CAP = 12`（`planner_day.py:102`），`STRAWBERRY = 12 + extra*9`。**代码真相=12（1-land）。**
+- **D3 STRAWBERRY 一地上限**：§3.4.1 写「STRAWBERRY 3」；hybrid 发布时代码为 12，FERT-PAIR 改变收益函数后，STRA-ACRE-001 已将 `ONE_LAND_STRAWBERRY_CAP` 晋升为 **18**，即 `STRAWBERRY = 18 + extra*9`。证据为 `replay_catalog/references/strawberry-acreage-sweep.json`；当前代码真相=18（1-land）。
 - **D4 CARROT 一地上限**：§3.4.1 写「CARROT 4·land → 1-land=4」；代码 `CARROT = L1_CROP_CAPS["CARROT"](=4) + buy_land_target*4`（1-land=8、2-land=12）。`SUBMISSIONS.md` 中 `55450941` 行写「25W/15M/**12C**/8T/12S」是把 2-land 的 CARROT=12 与 1-land 的其它值混写，1-land 稳态实际为 **8C**。**代码真相：1-land=8、2-land=12。**
 
 ### 16.2 计划字段被 scheduler 忽略（MODELING §3.4.1 vs 代码）
@@ -363,15 +364,17 @@ tests/
 
 ### 16.3 目录镜像漂移（本 §4 自身规则）
 - **D6 缺失模块**：`src/agent/` 实际存在 `e6_consumer.py` / `market_impact.py` / `meta_controller.py` / `strategy.py`（D-track 接管新增的 L2/L3/L4 战略层），但 §4 磁盘镜像树此前未列出。本次已将其补入 §4。**结论：登记已对齐；这些模块的引入未经 §4 同步，属历史漂移。**
-- **D7 双开关源**：策略层存在两套开关——`params/strategy.json` 的 `layers.*`（生产全 false）与代码内常量（`planner_day.E6_ENABLED`、`scheduler_turn.ROUTING_MODE`）。`e6_consumer.is_enabled()` / `market_impact` / `meta_controller` 读 `strategy.json`；但 `planner_day.decide` 的 L3 分支仍同时检查模块级 `E6_ENABLED` 与 `e6_consumer.is_enabled()`（`planner_day.py:285`）。**结论：两套真源并存，改策略须两处都查，维护风险高。**
-- **D8 `ROUTING_MODE` 注释过期**：`scheduler_turn.py:5` 注释写「EXPERIMENT routing (revert to legacy after gate)」，但 Hungarian 已在 §8.4 / `SUBMISSIONS.md` 晋升为生产默认（`production_default="hungarian"`）。注释与现状矛盾，易误导回退。**建议改为「生产默认，晋升于 8dae59f/9165e93」。**
+- **D7 双开关源**：历史上 `strategy.json` 与 `planner_day.E6_ENABLED` / `scheduler_turn.ROUTING_MODE` 并存。现已删除两个模块级生产开关，E6 与 routing 统一由 `params/strategy.json` 读取；离线消融使用 `strategy.temporary_overrides()` 显式覆盖。生产值保持 E6 off、Hungarian。**状态：已对齐。**
+- **D8 routing 注释过期**：Hungarian 已是生产默认；现由 `strategy.json:routing_mode` 表达并由契约测试锁定。**状态：已对齐。**
+- **D9 ongoing crop interval**：FERT-PAIR-001 发现 `CROPS` 缺少 ongoing 生产间隔，现已补入并由 `constants.is_production_day` 统一消费。**状态：已对齐。**
+- **D10 胜率门禁独立性**：旧 `winrate_gate.py` 把同一 seed 的双座位镜像当独立 Bernoulli 样本；现已按 seed 聚合 margin，pool 按 `(episode, source seat)` 聚合，并强制 strict file gate 保存 JSON。STRA-ACRE-001 已按新口径重验为 12 seeds `10/0/2`、Wilson low 0.552、`STRICTLY_BETTER`，证据 `strawberry_acreage_vs_fert_base_clustered.json`。**状态：已修复并重验。**
+- **D11 土地常量双真源**：`constants.py` 与 `ledger/core.py` 曾重复定义 `LAND_ORDER/LAND_PRICES`；ledger 现直接导入 constants 真源。**状态：已对齐。**
 
 ### 16.4 其它已确认事实（非偏差，记录备查）
-- **worktree 实物**：仓库根存在 `.wt_champion_lock/` 与 `.wt_crop_mid/` 两个 git worktree，承载 `winrate_gate --mode file` 的「champion lock」隔离比对（MODELING §8.4 GATE-ISO-001）。未被任何文档列为产物，属 dev-only 隐式依赖。
-- **git HEAD**：`d6b1139`（tag `sub/2026-08-12-b`，"hybrid crop mix"）为当前实现基线；`979d146` 为 `55450941` 的构建 commit，`0443629` 为 champion-lock（`55438265`/`55448422`）的锁定 commit。
+- **worktree 实物**：仓库根当前存在 `.wt_champion/`、`.wt_champion_lock/`、`.wt_crop_mid/`、`.wt_fert_base/` 四个 dev-only worktree。严格 file gate 依赖其目标 `main.py`，但 worktree 本身不进提交包。
+- **champion lineage**：`replay_catalog/champion-lineage.json` 是当前机器可读真源，锁定线上冠军 `55455634`、commit `af14b0f`、tag `sub/2026-08-12-c` 与 `.wt_fert_base/main.py`。`.wt_champion_lock` 只是旧 `0443629` 历史 worktree，不再作为门禁默认。
 
 ### 16.5 接管须立即处理项
 1. 决定 D5 的处置：接线 `plan["plant_priority"]` 到 `scheduler_turn._crop_to_plant`，或在文档中明确「land-aware 种植优先级不生效，仅 seed_priority 生效」并相应收敛 §3.4.1。
-2. 统一 D7 的双开关：将 `planner_day.E6_ENABLED`、`scheduler_turn.ROUTING_MODE` 收口到 `strategy.json` / `params`，消除真源分裂。
-3. 修正 D8 注释。
-4. 在 `SUBMISSIONS.md` 的 `55450941` 行把 CARROT 标注为「1-land 稳态 8C、2-land 12C」，消除 12C 误导。
+2. ~~统一 D7 双开关~~：已完成；后续生产策略只改 `strategy.json`。
+3. ~~固化 `af14b0f`/`55455634` champion lineage~~：已完成；后续 challenger 均按 D10 新口径落盘 JSON。

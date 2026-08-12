@@ -115,11 +115,6 @@ ONE_LAND_STRAWBERRY_CAP = 18
 # ablation found no response against the reactive champion and seed-dependent
 # gains/losses against the pressure replay, so no empirical threshold is safe
 # enough to ship as a production default yet.
-E6_ENABLED = False
-E6_WHEAT_PRESSURE_THRESHOLD = 12
-E6_WHEAT_TILE_SHIFT = 5
-
-
 def _plant_deadline(crop):
     """Last day on which planting `crop` can still reach a harvest.
 
@@ -240,9 +235,8 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     # L3 opponent-flow consumer (takeover D-track). Delegated to e6_consumer,
     # which shifts WHEAT/MELON tiles when the public conservation tracker says
     # the opponent is a net WHEAT buyer. Gated by the ``e6_consumer`` strategy
-    # flag; the legacy module-level E6_ENABLED stays False (pinned by
-    # tests/t6_stress/test_experiment_decisions.py) as the documented production
-    # default. The layer promotes only after the BLUEPRINT double gate passes.
+    # flag in params/strategy.json (pinned by the experiment-decision contract).
+    # The layer promotes only after the BLUEPRINT double gate passes.
     # Past a crop's planting deadline the seed can never mature -- zero the cap
     # so neither the seed buyer nor the scheduler wastes cash/actions on it.
     for crop in list(plant_caps):
@@ -291,20 +285,10 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "animal_mix": animal_mix,
         "opening_book": FERTILIZER_BOOTSTRAP["opening_book"] if bootstrap_animals else None,
     }
-    # L3: opponent-flow-driven production shift (gated by e6_consumer flag OR
-    # the legacy module-level E6_ENABLED constant, so the A/B harness
-    # tools/evaluate_e6.py still works). When the legacy constant is the active
-    # switch we use the legacy threshold/shift constants.
-    e6_active = bool(E6_ENABLED) or e6_consumer.is_enabled()
-    if e6_active and opp_intervals:
-        if E6_ENABLED:
-            e6_cfg = {"wheat_pressure_threshold": E6_WHEAT_PRESSURE_THRESHOLD,
-                      "wheat_tile_shift": E6_WHEAT_TILE_SHIFT}
-            force = True
-        else:
-            e6_cfg = None
-            force = False
-        plan = e6_consumer.apply_production(plan, opp_intervals, cfg=e6_cfg, force=force)
+    # L3 is controlled only by params/strategy.json. Offline A/B tools use the
+    # explicit strategy.temporary_overrides context instead of a second flag.
+    if e6_consumer.is_enabled() and opp_intervals:
+        plan = e6_consumer.apply_production(plan, opp_intervals)
     # L4: tournament meta-control -- calibrate risk to the live money lead/lag
     # (gated by meta_control flag). No-op unless enabled.
     plan, _meta_mode = meta_controller.adjust_plan(plan, state.money(), opp_money)

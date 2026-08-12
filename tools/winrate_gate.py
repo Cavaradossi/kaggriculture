@@ -180,6 +180,34 @@ def classify_verdict(ci_low, ci_high, mean_reward, min_reward, crashes,
     return "INCONCLUSIVE"
 
 
+def seed_cluster_summary(games):
+    """Collapse mirrored seats into independent, seat-balanced seed outcomes.
+
+    The two seat orientations for one seed share a random world. Counting them
+    as independent Bernoulli observations narrows the interval without adding
+    an independent draw. Decide one outcome per seed from the sum of its reward
+    margins instead.
+    """
+    margins = {}
+    for seed, candidate_reward, opponent_reward, _status in games:
+        margins.setdefault(seed, []).append(candidate_reward - opponent_reward)
+    rows = []
+    for seed in sorted(margins):
+        margin = sum(margins[seed])
+        outcome = 1.0 if margin > 0 else 0.5 if margin == 0 else 0.0
+        rows.append({"cluster": seed, "games": len(margins[seed]),
+                     "margin_sum": margin, "outcome": outcome})
+    n = len(rows)
+    wins = sum(row["outcome"] == 1.0 for row in rows)
+    draws = sum(row["outcome"] == 0.5 for row in rows)
+    losses = sum(row["outcome"] == 0.0 for row in rows)
+    score = (wins + 0.5 * draws) / n if n else 0.0
+    low, high = wilson_ci(wins + 0.5 * draws, n)
+    return {"n": n, "wins": wins, "draws": draws, "losses": losses,
+            "paired_score": score, "ci_low": low, "ci_high": high,
+            "rows": rows}
+
+
 def run_game(opp, seed, candidate_first, candidate):
     set_run_mode(RunMode.LOCAL_DEV)
     reset_sessions()
@@ -217,19 +245,22 @@ def main():
 
     if args.mode == "file" and not args.opponent:
         ap.error("--mode file requires --opponent PATH")
+    if args.mode == "file" and not args.allow_inconclusive and not args.out_json:
+        ap.error("strict --mode file requires --out-json for auditable evidence")
 
     candidate = (os.path.join(ROOT, "main.py")
                  if args.mode == "file" else imported_candidate)
     seats = [True, False] if not args.no_mirror else [True]
 
-    games = []  # (seed, cand_reward, opp_reward, status)
+    games = []  # (independent cluster key, cand_reward, opp_reward, status)
     if args.mode == "pool":
         for ep in load_pool()["episodes"]:
             for source_seat in (0, 1):
                 opp = replay_agent(ep["episode_id"], source_seat)
                 for cand_first in seats:
                     cr, orr, st = run_game(opp, ep["seed"], cand_first, candidate)
-                    games.append((ep["seed"], cr, orr, st))
+                    games.append((f"episode-{ep['episode_id']}-seat-{source_seat}",
+                                  cr, orr, st))
     elif args.mode == "file":
         seeds = [int(s) for s in (args.seeds or
                 "0,1,2,3,4,5,6,7,8,9,10,11").split(",") if s != ""]
@@ -247,15 +278,16 @@ def main():
                 cr, orr, st = run_game(args.builtin, seed, cand_first, candidate)
                 games.append((seed, cr, orr, st))
 
-    wins = sum(1 for _, cr, orr, _ in games if cr > orr)
-    draws = sum(1 for _, cr, orr, _ in games if cr == orr)
-    losses = sum(1 for _, cr, orr, _ in games if cr < orr)
-    n = len(games)
-    # Bradley-Terry treats a tie as information, so score it as half a win
-    # instead of dropping every draw from the statistical sample.
-    paired_score = (wins + 0.5 * draws) / n if n else 0.0
-    ci_low, ci_high = wilson_ci(wins + 0.5 * draws, n)
-    mean_cand = sum(cr for _, cr, _, _ in games) / n if n else 0.0
+    game_wins = sum(1 for _, cr, orr, _ in games if cr > orr)
+    game_draws = sum(1 for _, cr, orr, _ in games if cr == orr)
+    game_losses = sum(1 for _, cr, orr, _ in games if cr < orr)
+    game_n = len(games)
+    clusters = seed_cluster_summary(games)
+    wins, draws, losses, n = (clusters[key] for key in
+                              ("wins", "draws", "losses", "n"))
+    paired_score = clusters["paired_score"]
+    ci_low, ci_high = clusters["ci_low"], clusters["ci_high"]
+    mean_cand = sum(cr for _, cr, _, _ in games) / game_n if game_n else 0.0
     min_cand = min((cr for _, cr, _, _ in games), default=0.0)
     crashes = sum(1 for _, _, _, st in games if st != "DONE")
 
@@ -263,8 +295,9 @@ def main():
     for seed, cr, orr, st in games:
         print(f"{seed},{cr},{orr},{st}")
     print("---")
-    print(f"games={n} wins={wins} draws={draws} losses={losses}")
-    print(f"paired_score(draw=0.5)={paired_score:.3f} "
+    print(f"games={game_n} wins={game_wins} draws={game_draws} losses={game_losses}")
+    print(f"independent_clusters={n} wins={wins} draws={draws} losses={losses}")
+    print(f"seed_clustered_score(draw=0.5)={paired_score:.3f} "
           f"Wilson95%=[{ci_low:.3f},{ci_high:.3f}]")
     print(f"mean_cand={mean_cand:.1f} min_cand={min_cand:.1f} crashes={crashes}")
 
@@ -296,7 +329,9 @@ def main():
                 "paired_score": paired_score, "win_rate": paired_score,
                 "ci_low": ci_low, "ci_high": ci_high,
                 "mean_reward": mean_cand, "min_reward": min_cand,
-                "crashes": crashes,
+                "crashes": crashes, "game_count": game_n,
+                "game_wins": game_wins, "game_draws": game_draws,
+                "game_losses": game_losses, "clusters": clusters["rows"],
             }, f, indent=2)
         print(f"wrote {args.out_json}")
 

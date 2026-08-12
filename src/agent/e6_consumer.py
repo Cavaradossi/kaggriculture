@@ -97,9 +97,8 @@ def apply_production(plan, opp_intervals, cfg=None, force=False, confidence=None
     an uninformed bound is exactly what regressed the paired gate, so a weak or
     absent read is a no-op.
 
-    ``force=True`` bypasses the strategy flag AND the confidence gate (legacy
-    A/B harness / tools/evaluate_e6.py, which toggle the module-level
-    ``planner_day.E6_ENABLED`` directly).
+    ``force=True`` bypasses the strategy flag and confidence gate for focused
+    unit tests. Offline A/B runs override the unified strategy configuration.
     """
     if not (force or strategy_is_enabled(L_E6_CONSUMER)):
         return plan

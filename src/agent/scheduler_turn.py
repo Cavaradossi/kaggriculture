@@ -3,9 +3,8 @@ from src.agent.constants import (CROPS, ANIMALS, ANIMAL_COST, SHED_CAPACITY,
                                  is_production_day, is_fertilizer_day,
                                  ripening_window)
 from src.agent.routing import assign
+from src.agent.strategy import routing_mode as strategy_routing_mode
 
-
-ROUTING_MODE = "hungarian"  # EXPERIMENT routing (revert to "legacy" after gate)
 
 
 def _is_plant(tile):
@@ -656,7 +655,7 @@ def build_turn_actions(state, plan, routing_mode=None):
     units = state.unit_positions()
     placed = max(1, _placed_animal_count(state))
     pickup_batch = max(1, (placed + max(1, len(units)) - 1) // max(1, len(units)))
-    mode = routing_mode or plan.get("routing_mode") or ROUTING_MODE
+    mode = routing_mode or plan.get("routing_mode") or strategy_routing_mode()
     tasks = [] if mode == "legacy" else _routing_tasks(state, plan, budget)
     assignment = ([None] * len(units) if mode == "legacy"
                   else assign(units, tasks, mode))

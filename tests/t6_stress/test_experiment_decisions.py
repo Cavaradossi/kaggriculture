@@ -2,7 +2,7 @@ import json
 import os
 
 import src.agent.planner_day as planner
-import src.agent.scheduler_turn as scheduler
+from src.agent.strategy import L_E6_CONSUMER, is_enabled, routing_mode
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -30,11 +30,11 @@ def test_e5_result_matches_production_land_cap():
 def test_e6_result_matches_disabled_production_consumer():
     report = _result("e6_consumer_ab.json")
     assert report["decision"]["selected"] == "off"
-    assert report["decision"]["production_enabled"] is planner.E6_ENABLED is False
+    assert report["decision"]["production_enabled"] is is_enabled(L_E6_CONSUMER) is False
 
 
 def test_routing_production_default_promoted_to_hungarian():
-    """ROUTING_MODE ships as "hungarian" after the promotion gate.
+    """The unified strategy config ships Hungarian after the promotion gate.
 
     The original A/B records (routing_constraints_ab.json, routing_live_ab.json)
     concluded "legacy" on an *older* codebase and are preserved verbatim as
@@ -42,10 +42,10 @@ def test_routing_production_default_promoted_to_hungarian():
     decision and its evidence live in routing_hungarian_promotion.json.
     """
     promotion = _result("routing_hungarian_promotion.json")
-    assert scheduler.ROUTING_MODE == "hungarian"
+    assert routing_mode() == "hungarian"
     assert promotion["decision"]["treatment_promoted"] is True
     assert promotion["decision"]["production_default"] == "hungarian"
-    assert promotion["decision"]["production_default"] == scheduler.ROUTING_MODE
+    assert promotion["decision"]["production_default"] == routing_mode()
 
 
 def test_routing_historical_ab_records_are_preserved():

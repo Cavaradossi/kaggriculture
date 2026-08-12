@@ -14,7 +14,7 @@ from main import agent as live_agent  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
 import src.agent.planner_day as planner  # noqa: E402
-import src.agent.scheduler_turn as scheduler  # noqa: E402
+from src.agent.strategy import L_E6_CONSUMER, temporary_overrides  # noqa: E402
 from tests.fixtures.replay_opponents import replay_agent  # noqa: E402
 
 
@@ -28,21 +28,20 @@ def parse_config(spec):
 
 def configured_agent(config):
     def agent(obs, env_config):
-        old = (planner.E6_ENABLED, planner.E6_WHEAT_PRESSURE_THRESHOLD,
-               planner.E6_WHEAT_TILE_SHIFT, planner.ANIMAL_MAX_EXTRA_LAND,
-               planner._WINNER_CACHE, scheduler.ROUTING_MODE)
+        old = (planner.ANIMAL_MAX_EXTRA_LAND, planner._WINNER_CACHE)
         try:
-            planner.E6_ENABLED = config["enabled"]
-            planner.E6_WHEAT_PRESSURE_THRESHOLD = config["threshold"]
-            planner.E6_WHEAT_TILE_SHIFT = config["shift"]
             planner.ANIMAL_MAX_EXTRA_LAND = 1
             planner._WINNER_CACHE = 2
-            scheduler.ROUTING_MODE = "legacy"
-            return live_agent(obs, env_config)
+            with temporary_overrides(
+                    routing="legacy",
+                    layers={L_E6_CONSUMER: config["enabled"]},
+                    params_by_layer={L_E6_CONSUMER: {
+                        "wheat_pressure_threshold": config["threshold"],
+                        "wheat_tile_shift": config["shift"],
+                    }}):
+                return live_agent(obs, env_config)
         finally:
-            (planner.E6_ENABLED, planner.E6_WHEAT_PRESSURE_THRESHOLD,
-             planner.E6_WHEAT_TILE_SHIFT, planner.ANIMAL_MAX_EXTRA_LAND,
-             planner._WINNER_CACHE, scheduler.ROUTING_MODE) = old
+            planner.ANIMAL_MAX_EXTRA_LAND, planner._WINNER_CACHE = old
     return agent
 
 

@@ -18,6 +18,7 @@ The loader mirrors ``budget.py``: cached, RunMode-aware, never raises ONLINE.
 """
 import json
 import os
+from contextlib import contextmanager
 
 from src.agent.contracts import RunMode, get_run_mode
 
@@ -33,6 +34,9 @@ DEFAULTS = {
     L_E6_CONSUMER: False,
     L_META_CONTROL: False,
 }
+
+DEFAULT_ROUTING_MODE = "hungarian"
+ROUTING_MODES = ("legacy", "greedy", "hungarian")
 
 # Per-layer tunables. These are the conservative starting points used by the
 # promotion gates; they are NOT the final promoted values (those land in
@@ -101,6 +105,9 @@ def _validate(data, path):
     for key in ALL_LAYERS:
         if key not in layers:
             return "strategy.json %s missing layer flag %r" % (path, key)
+    if data.get("routing_mode") not in ROUTING_MODES:
+        return "strategy.json %s has invalid routing_mode %r" % (
+            path, data.get("routing_mode"))
     return None
 
 
@@ -129,6 +136,7 @@ def load(path=None, force=False):
             raise ValueError(err)
         _LAST_ERROR = err
         merged = {
+            "routing_mode": DEFAULT_ROUTING_MODE,
             "layers": dict(DEFAULTS),
             "params": {k: dict(v) for k, v in PARAM_DEFAULTS.items()},
         }
@@ -140,7 +148,11 @@ def load(path=None, force=False):
         for k in params:
             if isinstance(data.get("params", {}).get(k), dict):
                 params[k].update(data["params"][k])
-        merged = {"layers": layers, "params": params}
+        merged = {
+            "routing_mode": data.get("routing_mode", DEFAULT_ROUTING_MODE),
+            "layers": layers,
+            "params": params,
+        }
 
     if path is None:
         _CACHE = merged
@@ -153,6 +165,35 @@ def is_enabled(layer, path=None):
 
 def params(layer, path=None):
     return dict(load(path).get("params", {}).get(layer, {}))
+
+
+def routing_mode(path=None):
+    return load(path).get("routing_mode", DEFAULT_ROUTING_MODE)
+
+
+@contextmanager
+def temporary_overrides(routing=None, layers=None, params_by_layer=None):
+    """Temporarily override strategy inputs for an offline experiment."""
+    global _CACHE
+    previous = _CACHE
+    base = load()
+    overridden = {
+        "routing_mode": base["routing_mode"],
+        "layers": dict(base["layers"]),
+        "params": {key: dict(value) for key, value in base["params"].items()},
+    }
+    if routing is not None:
+        if routing not in ROUTING_MODES:
+            raise ValueError("invalid routing mode %r" % routing)
+        overridden["routing_mode"] = routing
+    overridden["layers"].update(layers or {})
+    for key, values in (params_by_layer or {}).items():
+        overridden["params"].setdefault(key, {}).update(values)
+    _CACHE = overridden
+    try:
+        yield
+    finally:
+        _CACHE = previous
 
 
 def reset_for_test():

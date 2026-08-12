@@ -1,6 +1,6 @@
 from src.agent.constants import (
     SHED_CAPACITY, TOWN_CENTER_PRODUCTS, CROPS, STARTING_MONEY, SHOPS,
-    MAX_SHOP_INSTANCES, cumulative_hire_cost,
+    MAX_SHOP_INSTANCES, cumulative_hire_cost, LAND_ORDER, LAND_PRICES,
 )
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
 from src.agent.ledger.absorption import daily_absorption, unlocked_instance_count
@@ -11,9 +11,6 @@ from src.agent.lib.prices import price_for, price_path, sale_price_path, _MARKET
 from src.agent.ledger.timeline import day_indexed_ledger, route_bounds
 from src.agent.ledger.animal import animal_quota_row
 
-# Land economics — source: kaggriculture.py:82-83 (pinned 1.32.6).
-LAND_ORDER = ["NE", "SW", "SE"]          # unlock order beyond NW
-LAND_PRICES = [1000, 2000, 4000]         # cost of 1st/2nd/3rd extra quadrant
 TILES_PER_QUADRANT = 25                   # boardSize=10 -> 5x5 per quadrant
 
 

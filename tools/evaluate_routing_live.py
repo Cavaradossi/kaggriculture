@@ -14,15 +14,15 @@ from kaggle_environments import make  # noqa: E402
 from main import agent as live_agent  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
-import src.agent.scheduler_turn as scheduler  # noqa: E402
+from src.agent.strategy import temporary_overrides  # noqa: E402
 from tests.fixtures.replay_opponents import replay_agent  # noqa: E402
 
 
 def routed_agent(mode, latencies=None):
     def agent(obs, config):
-        scheduler.ROUTING_MODE = mode
         started = time.perf_counter_ns()
-        action = live_agent(obs, config)
+        with temporary_overrides(routing=mode):
+            action = live_agent(obs, config)
         if latencies is not None:
             latencies.append((time.perf_counter_ns() - started) / 1_000_000)
         return action

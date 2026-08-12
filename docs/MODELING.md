@@ -210,7 +210,7 @@ $$
 - **`plant_priority` 随 land 数切换**：1-land 维持 `MELON→WHEAT→CARROT→TOMATO→STRAWBERRY`；2+ land 改为 `MELON→STRAWBERRY→CARROT→TOMATO→WHEAT`，使扩张田真正多样化而非被 WHEAT 填充吞没。
 - **`seed_priority` 单独排序现金承诺**：WHEAT 最低 feed/cash-engine 数量先满足；其余预算在 1-land 优先 MELON，在 2+ land 优先 STRAWBERRY/CARROT/TOMATO，防止额外 WHEAT 采购先耗尽扩张田的多样化现金。
 
-> **文档—代码漂移（2026-08-12 接管复核）**：本节数值描述 2026-08-11 状态。2026-08-12 hybrid 作物簇已改为代码常量 `ONE_LAND_MELON_CAP=15`（非 26）、`ONE_LAND_WHEAT_BONUS=9`（非 +25/象限）、`ONE_LAND_STRAWBERRY_CAP=12`（非 3）；`planner_day` 中 `CARROT = L1_CROP_CAPS["CARROT"](=4) + buy_land_target*4`（1-land=8、2-land=12）。这些与 §8.5 的 `25W/15M/12C/8T/12S` 一致，完整登记见 BLUEPRINT §16。
+> **文档—代码漂移（2026-08-12 接管复核）**：本节数值描述 2026-08-11 状态。当前代码常量为 `ONE_LAND_MELON_CAP=15`（非 26）、`ONE_LAND_WHEAT_BONUS=9`（非 +25/象限）、`ONE_LAND_STRAWBERRY_CAP=18`（FERT-PAIR 后由 12 晋升，非 3）；`planner_day` 中 `CARROT = L1_CROP_CAPS["CARROT"](=4) + buy_land_target*4`（1-land=8、2-land=12）。§8.5 的 `25W/15M/12C/8T/12S` 是历史发布描述，并混用了 2-land 的 CARROT 值。完整登记见 BLUEPRINT §16。
 
 最终 cap1/2 配对实验使用 5 seeds、双座位和 reactive cap-1 champion。cap1/cap2 mean reward 为 53,970.4/42,896.0，min 为 34,049/22,163；cap2 峰值作物由 38.4 提高到 55.9，并按 day 8/day 10–11 分阶段买到两块新地，但产出未被路线和销售变现。因此 `ANIMAL_MAX_EXTRA_LAND=1` 仍是生产默认。三局 70k–102k 顶尖 replay 的高分座位均在约 day 6/day 10 达到 3 象限，说明双扩地仍是 reopened 研究方向，而非已被理论否定。类似地，replay 形状的 day5–11 快速扩群与旧 target 直接对打虽平均 +2,066.9，但只有 5/10 胜且最差 −2,673，故当前理论不能把“顶尖时点”直接变成无条件线上规则。structure commitment 修复后的当前 seed0 对 PASS golden 为 69,723，旧 80,825 仅作历史快照。
 
@@ -669,8 +669,11 @@ head-to-head 缺口，而非在 L2/L3/L4 交互层上继续加力（其门禁全
   状态。这是"比上一轮提交更强"的严谨判定：候选用 `ROOT/main.py`，对手用
   `--opponent` 指向的冠军锁定 worktree `main.py`。
 - `--baseline-json F`：与上一轮提交的结果比对 mean/min + 胜率，输出 delta。
-- `--out-json F`：把本轮结果落盘，作为下一轮提交的 `--baseline-json`。
-- 判定：平局按半胜计入 paired score；`ci_low > 0.5` 且 mean、min、崩溃率均不回归 →
+- `--out-json F`：把本轮结果落盘，作为下一轮提交的 `--baseline-json`；严格 file gate
+  强制要求该参数，禁止只在 commit message 中保存晋级证据。
+- 判定：同一 seed 的双座位镜像先按两局 reward margin 之和聚合为一个独立 outcome；
+  pool 模式按 `(episode, source seat)` 聚合。平局按半胜计入 clustered score；
+  `ci_low > 0.5` 且 mean、min、崩溃率均不回归 →
   `STRICTLY_BETTER`。否则为 `INCONCLUSIVE` 或 `WORSE`；`INCONCLUSIVE` 只能保留为
   challenger，不能替换 champion 或污染 latest-2。严格模式现在是默认行为；仅离线研究可用
   `--allow-inconclusive`。
@@ -684,6 +687,12 @@ agent 使用独立 spawn 解释器，并在导入目标前清除继承的 `main`
 因此，**修复前所有 worktree file-mode 头对头结果只能作为历史筛选，不能构成
 `STRICTLY_BETTER`、无回归或晋升证据**。线上 score/replay 与不并置两个 worktree
 模块的开放环冻结池结果不受该污染影响。
+
+**统计口径校正（GATE-CLUSTER-001，2026-08-12）**：旧实现把同一 seed 的两个座位镜像
+作为两个独立 Bernoulli 样本计算 Wilson 区间。镜像用于消除座位偏差，但不产生第二个
+独立随机世界；STRA-ACRE-001 的 `17/24`、Wilson low `0.508` 因此偏乐观。工具现按
+seed 聚合两局 margin 后再计算区间，并强制 strict file gate 落盘 JSON。历史 JSON 和
+commit message 中以 game 数为 `n` 的区间继续保留追溯，但不能授权新晋级。
 
 **历史回归复盘（证据已降级）**：线上 `55430463=680.2` < `55422258=692.8`
 （`kaggle competitions submissions -c kaggriculture` 实证）。但冠军头对头门禁显示
@@ -700,7 +709,7 @@ HEAD 与冠军为**平局**（24 局 9 胜 / 6 平 / 9 负，mean 55843，0 崩�
 11 胜 / 2 平 / 11 负（head-to-head 平局 → 无 BT 回归），mean 余额 +2200
 （58043 vs 55843），`PASS` seed0 anchor `69723→80825`。
 
-**路由升级历史（线上结果保留，旧头对头证据已降级）**：在上述配置之上，将 `scheduler_turn.ROUTING_MODE`
+**路由升级历史（线上结果保留，旧头对头证据已降级）**：在上述配置之上，将 `strategy.json:routing_mode`
 由 `legacy`（贪心就近 + `claimed` 集合）切换为 `hungarian`（最小代价分配，
 cost = `rank*1000 + manhattan_distance`，见 `routing.py`）。注意原
 `routing_constraints_ab.json` / `routing_live_ab.json` 在**更早的代码基线**上结论是
@@ -1002,7 +1011,7 @@ shed 损失和胜负区间共同判断。由于对手抽样、在线更新和重
 
 ## 附录 D：可选研究方向
 
-> **落地状态（2026-08-12 对齐）**：上线顺序见本节末尾。截至本日，`图论` 项的 **二分匹配 / 最小费用流（Hungarian）** 已晋升生产（`scheduler_turn.ROUTING_MODE="hungarian"`，见 §8.4；git `8dae59f`/`9165e93`，`SUBMISSIONS.md` 已记录）。其余项均仍处离线/实验阶段，本仓库未接入。
+> **落地状态（2026-08-12 对齐）**：上线顺序见本节末尾。截至本日，`图论` 项的 **二分匹配 / 最小费用流（Hungarian）** 已晋升生产（`strategy.json:routing_mode="hungarian"`，见 §8.4；git `8dae59f`/`9165e93`，`SUBMISSIONS.md` 已记录）。其余项均仍处离线/实验阶段，本仓库未接入。
 > 结合本仓库**开放网格**特性（锁地可通行、单位可叠格，`_step_toward` 不查障碍 → BFS 距离 = Manhattan 距离）与已知缺口，下一优先研究的**实际排序**修订为：① **2nd-quadrant 网络流 / 时间扩展物流**——解锁 cap2 后让 SW 象限作物真正送达中央 shed（当前 cap2 因无专用运输而 yield≈0，见 `winrate_hungarian_cap2_vs_champion.json`；这是 `2-land monetization` 的落地方法，也是本轮"deeper lever"尚未闭合的一半）；② `图论` 的**最短路 / 碰撞规避执行**（开放网格下距离收益有限，价值主要在避免多单位挤占同格与正确的往返 deadline 计费）；③ 离线 `CP-SAT` / `模拟退火` archetype 搜索（更好的作物组合 / cohort / 扩地时点）；④ 滚动时域 DP。RL / PSRO / Stackelberg / MPEC 仍仅离线研究，不进 submission 热路径。
 
 - **动态规划 / 滚动时域**：适合日级 cohort、现金和 `latest_commitment_day`，状态压缩为余额区间、各品库存桶、土地/动物数和剩余日；精确 DP 只做离线 oracle，线上使用截断 beam 或缓存的 2–5 天滚动修正。原始地图与两方私有库存直接入状态会爆炸，不可行。

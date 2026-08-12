@@ -88,6 +88,23 @@ episodes，直赛 replay 只存一份，队伍 seat 放在 selection 记录中�
 uncataloged raw。分析器同时比较逐字动作和去坐标宏动作，49/96/161/213 只是聚类与
 变点观察点，不是预设策略阶段。
 
+阶段侧写使用 `tools/phase_profile.py`，输出
+`replay_catalog/references/top-live-phase-profile.json`。它将 labour slot 的
+work/move/idle、整回合 PASS、作物/动物/weed、土地、现金、买种/买粮和分品销售放在
+同一口径下，并按 opening(day 0–4)、expansion(5–11)、production(12–26)、
+liquidation(27–29) 汇总。四段只是可解释的报告窗口，不宣称为真实隐状态；真实结构
+另以里程碑同日状态包及其有向转移频次表达。相关系数只能提出候选，不构成因果或晋级
+证据。MST 会丢掉方向、频次和条件分支，不作为策略树主模型；后续 option extraction
+应从该有向状态图提取 `precondition/action/termination/fallback`，再做反事实门禁。
+每次更新 top-live selection 后，用以下命令重新整理侧写（只读 raw，不做 retention）：
+
+```bash
+.venv/bin/python tools/phase_profile.py \
+  --manifest replay_catalog/references/top-live.json \
+  --replay-root replay/reference/top-live/episodes \
+  --output replay_catalog/references/top-live-phase-profile.json
+```
+
 ## 留存与复核
 
 不建议机械地只保留最近一次 submission：Evaluation 只跟踪最近两次，保留
