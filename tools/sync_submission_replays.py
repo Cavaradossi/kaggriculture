@@ -19,6 +19,7 @@ if ROOT not in sys.path:
 
 from tools.replay_catalog import manifest, write_manifest  # noqa: E402
 from tools.replay_io import ReplayError  # noqa: E402
+from tools.replay_budget import budget_ok  # noqa: E402
 
 
 def kaggle_executable():
@@ -129,6 +130,12 @@ def main():
     parser.add_argument("--build-id")
     parser.add_argument("--package-sha256")
     parser.add_argument("--no-download", action="store_true")
+    parser.add_argument("--budget-gb", type=float, default=8.0,
+                        help="Refuse the sync if replay/ would exceed this "
+                             "quota after the incoming episodes (review pt 4). "
+                             "Lower it to enforce a tighter cap; --force bypasses.")
+    parser.add_argument("--force", action="store_true",
+                        help="Bypass the budget guard")
     args = parser.parse_args()
 
     destination = os.path.join(
@@ -136,6 +143,18 @@ def main():
     )
     os.makedirs(destination, exist_ok=True)
     listing = episode_listing(args.submission_id)
+    # Budget guard: estimate incoming bytes from not-yet-present episodes and
+    # refuse the download if it would push replay/ past the quota.
+    if not args.no_download and not args.force:
+        missing = sum(1 for row in listing
+                      if not os.path.isfile(os.path.join(
+                          destination, f"episode-{int(row['id'])}-replay.json")))
+        est_incoming = missing * 22_000_000  # ~22 MB per episode
+        ok, cur_gb, msg = budget_ok(args.replay_root, args.budget_gb, est_incoming)
+        if not ok:
+            print(f"[budget] REFUSED: {msg} (use --force to override)",
+                  file=sys.stderr)
+            raise SystemExit(2)
     for row in listing:
         episode_id = int(row["id"])
         path = os.path.join(destination, f"episode-{episode_id}-replay.json")

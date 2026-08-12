@@ -393,7 +393,12 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         # the next morning's hands is a bad trade (25 idle tiles).
         land_reserve = max(cash_reserve, WORKING_CAPITAL)
         land_buys = 0
-        while (land_buys < 1 and len(unlocked) < 1 + target
+        # E5-OPTION-002: removed the old `land_buys < 1` one-per-morning cap so a
+        # staged target of 2/3 extra quadrants can actually be purchased. The
+        # loop still only fires on hour 0 and stops once we own `1 + target`
+        # quadrants or cash runs out, so it self-limits to one new quadrant per
+        # qualifying morning under the day/cash schedule in planner_day.
+        while (len(unlocked) < 1 + target
                and (len(unlocked) - 1) < len(LAND_PRICES)):
             price = LAND_PRICES[len(unlocked) - 1]
             if money - price - land_reserve < 0:

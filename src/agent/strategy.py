@@ -26,13 +26,22 @@ from src.agent.contracts import RunMode, get_run_mode
 L_MARKET_IMPACT = "market_impact"   # L2: shared-price coordination / sell cadence
 L_E6_CONSUMER = "e6_consumer"       # L3: opponent-flow-driven production + sell hold
 L_META_CONTROL = "meta_control"     # L4: in-game lead/lag risk calibration
+# E5-OPTION-002: staged second/third land expansion bundle. When ON, the day
+# planner derives the land target from a day/cash/crew precondition schedule
+# (LAND_2 ~day6, LAND_3 ~day10, mirroring live Top-10) instead of the frozen
+# ledger `want` (which pins us at 1 extra quadrant forever). The scheduler also
+# reads plan["plant_priority"] so the expanded board diversifies into
+# STRAWBERRY rather than being swallowed by MELON/WHEAT. Defaults OFF per the
+# BLUEPRINT promotion discipline: must pass the strict paired gate before ON.
+L_STAGED_CAP2 = "staged_cap2"
 
-ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL)
+ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
     L_E6_CONSUMER: False,
     L_META_CONTROL: False,
+    L_STAGED_CAP2: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"

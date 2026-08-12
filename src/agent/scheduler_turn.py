@@ -236,6 +236,22 @@ def _crop_to_plant(state, plan, budget=None):
     the early NW-only space and the high-value ones (STRAWBERRY/MELON/TOMATO)
     kick in as extra quadrants unlock. Only plants what seeds are actually on
     hand, so a partial morning seed-buy still makes progress.
+
+    D5 (BLUEPRINT §16.2): ``plan["plant_priority"]`` was a dead field -- this
+    loop always used the hardcoded ``_CROP_PLANT_PRIORITY``. We now honor it
+    when the staged_cap2 bundle is active (the land-aware ordering is what makes
+    the expanded board diversify into STRAWBERRY instead of being swallowed by
+    MELON/WHEAT).
+
+    SUPERSET DISCIPLINE (regression guard): staged_cap2 must be a *true
+    superset* of cap1 -- when no extra land is actually intended (``buy_land_target
+    <= 1``) the production path is byte-for-byte identical to cap1, including the
+    proven 1-land ``_CROP_PLANT_PRIORITY`` ordering. Applying the reordered
+    plant_priority at 1 land (which the earlier wiring did, because it keyed only
+    on the flag) moved WHEAT down and regressed seed0 by ~20% even though no land
+    was ever bought -- the very trap the constants.py note warns about. So the
+    override fires ONLY when we intend 2+ extra quadrants. On 1 land the flag is
+    a transparent no-op.
     """
     if budget is None:
         budget = _plant_budget(state)
@@ -243,7 +259,10 @@ def _crop_to_plant(state, plan, budget=None):
     max_planted = plan.get("max_planted")
     if max_planted is not None and budget["total"] >= max_planted:
         return None     # crew is already at its watering limit
-    for crop in _CROP_PLANT_PRIORITY:
+    priority = _CROP_PLANT_PRIORITY
+    if plan.get("staged_cap2") and int(plan.get("buy_land_target", 1)) > 1:
+        priority = plan.get("plant_priority") or priority
+    for crop in priority:
         if crop not in CROPS:
             continue
         if (budget["per_crop"].get(crop, 0) < caps.get(crop, 0)

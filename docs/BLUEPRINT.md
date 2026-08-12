@@ -346,6 +346,7 @@ tests/
 - [x] Hybrid 作物簇晋级（2026-08-12）：固定 cap1、渐进动物、Hungarian、E6 off，以 Top-10 STRAWBERRY 信号约束中间组合搜索；`25W/15M/12C/8T/12S` 在 GATE-ISO-001 下对 `55438265` 锁定版本 seeds 0..11 双座位 24/24 胜，Wilson 下界 0.862，进入发布候选。证据为 `crop_mix_mid_vs_champion_isolated.json`。
 - [ ] E5 二次实现：在扩张田专用多回合任务、运输和分品销售完成后，重新做 cap1/2 paired reactive A/B；当前 cap1 是生产默认，不是对双扩地价值的理论否定。
 - [ ] E5-OPTION-002：按最新 live 有向状态包实现阶段化 cap2 bundle，而不是再改静态 land cap。precondition 至少包含 day/cash/crew/herd/现有作物；action 同时提交 BUY_LAND、SW STRAWBERRY cohort、辖区和维护预算；termination 为 CROPS_60 或种植 deadline；fallback 必须在现金/劳动不足时回到 cap1。先做 seed 0..4 因子筛选，再按独立 seed cluster 对 `55459330` champion lock 双座位门禁。输入证据：`replay_catalog/references/live-gap-cap2-review.json`。
+  - **状态（2026-08-13）**：扩地子集脚手架已实现且 cap1 字节级安全，但 `tools/winrate_gate.py --mode pool` 严格门禁判定 `WORSE`（2 象限 mean −12.7k / 3 象限 mean −28.6k vs cap1 基线）。根因为核心经济不足以养活额外土地，**不晋级**；详见 §16.6。生产 `strategy.json` 保持 `staged_cap2: false`。**注：仅扩地子集真正落地，草莓 cohort / 跨回合辖区 / 维护预算 / 终止条件 / crew·herd 前置条件均未实现，故未以完整 bundle 形态测试。**
 - [ ] ROUTE-ZONE-001：给单位建立跨回合的象限辖区与 shed 入口亲和性，比较 production `work_share/move_share`、deadline miss、weed、harvest 和 reward；不得以 Manhattan 距离下降单独晋级。
 - [ ] Hybrid option extraction：从动态 replay 检测扩地、扩群、种植 cohort、销售与清算变点，输出带 `precondition/target/reserve/task bundle/termination/fallback/provenance` 的候选；“七阶段”仅为假设，不作为固定 schema。
 - [ ] Offline OR plan compiler：先对第二块新地建立日级 CP-SAT/DP + 回合级容量可行性 oracle，编译少量 archetype；ONLINE 仅阶段识别、查表、Hungarian 与局部 fallback。产物未通过 strict paired gate 前不改生产 cap。
@@ -382,3 +383,107 @@ tests/
 1. 决定 D5 的处置：接线 `plan["plant_priority"]` 到 `scheduler_turn._crop_to_plant`，或在文档中明确「land-aware 种植优先级不生效，仅 seed_priority 生效」并相应收敛 §3.4.1。
 2. ~~统一 D7 双开关~~：已完成；后续生产策略只改 `strategy.json`。
 3. ~~固化 `af14b0f`/`55455634` champion lineage~~：已完成；后续 challenger 均按 D10 新口径落盘 JSON。
+
+### 16.6 E5-OPTION-002 阶段化 cap2 bundle 实测结论（2026-08-13 本轮接管）
+
+**背景**：commit `bac1fd4` 诊断「开局路线基本正确，中期建模路线走错」，并指认
+在线提交 `55459330` 卡在 2 象限（峰值作物 38–39、day11 仍持 13–14k 现金不扩张）、
+缺在线对手响应。证据 `replay_catalog/references/live-gap-cap2-review.json` 主张
+复刻 live Top-10 主路径（CREW_4+HERD_5 → CROPS_20+LAND_2 → HERD_10 → …+LAND_3 →
+CROPS_60 → LIQUIDATE，LAND_2 中位 day6、LAND_3 中位 day10）应实施阶段化 cap2 bundle。
+
+**本轮已实施（全部 gated 在 `staged_cap2` flag 后，flag OFF 时 cap1 字节级不变）**：
+- `planner_day._staged_land_target(state)`：day/cash + 已拥有数可负担性 的阶段化土地目标。**更正（2026-08-13）**：初稿写「day/cash/crew precondition」系误述——代码仅真正落地 day≥6 gate + cash reserve + owned 可负担性；**crew/herd 前置条件未实现**（函数内仅一句「为次晨 hire crew 预留」注释，无实际 gate）。详见下方组件落地表。
+- `scheduler_turn._crop_to_plant`：D5 接线 `plan["plant_priority"]`（仅当 `staged_cap2`
+  且 `buy_land_target>1` 时），**构成 true superset**——1 象限时与 cap1 完全一致
+  （沿用 `_CROP_PLANT_PRIORITY` 的已验证 1-land 顺序），修复了「开 flag 即悄悄重排 1-land
+  种植顺序导致 seed0 回退 ~20%」的陷阱。
+- `market_planner.build_market_orders`：移除 `land_buys < 1` 单早上限，允许 2/3 象限采购。
+- `planner_day.decide`：`ANIMAL_MAX_EXTRA_LAND=1` 钳制改为 `if bootstrap_animals and
+  not staged`（cap1 仍钳制=1，staged 时放开）。
+
+**组件落地状态（忠实对照 `bac1fd4` 指认的 bundle 清单——仅扩地子集落地，非完整 bundle）**：
+| 组件 | 状态 | 说明 |
+|---|---|---|
+| day/cash 前置条件 | ✅ 已实现 | `_staged_land_target` 的 `day>=6` gate + cash reserve |
+| crew/herd 前置条件 | ❌ 未实现 | 仅注释，无实际 gate |
+| ~day10 第二次扩地（SW） | ⚠️ 部分 | 目标 `day>=6` 买 SW，封顶 2 付费象限（NE+SW）；LAND_3(SE, day10) 实测回退已移除 |
+| SW 草莓 cohort（分批种植） | ❌ 未实现 | 仅 D5 `plant_priority` 重排（草莓前置），非 cohort 语义 |
+| 跨回合象限辖区 | ❌ 未实现 | 即 ROUTE-ZONE-001，仍 pending |
+| 维护预算 | ❌ 未实现 | 仅 land 购买的 working-capital reserve，无通用维护预算 |
+| 终止条件（CROPS_60/种植 deadline） | ❌ 未实现 | 无 |
+| cap1 fallback | ⚠️ 部分 | flag OFF = cap1（字节级一致）；无运行时现金/劳动自适应回退 |
+
+**「是否作为整体测试」**：已落地的扩地子集（land target + D5 重排 + 钳制放开）**作为整体**经
+`winrate_gate.py --mode pool` 严格门禁判定 `WORSE`（2 象限 mean −12.7k / 3 象限 mean −28.6k vs cap1），
+故**未晋级**，flag 保持 `false`。**完整 bundle（含 cohort/辖区/维护预算/终止条件/crew·herd 前置）从未以整体形态测试**，因为那些组件从未实现——且证据（§16.6/§16.7）表明扩地方向本身在当前经济强度下回退，不应优先补全。
+
+**关键根因（"卡 2 象限" 真因）**：`decide()` 中 `if bootstrap_animals:
+buy_land_target = min(buy_land_target, ANIMAL_MAX_EXTRA_LAND)`（=1）在 `animals.enable=true`
+（budget.json 用 `cow_4sheep_fertilizer_bootstrap` 原型）时，把任何 >1 的土地目标钳回 1。
+这才是线上「只买 NE、不扩 SW/SE」的根本原因，而非单纯的 land cap 或 crew。该钳制本有
+实证依据（本地配对筛选 seeds 0..2：cap-1 17.9k..25.3k vs cap-2 13.1k..18.3k），属正确守门。
+
+**实测结果（严格配对门禁 `tools/winrate_gate.py --mode pool`，冻结 replay 池 6 局×2座位×2镜像=24 局）**：
+
+| 候选 | mean_reward | min_reward | vs cap1 baseline 判定 |
+|---|---|---|---|
+| cap1 基线（flag OFF） | 70346.5 | 57782.0 | —（baseline） |
+| staged 3 象限（desired=3，day≥10） | 41744.1 | 27202.0 | **WORSE** mean −28602 / min −30580 |
+| staged 2 象限（desired 封顶 2） | 57674.0 | 37480.0 | **WORSE** mean −12672 / min −20302 |
+
+vs-`pass` 自对也一致回退：cap1 122k，staged 2 象限 98–112k（−14k~−24k）。
+
+**结论**：**E5-OPTION-002 当前形态不晋级**——无论 2 还是 3 象限，土地扩张都显著回退。
+cash 曲线显示根因是**过度扩张 + 现金饥饿**：day8 现金 5009 时一次性买 NE+SW（或更多），
+现金砸到 104，作物引擎断粮；且即使只扩到 2 象限，agent 的中局经济实力仍不足以在
+不饿死生产的前提下养活额外土地。换言之，**"卡 2 象限" 是经济纪律正确的症状，不是 bug**；
+真正的瓶颈是核心经济（开局过度 hire/seed 致 day1–2 现金≈10、day6 仅 484、作物组合与
+现金管理），而非土地上限。证据文档对 E5-OPTION-002 的乐观预期在本 agent 当前强度下
+未被实测支持。
+
+**下一步建议（非本轮必做）**：
+1. 先修核心经济（开局现金节奏、hire 队列、作物组合现金引擎），使 agent 在 day6/10
+   有健康现金盈余，再回头做土地扩张——届时 `staged_cap2` 脚手架（已就绪且 cap1 安全）
+   可直接复用。
+2. 若坚持土地实验：用 `temporary_overrides(layers={"staged_cap2": True})` 在
+   `tools/winrate_gate.py --mode pool` 上重验；当前任何形态均 `WORSE`，不得晋级。
+3. 生产 `strategy.json` 保持 `staged_cap2: false`；本轮所有改动对 cap1 字节级无影响
+   （quicktest 三 seed 的 cap1 reward 与改动前完全一致：122441/122649/126695）。
+
+### 16.7 中局生产塌陷根因（修正）：`55459330` 逐局回报实测（2026-08-13 本轮接管）
+
+承接 `bac1fd4` 诊断：开局路线正确，败局集中在 production 后半段（day20 仍领先
++2,884，day22 转 −2,722，day29 −14,517），且胜败轨迹近同 = 缺乏在线响应。
+
+本轮回看 `replay_catalog/submissions/55459330.json` 的 29 局逐座 `rewards`，推翻
+上一轮"卡 2 象限 = 需扩地"的误判，给出**修正根因**：
+
+- 我方（Hoo Woo）逐局形态高度恒定：`max_quadrants=2`、`peak_plants=39`、
+  `peak_animals=13`、`peak_structures=13`，仅 day8 买 1 块 NE；reward 集中在
+  **46k–118k（多数 70–82k）**，与胜负无关——这是"无在线响应"的直接证据。
+- 对手强度差异巨大：弱队 29–50k（我方稳赢），强队 72–106k（我方输或险胜）。
+- **关键反例**：多个对手扩到 3–4 象限却得分低于我方 2 象限——Ondrew Zudin 4 象限
+  仅 29,129 < 我方 102,925；rkd 4 象限 72,332、Samantha 3 象限 92,382。证明**土地
+  数量不是胜负杠杆**，扩地本身不会带来回报（与 §16.6 结论一致）。
+- 真正的差距在**后程生产强度**：强队 late-game `peak_plants` 达 50–90（rkd 90、
+  Samantha 51、Straw_hats 41、LitvinKA 58、ayuma 57），而我方**冻结在 39**且 reward
+  不再增长。agent 在中局达到稳态后停止扩大生产吞吐，对手则持续种植/收获循环拉高终局
+  余额。这与 `bac1fd4` 的"day20→29 塌陷"完全吻合：不是开局，是**后程生产没有二次
+  增长**。
+
+**修正结论**：E5-OPTION-002（扩地）方向错误；正确杠杆是**在现有 2 象限上维持/放大
+后程生产强度**（持续种植与收获吞吐、现金再投资、作物组合与销售节奏），而非买地。
+§16.6 的"卡 2 象限是经济纪律正确"判断保留；本节能进一步把瓶颈**精确定位到
+`peak_plants` 冻结 = 39 的后程生产停滞**。下一步 A/B 应围绕"后程是否继续种植/补种、
+是否把现金再投入生产、作物组合现金引擎"展开，用 `winrate_gate.py --mode pool` 且
+**必须同步看公开 LB**（见 D12）。
+
+**D12（gate≠LB 的治理漂移）**：`55459330`（STRA-ACRE-001）在 `winrate_gate.py
+--mode pool` 上以 clustered gate `10/12`、Wilson low `0.552` 判 `STRICTLY_BETTER`
+晋级，但公开 LB 实测 **785.5 < 812.0**（`55455634` FERT-PAIR-001）——即**自对弈/
+冻结池门禁与公开 LB 背离**。frozen-pool 仅为开放环压力，不能当 reactive 胜率 oracle
+（REPLAY_GOVERNANCE 已声明）；今后晋级判定**必须同时看公开 LB**，门禁通过 ≠ 可提交。
+属流程级文档—现实漂移，须记入治理。
+
+

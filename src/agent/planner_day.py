@@ -8,6 +8,7 @@ from src.agent.ledger.param_grid import build_param_grid
 from src.agent.archetypes import FERTILIZER_BOOTSTRAP
 from src.agent import e6_consumer  # L3 opponent-flow consumer (takeover D-track)
 from src.agent import meta_controller  # L4 tournament meta-control (takeover D-track)
+from src.agent import strategy as _strategy  # feature flags (E5-OPTION-002 staged_cap2)
 
 # Products we liquidate, highest unit value first. Order matters: market orders
 # are truncated to MAX_MARKET_ORDERS per turn (INV-002), so the valuable goods
@@ -162,6 +163,57 @@ def _live_land_target(state, seed_cost, want, bootstrap):
     return k
 
 
+def _staged_land_target(state):
+    """E5-OPTION-002 staged cap2 bundle: land target from a day/cash schedule.
+
+    Replaces the frozen ledger ``want`` (which pins us at 1 extra quadrant and
+    is why we sit on 13-14k cash on day 11 without expanding). Mirrors the live
+    Top-10 main path observed in ``live-gap-cap2-review.json``:
+
+        CREW_4+HERD_5 -> CROPS_20+LAND_2 -> HERD_10
+        -> ...+LAND_3 -> CROPS_60 -> LIQUIDATE
+        (LAND_2 median day 6, LAND_3 median day 10)
+
+    Returns the TOTAL number of extra quadrants to own (1 == NE only ==
+    cap1-equivalent). Preconditions: enough cash to clear the next purchase
+    after a working-capital reserve, and the day gate. Capped by affordability
+    from the currently-owned count, so a cash-poor morning simply stays put
+    (this IS the cap1 fallback -- if the schedule never fires, target stays 1).
+
+    This is intentionally NOT "just raise the land cap": the schedule is joint
+    with the day gate, the cash reserve, the (already land-scaled) crop caps,
+    the D5 plant_priority wiring, and the cap1 fallback. The win-rate gate
+    decides promotion; until then the flag is OFF and this code path is dead.
+    """
+    day = int(state.day)
+    money = state.money()
+    owned = max(0, len(list(state.farm.get("unlocked_quadrants", ["NW"]))) - 1)
+    # Reserve enough to still hire a crew next morning after a land purchase.
+    reserve = LAND_CASH_RESERVE + WORKING_CAPITAL
+    # Desired TOTAL extra quadrants by day (Top-10 cadence).
+    desired = 1
+    if day >= 6:
+        desired = 2          # buy SW around the LAND_2 milestone
+    # DELIBERATELY CAPPED AT 2 PAID QUADRANTS (NE + SW). The live Top-10 main
+    # path is LAND_2(~day6) -> LAND_3(~day10), i.e. exactly two paid quadrants
+    # beyond the free NW -- NOT a third. Chasing the 3rd paid quadrant (SE)
+    # regressed hard: the agent bought all three by day 13, cash collapsed to
+    # ~100 and the crop engine starved, shedding ~40k vs cap1 in self-play and
+    # ~28k on the frozen pool. Two paid quadrants is the live sweet spot; the
+    # earlier `if day >= 10: desired = 3` line is intentionally removed.
+    # desired = 3  # (removed -- over-expansion, see above)
+    # Cap by what we can actually afford from the current owned count.
+    k = owned
+    for price in LAND_PRICES[owned:]:
+        if k >= desired:
+            break
+        if money - price - reserve < 0:
+            break
+        money -= price
+        k += 1
+    return k
+
+
 def _opponent_wheat_pressure(opp_intervals):
     """Signed midpoint pressure: positive means the opponent is a net buyer."""
     if not opp_intervals or "WHEAT" not in opp_intervals:
@@ -192,15 +244,30 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     seed_cost = sum(CROPS[c]["seed"] * n for c, n in L1_CROP_CAPS.items())
     want = _land_winner_buy(allow_rescore=allow_rescore)
     # Joint cash constraint: cannot buy land we can't afford after seeds.
+    # Always defined; for the staged path the actual purchase is driven by
+    # `buy_land_target` in market_planner, so this only matters at bootstrap.
     buy_land = min(want, _affordable_land(seed_cost)) if bootstrap else 0
-    # Progressive land target: recomputed every turn as money grows, so we keep
-    # buying NE/SW/SE the moment we can afford them (not just on step 0).
-    buy_land_target = _live_land_target(state, seed_cost, want, bootstrap)
-    if bootstrap_animals:
+    # E5-OPTION-002: when the staged_cap2 flag is ON, derive the land target
+    # from the day/cash schedule instead of the frozen ledger `want`. The
+    # proven cap1 path (flag OFF) is left byte-for-byte unchanged.
+    staged = _strategy.is_enabled(_strategy.L_STAGED_CAP2)
+    if staged:
+        buy_land_target = _staged_land_target(state)
+    else:
+        # Progressive land target: recomputed every turn as money grows, so we
+        # keep buying NE/SW/SE the moment we can afford them (not just on step 0).
+        buy_land_target = _live_land_target(state, seed_cost, want, bootstrap)
+    if bootstrap_animals and not staged:
         # Current router/maintenance capacity cannot monetize more than one
         # extra quadrant.  Paired local ablation (seeds 0..2) gave cap-1
         # 17.9k..25.3k versus cap-2 13.1k..18.3k.  Keep this empirical guard
         # separate from the ledger winner until route costs enter that oracle.
+        # E5-OPTION-002 (staged_cap2 ON) deliberately lifts the clamp: the
+        # staged bundle's whole point is the 2nd/3rd land expansion, and the
+        # router already walks every unlocked tile, so the cap1 regression is not
+        # a foregone conclusion once the land-aware caps + strawberry cohort
+        # come along. The win-rate gate is the judge; cap1 (flag OFF) is
+        # unchanged because `not staged` keeps the clamp in force here.
         buy_land_target = min(buy_land_target, ANIMAL_MAX_EXTRA_LAND)
     plant_caps = dict(L1_CROP_CAPS)
     # Use the isolated-gate crop cluster rather than filling a new quadrant
@@ -277,6 +344,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "sell_products": list(SELL_PRODUCTS),
         "buy_land": buy_land,
         "buy_land_target": buy_land_target,
+        "staged_cap2": staged,
         "hire_count": hire_count,
         "bootstrap_day0": bootstrap,
         "enable_animals": bool(acfg.get("enable", False)),
