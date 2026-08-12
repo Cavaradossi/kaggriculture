@@ -13,3 +13,20 @@ replay/
 # HEAD-vs-champion head-to-head as two isolated file-path agents, so the champion's
 # main.py must stay checked out here. Never delete without the user's explicit OK.
 .wt_champion/
+# Further baseline worktrees, same contract as .wt_champion -- each pins one
+# historical build so the gate can run HEAD against it as a file-path agent:
+#   .wt_champion_lock  0443629   locked champion
+#   .wt_crop_mid       d6b1139   sub/2026-08-12-b, hybrid crop mix
+#   .wt_fert_base      af14b0f   sub/2026-08-12-c, FERT-PAIR-001 -- the baseline the
+#                                STRAW-ACRE-001 gate ran against (17W/0D/7L,
+#                                Wilson95% [0.508, 0.851], STRICTLY_BETTER)
+# `git worktree list` is the source of truth. Ignored, not deleted: they are local
+# fixtures, and leaving them untracked-but-visible made tools/print_build_id.py
+# stamp every BUILD_ID "-dirty", which would make a submission irreproducible.
+.wt_champion_lock/
+.wt_crop_mid/
+.wt_fert_base/
+# Built submission tarballs archived per candidate by tools/package.py. The shipped
+# artifact is sub.tar.gz at the root (ignored above); these are dated lineage copies
+# and are rebuildable from the tagged commit.
+dist/
