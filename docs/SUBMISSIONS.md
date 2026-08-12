@@ -27,7 +27,7 @@
 - **研究链**：顶尖策略簇提供“少 MELON、多 STRAWBERRY”的 top-down 信号；共享市场吸收、现金与多样化约束提供 bottom-up 边界。极端 `13W/5M/20S` 已被正确隔离门禁否决，本候选是保留 CARROT/TOMATO 与 WHEAT 现金引擎的中间点。
 - **严格门禁**：对当前线上冠军 `55438265` 的锁定 commit `0443629`，GATE-ISO-001、seeds 0..11、双座位：**24/0/0**，Wilson95 `[0.862,1.000]`，mean `72,110.7`、min `44,858`、0 crash，`STRICTLY_BETTER`。证据：`src/agent/experiments/results/crop_mix_mid_vs_champion_isolated.json`。
 - **健康 anchor**：对 PASS seed0 `79,605 → 101,457`，720 回合 DONE/DONE，712 个非空动作。该变化来自作物组合，不是 degrade ladder 漂移。
-- **发布验收**：409 passed；BOUNDARY/PACKAGE/PERF 全绿；包 71.4 KiB / 41 members，SHA-256 `2c32f383bfde49ca4d901022facc4372cef03f74e3586e3a68819d7831eb7471`；cold step0 `0.0301s`，normal p99 `0.00722s`。
+- **发布验收**：409 passed；BOUNDARY/PACKAGE/PERF 全绿；clean commit `afbde95` 的 BUILD_ID `0.1+afbde95.07ad3a03.6b188456.c1660af2`，包 71.4 KiB / 41 members，SHA-256 `625d7480190263048866dcbc565114b2a857b265dffaf2a4f80f7784761b6400`；cold step0 `0.0301s`，normal p99 `0.00722s`。
 - **判定**：允许形成一次新提交；不捆绑 cap2、快速扩群、E6 或新物流。线上 ID/score 在实际上传完成后回填表格并建立新 tag。
 
 ## 本轮候选（2026-08-12，待手动打包上传）
