@@ -344,6 +344,8 @@ tests/
 - [x] 阶段化侧写（2026-08-12）：`phase_profile.py` 将 30 个 Top-10 座位按四个可解释窗口汇总 labour/空置/作物/动物/土地/市场流，并生成同日里程碑状态包的有向转移图。当前快照中 opening/expansion/production/liquidation 的整回合 PASS 率约为 14.1%/1.5%/0.3%/0.5%，unit-slot idle 率约为 30.2%/14.8%/9.6%/12.9%；二者不得混用。证据 `top-live-phase-profile.json` 仅为相关性侧写。
 - [x] Hybrid 作物簇晋级（2026-08-12）：固定 cap1、渐进动物、Hungarian、E6 off，以 Top-10 STRAWBERRY 信号约束中间组合搜索；`25W/15M/12C/8T/12S` 在 GATE-ISO-001 下对 `55438265` 锁定版本 seeds 0..11 双座位 24/24 胜，Wilson 下界 0.862，进入发布候选。证据为 `crop_mix_mid_vs_champion_isolated.json`。
 - [ ] E5 二次实现：在扩张田专用多回合任务、运输和分品销售完成后，重新做 cap1/2 paired reactive A/B；当前 cap1 是生产默认，不是对双扩地价值的理论否定。
+- [ ] E5-OPTION-002：按最新 live 有向状态包实现阶段化 cap2 bundle，而不是再改静态 land cap。precondition 至少包含 day/cash/crew/herd/现有作物；action 同时提交 BUY_LAND、SW STRAWBERRY cohort、辖区和维护预算；termination 为 CROPS_60 或种植 deadline；fallback 必须在现金/劳动不足时回到 cap1。先做 seed 0..4 因子筛选，再按独立 seed cluster 对 `55459330` champion lock 双座位门禁。输入证据：`replay_catalog/references/live-gap-cap2-review.json`。
+- [ ] ROUTE-ZONE-001：给单位建立跨回合的象限辖区与 shed 入口亲和性，比较 production `work_share/move_share`、deadline miss、weed、harvest 和 reward；不得以 Manhattan 距离下降单独晋级。
 - [ ] Hybrid option extraction：从动态 replay 检测扩地、扩群、种植 cohort、销售与清算变点，输出带 `precondition/target/reserve/task bundle/termination/fallback/provenance` 的候选；“七阶段”仅为假设，不作为固定 schema。
 - [ ] Offline OR plan compiler：先对第二块新地建立日级 CP-SAT/DP + 回合级容量可行性 oracle，编译少量 archetype；ONLINE 仅阶段识别、查表、Hungarian 与局部 fallback。产物未通过 strict paired gate 前不改生产 cap。
 - [x] E6 前：`CAP_OPP_FLOW_IDENTIFIABILITY` 实验已登记（`src/agent/experiments/prereg/e6_opp.json`：coverage_lower_bound=0.8、width_narrowing_factor=0.5、p99_update_budget_ms=1.0）
@@ -361,6 +363,7 @@ tests/
 
 ### 16.2 计划字段被 scheduler 忽略（MODELING §3.4.1 vs 代码）
 - **D5 `plant_priority` 死字段**：`planner_day.decide()` 按 land 数生成 `plan["plant_priority"]`（2+ land → `MELON→STRAWBERRY→CARROT→TOMATO→WHEAT`，`planner_day.py:220-228`），且 §3.4.1 明确「plant_priority 随 land 数切换」。但 `scheduler_turn._crop_to_plant`（`scheduler_turn.py:126`）**永远**用硬编码常量 `_CROP_PLANT_PRIORITY = ["MELON","WHEAT","CARROT","TOMATO","STRAWBERRY"]`（`constants.py:110`），从不读 `plan["plant_priority"]`。`seed_priority` 则被 `market_planner._allocate_seeds` 实际消费（`market_planner.py:373`）。**结论：land-aware 的种植优先级从未接线，只有采购优先级生效——属文档—代码断层，须要么接线要么在文档中降级声明。**
+- **D5 影响复核**：3-seed 因子筛选中 naive cap2 mean/min=115,810/109,457；只把 scheduler 顺序改为草莓前置即回升到 122,075/114,280，证明该死字段是 cap2 回归的重要组成部分。但下界仍低于 cap1 的 122,441，故不能单独接线上线；须纳入 E5-OPTION-002 的阶段化 bundle 后重验。
 
 ### 16.3 目录镜像漂移（本 §4 自身规则）
 - **D6 缺失模块**：`src/agent/` 实际存在 `e6_consumer.py` / `market_impact.py` / `meta_controller.py` / `strategy.py`（D-track 接管新增的 L2/L3/L4 战略层），但 §4 磁盘镜像树此前未列出。本次已将其补入 §4。**结论：登记已对齐；这些模块的引入未经 §4 同步，属历史漂移。**

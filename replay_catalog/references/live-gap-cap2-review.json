@@ -1,0 +1,112 @@
+{
+  "captured_at": "2026-08-12T15:06:13.258067+00:00",
+  "competition": "kaggriculture",
+  "scope": {
+    "submission": 55459330,
+    "submission_real_episodes": 28,
+    "top10_selected_seats": 30,
+    "top10_teams": 10
+  },
+  "sources": {
+    "submission_catalog": "replay_catalog/submissions/55459330.json",
+    "top10_manifest": "replay_catalog/references/top-live.json",
+    "top10_phase_profile": "replay_catalog/references/top-live-phase-profile.json"
+  },
+  "submission_summary": {
+    "wins": 15,
+    "win_rate": 0.5357142857142857,
+    "reward_mean": 85193.82142857143,
+    "reward_median": 81853.0,
+    "reward_min": 46523.0,
+    "reward_max": 118563.0,
+    "quadrants_histogram": {"2": 28},
+    "peak_plants_range": [38, 39]
+  },
+  "production_phase": {
+    "ours_losses": {
+      "n": 13,
+      "slot_utilization": 0.8521676449387292,
+      "work_share": 0.3350427350427351,
+      "move_share": 0.5171249098959942,
+      "quadrants_mean": 2.0,
+      "hands_mean": 10.0,
+      "crops_mean": 32.271794871794874
+    },
+    "ours_wins": {
+      "n": 15,
+      "slot_utilization": 0.8429629629629629,
+      "work_share": 0.33311914323962516,
+      "move_share": 0.5098438197233378,
+      "quadrants_mean": 2.0,
+      "hands_mean": 10.0,
+      "crops_mean": 32.266666666666666
+    },
+    "opponents_that_beat_us": {
+      "n": 13,
+      "slot_utilization": 0.9199023795200194,
+      "work_share": 0.37711523724780593,
+      "move_share": 0.5427871422722135,
+      "quadrants_mean": 2.917948717948718,
+      "hands_mean": 11.456410256410257,
+      "crops_mean": 49.205128205128204
+    },
+    "top10": {
+      "n": 30,
+      "slot_utilization": 0.9283719884407514,
+      "work_share": 0.4731129930898149,
+      "move_share": 0.4552589953509365,
+      "quadrants_mean": 3.066666666666667,
+      "hands_mean": 11.24,
+      "crops_mean": 60.05111111111111
+    }
+  },
+  "loss_cash_lead": {
+    "day_20": 2884.2,
+    "day_22": -2721.8,
+    "day_29": -14516.5
+  },
+  "top10_main_path": [
+    "CREW_4+HERD_5",
+    "CROPS_20+LAND_2",
+    "HERD_10",
+    "CREW_8+CREW_10+CREW_12+CROPS_40+LAND_3",
+    "CROPS_60",
+    "LIQUIDATE"
+  ],
+  "top10_median_days": {
+    "LAND_2": 6.0,
+    "LAND_3": 10.0,
+    "CROPS_60": 11.0,
+    "LIQUIDATE": 27.0
+  },
+  "cap2_factor_screen_vs_pass": {
+    "seeds": [0, 1, 2],
+    "cap1_h10": {"mean": 123928.33333333333, "min": 122441.0, "max": 126695.0, "peak_plants_mean": 39.0},
+    "cap2_naive_h10": {"mean": 115809.66666666667, "min": 109457.0, "max": 119974.0, "peak_plants_mean": 60.0},
+    "cap2_strawberry_first_h10": {"mean": 122074.66666666667, "min": 114280.0, "max": 128827.0, "peak_plants_mean": 60.333333333333336},
+    "cap2_strawberry_cap26_h10": {"mean": 115286.66666666667, "min": 109765.0, "max": 123829.0, "peak_plants_mean": 61.0},
+    "cap2_strawberry_cap26_h12": {"mean": 116389.33333333333, "min": 96314.0, "max": 129770.0, "peak_plants_mean": 60.0}
+  },
+  "mechanism_corrections": [
+    "SW is not uniquely distant from the shed: the engine exposes one central shed-access tile per quadrant.",
+    "End-of-day inventory drop is location-independent; overflow above shed capacity is discarded.",
+    "The third quadrant relieves animal-structure versus crop-tile contention and enables the observed 60-crop state.",
+    "The dead plan.plant_priority field materially explains naive cap2 regression, but wiring it alone does not pass the cap1 minimum-reward screen."
+  ],
+  "decision": {
+    "production_change": false,
+    "next_experiment": "E5-OPTION-002",
+    "required_bundle": [
+      "day/cash/crew/herd precondition",
+      "LAND_3 purchase around the expansion milestone",
+      "SW strawberry cohort and crop-specific deadline",
+      "persistent quadrant assignment",
+      "maintenance and shed-capacity budget",
+      "termination and cap1 fallback"
+    ]
+  },
+  "warnings": [
+    "Top10 phase metrics are descriptive correlations, not causal estimates.",
+    "The cap2 factor screen uses three seeds versus PASS and is hypothesis screening only; promotion requires independent clustered head-to-head gates."
+  ]
+}

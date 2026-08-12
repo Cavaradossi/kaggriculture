@@ -214,6 +214,17 @@ $$
 
 最终 cap1/2 配对实验使用 5 seeds、双座位和 reactive cap-1 champion。cap1/cap2 mean reward 为 53,970.4/42,896.0，min 为 34,049/22,163；cap2 峰值作物由 38.4 提高到 55.9，并按 day 8/day 10–11 分阶段买到两块新地，但产出未被路线和销售变现。因此 `ANIMAL_MAX_EXTRA_LAND=1` 仍是生产默认。三局 70k–102k 顶尖 replay 的高分座位均在约 day 6/day 10 达到 3 象限，说明双扩地仍是 reopened 研究方向，而非已被理论否定。类似地，replay 形状的 day5–11 快速扩群与旧 target 直接对打虽平均 +2,066.9，但只有 5/10 胜且最差 −2,673，故当前理论不能把“顶尖时点”直接变成无条件线上规则。structure commitment 修复后的当前 seed0 对 PASS golden 为 69,723，旧 80,825 仅作历史快照。
 
+**55459330 live phase review（2026-08-12 23:00 CST）**：当前 API window 有 28 场真实
+对局，15 胜，平均余额 85,194；我方 28/28 固定为 2 象限、峰值作物 38–39。分组阶段
+侧写显示我方胜局与败局的自身轨迹几乎相同，说明当前 agent 对对手响应很弱：败局中
+day20 尚平均领先 2,884，day22 转为落后 2,722，day29 落后 14,517。差距主要在
+production 后半段形成，而非 opening。最新 Top-10 的主干有向状态包为
+`CREW_4+HERD_5 -> CROPS_20+LAND_2 -> HERD_10 -> CREW_8/10/12+CROPS_40+LAND_3
+-> CROPS_60 -> LIQUIDATE`；30/30 样本 day6 达 LAND_2、day10 达 LAND_3、day11 达
+CROPS_60。production 均值对照：Top-10 为 3.07 象限、60.1 作物、slot utilization
+92.8%、work/move 47.3%/45.5%；我方败局为 2 象限、32.3 作物、85.2%、
+33.5%/51.7%。这是容量、作物 cohort 与调度效率的联合差距，不能再缩写为单一“运输”。
+
 latest-2 败局复盘进一步定位了容量约束。`55438265` 败局对手平均达到 2.88 象限、
 峰值作物 51.2，我方为 38.2；`55445472` 败局对手为 2.86 象限、46.6，我方为
 38.1，而该版本胜局对手仅为 2.29 象限、29.7。两象限 50 格扣除约 13 个动物结构和
@@ -221,6 +232,18 @@ shed 通路后，37–39 作物格是当前 archetype 的物理上限。条件�
 cap2 候选虽买到并种上第二块新地，对 champion 24 局仍为 10/4/10，mean 58,387、
 min 37,944；限制峰值约 50 的版本 mean 58,740、min 32,555，均被 strict gate 拒绝。
 因此根因不是“没有 BUY_LAND”，而是资本目标、扩张田任务、运输与吸收没有形成联合 option。
+
+2026-08-12 的象限角色复核推翻了旧的“SW 距单一中央 shed 过远”归因。引擎在中央
+shed 四角为四个象限各提供一个对称入口，且每天结束会把所有单位背包自动入仓（仅在
+shed 超 100 时丢弃溢出），所以 SW 收获并不要求先走到某个唯一入口才能交付。更准确的
+失败链是：13 个动物设施与作物争用前两个象限，使我方峰值锁死在 38–39 株；第三象限
+虽在 naive cap2 中买到并把峰值抬至约 60，但 scheduler 的硬编码
+`MELON->WHEAT->CARROT->TOMATO->STRAWBERRY` 覆盖 `plan.plant_priority`，导致新容量
+没有按高价值 STRAWBERRY cohort 使用。3 seeds 对 PASS 的筛选中，cap1/h10 mean/min
+=123,928/122,441，naive cap2/h10=115,810/109,457；仅接通草莓前置优先级后 cap2
+回升到 122,075/114,280（单 seed 最高 128,827）。继续把草莓 cap 抬到 26 或 crew 抬到
+12 均回退。结论只授权下一步构造阶段化 option，不授权直接上线 cap2 或 priority 接线。
+结构化证据见 `replay_catalog/references/live-gap-cap2-review.json`。
 
 ### 3.5 Wheat、动物与 fertilizer
 
@@ -1012,7 +1035,7 @@ shed 损失和胜负区间共同判断。由于对手抽样、在线更新和重
 ## 附录 D：可选研究方向
 
 > **落地状态（2026-08-12 对齐）**：上线顺序见本节末尾。截至本日，`图论` 项的 **二分匹配 / 最小费用流（Hungarian）** 已晋升生产（`strategy.json:routing_mode="hungarian"`，见 §8.4；git `8dae59f`/`9165e93`，`SUBMISSIONS.md` 已记录）。其余项均仍处离线/实验阶段，本仓库未接入。
-> 结合本仓库**开放网格**特性（锁地可通行、单位可叠格，`_step_toward` 不查障碍 → BFS 距离 = Manhattan 距离）与已知缺口，下一优先研究的**实际排序**修订为：① **2nd-quadrant 网络流 / 时间扩展物流**——解锁 cap2 后让 SW 象限作物真正送达中央 shed（当前 cap2 因无专用运输而 yield≈0，见 `winrate_hungarian_cap2_vs_champion.json`；这是 `2-land monetization` 的落地方法，也是本轮"deeper lever"尚未闭合的一半）；② `图论` 的**最短路 / 碰撞规避执行**（开放网格下距离收益有限，价值主要在避免多单位挤占同格与正确的往返 deadline 计费）；③ 离线 `CP-SAT` / `模拟退火` archetype 搜索（更好的作物组合 / cohort / 扩地时点）；④ 滚动时域 DP。RL / PSRO / Stackelberg / MPEC 仍仅离线研究，不进 submission 热路径。
+> 结合本仓库**开放网格**与中央四入口特性，下一优先研究的**实际排序**修订为：① **阶段化 cap2 option**——以 day6 `LAND_2+CROPS_20`、day10 `LAND_3+CROPS_40`、day11 `CROPS_60` 为目标状态包，联合定义现金 precondition、SW 草莓 cohort、10–12 crew envelope、动物维护预算、termination/fallback；② **持久辖区/时间扩展任务分配**——减少当前逐回合全局 Hungarian 的跨象限移动，目标是把 production work/move 从我方约 33%/51% 向 Top-10 的 47%/46% 推进；③ 分品销售与 shed overflow；④ 离线 `CP-SAT` / 滚动时域搜索。旧“把 SW 作物送达单一中央入口”的表述已被引擎机制反证，不再作为主路线。
 
 - **动态规划 / 滚动时域**：适合日级 cohort、现金和 `latest_commitment_day`，状态压缩为余额区间、各品库存桶、土地/动物数和剩余日；精确 DP 只做离线 oracle，线上使用截断 beam 或缓存的 2–5 天滚动修正。原始地图与两方私有库存直接入状态会爆炸，不可行。
 - **图论**〔matching / Hungarian **已晋升生产**（§8.4）；最短路 / 碰撞规避执行待做，见上「落地状态」〕：单位到任务的路径是带障碍最短路；多单位到浇水/收获/喂养任务是二分匹配或最小费用流。它比当前 greedy-nearest 更直接地解决重复目标、路线冲突和 deadline，且 10×10 地图规模足以在线增量求解。开放网格下 BFS 距离 = Manhattan，故最短路的主要增量在碰撞规避与往返 deadline 计费，而非距离本身。
