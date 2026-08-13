@@ -21,6 +21,10 @@
 | `cohort-decompose-seed8.json` | p0=main.py(staged ON) vs p1=champion | 最差 margin 种子之一 |
 | `cohort-decompose-seed6.json` | p0=main.py(staged ON) vs p1=champion | 次差 margin 种子 |
 | `cohort-decompose-seed8-cap1.json` | p0=main.py(staged OFF) vs p1=champion | cap1 控制组（对照） |
+| `cap1_vs_champion_baseline.json` | p0=main.py(staged OFF) vs p1=champion | **基线门禁：STRICTLY_BETTER 8/8 簇** |
+| `meloncut_vs_champion_gate.json` | p0=main.py(staged ON, MELON 削减) vs p1=champion | **MELON 削减门禁：INCONCLUSIVE 2/8 簇** |
+| `meloncut-decompose-seed0.json` | p0=main.py(staged ON, MELON 削减, 早期重排版) vs p1=champion | 早期 WHEAT 前置重排（回归，已弃） |
+| `meloncut2-decompose-seed0.json` | p0=main.py(staged ON, MELON 削减, 修正版) vs p1=champion | 修正版（仅收敛 MELON） |
 
 ## 1. 核心发现
 
@@ -58,9 +62,24 @@ MELON 在 NW+NE 合计 ~18 块 tile 全部以 0.3× 基准抛售（~8.8k 现金�
 
 > 这与 `BLUEPRINT §16.6` 复核结论一致：扩地本身对精英对手中性偏负，须补齐 cohort/维护预算/运行时 cap1 fallback 等组件才可能转盈。本轮分解进一步把「哪个组件」定位到 **MELON 种植份额**。
 
-### 1.4 疑似 cap1 回归（待多种子确认门禁）
+### 1.4 疑似 cap1 回归（已澄清：虚惊）
 
-cap1 控制组 seed8：当前 `main.py`（staged OFF）仅扩到 NE（2 象限），得分 98405 vs champion 99463（−1058）。提示当前生产态 cap1 的扩地逻辑可能已弱于 champion 的 `af14b0f` 版本。已另起 `cap1_vs_champion_baseline.json` 多种子门禁确认；若系统性落后，则「提交当前 main.py」本身即劣于 champion，必须先在门禁上打赢 champion 才允许提交。
+cap1 控制组 seed8 单一种子曾显示当前 `main.py`（staged OFF）98,405 vs champion 99,463（−1058），疑似回归。但多种子门禁（§1.5）证伪：这是单一种子噪声，cap1 整体**显著优于** champion 快照 `af14b0f`。故「提交当前 main.py 劣于 champion」的担心不成立——当前生产态 cap1 即可作为可提交版本（见 §3）。
+
+### 1.5 基线门禁：cap1 (staged OFF) vs champion = STRICTLY_BETTER
+
+`winrate_gate --mode file --opponent .wt_fert_base/main.py --seeds 3..10`（独立 seed cluster + 双座位）证据 `cap1_vs_champion_baseline.json`：
+
+| 指标 | 值 |
+|---|---|
+| VERDICT | **STRICTLY_BETTER** |
+| games / wins / losses | 16 / 12 / 4 |
+| 独立 seed cluster（0.5 记平） | **8 / 8 全胜** |
+| Wilson 95% | **[0.676, 1.000]** |
+| mean / min candidate | 82,787.7 / 48,640.0 |
+| crashes | 0 |
+
+**含义**：当前生产态 cap1（HEAD `970a8b4`，`staged_cap2=false`）已是相对 champion 锁的**严格更优**版本，且零崩溃、下界稳健。它就是本轮可直接打包提交的候选（见 §3）。
 
 ## 2. Cohort 再推断（品种 / 数量 / 时点）
 
@@ -72,9 +91,28 @@ cap1 控制组 seed8：当前 `main.py`（staged OFF）仅扩到 NE（2 象限�
 
 实现落点：`src/agent/planner_day.py` 的 `buy_land_target > 1` 分支（当前 `plant_priority = ["MELON","STRAWBERRY","CARROT","TOMATO","WHEAT"]`，MELON 仍居首）。改为高边际优先、MELON 垫底，并对 `plant_caps["MELON"]` 收敛上限。该改动仅在 staged_cap2 且 `buy_land_target>1` 时生效，**不触碰 cap1 默认**。
 
+## 2b. MELON 削减实验（已实现 + 门禁复验 → INCONCLUSIVE，已回退）
+
+按 §2 再推断实现了「MELON 削减」 challenger（gated 于 `staged_cap2`，新增 `MELON_CUT_CAP=8` 收敛 MELON tile 上限，种植序保持 cap1 等价序以避免 WHEAT 泛滥——早期一次「STRAWBERRY/WHEAT 前置」重排因 WHEAT（基准 25）廉价填满全板、269 产仅 68 售而严重回归，已纠正为「仅收敛 MELON、其余保持 cap1 序」）。
+
+门禁（同 §1.5 设置，candidate = root `main.py` 临时 `staged_cap2=true`）：证据 `meloncut_vs_champion_gate.json`：
+
+| 指标 | 值 |
+|---|---|
+| VERDICT | **INCONCLUSIVE** |
+| games / wins / losses | 16 / 5 / 11 |
+| 独立 seed cluster（0.5 记平） | **2 / 8 胜** |
+| Wilson 95% | **[0.071, 0.591]** |
+| mean / min candidate | 82,459.1 / 47,630.0 |
+| crashes | 0 |
+
+**关键解读（治理结论）**：MELON 削减使簇胜率从 cap1 的 **8/8** 跌到 **2/8**，mean 几乎不变（82,459 vs 82,788）。即**对称地砍 MELON 反而比纯 cap1 更差**。原因：分解看到的「MELON 价值泄漏」是**绝对**效应（低于基准价抛售），但在镜像对手面前是**对称**的——双方都 glut MELON，砍掉己方 MELON 虽省下「贱卖」损失，却也失去了 MELON 高基准价（250）的体量，而空出的 tile 补种的次高边际作物（STRAWBERRY 等）单位产值不足以弥补，净效果为负。**绝对泄漏 ≠ 相对优势**。
+
+**处置**：MELON 削减 challenger **不晋级、不打包、不提交**；代码已 `git checkout` 回退至纯 cap1（`staged_cap2` 维持 `false`，生产路径字节级等价）。该实验仅作为负结果留档（证据 JSON + 本文件），供后续避免重复「对称削减」思路。
+
 ## 3. 下一步（门禁纪律）
 
-1. 实现 2 的种植序重排（仍 gated 于 staged_cap2）。
-2. 用**同样的「独立 seed cluster + champion 双座位」门禁**复验：VERDICT 须 `STRICTLY_BETTER`（Wilson `ci_low>0.5` + mean/min 非回归）才晋级、打包、提交。
-3. 严禁仅凭 vs-`pass` 上界压力输入晋级（D12 治理教训）。
-4. 若仍 WORSE：记录于 `BLUEPRINT §16`，不打包、不提交，下一轮继续（候选方向：直接降 `buy_land_target` 到 1 + 2-象限 MELON 重排；或 market-timing / 动物效率 A4/A5）。
+1. **可提交版本已就位 = 当前生产态 cap1（staged OFF，HEAD `970a8b4`）**。基线门禁（§1.5）证其相对 champion 锁 `55455634`/`af14b0f` **STRICTLY_BETTER（8/8 簇）**，零崩溃、下界 48,640 稳健。`tools/package.py` 已构建并验证 `sub.tar.gz`（87.4 KiB，Kaggle 选定 `agent/2`，PACKAGE OK）。**沙箱禁止自动上传**，故提交命令交用户手动执行（见交付说明）。
+2. **对称 MELON 削减 = 死路（已在 §2b 证伪 INCONCLUSIVE）**。后续不要再走「对称砍过剩作物」思路；绝对泄漏 ≠ 相对优势。
+3. 若想继续提升，必须找**非对称**杠杆——即 champion 做得差、cap1 能剥削的缺口。但分解显示二者是「行为孪生」（§1.1），故短期无清晰非对称面。候选方向（任一须过 STRICTLY_BETTER 门禁才晋级）：market-timing 精度、动物效率 A4/A5、或接受 cap1 为当前线上版本并仅做稳健性微调。
+4. 门禁纪律不变：VERDICT 须 `STRICTLY_BETTER`（Wilson `ci_low>0.5` + mean/min 非回归）；严禁仅凭 vs-`pass` 上界压力输入晋级（D12）；负结果记录于 `BLUEPRINT §16` 后不打包、不提交。
