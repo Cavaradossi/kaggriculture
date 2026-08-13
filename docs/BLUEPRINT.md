@@ -694,3 +694,20 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
 - 因此 `staged_cap2=true` 晋级为线上 challenger 候选。它仍不是最终 champion：第一块付费土地
   在 PASS 诊断中常被现金闸门推迟到 day8（榜首为 day6），seed8 cluster 也回退。上线后必须
   保留 `55471421` 在 latest-2，等待动态 BT 反馈再决定 champion/challenger 身份。
+
+### 16.16 D17：TOP1-JOINT-001 线上回归与锚点恢复（2026-08-13）
+
+- `55475042` 从初始 `600.0` 收敛至 **`752.4`**，显著低于锚点 `55471421=873.6`。
+  这与本地 file gate 的 `7/8` cluster、`STRICTLY_BETTER` 相反，再次证明固定锚点自博弈不能
+  单独预测动态 field BT。处置：TOP1-JOINT-001 不晋升 champion，不继续围绕其做线上微调。
+- 按 latest-2 纪律立即重提 cap1 锚点 lineage：从 commit `970a8b4` 的临时 worktree 使用该
+  commit 自己的 `tools/package.py` 重建，包内复核 `staged_cap2=false`，87.4 KiB，PACKAGE OK，
+  SHA-256 `9e21ce155d29009ee835f477272beccc4dfef58d2dde2781b2501445a9ac3364`；
+  新 submission `55475147`，上传后状态 `PENDING`。latest-2 将恢复为锚点重提 + 回归 challenger，
+  至少一个槽保持已知安全行为。
+- Artifact 治理新增教训：第一次重建命令虽在旧 worktree 执行，却错误调用了主工作区的绝对路径
+  `tools/package.py`，因此仍打出了 staged ON 包；包内开关复核及时拦截，未上传。重建历史版本时
+  必须调用目标 worktree 内的打包脚本，并在上传前检查归档内 strategy 真源。
+- “首块土地 day5”参数消融与基线 5 seeds 的 reward、quadrant day、动作统计逐项完全一致；
+  首块土地仍在 day8，说明约束是现金 reserve 而非 calendar gate。该无行为差异变体不保留、
+  不门禁、不提交。下一轮若研究早扩地，必须改变前五日资本配置，而不是继续提前日期参数。
