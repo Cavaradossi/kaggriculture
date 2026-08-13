@@ -68,6 +68,36 @@ running in background → `replay_catalog/references/quad3_vs_quad4_gate.json`.
 Expected: 3-quad STRICTLY_BETTER (it holds more coins vs the same opponent). This is the
 auditable Falsify step before we permanently retire the 4-quad slot from latest-2.
 
+## Supplement: herd size & endgame (own vs top replay trace)
+
+Tracing our live agent (seed 0, vs PASS) endgame vs a rank-1 replay:
+
+| Day | our cash | our crops | our animals | our weeds | top-1 cash | top-1 animals |
+|----:|---------:|----------:|------------:|----------:|-----------:|--------------:|
+| 18  | 27k | 51 | 19 | 0 | — | 13 (COW8+SHEEP4) |
+| 27  | 108k | 44 | 19 | 0 | 89k | 13 |
+| 29  | 131.5k | 16 | 19 | 9 | 98.6k | 14 (COW9+SHEEP4+?) |
+
+Findings:
+1. **Our herd (18–19) is materially larger than top players (~13–14).** With 3
+   quadrants (~75 tiles), 19 animals consume ~19 tiles that top players spend on
+   crops. Our crop-tile count plateaus at ~51; top players sustain far more crop
+   tiles. This is the largest single structural gap to first place.
+2. **Liquidation is NOT broken.** Shed drains 100→0 on day 28, cash +23k on
+   days 28–29. The day-20→29 *relative* collapse (live-gap-cap2-review: −14.5k vs
+   opponents) is a **production-scale** gap, not a liquidation bug — vs PASS we
+   reach 131.5k fine; against a real opponent the shared market saturates and our
+   smaller crop base caps upside.
+3. **Endgame weeds=9 at close** — minor unmaintained-tile leakage; a cheap fix but
+   not the main lever.
+
+Lever: **reduce herd toward 13–14** to reclaim ~5 crop tiles, preserving the
+fertilizer bootstrap (need enough animals for STRAWBERRY FERT-PAIR-001). This is
+already in the `param_search.py` grid (`cow_branch_animals` 12/14,
+`yarn_branch_animals` 16/18). If the search confirms a smaller herd lifts
+PASS-throughput without losing animal-product income, it becomes the next
+promotion candidate.
+
 ## Action
 - Keep `max_paid_land = 2` (3 quadrants). Do NOT re-enable LAND_4.
 - Tomorrow: re-submit HEAD (3-quad) to displace the noisy 4-quad `55476302` from the
