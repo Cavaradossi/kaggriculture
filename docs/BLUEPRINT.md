@@ -830,6 +830,24 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   验证管线）；`tools/policy_graph.py`（图挖掘，Point #2，独立贡献）。
 - **临时过程文档纪律**：§16.18 已立——结论直写本节/`MODELING.md`，不新建临时 .md。
 
+#### 16.19.6 迁移到 Windows / AMD 机（GitHub 私有仓 + 连接器，2026-08-13）
+
+- **动机**：本 Mac = 4 物理核 / 8GB，吞吐 knee 在 5 workers（见 §16.19.4.2）。目标机 = AMD Ryzen 9 7945HX（16C/32T）/ 16GB DDR5-5600。实测重算：**~2× 本机吞吐（RAM 约束 ~10–11 workers，~1.3–1.5 g/s）**，瓶颈是 16GB 内存而非 16 核（每 worker ~1.2GB，约 5–6 核闲置）。若后续升 32GB 可解锁 ~16 workers（~2.5–3×）。
+- **合规红线**：Kaggle 赛期内公开解法代码通常违规 → **只用 PRIVATE 仓库**，禁止 PUBLIC（取消资格风险）。
+- **主机**：GitHub 私有仓（用户创建）。
+- **鉴权（用户拍板 = 连接器）**：用户在 WorkBuddy 连接 GitHub 连接器后，由我执行推送。连接器当前 `disconnected`，**需用户先在 UI 连接**；若连接器未暴露 push 能力，回退 SSH 密钥（我在 Mac 生成，用户贴公钥进账户，令牌不进聊天）。
+- **本地已备**：仓库级 git 身份已设为竞赛身份 `孙笑川 <cavarad0ssi@outlook.com>`（全局 `Ethan Yu` 未动，可回退）。
+- **推送命令（连接器就绪后执行）**：
+  ```
+  git remote add origin <github-private-url>
+  git push -u origin --all        # 推送 4 分支：master / codex/strategy-cluster-research / codex/crop-mix-mid / codex/live-recovery-terminal-logistics
+  git push origin --tags         # 推送 8 个提交标签 baseline/v0.1 + sub/2026-08-10..12-*
+  ```
+  不推送：`replay/`(7.7G, gitignored) / `.venv/`(213M, 平台绑定) / `.wt_*/`(本地 fixture) / `dist/` / `sub.tar.gz`。
+- **1.32.6 锚点**：PyPI 确认 `kaggle-environments==1.32.6` 已发布未撤回 → Windows 直接 `pip install kaggle-environments==1.32.6`，**无需搬运 60MB wheel**（fallback 在 Mac `/tmp/kagg_w6/*.whl`）。
+- **Windows 端重建**：`git clone` → `python -m venv .venv`（Py3.13）→ `pip install kaggle==2.2.4 numpy==2.5.1 pytest==9.1.1 jsonschema==4.26.0 requests==2.34.2 kaggle-environments==1.32.6` → 配 `%USERPROFILE%/.kaggle/kaggle.json` → 按需 `git worktree add .wt_champion <tag>` → `pytest -q` 应全绿。
+- **Cursor 交接**：沿用 §16.19 总纲（离线搜索→蒸馏）；重点告知 endgame-solve 已证死路（§16.19.4.1）、本机 scaling knee（§16.19.4.2）、当前路线 = 中段战略搜索 + `min≥0.98×基线` 双门禁； forbid 重建已销毁的参数扫描工具。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、
