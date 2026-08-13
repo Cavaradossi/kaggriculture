@@ -586,3 +586,30 @@ SHA-256 `9d69ec80…` 已复核，与 champion-lineage.json 一致）恢复 late
 认知修正为**当前线上最高分 `55455634`/`af14b0f`**，而非任何「本地门禁判赢」的新提交。
 治理教训：晋级判定必须同时看公开 LB（D12），且每日轮换必须保证 latest-2 恒含 ≥1 个已知
 最高分安全版。
+
+### 16.10 D15 复核修正（2026-08-13 接管，live 数据已更新）
+
+接管当日（2026-08-13 10:03 GMT+8）重新拉取 Kaggle live API：`55471421` 的
+publicScore 实为 **853.3**（非本节 §16.9 记录的 711.8），且已占据 latest-2 槽位，
+为我方历史最高分。因此 §16.9 的「冠军被挤出、须立即重提 808.3 冠军」处置**已不成立**：
+853.3 > 808.3，`55455634`（808.3）虽被挤出 latest-2，但已被 `55471421` 绝对压制，
+重提它只会把第 2 槽从 800.5 抬到 808.3、徒耗一次提交并触发下方 D16 完整性风险。
+
+当前 latest-2 = {`55471421` 853.3, `55459330` 800.5}，已满足「latest-2 恒含 ≥1 个已知
+最高分安全版」的纪律，**无需紧急提交**。残余风险：公开 LB（853.3）≠ 终评 BT 结果（D12
+gate≠LB）；`55471421` 的 cluster gate 为 8/8 STRICTLY_BETTER vs 旧冠军，是最强可用信号，
+但终评私有不可见；除非出现干净晋级，否则保留 `55471421` 为锚。
+
+### 16.11 D16（新，artifact 完整性 — 接管复核）
+
+- `shasum dist/sub-FERT-PAIR-001-af14b0f.tar.gz` = **`d8d44444…`**，与
+  `replay_catalog/champion-lineage.json` 记录的 `artifact_sha256` = **`9d69ec80…`**
+  **不一致**。
+- `git cat-file -t af14b0f0` ⇒ commit 存在，但**不在当前分支**
+  （`codex/strategy-cluster-research`，HEAD `9e7ce51`），位于 `.wt_fert_base` worktree。
+- 推论：`dist/` 由当前分支构建，而非冠军 commit `af14b0f0` + `.wt_fert_base/main.py`；
+  磁盘 tarball **不是**已记录 808.3 冠军的已校验副本。
+- 处置：在以 `dist/` 重新提交前，须从 `af14b0f0` + `.wt_fert_base/main.py` 重建并复核
+  SHA == `9d69ec80…`，或重门禁当前分支构建并更新 lineage 的真实 SHA。在 reconciliation
+  完成前，勿将 `dist/sub-FERT-PAIR-001-af14b0f.tar.gz` 当作 808.3 冠军。
+- 接管 code review 全文见 `docs/CODE_REVIEW_TAKEOVER.md`。
