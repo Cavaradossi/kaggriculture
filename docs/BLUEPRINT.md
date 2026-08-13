@@ -565,3 +565,24 @@ throughput 缺口，应从「种植簇空间布局」或补齐 E5 联合 option 
 **D14（ROUTE-ZONE-001 文档—证据漂移）**：§16.6 写「须配合…跨回合辖区（ROUTE-ZONE-001）修复
 work/move 33%/51%→47%/46% 的次要效率缺口」——实测 zoning 未达成该 shift（见上表），属文档对机制杠杆的
 过度归因。治理教训同 D13：方向性结论须以干净 A/B + 严格门禁为据，不得仅凭因子筛选的标签式归因。
+
+### 16.9 最新提交 live 回归 + latest-2 位移（D15，2026-08-13 接管复核）
+
+`55471421`（cap1 baseline，git `970a8b4`，`staged_cap2` OFF，HEAD `22f5a02` 代码与之
+字节级等价）线上 publicScore 为 **711.8**，显著低于 FERT-PAIR-001 `55455634`（808.3）
+与 STRA-ACRE-001 `55459330`（800.5）。但本地 `winrate_gate --mode file` 对 champion 锁
+`af14b0f` 判 **STRICTLY_BETTER（8/8 独立簇，Wilson[0.676,1.0]）**——与 LB 再次背离，是
+D12（gate≠LB）的再次复现：本地配对门禁相对固定 af14b0f 的确定性自博弈优势，不能预测动态
+field 上的配对胜率。
+
+更关键的硬事实：**latest-2 由 {55459330, 55455634} 变为 {55471421, 55459330}**，即
+FERT-PAIR-001（808.3，当前线上最高分）已被挤出最终评测跟踪槽。BT 终评只看 latest-2，
+故当前跟踪对严格劣于此前。根因是「cap1 baseline」被当作一次常规 challenger 提交，未遵守
+§C.2「连续提交 challenger 必须穿插重提 champion」的轮换纪律，把两个 active 槽变成了
+[challenger(711.8), 上一 challenger(800.5)]，而最高分 champion 被挤出。
+
+**处置**：立即重提 FERT-PAIR-001 champion（`dist/sub-FERT-PAIR-001-af14b0f.tar.gz`，
+SHA-256 `9d69ec80…` 已复核，与 champion-lineage.json 一致）恢复 latest-2；将「最强版」
+认知修正为**当前线上最高分 `55455634`/`af14b0f`**，而非任何「本地门禁判赢」的新提交。
+治理教训：晋级判定必须同时看公开 LB（D12），且每日轮换必须保证 latest-2 恒含 ≥1 个已知
+最高分安全版。
