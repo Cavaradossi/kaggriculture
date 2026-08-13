@@ -832,6 +832,15 @@ min `44,858`、0 崩溃，判定 `STRICTLY_BETTER`。对 PASS seed0 为 `101,457
 杠杆；只作为中段联合搜索的一维。空棚使 `animal_structures()` 始终 ≥14，比较榜首头数须看占用数。
 证据：`replay_catalog/references/herd_lever.json` / BLUEPRINT §16.18.1。
 
+### 8.7 中段静态战略网格（2026-08-13）
+
+在 §16.19.4.3 的 10-worker 预算内，对 `yarn / 扩地日 / crew / 草莓 cap` 做 32 点联合网格
+（`tools/midgame_search.py`，seeds 0–11 vs PASS + frozen-pool stage2）。全 seed `min≥0.98×基线`
+只放过一个与生产余额向量相同的 `first_land_day=8` 别名；stage2 `STRICTLY_BETTER=0`。
+`yarn=12` 仍是唯一 vs-PASS mean 正方向（+1761），但不稳健。结论：当前生产静态旋钮已在该邻域
+的稳健门禁下局部最优；蒸馏对象不应是另一组无条件参数，而是 yarn/脆弱局上的条件规则。
+证据：`replay_catalog/references/midgame_search.json` / `midgame_stage2.json` / BLUEPRINT §16.19.7。
+
 ## 附录 A：L1 参考策略
 
 本附录是接口连通性规格，不是可长期调参的经济策略。L1 只验收跑满 720 回合、零 Error/非法动作、生产—物流—销售闭环和终局可清算；验收通过后进入 L2a，不在低效配比上继续寻优。

@@ -845,15 +845,17 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   主要因为 slim venv 把每 worker 内存从 ~1.2GB 量级打下来。
 - **搜索预算（本机）**：默认 **10 workers / ~2.5 g/s**。1e4 局 ≈ 1.1h，1e5 局 ≈ 11h。中段网格仍须
   粗粒度 + 全 seed `min≥0.98×基线` 早停，不可铺满。
-3. **（后续）中段战略搜索规模化 + 蒸馏**：在 (1)(2) 之上扩展，把强策略蒸馏成紧凑参数/小模型。
+3. **中段战略搜索 harness**（DONE，2026-08-13）：见 §16.19.7。本邻域无 `STRICTLY_BETTER` 幸存者；
+   蒸馏方向改为条件策略，而不是再铺静态网格。
 
 #### 16.19.5 保留 / 退休清单
 - **退休（Task #18 销毁并提交）**：`tools/param_search.py` / `tools/herd_sweep.py` / `run_search_herd.sh`
   / `replay_catalog/references/grid_herd_fix.json` / `param_search.json` / `herd_sweep.json`。
   证伪证据：V4tl0T = 96 组合仅 4 survivor 且全部 `dmean=+0`（null）；TljjLi = `_final_herd` 读错
   observation 字段致 herd 恒为 0（度量坏，结论不可信）。
-- **保留并复用**：`tools/stage2_verify.py` + `run_stage2.sh`（winrate-gate 评估器，改造成新方法的
-  验证管线）；`tools/policy_graph.py`（图挖掘，Point #2，独立贡献）。
+- **保留并复用**：`tools/stage2_verify.py`（winrate-gate 评估器；Windows 无 `run_stage2.sh`，直接调
+  `stage2_verify.py --mode pool`）；`tools/policy_graph.py`；本轮新增 `tools/herd_lever.py` /
+  `tools/midgame_search.py`（正确 herd 度量 + 战略粒度搜索，**不是**已销毁的 param_search/herd_sweep）。
 - **临时过程文档纪律**：§16.18 已立——结论直写本节/`MODELING.md`，不新建临时 .md。
 
 #### 16.19.6 迁移到 Windows / AMD 机（GitHub 私有仓 + 连接器，2026-08-13）
@@ -875,7 +877,27 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   不推送：`replay/`(7.7G, gitignored) / `.venv/`(213M, 平台绑定) / `.wt_*/`(本地 fixture) / `dist/` / `sub.tar.gz`。
 - **1.32.6 锚点**：PyPI 确认 `kaggle-environments==1.32.6` 已发布未撤回 → Windows 直接 `pip install kaggle-environments==1.32.6`，**无需搬运 60MB wheel**（fallback 在 Mac `/tmp/kagg_w6/*.whl`）。
 - **Windows 端重建**：`git clone` → `python -m venv .venv`（Py3.13）→ `pip install kaggle==2.2.4 numpy==2.5.1 pytest==9.1.1 jsonschema==4.26.0 requests==2.34.2` → **`pip install --no-deps kaggle-environments==1.32.6`**（完整依赖会拉 jax/transformers，16GB 搜参不可用；引擎哈希仍须 `fb9215c5…ba2bcf`）→ 按需 `git worktree add .wt_champion <tag>` → `pytest -q` 应全绿。Windows 默认 locale=GBK，源码扫描须 `open(..., encoding="utf-8")`。
-- **Cursor 交接**：沿用 §16.19 总纲（离线搜索→蒸馏）；endgame-solve 已证死路（§16.19.4.1）；Mac knee 见 §16.19.4.2，**当前搜索预算见 §16.19.4.3（10w / ~2.5 g/s）**；路线 = 中段战略搜索 + `min≥0.98×基线` 双门禁；forbid 重建已销毁的参数扫描工具。
+- **Cursor 交接**：沿用 §16.19 总纲（离线搜索→蒸馏）；endgame-solve 已证死路（§16.19.4.1）；Mac knee 见 §16.19.4.2，**当前搜索预算见 §16.19.4.3（10w / ~2.5 g/s）**；中段静态网格见 §16.19.7（无 STRICTLY_BETTER）；forbid 重建已销毁的参数扫描工具。
+
+#### 16.19.7 中段战略搜索第一轮（2026-08-13 Windows）
+
+- **方法**：`tools/midgame_search.py`。战略粒度网格（非原始 (x,y,action)）：
+  `yarn_branch_animals∈{12,18}` × `first_land_day∈{6,8}` × `second_land_day∈{10,11}` ×
+  `expansion_hands∈{8,12}` × `strawberry_cap∈{28,34}` = 32 combo，`max_paid_land=2` 固定。
+  seeds 0–11 vs PASS，10 workers（384 局，2.88 g/s）。门禁 1：每个 seed ≥0.98×同 seed 生产基线
+  **且** mean 不回退 **且** min≥0.98×基线 min。门禁 2：幸存者进 `stage2_verify.py --mode pool`。
+  证据 `replay_catalog/references/midgame_search.json` / `midgame_stage2.json`。
+- **门禁 1**：31 个非生产 combo 仅 1 个过筛，且是 **null alias**：`first_land_day=8` 与生产 `=6`
+  的 12-seed 余额向量逐项相同（现金闸门仍把首块地推到 day8，日历参数不绑定；与 §16.16 消融一致）。
+  唯一 mean 正方向是 `yarn=12` 保持其余生产参数：mean/min `132625/112461`（+1761/+9400），占用 herd 13.0，
+  但 seeds **1/2/9** 破 0.98。`hands=8`、`second_land_day=10`、`strawberry_cap=28` 全部 mean 为负。
+- **门禁 2**：该 alias vs 冻结 replay pool 与生产基线逐项相同：`0W/0D/12L`，paired=0.000，
+  Wilson95% `[0.000, 0.243]`，mean/min `78406/38805`，verdict=`WORSE`。**STRICTLY_BETTER = 0**。
+  （open-loop 顶尖 replay 压力下生产自己也是 0 胜；此池不能当"已赢过场"，只能当相对基线的配对门禁。）
+- **公开 LB**：本轮不提交，D12 的 LB 门未测。
+- **对蒸馏的含义**：这一邻域的静态 combo **没有可晋级幸存者**。yarn=12 的均值增益是过拟合到 9/12 seed
+  的上界，不能蒸馏成无条件参数。下一步若蒸馏，应做 **条件策略**（yarn 店 × 脆弱 seed 形态），
+  而不是再扫 `first_land_day` / 把 32 格加密。hands<12、提前 LAND_3、砍草莓 cap 在本网格里是负杠杆。
 
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
