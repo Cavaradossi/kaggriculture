@@ -217,7 +217,7 @@ def _agent_sources():
         for fn in sorted(files):
             if fn.endswith(".py"):
                 path = os.path.join(cur, fn)
-                with open(path) as f:
+                with open(path, encoding="utf-8") as f:
                     yield os.path.relpath(path, ROOT), ast.parse(f.read(), filename=path)
 
 

@@ -194,7 +194,7 @@ def test_pkg003_no_absolute_dev_paths_in_shipped_sources():
             if not fn.endswith(".py"):
                 continue
             p = os.path.join(cur, fn)
-            with open(p) as f:
+            with open(p, encoding="utf-8") as f:
                 src = f.read()
             hits = [pat for pat in _DEV_PATH_PATTERNS if pat in src]
             # Windows drive-absolute form, e.g. "C:\\Users\\..."

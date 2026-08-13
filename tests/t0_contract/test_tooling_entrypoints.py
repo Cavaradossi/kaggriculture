@@ -101,7 +101,7 @@ def test_run_episode_accepts_every_builtin_opponent_the_env_registers():
 
 def test_every_checklist_tool_reference_exists():
     """Catches a checklist that names a script the repo no longer has."""
-    with open(CHECKLIST) as f:
+    with open(CHECKLIST, encoding="utf-8") as f:
         text = f.read()
     referenced = sorted(set(re.findall(r"tools/([A-Za-z0-9_]+\.py)", text)))
     assert referenced, "checklist no longer references any tool -- did the format change?"

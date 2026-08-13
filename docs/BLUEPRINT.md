@@ -818,7 +818,22 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   这正印证用户"吃机器配置"的担忧——knee 在**机器层（核/RAM）**，不在算法层。
 - 行动：中段战略搜索必须在此预算内设计（粗粒度参数 + 少量 seed 交叉验证 + 早停/双门禁防过拟合），
   **不可无脑铺满网格**；优先用 `min≥0.98×基线` 门禁筛幸存者，而非堆量。后续若需更大算力，须换多机/分布式，
-  超出本沙箱范围。
+  超出本沙箱范围。Mac 数字仅作历史对照；**当前搜索预算以 §16.19.4.3 Windows 重测为准**。
+
+#### 16.19.4.3 Windows / 7945HX 吞吐重测（2026-08-13）：搜索预算
+- 机器：AMD Ryzen 9 7945HX 16C/32T、16GB DDR5，Windows 10，Python 3.13.15，`kaggle-environments==1.32.6`
+  （`kaggriculture.py` SHA-256 `fb9215c5…ba2bcf` 匹配）。venv **`--no-deps` 安装引擎**：完整 PyPI 依赖会拉
+  jax/transformers，把 16GB 搜参内存吃光；评分只需要引擎本体 + 已 pin 的 numpy/jsonschema/requests。
+- 方法：`tools/throughput_test.py --seeds 20 --max-workers 12`。Windows 无 `fork`，探针改为 `spawn`（失败即停）。
+  证据 `replay_catalog/references/throughput.json`。
+- 结果（games/sec）：`w=1→0.34` / `2→0.59` / `3→0.81` / `4→1.06` / `5→1.49` / `6→1.51` /
+  `7→1.90` / `8→1.89` / `9→1.89` / `10→2.56` / `11→2.56` / `12→2.51`。12 workers **未 OOM**。
+- 解读：相对 Mac（峰值 0.63 g/s @ w=5，w≥6 OOM），本机峰值 **2.56 g/s @ w=10–11**（约 4.1×），
+  w=12 微降。曲线呈台阶（5–6 / 7–9 / 10–11），不是 Mac 那种 RAM SIGKILL knee。20 局/点含 spawn
+  启动开销，真实长搜（池常驻）不会更差。§16.19.6 迁移前预测 ~1.3–1.5 g/s @ 10–11w **低估了**——
+  主要因为 slim venv 把每 worker 内存从 ~1.2GB 量级打下来。
+- **搜索预算（本机）**：默认 **10 workers / ~2.5 g/s**。1e4 局 ≈ 1.1h，1e5 局 ≈ 11h。中段网格仍须
+  粗粒度 + 全 seed `min≥0.98×基线` 早停，不可铺满。
 3. **（后续）中段战略搜索规模化 + 蒸馏**：在 (1)(2) 之上扩展，把强策略蒸馏成紧凑参数/小模型。
 
 #### 16.19.5 保留 / 退休清单
@@ -832,7 +847,10 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
 
 #### 16.19.6 迁移到 Windows / AMD 机（GitHub 私有仓 + 连接器，2026-08-13）
 
-- **动机**：本 Mac = 4 物理核 / 8GB，吞吐 knee 在 5 workers（见 §16.19.4.2）。目标机 = AMD Ryzen 9 7945HX（16C/32T）/ 16GB DDR5-5600。实测重算：**~2× 本机吞吐（RAM 约束 ~10–11 workers，~1.3–1.5 g/s）**，瓶颈是 16GB 内存而非 16 核（每 worker ~1.2GB，约 5–6 核闲置）。若后续升 32GB 可解锁 ~16 workers（~2.5–3×）。
+- **动机**：Mac = 4 物理核 / 8GB，吞吐 knee 在 5 workers（见 §16.19.4.2）。目标机 = AMD Ryzen 9 7945HX（16C/32T）/ 16GB DDR5-5600。
+- **实测（2026-08-13，§16.19.4.3）**：峰值 **2.56 g/s @ 10–11 workers**（约 4.1× Mac），12w 未 OOM。
+  迁移前预测 ~1.3–1.5 g/s 低估了；前提是 `kaggle-environments==1.32.6` 用 `--no-deps` 安装，避免 jax/transformers。
+  当前搜索默认 10 workers。若升 32GB 再测 w>12，不在本轮预算内。
 - **合规红线**：Kaggle 赛期内公开解法代码通常违规 → **只用 PRIVATE 仓库**，禁止 PUBLIC（取消资格风险）。
 - **主机（已上线，2026-08-13 18:22 CST）**：GitHub **PRIVATE** 仓 `git@github.com:Cavaradossi/kaggriculture.git`（owner=**Cavaradossi**，`cavarad0ssi@outlook.com`；备身份 `Woo Hoo <w00oiiaioiiiai@gmail.com>`）。已验证远端含 4 分支 + 8 标签，123 commits / 238 跟踪文件（replay/.venv/.wt_*/dist 全被 gitignore 排除，未上传）。
 - **鉴权（实际路径 = SSH 部署密钥）**：连接器 `create_repository` 返回 `403`（集成令牌无建仓权限），沙箱亦无 git 传输凭据（`GITHUB_TOKEN`/`gh`/keychain 皆空）。改用 SSH：在 Mac 生成 ed25519 部署密钥（`/tmp/kaggriculture_deploy`，**不进仓库/不提交**），用户将公钥贴入 GitHub → 我用 `GIT_SSH_COMMAND="ssh -i /tmp/kaggriculture_deploy"` 完整推送历史/分支/标签。22 端口经测试已通。
@@ -845,8 +863,8 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   ```
   不推送：`replay/`(7.7G, gitignored) / `.venv/`(213M, 平台绑定) / `.wt_*/`(本地 fixture) / `dist/` / `sub.tar.gz`。
 - **1.32.6 锚点**：PyPI 确认 `kaggle-environments==1.32.6` 已发布未撤回 → Windows 直接 `pip install kaggle-environments==1.32.6`，**无需搬运 60MB wheel**（fallback 在 Mac `/tmp/kagg_w6/*.whl`）。
-- **Windows 端重建**：`git clone` → `python -m venv .venv`（Py3.13）→ `pip install kaggle==2.2.4 numpy==2.5.1 pytest==9.1.1 jsonschema==4.26.0 requests==2.34.2 kaggle-environments==1.32.6` → 配 `%USERPROFILE%/.kaggle/kaggle.json` → 按需 `git worktree add .wt_champion <tag>` → `pytest -q` 应全绿。
-- **Cursor 交接**：沿用 §16.19 总纲（离线搜索→蒸馏）；重点告知 endgame-solve 已证死路（§16.19.4.1）、本机 scaling knee（§16.19.4.2）、当前路线 = 中段战略搜索 + `min≥0.98×基线` 双门禁； forbid 重建已销毁的参数扫描工具。
+- **Windows 端重建**：`git clone` → `python -m venv .venv`（Py3.13）→ `pip install kaggle==2.2.4 numpy==2.5.1 pytest==9.1.1 jsonschema==4.26.0 requests==2.34.2` → **`pip install --no-deps kaggle-environments==1.32.6`**（完整依赖会拉 jax/transformers，16GB 搜参不可用；引擎哈希仍须 `fb9215c5…ba2bcf`）→ 按需 `git worktree add .wt_champion <tag>` → `pytest -q` 应全绿。Windows 默认 locale=GBK，源码扫描须 `open(..., encoding="utf-8")`。
+- **Cursor 交接**：沿用 §16.19 总纲（离线搜索→蒸馏）；endgame-solve 已证死路（§16.19.4.1）；Mac knee 见 §16.19.4.2，**当前搜索预算见 §16.19.4.3（10w / ~2.5 g/s）**；路线 = 中段战略搜索 + `min≥0.98×基线` 双门禁；forbid 重建已销毁的参数扫描工具。
 
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 

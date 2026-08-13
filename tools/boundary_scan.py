@@ -268,7 +268,7 @@ def scan(agent_dir=AGENT, root=ROOT):
             if not fn.endswith(".py"):
                 continue
             path = os.path.join(cur, fn)
-            with open(path) as f:
+            with open(path, encoding="utf-8") as f:
                 tree = ast.parse(f.read(), filename=path)
             mod_name = module_name_of(path, root)
             bad += check_imports(mod_name, tree, path, root=root)

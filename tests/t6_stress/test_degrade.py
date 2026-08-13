@@ -393,6 +393,10 @@ def test_perf004_the_latch_recovers_when_the_slowness_goes_away(base_obs):
                                     recover_turns=3)
     for _ in range(degrade.MAX_LEVEL):
         ctl.begin_turn(60.0, 5, 5)
+        # Windows QPC can return a 0 delta for two back-to-back calls; 1ms is
+        # well above that granularity and still << the 1e-9 "always overrun"
+        # budget the test is trying to force.
+        time.sleep(0.001)
         ctl.end_turn()
     assert ctl.floor == degrade.MAX_LEVEL, ctl.snapshot()
 

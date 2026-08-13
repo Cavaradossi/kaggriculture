@@ -9,13 +9,16 @@ many games we can screen per hour of machine time.
 
 Usage:
   ./.venv/bin/python tools/throughput_test.py --seeds 20 --max-workers 8
+  .venv\\Scripts\\python.exe tools/throughput_test.py --seeds 20 --max-workers 12
 """
 from __future__ import annotations
 import argparse
 import json
 import multiprocessing as mp
 import os
+import platform
 import time
+import traceback
 
 import sys
 
@@ -26,9 +29,17 @@ if ROOT not in sys.path:
 _AGENT = None
 
 
+def _start_method():
+    # fork is Unix-only (original Mac probe). Windows/spawn is the documented
+    # multiprocessing start method; forkserver is also Unix-only.
+    return "fork" if sys.platform != "win32" else "spawn"
+
+
 def _init():
     global _AGENT
     os.chdir(ROOT)
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
     from src.agent.contracts import RunMode, set_run_mode
     from src.agent.policy import reset_sessions
     from main import agent as a
@@ -51,27 +62,54 @@ def main():
                     default=min(8, (os.cpu_count() or 4)))
     args = ap.parse_args()
     os.chdir(ROOT)
+    method = _start_method()
+    print(f"platform={sys.platform} start_method={method} "
+          f"cpu={os.cpu_count()} machine={platform.machine()}")
     results = []
+    stopped = None
     for w in range(1, args.max_workers + 1):
         seeds = list(range(args.seeds))
         t0 = time.time()
-        if w == 1:
-            for s in seeds:
-                _run(s)
-        else:
-            with mp.get_context("fork").Pool(w, initializer=_init) as p:
-                p.map(_run, seeds)
+        try:
+            if w == 1:
+                _init()
+                for s in seeds:
+                    _run(s)
+            else:
+                ctx = mp.get_context(method)
+                with ctx.Pool(w, initializer=_init) as p:
+                    p.map(_run, seeds)
+        except Exception as exc:
+            dt = time.time() - t0
+            stopped = {
+                "workers": w,
+                "error": f"{type(exc).__name__}: {exc}",
+                "traceback": traceback.format_exc(),
+                "seconds": round(dt, 2),
+            }
+            print(f"workers={w:>2}  FAILED after {dt:>6.1f}s  {stopped['error']}")
+            break
         dt = time.time() - t0
-        gps = args.seeds / dt
+        gps = args.seeds / dt if dt > 0 else 0.0
         results.append({"workers": w, "games": args.seeds,
                         "seconds": round(dt, 2), "games_per_sec": round(gps, 3)})
         print(f"workers={w:>2}  {args.seeds} games in {dt:>6.1f}s  -> "
-              f"{gps:>5.2f} games/sec")
+              f"{gps:>5.2f} games/sec", flush=True)
     os.makedirs("replay_catalog/references", exist_ok=True)
+    payload = {
+        "seeds_per_point": args.seeds,
+        "start_method": method,
+        "platform": sys.platform,
+        "cpu_count": os.cpu_count(),
+        "results": results,
+        "stopped": stopped,
+    }
     with open("replay_catalog/references/throughput.json", "w") as fh:
-        json.dump({"seeds_per_point": args.seeds, "results": results}, fh, indent=2)
+        json.dump(payload, fh, indent=2)
     print("wrote replay_catalog/references/throughput.json")
+    return 0 if results else 1
 
 
 if __name__ == "__main__":
+    mp.freeze_support()
     raise SystemExit(main())
