@@ -512,15 +512,30 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     if plan.get("enable_animals"):
         species = plan.get("animal_species", "GOOSE")
         target = int(plan.get("animal_target", 5))
-        structs = [t for (_x, _y, t) in state.animal_structures()
-                   if t.get("kind") == ANIMALS.get(species)]
+        structs = [t for (_x, _y, t) in state.animal_structures()]
         placed = sum(1 for s in structs if s.get("animal"))
         empty = [s for s in structs if not s.get("animal")]
-        have_animal = state.animals_in_backpack(species) > 0 or state.shed().get(species, 0) > 0
+        targets = plan.get("animal_targets") or {species: target}
+        deficits = []
+        for candidate in ("COW", "SHEEP", "GOOSE"):
+            wanted = int(targets.get(candidate, 0))
+            if wanted <= 0:
+                continue
+            owned = sum(1 for s in structs if s.get("animal") == candidate)
+            owned += int(state.shed().get(candidate, 0) or 0)
+            owned += sum(int(inv.get(candidate, 0) or 0)
+                         for inv in state.unit_inventories())
+            deficits.append((wanted - owned, candidate))
+        if deficits:
+            deficit, species = max(deficits, key=lambda row: (row[0], row[1] == "COW"))
+        else:
+            deficit = target - placed
+        have_animal = (state.animals_in_backpack(species) > 0
+                       or state.shed().get(species, 0) > 0)
         # Buy one animal per turn to fill an empty pasture, up to the expansion
         # target. Legacy code only bought when NO structure had an animal, so
         # once the opening five were filled it never bought again -> herd froze.
-        if (placed < target and empty and not have_animal
+        if (placed < target and deficit > 0 and empty and not have_animal
                 and state.money() - cash_reserve >= ANIMAL_COST.get(species, 1 << 30)):
             orders.append(["BUY_ANIMAL", species, 1])
 

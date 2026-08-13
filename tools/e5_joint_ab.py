@@ -16,7 +16,7 @@ def main():
     parser.add_argument("--seeds", default="0,1,2")
     parser.add_argument(
         "--variants", default=(
-            "cap1,cap1_spatial,terminal2,terminal4,terminal6,cadence,crew,cohort,spatial,crew_spatial,"
+            "cap1,cap1_spatial,terminal2,terminal4,terminal6,top_animals,top_land,top_joint,top_joint_spatial,cadence,crew,cohort,spatial,crew_spatial,"
             "cohort_spatial,crew_cohort,joint"
         )
     )
@@ -25,11 +25,17 @@ def main():
     seeds = [int(value) for value in args.seeds.split(",") if value]
     variants = [value for value in args.variants.split(",") if value]
     rows = []
+    child_env = dict(os.environ)
+    # Several routing candidates are built from sets. A fresh interpreter gets
+    # a random hash seed by default, which used to make identical game seeds
+    # differ across variants and falsely look like strategy lift/regression.
+    child_env["PYTHONHASHSEED"] = "0"
     for variant in variants:
         for seed in seeds:
             proc = subprocess.run(
                 [PYTHON, GAME, "--seed", str(seed), "--variant", variant],
                 cwd=ROOT, capture_output=True, text=True, check=True,
+                env=child_env,
             )
             rows.append(json.loads(proc.stdout.strip().splitlines()[-1]))
 
@@ -38,7 +44,7 @@ def main():
         selected = [row for row in rows if row["variant"] == variant]
         summary[variant] = {
             key: statistics.fmean(row[key] for row in selected)
-            for key in ("reward", "quadrants", "peak_plants", "work_share",
+            for key in ("reward", "quadrants", "peak_plants", "peak_animals", "work_share",
                         "move_share", "idle_share", "terminal_crop_yield",
                         "final_shed_units", "final_backpack_units")
         }

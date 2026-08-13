@@ -249,6 +249,16 @@ def test_inv004_allows_buy_animal_when_headroom_exists():
     assert ["BUY_ANIMAL", "GOOSE", 1] in orders, orders
 
 
+def test_shop_conditioned_herd_buys_the_largest_species_deficit():
+    state = _stub_state({}, 5000, shed={"WHEAT": 20})
+    state.farm["tiles"][0][0] = {"kind": "PASTURE"}
+    state.farm["tiles"][0][1] = {"kind": "PASTURE", "animal": "COW"}
+    plan = dict(_ANIMAL_PLAN, animal_species="COW", animal_target=6,
+                animal_targets={"COW": 2, "SHEEP": 4})
+    orders = build_market(state, plan, _BUDGET, None)
+    assert ["BUY_ANIMAL", "SHEEP", 1] in orders, orders
+
+
 def test_inv004_counts_backpack_inbound_and_sells_before_buying():
     # The shed alone looks fine, but end-of-day _drop_inventories_to_shed will
     # push these backpacks in and overflow gets silently DISCARDED. A shed-only

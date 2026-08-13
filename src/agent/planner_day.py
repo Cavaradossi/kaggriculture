@@ -195,14 +195,24 @@ def _staged_land_target(state, params=None):
     reserve = LAND_CASH_RESERVE + WORKING_CAPITAL
     herd = len(state.animal_structures())
     first_day = int(params.get("first_land_day", 6))
-    second_day = int(params.get("second_land_day", 10))
+    second_day = int(params.get("second_land_day", 11))
+    third_day = int(params.get("third_land_day", 12))
+    crops = sum(state.crop_count(crop) for crop in CROPS)
+    shops = state.unlocked_shops()
     desired = 0
     if (day >= first_day
             and herd >= int(params.get("first_land_min_herd", 5))):
         desired = 1
     if (day >= second_day
-            and herd >= int(params.get("second_land_min_herd", 10))):
+            and herd >= int(params.get("second_land_min_herd", 12))):
         desired = 2
+    yarn_ok = (not params.get("third_land_requires_yarn", True)
+               or "YARN_STORE" in shops)
+    if (day >= third_day and yarn_ok
+            and herd >= int(params.get("third_land_min_herd", 14))
+            and crops >= int(params.get("third_land_min_crops", 50))):
+        desired = 3
+    desired = min(desired, int(params.get("max_paid_land", 3)))
     desired = max(owned, desired)
     # Cap by what we can actually afford from the current owned count.
     k = owned
@@ -263,6 +273,30 @@ def _animal_target(day):
     """
     day = max(0, int(day))
     return min(13, 5 + day // 2)
+
+
+def _staged_animal_targets(state, params):
+    """Top-1 conditional herd option reconstructed from observable shops."""
+    if not params.get("shop_animal_mix", True):
+        return None
+    day = max(0, int(state.day))
+    yarn = "YARN_STORE" in state.unlocked_shops()
+    # The opening book starts 1 COW + 4 SHEEP. Targets never ask the scheduler
+    # to remove animals; they only determine which species fills new pastures.
+    if day < 6:
+        return {"COW": min(4, 1 + day // 2), "SHEEP": 4}
+    if day == 6:
+        return {"COW": 4, "SHEEP": 4}
+    if day == 7:
+        return {"COW": 4, "SHEEP": 4}
+    if day == 8:
+        return {"COW": 6, "SHEEP": 4}
+    if yarn:
+        total = (12 if day < 11 else 14 if day < 12 else
+                 int(params.get("yarn_branch_animals", 18)))
+        return {"COW": 6, "SHEEP": max(4, total - 6)}
+    total = 12 if day < 11 else int(params.get("cow_branch_animals", 14))
+    return {"COW": max(8, total - 4), "SHEEP": 4}
 
 
 def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
@@ -333,17 +367,30 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
             plant_caps["STRAWBERRY"] = int(
                 staged_params.get("strawberry_full_cap", 18)
             )
-        if not _cohort_commitment_allowed(
-                state, "STRAWBERRY", opp_intervals, staged_params):
+        if (staged_params.get("cohort_control", False)
+                and not _cohort_commitment_allowed(
+                    state, "STRAWBERRY", opp_intervals, staged_params)):
             # Freeze exposure at what is already committed. Existing crops are
             # still maintained and sold; only the next cohort is rejected.
             plant_caps["STRAWBERRY"] = state.crop_count("STRAWBERRY")
+        if buy_land_target >= 1:
+            plant_caps["WHEAT"] = int(staged_params.get("wheat_full_cap", 40))
+            plant_caps["CARROT"] = 4
+            plant_caps["TOMATO"] = 0
+            if state.day <= 10:
+                plant_caps["MELON"] = int(
+                    staged_params.get("melon_early_cap", 20)
+                )
+            else:
+                # Top-1 liquidates the opening melon cohort around day 11 and
+                # does not recommit scarce expansion cash to another long cycle.
+                plant_caps["MELON"] = state.crop_count("MELON")
     # Plant priority is land-aware (see constants._CROP_PLANT_PRIORITY for the
     # rationale). Both paths bring STRAWBERRY forward so early capacity is not
     # swallowed by MELON/WHEAT before the diversified seeds are planted.
     if buy_land_target > 1:
-        plant_priority = ["MELON", "STRAWBERRY", "CARROT", "TOMATO", "WHEAT"]
-        seed_priority = ["STRAWBERRY", "CARROT", "TOMATO", "MELON", "WHEAT"]
+        plant_priority = ["STRAWBERRY", "WHEAT", "MELON", "CARROT", "TOMATO"]
+        seed_priority = ["STRAWBERRY", "WHEAT", "MELON", "CARROT", "TOMATO"]
     else:
         # The scheduler deliberately preserves this promoted cap1 order. Keep
         # the published plan truthful even though cap1 does not consume the
@@ -396,7 +443,10 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     # => more plantable tiles => higher throughput. Expand toward a day-indexed
     # target; the scheduler only builds a new pasture (and market_planner only
     # buys the animal) when cash + a free tile allow.
-    animal_target = _animal_target(state.day) if bool(acfg.get("enable", False)) else 5
+    animal_targets = (_staged_animal_targets(state, staged_params)
+                      if staged and bool(acfg.get("enable", False)) else None)
+    animal_target = (sum(animal_targets.values()) if animal_targets else
+                     _animal_target(state.day) if bool(acfg.get("enable", False)) else 5)
     plan = {
         "plant_caps": plant_caps,
         "plant_priority": plant_priority,
@@ -420,7 +470,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
             "TOMATO": ["NE", "SW", "NW"],
             "WHEAT": ["NW", "NE", "SW"],
         },
-        "cohort_control": bool(staged),
+        "cohort_control": bool(staged and staged_params.get("cohort_control", False)),
         "cohort_sell_absorption_mult": float(
             staged_params.get("cohort_sell_absorption_mult", 1.0)
         ),
@@ -435,6 +485,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "enable_animals": bool(acfg.get("enable", False)),
         "animal_species": primary_species,
         "animal_target": animal_target,
+        "animal_targets": animal_targets,
+        "feed_pickup_batch": (int(staged_params.get("feed_pickup_batch", 2))
+                              if staged else None),
         "animal_mix": animal_mix,
         "opening_book": FERTILIZER_BOOTSTRAP["opening_book"] if bootstrap_animals else None,
     }

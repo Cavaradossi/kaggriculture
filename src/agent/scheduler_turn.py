@@ -713,7 +713,10 @@ def build_turn_actions(state, plan, routing_mode=None):
     budget = _plant_budget(state)
     units = state.unit_positions()
     placed = max(1, _placed_animal_count(state))
-    pickup_batch = max(1, (placed + max(1, len(units)) - 1) // max(1, len(units)))
+    configured_pickup_batch = plan.get("feed_pickup_batch")
+    pickup_batch = (int(configured_pickup_batch)
+                    if configured_pickup_batch is not None else
+                    max(1, (placed + max(1, len(units)) - 1) // max(1, len(units))))
     mode = routing_mode or plan.get("routing_mode") or strategy_routing_mode()
     tasks = [] if mode == "legacy" else _routing_tasks(state, plan, budget)
     zone_params = None

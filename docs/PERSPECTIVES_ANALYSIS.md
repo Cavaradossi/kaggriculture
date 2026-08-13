@@ -192,3 +192,10 @@ Falsify` 的机制约束模仿协议。
 cap1 聚类版反而 mean `-4423.6`；终局 newsvendor/动作经济判断则得到因果支持，4 个临时 hands
 对 PASS mean `+1075.8` 且能清掉成熟残留，但对线上锚点的严格门禁仅为 `INCONCLUSIVE`
 （独立 seed 3W/5L）。因此机制洞见只负责生成假设，晋级仍由真实锚点配对证据裁决。
+
+P2 的最新实证进一步完成了这套方法论的闭环：榜首 replay 显示的不是无条件“扩四象限”，而是
+`YARN_STORE -> sheep-heavy herd -> LAND_4` 的可观测条件分支；工程上将其转成 cash/herd/crop/shop
+四重 gate，并保持已证伪的空间层关闭。固定 hash 后的因子筛选只负责参数消融，最终仍由线上锚点
+双座位 cluster 裁决；新联合 option 得到 7/8 独立 cluster、Wilson 下界 0.529 的
+`STRICTLY_BETTER`。这同时体现九类视角的分工：经济/机制提供条件变量，数学与运筹定义容量约束，
+AI/算法保证实时可执行，建模与 Kaggle 治理负责证伪、复现和安全上线。

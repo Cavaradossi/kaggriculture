@@ -668,3 +668,29 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   配对数据但缺这三项，审计时需依赖命令/文档反推。线上 12:16 CST 动态快照为
   `55471421=864.5`、`55459330=813.8`、`55455634=808.3`；latest-2 不变，额度
   `numToday=1,numAllowedNow=4`，本轮不消耗提交。
+
+### 16.15 P2 榜首条件分支重构与严格晋级（2026-08-13）
+
+- 新抓取榜首 submission `55425101` 的 3 局 replay。共同主干为 day6 `LAND_2`、day7/8/9
+  crew `8/10/12`、day11 `LAND_3`；其中 2/3 在 `YARN_STORE` 条件下于约 day12 进入
+  `LAND_4`，并转为 sheep-heavy herd。无 `YARN_STORE` 的一局保持 cow-heavy、3 象限。
+- 据此将 `staged_cap2` 重构为一个条件联合 option：day6/day11/day12 土地里程碑、
+  `YARN_STORE` 驱动的 COW/SHEEP 目标、12-hand expansion crew、约 60-70 crop 容量和
+  cash/herd/crop runtime gates。已两次证伪的 `spatial_cluster` 与 `cohort_control` 保持 OFF。
+- 诊断纠错：replay 中 `SELL` 条数和请求数量不是实际成交量。榜首会发出大于 shed 的卖单，
+  环境卖空即停；此前以 `SELL=482 vs 150` 推断我方销售执行不足不成立。实验输出现在同时记录
+  `sell_requested`、按 pre-action shed 截断的 `sold`，以及分品 `PICKUP` 次数/数量。
+- 实验治理修复：`e5_joint_ab.py` 的子进程现固定 `PYTHONHASHSEED=0`。路由候选含 set，旧工具
+  每个子进程随机 hash seed，使同一 game seed 的分数漂移并污染因子归因。后续所有该工具证据
+  以固定 hash 的重跑为准。
+- 固定 hash、PASS seeds 0..4 下，feed pickup batch 2 优于 3：mean/min
+  `133723.6/121173` vs `130419.6/118055`；cap1 为 `125334.6/122441`。batch 2 减少
+  小麦补给碎片且保留更好的下界，作为 staged 参数；证据
+  `top1-feed-batch-deterministic-screen.json`。
+- **严格晋级**：对真实线上锚点 `55471421`（`.wt_live_anchor/main.py`），独立 seeds 3..10、
+  双座位 file gate 共 16 局为 `12W/1D/3L`；seed cluster `7W/0D/1L`，Wilson95%=
+  `[0.529,0.978]`，candidate mean/min=`89338.8/47774`，0 crash，VERDICT=
+  **`STRICTLY_BETTER`**。证据 `top1-joint-vs-55471421-seedcluster.json`。
+- 因此 `staged_cap2=true` 晋级为线上 challenger 候选。它仍不是最终 champion：第一块付费土地
+  在 PASS 诊断中常被现金闸门推迟到 day8（榜首为 day6），seed8 cluster 也回退。上线后必须
+  保留 `55471421` 在 latest-2，等待动态 BT 反馈再决定 champion/challenger 身份。

@@ -51,18 +51,19 @@ def test_e5_live_route_cost_guard_prefers_one_extra_quadrant(monkeypatch):
     set_run_mode(RunMode.LOCAL_DEV)
     SEEDS = list(range(0, 5))  # 0..4
     means = {1: [], 2: []}
-    for cap in (1, 2):
-        for seed in SEEDS:
-            with monkeypatch.context() as m:
-                m.setattr(planner, "ANIMAL_MAX_EXTRA_LAND", cap)
-                reset_sessions()
-                # Force the upstream target to request two quadrants so this test
-                # changes the cap itself; the production fallback now correctly
-                # freezes the promoted one-land winner.
-                planner._WINNER_CACHE = 2
-                env = make("kaggriculture", configuration={"seed": seed})
-                env.run([agent, "pass"])
-                means[cap].append(env.state[0].reward)
+    with strategy.temporary_overrides(layers={"staged_cap2": False}):
+        for cap in (1, 2):
+            for seed in SEEDS:
+                with monkeypatch.context() as m:
+                    m.setattr(planner, "ANIMAL_MAX_EXTRA_LAND", cap)
+                    reset_sessions()
+                    # Force the upstream target to request two quadrants so this test
+                    # changes the cap itself; the production fallback now correctly
+                    # freezes the promoted one-land winner.
+                    planner._WINNER_CACHE = 2
+                    env = make("kaggriculture", configuration={"seed": seed})
+                    env.run([agent, "pass"])
+                    means[cap].append(env.state[0].reward)
     mean1 = sum(means[1]) / len(means[1])
     mean2 = sum(means[2]) / len(means[2])
     assert mean1 > mean2, {"cap1_means": means[1], "cap2_means": means[2],
@@ -72,10 +73,11 @@ from src.agent.constants import TILES_PER_QUADRANT, _CROP_PLANT_PRIORITY
 from src.agent.constants import WORKING_CAPITAL
 from src.agent.planner_day import (
     decide as planner_decide, LAND_CASH_RESERVE, _plant_deadline,
-    _staged_land_target, _cohort_commitment_allowed,
+    _staged_land_target, _cohort_commitment_allowed, _staged_animal_targets,
 )
 from src.agent.market_planner import build_market_orders
 from src.agent.state_parser import GameState
+from src.agent import strategy
 
 def _fake_state(step=0, money=3000):
     class Obs(dict): pass
@@ -89,14 +91,16 @@ def _fake_state(step=0, money=3000):
     return GameState(obs)
 
 def test_e5_planner_buys_affordable_land():
-    plan = planner_decide(_fake_state(step=0))
+    with strategy.temporary_overrides(layers={"staged_cap2": False}):
+        plan = planner_decide(_fake_state(step=0))
     assert plan["buy_land"] == 1, plan          # winner wants 2 but only 1 affordable
     from src.agent.planner_day import ONE_LAND_WHEAT_BONUS
     assert plan["plant_caps"]["WHEAT"] == 16 + ONE_LAND_WHEAT_BONUS
     assert plan["plant_priority"] == _CROP_PLANT_PRIORITY
 
 def test_e5_market_emits_buy_land_on_bootstrap():
-    plan = planner_decide(_fake_state(step=0))
+    with strategy.temporary_overrides(layers={"staged_cap2": False}):
+        plan = planner_decide(_fake_state(step=0))
     orders = build_market_orders(_fake_state(step=0), plan, {"cash_reserve": 0.0}, None)
     lands = [o for o in orders if o[0] == "BUY_LAND"]
     assert len(lands) == 1 and lands[0] == ["BUY_LAND"]
@@ -126,8 +130,10 @@ def test_plant_deadlines_leave_day_29_for_liquidation():
 def test_staged_land_cadence_translates_total_quadrants_to_paid_targets():
     state = _fake_state(step=0, money=20000)
     params = {
-        "first_land_day": 6, "second_land_day": 10,
-        "first_land_min_herd": 5, "second_land_min_herd": 10,
+        "first_land_day": 6, "second_land_day": 11, "third_land_day": 12,
+        "first_land_min_herd": 5, "second_land_min_herd": 12,
+        "third_land_min_herd": 14, "third_land_min_crops": 50,
+        "third_land_requires_yarn": True, "max_paid_land": 3,
     }
     state.day = 5
     state.farm["tiles"] = [[None] * 10 for _ in range(10)]
@@ -138,8 +144,45 @@ def test_staged_land_cadence_translates_total_quadrants_to_paid_targets():
     assert _staged_land_target(state, params) == 0
     state.day = 6
     assert _staged_land_target(state, params) == 1
-    state.day = 10
+    state.day = 11
+    for i in range(10, 12):
+        state.farm["tiles"][i // 5][i % 5] = {
+            "kind": "PASTURE", "animal": "COW"
+        }
     assert _staged_land_target(state, params) == 2
+    state.day = 12
+    state.town["unlocked_shops"] = ["YARN_STORE"]
+    for i in range(12, 14):
+        state.farm["tiles"][i // 5][i % 5] = {
+            "kind": "PASTURE", "animal": "SHEEP"
+        }
+    # No LAND_4 until the productive board, not merely the calendar, is ready.
+    assert _staged_land_target(state, params) == 2
+    params["third_land_min_crops"] = 0
+    assert _staged_land_target(state, params) == 3
+
+
+def test_staged_animal_mix_responds_to_observed_yarn_demand():
+    state = _fake_state(step=12 * 24, money=20000)
+    state.day = 12
+    params = {"shop_animal_mix": True, "cow_branch_animals": 14,
+              "yarn_branch_animals": 18}
+    assert _staged_animal_targets(state, params) == {"COW": 10, "SHEEP": 4}
+    state.town["unlocked_shops"] = ["YARN_STORE"]
+    assert _staged_animal_targets(state, params) == {"COW": 6, "SHEEP": 12}
+
+
+def test_staged_plan_publishes_feed_pickup_batch_without_affecting_cap1():
+    state = _fake_state(step=12 * 24, money=20000)
+    state.day = 12
+    with strategy.temporary_overrides(
+            layers={"staged_cap2": True},
+            params_by_layer={"staged_cap2": {"feed_pickup_batch": 2}}):
+        staged = planner_decide(state)
+    with strategy.temporary_overrides(layers={"staged_cap2": False}):
+        cap1 = planner_decide(state)
+    assert staged["feed_pickup_batch"] == 2
+    assert cap1["feed_pickup_batch"] is None
 
 
 def test_daily_cohort_commitment_freezes_soft_overexposed_market():
