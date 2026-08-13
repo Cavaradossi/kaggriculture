@@ -1268,6 +1268,49 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   `git add` JSON+BLUEPRINT → `git commit` → `git push origin` → 回报 commit hash。严禁复活 `param_search.py`/`herd_sweep.py`；
   不新建临时 .md；引擎锁 `kaggle-environments==1.32.6`（`fb9215c5…ba2bcf`）；route_zone 若引发崩溃/超时须在结论中明示，不得静默。
 
+#### 16.19.18 P9 联合战略 option Gate-B 搜索（2026-08-14 Windows）
+
+- **前置**：HEAD `adbe1cd`（`tools/staged_cap2_search.py` + §16.19.17 spec）。引擎
+  `kaggle-environments==1.32.6` / `fb9215c5…ba2bcf`。`pytest -q` **444 passed**（无新增测试）。
+  Gate A 复测 PASS（seed0=**131569.0**）。未改 `params/strategy.json`（生产仍
+  `staged_cap2=true`、`routing_mode=hungarian`）。
+- **方法**：`tools/staged_cap2_search.py --workers 10`。12 格 = 纯激活(1) +
+  `rz_pen{4,8}×{shed 2,6}`(4) + `crew{8,10,14}`(3) + `land{9,10}`(2) + cohort(1) + joint(1)；
+  对照 = 生产（不覆盖）。train 0–11 / held-out 12–23 vs PASS；288+24 局，2.41 g/s，132.66s。
+  门禁未放宽：Stage1 每 train seed `reward/baseline ≥ 0.98`；Stage2 held mean/**min** 均不退化
+  且 Wilson `ci_low > 0.5`。
+- **崩溃/超时（明示）**：288/288 局跑完，worker **无异常**、**无超时**、**无 0 分**
+  （全网格 min reward=52226）。route_zone **没有静默崩溃**；它是架构级改动，24/24 seed 余额全变
+  （chg=24），表现为**大幅回归**而非挂死。
+- **塌缩**：12 格 → **11** 条互异向量。`expansion_hands∈{8,10}` 字节相同（均低于生产 12，
+  该区间不绑定）。
+- **结果**：**survivors = 0 / 12**。Stage1 **0/12**，故 Stage2 全灭。
+
+| combo | stage1 | stage2 | wilson_ci_low | held dmean | held dmin | train min ratio |
+|---|---|---|---:|---:|---:|---:|
+| zp=8 sp=6（held 上界） | FAIL {0,1,2,5,9,11} | FAIL | **0.468** | **+2162** | **+5122** | 0.7856 |
+| zp=8 sp=2 | FAIL {0,1,2,5,9,11} | FAIL | 0.468 | +1496 | +5122 | 0.7856 |
+| land d=10 | FAIL {0,1,2,5,7} | FAIL | 0.254 | −175 | −4998 | 0.6672 |
+| cohort_control | FAIL {0,1,2,5,7} | FAIL | 0.254 | −1306 | **−31026** | 0.7132 |
+| 纯激活 zp=6/4 | FAIL {0,1,2,5,7} | FAIL | 0.254 | −1319 | −31025 | 0.7132 |
+| crew 14 | FAIL {0,1,2,4,5} | FAIL | 0.254 | −3020 | −4471 | 0.7028 |
+| zp=4 sp=6 | FAIL | FAIL | 0.254 | −3472 | −28755 | 0.6638 |
+| land d=9 | FAIL | FAIL | 0.193 | −5539 | −42023 | 0.6789 |
+| crew 8 = crew 10 | FAIL | FAIL | 0.138 | −5716 | −35101 | 0.6902 |
+| joint（zp4/4 + hands12 + land10） | FAIL | FAIL | 0.089 | −4946 | −3668 | 0.7245 |
+| zp=4 sp=2 | FAIL | FAIL | 0.047 | −3216 | −21120 | 0.6939 |
+
+- **G1**：旋钮全动。默认 `zone`（6/4）把 seed0 131569→**93836**（0.713×）；held min 再砸
+  **−31k**。`zp=8` 是唯一 held mean/min 双升档（9/12 胜），但 train 0.98 仍破（seed0→124137），
+  且 `ci_low=0.468≤0.5`。§16.6 全件 joint 更差（3/12 胜）。
+- **判定**：联合 option **未过 Gate B**。route_zone 激活 + staged 时序/crew 仍救不回脆弱 seed；
+  架构级改动有回归、无崩溃。**不晋级、不改 `strategy.json`、不提交**。
+  **不得**为过 Gate 放宽 0.98 或 `ci_low>0.5`。
+- **蒸馏转向**：P10 **不是**把这些标量写进默认参数。`planner_behavior`（P4–P8）与本联合战略轴
+  均已穷尽；下一步应换别的战略杠杆（如作物配比的更细粒度），或回到建模层找上界，而不是再扫
+  route_zone / land-day / crew 网格。
+- 证据：`replay_catalog/references/staged_cap2_p9_search.json`。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、
