@@ -1067,6 +1067,39 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   P5 自身仍须过 §16.19 两阶段门禁（vs-PASS 屏 + 留存 STRICTLY_BETTER）才晋级；不能假设"多养护必更好"。
 - **护栏**：本轮**不晋级、不提交**。P0 旋钮 3 个仍默认 false（零回归）；P5 改动须经 Gate B 验证。
 
+#### 16.19.11 P5 planner 层重实现（2026-08-13 committed 4584236）
+
+- **交付**：新增 `planner_behavior` 策略层（`src/agent/strategy.py` + `params/strategy.json`），含 3 个 **planner-authored、scheduler 消费** 的旋钮，全部默认 `false`（零回归），commit `4584236`：
+  - `route_animal_care` / `route_animal_care_day`：开局把闲置 hand/回合从"买/扩"拨向 **CARE 现有动物**（最高优先级）。
+  - `early_wheat_priority` / `early_wheat_day`：早期把 WHEAT 提到 `plant_priority`/`seed_priority` 首位，并允许饥饿 in-place 动物经 `BUY_PRODUCT WHEAT` 补 shed。
+  - `large_herd_redirect` / `large_herd_threshold` / `large_herd_crop_factor`：herd≥阈值时，按 `crop_factor` 缩放 STRAWBERRY/MELON 扩种 cap、并从 `sell_products` 移除 FERTILIZER，使中段劳力转向 HARVEST/WATER/小麦补种（winner 真实行为），**而非粗暴禁草莓**。
+  - 改动落在 `planner_day.decide()` 末尾的 **guard 块**（`if _strategy.is_enabled(L_PLANNER_BEHAVIOR):`），写入 `plan["route_animal_care"]`/`plan["early_wheat_topup"]`/`plan["plant_caps"]`/`plan["sell_products"]`；`scheduler_turn.py` 在 `care_rank` 与 `_animal_in_place` 读取 `plan.get(...)`，**默认层 OFF 路径与重构前逐字节一致**。
+- **关键耦合（P5 根因修正 §16.19.7 误判）**：`scheduler_turn.py` 分支序为 **fed→care**——未喂养动物只可能生成 FEED 任务，而 FEED 仅在 unit/shed 有 WHEAT 时触发；无小麦采购则动物永远不喂、永不生成 CARE 任务。这正是 P0 `open_care` 在 seed0 Δ=0 的真因（§16.19.7 称"分歧态分布在多 seed，非 seed0 独有"——**部分错误**：偏好本身跨 seed 存在，但 P0 坐错层使 CARE 物理不可生成）。P5 让 `route_animal_care` **同时强制 `early_wheat_topup=True`**，打通 wheat→feed→care 管线，故 `route_animal_care` 单开即在 seed0 显著改变行为（见下）。
+- **零回归证据**：`tests/t6_stress/test_planner_behavior.py`（6 项全绿）。层 OFF → seed0-vs-PASS = `HEALTHY_SEED0_REWARD = 131569.0`（与 `test_degrade.py` 锚点一致）；层 ON 但三开关全 false → 仍 `131569.0`（guard 死代码，生产逐字节一致）。
+- **可搜索性证据（seed0 单轴）**：
+  - `route_animal_care=True`（day≤3）→ **133302.0（Δ+1733，正向信号）** ← P5 关键轴，证明 wheat→feed→care 管线确实触发。
+  - `early_wheat_priority=True` 单开 → 131569.0（Δ=0，no-op：它只重排优先级，需 `route_animal_care` 携 `early_wheat_topup` 才生效——二者是管线而非独立轴）。
+  - `large_herd_redirect=True`（threshold=12）→ **125630.0（Δ−5939，seed0 有害）**：seed0 中段 herd 或未达到/或缩放伤害现金作物经济；阈值与 crop_factor 须跨 seed 搜。
+  - 三轴全开 → 125223.0（Δ−6346，被 Axis-3 主导）。**验收口径：单轴/组合信号方向未知，须 Gate B 两阶段过滤，不得假设"多养护必更好"。**
+- **下一步（Cursor P6）**：在 `planner_behavior` 层搜 3 轴 on/off + 阈值组合，沿用 §16.19 两阶段门禁（vs-PASS 屏 `min≥0.98×基线` + 留存 `STRICTLY_BETTER` Wilson `ci_low>0.5`，mean/min 均不退化）。搜索空间见 §16.19.12。严禁重建已销毁的参数扫描工具。
+- **护栏**：本轮**不晋级、不提交**。P5 三旋钮仍默认 false（零回归）；任何旋钮默认翻 ON 须经 Gate B 通过。
+
+#### 16.19.12 P6 Cursor 交接：planner_behavior Gate-B 两阶段搜索空间
+
+- **目标**：在 `planner_behavior` 层（commit `4584236`）搜 3 轴 on/off + 阈值，找通过 §16.19 双门禁的组合。只读 `strategy.temporary_overrides(layers={"planner_behavior": True}, params_by_layer={"planner_behavior": {...}})` 做离线注入，绝不改 `params/strategy.json` 默认。
+- **搜索空间（4 自由变量）**：
+  - `route_animal_care_day` ∈ {1, 2, 3}（`route_animal_care=True` 固定）
+  - `early_wheat_day` ∈ {2, 3, 4}（`early_wheat_priority=True` 固定；仅当 `route_animal_care` 也 ON 时经其耦合的 `early_wheat_topup` 才真正生效，见 §16.19.11）
+  - `large_herd_threshold` ∈ {10, 12, 14}（`large_herd_redirect=True` 固定）
+  - `large_herd_crop_factor` ∈ {0.3, 0.5, 0.7}
+  - 组合基数 ≈ 3×3×3×3 = 81（含 `route_animal_care` 可独立开关，实际约 2×81）。建议先铺 `route_animal_care` 必 ON 的 81 格，再补 `route_animal_care` OFF 仅 Axis2/3 的 27 格对照。
+- **两阶段过滤（沿用 Cursor P1 口径，Gate A 已 PASS）**：
+  - **Stage 1（vs-PASS 屏）**：train seed 0–11；每格 `min≥0.98×基线`（基线=默认层 OFF 的 per-seed reward）。未过屏直接淘汰。
+  - **Stage 2（held-out STRICTLY_BETTER）**：seed 12–23；候选须 `mean`/`min` **均不退化** 且 Wilson `ci_low>0.5`（即"严格更好"置信下界过半）。
+  - **Gate C（仅当 Stage 2 有幸存者）**：winrate_gate `STRICTLY_BETTER` + 公开 LB 不退化；但公开 LB 只能在提交后测，未提交前 Gate C 不得标 PASS。
+- **度量与红线**：每格报 `mean` **和** `min`（不得只报 mean）；held-out 必跑；引擎锁定 `kaggle-environments==1.32.6`（`fb9215c5…ba2bcf`）；跨平台代码（Windows/macOS 同跑）；**严禁复活已销毁的 `param_search.py`/`herd_sweep.py`**；不新建临时 .md。
+- **产出**：`replay_catalog/references/planner_behavior_search.json`（每格 per-seed reward、stage1/2 判定、幸存组合）。结论回写本 §16.19.12，过 Gate B 的幸存组合方可提"默认翻 ON"（仍须人工 + Gate C）。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、
