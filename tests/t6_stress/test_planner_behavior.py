@@ -21,7 +21,13 @@ These tests guard the two invariants every planner-layer change must hold:
 Critical coupling (P5 diagnostic): the scheduler branch order is fed -> care, so
 an UNFED animal only ever gets a FEED task, and FEED only fires with WHEAT. The
 route_animal_care axis therefore ALSO forces early_wheat_topup so animals get
-fed -> cared. The CARE-count test below proves this pipeline actually fires.
+fed -> cared; test_route_animal_care_axis_is_searchable proves this pipeline fires.
+
+P7 (BLUEPRINT 16.19.13) refactors Axis 3 (large_herd_redirect) from the OLD
+unconditional cap-scaling -- which P6 Gate-B showed crashed fragile seeds (train
+min ratio 0.8477) -- into a CONDITIONAL rule gated on uncared animals, scaling the
+diversion proportionally to the uncared share. The two tests below guard that gate
+(threshold arm + uncared-demand firing).
 """
 import os
 import sys
@@ -104,3 +110,35 @@ def test_route_animal_care_axis_is_searchable():
     r = _seed0_reward(_pb_overrides(
         route_animal_care=True, route_animal_care_day=3))
     assert r != HEALTHY_SEED0_REWARD, "route_animal_care knob is a no-op"
+
+
+def _reward(seed, overrides=None):
+    """Generic per-seed reward runner (default or with planner_behavior overrides)."""
+    env = make("kaggriculture", configuration={"seed": seed})
+    if overrides:
+        with _strategy.temporary_overrides(**overrides):
+            env.run([main.agent, "pass"])
+    else:
+        env.run([main.agent, "pass"])
+    return env.state[0].reward
+
+
+def test_large_herd_redirect_below_threshold_is_noop():
+    # Threshold above any reachable herd -> the conditional rule never arms, even
+    # with large_herd_redirect=True. Must equal the anchor (threshold gate works).
+    r = _reward(0, _pb_overrides(
+        large_herd_redirect=True, large_herd_threshold=999,
+        large_herd_crop_factor=0.5))
+    assert r == HEALTHY_SEED0_REWARD
+
+
+def test_large_herd_redirect_conditional_fires_with_uncared():
+    # On a seed where the herd reaches threshold WITH uncared animals (seed 1, per
+    # the P6 fragile-seed table), the conditional rule must still fire (divert) ->
+    # reward differs from the anchor. Proves the rule is not a dead no-op once
+    # there is real upkeep demand, while staying gated (not the old unconditional
+    # crash that dropped seed 1 by ~28k).
+    r = _reward(1, _pb_overrides(
+        large_herd_redirect=True, large_herd_threshold=10,
+        large_herd_crop_factor=0.5))
+    assert r != HEALTHY_SEED0_REWARD, "large_herd_redirect conditional rule is a no-op"

@@ -162,8 +162,12 @@ PARAM_DEFAULTS = {
         # and let a hungry in-place animal top up the shed via BUY_PRODUCT WHEAT.
         "early_wheat_priority": False,
         "early_wheat_day": 3,
-        # Axis 3 -- large-herd midgame: shrink cash-crop expansion and stop
-        # selling FERTILIZER so labour redirects to HARVEST/WATER/wheat-upkeep.
+        # Axis 3 -- large-herd midgame CONDITIONAL rule (P7): only shrink
+        # cash-crop expansion / stop selling FERTILIZER when uncared animals exist
+        # (real upkeep to redirect to), scaling the diversion proportionally to the
+        # uncared share, capped at large_herd_crop_factor (max diversion fraction).
+        # Fixes the P6 Gate-B crash where the OLD unconditional scaling killed fragile
+        # seeds (train min ratio 0.8477). Large-herd but already-tended -> no-op.
         "large_herd_redirect": False,
         "large_herd_threshold": 12,
         "large_herd_crop_factor": 0.5,

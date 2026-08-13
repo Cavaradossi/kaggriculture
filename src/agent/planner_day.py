@@ -520,19 +520,32 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
                     plan[_prio].remove("WHEAT")
                     plan[_prio].insert(0, "WHEAT")
             plan["early_wheat_topup"] = True
-        # Axis 3 -- large-herd midgame: shrink cash-crop expansion and stop
-        # selling FERTILIZER so labour redirects to HARVEST/WATER/wheat-upkeep
-        # (the winner's behaviour at herd>=threshold).
+        # Axis 3 -- large-herd midgame CONDITIONAL rule (P7, BLUEPRINT 16.19.13):
+        # P6 Gate-B proved the OLD unconditional cap-scaling crashed fragile seeds
+        # (forced large_herd_redirect=True -> train min ratio 0.8477). Fix: only
+        # divert cash-crop expansion / stop FERTILIZER sales when there is REAL
+        # upkeep to redirect to -- i.e. uncared animals exist -- and scale the
+        # diversion proportionally to the uncared share (capped at crop_factor).
+        # When the herd is large but already tended (uncared_n == 0) this is a
+        # no-op, so we never sacrifice cash-crop output for nothing.
         if (bool(pb.get("large_herd_redirect", False))
                 and herd_n >= int(pb.get("large_herd_threshold", 12))):
-            factor = float(pb.get("large_herd_crop_factor", 0.5))
-            plan["plant_caps"]["STRAWBERRY"] = int(
-                plan["plant_caps"].get("STRAWBERRY", 0) * factor)
-            plan["plant_caps"]["MELON"] = int(
-                plan["plant_caps"].get("MELON", 0) * factor)
-            if "FERTILIZER" in plan["sell_products"]:
-                plan["sell_products"] = [
-                    p for p in plan["sell_products"] if p != "FERTILIZER"]
+            uncared_n = sum(
+                1 for (_x, _y, t) in state.animal_structures()
+                if not t.get("cared_today", False))
+            if uncared_n > 0:
+                # crop_factor = MAX fraction of cash-crop cap diverted (when every
+                # animal is uncared). Diversion scales with the uncared share.
+                divert = min(uncared_n / max(herd_n, 1), 1.0) * float(
+                    pb.get("large_herd_crop_factor", 0.5))
+                scale = 1.0 - divert
+                plan["plant_caps"]["STRAWBERRY"] = int(
+                    plan["plant_caps"].get("STRAWBERRY", 0) * scale)
+                plan["plant_caps"]["MELON"] = int(
+                    plan["plant_caps"].get("MELON", 0) * scale)
+                if "FERTILIZER" in plan["sell_products"]:
+                    plan["sell_products"] = [
+                        p for p in plan["sell_products"] if p != "FERTILIZER"]
     # L3 is controlled only by params/strategy.json. Offline A/B tools use the
     # explicit strategy.temporary_overrides context instead of a second flag.
     if e6_consumer.is_enabled() and opp_intervals:
