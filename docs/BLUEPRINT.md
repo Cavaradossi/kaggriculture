@@ -1311,6 +1311,68 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   route_zone / land-day / crew 网格。
 - 证据：`replay_catalog/references/staged_cap2_p9_search.json`。
 
+#### 16.19.19 P10 作物配比轴 + **胜率门禁重构**（2026-08-14 Mac 设计）
+
+- **P9 复核（独立核验 `3ac0a9c`）**：仅改 BLUEPRINT(+43) + P9 JSON(+746)，`strategy.json` 未动 → 无晋级 ✓；门禁逻辑未被本次 commit 触碰 ✓；JSON 确认 12 组合 Stage1=0/Stage2=0/survivors=0，最佳 `zp=8/sp=6` 仍 `train_min_ratio=0.7856 / ci_low=0.468` 双门齐破 ✓。
+- **六轮空转根因（元洞察，不是杠杆选错）**：P4–P9 用「绝对奖励 ≥ 0.98×基线」双门禁，但竞赛真实目标是**胜率**——
+  `COMPETITION_OVERVIEW.md:13`「最终只看胜/负/平，不看两边币值差距」；唯一历史成功过的轴（作物配比 `25W/15M/12C/8T/12S`，
+  BLUEPRINT §16.1）用的是**胜率门禁**（GATE-ISO-001，**24/24 胜 / Wilson 0.862**），**不是** 0.98 绝对奖励；
+  `strategy.json` 的 `_note` 自承「真实晋级标准是配对胜率 vs 对手库，冻结池只有 6 局」；`SUBMISSIONS.md:50` 的 e6 案例证明
+  「绝对奖励回归但胜率可能不降」（mean +6,393 却 8/8/8，Wilson 跨 0.5）。结论：用绝对奖励门禁在胜率竞赛里搜单轴，
+  结构性地把「胜率不降、绝对奖励回归」的配置一律淘汰——这正是 6 轮 0 幸存者的元凶。
+- **P10 决策（用户拍板）**：作物配比轴（更细粒度）+ **胜率门禁**。这不是「为过 Gate 放宽 0.98 阈值」——属于**门禁口径重构**：
+  把 Gate B 从「绝对奖励 ≥ 0.98×基线」改为「配对胜率 vs 对手库 Wilson `ci_low > 0.5` 且 mean 不回归」。`ci_low > 0.5` 阈值本身与
+  历史一致，仅移除绝对奖励 0.98 硬门槛（改为更宽松的 mean 不回归保护），符合竞赛真实评判。
+- **杠杆（零代码改动）**：`staged_cap2` 层已有的 `wheat_full_cap` / `melon_early_cap` / `strawberry_pre|open|full_cap`
+  已在 `planner_day.py` 被 `staged_params.get(...)` 读取，可直接经 `temporary_overrides` 覆盖；CARROT/TOMATO 为硬编码，v1 锁生产值，
+  待 v1 出幸存者再升 v2。作物配比 = 宪章「战略决策粒度」四大轴之一（作物配比/牲畜目标/扩地时机/crew），P 系列首次真正触及。
+- **门禁（胜率口径）**：
+  - candidate = 生产策略（`main.agent`）+ crop caps 经 `temporary_overrides` 覆盖（主进程，`_CACHE` 生效）；
+  - opponent = 未修改生产策略（`main.py` 独立解释器加载，override 绝不泄露到对手座）；
+  - 配对胜率 over seeds **0..23**（双座 → 12 独立 cluster）；
+  - `VERDICT = STRICTLY_BETTER`（= 幸存者）iff `ci_low > 0.5` **AND** mean 不回归 vs 无覆盖 control。
+  - **为何不用 frozen pool**：`frozen_replay_pool.json.gz` 仅 **6 episodes** → 6 个独立 cluster，Wilson 区间过宽，`ci_low>0.5` 几乎不可达；
+    故用 `--mode file` 式对局（vs champion，24 games）取统计功效。
+- **网格（28 格）**：`wheat_full_cap∈{30,40,50} × melon_early_cap∈{15,20,26} × strawberry_cap∈{24,34,44}`（生产 40/20/34）
+  + 全默认对照；strawberry 三阶段 cap 钉同值以保持轴一致。
+- **harness**：`tools/crop_mix_search.py`（自包含：复制 `wilson_ci/classify_verdict/seed_cluster_summary/IsolatedFileAgent`，
+  引擎 import 全部 lazy，故 Mac 可 `py_compile` 审计；`build_grid_p10()` 纯函数已验证 28 格、spec 结构合法）。
+- **退出准则**：
+  - **≥1 STRICTLY_BETTER** → 该 crop-cap 组合即蒸馏产物（紧凑配比标量）→ 进 **P11** 蒸馏成 `strategy.json` 默认参数。
+  - **0 幸存者** → 作物配比轴在胜率口径下也穷尽：**不晋级、不改 `strategy.json`、不提交**；结论写本节，蒸馏转向建模层找上界
+    （`meta_controller` 中长期规划 / `opponent_tracker` 校准），不再扫 crop caps 单轴。
+- **Cursor 交接（自包含，可直接转发）**：
+  ```
+  P10 作物配比轴 Gate-B 搜索（胜率门禁重构版）
+
+  目标：把行为/战略层单轴搜索从"绝对奖励 0.98 门禁"切换到"配对胜率 vs 对手库"门禁，
+  在作物配比轴找能显著赢生产的紧凑配置。代码+网格已在本分支（HEAD 见本会话）。先 git pull。
+
+  1) 前置校验
+  - 引擎 kaggle-environments==1.32.6（fb9215c5…ba2bcf）。
+  - 复用既有测试，pytest 应全绿；确认无回归。
+
+  2) 运行（网格已内嵌，勿手填）
+    .venv/Scripts/python.exe tools/crop_mix_search.py --workers 10
+    - 自动写 replay_catalog/references/crop_mix_p10_search.json
+    - 28 格 = 27 组合(wheat×melon×strawberry caps) + 1 默认对照
+    - 对手=生产 main.py（独立解释器）；candidate=main.agent+override（主进程）
+    - seeds 0..23 双座，配对胜率 Wilson ci_low>0.5 且 mean 不回归 = STRICTLY_BETTER
+
+  3) 产出与结论
+  - 结果 JSON 如上；结论直写 docs/BLUEPRINT.md §16.19.20，不新建临时 .md。
+
+  4) 判定 / 退出准则
+  - ≥1 STRICTLY_BETTER → 幸存组合即蒸馏产物，回报组合 + P11 蒸馏方案。
+  - 0 幸存者 → 不晋级、不改 strategy.json、不提交。结论写 §16.19.20：作物配比轴在胜率口径下也穷尽，蒸馏转向建模层。
+    严禁为出幸存者放宽 ci_low>0.5 或伪造胜率。
+
+  5) 红线 + 同步
+  - 严禁复活 param_search.py / herd_sweep.py；引擎锁 1.32.6；对手库不得用弱随机对手冒充强池。
+  - 完成后：git add JSON + BLUEPRINT → git commit → git push origin → 回报 commit hash。
+  ```
+- 证据：待 Cursor 跑出 `replay_catalog/references/crop_mix_p10_search.json` 后补 §16.19.20。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、
