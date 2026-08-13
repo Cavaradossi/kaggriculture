@@ -1203,6 +1203,45 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
 - 证据：本 commit 的 `src/agent/planner_day.py` / `src/agent/strategy.py` / `tests/t6_stress/test_planner_behavior.py`；
   P6 `planner_behavior_search.json`、P7 `planner_behavior_p7_search.json`。
 
+#### 16.19.16 P8 条件策略 Gate-B 搜索（2026-08-13 Windows）
+
+- **前置**：HEAD `22dc9fc`（内嵌 `build_grid_p8`）。引擎 `kaggle-environments==1.32.6` /
+  `fb9215c5…ba2bcf`。`pytest -q tests/t6_stress/test_planner_behavior.py` **10 passed**
+  （含 `uncared` / `uncared_herd` 门控）。Gate A 复测 PASS（seed0=**131569.0**）。
+  未改 `params/strategy.json`。
+- **方法**：`tools/planner_behavior_search.py --grid p8 --workers 10`。22 格 =
+  20 条件（`uncared`/`uncared_herd` × day{3,9} × herd{False,(10,.3),(10,.5),(12,.3),(12,.5)}）
+  + 1 `mode=day` day=3 参照 + 1 全 OFF 对照。`early_wheat_priority` 全部固定 False。
+  train 0–11 / held-out 12–23 vs PASS；528+24 局，2.78 g/s，216.25s。
+  门禁未放宽：Stage1 每 train seed `reward/baseline ≥ 0.98`；Stage2 held mean/**min** 均不退化
+  且 Wilson `ci_low > 0.5`。
+- **塌缩**：22 格 → **20** 条互异余额向量。两对字节相同：
+  - `uncared_herd` day=3 herd OFF **= 全 OFF 对照**（chg=0，生产别名：day≤3 内 herd 从未 ≥8）。
+  - `uncared` day=3 herd OFF **= `mode=day` 参照**（chg=23；与 P7 `care_day=3` 同向量）。
+- **结果**：**survivors = 0 / 22**。Stage1 仅 2/22 PASS，且都是 null 别名，Stage2 因
+  `ci_low=0` 淘汰。其余 20 格 Stage1 全灭。
+
+| combo | stage1 | stage2 | wilson_ci_low | held dmean | held dmin | train min ratio |
+|---|---|---|---:|---:|---:|---:|
+| `uncared_herd` d=3 herd OFF = 生产别名 | PASS（null） | FAIL | 0.000 | 0 | 0 | 1.0000 |
+| 全 OFF 对照 | PASS（null） | FAIL | 0.000 | 0 | 0 | 1.0000 |
+| `uncared` d=3 herd OFF = P7/day 参照 | FAIL {1,4,5} | FAIL | 0.138 | +690 | **−5261** | 0.6560 |
+| `uncared_herd` d=9 herd OFF（held 上界） | FAIL {0,1,2,5,8,9} | FAIL | **0.468** | **+6939** | **+22170** | 0.8282 |
+| `uncared_herd` d=9 h12/0.5 | FAIL | FAIL | 0.391 | +3542 | −3027 | 0.7324 |
+| `uncared_herd` d=9 h12/0.3 | FAIL | FAIL | 0.320 | +2847 | +8510 | 0.7912 |
+| `uncared` d=9 herd OFF | FAIL | FAIL | 0.138 | −5248 | +4004 | 0.7956 |
+
+- **G1**：`uncared` 在 day=3 未把脆弱 seed 滤掉——它们在窗内已有积压，门仍开，seed5
+  117859→**77312**（与 P7 固定日窗逐字节相同）。`uncared_herd` day=3 过滤成 no-op。
+  放宽日上限到 9 才让 `uncared_herd` 开火，held mean/min 大涨（9/12 胜），但 train 0.98
+  仍破，且 `ci_low=0.468≤0.5`。seed0 该格 131569→127364。
+- **判定**：条件策略 **未过 Gate B**。固定日窗（P6/P7）与积压谓词（P8）两种形态下，
+  当前 3 个行为轴均无稳健幸存者。**不晋级、不改 `strategy.json`、不提交**。
+  **不得**为过 Gate 放宽 0.98 或 `ci_low>0.5`。
+- **蒸馏转向**：P9 **不是**把这些 IF 规则写进默认参数。行为层加厚已穷尽；下一步应换杠杆
+  （如 `staged_cap2` 的 cohort/land 时机）。收官清算已证死路，排除。
+- 证据：`replay_catalog/references/planner_behavior_p8_search.json`。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、

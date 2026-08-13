@@ -371,14 +371,29 @@ def main():
           f"{'dmean':>8} {'dmin':>8} {'ratio':>8} params")
     for rec in ranked[:15]:
         p = rec["params"]
+        if args.grid == "p8":
+            herd = p.get("large_herd_redirect", False)
+            herd_s = (
+                f"{herd}/{p.get('large_herd_threshold')}/"
+                f"{p.get('large_herd_crop_factor')}"
+                if herd else str(herd)
+            )
+            param_s = (
+                f"mode={p.get('route_animal_care_mode', '-')} "
+                f"day={p.get('route_animal_care_day')} "
+                f"herd={herd_s}"
+            )
+        else:
+            param_s = (
+                f"care={p['route_animal_care']}/{p['route_animal_care_day']} "
+                f"w={p.get('early_wheat_day')} "
+                f"herd={p.get('large_herd_redirect', False)}"
+            )
         print(f"{rec['family']:<16} {str(rec['stage1_pass']):>4} "
               f"{str(rec['stage2_pass']):>4} {rec['wilson_ci_low']:>7.3f} "
               f"{rec['mean_delta']:>+8.0f} {rec['min_delta']:>+8.0f} "
               f"{rec['train_min_ratio']:>8.4f} "
-              f"care={p['route_animal_care']}/{p['route_animal_care_day']} "
-              f"w={p['early_wheat_day']} "
-              f"herd={p.get('large_herd_redirect', False)} "
-              f"-> {rec.get('collapsed_to')}")
+              f"{param_s} -> {rec.get('collapsed_to')}")
 
     payload = {
         "layer": "planner_behavior",
