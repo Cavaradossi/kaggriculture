@@ -37,10 +37,10 @@ def test_checklist_tool_runs_from_the_repo_root(script):
     assert res.returncode == 0, "%s failed:\n%s\n%s" % (script, res.stdout, res.stderr)
 
 
-def test_print_build_id_emits_the_four_segment_id():
-    """BLUEPRINT §8: {VERSION}+{VCS7}.{CAPS_SHA8}.{LEDGER_SHA8}.{BUDGET_SHA8}."""
+def test_print_build_id_emits_the_five_segment_id():
+    """BLUEPRINT §8 also fingerprints strategy.json, the behavior switch source."""
     out = _run("print_build_id.py").stdout.strip().splitlines()[-1]
-    assert re.fullmatch(r"\d+\.\d+\+[0-9a-ft]+(-dirty)?\.[0-9a-f]{8}\.[0-9a-f]{8}\.[0-9a-f]{8}",
+    assert re.fullmatch(r"\d+\.\d+\+[0-9a-ft]+(-dirty)?(?:\.[0-9a-f]{8}){4}",
                         out), out
 
 
@@ -54,8 +54,29 @@ def test_offline_and_shipped_build_ids_agree_on_the_pinned_segments():
     offline = _run("print_build_id.py").stdout.strip().splitlines()[-1]
     shipped = compute_build_id()
     # VERSION itself contains a dot ("0.1"), so the fingerprints are the LAST
-    # three dot-separated segments, not everything after the first one.
-    assert offline.split(".")[-3:] == shipped.split(".")[-3:], (offline, shipped)
+    # four dot-separated segments, not everything after the first one.
+    assert offline.split(".")[-4:] == shipped.split(".")[-4:], (offline, shipped)
+
+
+def test_build_id_changes_when_only_strategy_changes(tmp_path, monkeypatch):
+    import json
+    from src.agent import build_id
+
+    root = tmp_path
+    params = root / "src" / "agent" / "params"
+    ledger = root / "src" / "agent" / "ledger"
+    params.mkdir(parents=True)
+    ledger.mkdir(parents=True)
+    (root / "src" / "agent" / "agent.py").write_text("VALUE = 1\n")
+    (ledger / "core.py").write_text("VALUE = 1\n")
+    (params / "caps.json").write_text("{}")
+    (params / "budget.json").write_text("{}")
+    strategy = params / "strategy.json"
+    strategy.write_text(json.dumps({"layers": {"staged_cap2": False}}))
+    monkeypatch.setattr(build_id, "_ROOT", str(root))
+    before = build_id.compute_build_id()
+    strategy.write_text(json.dumps({"layers": {"staged_cap2": True}}))
+    assert build_id.compute_build_id() != before
 
 
 def test_run_episode_accepts_every_builtin_opponent_the_env_registers():

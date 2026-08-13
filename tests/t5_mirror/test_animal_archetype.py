@@ -70,6 +70,7 @@ def test_fertilizer_bootstrap_keeps_all_animals_alive_after_financing_day(enable
 
 
 def test_fertilizer_bootstrap_is_exact_public_replay_prefix():
+    assert len(_DAY0) == 49
     payload = json.dumps(list(_DAY0), sort_keys=True, separators=(",", ":"))
     assert hashlib.sha256(payload.encode()).hexdigest() == (
         "398956f2a9242ed0358568e4e51ba88d4b6c59a9b1c49566c35f79d2bb3f9baa"
@@ -92,6 +93,19 @@ def test_terminal_day_does_not_buy_worthless_hands(enable_animals):
     observation["step"] = 29 * 24
     plan = decide(GameState(observation))
     assert plan["hire_count"] == 0
+
+
+def test_terminal_crew_is_an_explicit_off_by_default_experiment(enable_animals):
+    from src.agent import strategy
+    with open("tests/fixtures/server_obs_step0.json") as source:
+        observation = json.load(source)["observation"]
+    observation["day"] = 29
+    observation["step"] = 29 * 24
+    with strategy.temporary_overrides(
+            layers={"terminal_crew": True},
+            params_by_layer={"terminal_crew": {"hands": 4}}):
+        plan = decide(GameState(observation))
+    assert plan["hire_count"] == 4
 
 
 def test_animal_target_is_bounded_pending_a_conditional_fast_ramp():

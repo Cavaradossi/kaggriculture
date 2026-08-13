@@ -11,6 +11,7 @@ if ROOT not in sys.path:
 
 from kaggle_environments import make  # noqa: E402
 from src.agent import strategy  # noqa: E402
+from src.agent.constants import CROPS  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import agent, reset_sessions  # noqa: E402
 from tools.labour_audit import audit_steps  # noqa: E402
@@ -18,6 +19,10 @@ from tools.labour_audit import audit_steps  # noqa: E402
 
 VARIANTS = {
     "cap1": None,
+    "cap1_spatial": "cap1_spatial",
+    "terminal2": "terminal2",
+    "terminal4": "terminal4",
+    "terminal6": "terminal6",
     "cadence": {
         "expansion_hands": 10, "strawberry_pre_cap": 18,
         "strawberry_open_cap": 18, "strawberry_full_cap": 18,
@@ -70,8 +75,15 @@ def main():
     set_run_mode(RunMode.SIM_EVAL)
     reset_sessions()
     params = VARIANTS[args.variant]
-    layers = {"staged_cap2": params is not None}
-    overrides = ({"staged_cap2": params} if params is not None else {})
+    cap1_spatial = params == "cap1_spatial"
+    terminal = params in ("terminal2", "terminal4", "terminal6")
+    staged_params = None if (cap1_spatial or terminal) else params
+    layers = {"staged_cap2": staged_params is not None,
+              "spatial_cluster": cap1_spatial,
+              "terminal_crew": terminal}
+    overrides = ({"staged_cap2": staged_params} if staged_params is not None else {})
+    if terminal:
+        overrides["terminal_crew"] = {"hands": int(params[-1])}
     with strategy.temporary_overrides(layers=layers, params_by_layer=overrides):
         env = make("kaggriculture", configuration={"seed": args.seed})
         env.run([agent, "pass"])
@@ -92,6 +104,27 @@ def main():
             if isinstance(tile, dict) and tile.get("kind") == "PLANT"
         )
         peak_plants = max(peak_plants, plants)
+    final_obs = (steps[-1][0].get("observation") or {}) if steps else {}
+    final_farms = final_obs.get("farms") or []
+    final_farm = final_farms[0] if final_farms else {}
+    final_day = int(final_obs.get("day", 29))
+    terminal_crop_yield = 0
+    for row in (final_farm.get("tiles") or []):
+        for tile in row:
+            if not isinstance(tile, dict) or tile.get("kind") != "PLANT":
+                continue
+            spec = CROPS.get(tile.get("crop"))
+            age = final_day - int(tile.get("planted_day", final_day))
+            if spec and age >= int(spec.get("first_yield_day", 0)):
+                terminal_crop_yield += max(0, int(tile.get("yield_units", 0)))
+    final_shed_units = sum(
+        max(0, int(value)) for value in (final_farm.get("shed") or {}).values()
+    )
+    final_backpack_units = sum(
+        max(0, int(value))
+        for unit in (final_farm.get("units") or [])
+        for value in (unit.get("backpack") or {}).values()
+    )
     print(json.dumps({
         "seed": args.seed, "variant": args.variant,
         "reward": env.state[0].reward, "quadrants": max_quadrants,
@@ -99,6 +132,9 @@ def main():
         "work_share": totals.get("work", 0) / slots,
         "move_share": totals.get("move", 0) / slots,
         "idle_share": totals.get("idle", 0) / slots,
+        "terminal_crop_yield": terminal_crop_yield,
+        "final_shed_units": final_shed_units,
+        "final_backpack_units": final_backpack_units,
     }))
 
 

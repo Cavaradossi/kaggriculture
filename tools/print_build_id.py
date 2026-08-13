@@ -25,4 +25,5 @@ except Exception:
 caps8 = _sha8_of_file(os.path.join(ROOT, "src", "agent", "params", "caps.json"))
 ledger8 = _tree_hash(os.path.join(ROOT, "src", "agent", "ledger"), 8)
 budget8 = _sha8_of_file(os.path.join(ROOT, "src", "agent", "params", "budget.json"))
-print(f"{VERSION}+{vcs7}.{caps8}.{ledger8}.{budget8}")
+strategy8 = _sha8_of_file(os.path.join(ROOT, "src", "agent", "params", "strategy.json"))
+print(f"{VERSION}+{vcs7}.{caps8}.{ledger8}.{budget8}.{strategy8}")

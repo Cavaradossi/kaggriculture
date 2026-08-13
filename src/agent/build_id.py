@@ -39,11 +39,13 @@ def _sha8_of_file(path: str) -> str:
 def compute_build_id() -> str:
     caps = os.path.join(_ROOT, "src", "agent", "params", "caps.json")
     budget = os.path.join(_ROOT, "src", "agent", "params", "budget.json")
+    strategy = os.path.join(_ROOT, "src", "agent", "params", "strategy.json")
     vcs7 = "t" + _tree_hash(os.path.join(_ROOT, "src"), 7)
     caps8 = _sha8_of_file(caps)
     ledger8 = _tree_hash(os.path.join(_ROOT, "src", "agent", "ledger"), 8)
     budget8 = _sha8_of_file(budget)
-    return f"{VERSION}+{vcs7}.{caps8}.{ledger8}.{budget8}"
+    strategy8 = _sha8_of_file(strategy)
+    return f"{VERSION}+{vcs7}.{caps8}.{ledger8}.{budget8}.{strategy8}"
 
 
 def print_build_id() -> None:

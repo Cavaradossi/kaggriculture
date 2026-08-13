@@ -34,14 +34,19 @@ L_META_CONTROL = "meta_control"     # L4: in-game lead/lag risk calibration
 # STRAWBERRY rather than being swallowed by MELON/WHEAT. Defaults OFF per the
 # BLUEPRINT promotion discipline: must pass the strict paired gate before ON.
 L_STAGED_CAP2 = "staged_cap2"
+L_SPATIAL_CLUSTER = "spatial_cluster"  # P1: crop-layout bias, independent of land
+L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
 
-ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2)
+ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
+              L_SPATIAL_CLUSTER, L_TERMINAL_CREW)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
     L_E6_CONSUMER: False,
     L_META_CONTROL: False,
     L_STAGED_CAP2: False,
+    L_SPATIAL_CLUSTER: False,
+    L_TERMINAL_CREW: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -97,6 +102,8 @@ PARAM_DEFAULTS = {
         "cohort_opponent_dump_threshold": 8,
         "cohort_price_floor": 0.65,
     },
+    L_SPATIAL_CLUSTER: {},
+    L_TERMINAL_CREW: {"hands": 4},
     # ROUTE-ZONE-001: cross-turn quadrant zones + shed-entry affinity. OFF by
     # default; promoted only after the pool gate shows reward + work_share
     # improvement WITHOUT a move_share regression (Manhattan drop alone is not

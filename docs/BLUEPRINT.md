@@ -210,7 +210,7 @@ tests/
 
 **四模式**（`contracts.py`）：`BUILD`（打包校验 capability）、`LOCAL_DEV`（违即抛）、`SIM_EVAL`（记警告不中断）、`ONLINE`（**零 assert**，submission 必须此模式）。
 
-**BUILD_ID**：`{VERSION}+{VCS7}.{CAPS_SHA8}.{LEDGER_SHA8}.{BUDGET_SHA8}`，step0 打印首行（含 env 指纹）。任一段变即代表可复现单元变。
+**BUILD_ID**：`{VERSION}+{VCS7}.{CAPS_SHA8}.{LEDGER_SHA8}.{BUDGET_SHA8}.{STRATEGY_SHA8}`，step0 打印首行（含 env 指纹）。任一段变即代表可复现单元变。`STRATEGY_SHA8` 覆盖 routing mode、全部策略开关及其参数，防止行为不同的 submission 复用同一 ID。
 
 - `VCS7` 分线上/线下两种口径：**随包发布的 `src/agent/build_id.py` 恒取源码树内容哈希前 7 位并加 `t` 前缀**（如 `ta1b2c3d`）——它不得 `subprocess`、不得读 `.git`（§4 边界），所以线上永远是 `t` 形；**线下的 `tools/print_build_id.py`（不随包发布）才取 Git commit SHA 前 7 位**（工作区脏时追加 `-dirty`），供 `SUBMISSIONS.md` 记账用，取不到时同样回落 `t` 形。版本可追溯性由内容哈希保证，**打包合法性不依赖 `.git` 是否存在**。
 
@@ -626,3 +626,45 @@ gate≠LB）；`55471421` 的 cluster gate 为 8/8 STRICTLY_BETTER vs 旧冠军�
   FERT-PAIR-001 artifact；此前 `d8d44444…` 不是该文件当前内容的 SHA-256，不能作为完整性证据。
 - 治理规则：动态 publicScore 只写带时间点的快照；artifact 完整性必须记录算法、完整 digest
   与路径，禁止用来源不明的短摘要下结论。
+
+### 16.13 多模型建议 N1-N4 核验与研究优先级（2026-08-13）
+
+用户提供 hy3 / DeepSeek 九视角与优化建议后，逐项对实际实现复核：
+
+- **N1 confirmed / fixed**：旧 BUILD_ID 未独立覆盖 `params/strategy.json`。现新增
+  `STRATEGY_SHA8`，线上与离线打印工具口径一致；测试直接翻转单一 layer flag，要求 ID 改变。
+- **N2 confirmed / fixed without behavior change**：cap1 scheduler 有意使用已晋级
+  `_CROP_PLANT_PRIORITY=[MELON,WHEAT,CARROT,TOMATO,STRAWBERRY]`，但 planner 发布另一份
+  不生效顺序。现 cap1 plan 直接复制真实顺序，并以测试锁定；没有把历史上回退约 20% 的
+  strawberry-before-wheat 顺序接入生产。
+- **N3 falsified**：`len(opening_book._DAY0)==49`，冻结 SHA-256 仍为
+  `398956f2...f9baa`；所谓 62 是源码结束行号，不是条目数。新增显式长度断言。
+- **N4 intentional fail-safe**：`budget.py` defaults 比生产 `budget.json` 更紧，只有 ONLINE
+  配置缺失/损坏时启用；其目标是更早剥离可选层而非维持正常吞吐。本轮不放宽。
+
+综合路线：P0 扩充代表真实对手分布的独立评测证据并守住 latest-2；P1 依次研究 cap1 空间聚类
+与终局清算；P2 才研究完整 SW option（扩地时点、crew、cohort、维护预算、运行时回退）。
+ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布局，不是单位辖区。
+
+### 16.14 P1 独立消融：空间聚类与终局临时雇工（2026-08-13）
+
+- **CAP1-SPATIAL-001 rejected**：将 staged cap2 中已有的种植位置偏置拆成独立、默认 OFF 的
+  `spatial_cluster` layer。PASS seeds 0..4 的 cap1 基线 mean/min=`125334.6/122441`，聚类版
+  `120911.0/110728`，mean `-4423.6`，3/5 seeds 回退；move_share 约改善 1pp，但 idle_share
+  约恶化 0.9pp，未转化为余额。结论是“按该偏置聚类”不能作为 cap1 加性优化，不进入冠军门禁。
+  证据：`replay_catalog/references/cap1-spatial-screen.json`。
+- **TERMINAL-CREW-001 screened positive, promotion rejected**：终局审计发现 day29 强制
+  `hire_count=0`，而 seeds 0..4 最终仍有 `[2,0,2,8,13]` 个成熟作物单位留在田间；shed 与
+  backpack 均为 0。新增默认 OFF 的 `terminal_crew` layer，仅在 day29 雇佣临时 hands。
+  PASS 5-seed 剂量筛选中，2/4/6 hands 相对 cap1 mean 分别 `+761.4/+1075.8/+1181.6`，
+  min 也均改善；但 seed1 分别 `-9/-14/-27`，人数增加同时推高 idle_share，故选 4 hands 作
+  稳健门禁剂量。seed0 诊断确认成熟残留 `2→0`、余额 `+563`，收益确来自完成清算链。
+- 对真实线上锚点 `55471421`（commit `970a8b4`）的独立 seeds 3..10、双座位 file gate：
+  16 局 `8W/0D/8L`，按 seed 聚合 `3W/0D/5L`，Wilson95%=`[0.137,0.694]`，mean/min=
+  `83652.4/47759`，0 crash，VERDICT=`INCONCLUSIVE`。因此 layer 保留 OFF，**不打包、不提交**；
+  不能用 PASS 绝对余额增益替代相对锚点胜率。证据：`terminal-crew-screen.json`、
+  `terminal4-vs-55471421-seedcluster.json`。
+- **治理修复**：严格门禁 JSON 现在同时落盘 `verdict`、candidate 和 opponent 身份；此前虽有
+  配对数据但缺这三项，审计时需依赖命令/文档反推。线上 12:16 CST 动态快照为
+  `55471421=864.5`、`55459330=813.8`、`55455634=808.3`；latest-2 不变，额度
+  `numToday=1,numAllowedNow=4`，本轮不消耗提交。

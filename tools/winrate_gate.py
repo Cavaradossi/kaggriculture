@@ -324,7 +324,12 @@ def main():
     if args.out_json:
         with open(args.out_json, "w") as f:
             json.dump({
+                "verdict": verdict,
                 "mode": args.mode,
+                "candidate": os.path.abspath(candidate) if isinstance(candidate, str) else "imported",
+                "opponent": (os.path.abspath(args.opponent)
+                             if args.opponent else args.builtin if args.mode == "builtin"
+                             else "frozen_replay_pool"),
                 "n": n, "wins": wins, "draws": draws, "losses": losses,
                 "paired_score": paired_score, "win_rate": paired_score,
                 "ci_low": ci_low, "ci_high": ci_high,

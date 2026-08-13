@@ -16,7 +16,7 @@ def main():
     parser.add_argument("--seeds", default="0,1,2")
     parser.add_argument(
         "--variants", default=(
-            "cap1,cadence,crew,cohort,spatial,crew_spatial,"
+            "cap1,cap1_spatial,terminal2,terminal4,terminal6,cadence,crew,cohort,spatial,crew_spatial,"
             "cohort_spatial,crew_cohort,joint"
         )
     )
@@ -39,7 +39,8 @@ def main():
         summary[variant] = {
             key: statistics.fmean(row[key] for row in selected)
             for key in ("reward", "quadrants", "peak_plants", "work_share",
-                        "move_share", "idle_share")
+                        "move_share", "idle_share", "terminal_crop_yield",
+                        "final_shed_units", "final_backpack_units")
         }
         summary[variant]["min_reward"] = min(row["reward"] for row in selected)
     baseline = summary.get("cap1", {}).get("reward", 0)

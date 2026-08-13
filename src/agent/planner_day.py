@@ -2,6 +2,7 @@ import os
 from src.agent.constants import (
     L1_CROP_CAPS, CROPS, STARTING_MONEY, LAND_PRICES, TILES_PER_QUADRANT,
     HANDS_PER_DAY, TILES_PER_ACTOR, WORKING_CAPITAL, hire_cost,
+    _CROP_PLANT_PRIORITY,
 )
 from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
@@ -344,7 +345,11 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         plant_priority = ["MELON", "STRAWBERRY", "CARROT", "TOMATO", "WHEAT"]
         seed_priority = ["STRAWBERRY", "CARROT", "TOMATO", "MELON", "WHEAT"]
     else:
-        plant_priority = ["MELON", "STRAWBERRY", "WHEAT", "CARROT", "TOMATO"]
+        # The scheduler deliberately preserves this promoted cap1 order. Keep
+        # the published plan truthful even though cap1 does not consume the
+        # override, so a future refactor cannot silently move STRAWBERRY ahead
+        # of WHEAT and repeat the measured ~20% regression.
+        plant_priority = list(_CROP_PLANT_PRIORITY)
         # Purchasing and planting solve different constraints. Preserve the
         # promoted one-land cash allocation instead of letting a second WHEAT
         # tranche consume all diversified-crop seed cash.
@@ -373,10 +378,15 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         # the Fibonacci ladder is priced from the right index (HIRE-QUEUE-001).
         hire_count = _hire_count(state.money(), already=state.hires_today())
     if state.day >= SEASON_DAYS - 1:
-        # Planting deadlines keep planned crops harvestable by day 28. Hiring
-        # on day 29 therefore buys no additional production window and only
-        # burns Fibonacci wages; terminal routing uses the existing crew.
-        hire_count = 0
+        # No new production starts on day 29, but cheap hands may still pay for
+        # themselves by completing HARVEST -> route -> DROP -> SELL chains.
+        # This is an isolated experiment: production keeps the historical zero
+        # unless terminal_crew passes the strict gate.
+        if _strategy.is_enabled(_strategy.L_TERMINAL_CREW):
+            hire_count = max(0, int(_strategy.params(
+                _strategy.L_TERMINAL_CREW).get("hands", 4)))
+        else:
+            hire_count = 0
     animal_mix = dict(FERTILIZER_BOOTSTRAP["animals"]) if bootstrap_animals else {}
     primary_species = acfg.get("species") or next(iter(animal_mix), "GOOSE")
     # Animal expansion target. The frozen opening plants exactly five animals
@@ -400,7 +410,8 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "buy_land_target": buy_land_target,
         "staged_cap2": staged,
         "spatial_cluster": bool(
-            staged and staged_params.get("spatial_cluster", True)
+            _strategy.is_enabled(_strategy.L_SPATIAL_CLUSTER)
+            or (staged and staged_params.get("spatial_cluster", True))
         ),
         "plant_quadrants": {
             "STRAWBERRY": ["SW", "NE", "NW"],

@@ -68,7 +68,7 @@ def test_e5_live_route_cost_guard_prefers_one_extra_quadrant(monkeypatch):
     assert mean1 > mean2, {"cap1_means": means[1], "cap2_means": means[2],
                            "mean1": mean1, "mean2": mean2}
 
-from src.agent.constants import TILES_PER_QUADRANT
+from src.agent.constants import TILES_PER_QUADRANT, _CROP_PLANT_PRIORITY
 from src.agent.constants import WORKING_CAPITAL
 from src.agent.planner_day import (
     decide as planner_decide, LAND_CASH_RESERVE, _plant_deadline,
@@ -93,6 +93,7 @@ def test_e5_planner_buys_affordable_land():
     assert plan["buy_land"] == 1, plan          # winner wants 2 but only 1 affordable
     from src.agent.planner_day import ONE_LAND_WHEAT_BONUS
     assert plan["plant_caps"]["WHEAT"] == 16 + ONE_LAND_WHEAT_BONUS
+    assert plan["plant_priority"] == _CROP_PLANT_PRIORITY
 
 def test_e5_market_emits_buy_land_on_bootstrap():
     plan = planner_decide(_fake_state(step=0))

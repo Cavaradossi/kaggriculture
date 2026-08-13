@@ -2,7 +2,8 @@ import json
 import os
 
 import src.agent.planner_day as planner
-from src.agent.strategy import L_E6_CONSUMER, is_enabled, routing_mode
+from src.agent.strategy import (L_E6_CONSUMER, L_SPATIAL_CLUSTER,
+                                L_TERMINAL_CREW, is_enabled, routing_mode)
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -46,6 +47,17 @@ def test_routing_production_default_promoted_to_hungarian():
     assert promotion["decision"]["treatment_promoted"] is True
     assert promotion["decision"]["production_default"] == "hungarian"
     assert promotion["decision"]["production_default"] == routing_mode()
+
+
+def test_spatial_cluster_experiment_defaults_off():
+    assert is_enabled(L_SPATIAL_CLUSTER) is False
+    assert is_enabled(L_TERMINAL_CREW) is False
+    report = _result("p1_spatial_terminal.json")
+    assert report["production"] == {
+        "spatial_cluster": False, "terminal_crew": False,
+    }
+    assert report["spatial_cluster"]["decision"] == "rejected"
+    assert report["terminal_crew"]["promotion_decision"] == "rejected-inconclusive"
 
 
 def test_routing_historical_ab_records_are_preserved():

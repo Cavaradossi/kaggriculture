@@ -1,0 +1,27 @@
+{
+  "experiment": "P1-SPATIAL-TERMINAL-2026-08-13",
+  "production": {
+    "spatial_cluster": false,
+    "terminal_crew": false
+  },
+  "spatial_cluster": {
+    "decision": "rejected",
+    "reason": "PASS 5-seed mean and minimum reward regressed",
+    "baseline_mean": 125334.6,
+    "candidate_mean": 120911.0,
+    "evidence": "replay_catalog/references/cap1-spatial-screen.json"
+  },
+  "terminal_crew": {
+    "dose_hands": 4,
+    "screen": "positive-vs-pass",
+    "promotion_decision": "rejected-inconclusive",
+    "anchor_submission": 55471421,
+    "anchor_commit": "970a8b424f81f37afba74bcd829dff0ebf97b0ec",
+    "clusters": {"wins": 3, "draws": 0, "losses": 5},
+    "wilson95": [0.137, 0.694],
+    "evidence": [
+      "replay_catalog/references/terminal-crew-screen.json",
+      "replay_catalog/references/terminal4-vs-55471421-seedcluster.json"
+    ]
+  }
+}

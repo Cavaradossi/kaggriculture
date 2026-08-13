@@ -1,6 +1,6 @@
 # SUBMIT_CHECKLIST（每次提交前逐项勾）
 
-- [x] `python tools/print_build_id.py` 记录 BUILD_ID（四段式：VERSION+VCS7.CAPS_SHA8.LEDGER_SHA8.BUDGET_SHA8；提交后以 clean Git SHA 重打）
+- [x] `python tools/print_build_id.py` 记录 BUILD_ID（五段指纹：VERSION+VCS7.CAPS_SHA8.LEDGER_SHA8.BUDGET_SHA8.STRATEGY_SHA8；提交后以 clean Git SHA 重打）
 - [x] T0–T6 对应强制集全绿（`.venv/bin/python -m pytest tests -q`；测试数量随套件变化，以实际输出为准）
 - [x] `python tools/boundary_scan.py` 通过（导入方向 + `LAYER` 一致性门禁）
 - [x] `python tools/smoke720.py` 通过根目录 `main.py` 运行真实 submission agent，720 满、0 Error、非默认 PASS

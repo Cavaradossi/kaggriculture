@@ -6,6 +6,7 @@ from src.agent.scheduler_turn import (_plant_budget, _routing_tasks,
                                       build_turn_actions)
 from src.agent.market_planner import _cohort_sell_cap
 from src.agent.state_parser import GameState
+from src.agent import strategy
 
 
 def _state(inventories, shed=None, animal=None):
@@ -104,6 +105,19 @@ def test_spatial_crop_bias_is_consumed_after_herd_target_is_reached():
     nw_bias = min(task["bias"] for task in free
                   if state.quadrant_of(*task["target"]) == "NW")
     assert sw_bias < nw_bias
+
+
+def test_cap1_spatial_layer_changes_only_layout_flag():
+    from src.agent.planner_day import decide
+
+    state = _state([{}, {}])
+    with strategy.temporary_overrides(layers={"spatial_cluster": False}):
+        base = decide(state)
+    with strategy.temporary_overrides(layers={"spatial_cluster": True}):
+        candidate = decide(state)
+    changed = {key for key in candidate if candidate[key] != base[key]}
+    assert changed == {"spatial_cluster"}
+    assert candidate["spatial_cluster"] is True
 
 
 def test_cohort_sell_cap_is_noop_for_cap1_plan():
