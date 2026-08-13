@@ -226,6 +226,19 @@ Until then, **do not** treat `dist/sub-FERT-PAIR-001-af14b0f.tar.gz` as the
 
 ---
 
+## 8. Current takeover addendum (2026-08-13)
+
+- Live CLI moved again to `55471421=930.4` at 10:35 CST; `853.3` above is retained only as a
+  timestamped historical snapshot. The active pair remains `{55471421, 55459330}`.
+- §5.2 D16 is **refuted**. A fresh `shasum -a 256` returns
+  `9d69ec80efd5d8eff5c0a0a666859c4b196562aae9b4fd4d77278249645e2898`, exactly
+  matching `replay_catalog/champion-lineage.json`. The archived FERT-PAIR-001
+  artifact is intact; the earlier `d8d44444…` observation must not gate reuse.
+- Independent review found and fixed a real safety-contract gap: non-finite
+  action counts and malformed shed/unit state could make `sanitize()` raise,
+  causing the outer ONLINE fallback to discard the entire turn. Regression tests
+  now enforce INV-001/015 for these inputs without changing valid actions.
+
 *Takeover read completed 2026-08-13. All module-level claims in §1–§4 were
 verified by direct file read during this session; §5 findings are live-verified
 against the Kaggle API and local `shasum`/`git` at the timestamp in §0.*

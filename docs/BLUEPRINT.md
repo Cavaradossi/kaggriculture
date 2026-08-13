@@ -613,3 +613,16 @@ gate≠LB）；`55471421` 的 cluster gate 为 8/8 STRICTLY_BETTER vs 旧冠军�
   SHA == `9d69ec80…`，或重门禁当前分支构建并更新 lineage 的真实 SHA。在 reconciliation
   完成前，勿将 `dist/sub-FERT-PAIR-001-af14b0f.tar.gz` 当作 808.3 冠军。
 - 接管 code review 全文见 `docs/CODE_REVIEW_TAKEOVER.md`。
+
+### 16.12 D15/D16 再复核（2026-08-13，当前接管）
+
+- Kaggle CLI 在 2026-08-13 10:35 CST 本次最终复核时返回 `55471421=930.4`、`55459330=800.5`、
+  `55455634=808.3`；当日额度 `numToday=1`、`numAllowedNow=4`。因此 §16.9 的
+  711.8 是提交早期未收敛快照，§16.10 的 853.3 也只是后续时间点；当前结论仍是
+  latest-2=`{55471421, 55459330}`，保留 `55471421` 为锚，不因动态分数波动紧急重提。
+- D16 已证伪：`shasum -a 256 dist/sub-FERT-PAIR-001-af14b0f.tar.gz` 实得完整 SHA-256
+  `9d69ec80efd5d8eff5c0a0a666859c4b196562aae9b4fd4d77278249645e2898`，与
+  `replay_catalog/champion-lineage.json` 完全一致。磁盘归档可识别为已记录的
+  FERT-PAIR-001 artifact；此前 `d8d44444…` 不是该文件当前内容的 SHA-256，不能作为完整性证据。
+- 治理规则：动态 publicScore 只写带时间点的快照；artifact 完整性必须记录算法、完整 digest
+  与路径，禁止用来源不明的短摘要下结论。

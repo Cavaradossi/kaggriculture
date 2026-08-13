@@ -53,3 +53,36 @@ def test_inv002_counts_survivors_not_candidates():
     market = junk + [["HIRE"] for _ in range(MAX_MARKET_ORDERS)]
     s = sanitize({"farmer": ["PASS"], "hands": [], "market": market}, _stub_state())
     assert s["market"] == [["HIRE"]] * MAX_MARKET_ORDERS
+
+
+def test_inv001_rejects_non_finite_counts_without_raising():
+    action = {
+        "farmer": ["PICKUP", "WHEAT", float("inf")],
+        "hands": [],
+        "market": [
+            ["SELL", "WHEAT", float("inf")],
+            ["BUY_SEED", "WHEAT", float("nan")],
+            ["HIRE"],
+        ],
+    }
+    assert sanitize(action, _stub_state()) == {
+        "farmer": ["PASS"], "hands": [], "market": [["HIRE"]],
+    }
+
+
+def test_inv001_malformed_state_still_returns_schema():
+    class BrokenState:
+        def unit_positions(self):
+            raise RuntimeError("schema drift")
+
+        def shed(self):
+            return ["not", "a", "mapping"]
+
+    action = {
+        "farmer": ["WATER"],
+        "hands": [["NORTH"]],
+        "market": [["SELL", "WHEAT", 1], ["HIRE"]],
+    }
+    assert sanitize(action, BrokenState()) == {
+        "farmer": ["WATER"], "hands": [], "market": [["HIRE"]],
+    }
