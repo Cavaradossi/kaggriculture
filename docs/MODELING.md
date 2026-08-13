@@ -842,6 +842,15 @@ mean/min 93879/48636 vs 88477/46268，INCONCLUSIVE，不得晋级。空棚使 st
 证据：`replay_catalog/references/midgame_search.json` / `midgame_search_heldout.json` /
 `midgame_stage2.json` / `herd_g2_heldout.json` / BLUEPRINT §16.19.7 / §16.19.8。
 
+### 8.8 图挖掘行为轴（2026-08-13 P1）
+
+`policy_graph_self.json` 的 6 个分歧被做成 `behavioral_search` 三轴。P1 单轴+阈值、train 0–11 /
+held-out 12–23 vs PASS：`open_care` 与 `early_wheat_procure` 在全部阈值上 24 seed 余额向量与生产
+逐字节相同（null：CARE 任务开局不入队；WHEAT 采购只拦截罕见的 in-place COLLECT_FERTILIZER）。
+`large_herd_rebalance` 12/12 seed 都动了（G1 成立）但 mean 回退且两段 `per_seed_ge_0.98=False`
+（thresh=12 train mean/min 129139/105121，held-out 124322/87354）。Gate B 无幸存者，层保持 OFF。
+证据：`replay_catalog/references/behavioral_search.json` / `gate_a_fidelity.json` / BLUEPRINT §16.19.7 / §16.19.9。
+
 ## 附录 A：L1 参考策略
 
 本附录是接口连通性规格，不是可长期调参的经济策略。L1 只验收跑满 720 回合、零 Error/非法动作、生产—物流—销售闭环和终局可清算；验收通过后进入 L2a，不在低效配比上继续寻优。

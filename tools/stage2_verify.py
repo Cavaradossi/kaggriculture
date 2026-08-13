@@ -107,7 +107,8 @@ def live_replay_agent(steps, seat):
     return agent
 
 
-def run_gate_for(mode, opponents, seeds, combo, baseline=None):
+def run_gate_for(mode, opponents, seeds, combo, baseline=None,
+                 layer="staged_cap2"):
     """Run the paired gate for one combo (None = production baseline).
 
     `opponents` is a list of (label, opponent_callable, seed_or_None) where
@@ -116,6 +117,11 @@ def run_gate_for(mode, opponents, seeds, combo, baseline=None):
     """
     if combo is None:
         override_ctx = STRAT.temporary_overrides()  # no-op, just production
+    elif layer == "behavioral_search":
+        override_ctx = STRAT.temporary_overrides(
+            layers={"behavioral_search": True},
+            params_by_layer={"behavioral_search": dict(combo)},
+        )
     else:
         override_ctx = STRAT.temporary_overrides(
             layers={"staged_cap2": True},
@@ -203,6 +209,8 @@ def main():
                     default="replay_catalog/references/stage2_report.json")
     ap.add_argument("--best-json",
                     default="replay_catalog/references/stage2_best.json")
+    ap.add_argument("--layer", default="staged_cap2",
+                    help="strategy layer to inject survivor combos into")
     ap.add_argument("--smoke", action="store_true",
                     help="validate imports + override mechanism, no gate run")
     args = ap.parse_args()
@@ -213,21 +221,33 @@ def main():
         report = json.load(f)
     survivors = report.get("survivors", [])
     baseline_row = report.get("baseline", {})
-    print(f"loaded {len(survivors)} survivors from {args.search_json}")
+    print(f"loaded {len(survivors)} survivors from {args.search_json} "
+          f"layer={args.layer}")
 
     if args.smoke:
         # Validate the override actually reaches the agent.
-        test_combo = survivors[0]["combo"] if survivors else \
-            {"first_land_day": 6, "second_land_day": 10}
-        with STRAT.temporary_overrides(
-                layers={"staged_cap2": True},
-                params_by_layer={"staged_cap2": {**BASE_OVERRIDES,
-                                                 **test_combo}}):
-            got = STRAT.params("staged_cap2")
-            ok = (got.get("first_land_day") ==
-                  test_combo.get("first_land_day") and
-                  got.get("max_paid_land") == 2 and
-                  STRAT.is_enabled("staged_cap2"))
+        if args.layer == "behavioral_search":
+            test_combo = survivors[0]["combo"] if survivors else \
+                {"open_care": True, "open_care_day": 1}
+            with STRAT.temporary_overrides(
+                    layers={"behavioral_search": True},
+                    params_by_layer={"behavioral_search": dict(test_combo)}):
+                got = STRAT.params("behavioral_search")
+                ok = (STRAT.is_enabled("behavioral_search")
+                      and all(got.get(k) == test_combo[k]
+                              for k in test_combo))
+        else:
+            test_combo = survivors[0]["combo"] if survivors else \
+                {"first_land_day": 6, "second_land_day": 10}
+            with STRAT.temporary_overrides(
+                    layers={"staged_cap2": True},
+                    params_by_layer={"staged_cap2": {**BASE_OVERRIDES,
+                                                     **test_combo}}):
+                got = STRAT.params("staged_cap2")
+                ok = (got.get("first_land_day") ==
+                      test_combo.get("first_land_day") and
+                      got.get("max_paid_land") == 2 and
+                      STRAT.is_enabled("staged_cap2"))
         print(f"override smoke: combo applied={ok}; "
               f"top survivor example={survivors[0]['combo'] if survivors else None}")
         print("SMOKE OK")
@@ -243,7 +263,8 @@ def main():
     print(f"opponent field: {len(opponents)} opponents")
 
     # Baseline = current production (no combo override).
-    baseline_stats = run_gate_for(args.mode, opponents, seeds, None)
+    baseline_stats = run_gate_for(args.mode, opponents, seeds, None,
+                                  layer=args.layer)
     baseline = {"mean_reward": baseline_stats["mean_reward"],
                 "min_reward": baseline_stats["min_reward"]}
     print(f"BASELINE verdict={baseline_stats['verdict']} "
@@ -254,7 +275,8 @@ def main():
     rows = []
     for r in top:
         combo = r["combo"]
-        stats = run_gate_for(args.mode, opponents, seeds, combo, baseline)
+        stats = run_gate_for(args.mode, opponents, seeds, combo, baseline,
+                             layer=args.layer)
         entry = {"combo": combo,
                  "search_mean": r["mean"], "search_min": r["min"],
                  **stats}
@@ -274,6 +296,7 @@ def main():
     best = next((e for e in rows if e["verdict"] == "STRICTLY_BETTER"), None)
     out_report = {
         "mode": args.mode,
+        "layer": args.layer,
         "seeds": seeds,
         "file_opponent": args.file_opponent,
         "baseline": baseline_stats,

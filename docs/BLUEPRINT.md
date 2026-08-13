@@ -985,8 +985,56 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   seed0 单开 = 125274（Δ−6295，温和信号；早期粗暴"全禁扩种"会暴跌至 74958，已改为温和版）。
   `open_care`/`early_wheat_procure` 在 seed0 上 Δ=0（分歧态分布在多 seed 池，非 seed0 独有，
   P1 跨 seed 搜索才会显信号——若某轴全 seed 无信号则 Gate B 判其证伪，依规不晋级）。
-- **下一步（Cursor P1）**：搜这 3 轴的 on/off + 阈值组合，沿用两阶段过滤（vs-PASS 屏 +
-  留存 `STRICTLY_BETTER`，`min≥0.98×基线`），过 Gate B 才晋级。严禁重建已销毁的参数扫描工具。
+- **P1 搜索（2026-08-13 Windows，Gate B FAIL）**：`tools/behavioral_search.py`，只搜这 3 个行为轴
+  （非生产参数，非已销毁的 param_search/herd_sweep）。单轴 + 阈值，不铺满阶乘；train 0–11 /
+  held-out 12–23 vs PASS，10 workers，216+24 局，2.64 g/s。证据
+  `replay_catalog/references/behavioral_search.json`。
+
+| 轴 | G1 旋钮动了 | train per_seed_ge_0.98 | held-out 同 | H2H ci_low | n_strictly_better |
+|---|---|---|---|---|---|
+| open_care day∈{1,2} | **null**：24/24 seed 与基线逐字节相同 | True（别名） | True（别名） | 未跑（别名） | 0 |
+| early_wheat day∈{2,3,4} | **null**：24/24 相同 | True（别名） | True（别名） | 未跑（别名） | 0 |
+| large_herd thresh∈{10,12,14} | **PASS**：12/12+12/12 seed 余额全变 | **False** | **False** | 未跑（屏失败） | 0 |
+  最佳 herd 档 thresh=12：train mean/min **129139/105121**（dmean **−1725**，min +2060）fail {0,1,2,5,9}；
+  held-out **124322/87354**（dmean **−932**，dmin **−6895**）fail {16,18,19,22}。thresh 10/14 均值更差。
+- **null 根因**：`open_care` 只在 Hungarian 任务里把已喂未 CARE 的 rank 2→0；day 0–1 开局仍在
+  PLACE/FEED/种植，CARE 任务根本不入队，抬 rank 无绑定。`early_wheat_procure` 只在动物格 feed+care
+  之后拦截 `COLLECT_FERTILIZER` 并要求 shed 已有 WHEAT；开局走不到这条 in-place 路径，图挖掘的
+  `BUY_PRODUCT WHEAT` 分歧未接到。
+- **G1 终局对照（large_herd thresh=12 vs 生产，train vs PASS）**：
+
+| seed | bal 生产 | bal t12 | Δ |
+|---|---:|---:|---:|
+| 0 | 131569 | 125274 | −6295 |
+| 1 | 164051 | 136039 | −28012 |
+| 2 | 143857 | 128494 | −15363 |
+| 3 | 132352 | 141169 | +8817 |
+| 4 | 138200 | 138716 | +516 |
+| 5 | 117859 | 109154 | −8705 |
+| 6 | 134128 | 144111 | +9983 |
+| 7 | 124421 | 138112 | +13691 |
+| 8 | 126274 | 141427 | +15153 |
+| 9 | 120585 | 108867 | −11718 |
+| 10 | 103061 | 105121 | +2060 |
+| 11 | 134011 | 133188 | −823 |
+- **判定**：三轴均未过 Gate B。open_care / early_wheat **证伪（无信号）**；large_herd **有信号但不稳健
+  且 mean 回退**。默认层保持 OFF。不晋级、不改 `strategy.json`、不提交。P3 yarn 次级杠杆未做（P1 未过 Gate B）。
+- **Gate A**：Windows `kaggle-environments==1.32.6`，引擎 SHA-256 `fb9215c5…ba2bcf`，seed0 余额
+  **131569.0**，两跑动作 720/720 一致，层 ON 但三开关全 false 仍为 131569.0。证据
+  `replay_catalog/references/gate_a_fidelity.json`。
+
+### 16.19.9 P1 验收自报（Gate A/B/C，2026-08-13）
+
+环境：`kaggle-environments==1.32.6`，引擎 `fb9215c5…ba2bcf`。未新建临时 .md。未复活销毁工具。
+默认 `behavioral_search=false`，seed0 锚点未改。
+
+| 关 | 结果 | 证据 |
+|---|---|---|
+| Gate A | **PASS**：seed0=131569.0，两跑动作 720/720，引擎哈希匹配。仓库无 macOS 动作 dump，跨平台 oracle=奖励锚点+引擎哈希；Windows 自洽 100%。 | `gate_a_fidelity.json` |
+| Gate B | **FAIL**：0 个行为组合过两阶段。open_care/early_wheat 为 null 别名（根因已写）；large_herd `per_seed_ge_0.98=False`，train min **105121** / held-out min **87354**，mean 回退。H2H ci_low=null（屏失败/别名不进 pool）。n_strictly_better=0。 | `behavioral_search.json` |
+| Gate C | **N/A**：无默认翻 ON。不打包、不提交。 | 层仍 false |
+
+红线自检：只搜 3 行为轴；fork/spawn 守卫沿用；mean **和** min 都报了；held-out 已跑；null 有根因；引擎 1.32.6。
 
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
