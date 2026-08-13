@@ -1127,6 +1127,29 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   必要时再把 herd 做成条件规则而非无条件 cap 缩放。默认层保持 OFF。不晋级、不提交。
 - 证据：`replay_catalog/references/planner_behavior_search.json`。
 
+#### 16.19.14 P7 收窄搜索：仅 route_animal_care_day × early_wheat_day（2026-08-13 Windows）
+
+- **基线**：远端 HEAD `039ef0c`（P7 条件 herd 重构；已含 P6 `c4bdb01`）。用户写的 `237c02b` 在本仓不存在，内容即 `039ef0c`。
+  `large_herd_redirect` **保持 False，本轮不搜**。Gate A 复测 PASS（seed0=131569.0）。
+- **方法**：`tools/planner_behavior_search.py --grid p7`。9 格
+  `care_day∈{1,2,3} × wheat_day∈{2,3,4}`，两轴 True，herd OFF。train 0–11 / held-out 12–23 vs PASS，
+  10 workers，216+24 局，2.75 g/s。未改 `strategy.json`。
+- **塌缩**：9 格 → **2 条**余额向量。`early_wheat_day` 确认 null。`care_day∈{1,2}` 与生产 **逐字节相同**（chg=0）。
+  唯一非空轴是 `route_animal_care_day=3`（wheat 仍 null）。
+- **结果**：**survivors = 0 / 9**。
+
+| collapsed_to | stage1 | stage2 | wilson_ci_low | held dmean | held dmin | train min ratio |
+|---|---|---|---:|---:|---:|---:|
+| care_day∈{1,2} = 生产别名 | PASS（null） | FAIL | 0.000 | 0 | 0 | 1.0000 |
+| care_day=3（wheat null） | FAIL {1,4,5} | FAIL | 0.138 | **+690** | **−5261** | 0.6560 |
+
+- **G1**：day≤2 旋钮未动。day=3 动了 23/24 seed；seed0 131569→**133302**（Δ+1733，与 P5 单开一致）。
+  脆弱 seed：1 164051→138814、4 138200→126974、5 117859→**77312**。
+- **判定**：无幸存者。day=3 是唯一绑定档，但 train 0.98 与 held min 都失败（4/12 胜）。
+  **建议下一轴**：把 `route_animal_care` 当 ON/OFF 二元（day 钉 3）仍过不了 Gate B，故优先扫 **已条件化的 `large_herd_redirect`**，
+  或给 day=3 CARE 加脆弱-seed 护栏。默认层保持 OFF。不晋级、不提交。
+- 证据：`replay_catalog/references/planner_behavior_p7_search.json`。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、

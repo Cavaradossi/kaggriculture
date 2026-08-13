@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-"""P6 Gate-B search over planner_behavior (BLUEPRINT §16.19.12 / §16.19.13).
+"""P6/P7 Gate-B search over planner_behavior (BLUEPRINT §16.19.12–16.19.14).
 
-Planner-level knobs (NOT the P0 scheduler-layer behavioral_search search):
-  route_animal_care / route_animal_care_day
-  early_wheat_priority / early_wheat_day
-  large_herd_redirect / large_herd_threshold / large_herd_crop_factor
-
+Planner-level knobs (NOT the P0 scheduler-layer behavioral_search search).
 Injected only via strategy.temporary_overrides on planner_behavior.
 Does not touch params/strategy.json. Not a revival of param_search.py /
 herd_sweep.py / run_search_herd.sh.
 
 Usage:
-  .venv\\Scripts\\python.exe tools/planner_behavior_search.py --workers 10
+  .venv\\Scripts\\python.exe tools/planner_behavior_search.py --grid p7 --workers 10
 """
 from __future__ import annotations
 
@@ -65,7 +61,7 @@ def _combo_key(combo):
     return json.dumps(combo, sort_keys=True, separators=(",", ":"))
 
 
-def build_grid():
+def build_grid_p6():
     coupled = []
     for care_day, wheat_day, thresh, factor in itertools.product(
             CARE_DAYS, WHEAT_DAYS, HERD_THRESH, CROP_FACTORS):
@@ -90,7 +86,54 @@ def build_grid():
             "large_herd_threshold": thresh,
             "large_herd_crop_factor": factor,
         })
-    return coupled, control
+    return [(c, "coupled") for c in coupled] + [
+        (c, "control_no_care") for c in control]
+
+
+def build_grid_p7():
+    """Axis-1/2 only. large_herd_redirect stays False."""
+    out = []
+    for care_day, wheat_day in itertools.product(CARE_DAYS, WHEAT_DAYS):
+        out.append(({
+            "route_animal_care": True,
+            "route_animal_care_day": care_day,
+            "early_wheat_priority": True,
+            "early_wheat_day": wheat_day,
+            "large_herd_redirect": False,
+        }, "p7_care_wheat"))
+    return out
+
+
+def _annotate_collapse(ranked):
+    groups = {}
+    for rec in ranked:
+        sig = tuple(rec["per_seed_reward"])
+        groups.setdefault(sig, []).append(rec)
+    for recs in groups.values():
+        canon = min(recs, key=lambda r: (
+            r["params"].get("route_animal_care_day", 99),
+            r["params"].get("early_wheat_day", 99),
+        ))
+        care_days = {r["params"].get("route_animal_care_day") for r in recs}
+        wheat_days = {r["params"].get("early_wheat_day") for r in recs}
+        if len(wheat_days) > 1 and len(care_days) == 1:
+            label = "route_animal_care_day=%s" % canon["params"][
+                "route_animal_care_day"]
+        else:
+            label = _combo_key(canon["params"])
+        for rec in recs:
+            if rec.get("n_seeds_changed") == 0:
+                rec["collapsed_to"] = "baseline"
+            else:
+                rec["collapsed_to"] = label
+            same_care = [
+                x for x in ranked
+                if x["params"].get("route_animal_care_day")
+                == rec["params"].get("route_animal_care_day")
+            ]
+            rec["wheat_day_null"] = len({
+                tuple(x["per_seed_reward"]) for x in same_care
+            }) == 1
 
 
 def wilson_ci(k, n, z=1.96):
@@ -203,17 +246,24 @@ def _evaluate(combo, family, rewards, baseline, train, held):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--grid", choices=["p6", "p7"], default="p6")
     ap.add_argument("--workers", type=int, default=10)
-    ap.add_argument("--output",
-                    default="replay_catalog/references/planner_behavior_search.json")
+    ap.add_argument("--output", default="")
     args = ap.parse_args()
     os.chdir(ROOT)
+    if not args.output:
+        args.output = (
+            "replay_catalog/references/planner_behavior_p7_search.json"
+            if args.grid == "p7" else
+            "replay_catalog/references/planner_behavior_search.json"
+        )
 
-    coupled, control = build_grid()
-    combos = [(c, "coupled") for c in coupled] + [
-        (c, "control_no_care") for c in control]
-    print(f"coupled={len(coupled)} control={len(control)} "
-          f"seeds={ALL_SEEDS}", flush=True)
+    if args.grid == "p7":
+        combos = build_grid_p7()
+    else:
+        combos = build_grid_p6()
+    print(f"grid={args.grid} combos={len(combos)} seeds={ALL_SEEDS}",
+          flush=True)
 
     base_jobs = [(s, None) for s in ALL_SEEDS]
     combo_jobs = [(s, c) for c, _fam in combos for s in ALL_SEEDS]
@@ -250,22 +300,24 @@ def main():
         r["stage2_pass"], r["stage1_pass"], r["wilson_ci_low"],
         r["mean_delta"], r["min_delta"], r["train_min_ratio"],
     ), reverse=True)
+    _annotate_collapse(ranked)
     survivors = [r for r in ranked if r["stage2_pass"]]
     stage1_n = sum(1 for r in ranked if r["stage1_pass"])
 
     print(f"stage1 pass {stage1_n}/{len(ranked)}")
     print(f"stage2 survivors {len(survivors)}/{len(ranked)}")
-    print(f"{'family':<18} {'s1':>4} {'s2':>4} {'ci_low':>7} "
+    print(f"{'family':<16} {'s1':>4} {'s2':>4} {'ci_low':>7} "
           f"{'dmean':>8} {'dmin':>8} {'ratio':>8} params")
     for rec in ranked[:15]:
         p = rec["params"]
-        print(f"{rec['family']:<18} {str(rec['stage1_pass']):>4} "
+        print(f"{rec['family']:<16} {str(rec['stage1_pass']):>4} "
               f"{str(rec['stage2_pass']):>4} {rec['wilson_ci_low']:>7.3f} "
               f"{rec['mean_delta']:>+8.0f} {rec['min_delta']:>+8.0f} "
               f"{rec['train_min_ratio']:>8.4f} "
               f"care={p['route_animal_care']}/{p['route_animal_care_day']} "
               f"w={p['early_wheat_day']} "
-              f"h={p['large_herd_threshold']}/{p['large_herd_crop_factor']}")
+              f"herd={p.get('large_herd_redirect', False)} "
+              f"-> {rec.get('collapsed_to')}")
 
     payload = {
         "layer": "planner_behavior",
@@ -276,9 +328,14 @@ def main():
         "start_method": method,
         "seconds": round(dt_base + dt_combo, 2),
         "n_combos": len(ranked),
-        "n_coupled": len(coupled),
-        "n_control": len(control),
+        "grid": args.grid,
         "note": (
+            "planner-level search. Not param_search.py. "
+            "Stage1 = min_s reward[s]/baseline[s] >= 0.98 on seeds 0-11. "
+            "Stage2 = held-out 12-23 mean/min non-regression AND Wilson "
+            "ci_low of P(combo>baseline) > 0.5. "
+            "P7: large_herd_redirect=False; 9 cells care_day x wheat_day."
+            if args.grid == "p7" else
             "P6 planner-level search. Axes 1-3 ON (81) plus "
             "route_animal_care=False control (27). Not param_search.py. "
             "Stage1 = min_s reward[s]/baseline[s] >= 0.98 on seeds 0-11. "
