@@ -739,19 +739,30 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
 > / `TAKEOVER_REVIEW` / 根目录 `overview_d_e_track.md`。**今后纪律：已验证结论直接写入本节或
 > `MODELING.md`，不再新建临时 .md（遵循 Occam's razor）。** 被删文档均仍在 git 历史中可追溯。
 
-#### 16.18.1 动物群规模杠杆（OPEN，待 TljjLi / V4tl0T 验证）
-- **差距**：生产态运行 `yarn_branch_animals=18` → 终局 18–19 只动物；榜首约 13–14 只。约 5 只冗余动物
-  占用约 5 块作物 tile，是 day20→29 相对塌陷（`live-gap-cap2-review`：+2884@d20 → −14516@d29）的近端成因。
+#### 16.18.1 动物群规模杠杆（MEASURED，2026-08-13 Windows）
+- **差距**：生产态运行 `yarn_branch_animals=18` → 终局占用约 17–19 只动物；榜首约 13–14 只。约 5 只冗余动物
+  占用约 5 块作物 tile，曾被假设为 day20→29 相对塌陷的近端成因。
 - **控制点**：`planner_day._staged_animal_targets`（`planner_day.py:278-299`）。`YARN_STORE` 已解锁时走
   yarn 分支（`yarn_branch_animals` 默认 18）；仅当 YARN_STORE 未解锁才走 cow 分支（`cow_branch_animals`
   默认 14）。**生产跑的是 yarn 分支**，故真正杠杆是 `yarn_branch_animals` 而非 `cow_branch_animals`。
-- **验证（RETIRED，2026-08-13）**：原 `tools/herd_sweep.py`（bg `TljjLi`）/`tools/param_search.py`（`V4tl0T`）
-  + 修正网格 `grid_herd_fix.json` + `run_search_herd.sh` 构成的"参数网格搜索"策略已被证伪并销毁
-  （见 §16.19.5 / Task #18）：V4tl0T = 96 组合仅 4 survivor 且全 `dmean=+0`（null）；TljjLi = `_final_herd`
-  读错 observation 字段致 herd 恒为 0（度量坏，结论不可信）。**动物群规模假设本身仍 OPEN**，但改由
-  §16.19 新架构（离线搜索→蒸馏）重新调查，不再使用被销毁的参数扫描工具。
+- **验证（RETIRED 扫描器，2026-08-13）**：原 `tools/herd_sweep.py`（bg `TljjLi`）/`tools/param_search.py`（`V4tl0T`）
+  已销毁（§16.19.5）：TljjLi 读错 observation 字段致 herd 恒为 0。**不得重建那些工具**。
+- **正确度量重测（2026-08-13）**：新工具 `tools/herd_lever.py`，`GameState.animal_structures()` 数 COOP/PASTURE，
+  同时记 `tile["animal"]` 占用数；vs PASS，seeds 0–11，10 workers。证据
+  `replay_catalog/references/herd_lever.json`。`YARN_STORE` 仅 9/12 seed 解锁（其余 3 个 seed 走 cow=14，
+  四档 `yarn_branch_animals` 余额逐字节相同）。yarn 分支上占用数随参数变化，**不再是 0**：
+  | yarn | mean | min | dmean vs18 | mean occupied | mean structures | 全 seed ≥0.98×18 |
+  | 12 | 132625 | 112461 | **+1761** | 13.00 | 14.08 | 9/12 FAIL |
+  | 14 | 130772 | 112785 | −92 | 14.00 | 14.08 | 9/12 FAIL |
+  | 16 | 130428 | 106488 | −436 | 15.50 | 15.58 | 9/12 FAIL |
+  | 18 | 130864 | 103061 | 0 | 17.17 | 17.50 | 12/12（自身） |
+- **绑定细节**：`yarn=12` 并不能把终局占用钉在 12——day 11 仍 target 14 且目标只增不减，yarn seed 占用 12–13，
+  cow seed 占用 14。`animal_structures()` 始终 ≥14（含空棚），**占用数才对应“榜首 13–14 只”**。
+- **结论**：更小 herd **不是无条件正杠杆**。18→12 提高 vs-PASS mean/min，但 seeds 1/2/9 回归超过 2%
+  （−3.8k/−6.3k/−8.1k），全 seed `min≥0.98×基线` 门禁失败，不得晋级。假设从 OPEN 改为：**均值方向支持、
+  稳健性不支持**。yarn∈{12,18} 保留为中段搜索的一维，不单独改生产默认 18。
 - **晋级门槛**：仅当 `STRICTLY_BETTER`（Wilson `ci_low>0.5` 且 mean/min 不回退）**且** 公开 LB 不回退
-  （D12：门禁≠LB）才晋级 / 打包 / 提交；经 `tools/stage2_verify.py`（`--mode live`）用真实对手复核。
+  （D12：门禁≠LB）才晋级 / 打包 / 提交；经 `tools/stage2_verify.py`（`--mode live` 或 `--mode pool`）复核。
 
 #### 16.18.2 门禁与提交纪律（摘要，原 TAKEOVER_REVIEW G4/G6/G7）
 - 每次行为改动 → `winrate_gate --mode file --opponent <champion-lock>` 须 `STRICTLY_BETTER`
