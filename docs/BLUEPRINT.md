@@ -834,9 +834,9 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
 
 - **动机**：本 Mac = 4 物理核 / 8GB，吞吐 knee 在 5 workers（见 §16.19.4.2）。目标机 = AMD Ryzen 9 7945HX（16C/32T）/ 16GB DDR5-5600。实测重算：**~2× 本机吞吐（RAM 约束 ~10–11 workers，~1.3–1.5 g/s）**，瓶颈是 16GB 内存而非 16 核（每 worker ~1.2GB，约 5–6 核闲置）。若后续升 32GB 可解锁 ~16 workers（~2.5–3×）。
 - **合规红线**：Kaggle 赛期内公开解法代码通常违规 → **只用 PRIVATE 仓库**，禁止 PUBLIC（取消资格风险）。
-- **主机**：GitHub 私有仓（用户创建）。
-- **鉴权（用户拍板 = 连接器）**：用户在 WorkBuddy 连接 GitHub 连接器后，由我执行推送。连接器当前 `disconnected`，**需用户先在 UI 连接**；若连接器未暴露 push 能力，回退 SSH 密钥（我在 Mac 生成，用户贴公钥进账户，令牌不进聊天）。
-- **本地已备**：仓库级 git 身份已设为竞赛身份 `孙笑川 <cavarad0ssi@outlook.com>`（全局 `Ethan Yu` 未动，可回退）。
+- **主机（已上线，2026-08-13 18:22 CST）**：GitHub **PRIVATE** 仓 `git@github.com:Cavaradossi/kaggriculture.git`（owner=**Cavaradossi**，`cavarad0ssi@outlook.com`；备身份 `Woo Hoo <w00oiiaioiiiai@gmail.com>`）。已验证远端含 4 分支 + 8 标签，123 commits / 238 跟踪文件（replay/.venv/.wt_*/dist 全被 gitignore 排除，未上传）。
+- **鉴权（实际路径 = SSH 部署密钥）**：连接器 `create_repository` 返回 `403`（集成令牌无建仓权限），沙箱亦无 git 传输凭据（`GITHUB_TOKEN`/`gh`/keychain 皆空）。改用 SSH：在 Mac 生成 ed25519 部署密钥（`/tmp/kaggriculture_deploy`，**不进仓库/不提交**），用户将公钥贴入 GitHub → 我用 `GIT_SSH_COMMAND="ssh -i /tmp/kaggriculture_deploy"` 完整推送历史/分支/标签。22 端口经测试已通。
+- **本地已备**：仓库级 git 身份已设为 **`Cavaradossi <cavarad0ssi@outlook.com>`**（全局 `Ethan Yu` 未动，可回退）。
 - **推送命令（连接器就绪后执行）**：
   ```
   git remote add origin <github-private-url>
