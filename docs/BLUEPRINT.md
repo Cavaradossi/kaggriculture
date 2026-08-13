@@ -1036,6 +1036,37 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
 
 红线自检：只搜 3 行为轴；fork/spawn 守卫沿用；mean **和** min 都报了；held-out 已跑；null 有根因；引擎 1.32.6。
 
+#### 16.19.10 P4 state-controlled re-mine：divergence 是真实行为差，非 confound（2026-08-13）
+
+- **动机**：§16.19.7 的 3 个 turn-scheduler 旋钮经 Cursor P1（Gate B）验证 2 个 no-op、1 个有害；
+  初判根因可能是 self-trace divergence 的 **confound**（粗粒度 state 不受控：我们 day_bucket0
+  根本没动物 → CARE 物理不可能 → 误判为行为差）。P4 用 **state control** 收口：取 winner replay
+  在分歧粗粒度 state 的**精确 obs**，喂给我们的 agent，看它是否产生冠军共识 intent。
+- **方法**：`tools/p4_state_controlled_remine.py`，流式读 61 个 top-live winner episode（避免一次
+  载入 10G OOM），对每个匹配 obs 调 `main.agent(obs, {})`（per-probe `reset_sessions` 隔离），
+  用 `primary_intent` 取主意图，与 `top_consensus` 比。collapse=匹配、persist=仍分歧。
+- **结果（826 个匹配 obs，6 个分歧态全覆盖）**：**6/6 PERSIST，collapse≈0%**。
+  - d0/h1 CARE：collapse 3/150（median animals=5，动物在场却仍 PASS/买）→ PERSIST
+  - d3/h1 BUY_PRODUCT WHEAT：collapse 0/150（animals=5）→ PERSIST
+  - d0/h0 PLANT WHEAT：collapse 9/150（animals=3）→ PERSIST
+  - d15/h3 HARVEST：collapse 0/42（animals=14）→ PERSIST（我方 SELL FERTILIZER）
+  - d9/h3 BUY_SEED WHEAT：collapse 0/26（animals=14）→ PERSIST（我方 PLANT STRAWBERRY）
+  - d6/h2 WATER：collapse 1/25（animals=10）→ PERSIST（我方 PLANT MELON）
+  - 证据：`replay_catalog/references/p4_state_controlled_remine.json`
+- **结论（纠正初判）**：divergence **是真实行为差，不是 confound**。初判"无动物→confound"被证伪——
+  winner obs 里动物确在场（median 3–14），我们的 agent 仍不 CARE/不 WATER/不 HARVEST，而是继续
+  **买/扩/卖肥**。
+- **精炼根因（关键重定向）**：3 个轴的**目标是对的**，但 P0 旋钮坐在**错误的层**——
+  `scheduler_turn.py` 只重排"已生成任务的 rank"，而 gap 来自 **`planner_day.py` 的 day 级资源分配**：
+  我们的 planner 把早期回合过度分配给"买动物/扩种/雇人/卖肥"，**欠分配"养护"（CARE/FEED/WATER/
+  HARVEST/小麦补种）**。winner 在同样 state 把养护排在前。所以 open_care 旋钮是 no-op（开局根本
+  没生成 CARE 任务，因为 planner 在 buy-mode）；herd_rebalance 有害（粗暴禁草莓，而非转向养护）。
+- **策略含义**：graph-mining 信号**有价值、未死**。下一步（P5）应在 **planner 层**重实现 3 个校正：
+  ① 早期把部分 hand/回合从"买/扩"拨向"养护现有动物"；② 调 day 级小麦采购量/结构；③ 大群时把中段
+  劳力从"扩现金作物+卖肥"转向"HARVEST/WATER/BUY_SEED WHEAT"（winner 真实行为），而非禁草莓。
+  P5 自身仍须过 §16.19 两阶段门禁（vs-PASS 屏 + 留存 STRICTLY_BETTER）才晋级；不能假设"多养护必更好"。
+- **护栏**：本轮**不晋级、不提交**。P0 旋钮 3 个仍默认 false（零回归）；P5 改动须经 Gate B 验证。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、
