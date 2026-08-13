@@ -2,7 +2,7 @@ from src.agent.constants import (
     ANIMALS, ANIMAL_COST, CROPS, MAX_MARKET_ORDERS, SHED_CAPACITY, PRODUCTS,
     LAND_PRICES, HANDS_PER_DAY, TILES_PER_QUADRANT, SELL_PRICE_FLOOR_FRAC,
     WORKING_CAPITAL, hire_cost, FERTILIZE_CROPS, is_production_day,
-    is_fertilizer_day,
+    is_fertilizer_day, TURNS_PER_DAY,
 )
 
 # How far ahead the FERTILIZER reserve looks when deciding what NOT to sell.
@@ -23,6 +23,7 @@ HOLD_SOFT_FRAC = 0.85
 
 from src.agent.capability import CAP_ID
 from src.agent.ledger.core import check_shed_inequality
+from src.agent.ledger.absorption import daily_absorption
 from src.agent.strategy import is_enabled as strategy_is_enabled, params as strategy_params
 from src.agent import market_impact, e6_consumer  # L2 / L3 sell-side layers
 
@@ -72,6 +73,46 @@ WHEAT_ENGINE_TILES = 25
 # (MELON 118.3 >> CARROT 28.3 > STRAWBERRY 23.8 > TOMATO 17.3). WHEAT then runs
 # a second time to soak up whatever tiles and cash are left over.
 _SEED_ORDER = ["MELON", "CARROT", "TOMATO", "STRAWBERRY", "WHEAT"]
+
+
+def _cohort_sell_cap(state, item, quantity, opp_intervals, plan, liquidate):
+    """Bound staged sales by live absorption and opponent pressure.
+
+    This is deliberately a sell-side guard only. It never changes cap1 and it
+    never blocks terminal liquidation. A shallow market with a confident
+    opponent dump is allowed to wait; a healthy quote or a near deadline sells
+    at the live absorption rate rather than dumping the whole cohort.
+    """
+    if (not plan.get("cohort_control") or liquidate
+            or item not in PRODUCTS or quantity <= 0):
+        return quantity
+    shops = state.unlocked_shops() if hasattr(state, "unlocked_shops") else []
+    absorption = daily_absorption(item, state.day, shops)
+    turns_left = max(1, (TURNS_PER_DAY - int(getattr(state, "hour", 0))))
+    per_turn = max(1, int((absorption * float(
+        plan.get("cohort_sell_absorption_mult", 1.0)) + turns_left - 1
+    ) // turns_left))
+    price_ok = state.price_ratio(item) >= float(
+        plan.get("cohort_price_floor", 0.65))
+    opponent_dump = 0.0
+    if opp_intervals:
+        try:
+            lv = opp_intervals.get(item)
+            value = getattr(lv, "value", {}) or {}
+            buys = value.get("Q_buy_opp", (0, 0))
+            sells = value.get("Q_sell_opp", (0, 0))
+            opponent_dump = (float(sells[0]) + float(sells[1])
+                             - float(buys[0]) - float(buys[1])) / 2.0
+        except (AttributeError, TypeError, ValueError, IndexError):
+            opponent_dump = 0.0
+    if opponent_dump >= float(plan.get("cohort_opponent_dump_threshold", 8)) and not price_ok:
+        return 0
+    if price_ok:
+        # Capture a healthy quote now. Town absorption is a recovery budget,
+        # not a sales quota; applying it while the market is healthy merely
+        # strands inventory until terminal liquidation.
+        return int(quantity)
+    return min(int(quantity), per_turn)
 
 
 def _free_tiles(state):
@@ -359,8 +400,10 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
             continue
         cap = mi_caps.get(item, SELL_CAP_PER_TURN)
         sell_n = q if liquidate else min(q, cap)
-        orders.append(["SELL", item, sell_n])
-        projected_sale_cash += sell_n * state.price(item)
+        sell_n = _cohort_sell_cap(state, item, sell_n, opp_intervals, plan, liquidate)
+        if sell_n > 0:
+            orders.append(["SELL", item, sell_n])
+            projected_sale_cash += sell_n * state.price(item)
     # INV-004 proactive flush (unconditional; was dead code under enable_animals).
     if budget:
         threshold = float(budget.get("shed_warn_threshold", 90)) / 100.0

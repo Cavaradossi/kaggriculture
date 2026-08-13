@@ -9,6 +9,7 @@ from src.agent.archetypes import FERTILIZER_BOOTSTRAP
 from src.agent import e6_consumer  # L3 opponent-flow consumer (takeover D-track)
 from src.agent import meta_controller  # L4 tournament meta-control (takeover D-track)
 from src.agent import strategy as _strategy  # feature flags (E5-OPTION-002 staged_cap2)
+from src.agent.ledger.absorption import daily_absorption
 
 # Products we liquidate, highest unit value first. Order matters: market orders
 # are truncated to MAX_MARKET_ORDERS per turn (INV-002), so the valuable goods
@@ -224,6 +225,34 @@ def _opponent_wheat_pressure(opp_intervals):
     return (buy[0] + buy[1] - sell[0] - sell[1]) / 2.0
 
 
+def _opponent_net_sell(opp_intervals, product):
+    value = getattr((opp_intervals or {}).get(product), "value", {}) or {}
+    try:
+        buys = value.get("Q_buy_opp", (0, 0))
+        sells = value.get("Q_sell_opp", (0, 0))
+        return (float(sells[0]) + float(sells[1])
+                - float(buys[0]) - float(buys[1])) / 2.0
+    except (TypeError, ValueError, IndexError):
+        return 0.0
+
+
+def _cohort_commitment_allowed(state, crop, opp_intervals, params):
+    """Whether one more daily crop cohort can clear before its deadline."""
+    if state.day > _plant_deadline(crop):
+        return False
+    absorption = daily_absorption(crop, state.day, state.unlocked_shops())
+    lead = max(1, int(CROPS[crop].get("first_yield_day", 1)))
+    clearable = absorption * lead * float(
+        params.get("cohort_commitment_absorption_mult", 1.0)
+    )
+    exposure = int(state.shed().get(crop, 0)) + state.crop_count(crop)
+    soft = state.price_ratio(crop) < float(params.get("cohort_price_floor", 0.65))
+    dumping = _opponent_net_sell(opp_intervals, crop) >= float(
+        params.get("cohort_opponent_dump_threshold", 8)
+    )
+    return not ((soft or dumping) and exposure >= clearable)
+
+
 def _animal_target(day):
     """Conservative hard target pending a conditional fast-ramp policy.
 
@@ -303,6 +332,11 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
             plant_caps["STRAWBERRY"] = int(
                 staged_params.get("strawberry_full_cap", 18)
             )
+        if not _cohort_commitment_allowed(
+                state, "STRAWBERRY", opp_intervals, staged_params):
+            # Freeze exposure at what is already committed. Existing crops are
+            # still maintained and sold; only the next cohort is rejected.
+            plant_caps["STRAWBERRY"] = state.crop_count("STRAWBERRY")
     # Plant priority is land-aware (see constants._CROP_PLANT_PRIORITY for the
     # rationale). Both paths bring STRAWBERRY forward so early capacity is not
     # swallowed by MELON/WHEAT before the diversified seeds are planted.
@@ -375,6 +409,16 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
             "TOMATO": ["NE", "SW", "NW"],
             "WHEAT": ["NW", "NE", "SW"],
         },
+        "cohort_control": bool(staged),
+        "cohort_sell_absorption_mult": float(
+            staged_params.get("cohort_sell_absorption_mult", 1.0)
+        ),
+        "cohort_opponent_dump_threshold": float(
+            staged_params.get("cohort_opponent_dump_threshold", 8)
+        ),
+        "cohort_price_floor": float(
+            staged_params.get("cohort_price_floor", 0.65)
+        ),
         "hire_count": hire_count,
         "bootstrap_day0": bootstrap,
         "enable_animals": bool(acfg.get("enable", False)),

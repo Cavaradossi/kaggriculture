@@ -92,6 +92,10 @@ PARAM_DEFAULTS = {
         "strawberry_open_cap": 12,
         "strawberry_full_cap": 18,
         "spatial_cluster": True,
+        "cohort_sell_absorption_mult": 1.0,
+        "cohort_commitment_absorption_mult": 1.0,
+        "cohort_opponent_dump_threshold": 8,
+        "cohort_price_floor": 0.65,
     },
     # ROUTE-ZONE-001: cross-turn quadrant zones + shed-entry affinity. OFF by
     # default; promoted only after the pool gate shows reward + work_share

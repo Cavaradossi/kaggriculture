@@ -1,7 +1,10 @@
+from types import SimpleNamespace
+
 from src.agent.routing import (greedy_assignment, hungarian_assignment,
                                unit_home_quadrant, zone_assignment)
 from src.agent.scheduler_turn import (_plant_budget, _routing_tasks,
                                       build_turn_actions)
+from src.agent.market_planner import _cohort_sell_cap
 from src.agent.state_parser import GameState
 
 
@@ -101,6 +104,25 @@ def test_spatial_crop_bias_is_consumed_after_herd_target_is_reached():
     nw_bias = min(task["bias"] for task in free
                   if state.quadrant_of(*task["target"]) == "NW")
     assert sw_bias < nw_bias
+
+
+def test_cohort_sell_cap_is_noop_for_cap1_plan():
+    state = _state([{}, {}])
+    plan = {"cohort_control": False}
+    assert _cohort_sell_cap(state, "STRAWBERRY", 16, None, plan, False) == 16
+
+
+def test_cohort_sell_cap_uses_absorption_and_terminal_override():
+    state = _state([{}, {}])
+    state.market["prices"] = {"STRAWBERRY": 40}
+    plan = {"cohort_control": True, "cohort_price_floor": 0.65,
+            "cohort_opponent_dump_threshold": 8}
+    assert _cohort_sell_cap(state, "STRAWBERRY", 16, None, plan, False) == 1
+    dumping = {"STRAWBERRY": SimpleNamespace(value={
+        "Q_buy_opp": (0, 0), "Q_sell_opp": (9, 9),
+    })}
+    assert _cohort_sell_cap(state, "STRAWBERRY", 16, dumping, plan, False) == 0
+    assert _cohort_sell_cap(state, "STRAWBERRY", 16, None, plan, True) == 16
 
 
 def test_colocated_units_do_not_duplicate_an_in_place_harvest():

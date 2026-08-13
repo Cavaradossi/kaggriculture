@@ -72,7 +72,7 @@ from src.agent.constants import TILES_PER_QUADRANT
 from src.agent.constants import WORKING_CAPITAL
 from src.agent.planner_day import (
     decide as planner_decide, LAND_CASH_RESERVE, _plant_deadline,
-    _staged_land_target,
+    _staged_land_target, _cohort_commitment_allowed,
 )
 from src.agent.market_planner import build_market_orders
 from src.agent.state_parser import GameState
@@ -139,3 +139,16 @@ def test_staged_land_cadence_translates_total_quadrants_to_paid_targets():
     assert _staged_land_target(state, params) == 1
     state.day = 10
     assert _staged_land_target(state, params) == 2
+
+
+def test_daily_cohort_commitment_freezes_soft_overexposed_market():
+    state = _fake_state(step=240, money=10000)
+    state.day = 10
+    state.market["prices"] = {"STRAWBERRY": 40}
+    state.private["shed"] = {"STRAWBERRY": 20}
+    params = {"cohort_price_floor": 0.65,
+              "cohort_commitment_absorption_mult": 1.0,
+              "cohort_opponent_dump_threshold": 8}
+    assert not _cohort_commitment_allowed(state, "STRAWBERRY", None, params)
+    state.market["prices"]["STRAWBERRY"] = 120
+    assert _cohort_commitment_allowed(state, "STRAWBERRY", None, params)
