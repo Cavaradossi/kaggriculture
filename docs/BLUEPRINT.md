@@ -349,7 +349,7 @@ tests/
   - **状态（2026-08-13）**：扩地子集脚手架已实现且 cap1 字节级安全，但 `tools/winrate_gate.py --mode pool` 严格门禁判定 `WORSE`（2 象限 mean −12.7k / 3 象限 mean −28.6k vs cap1 基线）。门禁 `WORSE` 为有缺陷 bundle 产物（草莓 cap 误放大到 27 + 现金塌缩时点 + 缺失跨回合辖区），非「核心经济不足以养活额外土地」；2026-08-13 复核已推翻「扩地方向错误」，须作联合 option（扩地+草莓前置+ROUTE-ZONE-001+crew 缩放）重做；当前仍**不晋级**（组件未齐且未以修正 bundle 重验）；详见 §16.6/§16.7。生产 `strategy.json` 保持 `staged_cap2: false`。**注：仅扩地子集真正落地，草莓 cohort / 跨回合辖区 / 维护预算 / 终止条件 / crew·herd 前置条件均未实现，故未以完整 bundle 形态测试。**
 - [ ] E5-OPTION-002 联合 challenger（2026-08-13）：修正土地术语后，将 `LAND_2/day6` 正确映射为第一个付费象限、`LAND_3/day10` 映射为第二个付费象限；在 `staged_cap2` OFF 时 cap1 golden 保持 `122441/122649/126695`。联合候选同时启用 herd/cash gated cadence、12-hand expansion crew、STRAWBERRY `6→12→18` cohort cap 和作物空间聚类。3-seed vs-PASS 因子/交互筛选中，`joint` mean/min=`133802.7/130005`，cap1=`123928.3/122441`，三 seed 均为正；但 `crew_spatial` mean/min=`127226.7/117789`、`cohort_spatial`=`124572.0/121237`，说明增益存在交互且实验仍是上界压力输入，不得直接晋级。证据 `replay_catalog/references/e5-option-002-joint-factor-screen.json`、`e5-option-002-joint-interaction-screen.json`；**下一门禁（2026-08-13 已跑，VERDICT=WORSE 未晋级）**：独立 seed cluster `3,4,5,6,7,8,9,10` + champion `.wt_fert_base/main.py`（`55455634`/`af14b0f`）双座位，`winrate_gate --mode file`：8 独立 cluster 全负（0/8），Wilson95%=[0,0.324]，mean/min=77574.7/39988.0，0 crash。联合 challenger 在真实冠军面前显著劣于 cap1（因子筛选只赢 `pass`，不能作晋级证据，D12 治理教训）；按 G4 晋级纪律**不晋级、不打包、不提交**，`staged_cap2` 维持 `false`（门禁期间临时翻 `true` 跑完即 `git checkout` 还原）。证据 `replay_catalog/references/joint_vs_champion_seedcluster.json`。下一步若再攻 throughput 缺口，须补齐 crew 缩放、cohort、维护预算、运行时 cap1 fallback 等未实现组件后再以同门禁复验（ROUTE-ZONE-001 已完成独立实验、未达 throughput 目标，维持 OFF，见 §16.8），不得仅凭 vs-PASS 上界压力输入晋级。
 - [ ] E5-OPTION-002 cohort/selling challenger（2026-08-13）：在 `staged_cap2` 后实现逐日 STRAWBERRY cohort commitment 和对手/市场条件化销售。销售按真实商店解锁、在线逐日吸收、价格比、对手净卖出量和当日剩余回合决策；健康价格沿用原即时销售，软价格按吸收量滴卖，对手倾销时暂停，终局无条件清算。cohort 在种植截止日前根据已种植暴露、shed 库存和预计可清销量决定是否继续投入；拒绝新 cohort 不影响既有作物维护。第一版错误地把 town absorption 当作健康价格下的销售配额，PASS seeds 0/1/2 分别回退 `-1774/-8194/-14097`，已按 Falsify 反证并修正；修正后 staged 对 PASS 为 `131252/130005/140436`，相对 cap1 `122441/122649/126695` 均为正，但仅作上界检查。严格门禁复用 seeds `3..10`、champion `55455634`/`af14b0f` 双座位：games `1/0/15`、独立 cluster `0/0/8`、Wilson95% `[0,0.324]`、mean/min `77279.9/43534.0`、0 crash，`VERDICT=WORSE`。相较上一联合候选，min 从 `39988` 改善至 `43534`，但 mean 从 `77574.7` 降至 `77279.9`，胜负面仍为 0/8；这反证“仅靠逐日草莓暴露控制和销售节流即可把 cap2 产能转为竞争优势”。按 G4 **不晋级、不打包、不提交**，生产 `staged_cap2=false`；证据 `replay_catalog/references/cohort-selling-vs-champion-seedcluster.json`。后续不得继续只调 absorption/price/dump 阈值，应先从 replay 按产品拆解双方 `produced/sold/ending inventory/realized price` 与新增土地的边际现金流，再决定 cohort 品种、数量和时点。
-- [ ] E5-OPTION-002 产品级 replay 分解与 cohort 再推断（2026-08-13）：在 cohort/selling `WORSE` 之后，按用户指令**按产品拆解 replay**（新增 `tools/cohort_decompose.py`，逐 seat/product 汇总 `gross_production/sold_qty/sold_cash/price_ratio/peak_inventory` + 土地事件 + 第二块地边际现金流）。证据 `replay_catalog/references/cohort-decompose-{seed6,seed8,seed8-cap1}.json`。结论：(a) challenger 是 champion 的**行为孪生**——基于价格/吸收的护栏在镜像对手面前几乎不触发，故不改变生产计划、转化不出相对优势；(b) **价值泄漏签名**：MELON `0.29–0.32×`、WOOL `0.20–0.35×`、FERTILIZER `0.56–0.58×` 系统性过剩，而 STRAWBERRY `1.79–2.24×`、WHEAT `1.67–1.80×`、MILK `1.32–1.56×`、TOMATO `1.20–1.25×`、CARROT `1.13–1.17×` 高边际且供给不足；(c) **第二块地（SW）实战价值中性偏负**：3 象限（86–92k）反而低于 2 象限 cap1 控制组（98–99k），因扩张后 NE MELON 3→6、全局 MELON 过剩加深（0.60→0.32）摊薄单价；(d) 疑似 cap1 回归：cap1 控制组 seed8 当前 main.py(staged OFF) 仅 2 象限、98405 vs champion 99463（−1058），已起 `cap1_vs_champion_baseline.json` 多种子门禁确认。再推断：**砍 MELON 过剩份额、转向高边际作物**，落点为 `planner_day.py` 的 `buy_land_target>1` 分支 `plant_priority`（当前 MELON 仍居首 `["MELON","STRAWBERRY","CARROT","TOMATO","WHEAT"]`）改为高边际优先、MELON 垫底并对 `plant_caps["MELON"]` 收敛上限；仅 gated 于 staged_cap2 且 `buy_land_target>1`，**不触碰 cap1 默认**（superset 纪律）。详见 `docs/COHORT_DECOMPOSE_FINDINGS.md`。下一门禁须用同样的「独立 seed cluster + champion 双座位」复验，VERDICT=`STRICTLY_BETTER` 才晋级/打包/提交。
+- [ ] E5-OPTION-002 产品级 replay 分解与 cohort 再推断（2026-08-13）：在 cohort/selling `WORSE` 之后，按用户指令**按产品拆解 replay**（新增 `tools/cohort_decompose.py`，逐 seat/product 汇总 `gross_production/sold_qty/sold_cash/price_ratio/peak_inventory` + 土地事件 + 第二块地边际现金流）。证据 `replay_catalog/references/cohort-decompose-{seed6,seed8,seed8-cap1}.json`。结论：(a) challenger 是 champion 的**行为孪生**——基于价格/吸收的护栏在镜像对手面前几乎不触发，故不改变生产计划、转化不出相对优势；(b) **价值泄漏签名**：MELON `0.29–0.32×`、WOOL `0.20–0.35×`、FERTILIZER `0.56–0.58×` 系统性过剩，而 STRAWBERRY `1.79–2.24×`、WHEAT `1.67–1.80×`、MILK `1.32–1.56×`、TOMATO `1.20–1.25×`、CARROT `1.13–1.17×` 高边际且供给不足；(c) **第二块地（SW）实战价值中性偏负**：3 象限（86–92k）反而低于 2 象限 cap1 控制组（98–99k），因扩张后 NE MELON 3→6、全局 MELON 过剩加深（0.60→0.32）摊薄单价；(d) 疑似 cap1 回归：cap1 控制组 seed8 当前 main.py(staged OFF) 仅 2 象限、98405 vs champion 99463（−1058），已起 `cap1_vs_champion_baseline.json` 多种子门禁确认。再推断：**砍 MELON 过剩份额、转向高边际作物**，落点为 `planner_day.py` 的 `buy_land_target>1` 分支 `plant_priority`（当前 MELON 仍居首 `["MELON","STRAWBERRY","CARROT","TOMATO","WHEAT"]`）改为高边际优先、MELON 垫底并对 `plant_caps["MELON"]` 收敛上限；仅 gated 于 staged_cap2 且 `buy_land_target>1`，**不触碰 cap1 默认**（superset 纪律）。详见 §16.15 / §16.17（cohort 分解结论已并入本节）。下一门禁须用同样的「独立 seed cluster + champion 双座位」复验，VERDICT=`STRICTLY_BETTER` 才晋级/打包/提交。
 - [ ] E5-OPTION-002 MELON 削减 + cap1 基线门禁（2026-08-13）：在分解再推断（上一条）之后，(1) 先跑 **cap1 基线门禁**（staged OFF vs champion `55455634`/`af14b0f`，seeds `3..10` 双座位，`winrate_gate --mode file`）：VERDICT=**STRICTLY_BETTER**，games `12/0/4`、cluster **8/8 全胜**、Wilson95%=[0.676,1.000]、mean/min=82787.7/48640.0、0 crash——**澄清上一条“疑似 cap1 回归”为虚惊**：当前生产态 cap1 已是相对 champion 锁的严格更优版本，可直接打包提交。(2) 再实现并门禁 **MELON 削减 challenger**（gated 于 staged_cap2，新增 `MELON_CUT_CAP=8` 收敛 MELON tile 上限、种植序保持 cap1 等价序；早期一次 STRAWBERRY/WHEAT 前置重排因 WHEAT 廉价填满全板、269 产仅 68 售而严重回归，已纠正）：VERDICT=**INCONCLUSIVE**，games `5/0/11`、cluster `2/8` 胜、Wilson95%=[0.071,0.591]、mean/min=82459.1/47630.0、0 crash。即对称砍 MELON 使簇胜率从 cap1 的 8/8 跌到 2/8——**绝对价值泄漏 ≠ 相对优势**，镜像对手面前削减对称、净负。处置：MELON 削减 **不晋级、不打包、不提交**，代码已 `git checkout` 回退至纯 cap1（`staged_cap2=false` 字节级等价）；后续不再走“对称砍过剩作物”思路。证据 `replay_catalog/references/cap1_vs_champion_baseline.json`、`meloncut_vs_champion_gate.json`。**当前可提交版本 = 生产态 cap1（HEAD `970a8b4`），已 `tools/package.py` 构建验证 `sub.tar.gz`（87.4 KiB，Kaggle 选定 `agent/2`，PACKAGE OK）。** 沙箱禁止自动上传，提交命令交用户手动执行。
 - [x] ROUTE-ZONE-001：给单位建立跨回合的象限辖区与 shed 入口亲和性，比较 production `work_share/move_share`、deadline miss、weed、harvest 和 reward；不得以 Manhattan 距离下降单独晋级。**状态（2026-08-13 实测，未晋级）**：象限辖区机制已实现（`routing.py` `zone_assignment` + `unit_home_quadrant`，`strategy.routing_mode="zone"` 默认 OFF；仅 NW 的 1-land 状态与 `hungarian` 字节级一致，当前生产 cap1 是 2 象限，不能套用该表述）。干净 A/B（每局独立子进程，排除 `_WINNER_CACHE`/`_CACHE` 跨局泄漏）显示它**未达成 §16.6 假设的 33%/51%→47%/46% shift**：`zone`(pen6) 在 cap2 板 move_share 仅 −1.2pp、work_share +0.9pp、reward +705（seed0 −2565/seed1 −650/seed2 +5332，即 2/3 seed 回退）；`pen>=10` 明显更差（cap2 −3454，move_share 反升）。同一精英池的严格门禁为 `0/24` 胜、cluster `0/12`，Wilson `[0,0.243]`，因此未获晋级；这不是“相对 Hungarian 绝对收益更差”的证据，当前重跑的 Hungarian 基线 mean `70346.5`，zone mean `77193.2`，但两者都未战胜精英对手。结论：单位索引→象限辖区的 zoning 不足以修复 work/move 缺口，须改从未实现的「种植簇空间布局」或 E5 联合 option 的其它组件切入；zone 维持 OFF，不得晋级。证据 `replay_catalog/references/route-zone-{cap1,cap2,pool-zone}.json` 与 `route-zone-pool-hungarian.json`。详见 §16.8。
 - [ ] Hybrid option extraction：从动态 replay 检测扩地、扩群、种植 cohort、销售与清算变点，输出带 `precondition/target/reserve/task bundle/termination/fallback/provenance` 的候选；“七阶段”仅为假设，不作为固定 schema。
@@ -612,7 +612,7 @@ gate≠LB）；`55471421` 的 cluster gate 为 8/8 STRICTLY_BETTER vs 旧冠军�
 - 处置：在以 `dist/` 重新提交前，须从 `af14b0f0` + `.wt_fert_base/main.py` 重建并复核
   SHA == `9d69ec80…`，或重门禁当前分支构建并更新 lineage 的真实 SHA。在 reconciliation
   完成前，勿将 `dist/sub-FERT-PAIR-001-af14b0f.tar.gz` 当作 808.3 冠军。
-- 接管 code review 全文见 `docs/CODE_REVIEW_TAKEOVER.md`。
+- 接管 code review 要点已并入本节 §16.9–§16.12。
 
 ### 16.12 D15/D16 再复核（2026-08-13，当前接管）
 
@@ -730,3 +730,102 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   VERDICT=`STRICTLY_BETTER`。相较 TOP1-JOINT-001 的 `7/8`，信号和下界都改善。
 - 处置：`max_paid_land=2` 晋级为 TOP1-CAP2-001 challenger；先完成测试/打包/Git，再使用倒数
   第二个当日额度。latest-2 必须保留 `55475147` 锚点恢复版，最后一个额度只用于线上回归恢复。
+
+### 16.18 过程文档合并说明（2026-08-13 清理）
+
+> 本节约等于“过程文档墓碑 + 唯一未落盘内容”。2026-08-13 文档治理清理中，以下 8 个临时过程
+> 文档的结论已并入本节 §16.1–§16.17，正文删除：`CODE_REVIEW_TAKEOVER` / `QUADRANT_STRATEGY_ANALYSIS`
+> / `HERD_SIZE_LEVER` / `OPTIMIZATION_ROADMAP` / `COHORT_DECOMPOSE_FINDINGS` / `PERSPECTIVES_ANALYSIS`
+> / `TAKEOVER_REVIEW` / 根目录 `overview_d_e_track.md`。**今后纪律：已验证结论直接写入本节或
+> `MODELING.md`，不再新建临时 .md（遵循 Occam's razor）。** 被删文档均仍在 git 历史中可追溯。
+
+#### 16.18.1 动物群规模杠杆（OPEN，待 TljjLi / V4tl0T 验证）
+- **差距**：生产态运行 `yarn_branch_animals=18` → 终局 18–19 只动物；榜首约 13–14 只。约 5 只冗余动物
+  占用约 5 块作物 tile，是 day20→29 相对塌陷（`live-gap-cap2-review`：+2884@d20 → −14516@d29）的近端成因。
+- **控制点**：`planner_day._staged_animal_targets`（`planner_day.py:278-299`）。`YARN_STORE` 已解锁时走
+  yarn 分支（`yarn_branch_animals` 默认 18）；仅当 YARN_STORE 未解锁才走 cow 分支（`cow_branch_animals`
+  默认 14）。**生产跑的是 yarn 分支**，故真正杠杆是 `yarn_branch_animals` 而非 `cow_branch_animals`。
+- **验证（RETIRED，2026-08-13）**：原 `tools/herd_sweep.py`（bg `TljjLi`）/`tools/param_search.py`（`V4tl0T`）
+  + 修正网格 `grid_herd_fix.json` + `run_search_herd.sh` 构成的"参数网格搜索"策略已被证伪并销毁
+  （见 §16.19.5 / Task #18）：V4tl0T = 96 组合仅 4 survivor 且全 `dmean=+0`（null）；TljjLi = `_final_herd`
+  读错 observation 字段致 herd 恒为 0（度量坏，结论不可信）。**动物群规模假设本身仍 OPEN**，但改由
+  §16.19 新架构（离线搜索→蒸馏）重新调查，不再使用被销毁的参数扫描工具。
+- **晋级门槛**：仅当 `STRICTLY_BETTER`（Wilson `ci_low>0.5` 且 mean/min 不回退）**且** 公开 LB 不回退
+  （D12：门禁≠LB）才晋级 / 打包 / 提交；经 `tools/stage2_verify.py`（`--mode live`）用真实对手复核。
+
+#### 16.18.2 门禁与提交纪律（摘要，原 TAKEOVER_REVIEW G4/G6/G7）
+- 每次行为改动 → `winrate_gate --mode file --opponent <champion-lock>` 须 `STRICTLY_BETTER`
+  （`ci_low>0.5` 且 mean/min/崩溃率不回退）；否则仅作 challenger，不替换 champion、不污染 latest-2。
+- 严禁仅凭 vs-PASS 上界压力输入晋级（D12：`gate ≠ LB`）；公开 score 不要求逐次单调，但 champion 锁版本分数非减。
+- latest-2 须恒含 ≥1 个已知最优（3 象限，`max_paid_land=2`）；两个 active 槽不得同时是未验证实验。
+- 沙箱禁止自动上传 → 输出完整手动命令 `.venv/bin/kaggle competitions submit kaggriculture -f sub.tar.gz -m "..."`；
+  每次提交回填 `SUBMISSIONS.md`（id/score/BUILD_ID/包 SHA-256）。
+
+### 16.19 选定架构：离线大规模搜索 → 蒸馏 → 1s 在线推理（2026-08-13 确立）
+
+> **用户于 2026-08-13 明确认可的核心 insight，作为后续所有搜索/优化工作的总纲，context
+> 压缩时不得丢失。** 原"力大砖飞"=对高层旋钮做参数网格扫描（`param_search.py`/`herd_sweep.py`）
+> 已被证伪并退休（见 §16.18.1 RETIRED + Task #18 销毁）；本节约等于新方向的"单一事实来源"。
+
+#### 16.19.1 总架构（elegant 力大砖飞）
+- **离线**：用真实 `kaggle_environments` 做海量 rollout / self-play / 有界视野搜索（多进程并行，
+  `param_search.py` 已验证可行），吞掉大量机器算力。
+- **蒸馏**：把离线搜出的强策略**压缩成紧凑策略**——要么是一组精炼参数，要么是一个小模型/回归器。
+  **线上不查表、不做深搜，只做 1s/回合的轻量推理。**
+- **在线**：`actTimeout=1s` + `remainingOverageTime=60s` 的硬约束决定：任何"完整对策表"必须离线
+  预计算并蒸馏，线上只做 cheap inference。这是把"力大砖飞"从不可计算的 720 层整树求解，转译为
+  **可计算的离线算力投入**。
+
+#### 16.19.2 Scaling-law 框架（可度量，非玄学）
+- 度量 = 相对基线的胜率/余额提升；门禁用既有 `min≥0.98×基线` 双门禁（即用户说的"加随机种子提
+  稳健"的形式化——跨 seed ensemble 要求 min 而非只 mean）。
+- **实测 scaling 曲线**：横轴=搜索深度/rollout 数（对数），纵轴=胜率。先按幂律陡升，到一个
+  **knee** 后边际算力失效，最终撞**天花板**（种子噪声 + 1s 在线约束 + simulator fidelity）。
+- 价值：找到 knee 即知"再砸机器还值不值"，避免无底洞式吃机器配置。
+
+#### 16.19.3 整树求解为何不可算（边界，先当刹车）
+- 分支因子^720（每回合合法动作组合量级 10³ → 10²¹⁶⁰ 状态），远超可计算上限。
+- simultaneous-move + 不完美信息 → 纳什均衡求解（一般博弈 EXP/PPAD-hard），非 minimax。
+- 故必须**有界**：开局（opening book 已固化）+ 收官（最后 ~5–10 天，资源锁定、决策少，可后向归纳/
+  MCTS 精确解）+ 中段（战略决策粒度搜索，非原始 (x,y,action) 粒度）。
+
+#### 16.19.4 有序路线图（用户 2026-08-13 拍板）
+1. **`endgame-solve` 原型**（DONE，2026-08-13）：后向诱导/局部搜求解最后 N 天，验证 last-2 翻盘是否真可行、
+   杠杆多大。这是蓝图里最可算、性价比最高的"完整对策"核。结果见 §16.19.4.1。
+2. **并行吞吐测试**：测多进程模拟器吞吐（games/sec vs worker 数），定 scaling 曲线起点（算力预算）。
+
+#### 16.19.4.1 endgame-solve 原型结果（2026-08-13）：收官杠杆过小，非 last-2 翻盘杠杆
+- 方法：`tools/endgame_solve.py` monkeypatch `LIQUIDATE_FROM_DAY`（默认 28，market_planner.py:15），
+  扫 `24/26/27/28/29/31`，vs PASS 跑满 30 天，5 seeds，测终局余额灵敏度。这是**单 agent 上界**
+  （真实对局双方都优化，边际更小）。
+- 结果（mean 余额，dmean vs 基线 28）：
+  `24=140734(-1272)` / `26=142458(+453)` / `27=142371(+365)` / `28=142006(基准)` / `29=141735(-271)` /
+  `31=141525(-480)`。
+- 解读：清算日灵敏度仅 **~1.2% 余额（最佳 vs 最差 ~1700 coins）**，且落在种子噪声内；默认 28 已近最优。
+  **收官清算几乎无遗漏价值**（agent 内置 day-28 全量抛售已覆盖）。
+- 结论：完美收官求解（即便吃满这 ~1% 上界、真实对局远小于此）**不足以翻接近的 last-2 局**。last-2 由
+  Bradley-Terry 对 last-2 提交的整体强度决定，边缘在**中段**（作物配比 / 牲畜 / 扩地时机 / crew），不在收官。
+- 行动：**不把"力大砖飞"算力砸进收官 MCTS**；重定向到路线图 step 3 中段战略搜索 + 蒸馏。收官仅保留现有
+  day-28 清算即可。并行吞吐测试（step 2）仍做，为重定向后的中段搜索定算力预算。
+
+#### 16.19.4.2 并行吞吐 / scaling 起点（2026-08-13）：机器层 knee
+- 方法：`tools/throughput_test.py`，20 局/点，workers 1→5（w≥6 触发 OOM SIGKILL，已证）。
+- 结果（games/sec）：`w=1→0.44` / `w=2→0.31` / `w=3→0.40` / `w=4→0.52` / `w=5→0.63`。
+- 解读：**吞吐随 worker 非单调、亚线性**；峰值 ~0.63 g/s @ w=5；w≥6 OOM。本机"力大砖飞"算力
+  hard knee ≈ **4–5 workers / ~0.6 games/sec**。kaggle_environments 模拟为 CPU+内存密集型，fork 多进程
+  不带来线性加速（w=2 反而更慢，争用/热降频）。
+- scaling 含义：筛 N 局耗时 ≈ N/0.6 s。1e4 局 ≈ 4.6h，1e5 局 ≈ 46h（单机真实上限）。
+  这正印证用户"吃机器配置"的担忧——knee 在**机器层（核/RAM）**，不在算法层。
+- 行动：中段战略搜索必须在此预算内设计（粗粒度参数 + 少量 seed 交叉验证 + 早停/双门禁防过拟合），
+  **不可无脑铺满网格**；优先用 `min≥0.98×基线` 门禁筛幸存者，而非堆量。后续若需更大算力，须换多机/分布式，
+  超出本沙箱范围。
+3. **（后续）中段战略搜索规模化 + 蒸馏**：在 (1)(2) 之上扩展，把强策略蒸馏成紧凑参数/小模型。
+
+#### 16.19.5 保留 / 退休清单
+- **退休（Task #18 销毁并提交）**：`tools/param_search.py` / `tools/herd_sweep.py` / `run_search_herd.sh`
+  / `replay_catalog/references/grid_herd_fix.json` / `param_search.json` / `herd_sweep.json`。
+  证伪证据：V4tl0T = 96 组合仅 4 survivor 且全部 `dmean=+0`（null）；TljjLi = `_final_herd` 读错
+  observation 字段致 herd 恒为 0（度量坏，结论不可信）。
+- **保留并复用**：`tools/stage2_verify.py` + `run_stage2.sh`（winrate-gate 评估器，改造成新方法的
+  验证管线）；`tools/policy_graph.py`（图挖掘，Point #2，独立贡献）。
+- **临时过程文档纪律**：§16.18 已立——结论直写本节/`MODELING.md`，不新建临时 .md。
