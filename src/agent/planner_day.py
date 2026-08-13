@@ -163,7 +163,7 @@ def _live_land_target(state, seed_cost, want, bootstrap):
     return k
 
 
-def _staged_land_target(state):
+def _staged_land_target(state, params=None):
     """E5-OPTION-002 staged cap2 bundle: land target from a day/cash schedule.
 
     Replaces the frozen ledger ``want`` (which pins us at 1 extra quadrant and
@@ -174,34 +174,34 @@ def _staged_land_target(state):
         -> ...+LAND_3 -> CROPS_60 -> LIQUIDATE
         (LAND_2 median day 6, LAND_3 median day 10)
 
-    Returns the TOTAL number of extra quadrants to own (1 == NE only ==
-    cap1-equivalent). Preconditions: enough cash to clear the next purchase
-    after a working-capital reserve, and the day gate. Capped by affordability
-    from the currently-owned count, so a cash-poor morning simply stays put
-    (this IS the cap1 fallback -- if the schedule never fires, target stays 1).
+    Returns the TOTAL number of paid quadrants to own. The replay milestones
+    count total unlocked quadrants, so LAND_2/day6 means the FIRST paid land
+    and LAND_3/day10 means the SECOND; confusing those counters previously
+    advanced the whole option by one stage. Cash or herd shortfalls preserve
+    the currently-owned target, which is the runtime fallback.
 
     This is intentionally NOT "just raise the land cap": the schedule is joint
     with the day gate, the cash reserve, the (already land-scaled) crop caps,
     the D5 plant_priority wiring, and the cap1 fallback. The win-rate gate
     decides promotion; until then the flag is OFF and this code path is dead.
     """
+    params = params or _strategy.params(_strategy.L_STAGED_CAP2)
     day = int(state.day)
     money = state.money()
     owned = max(0, len(list(state.farm.get("unlocked_quadrants", ["NW"]))) - 1)
     # Reserve enough to still hire a crew next morning after a land purchase.
     reserve = LAND_CASH_RESERVE + WORKING_CAPITAL
-    # Desired TOTAL extra quadrants by day (Top-10 cadence).
-    desired = 1
-    if day >= 6:
-        desired = 2          # buy SW around the LAND_2 milestone
-    # DELIBERATELY CAPPED AT 2 PAID QUADRANTS (NE + SW). The live Top-10 main
-    # path is LAND_2(~day6) -> LAND_3(~day10), i.e. exactly two paid quadrants
-    # beyond the free NW -- NOT a third. Chasing the 3rd paid quadrant (SE)
-    # regressed hard: the agent bought all three by day 13, cash collapsed to
-    # ~100 and the crop engine starved, shedding ~40k vs cap1 in self-play and
-    # ~28k on the frozen pool. Two paid quadrants is the live sweet spot; the
-    # earlier `if day >= 10: desired = 3` line is intentionally removed.
-    # desired = 3  # (removed -- over-expansion, see above)
+    herd = len(state.animal_structures())
+    first_day = int(params.get("first_land_day", 6))
+    second_day = int(params.get("second_land_day", 10))
+    desired = 0
+    if (day >= first_day
+            and herd >= int(params.get("first_land_min_herd", 5))):
+        desired = 1
+    if (day >= second_day
+            and herd >= int(params.get("second_land_min_herd", 10))):
+        desired = 2
+    desired = max(owned, desired)
     # Cap by what we can actually afford from the current owned count.
     k = owned
     for price in LAND_PRICES[owned:]:
@@ -251,8 +251,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     # from the day/cash schedule instead of the frozen ledger `want`. The
     # proven cap1 path (flag OFF) is left byte-for-byte unchanged.
     staged = _strategy.is_enabled(_strategy.L_STAGED_CAP2)
+    staged_params = _strategy.params(_strategy.L_STAGED_CAP2)
     if staged:
-        buy_land_target = _staged_land_target(state)
+        buy_land_target = _staged_land_target(state, staged_params)
     else:
         # Progressive land target: recomputed every turn as money grows, so we
         # keep buying NE/SW/SE the moment we can afford them (not just on step 0).
@@ -287,6 +288,21 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     plant_caps["CARROT"] = plant_caps.get("CARROT", 0) + buy_land_target * 4 + extra * 4
     plant_caps["TOMATO"] = 8 + extra * 2
     plant_caps["STRAWBERRY"] = ONE_LAND_STRAWBERRY_CAP
+    if staged:
+        unlocked = len(state.farm.get("unlocked_quadrants", ["NW"]))
+        second_day = int(staged_params.get("second_land_day", 10))
+        if unlocked < 3:
+            plant_caps["STRAWBERRY"] = int(
+                staged_params.get("strawberry_pre_cap", 6)
+            )
+        elif state.day <= second_day:
+            plant_caps["STRAWBERRY"] = int(
+                staged_params.get("strawberry_open_cap", 12)
+            )
+        else:
+            plant_caps["STRAWBERRY"] = int(
+                staged_params.get("strawberry_full_cap", 18)
+            )
     # Plant priority is land-aware (see constants._CROP_PLANT_PRIORITY for the
     # rationale). Both paths bring STRAWBERRY forward so early capacity is not
     # swallowed by MELON/WHEAT before the diversified seeds are planted.
@@ -314,6 +330,10 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         # opening.  This avoids spending the day-1 liquidity needed to preserve
         # the five-animal loop, while converging to full throughput later.
         hire_count = min(HANDS_PER_DAY, max(1, state.day))
+        if staged and state.day >= int(staged_params.get("second_land_day", 10)):
+            hire_count = max(
+                hire_count, int(staged_params.get("expansion_hands", 12))
+            )
     else:
         # Set-point, not an increment: pass the hands already bought today so
         # the Fibonacci ladder is priced from the right index (HIRE-QUEUE-001).
@@ -345,6 +365,16 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "buy_land": buy_land,
         "buy_land_target": buy_land_target,
         "staged_cap2": staged,
+        "spatial_cluster": bool(
+            staged and staged_params.get("spatial_cluster", True)
+        ),
+        "plant_quadrants": {
+            "STRAWBERRY": ["SW", "NE", "NW"],
+            "MELON": ["NW", "NE", "SW"],
+            "CARROT": ["NE", "NW", "SW"],
+            "TOMATO": ["NE", "SW", "NW"],
+            "WHEAT": ["NW", "NE", "SW"],
+        },
         "hire_count": hire_count,
         "bootstrap_day0": bootstrap,
         "enable_animals": bool(acfg.get("enable", False)),

@@ -1,6 +1,7 @@
 from src.agent.routing import (greedy_assignment, hungarian_assignment,
                                unit_home_quadrant, zone_assignment)
-from src.agent.scheduler_turn import _plant_budget, _routing_tasks, build_turn_actions
+from src.agent.scheduler_turn import (_plant_budget, _routing_tasks,
+                                      build_turn_actions)
 from src.agent.state_parser import GameState
 
 
@@ -73,6 +74,33 @@ def test_zone_assignment_is_unmodified_with_only_nw_unlocked():
     assert zone_assignment(
         units, tasks, homes, lambda x, y: "NW", zone_penalty=6, shed_penalty=4
     ) == hungarian_assignment(units, tasks)
+
+
+def test_spatial_crop_bias_is_consumed_after_herd_target_is_reached():
+    state = _state([{}, {}])
+    state.farm["unlocked_quadrants"] = ["NW", "NE", "SW"]
+    state.farm["tiles"][0][0] = {
+        "kind": "PASTURE", "animal": "COW", "yield_units": 0,
+        "fed_today": True, "cared_today": True,
+        "fertilizer_available": False, "consecutive_unfed": 0,
+    }
+    plan = {
+        "enable_animals": True, "animal_target": 1,
+        "plant_caps": {"STRAWBERRY": 3}, "max_planted": 3,
+        "staged_cap2": True, "buy_land_target": 2,
+        "plant_priority": ["STRAWBERRY"], "spatial_cluster": True,
+        "plant_quadrants": {"STRAWBERRY": ["SW", "NE", "NW"]},
+    }
+    budget = _plant_budget(state)
+    budget["seeds"]["STRAWBERRY"] = 3
+    tasks = _routing_tasks(state, plan, budget)
+    free = [task for task in tasks if task["kind"] == "free"]
+    assert free
+    sw_bias = min(task["bias"] for task in free
+                  if state.quadrant_of(*task["target"]) == "SW")
+    nw_bias = min(task["bias"] for task in free
+                  if state.quadrant_of(*task["target"]) == "NW")
+    assert sw_bias < nw_bias
 
 
 def test_colocated_units_do_not_duplicate_an_in_place_harvest():

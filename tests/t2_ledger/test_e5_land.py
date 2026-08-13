@@ -72,6 +72,7 @@ from src.agent.constants import TILES_PER_QUADRANT
 from src.agent.constants import WORKING_CAPITAL
 from src.agent.planner_day import (
     decide as planner_decide, LAND_CASH_RESERVE, _plant_deadline,
+    _staged_land_target,
 )
 from src.agent.market_planner import build_market_orders
 from src.agent.state_parser import GameState
@@ -119,3 +120,22 @@ def test_plant_deadlines_leave_day_29_for_liquidation():
     assert _plant_deadline("MELON") == 18
     assert _plant_deadline("TOMATO") == 20
     assert _plant_deadline("STRAWBERRY") == 18
+
+
+def test_staged_land_cadence_translates_total_quadrants_to_paid_targets():
+    state = _fake_state(step=0, money=20000)
+    params = {
+        "first_land_day": 6, "second_land_day": 10,
+        "first_land_min_herd": 5, "second_land_min_herd": 10,
+    }
+    state.day = 5
+    state.farm["tiles"] = [[None] * 10 for _ in range(10)]
+    for i in range(10):
+        state.farm["tiles"][i // 5][i % 5] = {
+            "kind": "PASTURE", "animal": "COW"
+        }
+    assert _staged_land_target(state, params) == 0
+    state.day = 6
+    assert _staged_land_target(state, params) == 1
+    state.day = 10
+    assert _staged_land_target(state, params) == 2

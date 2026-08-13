@@ -542,7 +542,14 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
     if preferred_task is not None:
         candidate = preferred_task["target"]
         kind = preferred_task.get("kind")
-        if candidate not in claimed and (kind != "free" or under_cap):
+        if (kind == "free" and plan.get("spatial_cluster")
+                and preferred_task.get("crop") != _crop_to_plant(state, plan, budget)):
+            # Tasks are extracted once per turn, while the shared planting
+            # budget advances after each unit. Do not plant the next crop in
+            # the previous crop's cluster when a cap boundary is crossed.
+            candidate = None
+        if (candidate is not None and candidate not in claimed
+                and (kind != "free" or under_cap)):
             target = candidate
     if target is None:
         target = _nearest_task(pos, state, plan, claimed, under_cap, unit_idx)
@@ -561,10 +568,11 @@ def _routing_tasks(state, plan, budget):
     all_units = set(range(len(units)))
     under_cap = _under_planted_capacity(state, plan, budget)
 
-    def add(target, rank, kind, compatible=None):
+    def add(target, rank, kind, compatible=None, bias=0):
         compatible = all_units if compatible is None else set(compatible)
         if compatible:
             tasks.append({"target": target, "rank": rank, "kind": kind,
+                          "bias": int(bias),
                           "compatible": compatible})
 
     free = []
@@ -633,14 +641,44 @@ def _routing_tasks(state, plan, budget):
         elif tile.get("fertilizer_available", False):
             add(pos, 3, "fertilizer")
 
+    add_crop_free = False
     if plan.get("enable_animals"):
         target = int(plan.get("animal_target", 5))
         if len(structures) < target and state.day >= 1:
             for pos in free:
                 add(pos, 1, "build")
-    elif under_cap:
+        else:
+            # Preserve the production cap1 scheduler byte-for-byte. Animal
+            # plans historically fall through to _nearest_task for crop fill;
+            # only the staged spatial experiment needs explicit biased free
+            # tasks in the Hungarian matrix.
+            add_crop_free = under_cap and bool(plan.get("spatial_cluster"))
+    else:
+        add_crop_free = under_cap
+    if add_crop_free:
+        crop = _crop_to_plant(state, plan, budget)
+        zones = (plan.get("plant_quadrants", {}).get(crop, [])
+                 if plan.get("spatial_cluster") else [])
+        existing = []
+        if crop:
+            for y, row in enumerate(state.farm.get("tiles", [])):
+                for x, tile in enumerate(row):
+                    if (_is_plant(tile) and tile.get("crop") == crop):
+                        existing.append((x, y))
         for pos in free:
-            add(pos, 3, "free")
+            bias = 0
+            if zones:
+                quad = state.quadrant_of(*pos)
+                bias += 12 * (zones.index(quad) if quad in zones else len(zones))
+                same_quad = [p for p in existing
+                             if state.quadrant_of(*p) == quad]
+                if same_quad:
+                    bias += min(abs(pos[0] - x) + abs(pos[1] - y)
+                                for x, y in same_quad)
+                else:
+                    bias += (pos[0] % 5) + (pos[1] % 5)
+            add(pos, 3, "free", bias=bias)
+            tasks[-1]["crop"] = crop
 
     shed_targets = state.shed_access_tiles()
     if needs_wheat:

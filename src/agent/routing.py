@@ -19,6 +19,7 @@ def task_cost(unit_index, position, task):
         return INCOMPATIBLE_COST
     tx, ty = task["target"]
     return (int(task.get("rank", 0)) * PRIORITY_SCALE
+            + int(task.get("bias", 0))
             + abs(position[0] - tx) + abs(position[1] - ty))
 
 
@@ -61,6 +62,7 @@ def zone_task_cost(unit_index, position, task, home_quadrants, quadrant_of,
         return INCOMPATIBLE_COST
     tx, ty = task["target"]
     base = (int(task.get("rank", 0)) * PRIORITY_SCALE
+            + int(task.get("bias", 0))
             + abs(position[0] - tx) + abs(position[1] - ty))
     tq = quadrant_of(tx, ty)
     hq = home_quadrants[unit_index]

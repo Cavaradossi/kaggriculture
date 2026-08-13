@@ -82,6 +82,17 @@ PARAM_DEFAULTS = {
         # and one extra land when affordable.
         "lag_frac_risk": -0.10,
     },
+    L_STAGED_CAP2: {
+        "first_land_day": 6,
+        "second_land_day": 10,
+        "first_land_min_herd": 5,
+        "second_land_min_herd": 10,
+        "expansion_hands": 12,
+        "strawberry_pre_cap": 6,
+        "strawberry_open_cap": 12,
+        "strawberry_full_cap": 18,
+        "spatial_cluster": True,
+    },
     # ROUTE-ZONE-001: cross-turn quadrant zones + shed-entry affinity. OFF by
     # default; promoted only after the pool gate shows reward + work_share
     # improvement WITHOUT a move_share regression (Manhattan drop alone is not
