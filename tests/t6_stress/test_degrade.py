@@ -553,9 +553,9 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 #   results in both seat orientations, so the effective independent sample is
 #   nearer 12 than 24. This is a real but SMALL edge -- do not treat it as
 #   settled headroom, and re-measure it if the crop mix moves again.
-# TOP1-JOINT-001 production re-pin: staged cap2 + conditional mixed herd.
-# Strict file gate vs online anchor 55471421: 7/8 independent seed clusters.
-HEALTHY_SEED0_REWARD = 121173.0
+# TOP1-CAP2-001 production re-pin: conditional mixed herd, capped at three
+# total quadrants. Strict file gate vs online anchor 55471421: 8/8 clusters.
+HEALTHY_SEED0_REWARD = 131569.0
 
 
 def test_degrade_is_inert_on_a_healthy_episode():

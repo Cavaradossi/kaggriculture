@@ -46,6 +46,11 @@ VARIANTS = {
         "spatial_cluster": False, "cohort_control": False,
         "feed_pickup_batch": 3,
     },
+    "top_joint_cap2": {
+        "max_paid_land": 2, "shop_animal_mix": True,
+        "spatial_cluster": False, "cohort_control": False,
+        "feed_pickup_batch": 2,
+    },
     "top_joint_spatial": {
         "max_paid_land": 3, "shop_animal_mix": True,
         "spatial_cluster": True, "cohort_control": False,

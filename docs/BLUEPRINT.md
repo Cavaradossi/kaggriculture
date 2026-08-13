@@ -711,3 +711,20 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
 - “首块土地 day5”参数消融与基线 5 seeds 的 reward、quadrant day、动作统计逐项完全一致；
   首块土地仍在 day8，说明约束是现金 reserve 而非 calendar gate。该无行为差异变体不保留、
   不门禁、不提交。下一轮若研究早扩地，必须改变前五日资本配置，而不是继续提前日期参数。
+
+### 16.17 TOP1-CAP2-001：移除迟到第四象限（2026-08-13）
+
+- `55475042` 的 3 局线上 replay 已同步，其中 1 局 validation 自博弈、2 局 public；公开局
+  `1W/1L`，我方余额 `115396/72968`，所有状态 DONE。候选并非运行崩溃，而是绝对生产提升
+  未稳定转化为 field 胜率。锚点 `55471421` catalog 有 38 局，mean balance `80355`、win rate
+  `56.8%`；联合版当前 mean `94182`、win rate `50%`，样本对手强度不同，均值不可直接比较。
+- replay 的可行动偏差：我方首块土地固定 day8，第二块 day11，第四象限迟至 day15/day18；
+  validation 自博弈甚至只完成 3 象限。第四象限投入发生太晚，资本和维护成本缺少回收窗口。
+- 单变量消融将 `max_paid_land 3 -> 2`，保留 mixed herd、crew12、作物 caps、feed batch2 和所有
+  runtime gates。固定 hash、PASS seeds 0..4：4 象限版 mean/min=`133723.6/121173`，3 象限版
+  `142005.8/131569`，分别改善 `+8282.2/+10396`；平均 quadrants `3.6 -> 3.0`。
+- 对线上锚点 `55471421`，seeds 3..10 双座位严格 file gate：16 局 **`16W/0D/0L`**，
+  8 个独立 cluster 全胜，Wilson95%=`[0.676,1.000]`，mean/min=`93581.2/61749`，0 crash，
+  VERDICT=`STRICTLY_BETTER`。相较 TOP1-JOINT-001 的 `7/8`，信号和下界都改善。
+- 处置：`max_paid_land=2` 晋级为 TOP1-CAP2-001 challenger；先完成测试/打包/Git，再使用倒数
+  第二个当日额度。latest-2 必须保留 `55475147` 锚点恢复版，最后一个额度只用于线上回归恢复。
