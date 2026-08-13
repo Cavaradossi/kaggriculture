@@ -173,8 +173,9 @@ opponent_tracker / e6_consumer / market_impact / meta_controller  # L2/L3/L4 战
 
 **判定与处置**：联合 challenger（staged_cap2 + 草莓 6→12→18 + 空间聚类 + 12-hand crew）在配对胜率上
 **显著劣于** cap1 冠军 `55455634`：8 个独立 seed cluster 全负（0/8），Wilson 上界 0.324 < 0.5。
-这与 BLUEPRINT §16.6 复核结论一致——「扩地本身对精英对手中性偏负，须补齐 ROUTE-ZONE-001
-+ crew 缩放 + cohort + 维护预算 + 运行时 cap1 fallback 才能转盈」；单因子筛选里它只赢 `pass`（133k vs 123k），
+这与 BLUEPRINT §16.6 复核结论一致——「扩地本身对精英对手中性偏负，须补齐 crew 缩放、cohort、维护预算
+和运行时 cap1 fallback 后再复验」；ROUTE-ZONE-001 已完成独立实验但未达 throughput 目标，继续保持 OFF，
+不能把它列为联合方案的必需组件。单因子筛选里它只赢 `pass`（133k vs 123k），
 但 `pass` 远弱于真实冠军，不能作为晋级证据（D12 治理教训：门禁≠LB，须以真实对手胜率为据）。
 ⇒ 按 G4 晋级纪律，**联合 challenger 不晋级、不打包、不提交**；生产 `staged_cap2` 维持 `false`（已 `git checkout` 还原，未污染默认值）。下一轮若再攻 throughput 缺口，应从「种植簇空间布局」或 E5 联合 option 的其余未实现组件切入，且须以独立 seed cluster + champion 双座位门禁复验。
 
