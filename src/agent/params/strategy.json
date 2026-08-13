@@ -7,7 +7,8 @@
     "staged_cap2": true,
     "spatial_cluster": false,
     "terminal_crew": false,
-    "behavioral_search": false
+    "behavioral_search": false,
+    "planner_behavior": false
   },
   "params": {
     "market_impact": {
@@ -62,6 +63,15 @@
       "early_wheat_day": 3,
       "large_herd_rebalance": false,
       "large_herd_threshold": 12
+    },
+    "planner_behavior": {
+      "route_animal_care": false,
+      "route_animal_care_day": 3,
+      "early_wheat_priority": false,
+      "early_wheat_day": 3,
+      "large_herd_redirect": false,
+      "large_herd_threshold": 12,
+      "large_herd_crop_factor": 0.5
     },
     "route_zone": {
       "zone_penalty": 6,

@@ -672,7 +672,8 @@ def _routing_tasks(state, plan, budget, behavior=None):
             # P0 axis 1 (open_care): elevate CARE above bootstrap planting on the
             # opening days so the animal is tended like the winner does. Guarded
             # by the behavioral_search layer; rank 2 otherwise (unchanged).
-            care_rank = 0 if (behavior and behavior.get("open_care")) else 2
+            care_rank = 0 if ((behavior and behavior.get("open_care"))
+                              or plan.get("route_animal_care")) else 2
             add(pos, care_rank, "care")
         elif tile.get("fertilizer_available", False):
             add(pos, 3, "fertilizer")
@@ -859,9 +860,10 @@ def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1, behavior=None
         # WHEAT product instead of only collecting fertilizer. Swap the
         # COLLECT_FERTILIZER action for BUY_PRODUCT WHEAT when the shed still has
         # room. Guarded by the behavioral_search layer; unchanged otherwise.
-        if (behavior and behavior.get("early_wheat")
-                and state.shed().get("WHEAT", 0) > 0
-                and sum(int(v) for v in state.shed().values()) < SHED_CAPACITY):
+        if ((behavior and behavior.get("early_wheat"))
+                or plan.get("early_wheat_topup")) and \
+                state.shed().get("WHEAT", 0) > 0 and \
+                sum(int(v) for v in state.shed().values()) < SHED_CAPACITY:
             return ["BUY_PRODUCT", "WHEAT", 1]
         return ["COLLECT_FERTILIZER"]
     return None

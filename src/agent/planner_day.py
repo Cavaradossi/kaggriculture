@@ -491,6 +491,48 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "animal_mix": animal_mix,
         "opening_book": FERTILIZER_BOOTSTRAP["opening_book"] if bootstrap_animals else None,
     }
+    # P5 (post-P4, BLUEPRINT 16.19.10): the 3 graph-mined divergences are REAL
+    # (state-controlled re-mine 6/6 persist), but the cause is day-level planner
+    # resource allocation, not turn-scheduler task rank. So these corrections are
+    # planner-authored flags consumed by scheduler_turn.py -- the DEFAULT (layer
+    # OFF) leaves `plan` untouched, so behaviour is byte-identical to production.
+    if _strategy.is_enabled(_strategy.L_PLANNER_BEHAVIOR):
+        pb = _strategy.params(_strategy.L_PLANNER_BEHAVIOR)
+        herd_n = len(state.animal_structures())
+        # Axis 1 -- early tend existing animals: signal the scheduler to route
+        # idle/available units to uncared animals (CARE) at highest priority.
+        # CRITICAL coupling (found via P5 diagnostic): the scheduler's branch order
+        # is fed -> care, so an UNFED animal only ever gets a FEED task, and FEED
+        # only fires if a unit / the shed has WHEAT. Without wheat procurement
+        # the animal stays unfed and no CARE task is ever generated -- which is
+        # exactly why P0's care-rank tweak was a no-op. So enabling route_animal_care
+        # ALSO forces the wheat top-up (Axis 2's signal) so animals get fed -> cared.
+        if (bool(pb.get("route_animal_care", False))
+                and state.day <= int(pb.get("route_animal_care_day", 3))):
+            plan["route_animal_care"] = True
+            plan["early_wheat_topup"] = True
+        # Axis 2 -- early WHEAT procurement: raise WHEAT in seed/plant priority
+        # so the opening allocates to wheat alongside the cash crops.
+        if (bool(pb.get("early_wheat_priority", False))
+                and state.day <= int(pb.get("early_wheat_day", 3))):
+            for _prio in ("plant_priority", "seed_priority"):
+                if "WHEAT" in plan[_prio]:
+                    plan[_prio].remove("WHEAT")
+                    plan[_prio].insert(0, "WHEAT")
+            plan["early_wheat_topup"] = True
+        # Axis 3 -- large-herd midgame: shrink cash-crop expansion and stop
+        # selling FERTILIZER so labour redirects to HARVEST/WATER/wheat-upkeep
+        # (the winner's behaviour at herd>=threshold).
+        if (bool(pb.get("large_herd_redirect", False))
+                and herd_n >= int(pb.get("large_herd_threshold", 12))):
+            factor = float(pb.get("large_herd_crop_factor", 0.5))
+            plan["plant_caps"]["STRAWBERRY"] = int(
+                plan["plant_caps"].get("STRAWBERRY", 0) * factor)
+            plan["plant_caps"]["MELON"] = int(
+                plan["plant_caps"].get("MELON", 0) * factor)
+            if "FERTILIZER" in plan["sell_products"]:
+                plan["sell_products"] = [
+                    p for p in plan["sell_products"] if p != "FERTILIZER"]
     # L3 is controlled only by params/strategy.json. Offline A/B tools use the
     # explicit strategy.temporary_overrides context instead of a second flag.
     if e6_consumer.is_enabled() and opp_intervals:

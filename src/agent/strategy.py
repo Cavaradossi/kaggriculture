@@ -43,9 +43,11 @@ L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
 # The DEFAULT (layer OFF) must remain byte-identical to production -- every
 # override in scheduler_turn.py is guarded by `if behavior[...]`.
 L_BEHAVIORAL_SEARCH = "behavioral_search"
+L_PLANNER_BEHAVIOR = "planner_behavior"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
-              L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_BEHAVIORAL_SEARCH)
+              L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_BEHAVIORAL_SEARCH,
+              L_PLANNER_BEHAVIOR)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -55,6 +57,7 @@ DEFAULTS = {
     L_SPATIAL_CLUSTER: False,
     L_TERMINAL_CREW: False,
     L_BEHAVIORAL_SEARCH: False,
+    L_PLANNER_BEHAVIOR: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -143,6 +146,27 @@ PARAM_DEFAULTS = {
         # upkeep + WATER when the herd is large.
         "large_herd_rebalance": False,
         "large_herd_threshold": 12,
+    },
+    # P5 (post-P4, BLUEPRINT 16.19.10): the 3 graph-mined divergences are REAL
+    # (state-controlled re-mine 6/6 persist), but the cause is day-level planner
+    # resource allocation, not turn-scheduler task rank (that is why P0's
+    # behavioral_search knobs were no-ops). These planner-authored flags are
+    # consumed by scheduler_turn.py under the same guard pattern. ALL OFF; the
+    # DEFAULT (layer OFF) must stay byte-identical to production.
+    L_PLANNER_BEHAVIOR: {
+        # Axis 1 -- early tend existing animals: route idle/available units to
+        # uncared animals (CARE) at highest priority on opening days.
+        "route_animal_care": False,
+        "route_animal_care_day": 3,
+        # Axis 2 -- early WHEAT procurement: raise WHEAT in seed/plant priority
+        # and let a hungry in-place animal top up the shed via BUY_PRODUCT WHEAT.
+        "early_wheat_priority": False,
+        "early_wheat_day": 3,
+        # Axis 3 -- large-herd midgame: shrink cash-crop expansion and stop
+        # selling FERTILIZER so labour redirects to HARVEST/WATER/wheat-upkeep.
+        "large_herd_redirect": False,
+        "large_herd_threshold": 12,
+        "large_herd_crop_factor": 0.5,
     },
     # ROUTE-ZONE-001: cross-turn quadrant zones + shed-entry affinity. OFF by
     # default; promoted only after the pool gate shows reward + work_share
