@@ -825,21 +825,22 @@ min `44,858`、0 崩溃，判定 `STRICTLY_BETTER`。对 PASS seed0 为 `101,457
 ### 8.6 中段 yarn 群规模（2026-08-13）
 
 生产 `yarn_branch_animals=18` 在 yarn 店解锁后把占用动物推到约 17–19 只，高于榜首约 13–14。
-用 `GameState.animal_structures()`（COOP/PASTURE）+ `tile["animal"]` 占用数、vs PASS、seeds 0–11
-重测后：占用数确实随参数变化（12→13.00 / 14→14.00 / 16→15.50 / 18→17.17），旧 herd 恒为 0 的
-度量已排除。18→12 的 vs-PASS mean/min 为 `132625/112461` vs `130864/103061`（+1761 / +9400），
-但 3/12 seed（1/2/9）回归超过 2%，全 seed `min≥0.98×基线` 失败。更小 herd 不是可单独晋级的无条件
-杠杆；只作为中段联合搜索的一维。空棚使 `animal_structures()` 始终 ≥14，比较榜首头数须看占用数。
-证据：`replay_catalog/references/herd_lever.json` / BLUEPRINT §16.18.1。
+用 `GameState.animal_structures()`（COOP/PASTURE）+ `tile["animal"]` 占用数、vs PASS、screen 0–11
+与 held-out 12–23 重测后：占用数在 yarn 店解锁时随参数变化（screen 12→13.00 / 18→17.17），
+未解锁则与 18 逐字节相同。18→12 的 vs-PASS mean/min 两段都升（screen +1761/+9400，held-out +2349/+10775），
+但 screen {1,2,9} 与 held-out {17,18} 破 0.98。Held-out H2H vs 生产：4W/7D/1L，Wilson ci_low=0.354，
+mean/min 93879/48636 vs 88477/46268，INCONCLUSIVE，不得晋级。空棚使 structures 始终 ≥14，比较榜首头数须看占用数。
+证据：`replay_catalog/references/herd_lever.json` / `herd_g2_heldout.json` / BLUEPRINT §16.18.1 / §16.19.8。
 
 ### 8.7 中段静态战略网格（2026-08-13）
 
 在 §16.19.4.3 的 10-worker 预算内，对 `yarn / 扩地日 / crew / 草莓 cap` 做 32 点联合网格
-（`tools/midgame_search.py`，seeds 0–11 vs PASS + frozen-pool stage2）。全 seed `min≥0.98×基线`
-只放过一个与生产余额向量相同的 `first_land_day=8` 别名；stage2 `STRICTLY_BETTER=0`。
-`yarn=12` 仍是唯一 vs-PASS mean 正方向（+1761），但不稳健。结论：当前生产静态旋钮已在该邻域
+（`tools/midgame_search.py`，screen 0–11 与 held-out 12–23 vs PASS + frozen-pool stage2 + yarn=12
+对生产 H2H）。两段全 seed `min≥0.98×基线` 都只放过 `first_land_day=8` 余额别名；stage2 与 H2H 均
+`STRICTLY_BETTER=0`。`yarn=12` 仍是唯一 vs-PASS mean 正方向，但不稳健。结论：当前生产静态旋钮已在该邻域
 的稳健门禁下局部最优；蒸馏对象不应是另一组无条件参数，而是 yarn/脆弱局上的条件规则。
-证据：`replay_catalog/references/midgame_search.json` / `midgame_stage2.json` / BLUEPRINT §16.19.7。
+证据：`replay_catalog/references/midgame_search.json` / `midgame_search_heldout.json` /
+`midgame_stage2.json` / `herd_g2_heldout.json` / BLUEPRINT §16.19.7 / §16.19.8。
 
 ## 附录 A：L1 参考策略
 

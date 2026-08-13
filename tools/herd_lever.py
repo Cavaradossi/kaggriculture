@@ -138,6 +138,10 @@ def _summarize(rows, baseline_by_seed=None):
         "n_seeds_ge_0_98_baseline": (
             None if per_seed_ok is None else sum(per_seed_ok)
         ),
+        "failed_seeds": (
+            None if per_seed_ok is None else
+            [r["seed"] for r, ok in zip(rows, per_seed_ok) if not ok]
+        ),
         "rewards": [round(x, 1) for x in rewards],
         "structures": structs,
         "occupied": occ,
@@ -145,22 +149,51 @@ def _summarize(rows, baseline_by_seed=None):
     }
 
 
+def _g1_table(by_yarn, seeds, yarn_vals):
+    """Per-seed herd↔balance table (G1 intervention evidence)."""
+    out = []
+    for seed in seeds:
+        rec = {"seed": seed}
+        for n in yarn_vals:
+            row = next(r for r in by_yarn[n] if r["seed"] == seed)
+            rec["y%d_structures" % n] = row["herd_structures"]
+            rec["y%d_occupied" % n] = row["herd_occupied"]
+            rec["y%d_balance" % n] = round(row["reward"], 1)
+            rec["y%d_yarn_store" % n] = row["yarn_store"]
+        rec["structures_moved"] = (
+            rec["y%d_structures" % yarn_vals[0]]
+            != rec["y%d_structures" % yarn_vals[-1]]
+        )
+        rec["occupied_moved"] = (
+            rec["y%d_occupied" % yarn_vals[0]]
+            != rec["y%d_occupied" % yarn_vals[-1]]
+        )
+        out.append(rec)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seeds", default="0,1,2,3,4,5,6,7,8,9,10,11")
+    ap.add_argument("--seeds", default="0,1,2,3,4,5,6,7,8,9,10,11",
+                    help="screen seeds")
+    ap.add_argument("--held-out-seeds", default="",
+                    help="held-out seeds, summarized separately vs own baseline")
     ap.add_argument("--yarn", default="12,14,16,18")
     ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--output",
                     default="replay_catalog/references/herd_lever.json")
     args = ap.parse_args()
     os.chdir(ROOT)
-    seeds = [int(s) for s in args.seeds.split(",") if s != ""]
+    screen_seeds = [int(s) for s in args.seeds.split(",") if s != ""]
+    held_seeds = [int(s) for s in args.held_out_seeds.split(",") if s != ""]
     yarn_vals = [int(s) for s in args.yarn.split(",") if s != ""]
-    jobs = [(seed, yarn_n) for yarn_n in yarn_vals for seed in seeds]
+    all_seeds = list(dict.fromkeys(screen_seeds + held_seeds))
+    jobs = [(seed, yarn_n) for yarn_n in yarn_vals for seed in all_seeds]
     method = _start_method()
     workers = max(1, min(args.workers, len(jobs)))
     print(f"jobs={len(jobs)} workers={workers} start={method} "
-          f"yarn={yarn_vals} seeds={seeds}", flush=True)
+          f"yarn={yarn_vals} screen={screen_seeds} held_out={held_seeds}",
+          flush=True)
     t0 = time.time()
     if workers == 1:
         _init()
@@ -173,42 +206,56 @@ def main():
     print(f"finished {len(results)} games in {dt:.1f}s "
           f"({len(results) / dt:.2f} g/s)", flush=True)
 
-    by_yarn = {n: [] for n in yarn_vals}
-    for row in results:
-        by_yarn[row["yarn_branch_animals"]].append(row)
-    for n in yarn_vals:
-        by_yarn[n].sort(key=lambda r: r["seed"])
+    def _pack(seed_list, label):
+        by_yarn = {n: [] for n in yarn_vals}
+        for row in results:
+            if row["seed"] in seed_list:
+                by_yarn[row["yarn_branch_animals"]].append(row)
+        for n in yarn_vals:
+            by_yarn[n].sort(key=lambda r: r["seed"])
+        baseline_n = 18 if 18 in by_yarn else yarn_vals[-1]
+        baseline_by_seed = {r["seed"]: r["reward"] for r in by_yarn[baseline_n]}
+        summaries = {str(n): _summarize(by_yarn[n], baseline_by_seed)
+                     for n in yarn_vals}
+        print(f"== {label} seeds={seed_list} ==")
+        print(f"{'yarn':>6} {'mean_bal':>10} {'min_bal':>10} {'dmean':>8} "
+              f"{'mean_st':>8} {'mean_occ':>8} {'yarn%':>6} {'min>=0.98':>10}")
+        base_mean = summaries[str(baseline_n)]["mean_reward"]
+        for n in yarn_vals:
+            s = summaries[str(n)]
+            dmean = s["mean_reward"] - base_mean
+            gate = s["per_seed_ge_0_98_baseline"]
+            print(f"{n:>6} {s['mean_reward']:>10.0f} {s['min_reward']:>10.0f} "
+                  f"{dmean:>+8.0f} {s['mean_structures']:>8.2f} "
+                  f"{s['mean_occupied']:>8.2f} {100 * s['yarn_frac']:>5.0f}% "
+                  f"{str(gate):>10} fail={s['failed_seeds']}")
+        return {
+            "seeds": seed_list,
+            "baseline_yarn_branch_animals": baseline_n,
+            "g1_table": _g1_table(by_yarn, seed_list, yarn_vals),
+            "summaries": summaries,
+        }
 
-    baseline_n = 18 if 18 in by_yarn else yarn_vals[-1]
-    baseline_by_seed = {r["seed"]: r["reward"] for r in by_yarn[baseline_n]}
-    summaries = {str(n): _summarize(by_yarn[n], baseline_by_seed)
-                 for n in yarn_vals}
-    print(f"{'yarn':>6} {'mean_bal':>10} {'min_bal':>10} {'dmean':>8} "
-          f"{'mean_st':>8} {'mean_occ':>8} {'yarn%':>6} {'min>=0.98':>10}")
-    base_mean = summaries[str(baseline_n)]["mean_reward"]
-    for n in yarn_vals:
-        s = summaries[str(n)]
-        dmean = s["mean_reward"] - base_mean
-        gate = s["per_seed_ge_0_98_baseline"]
-        print(f"{n:>6} {s['mean_reward']:>10.0f} {s['min_reward']:>10.0f} "
-              f"{dmean:>+8.0f} {s['mean_structures']:>8.2f} "
-              f"{s['mean_occupied']:>8.2f} {100 * s['yarn_frac']:>5.0f}% "
-              f"{str(gate):>10}")
-
+    screen = _pack(screen_seeds, "screen")
+    held = _pack(held_seeds, "held_out") if held_seeds else None
     payload = {
         "opponent": "pass",
-        "seeds": seeds,
         "yarn_grid": yarn_vals,
-        "baseline_yarn_branch_animals": baseline_n,
         "workers": workers,
         "start_method": method,
         "seconds": round(dt, 2),
-        "summaries": summaries,
+        "metric": (
+            "GameState.animal_structures() counts COOP/PASTURE tiles; "
+            "herd_occupied counts those with tile['animal'] set"
+        ),
+        "screen": screen,
+        "held_out": held,
         "note": (
             "Primary herd metric is GameState.animal_structures() "
             "(COOP/PASTURE tiles). herd_occupied counts tiles with animal set. "
             "yarn_branch_animals only binds after day 12 on the yarn shop "
-            "branch; day 11 still targets 14, and targets never shrink."
+            "branch; day 11 still targets 14, and targets never shrink. "
+            "Screen and held-out each pair against yarn=18 on the SAME seed list."
         ),
     }
     os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)

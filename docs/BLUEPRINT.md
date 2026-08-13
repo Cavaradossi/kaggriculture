@@ -748,19 +748,59 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
 - **验证（RETIRED 扫描器，2026-08-13）**：原 `tools/herd_sweep.py`（bg `TljjLi`）/`tools/param_search.py`（`V4tl0T`）
   已销毁（§16.19.5）：TljjLi 读错 observation 字段致 herd 恒为 0。**不得重建那些工具**。
 - **正确度量重测（2026-08-13）**：新工具 `tools/herd_lever.py`，`GameState.animal_structures()` 数 COOP/PASTURE，
-  同时记 `tile["animal"]` 占用数；vs PASS，seeds 0–11，10 workers。证据
-  `replay_catalog/references/herd_lever.json`。`YARN_STORE` 仅 9/12 seed 解锁（其余 3 个 seed 走 cow=14，
-  四档 `yarn_branch_animals` 余额逐字节相同）。yarn 分支上占用数随参数变化，**不再是 0**：
-  | yarn | mean | min | dmean vs18 | mean occupied | mean structures | 全 seed ≥0.98×18 |
-  | 12 | 132625 | 112461 | **+1761** | 13.00 | 14.08 | 9/12 FAIL |
-  | 14 | 130772 | 112785 | −92 | 14.00 | 14.08 | 9/12 FAIL |
-  | 16 | 130428 | 106488 | −436 | 15.50 | 15.58 | 9/12 FAIL |
-  | 18 | 130864 | 103061 | 0 | 17.17 | 17.50 | 12/12（自身） |
+  同时记 `tile["animal"]` 占用数。Screen seeds 0–11，**held-out 12–23**，vs PASS，10 workers。
+  证据 `replay_catalog/references/herd_lever.json`。
+  Screen：`YARN_STORE` 9/12 解锁。Held-out：6/12 解锁。未解锁时四档余额/占用**逐字节相同**（cow=14 分支）。
+
+| split | yarn | mean | min | dmean vs18 | occ | st | 全 seed ≥0.98×18 |
+|---|---|---|---|---|---|---|---|
+| screen 0–11 | 12 | 132625 | 112461 | **+1761** | 13.00 | 14.08 | 9/12 FAIL {1,2,9} |
+| screen 0–11 | 14 | 130772 | 112785 | −92 | 14.00 | 14.08 | 9/12 FAIL {1,2,9} |
+| screen 0–11 | 16 | 130428 | 106488 | −436 | 15.50 | 15.58 | 9/12 FAIL {1,2,9} |
+| screen 0–11 | 18 | 130864 | 103061 | 0 | 17.17 | 17.50 | 12/12 |
+| held-out 12–23 | 12 | 127603 | 105024 | **+2349** | 13.50 | 14.08 | 10/12 FAIL {17,18} |
+| held-out 12–23 | 14 | 125762 | 105024 | +508 | 13.92 | 14.08 | 10/12 FAIL {17,18} |
+| held-out 12–23 | 16 | 126462 | 94099 | +1208 | 15.00 | 15.00 | 12/12 PASS* |
+| held-out 12–23 | 18 | 125254 | 94249 | 0 | 16.00 | 16.42 | 12/12 |
+
+\*yarn=16 held-out 过 per-seed 0.98，但 min 94099 < 18 的 94249（G2 的 min 不退化也会挡），且 screen 失败。**两段交集只有生产 18**。
+- **G1 终局对照（同 seed yarn=12 vs 18；occ=占用 / st=animal_structures / Y=YARN_STORE）**：
+  旋钮只在 yarn 店解锁时动（screen 9/12、held-out 6/12）。未解锁则 occ/st/bal 与 18 相同。
+
+| split | seed | Y | occ12 | occ18 | st12 | st18 | bal12 | bal18 |
+|---|---|---|---|---|---|---|---|---|
+| screen | 0 | Y | 13 | 18 | 14 | 19 | 141687 | 131569 |
+| screen | 1 | Y | 13 | 18 | 14 | 18 | 160233 | 164051 |
+| screen | 2 | Y | 13 | 18 | 14 | 19 | 137526 | 143857 |
+| screen | 3 | N | 14 | 14 | 14 | 14 | 132352 | 132352 |
+| screen | 4 | N | 14 | 14 | 15 | 15 | 138200 | 138200 |
+| screen | 5 | Y | 12 | 18 | 14 | 18 | 119319 | 117859 |
+| screen | 6 | Y | 13 | 18 | 14 | 19 | 138717 | 134128 |
+| screen | 7 | N | 14 | 14 | 14 | 14 | 124421 | 124421 |
+| screen | 8 | Y | 14 | 18 | 14 | 18 | 131771 | 126274 |
+| screen | 9 | Y | 12 | 19 | 14 | 19 | 112461 | 120585 |
+| screen | 10 | Y | 12 | 19 | 14 | 19 | 115535 | 103061 |
+| screen | 11 | Y | 12 | 18 | 14 | 18 | 139282 | 134011 |
+| held-out | 12 | N | 14 | 14 | 14 | 14 | 130861 | 130861 |
+| held-out | 13 | N | 14 | 14 | 14 | 14 | 105024 | 105024 |
+| held-out | 14 | N | 14 | 14 | 14 | 14 | 118991 | 118991 |
+| held-out | 15 | Y | 13 | 18 | 14 | 19 | 154508 | 150896 |
+| held-out | 16 | Y | 13 | 18 | 14 | 19 | 109386 | 94249 |
+| held-out | 17 | Y | 13 | 18 | 14 | 19 | 139221 | 143754 |
+| held-out | 18 | Y | 13 | 18 | 14 | 19 | 143129 | 146481 |
+| held-out | 19 | N | 14 | 14 | 14 | 14 | 122040 | 122040 |
+| held-out | 20 | N | 14 | 14 | 14 | 14 | 110138 | 110138 |
+| held-out | 21 | N | 14 | 14 | 14 | 14 | 122241 | 122241 |
+| held-out | 22 | Y | 13 | 18 | 15 | 19 | 141164 | 141729 |
+| held-out | 23 | Y | 13 | 18 | 14 | 18 | 134528 | 116644 |
+- **G2 held-out H2H**（yarn=12 vs 生产 `main.py` IsolatedFileAgent，seeds 12–23 双座位）：
+  4W/7D/1L，paired=0.625，Wilson95% **ci_low=0.354**（≤0.5），mean **93879** vs 基线 88477，
+  min **48636** vs 46268，0 crash，verdict=**INCONCLUSIVE**。公开 LB **未测**（未提交）。
+  证据 `replay_catalog/references/herd_g2_heldout.json`。
 - **绑定细节**：`yarn=12` 并不能把终局占用钉在 12——day 11 仍 target 14 且目标只增不减，yarn seed 占用 12–13，
   cow seed 占用 14。`animal_structures()` 始终 ≥14（含空棚），**占用数才对应“榜首 13–14 只”**。
-- **结论**：更小 herd **不是无条件正杠杆**。18→12 提高 vs-PASS mean/min，但 seeds 1/2/9 回归超过 2%
-  （−3.8k/−6.3k/−8.1k），全 seed `min≥0.98×基线` 门禁失败，不得晋级。假设从 OPEN 改为：**均值方向支持、
-  稳健性不支持**。yarn∈{12,18} 保留为中段搜索的一维，不单独改生产默认 18。
+- **结论**：更小 herd **不是无条件正杠杆**。vs-PASS mean/min 在 screen 与 held-out 都升，但脆弱 seed
+  在两段都存在（{1,2,9} / {17,18}），G2 Wilson 达不到 `ci_low>0.5`，不得晋级。
 - **晋级门槛**：仅当 `STRICTLY_BETTER`（Wilson `ci_low>0.5` 且 mean/min 不回退）**且** 公开 LB 不回退
   （D12：门禁≠LB）才晋级 / 打包 / 提交；经 `tools/stage2_verify.py`（`--mode live` 或 `--mode pool`）复核。
 
@@ -895,9 +935,27 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   Wilson95% `[0.000, 0.243]`，mean/min `78406/38805`，verdict=`WORSE`。**STRICTLY_BETTER = 0**。
   （open-loop 顶尖 replay 压力下生产自己也是 0 胜；此池不能当"已赢过场"，只能当相对基线的配对门禁。）
 - **公开 LB**：本轮不提交，D12 的 LB 门未测。
-- **对蒸馏的含义**：这一邻域的静态 combo **没有可晋级幸存者**。yarn=12 的均值增益是过拟合到 9/12 seed
+- **Held-out（seeds 12–23，同网格 vs PASS）**：同样只有 `first_land_day=8` null alias 过筛（mean/min
+  与生产 `125254/94249` 逐项相同）。`yarn=12` 仍是最大 mean 正方向（`127603/105024`，+2349）但
+  seeds **17/18** 破 0.98。没有 combo 同时通过 screen 与 held-out。证据
+  `replay_catalog/references/midgame_search_heldout.json`。
+- **对蒸馏的含义**：这一邻域的静态 combo **没有可晋级幸存者**。yarn=12 的均值增益是过拟合到部分 seed
   的上界，不能蒸馏成无条件参数。下一步若蒸馏，应做 **条件策略**（yarn 店 × 脆弱 seed 形态），
   而不是再扫 `first_land_day` / 把 32 格加密。hands<12、提前 LAND_3、砍草莓 cap 在本网格里是负杠杆。
+
+#### 16.19.8 本轮验收自报（G1/G2/G3，2026-08-13）
+
+环境：`kaggle-environments==1.32.6`，`kaggriculture.py` SHA-256 `fb9215c5…ba2bcf`。未新建临时 .md。
+未复活 `param_search.py`/`herd_sweep.py`。Herd 度量 = `GameState.animal_structures()` + 占用数。
+
+| 实验 | G1 旋钮动了 | G2 STRICTLY_BETTER（必报 min） | G3 问题有答案 |
+|---|---|---|---|
+| (a) 吞吐 knee | N/A（测机器不是旋钮） | N/A | PASS：10–11w / 2.56 g/s |
+| (b) yarn herd | **PASS**：yarn 解锁时 occ 18→12–13；未解锁则与 18 逐字节相同。对照表在 §16.18.1 / `g1_table` | **FAIL 晋级**：held-out H2H 4W/7D/1L，ci_low=**0.354**，mean **93879**/min **48636** vs 基线 88477/46268（mean/min 不退化），verdict=INCONCLUSIVE。公开 LB 未测 → 不能称 STRICTLY_BETTER | **PASS**：更小 herd 不是无条件正杠杆；脆弱 seed screen{1,2,9} held-out{17,18} |
+| (c) 中段网格 | **PASS**：yarn 同上；`first_land_day` 6↔8 为 null（现金闸，根因已写）；hands/land3/草莓 cap 均改变 mean（负向） | **FAIL 晋级**：screen+held-out 唯一幸存者是 null alias。pool 0W/12L ci_low=0.000 mean **78406**/min **38805** WORSE。yarn=12 G2 见上 INCONCLUSIVE。公开 LB 未测。STRICTLY_BETTER=0 | **PASS**：无顶 survivor；null 根因=日历参数不绑定；蒸馏应走条件策略 |
+
+红线自检：度量字段正确；未复活销毁工具；mean **和** min 都报了；held-out 已跑；null 有根因；引擎 1.32.6；无临时 .md。
+本轮 **不晋级、不提交**。G2 第三款 public-LB 只能在提交后测，当前按硬规则未提交，故 G2 整体不得标 PASS。
 
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 

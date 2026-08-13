@@ -1,1610 +1,3746 @@
 {
   "opponent": "pass",
-  "seeds": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11
-  ],
   "yarn_grid": [
     12,
     14,
     16,
     18
   ],
-  "baseline_yarn_branch_animals": 18,
   "workers": 10,
   "start_method": "spawn",
-  "seconds": 20.75,
-  "summaries": {
-    "12": {
-      "n": 12,
-      "mean_reward": 132625.3,
-      "min_reward": 112461.0,
-      "max_reward": 160233.0,
-      "mean_structures": 14.08,
-      "min_structures": 14,
-      "max_structures": 15,
-      "mean_occupied": 13.0,
-      "min_occupied": 12,
-      "max_occupied": 14,
-      "yarn_frac": 0.75,
-      "per_seed_ge_0_98_baseline": false,
-      "n_seeds_ge_0_98_baseline": 9,
-      "rewards": [
-        141687.0,
-        160233.0,
-        137526.0,
-        132352.0,
-        138200.0,
-        119319.0,
-        138717.0,
-        124421.0,
-        131771.0,
-        112461.0,
-        115535.0,
-        139282.0
-      ],
-      "structures": [
-        14,
-        14,
-        14,
-        14,
-        15,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14
-      ],
-      "occupied": [
-        13,
-        13,
-        13,
-        14,
-        14,
-        12,
-        13,
-        14,
-        14,
-        12,
-        12,
-        12
-      ],
-      "rows": [
-        {
-          "reward": 141687.0,
-          "herd_structures": 14,
-          "herd_occupied": 13,
-          "species": {
-            "COW": 5,
-            "SHEEP": 8
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "FARMERS_MARKET",
-            "BAKERY",
-            "YARN_STORE",
-            "PIZZA_SHOP",
-            "SMOOTHIE_SHOP",
-            "BRUNCH_SPOT",
-            "ICE_CREAM_SHOP",
-            "PIZZA_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 141687.0,
-          "seed": 0,
-          "yarn_branch_animals": 12
-        },
-        {
-          "reward": 160233.0,
-          "herd_structures": 14,
-          "herd_occupied": 13,
-          "species": {
-            "SHEEP": 4,
-            "COW": 9
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "SMOOTHIE_SHOP",
-            "FARMERS_MARKET",
-            "ICE_CREAM_SHOP",
-            "YARN_STORE",
-            "SMOOTHIE_SHOP",
-            "FARMERS_MARKET",
-            "SMOOTHIE_SHOP",
-            "BRUNCH_SPOT"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 160233.0,
-          "seed": 1,
-          "yarn_branch_animals": 12
-        },
-        {
-          "reward": 137526.0,
-          "herd_structures": 14,
-          "herd_occupied": 13,
-          "species": {
-            "COW": 5,
-            "SHEEP": 8
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "YARN_STORE",
-            "FARMERS_MARKET",
-            "PET_CAFE",
-            "SMOOTHIE_SHOP",
-            "BAKERY",
-            "BRUNCH_SPOT",
-            "PET_CAFE",
-            "ICE_CREAM_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 137526.0,
-          "seed": 2,
-          "yarn_branch_animals": 12
-        },
-        {
-          "reward": 132352.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 10,
-            "SHEEP": 4
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": false,
-          "shops": [
-            "PIZZA_SHOP",
-            "PIZZA_SHOP",
-            "BRUNCH_SPOT",
-            "BAKERY",
-            "FARMERS_MARKET",
-            "BRUNCH_SPOT",
-            "BRUNCH_SPOT",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 132352.0,
-          "seed": 3,
-          "yarn_branch_animals": 12
-        },
-        {
-          "reward": 138200.0,
-          "herd_structures": 15,
-          "herd_occupied": 14,
-          "species": {
-            "SHEEP": 4,
-            "COW": 10
-          },
-          "kinds": {
-            "PASTURE": 15
-          },
-          "yarn_store": false,
-          "shops": [
-            "SMOOTHIE_SHOP",
-            "SMOOTHIE_SHOP",
-            "BRUNCH_SPOT",
-            "BRUNCH_SPOT",
-            "PET_CAFE",
-            "PET_CAFE",
-            "BRUNCH_SPOT",
-            "ICE_CREAM_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 138200.0,
-          "seed": 4,
-          "yarn_branch_animals": 12
-        },
-        {
-          "reward": 119319.0,
-          "herd_structures": 14,
-          "herd_occupied": 12,
-          "species": {
-            "SHEEP": 7,
-            "COW": 5
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "PET_CAFE",
-            "BAKERY",
-            "YARN_STORE",
-            "ICE_CREAM_SHOP",
-            "PET_CAFE",
-            "BRUNCH_SPOT",
-            "YARN_STORE",
-            "YARN_STORE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 119319.0,
-          "seed": 5,
-          "yarn_branch_animals": 12
-        },
-        {
-          "reward": 138717.0,
-          "herd_structures": 14,
-          "herd_occupied": 13,
-          "species": {
-            "COW": 5,
-            "SHEEP": 8
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "YARN_STORE",
-            "BRUNCH_SPOT",
-            "PIZZA_SHOP",
-            "PET_CAFE",
-            "PIZZA_SHOP",
-            "FARMERS_MARKET",
-            "BRUNCH_SPOT",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 138717.0,
-          "seed": 6,
-          "yarn_branch_animals": 12
-        },
-        {
-          "reward": 124421.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 10,
-            "SHEEP": 4
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": false,
-          "shops": [
-            "FARMERS_MARKET",
-            "FARMERS_MARKET",
-            "ICE_CREAM_SHOP",
-            "BRUNCH_SPOT",
-            "BAKERY",
-            "PET_CAFE",
-            "SMOOTHIE_SHOP",
-            "FARMERS_MARKET"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 124421.0,
-          "seed": 7,
-          "yarn_branch_animals": 12
-        },
-        {
-          "reward": 131771.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 10,
-            "SHEEP": 4
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "BRUNCH_SPOT",
-            "PIZZA_SHOP",
-            "FARMERS_MARKET",
-            "SMOOTHIE_SHOP",
-            "PET_CAFE",
-            "PET_CAFE",
-            "YARN_STORE",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 131771.0,
-          "seed": 8,
-          "yarn_branch_animals": 12
-        },
-        {
-          "reward": 112461.0,
-          "herd_structures": 14,
-          "herd_occupied": 12,
-          "species": {
-            "SHEEP": 4,
-            "COW": 8
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "FARMERS_MARKET",
-            "FARMERS_MARKET",
-            "BRUNCH_SPOT",
-            "YARN_STORE",
-            "BRUNCH_SPOT",
-            "FARMERS_MARKET",
-            "BAKERY",
-            "ICE_CREAM_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 112461.0,
-          "seed": 9,
-          "yarn_branch_animals": 12
-        },
-        {
-          "reward": 115535.0,
-          "herd_structures": 14,
-          "herd_occupied": 12,
-          "species": {
-            "SHEEP": 3,
-            "COW": 9
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "PET_CAFE",
-            "ICE_CREAM_SHOP",
-            "BAKERY",
-            "PET_CAFE",
-            "PET_CAFE",
-            "YARN_STORE",
-            "FARMERS_MARKET",
-            "YARN_STORE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 115535.0,
-          "seed": 10,
-          "yarn_branch_animals": 12
-        },
-        {
-          "reward": 139282.0,
-          "herd_structures": 14,
-          "herd_occupied": 12,
-          "species": {
-            "SHEEP": 4,
-            "COW": 8
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "SMOOTHIE_SHOP",
-            "BAKERY",
-            "BRUNCH_SPOT",
-            "SMOOTHIE_SHOP",
-            "PET_CAFE",
-            "YARN_STORE",
-            "ICE_CREAM_SHOP",
-            "YARN_STORE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 139282.0,
-          "seed": 11,
-          "yarn_branch_animals": 12
-        }
-      ]
-    },
-    "14": {
-      "n": 12,
-      "mean_reward": 130772.3,
-      "min_reward": 112785.0,
-      "max_reward": 151382.0,
-      "mean_structures": 14.08,
-      "min_structures": 14,
-      "max_structures": 15,
-      "mean_occupied": 14.0,
-      "min_occupied": 14,
-      "max_occupied": 14,
-      "yarn_frac": 0.75,
-      "per_seed_ge_0_98_baseline": false,
-      "n_seeds_ge_0_98_baseline": 9,
-      "rewards": [
-        138137.0,
-        151382.0,
-        134091.0,
-        132352.0,
-        138200.0,
-        118396.0,
-        136738.0,
-        124421.0,
-        131771.0,
-        112785.0,
-        113730.0,
-        137265.0
-      ],
-      "structures": [
-        14,
-        14,
-        14,
-        14,
-        15,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14
-      ],
-      "occupied": [
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14
-      ],
-      "rows": [
-        {
-          "reward": 138137.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 6,
-            "SHEEP": 8
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "FARMERS_MARKET",
-            "BAKERY",
-            "YARN_STORE",
-            "PIZZA_SHOP",
-            "SMOOTHIE_SHOP",
-            "BRUNCH_SPOT",
-            "ICE_CREAM_SHOP",
-            "PIZZA_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 138137.0,
-          "seed": 0,
-          "yarn_branch_animals": 14
-        },
-        {
-          "reward": 151382.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "SHEEP": 6,
-            "COW": 8
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "SMOOTHIE_SHOP",
-            "FARMERS_MARKET",
-            "ICE_CREAM_SHOP",
-            "YARN_STORE",
-            "SMOOTHIE_SHOP",
-            "FARMERS_MARKET",
-            "SMOOTHIE_SHOP",
-            "BRUNCH_SPOT"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 151382.0,
-          "seed": 1,
-          "yarn_branch_animals": 14
-        },
-        {
-          "reward": 134091.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 6,
-            "SHEEP": 8
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "YARN_STORE",
-            "FARMERS_MARKET",
-            "PET_CAFE",
-            "SMOOTHIE_SHOP",
-            "BAKERY",
-            "BRUNCH_SPOT",
-            "PET_CAFE",
-            "ICE_CREAM_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 134091.0,
-          "seed": 2,
-          "yarn_branch_animals": 14
-        },
-        {
-          "reward": 132352.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 10,
-            "SHEEP": 4
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": false,
-          "shops": [
-            "PIZZA_SHOP",
-            "PIZZA_SHOP",
-            "BRUNCH_SPOT",
-            "BAKERY",
-            "FARMERS_MARKET",
-            "BRUNCH_SPOT",
-            "BRUNCH_SPOT",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 132352.0,
-          "seed": 3,
-          "yarn_branch_animals": 14
-        },
-        {
-          "reward": 138200.0,
-          "herd_structures": 15,
-          "herd_occupied": 14,
-          "species": {
-            "SHEEP": 4,
-            "COW": 10
-          },
-          "kinds": {
-            "PASTURE": 15
-          },
-          "yarn_store": false,
-          "shops": [
-            "SMOOTHIE_SHOP",
-            "SMOOTHIE_SHOP",
-            "BRUNCH_SPOT",
-            "BRUNCH_SPOT",
-            "PET_CAFE",
-            "PET_CAFE",
-            "BRUNCH_SPOT",
-            "ICE_CREAM_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 138200.0,
-          "seed": 4,
-          "yarn_branch_animals": 14
-        },
-        {
-          "reward": 118396.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 6,
-            "SHEEP": 8
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "PET_CAFE",
-            "BAKERY",
-            "YARN_STORE",
-            "ICE_CREAM_SHOP",
-            "PET_CAFE",
-            "BRUNCH_SPOT",
-            "YARN_STORE",
-            "YARN_STORE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 118396.0,
-          "seed": 5,
-          "yarn_branch_animals": 14
-        },
-        {
-          "reward": 136738.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 6,
-            "SHEEP": 8
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "YARN_STORE",
-            "BRUNCH_SPOT",
-            "PIZZA_SHOP",
-            "PET_CAFE",
-            "PIZZA_SHOP",
-            "FARMERS_MARKET",
-            "BRUNCH_SPOT",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 136738.0,
-          "seed": 6,
-          "yarn_branch_animals": 14
-        },
-        {
-          "reward": 124421.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 10,
-            "SHEEP": 4
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": false,
-          "shops": [
-            "FARMERS_MARKET",
-            "FARMERS_MARKET",
-            "ICE_CREAM_SHOP",
-            "BRUNCH_SPOT",
-            "BAKERY",
-            "PET_CAFE",
-            "SMOOTHIE_SHOP",
-            "FARMERS_MARKET"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 124421.0,
-          "seed": 7,
-          "yarn_branch_animals": 14
-        },
-        {
-          "reward": 131771.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 10,
-            "SHEEP": 4
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "BRUNCH_SPOT",
-            "PIZZA_SHOP",
-            "FARMERS_MARKET",
-            "SMOOTHIE_SHOP",
-            "PET_CAFE",
-            "PET_CAFE",
-            "YARN_STORE",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 131771.0,
-          "seed": 8,
-          "yarn_branch_animals": 14
-        },
-        {
-          "reward": 112785.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "SHEEP": 5,
-            "COW": 9
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "FARMERS_MARKET",
-            "FARMERS_MARKET",
-            "BRUNCH_SPOT",
-            "YARN_STORE",
-            "BRUNCH_SPOT",
-            "FARMERS_MARKET",
-            "PIZZA_SHOP",
-            "PIZZA_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 112785.0,
-          "seed": 9,
-          "yarn_branch_animals": 14
-        },
-        {
-          "reward": 113730.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "SHEEP": 5,
-            "COW": 9
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "PET_CAFE",
-            "ICE_CREAM_SHOP",
-            "BAKERY",
-            "PET_CAFE",
-            "PET_CAFE",
-            "YARN_STORE",
-            "FARMERS_MARKET",
-            "YARN_STORE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 113730.0,
-          "seed": 10,
-          "yarn_branch_animals": 14
-        },
-        {
-          "reward": 137265.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "SHEEP": 5,
-            "COW": 9
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": true,
-          "shops": [
-            "SMOOTHIE_SHOP",
-            "BAKERY",
-            "BRUNCH_SPOT",
-            "SMOOTHIE_SHOP",
-            "PET_CAFE",
-            "YARN_STORE",
-            "ICE_CREAM_SHOP",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 137265.0,
-          "seed": 11,
-          "yarn_branch_animals": 14
-        }
-      ]
-    },
-    "16": {
-      "n": 12,
-      "mean_reward": 130427.9,
-      "min_reward": 106488.0,
-      "max_reward": 155738.0,
-      "mean_structures": 15.58,
-      "min_structures": 14,
-      "max_structures": 16,
-      "mean_occupied": 15.5,
-      "min_occupied": 14,
-      "max_occupied": 16,
-      "yarn_frac": 0.75,
-      "per_seed_ge_0_98_baseline": false,
-      "n_seeds_ge_0_98_baseline": 9,
-      "rewards": [
-        139591.0,
-        155738.0,
-        139902.0,
-        132352.0,
-        138200.0,
-        117066.0,
-        133592.0,
-        124421.0,
-        126904.0,
-        112596.0,
-        106488.0,
-        138285.0
-      ],
-      "structures": [
-        16,
-        16,
-        16,
-        14,
-        15,
-        16,
-        16,
-        14,
-        16,
-        16,
-        16,
-        16
-      ],
-      "occupied": [
-        16,
-        16,
-        16,
-        14,
-        14,
-        16,
-        16,
-        14,
-        16,
-        16,
-        16,
-        16
-      ],
-      "rows": [
-        {
-          "reward": 139591.0,
-          "herd_structures": 16,
-          "herd_occupied": 16,
-          "species": {
-            "COW": 6,
-            "SHEEP": 10
-          },
-          "kinds": {
-            "PASTURE": 16
-          },
-          "yarn_store": true,
-          "shops": [
-            "FARMERS_MARKET",
-            "BAKERY",
-            "YARN_STORE",
-            "PIZZA_SHOP",
-            "BRUNCH_SPOT",
-            "BRUNCH_SPOT",
-            "ICE_CREAM_SHOP",
-            "PIZZA_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 139591.0,
-          "seed": 0,
-          "yarn_branch_animals": 16
-        },
-        {
-          "reward": 155738.0,
-          "herd_structures": 16,
-          "herd_occupied": 16,
-          "species": {
-            "SHEEP": 8,
-            "COW": 8
-          },
-          "kinds": {
-            "PASTURE": 16
-          },
-          "yarn_store": true,
-          "shops": [
-            "SMOOTHIE_SHOP",
-            "FARMERS_MARKET",
-            "ICE_CREAM_SHOP",
-            "YARN_STORE",
-            "SMOOTHIE_SHOP",
-            "ICE_CREAM_SHOP",
-            "SMOOTHIE_SHOP",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 155738.0,
-          "seed": 1,
-          "yarn_branch_animals": 16
-        },
-        {
-          "reward": 139902.0,
-          "herd_structures": 16,
-          "herd_occupied": 16,
-          "species": {
-            "COW": 6,
-            "SHEEP": 10
-          },
-          "kinds": {
-            "PASTURE": 16
-          },
-          "yarn_store": true,
-          "shops": [
-            "YARN_STORE",
-            "FARMERS_MARKET",
-            "PET_CAFE",
-            "SMOOTHIE_SHOP",
-            "BAKERY",
-            "PET_CAFE",
-            "SMOOTHIE_SHOP",
-            "BRUNCH_SPOT"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 139902.0,
-          "seed": 2,
-          "yarn_branch_animals": 16
-        },
-        {
-          "reward": 132352.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 10,
-            "SHEEP": 4
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": false,
-          "shops": [
-            "PIZZA_SHOP",
-            "PIZZA_SHOP",
-            "BRUNCH_SPOT",
-            "BAKERY",
-            "FARMERS_MARKET",
-            "BRUNCH_SPOT",
-            "BRUNCH_SPOT",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 132352.0,
-          "seed": 3,
-          "yarn_branch_animals": 16
-        },
-        {
-          "reward": 138200.0,
-          "herd_structures": 15,
-          "herd_occupied": 14,
-          "species": {
-            "SHEEP": 4,
-            "COW": 10
-          },
-          "kinds": {
-            "PASTURE": 15
-          },
-          "yarn_store": false,
-          "shops": [
-            "SMOOTHIE_SHOP",
-            "SMOOTHIE_SHOP",
-            "BRUNCH_SPOT",
-            "BRUNCH_SPOT",
-            "PET_CAFE",
-            "PET_CAFE",
-            "BRUNCH_SPOT",
-            "ICE_CREAM_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 138200.0,
-          "seed": 4,
-          "yarn_branch_animals": 16
-        },
-        {
-          "reward": 117066.0,
-          "herd_structures": 16,
-          "herd_occupied": 16,
-          "species": {
-            "COW": 6,
-            "SHEEP": 10
-          },
-          "kinds": {
-            "PASTURE": 16
-          },
-          "yarn_store": true,
-          "shops": [
-            "PET_CAFE",
-            "BAKERY",
-            "YARN_STORE",
-            "ICE_CREAM_SHOP",
-            "BAKERY",
-            "PIZZA_SHOP",
-            "YARN_STORE",
-            "PIZZA_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 117066.0,
-          "seed": 5,
-          "yarn_branch_animals": 16
-        },
-        {
-          "reward": 133592.0,
-          "herd_structures": 16,
-          "herd_occupied": 16,
-          "species": {
-            "COW": 6,
-            "SHEEP": 10
-          },
-          "kinds": {
-            "PASTURE": 16
-          },
-          "yarn_store": true,
-          "shops": [
-            "YARN_STORE",
-            "BRUNCH_SPOT",
-            "PIZZA_SHOP",
-            "PET_CAFE",
-            "PET_CAFE",
-            "BAKERY",
-            "SMOOTHIE_SHOP",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 133592.0,
-          "seed": 6,
-          "yarn_branch_animals": 16
-        },
-        {
-          "reward": 124421.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 10,
-            "SHEEP": 4
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": false,
-          "shops": [
-            "FARMERS_MARKET",
-            "FARMERS_MARKET",
-            "ICE_CREAM_SHOP",
-            "BRUNCH_SPOT",
-            "BAKERY",
-            "PET_CAFE",
-            "SMOOTHIE_SHOP",
-            "FARMERS_MARKET"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 124421.0,
-          "seed": 7,
-          "yarn_branch_animals": 16
-        },
-        {
-          "reward": 126904.0,
-          "herd_structures": 16,
-          "herd_occupied": 16,
-          "species": {
-            "SHEEP": 7,
-            "COW": 9
-          },
-          "kinds": {
-            "PASTURE": 16
-          },
-          "yarn_store": true,
-          "shops": [
-            "BRUNCH_SPOT",
-            "PIZZA_SHOP",
-            "FARMERS_MARKET",
-            "SMOOTHIE_SHOP",
-            "PET_CAFE",
-            "PET_CAFE",
-            "YARN_STORE",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 126904.0,
-          "seed": 8,
-          "yarn_branch_animals": 16
-        },
-        {
-          "reward": 112596.0,
-          "herd_structures": 16,
-          "herd_occupied": 16,
-          "species": {
-            "SHEEP": 8,
-            "COW": 8
-          },
-          "kinds": {
-            "PASTURE": 16
-          },
-          "yarn_store": true,
-          "shops": [
-            "FARMERS_MARKET",
-            "FARMERS_MARKET",
-            "BRUNCH_SPOT",
-            "YARN_STORE",
-            "PET_CAFE",
-            "SMOOTHIE_SHOP",
-            "BAKERY",
-            "ICE_CREAM_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 112596.0,
-          "seed": 9,
-          "yarn_branch_animals": 16
-        },
-        {
-          "reward": 106488.0,
-          "herd_structures": 16,
-          "herd_occupied": 16,
-          "species": {
-            "COW": 10,
-            "SHEEP": 6
-          },
-          "kinds": {
-            "PASTURE": 16
-          },
-          "yarn_store": true,
-          "shops": [
-            "PET_CAFE",
-            "ICE_CREAM_SHOP",
-            "BAKERY",
-            "PET_CAFE",
-            "PET_CAFE",
-            "YARN_STORE",
-            "PET_CAFE",
-            "YARN_STORE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 106488.0,
-          "seed": 10,
-          "yarn_branch_animals": 16
-        },
-        {
-          "reward": 138285.0,
-          "herd_structures": 16,
-          "herd_occupied": 16,
-          "species": {
-            "SHEEP": 7,
-            "COW": 9
-          },
-          "kinds": {
-            "PASTURE": 16
-          },
-          "yarn_store": true,
-          "shops": [
-            "SMOOTHIE_SHOP",
-            "BAKERY",
-            "BRUNCH_SPOT",
-            "SMOOTHIE_SHOP",
-            "PET_CAFE",
-            "YARN_STORE",
-            "ICE_CREAM_SHOP",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 138285.0,
-          "seed": 11,
-          "yarn_branch_animals": 16
-        }
-      ]
-    },
-    "18": {
-      "n": 12,
-      "mean_reward": 130864.0,
-      "min_reward": 103061.0,
-      "max_reward": 164051.0,
-      "mean_structures": 17.5,
-      "min_structures": 14,
-      "max_structures": 19,
-      "mean_occupied": 17.17,
-      "min_occupied": 14,
-      "max_occupied": 19,
-      "yarn_frac": 0.75,
-      "per_seed_ge_0_98_baseline": true,
-      "n_seeds_ge_0_98_baseline": 12,
-      "rewards": [
-        131569.0,
-        164051.0,
-        143857.0,
-        132352.0,
-        138200.0,
-        117859.0,
-        134128.0,
-        124421.0,
-        126274.0,
-        120585.0,
-        103061.0,
-        134011.0
-      ],
-      "structures": [
-        19,
-        18,
-        19,
-        14,
-        15,
-        18,
-        19,
-        14,
-        18,
-        19,
-        19,
-        18
-      ],
-      "occupied": [
-        18,
-        18,
-        18,
-        14,
-        14,
-        18,
-        18,
-        14,
-        18,
-        19,
-        19,
-        18
-      ],
-      "rows": [
-        {
-          "reward": 131569.0,
-          "herd_structures": 19,
-          "herd_occupied": 18,
-          "species": {
-            "SHEEP": 12,
-            "COW": 6
-          },
-          "kinds": {
-            "PASTURE": 19
-          },
-          "yarn_store": true,
-          "shops": [
-            "FARMERS_MARKET",
-            "BAKERY",
-            "YARN_STORE",
-            "PIZZA_SHOP",
-            "YARN_STORE",
-            "BRUNCH_SPOT",
-            "BAKERY",
-            "PIZZA_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 131569.0,
-          "seed": 0,
-          "yarn_branch_animals": 18
-        },
-        {
-          "reward": 164051.0,
-          "herd_structures": 18,
-          "herd_occupied": 18,
-          "species": {
-            "SHEEP": 10,
-            "COW": 8
-          },
-          "kinds": {
-            "PASTURE": 18
-          },
-          "yarn_store": true,
-          "shops": [
-            "SMOOTHIE_SHOP",
-            "FARMERS_MARKET",
-            "ICE_CREAM_SHOP",
-            "YARN_STORE",
-            "ICE_CREAM_SHOP",
-            "FARMERS_MARKET",
-            "SMOOTHIE_SHOP",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 164051.0,
-          "seed": 1,
-          "yarn_branch_animals": 18
-        },
-        {
-          "reward": 143857.0,
-          "herd_structures": 19,
-          "herd_occupied": 18,
-          "species": {
-            "SHEEP": 12,
-            "COW": 6
-          },
-          "kinds": {
-            "PASTURE": 19
-          },
-          "yarn_store": true,
-          "shops": [
-            "YARN_STORE",
-            "FARMERS_MARKET",
-            "PET_CAFE",
-            "SMOOTHIE_SHOP",
-            "BRUNCH_SPOT",
-            "SMOOTHIE_SHOP",
-            "ICE_CREAM_SHOP",
-            "SMOOTHIE_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 143857.0,
-          "seed": 2,
-          "yarn_branch_animals": 18
-        },
-        {
-          "reward": 132352.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 10,
-            "SHEEP": 4
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": false,
-          "shops": [
-            "PIZZA_SHOP",
-            "PIZZA_SHOP",
-            "BRUNCH_SPOT",
-            "BAKERY",
-            "FARMERS_MARKET",
-            "BRUNCH_SPOT",
-            "BRUNCH_SPOT",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 132352.0,
-          "seed": 3,
-          "yarn_branch_animals": 18
-        },
-        {
-          "reward": 138200.0,
-          "herd_structures": 15,
-          "herd_occupied": 14,
-          "species": {
-            "SHEEP": 4,
-            "COW": 10
-          },
-          "kinds": {
-            "PASTURE": 15
-          },
-          "yarn_store": false,
-          "shops": [
-            "SMOOTHIE_SHOP",
-            "SMOOTHIE_SHOP",
-            "BRUNCH_SPOT",
-            "BRUNCH_SPOT",
-            "PET_CAFE",
-            "PET_CAFE",
-            "BRUNCH_SPOT",
-            "ICE_CREAM_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 138200.0,
-          "seed": 4,
-          "yarn_branch_animals": 18
-        },
-        {
-          "reward": 117859.0,
-          "herd_structures": 18,
-          "herd_occupied": 18,
-          "species": {
-            "COW": 6,
-            "SHEEP": 12
-          },
-          "kinds": {
-            "PASTURE": 18
-          },
-          "yarn_store": true,
-          "shops": [
-            "PET_CAFE",
-            "BAKERY",
-            "YARN_STORE",
-            "ICE_CREAM_SHOP",
-            "BAKERY",
-            "PIZZA_SHOP",
-            "YARN_STORE",
-            "PIZZA_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 117859.0,
-          "seed": 5,
-          "yarn_branch_animals": 18
-        },
-        {
-          "reward": 134128.0,
-          "herd_structures": 19,
-          "herd_occupied": 18,
-          "species": {
-            "SHEEP": 12,
-            "COW": 6
-          },
-          "kinds": {
-            "PASTURE": 19
-          },
-          "yarn_store": true,
-          "shops": [
-            "YARN_STORE",
-            "BRUNCH_SPOT",
-            "PIZZA_SHOP",
-            "PET_CAFE",
-            "BAKERY",
-            "FARMERS_MARKET",
-            "BAKERY",
-            "YARN_STORE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 134128.0,
-          "seed": 6,
-          "yarn_branch_animals": 18
-        },
-        {
-          "reward": 124421.0,
-          "herd_structures": 14,
-          "herd_occupied": 14,
-          "species": {
-            "COW": 10,
-            "SHEEP": 4
-          },
-          "kinds": {
-            "PASTURE": 14
-          },
-          "yarn_store": false,
-          "shops": [
-            "FARMERS_MARKET",
-            "FARMERS_MARKET",
-            "ICE_CREAM_SHOP",
-            "BRUNCH_SPOT",
-            "BAKERY",
-            "PET_CAFE",
-            "SMOOTHIE_SHOP",
-            "FARMERS_MARKET"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 124421.0,
-          "seed": 7,
-          "yarn_branch_animals": 18
-        },
-        {
-          "reward": 126274.0,
-          "herd_structures": 18,
-          "herd_occupied": 18,
-          "species": {
-            "SHEEP": 9,
-            "COW": 9
-          },
-          "kinds": {
-            "PASTURE": 18
-          },
-          "yarn_store": true,
-          "shops": [
-            "BRUNCH_SPOT",
-            "PIZZA_SHOP",
-            "FARMERS_MARKET",
-            "SMOOTHIE_SHOP",
-            "PET_CAFE",
-            "PET_CAFE",
-            "YARN_STORE",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 126274.0,
-          "seed": 8,
-          "yarn_branch_animals": 18
-        },
-        {
-          "reward": 120585.0,
-          "herd_structures": 19,
-          "herd_occupied": 19,
-          "species": {
-            "SHEEP": 12,
-            "COW": 7
-          },
-          "kinds": {
-            "PASTURE": 19
-          },
-          "yarn_store": true,
-          "shops": [
-            "FARMERS_MARKET",
-            "FARMERS_MARKET",
-            "BRUNCH_SPOT",
-            "YARN_STORE",
-            "BRUNCH_SPOT",
-            "FARMERS_MARKET",
-            "BAKERY",
-            "ICE_CREAM_SHOP"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 120585.0,
-          "seed": 9,
-          "yarn_branch_animals": 18
-        },
-        {
-          "reward": 103061.0,
-          "herd_structures": 19,
-          "herd_occupied": 19,
-          "species": {
-            "SHEEP": 11,
-            "COW": 8
-          },
-          "kinds": {
-            "PASTURE": 19
-          },
-          "yarn_store": true,
-          "shops": [
-            "PET_CAFE",
-            "ICE_CREAM_SHOP",
-            "BAKERY",
-            "PET_CAFE",
-            "PET_CAFE",
-            "YARN_STORE",
-            "PET_CAFE",
-            "YARN_STORE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 103061.0,
-          "seed": 10,
-          "yarn_branch_animals": 18
-        },
-        {
-          "reward": 134011.0,
-          "herd_structures": 18,
-          "herd_occupied": 18,
-          "species": {
-            "SHEEP": 11,
-            "COW": 7
-          },
-          "kinds": {
-            "PASTURE": 18
-          },
-          "yarn_store": true,
-          "shops": [
-            "SMOOTHIE_SHOP",
-            "BAKERY",
-            "BRUNCH_SPOT",
-            "SMOOTHIE_SHOP",
-            "PET_CAFE",
-            "YARN_STORE",
-            "ICE_CREAM_SHOP",
-            "PET_CAFE"
-          ],
-          "hands": 0,
-          "quadrants": 3,
-          "money": 134011.0,
-          "seed": 11,
-          "yarn_branch_animals": 18
-        }
-      ]
+  "seconds": 39.28,
+  "metric": "GameState.animal_structures() counts COOP/PASTURE tiles; herd_occupied counts those with tile['animal'] set",
+  "screen": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "baseline_yarn_branch_animals": 18,
+    "g1_table": [
+      {
+        "seed": 0,
+        "y12_structures": 14,
+        "y12_occupied": 13,
+        "y12_balance": 141687.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 138137.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 139591.0,
+        "y16_yarn_store": true,
+        "y18_structures": 19,
+        "y18_occupied": 18,
+        "y18_balance": 131569.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 1,
+        "y12_structures": 14,
+        "y12_occupied": 13,
+        "y12_balance": 160233.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 151382.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 155738.0,
+        "y16_yarn_store": true,
+        "y18_structures": 18,
+        "y18_occupied": 18,
+        "y18_balance": 164051.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 2,
+        "y12_structures": 14,
+        "y12_occupied": 13,
+        "y12_balance": 137526.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 134091.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 139902.0,
+        "y16_yarn_store": true,
+        "y18_structures": 19,
+        "y18_occupied": 18,
+        "y18_balance": 143857.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 3,
+        "y12_structures": 14,
+        "y12_occupied": 14,
+        "y12_balance": 132352.0,
+        "y12_yarn_store": false,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 132352.0,
+        "y14_yarn_store": false,
+        "y16_structures": 14,
+        "y16_occupied": 14,
+        "y16_balance": 132352.0,
+        "y16_yarn_store": false,
+        "y18_structures": 14,
+        "y18_occupied": 14,
+        "y18_balance": 132352.0,
+        "y18_yarn_store": false,
+        "structures_moved": false,
+        "occupied_moved": false
+      },
+      {
+        "seed": 4,
+        "y12_structures": 15,
+        "y12_occupied": 14,
+        "y12_balance": 138200.0,
+        "y12_yarn_store": false,
+        "y14_structures": 15,
+        "y14_occupied": 14,
+        "y14_balance": 138200.0,
+        "y14_yarn_store": false,
+        "y16_structures": 15,
+        "y16_occupied": 14,
+        "y16_balance": 138200.0,
+        "y16_yarn_store": false,
+        "y18_structures": 15,
+        "y18_occupied": 14,
+        "y18_balance": 138200.0,
+        "y18_yarn_store": false,
+        "structures_moved": false,
+        "occupied_moved": false
+      },
+      {
+        "seed": 5,
+        "y12_structures": 14,
+        "y12_occupied": 12,
+        "y12_balance": 119319.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 118396.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 117066.0,
+        "y16_yarn_store": true,
+        "y18_structures": 18,
+        "y18_occupied": 18,
+        "y18_balance": 117859.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 6,
+        "y12_structures": 14,
+        "y12_occupied": 13,
+        "y12_balance": 138717.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 136738.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 133592.0,
+        "y16_yarn_store": true,
+        "y18_structures": 19,
+        "y18_occupied": 18,
+        "y18_balance": 134128.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 7,
+        "y12_structures": 14,
+        "y12_occupied": 14,
+        "y12_balance": 124421.0,
+        "y12_yarn_store": false,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 124421.0,
+        "y14_yarn_store": false,
+        "y16_structures": 14,
+        "y16_occupied": 14,
+        "y16_balance": 124421.0,
+        "y16_yarn_store": false,
+        "y18_structures": 14,
+        "y18_occupied": 14,
+        "y18_balance": 124421.0,
+        "y18_yarn_store": false,
+        "structures_moved": false,
+        "occupied_moved": false
+      },
+      {
+        "seed": 8,
+        "y12_structures": 14,
+        "y12_occupied": 14,
+        "y12_balance": 131771.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 131771.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 126904.0,
+        "y16_yarn_store": true,
+        "y18_structures": 18,
+        "y18_occupied": 18,
+        "y18_balance": 126274.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 9,
+        "y12_structures": 14,
+        "y12_occupied": 12,
+        "y12_balance": 112461.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 112785.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 112596.0,
+        "y16_yarn_store": true,
+        "y18_structures": 19,
+        "y18_occupied": 19,
+        "y18_balance": 120585.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 10,
+        "y12_structures": 14,
+        "y12_occupied": 12,
+        "y12_balance": 115535.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 113730.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 106488.0,
+        "y16_yarn_store": true,
+        "y18_structures": 19,
+        "y18_occupied": 19,
+        "y18_balance": 103061.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 11,
+        "y12_structures": 14,
+        "y12_occupied": 12,
+        "y12_balance": 139282.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 137265.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 138285.0,
+        "y16_yarn_store": true,
+        "y18_structures": 18,
+        "y18_occupied": 18,
+        "y18_balance": 134011.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      }
+    ],
+    "summaries": {
+      "12": {
+        "n": 12,
+        "mean_reward": 132625.3,
+        "min_reward": 112461.0,
+        "max_reward": 160233.0,
+        "mean_structures": 14.08,
+        "min_structures": 14,
+        "max_structures": 15,
+        "mean_occupied": 13.0,
+        "min_occupied": 12,
+        "max_occupied": 14,
+        "yarn_frac": 0.75,
+        "per_seed_ge_0_98_baseline": false,
+        "n_seeds_ge_0_98_baseline": 9,
+        "failed_seeds": [
+          1,
+          2,
+          9
+        ],
+        "rewards": [
+          141687.0,
+          160233.0,
+          137526.0,
+          132352.0,
+          138200.0,
+          119319.0,
+          138717.0,
+          124421.0,
+          131771.0,
+          112461.0,
+          115535.0,
+          139282.0
+        ],
+        "structures": [
+          14,
+          14,
+          14,
+          14,
+          15,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "occupied": [
+          13,
+          13,
+          13,
+          14,
+          14,
+          12,
+          13,
+          14,
+          14,
+          12,
+          12,
+          12
+        ],
+        "rows": [
+          {
+            "reward": 141687.0,
+            "herd_structures": 14,
+            "herd_occupied": 13,
+            "species": {
+              "COW": 5,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "FARMERS_MARKET",
+              "BAKERY",
+              "YARN_STORE",
+              "PIZZA_SHOP",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "ICE_CREAM_SHOP",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 141687.0,
+            "seed": 0,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 160233.0,
+            "herd_structures": 14,
+            "herd_occupied": 13,
+            "species": {
+              "SHEEP": 4,
+              "COW": 9
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "FARMERS_MARKET",
+              "ICE_CREAM_SHOP",
+              "YARN_STORE",
+              "SMOOTHIE_SHOP",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 160233.0,
+            "seed": 1,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 137526.0,
+            "herd_structures": 14,
+            "herd_occupied": 13,
+            "species": {
+              "COW": 5,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "YARN_STORE",
+              "FARMERS_MARKET",
+              "PET_CAFE",
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "PET_CAFE",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 137526.0,
+            "seed": 2,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 132352.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "FARMERS_MARKET",
+              "BRUNCH_SPOT",
+              "BRUNCH_SPOT",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 132352.0,
+            "seed": 3,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 138200.0,
+            "herd_structures": 15,
+            "herd_occupied": 14,
+            "species": {
+              "SHEEP": 4,
+              "COW": 10
+            },
+            "kinds": {
+              "PASTURE": 15
+            },
+            "yarn_store": false,
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "BRUNCH_SPOT",
+              "PET_CAFE",
+              "PET_CAFE",
+              "BRUNCH_SPOT",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 138200.0,
+            "seed": 4,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 119319.0,
+            "herd_structures": 14,
+            "herd_occupied": 12,
+            "species": {
+              "SHEEP": 7,
+              "COW": 5
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "PET_CAFE",
+              "BAKERY",
+              "YARN_STORE",
+              "ICE_CREAM_SHOP",
+              "PET_CAFE",
+              "BRUNCH_SPOT",
+              "YARN_STORE",
+              "YARN_STORE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 119319.0,
+            "seed": 5,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 138717.0,
+            "herd_structures": 14,
+            "herd_occupied": 13,
+            "species": {
+              "COW": 5,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "BRUNCH_SPOT",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 138717.0,
+            "seed": 6,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 124421.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "PET_CAFE",
+              "SMOOTHIE_SHOP",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 124421.0,
+            "seed": 7,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 131771.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "PET_CAFE",
+              "PET_CAFE",
+              "YARN_STORE",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 131771.0,
+            "seed": 8,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 112461.0,
+            "herd_structures": 14,
+            "herd_occupied": 12,
+            "species": {
+              "SHEEP": 4,
+              "COW": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "BRUNCH_SPOT",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "BAKERY",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 112461.0,
+            "seed": 9,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 115535.0,
+            "herd_structures": 14,
+            "herd_occupied": 12,
+            "species": {
+              "SHEEP": 3,
+              "COW": 9
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "PET_CAFE",
+              "ICE_CREAM_SHOP",
+              "BAKERY",
+              "PET_CAFE",
+              "PET_CAFE",
+              "YARN_STORE",
+              "FARMERS_MARKET",
+              "YARN_STORE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 115535.0,
+            "seed": 10,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 139282.0,
+            "herd_structures": 14,
+            "herd_occupied": 12,
+            "species": {
+              "SHEEP": 4,
+              "COW": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "SMOOTHIE_SHOP",
+              "PET_CAFE",
+              "YARN_STORE",
+              "ICE_CREAM_SHOP",
+              "YARN_STORE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 139282.0,
+            "seed": 11,
+            "yarn_branch_animals": 12
+          }
+        ]
+      },
+      "14": {
+        "n": 12,
+        "mean_reward": 130772.3,
+        "min_reward": 112785.0,
+        "max_reward": 151382.0,
+        "mean_structures": 14.08,
+        "min_structures": 14,
+        "max_structures": 15,
+        "mean_occupied": 14.0,
+        "min_occupied": 14,
+        "max_occupied": 14,
+        "yarn_frac": 0.75,
+        "per_seed_ge_0_98_baseline": false,
+        "n_seeds_ge_0_98_baseline": 9,
+        "failed_seeds": [
+          1,
+          2,
+          9
+        ],
+        "rewards": [
+          138137.0,
+          151382.0,
+          134091.0,
+          132352.0,
+          138200.0,
+          118396.0,
+          136738.0,
+          124421.0,
+          131771.0,
+          112785.0,
+          113730.0,
+          137265.0
+        ],
+        "structures": [
+          14,
+          14,
+          14,
+          14,
+          15,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "occupied": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "rows": [
+          {
+            "reward": 138137.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 6,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "FARMERS_MARKET",
+              "BAKERY",
+              "YARN_STORE",
+              "PIZZA_SHOP",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "ICE_CREAM_SHOP",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 138137.0,
+            "seed": 0,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 151382.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "SHEEP": 6,
+              "COW": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "FARMERS_MARKET",
+              "ICE_CREAM_SHOP",
+              "YARN_STORE",
+              "SMOOTHIE_SHOP",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 151382.0,
+            "seed": 1,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 134091.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 6,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "YARN_STORE",
+              "FARMERS_MARKET",
+              "PET_CAFE",
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "PET_CAFE",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 134091.0,
+            "seed": 2,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 132352.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "FARMERS_MARKET",
+              "BRUNCH_SPOT",
+              "BRUNCH_SPOT",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 132352.0,
+            "seed": 3,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 138200.0,
+            "herd_structures": 15,
+            "herd_occupied": 14,
+            "species": {
+              "SHEEP": 4,
+              "COW": 10
+            },
+            "kinds": {
+              "PASTURE": 15
+            },
+            "yarn_store": false,
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "BRUNCH_SPOT",
+              "PET_CAFE",
+              "PET_CAFE",
+              "BRUNCH_SPOT",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 138200.0,
+            "seed": 4,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 118396.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 6,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "PET_CAFE",
+              "BAKERY",
+              "YARN_STORE",
+              "ICE_CREAM_SHOP",
+              "PET_CAFE",
+              "BRUNCH_SPOT",
+              "YARN_STORE",
+              "YARN_STORE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 118396.0,
+            "seed": 5,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 136738.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 6,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "BRUNCH_SPOT",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 136738.0,
+            "seed": 6,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 124421.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "PET_CAFE",
+              "SMOOTHIE_SHOP",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 124421.0,
+            "seed": 7,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 131771.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "PET_CAFE",
+              "PET_CAFE",
+              "YARN_STORE",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 131771.0,
+            "seed": 8,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 112785.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "SHEEP": 5,
+              "COW": 9
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "BRUNCH_SPOT",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "PIZZA_SHOP",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 112785.0,
+            "seed": 9,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 113730.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "SHEEP": 5,
+              "COW": 9
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "PET_CAFE",
+              "ICE_CREAM_SHOP",
+              "BAKERY",
+              "PET_CAFE",
+              "PET_CAFE",
+              "YARN_STORE",
+              "FARMERS_MARKET",
+              "YARN_STORE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 113730.0,
+            "seed": 10,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 137265.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "SHEEP": 5,
+              "COW": 9
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "SMOOTHIE_SHOP",
+              "PET_CAFE",
+              "YARN_STORE",
+              "ICE_CREAM_SHOP",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 137265.0,
+            "seed": 11,
+            "yarn_branch_animals": 14
+          }
+        ]
+      },
+      "16": {
+        "n": 12,
+        "mean_reward": 130427.9,
+        "min_reward": 106488.0,
+        "max_reward": 155738.0,
+        "mean_structures": 15.58,
+        "min_structures": 14,
+        "max_structures": 16,
+        "mean_occupied": 15.5,
+        "min_occupied": 14,
+        "max_occupied": 16,
+        "yarn_frac": 0.75,
+        "per_seed_ge_0_98_baseline": false,
+        "n_seeds_ge_0_98_baseline": 9,
+        "failed_seeds": [
+          1,
+          2,
+          9
+        ],
+        "rewards": [
+          139591.0,
+          155738.0,
+          139902.0,
+          132352.0,
+          138200.0,
+          117066.0,
+          133592.0,
+          124421.0,
+          126904.0,
+          112596.0,
+          106488.0,
+          138285.0
+        ],
+        "structures": [
+          16,
+          16,
+          16,
+          14,
+          15,
+          16,
+          16,
+          14,
+          16,
+          16,
+          16,
+          16
+        ],
+        "occupied": [
+          16,
+          16,
+          16,
+          14,
+          14,
+          16,
+          16,
+          14,
+          16,
+          16,
+          16,
+          16
+        ],
+        "rows": [
+          {
+            "reward": 139591.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "COW": 6,
+              "SHEEP": 10
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "FARMERS_MARKET",
+              "BAKERY",
+              "YARN_STORE",
+              "PIZZA_SHOP",
+              "BRUNCH_SPOT",
+              "BRUNCH_SPOT",
+              "ICE_CREAM_SHOP",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 139591.0,
+            "seed": 0,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 155738.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "SHEEP": 8,
+              "COW": 8
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "FARMERS_MARKET",
+              "ICE_CREAM_SHOP",
+              "YARN_STORE",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP",
+              "SMOOTHIE_SHOP",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 155738.0,
+            "seed": 1,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 139902.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "COW": 6,
+              "SHEEP": 10
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "YARN_STORE",
+              "FARMERS_MARKET",
+              "PET_CAFE",
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "PET_CAFE",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 139902.0,
+            "seed": 2,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 132352.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "FARMERS_MARKET",
+              "BRUNCH_SPOT",
+              "BRUNCH_SPOT",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 132352.0,
+            "seed": 3,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 138200.0,
+            "herd_structures": 15,
+            "herd_occupied": 14,
+            "species": {
+              "SHEEP": 4,
+              "COW": 10
+            },
+            "kinds": {
+              "PASTURE": 15
+            },
+            "yarn_store": false,
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "BRUNCH_SPOT",
+              "PET_CAFE",
+              "PET_CAFE",
+              "BRUNCH_SPOT",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 138200.0,
+            "seed": 4,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 117066.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "COW": 6,
+              "SHEEP": 10
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "PET_CAFE",
+              "BAKERY",
+              "YARN_STORE",
+              "ICE_CREAM_SHOP",
+              "BAKERY",
+              "PIZZA_SHOP",
+              "YARN_STORE",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 117066.0,
+            "seed": 5,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 133592.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "COW": 6,
+              "SHEEP": 10
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "PET_CAFE",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 133592.0,
+            "seed": 6,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 124421.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "PET_CAFE",
+              "SMOOTHIE_SHOP",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 124421.0,
+            "seed": 7,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 126904.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "SHEEP": 7,
+              "COW": 9
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "PET_CAFE",
+              "PET_CAFE",
+              "YARN_STORE",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 126904.0,
+            "seed": 8,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 112596.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "SHEEP": 8,
+              "COW": 8
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "BRUNCH_SPOT",
+              "YARN_STORE",
+              "PET_CAFE",
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 112596.0,
+            "seed": 9,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 106488.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "COW": 10,
+              "SHEEP": 6
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "PET_CAFE",
+              "ICE_CREAM_SHOP",
+              "BAKERY",
+              "PET_CAFE",
+              "PET_CAFE",
+              "YARN_STORE",
+              "PET_CAFE",
+              "YARN_STORE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 106488.0,
+            "seed": 10,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 138285.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "SHEEP": 7,
+              "COW": 9
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "SMOOTHIE_SHOP",
+              "PET_CAFE",
+              "YARN_STORE",
+              "ICE_CREAM_SHOP",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 138285.0,
+            "seed": 11,
+            "yarn_branch_animals": 16
+          }
+        ]
+      },
+      "18": {
+        "n": 12,
+        "mean_reward": 130864.0,
+        "min_reward": 103061.0,
+        "max_reward": 164051.0,
+        "mean_structures": 17.5,
+        "min_structures": 14,
+        "max_structures": 19,
+        "mean_occupied": 17.17,
+        "min_occupied": 14,
+        "max_occupied": 19,
+        "yarn_frac": 0.75,
+        "per_seed_ge_0_98_baseline": true,
+        "n_seeds_ge_0_98_baseline": 12,
+        "failed_seeds": [],
+        "rewards": [
+          131569.0,
+          164051.0,
+          143857.0,
+          132352.0,
+          138200.0,
+          117859.0,
+          134128.0,
+          124421.0,
+          126274.0,
+          120585.0,
+          103061.0,
+          134011.0
+        ],
+        "structures": [
+          19,
+          18,
+          19,
+          14,
+          15,
+          18,
+          19,
+          14,
+          18,
+          19,
+          19,
+          18
+        ],
+        "occupied": [
+          18,
+          18,
+          18,
+          14,
+          14,
+          18,
+          18,
+          14,
+          18,
+          19,
+          19,
+          18
+        ],
+        "rows": [
+          {
+            "reward": 131569.0,
+            "herd_structures": 19,
+            "herd_occupied": 18,
+            "species": {
+              "SHEEP": 12,
+              "COW": 6
+            },
+            "kinds": {
+              "PASTURE": 19
+            },
+            "yarn_store": true,
+            "shops": [
+              "FARMERS_MARKET",
+              "BAKERY",
+              "YARN_STORE",
+              "PIZZA_SHOP",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 131569.0,
+            "seed": 0,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 164051.0,
+            "herd_structures": 18,
+            "herd_occupied": 18,
+            "species": {
+              "SHEEP": 10,
+              "COW": 8
+            },
+            "kinds": {
+              "PASTURE": 18
+            },
+            "yarn_store": true,
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "FARMERS_MARKET",
+              "ICE_CREAM_SHOP",
+              "YARN_STORE",
+              "ICE_CREAM_SHOP",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 164051.0,
+            "seed": 1,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 143857.0,
+            "herd_structures": 19,
+            "herd_occupied": 18,
+            "species": {
+              "SHEEP": 12,
+              "COW": 6
+            },
+            "kinds": {
+              "PASTURE": 19
+            },
+            "yarn_store": true,
+            "shops": [
+              "YARN_STORE",
+              "FARMERS_MARKET",
+              "PET_CAFE",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP",
+              "SMOOTHIE_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 143857.0,
+            "seed": 2,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 132352.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "FARMERS_MARKET",
+              "BRUNCH_SPOT",
+              "BRUNCH_SPOT",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 132352.0,
+            "seed": 3,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 138200.0,
+            "herd_structures": 15,
+            "herd_occupied": 14,
+            "species": {
+              "SHEEP": 4,
+              "COW": 10
+            },
+            "kinds": {
+              "PASTURE": 15
+            },
+            "yarn_store": false,
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "BRUNCH_SPOT",
+              "PET_CAFE",
+              "PET_CAFE",
+              "BRUNCH_SPOT",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 138200.0,
+            "seed": 4,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 117859.0,
+            "herd_structures": 18,
+            "herd_occupied": 18,
+            "species": {
+              "COW": 6,
+              "SHEEP": 12
+            },
+            "kinds": {
+              "PASTURE": 18
+            },
+            "yarn_store": true,
+            "shops": [
+              "PET_CAFE",
+              "BAKERY",
+              "YARN_STORE",
+              "ICE_CREAM_SHOP",
+              "BAKERY",
+              "PIZZA_SHOP",
+              "YARN_STORE",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 117859.0,
+            "seed": 5,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 134128.0,
+            "herd_structures": 19,
+            "herd_occupied": 18,
+            "species": {
+              "SHEEP": 12,
+              "COW": 6
+            },
+            "kinds": {
+              "PASTURE": 19
+            },
+            "yarn_store": true,
+            "shops": [
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "BAKERY",
+              "FARMERS_MARKET",
+              "BAKERY",
+              "YARN_STORE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 134128.0,
+            "seed": 6,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 124421.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "PET_CAFE",
+              "SMOOTHIE_SHOP",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 124421.0,
+            "seed": 7,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 126274.0,
+            "herd_structures": 18,
+            "herd_occupied": 18,
+            "species": {
+              "SHEEP": 9,
+              "COW": 9
+            },
+            "kinds": {
+              "PASTURE": 18
+            },
+            "yarn_store": true,
+            "shops": [
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "PET_CAFE",
+              "PET_CAFE",
+              "YARN_STORE",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 126274.0,
+            "seed": 8,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 120585.0,
+            "herd_structures": 19,
+            "herd_occupied": 19,
+            "species": {
+              "SHEEP": 12,
+              "COW": 7
+            },
+            "kinds": {
+              "PASTURE": 19
+            },
+            "yarn_store": true,
+            "shops": [
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "BRUNCH_SPOT",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "BAKERY",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 120585.0,
+            "seed": 9,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 103061.0,
+            "herd_structures": 19,
+            "herd_occupied": 19,
+            "species": {
+              "SHEEP": 11,
+              "COW": 8
+            },
+            "kinds": {
+              "PASTURE": 19
+            },
+            "yarn_store": true,
+            "shops": [
+              "PET_CAFE",
+              "ICE_CREAM_SHOP",
+              "BAKERY",
+              "PET_CAFE",
+              "PET_CAFE",
+              "YARN_STORE",
+              "PET_CAFE",
+              "YARN_STORE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 103061.0,
+            "seed": 10,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 134011.0,
+            "herd_structures": 18,
+            "herd_occupied": 18,
+            "species": {
+              "SHEEP": 11,
+              "COW": 7
+            },
+            "kinds": {
+              "PASTURE": 18
+            },
+            "yarn_store": true,
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "SMOOTHIE_SHOP",
+              "PET_CAFE",
+              "YARN_STORE",
+              "ICE_CREAM_SHOP",
+              "PET_CAFE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 134011.0,
+            "seed": 11,
+            "yarn_branch_animals": 18
+          }
+        ]
+      }
     }
   },
-  "note": "Primary herd metric is GameState.animal_structures() (COOP/PASTURE tiles). herd_occupied counts tiles with animal set. yarn_branch_animals only binds after day 12 on the yarn shop branch; day 11 still targets 14, and targets never shrink."
+  "held_out": {
+    "seeds": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "baseline_yarn_branch_animals": 18,
+    "g1_table": [
+      {
+        "seed": 12,
+        "y12_structures": 14,
+        "y12_occupied": 14,
+        "y12_balance": 130861.0,
+        "y12_yarn_store": false,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 130861.0,
+        "y14_yarn_store": false,
+        "y16_structures": 14,
+        "y16_occupied": 14,
+        "y16_balance": 130861.0,
+        "y16_yarn_store": false,
+        "y18_structures": 14,
+        "y18_occupied": 14,
+        "y18_balance": 130861.0,
+        "y18_yarn_store": false,
+        "structures_moved": false,
+        "occupied_moved": false
+      },
+      {
+        "seed": 13,
+        "y12_structures": 14,
+        "y12_occupied": 14,
+        "y12_balance": 105024.0,
+        "y12_yarn_store": false,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 105024.0,
+        "y14_yarn_store": false,
+        "y16_structures": 14,
+        "y16_occupied": 14,
+        "y16_balance": 105024.0,
+        "y16_yarn_store": false,
+        "y18_structures": 14,
+        "y18_occupied": 14,
+        "y18_balance": 105024.0,
+        "y18_yarn_store": false,
+        "structures_moved": false,
+        "occupied_moved": false
+      },
+      {
+        "seed": 14,
+        "y12_structures": 14,
+        "y12_occupied": 14,
+        "y12_balance": 118991.0,
+        "y12_yarn_store": false,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 118991.0,
+        "y14_yarn_store": false,
+        "y16_structures": 14,
+        "y16_occupied": 14,
+        "y16_balance": 118991.0,
+        "y16_yarn_store": false,
+        "y18_structures": 14,
+        "y18_occupied": 14,
+        "y18_balance": 118991.0,
+        "y18_yarn_store": false,
+        "structures_moved": false,
+        "occupied_moved": false
+      },
+      {
+        "seed": 15,
+        "y12_structures": 14,
+        "y12_occupied": 13,
+        "y12_balance": 154508.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 151522.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 154291.0,
+        "y16_yarn_store": true,
+        "y18_structures": 19,
+        "y18_occupied": 18,
+        "y18_balance": 150896.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 16,
+        "y12_structures": 14,
+        "y12_occupied": 13,
+        "y12_balance": 109386.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 106376.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 94099.0,
+        "y16_yarn_store": true,
+        "y18_structures": 19,
+        "y18_occupied": 18,
+        "y18_balance": 94249.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 17,
+        "y12_structures": 14,
+        "y12_occupied": 13,
+        "y12_balance": 139221.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 134385.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 146032.0,
+        "y16_yarn_store": true,
+        "y18_structures": 19,
+        "y18_occupied": 18,
+        "y18_balance": 143754.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 18,
+        "y12_structures": 14,
+        "y12_occupied": 13,
+        "y12_balance": 143129.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 141114.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 150682.0,
+        "y16_yarn_store": true,
+        "y18_structures": 19,
+        "y18_occupied": 18,
+        "y18_balance": 146481.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 19,
+        "y12_structures": 14,
+        "y12_occupied": 14,
+        "y12_balance": 122040.0,
+        "y12_yarn_store": false,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 122040.0,
+        "y14_yarn_store": false,
+        "y16_structures": 14,
+        "y16_occupied": 14,
+        "y16_balance": 122040.0,
+        "y16_yarn_store": false,
+        "y18_structures": 14,
+        "y18_occupied": 14,
+        "y18_balance": 122040.0,
+        "y18_yarn_store": false,
+        "structures_moved": false,
+        "occupied_moved": false
+      },
+      {
+        "seed": 20,
+        "y12_structures": 14,
+        "y12_occupied": 14,
+        "y12_balance": 110138.0,
+        "y12_yarn_store": false,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 110138.0,
+        "y14_yarn_store": false,
+        "y16_structures": 14,
+        "y16_occupied": 14,
+        "y16_balance": 110138.0,
+        "y16_yarn_store": false,
+        "y18_structures": 14,
+        "y18_occupied": 14,
+        "y18_balance": 110138.0,
+        "y18_yarn_store": false,
+        "structures_moved": false,
+        "occupied_moved": false
+      },
+      {
+        "seed": 21,
+        "y12_structures": 14,
+        "y12_occupied": 14,
+        "y12_balance": 122241.0,
+        "y12_yarn_store": false,
+        "y14_structures": 14,
+        "y14_occupied": 14,
+        "y14_balance": 122241.0,
+        "y14_yarn_store": false,
+        "y16_structures": 14,
+        "y16_occupied": 14,
+        "y16_balance": 122241.0,
+        "y16_yarn_store": false,
+        "y18_structures": 14,
+        "y18_occupied": 14,
+        "y18_balance": 122241.0,
+        "y18_yarn_store": false,
+        "structures_moved": false,
+        "occupied_moved": false
+      },
+      {
+        "seed": 22,
+        "y12_structures": 15,
+        "y12_occupied": 13,
+        "y12_balance": 141164.0,
+        "y12_yarn_store": true,
+        "y14_structures": 15,
+        "y14_occupied": 14,
+        "y14_balance": 139362.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 144110.0,
+        "y16_yarn_store": true,
+        "y18_structures": 19,
+        "y18_occupied": 18,
+        "y18_balance": 141729.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      },
+      {
+        "seed": 23,
+        "y12_structures": 14,
+        "y12_occupied": 13,
+        "y12_balance": 134528.0,
+        "y12_yarn_store": true,
+        "y14_structures": 14,
+        "y14_occupied": 13,
+        "y14_balance": 127087.0,
+        "y14_yarn_store": true,
+        "y16_structures": 16,
+        "y16_occupied": 16,
+        "y16_balance": 119032.0,
+        "y16_yarn_store": true,
+        "y18_structures": 18,
+        "y18_occupied": 18,
+        "y18_balance": 116644.0,
+        "y18_yarn_store": true,
+        "structures_moved": true,
+        "occupied_moved": true
+      }
+    ],
+    "summaries": {
+      "12": {
+        "n": 12,
+        "mean_reward": 127602.6,
+        "min_reward": 105024.0,
+        "max_reward": 154508.0,
+        "mean_structures": 14.08,
+        "min_structures": 14,
+        "max_structures": 15,
+        "mean_occupied": 13.5,
+        "min_occupied": 13,
+        "max_occupied": 14,
+        "yarn_frac": 0.5,
+        "per_seed_ge_0_98_baseline": false,
+        "n_seeds_ge_0_98_baseline": 10,
+        "failed_seeds": [
+          17,
+          18
+        ],
+        "rewards": [
+          130861.0,
+          105024.0,
+          118991.0,
+          154508.0,
+          109386.0,
+          139221.0,
+          143129.0,
+          122040.0,
+          110138.0,
+          122241.0,
+          141164.0,
+          134528.0
+        ],
+        "structures": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          15,
+          14
+        ],
+        "occupied": [
+          14,
+          14,
+          14,
+          13,
+          13,
+          13,
+          13,
+          14,
+          14,
+          14,
+          13,
+          13
+        ],
+        "rows": [
+          {
+            "reward": 130861.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 130861.0,
+            "seed": 12,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 105024.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "FARMERS_MARKET",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 105024.0,
+            "seed": 13,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 118991.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 118991.0,
+            "seed": 14,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 154508.0,
+            "herd_structures": 14,
+            "herd_occupied": 13,
+            "species": {
+              "COW": 5,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "ICE_CREAM_SHOP",
+              "YARN_STORE",
+              "FARMERS_MARKET",
+              "PIZZA_SHOP",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP",
+              "PET_CAFE",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 154508.0,
+            "seed": 15,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 109386.0,
+            "herd_structures": 14,
+            "herd_occupied": 13,
+            "species": {
+              "COW": 5,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "BAKERY",
+              "PET_CAFE",
+              "YARN_STORE",
+              "BAKERY",
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "PET_CAFE",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 109386.0,
+            "seed": 16,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 139221.0,
+            "herd_structures": 14,
+            "herd_occupied": 13,
+            "species": {
+              "COW": 5,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 139221.0,
+            "seed": 17,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 143129.0,
+            "herd_structures": 14,
+            "herd_occupied": 13,
+            "species": {
+              "COW": 5,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "BRUNCH_SPOT",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "BAKERY",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 143129.0,
+            "seed": 18,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 122040.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "BAKERY",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 122040.0,
+            "seed": 19,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 110138.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 110138.0,
+            "seed": 20,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 122241.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "ICE_CREAM_SHOP",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "SMOOTHIE_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 122241.0,
+            "seed": 21,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 141164.0,
+            "herd_structures": 15,
+            "herd_occupied": 13,
+            "species": {
+              "SHEEP": 8,
+              "COW": 5
+            },
+            "kinds": {
+              "PASTURE": 15
+            },
+            "yarn_store": true,
+            "shops": [
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "PET_CAFE",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 141164.0,
+            "seed": 22,
+            "yarn_branch_animals": 12
+          },
+          {
+            "reward": 134528.0,
+            "herd_structures": 14,
+            "herd_occupied": 13,
+            "species": {
+              "COW": 5,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "BAKERY",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP",
+              "ICE_CREAM_SHOP",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 134528.0,
+            "seed": 23,
+            "yarn_branch_animals": 12
+          }
+        ]
+      },
+      "14": {
+        "n": 12,
+        "mean_reward": 125761.8,
+        "min_reward": 105024.0,
+        "max_reward": 151522.0,
+        "mean_structures": 14.08,
+        "min_structures": 14,
+        "max_structures": 15,
+        "mean_occupied": 13.92,
+        "min_occupied": 13,
+        "max_occupied": 14,
+        "yarn_frac": 0.5,
+        "per_seed_ge_0_98_baseline": false,
+        "n_seeds_ge_0_98_baseline": 10,
+        "failed_seeds": [
+          17,
+          18
+        ],
+        "rewards": [
+          130861.0,
+          105024.0,
+          118991.0,
+          151522.0,
+          106376.0,
+          134385.0,
+          141114.0,
+          122040.0,
+          110138.0,
+          122241.0,
+          139362.0,
+          127087.0
+        ],
+        "structures": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          15,
+          14
+        ],
+        "occupied": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          13
+        ],
+        "rows": [
+          {
+            "reward": 130861.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 130861.0,
+            "seed": 12,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 105024.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "FARMERS_MARKET",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 105024.0,
+            "seed": 13,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 118991.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 118991.0,
+            "seed": 14,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 151522.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 6,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "ICE_CREAM_SHOP",
+              "YARN_STORE",
+              "FARMERS_MARKET",
+              "PIZZA_SHOP",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP",
+              "PET_CAFE",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 151522.0,
+            "seed": 15,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 106376.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 6,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "BAKERY",
+              "PET_CAFE",
+              "YARN_STORE",
+              "BAKERY",
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "PET_CAFE",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 106376.0,
+            "seed": 16,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 134385.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 6,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 134385.0,
+            "seed": 17,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 141114.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 6,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "BRUNCH_SPOT",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "BAKERY",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 141114.0,
+            "seed": 18,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 122040.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "BAKERY",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 122040.0,
+            "seed": 19,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 110138.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 110138.0,
+            "seed": 20,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 122241.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "ICE_CREAM_SHOP",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "SMOOTHIE_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 122241.0,
+            "seed": 21,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 139362.0,
+            "herd_structures": 15,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 6,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 15
+            },
+            "yarn_store": true,
+            "shops": [
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "PET_CAFE",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 139362.0,
+            "seed": 22,
+            "yarn_branch_animals": 14
+          },
+          {
+            "reward": 127087.0,
+            "herd_structures": 14,
+            "herd_occupied": 13,
+            "species": {
+              "COW": 5,
+              "SHEEP": 8
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": true,
+            "shops": [
+              "BAKERY",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP",
+              "YARN_STORE",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 127087.0,
+            "seed": 23,
+            "yarn_branch_animals": 14
+          }
+        ]
+      },
+      "16": {
+        "n": 12,
+        "mean_reward": 126461.8,
+        "min_reward": 94099.0,
+        "max_reward": 154291.0,
+        "mean_structures": 15.0,
+        "min_structures": 14,
+        "max_structures": 16,
+        "mean_occupied": 15.0,
+        "min_occupied": 14,
+        "max_occupied": 16,
+        "yarn_frac": 0.5,
+        "per_seed_ge_0_98_baseline": true,
+        "n_seeds_ge_0_98_baseline": 12,
+        "failed_seeds": [],
+        "rewards": [
+          130861.0,
+          105024.0,
+          118991.0,
+          154291.0,
+          94099.0,
+          146032.0,
+          150682.0,
+          122040.0,
+          110138.0,
+          122241.0,
+          144110.0,
+          119032.0
+        ],
+        "structures": [
+          14,
+          14,
+          14,
+          16,
+          16,
+          16,
+          16,
+          14,
+          14,
+          14,
+          16,
+          16
+        ],
+        "occupied": [
+          14,
+          14,
+          14,
+          16,
+          16,
+          16,
+          16,
+          14,
+          14,
+          14,
+          16,
+          16
+        ],
+        "rows": [
+          {
+            "reward": 130861.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 130861.0,
+            "seed": 12,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 105024.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "FARMERS_MARKET",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 105024.0,
+            "seed": 13,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 118991.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 118991.0,
+            "seed": 14,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 154291.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "COW": 6,
+              "SHEEP": 10
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "ICE_CREAM_SHOP",
+              "YARN_STORE",
+              "FARMERS_MARKET",
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "ICE_CREAM_SHOP",
+              "PET_CAFE",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 154291.0,
+            "seed": 15,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 94099.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "COW": 6,
+              "SHEEP": 10
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "BAKERY",
+              "PET_CAFE",
+              "YARN_STORE",
+              "BAKERY",
+              "BAKERY",
+              "FARMERS_MARKET",
+              "PET_CAFE",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 94099.0,
+            "seed": 16,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 146032.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "COW": 6,
+              "SHEEP": 10
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 146032.0,
+            "seed": 17,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 150682.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "COW": 6,
+              "SHEEP": 10
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "BRUNCH_SPOT",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "SMOOTHIE_SHOP",
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "YARN_STORE",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 150682.0,
+            "seed": 18,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 122040.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "BAKERY",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 122040.0,
+            "seed": 19,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 110138.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 110138.0,
+            "seed": 20,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 122241.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "ICE_CREAM_SHOP",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "SMOOTHIE_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 122241.0,
+            "seed": 21,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 144110.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "COW": 6,
+              "SHEEP": 10
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "BRUNCH_SPOT",
+              "PET_CAFE",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 144110.0,
+            "seed": 22,
+            "yarn_branch_animals": 16
+          },
+          {
+            "reward": 119032.0,
+            "herd_structures": 16,
+            "herd_occupied": 16,
+            "species": {
+              "COW": 6,
+              "SHEEP": 10
+            },
+            "kinds": {
+              "PASTURE": 16
+            },
+            "yarn_store": true,
+            "shops": [
+              "BAKERY",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "FARMERS_MARKET",
+              "YARN_STORE",
+              "FARMERS_MARKET",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 119032.0,
+            "seed": 23,
+            "yarn_branch_animals": 16
+          }
+        ]
+      },
+      "18": {
+        "n": 12,
+        "mean_reward": 125254.0,
+        "min_reward": 94249.0,
+        "max_reward": 150896.0,
+        "mean_structures": 16.42,
+        "min_structures": 14,
+        "max_structures": 19,
+        "mean_occupied": 16.0,
+        "min_occupied": 14,
+        "max_occupied": 18,
+        "yarn_frac": 0.5,
+        "per_seed_ge_0_98_baseline": true,
+        "n_seeds_ge_0_98_baseline": 12,
+        "failed_seeds": [],
+        "rewards": [
+          130861.0,
+          105024.0,
+          118991.0,
+          150896.0,
+          94249.0,
+          143754.0,
+          146481.0,
+          122040.0,
+          110138.0,
+          122241.0,
+          141729.0,
+          116644.0
+        ],
+        "structures": [
+          14,
+          14,
+          14,
+          19,
+          19,
+          19,
+          19,
+          14,
+          14,
+          14,
+          19,
+          18
+        ],
+        "occupied": [
+          14,
+          14,
+          14,
+          18,
+          18,
+          18,
+          18,
+          14,
+          14,
+          14,
+          18,
+          18
+        ],
+        "rows": [
+          {
+            "reward": 130861.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 130861.0,
+            "seed": 12,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 105024.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "FARMERS_MARKET",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 105024.0,
+            "seed": 13,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 118991.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 118991.0,
+            "seed": 14,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 150896.0,
+            "herd_structures": 19,
+            "herd_occupied": 18,
+            "species": {
+              "SHEEP": 12,
+              "COW": 6
+            },
+            "kinds": {
+              "PASTURE": 19
+            },
+            "yarn_store": true,
+            "shops": [
+              "ICE_CREAM_SHOP",
+              "YARN_STORE",
+              "FARMERS_MARKET",
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 150896.0,
+            "seed": 15,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 94249.0,
+            "herd_structures": 19,
+            "herd_occupied": 18,
+            "species": {
+              "SHEEP": 12,
+              "COW": 6
+            },
+            "kinds": {
+              "PASTURE": 19
+            },
+            "yarn_store": true,
+            "shops": [
+              "BAKERY",
+              "PET_CAFE",
+              "YARN_STORE",
+              "BAKERY",
+              "PIZZA_SHOP",
+              "YARN_STORE",
+              "PET_CAFE",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 94249.0,
+            "seed": 16,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 143754.0,
+            "herd_structures": 19,
+            "herd_occupied": 18,
+            "species": {
+              "SHEEP": 12,
+              "COW": 6
+            },
+            "kinds": {
+              "PASTURE": 19
+            },
+            "yarn_store": true,
+            "shops": [
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "PIZZA_SHOP",
+              "BRUNCH_SPOT",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "ICE_CREAM_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 143754.0,
+            "seed": 17,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 146481.0,
+            "herd_structures": 19,
+            "herd_occupied": 18,
+            "species": {
+              "SHEEP": 12,
+              "COW": 6
+            },
+            "kinds": {
+              "PASTURE": 19
+            },
+            "yarn_store": true,
+            "shops": [
+              "BRUNCH_SPOT",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "YARN_STORE",
+              "YARN_STORE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 146481.0,
+            "seed": 18,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 122040.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "BAKERY",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "FARMERS_MARKET",
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 122040.0,
+            "seed": 19,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 110138.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "PET_CAFE",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "FARMERS_MARKET"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 110138.0,
+            "seed": 20,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 122241.0,
+            "herd_structures": 14,
+            "herd_occupied": 14,
+            "species": {
+              "COW": 10,
+              "SHEEP": 4
+            },
+            "kinds": {
+              "PASTURE": 14
+            },
+            "yarn_store": false,
+            "shops": [
+              "PET_CAFE",
+              "PIZZA_SHOP",
+              "ICE_CREAM_SHOP",
+              "BAKERY",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "PIZZA_SHOP",
+              "SMOOTHIE_SHOP"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 122241.0,
+            "seed": 21,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 141729.0,
+            "herd_structures": 19,
+            "herd_occupied": 18,
+            "species": {
+              "COW": 6,
+              "SHEEP": 12
+            },
+            "kinds": {
+              "PASTURE": 19
+            },
+            "yarn_store": true,
+            "shops": [
+              "PIZZA_SHOP",
+              "FARMERS_MARKET",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "FARMERS_MARKET",
+              "ICE_CREAM_SHOP",
+              "PET_CAFE",
+              "BAKERY"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 141729.0,
+            "seed": 22,
+            "yarn_branch_animals": 18
+          },
+          {
+            "reward": 116644.0,
+            "herd_structures": 18,
+            "herd_occupied": 18,
+            "species": {
+              "COW": 6,
+              "SHEEP": 12
+            },
+            "kinds": {
+              "PASTURE": 18
+            },
+            "yarn_store": true,
+            "shops": [
+              "BAKERY",
+              "YARN_STORE",
+              "BRUNCH_SPOT",
+              "BAKERY",
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "YARN_STORE"
+            ],
+            "hands": 0,
+            "quadrants": 3,
+            "money": 116644.0,
+            "seed": 23,
+            "yarn_branch_animals": 18
+          }
+        ]
+      }
+    }
+  },
+  "note": "Primary herd metric is GameState.animal_structures() (COOP/PASTURE tiles). herd_occupied counts tiles with animal set. yarn_branch_animals only binds after day 12 on the yarn shop branch; day 11 still targets 14, and targets never shrink. Screen and held-out each pair against yarn=18 on the SAME seed list."
 }

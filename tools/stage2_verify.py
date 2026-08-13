@@ -40,7 +40,6 @@ Outputs
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 import os
 import sys
@@ -54,11 +53,13 @@ from src.agent import strategy as STRAT  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
 
-# --- import the winrate_gate module by path so we can reuse its machinery ----
-_spec = importlib.util.spec_from_file_location(
-    "winrate_gate_stage2", os.path.join(ROOT, "tools", "winrate_gate.py"))
-wg = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(wg)
+# Import as a real module so IsolatedFileAgent's spawn target is picklable
+# on Windows (spec_from_file_location names it winrate_gate_stage2 and spawn
+# cannot reload that).
+_TOOLS = os.path.join(ROOT, "tools")
+if _TOOLS not in sys.path:
+    sys.path.insert(0, _TOOLS)
+import winrate_gate as wg  # noqa: E402
 
 # Reuse these directly from winrate_gate.
 run_game = wg.run_game
@@ -273,6 +274,8 @@ def main():
     best = next((e for e in rows if e["verdict"] == "STRICTLY_BETTER"), None)
     out_report = {
         "mode": args.mode,
+        "seeds": seeds,
+        "file_opponent": args.file_opponent,
         "baseline": baseline_stats,
         "n_survivors_checked": len(rows),
         "n_strictly_better": sum(1 for e in rows
