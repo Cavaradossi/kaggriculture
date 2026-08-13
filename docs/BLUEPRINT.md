@@ -1242,6 +1242,32 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   （如 `staged_cap2` 的 cohort/land 时机）。收官清算已证死路，排除。
 - 证据：`replay_catalog/references/planner_behavior_p8_search.json`。
 
+#### 16.19.17 P9 联合战略 option 搜索（2026-08-14 定稿，Mac 侧实现 + 搜索 spec）
+
+- **本阶段定位（蒸馏总纲回扣）**：P4–P8 全部卡在 `planner_behavior` **微观行为层**（care 路由 / wheat 优先级 / herd 重定向）的静态+条件搜索，5 轮 0 幸存。章程要的是**战略决策粒度**（作物配比 / 牲畜目标 / 扩地时机 / crew）。P9 第一次真正换层：搜 `staged_cap2`（扩地时机+crew 缩放+牲畜目标，本就 ON）**联合激活 ROUTE-ZONE-001** 的紧凑策略。
+- **关键现实校正（读 `params/strategy.json` 发现）**：`staged_cap2` 在生产里**已是 `true`**（第 7 行），in-code `PARAM_DEFAULTS`（`strategy.py:56` 写 `False`）与文件末尾陈旧 `_note: "All layers default OFF"` 都**已过时**。"启用 staged_cap2" 对 P9 是 **no-op**；真正的新杠杆是 **route_zone 的激活**——生产 `routing_mode="hungarian"`（`strategy.json:2`），所以 route_zone 目前**完全 dormant**。§16.6 的结论（"扩地本身对 elite 池中性，须联合 route_zone + crew 缩放才转盈"）正对应：扩地(staged)已在生产，缺的正好是 route_zone 激活 + crew 缩放。
+- **激活机制已核验（不是 no-op，区别于 `early_wheat_day`）**：
+  - `temporary_overrides(routing="zone")` → `strategy.py:315` 改写 `routing_mode`；`scheduler_turn.py:785` `mode = routing_mode or plan.get("routing_mode") or strategy_routing_mode()`；`policy.py:188` 调 `build_turn_actions(state, plan)` **不传** `routing_mode`，且 planner 不在 `plan` 里设 `routing_mode` → `mode` 必然落到 `strategy_routing_mode()`（读 override）。故 `routing="zone"` 一定生效。
+  - route_zone 参数被真实消费：`scheduler_turn.py:789` 读 `route_zone_params()`，`routing.py:70/74` 把 `zone_penalty`/`shed_penalty` 计入路由成本。开启即对任务分配生效。
+  - **风险**：§16.6 因 move_share 回归风险把 route_zone 默认 OFF；`routing="zone"` 是架构级改动，可能大幅改变行为甚至崩溃。这正是 Gate B + 本回合复核要抓的。
+- **设计（已实现 `tools/staged_cap2_search.py`，新 harness，沿用 P8 Gate-B 结构）**：基线 = 生产（`routing="hungarian"`、staged ON、rz dormant）。每个 combo 用 `temporary_overrides(routing="zone", layers={"staged_cap2":True,"route_zone":True}, params_by_layer={...})` 激活 route_zone 并调 **单一** 子杠杆，便于定位哪块把脆弱 seed 抬过 0.98。**有界 12 格**：
+  - `p9_rz_on`（1）：纯激活 route_zone（默认 6/4）。
+  - `p9_rz_pen`（4）：`zone_penalty∈{4,8} × shed_penalty∈{2,6}`。
+  - `p9_crew`（3）：`expansion_hands∈{8,10,14}`（§16.6 第二必需件）。
+  - `p9_land`（2）：`second_land_day∈{9,10}`。
+  - `p9_cohort`（1）：`cohort_control=True`（作物 cohort 纪律参考）。
+  - `p9_joint`（1）：§16.6 全件最佳猜测（`zp=4,sp=4,expansion_hands=12,second_land_day=10`）。
+  - 对照 = 生产（不覆盖，combo=None）。
+- **两阶段门禁（沿用，Gate A 已 PASS，seed0=131569.0）**：Stage1 = train 0–11 每 seed `reward/baseline ≥ 0.98`（任一破即淘汰）；Stage2 = held-out 12–23 `mean`/`min` **均不退化** 且 Wilson `ci_low > 0.5`。每格报 `mean` **和** `min`。
+- **退出准则（防再空转）**：
+  - 若 **≥1 幸存者** → 联合战略 option 通过 Gate B，即蒸馏产物：一组紧凑标量（route_zone 惩罚 + staged 时序/crew 参数）。下一步 **P10 = 蒸馏**：写进 `staged_cap2` 默认参数（少量标量，1s 推理），过 Gate C（winrate + 公开 LB 不退化）后翻 ON。
+  - 若 **0 幸存者** → **不晋级、不改 `strategy.json`、不提交**。结论写本节：联合 option 仍救不回脆弱 seed（route_zone 或架构级改动本身有回归/崩溃）→ 蒸馏该战略轴也穷尽，转向**别的战略杠杆**（如作物配比 cohort 的更细粒度，或承认本批行为/战略微调均无法过 Gate B、需回到建模层找上界）。红线：不得为过 Gate 放宽 0.98 或 `ci_low>0.5`。
+- **Cursor 交接（自包含 handoff 见本会话 Mac 回复）**：Windows 端 `git pull`（远端含本 P9 harness）→ 跑 `pytest -q`（确认无回归；P9 复用既有 planner 测试，不新增）→ 跑
+  `tools/staged_cap2_search.py --workers 10`（12 格网格已内嵌）→ 写
+  `replay_catalog/references/staged_cap2_p9_search.json` → 结论直写 **§16.19.18** →
+  `git add` JSON+BLUEPRINT → `git commit` → `git push origin` → 回报 commit hash。严禁复活 `param_search.py`/`herd_sweep.py`；
+  不新建临时 .md；引擎锁 `kaggle-environments==1.32.6`（`fb9215c5…ba2bcf`）；route_zone 若引发崩溃/超时须在结论中明示，不得静默。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、
