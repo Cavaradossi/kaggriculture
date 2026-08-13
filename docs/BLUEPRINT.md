@@ -1172,14 +1172,19 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   `test_route_animal_care_uncared_mode_is_searchable`（seed1 有积压→触发≠锚点）与
   `test_route_animal_care_uncared_herd_mode_noop_above_herd_min`（herd_min=999→永不开火==锚点）。
   既有 `test_default_seed0_unchanged` / `test_layer_on_but_knobs_off_still_unchanged` 在 `mode` 默认 `"day"` 下仍成立。
-- **P8 搜索空间（有界，约 36 格）**：只读 `temporary_overrides(layers={"planner_behavior":True}, params_by_layer={...})`，
-  **绝不改 `params/strategy.json` 默认**。
-  - `route_animal_care=True` 固定；`route_animal_care_mode ∈ {uncared, uncared_herd}`（不搜旧 `"day"`，它已被 P7 证伪）。
+- **P8 搜索空间（有界，22 格，已内嵌 `tools/planner_behavior_search.py::build_grid_p8`）**：只读
+  `temporary_overrides(layers={"planner_behavior":True}, params_by_layer={...})`，**绝不改 `params/strategy.json` 默认**。
+  关键隔离：`early_wheat_priority` 在全部组合里**固定为 False（=生产默认）**，使唯一被扫的变量就是 care 门控本身
+  （care 触发时仍会强制耦合的 `early_wheat_topup`， wheat 供应不受影响）。
+  - `route_animal_care=True` 固定；`route_animal_care_mode ∈ {uncared, uncared_herd}`（不搜旧 `"day"` 作为主变量，
+    但它作为 1 个参照格保留，见下）。
   - `route_animal_care_day ∈ {3, 9}`（安全上限；条件谓词做真门控，宽上限测脆弱 seed 是否仅因日窗太窄而破）。
-  - `route_animal_care_herd_min ∈ {8}`（仅 `uncared_herd` 用；先定值，不过搜）。
-  - `large_herd_redirect ∈ {False, conditional}`；若 conditional：`large_herd_threshold ∈ {10, 12}`、
+  - `route_animal_care_herd_min = 8`（仅 `uncared_herd` 用；先定值，不过搜）。
+  - `large_herd_redirect ∈ {False, True}`（代码内 Axis-3 **已条件化**：仅当 `uncared>0` 才按比例缩放，
+    故 `True` 即"条件策略"，无需字符串标记）；`True` 时 `large_herd_threshold ∈ {10, 12}`、
     `large_herd_crop_factor ∈ {0.3, 0.5}`（14/0.7 在 P6 明显最差，先排除）。
-  - 对照基线：两轴全 OFF（生产别名，1 格）。预算：~36 格 × 24 seed × 2 阶段 ≈ 1700 局 ≈ 12 min @ 10w。
+  - 参照格（1）：`mode="day", day=3, herd=False` —— 复刻 P7 绑定档，与条件门控做同口径对比。
+  - 对照基线（1）：两轴全 OFF（生产别名）。预算：22 格 × 24 seed × 2 阶段 ≈ 1056 局 ≈ 8 min @ 10w。
 - **两阶段门禁（沿用，Gate A 已 PASS）**：Stage1 = train 0–11 每 seed `reward/baseline ≥ 0.98`（任一破即淘汰）；
   Stage2 = held-out 12–23 `mean`/`min` **均不退化** 且 Wilson `ci_low > 0.5`。每格报 `mean` **和** `min`。
 - **退出准则（关键，避免再空转）**：
@@ -1190,8 +1195,8 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
     在"固定/条件"两种形态下均无稳健幸存者，蒸馏应转向**别的杠杆**（如 `staged_cap2` 的 cohort/land 时机，或收官清算已证死路
     故排除），而非继续加厚行为层。红线：不得为"过 Gate B"而放宽 0.98 地板或 `ci_low>0.5`。
 - **Cursor 交接（自包含 handoff 见本会话 Mac 回复）**：Windows 端 `git pull`（远端 `codex/strategy-cluster-research`
-  已含本 P8 条件门控代码）→ 跑 `pytest -q tests/t6_stress/test_planner_behavior.py` 全绿 →
-  跑 `tools/planner_behavior_search.py --grid p8`（按上空间）→ 写
+  已含本 P8 条件门控代码 **+ 内嵌 `build_grid_p8`**）→ 跑 `pytest -q tests/t6_stress/test_planner_behavior.py` 全绿 →
+  跑 `tools/planner_behavior_search.py --grid p8`（22 格网格已内嵌，无需手填）→ 写
   `replay_catalog/references/planner_behavior_p8_search.json` → 结论直写 **§16.19.16** →
   `git add` JSON+BLUEPRINT → `git commit` → `git push origin` → 回报 commit hash。严禁复活 `param_search.py`/`herd_sweep.py`；
   不新建临时 .md；引擎锁 `kaggle-environments==1.32.6`（`fb9215c5…ba2bcf`）。

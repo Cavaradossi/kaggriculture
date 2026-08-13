@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P6/P7 Gate-B search over planner_behavior (BLUEPRINT §16.19.12–16.19.14).
+"""P6/P7/P8 Gate-B search over planner_behavior (BLUEPRINT §16.19.12–16.19.15).
 
 Planner-level knobs (NOT the P0 scheduler-layer behavioral_search search).
 Injected only via strategy.temporary_overrides on planner_behavior.
@@ -101,6 +101,64 @@ def build_grid_p7():
             "early_wheat_day": wheat_day,
             "large_herd_redirect": False,
         }, "p7_care_wheat"))
+    return out
+
+
+def build_grid_p8():
+    """P8 conditional-strategy Gate-B search (BLUEPRINT §16.19.15).
+
+    Axis-1 care routing is gated on an OBSERVABLE state predicate (uncared
+    animals) instead of a fixed day window. The OLD fixed window forced care
+    onto every seed during opening days and crashed fragile seeds (P6/P7 Gate-B,
+    train min ratio 0.8477). Axis-3 large_herd_redirect is already CONDITIONAL in
+    code (fires only when uncared animals exist), so we sweep it as the boolean
+    True with threshold/factor. early_wheat_priority is held False (= production
+    default) so the ONLY swept variable is the care gate; route_animal_care still
+    forces the coupled wheat topup whenever it fires. A single mode="day" day=3
+    reference reproduces the P7 binding for a like-for-like compare.
+    """
+    modes = ("uncared", "uncared_herd")
+    days = (3, 9)
+    herd_variants = [
+        False,
+        (10, 0.3), (10, 0.5), (12, 0.3), (12, 0.5),
+    ]
+    out = []
+    for mode in modes:
+        for day in days:
+            for herd in herd_variants:
+                combo = {
+                    "route_animal_care": True,
+                    "route_animal_care_mode": mode,
+                    "route_animal_care_day": day,
+                    "route_animal_care_herd_min": 8,  # only used by uncared_herd
+                    "early_wheat_priority": False,    # production default
+                }
+                if herd:
+                    th, fac = herd
+                    combo["large_herd_redirect"] = True
+                    combo["large_herd_threshold"] = th
+                    combo["large_herd_crop_factor"] = fac
+                else:
+                    combo["large_herd_redirect"] = False
+                out.append((combo, "p8_conditional"))
+    # Reference: reproduce the P7 binding (fixed day window) under the new harness
+    # for a like-for-like compare vs the conditional gate.
+    out.append(({
+        "route_animal_care": True,
+        "route_animal_care_mode": "day",
+        "route_animal_care_day": 3,
+        "early_wheat_priority": False,
+        "large_herd_redirect": False,
+    }, "p8_ref_day"))
+    # Control: production alias (every axis OFF).
+    out.append(({
+        "route_animal_care": False,
+        "route_animal_care_day": 3,
+        "early_wheat_priority": False,
+        "early_wheat_day": 3,
+        "large_herd_redirect": False,
+    }, "p8_control"))
     return out
 
 
@@ -246,19 +304,22 @@ def _evaluate(combo, family, rewards, baseline, train, held):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--grid", choices=["p6", "p7"], default="p6")
+    ap.add_argument("--grid", choices=["p6", "p7", "p8"], default="p6")
     ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--output", default="")
     args = ap.parse_args()
     os.chdir(ROOT)
     if not args.output:
-        args.output = (
-            "replay_catalog/references/planner_behavior_p7_search.json"
-            if args.grid == "p7" else
-            "replay_catalog/references/planner_behavior_search.json"
-        )
+        if args.grid == "p8":
+            args.output = "replay_catalog/references/planner_behavior_p8_search.json"
+        elif args.grid == "p7":
+            args.output = "replay_catalog/references/planner_behavior_p7_search.json"
+        else:
+            args.output = "replay_catalog/references/planner_behavior_search.json"
 
-    if args.grid == "p7":
+    if args.grid == "p8":
+        combos = build_grid_p8()
+    elif args.grid == "p7":
         combos = build_grid_p7()
     else:
         combos = build_grid_p6()
@@ -330,6 +391,15 @@ def main():
         "n_combos": len(ranked),
         "grid": args.grid,
         "note": (
+            "P8 planner-level conditional-strategy search. Axis-1 care routing "
+            "gated on observable upkeep backlog (route_animal_care_mode in "
+            "{uncared, uncared_herd}); Axis-3 large_herd_redirect already "
+            "conditional in code. early_wheat_priority held False (production "
+            "default) so the only swept variable is the care gate. Not "
+            "param_search.py. Stage1 = min_s reward[s]/baseline[s] >= 0.98 on "
+            "seeds 0-11. Stage2 = held-out 12-23 mean/min non-regression AND "
+            "Wilson ci_low of P(combo>baseline) > 0.5."
+            if args.grid == "p8" else
             "planner-level search. Not param_search.py. "
             "Stage1 = min_s reward[s]/baseline[s] >= 0.98 on seeds 0-11. "
             "Stage2 = held-out 12-23 mean/min non-regression AND Wilson "
