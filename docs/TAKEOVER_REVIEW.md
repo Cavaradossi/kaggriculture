@@ -1,6 +1,7 @@
 # Kaggriculture — 接管复盘与可验收目标（Take‑over Review）
 
 > 撰写：2026-08-12 接管时；基线 `git HEAD = d6b1139`（`sub/2026-08-12-b`，hybrid crop mix）。
+> **2026-08-13 复核接管 @ `13c2f56`**（`codex/strategy-cluster-research`，"prototype staged cap2 spatial crew challenger"）：见 §8。
 > 配套文档：基座三件套 `COMPETITION_OVERVIEW.md` / `MODELING.md` / `BLUEPRINT.md`；漂移登记见 `BLUEPRINT §16`。
 > 目的：**接管代码仓库并可持续迭代提交**，把原始（混乱）的 prompt 收敛为可验收目标。
 
@@ -112,3 +113,73 @@ opponent_tracker / e6_consumer / market_impact / meta_controller  # L2/L3/L4 战
 2. **重锁 champion**：把 `winrate_gate` 的 `--opponent` 指向 `55450941` 的锁定 worktree（当前最高分），使 G4 以真实最强版为基线。
 3. **首轮实质实验**：在 G4 门禁下重测「2nd‑quadrant 专用运输 + 对手感知错峰」（LOGISTICS 缺口），或动物效率（A4/A5），任一 `STRICTLY_BETTER` 即晋级。
 4. **今日配额**（剩 3 次）：1 次 challenger（上述实验之一）+ 穿插重提 `55450941` champion，遵守 G6。
+
+---
+
+## 8. 2026-08-13 复核接管 @ `13c2f56`（prototype staged cap2 spatial crew challenger）
+
+> 目的：在用户要求下重新接管仓库（code review → take over `13c2f56` → 运行下一门禁）。
+> 本轮焦点：把 E5-OPTION-002 的「联合 challenger」推过 `winrate_gate` 的
+> **独立 seed cluster + champion 双座位** 门禁。
+
+### 8.1 仓库实况复核（与文档对照，确认无新增漂移）
+
+- **流水线**：`main.py → policy.agent` 经 `GameState → planner_day.decide → market_planner.build_market_orders → scheduler_turn.build_turn_actions → safety_layer.sanitize → opponent_tracker`；`degrade` 降级阶梯第 0 层，**safety 永不剥离**。ONLINE 零 assert（`agent()` 包 try/except → `empty_action()`；各 loader 永不 raise）。与 `MODELING §7` / `BLUEPRINT §3/§4` 一致。
+- **路由默认**：`strategy.json:routing_mode="hungarian"`，`strategy.py:DEFAULT_ROUTING_MODE="hungarian"`；`zone` 为实验态（ROUTE-ZONE-001，OFF）。D8 已对齐。
+- **`plant_priority` 死字段（D5）**：生产 `staged_cap2=false` 时 `scheduler_turn._crop_to_plant` 只用 `_CROP_PLANT_PRIORITY`，`plan["plant_priority"]` 从不读取。`staged_cap2=true` 且 `buy_land_target>1` 时才接线（1-land 仍走已验证顺序，构成 true superset，修复了「开 flag 即悄悄重排 1-land 导致 seed0 回退 ~20%」的陷阱）。**确认 D5 仍是真实现状。**
+- **动物默认开**：`params/budget.json:animals.enable=true, archetype="cow_4sheep_fertilizer_bootstrap"` —— 生产即 cow+4sheep 融资原型。BLUEPRINT §15 已登记 E3 完成，非新漂移。
+- **`staged_cap2` 标志默认 OFF**：`strategy.json:layers.staged_cap2=false`。**所以 `13c2f56` 在默认配置下与 cap1 字节级等价**，是 prototype；晋级前不得开启生产默认值（BLUEPRINT 晋级纪律）。
+
+### 8.2 「联合 challenger」的精确构造（关键，避免误测）
+
+`winrate_gate --mode file` 的 candidate 是**根目录 `main.py` 经 file-agent 加载**（读根 `strategy.json`）。
+要测「联合 challenger」必须让 candidate 进入 `staged_cap2` 态——其与
+`tools/_e5_joint_game.py` 的 `joint` 变体**逐参数一致**：
+
+| 参数 | 根 `strategy.json` staged_cap2 块 | `joint` 因子筛选变体 |
+|---|---|---|
+| expansion_hands | 12 | 12 |
+| strawberry_pre_cap/open/full | 6 / 12 / 18 | 6 / 12 / 18 |
+| spatial_cluster | true | true |
+| first_land_day / second_land_day | 6 / 10 | (DEFAULTS，因子筛选未覆盖→继承) |
+| first/second_land_min_herd | 5 / 10 | (同上) |
+
+⇒ 把 `strategy.json:layers.staged_cap2` 临时翻 `true`（参数块已精确等于 `joint`），
+即复现因子筛选的 `joint` 配置；跑完**立即 `git checkout` 还原**，不污染生产默认值。
+
+> 注：`first/second_land_min_herd` 在 `planner_day._staged_land_target` 中是否实际接线
+> 仍属 §16.6 登记的「crew/herd 前置未实现（仅注释）」开放项；但因子筛选本就用同
+> 一份参数经 `temporary_overrides` 得出 `joint` 结果，故门禁 candidate 行为与之等价。
+
+### 8.3 下一门禁（独立 seed cluster + champion 双座位）
+
+- Champion 锁定：`replay_catalog/champion-lineage.json` → `55455634` / `af14b0f` / `.wt_fert_base/main.py`（cap1，3 层全 off，无 `staged_cap2` 键 → 默认 cap1）。
+- 命令：`python tools/winrate_gate.py --mode file --opponent .wt_fert_base/main.py --seeds 3,4,5,6,7,8,9,10 --out-json replay_catalog/references/joint_vs_champion_seedcluster.json`（seeds 独立于因子筛选用的 0,1,2；默认双座位 mirror）。
+- 判据：`STRICTLY_BETTER` = Wilson `ci_low > 0.5` 且 `mean/min` 不回退；否则 `WORSE`/`INCONCLUSIVE`，candidate 不得替换 champion、不得进 latest-2。
+- 状态：**已完成 — VERDICT = WORSE（未晋级）**。结果见下表，已同步写入 `BLUEPRINT §16.6` 的「下一门禁」行。
+
+| 项 | 值 |
+|---|---|
+| VERDICT | **WORSE**（未晋级；candidate 不得替换 champion、不得进 latest-2、不得提交） |
+| seeds | 3,4,5,6,7,8,9,10（独立 cluster，避开因子筛选用过的 0,1,2） |
+| 双座位 | 是（mirror） |
+| games / wins / draws / losses | 16 / 1 / 0 / 15 |
+| independent_clusters / wins / draws / losses | 8 / 0 / 0 / 8 |
+| seed_clustered_score | 0.000 |
+| Wilson95% | [0.000, 0.324]（远低于 0.5） |
+| mean_cand / min_cand | 77574.7 / 39988.0 |
+| crashes | 0（运行干净，纯胜率落败） |
+| 证据 JSON | `replay_catalog/references/joint_vs_champion_seedcluster.json` |
+
+**判定与处置**：联合 challenger（staged_cap2 + 草莓 6→12→18 + 空间聚类 + 12-hand crew）在配对胜率上
+**显著劣于** cap1 冠军 `55455634`：8 个独立 seed cluster 全负（0/8），Wilson 上界 0.324 < 0.5。
+这与 BLUEPRINT §16.6 复核结论一致——「扩地本身对精英对手中性偏负，须补齐 ROUTE-ZONE-001
++ crew 缩放 + cohort + 维护预算 + 运行时 cap1 fallback 才能转盈」；单因子筛选里它只赢 `pass`（133k vs 123k），
+但 `pass` 远弱于真实冠军，不能作为晋级证据（D12 治理教训：门禁≠LB，须以真实对手胜率为据）。
+⇒ 按 G4 晋级纪律，**联合 challenger 不晋级、不打包、不提交**；生产 `staged_cap2` 维持 `false`（已 `git checkout` 还原，未污染默认值）。下一轮若再攻 throughput 缺口，应从「种植簇空间布局」或 E5 联合 option 的其余未实现组件切入，且须以独立 seed cluster + champion 双座位门禁复验。
+
+### 8.4 治理结论
+
+- 文档保真度：**高**。BLUEPRINT §16（D1–D14）是当前可信漂移登记的单一真源；本次复核未发现文档之外的新偏差（D5 死字段、hungarian 默认、动物默认开均已在册）。
+- 健康门禁：`tools/boundary_scan.py` → **BOUNDARY SCAN OK**（13c2f56 复测）。`smoke720` / `pytest` 沿用历史基线（≥399 passed）。
+- 接管判定：仓库可运行、门禁绿、champion 锁定溯源清晰（`af14b0f`/`55455634`）。可进入「联合 challenger 门禁」阶段。
