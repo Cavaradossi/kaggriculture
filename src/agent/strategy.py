@@ -155,9 +155,19 @@ PARAM_DEFAULTS = {
     # DEFAULT (layer OFF) must stay byte-identical to production.
     L_PLANNER_BEHAVIOR: {
         # Axis 1 -- early tend existing animals: route idle/available units to
-        # uncared animals (CARE) at highest priority on opening days.
+        # uncared animals (CARE) at highest priority. GATING (P8): the OLD fixed
+        # day window (route_animal_care_day) forced care onto every seed during
+        # opening days, which crashed fragile seeds (P6/P7 Gate-B, train min
+        # ratio 0.8477). P8 adds a state predicate so care fires ONLY when there
+        # is real upkeep backlog (uncared animals) -- the same observable-state
+        # guard P7 already shipped for Axis 3. mode="day" reproduces the legacy
+        # window (default, zero-regression); "uncared" / "uncared_herd" are the
+        # conditional variants P8 searches. route_animal_care_day is the safety
+        # cap (max day the gate may still fire) in every mode.
         "route_animal_care": False,
         "route_animal_care_day": 3,
+        "route_animal_care_mode": "day",
+        "route_animal_care_herd_min": 8,
         # Axis 2 -- early WHEAT procurement: raise WHEAT in seed/plant priority
         # and let a hungry in-place animal top up the shed via BUY_PRODUCT WHEAT.
         "early_wheat_priority": False,

@@ -1150,6 +1150,54 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   或给 day=3 CARE 加脆弱-seed 护栏。默认层保持 OFF。不晋级、不提交。
 - 证据：`replay_catalog/references/planner_behavior_p7_search.json`。
 
+#### 16.19.15 P8 条件策略设计 + Cursor 交接（2026-08-13 定稿，Mac 侧实现 + 搜索 spec）
+
+- **本阶段定位（蒸馏总纲回扣）**：P4–P7 全部是"离线大规模搜索"的静态网格，5 轮都在同一失败模式上打转——脆弱 seed
+  {0,1,2,3,4,9} 破 `per_seed≥0.98×基线`，导致 `survivors=0`。§16.19.7:943 与 §16.19.4.3:889 早在 5 轮前就裁定：
+  "无顶 survivor；下一步若蒸馏，应做**条件策略**（yarn 店 × 脆弱 seed 形态），而不是再扫静态网格"。P8 就是把这条
+  被反复忽略的指示落地——把行为轴从"固定日窗 ON/OFF"改成"**可观测状态谓词**触发的紧凑条件策略"，这正是蒸馏产物
+  （线上只做 1s 轻量 IF 推理，不查表不深搜）。
+- **根因（P6/P7 证据链）**：失败的是**固定日窗**，不是 care 动作本身。P6 最佳档 `care ON, h12, f0.5`：held-out
+  mean **+1146 / min +17160**（真实上界），但 train 脆弱 seed 跌到 0.8477× 基线。P7 收窄到 `care_day×wheat_day`
+  9 格：day≤2 与基线逐字节相同（null 别名），唯一非空档 `care_day=3` 在 seed {1,4,5} 暴跌
+  （5: 117859→**77312**）。结论：**固定日窗把 care 强加给所有 seed（含本不该care的脆弱态）** → 破 0.98 地板。
+- **设计（已在本 commit 实现于 `planner_day.py` + `strategy.py`）**：Axis-1 `route_animal_care` 新增
+  `route_animal_care_mode` 门控，默认 `"day"`（= 旧日窗，**零回归**）。条件变体：
+  - `"uncared"`：仅在 `day ≤ route_animal_care_day`（安全上限）**且** `uncared_animals(state) > 0`（真实待养护积压）时触发
+    care 路由 + 耦合的 `early_wheat_topup`。
+  - `"uncared_herd"`：再叠加 `herd ≥ route_animal_care_herd_min`（默认 8）。
+  - 这与 P7 已上线的 Axis-3 条件规则（`large_herd_redirect` 按 `uncared` 比例缩放）同构，是 BLUEPRINT 要的"脆弱 seed 护栏"。
+  - 语义：脆弱 seed 在无积压时该门为 no-op → 与生产逐字节一致 → 不再伤它；有真实积压时触发 → 吃到 held-out +1146/+17160 上界。
+- **零回归证据（待 Windows 跑）**：`tests/t6_stress/test_planner_behavior.py` 新增
+  `test_route_animal_care_uncared_mode_is_searchable`（seed1 有积压→触发≠锚点）与
+  `test_route_animal_care_uncared_herd_mode_noop_above_herd_min`（herd_min=999→永不开火==锚点）。
+  既有 `test_default_seed0_unchanged` / `test_layer_on_but_knobs_off_still_unchanged` 在 `mode` 默认 `"day"` 下仍成立。
+- **P8 搜索空间（有界，约 36 格）**：只读 `temporary_overrides(layers={"planner_behavior":True}, params_by_layer={...})`，
+  **绝不改 `params/strategy.json` 默认**。
+  - `route_animal_care=True` 固定；`route_animal_care_mode ∈ {uncared, uncared_herd}`（不搜旧 `"day"`，它已被 P7 证伪）。
+  - `route_animal_care_day ∈ {3, 9}`（安全上限；条件谓词做真门控，宽上限测脆弱 seed 是否仅因日窗太窄而破）。
+  - `route_animal_care_herd_min ∈ {8}`（仅 `uncared_herd` 用；先定值，不过搜）。
+  - `large_herd_redirect ∈ {False, conditional}`；若 conditional：`large_herd_threshold ∈ {10, 12}`、
+    `large_herd_crop_factor ∈ {0.3, 0.5}`（14/0.7 在 P6 明显最差，先排除）。
+  - 对照基线：两轴全 OFF（生产别名，1 格）。预算：~36 格 × 24 seed × 2 阶段 ≈ 1700 局 ≈ 12 min @ 10w。
+- **两阶段门禁（沿用，Gate A 已 PASS）**：Stage1 = train 0–11 每 seed `reward/baseline ≥ 0.98`（任一破即淘汰）；
+  Stage2 = held-out 12–23 `mean`/`min` **均不退化** 且 Wilson `ci_low > 0.5`。每格报 `mean` **和** `min`。
+- **退出准则（关键，避免再空转）**：
+  - 若 **≥1 幸存者** → 即条件策略通过 Gate B。它就是蒸馏产物：一组紧凑 IF 规则
+    （`uncared>0 → 路由 care`；`herd≥T 且 uncared>0 → 按 F 缩放作物 cap`）。下一步 **P9 = 蒸馏**：把该规则写进
+    `planner_behavior` 默认参数（少量标量，1s 推理），过 Gate C（winrate + 公开 LB 不退化）后翻 ON。
+  - 若 **0 幸存者**（条件谓词仍救不回脆弱 seed）→ **不晋级、不改 `strategy.json`、不提交**。结论写本节：当前 3 个行为轴
+    在"固定/条件"两种形态下均无稳健幸存者，蒸馏应转向**别的杠杆**（如 `staged_cap2` 的 cohort/land 时机，或收官清算已证死路
+    故排除），而非继续加厚行为层。红线：不得为"过 Gate B"而放宽 0.98 地板或 `ci_low>0.5`。
+- **Cursor 交接（自包含 handoff 见本会话 Mac 回复）**：Windows 端 `git pull`（远端 `codex/strategy-cluster-research`
+  已含本 P8 条件门控代码）→ 跑 `pytest -q tests/t6_stress/test_planner_behavior.py` 全绿 →
+  跑 `tools/planner_behavior_search.py --grid p8`（按上空间）→ 写
+  `replay_catalog/references/planner_behavior_p8_search.json` → 结论直写 **§16.19.16** →
+  `git add` JSON+BLUEPRINT → `git commit` → `git push origin` → 回报 commit hash。严禁复活 `param_search.py`/`herd_sweep.py`；
+  不新建临时 .md；引擎锁 `kaggle-environments==1.32.6`（`fb9215c5…ba2bcf`）。
+- 证据：本 commit 的 `src/agent/planner_day.py` / `src/agent/strategy.py` / `tests/t6_stress/test_planner_behavior.py`；
+  P6 `planner_behavior_search.json`、P7 `planner_behavior_p7_search.json`。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、

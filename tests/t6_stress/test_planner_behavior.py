@@ -112,6 +112,27 @@ def test_route_animal_care_axis_is_searchable():
     assert r != HEALTHY_SEED0_REWARD, "route_animal_care knob is a no-op"
 
 
+def test_route_animal_care_uncared_mode_is_searchable():
+    # P8 conditional gate: mode="uncared" fires care-routing only when there is a
+    # real upkeep backlog (uncared animals). Seed 1 is known (see
+    # test_large_herd_redirect_conditional_fires_with_uncared) to reach a herd
+    # WITH uncared animals, so the gate must arm here -> reward differs from the
+    # anchor (it is searchable, not a dead no-op).
+    r = _reward(1, _pb_overrides(
+        route_animal_care=True, route_animal_care_mode="uncared"))
+    assert r != HEALTHY_SEED0_REWARD, "route_animal_care uncared-mode is a no-op"
+
+
+def test_route_animal_care_uncared_herd_mode_noop_above_herd_min():
+    # Guard for mode="uncared_herd": with herd_min far above any reachable herd,
+    # the gate can never arm, so behaviour must equal the anchor exactly (the
+    # fragile-seed guard works). Mirror of test_large_herd_redirect_below_threshold_is_noop.
+    r = _seed0_reward(_pb_overrides(
+        route_animal_care=True, route_animal_care_mode="uncared_herd",
+        route_animal_care_herd_min=999))
+    assert r == HEALTHY_SEED0_REWARD, "uncared_herd guard failed to suppress care"
+
+
 def _reward(seed, overrides=None):
     """Generic per-seed reward runner (default or with planner_behavior overrides)."""
     env = make("kaggriculture", configuration={"seed": seed})

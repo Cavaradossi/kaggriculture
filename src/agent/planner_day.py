@@ -507,10 +507,33 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         # the animal stays unfed and no CARE task is ever generated -- which is
         # exactly why P0's care-rank tweak was a no-op. So enabling route_animal_care
         # ALSO forces the wheat top-up (Axis 2's signal) so animals get fed -> cared.
-        if (bool(pb.get("route_animal_care", False))
-                and state.day <= int(pb.get("route_animal_care_day", 3))):
-            plan["route_animal_care"] = True
-            plan["early_wheat_topup"] = True
+        if bool(pb.get("route_animal_care", False)):
+            # P8 conditional gate: default mode="day" keeps the legacy fixed-day
+            # window (zero-regression vs production). The conditional modes fire
+            # care-routing + the coupled wheat topup ONLY when there is real
+            # upkeep backlog to clear (uncared animals), mirroring the P7 Axis-3
+            # conditional rule. This is the fragile-seed guard the P6/P7 Gate-B
+            # failures demanded: on seeds/states where forcing early care backfires
+            # (no backlog to clear) the gate is a no-op -> production-identical.
+            care_mode = pb.get("route_animal_care_mode", "day")
+            day_ok = state.day <= int(pb.get("route_animal_care_day", 3))
+            care_fire = False
+            if care_mode == "day":
+                care_fire = day_ok
+            elif care_mode in ("uncared", "uncared_herd") and day_ok:
+                _animals = list(state.animal_structures())
+                _uncared = sum(
+                    1 for (_x, _y, _t) in _animals
+                    if not _t.get("cared_today", False))
+                if _uncared > 0:
+                    if care_mode == "uncared":
+                        care_fire = True
+                    else:  # uncared_herd: also require a meaningful herd
+                        care_fire = len(_animals) >= int(
+                            pb.get("route_animal_care_herd_min", 8))
+            if care_fire:
+                plan["route_animal_care"] = True
+                plan["early_wheat_topup"] = True
         # Axis 2 -- early WHEAT procurement: raise WHEAT in seed/plant priority
         # so the opening allocates to wheat alongside the cash crops.
         if (bool(pb.get("early_wheat_priority", False))
