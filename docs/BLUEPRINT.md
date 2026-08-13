@@ -697,10 +697,12 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
 
 ### 16.16 D17：TOP1-JOINT-001 线上回归与锚点恢复（2026-08-13）
 
-- `55475042` 从初始 `600.0` 收敛至 **`752.4`**，显著低于锚点 `55471421=873.6`。
-  这与本地 file gate 的 `7/8` cluster、`STRICTLY_BETTER` 相反，再次证明固定锚点自博弈不能
-  单独预测动态 field BT。处置：TOP1-JOINT-001 不晋升 champion，不继续围绕其做线上微调。
-- 按 latest-2 纪律立即重提 cap1 锚点 lineage：从 commit `970a8b4` 的临时 worktree 使用该
+- `55475042` 从初始 `600.0` 升至 **`752.4`** 的早期快照，随后曾降至 `666.9`，又反弹到
+  **`874.0`**，略高于锚点 `55471421=873.6`。因此“752.4 已收敛、线上回归”是过早判断，
+  不能作为最终拒绝证据；它反而再次证明动态 field BT 的单点读数不可与固定锚点 file gate
+  直接对照。处置修正：TOP1-JOINT-001 暂不晋升 champion，也不据早期低分继续线上微调；保留
+  replay 与后续长窗口分数作为证据。
+- 当时按 latest-2 纪律重提 cap1 锚点 lineage：从 commit `970a8b4` 的临时 worktree使用该
   commit 自己的 `tools/package.py` 重建，包内复核 `staged_cap2=false`，87.4 KiB，PACKAGE OK，
   SHA-256 `9e21ce155d29009ee835f477272beccc4dfef58d2dde2781b2501445a9ac3364`；
   新 submission `55475147`，上传后状态 `PENDING`。latest-2 将恢复为锚点重提 + 回归 challenger，
