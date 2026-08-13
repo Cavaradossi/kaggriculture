@@ -1098,7 +1098,34 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   - **Stage 2（held-out STRICTLY_BETTER）**：seed 12–23；候选须 `mean`/`min` **均不退化** 且 Wilson `ci_low>0.5`（即"严格更好"置信下界过半）。
   - **Gate C（仅当 Stage 2 有幸存者）**：winrate_gate `STRICTLY_BETTER` + 公开 LB 不退化；但公开 LB 只能在提交后测，未提交前 Gate C 不得标 PASS。
 - **度量与红线**：每格报 `mean` **和** `min`（不得只报 mean）；held-out 必跑；引擎锁定 `kaggle-environments==1.32.6`（`fb9215c5…ba2bcf`）；跨平台代码（Windows/macOS 同跑）；**严禁复活已销毁的 `param_search.py`/`herd_sweep.py`**；不新建临时 .md。
-- **产出**：`replay_catalog/references/planner_behavior_search.json`（每格 per-seed reward、stage1/2 判定、幸存组合）。结论回写本 §16.19.12，过 Gate B 的幸存组合方可提"默认翻 ON"（仍须人工 + Gate C）。
+- **产出**：`replay_catalog/references/planner_behavior_search.json`（每格 per-seed reward、stage1/2 判定、幸存组合）。结论见 **§16.19.13**。过 Gate B 的幸存组合方可提"默认翻 ON"（仍须人工 + Gate C）。
+
+#### 16.19.13 P6 planner_behavior Gate-B 搜索（2026-08-13 Windows）
+
+- **方法**：`tools/planner_behavior_search.py`（planner 层，**不是** P0 `behavioral_search` / 已销毁 param_search）。
+  81 格三轴全开 + 27 格 `route_animal_care=False` 对照；train 0–11 / held-out 12–23 vs PASS；
+  10 workers，2592+24 局，2.73 g/s。注入仅 `temporary_overrides(layers={"planner_behavior": True})`，
+  **未改** `params/strategy.json`。Gate A 复测 PASS（seed0=131569.0，720/720，引擎 1.32.6 / `fb9215c5…ba2bcf`）。
+- **门禁**：Stage1 = train 每 seed `reward/baseline ≥ 0.98`。Stage2 = held-out mean/min 不退化 **且**
+  Wilson95% `ci_low` of P(combo>baseline) over seeds 12–23 `> 0.5`。mean **和** min 都报。
+- **结果**：**survivors = 0 / 108**。Stage1 **0/108**，故 Stage2 全灭。108 格塌成 18 条互异余额向量
+  （`early_wheat_day` 在本网格内多为 null 别名；行为由 `large_herd_threshold × crop_factor` 主导）。
+
+| 代表格（wheat_day 合并） | stage1 | stage2 | wilson_ci_low | held dmean | held dmin | train min ratio | 破 0.98 的 train seed |
+|---|---|---|---:|---:|---:|---:|---|
+| care ON, h=12, f=0.5 | FAIL | FAIL | 0.254 | **+1146** | **+17160** | 0.8477 | {0,1,2,3,4,9} |
+| care ON, h=10, f=0.5 | FAIL | FAIL | 0.254 | +782 | +12794 | 0.8477 | {0,1,2,3,4,9} |
+| care ON, h=12, f=0.7 | FAIL | FAIL | 0.320 | −243 | +1889 | 0.8164 | {1,2,9} |
+| care ON, h=14, f=0.5 | FAIL | FAIL | 0.047 | −4892 | −4589 | 0.8461 | {0,1,2,3,4,6,7,8,9} |
+| care ON, h=12, f=0.3 | FAIL | FAIL | 0.015 | −13297 | −24278 | 0.7420 | 多数 |
+| control care OFF, 同 h/f | FAIL | FAIL | 同左簇 | 同左簇 | 同左簇 | 同左簇 | 对照未把 Stage1 救活 |
+
+- **G1**：旋钮动了（每条互异向量 24/24 seed 余额 ≠ 基线）。seed0 在 h=12/f=0.5 上 131569→125630（与 P5 单轴测量一致）。
+- **判定 / 下一轴建议**：强制 `large_herd_redirect=True` 的 81+27 格 **过不了 train 0.98**（脆弱 seed 与 yarn=12 的 {1,2,9} 重叠）。
+  held-out 上 h=12/f=0.5 虽 mean/min 上升，但 6/12 胜、`ci_low=0.254≤0.5`，且 Stage1 已死。
+  **推荐下一轴**：去掉强制 Axis-3，只搜 `route_animal_care_day × early_wheat_day`（P5 显示 Axis-1 单开 seed0 **+1733**），
+  必要时再把 herd 做成条件规则而非无条件 cap 缩放。默认层保持 OFF。不晋级、不提交。
+- 证据：`replay_catalog/references/planner_behavior_search.json`。
 
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
