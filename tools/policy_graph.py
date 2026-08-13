@@ -273,6 +273,8 @@ def main():
         divergences.sort(key=lambda d: (d["top_count"] + d["our_count"]), reverse=True)
         report["divergences"] = divergences
         report["self_turn_pairs"] = len(self_pairs)
+        # Persist our own consensus so a later run can diff WITHOUT re-simulating.
+        report["self_consensus"] = {str(k): v for k, v in self_policy.items()}
         print(f"  found {len(divergences)} divergent states (>= {args.min_state_count} samples)",
               flush=True)
 
