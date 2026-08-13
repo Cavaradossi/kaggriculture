@@ -6,7 +6,8 @@
     "meta_control": false,
     "staged_cap2": true,
     "spatial_cluster": false,
-    "terminal_crew": false
+    "terminal_crew": false,
+    "behavioral_search": false
   },
   "params": {
     "market_impact": {
@@ -53,6 +54,14 @@
     "spatial_cluster": {},
     "terminal_crew": {
       "hands": 4
+    },
+    "behavioral_search": {
+      "open_care": false,
+      "open_care_day": 1,
+      "early_wheat_procure": false,
+      "early_wheat_day": 3,
+      "large_herd_rebalance": false,
+      "large_herd_threshold": 12
     },
     "route_zone": {
       "zone_penalty": 6,

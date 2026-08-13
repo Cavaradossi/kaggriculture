@@ -6,6 +6,7 @@ from src.agent.routing import assign
 from src.agent.routing import unit_home_quadrant
 from src.agent.strategy import routing_mode as strategy_routing_mode
 from src.agent.strategy import route_zone_params
+from src.agent import strategy as _strategy  # P0: behavioral_search layer access
 
 
 
@@ -398,7 +399,8 @@ def _terminal_action(pos, state, plan, claimed, acted, unit_idx):
     return ["PASS"]
 
 
-def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0):
+def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0,
+                 behavior=None):
     urgent_animal = _nearest_animal_task(pos, state, plan, claimed=claimed,
                                          unit_idx=unit_idx, urgent_only=True)
     if urgent_animal is not None:
@@ -436,7 +438,14 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0):
     # A settle day cannot be deferred: the bonus is decided tonight and the
     # window is gone tomorrow. So fertilize outranks expansion, but never
     # outranks a dying tile or a harvest that recycles the board.
-    for bucket in (dying, mature, thirsty, fertilize, free, weeds):
+    # P0 axis 3 (large_herd_rebalance): when the herd is large, the winner
+    # reallocates labour from cash-crop expansion + fertilizer-selling toward
+    # HARVEST (mature) and WHEAT upkeep (thirsty). Demote `free` (expansion)
+    # and `fertilize` below `weeds` so a large herd prioritises harvest/water.
+    _bucket_order = (dying, mature, thirsty, fertilize, free, weeds)
+    if behavior and behavior.get("herd_rebalance"):
+        _bucket_order = (dying, mature, thirsty, weeds, fertilize, free)
+    for bucket in _bucket_order:
         candidate = _nearest(pos, bucket, claimed)
         if candidate is not None:
             return candidate
@@ -452,7 +461,7 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0):
 
 
 def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
-                 preferred_task=None, acted=None, pickup_batch=1):
+                 preferred_task=None, acted=None, pickup_batch=1, behavior=None):
     x, y = pos
     tile = state.tile(x, y)
     if claimed is None:
@@ -511,6 +520,27 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
         # same night (consecutive_unwatered starts at 1).
         if under_cap and state.hour <= 22:
             crop = _crop_to_plant(state, plan, budget)
+            # P0 axis 3 (large_herd_rebalance): when the herd is large, the
+            # winner reallocates labour from STRAWBERRY/MELON cash-crop expansion
+            # toward HARVEST + WHEAT upkeep + WATER. Defer those two expansion
+            # crops ONLY when there is actual harvest/water work to redirect to,
+            # so the farmer routes via _nearest_task instead of starving the
+            # crop economy when nothing needs harvesting. Mild first-pass; the
+            # search (Cursor P1) tunes the threshold. Guarded by the layer.
+            if (behavior and behavior.get("herd_rebalance")
+                    and crop in ("STRAWBERRY", "MELON")):
+                has_harvest_work = False
+                for _row in state.farm.get("tiles", []):
+                    for _tile in _row:
+                        if _is_plant(_tile) and (
+                                _is_mature(_tile, state.day)
+                                or _needs_water(_tile, state.day)):
+                            has_harvest_work = True
+                            break
+                    if has_harvest_work:
+                        break
+                if has_harvest_work:
+                    crop = None
             if crop is not None:
                 acted.add(pos)
                 claimed.add(pos)
@@ -518,7 +548,8 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
                 return ["PLANT", crop]
     # 4) Animal in-place (LOWER priority than crops; protects 3500 baseline)
     a = (_animal_in_place(pos, state, plan, unit_idx=unit_idx,
-                          pickup_batch=pickup_batch) if can_act_here else None)
+                          pickup_batch=pickup_batch, behavior=behavior)
+         if can_act_here else None)
     if a is not None:
         acted.add(pos)
         claimed.add(pos)
@@ -552,7 +583,8 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
                 and (kind != "free" or under_cap)):
             target = candidate
     if target is None:
-        target = _nearest_task(pos, state, plan, claimed, under_cap, unit_idx)
+        target = _nearest_task(pos, state, plan, claimed, under_cap, unit_idx,
+                              behavior)
     if target is not None:
         claimed.add(target)
         return _step_toward(pos, target)
@@ -561,7 +593,7 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
 
 
 
-def _routing_tasks(state, plan, budget):
+def _routing_tasks(state, plan, budget, behavior=None):
     """Extract live tasks with per-backpack compatibility constraints."""
     tasks = []
     units = state.unit_positions()
@@ -637,7 +669,11 @@ def _routing_tasks(state, plan, budget):
             elif state.shed().get("WHEAT", 0) > 0:
                 needs_wheat = True
         elif not tile.get("cared_today", False):
-            add(pos, 2, "care")
+            # P0 axis 1 (open_care): elevate CARE above bootstrap planting on the
+            # opening days so the animal is tended like the winner does. Guarded
+            # by the behavioral_search layer; rank 2 otherwise (unchanged).
+            care_rank = 0 if (behavior and behavior.get("open_care")) else 2
+            add(pos, care_rank, "care")
         elif tile.get("fertilizer_available", False):
             add(pos, 3, "fertilizer")
 
@@ -701,6 +737,31 @@ def _routing_tasks(state, plan, budget):
     return tasks
 
 
+def _behavior_context(state):
+    """P0: resolve the three graph-mined behavioral knobs for this turn.
+
+    Returns a dict of pre-computed booleans so the per-unit hot path only does
+    cheap dict lookups. Every key is False unless the ``behavioral_search`` layer
+    is explicitly enabled via strategy.json / temporary_overrides -- so the
+    production default (layer OFF) never enters any override branch and stays
+    byte-identical to the pre-P0 agent. See BLUEPRINT §16.19 / P0 handoff.
+    """
+    p = _strategy.params(_strategy.L_BEHAVIORAL_SEARCH)
+    on = _strategy.is_enabled(_strategy.L_BEHAVIORAL_SEARCH)
+    day = int(state.day)
+    herd = len(state.animal_structures())
+    return {
+        "on": on,
+        "open_care": on and bool(p.get("open_care", False))
+        and day <= int(p.get("open_care_day", 1)),
+        "early_wheat": on and bool(p.get("early_wheat_procure", False))
+        and day <= int(p.get("early_wheat_day", 3)),
+        "herd_rebalance": on and bool(p.get("large_herd_rebalance", False))
+        and herd >= int(p.get("large_herd_threshold", 12)),
+        "herd": herd,
+    }
+
+
 def build_turn_actions(state, plan, routing_mode=None):
     """One action per unit (index 0 = farmer, 1+ = hands).
 
@@ -717,8 +778,11 @@ def build_turn_actions(state, plan, routing_mode=None):
     pickup_batch = (int(configured_pickup_batch)
                     if configured_pickup_batch is not None else
                     max(1, (placed + max(1, len(units)) - 1) // max(1, len(units))))
+    # P0: resolve behavioral-search knobs once per turn (cheap; all False unless
+    # the behavioral_search layer is enabled).
+    behavior = _behavior_context(state)
     mode = routing_mode or plan.get("routing_mode") or strategy_routing_mode()
-    tasks = [] if mode == "legacy" else _routing_tasks(state, plan, budget)
+    tasks = [] if mode == "legacy" else _routing_tasks(state, plan, budget, behavior)
     zone_params = None
     if mode == "zone":
         rp = route_zone_params()
@@ -734,10 +798,10 @@ def build_turn_actions(state, plan, routing_mode=None):
                   else assign(units, tasks, mode, zone_params))
     return [_unit_action(pos, state, plan, claimed, budget, idx,
                          tasks[assignment[idx]] if assignment[idx] is not None else None,
-                         acted, pickup_batch)
+                         acted, pickup_batch, behavior)
             for idx, pos in enumerate(units)]
 
-def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1):
+def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1, behavior=None):
     if not plan.get("enable_animals"):
         return None
     x, y = pos
@@ -791,6 +855,14 @@ def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1):
     if not t.get("cared_today", False):
         return ["CARE"]
     if t.get("fertilizer_available", False):
+        # P0 axis 2 (early_wheat_procure): on the opening days the winner buys
+        # WHEAT product instead of only collecting fertilizer. Swap the
+        # COLLECT_FERTILIZER action for BUY_PRODUCT WHEAT when the shed still has
+        # room. Guarded by the behavioral_search layer; unchanged otherwise.
+        if (behavior and behavior.get("early_wheat")
+                and state.shed().get("WHEAT", 0) > 0
+                and sum(int(v) for v in state.shed().values()) < SHED_CAPACITY):
+            return ["BUY_PRODUCT", "WHEAT", 1]
         return ["COLLECT_FERTILIZER"]
     return None
 

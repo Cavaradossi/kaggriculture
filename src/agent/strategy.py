@@ -36,9 +36,16 @@ L_META_CONTROL = "meta_control"     # L4: in-game lead/lag risk calibration
 L_STAGED_CAP2 = "staged_cap2"
 L_SPATIAL_CLUSTER = "spatial_cluster"  # P1: crop-layout bias, independent of land
 L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
+# P0 (2026-08-13): mechanism-constrained-imitation knobs for the three
+# graph-mined behavioral axes (policy_graph_self.json divergences). Each axis is
+# OFF by default; only an offline search (Cursor P1) may flip them via
+# temporary_overrides, and they promote ONLY through the BLUEPRINT double gate.
+# The DEFAULT (layer OFF) must remain byte-identical to production -- every
+# override in scheduler_turn.py is guarded by `if behavior[...]`.
+L_BEHAVIORAL_SEARCH = "behavioral_search"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
-              L_SPATIAL_CLUSTER, L_TERMINAL_CREW)
+              L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_BEHAVIORAL_SEARCH)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -47,6 +54,7 @@ DEFAULTS = {
     L_STAGED_CAP2: False,
     L_SPATIAL_CLUSTER: False,
     L_TERMINAL_CREW: False,
+    L_BEHAVIORAL_SEARCH: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -116,6 +124,26 @@ PARAM_DEFAULTS = {
     },
     L_SPATIAL_CLUSTER: {},
     L_TERMINAL_CREW: {"hands": 4},
+    # P0 behavioral-search knobs (graph-mined axes). All OFF by default.
+    L_BEHAVIORAL_SEARCH: {
+        # Axis 1 -- opening CARE: winner CAREs animals on day 0..open_care_day;
+        # we PASS (policy_graph divergence #1). Elevates the CARE task rank so a
+        # farmer tends the animal before finishing bootstrap planting.
+        "open_care": False,
+        "open_care_day": 1,
+        # Axis 2 -- early WHEAT procurement: winner BUY_PRODUCT/PLANT WHEAT on
+        # day 0..early_wheat_day; we COLLECT_FERTILIZER / PASS (divergences #2,#3).
+        # Swaps a COLLECT_FERTILIZER action for BUY_PRODUCT WHEAT when early.
+        "early_wheat_procure": False,
+        "early_wheat_day": 3,
+        # Axis 3 -- large-herd midgame rebalance: at herd >= threshold the winner
+        # HARVESTs / BUYs_SEED WHEAT / WATERs; we SELL FERTILIZER / PLANT
+        # STRAWBERRY / PLANT MELON (divergences #4,#5,#6). Demotes STRAWBERRY/
+        # MELON expansion and fertilizer-selling in favour of HARVEST + WHEAT
+        # upkeep + WATER when the herd is large.
+        "large_herd_rebalance": False,
+        "large_herd_threshold": 12,
+    },
     # ROUTE-ZONE-001: cross-turn quadrant zones + shed-entry affinity. OFF by
     # default; promoted only after the pool gate shows reward + work_share
     # improvement WITHOUT a move_share regression (Manhattan drop alone is not

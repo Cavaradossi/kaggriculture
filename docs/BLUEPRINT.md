@@ -957,6 +957,37 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
 红线自检：度量字段正确；未复活销毁工具；mean **和** min 都报了；held-out 已跑；null 有根因；引擎 1.32.6；无临时 .md。
 本轮 **不晋级、不提交**。G2 第三款 public-LB 只能在提交后测，当前按硬规则未提交，故 G2 整体不得标 PASS。
 
+#### 16.19.7 行为轴旋钮重构（P0，2026-08-13 确立，待 Cursor P1 搜索）
+
+- **动机**：§16.19.4 路线 3 中段战略搜索，必须搜**行为轴**而非生产参数。图挖掘
+ （`replay_catalog/references/policy_graph_self.json` 的 `divergences`）给出 6 个真分歧，
+  聚成 3 个行为轴（均 vs 冠军共识，样本充足）：
+  ① **开局 CARE**（day0–1）：对方 `CARE`，我方 `PASS`；② **早期 WHEAT 采购**（day0–3）：
+  对方 `BUY_PRODUCT/PLANT WHEAT`，我方 `COLLECT_FERTILIZER/PASS`；③ **大群中段再平衡**
+  （herd≈12–14+，day3–9）：对方 `HARVEST/BUY_SEED WHEAT/WATER`，我方
+  `SELL FERTILIZER/PLANT STRAWBERRY/PLANT MELON`。
+- **根因**：`strategy.temporary_overrides`（`src/agent/strategy.py:236`）只能切
+  `routing_mode/layers/params`，**切不了硬编码行为**；Cursor 早期 `midgame_search.py` 扫的 5 个
+  轴全是生产参数（yarn_branch_animals / first/second_land_day / expansion_hands /
+  strawberry_cap），碰不到上述行为轴（G3 失败）。
+- **P0 交付**：新增 `behavioral_search` 策略层（`src/agent/strategy.py` +
+  `params/strategy.json`），含 3 个旋钮，全部默认 `false`（零回归）：
+  - `open_care` / `open_care_day`：开局把动物 CARE 任务优先级抬到 bootstrap 种植之前。
+  - `early_wheat_procure` / `early_wheat_day`：早期把 `COLLECT_FERTILIZER` 换成
+    `BUY_PRODUCT WHEAT`（shed 有容量时）。
+  - `large_herd_rebalance` / `large_herd_threshold`：herd≥阈值时，把 STRAWBERRY/MELON
+    扩种让位给 HARVEST/WATER（仅当确有收获/灌溉活可重定向，避免饿死作物经济）。
+  - 改动全部落在 `scheduler_turn.py` 的 **guard 分支**（`if behavior[...]`），默认层 OFF
+    → 路径与重构前逐字节一致。
+- **零回归证据**：`tests/t6_stress/test_behavioral_search.py`（5 项全绿）；层 OFF 时
+  seed0-vs-PASS 严格等于 `HEALTHY_SEED0_REWARD = 131569.0`（与 `test_degrade.py` 锚点一致）。
+- **可搜索性证据**：启用全部轴 → seed0 奖励 ≠ 基线（轴非 no-op）；`large_herd_rebalance`
+  seed0 单开 = 125274（Δ−6295，温和信号；早期粗暴"全禁扩种"会暴跌至 74958，已改为温和版）。
+  `open_care`/`early_wheat_procure` 在 seed0 上 Δ=0（分歧态分布在多 seed 池，非 seed0 独有，
+  P1 跨 seed 搜索才会显信号——若某轴全 seed 无信号则 Gate B 判其证伪，依规不晋级）。
+- **下一步（Cursor P1）**：搜这 3 轴的 on/off + 阈值组合，沿用两阶段过滤（vs-PASS 屏 +
+  留存 `STRICTLY_BETTER`，`min≥0.98×基线`），过 Gate B 才晋级。严禁重建已销毁的参数扫描工具。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、
