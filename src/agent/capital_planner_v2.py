@@ -10,7 +10,7 @@ import time
 
 from src.agent.constants import (
     HANDS_PER_DAY, LAND_PRICES, TILES_PER_ACTOR, TILES_PER_QUADRANT,
-    cumulative_hire_cost, hire_cost,
+    hire_cost,
 )
 from src.agent.strategy import is_enabled, params as layer_params, L_CAPITAL_PLANNER_V2
 

@@ -1,0 +1,26 @@
+{
+  "campaign": "windows_core_planner_v2",
+  "branch": "codex/windows-core-planner-v2",
+  "survivor": false,
+  "promote": false,
+  "package": false,
+  "upload": false,
+  "holdout_read": false,
+  "production_defaults_changed": false,
+  "validation_entered": false,
+  "combo_run": false,
+  "scaling": "incomplete_no_distill",
+  "failure_class": "mixed",
+  "failure_notes": {
+    "scheduler": "algorithm_or_implementation_failure_on_closed_loop_train",
+    "capital": "did_not_clear_train_champion_wilson_and_tuning_p10; not proven algorithm-impossible",
+    "budget": "131_real_games_well_under_60k; stopped because kill rules fired, not because wall clock expired"
+  },
+  "real_closed_loop_games": 131,
+  "rung_counting": "real_closed_loop_rollouts_never_div20",
+  "wall_s_screens": 805.5,
+  "crashes": 0,
+  "illegal": 0,
+  "keep_champion": "55475353/6ad08fe",
+  "keep_head_defaults": true
+}

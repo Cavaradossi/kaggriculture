@@ -23,6 +23,7 @@
 | Q4 | 公开 replay 可直接作为对手策略 oracle | replay 能校准状态、供给和动作形状，但不能识别“对手面对我方新动作会怎样” | 只作 forecast/压力输入；胜率必须用闭环对手矩阵验证 | `REPLAY_GOVERNANCE.md`, `MODELING.md §8.4` |
 | Q5 | 中段路线/任务调度仍是主要差距 | Top-10 与我方 work/move 比例、扩张田变现和后半程任务时序存在差距；Hungarian 已接入但相关 challenger 未稳定晋级 | 优先做日级滚动调度与市场/扩地耦合，不先做端到端模型 | `MODELING.md §8`, `src/agent/routing.py`, routing A/B results |
 | Q6 | Distilled v1 已完成提交前全量回归 | 参数晋级后未同步 3 个测试和 3 个实验工具的 seed0 golden；真实 seed0-vs-PASS `131569→127065` | 记录为验收遗漏和已知单 seed 回退；修复测试真源，不改 agent 行为 | `pytest -q` 2026-08-14 首跑；`tools/smoke720.py` |
+| Q9 | 日级资源约束 beam + 时间扩展 MCF 调度能否闭环击败 HEAD/champion | 调度 lane train vs 6ad08fe 0/8、mean Δ −50k、disaster 上升，立即淘汰；资本 beam 对 HEAD train 7/8 但对 champion train Wilson 下界 0.306，tuning 自身 p10 −6.4%。未读 validation/holdout，无 combo、无蒸馏 | 无 survivor；生产默认不变；不打包不上传 | `src/agent/experiments/results/windows_core_planner_v2/` |
 
 ## 3. 蒸馏路线复盘
 
@@ -74,13 +75,15 @@
 - 现有 `codex/crop-mix-mid`、`codex/live-recovery-terminal-logistics` 与本地 backup/worktree 保留作历史 fixture，不继续承载新工作。新实验从集成分支短分叉，结束时只合并一个审计完的逻辑提交。
 - GitHub 私有仓只用于同步代码与可再生证据，不提交 `replay/`、`.venv/`、worktree、`dist/` 或密钥。本机 Codex 不再自行同步远端；需要同步集成分支时只向用户给出明确命令。Windows Cursor 例外：允许使用机器上已配置的 Git 凭据，把 campaign 代码和结果普通 push 到专用实验分支，禁止 force-push、禁止直接 push 集成分支或 submission tag。
 
-## 9. Windows core planner v2（进行中，2026-08-14）
+## 9. Windows core planner v2（关闭，2026-08-14，无 survivor）
 
 交接分支 `codex/windows-core-planner-v2`，从 `origin/codex/strategy-cluster-research` @ `dd23fd8` 分出。Champion 仍是 `55475353` / `6ad08fe`；`55498624` 只作独立基线/对手，不是新冠军。
 
-上一轮 `codex/windows-scaling-campaign` **不是**成功规划器战役：8 个命名 macro 启发式、任务 rank 重排冒充调度、`rung//20` 假算力、树缓存不重载。审计见 `src/agent/experiments/results/windows_core_planner_v2/audit_windows_scaling_campaign.json`。本轮禁止复用那些算法体。
+上一轮 `codex/windows-scaling-campaign` **不是**成功规划器战役：8 个命名 macro 启发式、任务 rank 重排冒充调度、`rung//20` 假算力、树缓存不重载。审计见 `src/agent/experiments/results/windows_core_planner_v2/audit_windows_scaling_campaign.json`。
 
-预注册（eval 前冻结）：`src/agent/experiments/prereg/windows_core_planner_v2.json`。四向不重叠 seed（`rng_seed=202608142`，不是 20260814）：train 32 / tuning 16 / validation 24 / holdout 24。Holdout 封印。生产 `capital_planner_v2` / `deadline_scheduler_v2` 默认 OFF。作物/土地/畜群生产参数未改。
+本轮实现了真实算法并做了配对闭环：`capital_planner_v2` 为资源约束 rolling-horizon beam；`deadline_scheduler_v2` 为时间扩展 successive shortest path。两者默认 OFF。调度 lane 在 train vs `6ad08fe` 上 0/8 且 disaster 上升，判定为算法/实现失败并淘汰。资本 lane 对 HEAD 有正均值，但对 champion 的 train Wilson 下界为 0.306，tuning 自身 reward p10 回退 6.4%，红队阻止晋级。未进入 validation，holdout 未读，无 combo，无蒸馏（scaling incomplete）。生产 crop/land/herd 参数未改，未打包，未上传。
+
+证据目录：`src/agent/experiments/results/windows_core_planner_v2/`。归档见 `EXPERIMENT_HISTORY.md` §16.21。
 
 ## 8. Windows 自主算力 Campaign
 

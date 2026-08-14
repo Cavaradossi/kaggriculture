@@ -1,0 +1,26 @@
+{
+  "lane": "capital_planner_v2",
+  "status": "killed_before_validation",
+  "reasons": [
+    "train vs champion Wilson ci_low=0.306 < 0.5 (5/8)",
+    "tuning vs champion own-reward p10 regression 6.4% > 2%",
+    "red team BLOCK_PROMOTION"
+  ],
+  "train_champion": {
+    "n_clusters": 8, "wins": 5, "ci_low": 0.306,
+    "mean_cluster_margin_delta": 3145.75, "bootstrap_lb": 816.0, "disaster_rate": 0.0
+  },
+  "train_head": {
+    "n_clusters": 8, "wins": 7, "ci_low": 0.529,
+    "mean_cluster_margin_delta": 5249.5, "bootstrap_lb": 2012.875, "disaster_rate": 0.0
+  },
+  "tuning_champion": {
+    "n_clusters": 8, "wins": 7, "ci_low": 0.529,
+    "mean_cluster_margin_delta": 7990.875, "bootstrap_lb": 2288.875, "disaster_rate": 0.0,
+    "own_reward_p10_cand": 54779.0, "own_reward_p10_base": 58538.0, "p10_regression": 0.064
+  },
+  "enter_validation": false,
+  "combo": false,
+  "distill": false,
+  "note": "Positive mean deltas vs HEAD/champion are not promotion. Distilled-v1 already showed ci_low~0.53 is fragile."
+}

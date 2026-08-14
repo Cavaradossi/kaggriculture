@@ -1197,3 +1197,11 @@ P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0
   对手严格门禁时重开，不再提交纯 LAND_4 变体。
 - replay 证据：`replay_catalog/submissions/{55475042,55475147,55475353,55476302}.json`。本次样本已
   足够产生可行动结论，关闭定时 heartbeat；下一阶段转入 §16.19 的中段战略搜索与蒸馏，不再定时轮询。
+
+### 16.21 Windows core planner v2（2026-08-14，无 survivor）
+
+- 分支 `codex/windows-core-planner-v2` 自 `dd23fd8` 分出。预注册 `windows_core_planner_v2.json`（rng 202608142）在任何 eval 前冻结。旧 Windows scaling campaign 被审计为玩具规划器 + 假 rung，不作为成功先例。
+- `capital_planner_v2`：真实 rolling-horizon beam（转移/可行性/支配剪枝/终值）。Train vs HEAD 7/8、ci_low 0.529、mean Δ +5249；train vs 6ad08fe 5/8、ci_low 0.306；tuning vs 6ad08fe 7/8 但自身 p10 −6.4%。未进 validation。
+- `deadline_scheduler_v2`：真实时间扩展 SSP/MCF。Train vs 6ad08fe 0/8、mean Δ −50327、disaster 0.125。淘汰。无 combo。
+- 闭环约 131 局真实 `env.run`（从不以 rung//20 换算）。Holdout 未读。生产默认未改。未打包未上传。红队 `redteam.json` 阻止晋级。
+- 证据：`src/agent/experiments/results/windows_core_planner_v2/`。
