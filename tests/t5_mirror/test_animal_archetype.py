@@ -7,7 +7,7 @@ from kaggle_environments import make
 from main import agent
 from src.agent.contracts import RunMode, set_run_mode
 from src.agent.archetypes import FERTILIZER_BOOTSTRAP
-from src.agent.opening_book import _DAY0
+from src.agent.opening_book import _DAY0, opening_action
 from src.agent.planner_day import _animal_target, decide
 from src.agent.state_parser import GameState
 from tests.fixtures.frozen_top_opening import (
@@ -90,12 +90,29 @@ def test_opening_book_override_isolated_and_default_enabled(enable_animals):
     state = GameState(json.load(open("tests/fixtures/server_obs_step0.json"))["observation"])
     default_plan = decide(state)
     assert default_plan["opening_book"] == FERTILIZER_BOOTSTRAP["opening_book"]
+    assert default_plan["opening_book_max_step"] == 49
     from src.agent import strategy
     with strategy.temporary_overrides(layers={"opening_book": False}):
         ablated_plan = decide(state)
     assert ablated_plan["opening_book"] is None
     assert default_plan["plant_caps"] == ablated_plan["plant_caps"]
     assert default_plan["buy_land_target"] == ablated_plan["buy_land_target"]
+    with strategy.temporary_overrides(
+            params_by_layer={"opening_book": {"max_step": 24}}):
+        prefix_plan = decide(state)
+    assert prefix_plan["opening_book"] == FERTILIZER_BOOTSTRAP["opening_book"]
+    assert prefix_plan["opening_book_max_step"] == 24
+
+
+def test_opening_book_max_step_cuts_the_static_prefix():
+    class State:
+        step = 23
+
+    assert opening_action(State(), {"opening_book": True,
+                                    "opening_book_max_step": 24}) is not None
+    State.step = 24
+    assert opening_action(State(), {"opening_book": True,
+                                    "opening_book_max_step": 24}) is None
 
 
 def test_terminal_day_does_not_buy_worthless_hands(enable_animals):

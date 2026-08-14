@@ -67,7 +67,12 @@ def opening_action(state, plan):
     if not plan.get("opening_book"):
         return None
     step = int(state.step)
-    if 0 <= step < len(_DAY0):
+    try:
+        max_step = max(0, min(len(_DAY0), int(plan.get("opening_book_max_step",
+                                                       len(_DAY0)))))
+    except (TypeError, ValueError):
+        max_step = len(_DAY0)
+    if 0 <= step < max_step:
         action = _DAY0[step]
         return {"farmer": list(action["farmer"]),
                 "hands": [list(a) for a in action["hands"]],

@@ -494,6 +494,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
             if bootstrap_animals and _strategy.is_enabled(_strategy.L_OPENING_BOOK)
             else None
         ),
+        "opening_book_max_step": int(
+            _strategy.params(_strategy.L_OPENING_BOOK).get("max_step", 49)
+        ),
     }
     # P5 (post-P4, EXPERIMENT_HISTORY 16.19.10): the 3 graph-mined divergences are REAL
     # (state-controlled re-mine 6/6 persist), but the cause is day-level planner

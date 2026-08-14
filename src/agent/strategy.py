@@ -129,6 +129,7 @@ PARAM_DEFAULTS = {
     },
     L_SPATIAL_CLUSTER: {},
     L_TERMINAL_CREW: {"hands": 4},
+    L_OPENING_BOOK: {"max_step": 49},
     # P0 behavioral-search knobs (graph-mined axes). All OFF by default.
     L_BEHAVIORAL_SEARCH: {
         # Axis 1 -- opening CARE: winner CAREs animals on day 0..open_care_day;
