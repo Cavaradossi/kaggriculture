@@ -1,5 +1,7 @@
 from types import SimpleNamespace
 
+import pytest
+
 from src.agent.routing import (greedy_assignment, hungarian_assignment,
                                unit_home_quadrant, zone_assignment)
 from src.agent.scheduler_turn import (_plant_budget, _routing_tasks,
@@ -47,6 +49,27 @@ def test_missing_backpack_wheat_creates_compatible_shed_pickup_tasks():
     pickup = [task for task in tasks if task["kind"] == "pickup_wheat"]
     assert len(pickup) == 4
     assert all(task["compatible"] == {0, 1} for task in pickup)
+
+
+@pytest.mark.xfail(reason=(
+    "Current production can over-issue same-turn WHEAT PICKUP across different "
+    "shed-access tiles; direct shared-budget fix regressed seed0 anchor and "
+    "requires a preregistered behavior gate."
+))
+def test_sch005_same_turn_wheat_pickups_do_not_exceed_shed_stock():
+    state = _state([{}, {}], shed={"WHEAT": 1})
+    state.farm["farmer"] = [4, 4]
+    state.farm["hands"] = [[5, 4]]
+    state.farm["unlocked_quadrants"] = ["NW", "NE", "SW", "SE"]
+    plan = dict(_plan(), feed_pickup_batch=1)
+
+    actions = build_turn_actions(state, plan)
+
+    picked = sum(
+        action[2] for action in actions
+        if action[:2] == ["PICKUP", "WHEAT"]
+    )
+    assert picked == 1
 
 
 def test_other_backpack_goods_do_not_create_a_false_capacity_constraint():

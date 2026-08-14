@@ -201,7 +201,7 @@
 | `SCH-002` | 同一单位多个同 deadline 任务 | 稳定确定性排序；资源只消耗一次。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py::test_sch002_same_rank_tasks_keep_stable_insertion_order`（同 rank/bias 任务按稳定插入序排序）】 |
 | `SCH-003` | 单位路径被 weed、结构或新锁地状态破坏 | 局部修复或 PASS，不发不可达动作。 | 【证据: design（agent 调度；待 agent 测试）】 |
 | `SCH-004` | 新种后剩余动作不足以 WATER | 取消 PLANT，而不是种下后死亡。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py::test_sch004_does_not_plant_when_no_same_day_water_turn_remains`（hour 22 可种、hour 23 拒绝种植）+ source:kaggriculture.py:747-763】 |
-| `SCH-005` | FEED deadline 与 harvest/shed 冲突 | `consecutive_unfed>=1` 的全部动物先于作物扩张；shed-access 上的动物仍可 FEED；同回合 PICKUP 总量不超 shed。 | 【证据: design（agent 调度；结合 source :783-798 动物生存不变量）】 |
+| `SCH-005` | FEED deadline 与 harvest/shed 冲突 | `consecutive_unfed>=1` 的全部动物先于作物扩张；shed-access 上的动物仍可 FEED；同回合 PICKUP 总量不超 shed。 | 【证据: design（agent 调度；结合 source :783-798 动物生存不变量；同回合 PICKUP 总量缺口由 `tests/t3_consumption/test_routing_constraints.py::test_sch005_same_turn_wheat_pickups_do_not_exceed_shed_stock` xfail 固定，直接修复曾回退 seed0 锚点，需预注册门禁）】 |
 | `SCH-006` | shed 90/99/100 与 inbound 同时出现 | 触发 WHEAT 超额周转并为背包入仓腾位；仅保留短期 feed，不得永久锁仓。 | 【证据: design（agent 调度；结合 source :821-835 日终倒仓溢出丢弃）】 |
 | `SCH-007` | market planner 合并/排序订单后 | 重新验证现金、shed、数量和 Top-10 前缀。 | 【证据: design（agent 市场规划；结合 source :537 前 10 订单）】 |
 | `SCH-008` | 事件触发切换但新 archetype capability 不满足 | prune 后留在旧可行计划或 fallback。 | 【证据: design（agent 调度；待 agent 测试）】 |

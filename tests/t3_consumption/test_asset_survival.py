@@ -23,10 +23,11 @@ from src.agent import scheduler_turn
 class _StubState:
     """Minimal state surface that `_animal_in_place` actually touches."""
 
-    def __init__(self, tile, wheat_in_pack, wheat_in_shed=0):
+    def __init__(self, tile, wheat_in_pack, wheat_in_shed=0, shed_access=False):
         self._tile = tile
         self._wheat_pack = wheat_in_pack
         self._wheat_shed = wheat_in_shed
+        self._shed_access = shed_access
 
     def tile(self, x, y):
         return self._tile
@@ -41,7 +42,7 @@ class _StubState:
         return {"WHEAT": self._wheat_shed}
 
     def is_shed_access(self, x, y):
-        return False
+        return self._shed_access
 
 
 def _pasture(fed_today=False, consecutive_unfed=1, yield_units=0):
@@ -57,6 +58,17 @@ def test_scheduler_feeds_unfed_animal_when_wheat_available():
     guard that stops it reaching the 2-unfed-day escape."""
     st = _StubState(_pasture(fed_today=False, consecutive_unfed=1), wheat_in_pack=1)
     act = scheduler_turn._animal_in_place((0, 0), st, {"enable_animals": True})
+    assert act == ["FEED"], act
+
+
+def test_sch005_feeds_animal_on_shed_access_tile_before_generic_pickup():
+    st = _StubState(
+        _pasture(fed_today=False, consecutive_unfed=1),
+        wheat_in_pack=1,
+        wheat_in_shed=5,
+        shed_access=True,
+    )
+    act = scheduler_turn._animal_in_place((4, 4), st, {"enable_animals": True})
     assert act == ["FEED"], act
 
 
