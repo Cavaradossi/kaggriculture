@@ -27,6 +27,24 @@ def test_buy_and_sell_paths_move_inventory_in_opposite_directions():
         assert sale_price_path(item, 32)[-1] <= sale_price_path(item, 32)[0]
 
 
+def test_led002_marginal_paths_cover_empty_single_small_and_floor_cases():
+    for item, params in official.MARKET_PARAMS.items():
+        i0 = params["I0"]
+        assert price_path(item, 0) == []
+        assert sale_price_path(item, 0) == []
+        assert price_path(item, 1) == [official.market_price(item, i0 - 1)]
+        assert sale_price_path(item, 1) == [official.market_price(item, i0)]
+
+    q = 80  # crosses the shallow STRAWBERRY sell-side floor.
+    path = sale_price_path("STRAWBERRY", q)
+    assert path == [
+        official.market_price("STRAWBERRY", official.MARKET_PARAMS["STRAWBERRY"]["I0"] + k)
+        for k in range(q)
+    ]
+    assert min(path) == 1
+    assert sum(path) != official.MARKET_PARAMS["STRAWBERRY"]["base"] * q
+
+
 def _official_unfertilized_yield(crop):
     tile = official._new_plant(crop, day=0, turns_per_day=24)
     farm = {"farmer": [0, 0], "hands": [], "tiles": [[tile]]}
