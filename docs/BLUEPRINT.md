@@ -1435,14 +1435,16 @@ P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0
   `melon_early_cap=15`（草莓 34 不变）。`ci_low` 未放宽。CARROT/TOMATO 仍硬编码。
 - 证据：`replay_catalog/references/gate_c_w50_m15_s34.json`。
 
-**P11 补充 · 其余两幸存者 Gate C（跑完再讨论，暂不晋级）**
-用户决策（2026-08-14）：减少来回，Cursor 自主把 P10 三个幸存者各跑一次 Gate C，**只跑不晋级**，回报全部结果后由我方与用户讨论再决定是否提交其他候选。`w50_m15_s34` 已按上文晋级（`1565e44`），下面补齐另外两档。
+**P11 补充 · 全自主蒸馏（Cursor 一次跑完三幸存者，按规则定档，一次回报，不再来回）**
+用户决策（2026-08-14）：将"跑实验"完全交给 Cursor，减少来回。以下规则 Cursor 自行执行、无需逐条确认：
 
-- `gate_c_check.py` 已参数化：`--wheat/--melon/--straw` 既命名输出 JSON，也做**护栏**（磁盘 `staged_cap2` caps 与命令行不一致则 ABORT，避免拿错配置）。对手恒为旧 champion（40/20/34），候选恒读编辑后磁盘（无 override）；门禁口径与 `w50_m15_s34` 完全一致（含 opponent 作 baseline 的 mean/min 不回归）。
-- Cursor 对以下两候选**逐一**执行：① 编辑 `src/agent/params/strategy.json` 的 `staged_cap2` 到该候选的 wheat/melon（草莓=34 不动；其余逐字节不变）；② 运行 `.venv\Scripts\\python.exe tools\gate_c_check.py --workers 10 --wheat <W> --melon <M> --straw 34`；③ 输出自动落到 `replay_catalog/references/gate_c_w<W>_m<M>_s34.json`。候选：`w50_m26_s34`(W=50,M=26)、`w30_m26_s34`(W=30,M=26)。
-- 三份全跑完后，**把 `strategy.json` 还原到已晋级的 `w50_m15_s34` 默认**（`wheat_full_cap=50`、`melon_early_cap=15`），保持与远端一致、**不 commit、不 push** 这两档实验。
-- 回报：三份 JSON（含已晋级的 `w50_m15_s34`）的 `verdict / ci_low / paired_score / mean_reward / min_reward / mean_opp / min_opp / wins-draws-losses` + 任何 ABORT/异常。CARROT/TOMATO 不碰。
-- 晋级判定（**讨论后再由我方执行，不在 Cursor 侧提交其他候选**）：`STRICTLY_BETTER`（ci_low>0.5 且 mean/min 不回归 vs champion）才过 Gate C；非 `STRICTLY_BETTER` 不晋级；**严禁为过 Gate 放宽 `ci_low>0.5`**。三档 ci_low 均=0.508 边际，讨论时一并评估风险与是否保持 `w50_m15_s34` 或切换。
+- 候选集（P10 三幸存者，草莓恒=34）：`w50_m15_s34`(W=50,M=15)、`w50_m26_s34`(W=50,M=26)、`w30_m26_s34`(W=30,M=26)。
+- 对每候选：① 编辑 `src/agent/params/strategy.json` 的 `staged_cap2` 到该候选 wheat/melon（草莓=34 不动；其余逐字节不变）；② 运行
+  `.venv\Scripts\\python.exe tools\gate_c_check.py --workers 10 --wheat <W> --melon <M> --straw 34 --seeds 0,1,...,47`（默认 24 亦行，建议 48 以获得更稳的 ci_low）；③ 输出落到 `replay_catalog/references/gate_c_w<W>_m<M>_s34.json`。
+- **定档规则（自动，无需询问）**：在 verdict=`STRICTLY_BETTER` 的候选中，选 `mean_reward` 最高者作为最终生产默认；若无一 `STRICTLY_BETTER` 则保持已进入的 `w50_m15_s34`（50/15）。门禁口径与 `w50_m15_s34` 完全一致，对手恒为旧 champion（40/20/34）；**严禁为过 Gate 放宽 `ci_low>0.5`**。
+- **收尾**：把 `strategy.json` 设到定档结果；若与已推送的 50/15 不同则 `git add src/agent/params/strategy.json` → `git commit` → `git push https-tmp`（必须 commit+push）；若同为 50/15 则确保磁盘=50/15 并与远端一致，无需新提交。
+- **一次回报**：三份 JSON 的 `verdict / ci_low / paired_score / mean_reward / min_reward / mean_opp / min_opp / wins-draws-losses`、最终选定配置、commit hash（若有）、及任何 ABORT/异常。CARROT/TOMATO 不碰。
+- 备注：`w50_m15_s34` 在 P10 中 mean 最高（+3258）、min 最高（+9542），按规则大概率保持；另两档若亦 `STRICTLY_BETTER` 仅作数据记录。全部跑完后由我方独立核验 Gate C 再决定是否提交公开 LB。
 
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
