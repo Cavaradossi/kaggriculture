@@ -71,7 +71,7 @@
 | `ACT-011` | farms/player/private 长度或索引不一致 | 不读取越界；返回 PASS 并记录解析告警。 | 【证据: design（agent parser；待 agent 测试）】 |
 | `ACT-012` | day/hour 与 step 不一致 | 以 pin 后契约的 step 派生值为校验，冲突时降级且记录。 | 【证据: source:kaggriculture.py:888,926（day/hour 由 step 派生）+ design】 |
 | `ACT-013` | money/price/inventory 为负、超大或非有限 | 不进入 ledger/action；安全 fallback。 | 【证据: design（agent 安全层；待 agent 测试）】 |
-| `ACT-014` | `remainingOverageTime` 缺失、0、负数、非有限 | 使用最保守预算档，不抛异常。 | 【证据: design（agent 预算档；待 agent 测试）】 |
+| `ACT-014` | `remainingOverageTime` 缺失、0、负数、非有限 | 使用最保守预算档，不抛异常。 | 【证据: implemented `tests/t0_contract/test_state_parser.py::test_act014_*` + `tests/t6_stress/test_degrade.py::test_perf003_unreadable_overage_uses_conservative_degrade`】 |
 
 ### 4.1 Replay 治理门禁
 

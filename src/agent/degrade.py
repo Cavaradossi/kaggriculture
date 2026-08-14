@@ -123,17 +123,17 @@ def level_for_overage(remaining, threshold):
     harder. Engages at ``remaining <= threshold`` (the wording budget.json
     commits to) and reaches MAX_LEVEL only when the bank is exhausted.
 
-    An unreadable signal returns 0. Guessing "degrade hard" on a missing field
-    would let a schema drift silently switch the agent into its weakest mode
-    for an entire episode -- a far worse failure than one slow turn.
+    An unreadable signal maps to MAX_LEVEL. The parser should normalize the
+    ordinary server field before this point; if a malformed value reaches the
+    ladder, the conservative choice is to keep safety and shed optional work.
     """
     try:
         r = float(remaining)
         thr = float(threshold)
     except (TypeError, ValueError):
-        return 0
+        return MAX_LEVEL
     if r != r or thr != thr:  # NaN
-        return 0
+        return MAX_LEVEL
     if thr <= 0:
         # A zero/negative threshold disables the predictive trigger rather than
         # pinning every turn at max degrade. The reactive latch still applies.

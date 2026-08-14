@@ -195,10 +195,8 @@ def test_perf003_level_is_monotone_in_remaining_overage():
 
 
 @pytest.mark.parametrize("bad", [None, "abc", float("nan")])
-def test_perf003_unreadable_overage_does_not_self_cripple(bad):
-    """A schema drift must not silently pin the agent in its weakest mode for a
-    whole episode -- that is worse than the one slow turn we are avoiding."""
-    assert degrade.level_for_overage(bad, THRESHOLD) == 0
+def test_perf003_unreadable_overage_uses_conservative_degrade(bad):
+    assert degrade.level_for_overage(bad, THRESHOLD) == degrade.MAX_LEVEL
 
 
 def test_perf003_zero_threshold_disables_the_predictive_trigger():

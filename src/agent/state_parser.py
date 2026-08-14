@@ -1,4 +1,16 @@
+import math
+
 from src.agent.constants import BOARD_SIZE, MARKET_BASE
+
+
+def _remaining_overage(value):
+    try:
+        out = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return 0.0
+    if not math.isfinite(out) or out < 0:
+        return 0.0
+    return out
 
 
 class GameState:
@@ -10,7 +22,9 @@ class GameState:
         self.day = int(obs.get("day", 0))
         self.hour = int(obs.get("hour", 0))
         self.step = int(obs.get("step", 0))
-        self.remaining_overage = float(obs.get("remainingOverageTime", 60.0))
+        self.remaining_overage = _remaining_overage(
+            obs.get("remainingOverageTime")
+        )
         farms = obs.get("farms", []) or []
         self.farm = farms[self.player] if self.player < len(farms) else {}
         self.private = obs.get("private", {}) or {}
@@ -163,4 +177,3 @@ class GameState:
     def unlocked_shops(self):
         """Town shops unlocked so far this episode (online-readable, not seed-dependent)."""
         return list(self.town.get("unlocked_shops", []) or [])
-
