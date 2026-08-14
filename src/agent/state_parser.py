@@ -1,4 +1,4 @@
-from src.agent.constants import BOARD_SIZE, MARKET_BASE
+from src.agent.constants import BOARD_SIZE, MARKET_BASE, TURNS_PER_DAY
 
 
 class GameState:
@@ -9,7 +9,21 @@ class GameState:
         self.player = int(obs.get("player", 0))
         self.day = int(obs.get("day", 0))
         self.hour = int(obs.get("hour", 0))
-        self.step = int(obs.get("step", 0))
+        # ROBUST-STEP (audit 2026-08-14): `obs["step"]` is not reliably present
+        # in every per-seat observation (seat-1 replay records omit it, leaving
+        # it None). Trusting `obs.get("step", 0)` then silently zeroes the step,
+        # which makes `opening_action` return `_DAY0[0]` (farmer PASS, hands [])
+        # on EVERY turn and disables the entire unit scheduler -- and corrupts
+        # the bootstrap/degrade/L0 gates that also read `state.step`. The
+        # canonical step is `day*TURNS_PER_DAY + hour` (already used by
+        # `policy._track_opponent`); prefer the authoritative field when it is a
+        # real integer, otherwise derive it so a missing key can never no-op
+        # the agent.
+        raw_step = obs.get("step")
+        if isinstance(raw_step, int):
+            self.step = raw_step
+        else:
+            self.step = self.day * TURNS_PER_DAY + self.hour
         self.remaining_overage = float(obs.get("remainingOverageTime", 60.0))
         farms = obs.get("farms", []) or []
         self.farm = farms[self.player] if self.player < len(farms) else {}
