@@ -7,9 +7,10 @@
 | 项目 | 当前事实 | 证据/边界 |
 |---|---|---|
 | 生产候选 | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat cap 50、melon early cap 15、strawberry cap 34；routing=`hungarian`；其余研究层 OFF | `src/agent/params/strategy.json`；线上包 BUILD_ID `0.1+t068924b.07ad3a03.8b39324d.c1660af2.edf789dc` |
-| 最新提交 | `55498624`，Distilled v1；artifact 构建于 commit `3382e86`，其后至 `e09cdc2` 的 `main.py/src` 无差异；2026-08-14 15:05 CST publicScore 已回落到 `916.4` | 当前低于长期运行的 `55475353=931.4`；保持 challenger，不晋级、不据此产生新提交 |
+| 最新提交 | `55498624`，Distilled v1；artifact 构建于 commit `3382e86`，其后至 `e09cdc2` 的 `main.py/src` 无差异；2026-08-14 20:14 CST publicScore=`926.1` | 已运行约 7 小时、42 场真实匹配；仍低于长期运行的 `55475353=931.4`，保持 challenger，不晋级 |
 | 线上安全 | 今日额度查询为 `numToday=1,numAllowedNow=4`；不得为了“用满额度”提交 | `.venv/bin/kaggle competitions submission-limits kaggriculture --json` |
-| 近期线上锚点 | `55475353` 三象限长窗口稳定在 900+，当前 `931.4`；`55498624=916.4`，`55476302=868.3` | `55475353` 继续作为 champion；不同对手池不能作精确因果估计 |
+| 近期线上锚点 | `55475353` 三象限长窗口稳定在 900+，当前 `931.4`；`55498624=926.1`，`55476302=868.8` | `55475353` 继续作为 champion；当前 latest-2 是 `{55498624,55476302}`，下一次线上动作应优先重提 champion 恢复安全槽 |
+| 榜首差距 | 当前榜首约 `3245.0`，我方 champion `931.4` | 约 3.5 倍 BT 分差说明仅靠 cap/清算微调不足以夺冠；研究目标必须回到强对手胜率与生产吞吐，而非单局余额 |
 | 代码质量 | 首次全量回归为 `436 passed / 8 failed`：7 项是 distilled-v1 后 stale golden，1 项 import 性能抖动；修复 stale oracle 和非确定性墙钟断言后最终 `444 passed`，`BOUNDARY SCAN OK`，smoke720=`127065/3000`、714 个非空动作、双方 DONE | 这是提交前验收遗漏，不得把更新 oracle 或修复 flaky assertion 表述为策略改善 |
 
 ## 2. 研究结论登记
@@ -23,6 +24,9 @@
 | Q4 | 公开 replay 可直接作为对手策略 oracle | replay 能校准状态、供给和动作形状，但不能识别“对手面对我方新动作会怎样” | 只作 forecast/压力输入；胜率必须用闭环对手矩阵验证 | `REPLAY_GOVERNANCE.md`, `MODELING.md §8.4` |
 | Q5 | 中段路线/任务调度仍是主要差距 | Top-10 与我方 work/move 比例、扩张田变现和后半程任务时序存在差距；Hungarian 已接入但相关 challenger 未稳定晋级 | 优先做日级滚动调度与市场/扩地耦合，不先做端到端模型 | `MODELING.md §8`, `src/agent/routing.py`, routing A/B results |
 | Q6 | Distilled v1 已完成提交前全量回归 | 参数晋级后未同步 3 个测试和 3 个实验工具的 seed0 golden；真实 seed0-vs-PASS `131569→127065` | 记录为验收遗漏和已知单 seed 回退；修复测试真源，不改 agent 行为 | `pytest -q` 2026-08-14 首跑；`tools/smoke720.py` |
+| Q8 | `55498624` 的主要损失来自未清算库存或 SELL 挂单失败 | 42 场真实匹配最终可售库存均值接近 0，预市场库存短缺为 0；胜/负局平均成交下界约 `891/870`，吞吐接近 | 否决“增加 SELL 次数/更早无条件清仓”作为直接候选；主要分离变量是共享市场报价，尤其草莓与羊毛 | `replay_catalog/submissions/55498624-market-audit.json` |
+| Q9 | Windows core-planner v2 已实现机制等价的日级 MCF/资源约束 beam | scheduler train 对层 OFF 为 `0/8`、资本 beam 未过 tuning；代码审计还发现 precedence 未执行、跨日临时 hand/动物 cohort 状态转移不等价 | `1f74e63` 只作失败档案，不合并 hooks/规划器、不追加 seed；下一算法实现先过微型确定性机制测试 | 远端 `codex/windows-core-planner-v2@1f74e63` |
+| Q10 | Windows scaling campaign 的大算力本身能稳定产生增益 | 资本 oracle validation 与 HEAD 同为 `23/1`，但 mean 仅 `+58`、CVaR10 更差约 `3000`；scheduler/market 更早淘汰 | 无 survivor；蒸馏思想未被否决，但教师没有独立价值时禁止继续蒸馏 | 远端 `codex/windows-scaling-campaign@77f747a` |
 
 ## 3. 蒸馏路线复盘
 
@@ -77,6 +81,8 @@
 ## 8. Windows 自主算力 Campaign
 
 目标不是“一次把所有规划混进生产”，而是用一个 prompt 让 Cursor 无人值守地完成多个**隔离实验 lane**，每条 lane 独立实现、筛选、淘汰，最终最多晋级一个组合。生产默认在最终 holdout 通过前保持不变。
+
+`77f747a` 与 core-planner v2 `1f74e63` 均已判定无 survivor。两条远端分支保留为失败档案，禁止合并其 agent hooks、继续追加 seed 或把“存在 MCF/beam 类”写成“机制模型已成立”。后续给 Cursor 的 prompt 必须显式携带这一负面约束。
 
 远端交接分支固定为 `codex/windows-scaling-campaign`。Cursor 从集成分支创建/续跑该分支，每完成 Phase 0、每条 lane 和最终决策，形成一个完整里程碑 commit 并普通 push；不得 rebase/force-push，不得合并回 `codex/strategy-cluster-research`。若临时网络失败，继续本地运行并在最终报告给出待执行 push 命令。
 
