@@ -58,14 +58,14 @@
 
 | ID | Corner case | Oracle | 证据 |
 |---|---|---|---|
-| `ACT-001` | 标准 `farmer/hands/market` 三键 | 合法并保持语义。 | 【证据: design（agent 输出 schema；待 agent 测试）】 |
-| `ACT-002` | action 为 `None`、字符串、列表、空对象 | safety 输出默认合法 PASS；不抛异常。 | 【证据: source:kaggriculture.py:891（非 dict→`{}`→PASS）+ design（不抛异常由安全层保证）】 |
-| `ACT-003` | 缺 farmer/hands/market 中任一键或全部缺失 | 缺失项使用安全默认值。 | 【证据: source:kaggriculture.py:892-893（缺键→`["PASS"]`/`[]`）+ design】 |
+| `ACT-001` | 标准 `farmer/hands/market` 三键 | 合法并保持语义。 | 【证据: implemented `tests/t0_contract/test_schema.py::test_act001_standard_three_key_action_is_preserved`】 |
+| `ACT-002` | action 为 `None`、字符串、列表、空对象 | safety 输出默认合法 PASS；不抛异常。 | 【证据: source:kaggriculture.py:891（非 dict→`{}`→PASS）+ implemented `tests/t0_contract/test_schema.py::test_act002_non_dict_or_empty_action_becomes_schema_pass`】 |
+| `ACT-003` | 缺 farmer/hands/market 中任一键或全部缺失 | 缺失项使用安全默认值。 | 【证据: source:kaggriculture.py:892-893（缺键→`["PASS"]`/`[]`）+ implemented `tests/t0_contract/test_schema.py::test_act003_missing_top_level_keys_use_safe_defaults`】 |
 | `ACT-004` | farmer op 为空列表、未知 op、参数缺失/多余、大小写错误 | ONLINE 清洗为 PASS；LOCAL_DEV 可记录明确错误。 | 【证据: implemented `tests/t0_contract/test_schema.py`（未知/缺失 op、非法 item、非有限数量清洗）】 |
-| `ACT-005` | hands 为非列表、少于/等于/多于公开 hand 数 | 归一化为恰好公开 hand 数；不让环境索引越界。 | 【证据: source:kaggriculture.py:894-895（非 list→`[]`）+ design（归一化由安全层）】 |
+| `ACT-005` | hands 为非列表、少于/等于/多于公开 hand 数 | 归一化为恰好公开 hand 数；不让环境索引越界。 | 【证据: source:kaggriculture.py:894-895（非 list→`[]`）+ implemented `tests/t0_contract/test_schema.py::test_act005_hands_normalize_to_public_hand_count`】 |
 | `ACT-006` | hand 位置重叠、位置为边界、锁地或 shed 访问点 | parser 保留合法公开状态；同格单位最多一个执行原地写动作，其余重新选取不同目标。 | 【证据: design（scheduler 的 claimed 必须覆盖原地 HARVEST/WATER/PLANT/animal 分支）】 |
-| `ACT-007` | market 非列表；订单为空、未知、数量缺失 | 删除非法订单而不影响其余合法订单。 | 【证据: source:kaggriculture.py:584,608-626（非法订单→`None` 丢弃，其余继续）】 |
-| `ACT-008` | market 订单 9/10/11 条 | 最多保留 10 条；裁剪后重新验证资源前缀。 | 【证据: source:kaggriculture.py:537（`q[:max_orders]`, `max_orders=10`）】 |
+| `ACT-007` | market 非列表；订单为空、未知、数量缺失 | 删除非法订单而不影响其余合法订单。 | 【证据: source:kaggriculture.py:584,608-626（非法订单→`None` 丢弃，其余继续）+ implemented `tests/t0_contract/test_schema.py::test_act007_market_malformed_orders_are_dropped_without_losing_valid_tail`】 |
+| `ACT-008` | market 订单 9/10/11 条 | 最多保留 10 条；裁剪后重新验证资源前缀。 | 【证据: source:kaggriculture.py:537（`q[:max_orders]`, `max_orders=10`）+ implemented `tests/t0_contract/test_schema.py::test_inv002_*`】 |
 | `ACT-009` | 数量 `-1/0/1`、浮点、字符串整数、极大整数、NaN/Inf | 仅接受有限正整数；非有限、非整数和非正数在安全层丢弃。 | 【证据: implemented `tests/t0_contract/test_schema.py::test_inv001_rejects_non_finite_counts_without_raising` + `test_inv014_*`；官方 environment仅拒 `<=0`/非数值 见 :620-623，浮点会被 `int()` 截断】 |
 | `ACT-010` | observation 缺共享字段、私有字段或新增未知字段 | 缺必需字段走 fallback；未知字段向前兼容。 | 【证据: implemented `tests/t0_contract/test_state_parser.py::test_act010_*`（非 mapping、缺 private、未知字段、嵌套字段畸形均不抛；核心缺失时 agent 返回 PASS）】 |
 | `ACT-011` | farms/player/private 长度或索引不一致 | 不读取越界；返回 PASS 并记录解析告警。 | 【证据: implemented `tests/t0_contract/test_state_parser.py::test_act011_*`（负 player 不触发 Python 负索引；越界/非列表 farms 均 PASS）】 |
@@ -190,8 +190,8 @@
 | `CAP-002` | ledger-derived + score_only | 可 score，不可进入 param_grid。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_cap002_score_only`】 |
 | `CAP-003` | ledger-derived + quota_allowed | 两接口均放行。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_cap003_quota`】 |
 | `CAP-004` | CAP verified 但账本行未重建 | 仍拒绝。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_cap004_gated_unverified`】 |
-| `CAP-005` | version_specific 哈希匹配/不匹配 | 匹配才允许重建；不匹配回 unresolved。 | 【证据: design（**无测试覆盖**——缺口，见 BLUEPRINT §15）】 |
-| `CAP-006` | caps/ledger schema 版本未知或内容哈希损坏 | 构建失败；ONLINE 使用最保守内置 fallback。 | 【证据: design（**无测试覆盖**——缺口，见 BLUEPRINT §15）】 |
+| `CAP-005` | version_specific 哈希匹配/不匹配 | 匹配才允许重建；不匹配回 unresolved。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_cap005_*`（shipped pin 对齐、整体/逐 entry mismatch revoke、verified 不受 version_specific pin 影响）】 |
+| `CAP-006` | caps/ledger schema 版本未知或内容哈希损坏 | 构建失败；ONLINE 使用最保守内置 fallback。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_cap006_*`（坏 JSON/根类型/entry 类型/未知 state/缺文件均 fail closed；corrupt profile 仍产出合法 turn）】 |
 
 ## 7. T4：调度、安全层与终局
 

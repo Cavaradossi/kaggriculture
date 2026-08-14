@@ -1,13 +1,89 @@
+import pytest
+
 from src.agent.constants import MAX_MARKET_ORDERS
 from src.agent.safety_layer import sanitize, fallback
 from src.agent.state_parser import GameState
 
-def _stub_state(shed=None):
+def _stub_state(shed=None, positions=None):
     # minimal fake state so sanitize normalizes hands count
     class S:
-        def unit_positions(self): return [(0,0)]
+        def unit_positions(self):
+            return list(positions or [(0, 0)])
+
         def shed(self): return {"WHEAT": 5} if shed is None else shed
     return S()
+
+
+def test_act001_standard_three_key_action_is_preserved():
+    action = {
+        "farmer": ["WATER"],
+        "hands": [["NORTH"], ["PICKUP", "WHEAT", 2]],
+        "market": [["SELL", "WHEAT", 3], ["HIRE"]],
+    }
+
+    assert sanitize(action, _stub_state(positions=[(4, 4), (4, 5), (5, 4)])) == action
+
+
+@pytest.mark.parametrize("action", [None, "PASS", [], {}, {"farmer": []}])
+def test_act002_non_dict_or_empty_action_becomes_schema_pass(action):
+    assert sanitize(action, _stub_state()) == {
+        "farmer": ["PASS"], "hands": [], "market": []
+    }
+
+
+@pytest.mark.parametrize(
+    "action",
+    [
+        {"hands": [], "market": []},
+        {"farmer": ["WATER"], "market": []},
+        {"farmer": ["WATER"], "hands": []},
+        {"unexpected": "field"},
+    ],
+)
+def test_act003_missing_top_level_keys_use_safe_defaults(action):
+    sanitized = sanitize(action, _stub_state(positions=[(4, 4), (4, 5)]))
+
+    assert set(sanitized) == {"farmer", "hands", "market"}
+    assert isinstance(sanitized["farmer"], list)
+    assert isinstance(sanitized["hands"], list)
+    assert isinstance(sanitized["market"], list)
+
+
+def test_act005_hands_normalize_to_public_hand_count():
+    state = _stub_state(positions=[(4, 4), (4, 5), (5, 4)])
+
+    too_few = sanitize({"farmer": ["PASS"], "hands": [["NORTH"]], "market": []}, state)
+    assert too_few["hands"] == [["NORTH"], ["PASS"]]
+
+    too_many = sanitize(
+        {"farmer": ["PASS"], "hands": [["NORTH"], ["SOUTH"], ["EAST"]], "market": []},
+        state,
+    )
+    assert too_many["hands"] == [["NORTH"], ["SOUTH"]]
+
+    non_list = sanitize({"farmer": ["PASS"], "hands": "bad", "market": []}, state)
+    assert non_list["hands"] == [["PASS"], ["PASS"]]
+
+
+def test_act007_market_malformed_orders_are_dropped_without_losing_valid_tail():
+    action = {
+        "farmer": ["PASS"],
+        "hands": [],
+        "market": [
+            "bad",
+            [],
+            ["NOPE"],
+            ["SELL"],
+            ["SELL", "WHEAT", "bad"],
+            ["SELL", "WHEAT", 2],
+            ["HIRE"],
+        ],
+    }
+
+    assert sanitize(action, _stub_state())["market"] == [
+        ["SELL", "WHEAT", 2],
+        ["HIRE"],
+    ]
 
 def test_idempotent():
     a = {"farmer": ["PLANT", "WHEAT"], "hands": [["NORTH"]], "market": [["SELL","WHEAT",3], ["BAD"]]}
