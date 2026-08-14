@@ -1471,6 +1471,17 @@ P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0
   4. 晋级仍须满足 §8.4 paired gate + 本地/复现双验证；不得为过 Gate 放宽 `ci_low>0.5` 或 0.98 地板。
 - **状态**：设计阶段（Mac 立设计 + Cursor 跑）。本轨道与 P11b 并行；任一先出 `STRICTLY_BETTER` 即作为宪章蒸馏产物晋级。
 
+#### 16.19.24 蒸馏收尾：条件规则轴穷尽，v1（2-cap）为唯一合法蒸馏产物（2026-08-14）
+
+- **条件规则蒸馏判定 = 被否**。P8/P9 条件候选在胜率门禁下经两套独立 harness 交叉验证均为 **0/11 STRICTLY_BETTER**：`conditional_winrate_search.py`（IsolatedFileAgent，636s）与 `conditional_winrate_fast.py`（进程内 override，524s）逐格一致。对照 0/24/0、mean=81806 / min=39461。
+  - P9 `zp=8` 两档胜率过门（ci_low 0.595 / 0.690，赢 19/21 局）但 **min 腰斩至 21473**（对照 39461），按硬编码 `classify_verdict` 计 min 回归淘汰——近失项，不可晋级。
+  - P8 四档全部 mean 回归（如 `uncared_herd d9 herdoff`：8/0/16、mean 80691↓、min 22480）。其 P8 阶段看似巨大的 held-out 增益（+6939 / +22170）在绝对奖励脆弱 seed 上是假象，换胜率门禁后实际输多赢少。
+  - 结论：条件轴在胜率口径下同样穷尽，**不晋级、不改 `strategy.json`、不提交**。宪章"把强策略蒸馏成条件 IF 规则"的这条路径对既有候选判死刑。
+- **唯一合法蒸馏产物 = v1（2-cap `w50_m15_s34`）**。生产 `staged_cap2` 默认 `wheat_full_cap=50`、`melon_early_cap=15`（草莓 34 不动），经 Gate C `STRICTLY_BETTER`（17/0/7，ci_low=0.508，mean 84893.6 / min 32814 vs 旧 champion 83824.9 / 32218，crashes=0）晋级（commit `1565e44`）。这是"离线搜出强策略 → 蒸馏成紧凑静态参数 → 线上 1s 推理"的闭环交付，符合 charter §16.19.1:824。
+- **小模型/回归器轨道（§16.19.23）**：条件 IF 规则轴已死，但宪章许可的"小模型"路径仍开放，作为 v1 之外的潜在增强；当前仍在设计阶段，未出 `STRICTLY_BETTER`，不影响 v1 上线。
+- **交付物**：`sub.tar.gz`（含蒸馏默认，95 KiB，PACKAGE OK）待上传公开 LB；CARROT/TOMATO 仍硬编码，留待 v2。
+- 证据：`replay_catalog/references/conditional_p8p9_winrate.json`、`conditional_p8p9_winrate_fast.json`、`gate_c_w50_m15_s34.json`。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、
