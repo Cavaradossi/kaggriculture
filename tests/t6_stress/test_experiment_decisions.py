@@ -72,6 +72,23 @@ def test_e8_shared_quote_killed_without_touching_production():
     assert train["split"] == "train"
 
 
+def test_e9_prod_mix_killed_after_validation_without_touching_production():
+    report = _result("e9_prod_mix.json")
+    assert report["decision"] == "kill_no_distill"
+    assert report["distilled"] is None
+    assert report["holdout_read"] is False
+    assert report["validation_read"] is True
+    assert report["production_defaults_unchanged"] is True
+    with open(os.path.join(ROOT, "src", "agent", "params", "strategy.json"),
+              encoding="utf-8") as handle:
+        staged = json.load(handle)
+    assert staged["params"]["staged_cap2"]["strawberry_full_cap"] == 34
+    assert staged["params"]["staged_cap2"]["yarn_branch_animals"] == 18
+    val = _result("e9_prod_mix_val.json")
+    assert val["split"] == "validation"
+    assert val["decision"] == "kill_no_distill"
+
+
 def test_spatial_cluster_experiment_defaults_off():
     assert is_enabled(L_SPATIAL_CLUSTER) is False
     assert is_enabled(L_TERMINAL_CREW) is False

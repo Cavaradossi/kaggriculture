@@ -1,0 +1,77 @@
+{
+  "id": "e9_prod_mix",
+  "status": "killed",
+  "split_read": "train_and_validation",
+  "validation_read": true,
+  "holdout_read": false,
+  "production_defaults_unchanged": true,
+  "distilled": null,
+  "baseline": {
+    "name": "6ad08fe / 55475353 champion and layer-OFF HEAD",
+    "note": "HEAD on this branch remains 6ad08fe plus Phase 0 tests. Gain vs champion and vs layer-OFF HEAD are the same comparison."
+  },
+  "oracle": {
+    "name": "prod_mix",
+    "treatments": {
+      "straw-more": {
+        "rule": "strawberry_pre/open/full_cap 34 -> 40",
+        "train_vs_6ad08fe": {
+          "paired_score": 1.0,
+          "wins": 4,
+          "losses": 0,
+          "mean_reward": 91288.125,
+          "cvar10": 77512.0,
+          "disaster": 0,
+          "verdict": "GAIN"
+        },
+        "validation_vs_6ad08fe": {
+          "paired_score": 0.5,
+          "wins": 2,
+          "losses": 2,
+          "mean_reward": 79126.875,
+          "cvar10": 52081.0,
+          "disaster": 0,
+          "verdict": "KILL"
+        }
+      },
+      "straw-less": {
+        "rule": "strawberry caps 34 -> 26",
+        "train_vs_6ad08fe": {
+          "paired_score": 0.0,
+          "wins": 0,
+          "losses": 4,
+          "mean_reward": 80462.25,
+          "verdict": "KILL"
+        }
+      },
+      "wool-more": {
+        "rule": "yarn_branch_animals 18 -> 22",
+        "train_vs_6ad08fe": {
+          "paired_score": 0.25,
+          "wins": 0,
+          "draws": 2,
+          "losses": 2,
+          "mean_reward": 85323.25,
+          "verdict": "KILL"
+        }
+      },
+      "wool-less": {
+        "rule": "yarn_branch_animals 18 -> 14",
+        "train_vs_6ad08fe": {
+          "paired_score": 0.75,
+          "wins": 2,
+          "draws": 2,
+          "losses": 0,
+          "mean_reward": 94165.375,
+          "verdict": "KILL (Wilson low 0.30)"
+        }
+      }
+    },
+    "evidence": [
+      "src/agent/experiments/results/e9_prod_mix_train.json",
+      "src/agent/experiments/results/e9_prod_mix_val.json"
+    ]
+  },
+  "decision": "kill_no_distill",
+  "interpretation": "straw-more won the 4-seed train screen 4/4 vs 6ad08fe (Wilson low 0.510) but failed validation 2W/2L (paired 0.5, CVaR10 52081 vs train 77512). No compact IF/CART. Holdout unread. Production strawberry caps stay 34. Dummy opponents were not run."
+}

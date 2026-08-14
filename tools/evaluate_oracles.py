@@ -42,6 +42,12 @@ TREATMENTS = {
     "shared_quote": {
         "shared-quote": os.path.join(ROOT, "tools", "oracles", "shared_quote.py"),
     },
+    "prod_mix": {
+        "straw-more": os.path.join(ROOT, "tools", "oracles", "straw_more.py"),
+        "straw-less": os.path.join(ROOT, "tools", "oracles", "straw_less.py"),
+        "wool-more": os.path.join(ROOT, "tools", "oracles", "wool_more.py"),
+        "wool-less": os.path.join(ROOT, "tools", "oracles", "wool_less.py"),
+    },
 }
 
 OPPONENTS = {
@@ -137,7 +143,8 @@ def summarize(rows, label, baseline_mean=None, baseline_cvar=None,
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--lane", choices=("animal", "sell", "head", "shared_quote"),
+    parser.add_argument("--lane", choices=("animal", "sell", "head", "shared_quote",
+                                          "prod_mix"),
                         default="animal")
     parser.add_argument("--split", choices=("train", "validation", "holdout"),
                         default="train")

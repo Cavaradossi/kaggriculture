@@ -1,0 +1,73 @@
+{
+  "baseline": "6ad08fe / layer-OFF HEAD",
+  "decision": "kill_no_distill",
+  "distilled": null,
+  "elapsed_s": 15.506213199987542,
+  "kind": "oracle_closed_loop",
+  "lane": "prod_mix",
+  "prereg": "e9_prod_mix",
+  "production_defaults_unchanged": true,
+  "reports": [
+    {
+      "crashes": 0,
+      "cvar10": 84942.0,
+      "disaster": 0,
+      "draws": 0,
+      "illegal": 0,
+      "label": "straw-more vs 6ad08fe",
+      "losses": 0,
+      "mean_reward": 85055.0,
+      "n": 2,
+      "paired_score": 1.0,
+      "verdict": "KILL (no independent gain)",
+      "wilson_high": 1.0,
+      "wilson_low": 0.20654329147389294,
+      "wins": 1
+    },
+    {
+      "crashes": 0,
+      "cvar10": 84942.0,
+      "disaster": 0,
+      "draws": 0,
+      "illegal": 0,
+      "label": "straw-more vs matrix (observational)",
+      "losses": 0,
+      "mean_reward": 85055.0,
+      "n": 2,
+      "paired_score": 1.0,
+      "verdict": "KILL (no independent gain)",
+      "wilson_high": 1.0,
+      "wilson_low": 0.20654329147389294,
+      "wins": 1
+    }
+  ],
+  "rows": [
+    {
+      "candidate_first": true,
+      "crash": false,
+      "elapsed_s": 7.861607599974377,
+      "opponent": "6ad08fe",
+      "opponent_reward": 78919.0,
+      "opponent_status": "DONE",
+      "reward": 85168.0,
+      "seed": 8,
+      "status": "DONE",
+      "treatment": "straw-more"
+    },
+    {
+      "candidate_first": false,
+      "crash": false,
+      "elapsed_s": 7.6442428000154905,
+      "opponent": "6ad08fe",
+      "opponent_reward": 78959.0,
+      "opponent_status": "DONE",
+      "reward": 84942.0,
+      "seed": 8,
+      "status": "DONE",
+      "treatment": "straw-more"
+    }
+  ],
+  "schema_version": 1,
+  "split": "train",
+  "survivors": []
+}

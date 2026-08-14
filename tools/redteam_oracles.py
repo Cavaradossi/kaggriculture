@@ -17,6 +17,8 @@ PREREG = os.path.join(ROOT, "src", "agent", "experiments", "prereg",
                       "e7_market_response.json")
 E8_PREREG = os.path.join(ROOT, "src", "agent", "experiments", "prereg",
                          "e8_shared_quote.json")
+E9_PREREG = os.path.join(ROOT, "src", "agent", "experiments", "prereg",
+                         "e9_prod_mix.json")
 STRATEGY = os.path.join(ROOT, "src", "agent", "params", "strategy.json")
 TEACHER_ONLY = ("future_opponent_actions", "future_prices", "hidden_seed")
 
@@ -31,7 +33,7 @@ def _oracle_blocks(doc):
     return blocks
 
 
-def check_prereg(path=None, sibling=None):
+def check_prereg(path=None, siblings=None):
     target = path or PREREG
     with open(target, encoding="utf-8") as handle:
         doc = json.load(handle)
@@ -60,7 +62,9 @@ def check_prereg(path=None, sibling=None):
         findings.append(f"FAIL teacher-only features marked online: {sorted(leaked)}")
     if "future_opponent_actions" not in teacher:
         findings.append("FAIL teacher/online split not declared")
-    if sibling and os.path.isfile(sibling):
+    for sibling in siblings or []:
+        if not sibling or not os.path.isfile(sibling):
+            continue
         with open(sibling, encoding="utf-8") as handle:
             other = json.load(handle)
         other_seeds = set()
@@ -68,7 +72,9 @@ def check_prereg(path=None, sibling=None):
             other_seeds.update(other["splits"][name])
         clash = set(seen) & other_seeds
         if clash:
-            findings.append(f"FAIL seed overlap with sibling prereg: {sorted(clash)}")
+            findings.append(
+                f"FAIL seed overlap with {os.path.basename(sibling)}: {sorted(clash)}"
+            )
     if not findings:
         findings.append("PASS prereg splits disjoint; opponent matrix complete; "
                         "teacher features not in online set")
@@ -79,7 +85,8 @@ def check_production_defaults():
     findings = []
     with open(STRATEGY, encoding="utf-8") as handle:
         data = json.load(handle)
-    new_layers = ("animal_mix_oracle", "sell_hold_oracle", "shared_quote_sell")
+    new_layers = ("animal_mix_oracle", "sell_hold_oracle", "shared_quote_sell",
+                  "prod_mix_oracle")
     for name in new_layers:
         if data.get("layers", {}).get(name) is True:
             findings.append(f"FAIL production layer {name} is ON")
@@ -124,13 +131,13 @@ def main():
     parser.add_argument("--result", action="append", default=[])
     parser.add_argument("--prereg", action="append", default=[])
     args = parser.parse_args()
-    preregs = args.prereg or [path for path in (PREREG, E8_PREREG) if os.path.isfile(path)]
+    known = [path for path in (PREREG, E8_PREREG, E9_PREREG) if os.path.isfile(path)]
+    preregs = args.prereg or known
     findings = []
     for path in preregs:
-        sibling = None
-        if os.path.abspath(path) == os.path.abspath(E8_PREREG):
-            sibling = PREREG
-        block, _doc = check_prereg(path, sibling=sibling)
+        siblings = [other for other in known
+                    if os.path.abspath(other) != os.path.abspath(path)]
+        block, _doc = check_prereg(path, siblings=siblings)
         findings.extend(block)
     findings.extend(check_production_defaults())
     if args.result:
@@ -140,8 +147,10 @@ def main():
         default_results = [
             os.path.join(ROOT, "src", "agent", "experiments", "results", name)
             for name in ("e7_animal_train.json", "e7_sell_train.json",
-                         "e7_head_train.json", "e8_shared_quote_train.json",
-                         "e8_shared_quote.json")
+                         "e7_head_train.json",                          "e8_shared_quote_train.json",
+                         "e8_shared_quote.json",
+                         "e9_prod_mix_train.json",
+                         "e9_prod_mix.json")
         ]
         for path in default_results:
             if os.path.isfile(path):

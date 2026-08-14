@@ -1,0 +1,31 @@
+{
+  "id": "e9_prod_mix",
+  "stage": "E9",
+  "scope": "Production-side STRAWBERRY acreage and YARN-branch WOOL/sheep volume vs champion 6ad08fe. Not sell cadence. Layers default OFF. Replay is observation only.",
+  "baseline_tag": "6ad08fe",
+  "layer_off_head": "codex/windows-market-response-v1@60fbba9",
+  "champion_defaults": {
+    "strawberry_caps": 34,
+    "yarn_branch_animals": 18,
+    "yarn_branch_sheep": 12
+  },
+  "splits": {
+    "train": [8, 9, 30, 31],
+    "validation": [18, 19, 32, 33],
+    "holdout": [28, 29, 34, 35]
+  },
+  "opponents": ["6ad08fe", "distilled-v1", "glut", "withhold", "reactive"],
+  "oracle": {
+    "name": "prod_mix",
+    "treatments": ["straw-more", "straw-less", "wool-more", "wool-less"],
+    "rule": "One-at-a-time modest volume knobs on staged_cap2 params. straw-more/less set strawberry_pre/open/full_cap to 40 or 26 (champion 34). wool-more/less set yarn_branch_animals to 22 or 14 (champion 18, i.e. 16 or 8 sheep once YARN_STORE is public). Opening 1 COW + 4 SHEEP unchanged. Sell path unchanged.",
+    "teacher_only": ["future_opponent_actions", "future_prices", "hidden_seed"],
+    "online_features": ["unlocked_shops", "prices", "market_inventory", "day"]
+  },
+  "exit_rule": "Independent gain vs 6ad08fe AND vs layer-OFF HEAD on train (Wilson low > 0.5 on seed clusters). Dummy glut/withhold/reactive wins do not count. No gain -> kill, no distillation, do not read holdout. Gain -> validation then CART/IF on online features only. Holdout read once.",
+  "budget": {
+    "train_screen": "4 seeds x 2 seats x 4 treatments vs 6ad08fe = 32 games; stop if all killed",
+    "note": "E7 used 0-3/10-13/20-23; E8 used 4-7/14-17/24-27; this id must not overlap those."
+  },
+  "promotion": "strictly_better seed-cluster Wilson low > 0.5; mean/CVaR10/disaster non-regress; production defaults stay OFF until holdout survivor"
+}

@@ -273,7 +273,7 @@ tests/
 
 **E7 market-response campaign (`codex/windows-market-response-v1`, 2026-08-14)**：animal-mix（COW / SHEEP / buy-none）与 sell/hold（sell-now / batch / hold）已预注册 `experiments/prereg/e7_market_response.json`，并在 `{6ad08fe, distilled-v1, glut, withhold, reactive}` 上做闭环。Train 对 **6ad08fe / layer-OFF HEAD 无独立增益**（对 glut 等脚本对手的 matrix 胜不算）；hold 为 disaster（mean ≈ 500）。Kill，不蒸馏，不读 holdout，生产默认不变。证据 `experiments/results/e7_market_response.json`。Replay 只作观察：`replay_catalog/submissions/55498624-market-audit.json`。
 
-**E8 shared-quote sell/hold (`codex/windows-market-response-v1`, 2026-08-14)**：窄规则只动 STRAWBERRY/WOOL（高报价保持 champion cadence，近基准 batch=4，软+glut/对手净供给 withhold，floor 0.50；day-28 清算不变）。预注册 `experiments/prereg/e8_shared_quote.json`，种子与 E7 不重叠。Train 对 6ad08fe / layer-OFF HEAD：4 簇 1W/3L，paired 0.25，mean 70058.5，0 crash。Kill，不跑 dummy 矩阵，不蒸馏，不读 val/holdout，生产默认不变。证据 `experiments/results/e8_shared_quote.json`。
+**E9 production-mix (`codex/windows-market-response-v1`, 2026-08-14)**：只动产量，不动卖出。`straw-more/less` 把 staged 草莓 cap 34→40/26；`wool-more/less` 把 yarn-branch 动物 18→22/14（羊 12→16/8）。预注册 `experiments/prereg/e9_prod_mix.json`，种子与 E7/E8 不重叠。Train 对 6ad08fe：straw-more **4/4 GAIN**（mean 91288）；其余 KILL。Validation 对 straw-more **2W/2L paired 0.5**，CVaR10 回退，不蒸馏，不读 holdout，生产 cap 仍为 34。证据 `experiments/results/e9_prod_mix.json`。
 
 每层同时做广度搜索；无人过上一层先 widen 不 deepen。任一层退出判据未达成时，回退动作由 §14 指定，**不得**降低判据。
 
