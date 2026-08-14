@@ -784,6 +784,9 @@ def build_turn_actions(state, plan, routing_mode=None):
     behavior = _behavior_context(state)
     mode = routing_mode or plan.get("routing_mode") or strategy_routing_mode()
     tasks = [] if mode == "legacy" else _routing_tasks(state, plan, budget, behavior)
+    if tasks and _strategy.is_enabled(_strategy.L_CAMPAIGN_SCHEDULER):
+        from src.agent.campaign.scheduler import enrich_tasks
+        tasks = enrich_tasks(state, tasks, len(units))
     zone_params = None
     if mode == "zone":
         rp = route_zone_params()

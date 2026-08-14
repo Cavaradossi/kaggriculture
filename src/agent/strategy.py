@@ -44,10 +44,17 @@ L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
 # override in scheduler_turn.py is guarded by `if behavior[...]`.
 L_BEHAVIORAL_SEARCH = "behavioral_search"
 L_PLANNER_BEHAVIOR = "planner_behavior"
+# Windows scaling campaign (RESEARCH §8). Isolated oracles, default OFF.
+# Production defaults stay frozen until a holdout pass; enabling any of these
+# via strategy.json would be a promotion, not an experiment.
+L_CAMPAIGN_SCHEDULER = "campaign_scheduler"
+L_CAMPAIGN_CAPITAL = "campaign_capital"
+L_CAMPAIGN_MARKET = "campaign_market"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_BEHAVIORAL_SEARCH,
-              L_PLANNER_BEHAVIOR)
+              L_PLANNER_BEHAVIOR, L_CAMPAIGN_SCHEDULER, L_CAMPAIGN_CAPITAL,
+              L_CAMPAIGN_MARKET)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -58,6 +65,9 @@ DEFAULTS = {
     L_TERMINAL_CREW: False,
     L_BEHAVIORAL_SEARCH: False,
     L_PLANNER_BEHAVIOR: False,
+    L_CAMPAIGN_SCHEDULER: False,
+    L_CAMPAIGN_CAPITAL: False,
+    L_CAMPAIGN_MARKET: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -181,6 +191,16 @@ PARAM_DEFAULTS = {
         "large_herd_redirect": False,
         "large_herd_threshold": 12,
         "large_herd_crop_factor": 0.5,
+    },
+    L_CAMPAIGN_SCHEDULER: {
+        "slack_weight": 4,
+    },
+    L_CAMPAIGN_CAPITAL: {
+        "macros": ["default", "delay_land", "reserve_2k", "extra_crew",
+                   "pause_animals", "grow_herd", "strawberry_tilt", "wheat_tilt"],
+    },
+    L_CAMPAIGN_MARKET: {
+        "freeze_on_glut": True,
     },
     # ROUTE-ZONE-001: cross-turn quadrant zones + shed-entry affinity. OFF by
     # default; promoted only after the pool gate shows reward + work_share

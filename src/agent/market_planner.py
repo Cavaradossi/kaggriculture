@@ -323,6 +323,9 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     """
     orders = []
     cash_reserve = float(budget.get("cash_reserve", 0.0)) if budget else 0.0
+    if plan.get("campaign_cash_reserve"):
+        from src.agent.campaign.capital import maybe_cash_reserve
+        cash_reserve = maybe_cash_reserve(plan, cash_reserve)
     shed_buffer = int(budget.get("shed_buffer", 0)) if budget else 0
     feed_reserve = _feed_reserve(state, plan)
     fert_reserve = _fertilizer_reserve(state, plan)
@@ -401,6 +404,9 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         cap = mi_caps.get(item, SELL_CAP_PER_TURN)
         sell_n = q if liquidate else min(q, cap)
         sell_n = _cohort_sell_cap(state, item, sell_n, opp_intervals, plan, liquidate)
+        if strategy_is_enabled("campaign_market"):
+            from src.agent.campaign.market import adjust_sell_n as _campaign_sell
+            sell_n = _campaign_sell(state, item, sell_n, plan, liquidate)
         if sell_n > 0:
             orders.append(["SELL", item, sell_n])
             projected_sale_cash += sell_n * state.price(item)

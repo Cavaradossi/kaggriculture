@@ -23,6 +23,7 @@
 | Q4 | 公开 replay 可直接作为对手策略 oracle | replay 能校准状态、供给和动作形状，但不能识别“对手面对我方新动作会怎样” | 只作 forecast/压力输入；胜率必须用闭环对手矩阵验证 | `REPLAY_GOVERNANCE.md`, `MODELING.md §8.4` |
 | Q5 | 中段路线/任务调度仍是主要差距 | Top-10 与我方 work/move 比例、扩张田变现和后半程任务时序存在差距；Hungarian 已接入但相关 challenger 未稳定晋级 | 优先做日级滚动调度与市场/扩地耦合，不先做端到端模型 | `MODELING.md §8`, `src/agent/routing.py`, routing A/B results |
 | Q6 | Distilled v1 已完成提交前全量回归 | 参数晋级后未同步 3 个测试和 3 个实验工具的 seed0 golden；真实 seed0-vs-PASS `131569→127065` | 记录为验收遗漏和已知单 seed 回退；修复测试真源，不改 agent 行为 | `pytest -q` 2026-08-14 首跑；`tools/smoke720.py` |
+| Q8 | kaggriculture 环境能否从 day boundary deepcopy/pickle 分叉 | seed=1、day=2 分叉后 deepcopy 与 pickle 均成功；未改策略续跑 48 步与原轨迹逐动作一致；prefix-replay fallback 同样一致 | 反事实 rollout 优先 deepcopy，prefix-replay 作备用；不恢复已销毁搜索脚本 | `src/agent/experiments/results/windows_scaling_campaign/fork_probe.json` |
 
 ## 3. 蒸馏路线复盘
 
@@ -102,3 +103,11 @@
 - 计算量按 `1k→2k→4k→8k→16k→32k` rollout 几何增长，在 validation 上画 win-rate/fidelity 对 log(compute) 曲线；连续两档边际提升低于预注册阈值即判 knee。
 - 总预算默认 ≤60k games（7945HX 约 6–8h 模拟，加开发/验证可无人值守一夜）；holdout 不参与 scaling 曲线。
 - 最终最多选择一个 lane winner 或一个通过消融的组合进入 holdout。无 survivor 也是完整成功结果：保留 `55475353`，提交一份 evidence commit，不改生产、不打包、不上传。
+
+### 8.4 Phase 0 冻结（2026-08-14）
+
+- 分支 `codex/windows-scaling-campaign` 从 `dd23fd8` 分出。Champion 仍是 `55475353` / `6ad08fe`；`55498624` 只作对手。
+- 引擎 `kaggle-environments==1.32.6`，`kaggriculture.py` SHA-256 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`。
+- 预注册 `src/agent/experiments/prereg/windows_scaling_campaign.json`：48/24/24 不重叠 seed，holdout 封印到 Phase 4；CVaR10 / disaster<40000 / Wilson / p99 / 60k games / 12h 已冻结。
+- 三条 lane 以 `campaign_scheduler` / `campaign_capital` / `campaign_market` 默认 OFF 接入；生产 `strategy.json` 其余默认未改。
+- 全量测试 `451 passed`，`BOUNDARY SCAN OK`。证据 `src/agent/experiments/results/windows_scaling_campaign/phase0.json`。

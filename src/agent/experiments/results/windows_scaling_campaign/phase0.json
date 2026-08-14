@@ -1,0 +1,359 @@
+{
+  "phase": 0,
+  "git": {
+    "commit": "dd23fd850f33482abe4fa0718d4b3c46161316af",
+    "commit_short": "dd23fd8",
+    "branch": "codex/windows-scaling-campaign",
+    "dirty": true,
+    "status": "M .gitignore\n M src/agent/market_planner.py\n M src/agent/params/strategy.json\n M src/agent/planner_day.py\n M src/agent/scheduler_turn.py\n M src/agent/strategy.py\n?? src/agent/campaign/\n?? src/agent/experiments/prereg/windows_scaling_campaign.json\n?? tests/t0_contract/test_campaign_layers_off.py\n?? tools/campaign/"
+  },
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "python": "3.13.15",
+    "executable": "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+    "engine_path": "D:\\project\\Kaggriculture\\.venv\\Lib\\site-packages\\kaggle_environments\\envs\\kaggriculture\\kaggriculture.py",
+    "engine_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf",
+    "platform": "win32"
+  },
+  "build_id": {
+    "args": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "tools/print_build_id.py"
+    ],
+    "returncode": 0,
+    "stdout": "0.1+dd23fd8-dirty.a1b601d8.cf2f1a8d.839e5ecb.a79b83d6\n",
+    "stderr": ""
+  },
+  "pytest": {
+    "args": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "returncode": 0,
+    "stdout": "451 passed in 209.31s (0:03:29)\n",
+    "stderr": ""
+  },
+  "boundary_scan": {
+    "args": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "tools/boundary_scan.py"
+    ],
+    "returncode": 0,
+    "stdout": "BOUNDARY SCAN OK\n",
+    "stderr": ""
+  },
+  "fork_probe": {
+    "args": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "tools\\campaign\\fork_probe.py"
+    ],
+    "returncode": 0,
+    "stdout": "Loading environment open_spiel_env failed: No module named 'pyspiel'\n{\n  \"fork_method\": \"deepcopy\",\n  \"identity_ok\": true,\n  \"deepcopy\": {\n    \"ok\": true,\n    \"error\": null\n  },\n  \"pickle\": {\n    \"ok\": true,\n    \"error\": null,\n    \"bytes\": 813704\n  }\n}\nwrote D:\\project\\Kaggriculture\\src\\agent\\experiments\\results\\windows_scaling_campaign\\fork_probe.json\n",
+    "stderr": ""
+  },
+  "fork_probe_result": {
+    "seed": 1,
+    "fork_day": 2,
+    "fork_step": 48,
+    "continue_steps": 48,
+    "recorded_steps": 96,
+    "fork_hour": 0,
+    "deepcopy": {
+      "ok": true,
+      "error": null
+    },
+    "pickle": {
+      "ok": true,
+      "error": null,
+      "bytes": 813704
+    },
+    "deepcopy_identity": {
+      "ok": true,
+      "error": null,
+      "continue_compared": 48,
+      "continue_mismatches": 0,
+      "mismatch_steps": []
+    },
+    "prefix_replay_identity": {
+      "prefix_mismatches": 0,
+      "continue_mismatches": 0,
+      "continue_compared": 48,
+      "identity_ok": true,
+      "mismatches": []
+    },
+    "fork_method": "deepcopy",
+    "identity_ok": true
+  },
+  "prereg": {
+    "id": "windows_scaling_campaign",
+    "frozen_at": "2026-08-14T15:45:00+08:00",
+    "rng_seed": 20260814,
+    "champion": {
+      "submission": "55475353",
+      "commit": "6ad08fe",
+      "role": "production_baseline"
+    },
+    "distilled_v1": {
+      "submission": "55498624",
+      "status": "failed_pending_challenger",
+      "role": "opponent_only_not_baseline"
+    },
+    "production_defaults_frozen": true,
+    "holdout_readable_once": true,
+    "open_loop_replay": "forecast_and_stress_only_not_winrate",
+    "seeds": {
+      "note": "Disjoint splits from rng_seed=20260814 over ids 1..19999. Seed 0 excluded (HEALTHY_SEED0 golden only). Holdout must not be evaluated until Phase 4, and only once.",
+      "train": [
+        326,
+        1125,
+        1591,
+        1701,
+        2556,
+        2620,
+        2909,
+        3063,
+        3149,
+        3955,
+        4242,
+        4521,
+        4651,
+        4704,
+        4950,
+        5880,
+        5942,
+        5961,
+        6187,
+        6336,
+        6848,
+        6946,
+        7026,
+        7082,
+        8169,
+        8820,
+        9470,
+        10241,
+        10658,
+        10904,
+        11173,
+        11186,
+        11774,
+        12848,
+        13320,
+        13758,
+        14006,
+        15016,
+        15297,
+        16949,
+        17483,
+        17573,
+        18080,
+        18628,
+        18787,
+        18824,
+        19056,
+        19343
+      ],
+      "validation": [
+        112,
+        571,
+        1502,
+        4797,
+        4916,
+        6498,
+        6632,
+        6940,
+        9932,
+        10698,
+        11146,
+        11526,
+        12220,
+        12791,
+        14091,
+        14266,
+        14512,
+        14569,
+        15403,
+        15758,
+        15897,
+        15974,
+        16091,
+        17778
+      ],
+      "holdout": [
+        51,
+        471,
+        2835,
+        3597,
+        4910,
+        5612,
+        5672,
+        5968,
+        10487,
+        11183,
+        12669,
+        13465,
+        13806,
+        14123,
+        14890,
+        16094,
+        16575,
+        16616,
+        16731,
+        17556,
+        18187,
+        18598,
+        19395,
+        19664
+      ]
+    },
+    "opponent_matrix": [
+      {
+        "id": "champion_6ad08fe",
+        "kind": "isolated_file",
+        "commit": "6ad08fe",
+        "worktree": ".wt_champion_6ad08fe"
+      },
+      {
+        "id": "distilled_v1",
+        "kind": "inprocess_production",
+        "note": "HEAD main.py with campaign layers OFF"
+      },
+      {
+        "id": "cap1",
+        "kind": "inprocess_override",
+        "layers": {
+          "staged_cap2": false
+        }
+      },
+      {
+        "id": "reactive_market_bot",
+        "kind": "sell_wrapper",
+        "policy": "reactive"
+      },
+      {
+        "id": "glut_bot",
+        "kind": "sell_wrapper",
+        "policy": "glut"
+      },
+      {
+        "id": "withhold_bot",
+        "kind": "sell_wrapper",
+        "policy": "withhold"
+      }
+    ],
+    "metrics": {
+      "disaster_threshold": 40000,
+      "cvar_quantile": 0.1,
+      "wilson_z": 1.96,
+      "oracle_p99_ms": 200.0,
+      "distilled_p99_ms": 5.0
+    },
+    "oracle_screen": {
+      "split": "train",
+      "seed_slice": [
+        0,
+        8
+      ],
+      "seats": "both",
+      "opponents": [
+        "champion_6ad08fe"
+      ],
+      "pass": {
+        "paired_score_gt": 0.5,
+        "mean_margin_gt": 0.0,
+        "cvar10_delta_min": -1500,
+        "disaster_delta_max": 0.05,
+        "crashes": 0,
+        "illegal": 0
+      },
+      "kill_if_fail": true,
+      "no_distill_if_killed": true
+    },
+    "distill": {
+      "max_labeled_states": 200,
+      "macros_per_state": 4,
+      "rollout_days": 3,
+      "tree_depth": [
+        2,
+        6
+      ],
+      "min_leaf": 8,
+      "export": "pure_python_json",
+      "sklearn_in_submission": false
+    },
+    "scaling": {
+      "rungs": [
+        1000,
+        2000,
+        4000,
+        8000,
+        16000,
+        32000
+      ],
+      "metric": "validation_paired_score",
+      "knee_delta": 0.01,
+      "knee_consecutive": 2,
+      "split": "validation"
+    },
+    "validation_pick": {
+      "split": "validation",
+      "seats": "both",
+      "opponents": [
+        "champion_6ad08fe",
+        "distilled_v1",
+        "cap1"
+      ],
+      "max_winners_per_lane": 1,
+      "max_finalists": 1,
+      "combo_requires_ablation": true,
+      "pass": {
+        "wilson_ci_low_gt": 0.5,
+        "mean_non_worse": true,
+        "cvar10_non_worse": true,
+        "disaster_non_worse": true,
+        "crashes": 0,
+        "illegal": 0,
+        "p99_ms_lt": 5.0
+      }
+    },
+    "holdout_pass": {
+      "split": "holdout",
+      "seats": "both",
+      "opponents": [
+        "champion_6ad08fe",
+        "distilled_v1",
+        "cap1",
+        "reactive_market_bot",
+        "glut_bot",
+        "withhold_bot"
+      ],
+      "reads_allowed": 1,
+      "pass": {
+        "wilson_ci_low_gt": 0.5,
+        "mean_non_worse": true,
+        "cvar10_non_worse": true,
+        "disaster_non_worse": true,
+        "crashes": 0,
+        "illegal": 0,
+        "p99_ms_lt": 5.0
+      }
+    },
+    "budget": {
+      "max_full_equivalent_games": 60000,
+      "max_wall_hours": 12
+    },
+    "promotion": {
+      "on_fail": "keep_55475353",
+      "package": false,
+      "upload": false,
+      "change_production_defaults": false
+    }
+  },
+  "wall_s": 212.270090341568,
+  "pytest_counts": {
+    "passed": 451,
+    "failed": 0
+  }
+}

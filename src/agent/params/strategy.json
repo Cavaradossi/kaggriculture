@@ -8,7 +8,10 @@
     "spatial_cluster": false,
     "terminal_crew": false,
     "behavioral_search": false,
-    "planner_behavior": false
+    "planner_behavior": false,
+    "campaign_scheduler": false,
+    "campaign_capital": false,
+    "campaign_market": false
   },
   "params": {
     "market_impact": {
@@ -72,6 +75,16 @@
       "large_herd_redirect": false,
       "large_herd_threshold": 12,
       "large_herd_crop_factor": 0.5
+    },
+    "campaign_scheduler": {
+      "slack_weight": 4
+    },
+    "campaign_capital": {
+      "macros": ["default", "delay_land", "reserve_2k", "extra_crew",
+                 "pause_animals", "grow_herd", "strawberry_tilt", "wheat_tilt"]
+    },
+    "campaign_market": {
+      "freeze_on_glut": true
     },
     "route_zone": {
       "zone_penalty": 6,

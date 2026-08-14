@@ -55,6 +55,7 @@ LAYER = {
     "src.agent.e6_consumer": 2,   # L3 opponent-flow consumer
     "src.agent.market_impact": 2,  # L2 shared-market price coordination
     "src.agent.meta_controller": 2,  # L4 tournament meta-control
+    "src.agent.campaign": 2,  # isolated default-OFF oracles (RESEARCH §8)
     "src.agent.state_parser": 1,
     "src.agent.contracts": 0,
     "src.agent.constants": 0,
@@ -75,6 +76,7 @@ LAYER = {
 PACKAGE_LAYERS = {
     "src.agent.ledger": 2,
     "src.agent.lib": 0,
+    "src.agent.campaign": 2,
 }
 
 # Roots that must never be imported by the online agent.

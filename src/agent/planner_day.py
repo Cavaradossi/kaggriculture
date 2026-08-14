@@ -576,4 +576,10 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     # L4: tournament meta-control -- calibrate risk to the live money lead/lag
     # (gated by meta_control flag). No-op unless enabled.
     plan, _meta_mode = meta_controller.adjust_plan(plan, state.money(), opp_money)
+    if _strategy.is_enabled(_strategy.L_CAMPAIGN_CAPITAL):
+        from src.agent.campaign.capital import adjust_plan as _campaign_capital
+        plan = _campaign_capital(plan, state, opp_intervals, opp_money)
+    if _strategy.is_enabled(_strategy.L_CAMPAIGN_MARKET):
+        from src.agent.campaign.market import adjust_commitments as _campaign_market
+        plan = _campaign_market(plan, state, opp_intervals)
     return plan

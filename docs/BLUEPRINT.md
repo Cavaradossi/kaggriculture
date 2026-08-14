@@ -106,6 +106,13 @@ src/agent/
   e6_consumer.py            # L3 对手流量消费（strategy 层；生产默认 off；D-track 接管新增）
   market_impact.py          # L2 共享市场冲击（strategy 层；生产默认 off；D-track 接管新增）
   meta_controller.py        # L4 锦标赛元控制（strategy 层；生产默认 off；D-track 接管新增）
+  campaign/                  # RESEARCH §8 隔离 oracle（调度/资本/市场）；生产默认 off
+    __init__.py
+    features.py
+    tree.py                  # 纯 Python CART 推理；禁止 sklearn
+    scheduler.py
+    capital.py
+    market.py
   strategy.py               # 读取 params/strategy.json 的 L2/L3/L4 开关（D-track 接管新增）
   budget.py                  # 读 params/budget.json (profiling 冻结)
   degrade.py                 # 降级阶梯控制器（第 0 层，理由见下）
@@ -126,6 +133,7 @@ tools/                       # 均不随包发布
   evaluate_e5.py             # E5 reactive land cap A/B
   evaluate_e6.py             # E6 threshold/shift 开关消融
   evaluate_routing_live.py   # 真实任务 routing reward A/B
+  campaign/                  # Windows scaling campaign 离线 harness（不进提交包）
   smoke720.py                # 720 回合冒烟
   run_episode.py             # 对手矩阵基准（pass/random/starter/自定义 + --seed）
   print_build_id.py          # 线下 BUILD_ID（取 Git SHA，供 SUBMISSIONS.md 记账）
@@ -151,11 +159,11 @@ tests/
   | 5 | `safety_layer` |
   | 4 | `scheduler_turn` / `routing` / `market_planner` |
   | 3 | `planner_day` / `archetypes` |
-  | 2 | `ledger/*` / `opponent_tracker` |
+  | 2 | `ledger/*` / `opponent_tracker` / `e6_consumer` / `market_impact` / `meta_controller` / `campaign/*` |
   | 1 | `state_parser` |
   | 0（最底） | `contracts` / `constants` / `capability` / `consumption` / `budget` / `degrade` / `build_id` / `lib/*` |
 
-  本表与 `boundary_scan.py` 的 `LAYER` 常量必须逐项一致，**双向**：`check_imports()` 查"用到但未登记"，`check_layer_table()` 查"登记但不存在"，两者都进 `boundary_scan.main()` 的返回码。当前无已知不一致。`ledger` 与 `lib` 是仅有的两个允许子模块继承包层级的包（判定口径 #2），故二者都必须是**真包**（带 `__init__.py`），否则登记项在磁盘上无锚点。
+  本表与 `boundary_scan.py` 的 `LAYER` 常量必须逐项一致，**双向**：`check_imports()` 查"用到但未登记"，`check_layer_table()` 查"登记但不存在"，两者都进 `boundary_scan.main()` 的返回码。当前无已知不一致。`ledger`、`lib` 与 `campaign` 是允许子模块继承包层级的包（判定口径 #2），故必须是**真包**（带 `__init__.py`），否则登记项在磁盘上无锚点。
 
 - `safety_layer` 只依赖第 0–1 层与 capability profile，**不依赖对手区间细化与 L3 deny**（保证降级路径不被上层污染）。
 - `degrade` 置于第 0 层同理：降级控制器只可依赖 `contracts` / `budget`，若它反向依赖 planner/ledger，则"预算不足时剥离上层"会先执行一遍被剥离的上层，自相矛盾。
@@ -228,7 +236,7 @@ tests/
 
 判定口径（四条，均为踩过坑后固化）：
 1. **方向检查只对一方模块生效**。标准库不参与层比较——早期把未知模块默认成第 2 层，导致第 0 层的 `from enum import Enum` 被报成"下层 import 上层"。
-2. **未登记的一方模块 = 硬违规**，不做最长前缀猜测。只有 `ledger` / `lib` 两个包允许子模块继承包层级（§4 明确允许 `ledger/core.py` 组合同包子模块）；其余模块必须逐个登记，否则新增模块会静默绕过门禁。
+2. **未登记的一方模块 = 硬违规**，不做最长前缀猜测。`ledger` / `lib` / `campaign` 三个包允许子模块继承包层级；其余模块必须逐个登记，否则新增模块会静默绕过门禁。
 3. **禁用调用走 AST 而非子串匹配**。`build_id.py` 文档字符串里写着"no subprocess"曾被误判为违规。
 4. **`from pkg import submodule` 必须解析到子模块**。原实现只读 `ImportFrom.node.module`，于是 `from src.agent import safety_layer` 只被记成对包 `src.agent`（第 0 层）的依赖——第 3 层的 `planner_day` 借这种写法 import 第 5 层的 `safety_layer` 可以静默过闸，是**真漏洞不是误报**。现在对 `node.names` 逐个判定：若 `<base>.<name>` 在磁盘上确实存在（`<mod>.py` 或 `<mod>/__init__.py`，见 `is_module_on_disk`），就用该子模块边替换掉裸包边；符号（函数/常量）名磁盘上不存在，仍退回包边，不误伤。
 

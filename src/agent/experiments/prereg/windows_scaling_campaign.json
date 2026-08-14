@@ -1,0 +1,113 @@
+{
+  "id": "windows_scaling_campaign",
+  "frozen_at": "2026-08-14T15:45:00+08:00",
+  "rng_seed": 20260814,
+  "champion": {
+    "submission": "55475353",
+    "commit": "6ad08fe",
+    "role": "production_baseline"
+  },
+  "distilled_v1": {
+    "submission": "55498624",
+    "status": "failed_pending_challenger",
+    "role": "opponent_only_not_baseline"
+  },
+  "production_defaults_frozen": true,
+  "holdout_readable_once": true,
+  "open_loop_replay": "forecast_and_stress_only_not_winrate",
+  "seeds": {
+    "note": "Disjoint splits from rng_seed=20260814 over ids 1..19999. Seed 0 excluded (HEALTHY_SEED0 golden only). Holdout must not be evaluated until Phase 4, and only once.",
+    "train": [326, 1125, 1591, 1701, 2556, 2620, 2909, 3063, 3149, 3955, 4242, 4521, 4651, 4704, 4950, 5880, 5942, 5961, 6187, 6336, 6848, 6946, 7026, 7082, 8169, 8820, 9470, 10241, 10658, 10904, 11173, 11186, 11774, 12848, 13320, 13758, 14006, 15016, 15297, 16949, 17483, 17573, 18080, 18628, 18787, 18824, 19056, 19343],
+    "validation": [112, 571, 1502, 4797, 4916, 6498, 6632, 6940, 9932, 10698, 11146, 11526, 12220, 12791, 14091, 14266, 14512, 14569, 15403, 15758, 15897, 15974, 16091, 17778],
+    "holdout": [51, 471, 2835, 3597, 4910, 5612, 5672, 5968, 10487, 11183, 12669, 13465, 13806, 14123, 14890, 16094, 16575, 16616, 16731, 17556, 18187, 18598, 19395, 19664]
+  },
+  "opponent_matrix": [
+    {"id": "champion_6ad08fe", "kind": "isolated_file", "commit": "6ad08fe", "worktree": ".wt_champion_6ad08fe"},
+    {"id": "distilled_v1", "kind": "inprocess_production", "note": "HEAD main.py with campaign layers OFF"},
+    {"id": "cap1", "kind": "inprocess_override", "layers": {"staged_cap2": false}},
+    {"id": "reactive_market_bot", "kind": "sell_wrapper", "policy": "reactive"},
+    {"id": "glut_bot", "kind": "sell_wrapper", "policy": "glut"},
+    {"id": "withhold_bot", "kind": "sell_wrapper", "policy": "withhold"}
+  ],
+  "metrics": {
+    "disaster_threshold": 40000,
+    "cvar_quantile": 0.10,
+    "wilson_z": 1.96,
+    "oracle_p99_ms": 200.0,
+    "distilled_p99_ms": 5.0
+  },
+  "oracle_screen": {
+    "split": "train",
+    "seed_slice": [0, 8],
+    "seats": "both",
+    "opponents": ["champion_6ad08fe"],
+    "pass": {
+      "paired_score_gt": 0.5,
+      "mean_margin_gt": 0.0,
+      "cvar10_delta_min": -1500,
+      "disaster_delta_max": 0.05,
+      "crashes": 0,
+      "illegal": 0
+    },
+    "kill_if_fail": true,
+    "no_distill_if_killed": true
+  },
+  "distill": {
+    "max_labeled_states": 200,
+    "macros_per_state": 4,
+    "rollout_days": 3,
+    "tree_depth": [2, 6],
+    "min_leaf": 8,
+    "export": "pure_python_json",
+    "sklearn_in_submission": false
+  },
+  "scaling": {
+    "rungs": [1000, 2000, 4000, 8000, 16000, 32000],
+    "metric": "validation_paired_score",
+    "knee_delta": 0.01,
+    "knee_consecutive": 2,
+    "split": "validation"
+  },
+  "validation_pick": {
+    "split": "validation",
+    "seats": "both",
+    "opponents": ["champion_6ad08fe", "distilled_v1", "cap1"],
+    "max_winners_per_lane": 1,
+    "max_finalists": 1,
+    "combo_requires_ablation": true,
+    "pass": {
+      "wilson_ci_low_gt": 0.5,
+      "mean_non_worse": true,
+      "cvar10_non_worse": true,
+      "disaster_non_worse": true,
+      "crashes": 0,
+      "illegal": 0,
+      "p99_ms_lt": 5.0
+    }
+  },
+  "holdout_pass": {
+    "split": "holdout",
+    "seats": "both",
+    "opponents": ["champion_6ad08fe", "distilled_v1", "cap1", "reactive_market_bot", "glut_bot", "withhold_bot"],
+    "reads_allowed": 1,
+    "pass": {
+      "wilson_ci_low_gt": 0.5,
+      "mean_non_worse": true,
+      "cvar10_non_worse": true,
+      "disaster_non_worse": true,
+      "crashes": 0,
+      "illegal": 0,
+      "p99_ms_lt": 5.0
+    }
+  },
+  "budget": {
+    "max_full_equivalent_games": 60000,
+    "max_wall_hours": 12
+  },
+  "promotion": {
+    "on_fail": "keep_55475353",
+    "package": false,
+    "upload": false,
+    "change_production_defaults": false
+  }
+}
