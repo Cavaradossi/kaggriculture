@@ -86,11 +86,25 @@ def _isolated_agent_worker(path, connection):
         if not callables:
             raise RuntimeError(f"no callable found in {path}")
         agent = callables[-1]
+
+        def reset_target_state():
+            hook = namespace.get("reset_sessions")
+            if callable(hook):
+                hook()
+            policy = sys.modules.get("src.agent.policy")
+            hook = getattr(policy, "reset_sessions", None)
+            if callable(hook):
+                hook()
+
         connection.send(("ready", None))
         while True:
             message = connection.recv()
             if message is None:
                 break
+            if message == ("reset",):
+                reset_target_state()
+                connection.send(("reset", None))
+                continue
             observation, configuration = message
             connection.send(("action", agent(observation, configuration)))
     except BaseException:
@@ -122,6 +136,14 @@ class IsolatedFileAgent:
         if kind == "error":
             raise RuntimeError(payload)
         return payload
+
+    def reset(self):
+        self._connection.send(("reset",))
+        kind, payload = self._connection.recv()
+        if kind == "error":
+            raise RuntimeError(payload)
+        if kind != "reset":
+            raise RuntimeError(f"unexpected isolated agent response {kind!r}")
 
     def close(self):
         if getattr(self, "_connection", None) is not None:
@@ -223,7 +245,23 @@ def run_file_game(opponent_path, candidate_path, seed, candidate_first):
     """Run file agents in separate interpreters to isolate same-name imports."""
     with IsolatedFileAgent(candidate_path) as candidate, \
             IsolatedFileAgent(opponent_path) as opponent:
+        candidate.reset()
+        opponent.reset()
         return run_game(opponent, seed, candidate_first, candidate)
+
+
+def run_file_games(opponent_path, candidate_path, seeds, seats):
+    """Run a file-mode gate while reusing isolated interpreters across games."""
+    games = []
+    with IsolatedFileAgent(candidate_path) as candidate, \
+            IsolatedFileAgent(opponent_path) as opponent:
+        for seed in seeds:
+            for cand_first in seats:
+                candidate.reset()
+                opponent.reset()
+                cr, orr, st = run_game(opponent, seed, cand_first, candidate)
+                games.append((seed, cr, orr, st))
+    return games
 
 
 def main():
@@ -264,12 +302,7 @@ def main():
     elif args.mode == "file":
         seeds = [int(s) for s in (args.seeds or
                 "0,1,2,3,4,5,6,7,8,9,10,11").split(",") if s != ""]
-        for seed in seeds:
-            for cand_first in seats:
-                cr, orr, st = run_file_game(
-                    args.opponent, candidate, seed, cand_first
-                )
-                games.append((seed, cr, orr, st))
+        games.extend(run_file_games(args.opponent, candidate, seeds, seats))
     else:
         seeds = [int(s) for s in (args.seeds or
                 "0,1,2,3,4,5,6,7").split(",") if s != ""]

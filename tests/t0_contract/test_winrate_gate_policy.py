@@ -64,3 +64,23 @@ def test_file_agents_isolate_same_named_packages(tmp_path):
     with IsolatedFileAgent(left) as left_agent, IsolatedFileAgent(right) as right_agent:
         assert left_agent({}, {}) == {"marker": "LEFT"}
         assert right_agent({}, {}) == {"marker": "RIGHT"}
+
+
+def test_file_agent_reset_clears_target_session_state(tmp_path):
+    main = tmp_path / "main.py"
+    main.write_text(
+        "COUNT = 0\n"
+        "def reset_sessions():\n"
+        "    global COUNT\n"
+        "    COUNT = 0\n"
+        "def agent(observation, configuration):\n"
+        "    global COUNT\n"
+        "    COUNT += 1\n"
+        "    return {'count': COUNT}\n",
+        encoding="utf-8",
+    )
+    with IsolatedFileAgent(os.fspath(main)) as file_agent:
+        assert file_agent({}, {}) == {"count": 1}
+        assert file_agent({}, {}) == {"count": 2}
+        file_agent.reset()
+        assert file_agent({}, {}) == {"count": 1}
