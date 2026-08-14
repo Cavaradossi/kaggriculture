@@ -1434,6 +1434,27 @@ P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0
 - **关键校正（取代 §16.19.20 的 Gate C 写法）**：§16.19.20 所写 `winrate_gate --mode file` 在蒸馏写盘后**失效**——该 harness 在 `--mode file` 下候选与对手均从磁盘读同一 `strategy.json`，蒸馏后对手会读到蒸馏配置，无法构成"蒸馏默认 vs 旧 champion"对垒。`gate_c_check.py` 用 `temporary_overrides` 把对手锁回 champion cap，故 **Gate C 以 `gate_c_check.py` 为准**。
 - **已晋级候选 `w50_m15_s34` 的 Gate C 证据（历史记录）**：`VERDICT=STRICTLY_BETTER`，24 cluster 17/0/7，Wilson `[0.508, 0.851]`，paired=0.708；mean_cand=84893.6 / min=32814 vs 旧 champion mean=83824.9 / min=32218；crashes=0。证据：`replay_catalog/references/gate_c_w50_m15_s34.json`。
 
+#### 16.19.22 P11b：P8/P9 条件候选在**胜率门禁**下复测（2026-08-14 立意）
+
+- **立意（宪章回扣）**：§16.19.4.3:889 / §16.19.7:943 反复裁定"蒸馏应做**条件策略**（紧凑 IF 规则），不是另一组无条件标量"。P8（条件 care 路由）/P9（联合战略 option）在**绝对奖励 0.98 门禁**下判 0 幸存，但其候选 held-out 增益很大（P8 `uncared_herd d=9 herd OFF`：held **+6939 / +22170**；P9 `zp=8 sp=6`：held **+2162 / +5122**）。§16.19.19:1317 已确认前 6 轮 0 幸存是**门禁-目标错配**（竞赛看胜率，不是币值）；P10 切胜率门禁即出幸存者。但胜率门禁**只用到过作物配比轴（无条件标量）**，P8/P9 条件候选**从没在正确门禁下被复测**。P11 落地的 2-cap 是合法但最小化的蒸馏，并非宪章要的"条件 IF 规则"产物。本步把 P8/P9 条件候选放到与 P10 相同的胜率门禁下复测。
+- **harness**：`tools/conditional_winrate_search.py`（复用 P10 胜率基础设施：wilson_ci/classify_verdict/IsolatedFileAgent + 对手=隔离解释器的未修改 `main.py`）。候选 = 生产策略 + `temporary_overrides(**spec)`；`spec` 为 P8/P9 条件候选的完整 override kwargs（见 `build_grid()`）。网格 = 控制格（无 override）+ 9 个条件候选（4 个 P8 care 路由 + 5 个 P9 route_zone 联合）。候选/对手共享当前 `strategy.json`（已蒸馏 w50_m15_s34），故**仅条件 override 不同**，干净隔离条件行为。门禁同 P10：`ci_low>0.5` 且 mean 不回归 vs 控制格。
+- **判定**：
+  - `≥1 STRICTLY_BETTER` → 该紧凑条件 IF 规则**即为宪章蒸馏产物**（"uncared>0→路由 care" 等）→ 进 **P11c**：把该规则写进 `planner_behavior`/`route_zone` 默认参数（少量标量，1s 推理），过 Gate C（winrate + 不回归）后翻 ON；严禁放宽 `ci_low>0.5`。
+  - `0 幸存者` → 条件候选在胜率门禁下也失败（脆弱 seed 回归把 win-rate 压到 <0.5）→ **不晋级、不改 `strategy.json`、不提交**；蒸馏该条件轴也穷尽，转向 §16.19.23 小模型/回归器轨道。
+- **护栏**：@Cursor 运行；候选/对手座隔离保证 override 不泄露；seed 0..23 双座；非 `STRICTLY_BETTER` 不晋级；绝不放宽门禁。
+- 证据：`replay_catalog/references/conditional_p8p9_winrate.json`（Cursor 跑出后填）。
+- Commit：（待 push 后填 `tools/conditional_winrate_search.py` 提交 hash）。
+
+#### 16.19.23 并行轨道：小模型/回归器蒸馏（MODELING §3 Synthesize）
+
+- **宪章许可**：蒸馏产物 = "一组精炼参数 **或** 一个小模型/回归器"（§16.19.1:824）。P11（2-cap 标量）+ P11b（条件 IF 规则）是**参数路径**。本轨道是**模型路径**：在 1s/回合预算内，用一个极小回归器/策略头，把可观测状态（yarn 店态、脆弱 seed 形态、库存/现金/容量）映射到紧凑策略（作物配比 cap、care 路由谓词、扩地/crew 时机），替代"离线搜出的固定标量"。
+- **设计要点（待细化）**：
+  1. 输入特征 = `planner_day.py` 已维护的增量状态（uncared 积压、herd 规模、现金闸、土地占用）；不引网络/大模型（AGENTS.md:20 禁令）。
+  2. 输出 = 现有 knob 的紧凑条件赋值（同 P11b 的 IF 谓词空间，但由回归器在线推断而非写死阈值）。
+  3. 训练 = 离线用 P10 胜率 harness 生成 (state→winning-action) 配对，fit 极小模型；线上仅前向（<<1s）。
+  4. 晋级仍须满足 §8.4 paired gate + 本地/复现双验证；不得为过 Gate 放宽 `ci_low>0.5` 或 0.98 地板。
+- **状态**：设计阶段（Mac 立设计 + Cursor 跑）。本轨道与 P11b 并行；任一先出 `STRICTLY_BETTER` 即作为宪章蒸馏产物晋级。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、
