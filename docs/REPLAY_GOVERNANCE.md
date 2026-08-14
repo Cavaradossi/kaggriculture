@@ -123,6 +123,19 @@ liquidation(27–29) 汇总。四段只是可解释的报告窗口，不宣称�
 逻辑标签 `self_top`；不得复制成 external reference，也不得把它用于自己的
 holdout。外部 top 样本继续独立保留，避免把自有策略的成功局当作泛化证据。
 
+### 远程实验机权限
+
+Windows/Cursor campaign 可以直接通过 Kaggle CLI 同步自有 submission replay、公开榜首
+replay、submission 状态和 leaderboard 快照，以便让实现者同时接触原始局面与派生证据。
+同步前后仍执行 Hot/Warm/Cold 容量治理与 catalog audit。`replay/` 原始 JSON、Kaggle
+凭据、`.venv/` 和上传包不得 push；远端分支只回传 `replay_catalog/` manifest、派生统计、
+实验 JSON 和可复现代码。下载 replay 是只读研究动作，不需要等待代码晋级。
+
+Cursor 仅在 `RESEARCH.md` 定义的预注册质量门全部通过后获得一次 challenger 上传权限。
+上传后至少等待 3 小时并积累足够真实对局，再同步 replay 和判断；不得根据 PENDING 状态、
+分钟级分数或少量连胜继续轮换 submission。任何上传前后都必须保证 latest-2 至少包含一个
+冻结 champion。
+
 raw 变化后必须重建并审查 diff，不得手改 episode record 掩盖变化。Kaggle 分数
 是动态快照，不是稳定机制结论。live 前固定包哈希并审计对应 catalog，未经验证
 的实验不得覆盖最终两个 submission 槽位。
