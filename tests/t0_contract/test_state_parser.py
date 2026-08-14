@@ -2,6 +2,8 @@ import math
 
 import pytest
 
+from src.agent.contracts import empty_action
+from src.agent.policy import agent, reset_sessions
 from src.agent.state_parser import GameState
 
 
@@ -35,3 +37,110 @@ def test_act014_bad_remaining_overage_maps_to_conservative_zero(bad):
 
 def test_act014_missing_remaining_overage_maps_to_conservative_zero():
     assert GameState(_obs(include=False)).remaining_overage == 0.0
+
+
+@pytest.mark.parametrize("bad_obs", [None, object(), 7])
+def test_act010_non_mapping_observation_is_safe_fallback(bad_obs):
+    state = GameState(bad_obs)
+
+    assert state.parse_valid is False
+    assert state.farm == {}
+    assert state.shed() == {}
+    assert state.tile(0, 0) == "LOCKED"
+    reset_sessions()
+    assert agent(bad_obs, None) == empty_action()
+
+
+def test_act010_missing_core_fields_fallback_but_unknown_fields_are_ignored():
+    with_unknown = _obs()
+    with_unknown["future_field"] = {"new": "shape"}
+    assert GameState(with_unknown).parse_valid is True
+
+    missing_private = _obs()
+    del missing_private["private"]
+    state = GameState(missing_private)
+
+    assert state.parse_valid is False
+    assert state.shed() == {}
+    reset_sessions()
+    assert agent(missing_private, None) == empty_action()
+
+
+@pytest.mark.parametrize("player", [-1, 2, "bad", float("nan")])
+def test_act011_invalid_player_never_indexes_farms(player):
+    obs = _obs()
+    obs["player"] = player
+    obs["farms"] = [
+        {"money": 111, "tiles": [[None]], "farmer": [0, 0], "hands": []},
+        {"money": 222, "tiles": [[{"kind": "WEED"}]], "farmer": [0, 0], "hands": []},
+    ]
+
+    state = GameState(obs)
+
+    assert state.parse_valid is False
+    assert state.farm == {}
+    assert state.money() == 0.0
+    assert state.tile(0, 0) == "LOCKED"
+    reset_sessions()
+    assert agent(obs, None) == empty_action()
+
+
+def test_act011_non_list_farms_is_safe_fallback():
+    obs = _obs()
+    obs["farms"] = {"0": {"money": 999}}
+
+    state = GameState(obs)
+
+    assert state.parse_valid is False
+    assert state.farm == {}
+    reset_sessions()
+    assert agent(obs, None) == empty_action()
+
+
+@pytest.mark.parametrize(
+    ("day", "hour", "step", "expected_day", "expected_hour"),
+    [
+        (99, 23, 25, 1, 1),
+        ("bad", 0, 0, 0, 0),
+        (0, "bad", 0, 0, 0),
+        (0, 0, "bad", 0, 0),
+    ],
+)
+def test_act012_bad_or_inconsistent_time_marks_state_invalid(
+    day, hour, step, expected_day, expected_hour
+):
+    obs = _obs()
+    obs.update({"day": day, "hour": hour, "step": step})
+
+    state = GameState(obs)
+
+    assert state.parse_valid is False
+    assert (state.day, state.hour) == (expected_day, expected_hour)
+    reset_sessions()
+    assert agent(obs, None) == empty_action()
+
+
+def test_act010_malformed_nested_fields_keep_accessors_total():
+    obs = _obs()
+    obs["farms"][0] = {
+        "money": "bad",
+        "tiles": ["not-a-row"],
+        "farmer": [4, 4],
+        "hands": "bad",
+        "unlocked_quadrants": "bad",
+    }
+    obs["private"] = {"shed": "bad", "seeds": "bad", "inventories": "bad"}
+    obs["market"] = {"prices": "bad"}
+    obs["town"] = {"unlocked_shops": None}
+
+    state = GameState(obs)
+
+    assert state.parse_valid is True
+    assert state.money() == 0.0
+    assert state.shed() == {}
+    assert state.seeds() == {}
+    assert state.unit_inventories() == []
+    assert state.crop_count("WHEAT") == 0
+    assert state.animal_structures() == []
+    assert state.price("WHEAT") == 25.0
+    assert state.unlocked_shops() == []

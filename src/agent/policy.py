@@ -203,6 +203,8 @@ def agent(observation, configuration):
     # Other modes: surface the exception instead of masking it as a false green.
     try:
         state = GameState(observation)
+        if not state.parse_valid:
+            return empty_action()
         session = _session_for(state.player, state.day * TURNS_PER_DAY + state.hour)
         ctl = session.controller
         ctl.begin_turn(state.remaining_overage, state.step, state.hour)

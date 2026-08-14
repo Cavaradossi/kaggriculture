@@ -13,28 +13,114 @@ def _remaining_overage(value):
     return out
 
 
+def _safe_mapping(value):
+    return value if isinstance(value, dict) else {}
+
+
+def _safe_sequence(value):
+    return value if isinstance(value, list) else []
+
+
+def _safe_nonnegative_int(value, default=0):
+    try:
+        out = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return default, False
+    if not math.isfinite(out) or not out.is_integer() or out < 0:
+        return default, False
+    return int(out), True
+
+
 class GameState:
     """Defensive normalization of the kaggriculture observation (DotDict/JSON)."""
 
     def __init__(self, obs):
-        obs = obs if isinstance(obs, dict) else dict(obs)
-        self.player = int(obs.get("player", 0))
-        self.day = int(obs.get("day", 0))
-        self.hour = int(obs.get("hour", 0))
-        self.step = int(obs.get("step", 0))
+        self.parse_warnings = []
+        if isinstance(obs, dict):
+            obs = obs
+        else:
+            try:
+                obs = dict(obs)
+                self.parse_warnings.append("observation_coerced")
+            except (TypeError, ValueError):
+                obs = {}
+                self.parse_warnings.append("observation_not_mapping")
+
+        self.player, player_ok = _safe_nonnegative_int(obs.get("player", 0))
+        if not player_ok:
+            self.parse_warnings.append("invalid_player")
+
+        self.day, day_ok = _safe_nonnegative_int(obs.get("day", 0))
+        self.hour, hour_ok = _safe_nonnegative_int(obs.get("hour", 0))
+        self.step, step_ok = _safe_nonnegative_int(obs.get("step", 0))
+        if not day_ok:
+            self.parse_warnings.append("invalid_day")
+        if not hour_ok or self.hour >= 24:
+            self.hour = 0
+            hour_ok = False
+            self.parse_warnings.append("invalid_hour")
+        if not step_ok:
+            self.parse_warnings.append("invalid_step")
+        if step_ok:
+            step_day, step_hour = divmod(self.step, 24)
+            if day_ok and hour_ok and (self.day != step_day or self.hour != step_hour):
+                self.parse_warnings.append("day_hour_step_mismatch")
+            self.day = step_day
+            self.hour = step_hour
+        elif day_ok and hour_ok:
+            self.step = self.day * 24 + self.hour
+
         self.remaining_overage = _remaining_overage(
             obs.get("remainingOverageTime")
         )
-        farms = obs.get("farms", []) or []
-        self.farm = farms[self.player] if self.player < len(farms) else {}
-        self.private = obs.get("private", {}) or {}
-        self.market = obs.get("market", {}) or {}
-        self.town = obs.get("town", {}) or {}
+        farms = _safe_sequence(obs.get("farms"))
+        if not farms:
+            self.parse_warnings.append("missing_farms")
+        self.farm = (
+            farms[self.player]
+            if player_ok
+            and 0 <= self.player < len(farms)
+            and isinstance(farms[self.player], dict)
+            else {}
+        )
+        if not self.farm:
+            self.parse_warnings.append("invalid_farm")
+        self.private = _safe_mapping(obs.get("private"))
+        self.market = _safe_mapping(obs.get("market"))
+        self.town = _safe_mapping(obs.get("town"))
+        for key, value in (
+            ("private", self.private),
+            ("market", self.market),
+            ("town", self.town),
+        ):
+            if key not in obs or not isinstance(obs.get(key), dict):
+                self.parse_warnings.append(f"missing_{key}")
+        self.parse_valid = not any(
+            warning in self.parse_warnings
+            for warning in (
+                "observation_not_mapping",
+                "invalid_player",
+                "invalid_day",
+                "invalid_hour",
+                "invalid_step",
+                "day_hour_step_mismatch",
+                "missing_farms",
+                "invalid_farm",
+                "missing_private",
+                "missing_market",
+                "missing_town",
+            )
+        )
 
     # --- tile access ---
     def tile(self, x, y):
         tiles = self.farm.get("tiles", [])
-        if 0 <= y < len(tiles) and 0 <= x < len(tiles[y]):
+        if (
+            isinstance(tiles, list)
+            and 0 <= y < len(tiles)
+            and isinstance(tiles[y], list)
+            and 0 <= x < len(tiles[y])
+        ):
             return tiles[y][x]
         return "LOCKED"
 
@@ -51,6 +137,8 @@ class GameState:
         # bought via BUY_LAND they appear in unlocked_quadrants and become
         # plantable automatically (no code change needed at expansion time).
         unlocked = self.farm.get("unlocked_quadrants", ["NW"])
+        if not isinstance(unlocked, list):
+            unlocked = ["NW"]
         return self.quadrant_of(x, y) in unlocked
 
 
@@ -66,10 +154,10 @@ class GameState:
 
     # --- inventories ---
     def shed(self):
-        return self.private.get("shed", {}) or {}
+        return _safe_mapping(self.private.get("shed"))
 
     def seeds(self):
-        return self.private.get("seeds", {}) or {}
+        return _safe_mapping(self.private.get("seeds"))
 
     def money(self):
         m = self.farm.get("money", 0)
@@ -100,7 +188,12 @@ class GameState:
 
     def crop_count(self, crop):
         n = 0
-        for row in self.farm.get("tiles", []):
+        tiles = self.farm.get("tiles", [])
+        if not isinstance(tiles, list):
+            return 0
+        for row in tiles:
+            if not isinstance(row, list):
+                continue
             for t in row:
                 if isinstance(t, dict) and t.get("kind") == "PLANT" and t.get("crop") == crop:
                     n += 1
@@ -112,7 +205,12 @@ class GameState:
         """Return list of (x, y, tile) for COOP/PASTURE tiles. Defensive: any
         non-dict tile is skipped, so a schema drift never raises in ONLINE."""
         out = []
-        for y, row in enumerate(self.farm.get("tiles", [])):
+        tiles = self.farm.get("tiles", [])
+        if not isinstance(tiles, list):
+            return out
+        for y, row in enumerate(tiles):
+            if not isinstance(row, list):
+                continue
             for x, t in enumerate(row):
                 if isinstance(t, dict) and t.get("kind") in self.ANIMAL_STRUCTURES:
                     out.append((x, y, t))
@@ -140,7 +238,7 @@ class GameState:
         iterates private['inventories'] directly (kaggriculture.py:834) -- not
         farm['hands'] -- so INV-004 must size end-of-day inbound off THIS list.
         The two are kept in lockstep by _do_hire, but this one is authoritative."""
-        invs = self.private.get("inventories", []) or []
+        invs = _safe_sequence(self.private.get("inventories"))
         return [i for i in invs if isinstance(i, dict)]
 
     def animals_in_backpack(self, species, idx=0):
@@ -159,6 +257,8 @@ class GameState:
         an empty market dict, so we degrade to MARKET_BASE rather than raising.
         """
         prices = self.market.get("prices", {}) or {}
+        if not isinstance(prices, dict):
+            prices = {}
         try:
             p = prices.get(item)
         except AttributeError:

@@ -67,9 +67,9 @@
 | `ACT-007` | market 非列表；订单为空、未知、数量缺失 | 删除非法订单而不影响其余合法订单。 | 【证据: source:kaggriculture.py:584,608-626（非法订单→`None` 丢弃，其余继续）】 |
 | `ACT-008` | market 订单 9/10/11 条 | 最多保留 10 条；裁剪后重新验证资源前缀。 | 【证据: source:kaggriculture.py:537（`q[:max_orders]`, `max_orders=10`）】 |
 | `ACT-009` | 数量 `-1/0/1`、浮点、字符串整数、极大整数、NaN/Inf | 仅接受有限正整数；非有限、非整数和非正数在安全层丢弃。 | 【证据: implemented `tests/t0_contract/test_schema.py::test_inv001_rejects_non_finite_counts_without_raising` + `test_inv014_*`；官方 environment仅拒 `<=0`/非数值 见 :620-623，浮点会被 `int()` 截断】 |
-| `ACT-010` | observation 缺共享字段、私有字段或新增未知字段 | 缺必需字段走 fallback；未知字段向前兼容。 | 【证据: design（agent parser；待 agent 测试）】 |
-| `ACT-011` | farms/player/private 长度或索引不一致 | 不读取越界；返回 PASS 并记录解析告警。 | 【证据: design（agent parser；待 agent 测试）】 |
-| `ACT-012` | day/hour 与 step 不一致 | 以 pin 后契约的 step 派生值为校验，冲突时降级且记录。 | 【证据: source:kaggriculture.py:888,926（day/hour 由 step 派生）+ design】 |
+| `ACT-010` | observation 缺共享字段、私有字段或新增未知字段 | 缺必需字段走 fallback；未知字段向前兼容。 | 【证据: implemented `tests/t0_contract/test_state_parser.py::test_act010_*`（非 mapping、缺 private、未知字段、嵌套字段畸形均不抛；核心缺失时 agent 返回 PASS）】 |
+| `ACT-011` | farms/player/private 长度或索引不一致 | 不读取越界；返回 PASS 并记录解析告警。 | 【证据: implemented `tests/t0_contract/test_state_parser.py::test_act011_*`（负 player 不触发 Python 负索引；越界/非列表 farms 均 PASS）】 |
+| `ACT-012` | day/hour 与 step 不一致 | 以 pin 后契约的 step 派生值为校验，冲突时降级且记录。 | 【证据: source:kaggriculture.py:888,926（day/hour 由 step 派生）+ implemented `tests/t0_contract/test_state_parser.py::test_act012_bad_or_inconsistent_time_marks_state_invalid`】 |
 | `ACT-013` | money/price/inventory 为负、超大或非有限 | 不进入 ledger/action；安全 fallback。 | 【证据: design（agent 安全层；待 agent 测试）】 |
 | `ACT-014` | `remainingOverageTime` 缺失、0、负数、非有限 | 使用最保守预算档，不抛异常。 | 【证据: implemented `tests/t0_contract/test_state_parser.py::test_act014_*` + `tests/t6_stress/test_degrade.py::test_perf003_unreadable_overage_uses_conservative_degrade`】 |
 
