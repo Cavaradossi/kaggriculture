@@ -10,7 +10,7 @@ import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from src.agent.ledger.param_grid import build_param_grid
-from src.agent.ledger.core import absorption_row
+from src.agent.ledger.core import absorption_row, crop_sale_price_path, score_candidate
 from src.agent.consumption import can_enter_param_grid, can_score
 
 _PREREG = os.path.join(os.path.dirname(__file__),
@@ -75,3 +75,25 @@ def test_winner_meets_preregistered_boundary():
     boundary = PREREG["uplift_boundary_pct"]
     required = res["baseline_terminal_value"] * (1 + boundary)
     assert res["winner"]["score"]["terminal_value"] >= required
+
+
+def test_led007_sale_timing_gap_uses_same_quantity_concentrated_baseline():
+    class Candidate:
+        params = {
+            "crops": {"WHEAT": 1},
+            "hands": 1,
+            "wheat_buy": 0,
+            "fert_buy": 0,
+            "seed_cost": 10,
+            "latest_commitment_day": 1,
+            "buy_land": 0,
+        }
+
+    score = score_candidate(Candidate())
+    concentrated = sum(
+        crop_sale_price_path("WHEAT", score["lifetime_production"]).value["path"]
+    )
+
+    assert score["lifetime_production"] > 0
+    assert score["daily_sales"] == score["clearable_revenue"]
+    assert score["sale_timing_value_gap"] == score["clearable_revenue"] - concentrated
