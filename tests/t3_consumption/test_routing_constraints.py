@@ -154,6 +154,40 @@ def test_colocated_units_do_not_duplicate_an_in_place_harvest():
     assert sum(action == ["HARVEST"] for action in actions) == 1
 
 
+def test_colocated_units_do_not_duplicate_an_in_place_plant():
+    state = _state([{}, {}])
+    state.farm["tiles"][0][0] = None
+    state.farm["tiles"][0][1] = None
+    state.farm["farmer"] = [0, 0]
+    state.farm["hands"] = [[0, 0]]
+    state.private["seeds"] = {"WHEAT": 2}
+    actions = build_turn_actions(
+        state, {
+            "enable_animals": False,
+            "plant_caps": {"WHEAT": 2},
+            "max_planted": 2,
+        }
+    )
+
+    assert sum(action == ["PLANT", "WHEAT"] for action in actions) == 1
+
+
+def test_shed_access_tile_is_never_selected_as_a_plant_target():
+    state = _state([{}])
+    state.farm["tiles"][4][4] = None
+    state.farm["farmer"] = [4, 4]
+    state.private["seeds"] = {"WHEAT": 1}
+    actions = build_turn_actions(
+        state, {
+            "enable_animals": False,
+            "plant_caps": {"WHEAT": 1},
+            "max_planted": 1,
+        }
+    )
+
+    assert actions[0] != ["PLANT", "WHEAT"]
+
+
 def test_sch001_empty_or_missing_plan_returns_pass_per_unit():
     state = _state([{}, {}])
     state.farm["farmer"] = [0, 0]
