@@ -460,6 +460,41 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0,
     return None
 
 
+def _preferred_task_valid(task, state, plan, under_cap, unit_idx):
+    """Reject a cached target whose board cell no longer matches its task."""
+    target = task.get("target")
+    if not isinstance(target, (tuple, list)) or len(target) != 2:
+        return False
+    x, y = target
+    try:
+        x, y = int(x), int(y)
+        tile = state.tile(x, y)
+    except (IndexError, TypeError, ValueError):
+        return False
+    kind = task.get("kind")
+    if kind == "free":
+        return (under_cap and tile is None and state.is_unlocked(x, y)
+                and not state.is_shed_access(x, y))
+    if kind == "weed":
+        return (state.is_unlocked(x, y) and not state.is_shed_access(x, y)
+                and _is_weed(tile))
+    if kind == "harvest":
+        return state.is_unlocked(x, y) and _is_plant(tile) \
+            and _is_mature(tile, state.day)
+    if kind == "water":
+        return state.is_unlocked(x, y) and _is_plant(tile) \
+            and _needs_water(tile, state.day)
+    if kind == "fertilize":
+        return (state.is_unlocked(x, y) and _is_plant(tile)
+                and _needs_fertilizer(
+            tile, state.day, state.farmer_inventory(unit_idx)
+        ))
+    if kind == "build":
+        return (tile is None and state.is_unlocked(x, y)
+                and not state.is_shed_access(x, y))
+    return True
+
+
 def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
                  preferred_task=None, acted=None, pickup_batch=1, behavior=None):
     x, y = pos
@@ -580,7 +615,9 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
             # the previous crop's cluster when a cap boundary is crossed.
             candidate = None
         if (candidate is not None and candidate not in claimed
-                and (kind != "free" or under_cap)):
+                and _preferred_task_valid(
+                    preferred_task, state, plan, under_cap, unit_idx
+                )):
             target = candidate
     if target is None:
         target = _nearest_task(pos, state, plan, claimed, under_cap, unit_idx,

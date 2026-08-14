@@ -256,6 +256,44 @@ def test_sch010_stale_preferred_free_task_is_locally_repaired():
     ) == ["EAST"]
 
 
+@pytest.mark.parametrize("replacement,target,expected", [
+    ({"kind": "WEED"}, (0, 4), ["SOUTH"]),
+    ({"kind": "PASTURE", "animal": "COW"}, (0, 4), ["PASS"]),
+    ("LOCKED", (5, 0), ["PASS"]),
+])
+def test_sch003_stale_free_target_is_repaired_when_board_changes(
+        replacement, target, expected):
+    state = _state([{}])
+    state.farm["farmer"] = [0, 0]
+    for y in range(5):
+        for x in range(5):
+            state.farm["tiles"][y][x] = {
+                "kind": "PASTURE", "animal": "COW",
+            }
+    state.farm["tiles"][target[1]][target[0]] = replacement
+    state.farm["unlocked_quadrants"] = ["NW"]
+    plan = {
+        "enable_animals": False,
+        "plant_caps": {"WHEAT": 1},
+        "max_planted": 1,
+    }
+    budget = {
+        "total": 0,
+        "per_crop": {"WHEAT": 0},
+        "seeds": {"WHEAT": 1},
+    }
+    stale = {
+        "target": target, "rank": 3, "kind": "free",
+        "crop": "WHEAT", "compatible": {0},
+    }
+
+    action = _unit_action(
+        (0, 0), state, plan, claimed=set(), budget=budget, unit_idx=0,
+        preferred_task=stale,
+    )
+    assert action == expected, action
+
+
 def test_sch001_empty_or_missing_plan_returns_pass_per_unit():
     state = _state([{}, {}])
     state.farm["farmer"] = [0, 0]

@@ -199,7 +199,7 @@
 |---|---|---|---|
 | `SCH-001` | 候选/计划/任务图为空 | 合法 PASS，不异常。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py::test_sch001_empty_or_missing_plan_returns_pass_per_unit`（空 dict/None plan 均按公开单位数返回 PASS，不隐式执行成熟作物任务）】 |
 | `SCH-002` | 同一单位多个同 deadline 任务 | 稳定确定性排序；资源只消耗一次。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py::test_sch002_same_rank_tasks_keep_stable_insertion_order`（同 rank/bias 任务按稳定插入序排序）】 |
-| `SCH-003` | 单位路径被 weed、结构或新锁地状态破坏 | 局部修复或 PASS，不发不可达动作。 | 【证据: design（agent 调度；待 agent 测试）】 |
+| `SCH-003` | 单位路径被 weed、结构或新锁地状态破坏 | 局部修复或 PASS，不发不可达动作。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py::test_sch003_stale_free_target_is_repaired_when_board_changes`（weed 改走 DIG 路径；结构/锁地目标丢弃并 PASS）】 |
 | `SCH-004` | 新种后剩余动作不足以 WATER | 取消 PLANT，而不是种下后死亡。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py::test_sch004_does_not_plant_when_no_same_day_water_turn_remains`（hour 22 可种、hour 23 拒绝种植）+ source:kaggriculture.py:747-763】 |
 | `SCH-005` | FEED deadline 与 harvest/shed 冲突 | `consecutive_unfed>=1` 的全部动物先于作物扩张；shed-access 上的动物仍可 FEED；同回合 PICKUP 总量不超 shed。 | 【证据: design（agent 调度；结合 source :783-798 动物生存不变量；同回合 PICKUP 总量缺口由 `tests/t3_consumption/test_routing_constraints.py::test_sch005_same_turn_wheat_pickups_do_not_exceed_shed_stock` xfail 固定，直接修复曾回退 seed0 锚点，需预注册门禁）】 |
 | `SCH-006` | shed 90/99/100 与 inbound 同时出现 | 触发 WHEAT 超额周转并为背包入仓腾位；仅保留短期 feed，不得永久锁仓。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_sch006_warn_flush_covers_shed_90_99_100_boundaries` + `test_sch006_backpack_inbound_counts_toward_the_warn_flush` + `test_inv004_flush_never_liquidates_the_feed_reserve`（warn threshold、inbound、feed reserve）】 |
