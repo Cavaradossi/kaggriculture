@@ -1442,8 +1442,23 @@ P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0
   - `≥1 STRICTLY_BETTER` → 该紧凑条件 IF 规则**即为宪章蒸馏产物**（"uncared>0→路由 care" 等）→ 进 **P11c**：把该规则写进 `planner_behavior`/`route_zone` 默认参数（少量标量，1s 推理），过 Gate C（winrate + 不回归）后翻 ON；严禁放宽 `ci_low>0.5`。
   - `0 幸存者` → 条件候选在胜率门禁下也失败（脆弱 seed 回归把 win-rate 压到 <0.5）→ **不晋级、不改 `strategy.json`、不提交**；蒸馏该条件轴也穷尽，转向 §16.19.23 小模型/回归器轨道。
 - **护栏**：@Cursor 运行；候选/对手座隔离保证 override 不泄露；seed 0..23 双座；非 `STRICTLY_BETTER` 不晋级；绝不放宽门禁。
-- 证据：`replay_catalog/references/conditional_p8p9_winrate.json`（Cursor 跑出后填）。
-- Commit：（待 push 后填 `tools/conditional_winrate_search.py` 提交 hash）。
+- **Gate-B 复测结果（2026-08-14 Windows）**：`tools/conditional_winrate_search.py --workers 10`，11 格
+  （对照 + 9 条件），seeds 0..23 双座，636s。对照 0/24/0 全平、mean=81805.9 / min=39461。
+  **survivors = 0 / 11**。crashes=0。未改 `strategy.json`、未提交。`ci_low>0.5` 未放宽。
+
+| combo | verdict | W/D/L | paired | ci_low | mean | min |
+|---|---|---|---:|---:|---:|---:|
+| 对照 | INCONCLUSIVE | 0/24/0 | 0.500 | 0.314 | 81806 | 39461 |
+| p9_zp8_sp2（最高胜率） | WORSE (min) | 21/0/3 | 0.875 | **0.690** | 83524 | **21473** |
+| p9_zp8_sp6 | WORSE (min) | 19/0/5 | 0.792 | 0.595 | 83020 | 21473 |
+| p9_joint（最高 mean） | WORSE (min) | 14/0/10 | 0.583 | 0.388 | **84366** | 24189 |
+| p9_land10 | WORSE (mean) | 16/0/8 | 0.667 | 0.467 | 78653 | 22357 |
+| p9_zp4_sp6 | WORSE (min) | 9/0/15 | 0.375 | 0.212 | 81880 | 23438 |
+| p8_uncared_herd_d9_herdoff | WORSE (mean) | 8/0/16 | 0.333 | 0.180 | 80691 | 22480 |
+| 其余 P8 / p9_crew14 | WORSE | ≤7/24 | ≤0.292 | ≤0.149 | ≤80653 | — |
+
+- **判定**：条件候选在胜率口径下仍无 `STRICTLY_BETTER`。P9 `zp=8` 两档 **ci_low>0.5 且 mean 上升**，但 min 相对对照腰斩（21473 vs 39461），按硬编码 `classify_verdict` 计 min 回归淘汰。P8 四档全部 mean 回归。条件轴在胜率门禁下也穷尽；不晋级。下一步按 §16.19.22 退出准则转向 §16.19.23。
+- 证据：`replay_catalog/references/conditional_p8p9_winrate.json`。
 
 #### 16.19.23 并行轨道：小模型/回归器蒸馏（MODELING §3 Synthesize）
 
