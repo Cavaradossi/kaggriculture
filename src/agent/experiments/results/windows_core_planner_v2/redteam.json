@@ -1,0 +1,74 @@
+{
+  "task": "D",
+  "role": "independent_red_team",
+  "implemented_B_or_C": false,
+  "verdict": "BLOCK_PROMOTION",
+  "survivor": false,
+  "findings": [
+    {
+      "id": "RT-SCHED-REGRESSION",
+      "blocks": true,
+      "summary": "deadline_scheduler_v2 train vs 6ad08fe: 0/8 clusters, mean margin delta -50327, disaster_rate 0.125 vs baseline 0. This is an algorithm/implementation failure, not a sample-size issue. Lane killed; must not enter validation or combo."
+    },
+    {
+      "id": "RT-CAPITAL-TRAIN-CHAMPION-WILSON",
+      "blocks": true,
+      "summary": "capital_planner_v2 train vs 6ad08fe: 5/8, Wilson ci_low=0.306 < 0.5. Promotion Wilson is not met on the champion opponent at the frozen train slice."
+    },
+    {
+      "id": "RT-CAPITAL-TUNING-P10",
+      "blocks": true,
+      "summary": "capital tuning vs 6ad08fe own-reward p10 54779 vs baseline 58538 (-6.4%), exceeding the 2% lower-tail gate. Do not kill only on a raw min, but this is a distributional p10 deterioration."
+    },
+    {
+      "id": "RT-NO-COMBO",
+      "blocks": true,
+      "summary": "Combo correctly not run. Bundling a failed scheduler into capital would hide the -50k regression."
+    },
+    {
+      "id": "RT-HOLDOUT-UNREAD",
+      "blocks": false,
+      "summary": "Holdout 24 seeds were not read. Correct. A failed validation-entry screen must not peek holdout."
+    },
+    {
+      "id": "RT-NAME-VS-IMPL-CAPITAL",
+      "blocks": false,
+      "summary": "capital_planner_v2 is a real beam: explicit snapshot, joint options, transition, feasibility prune, dominance prune, terminal value. It is not the old 8-macro scorer. Transition is mean-field, not env-fork closed-loop scoring. That is a limitation, not a naming fraud."
+    },
+    {
+      "id": "RT-NAME-VS-IMPL-SCHEDULER",
+      "blocks": false,
+      "summary": "deadline_scheduler_v2 builds a time-expanded residual graph and runs successive shortest path. It is not task reordering. Static unit positions across time slots are an approximation; tests still encode deadline, precedence, capacity, fallback."
+    },
+    {
+      "id": "RT-CACHE",
+      "blocks": false,
+      "summary": "No CART tree cache. model_hash is SHA-256 of source files recorded per screen. reload_model() exists. Distillation not run, so multi-rung hash-change proof is N/A rather than faked."
+    },
+    {
+      "id": "RT-PSEUDO-REPLICATION",
+      "blocks": false,
+      "summary": "Screens cluster mirrored seats per seed. Wilson is on clusters not raw games. Weak bots were not pooled into the reported Wilson; glut/withhold/0443629 were not used to inflate scores."
+    },
+    {
+      "id": "RT-PASS-SURROGATE",
+      "blocks": false,
+      "summary": "Closed-loop screens used IsolatedFileAgent 6ad08fe and in-process HEAD. Latency probe vs PASS is timing-only, not a promotion surrogate."
+    },
+    {
+      "id": "RT-FUTURE-INFO",
+      "blocks": false,
+      "summary": "Online beam uses current observation only. Mean-field transition uses current prices as persistence, which is not future leakage from holdout or later days of a hidden split."
+    },
+    {
+      "id": "RT-INCOMPLETE-MATRIX",
+      "blocks": true,
+      "summary": "Opponent matrix worktrees exist (0443629, af14b0f, c224927) but were not evaluated because lanes failed train/tuning kill rules. Incomplete matrix is another reason not to promote, not a reason to peek validation."
+    },
+    {
+      "id": "RT-SCALING",
+      "blocks": false,
+      "summary": "No distillation. Scaling incomplete. Do not claim a knee or that scaling-law distillation failed; the teacher scheduler had no gain and capital did not pass champion Wilson on train."
+    }
+  ]
+}
