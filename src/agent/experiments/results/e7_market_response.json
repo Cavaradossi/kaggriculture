@@ -1,0 +1,34 @@
+{
+  "id": "e7_market_response",
+  "status": "killed",
+  "split_read": "train_only",
+  "holdout_read": false,
+  "production_defaults_unchanged": true,
+  "distilled": null,
+  "baseline": {
+    "name": "6ad08fe / 55475353 champion and layer-OFF HEAD",
+    "note": "HEAD on this branch is 6ad08fe plus Phase 0 tests. IsolatedFileAgent seed0 dual-seat was an exact 74932/74932 draw, so gain vs champion and vs layer-OFF HEAD are the same comparison."
+  },
+  "oracle": {
+    "animal_mix": {
+      "treatments": ["COW", "SHEEP", "buy-none"],
+      "vs_6ad08fe": {
+        "COW": {"paired_score": 0.375, "mean_reward": 77392.875, "verdict": "KILL"},
+        "SHEEP": {"paired_score": 0.0, "mean_reward": 62595.25, "verdict": "KILL"},
+        "buy-none": {"paired_score": 0.0, "mean_reward": 59097.875, "verdict": "KILL"}
+      },
+      "evidence": "src/agent/experiments/results/e7_animal_train.json"
+    },
+    "sell_hold": {
+      "treatments": ["sell-now", "batch", "hold"],
+      "vs_6ad08fe": {
+        "sell-now": {"paired_score": 0.25, "mean_reward": 73610.5, "verdict": "KILL"},
+        "batch": {"paired_score": 0.5, "mean_reward": 74205.5, "verdict": "KILL (identity)"},
+        "hold": {"paired_score": 0.0, "mean_reward": 495.625, "verdict": "KILL disaster"}
+      },
+      "evidence": "src/agent/experiments/results/e7_sell_train.json"
+    }
+  },
+  "decision": "kill_no_distill",
+  "interpretation": "Beating glut/withhold/reactive dummies is not independent gain. No treatment beat 6ad08fe on paired seed-cluster Wilson. Hold (SELL_CAP=0 until day 28) is a disaster. Do not distill. Do not read holdout. Leave production unchanged."
+}

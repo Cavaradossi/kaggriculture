@@ -1,0 +1,33 @@
+{
+  "id": "e7_market_response",
+  "stage": "E7",
+  "scope": "Closed-loop animal-mix and sell/hold oracles for the STRAWBERRY/WOOL shared-quote gap vs champion 6ad08fe / 55475353. Layers default OFF. Replay is observation only.",
+  "baseline_tag": "6ad08fe",
+  "layer_off_head": "codex/windows-market-response-v1@b2bea50",
+  "splits": {
+    "train": [0, 1, 2, 3],
+    "validation": [10, 11, 12, 13],
+    "holdout": [20, 21, 22, 23]
+  },
+  "opponents": ["6ad08fe", "distilled-v1", "glut", "withhold", "reactive"],
+  "oracle_a": {
+    "name": "animal_mix",
+    "when": "only when adding animals after the opening 1 COW + 4 SHEEP",
+    "treatments": ["COW", "SHEEP", "buy-none"],
+    "online_features": ["unlocked_shops", "prices", "market_inventory", "opponent_recent_net_supply"]
+  },
+  "oracle_b": {
+    "name": "sell_hold",
+    "treatments": ["sell-now", "batch", "hold"],
+    "rollout": "full-episode closed-loop; 1-2 day teacher rollout is diagnostic only",
+    "teacher_only": ["future_opponent_actions"],
+    "online_features": ["prices", "market_inventory", "shed", "day", "price_ratio"]
+  },
+  "exit_rule": "Independent gain vs 6ad08fe AND vs layer-OFF HEAD on train. No gain -> kill, no distillation. Gain -> CART depth 2-5 on observable features only, then validation (paired WR, mean, CVaR10, disaster non-regress, 0 crash/illegal). Holdout read once.",
+  "budget": {
+    "max_games": 20000,
+    "max_hours": 6,
+    "train_games_planned": "4 seeds x 2 seats x 5 opponents x 6 treatments = 240"
+  },
+  "promotion": "strictly_better seed-cluster Wilson low > 0.5; mean/CVaR10/disaster non-regress; production defaults stay OFF until holdout survivor"
+}

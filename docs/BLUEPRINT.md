@@ -271,6 +271,8 @@ tests/
 | **E6** | `CAP_OPP_FLOW_IDENTIFIABILITY` 实验已执行并登记 | 建带来源/许可/版本/哈希的对手区间库，校准追踪器并对消费者做开关消融 | `opponent_intervals` 更新规则 + 标定报告 + threshold/shift 配对结果 | tracker 覆盖率/宽度/p99 通过；消费者只有在每类对手均有 reward 增益、无 margin 回退且无负配对时才上线，否则保留观测并默认关闭 |
 | **E7** | E5 且 E6 | 接 L3 市场否定/共享份额/滴卖/清算倒推 | L3 分支开关 + 预注册对照 | 四条红线全过；T6 三类全绿；相对 E5 冻结基线竞争回归不劣化；未达成则冻结简化 L3（§14） |
 
+**E7 market-response campaign (`codex/windows-market-response-v1`, 2026-08-14)**：animal-mix（COW / SHEEP / buy-none）与 sell/hold（sell-now / batch / hold）已预注册 `experiments/prereg/e7_market_response.json`，并在 `{6ad08fe, distilled-v1, glut, withhold, reactive}` 上做闭环。Train 对 **6ad08fe / layer-OFF HEAD 无独立增益**（对 glut 等脚本对手的 matrix 胜不算）；hold 为 disaster（mean ≈ 500）。Kill，不蒸馏，不读 holdout，生产默认不变。证据 `experiments/results/e7_market_response.json`。Replay 只作观察：`replay_catalog/submissions/55498624-market-audit.json`。
+
 每层同时做广度搜索；无人过上一层先 widen 不 deepen。任一层退出判据未达成时，回退动作由 §14 指定，**不得**降低判据。
 
 ## 11. 运维最小集

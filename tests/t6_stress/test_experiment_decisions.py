@@ -49,6 +49,15 @@ def test_routing_production_default_promoted_to_hungarian():
     assert promotion["decision"]["production_default"] == routing_mode()
 
 
+def test_e7_market_response_killed_without_touching_production():
+    report = _result("e7_market_response.json")
+    assert report["decision"] == "kill_no_distill"
+    assert report["distilled"] is None
+    assert report["holdout_read"] is False
+    assert report["production_defaults_unchanged"] is True
+    assert is_enabled(L_E6_CONSUMER) is False
+
+
 def test_spatial_cluster_experiment_defaults_off():
     assert is_enabled(L_SPATIAL_CLUSTER) is False
     assert is_enabled(L_TERMINAL_CREW) is False

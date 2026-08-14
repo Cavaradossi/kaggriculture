@@ -1,0 +1,73 @@
+{
+  "baseline": "6ad08fe / layer-OFF HEAD",
+  "decision": "kill_no_distill",
+  "distilled": null,
+  "elapsed_s": 15.050095300015528,
+  "kind": "oracle_closed_loop",
+  "lane": "head",
+  "prereg": "e7_market_response",
+  "production_defaults_unchanged": true,
+  "reports": [
+    {
+      "crashes": 0,
+      "cvar10": 74932.0,
+      "disaster": 0,
+      "draws": 1,
+      "illegal": 0,
+      "label": "layer-off-HEAD vs 6ad08fe",
+      "losses": 0,
+      "mean_reward": 74932.0,
+      "n": 2,
+      "paired_score": 0.5,
+      "verdict": "KILL (no independent gain)",
+      "wilson_high": 0.9453809348541165,
+      "wilson_low": 0.054619065145883494,
+      "wins": 0
+    },
+    {
+      "crashes": 0,
+      "cvar10": 74932.0,
+      "disaster": 0,
+      "draws": 1,
+      "illegal": 0,
+      "label": "layer-off-HEAD vs matrix",
+      "losses": 0,
+      "mean_reward": 74932.0,
+      "n": 2,
+      "paired_score": 0.5,
+      "verdict": "KILL (no independent gain)",
+      "wilson_high": 0.9453809348541165,
+      "wilson_low": 0.054619065145883494,
+      "wins": 0
+    }
+  ],
+  "rows": [
+    {
+      "candidate_first": true,
+      "crash": false,
+      "elapsed_s": 7.550428699993063,
+      "opponent": "6ad08fe",
+      "opponent_reward": 74932.0,
+      "opponent_status": "DONE",
+      "reward": 74932.0,
+      "seed": 0,
+      "status": "DONE",
+      "treatment": "layer-off-HEAD"
+    },
+    {
+      "candidate_first": false,
+      "crash": false,
+      "elapsed_s": 7.499330199992983,
+      "opponent": "6ad08fe",
+      "opponent_reward": 74932.0,
+      "opponent_status": "DONE",
+      "reward": 74932.0,
+      "seed": 0,
+      "status": "DONE",
+      "treatment": "layer-off-HEAD"
+    }
+  ],
+  "schema_version": 1,
+  "split": "train",
+  "survivors": []
+}
