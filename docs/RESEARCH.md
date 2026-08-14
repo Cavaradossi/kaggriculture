@@ -11,7 +11,7 @@
 | 线上安全 | 今日额度查询为 `numToday=1,numAllowedNow=4`；不得为了“用满额度”提交 | `.venv/bin/kaggle competitions submission-limits kaggriculture --json` |
 | 近期线上锚点 | `55475353` 三象限长窗口稳定在 900+，当前 `931.4`；`55498624=926.1`，`55476302=868.8` | `55475353` 继续作为 champion；当前 latest-2 是 `{55498624,55476302}`，下一次线上动作应优先重提 champion 恢复安全槽 |
 | 榜首差距 | 当前榜首约 `3245.0`，我方 champion `931.4` | 约 3.5 倍 BT 分差说明仅靠 cap/清算微调不足以夺冠；研究目标必须回到强对手胜率与生产吞吐，而非单局余额 |
-| 代码质量 | 首次全量回归为 `436 passed / 8 failed`：7 项是 distilled-v1 后 stale golden，1 项 import 性能抖动；修复 stale oracle 和非确定性墙钟断言后最终 `444 passed`，`BOUNDARY SCAN OK`，smoke720=`127065/3000`、714 个非空动作、双方 DONE | 这是提交前验收遗漏，不得把更新 oracle 或修复 flaky assertion 表述为策略改善 |
+| 代码质量 | 首次全量回归为 `436 passed / 8 failed`：7 项是 distilled-v1 后 stale golden，1 项 import 性能抖动；修复 stale oracle 和非确定性墙钟断言后最终 `444 passed`；2026-08-14 第二次全量 `pytest -q` 实测 **`445 passed`**（347.21s，接管基线，见 `TAKEOVER_REVIEW.md §2`）——文档旧记 444 为 +1 漂移，不作为策略回归。`BOUNDARY SCAN OK`，smoke720=`127065/3000`、714 个非空动作、双方 DONE | 这是提交前验收遗漏，不得把更新 oracle 或修复 flaky assertion 表述为策略改善；测试数以接管 review 实测为准 |
 
 ## 2. 研究结论登记
 
