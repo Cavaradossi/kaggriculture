@@ -1458,6 +1458,7 @@ P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0
 | 其余 P8 / p9_crew14 | WORSE | ≤7/24 | ≤0.292 | ≤0.149 | ≤80653 | — |
 
 - **判定**：条件候选在胜率口径下仍无 `STRICTLY_BETTER`。P9 `zp=8` 两档 **ci_low>0.5 且 mean 上升**，但 min 相对对照腰斩（21473 vs 39461），按硬编码 `classify_verdict` 计 min 回归淘汰。P8 四档全部 mean 回归。条件轴在胜率门禁下也穷尽；不晋级。下一步按 §16.19.22 退出准则转向 §16.19.23。
+- **in-process 交叉验证（`conditional_winrate_fast.py`，2026-08-14 Windows）**：同网格 11 格、同 0..23 双座，对手改为进程内 `temporary_overrides` 包住候选回合（非 IsolatedFileAgent）。524s，**survivors=0/11**，每格 W/D/L、mean、min 与 IsolatedFileAgent 结果**逐字节相同**。Windows 下将 `fork` 改为 `spawn`、`/tmp` 改为 `tempfile`。证据：`replay_catalog/references/conditional_p8p9_winrate_fast.json`。
 - 证据：`replay_catalog/references/conditional_p8p9_winrate.json`。
 
 #### 16.19.23 并行轨道：小模型/回归器蒸馏（MODELING §3 Synthesize）

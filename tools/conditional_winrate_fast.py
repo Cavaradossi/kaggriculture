@@ -21,7 +21,8 @@ import os
 import sys
 import json
 import time
-import signal
+import tempfile
+import shutil
 import argparse
 import multiprocessing as mp
 
@@ -98,17 +99,16 @@ def _cell_job(item, dest):
 
 
 def _run_cells(jobs, workers, seeds):
-    tmp = "/tmp/cwf_cells_%d" % os.getpid()
-    os.makedirs(tmp, exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix="cwf_cells_")
     results = [None] * len(jobs)
     next_i = 0
     active = []
+    done = 0
     try:
         while next_i < len(jobs) or active:
             while next_i < len(jobs) and len(active) < workers:
                 dest = os.path.join(tmp, "%d.json" % next_i)
-                p = mp.Process(target=_cell_job,
-                               args=(jobs[next_i], dest))
+                p = mp.Process(target=_cell_job, args=(jobs[next_i], dest))
                 p.start()
                 active.append((p, next_i, dest))
                 next_i += 1
@@ -121,13 +121,25 @@ def _run_cells(jobs, workers, seeds):
                 p.join()
                 with open(dest, encoding="utf-8") as fh:
                     results[i] = json.load(fh)
-                active = still
+                done += 1
+                res = results[i]
+                if res.get("_err"):
+                    print("  %d/%d %s ERROR" % (done, len(jobs), res.get("family")),
+                          flush=True)
+                else:
+                    print("  %d/%d %-26s ci_low=%.3f score=%.3f mean=%.0f min=%.0f"
+                          % (done, len(jobs), res["family"], res["ci_low"],
+                             res["paired_score"], res["mean_reward"],
+                             res["min_reward"]),
+                          flush=True)
             active = still
+        return results
     finally:
         for p, _, _ in active:
             if p.is_alive():
                 p.terminate()
-    return results
+                p.join(timeout=2)
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def main():
@@ -196,5 +208,7 @@ def main():
 
 
 if __name__ == "__main__":
-    mp.set_start_method("fork", force=True)
+    mp.freeze_support()
+    method = "fork" if sys.platform != "win32" else "spawn"
+    mp.set_start_method(method, force=True)
     main()
