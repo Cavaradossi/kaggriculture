@@ -11,7 +11,7 @@
 | 线上安全 | 今日额度查询为 `numToday=1,numAllowedNow=4`；不得为了“用满额度”提交 | `.venv/bin/kaggle competitions submission-limits kaggriculture --json` |
 | 近期线上锚点 | `55475353` 三象限长窗口稳定在 900+，当前 `931.4`；`55498624=926.1`，`55476302=868.8` | `55475353` 继续作为 champion；当前 latest-2 是 `{55498624,55476302}`，下一次线上动作应优先重提 champion 恢复安全槽 |
 | 榜首差距 | 当前榜首约 `3245.0`，我方 champion `931.4` | 约 3.5 倍 BT 分差说明仅靠 cap/清算微调不足以夺冠；研究目标必须回到强对手胜率与生产吞吐，而非单局余额 |
-| 代码质量 | 首次全量回归为 `436 passed / 8 failed`：7 项是 distilled-v1 后 stale golden，1 项 import 性能抖动；修复 stale oracle 和非确定性墙钟断言后最终 `444 passed`；2026-08-14 第二次全量 `pytest -q` 实测 **`445 passed`**（347.21s，接管基线，见 `TAKEOVER_REVIEW.md §2`）——文档旧记 444 为 +1 漂移，不作为策略回归。`BOUNDARY SCAN OK`，smoke720=`127065/3000`、714 个非空动作、双方 DONE | 这是提交前验收遗漏，不得把更新 oracle 或修复 flaky assertion 表述为策略改善；测试数以接管 review 实测为准 |
+| 代码质量 | 首次全量回归为 `436 passed / 8 failed`：7 项是 distilled-v1 后 stale golden，1 项 import 性能抖动；修复后为 `444 passed`；新增 `submission_market_audit` contract test 后，2026-08-14 全量实测 **`445 passed`**。`BOUNDARY SCAN OK`，smoke720=`127065/3000`、714 个非空动作、双方 DONE | `444→445` 来自明确新增测试，不是未知漂移或策略改善；提交前仍须重跑完整验收 |
 
 ## 2. 研究结论登记
 
@@ -24,9 +24,12 @@
 | Q4 | 公开 replay 可直接作为对手策略 oracle | replay 能校准状态、供给和动作形状，但不能识别“对手面对我方新动作会怎样” | 只作 forecast/压力输入；胜率必须用闭环对手矩阵验证 | `REPLAY_GOVERNANCE.md`, `MODELING.md §8.4` |
 | Q5 | 中段路线/任务调度仍是主要差距 | Top-10 与我方 work/move 比例、扩张田变现和后半程任务时序存在差距；Hungarian 已接入但相关 challenger 未稳定晋级 | 优先做日级滚动调度与市场/扩地耦合，不先做端到端模型 | `MODELING.md §8`, `src/agent/routing.py`, routing A/B results |
 | Q6 | Distilled v1 已完成提交前全量回归 | 参数晋级后未同步 3 个测试和 3 个实验工具的 seed0 golden；真实 seed0-vs-PASS `131569→127065` | 记录为验收遗漏和已知单 seed 回退；修复测试真源，不改 agent 行为 | `pytest -q` 2026-08-14 首跑；`tools/smoke720.py` |
-| Q8 | `55498624` 的主要损失来自未清算库存或 SELL 挂单失败 | 42 场真实匹配最终可售库存均值接近 0，预市场库存短缺为 0；胜/负局平均成交下界约 `891/870`，吞吐接近 | 否决“增加 SELL 次数/更早无条件清仓”作为直接候选；主要分离变量是共享市场报价，尤其草莓与羊毛 | `replay_catalog/submissions/55498624-market-audit.json` |
+| Q8 | `55498624` 的主要损失来自未清算库存或 SELL 挂单失败 | 43 episodes 中 1 场 self-play；42 场真实匹配为 `23W/19L`，我方/对手 mean=`87455.9/83096.4`；最终可售库存均值接近 0，预市场库存短缺为 0；胜/负局平均成交下界约 `891/870` | 否决“增加 SELL 次数/更早无条件清仓”作为直接候选；主要分离变量是共享市场报价，尤其草莓与羊毛 | `replay_catalog/submissions/55498624.json`, `55498624-market-audit.json` |
 | Q9 | Windows core-planner v2 已实现机制等价的日级 MCF/资源约束 beam | scheduler train 对层 OFF 为 `0/8`、资本 beam 未过 tuning；代码审计还发现 precedence 未执行、跨日临时 hand/动物 cohort 状态转移不等价 | `1f74e63` 只作失败档案，不合并 hooks/规划器、不追加 seed；下一算法实现先过微型确定性机制测试 | 远端 `codex/windows-core-planner-v2@1f74e63` |
 | Q10 | Windows scaling campaign 的大算力本身能稳定产生增益 | 资本 oracle validation 与 HEAD 同为 `23/1`，但 mean 仅 `+58`、CVaR10 更差约 `3000`；scheduler/market 更早淘汰 | 无 survivor；蒸馏思想未被否决，但教师没有独立价值时禁止继续蒸馏 | 远端 `codex/windows-scaling-campaign@77f747a` |
+| Q11 | E7/E8 animal-mix、sell-hold 与 STRAWBERRY/WOOL 报价规则能独立改善 champion | 相对 `6ad08fe` 无独立增益；未读 holdout、未改生产、未上传 | 市场响应线停止，不拉取或合并实现；下一假设回到生产端 | 远端 `codex/windows-market-response-v1@60fbba9` 报告 |
+| Q12 | 终局占用格可代表全局土地利用率、作物结构和单格产值 | 终局快照会遗漏已收获的一次性作物；`55498624` 42 场真实局实际共有 5,990 次 PLANT：WHEAT 3,887、STRAWBERRY 1,441、MELON 630、CARROT 32。Top-live 中 researchstudio/Suda/カワシギ平均 PLANT 约 `180/199/193`，平均峰值作物约 `63/62/65`，并非“近纯动物” | 废弃“57% 利用率”“100% 草莓”“纯 COW 引擎”和终局余额/终局格数比；改用时间积分占用、分品 PLANT/HARVEST、真实流量和配对胜率 | submission/top-live catalog 与 raw replay actions；Top-live 是小型选择样本，只作差距线索 |
+| Q13 | `day_indexed_ledger["route"]` 可作为真实路线估计 | `ledger/timeline.py` 当前返回 `route_bounds(0, 1)` 占位值；热路径未消费 | 禁止实验读取该字段；若启用必须先接入真实 task/hand 参数并测试 | `src/agent/ledger/timeline.py` |
 
 ## 3. 蒸馏路线复盘
 
