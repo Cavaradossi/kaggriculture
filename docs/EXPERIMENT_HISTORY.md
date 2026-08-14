@@ -1197,3 +1197,15 @@ P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0
   对手严格门禁时重开，不再提交纯 LAND_4 变体。
 - replay 证据：`replay_catalog/submissions/{55475042,55475147,55475353,55476302}.json`。本次样本已
   足够产生可行动结论，关闭定时 heartbeat；下一阶段转入 §16.19 的中段战略搜索与蒸馏，不再定时轮询。
+
+### 16.21 Windows scaling campaign（2026-08-14）
+
+无人值守闭环反事实搜索 → 紧凑蒸馏。分支 `codex/windows-scaling-campaign`，Phase 0 commit `faab84c`。
+生产默认未改。Holdout 未读。无 survivor。
+
+- Phase 0：引擎 1.32.6 / `fb9215c5…`；fork deepcopy+pickle 身份通过；prereg 48/24/24 seed；`451 passed`。
+- 调度 lane：vs champion 6/8 与 HEAD 对照相同胜场，unique Δ +245，淘汰，未蒸馏。
+- 资本 lane：oracle 8/8、相对 HEAD 8/8 Δ +14349；CART depth 2 fidelity 1.0；distilled 6/8 mean +4056；scaling 在 validation[:8] 对 champion 三档 0.875，knee=4000。
+- 市场 lane：4/8 且相对 HEAD 0/8 Δ −5839，淘汰，未蒸馏。
+- Validation（资本 oracle，24 cluster × 三对手）：23/1，Wilson 下界 0.798，mean margin +10151，但 CVaR10 相对生产基线回退（−6962 vs −3962），预注册失败。
+- 决策：保持 `55475353`，不打包、不上传。证据目录 `src/agent/experiments/results/windows_scaling_campaign/`。

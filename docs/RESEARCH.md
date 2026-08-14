@@ -24,6 +24,7 @@
 | Q5 | 中段路线/任务调度仍是主要差距 | Top-10 与我方 work/move 比例、扩张田变现和后半程任务时序存在差距；Hungarian 已接入但相关 challenger 未稳定晋级 | 优先做日级滚动调度与市场/扩地耦合，不先做端到端模型 | `MODELING.md §8`, `src/agent/routing.py`, routing A/B results |
 | Q6 | Distilled v1 已完成提交前全量回归 | 参数晋级后未同步 3 个测试和 3 个实验工具的 seed0 golden；真实 seed0-vs-PASS `131569→127065` | 记录为验收遗漏和已知单 seed 回退；修复测试真源，不改 agent 行为 | `pytest -q` 2026-08-14 首跑；`tools/smoke720.py` |
 | Q8 | kaggriculture 环境能否从 day boundary deepcopy/pickle 分叉 | seed=1、day=2 分叉后 deepcopy 与 pickle 均成功；未改策略续跑 48 步与原轨迹逐动作一致；prefix-replay fallback 同样一致 | 反事实 rollout 优先 deepcopy，prefix-replay 作备用；不恢复已销毁搜索脚本 | `src/agent/experiments/results/windows_scaling_campaign/fork_probe.json` |
+| Q9 | 闭环反事实搜索 + 紧凑蒸馏能否产生可晋级 challenger | 调度/市场 lane 相对 HEAD 无增益或回退，立即淘汰；资本 oracle 在 train[:8] 对 champion 8/8 且相对 HEAD 全正，蒸馏 fidelity=1.0 但 distilled 弱于 oracle；validation 23/24、Wilson 下界 0.798，因 CVaR10 相对生产基线回退未晋级；holdout 未读 | 无 survivor；保持 `55475353`；不改生产默认、不打包、不上传 | `src/agent/experiments/results/windows_scaling_campaign/phase4_decision.json` |
 
 ## 3. 蒸馏路线复盘
 
@@ -111,3 +112,15 @@
 - 预注册 `src/agent/experiments/prereg/windows_scaling_campaign.json`：48/24/24 不重叠 seed，holdout 封印到 Phase 4；CVaR10 / disaster<40000 / Wilson / p99 / 60k games / 12h 已冻结。
 - 三条 lane 以 `campaign_scheduler` / `campaign_capital` / `campaign_market` 默认 OFF 接入；生产 `strategy.json` 其余默认未改。
 - 全量测试 `451 passed`，`BOUNDARY SCAN OK`。证据 `src/agent/experiments/results/windows_scaling_campaign/phase0.json`。
+
+### 8.5 Campaign 结果（2026-08-14，无 survivor）
+
+评测口径：train[:8]×双座位 vs `6ad08fe`；另用 HEAD 生产（层 OFF）同矩阵作 unique-layer 对照。开放环 replay 未计入胜率。Holdout 24 seed 未读取。
+
+| Lane | Oracle vs champion | Unique vs HEAD | Distill | Scaling | Validation | 处置 |
+|---|---|---|---|---|---|---|
+| scheduler | 6/8，mean margin +1659，p99 3.0ms | 4/4，cluster Δ +245 | 未训 | n/a | n/a | 淘汰 |
+| capital | 8/8，mean margin +8711，p99 2.9ms | 8/8，cluster Δ +14349 | 32 标签，depth-2 CART，fidelity 1.0；distilled 6/8、mean +4056、p99 2.7ms | val[:8] 对 champion 三档均为 0.875，knee=4000 | 24 cluster × {champion, distilled-v1, cap1}：23/1，ci_low=0.798，mean +10151；相对生产基线 CVaR10 −6962 vs −3962 | 未晋级 |
+| market | 4/8，mean margin −1383 | 0/8，cluster Δ −5839 | 未训 | n/a | n/a | 淘汰 |
+
+最终决策：validation 因预注册 `cvar10_non_worse` 失败，不读 holdout，不改 `strategy.json` 默认，不打包、不上传。Champion 保持 `55475353` / `6ad08fe`。Campaign 实际消耗 416 局、约 44 分钟墙钟。
