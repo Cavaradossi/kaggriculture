@@ -5,6 +5,16 @@
 > 适用：单人 + AI coding agent；仅保留技术依赖与门禁，不含开发排期
 > 本地正式基线：PyPI `kaggle-environments==1.32.6`，wheel 内 `kaggriculture.py` SHA-256 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`；与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394）内容逐字节一致。相对 1.32.4 的引擎增量仅 2 个 commit（`0528e46c` LOCKED 访问格可用 shed、`1fa13d78` town 再平衡），其中 `townCenterSellInterval` 默认值 12→24 且 town center 爬坡被删除，属经济量级变化——详见 MODELING B.3。已完成环境创建与 720 回合冒烟；线上后台版本仍须由 replay/提交确认。
 
+## 0. 文档治理 v2（2026-08-14）
+
+- `COMPETITION_OVERVIEW.md`：稳定赛事事实；`MODELING.md`：机制模型、证据边界与长期结论；本文件：当前实施契约、依赖、门禁和迁移说明。
+- `RESEARCH.md`：唯一的当前研究索引，承接 hypothesis → preregistration → experiment → evidence → decision；原始 JSON 仍在 `replay_catalog/`，不在文档中复制大表。
+- `PERSPECTIVES_ANALYSIS.md`：多专家假设生成器，只提出可证伪方向，不记录提交或宣称结论。
+- `SUBMISSIONS.md`、`REPLAY_GOVERNANCE.md`、`TESTING.md`、`SUBMIT_CHECKLIST.md`：分别负责线上台账、回放审计、测试契约和出包门禁。
+- **§16 历史档案冻结**：§16 保留既有施工和复盘记录以便追溯；自本节发布后，不再向 §16 追加日期型流水账。新研究只更新 `RESEARCH.md`，只有改变实施契约、门禁或长期机制模型时才回写本文件或 `MODELING.md`。
+- **Git 纪律**：不重写已推送历史；实验分支必须在一个可审计里程碑合并。一个实验提交至少应成组包含 preregistration、代码、结果 JSON、结论索引；禁止为同一实验拆出“指令 / 中间输出 / 复述”多个 docs-only 提交。提交包用 `sub/YYYY-MM-DD-*` tag 和完整 SHA 追踪，额度不是提交 KPI。
+- **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动线上生产分支的默认参数。
+
 ## 1. 硬约束（来自 OVERVIEW，工程必须服从）
 
 - 时限：`actTimeout=1s`/回合；整局 `remainingOverageTime=60s` 初始储备（**非每回合预算**）；约 1.6 vCPU / 6.5 GiB RAM / 8 GiB HDD。
@@ -1479,7 +1489,7 @@ P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0
   - 结论：条件轴在胜率口径下同样穷尽，**不晋级、不改 `strategy.json`、不提交**。宪章"把强策略蒸馏成条件 IF 规则"的这条路径对既有候选判死刑。
 - **唯一合法蒸馏产物 = v1（2-cap `w50_m15_s34`）**。生产 `staged_cap2` 默认 `wheat_full_cap=50`、`melon_early_cap=15`（草莓 34 不动），经 Gate C `STRICTLY_BETTER`（17/0/7，ci_low=0.508，mean 84893.6 / min 32814 vs 旧 champion 83824.9 / 32218，crashes=0）晋级（commit `1565e44`）。这是"离线搜出强策略 → 蒸馏成紧凑静态参数 → 线上 1s 推理"的闭环交付，符合 charter §16.19.1:824。
 - **小模型/回归器轨道（§16.19.23）**：条件 IF 规则轴已死，但宪章许可的"小模型"路径仍开放，作为 v1 之外的潜在增强；当前仍在设计阶段，未出 `STRICTLY_BETTER`，不影响 v1 上线。
-- **交付物**：`sub.tar.gz`（含蒸馏默认，95 KiB，PACKAGE OK）待上传公开 LB；CARROT/TOMATO 仍硬编码，留待 v2。
+- **交付物**：`sub.tar.gz`（含蒸馏默认，95 KiB，PACKAGE OK）已作为 `55498624` 上传；其线上分数仍在长窗口收敛中，见 `SUBMISSIONS.md` / `RESEARCH.md`。CARROT/TOMATO 仍硬编码，留待 v2。
 - 证据：`replay_catalog/references/conditional_p8p9_winrate.json`、`conditional_p8p9_winrate_fast.json`、`gate_c_w50_m15_s34.json`。
 
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）

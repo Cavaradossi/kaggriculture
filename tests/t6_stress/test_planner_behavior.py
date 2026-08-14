@@ -37,7 +37,8 @@ from kaggle_environments import make
 import main
 from src.agent import strategy as _strategy
 
-HEALTHY_SEED0_REWARD = 131569.0
+# Distilled-v1 production (wheat=50, melon=15); old TOP1-CAP2 anchor was 131569.
+HEALTHY_SEED0_REWARD = 127065.0
 
 
 def _seed0_reward(overrides=None):
