@@ -1435,6 +1435,15 @@ P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0
   `melon_early_cap=15`（草莓 34 不变）。`ci_low` 未放宽。CARROT/TOMATO 仍硬编码。
 - 证据：`replay_catalog/references/gate_c_w50_m15_s34.json`。
 
+**P11 补充 · 其余两幸存者 Gate C（跑完再讨论，暂不晋级）**
+用户决策（2026-08-14）：减少来回，Cursor 自主把 P10 三个幸存者各跑一次 Gate C，**只跑不晋级**，回报全部结果后由我方与用户讨论再决定是否提交其他候选。`w50_m15_s34` 已按上文晋级（`1565e44`），下面补齐另外两档。
+
+- `gate_c_check.py` 已参数化：`--wheat/--melon/--straw` 既命名输出 JSON，也做**护栏**（磁盘 `staged_cap2` caps 与命令行不一致则 ABORT，避免拿错配置）。对手恒为旧 champion（40/20/34），候选恒读编辑后磁盘（无 override）；门禁口径与 `w50_m15_s34` 完全一致（含 opponent 作 baseline 的 mean/min 不回归）。
+- Cursor 对以下两候选**逐一**执行：① 编辑 `src/agent/params/strategy.json` 的 `staged_cap2` 到该候选的 wheat/melon（草莓=34 不动；其余逐字节不变）；② 运行 `.venv\Scripts\\python.exe tools\gate_c_check.py --workers 10 --wheat <W> --melon <M> --straw 34`；③ 输出自动落到 `replay_catalog/references/gate_c_w<W>_m<M>_s34.json`。候选：`w50_m26_s34`(W=50,M=26)、`w30_m26_s34`(W=30,M=26)。
+- 三份全跑完后，**把 `strategy.json` 还原到已晋级的 `w50_m15_s34` 默认**（`wheat_full_cap=50`、`melon_early_cap=15`），保持与远端一致、**不 commit、不 push** 这两档实验。
+- 回报：三份 JSON（含已晋级的 `w50_m15_s34`）的 `verdict / ci_low / paired_score / mean_reward / min_reward / mean_opp / min_opp / wins-draws-losses` + 任何 ABORT/异常。CARROT/TOMATO 不碰。
+- 晋级判定（**讨论后再由我方执行，不在 Cursor 侧提交其他候选**）：`STRICTLY_BETTER`（ci_low>0.5 且 mean/min 不回归 vs champion）才过 Gate C；非 `STRICTLY_BETTER` 不晋级；**严禁为过 Gate 放宽 `ci_low>0.5`**。三档 ci_low 均=0.508 边际，讨论时一并评估风险与是否保持 `w50_m15_s34` 或切换。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、

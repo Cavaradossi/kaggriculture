@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P11 Gate-C distillation verification (BLUEPRINT §16.19.20).
+"""P11 Gate-C distillation verification (BLUEPRINT §16.19.21).
 
 Purpose
 -------
@@ -26,8 +26,11 @@ Gate definition (identical to P10, hardcoded, not tunable)
     paired win rate vs champion over seeds 0..23, both seats
     Wilson ci_low > 0.5 AND mean non-regression vs champion => STRICTLY_BETTER
 
-Usage (run on the Windows/Cursor side, after editing strategy.json)
-    .venv\\Scripts\\python.exe tools\\gate_c_check.py --workers 10
+Usage (run on the Windows/Cursor side, AFTER editing strategy.json to the survivor)
+    .venv\\Scripts\\python.exe tools\\gate_c_check.py --workers 10 --wheat 50 --melon 15 --straw 34
+  --wheat/--melon/--straw name the output JSON AND guard that the on-disk caps match
+  (the harness ABORTS if strategy.json caps != these values). Opponent is always the
+  OLD champion (40/20/34) via temporary_overrides; candidate reads the edited disk.
 """
 import argparse
 import json
@@ -142,14 +145,66 @@ def _run_one_game(args):
     }
 
 
+def _load_strategy_staged_cap2(path):
+    with open(path) as f:
+        cfg = json.load(f)
+    sc = cfg["params"]["staged_cap2"]
+    return {
+        "wheat_full_cap": sc["wheat_full_cap"],
+        "melon_early_cap": sc["melon_early_cap"],
+        "strawberry_pre_cap": sc["strawberry_pre_cap"],
+        "strawberry_open_cap": sc["strawberry_open_cap"],
+        "strawberry_full_cap": sc["strawberry_full_cap"],
+    }
+
+
+def _verify_on_disk_against_args(strategy_path, wheat, melon, straw):
+    """Abort unless the on-disk strategy.json already encodes the distilled caps
+    we are about to verify. Prevents silently running Gate C on the wrong config."""
+    disk = _load_strategy_staged_cap2(strategy_path)
+    expect = {
+        "wheat_full_cap": wheat,
+        "melon_early_cap": melon,
+        "strawberry_pre_cap": straw,
+        "strawberry_open_cap": straw,
+        "strawberry_full_cap": straw,
+    }
+    mism = {k: (disk.get(k), v) for k, v in expect.items() if disk.get(k) != v}
+    if mism:
+        raise SystemExit(
+            "ABORT: on-disk strategy.json caps do not match the distilled caps "
+            "you are about to verify.\n  mismatches=%s\n  => edit strategy.json so "
+            "wheat_full_cap=%d melon_early_cap=%d strawberry_*_cap=%d, or pass "
+            "matching --wheat/--melon/--straw." % (mism, wheat, melon, straw))
+    return disk
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=10)
+    ap.add_argument("--wheat", type=int, default=50,
+                    help="distilled wheat_full_cap (must match edited strategy.json)")
+    ap.add_argument("--melon", type=int, default=15,
+                    help="distilled melon_early_cap (must match edited strategy.json)")
+    ap.add_argument("--straw", type=int, default=34,
+                    help="distilled strawberry_*_cap (must match edited strategy.json)")
+    ap.add_argument("--strategy",
+                    default=os.path.join(ROOT, "src", "agent", "params", "strategy.json"))
     ap.add_argument("--seeds",
                     default="0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23")
-    ap.add_argument("--output",
-                    default="replay_catalog/references/gate_c_w50_m15_s34.json")
+    ap.add_argument("--output", default=None,
+                    help="default: replay_catalog/references/gate_c_w<wheat>_m<melon>_s<straw>.json")
     args = ap.parse_args()
+
+    if args.output is None:
+        args.output = ("replay_catalog/references/gate_c_w%d_m%d_s%d.json"
+                       % (args.wheat, args.melon, args.straw))
+
+    # Guard: the candidate reads the on-disk strategy.json, so it MUST already
+    # encode the distilled caps we are verifying. Abort on any mismatch.
+    _verify_on_disk_against_args(args.strategy, args.wheat, args.melon, args.straw)
+    print("verified on-disk distilled caps: wheat=%d melon=%d straw=%d"
+          % (args.wheat, args.melon, args.straw))
 
     seeds = [int(s) for s in args.seeds.split(",") if s != ""]
     tasks = [(s, cf, CHAMPION_CAPS) for s in seeds for cf in (True, False)]
@@ -192,9 +247,9 @@ def main():
     out = {
         "gate": "Gate C: distilled default vs old champion, win-rate, ci_low>0.5 (BLUEPRINT 16.19.21)",
         "champion_caps": CHAMPION_CAPS,
-        "distilled_caps": {"wheat_full_cap": 50, "melon_early_cap": 15,
-                            "strawberry_pre_cap": 34, "strawberry_open_cap": 34,
-                            "strawberry_full_cap": 34},
+        "distilled_caps": {"wheat_full_cap": args.wheat, "melon_early_cap": args.melon,
+                            "strawberry_pre_cap": args.straw, "strawberry_open_cap": args.straw,
+                            "strawberry_full_cap": args.straw},
         "n": n, "wins": clusters["wins"], "draws": clusters["draws"],
         "losses": clusters["losses"], "paired_score": clusters["paired_score"],
         "ci_low": clusters["ci_low"], "ci_high": clusters["ci_high"],
