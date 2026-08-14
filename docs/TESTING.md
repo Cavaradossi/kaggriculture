@@ -211,7 +211,7 @@
 | `SCH-012` | legacy/greedy/Hungarian 或 E6 开关的实验结果与生产默认漂移 | 版本化结果文件的 decision 必须与 `ROUTING_MODE` / land cap / E6 默认一致。 | 【证据: implemented `tests/t6_stress/test_experiment_decisions.py`】 |
 | `GATE-ISO-001` | 两个 file agent 来自不同 worktree，但导入同名 package（如 `src.agent.*`） | 每个 agent 必须在独立解释器加载并持续执行；不得通过共享 `sys.modules` 复用另一 worktree 的实现。两个同名 package 返回不同 marker 时必须保持可区分。 | 【证据: implemented `tools/winrate_gate.py::IsolatedFileAgent` + `tests/t0_contract/test_winrate_gate_policy.py::test_file_agents_isolate_same_named_packages`】 |
 | `END-001` | day 29 成熟作物在近/远 shed、剩余回合恰好不足/足够 | 只安排能在 step 718 前完成 `HARVEST→移动→DROP→SELL` 的作物；不可 blanket PASS。 | 【证据: implemented `src/agent/scheduler_turn.py::_terminal_action` + `tests/t4_e2e/test_terminal.py::test_end001_*`】 |
-| `END-002` | 最终回合 shed 多产品且订单种类 9/10/11 | Top-10 选择最大可清算价值，未入选货价值为 0。 | 【证据: partially implemented；9 类正式产品不超过 10 槽的全清算已覆盖，11 类合成输入仍待 safety 单测】 |
+| `END-002` | 最终回合 shed 多产品且订单种类 9/10/11 | Top-10 选择最大可清算价值，未入选货价值为 0。 | 【证据: implemented `tests/t4_e2e/test_terminal.py::test_end002_*`，含 11 类合成输入 Top-10 截断】 |
 | `END-003` | 最终销售价格为 1 | 仍出售，严格优于持有归零。 | 【证据: implemented `tests/t4_e2e/test_terminal.py::test_end002_end003_liquidate_all_shed_products_even_at_price_floor`】 |
 | `END-004` | 最后生产事件发生但无运输回合 | 不计虚假 terminal value。 | 【证据: implemented by deadline-aware terminal routing; synthetic boundary cases remain covered by END-001】 |
 | `END-005` | 维护已无后续可清算产出 | 可停止 WATER/FEED/CARE，释放动作。 | 【证据: implemented day-29 terminal branch; day-29 hire count is zero and no new seed commitments are made】 |

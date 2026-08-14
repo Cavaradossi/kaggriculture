@@ -1,6 +1,7 @@
 from src.agent.market_planner import build_market_orders
 from src.agent.scheduler_turn import build_turn_actions
 from src.agent.state_parser import GameState
+from src.agent.constants import MAX_MARKET_ORDERS
 
 
 def _state(day=29, hour=22, shed=None, tile=None, farmer=(4, 4), inventory=None):
@@ -59,6 +60,26 @@ def test_end002_end003_liquidate_all_shed_products_even_at_price_floor():
     )
     assert orders == [["SELL", "WHEAT", 7], ["SELL", "CARROT", 3],
                       ["SELL", "FERTILIZER", 5]]
+
+
+def test_end002_terminal_liquidation_keeps_top_10_sale_values():
+    products = [f"ITEM{i}" for i in range(MAX_MARKET_ORDERS + 1)]
+    shed = {item: 1 for item in products}
+    prices = {item: i + 1 for i, item in enumerate(products)}
+    state = _state(shed=shed)
+    state.market["prices"] = prices
+
+    orders = build_market_orders(
+        state, _plan(products),
+        {"cash_reserve": 0, "shed_buffer": 0, "shed_warn_threshold": 100},
+        None,
+    )
+
+    sold = [order[1] for order in orders]
+    assert len(orders) == MAX_MARKET_ORDERS
+    assert all(order[0] == "SELL" and order[2] == 1 for order in orders)
+    assert sold == list(reversed(products[1:]))
+    assert products[0] not in sold
 
 
 def test_end006_day28_harvest_still_has_a_day_end_drop():

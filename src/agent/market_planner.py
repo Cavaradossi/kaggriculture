@@ -275,6 +275,14 @@ def _inventory_total(state, item):
     )
 
 
+def _liquidation_value(state, item, quantity):
+    try:
+        q = max(0, int(quantity))
+    except (TypeError, ValueError):
+        q = 0
+    return q * state.price(item)
+
+
 def _enforce_shed_inequality(orders, state, feed_reserve, buffer):
     """INV-004 on the ACTUAL emitted order list.
 
@@ -376,6 +384,16 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         # fertilizer before the same-turn HIRE/BUY_PRODUCT orders.  Other sales
         # wait so the ten-slot prefix remains deterministic.
         sale_items = ["FERTILIZER"] if plan.get("enable_animals") else []
+    elif liquidate and len(sale_items) > sell_slots:
+        # END-002: if a future policy lists more product classes than the engine
+        # will accept in one turn, retain the largest terminal cash conversions.
+        sale_items = sorted(
+            sale_items,
+            key=lambda item: _liquidation_value(
+                state, item, state.shed().get(item, 0)
+            ),
+            reverse=True,
+        )
     projected_sale_cash = 0.0
     for item in sale_items:
         if len(orders) >= sell_slots:
