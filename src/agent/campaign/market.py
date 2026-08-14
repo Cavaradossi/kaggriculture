@@ -16,6 +16,14 @@ _TREE_LOADED = False
 _FORECAST = None
 _FORECAST_LOADED = False
 
+
+def reset_tree_cache():
+    global _TREE, _TREE_LOADED, _FORECAST, _FORECAST_LOADED
+    _TREE = None
+    _TREE_LOADED = False
+    _FORECAST = None
+    _FORECAST_LOADED = False
+
 CASH_CROPS = ("STRAWBERRY", "MELON", "TOMATO", "CARROT")
 
 

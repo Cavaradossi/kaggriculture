@@ -1,0 +1,257 @@
+{
+  "lane": "capital",
+  "oracle_pass": true,
+  "kill": false,
+  "reasons": [],
+  "summary": {
+    "n_clusters": 8,
+    "n_games": 16,
+    "wins": 8,
+    "draws": 0,
+    "losses": 0,
+    "paired_score": 1.0,
+    "ci_low": 0.6755843804891231,
+    "ci_high": 1.0,
+    "mean_reward": 85218.8125,
+    "mean_opponent": 76508.0,
+    "mean_margin": 8710.8125,
+    "cvar10_margin": 160.0,
+    "cvar10_reward": 60759.5,
+    "disaster_rate": 0.0,
+    "disaster_threshold": 40000,
+    "crashes": 0,
+    "illegal": 0,
+    "rows": [
+      {
+        "cluster": 326,
+        "games": 2,
+        "margin_sum": 33551.0,
+        "candidate_mean": 94035.5,
+        "opponent_mean": 77260.0,
+        "outcome": 1.0,
+        "disaster": false
+      },
+      {
+        "cluster": 1125,
+        "games": 2,
+        "margin_sum": 20901.0,
+        "candidate_mean": 106829.5,
+        "opponent_mean": 96379.0,
+        "outcome": 1.0,
+        "disaster": false
+      },
+      {
+        "cluster": 1591,
+        "games": 2,
+        "margin_sum": 9565.0,
+        "candidate_mean": 60759.5,
+        "opponent_mean": 55977.0,
+        "outcome": 1.0,
+        "disaster": false
+      },
+      {
+        "cluster": 1701,
+        "games": 2,
+        "margin_sum": 320.0,
+        "candidate_mean": 66176.5,
+        "opponent_mean": 66016.5,
+        "outcome": 1.0,
+        "disaster": false
+      },
+      {
+        "cluster": 2556,
+        "games": 2,
+        "margin_sum": 14550.0,
+        "candidate_mean": 71459.0,
+        "opponent_mean": 64184.0,
+        "outcome": 1.0,
+        "disaster": false
+      },
+      {
+        "cluster": 2620,
+        "games": 2,
+        "margin_sum": 22114.0,
+        "candidate_mean": 80328.0,
+        "opponent_mean": 69271.0,
+        "outcome": 1.0,
+        "disaster": false
+      },
+      {
+        "cluster": 2909,
+        "games": 2,
+        "margin_sum": 22812.0,
+        "candidate_mean": 112747.5,
+        "opponent_mean": 101341.5,
+        "outcome": 1.0,
+        "disaster": false
+      },
+      {
+        "cluster": 3063,
+        "games": 2,
+        "margin_sum": 15560.0,
+        "candidate_mean": 89415.0,
+        "opponent_mean": 81635.0,
+        "outcome": 1.0,
+        "disaster": false
+      }
+    ]
+  },
+  "baseline": {
+    "n_clusters": 8,
+    "n_games": 16,
+    "wins": 0,
+    "draws": 0,
+    "losses": 8,
+    "paired_score": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.3244156195108769,
+    "mean_reward": 76508.0,
+    "mean_opponent": 85218.8125,
+    "mean_margin": -8710.8125,
+    "cvar10_margin": -16775.5,
+    "cvar10_reward": 55977.0,
+    "disaster_rate": 0.0,
+    "disaster_threshold": 40000,
+    "crashes": 0,
+    "illegal": 0,
+    "rows": [
+      {
+        "cluster": 326,
+        "games": 2,
+        "margin_sum": -33551.0,
+        "candidate_mean": 77260.0,
+        "opponent_mean": 94035.5,
+        "outcome": 0.0,
+        "disaster": false
+      },
+      {
+        "cluster": 1125,
+        "games": 2,
+        "margin_sum": -20901.0,
+        "candidate_mean": 96379.0,
+        "opponent_mean": 106829.5,
+        "outcome": 0.0,
+        "disaster": false
+      },
+      {
+        "cluster": 1591,
+        "games": 2,
+        "margin_sum": -9565.0,
+        "candidate_mean": 55977.0,
+        "opponent_mean": 60759.5,
+        "outcome": 0.0,
+        "disaster": false
+      },
+      {
+        "cluster": 1701,
+        "games": 2,
+        "margin_sum": -320.0,
+        "candidate_mean": 66016.5,
+        "opponent_mean": 66176.5,
+        "outcome": 0.0,
+        "disaster": false
+      },
+      {
+        "cluster": 2556,
+        "games": 2,
+        "margin_sum": -14550.0,
+        "candidate_mean": 64184.0,
+        "opponent_mean": 71459.0,
+        "outcome": 0.0,
+        "disaster": false
+      },
+      {
+        "cluster": 2620,
+        "games": 2,
+        "margin_sum": -22114.0,
+        "candidate_mean": 69271.0,
+        "opponent_mean": 80328.0,
+        "outcome": 0.0,
+        "disaster": false
+      },
+      {
+        "cluster": 2909,
+        "games": 2,
+        "margin_sum": -22812.0,
+        "candidate_mean": 101341.5,
+        "opponent_mean": 112747.5,
+        "outcome": 0.0,
+        "disaster": false
+      },
+      {
+        "cluster": 3063,
+        "games": 2,
+        "margin_sum": -15560.0,
+        "candidate_mean": 81635.0,
+        "opponent_mean": 89415.0,
+        "outcome": 0.0,
+        "disaster": false
+      }
+    ]
+  },
+  "p99_ms": 2.9357000021263957,
+  "wall_s": 100.0972170829773,
+  "evidence": "D:\\project\\Kaggriculture\\src\\agent\\experiments\\results\\windows_scaling_campaign\\oracle_capital.json",
+  "layer_vs_head": {
+    "wins": 8,
+    "draws": 0,
+    "losses": 0,
+    "mean_cluster_delta": 14348.875,
+    "head_paired_score": 0.75,
+    "layer_paired_score": 1.0,
+    "head_mean_margin": 1536.375,
+    "layer_mean_margin": 8710.8125,
+    "keep": true,
+    "rows": [
+      {
+        "seed": 326,
+        "layer_margin_sum": 33551.0,
+        "head_margin_sum": 2336.0,
+        "delta": 31215.0
+      },
+      {
+        "seed": 1125,
+        "layer_margin_sum": 20901.0,
+        "head_margin_sum": 1740.0,
+        "delta": 19161.0
+      },
+      {
+        "seed": 1591,
+        "layer_margin_sum": 9565.0,
+        "head_margin_sum": 4932.0,
+        "delta": 4633.0
+      },
+      {
+        "seed": 1701,
+        "layer_margin_sum": 320.0,
+        "head_margin_sum": -3274.0,
+        "delta": 3594.0
+      },
+      {
+        "seed": 2556,
+        "layer_margin_sum": 14550.0,
+        "head_margin_sum": 11160.0,
+        "delta": 3390.0
+      },
+      {
+        "seed": 2620,
+        "layer_margin_sum": 22114.0,
+        "head_margin_sum": 6565.0,
+        "delta": 15549.0
+      },
+      {
+        "seed": 2909,
+        "layer_margin_sum": 22812.0,
+        "head_margin_sum": -5825.0,
+        "delta": 28637.0
+      },
+      {
+        "seed": 3063,
+        "layer_margin_sum": 15560.0,
+        "head_margin_sum": 6948.0,
+        "delta": 8612.0
+      }
+    ],
+    "note": "Unique-layer gain vs HEAD production on the same train[:8] x champion matrix. Champion-only scores confound HEAD vs 6ad08fe with the lane."
+  }
+}

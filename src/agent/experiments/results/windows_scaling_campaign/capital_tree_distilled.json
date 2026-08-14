@@ -1,0 +1,31 @@
+{
+  "status": "trained",
+  "default": "delay_land",
+  "root": {
+    "feat": "dying",
+    "thr": 2.5,
+    "left": {
+      "feat": "cash",
+      "thr": 157.5,
+      "left": {
+        "label": "grow_herd",
+        "n": 8
+      },
+      "right": {
+        "label": "extra_crew",
+        "n": 8
+      },
+      "n": 16
+    },
+    "right": {
+      "label": "delay_land",
+      "n": 16
+    },
+    "n": 32
+  },
+  "n": 32,
+  "max_depth": 2,
+  "min_leaf": 8,
+  "fidelity": 1.0,
+  "depth": 2
+}

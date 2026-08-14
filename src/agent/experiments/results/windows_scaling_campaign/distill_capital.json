@@ -1,0 +1,102 @@
+{
+  "lane": "capital",
+  "n_labels": 32,
+  "tree_fidelity": 1.0,
+  "tree_depth": 2,
+  "tree_path": "D:\\project\\Kaggriculture\\src\\agent\\params\\campaign_trees\\capital.json",
+  "distilled_summary": {
+    "n_clusters": 8,
+    "n_games": 16,
+    "wins": 6,
+    "draws": 0,
+    "losses": 2,
+    "paired_score": 0.75,
+    "ci_low": 0.40926987910258916,
+    "ci_high": 0.9285223111419724,
+    "mean_reward": 86698.6875,
+    "mean_opponent": 82642.8125,
+    "mean_margin": 4055.875,
+    "cvar10_margin": -3253.5,
+    "cvar10_reward": 45329.0,
+    "disaster_rate": 0.0,
+    "disaster_threshold": 40000,
+    "crashes": 0,
+    "illegal": 0,
+    "rows": [
+      {
+        "cluster": 326,
+        "games": 2,
+        "margin_sum": -1052.0,
+        "candidate_mean": 99979.5,
+        "opponent_mean": 100505.5,
+        "outcome": 0.0,
+        "disaster": false
+      },
+      {
+        "cluster": 1125,
+        "games": 2,
+        "margin_sum": 14143.0,
+        "candidate_mean": 68805.5,
+        "opponent_mean": 61734.0,
+        "outcome": 1.0,
+        "disaster": false
+      },
+      {
+        "cluster": 1591,
+        "games": 2,
+        "margin_sum": 7659.0,
+        "candidate_mean": 45329.0,
+        "opponent_mean": 41499.5,
+        "outcome": 1.0,
+        "disaster": false
+      },
+      {
+        "cluster": 1701,
+        "games": 2,
+        "margin_sum": 14659.0,
+        "candidate_mean": 81522.5,
+        "opponent_mean": 74193.0,
+        "outcome": 1.0,
+        "disaster": false
+      },
+      {
+        "cluster": 2556,
+        "games": 2,
+        "margin_sum": 15106.0,
+        "candidate_mean": 107869.0,
+        "opponent_mean": 100316.0,
+        "outcome": 1.0,
+        "disaster": false
+      },
+      {
+        "cluster": 2620,
+        "games": 2,
+        "margin_sum": -4680.0,
+        "candidate_mean": 102992.0,
+        "opponent_mean": 105332.0,
+        "outcome": 0.0,
+        "disaster": false
+      },
+      {
+        "cluster": 2909,
+        "games": 2,
+        "margin_sum": 10247.0,
+        "candidate_mean": 119466.0,
+        "opponent_mean": 114342.5,
+        "outcome": 1.0,
+        "disaster": false
+      },
+      {
+        "cluster": 3063,
+        "games": 2,
+        "margin_sum": 8812.0,
+        "candidate_mean": 67626.0,
+        "opponent_mean": 63220.0,
+        "outcome": 1.0,
+        "disaster": false
+      }
+    ]
+  },
+  "distilled_p99_ms": 2.736099995672703,
+  "note": "oracle_uplift, distillation_fidelity, distilled_uplift are separate fields"
+}

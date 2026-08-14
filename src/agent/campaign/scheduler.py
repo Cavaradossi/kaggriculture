@@ -12,6 +12,12 @@ _TREE = None
 _TREE_LOADED = False
 
 
+def reset_tree_cache():
+    global _TREE, _TREE_LOADED
+    _TREE = None
+    _TREE_LOADED = False
+
+
 def _tree():
     global _TREE, _TREE_LOADED
     if not _TREE_LOADED:

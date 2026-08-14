@@ -8,6 +8,19 @@ from src.agent.strategy import params as strategy_params, L_CAMPAIGN_CAPITAL
 
 _TREE = None
 _TREE_LOADED = False
+_FORCED_MACRO = None
+
+
+def reset_tree_cache():
+    global _TREE, _TREE_LOADED
+    _TREE = None
+    _TREE_LOADED = False
+
+
+def force_macro(name):
+    """Offline counterfactual hook: pin the day-start macro for one rollout."""
+    global _FORCED_MACRO
+    _FORCED_MACRO = name
 
 MACROS = (
     "default",
@@ -105,9 +118,11 @@ def _score(plan, state):
 
 
 def choose_macro(state, plan, forced=None):
-    tree = _tree()
     if forced:
         return forced
+    if _FORCED_MACRO:
+        return _FORCED_MACRO
+    tree = _tree()
     if tree is not None:
         label = predict(tree, features(state))
         if label in MACROS:

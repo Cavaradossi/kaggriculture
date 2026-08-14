@@ -141,15 +141,14 @@ def label_capital_states(seeds, max_states=200, rollout_days=3, out_path=None):
 
 
 def _score_macro_branch(seed, prefix, name, rollout_days, plan, state):
-    applied = _apply_macro(plan, name)
-    del applied
+    from src.agent.campaign.capital import force_macro
     env = replay_prefix(seed, prefix)
     agent = layer_agent({"campaign_capital": True})
-    # Force the macro for this branch by wrapping choose_macro via override params
-    # is not possible (macro is chosen inside adjust_plan). Score the heuristic
-    # of the applied plan plus a short oracle rollout as a noisy but closed-loop
-    # estimate.
-    reward, proxy, _end = _roll(env, agent, rollout_days)
+    force_macro(name)
+    try:
+        reward, proxy, _end = _roll(env, agent, rollout_days)
+    finally:
+        force_macro(None)
     return 0.35 * reward + 0.65 * proxy + 0.05 * _score_applied(name, state)
 
 

@@ -120,6 +120,15 @@ def phase2_distill(lane, budget):
     with open(dest, "w", encoding="utf-8") as fh:
         json.dump(best, fh, indent=2)
         fh.write("\n")
+    if lane == "scheduler":
+        from src.agent.campaign.scheduler import reset_tree_cache
+        reset_tree_cache()
+    elif lane == "capital":
+        from src.agent.campaign.capital import reset_tree_cache
+        reset_tree_cache()
+    else:
+        from src.agent.campaign.market import reset_tree_cache
+        reset_tree_cache()
     distilled = evaluate(
         LANES[lane], seeds, ["champion_6ad08fe"],
         os.path.join(RESULTS, "distilled_%s.json" % lane),
