@@ -9,6 +9,36 @@ Two jobs:
 """
 import os
 import sys
+from pathlib import Path
+
+import pytest
+
+
+def pytest_configure(config):
+    """Register the verification tiers used by local and release runs."""
+    for name, desc in (
+        ("fast", "pure/unit and no-op safety checks"),
+        ("integration", "small mechanism and limited episode checks"),
+        ("release", "full episode, packaging, performance and multi-seed checks"),
+        ("research", "historical or experimental campaign checks; never default"),
+    ):
+        config.addinivalue_line("markers", f"{name}: {desc}")
+
+
+def pytest_collection_modifyitems(items):
+    """Classify expensive historical experiments without deleting coverage."""
+    research_modules = {"test_behavioral_search.py", "test_planner_behavior.py"}
+    release_modules = {"test_packaging.py", "test_seed_coverage.py"}
+    for item in items:
+        name = Path(str(item.fspath)).name
+        if name in research_modules:
+            item.add_marker(pytest.mark.research)
+        elif name in release_modules:
+            item.add_marker(pytest.mark.release)
+        elif "/t0_contract/" in str(item.fspath):
+            item.add_marker(pytest.mark.fast)
+        else:
+            item.add_marker(pytest.mark.integration)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:

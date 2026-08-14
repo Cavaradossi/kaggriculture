@@ -19,6 +19,23 @@
 6. **ONLINE 永不抛异常**：任意解析、规划或调度异常均降级到当下 schema-valid、资源可行的动作；最末 fallback 为 `PASS`。
 7. **不声称穷尽**：本目录通过明确案例 + 属性测试 + 有状态 fuzz + 多 seed 整局压力测试覆盖未知组合。
 
+## 1.1 执行分层（当前默认）
+
+测试按成本和用途分层，覆盖仍保留，只有默认执行面收窄：
+
+```text
+默认：fast + integration（pytest -q），不运行历史研究和发布重测
+研究：pytest -q -m research
+发布：pytest -q -m release
+完整：pytest -q -m "fast or integration or release or research"
+```
+
+`tests/t2_ledger/test_e5_land.py` 的 cap1/cap2 多局 A/B、`t6_stress` 的
+behavioral/planner 历史实验标为 `research`；打包、720 回合、多 seed 压力套件
+标为 `release`。这些测试不能作为普通回归的阻塞门，但在提交前的发布清单中仍必须
+显式运行。分层是隔离成本，不是删除安全断言；T0 schema、解析、账本纯函数和 OFF
+路径 no-op 仍属于默认快速覆盖。
+
 ## 2. 记录格式与状态
 
 每个测试记录：`id / layer / source_hash / seed / initial_state / actions / oracle / observed / status / regression_file`。

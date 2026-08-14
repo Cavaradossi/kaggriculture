@@ -2,6 +2,11 @@ import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from src.agent.ledger.param_grid import build_param_grid
 from src.agent.ledger.core import LAND_PRICES
+import pytest
+
+# Historical cap1/cap2 A/B: retain for explicit research runs, never block
+# ordinary regression or a submission candidate.
+pytestmark = pytest.mark.research
 
 def _best(pred):
     res = build_param_grid()
