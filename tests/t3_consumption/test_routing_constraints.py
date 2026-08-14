@@ -3,7 +3,8 @@ from types import SimpleNamespace
 from src.agent.routing import (greedy_assignment, hungarian_assignment,
                                unit_home_quadrant, zone_assignment)
 from src.agent.scheduler_turn import (_plant_budget, _routing_tasks,
-                                      _sort_tasks, build_turn_actions)
+                                      _sort_tasks, _unit_action,
+                                      build_turn_actions)
 from src.agent.market_planner import _cohort_sell_cap
 from src.agent.state_parser import GameState
 from src.agent import strategy
@@ -205,6 +206,31 @@ def test_sch004_does_not_plant_when_no_same_day_water_turn_remains():
     late.farm["tiles"][0][0] = None
     late.private["seeds"] = {"WHEAT": 1}
     assert build_turn_actions(late, plan)[0] == ["PASS"]
+
+
+def test_sch010_stale_preferred_free_task_is_locally_repaired():
+    state = _state([{}])
+    state.farm["farmer"] = [0, 0]
+    plan = {
+        "enable_animals": False,
+        "plant_caps": {"WHEAT": 1, "CARROT": 1},
+        "max_planted": 2,
+        "spatial_cluster": True,
+    }
+    budget = {
+        "total": 1,
+        "per_crop": {"WHEAT": 1, "CARROT": 0},
+        "seeds": {"WHEAT": 0, "CARROT": 1},
+    }
+    stale = {
+        "target": (0, 4), "rank": 3, "kind": "free",
+        "crop": "WHEAT", "compatible": {0},
+    }
+
+    assert _unit_action(
+        (0, 0), state, plan, claimed=set(), budget=budget, unit_idx=0,
+        preferred_task=stale,
+    ) == ["EAST"]
 
 
 def test_sch001_empty_or_missing_plan_returns_pass_per_unit():
