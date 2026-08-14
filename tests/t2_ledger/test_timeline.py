@@ -9,8 +9,10 @@ from src.agent.ledger.timeline import (
 PASS = {"farmer": ["PASS"], "hands": [], "market": []}
 
 
-def _official_step(actions):
+def _official_step(actions, sheds=None):
     env = make("kaggriculture", configuration={"seed": 0})
+    for pid, shed in enumerate(sheds or []):
+        env.state[pid].observation.private.shed.update(shed)
     env.step(actions)
     obs = env.state[0].observation
     return {
@@ -52,6 +54,28 @@ def test_two_players_receive_same_precommit_quote_per_unit():
     )
     assert [p["cash"] for p in simulated["players"]] == official["cash"]
     assert simulated["players"][0]["cash"] == simulated["players"][1]["cash"]
+    assert simulated["market_inventory"] == official["market"]
+
+
+def test_led003_two_player_sales_and_town_tick_match_official_state():
+    actions = [
+        {"farmer": ["PASS"], "hands": [], "market": [["SELL", "WHEAT", 2]]},
+        {"farmer": ["PASS"], "hands": [], "market": [["SELL", "WHEAT", 1]]},
+    ]
+    initial_sheds = [{"WHEAT": 2}, {"WHEAT": 1}]
+    official = _official_step(actions, sheds=initial_sheds)
+    simulated = simulate_market_turn(
+        [
+            {"cash": 3000, "shed": initial_sheds[0]},
+            {"cash": 3000, "shed": initial_sheds[1]},
+        ],
+        None, [a["market"] for a in actions], step=0,
+    )
+
+    assert [p["cash"] for p in simulated["players"]] == official["cash"]
+    assert [p["shed"].get("WHEAT", 0) for p in simulated["players"]] == [
+        s.get("WHEAT", 0) for s in official["shed"]
+    ]
     assert simulated["market_inventory"] == official["market"]
 
 

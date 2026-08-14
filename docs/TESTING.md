@@ -180,7 +180,7 @@
 |---|---|---|---|
 | `LED-001` | 每个产品库存位于 `I0±{0,1,T,2T}` | 解析价格与官方 environment 锚点一致（`price_for(WHEAT,10000-400)==45`、`price_for(WHEAT,10000)==25`）。**注意：仅锚点断言，无针对官方 `market_price` 的差分测试（INV-011 缺口）**。 | 【证据: implemented `tests/t2_ledger/test_ledger.py::test_wheat_anchor`】 |
 | `LED-002` | 批量 0/1/小量/跨曲线锚点/触底 | 逐单位积分等于官方 environment模拟；不使用 `base×q`。 | 【证据: implemented `tests/t2_ledger/test_official_differential.py::test_led002_marginal_paths_cover_empty_single_small_and_floor_cases` + `test_buy_and_sell_paths_move_inventory_in_opposite_directions`】 |
-| `LED-003` | 双方买卖 + town 同回合 | inventory、money、price 状态方程守恒。 | 【证据: design（agent 账本；待 E2 微测）】 |
+| `LED-003` | 双方买卖 + town 同回合 | inventory、money、price 状态方程守恒。 | 【证据: implemented `tests/t2_ledger/test_timeline.py::test_led003_two_player_sales_and_town_tick_match_official_state` + `test_two_players_receive_same_precommit_quote_per_unit`】 |
 | `LED-004` | 现金恰好够总额但不够中间高价前缀 | 按真实顺序判不可行，不用平均价放行。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `LED-005` | shed 峰值恰为 buffer 边界及超 1 | 边界可行，超 1 拒绝。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `LED-006` | 生产可行但无法在终局前搬运/出售 | 超出部分 terminal value=0。 | 【证据: design（agent 终局逻辑；待 E2 微测）】 |
