@@ -37,6 +37,7 @@ L_STAGED_CAP2 = "staged_cap2"
 L_SPATIAL_CLUSTER = "spatial_cluster"  # P1: crop-layout bias, independent of land
 L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
 L_OPENING_BOOK = "opening_book"        # verified replay prefix; offline ablation
+L_SHARED_PICKUP_BUDGET = "shared_pickup_budget"  # SCH-005 resource repair
 # P0 (2026-08-13): mechanism-constrained-imitation knobs for the three
 # graph-mined behavioral axes (policy_graph_self.json divergences). Each axis is
 # OFF by default; only an offline search (Cursor P1) may flip them via
@@ -48,7 +49,7 @@ L_PLANNER_BEHAVIOR = "planner_behavior"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_OPENING_BOOK,
-              L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
+              L_SHARED_PICKUP_BUDGET, L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -58,6 +59,7 @@ DEFAULTS = {
     L_SPATIAL_CLUSTER: False,
     L_TERMINAL_CREW: False,
     L_OPENING_BOOK: True,
+    L_SHARED_PICKUP_BUDGET: False,
     L_BEHAVIORAL_SEARCH: False,
     L_PLANNER_BEHAVIOR: False,
 }

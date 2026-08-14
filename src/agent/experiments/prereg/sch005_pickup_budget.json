@@ -1,0 +1,27 @@
+{
+  "id": "sch005-pickup-budget-001",
+  "stage": "scheduler",
+  "hypothesis": "A per-turn shared WHEAT pickup budget prevents same-turn over-issuing from multiple shed-access tiles without reducing stable paired reward.",
+  "unique_change": "Offline candidate only: enable the shared_pickup_budget layer so total WHEAT PICKUP actions emitted in one turn are capped by turn-start shed WHEAT. Production default remains false.",
+  "production_default": {
+    "shared_pickup_budget": false
+  },
+  "splits": {
+    "train": [0, 1, 2, 3, 4, 5, 6, 7],
+    "validation": [8, 9, 10, 11, 12, 13, 14, 15],
+    "holdout": [16, 17, 18, 19, 20, 21, 22, 23]
+  },
+  "opponent_matrix": {
+    "primary": "current production with shared_pickup_budget=false",
+    "safety": ["builtin pass"],
+    "evaluation": "Both seats per seed. Candidate must pass the current-production control gate before any champion comparison; PASS is safety-only."
+  },
+  "gate": {
+    "cluster_unit": "one seed after summing both seat orientations",
+    "strict_verdict": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean and minimum reward are not below matched control, and crashes/illegal actions/performance regressions are zero.",
+    "train": "one screening decision; no tuning after reading train result",
+    "validation": "one locked candidate on seeds 8..15; require same strict gate against current production",
+    "holdout": "read exactly once only if train and validation pass; do not tune from holdout"
+  },
+  "upload_policy": "No upload is authorized by this preregistration. Latest-2 safety, full release checks, and explicit online authorization remain mandatory."
+}

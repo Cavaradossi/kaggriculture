@@ -1,0 +1,39 @@
+{
+  "experiment": "sch005-pickup-budget-001",
+  "source_commit": "d57a311",
+  "preregistration": "src/agent/experiments/prereg/sch005_pickup_budget.json",
+  "candidate": "shared_pickup_budget=true",
+  "control": "shared_pickup_budget=false current production",
+  "train": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "n_clusters": 8,
+    "wins": 1,
+    "draws": 0,
+    "losses": 7,
+    "ci_low": 0.02241690886329617,
+    "ci_high": 0.4708948057698615,
+    "candidate_mean_reward": 76351.0625,
+    "candidate_min_reward": 30822.0,
+    "control_mean_reward": 77832.875,
+    "control_min_reward": 30375.0,
+    "crashes": 0,
+    "evidence": "replay_catalog/references/sch005-pickup-budget-001-train-vs-control.json"
+  },
+  "decision": {
+    "verdict": "REJECTED_TRAIN_WINRATE_AND_MEAN_REGRESSION",
+    "reason": "Shared WHEAT pickup budget fixed the deterministic SCH-005 over-issue case, but train gate was 1/8 clusters with candidate mean 76351.1 below control 77832.9; validation and holdout remain sealed.",
+    "validation_read": false,
+    "holdout_read": false,
+    "production_default_unchanged": true,
+    "upload_authorized": false
+  }
+}

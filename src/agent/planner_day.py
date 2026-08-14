@@ -497,6 +497,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "opening_book_max_step": int(
             _strategy.params(_strategy.L_OPENING_BOOK).get("max_step", 49)
         ),
+        "shared_pickup_budget": _strategy.is_enabled(
+            _strategy.L_SHARED_PICKUP_BUDGET
+        ),
     }
     # P5 (post-P4, EXPERIMENT_HISTORY 16.19.10): the 3 graph-mined divergences are REAL
     # (state-controlled re-mine 6/6 persist), but the cause is day-level planner

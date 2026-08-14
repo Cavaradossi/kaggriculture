@@ -496,7 +496,8 @@ def _preferred_task_valid(task, state, plan, under_cap, unit_idx):
 
 
 def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
-                 preferred_task=None, acted=None, pickup_batch=1, behavior=None):
+                 preferred_task=None, acted=None, pickup_batch=1, behavior=None,
+                 pickup_remaining=None):
     x, y = pos
     tile = state.tile(x, y)
     if claimed is None:
@@ -583,7 +584,8 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
                 return ["PLANT", crop]
     # 4) Animal in-place (LOWER priority than crops; protects 3500 baseline)
     a = (_animal_in_place(pos, state, plan, unit_idx=unit_idx,
-                          pickup_batch=pickup_batch, behavior=behavior)
+                          pickup_batch=pickup_batch, behavior=behavior,
+                          pickup_remaining=pickup_remaining)
          if can_act_here else None)
     if a is not None:
         acted.add(pos)
@@ -844,12 +846,25 @@ def build_turn_actions(state, plan, routing_mode=None):
     ordered_tasks = _sort_tasks(tasks)
     assignment = ([None] * len(units) if mode == "legacy"
                   else assign(units, ordered_tasks, mode, zone_params))
-    return [_unit_action(pos, state, plan, claimed, budget, idx,
-                         ordered_tasks[assignment[idx]] if assignment[idx] is not None else None,
-                         acted, pickup_batch, behavior)
-            for idx, pos in enumerate(units)]
+    pickup_remaining = ({"WHEAT": int(state.shed().get("WHEAT", 0) or 0)}
+                        if plan.get("shared_pickup_budget") else None)
+    actions = []
+    for idx, pos in enumerate(units):
+        action = _unit_action(
+            pos, state, plan, claimed, budget, idx,
+            ordered_tasks[assignment[idx]] if assignment[idx] is not None else None,
+            acted, pickup_batch, behavior, pickup_remaining
+        )
+        if (pickup_remaining is not None and len(action) >= 3
+                and action[:2] == ["PICKUP", "WHEAT"]):
+            pickup_remaining["WHEAT"] = max(
+                0, int(pickup_remaining.get("WHEAT", 0)) - int(action[2])
+            )
+        actions.append(action)
+    return actions
 
-def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1, behavior=None):
+def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1, behavior=None,
+                     pickup_remaining=None):
     if not plan.get("enable_animals"):
         return None
     x, y = pos
@@ -880,8 +895,11 @@ def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1, behavior=None
         for species in ("COW", "SHEEP", "GOOSE"):
             if inv.get(species, 0) == 0 and state.shed().get(species, 0) > 0:
                 return ["PICKUP", species, 1]
-        if inv.get("WHEAT", 0) == 0 and state.shed().get("WHEAT", 0) > 0:
-            n = min(int(state.shed().get("WHEAT", 0)), max(1, int(pickup_batch)))
+        stock = (int(pickup_remaining.get("WHEAT", 0))
+                 if pickup_remaining is not None
+                 else int(state.shed().get("WHEAT", 0)))
+        if inv.get("WHEAT", 0) == 0 and stock > 0:
+            n = min(stock, max(1, int(pickup_batch)))
             return ["PICKUP", "WHEAT", n]
         return None
     # 1) On an animal structure tile: place / tend.
