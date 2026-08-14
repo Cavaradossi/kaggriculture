@@ -1429,7 +1429,11 @@ P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0
 4. CARROT/TOMATO 仍硬编码，留待 Gate C 通过后的 v2；本轮不碰。
 
 - **关键校正（取代 §16.19.20 的 Gate C 写法）**：§16.19.20 第 2 步所写 `winrate_gate --mode file` 在蒸馏写盘后**失效**——该 harness 在 `--mode file` 下候选与对手都是文件 agent，均从磁盘读同一 `strategy.json`，蒸馏后对手会读到蒸馏配置，无法构成"蒸馏默认 vs 旧 champion"对垒。`gate_c_check.py` 用 `temporary_overrides` 把对手锁回 champion cap，正是对垒本体，故 **Gate C 以 `gate_c_check.py` 为准**。
-- 证据（待补）：`replay_catalog/references/gate_c_w50_m15_s34.json`（Cursor 跑出后填）。
+- **Gate C 结果（2026-08-14 Windows）**：`VERDICT=STRICTLY_BETTER`。24 cluster **17/0/7**，Wilson `[0.508, 0.851]`，paired=0.708；
+  mean_cand=**84893.6** / min=**32814** vs 旧 champion mean=83824.9 / min=32218；crashes=0、zeros=0。
+  与 P10 `w50_m15_s34` 逐字节同口径。**已晋级**：生产 `staged_cap2` 默认改为 `wheat_full_cap=50`、
+  `melon_early_cap=15`（草莓 34 不变）。`ci_low` 未放宽。CARROT/TOMATO 仍硬编码。
+- 证据：`replay_catalog/references/gate_c_w50_m15_s34.json`。
 
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 

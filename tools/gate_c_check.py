@@ -53,28 +53,24 @@ def wilson_ci(k, n, z=1.96):
 
 
 def seed_cluster_summary(games):
-    """games: list of (seed, cand_reward, opp_reward, status)."""
-    clusters = {}
-    for seed, cr, orr, st in games:
-        c = clusters.setdefault(seed, {"w": 0, "d": 0, "l": 0, "n": 0,
-                                       "cand": [], "opp": [], "min_lead": 1e9})
-        c["n"] += 1
-        c["cand"].append(cr)
-        c["opp"].append(orr)
-        if cr > orr:
-            c["w"] += 1
-        elif cr == orr:
-            c["d"] += 1
-        else:
-            c["l"] += 1
-    wins = draws = losses = n = 0
-    for c in clusters.values():
-        wins += c["w"]; draws += c["d"]; losses += c["l"]; n += c["n"]
-    paired_score = (wins + 0.5 * draws) / n if n else 0.0
-    ci_low, ci_high = wilson_ci(wins + draws * 0.5, n)
-    rows = [{"seed": s, **c} for s, c in clusters.items()]
+    """Collapse mirrored seats into 24 seed clusters (same as P10)."""
+    margins = {}
+    for seed, candidate_reward, opponent_reward, _status in games:
+        margins.setdefault(seed, []).append(candidate_reward - opponent_reward)
+    rows = []
+    for seed in sorted(margins):
+        margin = sum(margins[seed])
+        outcome = 1.0 if margin > 0 else 0.5 if margin == 0 else 0.0
+        rows.append({"cluster": seed, "games": len(margins[seed]),
+                     "margin_sum": margin, "outcome": outcome})
+    n = len(rows)
+    wins = sum(row["outcome"] == 1.0 for row in rows)
+    draws = sum(row["outcome"] == 0.5 for row in rows)
+    losses = sum(row["outcome"] == 0.0 for row in rows)
+    score = (wins + 0.5 * draws) / n if n else 0.0
+    low, high = wilson_ci(wins + 0.5 * draws, n)
     return {"n": n, "wins": wins, "draws": draws, "losses": losses,
-            "paired_score": paired_score, "ci_low": ci_low, "ci_high": ci_high,
+            "paired_score": score, "ci_low": low, "ci_high": high,
             "rows": rows}
 
 
@@ -103,65 +99,23 @@ CHAMPION_CAPS = {
 }
 
 
-def _isolated_agent_worker(q_in, q_out):
-    """Worker that imports main.agent once and serves (state)->action."""
-    try:
-        from src.agent.contracts import RunMode, set_run_mode
-        from src.agent.policy import reset_sessions
-        from src.agent import strategy as _strategy
-        from main import agent as imported_agent
+def _make_agent(override_caps):
+    """Candidate (None) reads edited strategy.json; opponent forces champion caps.
 
-        set_run_mode(RunMode.LOCAL_DEV)
-        reset_sessions()
+    Per-call temporary_overrides so the two seats can share one process without
+    leaking caps. Pool workers must not spawn children (Windows daemons).
+    """
+    from main import agent as imported_agent
+    from src.agent import strategy as _strategy
 
-        while True:
-            msg = q_in.get()
-            if msg is None:
-                break
-            req_id, state, override_caps = msg
-            try:
-                if override_caps is None:
-                    action = imported_agent(state)
-                else:
-                    with _strategy.temporary_overrides(
-                            layers={"staged_cap2": True},
-                            params_by_layer={"staged_cap2": override_caps}):
-                        action = imported_agent(state)
-                q_out.put((req_id, action, None))
-            except Exception:
-                q_out.put((req_id, None, traceback.format_exc()))
-    except Exception:
-        q_out.put((None, None, traceback.format_exc()))
-
-
-class IsolatedCapAgent:
-    """Drives a worker process; override_caps=None => reads edited strategy.json,
-    override_caps=dict => forces champion caps via temporary_overrides."""
-
-    def __init__(self, override_caps):
-        ctx = mp.get_context("spawn")
-        self.q_in = ctx.Queue()
-        self.q_out = ctx.Queue()
-        self.proc = ctx.Process(target=_isolated_agent_worker,
-                                args=(self.q_in, self.q_out))
-        self.proc.start()
-        self.override_caps = override_caps
-        self._req = 0
-
-    def __call__(self, state):
-        self._req += 1
-        self.q_in.put((self._req, state, self.override_caps))
-        rid, action, err = self.q_out.get()
-        if err is not None:
-            raise RuntimeError("agent worker error:\n" + err)
-        return action
-
-    def close(self):
-        try:
-            self.q_in.put(None)
-            self.proc.join(timeout=5)
-        except Exception:
-            pass
+    def agent(observation, configuration):
+        if override_caps is None:
+            return imported_agent(observation, configuration)
+        with _strategy.temporary_overrides(
+                layers={"staged_cap2": True},
+                params_by_layer={"staged_cap2": override_caps}):
+            return imported_agent(observation, configuration)
+    return agent
 
 
 def _run_one_game(args):
@@ -172,25 +126,20 @@ def _run_one_game(args):
 
     set_run_mode(RunMode.LOCAL_DEV)
     reset_sessions()
-
-    candidate = IsolatedCapAgent(override_caps=None)       # reads edited strategy.json
-    opponent = IsolatedCapAgent(override_caps=champion_caps)  # forces old champion caps
-    try:
-        agents = ([candidate, opponent] if cand_first
-                  else [opponent, candidate])
-        env = make("kaggriculture", configuration={"seed": seed})
-        env.run(agents)
-        own = 0 if cand_first else 1
-        other = 1 - own
-        return {
-            "seed": seed,
-            "cand_reward": env.state[own].reward,
-            "opp_reward": env.state[other].reward,
-            "status": env.state[own].status,
-        }
-    finally:
-        candidate.close()
-        opponent.close()
+    candidate = _make_agent(None)
+    opponent = _make_agent(champion_caps)
+    agents = ([candidate, opponent] if cand_first
+              else [opponent, candidate])
+    env = make("kaggriculture", configuration={"seed": seed})
+    env.run(agents)
+    own = 0 if cand_first else 1
+    other = 1 - own
+    return {
+        "seed": seed,
+        "cand_reward": float(env.state[own].reward or 0.0),
+        "opp_reward": float(env.state[other].reward or 0.0),
+        "status": env.state[own].status,
+    }
 
 
 def main():
@@ -207,8 +156,12 @@ def main():
 
     if args.workers and args.workers > 1:
         ctx = mp.get_context("spawn")
+        results = []
         with ctx.Pool(args.workers) as pool:
-            results = pool.map(_run_one_game, tasks)
+            for i, row in enumerate(pool.imap_unordered(_run_one_game, tasks), 1):
+                results.append(row)
+                if i % 8 == 0 or i == len(tasks):
+                    print("  %d/%d" % (i, len(tasks)), flush=True)
     else:
         results = [_run_one_game(t) for t in tasks]
 
@@ -217,20 +170,27 @@ def main():
     clusters = seed_cluster_summary(games)
     n = clusters["n"]
     crashes = sum(1 for _, _, _, st in games if st != "DONE")
-    mean_cand = sum(cr for _, cr, _, _ in games) / n if n else 0.0
+    zeros = sum(1 for _, cr, _, _ in games if cr == 0.0)
+    mean_cand = sum(cr for _, cr, _, _ in games) / len(games) if games else 0.0
     min_cand = min((cr for _, cr, _, _ in games), default=0.0)
+    mean_opp = sum(orr for _, _, orr, _ in games) / len(games) if games else 0.0
+    min_opp = min((orr for _, _, orr, _ in games), default=0.0)
 
-    verdict = classify_verdict(clusters["ci_low"], clusters["ci_high"],
-                               mean_cand, min_cand, crashes, baseline=None)
+    verdict = classify_verdict(
+        clusters["ci_low"], clusters["ci_high"],
+        mean_cand, min_cand, crashes,
+        baseline={"mean_reward": mean_opp, "min_reward": min_opp},
+    )
     print("independent_clusters=%d wins=%d draws=%d losses=%d"
           % (n, clusters["wins"], clusters["draws"], clusters["losses"]))
     print("Wilson95%%=[%.3f,%.3f] paired_score=%.3f"
           % (clusters["ci_low"], clusters["ci_high"], clusters["paired_score"]))
-    print("mean_cand=%.1f min_cand=%.1f crashes=%d" % (mean_cand, min_cand, crashes))
+    print("mean_cand=%.1f min_cand=%.1f mean_opp=%.1f min_opp=%.1f crashes=%d zeros=%d"
+          % (mean_cand, min_cand, mean_opp, min_opp, crashes, zeros))
     print("VERDICT=%s" % verdict)
 
     out = {
-        "gate": "Gate C: distilled default vs old champion, win-rate, ci_low>0.5 (BLUEPRINT 16.19.20)",
+        "gate": "Gate C: distilled default vs old champion, win-rate, ci_low>0.5 (BLUEPRINT 16.19.21)",
         "champion_caps": CHAMPION_CAPS,
         "distilled_caps": {"wheat_full_cap": 50, "melon_early_cap": 15,
                             "strawberry_pre_cap": 34, "strawberry_open_cap": 34,
@@ -238,17 +198,20 @@ def main():
         "n": n, "wins": clusters["wins"], "draws": clusters["draws"],
         "losses": clusters["losses"], "paired_score": clusters["paired_score"],
         "ci_low": clusters["ci_low"], "ci_high": clusters["ci_high"],
-        "mean_reward": mean_cand, "min_reward": min_cand, "crashes": crashes,
+        "mean_reward": mean_cand, "min_reward": min_cand,
+        "mean_opp": mean_opp, "min_opp": min_opp,
+        "crashes": crashes, "n_zero_reward": zeros,
         "verdict": verdict,
         "note": ("STRICTLY_BETTER => promote the strategy.json edit (commit it). "
                  "Anything else => revert the edit, do NOT commit, report."),
     }
-    with open(args.output, "w") as f:
+    os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
+    with open(args.output, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
     print("wrote %s" % args.output)
-    import sys as _sys
-    _sys.exit(0 if verdict == "STRICTLY_BETTER" else 1)
+    raise SystemExit(0 if verdict == "STRICTLY_BETTER" else 1)
 
 
 if __name__ == "__main__":
+    mp.freeze_support()
     main()
