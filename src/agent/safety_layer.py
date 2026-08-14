@@ -8,6 +8,27 @@ _FARMER_OPS = {"NORTH", "SOUTH", "EAST", "WEST", "PASS", "PICKUP", "PLANT",
                "WATER", "HARVEST", "FERTILIZE", "DIG", "BUILD_COOP",
                "BUILD_PASTURE", "PLACE", "DROP", "FEED", "COLLECT_FERTILIZER", "CARE"}
 _MARKET_OPS = {"BUY_SEED", "BUY_PRODUCT", "BUY_ANIMAL", "SELL", "HIRE", "BUY_LAND"}
+_BUYABLE_PRODUCTS = {"WHEAT", "FERTILIZER"}
+
+
+def _valid_unit_item(op, item):
+    if op == "PLANT":
+        return item in CROPS
+    if op in ("PICKUP", "PLACE"):
+        return item in ANIMALS or item in PRODUCTS
+    return False
+
+
+def _valid_market_item(op, item):
+    if op == "BUY_SEED":
+        return item in CROPS
+    if op == "BUY_PRODUCT":
+        return item in _BUYABLE_PRODUCTS
+    if op == "BUY_ANIMAL":
+        return item in ANIMALS
+    if op == "SELL":
+        return item in PRODUCTS
+    return False
 
 
 def _finite_pos_int(n):
@@ -28,11 +49,10 @@ def _clean_unit(action):
         return ["PASS"]
     if op in ("PLANT", "PICKUP", "PLACE"):  # only these three take an item arg
         item = action[1] if len(action) > 1 else None
-        valid_item = (item in CROPS) or (item in ANIMALS) or (item in PRODUCTS)
-        if not valid_item:
+        if not _valid_unit_item(op, item):
             return ["PASS"]
         n = _finite_pos_int(action[2]) if len(action) > 2 else 1
-        if op in ("PICKUP", "PLACE", "FERTILIZE") and n is None:
+        if op in ("PICKUP", "PLACE") and n is None:
             return ["PASS"]
         return [op, item] + ([n] if n is not None else [])
     return [op]
@@ -54,8 +74,7 @@ def _clean_market(state, orders):
             continue
         if op in ("BUY_SEED", "BUY_PRODUCT", "BUY_ANIMAL", "SELL"):
             item = o[1] if len(o) > 1 else None
-            ok_item = (item in CROPS) or (item in PRODUCTS) or (item in ANIMALS)
-            if not ok_item:
+            if not _valid_market_item(op, item):
                 continue
             n = _finite_pos_int(o[2]) if len(o) > 2 else 1
             if n is None:

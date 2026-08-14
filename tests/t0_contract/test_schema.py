@@ -70,6 +70,46 @@ def test_inv001_rejects_non_finite_counts_without_raising():
     }
 
 
+def test_inv014_rejects_op_specific_unknown_enums():
+    action = {
+        "farmer": ["PLANT", "FERTILIZER"],
+        "hands": [],
+        "market": [
+            ["BUY_SEED", "COW", 1],
+            ["BUY_PRODUCT", "MELON", 1],
+            ["BUY_ANIMAL", "WHEAT", 1],
+            ["SELL", "COW", 1],
+            ["BUY_SEED", "WHEAT", 1],
+            ["BUY_PRODUCT", "FERTILIZER", 1],
+            ["BUY_ANIMAL", "COW", 1],
+            ["SELL", "WHEAT", 1],
+        ],
+    }
+
+    assert sanitize(action, _stub_state()) == {
+        "farmer": ["PASS"],
+        "hands": [],
+        "market": [
+            ["BUY_SEED", "WHEAT", 1],
+            ["BUY_PRODUCT", "FERTILIZER", 1],
+            ["BUY_ANIMAL", "COW", 1],
+            ["SELL", "WHEAT", 1],
+        ],
+    }
+
+
+def test_inv014_keeps_valid_pickup_and_place_item_classes():
+    action = {
+        "farmer": ["PICKUP", "COW", 1],
+        "hands": [],
+        "market": [],
+    }
+    assert sanitize(action, _stub_state())["farmer"] == ["PICKUP", "COW", 1]
+
+    action["farmer"] = ["PLACE", "WHEAT", 2]
+    assert sanitize(action, _stub_state())["farmer"] == ["PLACE", "WHEAT", 2]
+
+
 def test_inv001_malformed_state_still_returns_schema():
     class BrokenState:
         def unit_positions(self):

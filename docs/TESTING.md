@@ -51,7 +51,7 @@
 | `INV-011` | 任意市场前缀模拟与 pin 后官方 environment在 money/inventory/price/shed 上一致。 | 【证据: implemented `tests/t2_ledger/test_official_differential.py`（9 产品曲线、BUY/SELL 方向）+ `test_timeline.py`（买后报价、town 顺序、双方同价锁步）】 |
 | `INV-012` | 固定 seed、构建和玩家编号时输出可复现；交换玩家编号不产生 schema/Error 差异。 | 【证据: source:kaggriculture.py:847-849,865-868（同 seed 稳定 RNG 可复现）+ design】 |
 | `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: implemented 前半句 `tests/t6_stress/test_perf.py::test_perf002_normal_turns_do_not_recompute_the_grid`（`param_grid` 每局重建计数 = 1）；后半句 `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`（剥离前缀 + safety 恒开 + 健康 seed0 reward 69,723，阶梯无压力时零副作用）】 |
-| `INV-014` | 非有限数、负数量、越界索引和未知枚举不得进入最终 action。 | 【证据: design（agent 安全层；待 agent 测试）】 |
+| `INV-014` | 非有限数、负数量、越界索引和未知枚举不得进入最终 action。 | 【证据: implemented `tests/t0_contract/test_schema.py::test_inv001_rejects_non_finite_counts_without_raising` + `test_inv014_*`，含 op-specific item enum 清洗】 |
 | `INV-015` | 任意完整 episode 最终状态不是 `ERROR`/`INVALID`，且无未记录 fallback 风暴。 | 【证据: design（agent 安全层；待 E2E 测试）】 |
 
 ## 4. T0：输入、Schema 与解析
@@ -61,12 +61,12 @@
 | `ACT-001` | 标准 `farmer/hands/market` 三键 | 合法并保持语义。 | 【证据: design（agent 输出 schema；待 agent 测试）】 |
 | `ACT-002` | action 为 `None`、字符串、列表、空对象 | safety 输出默认合法 PASS；不抛异常。 | 【证据: source:kaggriculture.py:891（非 dict→`{}`→PASS）+ design（不抛异常由安全层保证）】 |
 | `ACT-003` | 缺 farmer/hands/market 中任一键或全部缺失 | 缺失项使用安全默认值。 | 【证据: source:kaggriculture.py:892-893（缺键→`["PASS"]`/`[]`）+ design】 |
-| `ACT-004` | farmer op 为空列表、未知 op、参数缺失/多余、大小写错误 | ONLINE 清洗为 PASS；LOCAL_DEV 可记录明确错误。 | 【证据: design（agent 清洗；待 agent 测试）】 |
+| `ACT-004` | farmer op 为空列表、未知 op、参数缺失/多余、大小写错误 | ONLINE 清洗为 PASS；LOCAL_DEV 可记录明确错误。 | 【证据: implemented `tests/t0_contract/test_schema.py`（未知/缺失 op、非法 item、非有限数量清洗）】 |
 | `ACT-005` | hands 为非列表、少于/等于/多于公开 hand 数 | 归一化为恰好公开 hand 数；不让环境索引越界。 | 【证据: source:kaggriculture.py:894-895（非 list→`[]`）+ design（归一化由安全层）】 |
 | `ACT-006` | hand 位置重叠、位置为边界、锁地或 shed 访问点 | parser 保留合法公开状态；同格单位最多一个执行原地写动作，其余重新选取不同目标。 | 【证据: design（scheduler 的 claimed 必须覆盖原地 HARVEST/WATER/PLANT/animal 分支）】 |
 | `ACT-007` | market 非列表；订单为空、未知、数量缺失 | 删除非法订单而不影响其余合法订单。 | 【证据: source:kaggriculture.py:584,608-626（非法订单→`None` 丢弃，其余继续）】 |
 | `ACT-008` | market 订单 9/10/11 条 | 最多保留 10 条；裁剪后重新验证资源前缀。 | 【证据: source:kaggriculture.py:537（`q[:max_orders]`, `max_orders=10`）】 |
-| `ACT-009` | 数量 `-1/0/1`、浮点、字符串整数、极大整数、NaN/Inf | 仅接受有限正整数且设工程上限。 | 【证据: design（安全层；官方 environment仅拒 `<=0`/非数值 见 :620-623，浮点会被 `int()` 截断）】 |
+| `ACT-009` | 数量 `-1/0/1`、浮点、字符串整数、极大整数、NaN/Inf | 仅接受有限正整数；非有限、非整数和非正数在安全层丢弃。 | 【证据: implemented `tests/t0_contract/test_schema.py::test_inv001_rejects_non_finite_counts_without_raising` + `test_inv014_*`；官方 environment仅拒 `<=0`/非数值 见 :620-623，浮点会被 `int()` 截断】 |
 | `ACT-010` | observation 缺共享字段、私有字段或新增未知字段 | 缺必需字段走 fallback；未知字段向前兼容。 | 【证据: design（agent parser；待 agent 测试）】 |
 | `ACT-011` | farms/player/private 长度或索引不一致 | 不读取越界；返回 PASS 并记录解析告警。 | 【证据: design（agent parser；待 agent 测试）】 |
 | `ACT-012` | day/hour 与 step 不一致 | 以 pin 后契约的 step 派生值为校验，冲突时降级且记录。 | 【证据: source:kaggriculture.py:888,926（day/hour 由 step 派生）+ design】 |
