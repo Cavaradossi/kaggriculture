@@ -105,7 +105,7 @@
 
 | ID | Corner case | Oracle | 证据 |
 |---|---|---|---|
-| `CROP-001` | 同回合买 seed 并 PLANT | 单位动作先执行，不能使用当回合买入种子。 | 【证据: microtest（interpreter 单位动作循环 kaggriculture.py:890-916 先于 `_process_market` :918）；探针: 同回合 PLANT+CARROT / BUY_SEED CARROT 1，step1 种子=1 但 tile(4,4) 仍 None，step2 PLANT 才成功】 |
+| `CROP-001` | 同回合买 seed 并 PLANT | 单位动作先执行，不能使用当回合买入种子。 | 【证据: microtest `tests/t1_capability/test_l1_caps.py::test_buy_use_order` + `test_engine_semantics.py::test_p0_true_order_is_drop_pickup_then_sell_buy`（DROP 后同回可 SELL；PICKUP 后同回 SELL 不成交；BUY 后同回 PICKUP 取不到刚买的货）。interpreter 单位动作循环 kaggriculture.py:922-926 先于 `_process_market` :928】 |
 | `CROP-002` | 同作物并发 PLANT 需求为 seeds-1/seeds/seeds+1 | 前两者成功；超出时该作物全部 PLANT 转 PASS。 | 【证据: source:kaggriculture.py:897-910（atomic PLANT：`demand>seeds`→`blocked`→全作物转 PASS）】 |
 | `CROP-003` | 不同作物中只有一种超卖种子 | 只阻断超卖的作物，另一种照常处理。 | 【证据: source:kaggriculture.py:905（`blocked={crop for crop,n in plant_demand if n>seeds}` 逐作物）】 |
 | `CROP-004` | 空地/已有作物/结构/weed/锁地上 PLANT | 仅解锁空地可种。 | 【证据: source:kaggriculture.py:324-325,367-368（tile 为 `None` 才可种；LOCKED/非 None 均 no-op）】 |
@@ -151,8 +151,8 @@
 | `MKT-006` | 一个批量订单中途现金耗尽或 shed 填满 | 已成交前缀保留，订单随后停止，其它订单按列表继续。 | 【证据: source:kaggriculture.py:589-603（每单位 commit，`ok` 失败则 `order_states=None`）】 |
 | `MKT-007` | 9/10/11 个市场订单，合法与非法混排 | 环境只看前 10；agent 先清洗再裁剪并重算资源。 | 【证据: source:kaggriculture.py:537（`queues.append(q[:max_orders])`）】 |
 | `MKT-008` | BUY/SELL 跨 `I0-1/I0/I0+1` | 双侧公式、四舍五入和下限与官方 environment逐单位一致。 | 【证据: source:kaggriculture.py:178-192（`market_price` 双侧公式；`int(round(price))`，`max(PRICE_FLOOR,...)`）】 |
-| `MKT-009` | 售价恰为 1 | 成交并收 1，但市场 inventory 不再增加。 | 【证据: source:kaggriculture.py:636（`if price>1: inventory+=1`，price==1 不增）】 |
-| `MKT-010` | 双方同品同量同方向订单 | 每单位使用相同 pre-commit quote，随后共同更新。 | 【证据: source:kaggriculture.py:560-603（per-unit lockstep 同 `quoted` 再 `commit`）】 |
+| `MKT-009` | 售价恰为 1 | 成交并收 1，但市场 inventory 不再增加。 | 【证据: source:kaggriculture.py:645-647 + microtest `tests/t1_capability/test_engine_semantics.py::test_p0_price_floor_sell_does_not_increase_market_inventory`（STRAWBERRY 触底后卖 2，库存仅因 town-center −1）】 |
+| `MKT-010` | 双方同品同量同方向订单 | 每单位使用相同 pre-commit quote，随后共同更新。 | 【证据: source:kaggriculture.py:560-615 + microtest `tests/t1_capability/test_engine_semantics.py::test_p0_mutual_sell_uses_same_precommit_quote_per_unit`（双方各卖 3 STRAWBERRY，报价 `price(I0+2k)`，现金相等；单边串行与 6 单位合并串行均被否定）】 |
 | `MKT-011` | 双方同品异量、反向 BUY/SELL、异构订单列表 | ledger 按真实 lockstep 与订单索引顺序一致。 | 【证据: source:kaggriculture.py:560-603（按 `order_states` 索引逐单位 lockstep）】 |
 | `MKT-012` | BUY 后立即 SELL（净收益 0）；SELL 后立即 BUY（净损失，非 0） | BUY→SELL：官方 environment对 BUY_PRODUCT 用 post-buy 库存 `inv-1` 报价（kaggriculture.py:578），无变化市场下往返净收益 0，且仅对 WHEAT/FERTILIZER 成立（二者在 PRODUCTS 可 SELL）。SELL→BUY：SELL 用当前库存报价、BUY 用 `inv-1` 报价，方向相反不抵消，净为负（探针实测 WHEAT：-26.0）。BUY_SEED/BUY_ANIMAL 为固定价且不可 SELL，不适用本断言。 | 【证据: microtest（WHEAT BUY step1/SELL step2 net=0.0；SELL step1/BUY step2 net=-26.0）】 |
 | `MKT-013` | fertilizer 无 town 消费；wheat/fertilizer 可回购 | 共享库存变化正确，不虚构自然恢复。 | 【证据: source:kaggriculture.py:101,724（`TOWN_CENTER_PRODUCTS` 排除 FERTILIZER；库存仅随交易变动）】 |
@@ -165,8 +165,8 @@
 | ID | Corner case | Oracle | 证据 |
 |---|---|---|---|
 | `TOWN-001` | step 0、hour 0/23、day rollover | day/hour/step 映射无 off-by-one。 | 【证据: source:kaggriculture.py:888,926（`day=step//turns_per_day`；`obs0.day=next_step//turns_per_day`）】 |
-| `TOWN-002` | town tick 前一回合/当回合/后一回合 | 玩家市场先执行，town 后消费，价格刷新顺序一致。 | 【证据: source:kaggriculture.py:918-919,727（`_process_market`→`_town_consume`→`_refresh_prices`）】 |
-| `TOWN-003` | day 9/10/19/20 的 center multiplier | 精确确认阈值及 observation day 口径。 | 【证据: source:kaggriculture.py:104,722-725（`TOWN_CENTER_DEMAND_SCHEDULE=[(20,4),(10,2),(0,1)]`：day9→1, day10→2, day19→2, day20→4）】 |
+| `TOWN-002` | town tick 前一回合/当回合/后一回合 | 玩家市场先执行，town 后消费，价格刷新顺序一致。 | 【证据: source:kaggriculture.py:928-929 + microtest `tests/t1_capability/test_engine_semantics.py::test_p0_town_eod_and_day29_liquidation_order`（step 0 PASS 后非 FERTILIZER 各 −1；BUY 后再 −1）】 |
+| `TOWN-003` | day 9/10/19/20 的 center multiplier | 1.32.6 已删除 `TOWN_CENTER_DEMAND_SCHEDULE`；center 每 `townCenterSellInterval=24` 回合对 `TOWN_CENTER_PRODUCTS` **恒定 −1**，与 day 无关。 | 【证据: source:kaggriculture.py:101,732-734 + microtest `test_p0_town_eod_and_day29_liquidation_order`（注入 step=480 仍只 −1）】 |
 | `TOWN-004` | 商店解锁日 day 3/6/9/12/15/18/21/24（每 3 天，首店 day 3，共 8 家；day 0 无店） | 与 wheel 一致。 | 【证据: microtest（PASS vs PASS，默认 seed）：解锁序列 PIZZA_SHOP(day3)→BRUNCH_SPOT(6)→PET_CAFE(9)→BAKERY(12)→FARMERS_MARKET(15)→SMOOTHIE_SHOP(18)→ICE_CREAM_SHOP(21)→YARN_STORE(24)，之后稳定。源码 kaggriculture.py:862-868（`next_day%shop_interval==0`）】 |
 | `TOWN-005` | 普通店、单品店、无关产品 | 每 tick 分别 1/2/0 件。 | 【证据: source:kaggriculture.py:715-720（单品店 `multiplier=2`，多品店 `=1`，无关产品不在 SHOPS 内则不减）】 |
 | `TOWN-006` | 市场库存不足 town 消费量 | 允许库存降至官方 environment定义范围，价格同步刷新。 | 【证据: source:kaggriculture.py:715-725（直接 `inventory-=mult`，无下限钳制，可为负）】 |
@@ -215,7 +215,7 @@
 | `END-003` | 最终销售价格为 1 | 仍出售，严格优于持有归零。 | 【证据: implemented `tests/t4_e2e/test_terminal.py::test_end002_end003_liquidate_all_shed_products_even_at_price_floor`】 |
 | `END-004` | 最后生产事件发生但无运输回合 | 不计虚假 terminal value。 | 【证据: implemented by deadline-aware terminal routing; synthetic boundary cases remain covered by END-001】 |
 | `END-005` | 维护已无后续可清算产出 | 可停止 WATER/FEED/CARE，释放动作。 | 【证据: implemented day-29 terminal branch; day-29 hire count is zero and no new seed commitments are made】 |
-| `END-006` | 日终自动倒仓与 episode 结束同边界 | day 28 hour 23 仍可收获并在日终入仓；day 29 无下一次倒仓。 | 【证据: implemented `tests/t4_e2e/test_terminal.py::test_end006_day28_harvest_still_has_a_day_end_drop` + END-001】 |
+| `END-006` | 日终自动倒仓与 episode 结束同边界 | day 28 hour 23 仍可收获并在日终入仓；day 29 无下一次倒仓。最后可执行市场步是 `episodeSteps-2=718`（day 29 hour 22），背包货若未 DROP 则 stranded。 | 【证据: source:kaggriculture.py:928-933,947-949 + microtest `tests/t1_capability/test_engine_semantics.py::test_p0_town_eod_and_day29_liquidation_order` + agent `tests/t4_e2e/test_terminal.py::test_end006_day28_harvest_still_has_a_day_end_drop`】 |
 
 ## 8. T5/T6：整局、镜像、性能与打包
 
