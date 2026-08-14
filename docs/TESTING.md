@@ -52,7 +52,7 @@
 | `INV-012` | 固定 seed、构建和玩家编号时输出可复现；交换玩家编号不产生 schema/Error 差异。 | 【证据: source:kaggriculture.py:847-849,865-868（同 seed 稳定 RNG 可复现）+ design】 |
 | `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: implemented 前半句 `tests/t6_stress/test_perf.py::test_perf002_normal_turns_do_not_recompute_the_grid`（`param_grid` 每局重建计数 = 1）；后半句 `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`（剥离前缀 + safety 恒开 + 健康 seed0 reward 69,723，阶梯无压力时零副作用）】 |
 | `INV-014` | 非有限数、负数量、越界索引和未知枚举不得进入最终 action。 | 【证据: implemented `tests/t0_contract/test_schema.py::test_inv001_rejects_non_finite_counts_without_raising` + `test_inv014_*`，含 op-specific item enum 清洗】 |
-| `INV-015` | 任意完整 episode 最终状态不是 `ERROR`/`INVALID`，且无未记录 fallback 风暴。 | 【证据: design（agent 安全层；待 E2E 测试）】 |
+| `INV-015` | 任意完整 episode 最终状态不是 `ERROR`/`INVALID`，且无未记录 fallback 风暴。 | 【证据: implemented `tests/t4_e2e/test_e2e.py::test_e2e_full_run`（720 turn DONE/DONE、非 false-green）+ `tests/t6_stress/test_degrade.py::test_degrade_is_inert_on_a_healthy_episode`（健康 episode degrade snapshot 无 stripped/floor/peak）+ `test_perf004_episode_survives_a_slow_planner_without_error` / `test_perf004_a_raising_planner_still_yields_a_valid_action_online`（慢/异常 planner 仍 DONE 或 ONLINE PASS fallback）】 |
 
 ## 4. T0：输入、Schema 与解析
 
