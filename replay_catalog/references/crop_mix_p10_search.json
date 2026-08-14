@@ -1,0 +1,916 @@
+{
+  "grid": "p10",
+  "gate": "paired win rate vs champion (seeds 0..23, 2 seats) Wilson ci_low > 0.5 AND mean non-regression vs control. This is the win-rate Gate-B reconstruction per BLUEPRINT 16.19.19.",
+  "n_cells": 28,
+  "n_survivors": 3,
+  "workers": 10,
+  "seconds": 1060.64,
+  "opponent": "D:\\project\\Kaggriculture\\main.py",
+  "baseline": {
+    "family": "control_default",
+    "spec": null,
+    "n_clusters": 24,
+    "wins": 0,
+    "draws": 24,
+    "losses": 0,
+    "paired_score": 0.5,
+    "ci_low": 0.3143,
+    "ci_high": 0.6857,
+    "mean_reward": 81635.9,
+    "min_reward": 23272.0,
+    "crashes": 0,
+    "n_zero_reward": 0,
+    "verdict": "INCONCLUSIVE"
+  },
+  "ranked": [
+    {
+      "family": "control_default",
+      "spec": null,
+      "n_clusters": 24,
+      "wins": 0,
+      "draws": 24,
+      "losses": 0,
+      "paired_score": 0.5,
+      "ci_low": 0.3143,
+      "ci_high": 0.6857,
+      "mean_reward": 81635.9,
+      "min_reward": 23272.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "family": "w30_m15_s24",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 30,
+            "melon_early_cap": 15,
+            "strawberry_pre_cap": 24,
+            "strawberry_open_cap": 24,
+            "strawberry_full_cap": 24
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 7,
+      "draws": 0,
+      "losses": 17,
+      "paired_score": 0.2917,
+      "ci_low": 0.1491,
+      "ci_high": 0.4917,
+      "mean_reward": 83220.0,
+      "min_reward": 39182.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE"
+    },
+    {
+      "family": "w30_m15_s34",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 30,
+            "melon_early_cap": 15,
+            "strawberry_pre_cap": 34,
+            "strawberry_open_cap": 34,
+            "strawberry_full_cap": 34
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 10,
+      "draws": 0,
+      "losses": 14,
+      "paired_score": 0.4167,
+      "ci_low": 0.2447,
+      "ci_high": 0.6117,
+      "mean_reward": 83805.7,
+      "min_reward": 31328.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "family": "w30_m15_s44",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 30,
+            "melon_early_cap": 15,
+            "strawberry_pre_cap": 44,
+            "strawberry_open_cap": 44,
+            "strawberry_full_cap": 44
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 15,
+      "draws": 0,
+      "losses": 9,
+      "paired_score": 0.625,
+      "ci_low": 0.4271,
+      "ci_high": 0.7884,
+      "mean_reward": 86143.6,
+      "min_reward": 30564.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "family": "w30_m20_s24",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 30,
+            "melon_early_cap": 20,
+            "strawberry_pre_cap": 24,
+            "strawberry_open_cap": 24,
+            "strawberry_full_cap": 24
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 3,
+      "draws": 0,
+      "losses": 21,
+      "paired_score": 0.125,
+      "ci_low": 0.0434,
+      "ci_high": 0.31,
+      "mean_reward": 81459.7,
+      "min_reward": 27633.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (mean regressed)"
+    },
+    {
+      "family": "w30_m20_s34",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 30,
+            "melon_early_cap": 20,
+            "strawberry_pre_cap": 34,
+            "strawberry_open_cap": 34,
+            "strawberry_full_cap": 34
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 10,
+      "draws": 0,
+      "losses": 14,
+      "paired_score": 0.4167,
+      "ci_low": 0.2447,
+      "ci_high": 0.6117,
+      "mean_reward": 81067.2,
+      "min_reward": 23379.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (mean regressed)"
+    },
+    {
+      "family": "w30_m20_s44",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 30,
+            "melon_early_cap": 20,
+            "strawberry_pre_cap": 44,
+            "strawberry_open_cap": 44,
+            "strawberry_full_cap": 44
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 14,
+      "draws": 0,
+      "losses": 10,
+      "paired_score": 0.5833,
+      "ci_low": 0.3883,
+      "ci_high": 0.7553,
+      "mean_reward": 81972.2,
+      "min_reward": 14909.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (min regressed)"
+    },
+    {
+      "family": "w30_m26_s24",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 30,
+            "melon_early_cap": 26,
+            "strawberry_pre_cap": 24,
+            "strawberry_open_cap": 24,
+            "strawberry_full_cap": 24
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 8,
+      "draws": 0,
+      "losses": 16,
+      "paired_score": 0.3333,
+      "ci_low": 0.1797,
+      "ci_high": 0.5329,
+      "mean_reward": 79738.3,
+      "min_reward": 26888.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (mean regressed)"
+    },
+    {
+      "family": "w30_m26_s34",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 30,
+            "melon_early_cap": 26,
+            "strawberry_pre_cap": 34,
+            "strawberry_open_cap": 34,
+            "strawberry_full_cap": 34
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 17,
+      "draws": 0,
+      "losses": 7,
+      "paired_score": 0.7083,
+      "ci_low": 0.5083,
+      "ci_high": 0.8509,
+      "mean_reward": 81873.8,
+      "min_reward": 23840.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "STRICTLY_BETTER"
+    },
+    {
+      "family": "w30_m26_s44",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 30,
+            "melon_early_cap": 26,
+            "strawberry_pre_cap": 44,
+            "strawberry_open_cap": 44,
+            "strawberry_full_cap": 44
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 11,
+      "draws": 0,
+      "losses": 13,
+      "paired_score": 0.4583,
+      "ci_low": 0.2789,
+      "ci_high": 0.6493,
+      "mean_reward": 80040.4,
+      "min_reward": 19963.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (mean regressed)"
+    },
+    {
+      "family": "w40_m15_s24",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 40,
+            "melon_early_cap": 15,
+            "strawberry_pre_cap": 24,
+            "strawberry_open_cap": 24,
+            "strawberry_full_cap": 24
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 7,
+      "draws": 0,
+      "losses": 17,
+      "paired_score": 0.2917,
+      "ci_low": 0.1491,
+      "ci_high": 0.4917,
+      "mean_reward": 83343.4,
+      "min_reward": 34403.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE"
+    },
+    {
+      "family": "w40_m15_s34",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 40,
+            "melon_early_cap": 15,
+            "strawberry_pre_cap": 34,
+            "strawberry_open_cap": 34,
+            "strawberry_full_cap": 34
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 11,
+      "draws": 0,
+      "losses": 13,
+      "paired_score": 0.4583,
+      "ci_low": 0.2789,
+      "ci_high": 0.6493,
+      "mean_reward": 84626.1,
+      "min_reward": 32281.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "family": "w40_m15_s44",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 40,
+            "melon_early_cap": 15,
+            "strawberry_pre_cap": 44,
+            "strawberry_open_cap": 44,
+            "strawberry_full_cap": 44
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 15,
+      "draws": 0,
+      "losses": 9,
+      "paired_score": 0.625,
+      "ci_low": 0.4271,
+      "ci_high": 0.7884,
+      "mean_reward": 86056.5,
+      "min_reward": 30464.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "family": "w40_m20_s24",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 40,
+            "melon_early_cap": 20,
+            "strawberry_pre_cap": 24,
+            "strawberry_open_cap": 24,
+            "strawberry_full_cap": 24
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 8,
+      "draws": 0,
+      "losses": 16,
+      "paired_score": 0.3333,
+      "ci_low": 0.1797,
+      "ci_high": 0.5329,
+      "mean_reward": 80928.5,
+      "min_reward": 28024.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (mean regressed)"
+    },
+    {
+      "family": "w40_m20_s34",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 40,
+            "melon_early_cap": 20,
+            "strawberry_pre_cap": 34,
+            "strawberry_open_cap": 34,
+            "strawberry_full_cap": 34
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 0,
+      "draws": 24,
+      "losses": 0,
+      "paired_score": 0.5,
+      "ci_low": 0.3143,
+      "ci_high": 0.6857,
+      "mean_reward": 81635.9,
+      "min_reward": 23272.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "family": "w40_m20_s44",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 40,
+            "melon_early_cap": 20,
+            "strawberry_pre_cap": 44,
+            "strawberry_open_cap": 44,
+            "strawberry_full_cap": 44
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 14,
+      "draws": 0,
+      "losses": 10,
+      "paired_score": 0.5833,
+      "ci_low": 0.3883,
+      "ci_high": 0.7553,
+      "mean_reward": 81872.2,
+      "min_reward": 14809.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (min regressed)"
+    },
+    {
+      "family": "w40_m26_s24",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 40,
+            "melon_early_cap": 26,
+            "strawberry_pre_cap": 24,
+            "strawberry_open_cap": 24,
+            "strawberry_full_cap": 24
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 4,
+      "draws": 0,
+      "losses": 20,
+      "paired_score": 0.1667,
+      "ci_low": 0.0668,
+      "ci_high": 0.3585,
+      "mean_reward": 80269.0,
+      "min_reward": 27076.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (mean regressed)"
+    },
+    {
+      "family": "w40_m26_s34",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 40,
+            "melon_early_cap": 26,
+            "strawberry_pre_cap": 34,
+            "strawberry_open_cap": 34,
+            "strawberry_full_cap": 34
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 14,
+      "draws": 0,
+      "losses": 10,
+      "paired_score": 0.5833,
+      "ci_low": 0.3883,
+      "ci_high": 0.7553,
+      "mean_reward": 82400.5,
+      "min_reward": 23862.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "family": "w40_m26_s44",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 40,
+            "melon_early_cap": 26,
+            "strawberry_pre_cap": 44,
+            "strawberry_open_cap": 44,
+            "strawberry_full_cap": 44
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 11,
+      "draws": 0,
+      "losses": 13,
+      "paired_score": 0.4583,
+      "ci_low": 0.2789,
+      "ci_high": 0.6493,
+      "mean_reward": 79988.6,
+      "min_reward": 19903.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (mean regressed)"
+    },
+    {
+      "family": "w50_m15_s24",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 50,
+            "melon_early_cap": 15,
+            "strawberry_pre_cap": 24,
+            "strawberry_open_cap": 24,
+            "strawberry_full_cap": 24
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 3,
+      "draws": 0,
+      "losses": 21,
+      "paired_score": 0.125,
+      "ci_low": 0.0434,
+      "ci_high": 0.31,
+      "mean_reward": 82011.2,
+      "min_reward": 35693.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE"
+    },
+    {
+      "family": "w50_m15_s34",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 50,
+            "melon_early_cap": 15,
+            "strawberry_pre_cap": 34,
+            "strawberry_open_cap": 34,
+            "strawberry_full_cap": 34
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 17,
+      "draws": 0,
+      "losses": 7,
+      "paired_score": 0.7083,
+      "ci_low": 0.5083,
+      "ci_high": 0.8509,
+      "mean_reward": 84893.6,
+      "min_reward": 32814.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "STRICTLY_BETTER"
+    },
+    {
+      "family": "w50_m15_s44",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 50,
+            "melon_early_cap": 15,
+            "strawberry_pre_cap": 44,
+            "strawberry_open_cap": 44,
+            "strawberry_full_cap": 44
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 15,
+      "draws": 0,
+      "losses": 9,
+      "paired_score": 0.625,
+      "ci_low": 0.4271,
+      "ci_high": 0.7884,
+      "mean_reward": 85987.1,
+      "min_reward": 30384.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "family": "w50_m20_s24",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 50,
+            "melon_early_cap": 20,
+            "strawberry_pre_cap": 24,
+            "strawberry_open_cap": 24,
+            "strawberry_full_cap": 24
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 5,
+      "draws": 0,
+      "losses": 19,
+      "paired_score": 0.2083,
+      "ci_low": 0.0924,
+      "ci_high": 0.4047,
+      "mean_reward": 81102.6,
+      "min_reward": 28201.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (mean regressed)"
+    },
+    {
+      "family": "w50_m20_s34",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 50,
+            "melon_early_cap": 20,
+            "strawberry_pre_cap": 34,
+            "strawberry_open_cap": 34,
+            "strawberry_full_cap": 34
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 13,
+      "draws": 0,
+      "losses": 11,
+      "paired_score": 0.5417,
+      "ci_low": 0.3507,
+      "ci_high": 0.7211,
+      "mean_reward": 81928.9,
+      "min_reward": 23539.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "family": "w50_m20_s44",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 50,
+            "melon_early_cap": 20,
+            "strawberry_pre_cap": 44,
+            "strawberry_open_cap": 44,
+            "strawberry_full_cap": 44
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 14,
+      "draws": 0,
+      "losses": 10,
+      "paired_score": 0.5833,
+      "ci_low": 0.3883,
+      "ci_high": 0.7553,
+      "mean_reward": 81780.2,
+      "min_reward": 14709.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (min regressed)"
+    },
+    {
+      "family": "w50_m26_s24",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 50,
+            "melon_early_cap": 26,
+            "strawberry_pre_cap": 24,
+            "strawberry_open_cap": 24,
+            "strawberry_full_cap": 24
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 9,
+      "draws": 0,
+      "losses": 15,
+      "paired_score": 0.375,
+      "ci_low": 0.2116,
+      "ci_high": 0.5729,
+      "mean_reward": 80578.9,
+      "min_reward": 27797.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (mean regressed)"
+    },
+    {
+      "family": "w50_m26_s34",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 50,
+            "melon_early_cap": 26,
+            "strawberry_pre_cap": 34,
+            "strawberry_open_cap": 34,
+            "strawberry_full_cap": 34
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 17,
+      "draws": 0,
+      "losses": 7,
+      "paired_score": 0.7083,
+      "ci_low": 0.5083,
+      "ci_high": 0.8509,
+      "mean_reward": 82942.5,
+      "min_reward": 24347.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "STRICTLY_BETTER"
+    },
+    {
+      "family": "w50_m26_s44",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 50,
+            "melon_early_cap": 26,
+            "strawberry_pre_cap": 44,
+            "strawberry_open_cap": 44,
+            "strawberry_full_cap": 44
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 11,
+      "draws": 0,
+      "losses": 13,
+      "paired_score": 0.4583,
+      "ci_low": 0.2789,
+      "ci_high": 0.6493,
+      "mean_reward": 80033.5,
+      "min_reward": 19913.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "WORSE (mean regressed)"
+    }
+  ],
+  "survivors": [
+    {
+      "family": "w30_m26_s34",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 30,
+            "melon_early_cap": 26,
+            "strawberry_pre_cap": 34,
+            "strawberry_open_cap": 34,
+            "strawberry_full_cap": 34
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 17,
+      "draws": 0,
+      "losses": 7,
+      "paired_score": 0.7083,
+      "ci_low": 0.5083,
+      "ci_high": 0.8509,
+      "mean_reward": 81873.8,
+      "min_reward": 23840.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "STRICTLY_BETTER"
+    },
+    {
+      "family": "w50_m15_s34",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 50,
+            "melon_early_cap": 15,
+            "strawberry_pre_cap": 34,
+            "strawberry_open_cap": 34,
+            "strawberry_full_cap": 34
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 17,
+      "draws": 0,
+      "losses": 7,
+      "paired_score": 0.7083,
+      "ci_low": 0.5083,
+      "ci_high": 0.8509,
+      "mean_reward": 84893.6,
+      "min_reward": 32814.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "STRICTLY_BETTER"
+    },
+    {
+      "family": "w50_m26_s34",
+      "spec": {
+        "layers": {
+          "staged_cap2": true
+        },
+        "params_by_layer": {
+          "staged_cap2": {
+            "wheat_full_cap": 50,
+            "melon_early_cap": 26,
+            "strawberry_pre_cap": 34,
+            "strawberry_open_cap": 34,
+            "strawberry_full_cap": 34
+          }
+        }
+      },
+      "n_clusters": 24,
+      "wins": 17,
+      "draws": 0,
+      "losses": 7,
+      "paired_score": 0.7083,
+      "ci_low": 0.5083,
+      "ci_high": 0.8509,
+      "mean_reward": 82942.5,
+      "min_reward": 24347.0,
+      "crashes": 0,
+      "n_zero_reward": 0,
+      "verdict": "STRICTLY_BETTER"
+    }
+  ],
+  "note": "0 survivors => crop-mix axis also exhausted under win-rate gate; do NOT promote, do NOT edit strategy.json, do NOT submit. >=1 survivor => that crop-cap combination is the distillation artifact; report it for P11 distillation into default params."
+}

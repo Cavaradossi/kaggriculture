@@ -1373,6 +1373,47 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   ```
 - 证据：待 Cursor 跑出 `replay_catalog/references/crop_mix_p10_search.json` 后补 §16.19.20。
 
+#### 16.19.20 P10 作物配比轴 · 胜率口径 Gate-B 搜索（2026-08-14 Windows）
+
+- **前置**：HEAD `005a81e`。引擎 `kaggle-environments==1.32.6` / `fb9215c5…ba2bcf`。
+  `pytest -q` **444 passed**。对手 = 仓库根 `main.py`（独立解释器，非弱随机）。未改
+  `params/strategy.json`。
+- **harness 修正（否则网格会空转）**：原稿 `temporary_overrides` 只包住 `make()`，
+  `_CACHE` 在 `env.run()` 前还原，27 格会变成生产镜像。已把 override 扩到整局。
+  `multiprocessing.Pool` 的 daemon worker 不能再 spawn `IsolatedFileAgent`，改为
+  非 daemon 进程池，`--workers 10` 才真正并行。
+- **方法**：`tools/crop_mix_search.py --workers 10`。28 格 = `wheat∈{30,40,50} ×
+  melon∈{15,20,26} × strawberry∈{24,34,44}` + 无 override 对照。seeds 0..23 双座
+  （24 cluster）。门禁硬编码 `classify_verdict`：Wilson `ci_low > 0.5` 且 mean/min
+  相对对照不退化 → `STRICTLY_BETTER`。未动 `ci_low>0.5`。1344 局，1060.64s。
+- **崩溃/0 分（明示）**：28/28 格 `crashes=0`、`n_zero_reward=0`。无超时、无挂死。
+- **接线核验**：对照 0/24/0 全平、score=0.500、mean=81635.9 / min=23272。
+  生产别名 `w40_m20_s34` 与对照逐字节相同（0/24/0）→ override 生效且 40/20/34 即生产 cap。
+- **结果**：**survivors = 3 / 28**，全部钉在生产草莓 cap=34。
+
+| combo | verdict | W/D/L | paired | wilson_ci_low | mean (Δ) | min (Δ) |
+|---|---|---|---:|---:|---|---|
+| **w50_m15_s34** | **STRICTLY_BETTER** | 17/0/7 | 0.708 | **0.508** | **84894 (+3258)** | **32814 (+9542)** |
+| **w50_m26_s34** | **STRICTLY_BETTER** | 17/0/7 | 0.708 | 0.508 | 82942 (+1307) | 24347 (+1075) |
+| **w30_m26_s34** | **STRICTLY_BETTER** | 17/0/7 | 0.708 | 0.508 | 81874 (+238) | 23840 (+568) |
+| 对照 / w40_m20_s34 | INCONCLUSIVE（镜像） | 0/24/0 | 0.500 | 0.314 | 81636 | 23272 |
+| w30_m15_s44（最高 mean，未过门） | INCONCLUSIVE | 15/0/9 | 0.625 | 0.427 | 86144 | 30564 |
+| w50_m20_s44 | WORSE (min) | 14/0/10 | 0.583 | 0.388 | 81780 | 14709 |
+
+- **判定**：作物配比轴在胜率口径下 **通过 Gate B**。蒸馏产物 = 上述三组紧凑 cap 标量
+  （`wheat_full_cap` / `melon_early_cap` / `strawberry_*=34`）。`ci_low=0.508` 刚过 0.5，
+  **不得**把阈值调低；P11 翻默认前须再跑同一门禁确认。草莓拉到 44 往往抬 mean 但砸 min
+  （或 `ci_low≤0.5`），不能当 survivor。
+- **P11 蒸馏方案**：
+  1. 首选 **w50_m15_s34**（三幸存里 mean/min 最大）写入 `strategy.json` 的
+     `staged_cap2`：`wheat_full_cap=50`、`melon_early_cap=15`、草莓三阶段保持 34。
+     另两档作备选，不并行翻默认。
+  2. Gate C：`winrate_gate --mode file` vs 当前 champion `main.py`（同一 0..23 双座）
+     须仍为 `STRICTLY_BETTER`；通过后再打包提交，看公开 LB 不退化。
+  3. 本 commit **不改** `strategy.json`、**不提交**。CARROT/TOMATO 仍硬编码，待 Gate C
+     过后再考虑 v2。
+- 证据：`replay_catalog/references/crop_mix_p10_search.json`。
+
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
 - 按“新提交后至少等待数小时”的纪律完成一次正式复核。CLI 最终快照：`55475353=909.9`、

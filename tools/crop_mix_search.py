@@ -39,8 +39,12 @@ import json
 import math
 import multiprocessing as mp
 import os
+import shutil
 import sys
+import tempfile
+import time
 import traceback
+from contextlib import nullcontext
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -252,21 +256,30 @@ def evaluate_cell(spec, family, opponent_path, seeds, workers=None):
             for cand_first in (True, False):
                 set_run_mode(RunMode.LOCAL_DEV)
                 reset_sessions()
-                if spec is None:
+                # Override MUST wrap env.run: temporary_overrides only holds
+                # strategy._CACHE inside the with-block, and the candidate
+                # reads caps during act(), not during make().
+                ctx = (
+                    _strategy.temporary_overrides(
+                        layers=spec["layers"],
+                        params_by_layer=spec["params_by_layer"],
+                    )
+                    if spec is not None
+                    else nullcontext()
+                )
+                with ctx:
                     env = make("kaggriculture", configuration={"seed": seed})
-                else:
-                    with _strategy.temporary_overrides(
-                            layers=spec["layers"],
-                            params_by_layer=spec["params_by_layer"]):
-                        env = make("kaggriculture",
-                                   configuration={"seed": seed})
-                agents = ([imported_candidate, opponent] if cand_first
-                          else [opponent, imported_candidate])
-                env.run(agents)
-                own = 0 if cand_first else 1
-                other = 1 - own
-                games.append((seed, env.state[own].reward,
-                              env.state[other].reward, env.state[own].status))
+                    agents = ([imported_candidate, opponent] if cand_first
+                              else [opponent, imported_candidate])
+                    env.run(agents)
+                    own = 0 if cand_first else 1
+                    other = 1 - own
+                    games.append((
+                        seed,
+                        float(env.state[own].reward or 0.0),
+                        float(env.state[other].reward or 0.0),
+                        env.state[own].status,
+                    ))
     clusters = seed_cluster_summary(games)
     n = clusters["n"]
     wins, draws, losses = clusters["wins"], clusters["draws"], clusters["losses"]
@@ -284,9 +297,82 @@ def evaluate_cell(spec, family, opponent_path, seeds, workers=None):
         "ci_low": round(ci_low, 4), "ci_high": round(ci_high, 4),
         "mean_reward": round(mean_cand, 1), "min_reward": round(min_cand, 1),
         "crashes": crashes,
+        "n_zero_reward": sum(1 for _, cr, _, _ in games if cr == 0.0),
         "verdict": classify_verdict(ci_low, ci_high, mean_cand, min_cand,
                                     crashes, baseline=None),
     }
+
+
+def _eval_job(item):
+    spec, family, opponent_path, seeds = item
+    return evaluate_cell(spec, family, opponent_path, seeds)
+
+
+def _eval_job_entry(item, dest):
+    """Non-daemon worker entry: IsolatedFileAgent cannot spawn under a Pool."""
+    try:
+        res = _eval_job(item)
+        with open(dest, "w", encoding="utf-8") as fh:
+            json.dump(res, fh)
+    except BaseException:
+        with open(dest + ".err", "w", encoding="utf-8") as fh:
+            fh.write(traceback.format_exc())
+        raise
+
+
+def _run_cells(jobs, workers):
+    if workers <= 1:
+        return [_eval_job(job) for job in jobs]
+    ctx = mp.get_context("spawn")
+    tmp = tempfile.mkdtemp(prefix="crop_mix_p10_")
+    results = [None] * len(jobs)
+    next_i = 0
+    active = []
+    done = 0
+    try:
+        while next_i < len(jobs) or active:
+            while next_i < len(jobs) and len(active) < workers:
+                dest = os.path.join(tmp, "%d.json" % next_i)
+                proc = ctx.Process(
+                    target=_eval_job_entry,
+                    args=(jobs[next_i], dest),
+                    daemon=False,
+                )
+                proc.start()
+                active.append((proc, next_i, dest))
+                next_i += 1
+            time.sleep(0.5)
+            still = []
+            for proc, i, dest in active:
+                if proc.is_alive():
+                    still.append((proc, i, dest))
+                    continue
+                proc.join()
+                err = dest + ".err"
+                if proc.exitcode != 0:
+                    msg = ""
+                    if os.path.exists(err):
+                        msg = open(err, encoding="utf-8").read()
+                    raise SystemExit(
+                        "cell %d failed exit=%s\n%s" % (i, proc.exitcode, msg))
+                with open(dest, encoding="utf-8") as fh:
+                    results[i] = json.load(fh)
+                done += 1
+                res = results[i]
+                print("  %d/%d %-16s ci_low=%.3f score=%.3f mean=%.0f min=%.0f "
+                      "crashes=%s"
+                      % (done, len(jobs), res["family"], res["ci_low"],
+                         res["paired_score"], res["mean_reward"],
+                         res["min_reward"], res["crashes"]),
+                      flush=True)
+            active = still
+        return results
+    finally:
+        for proc, _, _ in active:
+            if proc.is_alive():
+                proc.terminate()
+                proc.join(timeout=2)
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def main():
@@ -301,29 +387,29 @@ def main():
     opponent_path = args.opponent or os.path.join(ROOT, "main.py")
     seeds = [int(s) for s in args.seeds.split(",") if s != ""]
     cells = build_grid_p10()
+    jobs = [(spec, fam, opponent_path, seeds) for spec, fam in cells]
+    workers = max(1, min(args.workers, len(jobs)))
+    print("grid=p10 cells=%d seeds=%s workers=%d opponent=%s"
+          % (len(jobs), seeds, workers, opponent_path), flush=True)
 
-    # baseline = control cell (no override), for the mean non-regression clause
-    baseline = None
-    for spec, fam in cells:
-        if fam == "control_default":
-            baseline = evaluate_cell(spec, fam, opponent_path, seeds, args.workers)
-            break
+    t0 = time.time()
+    raw = _run_cells(jobs, workers)
+    dt = time.time() - t0
 
+    baseline = next(r for r in raw if r["family"] == "control_default")
     ranked = []
-    for spec, fam in cells:
-        if fam == "control_default":
-            ranked.append(baseline)
+    for res in raw:
+        if res["family"] == "control_default":
+            ranked.append(res)
             continue
-        res = evaluate_cell(spec, fam, opponent_path, seeds, args.workers)
-        # apply baseline mean/min non-regression against the control
         verdict = classify_verdict(
             res["ci_low"], res["ci_high"], res["mean_reward"], res["min_reward"],
             res["crashes"], baseline=baseline)
         res["verdict"] = verdict
         ranked.append(res)
         print("%-16s ci_low=%.3f score=%.3f mean=%.0f verdict=%s"
-              % (fam, res["ci_low"], res["paired_score"], res["mean_reward"],
-                 verdict))
+              % (res["family"], res["ci_low"], res["paired_score"],
+                 res["mean_reward"], verdict), flush=True)
 
     survivors = [r for r in ranked if r["verdict"] == "STRICTLY_BETTER"]
     out = {
@@ -333,14 +419,19 @@ def main():
                  "This is the win-rate Gate-B reconstruction per BLUEPRINT 16.19.19."),
         "n_cells": len(cells),
         "n_survivors": len(survivors),
+        "workers": workers,
+        "seconds": round(dt, 2),
+        "opponent": os.path.abspath(opponent_path),
         "baseline": baseline,
         "ranked": ranked,
+        "survivors": survivors,
         "note": ("0 survivors => crop-mix axis also exhausted under win-rate "
-                 "gate; do NOT promote, do NOT edit strategy.json, do NOT commit. "
+                 "gate; do NOT promote, do NOT edit strategy.json, do NOT submit. "
                  ">=1 survivor => that crop-cap combination is the distillation "
                  "artifact; report it for P11 distillation into default params."),
     }
-    with open(args.output, "w") as f:
+    os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
+    with open(args.output, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
     print("---")
     print("survivors=%d / %d" % (len(survivors), len(cells)))
@@ -348,4 +439,5 @@ def main():
 
 
 if __name__ == "__main__":
+    mp.freeze_support()
     main()
