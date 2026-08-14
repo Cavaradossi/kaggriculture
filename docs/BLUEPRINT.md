@@ -1418,33 +1418,21 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
 
 P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0.508` 边际通过、对照 0/24/0 全平）。P11 = 把首选幸存者蒸馏进生产默认（首次真正落地"离线搜索 → 蒸馏成紧凑参数"）。
 
-**蒸馏（只改两个值）**：生产 `strategy.json` 的 `staged_cap2`：`wheat_full_cap: 40 → 50`、`melon_early_cap: 20 → 15`；草莓三阶段已是 34，不动。这是静态 cap，1s 推理不受影响。
+**已晋级的首批蒸馏（w50_m15_s34，仅改两值）**：生产 `strategy.json` 的 `staged_cap2` 已落地为 `wheat_full_cap: 50`、`melon_early_cap: 15`（草莓三阶段=34 不动）；这是静态 cap，1s 推理不受影响。其余两幸存者由下方一次性指令自主校验并定档。
 
-**P11 流程（Mac 已实现 `tools/gate_c_check.py`，Cursor 执行校验）**：
-1. Cursor 编辑 `src/agent/params/strategy.json` 的 `staged_cap2`：`wheat_full_cap=50`、`melon_early_cap=15`（仅此两处；其余逐字节不变）。
-2. 运行 `tools/gate_c_check.py --workers 10`：候选=蒸馏默认（读编辑后 `strategy.json`，无 override），对手=同 agent 但 `temporary_overrides` 强制旧 champion cap（40/20/34）；seeds 0..23 双座，复用 P10 胜率门禁（`ci_low>0.5` 且 mean 不回归 → `STRICTLY_BETTER`）。
-3. 判定：
-   - `STRICTLY_BETTER` → **晋级**：`git add strategy.json` → `git commit` → `git push origin`，回报 hash；随后打包看公开 LB。
-   - 非 `STRICTLY_BETTER`（INCONCLUSIVE / REGRESS / CRASH）→ **撤销编辑**（`wheat 50→40`、`melon 15→20`），不提交，结论写本 §；严禁为过 Gate 放宽 `ci_low>0.5`。
-4. CARROT/TOMATO 仍硬编码，留待 Gate C 通过后的 v2；本轮不碰。
-
-- **关键校正（取代 §16.19.20 的 Gate C 写法）**：§16.19.20 第 2 步所写 `winrate_gate --mode file` 在蒸馏写盘后**失效**——该 harness 在 `--mode file` 下候选与对手都是文件 agent，均从磁盘读同一 `strategy.json`，蒸馏后对手会读到蒸馏配置，无法构成"蒸馏默认 vs 旧 champion"对垒。`gate_c_check.py` 用 `temporary_overrides` 把对手锁回 champion cap，正是对垒本体，故 **Gate C 以 `gate_c_check.py` 为准**。
-- **Gate C 结果（2026-08-14 Windows）**：`VERDICT=STRICTLY_BETTER`。24 cluster **17/0/7**，Wilson `[0.508, 0.851]`，paired=0.708；
-  mean_cand=**84893.6** / min=**32814** vs 旧 champion mean=83824.9 / min=32218；crashes=0、zeros=0。
-  与 P10 `w50_m15_s34` 逐字节同口径。**已晋级**：生产 `staged_cap2` 默认改为 `wheat_full_cap=50`、
-  `melon_early_cap=15`（草莓 34 不变）。`ci_low` 未放宽。CARROT/TOMATO 仍硬编码。
-- 证据：`replay_catalog/references/gate_c_w50_m15_s34.json`。
-
-**P11 补充 · 全自主蒸馏（Cursor 一次跑完三幸存者，按规则定档，一次回报，不再来回）**
-用户决策（2026-08-14）：将"跑实验"完全交给 Cursor，减少来回。以下规则 Cursor 自行执行、无需逐条确认：
+**P11 一次性蒸馏指令（Cursor 自主跑完，无需来回确认）**
+目标：把 P10 三幸存者逐一过 Gate C，按规则自动定档生产默认，commit+push，最后一次性回报。整段由 Cursor 一次性执行，不要分步等确认。
 
 - 候选集（P10 三幸存者，草莓恒=34）：`w50_m15_s34`(W=50,M=15)、`w50_m26_s34`(W=50,M=26)、`w30_m26_s34`(W=30,M=26)。
 - 对每候选：① 编辑 `src/agent/params/strategy.json` 的 `staged_cap2` 到该候选 wheat/melon（草莓=34 不动；其余逐字节不变）；② 运行
-  `.venv\Scripts\\python.exe tools\gate_c_check.py --workers 10 --wheat <W> --melon <M> --straw 34 --seeds 0,1,...,47`（默认 24 亦行，建议 48 以获得更稳的 ci_low）；③ 输出落到 `replay_catalog/references/gate_c_w<W>_m<M>_s34.json`。
-- **定档规则（自动，无需询问）**：在 verdict=`STRICTLY_BETTER` 的候选中，选 `mean_reward` 最高者作为最终生产默认；若无一 `STRICTLY_BETTER` 则保持已进入的 `w50_m15_s34`（50/15）。门禁口径与 `w50_m15_s34` 完全一致，对手恒为旧 champion（40/20/34）；**严禁为过 Gate 放宽 `ci_low>0.5`**。
-- **收尾**：把 `strategy.json` 设到定档结果；若与已推送的 50/15 不同则 `git add src/agent/params/strategy.json` → `git commit` → `git push https-tmp`（必须 commit+push）；若同为 50/15 则确保磁盘=50/15 并与远端一致，无需新提交。
-- **一次回报**：三份 JSON 的 `verdict / ci_low / paired_score / mean_reward / min_reward / mean_opp / min_opp / wins-draws-losses`、最终选定配置、commit hash（若有）、及任何 ABORT/异常。CARROT/TOMATO 不碰。
-- 备注：`w50_m15_s34` 在 P10 中 mean 最高（+3258）、min 最高（+9542），按规则大概率保持；另两档若亦 `STRICTLY_BETTER` 仅作数据记录。全部跑完后由我方独立核验 Gate C 再决定是否提交公开 LB。
+  `.venv\Scripts\\python.exe tools\gate_c_check.py --workers 10 --wheat <W> --melon <M> --straw 34 --seeds 0,1,...,47`（默认 24 亦行，建议 48 以获得更稳的 ci_low；磁盘 caps 与命令行不符会 ABORT）；③ 输出落到 `replay_catalog/references/gate_c_w<W>_m<M>_s34.json`。
+- **定档规则（自动，不询问）**：在 verdict=`STRICTLY_BETTER` 的候选中选 `mean_reward` 最高者作为最终生产默认；若无一 `STRICTLY_BETTER` 则保持已进入的 `w50_m15_s34`（50/15）。对手恒为旧 champion（40/20/34），门禁口径完全一致；**严禁为过 Gate 放宽 `ci_low>0.5`**。
+- **收尾**：把 `strategy.json` 设到定档结果；若与已推送的 50/15 不同则 `git add src/agent/params/strategy.json` → `git commit` → `git push https-tmp`（必须 commit+push）；若同为 50/15 则确保磁盘=50/15 与远端一致，无需新提交。
+- **一次回报（仅此一次）**：三份 JSON 的 `verdict / ci_low / paired_score / mean_reward / min_reward / mean_opp / min_opp / wins-draws-losses`、最终选定配置、commit hash（若有）、及任何 ABORT/异常。CARROT/TOMATO 不碰。
+- 备注：`w50_m15_s34` 在 P10 中 mean 最高（+3258）、min 最高（+9542），按规则大概率保持；另两档若亦 `STRICTLY_BETTER` 仅作数据记录。
+
+- **关键校正（取代 §16.19.20 的 Gate C 写法）**：§16.19.20 所写 `winrate_gate --mode file` 在蒸馏写盘后**失效**——该 harness 在 `--mode file` 下候选与对手均从磁盘读同一 `strategy.json`，蒸馏后对手会读到蒸馏配置，无法构成"蒸馏默认 vs 旧 champion"对垒。`gate_c_check.py` 用 `temporary_overrides` 把对手锁回 champion cap，故 **Gate C 以 `gate_c_check.py` 为准**。
+- **已晋级候选 `w50_m15_s34` 的 Gate C 证据（历史记录）**：`VERDICT=STRICTLY_BETTER`，24 cluster 17/0/7，Wilson `[0.508, 0.851]`，paired=0.708；mean_cand=84893.6 / min=32814 vs 旧 champion mean=83824.9 / min=32218；crashes=0。证据：`replay_catalog/references/gate_c_w50_m15_s34.json`。
 
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
