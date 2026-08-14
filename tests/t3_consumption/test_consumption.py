@@ -306,6 +306,26 @@ def test_inv004_proactive_flush_is_live_outside_the_animal_branch():
     assert ["SELL", "TOMATO", 95] in orders, orders
 
 
+@pytest.mark.parametrize("quantity", [90, 99, 100])
+def test_sch006_warn_flush_covers_shed_90_99_100_boundaries(quantity):
+    plan = {"bootstrap_day0": False, "sell_products": [], "plant_caps": {}}
+    orders = build_market(
+        _stub_state({}, 100, shed={"TOMATO": quantity}), plan, _BUDGET, None
+    )
+    assert ["SELL", "TOMATO", quantity] in orders, orders
+
+
+def test_sch006_backpack_inbound_counts_toward_the_warn_flush():
+    # End-of-day backpacks are about to enter the shed. A shed-only threshold
+    # check would miss 89+1 and then risk discard in _drop_inventories_to_shed.
+    plan = {"bootstrap_day0": False, "sell_products": [], "plant_caps": {}}
+    state = _stub_state(
+        {}, 100, shed={"TOMATO": 89}, inventories=[{"CARROT": 1}]
+    )
+    orders = build_market(state, plan, _BUDGET, None)
+    assert ["SELL", "TOMATO", 89] in orders, orders
+
+
 def test_inv004_flush_does_not_duplicate_an_existing_sell():
     shed = {"TOMATO": 95}
     plan = {"bootstrap_day0": False, "sell_products": ["TOMATO"], "plant_caps": {}}
