@@ -1371,7 +1371,7 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   - 严禁复活 param_search.py / herd_sweep.py；引擎锁 1.32.6；对手库不得用弱随机对手冒充强池。
   - 完成后：git add JSON + BLUEPRINT → git commit → git push origin → 回报 commit hash。
   ```
-- 证据：待 Cursor 跑出 `replay_catalog/references/crop_mix_p10_search.json` 后补 §16.19.20。
+- 证据：`replay_catalog/references/crop_mix_p10_search.json`（Cursor `a8f18f1`）。
 
 #### 16.19.20 P10 作物配比轴 · 胜率口径 Gate-B 搜索（2026-08-14 Windows）
 
@@ -1413,6 +1413,23 @@ ROUTE-ZONE-001 已证伪，不作为 P2 组件复活；空间聚类指作物布�
   3. 本 commit **不改** `strategy.json`、**不提交**。CARROT/TOMATO 仍硬编码，待 Gate C
      过后再考虑 v2。
 - 证据：`replay_catalog/references/crop_mix_p10_search.json`。
+
+#### 16.19.21 P11 蒸馏设计（Mac 定稿，2026-08-14）
+
+P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0.508` 边际通过、对照 0/24/0 全平）。P11 = 把首选幸存者蒸馏进生产默认（首次真正落地"离线搜索 → 蒸馏成紧凑参数"）。
+
+**蒸馏（只改两个值）**：生产 `strategy.json` 的 `staged_cap2`：`wheat_full_cap: 40 → 50`、`melon_early_cap: 20 → 15`；草莓三阶段已是 34，不动。这是静态 cap，1s 推理不受影响。
+
+**P11 流程（Mac 已实现 `tools/gate_c_check.py`，Cursor 执行校验）**：
+1. Cursor 编辑 `src/agent/params/strategy.json` 的 `staged_cap2`：`wheat_full_cap=50`、`melon_early_cap=15`（仅此两处；其余逐字节不变）。
+2. 运行 `tools/gate_c_check.py --workers 10`：候选=蒸馏默认（读编辑后 `strategy.json`，无 override），对手=同 agent 但 `temporary_overrides` 强制旧 champion cap（40/20/34）；seeds 0..23 双座，复用 P10 胜率门禁（`ci_low>0.5` 且 mean 不回归 → `STRICTLY_BETTER`）。
+3. 判定：
+   - `STRICTLY_BETTER` → **晋级**：`git add strategy.json` → `git commit` → `git push origin`，回报 hash；随后打包看公开 LB。
+   - 非 `STRICTLY_BETTER`（INCONCLUSIVE / REGRESS / CRASH）→ **撤销编辑**（`wheat 50→40`、`melon 15→20`），不提交，结论写本 §；严禁为过 Gate 放宽 `ci_low>0.5`。
+4. CARROT/TOMATO 仍硬编码，留待 Gate C 通过后的 v2；本轮不碰。
+
+- **关键校正（取代 §16.19.20 的 Gate C 写法）**：§16.19.20 第 2 步所写 `winrate_gate --mode file` 在蒸馏写盘后**失效**——该 harness 在 `--mode file` 下候选与对手都是文件 agent，均从磁盘读同一 `strategy.json`，蒸馏后对手会读到蒸馏配置，无法构成"蒸馏默认 vs 旧 champion"对垒。`gate_c_check.py` 用 `temporary_overrides` 把对手锁回 champion cap，正是对垒本体，故 **Gate C 以 `gate_c_check.py` 为准**。
+- 证据（待补）：`replay_catalog/references/gate_c_w50_m15_s34.json`（Cursor 跑出后填）。
 
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
