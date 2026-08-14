@@ -23,9 +23,14 @@ from tools.replay_budget import budget_ok  # noqa: E402
 
 
 def kaggle_executable():
-    local = os.path.join(ROOT, ".venv", "bin", "kaggle")
-    if os.path.isfile(local):
-        return local
+    candidates = (
+        os.path.join(ROOT, ".venv", "bin", "kaggle"),
+        os.path.join(ROOT, ".venv", "Scripts", "kaggle.exe"),
+        os.path.join(ROOT, ".venv", "Scripts", "kaggle"),
+    )
+    for local in candidates:
+        if os.path.isfile(local):
+            return local
     found = shutil.which("kaggle")
     if not found:
         raise FileNotFoundError("kaggle CLI not found; install it in .venv or PATH")
