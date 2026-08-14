@@ -1,15 +1,15 @@
 # Kaggriculture Research Index
 
-> 状态快照：2026-08-14 Asia/Shanghai。本文是当前研究索引，不是机制真理；所有数字必须回到 `replay_catalog/`、`src/agent/experiments/results/` 或提交 artifact 审计。
+> 状态快照：以最近一次 CLI 查询为准（Asia/Shanghai）。本文是当前研究索引，不是机制真理；所有数字必须回到 `replay_catalog/`、`src/agent/experiments/results/` 或提交 artifact 审计。
 
 ## 1. 当前状态
 
 | 项目 | 当前事实 | 证据/边界 |
 |---|---|---|
-| 生产候选 | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat cap 50、melon early cap 15、strawberry cap 34；routing=`hungarian`；其余研究层 OFF | `src/agent/params/strategy.json`；线上包 BUILD_ID `0.1+t068924b.07ad3a03.8b39324d.c1660af2.edf789dc` |
-| 最新提交 | `55498624`，Distilled v1；artifact 构建于 commit `3382e86`，其后至 `e09cdc2` 的 `main.py/src` 无差异；2026-08-14 20:14 CST publicScore=`926.1` | 已运行约 7 小时、42 场真实匹配；仍低于长期运行的 `55475353=931.4`，保持 challenger，不晋级 |
-| 线上安全 | 今日额度查询为 `numToday=1,numAllowedNow=4`；不得为了“用满额度”提交 | `.venv/bin/kaggle competitions submission-limits kaggriculture --json` |
-| 近期线上锚点 | `55475353` 三象限长窗口稳定在 900+，当前 `931.4`；`55498624=926.1`，`55476302=868.8` | `55475353` 继续作为 champion；当前 latest-2 是 `{55498624,55476302}`，下一次线上动作应优先重提 champion 恢复安全槽 |
+| 生产候选 | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat cap 50、melon early cap 15、strawberry cap 34；routing=`hungarian`；其余研究层 OFF | `src/agent/params/strategy.json`；当前源码 BUILD_ID `0.1+f3040ec.07ad3a03.8b39324d.c1660af2.edf789dc` |
+| 最新提交 | `55498624`，Distilled v1；artifact 构建于 commit `3382e86`，其后至 `e09cdc2` 的 `main.py/src` 无差异；最近 CLI 快照 publicScore=`915.3` | 已运行约 7 小时、42 场真实匹配；低于长期运行的 `55475353=931.4`，保持 challenger，不晋级 |
+| 线上安全 | 最近 CLI 查询为 `numToday=1,numTotal=18,numAllowedNow=4`；不得为了“用满额度”提交 | `.venv/bin/kaggle competitions submission-limits kaggriculture --json` |
+| 近期线上锚点 | `55475353` 三象限长窗口稳定在 900+，当前 `931.4`；`55498624=915.3`，`55476302=866.5` | 当前 latest-2 是 `{55498624,55476302}`，不含冻结 champion；下一次线上动作必须优先恢复 `55475353` 安全槽。本轮未授权、未执行 challenger 上传 |
 | 榜首差距 | 当前榜首约 `3245.0`，我方 champion `931.4` | 约 3.5 倍 BT 分差说明仅靠 cap/清算微调不足以夺冠；研究目标必须回到强对手胜率与生产吞吐，而非单局余额 |
 | 代码质量 | 首次全量回归为 `436 passed / 8 failed`：7 项是 distilled-v1 后 stale golden，1 项 import 性能抖动；修复后为 `444 passed`；submission market audit 后为 445；文档 ownership / parser / schema / scheduler 合约覆盖后为 **`504 passed`**。`BOUNDARY SCAN OK`，smoke720=`127065/3000`、714 个非空动作、双方 DONE | `444→445→504` 主要来自明确新增测试，不是未知漂移或策略改善；提交前仍须重跑完整验收 |
 
