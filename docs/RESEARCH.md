@@ -7,9 +7,9 @@
 | 项目 | 当前事实 | 证据/边界 |
 |---|---|---|
 | 生产候选 | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat cap 50、melon early cap 15、strawberry cap 34；routing=`hungarian`；opening book 保持开启；其余研究层 OFF | `src/agent/params/strategy.json`；本轮只增加可回退的离线 opening-book 开关，未改变线上 artifact |
-| 最新提交 | `55498624`，Distilled v1；artifact 构建于 commit `3382e86`，其后至 `e09cdc2` 的 `main.py/src` 无差异；最近 CLI 快照 publicScore=`906.1` | 已运行约 7 小时、42 场真实匹配；低于长期运行的 `55475353=931.4`，保持 challenger，不晋级 |
-| 线上安全 | 最近 CLI 查询为 `numToday=1,numTotal=18,numAllowedNow=4`；不得为了“用满额度”提交 | `.venv/bin/kaggle competitions submission-limits kaggriculture --json` |
-| 近期线上锚点 | `55475353` 三象限长窗口稳定在 900+，当前 `931.4`；`55498624=906.1`，`55476302=870.6` | 当前 latest-2 是 `{55498624,55476302}`，不含冻结 champion；下一次线上动作必须优先恢复 `55475353` 安全槽。本轮未授权、未执行 challenger 上传 |
+| 最新提交 | `55514254`，从冻结 champion commit `6ad08fe` 重建并重提，仅用于恢复安全槽；上传时间 `2026-08-14T22:03:24.040000Z`，当前状态 `PENDING` | 不是 challenger；包审计通过，BUILD_ID=`0.1+tce47316.07ad3a03.8b39324d.c1660af2.60e63047`；`docs/SUBMISSIONS.md` 记录实际 gzip SHA-256 与历史 champion 内容 lineage |
+| 线上安全 | 即时 CLI 查询为 `numToday=2,numTotal=19,numAllowedNow=3`；latest-2 已含待验证的冻结 champion artifact；`earliest_review_at=2026-08-15T00:03:24Z` | 上传后进入强制 `WAITING_FOR_CONVERGENCE`；在等待窗口内不得开发、下载 replay、分析分钟级分数或新提交 |
+| 近期线上锚点 | 冻结 champion `55475353=931.4`；challenger `55498624=906.1`；旧 joint `55476302=881.1` | 即时 latest-2 为 `{55514254,55498624}`；恢复动作已完成，下一步只能等待收敛，不能把 pending 分数当作线上结论 |
 | 榜首差距 | 当前榜首约 `3245.0`，我方 champion `931.4` | 约 3.5 倍 BT 分差说明仅靠 cap/清算微调不足以夺冠；研究目标必须回到强对手胜率与生产吞吐，而非单局余额 |
 | 代码质量 | 当前全量回归 **`524 passed`**；`BOUNDARY SCAN OK`，smoke720=`127065/3000`、714 个非空动作、双方 DONE；性能基线 step0/normal/day-boundary 全通过，PACKAGE OK、入口 `agent/2` | `521→524` 包含 SCH-005 共享 pickup budget 实验路径覆盖；不是策略晋级证据；线上 artifact 未改变 |
 
