@@ -73,6 +73,19 @@ imported_candidate = wg.imported_candidate
 BASE_OVERRIDES = {"max_paid_land": 2}  # 3-quadrant regime (Point #1 verdict)
 
 
+def _reset_opponent(opp):
+    reset = getattr(opp, "reset", None)
+    if callable(reset):
+        reset()
+
+
+def _close_opponents(opponents):
+    for _, opp, _ in opponents:
+        close = getattr(opp, "close", None)
+        if callable(close):
+            close()
+
+
 def live_pool():
     """Parse top-live episode replays into (episode_id, seed, steps) tuples."""
     out = []
@@ -136,6 +149,7 @@ def run_gate_for(mode, opponents, seeds, combo, baseline=None,
                 for cand_first in (True, False):
                     set_run_mode(RunMode.LOCAL_DEV)
                     reset_sessions()
+                    _reset_opponent(opp)
                     cr, orr, st = run_game(opp, seed, cand_first,
                                           imported_candidate)
                     games.append((f"{label}-s{seed}", cr, orr, st))
@@ -260,64 +274,71 @@ def main():
 
     opponents = build_opponents(args.mode, seeds, args.file_opponent,
                                 args.max_live)
-    print(f"opponent field: {len(opponents)} opponents")
+    try:
+        print(f"opponent field: {len(opponents)} opponents")
 
-    # Baseline = current production (no combo override).
-    baseline_stats = run_gate_for(args.mode, opponents, seeds, None,
-                                  layer=args.layer)
-    baseline = {"mean_reward": baseline_stats["mean_reward"],
-                "min_reward": baseline_stats["min_reward"]}
-    print(f"BASELINE verdict={baseline_stats['verdict']} "
-          f"paired={baseline_stats['paired_score']:.3f} "
-          f"mean={baseline_stats['mean_reward']:.1f} "
-          f"min={baseline_stats['min_reward']:.1f}")
+        # Baseline = current production (no combo override).
+        baseline_stats = run_gate_for(args.mode, opponents, seeds, None,
+                                      layer=args.layer)
+        baseline = {"mean_reward": baseline_stats["mean_reward"],
+                    "min_reward": baseline_stats["min_reward"]}
+        print(f"BASELINE verdict={baseline_stats['verdict']} "
+              f"paired={baseline_stats['paired_score']:.3f} "
+              f"mean={baseline_stats['mean_reward']:.1f} "
+              f"min={baseline_stats['min_reward']:.1f}")
 
-    rows = []
-    for r in top:
-        combo = r["combo"]
-        stats = run_gate_for(args.mode, opponents, seeds, combo, baseline,
-                             layer=args.layer)
-        entry = {"combo": combo,
-                 "search_mean": r["mean"], "search_min": r["min"],
-                 **stats}
-        rows.append(entry)
-        print(f"  combo={combo} -> {stats['verdict']} "
-              f"paired={stats['paired_score']:.3f} "
-              f"ci=[{stats['ci_low']:.3f},{stats['ci_high']:.3f}] "
-              f"mean={stats['mean_reward']:.1f} min={stats['min_reward']:.1f}")
+        rows = []
+        for r in top:
+            combo = r["combo"]
+            stats = run_gate_for(args.mode, opponents, seeds, combo, baseline,
+                                 layer=args.layer)
+            entry = {"combo": combo,
+                     "search_mean": r["mean"], "search_min": r["min"],
+                     **stats}
+            rows.append(entry)
+            print(f"  combo={combo} -> {stats['verdict']} "
+                  f"paired={stats['paired_score']:.3f} "
+                  f"ci=[{stats['ci_low']:.3f},{stats['ci_high']:.3f}] "
+                  f"mean={stats['mean_reward']:.1f} "
+                  f"min={stats['min_reward']:.1f}")
 
-    # Rank: STRICTLY_BETTER first by paired_score, then by search mean.
-    def rank_key(e):
-        sb = 1 if e["verdict"] == "STRICTLY_BETTER" else 0
-        return (sb, e["paired_score"], e["search_mean"])
+        # Rank: STRICTLY_BETTER first by paired_score, then by search mean.
+        def rank_key(e):
+            sb = 1 if e["verdict"] == "STRICTLY_BETTER" else 0
+            return (sb, e["paired_score"], e["search_mean"])
 
-    rows.sort(key=rank_key, reverse=True)
+        rows.sort(key=rank_key, reverse=True)
 
-    best = next((e for e in rows if e["verdict"] == "STRICTLY_BETTER"), None)
-    out_report = {
-        "mode": args.mode,
-        "layer": args.layer,
-        "seeds": seeds,
-        "file_opponent": args.file_opponent,
-        "baseline": baseline_stats,
-        "n_survivors_checked": len(rows),
-        "n_strictly_better": sum(1 for e in rows
-                                 if e["verdict"] == "STRICTLY_BETTER"),
-        "ranked": rows,
-        "best_combo": best["combo"] if best else None,
-    }
-    os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
-    with open(args.output, "w") as f:
-        json.dump(out_report, f, indent=2)
-    if best:
-        with open(args.best_json, "w") as f:
-            json.dump({"combo": best["combo"],
-                       "verdict": best["verdict"],
-                       "paired_score": best["paired_score"],
-                       "mode": args.mode}, f, indent=2)
-    print(f"\nwrote {args.output}")
-    print(f"wrote {args.best_json}" if best else "no STRICTLY_BETTER survivor")
-    print("BEST_COMBO=" + json.dumps(best["combo"] if best else None))
+        best = next((e for e in rows
+                     if e["verdict"] == "STRICTLY_BETTER"), None)
+        out_report = {
+            "mode": args.mode,
+            "layer": args.layer,
+            "seeds": seeds,
+            "file_opponent": args.file_opponent,
+            "baseline": baseline_stats,
+            "n_survivors_checked": len(rows),
+            "n_strictly_better": sum(1 for e in rows
+                                     if e["verdict"] == "STRICTLY_BETTER"),
+            "ranked": rows,
+            "best_combo": best["combo"] if best else None,
+        }
+        os.makedirs(os.path.dirname(os.path.abspath(args.output)),
+                    exist_ok=True)
+        with open(args.output, "w") as f:
+            json.dump(out_report, f, indent=2)
+        if best:
+            with open(args.best_json, "w") as f:
+                json.dump({"combo": best["combo"],
+                           "verdict": best["verdict"],
+                           "paired_score": best["paired_score"],
+                           "mode": args.mode}, f, indent=2)
+        print(f"\nwrote {args.output}")
+        print(f"wrote {args.best_json}" if best
+              else "no STRICTLY_BETTER survivor")
+        print("BEST_COMBO=" + json.dumps(best["combo"] if best else None))
+    finally:
+        _close_opponents(opponents)
     return 0
 
 
