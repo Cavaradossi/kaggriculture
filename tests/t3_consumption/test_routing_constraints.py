@@ -154,6 +154,20 @@ def test_colocated_units_do_not_duplicate_an_in_place_harvest():
     assert sum(action == ["HARVEST"] for action in actions) == 1
 
 
+def test_sch001_empty_or_missing_plan_returns_pass_per_unit():
+    state = _state([{}, {}])
+    state.farm["farmer"] = [0, 0]
+    state.farm["hands"] = [[0, 1], [1, 0]]
+    state.farm["tiles"][0][0] = {
+        "kind": "PLANT", "crop": "WHEAT", "planted_day": 0,
+        "yield_units": 4, "watered_today": True,
+        "consecutive_unwatered": 0,
+    }
+
+    assert build_turn_actions(state, {}) == [["PASS"], ["PASS"], ["PASS"]]
+    assert build_turn_actions(state, None) == [["PASS"], ["PASS"], ["PASS"]]
+
+
 def test_herd_expansion_builds_multiple_structures_when_below_target():
     """Multiple hands may commit animal structures in the SAME turn (no 1/turn cap).
 

@@ -197,7 +197,7 @@
 
 | ID | Corner case | Oracle | 证据 |
 |---|---|---|---|
-| `SCH-001` | 候选/计划/任务图为空 | 合法 PASS，不异常。 | 【证据: design（agent 调度；待 agent 测试）】 |
+| `SCH-001` | 候选/计划/任务图为空 | 合法 PASS，不异常。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py::test_sch001_empty_or_missing_plan_returns_pass_per_unit`（空 dict/None plan 均按公开单位数返回 PASS，不隐式执行成熟作物任务）】 |
 | `SCH-002` | 同一单位多个同 deadline 任务 | 稳定确定性排序；资源只消耗一次。 | 【证据: design（agent 调度；待 agent 测试）】 |
 | `SCH-003` | 单位路径被 weed、结构或新锁地状态破坏 | 局部修复或 PASS，不发不可达动作。 | 【证据: design（agent 调度；待 agent 测试）】 |
 | `SCH-004` | 新种后剩余动作不足以 WATER | 取消 PLANT，而不是种下后死亡。 | 【证据: design（agent 调度；结合 source :747-763 未浇变 weed 的官方 environment事实）】 |

@@ -770,10 +770,12 @@ def build_turn_actions(state, plan, routing_mode=None):
     greedy-nearest, and without it all 9 actors converge on the same tile every
     turn and the crew does one farmer's worth of work.
     """
+    units = state.unit_positions()
+    if not isinstance(plan, dict) or not plan:
+        return [["PASS"] for _pos in units]
     claimed = set()
     acted = set()
     budget = _plant_budget(state)
-    units = state.unit_positions()
     placed = max(1, _placed_animal_count(state))
     configured_pickup_batch = plan.get("feed_pickup_batch")
     pickup_batch = (int(configured_pickup_batch)
