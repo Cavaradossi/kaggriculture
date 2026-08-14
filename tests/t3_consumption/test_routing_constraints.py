@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from src.agent.routing import (greedy_assignment, hungarian_assignment,
                                unit_home_quadrant, zone_assignment)
 from src.agent.scheduler_turn import (_plant_budget, _routing_tasks,
-                                      build_turn_actions)
+                                      _sort_tasks, build_turn_actions)
 from src.agent.market_planner import _cohort_sell_cap
 from src.agent.state_parser import GameState
 from src.agent import strategy
@@ -166,6 +166,18 @@ def test_sch001_empty_or_missing_plan_returns_pass_per_unit():
 
     assert build_turn_actions(state, {}) == [["PASS"], ["PASS"], ["PASS"]]
     assert build_turn_actions(state, None) == [["PASS"], ["PASS"], ["PASS"]]
+
+
+def test_sch002_same_rank_tasks_keep_stable_insertion_order():
+    tasks = [
+        {"target": (3, 3), "rank": 1, "bias": 0, "seq": 2, "kind": "late"},
+        {"target": (1, 1), "rank": 1, "bias": 0, "seq": 1, "kind": "middle"},
+        {"target": (2, 2), "rank": 1, "bias": 0, "seq": 0, "kind": "early"},
+    ]
+
+    sorted_tasks = _sort_tasks(tasks)
+
+    assert [task["kind"] for task in sorted_tasks] == ["early", "middle", "late"]
 
 
 def test_herd_expansion_builds_multiple_structures_when_below_target():

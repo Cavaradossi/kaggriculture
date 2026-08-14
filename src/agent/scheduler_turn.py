@@ -599,13 +599,16 @@ def _routing_tasks(state, plan, budget, behavior=None):
     units = state.unit_positions()
     all_units = set(range(len(units)))
     under_cap = _under_planted_capacity(state, plan, budget)
+    seq = 0
 
     def add(target, rank, kind, compatible=None, bias=0):
+        nonlocal seq
         compatible = all_units if compatible is None else set(compatible)
         if compatible:
             tasks.append({"target": target, "rank": rank, "kind": kind,
-                          "bias": int(bias),
+                          "bias": int(bias), "seq": seq,
                           "compatible": compatible})
+            seq += 1
 
     free = []
     needs_fert_pickup = False
@@ -735,7 +738,7 @@ def _routing_tasks(state, plan, budget, behavior=None):
                       if state.farmer_inventory(index).get(species, 0) <= 0]
         for pos in shed_targets:
             add(pos, 1, "pickup_" + species.lower(), compatible)
-    return tasks
+    return _sort_tasks(tasks)
 
 
 def _behavior_context(state):
@@ -761,6 +764,10 @@ def _behavior_context(state):
         and herd >= int(p.get("large_herd_threshold", 12)),
         "herd": herd,
     }
+
+
+def _sort_tasks(tasks):
+    return sorted(tasks, key=lambda task: int(task.get("seq", 0)))
 
 
 def build_turn_actions(state, plan, routing_mode=None):
@@ -797,10 +804,11 @@ def build_turn_actions(state, plan, routing_mode=None):
             "zone_penalty": int(rp.get("zone_penalty", 6)),
             "shed_penalty": int(rp.get("shed_penalty", 4)),
         }
+    ordered_tasks = _sort_tasks(tasks)
     assignment = ([None] * len(units) if mode == "legacy"
-                  else assign(units, tasks, mode, zone_params))
+                  else assign(units, ordered_tasks, mode, zone_params))
     return [_unit_action(pos, state, plan, claimed, budget, idx,
-                         tasks[assignment[idx]] if assignment[idx] is not None else None,
+                         ordered_tasks[assignment[idx]] if assignment[idx] is not None else None,
                          acted, pickup_batch, behavior)
             for idx, pos in enumerate(units)]
 
