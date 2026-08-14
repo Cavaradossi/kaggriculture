@@ -1,0 +1,96 @@
+# Kaggriculture repository contract
+
+This file is the timeless bootstrap contract for humans and coding agents. Keep it independent of dates, rankings, submission IDs, scores, active campaigns, and current strategy choices. Mutable state belongs in the documents named below.
+
+## Evidence order
+
+When sources disagree, investigate instead of copying the most convenient claim:
+
+1. Pinned executable environment behavior and focused deterministic tests.
+2. Pinned environment source and repository code/configuration.
+3. Audited replay/catalog evidence with explicit provenance and time scope.
+4. Competition documentation and staff statements.
+5. Repository narrative documents and external analysis.
+
+Replay correlation is not counterfactual value. Public leaderboard score is a dynamic external observation, not a mechanism proof. Documents are maintained models, not authority over executable behavior.
+
+## Bootstrap reading order
+
+1. Read this file completely.
+2. Read `docs/COMPETITION_OVERVIEW.md` sections 1 and 3 for the task and scoring frame.
+3. Read `docs/RESEARCH.md` sections 1 and 2 for current state and active conclusions.
+4. Read only the relevant sections of `docs/BLUEPRINT.md`, `docs/MODELING.md`, and `docs/TESTING.md` for the requested change.
+5. Search `docs/EXPERIMENT_HISTORY.md` by experiment ID, commit, submission ID, or hypothesis. Do not read it front-to-back and do not treat archived decisions as current authorization.
+
+Before changing behavior, inspect Git status and recent commits, identify the production configuration from code and `src/agent/params/strategy.json`, and verify that narrative claims still match the implementation. Before replay conclusions, audit the relevant catalog. Before an online action, query current submission state and limits; never infer them from prose.
+
+## Document ownership
+
+- `docs/COMPETITION_OVERVIEW.md`: stable rules, environment facts, and scoring semantics.
+- `docs/MODELING.md`: mechanisms, mathematical models, evidence boundaries, and durable conclusions.
+- `docs/BLUEPRINT.md`: current implementation contracts, dependencies, gates, and readiness.
+- `docs/RESEARCH.md`: the only current, dated research-state index: hypothesis, preregistration, evidence, decision, and next question.
+- `docs/EXPERIMENT_HISTORY.md`: append-only archive. Completed campaigns and superseded reports live here.
+- `docs/SUBMISSIONS.md`: one ledger row per actual submission plus schema notes only.
+- `docs/REPLAY_GOVERNANCE.md`: replay provenance, retention, synchronization, and audit rules only.
+- `docs/PERSPECTIVES_ANALYSIS.md`: hypothesis generator; it does not authorize implementation or promotion.
+- `docs/TESTING.md` and `docs/SUBMIT_CHECKLIST.md`: verification and release contracts.
+- `replay_catalog/` and `src/agent/experiments/results/`: auditable evidence, not narrative truth.
+
+Do not create dated takeover, audit, gap, status, or review documents. If a genuinely new document is required, first define its owner, single responsibility, update trigger, lifecycle, relationship to existing sources, and retirement condition in `docs/BLUEPRINT.md`.
+
+## Repository map
+
+- `main.py` is the submission entry point.
+- `src/agent/` contains the online policy pipeline; `src/agent/params/` contains production configuration.
+- `src/agent/ledger/` is the single source for economic/accounting derivations.
+- `tools/` is offline-only evaluation, replay, packaging, and audit tooling.
+- `tests/t0_*` through `tests/t6_*` are the layered verification suite.
+- `replay/` is gitignored raw data; `replay_catalog/` contains tracked manifests and derived evidence.
+
+## Non-negotiable runtime rules
+
+1. The package exposes `agent()` through root `main.py`; no absolute paths or sidecar dependencies.
+2. Respect the per-turn and total overage budgets. No online search, MCTS, model fitting, or large-model inference.
+3. ONLINE code contains no assertions as control flow; on unexpected input, return a schema-valid safe fallback.
+4. NW starts unlocked; paid quadrants follow the engine's frozen land order. Do not infer land semantics from informal names.
+5. Production parameters may consume only provenance-qualified values. `provisional` values are research-only.
+6. When a capability becomes verified, rebuild dependent ledger rows before allowing production consumption.
+7. Online code must not read credentials, access the network, write files, or depend on dev-only environment variables.
+8. Opponent estimates and learned values remain observation/experiment inputs until a preregistered closed-loop gate promotes a consumer.
+
+## Change and experiment discipline
+
+- Preserve unrelated user changes. Never rewrite pushed history or force-push unless explicitly requested.
+- One experiment should produce one logical milestone: preregistration, implementation, result artifacts, decision, and documentation update.
+- Production defaults remain unchanged when an experiment fails. OFF-path experimental hooks must also prove no-op behavior.
+- Train, validation, and holdout must be preregistered and disjoint. Do not inspect holdout to tune thresholds.
+- Open-loop replay is suitable for calibration and stress tests, not paired win-rate claims.
+- A new submission requires the repository's strict paired gate, zero crash/illegal actions, performance compliance, package audit, and a frozen recoverable champion in the latest-two policy.
+- After upload, wait for a meaningful multi-hour window and enough public matches. Do not rotate submissions on minute-scale score movement.
+- Credentials and raw replay never enter Git. Remote experiment branches may push reproducible code, manifests, derived results, and documentation.
+
+## Verification
+
+Run checks proportionate to the change. Submission-affecting changes require the full release set:
+
+```bash
+pytest -q
+python tools/boundary_scan.py
+python tools/smoke720.py
+python tools/print_build_id.py
+python tools/run_episode.py --p0 <agent-a> --p1 <agent-b> --seed <seed>
+python tools/package.py
+```
+
+Before submission or replay analysis, audit the relevant `replay_catalog/*.json` using the repository replay tools. Read `docs/TESTING.md` before changing mechanism parsing, state, fallback, scheduling, market behavior, or packaging boundaries.
+
+## Recording outcomes
+
+- Update `docs/RESEARCH.md` while a question is current; include evidence paths and time scope.
+- Update `docs/MODELING.md` only when a durable mechanism, evidence boundary, or strategic conclusion changes.
+- Update `docs/BLUEPRINT.md` only when an implementation contract, dependency, gate, or readiness state changes.
+- Add one row to `docs/SUBMISSIONS.md` only after an actual upload.
+- Archive completed campaign detail in `docs/EXPERIMENT_HISTORY.md`; do not duplicate it across current documents.
+
+At handoff, leave the worktree understandable: current conclusions aligned with code, validation recorded, relevant changes committed, and any required remote synchronization command stated for the user to run.

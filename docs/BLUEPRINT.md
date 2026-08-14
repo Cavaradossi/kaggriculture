@@ -7,6 +7,7 @@
 
 ## 0. 文档治理 v2（2026-08-14）
 
+- 根目录 `AGENTS.md` 是不含日期、排名、提交 ID、动态分数和当前策略判断的稳定 bootstrap / 接管契约；coding agent 必须先读它。动态接管状态只写 `RESEARCH.md`，因此不再建立 `TAKEOVER*.md` 或复制型 master prompt。
 - `COMPETITION_OVERVIEW.md`：稳定赛事事实；`MODELING.md`：机制模型、证据边界与长期结论；本文件：当前实施契约、依赖、门禁和迁移说明。
 - `RESEARCH.md`：唯一的当前研究索引，承接 hypothesis → preregistration → experiment → evidence → decision；原始 JSON 仍在 `replay_catalog/`，不在文档中复制大表。
 - `PERSPECTIVES_ANALYSIS.md`：多专家假设生成器，只提出可证伪方向，不记录提交或宣称结论。
@@ -285,7 +286,7 @@ tests/
 
 ## 11. 运维最小集
 
-- `AGENTS.md`（≤200 行约束卡）：仓库地图；不可违反条款（提交边界、预算、fallback、坐标系、SOURCE、capability、**禁消费 provisional 配额**、**CAP verified 后须重建账本行**）；六命令；按改动类型的必读索引；实验记录要求；涉及机制/状态/fallback/市场分支时强制读取 `TESTING.md`。
+- 根目录 `AGENTS.md`（≤200 行稳定 bootstrap）：仓库地图、接管读取顺序、文档 ownership、不可违反条款、六命令和记录规则；不得写入任何时点状态。当前事实只从代码、`RESEARCH.md`、`SUBMISSIONS.md` 和经审计 catalog 获取。
 - `SUBMISSIONS.md` 台账：date / kaggle id / tag / git+config+caps+env / pool hash / 摘要 / 本地指标 / **已知回归** / 线上状态。
 - tag 约定：`sub/YYYY-MM-DD-a`（普通提交，按时间顺序，全部可用）、`baseline/vX.Y`、`bt/1`、`bt/2`（**Bradley-Terry 入围提交** = 进入终评的末两次；用"角色"代替 `final` 语义，避免过早宣称终局，也契合"回滚 = 重提旧 tag"）；**回滚 = 重提旧 tag**（非 git revert，线上跟踪最近 2 个 submission）。
 - `SUBMIT_CHECKLIST`：BUILD_ID 打印 / `TESTING.md` 提交强制集通过 / 边界扫描通过 / 720 满 / 0 Error / 终局可清算 / 已知回归已记录。
@@ -327,7 +328,7 @@ tests/
 | 范围 | 状态 | 当前事实/剩余项 |
 |---|---|---|
 | E0–E1 环境与机制 | ready | wheel 1.32.6 与源码哈希已 pin；核心 capability 已覆盖，版本变化时必须重验 |
-| E2 运行与封装 | ready-with-gap | 444 tests、BOUNDARY SCAN、720 smoke 与 PACKAGE 链路通过；END-004/005 仍缺独立机制测试 |
+| E2 运行与封装 | ready-with-gap | 449 tests（含 4 项文档 ownership 护栏）、BOUNDARY SCAN、720 smoke 与 PACKAGE 链路通过；END-004/005 仍缺独立机制测试 |
 | E3–E5 生产 | active | 三象限 mixed-herd + Hungarian 为稳定锚；distilled-v1 线上仍未证明优于 `55475353` |
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
