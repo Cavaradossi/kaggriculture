@@ -31,8 +31,8 @@ sides share those caps; the ONLY difference is the conditional override on the
 candidate. This isolates the conditional behavior cleanly (is the IF rule better
 than current production?). The control cell = both sides = current production.
 
-Usage (Cursor / Windows, engine installed):
-  .venv/Scripts/python.exe tools/conditional_winrate_search.py --workers 10
+Usage (any host with kaggle_environments==1.32.6 installed):
+  .venv/bin/python tools/conditional_winrate_search.py --workers 10
   -> writes replay_catalog/references/conditional_p8p9_winrate.json
   -> prints per-candidate verdict; STRICTLY_BETTER = charter distillation candidate
 """
@@ -444,8 +444,8 @@ def main():
                  "gate (fragile-seed regression caps win-rate <0.5); do NOT promote, "
                  "do NOT edit strategy.json, do NOT submit. "
                  ">=1 survivor => that compact conditional IF rule IS the charter "
-                 "distillation artifact; report it for P11c distillation into the "
-                 "planner_behavior / route_zone default params."),
+                 "distillation artifact; synthesize it into the planner_behavior / "
+                 "route_zone default params (three-layer controller per MODELING 3.83)."),
     }
     os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
     with open(args.output, "w", encoding="utf-8") as f:
