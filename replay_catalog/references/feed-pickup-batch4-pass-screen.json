@@ -1,0 +1,128 @@
+{
+  "experiment": "FEED-BATCH-001",
+  "hypothesis": "Changing staged_cap2.feed_pickup_batch from production default 2 to 4 improves PASS throughput without crashes; PASS screen only, not promotion evidence.",
+  "seeds": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "opponent": "pass",
+  "summary": {
+    "default": {
+      "mean": 125877.25,
+      "min": 111187.0,
+      "max": 140467.0,
+      "crashes": 0
+    },
+    "batch4": {
+      "mean": 125513.0,
+      "min": 93687.0,
+      "max": 149043.0,
+      "crashes": 0
+    },
+    "decision": "REJECTED: batch4 regressed PASS mean and min; no validation/holdout promotion."
+  },
+  "rows": [
+    {
+      "variant": "default",
+      "seed": 24,
+      "reward": 140467.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "default",
+      "seed": 25,
+      "reward": 128589.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "default",
+      "seed": 26,
+      "reward": 138266.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "default",
+      "seed": 27,
+      "reward": 130621.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "default",
+      "seed": 28,
+      "reward": 120447.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "default",
+      "seed": 29,
+      "reward": 111187.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "default",
+      "seed": 30,
+      "reward": 114844.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "default",
+      "seed": 31,
+      "reward": 122597.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "batch4",
+      "seed": 24,
+      "reward": 131190.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "batch4",
+      "seed": 25,
+      "reward": 112691.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "batch4",
+      "seed": 26,
+      "reward": 143533.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "batch4",
+      "seed": 27,
+      "reward": 108693.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "batch4",
+      "seed": 28,
+      "reward": 149043.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "batch4",
+      "seed": 29,
+      "reward": 131614.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "batch4",
+      "seed": 30,
+      "reward": 93687.0,
+      "status": "DONE"
+    },
+    {
+      "variant": "batch4",
+      "seed": 31,
+      "reward": 133653.0,
+      "status": "DONE"
+    }
+  ]
+}

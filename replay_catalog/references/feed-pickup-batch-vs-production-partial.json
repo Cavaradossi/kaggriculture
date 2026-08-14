@@ -1,0 +1,37 @@
+{
+  "experiment": "FEED-BATCH-001",
+  "hypothesis": "Changing staged_cap2.feed_pickup_batch away from production default 2 improves paired performance against the current production policy.",
+  "status": "ABORTED_AFTER_NEGATIVE_EVIDENCE",
+  "reason": "File-mode isolated self-comparison exceeded the interactive time budget while evaluating batch4. Completed batch1 and batch3 both failed strict promotion checks, so no production change was eligible. Batch4 was then screened only against PASS in feed-pickup-batch4-pass-screen.json and also regressed mean/min.",
+  "command": ".venv/bin/python tools/stage2_verify.py --search-json /tmp/feed_batch_search.XXXXXX.json --top-k 3 --mode file --file-opponent /Users/minerva/Downloads/Kaggriculture/main.py --seeds 24,25,26,27,28,29,30,31 --output replay_catalog/references/feed-pickup-batch-vs-production-seedcluster.json --best-json /tmp/feed_batch_best.json",
+  "candidate_loader": "in-process current main.agent with strategy.temporary_overrides(layer=staged_cap2)",
+  "opponent_loader": "IsolatedFileAgent(/Users/minerva/Downloads/Kaggriculture/main.py), production default strategy",
+  "seeds": [24, 25, 26, 27, 28, 29, 30, 31],
+  "baseline": {
+    "verdict": "INCONCLUSIVE",
+    "paired": 0.5,
+    "mean": 81364.2,
+    "min": 46402.0
+  },
+  "completed_candidates": [
+    {
+      "feed_pickup_batch": 1,
+      "verdict": "WORSE (mean regressed)",
+      "paired": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.324,
+      "mean": 73518.3,
+      "min": 36678.0
+    },
+    {
+      "feed_pickup_batch": 3,
+      "verdict": "WORSE (mean regressed)",
+      "paired": 0.875,
+      "ci_low": 0.529,
+      "ci_high": 0.978,
+      "mean": 74791.1,
+      "min": 38629.0
+    }
+  ],
+  "decision": "No survivor. Keep production feed_pickup_batch=2; do not read holdout or upload."
+}

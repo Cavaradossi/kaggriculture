@@ -30,6 +30,7 @@
 | Q11 | E7/E8 animal-mix、sell-hold 与 STRAWBERRY/WOOL 报价规则能独立改善 champion | 相对 `6ad08fe` 无独立增益；未读 holdout、未改生产、未上传 | 市场响应线停止，不拉取或合并实现；下一假设回到生产端 | 远端 `codex/windows-market-response-v1@60fbba9` 报告 |
 | Q12 | 终局占用格可代表全局土地利用率、作物结构和单格产值 | 终局快照会遗漏已收获的一次性作物；`55498624` 42 场真实局实际共有 5,990 次 PLANT：WHEAT 3,887、STRAWBERRY 1,441、MELON 630、CARROT 32。Top-live 中 researchstudio/Suda/カワシギ平均 PLANT 约 `180/199/193`，平均峰值作物约 `63/62/65`，并非“近纯动物” | 废弃“57% 利用率”“100% 草莓”“纯 COW 引擎”和终局余额/终局格数比；改用时间积分占用、分品 PLANT/HARVEST、真实流量和配对胜率 | submission/top-live catalog 与 raw replay actions；Top-live 是小型选择样本，只作差距线索 |
 | Q13 | `day_indexed_ledger["route"]` 可作为真实路线估计 | `ledger/timeline.py` 当前返回 `route_bounds(0, 1)` 占位值；热路径未消费 | 禁止实验读取该字段；若启用必须先接入真实 task/hand 参数并测试 | `src/agent/ledger/timeline.py` |
+| Q14 | `staged_cap2.feed_pickup_batch` 是可独立改善的执行旋钮 | batch=1/3 对隔离加载的当前生产策略自对照均因 mean/min 回退被拒；batch=4 在 PASS seeds 24–31 mean/min 也从 `125877/111187` 回退到 `125513/93687` | 无 survivor；生产保持 batch=2，不读 holdout、不上传 | `feed-pickup-batch-vs-production-partial.json`, `feed-pickup-batch4-pass-screen.json` |
 
 ## 3. 蒸馏路线复盘
 
