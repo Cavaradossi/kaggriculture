@@ -2,7 +2,7 @@
 """Parallel simulator throughput probe -- set the scaling-curve starting point.
 
 Measures full 30-day games/sec as a function of worker count, so we know the
-compute budget for the offline search/distill pipeline (BLUEPRINT 16.19). The
+compute budget for the offline search/distill pipeline (EXPERIMENT_HISTORY 16.19). The
 endgame-solve prototype (16.19.4.1) showed the endgame lever is tiny, so the
 "force" compute should go to MIDGAME strategic search; this probe tells us how
 many games we can screen per hour of machine time.

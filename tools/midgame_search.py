@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Midgame strategic search (BLUEPRINT 16.19.3 / 16.19.4 step 3).
+"""Midgame strategic search (EXPERIMENT_HISTORY 16.19.3 / 16.19.4 step 3).
 
 Searches crop mix / herd / land timing / crew -- not raw (x,y,action).
 Combos are injected in memory via strategy.temporary_overrides.

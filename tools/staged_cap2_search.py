@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P9 Gate-B search over the JOINT STRATEGIC OPTION (BLUEPRINT §16.19.17).
+"""P9 Gate-B search over the JOINT STRATEGIC OPTION (EXPERIMENT_HISTORY §16.19.17).
 
 Joint option = staged_cap2 (land timing + crew scaling + animal ramp) ACTIVATED
 TOGETHER WITH ROUTE-ZONE-001 (routing_mode "zone"). In production
@@ -317,7 +317,7 @@ def main():
         "n_combos": len(ranked),
         "grid": "p9",
         "note": (
-            "P9 joint strategic-option Gate-B search (BLUEPRINT §16.19.17). "
+            "P9 joint strategic-option Gate-B search (EXPERIMENT_HISTORY §16.19.17). "
             "Activates ROUTE-ZONE-001 (routing='zone'; production is 'hungarian' "
             "so route_zone is dormant) jointly with staged_cap2 land/crew/cohort "
             "timing. staged_cap2 is ALREADY ON in production strategy.json -- the "

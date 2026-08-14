@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P11 Gate-C distillation verification (BLUEPRINT §16.19.21).
+"""P11 Gate-C distillation verification (EXPERIMENT_HISTORY §16.19.21).
 
 Purpose
 -------
@@ -245,7 +245,7 @@ def main():
     print("VERDICT=%s" % verdict)
 
     out = {
-        "gate": "Gate C: distilled default vs old champion, win-rate, ci_low>0.5 (BLUEPRINT 16.19.21)",
+        "gate": "Gate C: distilled default vs old champion, win-rate, ci_low>0.5 (EXPERIMENT_HISTORY 16.19.21)",
         "champion_caps": CHAMPION_CAPS,
         "distilled_caps": {"wheat_full_cap": args.wheat, "melon_early_cap": args.melon,
                             "strawberry_pre_cap": args.straw, "strawberry_open_cap": args.straw,

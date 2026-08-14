@@ -491,7 +491,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "animal_mix": animal_mix,
         "opening_book": FERTILIZER_BOOTSTRAP["opening_book"] if bootstrap_animals else None,
     }
-    # P5 (post-P4, BLUEPRINT 16.19.10): the 3 graph-mined divergences are REAL
+    # P5 (post-P4, EXPERIMENT_HISTORY 16.19.10): the 3 graph-mined divergences are REAL
     # (state-controlled re-mine 6/6 persist), but the cause is day-level planner
     # resource allocation, not turn-scheduler task rank. So these corrections are
     # planner-authored flags consumed by scheduler_turn.py -- the DEFAULT (layer
@@ -543,7 +543,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
                     plan[_prio].remove("WHEAT")
                     plan[_prio].insert(0, "WHEAT")
             plan["early_wheat_topup"] = True
-        # Axis 3 -- large-herd midgame CONDITIONAL rule (P7, BLUEPRINT 16.19.13):
+        # Axis 3 -- large-herd midgame CONDITIONAL rule (P7, EXPERIMENT_HISTORY 16.19.13):
         # P6 Gate-B proved the OLD unconditional cap-scaling crashed fragile seeds
         # (forced large_herd_redirect=True -> train min ratio 0.8477). Fix: only
         # divert cash-crop expansion / stop FERTILIZER sales when there is REAL

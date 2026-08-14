@@ -147,7 +147,7 @@ PARAM_DEFAULTS = {
         "large_herd_rebalance": False,
         "large_herd_threshold": 12,
     },
-    # P5 (post-P4, BLUEPRINT 16.19.10): the 3 graph-mined divergences are REAL
+    # P5 (post-P4, EXPERIMENT_HISTORY 16.19.10): the 3 graph-mined divergences are REAL
     # (state-controlled re-mine 6/6 persist), but the cause is day-level planner
     # resource allocation, not turn-scheduler task rank (that is why P0's
     # behavioral_search knobs were no-ops). These planner-authored flags are
@@ -185,7 +185,7 @@ PARAM_DEFAULTS = {
     # ROUTE-ZONE-001: cross-turn quadrant zones + shed-entry affinity. OFF by
     # default; promoted only after the pool gate shows reward + work_share
     # improvement WITHOUT a move_share regression (Manhattan drop alone is not
-    # sufficient evidence per BLUEPRINT §16.6).
+    # sufficient evidence per EXPERIMENT_HISTORY §16.6).
     "route_zone": {
         # Extra assignment cost for a task outside the unit's home quadrant.
         # ~ one quadrant crossing; large enough to keep hands in-zone, small

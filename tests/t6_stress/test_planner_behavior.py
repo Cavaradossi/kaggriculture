@@ -1,4 +1,4 @@
-"""P5 planner-layer behavioral knobs (BLUEPRINT §16.19.10 / Cursor handoff P6).
+"""P5 planner-layer behavioral knobs (EXPERIMENT_HISTORY §16.19.10 / Cursor handoff P6).
 
 P4 proved the three policy_graph divergences are REAL (state-controlled re-mine
 6/6 persist), and the cause is day-level planner resource allocation, NOT
@@ -23,7 +23,7 @@ an UNFED animal only ever gets a FEED task, and FEED only fires with WHEAT. The
 route_animal_care axis therefore ALSO forces early_wheat_topup so animals get
 fed -> cared; test_route_animal_care_axis_is_searchable proves this pipeline fires.
 
-P7 (BLUEPRINT 16.19.13) refactors Axis 3 (large_herd_redirect) from the OLD
+P7 (EXPERIMENT_HISTORY 16.19.13) refactors Axis 3 (large_herd_redirect) from the OLD
 unconditional cap-scaling -- which P6 Gate-B showed crashed fragile seeds (train
 min ratio 0.8477) -- into a CONDITIONAL rule gated on uncared animals, scaling the
 diversion proportionally to the uncared share. The two tests below guard that gate

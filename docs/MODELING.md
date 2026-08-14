@@ -252,7 +252,7 @@ $$
 - **`plant_priority` 随 land 数切换**：1-land 维持 `MELON→WHEAT→CARROT→TOMATO→STRAWBERRY`；2+ land 改为 `MELON→STRAWBERRY→CARROT→TOMATO→WHEAT`，使扩张田真正多样化而非被 WHEAT 填充吞没。
 - **`seed_priority` 单独排序现金承诺**：WHEAT 最低 feed/cash-engine 数量先满足；其余预算在 1-land 优先 MELON，在 2+ land 优先 STRAWBERRY/CARROT/TOMATO，防止额外 WHEAT 采购先耗尽扩张田的多样化现金。
 
-> **文档—代码漂移（2026-08-12 接管复核）**：本节数值描述 2026-08-11 状态。当前代码常量为 `ONE_LAND_MELON_CAP=15`（非 26）、`ONE_LAND_WHEAT_BONUS=9`（非 +25/象限）、`ONE_LAND_STRAWBERRY_CAP=18`（FERT-PAIR 后由 12 晋升，非 3）；`planner_day` 中 `CARROT = L1_CROP_CAPS["CARROT"](=4) + buy_land_target*4`（1-land=8、2-land=12）。§8.5 的 `25W/15M/12C/8T/12S` 是历史发布描述，并混用了 2-land 的 CARROT 值。完整登记见 BLUEPRINT §16。
+> **文档—代码漂移（2026-08-12 接管复核）**：本节数值描述 2026-08-11 状态。当前代码常量为 `ONE_LAND_MELON_CAP=15`（非 26）、`ONE_LAND_WHEAT_BONUS=9`（非 +25/象限）、`ONE_LAND_STRAWBERRY_CAP=18`（FERT-PAIR 后由 12 晋升，非 3）；`planner_day` 中 `CARROT = L1_CROP_CAPS["CARROT"](=4) + buy_land_target*4`（1-land=8、2-land=12）。§8.5 的 `25W/15M/12C/8T/12S` 是历史发布描述，并混用了 2-land 的 CARROT 值。完整登记见 EXPERIMENT_HISTORY §16。
 
 最终 cap1/2 配对实验使用 5 seeds、双座位和 reactive cap-1 champion。cap1/cap2 mean reward 为 53,970.4/42,896.0，min 为 34,049/22,163；cap2 峰值作物由 38.4 提高到 55.9，并按 day 8/day 10–11 分阶段买到两块新地，但产出未被路线和销售变现。因此 `ANIMAL_MAX_EXTRA_LAND=1` 仍是生产默认。三局 70k–102k 顶尖 replay 的高分座位均在约 day 6/day 10 达到 3 象限，说明双扩地仍是 reopened 研究方向，而非已被理论否定。类似地，replay 形状的 day5–11 快速扩群与旧 target 直接对打虽平均 +2,066.9，但只有 5/10 胜且最差 −2,673，故当前理论不能把“顶尖时点”直接变成无条件线上规则。structure commitment 修复后的当前 seed0 对 PASS golden 为 69,723，旧 80,825 仅作历史快照。
 
@@ -830,7 +830,7 @@ min `44,858`、0 崩溃，判定 `STRICTLY_BETTER`。对 PASS seed0 为 `101,457
 未解锁则与 18 逐字节相同。18→12 的 vs-PASS mean/min 两段都升（screen +1761/+9400，held-out +2349/+10775），
 但 screen {1,2,9} 与 held-out {17,18} 破 0.98。Held-out H2H vs 生产：4W/7D/1L，Wilson ci_low=0.354，
 mean/min 93879/48636 vs 88477/46268，INCONCLUSIVE，不得晋级。空棚使 structures 始终 ≥14，比较榜首头数须看占用数。
-证据：`replay_catalog/references/herd_lever.json` / `herd_g2_heldout.json` / BLUEPRINT §16.18.1 / §16.19.8。
+证据：`replay_catalog/references/herd_lever.json` / `herd_g2_heldout.json` / EXPERIMENT_HISTORY §16.18.1 / §16.19.8。
 
 ### 8.7 中段静态战略网格（2026-08-13）
 
@@ -840,7 +840,7 @@ mean/min 93879/48636 vs 88477/46268，INCONCLUSIVE，不得晋级。空棚使 st
 `STRICTLY_BETTER=0`。`yarn=12` 仍是唯一 vs-PASS mean 正方向，但不稳健。结论：当前生产静态旋钮已在该邻域
 的稳健门禁下局部最优；蒸馏对象不应是另一组无条件参数，而是 yarn/脆弱局上的条件规则。
 证据：`replay_catalog/references/midgame_search.json` / `midgame_search_heldout.json` /
-`midgame_stage2.json` / `herd_g2_heldout.json` / BLUEPRINT §16.19.7 / §16.19.8。
+`midgame_stage2.json` / `herd_g2_heldout.json` / EXPERIMENT_HISTORY §16.19.7 / §16.19.8。
 
 ### 8.8 图挖掘行为轴（2026-08-13 P1）
 
@@ -849,7 +849,7 @@ held-out 12–23 vs PASS：`open_care` 与 `early_wheat_procure` 在全部阈值
 逐字节相同（null：CARE 任务开局不入队；WHEAT 采购只拦截罕见的 in-place COLLECT_FERTILIZER）。
 `large_herd_rebalance` 12/12 seed 都动了（G1 成立）但 mean 回退且两段 `per_seed_ge_0.98=False`
 （thresh=12 train mean/min 129139/105121，held-out 124322/87354）。Gate B 无幸存者，层保持 OFF。
-证据：`replay_catalog/references/behavioral_search.json` / `gate_a_fidelity.json` / BLUEPRINT §16.19.7 / §16.19.9。
+证据：`replay_catalog/references/behavioral_search.json` / `gate_a_fidelity.json` / EXPERIMENT_HISTORY §16.19.7 / §16.19.9。
 
 ## 附录 A：L1 参考策略
 

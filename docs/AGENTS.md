@@ -11,10 +11,11 @@
 ## 文档归属
 - 文档基座只有 `COMPETITION_OVERVIEW.md`（稳定赛事事实）、`MODELING.md`（机制、证据与长期研究结论）和 `BLUEPRINT.md`（实施契约、依赖与验收项）
 - `RESEARCH.md` 是唯一当前研究索引（假设/预注册/实验/证据/决策）；`PERSPECTIVES_ANALYSIS.md` 只生成可证伪假设，不授权实现或晋级
+- `EXPERIMENT_HISTORY.md` 是 append-only 历史档案，保存从 Blueprint 迁出的原 §15/§16；不得把历史结论当当前晋级授权
 - `SUBMISSIONS.md` 只记录版本、实验和线上结果；`REPLAY_GOVERNANCE.md` 只定义 replay 来源、快照、留存与审计；`TESTING.md` / `SUBMIT_CHECKLIST.md` 只定义验证契约
 - `replay_catalog/` 与 `src/agent/experiments/results/` 是可再生、可审计证据，不是叙事文档
 - 禁止新增日期型 takeover/gap/review 临时报告。确需新文档时，必须先在 `BLUEPRINT.md` 定义 owner、单一职责、更新触发、生命周期、与现有真源的关系及退役条件
-- 新结论必须同时带证据路径和时间口径；动态榜单/分数不得写成永久事实；`BLUEPRINT §16` 已冻结为历史档案，不再追加实验流水账
+- 新结论必须同时带证据路径和时间口径；动态榜单/分数不得写成永久事实；实验流水只进 `RESEARCH.md`，完成后归档到 `EXPERIMENT_HISTORY.md`
 - 一个实验的 preregistration、实现、结果 JSON 与结论应组成一个逻辑里程碑提交；禁止把同一实验拆成指令、中间输出和复述型 docs-only 微提交
 
 ## 不可违反条款

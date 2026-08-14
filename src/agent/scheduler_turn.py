@@ -240,7 +240,7 @@ def _crop_to_plant(state, plan, budget=None):
     kick in as extra quadrants unlock. Only plants what seeds are actually on
     hand, so a partial morning seed-buy still makes progress.
 
-    D5 (BLUEPRINT §16.2): ``plan["plant_priority"]`` was a dead field -- this
+    D5 (EXPERIMENT_HISTORY §16.2): ``plan["plant_priority"]`` was a dead field -- this
     loop always used the hardcoded ``_CROP_PLANT_PRIORITY``. We now honor it
     when the staged_cap2 bundle is active (the land-aware ordering is what makes
     the expanded board diversify into STRAWBERRY instead of being swallowed by
@@ -745,7 +745,7 @@ def _behavior_context(state):
     cheap dict lookups. Every key is False unless the ``behavioral_search`` layer
     is explicitly enabled via strategy.json / temporary_overrides -- so the
     production default (layer OFF) never enters any override branch and stays
-    byte-identical to the pre-P0 agent. See BLUEPRINT §16.19 / P0 handoff.
+    byte-identical to the pre-P0 agent. See EXPERIMENT_HISTORY §16.19 / P0 handoff.
     """
     p = _strategy.params(_strategy.L_BEHAVIORAL_SEARCH)
     on = _strategy.is_enabled(_strategy.L_BEHAVIORAL_SEARCH)

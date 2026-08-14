@@ -7,9 +7,9 @@
 | 项目 | 当前事实 | 证据/边界 |
 |---|---|---|
 | 生产候选 | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat cap 50、melon early cap 15、strawberry cap 34；routing=`hungarian`；其余研究层 OFF | `src/agent/params/strategy.json`；线上包 BUILD_ID `0.1+t068924b.07ad3a03.8b39324d.c1660af2.edf789dc` |
-| 最新提交 | `55498624`，Distilled v1；artifact 构建于 commit `3382e86`，其后至 `e09cdc2` 的 `main.py/src` 无差异；当前 publicScore `1069.6`（2026-08-14 查询） | 分数尚未满足长窗口收敛条件，禁止据此晋级或回退 |
+| 最新提交 | `55498624`，Distilled v1；artifact 构建于 commit `3382e86`，其后至 `e09cdc2` 的 `main.py/src` 无差异；2026-08-14 15:05 CST publicScore 已回落到 `916.4` | 当前低于长期运行的 `55475353=931.4`；保持 challenger，不晋级、不据此产生新提交 |
 | 线上安全 | 今日额度查询为 `numToday=1,numAllowedNow=4`；不得为了“用满额度”提交 | `.venv/bin/kaggle competitions submission-limits kaggriculture --json` |
-| 近期线上锚点 | `55475353` 三象限长窗口最高；`55476302` 四象限原样重提低约 35 分（上一快照） | `SUBMISSIONS.md`、对应 catalog；不同对手池不能作精确因果估计 |
+| 近期线上锚点 | `55475353` 三象限长窗口稳定在 900+，当前 `931.4`；`55498624=916.4`，`55476302=868.3` | `55475353` 继续作为 champion；不同对手池不能作精确因果估计 |
 | 代码质量 | 首次全量回归为 `436 passed / 8 failed`：7 项是 distilled-v1 后 stale golden，1 项 import 性能抖动；修复 stale oracle 和非确定性墙钟断言后最终 `444 passed`，`BOUNDARY SCAN OK`，smoke720=`127065/3000`、714 个非空动作、双方 DONE | 这是提交前验收遗漏，不得把更新 oracle 或修复 flaky assertion 表述为策略改善 |
 
 ## 2. 研究结论登记
@@ -17,7 +17,8 @@
 | ID | 假设/问题 | 结果 | 决策 | 证据 |
 |---|---|---|---|---|
 | Q1 | 迟到第四象限能稳定提高胜率 | 4 象限 public 长窗口不支持；土地多但回本窗口不足 | 纯 `LAND_4` 不重开 | `replay_catalog/submissions/55475353.json`, `55476302.json` |
-| Q2 | 离线静态参数蒸馏可产生可上线增益 | crop-cap 轴 3/28 过 Gate B，`w50_m15_s34` 过 Gate C，但 `ci_low=0.508` 且选择/复验共用 seeds 0–23 | `55498624` 仅作 challenger，必须等待线上长窗口；补独立 holdout 后才可称稳健 | `gate_c_w50_m15_s34.json`, `crop_mix_p10_search.json` |
+| Q2 | 离线静态参数蒸馏可产生可上线增益 | crop-cap 轴 3/28 过 Gate B，`w50_m15_s34` 过 Gate C，但 `ci_low=0.508` 且选择/复验共用 seeds 0–23；线上由 1069.6 回落至 916.4 | v1 不替换 `55475353`；补独立 holdout 与对手分层后才可称稳健 | `gate_c_w50_m15_s34.json`, `crop_mix_p10_search.json`, `SUBMISSIONS.md` |
+| Q7 | 连胜最后一局附近的动态分数近似该提交峰值 | 用户从多轮提交观察到该形状，`55498624` 当前轨迹与之相容 | 作为停止观察的经验特征；需用 episode 时间序列回测，不当作评分机制事实 | Kaggle submission 动态轨迹，待新增序列审计 |
 | Q3 | 从 replay 图分歧直接蒸馏 IF 规则 | P8/P9 条件轴两套 harness 均 0/11；部分候选胜率高但 min 余额腰斩 | 条件规则轴关闭；不要把相关性当反事实价值 | `conditional_p8p9_winrate*.json` |
 | Q4 | 公开 replay 可直接作为对手策略 oracle | replay 能校准状态、供给和动作形状，但不能识别“对手面对我方新动作会怎样” | 只作 forecast/压力输入；胜率必须用闭环对手矩阵验证 | `REPLAY_GOVERNANCE.md`, `MODELING.md §8.4` |
 | Q5 | 中段路线/任务调度仍是主要差距 | Top-10 与我方 work/move 比例、扩张田变现和后半程任务时序存在差距；Hungarian 已接入但相关 challenger 未稳定晋级 | 优先做日级滚动调度与市场/扩地耦合，不先做端到端模型 | `MODELING.md §8`, `src/agent/routing.py`, routing A/B results |
@@ -61,7 +62,7 @@
 
 ## 6. 维护规则
 
-- 新实验只更新本文对应条目和证据链接；不再向 `BLUEPRINT §16` 追加施工日记。
+- 新实验只更新本文对应条目和证据链接；完成后可归档到 `EXPERIMENT_HISTORY.md`，不再向 Blueprint 追加施工日记。
 - `MODELING.md` 只在机制模型、假设边界或长期排序改变时更新。
 - `SUBMISSIONS.md` 每次实际提交一行；动态分数必须带查询时间和“未收敛/已收敛”状态。
 - 远程机器必须从 commit SHA 构建并回传结果 JSON；实验完成后合并一个逻辑 Git commit，禁止碎片化 docs-only 记录。
@@ -71,4 +72,31 @@
 - 当前集成分支为 `codex/strategy-cluster-research`；`master` 停在旧的 closed-experiment 状态，当前不能作为生产真源。
 - 2026-08-13 之后该分支有 31 个提交，其中多次把同一 P11 实验拆成指令、修订、结果和复述。历史已被远程机器消费，不做 rebase/squash；从本治理提交起执行“一个实验一个里程碑”。
 - 现有 `codex/crop-mix-mid`、`codex/live-recovery-terminal-logistics` 与本地 backup/worktree 保留作历史 fixture，不继续承载新工作。新实验从集成分支短分叉，结束时只合并一个审计完的逻辑提交。
-- GitHub 私有仓只用于同步代码与可再生证据，不提交 `replay/`、`.venv/`、worktree、`dist/` 或密钥。当前 Codex 进程的 SSH `origin` 无法读取本机 key；HTTPS remote 可 fetch，推送时优先使用已验证凭据，不修改用户 SSH 配置。
+- GitHub 私有仓只用于同步代码与可再生证据，不提交 `replay/`、`.venv/`、worktree、`dist/` 或密钥。Codex 不再自行同步远端；需要同步时只向用户给出明确命令，由用户手动执行。
+
+## 8. Windows 自主算力 Campaign
+
+目标不是“一次把所有规划混进生产”，而是用一个 prompt 让 Cursor 无人值守地完成多个**隔离实验 lane**，每条 lane 独立实现、筛选、淘汰，最终最多晋级一个组合。生产默认在最终 holdout 通过前保持不变。
+
+### 8.1 评测先行
+
+- 冻结 champion=`55475353`/commit `6ad08fe` 与 distilled-v1；生成不可重叠的 train/validation/holdout seed manifest。
+- opponent matrix 至少覆盖 champion、distilled-v1、cap1、reactive market bot、glut/withhold bot；开放环 replay 只训练 forecast，不计闭环胜率。
+- train 可反复看；validation 只比较每条 lane 的单一 winner；holdout 只读取一次。搜索规模、停止条件和风险阈值在开跑前写 JSON。
+- 风险门使用 paired win rate + CVaR10 + disaster floor，替代容易被单个宿主/seed 扰动的裸 min；仍要求 0 crash、0 非法动作、p99 合规。
+
+### 8.2 三条隔离 Lane
+
+1. **调度 lane**：日级 deadline-aware min-cost flow/滚动匹配，解决未来 24 回合的 WATER/FEED/CARE/HARVEST/运输，而不是只做当前回合 Hungarian。
+2. **资本 lane**：日初资源约束 DP/beam，联合土地、crew、动物、作物 cohort、现金 reserve；输出少量 macro option，在线只查表和回退。
+3. **市场/对手 lane**：从 replay 训练未来一日供给/扩地/雇工 forecast；结合有限库存销售 DP，只在作物承诺、融资和卖出三个决策点消费预测。
+
+每条 lane 必须放在默认 OFF 的独立层中，先证明 oracle/规划器本身在闭环 rollout 中有增益，再蒸馏。oracle 不增益则立即淘汰，禁止训练模型粉饰失败规划器。
+
+### 8.3 真正的 Scaling-law 蒸馏
+
+- 在 day-boundary 状态上枚举 macro actions，用 2–4 天闭环 rollout + terminal value 标记 counterfactual winner，而不是模仿 replay 动作。
+- 训练浅 CART/规则树（depth 2–6，纯 Python 导出）预测 macro action；在线推理目标 p99 <5ms。
+- 计算量按 `1k→2k→4k→8k→16k→32k` rollout 几何增长，在 validation 上画 win-rate/fidelity 对 log(compute) 曲线；连续两档边际提升低于预注册阈值即判 knee。
+- 总预算默认 ≤60k games（7945HX 约 6–8h 模拟，加开发/验证可无人值守一夜）；holdout 不参与 scaling 曲线。
+- 最终最多选择一个 lane winner 或一个通过消融的组合进入 holdout。无 survivor 也是完整成功结果：保留 `55475353`，提交一份 evidence commit，不改生产、不打包、不上传。

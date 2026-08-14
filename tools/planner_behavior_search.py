@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P6/P7/P8 Gate-B search over planner_behavior (BLUEPRINT §16.19.12–16.19.15).
+"""P6/P7/P8 Gate-B search over planner_behavior (EXPERIMENT_HISTORY §16.19.12–16.19.15).
 
 Planner-level knobs (NOT the P0 scheduler-layer behavioral_search search).
 Injected only via strategy.temporary_overrides on planner_behavior.
@@ -105,7 +105,7 @@ def build_grid_p7():
 
 
 def build_grid_p8():
-    """P8 conditional-strategy Gate-B search (BLUEPRINT §16.19.15).
+    """P8 conditional-strategy Gate-B search (EXPERIMENT_HISTORY §16.19.15).
 
     Axis-1 care routing is gated on an OBSERVABLE state predicate (uncared
     animals) instead of a fixed day window. The OLD fixed window forced care

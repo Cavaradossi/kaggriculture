@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Endgame-solve prototype -- verify last-2 comeback feasibility (BLUEPRINT 16.19.4).
+"""Endgame-solve prototype -- verify last-2 comeback feasibility (EXPERIMENT_HISTORY 16.19.4).
 
 The production agent already has a built-in endgame liquidation: from
 LIQUIDATE_FROM_DAY (default 28, market_planner.py:15) it dumps ALL shed stock

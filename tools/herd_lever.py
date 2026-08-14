@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Correct yarn-branch herd lever probe (BLUEPRINT 16.18.1 OPEN).
+"""Correct yarn-branch herd lever probe (EXPERIMENT_HISTORY 16.18.1 OPEN).
 
 The retired ``herd_sweep.py`` read the wrong observation field and reported
 herd=0. This tool does not revive that scanner. It injects

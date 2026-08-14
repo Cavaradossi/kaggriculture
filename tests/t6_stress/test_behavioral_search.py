@@ -1,4 +1,4 @@
-"""P0 behavioral-search knobs (BLUEPRINT §16.19 / Cursor handoff).
+"""P0 behavioral-search knobs (EXPERIMENT_HISTORY §16.19 / Cursor handoff).
 
 These tests guard the two invariants the P0 refactor must hold:
 

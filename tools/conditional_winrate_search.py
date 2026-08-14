@@ -1,6 +1,6 @@
 """P11b — Win-rate re-test of the P8/P9 CONDITIONAL-strategy candidates.
 
-Context (BLUEPRINT 16.19.19, 16.19.21):
+Context (EXPERIMENT_HISTORY 16.19.19, 16.19.21):
   P4-P9 searched under the ABSOLUTE-REWARD 0.98 gate and scored 0 survivors.
   The competition objective is WIN RATE (COMPETITION_OVERVIEW.md:13), not coin
   gap. P10 switched to a win-rate Gate-B and found crop-mix survivors. BUT the
@@ -228,7 +228,7 @@ def _p9_cand(zp, sp, staged_extra=None, zone_default=False):
 def build_grid():
     """The conditional candidates worth re-testing under the win-rate gate.
 
-    Sourced from BLUEPRINT 16.19.16 (P8 table) and 16.19.18 (P9 table) — the
+    Sourced from EXPERIMENT_HISTORY 16.19.16 (P8 table) and 16.19.18 (P9 table) — the
     rows with the largest held-out gains / highest ci_low under the (wrong)
     absolute-reward gate. If any is STRICTLY_BETTER here, it is the charter's
     intended compact-IF-rule distillation artifact.
@@ -431,7 +431,7 @@ def main():
         "gate": ("paired win rate vs champion (seeds 0..23, 2 seats) "
                  "Wilson ci_low > 0.5 AND mean non-regression vs control. "
                  "This re-tests P8/P9 conditional candidates under the CORRECT "
-                 "(win-rate) gate per BLUEPRINT 16.19.19."),
+                 "(win-rate) gate per EXPERIMENT_HISTORY 16.19.19."),
         "n_cells": len(cells),
         "n_survivors": len(survivors),
         "workers": workers,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P1 search over the three graph-mined behavioral axes (BLUEPRINT §16.19.7).
+"""P1 search over the three graph-mined behavioral axes (EXPERIMENT_HISTORY §16.19.7).
 
 Axes (behavioral_search layer only -- not production params):
   open_care / open_care_day

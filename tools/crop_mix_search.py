@@ -1,13 +1,13 @@
 """P10 Gate search over the CROP-MIX (strategy-decision granularity) axis.
 
 This is the first search run under the *win-rate* Gate-B definition
-(BLUEPRINT 16.19.19), not the absolute-reward 0.98 gate used by P4-P9.
+(EXPERIMENT_HISTORY 16.19.19), not the absolute-reward 0.98 gate used by P4-P9.
 
 Why a new gate at all?
   - COMPETITION_OVERVIEW.md:13: the real objective is WIN RATE vs a skill-rated
     opponent pool, "final ranking looks only at win/draw/loss, not the coin
     gap". Absolute reward is a proxy that has been driving P4-P9 to 0 survivors.
-  - BLUEPRINT 16.1: the crop-mix axis (25W/15M/12C/8T/12S) already passed
+  - EXPERIMENT_HISTORY 16.1: the crop-mix axis (25W/15M/12C/8T/12S) already passed
     GATE-ISO-001 with 24/24 wins, Wilson lower 0.862 -- under a *win-rate*
     gate. P4-P9 searched the wrong objective.
   - strategy.json _note already concedes the real promotion bar is paired
@@ -416,7 +416,7 @@ def main():
         "grid": "p10",
         "gate": ("paired win rate vs champion (seeds 0..23, 2 seats) "
                  "Wilson ci_low > 0.5 AND mean non-regression vs control. "
-                 "This is the win-rate Gate-B reconstruction per BLUEPRINT 16.19.19."),
+                 "This is the win-rate Gate-B reconstruction per EXPERIMENT_HISTORY 16.19.19."),
         "n_cells": len(cells),
         "n_survivors": len(survivors),
         "workers": workers,
