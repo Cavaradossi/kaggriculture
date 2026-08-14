@@ -205,7 +205,7 @@
 | `SCH-006` | shed 90/99/100 与 inbound 同时出现 | 触发 WHEAT 超额周转并为背包入仓腾位；仅保留短期 feed，不得永久锁仓。 | 【证据: design（agent 调度；结合 source :821-835 日终倒仓溢出丢弃）】 |
 | `SCH-007` | market planner 合并/排序订单后 | 重新验证现金、shed、数量和 Top-10 前缀。 | 【证据: design（agent 市场规划；结合 source :537 前 10 订单）】 |
 | `SCH-008` | 事件触发切换但新 archetype capability 不满足 | prune 后留在旧可行计划或 fallback。 | 【证据: design（agent 调度；待 agent 测试）】 |
-| `SCH-009` | planner 抛异常、超时、返回半成品/非法动作 | safety 返回 cached feasible action；无缓存则 PASS。 | 【证据: design（agent 安全层；待 agent 测试）】 |
+| `SCH-009` | planner 抛异常、超时、返回半成品/非法动作 | safety 返回 cached feasible action；无缓存则 PASS。 | 【证据: implemented `tests/t6_stress/test_degrade.py::test_perf003_max_degrade_without_a_cached_plan_returns_pass` + `test_perf003_max_degrade_reuses_the_cached_plan` + `test_perf004_a_raising_planner_still_yields_a_valid_action_online` + `test_perf004_episode_survives_a_slow_planner_without_error`】 |
 | `SCH-010` | cached plan 与最新状态漂移 | 每回合轻量校验；失效任务局部删除，不盲执行。 | 【证据: design（agent 调度；待 agent 测试）】 |
 | `SCH-011` | 多单位 FEED/PLACE/PICKUP 与私有背包不匹配 | 任务只分配给实际持有对应物品的单位；当前 wheel 无背包容量上限，携带其它货不构成不可分配。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py` + `CAP_UNIT_INVENTORY_CAP`】 |
 | `SCH-012` | legacy/greedy/Hungarian 或 E6 开关的实验结果与生产默认漂移 | 版本化结果文件的 decision 必须与 `ROUTING_MODE` / land cap / E6 默认一致。 | 【证据: implemented `tests/t6_stress/test_experiment_decisions.py`】 |
