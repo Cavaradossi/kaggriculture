@@ -31,6 +31,26 @@ def _safe_nonnegative_int(value, default=0):
     return int(out), True
 
 
+def _safe_nonnegative_float(value, default=0.0, max_value=1e12):
+    try:
+        out = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return default, False
+    if not math.isfinite(out) or out < 0 or out > max_value:
+        return default, False
+    return out, True
+
+
+def _economic_values_ok(mapping):
+    if not isinstance(mapping, dict):
+        return False
+    for value in mapping.values():
+        _out, ok = _safe_nonnegative_float(value)
+        if not ok:
+            return False
+    return True
+
+
 class GameState:
     """Defensive normalization of the kaggriculture observation (DotDict/JSON)."""
 
@@ -95,6 +115,16 @@ class GameState:
         ):
             if key not in obs or not isinstance(obs.get(key), dict):
                 self.parse_warnings.append(f"missing_{key}")
+        if self.farm:
+            _money, money_ok = _safe_nonnegative_float(self.farm.get("money", 0))
+            if not money_ok:
+                self.parse_warnings.append("invalid_money")
+        prices = self.market.get("prices", {})
+        if prices is not None and not _economic_values_ok(prices):
+            self.parse_warnings.append("invalid_market_prices")
+        inventory = self.market.get("inventory", {})
+        if inventory is not None and not _economic_values_ok(inventory):
+            self.parse_warnings.append("invalid_market_inventory")
         self.parse_valid = not any(
             warning in self.parse_warnings
             for warning in (
@@ -109,6 +139,9 @@ class GameState:
                 "missing_private",
                 "missing_market",
                 "missing_town",
+                "invalid_money",
+                "invalid_market_prices",
+                "invalid_market_inventory",
             )
         )
 
@@ -161,10 +194,8 @@ class GameState:
 
     def money(self):
         m = self.farm.get("money", 0)
-        try:
-            return float(m)
-        except Exception:
-            return 0.0
+        value, ok = _safe_nonnegative_float(m)
+        return value if ok else 0.0
 
     def hires_today(self):
         """Hands already hired THIS day (env resets it at day rollover:868).
@@ -265,7 +296,8 @@ class GameState:
             p = None
         if p is None:
             return float(MARKET_BASE.get(item, 0))
-        return float(p)
+        value, ok = _safe_nonnegative_float(p)
+        return value if ok else float(MARKET_BASE.get(item, 0))
 
     def price_ratio(self, item):
         """Quote as a fraction of base price (1.0 == unglutted market)."""

@@ -123,20 +123,20 @@ def test_act012_bad_or_inconsistent_time_marks_state_invalid(
 def test_act010_malformed_nested_fields_keep_accessors_total():
     obs = _obs()
     obs["farms"][0] = {
-        "money": "bad",
+        "money": 3000,
         "tiles": ["not-a-row"],
         "farmer": [4, 4],
         "hands": "bad",
         "unlocked_quadrants": "bad",
     }
     obs["private"] = {"shed": "bad", "seeds": "bad", "inventories": "bad"}
-    obs["market"] = {"prices": "bad"}
+    obs["market"] = {"prices": {}, "inventory": {}}
     obs["town"] = {"unlocked_shops": None}
 
     state = GameState(obs)
 
     assert state.parse_valid is True
-    assert state.money() == 0.0
+    assert state.money() == 3000.0
     assert state.shed() == {}
     assert state.seeds() == {}
     assert state.unit_inventories() == []
@@ -144,3 +144,49 @@ def test_act010_malformed_nested_fields_keep_accessors_total():
     assert state.animal_structures() == []
     assert state.price("WHEAT") == 25.0
     assert state.unlocked_shops() == []
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("money", -1),
+        ("money", float("nan")),
+        ("money", float("inf")),
+        ("money", 10**13),
+    ],
+)
+def test_act013_bad_money_is_fallback_not_planner_input(field, value):
+    obs = _obs()
+    obs["farms"][0][field] = value
+
+    state = GameState(obs)
+
+    assert state.parse_valid is False
+    assert state.money() == 0.0
+    reset_sessions()
+    assert agent(obs, None) == empty_action()
+
+
+@pytest.mark.parametrize("value", [-1, float("nan"), float("inf"), 10**13, "bad"])
+def test_act013_bad_market_price_is_fallback_not_planner_input(value):
+    obs = _obs()
+    obs["market"]["prices"] = {"WHEAT": value}
+
+    state = GameState(obs)
+
+    assert state.parse_valid is False
+    assert state.price("WHEAT") == 25.0
+    reset_sessions()
+    assert agent(obs, None) == empty_action()
+
+
+@pytest.mark.parametrize("value", [-1, float("nan"), float("inf"), 10**13, "bad"])
+def test_act013_bad_market_inventory_is_fallback_not_planner_input(value):
+    obs = _obs()
+    obs["market"]["inventory"] = {"WHEAT": value}
+
+    state = GameState(obs)
+
+    assert state.parse_valid is False
+    reset_sessions()
+    assert agent(obs, None) == empty_action()
