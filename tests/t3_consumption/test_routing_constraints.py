@@ -188,6 +188,25 @@ def test_shed_access_tile_is_never_selected_as_a_plant_target():
     assert actions[0] != ["PLANT", "WHEAT"]
 
 
+def test_sch004_does_not_plant_when_no_same_day_water_turn_remains():
+    plan = {
+        "enable_animals": False,
+        "plant_caps": {"WHEAT": 1},
+        "max_planted": 1,
+    }
+    early = _state([{}])
+    early.hour = 22
+    early.farm["tiles"][0][0] = None
+    early.private["seeds"] = {"WHEAT": 1}
+    assert build_turn_actions(early, plan)[0] == ["PLANT", "WHEAT"]
+
+    late = _state([{}])
+    late.hour = 23
+    late.farm["tiles"][0][0] = None
+    late.private["seeds"] = {"WHEAT": 1}
+    assert build_turn_actions(late, plan)[0] == ["PASS"]
+
+
 def test_sch001_empty_or_missing_plan_returns_pass_per_unit():
     state = _state([{}, {}])
     state.farm["farmer"] = [0, 0]

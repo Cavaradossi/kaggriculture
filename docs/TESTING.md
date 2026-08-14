@@ -43,7 +43,7 @@
 | `INV-003` | 计划订单每个执行前缀的预计现金均 `>= cash_reserve >= 0`。 | 【证据: implemented `ledger/timeline.py::simulate_market_turn` + `tests/t2_ledger/test_timeline.py::test_sell_then_buy_cash_prefix_and_shed_are_order_sensitive`；live 发单另由 market planner 预算门禁】 |
 | `INV-004` | `projected_shed + inbound + feed_reserve <= shedCapacity - safety_buffer`。 | 【证据: implemented `check_shed_inequality` 经 `tests/t2_ledger/test_ledger.py` 单测，并由 `market_planner._enforce_shed_inequality` 接入所有 shed-inbound 订单；混合动物 feed reserve 与背包 inbound 有回归覆盖】 |
 | `INV-005` | `SELL(item,n)` 的 n 不超过当前 shed 可售量；背包货先经过 shed。 | 【证据: source:kaggriculture.py:631（SELL 仅查 `private["shed"]`，背包货不成交）+ design】 |
-| `INV-006` | 新种作物在种植日结束前必须被 WATER；否则该 PLANT 不得发出。 | 【证据: source:kaggriculture.py:747-763（未浇当晚/连续 2 日变 weed）+ design】 |
+| `INV-006` | 新种作物在种植日结束前必须被 WATER；否则该 PLANT 不得发出。 | 【证据: source:kaggriculture.py:747-763（未浇当晚/连续 2 日变 weed）+ implemented `tests/t3_consumption/test_routing_constraints.py::test_sch004_does_not_plant_when_no_same_day_water_turn_remains`】 |
 | `INV-007` | 有终局价值的动物不得达到连续两日未喂；混合动物计划按全部已放置动物保留 feed；无 wheat 时不创建虚假 FEED 任务。 | 【证据: source:kaggriculture.py:783-798（连续未喂 2 日逃跑）+ implemented `tests/t5_mirror/test_animal_archetype.py::test_fertilizer_bootstrap_keeps_all_animals_alive_after_financing_day`】 |
 | `INV-008` | 任务图资源消耗、单位位置和 deadline 在每次局部修复后仍可行。 | 【证据: design（agent 调度；待 agent 测试）】 |
 | `INV-009` | provisional/unresolved/哈希不匹配的数据不能进入正式 quota；CAP 通过后仍须重建账本行。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_inv009_hash_mismatch_rejects_ledger_values` + `test_cap005_*`（hash mismatch 不可进入 quota；能力重建仍受 pin 约束）】 |
@@ -200,7 +200,7 @@
 | `SCH-001` | 候选/计划/任务图为空 | 合法 PASS，不异常。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py::test_sch001_empty_or_missing_plan_returns_pass_per_unit`（空 dict/None plan 均按公开单位数返回 PASS，不隐式执行成熟作物任务）】 |
 | `SCH-002` | 同一单位多个同 deadline 任务 | 稳定确定性排序；资源只消耗一次。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py::test_sch002_same_rank_tasks_keep_stable_insertion_order`（同 rank/bias 任务按稳定插入序排序）】 |
 | `SCH-003` | 单位路径被 weed、结构或新锁地状态破坏 | 局部修复或 PASS，不发不可达动作。 | 【证据: design（agent 调度；待 agent 测试）】 |
-| `SCH-004` | 新种后剩余动作不足以 WATER | 取消 PLANT，而不是种下后死亡。 | 【证据: design（agent 调度；结合 source :747-763 未浇变 weed 的官方 environment事实）】 |
+| `SCH-004` | 新种后剩余动作不足以 WATER | 取消 PLANT，而不是种下后死亡。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py::test_sch004_does_not_plant_when_no_same_day_water_turn_remains`（hour 22 可种、hour 23 拒绝种植）+ source:kaggriculture.py:747-763】 |
 | `SCH-005` | FEED deadline 与 harvest/shed 冲突 | `consecutive_unfed>=1` 的全部动物先于作物扩张；shed-access 上的动物仍可 FEED；同回合 PICKUP 总量不超 shed。 | 【证据: design（agent 调度；结合 source :783-798 动物生存不变量）】 |
 | `SCH-006` | shed 90/99/100 与 inbound 同时出现 | 触发 WHEAT 超额周转并为背包入仓腾位；仅保留短期 feed，不得永久锁仓。 | 【证据: design（agent 调度；结合 source :821-835 日终倒仓溢出丢弃）】 |
 | `SCH-007` | market planner 合并/排序订单后 | 重新验证现金、shed、数量和 Top-10 前缀。 | 【证据: design（agent 市场规划；结合 source :537 前 10 订单）】 |
