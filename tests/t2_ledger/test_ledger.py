@@ -7,4 +7,6 @@ def test_wheat_anchor():
 
 def test_shed_inequality():
     assert check_shed_inequality(80, 5, 0, 10)     # 85 <= 90
+    assert check_shed_inequality(89, 1, 0, 10)     # exact buffer boundary
     assert not check_shed_inequality(95, 5, 0, 10) # 100 > 90
+    assert not check_shed_inequality(90, 1, 0, 10) # boundary + 1

@@ -182,7 +182,7 @@
 | `LED-002` | 批量 0/1/小量/跨曲线锚点/触底 | 逐单位积分等于官方 environment模拟；不使用 `base×q`。 | 【证据: implemented `tests/t2_ledger/test_official_differential.py::test_led002_marginal_paths_cover_empty_single_small_and_floor_cases` + `test_buy_and_sell_paths_move_inventory_in_opposite_directions`】 |
 | `LED-003` | 双方买卖 + town 同回合 | inventory、money、price 状态方程守恒。 | 【证据: implemented `tests/t2_ledger/test_timeline.py::test_led003_two_player_sales_and_town_tick_match_official_state` + `test_two_players_receive_same_precommit_quote_per_unit`】 |
 | `LED-004` | 现金恰好够总额但不够中间高价前缀 | 按真实顺序判不可行，不用平均价放行。 | 【证据: implemented `tests/t2_ledger/test_timeline.py::test_sell_then_buy_cash_prefix_and_shed_are_order_sensitive`（先卖后买成功；先买后卖记录失败订单且不获得 WHEAT）】 |
-| `LED-005` | shed 峰值恰为 buffer 边界及超 1 | 边界可行，超 1 拒绝。 | 【证据: design（agent 账本；待 E2 微测）】 |
+| `LED-005` | shed 峰值恰为 buffer 边界及超 1 | 边界可行，超 1 拒绝。 | 【证据: implemented `tests/t2_ledger/test_ledger.py::test_shed_inequality`（buffer 边界与 +1）+ `tests/t2_ledger/test_timeline.py::test_day_ledger_reports_real_peak_and_overflow_at_capacity_boundaries`】 |
 | `LED-006` | 生产可行但无法在终局前搬运/出售 | 超出部分 terminal value=0。 | 【证据: design（agent 终局逻辑；待 E2 微测）】 |
 | `LED-007` | 同候选集中销售 vs 滴卖 | 相同数量/对手/解锁路径比较，避免口径漂移。 | 【证据: design（agent 账本；待 E2 微测）】 |
 | `LED-008` | wheat 自产/采购/对手采购区间 | shared procurement cost path 覆盖真实官方 environment 结果。 | 【证据: implemented `tests/t2_ledger/test_e6_opp.py`（`test_led008_shared_path_uses_opp_intervals` 等 5 项）】 |
