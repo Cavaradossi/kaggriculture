@@ -489,7 +489,11 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "feed_pickup_batch": (int(staged_params.get("feed_pickup_batch", 2))
                               if staged else None),
         "animal_mix": animal_mix,
-        "opening_book": FERTILIZER_BOOTSTRAP["opening_book"] if bootstrap_animals else None,
+        "opening_book": (
+            FERTILIZER_BOOTSTRAP["opening_book"]
+            if bootstrap_animals and _strategy.is_enabled(_strategy.L_OPENING_BOOK)
+            else None
+        ),
     }
     # P5 (post-P4, EXPERIMENT_HISTORY 16.19.10): the 3 graph-mined divergences are REAL
     # (state-controlled re-mine 6/6 persist), but the cause is day-level planner

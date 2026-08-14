@@ -1,0 +1,42 @@
+{
+  "id": "opening-book-001",
+  "stage": "behavioral",
+  "hypothesis": "The verified 49-turn fertilizer-bootstrap opening book improves stable paired win rate by preserving the early cash, animal-maintenance, and crop-financing sequence; disabling it will not be promoted unless the paired gate shows a strict improvement.",
+  "unique_change": "Offline candidate only: set the opening_book layer to false so planner_day omits the existing opening_book payload. All production parameters, crop caps, land timing, routing, and market layers remain unchanged.",
+  "production_default": {
+    "opening_book": true,
+    "layers": {
+      "market_impact": false,
+      "e6_consumer": false,
+      "meta_control": false,
+      "staged_cap2": true,
+      "spatial_cluster": false,
+      "terminal_crew": false,
+      "behavioral_search": false,
+      "planner_behavior": false
+    }
+  },
+  "splits": {
+    "train": [0, 1, 2, 3, 4, 5, 6, 7],
+    "validation": [8, 9, 10, 11, 12, 13, 14, 15],
+    "holdout": [16, 17, 18, 19, 20, 21, 22, 23]
+  },
+  "opponent_matrix": {
+    "primary": "frozen champion 55475353 / commit 6ad08fe; gate worktree must be created from this exact commit",
+    "safety": ["builtin pass"],
+    "evaluation": "Both seats per seed. The champion comparison is the promotion metric; PASS is a zero-crash/schema and positive-reward safety screen only."
+  },
+  "gate": {
+    "cluster_unit": "one seed after summing both seat orientations",
+    "strict_verdict": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, mean reward and minimum reward are not below the paired control, and crashes/illegal actions/performance regressions are zero.",
+    "train": "screen candidate once; do not tune thresholds or change the candidate after reading validation",
+    "validation": "one locked candidate; require the same strict gate against the no-override control",
+    "holdout": "read exactly once after validation; sealed before execution and not used for tuning"
+  },
+  "performance": {
+    "normal_turn_p99_seconds": 0.05,
+    "day_boundary_p99_seconds": 0.1,
+    "cold_start_seconds": 0.5
+  },
+  "upload_policy": "No upload is authorized by this preregistration. Even a passing local candidate requires latest-2 to contain a frozen champion, full release checks, artifact audit, and explicit online authorization."
+}

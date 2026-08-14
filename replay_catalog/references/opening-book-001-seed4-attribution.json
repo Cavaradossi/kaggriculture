@@ -1,0 +1,268 @@
+{
+  "experiment": "opening-book-001",
+  "seed": 4,
+  "scope": "train attribution only; no validation/holdout tuning",
+  "observation": "Opening ON emits the static financing/animal/seed batch at book step 0; OFF starts incremental planner actions. The two policies remain schema-valid and DONE, but product/order mix diverges after the opening prefix.",
+  "orientation_rows": [
+    {
+      "orientation": "off-seat0/on-seat1",
+      "off_reward": 41475.0,
+      "on_reward": 38026.0,
+      "off_action_counts": {
+        "PASS": 495,
+        "NORTH": 1019,
+        "WEST": 1175,
+        "BUILD_PASTURE": 14,
+        "EAST": 900,
+        "SOUTH": 802,
+        "PICKUP": 283,
+        "PLACE": 16,
+        "PLANT": 144,
+        "WATER": 699,
+        "FEED": 291,
+        "CARE": 286,
+        "COLLECT_FERTILIZER": 266,
+        "HARVEST": 329,
+        "DIG": 14,
+        "FERTILIZE": 64,
+        "DROP": 2
+      },
+      "on_action_counts": {
+        "PASS": 581,
+        "PICKUP": 257,
+        "WEST": 1081,
+        "NORTH": 1037,
+        "BUILD_PASTURE": 14,
+        "PLACE": 14,
+        "PLANT": 151,
+        "FEED": 301,
+        "WATER": 704,
+        "CARE": 302,
+        "SOUTH": 797,
+        "EAST": 945,
+        "COLLECT_FERTILIZER": 284,
+        "HARVEST": 333,
+        "DIG": 16,
+        "FERTILIZE": 49,
+        "DROP": 2
+      },
+      "off_market_counts": {
+        "HIRE": 272,
+        "BUY_SEED": 25,
+        "BUY_ANIMAL": 16,
+        "BUY_PRODUCT": 15,
+        "SELL": 97,
+        "BUY_LAND": 2
+      },
+      "on_market_counts": {
+        "HIRE": 275,
+        "BUY_ANIMAL": 11,
+        "BUY_SEED": 21,
+        "BUY_PRODUCT": 10,
+        "SELL": 106,
+        "BUY_LAND": 2
+      },
+      "off_product_totals": {
+        "BUY_SEED": {
+          "WHEAT": 98,
+          "MELON": 15,
+          "STRAWBERRY": 35,
+          "CARROT": 1
+        },
+        "BUY_ANIMAL": {
+          "SHEEP": 4,
+          "COW": 12
+        },
+        "PICKUP": {
+          "SHEEP": 9,
+          "COW": 22,
+          "WHEAT": 372,
+          "FERTILIZER": 81
+        },
+        "PLANT": {
+          "MELON": 15,
+          "WHEAT": 94,
+          "STRAWBERRY": 35
+        },
+        "BUY_PRODUCT": {
+          "WHEAT": 88
+        },
+        "SELL": {
+          "FERTILIZER": 197,
+          "WOOL": 117,
+          "WHEAT": 55,
+          "MILK": 209,
+          "MELON": 90,
+          "STRAWBERRY": 214
+        }
+      },
+      "on_product_totals": {
+        "BUY_ANIMAL": {
+          "COW": 10,
+          "SHEEP": 4
+        },
+        "BUY_SEED": {
+          "WHEAT": 98,
+          "MELON": 15,
+          "STRAWBERRY": 34,
+          "CARROT": 4
+        },
+        "BUY_PRODUCT": {
+          "WHEAT": 70
+        },
+        "PICKUP": {
+          "COW": 16,
+          "SHEEP": 4,
+          "WHEAT": 377,
+          "FERTILIZER": 68
+        },
+        "PLANT": {
+          "MELON": 15,
+          "WHEAT": 98,
+          "STRAWBERRY": 34,
+          "CARROT": 4
+        },
+        "SELL": {
+          "FERTILIZER": 233,
+          "WOOL": 121,
+          "MILK": 187,
+          "MELON": 67,
+          "STRAWBERRY": 173,
+          "WHEAT": 47,
+          "CARROT": 8
+        }
+      }
+    },
+    {
+      "orientation": "on-seat0/off-seat1",
+      "off_reward": 28345.0,
+      "on_reward": 29667.0,
+      "off_action_counts": {
+        "PASS": 527,
+        "NORTH": 991,
+        "WEST": 1161,
+        "BUILD_PASTURE": 14,
+        "EAST": 873,
+        "SOUTH": 790,
+        "PICKUP": 304,
+        "PLACE": 15,
+        "PLANT": 146,
+        "WATER": 704,
+        "FEED": 298,
+        "CARE": 293,
+        "COLLECT_FERTILIZER": 272,
+        "HARVEST": 334,
+        "DIG": 13,
+        "FERTILIZE": 62,
+        "DROP": 2
+      },
+      "on_action_counts": {
+        "PASS": 508,
+        "PICKUP": 252,
+        "WEST": 1086,
+        "NORTH": 1053,
+        "BUILD_PASTURE": 14,
+        "PLACE": 15,
+        "PLANT": 147,
+        "FEED": 294,
+        "WATER": 707,
+        "CARE": 293,
+        "SOUTH": 930,
+        "EAST": 890,
+        "COLLECT_FERTILIZER": 273,
+        "HARVEST": 331,
+        "FERTILIZE": 59,
+        "DIG": 14,
+        "DROP": 2
+      },
+      "off_market_counts": {
+        "HIRE": 272,
+        "BUY_SEED": 24,
+        "BUY_ANIMAL": 15,
+        "BUY_PRODUCT": 15,
+        "SELL": 100,
+        "BUY_LAND": 2
+      },
+      "on_market_counts": {
+        "HIRE": 275,
+        "BUY_ANIMAL": 12,
+        "BUY_SEED": 25,
+        "BUY_PRODUCT": 11,
+        "SELL": 95,
+        "BUY_LAND": 2
+      },
+      "off_product_totals": {
+        "BUY_SEED": {
+          "WHEAT": 95,
+          "MELON": 15,
+          "STRAWBERRY": 35,
+          "CARROT": 1
+        },
+        "BUY_ANIMAL": {
+          "SHEEP": 4,
+          "COW": 11
+        },
+        "PICKUP": {
+          "SHEEP": 9,
+          "COW": 18,
+          "WHEAT": 413,
+          "FERTILIZER": 86
+        },
+        "PLANT": {
+          "MELON": 15,
+          "WHEAT": 95,
+          "STRAWBERRY": 35,
+          "CARROT": 1
+        },
+        "BUY_PRODUCT": {
+          "WHEAT": 96
+        },
+        "SELL": {
+          "FERTILIZER": 206,
+          "WOOL": 121,
+          "WHEAT": 47,
+          "MILK": 208,
+          "MELON": 84,
+          "STRAWBERRY": 212,
+          "CARROT": 2
+        }
+      },
+      "on_product_totals": {
+        "BUY_ANIMAL": {
+          "COW": 11,
+          "SHEEP": 4
+        },
+        "BUY_SEED": {
+          "WHEAT": 109,
+          "MELON": 15,
+          "STRAWBERRY": 34,
+          "CARROT": 4
+        },
+        "BUY_PRODUCT": {
+          "WHEAT": 83
+        },
+        "PICKUP": {
+          "COW": 19,
+          "SHEEP": 4,
+          "WHEAT": 363,
+          "FERTILIZER": 69
+        },
+        "PLANT": {
+          "MELON": 15,
+          "WHEAT": 98,
+          "STRAWBERRY": 34
+        },
+        "SELL": {
+          "FERTILIZER": 211,
+          "WOOL": 120,
+          "MILK": 187,
+          "MELON": 79,
+          "STRAWBERRY": 208,
+          "WHEAT": 53
+        }
+      }
+    }
+  ],
+  "fragile_case": "In the ON-seat0/OFF-seat1 orientation, the OFF candidate reward is 28345.0 versus ON control reward 29667.0 (delta -1322.0). In the reverse orientation OFF is 41475.0 versus ON 38026.0 (delta +3449.0).",
+  "interpretation": "The paired seed outcome is positive for OFF, but the lower-tail regression is real. This is an attribution clue, not counterfactual proof; do not promote or retune from this seed alone."
+}

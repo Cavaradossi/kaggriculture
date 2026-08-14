@@ -1,0 +1,64 @@
+{
+  "experiment": "opening-book-001",
+  "source_commit": "7d7be1d",
+  "preregistration": "src/agent/experiments/prereg/opening_book.json",
+  "candidate": "opening_book=false",
+  "control": "opening_book=true (current production)",
+  "primary_opponent": "frozen champion 55475353 / 6ad08fe",
+  "train": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "candidate_vs_champion": {
+      "n_clusters": 8,
+      "wins": 7,
+      "draws": 0,
+      "losses": 1,
+      "ci_low": 0.5291051942301386,
+      "ci_high": 0.9775830911367038,
+      "mean_reward": 83972.625,
+      "min_reward": 23402.0,
+      "crashes": 0,
+      "evidence": "replay_catalog/references/opening-book-001-train.json"
+    },
+    "candidate_vs_control": {
+      "n_clusters": 8,
+      "wins": 7,
+      "draws": 0,
+      "losses": 1,
+      "ci_low": 0.5291051942301386,
+      "ci_high": 0.9775830911367038,
+      "mean_reward": 82924.3125,
+      "min_reward": 28345.0,
+      "crashes": 0,
+      "evidence": "replay_catalog/references/opening-book-001-train-vs-control.json",
+      "candidate_mean_reward": 82924.3125,
+      "candidate_min_reward": 28345.0,
+      "control_mean_reward": 78891.4375,
+      "control_min_reward": 29667.0
+    },
+    "safety_pass": {
+      "mean_reward": 147048.3125,
+      "min_reward": 115530.0,
+      "crashes": 0,
+      "positive_reward": true,
+      "evidence": "replay_catalog/references/opening-book-001-train-safety.json"
+    }
+  },
+  "decision": {
+    "verdict": "REJECTED_TRAIN_MIN_REGRESSION",
+    "reason": "Candidate min reward 28345.0 is below current-production control min reward 29667.0 (delta -1322.0), violating the preregistered lower-tail non-regression gate despite a positive 7/8 train cluster result and zero crashes.",
+    "validation_read": false,
+    "holdout_read": false,
+    "production_default_unchanged": true,
+    "upload_authorized": false
+  },
+  "attribution": "replay_catalog/references/opening-book-001-seed4-attribution.json"
+}

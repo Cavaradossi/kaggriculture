@@ -7,9 +7,9 @@ opponent-flow consumer, tournament meta-control) that have passed the BLUEPRINT
 double gate (mean + min non-regression on the frozen replay pool).
 
 Promotion discipline (BLUEPRINT §3 / AC-D):
-  * Every flag defaults to ``false``. Shipping a new layer ON by default would
-    change the ``HEALTHY_SEED0_REWARD`` anchor and silently re-open a closed
-    experiment, so the production default is always off.
+  * Research layers default to ``false``. The promoted staged-cap2 path and the
+    verified opening book are explicit production settings; new experimental
+    layers must not be enabled by default.
   * A layer may be flipped on only after the paired replay-pool gate shows no
     mean AND no min regression against every pool opponent. The evidence lives
     in ``src/agent/experiments/results/``.
@@ -36,6 +36,7 @@ L_META_CONTROL = "meta_control"     # L4: in-game lead/lag risk calibration
 L_STAGED_CAP2 = "staged_cap2"
 L_SPATIAL_CLUSTER = "spatial_cluster"  # P1: crop-layout bias, independent of land
 L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
+L_OPENING_BOOK = "opening_book"        # verified replay prefix; offline ablation
 # P0 (2026-08-13): mechanism-constrained-imitation knobs for the three
 # graph-mined behavioral axes (policy_graph_self.json divergences). Each axis is
 # OFF by default; only an offline search (Cursor P1) may flip them via
@@ -46,8 +47,8 @@ L_BEHAVIORAL_SEARCH = "behavioral_search"
 L_PLANNER_BEHAVIOR = "planner_behavior"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
-              L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_BEHAVIORAL_SEARCH,
-              L_PLANNER_BEHAVIOR)
+              L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_OPENING_BOOK,
+              L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -56,6 +57,7 @@ DEFAULTS = {
     L_STAGED_CAP2: False,
     L_SPATIAL_CLUSTER: False,
     L_TERMINAL_CREW: False,
+    L_OPENING_BOOK: True,
     L_BEHAVIORAL_SEARCH: False,
     L_PLANNER_BEHAVIOR: False,
 }

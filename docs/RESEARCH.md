@@ -6,12 +6,12 @@
 
 | 项目 | 当前事实 | 证据/边界 |
 |---|---|---|
-| 生产候选 | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat cap 50、melon early cap 15、strawberry cap 34；routing=`hungarian`；其余研究层 OFF | `src/agent/params/strategy.json`；当前源码 BUILD_ID `0.1+f3040ec.07ad3a03.8b39324d.c1660af2.edf789dc` |
+| 生产候选 | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat cap 50、melon early cap 15、strawberry cap 34；routing=`hungarian`；opening book 保持开启；其余研究层 OFF | `src/agent/params/strategy.json`；本轮只增加可回退的离线 opening-book 开关，未改变线上 artifact |
 | 最新提交 | `55498624`，Distilled v1；artifact 构建于 commit `3382e86`，其后至 `e09cdc2` 的 `main.py/src` 无差异；最近 CLI 快照 publicScore=`915.3` | 已运行约 7 小时、42 场真实匹配；低于长期运行的 `55475353=931.4`，保持 challenger，不晋级 |
 | 线上安全 | 最近 CLI 查询为 `numToday=1,numTotal=18,numAllowedNow=4`；不得为了“用满额度”提交 | `.venv/bin/kaggle competitions submission-limits kaggriculture --json` |
 | 近期线上锚点 | `55475353` 三象限长窗口稳定在 900+，当前 `931.4`；`55498624=915.3`，`55476302=866.5` | 当前 latest-2 是 `{55498624,55476302}`，不含冻结 champion；下一次线上动作必须优先恢复 `55475353` 安全槽。本轮未授权、未执行 challenger 上传 |
 | 榜首差距 | 当前榜首约 `3245.0`，我方 champion `931.4` | 约 3.5 倍 BT 分差说明仅靠 cap/清算微调不足以夺冠；研究目标必须回到强对手胜率与生产吞吐，而非单局余额 |
-| 代码质量 | 首次全量回归为 `436 passed / 8 failed`：7 项是 distilled-v1 后 stale golden，1 项 import 性能抖动；修复后为 `444 passed`；submission market audit 后为 445；文档 ownership / parser / schema / scheduler 合约覆盖后为 **`504 passed`**。`BOUNDARY SCAN OK`，smoke720=`127065/3000`、714 个非空动作、双方 DONE | `444→445→504` 主要来自明确新增测试，不是未知漂移或策略改善；提交前仍须重跑完整验收 |
+| 代码质量 | 当前全量回归 **`521 passed, 1 xfailed`**；`BOUNDARY SCAN OK`，smoke720=`127065/3000`、714 个非空动作、双方 DONE；性能基线 step0/normal/day-boundary 全通过，PACKAGE OK、入口 `agent/2` | `504→521` 包含 opening-book 开关的确定性覆盖；不是策略晋级证据；线上 artifact 未改变 |
 
 ## 2. 研究结论登记
 
@@ -31,6 +31,7 @@
 | Q12 | 终局占用格可代表全局土地利用率、作物结构和单格产值 | 终局快照会遗漏已收获的一次性作物；`55498624` 42 场真实局实际共有 5,990 次 PLANT：WHEAT 3,887、STRAWBERRY 1,441、MELON 630、CARROT 32。Top-live 中 researchstudio/Suda/カワシギ平均 PLANT 约 `180/199/193`，平均峰值作物约 `63/62/65`，并非“近纯动物” | 废弃“57% 利用率”“100% 草莓”“纯 COW 引擎”和终局余额/终局格数比；改用时间积分占用、分品 PLANT/HARVEST、真实流量和配对胜率 | submission/top-live catalog 与 raw replay actions；Top-live 是小型选择样本，只作差距线索 |
 | Q13 | `day_indexed_ledger["route"]` 可作为真实路线估计 | `ledger/timeline.py` 当前返回 `route_bounds(0, 1)` 占位值；热路径未消费 | 禁止实验读取该字段；若启用必须先接入真实 task/hand 参数并测试 | `src/agent/ledger/timeline.py` |
 | Q14 | `staged_cap2.feed_pickup_batch` 是可独立改善的执行旋钮 | batch=1/3 在 corrected `stage2_verify` file-mode reset 语义下复跑仍因 mean/min 回退被拒；batch=4 在 PASS seeds 24–31 mean/min 也从 `125877/111187` 回退到 `125513/93687` | 无 survivor；生产保持 batch=2，不读 holdout、不上传 | `feed-pickup-batch-reset-recheck.json`, `feed-pickup-batch-vs-production-partial.json`, `feed-pickup-batch4-pass-screen.json` |
+| Q15 | 已验证的 49-turn fertilizer-bootstrap opening book 能否提高稳定配对胜率 | `opening_book=false` vs current-production control 在 train seeds 0–7 为 7/8 clusters、Wilson95% `[0.529,0.978]`、0 crash；候选 mean/min=`82924.3/28345.0`，控制 mean/min=`78891.4/29667.0`，min 回退 `1322.0`；PASS safety 矩阵 0 crash、全部正收益 | 按预注册 lower-tail 门禁拒绝；不读 validation/holdout，不改生产默认，不上传。保留 opening book=true；seed 4 的归因只作为线索，不能单独调参 | `src/agent/experiments/prereg/opening_book.json`, `replay_catalog/references/opening-book-001.json`, `replay_catalog/references/opening-book-001-seed4-attribution.json` |
 
 ## 3. 蒸馏路线复盘
 

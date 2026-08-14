@@ -86,6 +86,18 @@ def test_fertilizer_bootstrap_plan_uses_its_real_primary_species(enable_animals)
     assert plan["animal_mix"] == {"COW": 1, "SHEEP": 4}
 
 
+def test_opening_book_override_isolated_and_default_enabled(enable_animals):
+    state = GameState(json.load(open("tests/fixtures/server_obs_step0.json"))["observation"])
+    default_plan = decide(state)
+    assert default_plan["opening_book"] == FERTILIZER_BOOTSTRAP["opening_book"]
+    from src.agent import strategy
+    with strategy.temporary_overrides(layers={"opening_book": False}):
+        ablated_plan = decide(state)
+    assert ablated_plan["opening_book"] is None
+    assert default_plan["plant_caps"] == ablated_plan["plant_caps"]
+    assert default_plan["buy_land_target"] == ablated_plan["buy_land_target"]
+
+
 def test_terminal_day_does_not_buy_worthless_hands(enable_animals):
     with open("tests/fixtures/server_obs_step0.json") as source:
         observation = json.load(source)["observation"]
