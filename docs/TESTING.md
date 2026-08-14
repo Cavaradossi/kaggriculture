@@ -46,7 +46,7 @@
 | `INV-006` | 新种作物在种植日结束前必须被 WATER；否则该 PLANT 不得发出。 | 【证据: source:kaggriculture.py:747-763（未浇当晚/连续 2 日变 weed）+ design】 |
 | `INV-007` | 有终局价值的动物不得达到连续两日未喂；混合动物计划按全部已放置动物保留 feed；无 wheat 时不创建虚假 FEED 任务。 | 【证据: source:kaggriculture.py:783-798（连续未喂 2 日逃跑）+ implemented `tests/t5_mirror/test_animal_archetype.py::test_fertilizer_bootstrap_keeps_all_animals_alive_after_financing_day`】 |
 | `INV-008` | 任务图资源消耗、单位位置和 deadline 在每次局部修复后仍可行。 | 【证据: design（agent 调度；待 agent 测试）】 |
-| `INV-009` | provisional/unresolved/哈希不匹配的数据不能进入正式 quota；CAP 通过后仍须重建账本行。 | 【证据: design（agent capability 门禁；待 agent 测试）】 |
+| `INV-009` | provisional/unresolved/哈希不匹配的数据不能进入正式 quota；CAP 通过后仍须重建账本行。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_inv009_hash_mismatch_rejects_ledger_values` + `test_cap005_*`（hash mismatch 不可进入 quota；能力重建仍受 pin 约束）】 |
 | `INV-010` | 终局价值只计剩余回合内可完成 `HARVEST→背包→shed→SELL` 的数量。 | 【证据: implemented `src/agent/scheduler_turn.py::_terminal_action` + `tests/t4_e2e/test_terminal.py` END-001/006 cases】 |
 | `INV-011` | 任意市场前缀模拟与 pin 后官方 environment在 money/inventory/price/shed 上一致。 | 【证据: implemented `tests/t2_ledger/test_official_differential.py`（9 产品曲线、BUY/SELL 方向）+ `test_timeline.py`（买后报价、town 顺序、双方同价锁步）】 |
 | `INV-012` | 固定 seed、构建和玩家编号时输出可复现；交换玩家编号不产生 schema/Error 差异。 | 【证据: source:kaggriculture.py:847-849,865-868（同 seed 稳定 RNG 可复现）+ design】 |

@@ -41,6 +41,17 @@ def test_cap001_provisional():
     v = LedgerValue(1.0, Provenance.PROVISIONAL, Usage.QUOTA)
     assert not can_score(v) and not can_enter_param_grid(v)
 
+def test_inv009_hash_mismatch_rejects_ledger_values():
+    values = [
+        LedgerValue(1.0, Provenance.LEDGER, Usage.QUOTA,
+                    env_version="1.32.4", source_hash=SOURCE_HASH),
+        LedgerValue(1.0, Provenance.LEDGER, Usage.QUOTA,
+                    env_version=ENV_VERSION, source_hash="deadbeef"),
+    ]
+    for v in values:
+        assert not can_score(v)
+        assert not can_enter_param_grid(v)
+
 def test_cap004_gated_unverified():
     v = LedgerValue(1.0, Provenance.GATED, Usage.QUOTA, cap_id="CAP_X")
     assert not can_enter_param_grid(v, CapabilityProfile())  # no verified cap -> reject
