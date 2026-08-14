@@ -1420,16 +1420,24 @@ P10 Gate B 结果见 §16.19.20（3/28 幸存、首选 `w50_m15_s34`、`ci_low=0
 
 **蒸馏（只改两个值）**：生产 `strategy.json` 的 `staged_cap2`：`wheat_full_cap: 40 → 50`、`melon_early_cap: 20 → 15`；草莓三阶段已是 34，不动。这是静态 cap，1s 推理不受影响。
 
-**P11 流程（Mac 已实现 `tools/gate_c_check.py`，Cursor 执行校验）**：
-1. Cursor 编辑 `src/agent/params/strategy.json` 的 `staged_cap2`：`wheat_full_cap=50`、`melon_early_cap=15`（仅此两处；其余逐字节不变）。
-2. 运行 `tools/gate_c_check.py --workers 10`：候选=蒸馏默认（读编辑后 `strategy.json`，无 override），对手=同 agent 但 `temporary_overrides` 强制旧 champion cap（40/20/34）；seeds 0..23 双座，复用 P10 胜率门禁（`ci_low>0.5` 且 mean 不回归 → `STRICTLY_BETTER`）。
-3. 判定：
-   - `STRICTLY_BETTER` → **晋级**：`git add strategy.json` → `git commit` → `git push origin`，回报 hash；随后打包看公开 LB。
-   - 非 `STRICTLY_BETTER`（INCONCLUSIVE / REGRESS / CRASH）→ **撤销编辑**（`wheat 50→40`、`melon 15→20`），不提交，结论写本 §；严禁为过 Gate 放宽 `ci_low>0.5`。
-4. CARROT/TOMATO 仍硬编码，留待 Gate C 通过后的 v2；本轮不碰。
+**P11 流程（Mac 已实现参数化 `tools/gate_c_check.py`，Cursor 自主跑完所有候选再回报）**：
+决策：减少来回，Cursor 一次性把 P10 三个幸存者各自蒸馏进默认并各跑一次 Gate C，**只跑不晋级**——跑完把三份结果回报给我方，由我方与用户讨论后再决定是否提交。严禁 Cursor 自行 commit/push 蒸馏改动。
+
+1. `gate_c_check.py` 已参数化：`--wheat/--melon/--straw` 既用于命名输出 JSON，也用于**护栏**——它先读磁盘 `strategy.json`，若 `staged_cap2` 的 caps 与命令行不一致则直接 ABORT，避免拿错配置跑 Gate C。对手恒为旧 champion（40/20/34，`temporary_overrides` 强制），候选恒读编辑后磁盘（无 override）；seeds 0..23 双座，复用 P10 胜率门禁（`ci_low>0.5` 且 mean/min 不回归 → `STRICTLY_BETTER`）。
+2. 对以下三个候选**逐一**执行：
+   - 编辑 `src/agent/params/strategy.json` 的 `staged_cap2` 到该候选的 wheat/melon（草莓三阶段已是 34，不动；其余逐字节不变）；
+   - 运行 `.venv\Scripts\python.exe tools\gate_c_check.py --workers 10 --wheat <W> --melon <M> --straw 34`；
+   - 输出自动落到 `replay_catalog/references/gate_c_w<W>_m<M>_s34.json`。
+   - 候选清单：`w50_m15_s34`(W=50,M=15)、`w50_m26_s34`(W=50,M=26)、`w30_m26_s34`(W=30,M=26)。
+3. 三份全跑完后，**把 `strategy.json` 还原到 champion 默认**（`wheat_full_cap=40`、`melon_early_cap=20`），保持工作区干净、**不 commit、不 push**。
+4. 回报：三份 JSON 的 `verdict / ci_low / paired_score / mean_reward / min_reward / wins-draws-losses` + 任何 ABORT/异常。CARROT/TOMATO 不碰。
+5. 晋级判定（**留待讨论后由我方执行，不在 Cursor 侧提交**）：
+   - `STRICTLY_BETTER` → 该候选通过 Gate C；
+   - 非 `STRICTLY_BETTER`（INCONCLUSIVE / REGRESS / CRASH）→ 该候选不晋级；
+   - **严禁为过 Gate 放宽 `ci_low>0.5`**；ci_low=0.508 边际，若三份都边际或互有出入，讨论时一并评估风险与选谁。
 
 - **关键校正（取代 §16.19.20 的 Gate C 写法）**：§16.19.20 第 2 步所写 `winrate_gate --mode file` 在蒸馏写盘后**失效**——该 harness 在 `--mode file` 下候选与对手都是文件 agent，均从磁盘读同一 `strategy.json`，蒸馏后对手会读到蒸馏配置，无法构成"蒸馏默认 vs 旧 champion"对垒。`gate_c_check.py` 用 `temporary_overrides` 把对手锁回 champion cap，正是对垒本体，故 **Gate C 以 `gate_c_check.py` 为准**。
-- 证据（待补）：`replay_catalog/references/gate_c_w50_m15_s34.json`（Cursor 跑出后填）。
+- 证据（待补）：`replay_catalog/references/gate_c_w{50,50,30}_m{15,26,26}_s34.json`（Cursor 跑出三份后填）。
 
 ### 16.20 D18：长窗口线上复盘，三象限胜出（2026-08-13 17:51 CST）
 
