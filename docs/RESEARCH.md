@@ -72,11 +72,13 @@
 - 当前集成分支为 `codex/strategy-cluster-research`；`master` 停在旧的 closed-experiment 状态，当前不能作为生产真源。
 - 2026-08-13 之后该分支有 31 个提交，其中多次把同一 P11 实验拆成指令、修订、结果和复述。历史已被远程机器消费，不做 rebase/squash；从本治理提交起执行“一个实验一个里程碑”。
 - 现有 `codex/crop-mix-mid`、`codex/live-recovery-terminal-logistics` 与本地 backup/worktree 保留作历史 fixture，不继续承载新工作。新实验从集成分支短分叉，结束时只合并一个审计完的逻辑提交。
-- GitHub 私有仓只用于同步代码与可再生证据，不提交 `replay/`、`.venv/`、worktree、`dist/` 或密钥。Codex 不再自行同步远端；需要同步时只向用户给出明确命令，由用户手动执行。
+- GitHub 私有仓只用于同步代码与可再生证据，不提交 `replay/`、`.venv/`、worktree、`dist/` 或密钥。本机 Codex 不再自行同步远端；需要同步集成分支时只向用户给出明确命令。Windows Cursor 例外：允许使用机器上已配置的 Git 凭据，把 campaign 代码和结果普通 push 到专用实验分支，禁止 force-push、禁止直接 push 集成分支或 submission tag。
 
 ## 8. Windows 自主算力 Campaign
 
 目标不是“一次把所有规划混进生产”，而是用一个 prompt 让 Cursor 无人值守地完成多个**隔离实验 lane**，每条 lane 独立实现、筛选、淘汰，最终最多晋级一个组合。生产默认在最终 holdout 通过前保持不变。
+
+远端交接分支固定为 `codex/windows-scaling-campaign`。Cursor 从集成分支创建/续跑该分支，每完成 Phase 0、每条 lane 和最终决策，形成一个完整里程碑 commit 并普通 push；不得 rebase/force-push，不得合并回 `codex/strategy-cluster-research`。若临时网络失败，继续本地运行并在最终报告给出待执行 push 命令。
 
 ### 8.1 评测先行
 
