@@ -112,6 +112,10 @@ def test_sell_then_buy_cash_prefix_and_shed_are_order_sensitive():
     )
     assert good["players"][0]["shed"].get("WHEAT", 0) == 1
     assert bad["players"][0]["shed"].get("WHEAT", 0) == 0
+    assert good["failed_orders"] == []
+    assert bad["failed_orders"] == [
+        {"index": 0, "player": 0, "op": "BUY_PRODUCT", "item": "WHEAT"}
+    ]
     assert good["players"][0]["cash"] < bad["players"][0]["cash"]
 
 
