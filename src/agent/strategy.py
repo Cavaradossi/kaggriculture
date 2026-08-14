@@ -44,10 +44,13 @@ L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
 # override in scheduler_turn.py is guarded by `if behavior[...]`.
 L_BEHAVIORAL_SEARCH = "behavioral_search"
 L_PLANNER_BEHAVIOR = "planner_behavior"
+# Windows core-planner v2 (default OFF). Isolated from production caps.
+L_CAPITAL_PLANNER_V2 = "capital_planner_v2"
+L_DEADLINE_SCHEDULER_V2 = "deadline_scheduler_v2"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_BEHAVIORAL_SEARCH,
-              L_PLANNER_BEHAVIOR)
+              L_PLANNER_BEHAVIOR, L_CAPITAL_PLANNER_V2, L_DEADLINE_SCHEDULER_V2)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -58,6 +61,8 @@ DEFAULTS = {
     L_TERMINAL_CREW: False,
     L_BEHAVIORAL_SEARCH: False,
     L_PLANNER_BEHAVIOR: False,
+    L_CAPITAL_PLANNER_V2: False,
+    L_DEADLINE_SCHEDULER_V2: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -186,6 +191,18 @@ PARAM_DEFAULTS = {
     # default; promoted only after the pool gate shows reward + work_share
     # improvement WITHOUT a move_share regression (Manhattan drop alone is not
     # sufficient evidence per EXPERIMENT_HISTORY §16.6).
+    L_CAPITAL_PLANNER_V2: {
+        "horizon_days": 4,
+        "beam_width": 16,
+        "max_expanded": 256,
+        "timeout_ms": 400,
+    },
+    L_DEADLINE_SCHEDULER_V2: {
+        "horizon_hours": 24,
+        "timeout_ms": 8,
+        "max_nodes": 4000,
+        "max_augmentations": 64,
+    },
     "route_zone": {
         # Extra assignment cost for a task outside the unit's home quadrant.
         # ~ one quadrant crossing; large enough to keep hands in-zone, small

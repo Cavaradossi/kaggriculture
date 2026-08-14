@@ -323,6 +323,13 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     """
     orders = []
     cash_reserve = float(budget.get("cash_reserve", 0.0)) if budget else 0.0
+    try:
+        from src.agent.strategy import is_enabled as _layer_on, L_CAPITAL_PLANNER_V2
+        extra = float(plan.get("capital_cash_reserve") or 0.0)
+        if extra > 0 and _layer_on(L_CAPITAL_PLANNER_V2):
+            cash_reserve = max(cash_reserve, extra)
+    except Exception:
+        pass
     shed_buffer = int(budget.get("shed_buffer", 0)) if budget else 0
     feed_reserve = _feed_reserve(state, plan)
     fert_reserve = _fertilizer_reserve(state, plan)

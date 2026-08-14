@@ -797,6 +797,14 @@ def build_turn_actions(state, plan, routing_mode=None):
         }
     assignment = ([None] * len(units) if mode == "legacy"
                   else assign(units, tasks, mode, zone_params))
+    if mode != "legacy":
+        try:
+            from src.agent.deadline_scheduler_v2 import assign_or_none as _ds_v2
+            alt = _ds_v2(units, tasks, state)
+            if alt is not None and len(alt) == len(units):
+                assignment = alt
+        except Exception:
+            pass
     return [_unit_action(pos, state, plan, claimed, budget, idx,
                          tasks[assignment[idx]] if assignment[idx] is not None else None,
                          acted, pickup_batch, behavior)

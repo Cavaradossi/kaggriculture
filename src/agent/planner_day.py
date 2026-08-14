@@ -576,4 +576,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     # L4: tournament meta-control -- calibrate risk to the live money lead/lag
     # (gated by meta_control flag). No-op unless enabled.
     plan, _meta_mode = meta_controller.adjust_plan(plan, state.money(), opp_money)
+    # Default-OFF rolling-horizon capital beam. Identity when the layer is off.
+    from src.agent.capital_planner_v2 import apply as _apply_capital_v2
+    plan = _apply_capital_v2(state, plan)
     return plan

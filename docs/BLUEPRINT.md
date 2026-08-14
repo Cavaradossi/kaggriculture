@@ -106,6 +106,8 @@ src/agent/
   e6_consumer.py            # L3 对手流量消费（strategy 层；生产默认 off；D-track 接管新增）
   market_impact.py          # L2 共享市场冲击（strategy 层；生产默认 off；D-track 接管新增）
   meta_controller.py        # L4 锦标赛元控制（strategy 层；生产默认 off；D-track 接管新增）
+  capital_planner_v2.py     # 日初资源约束 rolling-horizon beam（默认 off）
+  deadline_scheduler_v2.py  # 时间扩展 successive-shortest-path / MCF（默认 off）
   strategy.py               # 读取 params/strategy.json 的 L2/L3/L4 开关（D-track 接管新增）
   budget.py                  # 读 params/budget.json (profiling 冻结)
   degrade.py                 # 降级阶梯控制器（第 0 层，理由见下）
@@ -151,7 +153,7 @@ tests/
   | 5 | `safety_layer` |
   | 4 | `scheduler_turn` / `routing` / `market_planner` |
   | 3 | `planner_day` / `archetypes` |
-  | 2 | `ledger/*` / `opponent_tracker` |
+  | 2 | `ledger/*` / `opponent_tracker` / `e6_consumer` / `market_impact` / `meta_controller` / `capital_planner_v2` / `deadline_scheduler_v2` |
   | 1 | `state_parser` |
   | 0（最底） | `contracts` / `constants` / `capability` / `consumption` / `budget` / `degrade` / `build_id` / `lib/*` |
 

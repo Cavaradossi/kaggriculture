@@ -1,0 +1,230 @@
+{
+  "id": "windows_core_planner_v2",
+  "frozen_at": "2026-08-14T17:50:00+08:00",
+  "rng_seed": 202608142,
+  "note": "NEW disjoint train/tuning/validation/holdout. Not the 20260814 windows_scaling_campaign split. Holdout sealed until validation passes; readable once.",
+  "champion": {
+    "submission": "55475353",
+    "commit": "6ad08fe",
+    "role": "production_baseline"
+  },
+  "head_distilled_v1": {
+    "submission": "55498624",
+    "commit": "HEAD",
+    "role": "independent_baseline_not_champion"
+  },
+  "production_defaults_frozen": true,
+  "holdout_readable_once": true,
+  "open_loop_replay": "forecast_and_stress_only_not_winrate",
+  "forbidden": [
+    "rename_static_macro_as_dp",
+    "rename_task_reorder_as_mcf",
+    "promote_from_vs_PASS",
+    "rung_div_20",
+    "revive_param_search",
+    "change_production_caps_to_pass_gate"
+  ],
+  "seeds": {
+    "generator": "random.Random(202608142).shuffle(range(1,20000))",
+    "train": [
+      204,
+      1385,
+      1866,
+      1888,
+      3048,
+      3595,
+      4793,
+      4831,
+      5089,
+      5105,
+      5134,
+      5818,
+      5888,
+      8658,
+      9109,
+      9275,
+      9995,
+      10000,
+      10062,
+      11000,
+      11239,
+      12541,
+      12980,
+      13215,
+      14217,
+      15451,
+      15788,
+      16198,
+      17740,
+      18076,
+      18265,
+      19205
+    ],
+    "tuning": [
+      783,
+      851,
+      3668,
+      4092,
+      4258,
+      6242,
+      6992,
+      7932,
+      8045,
+      8523,
+      15937,
+      16705,
+      16792,
+      16968,
+      17015,
+      17132
+    ],
+    "validation": [
+      1988,
+      4390,
+      4456,
+      5465,
+      7930,
+      8069,
+      8390,
+      10705,
+      12051,
+      12845,
+      12863,
+      14049,
+      14369,
+      15079,
+      15143,
+      15892,
+      16042,
+      16324,
+      16577,
+      16908,
+      17228,
+      17770,
+      18308,
+      18515
+    ],
+    "holdout": [
+      344,
+      1430,
+      2429,
+      2671,
+      4971,
+      5694,
+      6422,
+      6479,
+      6781,
+      8861,
+      9176,
+      9629,
+      9957,
+      12068,
+      13331,
+      15380,
+      15635,
+      15644,
+      15791,
+      17465,
+      18171,
+      18459,
+      18832,
+      19120
+    ],
+    "overlap_with_old_20260814_train_head": []
+  },
+  "opponent_matrix": [
+    {
+      "id": "champion_6ad08fe",
+      "kind": "isolated_file",
+      "commit": "6ad08fe",
+      "worktree": ".wt_champion_6ad08fe"
+    },
+    {
+      "id": "head_layers_off",
+      "kind": "inprocess_production",
+      "layers": {
+        "capital_planner_v2": false,
+        "deadline_scheduler_v2": false
+      },
+      "role": "paired_baseline"
+    },
+    {
+      "id": "cap1",
+      "kind": "isolated_or_override",
+      "layers": {
+        "staged_cap2": false
+      }
+    },
+    {
+      "id": "lock_0443629",
+      "kind": "isolated_file",
+      "commit": "0443629",
+      "worktree": ".wt_0443629"
+    },
+    {
+      "id": "fert_af14b0f",
+      "kind": "isolated_file",
+      "commit": "af14b0f",
+      "worktree": ".wt_af14b0f"
+    },
+    {
+      "id": "joint_c224927",
+      "kind": "isolated_file",
+      "commit": "c224927",
+      "worktree": ".wt_c224927"
+    },
+    {
+      "id": "reactive_market_bot",
+      "kind": "sell_wrapper",
+      "policy": "reactive"
+    },
+    {
+      "id": "glut_bot",
+      "kind": "sell_wrapper",
+      "policy": "glut"
+    },
+    {
+      "id": "withhold_bot",
+      "kind": "sell_wrapper",
+      "policy": "withhold"
+    }
+  ],
+  "baseline": "HEAD with capital_planner_v2 and deadline_scheduler_v2 OFF; same (seed, opponent, seat) deltas",
+  "metrics": {
+    "disaster_threshold": 40000,
+    "wilson_z": 1.96,
+    "margin_delta_win": 0.5,
+    "own_reward_p10_max_regression": 0.02,
+    "normal_p99_ms": 50.0,
+    "day_boundary_p99_ms": 500.0,
+    "bootstrap_lb_margin_delta_gt": 0.0
+  },
+  "screens": {
+    "train_tuning": {
+      "seed_slice": [
+        0,
+        8
+      ],
+      "seats": "both",
+      "kill_if_fail": true
+    },
+    "validation": {
+      "readable_once_per_lane_winner": true
+    },
+    "holdout": {
+      "reads_allowed": 1,
+      "only_after_validation_pass": true
+    }
+  },
+  "budget": {
+    "max_full_equivalent_games": 60000,
+    "max_wall_hours": 12,
+    "rung_counting": "real_closed_loop_rollouts_never_div20"
+  },
+  "promotion": {
+    "on_fail": "keep_55475353_and_HEAD_defaults",
+    "package": false,
+    "upload": false,
+    "change_production_defaults": false
+  }
+}

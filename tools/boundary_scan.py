@@ -55,6 +55,8 @@ LAYER = {
     "src.agent.e6_consumer": 2,   # L3 opponent-flow consumer
     "src.agent.market_impact": 2,  # L2 shared-market price coordination
     "src.agent.meta_controller": 2,  # L4 tournament meta-control
+    "src.agent.capital_planner_v2": 2,  # default-OFF day-start rolling-horizon beam
+    "src.agent.deadline_scheduler_v2": 2,  # default-OFF time-expanded SSP / MCF
     "src.agent.state_parser": 1,
     "src.agent.contracts": 0,
     "src.agent.constants": 0,

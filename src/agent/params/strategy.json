@@ -8,7 +8,9 @@
     "spatial_cluster": false,
     "terminal_crew": false,
     "behavioral_search": false,
-    "planner_behavior": false
+    "planner_behavior": false,
+    "capital_planner_v2": false,
+    "deadline_scheduler_v2": false
   },
   "params": {
     "market_impact": {
@@ -63,6 +65,18 @@
       "early_wheat_day": 3,
       "large_herd_rebalance": false,
       "large_herd_threshold": 12
+    },
+    "capital_planner_v2": {
+      "horizon_days": 4,
+      "beam_width": 16,
+      "max_expanded": 256,
+      "timeout_ms": 400
+    },
+    "deadline_scheduler_v2": {
+      "horizon_hours": 24,
+      "timeout_ms": 8,
+      "max_nodes": 4000,
+      "max_augmentations": 64
     },
     "planner_behavior": {
       "route_animal_care": false,

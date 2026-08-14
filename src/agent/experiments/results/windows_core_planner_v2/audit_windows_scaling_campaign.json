@@ -1,0 +1,52 @@
+{
+  "audit_of": "origin/codex/windows-scaling-campaign",
+  "audited_at": "2026-08-14T17:50:00+08:00",
+  "branch_head": "77f747a",
+  "verdict": "not_a_successful_planner_campaign",
+  "do_not_treat_as_success": true,
+  "findings": [
+    {
+      "id": "TOY-PLANNER",
+      "severity": "block",
+      "summary": "capital.py scored 8 named macros with a linear heuristic (cash + days_left*(planted*45+herd*90+crew*80)). No explicit resource transition, no feasibility/dominance pruning, no rolling-horizon DP/beam over joint (land, crew, herd, cohort, reserve, liquidate).",
+      "evidence": "src/agent/campaign/capital.py MACROS/_score/choose_macro on origin/codex/windows-scaling-campaign"
+    },
+    {
+      "id": "TOY-SCHEDULER",
+      "severity": "block",
+      "summary": "scheduler.py reordered task rank/bias by slack heuristic. Explicitly did not import routing and did not build a time-expanded assignment / min-cost-flow graph. Naming it a scheduler lane oversold task reordering.",
+      "evidence": "src/agent/campaign/scheduler.py enrich_tasks"
+    },
+    {
+      "id": "FAKE-RUNGS",
+      "severity": "block",
+      "summary": "scaling_capital.json reports rungs 1000/2000/4000 with identical paired_score 0.875 and knee=4000. Campaign notes and parent prompt record rung//20 nominal conversion. Those rungs are not 1000/2000/4000 real closed-loop games.",
+      "evidence": "src/agent/experiments/results/windows_scaling_campaign/scaling_capital.json"
+    },
+    {
+      "id": "TREE-CACHE",
+      "severity": "block",
+      "summary": "load_tree cached on first miss via _TREE_LOADED. Changing the JSON on disk without reset_tree_cache() kept the old tree. Distill rungs that claimed different model hashes were not proven to reload.",
+      "evidence": "src/agent/campaign/capital.py _tree(); tree.py load_tree"
+    },
+    {
+      "id": "GAME-COUNT-416",
+      "severity": "note",
+      "summary": "Parent campaign recorded ~416 games. That volume is small relative to 60k cap and cannot underwrite scaling-law claims.",
+      "evidence": "campaign operator notes / phase4_decision.json n_games=144 validation only"
+    },
+    {
+      "id": "VALIDATION-POOLED-WEAK-BOTS",
+      "severity": "block_if_repeated",
+      "summary": "Validation mixed champion, distilled-v1, and cap1 into one Wilson (23/24, ci_low=0.798). Weak bots can inflate a pooled interval. New campaign forbids pooling weak bots into the promotion Wilson.",
+      "evidence": "phase4_decision.json validation opponents"
+    },
+    {
+      "id": "NO-SURVIVOR-CORRECT",
+      "severity": "note",
+      "summary": "Final no-survivor because CVaR10 vs production baseline regressed. Holdout unread. That decision was correct; this campaign must not revive the toy macros.",
+      "evidence": "phase4_decision.json validation_reasons=['cvar10_regressed']"
+    }
+  ],
+  "reuse": "Eval harness ideas (IsolatedFileAgent, seed clusters, Wilson) may be reused. Algorithm bodies must be rewritten."
+}
