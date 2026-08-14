@@ -1,0 +1,73 @@
+{
+  "baseline": "6ad08fe / layer-OFF HEAD",
+  "decision": "kill_no_distill",
+  "distilled": null,
+  "elapsed_s": 16.411042100022314,
+  "kind": "oracle_closed_loop",
+  "lane": "shared_quote",
+  "prereg": "e8_shared_quote",
+  "production_defaults_unchanged": true,
+  "reports": [
+    {
+      "crashes": 0,
+      "cvar10": 22812.0,
+      "disaster": 2,
+      "draws": 0,
+      "illegal": 0,
+      "label": "shared-quote vs 6ad08fe",
+      "losses": 1,
+      "mean_reward": 23751.5,
+      "n": 2,
+      "paired_score": 0.0,
+      "verdict": "KILL (no independent gain)",
+      "wilson_high": 0.7934567085261071,
+      "wilson_low": 0.0,
+      "wins": 0
+    },
+    {
+      "crashes": 0,
+      "cvar10": 22812.0,
+      "disaster": 2,
+      "draws": 0,
+      "illegal": 0,
+      "label": "shared-quote vs matrix (observational)",
+      "losses": 1,
+      "mean_reward": 23751.5,
+      "n": 2,
+      "paired_score": 0.0,
+      "verdict": "KILL (no independent gain)",
+      "wilson_high": 0.7934567085261071,
+      "wilson_low": 0.0,
+      "wins": 0
+    }
+  ],
+  "rows": [
+    {
+      "candidate_first": true,
+      "crash": false,
+      "elapsed_s": 9.07227380000404,
+      "opponent": "6ad08fe",
+      "opponent_reward": 25517.0,
+      "opponent_status": "DONE",
+      "reward": 22812.0,
+      "seed": 4,
+      "status": "DONE",
+      "treatment": "shared-quote"
+    },
+    {
+      "candidate_first": false,
+      "crash": false,
+      "elapsed_s": 7.338384800008498,
+      "opponent": "6ad08fe",
+      "opponent_reward": 23654.0,
+      "opponent_status": "DONE",
+      "reward": 24691.0,
+      "seed": 4,
+      "status": "DONE",
+      "treatment": "shared-quote"
+    }
+  ],
+  "schema_version": 1,
+  "split": "train",
+  "survivors": []
+}

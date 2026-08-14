@@ -1,0 +1,32 @@
+{
+  "id": "e8_shared_quote",
+  "status": "killed",
+  "split_read": "train_only",
+  "holdout_read": false,
+  "validation_read": false,
+  "production_defaults_unchanged": true,
+  "distilled": null,
+  "baseline": {
+    "name": "6ad08fe / 55475353 champion and layer-OFF HEAD",
+    "note": "HEAD on this branch remains 6ad08fe plus Phase 0 tests. Gain vs champion and vs layer-OFF HEAD are the same comparison."
+  },
+  "oracle": {
+    "name": "shared_quote_sell",
+    "products": ["STRAWBERRY", "WOOL"],
+    "rule": "high quote (>=0.95 base) keeps champion cadence; mid quote batches 4; soft+glut or opponent dump withholds; floor 0.50; day-28 liquidation unchanged",
+    "vs_6ad08fe": {
+      "paired_score": 0.25,
+      "wins": 1,
+      "losses": 3,
+      "mean_reward": 70058.5,
+      "cvar10": 22812.0,
+      "disaster": 2,
+      "crashes": 0,
+      "illegal": 0,
+      "verdict": "KILL"
+    },
+    "evidence": "src/agent/experiments/results/e8_shared_quote_train.json"
+  },
+  "decision": "kill_no_distill",
+  "interpretation": "Narrow STRAWBERRY/WOOL sell/hold lost the 4-seed cluster screen vs 6ad08fe (1W/3L, paired 0.25). Dummy opponents were not run. Holdout unread. Do not distill. Leave production unchanged."
+}

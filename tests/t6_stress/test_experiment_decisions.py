@@ -58,6 +58,20 @@ def test_e7_market_response_killed_without_touching_production():
     assert is_enabled(L_E6_CONSUMER) is False
 
 
+def test_e8_shared_quote_killed_without_touching_production():
+    report = _result("e8_shared_quote.json")
+    assert report["decision"] == "kill_no_distill"
+    assert report["distilled"] is None
+    assert report["holdout_read"] is False
+    assert report["validation_read"] is False
+    assert report["production_defaults_unchanged"] is True
+    assert is_enabled(L_E6_CONSUMER) is False
+    assert is_enabled(L_SPATIAL_CLUSTER) is False
+    train = _result("e8_shared_quote_train.json")
+    assert train["decision"] == "kill_no_distill"
+    assert train["split"] == "train"
+
+
 def test_spatial_cluster_experiment_defaults_off():
     assert is_enabled(L_SPATIAL_CLUSTER) is False
     assert is_enabled(L_TERMINAL_CREW) is False

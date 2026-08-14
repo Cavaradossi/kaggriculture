@@ -23,8 +23,8 @@ from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
 from tools.winrate_gate import IsolatedFileAgent, seed_cluster_summary, wilson_ci  # noqa: E402
 
-PREREG = os.path.join(ROOT, "src", "agent", "experiments", "prereg",
-                      "e7_market_response.json")
+DEFAULT_PREREG = os.path.join(ROOT, "src", "agent", "experiments", "prereg",
+                              "e7_market_response.json")
 CHAMPION_MAIN = os.path.join(ROOT, ".wt_champion_6ad08fe", "main.py")
 HEAD_OFF = os.path.join(ROOT, "tools", "oracles", "head_off.py")
 
@@ -38,6 +38,9 @@ TREATMENTS = {
         "sell-now": os.path.join(ROOT, "tools", "oracles", "sell_now.py"),
         "batch": os.path.join(ROOT, "tools", "oracles", "sell_batch.py"),
         "hold": os.path.join(ROOT, "tools", "oracles", "sell_hold.py"),
+    },
+    "shared_quote": {
+        "shared-quote": os.path.join(ROOT, "tools", "oracles", "shared_quote.py"),
     },
 }
 
@@ -63,8 +66,9 @@ def disaster_count(values, floor=25000.0):
     return sum(1 for value in values if float(value) < floor)
 
 
-def load_prereg():
-    with open(PREREG, encoding="utf-8") as handle:
+def load_prereg(path=None):
+    target = path or DEFAULT_PREREG
+    with open(target, encoding="utf-8") as handle:
         return json.load(handle)
 
 
@@ -133,9 +137,11 @@ def summarize(rows, label, baseline_mean=None, baseline_cvar=None,
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--lane", choices=("animal", "sell", "head"), default="animal")
+    parser.add_argument("--lane", choices=("animal", "sell", "head", "shared_quote"),
+                        default="animal")
     parser.add_argument("--split", choices=("train", "validation", "holdout"),
                         default="train")
+    parser.add_argument("--prereg", default=DEFAULT_PREREG)
     parser.add_argument("--opponents", default="6ad08fe,distilled-v1,glut,withhold,reactive")
     parser.add_argument("--treatments", default="")
     parser.add_argument("--seeds", default="")
@@ -144,7 +150,7 @@ def main():
     parser.add_argument("--quick", action="store_true",
                         help="1 seed, 6ad08fe only — harness smoke")
     args = parser.parse_args()
-    prereg = load_prereg()
+    prereg = load_prereg(args.prereg)
     seeds = [int(s) for s in args.seeds.split(",") if s.strip()] or list(
         prereg["splits"][args.split]
     )
@@ -207,7 +213,7 @@ def main():
         "kind": "oracle_closed_loop",
         "lane": args.lane,
         "split": args.split,
-        "prereg": "e7_market_response",
+        "prereg": prereg.get("id", os.path.splitext(os.path.basename(args.prereg))[0]),
         "elapsed_s": time.perf_counter() - t0,
         "production_defaults_unchanged": True,
         "distilled": None,
@@ -217,9 +223,10 @@ def main():
         "decision": "distill" if survivors else "kill_no_distill",
         "rows": rows,
     }
+    prereg_id = prereg.get("id", "e7_market_response")
     out = args.out_json or os.path.join(
         ROOT, "src", "agent", "experiments", "results",
-        f"e7_{args.lane}_{args.split}.json",
+        f"{prereg_id}_{args.lane}_{args.split}.json",
     )
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as handle:

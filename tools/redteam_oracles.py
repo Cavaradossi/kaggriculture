@@ -15,12 +15,25 @@ from src.agent.strategy import ALL_LAYERS, is_enabled  # noqa: E402
 
 PREREG = os.path.join(ROOT, "src", "agent", "experiments", "prereg",
                       "e7_market_response.json")
+E8_PREREG = os.path.join(ROOT, "src", "agent", "experiments", "prereg",
+                         "e8_shared_quote.json")
 STRATEGY = os.path.join(ROOT, "src", "agent", "params", "strategy.json")
 TEACHER_ONLY = ("future_opponent_actions", "future_prices", "hidden_seed")
 
 
-def check_prereg():
-    with open(PREREG, encoding="utf-8") as handle:
+def _oracle_blocks(doc):
+    blocks = []
+    if isinstance(doc.get("oracle"), dict):
+        blocks.append(doc["oracle"])
+    for key in ("oracle_a", "oracle_b"):
+        if isinstance(doc.get(key), dict):
+            blocks.append(doc[key])
+    return blocks
+
+
+def check_prereg(path=None, sibling=None):
+    target = path or PREREG
+    with open(target, encoding="utf-8") as handle:
         doc = json.load(handle)
     splits = doc["splits"]
     seen = []
@@ -37,14 +50,25 @@ def check_prereg():
     missing = required - set(doc["opponents"])
     if missing:
         findings.append(f"FAIL opponent matrix missing {sorted(missing)}")
-    online_a = set(doc["oracle_a"]["online_features"])
-    online_b = set(doc["oracle_b"]["online_features"])
-    leaked = (online_a | online_b) & set(TEACHER_ONLY)
+    online = set()
+    teacher = set()
+    for block in _oracle_blocks(doc):
+        online |= set(block.get("online_features") or ())
+        teacher |= set(block.get("teacher_only") or ())
+    leaked = online & set(TEACHER_ONLY)
     if leaked:
         findings.append(f"FAIL teacher-only features marked online: {sorted(leaked)}")
-    teacher = set(doc["oracle_b"].get("teacher_only") or ())
     if "future_opponent_actions" not in teacher:
-        findings.append("FAIL teacher/online split not declared for oracle B")
+        findings.append("FAIL teacher/online split not declared")
+    if sibling and os.path.isfile(sibling):
+        with open(sibling, encoding="utf-8") as handle:
+            other = json.load(handle)
+        other_seeds = set()
+        for name in ("train", "validation", "holdout"):
+            other_seeds.update(other["splits"][name])
+        clash = set(seen) & other_seeds
+        if clash:
+            findings.append(f"FAIL seed overlap with sibling prereg: {sorted(clash)}")
     if not findings:
         findings.append("PASS prereg splits disjoint; opponent matrix complete; "
                         "teacher features not in online set")
@@ -55,7 +79,7 @@ def check_production_defaults():
     findings = []
     with open(STRATEGY, encoding="utf-8") as handle:
         data = json.load(handle)
-    new_layers = ("animal_mix_oracle", "sell_hold_oracle")
+    new_layers = ("animal_mix_oracle", "sell_hold_oracle", "shared_quote_sell")
     for name in new_layers:
         if data.get("layers", {}).get(name) is True:
             findings.append(f"FAIL production layer {name} is ON")
@@ -98,8 +122,16 @@ def check_result_file(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--result", action="append", default=[])
+    parser.add_argument("--prereg", action="append", default=[])
     args = parser.parse_args()
-    findings, _doc = check_prereg()
+    preregs = args.prereg or [path for path in (PREREG, E8_PREREG) if os.path.isfile(path)]
+    findings = []
+    for path in preregs:
+        sibling = None
+        if os.path.abspath(path) == os.path.abspath(E8_PREREG):
+            sibling = PREREG
+        block, _doc = check_prereg(path, sibling=sibling)
+        findings.extend(block)
     findings.extend(check_production_defaults())
     if args.result:
         for path in args.result:
@@ -108,7 +140,8 @@ def main():
         default_results = [
             os.path.join(ROOT, "src", "agent", "experiments", "results", name)
             for name in ("e7_animal_train.json", "e7_sell_train.json",
-                         "e7_head_train.json")
+                         "e7_head_train.json", "e8_shared_quote_train.json",
+                         "e8_shared_quote.json")
         ]
         for path in default_results:
             if os.path.isfile(path):

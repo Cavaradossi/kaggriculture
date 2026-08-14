@@ -1,0 +1,34 @@
+{
+  "id": "e8_shared_quote",
+  "stage": "E8",
+  "scope": "Narrow STRAWBERRY/WOOL shared-quote sell/hold (not dump-all / hold-all). Replay is observation only. Layers default OFF.",
+  "baseline_tag": "6ad08fe",
+  "layer_off_head": "codex/windows-market-response-v1@2411ad2",
+  "splits": {
+    "train": [4, 5, 6, 7],
+    "validation": [14, 15, 16, 17],
+    "holdout": [24, 25, 26, 27]
+  },
+  "opponents": ["6ad08fe", "distilled-v1", "glut", "withhold", "reactive"],
+  "oracle": {
+    "name": "shared_quote_sell",
+    "products": ["STRAWBERRY", "WOOL"],
+    "treatments": ["shared-quote"],
+    "rule": "sell champion cadence when quote is high; batch small lots near base; drip or withhold when shared inventory is glutted and quote is soft, using opponent recent net supply when tracked (STRAWBERRY) and inventory-I0 as the public proxy for untracked WOOL. Terminal liquidation from day 28 unchanged.",
+    "teacher_only": ["future_opponent_actions", "future_prices", "hidden_seed"],
+    "online_features": [
+      "prices",
+      "price_ratio",
+      "market_inventory",
+      "opponent_recent_net_supply",
+      "shed",
+      "day"
+    ]
+  },
+  "exit_rule": "Independent gain vs 6ad08fe AND vs layer-OFF HEAD on train (Wilson low > 0.5 on seed clusters). Dummy glut/withhold/reactive wins do not count. No gain -> kill, no distillation, do not read holdout. Gain -> validation (paired WR, mean, CVaR10, disaster non-regress, 0 crash/illegal) then CART/IF distill on online features only. Holdout read once.",
+  "budget": {
+    "train_screen": "4 seeds x 2 seats x 1 treatment vs 6ad08fe = 8 games; stop if killed",
+    "note": "E7 used seeds 0-3 / 10-13 / 20-23; this id must not overlap those."
+  },
+  "promotion": "strictly_better seed-cluster Wilson low > 0.5; mean/CVaR10/disaster non-regress; production defaults stay OFF until holdout survivor"
+}
