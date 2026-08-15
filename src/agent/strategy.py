@@ -50,6 +50,7 @@ L_PRESSURE_EXEC_MACRO = "pressure_exec_macro"  # macro: visible pressure plus se
 L_OPTION_CONSUMER = "option_consumer"  # macro: P2 day-boundary coupled option consumer
 L_OPTION_CONSUMER_V2 = "option_consumer_v2"  # macro: P2 repair lane -- v1 push + mechanistic joint-risk fallback to maintain
 L_HERD_FEED_ORACLE = "herd_feed_oracle"  # macro: joint feed reserve and herd retention oracle
+L_RESOURCE_ORACLE = "resource_oracle"  # macro: offline day-level resource DP posture (P2/P3 lane)
 L_BACKLOG_CREW = "backlog_crew"        # macro: raise crew target when same-day maintenance backlog exceeds capacity
 L_CAPITAL_PAYBACK = "capital_payback"  # macro: stop late animal capex with too little payback runway
 L_ANIMAL_ROI_GUARD = "animal_roi_guard"  # macro: species-specific remaining-runway ROI gate
@@ -67,8 +68,8 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
               L_MARKET_COMMITMENT_GUARD, L_SUPPLY_AWARE_MACRO,
-              L_PRESSURE_EXEC_MACRO, L_OPTION_CONSUMER, L_OPTION_CONSUMER_V2,
-              L_HERD_FEED_ORACLE,
+              L_PRESSURE_EXEC_MACRO,               L_OPTION_CONSUMER, L_OPTION_CONSUMER_V2,
+              L_HERD_FEED_ORACLE, L_RESOURCE_ORACLE,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
 
@@ -93,6 +94,7 @@ DEFAULTS = {
     L_OPTION_CONSUMER: False,
     L_OPTION_CONSUMER_V2: False,
     L_HERD_FEED_ORACLE: False,
+    L_RESOURCE_ORACLE: False,
     L_BACKLOG_CREW: False,
     L_CAPITAL_PAYBACK: False,
     L_ANIMAL_ROI_GUARD: False,
@@ -277,6 +279,17 @@ PARAM_DEFAULTS = {
         "wheat_tiles_per_feed_unit": 1,
         "min_wheat_cap": 50,
         "freeze_crops": ["STRAWBERRY", "MELON", "CARROT", "TOMATO"],
+    },
+    L_RESOURCE_ORACLE: {
+        # Posture produced by tools/resource_oracle.py (FOUNDATION_PASS). Consumed
+        # ONLY when this layer is enabled. When OFF the consumer is a no-op and
+        # production is byte-identical to the staged_cap2 baseline. The posture
+        # values below are the surrogate's current output and are NOT promoted
+        # until the closed-loop paired gate (tools/winrate_gate.py --mode file)
+        # shows STRICTLY_BETTER with no crash/regression.
+        "buy_land": 3,
+        "hands": 4,
+        "crops": {"WHEAT": 60, "STRAWBERRY": 25, "MELON": 15},
     },
     L_BACKLOG_CREW: {
         "min_day": 5,

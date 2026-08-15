@@ -1,0 +1,166 @@
+{
+  "candidates_scored": 120,
+  "id": "resource-oracle-001",
+  "params": {
+    "baseline_herd": {
+      "COW": 10,
+      "SHEEP": 6
+    },
+    "land_days": {
+      "first": 6,
+      "second": 11
+    },
+    "liquidate_days": [
+      27,
+      29
+    ],
+    "produce_days": [
+      6,
+      24
+    ],
+    "reserve_floor": 300
+  },
+  "posture": {
+    "animals": "deferred (P3 capital lane; held at production baseline)",
+    "buy_land": 3,
+    "crops": {
+      "MELON": 15,
+      "STRAWBERRY": 25,
+      "WHEAT": 60
+    },
+    "hands": 4
+  },
+  "schedule": [
+    {
+      "action": "maintain",
+      "day": 0
+    },
+    {
+      "action": "maintain",
+      "day": 1
+    },
+    {
+      "action": "maintain",
+      "day": 2
+    },
+    {
+      "action": "maintain",
+      "day": 3
+    },
+    {
+      "action": "maintain",
+      "day": 4
+    },
+    {
+      "action": "maintain",
+      "day": 5
+    },
+    {
+      "action": "expand_land",
+      "day": 6
+    },
+    {
+      "action": "production_push",
+      "day": 7
+    },
+    {
+      "action": "production_push",
+      "day": 8
+    },
+    {
+      "action": "production_push",
+      "day": 9
+    },
+    {
+      "action": "production_push",
+      "day": 10
+    },
+    {
+      "action": "expand_land",
+      "day": 11
+    },
+    {
+      "action": "production_push",
+      "day": 12
+    },
+    {
+      "action": "production_push",
+      "day": 13
+    },
+    {
+      "action": "production_push",
+      "day": 14
+    },
+    {
+      "action": "production_push",
+      "day": 15
+    },
+    {
+      "action": "production_push",
+      "day": 16
+    },
+    {
+      "action": "production_push",
+      "day": 17
+    },
+    {
+      "action": "production_push",
+      "day": 18
+    },
+    {
+      "action": "production_push",
+      "day": 19
+    },
+    {
+      "action": "production_push",
+      "day": 20
+    },
+    {
+      "action": "production_push",
+      "day": 21
+    },
+    {
+      "action": "production_push",
+      "day": 22
+    },
+    {
+      "action": "production_push",
+      "day": 23
+    },
+    {
+      "action": "production_push",
+      "day": 24
+    },
+    {
+      "action": "maintain",
+      "day": 25
+    },
+    {
+      "action": "maintain",
+      "day": 26
+    },
+    {
+      "action": "liquidate",
+      "day": 27
+    },
+    {
+      "action": "liquidate",
+      "day": 28
+    },
+    {
+      "action": "liquidate",
+      "day": 29
+    }
+  ],
+  "schema_version": 1,
+  "source": "ledger/price-grounded day-level resource DP (surrogate)",
+  "status": "FOUNDATION_PASS",
+  "value": {
+    "day0_outlay": 7210,
+    "feasible": true,
+    "investment": 7210,
+    "min_cash_balance": 3000,
+    "revenue": 58757.0,
+    "terminal_balance": 54547.0
+  }
+}

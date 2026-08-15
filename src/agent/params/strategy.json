@@ -21,6 +21,7 @@
     "option_consumer": false,
     "option_consumer_v2": false,
     "herd_feed_oracle": false,
+    "resource_oracle": false,
     "backlog_crew": false,
     "capital_payback": false,
     "animal_roi_guard": false,
@@ -170,6 +171,12 @@
       "wheat_tiles_per_feed_unit": 1,
       "min_wheat_cap": 50,
       "freeze_crops": ["STRAWBERRY", "MELON", "CARROT", "TOMATO"]
+    },
+    "resource_oracle": {
+      "buy_land": 3,
+      "hands": 4,
+      "crops": {"WHEAT": 60, "STRAWBERRY": 25, "MELON": 15},
+      "_note": "Posture from tools/resource_oracle.py FOUNDATION_PASS. Applied ONLY when resource_oracle layer is enabled. Surrogate-derived; not promoted until the closed-loop paired gate shows STRICTLY_BETTER."
     },
     "backlog_crew": {
       "min_day": 5,

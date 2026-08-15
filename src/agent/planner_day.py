@@ -1018,6 +1018,54 @@ def _apply_herd_feed_oracle(state, plant_caps, plant_priority, seed_priority):
     )
 
 
+def _resource_oracle_state(state, buy_land_target, hire_count, plant_caps):
+    """Offline day-level resource DP posture (P2/P3 lane). Default OFF.
+
+    When the ``resource_oracle`` layer is enabled, this overrides the crop caps,
+    land target and (pre-terminal) crew target with the posture serialized by
+    tools/resource_oracle.py (FOUNDATION_PASS). When the layer is disabled it is a
+    pure no-op: it returns ``None`` and the caller passes the inputs through
+    unchanged, so production stays byte-identical to the staged_cap2 baseline.
+    """
+    if not _strategy.is_enabled(_strategy.L_RESOURCE_ORACLE):
+        return None
+    params = _strategy.params(_strategy.L_RESOURCE_ORACLE)
+    try:
+        posture_land = int(params.get("buy_land", buy_land_target))
+        posture_hands = int(params.get("hands", hire_count))
+        posture_crops = dict(params.get("crops", {}) or {})
+    except (TypeError, ValueError):
+        return None
+    posture_land = max(0, min(3, posture_land))
+    posture_hands = max(0, posture_hands)
+    return {
+        "enabled": True,
+        "buy_land": posture_land,
+        "hands": posture_hands,
+        "crops": posture_crops,
+        "day": int(state.day),
+    }
+
+
+def _apply_resource_oracle(state, buy_land_target, hire_count, plant_caps,
+                           plant_priority, seed_priority):
+    oracle_state = _resource_oracle_state(state, buy_land_target, hire_count, plant_caps)
+    if not oracle_state or not oracle_state.get("enabled"):
+        return (buy_land_target, hire_count, plant_caps,
+                plant_priority, seed_priority, oracle_state)
+    adjusted = dict(plant_caps)
+    for crop, cap in oracle_state["crops"].items():
+        if crop in CROPS:
+            adjusted[crop] = max(0, int(cap))
+    new_land = oracle_state["buy_land"]
+    # Preserve the terminal-day hire logic (terminal_sweep / terminal_crew): do
+    # not override crew on the last day.
+    new_hands = hire_count
+    if int(state.day) < SEASON_DAYS - 1:
+        new_hands = oracle_state["hands"]
+    return (new_land, new_hands, adjusted, plant_priority, seed_priority, oracle_state)
+
+
 def _phase_name(day):
     day = int(day)
     if day < 5:
@@ -1187,6 +1235,13 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         _apply_herd_feed_oracle(
             state, plant_caps, plant_priority, seed_priority
         )
+    )
+    # P2/P3 resource-oracle lane (default OFF). Pure no-op unless the
+    # ``resource_oracle`` layer is enabled; see _apply_resource_oracle.
+    (buy_land_target, hire_count, plant_caps, plant_priority, seed_priority,
+     resource_oracle_state) = _apply_resource_oracle(
+        state, buy_land_target, hire_count, plant_caps,
+        plant_priority, seed_priority,
     )
     for crop in list(plant_caps):
         if crop in CROPS and state.day > _plant_deadline(crop):
