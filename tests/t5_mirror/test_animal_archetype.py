@@ -137,6 +137,44 @@ def test_terminal_crew_is_an_explicit_off_by_default_experiment(enable_animals):
     assert plan["hire_count"] == 4
 
 
+def test_maintenance_fallback_is_explicit_and_freezes_shallow_commitments(enable_animals):
+    from src.agent import strategy
+    tiles = [[None] * 10 for _ in range(10)]
+    tiles[0][0] = {
+        "kind": "PLANT", "crop": "STRAWBERRY", "planted_day": 0,
+        "yield_units": 0, "watered_today": False,
+        "consecutive_unwatered": 1,
+    }
+    tiles[0][1] = {
+        "kind": "PLANT", "crop": "STRAWBERRY", "planted_day": 0,
+        "yield_units": 0, "watered_today": False,
+        "consecutive_unwatered": 1,
+    }
+    tiles[0][2] = {
+        "kind": "PLANT", "crop": "MELON", "planted_day": 0,
+        "yield_units": 6, "watered_today": False,
+        "consecutive_unwatered": 0,
+    }
+    state = GameState({
+        "player": 0, "day": 10, "hour": 0, "step": 240,
+        "farms": [{"money": 500, "tiles": tiles, "farmer": [4, 4],
+                   "hands": [[5, 4]], "unlocked_quadrants": ["NW", "NE"]}],
+        "private": {"shed": {}, "seeds": {}, "inventories": [{}, {}]},
+        "market": {"prices": {}}, "town": {"unlocked_shops": []},
+    })
+
+    default_plan = decide(state)
+    assert default_plan["maintenance_fallback"] is False
+    assert default_plan["plant_caps"]["STRAWBERRY"] > state.crop_count("STRAWBERRY")
+
+    with strategy.temporary_overrides(
+            params_by_layer={"staged_cap2": {"maintenance_fallback": True}}):
+        fallback_plan = decide(state)
+    assert fallback_plan["maintenance_fallback"] is True
+    assert fallback_plan["plant_caps"]["STRAWBERRY"] == state.crop_count("STRAWBERRY")
+    assert fallback_plan["plant_caps"]["MELON"] == state.crop_count("MELON")
+
+
 def test_animal_target_is_bounded_pending_a_conditional_fast_ramp():
     assert [_animal_target(day) for day in (0, 4, 5, 6, 7, 8, 10, 11, 29)] == [
         5, 7, 7, 8, 8, 9, 10, 10, 13,

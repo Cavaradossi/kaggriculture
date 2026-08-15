@@ -2,7 +2,7 @@ import os
 from src.agent.constants import (
     L1_CROP_CAPS, CROPS, STARTING_MONEY, LAND_PRICES, TILES_PER_QUADRANT,
     HANDS_PER_DAY, TILES_PER_ACTOR, WORKING_CAPITAL, hire_cost,
-    _CROP_PLANT_PRIORITY,
+    _CROP_PLANT_PRIORITY, is_production_day,
 )
 from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
@@ -299,6 +299,77 @@ def _staged_animal_targets(state, params):
     return {"COW": max(8, total - 4), "SHEEP": 4}
 
 
+def _plant_needs_harvest(tile, day):
+    if not isinstance(tile, dict) or tile.get("kind") != "PLANT":
+        return False
+    crop = tile.get("crop")
+    spec = CROPS.get(crop)
+    units = int(tile.get("yield_units", 0) or 0)
+    if spec is None:
+        return units > 0
+    if units <= 0:
+        return False
+    age = day - int(tile.get("planted_day", 0) or 0)
+    if age < int(spec.get("first_yield_day", 0)):
+        return False
+    return spec.get("ongoing") or units >= spec["max_yield"] or age >= spec["max_yield_day"]
+
+
+def _plant_needs_water(tile, day):
+    if not isinstance(tile, dict) or tile.get("kind") != "PLANT":
+        return False
+    if tile.get("watered_today", False):
+        return False
+    if int(tile.get("consecutive_unwatered", 0) or 0) >= 1:
+        return True
+    crop = tile.get("crop")
+    spec = CROPS.get(crop)
+    if spec is None:
+        return False
+    age = day - int(tile.get("planted_day", 0) or 0)
+    if spec.get("ongoing"):
+        return is_production_day(tile, day, spec) and int(
+            tile.get("fertilized_until_day", -1) or -1
+        ) >= day
+    start = (spec["max_yield_day"] + 1) // 2
+    return start <= age <= spec["max_yield_day"]
+
+
+def _maintenance_backlog(state):
+    """Approximate same-day work that should outrank new commitments."""
+    backlog = 0
+    for row in state.farm.get("tiles", []) or []:
+        if not isinstance(row, list):
+            continue
+        for tile in row:
+            if _plant_needs_harvest(tile, state.day):
+                backlog += 1
+            elif _plant_needs_water(tile, state.day):
+                backlog += 1
+            elif isinstance(tile, dict) and tile.get("kind") in ("COOP", "PASTURE"):
+                if tile.get("animal") is None:
+                    continue
+                if tile.get("yield_units", 0):
+                    backlog += 1
+                elif not tile.get("fed_today", False):
+                    backlog += 1
+                elif not tile.get("cared_today", False):
+                    backlog += 1
+    return backlog
+
+
+def _maintenance_fallback_active(state, params, hire_count):
+    if not params.get("maintenance_fallback", False):
+        return False
+    if int(state.day) < int(params.get("maintenance_fallback_min_day", 8)):
+        return False
+    units = max(1, len(state.unit_positions()), int(hire_count) + 1)
+    backlog = _maintenance_backlog(state)
+    ratio = float(params.get("maintenance_fallback_backlog_ratio", 1.5))
+    cash_floor = float(params.get("maintenance_fallback_cash_floor", 1000))
+    return backlog > units * ratio or state.money() < cash_floor
+
+
 def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     bootstrap = (state.step == 0)
     acfg = _load_animal_cfg()
@@ -434,6 +505,14 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
                 _strategy.L_TERMINAL_CREW).get("hands", 4)))
         else:
             hire_count = 0
+    maintenance_fallback = bool(
+        staged and _maintenance_fallback_active(state, staged_params, hire_count)
+    )
+    if maintenance_fallback:
+        owned = max(0, len(list(state.farm.get("unlocked_quadrants", ["NW"]))) - 1)
+        buy_land_target = min(buy_land_target, owned)
+        for crop in ("STRAWBERRY", "MELON", "CARROT", "TOMATO"):
+            plant_caps[crop] = min(int(plant_caps.get(crop, 0)), state.crop_count(crop))
     animal_mix = dict(FERTILIZER_BOOTSTRAP["animals"]) if bootstrap_animals else {}
     primary_species = acfg.get("species") or next(iter(animal_mix), "GOOSE")
     # Animal expansion target. The frozen opening plants exactly five animals
@@ -500,6 +579,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "shared_pickup_budget": _strategy.is_enabled(
             _strategy.L_SHARED_PICKUP_BUDGET
         ),
+        "maintenance_fallback": maintenance_fallback,
     }
     # P5 (post-P4, EXPERIMENT_HISTORY 16.19.10): the 3 graph-mined divergences are REAL
     # (state-controlled re-mine 6/6 persist), but the cause is day-level planner

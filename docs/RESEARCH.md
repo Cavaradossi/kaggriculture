@@ -38,6 +38,7 @@
 | Q18 | 导入的 blackbox crop lane 家族能否在冻结 champion 之外找到 survivor | 三个行为上不同的候选都在 train gate 败北；该 lane 家族无 survivor，继续只会重复同一失败面 | 停止 imported crop lanes；若继续搜索，必须换真正不同的 architecture family，而不是 crop-grid 变体 | `src/agent/experiments/results/bb_imported_crop_lanes.json`；对应 replay_catalog 参考文件 |
 | Q19 | 重提冻结 champion `55514254` 是否稳定并证明新优势 | catalog 状态 COMPLETE；36 public 为 `21W/15L`、mean margin `+5841.8`，市场审计显示 pre-market shortfall `0`、final sellable units `0` | 作为安全槽恢复成功；不视为相对 `55475353` 的策略改进证据，不触发新上传 | `replay_catalog/submissions/55514254.json`, `replay_catalog/references/55514254-market-audit.json` |
 | Q20 | 单独启用 staged cohort-control 承诺风险门能否改善稳定配对胜率 | train seeds 0–7 对当前 production 为 2/8 clusters、Wilson95 `[0.071,0.591]`，mean/min=`75410.6/39380.0`，0 crash | 未过 train；validation/holdout 不读，生产保持 `cohort_control=false`。该草莓承诺门单独不足以修复 lower-tail | `src/agent/experiments/prereg/cohort_control_standalone.json`, `src/agent/experiments/results/cohort_control_standalone.json`, `replay_catalog/references/cohort-control-standalone-001-train.json` |
+| Q21 | state-dependent maintenance fallback 能否在过载时冻结浅品新承诺并改善 lower-tail | train seeds 0–7 对当前 production 为 1/8 clusters、Wilson95 `[0.022,0.471]`，mean/min=`66820.3/28421.0`，0 crash | 直接拒绝；这条更强的 fallback 也无法修复 lower-tail。validation/holdout 不读，生产保持 `maintenance_fallback=false`，并切换到全新架构 lane | `src/agent/experiments/prereg/maintenance_fallback.json`, `src/agent/experiments/results/maintenance_fallback.json`, `replay_catalog/references/maintenance-fallback-001-train.json` |
 
 ## 3. 蒸馏路线复盘
 

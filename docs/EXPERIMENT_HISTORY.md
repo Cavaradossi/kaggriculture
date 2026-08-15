@@ -1462,3 +1462,11 @@ held-out 12–23 vs PASS：`open_care` 与 `early_wheat_procure` 在全部阈值
 - **结果**：train 为 `2W/0D/6L` clusters，paired score `0.25`，Wilson95 `[0.071,0.591]`，candidate mean/min `75410.6/39380.0`，0 crash。按两座位合并后只有 seeds 4 和 7 为正，方向不支持晋级。
 - **决策**：`REJECTED_TRAIN_GATE`。生产保持 `cohort_control=false`；不打包、不上传。若继续做承诺风险，应换更强的 state-dependent fallback，而不是单独打开这个草莓 exposure guard。
 - **证据**：`src/agent/experiments/prereg/cohort_control_standalone.json`、`src/agent/experiments/results/cohort_control_standalone.json`、`src/agent/experiments/specs/cohort_control_standalone.json`、`replay_catalog/references/cohort-control-standalone-001-train.json`。
+
+## 21. Maintenance fallback rejected; switch lane（2026-08-15）
+
+- **问题**：在 `staged_cap2` 下增加更强的 state-dependent fallback：当维护 backlog 超过可用劳动力或现金跌破 floor 时，冻结浅品新承诺和新扩地，只保留已有维护/收获/销售。候选仍只通过 `strategy.temporary_overrides` 进入，不改 production default。
+- **门禁**：train seeds `0..7`，双座位按 seed 聚类；train 不过则不读 validation/holdout。
+- **结果**：train 仅 `1/8` clusters 取胜，Wilson95 `[0.022,0.471]`，mean/min `66820.3/28421.0`，0 crash。该 fallback 比 cohort-control 更保守，但仍未修复 lower-tail。
+- **决策**：`REJECTED_TRAIN_GATE`。按本轮边界，两个局部候选已失败，停止这一局部修补族，下一步必须切换到全新架构 lane；生产保持 `maintenance_fallback=false`。
+- **证据**：`src/agent/experiments/prereg/maintenance_fallback.json`、`src/agent/experiments/results/maintenance_fallback.json`、`src/agent/experiments/specs/maintenance_fallback.json`、`replay_catalog/references/maintenance-fallback-001-train.json`。

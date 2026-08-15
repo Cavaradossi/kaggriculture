@@ -1,0 +1,35 @@
+{
+  "id": "maintenance-fallback-001",
+  "status": "REJECTED_TRAIN_GATE",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/maintenance_fallback.json",
+    "unique_change": "staged_cap2.maintenance_fallback=true via temporary override only",
+    "production_defaults_changed": false
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree",
+    "routing_mode": "hungarian",
+    "staged_cap2": true,
+    "maintenance_fallback": false
+  },
+  "train_gate": {
+    "evidence": "replay_catalog/references/maintenance-fallback-001-train.json",
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "clusters": 8,
+    "wins": 1,
+    "draws": 0,
+    "losses": 7,
+    "paired_score": 0.125,
+    "wilson95": [0.022, 0.47073012089741075],
+    "mean_reward": 66820.25,
+    "min_reward": 28421.0,
+    "crashes": 0,
+    "verdict": "WORSE"
+  },
+  "decision": {
+    "action": "do_not_promote",
+    "validation": "not_read",
+    "holdout": "sealed",
+    "reason": "The state-dependent maintenance fallback regressed the paired train gate against current production. It did not crash, but the clustered win rate collapsed to 1/8 and the lower bound stayed below 0.5."
+  }
+}
