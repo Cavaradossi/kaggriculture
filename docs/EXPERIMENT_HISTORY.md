@@ -23,6 +23,13 @@
 - 结果：train matrix `9W/0D/1L`、Wilson95 `[0.596,0.982]`、mean delta `+1189.1`、0 crash，但 `min_reward_delta=-14355.0`，违反预注册 lower-tail gate。
 - 决策：`REJECTED_TRAIN_GATE`；validation/holdout 未读，不打包、不上传，生产默认不变。后续不得调阈值重跑同一候选，应先做 option telemetry/attribution 或换更强 oracle。
 
+## 2026-08-15 P2 归因：option-consumer-001-attribution
+
+- 范围：只聚合 `src/agent/experiments/results/option_consumer_train.json`，不运行新 episode，不读取 validation/holdout。
+- 结果：20 行 paired delta 中 mean reward delta `+1189.1`、min reward delta `-14355.0`；唯一负 margin cluster 为 `top_tier_cow_sheep_profile-s30`（margin sum `-56`），worst reward row 是 cow/sheep seed31 candidate_first，candidate/control reward `118120/132475`。
+- 归因：按对手聚合，`early_land2_capital` 与 cow/sheep profile 都有负 mean reward delta，说明 coupled option 可能用更高风险换 margin，tail 风险不是单一阈值可解释。
+- 决策：不授权策略修改或上传；下一步若继续 P2，应先做 per-day activation/resource trajectory telemetry，或改用更强 offline oracle。
+
 ## 15. P0 速查清单（E0–E2 必过；动物三项移至 E3）
 
 - [x] E0：`kaggle-environments==1.32.6` + `kaggriculture.py` 哈希已 pin 并记录（upstream commit `1fa13d78`，逐字节一致）
