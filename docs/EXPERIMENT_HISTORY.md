@@ -44,6 +44,13 @@
 - 结果：train seeds `40,41` × 5 scripted opponents × 双座位，相对 production control 为 `8W/0D/2L`、Wilson95 `[0.490,0.943]`、mean delta `+5659.8`、0 crash，但 `min_reward_delta=-12838.0`，负簇为 `early_land2_capital-s41` 与 `melon_pressure_probe-s40`。
 - 决策：`REJECTED_TRAIN_GATE`；validation/holdout 未读，不打包、不上传。两个 P2/P3 shallow consumer/oracle 均有均值胜面但 tail 回退，该 lane 进入 cooldown；后续不得调 `feed_days/min_wheat_cap/freeze_crops` 重跑，应转向离线 resource oracle/DP 或新架构。
 
+## 2026-08-15 P2 repair lane：option-consumer-v2-001（ARCHIVED + COOLDOWN）
+
+- 假设：在 `option-consumer-001` 的 coupled push 之外加一个机制性 joint-risk 回退（maintain），当 macro option 无法同时保证维护、现金储备、shed 容量与终局可清算性时回到 maintain，从而修复 lower-tail 同时保留 train 均值胜面（用户规则：最多一次 repair，未过则归档 cooldown）。
+- 实现：新增默认 OFF 的 `option_consumer_v2` 策略层（`strategy.py` 注册 `L_OPTION_CONSUMER_V2`；`planner_day.py` 新增 `_option_consumer_v2_state` / `_apply_option_consumer_v2`；`strategy.json` 加 `option_consumer_v2` 开关与 fallback 阈值）。与 v1 相同 push（WHEAT 50→56、STRAWBERRY 34→40、CARROT 4→8、MELON cap 10），但 joint-risk 谓词（维护 + 现金储备 + shed 余量 + 终局可清算 + COW 线资本预留 + crop 上限）全满足才施加；否则 null transform（与 v1-OFF 逐字节一致）。生产 `strategy.json` 保持 `false`。
+- 结果：train seeds `30,31` × 5 scripted opponents × 双座位，相对 production control 为 `0W/10D/0L`、Wilson95 `[0.237,0.763]`、mean delta `0.0`、min delta `0.0`、0 crash（合并 artifact：`src/agent/experiments/results/option_consumer_v2_train_gate.json`）。telemetry 探针确认 v2 每局触发 400+ 次，但 joint-risk 谓词在绝大多数触发日失败（主因 `shed_headroom`：push 增量 ~76 shed 单位超过中期可用余量；次因 `cow_capital`/`cash_reserve`），仅间歇 push，且间歇 push 不复制 v1 的 marginal win。
+- 决策：`REJECTED_TRAIN_GATE` + 归档 cooldown；validation `32,33` / holdout `34,35` 不读，不打包、不上传，生产保持 `option_consumer=false` 与 `option_consumer_v2=false`。结论：v2 通过"几乎不 push"消除 tail，同时也消去 v1 的均值增益 → 与 control 无差异；seat/matchup 不稳定性（seed30/seed31 触发日状态相同却在 day19+ 分叉，Q44/Q45）非 plan-time 状态守卫可修。下一步必须换离线 resource oracle/DP 或新架构 lane，不得调 v2 阈值重跑同一候选。
+
 ## 15. P0 速查清单（E0–E2 必过；动物三项移至 E3）
 
 - [x] E0：`kaggle-environments==1.32.6` + `kaggriculture.py` 哈希已 pin 并记录（upstream commit `1fa13d78`，逐字节一致）

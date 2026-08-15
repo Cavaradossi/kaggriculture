@@ -3,6 +3,7 @@ from src.agent.constants import (
     L1_CROP_CAPS, CROPS, STARTING_MONEY, LAND_PRICES, TILES_PER_QUADRANT,
     HANDS_PER_DAY, TILES_PER_ACTOR, WORKING_CAPITAL, hire_cost,
     _CROP_PLANT_PRIORITY, is_production_day, PRODUCTS, ANIMAL_COST,
+    SHED_CAPACITY,
 )
 from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
@@ -775,6 +776,172 @@ def _apply_option_consumer(state, buy_land_target, hire_count, plant_caps):
     )
 
 
+# --- option_consumer_v2 (P2 repair lane) ------------------------------------
+# v1 applies a fixed crop-cap push (WHEAT 50->56, STRAWBERRY 34->40, CARROT
+# 4->8, +16 tiles) on days 9-18. On seat/matchup-driven cases this over-commits
+# the daily action budget and the downstream scheduler shifts the high-value
+# COW line toward SHEEP, costing reward (observed -14355 paired margin on
+# top_tier_cow_sheep_profile seed 31 candidate_first; the IDENTICAL trigger-day
+# state WINS on candidate_second, so the failure is seat/matchup instability,
+# not a fixable plan-time state -- see docs/RESEARCH.md). v2 applies the SAME
+# push only when a joint-risk predicate proves the four invariants the user
+# named -- maintenance, cash reserve, shed headroom, end-game liquidability --
+# plus a cow-line capital reservation all hold. Otherwise it returns the inputs
+# UNCHANGED (the `maintain` null transform), byte-identical to v1-OFF. This is
+# the single allowed repair; if it still fails the paired gate the lane is
+# archived and enters cooldown (no promotion to production).
+def _projected_cow_floor(state):
+    """Conservative high-value COW-line floor the push must not crowd."""
+    return max(8, _animal_target(state.day))
+
+
+def _option_consumer_v2_state(state, buy_land_target, hire_count, plant_caps):
+    if not _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_V2):
+        return None
+    params = _strategy.params(_strategy.L_OPTION_CONSUMER_V2)
+    try:
+        min_day = int(params.get("min_day", 9))
+        max_day = int(params.get("max_day", 18))
+        min_cash_after_land = float(params.get("min_cash_after_land", 900))
+        min_herd = int(params.get("min_herd", 8))
+        min_crop_units = int(params.get("min_crop_units", 32))
+        max_paid_land = max(0, min(3, int(params.get("max_paid_land", 2))))
+        target_hands = max(0, min(HANDS_PER_DAY, int(params.get("target_hands", 12))))
+        liquidation_headroom = max(0, int(params.get("shed_liquidation_headroom", 10)))
+        min_liquidation_days = max(0, int(params.get("min_liquidation_days", 8)))
+        cow_capital_reserve_mult = float(params.get("cow_capital_reserve_mult", 1.0))
+        crop_push_headroom = max(0, int(params.get("crop_push_headroom", 16)))
+    except (TypeError, ValueError):
+        return None
+    day = int(state.day)
+    paid_land = _paid_land_count(state)
+    herd = len(state.animal_structures())
+    crop_units = sum(state.crop_count(crop) for crop in CROPS)
+    shed_used = sum(max(0, int(state.shed().get(product, 0) or 0))
+                    for product in PRODUCTS)
+    next_land_price = LAND_PRICES[paid_land] if paid_land < len(LAND_PRICES) else None
+    land_feasible = (
+        next_land_price is not None
+        and paid_land < max_paid_land
+        and state.money() >= next_land_price + min_cash_after_land
+    )
+    production_feasible = (
+        crop_units >= min_crop_units
+        and shed_used <= 80
+        and herd >= min_herd
+        and day <= max_day
+    )
+    triggered = (
+        min_day <= day <= max_day
+        and production_feasible
+        and (land_feasible or paid_land >= max_paid_land)
+    )
+    target_land = max(int(buy_land_target), min(max_paid_land, paid_land + 1))
+    if not land_feasible:
+        target_land = max(int(buy_land_target), paid_land)
+    # Apply the same push as v1 to compute the candidate caps.
+    pushed = dict(plant_caps)
+    for crop, key in (
+        ("WHEAT", "target_wheat"),
+        ("STRAWBERRY", "target_strawberry"),
+        ("CARROT", "target_carrot"),
+        ("TOMATO", "target_tomato"),
+    ):
+        try:
+            pushed[crop] = max(0, int(params.get(key, pushed.get(crop, 0))))
+        except (TypeError, ValueError):
+            pass
+    try:
+        melon_target = max(0, int(params.get("target_melon", pushed.get("MELON", 0))))
+        pushed["MELON"] = min(int(pushed.get("MELON", 0)), melon_target)
+    except (TypeError, ValueError):
+        pass
+    # --- joint-risk predicate (the repair) ---
+    # (1) maintenance: the push only ever raises hire_count/land, never reduces
+    #     them, so maintenance stays feasible by construction.
+    maintenance_ok = True
+    # (2) cash reserve after the implied land buy.
+    cash_after_land = (state.money() - next_land_price
+                       if next_land_price is not None else state.money())
+    cash_reserve_ok = cash_after_land >= WORKING_CAPITAL
+    # (3) shed headroom: projected extra harvest from the push must fit with
+    #     liquidation headroom to spare.
+    extra_harvest = sum(
+        max(0, int(pushed.get(c, 0)) - int(plant_caps.get(c, 0)))
+        * CROPS.get(c, {}).get("max_yield", 0)
+        for c in CROPS
+    )
+    shed_ok = shed_used + extra_harvest <= SHED_CAPACITY - liquidation_headroom
+    # (4) end-game liquidability: enough days remain to sell the larger book.
+    remaining_days = SEASON_DAYS - day
+    liquidation_ok = remaining_days >= min_liquidation_days
+    # (5) cow-line capital reservation: keep enough cash to also fund the
+    #     high-value COW line after the push (seed + land cost included).
+    cow_floor = _projected_cow_floor(state)
+    cow_capital_reserve = cow_floor * ANIMAL_COST.get("COW", 400) * cow_capital_reserve_mult
+    extra_seed_cost = sum(
+        max(0, int(pushed.get(c, 0)) - int(plant_caps.get(c, 0)))
+        * CROPS.get(c, {}).get("seed", 0)
+        for c in CROPS
+    )
+    cash_after_push = cash_after_land - extra_seed_cost
+    cow_reserve_ok = cash_after_push >= WORKING_CAPITAL + cow_capital_reserve
+    # (5b) crop-push headroom: never push beyond the safe baseline plus a
+    #      reservation for the animal economy's share of the action budget.
+    base_crop = sum(int(plant_caps.get(c, 0)) for c in CROPS)
+    pushed_crop = sum(int(pushed.get(c, 0)) for c in CROPS)
+    crop_ceiling = base_crop + crop_push_headroom
+    cow_mix_ok = pushed_crop <= crop_ceiling
+    joint_risk_ok = (
+        maintenance_ok and cash_reserve_ok and shed_ok
+        and liquidation_ok and cow_reserve_ok and cow_mix_ok
+    )
+    reasons = []
+    if not cash_reserve_ok:
+        reasons.append("cash_reserve")
+    if not shed_ok:
+        reasons.append("shed_headroom")
+    if not liquidation_ok:
+        reasons.append("liquidation")
+    if not cow_reserve_ok:
+        reasons.append("cow_capital")
+    if not cow_mix_ok:
+        reasons.append("crop_headroom")
+    return {
+        "triggered": triggered,
+        "joint_risk_ok": joint_risk_ok,
+        "fallback_reason": None if joint_risk_ok else ",".join(reasons),
+        "day": day,
+        "paid_land": paid_land,
+        "target_paid_land": target_land,
+        "target_hands": target_hands,
+        "cash_after_land": cash_after_land,
+        "cash_after_push": cash_after_push,
+        "shed_used": shed_used,
+        "extra_harvest": extra_harvest,
+        "cow_floor": cow_floor,
+        "pushed_crop_caps": dict(pushed),
+        "base_crop_caps": dict(plant_caps),
+    }
+
+
+def _apply_option_consumer_v2(state, buy_land_target, hire_count, plant_caps):
+    option_state = _option_consumer_v2_state(
+        state, buy_land_target, hire_count, plant_caps
+    )
+    if (not option_state or not option_state["triggered"]
+            or not option_state["joint_risk_ok"]):
+        # Null transform: identical to v1-OFF / maintain. No behavior change.
+        return buy_land_target, hire_count, plant_caps, option_state
+    pushed = option_state["pushed_crop_caps"]
+    return (
+        max(int(buy_land_target), int(option_state["target_paid_land"])),
+        max(int(hire_count), int(option_state["target_hands"])),
+        pushed,
+        option_state,
+    )
+
+
 def _herd_feed_oracle_state(state, plant_caps):
     if not _strategy.is_enabled(_strategy.L_HERD_FEED_ORACLE):
         return None
@@ -1013,6 +1180,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     buy_land_target, hire_count, plant_caps, option_consumer_state = (
         _apply_option_consumer(state, buy_land_target, hire_count, plant_caps)
     )
+    buy_land_target, hire_count, plant_caps, option_consumer_v2_state = (
+        _apply_option_consumer_v2(state, buy_land_target, hire_count, plant_caps)
+    )
     plant_caps, plant_priority, seed_priority, herd_feed_oracle_state = (
         _apply_herd_feed_oracle(
             state, plant_caps, plant_priority, seed_priority
@@ -1123,6 +1293,8 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "backlog_crew": _strategy.is_enabled(_strategy.L_BACKLOG_CREW),
         "option_consumer": _strategy.is_enabled(_strategy.L_OPTION_CONSUMER),
         "option_consumer_state": option_consumer_state,
+        "option_consumer_v2": _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_V2),
+        "option_consumer_v2_state": option_consumer_v2_state,
         "herd_feed_oracle": _strategy.is_enabled(_strategy.L_HERD_FEED_ORACLE),
         "herd_feed_oracle_state": herd_feed_oracle_state,
         "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),

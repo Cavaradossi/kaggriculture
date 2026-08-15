@@ -48,6 +48,7 @@ L_MARKET_COMMITMENT_GUARD = "market_commitment_guard"  # macro: freeze shallow c
 L_SUPPLY_AWARE_MACRO = "supply_aware_macro"  # macro: day9-11 visible MELON pressure response
 L_PRESSURE_EXEC_MACRO = "pressure_exec_macro"  # macro: visible pressure plus self executable harvest/sell chain
 L_OPTION_CONSUMER = "option_consumer"  # macro: P2 day-boundary coupled option consumer
+L_OPTION_CONSUMER_V2 = "option_consumer_v2"  # macro: P2 repair lane -- v1 push + mechanistic joint-risk fallback to maintain
 L_HERD_FEED_ORACLE = "herd_feed_oracle"  # macro: joint feed reserve and herd retention oracle
 L_BACKLOG_CREW = "backlog_crew"        # macro: raise crew target when same-day maintenance backlog exceeds capacity
 L_CAPITAL_PAYBACK = "capital_payback"  # macro: stop late animal capex with too little payback runway
@@ -66,7 +67,8 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
               L_MARKET_COMMITMENT_GUARD, L_SUPPLY_AWARE_MACRO,
-              L_PRESSURE_EXEC_MACRO, L_OPTION_CONSUMER, L_HERD_FEED_ORACLE,
+              L_PRESSURE_EXEC_MACRO, L_OPTION_CONSUMER, L_OPTION_CONSUMER_V2,
+              L_HERD_FEED_ORACLE,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
 
@@ -89,6 +91,7 @@ DEFAULTS = {
     L_SUPPLY_AWARE_MACRO: False,
     L_PRESSURE_EXEC_MACRO: False,
     L_OPTION_CONSUMER: False,
+    L_OPTION_CONSUMER_V2: False,
     L_HERD_FEED_ORACLE: False,
     L_BACKLOG_CREW: False,
     L_CAPITAL_PAYBACK: False,
@@ -235,6 +238,36 @@ PARAM_DEFAULTS = {
         "target_melon": 10,
         "target_carrot": 8,
         "target_tomato": 0,
+    },
+    L_OPTION_CONSUMER_V2: {
+        # v2 reuses v1's push vocabulary; the repair is the joint-risk fallback
+        # (see planner_day._option_consumer_v2_state), not new option targets.
+        "min_day": 9,
+        "max_day": 18,
+        "min_cash_after_land": 900,
+        "min_herd": 8,
+        "min_crop_units": 32,
+        "max_paid_land": 2,
+        "target_hands": 10,
+        "target_wheat": 56,
+        "target_strawberry": 40,
+        "target_melon": 10,
+        "target_carrot": 8,
+        "target_tomato": 0,
+        # --- joint-risk fallback thresholds (the repair) ---
+        # Shed units that must stay free after the push's projected extra harvest
+        # so the end-game book remains liquidable.
+        "shed_liquidation_headroom": 10,
+        # Minimum remaining days required to liquidate the larger book.
+        "min_liquidation_days": 8,
+        # Multiplier on the reserved COW-line capital (cow_floor * COW cost).
+        # The push must leave WORKING_CAPITAL + this reserve free after seeds/land.
+        "cow_capital_reserve_mult": 1.0,
+        # Extra crop-cap units the push may add beyond the baseline before the
+        # animal economy's share of the action budget is judged crowded.
+        # Defaults to 16 (the observed v1 push magnitude) so the fallback's
+        # safety comes from the cash/shed/cow checks, not a blind cap.
+        "crop_push_headroom": 16,
     },
     L_HERD_FEED_ORACLE: {
         "min_day": 10,
