@@ -1,0 +1,27 @@
+{
+  "id": "top-tier-diagnostics-001",
+  "stage": "foundation",
+  "hypothesis": "Before building another strategy candidate, P1 needs a reproducible top-tier replay diagnostic suite that converts tracked raw replay into forecast labels for supply pressure, cash jumps, land timing, and mature-crop reachability across day0-15.",
+  "unique_change": "Add offline-only tools/top_tier_diagnostics.py and tests. No agent policy, production parameter, routing, market, scheduler, or package behavior changes are authorized by this foundation experiment.",
+  "inputs": {
+    "manifest": "replay_catalog/references/top-live.json",
+    "raw_replay_root": "replay/reference/top-live/episodes",
+    "raw_replay_policy": "raw replay remains gitignored and is not committed"
+  },
+  "outputs": {
+    "diagnostic_labels": "replay_catalog/references/top-tier-diagnostics-001.json",
+    "labels": [
+      "future 6/12/24-turn self and opponent SELL volume by product",
+      "future 6/12/24-turn self and opponent cash delta",
+      "future 6/12/24-turn self and opponent land delta",
+      "current market price and inventory by product",
+      "current self/opponent crop and animal counts",
+      "visible self/opponent mature crop units reachable within 6/12/24 turns"
+    ]
+  },
+  "gate": {
+    "tool_contract": "deterministic JSON generation from tracked manifest plus local raw replay files",
+    "tests": "focused helper tests plus boundary scan",
+    "promotion": "No strategy promotion or upload can result from this artifact alone; it only supplies P1/P2 evidence for future preregistered candidates."
+  }
+}
