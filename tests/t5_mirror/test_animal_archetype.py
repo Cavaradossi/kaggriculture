@@ -293,6 +293,68 @@ def test_supply_aware_macro_freezes_melon_only_under_visible_pressure(enable_ani
     }
 
 
+def test_pressure_exec_macro_requires_self_executable_melon_and_records_state(enable_animals):
+    from src.agent import strategy
+    state = GameState(json.load(open("tests/fixtures/server_obs_step0.json"))["observation"])
+    state.day = 9
+    state.hour = 18
+    state.step = state.day * 24 + state.hour
+    state.market["prices"] = {"MELON": 250}
+    state.private["shed"] = {"MELON": 1}
+    opponent_tiles = [[None] * 10 for _ in range(10)]
+    for i in range(4):
+        y, x = divmod(i, 5)
+        opponent_tiles[y][x] = {
+            "kind": "PLANT", "crop": "MELON", "planted_day": -1,
+            "yield_units": 6, "watered_today": True,
+            "consecutive_unwatered": 0,
+        }
+    state.farms.append({
+        "money": 3000, "tiles": opponent_tiles, "farmer": [4, 4],
+        "hands": [], "unlocked_quadrants": ["NW"],
+    })
+
+    with strategy.temporary_overrides(layers={strategy.L_PRESSURE_EXEC_MACRO: True}):
+        candidate = decide(state)
+
+    macro = candidate["pressure_exec_macro_state"]
+    assert candidate["pressure_exec_macro"] is True
+    assert macro["triggered"] is True
+    assert macro["opponent_reachable"] == 24
+    assert macro["self_executable"] == 1
+    assert candidate["plant_caps"]["MELON"] == state.crop_count("MELON")
+
+
+def test_pressure_exec_macro_does_not_trigger_without_self_executable_melon(enable_animals):
+    from src.agent import strategy
+    state = GameState(json.load(open("tests/fixtures/server_obs_step0.json"))["observation"])
+    state.day = 9
+    state.hour = 18
+    state.step = state.day * 24 + state.hour
+    state.market["prices"] = {"MELON": 250}
+    state.private["shed"] = {}
+    opponent_tiles = [[None] * 10 for _ in range(10)]
+    for i in range(4):
+        y, x = divmod(i, 5)
+        opponent_tiles[y][x] = {
+            "kind": "PLANT", "crop": "MELON", "planted_day": -1,
+            "yield_units": 6, "watered_today": True,
+            "consecutive_unwatered": 0,
+        }
+    state.farms.append({
+        "money": 3000, "tiles": opponent_tiles, "farmer": [4, 4],
+        "hands": [], "unlocked_quadrants": ["NW"],
+    })
+
+    with strategy.temporary_overrides(layers={strategy.L_PRESSURE_EXEC_MACRO: True}):
+        candidate = decide(state)
+
+    macro = candidate["pressure_exec_macro_state"]
+    assert macro["triggered"] is False
+    assert macro["opponent_reachable"] == 24
+    assert macro["self_executable"] == 0
+
+
 def test_backlog_crew_raises_only_day_level_crew_target(enable_animals):
     from src.agent import strategy
     tiles = [[None] * 10 for _ in range(10)]

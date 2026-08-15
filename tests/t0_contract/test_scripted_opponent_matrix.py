@@ -10,6 +10,7 @@ def test_scripted_opponent_registry_contains_required_archetypes():
         "early_land2_capital",
         "fertilizer_wheat_dump",
         "melon_front_run",
+        "melon_pressure_probe",
         "top_tier_cow_sheep_profile",
     }
 

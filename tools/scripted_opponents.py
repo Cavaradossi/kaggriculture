@@ -19,6 +19,15 @@ ARCHETYPES = {
         "sell": ("MELON", 10, 9, 14),
         "land_target": 1,
     },
+    "melon_pressure_probe": {
+        "description": "Production-derived MELON pressure fixture with extra early MELON seed pressure and day9-12 sell pressure.",
+        "crop": "MELON",
+        "seed_target": 32,
+        "hire_target": 6,
+        "sell": ("MELON", 16, 9, 14),
+        "land_target": 2,
+        "seed_pressure": ("MELON", 32, 0, 7),
+    },
     "fertilizer_wheat_dump": {
         "description": "Create shallow commodity pressure with WHEAT production plus FERTILIZER/WHEAT churn.",
         "crop": "WHEAT",
@@ -86,6 +95,7 @@ def _apply_archetype_pressure(base, observation, spec):
     day = int(observation.get("day", 0) or 0)
     market = action["market"]
     _force_land_pressure(market, farm, spec)
+    _force_seed_pressure(market, observation, spec)
     _force_animal_profile(market, farm, shed, spec)
     _force_dump_pressure(market, spec)
     _force_sell_pressure(market, shed, spec, day)
@@ -100,6 +110,20 @@ def _force_land_pressure(market, farm, spec):
     money = float(farm.get("money", 0) or 0)
     if target and unlocked < target and money >= price + 300:
         market.append(["BUY_LAND"])
+
+
+def _force_seed_pressure(market, observation, spec):
+    product, target, start_day, end_day = spec.get("seed_pressure", (None, 0, 0, -1))
+    if not product or target <= 0:
+        return
+    day = int(observation.get("day", 0) or 0)
+    if day < start_day or day > end_day:
+        return
+    private = observation.get("private") if isinstance(observation.get("private"), dict) else {}
+    seeds = private.get("seeds") if isinstance(private.get("seeds"), dict) else {}
+    owned = int(seeds.get(product, 0) or 0)
+    if owned < int(target):
+        market.append(["BUY_SEED", product, min(8, int(target) - owned)])
 
 
 def _force_animal_profile(market, farm, shed, spec):

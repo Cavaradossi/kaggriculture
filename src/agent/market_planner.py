@@ -406,6 +406,22 @@ def _supply_aware_macro_caps(state, plan):
     return {product: sell_cap}, {product}
 
 
+def _pressure_exec_macro_caps(state, plan):
+    macro = plan.get("pressure_exec_macro_state")
+    if not (isinstance(macro, dict) and macro.get("triggered")):
+        return {}, set()
+    product = macro.get("product", "MELON")
+    if product not in PRODUCTS:
+        return {}, set()
+    if int(state.shed().get(product, 0)) <= 0:
+        return {}, set()
+    try:
+        sell_cap = max(1, int(macro.get("sell_cap", SELL_CAP_PER_TURN)))
+    except (TypeError, ValueError):
+        sell_cap = SELL_CAP_PER_TURN
+    return {product: sell_cap}, {product}
+
+
 def _priority_sale_value(state, plan, item, feed_reserve, fert_reserve):
     """Value of the sale this turn before the final guard chain runs."""
     q = int(state.shed().get(item, 0))
@@ -518,6 +534,9 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     macro_caps, macro_priority = _supply_aware_macro_caps(state, plan)
     pressure_caps.update(macro_caps)
     pressure_priority.update(macro_priority)
+    exec_caps, exec_priority = _pressure_exec_macro_caps(state, plan)
+    pressure_caps.update(exec_caps)
+    pressure_priority.update(exec_priority)
     # At hour 0 the 10-order budget is reserved for land + hires. SELLs are
     # emitted first (INV-004 ordering), so letting them run here would truncate
     # away the hires and cost us the whole day's throughput. There are 23 other

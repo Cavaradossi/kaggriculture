@@ -350,6 +350,55 @@ def test_supply_aware_macro_front_runs_melon_when_triggered():
     ]
 
 
+def test_pressure_exec_macro_front_runs_melon_when_triggered():
+    state = _state([{}, {}], shed={"WHEAT": 100, "MELON": 80})
+    plan = {
+        "enable_animals": False,
+        "sell_products": ["WHEAT", "MELON"],
+        "plant_caps": {}, "max_planted": 0,
+        "pressure_exec_macro_state": {
+            "triggered": True,
+            "product": "MELON",
+            "sell_cap": 48,
+        },
+    }
+
+    orders = build_market_orders(state, plan, {}, None)
+
+    assert orders[:2] == [
+        ["SELL", "MELON", 48],
+        ["SELL", "WHEAT", 16],
+    ]
+
+
+def test_pressure_exec_macro_biases_melon_harvest_tasks():
+    state = _state([{}, {}])
+    state.farm["tiles"][0][1] = {
+        "kind": "PLANT", "crop": "MELON", "planted_day": -10,
+        "yield_units": 6, "watered_today": True,
+        "consecutive_unwatered": 0,
+    }
+    state.farm["tiles"][0][2] = {
+        "kind": "PLANT", "crop": "WHEAT", "planted_day": -4,
+        "yield_units": 6, "watered_today": True,
+        "consecutive_unwatered": 0,
+    }
+    plan = {
+        "enable_animals": False,
+        "plant_caps": {}, "max_planted": 0,
+        "pressure_exec_macro_state": {
+            "triggered": True,
+            "product": "MELON",
+        },
+    }
+
+    tasks = _routing_tasks(state, plan, _plant_budget(state))
+    harvests = [task for task in tasks if task["kind"] == "harvest"]
+
+    assert min(task["bias"] for task in harvests if task["target"] == (1, 0)) < 0
+    assert min(task["bias"] for task in harvests if task["target"] == (2, 0)) == 0
+
+
 def test_colocated_units_do_not_duplicate_an_in_place_harvest():
     state = _state([{}, {}])
     state.farm["tiles"][0][0] = {

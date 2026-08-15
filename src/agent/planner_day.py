@@ -571,6 +571,52 @@ def _visible_opponent_crop_supply(state, crop, lookahead_days):
     return total
 
 
+def _distance_to_shed(x, y):
+    return min(abs(x - sx) + abs(y - sy) for sx, sy in state_shed_access())
+
+
+def state_shed_access():
+    return ((4, 3), (3, 4), (5, 4), (4, 5))
+
+
+def _visible_reachable_crop_units(farms, crop, day, window_turns):
+    total = 0
+    spec = CROPS.get(crop)
+    if spec is None:
+        return 0
+    for farm in farms:
+        tiles = farm.get("tiles", [])
+        if not isinstance(tiles, list):
+            continue
+        for y, row in enumerate(tiles):
+            if not isinstance(row, list):
+                continue
+            for x, tile in enumerate(row):
+                if not (isinstance(tile, dict)
+                        and tile.get("kind") == "PLANT"
+                        and tile.get("crop") == crop):
+                    continue
+                units = max(0, int(tile.get("yield_units", 0) or 0))
+                if units <= 0:
+                    continue
+                age = int(day) - int(tile.get("planted_day", 0) or 0)
+                if age < int(spec.get("first_yield_day", 0)):
+                    continue
+                # HARVEST + route to shed access + DROP. SELL can occur on the
+                # next observation, matching the Q40 top-tier coverage audit.
+                if 1 + _distance_to_shed(x, y) + 1 <= int(window_turns):
+                    total += units
+    return total
+
+
+def _self_executable_crop_units(state, crop, window_turns):
+    shed_units = max(0, int(state.shed().get(crop, 0) or 0))
+    reachable = _visible_reachable_crop_units(
+        [state.farm], crop, state.day, window_turns
+    )
+    return shed_units + reachable
+
+
 def _apply_supply_aware_macro(state, plant_caps):
     if not _strategy.is_enabled(_strategy.L_SUPPLY_AWARE_MACRO):
         return plant_caps, False
@@ -596,6 +642,43 @@ def _apply_supply_aware_macro(state, plant_caps):
     guarded = dict(plant_caps)
     guarded[product] = min(int(guarded.get(product, 0)), state.crop_count(product))
     return guarded, True
+
+
+def _pressure_exec_macro_state(state):
+    if not _strategy.is_enabled(_strategy.L_PRESSURE_EXEC_MACRO):
+        return None
+    params = _strategy.params(_strategy.L_PRESSURE_EXEC_MACRO)
+    product = params.get("product", "MELON")
+    if product not in CROPS:
+        return None
+    try:
+        min_day = int(params.get("min_day", 9))
+        max_day = int(params.get("max_day", 11))
+        window = max(1, int(params.get("window_turns", 24)))
+        opp_threshold = max(1, int(params.get("opponent_reachable_threshold", 24)))
+        self_threshold = max(1, int(params.get("self_executable_threshold", 1)))
+        healthy = float(params.get("healthy_price_ratio", 0.70))
+    except (TypeError, ValueError):
+        return None
+    day = int(state.day)
+    opponent_reachable = _visible_reachable_crop_units(
+        state.opponent_farms(), product, day, window
+    )
+    self_executable = _self_executable_crop_units(state, product, window)
+    triggered = (
+        min_day <= day <= max_day
+        and state.price_ratio(product) >= healthy
+        and opponent_reachable >= opp_threshold
+        and self_executable >= self_threshold
+    )
+    return {
+        "product": product,
+        "triggered": triggered,
+        "window_turns": window,
+        "opponent_reachable": opponent_reachable,
+        "self_executable": self_executable,
+        "sell_cap": max(1, int(params.get("sell_cap", 48))),
+    }
 
 
 def _phase_name(day):
@@ -780,6 +863,11 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     plant_caps, supply_aware_macro_triggered = _apply_supply_aware_macro(
         state, plant_caps
     )
+    pressure_exec_macro = _pressure_exec_macro_state(state)
+    if pressure_exec_macro and pressure_exec_macro["triggered"]:
+        crop = pressure_exec_macro["product"]
+        plant_caps = dict(plant_caps)
+        plant_caps[crop] = min(int(plant_caps.get(crop, 0)), state.crop_count(crop))
     plan = {
         "plant_caps": plant_caps,
         "plant_priority": plant_priority,
@@ -847,6 +935,10 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
             _strategy.L_SUPPLY_AWARE_MACRO
         ),
         "supply_aware_macro_triggered": supply_aware_macro_triggered,
+        "pressure_exec_macro": _strategy.is_enabled(
+            _strategy.L_PRESSURE_EXEC_MACRO
+        ),
+        "pressure_exec_macro_state": pressure_exec_macro,
         "backlog_crew": _strategy.is_enabled(_strategy.L_BACKLOG_CREW),
         "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),
         "animal_roi_guard": _strategy.is_enabled(_strategy.L_ANIMAL_ROI_GUARD),

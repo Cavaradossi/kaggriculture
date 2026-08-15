@@ -1,0 +1,62 @@
+{
+  "id": "pressure-exec-macro-001",
+  "status": "REJECTED_TRAIN_GATE",
+  "production_defaults_changed": false,
+  "spec": "src/agent/experiments/specs/pressure_exec_macro.json",
+  "train": {
+    "path": "src/agent/experiments/results/pressure_exec_macro_train.json",
+    "seeds": [14, 15, 16, 17],
+    "opponents": [
+      "melon_pressure_probe",
+      "melon_front_run",
+      "fertilizer_wheat_dump",
+      "early_land2_capital",
+      "top_tier_cow_sheep_profile"
+    ],
+    "mirror": true,
+    "candidate_vs_scripted": {
+      "clusters": 20,
+      "wins": 15,
+      "draws": 0,
+      "losses": 5,
+      "paired_score": 0.75,
+      "ci_low": 0.5312949900419365,
+      "ci_high": 0.888139947210597,
+      "candidate_crashes": 0,
+      "opponent_crashes": 0,
+      "mean_reward": 109359.825,
+      "min_reward": 59452.0
+    },
+    "candidate_vs_control": {
+      "clusters": 20,
+      "wins": 0,
+      "draws": 20,
+      "losses": 0,
+      "paired_score": 0.5,
+      "ci_low": 0.2992949144298199,
+      "ci_high": 0.7007050855701801,
+      "mean_reward_delta": 0.0,
+      "min_reward_delta": 0.0,
+      "candidate_crashes": 0,
+      "control_crashes": 0
+    }
+  },
+  "validation": {
+    "status": "NOT_READ",
+    "reason": "train gate did not pass"
+  },
+  "holdout": {
+    "status": "SEALED",
+    "reason": "train gate did not pass"
+  },
+  "decision": {
+    "action": "reject",
+    "reason": "Candidate/control margin deltas were all zero on the preregistered train matrix, including the new melon_pressure_probe fixture. The default-OFF implementation is mechanically test-covered, but it did not produce closed-loop behavior difference or independent paired gain. No validation, holdout, package, or upload is authorized."
+  },
+  "verification": {
+    "focused_tests": "8 passed, 1 deselected in 0.27s",
+    "boundary_scan": "BOUNDARY SCAN OK",
+    "smoke720": "DONE/DONE reward [128672.0, 3000.0]",
+    "default_pytest": "487 passed, 66 deselected in 248.58s"
+  }
+}

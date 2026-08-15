@@ -688,7 +688,12 @@ def _routing_tasks(state, plan, budget, behavior=None):
             pos = (x, y)
             if _is_plant(tile):
                 if _is_mature(tile, state.day):
-                    add(pos, 1, "harvest")
+                    bias = 0
+                    macro = plan.get("pressure_exec_macro_state")
+                    if (isinstance(macro, dict) and macro.get("triggered")
+                            and tile.get("crop") == macro.get("product")):
+                        bias = -64
+                    add(pos, 1, "harvest", bias=bias)
                 elif _needs_water(tile, state.day):
                     rank = 0 if tile.get("consecutive_unwatered", 0) >= 1 else 2
                     add(pos, rank, "water")
