@@ -37,6 +37,7 @@
 | Q17 | 同回合共享 WHEAT pickup budget 能否在不伤胜率的前提下修复 SCH-005 过领 | 实验层 `shared_pickup_budget=true` 使 SCH-005 确定性用例通过，但 train seeds 0–7 仅 1/8 clusters、Wilson95% `[0.022,0.471]`，candidate/control mean=`76351.1/77832.9`、min=`30822/30375`，0 crash | 直接拒绝；validation/holdout 不读，生产默认保持 `shared_pickup_budget=false`。资源修复改变节奏，不能脱离闭环门禁晋级 | `src/agent/experiments/prereg/sch005_pickup_budget.json`, `replay_catalog/references/sch005-pickup-budget-001.json` |
 | Q18 | 导入的 blackbox crop lane 家族能否在冻结 champion 之外找到 survivor | 三个行为上不同的候选都在 train gate 败北；该 lane 家族无 survivor，继续只会重复同一失败面 | 停止 imported crop lanes；若继续搜索，必须换真正不同的 architecture family，而不是 crop-grid 变体 | `src/agent/experiments/results/bb_imported_crop_lanes.json`；对应 replay_catalog 参考文件 |
 | Q19 | 重提冻结 champion `55514254` 是否稳定并证明新优势 | catalog 状态 COMPLETE；36 public 为 `21W/15L`、mean margin `+5841.8`，市场审计显示 pre-market shortfall `0`、final sellable units `0` | 作为安全槽恢复成功；不视为相对 `55475353` 的策略改进证据，不触发新上传 | `replay_catalog/submissions/55514254.json`, `replay_catalog/references/55514254-market-audit.json` |
+| Q20 | 单独启用 staged cohort-control 承诺风险门能否改善稳定配对胜率 | train seeds 0–7 对当前 production 为 2/8 clusters、Wilson95 `[0.071,0.591]`，mean/min=`75410.6/39380.0`，0 crash | 未过 train；validation/holdout 不读，生产保持 `cohort_control=false`。该草莓承诺门单独不足以修复 lower-tail | `src/agent/experiments/prereg/cohort_control_standalone.json`, `src/agent/experiments/results/cohort_control_standalone.json`, `replay_catalog/references/cohort-control-standalone-001-train.json` |
 
 ## 3. 蒸馏路线复盘
 

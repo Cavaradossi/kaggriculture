@@ -1454,3 +1454,11 @@ held-out 12–23 vs PASS：`open_care` 与 `early_wheat_procure` 在全部阈值
   - `bb-landrush-crop-factory-v20260815-0942`：`0/8` clusters，Wilson95 `[0.000,0.324]`，mean/min `22950.6/21452.0`，0 crash。
 - **决策**：`NO_SURVIVOR_FOR_IMPORTED_BLACKBOX_CROP_LANES`。该 imported crop family 停止；后续若继续架构搜索，必须换真正不同的 family，而不是继续 crop-grid / landrush crop tweak。生产默认保持不变，不打包、不上传。
 - **证据**：`src/agent/experiments/prereg/bb_multiworker_crop_grid.json`、`src/agent/experiments/results/bb_imported_crop_lanes.json`、`replay_catalog/references/bb-tokenized-single-farmer-001-train-vs-champion.json`、`replay_catalog/references/bb-multiworker-crop-grid-001-train-vs-champion.json`、`replay_catalog/references/bb-landrush-crop-factory-001-train-vs-champion.json`。
+
+## 20. Cohort-control standalone risk gate rejected（2026-08-15）
+
+- **问题**：把已存在但默认关闭的 `staged_cap2.cohort_control` 作为单独承诺风险层测试，检验它能否在弱价格或对手倾销信号下拒绝新增 STRAWBERRY cohort，从而改善 paired lower-tail。候选仅通过 `strategy.temporary_overrides` 启用，不改 `strategy.json`。
+- **门禁**：当前 worktree production defaults 作为对手；train seeds `0..7`，双座位按 seed 聚类；train 不过则不读 validation `8..15` 与 holdout `16..23`。
+- **结果**：train 为 `2W/0D/6L` clusters，paired score `0.25`，Wilson95 `[0.071,0.591]`，candidate mean/min `75410.6/39380.0`，0 crash。按两座位合并后只有 seeds 4 和 7 为正，方向不支持晋级。
+- **决策**：`REJECTED_TRAIN_GATE`。生产保持 `cohort_control=false`；不打包、不上传。若继续做承诺风险，应换更强的 state-dependent fallback，而不是单独打开这个草莓 exposure guard。
+- **证据**：`src/agent/experiments/prereg/cohort_control_standalone.json`、`src/agent/experiments/results/cohort_control_standalone.json`、`src/agent/experiments/specs/cohort_control_standalone.json`、`replay_catalog/references/cohort-control-standalone-001-train.json`。
