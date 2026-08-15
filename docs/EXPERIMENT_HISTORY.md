@@ -9,6 +9,13 @@
 > 当前决策与下一步只看 `RESEARCH.md`；实施契约只看 `BLUEPRINT.md`；本文不得作为线上晋级授权。
 > 2026-08-14 迁移时保留原 §15/§16 编号，便于旧代码注释、提交记录和 Git 历史继续定位。
 
+## 2026-08-15 P2 基座：day-option-compiler-001
+
+- 假设：在接入线上策略前，先用一个离线 day-boundary option compiler 表达土地、生产、现金 reserve 与终局清算的 coupled option，并用显式 transition 检查引擎约束。
+- 实现：新增 `tools/day_option_compiler.py`、预注册 `src/agent/experiments/prereg/day_option_compiler.json`、8 个 synthetic boundary scenarios 与默认快速契约测试。
+- 结果：`src/agent/experiments/results/day_option_compiler_001.json` 为 `FOUNDATION_PASS`；默认 pytest `493 passed, 66 deselected`，`tools/boundary_scan.py` 通过。
+- 决策：仅作为 P2 基座完成；不授权 production hook、策略晋级、打包或上传。下一步若做 consumer，必须另行预注册 closed-loop train/validation/holdout 和 scripted opponent matrix。
+
 ## 15. P0 速查清单（E0–E2 必过；动物三项移至 E3）
 
 - [x] E0：`kaggle-environments==1.32.6` + `kaggriculture.py` 哈希已 pin 并记录（upstream commit `1fa13d78`，逐字节一致）

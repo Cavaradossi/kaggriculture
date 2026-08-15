@@ -131,6 +131,7 @@ tools/                       # 均不随包发布
   top_tier_pressure_coverage.py # P1 top-tier visible-pressure × self-executable coverage audit
   scripted_opponents.py      # P2 deterministic non-learning opponent archetypes（offline-only）
   scripted_opponent_matrix.py # P2 closed-loop scripted opponent matrix runner（promotion gate）
+  day_option_compiler.py     # P2 offline day-boundary option labels and feasibility transitions
   smoke720.py                # 720 回合冒烟
   run_episode.py             # 对手矩阵基准（pass/random/starter/自定义 + --seed）
   print_build_id.py          # 线下 BUILD_ID（取 Git SHA，供 SUBMISSIONS.md 记账）
