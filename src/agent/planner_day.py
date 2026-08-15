@@ -548,6 +548,56 @@ def _apply_market_commitment_guard(state, plant_caps):
     return guarded, changed
 
 
+def _visible_opponent_crop_supply(state, crop, lookahead_days):
+    total = 0
+    spec = CROPS.get(crop)
+    if spec is None:
+        return 0
+    for farm in state.opponent_farms():
+        tiles = farm.get("tiles", [])
+        if not isinstance(tiles, list):
+            continue
+        for row in tiles:
+            if not isinstance(row, list):
+                continue
+            for tile in row:
+                if not (isinstance(tile, dict)
+                        and tile.get("kind") == "PLANT"
+                        and tile.get("crop") == crop):
+                    continue
+                age = int(state.day) - int(tile.get("planted_day", 0) or 0)
+                if age + int(lookahead_days) >= int(spec.get("first_yield_day", 0)):
+                    total += max(0, int(tile.get("yield_units", 0) or 0))
+    return total
+
+
+def _apply_supply_aware_macro(state, plant_caps):
+    if not _strategy.is_enabled(_strategy.L_SUPPLY_AWARE_MACRO):
+        return plant_caps, False
+    params = _strategy.params(_strategy.L_SUPPLY_AWARE_MACRO)
+    product = params.get("product", "MELON")
+    if product not in CROPS:
+        return plant_caps, False
+    try:
+        min_day = int(params.get("min_day", 9))
+        max_day = int(params.get("max_day", 11))
+        lookahead = max(0, int(params.get("lookahead_days", 1)))
+        threshold = max(1, int(params.get("supply_threshold", 24)))
+        healthy = float(params.get("healthy_price_ratio", 0.70))
+    except (TypeError, ValueError):
+        return plant_caps, False
+    day = int(state.day)
+    if day < min_day or day > max_day:
+        return plant_caps, False
+    if state.price_ratio(product) < healthy:
+        return plant_caps, False
+    if _visible_opponent_crop_supply(state, product, lookahead) < threshold:
+        return plant_caps, False
+    guarded = dict(plant_caps)
+    guarded[product] = min(int(guarded.get(product, 0)), state.crop_count(product))
+    return guarded, True
+
+
 def _phase_name(day):
     day = int(day)
     if day < 5:
@@ -727,6 +777,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     plant_caps, market_commitment_guarded = _apply_market_commitment_guard(
         state, plant_caps
     )
+    plant_caps, supply_aware_macro_triggered = _apply_supply_aware_macro(
+        state, plant_caps
+    )
     plan = {
         "plant_caps": plant_caps,
         "plant_priority": plant_priority,
@@ -790,6 +843,10 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
             _strategy.L_MARKET_COMMITMENT_GUARD
         ),
         "market_commitment_guarded": market_commitment_guarded,
+        "supply_aware_macro": _strategy.is_enabled(
+            _strategy.L_SUPPLY_AWARE_MACRO
+        ),
+        "supply_aware_macro_triggered": supply_aware_macro_triggered,
         "backlog_crew": _strategy.is_enabled(_strategy.L_BACKLOG_CREW),
         "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),
         "animal_roi_guard": _strategy.is_enabled(_strategy.L_ANIMAL_ROI_GUARD),

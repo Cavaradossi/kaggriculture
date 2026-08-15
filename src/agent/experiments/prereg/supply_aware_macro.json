@@ -1,0 +1,35 @@
+{
+  "id": "supply-aware-macro-001",
+  "stage": "strategy_candidate",
+  "hypothesis": "When visible opponent MELON supply is likely to hit the shared market on day9-11, a combined macro response that freezes new MELON commitment and front-runs our own shed MELON sales will improve paired stability against the scripted melon-front-run pressure without regressing the broader scripted opponent matrix.",
+  "unique_change": "Add default-OFF supply_aware_macro layer. When triggered, it only changes candidate behavior by freezing new MELON plant caps to current committed count and applying a MELON front-run sell priority/cap during day9-11. It does not change production defaults, opening_book, land max, animal targets, routing, terminal_sweep, or existing failed local switches.",
+  "evidence_inputs": {
+    "diagnostic_suite": "replay_catalog/references/top-tier-diagnostics-001.json",
+    "opponent_matrix_foundation": "src/agent/experiments/results/scripted_opponent_matrix.json",
+    "prior_negative_control": "Q31 opponent_supply_pressure failed as sell-only visible-supply front-run; this candidate must combine macro commitment freeze with sell pacing and be tested against non-mirror archetypes."
+  },
+  "splits": {
+    "train": {
+      "seeds": [2, 3, 4, 5],
+      "opponents": ["melon_front_run", "fertilizer_wheat_dump", "early_land2_capital", "top_tier_cow_sheep_profile"],
+      "mirror": true
+    },
+    "validation": {
+      "seeds": [6, 7, 8, 9],
+      "opponents": ["melon_front_run", "fertilizer_wheat_dump", "early_land2_capital", "top_tier_cow_sheep_profile"],
+      "mirror": true
+    },
+    "holdout": {
+      "seeds": [10, 11, 12, 13],
+      "opponents": ["melon_front_run", "fertilizer_wheat_dump", "early_land2_capital", "top_tier_cow_sheep_profile"],
+      "mirror": true,
+      "sealed_until": "train and validation both pass"
+    }
+  },
+  "gate": {
+    "train_pass": "Candidate must beat production control on seed-cluster paired score over the train scripted opponent matrix with Wilson95 lower > 0.5, 0 candidate crashes, no mean reward regression, and no min reward regression.",
+    "validation_pass": "Same criteria on validation, read only if train passes.",
+    "holdout_pass": "Same criteria on holdout, read once only if validation passes.",
+    "upload": "Not authorized by this experiment unless full local release gates and latest-2 safety checks also pass."
+  }
+}

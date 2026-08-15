@@ -328,6 +328,28 @@ def test_opponent_supply_pressure_front_runs_visible_melon_supply():
     ]
 
 
+def test_supply_aware_macro_front_runs_melon_when_triggered():
+    state = _state([{}, {}], shed={"WHEAT": 100, "MELON": 80})
+    state.day = 10
+    state.hour = 2
+    state.step = 242
+    plan = {
+        "enable_animals": False,
+        "sell_products": ["WHEAT", "MELON"],
+        "plant_caps": {}, "max_planted": 0,
+        "supply_aware_macro_triggered": True,
+    }
+
+    with strategy.temporary_overrides(
+            layers={strategy.L_SUPPLY_AWARE_MACRO: True}):
+        orders = build_market_orders(state, plan, {}, None)
+
+    assert orders[:2] == [
+        ["SELL", "MELON", 48],
+        ["SELL", "WHEAT", 16],
+    ]
+
+
 def test_colocated_units_do_not_duplicate_an_in_place_harvest():
     state = _state([{}, {}])
     state.farm["tiles"][0][0] = {

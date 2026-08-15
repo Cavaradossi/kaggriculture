@@ -1,0 +1,52 @@
+{
+  "id": "supply-aware-macro-001",
+  "status": "REJECTED_TRAIN_GATE",
+  "production_defaults_changed": false,
+  "spec": "src/agent/experiments/specs/supply_aware_macro.json",
+  "train": {
+    "path": "src/agent/experiments/results/supply_aware_macro_train.json",
+    "seeds": [2, 3, 4, 5],
+    "opponents": ["melon_front_run", "fertilizer_wheat_dump", "early_land2_capital", "top_tier_cow_sheep_profile"],
+    "mirror": true,
+    "candidate_vs_scripted": {
+      "clusters": 16,
+      "wins": 12,
+      "draws": 0,
+      "losses": 4,
+      "paired_score": 0.75,
+      "ci_low": 0.5050123107060135,
+      "ci_high": 0.8981809801576265,
+      "candidate_crashes": 0,
+      "opponent_crashes": 0
+    },
+    "candidate_vs_control": {
+      "clusters": 16,
+      "wins": 0,
+      "draws": 16,
+      "losses": 0,
+      "paired_score": 0.5,
+      "ci_low": 0.2799923761135083,
+      "ci_high": 0.7200076238864916,
+      "mean_reward_delta": 0.0,
+      "min_reward_delta": 0.0,
+      "candidate_crashes": 0,
+      "control_crashes": 0
+    },
+    "melon_front_run_pressure": {
+      "candidate_vs_scripted_clusters": "0W/0D/4L",
+      "interpretation": "The scripted melon front-run archetype remains a real pressure case, but the supply-aware macro candidate produced no measurable delta from production on this train split."
+    }
+  },
+  "validation": {
+    "status": "NOT_READ",
+    "reason": "train gate did not pass"
+  },
+  "holdout": {
+    "status": "SEALED",
+    "reason": "train gate did not pass"
+  },
+  "decision": {
+    "action": "reject",
+    "reason": "Candidate/control margin deltas were all zero on the preregistered train matrix, so the implemented trigger did not create a closed-loop behavior difference. No validation, holdout, package, or upload is authorized."
+  }
+}

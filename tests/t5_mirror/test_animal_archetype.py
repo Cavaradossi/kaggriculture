@@ -259,6 +259,40 @@ def test_market_commitment_guard_freezes_soft_shallow_crop_caps(enable_animals):
     }
 
 
+def test_supply_aware_macro_freezes_melon_only_under_visible_pressure(enable_animals):
+    from src.agent import strategy
+    state = GameState(json.load(open("tests/fixtures/server_obs_step0.json"))["observation"])
+    state.day = 10
+    state.hour = 0
+    state.step = state.day * 24
+    state.market["prices"] = {"MELON": 250}
+    opponent_tiles = [[None] * 10 for _ in range(10)]
+    for i in range(4):
+        y, x = divmod(i, 5)
+        opponent_tiles[y][x] = {
+            "kind": "PLANT", "crop": "MELON", "planted_day": 0,
+            "yield_units": 6, "watered_today": True,
+            "consecutive_unwatered": 0,
+        }
+    state.farms.append({
+        "money": 3000, "tiles": opponent_tiles, "farmer": [4, 4],
+        "hands": [], "unlocked_quadrants": ["NW"],
+    })
+
+    base = decide(state)
+    with strategy.temporary_overrides(layers={strategy.L_SUPPLY_AWARE_MACRO: True}):
+        candidate = decide(state)
+
+    assert base["supply_aware_macro"] is False
+    assert candidate["supply_aware_macro"] is True
+    assert candidate["supply_aware_macro_triggered"] is True
+    assert candidate["plant_caps"]["MELON"] == state.crop_count("MELON")
+    changed = {key for key in candidate if candidate.get(key) != base.get(key)}
+    assert changed == {
+        "plant_caps", "supply_aware_macro", "supply_aware_macro_triggered",
+    }
+
+
 def test_backlog_crew_raises_only_day_level_crew_target(enable_animals):
     from src.agent import strategy
     tiles = [[None] * 10 for _ in range(10)]

@@ -45,6 +45,7 @@ L_DEADLINE_SCHED = "deadline_sched"    # scheduler: defer expansion for urgent m
 L_MARKET_PRIORITY = "market_priority"  # market: rank SELL slots by immediate value
 L_OPPONENT_SUPPLY_PRESSURE = "opponent_supply_pressure"  # market: front-run visible near-term opponent supply
 L_MARKET_COMMITMENT_GUARD = "market_commitment_guard"  # macro: freeze shallow crop commitments under current market glut
+L_SUPPLY_AWARE_MACRO = "supply_aware_macro"  # macro: day9-11 visible MELON pressure response
 L_BACKLOG_CREW = "backlog_crew"        # macro: raise crew target when same-day maintenance backlog exceeds capacity
 L_CAPITAL_PAYBACK = "capital_payback"  # macro: stop late animal capex with too little payback runway
 L_ANIMAL_ROI_GUARD = "animal_roi_guard"  # macro: species-specific remaining-runway ROI gate
@@ -61,8 +62,9 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
-              L_MARKET_COMMITMENT_GUARD, L_BACKLOG_CREW, L_CAPITAL_PAYBACK,
-              L_ANIMAL_ROI_GUARD, L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
+              L_MARKET_COMMITMENT_GUARD, L_SUPPLY_AWARE_MACRO, L_BACKLOG_CREW,
+              L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD, L_BEHAVIORAL_SEARCH,
+              L_PLANNER_BEHAVIOR)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -80,6 +82,7 @@ DEFAULTS = {
     L_MARKET_PRIORITY: False,
     L_OPPONENT_SUPPLY_PRESSURE: False,
     L_MARKET_COMMITMENT_GUARD: False,
+    L_SUPPLY_AWARE_MACRO: False,
     L_BACKLOG_CREW: False,
     L_CAPITAL_PAYBACK: False,
     L_ANIMAL_ROI_GUARD: False,
@@ -192,6 +195,15 @@ PARAM_DEFAULTS = {
     L_MARKET_COMMITMENT_GUARD: {
         "price_floor": 0.65,
         "products": ["MELON", "STRAWBERRY"],
+    },
+    L_SUPPLY_AWARE_MACRO: {
+        "product": "MELON",
+        "min_day": 9,
+        "max_day": 11,
+        "lookahead_days": 1,
+        "supply_threshold": 24,
+        "healthy_price_ratio": 0.70,
+        "sell_cap": 48,
     },
     L_BACKLOG_CREW: {
         "min_day": 5,

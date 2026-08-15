@@ -387,6 +387,25 @@ def _opponent_supply_pressure_caps(state, plan):
     return caps, priority
 
 
+def _supply_aware_macro_caps(state, plan):
+    if not plan.get("supply_aware_macro_triggered"):
+        return {}, set()
+    cfg = strategy_params(_strategy.L_SUPPLY_AWARE_MACRO)
+    product = cfg.get("product", "MELON")
+    if product not in PRODUCTS:
+        return {}, set()
+    if int(state.shed().get(product, 0)) <= 0:
+        return {}, set()
+    try:
+        healthy = float(cfg.get("healthy_price_ratio", 0.70))
+        sell_cap = max(1, int(cfg.get("sell_cap", SELL_CAP_PER_TURN)))
+    except (TypeError, ValueError):
+        return {}, set()
+    if state.price_ratio(product) < healthy:
+        return {}, set()
+    return {product: sell_cap}, {product}
+
+
 def _priority_sale_value(state, plan, item, feed_reserve, fert_reserve):
     """Value of the sale this turn before the final guard chain runs."""
     q = int(state.shed().get(item, 0))
@@ -496,6 +515,9 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     e6_hold = e6_consumer.sell_hold_products(opp_intervals)
     hold_set = set() if liquidate else set(e6_hold)
     pressure_caps, pressure_priority = _opponent_supply_pressure_caps(state, plan)
+    macro_caps, macro_priority = _supply_aware_macro_caps(state, plan)
+    pressure_caps.update(macro_caps)
+    pressure_priority.update(macro_priority)
     # At hour 0 the 10-order budget is reserved for land + hires. SELLs are
     # emitted first (INV-004 ordering), so letting them run here would truncate
     # away the hires and cost us the whole day's throughput. There are 23 other

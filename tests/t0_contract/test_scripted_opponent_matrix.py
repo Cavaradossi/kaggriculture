@@ -54,10 +54,43 @@ def test_scripted_matrix_build_report_uses_all_requested_opponents(monkeypatch):
             "opponent_status": "DONE",
         },
     ]
-    monkeypatch.setattr(scripted_opponent_matrix, "run_one", lambda *_args: rows.pop(0))
+    monkeypatch.setattr(scripted_opponent_matrix, "run_one", lambda *_args, **_kwargs: rows.pop(0))
 
     report = scripted_opponent_matrix.build_report(("melon_front_run",), [0], mirror=True)
 
     assert report["summary"]["games"] == 2
     assert report["summary"]["clusters"] == 1
     assert report["summary_by_opponent"]["melon_front_run"]["wins"] == 1
+
+
+def test_scripted_matrix_delta_summary_clusters_by_opponent_and_seed():
+    control = [
+        {
+            "opponent": "melon_front_run", "seed": 0, "candidate_first": True,
+            "candidate_reward": 10, "opponent_reward": 8,
+            "candidate_status": "DONE",
+        },
+        {
+            "opponent": "melon_front_run", "seed": 0, "candidate_first": False,
+            "candidate_reward": 10, "opponent_reward": 8,
+            "candidate_status": "DONE",
+        },
+    ]
+    candidate = [
+        {
+            "opponent": "melon_front_run", "seed": 0, "candidate_first": True,
+            "candidate_reward": 12, "opponent_reward": 8,
+            "candidate_status": "DONE",
+        },
+        {
+            "opponent": "melon_front_run", "seed": 0, "candidate_first": False,
+            "candidate_reward": 9, "opponent_reward": 8,
+            "candidate_status": "DONE",
+        },
+    ]
+
+    summary = scripted_opponent_matrix.summarize_delta(control, candidate)
+
+    assert summary["clusters"] == 1
+    assert summary["wins"] == 1
+    assert summary["mean_reward_delta"] == 0.5
