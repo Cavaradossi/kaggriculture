@@ -24,17 +24,27 @@
 测试按成本和用途分层，覆盖仍保留，只有默认执行面收窄：
 
 ```text
-默认：fast + integration（pytest -q），不运行历史研究和发布重测
-研究：pytest -q -m research
-发布：pytest -q -m release
-完整：pytest -q -m "fast or integration or release or research"
+默认：pytest -q
+  代码契约、schema、纯函数和微型机制测试；目标 <3-5 分钟。
+
+release：pytest -q -m release + boundary_scan + smoke720 + package
+  发布前完整性、打包、720 回合和性能冒烟；目标 <6-8 分钟。
+
+promotion gate：pytest -q -m promotion 或对应 tools/*
+  paired winrate、opponent matrix、replay diagnostic；按需运行，允许 30 分钟到数小时。
+
+research batch：pytest -q -m research 或独立批处理
+  大规模 replay、scaling、蒸馏和历史 campaign；不进入默认 pytest。
+
+完整：pytest -q -m "fast or integration or release or promotion or research"
 ```
 
 `tests/t2_ledger/test_e5_land.py` 的 cap1/cap2 多局 A/B、`t6_stress` 的
 behavioral/planner 历史实验标为 `research`；打包、720 回合、多 seed 压力套件
-标为 `release`。这些测试不能作为普通回归的阻塞门，但在提交前的发布清单中仍必须
-显式运行。分层是隔离成本，不是删除安全断言；T0 schema、解析、账本纯函数和 OFF
-路径 no-op 仍属于默认快速覆盖。
+标为 `release`；paired winrate、scripted opponent matrix 和 replay diagnostic 的
+整局/批量检查标为 `promotion` 或只通过 `tools/` 产出 artifact。这些测试不能作为普通回归
+的阻塞门，但在对应发布或晋级清单中仍必须显式运行。分层是隔离成本，不是删除安全断言；
+T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速覆盖。
 
 ## 2. 记录格式与状态
 
