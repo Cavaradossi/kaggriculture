@@ -236,6 +236,29 @@ def test_macro_mix_changes_only_crop_mix_fields(enable_animals):
     assert candidate["plant_caps"]["MELON"] <= base["plant_caps"]["MELON"]
 
 
+def test_market_commitment_guard_freezes_soft_shallow_crop_caps(enable_animals):
+    from src.agent import strategy
+    state = GameState(json.load(open("tests/fixtures/server_obs_step0.json"))["observation"])
+    state.day = 13
+    state.hour = 0
+    state.step = state.day * 24
+    state.market["prices"] = {"MELON": 120, "STRAWBERRY": 70}
+
+    base = decide(state)
+    with strategy.temporary_overrides(layers={"market_commitment_guard": True}):
+        candidate = decide(state)
+
+    assert base["market_commitment_guard"] is False
+    assert candidate["market_commitment_guard"] is True
+    assert candidate["market_commitment_guarded"] is True
+    assert candidate["plant_caps"]["MELON"] == state.crop_count("MELON")
+    assert candidate["plant_caps"]["STRAWBERRY"] == state.crop_count("STRAWBERRY")
+    changed = {key for key in candidate if candidate.get(key) != base.get(key)}
+    assert changed == {
+        "plant_caps", "market_commitment_guard", "market_commitment_guarded",
+    }
+
+
 def test_animal_target_is_bounded_pending_a_conditional_fast_ramp():
     assert [_animal_target(day) for day in (0, 4, 5, 6, 7, 8, 10, 11, 29)] == [
         5, 7, 7, 8, 8, 9, 10, 10, 13,

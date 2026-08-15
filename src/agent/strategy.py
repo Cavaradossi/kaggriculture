@@ -44,6 +44,7 @@ L_MACRO_MIX = "macro_mix"              # phase-aware crop-mix bundle on expanded
 L_DEADLINE_SCHED = "deadline_sched"    # scheduler: defer expansion for urgent maintenance
 L_MARKET_PRIORITY = "market_priority"  # market: rank SELL slots by immediate value
 L_OPPONENT_SUPPLY_PRESSURE = "opponent_supply_pressure"  # market: front-run visible near-term opponent supply
+L_MARKET_COMMITMENT_GUARD = "market_commitment_guard"  # macro: freeze shallow crop commitments under current market glut
 L_CAPITAL_PAYBACK = "capital_payback"  # macro: stop late animal capex with too little payback runway
 L_ANIMAL_ROI_GUARD = "animal_roi_guard"  # macro: species-specific remaining-runway ROI gate
 # P0 (2026-08-13): mechanism-constrained-imitation knobs for the three
@@ -59,8 +60,8 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
-              L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD, L_BEHAVIORAL_SEARCH,
-              L_PLANNER_BEHAVIOR)
+              L_MARKET_COMMITMENT_GUARD, L_CAPITAL_PAYBACK,
+              L_ANIMAL_ROI_GUARD, L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -77,6 +78,7 @@ DEFAULTS = {
     L_DEADLINE_SCHED: False,
     L_MARKET_PRIORITY: False,
     L_OPPONENT_SUPPLY_PRESSURE: False,
+    L_MARKET_COMMITMENT_GUARD: False,
     L_CAPITAL_PAYBACK: False,
     L_ANIMAL_ROI_GUARD: False,
     L_BEHAVIORAL_SEARCH: False,
@@ -184,6 +186,10 @@ PARAM_DEFAULTS = {
         "healthy_price_ratio": 0.85,
         "sell_cap": 32,
         "products": ["MELON", "STRAWBERRY", "WOOL", "MILK"],
+    },
+    L_MARKET_COMMITMENT_GUARD: {
+        "price_floor": 0.65,
+        "products": ["MELON", "STRAWBERRY"],
     },
     L_CAPITAL_PAYBACK: {
         "animal_cutoff_day": 18,

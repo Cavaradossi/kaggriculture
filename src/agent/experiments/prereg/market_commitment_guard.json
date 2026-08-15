@@ -1,0 +1,31 @@
+{
+  "id": "market-commitment-guard-001",
+  "stage": "train",
+  "hypothesis": "Using current shared-market price as a conservative commitment risk signal can improve paired win rate by freezing new MELON/STRAWBERRY planting when those shallow products are already glutted, while continuing to maintain and liquidate existing production.",
+  "unique_change": "Candidate only: enable the default-OFF market_commitment_guard layer through an offline temporary override. If MELON or STRAWBERRY current price ratio is below 0.65, planner_day clamps that crop cap to the current planted count. Land timing, routing mode, crew, animal targets, opening book, terminal_sweep, SELL behavior, opponent_supply_pressure, capital_payback, animal_roi_guard, macro_mix, and production defaults remain unchanged.",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/market_commitment_guard.json",
+    "implementation": "strategy.py registers market_commitment_guard as a default-OFF layer; planner_day applies it after production caps are computed and before scheduler/market consumers read the plan."
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree including terminal_sweep=true and market_commitment_guard=false",
+    "safety_anchor": "latest-2 remains {55519807 TERMINAL-SWEEP challenger, 55514254 frozen champion restore}; no upload is authorized by this preregistration"
+  },
+  "splits": {
+    "train": [72, 73, 74, 75, 76, 77, 78, 79],
+    "validation": [80, 81, 82, 83, 84, 85, 86, 87],
+    "holdout": [88, 89, 90, 91, 92, 93, 94, 95]
+  },
+  "opponent_matrix": {
+    "primary": "current production defaults, both seats, paired per seed",
+    "secondary_if_train_and_validation_pass": "frozen champion lineage file-agent comparison before any upload consideration",
+    "safety": ["targeted strategy tests", "boundary scan", "default regression proportional to changed files"]
+  },
+  "gate": {
+    "cluster_unit": "one seed after summing both seat orientations",
+    "train": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean and minimum reward are not below the matched control, and crash/status failures are zero.",
+    "validation": "read exactly once only if train passes, seeds 80..87, same strict gate.",
+    "holdout": "read exactly once only if validation passes, seeds 88..95; remain sealed otherwise."
+  },
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+}

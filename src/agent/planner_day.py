@@ -489,6 +489,30 @@ def _animal_roi_guard_targets(state, animal_targets, animal_target):
     return animal_targets, animal_target
 
 
+def _apply_market_commitment_guard(state, plant_caps):
+    if not _strategy.is_enabled(_strategy.L_MARKET_COMMITMENT_GUARD):
+        return plant_caps, False
+    params = _strategy.params(_strategy.L_MARKET_COMMITMENT_GUARD)
+    try:
+        price_floor = max(0.0, float(params.get("price_floor", 0.65)))
+    except (TypeError, ValueError):
+        price_floor = 0.65
+    products = params.get("products", ["MELON", "STRAWBERRY"])
+    if not isinstance(products, list):
+        products = ["MELON", "STRAWBERRY"]
+    guarded = dict(plant_caps)
+    changed = False
+    for crop in products:
+        if crop not in CROPS or crop not in guarded:
+            continue
+        if state.price_ratio(crop) < price_floor:
+            frozen = state.crop_count(crop)
+            if guarded[crop] > frozen:
+                guarded[crop] = frozen
+                changed = True
+    return guarded, changed
+
+
 def _phase_name(day):
     day = int(day)
     if day < 5:
@@ -664,6 +688,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         state, animal_targets, animal_target
     )
     animal_target = _capital_payback_animal_target(state, animal_target)
+    plant_caps, market_commitment_guarded = _apply_market_commitment_guard(
+        state, plant_caps
+    )
     plan = {
         "plant_caps": plant_caps,
         "plant_priority": plant_priority,
@@ -723,6 +750,10 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "opponent_supply_pressure": _strategy.is_enabled(
             _strategy.L_OPPONENT_SUPPLY_PRESSURE
         ),
+        "market_commitment_guard": _strategy.is_enabled(
+            _strategy.L_MARKET_COMMITMENT_GUARD
+        ),
+        "market_commitment_guarded": market_commitment_guarded,
         "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),
         "animal_roi_guard": _strategy.is_enabled(_strategy.L_ANIMAL_ROI_GUARD),
     }
