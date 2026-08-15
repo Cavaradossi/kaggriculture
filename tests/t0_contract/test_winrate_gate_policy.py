@@ -1,7 +1,7 @@
 import os
 
 from tools.winrate_gate import (IsolatedFileAgent, classify_verdict,
-                                seed_cluster_summary, wilson_ci)
+                                cvar10, seed_cluster_summary, wilson_ci)
 
 
 def test_inconclusive_never_promotes_champion():
@@ -84,3 +84,59 @@ def test_file_agent_reset_clears_target_session_state(tmp_path):
         assert file_agent({}, {}) == {"count": 2}
         file_agent.reset()
         assert file_agent({}, {}) == {"count": 1}
+
+
+def test_cvar10_returns_mean_of_worst_decile():
+    assert cvar10([]) == 0.0
+    assert cvar10([100.0]) == 100.0
+    # 10 samples: worst 10% = 1 sample
+    assert cvar10([10, 20, 30, 40, 50, 60, 70, 80, 90, 100]) == 10.0
+    # 20 samples: worst 10% = 2 samples
+    assert cvar10([5, 10, 15, 20, 25, 30, 35, 40, 45, 50,
+                   55, 60, 65, 70, 75, 80, 85, 90, 95, 100]) == 7.5
+
+
+def test_winrate_primary_does_not_veto_on_min_regression():
+    """The competition scores by win rate (Bradley-Terry), not absolute balance.
+
+    A candidate that wins more games but has a lower floor should still promote
+    under the winrate_primary policy.
+    """
+    verdict = classify_verdict(
+        0.55, 0.80, 70000, 30000, 0,
+        {"mean_reward": 65000, "min_reward": 40000},
+        gate_policy="winrate_primary",
+    )
+    assert verdict == "STRICTLY_BETTER"
+
+
+def test_winrate_primary_still_blocks_crash():
+    assert classify_verdict(
+        0.70, 0.90, 90000, 80000, 1,
+        gate_policy="winrate_primary",
+    ) == "WORSE (crash)"
+
+
+def test_winrate_primary_inconclusive_when_ci_straddles_half():
+    lo, hi = wilson_ci(12, 24)
+    assert lo < 0.5 < hi
+    assert classify_verdict(
+        lo, hi, 65000, 45000, 0,
+        gate_policy="winrate_primary",
+    ) == "INCONCLUSIVE"
+
+
+def test_winrate_primary_worse_when_ci_high_below_half():
+    assert classify_verdict(
+        0.2, 0.45, 90000, 80000, 0,
+        gate_policy="winrate_primary",
+    ) == "WORSE"
+
+
+def test_legacy_policy_still_vetoes_min_regression():
+    """Backward compatibility: legacy policy keeps the mean/min hard veto."""
+    assert classify_verdict(
+        0.55, 0.80, 70000, 30000, 0,
+        {"mean_reward": 65000, "min_reward": 40000},
+        gate_policy="legacy",
+    ) == "WORSE (min regressed)"
