@@ -203,6 +203,35 @@ def test_phase_policy_sell_cadence_is_default_off():
     assert len(candidate_orders) == 2
 
 
+def test_market_priority_reorders_only_the_sell_sequence():
+    state = _state([{}, {}], shed={"MELON": 1, "WHEAT": 100})
+    plan = {
+        "enable_animals": False,
+        "sell_products": ["MELON", "WHEAT"],
+        "plant_caps": {}, "max_planted": 0,
+    }
+
+    default_orders = build_market_orders(state, plan, {}, None)
+    priority_orders = build_market_orders(
+        state, dict(plan, market_priority=True), {}, None
+    )
+
+    assert default_orders[:2] == [
+        ["SELL", "MELON", 1],
+        ["SELL", "WHEAT", 16],
+    ]
+    assert priority_orders[:2] == [
+        ["SELL", "WHEAT", 16],
+        ["SELL", "MELON", 1],
+    ]
+    assert {tuple(order) for order in default_orders} == {
+        ("SELL", "MELON", 1), ("SELL", "WHEAT", 16)
+    }
+    assert {tuple(order) for order in priority_orders} == {
+        ("SELL", "MELON", 1), ("SELL", "WHEAT", 16)
+    }
+
+
 def test_colocated_units_do_not_duplicate_an_in_place_harvest():
     state = _state([{}, {}])
     state.farm["tiles"][0][0] = {

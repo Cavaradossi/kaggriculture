@@ -313,6 +313,28 @@ def _liquidation_value(state, item, quantity):
     return q * state.price(item)
 
 
+def _market_priority_value(state, item, quantity):
+    """Immediate cash value used to order SELL slots when enabled."""
+    try:
+        q = max(0, int(quantity))
+    except (TypeError, ValueError):
+        q = 0
+    return q * state.price(item)
+
+
+def _priority_sale_value(state, plan, item, feed_reserve, fert_reserve):
+    """Value of the sale this turn before the final guard chain runs."""
+    q = int(state.shed().get(item, 0))
+    if item == "WHEAT" and plan.get("enable_animals"):
+        q = max(0, q - feed_reserve)
+    if item == "FERTILIZER":
+        q = max(0, q - fert_reserve)
+    if q <= 0 or state.price_ratio(item) < SELL_PRICE_FLOOR_FRAC:
+        return 0
+    cap = _phase_sell_limit(plan, state, "phase_sell_cap", SELL_CAP_PER_TURN)
+    return _market_priority_value(state, item, min(q, cap))
+
+
 def _enforce_shed_inequality(orders, state, feed_reserve, buffer):
     """INV-004 on the ACTUAL emitted order list.
 
@@ -418,13 +440,16 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         # fertilizer before the same-turn HIRE/BUY_PRODUCT orders.  Other sales
         # wait so the ten-slot prefix remains deterministic.
         sale_items = ["FERTILIZER"] if plan.get("enable_animals") else []
-    elif liquidate and len(sale_items) > sell_slots:
+    elif ((liquidate and len(sale_items) > sell_slots)
+          or (plan.get("market_priority") and len(sale_items) > 1)):
         # END-002: if a future policy lists more product classes than the engine
         # will accept in one turn, retain the largest terminal cash conversions.
         sale_items = sorted(
             sale_items,
-            key=lambda item: _liquidation_value(
-                state, item, state.shed().get(item, 0)
+            key=lambda item: (
+                _priority_sale_value(state, plan, item, feed_reserve, fert_reserve)
+                if plan.get("market_priority") and not liquidate
+                else _liquidation_value(state, item, state.shed().get(item, 0))
             ),
             reverse=True,
         )

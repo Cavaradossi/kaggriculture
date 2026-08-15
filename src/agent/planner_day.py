@@ -592,6 +592,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         ),
         "maintenance_fallback": maintenance_fallback,
         "deadline_sched": _strategy.is_enabled(_strategy.L_DEADLINE_SCHED),
+        "market_priority": _strategy.is_enabled(_strategy.L_MARKET_PRIORITY),
     }
     if _strategy.is_enabled(_strategy.L_PHASE_POLICY):
         phase_cfg = _strategy.params(_strategy.L_PHASE_POLICY)

@@ -1,0 +1,52 @@
+{
+  "id": "market-priority-001",
+  "status": "REJECTED_VALIDATION_GATE",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/market_priority.json",
+    "unique_change": "market_priority=true via temporary override only",
+    "production_defaults_changed": false
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree",
+    "routing_mode": "hungarian",
+    "market_priority": false
+  },
+  "train_gate": {
+    "evidence": "replay_catalog/references/market-priority-001-train.json",
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "clusters": 8,
+    "wins": 7,
+    "draws": 0,
+    "losses": 1,
+    "paired_score": 0.875,
+    "wilson95": [0.529, 0.978],
+    "mean_reward": 75988.0625,
+    "opponent_mean_reward": 75811.8125,
+    "min_reward": 39389.0,
+    "opponent_min_reward": 39037.0,
+    "crashes": 0,
+    "verdict": "STRICTLY_BETTER"
+  },
+  "validation_gate": {
+    "evidence": "replay_catalog/references/market-priority-001-validation.json",
+    "seeds": [8, 9, 10, 11, 12, 13, 14, 15],
+    "clusters": 8,
+    "wins": 4,
+    "draws": 0,
+    "losses": 4,
+    "paired_score": 0.5,
+    "wilson95": [0.215, 0.785],
+    "mean_reward": 84011.75,
+    "opponent_mean_reward": 84120.4375,
+    "min_reward": 70833.0,
+    "opponent_min_reward": 70852.0,
+    "crashes": 0,
+    "verdict": "INCONCLUSIVE"
+  },
+  "decision": {
+    "action": "do_not_promote",
+    "validation": "failed",
+    "holdout": "sealed",
+    "reason": "The value-aware SELL slot ordering passed train but failed the preregistered validation gate. Validation was 4/8 clusters with a Wilson lower bound below 0.5, and candidate mean/min were both slightly below the matched production opponent."
+  }
+}
