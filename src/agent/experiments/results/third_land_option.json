@@ -1,0 +1,42 @@
+{
+  "id": "third-land-option-001",
+  "status": "REJECTED_TRAIN_INCONCLUSIVE",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/third_land_option.json",
+    "unique_change": "staged_cap2.max_paid_land=3 via temporary override only",
+    "production_defaults_changed": false
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree",
+    "terminal_sweep": true,
+    "staged_cap2": true,
+    "max_paid_land": 2
+  },
+  "train_gate": {
+    "evidence": "replay_catalog/references/third-land-option-001-train.json",
+    "summary": {
+      "wins": 0,
+      "draws": 3,
+      "losses": 5,
+      "paired_score": 0.1875,
+      "ci_low": 0.04454287545508048,
+      "ci_high": 0.5332168867392175,
+      "mean_reward": 83265.625,
+      "min_reward": 57766.0,
+      "crashes": 0,
+      "verdict": "INCONCLUSIVE"
+    }
+  },
+  "validation_gate": {
+    "status": "sealed",
+    "reason": "Train gate was not STRICTLY_BETTER."
+  },
+  "holdout_gate": {
+    "status": "sealed",
+    "reason": "Train gate was not STRICTLY_BETTER."
+  },
+  "decision": {
+    "action": "reject",
+    "reason": "The existing third-land day-level option did not improve paired train win rate against production defaults. Production remains staged_cap2.max_paid_land=2; no upload is authorized."
+  }
+}
