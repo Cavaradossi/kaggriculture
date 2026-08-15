@@ -1,0 +1,53 @@
+{
+  "id": "INVALID_COMPARISON",
+  "date": "2026-08-16",
+  "affected_experiments": [
+    {
+      "commit": "3ae10a2",
+      "name": "Track A: evaluation gate reform -- winrate_primary + matrix mode",
+      "result_files": [
+        "src/agent/experiments/results/rescreen_option_consumer_matrix.json",
+        "src/agent/experiments/results/rescreen_option_consumer_train_seeds.json"
+      ],
+      "claim_made": "option_consumer rescreened STRICTLY_BETTER under winrate_primary; 'misjudged 90%+ win rate candidate rescued'",
+      "claim_status": "INVALID",
+      "reason": "matrix mode statistics are candidate absolute W/D/L vs scripted opponents, NOT candidate vs production control paired delta. --compare-control only computes control CVaR10, not (candidate_margin - control_margin) paired win-rate. The two 10/10 results only prove the candidate beats these scripted bots, not that it is stronger than production. The 'misjudged candidate rescued' conclusion is unsupported.",
+      "salvageable": [
+        "cvar10() utility function",
+        "--mode matrix CLI scaffolding (needs statistical fix)",
+        "gate_policy parameter infrastructure (needs real risk constraint)"
+      ],
+      "not_salvageable": [
+        "STRICTLY_BETTER verdict on option_consumer",
+        "claim that option_consumer can be uploaded",
+        "claim that Track A is complete"
+      ]
+    },
+    {
+      "commit": "0502596",
+      "name": "Track C1: plan cross-turn caching (default OFF)",
+      "result_files": [
+        "src/agent/experiments/results/plan_cache_ab.json"
+      ],
+      "claim_made": "plan_cache behaviorally neutral (8W/2L, CVaR10 ratio 1.000)",
+      "claim_status": "UNREGISTERED_POSTHOC + INVALID_COMPARISON",
+      "reason": "No preregistration existed before implementation. The 8W/2L is candidate absolute W/D/L vs scripted bots, not cache ON vs OFF paired delta. 'Environment randomness' explanation is unsupported for fixed seeds. Additionally, caching entire decide() output is not behaviorally neutral: decide() reads live cash, crop counts, herd, market prices, and opponent intervals, but invalidation only checks day/quadrant. Stale plant caps, hire count, animal targets and macro flags are not fixed by reactive market_planner.",
+      "salvageable": [
+        "L_PLAN_CACHE flag (default OFF, no production behavior change)",
+        "session.plan_day / plan_quadrants fields"
+      ],
+      "not_salvageable": [
+        "claim that plan_cache is behaviorally neutral",
+        "claim that Track C1 is complete"
+      ],
+      "missing_tests": [
+        "decide() called exactly once per day boundary when ON",
+        "invalidation on quadrant growth",
+        "session reset clears cached plan",
+        "cached plan does not hold stale cash/crop/herd/price/opponent-interval"
+      ]
+    }
+  ],
+  "production_impact": "None. plan_cache defaults OFF; winrate_primary only active in --mode matrix; legacy gate unchanged for pool/file/builtin.",
+  "next_action": "E0 evaluator calibration per revised plan. Fix matrix gate to compute paired delta margin. Do NOT resume B/C2 until evaluator is calibrated."
+}
