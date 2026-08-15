@@ -591,6 +591,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
             _strategy.L_SHARED_PICKUP_BUDGET
         ),
         "maintenance_fallback": maintenance_fallback,
+        "deadline_sched": _strategy.is_enabled(_strategy.L_DEADLINE_SCHED),
     }
     if _strategy.is_enabled(_strategy.L_PHASE_POLICY):
         phase_cfg = _strategy.params(_strategy.L_PHASE_POLICY)

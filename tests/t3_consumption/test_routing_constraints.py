@@ -271,6 +271,28 @@ def test_sch004_does_not_plant_when_no_same_day_water_turn_remains():
     assert build_turn_actions(late, plan)[0] == ["PASS"]
 
 
+def test_deadline_sched_defers_free_tile_planting_for_dying_crop():
+    state = _state([{}])
+    state.farm["tiles"] = [[None] * 10 for _ in range(10)]
+    state.farm["farmer"] = [0, 0]
+    state.farm["unlocked_quadrants"] = ["NW"]
+    state.private["seeds"] = {"WHEAT": 1}
+    state.farm["tiles"][0][2] = {
+        "kind": "PLANT", "crop": "WHEAT", "planted_day": 0,
+        "yield_units": 0, "watered_today": False,
+        "consecutive_unwatered": 1,
+    }
+    plan = {
+        "enable_animals": False,
+        "plant_caps": {"WHEAT": 2},
+        "max_planted": 2,
+    }
+
+    assert build_turn_actions(state, plan)[0] == ["PLANT", "WHEAT"]
+    urgent_plan = dict(plan, deadline_sched=True)
+    assert build_turn_actions(state, urgent_plan)[0] == ["EAST"]
+
+
 def test_sch010_stale_preferred_free_task_is_locally_repaired():
     state = _state([{}])
     state.farm["farmer"] = [0, 0]

@@ -40,6 +40,7 @@ L_OPENING_BOOK = "opening_book"        # verified replay prefix; offline ablatio
 L_SHARED_PICKUP_BUDGET = "shared_pickup_budget"  # SCH-005 resource repair
 L_PHASE_POLICY = "phase_policy"        # phase-aware sell cadence / liquidation pacing
 L_MACRO_MIX = "macro_mix"              # phase-aware crop-mix bundle on expanded boards
+L_DEADLINE_SCHED = "deadline_sched"    # scheduler: defer expansion for urgent maintenance
 # P0 (2026-08-13): mechanism-constrained-imitation knobs for the three
 # graph-mined behavioral axes (policy_graph_self.json divergences). Each axis is
 # OFF by default; only an offline search (Cursor P1) may flip them via
@@ -52,7 +53,7 @@ L_PLANNER_BEHAVIOR = "planner_behavior"
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_OPENING_BOOK,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
-              L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
+              L_DEADLINE_SCHED, L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -65,6 +66,7 @@ DEFAULTS = {
     L_SHARED_PICKUP_BUDGET: False,
     L_PHASE_POLICY: False,
     L_MACRO_MIX: False,
+    L_DEADLINE_SCHED: False,
     L_BEHAVIORAL_SEARCH: False,
     L_PLANNER_BEHAVIOR: False,
 }
@@ -157,6 +159,7 @@ PARAM_DEFAULTS = {
         "expansion_melon_cap": 12,
         "production_melon_cap": 8,
     },
+    L_DEADLINE_SCHED: {},
     # P0 behavioral-search knobs (graph-mined axes). All OFF by default.
     L_BEHAVIORAL_SEARCH: {
         # Axis 1 -- opening CARE: winner CAREs animals on day 0..open_care_day;

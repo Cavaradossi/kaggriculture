@@ -353,6 +353,30 @@ def _terminal_product_units(state, unit_idx):
     ))
 
 
+def _urgent_maintenance_exists(state, plan):
+    """True when expansion should yield to already-owned assets this turn."""
+    for row in state.farm.get("tiles", []) or []:
+        if not isinstance(row, list):
+            continue
+        for tile in row:
+            if _is_plant(tile):
+                if _is_mature(tile, state.day):
+                    return True
+                if (_needs_water(tile, state.day)
+                        and int(tile.get("consecutive_unwatered", 0) or 0) >= 1):
+                    return True
+    if plan.get("enable_animals"):
+        for _x, _y, tile in state.animal_structures():
+            if not tile.get("animal"):
+                continue
+            if tile.get("yield_units", 0) > 0:
+                return True
+            if (not tile.get("fed_today", False)
+                    and int(tile.get("consecutive_unfed", 0) or 0) >= 1):
+                return True
+    return False
+
+
 def _terminal_action(pos, state, plan, claimed, acted, unit_idx):
     """Finish only harvest -> shed -> sell chains that fit before DONE."""
     turns_left = _terminal_turns_left(state)
@@ -540,7 +564,11 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
         return ["DIG"]
     # 3) Free unlocked tile: build coop (animals) or plant.
     if can_act_here and tile is None and state.is_unlocked(x, y) and not state.is_shed_access(x, y):
-        if plan.get("enable_animals"):
+        defer_expansion = (
+            plan.get("deadline_sched")
+            and _urgent_maintenance_exists(state, plan)
+        )
+        if plan.get("enable_animals") and not defer_expansion:
             # Expand the herd: build a new pasture whenever we are below the
             # day-indexed target and could still afford the animal. (Legacy code
             # built only when NO structures existed, so the herd froze at 5.)
@@ -554,7 +582,7 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
                 return ["BUILD_" + struct]          # BUILD_COOP / BUILD_PASTURE
         # hour<=22 leaves a turn to water: a crop planted and left dry dies the
         # same night (consecutive_unwatered starts at 1).
-        if under_cap and state.hour <= 22:
+        if (not defer_expansion) and under_cap and state.hour <= 22:
             crop = _crop_to_plant(state, plan, budget)
             # P0 axis 3 (large_herd_rebalance): when the herd is large, the
             # winner reallocates labour from STRAWBERRY/MELON cash-crop expansion
