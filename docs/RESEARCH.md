@@ -7,11 +7,12 @@
 | 项目 | 当前事实 | 证据/边界 |
 |---|---|---|
 | 生产候选 | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat cap 50、melon early cap 15、strawberry cap 34；routing=`hungarian`；opening book 保持开启；其余研究层 OFF | `src/agent/params/strategy.json`；本轮只增加可回退的离线 opening-book 开关，未改变线上 artifact |
-| 最新提交 | `55514254`，从冻结 champion commit `6ad08fe` 重建并重提，仅用于恢复安全槽；上传时间 `2026-08-14T22:03:24.040000Z`，当前状态 `PENDING` | 不是 challenger；包审计通过，BUILD_ID=`0.1+tce47316.07ad3a03.8b39324d.c1660af2.60e63047`；`docs/SUBMISSIONS.md` 记录实际 gzip SHA-256 与历史 champion 内容 lineage |
-| 线上安全 | 即时 CLI 查询为 `numToday=2,numTotal=19,numAllowedNow=3`；latest-2 已含待验证的冻结 champion artifact；`earliest_review_at=2026-08-15T00:03:24Z` | 上传后进入强制 `WAITING_FOR_CONVERGENCE`；在等待窗口内不得开发、下载 replay、分析分钟级分数或新提交 |
-| 近期线上锚点 | 冻结 champion `55475353=931.4`；challenger `55498624=906.1`；旧 joint `55476302=881.1` | 即时 latest-2 为 `{55514254,55498624}`；恢复动作已完成，下一步只能等待收敛，不能把 pending 分数当作线上结论 |
+| 最新提交 | `55514254`，从冻结 champion commit `6ad08fe` 重建并重提，仅用于恢复安全槽；上传时间 `2026-08-14T22:03:24.040000Z`，catalog 状态 `SubmissionStatus.COMPLETE`，public score `910.6` | 不是 challenger；包审计通过，BUILD_ID=`0.1+tce47316.07ad3a03.8b39324d.c1660af2.60e63047`；`replay_catalog/submissions/55514254.json` 与 `docs/SUBMISSIONS.md` 记录 actual artifact lineage |
+| 线上安全 | `55514254` 收敛复核完成：37 episodes，其中 36 public + 1 self-play；public `21W/15L`，mean margin `+5841.8`，无 crash/status 问题 | latest-2 在最近记录中为 `{55514254,55498624}`，至少保留一个冻结 champion lineage；当前离线黑箱 lane 不授权上传 |
+| 近期线上锚点 | 冻结 champion lineage：`55475353` public `20W/16L`、mean margin `+4467.2`；重提 `55514254` public `21W/15L`、mean margin `+5841.8`；challenger `55498624` public `23W/19L`、mean margin `+4359.5` | `55514254` 证明安全槽恢复稳定，不证明相对 `55475353` 有新策略优势；三者对手池不同，不能作精确因果差值 |
 | 榜首差距 | 当前榜首约 `3245.0`，我方 champion `931.4` | 约 3.5 倍 BT 分差说明仅靠 cap/清算微调不足以夺冠；研究目标必须回到强对手胜率与生产吞吐，而非单局余额 |
 | 代码质量 | 当前全量回归 **`524 passed`**；`BOUNDARY SCAN OK`，smoke720=`127065/3000`、714 个非空动作、双方 DONE；性能基线 step0/normal/day-boundary 全通过，PACKAGE OK、入口 `agent/2` | `521→524` 包含 SCH-005 共享 pickup budget 实验路径覆盖；不是策略晋级证据；线上 artifact 未改变 |
+| 离线黑箱 lane | `bb-imported-crop-lanes-001` 已完成；三条导入的 crop architecture 在 paired train gate 上全部败给冻结 champion `55475353`，Wilson95 下界均为 `0.000`，且无 crash | `src/agent/experiments/results/bb_imported_crop_lanes.json`；`replay_catalog/references/bb-tokenized-single-farmer-001-train-vs-champion.json`、`bb-multiworker-crop-grid-001-train-vs-champion.json`、`bb-landrush-crop-factory-001-train-vs-champion.json` |
 
 ## 2. 研究结论登记
 
@@ -34,6 +35,8 @@
 | Q15 | 已验证的 49-turn fertilizer-bootstrap opening book 能否提高稳定配对胜率 | `opening_book=false` vs current-production control 在 train seeds 0–7 为 7/8 clusters、Wilson95% `[0.529,0.978]`、0 crash；候选 mean/min=`82924.3/28345.0`，控制 mean/min=`78891.4/29667.0`，min 回退 `1322.0`；PASS safety 矩阵 0 crash、全部正收益 | 按预注册 lower-tail 门禁拒绝；不读 validation/holdout，不改生产默认，不上传。保留 opening book=true；seed 4 的归因只作为线索，不能单独调参 | `src/agent/experiments/prereg/opening_book.json`, `replay_catalog/references/opening-book-001.json`, `replay_catalog/references/opening-book-001-seed4-attribution.json` |
 | Q16 | 只保留 opening book 前 24 turns、让动态 planner 接管，能否修复 Q15 的 lower-tail 回退 | train seeds 0–7 为 0/8 clusters、Wilson95% `[0.000,0.324]`、0 crash；候选 mean/min=`98.4/92.0`，控制 mean/min=`128892.0/100450.0` | 直接拒绝；24-turn cutoff 把 agent 留在动态 planner 无法恢复的中间状态。validation/holdout 不读，生产保持 `max_step=49`；不继续搜索 prefix 截止点 | `src/agent/experiments/prereg/opening_book_prefix.json`, `replay_catalog/references/opening-book-prefix-001.json` |
 | Q17 | 同回合共享 WHEAT pickup budget 能否在不伤胜率的前提下修复 SCH-005 过领 | 实验层 `shared_pickup_budget=true` 使 SCH-005 确定性用例通过，但 train seeds 0–7 仅 1/8 clusters、Wilson95% `[0.022,0.471]`，candidate/control mean=`76351.1/77832.9`、min=`30822/30375`，0 crash | 直接拒绝；validation/holdout 不读，生产默认保持 `shared_pickup_budget=false`。资源修复改变节奏，不能脱离闭环门禁晋级 | `src/agent/experiments/prereg/sch005_pickup_budget.json`, `replay_catalog/references/sch005-pickup-budget-001.json` |
+| Q18 | 导入的 blackbox crop lane 家族能否在冻结 champion 之外找到 survivor | 三个行为上不同的候选都在 train gate 败北；该 lane 家族无 survivor，继续只会重复同一失败面 | 停止 imported crop lanes；若继续搜索，必须换真正不同的 architecture family，而不是 crop-grid 变体 | `src/agent/experiments/results/bb_imported_crop_lanes.json`；对应 replay_catalog 参考文件 |
+| Q19 | 重提冻结 champion `55514254` 是否稳定并证明新优势 | catalog 状态 COMPLETE；36 public 为 `21W/15L`、mean margin `+5841.8`，市场审计显示 pre-market shortfall `0`、final sellable units `0` | 作为安全槽恢复成功；不视为相对 `55475353` 的策略改进证据，不触发新上传 | `replay_catalog/submissions/55514254.json`, `replay_catalog/references/55514254-market-audit.json` |
 
 ## 3. 蒸馏路线复盘
 

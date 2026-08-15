@@ -1,0 +1,35 @@
+{
+  "id": "bb-multiworker-crop-grid-001",
+  "stage": "architecture",
+  "hypothesis": "A tokenized multi-worker crop grid with daily hiring and shared per-turn reservations can convert available labor into higher paired terminal balance than the frozen three-quadrant champion, without sacrificing lower-tail safety.",
+  "unique_change": "External candidate only: evaluate the isolated blackbox artifact bb_multiworker_crop_grid_v20260815_0918 against the frozen champion file. No production hook or parameter is changed.",
+  "candidate": {
+    "path": "/Users/minerva/Downloads/Kaggriculture_blackbox/main.py",
+    "build_id": "bb_multiworker_crop_grid_v20260815_0918",
+    "commit": "0ef9cb4f8d9ec7d7d947798443ac75232e795cbc",
+    "architecture": "tokenized multi-worker crop grid with daily hiring and continuous selling"
+  },
+  "baseline": {
+    "path": "/tmp/kaggriculture-champion-6074dfe/main.py",
+    "submission": "55475353",
+    "commit": "6ad08fe"
+  },
+  "splits": {
+    "train": [0, 1, 2, 3, 4, 5, 6, 7],
+    "validation": [8, 9, 10, 11, 12, 13, 14, 15],
+    "holdout": [16, 17, 18, 19, 20, 21, 22, 23]
+  },
+  "opponent_matrix": {
+    "primary": "frozen champion 55475353, both seats, paired per seed",
+    "safety": ["pass", "random", "starter", "self"],
+    "external_background": "blackbox validation seeds 211,223,227,229,233 against pass/random/starter/self; not used for parent promotion"
+  },
+  "gate": {
+    "cluster_unit": "one seed after summing both seat orientations",
+    "strict_verdict": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean and minimum reward are not below matched champion, zero crash/illegal/status failure, and runtime remains within the release budget.",
+    "train": "screen once on seeds 0..7; no tuning after reading result",
+    "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
+    "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
+  },
+  "upload_policy": "No upload authorized by this preregistration. The candidate must pass parent paired gates and package audit before any separate authorization."
+}

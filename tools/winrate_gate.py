@@ -268,6 +268,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["pool", "builtin", "file"], default="pool")
     ap.add_argument("--builtin", default="pass")
+    ap.add_argument("--candidate", default=None,
+                    help="agent .py file path for --mode file; defaults to repo main.py")
     ap.add_argument("--opponent", default=None,
                     help="agent .py file path for --mode file")
     ap.add_argument("--seeds", default=None,
@@ -286,7 +288,9 @@ def main():
     if args.mode == "file" and not args.allow_inconclusive and not args.out_json:
         ap.error("strict --mode file requires --out-json for auditable evidence")
 
-    candidate = (os.path.join(ROOT, "main.py")
+    candidate = (os.path.abspath(args.candidate)
+                 if args.mode == "file" and args.candidate
+                 else os.path.join(ROOT, "main.py")
                  if args.mode == "file" else imported_candidate)
     seats = [True, False] if not args.no_mirror else [True]
 

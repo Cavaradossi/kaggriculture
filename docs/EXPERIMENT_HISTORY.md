@@ -1443,3 +1443,14 @@ held-out 12–23 vs PASS：`open_care` 与 `early_wheat_procure` 在全部阈值
 | （回归基线） | — | baseline/v0.1 | 52d3abe | 1.32.6/fb9215c5 | — | pure-crop 16W+4C | 50 passed（历史，已按 1.32.6 重跑） | 无 | 历史 |
 
 > **历史口径说明**：首行中的 E4/E5/E6 `done` 是该次提交时的结论，后续经官方解释器差分和独立消融判定为 false green；当前状态以下方“仍开放”和 `MODELING.md` B.4 为准。
+
+## 19. Imported blackbox crop lanes: no survivor（2026-08-15）
+
+- **问题**：从独立 `Kaggriculture_blackbox` workspace 导入行为上不同的 crop architecture，检验它们是否能绕开当前 champion 的局部参数瓶颈。导入候选只作为外部 file agent 进入 paired gate；不合并生产 hook、不改 `strategy.json`、不授权上传。
+- **门禁**：冻结 champion `55475353` / commit `6ad08fe`；train seeds `0..7`，双座位按 seed 聚类；只有 Wilson95 下界 `>0.5`、candidate mean/min 不回退、0 crash/illegal/status failure 才能进入 validation。validation/holdout 因 train 失败保持未读。
+- **结果**：
+  - `bb-tokenized-single-farmer-crop-v20260815-0848`：`0/8` clusters，Wilson95 `[0.000,0.324]`，mean/min `11995.0/11554.0`，0 crash。
+  - `bb-multiworker-crop-grid-v20260815-0918`：`0/8` clusters，Wilson95 `[0.000,0.324]`，mean/min `16396.9/15851.0`，0 crash。
+  - `bb-landrush-crop-factory-v20260815-0942`：`0/8` clusters，Wilson95 `[0.000,0.324]`，mean/min `22950.6/21452.0`，0 crash。
+- **决策**：`NO_SURVIVOR_FOR_IMPORTED_BLACKBOX_CROP_LANES`。该 imported crop family 停止；后续若继续架构搜索，必须换真正不同的 family，而不是继续 crop-grid / landrush crop tweak。生产默认保持不变，不打包、不上传。
+- **证据**：`src/agent/experiments/prereg/bb_multiworker_crop_grid.json`、`src/agent/experiments/results/bb_imported_crop_lanes.json`、`replay_catalog/references/bb-tokenized-single-farmer-001-train-vs-champion.json`、`replay_catalog/references/bb-multiworker-crop-grid-001-train-vs-champion.json`、`replay_catalog/references/bb-landrush-crop-factory-001-train-vs-champion.json`。
