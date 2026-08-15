@@ -775,6 +775,82 @@ def _apply_option_consumer(state, buy_land_target, hire_count, plant_caps):
     )
 
 
+def _herd_feed_oracle_state(state, plant_caps):
+    if not _strategy.is_enabled(_strategy.L_HERD_FEED_ORACLE):
+        return None
+    params = _strategy.params(_strategy.L_HERD_FEED_ORACLE)
+    try:
+        min_day = int(params.get("min_day", 10))
+        max_day = int(params.get("max_day", 24))
+        min_herd = int(params.get("min_herd", 10))
+        feed_days = max(1, int(params.get("feed_days", 3)))
+        wheat_tiles_per_feed = max(0, int(params.get("wheat_tiles_per_feed_unit", 1)))
+        min_wheat_cap = max(0, int(params.get("min_wheat_cap", 50)))
+    except (TypeError, ValueError):
+        return None
+    day = int(state.day)
+    herd = sum(1 for (_x, _y, tile) in state.animal_structures()
+               if tile.get("animal"))
+    wheat_visible = (
+        int(state.shed().get("WHEAT", 0) or 0)
+        + int(state.seeds().get("WHEAT", 0) or 0)
+        + int(state.crop_count("WHEAT"))
+    )
+    required = herd * feed_days
+    shortage = max(0, required - wheat_visible)
+    triggered = (
+        min_day <= day <= max_day
+        and herd >= min_herd
+        and shortage > 0
+    )
+    return {
+        "triggered": triggered,
+        "day": day,
+        "herd": herd,
+        "feed_days": feed_days,
+        "wheat_visible": wheat_visible,
+        "required_wheat": required,
+        "wheat_shortage": shortage,
+        "min_wheat_cap": min_wheat_cap,
+        "wheat_tiles_per_feed_unit": wheat_tiles_per_feed,
+        "base_plant_caps": dict(plant_caps),
+    }
+
+
+def _apply_herd_feed_oracle(state, plant_caps, plant_priority, seed_priority):
+    oracle_state = _herd_feed_oracle_state(state, plant_caps)
+    if not oracle_state or not oracle_state["triggered"]:
+        return plant_caps, plant_priority, seed_priority, oracle_state
+    params = _strategy.params(_strategy.L_HERD_FEED_ORACLE)
+    adjusted = dict(plant_caps)
+    wheat_needed_cap = (
+        state.crop_count("WHEAT")
+        + oracle_state["wheat_shortage"] * oracle_state["wheat_tiles_per_feed_unit"]
+    )
+    adjusted["WHEAT"] = max(
+        int(adjusted.get("WHEAT", 0)),
+        int(oracle_state["min_wheat_cap"]),
+        int(wheat_needed_cap),
+    )
+    freeze = params.get("freeze_crops", ["STRAWBERRY", "MELON", "CARROT", "TOMATO"])
+    if not isinstance(freeze, list):
+        freeze = ["STRAWBERRY", "MELON", "CARROT", "TOMATO"]
+    for crop in freeze:
+        if crop in CROPS and crop in adjusted:
+            adjusted[crop] = min(int(adjusted.get(crop, 0)), state.crop_count(crop))
+
+    def wheat_first(priority):
+        ordered = [crop for crop in list(priority) if crop != "WHEAT"]
+        return ["WHEAT"] + ordered
+
+    return (
+        adjusted,
+        wheat_first(plant_priority),
+        wheat_first(seed_priority),
+        oracle_state,
+    )
+
+
 def _phase_name(day):
     day = int(day)
     if day < 5:
@@ -937,6 +1013,11 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     buy_land_target, hire_count, plant_caps, option_consumer_state = (
         _apply_option_consumer(state, buy_land_target, hire_count, plant_caps)
     )
+    plant_caps, plant_priority, seed_priority, herd_feed_oracle_state = (
+        _apply_herd_feed_oracle(
+            state, plant_caps, plant_priority, seed_priority
+        )
+    )
     for crop in list(plant_caps):
         if crop in CROPS and state.day > _plant_deadline(crop):
             plant_caps[crop] = 0
@@ -1042,6 +1123,8 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "backlog_crew": _strategy.is_enabled(_strategy.L_BACKLOG_CREW),
         "option_consumer": _strategy.is_enabled(_strategy.L_OPTION_CONSUMER),
         "option_consumer_state": option_consumer_state,
+        "herd_feed_oracle": _strategy.is_enabled(_strategy.L_HERD_FEED_ORACLE),
+        "herd_feed_oracle_state": herd_feed_oracle_state,
         "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),
         "animal_roi_guard": _strategy.is_enabled(_strategy.L_ANIMAL_ROI_GUARD),
     }

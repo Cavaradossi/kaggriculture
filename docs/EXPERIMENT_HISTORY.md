@@ -37,6 +37,13 @@
 - 归因：lower-tail 不是 option 未触发，而是 crop push 与 feed/herd retention 未被同一 oracle 约束，导致 cow/sheep profile 下绝对 reward tail 回退。
 - 决策：不授权阈值调参；后续必须先做 feed reserve + herd retention + crop cap 联合 oracle，或切到另一个架构 lane。
 
+## 2026-08-15 P2/P3 候选：herd-feed-oracle-001
+
+- 假设：在 high-herd 且 WHEAT runway 不足时，用 joint feed reserve + herd retention + crop cap invariant 提前保护 WHEAT，可以修复 `option-consumer-001` 的 lower-tail。
+- 实现：新增默认 OFF 的 `herd_feed_oracle` 层；触发时提高 WHEAT cap/priority，并冻结 STRAWBERRY/MELON/CARROT/TOMATO 到当前 exposure。生产 `strategy.json` 保持 `false`。
+- 结果：train seeds `40,41` × 5 scripted opponents × 双座位，相对 production control 为 `8W/0D/2L`、Wilson95 `[0.490,0.943]`、mean delta `+5659.8`、0 crash，但 `min_reward_delta=-12838.0`，负簇为 `early_land2_capital-s41` 与 `melon_pressure_probe-s40`。
+- 决策：`REJECTED_TRAIN_GATE`；validation/holdout 未读，不打包、不上传。两个 P2/P3 shallow consumer/oracle 均有均值胜面但 tail 回退，该 lane 进入 cooldown；后续不得调 `feed_days/min_wheat_cap/freeze_crops` 重跑，应转向离线 resource oracle/DP 或新架构。
+
 ## 15. P0 速查清单（E0–E2 必过；动物三项移至 E3）
 
 - [x] E0：`kaggle-environments==1.32.6` + `kaggriculture.py` 哈希已 pin 并记录（upstream commit `1fa13d78`，逐字节一致）

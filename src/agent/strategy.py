@@ -48,6 +48,7 @@ L_MARKET_COMMITMENT_GUARD = "market_commitment_guard"  # macro: freeze shallow c
 L_SUPPLY_AWARE_MACRO = "supply_aware_macro"  # macro: day9-11 visible MELON pressure response
 L_PRESSURE_EXEC_MACRO = "pressure_exec_macro"  # macro: visible pressure plus self executable harvest/sell chain
 L_OPTION_CONSUMER = "option_consumer"  # macro: P2 day-boundary coupled option consumer
+L_HERD_FEED_ORACLE = "herd_feed_oracle"  # macro: joint feed reserve and herd retention oracle
 L_BACKLOG_CREW = "backlog_crew"        # macro: raise crew target when same-day maintenance backlog exceeds capacity
 L_CAPITAL_PAYBACK = "capital_payback"  # macro: stop late animal capex with too little payback runway
 L_ANIMAL_ROI_GUARD = "animal_roi_guard"  # macro: species-specific remaining-runway ROI gate
@@ -65,9 +66,9 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
               L_MARKET_COMMITMENT_GUARD, L_SUPPLY_AWARE_MACRO,
-              L_PRESSURE_EXEC_MACRO, L_OPTION_CONSUMER, L_BACKLOG_CREW,
-              L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD, L_BEHAVIORAL_SEARCH,
-              L_PLANNER_BEHAVIOR)
+              L_PRESSURE_EXEC_MACRO, L_OPTION_CONSUMER, L_HERD_FEED_ORACLE,
+              L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
+              L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -88,6 +89,7 @@ DEFAULTS = {
     L_SUPPLY_AWARE_MACRO: False,
     L_PRESSURE_EXEC_MACRO: False,
     L_OPTION_CONSUMER: False,
+    L_HERD_FEED_ORACLE: False,
     L_BACKLOG_CREW: False,
     L_CAPITAL_PAYBACK: False,
     L_ANIMAL_ROI_GUARD: False,
@@ -233,6 +235,15 @@ PARAM_DEFAULTS = {
         "target_melon": 10,
         "target_carrot": 8,
         "target_tomato": 0,
+    },
+    L_HERD_FEED_ORACLE: {
+        "min_day": 10,
+        "max_day": 24,
+        "min_herd": 10,
+        "feed_days": 3,
+        "wheat_tiles_per_feed_unit": 1,
+        "min_wheat_cap": 50,
+        "freeze_crops": ["STRAWBERRY", "MELON", "CARROT", "TOMATO"],
     },
     L_BACKLOG_CREW: {
         "min_day": 5,

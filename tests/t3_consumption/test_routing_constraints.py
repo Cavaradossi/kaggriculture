@@ -269,6 +269,74 @@ def test_option_consumer_is_noop_when_cash_gate_fails():
     assert candidate["option_consumer_state"]["triggered"] is False
 
 
+def test_herd_feed_oracle_preserves_wheat_runway_before_cash_crops():
+    from src.agent.planner_day import decide
+
+    state = _state([{}, {}], shed={"WHEAT": 1})
+    state.day = 15
+    state.hour = 0
+    state.step = state.day * 24
+    state.farm["money"] = 8000
+    state.farm["unlocked_quadrants"] = ["NW", "NE", "SW"]
+    for idx in range(12):
+        state.farm["tiles"][idx // 10][idx % 10] = {
+            "kind": "PASTURE", "animal": "COW", "yield_units": 0,
+            "fed_today": True, "cared_today": True,
+            "fertilizer_available": False, "consecutive_unfed": 0,
+        }
+    for idx in range(12, 16):
+        state.farm["tiles"][idx // 10][idx % 10] = {
+            "kind": "PLANT", "crop": "WHEAT", "planted_day": 13,
+            "yield_units": 0, "watered_today": True,
+            "consecutive_unwatered": 0,
+        }
+    for idx in range(16, 26):
+        state.farm["tiles"][idx // 10][idx % 10] = {
+            "kind": "PLANT", "crop": "STRAWBERRY", "planted_day": 10,
+            "yield_units": 0, "watered_today": True,
+            "consecutive_unwatered": 0,
+        }
+
+    with strategy.temporary_overrides(layers={strategy.L_HERD_FEED_ORACLE: False}):
+        base = decide(state)
+    with strategy.temporary_overrides(layers={strategy.L_HERD_FEED_ORACLE: True}):
+        candidate = decide(state)
+
+    assert candidate["herd_feed_oracle"] is True
+    assert candidate["herd_feed_oracle_state"]["triggered"] is True
+    assert candidate["plant_priority"][0] == "WHEAT"
+    assert candidate["seed_priority"][0] == "WHEAT"
+    assert candidate["plant_caps"]["WHEAT"] >= base["plant_caps"]["WHEAT"]
+    assert candidate["plant_caps"]["STRAWBERRY"] == state.crop_count("STRAWBERRY")
+    assert candidate["plant_caps"]["MELON"] == state.crop_count("MELON")
+
+
+def test_herd_feed_oracle_is_noop_when_wheat_runway_is_sufficient():
+    from src.agent.planner_day import decide
+
+    state = _state([{}, {}], shed={"WHEAT": 40})
+    state.day = 15
+    state.hour = 0
+    state.step = state.day * 24
+    state.farm["unlocked_quadrants"] = ["NW", "NE", "SW"]
+    for idx in range(12):
+        state.farm["tiles"][idx // 10][idx % 10] = {
+            "kind": "PASTURE", "animal": "COW", "yield_units": 0,
+            "fed_today": True, "cared_today": True,
+            "fertilizer_available": False, "consecutive_unfed": 0,
+        }
+
+    with strategy.temporary_overrides(layers={strategy.L_HERD_FEED_ORACLE: False}):
+        base = decide(state)
+    with strategy.temporary_overrides(layers={strategy.L_HERD_FEED_ORACLE: True}):
+        candidate = decide(state)
+
+    assert candidate["herd_feed_oracle"] is True
+    assert candidate["herd_feed_oracle_state"]["triggered"] is False
+    assert candidate["plant_caps"] == base["plant_caps"]
+    assert candidate["plant_priority"] == base["plant_priority"]
+
+
 def test_cohort_sell_cap_is_noop_for_cap1_plan():
     state = _state([{}, {}])
     plan = {"cohort_control": False}
