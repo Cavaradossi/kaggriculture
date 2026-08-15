@@ -232,6 +232,43 @@ def test_market_priority_reorders_only_the_sell_sequence():
     }
 
 
+def test_opponent_supply_pressure_front_runs_visible_melon_supply():
+    state = _state([{}, {}], shed={"WHEAT": 100, "MELON": 40})
+    opp_tiles = [[None] * 10 for _ in range(10)]
+    for i in range(12):
+        y, x = divmod(i, 5)
+        opp_tiles[y][x] = {
+            "kind": "PLANT", "crop": "MELON", "planted_day": -12,
+            "yield_units": 6, "watered_today": True,
+            "consecutive_unwatered": 0,
+        }
+    state.farms.append({
+        "money": 3000, "tiles": opp_tiles, "farmer": [0, 1],
+        "hands": [], "unlocked_quadrants": ["NW"],
+    })
+    plan = {
+        "enable_animals": False,
+        "sell_products": ["WHEAT", "MELON"],
+        "plant_caps": {}, "max_planted": 0,
+    }
+
+    default_orders = build_market_orders(state, plan, {}, None)
+    with strategy.temporary_overrides(
+            layers={strategy.L_OPPONENT_SUPPLY_PRESSURE: True}):
+        pressure_orders = build_market_orders(
+            state, dict(plan, opponent_supply_pressure=True), {}, None
+        )
+
+    assert default_orders[:2] == [
+        ["SELL", "WHEAT", 16],
+        ["SELL", "MELON", 16],
+    ]
+    assert pressure_orders[:2] == [
+        ["SELL", "MELON", 32],
+        ["SELL", "WHEAT", 16],
+    ]
+
+
 def test_colocated_units_do_not_duplicate_an_in_place_harvest():
     state = _state([{}, {}])
     state.farm["tiles"][0][0] = {

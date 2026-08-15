@@ -1,0 +1,183 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "n": 8,
+  "wins": 3,
+  "draws": 2,
+  "losses": 3,
+  "paired_score": 0.5,
+  "ci_low": 0.21521252682444186,
+  "ci_high": 0.7847874731755582,
+  "mean_reward": 76589.6875,
+  "min_reward": 39455.0,
+  "crashes": 0,
+  "game_count": 16,
+  "game_wins": 7,
+  "game_draws": 2,
+  "game_losses": 7,
+  "clusters": [
+    {
+      "cluster": 0,
+      "games": 2,
+      "margin_sum": 0.0,
+      "outcome": 0.5
+    },
+    {
+      "cluster": 1,
+      "games": 2,
+      "margin_sum": 339.0,
+      "outcome": 1.0
+    },
+    {
+      "cluster": 2,
+      "games": 2,
+      "margin_sum": -364.0,
+      "outcome": 0.0
+    },
+    {
+      "cluster": 3,
+      "games": 2,
+      "margin_sum": 1344.0,
+      "outcome": 1.0
+    },
+    {
+      "cluster": 4,
+      "games": 2,
+      "margin_sum": 0.0,
+      "outcome": 0.5
+    },
+    {
+      "cluster": 5,
+      "games": 2,
+      "margin_sum": 222.0,
+      "outcome": 1.0
+    },
+    {
+      "cluster": 6,
+      "games": 2,
+      "margin_sum": -590.0,
+      "outcome": 0.0
+    },
+    {
+      "cluster": 7,
+      "games": 2,
+      "margin_sum": -965.0,
+      "outcome": 0.0
+    }
+  ],
+  "games": [
+    {
+      "seed": 0,
+      "candidate_reward": 47031.0,
+      "opponent_reward": 47031.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 0,
+      "candidate_reward": 47031.0,
+      "opponent_reward": 47031.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 1,
+      "candidate_reward": 116301.0,
+      "opponent_reward": 115833.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 1,
+      "candidate_reward": 116005.0,
+      "opponent_reward": 116134.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 2,
+      "candidate_reward": 52737.0,
+      "opponent_reward": 48123.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 2,
+      "candidate_reward": 47909.0,
+      "opponent_reward": 52887.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 3,
+      "candidate_reward": 98099.0,
+      "opponent_reward": 102970.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 3,
+      "candidate_reward": 103642.0,
+      "opponent_reward": 97427.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 4,
+      "candidate_reward": 39455.0,
+      "opponent_reward": 41305.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 4,
+      "candidate_reward": 41305.0,
+      "opponent_reward": 39455.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 5,
+      "candidate_reward": 103722.0,
+      "opponent_reward": 102230.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 5,
+      "candidate_reward": 102341.0,
+      "opponent_reward": 103611.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 6,
+      "candidate_reward": 93797.0,
+      "opponent_reward": 95691.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 6,
+      "candidate_reward": 95396.0,
+      "opponent_reward": 94092.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 7,
+      "candidate_reward": 59163.0,
+      "opponent_reward": 61945.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 7,
+      "candidate_reward": 61501.0,
+      "opponent_reward": 59684.0,
+      "status": "DONE"
+    }
+  ],
+  "spec_path": "/Users/minerva/Downloads/Kaggriculture/src/agent/experiments/specs/opponent_supply_pressure.json",
+  "spec": {
+    "layers": {
+      "opponent_supply_pressure": true
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "opponent": "current production defaults",
+  "gate": "paired seed-cluster win rate vs current production"
+}

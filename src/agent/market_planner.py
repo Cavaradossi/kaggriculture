@@ -33,6 +33,7 @@ from src.agent.ledger.core import check_shed_inequality
 from src.agent.ledger.absorption import daily_absorption
 from src.agent.strategy import is_enabled as strategy_is_enabled, params as strategy_params
 from src.agent import market_impact, e6_consumer  # L2 / L3 sell-side layers
+from src.agent import strategy as _strategy
 
 # Hire pricing comes from constants.hire_cost (HIRE-FIB-001). This module used to
 # carry its OWN 11-entry copy of the fib table; when HANDS_PER_DAY was raised to
@@ -322,6 +323,70 @@ def _market_priority_value(state, item, quantity):
     return q * state.price(item)
 
 
+def _opponent_visible_supply(state, product, lookahead_days):
+    """Visible opponent units likely to reach market soon.
+
+    This is a public-state forecast, not a belief model: mature yield already on
+    opponent tiles or animal structures is counted, and near-mature one-shot /
+    ongoing plants count their current held yield only. It intentionally ignores
+    hidden sheds, backpacks, and opponent future actions.
+    """
+    total = 0
+    for farm in state.opponent_farms():
+        tiles = farm.get("tiles", [])
+        if not isinstance(tiles, list):
+            continue
+        for row in tiles:
+            if not isinstance(row, list):
+                continue
+            for tile in row:
+                if not isinstance(tile, dict):
+                    continue
+                if tile.get("kind") == "PLANT" and tile.get("crop") == product:
+                    spec = CROPS.get(product)
+                    if spec is None:
+                        continue
+                    age = int(state.day) - int(tile.get("planted_day", 0) or 0)
+                    if age + lookahead_days >= int(spec.get("first_yield_day", 0)):
+                        total += max(0, int(tile.get("yield_units", 0) or 0))
+                elif tile.get("kind") in ("COOP", "PASTURE"):
+                    animal = tile.get("animal")
+                    held = max(0, int(tile.get("yield_units", 0) or 0))
+                    if animal == "COW" and product == "MILK":
+                        total += held
+                    elif animal == "SHEEP" and product == "WOOL":
+                        total += held
+                    elif animal == "GOOSE" and product == "EGG":
+                        total += held
+    return total
+
+
+def _opponent_supply_pressure_caps(state, plan):
+    if not plan.get("opponent_supply_pressure"):
+        return {}, set()
+    cfg = strategy_params(_strategy.L_OPPONENT_SUPPLY_PRESSURE)
+    try:
+        lookahead = max(0, int(cfg.get("lookahead_days", 1)))
+        threshold = max(1, int(cfg.get("supply_threshold", 12)))
+        healthy = float(cfg.get("healthy_price_ratio", 0.85))
+        sell_cap = max(1, int(cfg.get("sell_cap", SELL_CAP_PER_TURN)))
+    except (TypeError, ValueError):
+        return {}, set()
+    caps = {}
+    priority = set()
+    for item in list(cfg.get("products", [])):
+        if item not in PRODUCTS:
+            continue
+        if int(state.shed().get(item, 0)) <= 0:
+            continue
+        if state.price_ratio(item) < healthy:
+            continue
+        if _opponent_visible_supply(state, item, lookahead) >= threshold:
+            caps[item] = sell_cap
+            priority.add(item)
+    return caps, priority
+
+
 def _priority_sale_value(state, plan, item, feed_reserve, fert_reserve):
     """Value of the sale this turn before the final guard chain runs."""
     q = int(state.shed().get(item, 0))
@@ -430,6 +495,7 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     mi_caps = market_impact.advise(state, plan, liquidate=liquidate)
     e6_hold = e6_consumer.sell_hold_products(opp_intervals)
     hold_set = set() if liquidate else set(e6_hold)
+    pressure_caps, pressure_priority = _opponent_supply_pressure_caps(state, plan)
     # At hour 0 the 10-order budget is reserved for land + hires. SELLs are
     # emitted first (INV-004 ordering), so letting them run here would truncate
     # away the hires and cost us the whole day's throughput. There are 23 other
@@ -440,6 +506,15 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         # fertilizer before the same-turn HIRE/BUY_PRODUCT orders.  Other sales
         # wait so the ten-slot prefix remains deterministic.
         sale_items = ["FERTILIZER"] if plan.get("enable_animals") else []
+    elif pressure_priority:
+        sale_items = sorted(
+            sale_items,
+            key=lambda item: (
+                item in pressure_priority,
+                _priority_sale_value(state, plan, item, feed_reserve, fert_reserve),
+            ),
+            reverse=True,
+        )
     elif ((liquidate and len(sale_items) > sell_slots)
           or (plan.get("market_priority") and len(sale_items) > 1)):
         # END-002: if a future policy lists more product classes than the engine
@@ -477,6 +552,7 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
             continue
         phase_cap = _phase_sell_limit(plan, state, "phase_sell_cap", SELL_CAP_PER_TURN)
         cap = mi_caps.get(item, phase_cap)
+        cap = max(cap, pressure_caps.get(item, cap))
         sell_n = q if liquidate else min(q, cap)
         sell_n = _cohort_sell_cap(state, item, sell_n, opp_intervals, plan, liquidate)
         if sell_n > 0:

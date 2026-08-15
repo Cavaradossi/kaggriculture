@@ -93,14 +93,14 @@ class GameState:
         self.remaining_overage = _remaining_overage(
             obs.get("remainingOverageTime")
         )
-        farms = _safe_sequence(obs.get("farms"))
-        if not farms:
+        self.farms = _safe_sequence(obs.get("farms"))
+        if not self.farms:
             self.parse_warnings.append("missing_farms")
         self.farm = (
-            farms[self.player]
+            self.farms[self.player]
             if player_ok
-            and 0 <= self.player < len(farms)
-            and isinstance(farms[self.player], dict)
+            and 0 <= self.player < len(self.farms)
+            and isinstance(self.farms[self.player], dict)
             else {}
         )
         if not self.farm:
@@ -173,6 +173,13 @@ class GameState:
         if not isinstance(unlocked, list):
             unlocked = ["NW"]
         return self.quadrant_of(x, y) in unlocked
+
+    def opponent_farms(self):
+        out = []
+        for idx, farm in enumerate(self.farms):
+            if idx != self.player and isinstance(farm, dict):
+                out.append(farm)
+        return out
 
 
     # --- units ---
