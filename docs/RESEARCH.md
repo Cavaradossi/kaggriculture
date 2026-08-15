@@ -16,6 +16,20 @@
 | 离线黑箱 lane | `bb-imported-crop-lanes-001` 已完成；三条导入的 crop architecture 在 paired train gate 上全部败给冻结 champion `55475353`，Wilson95 下界均为 `0.000`，且无 crash | `src/agent/experiments/results/bb_imported_crop_lanes.json`；`replay_catalog/references/bb-tokenized-single-farmer-001-train-vs-champion.json`、`bb-multiworker-crop-grid-001-train-vs-champion.json`、`bb-landrush-crop-factory-001-train-vs-champion.json` |
 | 当前候选 | `terminal_sweep=true` 的 day-29 动态终局雇工候选已完成 train / validation / frozen-champion secondary / holdout，均为 `STRICTLY_BETTER` 且 0 crash；release gate 和 latest-2 安全复核已通过，等待干净 Git BUILD_ID 后即可上传 | `src/agent/experiments/prereg/terminal_sweep.json`；`src/agent/experiments/results/terminal_sweep.json`；`replay_catalog/references/terminal-sweep-001-train.json`、`terminal-sweep-001-validation.json`、`terminal-sweep-001-train-vs-champion.json`、`terminal-sweep-001-holdout.json` |
 
+## 1.1 滚动研究优先级协议
+
+本节约束后续多轮目标模式，不是单轮 prompt。每轮重启后先复核本节，再从当前证据中选择一个最小可证伪实验；不得把上一轮候选、单局 replay 归因或刚提交的 public score 当作下一轮默认方向。
+
+| 优先级 | 研究族 | 当前问题 | 下一步形态 | 防锚定规则 |
+|---|---|---|---|---|
+| P0 | 线上收敛与安全槽 | 已上传或待上传 challenger 是否真的改善 field 胜率 | 只做 replay/score 长窗口复核、SUBMISSIONS/RESEARCH 对齐、latest-2 保护 | 提交后等待多小时；未收敛前禁止新提交，初始分数不改研究排序 |
+| P1 | 共享市场博弈 / 对手供给压力 | top-tier 是否通过公开成熟作物、单位可达性和价格窗口抢跑倾销 | 离线校准 `opponent_supply_pressure`：预测未来 6/12/24 回合分品供给区间；在线只消费为作物承诺、融资/扩地和卖出节奏的风险信号 | 单场 `93197144` 只提供切面；必须用多 replay 校准和闭环 opponent matrix 复核，不能固化为“MELON 一定抢卖” |
+| P2 | 离线 OR plan compiler + 在线小模型/查表 | 生产吞吐、土地/crew/动物/cohort/现金承诺是否能被更优 macro plan 统一 | CP-SAT/MILP/DP/时间扩展网络离线生成少量 archetype 或规则树；ONLINE 只做阶段识别、查表、Hungarian/局部修复 | `1f74e63` 失败的是机制不等价实现，不是否定 OR 路线；新实现必须先过微型确定性机制测试 |
+| P3 | 日级资源约束 macro DP / beam | day5-24 的生产吞吐和资本周转是否仍是主缺口 | 日初选择土地、crew、herd、crop cohort、cash reserve 的小型 macro option；不逐回合深搜 | 两个候选连续未过 train 或 validation 即冷却，回到 P1/P2 重新取证 |
+| P4 | 局部执行修补 | 只有当 P1-P3 指向明确局部瓶颈时才改 SELL、终局、单个 crop cap 或 animal mix | 小开关、唯一变化、严格 paired gate | 禁止为了“用满每日额度”提交局部旋钮；失败方向进入 cooldown，不跨轮反复重开 |
+
+每轮完成后必须更新本表或对应 Q 条目：`promoted` 记录唯一变化和证据；`rejected` 记录反证和 cooldown；`inconclusive` 记录缺口和下一步需要的新证据。第三、第四轮应从本表的状态重算，而不是继承第二轮的候选名称。
+
 ## 2. 研究结论登记
 
 | ID | 假设/问题 | 结果 | 决策 | 证据 |
@@ -47,7 +61,8 @@
 | Q25 | deadline-aware scheduler 能否通过优先维护已拥有资产改善 lower-tail | train seeds 0–7 对当前 production 为 1/8 clusters、Wilson95 `[0.022,0.471]`，mean/min=`79458.1/41490.0`，0 crash | 直接拒绝；validation/holdout 不读，生产保持 `deadline_sched=false`。该调度规则过度延后扩张，不能晋级 | `src/agent/experiments/prereg/deadline_sched.json`, `src/agent/experiments/results/deadline_sched.json`, `replay_catalog/references/deadline-sched-001-train.json` |
 | Q26 | value-aware SELL slot ordering 能否改善市场清算 lower-tail | train seeds 0–7 过门禁：7/8 clusters、Wilson95 `[0.529,0.978]`、candidate/control mean=`75988.1/75811.8`；validation seeds 8–15 失败：4/8 clusters、Wilson95 `[0.215,0.785]`、candidate/control mean=`84011.8/84120.4`，0 crash | validation 未过，holdout 不读，生产保持 `market_priority=false`。简单按即时可兑现现金重排 SELL 槽是 train 信号但不能证明稳定泛化 | `src/agent/experiments/prereg/market_priority.json`, `src/agent/experiments/results/market_priority.json`, `replay_catalog/references/market-priority-001-train.json`, `replay_catalog/references/market-priority-001-validation.json` |
 | Q27 | day-29 动态终局雇工能否在不改中段策略的前提下改善清仓下界 | train、validation、frozen-champion secondary、holdout 四个 gate 均为 `8/8` clusters、Wilson95 lower `0.676`、0 crash；holdout mean/min=`86548.7/46581.0`；release gate 与 package audit 通过 | 可以作为 challenger 上传：latest-2 当前含冻结 champion lineage `55514254`，额度 `numAllowedNow=5`；上传后至少等待多小时和足够真实对局再判断 | `src/agent/experiments/prereg/terminal_sweep.json`, `src/agent/experiments/results/terminal_sweep.json`, `replay_catalog/references/terminal-sweep-001-train.json`, `replay_catalog/references/terminal-sweep-001-validation.json`, `replay_catalog/references/terminal-sweep-001-train-vs-champion.json`, `replay_catalog/references/terminal-sweep-001-holdout.json` |
-| Q28 | 与 top-tier 实盘 `93197144` 的差距来自哪里 | 代表性对局 `Hoo Woo` vs `Vaibhav Gupta` 终局 `19605/65607`。关键分叉在 day10：对手把 MELON/FERTILIZER/WHEAT/MILK 快速变现到 `16410` 现金；我方持有 `30 MELON` 背包库存且仅 `4475` 现金。对手 day6 买第二块地，我方 day8；对手 day11 结束已有 28 草莓，我方 12；对手动作结构为更多 PLANT/HARVEST/WATER、更少 PICKUP/移动 | 下一候选优先看 day9-11 中期产品变现与 shed-adjacent MELON 物流，而不是继续只调 day29 清算或 SELL 排序。该 replay 是单局相关性证据，不直接授权 promotion；需做闭环候选和 paired gate | `replay_catalog/references/93197144-top-tier-gap-summary.json`；raw 临时文件 `93197144.json`, `93197144-0.json` 本地保留、分析完再删 |
+| Q28 | 与 top-tier 实盘 `93197144` 的差距来自哪里 | 代表性对局 `Hoo Woo` vs `Vaibhav Gupta` 终局 `19605/65607`。静态上看关键分叉在 day10 现金窗口；博弈上更重要的是对手可能基于公开成熟 MELON、单位可达性和共享价格窗口抢跑倾销，把 MELON 价格从约 `272` 压到我方 day11 出货时的 `192/169` | 该 replay 只证明“共享市场供给压力”是高价值切面，不证明固定 MELON 抢卖规则。下一步应优先做 opponent supply pressure 的多 replay 校准和闭环消费门禁；局部 shed/MELON 物流只能作为被 P1 触发的执行子问题 | `replay_catalog/references/93197144-top-tier-gap-summary.json`；raw 临时文件 `93197144.json`, `93197144-0.json` 本地保留、分析完再删 |
+| Q29 | 能否不改目标模式 prompt 而让后续 agent 优先考虑对手建模、离线 OR + 在线小模型、以及中期供给/物流博弈 | 可以；当前文档基座已把优先级固定为滚动研究族，而不是下一轮单点候选：P1 共享市场博弈/对手供给压力，P2 离线 OR plan compiler + 在线小模型/查表，P3 日级资源约束 macro DP/beam，P4 局部执行修补 | 不改目标模式 prompt；以后每轮从 §1.1 重算优先级。第二轮的结果只能更新某个研究族的状态，不能自动成为第三、第四轮的默认方向 | `docs/RESEARCH.md §1.1`；`docs/MODELING.md §8.4, §D.1`；`docs/BLUEPRINT.md §3, §8` |
 
 ## 3. 蒸馏路线复盘
 
