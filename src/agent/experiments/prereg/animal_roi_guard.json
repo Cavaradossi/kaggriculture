@@ -1,0 +1,31 @@
+{
+  "id": "animal-roi-guard-001",
+  "stage": "train",
+  "hypothesis": "A species-specific animal ROI guard can improve paired stability by stopping new animal commitments only when the remaining sellable production events at current quotes cannot repay that species' purchase cost, while leaving early profitable animal expansion and all existing animal maintenance untouched.",
+  "unique_change": "Candidate only: enable the default-OFF animal_roi_guard layer through an offline temporary override. The layer clamps per-species animal targets when a newly added animal's remaining product revenue through day 28 is below its purchase cost. It does not change crop caps, land timing, routing mode, opening book, terminal_sweep, SELL behavior, or maintenance of already placed animals.",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/animal_roi_guard.json",
+    "implementation": "planner_day estimates remaining sellable product events for GOOSE/COW/SHEEP from current day, first-yield delay, interval, sellable_until_day=28, current product quote, and ANIMAL_COST; unprofitable species targets are clamped to current placed count."
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree including terminal_sweep=true",
+    "safety_anchor": "latest-2 remains {55519807 challenger, 55514254 frozen champion restore}; no upload is authorized by this preregistration"
+  },
+  "splits": {
+    "train": [24, 25, 26, 27, 28, 29, 30, 31],
+    "validation": [32, 33, 34, 35, 36, 37, 38, 39],
+    "holdout": [40, 41, 42, 43, 44, 45, 46, 47]
+  },
+  "opponent_matrix": {
+    "primary": "current production defaults, both seats, paired per seed",
+    "secondary_if_train_passes": "frozen champion 55475353/6ad08fe file agent and latest terminal_sweep champion lineage where available",
+    "safety": ["pass smoke", "self-play smoke"]
+  },
+  "gate": {
+    "cluster_unit": "one seed after summing both seat orientations",
+    "train": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean and minimum reward are not below the matched control, and crash/status failures are zero.",
+    "validation": "read exactly once only if train passes, seeds 32..39, same strict gate",
+    "holdout": "read exactly once only if validation passes, seeds 40..47; remain sealed otherwise"
+  },
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+}

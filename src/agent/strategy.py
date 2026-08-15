@@ -45,6 +45,7 @@ L_DEADLINE_SCHED = "deadline_sched"    # scheduler: defer expansion for urgent m
 L_MARKET_PRIORITY = "market_priority"  # market: rank SELL slots by immediate value
 L_OPPONENT_SUPPLY_PRESSURE = "opponent_supply_pressure"  # market: front-run visible near-term opponent supply
 L_CAPITAL_PAYBACK = "capital_payback"  # macro: stop late animal capex with too little payback runway
+L_ANIMAL_ROI_GUARD = "animal_roi_guard"  # macro: species-specific remaining-runway ROI gate
 # P0 (2026-08-13): mechanism-constrained-imitation knobs for the three
 # graph-mined behavioral axes (policy_graph_self.json divergences). Each axis is
 # OFF by default; only an offline search (Cursor P1) may flip them via
@@ -58,7 +59,7 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
-              L_CAPITAL_PAYBACK, L_BEHAVIORAL_SEARCH,
+              L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD, L_BEHAVIORAL_SEARCH,
               L_PLANNER_BEHAVIOR)
 
 DEFAULTS = {
@@ -77,6 +78,7 @@ DEFAULTS = {
     L_MARKET_PRIORITY: False,
     L_OPPONENT_SUPPLY_PRESSURE: False,
     L_CAPITAL_PAYBACK: False,
+    L_ANIMAL_ROI_GUARD: False,
     L_BEHAVIORAL_SEARCH: False,
     L_PLANNER_BEHAVIOR: False,
 }
@@ -185,6 +187,10 @@ PARAM_DEFAULTS = {
     },
     L_CAPITAL_PAYBACK: {
         "animal_cutoff_day": 18,
+    },
+    L_ANIMAL_ROI_GUARD: {
+        "min_roi": 1.0,
+        "sellable_until_day": 28,
     },
     # P0 behavioral-search knobs (graph-mined axes). All OFF by default.
     L_BEHAVIORAL_SEARCH: {

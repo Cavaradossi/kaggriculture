@@ -2,7 +2,7 @@ import os
 from src.agent.constants import (
     L1_CROP_CAPS, CROPS, STARTING_MONEY, LAND_PRICES, TILES_PER_QUADRANT,
     HANDS_PER_DAY, TILES_PER_ACTOR, WORKING_CAPITAL, hire_cost,
-    _CROP_PLANT_PRIORITY, is_production_day, PRODUCTS,
+    _CROP_PLANT_PRIORITY, is_production_day, PRODUCTS, ANIMAL_COST,
 )
 from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
@@ -434,6 +434,61 @@ def _capital_payback_animal_target(state, target):
     return min(int(target), max(0, placed))
 
 
+_ANIMAL_PRODUCTS = {"GOOSE": "EGG", "COW": "MILK", "SHEEP": "WOOL"}
+_ANIMAL_FIRST_YIELD = {"GOOSE": 4, "COW": 8, "SHEEP": 6}
+_ANIMAL_INTERVAL = {"GOOSE": 1, "COW": 2, "SHEEP": 3}
+
+
+def _remaining_new_animal_revenue(state, species, params):
+    product = _ANIMAL_PRODUCTS.get(species)
+    if product not in PRODUCTS:
+        return 0.0
+    try:
+        sellable_until = int(params.get("sellable_until_day", 28))
+    except (TypeError, ValueError):
+        sellable_until = 28
+    first = _ANIMAL_FIRST_YIELD.get(species, 99)
+    interval = max(1, _ANIMAL_INTERVAL.get(species, 1))
+    first_day = int(state.day) + first
+    if first_day > sellable_until:
+        return 0.0
+    events = 1 + max(0, (sellable_until - first_day) // interval)
+    return float(events * max(1, state.price(product)))
+
+
+def _animal_roi_guard_targets(state, animal_targets, animal_target):
+    if not _strategy.is_enabled(_strategy.L_ANIMAL_ROI_GUARD):
+        return animal_targets, animal_target
+    params = _strategy.params(_strategy.L_ANIMAL_ROI_GUARD)
+    try:
+        min_roi = max(0.0, float(params.get("min_roi", 1.0)))
+    except (TypeError, ValueError):
+        min_roi = 1.0
+    placed = {}
+    for _x, _y, tile in state.animal_structures():
+        species = tile.get("animal")
+        if species:
+            placed[species] = placed.get(species, 0) + 1
+    if animal_targets:
+        guarded = {}
+        for species, wanted in animal_targets.items():
+            current = int(placed.get(species, 0))
+            revenue = _remaining_new_animal_revenue(state, species, params)
+            cost = float(ANIMAL_COST.get(species, 1 << 30))
+            if revenue < cost * min_roi:
+                guarded[species] = min(int(wanted), current)
+            else:
+                guarded[species] = int(wanted)
+        return guarded, sum(guarded.values())
+    primary = "GOOSE"
+    revenue = _remaining_new_animal_revenue(state, primary, params)
+    cost = float(ANIMAL_COST.get(primary, 1 << 30))
+    if revenue < cost * min_roi:
+        placed_total = sum(placed.values())
+        return animal_targets, min(int(animal_target), placed_total)
+    return animal_targets, animal_target
+
+
 def _phase_name(day):
     day = int(day)
     if day < 5:
@@ -605,6 +660,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
                       if staged and bool(acfg.get("enable", False)) else None)
     animal_target = (sum(animal_targets.values()) if animal_targets else
                      _animal_target(state.day) if bool(acfg.get("enable", False)) else 5)
+    animal_targets, animal_target = _animal_roi_guard_targets(
+        state, animal_targets, animal_target
+    )
     animal_target = _capital_payback_animal_target(state, animal_target)
     plan = {
         "plant_caps": plant_caps,
@@ -666,6 +724,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
             _strategy.L_OPPONENT_SUPPLY_PRESSURE
         ),
         "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),
+        "animal_roi_guard": _strategy.is_enabled(_strategy.L_ANIMAL_ROI_GUARD),
     }
     if _strategy.is_enabled(_strategy.L_PHASE_POLICY):
         phase_cfg = _strategy.params(_strategy.L_PHASE_POLICY)

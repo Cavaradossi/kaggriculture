@@ -1,0 +1,41 @@
+{
+  "id": "animal-roi-guard-001",
+  "status": "REJECTED_TRAIN_INCONCLUSIVE",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/animal_roi_guard.json",
+    "unique_change": "animal_roi_guard=true via temporary override only",
+    "production_defaults_changed": false
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree",
+    "terminal_sweep": true,
+    "animal_roi_guard": false
+  },
+  "train_gate": {
+    "evidence": "replay_catalog/references/animal-roi-guard-001-train.json",
+    "summary": {
+      "wins": 5,
+      "draws": 3,
+      "losses": 0,
+      "paired_score": 0.8125,
+      "ci_low": 0.4667831132607825,
+      "ci_high": 0.9554571245449195,
+      "mean_reward": 84442.375,
+      "min_reward": 46441.0,
+      "crashes": 0,
+      "verdict": "INCONCLUSIVE"
+    }
+  },
+  "validation_gate": {
+    "status": "not_read",
+    "reason": "Train gate was not STRICTLY_BETTER."
+  },
+  "holdout_gate": {
+    "status": "sealed",
+    "reason": "Train gate was not STRICTLY_BETTER."
+  },
+  "decision": {
+    "action": "reject",
+    "reason": "Species-specific animal ROI gating produced no losses on train but did not meet the preregistered Wilson lower-bound gate. Production remains animal_roi_guard=false; no upload is authorized."
+  }
+}

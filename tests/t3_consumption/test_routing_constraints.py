@@ -183,6 +183,37 @@ def test_capital_payback_stops_late_new_animal_commitments_only():
     assert candidate["capital_payback"] is True
 
 
+def test_animal_roi_guard_blocks_unpayable_species_targets_only():
+    from src.agent.planner_day import decide
+
+    state = _state([{}, {}])
+    state.day = 22
+    state.hour = 0
+    state.step = state.day * 24
+    state.market["prices"] = {"MILK": 160, "WOOL": 200, "EGG": 50}
+    state.farm["unlocked_quadrants"] = ["NW", "NE", "SW"]
+    state.farm["tiles"][0][0] = {
+        "kind": "PASTURE", "animal": "COW", "yield_units": 0,
+        "fed_today": True, "cared_today": True,
+        "fertilizer_available": False, "consecutive_unfed": 0,
+    }
+    state.farm["tiles"][0][1] = {
+        "kind": "PASTURE", "animal": "SHEEP", "yield_units": 0,
+        "fed_today": True, "cared_today": True,
+        "fertilizer_available": False, "consecutive_unfed": 0,
+    }
+
+    with strategy.temporary_overrides(layers={strategy.L_ANIMAL_ROI_GUARD: False}):
+        base = decide(state)
+    with strategy.temporary_overrides(layers={strategy.L_ANIMAL_ROI_GUARD: True}):
+        candidate = decide(state)
+
+    assert base["animal_target"] > candidate["animal_target"]
+    assert candidate["animal_targets"]["COW"] == 1
+    assert candidate["animal_targets"]["SHEEP"] == 1
+    assert candidate["animal_roi_guard"] is True
+
+
 def test_cohort_sell_cap_is_noop_for_cap1_plan():
     state = _state([{}, {}])
     plan = {"cohort_control": False}
