@@ -30,6 +30,13 @@
 - 归因：按对手聚合，`early_land2_capital` 与 cow/sheep profile 都有负 mean reward delta，说明 coupled option 可能用更高风险换 margin，tail 风险不是单一阈值可解释。
 - 决策：不授权策略修改或上传；下一步若继续 P2，应先做 per-day activation/resource trajectory telemetry，或改用更强 offline oracle。
 
+## 2026-08-15 P2 轨迹归因：option-consumer-001-trajectory
+
+- 范围：train-only 重跑 cow/sheep seeds `30,31` 与 early-land2 seed `30`，双座位 candidate/control 共 12 局；不读取 validation/holdout，不作晋级判据。
+- 结果：最差行 cow/sheep seed31 candidate_first 在 day11-18 全部触发 option。candidate day15 起 STRAWBERRY `40` vs control `34`，WHEAT `0` vs control `6`；day19 后 COW 数开始低于 control，day27-29 为 `7COW/11SHEEP` vs `10COW/8SHEEP`，终局现金差扩大到约 `-16080`。
+- 归因：lower-tail 不是 option 未触发，而是 crop push 与 feed/herd retention 未被同一 oracle 约束，导致 cow/sheep profile 下绝对 reward tail 回退。
+- 决策：不授权阈值调参；后续必须先做 feed reserve + herd retention + crop cap 联合 oracle，或切到另一个架构 lane。
+
 ## 15. P0 速查清单（E0–E2 必过；动物三项移至 E3）
 
 - [x] E0：`kaggle-environments==1.32.6` + `kaggriculture.py` 哈希已 pin 并记录（upstream commit `1fa13d78`，逐字节一致）
