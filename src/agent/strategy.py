@@ -62,6 +62,12 @@ L_ANIMAL_ROI_GUARD = "animal_roi_guard"  # macro: species-specific remaining-run
 # override in scheduler_turn.py is guarded by `if behavior[...]`.
 L_BEHAVIORAL_SEARCH = "behavioral_search"
 L_PLANNER_BEHAVIOR = "planner_behavior"
+# C1: cache the day-level plan across turns instead of rebuilding every turn.
+# The plan (crop caps, land target, hire count, animal targets) is a daily
+# quantity; rebuilding it 24x/day wastes budget and churns assignment. When
+# ON, decide() is called only at hour==0, on quadrant growth, or when no plan
+# exists yet. market_planner stays reactive (rebuilds SELL orders every turn).
+L_PLAN_CACHE = "plan_cache"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
@@ -71,7 +77,7 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_PRESSURE_EXEC_MACRO,               L_OPTION_CONSUMER, L_OPTION_CONSUMER_V2,
               L_HERD_FEED_ORACLE, L_RESOURCE_ORACLE,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
-              L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
+              L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -100,6 +106,7 @@ DEFAULTS = {
     L_ANIMAL_ROI_GUARD: False,
     L_BEHAVIORAL_SEARCH: False,
     L_PLANNER_BEHAVIOR: False,
+    L_PLAN_CACHE: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"

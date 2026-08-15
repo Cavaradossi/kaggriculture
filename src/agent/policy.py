@@ -21,6 +21,7 @@ from src.agent.consumption import CapabilityProfile
 from src.agent.constants import TURNS_PER_DAY
 from src.agent import budget as budget_mod
 from src.agent import degrade
+from src.agent import strategy as _strategy
 from src.agent.opening_book import opening_action
 import os
 
@@ -35,7 +36,8 @@ class _Session:
     Keyed by player because self-play runs BOTH seats through this function.
     """
 
-    __slots__ = ("turn", "_tracker", "controller", "plan", "opp_window")
+    __slots__ = ("turn", "_tracker", "controller", "plan", "opp_window",
+                 "plan_day", "plan_quadrants")
 
     def __init__(self, turn):
         self.turn = turn
@@ -43,6 +45,8 @@ class _Session:
         self.controller = degrade.DegradeController()
         self.plan = None
         self.opp_window = None
+        self.plan_day = -1
+        self.plan_quadrants = ()
 
     def tracker(self):
         # Imported lazily: PERF-001 forbids paying for E6 at import time.
@@ -160,10 +164,29 @@ def _compose(observation, state, session):
         opp_intervals = session.opp_window if state.hour <= 1 else None
         if opp_intervals is None and session._tracker is not None:
             opp_intervals = session._tracker.as_ledger_values()
-        plan = decide(state,
-                      allow_rescore=ctl.stage_on(degrade.STAGE_CANDIDATE_RESCORE),
-                      opp_intervals=opp_intervals)
-        session.plan = plan
+        # C1: cache the day-level plan across turns. The plan (crop caps,
+        # land target, hire count, animal targets) is a daily quantity;
+        # rebuilding it 24x/day churns task assignment and wastes budget.
+        # Invalidate on day boundary, quadrant growth, or first call.
+        # When plan_cache is OFF, needs_replan is always True (byte-identical
+        # to the original per-turn rebuild).
+        current_quads = tuple(state.farm.get("unlocked_quadrants") or ["NW"])
+        plan_cache_on = _strategy.is_enabled(_strategy.L_PLAN_CACHE)
+        needs_replan = (
+            session.plan is None
+            or not plan_cache_on
+            or state.day != session.plan_day
+            or current_quads != session.plan_quadrants
+        )
+        if needs_replan:
+            plan = decide(state,
+                          allow_rescore=ctl.stage_on(degrade.STAGE_CANDIDATE_RESCORE),
+                          opp_intervals=opp_intervals)
+            session.plan = plan
+            session.plan_day = state.day
+            session.plan_quadrants = current_quads
+        else:
+            plan = session.plan
     else:
         plan = session.plan
         if plan is None:
