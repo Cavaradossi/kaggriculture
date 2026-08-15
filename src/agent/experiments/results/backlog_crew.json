@@ -1,0 +1,41 @@
+{
+  "id": "backlog-crew-001",
+  "status": "REJECTED_TRAIN_INCONCLUSIVE",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/backlog_crew.json",
+    "unique_change": "backlog_crew=true via temporary override only",
+    "production_defaults_changed": false
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree",
+    "terminal_sweep": true,
+    "backlog_crew": false
+  },
+  "train_gate": {
+    "evidence": "replay_catalog/references/backlog-crew-001-train.json",
+    "summary": {
+      "wins": 2,
+      "draws": 0,
+      "losses": 6,
+      "paired_score": 0.25,
+      "ci_low": 0.07147768885802763,
+      "ci_high": 0.5907301208974108,
+      "mean_reward": 78831.9375,
+      "min_reward": 47865.0,
+      "crashes": 0,
+      "verdict": "INCONCLUSIVE"
+    }
+  },
+  "validation_gate": {
+    "status": "sealed",
+    "reason": "Train gate was not STRICTLY_BETTER."
+  },
+  "holdout_gate": {
+    "status": "sealed",
+    "reason": "Train gate was not STRICTLY_BETTER."
+  },
+  "decision": {
+    "action": "reject",
+    "reason": "Backlog-driven crew increases regressed most train clusters against production defaults. Production remains backlog_crew=false; no upload is authorized."
+  }
+}

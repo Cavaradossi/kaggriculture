@@ -259,6 +259,36 @@ def test_market_commitment_guard_freezes_soft_shallow_crop_caps(enable_animals):
     }
 
 
+def test_backlog_crew_raises_only_day_level_crew_target(enable_animals):
+    from src.agent import strategy
+    tiles = [[None] * 10 for _ in range(10)]
+    for i in range(20):
+        y, x = divmod(i, 10)
+        tiles[y][x] = {
+            "kind": "PLANT", "crop": "WHEAT", "planted_day": 1,
+            "yield_units": 0, "watered_today": False,
+            "consecutive_unwatered": 1,
+        }
+    state = GameState({
+        "player": 0, "day": 5, "hour": 0, "step": 5 * 24,
+        "farms": [{"money": 20000, "tiles": tiles, "farmer": [4, 4],
+                   "hands": [], "unlocked_quadrants": ["NW", "NE"]}],
+        "private": {"shed": {}, "seeds": {}, "inventories": [{}]},
+        "market": {"prices": {}}, "town": {"unlocked_shops": []},
+    })
+
+    base = decide(state)
+    with strategy.temporary_overrides(layers={"backlog_crew": True}):
+        candidate = decide(state)
+
+    assert base["backlog_crew"] is False
+    assert candidate["backlog_crew"] is True
+    assert candidate["hire_count"] > base["hire_count"]
+    assert candidate["max_planted"] > base["max_planted"]
+    changed = {key for key in candidate if candidate.get(key) != base.get(key)}
+    assert changed == {"hire_count", "max_planted", "backlog_crew"}
+
+
 def test_animal_target_is_bounded_pending_a_conditional_fast_ramp():
     assert [_animal_target(day) for day in (0, 4, 5, 6, 7, 8, 10, 11, 29)] == [
         5, 7, 7, 8, 8, 9, 10, 10, 13,

@@ -1,0 +1,31 @@
+{
+  "id": "backlog-crew-001",
+  "stage": "train",
+  "hypothesis": "A day-level resource-constraint crew option can improve paired win rate by increasing same-day hired hands only when visible maintenance backlog exceeds the current crew's throughput, reducing crop/animal maintenance misses without changing production targets.",
+  "unique_change": "Candidate only: enable the default-OFF backlog_crew layer through an offline temporary override. The layer only raises planner_day hire_count on days 5..24 when maintenance backlog exceeds current actors by trigger_ratio=1.25, using tasks_per_actor=2 and max_hands=14. It does not change crop caps, land timing, animal targets, opening book, terminal_sweep, SELL behavior, market/opponent layers, or capital guards.",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/backlog_crew.json",
+    "implementation": "strategy.py registers backlog_crew as a default-OFF layer; planner_day applies _backlog_crew_target after the normal hire target is computed and before terminal-day overrides."
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree including terminal_sweep=true and backlog_crew=false",
+    "safety_anchor": "latest-2 remains {55519807 TERMINAL-SWEEP challenger, 55514254 frozen champion restore}; no upload is authorized by this preregistration"
+  },
+  "splits": {
+    "train": [120, 121, 122, 123, 124, 125, 126, 127],
+    "validation": [128, 129, 130, 131, 132, 133, 134, 135],
+    "holdout": [136, 137, 138, 139, 140, 141, 142, 143]
+  },
+  "opponent_matrix": {
+    "primary": "current production defaults, both seats, paired per seed",
+    "secondary_if_train_and_validation_pass": "frozen champion lineage file-agent comparison before any upload consideration",
+    "safety": ["targeted strategy tests", "boundary scan", "default regression proportional to changed files"]
+  },
+  "gate": {
+    "cluster_unit": "one seed after summing both seat orientations",
+    "train": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean and minimum reward are not below the matched control, and crash/status failures are zero.",
+    "validation": "read exactly once only if train passes, seeds 128..135, same strict gate.",
+    "holdout": "read exactly once only if validation passes, seeds 136..143; remain sealed otherwise."
+  },
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+}

@@ -418,6 +418,41 @@ def _maintenance_fallback_active(state, params, hire_count):
     return backlog > units * ratio or state.money() < cash_floor
 
 
+def _backlog_crew_target(state, hire_count):
+    if not _strategy.is_enabled(_strategy.L_BACKLOG_CREW):
+        return hire_count
+    params = _strategy.params(_strategy.L_BACKLOG_CREW)
+    try:
+        min_day = int(params.get("min_day", 5))
+    except (TypeError, ValueError):
+        min_day = 5
+    try:
+        max_day = int(params.get("max_day", 24))
+    except (TypeError, ValueError):
+        max_day = 24
+    day = int(state.day)
+    if day < min_day or day > max_day:
+        return hire_count
+    try:
+        trigger_ratio = max(0.0, float(params.get("trigger_ratio", 1.25)))
+    except (TypeError, ValueError):
+        trigger_ratio = 1.25
+    try:
+        tasks_per_actor = max(1, int(params.get("tasks_per_actor", 2)))
+    except (TypeError, ValueError):
+        tasks_per_actor = 2
+    try:
+        max_hands = max(0, min(HANDS_PER_DAY, int(params.get("max_hands", HANDS_PER_DAY))))
+    except (TypeError, ValueError):
+        max_hands = HANDS_PER_DAY
+    current_actors = max(1, int(hire_count) + 1)
+    backlog = _maintenance_backlog(state)
+    if backlog <= current_actors * trigger_ratio:
+        return hire_count
+    needed_actors = (backlog + tasks_per_actor - 1) // tasks_per_actor
+    return max(int(hire_count), min(max_hands, max(0, needed_actors - 1)))
+
+
 def _capital_payback_animal_target(state, target):
     """Late-season capex guard: preserve maintenance, stop new animal buys."""
     if not _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK):
@@ -649,6 +684,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         # Set-point, not an increment: pass the hands already bought today so
         # the Fibonacci ladder is priced from the right index (HIRE-QUEUE-001).
         hire_count = _hire_count(state.money(), already=state.hires_today())
+    hire_count = _backlog_crew_target(state, hire_count)
     if state.day >= SEASON_DAYS - 1:
         # No new production starts on day 29, but cheap hands may still pay for
         # themselves by completing HARVEST -> route -> DROP -> SELL chains.
@@ -754,6 +790,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
             _strategy.L_MARKET_COMMITMENT_GUARD
         ),
         "market_commitment_guarded": market_commitment_guarded,
+        "backlog_crew": _strategy.is_enabled(_strategy.L_BACKLOG_CREW),
         "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),
         "animal_roi_guard": _strategy.is_enabled(_strategy.L_ANIMAL_ROI_GUARD),
     }
