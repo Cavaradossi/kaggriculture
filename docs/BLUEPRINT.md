@@ -128,6 +128,7 @@ tools/                       # 均不随包发布
   evaluate_e6.py             # E6 threshold/shift 开关消融
   evaluate_routing_live.py   # 真实任务 routing reward A/B
   top_tier_diagnostics.py    # P1 top-tier replay forecast labels（day0-15 supply/cash/land/reachability）
+  top_tier_pressure_coverage.py # P1 top-tier visible-pressure × self-executable coverage audit
   scripted_opponents.py      # P2 deterministic non-learning opponent archetypes（offline-only）
   scripted_opponent_matrix.py # P2 closed-loop scripted opponent matrix runner（promotion gate）
   smoke720.py                # 720 回合冒烟

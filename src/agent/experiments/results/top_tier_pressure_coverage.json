@@ -1,0 +1,43 @@
+{
+  "id": "top-tier-pressure-coverage-001",
+  "status": "FOUNDATION_COMPLETE",
+  "production_defaults_changed": false,
+  "artifact": {
+    "path": "replay_catalog/references/top-tier-pressure-coverage-001.json",
+    "schema_version": 1,
+    "source_diagnostic": "replay_catalog/references/top-tier-diagnostics-001.json",
+    "raw_replay_root": "replay/reference/top-live/episodes",
+    "product": "MELON",
+    "window": 24,
+    "day_range": [9, 11],
+    "visible_threshold": 24,
+    "sell_threshold": 12,
+    "self_threshold": 1
+  },
+  "summary": {
+    "scoped_rows": 720,
+    "visible_pressure_rows": 181,
+    "label_positive_rows": 315,
+    "actionable_visible_rows": 181,
+    "visible_true_positive_rows": 165,
+    "false_visible_rows": 16,
+    "missed_label_positive_rows": 150,
+    "precision_visible": 0.9116022099447514,
+    "recall_visible": 0.5238095238095238,
+    "actionable_over_visible": 1.0,
+    "by_day_visible_rows": {
+      "9": 111,
+      "10": 70,
+      "11": 0
+    }
+  },
+  "verification": {
+    "focused_tests": "tests/t0_contract/test_top_tier_pressure_coverage.py passed",
+    "default_pytest": "483 passed, 66 deselected in 201.05s",
+    "boundary_scan": "BOUNDARY SCAN OK"
+  },
+  "decision": {
+    "action": "keep as P1 evidence foundation",
+    "reason": "Visible MELON reachability >=24 in day9-11 is high precision but incomplete recall for future 24-turn opponent MELON sells; every visible-pressure row also has self executable MELON coverage. The next P1 consumer should use this richer state representation and should not be a threshold-only rerun of supply-aware-macro-001."
+  }
+}
