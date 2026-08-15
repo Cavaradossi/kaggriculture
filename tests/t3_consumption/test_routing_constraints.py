@@ -155,6 +155,34 @@ def test_cap1_spatial_layer_changes_only_layout_flag():
     assert candidate["spatial_cluster"] is True
 
 
+def test_capital_payback_stops_late_new_animal_commitments_only():
+    from src.agent.planner_day import decide
+
+    state = _state([{}, {}])
+    state.day = 20
+    state.hour = 0
+    state.step = state.day * 24
+    state.farm["tiles"][0][0] = {
+        "kind": "PASTURE", "animal": "COW", "yield_units": 0,
+        "fed_today": True, "cared_today": True,
+        "fertilizer_available": False, "consecutive_unfed": 0,
+    }
+    state.farm["tiles"][0][1] = {
+        "kind": "PASTURE", "animal": "SHEEP", "yield_units": 0,
+        "fed_today": True, "cared_today": True,
+        "fertilizer_available": False, "consecutive_unfed": 0,
+    }
+
+    with strategy.temporary_overrides(layers={strategy.L_CAPITAL_PAYBACK: False}):
+        base = decide(state)
+    with strategy.temporary_overrides(layers={strategy.L_CAPITAL_PAYBACK: True}):
+        candidate = decide(state)
+
+    assert base["animal_target"] > 2
+    assert candidate["animal_target"] == 2
+    assert candidate["capital_payback"] is True
+
+
 def test_cohort_sell_cap_is_noop_for_cap1_plan():
     state = _state([{}, {}])
     plan = {"cohort_control": False}

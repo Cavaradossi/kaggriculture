@@ -1,0 +1,52 @@
+{
+  "id": "capital-payback-001",
+  "status": "REJECTED_VALIDATION_INCONCLUSIVE",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/capital_payback.json",
+    "unique_change": "capital_payback=true via temporary override only",
+    "production_defaults_changed": false
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree",
+    "terminal_sweep": true,
+    "capital_payback": false
+  },
+  "train_gate": {
+    "evidence": "replay_catalog/references/capital-payback-001-train.json",
+    "summary": {
+      "wins": 7,
+      "draws": 1,
+      "losses": 0,
+      "paired_score": 0.9375,
+      "ci_low": 0.5976960535308933,
+      "ci_high": 0.9934402793970893,
+      "mean_reward": 79876.3125,
+      "min_reward": 39455.0,
+      "crashes": 0,
+      "verdict": "STRICTLY_BETTER"
+    }
+  },
+  "validation_gate": {
+    "evidence": "replay_catalog/references/capital-payback-001-validation.json",
+    "summary": {
+      "wins": 3,
+      "draws": 5,
+      "losses": 0,
+      "paired_score": 0.6875,
+      "ci_low": 0.3557501173417663,
+      "ci_high": 0.8975940253416548,
+      "mean_reward": 86492.875,
+      "min_reward": 72568.0,
+      "crashes": 0,
+      "verdict": "INCONCLUSIVE"
+    }
+  },
+  "holdout_gate": {
+    "status": "sealed",
+    "reason": "Validation gate was not STRICTLY_BETTER."
+  },
+  "decision": {
+    "action": "reject",
+    "reason": "Late animal capex cutoff produced a strong train signal but did not meet the preregistered validation Wilson lower-bound gate. Production remains capital_payback=false; no upload is authorized."
+  }
+}

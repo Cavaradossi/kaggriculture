@@ -418,6 +418,22 @@ def _maintenance_fallback_active(state, params, hire_count):
     return backlog > units * ratio or state.money() < cash_floor
 
 
+def _capital_payback_animal_target(state, target):
+    """Late-season capex guard: preserve maintenance, stop new animal buys."""
+    if not _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK):
+        return target
+    params = _strategy.params(_strategy.L_CAPITAL_PAYBACK)
+    try:
+        cutoff = int(params.get("animal_cutoff_day", 18))
+    except (TypeError, ValueError):
+        cutoff = 18
+    if int(state.day) < cutoff:
+        return target
+    placed = sum(1 for (_x, _y, tile) in state.animal_structures()
+                 if tile.get("animal"))
+    return min(int(target), max(0, placed))
+
+
 def _phase_name(day):
     day = int(day)
     if day < 5:
@@ -589,6 +605,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
                       if staged and bool(acfg.get("enable", False)) else None)
     animal_target = (sum(animal_targets.values()) if animal_targets else
                      _animal_target(state.day) if bool(acfg.get("enable", False)) else 5)
+    animal_target = _capital_payback_animal_target(state, animal_target)
     plan = {
         "plant_caps": plant_caps,
         "plant_priority": plant_priority,
@@ -648,6 +665,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "opponent_supply_pressure": _strategy.is_enabled(
             _strategy.L_OPPONENT_SUPPLY_PRESSURE
         ),
+        "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),
     }
     if _strategy.is_enabled(_strategy.L_PHASE_POLICY):
         phase_cfg = _strategy.params(_strategy.L_PHASE_POLICY)
