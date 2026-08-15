@@ -36,6 +36,7 @@ L_META_CONTROL = "meta_control"     # L4: in-game lead/lag risk calibration
 L_STAGED_CAP2 = "staged_cap2"
 L_SPATIAL_CLUSTER = "spatial_cluster"  # P1: crop-layout bias, independent of land
 L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
+L_TERMINAL_SWEEP = "terminal_sweep"    # dynamic day-29 crew from visible work
 L_OPENING_BOOK = "opening_book"        # verified replay prefix; offline ablation
 L_SHARED_PICKUP_BUDGET = "shared_pickup_budget"  # SCH-005 resource repair
 L_PHASE_POLICY = "phase_policy"        # phase-aware sell cadence / liquidation pacing
@@ -52,7 +53,7 @@ L_BEHAVIORAL_SEARCH = "behavioral_search"
 L_PLANNER_BEHAVIOR = "planner_behavior"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
-              L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_OPENING_BOOK,
+              L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_BEHAVIORAL_SEARCH,
               L_PLANNER_BEHAVIOR)
@@ -64,6 +65,7 @@ DEFAULTS = {
     L_STAGED_CAP2: False,
     L_SPATIAL_CLUSTER: False,
     L_TERMINAL_CREW: False,
+    L_TERMINAL_SWEEP: False,
     L_OPENING_BOOK: True,
     L_SHARED_PICKUP_BUDGET: False,
     L_PHASE_POLICY: False,
@@ -145,6 +147,11 @@ PARAM_DEFAULTS = {
     },
     L_SPATIAL_CLUSTER: {},
     L_TERMINAL_CREW: {"hands": 4},
+    L_TERMINAL_SWEEP: {
+        "max_hands": 4,
+        "mature_tasks_per_hand": 2,
+        "min_value_per_hand": 100,
+    },
     L_OPENING_BOOK: {"max_step": 49},
     L_PHASE_POLICY: {
         "opening_sell_slots": 1,

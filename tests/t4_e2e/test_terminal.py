@@ -1,7 +1,9 @@
 from src.agent.market_planner import build_market_orders
+from src.agent.planner_day import decide
 from src.agent.scheduler_turn import build_turn_actions
 from src.agent.state_parser import GameState
 from src.agent.constants import MAX_MARKET_ORDERS
+from src.agent import strategy
 
 
 def _state(day=29, hour=22, shed=None, tile=None, farmer=(4, 4), inventory=None):
@@ -88,3 +90,26 @@ def test_end006_day28_harvest_still_has_a_day_end_drop():
               "yield_units": 4}
     assert build_turn_actions(_state(day=28, hour=23, tile=mature),
                               _plan([])) == [["HARVEST"]]
+
+
+def test_terminal_sweep_is_default_off_and_hires_from_visible_work_only():
+    state = _state(day=29, hour=0)
+    for x in range(4):
+        state.farm["tiles"][0][x] = {
+            "kind": "PLANT", "crop": "WHEAT", "planted_day": 24,
+            "watered_today": True, "consecutive_unwatered": 0,
+            "yield_units": 4,
+        }
+
+    with strategy.temporary_overrides(layers={"terminal_sweep": False}):
+        default_plan = decide(state)
+    with strategy.temporary_overrides(layers={"terminal_sweep": True}):
+        sweep_plan = decide(state)
+
+    assert default_plan["hire_count"] == 0
+    assert sweep_plan["hire_count"] == 2
+
+    shed_only = _state(day=29, hour=0, shed={"WHEAT": 20})
+    with strategy.temporary_overrides(layers={"terminal_sweep": True}):
+        shed_plan = decide(shed_only)
+    assert shed_plan["hire_count"] == 0

@@ -2,7 +2,7 @@ import os
 from src.agent.constants import (
     L1_CROP_CAPS, CROPS, STARTING_MONEY, LAND_PRICES, TILES_PER_QUADRANT,
     HANDS_PER_DAY, TILES_PER_ACTOR, WORKING_CAPITAL, hire_cost,
-    _CROP_PLANT_PRIORITY, is_production_day,
+    _CROP_PLANT_PRIORITY, is_production_day, PRODUCTS,
 )
 from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
@@ -104,6 +104,54 @@ def _hire_count(money, reserve=80, already=0):
         spent += c
         k += 1
     return k
+
+
+def _terminal_sweep_hires(state, params):
+    """Day-29 crew target from visible harvest/drop work only."""
+    try:
+        max_hands = max(0, int(params.get("max_hands", 4)))
+    except (TypeError, ValueError):
+        max_hands = 4
+    if max_hands <= 0:
+        return 0
+    try:
+        tasks_per_hand = max(1, int(params.get("mature_tasks_per_hand", 2)))
+    except (TypeError, ValueError):
+        tasks_per_hand = 2
+    try:
+        min_value = max(0.0, float(params.get("min_value_per_hand", 100)))
+    except (TypeError, ValueError):
+        min_value = 100.0
+
+    mature_tasks = 0
+    visible_value = 0.0
+    for row in state.farm.get("tiles", []) or []:
+        if not isinstance(row, list):
+            continue
+        for tile in row:
+            if not isinstance(tile, dict) or tile.get("kind") != "PLANT":
+                continue
+            units = max(0, int(tile.get("yield_units", 0) or 0))
+            crop = tile.get("crop")
+            if units > 0 and crop in CROPS:
+                mature_tasks += 1
+                visible_value += units * state.price(crop)
+    for inv in state.unit_inventories():
+        for item, qty in inv.items():
+            if item in PRODUCTS:
+                try:
+                    units = max(0, int(qty or 0))
+                except (TypeError, ValueError):
+                    units = 0
+                visible_value += units * state.price(item)
+    if mature_tasks <= 0 and visible_value <= 0:
+        return 0
+    value_limited = max_hands
+    if min_value > 0:
+        value_limited = int(visible_value // min_value)
+    task_limited = (mature_tasks + tasks_per_hand - 1) // tasks_per_hand
+    return max(0, min(max_hands, max(task_limited, 1), value_limited))
+
 
 SEASON_DAYS = 30        # 720 turns / 24 turns-per-day; valid days are 0..29
 LAND_CASH_RESERVE = WORKING_CAPITAL
@@ -510,8 +558,12 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         # No new production starts on day 29, but cheap hands may still pay for
         # themselves by completing HARVEST -> route -> DROP -> SELL chains.
         # This is an isolated experiment: production keeps the historical zero
-        # unless terminal_crew passes the strict gate.
-        if _strategy.is_enabled(_strategy.L_TERMINAL_CREW):
+        # unless a terminal layer passes the strict gate.
+        if _strategy.is_enabled(_strategy.L_TERMINAL_SWEEP):
+            hire_count = _terminal_sweep_hires(
+                state, _strategy.params(_strategy.L_TERMINAL_SWEEP)
+            )
+        elif _strategy.is_enabled(_strategy.L_TERMINAL_CREW):
             hire_count = max(0, int(_strategy.params(
                 _strategy.L_TERMINAL_CREW).get("hands", 4)))
         else:

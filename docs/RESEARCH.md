@@ -6,13 +6,15 @@
 
 | 项目 | 当前事实 | 证据/边界 |
 |---|---|---|
-| 生产候选 | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat cap 50、melon early cap 15、strawberry cap 34；routing=`hungarian`；opening book 保持开启；其余研究层 OFF | `src/agent/params/strategy.json`；本轮只增加可回退的离线 opening-book 开关，未改变线上 artifact |
+| 生产候选 | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat cap 50、melon early cap 15、strawberry cap 34；routing=`hungarian`；opening book 保持开启；其余研究层 OFF | `src/agent/params/strategy.json`；当前工作树只增加可回退的默认关闭研究层，未改变线上 artifact |
 | 最新提交 | `55514254`，从冻结 champion commit `6ad08fe` 重建并重提，仅用于恢复安全槽；上传时间 `2026-08-14T22:03:24.040000Z`，catalog 状态 `SubmissionStatus.COMPLETE`，public score `910.6` | 不是 challenger；包审计通过，BUILD_ID=`0.1+tce47316.07ad3a03.8b39324d.c1660af2.60e63047`；`replay_catalog/submissions/55514254.json` 与 `docs/SUBMISSIONS.md` 记录 actual artifact lineage |
 | 线上安全 | `55514254` 收敛复核完成：37 episodes，其中 36 public + 1 self-play；public `21W/15L`，mean margin `+5841.8`，无 crash/status 问题 | latest-2 在最近记录中为 `{55514254,55498624}`，至少保留一个冻结 champion lineage；当前离线黑箱 lane 不授权上传 |
+| 提交额度 / 最新列表 | `numTotal=19`，`numAllowedNow=5`；当前提交列表顶部仍为 `{55514254, 55498624}`，latest-2 未被当前研究分支挤掉 | `kaggle competitions submission-limits kaggriculture --json`；`kaggle competitions submissions kaggriculture` |
 | 近期线上锚点 | 冻结 champion lineage：`55475353` public `20W/16L`、mean margin `+4467.2`；重提 `55514254` public `21W/15L`、mean margin `+5841.8`；challenger `55498624` public `23W/19L`、mean margin `+4359.5` | `55514254` 证明安全槽恢复稳定，不证明相对 `55475353` 有新策略优势；三者对手池不同，不能作精确因果差值 |
 | 榜首差距 | 当前榜首约 `3245.0`，我方 champion `931.4` | 约 3.5 倍 BT 分差说明仅靠 cap/清算微调不足以夺冠；研究目标必须回到强对手胜率与生产吞吐，而非单局余额 |
 | 代码质量 | 当前全量回归 **`524 passed`**；`BOUNDARY SCAN OK`，smoke720=`127065/3000`、714 个非空动作、双方 DONE；性能基线 step0/normal/day-boundary 全通过，PACKAGE OK、入口 `agent/2` | `521→524` 包含 SCH-005 共享 pickup budget 实验路径覆盖；不是策略晋级证据；线上 artifact 未改变 |
 | 离线黑箱 lane | `bb-imported-crop-lanes-001` 已完成；三条导入的 crop architecture 在 paired train gate 上全部败给冻结 champion `55475353`，Wilson95 下界均为 `0.000`，且无 crash | `src/agent/experiments/results/bb_imported_crop_lanes.json`；`replay_catalog/references/bb-tokenized-single-farmer-001-train-vs-champion.json`、`bb-multiworker-crop-grid-001-train-vs-champion.json`、`bb-landrush-crop-factory-001-train-vs-champion.json` |
+| 当前候选 | `terminal_sweep=true` 的 day-29 动态终局雇工候选已完成 train / validation / frozen-champion secondary file gate；holdout 按当前用户纪律保持封印，尚未读取 | `src/agent/experiments/prereg/terminal_sweep.json`；`src/agent/experiments/results/terminal_sweep.json`；`replay_catalog/references/terminal-sweep-001-train.json`、`terminal-sweep-001-validation.json`、`terminal-sweep-001-train-vs-champion.json` |
 
 ## 2. 研究结论登记
 
@@ -44,6 +46,7 @@
 | Q24 | 放松 macro_mix 的 MELON 收敛能否修复 Q23 lower-tail | train seeds 0–7 复现 Q23：4/8 clusters、Wilson95 `[0.215,0.785]`，mean/min=`81180.2/37763.0`，0 crash | 未过 train；validation/holdout 不读。两个 macro_mix 局部候选均未过门禁，下一步必须换新架构 family | `src/agent/experiments/prereg/macro_mix_relaxed.json`, `src/agent/experiments/results/macro_mix_relaxed.json`, `replay_catalog/references/macro-mix-relaxed-001-train.json` |
 | Q25 | deadline-aware scheduler 能否通过优先维护已拥有资产改善 lower-tail | train seeds 0–7 对当前 production 为 1/8 clusters、Wilson95 `[0.022,0.471]`，mean/min=`79458.1/41490.0`，0 crash | 直接拒绝；validation/holdout 不读，生产保持 `deadline_sched=false`。该调度规则过度延后扩张，不能晋级 | `src/agent/experiments/prereg/deadline_sched.json`, `src/agent/experiments/results/deadline_sched.json`, `replay_catalog/references/deadline-sched-001-train.json` |
 | Q26 | value-aware SELL slot ordering 能否改善市场清算 lower-tail | train seeds 0–7 过门禁：7/8 clusters、Wilson95 `[0.529,0.978]`、candidate/control mean=`75988.1/75811.8`；validation seeds 8–15 失败：4/8 clusters、Wilson95 `[0.215,0.785]`、candidate/control mean=`84011.8/84120.4`，0 crash | validation 未过，holdout 不读，生产保持 `market_priority=false`。简单按即时可兑现现金重排 SELL 槽是 train 信号但不能证明稳定泛化 | `src/agent/experiments/prereg/market_priority.json`, `src/agent/experiments/results/market_priority.json`, `replay_catalog/references/market-priority-001-train.json`, `replay_catalog/references/market-priority-001-validation.json` |
+| Q27 | day-29 动态终局雇工能否在不改中段策略的前提下改善清仓下界 | train/validation + frozen-champion secondary file gate 均为 `STRICTLY_BETTER`，0 crash；holdout 按用户纪律封印，尚未读取 | 当前候选仍不可上传：holdout 保持封印，尚未做最终放行复核 | `src/agent/experiments/prereg/terminal_sweep.json`, `src/agent/experiments/results/terminal_sweep.json`, `replay_catalog/references/terminal-sweep-001-train.json`, `replay_catalog/references/terminal-sweep-001-validation.json`, `replay_catalog/references/terminal-sweep-001-train-vs-champion.json` |
 
 ## 3. 蒸馏路线复盘
 
