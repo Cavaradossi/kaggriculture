@@ -38,6 +38,8 @@ L_SPATIAL_CLUSTER = "spatial_cluster"  # P1: crop-layout bias, independent of la
 L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
 L_OPENING_BOOK = "opening_book"        # verified replay prefix; offline ablation
 L_SHARED_PICKUP_BUDGET = "shared_pickup_budget"  # SCH-005 resource repair
+L_PHASE_POLICY = "phase_policy"        # phase-aware sell cadence / liquidation pacing
+L_MACRO_MIX = "macro_mix"              # phase-aware crop-mix bundle on expanded boards
 # P0 (2026-08-13): mechanism-constrained-imitation knobs for the three
 # graph-mined behavioral axes (policy_graph_self.json divergences). Each axis is
 # OFF by default; only an offline search (Cursor P1) may flip them via
@@ -49,7 +51,8 @@ L_PLANNER_BEHAVIOR = "planner_behavior"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_OPENING_BOOK,
-              L_SHARED_PICKUP_BUDGET, L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
+              L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
+              L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -60,6 +63,8 @@ DEFAULTS = {
     L_TERMINAL_CREW: False,
     L_OPENING_BOOK: True,
     L_SHARED_PICKUP_BUDGET: False,
+    L_PHASE_POLICY: False,
+    L_MACRO_MIX: False,
     L_BEHAVIORAL_SEARCH: False,
     L_PLANNER_BEHAVIOR: False,
 }
@@ -136,6 +141,22 @@ PARAM_DEFAULTS = {
     L_SPATIAL_CLUSTER: {},
     L_TERMINAL_CREW: {"hands": 4},
     L_OPENING_BOOK: {"max_step": 49},
+    L_PHASE_POLICY: {
+        "opening_sell_slots": 1,
+        "opening_sell_cap": 4,
+        "expansion_sell_slots": 2,
+        "expansion_sell_cap": 8,
+        "production_sell_slots": 4,
+        "production_sell_cap": 12,
+        "liquidation_sell_slots": 10,
+        "liquidation_sell_cap": 999,
+    },
+    L_MACRO_MIX: {
+        "phase_priority": ["STRAWBERRY", "CARROT", "TOMATO", "WHEAT", "MELON"],
+        "phase_seed_priority": ["STRAWBERRY", "CARROT", "TOMATO", "WHEAT", "MELON"],
+        "expansion_melon_cap": 12,
+        "production_melon_cap": 8,
+    },
     # P0 behavioral-search knobs (graph-mined axes). All OFF by default.
     L_BEHAVIORAL_SEARCH: {
         # Axis 1 -- opening CARE: winner CAREs animals on day 0..open_care_day;

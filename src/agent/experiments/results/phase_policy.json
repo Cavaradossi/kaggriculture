@@ -1,0 +1,41 @@
+{
+  "id": "phase-policy-001",
+  "status": "REJECTED_TRAIN_GATE",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/phase_policy.json",
+    "unique_change": "phase_policy=true via temporary override only",
+    "production_defaults_changed": false,
+    "phase_boundaries": {
+      "opening": [0, 5],
+      "expansion": [5, 12],
+      "production": [12, 27],
+      "liquidation": [27, 30]
+    }
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree",
+    "routing_mode": "hungarian",
+    "staged_cap2": true,
+    "phase_policy": false
+  },
+  "train_gate": {
+    "evidence": "replay_catalog/references/phase-policy-001-train.json",
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "clusters": 8,
+    "wins": 1,
+    "draws": 0,
+    "losses": 7,
+    "paired_score": 0.125,
+    "wilson95": [0.022, 0.47073012089741075],
+    "mean_reward": 75495.375,
+    "min_reward": 39435.0,
+    "crashes": 0,
+    "verdict": "WORSE"
+  },
+  "decision": {
+    "action": "do_not_promote",
+    "validation": "not_read",
+    "holdout": "sealed",
+    "reason": "The phase-aware sell cadence did not clear the preregistered train gate against current production. It did not crash, but the clustered win rate stayed at 1/8 and the Wilson lower bound remained below 0.5."
+  }
+}

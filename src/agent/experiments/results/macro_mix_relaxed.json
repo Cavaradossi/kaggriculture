@@ -1,0 +1,41 @@
+{
+  "id": "macro-mix-relaxed-001",
+  "status": "REJECTED_TRAIN_GATE",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/macro_mix_relaxed.json",
+    "unique_change": "macro_mix=true with relaxed MELON caps via temporary override only",
+    "production_defaults_changed": false,
+    "phase_boundaries": {
+      "opening": [0, 5],
+      "expansion": [5, 12],
+      "production": [12, 27],
+      "liquidation": [27, 30]
+    }
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree",
+    "routing_mode": "hungarian",
+    "staged_cap2": true,
+    "macro_mix": false
+  },
+  "train_gate": {
+    "evidence": "replay_catalog/references/macro-mix-relaxed-001-train.json",
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "clusters": 8,
+    "wins": 4,
+    "draws": 0,
+    "losses": 4,
+    "paired_score": 0.5,
+    "wilson95": [0.215, 0.785],
+    "mean_reward": 81180.1875,
+    "min_reward": 37763.0,
+    "crashes": 0,
+    "verdict": "INCONCLUSIVE"
+  },
+  "decision": {
+    "action": "do_not_promote",
+    "validation": "not_read",
+    "holdout": "sealed",
+    "reason": "Relaxing the macro_mix MELON caps reproduced the same train gate outcome as macro-mix-001. The lane did not cross the strict train gate, so validation and holdout remain sealed."
+  }
+}

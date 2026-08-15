@@ -175,6 +175,67 @@ def test_maintenance_fallback_is_explicit_and_freezes_shallow_commitments(enable
     assert fallback_plan["plant_caps"]["MELON"] == state.crop_count("MELON")
 
 
+def test_phase_policy_changes_only_sell_cadence_fields(enable_animals):
+    from src.agent import strategy
+    state = GameState(json.load(open("tests/fixtures/server_obs_step0.json"))["observation"])
+    state.day = 13
+    state.hour = 2
+    state.step = state.day * 24 + state.hour
+
+    base = decide(state)
+    with strategy.temporary_overrides(layers={"phase_policy": True}):
+        candidate = decide(state)
+
+    changed = {key for key in candidate if candidate.get(key) != base.get(key)}
+    assert changed == {"phase_policy", "phase_sell_slots", "phase_sell_cap"}
+    assert candidate["phase_sell_slots"]["production"] == 4
+    assert candidate["phase_sell_cap"]["production"] == 12
+
+
+def test_macro_mix_changes_only_crop_mix_fields(enable_animals):
+    from src.agent import strategy
+    tiles = [[None] * 10 for _ in range(10)]
+    for i in range(14):
+        y, x = divmod(i, 10)
+        tiles[y][x] = {
+            "kind": "PASTURE", "animal": "COW", "yield_units": 0,
+            "fed_today": True, "cared_today": True,
+            "fertilizer_available": False, "consecutive_unfed": 0,
+        }
+    for i in range(14, 64):
+        y, x = divmod(i, 10)
+        tiles[y][x] = {
+            "kind": "PLANT", "crop": "MELON", "planted_day": 0,
+            "yield_units": 0, "watered_today": True,
+            "consecutive_unwatered": 0,
+        }
+    state = GameState({
+        "player": 0, "day": 13, "hour": 2, "step": 13 * 24 + 2,
+        "farms": [{"money": 20000, "tiles": tiles, "farmer": [4, 4],
+                   "hands": [[5, 4], [5, 5], [4, 5], [3, 4]],
+                   "unlocked_quadrants": ["NW", "NE", "SW"]}],
+        "private": {"shed": {}, "seeds": {}, "inventories": [{}, {}, {}, {}, {}]},
+        "market": {"prices": {}}, "town": {"unlocked_shops": []},
+    })
+
+    base = decide(state)
+    with strategy.temporary_overrides(layers={"macro_mix": True}):
+        candidate = decide(state)
+
+    changed = {key for key in candidate if candidate.get(key) != base.get(key)}
+    assert "macro_mix" in changed
+    assert "macro_phase" in changed
+    assert "plant_priority" in changed
+    assert "seed_priority" in changed
+    assert candidate["plant_priority"] == [
+        "STRAWBERRY", "CARROT", "TOMATO", "WHEAT", "MELON"
+    ]
+    assert candidate["seed_priority"] == [
+        "STRAWBERRY", "CARROT", "TOMATO", "WHEAT", "MELON"
+    ]
+    assert candidate["plant_caps"]["MELON"] <= base["plant_caps"]["MELON"]
+
+
 def test_animal_target_is_bounded_pending_a_conditional_fast_ramp():
     assert [_animal_target(day) for day in (0, 4, 5, 6, 7, 8, 10, 11, 29)] == [
         5, 7, 7, 8, 8, 9, 10, 10, 13,

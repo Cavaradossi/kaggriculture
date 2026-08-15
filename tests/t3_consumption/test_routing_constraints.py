@@ -7,7 +7,7 @@ from src.agent.routing import (greedy_assignment, hungarian_assignment,
 from src.agent.scheduler_turn import (_plant_budget, _routing_tasks,
                                       _sort_tasks, _unit_action,
                                       build_turn_actions)
-from src.agent.market_planner import _cohort_sell_cap
+from src.agent.market_planner import _cohort_sell_cap, build_market_orders
 from src.agent.state_parser import GameState
 from src.agent import strategy
 
@@ -172,6 +172,35 @@ def test_cohort_sell_cap_uses_absorption_and_terminal_override():
     })}
     assert _cohort_sell_cap(state, "STRAWBERRY", 16, dumping, plan, False) == 0
     assert _cohort_sell_cap(state, "STRAWBERRY", 16, None, plan, True) == 16
+
+
+def test_phase_policy_sell_cadence_is_default_off():
+    state = _state([{}, {}], shed={"WHEAT": 20, "CARROT": 20, "MELON": 20})
+    state.day = 13
+    state.hour = 2
+    state.step = state.day * 24 + state.hour
+    plan = {
+        "enable_animals": False,
+        "sell_products": ["WHEAT", "CARROT", "MELON"],
+        "plant_caps": {}, "max_planted": 0,
+    }
+
+    default_orders = build_market_orders(state, plan, {}, None)
+    on_plan = dict(plan, phase_policy=True,
+                   phase_sell_slots={"production": 2},
+                   phase_sell_cap={"production": 5})
+    candidate_orders = build_market_orders(state, on_plan, {}, None)
+
+    assert default_orders[:3] == [
+        ["SELL", "WHEAT", 16],
+        ["SELL", "CARROT", 16],
+        ["SELL", "MELON", 16],
+    ]
+    assert candidate_orders[:2] == [
+        ["SELL", "WHEAT", 5],
+        ["SELL", "CARROT", 5],
+    ]
+    assert len(candidate_orders) == 2
 
 
 def test_colocated_units_do_not_duplicate_an_in_place_harvest():

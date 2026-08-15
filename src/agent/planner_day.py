@@ -370,6 +370,17 @@ def _maintenance_fallback_active(state, params, hire_count):
     return backlog > units * ratio or state.money() < cash_floor
 
 
+def _phase_name(day):
+    day = int(day)
+    if day < 5:
+        return "opening"
+    if day < 12:
+        return "expansion"
+    if day < 27:
+        return "production"
+    return "liquidation"
+
+
 def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     bootstrap = (state.step == 0)
     acfg = _load_animal_cfg()
@@ -581,6 +592,44 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         ),
         "maintenance_fallback": maintenance_fallback,
     }
+    if _strategy.is_enabled(_strategy.L_PHASE_POLICY):
+        phase_cfg = _strategy.params(_strategy.L_PHASE_POLICY)
+        plan["phase_policy"] = True
+        plan["phase_sell_slots"] = {
+            "opening": int(phase_cfg.get("opening_sell_slots", 1)),
+            "expansion": int(phase_cfg.get("expansion_sell_slots", 2)),
+            "production": int(phase_cfg.get("production_sell_slots", 4)),
+            "liquidation": int(phase_cfg.get("liquidation_sell_slots", 10)),
+        }
+        plan["phase_sell_cap"] = {
+            "opening": int(phase_cfg.get("opening_sell_cap", 4)),
+            "expansion": int(phase_cfg.get("expansion_sell_cap", 8)),
+            "production": int(phase_cfg.get("production_sell_cap", 12)),
+            "liquidation": int(phase_cfg.get("liquidation_sell_cap", 999)),
+        }
+    if staged and _strategy.is_enabled(_strategy.L_MACRO_MIX):
+        macro = _strategy.params(_strategy.L_MACRO_MIX)
+        phase = _phase_name(state.day)
+        plan["macro_mix"] = True
+        plan["macro_phase"] = phase
+        if buy_land_target > 1:
+            ordered = list(macro.get("phase_priority") or [])
+            if ordered:
+                plan["plant_priority"] = ordered
+            ordered = list(macro.get("phase_seed_priority") or [])
+            if ordered:
+                plan["seed_priority"] = ordered
+            if phase == "expansion":
+                plant_caps["MELON"] = min(
+                    int(plant_caps.get("MELON", 0)),
+                    int(macro.get("expansion_melon_cap", 12)),
+                )
+            elif phase == "production":
+                plant_caps["MELON"] = min(
+                    int(plant_caps.get("MELON", 0)),
+                    int(macro.get("production_melon_cap", 8)),
+                )
+            plan["plant_caps"] = plant_caps
     # P5 (post-P4, EXPERIMENT_HISTORY 16.19.10): the 3 graph-mined divergences are REAL
     # (state-controlled re-mine 6/6 persist), but the cause is day-level planner
     # resource allocation, not turn-scheduler task rank. So these corrections are

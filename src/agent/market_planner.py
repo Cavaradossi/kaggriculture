@@ -20,6 +20,13 @@ LIQUIDATE_FROM_DAY = 28
 # holding a high-quoting crop would just forfeit revenue, not protect anything.
 HOLD_SOFT_FRAC = 0.85
 
+PHASES = (
+    ("opening", 0, 5),
+    ("expansion", 5, 12),
+    ("production", 12, 27),
+    ("liquidation", 27, 30),
+)
+
 
 from src.agent.capability import CAP_ID
 from src.agent.ledger.core import check_shed_inequality
@@ -269,6 +276,29 @@ def _placed_animals(state):
                if tile.get("animal"))
 
 
+def _phase_for_day(day):
+    for name, start, end in PHASES:
+        if start <= int(day) < end:
+            return name
+    return None
+
+
+def _phase_sell_limit(plan, state, key, default):
+    if not plan.get("phase_policy"):
+        return default
+    phase = _phase_for_day(getattr(state, "day", 0))
+    if phase is None:
+        return default
+    values = plan.get(key)
+    if not isinstance(values, dict):
+        return default
+    try:
+        value = int(values.get(phase, default))
+    except (TypeError, ValueError):
+        value = default
+    return max(1, value)
+
+
 def _inventory_total(state, item):
     return int(state.shed().get(item, 0)) + sum(
         int(inv.get(item, 0)) for inv in state.unit_inventories()
@@ -360,6 +390,10 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     sell_slots = MAX_MARKET_ORDERS
     if hire_turn and not setup_land_hire:
         sell_slots = max(1, MAX_MARKET_ORDERS - HIRE_ORDERS_PER_TURN - 1)
+    sell_slots = min(
+        sell_slots,
+        _phase_sell_limit(plan, state, "phase_sell_slots", sell_slots),
+    )
 
     # --- 1) SELL (gradual, every turn) -------------------------------------
     # Deep products first; WHEAT is reserved as feed when animals are on.
@@ -416,7 +450,8 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         # exactly this.
         if not liquidate and state.price_ratio(item) < SELL_PRICE_FLOOR_FRAC:
             continue
-        cap = mi_caps.get(item, SELL_CAP_PER_TURN)
+        phase_cap = _phase_sell_limit(plan, state, "phase_sell_cap", SELL_CAP_PER_TURN)
+        cap = mi_caps.get(item, phase_cap)
         sell_n = q if liquidate else min(q, cap)
         sell_n = _cohort_sell_cap(state, item, sell_n, opp_intervals, plan, liquidate)
         if sell_n > 0:
