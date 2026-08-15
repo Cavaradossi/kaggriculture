@@ -21,7 +21,7 @@
 - 时限：`actTimeout=1s`/回合；整局 `remainingOverageTime=60s` 初始储备（**非每回合预算**）；约 1.6 vCPU / 6.5 GiB RAM / 8 GiB HDD。
 - 提交物：根目录 `main.py` 暴露 `agent()`；多文件打 `tar.gz` 且 `main.py` 在压缩包根；≤100 MiB；线上路径 `/kaggle_simulations/agent/`。
 - 封闭性：评测期 **禁 ingress/egress** → 代码/参数/数据随包序列化；线上禁首次构建大表、导入未用重型框架或 JIT warm-up。
-- 版本：最近 2 次提交进 BT 终评；每日 ≤5 次提交（额度为官方上限，不是必须用满的 KPI；采用 champion/challenger 轮换）。
+- 版本：最近 2 次提交进 BT 终评；每日 ≤5 次提交（额度为官方上限，不是必须用满的 KPI；采用 incumbent/challenger 轮换）。
 - 不可变竞赛事实（仅作备注，非计划）：Join 须 **09-23 前**接受规则；最终提交 **09-30** 截止。
 - 资源事实：10×10 农场、5×5 象限按 `NE → SW → SE` 解锁；锁地可通行但 tile 操作为 no-op；shed 非种子容量 100；`SELL` 只从 shed 出货；shed 满会阻断 `BUY_PRODUCT/BUY_ANIMAL`；`maxMarketOrdersPerTurn=10`；开局资金 3,000。
 - 随机性边界：商店解锁对固定 seed 可复现，供本地 benchmark 枚举；seed 不暴露给线上 agent，线上规划只能读取已公开的 `town.unlocked_shops`。
@@ -71,7 +71,7 @@ observation
 | 对手区间追踪 | ✅ 生成更新规则/残差阈值/状态机参数 | ⚠ 每回合常数级增量更新（依赖本局实时公开状态与市场变化） |
 | 粒子 belief / 在线 MPC / MCTS / 重新拟合 / 全历史回放 | ❌ | ❌ 整删 |
 
-- **交互层战略层（L2/L3/L4）的晋级纪律（对齐 MODELING §6.4）**：三个可选战略层默认 `false`。E6 曾以统计不显著的 8/8/8 结果临时上线，但线上 score 713.3 低于 Hungarian champion 780.3，现已回退为 challenger/off。任何层从 `false` 翻成 `true`，必须在代表性对手库达到 `STRICTLY_BETTER`，不能再以 `INCONCLUSIVE` 晋级。
+- **交互层战略层（L2/L3/L4）的晋级纪律（对齐 MODELING §6.4）**：三个可选战略层默认 `false`。E6 曾以统计不显著的 8/8/8 结果临时上线，但线上 score 713.3 低于当时 incumbent 780.3，现已回退为 challenger/off。任何层从 `false` 翻成 `true`，必须在代表性对手库达到 `STRICTLY_BETTER`，不能再以 `INCONCLUSIVE` 晋级。
 
 ## 4. 目录结构
 

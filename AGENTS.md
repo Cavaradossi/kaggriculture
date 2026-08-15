@@ -24,6 +24,21 @@ Replay correlation is not counterfactual value. Public leaderboard score is a dy
 
 Before changing behavior, inspect Git status and recent commits, identify the production configuration from code and `src/agent/params/strategy.json`, and verify that narrative claims still match the implementation. Before replay conclusions, audit the relevant catalog. Before an online action, query current submission state and limits; never infer them from prose.
 
+## Competition terminology
+
+Use these terms consistently. Do not use bare `champion` in current-state prose:
+
+- `incumbent`: our frozen, recoverable, best reliable submission lineage used as the promotion and latest-two safety anchor. It need not have the highest current dynamic public score.
+- `incumbent restore`: an exact rebuild or resubmission of the incumbent lineage to restore a latest-two safety slot. It is not a challenger or a strategy improvement.
+- `challenger`: an experimental candidate that has not replaced the incumbent, including an uploaded candidate still awaiting a meaningful public convergence window.
+- `production`: the behavior currently enabled by repository code and `src/agent/params/strategy.json`. It may differ from the incumbent artifact.
+- `control`: the baseline preregistered for one experiment. Always qualify it, for example `production control` or `incumbent control`.
+- `leaderboard leader`: the team or submission currently ranked first on the public leaderboard, always accompanied by an observation time because the ranking is dynamic.
+- `reference-top` or `top-tier reference`: an external high-quality strategy, replay, or derived archetype used for research. It is not necessarily the current leaderboard leader and is not a closed-loop oracle.
+- `competition winner`: the official first-place finisher after final evaluation. Do not use this term while the competition is ongoing.
+
+Historical documents and immutable ledger rows may contain `champion`. Unless they explicitly mean the global leaderboard leader or final competition winner, interpret that legacy term as `incumbent`. Avoid `online champion`, which is ambiguous between our best live submission and the global leaderboard leader.
+
 ## Document ownership
 
 - `docs/COMPETITION_OVERVIEW.md`: stable rules, environment facts, and scoring semantics.
@@ -66,7 +81,7 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 - Production defaults remain unchanged when an experiment fails. OFF-path experimental hooks must also prove no-op behavior.
 - Train, validation, and holdout must be preregistered and disjoint. Do not inspect holdout to tune thresholds.
 - Open-loop replay is suitable for calibration and stress tests, not paired win-rate claims.
-- A new submission requires the repository's strict paired gate, zero crash/illegal actions, performance compliance, package audit, and a frozen recoverable champion in the latest-two policy.
+- A new submission requires the repository's strict paired gate, zero crash/illegal actions, performance compliance, package audit, and a frozen recoverable incumbent in the latest-two policy.
 - After upload, wait for a meaningful multi-hour window and enough public matches. Do not rotate submissions on minute-scale score movement.
 - Credentials and raw replay never enter Git. Remote experiment branches may push reproducible code, manifests, derived results, and documentation.
 
