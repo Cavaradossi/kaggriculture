@@ -14,6 +14,7 @@
 - `SUBMISSIONS.md`、`REPLAY_GOVERNANCE.md`、`TESTING.md`、`SUBMIT_CHECKLIST.md`：分别负责线上台账、回放审计、测试契约和出包门禁。
 - **历史档案分离**：原 §15 明细与 §16 施工复盘已原样迁入 `EXPERIMENT_HISTORY.md`；不再向 Blueprint 追加日期型流水账。新研究只更新 `RESEARCH.md`，只有改变实施契约、门禁或长期机制模型时才回写本文件或 `MODELING.md`。
 - **Git 纪律**：不重写已推送历史；实验分支必须在一个可审计里程碑合并。一个实验提交至少应成组包含 preregistration、代码、结果 JSON、结论索引；禁止为同一实验拆出“指令 / 中间输出 / 复述”多个 docs-only 提交。提交包用 `sub/YYYY-MM-DD-*` tag 和完整 SHA 追踪，额度不是提交 KPI。
+- **漏预注册处置**：不得在看到结果后补写伪 preregistration。此类实验标为 `UNREGISTERED_POSTHOC`，保留原始产物并另写结构化 decision；只能否定已测试的具体实现，不能授权晋级、读取 holdout 或关闭整个架构族。
 - **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动线上生产分支的默认参数。
 
 ## 1. 硬约束（来自 OVERVIEW，工程必须服从）

@@ -1019,11 +1019,11 @@ def _apply_herd_feed_oracle(state, plant_caps, plant_priority, seed_priority):
 
 
 def _resource_oracle_state(state, buy_land_target, hire_count, plant_caps):
-    """Offline day-level resource DP posture (P2/P3 lane). Default OFF.
+    """Legacy Q48 static coarse-posture consumer. Rejected and default OFF.
 
     When the ``resource_oracle`` layer is enabled, this overrides the crop caps,
     land target and (pre-terminal) crew target with the posture serialized by
-    tools/resource_oracle.py (FOUNDATION_PASS). When the layer is disabled it is a
+    tools/resource_oracle.py. When the layer is disabled it is a
     pure no-op: it returns ``None`` and the caller passes the inputs through
     unchanged, so production stays byte-identical to the staged_cap2 baseline.
     """

@@ -78,6 +78,7 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 
 - Preserve unrelated user changes. Never rewrite pushed history or force-push unless explicitly requested.
 - One experiment should produce one logical milestone: preregistration, implementation, result artifacts, decision, and documentation update.
+- Preregistration must exist before candidate implementation or outcome-bearing runs. If this is missed, do not backfill a fake preregistration: label the work `UNREGISTERED_POSTHOC`, preserve the observed artifacts, and restrict conclusions to the tested implementation. Such work cannot authorize promotion, holdout access, or closure of an architecture family.
 - Production defaults remain unchanged when an experiment fails. OFF-path experimental hooks must also prove no-op behavior.
 - Train, validation, and holdout must be preregistered and disjoint. Do not inspect holdout to tune thresholds.
 - Open-loop replay is suitable for calibration and stress tests, not paired win-rate claims.

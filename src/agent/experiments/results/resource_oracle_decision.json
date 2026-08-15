@@ -1,0 +1,45 @@
+{
+  "id": "resource-oracle-001-decision",
+  "commit": "84646c7",
+  "record_type": "posthoc_governance_correction",
+  "preregistered": false,
+  "governance_status": "UNREGISTERED_POSTHOC",
+  "implementation_class": "static season-aggregate coarse-posture enumerator",
+  "not_demonstrated": [
+    "time-expanded resource DP",
+    "daily cash-path feasibility",
+    "crop-cohort transitions",
+    "per-product shed turnover",
+    "crew task-capacity feasibility",
+    "joint animal-feed optimization",
+    "official-engine equivalence"
+  ],
+  "closed_loop_gate": {
+    "opponent_role": "production control",
+    "opponent_path": "/Users/minerva/Downloads/Kaggriculture/main.py",
+    "opponent_is_frozen_incumbent": false,
+    "seeds": "0..11",
+    "mirrored": true,
+    "clusters": 12,
+    "wins": 0,
+    "draws": 0,
+    "losses": 12,
+    "candidate_mean_reward": 45561.416666666664,
+    "candidate_crashes": 0,
+    "evidence": "src/agent/experiments/results/resource_oracle_gate_ON_vs_OFF.json"
+  },
+  "decision": "REJECTED_IMPLEMENTATION",
+  "rejected_scope": [
+    "serialized posture: 3 paid land / 4 hands / 60 WHEAT / 25 STRAWBERRY / 15 MELON",
+    "season-aggregate value surrogate",
+    "threshold or grid tuning of the same implementation"
+  ],
+  "still_open": [
+    "time-expanded daily resource DP",
+    "rolling-horizon planning",
+    "offline oracle teacher with closed-loop rollout labels",
+    "P2/P3 architecture family"
+  ],
+  "promotion_authorized": false,
+  "holdout_authorized": false
+}

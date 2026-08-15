@@ -1,11 +1,9 @@
-"""Mechanism-equivalence + determinism tests for the offline resource oracle.
+"""Determinism and synthetic-bound tests for the Q48 posture enumerator.
 
-These satisfy RESEARCH 1.1 P2 prerequisite #1: before any production wiring,
-the day-level resource DP must (a) be deterministic and (b) compile a day-indexed
-schedule whose transitions preserve every engine invariant
-(cash >= 0, 0 <= paid_land <= 3, shed_used <= 100) when replayed through the
-FOUNDATION_PASS transition engine in tools/day_option_compiler.py. The oracle is
-an OFFLINE tool; these tests never touch the online agent.
+These tests prove deterministic enumeration and a few synthetic transition
+bounds only. They do not prove a time-expanded resource model, official-engine
+equivalence, or closed-loop value. The tool is offline; these tests never touch
+the online agent.
 """
 import json
 
@@ -27,7 +25,7 @@ def test_policy_is_deterministic_and_feasible():
     p1 = ro.build_policy()
     p2 = ro.build_policy()
     assert json.dumps(p1, sort_keys=True) == json.dumps(p2, sort_keys=True)
-    assert p1["status"] == "FOUNDATION_PASS"
+    assert p1["status"] == "STATIC_SURROGATE_GENERATED"
     assert p1["value"]["feasible"] is True
     assert p1["value"]["terminal_balance"] > 0
     # The selected posture must respect engine bounds.
@@ -49,8 +47,7 @@ def test_schedule_actions_stay_within_foundation_day_windows():
 
 
 def test_schedule_replayed_through_foundation_preserves_invariants():
-    """Walk the oracle's day-indexed schedule through the FOUNDATION_PASS engine
-    and assert no engine invariant is ever violated."""
+    """Replay labels through the synthetic compiler and check its local bounds."""
     policy = ro.build_policy()
     buy_land = policy["posture"]["buy_land"]
     snap = {

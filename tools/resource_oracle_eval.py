@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""Oracle-vs-control diagnostic for the offline resource oracle (P2/P3 lane).
+"""Surrogate diagnostic for the static coarse-posture enumerator (Q48).
 
-IMPORTANT -- this is NOT a promotion gate. It is a SURROGATE calibration harness
-required by RESEARCH 1.1 P2: "before wiring, do the mechanism-equivalence test
-AND the oracle-vs-control closed-loop proof". The mechanism-equivalence half is
-covered by tests/t0_contract/test_resource_oracle.py. This harness is the
-*calibration* half: it ranks the oracle macro posture against a few reference
-control postures under sampled market-pressure scenarios, using the SAME
-ledger/price surrogate that resource_oracle.py uses.
+IMPORTANT -- this is NOT a promotion gate or a mechanism-equivalence test. It
+ranks one static posture against a few reference postures under sampled market
+pressure using the same season-aggregate surrogate as resource_oracle.py. Q48
+is retained only as posthoc negative evidence.
 
 Why it cannot arbitrate promotion (documented honestly):
   * The surrogate lumps all sales into one price path (no staggering), so it

@@ -51,6 +51,13 @@
 - 结果：train seeds `30,31` × 5 scripted opponents × 双座位，相对 production control 为 `0W/10D/0L`、Wilson95 `[0.237,0.763]`、mean delta `0.0`、min delta `0.0`、0 crash（合并 artifact：`src/agent/experiments/results/option_consumer_v2_train_gate.json`）。telemetry 探针确认 v2 每局触发 400+ 次，但 joint-risk 谓词在绝大多数触发日失败（主因 `shed_headroom`：push 增量 ~76 shed 单位超过中期可用余量；次因 `cow_capital`/`cash_reserve`），仅间歇 push，且间歇 push 不复制 v1 的 marginal win。
 - 决策：`REJECTED_TRAIN_GATE` + 归档 cooldown；validation `32,33` / holdout `34,35` 不读，不打包、不上传，生产保持 `option_consumer=false` 与 `option_consumer_v2=false`。结论：v2 通过"几乎不 push"消除 tail，同时也消去 v1 的均值增益 → 与 control 无差异；seat/matchup 不稳定性（seed30/seed31 触发日状态相同却在 day19+ 分叉，Q44/Q45）非 plan-time 状态守卫可修。下一步必须换离线 resource oracle/DP 或新架构 lane，不得调 v2 阈值重跑同一候选。
 
+## 2026-08-15 P2 未预注册实验：resource-oracle-001（POSTHOC RECLASSIFIED）
+
+- 治理状态：commit `84646c7` 在候选实现和结果产生前没有独立 preregistration；不得事后补写伪 prereg。原始结果保留，新增 `resource_oracle_decision.json` 记录解释边界。
+- 实际实现：并非时间展开 resource DP，而是120个静态整季 posture 的粗网格枚举；估值没有逐日现金、cohort、分品shed周转、crew任务容量或animal/feed联合状态。固定日期 schedule 只复用了合成 option 标签和边界检查，不能称为官方机制等价。
+- 闭环结果：candidate固定 posture 对当前 production control（不是 incumbent）在seeds `0..11`双座位为 `0W/12L` clusters，candidate mean `45561.4`、0 crash，足以拒绝该实现。
+- 决策：`UNREGISTERED_POSTHOC / REJECTED_IMPLEMENTATION`。禁止调同一 posture 网格重跑；时间展开resource DP、滚动规划和P2/P3架构仍保持开放，下一次必须事前预注册并显式建模逐日资源路径。
+
 ## 15. P0 速查清单（E0–E2 必过；动物三项移至 E3）
 
 - [x] E0：`kaggle-environments==1.32.6` + `kaggriculture.py` 哈希已 pin 并记录（upstream commit `1fa13d78`，逐字节一致）

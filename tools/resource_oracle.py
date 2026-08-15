@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-"""Offline day-level resource-constrained resource oracle (P2/P3 lane).
+"""Offline static coarse-posture surrogate enumerator (legacy Q48 name).
 
 This is an OFFLINE, deterministic planning tool. It does NOT run the game and
 must never be imported by online code (no src.agent production module may call
-it). It enumerates a coarse grid of macro postures -- paid land, crop-cohort
-allocation, crew size -- and selects the one that maximizes a
-ledger/price-grounded terminal-value estimate subject to engine invariants and
-a cash-reserve floor. The cash-reserve floor is the exact resource constraint
-the rejected P2 consumers (option_consumer / herd_feed_oracle /
-option_consumer_v2, RESEARCH Q43-Q47) failed to honor *jointly*: they could
-improve mean reward while still blowing the lower tail on fragile seeds.
+it). It enumerates a coarse grid of season-level macro postures -- paid land,
+aggregate crop allocation, and crew size -- and selects one using a terminal
+value surrogate. It is not a time-expanded resource DP: it does not model a
+daily cash path, crop cohorts, per-product shed turnover, task capacity, or
+joint animal/feed state.
 
-The selected posture is then compiled into a day-indexed execution schedule
-using the SAME day windows and feasibility shape as
-tools/day_option_compiler.py (FOUNDATION_PASS), so the serialized policy is
-engine-equivalent by construction.
+The selected posture is compiled into fixed day labels using the window shape
+from tools/day_option_compiler.py. Those synthetic bound checks do not prove
+engine equivalence or closed-loop value.
 
 VALUE MODEL (documented; applied identically to oracle and every control so the
 comparison is fair):
@@ -28,11 +25,9 @@ comparison is fair):
                        operating cash (documented surrogate -- NOT day-0 outlay)
   * cash-reserve floor: land + wage day-0 outlay must leave cash >= floor
 
-ABSOLUTE magnitudes are a SURROGATE, not the live reward. The oracle is
-promoted only after a closed-loop paired gate (tools/winrate_gate.py --mode
-file) on the REAL kaggle environment. This tool's contracted job is the
-mechanism-equivalence test + oracle-vs-control proof required by RESEARCH 1.1
-P2 *before* any production wiring.
+Absolute magnitudes are a surrogate, not live reward. Q48's closed-loop gate
+rejected the resulting fixed posture; keep this tool only as archived negative
+evidence and do not describe its output as a verified oracle.
 """
 from __future__ import annotations
 
@@ -256,12 +251,11 @@ def select_best(scored):
 
 
 def compile_schedule(posture):
-    """Day-indexed macro schedule, engine-equivalent to the foundation options.
+    """Compile a fixed label schedule within the foundation option windows.
 
     Returns a list of {day, action}. Actions are the same four labels the
-    FOUNDATION_PASS compiler emits (maintain/expand_land/production_push/
-    liquidate), sequenced within the documented day windows so every transition
-    preserves engine invariants (cash>=0, 0<=paid_land<=3, shed<=100).
+    The labels match the foundation compiler vocabulary. This function does not
+    simulate the real daily resource path or prove engine equivalence.
     """
     buy_land = max(0, min(MAX_PAID_LAND, int(posture.buy_land)))
     schedule = []
@@ -290,8 +284,8 @@ def build_policy(reserve_floor=300):
     policy = {
         "schema_version": SCHEMA_VERSION,
         "id": "resource-oracle-001",
-        "status": "FOUNDATION_PASS",
-        "source": "ledger/price-grounded day-level resource DP (surrogate)",
+        "status": "STATIC_SURROGATE_GENERATED",
+        "source": "season-aggregate coarse-posture enumerator (posthoc Q48)",
         "params": {
             "reserve_floor": reserve_floor,
             "baseline_herd": dict(BASELINE_HERD),

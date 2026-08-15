@@ -50,7 +50,7 @@ L_PRESSURE_EXEC_MACRO = "pressure_exec_macro"  # macro: visible pressure plus se
 L_OPTION_CONSUMER = "option_consumer"  # macro: P2 day-boundary coupled option consumer
 L_OPTION_CONSUMER_V2 = "option_consumer_v2"  # macro: P2 repair lane -- v1 push + mechanistic joint-risk fallback to maintain
 L_HERD_FEED_ORACLE = "herd_feed_oracle"  # macro: joint feed reserve and herd retention oracle
-L_RESOURCE_ORACLE = "resource_oracle"  # macro: offline day-level resource DP posture (P2/P3 lane)
+L_RESOURCE_ORACLE = "resource_oracle"  # legacy Q48 static coarse-posture surrogate; rejected/default OFF
 L_BACKLOG_CREW = "backlog_crew"        # macro: raise crew target when same-day maintenance backlog exceeds capacity
 L_CAPITAL_PAYBACK = "capital_payback"  # macro: stop late animal capex with too little payback runway
 L_ANIMAL_ROI_GUARD = "animal_roi_guard"  # macro: species-specific remaining-runway ROI gate
@@ -281,7 +281,7 @@ PARAM_DEFAULTS = {
         "freeze_crops": ["STRAWBERRY", "MELON", "CARROT", "TOMATO"],
     },
     L_RESOURCE_ORACLE: {
-        # Posture produced by tools/resource_oracle.py (FOUNDATION_PASS). Consumed
+        # Posture produced by the rejected Q48 static surrogate. Consumed
         # ONLY when this layer is enabled. When OFF the consumer is a no-op and
         # production is byte-identical to the staged_cap2 baseline. The posture
         # values below are the surrogate's current output and are NOT promoted
