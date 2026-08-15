@@ -557,9 +557,10 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 #   settled headroom, and re-measure it if the crop mix moves again.
 # TOP1-CAP2-001 production re-pin: conditional mixed herd, capped at three
 # total quadrants. Strict file gate vs online anchor 55471421: 8/8 clusters.
-# Distilled-v1 production (wheat=50, melon=15). Keep deliberate production
-# changes visible in SUBMISSIONS/RESEARCH before updating this oracle.
-HEALTHY_SEED0_REWARD = 127065.0
+# Distilled-v1 production (wheat=50, melon=15) plus promoted terminal_sweep.
+# Keep deliberate production changes visible in SUBMISSIONS/RESEARCH before
+# updating this oracle.
+HEALTHY_SEED0_REWARD = 128672.0
 
 
 def test_degrade_is_inert_on_a_healthy_episode():

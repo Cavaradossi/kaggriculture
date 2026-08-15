@@ -22,9 +22,9 @@ from kaggle_environments import make
 import main
 from src.agent import strategy as _strategy
 
-# Distilled-v1 production (wheat=50, melon=15). The previous 131569 anchor
-# belongs to TOP1-CAP2-001 before commit 1565e44.
-HEALTHY_SEED0_REWARD = 127065.0
+# Distilled-v1 production (wheat=50, melon=15) plus promoted terminal_sweep.
+# The previous 131569 anchor belongs to TOP1-CAP2-001 before commit 1565e44.
+HEALTHY_SEED0_REWARD = 128672.0
 
 
 def _seed0_reward(overrides=None):

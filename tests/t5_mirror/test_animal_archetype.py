@@ -131,7 +131,7 @@ def test_terminal_crew_is_an_explicit_off_by_default_experiment(enable_animals):
     observation["day"] = 29
     observation["step"] = 29 * 24
     with strategy.temporary_overrides(
-            layers={"terminal_crew": True},
+            layers={"terminal_crew": True, "terminal_sweep": False},
             params_by_layer={"terminal_crew": {"hands": 4}}):
         plan = decide(GameState(observation))
     assert plan["hire_count"] == 4

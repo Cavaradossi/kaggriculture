@@ -29,7 +29,7 @@ os.environ.setdefault("PYTHONHASHSEED", "0")
 
 _AGENT = None
 
-HEALTHY_SEED0_REWARD = 127065.0
+HEALTHY_SEED0_REWARD = 128672.0
 TRAIN = list(range(12))
 HELD = list(range(12, 24))
 ALL_SEEDS = TRAIN + HELD

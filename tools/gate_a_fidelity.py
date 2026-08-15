@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gate A: Windows 1.32.6 must reproduce the macOS seed0 vs-PASS episode.
 
-Oracle in-repo: HEALTHY_SEED0_REWARD = 127065.0 (tests/t6_stress/test_degrade.py,
+Oracle in-repo: HEALTHY_SEED0_REWARD = 128672.0 (tests/t6_stress/test_degrade.py,
 written and pinned on macOS) plus kaggriculture.py SHA-256 in capability.py /
 tools/pin_env.json. This is not a revival of param_search.py / herd_sweep.py.
 
@@ -22,7 +22,7 @@ if ROOT not in sys.path:
 
 os.environ.setdefault("PYTHONHASHSEED", "0")
 
-HEALTHY_SEED0_REWARD = 127065.0
+HEALTHY_SEED0_REWARD = 128672.0
 PINNED_ENGINE_SHA = (
     "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
 )
@@ -180,7 +180,7 @@ def main():
         "macos_action_dump_in_repo": False,
         "action_vs_macos_note": (
             "No macOS seed0 action dump is tracked. Gate A uses the macOS "
-            "reward oracle 127065.0 plus engine SHA-256 fb9215c5…ba2bcf, and "
+            "reward oracle 128672.0 plus engine SHA-256 fb9215c5…ba2bcf, and "
             "requires two Windows runs to match >=99.9% actions."
         ),
         "verdict": "PASS" if gate_a else "FAIL",

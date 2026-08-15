@@ -1,10 +1,10 @@
 {
   "id": "terminal-sweep-001",
-  "status": "PENDING_HOLDOUT",
+  "status": "READY_TO_UPLOAD",
   "candidate": {
     "override_spec": "src/agent/experiments/specs/terminal_sweep.json",
     "unique_change": "terminal_sweep=true via temporary override only",
-    "production_defaults_changed": false
+    "production_defaults_changed": true
   },
   "baseline": {
     "agent": "current production defaults in this worktree",
@@ -57,9 +57,24 @@
     },
     "opponent": "/Users/minerva/Downloads/Kaggriculture/.wt_fert_base/main.py"
   },
+  "holdout_gate": {
+    "evidence": "replay_catalog/references/terminal-sweep-001-holdout.json",
+    "summary": {
+      "wins": 8,
+      "draws": 0,
+      "losses": 0,
+      "paired_score": 1.0,
+      "ci_low": 0.6755843804891231,
+      "ci_high": 1.0,
+      "mean_reward": 86548.6875,
+      "min_reward": 46581.0,
+      "crashes": 0,
+      "verdict": "STRICTLY_BETTER"
+    }
+  },
   "decision": {
-    "action": "do_not_upload",
-    "holdout": "sealed_by_user_policy",
-    "reason": "Train, validation, and secondary champion file gate are positive, but current user instructions keep holdout sealed and no upload is authorized yet."
+    "action": "ready_to_upload",
+    "holdout": "passed_once",
+    "reason": "Train, validation, frozen-champion secondary, and preregistered holdout gates are all STRICTLY_BETTER with zero crashes. Release checks, package audit, latest-2 safety, and submission limits passed on 2026-08-15 Asia/Shanghai. Upload is permitted; after upload wait multiple hours and enough real matches before judging."
   }
 }
