@@ -16,6 +16,13 @@
 - 结果：`src/agent/experiments/results/day_option_compiler_001.json` 为 `FOUNDATION_PASS`；默认 pytest `493 passed, 66 deselected`，`tools/boundary_scan.py` 通过。
 - 决策：仅作为 P2 基座完成；不授权 production hook、策略晋级、打包或上传。下一步若做 consumer，必须另行预注册 closed-loop train/validation/holdout 和 scripted opponent matrix。
 
+## 2026-08-15 P2/P3 候选：option-consumer-001
+
+- 假设：把 `day-option-compiler-001` 的状态形状接成默认 OFF 的 coupled macro consumer，联合切换第二 paid land、crew envelope、WHEAT/STRAWBERRY production push 与 MELON cap，能比单独 land/crew/cap 开关更稳。
+- 实现：新增 `option_consumer` 策略层与 telemetry，生产 `strategy.json` 显式保持 `false`；预注册 train `30,31`、validation `32,33`、holdout `34,35`，对 5 个 scripted archetype 双座位并与 production control 做 delta。
+- 结果：train matrix `9W/0D/1L`、Wilson95 `[0.596,0.982]`、mean delta `+1189.1`、0 crash，但 `min_reward_delta=-14355.0`，违反预注册 lower-tail gate。
+- 决策：`REJECTED_TRAIN_GATE`；validation/holdout 未读，不打包、不上传，生产默认不变。后续不得调阈值重跑同一候选，应先做 option telemetry/attribution 或换更强 oracle。
+
 ## 15. P0 速查清单（E0–E2 必过；动物三项移至 E3）
 
 - [x] E0：`kaggle-environments==1.32.6` + `kaggriculture.py` 哈希已 pin 并记录（upstream commit `1fa13d78`，逐字节一致）

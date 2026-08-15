@@ -214,6 +214,61 @@ def test_animal_roi_guard_blocks_unpayable_species_targets_only():
     assert candidate["animal_roi_guard"] is True
 
 
+def test_option_consumer_requires_joint_macro_preconditions():
+    from src.agent.planner_day import decide
+
+    state = _state([{}, {}])
+    state.day = 9
+    state.hour = 0
+    state.step = state.day * 24
+    state.farm["money"] = 3200
+    state.farm["hands"] = [[0, 0], [1, 0], [2, 0], [3, 0]]
+    state.farm["unlocked_quadrants"] = ["NW", "NE"]
+    for idx in range(10):
+        state.farm["tiles"][idx // 10][idx % 10] = {
+            "kind": "PASTURE", "animal": "COW", "yield_units": 0,
+            "fed_today": True, "cared_today": True,
+            "fertilizer_available": False, "consecutive_unfed": 0,
+        }
+    for idx in range(10, 46):
+        state.farm["tiles"][idx // 10][idx % 10] = {
+            "kind": "PLANT", "crop": "WHEAT", "planted_day": 8,
+            "yield_units": 0, "watered_today": True,
+            "consecutive_unwatered": 0,
+        }
+
+    with strategy.temporary_overrides(layers={strategy.L_OPTION_CONSUMER: False}):
+        base = decide(state)
+    with strategy.temporary_overrides(layers={strategy.L_OPTION_CONSUMER: True}):
+        candidate = decide(state)
+
+    assert base["option_consumer"] is False
+    assert candidate["option_consumer"] is True
+    assert candidate["option_consumer_state"]["triggered"] is True
+    assert candidate["buy_land_target"] >= base["buy_land_target"]
+    assert candidate["hire_count"] > base["hire_count"]
+    assert candidate["hire_count"] == 10
+    assert candidate["plant_caps"]["STRAWBERRY"] >= 40
+    assert candidate["plant_caps"]["MELON"] <= base["plant_caps"]["MELON"]
+
+
+def test_option_consumer_is_noop_when_cash_gate_fails():
+    from src.agent.planner_day import decide
+
+    state = _state([{}, {}])
+    state.day = 10
+    state.hour = 0
+    state.step = state.day * 24
+    state.farm["money"] = 1000
+    state.farm["unlocked_quadrants"] = ["NW", "NE"]
+
+    with strategy.temporary_overrides(layers={strategy.L_OPTION_CONSUMER: True}):
+        candidate = decide(state)
+
+    assert candidate["option_consumer"] is True
+    assert candidate["option_consumer_state"]["triggered"] is False
+
+
 def test_cohort_sell_cap_is_noop_for_cap1_plan():
     state = _state([{}, {}])
     plan = {"cohort_control": False}

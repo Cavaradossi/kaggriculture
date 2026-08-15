@@ -1,0 +1,55 @@
+{
+  "id": "option-consumer-001",
+  "status": "REJECTED_TRAIN_GATE",
+  "decision": "reject without reading validation or holdout",
+  "train_result": "src/agent/experiments/results/option_consumer_train.json",
+  "gate": {
+    "required": {
+      "wins_gt_losses": true,
+      "mean_reward_delta_gt_0": true,
+      "min_reward_delta_gte_0": true,
+      "candidate_crashes": 0,
+      "control_crashes": 0
+    },
+    "observed": {
+      "clusters": 10,
+      "wins": 9,
+      "draws": 0,
+      "losses": 1,
+      "paired_score": 0.9,
+      "ci_low": 0.5958436145024278,
+      "ci_high": 0.9821242504842788,
+      "mean_reward_delta": 1189.1,
+      "min_reward_delta": -14355.0,
+      "candidate_crashes": 0,
+      "control_crashes": 0
+    },
+    "failed_conditions": [
+      "min_reward_delta_gte_0"
+    ]
+  },
+  "negative_cluster": {
+    "cluster": "top_tier_cow_sheep_profile-s30",
+    "games": 2,
+    "margin_delta_sum": -56.0,
+    "outcome": 0.0
+  },
+  "worst_reward_delta_row": {
+    "opponent": "top_tier_cow_sheep_profile",
+    "seed": 31,
+    "candidate_first": true,
+    "candidate_reward": 118120.0,
+    "control_reward": 132475.0,
+    "delta_reward": -14355.0,
+    "candidate_margin": 10909.0,
+    "control_margin": 15561.0
+  },
+  "sealed": {
+    "validation": "unread",
+    "holdout": "unread"
+  },
+  "production": {
+    "strategy_json_layer": "option_consumer=false",
+    "upload_authorized": false
+  }
+}

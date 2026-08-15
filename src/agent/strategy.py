@@ -47,6 +47,7 @@ L_OPPONENT_SUPPLY_PRESSURE = "opponent_supply_pressure"  # market: front-run vis
 L_MARKET_COMMITMENT_GUARD = "market_commitment_guard"  # macro: freeze shallow crop commitments under current market glut
 L_SUPPLY_AWARE_MACRO = "supply_aware_macro"  # macro: day9-11 visible MELON pressure response
 L_PRESSURE_EXEC_MACRO = "pressure_exec_macro"  # macro: visible pressure plus self executable harvest/sell chain
+L_OPTION_CONSUMER = "option_consumer"  # macro: P2 day-boundary coupled option consumer
 L_BACKLOG_CREW = "backlog_crew"        # macro: raise crew target when same-day maintenance backlog exceeds capacity
 L_CAPITAL_PAYBACK = "capital_payback"  # macro: stop late animal capex with too little payback runway
 L_ANIMAL_ROI_GUARD = "animal_roi_guard"  # macro: species-specific remaining-runway ROI gate
@@ -64,8 +65,9 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
               L_MARKET_COMMITMENT_GUARD, L_SUPPLY_AWARE_MACRO,
-              L_PRESSURE_EXEC_MACRO, L_BACKLOG_CREW, L_CAPITAL_PAYBACK,
-              L_ANIMAL_ROI_GUARD, L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR)
+              L_PRESSURE_EXEC_MACRO, L_OPTION_CONSUMER, L_BACKLOG_CREW,
+              L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD, L_BEHAVIORAL_SEARCH,
+              L_PLANNER_BEHAVIOR)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -85,6 +87,7 @@ DEFAULTS = {
     L_MARKET_COMMITMENT_GUARD: False,
     L_SUPPLY_AWARE_MACRO: False,
     L_PRESSURE_EXEC_MACRO: False,
+    L_OPTION_CONSUMER: False,
     L_BACKLOG_CREW: False,
     L_CAPITAL_PAYBACK: False,
     L_ANIMAL_ROI_GUARD: False,
@@ -216,6 +219,20 @@ PARAM_DEFAULTS = {
         "self_executable_threshold": 1,
         "healthy_price_ratio": 0.70,
         "sell_cap": 48,
+    },
+    L_OPTION_CONSUMER: {
+        "min_day": 9,
+        "max_day": 18,
+        "min_cash_after_land": 900,
+        "min_herd": 8,
+        "min_crop_units": 32,
+        "max_paid_land": 2,
+        "target_hands": 10,
+        "target_wheat": 56,
+        "target_strawberry": 40,
+        "target_melon": 10,
+        "target_carrot": 8,
+        "target_tomato": 0,
     },
     L_BACKLOG_CREW: {
         "min_day": 5,

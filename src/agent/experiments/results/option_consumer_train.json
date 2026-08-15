@@ -1,0 +1,822 @@
+{
+  "candidate": "override",
+  "candidate_vs_control": {
+    "candidate_crashes": 0,
+    "ci_high": 0.9821242504842788,
+    "ci_low": 0.5958436145024278,
+    "clusters": 10,
+    "clusters_detail": [
+      {
+        "cluster": "early_land2_capital-s30",
+        "games": 2,
+        "margin_delta_sum": 12464.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": "early_land2_capital-s31",
+        "games": 2,
+        "margin_delta_sum": 4066.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": "fertilizer_wheat_dump-s30",
+        "games": 2,
+        "margin_delta_sum": 3911.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": "fertilizer_wheat_dump-s31",
+        "games": 2,
+        "margin_delta_sum": 7032.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": "melon_front_run-s30",
+        "games": 2,
+        "margin_delta_sum": 10348.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": "melon_front_run-s31",
+        "games": 2,
+        "margin_delta_sum": 16808.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": "melon_pressure_probe-s30",
+        "games": 2,
+        "margin_delta_sum": 14688.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": "melon_pressure_probe-s31",
+        "games": 2,
+        "margin_delta_sum": 7416.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": "top_tier_cow_sheep_profile-s30",
+        "games": 2,
+        "margin_delta_sum": -56.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": "top_tier_cow_sheep_profile-s31",
+        "games": 2,
+        "margin_delta_sum": 2486.0,
+        "outcome": 1.0
+      }
+    ],
+    "control_crashes": 0,
+    "draws": 0,
+    "losses": 1,
+    "mean_reward_delta": 1189.1,
+    "min_reward_delta": -14355.0,
+    "paired_score": 0.9,
+    "rows": [
+      {
+        "candidate_first": true,
+        "candidate_margin": 4872.0,
+        "candidate_reward": 84672.0,
+        "candidate_status": "DONE",
+        "control_margin": -302.0,
+        "control_reward": 85131.0,
+        "control_status": "DONE",
+        "delta_margin": 5174.0,
+        "opponent": "melon_front_run",
+        "seed": 30
+      },
+      {
+        "candidate_first": false,
+        "candidate_margin": 4872.0,
+        "candidate_reward": 84672.0,
+        "candidate_status": "DONE",
+        "control_margin": -302.0,
+        "control_reward": 85131.0,
+        "control_status": "DONE",
+        "delta_margin": 5174.0,
+        "opponent": "melon_front_run",
+        "seed": 30
+      },
+      {
+        "candidate_first": true,
+        "candidate_margin": 6345.0,
+        "candidate_reward": 135307.0,
+        "candidate_status": "DONE",
+        "control_margin": -4312.0,
+        "control_reward": 119279.0,
+        "control_status": "DONE",
+        "delta_margin": 10657.0,
+        "opponent": "melon_front_run",
+        "seed": 31
+      },
+      {
+        "candidate_first": false,
+        "candidate_margin": 9847.0,
+        "candidate_reward": 129874.0,
+        "candidate_status": "DONE",
+        "control_margin": 3696.0,
+        "control_reward": 123283.0,
+        "control_status": "DONE",
+        "delta_margin": 6151.0,
+        "opponent": "melon_front_run",
+        "seed": 31
+      },
+      {
+        "candidate_first": true,
+        "candidate_margin": 145233.0,
+        "candidate_reward": 147381.0,
+        "candidate_status": "DONE",
+        "control_margin": 143178.0,
+        "control_reward": 145580.0,
+        "control_status": "DONE",
+        "delta_margin": 2055.0,
+        "opponent": "fertilizer_wheat_dump",
+        "seed": 30
+      },
+      {
+        "candidate_first": false,
+        "candidate_margin": 152192.0,
+        "candidate_reward": 154777.0,
+        "candidate_status": "DONE",
+        "control_margin": 150336.0,
+        "control_reward": 152438.0,
+        "control_status": "DONE",
+        "delta_margin": 1856.0,
+        "opponent": "fertilizer_wheat_dump",
+        "seed": 30
+      },
+      {
+        "candidate_first": true,
+        "candidate_margin": 130735.0,
+        "candidate_reward": 137663.0,
+        "candidate_status": "DONE",
+        "control_margin": 128208.0,
+        "control_reward": 135364.0,
+        "control_status": "DONE",
+        "delta_margin": 2527.0,
+        "opponent": "fertilizer_wheat_dump",
+        "seed": 31
+      },
+      {
+        "candidate_first": false,
+        "candidate_margin": 124536.0,
+        "candidate_reward": 127244.0,
+        "candidate_status": "DONE",
+        "control_margin": 120031.0,
+        "control_reward": 122620.0,
+        "control_status": "DONE",
+        "delta_margin": 4505.0,
+        "opponent": "fertilizer_wheat_dump",
+        "seed": 31
+      },
+      {
+        "candidate_first": true,
+        "candidate_margin": 43517.0,
+        "candidate_reward": 95308.0,
+        "candidate_status": "DONE",
+        "control_margin": 44506.0,
+        "control_reward": 104216.0,
+        "control_status": "DONE",
+        "delta_margin": -989.0,
+        "opponent": "early_land2_capital",
+        "seed": 30
+      },
+      {
+        "candidate_first": false,
+        "candidate_margin": 53421.0,
+        "candidate_reward": 103859.0,
+        "candidate_status": "DONE",
+        "control_margin": 39968.0,
+        "control_reward": 111638.0,
+        "control_status": "DONE",
+        "delta_margin": 13453.0,
+        "opponent": "early_land2_capital",
+        "seed": 30
+      },
+      {
+        "candidate_first": true,
+        "candidate_margin": 45758.0,
+        "candidate_reward": 126008.0,
+        "candidate_status": "DONE",
+        "control_margin": 38726.0,
+        "control_reward": 118873.0,
+        "control_status": "DONE",
+        "delta_margin": 7032.0,
+        "opponent": "early_land2_capital",
+        "seed": 31
+      },
+      {
+        "candidate_first": false,
+        "candidate_margin": 6717.0,
+        "candidate_reward": 107823.0,
+        "candidate_status": "DONE",
+        "control_margin": 9683.0,
+        "control_reward": 110774.0,
+        "control_status": "DONE",
+        "delta_margin": -2966.0,
+        "opponent": "early_land2_capital",
+        "seed": 31
+      },
+      {
+        "candidate_first": true,
+        "candidate_margin": 19613.0,
+        "candidate_reward": 124781.0,
+        "candidate_status": "DONE",
+        "control_margin": 19477.0,
+        "control_reward": 126497.0,
+        "control_status": "DONE",
+        "delta_margin": 136.0,
+        "opponent": "top_tier_cow_sheep_profile",
+        "seed": 30
+      },
+      {
+        "candidate_first": false,
+        "candidate_margin": 22084.0,
+        "candidate_reward": 114447.0,
+        "candidate_status": "DONE",
+        "control_margin": 22276.0,
+        "control_reward": 120071.0,
+        "control_status": "DONE",
+        "delta_margin": -192.0,
+        "opponent": "top_tier_cow_sheep_profile",
+        "seed": 30
+      },
+      {
+        "candidate_first": true,
+        "candidate_margin": 10909.0,
+        "candidate_reward": 118120.0,
+        "candidate_status": "DONE",
+        "control_margin": 15561.0,
+        "control_reward": 132475.0,
+        "control_status": "DONE",
+        "delta_margin": -4652.0,
+        "opponent": "top_tier_cow_sheep_profile",
+        "seed": 31
+      },
+      {
+        "candidate_first": false,
+        "candidate_margin": 23413.0,
+        "candidate_reward": 127232.0,
+        "candidate_status": "DONE",
+        "control_margin": 16275.0,
+        "control_reward": 122148.0,
+        "control_status": "DONE",
+        "delta_margin": 7138.0,
+        "opponent": "top_tier_cow_sheep_profile",
+        "seed": 31
+      },
+      {
+        "candidate_first": true,
+        "candidate_margin": 1077.0,
+        "candidate_reward": 79991.0,
+        "candidate_status": "DONE",
+        "control_margin": -6267.0,
+        "control_reward": 74151.0,
+        "control_status": "DONE",
+        "delta_margin": 7344.0,
+        "opponent": "melon_pressure_probe",
+        "seed": 30
+      },
+      {
+        "candidate_first": false,
+        "candidate_margin": 1077.0,
+        "candidate_reward": 79991.0,
+        "candidate_status": "DONE",
+        "control_margin": -6267.0,
+        "control_reward": 74151.0,
+        "control_status": "DONE",
+        "delta_margin": 7344.0,
+        "opponent": "melon_pressure_probe",
+        "seed": 30
+      },
+      {
+        "candidate_first": true,
+        "candidate_margin": 14212.0,
+        "candidate_reward": 109059.0,
+        "candidate_status": "DONE",
+        "control_margin": 5779.0,
+        "control_reward": 103060.0,
+        "control_status": "DONE",
+        "delta_margin": 8433.0,
+        "opponent": "melon_pressure_probe",
+        "seed": 31
+      },
+      {
+        "candidate_first": false,
+        "candidate_margin": 4128.0,
+        "candidate_reward": 89732.0,
+        "candidate_status": "DONE",
+        "control_margin": 5145.0,
+        "control_reward": 87279.0,
+        "control_status": "DONE",
+        "delta_margin": -1017.0,
+        "opponent": "melon_pressure_probe",
+        "seed": 31
+      }
+    ],
+    "wins": 9
+  },
+  "control_rows": [
+    {
+      "candidate_first": true,
+      "candidate_reward": 85131.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_front_run",
+      "opponent_reward": 85433.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 85131.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_front_run",
+      "opponent_reward": 85433.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 119279.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_front_run",
+      "opponent_reward": 123591.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 123283.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_front_run",
+      "opponent_reward": 119587.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 145580.0,
+      "candidate_status": "DONE",
+      "opponent": "fertilizer_wheat_dump",
+      "opponent_reward": 2402.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 152438.0,
+      "candidate_status": "DONE",
+      "opponent": "fertilizer_wheat_dump",
+      "opponent_reward": 2102.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 135364.0,
+      "candidate_status": "DONE",
+      "opponent": "fertilizer_wheat_dump",
+      "opponent_reward": 7156.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 122620.0,
+      "candidate_status": "DONE",
+      "opponent": "fertilizer_wheat_dump",
+      "opponent_reward": 2589.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 104216.0,
+      "candidate_status": "DONE",
+      "opponent": "early_land2_capital",
+      "opponent_reward": 59710.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 111638.0,
+      "candidate_status": "DONE",
+      "opponent": "early_land2_capital",
+      "opponent_reward": 71670.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 118873.0,
+      "candidate_status": "DONE",
+      "opponent": "early_land2_capital",
+      "opponent_reward": 80147.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 110774.0,
+      "candidate_status": "DONE",
+      "opponent": "early_land2_capital",
+      "opponent_reward": 101091.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 126497.0,
+      "candidate_status": "DONE",
+      "opponent": "top_tier_cow_sheep_profile",
+      "opponent_reward": 107020.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 120071.0,
+      "candidate_status": "DONE",
+      "opponent": "top_tier_cow_sheep_profile",
+      "opponent_reward": 97795.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 132475.0,
+      "candidate_status": "DONE",
+      "opponent": "top_tier_cow_sheep_profile",
+      "opponent_reward": 116914.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 122148.0,
+      "candidate_status": "DONE",
+      "opponent": "top_tier_cow_sheep_profile",
+      "opponent_reward": 105873.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 74151.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_pressure_probe",
+      "opponent_reward": 80418.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 74151.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_pressure_probe",
+      "opponent_reward": 80418.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 103060.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_pressure_probe",
+      "opponent_reward": 97281.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 87279.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_pressure_probe",
+      "opponent_reward": 82134.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    }
+  ],
+  "control_summary": {
+    "candidate_crashes": 0,
+    "ci_high": 0.892210712513788,
+    "ci_low": 0.39677321997956516,
+    "clusters": 10,
+    "draws": 0,
+    "games": 20,
+    "losses": 3,
+    "mean_reward": 112707.95,
+    "min_reward": 74151.0,
+    "opponent_crashes": 0,
+    "paired_score": 0.7,
+    "wins": 7
+  },
+  "id": "scripted-opponent-matrix-001",
+  "mirror": true,
+  "opponents": [
+    "melon_front_run",
+    "fertilizer_wheat_dump",
+    "early_land2_capital",
+    "top_tier_cow_sheep_profile",
+    "melon_pressure_probe"
+  ],
+  "rows": [
+    {
+      "candidate_first": true,
+      "candidate_reward": 84672.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_front_run",
+      "opponent_reward": 79800.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 84672.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_front_run",
+      "opponent_reward": 79800.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 135307.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_front_run",
+      "opponent_reward": 128962.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 129874.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_front_run",
+      "opponent_reward": 120027.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 147381.0,
+      "candidate_status": "DONE",
+      "opponent": "fertilizer_wheat_dump",
+      "opponent_reward": 2148.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 154777.0,
+      "candidate_status": "DONE",
+      "opponent": "fertilizer_wheat_dump",
+      "opponent_reward": 2585.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 137663.0,
+      "candidate_status": "DONE",
+      "opponent": "fertilizer_wheat_dump",
+      "opponent_reward": 6928.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 127244.0,
+      "candidate_status": "DONE",
+      "opponent": "fertilizer_wheat_dump",
+      "opponent_reward": 2708.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 95308.0,
+      "candidate_status": "DONE",
+      "opponent": "early_land2_capital",
+      "opponent_reward": 51791.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 103859.0,
+      "candidate_status": "DONE",
+      "opponent": "early_land2_capital",
+      "opponent_reward": 50438.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 126008.0,
+      "candidate_status": "DONE",
+      "opponent": "early_land2_capital",
+      "opponent_reward": 80250.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 107823.0,
+      "candidate_status": "DONE",
+      "opponent": "early_land2_capital",
+      "opponent_reward": 101106.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 124781.0,
+      "candidate_status": "DONE",
+      "opponent": "top_tier_cow_sheep_profile",
+      "opponent_reward": 105168.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 114447.0,
+      "candidate_status": "DONE",
+      "opponent": "top_tier_cow_sheep_profile",
+      "opponent_reward": 92363.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 118120.0,
+      "candidate_status": "DONE",
+      "opponent": "top_tier_cow_sheep_profile",
+      "opponent_reward": 107211.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 127232.0,
+      "candidate_status": "DONE",
+      "opponent": "top_tier_cow_sheep_profile",
+      "opponent_reward": 103819.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 79991.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_pressure_probe",
+      "opponent_reward": 78914.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 79991.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_pressure_probe",
+      "opponent_reward": 78914.0,
+      "opponent_status": "DONE",
+      "seed": 30
+    },
+    {
+      "candidate_first": true,
+      "candidate_reward": 109059.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_pressure_probe",
+      "opponent_reward": 94847.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    },
+    {
+      "candidate_first": false,
+      "candidate_reward": 89732.0,
+      "candidate_status": "DONE",
+      "opponent": "melon_pressure_probe",
+      "opponent_reward": 85604.0,
+      "opponent_status": "DONE",
+      "seed": 31
+    }
+  ],
+  "schema_version": 1,
+  "scope": "offline scripted opponent matrix; not a promotion gate by itself",
+  "seeds": [
+    30,
+    31
+  ],
+  "spec": {
+    "layers": {
+      "option_consumer": true
+    },
+    "params_by_layer": {
+      "option_consumer": {
+        "max_day": 18,
+        "max_paid_land": 2,
+        "min_cash_after_land": 900,
+        "min_crop_units": 32,
+        "min_day": 9,
+        "min_herd": 8,
+        "target_carrot": 8,
+        "target_hands": 10,
+        "target_melon": 10,
+        "target_strawberry": 40,
+        "target_tomato": 0,
+        "target_wheat": 56
+      }
+    }
+  },
+  "spec_path": "/Users/minerva/Downloads/Kaggriculture/src/agent/experiments/specs/option_consumer.json",
+  "status": "FOUNDATION_COMPLETE",
+  "summary": {
+    "candidate_crashes": 0,
+    "ci_high": 1.0,
+    "ci_low": 0.7224598312333834,
+    "clusters": 10,
+    "draws": 0,
+    "games": 20,
+    "losses": 0,
+    "mean_reward": 113897.05,
+    "min_reward": 79991.0,
+    "opponent_crashes": 0,
+    "paired_score": 1.0,
+    "wins": 10
+  },
+  "summary_by_opponent": {
+    "early_land2_capital": {
+      "candidate_crashes": 0,
+      "ci_high": 1.0,
+      "ci_low": 0.34237195288961925,
+      "clusters": 2,
+      "draws": 0,
+      "games": 4,
+      "losses": 0,
+      "mean_reward": 108249.5,
+      "min_reward": 95308.0,
+      "opponent_crashes": 0,
+      "paired_score": 1.0,
+      "wins": 2
+    },
+    "fertilizer_wheat_dump": {
+      "candidate_crashes": 0,
+      "ci_high": 1.0,
+      "ci_low": 0.34237195288961925,
+      "clusters": 2,
+      "draws": 0,
+      "games": 4,
+      "losses": 0,
+      "mean_reward": 141766.25,
+      "min_reward": 127244.0,
+      "opponent_crashes": 0,
+      "paired_score": 1.0,
+      "wins": 2
+    },
+    "melon_front_run": {
+      "candidate_crashes": 0,
+      "ci_high": 1.0,
+      "ci_low": 0.34237195288961925,
+      "clusters": 2,
+      "draws": 0,
+      "games": 4,
+      "losses": 0,
+      "mean_reward": 108631.25,
+      "min_reward": 84672.0,
+      "opponent_crashes": 0,
+      "paired_score": 1.0,
+      "wins": 2
+    },
+    "melon_pressure_probe": {
+      "candidate_crashes": 0,
+      "ci_high": 1.0,
+      "ci_low": 0.34237195288961925,
+      "clusters": 2,
+      "draws": 0,
+      "games": 4,
+      "losses": 0,
+      "mean_reward": 89693.25,
+      "min_reward": 79991.0,
+      "opponent_crashes": 0,
+      "paired_score": 1.0,
+      "wins": 2
+    },
+    "top_tier_cow_sheep_profile": {
+      "candidate_crashes": 0,
+      "ci_high": 1.0,
+      "ci_low": 0.34237195288961925,
+      "clusters": 2,
+      "draws": 0,
+      "games": 4,
+      "losses": 0,
+      "mean_reward": 121145.0,
+      "min_reward": 114447.0,
+      "opponent_crashes": 0,
+      "paired_score": 1.0,
+      "wins": 2
+    }
+  }
+}

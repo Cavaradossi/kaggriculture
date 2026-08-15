@@ -681,6 +681,100 @@ def _pressure_exec_macro_state(state):
     }
 
 
+def _paid_land_count(state):
+    return max(0, len(list(state.farm.get("unlocked_quadrants", ["NW"]))) - 1)
+
+
+def _option_consumer_state(state, buy_land_target, hire_count, plant_caps):
+    if not _strategy.is_enabled(_strategy.L_OPTION_CONSUMER):
+        return None
+    params = _strategy.params(_strategy.L_OPTION_CONSUMER)
+    try:
+        min_day = int(params.get("min_day", 9))
+        max_day = int(params.get("max_day", 18))
+        min_cash_after_land = float(params.get("min_cash_after_land", 900))
+        min_herd = int(params.get("min_herd", 8))
+        min_crop_units = int(params.get("min_crop_units", 32))
+        max_paid_land = max(0, min(3, int(params.get("max_paid_land", 2))))
+        target_hands = max(0, min(HANDS_PER_DAY, int(params.get("target_hands", 12))))
+    except (TypeError, ValueError):
+        return None
+    day = int(state.day)
+    paid_land = _paid_land_count(state)
+    herd = len(state.animal_structures())
+    crop_units = sum(state.crop_count(crop) for crop in CROPS)
+    shed_used = sum(max(0, int(state.shed().get(product, 0) or 0))
+                    for product in PRODUCTS)
+    next_land_price = LAND_PRICES[paid_land] if paid_land < len(LAND_PRICES) else None
+    land_feasible = (
+        next_land_price is not None
+        and paid_land < max_paid_land
+        and state.money() >= next_land_price + min_cash_after_land
+    )
+    production_feasible = (
+        crop_units >= min_crop_units
+        and shed_used <= 80
+        and herd >= min_herd
+        and day <= max_day
+    )
+    triggered = (
+        min_day <= day <= max_day
+        and production_feasible
+        and (land_feasible or paid_land >= max_paid_land)
+    )
+    target_land = max(int(buy_land_target), min(max_paid_land, paid_land + 1))
+    if not land_feasible:
+        target_land = max(int(buy_land_target), paid_land)
+    return {
+        "triggered": triggered,
+        "day": day,
+        "paid_land": paid_land,
+        "target_paid_land": target_land,
+        "target_hands": target_hands,
+        "cash_after_next_land": (
+            state.money() - next_land_price if next_land_price is not None else state.money()
+        ),
+        "herd": herd,
+        "crop_units": crop_units,
+        "shed_used": shed_used,
+        "land_feasible": land_feasible,
+        "production_feasible": production_feasible,
+        "base_hire_count": int(hire_count),
+        "base_plant_caps": dict(plant_caps),
+    }
+
+
+def _apply_option_consumer(state, buy_land_target, hire_count, plant_caps):
+    option_state = _option_consumer_state(
+        state, buy_land_target, hire_count, plant_caps
+    )
+    if not option_state or not option_state["triggered"]:
+        return buy_land_target, hire_count, plant_caps, option_state
+    params = _strategy.params(_strategy.L_OPTION_CONSUMER)
+    adjusted = dict(plant_caps)
+    for crop, key in (
+        ("WHEAT", "target_wheat"),
+        ("STRAWBERRY", "target_strawberry"),
+        ("CARROT", "target_carrot"),
+        ("TOMATO", "target_tomato"),
+    ):
+        try:
+            adjusted[crop] = max(0, int(params.get(key, adjusted.get(crop, 0))))
+        except (TypeError, ValueError):
+            pass
+    try:
+        melon_target = max(0, int(params.get("target_melon", adjusted.get("MELON", 0))))
+        adjusted["MELON"] = min(int(adjusted.get("MELON", 0)), melon_target)
+    except (TypeError, ValueError):
+        pass
+    return (
+        max(int(buy_land_target), int(option_state["target_paid_land"])),
+        max(int(hire_count), int(option_state["target_hands"])),
+        adjusted,
+        option_state,
+    )
+
+
 def _phase_name(day):
     day = int(day)
     if day < 5:
@@ -840,6 +934,12 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         buy_land_target = min(buy_land_target, owned)
         for crop in ("STRAWBERRY", "MELON", "CARROT", "TOMATO"):
             plant_caps[crop] = min(int(plant_caps.get(crop, 0)), state.crop_count(crop))
+    buy_land_target, hire_count, plant_caps, option_consumer_state = (
+        _apply_option_consumer(state, buy_land_target, hire_count, plant_caps)
+    )
+    for crop in list(plant_caps):
+        if crop in CROPS and state.day > _plant_deadline(crop):
+            plant_caps[crop] = 0
     animal_mix = dict(FERTILIZER_BOOTSTRAP["animals"]) if bootstrap_animals else {}
     primary_species = acfg.get("species") or next(iter(animal_mix), "GOOSE")
     # Animal expansion target. The frozen opening plants exactly five animals
@@ -940,6 +1040,8 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         ),
         "pressure_exec_macro_state": pressure_exec_macro,
         "backlog_crew": _strategy.is_enabled(_strategy.L_BACKLOG_CREW),
+        "option_consumer": _strategy.is_enabled(_strategy.L_OPTION_CONSUMER),
+        "option_consumer_state": option_consumer_state,
         "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),
         "animal_roi_guard": _strategy.is_enabled(_strategy.L_ANIMAL_ROI_GUARD),
     }
