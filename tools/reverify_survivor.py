@@ -145,11 +145,24 @@ def _load_frozen_incumbent_agent(tgz_path):
             h = hashlib.sha256(fh.read()).hexdigest()[:12]
         cache_dir = os.path.join(tempfile.gettempdir(), "kagg_reverify_incumbent")
         dest = os.path.join(cache_dir, h)
-        if not os.path.isfile(os.path.join(dest, "main.py")):
+        main_py = os.path.join(dest, "main.py")
+        if not os.path.isfile(main_py):
             os.makedirs(dest, exist_ok=True)
             with tarfile.open(tgz_path) as tf:
                 tf.extractall(dest)
-        return IsolatedFileAgent(dest)
+            # Fallback: tarball may nest under a wrapper dir; locate the real
+            # entry point (a main.py whose parent also contains the src package).
+            if not os.path.isfile(main_py):
+                candidates = []
+                for _root, _dirs, files in os.walk(dest):
+                    if "main.py" in files:
+                        candidates.append(os.path.join(_root, "main.py"))
+                main_py = candidates[0] if candidates else None
+        if not main_py or not os.path.isfile(main_py):
+            print("  [incumbent] no main.py entry point in artifact: %s"
+                  % tgz_path, flush=True)
+            return None
+        return IsolatedFileAgent(main_py)
     except Exception as _e:
         print("  [incumbent] extraction/load failed: %s" % _e, flush=True)
         return None
