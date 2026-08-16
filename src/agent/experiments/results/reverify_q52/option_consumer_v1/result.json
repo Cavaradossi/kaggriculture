@@ -104,7 +104,7 @@
     0,
     1
   ],
-  "gate": "AUTHORITY verdict = frozen-incumbent head-to-head (the only non-degenerate Bradley-Terry proxy). STRICTLY_BETTER iff primary_incumbent.ci_low>0.5 AND crashes==0 AND primary_incumbent.mean_paired_game_delta>=0 AND disaster_rate_cand<=disaster_rate_ctrl. The pooled 'overall' block (all opponents incl degenerate scripted) is DIAGNOSTIC ONLY. Primary metric = paired match-margin delta (own-opp vs control's own-opp); paired-score delta is reported but not the promotion metric. CVaR10 and single-min are attribution only, never a sole veto.",
+  "gate": "frozen_artifact_block verdict = frozen-incumbent head-to-head (the only non-degenerate Bradley-Terry proxy). STRICTLY_BETTER iff frozen_artifact_block.ci_low>0.5 AND crashes==0 AND frozen_artifact_block.mean_paired_game_delta>=0 AND disaster_rate_cand<=disaster_rate_ctrl. The pooled 'overall' block (all opponents incl degenerate scripted) is DIAGNOSTIC ONLY. Primary metric = paired match-margin delta (own-opp vs control's own-opp); paired-score delta is reported but not the promotion metric. CVaR10 and single-min are attribution only, never a sole veto.",
   "result": {
     "overall": {
       "n_clusters": 128,
@@ -123,7 +123,7 @@
       "crashes": 0,
       "verdict": "STRICTLY_BETTER"
     },
-    "primary_incumbent": {
+    "frozen_artifact_block": {
       "n_clusters": 64,
       "wins": 38,
       "draws": 0,

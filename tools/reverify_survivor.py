@@ -518,8 +518,8 @@ def aggregate(label, cache_root):
         }
 
     overall = _block_verdict(ALL_OPPONENTS)            # DIAGNOSTIC (incl degenerate scripted)
-    primary_incumbent = _block_verdict(["incumbent"])  # AUTHORITY promotion verdict
-    return {"overall": overall, "primary_incumbent": primary_incumbent,
+    frozen_artifact_block = _block_verdict(["incumbent"])  # frozen-artifact (stale-anchor) promotion verdict
+    return {"overall": overall, "frozen_artifact_block": frozen_artifact_block,
             "per_opponent": per_opp}
 
 
@@ -610,10 +610,10 @@ def main():
         "incumbent_artifact": INCUMBENT_ARTIFACT,
         "scripted_seeds": ctrl_seeds["melon_front_run"],
         "seats": SEATS,
-        "gate": ("AUTHORITY verdict = frozen-incumbent head-to-head (the only "
+        "gate": ("frozen_artifact_block verdict = frozen-incumbent head-to-head (the only "
                  "non-degenerate Bradley-Terry proxy). STRICTLY_BETTER iff "
-                 "primary_incumbent.ci_low>0.5 AND crashes==0 AND "
-                 "primary_incumbent.mean_paired_game_delta>=0 AND "
+                 "frozen_artifact_block.ci_low>0.5 AND crashes==0 AND "
+                 "frozen_artifact_block.mean_paired_game_delta>=0 AND "
                  "disaster_rate_cand<=disaster_rate_ctrl. The pooled 'overall' block "
                  "(all opponents incl degenerate scripted) is DIAGNOSTIC ONLY. "
                  "Primary metric = paired match-margin delta (own-opp vs control's own-opp); "
@@ -626,7 +626,7 @@ def main():
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=2)
     o = res["overall"]
-    pi = res["primary_incumbent"]
+    pi = res["frozen_artifact_block"]
     print("=== %s ===" % args.label)
     print("AUTHORITY (frozen incumbent head-to-head): "
           "W/D/L=%d/%d/%d paired=%.3f ci_low=%.3f ci_high=%.3f"

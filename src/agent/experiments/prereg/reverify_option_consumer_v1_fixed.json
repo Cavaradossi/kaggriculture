@@ -2,7 +2,7 @@
   "id": "reverify-option-consumer-v1-fixed-001",
   "kind": "PREREGISTERED -- authoritative Q52 re-verification of option_consumer v1 (written BEFORE the run; replaces the INVALID_COMPARISON Q51 prereg)",
   "preregistered_at": "2026-08-15 (authored before run; the run itself executes on the user's own terminal, no sandbox time limit)",
-  "hypothesis": "With the corrected harness (both own+opp reward saved; ACTUAL match margin = own-opp within the same game; PAIRED game-margin delta vs control = (cand_own-cand_opp)-(ctrl_own-ctrl_opp); authority verdict = frozen-incumbent head-to-head), the option_consumer v1 re-verify yields a VALID paired game-margin delta verdict. If primary_incumbent is STRICTLY_BETTER, option_consumer v1 becomes a legitimate promotion candidate; if not, it stays PROMISING (wrongly-killed hypothesis unconfirmed by valid evidence).",
+  "hypothesis": "With the corrected harness (both own+opp reward saved; ACTUAL match margin = own-opp within the same game; PAIRED game-margin delta vs control = (cand_own-cand_opp)-(ctrl_own-ctrl_opp); authority verdict = frozen-incumbent head-to-head), the option_consumer v1 re-verify yields a VALID paired game-margin delta verdict. If frozen_artifact_block is STRICTLY_BETTER, option_consumer v1 becomes a legitimate promotion candidate; if not, it stays PROMISING (wrongly-killed hypothesis unconfirmed by valid evidence).",
   "control_binding": {
     "commit": "783f5f49cf333ca66212737129857191ff196599",
     "build_id_note": "Run on the harness-fix commit 783f5f4 (production main.py + tools/reverify_survivor.py with the metric/incumbent fixes). strategy.json is unchanged from prior production (strategy_sha8 b055c8b9).",
@@ -13,15 +13,15 @@
     "note": "This is the corrected design the user prescribed: load the frozen incumbent artifact, delete the ambiguous 'champion' naming. Seed 100-131 (Q49 overlap) and the ex-post Q51 prereg are NOT reused."
   },
   "gate": {
-    "authority_metric": "primary_incumbent = frozen-incumbent head-to-head paired match-margin delta + Wilson 95% CI LOWER BOUND (candidate vs control on identical seed/seat; margin = own-opp within the same game).",
+    "authority_metric": "frozen_artifact_block = frozen-incumbent head-to-head paired match-margin delta + Wilson 95% CI LOWER BOUND (candidate vs control on identical seed/seat; margin = own-opp within the same game).",
     "diagnostic_metric": "pooled 'overall' block (incumbent + 4 scripted) is DIAGNOSTIC ONLY -- the scripted archetypes are a known evaluator-calibration defect (E0): byte-identical realized reward across all 4, so they are correlated, not independent, coverage and bias the pooled margin negative. It must NOT be the promotion gate.",
     "risk_metrics": {
       "cvar10": "mean of worst 10% of candidate end balances (attribution only)",
       "disaster_rate": "fraction of episodes that CRASH or end balance < 0 (genuine failure, not low-positive tail)"
     },
     "single_min_rule": "SINGLE-MIN is recorded & attributed only; it NEVER vetoes alone.",
-    "verdict_STRICTLY_BETTER_iff": "primary_incumbent.ci_low > 0.5 AND crashes == 0 AND primary_incumbent.mean_paired_game_delta >= 0 AND disaster_rate(cand) <= disaster_rate(ctrl).",
-    "otherwise": "WORSE if primary_incumbent.ci_high<0.5 or mean_paired_game_delta<0 or disaster_rate worse; else INCONCLUSIVE.",
+    "verdict_STRICTLY_BETTER_iff": "frozen_artifact_block.ci_low > 0.5 AND crashes == 0 AND frozen_artifact_block.mean_paired_game_delta >= 0 AND disaster_rate(cand) <= disaster_rate(ctrl).",
+    "otherwise": "WORSE if frozen_artifact_block.ci_high<0.5 or mean_paired_game_delta<0 or disaster_rate worse; else INCONCLUSIVE.",
     "paired_score_delta": "cand_own - ctrl_own is reported for attribution but is NOT the promotion metric (it ignores the opponent's coin)."
   },
   "seed_plan": {
@@ -50,5 +50,5 @@
     "why_priority": "Only candidate with a positive point estimate at Q49; Q51 gave +2563 own-balance delta and 43/21 positive on the (wrong) metric. Most promising wrongly-killed line, but Q51 cannot authorize upload. This Q52 re-verify is the valid test.",
     "form": "UNCHANGED vs Q49/Q51 -- option_consumer layer ON, production option_consumer params as-is (min_day 9, max_day 18, min_cash_after_land 900, min_herd 8, min_crop_units 32, target_wheat 56, target_strawberry 40, target_melon 10, target_carrot 8), routing_mode 'hungarian'. No parameter change."
   },
-  "outcome_policy": "Survivor forms an evidence commit ONLY. If primary_incumbent STRICTLY_BETTER, deliver an uploadable agent + the manual submit command and proceed to validation/risk-check/full release gate (per user step 6). If not STRICTLY_BETTER, status stays PROMISING (no upload, no production change). Does NOT modify production, package, or upload unless STRICTLY_BETTER on the VALID metric. Not expanded to other candidates or combination experiments."
+  "outcome_policy": "Survivor forms an evidence commit ONLY. If frozen_artifact_block STRICTLY_BETTER, deliver an uploadable agent + the manual submit command and proceed to validation/risk-check/full release gate (per user step 6). If not STRICTLY_BETTER, status stays PROMISING (no upload, no production change). Does NOT modify production, package, or upload unless STRICTLY_BETTER on the VALID metric. Not expanded to other candidates or combination experiments."
 }
