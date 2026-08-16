@@ -574,6 +574,167 @@ def _record_missions(ordered_tasks, assignment):
     return missions
 
 
+def _task_key(task):
+    """Stable key for matching a task across turns: (x, y, kind).
+
+    A unit assigned to water crop at (4,5) keeps that assignment as long as
+    the (4,5,'water') task exists.  Once watered the task vanishes and the
+    unit is released for greedy reassignment.
+    """
+    target = task.get("target")
+    if not isinstance(target, (list, tuple)) or len(target) != 2:
+        return None
+    return (int(target[0]), int(target[1]), task.get("kind", ""))
+
+
+def _maintain_assignment(units, ordered_tasks, assign_state, state,
+                         mode, zone_params):
+    """Cross-turn assignment maintenance -- the Q57 architecture refactor.
+
+    Unlike mission_stick (which ran Hungarian every turn then post-hoc
+    overrode), this does NOT re-run Hungarian each turn.  Hungarian runs
+    once per day (or on quadrant growth); subsequent turns validate the
+    cached assignment, release stale targets, greedily reassign freed
+    units, and preempt for rank-0 (dying) tasks.
+
+    Returns a list of task-index-or-None per unit, same shape as
+    ``routing.assign``.
+    """
+    n = len(units)
+    empty = [None] * n
+
+    if n == 0 or not ordered_tasks:
+        assign_state["assignment"] = list(empty)
+        assign_state["day"] = state.day
+        assign_state["quadrants"] = tuple(
+            state.farm.get("unlocked_quadrants", ["NW"]))
+        return empty
+
+    current_quads = tuple(
+        state.farm.get("unlocked_quadrants", ["NW"]))
+    prev = assign_state.get("assignment")
+    prev_day = assign_state.get("day", -1)
+    prev_quads = assign_state.get("quadrants", ())
+
+    # Full reassignment on: first call, day boundary, quadrant change,
+    # or unit-count mismatch (hire/fire).
+    if (prev is None
+            or prev_day != state.day
+            or prev_quads != current_quads
+            or len(prev) != n):
+        fresh = assign(units, ordered_tasks, mode, zone_params)
+        assign_state["assignment"] = list(fresh)
+        assign_state["day"] = state.day
+        assign_state["quadrants"] = current_quads
+        return fresh
+
+    # --- Incremental maintenance ---
+
+    # Build current task-key -> index map (first occurrence wins).
+    task_index = {}
+    for j, task in enumerate(ordered_tasks):
+        key = _task_key(task)
+        if key is not None and key not in task_index:
+            task_index[key] = j
+
+    assignment = list(prev)
+    # Adjust length for hire/fire.
+    while len(assignment) < n:
+        assignment.append(None)
+    assignment = assignment[:n]
+
+    # 1) Validate: remap each unit's previous target to its current index,
+    #    or release if the target task no longer exists.
+    for idx in range(n):
+        j = assignment[idx]
+        if j is None or j >= len(ordered_tasks):
+            assignment[idx] = None
+            continue
+        key = _task_key(ordered_tasks[j])
+        if key is not None and key in task_index:
+            assignment[idx] = task_index[key]
+        else:
+            assignment[idx] = None
+
+    # 2) Greedily assign freed units to nearest available tasks.
+    #    Score = rank * 10000 + Manhattan_distance  (rank-0 first, then near).
+    taken = set(j for j in assignment if j is not None)
+    available = set(range(len(ordered_tasks))) - taken
+    for idx in range(n):
+        if assignment[idx] is not None:
+            continue
+        if not available:
+            break
+        ux, uy = units[idx]
+        best_j = None
+        best_score = 10 ** 18
+        for j in available:
+            t = ordered_tasks[j]
+            tgt = t.get("target")
+            if not isinstance(tgt, (list, tuple)):
+                continue
+            dist = abs(ux - int(tgt[0])) + abs(uy - int(tgt[1]))
+            score = int(t.get("rank", 9)) * 10000 + dist
+            if score < best_score:
+                best_score = score
+                best_j = j
+        if best_j is not None:
+            assignment[idx] = best_j
+            available.discard(best_j)
+
+    # 3) Rank-0 preemption: if a dying task still has no unit, steal the
+    #    nearest unit that is not already on a rank-0 task.
+    taken = set(j for j in assignment if j is not None)
+    for j, task in enumerate(ordered_tasks):
+        if int(task.get("rank", 9)) != 0 or j in taken:
+            continue
+        tgt = task.get("target")
+        if not isinstance(tgt, (list, tuple)):
+            continue
+        tx, ty = int(tgt[0]), int(tgt[1])
+        best_idx = None
+        best_dist = 10 ** 9
+        for idx in range(n):
+            cj = assignment[idx]
+            if cj is not None and int(ordered_tasks[cj].get("rank", 9)) == 0:
+                continue
+            ux, uy = units[idx]
+            dist = abs(ux - tx) + abs(uy - ty)
+            if dist < best_dist:
+                best_dist = dist
+                best_idx = idx
+        if best_idx is not None:
+            old_j = assignment[best_idx]
+            assignment[best_idx] = j
+            taken.add(j)
+            if old_j is not None:
+                available.add(old_j)
+                # Try to reassign the released task to a free unit.
+                for idx2 in range(n):
+                    if assignment[idx2] is not None:
+                        continue
+                    ux2, uy2 = units[idx2]
+                    bj = None
+                    bs = 10 ** 18
+                    for jj in available:
+                        t2 = ordered_tasks[jj]
+                        tg2 = t2.get("target")
+                        if not isinstance(tg2, (list, tuple)):
+                            continue
+                        d2 = abs(ux2 - int(tg2[0])) + abs(uy2 - int(tg2[1]))
+                        s2 = int(t2.get("rank", 9)) * 10000 + d2
+                        if s2 < bs:
+                            bs = s2
+                            bj = jj
+                    if bj is not None:
+                        assignment[idx2] = bj
+                        available.discard(bj)
+                    break
+
+    assign_state["assignment"] = list(assignment)
+    return assignment
+
+
 def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
                  preferred_task=None, acted=None, pickup_batch=1, behavior=None,
                  pickup_remaining=None):
@@ -897,12 +1058,17 @@ def _sort_tasks(tasks):
     return sorted(tasks, key=lambda task: int(task.get("seq", 0)))
 
 
-def build_turn_actions(state, plan, routing_mode=None, missions=None):
+def build_turn_actions(state, plan, routing_mode=None, missions=None,
+                       assign_state=None):
     """One action per unit (index 0 = farmer, 1+ = hands).
 
     `claimed` is threaded through so units pick DISTINCT targets: the router is
     greedy-nearest, and without it all 9 actors converge on the same tile every
     turn and the crew does one farmer's worth of work.
+
+    ``assign_state`` (Q57): when the ``assignment_cache`` layer is ON and a
+    mutable dict is passed, the assignment is maintained cross-turn via
+    ``_maintain_assignment`` instead of re-running Hungarian every turn.
     """
     units = state.unit_positions()
     if not isinstance(plan, dict) or not plan:
@@ -932,9 +1098,15 @@ def build_turn_actions(state, plan, routing_mode=None, missions=None):
             "shed_penalty": int(rp.get("shed_penalty", 4)),
         }
     ordered_tasks = _sort_tasks(tasks)
-    assignment = ([None] * len(units) if mode == "legacy"
-                  else assign(units, ordered_tasks, mode, zone_params))
-    assignment = _apply_mission_stick(units, ordered_tasks, assignment, missions)
+    if (assign_state is not None
+            and _strategy.is_enabled(_strategy.L_ASSIGNMENT_CACHE)
+            and mode != "legacy"):
+        assignment = _maintain_assignment(
+            units, ordered_tasks, assign_state, state, mode, zone_params)
+    else:
+        assignment = ([None] * len(units) if mode == "legacy"
+                      else assign(units, ordered_tasks, mode, zone_params))
+        assignment = _apply_mission_stick(units, ordered_tasks, assignment, missions)
     if isinstance(missions, list):
         missions[:] = _record_missions(ordered_tasks, assignment)
     pickup_remaining = ({"WHEAT": int(state.shed().get("WHEAT", 0) or 0)}

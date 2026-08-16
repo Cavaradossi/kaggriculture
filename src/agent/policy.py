@@ -37,7 +37,7 @@ class _Session:
     """
 
     __slots__ = ("turn", "_tracker", "controller", "plan", "opp_window",
-                 "plan_day", "plan_quadrants", "missions")
+                 "plan_day", "plan_quadrants", "missions", "assign_state")
 
     def __init__(self, turn):
         self.turn = turn
@@ -48,6 +48,7 @@ class _Session:
         self.plan_day = -1
         self.plan_quadrants = ()
         self.missions = []
+        self.assign_state = {}
 
     def tracker(self):
         # Imported lazily: PERF-001 forbids paying for E6 at import time.
@@ -229,7 +230,8 @@ def _compose(observation, state, session):
     else:
         market = []
 
-    unit_actions = build_turn_actions(state, plan, missions=session.missions)
+    unit_actions = build_turn_actions(state, plan, missions=session.missions,
+                                      assign_state=session.assign_state)
     action = {
         "farmer": unit_actions[0] if unit_actions else ["PASS"],
         "hands": unit_actions[1:] if len(unit_actions) > 1 else [],

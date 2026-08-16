@@ -1,0 +1,26 @@
+{
+  "experiment_id": "Q57",
+  "preregistered_at": "2026-08-16",
+  "status": "APPROVED_BEFORE_RUN",
+  "hypothesis": "Cross-turn assignment maintenance (run Hungarian once per day, then validate+repair incrementally) raises paired game-margin vs production control by reducing per-turn reassignment churn (51% move share -> target <46%).",
+  "unique_change": "default-OFF layer assignment_cache; replaces per-turn assign() with _maintain_assignment()",
+  "why_not_mission_stick": "mission_stick (E2.B) ran Hungarian every turn then post-hoc overrode with previous targets, causing two competing optimizers and 0W/32L. This approach does NOT re-run Hungarian; it maintains the assignment incrementally (validate -> release -> greedy reassign -> rank-0 preempt).",
+  "seeds": {
+    "train": "800-831",
+    "validation": "832-847 unread until train STRICTLY_BETTER",
+    "holdout": "848-863 sealed"
+  },
+  "control": "frozen incumbent 6ad08fe artifact (not production self-play)",
+  "gate": "reverify frozen_artifact_block STRICTLY_BETTER; CVaR10 not worse than control required for promotion",
+  "deterministic_tests_required": [
+    "assignment persists across turns when target still valid",
+    "assignment released when target task disappears (crop watered)",
+    "assignment released when target tile becomes weed",
+    "rank-0 task preempts nearest non-urgent unit",
+    "full reassignment on day boundary",
+    "full reassignment on quadrant growth",
+    "session reset clears assignment state",
+    "unit count change (hire) adjusts assignment length"
+  ],
+  "risk": "Incremental maintenance may cause unit clustering on one board side while tasks appear on the other. Mitigation: day-boundary full reassignment redistributes units; greedy reassignment uses Manhattan distance."
+}

@@ -74,6 +74,13 @@ L_INVENTORY_CONTROL = "inventory_control"  # E2.A default-OFF MR sell/hold
 L_MISSION_STICK = "mission_stick"          # E2.B cross-turn task continuity
 L_DAY_CASH_DP = "day_cash_dp"              # E2.C 1-day cash feasibility hold
 L_SUPPLY_INTERVAL = "supply_interval"      # E3 hold sells when opp dumps
+# Architecture refactor: replace per-turn Hungarian with cross-turn assignment
+# maintenance. Hungarian runs ONCE per day (or on quadrant growth); each turn
+# validates existing assignments, releases invalid targets, greedily reassigns
+# released units, and preempts for rank-0 (dying) tasks. This eliminates the
+# per-turn reassignment churn that causes 51% move share. mission_stick failed
+# because it patched Hungarian post-hoc; this replaces the re-run entirely.
+L_ASSIGNMENT_CACHE = "assignment_cache"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
@@ -86,7 +93,7 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE,
               L_INVENTORY_CONTROL, L_MISSION_STICK, L_DAY_CASH_DP,
-              L_SUPPLY_INTERVAL)
+              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -122,6 +129,7 @@ DEFAULTS = {
     L_MISSION_STICK: False,
     L_DAY_CASH_DP: False,
     L_SUPPLY_INTERVAL: False,
+    L_ASSIGNMENT_CACHE: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
