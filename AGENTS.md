@@ -77,7 +77,11 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 ## Change and experiment discipline
 
 - Preserve unrelated user changes. Never rewrite pushed history or force-push unless explicitly requested.
+- `main` is the current integration and handoff branch. Treat it as the only current repository truth unless the user explicitly names another branch.
+- Short-lived experiment branches use `exp/<os>/<topic>`, where `<os>` is the machine class that ran the experiment, for example `exp/win/q56-signal-distill` or `exp/mac/replay-audit`. Do not continue new work on legacy `codex/*`, `windows-*`, or ad hoc campaign branches after their results have been merged or archived.
+- Online submission milestones are annotated Git tags, not long-lived branches. Use `sub/YYYY-MM-DD-<slug>-<submission-id>` for each actual upload. If two submissions are the same rebuilt package or lineage, keep two submission tags pointing to the relevant source commit and state the shared package lineage in both tag messages.
 - One experiment should produce one logical milestone: preregistration, implementation, result artifacts, decision, and documentation update.
+- A normal experiment may use at most these milestone commits: `prereg(...)`, `experiment(...)`, and `record(...)`. Small experiments should be a single `experiment(...)` commit containing preregistration, implementation, result, and decision. Docs-only commits on `main` are reserved for actual submission ledger updates or completed experiment archival; do not commit prompt tweaks, wording-only restatements, or intermediate logs to `main`.
 - Preregistration must exist before candidate implementation or outcome-bearing runs. If this is missed, do not backfill a fake preregistration: label the work `UNREGISTERED_POSTHOC`, preserve the observed artifacts, and restrict conclusions to the tested implementation. Such work cannot authorize promotion, holdout access, or closure of an architecture family.
 - Production defaults remain unchanged when an experiment fails. OFF-path experimental hooks must also prove no-op behavior.
 - Train, validation, and holdout must be preregistered and disjoint. Do not inspect holdout to tune thresholds.

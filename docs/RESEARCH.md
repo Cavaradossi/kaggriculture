@@ -142,10 +142,10 @@
 
 ## 7. Git 状态与收敛策略
 
-- 当前集成分支为 `codex/strategy-cluster-research`；`master` 停在旧的 closed-experiment 状态，当前不能作为生产真源。
-- 2026-08-13 之后该分支有 31 个提交，其中多次把同一 P11 实验拆成指令、修订、结果和复述。历史已被远程机器消费，不做 rebase/squash；从本治理提交起执行“一个实验一个里程碑”。
-- 现有 `codex/crop-mix-mid`、`codex/live-recovery-terminal-logistics` 与本地 backup/worktree 保留作历史 fixture，不继续承载新工作。新实验从集成分支短分叉，结束时只合并一个审计完的逻辑提交。
-- GitHub 私有仓只用于同步代码与可再生证据，不提交 `replay/`、`.venv/`、worktree、`dist/` 或密钥。本机 Codex 不再自行同步远端；需要同步集成分支时只向用户给出明确命令。Windows Cursor 例外：允许使用机器上已配置的 Git 凭据，把 campaign 代码和结果普通 push 到专用实验分支，禁止 force-push、禁止直接 push 集成分支或 submission tag。
+- 当前事实源为 `main`；`master` 与历史 `codex/*` 分支只作旧档案或迁移前引用，不再作为新实验入口。
+- 历史分支已被远程机器消费，不做 rebase/squash；从本治理点起执行“一个实验一个可审计里程碑”。小实验应合成单个 `experiment(...)` 提交；较大实验最多拆成 `prereg(...)`、`experiment(...)`、`record(...)` 三类提交。
+- 新实验从 `main` 短分叉，分支名统一为 `exp/<os>/<topic>`，例如 `exp/win/q56-signal-distill` 或 `exp/mac/replay-audit-55554071`。结束时只合并一个审计完的逻辑结果，或保留为失败档案。
+- GitHub 私有仓只用于同步代码与可再生证据，不提交 `replay/`、`.venv/`、worktree、`dist/`、原始 trace 或密钥。Windows Cursor 允许使用机器上已配置的 Git 凭据，把 campaign 代码和结果普通 push 到 `exp/win/<topic>`，禁止 force-push、禁止直接 push `main`。
 - Windows Cursor 允许使用其本机 Kaggle 凭据读取 leaderboard/submissions、下载我方与公开榜首 replay、生成 catalog，并在**预注册质量门全部通过后**上传一个 challenger。原始 replay、凭据和打包产物不得进入 Git；只提交 catalog、派生摘要、结果 JSON、代码和文档。上传不是实验筛选步骤：同一 campaign 最多上传一个新 challenger，上传后至少等待 3 小时且累计足够真实对局再判断，等待期禁止继续上传分钟级修正版。
 
 ## 8. Windows 自主算力 Campaign
@@ -156,7 +156,7 @@
 
 Cursor 的线上权限采用两阶段提交协议：先查询额度和 latest-2；若 latest-2 不含冻结 champion，先从 `6ad08fe` 重建、完整验收并重提 champion。只有 train/validation/一次性 holdout、全量回归、boundary、720-turn smoke、package audit 全通过的唯一 challenger 才能随后上传，使 latest-2 保持 `{challenger, champion}`。门禁至少要求双座位 paired cluster Wilson 下界 `>0.5`，mean 不回退、CVaR10 不回退、disaster 不增加、0 crash/illegal、p99 合规，并同时相对 champion 与层 OFF HEAD 证明独立增益。每日剩余额度不是必须消耗的 KPI。
 
-远端交接分支固定为 `codex/windows-scaling-campaign`。Cursor 从集成分支创建/续跑该分支，每完成 Phase 0、每条 lane 和最终决策，形成一个完整里程碑 commit 并普通 push；不得 rebase/force-push，不得合并回 `codex/strategy-cluster-research`。若临时网络失败，继续本地运行并在最终报告给出待执行 push 命令。
+远端交接分支使用 `exp/win/<topic>`。Cursor 从 `main` 创建/续跑该分支，每完成 Phase 0、每条 lane 和最终决策，形成一个完整里程碑 commit 并普通 push；不得 rebase/force-push，不得直接 push `main`。若临时网络失败，继续本地运行并在最终报告给出待执行 push 命令。
 
 ### 8.1 评测先行
 
