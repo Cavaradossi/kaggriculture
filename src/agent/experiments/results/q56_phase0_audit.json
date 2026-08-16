@@ -1,0 +1,28 @@
+{
+  "experiment_id": "Q56",
+  "stage": "phase0_audit",
+  "commit_base": "1de86a9",
+  "timestamp": "2026-08-16T11:20:00+08:00",
+  "FOUNDATION_PASS": true,
+  "command": "python tools/q56_signal_validation.py",
+  "tests": {
+    "classifier_scenarios": true,
+    "price_history_day_sampled": true,
+    "recent_net_sell_windowing": true,
+    "recent_net_sell_update_integration": true
+  },
+  "signal_hyperparams_frozen": {
+    "opp_dump_threshold": 6,
+    "inv_glut_frac": 1.5,
+    "price_fall_frac": 0.05,
+    "price_slope_window": 6,
+    "recent_net_window_days": 1
+  },
+  "remaining_wiring_gap_at_1de86a9": "v3 still read cumulative _opponent_net_sell; Q56 campaign wires opp_recent_net into v3 and the new default-OFF option_consumer_q56 consumer. dump->expand is not revived.",
+  "production_defaults": {
+    "option_consumer": false,
+    "option_consumer_v2": false,
+    "option_consumer_v3": false,
+    "option_consumer_q56": false
+  }
+}

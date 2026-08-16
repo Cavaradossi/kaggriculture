@@ -314,6 +314,12 @@ def _opponent_net_sell(opp_intervals, product):
 # option_consumer_signal_layer_fix_q56.json.
 _V3_PRICE_HIST = {}        # crop -> list of (day, price), one point per game-day
 _V3_LAST_RECORDED_DAY = None
+Q56_FEATURE_LOG = []       # LOCAL_DEV distillation samples; never consumed ONLINE
+
+
+def reset_q56_feature_log():
+    global Q56_FEATURE_LOG
+    Q56_FEATURE_LOG = []
 
 
 def _v3_record_prices(crops, prices, day):
@@ -1042,7 +1048,7 @@ def _apply_option_consumer_v2(state, buy_land_target, hire_count, plant_caps):
 # (exploitable competition) AND the shared market can absorb more AND the crop
 # can still mature; otherwise hold at current standing units (maintain existing).
 def _option_consumer_v3_state(state, buy_land_target, hire_count, plant_caps,
-                              opp_intervals=None, market=None):
+                              opp_intervals=None, market=None, opp_recent_net=None):
     if not _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_V3):
         return None
     params = _strategy.params(_strategy.L_OPTION_CONSUMER_V3)
@@ -1091,7 +1097,12 @@ def _option_consumer_v3_state(state, buy_land_target, hire_count, plant_caps,
     inv = mkt.get("inventory") if isinstance(mkt.get("inventory"), dict) else {}
     _v3_record_prices(crops, prices, day)
     slope = _v3_price_slope(crops, price_slope_window)
-    opp_pressure = {c: _opponent_net_sell(opp_intervals, c) for c in crops}
+    # Q56 BUG2: prefer near-window net sell. Cumulative _acc / ledger intervals
+    # remain available for other consumers via _opponent_net_sell.
+    if isinstance(opp_recent_net, dict) and opp_recent_net:
+        opp_pressure = {c: float(opp_recent_net.get(c, 0.0) or 0.0) for c in crops}
+    else:
+        opp_pressure = {c: _opponent_net_sell(opp_intervals, c) for c in crops}
     I0 = 10000.0
     inv_ratio = {}
     for c in crops:
@@ -1155,10 +1166,11 @@ def _option_consumer_v3_state(state, buy_land_target, hire_count, plant_caps,
 
 
 def _apply_option_consumer_v3(state, buy_land_target, hire_count, plant_caps,
-                              opp_intervals=None, market=None):
+                              opp_intervals=None, market=None, opp_recent_net=None):
     option_state = _option_consumer_v3_state(
         state, buy_land_target, hire_count, plant_caps,
-        opp_intervals=opp_intervals, market=market)
+        opp_intervals=opp_intervals, market=market,
+        opp_recent_net=opp_recent_net)
     if not option_state or not option_state["triggered"]:
         # Null transform: identical to v1-OFF / maintain. No behavior change.
         return buy_land_target, hire_count, plant_caps, option_state
@@ -1169,6 +1181,112 @@ def _apply_option_consumer_v3(state, buy_land_target, hire_count, plant_caps,
         adjusted,
         option_state,
     )
+
+
+def _q56_arm_caps(arm, state, params):
+    """Map a Q56 crop arm onto plant caps. Crop-only; no land/hands push."""
+    base = {
+        "WHEAT": int(params.get("base_wheat", 50)),
+        "STRAWBERRY": int(params.get("base_strawberry", 34)),
+        "MELON": int(params.get("base_melon", 15)),
+        "CARROT": int(params.get("base_carrot", 8)),
+        "TOMATO": int(params.get("base_tomato", 0)),
+    }
+    v1 = {
+        "WHEAT": int(params.get("v1_wheat", 56)),
+        "STRAWBERRY": int(params.get("v1_strawberry", 40)),
+        "MELON": int(params.get("v1_melon", 10)),
+        "CARROT": int(params.get("v1_carrot", 8)),
+        "TOMATO": int(params.get("v1_tomato", 0)),
+    }
+    if arm == "pause":
+        return {c: int(state.crop_count(c)) for c in base}
+    if arm == "v1_push":
+        return dict(v1)
+    return dict(base)
+
+
+def _q56_feature_key(flags):
+    return "%d%d%d%d%d" % (
+        int(bool(flags.get("dump"))),
+        int(bool(flags.get("withhold"))),
+        int(bool(flags.get("price_falling"))),
+        int(bool(flags.get("glut"))),
+        int(bool(flags.get("maturity_ok"))),
+    )
+
+
+def _apply_option_consumer_q56(state, plant_caps, opp_recent_net=None, market=None):
+    """Default-OFF distilled/search crop-cap consumer. Null transform when OFF."""
+    if not _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_Q56):
+        return plant_caps, None
+    params = _strategy.params(_strategy.L_OPTION_CONSUMER_Q56)
+    try:
+        min_day = int(params.get("min_day", 9))
+        max_day = int(params.get("max_day", 18))
+        arm = str(params.get("arm", "base") or "base")
+        primary = str(params.get("primary_crop", "MELON") or "MELON")
+        opp_dump_threshold = float(params.get("opp_dump_threshold", 6))
+        inv_glut_frac = float(params.get("inv_glut_frac", 1.5))
+        price_fall_frac = float(params.get("price_fall_frac", 0.05))
+        min_mature_days = int(params.get("min_mature_days", 6))
+        price_slope_window = int(params.get("price_slope_window", 6))
+    except (TypeError, ValueError):
+        return plant_caps, None
+    day = int(state.day)
+    if day < min_day or day > max_day:
+        return plant_caps, None
+    crops = ["WHEAT", "STRAWBERRY", "MELON", "CARROT", "TOMATO"]
+    mkt = market if isinstance(market, dict) else {}
+    prices = mkt.get("prices") if isinstance(mkt.get("prices"), dict) else {}
+    inv = mkt.get("inventory") if isinstance(mkt.get("inventory"), dict) else {}
+    _v3_record_prices(crops, prices, day)
+    slope = _v3_price_slope(crops, price_slope_window)
+    rns = 0.0
+    if isinstance(opp_recent_net, dict):
+        try:
+            rns = float(opp_recent_net.get(primary, 0.0) or 0.0)
+        except (TypeError, ValueError):
+            rns = 0.0
+    I0 = 10000.0
+    try:
+        inv_ratio = float(inv.get(primary, I0) or I0) / I0
+    except (TypeError, ValueError):
+        inv_ratio = 1.0
+    crop_slope = float(slope.get(primary, 0.0) or 0.0)
+    maturity_ok = (max_day - day) >= min_mature_days
+    flags = _q56_classify_state(
+        rns, crop_slope, inv_ratio, opp_dump_threshold, price_fall_frac, inv_glut_frac)
+    flags["maturity_ok"] = bool(maturity_ok)
+    key = _q56_feature_key(flags)
+    chosen = arm
+    table = params.get("distilled_table") or {}
+    if arm == "distilled":
+        chosen = str(table.get(key, "base") or "base")
+        if chosen not in ("pause", "base", "v1_push"):
+            chosen = "base"
+    adjusted = dict(plant_caps)
+    adjusted.update(_q56_arm_caps(chosen, state, params))
+    rec = {
+        "triggered": True,
+        "day": day,
+        "arm": arm,
+        "chosen_arm": chosen,
+        "feature_key": key,
+        "flags": flags,
+        "recent_net_sell": rns,
+        "price_slope": crop_slope,
+        "inv_ratio": inv_ratio,
+        "primary_crop": primary,
+        "adjusted_crop_caps": dict(adjusted),
+    }
+    try:
+        from src.agent.contracts import RunMode, get_run_mode
+        if get_run_mode() != RunMode.ONLINE:
+            Q56_FEATURE_LOG.append(dict(rec))
+    except Exception:
+        pass
+    return adjusted, rec
 
 
 def _herd_feed_oracle_state(state, plant_caps):
@@ -1306,7 +1424,8 @@ def _phase_name(day):
     return "liquidation"
 
 
-def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market=None):
+def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market=None,
+           opp_recent_net=None):
     bootstrap = (state.step == 0)
     acfg = _load_animal_cfg()
     bootstrap_animals = bool(acfg.get("enable")) and (
@@ -1463,8 +1582,11 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
     buy_land_target, hire_count, plant_caps, option_consumer_v3_state = (
         _apply_option_consumer_v3(
             state, buy_land_target, hire_count, plant_caps,
-            opp_intervals=opp_intervals, market=market)
+            opp_intervals=opp_intervals, market=market,
+            opp_recent_net=opp_recent_net)
     )
+    plant_caps, option_consumer_q56_state = _apply_option_consumer_q56(
+        state, plant_caps, opp_recent_net=opp_recent_net, market=market)
     plant_caps, plant_priority, seed_priority, herd_feed_oracle_state = (
         _apply_herd_feed_oracle(
             state, plant_caps, plant_priority, seed_priority
@@ -1586,6 +1708,8 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         "option_consumer_v2_state": option_consumer_v2_state,
         "option_consumer_v3": _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_V3),
         "option_consumer_v3_state": option_consumer_v3_state,
+        "option_consumer_q56": _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_Q56),
+        "option_consumer_q56_state": option_consumer_q56_state,
         "herd_feed_oracle": _strategy.is_enabled(_strategy.L_HERD_FEED_ORACLE),
         "herd_feed_oracle_state": herd_feed_oracle_state,
         "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),

@@ -62,6 +62,11 @@ _SESSIONS = {}
 def reset_sessions():
     """Test hook: forget every seat's belief/degrade/plan state."""
     _SESSIONS.clear()
+    try:
+        from src.agent.planner_day import reset_q56_feature_log
+        reset_q56_feature_log()
+    except Exception:
+        pass
 
 
 def _session_for(player, turn):
@@ -179,10 +184,24 @@ def _compose(observation, state, session):
             or current_quads != session.plan_quadrants
         )
         if needs_replan:
+            opp_recent_net = None
+            if session._tracker is not None:
+                window = 1
+                try:
+                    window = int(_strategy.params(
+                        _strategy.L_OPTION_CONSUMER_Q56).get(
+                            "recent_net_window_days", 1) or 1)
+                except Exception:
+                    window = 1
+                opp_recent_net = {
+                    crop: session._tracker.recent_net_sell(crop, window)
+                    for crop in ("WHEAT", "STRAWBERRY", "MELON", "CARROT", "TOMATO")
+                }
             plan = decide(state,
                           allow_rescore=ctl.stage_on(degrade.STAGE_CANDIDATE_RESCORE),
                           opp_intervals=opp_intervals,
-                          market=observation.get("market"))
+                          market=observation.get("market"),
+                          opp_recent_net=opp_recent_net)
             session.plan = plan
             session.plan_day = state.day
             session.plan_quadrants = current_quads

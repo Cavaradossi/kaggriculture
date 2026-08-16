@@ -1,0 +1,30 @@
+{
+  "experiment_id": "Q56",
+  "kind": "SEED_ADDENDUM",
+  "preregistered_at": "2026-08-16",
+  "status": "APPROVED_BEFORE_PHASE2",
+  "reason": "Q56 original prereg listed incumbent seeds 300-363, which Q52 already consumed. Phase2/3 must use a disjoint block. SIGNAL hyperparameters are unchanged.",
+  "excluded_consumed": {
+    "q52_incumbent": "300-363",
+    "q52_scripted": "400-415",
+    "q49_reverify": "documented in reverify_survivor.json"
+  },
+  "splits": {
+    "phase2_train": {"lo": 500, "hi": 531, "n": 32, "note": "short/mid search + distill fit"},
+    "phase2_holdout": {"lo": 532, "hi": 547, "n": 16, "note": "distill/oracle evaluation; not Phase3 holdout"},
+    "phase3_validation": {"lo": 548, "hi": 563, "n": 16},
+    "phase3_holdout": {"lo": 564, "hi": 579, "n": 16, "sealed": true}
+  },
+  "opponents": {
+    "incumbent": "frozen worktree .wt_champion_6ad08fe (55475353 / 6ad08fe)",
+    "weak_diagnostic": "frozen worktree .wt_af14b0f (55455634); not authority",
+    "production_control": "current main.py with research layers OFF"
+  },
+  "horizon_order": ["short", "mid", "long"],
+  "horizon_steps": {
+    "short": 288,
+    "mid": 432,
+    "long": 720
+  },
+  "note": "Short/mid labels are diagnostic. Promotion still requires full-episode paired W/D/L on Phase3 splits."
+}

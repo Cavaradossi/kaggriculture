@@ -50,6 +50,7 @@ L_PRESSURE_EXEC_MACRO = "pressure_exec_macro"  # macro: visible pressure plus se
 L_OPTION_CONSUMER = "option_consumer"  # macro: P2 day-boundary coupled option consumer
 L_OPTION_CONSUMER_V2 = "option_consumer_v2"  # macro: P2 repair lane -- v1 push + mechanistic joint-risk fallback to maintain
 L_OPTION_CONSUMER_V3 = "option_consumer_v3"  # macro: P2 opponent-conditioned ADAPTIVE crop-cap push (v3): expand only when opponent is actively supplying (exploitable competition) AND market can absorb; otherwise maintain existing crops. Decouples v1's fixed push from a dynamic, observable, opponent-conditioned production commitment. REJECTED_PHASE_A 2026-08-16: 64-seed paired gate failed C1/C2/C3 -- frozen 'expand-on-dump' over-produced into falling markets vs BOTH opponents (strong: opp cash +5862 vs v1's -1292, own -6637; weak: opp cash +607, own -8412). Layer stays default-OFF; no tuning (freeze discipline); archive with cooldown like option_consumer_v2. See prereg option_consumer_v3_adaptive_q55.json.
+L_OPTION_CONSUMER_Q56 = "option_consumer_q56"  # Q56 distilled crop-cap arm (pause/base/v1_push/table). Default OFF. Does not revive Q55 dump->expand.
 L_HERD_FEED_ORACLE = "herd_feed_oracle"  # macro: joint feed reserve and herd retention oracle
 L_RESOURCE_ORACLE = "resource_oracle"  # legacy Q48 static coarse-posture surrogate; rejected/default OFF
 L_BACKLOG_CREW = "backlog_crew"        # macro: raise crew target when same-day maintenance backlog exceeds capacity
@@ -76,7 +77,7 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
               L_MARKET_COMMITMENT_GUARD, L_SUPPLY_AWARE_MACRO,
               L_PRESSURE_EXEC_MACRO,               L_OPTION_CONSUMER, L_OPTION_CONSUMER_V2,
-              L_OPTION_CONSUMER_V3,
+              L_OPTION_CONSUMER_V3, L_OPTION_CONSUMER_Q56,
               L_HERD_FEED_ORACLE, L_RESOURCE_ORACLE,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE)
@@ -102,6 +103,7 @@ DEFAULTS = {
     L_OPTION_CONSUMER: False,
     L_OPTION_CONSUMER_V2: False,
     L_OPTION_CONSUMER_V3: False,
+    L_OPTION_CONSUMER_Q56: False,
     L_HERD_FEED_ORACLE: False,
     L_RESOURCE_ORACLE: False,
     L_BACKLOG_CREW: False,
@@ -306,6 +308,24 @@ PARAM_DEFAULTS = {
         "min_mature_days": 6,        # crop needs >=6 days to mature+sell before season end
         "price_slope_window": 6,     # trailing days for price slope
         "min_liquidation_days": 8,   # liquidation guard (mirror v2)
+        "recent_net_window_days": 1,  # Q56 BUG2: dump/withhold uses near-window, not _acc
+    },
+    L_OPTION_CONSUMER_Q56: {
+        "min_day": 9,
+        "max_day": 18,
+        "arm": "base",
+        "recent_net_window_days": 1,
+        "primary_crop": "MELON",
+        "base_wheat": 50, "base_strawberry": 34, "base_melon": 15,
+        "base_carrot": 8, "base_tomato": 0,
+        "v1_wheat": 56, "v1_strawberry": 40, "v1_melon": 10,
+        "v1_carrot": 8, "v1_tomato": 0,
+        "opp_dump_threshold": 6,
+        "inv_glut_frac": 1.5,
+        "price_fall_frac": 0.05,
+        "min_mature_days": 6,
+        "price_slope_window": 6,
+        "distilled_table": {},
     },
     L_HERD_FEED_ORACLE: {
         "min_day": 10,

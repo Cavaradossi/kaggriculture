@@ -1,0 +1,69 @@
+{
+  "experiment_id": "Q56",
+  "horizon": "short",
+  "max_steps": 288,
+  "min_day": 9,
+  "max_day": 11,
+  "seeds": [
+    500
+  ],
+  "seats": [
+    0
+  ],
+  "opponents": [
+    "incumbent"
+  ],
+  "n_rows": 3,
+  "arms": {
+    "control": {
+      "n": 1,
+      "paired_W": 0,
+      "paired_D": 1,
+      "paired_L": 0,
+      "mean_paired_game_delta": 0.0,
+      "cvar10_margin": 9881.0,
+      "cvar10_delta": 0.0,
+      "wilson95": [
+        0.054619065145883494,
+        0.9453809348541165
+      ],
+      "crashes": 0,
+      "n_feature_keys": 0
+    },
+    "pause": {
+      "n": 1,
+      "paired_W": 1,
+      "paired_D": 0,
+      "paired_L": 0,
+      "mean_paired_game_delta": 3420.0,
+      "cvar10_margin": 13301.0,
+      "cvar10_delta": 3420.0,
+      "wilson95": [
+        0.20654329147389294,
+        1.0
+      ],
+      "crashes": 0,
+      "n_feature_keys": 1
+    },
+    "v1_push": {
+      "n": 1,
+      "paired_W": 0,
+      "paired_D": 0,
+      "paired_L": 1,
+      "mean_paired_game_delta": -540.0,
+      "cvar10_margin": 9341.0,
+      "cvar10_delta": -540.0,
+      "wilson95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "crashes": 0,
+      "n_feature_keys": 1
+    }
+  },
+  "seed_addendum": "src\\agent\\experiments\\prereg\\option_consumer_q56_seed_addendum.json",
+  "note": "truncated horizons are diagnostic; promotion requires long/720 paired W/D/L",
+  "distilled_table_path": "src\\agent\\experiments\\results\\q56_distill\\distilled_table_short.json",
+  "distilled_table_size": 1,
+  "hindsight_oracle_note": "table maps feature_key -> arm with positive train paired delta vs control"
+}
