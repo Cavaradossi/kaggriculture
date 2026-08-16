@@ -116,6 +116,13 @@ def seed_cluster_summary(games):
 
 def _isolated_agent_worker(path, connection):
     try:
+        for _k, _v in (
+            ("OPENBLAS_NUM_THREADS", "1"),
+            ("OMP_NUM_THREADS", "1"),
+            ("MKL_NUM_THREADS", "1"),
+            ("NUMEXPR_NUM_THREADS", "1"),
+        ):
+            os.environ.setdefault(_k, _v)
         root = os.path.dirname(os.path.abspath(path))
         os.chdir(root)
         for name in list(sys.modules):

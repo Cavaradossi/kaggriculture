@@ -48,6 +48,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+# IsolatedFileAgent already spawns a second interpreter per worker. Leave BLAS
+# single-threaded so 8-12 parallel games do not oversubscribe RAM/CPU.
+for _k, _v in (
+    ("OPENBLAS_NUM_THREADS", "1"),
+    ("OMP_NUM_THREADS", "1"),
+    ("MKL_NUM_THREADS", "1"),
+    ("NUMEXPR_NUM_THREADS", "1"),
+):
+    os.environ.setdefault(_k, _v)
+
 INCUMBENT_SEEDS = list(range(300, 364))        # 64 fresh, disjoint from ALL prior ranges
 SCRIPTED_SEEDS = list(range(400, 416))          # 16 fresh, disjoint from ALL prior ranges
 DEFAULT_INCUMBENT_ARTIFACT = os.path.join(
@@ -289,9 +299,62 @@ def _job_entry(job, out_dir, conn=None):
                 pass
 
 
-def run_jobs(jobs, out_dir_for, workers, max_stall_seconds=180):
+def _split_seed_shards(seeds, n_shards):
+    seeds = list(seeds)
+    n_shards = max(1, min(int(n_shards), len(seeds))) if seeds else 1
+    shards = [[] for _ in range(n_shards)]
+    for i, seed in enumerate(seeds):
+        shards[i % n_shards].append(seed)
+    return [shard for shard in shards if shard]
+
+
+def _canonical_shard_paths(canonical):
+    parent = os.path.dirname(os.path.abspath(canonical)) or "."
+    stem = os.path.basename(canonical[:-6] if canonical.endswith(".jsonl") else canonical)
+    try:
+        names = os.listdir(parent)
+    except OSError:
+        return []
+    out = []
+    for name in names:
+        if not name.startswith(stem + ".shard"):
+            continue
+        if canonical.endswith(".jsonl") and not name.endswith(".jsonl"):
+            continue
+        out.append(os.path.join(parent, name))
+    return sorted(out)
+
+
+def _merge_shard_files(canonical, shard_paths):
+    os.makedirs(os.path.dirname(os.path.abspath(canonical)), exist_ok=True)
+    with open(canonical, "a", encoding="utf-8") as out:
+        for path in shard_paths:
+            if not os.path.exists(path):
+                continue
+            with open(path, encoding="utf-8") as fh:
+                for line in fh:
+                    if line.strip():
+                        out.write(line if line.endswith("\n") else line + "\n")
+            try:
+                os.remove(path)
+            except OSError:
+                pass
+
+
+def _absorb_existing_shards(canonical):
+    shards = _canonical_shard_paths(canonical)
+    if shards:
+        _merge_shard_files(canonical, shards)
+        print("  absorbed %d leftover shards into %s" % (len(shards), canonical), flush=True)
+
+
+def run_jobs(jobs, out_dir_for, workers, max_stall_seconds=240):
     """Run jobs with <=workers concurrent processes. Each job = (role, spec, label,
     opponent, seeds). out_dir_for(role, opponent) returns the JSONL path.
+
+    One opponent with a long seed list is split across workers (one shard per
+    process, unique JSONL, merged into the canonical file). Otherwise a single
+    job would ignore --workers and run every seed serially.
 
     Each worker is wired with a Pipe so a crashed child is reported loudly
     instead of being silently swallowed (which previously produced empty
@@ -303,7 +366,26 @@ def run_jobs(jobs, out_dir_for, workers, max_stall_seconds=180):
     than max_stall_seconds -- so only a genuinely STUCK game (which used to
     block the whole run forever) is excluded as an infra failure (per protocol),
     not retried."""
-    pending = list(jobs)
+    pending = []
+    shard_groups = {}
+    for role, spec, label, opponent, seeds in jobs:
+        canonical = out_dir_for(role, opponent)
+        _absorb_existing_shards(canonical)
+        done = load_done(canonical)
+        remain = [s for s in seeds if any((s, seat) not in done for seat in SEATS)]
+        shards = _split_seed_shards(remain, workers)
+        group_key = (role, opponent, canonical)
+        shard_groups.setdefault(group_key, [])
+        print("  shard %s/%s remaining_seeds=%d workers=%d"
+              % (role, opponent, len(remain), len(shards)), flush=True)
+        for i, shard in enumerate(shards):
+            if canonical.endswith(".jsonl"):
+                shard_path = canonical[:-6] + (".shard%02d.jsonl" % i)
+            else:
+                shard_path = canonical + (".shard%02d" % i)
+            pending.append((role, spec, label, opponent, shard, shard_path))
+            shard_groups[group_key].append(shard_path)
+
     active = []
     next_i = 0
     t0 = time.time()
@@ -316,8 +398,7 @@ def run_jobs(jobs, out_dir_for, workers, max_stall_seconds=180):
 
     while next_i < len(pending) or active:
         while next_i < len(pending) and len(active) < workers:
-            role, spec, label, opponent, seeds = pending[next_i]
-            out_dir = out_dir_for(role, opponent)  # JSONL file path
+            role, spec, label, opponent, seeds, out_dir = pending[next_i]
             ctx = mp.get_context("spawn")
             parent_conn, child_conn = ctx.Pipe()
             p = ctx.Process(target=_job_entry,
@@ -326,10 +407,10 @@ def run_jobs(jobs, out_dir_for, workers, max_stall_seconds=180):
                             daemon=False)
             p.start()
             child_conn.close()  # only the child writes to this end
-            active.append([p, role, opponent, parent_conn, _size(out_dir), time.time()])
+            active.append([p, role, opponent, parent_conn, _size(out_dir), time.time(), out_dir])
             next_i += 1
         for item in list(active):
-            p, role, opponent, parent_conn, last_size, last_progress = item
+            p, role, opponent, parent_conn, last_size, last_progress, out_dir = item
             if not p.is_alive():
                 p.join()
                 try:
@@ -341,9 +422,9 @@ def run_jobs(jobs, out_dir_for, workers, max_stall_seconds=180):
                 except Exception:
                     pass
                 active.remove(item)
-                print("    done %s/%s" % (role, opponent), flush=True)
+                print("    done %s/%s %s" % (role, opponent, os.path.basename(out_dir)), flush=True)
             else:
-                sz = _size(out_dir_for(role, opponent))
+                sz = _size(out_dir)
                 now = time.time()
                 if sz != last_size:
                     item[4] = sz
@@ -361,6 +442,9 @@ def run_jobs(jobs, out_dir_for, workers, max_stall_seconds=180):
                           % (role, opponent), flush=True)
         if active:
             time.sleep(0.5)
+    for (role, opponent, canonical), shard_paths in shard_groups.items():
+        _merge_shard_files(canonical, shard_paths)
+        print("  merged %s/%s -> %s" % (role, opponent, canonical), flush=True)
     print("  jobs finished in %.1fs" % (time.time() - t0), flush=True)
 
 
@@ -534,8 +618,8 @@ def main():
                     help="JSON with temporary_overrides kwargs for the candidate")
     ap.add_argument("--cache-root",
                     default="src/agent/experiments/results/reverify")
-    ap.add_argument("--workers", type=int, default=max(1, min((os.cpu_count() or 4) - 2, 28)),
-                    help="spawn workers; default uses most physical cores and leaves 2 free")
+    ap.add_argument("--workers", type=int, default=max(1, min((os.cpu_count() or 4) - 2, 12)),
+                    help="spawn workers; each incumbent game also starts IsolatedFileAgent")
     ap.add_argument("--control-only", action="store_true")
     ap.add_argument("--incumbent-seeds", default=",".join(str(s) for s in INCUMBENT_SEEDS))
     ap.add_argument("--scripted-seeds", default=",".join(str(s) for s in SCRIPTED_SEEDS))
