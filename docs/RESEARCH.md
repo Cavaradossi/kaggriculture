@@ -7,14 +7,14 @@
 | 项目 | 当前事实 | 证据/边界 |
 |---|---|---|
 | production | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat cap 50、melon early cap 15、strawberry cap 34；routing=`hungarian`；**opening_book=false**（E1 Wilson 三门 vs `6ad08fe`）；`terminal_sweep=true`；其余研究层 OFF | `src/agent/params/strategy.json`；E1 `opening_book_false` train/val/holdout |
-| 最新提交 | `55519807`，`TERMINAL-SWEEP-001` day-29 dynamic crew challenger；上传时间 `2026-08-15T04:11:38.900000Z`，CLI 状态 `SubmissionStatus.COMPLETE`，2026-08-15T06:38Z CLI public score `911.8` | `replay_catalog/submissions/55519807.json` 当前 API 窗口 37 episodes（36 public + 1 validation/self-play），catalog audit 通过；上传包 gzip SHA 当前本地 `dist/` 未保留，已在 `docs/SUBMISSIONS.md` 显式标缺 |
-| 线上安全 | latest-2 为 `{55519807,55514254}`，至少保留一个 incumbent restore；`55519807` 已过 earliest review window，public `20W/16L`、mean margin `+2510.5`，无 catalog/status 问题，市场审计 final sellable units `0`、pre-market shortfall `0` | 该窗口不足以宣称 terminal_sweep 线上稳定优于 incumbent：`55514254` 同为 36 public 时 `21W/15L`、mean margin `+5841.8`。结论是“可行动复核完成”，不是“已替代 incumbent” |
-| 提交额度 / 最新列表 | `numTotal=20`，`numAllowedNow=4`；当前提交列表顶部为 `{55519807, 55514254}` | `kaggle competitions submission-limits kaggriculture --json`；`kaggle competitions submissions kaggriculture` |
+| 最新提交 | `55554071`，`OPENING-BOOK-OFF-001`；上传 `2026-08-16T13:25:04.523000Z`，CLI `PENDING` | `docs/SUBMISSIONS.md`；gzip SHA-256 `e106414b435273c0dba8d41fb1490fcc7e4e0d6684d34cc09863423966a06180` |
+| 线上安全 | latest-2 为 `{55554071,55519807}`。冻结 restore `55514254` 已不在最近两槽；`55519807` 仍是上一生产包。本轮不再提交、不轮询分钟分数。 | Kaggle CLI 2026-08-16T13:25Z |
+| 提交额度 / 最新列表 | `numTotal=21`，`numToday=1`，`numAllowedNow=4`；顶部 `55554071` PENDING | `kaggle competitions submission-limits kaggriculture --json` |
 | incumbent / 近期线上锚点 | incumbent lineage `55475353` public `20W/16L`、mean margin `+4467.2`；incumbent restore `55514254` public `21W/15L`、mean margin `+5841.8`；challenger `55498624` public `23W/19L`、mean margin `+4359.5` | `55514254` 只证明安全槽恢复稳定，不证明相对 `55475353` 有新策略优势或劣势；同策略不同 submission ID 的 public score 变化不得作为策略消融证据 |
 | leaderboard leader 差距 | 查询时 leaderboard leader 约 `3245.0`，我方 incumbent `931.4` | 动态 rating 不具比例尺度，不能解释成 3.5 倍技能或胜率；只能说明存在显著 field 差距，研究目标必须回到强对手胜率与生产吞吐，而非单局余额 |
-| 代码质量 | `terminal_sweep` 晋级后 release 复核通过：默认回归 `466 passed, 65 deselected`；release 标记 `38 passed, 493 deselected`；`BOUNDARY SCAN OK`；smoke720=`128672/3000`、719 个非空动作、双方 DONE；self-play seed0 DONE/DONE；PACKAGE OK、入口 `agent/2` | 本轮验证时间：2026-08-15 Asia/Shanghai；BUILD_ID 在提交前为 dirty，需在 Git 里程碑后重跑 `print_build_id.py` / `package.py` |
+| 代码质量 | `opening_book=false` 晋级后：`524 passed, 66 deselected`；`BOUNDARY SCAN OK`；smoke720=`151561/3000`、719 非空动作、双方 DONE；PACKAGE OK 115.5 KiB / 41 members / `agent/2`；BUILD_ID `0.1+5110519.a1b601d8.cf2f1a8d.839e5ecb.d2a3e638` | 2026-08-16 Asia/Shanghai |
 | 离线黑箱 lane | `bb-imported-crop-lanes-001` 已完成；三条导入的 crop architecture 在 paired train gate 上全部败给 incumbent `55475353`，Wilson95 下界均为 `0.000`，且无 crash | `src/agent/experiments/results/bb_imported_crop_lanes.json`；`replay_catalog/references/bb-tokenized-single-farmer-001-train-vs-champion.json`、`bb-multiworker-crop-grid-001-train-vs-champion.json`、`bb-landrush-crop-factory-001-train-vs-champion.json` |
-| 当前候选 | 准备上传 `opening_book=false`：相对冻结 incumbent `6ad08fe` 的可执行 Wilson 门 train `28/4` ci_low=0.719、val `12/4` ci_low=0.505、holdout `13/3` ci_low=0.570，0 crash。Holdout CVaR10 变差记为风险而非 executable veto。E2.B/C/E3 train 无 survivor。 | `src/agent/experiments/results/e1_rescue/opening_book_false_holdout/result.json` |
+| 当前候选 | 已上传 `55554071`。`WAITING_FOR_CONVERGENCE`：等待多小时与足够 public 对局；本轮不再开发或再提交。 | `docs/SUBMISSIONS.md` |
 
 ## 1.1 滚动研究优先级协议
 
