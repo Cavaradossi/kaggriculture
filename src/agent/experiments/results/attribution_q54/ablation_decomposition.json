@@ -2,7 +2,14 @@
   "schema_version": "q54-trace-v1",
   "causal_claim": true,
   "causal_scope": "fixed opponent only (per Q53 6-point #1); not generalized across opponent strength",
-  "scope_limit": "Component ablation: identifies WHICH option_consumer sub-channel drives the shared-market leakage, against a FIXED opponent. Causal claim is scoped to that fixed opponent (per Q53 6-point review #1, leakage magnitude does NOT generalize across opponent strength). Primary opponent = frozen old artifact af14b0f (55455634); secondary = real champion 55475353 (6ad08fe) as robustness check. NO promotion, NO upload. NOT a win-rate evaluation of the current incumbent.",
+  "scope_limit": "Component ablation against the fixed old artifact af14b0f/55455634. Within this tested implementation, engine, seeds and opponent, crop-cap push is the only behaviorally active tested v1 sub-channel. This does not generalize the effect or leakage magnitude across opponents. The preregistered secondary run against incumbent 6ad08fe/55475353 was not run and is not represented in this file. NO promotion, NO upload.",
+  "opponent": {
+    "role": "stale_fixed_reference",
+    "submission_id": 55455634,
+    "git_commit": "af14b0f",
+    "is_incumbent": false
+  },
+  "secondary_status": "NOT_RUN",
   "n_clusters": 64,
   "arms": {
     "control": {
@@ -87,5 +94,5 @@
   },
   "missing_pairs": [],
   "missing_count": 0,
-  "component_attribution_note": "For each ablation arm, paired_delta_vs_control[arm].opp_cash == how much the DISABLED channel contributed to opponent cash (leak). If disabling a channel drops opp_cash delta to ~0 while own_cash delta holds, that channel is the leak driver. Causal only within this fixed opponent context."
+  "component_attribution_note": "paired_delta_vs_control is the residual effect of each arm, not the disabled channel's contribution. The effect removed by an ablation is v1_full minus that arm (the negative of paired_delta_vs_v1_full as stored here). no_new_crop_capacity removes approximately the entire observed v1 effect; no_new_land and swap_sales_strategy are behaviorally inert in this fixed context."
 }

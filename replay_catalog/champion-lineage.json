@@ -1,5 +1,7 @@
 {
   "competition": "kaggriculture",
+  "role": "incumbent",
+  "schema_note": "Legacy filename retained for tool compatibility; this record identifies the frozen incumbent lineage, not a leaderboard champion.",
   "submission_id": 55475353,
   "git_commit": "6ad08fe6bc4435176c6ee1ee98a812045b88b636",
   "git_tag": "sub/2026-08-13-top1-cap2",
@@ -7,6 +9,16 @@
   "artifact_path": "dist/sub-TOP1-CAP2-55475353-6ad08fe.tar.gz",
   "artifact_sha256": "bf6d2608cc0ffb50dbca5d8d0947f9a795401746c84eecd75c91c8f4eceaf239",
   "gate_policy": "independent_seed_clusters",
+  "selection_basis": [
+    "frozen recoverable artifact",
+    "valid paired local evidence",
+    "latest-two safety anchor"
+  ],
+  "excluded_selection_signals": [
+    "historical peak public score",
+    "current dynamic public score",
+    "rank observed without a timestamp"
+  ],
   "updated_at": "2026-08-16T13:55:00+08:00",
-  "note": "Corrected 2026-08-16: prior lock pointed at af14b0f (55455634, FERT-PAIR-001, 818.3) which was NEVER the champion -- it was a stale anchor. True CURRENT CHAMPION per SUBMISSIONS.md is 55475353 (TOP1-CAP2-001, 909.9, git 6ad08fe); 55514254 is its champion-restore resubmission (same lineage 9b218091). Artifact reconstructed via 'git archive 6ad08fe -- main.py src'. Scores are dynamic; identity and reproducible artifact define the lock."
+  "note": "Corrected 2026-08-16: prior lock pointed at stale anchor af14b0f/55455634. The incumbent is lineage 6ad08fe, uploaded as 55475353 and exactly restored as 55514254. Artifact reconstructed via 'git archive 6ad08fe -- main.py src'. Public ratings are field- and time-dependent observations recorded in SUBMISSIONS.md; neither historical peak nor current rating defines this lock."
 }

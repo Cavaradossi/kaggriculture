@@ -67,7 +67,8 @@
       "no_new_land": "option_consumer ON, max_paid_land=0 (land push disabled)",
       "swap_sales_strategy": "option_consumer ON (crop+land), target_hands=0 (revert extra execution) + all market/sell macro layers forced OFF -> baseline sales"
     },
-    "full_sweep": "NOT yet run (user runs 64-seed x 5-arm sweep on their terminal; --aggregate-only -> ablation_decomposition.json)"
+    "full_sweep": "PRIMARY COMPLETE: 64 seeds x 2 seats x 5 arms against af14b0f; aggregate in attribution_q54/ablation_decomposition.json",
+    "secondary_sweep": "NOT_RUN: preregistered robustness run against incumbent 6ad08fe is not represented in the Q54 result"
   },
   "note": "本 prereg 在 Q53 描述性发现之后、依 Q53 decision_rule 要求而起草；与 Q53 的 post-outcome 38/26 分层严格隔离（禁止阈值重选回报）。harness 已实现并通过 smoke；三消融臂精确 override 已冻结于 harness ARMS（不依结果调整）。全量扫描由用户在终端运行后交我聚合解读。"
 }

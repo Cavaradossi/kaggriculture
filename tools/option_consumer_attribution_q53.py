@@ -907,17 +907,16 @@ def _per_item_delta(cand, ctrl, field, role):
             if round(cand[field][role].get(k, 0) - ctrl[field][role].get(k, 0), 2) != 0}
 
 
-def _champion_sha12():
-    """First-12 of the CURRENT champion artifact sha from champion-lineage.json (None if missing)."""
+def _incumbent_record():
+    """Load the incumbent identity from the legacy-named machine-readable lineage record."""
     p = os.path.join(ROOT, "replay_catalog", "champion-lineage.json")
     if not os.path.exists(p):
-        return None
+        return {}
     try:
         d = json.load(open(p, encoding="utf-8"))
     except Exception:
-        return None
-    s = d.get("artifact_sha256")
-    return s[:12] if s else None
+        return {}
+    return d
 
 
 def _opponent_block_from_traces(cache_root, seeds, seats):
@@ -926,7 +925,10 @@ def _opponent_block_from_traces(cache_root, seeds, seats):
     which mislabeled the clean-re-verify run (against real champion 55475353) as the
     old anchor af14b0f when --incumbent-path was omitted. Trace headers record the
     artifact actually loaded at simulation time."""
-    champ_sha = _champion_sha12()
+    incumbent = _incumbent_record()
+    incumbent_sha = incumbent.get("artifact_sha256", "")[:12] or None
+    incumbent_submission = incumbent.get("submission_id")
+    incumbent_commit = incumbent.get("git_commit", "")[:8]
     for seed in seeds:
         for seat in seats:
             cp = trace_path(cache_root, "cand", seed, seat)
@@ -941,14 +943,14 @@ def _opponent_block_from_traces(cache_root, seeds, seats):
             sha = h.get("opponent_artifact_sha256_12")
             if not art or not sha:
                 continue
-            is_champ = (champ_sha is not None and sha == champ_sha)
-            if is_champ:
+            is_incumbent = (incumbent_sha is not None and sha == incumbent_sha)
+            if is_incumbent:
                 return {
                     "artifact": art,
                     "sha256_12": sha,
-                    "identity": "CURRENT CHAMPION 55475353 / 6ad08fe",
+                    "identity": "incumbent %s / %s" % (incumbent_submission, incumbent_commit),
                     "is_current_incumbent": True,
-                    "current_incumbent": "self (this run evaluates the current incumbent directly)",
+                    "current_incumbent": "self (this run evaluates the frozen incumbent directly)",
                     "saturation_note": "this run evaluates the current incumbent to resolve the Q52 control-misbinding sign conflict",
                 }
             return {
@@ -956,7 +958,7 @@ def _opponent_block_from_traces(cache_root, seeds, seats):
                 "sha256_12": sha,
                 "identity": "frozen artifact %s" % art,
                 "is_current_incumbent": False,
-                "current_incumbent": "55475353 / 6ad08fe (this is NOT the evaluated opponent)",
+                "current_incumbent": "%s / %s (this is NOT the evaluated opponent)" % (incumbent_submission, incumbent_commit),
                 "saturation_note": "production beats this artifact 127W/1L in Q52 (saturated zone)",
             }
     return {
@@ -964,7 +966,7 @@ def _opponent_block_from_traces(cache_root, seeds, seats):
         "sha256_12": _artifact_sha(INCUMBENT_ARTIFACT),
         "identity": "UNKNOWN (no cand trace found; fallback to default)",
         "is_current_incumbent": False,
-        "current_incumbent": "55475353 / 6ad08fe",
+        "current_incumbent": "%s / %s" % (incumbent_submission, incumbent_commit),
         "saturation_note": "",
     }
 
