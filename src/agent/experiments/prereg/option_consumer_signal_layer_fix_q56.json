@@ -1,0 +1,71 @@
+{
+  "experiment_id": "Q56",
+  "title": "option_consumer 信号层修复：重建对手条件化 crop controller 的可观测状态（按日采样价格历史 + 近窗对手供给增量）+ 确定性微型场景分类验证 + 离线反事实动作蒸馏",
+  "kind": "PREREGISTERED_SIGNAL_LAYER_FIX -- 不调 Q55 阈值；重建观测状态使'对手条件化'真正可测试，再用离线 pause/base/v1-push 反事实比较蒸馏 per-state 动作，禁止手写 dump->expand 规则",
+  "preregistered_at": "2026-08-16",
+  "approved_at": "2026-08-16",
+  "status": "APPROVED_FOR_IMPLEMENTATION",
+  "motivation": "Q55 以 REJECTED_IMPLEMENTATION 收尾：64-seed 配对跑有效（0 missing，v1 再现金正 margin 信号），但两个实现错误使自适应机制从未运行——BUG1 价格护栏失效（day=step//turnsPerDay，同一天多回合 day<=_V3_LAST_DAY 清空价格历史，price_slope 恒≈0，'价格快速下跌暂停扩产'从未触发，planner_day.py:321/1033）；BUG2 对手信号为赛季累计（OpponentTracker._acc 无按日/滚动清零，_opponent_net_sell 返回累计区间中点，'dumping' 越过 opp_dump_threshold=6 即永久成立，opponent_tracker.py:222）。结论：对手条件化 crop controller 架构 NOT_FALSIFIED，'expand-on-opponent-dump' 规则被强烈反证且经济方向可疑，v1 路线仍存活但无正式 W/D/L 晋级证据。下一正确动作是修观测状态 + 反事实标签，而不是继续手调 crop cap。",
+  "prior_evidence": [
+    "Q53 descriptive_decomposition.json + attribution_q53_rebuild: v1 对 55475353 净 margin +1699.67、对 af14b0f 己方 +757；路线还活着",
+    "Q54 ablation_decomposition.json: crop-cap push 是 v1 唯一有行为效应的通道",
+    "Q55 prereg + decomposition: REJECTED_IMPLEMENTATION；BUG1/BUG2 实测确认自适应机制未运行"
+  ],
+  "hypothesis": "若把观测状态修对——(a) 价格历史按 game-day 采样、跨日保留、跨局重置；(b) 对手供给改为近一日或近 N 回合增量而非赛季累计——则 dump/withhold/price-fall/glut 四类市场状态能被确定性微型场景正确分类；在此正确状态上，离线比较 pause/base/v1-push 三个反事实动作的 2-4 天闭环 margin 增量，能蒸馏出一份 per-state 动作映射，其在留出快照上 paired margin 优于均匀 base/pause/v1-push、且无 lower-tail 回退，从而成为可进晋级门的候选（而非手写的 dump->expand 规则）。",
+  "design": {
+    "signal_layer_fix": {
+      "price_history_BUG1_fix": "planner_day 内价格历史改为 episode-session 作用域、按 game-day 仅采样一次：仅当 day > _V3_LAST_RECORDED_DAY（严格大于，即进入新 game-day）才追加 (day, price)；day < _V3_LAST_RECORDED_DAY（回滚=新 episode）清空历史。跨日保留、跨局重置；不再用 day<=_V3_LAST_DAY 的每次清空。slope 窗口用 price_slope_window 个 game-day。",
+      "opponent_supply_BUG2_fix": "OpponentTracker 新增按 game-day 的净卖出快照与滑动窗口增量，新增方法 recent_net_sell(p, window_days) 返回最近 window_days 个 game-day 的净卖出增量（区别于累计 _acc）。_acc 累计区间保留给既有消费者（Q53 等）；v3 改读 recent_net_sell，使'dumping'只在对手近窗确实在倾销时成立。",
+      "classification_features": "四个独立布尔特征（可叠加）：dump = recent_net_sell(p, W) >= opp_dump_threshold 且 price_falling；withhold = recent_net_sell(p, W) <= 0（近窗净买/不卖）；price_falling = price_slope < -price_fall_frac；glut = inv_ratio > inv_glut_frac。这些是观测特征，不是动作规则。"
+    },
+    "micro_scenarios_Phase1": "确定性合成市场序列，覆盖四类状态及组合；断言分类器输出预期布尔。场景须包含：opponent 近窗高卖+价格跌(dump)、opponent 近窗净买+价格稳(withhold)、单纯价格跌但对手不出(glut 无关 price_fall)、库存超 glut_frac(glut)、以及无信号 baseline。每个场景给定 (recent_net_sell, price_series, inventory) 构造，断言特征组合正确。这是机制有效性测试，不是胜率门。",
+    "offline_distillation_Phase2": "从真实 episode（两对手）采样 N 个 (state, market) 快照；对每个快照跑三个反事实动作——pause(=当前在田 cap)、base(=production 基线 cap)、v1-push(=v1 固定 cap)——做 2-4 天闭环 rollout vs 冻结 incumbent，标注反事实 winner（own margin 增量）。用浅决策树（depth<=4）从 (recent_net_sell, inv_ratio, price_slope, maturity_ok) 拟合并预测动作；留出快照评估：要求蒸馏映射胜率优于多数基线且优于 base/pause/v1-push，且 CVaR10 不回退。蒸馏出的就是动作映射，不是手调阈值。",
+    "freeze_discipline": "本实验不读 Q55 结果调其阈值；window/阈值（price_slope_window、opp_dump_threshold、inv_glut_frac、glut 窗口 W）作为 SIGNAL 超参在 IMPLEMENTATION 前冻结，但它们定义的是'状态如何观测'，最终动作由 Phase2 蒸馏决定，不手写 dump->expand。若蒸馏失败则 REJECT/ARCHIVE，不调窗口重跑。"
+  },
+  "method": {
+    "type": "signal_layer_fix_then_offline_distillation_then_promotion_gate",
+    "phases": {
+      "phase0_signal_fix": "实现 BUG1/BUG2 修复（planner_day 按日价格历史 + OpponentTracker recent_net_sell）；默认 OFF 的独立层或复用 v3 输入层；不接动作规则。",
+      "phase1_micro_classification": "tools/q56_signal_validation.py：确定性微型场景断言四类状态分类正确；FOUNDATION_PASS 才可进 Phase2。",
+      "phase2_offline_distillation": "采样快照 + 三反事实 2-4 天闭环 rollout + 浅树蒸馏；留出评估要求优于 base/pause/v1-push 且 CVaR10 不回退。",
+      "phase3_promotion_gate": "仅当 Phase2 蒸馏映射在留出集 paired margin 正且安全，才用 BLUEPRINT winrate_gate.py --mode file 跑 vs production 晋级门；否则 REJECT/ARCHIVE。"
+    },
+    "no_promotion_without_phase3": true,
+    "opponents": "同 Q55：弱 af14b0f（外部性检验）+ 强 55475353（margin 检验）；蒸馏采样与 promotion 均加载冻结 artifact。",
+    "seeds": "incumbent 300-363（64 cluster，双座位）；Phase2 采样可降采样到代表子集。",
+    "primary_metric": "Phase2：蒸馏映射 vs base/pause/v1-push 的留出 paired margin 增量 + CVaR10；Phase3：BLUEPRINT STRICTLY_BETTER（W>D、mean>0、min>=0、0 crash、STRICTLY_BETTER）。",
+    "decision_rule": "Phase1 分类不全对 -> 回修信号，不进 Phase2。Phase2 蒸馏映射未优于基线或 tail 回退 -> REJECT/ARCHIVE（不调窗口）。Phase3 过 BLUEPRINT 双门 -> 候选晋级（生产默认仍 OFF，晋级须记录理由）；失败 -> REJECT/ARCHIVE。绝不以 Phase2 描述性结果直接 promote。",
+    "isolated_from_q55": "Q56 替换 Q55 的观测状态与动作产生方式，不继承其阈值或 dump->expand 规则；Q55 保持 REJECTED_IMPLEMENTATION 归档。"
+  },
+  "scope_limit": "Q56 是信号层修复 + 蒸馏实验，不直接晋级；若 Phase3 通过才产生可晋级候选。所有 SIGNAL 超参冻结，禁止按蒸馏结果手调 dump->expand 规则。Phase2 蒸馏映射是可审计的（浅树/查表），不黑箱。",
+  "metrics": {
+    "primary": "Phase2 蒸馏映射留出 paired margin 增量 + CVaR10；Phase3 BLUEPRINT STRICTLY_BETTER",
+    "secondary": "Phase1 四态分类精度；Phase2 蒸馏映射 vs 多数基线胜率",
+    "explicit_non_goal": "不声称跨未见对手泛化；不提供无 Phase3 的 promotion evidence；不默认启用"
+  },
+  "decision_rule": "见 method.decision_rule。Phase1->Phase2->Phase3 阶梯；任一层失败 REJECT/ARCHIVE。SIGNAL 超参冻结，禁手调 dump->expand。",
+  "evidence_chain": [
+    "src/agent/experiments/prereg/option_consumer_v3_adaptive_q55.json (REJECTED_IMPLEMENTATION; BUG1/BUG2 源)",
+    "src/agent/experiments/results/attribution_q53_rebuild/descriptive_decomposition.json",
+    "src/agent/experiments/results/attribution_q54/ablation_decomposition.json",
+    "src/agent/experiments/results/attribution_q55/attribution_q55_decomposition.json",
+    "src/agent/experiments/results/attribution_q55_champion/attribution_q55_decomposition.json"
+  ],
+  "implementation_order": [
+    "1. 提交本 prereg 为独立 commit（在任何实现/运行之前，修复 Q55 的 prereg+impl+result 同 commit 排序不可审计问题）",
+    "2. Phase0：planner_day 按 game-day 采样价格历史（episode-session 作用域、跨日保留跨局重置）；OpponentTracker 加 recent_net_sell(p, W) 近窗增量；默认 OFF",
+    "3. Phase1：tools/q56_signal_validation.py 确定性微型场景，断言 dump/withhold/price-fall/glut 四态分类正确；FOUNDATION_PASS",
+    "4. Phase2：采样快照 + 三反事实 2-4 天闭环 rollout + 浅树蒸馏；留出评估优于 base/pause/v1-push 且 CVaR10 不回退",
+    "5. Phase3（gated）：仅 Phase2 正且安全，跑 winrate_gate.py --mode file vs production；否则 REJECT/ARCHIVE",
+    "6. 提交变更（Phase 结论明确才提交；prereg 状态同步）"
+  ],
+  "command_phase1": "./.venv/bin/python tools/q56_signal_validation.py  (deterministic micro-scenario classification; FOUNDATION_PASS required before Phase2)",
+  "command_phase2": "./.venv/bin/python tools/q56_offline_distillation.py --cache-root src/agent/experiments/results/q56_distill --incumbent-path dist/sub-FERT-PAIR-001-af14b0f.tar.gz --workers 12",
+  "command_phase3_gate": "tools/winrate_gate.py --mode file  (vs production, frozen replay pool; 仅 Phase2 蒸馏映射正且安全)",
+  "workers_note": "Phase2 蒸馏用 --workers 12（按本机物理核数调整，见 Q55 workers_note）；Phase1 为确定性单进程。",
+  "provenance": {
+    "ordering_fix": "本 prereg 作为独立 commit 提交于任何实现/运行之前，以修复 Q55 中 prereg+impl+result 同 commit（492a3a5）导致 git 无法证明排序的问题。后续 Q56 实现/结果 commit 必须晚于本 commit。",
+    "self_attestation": "冻结声明为本文件自证；未来实验继续分离 prereg commit 与 result commit。"
+  },
+  "note": "Q56 是 Q55 REJECTED_IMPLEMENTATION 的直接后续：修观测状态 + 反事实标签，不调 Q55 阈值、不手写 dump->expand。对手条件化 crop controller 架构未被证伪；'expand-on-opponent-dump' 规则被强烈反证且经济方向可疑，故 Q56 用离线反事实蒸馏替代该规则。v1 路线仍存活但无正式 W/D/L 晋级证据。"
+}
