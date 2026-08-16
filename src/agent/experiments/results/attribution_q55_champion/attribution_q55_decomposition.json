@@ -1,0 +1,59 @@
+{
+  "schema_version": "q55-trace-v1",
+  "causal_claim": true,
+  "causal_scope": "fixed opponent only; v3 opponent-conditioned so weak-vs-strong is the intended test",
+  "scope_limit": "Phase A: 3-arm offline attribution of option_consumer v3 against a FIXED opponent (weak af14b0f AND strong champion 55475353). Causal claim is scoped to each fixed opponent (per Q53 6-point #1, leakage magnitude does not generalize across opponent strength) -- but v3's whole design is opponent-conditioned, so the weak-vs-strong contrast is the intended test, not a generalization violation. NO promotion from Phase A alone; Phase B (tools/winrate_gate.py) is required and is gated on Phase A passing.",
+  "n_clusters": 64,
+  "arms": {
+    "control": {
+      "desc": "all option_consumer layers OFF (production baseline)",
+      "n": 128,
+      "mean_own_cash": 85408.765625,
+      "mean_opp_cash": 82621.8671875,
+      "mean_own_margin": 2786.8984375
+    },
+    "v1_crop_push": {
+      "desc": "option_consumer ON (fixed crop-cap push; mirror Q54 v1_full) -- v3's baseline",
+      "n": 128,
+      "mean_own_cash": 84966.6796875,
+      "mean_opp_cash": 81329.9453125,
+      "mean_own_margin": 3636.734375
+    },
+    "v3_adaptive": {
+      "desc": "option_consumer_v3 ON (opponent-conditioned dynamic crop caps + v1 land/hands push) -- tested candidate",
+      "n": 128,
+      "mean_own_cash": 78772.265625,
+      "mean_opp_cash": 88484.078125,
+      "mean_own_margin": -9711.8125
+    }
+  },
+  "paired_delta_vs_control": {
+    "v1_crop_push": {
+      "own_cash": -442.0859375,
+      "opp_cash": -1291.921875,
+      "own_margin": 849.8359375
+    },
+    "v3_adaptive": {
+      "own_cash": -6636.5,
+      "opp_cash": 5862.2109375,
+      "own_margin": -12498.7109375
+    }
+  },
+  "missing_pairs": [],
+  "missing_count": 0,
+  "phase_a_verdict_hints": {
+    "C1_preserve_margin_vs_v1": {
+      "v1_margin_delta": 849.8359375,
+      "v3_margin_delta": -12498.7109375,
+      "note": "C1 met if v3_margin_delta >= v1_margin_delta (within CI); this is the STRONG-opponent run"
+    },
+    "C2_no_weak_opp_externality": {
+      "v3_opp_cash_delta": 5862.2109375,
+      "note": "C2 met if v3_opp_cash_delta <= 0 (no positive cash externality to weak opponent)"
+    },
+    "C3_positive_vs_production": {
+      "v3_margin_delta": -12498.7109375,
+      "note": "C3 met if v3_margin_delta > 0 (still positive vs production)"
+    }
+  }
+}

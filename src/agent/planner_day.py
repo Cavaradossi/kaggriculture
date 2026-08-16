@@ -296,6 +296,68 @@ def _opponent_net_sell(opp_intervals, product):
         return 0.0
 
 
+# --- option_consumer_v3 (P2 opponent-conditioned ADAPTIVE crop-cap push) -----
+# v3 raises the crop cap toward the v1 push level ONLY when the opponent is
+# actively supplying that crop (exploitable competition) AND the shared market
+# can still absorb more supply (not glutted, price not crashing) AND the crop
+# can still mature and sell before season end. Otherwise it holds the cap at the
+# current standing units (maintain existing crops, start no new cohort). This is
+# the opposite of v1's unconditional fixed push: v1 over-produced even against
+# weak opponents, which turned the shared-market glut into a +637 cash externality
+# for the weak opponent (Q54). v3 conditions expansion on opponent strength, so it
+# keeps the +1699 margin vs the strong champion while removing the weak-opponent
+# externality. See prereg option_consumer_v3_adaptive_q55.json (algorithm FROZEN).
+_V3_PRICE_HIST = {}        # crop -> list of (day, price) for trailing slope
+_V3_LAST_DAY = None
+
+
+def _v3_record_prices(crops, prices, day):
+    """Append this turn's per-crop price to the trailing history.
+
+    Episode-safe: a day rollback (a new episode starts at day 0) resets the
+    history so one episode never leaks its slope into the next.
+    """
+    global _V3_PRICE_HIST, _V3_LAST_DAY
+    if _V3_LAST_DAY is not None and day <= _V3_LAST_DAY:
+        _V3_PRICE_HIST = {}
+    _V3_LAST_DAY = day
+    for c in crops:
+        p = prices.get(c) if isinstance(prices, dict) else None
+        if p is None:
+            continue
+        try:
+            p = float(p)
+        except (TypeError, ValueError):
+            continue
+        hist = _V3_PRICE_HIST.setdefault(c, [])
+        hist.append((day, p))
+        if len(hist) > 24:
+            del hist[:len(hist) - 24]
+
+
+def _v3_price_slope(crops, window):
+    """Trailing price slope per crop: (price_now - price_window_days_ago)/ref.
+
+    Returns 0.0 when there is not enough history (no false pause on cold start).
+    """
+    out = {}
+    for c in crops:
+        hist = _V3_PRICE_HIST.get(c, [])
+        if len(hist) < 2:
+            out[c] = 0.0
+            continue
+        cur_day, cur_price = hist[-1]
+        ref = None
+        for d, p in hist:
+            if d <= cur_day - window:
+                ref = p
+        if ref is None or ref <= 0:
+            out[c] = 0.0
+        else:
+            out[c] = (cur_price - ref) / ref
+    return out
+
+
 def _cohort_commitment_allowed(state, crop, opp_intervals, params):
     """Whether one more daily crop cohort can clear before its deadline."""
     if state.day > _plant_deadline(crop):
@@ -942,6 +1004,142 @@ def _apply_option_consumer_v2(state, buy_land_target, hire_count, plant_caps):
     )
 
 
+# --- option_consumer_v3 (P2 opponent-conditioned ADAPTIVE crop-cap push) -----
+# Reuses v1's land/hands push (when triggered) but replaces the fixed crop caps
+# with dynamic, opponent-conditioned caps. The algorithm is FROZEN (prereg Q55):
+# expand toward v1 caps only when the opponent is actively supplying that crop
+# (exploitable competition) AND the shared market can absorb more AND the crop
+# can still mature; otherwise hold at current standing units (maintain existing).
+def _option_consumer_v3_state(state, buy_land_target, hire_count, plant_caps,
+                              opp_intervals=None, market=None):
+    if not _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_V3):
+        return None
+    params = _strategy.params(_strategy.L_OPTION_CONSUMER_V3)
+    try:
+        min_day = int(params.get("min_day", 9))
+        max_day = int(params.get("max_day", 18))
+        min_cash_after_land = float(params.get("min_cash_after_land", 900))
+        min_herd = int(params.get("min_herd", 8))
+        min_crop_units = int(params.get("min_crop_units", 32))
+        max_paid_land = max(0, min(3, int(params.get("max_paid_land", 2))))
+        target_hands = max(0, min(HANDS_PER_DAY, int(params.get("target_hands", 10))))
+        opp_dump_threshold = float(params.get("opp_dump_threshold", 6))
+        inv_glut_frac = float(params.get("inv_glut_frac", 1.5))
+        price_fall_frac = float(params.get("price_fall_frac", 0.05))
+        min_mature_days = int(params.get("min_mature_days", 6))
+        price_slope_window = int(params.get("price_slope_window", 6))
+    except (TypeError, ValueError):
+        return None
+    day = int(state.day)
+    paid_land = _paid_land_count(state)
+    herd = len(state.animal_structures())
+    crop_units = sum(state.crop_count(crop) for crop in CROPS)
+    shed_used = sum(max(0, int(state.shed().get(product, 0) or 0))
+                    for product in PRODUCTS)
+    next_land_price = LAND_PRICES[paid_land] if paid_land < len(LAND_PRICES) else None
+    land_feasible = (
+        next_land_price is not None
+        and paid_land < max_paid_land
+        and state.money() >= next_land_price + min_cash_after_land
+    )
+    production_feasible = (
+        crop_units >= min_crop_units
+        and shed_used <= 80
+        and herd >= min_herd
+        and day <= max_day
+    )
+    triggered = (
+        min_day <= day <= max_day
+        and production_feasible
+        and (land_feasible or paid_land >= max_paid_land)
+    )
+    crops = ["WHEAT", "STRAWBERRY", "MELON", "CARROT", "TOMATO"]
+    # --- signals ---
+    mkt = market if isinstance(market, dict) else {}
+    prices = mkt.get("prices") if isinstance(mkt.get("prices"), dict) else {}
+    inv = mkt.get("inventory") if isinstance(mkt.get("inventory"), dict) else {}
+    _v3_record_prices(crops, prices, day)
+    slope = _v3_price_slope(crops, price_slope_window)
+    opp_pressure = {c: _opponent_net_sell(opp_intervals, c) for c in crops}
+    I0 = 10000.0
+    inv_ratio = {}
+    for c in crops:
+        try:
+            iv = float(inv.get(c, I0))
+        except (TypeError, ValueError):
+            iv = I0
+        inv_ratio[c] = iv / I0
+    base_cap = {
+        "WHEAT": int(params.get("base_wheat", 50)),
+        "STRAWBERRY": int(params.get("base_strawberry", 34)),
+        "MELON": int(params.get("base_melon", 15)),
+        "CARROT": int(params.get("base_carrot", 8)),
+        "TOMATO": int(params.get("base_tomato", 0)),
+    }
+    v1_cap = {
+        "WHEAT": int(params.get("v1_wheat", 56)),
+        "STRAWBERRY": int(params.get("v1_strawberry", 40)),
+        "MELON": int(params.get("v1_melon", 10)),
+        "CARROT": int(params.get("v1_carrot", 8)),
+        "TOMATO": int(params.get("v1_tomato", 0)),
+    }
+    adjusted = dict(plant_caps)
+    maturity_ok = (max_day - day) >= min_mature_days
+    cap_decision = {}
+    for c in crops:
+        dumping = opp_pressure[c] >= opp_dump_threshold
+        glutted = inv_ratio[c] > inv_glut_frac
+        falling = slope.get(c, 0.0) < -price_fall_frac
+        if dumping and (not glutted) and (not falling) and maturity_ok:
+            cap = v1_cap[c]                 # EXPAND: exploit active opponent competition
+            decision = "expand"
+        elif (not dumping) or glutted or falling:
+            cap = state.crop_count(c)      # PAUSE new cohort: maintain existing crops
+            decision = "pause_maintain"
+        else:
+            cap = base_cap[c]               # NEUTRAL: production baseline
+            decision = "neutral"
+        cap = max(0, min(int(cap), v1_cap[c]))   # liquidation guard (mirror v2)
+        adjusted[c] = cap
+        cap_decision[c] = decision
+    target_land = max(int(buy_land_target), min(max_paid_land, paid_land + 1))
+    if not land_feasible:
+        target_land = max(int(buy_land_target), paid_land)
+    return {
+        "triggered": triggered,
+        "day": day,
+        "adjusted_crop_caps": dict(adjusted),
+        "cap_decision": cap_decision,
+        "opp_pressure": opp_pressure,
+        "inv_ratio": inv_ratio,
+        "price_slope": slope,
+        "maturity_ok": maturity_ok,
+        "target_paid_land": target_land,
+        "target_hands": target_hands,
+        "base_crop_caps": dict(base_cap),
+        "v1_crop_caps": dict(v1_cap),
+        "land_feasible": land_feasible,
+        "production_feasible": production_feasible,
+    }
+
+
+def _apply_option_consumer_v3(state, buy_land_target, hire_count, plant_caps,
+                              opp_intervals=None, market=None):
+    option_state = _option_consumer_v3_state(
+        state, buy_land_target, hire_count, plant_caps,
+        opp_intervals=opp_intervals, market=market)
+    if not option_state or not option_state["triggered"]:
+        # Null transform: identical to v1-OFF / maintain. No behavior change.
+        return buy_land_target, hire_count, plant_caps, option_state
+    adjusted = option_state["adjusted_crop_caps"]
+    return (
+        max(int(buy_land_target), int(option_state["target_paid_land"])),
+        max(int(hire_count), int(option_state["target_hands"])),
+        adjusted,
+        option_state,
+    )
+
+
 def _herd_feed_oracle_state(state, plant_caps):
     if not _strategy.is_enabled(_strategy.L_HERD_FEED_ORACLE):
         return None
@@ -1077,7 +1275,7 @@ def _phase_name(day):
     return "liquidation"
 
 
-def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
+def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market=None):
     bootstrap = (state.step == 0)
     acfg = _load_animal_cfg()
     bootstrap_animals = bool(acfg.get("enable")) and (
@@ -1231,6 +1429,11 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
     buy_land_target, hire_count, plant_caps, option_consumer_v2_state = (
         _apply_option_consumer_v2(state, buy_land_target, hire_count, plant_caps)
     )
+    buy_land_target, hire_count, plant_caps, option_consumer_v3_state = (
+        _apply_option_consumer_v3(
+            state, buy_land_target, hire_count, plant_caps,
+            opp_intervals=opp_intervals, market=market)
+    )
     plant_caps, plant_priority, seed_priority, herd_feed_oracle_state = (
         _apply_herd_feed_oracle(
             state, plant_caps, plant_priority, seed_priority
@@ -1350,6 +1553,8 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None):
         "option_consumer_state": option_consumer_state,
         "option_consumer_v2": _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_V2),
         "option_consumer_v2_state": option_consumer_v2_state,
+        "option_consumer_v3": _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_V3),
+        "option_consumer_v3_state": option_consumer_v3_state,
         "herd_feed_oracle": _strategy.is_enabled(_strategy.L_HERD_FEED_ORACLE),
         "herd_feed_oracle_state": herd_feed_oracle_state,
         "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),

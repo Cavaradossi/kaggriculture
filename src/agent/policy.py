@@ -181,7 +181,8 @@ def _compose(observation, state, session):
         if needs_replan:
             plan = decide(state,
                           allow_rescore=ctl.stage_on(degrade.STAGE_CANDIDATE_RESCORE),
-                          opp_intervals=opp_intervals)
+                          opp_intervals=opp_intervals,
+                          market=observation.get("market"))
             session.plan = plan
             session.plan_day = state.day
             session.plan_quadrants = current_quads

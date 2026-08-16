@@ -49,6 +49,7 @@ L_SUPPLY_AWARE_MACRO = "supply_aware_macro"  # macro: day9-11 visible MELON pres
 L_PRESSURE_EXEC_MACRO = "pressure_exec_macro"  # macro: visible pressure plus self executable harvest/sell chain
 L_OPTION_CONSUMER = "option_consumer"  # macro: P2 day-boundary coupled option consumer
 L_OPTION_CONSUMER_V2 = "option_consumer_v2"  # macro: P2 repair lane -- v1 push + mechanistic joint-risk fallback to maintain
+L_OPTION_CONSUMER_V3 = "option_consumer_v3"  # macro: P2 opponent-conditioned ADAPTIVE crop-cap push (v3): expand only when opponent is actively supplying (exploitable competition) AND market can absorb; otherwise maintain existing crops. Decouples v1's fixed push from a dynamic, observable, opponent-conditioned production commitment. REJECTED_PHASE_A 2026-08-16: 64-seed paired gate failed C1/C2/C3 -- frozen 'expand-on-dump' over-produced into falling markets vs BOTH opponents (strong: opp cash +5862 vs v1's -1292, own -6637; weak: opp cash +607, own -8412). Layer stays default-OFF; no tuning (freeze discipline); archive with cooldown like option_consumer_v2. See prereg option_consumer_v3_adaptive_q55.json.
 L_HERD_FEED_ORACLE = "herd_feed_oracle"  # macro: joint feed reserve and herd retention oracle
 L_RESOURCE_ORACLE = "resource_oracle"  # legacy Q48 static coarse-posture surrogate; rejected/default OFF
 L_BACKLOG_CREW = "backlog_crew"        # macro: raise crew target when same-day maintenance backlog exceeds capacity
@@ -75,6 +76,7 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
               L_MARKET_COMMITMENT_GUARD, L_SUPPLY_AWARE_MACRO,
               L_PRESSURE_EXEC_MACRO,               L_OPTION_CONSUMER, L_OPTION_CONSUMER_V2,
+              L_OPTION_CONSUMER_V3,
               L_HERD_FEED_ORACLE, L_RESOURCE_ORACLE,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE)
@@ -99,6 +101,7 @@ DEFAULTS = {
     L_PRESSURE_EXEC_MACRO: False,
     L_OPTION_CONSUMER: False,
     L_OPTION_CONSUMER_V2: False,
+    L_OPTION_CONSUMER_V3: False,
     L_HERD_FEED_ORACLE: False,
     L_RESOURCE_ORACLE: False,
     L_BACKLOG_CREW: False,
@@ -277,6 +280,32 @@ PARAM_DEFAULTS = {
         # Defaults to 16 (the observed v1 push magnitude) so the fallback's
         # safety comes from the cash/shed/cow checks, not a blind cap.
         "crop_push_headroom": 16,
+    },
+    L_OPTION_CONSUMER_V3: {
+        # v3 REPLACES v1's fixed crop-cap push with a dynamic, opponent-conditioned
+        # cap. It keeps v1's land/hands push (when triggered) but computes each
+        # crop's cap at decision time from opponent flow + shared-market signals.
+        # All thresholds below are FROZEN (prereg Q55): no post-hoc tuning.
+        "min_day": 9,
+        "max_day": 18,
+        "min_cash_after_land": 900,
+        "min_herd": 8,
+        "min_crop_units": 32,
+        "max_paid_land": 2,
+        "target_hands": 10,
+        # base (production) caps -- floor
+        "base_wheat": 50, "base_strawberry": 34, "base_melon": 15,
+        "base_carrot": 8, "base_tomato": 0,
+        # v1 push upper bounds -- ceiling when expanding
+        "v1_wheat": 56, "v1_strawberry": 40, "v1_melon": 10,
+        "v1_carrot": 8, "v1_tomato": 0,
+        # signal thresholds (FROZEN -- not tuned on results)
+        "opp_dump_threshold": 6,     # opponent net SELL midpoint/crop above which competition is exploitable
+        "inv_glut_frac": 1.5,        # shared-market inventory > 1.5*I0 => glutted (I0=10000)
+        "price_fall_frac": 0.05,     # trailing price drop > 5% => price falling
+        "min_mature_days": 6,        # crop needs >=6 days to mature+sell before season end
+        "price_slope_window": 6,     # trailing days for price slope
+        "min_liquidation_days": 8,   # liquidation guard (mirror v2)
     },
     L_HERD_FEED_ORACLE: {
         "min_day": 10,
