@@ -246,8 +246,22 @@ def _run_job(role, spec, label, opponent, seeds, out_dir):
                 rec["error"] = traceback.format_exc()[-400:]
             append_game(out_dir, rec)
             ran += 1
-    if hasattr(opp, "close"):
-        opp.close()
+    # Surface a silently-dead incumbent subprocess. Its pipe would otherwise
+    # break during opp.close() and mask the real failure (and crash the worker,
+    # since the parent pipe send in _job_entry can then also break -> a confusing
+    # BrokenPipe instead of the true error). If the subprocess died mid-job its
+    # last game error (if any) is already recorded in this JSONL.
+    _inc = getattr(opp, "_process", None)
+    if _inc is not None and not _inc.is_alive():
+        print("  [incumbent] subprocess exited mid-job (exitcode=%s) for %s/%s; "
+              "last game error (if any) is in %s"
+              % (_inc.exitcode, role, opponent, out_dir), flush=True)
+    try:
+        if hasattr(opp, "close"):
+            opp.close()
+    except (BrokenPipeError, OSError, EOFError) as _ce:
+        print("  [incumbent] close() pipe already broken (subprocess gone): %s"
+              % _ce, flush=True)
     return ran
 
 
@@ -256,10 +270,20 @@ def _job_entry(job, out_dir, conn=None):
     try:
         ran = _run_job(role, spec, label, opponent, seeds, out_dir)
         if conn is not None:
-            conn.send(("ok", opponent, role, ran))
+            try:
+                conn.send(("ok", opponent, role, ran))
+            except (BrokenPipeError, OSError, EOFError):
+                pass
     except BaseException:
+        tb = traceback.format_exc()[-900:]
+        # Print the true worker-side exception loudly so it is never masked by a
+        # BrokenPipe from the (possibly dead) parent pipe.
+        print("  WORKER EXCEPTION %s/%s:\n%s" % (role, opponent, tb), flush=True)
         if conn is not None:
-            conn.send(("err", opponent, role, traceback.format_exc()[-600:]))
+            try:
+                conn.send(("err", opponent, role, tb))
+            except (BrokenPipeError, OSError, EOFError):
+                pass
 
 
 def run_jobs(jobs, out_dir_for, workers, max_stall_seconds=180):
