@@ -165,6 +165,15 @@ class OpponentTracker:
         self._acc = {p: {"buy": 0, "sell": 0} for p in TRACKED}
         self._conserved = {p: False for p in TRACKED}   # inventory signal live
         self._sell_blind = {p: False for p in TRACKED}  # floor hit -> sells hidden
+        # --- Q56 signal-layer fix (BUG2 from Q55): recent-window opponent supply.
+        # _acc is season-cumulative (Q55 used this as 'dumping' -> latched on).
+        # _recent holds per-game-day net-sell buckets so recent_net_sell(p, W)
+        # returns the LAST W game-days' net sell, not the whole game. Additive;
+        # _acc is unchanged for existing consumers. See prereg
+        # option_consumer_signal_layer_fix_q56.json.
+        self._cur_day = None
+        self._day_net = {p: 0.0 for p in TRACKED}
+        self._recent = {p: [] for p in TRACKED}         # list of (day, net_sell)
 
     def start_new_window(self):
         """Begin a fresh accumulation window (e.g. a new day) WITHOUT dropping
@@ -200,6 +209,25 @@ class OpponentTracker:
         dm = (money - self._prev_money) if self._prev_money is not None else 0.0
         inv = _inventory_of(market)
 
+        # --- Q56: flush per-game-day net-sell buckets on day change ---
+        # step is day*TURNS_PER_DAY + hour; bucket opp_net by game-day so
+        # recent_net_sell(p, W) sees only the last W days, not the whole game
+        # (fixes Q55 BUG2 where 'dumping' latched on from cumulative _acc).
+        if step is not None:
+            _day = step // TURNS_PER_DAY
+            if self._cur_day is None:
+                self._cur_day = _day
+            elif _day != self._cur_day:
+                if _day < self._cur_day:
+                    self._recent = {p: [] for p in TRACKED}  # new episode
+                for p in TRACKED:
+                    if self._day_net[p] != 0.0:
+                        self._recent[p].append((self._cur_day, self._day_net[p]))
+                        if len(self._recent[p]) > 60:
+                            del self._recent[p][:len(self._recent[p]) - 60]
+                self._cur_day = _day
+                self._day_net = {p: 0.0 for p in TRACKED}
+
         # --- conservation step: attribute the observed inventory delta ---
         if inv is not None and self._prev_inv is not None and self._pending is not None:
             own_net, shops, prev_step = self._pending
@@ -222,6 +250,7 @@ class OpponentTracker:
                     self._acc[p]["sell"] += opp_net
                 elif opp_net < 0:
                     self._acc[p]["buy"] += -opp_net
+                self._day_net[p] += opp_net          # Q56 recent-window bucket
                 self._conserved[p] = True
 
         # --- publish intervals ---
@@ -273,6 +302,27 @@ class OpponentTracker:
                 env_version=ENV_VERSION, source_hash=SOURCE_HASH,
             )
         return out
+
+    def recent_net_sell(self, p, window_days=1):
+        """Net sell of product `p` over the last `window_days` game-days.
+
+        Q56 signal-layer fix (BUG2): returns a RECENT increment, NOT the
+        season-cumulative _acc. Positive => opponent net-sold (dumping-ish);
+        negative => opponent net-bought (withholding-ish). The in-progress
+        current day lives in `_day_net` (the MOST recent day); `_recent` holds
+        completed prior days. So the window is: current day + the last
+        (window_days-1) completed days. Returns 0.0 if `p` untracked.
+        """
+        if p not in self._recent:
+            return 0.0
+        completed = self._recent[p]  # oldest -> newest
+        if window_days == 1:
+            completed = []  # current day only
+        elif window_days and window_days > 1:
+            completed = completed[-(window_days - 1):]  # last (W-1) completed days
+        total = sum(net for (_d, net) in completed)
+        total += self._day_net.get(p, 0.0)  # current (in-progress) day
+        return float(total)
 
     def confidence(self):
         """Per-product read confidence in [0, 1] for the live consumer.

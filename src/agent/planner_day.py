@@ -307,36 +307,48 @@ def _opponent_net_sell(opp_intervals, product):
 # for the weak opponent (Q54). v3 conditions expansion on opponent strength, so it
 # keeps the +1699 margin vs the strong champion while removing the weak-opponent
 # externality. See prereg option_consumer_v3_adaptive_q55.json (algorithm FROZEN).
-_V3_PRICE_HIST = {}        # crop -> list of (day, price) for trailing slope
-_V3_LAST_DAY = None
+# --- Q56 signal-layer fix (BUG1 from Q55): price history sampled ONCE per
+# game-day, retained across days within an episode, reset across episodes. The
+# old version reset on every repeated-day turn (day <= _V3_LAST_DAY) so slope
+# was always ~0 and the price-fall guardrail never fired. See prereg
+# option_consumer_signal_layer_fix_q56.json.
+_V3_PRICE_HIST = {}        # crop -> list of (day, price), one point per game-day
+_V3_LAST_RECORDED_DAY = None
 
 
 def _v3_record_prices(crops, prices, day):
-    """Append this turn's per-crop price to the trailing history.
+    """Append ONE price point per game-day to the trailing history.
 
-    Episode-safe: a day rollback (a new episode starts at day 0) resets the
-    history so one episode never leaks its slope into the next.
+    `day` is the game-day (state.day == step // TURNS_PER_DAY), constant across
+    the 24 turns of a day. We record only when `day` strictly increases, so the
+    history holds exactly one sample per game-day (not one per turn). A day
+    rollback (day < last recorded) means a new episode started -> reset so one
+    episode never leaks its slope into the next.
     """
-    global _V3_PRICE_HIST, _V3_LAST_DAY
-    if _V3_LAST_DAY is not None and day <= _V3_LAST_DAY:
-        _V3_PRICE_HIST = {}
-    _V3_LAST_DAY = day
-    for c in crops:
-        p = prices.get(c) if isinstance(prices, dict) else None
-        if p is None:
-            continue
-        try:
-            p = float(p)
-        except (TypeError, ValueError):
-            continue
-        hist = _V3_PRICE_HIST.setdefault(c, [])
-        hist.append((day, p))
-        if len(hist) > 24:
-            del hist[:len(hist) - 24]
+    global _V3_PRICE_HIST, _V3_LAST_RECORDED_DAY
+    new_episode = (_V3_LAST_RECORDED_DAY is not None and day < _V3_LAST_RECORDED_DAY)
+    if new_episode:
+        _V3_PRICE_HIST = {}  # new episode started
+    if _V3_LAST_RECORDED_DAY is None or new_episode or day > _V3_LAST_RECORDED_DAY:
+        # first call, a day rollback (new episode), or a strictly-greater day:
+        # record exactly one sample for this game-day.
+        _V3_LAST_RECORDED_DAY = day
+        for c in crops:
+            p = prices.get(c) if isinstance(prices, dict) else None
+            if p is None:
+                continue
+            try:
+                p = float(p)
+            except (TypeError, ValueError):
+                continue
+            hist = _V3_PRICE_HIST.setdefault(c, [])
+            hist.append((day, p))
+            if len(hist) > 24:
+                del hist[:len(hist) - 24]
 
 
 def _v3_price_slope(crops, window):
-    """Trailing price slope per crop: (price_now - price_window_days_ago)/ref.
+    """Trailing price slope per crop over `window` GAME-DAYS: (now - window_ago)/ref.
 
     Returns 0.0 when there is not enough history (no false pause on cold start).
     """
@@ -356,6 +368,25 @@ def _v3_price_slope(crops, window):
         else:
             out[c] = (cur_price - ref) / ref
     return out
+
+
+def _q56_classify_state(recent_net_sell, price_slope, inv_ratio,
+                        opp_dump_threshold, price_fall_frac, inv_glut_frac):
+    """Pure 4-state classifier for the opponent-conditioned crop controller.
+
+    Q56 (Phase1): takes already-corrected signals (recent-window opponent net
+    sell + game-day price slope + inventory ratio) and returns the four
+    independent boolean market features. This is the SAME function used by the
+    deterministic micro-scenario harness and (later) by the distilled controller,
+    so Phase1 validates exactly what Phase2/Phase3 consume. No action rule here.
+    """
+    price_falling = price_slope < -price_fall_frac
+    return {
+        "dump": recent_net_sell >= opp_dump_threshold and price_falling,
+        "withhold": recent_net_sell <= 0.0,
+        "price_falling": price_falling,
+        "glut": inv_ratio > inv_glut_frac,
+    }
 
 
 def _cohort_commitment_allowed(state, crop, opp_intervals, params):
