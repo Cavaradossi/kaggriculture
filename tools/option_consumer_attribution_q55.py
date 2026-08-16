@@ -302,13 +302,46 @@ def _read_summary(cache_root, arm, seed, seat):
         return None
 
 
-def aggregate(cache_root, seeds, seats):
+def _boot_ci(values, n=2000, seed=12345):
+    """Percentile bootstrap 95% CI for the mean. Returns (lo, hi) or None.
+
+    The prereg claimed Wilson/CI; for continuous margin/cash deltas a
+    percentile bootstrap over the per-cluster values is the honest analog
+    (Wilson applies to the win-rate PROPORTIONS evaluated in Phase B).
+    """
+    import random
+    if not values:
+        return None
+    vals = list(values)
+    m = len(vals)
+    if m < 2:
+        return (vals[0], vals[0])
+    rng = random.Random(seed)
+    acc = sorted(sum(rng.choice(vals) for _ in range(m)) / m for _ in range(n))
+    lo = acc[int(0.025 * (n - 1))]
+    hi = acc[int(0.975 * (n - 1))]
+    return (lo, hi)
+
+
+def _infer_opponent(cache_root):
+    base = os.path.basename(cache_root or "")
+    if "champion" in base or "55475353" in base or "6ad08fe" in base:
+        return "strong_55475353"
+    if "af14b0f" in base or "weak" in base or "FERT" in base or base.startswith("attribution_q55"):
+        return "weak_af14b0f"
+    return "unknown"
+
+
+def aggregate(cache_root, seeds, seats, opponent_label=None):
     """Fold all arm traces into per-arm paired deltas vs control.
 
-    Emits the Phase A quantities needed for C1/C2/C3:
-      * paired_delta_vs_control[arm] = (own_cash, opp_cash, margin) delta vs control
-      * C1/C2/C3 quick verdicts (informational; the decision rule is in the prereg).
+    Emits the Phase A quantities needed for C1/C2/C3, with bootstrap 95% CIs
+    on every per-arm mean and every paired delta (the prereg claimed
+    Wilson/CI; for continuous margin/cash deltas the percentile bootstrap over
+    the 128 paired clusters is the correct analog -- Wilson is for the Phase B
+    win-rate proportions).
     """
+    opponent = opponent_label or _infer_opponent(cache_root)
     arms = ARM_ORDER
     by_arm = {a: [] for a in arms}
     missing = []
@@ -330,14 +363,18 @@ def aggregate(cache_root, seeds, seats):
     def _mean(vals, key):
         return sum(v[key] for v in vals) / len(vals) if vals else None
 
-    def _paired(arm_rows, ref_rows, key):
+    def _paired_list(arm_rows, ref_rows, key):
         ref_map = {(r["seed"], r["seat"]): r for r in ref_rows}
-        ds = [a[key] - ref_map[(a["seed"], a["seat"])][key]
-              for a in arm_rows if (a["seed"], a["seat"]) in ref_map]
+        return [a[key] - ref_map[(a["seed"], a["seat"])][key]
+                for a in arm_rows if (a["seed"], a["seat"]) in ref_map]
+
+    def _paired(arm_rows, ref_rows, key):
+        ds = _paired_list(arm_rows, ref_rows, key)
         return (sum(ds) / len(ds)) if ds else None
 
     out = {
         "schema_version": SCHEMA_VERSION,
+        "opponent": opponent,
         "causal_claim": True,
         "causal_scope": "fixed opponent only; v3 opponent-conditioned so weak-vs-strong is the intended test",
         "scope_limit": SCOPE_LIMIT,
@@ -355,14 +392,23 @@ def aggregate(cache_root, seeds, seats):
             "mean_own_cash": _mean(rows, "own_cash"),
             "mean_opp_cash": _mean(rows, "opp_cash"),
             "mean_own_margin": _mean(rows, "own_margin"),
+            "ci_own_cash": _boot_ci([v["own_cash"] for v in rows]),
+            "ci_opp_cash": _boot_ci([v["opp_cash"] for v in rows]),
+            "ci_own_margin": _boot_ci([v["own_margin"] for v in rows]),
         }
         if a != "control" and ctrl:
+            ds_own = _paired_list(rows, ctrl, "own_cash")
+            ds_opp = _paired_list(rows, ctrl, "opp_cash")
+            ds_margin = _paired_list(rows, ctrl, "own_margin")
             out["paired_delta_vs_control"][a] = {
                 "own_cash": _paired(rows, ctrl, "own_cash"),
                 "opp_cash": _paired(rows, ctrl, "opp_cash"),
                 "own_margin": _paired(rows, ctrl, "own_margin"),
+                "ci_own_cash": _boot_ci(ds_own),
+                "ci_opp_cash": _boot_ci(ds_opp),
+                "ci_own_margin": _boot_ci(ds_margin),
             }
-    # Phase A verdict hints (informational; authoritative rule is in prereg Q55)
+    # Phase A verdict hints (informational; authoritative rule is in the prereg)
     def _v(d, k):
         return d.get(k) if isinstance(d, dict) else None
     v1 = out["paired_delta_vs_control"].get("v1_crop_push", {})
@@ -370,16 +416,20 @@ def aggregate(cache_root, seeds, seats):
     out["phase_a_verdict_hints"] = {
         "C1_preserve_margin_vs_v1": {
             "v1_margin_delta": _v(v1, "own_margin"),
+            "v1_margin_delta_ci": _v(v1, "ci_own_margin"),
             "v3_margin_delta": _v(v3, "own_margin"),
-            "note": "C1 met if v3_margin_delta >= v1_margin_delta (within CI); this is the STRONG-opponent run",
+            "v3_margin_delta_ci": _v(v3, "ci_own_margin"),
+            "note": "C1 met if v3_margin_delta >= v1_margin_delta within CI. opponent=%s" % opponent,
         },
         "C2_no_weak_opp_externality": {
             "v3_opp_cash_delta": _v(v3, "opp_cash"),
-            "note": "C2 met if v3_opp_cash_delta <= 0 (no positive cash externality to weak opponent)",
+            "v3_opp_cash_delta_ci": _v(v3, "ci_opp_cash"),
+            "note": "C2 met if v3_opp_cash_delta <= 0 (no positive cash externality to weak opponent). opponent=%s" % opponent,
         },
         "C3_positive_vs_production": {
             "v3_margin_delta": _v(v3, "own_margin"),
-            "note": "C3 met if v3_margin_delta > 0 (still positive vs production)",
+            "v3_margin_delta_ci": _v(v3, "ci_own_margin"),
+            "note": "C3 met if v3_margin_delta > 0 (still positive vs production). opponent=%s" % opponent,
         },
     }
     return out
@@ -479,6 +529,9 @@ def main():
     ap.add_argument("--smoke", action="store_true",
                     help="single seed 300 seat 0, all 3 arms, all snapshots")
     ap.add_argument("--aggregate-only", action="store_true")
+    ap.add_argument("--opponent", default=None, choices=["weak", "strong"],
+                    help="label for the fixed opponent in the decomposition (optional; "
+                         "inferred from --cache-root basename if omitted)")
     args = ap.parse_args()
 
     global INCUMBENT_ARTIFACT
@@ -504,7 +557,8 @@ def main():
         return 0 if rep["pass"] else 1
 
     if args.aggregate_only:
-        res = aggregate(args.cache_root, seeds, seats)
+        opp = {"weak": "weak_af14b0f", "strong": "strong_55475353"}.get(args.opponent)
+        res = aggregate(args.cache_root, seeds, seats, opponent_label=opp)
         out = os.path.join(args.cache_root, "attribution_q55_decomposition.json")
         with open(out, "w") as fh:
             json.dump(res, fh, indent=2)
