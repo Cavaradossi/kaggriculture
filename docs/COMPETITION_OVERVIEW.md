@@ -90,9 +90,7 @@ Evaluation 页面没有公开 rating 的数值初始值、内部更新系数、`
 终评聚合模型，不等于已公开的实时 ladder 更新公式。当前没有公开接口提供完整
 rating 历史、置信度或配对权重，因此只能用胜负、对手分层和 replay 做近似分析。
 
-截至 2026-08-11 的 CLI 动态快照中，`55422258` 约为 676.2，`55413748` 约为
-619.8，`55405320` 约为 469.0，`55397849` 约为 198.9；这些值会重算，
-仅用于记录时间点，不能视为单调收益或稳定排名。
+具体 submission 分数、排名和 latest-two 状态属于动态观测，不在本文维护；实际操作前通过 CLI 查询，并将真实上传记录写入 `SUBMISSIONS.md`。
 
 ## 4. 世界、单位与资源
 
@@ -214,7 +212,7 @@ log(x) = ln(1 + x)
 
 官方特别指出，base > 100 的 premium resources（strawberry、melon、milk、wool）使用 `above_target > 1`，轻微过剩就可能跌至 1，因此分批、捆绑和销售择时对它们比对主粮更重要。
 
-> **策略注释（2026-08-11）**：strawberry 的 `above_target=1.60`（极浅，约 62 单位即触地板）要求「少量 + 滴卖 + 择时」，但 1.32.6 城镇再平衡后它仍是实盈利多样化品（base 120、4 次收获 ≈ 480 毛/株），顶级选手均种植。旧的「strawberry 退化倾销 scored 212（不如不种）」是 pre-1.32.6 假象，曾误导把 STRAWBERRY 钉死为 token 3；现已改为吸收感知的动态上限（见 MODELING §3.4.1 与 `planner_day.decide`）。
+以 strawberry 为例，`above_target=1.60` 表示高库存侧价格下降很快，但这只描述市场冲击，不能单独推出“不生产”或固定生产上限。生产价值还取决于实际 town absorption、对手流量、生命周期、动作与清算能力，策略结论应在 `MODELING.md` 中联立并通过闭环实验验证。
 
 | 资源 | Base | T | 低库存函数/目标 | 高库存函数/目标 | P(I0-T) | P(I0+T) | P(I0+2T) |
 |---|---:|---:|---|---|---:|---:|---:|
@@ -396,7 +394,7 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 
 ### 13.1 Competition Data
 
-2026-08-10 页面快照显示 2 个文件、约 39.43 kB、Apache 2.0。文件大小会随官方更新变化，不应作为长期版本标识；施工前必须重新下载并记录文件哈希：
+Competition Data 提供赛事说明文件；文件集合、大小和许可应在使用时重新查询并记录哈希，不能把页面快照当作长期版本标识。当前仓库基线使用：
 
 - `AGENTS.md`
 - `README.md`
@@ -407,19 +405,18 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 kaggle competitions download kaggriculture -p kaggriculture-data
 ```
 
-### 13.2 官方与高价值公开资源
+### 13.2 官方与社区公开资源
 
-- 官方置顶 Notebook：`Kaggriculture: Getting Started`，调研时页面展示 score 404.3。
-- 公开 Notebook 中已出现 2,300-2,600+ 分的方案，说明官方 starter 只适合验证接口，不能代表竞争基线。
-- 热门研究方向从标题即可看到：closed-loop、future holdout、market gate、replay diagnosis、engine teardown、adaptive agent。
-- 置顶讨论包括：最终评测说明、Daily Top Episodes Dataset、Getting Started + 官方 Discord。
-- 热门讨论已集中在：官方 environment差异、hand 卡在锁地、共享市场对手作用、melon 价格崩溃、episode/replay 分析。
+官方 Getting Started notebook 负责演示接口，不代表竞争基线。Competition Code 中存在作者公开的高分/Top-meta agent，例如 `boatlee/v16-rc5-high-score-8c-4s-premium-market-lead`、`salemali7/3094-score-kaggriculture`、`andrewsokolovsky/kaggriculture-breaking-the-tie-2883-score` 和多份 strict-future/closed-loop notebook。Discussion 中有最终评测、Daily Top Episodes Dataset、balance changes、leaderboard path dependence、agent evaluation 和 self-play RL 等主题。
+
+这些名称只证明资源公开存在；标题中的分数、排名和“top”均为作者声明或动态观测，不是质量认证。使用前应固定 notebook 版本、审计许可与依赖、提取可验证机制，并相对本仓 production control 做闭环复验。当前列表可用以下命令重新发现：
+
+```bash
+kaggle kernels list --competition kaggriculture --sort-by scoreDescending --format json
+kaggle competitions topics list kaggriculture --format json
+```
 
 不要盲目复制公开 notebook。其 score 是动态匹配结果，且可能依赖当时对手池；应抽取机制、做消融，并在本地对多种 opponent/seed 评测。
-
-### 13.3 动态排行榜快照
-
-2026-08-10 未登录页面快照中，榜首 rating 约为 3215.1，前十门槛约为 3096.9。该快照只用于判断当时公开竞争强度，rating 会随持续配对显著变化，不能作为稳定目标值或跨日期实验基准。
 
 ## 14. 本地运行、打包与提交
 
@@ -458,7 +455,7 @@ beginner.run([my_agent, "random"])
 - 多文件需打成 `tar.gz`，并确保 `main.py` 位于压缩包根目录；
 - 线上文件位于 `/kaggle_simulations/agent/`，相对导入必须按此设计；
 - submission 最大 100 MiB；资源约为 8 GiB HDD、6.5 GiB RAM、1.6 vCPU。
-- 最终截止前不要用未经充分本地验证和线上回放检查的实验版本覆盖最近两个 submission 槽位；Evaluation 明确说明 latest 2 会被跟踪并用于最终评测。最后两次提交前应保留一版冻结 champion，避免两个槽位同时变成未经验证的实验版。
+- 最终截止前不要用未经充分本地验证和线上回放检查的实验版本覆盖最近两个 submission 槽位；Evaluation 明确说明 latest 2 会被跟踪并用于最终评测。最后两次提交前应保留一版冻结 incumbent，避免两个槽位同时变成未经验证的 challenger。
 
 ```bash
 kaggle competitions submit kaggriculture -f main.py -m "baseline v1"
@@ -480,37 +477,11 @@ kaggle competitions leaderboard kaggriculture -s
 
 提交前必须先在网页点击 `Join Competition` 接受规则；报名截止后不能再接受规则进入比赛。
 
-## 15. 建议的工程拆分
+## 15. 工程与评测边界
 
-后续 coding agent 可按以下模块化边界工作：
+官方资料规定 observation/action、运行约束、本地测试和打包接口，但不规定本仓的模块拆分、晋级统计或研究流程。早期版本在此列出的 `state_parser`、planner、routing、economy、opponent、safety 和 simulation harness 是 Codex 的工程建议，不是官方要求；当前实现契约由 `BLUEPRINT.md` 管理，验证和发布协议由 `TESTING.md` 与 `SUBMIT_CHECKLIST.md` 管理。
 
-1. `state_parser`：把 raw observation 转成稳定的内部状态，处理 `None`/`LOCKED`/各种 tile dict。
-2. `mechanics_model`：环境常量、成熟/产出预测、市场价格模型、日终结算模拟。
-3. `task_planner`：把日级经营目标变成单位级动作和路径。
-4. `pathfinding`：处理锁地、多人同格、中心仓库访问点和动态障碍。
-5. `economy_policy`：投资、扩地、雇工、产品组合与销售节奏。
-6. `opponent_model`：根据公开农场和共享市场推断对方供给与销售压力。
-7. `safety_layer`：动作合法性、资源预留、背包/仓库容量、订单上限、异常 fallback。
-8. `sim_harness`：多 seed、多 opponent、镜像、自对弈、回放与指标汇总。
-
-第一阶段不应直接上复杂搜索或学习模型。先实现一个确定性、无非法动作、能完整跑完 720 回合且会最终清仓的 baseline，再用微测试校准官方 environment机制。
-
-## 16. 推荐评测协议
-
-单个 episode 噪声很大，建议至少记录：
-
-- win / draw / loss；
-- 局末 bank 与对手 bank，但模型选择仍以胜率为主；
-- 崩溃率、非法动作率、空操作率；
-- 单位移动占比、日常维护完成率；
-- 各资源产量、销售量、平均成交价；
-- 仓库/背包滞留与局末未清仓价值；
-- 投资回本时间、各土地和 hand 的边际收益；
-- 按 opponent 类型、seed、先后手/玩家编号分层统计。
-
-最低测试矩阵：`pass`、`random`、`starter`、当前版本自己、上一稳定版本、至少一种市场冲击型对手；每组用多个确定性 seed。上线前还应做 self-play validation，模拟 Kaggle 的验证局。
-
-## 17. 尚未核实与下一步
+## 16. 尚未核实与下一步
 
 登录授权已经确认 Rules 页和 Competition Data 正文。以下动态信息或实现行为仍未核实：
 
@@ -519,15 +490,9 @@ kaggle competitions leaderboard kaggriculture -s
 - Kaggle 线上评测后端是否部署与本地 `kaggle-environments==1.32.6` 完全相同的环境构建；仍需通过 submission replay 与日志验证。
 - 页面文档、下载 kit、本地 PyPI wheel 和线上评测后端是否完全同版本。
 
-下载官方 kit 后，下一位 agent 应按此顺序推进：
+环境或官方资料更新时，应重新下载 kit、记录版本与哈希、重验受影响 capability，并由 `BLUEPRINT.md` 的依赖关系确定需要重建的账本和策略组件。
 
-1. 用 Kaggle CLI 下载并归档官方 kit，记录下载时间；
-2. 记录 `kaggle-environments` 精确版本与 `kaggriculture.py` 哈希；
-3. 写第 12 节机制的最小复现实验；
-4. 建立可复现的多 seed baseline benchmark；
-5. 再开始策略优化和线上提交。
-
-## 18. 来源
+## 17. 来源
 
 官方页面：
 

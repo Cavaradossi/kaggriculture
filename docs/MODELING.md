@@ -85,17 +85,12 @@ Top-down 用于快速发现重复出现的节奏、里程碑和条件分支，�
    `resource_reserve`、`task_bundle`、`termination`、`fallback` 和 `provenance`，使 agent 能在
    杂草、对手和市场轨迹偏离 replay 时重新规划，而非继续播放固定脚本。
 5. **Falsify（主动证伪）**：查找“败局触发却失败”和“胜局未触发反而更好”的反例；检查相同
-   seed 双方换位、独立 seed cluster、champion/普通对手/强 replay 压力输入，并区分胜率提升与
-   仅绝对余额提升。生产晋级仍须满足 §8.4 的 paired gate 和 replay/local 双重验证。
+   seed 双方换位、独立 seed cluster、冻结 incumbent/多样闭环对手/replay 压力输入，并区分胜率提升与
+   仅绝对余额提升。生产晋级仍须满足 §8.4 的 paired gate；replay 只能提供校准和压力输入。
 
 候选证据状态依次为 `observed -> inferred -> explained -> synthesized -> promoted`；任一步发现
 反例均可标为 `falsified` 并退回修订，不允许跨级。每条记录还应保存适用时间口径、证据路径和
-已知 `counterexamples`。例如双扩地研究先观察到 Top-10 的 `LAND_3+CROPS_60` 主干，继而推断
-阶段化 cap2 option；机制复核确认土地缓解动物设施与作物争格，却否定“SW 远离唯一 shed 入口”
-解释；naive cap2 和静态 cap/crew 反事实随后回退。因此当前证据只授权合成
-`E5-OPTION-002`，不授权把顶尖时点或 cap2 常量直接搬入生产。证据见
-`replay_catalog/references/top-live-phase-profile.json` 和
-`replay_catalog/references/live-gap-cap2-review.json`（2026-08-12 快照）。
+已知 `counterexamples`。具体 option、replay 事件和当前授权状态由 `RESEARCH.md` 管理，历史过程归档到 `EXPERIMENT_HISTORY.md`。
 
 ## 3. 解析经济模型
 
@@ -242,50 +237,16 @@ $$
 
 浅品采用观测驱动的分阶段承诺，而不是按 16.5 天期望一次性配满：相关商店未解锁时只保留 town-safe 的基础暴露，并根据剩余商店集合、成熟提前期和解锁概率决定是否预投；商店实际解锁后才扩容。等待商店出现不是硬规则，因为 cow/strawberry 等长周期资产需要提前布局；晚解锁时则停止新的长周期承诺。
 
-#### 3.4.1 线上作物混合落地（planner_day，2026-08-11 P1）
+#### 3.4.1 从吸收模型到在线策略的边界
 
-§3.4 的吸收原则在 `planner_day.decide()` 中落地为「吸收感知配比」：`decide()` 输出 `plant_caps`、scheduler 使用的 `plant_priority`，以及采购端使用的 `seed_priority`。采购与种植面临不同的现金/库存约束，不能假设一个优先级同时适用于两者。旧实现只接通 scheduler，种子仍按固定 `_SEED_ORDER` 采购，属于文档—代码断层；2026-08-11 已补齐独立消费路径与测试。设计如下：
+吸收模型可以为 plant cap、采购顺序和销售暴露生成候选，但不能直接给出生产配置。采购、种植和销售面对不同的现金、库存、任务与期限约束，应使用不同决策变量；任何数值 cap 或 priority 都必须由当前代码配置和 `RESEARCH.md` 的有效实验授权。
 
-- **MELON 钉死 26 tile，不随 land 扩张**：仅 town center 吸收 ~1/天、约 150 单位即触底价，多扩张只崩价；26 tile 已到饱和带。
-- **WHEAT 体量支柱**：log 衰减、近似 glut-proof，按 `buy_land_target` 线性扩张（`+25/象限`）。
-- **CARROT/TOMATO/STRAWBERRY 为吸收感知多样化品**：1-land 沿用回归安全值（CARROT `4·land`、TOMATO 8、STRAWBERRY 3）；2+ land 按 `extra = land−1` 扩张（CARROT `+4·extra`、TOMATO `+2·extra`、STRAWBERRY `+9·extra`）。STRAWBERRY 在 1.32.6 再平衡后是实盈利多样化品（base 120、4 次收获 ≈ 480 毛/株），不再当作退化倾销——旧「scored 212」为 pre-1.32.6 假象，已于 `constants.py` 注释澄清。
-- **`plant_priority` 随 land 数切换**：1-land 维持 `MELON→WHEAT→CARROT→TOMATO→STRAWBERRY`；2+ land 改为 `MELON→STRAWBERRY→CARROT→TOMATO→WHEAT`，使扩张田真正多样化而非被 WHEAT 填充吞没。
-- **`seed_priority` 单独排序现金承诺**：WHEAT 最低 feed/cash-engine 数量先满足；其余预算在 1-land 优先 MELON，在 2+ land 优先 STRAWBERRY/CARROT/TOMATO，防止额外 WHEAT 采购先耗尽扩张田的多样化现金。
+历史作物配比、扩地、空间布局和线上 replay 复盘已经归档到 `EXPERIMENT_HISTORY.md §16/§18`。它们证明过若干具体实现成功或失败，不构成跨版本的最优配比。可长期保留的边界只有：
 
-> **文档—代码漂移（2026-08-12 接管复核）**：本节数值描述 2026-08-11 状态。当前代码常量为 `ONE_LAND_MELON_CAP=15`（非 26）、`ONE_LAND_WHEAT_BONUS=9`（非 +25/象限）、`ONE_LAND_STRAWBERRY_CAP=18`（FERT-PAIR 后由 12 晋升，非 3）；`planner_day` 中 `CARROT = L1_CROP_CAPS["CARROT"](=4) + buy_land_target*4`（1-land=8、2-land=12）。§8.5 的 `25W/15M/12C/8T/12S` 是历史发布描述，并混用了 2-land 的 CARROT 值。完整登记见 EXPERIMENT_HISTORY §16。
-
-最终 cap1/2 配对实验使用 5 seeds、双座位和 reactive cap-1 champion。cap1/cap2 mean reward 为 53,970.4/42,896.0，min 为 34,049/22,163；cap2 峰值作物由 38.4 提高到 55.9，并按 day 8/day 10–11 分阶段买到两块新地，但产出未被路线和销售变现。因此 `ANIMAL_MAX_EXTRA_LAND=1` 仍是生产默认。三局 70k–102k 顶尖 replay 的高分座位均在约 day 6/day 10 达到 3 象限，说明双扩地仍是 reopened 研究方向，而非已被理论否定。类似地，replay 形状的 day5–11 快速扩群与旧 target 直接对打虽平均 +2,066.9，但只有 5/10 胜且最差 −2,673，故当前理论不能把“顶尖时点”直接变成无条件线上规则。structure commitment 修复后的当前 seed0 对 PASS golden 为 69,723，旧 80,825 仅作历史快照。
-
-**55459330 live phase review（2026-08-12 23:00 CST）**：当前 API window 有 28 场真实
-对局，15 胜，平均余额 85,194；我方 28/28 固定为 2 象限、峰值作物 38–39。分组阶段
-侧写显示我方胜局与败局的自身轨迹几乎相同，说明当前 agent 对对手响应很弱：败局中
-day20 尚平均领先 2,884，day22 转为落后 2,722，day29 落后 14,517。差距主要在
-production 后半段形成，而非 opening。最新 Top-10 的主干有向状态包为
-`CREW_4+HERD_5 -> CROPS_20+LAND_2 -> HERD_10 -> CREW_8/10/12+CROPS_40+LAND_3
--> CROPS_60 -> LIQUIDATE`；30/30 样本 day6 达 LAND_2、day10 达 LAND_3、day11 达
-CROPS_60。production 均值对照：Top-10 为 3.07 象限、60.1 作物、slot utilization
-92.8%、work/move 47.3%/45.5%；我方败局为 2 象限、32.3 作物、85.2%、
-33.5%/51.7%。这是容量、作物 cohort 与调度效率的联合差距，不能再缩写为单一“运输”。
-
-latest-2 败局复盘进一步定位了容量约束。`55438265` 败局对手平均达到 2.88 象限、
-峰值作物 51.2，我方为 38.2；`55445472` 败局对手为 2.86 象限、46.6，我方为
-38.1，而该版本胜局对手仅为 2.29 象限、29.7。两象限 50 格扣除约 13 个动物结构和
-shed 通路后，37–39 作物格是当前 archetype 的物理上限。条件化 day12/cash≥8000
-cap2 候选虽买到并种上第二块新地，对 champion 24 局仍为 10/4/10，mean 58,387、
-min 37,944；限制峰值约 50 的版本 mean 58,740、min 32,555，均被 strict gate 拒绝。
-因此根因不是“没有 BUY_LAND”，而是资本目标、扩张田任务、运输与吸收没有形成联合 option。
-
-2026-08-12 的象限角色复核推翻了旧的“SW 距单一中央 shed 过远”归因。引擎在中央
-shed 四角为四个象限各提供一个对称入口，且每天结束会把所有单位背包自动入仓（仅在
-shed 超 100 时丢弃溢出），所以 SW 收获并不要求先走到某个唯一入口才能交付。更准确的
-失败链是：13 个动物设施与作物争用前两个象限，使我方峰值锁死在 38–39 株；第三象限
-虽在 naive cap2 中买到并把峰值抬至约 60，但 scheduler 的硬编码
-`MELON->WHEAT->CARROT->TOMATO->STRAWBERRY` 覆盖 `plan.plant_priority`，导致新容量
-没有按高价值 STRAWBERRY cohort 使用。3 seeds 对 PASS 的筛选中，cap1/h10 mean/min
-=123,928/122,441，naive cap2/h10=115,810/109,457；仅接通草莓前置优先级后 cap2
-回升到 122,075/114,280（单 seed 最高 128,827）。继续把草莓 cap 抬到 26 或 crew 抬到
-12 均回退。结论只授权下一步构造阶段化 option，不授权直接上线 cap2 或 priority 接线。
-结构化证据见 `replay_catalog/references/live-gap-cap2-review.json`。
+- town absorption 与共享库存约束必须进入候选估值；
+- 增加土地只扩大物理容量，不保证任务吞吐、现金和销售可以变现；
+- replay 中的扩张时点和作物组合只能生成 hypothesis；
+- 中央 shed 有四个对称访问点，“SW 必须搬到唯一入口”的旧解释不成立。
 
 ### 3.5 Wheat、动物与 fertilizer
 
@@ -396,17 +357,9 @@ day 0 近乎满额投入 -> day 1 收集 5 fertilizer -> day 2 先卖后买恢�
 
 这一路径的价值来自“短期联产品融资 + 延迟动物产品 + 作物/饲料协同”，不是把 5 头动物的稳态毛值相加。候选可行性必须检查：day 0 每个订单前缀不透支、day 1 即使不 FEED 动物也不会逃逸、day 2 必须在第二个未喂日结束前补粮、fertilizer 已经由背包入 shed 才可出售。任一条件失败都剪枝。
 
-证据集为公共 episodes `91566965/91566966/91569740/91600096`；其中 `91600096` 是 GiovanniCR 对 THUNDER THUNDER 的高分直接对局（终局 79,620 / 88,223），双方前 49 个可执行动作逐字一致，冻结前缀 SHA-256 为 `398956f2...f9baa`。固定 book 只覆盖经验证的融资桥，之后必须回到观测驱动调度，不能把整局 replay 当作跨 seed 的开环策略。
+公共 replay 曾支持“短期开局融资桥”和“有限 option/状态机”作为研究假设，但没有证明固定动作前缀可跨 seed、跨对手泛化。具体 episode、前缀哈希、分歧统计和压缩动作池属于有时间范围的 replay provenance，见 `REPLAY_GOVERNANCE.md`、`replay_catalog/` 与 `EXPERIMENT_HISTORY.md`。
 
-2026-08-12 动态 Top-10 的 30 条座位序列显示，历史 THUNDER book 仍是一个活跃策略
-簇，但不是榜单公共开局：混合全部队伍的公共逐字前缀仅 step 0。THUNDER 两条序列
-仍与旧 book 前 96 步完全一致，并分别到 step 129/162 才分歧，另一条却在 step 3
-分歧；同队三局中也同时存在 Suda 720 步一致和 Kaito/Nikita 约 step 2 即分支的形态。
-粗状态签名的 1,673 个重复状态中，宏动作分支数 1/2/3/4 分别为 1,433/213/23/4。
-这支持“有限 option/状态机”作为可检验假设，但不能宣称 IF/ELSE 已穷尽；签名尚未完整
-表达空间任务、单位角色、市场轨迹和资本目标。固定 book 不扩展到 96/161/213。
-
-另建 6 场压缩动作池 `91537595/91542164/91600096/91603791/91614855/91620377`，均为 1.32.6、`DONE/DONE` 且双方终局余额至少 69,096；前三场覆盖当时榜一/榜二/榜三互相直赛。每场记录 action SHA-256，原始 159MB+ replay 留在 gitignored `replay/`，版本库只存约 83KB gzip 动作与可读 manifest。该池用于复现市场/任务压力，不是原 agent 可执行代码：反事实局面下动作不会响应新状态，E5 实验中开放环对手甚至得到 100k–180k，故不得把它的胜负或余额当作真实高分 opponent oracle。
+开环 replay 动作在反事实状态下不会响应，因此只能用于动作压力、解析和特征校准，不能作为闭环高分 opponent，也不能用其 reward 或 W/D/L 证明候选价值。
 
 ### 3.6 情景可清算前沿
 
@@ -431,9 +384,9 @@ $$
 
 当前实现边界：`ledger/core.py` 已对齐全部官方价格曲线、Wheat/Carrot 未施肥产量 4/3、完整生命周期 5/4 天、同日收获后复种的 4/3 天 cohort 起始间隔、Fibonacci hand 成本、fertilizer 有限覆盖和“价格到 1 仍可卖”的销售路径；`ledger/timeline.py` 以 schema v1 逐回合重放订单前缀、买后报价、双方同价锁步、town tick、现金、真实同时 shed 峰值和溢出，并输出逐日 cash path。`tests/t2_ledger/test_official_differential.py` / `test_timeline.py` 直接以安装的官方解释器为 oracle。路线目前输出 `lower/nominal` 界，真实 task geometry、weed 工作量和实际商店解锁路径仍标为 `uncertain`，不声称最短路最优证明；完整账本只在离线 `build_param_grid(detailed=True)` 运行，ONLINE 使用冻结轻量结论以守住 1 秒冷启动。
 
-2026-08-11 重跑 E4：固定 live `1 cow + 4 sheep` archetype 已通过由 verified capability 重建的 quota 行，进入与作物候选相同的逐回合现金、市场、shed、任务、feed、fertilizer 和动物产品时间线。972 个候选中 33 个通过全部门禁；winner 为 `1 cow + 4 sheep + 5 wheat + 5 melon, hands=4, land=0`，名义终局余额 67,692、最低现金 143、shed 峰值 53、无名义路线超载。E4 因此以“统一时间线可行性筛选”关闭。67,692 是 mean-field 商店路径和 nominal 路线下的离线清算分数，明显高于当前 live reward，不是实战收益预测；实际商店、weed 和 task geometry 仍在 `uncertain` 中，不能据此宣称全局最优。完整结果见 `src/agent/experiments/results/e4_l2b.json`。
+离线网格或时间线中的 winner 只是在给定状态空间、情景和近似约束下的最优可行点，不是关于实战策略的定理。历史 E4 数值与关闭决定见 `EXPERIMENT_HISTORY.md §18.2` 和对应 result JSON。
 
-至少生成 CARE 开/关、wheat 自种/买入、无对手/同赛道对手和 optimistic/nominal/pessimistic 路线情景；CARE 增量固定为当前 wheel 已确认的 `+1/合格日`，不再生成 `+2` 机制分支。输出产品组合的动作、土地、shed 峰值、逐日销售、现金路径和终局余额区间。所有派生表由同一账本生成，禁止人工复制计算后作为新真源。
+账本评估应覆盖 CARE 开/关、wheat 自种/买入、对手流量区间和 optimistic/nominal/pessimistic 路线情景，并输出动作、土地、shed 峰值、逐日销售、现金路径和终局余额区间。所有派生表由同一账本生成，禁止人工复制计算后作为新真源。
 
 ## 4. 硬约束
 
@@ -650,159 +603,51 @@ step 0 单独做冷启动 profiling，计入 import、模块初始化、静态�
 
 评测禁止 ingress/egress。线上核心是规则/轻量 OR 加可选小模型；LLM 仅离线用于假设生成和 replay 归因。
 
-## 8. 战略分析：理论上限、止损边界、开局书与胜率门禁
+## 8. 战略分析：上界、止损、固定前缀与竞争评估
 
-> 本节把评审中提出的四个战略问题落到可执行的决策与治理：理论上限（P2）、
-> 止损边界（P3）、开局书风险（P4）、以及"上线前证明比上一轮更强"的胜率门禁
-> （P1）。所有结论均带 `file:line` 证据，且不与 `BLUEPRINT` / `SUBMIT_CHECKLIST`
-> 的门禁冲突。
+本节只保留可跨实验复用的推理边界。当前实现、具体数值和晋级状态分别由代码、`RESEARCH.md`、`BLUEPRINT.md` 与 `SUBMIT_CHECKLIST.md` 管理。
 
-### 8.1 理论上限（P2）：有，且我们远未触及
+### 8.1 理论上限：多约束上界而非单一产值
 
-局末余额的**理论上限是有限且可计算的**：环境全部经济参数已钉死
-（`COMPETITION_OVERVIEW.md` §4.3 产出表、§7 价格解析式、§7.2 城镇需求），所以
-单局最大可提取价值是一个确定性的优化问题，不是开放谜题。但把它求到精确值需要
-720 回合 × 2 玩家的联合最优——计算昂贵，当前不实现，只记录**经验锚点**用于
-定位差距：
+有限时域、有限动作和价格地板保证任一固定环境版本下的可实现余额有有限上界。精确上界仍取决于随机路径、双方策略和共享市场交互；不能把单 seed 对 PASS、公开 replay 峰值或离线账本分数称为理论上限。
 
-- 我方对 `PASS` 的 seed0 golden = `80825.0`（`tests/t6_stress/test_degrade.py:471`，SELL_CAP_PER_TURN 8→16 后的行为增益，非 overage 扰动），
-  这是"无对手干扰"下的参考，不是上限。
-- 公开高分 replay 已观测到 ~`102,671`（`docs/SUBMISSIONS.md` 第 19 行，`91566965` 的
-  3 象限座位），顶级选手普遍 3 象限。
-- 冻结池中强手座位在我方视角约 ~`130k`（上一轮交互层分析的 head-to-head 对照）。
+实用上界应按动作、土地、现金、shed、市场吸收和剩余清算时间分别构造：
 
-**结论**：当前我方 ~66–76k 与观测顶分 ~102k+、池内强手 ~130k 之间仍有巨大差距，
-**远未接近理论上限**。用户直觉"对手不断犯错 → 我们低买高卖"是单边视角；真实
-的双边共享市场里，上限更接近"双方在最优协同下从环境榨取的最大总剩余"，而胜率
-来自相对对方的边际优势。因此"收敛后提升不大"不是因为触顶，而是因为**瓶颈在
-中期执行（路线 / 任务时序 / 分品销售）**，不是战略 archetype 缺失（见
-`docs/SUBMISSIONS.md` "仍开放 / PERF-GAP" 与 §6.4）。下一步应优先 Closing 这个
-head-to-head 缺口，而非在 L2/L3/L4 交互层上继续加力（其门禁全 FAIL，见
-`src/agent/experiments/results/d_track_gate.json`）。
+$$
+Q_r^{max}(\omega)=\min(Q_r^{action},Q_r^{land},Q_r^{cash},Q_r^{logistics},Q_r^{market}(\omega)).
+$$
 
-### 8.2 止损边界（P3）：不要杀资产，要空置产能
+其中最小项只在给定情景与模型假设下指出 binding constraint。经验余额属于 `RESEARCH.md` 或实验归档，不能证明距离全局上界还有多少。
 
-用户对"产出价格极低时是否应放任作物枯萎 / 动物跑掉来止损（倒牛奶）"的质疑，
-结论如下：
+### 8.2 止损边界：比较剩余价值与维护成本
 
-- **故意让作物枯萎**：几乎从不最优。浇水只消耗 1 个动作（无币成本），而作物是
-  沉没成本资产，枯萎后 tile 变 `WEED` 还需 `DIG` 才能复种。杀掉资产换取一个空闲
-  动作，机会成本远高于作物产出；只在终局该作物已无剩余产出时才勉强持平——属
-  微优化，不值得为它承担回归风险。
-- **故意让动物逃跑**：同理且更差。动物是 400–500 coins 的沉没资产，喂食仅耗 1
-  单位 `WHEAT`（~25 coins 或库存）；其剩余终身产出（milk/wool/egg）远超喂价。唯一
-  站得住的边缘是**终局且该动物已无剩余产出日**——此时不喂省下 1 单位可卖 WHEAT，
-  但动物本身无未来产出，逃跑无损。属极端 endgame 微优化，不在本轮回合实现。
-- **真正的"倒牛奶"等价于不扩张 / 不饱和生产**：市价崩溃时正确止损是*不购入、
-  不扩产*，而非毁掉已有资产。这已由**吸收感知的作物上限**实现（`planner_day.decide`
-  的 `plant_caps`：MELON 钉 26、CARROT/TOMATO 随 land 扩张而非倒进饱和带，
-  `docs/SUBMISSIONS.md` P1 落地）。所以"止损"在代码里是产能闲置，不是资产销毁。
-- **测试覆盖**：作物枯萎→杂草已有 `tests/t1_capability/test_crop_lifecycle.py:189`
-  （`test_two_consecutive_unwatered_days_turn_the_plant_into_a_weed`）。动物逃跑此前
-  **无专门测试**——已补 `tests/t3_consumption/test_asset_survival.py`（`ASSET-001`
-  有 WHEAT 必喂、`ASSET-002` 无 WHEAT 不伪喂、`ASSET-003` 先收后喂），锁定调度器
-  防逃逻辑（`src/agent/scheduler_turn.py:552`）。引擎的 2-未喂→逃跑规则本身是引擎
-  内部行为，由引擎版本 pin 保证，不在本仓重测。
+资产是否维护应比较其剩余可清算价值与维护的现金、动作、物流和机会成本，而不是依据沉没购买成本：
 
-### 8.3 开局书风险（P4）：是假设，不是补丁
+$$
+\mathrm{maintain}\iff V_{remaining}^{clearable} > C_{cash}+\lambda_{action}+C_{logistics}+C_{opportunity}.
+$$
 
-`src/agent/opening_book.py` 把 episode `91600096`（GiovanniCR vs THUNDER THUNDER）
-前 49 回合逐字节抄成固定脚本，由 `plan["opening_book"]` 开启
-（`src/agent/planner_day.py:281`，仅在 animal-bootstrap 路径生效）。它是"险棋"，
-原因不是它错，而是：
+多数非终局情景下，主动枯萎或逃逸还会损失未来产出并产生 weed/重建成本，因此“停止新增暴露”通常比“销毁已有资产”更有希望。但这不是无条件定理：临近终局、维护会挤占更高价值 deadline 或 wheat 极贵时可能存在反例。具体规则必须由剩余期限模型和闭环消融验证，不能从固定商品价格或旧生产 cap 推出。
 
-- 只覆盖 day0–2，且只碰已建好的 tile，对随机杂草鲁棒；但它是**对手无关的硬编码
-  replay**，假定对手按那局的方式走，对手行为偏移时不会自适应。
-- 更危险的是**虚假安全感**：它让我们以为"开局已对齐顶级选手"，从而忽视真正的
-  缺口。但 `docs/SUBMISSIONS.md` 已诊断瓶颈在**中期执行**（路线 / 任务时序 / 分品
-  销售未把增产变现），不在开局。复制开局 ≠ 复制成绩。
-- **处置**：保留它（`plan["opening_book"]` 开关约束，可 A/B），但明确标记为**待
-  验证假设**。用 §8.4 的胜率门禁做 `opening_book ON vs OFF` 配对实验，只有 95% CI
-  下严格更优才视为已验证；不要让它掩盖中期缺口。
+### 8.3 开局书风险：固定前缀是假设，不是机制结论
 
-### 8.4 胜率门禁（P1）：上线前证明比上一轮更强
+固定开局前缀可以减少早期规划误差，但它只复现特定状态下的动作，不会自动适应对手市场行为、随机路径或状态偏移。其有效性必须通过 opening book ON/OFF 的预注册闭环配对实验检验；来源 replay、长度和当前开关状态由代码、catalog 与 `RESEARCH.md` 维护。
 
-"保证提交的 agent 比上一轮更强、排除运气"需要配对胜率 + 置信区间，而非冻结池
-的 6 局均值（`tools/run_replay_pool.py` 样本太小且优化绝对收益而非胜率）。新增
-`tools/winrate_gate.py`：
+### 8.4 竞争评估的统计模型
 
-- `--pool`（默认）：候选 vs 冻结池每个座位的真实对手，双边镜像，输出 win/draw/
-  loss、配对胜率及其 Wilson 95% CI、mean/min 余额、崩溃数。
-- `--mode file --opponent PATH`（**冠军头对头**）：候选与任意对手 `main.py`
-  （如冠军 tag 的 `main.py`，经 git worktree）分别在**独立、常驻的 spawn 子进程**
-  中加载和执行；每局进程内连续服务 720 回合，两个 worktree 不共享 Python import
-  状态。这是"比上一轮提交更强"的严谨判定：候选用 `ROOT/main.py`，对手用
-  `--opponent` 指向的冠军锁定 worktree `main.py`。
-- `--baseline-json F`：与上一轮提交的结果比对 mean/min + 胜率，输出 delta。
-- `--out-json F`：把本轮结果落盘，作为下一轮提交的 `--baseline-json`；严格 file gate
-  强制要求该参数，禁止只在 commit message 中保存晋级证据。
-- 判定：同一 seed 的双座位镜像先按两局 reward margin 之和聚合为一个独立 outcome；
-  pool 模式按 `(episode, source seat)` 聚合。平局按半胜计入 clustered score；
-  `ci_low > 0.5` 且 mean、min、崩溃率均不回归 →
-  `STRICTLY_BETTER`。否则为 `INCONCLUSIVE` 或 `WORSE`；`INCONCLUSIVE` 只能保留为
-  challenger，不能替换 champion 或污染 latest-2。严格模式现在是默认行为；仅离线研究可用
-  `--allow-inconclusive`。
+模型选择必须比较候选与明确 control 在同一 seed、对手和座位条件下的闭环结果。至少区分三个量：
 
-**证据校正（GATE-ISO-001，2026-08-12）**：旧 file-mode 在同一解释器依次 `exec`
-两个 worktree。虽然两个文件各有独立 globals，Python 的 `sys.modules` 却是共享的；二者
-都导入同名 `src.agent.*` 时，后加载的 agent 会复用先加载模块，造成候选/冠军实际执行
-同一套实现。交换座位只会精确交换 reward，且日志会出现相同 BUILD_ID。修复后每个文件
-agent 使用独立 spawn 解释器，并在导入目标前清除继承的 `main` / `src` / `src.*` 缓存和
-父仓库路径；回归测试用两个同名 package、不同 marker 的临时 worktree 锁定隔离契约。
-因此，**修复前所有 worktree file-mode 头对头结果只能作为历史筛选，不能构成
-`STRICTLY_BETTER`、无回归或晋升证据**。线上 score/replay 与不并置两个 worktree
-模块的开放环冻结池结果不受该污染影响。
+```text
+candidate_game_margin = candidate_reward - candidate_opponent_reward
+control_game_margin   = control_reward - control_opponent_reward
+paired_delta_margin   = candidate_game_margin - control_game_margin
+```
 
-**统计口径校正（GATE-CLUSTER-001，2026-08-12）**：旧实现把同一 seed 的两个座位镜像
-作为两个独立 Bernoulli 样本计算 Wilson 区间。镜像用于消除座位偏差，但不产生第二个
-独立随机世界；STRA-ACRE-001 的 `17/24`、Wilson low `0.508` 因此偏乐观。工具现按
-seed 聚合两局 margin 后再计算区间，并强制 strict file gate 落盘 JSON。历史 JSON 和
-commit message 中以 game 数为 `n` 的区间继续保留追溯，但不能授权新晋级。
+候选自身余额变化不是 W/D/L；候选对弱 bot 的绝对胜率也不是相对 production control 的改进。镜像座位用于消除 seat bias，同一 seed 的两个座位不能被当作两个独立随机世界。
 
-**历史回归复盘（证据已降级）**：线上 `55430463=680.2` < `55422258=692.8`
-（`kaggle competitions submissions -c kaggriculture` 实证）。但冠军头对头门禁显示
-HEAD 与冠军为**平局**（24 局 9 胜 / 6 平 / 9 负，mean 55843，0 崩溃）——自对弈
-当时未复现该回归；该旧 file-mode 结果受 GATE-ISO-001 污染，现不能据此排除代码回归
-或归因为赛事方差 / 对手分布敏感性。二者热路径的
-唯一真实行为差异是 `scheduler_turn.py` 的"同回合结构提交"修复（冠军线上包未含），
-已回退到冠军行为以保证提交物等于我们已知最优代码。
+Wilson 区间只适用于事前明确定义的二项事件。game-margin CVaR、severe-loss rate、crash、illegal 和 timeout 应单独报告；单局 minimum 可以归因，但不应在没有预注册的情况下独自否决候选。样本不足的正确结论是 `INCONCLUSIVE`。
 
-**历史改进记录（证据已降级）**：在冠军等价热路径之上（已回退"同回合结构提交"修复；
-旧门禁曾显示该保守 1/turn 上限拉低 mean 余额 ~-2000，且线上冠军无此修复 692.8 > 有此修复
-680.2），将 `SELL_CAP_PER_TURN` 由 8 调至 16（冻结池门禁已证明*节流*会回归，故"不节流"
-是应测试的方向）。冠军头对头：
-11 胜 / 2 平 / 11 负（head-to-head 平局 → 无 BT 回归），mean 余额 +2200
-（58043 vs 55843），`PASS` seed0 anchor `69723→80825`。
-
-**路由升级历史（线上结果保留，旧头对头证据已降级）**：在上述配置之上，将 `strategy.json:routing_mode`
-由 `legacy`（贪心就近 + `claimed` 集合）切换为 `hungarian`（最小代价分配，
-cost = `rank*1000 + manhattan_distance`，见 `routing.py`）。注意原
-`routing_constraints_ab.json` / `routing_live_ab.json` 在**更早的代码基线**上结论是
-"不晋级"，本次在 CURRENT 基线（已含 P1 吸收感知作物组合、SELL_CAP16、结构提交修复回退）
-上重测，结论被推翻。冠军头对头（24 局双边镜像）：
-
-- `winrate_hungarian_cap1_vs_champion.json` — **交付配置**（Hungarian + cap1 + SELL_CAP16）：
-  8 胜 / 8 平 / 8 负（head-to-head 平局 → 无 BT 回归），mean 余额 **64,165** vs 冠军
-  58,043（**+6,122**），min 45,690，0 崩溃；Wilson 95% = [0.28, 0.72] →
-  `INCONCLUSIVE`（仅 challenger 研究，不得替换 champion；线上回归说明该证据不足）。
-- `winrate_hungarian_cap1_pool.json` — 冻结强池（6 场顶级公开 replay：Ezzzzzekki /
-  THUNDER THUNDER / GiovanniCR / Dmitry Belan 等）：0/24 负，mean 70,856.7
-  （vs 旧基线 56,278.8，+14,577.9）。该池**只含顶级对手**，故 0/24 仅说明我们对
-  顶尖局仍落后，不代表对整体 field 胜率下降；mean 余额反而大幅上升，方向正确。
-- `routing_hungarian_promotion.json` — 晋升决策与完整证据；
-  `decision.treatment_promoted = true`，`production_default = "hungarian"`。
-
-`PASS` seed0 anchor 在 Hungarian 下为 `80825→79605`（单种子 ~-1.5% 微降，因 legacy
-贪心在 seed0 略优）。以下旧交付配置结果保留作档案，但 GATE-ISO-001 后均不得证明
-"对冠军无回归"或授权新提交：
-- `winrate_parity_sellcap16_vs_champion.json`（11/2/11，mean 58043）；
-- `winrate_HEAD_vs_champion.json`（9/6/9，mean 55843）；
-- `winrate_head_sellcap16_vs_champion.json`（9/6/9，mean 56037，已弃用）。
-
-**工作流**：每次行为改动后先跑修复后的门禁（首选 `--mode file --opponent
-<champion-lock/main.py>` 以当前线上冠军的锁定 worktree 为基线）；只有
-`STRICTLY_BETTER` 且不破坏 anchor 才允许打包提交。线上冠军变化时先更新 champion lock
-的提交 ID、commit/tag 和 worktree，再生成新的隔离门禁证据；不得复用修复前 JSON。
+评估器本身必须先通过空控、正控、负控和座位交换校准。冻结 incumbent 必须从独立 artifact 加载；多个 scripted opponent 必须用动作轨迹和结果证明行为确实不同。工具参数、当前阈值、历史门禁缺陷和晋级结果属于 `TESTING.md`、`RESEARCH.md` 与 `EXPERIMENT_HISTORY.md`，不在建模文档维护。
 
 ### 8.5 实验结论的持久边界
 
@@ -1026,20 +871,17 @@ $$
 
 `>0.55` 仅是可配置晋级边界示例，不对应固定 90 局或其它统一样本量。若频繁查看中间结果，置信程序必须使用预注册的序贯校正或仅在登记检查点决策。
 
-采用 champion/challenger：最近两次提交保留一个冻结 champion，另一个槽只给通过内部门槛的 challenger。每日额度是上限而非目标；截止前预留锁版和故障修复额度，并锁定两版可复现 artifact、依赖和哈希。
+采用 incumbent/challenger：最近两次提交至少保留一个可恢复的冻结 incumbent，另一个槽只给通过内部门槛的 challenger。每日额度是上限而非目标；截止前预留锁版和故障修复额度，并锁定两版可复现 artifact、依赖和哈希。
 
 线上提交战术必须服从 latest-2 的滚动语义。每天开始先读取官方
 `submission-limits --json`，再读取 submissions 状态；不依赖上下文猜测“每天 5 次”。
-建议的五槽预算是候选 A、重提 champion、候选 B、再次重提 champion、日终锁定的
-最佳安全版本，但不是强制把额度用满。一天最多推进 1–2 个有实质差异的 challenger，
-其余额度用于入口/故障修复、精确重提 champion 和锁版。连续提交 challenger 时必须
-穿插重提 champion，否则两个 active 槽会同时变成实验版。
+不得预先分配“五槽战术”或为了穿插而机械重提 incumbent。只要 latest-two 中已有可恢复 incumbent，就保留剩余额度；仅在安全槽即将丢失、artifact 不可恢复或 challenger 已通过完整门禁时执行线上动作。
 
 晋级不能依据刚过 validation 的默认分或单个早期 score；应等待预注册的最小真实
 episode 数，使用相同 seed/座位/对手的 paired replay、错误率、p99、fallback、
 shed 损失和胜负区间共同判断。由于对手抽样、在线更新和重算，公开 score 不保证
 逐次单调上升；失败或不确定的 challenger 应回滚为重提已知 tag，而不是继续堆叠实验。
-日终目标是保持 `[champion, best challenger]` 两个可复现安全版本，截止前再锁定
+目标是保持 `[incumbent, best challenger]` 两个可复现安全版本，截止前再锁定
 两份独立 artifact。
 
 ### C.3 实施顺序
@@ -1060,14 +902,13 @@ shed 损失和胜负区间共同判断。由于对手抽样、在线更新和重
 
 ## 附录 D：可选研究方向
 
-> **落地状态（2026-08-12 对齐）**：上线顺序见本节末尾。截至本日，`图论` 项的 **二分匹配 / 最小费用流（Hungarian）** 已晋升生产（`strategy.json:routing_mode="hungarian"`，见 §8.4；git `8dae59f`/`9165e93`，`SUBMISSIONS.md` 已记录）。其余项均仍处离线/实验阶段，本仓库未接入。
-> 结合本仓库**开放网格**与中央四入口特性，下一优先研究的**实际排序**修订为：① **阶段化 cap2 option**——以 day6 `LAND_2+CROPS_20`、day10 `LAND_3+CROPS_40`、day11 `CROPS_60` 为目标状态包，联合定义现金 precondition、SW 草莓 cohort、10–12 crew envelope、动物维护预算、termination/fallback；② **持久辖区/时间扩展任务分配**——减少当前逐回合全局 Hungarian 的跨象限移动，目标是把 production work/move 从我方约 33%/51% 向 Top-10 的 47%/46% 推进；③ 分品销售与 shed overflow；④ 离线 `CP-SAT` / 滚动时域搜索。旧“把 SW 作物送达单一中央入口”的表述已被引擎机制反证，不再作为主路线。
+本附录只比较方法的适用范围，不记录当前 production 落地状态或研究优先级；两者分别见代码/`BLUEPRINT.md` 和 `RESEARCH.md`。
 
 - **动态规划 / 滚动时域**：适合日级 cohort、现金和 `latest_commitment_day`，状态压缩为余额区间、各品库存桶、土地/动物数和剩余日；精确 DP 只做离线 oracle，线上使用截断 beam 或缓存的 2–5 天滚动修正。原始地图与两方私有库存直接入状态会爆炸，不可行。
-- **图论**〔matching / Hungarian **已晋升生产**（§8.4）；最短路 / 碰撞规避执行待做，见上「落地状态」〕：单位到任务的路径是带障碍最短路；多单位到浇水/收获/喂养任务是二分匹配或最小费用流。它比当前 greedy-nearest 更直接地解决重复目标、路线冲突和 deadline，且 10×10 地图规模足以在线增量求解。开放网格下 BFS 距离 = Manhattan，故最短路的主要增量在碰撞规避与往返 deadline 计费，而非距离本身。
+- **图论**：单位到任务的路径是带障碍最短路；多单位到浇水/收获/喂养任务可表示为二分匹配或最小费用流。它能处理重复目标和局部 deadline，但单回合匹配不自动解决跨回合任务连续性。
 - **网络流 / 时间扩展网络**：可把 hand-hour、shed 入库、市场订单槽和任务 deadline 表为容量边，离线检验一个生产计划是否真的可执行；完整 720 层网络不进热路径，可按日滚动或只在事件触发时解小窗口。
 - **整数规划 / CP-SAT**：适合离线生成 5–10 个 archetype、联立土地/动物/cohort/hand；非线性价格先离散为分段边际收益。它用于生产候选和反例，不在线求整局。
-- **模拟退火 / 禁忌搜索**：适合离线调整布局、cohort 和参数组合，尤其当离散价格、weed 和路线让目标非凸时；必须用冻结 seed 与 champion/challenger 评测防止过拟合。模拟退火可作为网格搜索之后的局部邻域优化。
+- **模拟退火 / 禁忌搜索**：适合离线调整布局、cohort 和参数组合，尤其当离散价格、weed 和路线让目标非凸时；必须用冻结 seed 与 incumbent/challenger 评测防止过拟合。模拟退火可作为网格搜索之后的局部邻域优化。
 - **蚁群算法**：原则上可用于多单位巡回路线，但本题地图很小、任务持续变化、且最短路加最小费用匹配有更强的可解释性和确定性；除非基准显示经典图算法成为瓶颈，否则不采用。
 - **RL**：学习 terminal value、OR baseline residual 或 opponent supply prediction；不从原始动作空间端到端起步。
 - **PSRO**：仅在稳定策略池和充足算力下用于离线鲁棒性，不声称求得完整 POSG Nash equilibrium。
@@ -1078,9 +919,8 @@ shed 损失和胜负区间共同判断。由于对手抽样、在线更新和重
 
 ### D.1 Mechanistic Imitation 与离线计划编译
 
-2026-08-12 动态 Top-10 样本显示，不存在覆盖全部榜首队伍的 49 步公共脚本，但存在
-队内长前缀和跨队策略簇；同时 30/30 顶尖座位均至少买两块新地。研究对象因此从
-“复制动作”改为“恢复生成动作的 option 与阶段状态”。Top-down 只负责提出
+公开 replay 可以揭示队内长前缀和跨队策略簇，但不能证明存在公共最优脚本。研究对象因此是
+“恢复生成动作的 option 与阶段状态”，而不是复制动作。Top-down 只负责提出
 `precondition/target/reserve/task bundle/termination/fallback` 候选；Bottom-up
 账本、官方环境差分和 paired A/B 负责证伪。固定 opening book 不扩展到 96/161/213，
 这些边界仅作为聚类与变点观察点。
@@ -1089,7 +929,7 @@ OR 求解器作为**离线计划编译器**：CP-SAT/MILP/DP/时间扩展网络�
 动物与作物目标、hand、现金储备、销售窗口和任务容量，输出少量带来源与适用条件的
 archetype。ONLINE 只执行阶段识别、宏任务查表、Hungarian 分配和局部恢复；禁止每回合
 全局 MILP、整局 MCTS、网络或跨 episode 写盘。首个目标不是最大化模型内收益，而是
-为第二块新地生成一个可执行的运输/种植/销售 bundle，并在 strict gate 中击败 champion。
+生成可执行的运输/种植/销售 bundle，并在 strict gate 中击败冻结 incumbent control。
 
 此前提出的“融资、填充、第一次扩地、第二轮扩张、第二次扩地、中期维护、终局清算”
 七段仅是 replay 宏事件的研究分解，不是真实隐状态或固定 schema。option 候选统一记录

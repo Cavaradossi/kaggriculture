@@ -84,7 +84,7 @@ def test_run_episode_accepts_every_builtin_opponent_the_env_registers():
     through to open("starter") and died with FileNotFoundError -- the strongest
     built-in opponent was silently unbenchmarkable. The whitelist must be
     derived from, and stay in sync with, what the environment actually
-    registers (COMPETITION_OVERVIEW §16 minimum opponent matrix)."""
+    registers (the pinned environment is authoritative)."""
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     from kaggle_environments import make
 
