@@ -128,6 +128,14 @@ def _arm_params(arm, min_day, max_day, table=None):
     return {"option_consumer_q56": params}
 
 
+def _farm_money(obs, player):
+    farm = obs.farms[player]
+    try:
+        return float(farm["money"])
+    except Exception:
+        return float(getattr(farm, "money", 0.0) or 0.0)
+
+
 def _obs(obj):
     if isinstance(obj, dict):
         return obj
@@ -217,9 +225,9 @@ def play_one(job):
             agents = [prod_agent, opp] if seat == 0 else [opp, prod_agent]
             env, steps = run_limited(agents, seed, max_steps)
             own = seat
-            farms = env.state[0].observation.farms
-            own_cash = float(farms[own]["money"])
-            opp_cash = float(farms[1 - own]["money"])
+            obs0 = env.state[0].observation
+            own_cash = _farm_money(obs0, own)
+            opp_cash = _farm_money(obs0, 1 - own)
             rec.update({
                 "status": str(env.state[own].status),
                 "steps": steps,
@@ -238,8 +246,68 @@ def play_one(job):
     return rec
 
 
-def _worker(job):
-    return play_one(job)
+def _chunk_worker(jobs, jsonl):
+    """Non-daemon process: one IsolatedFileAgent, many games."""
+    for job in jobs:
+        rec = play_one(job)
+        append_jsonl(jsonl, rec)
+        print("  %s s%d seat%d %s margin=%s" % (
+            rec["arm"], rec["seed"], rec["seat"], rec["status"],
+            rec.get("game_margin")), flush=True)
+
+
+def _drop_errors(jsonl):
+    if not os.path.exists(jsonl):
+        return
+    keep = []
+    with open(jsonl, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            if rec.get("status") != "ERROR":
+                keep.append(rec)
+    tmp = jsonl + ".rewrite"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        for rec in keep:
+            fh.write(json.dumps(rec) + "\n")
+    os.replace(tmp, jsonl)
+
+
+def run_jobs(jobs, jsonl, workers):
+    if not jobs:
+        return
+    if workers <= 1 or len(jobs) == 1:
+        _chunk_worker(jobs, jsonl)
+        return
+    ctx = mp.get_context("spawn")
+    chunks = [[] for _ in range(workers)]
+    for i, job in enumerate(jobs):
+        chunks[i % workers].append(job)
+    procs = []
+    worker_paths = []
+    for i, chunk in enumerate(chunks):
+        if not chunk:
+            continue
+        path = jsonl + (".w%d" % i)
+        if os.path.exists(path):
+            os.remove(path)
+        worker_paths.append(path)
+        p = ctx.Process(target=_chunk_worker, args=(chunk, path), daemon=False)
+        p.start()
+        procs.append(p)
+    for p in procs:
+        p.join()
+    for path in worker_paths:
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if line:
+                    append_jsonl(jsonl, json.loads(line))
+        os.remove(path)
 
 
 def summarize_arm(rows, control_by_key):
@@ -407,6 +475,8 @@ def main():
     os.makedirs(args.cache_root, exist_ok=True)
     jsonl = os.path.join(args.cache_root, "games_%s.jsonl" % args.horizon)
     summary_path = os.path.join(args.cache_root, "summary_%s.json" % args.horizon)
+    if not args.aggregate_only:
+        _drop_errors(jsonl)
 
     jobs = []
     done = load_done(jsonl)
@@ -435,26 +505,14 @@ def main():
         args.horizon, len(jobs), workers, jsonl), flush=True)
 
     if not args.aggregate_only and jobs:
-        ctx = mp.get_context("spawn")
-        if workers == 1 or len(jobs) == 1:
-            for job in jobs:
-                rec = play_one(job)
-                append_jsonl(jsonl, rec)
-                print("  %s s%d seat%d %s %s" % (
-                    rec["arm"], rec["seed"], rec["seat"], rec["status"],
-                    rec.get("game_margin", rec.get("error", "")[:80])), flush=True)
-        else:
-            with ctx.Pool(processes=workers) as pool:
-                for rec in pool.imap_unordered(_worker, jobs):
-                    append_jsonl(jsonl, rec)
-                    print("  %s s%d seat%d %s margin=%s" % (
-                        rec["arm"], rec["seed"], rec["seat"], rec["status"],
-                        rec.get("game_margin")), flush=True)
+        run_jobs(jobs, jsonl, workers)
 
     rows = load_rows(jsonl)
     by_arm = defaultdict(list)
     for rec in rows:
         if rec.get("horizon") != args.horizon:
+            continue
+        if rec.get("status") == "ERROR":
             continue
         by_arm[rec["arm"]].append(rec)
     control_by_key = {

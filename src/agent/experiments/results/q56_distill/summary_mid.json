@@ -1,0 +1,101 @@
+{
+  "experiment_id": "Q56",
+  "horizon": "mid",
+  "max_steps": 432,
+  "min_day": 9,
+  "max_day": 17,
+  "seeds": [
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531
+  ],
+  "seats": [
+    0,
+    1
+  ],
+  "opponents": [
+    "incumbent"
+  ],
+  "n_rows": 192,
+  "arms": {
+    "control": {
+      "n": 64,
+      "paired_W": 0,
+      "paired_D": 64,
+      "paired_L": 0,
+      "mean_paired_game_delta": 0.0,
+      "cvar10_margin": -29710.714285714286,
+      "cvar10_delta": 0.0,
+      "wilson95": [
+        0.38101888493214947,
+        0.6189811150678505
+      ],
+      "crashes": 0,
+      "n_feature_keys": 0
+    },
+    "pause": {
+      "n": 64,
+      "paired_W": 29,
+      "paired_D": 32,
+      "paired_L": 3,
+      "mean_paired_game_delta": 1095.875,
+      "cvar10_margin": -29710.714285714286,
+      "cvar10_delta": -87.0,
+      "wilson95": [
+        0.5822956740587202,
+        0.8009500041092477
+      ],
+      "crashes": 0,
+      "n_feature_keys": 1
+    },
+    "v1_push": {
+      "n": 64,
+      "paired_W": 0,
+      "paired_D": 32,
+      "paired_L": 32,
+      "mean_paired_game_delta": -291.359375,
+      "cvar10_margin": -29710.714285714286,
+      "cvar10_delta": -740.0,
+      "wilson95": [
+        0.16014791974174092,
+        0.36816509174383727
+      ],
+      "crashes": 0,
+      "n_feature_keys": 1
+    }
+  },
+  "seed_addendum": "src\\agent\\experiments\\prereg\\option_consumer_q56_seed_addendum.json",
+  "note": "truncated horizons are diagnostic; promotion requires long/720 paired W/D/L",
+  "distilled_table_path": "src\\agent\\experiments\\results\\q56_distill\\distilled_table_mid.json",
+  "distilled_table_size": 1,
+  "hindsight_oracle_note": "table maps feature_key -> arm with positive train paired delta vs control"
+}

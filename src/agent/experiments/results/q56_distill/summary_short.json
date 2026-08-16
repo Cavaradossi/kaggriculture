@@ -5,57 +5,89 @@
   "min_day": 9,
   "max_day": 11,
   "seeds": [
-    500
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531
   ],
   "seats": [
-    0
+    0,
+    1
   ],
   "opponents": [
     "incumbent"
   ],
-  "n_rows": 3,
+  "n_rows": 192,
   "arms": {
     "control": {
-      "n": 1,
+      "n": 64,
       "paired_W": 0,
-      "paired_D": 1,
+      "paired_D": 64,
       "paired_L": 0,
       "mean_paired_game_delta": 0.0,
-      "cvar10_margin": 9881.0,
+      "cvar10_margin": -9931.42857142857,
       "cvar10_delta": 0.0,
       "wilson95": [
-        0.054619065145883494,
-        0.9453809348541165
+        0.38101888493214947,
+        0.6189811150678505
       ],
       "crashes": 0,
       "n_feature_keys": 0
     },
     "pause": {
-      "n": 1,
-      "paired_W": 1,
-      "paired_D": 0,
+      "n": 64,
+      "paired_W": 32,
+      "paired_D": 32,
       "paired_L": 0,
-      "mean_paired_game_delta": 3420.0,
-      "cvar10_margin": 13301.0,
-      "cvar10_delta": 3420.0,
+      "mean_paired_game_delta": 1710.46875,
+      "cvar10_margin": -9931.42857142857,
+      "cvar10_delta": 0.0,
       "wilson95": [
-        0.20654329147389294,
-        1.0
+        0.6318349082561628,
+        0.8398520802582591
       ],
       "crashes": 0,
       "n_feature_keys": 1
     },
     "v1_push": {
-      "n": 1,
+      "n": 64,
       "paired_W": 0,
-      "paired_D": 0,
-      "paired_L": 1,
-      "mean_paired_game_delta": -540.0,
-      "cvar10_margin": 9341.0,
+      "paired_D": 32,
+      "paired_L": 32,
+      "mean_paired_game_delta": -240.46875,
+      "cvar10_margin": -9931.42857142857,
       "cvar10_delta": -540.0,
       "wilson95": [
-        0.0,
-        0.7934567085261071
+        0.16014791974174092,
+        0.36816509174383727
       ],
       "crashes": 0,
       "n_feature_keys": 1
