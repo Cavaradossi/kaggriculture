@@ -569,6 +569,30 @@ def _capital_payback_animal_target(state, target):
     return min(int(target), max(0, placed))
 
 
+def _apply_day_cash_dp(state, buy_land_target, animal_target):
+    """1-day cash feasibility: hold expansion when overnight feed+reserve exceeds cash."""
+    if not _strategy.is_enabled(_strategy.L_DAY_CASH_DP):
+        return buy_land_target, animal_target, False
+    params = _strategy.params(_strategy.L_DAY_CASH_DP)
+    try:
+        reserve = max(0, int(params.get("min_reserve", 400)))
+    except (TypeError, ValueError):
+        reserve = 400
+    hungry = 0
+    placed = 0
+    for (_x, _y, tile) in state.animal_structures():
+        if tile.get("animal"):
+            placed += 1
+            if not tile.get("fed_today", False):
+                hungry += 1
+    wheat_px = float(state.price("WHEAT") or 1.0)
+    need = hungry * wheat_px + reserve
+    if float(state.money()) >= need:
+        return buy_land_target, animal_target, False
+    owned = max(0, len(list(state.farm.get("unlocked_quadrants", ["NW"]))) - 1)
+    return min(int(buy_land_target), owned), min(int(animal_target), placed), True
+
+
 _ANIMAL_PRODUCTS = {"GOOSE": "EGG", "COW": "MILK", "SHEEP": "WOOL"}
 _ANIMAL_FIRST_YIELD = {"GOOSE": 4, "COW": 8, "SHEEP": 6}
 _ANIMAL_INTERVAL = {"GOOSE": 1, "COW": 2, "SHEEP": 3}
@@ -1619,6 +1643,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         state, animal_targets, animal_target
     )
     animal_target = _capital_payback_animal_target(state, animal_target)
+    buy_land_target, animal_target, day_cash_hold = _apply_day_cash_dp(
+        state, buy_land_target, animal_target
+    )
     plant_caps, market_commitment_guarded = _apply_market_commitment_guard(
         state, plant_caps
     )
@@ -1685,6 +1712,11 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         ),
         "maintenance_fallback": maintenance_fallback,
         "deadline_sched": _strategy.is_enabled(_strategy.L_DEADLINE_SCHED),
+        "mission_stick": _strategy.is_enabled(_strategy.L_MISSION_STICK),
+        "day_cash_dp": _strategy.is_enabled(_strategy.L_DAY_CASH_DP),
+        "day_cash_hold": day_cash_hold,
+        "supply_interval": _strategy.is_enabled(_strategy.L_SUPPLY_INTERVAL),
+        "opp_recent_net": dict(opp_recent_net) if isinstance(opp_recent_net, dict) else {},
         "market_priority": _strategy.is_enabled(_strategy.L_MARKET_PRIORITY),
         "opponent_supply_pressure": _strategy.is_enabled(
             _strategy.L_OPPONENT_SUPPLY_PRESSURE

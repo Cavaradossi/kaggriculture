@@ -498,6 +498,31 @@ def _inventory_control_sell_n(state, item, sell_n, liquidate):
     return kept
 
 
+def _supply_interval_sell_n(state, item, sell_n, liquidate, plan):
+    """E3: when opponent recent net-sell dumps a product, hold our own dump."""
+    if liquidate or not plan.get("supply_interval"):
+        return sell_n
+    cfg = strategy_params(_strategy.L_SUPPLY_INTERVAL)
+    products = cfg.get("products") or ["MELON", "STRAWBERRY"]
+    if item not in products:
+        return sell_n
+    try:
+        dump = float(cfg.get("dump_threshold", 6))
+        hold_cap = max(0, int(cfg.get("hold_cap", 0)))
+    except (TypeError, ValueError):
+        return sell_n
+    recent = 0.0
+    blob = plan.get("opp_recent_net") or {}
+    if isinstance(blob, dict):
+        try:
+            recent = float(blob.get(item, 0.0) or 0.0)
+        except (TypeError, ValueError):
+            recent = 0.0
+    if recent >= dump:
+        return min(int(sell_n), hold_cap)
+    return sell_n
+
+
 def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     """Compose the market orders for one turn.
 
@@ -627,6 +652,7 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         sell_n = q if liquidate else min(q, cap)
         sell_n = _cohort_sell_cap(state, item, sell_n, opp_intervals, plan, liquidate)
         sell_n = _inventory_control_sell_n(state, item, sell_n, liquidate)
+        sell_n = _supply_interval_sell_n(state, item, sell_n, liquidate, plan)
         if sell_n > 0:
             orders.append(["SELL", item, sell_n])
             projected_sale_cash += sell_n * state.price(item)

@@ -71,6 +71,9 @@ L_PLANNER_BEHAVIOR = "planner_behavior"
 # exists yet. market_planner stays reactive (rebuilds SELL orders every turn).
 L_PLAN_CACHE = "plan_cache"
 L_INVENTORY_CONTROL = "inventory_control"  # E2.A default-OFF MR sell/hold
+L_MISSION_STICK = "mission_stick"          # E2.B cross-turn task continuity
+L_DAY_CASH_DP = "day_cash_dp"              # E2.C 1-day cash feasibility hold
+L_SUPPLY_INTERVAL = "supply_interval"      # E3 hold sells when opp dumps
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
@@ -82,7 +85,8 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_HERD_FEED_ORACLE, L_RESOURCE_ORACLE,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE,
-              L_INVENTORY_CONTROL)
+              L_INVENTORY_CONTROL, L_MISSION_STICK, L_DAY_CASH_DP,
+              L_SUPPLY_INTERVAL)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -92,7 +96,7 @@ DEFAULTS = {
     L_SPATIAL_CLUSTER: False,
     L_TERMINAL_CREW: False,
     L_TERMINAL_SWEEP: False,
-    L_OPENING_BOOK: True,
+    L_OPENING_BOOK: False,
     L_SHARED_PICKUP_BUDGET: False,
     L_PHASE_POLICY: False,
     L_MACRO_MIX: False,
@@ -115,6 +119,9 @@ DEFAULTS = {
     L_PLANNER_BEHAVIOR: False,
     L_PLAN_CACHE: False,
     L_INVENTORY_CONTROL: False,
+    L_MISSION_STICK: False,
+    L_DAY_CASH_DP: False,
+    L_SUPPLY_INTERVAL: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -435,6 +442,15 @@ PARAM_DEFAULTS = {
     L_INVENTORY_CONTROL: {
         "min_marginal_frac": 0.90,
         "products": ["MELON", "STRAWBERRY", "WOOL", "MILK"],
+    },
+    L_MISSION_STICK: {},
+    L_DAY_CASH_DP: {
+        "min_reserve": 400,
+    },
+    L_SUPPLY_INTERVAL: {
+        "dump_threshold": 6,
+        "hold_cap": 0,
+        "products": ["MELON", "STRAWBERRY"],
     },
 }
 

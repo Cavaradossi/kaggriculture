@@ -519,6 +519,61 @@ def _preferred_task_valid(task, state, plan, under_cap, unit_idx):
     return True
 
 
+def _apply_mission_stick(units, ordered_tasks, assignment, prev_missions):
+    """Keep last-turn targets when still valid; yield to a more urgent rank."""
+    if not _strategy.is_enabled(_strategy.L_MISSION_STICK):
+        return list(assignment)
+    n = len(units)
+    out = list(assignment)
+    if not ordered_tasks or n == 0:
+        return out
+    index_of = {}
+    for j, task in enumerate(ordered_tasks):
+        target = task.get("target")
+        if isinstance(target, (list, tuple)) and len(target) == 2:
+            index_of.setdefault((int(target[0]), int(target[1]), task.get("kind")), j)
+    for idx in range(n):
+        prev = None
+        if isinstance(prev_missions, (list, tuple)) and idx < len(prev_missions):
+            prev = prev_missions[idx]
+        if not isinstance(prev, dict):
+            continue
+        target = prev.get("target")
+        if not isinstance(target, (list, tuple)) or len(target) != 2:
+            continue
+        key = (int(target[0]), int(target[1]), prev.get("kind"))
+        stick_j = index_of.get(key)
+        if stick_j is None:
+            continue
+        hung = out[idx]
+        hung_rank = 10 ** 9 if hung is None else int(ordered_tasks[hung].get("rank", 9))
+        stick_rank = int(ordered_tasks[stick_j].get("rank", 9))
+        if hung is not None and hung_rank < stick_rank:
+            continue
+        holder = next((u for u in range(n) if out[u] == stick_j), None)
+        if holder is not None and holder != idx:
+            out[holder] = hung
+        out[idx] = stick_j
+    return out
+
+
+def _record_missions(ordered_tasks, assignment):
+    missions = []
+    for idx in assignment:
+        if idx is None or idx >= len(ordered_tasks):
+            missions.append(None)
+            continue
+        task = ordered_tasks[idx]
+        target = task.get("target")
+        if isinstance(target, (list, tuple)) and len(target) == 2:
+            missions.append({"target": (int(target[0]), int(target[1])),
+                             "kind": task.get("kind"),
+                             "rank": int(task.get("rank", 9))})
+        else:
+            missions.append(None)
+    return missions
+
+
 def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
                  preferred_task=None, acted=None, pickup_batch=1, behavior=None,
                  pickup_remaining=None):
@@ -842,7 +897,7 @@ def _sort_tasks(tasks):
     return sorted(tasks, key=lambda task: int(task.get("seq", 0)))
 
 
-def build_turn_actions(state, plan, routing_mode=None):
+def build_turn_actions(state, plan, routing_mode=None, missions=None):
     """One action per unit (index 0 = farmer, 1+ = hands).
 
     `claimed` is threaded through so units pick DISTINCT targets: the router is
@@ -879,6 +934,9 @@ def build_turn_actions(state, plan, routing_mode=None):
     ordered_tasks = _sort_tasks(tasks)
     assignment = ([None] * len(units) if mode == "legacy"
                   else assign(units, ordered_tasks, mode, zone_params))
+    assignment = _apply_mission_stick(units, ordered_tasks, assignment, missions)
+    if isinstance(missions, list):
+        missions[:] = _record_missions(ordered_tasks, assignment)
     pickup_remaining = ({"WHEAT": int(state.shed().get("WHEAT", 0) or 0)}
                         if plan.get("shared_pickup_budget") else None)
     actions = []

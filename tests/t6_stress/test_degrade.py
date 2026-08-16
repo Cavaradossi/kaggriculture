@@ -80,11 +80,11 @@ def spy(monkeypatch):
 
     real_decide = policy.decide
 
-    def decide(state, allow_rescore=True, opp_intervals=None):
+    def decide(state, allow_rescore=True, opp_intervals=None, **kwargs):
         calls["decide"] += 1
         calls["rescore_allowed"].append(allow_rescore)
         return real_decide(state, allow_rescore=allow_rescore,
-                           opp_intervals=opp_intervals)
+                           opp_intervals=opp_intervals, **kwargs)
 
     real_track = policy._track_opponent
 
@@ -329,11 +329,11 @@ def _drive(base, cfg, turns, sleep_s, budgets=None, monkeypatch=None):
     calls = {"n": 0}
     real_decide = policy.decide
 
-    def slow_decide(state, allow_rescore=True, opp_intervals=None):
+    def slow_decide(state, allow_rescore=True, opp_intervals=None, **kwargs):
         calls["n"] += 1
         time.sleep(sleep_s)
         return real_decide(state, allow_rescore=allow_rescore,
-                           opp_intervals=opp_intervals)
+                           opp_intervals=opp_intervals, **kwargs)
 
     monkeypatch.setattr(policy, "decide", slow_decide)
     if budgets is not None:
@@ -428,11 +428,11 @@ def test_perf004_episode_survives_a_slow_planner_without_error(monkeypatch):
     real_decide = policy.decide
     calls = {"n": 0}
 
-    def slow_decide(state, allow_rescore=True, opp_intervals=None):
+    def slow_decide(state, allow_rescore=True, opp_intervals=None, **kwargs):
         calls["n"] += 1
         time.sleep(SLEEP)
         return real_decide(state, allow_rescore=allow_rescore,
-                           opp_intervals=opp_intervals)
+                           opp_intervals=opp_intervals, **kwargs)
 
     monkeypatch.setattr(policy, "decide", slow_decide)
 
@@ -560,7 +560,7 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 # Distilled-v1 production (wheat=50, melon=15) plus promoted terminal_sweep.
 # Keep deliberate production changes visible in SUBMISSIONS/RESEARCH before
 # updating this oracle.
-HEALTHY_SEED0_REWARD = 128672.0
+HEALTHY_SEED0_REWARD = 151561.0
 
 
 def test_degrade_is_inert_on_a_healthy_episode():

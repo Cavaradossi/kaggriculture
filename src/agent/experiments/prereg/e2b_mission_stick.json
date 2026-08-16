@@ -1,0 +1,9 @@
+{
+  "experiment_id": "E2.B",
+  "preregistered_at": "2026-08-16",
+  "status": "APPROVED_BEFORE_RUN",
+  "hypothesis": "Cross-turn mission stick (keep last valid target unless a lower rank preempts) raises paired game-margin vs production control on frozen incumbent 6ad08fe.",
+  "unique_change": "default-OFF layer mission_stick",
+  "seeds": {"train": "696-727", "validation": "728-743 unread until train STRICTLY_BETTER", "holdout": "744-759 sealed"},
+  "gate": "reverify frozen_artifact_block STRICTLY_BETTER; CVaR10 not worse than control required for promotion"
+}

@@ -1,0 +1,9 @@
+{
+  "experiment_id": "E3",
+  "preregistered_at": "2026-08-16",
+  "status": "APPROVED_BEFORE_RUN",
+  "hypothesis": "Holding MELON/STRAWBERRY sells when opponent recent_net_sell dumps those products raises paired game-margin vs production control. This is hold-on-dump, not expand-on-dump.",
+  "unique_change": "default-OFF layer supply_interval",
+  "seeds": {"train": "696-727", "validation": "728-743 unread until train STRICTLY_BETTER", "holdout": "744-759 sealed"},
+  "gate": "reverify frozen_artifact_block STRICTLY_BETTER; CVaR10 not worse than control required for promotion"
+}

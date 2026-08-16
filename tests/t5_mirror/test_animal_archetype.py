@@ -61,8 +61,10 @@ def test_fertilizer_bootstrap_runnable_and_profitable(enable_animals):
 
 def test_fertilizer_bootstrap_keeps_all_animals_alive_after_financing_day(enable_animals):
     set_run_mode(RunMode.LOCAL_DEV)
+    from src.agent import strategy
     env = make("kaggriculture", configuration={"seed": 0})
-    env.run([agent, "pass"])
+    with strategy.temporary_overrides(layers={"opening_book": True}):
+        env.run([agent, "pass"])
     day3 = env.steps[72][0].observation
     animals = [tile.get("animal") for row in day3.farms[0].tiles
                for tile in row if isinstance(tile, dict) and tile.get("animal")]
@@ -86,18 +88,19 @@ def test_fertilizer_bootstrap_plan_uses_its_real_primary_species(enable_animals)
     assert plan["animal_mix"] == {"COW": 1, "SHEEP": 4}
 
 
-def test_opening_book_override_isolated_and_default_enabled(enable_animals):
+def test_opening_book_override_isolated_and_default_disabled(enable_animals):
     state = GameState(json.load(open("tests/fixtures/server_obs_step0.json"))["observation"])
     default_plan = decide(state)
-    assert default_plan["opening_book"] == FERTILIZER_BOOTSTRAP["opening_book"]
-    assert default_plan["opening_book_max_step"] == 49
+    assert default_plan["opening_book"] is None
     from src.agent import strategy
-    with strategy.temporary_overrides(layers={"opening_book": False}):
-        ablated_plan = decide(state)
-    assert ablated_plan["opening_book"] is None
-    assert default_plan["plant_caps"] == ablated_plan["plant_caps"]
-    assert default_plan["buy_land_target"] == ablated_plan["buy_land_target"]
+    with strategy.temporary_overrides(layers={"opening_book": True}):
+        enabled_plan = decide(state)
+    assert enabled_plan["opening_book"] == FERTILIZER_BOOTSTRAP["opening_book"]
+    assert enabled_plan["opening_book_max_step"] == 49
+    assert default_plan["plant_caps"] == enabled_plan["plant_caps"]
+    assert default_plan["buy_land_target"] == enabled_plan["buy_land_target"]
     with strategy.temporary_overrides(
+            layers={"opening_book": True},
             params_by_layer={"opening_book": {"max_step": 24}}):
         prefix_plan = decide(state)
     assert prefix_plan["opening_book"] == FERTILIZER_BOOTSTRAP["opening_book"]
