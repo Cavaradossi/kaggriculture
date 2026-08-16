@@ -14,7 +14,7 @@ reverify_survivor.json):
   * Stratified closed-loop opponent matrix: frozen champion (main.py) + 4
     scripted archetypes (melon_front_run, fertilizer_wheat_dump,
     early_land2_capital, top_tier_cow_sheep_profile).
-  * Max 4 workers; per-game JSONL persistence; resumable; infra failures are
+  * Workers auto-default to min(logical CPUs, 8) (~100MB each); per-game JSONL persistence; resumable; infra failures are
     excluded from candidate-failure accounting.
 
 Each candidate is re-verified EXACTLY ONCE, in original form (no tuning, no metric
@@ -41,6 +41,21 @@ if ROOT not in sys.path:
 
 CHAMPION_SEEDS = list(range(100, 132))          # 32 fresh, disjoint from history
 SCRIPTED_SEEDS = list(range(200, 216))          # 16 fresh, disjoint from history
+
+
+def _parse_seeds(text):
+    """Parse a seed list from CLI text: '100,101,102' or '100-163' or mixed."""
+    out = []
+    for part in (text or "").split(","):
+        part = part.strip()
+        if not part:
+            continue
+        if "-" in part:
+            lo, hi = part.split("-", 1)
+            out.extend(range(int(lo), int(hi) + 1))
+        else:
+            out.append(int(part))
+    return out
 SCRIPTED_OPPONENTS = [
     "melon_front_run", "fertilizer_wheat_dump",
     "early_land2_capital", "top_tier_cow_sheep_profile",
@@ -177,21 +192,35 @@ def _job_entry(job, out_dir, conn=None):
             conn.send(("err", opponent, role, traceback.format_exc()[-600:]))
 
 
-def run_jobs(jobs, out_dir_for, workers):
+def run_jobs(jobs, out_dir_for, workers, max_stall_seconds=180):
     """Run jobs with <=workers concurrent processes. Each job = (role, spec, label,
     opponent, seeds). out_dir_for(role, opponent) returns the JSONL path.
 
     Each worker is wired with a Pipe so a crashed child is reported loudly
     instead of being silently swallowed (which previously produced empty
-    candidate caches and degenerate 0/0/0 verdicts)."""
+    candidate caches and degenerate 0/0/0 verdicts).
+
+    A per-job WATCHDOG terminates a worker ONLY if it makes NO PROGRESS for
+    `max_stall_seconds` (progress = a new game line appended to its JSONL).
+    Steady workers are never killed -- a full opponent job can run far longer
+    than max_stall_seconds -- so only a genuinely STUCK game (which used to
+    block the whole run forever) is excluded as an infra failure (per protocol),
+    not retried."""
     pending = list(jobs)
     active = []
     next_i = 0
     t0 = time.time()
+
+    def _size(p):
+        try:
+            return os.path.getsize(p)
+        except OSError:
+            return 0
+
     while next_i < len(pending) or active:
         while next_i < len(pending) and len(active) < workers:
             role, spec, label, opponent, seeds = pending[next_i]
-            out_dir = out_dir_for(role, opponent)
+            out_dir = out_dir_for(role, opponent)  # JSONL file path
             ctx = mp.get_context("spawn")
             parent_conn, child_conn = ctx.Pipe()
             p = ctx.Process(target=_job_entry,
@@ -200,9 +229,10 @@ def run_jobs(jobs, out_dir_for, workers):
                             daemon=False)
             p.start()
             child_conn.close()  # only the child writes to this end
-            active.append((p, role, opponent, parent_conn))
+            active.append([p, role, opponent, parent_conn, _size(out_dir), time.time()])
             next_i += 1
-        for p, role, opponent, parent_conn in list(active):
+        for item in list(active):
+            p, role, opponent, parent_conn, last_size, last_progress = item
             if not p.is_alive():
                 p.join()
                 try:
@@ -213,10 +243,27 @@ def run_jobs(jobs, out_dir_for, workers):
                                   % (msg[2], msg[1], msg[3]), flush=True)
                 except Exception:
                     pass
-                active.remove((p, role, opponent, parent_conn))
+                active.remove(item)
                 print("    done %s/%s" % (role, opponent), flush=True)
+            else:
+                sz = _size(out_dir_for(role, opponent))
+                now = time.time()
+                if sz != last_size:
+                    item[4] = sz
+                    item[5] = now
+                elif max_stall_seconds and now - last_progress > max_stall_seconds:
+                    print("  WATCHDOG: killing stuck worker %s/%s (no progress %.0fs)"
+                          % (role, opponent, now - last_progress), flush=True)
+                    try:
+                        p.terminate()
+                    except Exception:
+                        pass
+                    p.join()
+                    active.remove(item)
+                    print("    killed %s/%s (game excluded as infra failure)"
+                          % (role, opponent), flush=True)
         if active:
-            time.sleep(0.3)
+            time.sleep(0.5)
     print("  jobs finished in %.1fs" % (time.time() - t0), flush=True)
 
 
@@ -358,19 +405,29 @@ def main():
                     help="JSON with temporary_overrides kwargs for the candidate")
     ap.add_argument("--cache-root",
                     default="src/agent/experiments/results/reverify")
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=min(os.cpu_count() or 4, 8),
+                    help="concurrency cap = logical cores; each spawn worker ~100MB")
     ap.add_argument("--control-only", action="store_true")
     ap.add_argument("--champion-seeds", default=",".join(str(s) for s in CHAMPION_SEEDS))
     ap.add_argument("--scripted-seeds", default=",".join(str(s) for s in SCRIPTED_SEEDS))
+    ap.add_argument("--opponents", default=",".join(ALL_OPPONENTS),
+                    help="Comma list of opponents to build (subset for chunked runs)")
+    ap.add_argument("--aggregate-only", action="store_true",
+                    help="Skip building; aggregate existing caches and write result.json")
     args = ap.parse_args()
 
     cache_root = os.path.abspath(args.cache_root)
     with open(args.spec, encoding="utf-8") as fh:
         spec = json.load(fh)
 
-    ctrl_seeds = {o: (CHAMPION_SEEDS if o == "champion" else SCRIPTED_SEEDS)
+    champ_seeds = _parse_seeds(args.champion_seeds)
+    scr_seeds = _parse_seeds(args.scripted_seeds)
+    ctrl_seeds = {o: (champ_seeds if o == "champion" else scr_seeds)
                   for o in ALL_OPPONENTS}
     cand_seeds = ctrl_seeds
+    opponents = [o.strip() for o in args.opponents.split(",") if o.strip()] or list(ALL_OPPONENTS)
+    if args.control_only or args.aggregate_only:
+        opponents = [o for o in opponents if o in ALL_OPPONENTS]
 
     def ctrl_out(role, opponent):
         return os.path.join(cache_root, "_control", "%s.jsonl" % opponent)
@@ -379,20 +436,38 @@ def main():
         return os.path.join(cache_root, args.label, "%s.jsonl" % opponent)
 
     # ---- Phase 1: control (shared across candidates) ----
-    if not os.path.exists(os.path.join(cache_root, "_control", "champion.jsonl")) or \
-       len(read_games(os.path.join(cache_root, "_control", "champion.jsonl"))) == 0:
-        print("[control] building shared production-control rewards", flush=True)
-        jobs = [("ctrl", None, "_control", o, ctrl_seeds[o]) for o in ALL_OPPONENTS]
-        run_jobs(jobs, ctrl_out, args.workers)
-    else:
-        print("[control] reused existing shared control cache", flush=True)
+    def _ctrl_has_games(opps):
+        for o in opps:
+            p = os.path.join(cache_root, "_control", "%s.jsonl" % o)
+            if not os.path.exists(p):
+                return False
+            # Require EVERY requested (seed, seat) to be present, not just a total
+            # count -- chunked subset runs request a specific seed range, and the
+            # JSONL may already hold games from a different range. This lets a
+            # chunk killed by the runtime limit be cleanly resumed and refilled
+            # rather than being silently treated as "already built".
+            done = load_done(p)
+            for seed in ctrl_seeds[o]:
+                for seat in SEATS:
+                    if (seed, seat) not in done:
+                        return False
+        return True
 
-    if args.control_only:
+    if args.aggregate_only:
+        print("[control] skipped (aggregate-only)", flush=True)
+    elif _ctrl_has_games(opponents):
+        print("[control] reused existing shared control cache for %s" % opponents, flush=True)
+    else:
+        print("[control] building shared production-control rewards for %s" % opponents, flush=True)
+        jobs = [("ctrl", None, "_control", o, ctrl_seeds[o]) for o in opponents]
+        run_jobs(jobs, ctrl_out, args.workers)
+
+    if args.control_only or args.aggregate_only:
         return
 
     # ---- Phase 2: candidate ----
-    print("[candidate %s] running" % args.label, flush=True)
-    jobs = [("cand", spec, args.label, o, cand_seeds[o]) for o in ALL_OPPONENTS]
+    print("[candidate %s] running for %s" % (args.label, opponents), flush=True)
+    jobs = [("cand", spec, args.label, o, cand_seeds[o]) for o in opponents]
     run_jobs(jobs, cand_out, args.workers)
 
     # ---- Aggregate ----

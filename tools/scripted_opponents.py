@@ -94,12 +94,17 @@ def _apply_archetype_pressure(base, observation, spec):
     shed = private.get("shed") if isinstance(private.get("shed"), dict) else {}
     day = int(observation.get("day", 0) or 0)
     market = action["market"]
-    _force_land_pressure(market, farm, spec)
-    _force_seed_pressure(market, observation, spec)
-    _force_animal_profile(market, farm, shed, spec)
-    _force_dump_pressure(market, spec)
-    _force_sell_pressure(market, shed, spec, day)
-    action["market"] = market[:10]
+    # Archetype pressure commands are collected separately and PREPENDED so the
+    # 10-slot market cap does not clobber them. The previous bug appended them
+    # after production's full 10-slot list and truncated them away, which made
+    # every archetype collapse to identical production play (no opponent spread).
+    pressure = []
+    _force_land_pressure(pressure, farm, spec)
+    _force_seed_pressure(pressure, observation, spec)
+    _force_animal_profile(pressure, farm, shed, spec)
+    _force_dump_pressure(pressure, spec)
+    _force_sell_pressure(pressure, shed, spec, day)
+    action["market"] = (pressure + market)[:10]
     return action
 
 

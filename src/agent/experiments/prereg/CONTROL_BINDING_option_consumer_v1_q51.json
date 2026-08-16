@@ -1,0 +1,20 @@
+{
+  "control_definition": "Production main.py at HEAD f6479fa, in-process (per-call strategy._CACHE save/restore), on-disk strategy.json (staged_cap2 + opening_book + terminal_sweep ON; all research layers OFF, option_consumer OFF). No override applied. Scripted opponents built with the FIXED tools/scripted_opponents.py (pressure prepended, actions differentiate).",
+  "commit": "f6479fa053d5d945382c86aa404a34285a022bd9",
+  "build_id": "0.1+f6479fa-dirty.07ad3a03.8b39324d.c1660af2.a6679dae",
+  "strategy_sha8": "b055c8b9",
+  "env": "kaggle-environments==1.32.6 (kaggriculture.py SHA fb9215c5... upstream 1fa13d78)",
+  "note": "Run executed on working tree with uncommitted harness changes (tools/scripted_opponents.py pressure-prepend fix + tools/reverify_survivor.py progress-based watchdog + workers auto-default min(cpu_count,8)). 'dirty' (git-available) build_id reflects tools/ edits only; src/ (incl. strategy.json) is clean and matches f6479fa. Control reward rebuilt from scratch for this run. This file does NOT overwrite the Q49 CONTROL_BINDING.json (which records cc81886); it is the Q51-specific binding.",
+  "seed_plan": {
+    "champion_seeds": "100..163 -> 64 fresh (100-131 rebuild Q49 under fixed opponents; 132-163 newly added)",
+    "scripted_seeds": "200..215 -> 16 fresh",
+    "seats": [0, 1],
+    "cluster_unit": "one seed after summing both seat orientations (mirror aggregation)"
+  },
+  "opponent_matrix": {
+    "champion": "in-process production agent (main.agent) forced to production strategy via per-call strategy._CACHE save/restore (replaces IsolatedFileAgent subprocess for memory safety; behavior identical)",
+    "scripted": ["melon_front_run", "fertilizer_wheat_dump", "early_land2_capital", "top_tier_cow_sheep_profile"]
+  },
+  "harness": "tools/reverify_survivor.py",
+  "gate": "STRICTLY_BETTER iff ci_low>0.5 AND crashes==0 AND mean_paired_margin>=0 AND disaster_rate_cand<=disaster_rate_ctrl; else WORSE/INCONCLUSIVE. CVaR10 and single-min attribution-only."
+}
