@@ -907,6 +907,68 @@ def _per_item_delta(cand, ctrl, field, role):
             if round(cand[field][role].get(k, 0) - ctrl[field][role].get(k, 0), 2) != 0}
 
 
+def _champion_sha12():
+    """First-12 of the CURRENT champion artifact sha from champion-lineage.json (None if missing)."""
+    p = os.path.join(ROOT, "replay_catalog", "champion-lineage.json")
+    if not os.path.exists(p):
+        return None
+    try:
+        d = json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return None
+    s = d.get("artifact_sha256")
+    return s[:12] if s else None
+
+
+def _opponent_block_from_traces(cache_root, seeds, seats):
+    """Read the TRUE opponent recorded in the trace headers (ground truth), not the
+    aggregate-time default. aggregate() used to hardcode DEFAULT_INCUMBENT_ARTIFACT,
+    which mislabeled the clean-re-verify run (against real champion 55475353) as the
+    old anchor af14b0f when --incumbent-path was omitted. Trace headers record the
+    artifact actually loaded at simulation time."""
+    champ_sha = _champion_sha12()
+    for seed in seeds:
+        for seat in seats:
+            cp = trace_path(cache_root, "cand", seed, seat)
+            if not os.path.exists(cp):
+                continue
+            try:
+                with gzip.open(cp, "rt") as fh:
+                    h = json.loads(fh.readline())
+            except Exception:
+                continue
+            art = h.get("opponent_artifact")
+            sha = h.get("opponent_artifact_sha256_12")
+            if not art or not sha:
+                continue
+            is_champ = (champ_sha is not None and sha == champ_sha)
+            if is_champ:
+                return {
+                    "artifact": art,
+                    "sha256_12": sha,
+                    "identity": "CURRENT CHAMPION 55475353 / 6ad08fe",
+                    "is_current_incumbent": True,
+                    "current_incumbent": "self (this run evaluates the current incumbent directly)",
+                    "saturation_note": "this run evaluates the current incumbent to resolve the Q52 control-misbinding sign conflict",
+                }
+            return {
+                "artifact": art,
+                "sha256_12": sha,
+                "identity": "frozen artifact %s" % art,
+                "is_current_incumbent": False,
+                "current_incumbent": "55475353 / 6ad08fe (this is NOT the evaluated opponent)",
+                "saturation_note": "production beats this artifact 127W/1L in Q52 (saturated zone)",
+            }
+    return {
+        "artifact": os.path.relpath(INCUMBENT_ARTIFACT, ROOT),
+        "sha256_12": _artifact_sha(INCUMBENT_ARTIFACT),
+        "identity": "UNKNOWN (no cand trace found; fallback to default)",
+        "is_current_incumbent": False,
+        "current_incumbent": "55475353 / 6ad08fe",
+        "saturation_note": "",
+    }
+
+
 def aggregate(cache_root, seeds, seats, q52_root):
     """Paired cand-vs-ctrl descriptive decomposition, per seed cluster (both seats)."""
     clusters, missing = {}, []
@@ -939,6 +1001,13 @@ def aggregate(cache_root, seeds, seats, q52_root):
 
     strat = load_q52_stratification(q52_root)
     pos, neg = set(strat["positive_seeds"]), set(strat["negative_seeds"])
+    opp = _opponent_block_from_traces(cache_root, seeds, seats)
+    scope_limit = (SCOPE_LIMIT
+                   if not opp["is_current_incumbent"] else
+                   "Clean re-verify: evaluates the CURRENT incumbent (55475353/6ad08fe) "
+                   "with a clean option_consumer-OFF baseline, to resolve the Q52 "
+                   "control-misbinding sign conflict. NOT a causal generalization; NOT "
+                   "promotion evidence; NOT upload authorization.")
 
     def block(seed_set, name):
         rows = [c for s, c in clusters.items() if (seed_set is None or s in seed_set)]
@@ -960,7 +1029,7 @@ def aggregate(cache_root, seeds, seats, q52_root):
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "scope_limit": SCOPE_LIMIT,
+        "scope_limit": scope_limit,
         "causal_claim": False,
         "metric_name": "descriptive contribution decomposition",
         "metric_note": ("Category totals describe CO-OCCURRENCE with the observed "
@@ -968,14 +1037,7 @@ def aggregate(cache_root, seeds, seats, q52_root):
                         "revenue are simultaneous outcomes; these numbers do not "
                         "identify a causal component. Component ablation is a separate "
                         "preregistration."),
-        "opponent": {
-            "artifact": os.path.relpath(INCUMBENT_ARTIFACT, ROOT),
-            "sha256_12": _artifact_sha(INCUMBENT_ARTIFACT),
-            "identity": "OLD submission 55455634 / af14b0f (FERT-PAIR-001)",
-            "is_current_incumbent": False,
-            "current_incumbent": "55475353 / 6ad08fe (NOT evaluated here)",
-            "saturation_note": "production beats this artifact 127W/1L in Q52",
-        },
+        "opponent": opp,
         "stratification": strat,
         "all_seeds": block(None, "all_seeds_descriptive"),
         "exploratory_slices": {
