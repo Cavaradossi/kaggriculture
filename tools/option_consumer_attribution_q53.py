@@ -689,9 +689,30 @@ def load_q52_stratification(q52_root, label="option_consumer_v1", opponent="incu
     POST-OUTCOME: this split is defined by looking at Q52's outcome. It is an
     exploratory slice, NOT an independent validation set (prereg
     seed_stratification_policy).
+
+    Path resolution is resilient: --q52-root may be EITHER the parent results dir
+    (.../reverify_q52) OR the per-candidate dir (.../reverify_q52/option_consumer_v1).
+    The doubled-path form (.../option_consumer_v1/option_consumer_v1/incumbent.jsonl)
+    was a silent-failure trap; we now fall back instead of returning an empty slice.
     """
-    cand_p = os.path.join(q52_root, label, "%s.jsonl" % opponent)
-    ctrl_p = os.path.join(q52_root, "_control", "%s.jsonl" % opponent)
+    def _resolve(primary, fallback):
+        if os.path.exists(primary):
+            return primary, False
+        if os.path.exists(fallback):
+            return fallback, True
+        return primary, False
+
+    cand_primary = os.path.join(q52_root, label, "%s.jsonl" % opponent)
+    cand_fallback = os.path.join(q52_root, "%s.jsonl" % opponent)
+    ctrl_primary = os.path.join(q52_root, "_control", "%s.jsonl" % opponent)
+    ctrl_fallback = os.path.join(os.path.dirname(q52_root.rstrip(os.sep)),
+                                 "_control", "%s.jsonl" % opponent)
+    cand_p, cand_fixed = _resolve(cand_primary, cand_fallback)
+    ctrl_p, ctrl_fixed = _resolve(ctrl_primary, ctrl_fallback)
+    if cand_fixed or ctrl_fixed:
+        sys.stderr.write(
+            "[q53] WARN: --q52-root %r did not contain '%s/'; fell back to %s\n"
+            % (q52_root, label, cand_p if cand_fixed else ctrl_p))
 
     def read(path):
         out = {}
@@ -1160,6 +1181,12 @@ def main():
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(res, fh, indent=2, ensure_ascii=False)
     st = res["stratification"]
+    if st["n_clusters"] == 0:
+        sys.stderr.write(
+            "[q53] WARN: Q52 stratification EMPTY (n_clusters=0) -> exploratory slice "
+            "empty. Check --q52-root points at the parent results dir (.../reverify_q52) "
+            "or the per-candidate dir (.../reverify_q52/option_consumer_v1); both forms "
+            "are now accepted.\n")
     print("=== Q53 descriptive decomposition (NOT causal) ===")
     print("stratification: %d clusters -> %d positive / %d negative / %d zero"
           % (st["n_clusters"], st["n_positive"], st["n_negative"], st["n_zero"]))
