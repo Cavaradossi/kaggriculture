@@ -1,12 +1,12 @@
 {
   "competition": "kaggriculture",
-  "submission_id": 55455634,
-  "git_commit": "af14b0f0b6db9838a8d98543e1e879af7057f040",
-  "git_tag": "sub/2026-08-12-c",
-  "agent_path": ".wt_fert_base/main.py",
-  "artifact_path": "dist/sub-FERT-PAIR-001-af14b0f.tar.gz",
-  "artifact_sha256": "9d69ec80efd5d8eff5c0a0a666859c4b196562aae9b4fd4d77278249645e2898",
+  "submission_id": 55475353,
+  "git_commit": "6ad08fe6bc4435176c6ee1ee98a812045b88b636",
+  "git_tag": "sub/2026-08-13-top1-cap2",
+  "agent_path": "main.py",
+  "artifact_path": "dist/sub-TOP1-CAP2-55475353-6ad08fe.tar.gz",
+  "artifact_sha256": "bf6d2608cc0ffb50dbca5d8d0947f9a795401746c84eecd75c91c8f4eceaf239",
   "gate_policy": "independent_seed_clusters",
-  "updated_at": "2026-08-12T21:00:00+08:00",
-  "note": "Scores are dynamic; identity and reproducible artifact define the lock."
+  "updated_at": "2026-08-16T13:55:00+08:00",
+  "note": "Corrected 2026-08-16: prior lock pointed at af14b0f (55455634, FERT-PAIR-001, 818.3) which was NEVER the champion -- it was a stale anchor. True CURRENT CHAMPION per SUBMISSIONS.md is 55475353 (TOP1-CAP2-001, 909.9, git 6ad08fe); 55514254 is its champion-restore resubmission (same lineage 9b218091). Artifact reconstructed via 'git archive 6ad08fe -- main.py src'. Scores are dynamic; identity and reproducible artifact define the lock."
 }

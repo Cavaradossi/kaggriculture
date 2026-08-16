@@ -1,0 +1,64 @@
+{
+  "experiment_id": "Q52-rebuild",
+  "title": "option_consumer v1 干净复验：对真实 champion（55475353 / 6ad08fe）用干净 ctrl 重测，解决 Q52 错绑导致的符号冲突",
+  "kind": "PREREGISTERED_CLEAN_Reverify -- current-incumbent head-to-head with clean control; resolves Q52's misbound-control + wrong-opponent sign conflict; NO promotion, NO upload (promotion requires separate validation/risk/release gate)",
+  "preregistered_at": "2026-08-16",
+  "approved_at": "2026-08-16 (user: approved run; artifact reconstructed from 6ad08fe; smoke vs real champion PASSED)",
+  "status": "APPROVED_FOR_IMPLEMENTATION",
+  "motivation": "Q52 报告配对比赛 margin delta = −120.9（候选略劣），但 Q53 干净 ctrl 隔离下 own_final_margin = +1514（候选占优）。两者是同一物理量（own−opp 配对差）却符号相反。根因：Q52 的 'production control' 绑定错位（control binding 仍错位），且 Q52 的 'frozen incumbent' 实为旧锚点 af14b0f（55455634/af14b0f，FERT-PAIR-001，818.3），并非真实 champion。按用户 prescribed step #1，须从 6ad08fe 精确重建并审计当前 incumbent，用 Q53 这套干净 ctrl 重测，得到权威符号。",
+  "audit_of_incumbent": {
+    "true_current_champion": "55475353 = TOP1-CAP2-001（SUBMISSIONS.md 标 CURRENT CHAMPION，publicScore 909.9，git 6ad08fe）",
+    "champion_restore": "55514254 = 同策略 champion-restore 重提（同 lineage 9b218091…，源 6ad08fe），2026-08-14",
+    "reconstructed_artifact": "dist/sub-TOP1-CAP2-55475353-6ad08fe.tar.gz",
+    "reconstructed_sha256": "bf6d2608cc0ffb50dbca5d8d0947f9a795401746c84eecd75c91c8f4eceaf239",
+    "reconstruction_method": "git archive 6ad08fe -- main.py src | gzip（含根 main.py + src，blob 与 6ad08fe 一致：main.py=60ef0e6d，policy.py=8fc10aca，strategy.json=f71f7563）",
+    "stale_lock_finding": "champion-lineage.json 仍锁 af14b0f（55455634），日期 2026-08-12，未随 55475353 晋升更新——锁文件已过期。在任何 authority/promotion 声明前必须修正该锁文件（本实验授权修复记录，但不擅自改写 provenance）。"
+  },
+  "scope_limit": "仅对真实 champion 55475353/6ad08fe（重建工件）评估 option_consumer 干净 ctrl 对照。不评估旧锚点 af14b0f（那是 Q52/Q53 的错误对象，已撤销 authority 措辞）。不 promote、不上传；若干净 delta 为正，仅说明'错绑控制导致 Q52 符号相反'，仍须走用户 prescribed step #3-4 的 validation/risk/release gate 才构成 promote 证据。",
+  "question": "option_consumer（ON）相对干净 ctrl（OFF）对真实 champion 55475353 的配对 (own−opp) 现金/margin 增量是多少？Q52 的 −120.9 是否仅为错绑控制 + 错误对手导致的假象？",
+  "hypothesis": "干净 ctrl 下（option_consumer OFF vs ON，同对手 55475353），配对 (own−opp) 增量应显著为正（与 Q53 的 +1514 同向），从而推翻 Q52 的 −120.9；即 option_consumer 对真实 champion 确有正贡献，Q52 的符号为负是方法学假象。",
+  "method": {
+    "type": "offline_clean_head_to_head",
+    "no_promotion": true,
+    "no_upload": true,
+    "harness": "option_consumer_attribution_q53.py（cand=option_consumer ON vs ctrl=option_consumer OFF，同对手），复用 q53-trace-v1",
+    "incumbent_artifact": "dist/sub-TOP1-CAP2-55475353-6ad08fe.tar.gz (sha256 bf6d2608…)",
+    "incumbent_identity": "55475353 / 55514254 / 6ad08fe（当前真实 champion，非 af14b0f 旧锚点）",
+    "control_definition": "当前 src/agent（research 分支）option_consumer OFF。注意：此 control 未必与 55475353 的基线条字节一致（research 分支已演进）；对照隔离的是 option_consumer 这一 LAYER 对真实 champion 的效应。更严格的'字节一致 control' = 把我们的 agent 也从 6ad08fe 重建，作为可选 refinement（见 implementation_order #6）。",
+    "seeds": "incumbent 300-363（64 cluster，双座位），与 Q52/Q53 一致",
+    "primary_metric": "配对 (own−opp) 现金/margin delta，cand − ctrl（干净控制）。即 Q52 报 −120.9、Q53 报 +1514 的同一物理量，但此处对手=真实 champion 且控制干净。",
+    "secondary_metric": "own_cash delta / opp_cash delta 分离（验证共享市场泄漏是否同样出现在真实 champion 上）；与 Q53 对 af14b0f 的 +1514 对比，确认符号一致性。",
+    "outputs": [
+      "src/agent/experiments/results/attribution_q53_rebuild/traces/{arm}/seed{seed}_seat{seat}.jsonl.gz",
+      "src/agent/experiments/results/attribution_q53_rebuild/smoke_report.json",
+      "src/agent/experiments/results/attribution_q53_rebuild/clean_reverify_decomposition.json"
+    ]
+  },
+  "metrics": {
+    "primary": "paired (own−opp) cash/margin delta, cand − ctrl (clean control), vs real champion",
+    "secondary": "own/opp cash delta split；与 Q52 −120.9 / Q53 +1514 的符号对照",
+    "explicit_non_goal": "不评估旧锚点 af14b0f；不提供 promotion evidence；不做组件级因果（那是 Q54 消融）"
+  },
+  "decision_rule": "若干净 delta 显著为正 → Q52 的 −120.9 被判定为错绑控制 + 错误对手的方法学假象，option_consumer 对真实 champion 有正贡献。此时仍不构成 promote：须经用户 prescribed step #3-4 的 validation/risk/release gate，且共享市场泄漏（opp_cash 增量）仍是减分项。若干净 delta ~0 或为负 → option_consumer 对真实 champion 无助，放弃或重设计。绝不以本实验直接 promote 或上传。",
+  "evidence_chain": [
+    "src/agent/experiments/results/attribution_q53/descriptive_decomposition.json (Q53 干净 ctrl：+1514 vs 弱对手 af14b0f)",
+    "src/agent/experiments/results/reverify_q52/option_consumer_v1/result.json (Q52 错绑控制：−120.9)",
+    "docs/SUBMISSIONS.md (55475353 = CURRENT CHAMPION, 6ad08fe)",
+    "replay_catalog/champion-lineage.json (STALE: 锁 af14b0f，须修正)"
+  ],
+  "implementation_order": [
+    "1. smoke：单 seed 对重建工件 55475353 加载 + 对照跑通（机制校验，已启动后台）",
+    "2. 全量 64 seed × cand/ctrl 对 55475353",
+    "3. --aggregate-only 生成 clean_reverify_decomposition.json（干净 delta）",
+    "4. 与 Q52 −120.9 / Q53 +1514 对照，判定符号冲突是否由错绑控制解释",
+    "5. 仅当干净 delta 为正且用户 prescribed 时，才路由到 validation/risk/release gate",
+    "6. 可选 refinement：把我们的 control agent 也从 6ad08fe 重建，做字节一致 ctrl 复测"
+  ],
+  "implementation_status": {
+    "artifact_reconstructed": "dist/sub-TOP1-CAP2-55475353-6ad08fe.tar.gz (sha256 bf6d2608…, git archive 6ad08fe -- main.py src)",
+    "smoke_vs_real_champion": "PASS 2026-08-16 (seed=300 seat=0, cand/ctrl, 16/16): artifact loads via IsolatedFileAgent; cand margin +3770 vs ctrl -605 (single-seed preview, NOT the result)",
+    "full_sweep": "NOT yet run -- USER runs on their terminal (approved 2026-08-16); --aggregate-only -> clean_reverify_decomposition.json"
+  },
+  "command": "./.venv/bin/python tools/option_consumer_attribution_q53.py --spec src/agent/experiments/specs/reverify_option_consumer_v1.json --cache-root src/agent/experiments/results/attribution_q53_rebuild --incumbent-seeds 300-363 --incumbent-path dist/sub-TOP1-CAP2-55475353-6ad08fe.tar.gz --workers 2",
+  "note": "本实验替换 Q52 的错误对象（af14b0f 旧锚点）为真实 champion（55475353/6ad08fe），并用 Q53 干净 ctrl 方法学。champion-lineage.json 过期锁已于 2026-08-16 修正为 55475353（审计发现已处理）。全量扫描由用户在终端运行后交我解读干净 delta 与 -120.9/+1514 的符号对照。"
+}
