@@ -147,13 +147,17 @@ def _obs(obj):
 
 def run_limited(agents, seed, max_steps):
     from kaggle_environments import make
+    from tools.obs_codec import encode_observation
     env = make("kaggriculture", configuration={"seed": int(seed)})
     env.reset()
     steps = 0
     while (not env.done) and steps < int(max_steps):
         actions = []
         for i, agent in enumerate(agents):
-            actions.append(agent(_obs(env.state[i].observation), env.configuration))
+            actions.append(agent(
+                encode_observation(_obs(env.state[i].observation)),
+                env.configuration,
+            ))
         env.step(actions)
         steps += 1
     return env, steps
@@ -212,6 +216,7 @@ def play_one(job):
     }
     t0 = time.perf_counter()
     try:
+        from tools.obs_codec import farm_money, terminal_rewards
         set_run_mode(RunMode.LOCAL_DEV)
         reset_sessions()
         pd.reset_q56_feature_log()
@@ -225,15 +230,17 @@ def play_one(job):
             agents = [prod_agent, opp] if seat == 0 else [opp, prod_agent]
             env, steps = run_limited(agents, seed, max_steps)
             own = seat
-            obs0 = env.state[0].observation
-            own_cash = _farm_money(obs0, own)
-            opp_cash = _farm_money(obs0, 1 - own)
+            rewards = terminal_rewards(env)
+            own_cash = farm_money(env, own)
+            opp_cash = farm_money(env, 1 - own)
             rec.update({
                 "status": str(env.state[own].status),
                 "steps": steps,
                 "own_cash": own_cash,
                 "opp_cash": opp_cash,
                 "game_margin": own_cash - opp_cash,
+                "reward": rewards[own],
+                "opp_reward": rewards[1 - own],
                 "feature_key": _feature_mode(pd.Q56_FEATURE_LOG),
                 "n_feature_rows": len(pd.Q56_FEATURE_LOG),
                 "elapsed_s": round(time.perf_counter() - t0, 3),

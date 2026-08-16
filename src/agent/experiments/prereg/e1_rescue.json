@@ -1,0 +1,14 @@
+{
+  "experiment_id": "E1",
+  "title": "three named rescues after E0_PASS: option_consumer_v1, p9_zp8_sp2, opening_book_false",
+  "preregistered_at": "2026-08-16",
+  "status": "APPROVED_BEFORE_RUN",
+  "entry": "E0_PASS on seeds 600-615",
+  "seeds": {"train": "616-647", "validation": "648-663 unread until train STRICTLY_BETTER", "holdout": "664-679 sealed"},
+  "opponents": "frozen incumbent 6ad08fe/55475353 as IsolatedFileAgent; production control = layer OFF",
+  "scripted": "include only if action-trace hashes differ on a shared observation; otherwise INVALID and omit from promotion pool",
+  "candidates_locked": ["option_consumer_v1", "p9_zp8_sp2", "opening_book_false"],
+  "one_upsample": "option_consumer_v1 may upsample once to 616-663 train+val merge ONLY if prereg upsample flag is set after INCONCLUSIVE; default off",
+  "verdict": "STRICTLY_BETTER iff ci_low>0.5 AND crashes==0 AND mean_paired_game_delta>=0 AND CVaR10(game_margin) not worse than control",
+  "workers": "min(cpu-2, 28)"
+}

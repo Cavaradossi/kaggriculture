@@ -468,6 +468,36 @@ def _enforce_shed_inequality(orders, state, feed_reserve, buffer):
     return kept
 
 
+def _inventory_control_sell_n(state, item, sell_n, liquidate):
+    """Trim a SELL so later units do not walk too far down the sale curve."""
+    if liquidate or sell_n <= 0:
+        return sell_n
+    if not _strategy.is_enabled(_strategy.L_INVENTORY_CONTROL):
+        return sell_n
+    params = _strategy.params(_strategy.L_INVENTORY_CONTROL)
+    products = params.get("products") or []
+    if products and item not in products:
+        return sell_n
+    try:
+        min_frac = float(params.get("min_marginal_frac", 0.90))
+        inv = int((state.market.get("inventory") or {}).get(item, 10000) or 10000)
+    except (TypeError, ValueError):
+        return sell_n
+    from src.agent.lib.prices import sale_price_path
+    path = sale_price_path(item, int(sell_n), I0=inv)
+    if not path:
+        return sell_n
+    first = float(path[0] or 0.0)
+    if first <= 0:
+        return 0
+    kept = 0
+    for quote in path:
+        if float(quote) < min_frac * first:
+            break
+        kept += 1
+    return kept
+
+
 def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     """Compose the market orders for one turn.
 
@@ -596,6 +626,7 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         cap = max(cap, pressure_caps.get(item, cap))
         sell_n = q if liquidate else min(q, cap)
         sell_n = _cohort_sell_cap(state, item, sell_n, opp_intervals, plan, liquidate)
+        sell_n = _inventory_control_sell_n(state, item, sell_n, liquidate)
         if sell_n > 0:
             orders.append(["SELL", item, sell_n])
             projected_sale_cash += sell_n * state.price(item)

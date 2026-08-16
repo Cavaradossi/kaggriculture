@@ -70,6 +70,7 @@ L_PLANNER_BEHAVIOR = "planner_behavior"
 # ON, decide() is called only at hour==0, on quadrant growth, or when no plan
 # exists yet. market_planner stays reactive (rebuilds SELL orders every turn).
 L_PLAN_CACHE = "plan_cache"
+L_INVENTORY_CONTROL = "inventory_control"  # E2.A default-OFF MR sell/hold
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
@@ -80,7 +81,8 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_OPTION_CONSUMER_V3, L_OPTION_CONSUMER_Q56,
               L_HERD_FEED_ORACLE, L_RESOURCE_ORACLE,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
-              L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE)
+              L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE,
+              L_INVENTORY_CONTROL)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -112,6 +114,7 @@ DEFAULTS = {
     L_BEHAVIORAL_SEARCH: False,
     L_PLANNER_BEHAVIOR: False,
     L_PLAN_CACHE: False,
+    L_INVENTORY_CONTROL: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -428,6 +431,10 @@ PARAM_DEFAULTS = {
         # Discount for the unit homed in a shed corner's quadrant on shed
         # pickup tasks (each quadrant ferries its own load).
         "shed_penalty": 4,
+    },
+    L_INVENTORY_CONTROL: {
+        "min_marginal_frac": 0.90,
+        "products": ["MELON", "STRAWBERRY", "WOOL", "MILK"],
     },
 }
 

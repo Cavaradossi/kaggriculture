@@ -161,7 +161,8 @@ class IsolatedFileAgent:
             raise RuntimeError(payload)
 
     def __call__(self, observation, configuration):
-        self._connection.send((observation, configuration))
+        from tools.obs_codec import encode_observation
+        self._connection.send((encode_observation(observation), configuration))
         kind, payload = self._connection.recv()
         if kind == "error":
             raise RuntimeError(payload)

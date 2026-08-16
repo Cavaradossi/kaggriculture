@@ -1,0 +1,11 @@
+{
+  "id": "e2a_inventory_control",
+  "parent": "E0",
+  "status": "PREREGISTERED",
+  "source": "docs/PERSPECTIVES_ANALYSIS.md §14 batch sell/hold; not dump→expand",
+  "hypothesis": "A default-OFF sell trim that stops when sale_price_path marginal quote falls below min_marginal_frac of the first unit raises paired game margin vs production control on E1 train seeds only after E0 PASS and E1 NO_SURVIVOR.",
+  "layer": "inventory_control",
+  "seeds": "Do not reuse E0 600-615 or sealed 664-679. If E1 consumes 616-647, E2 train uses 680-695 (addendum).",
+  "e2_train_addendum": {"lo": 680, "hi": 695},
+  "no_distill_without_oracle_gap": true
+}

@@ -10,8 +10,9 @@ reverify_survivor.json):
     can be positive even when the candidate loses the actual match).
   * PRIMARY metric: paired match-margin delta vs control (identical opponent,
     seed, seat) + Wilson 95% CI LOWER BOUND. The "incumbent" opponent is a
-    FROZEN artifact (default dist/sub-FERT-PAIR-001-af14b0f.tar.gz), loaded as
-    an isolated file agent -- NOT live production self-play.
+    FROZEN artifact (default .wt_champion_6ad08fe/main.py for 55475353/6ad08fe),
+    loaded as an isolated file agent -- NOT live production self-play.
+    The old af14b0f tarball is a weak diagnostic only, never authority.
   * RISK metrics (preregistered, reported, NOT a single-min veto):
         - CVaR10  = mean of worst 10% of candidate balances
         - disaster_rate = fraction of episodes that CRASH or end with balance < 0
@@ -22,7 +23,7 @@ reverify_survivor.json):
   * Stratified closed-loop opponent matrix: frozen incumbent + 4 scripted
     archetypes (melon_front_run, fertilizer_wheat_dump, early_land2_capital,
     top_tier_cow_sheep_profile).
-  * Workers auto-default to min(logical CPUs, 8) (~100MB each); per-game JSONL persistence; resumable; infra failures are
+  * Workers auto-default to min(logical CPUs - 2, 28); per-game JSONL persistence; resumable; infra failures are
     excluded from candidate-failure accounting.
 
 Each candidate is re-verified EXACTLY ONCE, in original form (no tuning, no metric
@@ -50,7 +51,7 @@ if ROOT not in sys.path:
 INCUMBENT_SEEDS = list(range(300, 364))        # 64 fresh, disjoint from ALL prior ranges
 SCRIPTED_SEEDS = list(range(400, 416))          # 16 fresh, disjoint from ALL prior ranges
 DEFAULT_INCUMBENT_ARTIFACT = os.path.join(
-    ROOT, "dist", "sub-FERT-PAIR-001-af14b0f.tar.gz")
+    os.path.dirname(ROOT), ".wt_champion_6ad08fe", "main.py")
 # Frozen incumbent artifact can be overridden via --incumbent-path or this env var.
 INCUMBENT_ARTIFACT = os.environ.get("KAGG_INCUMBENT_ARTIFACT",
                                     DEFAULT_INCUMBENT_ARTIFACT)
@@ -121,14 +122,7 @@ def append_game(path, rec):
 
 
 def _load_frozen_incumbent_agent(tgz_path):
-    """Extract a packaged submission tar.gz and return it as an isolated
-    file agent -- a TRULY FROZEN incumbent, loaded in its own interpreter, not
-    the live production main.py.
-
-    Falls back to None if the artifact is missing/unreadable so the caller can
-    decide (e.g. fall back to in-process production self-play, clearly logged).
-    The extracted dir is cached (keyed by tarball sha) so repeated runs reuse it.
-    """
+    """Load a frozen incumbent as IsolatedFileAgent from main.py or a tar.gz."""
     import tarfile
     import hashlib
     import tempfile
@@ -140,6 +134,12 @@ def _load_frozen_incumbent_agent(tgz_path):
     if not os.path.exists(tgz_path):
         print("  [incumbent] artifact not found: %s" % tgz_path, flush=True)
         return None
+    if tgz_path.endswith(".py"):
+        try:
+            return IsolatedFileAgent(tgz_path)
+        except Exception as _e:
+            print("  [incumbent] main.py load failed: %s" % _e, flush=True)
+            return None
     try:
         with open(tgz_path, "rb") as fh:
             h = hashlib.sha256(fh.read()).hexdigest()[:12]
@@ -150,8 +150,6 @@ def _load_frozen_incumbent_agent(tgz_path):
             os.makedirs(dest, exist_ok=True)
             with tarfile.open(tgz_path) as tf:
                 tf.extractall(dest)
-            # Fallback: tarball may nest under a wrapper dir; locate the real
-            # entry point (a main.py whose parent also contains the src package).
             if not os.path.isfile(main_py):
                 candidates = []
                 for _root, _dirs, files in os.walk(dest):
@@ -228,6 +226,7 @@ def _run_job(role, spec, label, opponent, seeds, out_dir):
             rec = {"role": role, "label": label, "opponent": opponent,
                    "seed": seed, "seat": seat}
             try:
+                from tools.obs_codec import farm_money, terminal_rewards
                 with ctx:
                     env = make("kaggriculture", configuration={"seed": seed})
                     if seat == 0:
@@ -237,8 +236,12 @@ def _run_job(role, spec, label, opponent, seeds, out_dir):
                         agents = [opp, prod_agent]
                         own = 1
                     env.run(agents)
-                    rec["reward"] = float(env.state[own].reward or 0.0)
-                    rec["opp_reward"] = float(env.state[1 - own].reward or 0.0)
+                    rewards = terminal_rewards(env)
+                    rec["reward"] = rewards[own]
+                    rec["opp_reward"] = rewards[1 - own]
+                    rec["own_cash"] = farm_money(env, own)
+                    rec["opp_cash"] = farm_money(env, 1 - own)
+                    rec["game_margin"] = rec["own_cash"] - rec["opp_cash"]
                     rec["status"] = env.state[own].status
             except BaseException:
                 rec["reward"] = None
@@ -531,8 +534,8 @@ def main():
                     help="JSON with temporary_overrides kwargs for the candidate")
     ap.add_argument("--cache-root",
                     default="src/agent/experiments/results/reverify")
-    ap.add_argument("--workers", type=int, default=min(os.cpu_count() or 4, 8),
-                    help="concurrency cap = logical cores; each spawn worker ~100MB")
+    ap.add_argument("--workers", type=int, default=max(1, min((os.cpu_count() or 4) - 2, 28)),
+                    help="spawn workers; default uses most physical cores and leaves 2 free")
     ap.add_argument("--control-only", action="store_true")
     ap.add_argument("--incumbent-seeds", default=",".join(str(s) for s in INCUMBENT_SEEDS))
     ap.add_argument("--scripted-seeds", default=",".join(str(s) for s in SCRIPTED_SEEDS))
