@@ -1,0 +1,54 @@
+{
+  "id": "reverify-option-consumer-v1-fixed-001",
+  "kind": "PREREGISTERED -- authoritative Q52 re-verification of option_consumer v1 (written BEFORE the run; replaces the INVALID_COMPARISON Q51 prereg)",
+  "preregistered_at": "2026-08-15 (authored before run; the run itself executes on the user's own terminal, no sandbox time limit)",
+  "hypothesis": "With the corrected harness (both own+opp reward saved; ACTUAL match margin = own-opp within the same game; PAIRED game-margin delta vs control = (cand_own-cand_opp)-(ctrl_own-ctrl_opp); authority verdict = frozen-incumbent head-to-head), the option_consumer v1 re-verify yields a VALID paired game-margin delta verdict. If primary_incumbent is STRICTLY_BETTER, option_consumer v1 becomes a legitimate promotion candidate; if not, it stays PROMISING (wrongly-killed hypothesis unconfirmed by valid evidence).",
+  "control_binding": {
+    "commit": "783f5f49cf333ca66212737129857191ff196599",
+    "build_id_note": "Run on the harness-fix commit 783f5f4 (production main.py + tools/reverify_survivor.py with the metric/incumbent fixes). strategy.json is unchanged from prior production (strategy_sha8 b055c8b9).",
+    "strategy_sha8": "b055c8b9",
+    "env": "kaggle-environments==1.32.6 (kaggriculture.py SHA fb9215c5... upstream 1fa13d78)",
+    "incumbent_artifact": "dist/sub-FERT-PAIR-001-af14b0f.tar.gz",
+    "control_definition": "CONTROL = production main.py at HEAD 783f5f4 (in-process, per-call strategy._CACHE save/restore; staging_cap2+opening_book+terminal_sweep ON, all research layers OFF, option_consumer OFF). The OPPONENT that BOTH control and candidate play against is the FROZEN incumbent artifact loaded via tools.crop_mix_search.IsolatedFileAgent (own interpreter) -- NOT live production self-play. Because control is the incumbent lineage, control-vs-incumbent is ~break-even, so the candidate-vs-incumbent paired delta measures the candidate's improvement over the incumbent.",
+    "note": "This is the corrected design the user prescribed: load the frozen incumbent artifact, delete the ambiguous 'champion' naming. Seed 100-131 (Q49 overlap) and the ex-post Q51 prereg are NOT reused."
+  },
+  "gate": {
+    "authority_metric": "primary_incumbent = frozen-incumbent head-to-head paired match-margin delta + Wilson 95% CI LOWER BOUND (candidate vs control on identical seed/seat; margin = own-opp within the same game).",
+    "diagnostic_metric": "pooled 'overall' block (incumbent + 4 scripted) is DIAGNOSTIC ONLY -- the scripted archetypes are a known evaluator-calibration defect (E0): byte-identical realized reward across all 4, so they are correlated, not independent, coverage and bias the pooled margin negative. It must NOT be the promotion gate.",
+    "risk_metrics": {
+      "cvar10": "mean of worst 10% of candidate end balances (attribution only)",
+      "disaster_rate": "fraction of episodes that CRASH or end balance < 0 (genuine failure, not low-positive tail)"
+    },
+    "single_min_rule": "SINGLE-MIN is recorded & attributed only; it NEVER vetoes alone.",
+    "verdict_STRICTLY_BETTER_iff": "primary_incumbent.ci_low > 0.5 AND crashes == 0 AND primary_incumbent.mean_paired_game_delta >= 0 AND disaster_rate(cand) <= disaster_rate(ctrl).",
+    "otherwise": "WORSE if primary_incumbent.ci_high<0.5 or mean_paired_game_delta<0 or disaster_rate worse; else INCONCLUSIVE.",
+    "paired_score_delta": "cand_own - ctrl_own is reported for attribution but is NOT the promotion metric (it ignores the opponent's coin)."
+  },
+  "seed_plan": {
+    "incumbent_seeds": "300..363 -> 64 fresh (disjoint from train/val/holdout 0-45, reverify 100-215, bb external 211/223/227/229/233). Authority sample.",
+    "scripted_seeds": "400..415 -> 16 fresh, disjoint from ALL prior ranges. Diagnostic coverage only.",
+    "seats": [0, 1],
+    "cluster_unit": "one seed after summing both seat orientations (mirror aggregation)",
+    "total_clusters": "80 (incumbent authority 64 + 4 scripted x 16 diagnostic = 64 diagnostic, but pooled block is NON-authority)"
+  },
+  "opponent_matrix": {
+    "incumbent": "FROZEN artifact dist/sub-FERT-PAIR-001-af14b0f.tar.gz, loaded as an isolated file agent (own interpreter) -- the single non-degenerate Bradley-Terry head-to-head proxy and the AUTHORITY opponent. NOT live production self-play.",
+    "scripted": ["melon_front_run", "fertilizer_wheat_dump", "early_land2_capital", "top_tier_cow_sheep_profile"],
+    "scripted_caveat": "Known E0 defect: after the pressure-prepend fix these archetypes produce DISTINCT market actions, but their realized rewards remain byte-identical across all 4 -- correlated, not independent, coverage. Reported as diagnostic only; the authority verdict rests solely on the incumbent block."
+  },
+  "execution": {
+    "harness": "tools/reverify_survivor.py",
+    "command": "python tools/reverify_survivor.py --label option_consumer_v1 --spec src/agent/experiments/specs/reverify_option_consumer_v1.json --cache-root src/agent/experiments/results/reverify_q52 --incumbent-seeds 300-363 --scripted-seeds 400-415 --incumbent-path dist/sub-FERT-PAIR-001-af14b0f.tar.gz",
+    "max_workers": "auto min(cpu_count,8) on user machine (each spawn worker ~100MB)",
+    "persistence": "per-game JSONL; resumable; infra ERROR records excluded from candidate-failure accounting",
+    "per_candidate_runs": "EXACTLY ONE original-form re-verification (no tuning, no metric swap, no seed peeking, no sealed-holdout read)"
+  },
+  "candidate": {
+    "label": "option_consumer_v1",
+    "spec_file": "src/agent/experiments/specs/reverify_option_consumer_v1.json",
+    "evidence": "RESEARCH.md Q43 (option-consumer-001); Q51 (INVALID_COMPARISON, UNREGISTERED_POSTHOC); Q49 re-verify (paired 0.583, ci_low 0.483)",
+    "why_priority": "Only candidate with a positive point estimate at Q49; Q51 gave +2563 own-balance delta and 43/21 positive on the (wrong) metric. Most promising wrongly-killed line, but Q51 cannot authorize upload. This Q52 re-verify is the valid test.",
+    "form": "UNCHANGED vs Q49/Q51 -- option_consumer layer ON, production option_consumer params as-is (min_day 9, max_day 18, min_cash_after_land 900, min_herd 8, min_crop_units 32, target_wheat 56, target_strawberry 40, target_melon 10, target_carrot 8), routing_mode 'hungarian'. No parameter change."
+  },
+  "outcome_policy": "Survivor forms an evidence commit ONLY. If primary_incumbent STRICTLY_BETTER, deliver an uploadable agent + the manual submit command and proceed to validation/risk-check/full release gate (per user step 6). If not STRICTLY_BETTER, status stays PROMISING (no upload, no production change). Does NOT modify production, package, or upload unless STRICTLY_BETTER on the VALID metric. Not expanded to other candidates or combination experiments."
+}
