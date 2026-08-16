@@ -1,7 +1,7 @@
 {
   "id": "reverify-option-consumer-v1-large-001",
-  "kind": "doubled-seed paired re-verification of option_consumer v1, post scripted-opponent fix",
-  "preregistered_at": "execution-time, per user-approved plan in conversation (agreed next step: 先修 scripted 对手退化，再更大样本重验 option_consumer_v1). The run was executed by the user on their own terminal after approval; this file records the fixed protocol ex post for provenance.",
+  "kind": "UNREGISTERED_POSTHOC -- doubled-seed re-verification of option_consumer v1 (ex post; contains the run's result; NOT a valid preregistration)",
+  "preregistered_at": "EX POST. Written after the run. Per the user review this file is INVALID as a preregistration: it records results inline and the run had 4 methodological defects (paired-score metric not actual match margin; 'champion' was live production self-play not a frozen incumbent artifact; seeds 100-131 overlapped Q49; ex-post provenance). Authoritative preregistration is reverify_option_consumer_v1_fixed.json (Q52).",
   "hypothesis": "option_consumer v1 was the only candidate with a positive point estimate at Q49 (paired 0.583, ci_low 0.483 -- one line short of the 0.5 gate). Doubling champion seeds (32->64) plus the fixed, action-differentiated scripted opponents will tighten the Wilson CI enough to decide: either STRICTLY_BETTER (ci_low>0.5 AND mean_paired_margin>=0 vs the fixed control) or confirm INCONCLUSIVE/margin-negative.",
   "control_binding": {
     "commit": "f6479fa053d5d945382c86aa404a34285a022bd9",

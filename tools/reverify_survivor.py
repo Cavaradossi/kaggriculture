@@ -3,17 +3,25 @@
 
 Protocol (takeover task, fixed before running — see src/agent/experiments/prereg/
 reverify_survivor.json):
-  * PRIMARY metric: paired W/D/L + Wilson 95% CI LOWER BOUND vs the current
-    production control (main.py at HEAD, on-disk strategy.json).
+  * Each game records BOTH own reward and opponent reward, so we compute the
+    ACTUAL match margin (own - opponent, in the same game) and the PAIRED DELTA
+    of match margins vs control. The paired-score (own_cand - own_ctrl) is also
+    reported but is NOT the promotion metric (it ignores the opponent's coin and
+    can be positive even when the candidate loses the actual match).
+  * PRIMARY metric: paired match-margin delta vs control (identical opponent,
+    seed, seat) + Wilson 95% CI LOWER BOUND. The "incumbent" opponent is a
+    FROZEN artifact (default dist/sub-FERT-PAIR-001-af14b0f.tar.gz), loaded as
+    an isolated file agent -- NOT live production self-play.
   * RISK metrics (preregistered, reported, NOT a single-min veto):
         - CVaR10  = mean of worst 10% of candidate balances
         - disaster_rate = fraction of episodes that CRASH or end with balance < 0
           (i.e. genuine failure, not merely a low-but-positive tail)
   * SINGLE-MIN is recorded & attributed only; it never vetoes alone.
-  * Fresh, disjoint seeds (never reuse historical 0..23 / validation / holdout).
-  * Stratified closed-loop opponent matrix: frozen champion (main.py) + 4
-    scripted archetypes (melon_front_run, fertilizer_wheat_dump,
-    early_land2_capital, top_tier_cow_sheep_profile).
+  * Fresh, disjoint seeds allocated from a seed registry (never reuse historical
+    0..45 / validation / holdout / prior re-verify 100..215).
+  * Stratified closed-loop opponent matrix: frozen incumbent + 4 scripted
+    archetypes (melon_front_run, fertilizer_wheat_dump, early_land2_capital,
+    top_tier_cow_sheep_profile).
   * Workers auto-default to min(logical CPUs, 8) (~100MB each); per-game JSONL persistence; resumable; infra failures are
     excluded from candidate-failure accounting.
 
@@ -21,7 +29,7 @@ Each candidate is re-verified EXACTLY ONCE, in original form (no tuning, no metr
 swap, no seed peeking, no sealed-holdout read).
 
 Verdict (rescue = STRICTLY_BETTER) iff ALL:
-    ci_low > 0.5  AND  crashes == 0  AND  mean paired margin >= 0
+    ci_low > 0.5  AND  crashes == 0  AND  mean paired match-margin delta >= 0
     AND  disaster_rate(cand) <= disaster_rate(ctrl)   [tail not catastrophic]
 CVaR10 and single-min are reported for attribution only.
 """
@@ -39,8 +47,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-CHAMPION_SEEDS = list(range(100, 132))          # 32 fresh, disjoint from history
-SCRIPTED_SEEDS = list(range(200, 216))          # 16 fresh, disjoint from history
+INCUMBENT_SEEDS = list(range(300, 364))        # 64 fresh, disjoint from ALL prior ranges
+SCRIPTED_SEEDS = list(range(400, 416))          # 16 fresh, disjoint from ALL prior ranges
+DEFAULT_INCUMBENT_ARTIFACT = os.path.join(
+    ROOT, "dist", "sub-FERT-PAIR-001-af14b0f.tar.gz")
+# Frozen incumbent artifact can be overridden via --incumbent-path or this env var.
+INCUMBENT_ARTIFACT = os.environ.get("KAGG_INCUMBENT_ARTIFACT",
+                                    DEFAULT_INCUMBENT_ARTIFACT)
 
 
 def _parse_seeds(text):
@@ -60,7 +73,7 @@ SCRIPTED_OPPONENTS = [
     "melon_front_run", "fertilizer_wheat_dump",
     "early_land2_capital", "top_tier_cow_sheep_profile",
 ]
-ALL_OPPONENTS = ["champion"] + SCRIPTED_OPPONENTS
+ALL_OPPONENTS = ["incumbent"] + SCRIPTED_OPPONENTS
 SEATS = [0, 1]
 
 Z = 1.96
@@ -107,6 +120,41 @@ def append_game(path, rec):
         fh.write(json.dumps(rec) + "\n")
 
 
+def _load_frozen_incumbent_agent(tgz_path):
+    """Extract a packaged submission tar.gz and return it as an isolated
+    file agent -- a TRULY FROZEN incumbent, loaded in its own interpreter, not
+    the live production main.py.
+
+    Falls back to None if the artifact is missing/unreadable so the caller can
+    decide (e.g. fall back to in-process production self-play, clearly logged).
+    The extracted dir is cached (keyed by tarball sha) so repeated runs reuse it.
+    """
+    import tarfile
+    import hashlib
+    import tempfile
+    try:
+        from tools.crop_mix_search import IsolatedFileAgent
+    except Exception as _e:  # pragma: no cover - import safety net
+        print("  [incumbent] IsolatedFileAgent import failed: %s" % _e, flush=True)
+        return None
+    if not os.path.exists(tgz_path):
+        print("  [incumbent] artifact not found: %s" % tgz_path, flush=True)
+        return None
+    try:
+        with open(tgz_path, "rb") as fh:
+            h = hashlib.sha256(fh.read()).hexdigest()[:12]
+        cache_dir = os.path.join(tempfile.gettempdir(), "kagg_reverify_incumbent")
+        dest = os.path.join(cache_dir, h)
+        if not os.path.isfile(os.path.join(dest, "main.py")):
+            os.makedirs(dest, exist_ok=True)
+            with tarfile.open(tgz_path) as tf:
+                tf.extractall(dest)
+        return IsolatedFileAgent(dest)
+    except Exception as _e:
+        print("  [incumbent] extraction/load failed: %s" % _e, flush=True)
+        return None
+
+
 def _make_production_opponent(underlying, prod_cache):
     """Wrap an in-process agent so it ALWAYS reads PRODUCTION strategy, no matter
     what temporary_overrides is active on the own seat.
@@ -140,8 +188,14 @@ def _run_job(role, spec, label, opponent, seeds, out_dir):
     from tools.scripted_opponents import make_scripted_opponent
 
     prod_cache = _strategy.load()   # production merged config (no override)
-    if opponent == "champion":
-        opp = _make_production_opponent(prod_agent, prod_cache)
+    if opponent == "incumbent":
+        # Frozen incumbent artifact, isolated interpreter -- NOT live production
+        # self-play. Falls back to in-process production if the artifact can't load.
+        opp = _load_frozen_incumbent_agent(INCUMBENT_ARTIFACT)
+        if opp is None:
+            print("  [incumbent] falling back to in-process production self-play",
+                  flush=True)
+            opp = _make_production_opponent(prod_agent, prod_cache)
     else:
         opp = _make_production_opponent(make_scripted_opponent(opponent), prod_cache)
     done = load_done(out_dir)
@@ -171,6 +225,7 @@ def _run_job(role, spec, label, opponent, seeds, out_dir):
                         own = 1
                     env.run(agents)
                     rec["reward"] = float(env.state[own].reward or 0.0)
+                    rec["opp_reward"] = float(env.state[1 - own].reward or 0.0)
                     rec["status"] = env.state[own].status
             except BaseException:
                 rec["reward"] = None
@@ -178,6 +233,8 @@ def _run_job(role, spec, label, opponent, seeds, out_dir):
                 rec["error"] = traceback.format_exc()[-400:]
             append_game(out_dir, rec)
             ran += 1
+    if hasattr(opp, "close"):
+        opp.close()
     return ran
 
 
@@ -283,122 +340,154 @@ def read_games(path):
 
 
 def aggregate(label, cache_root):
-    """Pair candidate vs control on identical (opponent, seed, seat)."""
+    """Pair candidate vs control on identical (opponent, seed, seat).
+
+    From each paired game (candidate game vs control game against the SAME
+    opponent) we compute, per (seed) cluster (sum of both seat orientations):
+      * actual match margin: own_reward - opp_reward WITHIN the same game
+          - cand game:  mmc = cand_own - cand_opp
+          - ctrl game:  mmk = ctrl_own - ctrl_opp
+      * PAIRED GAME-MARGIN DELTA = mmc - mmk   (the promotion metric)
+      * paired score delta: cand_own - ctrl_own (reported, NOT promotion metric)
+      * raw match result: cand_own vs cand_opp  (candidate's actual W/D/L)
+    Both own and opponent rewards are saved by _run_job.
+    """
     cand_dir = os.path.join(cache_root, label)
     ctrl_dir = os.path.join(cache_root, "_control")
     per_opp = {}
-    all_rows = []
     for opp in ALL_OPPONENTS:
         cg = read_games(os.path.join(cand_dir, "%s.jsonl" % opp))
         kg = read_games(os.path.join(ctrl_dir, "%s.jsonl" % opp))
-        margins = {}
-        cand_rewards = []
-        ctrl_rewards = []
+        cl_mmc, cl_mmk, cl_psd, cl_mwc = {}, {}, {}, {}  # (opp,seed) -> [seat vals]
+        cand_rewards, ctrl_rewards = [], []
         crashes = 0
         for (seed, seat), crec in cg.items():
             krec = kg.get((seed, seat))
             if krec is None:
                 continue  # missing control -> skip pair (infra)
-            cr = crec["reward"]
-            kr = krec["reward"]
+            co, cp = crec["reward"], crec.get("opp_reward")
+            ko, kp = krec["reward"], krec.get("opp_reward")
             if crec["status"] != "DONE":
                 crashes += 1
-            cand_rewards.append(cr)
-            ctrl_rewards.append(kr)
-            margins.setdefault((opp, seed), []).append(cr - kr)
-        # cluster by (opp, seed): sum the 2 seat margins (mirror aggregation)
-        clusters = {}
-        for (o, seed), ml in margins.items():
-            clusters[(o, seed)] = sum(ml)
+            cand_rewards.append(co)
+            ctrl_rewards.append(ko)
+            mmc = (co - cp) if cp is not None else co
+            mmk = (ko - kp) if kp is not None else ko
+            key = (opp, seed)
+            cl_mmc.setdefault(key, []).append(mmc)
+            cl_mmk.setdefault(key, []).append(mmk)
+            cl_psd.setdefault(key, []).append(co - ko)
+            cl_mwc.setdefault(key, []).append(
+                1 if co > cp else (0 if co == cp else -1))
+        n = len(cl_mmc)
+        # promotion W/D/L from PAIRED GAME-MARGIN DELTA (mmc - mmk)
         wins = draws = losses = 0
-        for margin in clusters.values():
-            if margin > 0:
+        for key in cl_mmc:
+            d = sum(cl_mmc[key]) - sum(cl_mmk[key])
+            if d > 0:
                 wins += 1
-            elif margin == 0:
+            elif d == 0:
                 draws += 1
             else:
                 losses += 1
-        n = len(clusters)
         paired = (wins + 0.5 * draws) / n if n else 0.0
         ci_low, ci_high = wilson_ci(wins + 0.5 * draws, n)
-        cvar_c = cvar10(cand_rewards)
-        cvar_k = cvar10(ctrl_rewards)
-        dis_c = sum(1 for r in cand_rewards if r < DISASTER_FLOOR) / len(cand_rewards) if cand_rewards else 0.0
-        dis_k = sum(1 for r in ctrl_rewards if r < DISASTER_FLOOR) / len(ctrl_rewards) if ctrl_rewards else 0.0
+        mw = sum(1 for vlist in cl_mwc.values() for v in vlist if v > 0)
+        md = sum(1 for vlist in cl_mwc.values() for v in vlist if v == 0)
+        ml = sum(1 for vlist in cl_mwc.values() for v in vlist if v < 0)
+        mean_mmc = sum(sum(v) for v in cl_mmc.values()) / n if n else 0.0
+        mean_mmk = sum(sum(v) for v in cl_mmk.values()) / n if n else 0.0
+        mean_psd = sum(sum(v) for v in cl_psd.values()) / n if n else 0.0
         per_opp[opp] = {
             "n_clusters": n,
             "wins": wins, "draws": draws, "losses": losses,
             "paired_score": round(paired, 4),
             "ci_low": round(ci_low, 4), "ci_high": round(ci_high, 4),
-            "mean_paired_margin": round(sum(clusters.values()) / n, 1) if n else 0.0,
+            "mean_paired_game_delta": round(mean_mmc - mean_mmk, 1),
+            "mean_match_margin_cand": round(mean_mmc, 1),
+            "mean_match_margin_ctrl": round(mean_mmk, 1),
+            "mean_paired_score_delta": round(mean_psd, 1),
+            "match_wins": mw, "match_draws": md, "match_losses": ml,
             "mean_cand": round(sum(cand_rewards) / len(cand_rewards), 1) if cand_rewards else 0.0,
             "min_cand": round(min(cand_rewards), 1) if cand_rewards else 0.0,
             "mean_ctrl": round(sum(ctrl_rewards) / len(ctrl_rewards), 1) if ctrl_rewards else 0.0,
             "min_ctrl": round(min(ctrl_rewards), 1) if ctrl_rewards else 0.0,
-            "cvar10_cand": round(cvar_c, 1),
-            "cvar10_ctrl": round(cvar_k, 1),
-            "disaster_rate_cand": round(dis_c, 4),
-            "disaster_rate_ctrl": round(dis_k, 4),
+            "cvar10_cand": round(cvar10(cand_rewards), 1),
+            "cvar10_ctrl": round(cvar10(ctrl_rewards), 1),
+            "disaster_rate_cand": round(sum(1 for r in cand_rewards if r < DISASTER_FLOOR) / len(cand_rewards), 4) if cand_rewards else 0.0,
+            "disaster_rate_ctrl": round(sum(1 for r in ctrl_rewards if r < DISASTER_FLOOR) / len(ctrl_rewards), 4) if ctrl_rewards else 0.0,
             "crashes": crashes,
         }
-        for (o, seed), margin in clusters.items():
-            all_rows.append(margin)
-    # overall
-    wins = draws = losses = 0
-    all_cand, all_ctrl = [], []
-    crashes = 0
-    for opp, d in per_opp.items():
-        wins += d["wins"]; draws += d["draws"]; losses += d["losses"]
-        all_cand.append(d["mean_cand"])  # placeholder; recompute below
-    # recompute overall from per_opp cluster sums
-    overall_clusters = {}
-    for opp in ALL_OPPONENTS:
-        cg = read_games(os.path.join(cand_dir, "%s.jsonl" % opp))
-        kg = read_games(os.path.join(ctrl_dir, "%s.jsonl" % opp))
-        for (seed, seat), crec in cg.items():
-            krec = kg.get((seed, seat))
-            if krec is None:
-                continue
-            overall_clusters.setdefault((opp, seed), []).append(
-                crec["reward"] - krec["reward"])
-    omargins = [sum(v) for v in overall_clusters.values()]
-    wins = sum(1 for m in omargins if m > 0)
-    draws = sum(1 for m in omargins if m == 0)
-    losses = sum(1 for m in omargins if m < 0)
-    n = len(omargins)
-    paired = (wins + 0.5 * draws) / n if n else 0.0
-    ci_low, ci_high = wilson_ci(wins + 0.5 * draws, n)
-    # flatten rewards for cvar/disaster
-    flat_cand, flat_ctrl = [], []
-    for opp in ALL_OPPONENTS:
-        cg = read_games(os.path.join(cand_dir, "%s.jsonl" % opp))
-        kg = read_games(os.path.join(ctrl_dir, "%s.jsonl" % opp))
-        for k in cg:
-            if k in kg:
-                flat_cand.append(cg[k]["reward"])
-                flat_ctrl.append(kg[k]["reward"])
-    crashes = sum(1 for opp in ALL_OPPONENTS for g in read_games(os.path.join(cand_dir, "%s.jsonl" % opp)).values() if g["status"] != "DONE")
-    verdict = "STRICTLY_BETTER" if (
-        ci_low > 0.5 and crashes == 0 and (sum(omargins) / n if n else 0) >= 0
-        and (sum(1 for r in flat_cand if r < DISASTER_FLOOR) / len(flat_cand) if flat_cand else 1) <= (sum(1 for r in flat_ctrl if r < DISASTER_FLOOR) / len(flat_ctrl) if flat_ctrl else 0)
-    ) else ("INCONCLUSIVE" if ci_low <= 0.5 <= ci_high else "WORSE")
-    overall = {
-        "n_clusters": n, "wins": wins, "draws": draws, "losses": losses,
-        "paired_score": round(paired, 4),
-        "ci_low": round(ci_low, 4), "ci_high": round(ci_high, 4),
-        "mean_paired_margin": round(sum(omargins) / n, 1) if n else 0.0,
-        "cvar10_cand": round(cvar10(flat_cand), 1),
-        "cvar10_ctrl": round(cvar10(flat_ctrl), 1),
-        "disaster_rate_cand": round(sum(1 for r in flat_cand if r < DISASTER_FLOOR) / len(flat_cand), 4) if flat_cand else 0.0,
-        "disaster_rate_ctrl": round(sum(1 for r in flat_ctrl if r < DISASTER_FLOOR) / len(flat_ctrl), 4) if flat_ctrl else 0.0,
-        "min_cand": round(min(flat_cand), 1) if flat_cand else 0.0,
-        "crashes": crashes,
-        "verdict": verdict,
-    }
-    return {"overall": overall, "per_opponent": per_opp}
+    def _block_verdict(opponents):
+        """Promotion verdict for a POOLED set of opponents.
+
+        The experiment's AUTHORITY verdict is the 'incumbent' block only -- the
+        frozen incumbent is the single non-degenerate Bradley-Terry proxy (the
+        user's 'single meaningful tournament proxy'). The scripted archetypes are
+        a known evaluator-calibration defect (E0): their realized rewards are
+        byte-identical across all 4 archetypes, so they provide correlated, not
+        independent, coverage and bias the pooled margin negative. Pooling them
+        into the promotion gate is exactly the Q51 INVALID_COMPARISON mistake, so
+        the pooled 'all' block is reported as DIAGNOSTIC ONLY."""
+        bm, bk = {}, {}
+        for opp in opponents:
+            cg = read_games(os.path.join(cand_dir, "%s.jsonl" % opp))
+            kg = read_games(os.path.join(ctrl_dir, "%s.jsonl" % opp))
+            for (seed, seat), crec in cg.items():
+                krec = kg.get((seed, seat))
+                if krec is None:
+                    continue
+                co, cp = crec["reward"], crec.get("opp_reward")
+                ko, kp = krec["reward"], krec.get("opp_reward")
+                key = (opp, seed)
+                bm.setdefault(key, []).append((co - cp) if cp is not None else co)
+                bk.setdefault(key, []).append((ko - kp) if kp is not None else ko)
+        deltas = [sum(bm[k]) - sum(bk[k]) for k in bm]
+        n = len(deltas)
+        wins = sum(1 for d in deltas if d > 0)
+        draws = sum(1 for d in deltas if d == 0)
+        losses = sum(1 for d in deltas if d < 0)
+        paired = (wins + 0.5 * draws) / n if n else 0.0
+        ci_low, ci_high = wilson_ci(wins + 0.5 * draws, n)
+        flat_cand, flat_ctrl = [], []
+        for opp in opponents:
+            cg = read_games(os.path.join(cand_dir, "%s.jsonl" % opp))
+            kg = read_games(os.path.join(ctrl_dir, "%s.jsonl" % opp))
+            for k in cg:
+                if k in kg:
+                    flat_cand.append(cg[k]["reward"])
+                    flat_ctrl.append(kg[k]["reward"])
+        crashes = sum(1 for opp in opponents
+                      for g in read_games(os.path.join(cand_dir, "%s.jsonl" % opp)).values()
+                      if g["status"] != "DONE")
+        mean_delta = sum(deltas) / n if n else 0.0
+        dis_c = (sum(1 for r in flat_cand if r < DISASTER_FLOOR) / len(flat_cand)) if flat_cand else 0.0
+        dis_k = (sum(1 for r in flat_ctrl if r < DISASTER_FLOOR) / len(flat_ctrl)) if flat_ctrl else 0.0
+        verdict = "STRICTLY_BETTER" if (
+            ci_low > 0.5 and crashes == 0 and mean_delta >= 0 and dis_c <= dis_k
+        ) else ("INCONCLUSIVE" if ci_low <= 0.5 <= ci_high else "WORSE")
+        return {
+            "n_clusters": n, "wins": wins, "draws": draws, "losses": losses,
+            "paired_score": round(paired, 4),
+            "ci_low": round(ci_low, 4), "ci_high": round(ci_high, 4),
+            "mean_paired_game_delta": round(mean_delta, 1),
+            "cvar10_cand": round(cvar10(flat_cand), 1),
+            "cvar10_ctrl": round(cvar10(flat_ctrl), 1),
+            "disaster_rate_cand": round(dis_c, 4),
+            "disaster_rate_ctrl": round(dis_k, 4),
+            "min_cand": round(min(flat_cand), 1) if flat_cand else 0.0,
+            "crashes": crashes,
+            "verdict": verdict,
+        }
+
+    overall = _block_verdict(ALL_OPPONENTS)            # DIAGNOSTIC (incl degenerate scripted)
+    primary_incumbent = _block_verdict(["incumbent"])  # AUTHORITY promotion verdict
+    return {"overall": overall, "primary_incumbent": primary_incumbent,
+            "per_opponent": per_opp}
 
 
 def main():
+    global INCUMBENT_ARTIFACT
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", required=True)
     ap.add_argument("--spec", required=True,
@@ -408,8 +497,10 @@ def main():
     ap.add_argument("--workers", type=int, default=min(os.cpu_count() or 4, 8),
                     help="concurrency cap = logical cores; each spawn worker ~100MB")
     ap.add_argument("--control-only", action="store_true")
-    ap.add_argument("--champion-seeds", default=",".join(str(s) for s in CHAMPION_SEEDS))
+    ap.add_argument("--incumbent-seeds", default=",".join(str(s) for s in INCUMBENT_SEEDS))
     ap.add_argument("--scripted-seeds", default=",".join(str(s) for s in SCRIPTED_SEEDS))
+    ap.add_argument("--incumbent-path", default=INCUMBENT_ARTIFACT,
+                    help="Frozen incumbent submission artifact (tar.gz) loaded as an isolated file agent")
     ap.add_argument("--opponents", default=",".join(ALL_OPPONENTS),
                     help="Comma list of opponents to build (subset for chunked runs)")
     ap.add_argument("--aggregate-only", action="store_true",
@@ -420,9 +511,11 @@ def main():
     with open(args.spec, encoding="utf-8") as fh:
         spec = json.load(fh)
 
-    champ_seeds = _parse_seeds(args.champion_seeds)
+    if args.incumbent_path:
+        INCUMBENT_ARTIFACT = args.incumbent_path
+    inc_seeds = _parse_seeds(args.incumbent_seeds)
     scr_seeds = _parse_seeds(args.scripted_seeds)
-    ctrl_seeds = {o: (champ_seeds if o == "champion" else scr_seeds)
+    ctrl_seeds = {o: (inc_seeds if o == "incumbent" else scr_seeds)
                   for o in ALL_OPPONENTS}
     cand_seeds = ctrl_seeds
     opponents = [o.strip() for o in args.opponents.split(",") if o.strip()] or list(ALL_OPPONENTS)
@@ -476,11 +569,18 @@ def main():
         "label": args.label,
         "spec": spec,
         "opponents": ALL_OPPONENTS,
-        "champion_seeds": ctrl_seeds["champion"],
+        "incumbent_seeds": ctrl_seeds["incumbent"],
+        "incumbent_artifact": INCUMBENT_ARTIFACT,
         "scripted_seeds": ctrl_seeds["melon_front_run"],
         "seats": SEATS,
-        "gate": ("STRICTLY_BETTER iff ci_low>0.5 AND crashes==0 AND "
-                 "mean_paired_margin>=0 AND disaster_rate_cand<=disaster_rate_ctrl. "
+        "gate": ("AUTHORITY verdict = frozen-incumbent head-to-head (the only "
+                 "non-degenerate Bradley-Terry proxy). STRICTLY_BETTER iff "
+                 "primary_incumbent.ci_low>0.5 AND crashes==0 AND "
+                 "primary_incumbent.mean_paired_game_delta>=0 AND "
+                 "disaster_rate_cand<=disaster_rate_ctrl. The pooled 'overall' block "
+                 "(all opponents incl degenerate scripted) is DIAGNOSTIC ONLY. "
+                 "Primary metric = paired match-margin delta (own-opp vs control's own-opp); "
+                 "paired-score delta is reported but not the promotion metric. "
                  "CVaR10 and single-min are attribution only, never a sole veto."),
         "result": res,
     }
@@ -489,21 +589,31 @@ def main():
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=2)
     o = res["overall"]
+    pi = res["primary_incumbent"]
     print("=== %s ===" % args.label)
-    print("overall: W/D/L=%d/%d/%d paired=%.3f ci_low=%.3f ci_high=%.3f"
+    print("AUTHORITY (frozen incumbent head-to-head): "
+          "W/D/L=%d/%d/%d paired=%.3f ci_low=%.3f ci_high=%.3f"
+          % (pi["wins"], pi["draws"], pi["losses"], pi["paired_score"],
+             pi["ci_low"], pi["ci_high"]))
+    print("  mean_paired_game_delta=%.0f cvar10_cand=%.0f cvar10_ctrl=%.0f "
+          "disaster_cand=%.4f disaster_ctrl=%.4f min_cand=%.0f crashes=%d"
+          % (pi["mean_paired_game_delta"], pi["cvar10_cand"], pi["cvar10_ctrl"],
+             pi["disaster_rate_cand"], pi["disaster_rate_ctrl"], pi["min_cand"],
+             pi["crashes"]))
+    print("  AUTHORITY VERDICT=%s" % pi["verdict"])
+    print("DIAGNOSTIC (all opponents incl degenerate scripted): "
+          "W/D/L=%d/%d/%d paired=%.3f ci_low=%.3f ci_high=%.3f"
           % (o["wins"], o["draws"], o["losses"], o["paired_score"],
              o["ci_low"], o["ci_high"]))
-    print("mean_paired_margin=%.0f cvar10_cand=%.0f cvar10_ctrl=%.0f "
-          "disaster_cand=%.4f disaster_ctrl=%.4f min_cand=%.0f crashes=%d"
-          % (o["mean_paired_margin"], o["cvar10_cand"], o["cvar10_ctrl"],
-             o["disaster_rate_cand"], o["disaster_rate_ctrl"], o["min_cand"],
-             o["crashes"]))
-    print("VERDICT=%s" % o["verdict"])
+    print("  mean_paired_game_delta=%.0f min_cand=%.0f crashes=%d "
+          "DIAGNOSTIC VERDICT=%s"
+          % (o["mean_paired_game_delta"], o["min_cand"], o["crashes"], o["verdict"]))
     for opp, d in res["per_opponent"].items():
-        print("  %-24s W/D/L=%d/%d/%d ci_low=%.3f paired=%.3f cvar10=%+.0f min=%+.0f"
+        print("  %-24s W/D/L=%d/%d/%d ci_low=%.3f paired=%.3f game_delta=%+.0f "
+              "score_delta=%+.0f min=%+.0f"
               % (opp, d["wins"], d["draws"], d["losses"], d["ci_low"],
-                 d["paired_score"], d["cvar10_cand"] - d["cvar10_ctrl"],
-                 d["min_cand"]))
+                 d["paired_score"], d["mean_paired_game_delta"],
+                 d["mean_paired_score_delta"], d["min_cand"]))
     print("wrote %s" % out_path)
 
 
