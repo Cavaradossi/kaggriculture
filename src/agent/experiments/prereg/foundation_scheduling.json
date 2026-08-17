@@ -1,0 +1,31 @@
+{
+  "experiment_id": "SCHEDULING-ORACLE-001",
+  "title": "Exact enumerable scheduling benchmark for tiny farm task graphs",
+  "preregistered_at": "2026-08-17",
+  "status": "PREREGISTERED",
+  "decoupled_from": ["production scheduler promotion", "P3 lookup"],
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "seeds": {
+    "hand_micro": [2200],
+    "random_10k": {"lo": 2201, "hi": 12200}
+  },
+  "scenarios": [
+    "unit_to_single_task",
+    "multi_unit_same_task",
+    "pickup_move_place",
+    "harvest_drop_sell",
+    "feed_requires_resource",
+    "water_harvest_deadline",
+    "target_invalidation",
+    "mission_preempt",
+    "shed_entry_congestion",
+    "obstacle_shortest_path"
+  ],
+  "oracles": ["bfs", "astar", "bitmask_dp"],
+  "baselines": ["exact_oracle", "greedy", "hungarian", "current_scheduler_kernel", "mission_aware_heuristic"],
+  "not": ["install oracle in production", "claim family failure from one heuristic"],
+  "results": "src/agent/experiments/results/foundation/scheduling/"
+}

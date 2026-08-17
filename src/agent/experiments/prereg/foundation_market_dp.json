@@ -1,0 +1,21 @@
+{
+  "experiment_id": "MARKET-GAME-DP-001",
+  "title": "Finite-horizon robust sell policy on a simplified shared market",
+  "preregistered_at": "2026-08-17",
+  "status": "PREREGISTERED",
+  "decoupled_from": ["production consumer", "submission gates", "P3 lookup"],
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "seeds": {
+    "micro": [2100, 2101, 2102, 2103]
+  },
+  "micro_exit": "deterministic engine micro-scenarios match BUY/SELL price path, lockstep order, inventory, order cap, cash, town consume, unsold terminal value=0",
+  "stop_if_micro_fails": true,
+  "dp_state": ["remaining_days", "own_inventory", "market_inventory_bucket", "own_future_supply_bucket", "opp_supply_interval", "order_slots", "liq_cap"],
+  "opponent_continuations": ["no_sell", "early_dump", "delayed_dump", "staggered_sell", "bounded_adversarial"],
+  "policies": ["expected_value", "worst_case_robust", "cvar10"],
+  "not": ["wire into production", "run winrate gate", "upload"],
+  "results": "src/agent/experiments/results/foundation/market_dp/"
+}

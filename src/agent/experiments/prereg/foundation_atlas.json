@@ -1,0 +1,30 @@
+{
+  "experiment_id": "ENGINE-STATE-ATLAS-001",
+  "title": "Reachable-state atlas and short-horizon vs terminal option ranking",
+  "preregistered_at": "2026-08-17",
+  "status": "PREREGISTERED",
+  "decoupled_from": ["online submissions", "public score", "replay catalog", "P3 lookup", "production as sole generator"],
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "seeds": {
+    "generator_distinctness": [2000],
+    "smoke_100": {"lo": 2001, "hi": 2012},
+    "scale_1k": {"lo": 2013, "hi": 2044},
+    "scale_10k": {"lo": 2045, "hi": 2144, "gated_on": "smoke_100_pass"},
+    "scale_50k": {"lo": 2145, "hi": 2394, "gated_on": "scale_1k_pass_and_budget"}
+  },
+  "sample_days": [3, 5, 8, 11, 14, 18, 22, 25],
+  "generators": ["random_legal", "crop_heavy", "animal_heavy", "early_land", "cash_conservative", "early_sell", "withhold"],
+  "opponents": "sampled from the same generator family; production is not a generator",
+  "macros": ["continue", "sell_available", "withhold", "buy_land", "hire", "crop_posture", "animal_posture"],
+  "horizons": [1, 2, 4, 8, "terminal"],
+  "stop": [
+    "two named generators share action-hash and cash path on seed 2000",
+    "engine hash mismatch",
+    "crash rate > 0 on smoke"
+  ],
+  "not": ["train student", "modify strategy.json", "upload", "read replay", "query leaderboard"],
+  "results": "src/agent/experiments/results/foundation/atlas/"
+}
