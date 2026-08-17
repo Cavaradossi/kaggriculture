@@ -10,7 +10,7 @@
 |---|---|---|
 | `main` production | `staged_cap2=true`、`terminal_sweep=true`、`opening_book=false`；三象限上限，wheat 50 / melon 15 / strawberry 34；Hungarian；其余研究层 OFF | `src/agent/params/strategy.json`；`main` 尚未合入 P3 overlay |
 | incumbent | `55475353` / `6ad08fe`，可恢复安全锚；`55514254`、`55575310` 是同策略 lineage 的 restore，不是新策略 | `SUBMISSIONS.md`；submission tags |
-| 最新 challenger | `55575319`，P3 15-bucket `overlay_lookup`；本地三块均对 production `8W/0L`，但长期 publicScore 约 `941.5`，只有有限线上改善，未形成夺冠级阶跃 | `origin/exp/win/p3-lookup-confirm@2c6ea81`；动态场强限制跨提交比较 |
+| 最新 challenger | `55575319`，P3 15-bucket `overlay_lookup`；本地三块均对 production `8W/0L`，但长期 publicScore 约 `941.5`，只有有限线上改善，未形成夺冠级阶跃 | `sub/2026-08-17-p3-lookup-55575319^{commit}` = `2c6ea81`；动态场强限制跨提交比较 |
 | latest-2 最近记录 | `{55575319, 55575310}` | 在线动作前必须重新查询，不从本文推断当前槽位或额度 |
 | 生产与线上差异 | `55575319` 的 `overlay_lookup=true` 仍只在远端实验分支；`main` 不能被称为该 artifact 的源码 | 分支 diff 与 submission tag |
 | 总体差距 | 多轮局部变体大多落在相近 rating 带；本地对自身 production 的极强结果没有等比例转化为强手层胜率 | P3 线上复核；历史 submissions；不可把 rating 当比例尺度 |
@@ -37,13 +37,13 @@
 
 `CHAMP-P3-CONFIRM` 在 seeds 1070-1077、1086-1093、1094-1101 三块均相对 production `8W/0L`，mean paired margin 分别约 `+6437/+6209/+7378`，CVaR 门通过，0 crash。上传 `55575319` 后长期 publicScore 约 `941.5`；它优于同期 restore 观测，但输给稳定约 1050 的强手样本，不能支持“已接近 top tier”。结论是 lookup overlay 可产生线上可见但有限的改善，同时证明当前本地 control 分布高估了外部效果。
 
-证据驻留 `origin/exp/win/p3-lookup-confirm@2c6ea81`；生产 port 未合入 `main`。
+证据由 `sub/2026-08-17-p3-lookup-55575319` 固定于 `2c6ea81`；生产 port 未合入 `main`。
 
 ### 3.3 P5：当前 evaluator 失败，不关闭搜索家族
 
 P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，后续 splits 未读。三个 terminal score 对未来 margin 的 mean Spearman 约 `-0.025`，因此停止扩大深度是正确的。远端 decision 使用 `NO_ORACLE_GAP` 措辞过强；准确状态是 `PROBE_REJECTED / TERMINAL_EVALUATOR_NOT_PREDICTIVE`。它否定当前状态表示和 terminal evaluator，不否定 engine rollout、beam 或树搜索家族。
 
-证据驻留 `origin/exp/win/p5-daily-beam@7937c59`。
+证据由 `archive/win/p5-daily-beam` 固定于 `7937c59`。
 
 ### 3.4 Foundation oracles v1：基础资产，不是 teacher
 
@@ -51,7 +51,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 - Market：引擎 BUY/SELL/lockstep/order cap/cash/town/terminal micros 通过。当前 lookup 的 robust/CVaR 只在本步比较并复用 expected continuation，不是真正的全程 robust/CVaR Bellman policy。
 - Scheduling：BFS 与 A* 全一致；4,025 个 Hungarian gap 比较的是 rank-scaled production cost 与纯 Manhattan exact cost，不能判 Hungarian 错。当前资产是 path/assignment benchmark，不是跨回合 scheduling oracle。
 
-证据驻留 `origin/exp/win/foundation-oracles-v1@580fb62`。不整体合入其约 29k 行结果；后续只选择性移植可复现工具、微测和摘要。
+证据由 `archive/win/foundation-oracles-v1` 固定于 `580fb62`。不整体合入其约 29k 行结果；后续只选择性移植可复现工具、微测和摘要。
 
 ## 4. 当前研究卡片
 

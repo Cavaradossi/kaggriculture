@@ -47,7 +47,7 @@ Artifact ID / submission IDs / source commit
 
 ### ART-P3-LOOKUP
 
-- **Submissions/source**：`55575319`；`origin/exp/win/p3-lookup-confirm@2c6ea81`。
+- **Submissions/source**：`55575319`；`sub/2026-08-17-p3-lookup-55575319` -> `2c6ea81`。
 - **唯一变化**：在 opening-book-off + terminal-sweep production 上启用 15-bucket `overlay_lookup`。
 - **本地证据**：confirm/validation/holdout 三块均相对 production `8W/0L`，mean paired margin 约 `+6437/+6209/+7378`；CVaR 门通过，0 crash；工具与打包动作端口等价。
 - **线上证据**：长期 publicScore 约 `941.5`，相对同日 restore 有可见但有限改善；人工发现败给长期稳定约 1050 的 `ishu`。

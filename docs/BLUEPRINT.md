@@ -20,6 +20,28 @@
 
 `PROBLEM_MAP.md` 只有在子问题边界、接口、oracle、指标族、预算等级或依赖关系发生持久变化时更新。它与 `MODELING.md` 不重复推导公式，也不得追加提交分数、实验日志、当前参数或阶段施工记录；当前实例统一由 `RESEARCH.md` 的研究卡片引用。比赛结束或问题合同迁入通用基准库后，该文件可退休。
 
+Git ref 只使用以下命名：
+
+- `main`：唯一集成事实源和 GitHub default branch；不再保留 `master` 或第二条集成分支。
+- `exp/<os>/<topic>`：短期活动实验，`<os>` 为实际运行机器 `mac` 或 `win`；决策完成后删除分支。
+- `archive/<os>/<topic>`：含独有失败/基础证据的完成 campaign annotated tag；没有独有提交的已合入分支直接删除。
+- `sub/YYYY-MM-DD-<slug>-<submission-id>`：每次实际上传的 annotated tag；重复上传仍各有一个 tag。
+- `baseline/<name>`：长期可复现基线 tag。
+
+本次历史迁移仅在缺少 manifest 时采用机器归属推断：只存在本地且并非远端拉取的旧分支记为 `mac`；来自远端 campaign 的旧分支记为 `win`。新实验不得靠该推断，必须在 branch 名与 prereg 中显式登记。已发布 commit 不为翻译 message 而重写 hash；以下英文别名是关键旧提交的规范引用，新 commit subject/tag message 一律使用英文：
+
+| Commit | Canonical English description |
+|---|---|
+| `bac000f` | `docs: repair documentation, backfill experiment results, and remove false-green claims` |
+| `fd20fc2` | `docs: align town mechanics with Kaggriculture 1.32.6` |
+| `fbd29c3` | `docs: align modeling and land constraints with the 1.32.6 engine` |
+| `3566dc3` | `docs: adopt submission tag naming and rename final evaluation terminology` |
+| `9102724` | `experiment(q53): implement the event-trace harness and pass smoke` |
+| `662e68b` | `fix(q53): repair root-path resolution and rebuild the 38/26 strata` |
+| `4c2d56a` | `prereg(q54): approve ablation and correct the incumbent binding` |
+| `fc2c60c` | `record(q53-q54): document clean verification and ablation results` |
+| `6bc84f8` | `govern: align incumbent lineage and q53-q54 evidence boundaries` |
+
 ## 1. 硬约束（来自 OVERVIEW，工程必须服从）
 
 - 时限：`actTimeout=1s`/回合；整局 `remainingOverageTime=60s` 初始储备（**非每回合预算**）；约 1.6 vCPU / 6.5 GiB RAM / 8 GiB HDD。
