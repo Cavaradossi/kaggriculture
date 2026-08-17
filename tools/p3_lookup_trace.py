@@ -60,32 +60,33 @@ def trace_pair(seed, steps=None):
     mismatches = []
     payload = _load_table(TABLE_PATH)
     max_steps = 720 if steps is None else int(steps)
-    with st.temporary_overrides(layers={"overlay_lookup": True}):
-        for _ in range(max_steps):
-            ot = _obs(env_t, 0)
-            op = _obs(env_p, 0)
+    for _ in range(max_steps):
+        ot = _obs(env_t, 0)
+        op = _obs(env_p, 0)
+        with st.temporary_overrides(layers={"overlay_lookup": False}):
             at = tools_agent(ot, {})
+        with st.temporary_overrides(layers={"overlay_lookup": True}):
             ap = prod(op, {})
-            hasher_t.update(json.dumps(at, sort_keys=True, default=str).encode())
-            hasher_p.update(json.dumps(ap, sort_keys=True, default=str).encode())
-            feat = features_from_obs(ot)
-            tools_opt = tools_lookup(payload.get("table") or {}, feat)
-            pkg_opt = packaged.option_from_obs(op)
-            if tools_opt.get("id") != pkg_opt.get("id"):
-                mismatches.append({
-                    "seed": int(seed), "step": n, "kind": "option",
-                    "tools": tools_opt.get("id"), "packaged": pkg_opt.get("id"),
-                })
-            if at != ap:
-                mismatches.append({
-                    "seed": int(seed), "step": n, "kind": "action",
-                    "tools": at, "packaged": ap,
-                })
-            env_t.step([at, pass_agent(_obs(env_t, 1), {})])
-            env_p.step([ap, pass_agent(_obs(env_p, 1), {})])
-            n += 1
-            if getattr(env_t, "done", False) or getattr(env_p, "done", False):
-                break
+        hasher_t.update(json.dumps(at, sort_keys=True, default=str).encode())
+        hasher_p.update(json.dumps(ap, sort_keys=True, default=str).encode())
+        feat = features_from_obs(ot)
+        tools_opt = tools_lookup(payload.get("table") or {}, feat)
+        pkg_opt = packaged.option_from_obs(op)
+        if tools_opt.get("id") != pkg_opt.get("id"):
+            mismatches.append({
+                "seed": int(seed), "step": n, "kind": "option",
+                "tools": tools_opt.get("id"), "packaged": pkg_opt.get("id"),
+            })
+        if at != ap:
+            mismatches.append({
+                "seed": int(seed), "step": n, "kind": "action",
+                "tools": at, "packaged": ap,
+            })
+        env_t.step([at, pass_agent(_obs(env_t, 1), {})])
+        env_p.step([ap, pass_agent(_obs(env_p, 1), {})])
+        n += 1
+        if getattr(env_t, "done", False) or getattr(env_p, "done", False):
+            break
     return {
         "seed": int(seed),
         "steps": n,

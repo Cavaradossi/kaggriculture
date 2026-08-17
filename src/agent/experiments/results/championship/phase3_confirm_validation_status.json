@@ -1,0 +1,20 @@
+{
+  "experiment_id": "CHAMP-P3-CONFIRM",
+  "state": "complete",
+  "pid": 42688,
+  "started_at": "2026-08-17T09:04:54Z",
+  "heartbeat_at": "2026-08-17T09:09:25Z",
+  "done": 48,
+  "expected": 48,
+  "resume_skipped": 0,
+  "last": null,
+  "elapsed_s": 270.425,
+  "sec_per_new_game": 5.634,
+  "eta_s": 0.0,
+  "jsonl": "D:\\project\\kaggriculture\\.wt_p3_lookup_confirm\\src\\agent\\experiments\\results\\championship\\phase3_confirm_validation.jsonl",
+  "out": "D:\\project\\kaggriculture\\.wt_p3_lookup_confirm\\src\\agent\\experiments\\results\\championship\\phase3_confirm_validation.json",
+  "split": "validation",
+  "verdict": "CONFIRM_PASS",
+  "resume_cmd": "python tools/championship_p3_confirm.py --seeds 1086-1093 --split validation --jsonl D:\\project\\kaggriculture\\.wt_p3_lookup_confirm\\src\\agent\\experiments\\results\\championship\\phase3_confirm_validation.jsonl --out D:\\project\\kaggriculture\\.wt_p3_lookup_confirm\\src\\agent\\experiments\\results\\championship\\phase3_confirm_validation.json --status D:\\project\\kaggriculture\\.wt_p3_lookup_confirm\\src\\agent\\experiments\\results\\championship\\phase3_confirm_validation_status.json",
+  "watch_cmd": "python tools/championship_status.py D:\\project\\kaggriculture\\.wt_p3_lookup_confirm\\src\\agent\\experiments\\results\\championship\\phase3_confirm_validation_status.json"
+}

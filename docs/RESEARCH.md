@@ -50,16 +50,21 @@
 | Holdout 818–821 / 834–837 / 850–853 / 866–869 / 882–885 / 898–901 / 914–917 / 930–933 / 946–949 / 962–965 | **封印** | `e0_seed_registry.json` | 与 P2K 无关的旧 holdout 仍未读 |
 | Holdout 978–981 + 986–989 | **已读（P2K）** | `phase2k_oracle_holdout.json` | 书面门过；CVaR 对 production 为负 |
 | Holdout 1022–1029 | **已读（P3 蒸馏）** | `phase3_distill_oracle_holdout.json` | 书面 Wilson 过；CVaR vs production −678 |
-| Phase 3 lookup confirm | **PREREGISTERED**（Q75） | `prereg/championship_p3_confirm.json`；`tools/championship_p3_confirm.py` | 新种子 1070–1077；三块评估；`decide_verdict` 不用 |
+| Phase 3 lookup confirm | **CONFIRM_PASS / UPLOADED**（Q75） | `phase3_confirm_{confirm_min,validation,holdout}.json`；`55575319` | WAITING_FOR_CONVERGENCE 至 `2026-08-17T12:25:32Z`；restore `55575310` 已占槽 |
 
-**本切片唯一变化：** CHAMP-P3-CONFIRM 已预注册。评估器写三个独立 block；确认命令：
+**本切片唯一变化：** CHAMP-P3-CONFIRM 已过三套 720 并上传 lookup `55575319`。状态：
 
 ```text
-python tools/championship_p3_confirm.py --seeds 1070-1077 --split confirm_min
-python tools/championship_status.py src/agent/experiments/results/championship/phase3_confirm_confirm_min_status.json
+WAITING_FOR_CONVERGENCE
+submission 55575319 / uploaded_at 2026-08-17T09:25:32Z / earliest_review_at 2026-08-17T12:25:32Z
+next_action: wait; no development, no polling, no new submission
 ```
 
-不拆 `decide()`。上传后进入 WAITING_FOR_CONVERGENCE，不再消耗实验 token。
+incumbent restore `55575310` 先占 latest-2，不是策略改进。离线心跳（已完成的确认，不是线上分数）：
+
+```text
+python tools/championship_status.py src/agent/experiments/results/championship/phase3_confirm_holdout_status.json
+```
 
 ## 2. 研究结论登记
 
@@ -144,7 +149,7 @@ python tools/championship_status.py src/agent/experiments/results/championship/p
 | Q72 | 以 deepcopy+真实 `env.step` 在 day 8–14 对 production 动作做日界宏选择，能否达到 720 `STRICTLY_BETTER` | 微型通过。train 966–973：vs production `8W/8` ci_low=0.676 mean `+6652` CVaR10 margin `+24.5`；vs `6ad08fe` `8W/8` mean `+18715`。val 974–977+982–985：vs production `8W/8` mean `+5481` CVaR10 margin `0`；vs `6ad08fe` `7W/1L` ci_low=0.529 mean `+20595` CVaR10 margin **−4342**。holdout 978–981+986–989：vs production `8W/8` mean `+5992` CVaR10 margin **−5010**；vs `6ad08fe` `8W/8` mean `+16964` CVaR10 margin `+2901`。0 crash。`oracle_gap=true` | 书面 Wilson 门 train/val/holdout 全过。**不拆 `decide()`、不改生产**：教师不能在 1s 内 clone 环境；holdout 对 production 的 CVaR 为负。蒸馏需新 prereg 记录每日 overlay 标签，种子 990+ | `prereg/championship_phase2k_engine_forward.json`；`prereg/championship_phase2k_val_power.json`；`prereg/championship_phase2k_holdout_power.json`；`results/championship/phase2k_oracle_{train,val,holdout}.json` |
 | Q73 | 带 per-day overlay 标签的并行教师能否蒸馏出 1s 查表，并在新种子上过书面门？离线教师是否被设得过低、算力是否用满？ | 标签 990–997：224 条、15 bucket。并行教师 316s 仍 `STRICTLY_BETTER`。查表 distill：train 1006–1013 vs production `7W/1L` ci_low=0.529 mean `+6275` CVaR10 margin **−5022**；vs `6ad08fe` `8W/8` mean `+14742`。val 1014–1021 vs production `8W/8` mean `+7706` CVaR10 margin **+1318**；vs `6ad08fe` `8W/8` mean `+19704` CVaR **+3330**。holdout 1022–1029 vs production `8W/8` mean `+5963` CVaR10 margin **−678**；vs `6ad08fe` `8W/8` mean `+15641` CVaR **+1708**。0 crash。书面 Wilson 三套过 | **NO_PROMOTE**。不拆 `decide()`、不改生产、不上传。CVaR 对 production 在 train/holdout 为负。15-bucket 多数是 `prod`/`force_sell`，复制不了搜索教师。教师野心过低：打得过我方 production/`6ad08fe`，打不过公开榜第一（约 3212 vs 我方约 890）。算力：32 核只用 4 进程（16GB RAM）；HBM 无 CUDA env.step 可用。下一入口：更宽的离线 `env.step` option 目录，种子 1030+ | `prereg/championship_phase3_overlay_distill.json`；`phase3_compute.json`；`phase3_labels_train.json`；`phase3_overlay_labels.jsonl`；`overlay_distill_table.json`；`phase3_distill_oracle_{train,val,holdout}.json` |
 | Q74 | 24 项联合 overlay（土地/雇工/作物内存 cap/牲畜）+ day5–22 真 `env.step` 搜索，在 1030–1053 上能否过书面门并改善 CVaR？长时运行能否可观测、可续跑？ | 96/96、0 crash、约 4360s。vs production `12W/12L` ci_low=0.314 mean `+656` CVaR10 margin **−11687**；vs `6ad08fe` `23W/1L` ci_low=0.798 mean `+13956` CVaR10 margin **−3218**。`oracle_gap=false`。心跳/jsonl 续跑可用 | **NO_PROMOTE**。不拆 `decide()`、不改生产、不蒸馏、不读 val 1054–1061 / holdout 1062–1069。加宽目录没有复制 P2K 对 production 的 Wilson 优势；CVaR 双负。下一刀不要继续堆 overlay 笛卡尔积 | `prereg/championship_phase4_wide_teacher.json`；`phase4_wide_train.json`；`phase4_wide_status.json` |
-| Q75 | 冻结 P3 15-bucket lookup 在新种子 1070+ 上，用三块评估器（production Wilson + matched CVaR vs frozen）能否确认？ | 进行中 | 不调表；不用 `decide_verdict`；CVaR 只在 production 与 candidate 对同一冻结 incumbent 的 matched A/B 上定义 | `prereg/championship_p3_confirm.json` |
+| Q75 | 冻结 P3 15-bucket lookup 在新种子 1070+ 上，用三块评估器（production Wilson + matched CVaR vs frozen）能否确认？ | confirm/val/holdout 对 production 均为 **8W/0L** ci_low 0.676、mean>0、0 crash。Block B own CVaR 均 ≥ production control。port `PORT_EQUIVALENT`。已上传 lookup `55575319`，restore `55575310` | **CONFIRM_PASS**。生产唯一变化 `overlay_lookup=true`。`WAITING_FOR_CONVERGENCE`。不轮询、不再开发、不再提交 | `prereg/championship_p3_confirm.json`；`phase3_confirm_decision.json` |
 
 ## 3. 蒸馏路线复盘
 

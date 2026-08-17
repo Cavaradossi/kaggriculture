@@ -1,0 +1,92 @@
+{
+  "experiment_id": "CHAMP-P3-CONFIRM",
+  "split": "holdout",
+  "decision": {
+    "verdict": "CONFIRM_PASS",
+    "reason": "block_a_wilson_and_block_b_cvar",
+    "next": "port_then_release",
+    "promotion": false,
+    "split": "holdout",
+    "ci_low": 0.6755843804891231,
+    "wins": 8,
+    "cvar10_own_cand": 66318.5,
+    "cvar10_own_ctrl": 63900.0,
+    "note": "Do not map this to tool STRICTLY_BETTER. Upload still needs port equivalence and incumbent slot."
+  },
+  "verdict": "CONFIRM_PASS",
+  "oracle_tool_strictly_better": "not_used",
+  "block_a": {
+    "n_clusters": 8,
+    "wins": 8,
+    "draws": 0,
+    "losses": 0,
+    "mean_cluster_margin": 7378.0,
+    "wilson95": [
+      0.6755843804891231,
+      1.0
+    ],
+    "ci_low": 0.6755843804891231,
+    "mean_own": 80380.9375,
+    "cvar10_own": 59489.5,
+    "cvar10_margin": -396.0,
+    "crashes": 0,
+    "pair": "lookup_vs_production",
+    "role": "promotion"
+  },
+  "block_b": {
+    "pair": "matched_vs_frozen",
+    "role": "risk",
+    "n_matched": 16,
+    "missing_pairs": [],
+    "cvar10_own_cand": 66318.5,
+    "cvar10_own_ctrl": 63900.0,
+    "mean_own_cand": 87149.5625,
+    "mean_own_ctrl": 86520.625,
+    "mean_incremental_own": 628.9375,
+    "cvar10_margin_cand": 4714.0,
+    "cvar10_margin_ctrl": 150.0,
+    "disaster_rate_cand": 0.0,
+    "disaster_rate_ctrl": 0.0,
+    "crashes_cand": 0,
+    "crashes_ctrl": 0,
+    "lookup_vs_frozen_n": 16,
+    "production_vs_frozen_n": 16
+  },
+  "block_c": {
+    "n_clusters": 8,
+    "wins": 8,
+    "draws": 0,
+    "losses": 0,
+    "mean_cluster_margin": 23838.5,
+    "wilson95": [
+      0.6755843804891231,
+      1.0
+    ],
+    "ci_low": 0.6755843804891231,
+    "mean_own": 87149.5625,
+    "cvar10_own": 66318.5,
+    "cvar10_margin": 4714.0,
+    "crashes": 0,
+    "pair": "lookup_vs_frozen",
+    "role": "report_only"
+  },
+  "seeds": [
+    1094,
+    1095,
+    1096,
+    1097,
+    1098,
+    1099,
+    1100,
+    1101
+  ],
+  "n_rows": 48,
+  "crashes": 0,
+  "power_used": false,
+  "note": "Block A is the promotion Wilson gate vs production. Block B is matched CVaR vs frozen. Block C is report-only.",
+  "incomplete": false,
+  "interrupted": false,
+  "expected_rows": 48,
+  "elapsed_s": 263.269,
+  "jsonl": "D:\\project\\kaggriculture\\.wt_p3_lookup_confirm\\src\\agent\\experiments\\results\\championship\\phase3_confirm_holdout.jsonl"
+}

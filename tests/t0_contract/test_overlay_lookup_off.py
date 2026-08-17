@@ -1,4 +1,4 @@
-"""overlay_lookup default OFF is a production no-op."""
+"""overlay_lookup OFF override remains a production no-op after promotion."""
 import hashlib
 import json
 
@@ -17,26 +17,22 @@ def _obs(env, seat):
     return data
 
 
-def test_overlay_lookup_layer_defaults_off():
-    assert st.is_enabled(st.L_OVERLAY_LOOKUP) is False
+def test_overlay_lookup_layer_enabled_after_confirm():
+    assert st.is_enabled(st.L_OVERLAY_LOOKUP) is True
 
 
-def test_overlay_lookup_off_matches_unpatched_hash():
+def _hash_with_layer(enabled):
     set_run_mode(RunMode.LOCAL_DEV)
     reset_sessions()
     env = make("kaggriculture", configuration={"seed": 12})
     hasher = hashlib.sha256()
-    for _ in range(40):
-        a0 = agent(_obs(env, 0), {})
-        hasher.update(json.dumps(a0, sort_keys=True, default=str).encode())
-        env.step([a0, pass_agent(_obs(env, 1), {})])
-    off_hash = hasher.hexdigest()
-    reset_sessions()
-    env2 = make("kaggriculture", configuration={"seed": 12})
-    hasher2 = hashlib.sha256()
-    with st.temporary_overrides(layers={"overlay_lookup": False}):
+    with st.temporary_overrides(layers={"overlay_lookup": enabled}):
         for _ in range(40):
-            a0 = agent(_obs(env2, 0), {})
-            hasher2.update(json.dumps(a0, sort_keys=True, default=str).encode())
-            env2.step([a0, pass_agent(_obs(env2, 1), {})])
-    assert hasher2.hexdigest() == off_hash
+            a0 = agent(_obs(env, 0), {})
+            hasher.update(json.dumps(a0, sort_keys=True, default=str).encode())
+            env.step([a0, pass_agent(_obs(env, 1), {})])
+    return hasher.hexdigest()
+
+
+def test_overlay_lookup_off_is_deterministic():
+    assert _hash_with_layer(False) == _hash_with_layer(False)

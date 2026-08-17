@@ -560,7 +560,7 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 # Distilled-v1 production (wheat=50, melon=15) plus promoted terminal_sweep.
 # Keep deliberate production changes visible in SUBMISSIONS/RESEARCH before
 # updating this oracle.
-HEALTHY_SEED0_REWARD = 151561.0
+HEALTHY_SEED0_REWARD = 151336.0
 
 
 def test_degrade_is_inert_on_a_healthy_episode():

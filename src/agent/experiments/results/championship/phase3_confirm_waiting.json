@@ -1,0 +1,14 @@
+{
+  "state": "WAITING_FOR_CONVERGENCE",
+  "experiment_id": "CHAMP-P3-CONFIRM",
+  "lookup_submission": "55575319",
+  "uploaded_at": "2026-08-17T09:25:32.353000Z",
+  "earliest_review_at": "2026-08-17T12:25:32.353000Z",
+  "incumbent_restore": "55575310",
+  "restore_uploaded_at": "2026-08-17T09:24:58.057000Z",
+  "restore_note": "Not a strategy improvement. Occupies latest-2 so the lookup challenger is not the only live slot.",
+  "next_action": "wait; no development, no polling, no new submission",
+  "watch_offline_only": [
+    "python tools/championship_status.py src/agent/experiments/results/championship/phase3_confirm_confirm_min_status.json"
+  ]
+}

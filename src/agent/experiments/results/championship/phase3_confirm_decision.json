@@ -1,0 +1,15 @@
+{
+  "experiment_id": "CHAMP-P3-CONFIRM",
+  "status": "CONFIRM_PASS_UPLOADED",
+  "verdict": "CONFIRM_PASS",
+  "oracle_tool_strictly_better": "not_used",
+  "splits": {
+    "confirm_min_1070_1077": "8W/0L vs production ci_low=0.676 mean=+6437; Block B CVaR own 66268>=65566.5; 0 disaster",
+    "validation_1086_1093": "8W/0L vs production ci_low=0.676 mean=+6209; Block B CVaR 32480>=31834",
+    "holdout_1094_1101": "8W/0L vs production ci_low=0.676 mean=+7378; Block B CVaR 66318.5>=63900"
+  },
+  "port": "PORT_EQUIVALENT on consumed 1070-1077",
+  "unique_change": "overlay_lookup=true; frozen 15-bucket table in src/agent/params",
+  "submission": "55575319",
+  "incumbent_restore": "55575310"
+}
