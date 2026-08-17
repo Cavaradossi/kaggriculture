@@ -48,15 +48,13 @@
 | Holdout 978–981 + 986–989 | **已读（P2K）** | `phase2k_oracle_holdout.json` | 书面门过；CVaR 对 production 为负 |
 | Holdout 1022–1029 | **已读（P3 蒸馏）** | `phase3_distill_oracle_holdout.json` | 书面 Wilson 过；CVaR vs production −678 |
 
-**本切片唯一变化：** CHAMP-P5 一日 beam 已预注册，v1 无 dominance。微型测试通过后：
+**本切片唯一变化：** CHAMP-P5 微型通过，probe/cal 完成后 **不跑 720**（wheat_push 近视 + 终局 ρ≈0）。心跳：
 
 ```text
-python tools/championship_p5_probe.py --seeds 1102-1105
 python tools/championship_status.py src/agent/experiments/results/championship/phase5_probe_status.json
-python tools/championship_p5_calibrate.py --seeds 1106-1109
 ```
 
-探针不是 720 晋级证据。不拆 `decide()`。
+不拆 `decide()`。1118–1133 仍封印。
 
 ## 2. 研究结论登记
 
