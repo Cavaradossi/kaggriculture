@@ -1,23 +1,16 @@
 {
   "experiment_id": "CHAMP-P4",
-  "state": "running",
+  "state": "complete",
   "pid": 48808,
   "started_at": "2026-08-17T07:04:44Z",
-  "heartbeat_at": "2026-08-17T07:08:37Z",
-  "done": 5,
+  "heartbeat_at": "2026-08-17T08:17:23Z",
+  "done": 96,
   "expected": 96,
   "resume_skipped": 0,
-  "last": {
-    "opponent": "production",
-    "seed": 1032,
-    "seat": 0,
-    "game_margin": -2461.0,
-    "own": 50029.0,
-    "crash": false
-  },
-  "elapsed_s": 232.829,
-  "sec_per_new_game": 46.566,
-  "eta_s": 4237.5,
+  "last": null,
+  "elapsed_s": 4359.036,
+  "sec_per_new_game": 45.407,
+  "eta_s": 0.0,
   "jsonl": "src/agent/experiments/results/championship/phase4_wide_train.jsonl",
   "labels": "src/agent/experiments/results/championship/phase4_wide_labels.jsonl",
   "out": "src/agent/experiments/results/championship/phase4_wide_train.json",
@@ -31,19 +24,35 @@
   "workers": "4",
   "per_opponent": {
     "production": {
-      "n_clusters": 3,
-      "wins": 1,
+      "n_clusters": 24,
+      "wins": 12,
       "draws": 0,
-      "losses": 2,
-      "mean_cluster_margin": -312.0,
+      "losses": 12,
+      "mean_cluster_margin": 656.4583333333334,
       "wilson95": [
-        0.0614903152761605,
-        0.7923450448735121
+        0.31427131627763083,
+        0.6857286837223692
       ],
-      "ci_low": 0.0614903152761605,
-      "mean_own": 59626.4,
-      "cvar10_own": 42335.0,
-      "cvar10_margin": -6315.0,
+      "ci_low": 0.31427131627763083,
+      "mean_own": 84701.1875,
+      "cvar10_own": 41851.6,
+      "cvar10_margin": -11687.2,
+      "crashes": 0
+    },
+    "frozen_6ad08fe": {
+      "n_clusters": 24,
+      "wins": 23,
+      "draws": 0,
+      "losses": 1,
+      "mean_cluster_margin": 13955.833333333334,
+      "wilson95": [
+        0.7975777375115778,
+        0.992606734645195
+      ],
+      "ci_low": 0.7975777375115778,
+      "mean_own": 94389.91666666667,
+      "cvar10_own": 42505.4,
+      "cvar10_margin": -3218.0,
       "crashes": 0
     }
   },
