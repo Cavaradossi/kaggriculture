@@ -1,0 +1,99 @@
+{
+  "experiment_id": "PRODUCTION-STATE-VALUE-ATLAS-001",
+  "card": "CARD-VALUE-02",
+  "title": "Production-state value atlas: observable evaluators vs terminal game-margin ranks",
+  "preregistered_at": "2026-08-17",
+  "status": "APPROVED_BEFORE_RUN",
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "seed_registry": "src/agent/experiments/prereg/seed_registry.json",
+  "seeds": {
+    "generator_development": {"lo": 13000, "hi": 13031},
+    "evaluator_train": {"lo": 13032, "hi": 13095},
+    "validation": {"lo": 13096, "hi": 13127},
+    "holdout": {"lo": 13128, "hi": 13159, "sealed": true, "unread_this_card": true}
+  },
+  "split_rule": "episode-level; all sample days of a seed stay in one split",
+  "sources": {
+    "production": {
+      "agent": "in-tree src.agent.policy.agent",
+      "strategy": "main production; overlay_lookup must remain absent"
+    },
+    "p3": {
+      "commit": "2c6ea812917ede770e8b4434fef8c8e1379432aa",
+      "tag": "sub/2026-08-17-p3-lookup-55575319",
+      "load": "git archive into gitignored dist/p3-55575319; IsolatedFileAgent; never import into this tree strategy.json"
+    }
+  },
+  "opponent": "production at seat 1 for both sources",
+  "label_seat": 0,
+  "sample_days": [3, 5, 8, 11, 14, 18, 22, 25],
+  "phases": {
+    "early": [3, 5],
+    "mid": [8, 11],
+    "late": [14, 18],
+    "liquidation": [22, 25]
+  },
+  "options": ["continue", "withhold", "sell_available", "buy_land", "hire"],
+  "option_prefix_days": 1,
+  "option_appendix": "additional options may be added only on generator_development 13000-13031 after a distinctness miss; never from train/validation/holdout",
+  "not_default_options": ["crop_posture", "animal_posture"],
+  "horizons": [1, 2, 4, 8, "terminal"],
+  "label": "game_margin = own_terminal_cash - opp_terminal_cash; own cash is not a substitute label",
+  "fork_oracle": {
+    "production_source": "from day-D pickle plus restored in-process sessions, unwrapped production seat-0 action suffix equals the unforked original suffix",
+    "p3_source": "same for the isolated P3 policy suffix; continue on a P3-sourced state is production continuation and is allowed to diverge from the original P3 suffix"
+  },
+  "evaluators": {
+    "cash_only": "own cash at the snapshot; control",
+    "ledger_proxy": "own cash + shed * current observable price + standing-crop salvage using public obs and own private; no fit",
+    "fit_ranker": "optional; fit only on evaluator_train; validation is the first score; not fitted during prereg"
+  },
+  "metrics": ["spearman", "ndcg@3", "top1_regret", "tie_rate", "no_effect_rate"],
+  "pooled_metrics_cannot_promote": true,
+  "gates": {
+    "before_validation": {
+      "min_nontie_per_source_phase": 30,
+      "min_action_hash_distinct_options": 3
+    },
+    "validation": {
+      "macro_spearman_min": 0.35,
+      "spearman_lift_vs_cash_only_min": 0.15,
+      "ndcg_at_3_min": 0.75,
+      "median_top1_regret_max_frac_of_cash_only": 0.5,
+      "no_stratum_spearman_below": 0.0
+    },
+    "holdout": {
+      "unread_this_card": true,
+      "if_ever_read": "same metrics as validation; no regression vs the frozen validation numbers; thresholds cannot be changed from train"
+    },
+    "fail": "DECIDED_REJECT; do not read holdout"
+  },
+  "budget": {
+    "smoke_max_states": 100,
+    "smoke_split": "generator_development",
+    "max_labeled_states": 2000,
+    "max_hours": 12,
+    "max_workers_initial": 2,
+    "stop_scale_rss_frac": 0.75,
+    "resume": "jsonl keys source|seed|day|seat|option are skipped; failed jobs retry without double counting"
+  },
+  "stop": [
+    "fork inequivalence on development",
+    "a required {source, phase} stratum has fewer than 3 action-hash distinct options",
+    "validation does not beat cash_only on the frozen gates",
+    "resource cap hit"
+  ],
+  "not": [
+    "train distill student",
+    "modify strategy.json or policy.py",
+    "upload",
+    "read holdout",
+    "expand foundation scripted atlas",
+    "treat smoke or pooled correlation as teacher success"
+  ],
+  "results": "src/agent/experiments/results/value_atlas/",
+  "blobs": "replay/value_atlas/"
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "kaggriculture-seed-registry/v1",
+  "notes": "Episode-level splits. Days sampled from one seed stay in the same split. Do not reuse a seed across campaigns.",
+  "historical_do_not_reuse": [
+    "0-45",
+    "100-215",
+    "300-363",
+    "400-415",
+    "500-579",
+    "600-759",
+    "2000-2144",
+    "2100-2103",
+    "2200-12200"
+  ],
+  "campaigns": {
+    "PRODUCTION-STATE-VALUE-ATLAS-001": {
+      "card": "CARD-VALUE-02",
+      "generator_development": {
+        "lo": 13000,
+        "hi": 13031,
+        "use": "smoke, option distinctness, fork oracle, option appendix only"
+      },
+      "evaluator_train": {
+        "lo": 13032,
+        "hi": 13095,
+        "use": "optional fit_ranker only; cannot retune validation thresholds"
+      },
+      "validation": {
+        "lo": 13096,
+        "hi": 13127,
+        "use": "sole promotion read for this card"
+      },
+      "holdout": {
+        "lo": 13128,
+        "hi": 13159,
+        "sealed": true,
+        "use": "unread in CARD-VALUE-02; thresholds frozen in prereg"
+      }
+    }
+  }
+}
