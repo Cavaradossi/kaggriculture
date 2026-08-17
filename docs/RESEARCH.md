@@ -33,7 +33,7 @@
 
 ## 1.2 夺冠战役交接（新族，不调旋钮）
 
-仓库真源，不依赖对话记忆。分支 `exp/win/teacher-v1`。生产 `strategy.json` 仍冻结：`staged_cap2` + `terminal_sweep`，其余 OFF。
+仓库真源，不依赖对话记忆。Lane B 分支 `exp/win/p5-daily-beam`（基线 `0745be0`）。生产 `strategy.json` 仍冻结。
 
 | 切片 | 状态 | 证据 | 下一入口条件 |
 |---|---|---|---|
@@ -42,12 +42,21 @@
 | Phase 2 oracle gap | **ORACLE_GAP**（Q72 train/val/holdout） | `phase2k_oracle_{train,val,holdout}.json` | 书面 Wilson 门三套全过。holdout vs production CVaR10 margin −5010。未拆 `decide()`，生产未改 |
 | Phase 3 蒸馏 | **WILSON_PASS / NO_PROMOTE**（Q73） | `phase3_distill_oracle_{train,val,holdout}.json`；224 labels；15 buckets | 书面三套过。train/holdout CVaR vs production 负。不拆 `decide()`，不上传 |
 | Phase 4 宽目录教师 | **NO_ORACLE_GAP / NO_PROMOTE**（Q74） | `phase4_wide_train.json` | vs production 12W/12L ci_low 0.314 CVaR **−11687**；vs `6ad08fe` 23W/1L ci_low 0.798 CVaR **−3218**。不拆 `decide()`。val/holdout 未读 |
+| Phase 5 one-day beam | **PREREGISTERED**（Q76） | `prereg/championship_p5_beam.json` | 微型门；probe 1102–1105；cal 1106–1109；train 1110–1117 封印至 probe 改善 |
 | Phase 4 执行 | **OFFLINE_ONLY**（Q62） | `results/championship/phase4_horizon.json` | `assignment_cache` 保持 false |
 | Holdout 818–821 / 834–837 / 850–853 / 866–869 / 882–885 / 898–901 / 914–917 / 930–933 / 946–949 / 962–965 | **封印** | `e0_seed_registry.json` | 与 P2K 无关的旧 holdout 仍未读 |
 | Holdout 978–981 + 986–989 | **已读（P2K）** | `phase2k_oracle_holdout.json` | 书面门过；CVaR 对 production 为负 |
 | Holdout 1022–1029 | **已读（P3 蒸馏）** | `phase3_distill_oracle_holdout.json` | 书面 Wilson 过；CVaR vs production −678 |
 
-**本切片唯一变化：** CHAMP-P4 宽目录 720 train 完成（96/96，约 4360s）。对 production `12W/12L` 未过书面门；对冻结 incumbent `23W/1L`。不拆 `decide()`，不改生产，不读 val/holdout。心跳/jsonl 续跑机制可用。
+**本切片唯一变化：** CHAMP-P5 一日 beam 已预注册，v1 无 dominance。微型测试通过后：
+
+```text
+python tools/championship_p5_probe.py --seeds 1102-1105
+python tools/championship_status.py src/agent/experiments/results/championship/phase5_probe_status.json
+python tools/championship_p5_calibrate.py --seeds 1106-1109
+```
+
+探针不是 720 晋级证据。不拆 `decide()`。
 
 ## 2. 研究结论登记
 
@@ -132,6 +141,7 @@
 | Q72 | 以 deepcopy+真实 `env.step` 在 day 8–14 对 production 动作做日界宏选择，能否达到 720 `STRICTLY_BETTER` | 微型通过。train 966–973：vs production `8W/8` ci_low=0.676 mean `+6652` CVaR10 margin `+24.5`；vs `6ad08fe` `8W/8` mean `+18715`。val 974–977+982–985：vs production `8W/8` mean `+5481` CVaR10 margin `0`；vs `6ad08fe` `7W/1L` ci_low=0.529 mean `+20595` CVaR10 margin **−4342**。holdout 978–981+986–989：vs production `8W/8` mean `+5992` CVaR10 margin **−5010**；vs `6ad08fe` `8W/8` mean `+16964` CVaR10 margin `+2901`。0 crash。`oracle_gap=true` | 书面 Wilson 门 train/val/holdout 全过。**不拆 `decide()`、不改生产**：教师不能在 1s 内 clone 环境；holdout 对 production 的 CVaR 为负。蒸馏需新 prereg 记录每日 overlay 标签，种子 990+ | `prereg/championship_phase2k_engine_forward.json`；`prereg/championship_phase2k_val_power.json`；`prereg/championship_phase2k_holdout_power.json`；`results/championship/phase2k_oracle_{train,val,holdout}.json` |
 | Q73 | 带 per-day overlay 标签的并行教师能否蒸馏出 1s 查表，并在新种子上过书面门？离线教师是否被设得过低、算力是否用满？ | 标签 990–997：224 条、15 bucket。并行教师 316s 仍 `STRICTLY_BETTER`。查表 distill：train 1006–1013 vs production `7W/1L` ci_low=0.529 mean `+6275` CVaR10 margin **−5022**；vs `6ad08fe` `8W/8` mean `+14742`。val 1014–1021 vs production `8W/8` mean `+7706` CVaR10 margin **+1318**；vs `6ad08fe` `8W/8` mean `+19704` CVaR **+3330**。holdout 1022–1029 vs production `8W/8` mean `+5963` CVaR10 margin **−678**；vs `6ad08fe` `8W/8` mean `+15641` CVaR **+1708**。0 crash。书面 Wilson 三套过 | **NO_PROMOTE**。不拆 `decide()`、不改生产、不上传。CVaR 对 production 在 train/holdout 为负。15-bucket 多数是 `prod`/`force_sell`，复制不了搜索教师。教师野心过低：打得过我方 production/`6ad08fe`，打不过公开榜第一（约 3212 vs 我方约 890）。算力：32 核只用 4 进程（16GB RAM）；HBM 无 CUDA env.step 可用。下一入口：更宽的离线 `env.step` option 目录，种子 1030+ | `prereg/championship_phase3_overlay_distill.json`；`phase3_compute.json`；`phase3_labels_train.json`；`phase3_overlay_labels.jsonl`；`overlay_distill_table.json`；`phase3_distill_oracle_{train,val,holdout}.json` |
 | Q74 | 24 项联合 overlay（土地/雇工/作物内存 cap/牲畜）+ day5–22 真 `env.step` 搜索，在 1030–1053 上能否过书面门并改善 CVaR？长时运行能否可观测、可续跑？ | 96/96、0 crash、约 4360s。vs production `12W/12L` ci_low=0.314 mean `+656` CVaR10 margin **−11687**；vs `6ad08fe` `23W/1L` ci_low=0.798 mean `+13956` CVaR10 margin **−3218**。`oracle_gap=false`。心跳/jsonl 续跑可用 | **NO_PROMOTE**。不拆 `decide()`、不改生产、不蒸馏、不读 val 1054–1061 / holdout 1062–1069。加宽目录没有复制 P2K 对 production 的 Wilson 优势；CVaR 双负。下一刀不要继续堆 overlay 笛卡尔积 | `prereg/championship_phase4_wide_teacher.json`；`phase4_wide_train.json`；`phase4_wide_status.json` |
+| Q76 | 一日一致 beam（prod/force_sell/hold_cash/buy_land/wheat_push，无 dominance）能否在探针上改善相对 production child 的排序/regret，并在 1110+ 过 Wilson？ | 进行中 | 微型失败即停；1102–1105 不得当 720 晋级证据；1106–1109 只选终局评分 | `prereg/championship_p5_beam.json` |
 
 ## 3. 蒸馏路线复盘
 

@@ -1,0 +1,35 @@
+{
+  "experiment_id": "CHAMP-P5",
+  "title": "One-day-consistent macro beam teacher; no dominance; no decide() search",
+  "preregistered_at": "2026-08-17",
+  "status": "PREREGISTERED",
+  "depends_on": "0745be0; independent of Lane A CHAMP-P3-CONFIRM",
+  "not": [
+    "P4 24-way cartesian expansion",
+    "per-turn MCTS or alpha-beta",
+    "toy ledger",
+    "search inside planner_day.decide",
+    "dominance pruning in v1"
+  ],
+  "seeds": {
+    "probe": {"lo": 1102, "hi": 1105, "use": "fixed probe / depth-width scaling; not 720 promotion evidence"},
+    "calibration": {"lo": 1106, "hi": 1109, "use": "terminal-value A/B/C only; not beam hyperparams"},
+    "train": {"lo": 1110, "hi": 1117},
+    "validation": {"lo": 1118, "hi": 1125, "sealed": true},
+    "holdout": {"lo": 1126, "hi": 1133, "sealed": true}
+  },
+  "do_not_reuse": "966-1101; leave 998-1005 unused",
+  "primitives": ["prod", "force_sell", "hold_cash", "buy_land", "wheat_push"],
+  "wheat_dump": "only after ablation vs force_sell+wheat_push",
+  "search": {
+    "edge": "one real engine day",
+    "rebranch": "next day",
+    "probe_depth": [1, 2, 4],
+    "probe_beam": [1, 2, 4, 8],
+    "v1_prune": ["beam", "production_child", "crash", "illegal", "bankruptcy", "exact_full_state_session_fingerprint_cache"],
+    "v1_forbidden": ["dominance", "MCTS", "alpha-beta", "learned bounds", "approx transposition", "multi-hypothesis opponents", "NN value"]
+  },
+  "micro_exit": "clone isolation; one-day live vs search equivalence; option lasts one day then re-expands; first-day action identity; production child always present; no session crosstalk; FEATURE_TAGS ONLINE_OBSERVABLE vs PRIVILEGED_TEACHER_ONLY",
+  "phase5_720": "only after micro+probes improve ranking/regret; production is primary Wilson control; do not distill without a later prereg and oracle gap",
+  "failure_policy": "any micro fail -> no 720; no decide() split; production frozen"
+}
