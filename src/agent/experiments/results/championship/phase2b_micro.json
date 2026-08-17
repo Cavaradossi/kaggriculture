@@ -1,0 +1,10 @@
+{
+  "experiment_id": "CHAMP-P2B",
+  "stage": "micro",
+  "verdict": "JOINT_TEACHER_MICRO_PASS",
+  "strategy_json_hook": false,
+  "wraps_l0_or_production": false,
+  "joint_axes": ["land", "hire", "cows", "sheep", "wheat", "strawberry", "melon", "sell"],
+  "pytest": "tests/t2_ledger/test_joint_day_teacher.py",
+  "note": "Land-without-crew is dominated; dump-into-glut loses on margin despite higher own cash. 720 train is the oracle gate."
+}

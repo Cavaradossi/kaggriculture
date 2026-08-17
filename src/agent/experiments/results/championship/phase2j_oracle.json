@@ -1,0 +1,771 @@
+{
+  "experiment_id": "CHAMP-P2J",
+  "verdict": "NO_ORACLE_GAP",
+  "oracle_gap": false,
+  "split_decide": false,
+  "incomplete": false,
+  "opponents_requested": [
+    "production",
+    "frozen_6ad08fe"
+  ],
+  "per_opponent": {
+    "production": {
+      "n_clusters": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8,
+      "mean_cluster_margin": -204263.25,
+      "wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "ci_low": 0.0,
+      "mean_own": 26080.75,
+      "cvar10_own": 13989.0,
+      "cvar10_margin": -149530.5,
+      "crashes": 0
+    },
+    "frozen_6ad08fe": {
+      "n_clusters": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8,
+      "mean_cluster_margin": -187999.875,
+      "wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "ci_low": 0.0,
+      "mean_own": 30343.9375,
+      "cvar10_own": 14750.0,
+      "cvar10_margin": -120847.5,
+      "crashes": 0
+    }
+  },
+  "horizon": "720",
+  "n_rows": 32,
+  "expected_rows": 32,
+  "seeds": [
+    950,
+    951,
+    952,
+    953,
+    954,
+    955,
+    956,
+    957
+  ],
+  "mean_game_margin": -98065.78125,
+  "cvar10_game_margin": -145918.25,
+  "crashes": 0,
+  "rows": [
+    {
+      "seed": 950,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        33881.0,
+        139236.0
+      ],
+      "cash": [
+        33881.0,
+        139236.0
+      ],
+      "own": 33881.0,
+      "opp": 139236.0,
+      "game_margin": -105355.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 950,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        141660.0,
+        34684.0
+      ],
+      "cash": [
+        141660.0,
+        34684.0
+      ],
+      "own": 34684.0,
+      "opp": 141660.0,
+      "game_margin": -106976.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 951,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        28418.0,
+        97387.0
+      ],
+      "cash": [
+        28418.0,
+        97387.0
+      ],
+      "own": 28418.0,
+      "opp": 97387.0,
+      "game_margin": -68969.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 951,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        84672.0,
+        26178.0
+      ],
+      "cash": [
+        84672.0,
+        26178.0
+      ],
+      "own": 26178.0,
+      "opp": 84672.0,
+      "game_margin": -58494.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 952,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        25020.0,
+        97904.0
+      ],
+      "cash": [
+        25020.0,
+        97904.0
+      ],
+      "own": 25020.0,
+      "opp": 97904.0,
+      "game_margin": -72884.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 952,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        139824.0,
+        30728.0
+      ],
+      "cash": [
+        139824.0,
+        30728.0
+      ],
+      "own": 30728.0,
+      "opp": 139824.0,
+      "game_margin": -109096.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 953,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        14834.0,
+        164236.0
+      ],
+      "cash": [
+        14834.0,
+        164236.0
+      ],
+      "own": 14834.0,
+      "opp": 164236.0,
+      "game_margin": -149402.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 953,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        164247.0,
+        14588.0
+      ],
+      "cash": [
+        164247.0,
+        14588.0
+      ],
+      "own": 14588.0,
+      "opp": 164247.0,
+      "game_margin": -149659.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 954,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        25046.0,
+        95114.0
+      ],
+      "cash": [
+        25046.0,
+        95114.0
+      ],
+      "own": 25046.0,
+      "opp": 95114.0,
+      "game_margin": -70068.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 954,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        90862.0,
+        25004.0
+      ],
+      "cash": [
+        90862.0,
+        25004.0
+      ],
+      "own": 25004.0,
+      "opp": 90862.0,
+      "game_margin": -65858.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 955,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        32785.0,
+        113370.0
+      ],
+      "cash": [
+        32785.0,
+        113370.0
+      ],
+      "own": 32785.0,
+      "opp": 113370.0,
+      "game_margin": -80585.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 955,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        143802.0,
+        31481.0
+      ],
+      "cash": [
+        143802.0,
+        31481.0
+      ],
+      "own": 31481.0,
+      "opp": 143802.0,
+      "game_margin": -112321.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 956,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        17481.0,
+        160840.0
+      ],
+      "cash": [
+        17481.0,
+        160840.0
+      ],
+      "own": 17481.0,
+      "opp": 160840.0,
+      "game_margin": -143359.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 956,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        154643.0,
+        13390.0
+      ],
+      "cash": [
+        154643.0,
+        13390.0
+      ],
+      "own": 13390.0,
+      "opp": 154643.0,
+      "game_margin": -141253.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 957,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        33143.0,
+        134426.0
+      ],
+      "cash": [
+        33143.0,
+        134426.0
+      ],
+      "own": 33143.0,
+      "opp": 134426.0,
+      "game_margin": -101283.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 957,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        129175.0,
+        30631.0
+      ],
+      "cash": [
+        129175.0,
+        30631.0
+      ],
+      "own": 30631.0,
+      "opp": 129175.0,
+      "game_margin": -98544.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "720"
+    },
+    {
+      "seed": 950,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        38366.0,
+        124527.0
+      ],
+      "cash": [
+        38366.0,
+        124527.0
+      ],
+      "own": 38366.0,
+      "opp": 124527.0,
+      "game_margin": -86161.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 950,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        124500.0,
+        37320.0
+      ],
+      "cash": [
+        124500.0,
+        37320.0
+      ],
+      "own": 37320.0,
+      "opp": 124500.0,
+      "game_margin": -87180.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 951,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        29942.0,
+        81329.0
+      ],
+      "cash": [
+        29942.0,
+        81329.0
+      ],
+      "own": 29942.0,
+      "opp": 81329.0,
+      "game_margin": -51387.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 951,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        81502.0,
+        29940.0
+      ],
+      "cash": [
+        81502.0,
+        29940.0
+      ],
+      "own": 29940.0,
+      "opp": 81502.0,
+      "game_margin": -51562.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 952,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        36484.0,
+        129784.0
+      ],
+      "cash": [
+        36484.0,
+        129784.0
+      ],
+      "own": 36484.0,
+      "opp": 129784.0,
+      "game_margin": -93300.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 952,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        131564.0,
+        35742.0
+      ],
+      "cash": [
+        131564.0,
+        35742.0
+      ],
+      "own": 35742.0,
+      "opp": 131564.0,
+      "game_margin": -95822.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 953,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        31825.0,
+        116230.0
+      ],
+      "cash": [
+        31825.0,
+        116230.0
+      ],
+      "own": 31825.0,
+      "opp": 116230.0,
+      "game_margin": -84405.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 953,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        116230.0,
+        31825.0
+      ],
+      "cash": [
+        116230.0,
+        31825.0
+      ],
+      "own": 31825.0,
+      "opp": 116230.0,
+      "game_margin": -84405.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 954,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        14175.0,
+        139465.0
+      ],
+      "cash": [
+        14175.0,
+        139465.0
+      ],
+      "own": 14175.0,
+      "opp": 139465.0,
+      "game_margin": -125290.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 954,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        126066.0,
+        33578.0
+      ],
+      "cash": [
+        126066.0,
+        33578.0
+      ],
+      "own": 33578.0,
+      "opp": 126066.0,
+      "game_margin": -92488.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 955,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        27782.0,
+        132361.0
+      ],
+      "cash": [
+        27782.0,
+        132361.0
+      ],
+      "own": 27782.0,
+      "opp": 132361.0,
+      "game_margin": -104579.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 955,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        140251.0,
+        31661.0
+      ],
+      "cash": [
+        140251.0,
+        31661.0
+      ],
+      "own": 31661.0,
+      "opp": 140251.0,
+      "game_margin": -108590.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 956,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        32355.0,
+        143943.0
+      ],
+      "cash": [
+        32355.0,
+        143943.0
+      ],
+      "own": 32355.0,
+      "opp": 143943.0,
+      "game_margin": -111588.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 956,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        137994.0,
+        28033.0
+      ],
+      "cash": [
+        137994.0,
+        28033.0
+      ],
+      "own": 28033.0,
+      "opp": 137994.0,
+      "game_margin": -109961.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 957,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        31150.0,
+        132026.0
+      ],
+      "cash": [
+        31150.0,
+        132026.0
+      ],
+      "own": 31150.0,
+      "opp": 132026.0,
+      "game_margin": -100876.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    },
+    {
+      "seed": 957,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "reward": [
+        131730.0,
+        15325.0
+      ],
+      "cash": [
+        131730.0,
+        15325.0
+      ],
+      "own": 15325.0,
+      "opp": 131730.0,
+      "game_margin": -116405.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe",
+      "horizon": "720"
+    }
+  ],
+  "elapsed_s": 142.997,
+  "jsonl": "src/agent/experiments/results/championship/phase2j_oracle_train.jsonl",
+  "note": "decide() remains production fallback. Distill is forbidden while oracle_gap is false. Validation 814-817 and holdout 818-821 unread.",
+  "candidate": "joint"
+}

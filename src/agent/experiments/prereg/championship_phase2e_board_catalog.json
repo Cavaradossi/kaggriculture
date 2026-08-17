@@ -1,0 +1,20 @@
+{
+  "experiment_id": "CHAMP-P2E",
+  "title": "Board-scale joint option catalog (full NW, paid land, cash crops after wheat)",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_NO_ORACLE_GAP",
+  "train_result": "src/agent/experiments/results/championship/phase2e_oracle_train.json",
+  "depends_on": "CHAMP-P2D throughput executor; does not retune strategy.json; does not rerun 854-861",
+  "change": "Replace wheat<=12/hire<=4 catalog with coupled board-scale bundles; continue HIRE/BUY_SEED across hours 0-4 so maxMarketOrders=10 cannot starve a 25-tile option",
+  "not_cap_tuning": true,
+  "same_executor_family": true,
+  "seeds": {
+    "train": {"lo": 870, "hi": 877},
+    "validation": {"lo": 878, "hi": 881, "sealed_until_train_pass": true},
+    "holdout": {"lo": 882, "hi": 885, "sealed": true}
+  },
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759, 800-869",
+  "micro_exit": "catalog max wheat>=25 and hire>=8; strawberry>=8 only with wheat>=12; vs PASS 14-day plant count >=16",
+  "oracle_exit": "720 STRICTLY_BETTER vs production AND frozen 6ad08fe",
+  "failure_policy": "veto this catalog scale; keep joint family; do not distill; do not split decide(); do not change production defaults"
+}

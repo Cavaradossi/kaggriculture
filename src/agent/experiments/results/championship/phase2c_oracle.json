@@ -1,0 +1,65 @@
+{
+  "experiment_id": "CHAMP-P2C",
+  "verdict": "NO_ORACLE_GAP",
+  "oracle_gap": false,
+  "split_decide": false,
+  "incomplete": false,
+  "opponents_requested": [
+    "production",
+    "frozen_6ad08fe"
+  ],
+  "per_opponent": {
+    "production": {
+      "n_clusters": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8,
+      "mean_cluster_margin": -255674.625,
+      "wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "ci_low": 0.0,
+      "mean_own": 2672.125,
+      "cvar10_own": 2670.0,
+      "cvar10_margin": -156266.0,
+      "crashes": 0
+    },
+    "frozen_6ad08fe": {
+      "n_clusters": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8,
+      "mean_cluster_margin": -259975.25,
+      "wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "ci_low": 0.0,
+      "mean_own": 1568.75,
+      "cvar10_own": 1344.0,
+      "cvar10_margin": -139997.5,
+      "crashes": 0
+    }
+  },
+  "horizon": "720",
+  "n_rows": 32,
+  "expected_rows": 32,
+  "seeds": [
+    838,
+    839,
+    840,
+    841,
+    842,
+    843,
+    844,
+    845
+  ],
+  "mean_game_margin": -128912.46875,
+  "cvar10_game_margin": -153918.25,
+  "crashes": 0,
+  "elapsed_s": 114.752,
+  "jsonl": "src/agent/experiments/results/championship/phase2c_oracle_train.jsonl",
+  "note": "decide() remains production fallback. Distill is forbidden while oracle_gap is false. Validation 814-817 and holdout 818-821 unread.",
+  "candidate": "joint"
+}

@@ -1,0 +1,19 @@
+{
+  "experiment_id": "CHAMP-P2H",
+  "title": "Water-first restore; opportunistic settle fert only when already standing",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_NO_ORACLE_GAP",
+  "train_result": "src/agent/experiments/results/championship/phase2h_oracle_train.json",
+  "depends_on": "CHAMP-P2G REJECTED fert-walk; P2F catalog; does not rerun 902-909; does not retune strategy.json",
+  "change": "Walk feed/water/harvest before any fertilizer chase; FERTILIZE only if already on a settle strawberry with fertilizer in hand; remove forced cow faucet",
+  "not_cap_tuning": true,
+  "seeds": {
+    "train": {"lo": 918, "hi": 925},
+    "validation": {"lo": 926, "hi": 929, "sealed_until_train_pass": true},
+    "holdout": {"lo": 930, "hi": 933, "sealed": true}
+  },
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759, 800-917",
+  "micro_exit": "walk prefers water over settle when both exist; 5-day vs PASS cash>=1000; 14-day plants>=16 on seed 918",
+  "oracle_exit": "720 STRICTLY_BETTER vs production AND frozen 6ad08fe",
+  "failure_policy": "veto this restore if own does not recover toward P2F; keep joint family; do not distill; do not split decide()"
+}

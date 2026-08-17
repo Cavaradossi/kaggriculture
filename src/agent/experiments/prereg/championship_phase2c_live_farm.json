@@ -1,0 +1,19 @@
+{
+  "experiment_id": "CHAMP-P2C",
+  "title": "Live-farm executor for the joint day-option teacher",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_NO_ORACLE_GAP",
+  "train_result": "src/agent/experiments/results/championship/phase2c_oracle_train.json",
+  "depends_on": "CHAMP-P2B joint compiler; does not revive the starving every-hour buyer",
+  "bug": "P2B playable re-issued HIRE/BUY_SEED/BUY_ANIMAL every hour; engine also wipes hands at day-end so morning rehire is required ONCE per day",
+  "not_cap_tuning": true,
+  "seeds": {
+    "train": {"lo": 838, "hi": 845},
+    "validation": {"lo": 846, "hi": 849, "sealed_until_train_pass": true},
+    "holdout": {"lo": 850, "hi": 853, "sealed": true}
+  },
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759, 800-837",
+  "micro_exit": "engine-step: plant-day water keeps wheat; unfed cow escapes without feed; working cash after day0 > WORKING_CAPITAL; vs PASS day5 own >> 86",
+  "oracle_exit": "720 STRICTLY_BETTER vs production AND frozen 6ad08fe (same rule as P2B)",
+  "failure_policy": "veto this executor; keep joint compiler; do not distill; do not split decide()"
+}

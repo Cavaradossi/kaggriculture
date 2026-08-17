@@ -1,0 +1,97 @@
+{
+  "experiment_id": "CHAMP-P0",
+  "verdict": "P0_PASS",
+  "e0_citation": {
+    "verdict": "E0_PASS",
+    "path": "D:\\project\\kaggriculture\\src\\agent\\experiments\\results\\e0_calibration\\calibration.json",
+    "empty_both_alive": true,
+    "positive_ok": true,
+    "negative_ok": true
+  },
+  "traces": {
+    "seed": 800,
+    "steps": 32,
+    "hashes": {
+      "production_control": "9a4927dadb6526663d24ea342cc734453837d49dc63bed3eb18bcafa569e29bb",
+      "frozen_6ad08fe": "633b223a84dc58bf0078310101a8d97ef4f05d1679078eb8019ce8127aedd4fa",
+      "non_mirror_l0": "0c936711e4d01b314051d4f5e4b3e0c1d40a6775f948df3a76e9c8b8603e6499",
+      "non_mirror_wheat_glut": "ad99536bbe5fe5e0461f314812763ccf1989ed5aac21b7f1bded3693ee06e076"
+    },
+    "action_counts": {
+      "production_control": 32,
+      "frozen_6ad08fe": 32,
+      "non_mirror_l0": 32,
+      "non_mirror_wheat_glut": 32
+    },
+    "collisions": [],
+    "distinct": true,
+    "status": "OK"
+  },
+  "opponents": {
+    "non_mirror_l0": {
+      "n_clusters": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "mean_cluster_margin": 2944.0,
+      "rows": [
+        {
+          "seed": 800,
+          "seat": 0,
+          "status": [
+            "ACTIVE",
+            "ACTIVE"
+          ],
+          "reward": [
+            0.0,
+            0.0
+          ],
+          "cash": [
+            299.0,
+            177.0
+          ],
+          "own": 299.0,
+          "opp": 177.0,
+          "game_margin": 122.0,
+          "crash": false,
+          "opponent": "non_mirror_l0",
+          "full_episode": false
+        },
+        {
+          "seed": 800,
+          "seat": 1,
+          "status": [
+            "ACTIVE",
+            "ACTIVE"
+          ],
+          "reward": [
+            0.0,
+            0.0
+          ],
+          "cash": [
+            177.0,
+            2999.0
+          ],
+          "own": 2999.0,
+          "opp": 177.0,
+          "game_margin": 2822.0,
+          "crash": false,
+          "opponent": "non_mirror_l0",
+          "full_episode": false
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "status": "PRESENT",
+    "missing": [],
+    "empty": []
+  },
+  "incumbent_path": "D:\\project\\kaggriculture\\.wt_champion_6ad08fe\\main.py",
+  "prereg": "D:\\project\\kaggriculture\\src\\agent\\experiments\\prereg\\championship_phase0_eval.json",
+  "elapsed_s": 1.266,
+  "not_authority": [
+    "af14b0f",
+    "scripted production wrappers"
+  ]
+}

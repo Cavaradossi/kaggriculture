@@ -1,0 +1,175 @@
+{
+  "experiment_id": "CHAMP-P2",
+  "verdict": "NO_ORACLE_GAP_PARTIAL_NOT_AUTHORITY",
+  "oracle_gap": false,
+  "split_decide": false,
+  "opponents_requested": [
+    "production",
+    "l0",
+    "frozen_6ad08fe"
+  ],
+  "per_opponent": {
+    "production": {
+      "n_clusters": 1,
+      "wins": 0,
+      "draws": 0,
+      "losses": 1,
+      "mean_cluster_margin": -2944.0
+    },
+    "l0": {
+      "n_clusters": 1,
+      "wins": 0,
+      "draws": 1,
+      "losses": 0,
+      "mean_cluster_margin": 0.0
+    },
+    "frozen_6ad08fe": {
+      "n_clusters": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "mean_cluster_margin": 339.0
+    }
+  },
+  "horizon": "partial_24",
+  "block": {
+    "n_clusters": 3,
+    "wins": 1,
+    "draws": 1,
+    "losses": 1,
+    "note": "sum of per-opponent clusters; not a pooled seed"
+  },
+  "mean_game_margin": -434.1666666666667,
+  "cvar10_game_margin": -2822.0,
+  "crashes": 0,
+  "rows": [
+    {
+      "seed": 806,
+      "seat": 0,
+      "status": [
+        "ACTIVE",
+        "ACTIVE"
+      ],
+      "reward": [
+        0.0,
+        0.0
+      ],
+      "cash": [
+        177.0,
+        2999.0
+      ],
+      "own": 177.0,
+      "opp": 2999.0,
+      "game_margin": -2822.0,
+      "crash": false,
+      "opponent": "production"
+    },
+    {
+      "seed": 806,
+      "seat": 1,
+      "status": [
+        "ACTIVE",
+        "ACTIVE"
+      ],
+      "reward": [
+        0.0,
+        0.0
+      ],
+      "cash": [
+        299.0,
+        177.0
+      ],
+      "own": 177.0,
+      "opp": 299.0,
+      "game_margin": -122.0,
+      "crash": false,
+      "opponent": "production"
+    },
+    {
+      "seed": 806,
+      "seat": 0,
+      "status": [
+        "ACTIVE",
+        "ACTIVE"
+      ],
+      "reward": [
+        0.0,
+        0.0
+      ],
+      "cash": [
+        177.0,
+        177.0
+      ],
+      "own": 177.0,
+      "opp": 177.0,
+      "game_margin": 0.0,
+      "crash": false,
+      "opponent": "l0"
+    },
+    {
+      "seed": 806,
+      "seat": 1,
+      "status": [
+        "ACTIVE",
+        "ACTIVE"
+      ],
+      "reward": [
+        0.0,
+        0.0
+      ],
+      "cash": [
+        177.0,
+        177.0
+      ],
+      "own": 177.0,
+      "opp": 177.0,
+      "game_margin": 0.0,
+      "crash": false,
+      "opponent": "l0"
+    },
+    {
+      "seed": 806,
+      "seat": 0,
+      "status": [
+        "ACTIVE",
+        "ACTIVE"
+      ],
+      "reward": [
+        0.0,
+        0.0
+      ],
+      "cash": [
+        177.0,
+        5.0
+      ],
+      "own": 177.0,
+      "opp": 5.0,
+      "game_margin": 172.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe"
+    },
+    {
+      "seed": 806,
+      "seat": 1,
+      "status": [
+        "ACTIVE",
+        "ACTIVE"
+      ],
+      "reward": [
+        0.0,
+        0.0
+      ],
+      "cash": [
+        10.0,
+        177.0
+      ],
+      "own": 177.0,
+      "opp": 10.0,
+      "game_margin": 167.0,
+      "crash": false,
+      "opponent": "frozen_6ad08fe"
+    }
+  ],
+  "elapsed_s": 0.755,
+  "note": "decide() remains production fallback. Distill is forbidden while oracle_gap is false."
+}

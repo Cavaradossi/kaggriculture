@@ -676,6 +676,8 @@ Wilson 区间只适用于事前明确定义的二项事件。game-margin CVaR、
 
 不买土地、动物或 fertilizer。使用 NW 中 20 个可维护格并保留通路。16 wheat + 4 carrot 是低市场方差的管线回归脚手架，不是经济最优配比；melon 与其它 premium 品只在后续生产—价格联合搜索中启用。
 
+> **Live 生产不是本表。** 当前 `strategy.json` 走 `FERTILIZER_BOOTSTRAP`（1 cow / 4 sheep，麦/瓜种子）+ `staged_cap2` 三象限 + Hungarian + `terminal_sweep`；`opening_book` 为 false。本附录只约束 L1 连通性脚手架。
+
 > **对齐说明（A4）**：上表是 day-0 规划脚手架，其 "3 hands" 不是 live 固定值。E4 离线网格扫描 `hands ∈ {4,6,8}`；历史 crop-only winner 为 8 hands，统一时间线中的动物 winner 为 4 hands。live 动物策略仍按启动现金逐日爬坡，E4 的 hand 轴是可执行性筛选，不是固定在线配额。
 
 ### A.2 参考伪代码

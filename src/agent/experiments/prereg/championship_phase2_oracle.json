@@ -1,0 +1,18 @@
+{
+  "experiment_id": "CHAMP-P2",
+  "title": "Closed-loop oracle gap: micro teacher agent vs production and strong field",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_NO_ORACLE_GAP",
+  "train_result": "src/agent/experiments/results/championship/phase2_oracle_train.json",
+  "depends_on": ["CHAMP-P0", "CHAMP-P1"],
+  "candidate": "tools/micro_teacher_agent.py agent (offline import only)",
+  "controls": ["production_control", "frozen_6ad08fe", "non_mirror_l0"],
+  "seeds": {
+    "train": {"lo": 806, "hi": 813},
+    "validation": {"lo": 814, "hi": 817, "sealed_until_train_pass": true},
+    "holdout": {"lo": 818, "hi": 821, "sealed": true}
+  },
+  "decision_rule": "STRICTLY_BETTER iff cluster Wilson ci_low>0.5 and mean_paired_game_delta>=0 and CVaR10_cand>=CVaR10_ctrl and 0 crash. Smoke/short-horizon runs cannot claim STRICTLY_BETTER.",
+  "code_split": "planner_day.decide may become fallback only after this JSON records oracle_gap=true. Until then src.agent must not import the teacher.",
+  "failure_policy": "no oracle gap -> stop this teacher; do not distill; do not split decide()"
+}

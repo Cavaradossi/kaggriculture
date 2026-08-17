@@ -1,0 +1,19 @@
+{
+  "experiment_id": "CHAMP-P2F",
+  "title": "Second paid land plus berry/melon after NW wheat fill",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_NO_ORACLE_GAP",
+  "train_result": "src/agent/experiments/results/championship/phase2f_oracle_train.json",
+  "depends_on": "CHAMP-P2E board catalog; does not retune strategy.json; does not rerun 870-877",
+  "change": "Catalog land=1 bundles at wheat25/strawberry16-24; clamp second land only if paid==1 and wheat>=16; forward model plants/hires to target and buys land only on rollout day 0; executor max two paid quadrants",
+  "not_cap_tuning": true,
+  "seeds": {
+    "train": {"lo": 886, "hi": 893},
+    "validation": {"lo": 894, "hi": 897, "sealed_until_train_pass": true},
+    "holdout": {"lo": 898, "hi": 901, "sealed": true}
+  },
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759, 800-885",
+  "micro_exit": "catalog strawberry>=16 with wheat>=20 and land+hire>=8; clamp blocks second land at wheat=8; 3-day land=1 rollout paid_land==1; vs PASS 20-day paid>=1 or berry+melon>=12",
+  "oracle_exit": "720 STRICTLY_BETTER vs production AND frozen 6ad08fe",
+  "failure_policy": "veto this scale step; keep joint family; do not distill; do not split decide(); do not change production defaults"
+}

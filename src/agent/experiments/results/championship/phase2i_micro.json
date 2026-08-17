@@ -1,0 +1,6 @@
+{
+  "experiment_id": "CHAMP-P2I",
+  "verdict": "SAME_DAY_SELL_MICRO_PASS",
+  "notes": "Carrying strawberry still waters first; after water/feed clear, walk to shed. Clamp forces harvest_sell once strawberry tiles >= 4. Vs PASS 25-day seed 934 issues SELL STRAWBERRY. Fert-walk not restored. strategy.json untouched. Seeds 918-925 not reused.",
+  "tests": "tests/t2_ledger/test_joint_day_teacher.py::test_walk_carrying_berry_still_waters_first; test_walk_carrying_berry_goes_to_shed_when_field_is_watered; test_clamp_sells_berries_once_the_patch_exists; tests/t1_capability/test_joint_throughput.py::test_same_day_sells_strawberry_after_water"
+}

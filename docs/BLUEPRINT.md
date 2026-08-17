@@ -79,14 +79,15 @@ observation
 本节是**磁盘实况的镜像**，不是愿景稿。新增/删除模块必须同步改这里、`tools/boundary_scan.py` 的 `LAYER` 表和下方层级表，三者任一不同步都算漂移。
 
 ```text
-main.py                      # 入口 shim：默认 from src.agent.policy import agent；
-                             # KAGG_AGENT=l0 时改载 l0_starter；随后 print_build_id()
+main.py                      # 入口 shim：from src.agent.policy import agent；
+                             # 随后 print_build_id()。提交包不读 env。
+                             # 本地 L0 基线：直接 import src.agent.l0_starter
 src/__init__.py
 src/agent/
   __init__.py
   policy.py                  # agent(observation, configuration)；per-seat _Session + 降级门控
   opening_book.py            # 冻结高分 day0-day2 fertilizer 融资前缀；随后回动态调度
-  l0_starter.py              # 冻结的 L0 starter 基线（备用顶层入口，KAGG_AGENT=l0）
+  l0_starter.py              # 冻结的 L0 starter 基线（测试直接 import，不进提交开关）
   contracts.py               # action/observation schema, RunMode enum
   constants.py               # pin 后常量 + SOURCE 三态
   capability.py              # CAP_ID 注册表 + 三态 + 阻塞矩阵
@@ -133,6 +134,16 @@ tools/                       # 均不随包发布
   scripted_opponents.py      # P2 deterministic non-learning opponent archetypes（offline-only）
   scripted_opponent_matrix.py # P2 closed-loop scripted opponent matrix runner（promotion gate）
   day_option_compiler.py     # P2 offline day-boundary option labels and feasibility transitions
+  championship_eval.py       # new-family Phase 0: distinct traces + true game-margin pairing
+  independent_opponents.py   # non-production wheat-glut / PASS (never wrap L1)
+  micro_teacher.py           # Phase 1 engine-aligned micro transitions (offline)
+  micro_teacher_agent.py     # playable L0-wrap teacher; vetoed at CHAMP-P2 720
+  joint_day_teacher.py       # CHAMP-P2E board-scale joint catalog + margin forward; P2J scale proxy rejected
+  joint_day_teacher_agent.py # playable joint teacher; water-first; same-day shed SELL after water; policy.py must not import
+  championship_oracle.py     # Phase 2 closed-loop gap; decide() split gated on oracle_gap
+  championship_distill.py    # Phase 3; exit 2 unless STRICTLY_BETTER oracle
+  horizon_assign.py          # Phase 4 deadline matching; does not enable assignment_cache
+  day_policy_stub.py         # documented decide() split; not in src.agent import graph
   smoke720.py                # 720 回合冒烟
   run_episode.py             # 对手矩阵基准（pass/random/starter/自定义 + --seed）
   print_build_id.py          # 线下 BUILD_ID（取 Git SHA，供 SUBMISSIONS.md 记账）
@@ -157,10 +168,10 @@ tests/
   | 6（最上） | `main.py` / `policy.py` / `l0_starter` |
   | 5 | `safety_layer` |
   | 4 | `scheduler_turn` / `routing` / `market_planner` |
-  | 3 | `planner_day` / `archetypes` |
-  | 2 | `ledger/*` / `opponent_tracker` |
+  | 3 | `planner_day` / `archetypes` / `opening_book` |
+  | 2 | `ledger/*` / `opponent_tracker` / `e6_consumer` / `market_impact` / `meta_controller` |
   | 1 | `state_parser` |
-  | 0（最底） | `contracts` / `constants` / `capability` / `consumption` / `budget` / `degrade` / `build_id` / `lib/*` |
+  | 0（最底） | `contracts` / `constants` / `capability` / `consumption` / `budget` / `degrade` / `strategy` / `build_id` / `lib/*` |
 
   本表与 `boundary_scan.py` 的 `LAYER` 常量必须逐项一致，**双向**：`check_imports()` 查"用到但未登记"，`check_layer_table()` 查"登记但不存在"，两者都进 `boundary_scan.main()` 的返回码。当前无已知不一致。`ledger` 与 `lib` 是仅有的两个允许子模块继承包层级的包（判定口径 #2），故二者都必须是**真包**（带 `__init__.py`），否则登记项在磁盘上无锚点。
 
@@ -172,6 +183,8 @@ tests/
 ## 5. Capability 三态 + 阻塞矩阵（`capability.py` + `params/caps.json`）
 
 三态：`verified` / `version_specific` / `unresolved`；每条绑定 `env_version + source_hash + source_location`（B.3）。
+
+**磁盘实况**：`src/agent/params/caps.json` 当前全部为 `version_specific`（与 pin 后 `1.32.6` / `fb9215c5…` 绑定）。这不是文档笔误；EXPERIMENT_HISTORY 明确不把源码结论冒充线上 `verified`。消费门禁按 `version_specific` + 哈希匹配放行重建，**不要把 caps.json 改写成 verified 而不重建账本行**。
 
 11 个 P0 `CAP_ID`（对齐 B.1）：
 

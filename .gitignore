@@ -13,6 +13,10 @@ replay/
 # HEAD-vs-champion head-to-head as two isolated file-path agents, so the champion's
 # main.py must stay checked out here. Never delete without the user's explicit OK.
 .wt_champion/
+# Catch-all for local git worktrees (.wt_task_*, .wt_q56, .wt_0443629, ...).
+# They are fixtures, not repo content. Ignoring them keeps git status and
+# print_build_id.py free of "-dirty" from untracked worktrees.
+.wt_*/
 # Further baseline worktrees, same contract as .wt_champion -- each pins one
 # historical build so the gate can run HEAD against it as a file-path agent:
 #   .wt_champion_lock  0443629   locked champion

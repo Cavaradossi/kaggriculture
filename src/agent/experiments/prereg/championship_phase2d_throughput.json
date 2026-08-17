@@ -1,0 +1,20 @@
+{
+  "experiment_id": "CHAMP-P2D",
+  "title": "Throughput executor for the same joint day-option",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_NO_ORACLE_GAP",
+  "train_result": "src/agent/experiments/results/championship/phase2d_oracle_train.json",
+  "depends_on": "CHAMP-P2C live farm; does not retune strategy.json caps; does not rerun 838-845",
+  "bug": "P2C kept a living field but (1) SELL was gated on empty water/feed so a living farm never liquidated, (2) walk preferred empty/plant over harvest, (3) hire ignored water+feed load, (4) fertilizer was collected only if already standing on a cow",
+  "not_cap_tuning": true,
+  "same_joint_option": true,
+  "seeds": {
+    "train": {"lo": 854, "hi": 861},
+    "validation": {"lo": 862, "hi": 865, "sealed_until_train_pass": true},
+    "holdout": {"lo": 866, "hi": 869, "sealed": true}
+  },
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759, 800-853",
+  "micro_exit": "engine-step: harvest reaches shed while plants still need water; morning SELL fires with water load; fertilizer leaves a cow; crew_for_load >= ceil((plants+herd)/8); vs PASS 10-day cash >> P2C 5-day floor",
+  "oracle_exit": "720 STRICTLY_BETTER vs production AND frozen 6ad08fe (Wilson ci_low>0.5, mean cluster game-margin>=0, 0 crash, full 32/32)",
+  "failure_policy": "veto this executor; keep joint compiler; do not distill; do not split decide(); do not change production defaults"
+}

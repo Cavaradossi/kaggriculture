@@ -1,0 +1,24 @@
+{
+  "experiment_id": "CHAMP-P2B",
+  "title": "Joint day-option teacher: land, crew, animal, crop, sell timing as one vector",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_NO_ORACLE_GAP",
+  "not_online": true,
+  "not_a_wrapper": [
+    "must not import src.agent.policy or planner_day.decide",
+    "must not import src.agent.l0_starter",
+    "must not be a single-axis cap/crew/land threshold on staged_cap2"
+  ],
+  "joint_axes": ["land", "hire", "cows", "sheep", "wheat", "strawberry", "melon", "sell"],
+  "forward": "3-day engine-cost rollout; score is predicted (own-opp), not own cash",
+  "seeds": {
+    "train": {"lo": 822, "hi": 829},
+    "validation": {"lo": 830, "hi": 833, "sealed_until_train_pass": true},
+    "holdout": {"lo": 834, "hi": 837, "sealed": true}
+  },
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759, 800-821",
+  "decision_rule": "STRICTLY_BETTER on 720 train vs production AND frozen 6ad08fe: Wilson ci_low>0.5, mean cluster margin>=0, 0 crash. Micro tests must pass first. Partial episodes are not authority.",
+  "failure_policy": "veto this teacher implementation; do not distill; do not split decide(); do not close the OR family",
+  "module": "tools/joint_day_teacher.py",
+  "playable": "tools/joint_day_teacher_agent.py"
+}

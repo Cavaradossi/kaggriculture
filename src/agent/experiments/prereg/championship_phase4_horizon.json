@@ -1,0 +1,11 @@
+{
+  "experiment_id": "CHAMP-P4",
+  "title": "Deadline rolling assignment (offline). Do not promote assignment_cache.",
+  "preregistered_at": "2026-08-17",
+  "status": "APPROVED_BEFORE_RUN",
+  "module": "tools/horizon_assign.py",
+  "production": "assignment_cache remains false in strategy.json",
+  "binding_condition": "promote online only if a later oracle JSON records logistics_binding=true",
+  "fallback": "timeout or infeasible -> cached plan if any, else production Hungarian (src.agent.routing)",
+  "exit": "micro graph tests: deadline tasks beat greedy ignore-deadline; Hungarian fallback path exists"
+}

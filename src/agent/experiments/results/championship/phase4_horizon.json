@@ -1,0 +1,10 @@
+{
+  "experiment_id": "CHAMP-P4",
+  "verdict": "OFFLINE_HORIZON_READY",
+  "assignment_cache_production": false,
+  "logistics_binding": false,
+  "promoted": false,
+  "fallback": "greedy_timeout then production hungarian_assignment",
+  "pytest": "tests/t3_consumption/test_horizon_assign.py",
+  "note": "Do not enable assignment_cache. Teacher has not shown logistics is the binding constraint."
+}

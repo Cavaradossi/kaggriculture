@@ -1,0 +1,18 @@
+{
+  "experiment_id": "CHAMP-P1",
+  "title": "Engine-aligned micro teacher (offline; no strategy.json hook)",
+  "preregistered_at": "2026-08-17",
+  "status": "APPROVED_BEFORE_RUN",
+  "module": "tools/micro_teacher.py",
+  "not_online": true,
+  "invariants": [
+    "hire cost = farmHandCostMult * fib(hires_today) with _fib(0)=1",
+    "shed capacity 100; SELL commits only from private.shed",
+    "plant day starts consecutive_unwatered=1; unwatered EOD -> weed at 2",
+    "animal consecutive_unfed >= 2 escapes; structure remains",
+    "unit actions apply before market commits"
+  ],
+  "objective": "same-scene terminal cash vs a naive heuristic that violates one invariant",
+  "exit": "pinned-engine tests pass; teacher cash > naive on hire/water/sell/feed scenes",
+  "failure_policy": "veto this teacher implementation; do not distill; do not close the OR family"
+}

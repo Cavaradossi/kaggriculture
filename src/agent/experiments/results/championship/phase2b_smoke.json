@@ -1,0 +1,87 @@
+{
+  "experiment_id": "CHAMP-P2B",
+  "verdict": "NO_ORACLE_GAP_PARTIAL_NOT_AUTHORITY",
+  "oracle_gap": false,
+  "split_decide": false,
+  "incomplete": false,
+  "opponents_requested": [
+    "production"
+  ],
+  "per_opponent": {
+    "production": {
+      "n_clusters": 1,
+      "wins": 0,
+      "draws": 0,
+      "losses": 1,
+      "mean_cluster_margin": -3155.0,
+      "wilson95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "ci_low": 0.0,
+      "mean_own": 31.0,
+      "cvar10_own": 31.0,
+      "cvar10_margin": -2968.0,
+      "crashes": 0
+    }
+  },
+  "horizon": "partial_48",
+  "n_rows": 2,
+  "expected_rows": 2,
+  "seeds": [
+    822
+  ],
+  "mean_game_margin": -1577.5,
+  "cvar10_game_margin": -2968.0,
+  "crashes": 0,
+  "rows": [
+    {
+      "seed": 822,
+      "seat": 0,
+      "status": [
+        "ACTIVE",
+        "ACTIVE"
+      ],
+      "reward": [
+        0.0,
+        0.0
+      ],
+      "cash": [
+        31.0,
+        2999.0
+      ],
+      "own": 31.0,
+      "opp": 2999.0,
+      "game_margin": -2968.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "partial_48"
+    },
+    {
+      "seed": 822,
+      "seat": 1,
+      "status": [
+        "ACTIVE",
+        "ACTIVE"
+      ],
+      "reward": [
+        0.0,
+        0.0
+      ],
+      "cash": [
+        218.0,
+        31.0
+      ],
+      "own": 31.0,
+      "opp": 218.0,
+      "game_margin": -187.0,
+      "crash": false,
+      "opponent": "production",
+      "horizon": "partial_48"
+    }
+  ],
+  "elapsed_s": 0.155,
+  "jsonl": "src/agent/experiments/results/championship/phase2b_smoke.jsonl",
+  "note": "decide() remains production fallback. Distill is forbidden while oracle_gap is false. Validation 814-817 and holdout 818-821 unread.",
+  "candidate": "joint"
+}

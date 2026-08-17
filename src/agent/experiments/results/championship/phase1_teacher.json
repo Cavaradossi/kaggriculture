@@ -1,0 +1,15 @@
+{
+  "experiment_id": "CHAMP-P1",
+  "verdict": "MICRO_TEACHER_PASS",
+  "strategy_json_hook": false,
+  "engine_pin": "kaggle-environments==1.32.6 source_hash fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf",
+  "invariants_tested": [
+    "hire fib 1+1+2+3 vs naive linear",
+    "plant-day unwatered -> weed; teacher WATER keeps plant",
+    "SELL commits only from shed",
+    "two unfed days -> animal escape"
+  ],
+  "dominates_naive_heuristic": true,
+  "pytest": "tests/t2_ledger/test_micro_teacher.py",
+  "note": "Implementation pass on micro scenes. Not a 720 oracle gap. Distill still forbidden."
+}

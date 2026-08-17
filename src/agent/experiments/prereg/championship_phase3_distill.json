@@ -1,0 +1,11 @@
+{
+  "experiment_id": "CHAMP-P3",
+  "title": "Distill counterfactual day-options only after a proven oracle gap",
+  "preregistered_at": "2026-08-17",
+  "status": "BLOCKED_ON_ORACLE_GAP",
+  "blocked_by": "CHAMP-P2 train NO_ORACLE_GAP; this teacher implementation is vetoed",
+  "depends_on": "CHAMP-P2 result oracle_gap==true",
+  "labels": "counterfactual option winners from the teacher, never replay actions (Q3)",
+  "gate": "re-run the same opponent matrix; keep teacher if win-rate holds; discard the distilled model if fidelity is high but win-rate drops",
+  "command": "python tools/championship_distill.py"
+}

@@ -1,0 +1,6 @@
+{
+  "experiment_id": "CHAMP-P2G",
+  "verdict": "FERT_SETTLE_MICRO_PASS",
+  "notes": "Strawberry FERTILIZE only on is_fertilizer_day; cow fert collected; fertilizer not dropped while settle waits; vs PASS 25-day berry_fert>0. Wheat/melon not fert targets. strategy.json untouched. Seeds 886-893 not reused.",
+  "tests": "tests/t1_capability/test_joint_throughput.py::test_strawberry_settle_gets_fertilizer_not_melon"
+}

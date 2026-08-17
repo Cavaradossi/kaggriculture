@@ -1,0 +1,14 @@
+{
+  "experiment_id": "CHAMP-P2C",
+  "stage": "micro",
+  "verdict": "LIVE_FARM_MICRO_PASS",
+  "pytest": "tests/t1_capability/test_joint_live_farm.py",
+  "fixes": [
+    "market once per day at hour 0",
+    "morning rehire after engine hand wipe",
+    "working-capital reserve",
+    "unique WATER/FEED assignment",
+    "no cows/land before wheat"
+  ],
+  "note": "720 is the oracle gate; micro only proves the farm is alive."
+}

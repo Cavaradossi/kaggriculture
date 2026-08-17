@@ -1,0 +1,19 @@
+{
+  "experiment_id": "CHAMP-P2I",
+  "title": "Same-day strawberry harvest to shed to SELL after watering",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_NO_ORACLE_GAP",
+  "train_result": "src/agent/experiments/results/championship/phase2i_oracle_train.json",
+  "depends_on": "CHAMP-P2H water-first; does not rerun 918-925; does not restore fert-walk",
+  "change": "Carrying products walks to shed only after water/feed are clear; SELL shed berries any hour after maintenance, not only hour 12",
+  "not_cap_tuning": true,
+  "seeds": {
+    "train": {"lo": 934, "hi": 941},
+    "validation": {"lo": 942, "hi": 945, "sealed_until_train_pass": true},
+    "holdout": {"lo": 946, "hi": 949, "sealed": true}
+  },
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759, 800-933",
+  "micro_exit": "walk with STRAWBERRY in inv prefers water over shed; after water-clear prefers shed; vs PASS 25-day issues SELL STRAWBERRY",
+  "oracle_exit": "720 STRICTLY_BETTER vs production AND frozen 6ad08fe",
+  "failure_policy": "veto this sell-hour change if watering regresses; keep joint family; do not distill; do not split decide()"
+}

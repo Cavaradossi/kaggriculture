@@ -1,20 +1,21 @@
 # Kaggriculture Research Index
 
-> 状态快照：以最近一次 CLI 查询为准（Asia/Shanghai）。本文是当前研究索引，不是机制真理；所有数字必须回到 `replay_catalog/`、`src/agent/experiments/results/` 或提交 artifact 审计。
+> 状态快照：Kaggle CLI 2026-08-17（Asia/Shanghai）。本文是当前研究索引，不是机制真理。Windows 默认控制台编码常把日文队名显示为乱码；CLI 文本以 UTF-8 JSON 为准（`tools/kaggle_utf8_status.py`）。
 
 ## 1. 当前状态
 
 | 项目 | 当前事实 | 证据/边界 |
 |---|---|---|
-| production | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat cap 50、melon early cap 15、strawberry cap 34；routing=`hungarian`；**opening_book=false**（E1 Wilson 三门 vs `6ad08fe`）；`terminal_sweep=true`；其余研究层 OFF | `src/agent/params/strategy.json`；E1 `opening_book_false` train/val/holdout |
-| 最新提交 | `55554071`，`OPENING-BOOK-OFF-001`；上传 `2026-08-16T13:25:04.523000Z`，CLI `PENDING` | `docs/SUBMISSIONS.md`；gzip SHA-256 `e106414b435273c0dba8d41fb1490fcc7e4e0d6684d34cc09863423966a06180` |
-| 线上安全 | latest-2 为 `{55554071,55519807}`。冻结 restore `55514254` 已不在最近两槽；`55519807` 仍是上一生产包。本轮不再提交、不轮询分钟分数。 | Kaggle CLI 2026-08-16T13:25Z |
-| 提交额度 / 最新列表 | `numTotal=21`，`numToday=1`，`numAllowedNow=4`；顶部 `55554071` PENDING | `kaggle competitions submission-limits kaggriculture --json` |
-| incumbent / 近期线上锚点 | incumbent lineage `55475353` public `20W/16L`、mean margin `+4467.2`；incumbent restore `55514254` public `21W/15L`、mean margin `+5841.8`；challenger `55498624` public `23W/19L`、mean margin `+4359.5` | `55514254` 只证明安全槽恢复稳定，不证明相对 `55475353` 有新策略优势或劣势；同策略不同 submission ID 的 public score 变化不得作为策略消融证据 |
-| leaderboard leader 差距 | 查询时 leaderboard leader 约 `3245.0`，我方 incumbent `931.4` | 动态 rating 不具比例尺度，不能解释成 3.5 倍技能或胜率；只能说明存在显著 field 差距，研究目标必须回到强对手胜率与生产吞吐，而非单局余额 |
-| 代码质量 | `opening_book=false` 晋级后：`524 passed, 66 deselected`；`BOUNDARY SCAN OK`；smoke720=`151561/3000`、719 非空动作、双方 DONE；PACKAGE OK 115.5 KiB / 41 members / `agent/2`；BUILD_ID `0.1+5110519.a1b601d8.cf2f1a8d.839e5ecb.d2a3e638` | 2026-08-16 Asia/Shanghai |
-| 离线黑箱 lane | `bb-imported-crop-lanes-001` 已完成；三条导入的 crop architecture 在 paired train gate 上全部败给 incumbent `55475353`，Wilson95 下界均为 `0.000`，且无 crash | `src/agent/experiments/results/bb_imported_crop_lanes.json`；`replay_catalog/references/bb-tokenized-single-farmer-001-train-vs-champion.json`、`bb-multiworker-crop-grid-001-train-vs-champion.json`、`bb-landrush-crop-factory-001-train-vs-champion.json` |
-| 当前候选 | 已上传 `55554071`。`WAITING_FOR_CONVERGENCE`：等待多小时与足够 public 对局；本轮不再开发或再提交。 | `docs/SUBMISSIONS.md` |
+| production | `staged_cap2=true`，三象限（`max_paid_land=2`），wheat 50 / melon early 15 / strawberry 34；routing=`hungarian`；`opening_book=false`；`terminal_sweep=true`；其余研究层 OFF | `src/agent/params/strategy.json` |
+| 最新提交 | `55554071` `OPENING-BOOK-OFF-001`；上传 `2026-08-16T13:25:04.523000Z`；CLI `COMPLETE` publicScore **890.8** | `kaggle competitions submissions kaggriculture` 2026-08-17 |
+| 线上槽位 | latest-2 = `{55554071=890.8, 55519807=853.3}`。冻结 lineage `55475353=931.4` 与 restore `55514254=899.4` 均不在最近两槽。 | 同上；**动态分数随场强变化，不能单独证明策略优劣或授权自动 restore** |
+| 提交额度 | `numTotal=21`，`numAllowedNow=5` | `kaggle competitions submission-limits kaggriculture --json` |
+| incumbent lineage | 冻结可恢复锚点仍是 `55475353`/`6ad08fe`（catalog `20W/16L`）。它是 promotion/safety 的代码锚点，**不是**“当前 publicScore 最高即最强”的证明。 | `replay_catalog/champion-lineage.json`；`replay_catalog/submissions/55475353.json` |
+| 我方提交档 | 近期线上包 publicScore 大致落在同一窄带（约 850–930：`55475353=931.4`、`55514254=899.4`、`55554071=890.8`、`55519807=853.3`，更早的 cap1/joint 也多在 870–930）。**没有出现新架构带来的分数阶跃**；opening_book OFF、terminal_sweep、第四地、蒸馏 cap 等应视为同一启发式家族的局部变体，不能按分差排序选“最优包”。公开分还会随场强下降。 | CLI 2026-08-17 submissions；`docs/SUBMISSIONS.md` |
+| leaderboard leader | 2026-08-17 CLI 第一约 `3212.0`（队名为日文，PowerShell 常乱码）；我方不在公开榜前 20。动态 rating 无比例尺度。 | `kaggle competitions leaderboard kaggriculture --show` |
+| 开局书变更口径 | E1 prereg 要求 CVaR 不差于 control，holdout 失败，artifact 记 `NO_PROMOTE`。之后 `5110519` 在 E2.B/C、E3 未过 train 时，仅用 Wilson 可执行门把 `opening_book=false` 写入生产并上传。公开 890.8 低于同日观测的 `55475353=931.4`，也低于 restore `899.4`；这是场上观测，不是对 `6ad08fe` 的消融。 | `src/agent/experiments/prereg/e1_rescue.json`；`.../e1_rescue/decision.json`；`5110519`；CLI |
+| 代码质量 | 以当时 `opening_book=false` 包：`524 passed, 66 deselected`；BOUNDARY OK；smoke720 DONE/DONE；PACKAGE OK 115.5 KiB / 41 members | 2026-08-16 记录；本轮未重跑全量 |
+| 当前候选 | `55554071` 已 COMPLETE。比较 latest-2 与场上对手要用长窗口 W/L，不要用分钟分数轮换。 | CLI 2026-08-17 |
 
 ## 1.1 滚动研究优先级协议
 
@@ -22,13 +23,28 @@
 
 | 优先级 | 研究族 | 当前问题 | 下一步形态 | 防锚定规则 |
 |---|---|---|---|---|
-| P0 | 线上收敛与安全槽 | 已上传或待上传 challenger 是否真的改善 field 胜率 | 只做 replay/score 长窗口复核、SUBMISSIONS/RESEARCH 对齐、latest-2 保护 | 提交后等待多小时；未收敛前禁止新提交，初始分数不改研究排序 |
+| P0 | 线上槽位与场上证据 | latest-2 是否在当前对手分布上可接受；公开分数随场强下降 | 长窗口 W/L、对手分层、catalog 审计。**禁止**仅因某历史 submission 的 publicScore 更高就自动 restore | 动态 rating 不是策略消融；未收敛窗口不改研究排序、不轮换提交 |
 | P1 | 共享市场博弈 / 对手供给压力 | top-tier 是否通过公开成熟作物、单位可达性和价格窗口抢跑倾销；`supply-aware-macro-001` 和 `pressure-exec-macro-001` 都证明“有规则/状态”不等于“闭环触发差异” | 暂停继续写浅 pressure consumer。下一步若继续 P1，先让 scripted matrix 产出 per-turn trigger telemetry，证明 pressure state 在闭环中出现且 candidate动作不同；否则切到 P2 day-level option/plan compiler | 单场 `93197144` 只提供切面；必须用多 replay校准和闭环 opponent matrix复核；禁止调阈值重跑 MELON pressure 候选 |
-| P2 | 离线 OR plan compiler + 在线小模型/查表 | 生产吞吐、土地/crew/动物/cohort/现金承诺是否能被带时间状态的 macro plan 统一；浅 consumer 有正 mean 但 tail 回退，Q48 静态整季姿态又因忽略逐日现金/库存/crew/动物耦合而全败 | 停止 planner_day 浅 consumer与Q48固定姿态枚举。若继续P2，先预注册真正的时间展开状态转移与微型机制场景，再证明 oracle teacher 对 production control 的闭环增益；ONLINE 只消费已验证的查表/小模型 | `1f74e63` 与Q48都只否定各自实现，不否定OR路线；新模型必须显式包含逐日cash、crop cohort、feed/herd、分品shed流和crew动作容量，不得把整季总量称为day-level DP |
+| P2 | 离线 OR plan compiler + 在线小模型/查表 | P2J 三象限规模代理否决；教师回退 P2I own≈2.8 万，仍 `0W/8L` | 3 日玩具前向不能当资本 oracle。下一刀须换真引擎 rollout 或日级账本，种子 966+。禁止蒸馏、禁止拆 `decide()`、不重开施肥走位 | 不得重跑 918–925、934–941、950–957 |
 | P3 | 日级资源约束 macro DP / beam | day5-24 的生产吞吐和资本周转是否仍是主缺口 | 日初选择土地、crew、herd、crop cohort、cash reserve 的小型 macro option；不逐回合深搜 | 两个候选连续未过 train 或 validation 即冷却，回到 P1/P2 重新取证 |
 | P4 | 局部执行修补 | 只有当 P1-P3 指向明确局部瓶颈时才改 SELL、终局、单个 crop cap 或 animal mix | 小开关、唯一变化、严格 paired gate | 禁止为了“用满每日额度”提交局部旋钮；失败方向进入 cooldown，不跨轮反复重开 |
 
 每轮完成后必须更新本表或对应 Q 条目：`promoted` 记录唯一变化和证据；`rejected` 记录反证和 cooldown；`inconclusive` 记录缺口和下一步需要的新证据。第三、第四轮应从本表的状态重算，而不是继承第二轮的候选名称。
+
+## 1.2 夺冠战役交接（新族，不调旋钮）
+
+仓库真源，不依赖对话记忆。分支 `exp/win/teacher-v1`。生产 `strategy.json` 仍冻结：`staged_cap2` + `terminal_sweep`，其余 OFF。
+
+| 切片 | 状态 | 证据 | 下一入口条件 |
+|---|---|---|---|
+| Phase 0 评测器 | **P0_PASS**（Q58） | `prereg/championship_phase0_eval.json`；`results/championship/phase0_eval.json` | 下一会话可跑 720 pair，仍不读 holdout 818–821 |
+| Phase 1 微型教师 | **MICRO_TEACHER_PASS**（Q59） | `tools/micro_teacher.py`；`results/championship/phase1_teacher.json` | 已满足 oracle 入口的微型门 |
+| Phase 2 oracle gap | **NO_ORACLE_GAP**（Q60/Q63–Q71） | P2–P2J train JSON | 可运行教师均未过 720。P2J 规模代理 CVaR 回退，代码回退 P2I。不拆 `decide()`、不蒸馏 |
+| Phase 3 蒸馏 | **REFUSED**（Q61） | `results/championship/phase3_distill.json` | 无 gap 禁止蒸馏；下一教师需新 prereg |
+| Phase 4 执行 | **OFFLINE_ONLY**（Q62） | `results/championship/phase4_horizon.json` | `assignment_cache` 保持 false |
+| Holdout 818–821 / 834–837 / 850–853 / 866–869 / 882–885 / 898–901 / 914–917 / 930–933 / 946–949 / 962–965 | **封印** | `e0_seed_registry.json` | 未过 train/val 不得读 |
+
+**本切片唯一变化：** CHAMP-P2J 试图用 clamp-before-score、买得起的浆果赤字、三象限目录、前向土地格数上限、以及 harvest_sell 卖余粮来拉吞吐。微型：seed 950 vs PASS 20 日 plants≥32。720 train 950–957：vs production/`6ad08fe` 仍 `0W/8L`/`0W/8L`，own ≈26081/30344，对 production 的 CVaR10 own **13989**（P2I 为 25103）。`oracle_gap=false`。按失败策略否决该规模代理，联合教师代码回退 P2I（water-first + 同日 SELL）。生产未改。val 958–961 / holdout 962–965 未读。下一入口须换真引擎日级 rollout，种子 966+；不重跑 918–925、934–941、950–957。
 
 ## 2. 研究结论登记
 
@@ -91,11 +107,25 @@
 | Q55 | `option_consumer v3` 对手条件化动态 crop-cap 是否在闭环中真正改变竞争结果（保留 v1 增益、切断弱对手外部性） | 64 cluster 配对跑 0 missing：v1 再现金正 margin 信号（强 +849.8 / 弱 +757.2）；但 v3 两对手全负（强 margin −12498.7、弱 −9019.9），C1/C2/C3 报告全 FAIL | `REJECTED_IMPLEMENTATION`（非架构证伪）：两个实现错误使自适应机制实际未运行——BUG1 价格护栏失效（`day=step//turnsPerDay`，同一天多回合 `day<=_V3_LAST_DAY` 清空价格历史，`price_slope` 恒≈0，'价格快速下跌暂停扩产'从未触发，planner_day.py:321/1033）；BUG2 对手信号为赛季累计（`OpponentTracker._acc` 无按日/滚动清零、`_opponent_net_sell` 返回累计区间中点，'dumping' 越过 `opp_dump_threshold=6` 即永久成立，opponent_tracker.py:222）。故 v3 退化为近无条件扩产，与无条件 push 同形态失败，对'对手条件化架构'非诊断性 | 层保持默认 OFF、不打包不上传；'expand-on-opponent-dump' 规则被强烈反证且经济方向可疑（跟随倾销扩产通常增加供给而非利用短缺）；v1 路线仍存活但无 BLUEPRINT W/D/L 晋级证据、不可上传。下一步=Q56 信号层修复（价格历史入 episode session 按日采样、对手供给改近一日/近 N 回合增量、确定性微型场景验证 dump/withhold/price-fall/glut 四类状态分类、再离线比较 pause/base/v1-push 反事实蒸馏动作），不在 Q55 内调阈值 | `src/agent/experiments/prereg/option_consumer_v3_adaptive_q55.json`；`src/agent/experiments/results/attribution_q55/attribution_q55_decomposition.json`；`src/agent/experiments/results/attribution_q55_champion/attribution_q55_decomposition.json`；`tools/option_consumer_attribution_q55.py` |
 | Q56 | 修 Q55 的 BUG1/BUG2 后，对手条件化 crop controller 的观测状态是否正确、能否蒸馏出优于 base/pause/v1-push 的 per-state 动作 | 信号层微型场景 `FOUNDATION_PASS`。Phase2 jsonl 显示 seat1 `own_cash≈7`、seat0 `opp_cash=0`，32 个 D 是死座恒等，标签不是真 game-margin。`last_completed_stage=INVALID_HARNESS`。holdout 532–579 未读。 | `INVALID_HARNESS`。不关闭 crop-controller / option_consumer 族。生产 `option_consumer*` 与 `option_consumer_q56` 保持 OFF。 | `src/agent/experiments/results/q56_distill/` |
 | E0 | 评估器能否测到双座位真实现金与 game-margin（空/正/负控） | seeds 600–615：empty 双方 cash≫100、正控 incumbent vs PASS margin>0、负控反向。P1 存活。`last_completed_stage=E0_PASS`。 | `E0_PASS`。默认 incumbent=`6ad08fe`。禁止 own-balance 冒充 paired W/D/L。 | `src/agent/experiments/results/e0_calibration/calibration.json`；`src/agent/experiments/prereg/e0_evaluator_calibration.json` |
-| E1 | 三个锁定 rescue（`option_consumer_v1` / `p9_zp8_sp2` / `opening_book_false`）对冻结 incumbent `6ad08fe` 是否 `STRICTLY_BETTER` | Train 616–647：v1 `19/13` ci_low=0.423 `INCONCLUSIVE`；p9 `22/10` ci_low=0.514；opening_book `28/4` ci_low=0.719。Val 648–663：p9 `14/2` ci_low=0.640；opening_book `12/4` ci_low=0.505。Holdout 664–679 只读 opening_book：`13/3` ci_low=0.570、mean Δ=+7269，CVaR10 33929<control 45562。0 crash。 | 可执行 Wilson 三门通过。生产改为 `opening_book=false` 并准备上传；CVaR holdout 变差记为已知风险。 | `src/agent/experiments/results/e1_rescue/decision.json` |
+| E1 | 三个锁定 rescue 对冻结 `6ad08fe` 是否 `STRICTLY_BETTER`（prereg 含 CVaR 不差于 control） | Train/val/holdout Wilson：opening_book_false 过可执行门；holdout CVaR10 33929 vs control 45562 失败。decision.json=`NO_PROMOTE`。随后 `5110519` 仍把 `opening_book=false` 写入生产并上传 `55554071`。 | **E1 prereg：NO_PROMOTE。** 后来的 Wilson-only 生产变更是口径漂移，不是该 prereg 的通过。公开 890.8 不能回写为 E1 成功。p9 未上传；v1 INCONCLUSIVE。 | `src/agent/experiments/results/e1_rescue/decision.json`；`prereg/e1_rescue.json`；CLI 2026-08-17 `55554071=890.8` |
 | E2.A | 默认 OFF 的库存 sell/hold trim 能否提高配对 game-margin | seeds 680–695：`3W/1D/12L` ci_low=0.083 mean Δ=−1005 `WORSE` | 层保持 OFF | `src/agent/experiments/results/e2a_inventory/decision.json` |
 | E2.B | 跨回合 mission stick 能否提高配对胜率 | train 696–727：`0W/32L` mean Δ=−53472 `WORSE` | 层保持 OFF，不调参重跑 | `src/agent/experiments/results/e2b_e3/decision.json` |
 | E2.C | 1 日现金可行性 hold 能否提高配对胜率 | train 696–727：`13/19` ci_low=0.255 mean Δ=−904 `INCONCLUSIVE` | 层保持 OFF；val/holdout 未读 | `src/agent/experiments/results/e2b_e3/decision.json` |
 | E3 | 对手 dump 时 hold 己方 MELON/STRAWBERRY 卖出 | train 696–727：`10W/22D/0L` ci_low=0.483 mean Δ=+34 `INCONCLUSIVE`（近 no-op） | 层保持 OFF；val/holdout 未读 | `src/agent/experiments/results/e2b_e3/decision.json` |
+| Q58 | 新族评测器能否用可区分轨迹 + 真 game-margin 覆盖 production、冻结 `6ad08fe`、非镜像 L0/wheat-glut | seed 800、32 步四哈希互异；E0 仍 `E0_PASS`；vs L0 24 步 pair-smoke `1/1` cluster、n_clusters>0。720 矩阵未跑，holdout 818–821 封印 | `P0_PASS` 评测基建。禁止 `af14b0f` / production 包装 bot 当 authority | `results/championship/phase0_eval.json`；`tools/championship_eval.py` |
+| Q59 | 离线微型教师能否逐步对齐 pinned engine 并在微型场景支配违规启发式 | hire fib、种植日浇水、shed SELL、两日未喂逃跑测试通过；无 `strategy.json` hook | `MICRO_TEACHER_PASS`。不蒸馏、不拆 `decide()` | `results/championship/phase1_teacher.json`；`tests/t2_ledger/test_micro_teacher.py` |
+| Q60 | 可运行教师在完整 720 上对 production 与冻结 `6ad08fe` 是否有 oracle gap | train seeds 806–813 双座位 32 局、0 crash。vs production `0W/8L` ci_low=0 mean cluster margin `−253442`；vs `6ad08fe` `0W/8L` ci_low=0 mean `−252985`。教师终局 own≈1240。`oracle_gap=false`，`split_decide=false`。val 814–817 / holdout 818–821 未读 | `NO_ORACLE_GAP` / `REJECTED_IMPLEMENTATION`（否决 `micro_teacher_agent` L0 包装，不否定 OR 族）。不蒸馏、不拆 `decide()`、不改生产 | `results/championship/phase2_oracle_train.json`；`prereg/championship_phase2_oracle.json` |
+| Q61 | 无 oracle gap 时是否仍可蒸馏 | `championship_distill.py` exit 2 | 拒绝蒸馏 | `results/championship/phase3_distill.json` |
+| Q62 | 能否在不启用 `assignment_cache` 的前提下提供 deadline 滚动指派 + fallback | 离线测试通过；`logistics_binding=false` | 不晋级 cache | `results/championship/phase4_horizon.json` |
+| Q63 | 联合 day-option 教师（land/crew/animal/crop/sell 同一向量 + 3 日 margin 前向）能否在 720 上打出 oracle gap | 微型：轴齐全；无 crew 扩地被联合雇工+种植支配；glut 下 dump 自有现金更高但 margin 更差，choose 选 hold。720 train 822–829 双座位 32 局 0 crash：vs production `0W/8L` ci_low=0 mean cluster `−279117` own≈86；vs `6ad08fe` `0W/8L` own≈47。`oracle_gap=false`。val 830–833 / holdout 834–837 未读 | `NO_ORACLE_GAP` / `REJECTED_IMPLEMENTATION`（否决当前**执行器**，不是否决联合表示）。不蒸馏、不拆 `decide()`、不改生产。缺口是 option 没有变成活的浇水/喂养/开局经济 | `prereg/championship_phase2b_joint_teacher.json`；`results/championship/phase2b_oracle_train.json`；`tests/t2_ledger/test_joint_day_teacher.py` |
+| Q64 | 同一联合 option 换成活农场执行器（日一次市场、日界重雇、浇水/喂养独占）后能否达到 720 `STRICTLY_BETTER` | 微型引擎：day0 现金≥WORKING_CAPITAL、种植日未全灭成 weed、日界有手、vs PASS 120 回合 cash≥1000。720 train 838–845：vs production `0W/8L` own≈2672 CVaR10 own 2670；vs `6ad08fe` `0W/8L` own≈1569。相对 Q63 已脱离饥饿，仍无 pairing 胜率。`oracle_gap=false`。val 846–849 / holdout 850–853 未读 | `NO_ORACLE_GAP`。执行器否决的是**吞吐不足**，不是死亡。不蒸馏、不拆 `decide()`、不改生产。上限标准仍是对 production 与 `6ad08fe` 的 Wilson 门，不是 own-cash | `prereg/championship_phase2c_live_farm.json`；`results/championship/phase2c_oracle_train.json`；`tests/t1_capability/test_joint_live_farm.py` |
+| Q65 | 同一联合 option 换成吞吐执行器（原子种植、收获→shed→SELL、crew=负荷）后能否达到 720 `STRICTLY_BETTER` | 微型：原子 PLANT 不再因多种子争用全灭；SELL 在仍需浇水时发出；14 日 vs PASS cash>2672。720 train 854–861 双座位 32 局 0 crash：vs production `0W/8L` own≈8018 CVaR10 own 6959 mean cluster `−264972`；vs `6ad08fe` `0W/8L` own≈7242。`oracle_gap=false`。val 862–865 / holdout 866–869 未读 | `NO_ORACLE_GAP`。清算已转，规模仍差一个数量级。不蒸馏、不拆 `decide()`、不改生产。下一刀扩联合目录到满象限，不重跑本种子 | `prereg/championship_phase2d_throughput.json`；`results/championship/phase2d_oracle_train.json`；`tests/t1_capability/test_joint_throughput.py` |
+| Q66 | 把联合目录扩到满 NW（wheat25/hire8 + 付费地/浆果耦合）后能否达到 720 `STRICTLY_BETTER` | 微型：目录 max wheat≥25 hire≥8；strawberry≥8 仅与 wheat≥12 绑定；vs PASS 14 日 plants≥16。720 train 870–877 32 局 0 crash：vs production `0W/8L` own≈23281 CVaR10 own 21674 mean cluster `−225929`；vs `6ad08fe` `0W/8L` own≈23047 mean cluster `−180314`。`oracle_gap=false`。val 878–881 / holdout 882–885 未读 | `NO_ORACLE_GAP`。满 NW 把 own 从 8k 抬到 23k，仍无 pairing 胜。不蒸馏、不拆 `decide()`、不改生产。下一刀第二地+浆果规模，种子 886+ | `prereg/championship_phase2e_board_catalog.json`；`results/championship/phase2e_oracle_train.json`；`tests/t2_ledger/test_joint_day_teacher.py` |
+| Q67 | 第二付费地 + 满 NW 后浆果/瓜规模能否达到 720 `STRICTLY_BETTER` | 微型：strawberry≥16 绑定 wheat≥20 且存在 land+hire≥8 束；wheat=8 时第二地被 clamp；3 日 land=1 rollout `paid_land==1`；vs PASS 20 日 paid≥1 或 berry+melon≥12。720 train 886–893 32 局 0 crash：vs production `0W/8L` own≈27030 CVaR10 own 21238 mean cluster `−219589`；vs `6ad08fe` `0W/8L` own≈20488 CVaR10 own 16340。`oracle_gap=false`。val 894–897 / holdout 898–901 未读 | `NO_ORACLE_GAP`。对 production own 微升，对 incumbent own 未升。不蒸馏、不拆 `decide()`、不改生产。下一刀肥料 settle，种子 902+ | `prereg/championship_phase2f_second_land.json`；`results/championship/phase2f_oracle_train.json` |
+| Q68 | 草莓 settle 日浇水+施肥成对，能否达到 720 `STRICTLY_BETTER` | 微型：vs PASS 25 日 strawberry 上 `fertilized_until_day>=0`，不把 melon 当施肥目标。720 train 902–909 32 局 0 crash：vs production `0W/8L` own≈12284 CVaR10 own 6257 mean cluster `−234244`；vs `6ad08fe` `0W/8L` own≈9856。相对 Q67 own 腰斩。`oracle_gap=false`。val 910–913 / holdout 914–917 未读 | `NO_ORACLE_GAP` / `REJECTED_IMPLEMENTATION`（否决施肥走位优先于浇水，不是否决引擎 settle 机制）。不蒸馏、不拆 `decide()`、不改生产。下一刀恢复浇水优先，种子 918+ | `prereg/championship_phase2g_fert_settle.json`；`results/championship/phase2g_oracle_train.json` |
+| Q69 | 恢复浇水优先、肥料仅站上 settle 施加后，own 能否回到 P2F 并达到 `STRICTLY_BETTER` | 微型：携带肥料时走位仍先认 water。720 train 918–925 32 局 0 crash：vs production `0W/8L` own≈25777 CVaR10 own 18064 mean cluster `−211757`；vs `6ad08fe` `0W/8L` own≈20177。own 从 Q68 回升到接近 Q67。`oracle_gap=false`。val 926–929 / holdout 930–933 未读 | `NO_ORACLE_GAP`。恢复成功，上限门仍未过。不蒸馏、不拆 `decide()`、不改生产。不重开施肥走位 | `prereg/championship_phase2h_water_first.json`；`results/championship/phase2h_oracle_train.json` |
+| Q70 | 浇水之后的草莓收获→shed→SELL 同日链能否达到 720 `STRICTLY_BETTER` | 微型：携带 STRAWBERRY 仍先 water；水清后走向 shed；clamp 在草莓≥4 时 `harvest_sell`；vs PASS 25 日发出 `SELL STRAWBERRY`。720 train 934–941 32 局 0 crash：vs production `0W/8L` own≈27979 CVaR10 own 25103 mean cluster `−194275`；vs `6ad08fe` `0W/8L` own≈26750 CVaR10 own 21941 mean cluster `−193397`。own 略高于 Q69，仍无 pairing 胜。`oracle_gap=false`。val 942–945 / holdout 946–949 未读 | `NO_ORACLE_GAP`。同日卖出链未过上限门。不蒸馏、不拆 `decide()`、不改生产。不重开施肥走位。不重跑 918–925 / 934–941 | `prereg/championship_phase2i_same_day_sell.json`；`results/championship/phase2i_oracle_train.json` |
+| Q71 | 三象限目录 + clamp-before-score + 土地格数上限能否达到 720 `STRICTLY_BETTER` | 微型：catalog wheat≥48 hire≥12 strawberry≥32；seed 950 vs PASS 20 日 plants≥32。720 train 950–957 32 局 0 crash：vs production `0W/8L` own≈26081 CVaR10 own **13989** mean cluster `−204263`；vs `6ad08fe` `0W/8L` own≈30344 CVaR10 own 14750。相对 Q70 production own 微降、下尾腰斩。`oracle_gap=false`。val 958–961 / holdout 962–965 未读 | `NO_ORACLE_GAP` / `REJECTED_IMPLEMENTATION`（否决 3 日规模代理，不是否决联合表示）。教师代码回退 P2I。不蒸馏、不拆 `decide()`、不改生产。下一刀须真引擎日级 rollout，种子 966+ | `prereg/championship_phase2j_scale_catalog.json`；`results/championship/phase2j_oracle_train.json` |
 
 ## 3. 蒸馏路线复盘
 
@@ -154,7 +184,7 @@
 
 `77f747a` 与 core-planner v2 `1f74e63` 均已判定无 survivor。两条远端分支保留为失败档案，禁止合并其 agent hooks、继续追加 seed 或把“存在 MCF/beam 类”写成“机制模型已成立”。后续给 Cursor 的 prompt 必须显式携带这一负面约束。
 
-Cursor 的线上权限采用两阶段提交协议：先查询额度和 latest-2；若 latest-2 不含冻结 champion，先从 `6ad08fe` 重建、完整验收并重提 champion。只有 train/validation/一次性 holdout、全量回归、boundary、720-turn smoke、package audit 全通过的唯一 challenger 才能随后上传，使 latest-2 保持 `{challenger, champion}`。门禁至少要求双座位 paired cluster Wilson 下界 `>0.5`，mean 不回退、CVaR10 不回退、disaster 不增加、0 crash/illegal、p99 合规，并同时相对 champion 与层 OFF HEAD 证明独立增益。每日剩余额度不是必须消耗的 KPI。
+Cursor 的线上权限采用两阶段提交协议：先查询额度和 latest-2。**不要**仅因冻结 lineage 的历史 publicScore 高于当前槽位就自动 restore——公开分数随对手变强会下降，同策略不同 submission 的分数差不是消融。只有当长窗口 W/L 与配对证据表明当前槽位相对可恢复 artifact 变差，并且 restore 的目的是安全槽而非“刷分”时，才从 `6ad08fe` 重建。challenger 仍须过 train/validation/一次性 holdout 与发布门禁。每日剩余额度不是必须消耗的 KPI。
 
 远端交接分支使用 `exp/win/<topic>`。Cursor 从 `main` 创建/续跑该分支，每完成 Phase 0、每条 lane 和最终决策，形成一个完整里程碑 commit 并普通 push；不得 rebase/force-push，不得直接 push `main`。若临时网络失败，继续本地运行并在最终报告给出待执行 push 命令。
 

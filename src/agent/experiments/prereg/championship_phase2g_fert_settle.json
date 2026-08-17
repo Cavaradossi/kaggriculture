@@ -1,0 +1,21 @@
+{
+  "experiment_id": "CHAMP-P2G",
+  "title": "Ongoing-crop fertilizer settle loop (strawberry water+settle pair)",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_NO_ORACLE_GAP",
+  "train_result": "src/agent/experiments/results/championship/phase2g_oracle_train.json",
+  "decision": "REJECTED_IMPLEMENTATION: fert walk stole watering labour; own fell vs P2F",
+  "depends_on": "CHAMP-P2F; does not retune strategy.json; does not rerun 886-893; does not fertilize wheat/melon",
+  "change": "Collect cow fertilizer daily; FERTILIZE only FERTILIZE_CROPS on is_fertilizer_day; do not DROP fertilizer while settle tiles wait; cows>=2 when strawberry target>=8",
+  "engine": "fertilized = was_watered and fertilized_until_day >= current_day on ongoing settle (kaggriculture 786-787); cover day..day+2",
+  "not_cap_tuning": true,
+  "seeds": {
+    "train": {"lo": 902, "hi": 909},
+    "validation": {"lo": 910, "hi": 913, "sealed_until_train_pass": true},
+    "holdout": {"lo": 914, "hi": 917, "sealed": true}
+  },
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759, 800-901",
+  "micro_exit": "engine-step: cow fert is collected; strawberry on a settle day gets fertilized_until_day>=day; melon is not the fert target",
+  "oracle_exit": "720 STRICTLY_BETTER vs production AND frozen 6ad08fe",
+  "failure_policy": "veto this fert executor; keep joint family; do not distill; do not split decide(); do not change production defaults"
+}

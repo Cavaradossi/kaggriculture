@@ -1,0 +1,35 @@
+{
+  "experiment_id": "CHAMP-P0",
+  "title": "Non-degenerate opponent matrix for the new-family campaign",
+  "preregistered_at": "2026-08-17",
+  "status": "APPROVED_BEFORE_RUN",
+  "production_defaults": "frozen; this experiment does not write strategy.json",
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759",
+  "seed_registry": {
+    "p0_trace": {"lo": 800, "hi": 803},
+    "p0_pair_smoke": {"lo": 804, "hi": 805},
+    "p1_micro": "deterministic engine helpers; no episode seeds",
+    "p2_oracle_train": {"lo": 806, "hi": 813, "unread_until_p0_pass": true},
+    "p2_oracle_validation": {"lo": 814, "hi": 817, "sealed_until_train_pass": true},
+    "p2_oracle_holdout": {"lo": 818, "hi": 821, "sealed": true}
+  },
+  "opponents": {
+    "production_control": "in-process main.py / src.agent.policy.agent",
+    "frozen_6ad08fe": ".wt_champion_6ad08fe/main.py via IsolatedFileAgent",
+    "non_mirror_l0": "src.agent.l0_starter.agent (never calls L1 decide)",
+    "non_mirror_wheat_glut": "tools.independent_opponents.wheat_glut_agent (never imports policy)"
+  },
+  "not_authority": [
+    "dist/sub-FERT-PAIR-001-af14b0f.tar.gz",
+    "tools/scripted_opponents.py production wrappers",
+    "n_clusters=0 blocks"
+  ],
+  "metrics": {
+    "trace_hash": "SHA-256 of first N actions vs PASS seat-1; distinct iff hex differs",
+    "game_margin": "own_terminal_cash - opp_terminal_cash in the SAME episode",
+    "paired_delta": "(own-opp)_cand - (own-opp)_ctrl per seed-seat; cluster = both seats",
+    "fail_closed": "requested opponent with n_clusters=0 is INVALID, not coverage"
+  },
+  "exit": "E0 empty/pos/neg still cited; all four traces pairwise distinct; at least one non-mirror pair-smoke block has n_clusters>0",
+  "command": "python tools/championship_eval.py --mode traces --seeds 800-801"
+}

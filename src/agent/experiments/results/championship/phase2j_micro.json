@@ -1,0 +1,6 @@
+{
+  "experiment_id": "CHAMP-P2J",
+  "verdict": "SCALE_CATALOG_MICRO_PASS",
+  "notes": "Catalog max wheat>=48 hire>=12 strawberry>=32. Clamp keeps affordable berry deficit. Forward caps plants by paid land. harvest_sell sells surplus wheat. Early dump remaps unless glut. choose buys land at wheat16 cash8000. vs PASS 20-day seed 950 plants>=32. Water-first and same-day SELL kept. strategy.json untouched. Seeds 918-925 and 934-941 not reused.",
+  "tests": "tests/t2_ledger/test_joint_day_teacher.py::test_board_catalog_covers_full_nw_and_paid_land; test_clamp_keeps_affordable_berry_deficit_not_zero; test_forward_land_unlocks_tile_capacity; test_choose_buys_land_once_nw_wheat_can_pay; tests/t1_capability/test_joint_throughput.py::test_twenty_days_three_quadrant_plant_scale"
+}

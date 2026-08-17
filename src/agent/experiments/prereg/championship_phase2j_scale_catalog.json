@@ -1,0 +1,19 @@
+{
+  "experiment_id": "CHAMP-P2J",
+  "title": "Affordable three-quadrant scale: clamp-before-score, do not zero berry/melon deficits",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_NO_ORACLE_GAP",
+  "train_result": "src/agent/experiments/results/championship/phase2j_oracle_train.json",
+  "depends_on": "CHAMP-P2I same-day sell + P2H water-first; does not rerun 918-925 or 934-941; does not restore fert-walk",
+  "change": "choose() scores clamp_for_live_farm(option); berry/melon/wheat shrink to cash-affordable new tiles; 3-day forward caps plants at TILES_PER_QUADRANT*(1+paid_land); harvest_sell sells surplus wheat like the executor; dump remaps to harvest_sell until remaining_days<=4 unless glut. Catalog includes 3-quadrant bundles. Keep water-first and same-day SELL.",
+  "not_cap_tuning": true,
+  "seeds": {
+    "train": {"lo": 950, "hi": 957},
+    "validation": {"lo": 958, "hi": 961, "sealed_until_train_pass": true},
+    "holdout": {"lo": 962, "hi": 965, "sealed": true}
+  },
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759, 800-949",
+  "micro_exit": "catalog max wheat>=48 hire>=12 strawberry>=32; cash-poor clamp keeps existing berries; land unlocks wheat capacity in rollout; choose buys land at wheat16 cash8000; vs PASS 20-day seed 950 plants>=32",
+  "oracle_exit": "720 STRICTLY_BETTER vs production AND frozen 6ad08fe",
+  "failure_policy": "veto this catalog/clamp if own-cash or watering regresses vs P2I restore baseline; keep water-first + same-day SELL; do not distill; do not split decide()"
+}
