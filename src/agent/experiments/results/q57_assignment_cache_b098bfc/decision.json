@@ -1,0 +1,21 @@
+{
+  "experiment_id": "Q57",
+  "decided_at": "2026-08-17",
+  "git": "b098bfc",
+  "incumbent": "D:\\project\\kaggriculture\\.wt_champion_6ad08fe\\main.py",
+  "train_seeds": "800-831",
+  "validation": "832-847 unread",
+  "holdout": "848-863 sealed unread",
+  "authority": {
+    "wdl": [0, 0, 32],
+    "ci_low": 0.0,
+    "mean_paired_game_delta": -108121.0,
+    "cvar10_cand": 22355.0,
+    "cvar10_ctrl": 47820.4,
+    "crashes": 0,
+    "verdict": "WORSE"
+  },
+  "decision": "NO_PROMOTE. Frozen-incumbent train block is 0/32 WORSE. Do not read validation/holdout. Production assignment_cache stays false. Do not retune this implementation.",
+  "mechanism_note": "assign_state stores task indices into a per-turn rebuilt ordered_tasks list. Incremental validate uses ordered_tasks[old_index] as if the index were a stable identity. Task keys (x,y,kind) are computed from the wrong slot after _sort_tasks. Same failure class as mission_stick: two notions of 'the same job' that are not the same job.",
+  "evidence": "src/agent/experiments/results/q57_assignment_cache_b098bfc/q57_assignment_cache/result.json"
+}

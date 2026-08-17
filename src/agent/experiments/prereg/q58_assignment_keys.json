@@ -1,0 +1,28 @@
+{
+  "experiment_id": "Q58",
+  "preregistered_at": "2026-08-17",
+  "status": "APPROVED_BEFORE_RUN",
+  "hypothesis": "Cross-turn assignment maintenance that caches task identity as (x, y, kind) — not ordered_tasks indices — raises paired game-margin vs production control vs frozen incumbent 6ad08fe.",
+  "unique_change": "default-OFF layer assignment_keys; Hungarian once per day/quad/hire, then remap stored keys onto the rebuilt task list, release vanished keys, greedy fill, rank-0 preempt.",
+  "why_not_q57": "Q57 assignment_cache stored indices into a per-turn rebuilt, seq-sorted task list. Incremental validate used ordered_tasks[old_index] as identity. Train 800-831 vs 6ad08fe was 0/32 WORSE (mean paired game-margin -108121). Q58 does not retune Q57; it changes the identity representation. assignment_cache stays false.",
+  "why_not_mission_stick": "mission_stick (E2.B) ran Hungarian every turn then post-hoc overrode (0/32). Q58 does not re-run Hungarian inside the day; it does not overlay a second optimizer on a fresh Hungarian.",
+  "seeds": {
+    "train": "864-895",
+    "validation": "896-911 unread until train STRICTLY_BETTER",
+    "holdout": "912-927 sealed"
+  },
+  "control": "production layer OFF vs the same frozen incumbent IsolatedFileAgent 6ad08fe",
+  "opponents": "authority = incumbent only; scripted omitted from promotion (degenerate P1)",
+  "gate": "reverify frozen_artifact_block STRICTLY_BETTER (ci_low>0.5, crashes==0, mean_paired_game_delta>=0, disaster_cand<=disaster_ctrl) AND CVaR10(game_margin cash) not worse than control. Validation then one holdout read.",
+  "deterministic_tests_required": [
+    "assignment persists across turns when the same (x,y,kind) still exists",
+    "assignment survives reordering of ordered_tasks (the Q57 failure)",
+    "assignment released when target task key disappears",
+    "assignment released when kind changes on the same tile (water -> weed)",
+    "rank-0 task preempts nearest non-urgent unit",
+    "full reassignment on day boundary",
+    "full reassignment on quadrant growth",
+    "unit count change (hire) triggers full reassignment"
+  ],
+  "risk": "Day-local greedy fill can still cluster. If train is WORSE, do not retune; archive and pick a different architecture. Production assignment_keys stays false until holdout passes."
+}

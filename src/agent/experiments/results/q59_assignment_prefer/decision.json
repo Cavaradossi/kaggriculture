@@ -1,0 +1,16 @@
+{
+  "experiment_id": "Q59",
+  "decided_at": "2026-08-17",
+  "train_seeds": "928-959",
+  "authority": {
+    "wdl": [0, 0, 32],
+    "ci_low": 0.0,
+    "mean_paired_game_delta": -29616.0,
+    "cvar10_cand": 49793.0,
+    "cvar10_ctrl": 55698.0,
+    "crashes": 0,
+    "verdict": "WORSE"
+  },
+  "decision": "NO_PROMOTE. Per-turn Hungarian plus stick_bonus=8 is still 0/32 WORSE. Do not sweep bonus on these seeds. Do not read val/holdout. assignment_prefer stays false. Close the assignment-continuity family (mission_stick / Q57 / Q58 / Q59).",
+  "evidence": "src/agent/experiments/results/q59_assignment_prefer/q59_assignment_prefer/result.json"
+}

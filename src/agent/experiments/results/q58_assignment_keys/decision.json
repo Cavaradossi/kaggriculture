@@ -1,0 +1,17 @@
+{
+  "experiment_id": "Q58",
+  "decided_at": "2026-08-17",
+  "git_branch": "exp/win/q58-assignment-keys",
+  "train_seeds": "864-895",
+  "authority": {
+    "wdl": [0, 0, 32],
+    "ci_low": 0.0,
+    "mean_paired_game_delta": -75220.0,
+    "cvar10_cand": 34956.0,
+    "cvar10_ctrl": 33434.0,
+    "crashes": 0,
+    "verdict": "WORSE"
+  },
+  "decision": "NO_PROMOTE. Key identity did not rescue day-local Hungarian skipping. Do not retune. Do not read val/holdout. assignment_keys stays false.",
+  "conclusion": "Q57 failed on identity. Q58 fixed identity and still 0/32. The discarded per-turn Hungarian is the remaining cause. Next architecture must keep a single per-turn Hungarian."
+}

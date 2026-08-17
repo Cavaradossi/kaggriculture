@@ -3,6 +3,7 @@ from src.agent.constants import (CROPS, ANIMALS, ANIMAL_COST, SHED_CAPACITY,
                                  is_production_day, is_fertilizer_day,
                                  ripening_window)
 from src.agent.routing import assign
+from src.agent.routing import hungarian_assignment, task_cost, zone_task_cost
 from src.agent.routing import unit_home_quadrant
 from src.agent.strategy import routing_mode as strategy_routing_mode
 from src.agent.strategy import route_zone_params
@@ -735,6 +736,141 @@ def _maintain_assignment(units, ordered_tasks, assign_state, state,
     return assignment
 
 
+def _task_index_map(ordered_tasks):
+    task_index = {}
+    for j, task in enumerate(ordered_tasks):
+        key = _task_key(task)
+        if key is not None and key not in task_index:
+            task_index[key] = j
+    return task_index
+
+
+def _keys_from_assignment(ordered_tasks, assignment):
+    keys = []
+    for j in assignment:
+        if j is None or j >= len(ordered_tasks):
+            keys.append(None)
+        else:
+            keys.append(_task_key(ordered_tasks[j]))
+    return keys
+
+
+def _maintain_assignment_by_key(units, ordered_tasks, assign_state, state,
+                                mode, zone_params):
+    """Q58: same maintenance as Q57, but persist (x, y, kind) not list indices.
+
+    The per-turn task list is rebuilt and sorted by seq. An old index is not
+    the same job. Keys survive that shuffle; vanished keys release the unit.
+    """
+    n = len(units)
+    empty = [None] * n
+    current_quads = tuple(state.farm.get("unlocked_quadrants", ["NW"]))
+
+    def _commit(assignment):
+        assign_state["assignment"] = list(assignment)
+        assign_state["task_keys"] = _keys_from_assignment(ordered_tasks, assignment)
+        assign_state["day"] = state.day
+        assign_state["quadrants"] = current_quads
+        return assignment
+
+    if n == 0 or not ordered_tasks:
+        assign_state["task_keys"] = list(empty)
+        return _commit(list(empty))
+
+    prev_keys = assign_state.get("task_keys")
+    prev_day = assign_state.get("day", -1)
+    prev_quads = assign_state.get("quadrants", ())
+    if (prev_keys is None
+            or prev_day != state.day
+            or prev_quads != current_quads
+            or len(prev_keys) != n):
+        fresh = assign(units, ordered_tasks, mode, zone_params)
+        return _commit(list(fresh))
+
+    task_index = _task_index_map(ordered_tasks)
+    assignment = [None] * n
+    taken = set()
+    for idx, key in enumerate(prev_keys):
+        if key is None or key not in task_index:
+            continue
+        j = task_index[key]
+        if j in taken:
+            continue
+        assignment[idx] = j
+        taken.add(j)
+
+    available = set(range(len(ordered_tasks))) - taken
+    for idx in range(n):
+        if assignment[idx] is not None:
+            continue
+        if not available:
+            break
+        ux, uy = units[idx]
+        best_j = None
+        best_score = 10 ** 18
+        for j in available:
+            t = ordered_tasks[j]
+            tgt = t.get("target")
+            if not isinstance(tgt, (list, tuple)):
+                continue
+            dist = abs(ux - int(tgt[0])) + abs(uy - int(tgt[1]))
+            score = int(t.get("rank", 9)) * 10000 + dist
+            if score < best_score:
+                best_score = score
+                best_j = j
+        if best_j is not None:
+            assignment[idx] = best_j
+            available.discard(best_j)
+
+    taken = set(j for j in assignment if j is not None)
+    for j, task in enumerate(ordered_tasks):
+        if int(task.get("rank", 9)) != 0 or j in taken:
+            continue
+        tgt = task.get("target")
+        if not isinstance(tgt, (list, tuple)):
+            continue
+        tx, ty = int(tgt[0]), int(tgt[1])
+        best_idx = None
+        best_dist = 10 ** 9
+        for idx in range(n):
+            cj = assignment[idx]
+            if cj is not None and int(ordered_tasks[cj].get("rank", 9)) == 0:
+                continue
+            ux, uy = units[idx]
+            dist = abs(ux - tx) + abs(uy - ty)
+            if dist < best_dist:
+                best_dist = dist
+                best_idx = idx
+        if best_idx is not None:
+            old_j = assignment[best_idx]
+            assignment[best_idx] = j
+            taken.add(j)
+            if old_j is not None:
+                available.add(old_j)
+            for idx2 in range(n):
+                if assignment[idx2] is not None:
+                    continue
+                ux2, uy2 = units[idx2]
+                bj = None
+                bs = 10 ** 18
+                for jj in available:
+                    t2 = ordered_tasks[jj]
+                    tg2 = t2.get("target")
+                    if not isinstance(tg2, (list, tuple)):
+                        continue
+                    d2 = abs(ux2 - int(tg2[0])) + abs(uy2 - int(tg2[1]))
+                    s2 = int(t2.get("rank", 9)) * 10000 + d2
+                    if s2 < bs:
+                        bs = s2
+                        bj = jj
+                if bj is not None:
+                    assignment[idx2] = bj
+                    available.discard(bj)
+                break
+
+    return _commit(assignment)
+
+
 def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
                  preferred_task=None, acted=None, pickup_batch=1, behavior=None,
                  pickup_remaining=None):
@@ -1058,6 +1194,48 @@ def _sort_tasks(tasks):
     return sorted(tasks, key=lambda task: int(task.get("seq", 0)))
 
 
+def _stick_bonus():
+    try:
+        return max(0, int(_strategy.params(_strategy.L_ASSIGNMENT_PREFER).get(
+            "stick_bonus", 8)))
+    except (TypeError, ValueError):
+        return 8
+
+
+def _assign_with_key_preference(units, ordered_tasks, assign_state, state,
+                                mode, zone_params):
+    """Q59: one Hungarian per turn; prefer last (x, y, kind) in the cost."""
+    n = len(units)
+    current_quads = tuple(state.farm.get("unlocked_quadrants", ["NW"]))
+    prev_day = assign_state.get("day", -1)
+    prev_keys = assign_state.get("task_keys")
+    if prev_day != state.day or not isinstance(prev_keys, list) or len(prev_keys) != n:
+        prev_keys = None
+    bonus = _stick_bonus()
+
+    def cost_fn(i, j):
+        if mode == "zone" and zone_params is not None:
+            base = zone_task_cost(
+                i, units[i], ordered_tasks[j],
+                zone_params["home_quadrants"], zone_params["quadrant_of"],
+                zone_params["zone_penalty"], zone_params["shed_penalty"])
+        else:
+            base = task_cost(i, units[i], ordered_tasks[j])
+        if prev_keys is None:
+            return base
+        key = _task_key(ordered_tasks[j])
+        if key is not None and prev_keys[i] == key:
+            return base - bonus
+        return base
+
+    assignment = hungarian_assignment(units, ordered_tasks, cost_fn=cost_fn)
+    assign_state["task_keys"] = _keys_from_assignment(ordered_tasks, assignment)
+    assign_state["assignment"] = list(assignment)
+    assign_state["day"] = state.day
+    assign_state["quadrants"] = current_quads
+    return assignment
+
+
 def build_turn_actions(state, plan, routing_mode=None, missions=None,
                        assign_state=None):
     """One action per unit (index 0 = farmer, 1+ = hands).
@@ -1066,9 +1244,8 @@ def build_turn_actions(state, plan, routing_mode=None, missions=None,
     greedy-nearest, and without it all 9 actors converge on the same tile every
     turn and the crew does one farmer's worth of work.
 
-    ``assign_state`` (Q57): when the ``assignment_cache`` layer is ON and a
-    mutable dict is passed, the assignment is maintained cross-turn via
-    ``_maintain_assignment`` instead of re-running Hungarian every turn.
+    ``assign_state``: Q59 ``assignment_prefer`` keeps per-turn Hungarian with
+    a key-continuity cost bonus. Q58/Q57 skip-Hungarian paths stay archived OFF.
     """
     units = state.unit_positions()
     if not isinstance(plan, dict) or not plan:
@@ -1098,11 +1275,20 @@ def build_turn_actions(state, plan, routing_mode=None, missions=None,
             "shed_penalty": int(rp.get("shed_penalty", 4)),
         }
     ordered_tasks = _sort_tasks(tasks)
-    if (assign_state is not None
-            and _strategy.is_enabled(_strategy.L_ASSIGNMENT_CACHE)
-            and mode != "legacy"):
-        assignment = _maintain_assignment(
-            units, ordered_tasks, assign_state, state, mode, zone_params)
+    if assign_state is not None and mode != "legacy":
+        if _strategy.is_enabled(_strategy.L_ASSIGNMENT_PREFER):
+            assignment = _assign_with_key_preference(
+                units, ordered_tasks, assign_state, state, mode, zone_params)
+        elif _strategy.is_enabled(_strategy.L_ASSIGNMENT_KEYS):
+            assignment = _maintain_assignment_by_key(
+                units, ordered_tasks, assign_state, state, mode, zone_params)
+        elif _strategy.is_enabled(_strategy.L_ASSIGNMENT_CACHE):
+            assignment = _maintain_assignment(
+                units, ordered_tasks, assign_state, state, mode, zone_params)
+        else:
+            assignment = assign(units, ordered_tasks, mode, zone_params)
+            assignment = _apply_mission_stick(
+                units, ordered_tasks, assignment, missions)
     else:
         assignment = ([None] * len(units) if mode == "legacy"
                       else assign(units, ordered_tasks, mode, zone_params))

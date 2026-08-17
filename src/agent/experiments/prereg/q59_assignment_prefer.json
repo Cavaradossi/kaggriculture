@@ -1,0 +1,26 @@
+{
+  "experiment_id": "Q59",
+  "preregistered_at": "2026-08-17",
+  "status": "APPROVED_BEFORE_RUN",
+  "hypothesis": "A single per-turn Hungarian whose cost prefers continuing last turn's (x,y,kind) reduces reassignment churn without a second optimizer, raising paired game-margin vs production control vs frozen incumbent 6ad08fe.",
+  "unique_change": "default-OFF layer assignment_prefer; stick_bonus=8 subtracted from Hungarian cost when the unit's previous task key still exists. Rank still uses PRIORITY_SCALE=1000 so stick cannot outrank a dying crop.",
+  "why_not_q57_q58": "Both skipped intra-day Hungarian (Q57 via bad indices, Q58 via keys) and went 0/32 WORSE with ~-75k to -108k paired game-margin. Skipping the global assigner is the failure, not only identity.",
+  "why_not_mission_stick": "mission_stick overrode Hungarian after the fact (two optimizers). This only changes the cost matrix; Hungarian remains the sole assigner.",
+  "seeds": {
+    "train": "928-959",
+    "validation": "960-975 unread until train STRICTLY_BETTER",
+    "holdout": "976-991 sealed"
+  },
+  "control": "production layer OFF vs IsolatedFileAgent 6ad08fe",
+  "opponents": "authority = incumbent only",
+  "gate": "frozen_artifact_block STRICTLY_BETTER and CVaR10 not worse than control. Then validation, then one holdout.",
+  "params": {"stick_bonus": 8},
+  "deterministic_tests_required": [
+    "same-rank continuation preferred when extra walk < stick_bonus",
+    "rank-0 still beats a stuck lower-rank assignment",
+    "vanished key gets no bonus",
+    "day boundary clears previous keys",
+    "layer OFF is byte-identical to stock Hungarian on a synthetic assign"
+  ],
+  "risk": "If train WORSE, archive. Do not sweep stick_bonus on these seeds."
+}

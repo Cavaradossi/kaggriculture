@@ -81,6 +81,11 @@ L_SUPPLY_INTERVAL = "supply_interval"      # E3 hold sells when opp dumps
 # per-turn reassignment churn that causes 51% move share. mission_stick failed
 # because it patched Hungarian post-hoc; this replaces the re-run entirely.
 L_ASSIGNMENT_CACHE = "assignment_cache"
+# Q58: same day-local maintenance as Q57, but identity is (x, y, kind) not
+# an index into the rebuilt ordered_tasks list. Q57 stays archived OFF.
+L_ASSIGNMENT_KEYS = "assignment_keys"
+# Q59: still Hungarian every turn; cost prefers last (x,y,kind). One optimizer.
+L_ASSIGNMENT_PREFER = "assignment_prefer"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
@@ -93,7 +98,8 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE,
               L_INVENTORY_CONTROL, L_MISSION_STICK, L_DAY_CASH_DP,
-              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE)
+              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE, L_ASSIGNMENT_KEYS,
+              L_ASSIGNMENT_PREFER)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -130,6 +136,8 @@ DEFAULTS = {
     L_DAY_CASH_DP: False,
     L_SUPPLY_INTERVAL: False,
     L_ASSIGNMENT_CACHE: False,
+    L_ASSIGNMENT_KEYS: False,
+    L_ASSIGNMENT_PREFER: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -459,6 +467,11 @@ PARAM_DEFAULTS = {
         "dump_threshold": 6,
         "hold_cap": 0,
         "products": ["MELON", "STRAWBERRY"],
+    },
+    L_ASSIGNMENT_CACHE: {},
+    L_ASSIGNMENT_KEYS: {},
+    L_ASSIGNMENT_PREFER: {
+        "stick_bonus": 8,
     },
 }
 
