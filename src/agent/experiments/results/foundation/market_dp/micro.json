@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MARKET-GAME-DP-001",
+  "micro_pass": true,
+  "findings": [
+    {
+      "name": "buy_sell_price_path",
+      "ok": true,
+      "I": 10000,
+      "p_sell": 25,
+      "p_buy": 26
+    },
+    {
+      "name": "sell_empty_shed_matches_pass",
+      "ok": true,
+      "sell_i": 9999,
+      "pass_i": 9999,
+      "note": "step-0 town-center consume changes I even with no sale; empty SELL must match PASS"
+    },
+    {
+      "name": "buy_two_then_sell_two_vs_pass_and_town",
+      "ok": true,
+      "i_pass": 9999,
+      "i_after_buy": 9997,
+      "i_after_sell": 9999,
+      "shed_after_buy": 2
+    },
+    {
+      "name": "lockstep_both_buy_minus_two_vs_pass",
+      "ok": true,
+      "pass": 9999,
+      "both": 9997
+    },
+    {
+      "name": "order_cap_10_drops_tail",
+      "ok": true,
+      "wheat_seeds": 10
+    },
+    {
+      "name": "cash_constraint_truncates_overbuy",
+      "ok": true,
+      "cash": 3000.0,
+      "after": 40.0,
+      "bought": 37,
+      "expected_n": 37
+    },
+    {
+      "name": "town_center_consumes_each_day",
+      "ok": true,
+      "before": 10000,
+      "after_day": 9999
+    },
+    {
+      "name": "unsold_inventory_not_in_terminal_reward",
+      "ok": true,
+      "reward": 2974.0,
+      "cash": 2974.0
+    }
+  ]
+}

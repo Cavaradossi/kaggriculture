@@ -150,10 +150,8 @@ def run_micros():
     return {"experiment_id": "MARKET-GAME-DP-001", "micro_pass": ok, "findings": findings}
 
 
-def dp_solve(days=6, inv_max=8, market_buckets=6, liq_cap=3):
+def dp_solve(days=12, inv_max=12, market_buckets=8, liq_cap=4, future_max=3):
     """Simplified 1-product sell DP. Model conclusion, not engine proof."""
-    # State: (t, own, mkt_bucket, opp_kind)
-    # Action: sell q in 0..min(own, liq_cap)
     opp_kinds = ("no_sell", "early_dump", "delayed_dump", "staggered_sell", "bounded_adversarial")
 
     def opp_sell(kind, t, remaining, opp_inv):
@@ -168,103 +166,104 @@ def dp_solve(days=6, inv_max=8, market_buckets=6, liq_cap=3):
         return min(2, opp_inv)
 
     def bucket(inv):
-        return max(0, min(market_buckets - 1, inv // 400))
+        return max(0, min(market_buckets - 1, max(0, inv) // 400))
 
-    # Value tables for EV / robust / CVaR-style (mean of worst 2 opp kinds)
     import math
     base_mkt = 10000
     V_ev = {}
     policy_ev = {}
     policy_robust = {}
     policy_cvar = {}
+    order_slots = 10
 
     for t in range(days, -1, -1):
         remaining = days - t
         for own in range(inv_max + 1):
             for mb in range(market_buckets):
-                mkt = base_mkt + mb * 400
-                if t == days:
-                    for kind in opp_kinds:
-                        V_ev[(t, own, mb, kind)] = 0.0  # unsold worth 0
-                    continue
-                best_ev = -1e18
-                best_q = 0
-                worst_of_q = {}
-                cvar_of_q = {}
-                for q in range(0, min(own, liq_cap) + 1):
-                    pays = []
-                    for kind in opp_kinds:
-                        oq = opp_sell(kind, t, remaining, 3)
-                        # lockstep: both sell q and oq units; approximate sequential price
-                        cash = 0
-                        inv = mkt
-                        for _ in range(max(q, oq)):
-                            px = price_for(PRODUCT, inv) or 1
-                            if q > 0:
-                                cash += px if px > 1 else 0
-                                if px > 1:
-                                    inv += 1
-                                q_left = True
-                            # simplified: charge own units first then opp
-                        # recompute unit lockstep more honestly
-                        cash = 0
-                        inv = mkt
-                        own_left, opp_left = q, oq
-                        while own_left or opp_left:
-                            px = price_for(PRODUCT, inv) or 1
-                            if own_left:
-                                cash += px
-                                if px > 1:
-                                    inv += 1
-                                own_left -= 1
-                            if opp_left:
-                                if px > 1:
-                                    inv += 1
-                                opp_left -= 1
-                        nxt = V_ev.get((t + 1, own - q, bucket(inv), kind), 0.0)
-                        pays.append(cash + nxt)
-                    ev = sum(pays) / len(pays)
-                    worst = min(pays)
-                    ordered = sorted(pays)
-                    cvar = sum(ordered[: max(1, int(math.ceil(0.4 * len(ordered))))]) / max(1, int(math.ceil(0.4 * len(ordered))))
-                    worst_of_q[q] = worst
-                    cvar_of_q[q] = cvar
-                    if ev > best_ev:
-                        best_ev = ev
-                        best_q = q
-                    for kind, val in zip(opp_kinds, pays):
-                        V_ev[(t, own, mb, kind)] = val if q == best_q else V_ev.get((t, own, mb, kind), val)
-                policy_ev[(t, own, mb)] = best_q
-                policy_robust[(t, own, mb)] = max(worst_of_q, key=worst_of_q.get)
-                policy_cvar[(t, own, mb)] = max(cvar_of_q, key=cvar_of_q.get)
+                for fut in range(future_max + 1):
+                    mkt = base_mkt + mb * 400
+                    if t == days:
+                        for kind in opp_kinds:
+                            V_ev[(t, own, mb, fut, kind)] = 0.0
+                        continue
+                    best_ev = -1e18
+                    best_q = 0
+                    worst_of_q = {}
+                    cvar_of_q = {}
+                    for q in range(0, min(own, liq_cap, order_slots) + 1):
+                        pays = []
+                        for kind in opp_kinds:
+                            oq = opp_sell(kind, t, remaining, 3)
+                            cash = 0
+                            inv = mkt
+                            own_left, opp_left = q, oq
+                            while own_left or opp_left:
+                                px = price_for(PRODUCT, inv) or 1
+                                if own_left:
+                                    cash += px
+                                    if px > 1:
+                                        inv += 1
+                                    own_left -= 1
+                                if opp_left:
+                                    if px > 1:
+                                        inv += 1
+                                    opp_left -= 1
+                            nxt_own = min(inv_max, own - q + fut)
+                            nxt = V_ev.get((t + 1, nxt_own, bucket(inv), 0, kind), 0.0)
+                            pays.append(cash + nxt)
+                        ev = sum(pays) / len(pays)
+                        worst = min(pays)
+                        ordered = sorted(pays)
+                        k = max(1, int(math.ceil(0.4 * len(ordered))))
+                        cvar = sum(ordered[:k]) / k
+                        worst_of_q[q] = worst
+                        cvar_of_q[q] = cvar
+                        if ev > best_ev:
+                            best_ev = ev
+                            best_q = q
+                        for kind, val in zip(opp_kinds, pays):
+                            if q == best_q:
+                                V_ev[(t, own, mb, fut, kind)] = val
+                    policy_ev[(t, own, mb, fut)] = best_q
+                    policy_robust[(t, own, mb, fut)] = max(worst_of_q, key=worst_of_q.get)
+                    policy_cvar[(t, own, mb, fut)] = max(cvar_of_q, key=cvar_of_q.get)
 
-    # Front-run vs withhold boundary: q>0 vs q=0 at t=0
     boundary = []
     for own in range(inv_max + 1):
         for mb in range(market_buckets):
             boundary.append({
-                "own": own, "market_bucket": mb,
-                "ev_q": policy_ev[(0, own, mb)],
-                "robust_q": policy_robust[(0, own, mb)],
-                "cvar_q": policy_cvar[(0, own, mb)],
+                "own": own, "market_bucket": mb, "future": 0,
+                "ev_q": policy_ev[(0, own, mb, 0)],
+                "robust_q": policy_robust[(0, own, mb, 0)],
+                "cvar_q": policy_cvar[(0, own, mb, 0)],
             })
+
+    always_early = []
+    always_late = []
+    for own in range(1, inv_max + 1):
+        for mb in range(market_buckets):
+            q0 = policy_robust[(0, own, mb, 0)]
+            q_last = policy_robust[(max(0, days - 1), own, mb, 0)]
+            if q0 == 0 and own >= 3:
+                always_late.append({"own": own, "mb": mb, "robust_q0": q0})
+            if q0 == min(own, liq_cap) and mb == 0:
+                always_early.append({"own": own, "mb": mb, "robust_q0": q0})
 
     lookup = {
         "product": PRODUCT,
         "days": days,
-        "ev": {("%s_%s_%s" % k): v for k, v in policy_ev.items()},
-        "robust": {("%s_%s_%s" % k): v for k, v in policy_robust.items()},
-        "cvar": {("%s_%s_%s" % k): v for k, v in policy_cvar.items()},
-    }
-    early_fail = {
-        "fixed_early_sell": "fails when remaining_days large and opponent dumps later into a still-thin book? model: robust often withholds when own is small",
-        "fixed_late_sell": "fails when opponent early-dumps and price>1 sales thicken the book before our sale",
+        "ev": {("%s_%s_%s_%s" % k): v for k, v in policy_ev.items()},
+        "robust": {("%s_%s_%s_%s" % k): v for k, v in policy_robust.items()},
+        "cvar": {("%s_%s_%s_%s" % k): v for k, v in policy_cvar.items()},
     }
     return {
-        "n_states": days * (inv_max + 1) * market_buckets,
+        "n_states": (days + 1) * (inv_max + 1) * market_buckets * (future_max + 1),
         "lookup": lookup,
         "boundary": boundary,
-        "counterexamples": early_fail,
+        "counterexamples": {
+            "fixed_early_sell_fails_when_robust_withholds": always_late[:8],
+            "fixed_late_sell_fails_when_robust_front_runs": always_early[:8],
+        },
         "note": "simplified-model conclusions, not engine-proven facts",
     }
 

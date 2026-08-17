@@ -1,0 +1,51 @@
+{
+  "campaign": "foundation-oracles-v1",
+  "branch": "exp/win/foundation-oracles-v1",
+  "engine_sha": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf",
+  "kaggle_environments": "1.32.6",
+  "wired_to_production": false,
+  "student_trained": false,
+  "kaggle_upload": false,
+  "leaderboard_queried": false,
+  "replay_read": false,
+  "engine_proven_facts": [
+    "BUY quotes at inventory-1; SELL quotes at current inventory (WHEAT at I0: sell 25, buy 26).",
+    "Empty SELL is a no-op versus PASS after the same town tick; step-0 town-center consume still decrements WHEAT by 1.",
+    "Two-unit BUY_PRODUCT then SELL restores inventory except for intervening town ticks.",
+    "Lockstep both-BUY of 1 unit each decrements market inventory by 2 versus PASS.",
+    "maxMarketOrdersPerTurn=10 drops the tail (12 BUY_SEED WHEAT 1 yields 10 seeds).",
+    "Cash truncates unit-wise: BUY_SEED MELON 1000 from 3000 cash buys 37 seeds, leftover 40.",
+    "Town center consumes each 24-step day.",
+    "Unsold shed inventory is not added to terminal reward; reward equals cash.",
+    "Seven named generators are action-hash and cash-path distinct on seed 2000 after crop_heavy was fixed to SELL from shed while standing on a plant."
+  ],
+  "simplified_model_conclusions": [
+    "1-product 12-day WHEAT DP (5408 states, 0.18s): robust policy withholds in high market-inventory buckets and front-runs at I0 when own inventory is positive.",
+    "Fixed early-sell is a poor robust policy when the book is already glutted (robust q=0).",
+    "Fixed late-sell is a poor robust policy at I0 (robust sells min(own, liq_cap)).",
+    "Scheduling: BFS and A* path costs agree on all 10010 instances. Hungarian kernel is optimal for rank-scaled cost, not unweighted Manhattan; mean Manhattan gap vs exact assignment is 0.957, 4025/10010 positive-gap instances. That is a cost-function mismatch, not a proof that Hungarian assignment is broken."
+  ],
+  "provisional_hypotheses": [
+    "On this scripted generator family, 1-day option ranking already correlates with terminal ranking (smoke n=100 Spearman 0.82, top-1 0.97). This likely reflects weak, nearly open-loop macros, not a general short-horizon sufficiency result.",
+    "Cash and land/crew features separate generators; animal_heavy cash is degenerate (~7) so those states are not a diverse atlas of farm economies.",
+    "Scaling 1k/10k is required before claiming horizon predictive-power curves are stable."
+  ],
+  "implementation_failures": [
+    "First crop_heavy/withhold pair collided because SELL was unreachable while yield_units>0 blocked the sell branch. Fixed; not a generator-family impossibility.",
+    "Naive empty-SELL inventory equality failed because it ignored same-step town consume. Test was wrong, engine was consistent.",
+    "Worker 2/4/6 bench used tiny CPU jobs; 6 workers won on jobs/s but does not measure atlas env.step RAM. Atlas smoke ran 1 process, ~0.17 jobs/s, 571s/100 states."
+  ],
+  "reusable_assets": [
+    "tools/foundation_generators.py",
+    "tools/foundation_atlas.py plus gitignored replay/foundation_atlas snapshots",
+    "tools/foundation_market_dp.py and results/foundation/market_dp/dp_lookup.json",
+    "tools/foundation_scheduling.py exact/BFS/A* benchmark",
+    "prereg foundation_*.json seed blocks 2000+"
+  ],
+  "next_student_or_production": "No. Do not distill a student. Do not wire DP or exact scheduler into production. Wait for atlas scale_1k (running) before a production-facing experiment. A later experiment is warranted only if 1k/10k still show a horizon where short ranks fail terminal ranks on diverse cash/land states, or if Hungarian Manhattan gap concentrates on a production-like task graph (deadlines + obstacles), not random grids.",
+  "lanes": {
+    "A": "smoke_100 complete; scale_1k started after smoke pass; 10k gated",
+    "B": "micro_pass; DP asset written; not wired",
+    "C": "hand+10000 random complete"
+  }
+}

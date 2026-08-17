@@ -34,7 +34,7 @@
 
 | ID | 假设/问题 | 结果 | 决策 | 证据 |
 |---|---|---|---|---|
-| Q77 | 与 submission 解耦的 foundation oracles（状态 atlas / 市场 DP / 调度穷举）能否建成可复用资产？ | 进行中 | 不改 strategy.json、不上传、不读 replay、不查榜。文档只生成假设 | `prereg/foundation_atlas.json`；`foundation_market_dp.json`；`foundation_scheduling.json` |
+| Q77 | 与 submission 解耦的 foundation oracles（状态 atlas / 市场 DP / 调度穷举）能否建成可复用资产？ | 进行中：smoke atlas n=100、市场 micro 通过、调度 10010 例完成；1k atlas 已启动 | 不改 strategy.json、不上传、不蒸馏。1k/10k 完成前不立项 student/production | `results/foundation/decision.json`；`prereg/foundation_*.json` |
 | Q1 | 迟到第四象限能稳定提高胜率 | 4 象限 public 长窗口不支持；土地多但回本窗口不足 | 纯 `LAND_4` 不重开 | `replay_catalog/submissions/55475353.json`, `55476302.json` |
 | Q2 | 离线静态参数蒸馏可产生可上线增益 | crop-cap 轴 3/28 过 Gate B，`w50_m15_s34` 过 Gate C，但 `ci_low=0.508` 且选择/复验共用 seeds 0–23；线上由 1069.6 回落至 916.4 | v1 不替换 `55475353`；补独立 holdout 与对手分层后才可称稳健 | `gate_c_w50_m15_s34.json`, `crop_mix_p10_search.json`, `SUBMISSIONS.md` |
 | Q7 | 连胜最后一局附近的动态分数近似该提交峰值 | 用户从多轮提交观察到该形状，`55498624` 当前轨迹与之相容 | 作为停止观察的经验特征；需用 episode 时间序列回测，不当作评分机制事实 | Kaggle submission 动态轨迹，待新增序列审计 |
