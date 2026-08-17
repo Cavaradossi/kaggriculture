@@ -1,0 +1,22 @@
+{
+  "experiment_id": "CHAMP-P3",
+  "observed_at": "2026-08-17",
+  "host": {
+    "logical_cpus": 32,
+    "ram_gb": 15.69,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "hbm_mib": 8188,
+    "torch": false
+  },
+  "what_we_used_before_p3": {
+    "macro_rollouts": "serial in choose_macro",
+    "gpu": "unused"
+  },
+  "what_p3_uses": {
+    "macro_rollouts": "ProcessPoolExecutor, default 4 workers (RAM-capped; 6 overlays)",
+    "gpu": "still unused: kaggriculture step is discrete Python, no CUDA kernel",
+    "why_not_32_workers": "16 GB host RAM and 4.4 GB free at probe; 32 env clones would page. 4 workers match the original overlay arity and leave headroom.",
+    "why_not_hbm": "There is no batched GPU env. Moving the teacher toward the public leaderboard (~3212 vs our ~890) needs a richer offline option set scored by real env.step, not matrix multiplies."
+  },
+  "teacher_ambition": "P2K/P3 overlays beat our production and frozen 6ad08fe on Wilson. They cannot close the leaderboard-leader gap by themselves. Offline compute is used to parallelize counterfactual rollouts and log labels, not to train a neural policy."
+}

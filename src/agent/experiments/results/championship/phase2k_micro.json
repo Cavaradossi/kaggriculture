@@ -1,0 +1,6 @@
+{
+  "experiment_id": "CHAMP-P2K",
+  "verdict": "ENGINE_FORWARD_MICRO_PASS",
+  "notes": "deepcopy clone does not mutate parent. force_sell 1-day rollout matches a live 24-turn episode fingerprint. Source does not import the rejected 3-day toy ledger. 120-turn vs PASS seed 966 lives. Search window is day 8-14. strategy.json untouched. Seeds 918-925 / 934-941 / 950-957 not reused.",
+  "tests": "tests/t2_ledger/test_engine_day_teacher.py"
+}

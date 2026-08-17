@@ -1,0 +1,33 @@
+{
+  "experiment_id": "CHAMP-P2K",
+  "title": "Engine-step day-boundary macros scored by cloned env.step margin",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_ORACLE_GAP",
+  "train_result": "src/agent/experiments/results/championship/phase2k_oracle_train.json",
+  "validation_result": "src/agent/experiments/results/championship/phase2k_oracle_val.json",
+  "holdout_result": "src/agent/experiments/results/championship/phase2k_oracle_holdout.json",
+  "depends_on": "CHAMP-P2J rejected 3-day toy ledger; start from production actions; do not rerun 918-925, 934-941, 950-957",
+  "change": "At day boundary in days 8-14, enumerate a tiny macro catalog on top of production actions. Each option is scored by deepcopy(env) + real kaggle step for 2 days vs a production continuation. Score is clone game-margin, not own cash. Live action is production plus the winning overlay. Does not call the rejected 3-day toy ledger. Does not retune strategy.json caps.",
+  "not_cap_tuning": true,
+  "forward": {
+    "model": "kaggle_environments.make kaggriculture env.step",
+    "clone": "copy.deepcopy(env)",
+    "horizon_days": 2,
+    "search_days": [8, 14],
+    "score": "own_cash - opp_cash on the clone",
+    "nested_opponent": "production continuation with session snapshot/restore"
+  },
+  "macros": ["prod", "force_sell", "hold_cash", "buy_land"],
+  "seeds": {
+    "train": {"lo": 966, "hi": 973},
+    "validation": {"lo": 974, "hi": 977, "sealed_until_train_pass": true},
+    "validation_power_addendum": [982, 983, 984, 985],
+    "holdout": {"lo": 978, "hi": 981, "sealed": true},
+    "holdout_power_addendum": [986, 987, 988, 989]
+  },
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759, 800-965",
+  "micro_exit": "deepcopy clone does not mutate parent; same overlay 1-day rollout matches a live 1-day episode fingerprint; teacher source does not import joint_day_teacher",
+  "liveness_exit": "120-turn vs PASS seed 966: no crash, cash>0, plants>=1 (production itself may sit near WORKING_CAPITAL at this horizon)",
+  "oracle_exit": "720 STRICTLY_BETTER vs production AND frozen 6ad08fe",
+  "failure_policy": "veto this engine-step chooser; keep production defaults; do not distill; do not split decide(); do not restore P2J toy ledger"
+}

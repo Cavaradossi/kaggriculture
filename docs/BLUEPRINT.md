@@ -140,6 +140,8 @@ tools/                       # 均不随包发布
   micro_teacher_agent.py     # playable L0-wrap teacher; vetoed at CHAMP-P2 720
   joint_day_teacher.py       # CHAMP-P2E board-scale joint catalog + margin forward; P2J scale proxy rejected
   joint_day_teacher_agent.py # playable joint teacher; water-first; same-day shed SELL after water; policy.py must not import
+  engine_day_teacher.py      # CHAMP-P2K engine-step clone forward; not joint_day_teacher ledger
+  engine_day_teacher_agent.py # production + day-boundary overlay; bind_eval deepcopy env.step
   championship_oracle.py     # Phase 2 closed-loop gap; decide() split gated on oracle_gap
   championship_distill.py    # Phase 3; exit 2 unless STRICTLY_BETTER oracle
   horizon_assign.py          # Phase 4 deadline matching; does not enable assignment_cache

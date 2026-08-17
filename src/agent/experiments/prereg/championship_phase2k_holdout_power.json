@@ -1,0 +1,14 @@
+{
+  "experiment_id": "CHAMP-P2K-HOLDOUT",
+  "title": "P2K holdout power addendum: 8 clusters",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_STRICTLY_BETTER",
+  "result": "src/agent/experiments/results/championship/phase2k_oracle_holdout.json",
+  "depends_on": "CHAMP-P2K-VAL STRICTLY_BETTER; written before any 978+ or 986+ episode",
+  "reason": "Original holdout 978-981 is 4 clusters; STRICTLY_BETTER requires n_clusters>=8. Expand with unused 986-989. Do not retune macros. Do not split decide() unless this holdout also meets the written gate.",
+  "seeds": {
+    "holdout": [978, 979, 980, 981, 986, 987, 988, 989]
+  },
+  "oracle_exit": "720 STRICTLY_BETTER vs production AND frozen 6ad08fe",
+  "failure_policy": "if holdout misses the written gate, do not distill compact policy, do not split decide(), do not change strategy.json"
+}

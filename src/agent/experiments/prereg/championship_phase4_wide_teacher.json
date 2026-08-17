@@ -1,0 +1,25 @@
+{
+  "experiment_id": "CHAMP-P4",
+  "title": "Wide offline env.step option catalog; resumable multi-hour teacher",
+  "preregistered_at": "2026-08-17",
+  "status": "RUNNING",
+  "depends_on": "CHAMP-P3 NO_PROMOTE; does not put deepcopy search into decide(); does not write strategy.json",
+  "change": "24 joint overlays (sell/land/hire/crop-caps-in-memory/animal) scored by real env.step. Search days 5-22. Forward 2 days. 4 process workers. Heartbeat JSON + jsonl resume.",
+  "not_cap_tuning_on_disk": true,
+  "seeds": {
+    "train": {"lo": 1030, "hi": 1053},
+    "validation": {"lo": 1054, "hi": 1061, "sealed_until_train_pass": true},
+    "holdout": {"lo": 1062, "hi": 1069, "sealed": true}
+  },
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759, 800-1029",
+  "compute": {
+    "workers": 4,
+    "gpu": "unused",
+    "resume": "rerun the same command; jsonl job keys skipped",
+    "status": "src/agent/experiments/results/championship/phase4_wide_status.json",
+    "log": "src/agent/experiments/results/championship/phase4_wide_train.log",
+    "expected_rows": 96
+  },
+  "oracle_exit": "720 STRICTLY_BETTER vs production AND frozen 6ad08fe on 1030-1053; CVaR10 margin vs production not worse than 0 is a promotion veto even if Wilson passes",
+  "failure_policy": "keep production frozen; do not split decide(); do not upload; resume rather than restart if interrupted"
+}

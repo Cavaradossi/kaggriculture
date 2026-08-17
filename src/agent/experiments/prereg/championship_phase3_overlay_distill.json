@@ -1,0 +1,26 @@
+{
+  "experiment_id": "CHAMP-P3",
+  "title": "Labeled overlay distill from parallel engine-step teacher; 1s lookup consumer",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETE_NO_PROMOTE",
+  "depends_on": "CHAMP-P2K oracle_gap; does not put deepcopy search into decide(); does not rerun 966-989",
+  "teacher_ambition": "P2K teacher is production plus 4 market overlays. That can beat our production/incumbent on Wilson, not the public leaderboard leader (~3212 vs our ~890). Offline compute should widen the teacher (parallel rollouts, logged counterfactual margins), then distill. GPU/HBM does not accelerate this discrete Python env.",
+  "compute": {
+    "parallel_macros": true,
+    "max_workers": 6,
+    "gpu": "unused; no batched CUDA kaggriculture step",
+    "label_jsonl": "src/agent/experiments/results/championship/phase3_overlay_labels.jsonl"
+  },
+  "change": "Engine teacher logs per-day features+winning overlay+counterfactual margins. choose_macro may ProcessPool the clones. Fit a bucket majority table. Distilled agent applies the table overlay on production with no env clone.",
+  "not_cap_tuning": true,
+  "seeds": {
+    "label_train": {"lo": 990, "hi": 997},
+    "distill_train": {"lo": 1006, "hi": 1013},
+    "distill_validation": {"lo": 1014, "hi": 1021, "sealed_until_train_pass": true},
+    "distill_holdout": {"lo": 1022, "hi": 1029, "sealed": true}
+  },
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579, 600-759, 800-989",
+  "micro_exit": "labels include option id and per-option clone margins; distilled agent source has no deepcopy/ProcessPool; table lookup is deterministic",
+  "oracle_exit": "distilled 720 STRICTLY_BETTER vs production AND frozen 6ad08fe on 1006-1013",
+  "failure_policy": "if distilled misses the written gate, keep production; do not split decide(); keep the offline teacher for more labels; do not claim leaderboard-leader closure"
+}

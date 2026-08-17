@@ -125,8 +125,16 @@ def play_pair(cand, opp, seed, cand_first=True, max_turns=None):
         reset_joint()
     except Exception:
         pass
+    for fn in (cand, opp):
+        reset_ep = getattr(fn, "reset_episode", None)
+        if callable(reset_ep):
+            reset_ep()
     env = make("kaggriculture", configuration={"seed": int(seed)})
     agents = [cand, opp] if cand_first else [opp, cand]
+    for i, fn in enumerate(agents):
+        bind = getattr(fn, "bind_eval", None)
+        if callable(bind):
+            bind(env, i, agents[1 - i])
     if max_turns is None:
         env.run(agents)
     else:

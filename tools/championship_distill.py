@@ -11,6 +11,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULT_CANDIDATES = [
     os.path.join(ROOT, "src", "agent", "experiments", "results", "championship",
+                 "phase2k_oracle.json"),
+    os.path.join(ROOT, "src", "agent", "experiments", "results", "championship",
                  "phase2j_oracle.json"),
     os.path.join(ROOT, "src", "agent", "experiments", "results", "championship",
                  "phase2i_oracle.json"),
@@ -51,7 +53,7 @@ def load_oracle(path=None):
             with open(candidate, encoding="utf-8") as fh:
                 rec = json.load(fh)
             rec["_path"] = candidate
-            if distill_allowed(rec) or path or candidate.endswith("phase2j_oracle.json"):
+            if distill_allowed(rec) or path or candidate.endswith("phase2k_oracle.json"):
                 return rec
     return None
 

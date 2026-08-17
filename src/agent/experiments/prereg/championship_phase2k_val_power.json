@@ -1,0 +1,15 @@
+{
+  "experiment_id": "CHAMP-P2K-VAL",
+  "title": "P2K validation power addendum: 8 clusters, holdout still sealed",
+  "preregistered_at": "2026-08-17",
+  "status": "COMPLETED_STRICTLY_BETTER",
+  "result": "src/agent/experiments/results/championship/phase2k_oracle_val.json",
+  "depends_on": "CHAMP-P2K train STRICTLY_BETTER; written before any 974+ episode",
+  "reason": "Original val 974-977 is 4 clusters; championship_oracle STRICTLY_BETTER requires n_clusters>=8. Expand with unused 982-985. Do not read holdout 978-981. Do not retune macros.",
+  "seeds": {
+    "validation": [974, 975, 976, 977, 982, 983, 984, 985],
+    "holdout": {"lo": 978, "hi": 981, "sealed": true}
+  },
+  "oracle_exit": "720 STRICTLY_BETTER vs production AND frozen 6ad08fe on this 8-cluster val",
+  "failure_policy": "if val misses ci_low>0.5 or mean cluster margin>=0, do not distill compact policy, do not split decide(), do not change strategy.json, do not read holdout"
+}

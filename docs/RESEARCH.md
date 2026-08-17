@@ -25,7 +25,7 @@
 |---|---|---|---|---|
 | P0 | 线上槽位与场上证据 | latest-2 是否在当前对手分布上可接受；公开分数随场强下降 | 长窗口 W/L、对手分层、catalog 审计。**禁止**仅因某历史 submission 的 publicScore 更高就自动 restore | 动态 rating 不是策略消融；未收敛窗口不改研究排序、不轮换提交 |
 | P1 | 共享市场博弈 / 对手供给压力 | top-tier 是否通过公开成熟作物、单位可达性和价格窗口抢跑倾销；`supply-aware-macro-001` 和 `pressure-exec-macro-001` 都证明“有规则/状态”不等于“闭环触发差异” | 暂停继续写浅 pressure consumer。下一步若继续 P1，先让 scripted matrix 产出 per-turn trigger telemetry，证明 pressure state 在闭环中出现且 candidate动作不同；否则切到 P2 day-level option/plan compiler | 单场 `93197144` 只提供切面；必须用多 replay校准和闭环 opponent matrix复核；禁止调阈值重跑 MELON pressure 候选 |
-| P2 | 离线 OR plan compiler + 在线小模型/查表 | P2J 三象限规模代理否决；教师回退 P2I own≈2.8 万，仍 `0W/8L` | 3 日玩具前向不能当资本 oracle。下一刀须换真引擎 rollout 或日级账本，种子 966+。禁止蒸馏、禁止拆 `decide()`、不重开施肥走位 | 不得重跑 918–925、934–941、950–957 |
+| P2 | 离线 OR plan compiler + 在线小模型/查表 | P3 查表书面 Wilson 过、CVaR 负；教师目录过窄 | CHAMP-P4：24 项离线 `env.step` 目录 + 可续跑长时 720（1030–1053）。禁止 clone 进 `decide()`，禁止改盘上 `strategy.json` | 不得重跑 966–1029 |
 | P3 | 日级资源约束 macro DP / beam | day5-24 的生产吞吐和资本周转是否仍是主缺口 | 日初选择土地、crew、herd、crop cohort、cash reserve 的小型 macro option；不逐回合深搜 | 两个候选连续未过 train 或 validation 即冷却，回到 P1/P2 重新取证 |
 | P4 | 局部执行修补 | 只有当 P1-P3 指向明确局部瓶颈时才改 SELL、终局、单个 crop cap 或 animal mix | 小开关、唯一变化、严格 paired gate | 禁止为了“用满每日额度”提交局部旋钮；失败方向进入 cooldown，不跨轮反复重开 |
 
@@ -39,12 +39,15 @@
 |---|---|---|---|
 | Phase 0 评测器 | **P0_PASS**（Q58） | `prereg/championship_phase0_eval.json`；`results/championship/phase0_eval.json` | 下一会话可跑 720 pair，仍不读 holdout 818–821 |
 | Phase 1 微型教师 | **MICRO_TEACHER_PASS**（Q59） | `tools/micro_teacher.py`；`results/championship/phase1_teacher.json` | 已满足 oracle 入口的微型门 |
-| Phase 2 oracle gap | **NO_ORACLE_GAP**（Q60/Q63–Q71） | P2–P2J train JSON | 可运行教师均未过 720。P2J 规模代理 CVaR 回退，代码回退 P2I。不拆 `decide()`、不蒸馏 |
-| Phase 3 蒸馏 | **REFUSED**（Q61） | `results/championship/phase3_distill.json` | 无 gap 禁止蒸馏；下一教师需新 prereg |
+| Phase 2 oracle gap | **ORACLE_GAP**（Q72 train/val/holdout） | `phase2k_oracle_{train,val,holdout}.json` | 书面 Wilson 门三套全过。holdout vs production CVaR10 margin −5010。未拆 `decide()`，生产未改 |
+| Phase 3 蒸馏 | **WILSON_PASS / NO_PROMOTE**（Q73） | `phase3_distill_oracle_{train,val,holdout}.json`；224 labels；15 buckets | 书面三套过。train/holdout CVaR vs production 负。不拆 `decide()`，不上传 |
+| Phase 4 宽目录教师 | **RUNNING**（Q74） | `prereg/championship_phase4_wide_teacher.json`；`phase4_wide_status.json` | 长时后台 1030–1053。查进度：`python tools/championship_status.py`。中断后重跑同一命令续跑 jsonl。生产未改 |
 | Phase 4 执行 | **OFFLINE_ONLY**（Q62） | `results/championship/phase4_horizon.json` | `assignment_cache` 保持 false |
-| Holdout 818–821 / 834–837 / 850–853 / 866–869 / 882–885 / 898–901 / 914–917 / 930–933 / 946–949 / 962–965 | **封印** | `e0_seed_registry.json` | 未过 train/val 不得读 |
+| Holdout 818–821 / 834–837 / 850–853 / 866–869 / 882–885 / 898–901 / 914–917 / 930–933 / 946–949 / 962–965 | **封印** | `e0_seed_registry.json` | 与 P2K 无关的旧 holdout 仍未读 |
+| Holdout 978–981 + 986–989 | **已读（P2K）** | `phase2k_oracle_holdout.json` | 书面门过；CVaR 对 production 为负 |
+| Holdout 1022–1029 | **已读（P3 蒸馏）** | `phase3_distill_oracle_holdout.json` | 书面 Wilson 过；CVaR vs production −678 |
 
-**本切片唯一变化：** CHAMP-P2J 试图用 clamp-before-score、买得起的浆果赤字、三象限目录、前向土地格数上限、以及 harvest_sell 卖余粮来拉吞吐。微型：seed 950 vs PASS 20 日 plants≥32。720 train 950–957：vs production/`6ad08fe` 仍 `0W/8L`/`0W/8L`，own ≈26081/30344，对 production 的 CVaR10 own **13989**（P2I 为 25103）。`oracle_gap=false`。按失败策略否决该规模代理，联合教师代码回退 P2I（water-first + 同日 SELL）。生产未改。val 958–961 / holdout 962–965 未读。下一入口须换真引擎日级 rollout，种子 966+；不重跑 918–925、934–941、950–957。
+**本切片唯一变化：** CHAMP-P4 宽目录离线教师已预注册并开始可续跑长时 720。24 个 sell/land/hire/crop(内存)/animal overlay，day 5–22，真 `env.step`。心跳 `phase4_wide_status.json`。不拆 `decide()`，不改生产。P3 查表仍 NO_PROMOTE。
 
 ## 2. 研究结论登记
 
@@ -126,6 +129,9 @@
 | Q69 | 恢复浇水优先、肥料仅站上 settle 施加后，own 能否回到 P2F 并达到 `STRICTLY_BETTER` | 微型：携带肥料时走位仍先认 water。720 train 918–925 32 局 0 crash：vs production `0W/8L` own≈25777 CVaR10 own 18064 mean cluster `−211757`；vs `6ad08fe` `0W/8L` own≈20177。own 从 Q68 回升到接近 Q67。`oracle_gap=false`。val 926–929 / holdout 930–933 未读 | `NO_ORACLE_GAP`。恢复成功，上限门仍未过。不蒸馏、不拆 `decide()`、不改生产。不重开施肥走位 | `prereg/championship_phase2h_water_first.json`；`results/championship/phase2h_oracle_train.json` |
 | Q70 | 浇水之后的草莓收获→shed→SELL 同日链能否达到 720 `STRICTLY_BETTER` | 微型：携带 STRAWBERRY 仍先 water；水清后走向 shed；clamp 在草莓≥4 时 `harvest_sell`；vs PASS 25 日发出 `SELL STRAWBERRY`。720 train 934–941 32 局 0 crash：vs production `0W/8L` own≈27979 CVaR10 own 25103 mean cluster `−194275`；vs `6ad08fe` `0W/8L` own≈26750 CVaR10 own 21941 mean cluster `−193397`。own 略高于 Q69，仍无 pairing 胜。`oracle_gap=false`。val 942–945 / holdout 946–949 未读 | `NO_ORACLE_GAP`。同日卖出链未过上限门。不蒸馏、不拆 `decide()`、不改生产。不重开施肥走位。不重跑 918–925 / 934–941 | `prereg/championship_phase2i_same_day_sell.json`；`results/championship/phase2i_oracle_train.json` |
 | Q71 | 三象限目录 + clamp-before-score + 土地格数上限能否达到 720 `STRICTLY_BETTER` | 微型：catalog wheat≥48 hire≥12 strawberry≥32；seed 950 vs PASS 20 日 plants≥32。720 train 950–957 32 局 0 crash：vs production `0W/8L` own≈26081 CVaR10 own **13989** mean cluster `−204263`；vs `6ad08fe` `0W/8L` own≈30344 CVaR10 own 14750。相对 Q70 production own 微降、下尾腰斩。`oracle_gap=false`。val 958–961 / holdout 962–965 未读 | `NO_ORACLE_GAP` / `REJECTED_IMPLEMENTATION`（否决 3 日规模代理，不是否决联合表示）。教师代码回退 P2I。不蒸馏、不拆 `decide()`、不改生产。下一刀须真引擎日级 rollout，种子 966+ | `prereg/championship_phase2j_scale_catalog.json`；`results/championship/phase2j_oracle_train.json` |
+| Q72 | 以 deepcopy+真实 `env.step` 在 day 8–14 对 production 动作做日界宏选择，能否达到 720 `STRICTLY_BETTER` | 微型通过。train 966–973：vs production `8W/8` ci_low=0.676 mean `+6652` CVaR10 margin `+24.5`；vs `6ad08fe` `8W/8` mean `+18715`。val 974–977+982–985：vs production `8W/8` mean `+5481` CVaR10 margin `0`；vs `6ad08fe` `7W/1L` ci_low=0.529 mean `+20595` CVaR10 margin **−4342**。holdout 978–981+986–989：vs production `8W/8` mean `+5992` CVaR10 margin **−5010**；vs `6ad08fe` `8W/8` mean `+16964` CVaR10 margin `+2901`。0 crash。`oracle_gap=true` | 书面 Wilson 门 train/val/holdout 全过。**不拆 `decide()`、不改生产**：教师不能在 1s 内 clone 环境；holdout 对 production 的 CVaR 为负。蒸馏需新 prereg 记录每日 overlay 标签，种子 990+ | `prereg/championship_phase2k_engine_forward.json`；`prereg/championship_phase2k_val_power.json`；`prereg/championship_phase2k_holdout_power.json`；`results/championship/phase2k_oracle_{train,val,holdout}.json` |
+| Q73 | 带 per-day overlay 标签的并行教师能否蒸馏出 1s 查表，并在新种子上过书面门？离线教师是否被设得过低、算力是否用满？ | 标签 990–997：224 条、15 bucket。并行教师 316s 仍 `STRICTLY_BETTER`。查表 distill：train 1006–1013 vs production `7W/1L` ci_low=0.529 mean `+6275` CVaR10 margin **−5022**；vs `6ad08fe` `8W/8` mean `+14742`。val 1014–1021 vs production `8W/8` mean `+7706` CVaR10 margin **+1318**；vs `6ad08fe` `8W/8` mean `+19704` CVaR **+3330**。holdout 1022–1029 vs production `8W/8` mean `+5963` CVaR10 margin **−678**；vs `6ad08fe` `8W/8` mean `+15641` CVaR **+1708**。0 crash。书面 Wilson 三套过 | **NO_PROMOTE**。不拆 `decide()`、不改生产、不上传。CVaR 对 production 在 train/holdout 为负。15-bucket 多数是 `prod`/`force_sell`，复制不了搜索教师。教师野心过低：打得过我方 production/`6ad08fe`，打不过公开榜第一（约 3212 vs 我方约 890）。算力：32 核只用 4 进程（16GB RAM）；HBM 无 CUDA env.step 可用。下一入口：更宽的离线 `env.step` option 目录，种子 1030+ | `prereg/championship_phase3_overlay_distill.json`；`phase3_compute.json`；`phase3_labels_train.json`；`phase3_overlay_labels.jsonl`；`overlay_distill_table.json`；`phase3_distill_oracle_{train,val,holdout}.json` |
+| Q74 | 24 项联合 overlay（土地/雇工/作物内存 cap/牲畜）+ day5–22 真 `env.step` 搜索，在 1030–1053 上能否过书面门并改善 CVaR？长时运行能否可观测、可续跑？ | **进行中**。心跳 `phase4_wide_status.json`；jsonl 按 (opponent,seed,seat) 续跑。生产 `strategy.json` 未写。不拆 `decide()`。val 1054–1061 / holdout 1062–1069 封印 | 未晋级。中断后重跑同一命令 | `prereg/championship_phase4_wide_teacher.json` |
 
 ## 3. 蒸馏路线复盘
 

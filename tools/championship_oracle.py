@@ -11,6 +11,7 @@ import json
 import os
 import sys
 import time
+from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -65,6 +66,21 @@ def append_jsonl(path, rec):
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(rec) + "\n")
+        fh.flush()
+        try:
+            os.fsync(fh.fileno())
+        except OSError:
+            pass
+
+
+def utc_now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def write_heartbeat(path, payload):
+    if not path:
+        return
+    write_summary(path, payload)
 
 
 def enrich_block(rows):
@@ -128,7 +144,11 @@ def main():
     ap.add_argument("--pointer", default="")
     ap.add_argument("--experiment-id", default="")
     ap.add_argument("--candidate", default="joint",
-                    choices=["joint", "l0wrap"])
+                    choices=["joint", "l0wrap", "engine", "distill"])
+    ap.add_argument("--labels", default="",
+                    help="JSONL path for per-day overlay labels (engine teacher)")
+    ap.add_argument("--status", default="",
+                    help="Heartbeat JSON rewritten after every completed pair")
     ap.add_argument("--resume", action="store_true", default=True)
     args = ap.parse_args()
     seeds = _parse_seeds(args.seeds)
@@ -144,9 +164,20 @@ def main():
     from src.agent.l0_starter import agent as l0_agent
     from tools.micro_teacher_agent import agent as l0wrap_agent
     from tools.joint_day_teacher_agent import agent as joint_agent
+    from tools.engine_day_teacher_agent import EngineDayTeacher
+    from tools.overlay_distill_agent import OverlayDistillAgent
     from tools.crop_mix_search import IsolatedFileAgent
 
-    teacher_agent = joint_agent if args.candidate == "joint" else l0wrap_agent
+    if args.labels:
+        os.environ["CHAMP_OVERLAY_LABELS"] = args.labels
+    if args.candidate == "engine":
+        teacher_agent = EngineDayTeacher()
+    elif args.candidate == "distill":
+        teacher_agent = OverlayDistillAgent()
+    elif args.candidate == "joint":
+        teacher_agent = joint_agent
+    else:
+        teacher_agent = l0wrap_agent
 
     opp_names = [p.strip() for p in args.opponent.split(",") if p.strip()]
     incumbent_path = os.path.join(ROOT, ".wt_champion_6ad08fe", "main.py")
@@ -158,7 +189,55 @@ def main():
     prior = load_jsonl(jsonl_path) if jsonl_path else []
     done = {_job_key(r) for r in prior} if args.resume else set()
     rows = list(prior) if args.resume else []
+    expected = len(opp_names) * len(seeds) * 2
+    experiment_id = (
+        args.experiment_id
+        or ("CHAMP-P3" if args.candidate == "distill"
+            else "CHAMP-P2K" if args.candidate == "engine"
+            else "CHAMP-P2B" if args.candidate == "joint"
+            else "CHAMP-P2")
+    )
     t0 = time.perf_counter()
+    started_at = utc_now()
+    interrupted = False
+
+    def heartbeat(state, last=None, per=None, verdict=None, gap=None):
+        elapsed = time.perf_counter() - t0
+        n_done = len(rows)
+        remaining = max(0, expected - n_done)
+        rate = elapsed / max(1, n_done - len(prior)) if n_done > len(prior) else 0.0
+        eta = rate * remaining if rate > 0 else None
+        write_heartbeat(args.status, {
+            "experiment_id": experiment_id,
+            "state": state,
+            "pid": os.getpid(),
+            "started_at": started_at,
+            "heartbeat_at": utc_now(),
+            "done": n_done,
+            "expected": expected,
+            "resume_skipped": len(prior) if args.resume else 0,
+            "last": last,
+            "elapsed_s": round(elapsed, 3),
+            "sec_per_new_game": round(rate, 3) if rate else None,
+            "eta_s": round(eta, 1) if eta is not None else None,
+            "jsonl": jsonl_path or None,
+            "labels": os.environ.get("CHAMP_OVERLAY_LABELS") or None,
+            "out": out_path,
+            "candidate": args.candidate,
+            "wide": os.environ.get("CHAMP_WIDE") == "1",
+            "search_days": [
+                os.environ.get("CHAMP_SEARCH_DAY_LO"),
+                os.environ.get("CHAMP_SEARCH_DAY_HI"),
+            ],
+            "forward_days": os.environ.get("CHAMP_FORWARD_DAYS"),
+            "workers": os.environ.get("CHAMP_MACRO_WORKERS"),
+            "per_opponent": per,
+            "verdict": verdict,
+            "oracle_gap": gap,
+            "resume_cmd": "rerun the same championship_oracle.py command; jsonl keys are skipped",
+        })
+
+    heartbeat("running")
     try:
         for name in opp_names:
             opp = agents[name]
@@ -191,7 +270,7 @@ def main():
                     crashes = sum(1 for r in rows if r.get("crash"))
                     gap, verdict = decide_verdict(per, horizon, crashes)
                     write_summary(out_path, {
-                        "experiment_id": "CHAMP-P2",
+                        "experiment_id": experiment_id,
                         "verdict": verdict,
                         "oracle_gap": gap,
                         "split_decide": False,
@@ -200,10 +279,33 @@ def main():
                         "per_opponent": per,
                         "horizon": horizon,
                         "n_rows": len(rows),
+                        "expected_rows": expected,
                         "crashes": crashes,
                         "elapsed_s": round(time.perf_counter() - t0, 3),
                     })
+                    heartbeat(
+                        "running",
+                        last={
+                            "opponent": name,
+                            "seed": int(seed),
+                            "seat": int(seat),
+                            "game_margin": rec.get("game_margin"),
+                            "own": rec.get("own"),
+                            "crash": rec.get("crash"),
+                        },
+                        per=per,
+                        verdict=verdict,
+                        gap=gap,
+                    )
+    except KeyboardInterrupt:
+        interrupted = True
+        print("interrupted; jsonl is resume-safe", flush=True)
     finally:
+        try:
+            from tools.engine_day_teacher import shutdown_macro_pool
+            shutdown_macro_pool()
+        except Exception:
+            pass
         if frozen is not None:
             frozen.close()
 
@@ -214,17 +316,17 @@ def main():
             per[name] = enrich_block(named)
     crashes = sum(1 for r in rows if r.get("crash"))
     gap, verdict = decide_verdict(per, horizon, crashes)
-    expected = len(opp_names) * len(seeds) * 2
-    incomplete = len(rows) < expected
+    incomplete = len(rows) < expected or interrupted
     if incomplete and verdict == "STRICTLY_BETTER":
         verdict = "INCONCLUSIVE_UNDERPOWERED"
         gap = False
     payload = {
-        "experiment_id": "CHAMP-P2",
+        "experiment_id": experiment_id,
         "verdict": verdict,
         "oracle_gap": gap,
         "split_decide": False,
         "incomplete": incomplete,
+        "interrupted": interrupted,
         "opponents_requested": opp_names,
         "per_opponent": per,
         "horizon": horizon,
@@ -241,15 +343,12 @@ def main():
         "jsonl": jsonl_path or None,
         "note": (
             "decide() remains production fallback. Distill is forbidden while "
-            "oracle_gap is false. Validation 814-817 and holdout 818-821 unread."
+            "oracle_gap is false. Kill and rerun the same command to resume jsonl."
         ),
     }
     payload["candidate"] = args.candidate
-    payload["experiment_id"] = (
-        args.experiment_id
-        or ("CHAMP-P2B" if args.candidate == "joint" else "CHAMP-P2")
-    )
     write_summary(out_path, payload)
+    heartbeat("interrupted" if interrupted else "complete", per=per, verdict=verdict, gap=gap)
     pointer = args.pointer
     if pointer:
         write_summary(pointer, payload)
@@ -262,7 +361,7 @@ def main():
     print("wrote %s verdict=%s gap=%s rows=%d/%d" % (
         out_path, verdict, gap, len(rows), expected,
     ), flush=True)
-    return 0
+    return 130 if interrupted else 0
 
 
 if __name__ == "__main__":

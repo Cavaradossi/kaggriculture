@@ -7,6 +7,7 @@ import src.agent.policy as policy
 def test_policy_does_not_import_joint_teacher():
     src = Path(policy.__file__).read_text(encoding="utf-8")
     assert "joint_day_teacher" not in src
+    assert "overlay_distill" not in src
 
 
 def test_joint_agent_is_not_l0_or_production():

@@ -1,0 +1,53 @@
+{
+  "experiment_id": "CHAMP-P4",
+  "state": "running",
+  "pid": 48808,
+  "started_at": "2026-08-17T07:04:44Z",
+  "heartbeat_at": "2026-08-17T07:08:37Z",
+  "done": 5,
+  "expected": 96,
+  "resume_skipped": 0,
+  "last": {
+    "opponent": "production",
+    "seed": 1032,
+    "seat": 0,
+    "game_margin": -2461.0,
+    "own": 50029.0,
+    "crash": false
+  },
+  "elapsed_s": 232.829,
+  "sec_per_new_game": 46.566,
+  "eta_s": 4237.5,
+  "jsonl": "src/agent/experiments/results/championship/phase4_wide_train.jsonl",
+  "labels": "src/agent/experiments/results/championship/phase4_wide_labels.jsonl",
+  "out": "src/agent/experiments/results/championship/phase4_wide_train.json",
+  "candidate": "engine",
+  "wide": true,
+  "search_days": [
+    "5",
+    "22"
+  ],
+  "forward_days": "2",
+  "workers": "4",
+  "per_opponent": {
+    "production": {
+      "n_clusters": 3,
+      "wins": 1,
+      "draws": 0,
+      "losses": 2,
+      "mean_cluster_margin": -312.0,
+      "wilson95": [
+        0.0614903152761605,
+        0.7923450448735121
+      ],
+      "ci_low": 0.0614903152761605,
+      "mean_own": 59626.4,
+      "cvar10_own": 42335.0,
+      "cvar10_margin": -6315.0,
+      "crashes": 0
+    }
+  },
+  "verdict": "NO_ORACLE_GAP",
+  "oracle_gap": false,
+  "resume_cmd": "rerun the same championship_oracle.py command; jsonl keys are skipped"
+}
