@@ -1,0 +1,18 @@
+{
+  "experiment_id": "CHAMP-P5",
+  "status": "PROBE_NO_720",
+  "verdict": "NO_ORACLE_GAP",
+  "split_decide": false,
+  "reason": [
+    "Micro fidelity passed.",
+    "Probe 1102-1105 is not 720 promotion evidence. Depth 4 preferred wheat_push/hold_cash with small predicted dscore vs production child, the same myopia family as P4.",
+    "Calibration 1106-1109: mean Spearman rho of A/B/C vs later margin is ~0; B and C are not better than cash-only A, so they are not authorized for train.",
+    "Do not run train 1110-1117. Do not distill. Do not put search in decide()."
+  ],
+  "probe": "src/agent/experiments/results/championship/phase5_probe.json",
+  "calibration": "src/agent/experiments/results/championship/phase5_calibration.json",
+  "selected_terminal": "A",
+  "train_seeds_unread": "1110-1117",
+  "val_sealed": "1118-1125",
+  "holdout_sealed": "1126-1133"
+}

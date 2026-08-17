@@ -1,0 +1,1174 @@
+{
+  "experiment_id": "CHAMP-P5",
+  "verdict": "PROBE_COMPLETE",
+  "note": "Not 720 promotion evidence. Depth 6-10 only after depth 4 improves.",
+  "n_rows": 48,
+  "expected": 48,
+  "incomplete": false,
+  "elapsed_s": 502.171,
+  "rows": [
+    {
+      "seed": 1102,
+      "depth": 1,
+      "beam": 1,
+      "start_day": 8,
+      "best_score": -767.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -767.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 1,
+        "score_kind": "A",
+        "wall_s": 1.2297,
+        "root_fp": "94dcb316d6a2d1f4cf5920684d23adff27b430e3486d35c927ca59df02bfd7af"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1102,
+      "depth": 1,
+      "beam": 2,
+      "start_day": 8,
+      "best_score": -767.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -767.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 2,
+        "score_kind": "A",
+        "wall_s": 1.254,
+        "root_fp": "e415b2076c0e664b83c9d31d2d8ec73c3c1f20a0aceae961ed8d2a07d3ce9dce"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1102,
+      "depth": 1,
+      "beam": 4,
+      "start_day": 8,
+      "best_score": -767.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -767.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 4,
+        "score_kind": "A",
+        "wall_s": 1.2063,
+        "root_fp": "3a392371d67496d3d53c43683e74b053a845478e7dc96767f33dcfcd88d06c81"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1102,
+      "depth": 1,
+      "beam": 8,
+      "start_day": 8,
+      "best_score": -767.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -767.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 8,
+        "score_kind": "A",
+        "wall_s": 1.2866,
+        "root_fp": "d9c1a8d79865482011b140805abf18e7af62ba195eb3bf8c611c49555cb59fb9"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1102,
+      "depth": 2,
+      "beam": 1,
+      "start_day": 8,
+      "best_score": -1127.0,
+      "best_sequence": [
+        "prod",
+        "prod"
+      ],
+      "prod_score": -1127.0,
+      "stats": {
+        "nodes": 10,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 1,
+        "score_kind": "A",
+        "wall_s": 2.7021,
+        "root_fp": "690ed2c226167cdceb1cc063dc08996743961fb79f477bb0209e3d401fa28165"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1102,
+      "depth": 2,
+      "beam": 2,
+      "start_day": 8,
+      "best_score": -1127.0,
+      "best_sequence": [
+        "prod",
+        "prod"
+      ],
+      "prod_score": -1127.0,
+      "stats": {
+        "nodes": 15,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 2,
+        "score_kind": "A",
+        "wall_s": 4.1705,
+        "root_fp": "cd665c0235c1dbaad2fd8fec01a8845f454f1c2e0c735229615cd977b29f9436"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1102,
+      "depth": 2,
+      "beam": 4,
+      "start_day": 8,
+      "best_score": -1117.0,
+      "best_sequence": [
+        "hold_cash",
+        "prod"
+      ],
+      "prod_score": -1127.0,
+      "stats": {
+        "nodes": 25,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 4,
+        "score_kind": "A",
+        "wall_s": 7.2012,
+        "root_fp": "22127b4e0d51302a0d448ea2f4c6f83738a6f8c8897350c9479eef5ea33d2df9"
+      },
+      "status": "OK",
+      "regret_vs_prod": 10.0
+    },
+    {
+      "seed": 1102,
+      "depth": 2,
+      "beam": 8,
+      "start_day": 8,
+      "best_score": -1117.0,
+      "best_sequence": [
+        "hold_cash",
+        "prod"
+      ],
+      "prod_score": -1127.0,
+      "stats": {
+        "nodes": 30,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 8,
+        "score_kind": "A",
+        "wall_s": 8.6964,
+        "root_fp": "39e868ebdf291e7eb671f572ba5488c62a3716cea3788be13bc8629680ce602e"
+      },
+      "status": "OK",
+      "regret_vs_prod": 10.0
+    },
+    {
+      "seed": 1102,
+      "depth": 4,
+      "beam": 1,
+      "start_day": 8,
+      "best_score": 1850.0,
+      "best_sequence": [
+        "prod",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": 1310.0,
+      "stats": {
+        "nodes": 20,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 1,
+        "score_kind": "A",
+        "wall_s": 6.0254,
+        "root_fp": "7b6f7abeb36303d66e57d406cd40736ea6d0e7e1c6a75d7f5d48c87f1380ce34"
+      },
+      "status": "OK",
+      "regret_vs_prod": 540.0
+    },
+    {
+      "seed": 1102,
+      "depth": 4,
+      "beam": 2,
+      "start_day": 8,
+      "best_score": 1850.0,
+      "best_sequence": [
+        "prod",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": 1310.0,
+      "stats": {
+        "nodes": 45,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 2,
+        "score_kind": "A",
+        "wall_s": 15.1053,
+        "root_fp": "f4bded4f2294dc2f6aff72ae6363864ca80c385120419cb5c867999bc818d97c"
+      },
+      "status": "OK",
+      "regret_vs_prod": 540.0
+    },
+    {
+      "seed": 1102,
+      "depth": 4,
+      "beam": 4,
+      "start_day": 8,
+      "best_score": 1860.0,
+      "best_sequence": [
+        "hold_cash",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": null,
+      "stats": {
+        "nodes": 75,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 4,
+        "score_kind": "A",
+        "wall_s": 25.7534,
+        "root_fp": "f8cc31b424dd3ed1b4480adff660dc54ddd62a6f0ad089adf3a35567e84057d7"
+      },
+      "status": "OK"
+    },
+    {
+      "seed": 1102,
+      "depth": 4,
+      "beam": 8,
+      "start_day": 8,
+      "best_score": 1860.0,
+      "best_sequence": [
+        "hold_cash",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": null,
+      "stats": {
+        "nodes": 120,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 8,
+        "score_kind": "A",
+        "wall_s": 44.4764,
+        "root_fp": "904f8ee97b0dfb0cf66140ee2ea984689fa098ecdfd96a15d4f1ef7c1b253bc6"
+      },
+      "status": "OK"
+    },
+    {
+      "seed": 1103,
+      "depth": 1,
+      "beam": 1,
+      "start_day": 8,
+      "best_score": -1173.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -1173.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 1,
+        "score_kind": "A",
+        "wall_s": 1.1414,
+        "root_fp": "17f692c35fa35b77743354fd439923c3adda719cde6ed9ac10405f985cd02aa6"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1103,
+      "depth": 1,
+      "beam": 2,
+      "start_day": 8,
+      "best_score": -1173.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -1173.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 2,
+        "score_kind": "A",
+        "wall_s": 1.1518,
+        "root_fp": "17e6a3117128e4c3e35e68b3954a2e8dcc450a1bcc66cff0f81b0103f1c9ddb8"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1103,
+      "depth": 1,
+      "beam": 4,
+      "start_day": 8,
+      "best_score": -1173.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -1173.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 4,
+        "score_kind": "A",
+        "wall_s": 1.1521,
+        "root_fp": "52d5f976e56b30866515ad693c62d2fe6b2a469b4179419d6517557df04022d4"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1103,
+      "depth": 1,
+      "beam": 8,
+      "start_day": 8,
+      "best_score": -1173.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -1173.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 8,
+        "score_kind": "A",
+        "wall_s": 1.1915,
+        "root_fp": "9c48600262f3d82988c312b04e5506beb296ca47b02dee27bd9ecc3986bbcdec"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1103,
+      "depth": 2,
+      "beam": 1,
+      "start_day": 8,
+      "best_score": -1231.0,
+      "best_sequence": [
+        "prod",
+        "prod"
+      ],
+      "prod_score": -1231.0,
+      "stats": {
+        "nodes": 10,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 1,
+        "score_kind": "A",
+        "wall_s": 2.6845,
+        "root_fp": "930d822af16e0fa860e0e86472170686ed4b7764d39f3b0607a5cdbf28aa10d0"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1103,
+      "depth": 2,
+      "beam": 2,
+      "start_day": 8,
+      "best_score": -1231.0,
+      "best_sequence": [
+        "prod",
+        "prod"
+      ],
+      "prod_score": -1231.0,
+      "stats": {
+        "nodes": 15,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 2,
+        "score_kind": "A",
+        "wall_s": 3.9359,
+        "root_fp": "db6fda2928b472fea73069e943298a4d6181f27a48ceee47f78563963b53459c"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1103,
+      "depth": 2,
+      "beam": 4,
+      "start_day": 8,
+      "best_score": -1231.0,
+      "best_sequence": [
+        "prod",
+        "prod"
+      ],
+      "prod_score": -1231.0,
+      "stats": {
+        "nodes": 25,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 4,
+        "score_kind": "A",
+        "wall_s": 7.3213,
+        "root_fp": "4243f578bff77c5698215018e26de19a1d0598483a88c194e7cddadb38bb5126"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1103,
+      "depth": 2,
+      "beam": 8,
+      "start_day": 8,
+      "best_score": -1230.0,
+      "best_sequence": [
+        "hold_cash",
+        "prod"
+      ],
+      "prod_score": -1231.0,
+      "stats": {
+        "nodes": 30,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 8,
+        "score_kind": "A",
+        "wall_s": 8.7142,
+        "root_fp": "0563607af3c6f872bb776ea0bb5111d6b749e4725a7720607aa7140287e4009f"
+      },
+      "status": "OK",
+      "regret_vs_prod": 1.0
+    },
+    {
+      "seed": 1103,
+      "depth": 4,
+      "beam": 1,
+      "start_day": 8,
+      "best_score": 1717.0,
+      "best_sequence": [
+        "prod",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": 1177.0,
+      "stats": {
+        "nodes": 20,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 1,
+        "score_kind": "A",
+        "wall_s": 6.3891,
+        "root_fp": "7ab0353bab6c679518d5c2966fa5bd0f97cae3af948b151f95af4a6428e3e265"
+      },
+      "status": "OK",
+      "regret_vs_prod": 540.0
+    },
+    {
+      "seed": 1103,
+      "depth": 4,
+      "beam": 2,
+      "start_day": 8,
+      "best_score": 1717.0,
+      "best_sequence": [
+        "prod",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": 1177.0,
+      "stats": {
+        "nodes": 45,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 2,
+        "score_kind": "A",
+        "wall_s": 15.5141,
+        "root_fp": "3767f9ac11495aad91a8e407e9836b5e865b9801f643c880947a1ed1509a2fcc"
+      },
+      "status": "OK",
+      "regret_vs_prod": 540.0
+    },
+    {
+      "seed": 1103,
+      "depth": 4,
+      "beam": 4,
+      "start_day": 8,
+      "best_score": 1717.0,
+      "best_sequence": [
+        "prod",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": 1177.0,
+      "stats": {
+        "nodes": 75,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 4,
+        "score_kind": "A",
+        "wall_s": 27.1223,
+        "root_fp": "05bf55f41b148352058d9361d01c4b59d32111a7dfa0d93c19830565ef754967"
+      },
+      "status": "OK",
+      "regret_vs_prod": 540.0
+    },
+    {
+      "seed": 1103,
+      "depth": 4,
+      "beam": 8,
+      "start_day": 8,
+      "best_score": 1718.0,
+      "best_sequence": [
+        "hold_cash",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": null,
+      "stats": {
+        "nodes": 120,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 8,
+        "score_kind": "A",
+        "wall_s": 43.381,
+        "root_fp": "c1b21009f5998a966a387b61fe9fe79a26e4536d43e9a89967e8ea0cf08e11ee"
+      },
+      "status": "OK"
+    },
+    {
+      "seed": 1104,
+      "depth": 1,
+      "beam": 1,
+      "start_day": 8,
+      "best_score": -1178.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -1178.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 1,
+        "score_kind": "A",
+        "wall_s": 1.1719,
+        "root_fp": "9311c4bb96a411b1508517bc5a7bdd427dadb281c72dea0e04ba52fedda280c0"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1104,
+      "depth": 1,
+      "beam": 2,
+      "start_day": 8,
+      "best_score": -1178.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -1178.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 2,
+        "score_kind": "A",
+        "wall_s": 1.2627,
+        "root_fp": "73d796cfee6c5d3a5a79cdf0d8d94da7a3bfeec35062120c2b8ac6bd2a060354"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1104,
+      "depth": 1,
+      "beam": 4,
+      "start_day": 8,
+      "best_score": -1178.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -1178.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 4,
+        "score_kind": "A",
+        "wall_s": 1.1939,
+        "root_fp": "7c452fa57b5c315a06b14b24871b8db24d8a834ec4dc6ddce86b51903514de83"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1104,
+      "depth": 1,
+      "beam": 8,
+      "start_day": 8,
+      "best_score": -1178.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -1178.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 8,
+        "score_kind": "A",
+        "wall_s": 1.2165,
+        "root_fp": "32bf52f6aec108baac84e595ea40995714a5046c3f5bdfb75c8d3bf69514db08"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1104,
+      "depth": 2,
+      "beam": 1,
+      "start_day": 8,
+      "best_score": -1081.0,
+      "best_sequence": [
+        "prod",
+        "prod"
+      ],
+      "prod_score": -1081.0,
+      "stats": {
+        "nodes": 10,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 1,
+        "score_kind": "A",
+        "wall_s": 2.641,
+        "root_fp": "7f31ad09f0d2748392238c0bfed1bba5db1ae451c9c46994ab1e48bbf37adbd6"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1104,
+      "depth": 2,
+      "beam": 2,
+      "start_day": 8,
+      "best_score": -1081.0,
+      "best_sequence": [
+        "prod",
+        "prod"
+      ],
+      "prod_score": -1081.0,
+      "stats": {
+        "nodes": 15,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 2,
+        "score_kind": "A",
+        "wall_s": 4.0577,
+        "root_fp": "a38769f97d1c07f4c44113deadb32b36c0d1e2c19015542e6777b28979d928de"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1104,
+      "depth": 2,
+      "beam": 4,
+      "start_day": 8,
+      "best_score": -1081.0,
+      "best_sequence": [
+        "prod",
+        "prod"
+      ],
+      "prod_score": -1081.0,
+      "stats": {
+        "nodes": 25,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 4,
+        "score_kind": "A",
+        "wall_s": 7.0744,
+        "root_fp": "0a6eda1385785bd28feebfd8109e1645bdaceaf8a7f11e55e87e9f40cc4c6d72"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1104,
+      "depth": 2,
+      "beam": 8,
+      "start_day": 8,
+      "best_score": -1080.0,
+      "best_sequence": [
+        "hold_cash",
+        "prod"
+      ],
+      "prod_score": -1081.0,
+      "stats": {
+        "nodes": 30,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 8,
+        "score_kind": "A",
+        "wall_s": 8.4306,
+        "root_fp": "fa4e568313bde9ea1b50d2a8fbdcea5ce3a9fac15b1efbccf48dafc1e1fad867"
+      },
+      "status": "OK",
+      "regret_vs_prod": 1.0
+    },
+    {
+      "seed": 1104,
+      "depth": 4,
+      "beam": 1,
+      "start_day": 8,
+      "best_score": 2143.0,
+      "best_sequence": [
+        "prod",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": 1603.0,
+      "stats": {
+        "nodes": 20,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 1,
+        "score_kind": "A",
+        "wall_s": 6.1512,
+        "root_fp": "7c9d9d52dc4670c68e38257a6bbf2480b7f8c759bac5e2f55780eb16646c7911"
+      },
+      "status": "OK",
+      "regret_vs_prod": 540.0
+    },
+    {
+      "seed": 1104,
+      "depth": 4,
+      "beam": 2,
+      "start_day": 8,
+      "best_score": 2143.0,
+      "best_sequence": [
+        "prod",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": 1603.0,
+      "stats": {
+        "nodes": 45,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 2,
+        "score_kind": "A",
+        "wall_s": 15.295,
+        "root_fp": "6c9c674dcc64a78160217e40a58f48cd4394955e5e67546aba7382c27c2ff8f6"
+      },
+      "status": "OK",
+      "regret_vs_prod": 540.0
+    },
+    {
+      "seed": 1104,
+      "depth": 4,
+      "beam": 4,
+      "start_day": 8,
+      "best_score": 2143.0,
+      "best_sequence": [
+        "prod",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": 1603.0,
+      "stats": {
+        "nodes": 75,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 4,
+        "score_kind": "A",
+        "wall_s": 25.9002,
+        "root_fp": "81cfc7f1f74f269773fe322b5694aa6ebee331e449f32497dc3529267057b2b7"
+      },
+      "status": "OK",
+      "regret_vs_prod": 540.0
+    },
+    {
+      "seed": 1104,
+      "depth": 4,
+      "beam": 8,
+      "start_day": 8,
+      "best_score": 2144.0,
+      "best_sequence": [
+        "hold_cash",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": null,
+      "stats": {
+        "nodes": 120,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 8,
+        "score_kind": "A",
+        "wall_s": 42.8461,
+        "root_fp": "17668e8c3ab0f0f3fff6599f5bf7c171d1966da0c92b713de5677c15bddc46bd"
+      },
+      "status": "OK"
+    },
+    {
+      "seed": 1105,
+      "depth": 1,
+      "beam": 1,
+      "start_day": 8,
+      "best_score": -1179.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -1179.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 1,
+        "score_kind": "A",
+        "wall_s": 1.2353,
+        "root_fp": "6af67eb069f3f28d1c37f11e4cf8c64cbb54370e24b407d8dbb908fca7d3b0e3"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1105,
+      "depth": 1,
+      "beam": 2,
+      "start_day": 8,
+      "best_score": -1179.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -1179.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 2,
+        "score_kind": "A",
+        "wall_s": 1.1862,
+        "root_fp": "2451f1a73fa97f72bce6f8f4a75818a743d0e0b719fbff9ce20c9bab3d5121f7"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1105,
+      "depth": 1,
+      "beam": 4,
+      "start_day": 8,
+      "best_score": -1179.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -1179.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 4,
+        "score_kind": "A",
+        "wall_s": 1.2481,
+        "root_fp": "e08cbba33417fe711808719cb9c41e6438818dc8655c090aa4d71406f9b43fb8"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1105,
+      "depth": 1,
+      "beam": 8,
+      "start_day": 8,
+      "best_score": -1179.0,
+      "best_sequence": [
+        "prod"
+      ],
+      "prod_score": -1179.0,
+      "stats": {
+        "nodes": 5,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 1,
+        "beam": 8,
+        "score_kind": "A",
+        "wall_s": 1.2338,
+        "root_fp": "6c0aab5bc64f6ca80767fd41d2d36896a6f719773b959b2489b379544436ac64"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1105,
+      "depth": 2,
+      "beam": 1,
+      "start_day": 8,
+      "best_score": -1132.0,
+      "best_sequence": [
+        "prod",
+        "prod"
+      ],
+      "prod_score": -1132.0,
+      "stats": {
+        "nodes": 10,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 1,
+        "score_kind": "A",
+        "wall_s": 2.5657,
+        "root_fp": "3d414e9d61611798f749db133eb5b3d2d88a04e2effedfc91e8aece4bce854ad"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1105,
+      "depth": 2,
+      "beam": 2,
+      "start_day": 8,
+      "best_score": -1132.0,
+      "best_sequence": [
+        "prod",
+        "prod"
+      ],
+      "prod_score": -1132.0,
+      "stats": {
+        "nodes": 15,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 2,
+        "score_kind": "A",
+        "wall_s": 3.9371,
+        "root_fp": "61cc198c432871ab3da99e2b4588c0a2ee7b260bea3d3dcb261208f9f8607857"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1105,
+      "depth": 2,
+      "beam": 4,
+      "start_day": 8,
+      "best_score": -1132.0,
+      "best_sequence": [
+        "prod",
+        "prod"
+      ],
+      "prod_score": -1132.0,
+      "stats": {
+        "nodes": 25,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 4,
+        "score_kind": "A",
+        "wall_s": 7.3023,
+        "root_fp": "cbc651394c2cc586c97ef0c386baaa2f35f36a74384591243e71253791984438"
+      },
+      "status": "OK",
+      "regret_vs_prod": 0.0
+    },
+    {
+      "seed": 1105,
+      "depth": 2,
+      "beam": 8,
+      "start_day": 8,
+      "best_score": -1131.0,
+      "best_sequence": [
+        "hold_cash",
+        "prod"
+      ],
+      "prod_score": -1132.0,
+      "stats": {
+        "nodes": 30,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 2,
+        "beam": 8,
+        "score_kind": "A",
+        "wall_s": 8.4142,
+        "root_fp": "0fb3592bd4459dbf1d742fddf4d52b18dc8491515326e1ec826c659924a11f05"
+      },
+      "status": "OK",
+      "regret_vs_prod": 1.0
+    },
+    {
+      "seed": 1105,
+      "depth": 4,
+      "beam": 1,
+      "start_day": 8,
+      "best_score": 1971.0,
+      "best_sequence": [
+        "prod",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": 1431.0,
+      "stats": {
+        "nodes": 20,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 1,
+        "score_kind": "A",
+        "wall_s": 6.2072,
+        "root_fp": "1931cdf91b4c2cfb416bd2b8057b207213eee06b291d4bf55c3eb4f9bf5ad995"
+      },
+      "status": "OK",
+      "regret_vs_prod": 540.0
+    },
+    {
+      "seed": 1105,
+      "depth": 4,
+      "beam": 2,
+      "start_day": 8,
+      "best_score": 1971.0,
+      "best_sequence": [
+        "prod",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": 1431.0,
+      "stats": {
+        "nodes": 45,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 2,
+        "score_kind": "A",
+        "wall_s": 15.0398,
+        "root_fp": "508219fecb14b471c84b32ffdf086e306b5e5839d24e825f36c6e98fe1e490af"
+      },
+      "status": "OK",
+      "regret_vs_prod": 540.0
+    },
+    {
+      "seed": 1105,
+      "depth": 4,
+      "beam": 4,
+      "start_day": 8,
+      "best_score": 1971.0,
+      "best_sequence": [
+        "prod",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": 1431.0,
+      "stats": {
+        "nodes": 75,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 4,
+        "score_kind": "A",
+        "wall_s": 26.8496,
+        "root_fp": "83bceda48f3a796582880472999bd9ee523adc76f474e96a9ef09e0ae7892ec8"
+      },
+      "status": "OK",
+      "regret_vs_prod": 540.0
+    },
+    {
+      "seed": 1105,
+      "depth": 4,
+      "beam": 8,
+      "start_day": 8,
+      "best_score": 1972.0,
+      "best_sequence": [
+        "hold_cash",
+        "prod",
+        "prod",
+        "wheat_push"
+      ],
+      "prod_score": null,
+      "stats": {
+        "nodes": 120,
+        "cache_hits": 0,
+        "pruned": 0,
+        "depth": 4,
+        "beam": 8,
+        "score_kind": "A",
+        "wall_s": 44.5816,
+        "root_fp": "5e155085134f59cc7d78f7b76a948a63d7ec5a354251a32d24a254c3752b5237"
+      },
+      "status": "OK"
+    }
+  ]
+}
