@@ -1,0 +1,39 @@
+{
+  "experiment_id": "ENGINE-STATE-ATLAS-001",
+  "split": "scale_1k",
+  "n": 1000,
+  "expected": 1000,
+  "horizon_vs_terminal": {
+    "1": {
+      "n": 1000,
+      "spearman_vs_terminal": 0.8026071428571427,
+      "kendall_vs_terminal": 0.7193333333333334,
+      "top1_accuracy": 0.937,
+      "mean_continue_regret": 86.436
+    },
+    "2": {
+      "n": 1000,
+      "spearman_vs_terminal": 0.8554642857142857,
+      "kendall_vs_terminal": 0.8145714285714285,
+      "top1_accuracy": 0.91,
+      "mean_continue_regret": 91.636
+    },
+    "4": {
+      "n": 1000,
+      "spearman_vs_terminal": 0.9235714285714285,
+      "kendall_vs_terminal": 0.9179047619047619,
+      "top1_accuracy": 0.907,
+      "mean_continue_regret": 101.075
+    },
+    "8": {
+      "n": 1000,
+      "spearman_vs_terminal": 0.9435357142857143,
+      "kendall_vs_terminal": 0.9385714285714285,
+      "top1_accuracy": 0.939,
+      "mean_continue_regret": 121.779
+    }
+  },
+  "elapsed_s": 4007.805,
+  "engine_sha": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf",
+  "note": "No student trained. Rank correlations are atlas evidence only."
+}

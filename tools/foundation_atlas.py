@@ -326,8 +326,21 @@ def main():
     out = os.path.join(RESULTS, "%s.json" % args.split)
     jobs = plan_jobs(seeds, args.limit)
     prior = load_jsonl(jsonl)
-    done = {r.get("key") for r in prior}
-    rows = list(prior)
+    by_key = {}
+    for rec in prior:
+        key = rec.get("key")
+        if key:
+            by_key[key] = rec
+    if len(prior) != len(by_key):
+        tmp = jsonl + ".dedupe"
+        if os.path.isfile(tmp):
+            os.remove(tmp)
+        for rec in by_key.values():
+            append_jsonl(tmp, rec)
+        os.replace(tmp, jsonl)
+        print("deduped jsonl %d -> %d unique keys" % (len(prior), len(by_key)), flush=True)
+    done = set(by_key)
+    rows = list(by_key.values())
     hb = Heartbeat(status, "ENGINE-STATE-ATLAS-001", len(jobs), jsonl=jsonl,
                    extra={"split": args.split, "watch_cmd": "python tools/championship_status.py %s" % status})
     hb.tick(len(rows), state="running")
@@ -375,7 +388,7 @@ def main():
         ram = None
         if proc is not None:
             ram = round(proc.memory_info().rss / (1024 * 1024), 1)
-        hb.tick(len(rows), last=key, ram_mb=ram, cpu_count=os.cpu_count())
+        hb.tick(len(done), last=key, ram_mb=ram, cpu_count=os.cpu_count())
         print("atlas %s margin_term_continue=%s" % (
             key, labels["continue"]["terminal"]["game_margin"],
         ), flush=True)

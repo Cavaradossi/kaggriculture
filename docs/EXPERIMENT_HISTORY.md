@@ -9,6 +9,15 @@
 > 当前决策与下一步只看 `RESEARCH.md`；实施契约只看 `BLUEPRINT.md`；本文不得作为线上晋级授权。
 > 2026-08-14 迁移时保留原 §15/§16 编号，便于旧代码注释、提交记录和 Git 历史继续定位。
 
+## 2026-08-17 Foundation oracles v1（ENGINE-STATE-ATLAS / MARKET-GAME-DP / SCHEDULING-ORACLE）
+
+- 范围：`exp/win/foundation-oracles-v1`，与线上 submission、public score、replay catalog 和 P3 lookup 解耦。不改 `strategy.json`，不上传，不训 student。
+- Lane A `ENGINE-STATE-ATLAS-001`：七个 scripted generator 在 seed 2000 上 action-hash+现金轨迹互异。smoke n=100 与 scale_1k n=1000 均 0 crash。1/2/4/8 日 option 排序相对终局：Spearman `0.80/0.86/0.92/0.94`，top-1 `0.937/0.910/0.907/0.939`。分层后 `early_sell` 1 日 top-1 仅 `0.569`（n=144），其余生成器 `0.993–1.0`；`animal_heavy` 现金恒为 7。pooled 相关来自弱开环 macro，不是 production teacher。10k 未跑。
+- Lane B `MARKET-GAME-DP-001`：pinned engine 微场景通过（买/卖报价路径、空 SELL≡PASS、lockstep、订单帽 10、现金截断、town consume、未售库存不计终局奖励）。随后的 12 日单品 WHEAT DP（5408 状态）是简化模型：glut 桶 robust withhold，`I0` 附近 front-run。未接入 production。
+- Lane C `SCHEDULING-ORACLE-001`：10 个手写微场景 + 10000 随机小实例。BFS≡A*（0 mismatch）。Hungarian 对 rank 加权代价最优，对纯 Manhattan 随机集 mean gap `0.957`、4025/10010 正 gap；手写例 Manhattan gap 全 0。赋值 oracle 不编码障碍合法性（`target_invalidation` BFS 不可达仍被 Manhattan 指派）。未接入 production。
+- 实现失败（不当成算法家族结论）：`crop_heavy`/`withhold` 曾因 HARVEST 抢先而轨迹碰撞，已修；双进程写 scale_1k 造成 282 重复 key，去重后续跑至 1000。
+- 决策：资产可复用；禁止蒸馏。下一实验必须换状态分布或把调度代价对齐生产 `task_cost`（rank+障碍+deadline）。证据：`src/agent/experiments/results/foundation/decision.json`。
+
 ## 2026-08-15 P2 基座：day-option-compiler-001
 
 - 假设：在接入线上策略前，先用一个离线 day-boundary option compiler 表达土地、生产、现金 reserve 与终局清算的 coupled option，并用显式 transition 检查引擎约束。

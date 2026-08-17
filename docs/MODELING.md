@@ -904,8 +904,9 @@ shed 损失和胜负区间共同判断。由于对手抽样、在线更新和重
 
 本附录只比较方法的适用范围，不记录当前 production 落地状态或研究优先级；两者分别见代码/`BLUEPRINT.md` 和 `RESEARCH.md`。
 
-- **动态规划 / 滚动时域**：适合日级 cohort、现金和 `latest_commitment_day`，状态压缩为余额区间、各品库存桶、土地/动物数和剩余日；精确 DP 只做离线 oracle，线上使用截断 beam 或缓存的 2–5 天滚动修正。原始地图与两方私有库存直接入状态会爆炸，不可行。
-- **图论**：单位到任务的路径是带障碍最短路；多单位到浇水/收获/喂养任务可表示为二分匹配或最小费用流。它能处理重复目标和局部 deadline，但单回合匹配不自动解决跨回合任务连续性。
+- **动态规划 / 滚动时域**：适合日级 cohort、现金和 `latest_commitment_day`，状态压缩为余额区间、各品库存桶、土地/动物数和剩余日；精确 DP 只做离线 oracle，线上使用截断 beam 或缓存的 2–5 天滚动修正。原始地图与两方私有库存直接入状态会爆炸，不可行。`MARKET-GAME-DP-001` 只证明 pinned engine 的买卖/lockstep/订单帽/现金/town/终局未售=0，以及一个单品 WHEAT 有限期简化 DP 的 front-run/withhold 分界；该 lookup 不是引擎最优，也不是生产卖出策略。
+- **图论**：单位到任务的路径是带障碍最短路；多单位到浇水/收获/喂养任务可表示为二分匹配或最小费用流。它能处理重复目标和局部 deadline，但单回合匹配不自动解决跨回合任务连续性。`SCHEDULING-ORACLE-001` 上 BFS≡A*；Hungarian 对生产 `task_cost`（含 rank 尺度）最优，不等于对纯 Manhattan 最优。不得把随机网格上的 Manhattan gap 写成 Hungarian 家族失败。
+- **状态 atlas / 短视野价值**：`ENGINE-STATE-ATLAS-001` 在 scripted generator 上 1k 状态显示 pooled 1–8 日 option 排序与终局相关，但 `early_sell` 分层后 1 日 top-1 仅约 0.57。短视野教师必须按生成器/清算姿态分层；不得把 pooled Spearman 直接蒸馏进 production。
 - **网络流 / 时间扩展网络**：可把 hand-hour、shed 入库、市场订单槽和任务 deadline 表为容量边，离线检验一个生产计划是否真的可执行；完整 720 层网络不进热路径，可按日滚动或只在事件触发时解小窗口。
 - **整数规划 / CP-SAT**：适合离线生成 5–10 个 archetype、联立土地/动物/cohort/hand；非线性价格先离散为分段边际收益。它用于生产候选和反例，不在线求整局。
 - **模拟退火 / 禁忌搜索**：适合离线调整布局、cohort 和参数组合，尤其当离散价格、weed 和路线让目标非凸时；必须用冻结 seed 与 incumbent/challenger 评测防止过拟合。模拟退火可作为网格搜索之后的局部邻域优化。

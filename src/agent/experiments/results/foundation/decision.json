@@ -1,13 +1,12 @@
 {
   "campaign": "foundation-oracles-v1",
   "branch": "exp/win/foundation-oracles-v1",
+  "recorded_at": "2026-08-17T13:15:00Z",
   "engine_sha": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf",
   "kaggle_environments": "1.32.6",
   "wired_to_production": false,
   "student_trained": false,
   "kaggle_upload": false,
-  "leaderboard_queried": false,
-  "replay_read": false,
   "engine_proven_facts": [
     "BUY quotes at inventory-1; SELL quotes at current inventory (WHEAT at I0: sell 25, buy 26).",
     "Empty SELL is a no-op versus PASS after the same town tick; step-0 town-center consume still decrements WHEAT by 1.",
@@ -17,34 +16,46 @@
     "Cash truncates unit-wise: BUY_SEED MELON 1000 from 3000 cash buys 37 seeds, leftover 40.",
     "Town center consumes each 24-step day.",
     "Unsold shed inventory is not added to terminal reward; reward equals cash.",
-    "Seven named generators are action-hash and cash-path distinct on seed 2000 after crop_heavy was fixed to SELL from shed while standing on a plant."
+    "Seven named generators are action-hash and cash-path distinct on seed 2000 after crop_heavy was fixed to SELL from shed while standing on a plant.",
+    "Atlas scale_1k: 1000/1000 unique keys, 0 crash, engine hash match."
   ],
   "simplified_model_conclusions": [
     "1-product 12-day WHEAT DP (5408 states, 0.18s): robust policy withholds in high market-inventory buckets and front-runs at I0 when own inventory is positive.",
     "Fixed early-sell is a poor robust policy when the book is already glutted (robust q=0).",
     "Fixed late-sell is a poor robust policy at I0 (robust sells min(own, liq_cap)).",
-    "Scheduling: BFS and A* path costs agree on all 10010 instances. Hungarian kernel is optimal for rank-scaled cost, not unweighted Manhattan; mean Manhattan gap vs exact assignment is 0.957, 4025/10010 positive-gap instances. That is a cost-function mismatch, not a proof that Hungarian assignment is broken."
+    "Scheduling: BFS and A* path costs agree on all 10010 instances. Hungarian kernel is optimal for rank-scaled cost, not unweighted Manhattan; mean Manhattan gap vs exact assignment is 0.957, 4025/10010 random instances positive-gap. That is a cost-function mismatch, not a proof that Hungarian assignment is broken.",
+    "Hand micros: 10/10 Hungarian Manhattan gap 0. Assignment oracle uses Manhattan and does not encode obstacle legality; target_invalidation is unreachable by BFS but still assigned by Manhattan."
   ],
   "provisional_hypotheses": [
-    "On this scripted generator family, 1-day option ranking already correlates with terminal ranking (smoke n=100 Spearman 0.82, top-1 0.97). This likely reflects weak, nearly open-loop macros, not a general short-horizon sufficiency result.",
-    "Cash and land/crew features separate generators; animal_heavy cash is degenerate (~7) so those states are not a diverse atlas of farm economies.",
-    "Scaling 1k/10k is required before claiming horizon predictive-power curves are stable."
+    "Pooled 1k Spearman vs terminal is 0.80/0.86/0.92/0.94 at 1/2/4/8 days. This is not a general short-horizon sufficiency result.",
+    "early_sell is the only generator with 1-day top-1 accuracy materially below 1 (0.569, n=144). Other generators are 0.993–1.0 because their macros barely move terminal margin.",
+    "animal_heavy cash is degenerate (mean 7.0, sd 0). Those states are not a diverse farm-economy atlas.",
+    "Atlas 10k is allowed by prereg after 1k but not required: pooled rank curves already stable smoke→1k; remaining value is generator-stratified coverage, not a student."
   ],
   "implementation_failures": [
     "First crop_heavy/withhold pair collided because SELL was unreachable while yield_units>0 blocked the sell branch. Fixed; not a generator-family impossibility.",
     "Naive empty-SELL inventory equality failed because it ignored same-step town consume. Test was wrong, engine was consistent.",
-    "Worker 2/4/6 bench used tiny CPU jobs; 6 workers won on jobs/s but does not measure atlas env.step RAM. Atlas smoke ran 1 process, ~0.17 jobs/s, 571s/100 states."
+    "Worker 2/4/6 bench used tiny CPU jobs; 6 workers won on jobs/s but does not measure atlas env.step RAM.",
+    "Two concurrent scale_1k writers duplicated 282 keys; process later died with status left running. Dedupe+resume recovered 292 unique then finished 1000.",
+    "Heartbeat.tick used row count not unique keys until the resume patch."
   ],
   "reusable_assets": [
     "tools/foundation_generators.py",
     "tools/foundation_atlas.py plus gitignored replay/foundation_atlas snapshots",
+    "src/agent/experiments/results/foundation/atlas/scale_1k.json",
     "tools/foundation_market_dp.py and results/foundation/market_dp/dp_lookup.json",
-    "tools/foundation_scheduling.py exact/BFS/A* benchmark",
+    "tools/foundation_scheduling.py and results/foundation/scheduling/summary.json",
     "prereg foundation_*.json seed blocks 2000+"
   ],
-  "next_student_or_production": "No. Do not distill a student. Do not wire DP or exact scheduler into production. Wait for atlas scale_1k (running) before a production-facing experiment. A later experiment is warranted only if 1k/10k still show a horizon where short ranks fail terminal ranks on diverse cash/land states, or if Hungarian Manhattan gap concentrates on a production-like task graph (deadlines + obstacles), not random grids.",
+  "horizon_vs_terminal_scale_1k": {
+    "1": {"spearman": 0.8026, "kendall": 0.7193, "top1": 0.937, "continue_regret": 86.436},
+    "2": {"spearman": 0.8555, "kendall": 0.8146, "top1": 0.910, "continue_regret": 91.636},
+    "4": {"spearman": 0.9236, "kendall": 0.9179, "top1": 0.907, "continue_regret": 101.075},
+    "8": {"spearman": 0.9435, "kendall": 0.9386, "top1": 0.939, "continue_regret": 121.779}
+  },
+  "next_student_or_production": "No student. No production wiring of DP or exact scheduler. A later production-facing experiment is warranted only for (1) a generator-stratified or production-state atlas where early_sell-like liquidation actually changes terminal ranks, or (2) a time-expanded scheduling benchmark whose cost matches production task_cost (rank + obstacles + deadlines), not unweighted Manhattan on random grids.",
   "lanes": {
-    "A": "smoke_100 complete; scale_1k started after smoke pass; 10k gated",
+    "A": "smoke_100 and scale_1k complete; 10k not started",
     "B": "micro_pass; DP asset written; not wired",
     "C": "hand+10000 random complete"
   }
