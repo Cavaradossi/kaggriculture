@@ -910,12 +910,14 @@ shed 损失和胜负区间共同判断。由于对手抽样、在线更新和重
 - **整数规划 / CP-SAT**：适合离线生成 5–10 个 archetype、联立土地/动物/cohort/hand；非线性价格先离散为分段边际收益。它用于生产候选和反例，不在线求整局。
 - **模拟退火 / 禁忌搜索**：适合离线调整布局、cohort 和参数组合，尤其当离散价格、weed 和路线让目标非凸时；必须用冻结 seed 与 incumbent/challenger 评测防止过拟合。模拟退火可作为网格搜索之后的局部邻域优化。
 - **蚁群算法**：原则上可用于多单位巡回路线，但本题地图很小、任务持续变化、且最短路加最小费用匹配有更强的可解释性和确定性；除非基准显示经典图算法成为瓶颈，否则不采用。
+- **监督式表格学习**：CART、梯度提升树和小型 MLP 适合从结构化状态预测 terminal value、option value/ranking、未来供给区间或搜索 residual。训练标签优先来自 pinned engine 的反事实 rollout 或已证明 oracle gap 的教师；replay 动作相似度和高 fidelity 本身不构成价值标签。线上优先消费可审计的纯 Python 小树、规则表或定点参数，并保留分布外回退。
+- **潜变量学习**：混合模型 EM 可离线估计对手 archetype，HMM/Baum-Welch 可估计局内阶段或供给 regime；潜变量只表示对公开轨迹的一种压缩，不自动等同真实策略类型。必须报告可辨识性、BIC/稳定性、walk-forward 覆盖和 posterior 校准，再由独立闭环 consumer 实验检验是否有决策价值。
 - **RL**：学习 terminal value、OR baseline residual 或 opponent supply prediction；不从原始动作空间端到端起步。
 - **PSRO**：仅在稳定策略池和充足算力下用于离线鲁棒性，不声称求得完整 POSG Nash equilibrium。
 - **对偶**：LP relaxation 的影子价值可用于动作、土地、shed、wheat 和 deadline 排序；整数、非凸市场和非平稳对手使 KKT 只适用于凸化子问题。
 - **Stackelberg/MPEC**：仅用于离线小规模分析。
 
-上线顺序为：最短路/匹配 → 小窗口网络流或滚动 DP → 离线 CP-SAT/模拟退火 → terminal-value 学习/PSRO。任何在线方法都必须保留确定性超时、cached plan 和 safety；蚁群、整局 MCTS、端到端 RL 不进入当前 submission 热路径。
+上线顺序不由方法名称固定。通常先建立 engine-aligned oracle 与反事实数据，再比较解析规则、CART/GBDT、小型 MLP、滚动 DP 或搜索 residual；只有离线 ranking/regret 与闭环增量均成立，才导出最小在线 consumer。任何在线方法都必须保留确定性超时、cached plan 和 safety；蚁群、整局 MCTS、在线拟合和端到端 RL 不进入当前 submission 热路径。
 
 ### D.1 Mechanistic Imitation 与离线计划编译
 
@@ -939,3 +941,31 @@ archetype。ONLINE 只执行阶段识别、宏任务查表、Hungarian 分配和
 排行榜可视为多个启发式搜索器共享信息后的群体搜索，但复制和同质化可能使全体停在局部
 最优。保留独立 exploration lane，至少搜索少动物高作物、不同扩地时点、四象限和不同
 市场品类；主流 replay 共识只能生成假设，不能证明全局最优。
+
+### D.2 结构化机器学习与潜变量估计
+
+本题适合机器学习的原因不是动作像自然语言，而是 observation、经济状态和候选宏动作高度
+结构化。可在线消费的输入包括 day/hour、现金、土地、crew、动物、作物 cohort、shed、市场
+库存/价格、对手公开成熟供给和剩余清算期限；输出应优先压缩为 option value/ranking、风险区间
+或少量 macro，而非直接生成原始逐单位动作。
+
+离线监督数据统一区分三类标签：
+
+1. `behavior_label`：replay 或 agent 实际采取的动作，只能学习行为分布；
+2. `counterfactual_label`：同一 engine state 下不同 option 的 rollout value、ranking 与 regret；
+3. `outcome_label`：完整闭环的终局 margin、W/D/L 与风险统计。
+
+策略学习的主要证据必须来自后两类。推荐先比较多数表、CART、GBDT 与小型 MLP；评价指标至少
+包含独立 split 上的 rank correlation、top-option regret、校准误差、分布外 fallback 率和闭环
+paired improvement。分类准确率、teacher fidelity 或训练损失不能单独授权上线。训练/验证/holdout
+按 seed、状态生成器、对手类型和时间来源分组，避免同一 episode 的相邻状态跨 split 泄漏。
+
+EM/HMM 的研究对象是不可直接观测但可能影响决策的对手 archetype、供给 regime 或局内阶段。
+输入仅使用 ONLINE 可观测特征；完整环境、对手私有库存和搜索 value 必须标为
+`PRIVILEGED_TEACHER_ONLY`。离线模型需验证不同初始化的一致性、cluster collapse、时间批次混淆、
+posterior 覆盖与预测区间宽度。即使潜变量稳定，也只能先作为 forecast/market/commitment consumer
+的输入；必须通过默认 OFF 的闭环消融，不能把聚类可视化直接解释成因果策略类型。
+
+深度模型不被原则排除，但需与结构化基线同场比较。只有当数据量、状态交互和表格模型的独立
+验证误差显示明确容量瓶颈时，才升级到更深网络；GPU 空闲或模型更复杂不是采用依据。所有 student
+必须支持固定版本、内容哈希、输入 schema、确定性推理、超时/异常回退和无需在线依赖的提交导出。

@@ -71,10 +71,14 @@ Replay 能说明某种行为曾与高分共同出现，不能证明该行为具�
 
 - 线上 1 秒限制适合轻量状态机、规则树、查表和有硬超时的短 horizon 规划。
 - 学习可以放在线下：对手供给区间、terminal value、option selection 或策略蒸馏；线上只消费小模型。
+- 结构化状态与离散 macro 适合先用 CART/GBDT 建 option value/ranking 基线；模型应学习 engine rollout 的反事实 value 或 regret，而不是只拟合 replay 动作。
+- EM 混合模型可估计对手 archetype，HMM/Baum-Welch 可估计局内 phase/regime；聚类稳定性、可辨识性和 walk-forward 校准通过后，posterior 才能作为对手预测或市场 consumer 的输入。
+- 完整 env、对手私有库存和搜索 value 属于 privileged teacher feature，不能泄漏给在线 student；训练数据必须按 episode/seed/生成器/时间分组切分。
 - 蒸馏前必须证明教师相对 production control 有独立闭环增益。模仿动作只能学行为分布，不能自动获得价值标签。
-- 可检验子问题：教师 oracle gap、蒸馏 fidelity、蒸馏后闭环价值、分布外 fallback。
+- 可检验子问题：教师 oracle gap、terminal ranking/regret、蒸馏 fidelity、EM/HMM posterior 校准、蒸馏后闭环价值、分布外 fallback。
 
-端到端 RL 不是原则上错误，但在模拟吞吐、动作空间和剩余赛期不足时机会成本很高。
+多数表、CART、GBDT、小型 MLP 和深度模型应按独立价值与成本比较，不按复杂度预设胜负。端到端
+RL 不是原则上错误，但在模拟吞吐、动作空间和剩余赛期不足时机会成本很高。
 
 ## 9. ACM-ICPC/IOI 算法视角：精确子问题与复杂度
 
@@ -132,5 +136,7 @@ Replay 能说明某种行为曾与高分共同出现，不能证明该行为具�
 | 对手供给 | 区间状态估计/分类 | 覆盖率、宽度、错误预测压力测试 |
 | 终局清算 | deadline inventory liquidation | 可搬运、可入仓、可下单量精确 |
 | 策略蒸馏 | imitation + policy evaluation | 教师有 oracle gap，学生闭环复现 |
+| Terminal/option value | CART/GBDT/小型 MLP | 独立生成器上的排序、regret、校准与 OOD fallback |
+| 对手 archetype/phase | EM mixture / HMM | 初始化稳定性、BIC/时序验证、posterior 覆盖与闭环 consumer 增益 |
 
 优先级不在本文固定。研究负责人根据 `RESEARCH.md` 当前证据、剩余时间和实验成本选择下一题。

@@ -298,6 +298,32 @@ tests/
 - `SUBMIT_CHECKLIST`：BUILD_ID 打印 / `TESTING.md` 提交强制集通过 / 边界扫描通过 / 720 满 / 0 Error / 终局可清算 / 已知回归已记录。
 - 不可变竞赛事实仅一行备注（Join 09-23 前 / Submit 09-30）；**不写开发排期**。
 
+### 11.1 离线机器学习资产契约
+
+机器学习是离线研究能力，不是新的在线框架。首批允许的任务为 terminal/option value、
+option ranking、对手供给区间和潜在 archetype/phase；直接从 replay 模仿原始动作不得宣称获得
+反事实价值。数据、训练器和模型导出均位于 `tools/` 或 `src/agent/experiments/`，只有通过独立
+闭环门禁的最小 consumer 才能进入 `src/agent/`。
+
+每个数据集 manifest 必须记录：engine 版本与哈希、状态生成器、对手、seed/episode/day/seat、
+特征 schema、`ONLINE_OBSERVABLE`/`PRIVILEGED_TEACHER_ONLY` 标记、label provenance、split group、
+生成代码 commit 与内容哈希。相同 episode 的相邻状态必须位于同一 split；replay 按采集时间做
+walk-forward，engine rollout 按 seed、生成器和对手分组，禁止逐行随机切分造成泄漏。
+
+训练基线顺序为多数表/常量预测器 -> CART/规则树 -> GBDT -> 小型 MLP；EM/HMM 仅用于潜变量
+估计。晋级比较使用独立 split 的 rank correlation、option regret、校准、OOD fallback 和闭环
+paired improvement，不能只看 accuracy、fidelity 或 loss。模型选择完成前 holdout 保持封印；
+超参数、early stop、树深和 cluster 数属于训练选择，必须只消费 train/validation。
+
+提交内模型必须导出为有 schema 版本和内容哈希的纯 Python 小树、查表或固定参数，不依赖
+sklearn/LightGBM/PyTorch，不在线训练、不访问网络/磁盘。consumer 默认 OFF，遇到缺失特征、
+未知 category、低置信度、schema/hash 不匹配或预算不足时回退 production。BUILD_ID 必须覆盖模型
+artifact；`package.py` 必须校验大小、导入边界和无 dev-only 依赖。
+
+ML readiness 分四级：`DATA_ONLY`（数据可复现）-> `MODEL_VALIDATED`（独立 ranking/regret 有效）
+-> `CLOSED_LOOP_PASS`（consumer 配对门禁通过）-> `PRODUCTION_READY`（性能、包与安全全过）。
+EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDATED`，不得跳级。
+
 ## 12. 显式"不做"清单
 
 1. 不建 API / 文档站 / dashboard。
@@ -338,6 +364,7 @@ tests/
 | E3–E5 生产 | active | 三象限 mixed-herd + Hungarian 为稳定锚；distilled-v1 线上仍未证明优于 `55475353` |
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
+| 离线 ML | contract-only | 已定义数据、训练、导出与晋级契约；尚无模型因该契约自动获得 production 授权 |
 | 研究治理 | ready | 当前问题、假设、实验协议见 `RESEARCH.md`；历史明细见 `EXPERIMENT_HISTORY.md` |
 
 提交前执行 `SUBMIT_CHECKLIST.md` 与 `TESTING.md` 的完整契约。旧 P0 清单、E5 option 施工过程、回放复盘和 P0–P11 搜索记录已原样迁入 `EXPERIMENT_HISTORY.md §15–§16`。
