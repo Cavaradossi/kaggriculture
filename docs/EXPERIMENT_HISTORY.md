@@ -9,14 +9,11 @@
 > 当前决策与下一步只看 `RESEARCH.md`；实施契约只看 `BLUEPRINT.md`；本文不得作为线上晋级授权。
 > 2026-08-14 迁移时保留原 §15/§16 编号，便于旧代码注释、提交记录和 Git 历史继续定位。
 
-## 2026-08-17 Foundation oracles v1（ENGINE-STATE-ATLAS / MARKET-GAME-DP / SCHEDULING-ORACLE）
+## 2026-08-17 P3 lookup、P5 daily beam 与 foundation oracles
 
-- 范围：`exp/win/foundation-oracles-v1`，与线上 submission、public score、replay catalog 和 P3 lookup 解耦。不改 `strategy.json`，不上传，不训 student。
-- Lane A `ENGINE-STATE-ATLAS-001`：七个 scripted generator 在 seed 2000 上 action-hash+现金轨迹互异。smoke n=100 与 scale_1k n=1000 均 0 crash。1/2/4/8 日 option 排序相对终局：Spearman `0.80/0.86/0.92/0.94`，top-1 `0.937/0.910/0.907/0.939`。分层后 `early_sell` 1 日 top-1 仅 `0.569`（n=144），其余生成器 `0.993–1.0`；`animal_heavy` 现金恒为 7。pooled 相关来自弱开环 macro，不是 production teacher。10k 未跑。
-- Lane B `MARKET-GAME-DP-001`：pinned engine 微场景通过（买/卖报价路径、空 SELL≡PASS、lockstep、订单帽 10、现金截断、town consume、未售库存不计终局奖励）。随后的 12 日单品 WHEAT DP（5408 状态）是简化模型：glut 桶 robust withhold，`I0` 附近 front-run。未接入 production。
-- Lane C `SCHEDULING-ORACLE-001`：10 个手写微场景 + 10000 随机小实例。BFS≡A*（0 mismatch）。Hungarian 对 rank 加权代价最优，对纯 Manhattan 随机集 mean gap `0.957`、4025/10010 正 gap；手写例 Manhattan gap 全 0。赋值 oracle 不编码障碍合法性（`target_invalidation` BFS 不可达仍被 Manhattan 指派）。未接入 production。
-- 实现失败（不当成算法家族结论）：`crop_heavy`/`withhold` 曾因 HARVEST 抢先而轨迹碰撞，已修；双进程写 scale_1k 造成 282 重复 key，去重后续跑至 1000。
-- 决策：资产可复用；禁止蒸馏。下一实验必须换状态分布或把调度代价对齐生产 `task_cost`（rank+障碍+deadline）。证据：`src/agent/experiments/results/foundation/decision.json`。
+- `CHAMP-P3-CONFIRM`：`sub/2026-08-17-p3-lookup-55575319` -> `2c6ea81`。15-bucket overlay 在 confirm/validation/holdout 三块均相对 production `8W/0L`，mean paired margin 约 `+6437/+6209/+7378`，CVaR 门通过，0 crash；上传为 `55575319`。长期 publicScore 约 `941.5`，显示有限线上改善而非本地 24W/0L 所暗示的架构阶跃。该 port 未合入 `main`。
+- `CHAMP-P5`：`archive/win/p5-daily-beam` -> `7937c59`。micro 通过；4-seed probe 与 4-seed calibration 后停止，三个 terminal evaluator 对未来 margin 的 mean Spearman 约 `-0.025`；720 train 未运行，后续 splits 未读。归档 decision 的 `NO_ORACLE_GAP` 应解释为 `PROBE_REJECTED / TERMINAL_EVALUATOR_NOT_PREDICTIVE`，不关闭 beam/search 家族。
+- `foundation-oracles-v1`：`archive/win/foundation-oracles-v1` -> `580fb62`。Atlas 完成 1k 状态、0 crash，但 pooled correlation 被退化 generator 抬高；市场 engine micros 通过，简化 WHEAT DP 未接生产；路径 benchmark 上 BFS=A* 10,010/10,010，Hungarian gap 来自不同 cost objective。资产由归档 tag 保存，不整体合入约 29k 行派生结果。
 
 ## 2026-08-15 P2 基座：day-option-compiler-001
 

@@ -1,29 +1,117 @@
-# SUBMISSIONS.md
+# Kaggriculture Submission Ledger
 
-Terminology follows `AGENTS.md`: `incumbent` is our frozen reliable promotion/safety anchor; `challenger` has not replaced it; `leaderboard leader` is the timestamped public rank 1; `reference-top` is an external research reference. An `incumbent restore` is the same strategy lineage resubmitted for latest-two safety, not a new candidate. Historical rows are immutable evidence: their legacy bare `champion` labels mean `incumbent` unless a row explicitly refers to the global leaderboard leader or final competition winner. Avoid the ambiguous term `online champion`.
+本文只记录实际上传和基于已审计证据的 artifact 复盘。每个 Kaggle submission 必须有一行；相同策略重复上传仍单列，但复盘只写一次。动态 publicScore 必须带观察时间或标为“最终留存观测”，不能作为跨时间消融。
 
-| 2026-08-16 | 55554071 | sub/2026-08-16-opening-book-off | 5110519 | 1.32.6/fb9215c5 | gzip SHA-256 `e106414b435273c0dba8d41fb1490fcc7e4e0d6684d34cc09863423966a06180` | **OPENING-BOOK-OFF-001 challenger**：唯一变化是生产 `opening_book=false`；E2.B/C/E3 未过 train。对冻结 incumbent `6ad08fe` Wilson train `28/4` ci_low=0.719、val `12/4` ci_low=0.505、holdout `13/3` ci_low=0.570、0 crash；holdout CVaR10 变差记为风险 | BUILD_ID `0.1+5110519.a1b601d8.cf2f1a8d.839e5ecb.d2a3e638`；PACKAGE OK 115.5 KiB / 41 members；pytest `524 passed, 66 deselected`；BOUNDARY OK；smoke720 `[151561, 3000]` DONE/DONE | 上传 `2026-08-16T13:25:04.523000Z`，status PENDING；额度 `numToday=1` `numAllowedNow=4`；latest-2 变为 `{55554071,55519807}`，`55514254` restore 被挤出最近两槽；`55519807` 仍是可用的上一生产包。上传后等待多小时收敛，本轮不再开发或再提交 | **PENDING / WAITING_FOR_CONVERGENCE** |
+## 1. 上传台账
 
+| 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
+|---|---:|---|---|---|---|---|---|
+| 2026-08-17 | `55575319` | `ART-P3-LOOKUP` | challenger | `sub/2026-08-17-p3-lookup-55575319`；`2c6ea81` | 独立包，gzip `8c0b1238…` | publicScore 约 `941.5`，已收敛观察 | `REVIEWED` |
+| 2026-08-17 | `55575310` | `ART-TOP1-CAP2` | incumbent restore | `sub/2026-08-17-incumbent-restore-55575310`；`6ad08fe` | 同策略重建，gzip `f73c52e1…` | publicScore 约 `894.7` | `RESTORE_ONLY` |
+| 2026-08-16 | `55554071` | `ART-OPENING-OFF` | challenger | `sub/2026-08-16-opening-book-off-55554071`；`5110519` | 独立包，gzip `e106414b…` | publicScore 约 `893.3`，已收敛观察 | `REVIEWED` |
+| 2026-08-15 | `55519807` | `ART-TERMINAL-SWEEP` | challenger | `sub/2026-08-15-terminal-sweep-55519807` | 独立策略增量 | publicScore 约 `853.3`（2026-08-17 快照） | `PARTIAL_REVIEW` |
+| 2026-08-14 | `55514254` | `ART-TOP1-CAP2` | incumbent restore | `sub/2026-08-14-incumbent-restore-55514254`；`6ad08fe` | 同策略重建；不是逐字节同包 | publicScore `889.9`（2026-08-15 快照） | `RESTORE_ONLY` |
+| 2026-08-14 | `55498624` | `ART-DISTILLED-V1` | challenger | `sub/2026-08-14-a`；`3382e86` | 独立包 | 轨迹 `1069.6 -> 916.4 -> 926.1` | `REVIEWED` |
+| 2026-08-13 | `55476302` | `ART-TOP1-JOINT` | exact resubmit | `sub/2026-08-13-top1-joint-resubmit-55476302`；`c224927` | 与 `55475042` 原始归档逐字节相同 | publicScore `874.3`（当日快照） | `DUPLICATE_REVIEW` |
+| 2026-08-13 | `55475353` | `ART-TOP1-CAP2` | incumbent | `sub/2026-08-13-top1-cap2-55475353`；`6ad08fe` | 原始策略 lineage | publicScore 后续留存 `931.4` | `REVIEWED` |
+| 2026-08-13 | `55475147` | `ART-CAP1` | restore | `sub/2026-08-13-anchor-restore-55475147`；`970a8b4` | 与 cap1 同代码 lineage | publicScore `832.3`（当日快照） | `RESTORE_ONLY` |
+| 2026-08-13 | `55475042` | `ART-TOP1-JOINT` | challenger | `sub/2026-08-13-top1-joint-55475042`；`c224927` | 原始归档 SHA `b26f939d…` | 早期 5 场 `4W/1L`；publicScore `874.0` | `REVIEWED_WITH_DUPLICATE` |
+| 2026-08-13 | `55471421` | `ART-CAP1` | incumbent/challenger milestone | `sub/2026-08-13-cap1-55471421`；`970a8b4` | 原始 cap1 lineage | publicScore `930.4`（2026-08-13 快照） | `REVIEWED` |
+| 2026-08-12 | `55459330` | `ART-STRA-ACRE` | challenger | `f54f705` | 独立包 | publicScore `826.1`（2026-08-12 快照） | `REVIEWED` |
+| 2026-08-12 | `55455634` | `ART-FERT-PAIR` | challenger | `sub/2026-08-12-c`；`af14b0f` | 独立包 | publicScore `818.3`（当日快照） | `REVIEWED` |
+| 2026-08-12 | `55450941` | `ART-HYBRID-CROP` | challenger | `sub/2026-08-12-b`；`979d146` | 独立包 | publicScore `771.5`（当日快照） | `PARTIAL_REVIEW` |
+| 2026-08-12 | `55448422` | `ART-INCUMBENT-LOCK` | restore/control | `sub/2026-08-12-a`；`0443629` | 独立重建 | publicScore `739.7`（当日快照） | `PARTIAL_REVIEW` |
+| 2026-08-11 | `55422258` | `ART-HERD13` | challenger | `sub/2026-08-11-b`；`bdb5889` | 独立包 | publicScore `663.0`（历史 catalog） | `PARTIAL_REVIEW` |
+| 2026-08-11 | `55413748` | `ART-LIVE-RECOVERY` | challenger | `sub/2026-08-11-a`；`84d490f` | 独立包 | publicScore `616.5`（历史 CLI） | `PARTIAL_REVIEW` |
+| 2026-08-10 | `55405320` | `ART-DIAGNOSTIC` | diagnostic | `sub/2026-08-10-b`；`ce45fd0` | 独立包 | publicScore `477.5`（历史 CLI） | `LEGACY_NO_REVIEW` |
+| 2026-08-10 | `55397849` | `ART-BROKEN-ENTRY` | invalid submission | `sub/2026-08-10-a`；`fbd29c3` | 入口未接线 | 初始 `372.9`，后续 `217.6` | `INCIDENT_REVIEWED` |
 
+缺失可靠 package、replay 或上下文的更早提交不在此补写推断；发现实际上传证据后可增加一行并标 `LEGACY_NO_REVIEW`。
 
-| 2026-08-14 | 55514254 | sub/2026-08-14-champion-restore | 6ad08fe | 1.32.6/fb9215c5 | 9b218091d3a14c31ec526ee37395ac57217afb0521a90c34be1b3a21ce46bee7 | **冻结 champion 安全槽恢复**：从已审计 `6ad08fe` 重建 `55475353` 的三象限 TOP1-CAP2 artifact；不引入当前研究分支的 opening-book 或 SCH-005 变更 | BUILD_ID `0.1+tce47316.07ad3a03.8b39324d.c1660af2.60e63047`；88.9 KiB、41 members、PACKAGE OK、入口 `agent/2`；本次上传 gzip SHA-256 `08e51f49c8fa1044771e914c88407057d80a9cb555762c1c8c67dafa99834b34`；与历史 champion 内容 lineage 共用 `9b218091…` | 仅恢复安全槽，不是 challenger；与 `55475353` 是同策略 / 同 champion lineage。当前研究分支仍保留为离线实验分支，生产默认未因本次恢复而改变；36 public 为 `21W/15L`、mean margin `+5841.8`，市场审计 pre-market shortfall `0`、final sellable units `0` | **COMPLETE / CHAMPION RESTORE**；2026-08-15 CLI public score `889.9`，低于 `55475353=931.4` 不构成策略回退证据，优先解释为 field 变强、匹配池变化或动态 BT 噪声；上传 `2026-08-14T22:03:24.040000Z`；37 episodes captured（36 public + 1 self-play）；latest-2 最近记录 `{55514254,55498624}` |
+## 2. Artifact 复盘格式
 
-| date | kaggle id | tag | git | caps/env | pool hash | 摘要 | 本地指标 | 已知缺口 | 线上状态 |
-|------|-----------|-----|-----|----------|-----------|------|----------|----------|----------|
-| 2026-08-14 | 55498624 | sub/2026-08-14-a | 3382e86 | 1.32.6/fb9215c5 | e93494090f2f5abd97ffa2daf8b6447a7a11bf98d2546ab5778515136ced7a18 | **Distilled v1**：三象限 TOP1-CAP2-001 上仅将 staged crop caps `wheat 40→50`、`melon 20→15`，strawberry 34 不变；其余研究层 OFF | Gate C vs old 40/20/34：24 clusters `17W/0D/7L`，Wilson95 `[0.508,0.851]`，candidate/opp mean=`84894/83825`、min=`32814/32218`，0 crash；线上 BUILD_ID `0.1+t068924b.07ad3a03.8b39324d.c1660af2.edf789dc`；95,253 bytes，PACKAGE OK；`3382e86..e09cdc2` 的 `main.py/src` 无差异 | P10 从 27 个参数组合在 seeds 0–23 选择，Gate C 仍复用 seeds 0–23，存在选择后复验不独立和多重比较风险；42 场 replay 中胜/负为 `23/19`，mean margin `+4359`，与 `55475353` 的 `20/16`、`+4467` 接近；未证明两项 cap 有线上增益 | **COMPLETE / CHALLENGER**；轨迹至少包含 `1069.6→916.4→926.1`，2026-08-14 20:14 CST 为 **926.1**；champion 仍为 `55475353=931.4` |
-| 2026-08-13 | 55471421 | sub/2026-08-13-a | 970a8b4 | 1.32.6/fb9215c5 | 7d69e63b | **cap1 baseline（staged OFF）**：MELON-cut challenger 被拒（INCONCLUSIVE 2/8）后回退纯 cap1；cap1 基线门禁对 af14b0f 判 STRICTLY_BETTER | `cap1_vs_champion_baseline.json`：8/8 独立簇、Wilson[0.676,1.000]、mean 82,787.7/min 48,640、0 crash；PASS seed0 122,441（smoke720 复测一致）；包 87.4 KiB、上传 SHA-256 `18d717aa…` | 首次读取到的 711.8 是尚未收敛的动态快照；不能据此判定 gate/LB 背离。latest-2 已变为 `{55471421, 55459330}`，其中前者为当前锚点 | **COMPLETE**；2026-08-13 10:35 CST `kaggle competitions submissions kaggriculture --format json` 快照 publicScore **930.4**（动态值） |
-| 2026-08-13 | 55475042 | sub/2026-08-13-top1-joint | c224927 | 1.32.6/fb9215c5 | b26f939d82b9a5a2aab1f9b5ff2e4da48501127c842deec7f9e76e54c1be71b0 | **榜首条件联合 challenger**：`YARN_STORE` 驱动 mixed herd + staged LAND_2/3/4 + crew12；spatial/cohort OFF；固定 hash 后 feed pickup batch=2 | 对线上锚点 `55471421`，seeds 3..10 双座位：16 局 `12W/1D/3L`，cluster `7W/0D/1L`，Wilson `[0.529,0.978]`，mean/min `89338.8/47774`，0 crash，`STRICTLY_BETTER`；429 tests，720 smoke `DONE/DONE` | 5 场 public 为 `4W/1L`，mean balance/margin=`105455/+42664`；样本小但明确否定此前“线上回归”误判。长窗口应以同归档重提 `55476302` 为准 | **COMPLETE**；17:51 CST publicScore **874.0** |
-| 2026-08-13 | 55475147 | sub/2026-08-13-anchor-restore | 970a8b4 | 1.32.6/fb9215c5 | 9e21ce155d29009ee835f477272beccc4dfef58d2dde2781b2501445a9ac3364 | **锚点恢复**：因过早把 TOP1-JOINT-001 的分钟级 `752.4` 读数判成收敛而重提 staged OFF cap1；该触发理由已撤回 | 87.4 KiB；PACKAGE OK；归档内 `staged_cap2=false`；与 `55471421` 同代码 lineage | 18 场 public 为 `10W/8L`，mean balance/margin=`81325/+9210`；动态分数显著低于同 lineage 的 `55471421`，再次说明提交实例分数含匹配样本噪声 | **COMPLETE**；17:51 CST publicScore **832.3** |
-| 2026-08-13 | 55475353 | sub/2026-08-13-top1-cap2 | 6ad08fe | 1.32.6/fb9215c5 | 9b218091d3a14c31ec526ee37395ac57217afb0521a90c34be1b3a21ce46bee7 | **TOP1-CAP2-001**：在 TOP1-JOINT-001 上仅移除迟到 LAND_4，最多 3 总象限；mixed herd/crew12 保持 | PASS 5-seed mean/min `142005.8/131569`；对 `55471421` 双座位 16/16 胜、cluster 8/8、Wilson `[0.676,1.000]`、0 crash；smoke720 `131569`；PACKAGE OK | 36 场 public 为 `20W/16L`，mean balance/opponent/margin=`80151/75684/+4467`；全部固定 3 象限，LAND_2 day8、LAND_3 day11/12 | **COMPLETE / CURRENT CHAMPION**；17:51 CST publicScore **909.9** |
-| 2026-08-13 | 55476302 | sub/2026-08-13-top1-joint-resubmit | c224927 | 1.32.6/fb9215c5 | b26f939d82b9a5a2aab1f9b5ff2e4da48501127c842deec7f9e76e54c1be71b0 | **TOP1-JOINT-001 exact resubmit**：与 `55475042` 原始归档逐字节相同；staged ON、`max_paid_land=3`、feed batch2 | 38 场 public 为 `19W/19L`，mean balance/opponent/margin=`76699/74433/+2265`；23/38 买 LAND_4，发生在 day15–24 | 相比三象限版多约 6.8 峰值作物，但 mean balance 低约 3453、margin 低约 2202；迟到 LAND_4 未转化为线上收益 | **COMPLETE**；17:51 CST publicScore **874.3**；今日额度 5/5 |
-| 2026-08-12 | 55459330 | pending tag | f54f705 | 1.32.6/fb9215c5 | 7d69e63b | **STRA-ACRE-001**：在 FERT-PAIR-001 上将一地 STRAWBERRY cap `12→18`；小麦施肥、cap2、priority-over-distance 均已消融否决并保持关闭；补 shed spill 边界证据 | 修复后的 seed-cluster gate 对 `af14b0f`：12 个独立 seed `10/0/2`，score 0.833，Wilson95 `[0.552,0.953]`，24 个镜像局原始 `17/0/7`，mean 80,980、min 48,640、0 crash，`STRICTLY_BETTER`；PASS seed0 122,441；414 tests；BUILD_ID `0.1+f54f705.07ad3a03.8b39324d.c1660af2`；上传包 SHA-256 `442252029250fb07bfc90b14f5bca4b8fe3ef85f4ba2eebdd1d0f34bdd7bf98d` | 当前 window 28 场真实对局全部固定 2 象限/峰值 38–39 作物；胜败自身轨迹近同，production 后半段缺少对手响应和第三象限 cohort | **COMPLETE**；2026-08-12 23:06 CST catalog：15/28 胜，mean/median/min/max=85,194/81,853/46,523/118,563，动态 public score 826.1 |
-| 2026-08-12 | 55455634 | sub/2026-08-12-c | af14b0f | 1.32.6/fb9215c5 | 7d69e63b | **FERT-PAIR-001**：草莓 settle-day WATER+FERTILIZE 配对；crew 10；修复 hire queue/Fibonacci 定价 | 施肥消融 5/5 seed 改善，mean +9,651、worst +6,985；对 55438265 锁版 24/0/0；409 passed；留存归档 `dist/sub-FERT-PAIR-001-af14b0f.tar.gz` SHA-256 `9d69ec80efd5d8eff5c0a0a666859c4b196562aae9b4fd4d77278249645e2898` | 本地锁版仍是旧 55438265，而不是该线上新冠军；线上动态分数不能替代因果消融 | **COMPLETE**；2026-08-12 17:59 CST 查询 public score **818.3**，当前个人最高 |
-| 2026-08-12 | 55450941 | sub/2026-08-12-b | 979d146 | 1.32.6/fb9215c5 | 7d69e63b | **hybrid 作物簇**：cap1/Hungarian/E6 off 不变；名义组合 `25W/15M/12C/8T/12S` 中 CARROT 的 12 是 2-land 值，1-land 稳态实际为 8；提前 STRAWBERRY seed priority，`plant_priority` 仍未被 scheduler 消费 | GATE-ISO-001 对 55438265 锁定版本 24/0/0，Wilson low 0.862；409 passed；PASS seed0 101,457；实际上传 BUILD_ID `0.1+979d146.07ad3a03.6b188456.c1660af2`，包 SHA-256 `fdf8aa2dbd17c1af3dad97b6ed6b936a997851d07506838e39f9c2fcfb454e0a` | 对旧 champion 的确定性自博弈优势不等于对动态 field 的保证；cap2/快速扩群仍未捆绑 | **COMPLETE**；2026-08-12 17:59 CST 查询 public score **771.5** |
-| 2026-08-12 | 55448422 | sub/2026-08-12-a | 0443629 | 1.32.6/fb9215c5 | 7d69e63b | **champion lock**：E6 consumer 回退为 off，恢复 `55438265` Hungarian champion 行为；同批修复 strict win-rate gate、真实 `main.py` smoke 和 submission rotation 额度语义 | 408 passed；真实 agent smoke 79,605 / 698 non-empty actions；BOUNDARY/PERF/PACKAGE 全过；上传包 SHA-256 `7272776c488760b72d02ce2f6dac247b365dd929aba76645c7ad6a07ea972442` | 不是新策略晋级；条件化 cap2 两个候选均因 mean/min 回归被拒绝 | **COMPLETE**；2026-08-12 05:34 UTC API window：21 场真实匹配 12 胜，mean 68,705、min 44,471、全部 2 象限；动态 score 739.7，仍低于 `55438265` 的 780.3，champion 不变 |
-| 2026-08-11 | 55422258 | sub/2026-08-11-b | bdb5889 | 1.32.6/fb9215c5 | 7d69e63b | **动物扩张 5→13 线上验证**：旧 target 约 day16 才到 13，且同回合 snapshot race 偶发超建；该线上包尚未包含本轮 day5–11 加速扩群、严格 structure commitment 和 seed-priority 修复 | 完整 catalog 29 局，其中 28 局真实匹配：12/28 胜，平均余额 66,126；另 1 局 Hoo Woo 自博弈不计胜率；我方 28/28 均为 2 象限 | 后半程峰值作物仍约 35–36；对手在 28 局中的最终象限分布为 1/2/3/4 = 4/8/12/5，说明 production cap=1 与强手常见双扩地存在结构差距 | **COMPLETE**：2026-08-11 catalog 快照 `public_score=663.0`，高于 55413748 的 619.9；动态分数以 Kaggle 实时显示为准 |
-| 2026-08-11 | 55413748 | sub/2026-08-11-a | 84d490f | 1.32.6/fb9215c5 | 7d69e63b | **live recovery candidate**：修复混合 PASTURE 主类型、shed-access 动物饲喂、同格重复动作、WHEAT 永久锁仓、统一 working-capital、真实种植 deadline、day-29 `HARVEST→DROP→SELL` 与无效雇工；BUILD_ID `0.1+84d490f.07ad3a03.6b188456.c1660af2` | 354 passed；BOUNDARY/SMOKE720/PERF/PACKAGE 全过；PASS seed0=76,222；冻结池 24/24 DONE、mean=55,039、min=40,708；71.6 KiB/48；包 SHA-256 `9aa615a5...fa4be4c` | 高分动作池为开放环压力源，不能解释真实胜率；ROUTING-GAP、A4/A5、η、E6 consumer 已在后续版本晋升/复核 | **COMPLETE**：CLI API 于 2026-08-11 显示 public_score=616.5（动态值，以线上为准；上传时间 `2026-08-10 18:19:53 UTC`） |
-| 2026-08-10 | 55405320 | sub/2026-08-10-b | ce45fd0 | 1.32.6/fb9215c5 | 7d69e63b | **诊断提交**：入口已修复；live `1 cow + 4 sheep` fertilizer 融资开局；土地上限 1；纳入 E4 schema-v1 时间线修复、六局回放压力池和价格差分测试，但未把 crop-only E4 winner 覆盖到 live 策略 | 333 passed；BOUNDARY/SMOKE720/PERF/PACKAGE 全过；62.9 KiB/44；包 SHA-256 `89defbfe...a03d` | E4 动物行未进统一 quota；E5 cap=0/1 动态门禁、E6 消融、终局物流和在线匹配 reward A/B 后续已复核 | **COMPLETE**：CLI API 于 2026-08-11 显示 `public_score=477.5`（动态值，以线上为准；上传时间 `2026-08-10 11:42:34 UTC`） |
-| 2026-08-10 | 55397849 | sub/2026-08-10-a | fbd29c3 | 1.32.6/fb9215c5 | — | **【作废：入口未接线，全 720 回合空动作】** WHEAT16+CARROT8+land1（E4 `param_grid` 胜出候选 `WHEAT16+CARROT8+fert0/hands0/seed_cost320/buy_land:1`，`winner_terminal=20914.0 ≥ baseline=13645.0` + E5 `BUY_LAND` live + E6 对手追踪器，观测性挂载）；**本轮将引擎从 1.32.4 重钉至 1.32.6（upstream `1fa13d78`，逐字节一致），重建吸收账本（center_interval=24），接线 INV-004，补 CAP-005/006/INV-002/crop-lifecycle 测试；E4/E5/E6 已基于 1.32.6 重验翻回 `done`** | 266 passed, 720 OK, PACKAGE 39.0 KiB/38 | 见下「已知缺口」 | **COMPLETE / 已作废**：首次记录 `public_score=372.9`，2026-08-10 CLI API 当前返回 `217.6`（疑似赛方重算，动态值以线上为准）。三局 replay（91554731 / 91555655 / 91557526）reward 均恰为 `3000.0`＝初始现金分文未动，对手 54387 / 28266 / 37849。**根因非策略，而是入口绑定顺序，见下「事故复盘 SUB-001」** |
-| （回归基线） | — | baseline/v0.1 | 52d3abe | 1.32.6/fb9215c5 | — | pure-crop 16W+4C | 50 passed（历史，已按 1.32.6 重跑） | 无 | 历史 |
+每个复盘使用以下字段：
 
-> **维护规则**：只在实际上传后增加一行。动态分数必须标明查询时间与收敛状态；同一 artifact 的重提仍单列并共享包哈希。候选研究、事故复盘和历史口径不写在本文件，统一查 `RESEARCH.md` 与 `EXPERIMENT_HISTORY.md`。
+```text
+Artifact ID / submission IDs / source commit
+唯一策略变化
+本地证据
+线上证据与观察窗口
+已知风险或反证
+结论与适用边界
+```
+
+策略相同但重新打包的 restore 共用 Artifact ID，并在上传台账保留各自 gzip hash。只有归档字节相同才标 `exact resubmit`。
+
+## 3. Artifact 复盘
+
+### ART-P3-LOOKUP
+
+- **Submissions/source**：`55575319`；`sub/2026-08-17-p3-lookup-55575319` -> `2c6ea81`。
+- **唯一变化**：在 opening-book-off + terminal-sweep production 上启用 15-bucket `overlay_lookup`。
+- **本地证据**：confirm/validation/holdout 三块均相对 production `8W/0L`，mean paired margin 约 `+6437/+6209/+7378`；CVaR 门通过，0 crash；工具与打包动作端口等价。
+- **线上证据**：长期 publicScore 约 `941.5`，相对同日 restore 有可见但有限改善；人工发现败给长期稳定约 1050 的 `ishu`。
+- **风险**：本地 24W/0L 没有等比例转化为强手层效果，说明 control/opponent 分布外部有效性不足。
+- **结论**：lookup overlay 是真实小增益，不是夺冠级阶跃；port 仍未合入 `main`。
+
+### ART-TOP1-CAP2
+
+- **Submissions/source**：`55475353` 原始 milestone；`55514254`、`55575310` 为同策略 lineage restore；`6ad08fe`。
+- **唯一变化**：TOP1-JOINT 去掉迟到第四象限，保留 mixed herd、crew12 和三象限 cap2。
+- **本地证据**：历史对 cap1 16/16 raw wins、cluster 8/8，0 crash。
+- **线上证据**：原提交留存 publicScore `931.4`；两次 restore 在更晚场强下约 `889.9/894.7`。
+- **结论**：仍是冻结、可恢复 incumbent。restore 分差不能解释成策略变化。
+
+### ART-TOP1-JOINT
+
+- **Submissions/source**：`55475042`、`55476302`；`c224927`；原始归档 SHA `b26f939d…`。
+- **唯一变化**：YARN_STORE mixed herd、staged LAND_2/3/4、crew12、feed pickup batch2。
+- **重复关系**：两次上传使用逐字节相同原始归档；第二次用于纠正第一次未收敛即被挤出的治理错误。
+- **线上证据**：重提 38 场约 `19W/19L`，23/38 买第四象限；多约 6.8 峰值作物但未形成更高 margin。
+- **结论**：第四象限具体实现不如三象限版本；不能把首次 5 场强表现当作收敛结论。
+
+### ART-OPENING-OFF
+
+- **Submission/source**：`55554071`；`5110519`。
+- **唯一变化**：`opening_book=false`。
+- **本地证据**：train `28/4`、validation `12/4`、holdout `13/3`；holdout CVaR10 低于 control。
+- **线上证据**：最终约 `893.3`，与当期启发式家族处于相近 rating 带。
+- **结论**：本地 Wilson 信号存在，但风险门曾失败，线上没有架构阶跃；不据此宣称固定 opening 普遍有害。
+
+### ART-DISTILLED-V1
+
+- **Submission/source**：`55498624`；`3382e86`。
+- **唯一变化**：crop caps `wheat 40->50`、`melon 20->15`，strawberry 34 不变。
+- **本地证据**：24 clusters `17W/7L`，Wilson low `0.508`；搜索和复验复用 seeds，存在选择偏差。
+- **线上证据**：长期约 `926.1`，没有稳定超过 incumbent。
+- **结论**：证明局部参数搜索可产生边际候选，未证明 scaling-law 蒸馏或独立泛化。
+
+### ART-CAP1
+
+- **Submissions/source**：`55471421` 原始；`55475147` restore；`970a8b4`。
+- **唯一变化**：staged expansion OFF，最多一块付费土地。
+- **线上证据**：同 lineage 两次动态分数约 `930.4` 与 `832.3`，直接展示匹配样本和时间场强噪声。
+- **结论**：历史基线；不能按两次实例分数判断代码差异。
+
+### ART-STRA-ACRE / ART-FERT-PAIR
+
+- `ART-STRA-ACRE`：`55459330` 将一地 strawberry cap `12->18`；历史 12 clusters `10W/2L`，线上约 `826.1`。
+- `ART-FERT-PAIR`：`55455634` 引入 strawberry settle-day WATER+FERTILIZE 配对并修复 hire 价格；5/5 seed 改善，线上约 `818.3`。
+- **结论**：两者是早期生产管线增量，证据锚点已陈旧；保留历史意义，不作为当前晋级授权。
+
+### ART-BROKEN-ENTRY
+
+- **Submission/source**：`55397849`；`fbd29c3`。
+- **事故**：入口绑定错误导致 720 回合空动作，三局余额均保持初始 3000。
+- **结论**：作废；该分数不评价策略。事故促成真实入口 smoke 和 package audit。
+
+### 其余历史 artifacts
+
+`ART-TERMINAL-SWEEP`、`ART-HYBRID-CROP`、`ART-INCUMBENT-LOCK`、`ART-HERD13`、`ART-LIVE-RECOVERY` 仅保留台账和 `EXPERIMENT_HISTORY.md` 中已有证据，不在缺少统一复盘口径时重写结论。`ART-DIAGNOSTIC` 标为 `LEGACY_NO_REVIEW`。
+
+## 4. 维护规则
+
+- 实际上传后立即增加台账行；未收敛时写 `WAITING`，收敛复核后只更新该行和对应 artifact review。
+- 重提不创建虚假的新策略结论。逐字节相同写 `exact resubmit`；同策略重新打包写 `same-strategy rebuild`。
+- artifact review 只引用已审计 replay、catalog、结果 JSON 和带时间范围的线上观察。缺证据写 `LEGACY_NO_REVIEW`。
+- 候选研究、预注册和失败过程属于 `RESEARCH.md`/`EXPERIMENT_HISTORY.md`，不进入本文件。

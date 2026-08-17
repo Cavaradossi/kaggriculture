@@ -9,13 +9,38 @@
 
 - 根目录 `AGENTS.md` 是不含日期、排名、提交 ID、动态分数和当前策略判断的稳定 bootstrap / 接管契约；coding agent 必须先读它。动态接管状态只写 `RESEARCH.md`，因此不再建立 `TAKEOVER*.md` 或复制型 master prompt。
 - `COMPETITION_OVERVIEW.md`：稳定赛事事实；`MODELING.md`：机制模型、证据边界与长期结论；本文件：当前实施契约、依赖、门禁和迁移说明。
+- `PROBLEM_MAP.md`：稳定子问题合同，把理论编译为输入、输出、信息边界、oracle、任务指标、预算和依赖；不记录当前实验状态。
 - `RESEARCH.md`：唯一的当前研究索引，承接 hypothesis → preregistration → experiment → evidence → decision；原始 JSON 仍在 `replay_catalog/`，不在文档中复制大表。
 - `PERSPECTIVES_ANALYSIS.md`：多专家假设生成器，只提出可证伪方向，不记录提交或宣称结论。
-- `SUBMISSIONS.md`、`REPLAY_GOVERNANCE.md`、`TESTING.md`、`SUBMIT_CHECKLIST.md`：分别负责线上台账、回放审计、测试契约和出包门禁。
+- `SUBMISSIONS.md`、`REPLAY_GOVERNANCE.md`、`TESTING.md`、`SUBMIT_CHECKLIST.md`：分别负责上传台账与 artifact 复盘、回放审计、测试契约和出包门禁。
 - **历史档案分离**：原 §15 明细与 §16 施工复盘已原样迁入 `EXPERIMENT_HISTORY.md`；不再向 Blueprint 追加日期型流水账。新研究只更新 `RESEARCH.md`，只有改变实施契约、门禁或长期机制模型时才回写本文件或 `MODELING.md`。
 - **Git 纪律**：`main` 是当前事实源；短期实验分支统一命名为 `exp/<os>/<topic>`。不重写已推送历史；实验分支必须在一个可审计里程碑合并。一个实验提交至少应成组包含 preregistration、代码、结果 JSON、结论索引；禁止为同一实验拆出“指令 / 中间输出 / 复述”多个 docs-only 提交。线上提交用 annotated tag `sub/YYYY-MM-DD-<slug>-<submission-id>` 追踪；同一包/同一 lineage 的重提保留多个 submission tag，并在 tag message 标明 shared package lineage。额度不是提交 KPI。
 - **漏预注册处置**：不得在看到结果后补写伪 preregistration。此类实验标为 `UNREGISTERED_POSTHOC`，保留原始产物并另写结构化 decision；只能否定已测试的具体实现，不能授权晋级、读取 holdout 或关闭整个架构族。
 - **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。
+
+`PROBLEM_MAP.md` 只有在子问题边界、接口、oracle、指标族、预算等级或依赖关系发生持久变化时更新。它与 `MODELING.md` 不重复推导公式，也不得追加提交分数、实验日志、当前参数或阶段施工记录；当前实例统一由 `RESEARCH.md` 的研究卡片引用。比赛结束或问题合同迁入通用基准库后，该文件可退休。
+
+Git ref 只使用以下命名：
+
+- `main`：唯一集成事实源和 GitHub default branch；不再保留 `master` 或第二条集成分支。
+- `exp/<os>/<topic>`：短期活动实验，`<os>` 为实际运行机器 `mac` 或 `win`；决策完成后删除分支。
+- `archive/<os>/<topic>`：含独有失败/基础证据的完成 campaign annotated tag；没有独有提交的已合入分支直接删除。
+- `sub/YYYY-MM-DD-<slug>-<submission-id>`：每次实际上传的 annotated tag；重复上传仍各有一个 tag。
+- `baseline/<name>`：长期可复现基线 tag。
+
+本次历史迁移仅在缺少 manifest 时采用机器归属推断：只存在本地且并非远端拉取的旧分支记为 `mac`；来自远端 campaign 的旧分支记为 `win`。新实验不得靠该推断，必须在 branch 名与 prereg 中显式登记。已发布 commit 不为翻译 message 而重写 hash；以下英文别名是关键旧提交的规范引用，新 commit subject/tag message 一律使用英文：
+
+| Commit | Canonical English description |
+|---|---|
+| `bac000f` | `docs: repair documentation, backfill experiment results, and remove false-green claims` |
+| `fd20fc2` | `docs: align town mechanics with Kaggriculture 1.32.6` |
+| `fbd29c3` | `docs: align modeling and land constraints with the 1.32.6 engine` |
+| `3566dc3` | `docs: adopt submission tag naming and rename final evaluation terminology` |
+| `9102724` | `experiment(q53): implement the event-trace harness and pass smoke` |
+| `662e68b` | `fix(q53): repair root-path resolution and rebuild the 38/26 strata` |
+| `4c2d56a` | `prereg(q54): approve ablation and correct the incumbent binding` |
+| `fc2c60c` | `record(q53-q54): document clean verification and ablation results` |
+| `6bc84f8` | `govern: align incumbent lineage and q53-q54 evidence boundaries` |
 
 ## 1. 硬约束（来自 OVERVIEW，工程必须服从）
 
@@ -273,7 +298,7 @@ tests/
 
 **seed 擦除语义**：`resolve_episode_seed` **不删除** key，而是 `config["seed"] = None`（`kaggle_environments/utils.py:227-230`）。故 `"seed" in configuration` 恒为真、值为 `None`——`configuration.get("seed", 0)` 会拿到 `None` 而非 `0`，任何算术都会在 1s actTimeout 内抛异常。源码扫描据此只针对 `configuration`/`cfg`/`env`/`info` 根名，不再匹配 `CROPS[crop]["seed"]`（那是作物**种子售价**）。
 
-## 10. 依赖阶梯 E0–E7（对齐 L1–L3，MODELING C.3）
+## 10. 依赖阶梯 E0–E7（历史 L1–L3 实施依赖）
 
 阈值一律取自**预注册**（`experiments/prereg/`）或 profiling 冻结的 `budget.json`，本表只定义**产物**与**判据形式**，不预设具体数字。
 
@@ -297,6 +322,32 @@ tests/
 - tag 约定：`sub/YYYY-MM-DD-a`（普通提交，按时间顺序，全部可用）、`baseline/vX.Y`、`bt/1`、`bt/2`（**Bradley-Terry 入围提交** = 进入终评的末两次；用"角色"代替 `final` 语义，避免过早宣称终局，也契合"回滚 = 重提旧 tag"）；**回滚 = 重提旧 tag**（非 git revert，线上跟踪最近 2 个 submission）。
 - `SUBMIT_CHECKLIST`：BUILD_ID 打印 / `TESTING.md` 提交强制集通过 / 边界扫描通过 / 720 满 / 0 Error / 终局可清算 / 已知回归已记录。
 - 不可变竞赛事实仅一行备注（Join 09-23 前 / Submit 09-30）；**不写开发排期**。
+
+### 11.1 离线机器学习资产契约
+
+机器学习是离线研究能力，不是新的在线框架。首批允许的任务为 terminal/option value、
+option ranking、对手供给区间和潜在 archetype/phase；直接从 replay 模仿原始动作不得宣称获得
+反事实价值。数据、训练器和模型导出均位于 `tools/` 或 `src/agent/experiments/`，只有通过独立
+闭环门禁的最小 consumer 才能进入 `src/agent/`。
+
+每个数据集 manifest 必须记录：engine 版本与哈希、状态生成器、对手、seed/episode/day/seat、
+特征 schema、`ONLINE_OBSERVABLE`/`PRIVILEGED_TEACHER_ONLY` 标记、label provenance、split group、
+生成代码 commit 与内容哈希。相同 episode 的相邻状态必须位于同一 split；replay 按采集时间做
+walk-forward，engine rollout 按 seed、生成器和对手分组，禁止逐行随机切分造成泄漏。
+
+训练基线顺序为多数表/常量预测器 -> CART/规则树 -> GBDT -> 小型 MLP；EM/HMM 仅用于潜变量
+估计。晋级比较使用独立 split 的 rank correlation、option regret、校准、OOD fallback 和闭环
+paired improvement，不能只看 accuracy、fidelity 或 loss。模型选择完成前 holdout 保持封印；
+超参数、early stop、树深和 cluster 数属于训练选择，必须只消费 train/validation。
+
+提交内模型必须导出为有 schema 版本和内容哈希的纯 Python 小树、查表或固定参数，不依赖
+sklearn/LightGBM/PyTorch，不在线训练、不访问网络/磁盘。consumer 默认 OFF，遇到缺失特征、
+未知 category、低置信度、schema/hash 不匹配或预算不足时回退 production。BUILD_ID 必须覆盖模型
+artifact；`package.py` 必须校验大小、导入边界和无 dev-only 依赖。
+
+ML readiness 分四级：`DATA_ONLY`（数据可复现）-> `MODEL_VALIDATED`（独立 ranking/regret 有效）
+-> `CLOSED_LOOP_PASS`（consumer 配对门禁通过）-> `PRODUCTION_READY`（性能、包与安全全过）。
+EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDATED`，不得跳级。
 
 ## 12. 显式"不做"清单
 
@@ -338,6 +389,7 @@ tests/
 | E3–E5 生产 | active | 三象限 mixed-herd + Hungarian 为稳定锚；distilled-v1 线上仍未证明优于 `55475353` |
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
+| 离线 ML | contract-only | 已定义数据、训练、导出与晋级契约；尚无模型因该契约自动获得 production 授权 |
 | 研究治理 | ready | 当前问题、假设、实验协议见 `RESEARCH.md`；历史明细见 `EXPERIMENT_HISTORY.md` |
 
 提交前执行 `SUBMIT_CHECKLIST.md` 与 `TESTING.md` 的完整契约。旧 P0 清单、E5 option 施工过程、回放复盘和 P0–P11 搜索记录已原样迁入 `EXPERIMENT_HISTORY.md §15–§16`。

@@ -5,9 +5,11 @@
 
 ## 1. 文档职责
 
-本文正文定义 Kaggriculture 的优化问题、经济模型、约束、对手不确定性和在线求解接口，回答“系统如何决定”。具体 L1、机制微测试和实验管理分别放在附录 A–C，不打断建模主线。机制真源是 [COMPETITION_OVERVIEW.md](COMPETITION_OVERVIEW.md)。
+本文是多模型机制库：定义 Kaggriculture 的状态、经济机制、约束、对手不确定性、可用数学表达和证据边界，回答“系统如何运作、某种模型何时适用”。它不承诺由一个统一运筹模型生成 production，也不维护当前研究任务；可执行子问题合同见 `PROBLEM_MAP.md`，当前卡片见 `RESEARCH.md`，工程接口见 `BLUEPRINT.md`。机制真源是 [COMPETITION_OVERVIEW.md](COMPETITION_OVERVIEW.md)。
 
 所有经济数值必须与环境版本、源码哈希及 capability 结果一起版本化。未解决的机制不得折算成无条件单点 ROI。
+
+比赛可以同时表达为 POSG、资源约束调度、共享库存博弈、图算法、潜变量估计和监督式 value/ranking 问题。形式化不等于可求解：每种模型必须声明状态压缩、不可观测量、计算预算、可验证输出和失效边界；无法与引擎微场景或数据指标对齐的公式只保留为假设生成器。
 
 ## 2. 问题定义
 
@@ -116,7 +118,7 @@ Top-down 用于快速发现重复出现的节奏、里程碑和条件分支，�
 | Tomato | 50 | 8 d，之后每日 | 4 次计划产出 | 约 12 d | 190 | 15.8 | 380 |
 | Strawberry | 100 | 10 d，之后隔日 | 4 次计划产出 | 约 17 d | 380 | 22.4 | 380 + 部分第二周期 |
 
-> **已知缺口（A5）**：Melon 以 129.1/格·日 居筛选锚点首位，但 E4 `param_grid` 仅搜索 `WHEAT`/`CARROT`（`param_grid.py:_E4_CROPS`），melon 从未进入候选网格；即便 `CAP_TOWN_BOUNDARY` 现已 verified，melon 仍属未搜索的已知缺口，须在后续生产—价格联合搜索中显式评估，不可默认其浅市场限制使其不经济。
+> **证据边界**：历史 E4 `param_grid` 只搜索过 `WHEAT`/`CARROT`；后来 production 已通过独立实验采用 MELON cap，因此“melon 从未进入策略”已经过时。但该 cap 不是完整生产—价格联合模型的解，静态 129.1/格·日也不能为它提供生产授权。
 
 Wheat 4、carrot 3、melon 6 是未施肥产量；页面 wheat 6、carrot 4、melon 6 是施肥后 cap。按官方公式，买入 100 元 fertilizer 对三者的 base 毛收入增量约为 50、35、0，因此均为负 ROI。Tomato/strawberry 的施肥总产量取决于 `CAP_ONGOING_FERT_CAP`，条件分支见附录 B。
 
@@ -659,89 +661,11 @@ Wilson 区间只适用于事前明确定义的二项事件。game-margin CVaR、
 - 行为分歧若没有反事实 outcome 标签，不能作为 IF 规则的价值标签。
 - 任何历史 winner 在代码、引擎、生产基线或门禁口径变化后，都必须重新验证，不能沿用旧授权。
 
-## 附录 A：L1 参考策略
+## 附录 A：已退休的 L1 脚手架
 
-本附录是接口连通性规格，不是可长期调参的经济策略。L1 只验收跑满 720 回合、零 Error/非法动作、生产—物流—销售闭环和终局可清算；验收通过后进入 L2a，不在低效配比上继续寻优。
+早期 `16 WHEAT + 4 CARROT + 3 hands` 方案只用于验证 720 回合连通性，已经完成历史使命，也不描述当前 production。其具体配方、E4 hand 网格和逐轮调整只从 Git 历史或 `EXPERIMENT_HISTORY.md` 检索，不再作为建模附录维护。
 
-### A.1 开局脚手架
-
-默认 day 0：
-
-| 项目 | 数量 | 预算 |
-|---|---:|---:|
-| Wheat seeds | 16 | 160 |
-| Carrot seeds | 4 | 80 |
-| Farm hands | 3 | 4（1+1+2） |
-| 保留现金 | — | 2,756 |
-
-不买土地、动物或 fertilizer。使用 NW 中 20 个可维护格并保留通路。16 wheat + 4 carrot 是低市场方差的管线回归脚手架，不是经济最优配比；melon 与其它 premium 品只在后续生产—价格联合搜索中启用。
-
-> **对齐说明（A4）**：上表是 day-0 规划脚手架，其 "3 hands" 不是 live 固定值。E4 离线网格扫描 `hands ∈ {4,6,8}`；历史 crop-only winner 为 8 hands，统一时间线中的动物 winner 为 4 hands。live 动物策略仍按启动现金逐日爬坡，E4 的 hand 轴是可执行性筛选，不是固定在线配额。
-
-### A.2 参考伪代码
-
-```text
-offline preconditions (never runtime assert):
-    require CAP_ACTION_SCHEMA, CAP_SELL_SOURCE, CAP_HIRE_TIMING
-    require CAP_SHED_ACCESS_CONCURRENCY, CAP_PLANT_ATOMICITY
-    require CAP_BUY_USE_ORDER, CAP_UNIT_INVENTORY_CAP
-
-day 0 market:
-    BUY_SEED WHEAT 16; BUY_SEED CARROT 4; HIRE x3
-    do not schedule newly bought seeds until CAP_BUY_USE_ORDER allows them
-
-each day:
-    forecast maintenance, harvest, planting and transport tasks
-    H_target = minimum feasible hands under cash/tasks/path/shed/market/slots
-    submit HIRE early while reserving critical buy/sell slots
-
-unit priority:
-    survival deadline
-    harvest before decay or overflow
-    shed turnover
-    watering yield bonus
-    planting and ordinary transport
-
-crop policy:
-    keep at most 16 wheat and 4 carrot active in bootstrap L1
-    choose cohorts by small interval search; do not assume same-day or 2/day
-    every newly planted tile must receive WATER on its planting day
-    replant only if the crop can mature and clear before episode end
-    disable premium crops/animals/fertilizer/land in bootstrap L1
-
-sell policy:
-    sell deep products promptly or on shed pressure
-    for any shallow-product experiment, maintain a rolling sell-by schedule
-    normally drip-sell shallow products against marginal price and town recovery
-    keep projected day-end shed below 90
-
-liquidation:
-    continuously recompute sell-by deadlines; start shallow-product clearance early
-    reserve turns to route every sellable backpack item through a shed access tile
-    keep total shed + inbound within 100; overflow has zero terminal value
-    allow deep products to use later high-volume clearance
-    at each item's final feasible shed-ready deadline, sell all residual shed inventory even at the floor
-
-fallback:
-    emit schema-valid, resource-feasible actions from cached plan  # 现已由 src/agent/degrade.py 实现，见 §C.1
-```
-
-### A.3 Hand 与扩地
-
-15 个 hand 默认总成本为每日 1,596。若前两回合分别雇 10 和 5 人，理论新增容量约为 `10×23 + 5×22 = 340`。边际筛选表为：
-
-| 第 H 名 hand | 边际成本/约 23 动作 | 全队日成本 | 连续 30 天 |
-|---:|---:|---:|---:|
-| 10 | 约 2.4/动作 | 143 | 4,290 |
-| 13 | 约 10.1/动作 | 609 | 18,270 |
-| 15 | 约 26.5/动作 | 1,596 | 47,880 |
-| 16 | 约 42.9/动作 | 2,583 | 77,490 |
-
-筛选条件为 `F_H < A_H_effective × V_action_net`。`V_action_net` 使用联立账本的净边际清算价值，不得抄用 §3.5 的产品毛产值。表中 23 是早雇且任务充足的上界；实际饱和点仍由剩余有效天数、路线效率、任务密度、现金、shed、市场深度和订单槽决定，不能预先锁死为 8–13 或其它固定区间。
-
-> **对齐说明（A4）**：本小节的 10–16 hand 边际筛选仍只是现金/动作充足时的理论上界。重开的 E4 实证网格覆盖 `hands ∈ {4,6,8}`，winner 为 8；10–16 仍未经联合搜索，不属于已部署配置。
-
-扩地阶段搜索 `BUY_LAND` 时点，同时计入种子、hand、路径、shed、清算、weed 和对手供给。买地价格低不等于自动高 ROI，必须比较新增可清算利润。
+仍然有效的抽象约束是：生产候选必须同时满足动作、路线、shed、订单槽、维护、成熟和清算可行性；hand 与土地的边际价值必须使用可执行、可清算的净价值，不能使用理想产量或 base 毛收入。这些要求分别由 `PROBLEM_MAP.md` 的 `ECON-01`、`SCHED-01` 和 `EVAL-01` 验收。
 
 ## 附录 B：Capability 校准
 
@@ -823,83 +747,15 @@ P2：
 
 E4/E5/E6 的日期型结果表已迁入 `EXPERIMENT_HISTORY.md §18.2`。B.3 只登记 capability 的源码级结论；当前实验状态、预注册、指标与决策由 `RESEARCH.md` 和对应 JSON 证据负责。历史结果不得因为仍出现在附录或旧提交中而获得生产授权。
 
-## 附录 C：评测与实施
+## 附录 C：评测与实施边界
 
-### C.1 性能与冻结阶梯
+评测统计、测试层、性能门、release gate、latest-2 和提交操作分别由 `TESTING.md`、`SUBMIT_CHECKLIST.md`、`BLUEPRINT.md` 与 `AGENTS.md` 维护，本附录不再复制动态流程。
 
-先测 `t_episode`，再由可用核数决定样本量。在线记录 p50/p95/p99/max、fallback、Error 和 overage；离线先做小样本配对筛选。
+建模层只保留三个统计原则：
 
-线上性能护栏已落地为 `src/agent/degrade.py`（layer 0）：单调整数 `level` = `LADDER` 前缀（`safety` 非 rung，`enabled(SAFETY,*)` 恒 True）；预测触发（`remainingOverageTime` vs `budget.overage_degrade_threshold()`=10s）+ 反应式 latch（回合内墙钟 vs `budget.perf_budget_s[bucket]`，`recover_turns=8`）；L3 deny rung `implemented=False`。已注册进 `tools/boundary_scan.py` 的 `LAYER`，由 `tests/t6_stress/test_degrade.py`（40 tests）覆盖；BLUEPRINT §6/§8 记录设计。
-
-L1 的硬验收仅为：跑满 720 回合、Error/非法动作为零、生产—物流—销售闭环成立、终局库存已按能力清算。L1 不以战胜 starter/random 为必要条件，也不因短期胜率继续调参。
-
-- `L0`：官方 starter；
-- `L1`：纯作物参考策略，跑满、合法、可清算；
-- `L2a`：最小动物/CARE/wheat/fertilizer 闭环，验证条件化高收益是否兑现；
-- `L2b`：动物数量、wheat 自给率、hand 和 fertilizer 联合优化；
-- `L2c`：在胜出生产核心上搜索土地扩张时点；
-- `L3`：接入市场深度、共享吸收和对手供给情景。
-
-每层同时做广度搜索。候选先经过经济账本过滤，再进行配对 seed 和交换玩家编号的对局；无人通过上一层时先 `widen`，不 `deepen`。
-
-L2a 以后单列 mirror robustness 硬门槛：exact mirror、同 archetype 参数扰动和玩家编号交换均不得出现 Error、不可接受的终局余额下界、浅品价格崩塌或未售库存。Mirror 的目标不是胜率超过 0.5，而是证明策略不会在相似供给下结构性自毁。
-
-### C.2 选择与提交
-
-先用少量配对局估计交换玩家编号后的有效标准差 \(\widehat\sigma_{eff}\)，再计算给定算力下的最小可检测提升：
-
-$$
-\mathrm{MDE}(n)
-\approx
-(z_{1-\alpha/2}+z_{1-\beta})
-\frac{\widehat\sigma_{eff}}{\sqrt n},
-\qquad
-n\approx\left(
-\frac{(z_{1-\alpha/2}+z_{1-\beta})\widehat\sigma_{eff}}{\delta}
-\right)^2.
-$$
-
-在独立 Bernoulli、基准胜率 0.5、双侧 5% 和 80% power 的保守近似下，识别 \(\delta=0.05\) 约需 785 个有效样本；未配对双组比较约再翻倍，配对设计的实际节省由实测协方差决定。若预算只能识别 \(\delta\ge0.10\)，细粒度参数差异由经济账本和消融指标筛选，不送入完整胜率评测。
-
-每个 challenger 在开跑前预注册：冻结代码/配置哈希、对手集合、mirror 专项、配对 seed 生成规则、玩家编号交换、最小与最大配对局数、批次大小、置信水平、晋级边界、futility/淘汰边界，以及 Error、p99、fallback、旧层回归和 shed 损失上限。运行中不得根据中间结果更换 seed、指标或边界。
-
-每个预注册检查点只允许三种结果：
-
-- `promote`：win/draw/loss bootstrap 区间下界超过晋级边界，且所有安全门槛通过；
-- `reject`：区间上界低于 futility 边界，或任一硬安全门槛失败；
-- `continue`：两者皆否且未达到最大样本；达到最大样本仍未越界则记为 `inconclusive`，不得解释为提升。
-
-`>0.55` 仅是可配置晋级边界示例，不对应固定 90 局或其它统一样本量。若频繁查看中间结果，置信程序必须使用预注册的序贯校正或仅在登记检查点决策。
-
-采用 incumbent/challenger：最近两次提交至少保留一个可恢复的冻结 incumbent，另一个槽只给通过内部门槛的 challenger。每日额度是上限而非目标；截止前预留锁版和故障修复额度，并锁定两版可复现 artifact、依赖和哈希。
-
-线上提交战术必须服从 latest-2 的滚动语义。每天开始先读取官方
-`submission-limits --json`，再读取 submissions 状态；不依赖上下文猜测“每天 5 次”。
-不得预先分配“五槽战术”或为了穿插而机械重提 incumbent。只要 latest-two 中已有可恢复 incumbent，就保留剩余额度；仅在安全槽即将丢失、artifact 不可恢复或 challenger 已通过完整门禁时执行线上动作。
-
-晋级不能依据刚过 validation 的默认分或单个早期 score；应等待预注册的最小真实
-episode 数，使用相同 seed/座位/对手的 paired replay、错误率、p99、fallback、
-shed 损失和胜负区间共同判断。由于对手抽样、在线更新和重算，公开 score 不保证
-逐次单调上升；失败或不确定的 challenger 应回滚为重提已知 tag，而不是继续堆叠实验。
-目标是保持 `[incumbent, best challenger]` 两个可复现安全版本，截止前再锁定
-两份独立 artifact。
-
-### C.3 实施顺序
-
-实施顺序只表达依赖，不规定日历；每一步都应产出、降级或停止：
-
-1. Pin wheel、源码 commit 和配置；读源码填 B.3，只对歧义项做最小微测，并测 `t_episode`。
-2. 完成 P0 gates；未 verified 的 capability 不进入正式 quota 或候选 `param_grid`。
-3. 实现并冻结 L0/L1，验收零 Error、合法动作、闭环和终局清算；L1 不做经济参数精调。
-4. 实现最小动物闭环 L2a；若预注册收益或 mirror 安全门槛未通过，回退到深品 ± 限量 melon。
-5. 生成整数排程—价格—逐日吸收—动作联立账本，在 L2b 搜索动物、wheat、hand 和 fertilizer。
-6. 在胜出生产核心上搜索 `BUY_LAND`、通路、shed 和 weed。
-7. 从 Kaggle Code、replay、自有版本和压力 agent 建立带来源/许可/版本/哈希的对手库，校准流量追踪器。
-8. 仅在前层稳定后接入市场否定、共享份额、价格恢复、滴卖和清算倒推；若追踪区间或 mirror 指标未改善，冻结简化 L3。
-9. 研究方法（轻量 MPC、terminal value、有限 PSRO）仅在规则/账本收益趋缓时尝试。
-
-完成步骤 1–4 后冻结 `MODELING.md v1`。后续结果优先写入附录 B.3（capability）与 B.4（实验结果）和生成账本；只有新证据改变动作合法性、核心策略排序或线上稳定性时才修改正文。所有派生数值必须由同一版本化账本生成，不再手工追加静态表。
-
+1. 候选与 control 必须使用同 seed、双座位的配对 cluster；己方余额不等于 W/D/L。
+2. 样本量与门槛应由预注册效应尺度、方差和风险容忍度决定；不得把固定局数或裸 min 当作通用真理。
+3. 子问题通过自己的 oracle/指标后，生产消费者仍须通过 `PROBLEM_MAP.md` 的 `EVAL-01` 闭环门禁。
 ## 附录 D：可选研究方向
 
 本附录只比较方法的适用范围，不记录当前 production 落地状态或研究优先级；两者分别见代码/`BLUEPRINT.md` 和 `RESEARCH.md`。
@@ -911,12 +767,14 @@ shed 损失和胜负区间共同判断。由于对手抽样、在线更新和重
 - **整数规划 / CP-SAT**：适合离线生成 5–10 个 archetype、联立土地/动物/cohort/hand；非线性价格先离散为分段边际收益。它用于生产候选和反例，不在线求整局。
 - **模拟退火 / 禁忌搜索**：适合离线调整布局、cohort 和参数组合，尤其当离散价格、weed 和路线让目标非凸时；必须用冻结 seed 与 incumbent/challenger 评测防止过拟合。模拟退火可作为网格搜索之后的局部邻域优化。
 - **蚁群算法**：原则上可用于多单位巡回路线，但本题地图很小、任务持续变化、且最短路加最小费用匹配有更强的可解释性和确定性；除非基准显示经典图算法成为瓶颈，否则不采用。
+- **监督式表格学习**：CART、梯度提升树和小型 MLP 适合从结构化状态预测 terminal value、option value/ranking、未来供给区间或搜索 residual。训练标签优先来自 pinned engine 的反事实 rollout 或已证明 oracle gap 的教师；replay 动作相似度和高 fidelity 本身不构成价值标签。线上优先消费可审计的纯 Python 小树、规则表或定点参数，并保留分布外回退。
+- **潜变量学习**：混合模型 EM 可离线估计对手 archetype，HMM/Baum-Welch 可估计局内阶段或供给 regime；潜变量只表示对公开轨迹的一种压缩，不自动等同真实策略类型。必须报告可辨识性、BIC/稳定性、walk-forward 覆盖和 posterior 校准，再由独立闭环 consumer 实验检验是否有决策价值。
 - **RL**：学习 terminal value、OR baseline residual 或 opponent supply prediction；不从原始动作空间端到端起步。
 - **PSRO**：仅在稳定策略池和充足算力下用于离线鲁棒性，不声称求得完整 POSG Nash equilibrium。
 - **对偶**：LP relaxation 的影子价值可用于动作、土地、shed、wheat 和 deadline 排序；整数、非凸市场和非平稳对手使 KKT 只适用于凸化子问题。
 - **Stackelberg/MPEC**：仅用于离线小规模分析。
 
-上线顺序为：最短路/匹配 → 小窗口网络流或滚动 DP → 离线 CP-SAT/模拟退火 → terminal-value 学习/PSRO。任何在线方法都必须保留确定性超时、cached plan 和 safety；蚁群、整局 MCTS、端到端 RL 不进入当前 submission 热路径。
+上线顺序不由方法名称固定。通常先建立 engine-aligned oracle 与反事实数据，再比较解析规则、CART/GBDT、小型 MLP、滚动 DP 或搜索 residual；只有离线 ranking/regret 与闭环增量均成立，才导出最小在线 consumer。任何在线方法都必须保留确定性超时、cached plan 和 safety；蚁群、整局 MCTS、在线拟合和端到端 RL 不进入当前 submission 热路径。
 
 ### D.1 Mechanistic Imitation 与离线计划编译
 
@@ -940,3 +798,31 @@ archetype。ONLINE 只执行阶段识别、宏任务查表、Hungarian 分配和
 排行榜可视为多个启发式搜索器共享信息后的群体搜索，但复制和同质化可能使全体停在局部
 最优。保留独立 exploration lane，至少搜索少动物高作物、不同扩地时点、四象限和不同
 市场品类；主流 replay 共识只能生成假设，不能证明全局最优。
+
+### D.2 结构化机器学习与潜变量估计
+
+本题适合机器学习的原因不是动作像自然语言，而是 observation、经济状态和候选宏动作高度
+结构化。可在线消费的输入包括 day/hour、现金、土地、crew、动物、作物 cohort、shed、市场
+库存/价格、对手公开成熟供给和剩余清算期限；输出应优先压缩为 option value/ranking、风险区间
+或少量 macro，而非直接生成原始逐单位动作。
+
+离线监督数据统一区分三类标签：
+
+1. `behavior_label`：replay 或 agent 实际采取的动作，只能学习行为分布；
+2. `counterfactual_label`：同一 engine state 下不同 option 的 rollout value、ranking 与 regret；
+3. `outcome_label`：完整闭环的终局 margin、W/D/L 与风险统计。
+
+策略学习的主要证据必须来自后两类。推荐先比较多数表、CART、GBDT 与小型 MLP；评价指标至少
+包含独立 split 上的 rank correlation、top-option regret、校准误差、分布外 fallback 率和闭环
+paired improvement。分类准确率、teacher fidelity 或训练损失不能单独授权上线。训练/验证/holdout
+按 seed、状态生成器、对手类型和时间来源分组，避免同一 episode 的相邻状态跨 split 泄漏。
+
+EM/HMM 的研究对象是不可直接观测但可能影响决策的对手 archetype、供给 regime 或局内阶段。
+输入仅使用 ONLINE 可观测特征；完整环境、对手私有库存和搜索 value 必须标为
+`PRIVILEGED_TEACHER_ONLY`。离线模型需验证不同初始化的一致性、cluster collapse、时间批次混淆、
+posterior 覆盖与预测区间宽度。即使潜变量稳定，也只能先作为 forecast/market/commitment consumer
+的输入；必须通过默认 OFF 的闭环消融，不能把聚类可视化直接解释成因果策略类型。
+
+深度模型不被原则排除，但需与结构化基线同场比较。只有当数据量、状态交互和表格模型的独立
+验证误差显示明确容量瓶颈时，才升级到更深网络；GPU 空闲或模型更复杂不是采用依据。所有 student
+必须支持固定版本、内容哈希、输入 schema、确定性推理、超时/异常回退和无需在线依赖的提交导出。
