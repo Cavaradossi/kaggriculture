@@ -1,0 +1,62 @@
+{
+  "experiment_id": "CHAMP-P3-CONFIRM",
+  "title": "Independent reconfirm of frozen P3 15-bucket overlay lookup; three-block evaluator",
+  "preregistered_at": "2026-08-17",
+  "status": "PREREGISTERED",
+  "depends_on": "CHAMP-P3 frozen table at 0745be0; does not retune buckets; does not use championship_oracle.decide_verdict",
+  "candidate": "tools/overlay_distill_agent.py OverlayDistillAgent; CHAMP_WIDE unset (P3 six macros)",
+  "promotion_control": "production",
+  "risk_opponent": "frozen incumbent 6ad08fe/55475353 IsolatedFileAgent",
+  "hashes_file": "src/agent/experiments/prereg/championship_p3_confirm_hashes.json",
+  "seeds": {
+    "confirm_min": {"lo": 1070, "hi": 1077},
+    "power_addendum": {"lo": 1078, "hi": 1085, "use": "once, only if 1070-1077 Block A is 6W/2L-class: wins>=6, mean>0, 0 crash, Wilson fail"},
+    "validation": {"lo": 1086, "hi": 1093, "sealed_until_min_pass": true},
+    "holdout": {"lo": 1094, "hi": 1101, "sealed": true}
+  },
+  "do_not_reuse": "966-1069 including unread P4 val/holdout 1054-1069; leave 998-1005 unused",
+  "evaluator": "tools/championship_p3_confirm.py; three independent blocks; never decide_verdict()",
+  "blocks": {
+    "A": {
+      "pair": "lookup vs production",
+      "role": "primary promotion",
+      "metrics": ["paired dual-seat W/D/L", "Wilson95 ci_low", "mean paired cluster game_margin", "crashes"]
+    },
+    "B": {
+      "pair": "lookup vs frozen_6ad08fe AND production vs frozen_6ad08fe on the same seeds/seats",
+      "role": "risk A/B; only place CVaR10_ctrl is defined",
+      "metrics": ["own-reward CVaR10 cand vs control", "disaster_rate (crash or own<0)", "paired incremental delta cand_own-ctrl_own"],
+      "cite": "championship_phase2_oracle.json CVaR10_cand>=CVaR10_ctrl; E1; reverify_survivor disaster_rate"
+    },
+    "C": {
+      "pair": "lookup vs frozen_6ad08fe absolute W/L",
+      "role": "report only; not a second Wilson promotion gate"
+    }
+  },
+  "confirm_min_games": 48,
+  "decision_function": "decide_p3_confirm in tools/championship_p3_confirm.py",
+  "sequential_power_block_A": {
+    "on_1070_1077": [
+      "7W/1L or 8W/0L and mean>0 and 0 crash: min confirm pass, then validation",
+      "at least 6W/2L, mean>0, 0 crash, Wilson not passed: enable 1078-1085, merge once to 16 clusters, recompute",
+      "below 6W/2L or mean<=0: CONFIRMATION_FAILED, no addendum"
+    ],
+    "not_used": "ci_low in (0.45, 0.5) is not a valid 8-cluster Wilson window"
+  },
+  "gates": {
+    "primary": "Block A: 0 crash/illegal, n_clusters>=8, mean cluster game_margin>0, Wilson ci_low>0.5 after the sequence",
+    "risk": "Block B: CVaR10_own_cand >= CVaR10_own_ctrl vs frozen; disaster_cand <= disaster_ctrl",
+    "not": ["absolute CVaR>=0", "tool STRICTLY_BETTER", "Wilson vs frozen as a second primary gate"]
+  },
+  "failure_policy": "CONFIRMATION_FAILED or INCONCLUSIVE; no table retune; do not read Lane B; production stays frozen",
+  "port": {
+    "when": "after confirm+val+holdout pass",
+    "change": "copy frozen table+overlay into src/agent; package must not import tools/",
+    "equivalence": "tools lookup vs packaged lookup action-hash identity on already-consumed confirm seeds/states; no new holdout for the port"
+  },
+  "upload": {
+    "at_most_one_lookup_challenger": true,
+    "require_incumbent_in_latest_two": "55475353/6ad08fe or restore; restore is not a strategy improvement",
+    "after": "WAITING_FOR_CONVERGENCE >=3h; no development, no polling, no new submission"
+  }
+}

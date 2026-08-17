@@ -1,0 +1,20 @@
+{
+  "experiment_id": "CHAMP-P3-CONFIRM",
+  "frozen_at": "2026-08-17",
+  "base_commit": "0745be08c2a0d7370bf6cd82d77a1c15990edc8d",
+  "champ_wide": null,
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "sha256": {
+    "tools/overlay_distill_table.json": "d6c972c6cb585d6a4004b04eb19d986c1e9f631ae81129ee500434c833e28f9f",
+    "tools/overlay_distill_agent.py": "c1ab9460a2584cbdce0f52430cabae3226d20c88e958525fc172fb1359e55565",
+    "tools/overlay_distill.py": "c22b1725c83a99aad1b280aba3b8e9dc6f1c24b562360eb8e1c330bffbdf761d",
+    "tools/engine_day_teacher.py": "43d7fc29a7da91159ccf7d95998f8df5d754be85a3db39bccb3854c5c0a7fbaf",
+    "src/agent/params/strategy.json": "501dc3213089b07319a4471c506b78c9b6717d3c40daabc21a59405cd539d27b",
+    "src/agent/policy.py": "c44ed40cce9562686fc3f4e0b628425bc724477aacb3895a17049ff169a6b23c",
+    "frozen_6ad08fe_main.py": "72904f9ee97a2b9dc8d7bfb7e18247c0b648f0d9af9fe185881f4c433866fb14"
+  },
+  "note": "Do not retune table bytes, buckets, features, or option ids. Confirmation uses OverlayDistillAgent with CHAMP_WIDE unset."
+}
