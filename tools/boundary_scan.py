@@ -40,6 +40,7 @@ STDLIB = set(getattr(sys, "stdlib_module_names", set()))
 # submodule under it. Layer 6 is the top, layer 0 the bottom.
 LAYER = {
     "src.agent.policy": 6,
+    "src.agent.overlay_lookup": 6,  # P3 frozen table overlay; default OFF
     "src.agent.l0_starter": 6,  # alternate top-level entry point (KAGG_AGENT=l0)
     "src.agent.safety_layer": 5,
     "src.agent.scheduler_turn": 4,
