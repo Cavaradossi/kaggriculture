@@ -9,6 +9,12 @@
 > 当前决策与下一步只看 `RESEARCH.md`；实施契约只看 `BLUEPRINT.md`；本文不得作为线上晋级授权。
 > 2026-08-14 迁移时保留原 §15/§16 编号，便于旧代码注释、提交记录和 Git 历史继续定位。
 
+## 2026-08-17 P3 lookup、P5 daily beam 与 foundation oracles
+
+- `CHAMP-P3-CONFIRM`：`origin/exp/win/p3-lookup-confirm@2c6ea81`。15-bucket overlay 在 confirm/validation/holdout 三块均相对 production `8W/0L`，mean paired margin 约 `+6437/+6209/+7378`，CVaR 门通过，0 crash；上传为 `55575319`。长期 publicScore 约 `941.5`，显示有限线上改善而非本地 24W/0L 所暗示的架构阶跃。该 port 未合入 `main`。
+- `CHAMP-P5`：`origin/exp/win/p5-daily-beam@7937c59`。micro 通过；4-seed probe 与 4-seed calibration 后停止，三个 terminal evaluator 对未来 margin 的 mean Spearman 约 `-0.025`；720 train 未运行，后续 splits 未读。归档 decision 的 `NO_ORACLE_GAP` 应解释为 `PROBE_REJECTED / TERMINAL_EVALUATOR_NOT_PREDICTIVE`，不关闭 beam/search 家族。
+- `foundation-oracles-v1`：`origin/exp/win/foundation-oracles-v1@580fb62`。Atlas 完成 1k 状态、0 crash，但 pooled correlation 被退化 generator 抬高；市场 engine micros 通过，简化 WHEAT DP 未接生产；路径 benchmark 上 BFS=A* 10,010/10,010，Hungarian gap 来自不同 cost objective。资产保留实验分支，不整体合入约 29k 行派生结果。
+
 ## 2026-08-15 P2 基座：day-option-compiler-001
 
 - 假设：在接入线上策略前，先用一个离线 day-boundary option compiler 表达土地、生产、现金 reserve 与终局清算的 coupled option，并用显式 transition 检查引擎约束。

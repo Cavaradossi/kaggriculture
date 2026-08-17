@@ -9,13 +9,16 @@
 
 - 根目录 `AGENTS.md` 是不含日期、排名、提交 ID、动态分数和当前策略判断的稳定 bootstrap / 接管契约；coding agent 必须先读它。动态接管状态只写 `RESEARCH.md`，因此不再建立 `TAKEOVER*.md` 或复制型 master prompt。
 - `COMPETITION_OVERVIEW.md`：稳定赛事事实；`MODELING.md`：机制模型、证据边界与长期结论；本文件：当前实施契约、依赖、门禁和迁移说明。
+- `PROBLEM_MAP.md`：稳定子问题合同，把理论编译为输入、输出、信息边界、oracle、任务指标、预算和依赖；不记录当前实验状态。
 - `RESEARCH.md`：唯一的当前研究索引，承接 hypothesis → preregistration → experiment → evidence → decision；原始 JSON 仍在 `replay_catalog/`，不在文档中复制大表。
 - `PERSPECTIVES_ANALYSIS.md`：多专家假设生成器，只提出可证伪方向，不记录提交或宣称结论。
-- `SUBMISSIONS.md`、`REPLAY_GOVERNANCE.md`、`TESTING.md`、`SUBMIT_CHECKLIST.md`：分别负责线上台账、回放审计、测试契约和出包门禁。
+- `SUBMISSIONS.md`、`REPLAY_GOVERNANCE.md`、`TESTING.md`、`SUBMIT_CHECKLIST.md`：分别负责上传台账与 artifact 复盘、回放审计、测试契约和出包门禁。
 - **历史档案分离**：原 §15 明细与 §16 施工复盘已原样迁入 `EXPERIMENT_HISTORY.md`；不再向 Blueprint 追加日期型流水账。新研究只更新 `RESEARCH.md`，只有改变实施契约、门禁或长期机制模型时才回写本文件或 `MODELING.md`。
 - **Git 纪律**：`main` 是当前事实源；短期实验分支统一命名为 `exp/<os>/<topic>`。不重写已推送历史；实验分支必须在一个可审计里程碑合并。一个实验提交至少应成组包含 preregistration、代码、结果 JSON、结论索引；禁止为同一实验拆出“指令 / 中间输出 / 复述”多个 docs-only 提交。线上提交用 annotated tag `sub/YYYY-MM-DD-<slug>-<submission-id>` 追踪；同一包/同一 lineage 的重提保留多个 submission tag，并在 tag message 标明 shared package lineage。额度不是提交 KPI。
 - **漏预注册处置**：不得在看到结果后补写伪 preregistration。此类实验标为 `UNREGISTERED_POSTHOC`，保留原始产物并另写结构化 decision；只能否定已测试的具体实现，不能授权晋级、读取 holdout 或关闭整个架构族。
 - **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。
+
+`PROBLEM_MAP.md` 只有在子问题边界、接口、oracle、指标族、预算等级或依赖关系发生持久变化时更新。它与 `MODELING.md` 不重复推导公式，也不得追加提交分数、实验日志、当前参数或阶段施工记录；当前实例统一由 `RESEARCH.md` 的研究卡片引用。比赛结束或问题合同迁入通用基准库后，该文件可退休。
 
 ## 1. 硬约束（来自 OVERVIEW，工程必须服从）
 
@@ -273,7 +276,7 @@ tests/
 
 **seed 擦除语义**：`resolve_episode_seed` **不删除** key，而是 `config["seed"] = None`（`kaggle_environments/utils.py:227-230`）。故 `"seed" in configuration` 恒为真、值为 `None`——`configuration.get("seed", 0)` 会拿到 `None` 而非 `0`，任何算术都会在 1s actTimeout 内抛异常。源码扫描据此只针对 `configuration`/`cfg`/`env`/`info` 根名，不再匹配 `CROPS[crop]["seed"]`（那是作物**种子售价**）。
 
-## 10. 依赖阶梯 E0–E7（对齐 L1–L3，MODELING C.3）
+## 10. 依赖阶梯 E0–E7（历史 L1–L3 实施依赖）
 
 阈值一律取自**预注册**（`experiments/prereg/`）或 profiling 冻结的 `budget.json`，本表只定义**产物**与**判据形式**，不预设具体数字。
 

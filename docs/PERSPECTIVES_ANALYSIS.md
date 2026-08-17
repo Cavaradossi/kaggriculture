@@ -2,11 +2,11 @@
 
 > 文档定位：从不同学科生成可证伪的研究假设和可独立求解的子问题。
 > 本文不记录当前排名、submission、活动实验、生产配置或实施优先级，也不授权修改策略或晋级。
-> 机制事实以 pinned environment、代码和 focused tests 为准；当前问题与实验决策见 `RESEARCH.md`。
+> 机制事实以 pinned environment、代码和 focused tests 为准；稳定子问题合同见 `PROBLEM_MAP.md`，当前问题与实验决策见 `RESEARCH.md`。
 
 ## 1. 使用方法
 
-每条视角只能完成“提出候选解释”这一步。进入实验前必须转写为：
+每条视角只能完成“提出候选解释”这一步。它必须先映射到 `PROBLEM_MAP.md` 的稳定合同，再在 `RESEARCH.md` 转写为字段完整的研究卡片：
 
 ```text
 可观测现象 -> 机制假设 -> 最小确定性反例/正例
@@ -138,5 +138,7 @@ RL 不是原则上错误，但在模拟吞吐、动作空间和剩余赛期不�
 | 策略蒸馏 | imitation + policy evaluation | 教师有 oracle gap，学生闭环复现 |
 | Terminal/option value | CART/GBDT/小型 MLP | 独立生成器上的排序、regret、校准与 OOD fallback |
 | 对手 archetype/phase | EM mixture / HMM | 初始化稳定性、BIC/时序验证、posterior 覆盖与闭环 consumer 增益 |
+
+本表与稳定合同的主要对应关系为：单位到任务 -> `ROUTE-01`/`ASSIGN-01`，跨回合任务 -> `SCHED-01`，资本承诺 -> `ECON-01`，分批销售 -> `MARKET-01`，对手供给 -> `OPP-01`，terminal/option value -> `VALUE-01`，策略压缩 -> `DISTILL-01`。本文可以提出新方向，但不得复制合同或维护当前状态。
 
 优先级不在本文固定。研究负责人根据 `RESEARCH.md` 当前证据、剩余时间和实验成本选择下一题。

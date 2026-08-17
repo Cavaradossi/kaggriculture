@@ -193,12 +193,12 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 |---|---|---|---|
 | `TOWN-001` | step 0、hour 0/23、day rollover | day/hour/step 映射无 off-by-one。 | 【证据: source:kaggriculture.py:888,926（`day=step//turns_per_day`；`obs0.day=next_step//turns_per_day`）】 |
 | `TOWN-002` | town tick 前一回合/当回合/后一回合 | 玩家市场先执行，town 后消费，价格刷新顺序一致。 | 【证据: source:kaggriculture.py:918-919,727（`_process_market`→`_town_consume`→`_refresh_prices`）】 |
-| `TOWN-003` | day 9/10/19/20 的 center multiplier | 精确确认阈值及 observation day 口径。 | 【证据: source:kaggriculture.py:104,722-725（`TOWN_CENTER_DEMAND_SCHEDULE=[(20,4),(10,2),(0,1)]`：day9→1, day10→2, day19→2, day20→4）】 |
-| `TOWN-004` | 商店解锁日 day 3/6/9/12/15/18/21/24（每 3 天，首店 day 3，共 8 家；day 0 无店） | 与 wheel 一致。 | 【证据: microtest（PASS vs PASS，默认 seed）：解锁序列 PIZZA_SHOP(day3)→BRUNCH_SPOT(6)→PET_CAFE(9)→BAKERY(12)→FARMERS_MARKET(15)→SMOOTHIE_SHOP(18)→ICE_CREAM_SHOP(21)→YARN_STORE(24)，之后稳定。源码 kaggriculture.py:862-868（`next_day%shop_interval==0`）】 |
+| `TOWN-003` | day 9/10/19/20 与每 24 回合 center tick | 1.32.6 无 day-threshold ramp；每个 tick 对非 fertilizer 产品恒定消费 1。 | 【证据: `tests/t2_ledger/test_absorption.py::test_center_demand_constant_no_day_thresholds`；pinned source `townCenterSellInterval=24`】 |
+| `TOWN-004` | 商店解锁日 day 3/6/9/12/15/18/21/24（每 3 天，共 8 个实例） | 每次有放回抽取一个商店实例；允许重复，不保证八类齐全。 | 【证据: `tests/t1_capability/test_cap_town_boundary.py::test_unlock_is_with_replacement_not_a_permutation` 与固定 seed 多重集轨迹】 |
 | `TOWN-005` | 普通店、单品店、无关产品 | 每 tick 分别 1/2/0 件。 | 【证据: source:kaggriculture.py:715-720（单品店 `multiplier=2`，多品店 `=1`，无关产品不在 SHOPS 内则不减）】 |
 | `TOWN-006` | 市场库存不足 town 消费量 | 允许库存降至官方 environment定义范围，价格同步刷新。 | 【证据: source:kaggriculture.py:715-725（直接 `inventory-=mult`，无下限钳制，可为负）】 |
 | `TOWN-007` | 同 seed 重跑、不同 seed、玩家编号交换 | 同 seed 解锁序列可复现；线上 agent 不读取隐藏 seed。 | 【证据: source:kaggriculture.py:847-849,865-868（稳定 RNG：seed 与 day 派生）；`+design`（不读隐藏 seed 为 agent 约束）】 |
-| `TOWN-008` | 最后一家商店已解锁后继续到解锁日 | 列表不重复、不越界。 | 【证据: source:kaggriculture.py:865-868（`remaining` 空时不再 append）】 |
+| `TOWN-008` | 已有 8 个商店实例后继续到解锁日 | 列表不再增长但可包含重复类型；实例数不超过 8。 | 【证据: `tests/t1_capability/test_cap_town_boundary.py` 的 cap 与 duplicate guards】 |
 | `TOWN-009` | weedSpawnChance=0/1/default，固定 seed | 0 不生成、1 对可用空地生成、default 可复现。 | 【证据: source:kaggriculture.py:814-818（仅 `None` 格、概率 `weedChance`；RNG 由 seed 派生）】 |
 
 ## 6. T2/T3：账本和 Capability 门禁

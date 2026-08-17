@@ -19,8 +19,9 @@ Replay correlation is not counterfactual value. Public leaderboard score is a dy
 1. Read this file completely.
 2. Read `docs/COMPETITION_OVERVIEW.md` sections 1 and 3 for the task and scoring frame.
 3. Read `docs/RESEARCH.md` sections 1 and 2 for current state and active conclusions.
-4. Read only the relevant sections of `docs/BLUEPRINT.md`, `docs/MODELING.md`, and `docs/TESTING.md` for the requested change.
-5. Search `docs/EXPERIMENT_HISTORY.md` by experiment ID, commit, submission ID, or hypothesis. Do not read it front-to-back and do not treat archived decisions as current authorization.
+4. For research or planning work, read the selected card in `docs/RESEARCH.md` and its stable contract in `docs/PROBLEM_MAP.md`.
+5. Read only the relevant sections of `docs/BLUEPRINT.md`, `docs/MODELING.md`, and `docs/TESTING.md` for the requested change.
+6. Search `docs/EXPERIMENT_HISTORY.md` by experiment ID, commit, submission ID, or hypothesis. Do not read it front-to-back and do not treat archived decisions as current authorization.
 
 Before changing behavior, inspect Git status and recent commits, identify the production configuration from code and `src/agent/params/strategy.json`, and verify that narrative claims still match the implementation. Before replay conclusions, audit the relevant catalog. Before an online action, query current submission state and limits; never infer them from prose.
 
@@ -43,10 +44,11 @@ Historical documents and immutable ledger rows may contain `champion`. Unless th
 
 - `docs/COMPETITION_OVERVIEW.md`: stable rules, environment facts, and scoring semantics.
 - `docs/MODELING.md`: mechanisms, mathematical models, evidence boundaries, and durable conclusions.
+- `docs/PROBLEM_MAP.md`: stable subproblem contracts: inputs, outputs, information boundaries, oracles, task-specific metrics, budgets, and dependencies. It contains no current experiment state.
 - `docs/BLUEPRINT.md`: current implementation contracts, dependencies, gates, and readiness.
 - `docs/RESEARCH.md`: the only current, dated research-state index: hypothesis, preregistration, evidence, decision, and next question.
 - `docs/EXPERIMENT_HISTORY.md`: append-only archive. Completed campaigns and superseded reports live here.
-- `docs/SUBMISSIONS.md`: one ledger row per actual submission plus schema notes only.
+- `docs/SUBMISSIONS.md`: one immutable ledger row per actual upload plus one evidence-backed review per strategy artifact. Exact resubmits and same-strategy rebuilds remain separate ledger rows but share a review.
 - `docs/REPLAY_GOVERNANCE.md`: replay provenance, retention, synchronization, and audit rules only.
 - `docs/PERSPECTIVES_ANALYSIS.md`: hypothesis generator; it does not authorize implementation or promotion.
 - `docs/TESTING.md` and `docs/SUBMIT_CHECKLIST.md`: verification and release contracts.
@@ -90,6 +92,14 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 - After upload, wait for a meaningful multi-hour window and enough public matches. Do not rotate submissions on minute-scale score movement.
 - Credentials and raw replay never enter Git. Remote experiment branches may push reproducible code, manifests, derived results, and documentation.
 
+## Review, planning, and rolling targets
+
+- For a code review, inspect Git status and recent commits, production configuration, submission tags, the relevant module boundaries, OFF-path behavior, and the matching test layers before reading historical narrative.
+- A research implementation starts from one `PLAN_READY` card in `docs/RESEARCH.md`. The card must reference `docs/PROBLEM_MAP.md` and specify its hypothesis, inputs/outputs, code scope, data splits, task-appropriate metrics, gates, compute/memory limits, stop conditions, and deliverables.
+- In plan mode, map plan steps directly to that card's acceptance criteria. If required fields are missing, report the card as `DRAFT` or `BLOCKED`; do not invent thresholds or begin implementation.
+- At the end of every research goal, re-evaluate the portfolio from current evidence. Record the decision on the completed card and leave exactly one highest-priority next card as `PLAN_READY`, or explicitly record why no card is ready. The next card must solve the current bottleneck; it must not inherit the previous lane merely for continuity.
+- A completed implementation does not imply a solved subproblem. Task-level acceptance is necessary; production promotion still requires the closed-loop gate in `EVAL-01`.
+
 ## Verification
 
 Run checks proportionate to the change. Submission-affecting changes require the full release set:
@@ -109,8 +119,9 @@ Before submission or replay analysis, audit the relevant `replay_catalog/*.json`
 
 - Update `docs/RESEARCH.md` while a question is current; include evidence paths and time scope.
 - Update `docs/MODELING.md` only when a durable mechanism, evidence boundary, or strategic conclusion changes.
+- Update `docs/PROBLEM_MAP.md` only when a stable subproblem boundary, interface, oracle, metric family, budget class, or dependency changes.
 - Update `docs/BLUEPRINT.md` only when an implementation contract, dependency, gate, or readiness state changes.
-- Add one row to `docs/SUBMISSIONS.md` only after an actual upload.
+- Add one row to `docs/SUBMISSIONS.md` only after an actual upload; update its artifact review only from audited evidence. Mark old submissions without sufficient evidence `LEGACY_NO_REVIEW` rather than reconstructing a narrative.
 - Archive completed campaign detail in `docs/EXPERIMENT_HISTORY.md`; do not duplicate it across current documents.
 
 At handoff, leave the worktree understandable: current conclusions aligned with code, validation recorded, relevant changes committed, and any required remote synchronization command stated for the user to run.
