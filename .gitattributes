@@ -1,0 +1,29 @@
+# Store text as LF so macOS and Windows checkouts do not churn diffs.
+# Do not renormalize historical blobs unless a dedicated commit says so.
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.whl binary
+*.gz binary
+*.tar binary
+*.zip binary
+*.pyd binary
+*.dll binary
+*.so binary
+*.dylib binary
