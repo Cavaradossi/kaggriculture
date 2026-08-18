@@ -25,7 +25,7 @@
 | 路线        | Problem ID                        | 当前最好证据                                                                                | 已排除的具体实现                                                                                  | 当前状态                   | 下一问题                                                             |
 | --------- | --------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------- |
 | 机制与账本     | `MECH-01`                         | 1.32.6 的动作、价格、town、作物、动物与库存关键语义已有源码/微测                                                | 旧 1.32.4 town 阶跃、错误 SELL/BUY 假设                                                           | `STABLE_FOUNDATION`    | 仅在版本或未覆盖边界变化时重开                                                  |
-| 生产与资本     | `ECON-01`                         | 活农场 pickle fork 24 步 mismatch 0；冻结 macro 可执行；`score_candidate` 一日相对 MAE≈2.58 不是活农场 forward | 阈值守卫 `capital_payback`/`day_cash_dp`（OFF）；`option_consumer` 增产但转移给对手；账本当 1 日 forward | `OPEN`                 | `CARD-ECON-01` 已 `LEDGER_FORWARD_REJECTED`。不自动开求解器。当前无 `PLAN_READY` |
+| 生产与资本     | `ECON-01`                         | 活农场 pickle fork 24 步 mismatch 0；冻结 macro 可执行；`score_candidate` 一日相对 MAE≈2.58 不是活农场 forward | 阈值守卫 `capital_payback`/`day_cash_dp`（OFF）；`option_consumer` 增产但转移给对手；账本当 1 日 forward；ECON-02 三冻结 overlay train 对 production 均值均负 | `OPEN`                 | `CARD-ECON-02` 已 `DECIDED_REJECT`。当前无 `PLAN_READY` |
 | 市场博弈      | `MARKET-01`、`OPP-01`              | 合成信念 WHEAT Bellman 已修；OPP-01 标签退化；EVAL incumbent WHEAT 非零日率约 `0.51`；OPP-02 FERTILIZER 守恒否决；MARKET-03 WHEAT 区间未过 `0.9×` persistence | E6 规则消费者、合成 HMM 当真实信念、production self-play 当唯一对照、未过门的 interval CVaR 消费者 | `OPEN`                 | 当前无 `PLAN_READY`。`CARD-MARKET-03` 已 `DECIDED_REJECT`；不自动开 MARKET-04 |
 | 路径与调度     | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010                                      | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN`                 | `CARD-SCHED-02` 规格已齐但仍不激活；禁止扩 foundation 随机图 |
 | 搜索与 value | `VALUE-01`                        | production-state atlas 已能打终局 option 标签；1 日 rollout 在 late/liq 有诊断相关 | P2-P2J 弱教师；P5 terminal evaluator；VALUE-02 `ledger_proxy`；VALUE-02 `phase_option_prior`（连设计集 early 也负） | `OPEN`                 | 快照+option 名的手写净值不够；未证明存在可观测 teacher。不自动开 VALUE-03 |
@@ -73,7 +73,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 ## 4. 当前研究卡片
 
-卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。`CARD-MARKET-02`、`CARD-OPP-01`、`CARD-EVAL-01`、`CARD-OPP-02`、`CARD-MARKET-03`、`CARD-ECON-01` 均已决。`exp/win/market-03` 与 `exp/win/econ-01` 均须停止。不开 MARKET-04，不激活 SCHED-02，不自动开 VALUE-03。holdout `13564–13579`、`13624–13639`、`13764–13779`、`13864–13879`、`13924–13939`、`14032–14047` 仍密封。当前无 `PLAN_READY`（`STOP_AND_REPORT`）。缺失条件：下一张若要可提交，必须是新分支上的 `PRODUCTION_CANDIDATE`，用已证明的引擎 fork（不是 ledger）给资本 overlay 打配对 game-margin，对照 in-tree production **和** 冻结 incumbent，且不得复用 `option_consumer`。本轮不激活该卡。
+卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。`CARD-MARKET-02`、`CARD-OPP-01`、`CARD-EVAL-01`、`CARD-OPP-02`、`CARD-MARKET-03`、`CARD-ECON-01`、`CARD-ECON-02` 均已决。`exp/win/econ-02` 在 train 选择失败后停止，不读 validation/holdout，不上传。不开 MARKET-04，不激活 SCHED-02，不自动开 VALUE-03。holdout `13564–13579`、`13624–13639`、`13764–13779`、`13864–13879`、`13924–13939`、`14032–14047`、`14128–14143` 仍密封。当前无 `PLAN_READY`（`STOP_AND_REPORT`）。
 
 每张卡片必须包含以下组合治理字段：
 
@@ -170,7 +170,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 - **distance_to_upload**：`BLOCKED: ledger is not a live-farm forward; no closed-loop capital consumer was gated`
 - **证据**：`exp/win/econ-01`；`src/agent/experiments/results/econ_forward/decision.json`；validation `summary_validation.json`。smoke `14000–14003` 日 `3/8` fork mismatch `0`。dev 16 seed × 4 日 64 行 fork `0`、macro unsafe `0`、ledger MAE `≈2.56`。validation 64 行 fork `0`、macro unsafe `0`、ledger 相对 MAE `≈2.58`（门 `<=0.15`）。holdout `14032–14047` 未读。未改 `strategy.json`，未上传。
 - **决策**：接受引擎 pickle+session identity fork 与冻结 overlay 的可执行性。拒绝 `score_candidate` 季节 `cash_path` 作为活农场一日 forward。禁止据此上 DP/CP-SAT、改生产默认、或把 wheat_cap overlay 当已晋级消费者。
-- **下一张 `PLAN_READY`**：无。`STOP_AND_REPORT`。本分支停止。
+- **下一张 `PLAN_READY`**：无（本卡已决）。组合重评后的唯一下一卡是 `CARD-ECON-02`，在新分支 `exp/win/econ-02`。
 - **Problem**：`ECON-01`。experiment ID `CAPITAL-FORWARD-EQUIV-001`。分支 `exp/win/econ-01`。不是 MARKET-04、不是 VALUE-03、不是 SCHED-02、不改生产默认、不上传。
 - **事实，不是愿望**：当前生产资本决策就是 `staged_cap2` 手写日界（土地 6/11/12、三象限、wheat/melon/strawberry 上限、mixed herd）加上 `terminal_sweep`。它能活过 720 步，但没有被证明是最优承诺，也没有一个与引擎逐步对齐的联合 forward model。账本 `score_candidate` 评的是离线候选配额，不是“把活农场状态推到终局”的转移函数；`_fast_score_candidate` 只是 online proxy。
 - **已排除的是实现，不是“资本建模”这个词**：`capital_payback`（day18 停买动物）和 `day_cash_dp`（现金不足则冻扩张）都是默认 OFF 的阈值守卫，不是求解器。`option_consumer` 把作物产能推高后，出现过己方余额升、对手升得更多的配对（Q52/Q53 诊断）。`ART-TOP1-JOINT` 的第四象限在线上不如三象限 incumbent。这些只说明“再买一层资本/再推一层产能”经常有共享市场外部性，不能推出“必须上 DP/CP-SAT”。
@@ -194,6 +194,24 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 - **停止条件**：fork mismatch、缺 incumbent 包、读 holdout、改生产默认、上传、打开 OFF 层、把本卡当求解器、续跑 MARKET-04。
 - **交付**：`prereg(...)` 含合同与种子；`experiment(...)` 含 runner/微测/结果；`record(...)` 更新本卡并重评下一张唯一 `PLAN_READY`（不得自动开 SCHED-02 / MARKET-04 / VALUE-03）。
 - **禁止结论**：fork 成功 ≠ 资本最优；ledger MAE 过门 ≠ 可上 DP/CP-SAT；macro 可执行 ≠ 可晋级 overlay；本卡过门 ≠ 上传。
+
+### CARD-ECON-02 Engine-Selected Capital Overlay
+
+- **状态**：`DECIDED_REJECT`（train 无 macro 对 production 与 incumbent 均值都非负；未读 validation/holdout，未上传）
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：`BLOCKED: train selection found no overlay with both mean paired margins >= 0`
+- **证据**：`exp/win/econ-02`；`src/agent/experiments/results/econ_overlay/decision.json`。offpath 2 seed 哈希相等。smoke 16 局 0 crash。train 96 局 0 crash。`wheat_cap_plus_5` vs production mean `-3.125`（7D/1L）、vs incumbent `+7830`。`expansion_hands_plus_2` vs production `-6768`（8L）。`max_paid_land_3` vs production `-3231`。未读 `14112–14143`。`capital_macro_overlay` 仍 false。
+- **决策**：拒绝本卡消费者。禁止用 train 改阈值或换第四个 macro。禁止上传。本分支停止。
+- **下一张 `PLAN_READY`**：无。`STOP_AND_REPORT`。
+- **Problem**：`ECON-01`、`EVAL-01`、`POLICY-01`。experiment ID `CAPITAL-MACRO-OVERLAY-001`。分支 `exp/win/econ-02`。不是 option_consumer 续跑，不是 MARKET-04，不写 `overlay_lookup`。
+- **唯一假设**：默认 OFF 的 `capital_macro_overlay` 把 train 上按引擎配对 game-margin 选出的**一个**冻结 `staged_cap2` 参数增量接到线上后，validation 对 IsolatedFileAgent production **和** incumbent `6ad08fe` 均为 Wilson `STRICTLY_BETTER`（`ci_low>0.5` 且 mean paired margin `>=0`）；对冻结 P3 `2c6ea81` 不得为 `WORSE`（INCONCLUSIVE 可过）。失败即拒，不改生产默认，不上传。
+- **冻结 macro**：`wheat_cap_plus_5`（`wheat_full_cap=55`）；`expansion_hands_plus_2`（`expansion_hands=14`）；`max_paid_land_3`（`max_paid_land=3`）。对照 = 当前 production（层 false）。线上无搜索、无 ledger。
+- **Train 选择（一次）**：每 macro 对 production 与 incumbent 做 8 seed 双座位。`score=min(mean_vs_prod, mean_vs_inc)`。只保留两个 mean 都 `>=0` 且 score 最高的唯一 macro。没有则停，不读 validation。不用 own cash、publicScore、P3 来选。
+- **数据边界**：smoke `14100–14103`；train `14104–14111`；validation `14112–14127`；sealed holdout `14128–14143`。与 `13000–14047` 互斥。
+- **代码范围**：新层默认 false；`planner_day` 只 overlay 上述键；离线 `tools/econ_overlay.py` 只改 artifact `strategy.json`。通过前不改本树生产默认。
+- **通过则上传**：打开选出的 macro、跑 SUBMIT_CHECKLIST、查询额度与 latest-2、上传 challenger。之后本分支停止并等待收敛。
+- **禁止结论**：ECON-01 fork 可执行 ≠ 本卡 overlay 已晋级；对 production 的 Wilson ≠ 已过 incumbent。
 
 ### CARD-OPP-01 Residual Supply Forecast
 

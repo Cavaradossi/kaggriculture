@@ -1,0 +1,22 @@
+{
+  "experiment_id": "CAPITAL-MACRO-OVERLAY-001",
+  "card": "CARD-ECON-02",
+  "decision": "DECIDED_REJECT",
+  "reason": "train_selection_no_macro_nonnegative_vs_production_and_incumbent",
+  "selected_macro": null,
+  "holdout_read": false,
+  "validation_read": false,
+  "upload": false,
+  "strategy_json_production_layer": false,
+  "evidence": {
+    "offpath": "src/agent/experiments/results/econ_overlay/offpath_noop.json",
+    "smoke": "src/agent/experiments/results/econ_overlay/summary_smoke.json",
+    "train": "src/agent/experiments/results/econ_overlay/summary_train.json",
+    "train_means": {
+      "wheat_cap_plus_5": {"production": -3.125, "incumbent": 7830.0625},
+      "expansion_hands_plus_2": {"production": -6768.25, "incumbent": 2080.8125},
+      "max_paid_land_3": {"production": -3231.1875, "incumbent": 1176.4375}
+    }
+  },
+  "notes": "All three frozen overlays have mean paired margin < 0 versus in-tree production on train 14104-14111. wheat_cap_plus_5 is nearly a draw versus production and STRONGLY better versus incumbent, but the frozen rule requires both means >= 0. Did not read validation 14112-14127 or holdout 14128-14143. Did not retune."
+}

@@ -82,6 +82,7 @@ L_SUPPLY_INTERVAL = "supply_interval"      # E3 hold sells when opp dumps
 # because it patched Hungarian post-hoc; this replaces the re-run entirely.
 L_ASSIGNMENT_CACHE = "assignment_cache"
 L_INTERVAL_CVAR_CONSUMER = "interval_cvar_consumer"  # MARKET-03: interval robust/CVaR sell snap; default OFF
+L_CAPITAL_MACRO_OVERLAY = "capital_macro_overlay"  # ECON-02: frozen staged_cap2 param delta; default OFF
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
@@ -94,7 +95,8 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE,
               L_INVENTORY_CONTROL, L_MISSION_STICK, L_DAY_CASH_DP,
-              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE, L_INTERVAL_CVAR_CONSUMER)
+              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE, L_INTERVAL_CVAR_CONSUMER,
+              L_CAPITAL_MACRO_OVERLAY)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -132,6 +134,7 @@ DEFAULTS = {
     L_SUPPLY_INTERVAL: False,
     L_ASSIGNMENT_CACHE: False,
     L_INTERVAL_CVAR_CONSUMER: False,
+    L_CAPITAL_MACRO_OVERLAY: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -467,6 +470,9 @@ PARAM_DEFAULTS = {
         "melon_enabled": False,
         "wheat": {"q10": 0.0, "q90": 0.0, "fitted": False},
         "melon": {"q10": 0.0, "q90": 0.0, "fitted": False},
+    },
+    L_CAPITAL_MACRO_OVERLAY: {
+        "macro": "none",
     },
 }
 

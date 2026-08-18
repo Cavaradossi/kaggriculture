@@ -1,0 +1,51 @@
+{
+  "experiment_id": "CAPITAL-MACRO-OVERLAY-001",
+  "card": "CARD-ECON-02",
+  "title": "Engine-selected frozen staged_cap2 overlay vs production and incumbent",
+  "preregistered_at": "2026-08-18",
+  "status": "DECIDED_REJECT",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "not_a_continuation_of": ["CARD-ECON-01", "option_consumer", "CARD-MARKET-03"],
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "hypothesis": "A default-OFF capital_macro_overlay applying one frozen staged_cap2 param delta selected on train by engine paired game-margin is STRICTLY_BETTER than IsolatedFileAgent production and incumbent on validation; versus P3 it is not WORSE.",
+  "layer": "capital_macro_overlay",
+  "default": false,
+  "must_prove_offpath_noop": true,
+  "macros": {
+    "wheat_cap_plus_5": {"wheat_full_cap": 55},
+    "expansion_hands_plus_2": {"expansion_hands": 14},
+    "max_paid_land_3": {"max_paid_land": 3}
+  },
+  "train_selection": {
+    "score": "min(mean_paired_margin_vs_production, mean_paired_margin_vs_incumbent)",
+    "require_both_means_nonnegative": true,
+    "do_not_use": ["own_cash", "publicScore", "p3"]
+  },
+  "controls": {
+    "production": "in-tree main.py IsolatedFileAgent; overlay_lookup absent; capital_macro_overlay false",
+    "incumbent": "git archive 6ad08fe6bc4435176c6ee1ee98a812045b88b636",
+    "p3": "git archive 2c6ea812917ede770e8b4434fef8c8e1379432aa; report-only for selection; WORSE veto on validation"
+  },
+  "seeds": {
+    "smoke": {"lo": 14100, "hi": 14103},
+    "train": {"lo": 14104, "hi": 14111},
+    "validation": {"lo": 14112, "hi": 14127},
+    "holdout": {"lo": 14128, "hi": 14143, "sealed": true, "unread_this_card": true}
+  },
+  "gates": {
+    "smoke": {"opponents": ["production", "incumbent"], "seats": 2, "crash": 0, "illegal": 0},
+    "validation": {
+      "production": "STRICTLY_BETTER",
+      "incumbent": "STRICTLY_BETTER",
+      "p3": "not WORSE"
+    }
+  },
+  "forbidden_seed_reuse": [
+    "13000-13159", "13200-13223", "13300-13315", "13400-13407",
+    "13500-13579", "13600-13639", "13700-13779", "13800-13939", "14000-14047"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "experiment_id": "CAPITAL-MACRO-OVERLAY-001",
+  "split": "smoke",
+  "smoke": true,
+  "macros": [
+    "wheat_cap_plus_5"
+  ],
+  "n_games": 16,
+  "scored_at": "2026-08-18T06:00:13Z",
+  "crashes": 0,
+  "illegals": 0,
+  "matchups": {
+    "production": {
+      "wilson": {
+        "n": 4,
+        "wins": 1,
+        "draws": 3,
+        "losses": 0,
+        "paired_score": 0.625,
+        "ci_low": 0.21942204237515112,
+        "ci_high": 0.9081029525238491,
+        "mean_paired_margin": 44.75
+      },
+      "verdict": "INCONCLUSIVE",
+      "n_clusters": 4
+    },
+    "incumbent": {
+      "wilson": {
+        "n": 4,
+        "wins": 4,
+        "draws": 0,
+        "losses": 0,
+        "paired_score": 1.0,
+        "ci_low": 0.5100999795960008,
+        "ci_high": 1.0,
+        "mean_paired_margin": 7705.125
+      },
+      "verdict": "STRICTLY_BETTER",
+      "n_clusters": 4
+    }
+  },
+  "pass": true
+}

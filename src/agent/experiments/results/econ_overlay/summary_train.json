@@ -1,0 +1,142 @@
+{
+  "experiment_id": "CAPITAL-MACRO-OVERLAY-001",
+  "split": "train",
+  "smoke": false,
+  "macros": [
+    "wheat_cap_plus_5",
+    "expansion_hands_plus_2",
+    "max_paid_land_3"
+  ],
+  "n_games": 96,
+  "scored_at": "2026-08-18T06:12:28Z",
+  "selected_macro": null,
+  "selection": {
+    "wheat_cap_plus_5": {
+      "ok": false,
+      "means": {
+        "production": -3.125,
+        "incumbent": 7830.0625
+      },
+      "score": -3.125,
+      "detail": {
+        "crashes": 0,
+        "illegals": 0,
+        "matchups": {
+          "production": {
+            "wilson": {
+              "n": 8,
+              "wins": 0,
+              "draws": 7,
+              "losses": 1,
+              "paired_score": 0.4375,
+              "ci_low": 0.17449559995652003,
+              "ci_high": 0.7410563524823395,
+              "mean_paired_margin": -3.125
+            },
+            "verdict": "INCONCLUSIVE",
+            "n_clusters": 8
+          },
+          "incumbent": {
+            "wilson": {
+              "n": 8,
+              "wins": 7,
+              "draws": 0,
+              "losses": 1,
+              "paired_score": 0.875,
+              "ci_low": 0.5291051942301386,
+              "ci_high": 0.9775830911367038,
+              "mean_paired_margin": 7830.0625
+            },
+            "verdict": "STRICTLY_BETTER",
+            "n_clusters": 8
+          }
+        }
+      }
+    },
+    "expansion_hands_plus_2": {
+      "ok": false,
+      "means": {
+        "production": -6768.25,
+        "incumbent": 2080.8125
+      },
+      "score": -6768.25,
+      "detail": {
+        "crashes": 0,
+        "illegals": 0,
+        "matchups": {
+          "production": {
+            "wilson": {
+              "n": 8,
+              "wins": 0,
+              "draws": 0,
+              "losses": 8,
+              "paired_score": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.3244156195108769,
+              "mean_paired_margin": -6768.25
+            },
+            "verdict": "WORSE",
+            "n_clusters": 8
+          },
+          "incumbent": {
+            "wilson": {
+              "n": 8,
+              "wins": 5,
+              "draws": 0,
+              "losses": 3,
+              "paired_score": 0.625,
+              "ci_low": 0.30573785458380187,
+              "ci_high": 0.863158240538479,
+              "mean_paired_margin": 2080.8125
+            },
+            "verdict": "INCONCLUSIVE",
+            "n_clusters": 8
+          }
+        }
+      }
+    },
+    "max_paid_land_3": {
+      "ok": false,
+      "means": {
+        "production": -3231.1875,
+        "incumbent": 1176.4375
+      },
+      "score": -3231.1875,
+      "detail": {
+        "crashes": 0,
+        "illegals": 0,
+        "matchups": {
+          "production": {
+            "wilson": {
+              "n": 8,
+              "wins": 1,
+              "draws": 3,
+              "losses": 4,
+              "paired_score": 0.3125,
+              "ci_low": 0.10240597465834517,
+              "ci_high": 0.6442498826582337,
+              "mean_paired_margin": -3231.1875
+            },
+            "verdict": "INCONCLUSIVE",
+            "n_clusters": 8
+          },
+          "incumbent": {
+            "wilson": {
+              "n": 8,
+              "wins": 5,
+              "draws": 0,
+              "losses": 3,
+              "paired_score": 0.625,
+              "ci_low": 0.30573785458380187,
+              "ci_high": 0.863158240538479,
+              "mean_paired_margin": 1176.4375
+            },
+            "verdict": "INCONCLUSIVE",
+            "n_clusters": 8
+          }
+        }
+      }
+    }
+  },
+  "pass": false
+}

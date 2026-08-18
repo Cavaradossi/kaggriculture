@@ -177,6 +177,14 @@
         "sealed": true,
         "use": "unread until A+B+C pass; never reuse 13000-13939"
       }
+    },
+    "CAPITAL-MACRO-OVERLAY-001": {
+      "card": "CARD-ECON-02",
+      "status": "DECIDED_REJECT",
+      "smoke": {"lo": 14100, "hi": 14103},
+      "train": {"lo": 14104, "hi": 14111, "use": "macro selection only"},
+      "validation": {"lo": 14112, "hi": 14127, "use": "sole promotion read"},
+      "holdout": {"lo": 14128, "hi": 14143, "sealed": true, "use": "unread until validation pass"}
     }
   }
 }
