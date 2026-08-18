@@ -108,7 +108,7 @@ RL 不是原则上错误，但在模拟吞吐、动作空间和剩余赛期不�
 - 优化目标是对真实对手分布的胜率；公开动态分数只是带时间戳的外部观测。
 - train/validation/holdout 必须互斥；反复查看同一 seeds 会形成实验过拟合。
 - 公开 Code 和 Discussion 是假设来源。标题、票数和作者自报分数不证明代码强度，应下载、审计许可、固定版本并闭环复验。
-- latest-two 至少保留一个可恢复 incumbent；上传 challenger 后等待多小时和足够对局。
+- latest-two 至少保留一个可恢复 incumbent；上传 challenger 后等待至少 2 小时（CLI `date` 为 UTC）和足够对局；首场公开败局视为该分的实际上限。
 - 可检验子问题：评估器正控/负控/空控、seat bias、真实 frozen incumbent、候选相对 control 的 paired improvement。
 
 ## 13. Codex 综合视角：把问题编译成可审计决策

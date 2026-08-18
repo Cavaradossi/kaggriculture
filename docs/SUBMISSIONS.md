@@ -6,8 +6,9 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
-| 2026-08-18 | `55594768` | `ART-TOP1-CAP2` | incumbent restore | 未打 tag；源 `6ad08fe`；`exp/win/p3-port` @ `3db76c2` 工作区打包 | same-strategy rebuild | CLI 2026-08-18 publicScore **891.8**；上传当日，不作消融 | `RESTORE_ONLY` / `WAITING` |
-| 2026-08-18 | `55594744` | `ART-P3-LOOKUP` | challenger | 未打 tag；`exp/win/p3-port` @ `3db76c2` | 冻结 15-bucket 表端口到当时 production | CLI 2026-08-18 publicScore **940.9**；上传 06:59 UTC，未收敛 | `WAITING` |
+| 2026-08-18 | `55599729` | `ART-OVERLAY-FORCESELL` | challenger | 未打 tag；`exp/win/overlay-window`；P3-port body + always `force_sell` | 独立包，canonical `6a91bd72…` | 上传 `11:24:56` UTC = `19:24` 北京；CLI `PENDING`；墙钟至少等到 `13:24` UTC / `21:24` 北京 | `WAITING` |
+| 2026-08-18 | `55594768` | `ART-TOP1-CAP2` | incumbent restore | 未打 tag；源 `6ad08fe`；`exp/win/p3-port` @ `3db76c2` 工作区打包 | same-strategy rebuild | CLI 2026-08-18 ~09:47 UTC / 17:47 北京 publicScore **883.5**（更早快照 891.8）；不作消融 | `RESTORE_ONLY` / `WAITING` |
+| 2026-08-18 | `55594744` | `ART-P3-LOOKUP` | challenger | 未打 tag；`exp/win/p3-port` @ `3db76c2` | 冻结 15-bucket 表端口到当时 production | CLI 2026-08-18 ~11:24 UTC publicScore **902.9**（早先 940.9）；将被 latest-2 新 challenger挤出 | `WAITING` |
 | 2026-08-17 | `55575319` | `ART-P3-LOOKUP` | challenger | `sub/2026-08-17-p3-lookup-55575319`；`2c6ea81` | 独立包，gzip `8c0b1238…` | 曾约 `941.5`；2026-08-18 CLI **889.0**（已挤出 latest-2） | `REVIEWED` |
 | 2026-08-17 | `55575310` | `ART-TOP1-CAP2` | incumbent restore | `sub/2026-08-17-incumbent-restore-55575310`；`6ad08fe` | 同策略重建，gzip `f73c52e1…` | publicScore 约 `894.7` | `RESTORE_ONLY` |
 | 2026-08-16 | `55554071` | `ART-OPENING-OFF` | challenger | `sub/2026-08-16-opening-book-off-55554071`；`5110519` | 独立包，gzip `e106414b…` | publicScore 约 `893.3`，已收敛观察 | `REVIEWED` |
@@ -47,14 +48,23 @@ Artifact ID / submission IDs / source commit
 
 ## 3. Artifact 复盘
 
+### ART-OVERLAY-FORCESELL
+
+- **Submissions/source**：`55599729`；工作区 `.wt_overlay_window` / `exp/win/overlay-window`；包 `dist/sub-overlay-forcesell.tar.gz`。
+- **唯一变化**：在冻结 P3-port 本体上，day≥8 每回合固定 `force_sell`（dump_shed），不再用 15-bucket lookup，也不把 day 8–14 的选项粘到终局以外的“表驱动”选择。
+- **本地证据**：smoke seeds `14700–14703` 对 production/sticky `4/4` `STRICTLY_BETTER`。validation `14704–14719` 与 holdout `14720–14735` 各 96 局：对 production / incumbent / sticky 均为 `16/16`，0 crash/illegal；holdout mean paired margin 约 `+5732 / +10737 / +2424`。窗口化 overlay 与二次 sanitize 未过 sticky 门。
+- **线上证据**：上传 `2026-08-18 11:24:56` UTC；当时 latest-2 `{55594744=902.9, 55594768=883.5}`；额度 `numToday=3` `numAllowedNow=2`。`PENDING`，未当收敛。
+- **风险**：本地 16/16 对 sticky 仍可能是场强/种子块特异；未合入 `main`。
+- **结论**：相对线上 lookup/sticky lineage 的唯一行为 challenger；公开分需 ≥2 小时与足够对局后再判断。
+
 ### ART-P3-LOOKUP
 
 - **Submissions/source**：confirm `55575319` / `2c6ea81`；port `55594744` / `exp/win/p3-port` `3db76c2`。
 - **唯一变化**：在 opening-book-off + terminal-sweep production 上启用 15-bucket `overlay_lookup`。port 把同一表接到当时 production。
 - **本地证据**：confirm 三块相对 production `8W/0L`。port val/holdout 各 96 局：vs production/incumbent `STRICTLY_BETTER`，vs 冻结 P3 `INCONCLUSIVE`（mean 0）。
-- **线上证据**：`55594744` CLI 2026-08-18 **940.9**（上传当日，`WAITING`）；`55575319` 同日 **889.0**，已离开 latest-2。
+- **线上证据**：`55594744` CLI 2026-08-18 **940.9**（上传 06:59 UTC = 14:59 北京，`WAITING`）；restore `55594768` 同日约 17:47 北京 **883.5**；`55575319` 同日 **889.0**，已离开 latest-2。
 - **风险**：本地强门没有等比例变成强手层效果。port 实现上 overlay 在 sanitize 之后，且选出的宏可能粘过 day 14。
-- **结论**：lookup overlay 是真实小增益，不是夺冠级阶跃；**未合入 `main`**。等待 `55594744` 长窗口，不轮换。
+- **结论**：lookup overlay 是真实小增益，不是夺冠级阶跃；**未合入 `main`**。后续 `ART-OVERLAY-FORCESELL` 在本地对 sticky port 为 `STRICTLY_BETTER` 后已另传 `55599729`。
 
 ### ART-TOP1-CAP2
 
@@ -113,7 +123,7 @@ Artifact ID / submission IDs / source commit
 
 ## 4. 维护规则
 
-- 实际上传后立即增加台账行；未收敛时写 `WAITING`，收敛复核后只更新该行和对应 artifact review。
+- 实际上传后立即增加台账行；未收敛时写 `WAITING`，收敛复核后只更新该行和对应 artifact review。CLI `date` 是 UTC：换算北京时间须 +8，禁止把无后缀时刻当本地时间。墙钟至少等 2 小时并攒够对局；提交后若已出现公开败局，将该 publicScore 视为实际上限已锁定，仍须看 W/L，不得按分钟分轮换。
 - 重提不创建虚假的新策略结论。逐字节相同写 `exact resubmit`；同策略重新打包写 `same-strategy rebuild`。
 - artifact review 只引用已审计 replay、catalog、结果 JSON 和带时间范围的线上观察。缺证据写 `LEGACY_NO_REVIEW`。
 - 候选研究、预注册和失败过程属于 `RESEARCH.md`/`EXPERIMENT_HISTORY.md`，不进入本文件。

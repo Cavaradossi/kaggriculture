@@ -76,6 +76,12 @@ Evaluation 页面没有公开 rating 的数值初始值、内部更新系数、`
 该命令返回 `numToday`、`numTotal` 和 `numAllowedNow` 等字段。额度是上限，且
 提交后会滚动最近两个被跟踪的 submission；连续实验可能把稳定版本挤出 active 槽位。
 
+`kaggle competitions submissions` 列出的 `date` 是 **UTC**，通常没有 `Z` 或时区后缀。
+本机 Asia/Shanghai 为 UTC+8：CLI 时刻加 8 小时才是北京时间。把无后缀的 `06:59`
+当成北京时间，会把等待窗口多算约 8 小时。页面截止同样是 UTC 口径：23:59 UTC
+对应次日 07:59 北京时间（见上表）。记录 publicScore 时同时写下 CLI UTC 与换算后的
+北京时间。
+
 ### 3.3 最终评测的特殊点
 
 最终截止后不再允许新提交，但已有提交继续跑约两周，以降低估计不确定性，尤其是新 bot 的不确定性。之后，官方会基于这些 episodes 统一进行一次 Bradley-Terry tournament。Kaggle Staff 明确说明，此举是为了降低短期“hot streak”对最终结果的影响。

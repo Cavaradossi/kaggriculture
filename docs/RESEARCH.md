@@ -4,7 +4,7 @@
 
 ## 1. 当前状态
 
-状态口径：2026-08-18 CLI，Asia/Shanghai。公开分是动态外部观测，不是跨时间策略消融。
+状态口径：2026-08-18 CLI；`date` 为 UTC，北京时间 = UTC+8。公开分是动态外部观测，不是跨时间策略消融。墙钟等待至少 **2 小时**；提交后若已出现公开败局，将该 submission 的 publicScore 视为实际上限已锁定。仍须攒够对局看 W/L，禁止按分钟分轮换。
 
 压缩/接管必须保留：`main` 是唯一集成真相；实验分支只许 `exp/<os>/<topic>`；teacher-v1 `0745be0` 是归档；脏工作区已 `stash@{0}`（勿合入 main）。`.wt_value_atlas` 停在 `exp/win/market-03`，不是 VALUE-02。
 
@@ -12,10 +12,11 @@
 |---|---|---|
 | `main` production | `staged_cap2=true`、`terminal_sweep=true`、`opening_book=false`；三象限上限，wheat 50 / melon 15 / strawberry 34；Hungarian；其余研究层 OFF | `src/agent/params/strategy.json`；`main` 尚未合入 P3 overlay |
 | incumbent | `55475353` / `6ad08fe`，可恢复安全锚；`55514254`、`55575310`、`55594768` 是同策略 lineage 的 restore，不是新策略 | `SUBMISSIONS.md` |
-| 最新 challenger | `55594744`，P3 lookup **port** 到当前 production（`overlay_lookup=true`）；源 `exp/win/p3-port` @ `3db76c2`。本地 val/holdout 对 production 与 incumbent 均为 `STRICTLY_BETTER`，对冻结 P3 `INCONCLUSIVE`（margin 0） | `.wt_p3_port` `p3_port/decision.json`；CLI 2026-08-18 publicScore **940.9**（上传当日，未当收敛） |
+| 最新 challenger | `55599729`，`ART-OVERLAY-FORCESELL`：P3-port 本体 + day≥8 固定 dump_shed。源 `.wt_overlay_window`。val/holdout 对 production、incumbent、sticky `55594744` 均为 `16/16` `STRICTLY_BETTER` | 上传 `2026-08-18 11:24:56` UTC = `19:24` 北京；CLI `PENDING`；canonical `6a91bd72…` |
+| 上一 challenger | `55594744`，P3 lookup port；CLI ~11:24 UTC publicScore **902.9**（早先 940.9） | `.wt_p3_port` `p3_port/decision.json`；将被 latest-2 新包挤出 |
 | 被挤出槽位 | `55575319` 现 publicScore **889.0**（曾约 941.5） | 同日 CLI；分数随场强变化 |
-| latest-2 最近记录 | `{55594744=940.9, 55594768=891.8}` | **WAITING_FOR_CONVERGENCE**：禁止按分钟分轮换、禁止再上传、禁止改该 challenger。额度 CLI `numToday=2` `numAllowedNow=3` `numTotal=25` |
-| 生产与线上差异 | 线上 overlay 只在 `exp/win/p3-port`；`main` 不能称为该 artifact 的源码。已知实现风险：`apply_overlay` 在 sanitize 之后，且 day8–14 选出的宏会粘到后续回合 | 分支 diff；`overlay_lookup.py` 仅存在于该实验树 |
+| latest-2 最近记录 | `{55599729=PENDING, 55594768=883.5}`；`55594744=902.9` 仍在列表直至新包 COMPLETE | CLI 2026-08-18 ~11:25 UTC / 19:25 北京。额度 `numToday=3` `numAllowedNow=2` `numTotal=26`。墙钟等到 `13:24` UTC / `21:24` 北京后再判断 |
+| 生产与线上差异 | `main` 仍无 overlay。线上将变为 always-force-sell P3-port，不是 lookup 表 | 实验树 `overlay_lookup.py`；`main` 未改 |
 | 总体差距 | 本地对自身 production 的极强结果没有等比例转化为强手层胜率。公开榜第一约 3188（カワシギ，2026-08-18 CLI） | 不可把 rating 当比例尺度 |
 
 ## 2. 路线组合看板
@@ -38,7 +39,7 @@
 
 ### 3.2 P3 lookup：真实小增益，不是架构阶跃
 
-`CHAMP-P3-CONFIRM` 在 seeds 1070-1077、1086-1093、1094-1101 三块均相对 production `8W/0L`，mean paired margin 分别约 `+6437/+6209/+7378`。`P3-LOOKUP-PORT-001` 把同一 15-bucket 表接到当时 production：val/holdout 各 96 局对 production/incumbent `STRICTLY_BETTER`，对冻结 P3 `INCONCLUSIVE`（mean paired 0）。上传 `55594744`（2026-08-18 06:59 UTC）后 CLI publicScore **940.9**，restore `55594768` 为 **891.8**。这仍是有限场上改善，不是夺冠阶跃。
+`CHAMP-P3-CONFIRM` 在 seeds 1070-1077、1086-1093、1094-1101 三块均相对 production `8W/0L`，mean paired margin 分别约 `+6437/+6209/+7378`。`P3-LOOKUP-PORT-001` 把同一 15-bucket 表接到当时 production：val/holdout 各 96 局对 production/incumbent `STRICTLY_BETTER`，对冻结 P3 `INCONCLUSIVE`（mean paired 0）。上传 `55594744`（2026-08-18 06:59 UTC = 14:59 北京）后 CLI publicScore 曾 **940.9**，同日 18:43 北京为 **902.9**，restore `55594768` 同日约 17:47 北京查询为 **883.5**（更早快照 891.8）。这仍是有限场上改善，不是夺冠阶跃。把 CLI `06:59` 误当北京时间会把等待窗多算约 8 小时。
 
 证据：`2c6ea81`（confirm）、`3db76c2`（port，未合入 `main`）。`55575319` 已被挤出 latest-2。
 
@@ -68,9 +69,20 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
+### CARD-OVERLAY-FORCESELL Always dump_shed from day 8
+
+- **状态**：`DECIDED_ACCEPT`（已上传，未合入 `main`）。分支 `exp/win/overlay-window`，工作区 `.wt_overlay_window`。窗口化 overlay 与二次 sanitize 相对 sticky 为 `WORSE` 或行为恒等。Always `force_sell` 通过 smoke/validation/holdout。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：`0`；已上传 `55599729`。公开收敛窗口未到。
+- **Problem**：`MARKET-01`、`DISTILL-01`、`EVAL-01`。
+- **唯一变化**：P3-port 本体上，day≥8 每回合 dump_shed，替代 15-bucket lookup + sticky 锁定。
+- **证据**：`exp/win/overlay-window` @ `9d58eee`；`src/agent/experiments/results/overlay_window/summary_{smoke,validation,holdout}_forcesell.json`。
+- **禁止结论**：本地 16/16 不能当作公开榜阶跃；`main` 生产默认未改。
+
 ### CARD-VALUE-02 Production-State Value Atlas
 
-- **状态**：`PLAN_READY`（下一张可执行卡）。隔离分支已建：`exp/win/value-atlas-prod` @ `0b258ad`，工作区 `.wt_card_value_02`；prereg `src/agent/experiments/prereg/card_value_02_atlas.json`。**禁止**继续 `.wt_value_atlas` / `exp/win/market-03`。challenger `55594744` 处于等待窗口：本卡是诊断、不可上传，不得轮询或修补 overlay。
+- **状态**：`RUNNING`。隔离分支 `exp/win/value-atlas-prod`，工作区 `.wt_card_value_02`。Runner：`tools/card_value_02_atlas.py`。Smoke 8 状态（seed `13000`，days `5/11/18/25`，sources production+P3）：fork 等价通过；每层 ≥6 个 action-hash distinct option；0 crash。必须用 Kaggle `__get_shared_state` 观测，直接读 `env.state[i].observation` 会让座位 1 近乎 PASS。可观测 shed-MTM evaluator 的分层 Spearman 约 0 且 mid/liquidation 为负；labeled cash-only 与 game-margin 高度相关（~0.97）。**未进 validation、未读 holdout、未改生产、未上传**。不得把 smoke 称为 teacher 成功。证据 `exp/win/value-atlas-prod` @ `031dfc2`；`src/agent/experiments/results/card_value_02/smoke.json`。本卡 `submission_capable: no`，不能由 smoke 上传。
 - **class**：`DIAGNOSTIC`
 - **submission_capable**：`no`
 - **distance_to_upload**：`BLOCKED: observable evaluator must first show a preregistered oracle gap; a later production card must still synthesize and close-loop gate a consumer`
@@ -118,7 +130,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 2. 重新比较路线看板，不默认继承当前 lane。
 3. 检查连续非生产卡计数；达到两张时执行 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT` 或请求组合/合成审批，不得自动续开第三张非生产卡。
 4. 留下恰好一个合规的 `PLAN_READY` 下一卡，或者明确记录“当前无可执行卡片”及缺失条件。
-5. 若上传 challenger，立即切换为收敛等待，不在等待窗口继续开发或轮询。
+5. 若上传 challenger，立即切换为收敛等待（至少 2 小时 UTC 墙钟 + 足够对局；CLI `date` 先按 UTC 换算）。不在等待窗口继续开发或轮询。首场公开败局视为该分实际上限已锁定。
 
 ## 6. 维护规则
 

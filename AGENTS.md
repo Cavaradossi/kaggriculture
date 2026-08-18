@@ -93,7 +93,7 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 - Open-loop replay is suitable for calibration and stress tests, not paired win-rate claims.
 - A new submission requires the repository's strict paired gate, zero crash/illegal actions, performance compliance, package audit, and a frozen recoverable incumbent in the latest-two policy.
 - Before upload, run the fail-closed submission guard with the canonical package hash and a fixed-probe behavior fingerprint. An exact or behavior-equivalent artifact is not a challenger. An incumbent restore is allowed only when the current latest-two no longer contains the frozen incumbent; daily slot rotation is forbidden.
-- After upload, wait for a meaningful multi-hour window and enough public matches. Do not rotate submissions on minute-scale score movement.
+- After upload, wait at least 2 hours on the UTC wall clock from the CLI `date` (convert +8 for Beijing; never treat a bare CLI clock as local) and enough public matches. A first public loss after upload is treated as locking that submission's practical publicScore ceiling; do not wait for a later spike to justify rotation. Do not rotate on minute-scale score movement.
 - Credentials and raw replay never enter Git. Remote experiment branches may push reproducible code, manifests, derived results, and documentation.
 
 ## Review, planning, and rolling targets
