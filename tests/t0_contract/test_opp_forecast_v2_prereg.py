@@ -136,7 +136,7 @@ def test_research_opp2_decided_and_no_plan_ready():
     market3 = text.split("### CARD-MARKET-03", 1)[1].split("### CARD-", 1)[0]
     assert "**状态**：`DECIDED_REJECT`" in opp2
     assert "`DECIDED_ACCEPT`" in eval_c
-    assert "**状态**：`PLAN_READY`" in market3
+    assert "**状态**：`DECIDED_REJECT`" in market3
     ready = 0
     for part in text.split("### CARD-")[1:]:
         status_line = ""
@@ -146,4 +146,4 @@ def test_research_opp2_decided_and_no_plan_ready():
                 break
         if "`PLAN_READY`" in status_line and "不是" not in status_line:
             ready += 1
-    assert ready == 1
+    assert ready == 0

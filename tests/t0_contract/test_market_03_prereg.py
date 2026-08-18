@@ -56,14 +56,55 @@ def test_market03_seeds_disjoint_from_prior_holdouts():
 def test_production_untouched_until_pass():
     data = json.loads(STRATEGY.read_text(encoding="utf-8"))
     assert data["layers"]["e6_consumer"] is False
+    assert data["layers"]["interval_cvar_consumer"] is False
     assert "overlay_lookup" not in STRATEGY.read_text(encoding="utf-8")
-    assert "interval_cvar_consumer" not in data["layers"]
+
+
+def test_holdout_locks_and_fertilizer_non_veto():
+    from tools.interval_belief_common import (
+        HoldoutLocked, action_hash, assert_split_readable, is_conservation_veto,
+        split_for_seed,
+    )
+    assert split_for_seed(13864) == "forecast_holdout"
+    assert split_for_seed(13924) == "closed_loop_holdout"
+    try:
+        split_for_seed(13564)
+        raise AssertionError("13564 must stay locked")
+    except HoldoutLocked:
+        pass
+    try:
+        assert_split_readable("forecast_holdout")
+        raise AssertionError("forecast holdout must stay sealed")
+    except HoldoutLocked:
+        pass
+    assert is_conservation_veto("FERTILIZER", 13, 12, False, 12) is False
+    assert is_conservation_veto("WHEAT", 13, 12, False, 12) is True
+    assert is_conservation_veto("WHEAT", 13, 12, True, 12) is False
+    a = {"market": [["SELL", "WHEAT", 2]]}
+    b = {"market": [["SELL", "WHEAT", 2]]}
+    assert action_hash(a) == action_hash(b)
+    assert action_hash(a) != action_hash({"market": [["SELL", "WHEAT", 1]]})
+
+
+def test_offpath_adjust_is_identity_when_layer_false():
+    from src.agent import interval_cvar_consumer as icc
+    from src.agent.strategy import reset_for_test
+
+    class _State:
+        day = 10
+        hour = 3
+        market = {"inventory": {"WHEAT": 10000}}
+
+    reset_for_test()
+    icc.reset_history()
+    assert icc.is_enabled() is False
+    assert icc.adjust_sell_n(_State(), "WHEAT", 4, {}, liquidate=False) == 4
 
 
 def test_research_market03_is_sole_plan_ready():
     text = RESEARCH.read_text(encoding="utf-8")
     m3 = text.split("### CARD-MARKET-03", 1)[1].split("### CARD-", 1)[0]
-    assert "**状态**：`PLAN_READY`" in m3
+    assert "**状态**：`DECIDED_REJECT`" in m3
     assert "**class**：`PRODUCTION_CANDIDATE`" in m3
     ready = 0
     for part in text.split("### CARD-")[1:]:
@@ -74,4 +115,4 @@ def test_research_market03_is_sole_plan_ready():
                 break
         if "`PLAN_READY`" in status_line and "不是" not in status_line:
             ready += 1
-    assert ready == 1
+    assert ready == 0

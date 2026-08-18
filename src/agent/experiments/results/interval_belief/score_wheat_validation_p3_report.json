@@ -1,0 +1,107 @@
+{
+  "product": "WHEAT",
+  "split": "forecast_validation",
+  "opponent": "p3",
+  "metrics": {
+    "persistence": {
+      "macro": {
+        "interval_score": 21.813425925925923,
+        "coverage": 0.8425925925925926,
+        "mean_width": 15.699999999999989,
+        "pinball_0.1": 1.0482407407407404,
+        "pinball_0.9": 1.1331018518518516,
+        "n_strata": 3
+      },
+      "strata": {
+        "early": {
+          "n": 80,
+          "interval_score": 15.699999999999989,
+          "coverage": 1.0,
+          "mean_width": 15.699999999999989,
+          "pinball_0.1": 0.9512499999999988,
+          "pinball_0.9": 0.6187499999999998
+        },
+        "mid": {
+          "n": 144,
+          "interval_score": 20.72083333333333,
+          "coverage": 0.8055555555555556,
+          "mean_width": 15.699999999999989,
+          "pinball_0.1": 0.885972222222222,
+          "pinball_0.9": 1.186111111111111
+        },
+        "late": {
+          "n": 144,
+          "interval_score": 29.019444444444446,
+          "coverage": 0.7222222222222222,
+          "mean_width": 15.699999999999989,
+          "pinball_0.1": 1.3075,
+          "pinball_0.9": 1.594444444444444
+        }
+      },
+      "extra": {
+        "liquidation": {
+          "n": 48,
+          "interval_score": 32.11666666666667,
+          "coverage": 0.6666666666666666,
+          "mean_width": 15.699999999999989,
+          "pinball_0.1": 1.2387500000000002,
+          "pinball_0.9": 1.9729166666666664
+        },
+        "warmup_ood": null
+      }
+    },
+    "candidate": {
+      "macro": {
+        "interval_score": 21.13271604938272,
+        "coverage": 0.8268518518518518,
+        "mean_width": 17.333333333333332,
+        "pinball_0.1": 1.1310030864197531,
+        "pinball_0.9": 0.9822685185185184,
+        "n_strata": 3
+      },
+      "strata": {
+        "early": {
+          "n": 80,
+          "interval_score": 17.458333333333336,
+          "coverage": 0.9875,
+          "mean_width": 17.333333333333336,
+          "pinball_0.1": 1.0879166666666669,
+          "pinball_0.9": 0.6579166666666666
+        },
+        "mid": {
+          "n": 144,
+          "interval_score": 19.37037037037037,
+          "coverage": 0.8472222222222222,
+          "mean_width": 17.333333333333332,
+          "pinball_0.1": 0.9712962962962963,
+          "pinball_0.9": 0.9657407407407407
+        },
+        "late": {
+          "n": 144,
+          "interval_score": 26.569444444444443,
+          "coverage": 0.6458333333333334,
+          "mean_width": 17.333333333333332,
+          "pinball_0.1": 1.3337962962962964,
+          "pinball_0.9": 1.323148148148148
+        }
+      },
+      "extra": {
+        "liquidation": {
+          "n": 48,
+          "interval_score": 29.972222222222225,
+          "coverage": 0.6875,
+          "mean_width": 17.333333333333336,
+          "pinball_0.1": 1.3347222222222224,
+          "pinball_0.9": 1.6624999999999996
+        },
+        "warmup_ood": null
+      }
+    }
+  },
+  "nonzero": {
+    "n": 368,
+    "n_nonzero": 237,
+    "rate": 0.6440217391304348
+  },
+  "note": "report only; quantiles fit on incumbent train"
+}

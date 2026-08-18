@@ -69,6 +69,11 @@ def reset_sessions():
         reset_q56_feature_log()
     except Exception:
         pass
+    try:
+        from src.agent.interval_cvar_consumer import reset_history
+        reset_history()
+    except Exception:
+        pass
 
 
 def _session_for(player, turn):

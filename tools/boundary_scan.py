@@ -53,6 +53,7 @@ LAYER = {
     # Takeover D-track strategy layers (import only layer-0 config; called by
     # planner_day=3 and market_planner=4, so they sit at layer 2):
     "src.agent.e6_consumer": 2,   # L3 opponent-flow consumer
+    "src.agent.interval_cvar_consumer": 2,  # MARKET-03 interval robust/CVaR sell snap
     "src.agent.market_impact": 2,  # L2 shared-market price coordination
     "src.agent.meta_controller": 2,  # L4 tournament meta-control
     "src.agent.state_parser": 1,

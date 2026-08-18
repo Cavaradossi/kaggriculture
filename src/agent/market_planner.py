@@ -33,6 +33,7 @@ from src.agent.ledger.core import check_shed_inequality
 from src.agent.ledger.absorption import daily_absorption
 from src.agent.strategy import is_enabled as strategy_is_enabled, params as strategy_params
 from src.agent import market_impact, e6_consumer  # L2 / L3 sell-side layers
+from src.agent import interval_cvar_consumer  # MARKET-03; no-op unless layer ON
 from src.agent import strategy as _strategy
 
 # Hire pricing comes from constants.hire_cost (HIRE-FIB-001). This module used to
@@ -653,6 +654,9 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         sell_n = _cohort_sell_cap(state, item, sell_n, opp_intervals, plan, liquidate)
         sell_n = _inventory_control_sell_n(state, item, sell_n, liquidate)
         sell_n = _supply_interval_sell_n(state, item, sell_n, liquidate, plan)
+        sell_n = interval_cvar_consumer.adjust_sell_n(
+            state, item, sell_n, opp_intervals, liquidate=liquidate,
+        )
         if sell_n > 0:
             orders.append(["SELL", item, sell_n])
             projected_sale_cash += sell_n * state.price(item)

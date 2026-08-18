@@ -9,11 +9,12 @@
 > 当前决策与下一步只看 `RESEARCH.md`；实施契约只看 `BLUEPRINT.md`；本文不得作为线上晋级授权。
 > 2026-08-14 迁移时保留原 §15/§16 编号，便于旧代码注释、提交记录和 Git 历史继续定位。
 
-## 2026-08-18 CARD-MARKET-03 preregistered interval-belief consumer
+## 2026-08-18 CARD-MARKET-03 interval-belief consumer
 
 - 假设：默认 OFF 的独立 robust/CVaR 消费者，吃 production-vs-incumbent/P3 的非退化次日净卖出区间，能在三个冻结对照上 Wilson `STRICTLY_BETTER`，通过则上传。
-- 本轮只冻结合同：prereg `interval_belief_consumer.json`；预报 seeds `13800–13879`；闭环 `13900–13939`。守恒否决范围仅 WHEAT/MELON。OPP-02 FERTILIZER 1 单位为诊断。
-- 执行分支 `exp/win/market-03`。`exp/win/value-atlas-v1` 已停。尚未跑 episode。
+- 实现：`interval_cvar_consumer` 层默认 false；`tools/interval_belief.py` `env.run` IsolatedFileAgent；守恒只否决 WHEAT/MELON。
+- 结果：WHEAT/MELON 守恒 0 mismatch；FERTILIZER 诊断不否决；validation WHEAT 非零日率 `≈0.511`。候选 interval score `20.78` 未 ≤ `0.9×` persistence `22.91`。MELON 未评。闭环未跑。holdout 未读。
+- 决策：`DECIDED_REJECT`。生产保持 OFF，不上传，不开 MARKET-04。证据 `src/agent/experiments/results/interval_belief/summary.json`。
 
 
 

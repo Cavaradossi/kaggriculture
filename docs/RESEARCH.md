@@ -26,7 +26,7 @@
 | --------- | --------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------- |
 | 机制与账本     | `MECH-01`                         | 1.32.6 的动作、价格、town、作物、动物与库存关键语义已有源码/微测                                                | 旧 1.32.4 town 阶跃、错误 SELL/BUY 假设                                                           | `STABLE_FOUNDATION`    | 仅在版本或未覆盖边界变化时重开                                                  |
 | 生产与资本     | `ECON-01`                         | 生产资本即 `staged_cap2`+`terminal_sweep` 启发式；三象限 incumbent 优于第四象限 joint | 阈值守卫 `capital_payback`/`day_cash_dp`（OFF）；`option_consumer` 增产但转移给对手 | `OPEN`                 | 先证明活农场 forward 与引擎逐步等价，见 `CARD-ECON-01` DRAFT                     |
-| 市场博弈      | `MARKET-01`、`OPP-01`              | 合成信念 WHEAT Bellman 已修；OPP-01 self-play 标签退化；EVAL incumbent WHEAT 非零日率约 `0.51`；OPP-02 TRACKED 守恒被 FERTILIZER 1 单位否决 | E6 规则消费者、合成 HMM 当真实信念、production self-play 当唯一对照 | `OPEN`                 | 唯一 `PLAN_READY`：`CARD-MARKET-03`（`PRODUCTION_CANDIDATE`）。守恒只否决 WHEAT/MELON |
+| 市场博弈      | `MARKET-01`、`OPP-01`              | 合成信念 WHEAT Bellman 已修；OPP-01 标签退化；EVAL incumbent WHEAT 非零日率约 `0.51`；OPP-02 FERTILIZER 守恒否决；MARKET-03 WHEAT 区间未过 `0.9×` persistence | E6 规则消费者、合成 HMM 当真实信念、production self-play 当唯一对照、未过门的 interval CVaR 消费者 | `OPEN`                 | 当前无 `PLAN_READY`。`CARD-MARKET-03` 已 `DECIDED_REJECT`；不自动开 MARKET-04 |
 | 路径与调度     | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010                                      | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN`                 | `CARD-SCHED-02` 规格已齐但仍不激活；禁止扩 foundation 随机图 |
 | 搜索与 value | `VALUE-01`                        | production-state atlas 已能打终局 option 标签；1 日 rollout 在 late/liq 有诊断相关 | P2-P2J 弱教师；P5 terminal evaluator；VALUE-02 `ledger_proxy`；VALUE-02 `phase_option_prior`（连设计集 early 也负） | `OPEN`                 | 快照+option 名的手写净值不够；未证明存在可观测 teacher。不自动开 VALUE-03 |
 | 蒸馏与 ML    | `DISTILL-01`、`OPP-01`             | P3 lookup 三个 split 均改善 production，端口等价                                                | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏                                    | `OPEN`                 | 教师未过 VALUE/OPP 前不选模型族；不单独开 DISTILL 卡                             |
@@ -73,7 +73,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 ## 4. 当前研究卡片
 
-卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。`CARD-MARKET-02`、`CARD-OPP-01`、`CARD-EVAL-01`、`CARD-OPP-02` 均已决。连续非生产卡已超过两张；按 `d3aa100` 治理与组合明确请求，当前唯一 `PLAN_READY` 是 `CARD-MARKET-03`（`PRODUCTION_CANDIDATE`），在新分支 `exp/win/market-03` 执行。`exp/win/value-atlas-v1` 不得再跑下一张卡。ECON 仍是未齐字段的 DRAFT。SCHED-02 不激活。先前 holdout `13564–13579`、`13624–13639`、`13764–13779` 仍密封。
+卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。`CARD-MARKET-02`、`CARD-OPP-01`、`CARD-EVAL-01`、`CARD-OPP-02`、`CARD-MARKET-03` 均已决。`exp/win/market-03` 在预报区间门失败后停止，不读闭环、不上传、不开 MARKET-04。`exp/win/value-atlas-v1` 不得再跑下一张卡。ECON 仍是未齐字段的 DRAFT。SCHED-02 不激活。holdout `13564–13579`、`13624–13639`、`13764–13779`、`13864–13879`、`13924–13939` 仍密封。当前无 `PLAN_READY`（`STOP_AND_REPORT`）。
 
 每张卡片必须包含以下组合治理字段：
 
@@ -264,7 +264,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 - **distance_to_upload**：`BLOCKED: TRACKED conservation vetoed before WHEAT interval scoring`
 - **证据**：`src/agent/experiments/results/opp_forecast_v2/summary.json`。seat 0 = in-tree production IsolatedFileAgent，seat 1 = incumbent `6ad08fe` IsolatedFileAgent，`env.run`。smoke `13700–13703` 守恒 0 mismatch，终局现金约 5–12 万。generator_development 在 seed `13707` day 26 `FERTILIZER` 上 `label_net=12` vs `conserved_net=13`（1 回合，TRACKED 守恒）。按预注册 `conservation_mismatch==0` 停止。未拟合分位，未读 `13716–13763`，holdout `13764–13779` 未读，`13564–13579` / `13624–13639` 未读。未改 `strategy.json`，`e6_consumer` 仍 false。
 - **决策**：拒绝本卡的 TRACKED 全品守恒合同。禁止声称 3 日均值打败 persistence。禁止退回 OPP-01 self-play 标签当信念。1 单位肥料偏差不是意图识别。FERTILIZER mismatch 改为后续 `CARD-MARKET-03` 的诊断项，不得在本卡上放宽阈值重跑。
-- **下一张 `PLAN_READY`**：`CARD-MARKET-03`（新分支；见该卡）。
+- **下一张 `PLAN_READY`**：无。`CARD-MARKET-03` 已在 `exp/win/market-03` 执行并 `DECIDED_REJECT`。
 - **Problem**：`OPP-01`。新卡，不是 OPP-01 续跑或 addendum。
 - **激活已满足**：`CARD-EVAL-01` 已决；EVAL validation 上 incumbent-as-seat1 WHEAT 非零日率 `≈0.508 >= 0.10`。禁止退回 production self-play。
 - **必须记住**：OPP-01 在 production self-play 上标签恒为 0。holdout `13564–13579` 仍密封，禁止拿来调阈值或当新训练。MARKET-02 合成类型不是要拟合的 HMM。净流量是会计不是意图。
@@ -277,10 +277,10 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 ### CARD-MARKET-03 Interval-Belief Consumer
 
-- **状态**：`PLAN_READY`（本组合唯一；新分支 `exp/win/market-03`）
+- **状态**：`DECIDED_REJECT`（预报区间门失败；未开消费者、未闭环、未上传）
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`
-- **distance_to_upload**：`8` 阶段：`conservation_wheat_melon` → `fertilizer_diagnostic` → `forecast_nondegenerate_interval` → `offpath_noop` → `closed_loop_smoke` → `closed_loop_validation_three_opponents` → `closed_loop_holdout` → `release_gate_and_upload`
+- **distance_to_upload**：`BLOCKED: forecast interval_score missed frozen 0.9× persistence; remaining stages unread`
 - **Problem**：`MARKET-01`、`OPP-01`、`EVAL-01`。新 experiment ID `INTERVAL-BELIEF-CONSUMER-001`，不是 MARKET-02 续跑、不是 OPP-02 addendum、不重开 `e6_consumer`。
 - **唯一假设**：默认 OFF 的窄消费者把 **production vs incumbent / production vs P3** 的次日 WHEAT（门 1 再 MELON）净卖出区间喂进 MARKET-02 已验证的**独立** robust / CVaR continuation 后，在 validation 上对 in-tree production、冻结 incumbent `6ad08fe`、冻结 P3 `2c6ea81` **三个**对手的配对 game-margin 均为 `STRICTLY_BETTER`。预报须先在非退化标签上打败 persistence。
 - **三个对照**：candidate = 本树 production + `interval_cvar_consumer`（默认 false，通过后才 true）。对手矩阵必含 IsolatedFileAgent：`main.py` production、`dist/incumbent-6ad08fe`、`dist/p3-55575319`。禁止 self-play 当唯一对照，禁止 ishu，禁止把 `overlay_lookup` 写进本树。
@@ -294,6 +294,9 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 - **代码范围**：新 prereg `interval_belief_consumer.json`、离线 runner、默认 OFF 的 `interval_cvar_consumer` 层。通过前不改生产默认，不上传。
 - **预算**：48 小时，`min(cpu,8)`，RSS 75% 停扩。
 - **禁止结论**：预报过门 ≠ 意图可识别；MARKET-02 网格 ≠ 本卡消费者；对 production 的 Wilson ≠ 已过 incumbent/P3；上传后的 publicScore 不是本卡门。
+- **证据**：`exp/win/market-03`；`src/agent/experiments/results/interval_belief/summary.json`。smoke `13800–13803` 与全预报 splits 上 WHEAT/MELON 守恒 mismatch `0`。FERTILIZER 诊断仍为 OPP-02 `13707` day 26 `12` vs `13`，未否决。incumbent validation WHEAT `|net|>0` 日率 `≈0.511`（过退化门）。候选 interval score `20.78` 对 persistence `22.91`，未满足 `<=0.9×`（阈值约 `20.62`）。coverage `0.86`、width 未超 `1.25×`。MELON 未评。未读 `13864–13879` / `13908–13939`。`interval_cvar_consumer` 仍 false。
+- **决策**：拒绝本卡消费者。禁止用验证集改分位、禁止开闭环、禁止上传、禁止 MARKET-04。本分支停止。
+- **下一张 `PLAN_READY`**：无。`STOP_AND_REPORT`。
 
 ## 5. 滚动目标与计划模式
 

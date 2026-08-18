@@ -1,0 +1,105 @@
+{
+  "product": "WHEAT",
+  "split": "forecast_validation",
+  "metrics": {
+    "persistence": {
+      "macro": {
+        "interval_score": 22.90833333333333,
+        "coverage": 0.8194444444444443,
+        "mean_width": 15.699999999999989,
+        "pinball_0.1": 1.0651388888888889,
+        "pinball_0.9": 1.2256944444444444,
+        "n_strata": 3
+      },
+      "strata": {
+        "early": {
+          "n": 80,
+          "interval_score": 15.699999999999989,
+          "coverage": 1.0,
+          "mean_width": 15.699999999999989,
+          "pinball_0.1": 0.7699999999999989,
+          "pinball_0.9": 0.7999999999999998
+        },
+        "mid": {
+          "n": 144,
+          "interval_score": 19.984722222222228,
+          "coverage": 0.7916666666666666,
+          "mean_width": 15.699999999999989,
+          "pinball_0.1": 0.9838888888888894,
+          "pinball_0.9": 1.0145833333333332
+        },
+        "late": {
+          "n": 144,
+          "interval_score": 33.04027777777778,
+          "coverage": 0.6666666666666666,
+          "mean_width": 15.699999999999989,
+          "pinball_0.1": 1.4415277777777782,
+          "pinball_0.9": 1.8624999999999998
+        }
+      },
+      "extra": {
+        "liquidation": {
+          "n": 48,
+          "interval_score": 33.13750000000001,
+          "coverage": 0.5625,
+          "mean_width": 15.699999999999989,
+          "pinball_0.1": 1.4991666666666676,
+          "pinball_0.9": 1.8145833333333332
+        },
+        "warmup_ood": null
+      }
+    },
+    "candidate": {
+      "macro": {
+        "interval_score": 20.78240740740741,
+        "coverage": 0.8587962962962963,
+        "mean_width": 17.333333333333336,
+        "pinball_0.1": 1.088966049382716,
+        "pinball_0.9": 0.9892746913580246,
+        "n_strata": 3
+      },
+      "strata": {
+        "early": {
+          "n": 80,
+          "interval_score": 17.333333333333336,
+          "coverage": 1.0,
+          "mean_width": 17.333333333333336,
+          "pinball_0.1": 0.9333333333333333,
+          "pinball_0.9": 0.7999999999999998
+        },
+        "mid": {
+          "n": 144,
+          "interval_score": 20.111111111111114,
+          "coverage": 0.8402777777777778,
+          "mean_width": 17.333333333333336,
+          "pinball_0.1": 1.1266203703703705,
+          "pinball_0.9": 0.8844907407407406
+        },
+        "late": {
+          "n": 144,
+          "interval_score": 24.90277777777778,
+          "coverage": 0.7361111111111112,
+          "mean_width": 17.333333333333336,
+          "pinball_0.1": 1.2069444444444446,
+          "pinball_0.9": 1.2833333333333332
+        }
+      },
+      "extra": {
+        "liquidation": {
+          "n": 48,
+          "interval_score": 31.36111111111111,
+          "coverage": 0.6041666666666666,
+          "mean_width": 17.333333333333336,
+          "pinball_0.1": 1.3986111111111112,
+          "pinball_0.9": 1.7374999999999998
+        },
+        "warmup_ood": null
+      }
+    }
+  },
+  "nonzero": {
+    "n": 368,
+    "n_nonzero": 188,
+    "rate": 0.5108695652173914
+  }
+}
