@@ -23,16 +23,12 @@ MUST accept exactly two positional parameters. ``tools/package.py`` enforces
 both properties at build time -- see the SUB-001 check there.
 """
 
-import os
-
 from src.agent.build_id import print_build_id
+from src.agent.policy import agent as _agent_impl
 
-# Select the agent implementation. Default (and the Kaggle submission target) is
-# the L1 policy. Set KAGG_AGENT=l0 to load the frozen L0 starter baseline.
-if os.environ.get("KAGG_AGENT", "l1").lower() == "l0":
-    from src.agent.l0_starter import agent as _agent_impl
-else:
-    from src.agent.policy import agent as _agent_impl
+# Submission always binds L1. Do not read env here: Kaggle injects variables,
+# and a silent L0 swap would be another SUB-001-class no-op. Load
+# ``src.agent.l0_starter.agent`` directly in local tests.
 
 print_build_id()  # BLUEPRINT §8: step0 first-line BUILD_ID echo
 

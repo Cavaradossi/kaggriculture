@@ -40,7 +40,7 @@ STDLIB = set(getattr(sys, "stdlib_module_names", set()))
 # submodule under it. Layer 6 is the top, layer 0 the bottom.
 LAYER = {
     "src.agent.policy": 6,
-    "src.agent.l0_starter": 6,  # alternate top-level entry point (KAGG_AGENT=l0)
+    "src.agent.l0_starter": 6,  # local L0 baseline; tests import it directly
     "src.agent.safety_layer": 5,
     "src.agent.scheduler_turn": 4,
     "src.agent.routing": 4,
@@ -276,8 +276,22 @@ def scan(agent_dir=AGENT, root=ROOT):
     return bad
 
 
+def check_submission_entrypoint(root=ROOT):
+    """Scan root main.py. The agent tree walk does not see this file.
+
+    KAGG_AGENT=l0 used os.environ in the submission shim. Kaggle injects
+    variables; an unexpected value would silently bind L0 (SUB-001 class).
+    """
+    path = os.path.join(root, "main.py")
+    if not os.path.isfile(path):
+        return ["missing submission entry main.py"]
+    with open(path, encoding="utf-8") as fh:
+        tree = ast.parse(fh.read(), filename=path)
+    return check_runtime(tree, path)
+
+
 def main():
-    bad = check_layer_table() + scan()
+    bad = check_layer_table() + scan() + check_submission_entrypoint()
     if bad:
         print("BOUNDARY SCAN FAILED:")
         for b in bad:

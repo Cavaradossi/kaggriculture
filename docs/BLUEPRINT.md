@@ -104,14 +104,15 @@ observation
 本节是**磁盘实况的镜像**，不是愿景稿。新增/删除模块必须同步改这里、`tools/boundary_scan.py` 的 `LAYER` 表和下方层级表，三者任一不同步都算漂移。
 
 ```text
-main.py                      # 入口 shim：默认 from src.agent.policy import agent；
-                             # KAGG_AGENT=l0 时改载 l0_starter；随后 print_build_id()
+main.py                      # 入口 shim：from src.agent.policy import agent；
+                             # 随后 print_build_id()。提交包不读 env。
+                             # 本地 L0 基线：直接 import src.agent.l0_starter
 src/__init__.py
 src/agent/
   __init__.py
   policy.py                  # agent(observation, configuration)；per-seat _Session + 降级门控
   opening_book.py            # 冻结高分 day0-day2 fertilizer 融资前缀；随后回动态调度
-  l0_starter.py              # 冻结的 L0 starter 基线（备用顶层入口，KAGG_AGENT=l0）
+  l0_starter.py              # 冻结的 L0 starter 基线（测试直接 import，不进提交开关）
   contracts.py               # action/observation schema, RunMode enum
   constants.py               # pin 后常量 + SOURCE 三态
   capability.py              # CAP_ID 注册表 + 三态 + 阻塞矩阵
@@ -256,7 +257,7 @@ tests/
 
 - `VCS7` 分线上/线下两种口径：**随包发布的 `src/agent/build_id.py` 恒取源码树内容哈希前 7 位并加 `t` 前缀**（如 `ta1b2c3d`）——它不得 `subprocess`、不得读 `.git`（§4 边界），所以线上永远是 `t` 形；**线下的 `tools/print_build_id.py`（不随包发布）才取 Git commit SHA 前 7 位**（工作区脏时追加 `-dirty`），供 `SUBMISSIONS.md` 记账用，取不到时同样回落 `t` 形。版本可追溯性由内容哈希保证，**打包合法性不依赖 `.git` 是否存在**。
 
-**边界扫描**（`tools/boundary_scan.py`，CI 门禁）：禁第三方 import（白名单外）、禁写盘、禁线上热路径 `assert`、禁读 env var / 网络、检查 §4 的 import 方向表。
+**边界扫描**（`tools/boundary_scan.py`，CI 门禁）：禁第三方 import（白名单外）、禁写盘、禁线上热路径 `assert`、禁读 env var / 网络、检查 §4 的 import 方向表。`src/agent/**` 走分层扫描；根目录 `main.py` 另做入口扫描（禁 `os.environ`/`getenv`），因其不在 agent 树 walk 内。
 
 判定口径（四条，均为踩过坑后固化）：
 1. **方向检查只对一方模块生效**。标准库不参与层比较——早期把未知模块默认成第 2 层，导致第 0 层的 `from enum import Enum` 被报成"下层 import 上层"。

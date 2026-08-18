@@ -28,8 +28,6 @@ grader does.
 import json
 import os
 
-import pytest
-
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MAIN = os.path.join(ROOT, "main.py")
 FIXTURE = os.path.join(ROOT, "tests", "fixtures", "server_obs_step0.json")
@@ -124,10 +122,20 @@ def test_a_trailing_zero_arg_callable_is_detected(tmp_path):
     assert call_like_kaggle(fn, {"any": "obs"}, {}) is None
 
 
-@pytest.mark.parametrize("mode", ["l1", "l0"])
-def test_both_agent_implementations_stay_last(monkeypatch, mode):
-    """KAGG_AGENT=l0 swaps the import; the binding order must survive it."""
-    monkeypatch.setenv("KAGG_AGENT", mode)
+def test_submission_entrypoint_does_not_read_env():
+    with open(MAIN, encoding="utf-8") as fh:
+        source = fh.read()
+    assert "os.environ" not in source
+    assert "getenv" not in source
+
+
+def test_l1_binding_stays_last():
     fn = select_like_kaggle(MAIN)
     assert fn.__name__ == "agent"
     assert fn.__code__.co_argcount == 2
+
+
+def test_l0_starter_is_importable_without_env():
+    from src.agent.l0_starter import agent as l0_agent
+    assert l0_agent.__name__ == "agent"
+    assert l0_agent.__code__.co_argcount == 2

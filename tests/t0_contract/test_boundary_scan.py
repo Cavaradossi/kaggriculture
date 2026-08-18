@@ -279,3 +279,24 @@ def test_symbol_import_is_not_mistaken_for_a_submodule(tmp_path):
         "constants.py": "CROPS = {}\n",
     })
     assert out == [], out
+
+
+def test_current_main_py_does_not_read_env():
+    assert bs.check_submission_entrypoint() == []
+
+
+def test_entrypoint_env_read_is_detected(tmp_path):
+    root = tmp_path / "pkg"
+    root.mkdir()
+    (root / "main.py").write_text(
+        "import os\n"
+        "from src.agent.policy import agent as _agent_impl\n"
+        "if os.environ.get('KAGG_AGENT') == 'l0':\n"
+        "    pass\n"
+        "def agent(observation, configuration):\n"
+        "    return _agent_impl(observation, configuration)\n",
+        encoding="utf-8",
+    )
+    hits = bs.check_submission_entrypoint(root=str(root))
+    assert hits, "env read in main.py must fail the entrypoint scan"
+    assert any("os.environ" in h or "os.getenv" in h for h in hits)

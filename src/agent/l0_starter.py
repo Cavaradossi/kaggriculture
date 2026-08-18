@@ -3,7 +3,8 @@
 This is the frozen reference baseline for E2 (BLUEPRINT: "implement and freeze L0/L1"). It
 deliberately bypasses the L1 pipeline (planner/scheduler/market_planner) so E3+
 competition regressions compare against a stable, dependency-free baseline. Select
-it via the KAGG_AGENT=l0 env switch in main.py.
+it by importing ``src.agent.l0_starter.agent`` in local tests. The
+submission entry ``main.py`` always binds L1 and does not read env.
 """
 from src.agent.state_parser import GameState
 from src.agent.safety_layer import sanitize
