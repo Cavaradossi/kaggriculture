@@ -1,0 +1,21 @@
+{
+  "experiment_id": "CAPITAL-FORWARD-EQUIV-001",
+  "card": "CARD-ECON-01",
+  "decision": "LEDGER_FORWARD_REJECTED",
+  "identity_fork": "ACCEPT",
+  "macro_executability": "ACCEPT",
+  "holdout_read": false,
+  "upload": false,
+  "strategy_json_changed": false,
+  "evidence": {
+    "smoke": {"n_rows": 8, "fork_mismatch": 0, "ledger_rel_mae": 4.711349386308765, "macro_unsafe_rate": 0.0},
+    "generator_development": {"n_rows": 64, "fork_mismatch": 0, "ledger_rel_mae": 2.562881990173413, "macro_unsafe_rate": 0.0},
+    "validation": "src/agent/experiments/results/econ_forward/summary_validation.json",
+    "validation_n_rows": 64,
+    "validation_fork_mismatch": 0,
+    "validation_ledger_rel_mae": 2.581604391130705,
+    "validation_macro_unsafe_rate": 0.0,
+    "ledger_rel_mae_max": 0.15
+  },
+  "notes": "Identity pickle+session fork matches unforked 24-turn suffixes on incumbent seat-1 play. Frozen overlays are executable. score_candidate seasonal cash_path is not a live-farm 1-day forward."
+}

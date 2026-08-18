@@ -25,7 +25,7 @@
 | 路线        | Problem ID                        | 当前最好证据                                                                                | 已排除的具体实现                                                                                  | 当前状态                   | 下一问题                                                             |
 | --------- | --------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------- |
 | 机制与账本     | `MECH-01`                         | 1.32.6 的动作、价格、town、作物、动物与库存关键语义已有源码/微测                                                | 旧 1.32.4 town 阶跃、错误 SELL/BUY 假设                                                           | `STABLE_FOUNDATION`    | 仅在版本或未覆盖边界变化时重开                                                  |
-| 生产与资本     | `ECON-01`                         | 生产资本即 `staged_cap2`+`terminal_sweep` 启发式；三象限 incumbent 优于第四象限 joint | 阈值守卫 `capital_payback`/`day_cash_dp`（OFF）；`option_consumer` 增产但转移给对手 | `OPEN`                 | 先证明活农场 forward 与引擎逐步等价，见 `CARD-ECON-01` DRAFT                     |
+| 生产与资本     | `ECON-01`                         | 活农场 pickle fork 24 步 mismatch 0；冻结 macro 可执行；`score_candidate` 一日相对 MAE≈2.58 不是活农场 forward | 阈值守卫 `capital_payback`/`day_cash_dp`（OFF）；`option_consumer` 增产但转移给对手；账本当 1 日 forward | `OPEN`                 | `CARD-ECON-01` 已 `LEDGER_FORWARD_REJECTED`。不自动开求解器。当前无 `PLAN_READY` |
 | 市场博弈      | `MARKET-01`、`OPP-01`              | 合成信念 WHEAT Bellman 已修；OPP-01 标签退化；EVAL incumbent WHEAT 非零日率约 `0.51`；OPP-02 FERTILIZER 守恒否决；MARKET-03 WHEAT 区间未过 `0.9×` persistence | E6 规则消费者、合成 HMM 当真实信念、production self-play 当唯一对照、未过门的 interval CVaR 消费者 | `OPEN`                 | 当前无 `PLAN_READY`。`CARD-MARKET-03` 已 `DECIDED_REJECT`；不自动开 MARKET-04 |
 | 路径与调度     | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010                                      | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN`                 | `CARD-SCHED-02` 规格已齐但仍不激活；禁止扩 foundation 随机图 |
 | 搜索与 value | `VALUE-01`                        | production-state atlas 已能打终局 option 标签；1 日 rollout 在 late/liq 有诊断相关 | P2-P2J 弱教师；P5 terminal evaluator；VALUE-02 `ledger_proxy`；VALUE-02 `phase_option_prior`（连设计集 early 也负） | `OPEN`                 | 快照+option 名的手写净值不够；未证明存在可观测 teacher。不自动开 VALUE-03 |
@@ -73,7 +73,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 ## 4. 当前研究卡片
 
-卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。`CARD-MARKET-02`、`CARD-OPP-01`、`CARD-EVAL-01`、`CARD-OPP-02`、`CARD-MARKET-03` 均已决。`exp/win/market-03` 在预报区间门失败后停止，不读闭环、不上传、不开 MARKET-04。`exp/win/value-atlas-v1` 不得再跑下一张卡。ECON 仍是未齐字段的 DRAFT。SCHED-02 不激活。holdout `13564–13579`、`13624–13639`、`13764–13779`、`13864–13879`、`13924–13939` 仍密封。当前无 `PLAN_READY`（`STOP_AND_REPORT`）。
+卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。`CARD-MARKET-02`、`CARD-OPP-01`、`CARD-EVAL-01`、`CARD-OPP-02`、`CARD-MARKET-03`、`CARD-ECON-01` 均已决。`exp/win/market-03` 与 `exp/win/econ-01` 均须停止。不开 MARKET-04，不激活 SCHED-02，不自动开 VALUE-03。holdout `13564–13579`、`13624–13639`、`13764–13779`、`13864–13879`、`13924–13939`、`14032–14047` 仍密封。当前无 `PLAN_READY`（`STOP_AND_REPORT`）。缺失条件：下一张若要可提交，必须是新分支上的 `PRODUCTION_CANDIDATE`，用已证明的引擎 fork（不是 ledger）给资本 overlay 打配对 game-margin，对照 in-tree production **和** 冻结 incumbent，且不得复用 `option_consumer`。本轮不激活该卡。
 
 每张卡片必须包含以下组合治理字段：
 
@@ -164,16 +164,36 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 ### CARD-ECON-01 Capital Forward Model
 
-- **状态**：`DRAFT`
+- **状态**：`DECIDED`（`LEDGER_FORWARD_REJECTED`；identity fork 与 macro 可执行被接受；不关闭 `ECON-01`）
 - **class**：`FOUNDATION`
 - **submission_capable**：`no`
-- **distance_to_upload**：`BLOCKED: live-farm forward equivalence and promotion metric are unspecified`
-- **Problem**：`ECON-01`。
+- **distance_to_upload**：`BLOCKED: ledger is not a live-farm forward; no closed-loop capital consumer was gated`
+- **证据**：`exp/win/econ-01`；`src/agent/experiments/results/econ_forward/decision.json`；validation `summary_validation.json`。smoke `14000–14003` 日 `3/8` fork mismatch `0`。dev 16 seed × 4 日 64 行 fork `0`、macro unsafe `0`、ledger MAE `≈2.56`。validation 64 行 fork `0`、macro unsafe `0`、ledger 相对 MAE `≈2.58`（门 `<=0.15`）。holdout `14032–14047` 未读。未改 `strategy.json`，未上传。
+- **决策**：接受引擎 pickle+session identity fork 与冻结 overlay 的可执行性。拒绝 `score_candidate` 季节 `cash_path` 作为活农场一日 forward。禁止据此上 DP/CP-SAT、改生产默认、或把 wheat_cap overlay 当已晋级消费者。
+- **下一张 `PLAN_READY`**：无。`STOP_AND_REPORT`。本分支停止。
+- **Problem**：`ECON-01`。experiment ID `CAPITAL-FORWARD-EQUIV-001`。分支 `exp/win/econ-01`。不是 MARKET-04、不是 VALUE-03、不是 SCHED-02、不改生产默认、不上传。
 - **事实，不是愿望**：当前生产资本决策就是 `staged_cap2` 手写日界（土地 6/11/12、三象限、wheat/melon/strawberry 上限、mixed herd）加上 `terminal_sweep`。它能活过 720 步，但没有被证明是最优承诺，也没有一个与引擎逐步对齐的联合 forward model。账本 `score_candidate` 评的是离线候选配额，不是“把活农场状态推到终局”的转移函数；`_fast_score_candidate` 只是 online proxy。
 - **已排除的是实现，不是“资本建模”这个词**：`capital_payback`（day18 停买动物）和 `day_cash_dp`（现金不足则冻扩张）都是默认 OFF 的阈值守卫，不是求解器。`option_consumer` 把作物产能推高后，出现过己方余额升、对手升得更多的配对（Q52/Q53 诊断）。`ART-TOP1-JOINT` 的第四象限在线上不如三象限 incumbent。这些只说明“再买一层资本/再推一层产能”经常有共享市场外部性，不能推出“必须上 DP/CP-SAT”。
-- **看板下一句不成立**：`RESEARCH` §2 写“需要能维持活农场且显示 oracle gap 的资本模型”。活农场是生产已经做到的事；缺的是**改变土地/雇工/动物/作物承诺后，现金、饲料、浇水和执行约束仍与引擎一致**。没有这条，任何 oracle gap 都可能是饥饿、烂田或非法动作，不是资本后悔。
-- **候选假设（未冻结，不得执行）**：在真实 production/P3 日界状态上，一个只输出少量可执行 macro（买地/雇工/动物/作物上限/reserve）的 forward model，若逐步现金与引擎误差低于待定阈值，其反事实终局 game-margin 才能定义资本 regret。在转移等价之前比较“优化器 vs 启发式”没有意义。
-- **阻塞 / 未达 `PLAN_READY`**：未指定状态变量、逐步等价的验收字段、饥饿/缺水失败率上限、seed 与 control、以及用 game-margin 还是 own-cash（后者已被 EVAL 否认为晋级指标）。未证明转移等价前禁止 `PLAN_READY`，也禁止把又一层 `strategy.json` 开关叫做资本模型。
+- **唯一假设**：在 production 座 0（in-process，可恢复 `_SESSIONS`）对 incumbent IsolatedFileAgent 座 1 的日界状态上，(A) pickle 引擎并恢复己方 session 后，用录制的对手动作续跑 24 回合，冻结状态向量与未分叉后缀逐字段一致；(B) 冻结 macro  overlay 经 `strategy.temporary_overrides` 执行 24 回合时 0 crash/illegal，且动物数下降不超过 2；(C) 由当前配额构造的 `score_candidate` 季节 `cash_path` 一日差分相对引擎一日 `Δcash` 的 validation 平均相对误差 `<=0.15`。A 是基础设施 oracle。C 失败只否决“账本当活农场 forward”，不关闭 `ECON-01` 家族，不准据此上求解器或改 `strategy.json` 默认。本卡主指标不是配对胜率，也不是 own-cash 晋级。
+- **冻结状态向量**（座 0，hour 0 与 +24 回合）：`cash`（farm money，四舍五入到整数）、`paid_land`（`LAND_ORDER` 中已解锁象限数）、`hands`、`animals`（COOP+PASTURE 格数）、`crops`（每种 PLANT 格数）、`shed_units`（private shed 非负整数合计）。A 门要求这些字段全等。
+- **饥饿/缺水失败率上限**（B 门）：crash/illegal/timeout = 0；`cash >= 0`；`animals_after >= animals_before - 2`。超过即该 macro 记 `UNSAFE`，不进入比较。不读作物枯死微观字段。
+- **冻结 macro**（仅 overlay，默认生产不变）：`continue`；`wheat_cap_plus_5`（`staged_cap2.wheat_full_cap += 5`）；`expansion_hands_plus_2`；`max_paid_land_3`。禁止打开任何 OFF 层。禁止写本树 `strategy.json`。
+- **对照**：座 1 = 冻结 incumbent `6ad08fe` IsolatedFileAgent。禁止 production self-play 当唯一对照。禁止把 `overlay_lookup` 写入本树。禁止 ishu。P3 本卡不跑。
+- **输入 / 输出**：输入为上述对局的日界 pickle + session + 录制对手动作。输出为逐 seed/day 的向量、fork mismatch、macro 安全标志、ledger 相对误差。结果目录 `src/agent/experiments/results/econ_forward/`。
+- **代码范围**：`tools/econ_forward.py`、`tools/econ_forward_common.py`、prereg、t0 契约测试。不改 `planner_day.py` / `policy.py` / 生产 `strategy.json`，不上传。
+- **数据边界**：episode 级。smoke/dev `14000–14015`（smoke `14000–14003`）；validation `14016–14031`（本卡唯一晋级读）；sealed holdout `14032–14047`。与 `13000–13939` 及 SCHED 预占 `13300–13315` 互斥。同一 seed 的不同 day 不得跨 split。样本日 smoke `3/8`；dev/validation `3/8/14/22`，均 hour 0。
+- **正确性 oracle**：引擎 pin `1.32.6` / `fb9215c5…`；fork 后 production continuation 的动作摘要与未分叉后缀一致（至少前 `min(24, recorded)` 步）；0 crash。缺 incumbent 包则停，不准用 in-tree import 冒充 incumbent。
+- **主指标**：fork mismatch 计数；macro `UNSAFE` 率；ledger 相对 MAE。禁止 Wilson/publicScore/own-cash 晋级。
+- **通过线**：
+  - 进 validation 前：smoke `14000–14003` × 日 `3/8` identity fork mismatch `0`，0 crash/illegal。
+  - validation A：全部样本日 identity fork mismatch `0`。
+  - validation B：每个冻结非 `continue` macro 在 validation 上 `UNSAFE` 率 `=0`。任一会 `DECIDED_REJECT` 该 macro，不读 holdout。
+  - validation C：ledger 相对 MAE `<=0.15`。失败记 `LEDGER_FORWARD_REJECTED`（实现否决），不读 holdout，不打开资本求解器。
+  - 全部通过仍不授权上传或改生产默认。holdout 仅在 A+B+C 都过后用同一冻结阈值读。
+- **预算**：48 小时，`min(cpu,8)` workers；RSS 75% 停扩。smoke 最多 4 小时。
+- **停止条件**：fork mismatch、缺 incumbent 包、读 holdout、改生产默认、上传、打开 OFF 层、把本卡当求解器、续跑 MARKET-04。
+- **交付**：`prereg(...)` 含合同与种子；`experiment(...)` 含 runner/微测/结果；`record(...)` 更新本卡并重评下一张唯一 `PLAN_READY`（不得自动开 SCHED-02 / MARKET-04 / VALUE-03）。
+- **禁止结论**：fork 成功 ≠ 资本最优；ledger MAE 过门 ≠ 可上 DP/CP-SAT；macro 可执行 ≠ 可晋级 overlay；本卡过门 ≠ 上传。
 
 ### CARD-OPP-01 Residual Supply Forecast
 
@@ -296,7 +316,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 - **禁止结论**：预报过门 ≠ 意图可识别；MARKET-02 网格 ≠ 本卡消费者；对 production 的 Wilson ≠ 已过 incumbent/P3；上传后的 publicScore 不是本卡门。
 - **证据**：`exp/win/market-03`；`src/agent/experiments/results/interval_belief/summary.json`。smoke `13800–13803` 与全预报 splits 上 WHEAT/MELON 守恒 mismatch `0`。FERTILIZER 诊断仍为 OPP-02 `13707` day 26 `12` vs `13`，未否决。incumbent validation WHEAT `|net|>0` 日率 `≈0.511`（过退化门）。候选 interval score `20.78` 对 persistence `22.91`，未满足 `<=0.9×`（阈值约 `20.62`）。coverage `0.86`、width 未超 `1.25×`。MELON 未评。未读 `13864–13879` / `13908–13939`。`interval_cvar_consumer` 仍 false。
 - **决策**：拒绝本卡消费者。禁止用验证集改分位、禁止开闭环、禁止上传、禁止 MARKET-04。本分支停止。
-- **下一张 `PLAN_READY`**：无。`STOP_AND_REPORT`。
+- **下一张 `PLAN_READY`**：无（本卡已决）。组合重评后的唯一下一卡是 `CARD-ECON-01`，在新分支 `exp/win/econ-01`，不是 MARKET-04。
 
 ## 5. 滚动目标与计划模式
 

@@ -1,0 +1,50 @@
+{
+  "experiment_id": "CAPITAL-FORWARD-EQUIV-001",
+  "card": "CARD-ECON-01",
+  "title": "Live-farm identity fork and ledger one-day cash alignment",
+  "preregistered_at": "2026-08-18",
+  "status": "LEDGER_FORWARD_REJECTED",
+  "class": "FOUNDATION",
+  "submission_capable": false,
+  "not_a_continuation_of": ["CARD-MARKET-03", "CARD-VALUE-02", "CARD-SCHED-02"],
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "seed_registry": "src/agent/experiments/prereg/seed_registry.json",
+  "hypothesis": "On production-vs-incumbent day-boundary states, pickling the engine and restoring own sessions then replaying recorded opponent actions for 24 turns matches the unforked state vector; frozen capital macros execute without crash or excessive animal loss; score_candidate seasonal cash_path one-day deltas match engine one-day cash change with validation relative MAE <= 0.15. Ledger failure rejects ledger-as-forward only.",
+  "controls": {
+    "seat0": "in-process production agent with restorable _SESSIONS",
+    "seat1": "git archive 6ad08fe6bc4435176c6ee1ee98a812045b88b636 -> dist/incumbent-6ad08fe IsolatedFileAgent",
+    "forbidden": ["production_self_play_as_sole_control", "overlay_lookup in this tree", "ishu", "P3 this card"]
+  },
+  "state_vector": ["cash", "paid_land", "hands", "animals", "crops", "shed_units"],
+  "macros": {
+    "continue": {},
+    "wheat_cap_plus_5": {"params_by_layer": {"staged_cap2": {"wheat_full_cap": 55}}},
+    "expansion_hands_plus_2": {"params_by_layer": {"staged_cap2": {"expansion_hands": 14}}},
+    "max_paid_land_3": {"params_by_layer": {"staged_cap2": {"max_paid_land": 3}}}
+  },
+  "must_not_write_strategy_json": true,
+  "must_not_enable_off_layers": true,
+  "seeds": {
+    "generator_development": {"lo": 14000, "hi": 14015, "use": "smoke 14000-14003 days 3/8 then remaining dev days 3/8/14/22"},
+    "validation": {"lo": 14016, "hi": 14031, "use": "sole promotion read"},
+    "holdout": {"lo": 14032, "hi": 14047, "sealed": true, "unread_this_card": true}
+  },
+  "sample_days": {
+    "smoke": [3, 8],
+    "dev_and_validation": [3, 8, 14, 22]
+  },
+  "horizon_turns": 24,
+  "gates": {
+    "identity_fork": {"mismatch": 0, "crash": 0},
+    "macro_unsafe_rate": 0.0,
+    "animal_drop_max": 2,
+    "ledger_relative_mae_max": 0.15
+  },
+  "forbidden_seed_reuse": [
+    "13000-13159", "13200-13223", "13300-13315", "13400-13407",
+    "13500-13579", "13600-13639", "13700-13779", "13800-13939"
+  ]
+}

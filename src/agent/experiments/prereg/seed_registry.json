@@ -157,6 +157,26 @@
       "closed_loop_unused": {"lo": 13904, "hi": 13907, "unread": true},
       "closed_loop_validation": {"lo": 13908, "hi": 13923},
       "closed_loop_holdout": {"lo": 13924, "hi": 13939, "sealed": true}
+    },
+    "CAPITAL-FORWARD-EQUIV-001": {
+      "card": "CARD-ECON-01",
+      "status": "LEDGER_FORWARD_REJECTED",
+      "generator_development": {
+        "lo": 14000,
+        "hi": 14015,
+        "use": "smoke 14000-14003 then remaining identity/macro/ledger rows"
+      },
+      "validation": {
+        "lo": 14016,
+        "hi": 14031,
+        "use": "sole promotion read for this card"
+      },
+      "holdout": {
+        "lo": 14032,
+        "hi": 14047,
+        "sealed": true,
+        "use": "unread until A+B+C pass; never reuse 13000-13939"
+      }
     }
   }
 }
