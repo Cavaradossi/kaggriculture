@@ -4,16 +4,19 @@
 
 ## 1. 当前状态
 
-状态口径：2026-08-17，Asia/Shanghai。公开分是动态外部观测，不是跨时间策略消融。
+状态口径：2026-08-18 CLI，Asia/Shanghai。公开分是动态外部观测，不是跨时间策略消融。
+
+压缩/接管必须保留：`main` 是唯一集成真相；实验分支只许 `exp/<os>/<topic>`；teacher-v1 `0745be0` 是归档；脏工作区已 `stash@{0}`（勿合入 main）。`.wt_value_atlas` 停在 `exp/win/market-03`，不是 VALUE-02。
 
 | 项目 | 当前事实 | 证据与边界 |
 |---|---|---|
 | `main` production | `staged_cap2=true`、`terminal_sweep=true`、`opening_book=false`；三象限上限，wheat 50 / melon 15 / strawberry 34；Hungarian；其余研究层 OFF | `src/agent/params/strategy.json`；`main` 尚未合入 P3 overlay |
-| incumbent | `55475353` / `6ad08fe`，可恢复安全锚；`55514254`、`55575310` 是同策略 lineage 的 restore，不是新策略 | `SUBMISSIONS.md`；submission tags |
-| 最新 challenger | `55575319`，P3 15-bucket `overlay_lookup`；本地三块均对 production `8W/0L`，但长期 publicScore 约 `941.5`，只有有限线上改善，未形成夺冠级阶跃 | `sub/2026-08-17-p3-lookup-55575319^{commit}` = `2c6ea81`；动态场强限制跨提交比较 |
-| latest-2 最近记录 | `{55575319, 55575310}` | 在线动作前必须重新查询，不从本文推断当前槽位或额度 |
-| 生产与线上差异 | `55575319` 的 `overlay_lookup=true` 仍只在远端实验分支；`main` 不能被称为该 artifact 的源码 | 分支 diff 与 submission tag |
-| 总体差距 | 多轮局部变体大多落在相近 rating 带；本地对自身 production 的极强结果没有等比例转化为强手层胜率 | P3 线上复核；历史 submissions；不可把 rating 当比例尺度 |
+| incumbent | `55475353` / `6ad08fe`，可恢复安全锚；`55514254`、`55575310`、`55594768` 是同策略 lineage 的 restore，不是新策略 | `SUBMISSIONS.md` |
+| 最新 challenger | `55594744`，P3 lookup **port** 到当前 production（`overlay_lookup=true`）；源 `exp/win/p3-port` @ `3db76c2`。本地 val/holdout 对 production 与 incumbent 均为 `STRICTLY_BETTER`，对冻结 P3 `INCONCLUSIVE`（margin 0） | `.wt_p3_port` `p3_port/decision.json`；CLI 2026-08-18 publicScore **940.9**（上传当日，未当收敛） |
+| 被挤出槽位 | `55575319` 现 publicScore **889.0**（曾约 941.5） | 同日 CLI；分数随场强变化 |
+| latest-2 最近记录 | `{55594744=940.9, 55594768=891.8}` | **WAITING_FOR_CONVERGENCE**：禁止按分钟分轮换、禁止再上传、禁止改该 challenger。额度 CLI `numToday=2` `numAllowedNow=3` `numTotal=25` |
+| 生产与线上差异 | 线上 overlay 只在 `exp/win/p3-port`；`main` 不能称为该 artifact 的源码。已知实现风险：`apply_overlay` 在 sanitize 之后，且 day8–14 选出的宏会粘到后续回合 | 分支 diff；`overlay_lookup.py` 仅存在于该实验树 |
+| 总体差距 | 本地对自身 production 的极强结果没有等比例转化为强手层胜率。公开榜第一约 3188（カワシギ，2026-08-18 CLI） | 不可把 rating 当比例尺度 |
 
 ## 2. 路线组合看板
 
@@ -35,9 +38,9 @@
 
 ### 3.2 P3 lookup：真实小增益，不是架构阶跃
 
-`CHAMP-P3-CONFIRM` 在 seeds 1070-1077、1086-1093、1094-1101 三块均相对 production `8W/0L`，mean paired margin 分别约 `+6437/+6209/+7378`，CVaR 门通过，0 crash。上传 `55575319` 后长期 publicScore 约 `941.5`；它优于同期 restore 观测，但输给稳定约 1050 的强手样本，不能支持“已接近 top tier”。结论是 lookup overlay 可产生线上可见但有限的改善，同时证明当前本地 control 分布高估了外部效果。
+`CHAMP-P3-CONFIRM` 在 seeds 1070-1077、1086-1093、1094-1101 三块均相对 production `8W/0L`，mean paired margin 分别约 `+6437/+6209/+7378`。`P3-LOOKUP-PORT-001` 把同一 15-bucket 表接到当时 production：val/holdout 各 96 局对 production/incumbent `STRICTLY_BETTER`，对冻结 P3 `INCONCLUSIVE`（mean paired 0）。上传 `55594744`（2026-08-18 06:59 UTC）后 CLI publicScore **940.9**，restore `55594768` 为 **891.8**。这仍是有限场上改善，不是夺冠阶跃。
 
-证据由 `sub/2026-08-17-p3-lookup-55575319` 固定于 `2c6ea81`；生产 port 未合入 `main`。
+证据：`2c6ea81`（confirm）、`3db76c2`（port，未合入 `main`）。`55575319` 已被挤出 latest-2。
 
 ### 3.3 P5：当前 evaluator 失败，不关闭搜索家族
 
@@ -67,7 +70,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 ### CARD-VALUE-02 Production-State Value Atlas
 
-- **状态**：`PLAN_READY`
+- **状态**：`PLAN_READY`（下一张可执行卡）。隔离分支必须是新建 `exp/win/value-atlas-prod`，从当前 `main` 分叉；**禁止**继续 `.wt_value_atlas` / `exp/win/market-03`。challenger `55594744` 处于等待窗口：本卡是诊断、不可上传，不得轮询或修补 overlay。
 - **class**：`DIAGNOSTIC`
 - **submission_capable**：`no`
 - **distance_to_upload**：`BLOCKED: observable evaluator must first show a preregistered oracle gap; a later production card must still synthesize and close-loop gate a consumer`

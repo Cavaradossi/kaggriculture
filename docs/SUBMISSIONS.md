@@ -6,7 +6,9 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
-| 2026-08-17 | `55575319` | `ART-P3-LOOKUP` | challenger | `sub/2026-08-17-p3-lookup-55575319`；`2c6ea81` | 独立包，gzip `8c0b1238…` | publicScore 约 `941.5`，已收敛观察 | `REVIEWED` |
+| 2026-08-18 | `55594768` | `ART-TOP1-CAP2` | incumbent restore | 未打 tag；源 `6ad08fe`；`exp/win/p3-port` @ `3db76c2` 工作区打包 | same-strategy rebuild | CLI 2026-08-18 publicScore **891.8**；上传当日，不作消融 | `RESTORE_ONLY` / `WAITING` |
+| 2026-08-18 | `55594744` | `ART-P3-LOOKUP` | challenger | 未打 tag；`exp/win/p3-port` @ `3db76c2` | 冻结 15-bucket 表端口到当时 production | CLI 2026-08-18 publicScore **940.9**；上传 06:59 UTC，未收敛 | `WAITING` |
+| 2026-08-17 | `55575319` | `ART-P3-LOOKUP` | challenger | `sub/2026-08-17-p3-lookup-55575319`；`2c6ea81` | 独立包，gzip `8c0b1238…` | 曾约 `941.5`；2026-08-18 CLI **889.0**（已挤出 latest-2） | `REVIEWED` |
 | 2026-08-17 | `55575310` | `ART-TOP1-CAP2` | incumbent restore | `sub/2026-08-17-incumbent-restore-55575310`；`6ad08fe` | 同策略重建，gzip `f73c52e1…` | publicScore 约 `894.7` | `RESTORE_ONLY` |
 | 2026-08-16 | `55554071` | `ART-OPENING-OFF` | challenger | `sub/2026-08-16-opening-book-off-55554071`；`5110519` | 独立包，gzip `e106414b…` | publicScore 约 `893.3`，已收敛观察 | `REVIEWED` |
 | 2026-08-15 | `55519807` | `ART-TERMINAL-SWEEP` | challenger | `sub/2026-08-15-terminal-sweep-55519807` | 独立策略增量 | publicScore 约 `853.3`（2026-08-17 快照） | `PARTIAL_REVIEW` |
@@ -47,16 +49,16 @@ Artifact ID / submission IDs / source commit
 
 ### ART-P3-LOOKUP
 
-- **Submissions/source**：`55575319`；`sub/2026-08-17-p3-lookup-55575319` -> `2c6ea81`。
-- **唯一变化**：在 opening-book-off + terminal-sweep production 上启用 15-bucket `overlay_lookup`。
-- **本地证据**：confirm/validation/holdout 三块均相对 production `8W/0L`，mean paired margin 约 `+6437/+6209/+7378`；CVaR 门通过，0 crash；工具与打包动作端口等价。
-- **线上证据**：长期 publicScore 约 `941.5`，相对同日 restore 有可见但有限改善；人工发现败给长期稳定约 1050 的 `ishu`。
-- **风险**：本地 24W/0L 没有等比例转化为强手层效果，说明 control/opponent 分布外部有效性不足。
-- **结论**：lookup overlay 是真实小增益，不是夺冠级阶跃；port 仍未合入 `main`。
+- **Submissions/source**：confirm `55575319` / `2c6ea81`；port `55594744` / `exp/win/p3-port` `3db76c2`。
+- **唯一变化**：在 opening-book-off + terminal-sweep production 上启用 15-bucket `overlay_lookup`。port 把同一表接到当时 production。
+- **本地证据**：confirm 三块相对 production `8W/0L`。port val/holdout 各 96 局：vs production/incumbent `STRICTLY_BETTER`，vs 冻结 P3 `INCONCLUSIVE`（mean 0）。
+- **线上证据**：`55594744` CLI 2026-08-18 **940.9**（上传当日，`WAITING`）；`55575319` 同日 **889.0**，已离开 latest-2。
+- **风险**：本地强门没有等比例变成强手层效果。port 实现上 overlay 在 sanitize 之后，且选出的宏可能粘过 day 14。
+- **结论**：lookup overlay 是真实小增益，不是夺冠级阶跃；**未合入 `main`**。等待 `55594744` 长窗口，不轮换。
 
 ### ART-TOP1-CAP2
 
-- **Submissions/source**：`55475353` 原始 milestone；`55514254`、`55575310` 为同策略 lineage restore；`6ad08fe`。
+- **Submissions/source**：`55475353` 原始 milestone；`55514254`、`55575310`、`55594768` 为同策略 lineage restore；`6ad08fe`。
 - **唯一变化**：TOP1-JOINT 去掉迟到第四象限，保留 mixed herd、crew12 和三象限 cap2。
 - **本地证据**：历史对 cap1 16/16 raw wins、cluster 8/8，0 crash。
 - **线上证据**：原提交留存 publicScore `931.4`；两次 restore 在更晚场强下约 `889.9/894.7`。
