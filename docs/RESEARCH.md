@@ -70,7 +70,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 ### CARD-VALUE-02 Production-State Value Atlas
 
-- **状态**：`PLAN_READY`（下一张可执行卡）。隔离分支必须是新建 `exp/win/value-atlas-prod`，从当前 `main` 分叉；**禁止**继续 `.wt_value_atlas` / `exp/win/market-03`。challenger `55594744` 处于等待窗口：本卡是诊断、不可上传，不得轮询或修补 overlay。
+- **状态**：`PLAN_READY`（下一张可执行卡）。隔离分支已建：`exp/win/value-atlas-prod` @ `0b258ad`，工作区 `.wt_card_value_02`；prereg `src/agent/experiments/prereg/card_value_02_atlas.json`。**禁止**继续 `.wt_value_atlas` / `exp/win/market-03`。challenger `55594744` 处于等待窗口：本卡是诊断、不可上传，不得轮询或修补 overlay。
 - **class**：`DIAGNOSTIC`
 - **submission_capable**：`no`
 - **distance_to_upload**：`BLOCKED: observable evaluator must first show a preregistered oracle gap; a later production card must still synthesize and close-loop gate a consumer`
