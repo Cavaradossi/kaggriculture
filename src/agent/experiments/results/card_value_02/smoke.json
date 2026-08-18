@@ -1,0 +1,120 @@
+{
+  "experiment_id": "CARD-VALUE-02",
+  "mode": "smoke",
+  "prereg": "D:\\project\\kaggriculture\\.wt_card_value_02\\src\\agent\\experiments\\prereg\\card_value_02_atlas.json",
+  "n_jobs": 8,
+  "n_done": 8,
+  "elapsed_s": 523.125,
+  "engine_sha": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf",
+  "summary": {
+    "n": 8,
+    "n_crash": 0,
+    "n_tie": 0,
+    "no_effect_rate": 0.0,
+    "pooled_spearman_obs": -3.469446951953614e-18,
+    "pooled_spearman_cash": 0.9732142857142856,
+    "macro_spearman_obs_over_strata": -3.469446951953614e-18,
+    "strata": {
+      "production|early": {
+        "n": 1,
+        "n_nontie": 1,
+        "n_distinct_option_hashes": 6,
+        "macro_spearman_obs": 0.24999999999999997,
+        "macro_spearman_cash": 0.9999999999999999,
+        "ndcg3_obs": 0.8293197828839779,
+        "median_top1_regret_obs": 0.0,
+        "median_top1_regret_cash": 0.0
+      },
+      "production|mid": {
+        "n": 1,
+        "n_nontie": 1,
+        "n_distinct_option_hashes": 7,
+        "macro_spearman_obs": -0.14285714285714285,
+        "macro_spearman_cash": 0.9642857142857142,
+        "ndcg3_obs": 0.8293197828839779,
+        "median_top1_regret_obs": 0.0,
+        "median_top1_regret_cash": 0.0
+      },
+      "production|late": {
+        "n": 1,
+        "n_nontie": 1,
+        "n_distinct_option_hashes": 7,
+        "macro_spearman_obs": 0.03571428571428571,
+        "macro_spearman_cash": 0.9642857142857142,
+        "ndcg3_obs": 0.8373519727104164,
+        "median_top1_regret_obs": 0.0,
+        "median_top1_regret_cash": 0.0
+      },
+      "production|liquidation": {
+        "n": 1,
+        "n_nontie": 1,
+        "n_distinct_option_hashes": 7,
+        "macro_spearman_obs": -0.14285714285714285,
+        "macro_spearman_cash": 0.9642857142857142,
+        "ndcg3_obs": 0.8373519727104164,
+        "median_top1_regret_obs": 0.0,
+        "median_top1_regret_cash": 0.0
+      },
+      "p3|early": {
+        "n": 1,
+        "n_nontie": 1,
+        "n_distinct_option_hashes": 6,
+        "macro_spearman_obs": 0.24999999999999997,
+        "macro_spearman_cash": 0.9999999999999999,
+        "ndcg3_obs": 0.8293197828839779,
+        "median_top1_regret_obs": 0.0,
+        "median_top1_regret_cash": 0.0
+      },
+      "p3|mid": {
+        "n": 1,
+        "n_nontie": 1,
+        "n_distinct_option_hashes": 7,
+        "macro_spearman_obs": -0.14285714285714285,
+        "macro_spearman_cash": 0.9642857142857142,
+        "ndcg3_obs": 0.8293197828839779,
+        "median_top1_regret_obs": 0.0,
+        "median_top1_regret_cash": 0.0
+      },
+      "p3|late": {
+        "n": 1,
+        "n_nontie": 1,
+        "n_distinct_option_hashes": 7,
+        "macro_spearman_obs": 0.03571428571428571,
+        "macro_spearman_cash": 0.9642857142857142,
+        "ndcg3_obs": 0.8373519727104164,
+        "median_top1_regret_obs": 0.0,
+        "median_top1_regret_cash": 0.0
+      },
+      "p3|liquidation": {
+        "n": 1,
+        "n_nontie": 1,
+        "n_distinct_option_hashes": 7,
+        "macro_spearman_obs": -0.14285714285714285,
+        "macro_spearman_cash": 0.9642857142857142,
+        "ndcg3_obs": 0.8373519727104164,
+        "median_top1_regret_obs": 0.0,
+        "median_top1_regret_cash": 0.0
+      }
+    },
+    "note": "pooled metrics cannot promote; smoke cannot be called teacher success"
+  },
+  "gates": {
+    "fork_ok": true,
+    "distinct_ok": true,
+    "n_states": 8,
+    "stratum_counts": {
+      "production|early": 1,
+      "production|mid": 1,
+      "production|late": 1,
+      "production|liquidation": 1,
+      "p3|early": 1,
+      "p3|mid": 1,
+      "p3|late": 1,
+      "p3|liquidation": 1
+    },
+    "enter_validation": false,
+    "reasons": [],
+    "note": "Smoke does not enter validation. Enter-validation still needs >=30 non-tie states and >=3 distinct options per key stratum."
+  },
+  "forbid": "smoke/pooled correlation is not teacher success; no upload"
+}
