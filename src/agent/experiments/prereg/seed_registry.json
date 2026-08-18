@@ -145,6 +145,18 @@
         "sealed": true,
         "use": "unread until a later card explicitly unlocks; never reuse 13564-13579"
       }
+    },
+    "INTERVAL-BELIEF-CONSUMER-001": {
+      "card": "CARD-MARKET-03",
+      "status": "APPROVED_BEFORE_RUN",
+      "forecast_generator_development": {"lo": 13800, "hi": 13815},
+      "forecast_evaluator_train": {"lo": 13816, "hi": 13847},
+      "forecast_validation": {"lo": 13848, "hi": 13863},
+      "forecast_holdout": {"lo": 13864, "hi": 13879, "sealed": true},
+      "closed_loop_smoke": {"lo": 13900, "hi": 13903},
+      "closed_loop_unused": {"lo": 13904, "hi": 13907, "unread": true},
+      "closed_loop_validation": {"lo": 13908, "hi": 13923},
+      "closed_loop_holdout": {"lo": 13924, "hi": 13939, "sealed": true}
     }
   }
 }

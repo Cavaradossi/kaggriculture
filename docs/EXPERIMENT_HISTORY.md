@@ -9,7 +9,13 @@
 > 当前决策与下一步只看 `RESEARCH.md`；实施契约只看 `BLUEPRINT.md`；本文不得作为线上晋级授权。
 > 2026-08-14 迁移时保留原 §15/§16 编号，便于旧代码注释、提交记录和 Git 历史继续定位。
 
-## 2026-08-18 CARD-OPP-02 residual supply vs incumbent
+## 2026-08-18 CARD-MARKET-03 preregistered interval-belief consumer
+
+- 假设：默认 OFF 的独立 robust/CVaR 消费者，吃 production-vs-incumbent/P3 的非退化次日净卖出区间，能在三个冻结对照上 Wilson `STRICTLY_BETTER`，通过则上传。
+- 本轮只冻结合同：prereg `interval_belief_consumer.json`；预报 seeds `13800–13879`；闭环 `13900–13939`。守恒否决范围仅 WHEAT/MELON。OPP-02 FERTILIZER 1 单位为诊断。
+- 执行分支 `exp/win/market-03`。`exp/win/value-atlas-v1` 已停。尚未跑 episode。
+
+
 
 - 假设：production 座 0 vs incumbent IsolatedFileAgent 座 1 上，WHEAT 次日净卖出的 3 日均值残差区间优于 persistence，且非退化。
 - 实现：`tools/opp_forecast_v2.py`；`env.run` + IsolatedFileAgent；守恒与 OPP-01 相同；结果 `results/opp_forecast_v2/`。

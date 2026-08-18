@@ -108,7 +108,7 @@ def test_research_eval_is_sole_plan_ready():
     sched = text.split("### CARD-SCHED-02", 1)[1].split("### CARD-", 1)[0]
     assert "`DECIDED_ACCEPT`" in eval_c
     assert "`DECIDED_REJECT`" in opp2.split("\n", 8)[0] or "**状态**：`DECIDED_REJECT`" in opp2
-    assert "`BLOCKED`" in market3
+    assert "**状态**：`PLAN_READY`" in market3
     assert "`DRAFT`" in sched
     assert "**不是**当前 `PLAN_READY`" in sched
     ready = 0
@@ -120,7 +120,7 @@ def test_research_eval_is_sole_plan_ready():
                 break
         if "`PLAN_READY`" in status_line and "不是" not in status_line:
             ready += 1
-    assert ready == 0
+    assert ready == 1
     assert "13564" in text
     assert "13624" in eval_c
 

@@ -74,7 +74,7 @@ EVAL-01 ────────────────────────
 - **输入/输出**：己方库存、市场库存、未来供给区间、剩余期限和订单槽 -> 产品 sell cap/rank。
 - **判定**：BUY/SELL/town/lockstep 微场景与引擎一致；expected、robust、CVaR 必须各自递推，不能共享错误 continuation。
 - **指标**：policy regret、worst-case/CVaR value、calibration、闭环 paired margin。
-- **边界**：单品简化 DP 只能生成假设，不能直接授权多产品生产策略。
+- **边界**：单品简化 DP 只能生成假设，不能直接授权多产品生产策略。合成网格上独立 robust/CVaR continuation 正确，不等于已接线上消费者；消费者必须吃公开净卖出区间/信念，默认 OFF，并在冻结 incumbent 与 P3 artifact 上过闭环门后才能上传。
 
 ### OPP-01 对手隐藏供给与阶段估计
 
@@ -83,7 +83,7 @@ EVAL-01 ────────────────────────
 - **输入/输出**：公开历史窗口 -> 数值区间、事件概率或 archetype posterior。
 - **判定**：按 episode/opponent/time 切分，禁止同轨迹泄漏；OOD 时回退 unknown。
 - **指标**：区间 coverage/width、pinball/interval score、PR-AUC/F1（稀有事件）、log-loss/Brier、ECE；消费层另做闭环消融。
-- **边界**：公开守恒恢复的是当前净流量，不是意图或阶段类型。同回合 BUY+SELL 对公开库存不可辨识，coverage 不得要求 1.0。第一可执行实例是下一窗口净卖出区间相对 persistence，不是 HMM 意图、也不是 `e6_consumer`。
+- **边界**：公开守恒恢复的是当前净流量，不是意图或阶段类型。同回合 BUY+SELL 对公开库存不可辨识，coverage 不得要求 1.0。第一可执行实例是下一窗口净卖出区间相对 persistence。消费层只验收它实际下单的产品（默认 WHEAT/MELON）上的守恒；未消费商品的 mismatch 是诊断，不得单独否决 PRODUCTION_CANDIDATE。禁止把合成 HMM 类型或失败的 `e6_consumer` 规则折区间当作本问题的解。
 
 ### VALUE-01 短视野与终局价值
 
