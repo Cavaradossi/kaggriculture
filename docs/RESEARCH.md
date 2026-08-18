@@ -4,7 +4,7 @@
 
 ## 1. 当前状态
 
-状态口径：2026-08-17，Asia/Shanghai。公开分是动态外部观测，不是跨时间策略消融。
+状态口径：2026-08-18，Asia/Shanghai。公开分是动态外部观测，不是跨时间策略消融。
 
 | 项目 | 当前事实 | 证据与边界 |
 |---|---|---|
@@ -21,11 +21,11 @@
 |---|---|---|---|---|---|
 | 机制与账本 | `MECH-01` | 1.32.6 的动作、价格、town、作物、动物与库存关键语义已有源码/微测 | 旧 1.32.4 town 阶跃、错误 SELL/BUY 假设 | `STABLE_FOUNDATION` | 仅在版本或未覆盖边界变化时重开 |
 | 生产与资本 | `ECON-01` | staged 三象限、mixed herd、terminal sweep 构成当前启发式基线 | Q48 coarse posture、Windows capital beam v1/v2、P2/P2B 玩具账本 executor | `OPEN` | 需要 engine-aligned、能维持活农场且显示 oracle gap 的资本模型 |
-| 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现 | `OPEN` | 修正 robust/CVaR continuation，并在真实生产状态上验证，不直接接 production |
+| 市场博弈 | `MARKET-01`、`OPP-01` | MARKET-02 独立 robust/CVaR Bellman residual 为 0；OPP self-play 标签退化，incumbent 数据非退化 | E7/E8 粗响应、合成 HMM 当真实信念、production self-play 当唯一对照 | `OPEN / HIGHEST` | 唯一 `PLAN_READY`：`CARD-MARKET-03` 端到端生产候选 |
 | 路径与调度 | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010 | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN` | 建立含障碍、rank、资源、deadline 的 engine-aligned 小任务图 oracle |
-| 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator | `OPEN / HIGHEST` | 用 production continuation 生成分层状态 atlas，验证 value 是否预测终局 option 排序 |
+| 搜索与 value | `VALUE-01` | production-state atlas 可生成标签，但注册的 `ledger_proxy` macro Spearman `-0.036` | P2-P2J 弱教师；P4 宽目录；P5 terminal evaluator；VALUE-02 当前 evaluator | `OPEN` | 不自动开 VALUE-03 |
 | 蒸馏与 ML | `DISTILL-01`、`OPP-01` | P3 lookup 三个 split 均改善 production，端口等价 | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏 | `OPEN` | 先解决 VALUE/OPP 标签质量；不先选 CART、GBDT 或深网 |
-| 评测外部有效性 | `EVAL-01` | 双座位 cluster、Wilson、CVaR、封印 holdout 已形成工具链 | 旧弱锚点饱和、own cash、退化 scripted matrix、短期 public score | `OPEN / CROSS-CUTTING` | 解释本地 24W/0L 与线上有限增益之间的分布差异 |
+| 评测外部有效性 | `EVAL-01` | P3 对 production `15W/1L`、对 incumbent `16W/0L`，但 per-seed margin transfer Spearman `-0.032` | production 作为唯一 control、own cash、退化 scripted matrix、短期 public score | `OPEN / CROSS-CUTTING` | 所有生产候选必须同时对 production、incumbent、P3 闭环 |
 
 ## 3. 关键路线结论
 
@@ -55,7 +55,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 ## 4. 当前研究卡片
 
-卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。
+卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。VALUE-02、MARKET-02、OPP-01、EVAL-01、OPP-02 的完整证据由 `archive/win/value-atlas-v1` 保存；当前唯一 `PLAN_READY` 是新分支上的 `CARD-MARKET-03`。
 
 每张卡片必须包含以下组合治理字段：
 
@@ -67,10 +67,11 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 ### CARD-VALUE-02 Production-State Value Atlas
 
-- **状态**：`PLAN_READY`
+- **状态**：`DECIDED_REJECT`（拒绝当前 evaluator，不关闭 `VALUE-01`）
 - **class**：`DIAGNOSTIC`
 - **submission_capable**：`no`
-- **distance_to_upload**：`BLOCKED: observable evaluator must first show a preregistered oracle gap; a later production card must still synthesize and close-loop gate a consumer`
+- **distance_to_upload**：`BLOCKED: registered evaluator showed no oracle gap`
+- **证据**：`archive/win/value-atlas-v1`；development 256 状态；`ledger_proxy` macro Spearman `-0.036`。validation/holdout 未读，未训练 student，未改生产。
 - **Problem**：`VALUE-01`、`EVAL-01`；服务 `DISTILL-01`，本轮不训练 student。
 - **唯一假设**：从真实 production continuation 采样、按 day/phase/liquidation posture 分层的状态，能使至少一种可观测 terminal evaluator 对 option 终局 game-margin 排序产生稳定、非退化的预测力；foundation scripted atlas 的 pooled 高相关不能回答此问题。
 - **输入**：从 `main` production 和冻结 P3 artifact 的真实引擎闭环状态；production continuation 必须是每个状态的候选；仅使用线上可观测特征训练/评分，完整环境只用于离线反事实标签。
@@ -87,13 +88,28 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 ### CARD-MARKET-02 Robust Bellman Repair
 
-- **状态**：`DRAFT`
+- **状态**：`DECIDED_ACCEPT`（仅接受合成信念 Bellman 正确性）
 - **class**：`FOUNDATION`
 - **submission_capable**：`no`
-- **distance_to_upload**：`BLOCKED: opponent transition and production consumer are unspecified`
+- **distance_to_upload**：`BLOCKED: synthetic belief is not a live production consumer`
 - **Problem**：`MARKET-01`。
-- **目的**：把 expected/robust/CVaR continuation 分开递推，并用小状态穷举验证 Bellman consistency。
-- **阻塞**：尚未确定 opponent transition 是否采用固定 adversary、set-valued transition 或 belief distribution，也未登记多产品耦合边界。补齐前不得直接执行。
+- **证据**：`archive/win/value-atlas-v1`；WHEAT 45,864 状态和 WHEAT+MELON 小门中 expected/robust/CVaR 独立递推 residual 均为 0。未接生产、未读 holdout。
+
+### CARD-MARKET-03 Interval-Belief Consumer
+
+- **状态**：`PLAN_READY`
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：`9: conservation -> forecast -> offpath -> smoke -> validation -> holdout -> release -> dedup guard -> upload`
+- **Problem**：`MARKET-01`、`OPP-01`、`EVAL-01`。
+- **唯一假设**：从 incumbent/P3 闭环数据得到的非退化次日 WHEAT（门后 MELON）净卖出区间，经独立 robust/CVaR continuation 消费后，能同时提高相对 production、incumbent 和 P3 的配对 game-margin。
+- **输入/输出**：仅公开历史、市场状态、己方库存和期限 -> 现有 Top-10 订单内的 WHEAT/MELON sell cap/rank。不得读取对手私有 shed。
+- **代码范围**：默认 OFF 的 `interval_cvar_consumer`、离线 forecast/闭环 runner、微测和结果；不复用 `e6_consumer`，不改 P3 artifact。
+- **数据边界**：forecast `13800-13879`；闭环 `13900-13939`；两个 holdout 密封到各自 validation 通过。既有 `13000-13779` 全部禁止复用。
+- **正确性与指标**：WHEAT/MELON 守恒 0 mismatch；forecast interval score/coverage/width；三个冻结对手均用双座位 cluster、Wilson 和 paired game-margin；own cash/publicScore 禁止晋级。
+- **通过线**：完整阈值见 `src/agent/experiments/prereg/interval_belief_consumer.json`。任一阶段失败即 `DECIDED_REJECT`，不得开 MARKET-04。
+- **上传身份门**：启用层必须产生区别于 production/incumbent/P3 和历史 artifact 的固定 probe 行为指纹；规范 package SHA-256 与行为指纹均须通过 `tools/submission_guard.py`。相同 artifact 不得作为 challenger 重提。
+- **预算/停止**：最多 48 小时、8 workers、RSS 75%；fail closed。全门通过后自主上传一次并立即停止等待收敛。
 
 ### CARD-SCHED-02 Engine-Aligned Task Graph
 

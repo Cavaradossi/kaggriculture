@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "campaigns": {
+    "INTERVAL-BELIEF-CONSUMER-001": {
+      "forecast_generator_development": {"lo": 13800, "hi": 13815},
+      "forecast_evaluator_train": {"lo": 13816, "hi": 13847},
+      "forecast_validation": {"lo": 13848, "hi": 13863},
+      "forecast_holdout": {"lo": 13864, "hi": 13879, "sealed": true},
+      "closed_loop_smoke": {"lo": 13900, "hi": 13903},
+      "closed_loop_validation": {"lo": 13908, "hi": 13923},
+      "closed_loop_holdout": {"lo": 13924, "hi": 13939, "sealed": true}
+    }
+  },
+  "forbidden_prior_ranges": [
+    [13000, 13159], [13200, 13223], [13300, 13315], [13400, 13407],
+    [13500, 13579], [13600, 13639], [13700, 13779]
+  ]
+}

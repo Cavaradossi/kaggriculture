@@ -82,7 +82,8 @@ EVAL-01 ────────────────────────
 - **方法**：区间滤波、EM/HMM、校准分类、CART/GBDT；不预测不可验证的“意图”。
 - **输入/输出**：公开历史窗口 -> 数值区间、事件概率或 archetype posterior。
 - **判定**：按 episode/opponent/time 切分，禁止同轨迹泄漏；OOD 时回退 unknown。
-- **指标**：区间 coverage/width、PR-AUC/F1（稀有事件）、log-loss/Brier、ECE；消费层另做闭环消融。
+- **指标**：区间 coverage/width、pinball/interval score、PR-AUC/F1（稀有事件）、log-loss/Brier、ECE；消费层另做闭环消融。
+- **边界**：公开守恒恢复当前净流量，不恢复意图；同回合 BUY+SELL 的毛流量不可辨识。消费层只允许其实际下单产品上的守恒 mismatch 否决候选，其他商品仅作诊断。
 
 ### VALUE-01 短视野与终局价值
 

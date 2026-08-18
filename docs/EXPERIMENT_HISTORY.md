@@ -9,6 +9,12 @@
 > 当前决策与下一步只看 `RESEARCH.md`；实施契约只看 `BLUEPRINT.md`；本文不得作为线上晋级授权。
 > 2026-08-14 迁移时保留原 §15/§16 编号，便于旧代码注释、提交记录和 Git 历史继续定位。
 
+## 2026-08-18 CARD-MARKET-03 preregistration
+
+- 从 `origin/main@a38d2fd` 创建干净分支 `exp/win/market-03-clean`，不继承已完成的 value-atlas 分支。
+- 冻结 forecast seeds `13800-13879`、closed-loop seeds `13900-13939`、三个 IsolatedFileAgent controls，以及 WHEAT/MELON 守恒边界。
+- challenger 必须同时通过规范 package SHA-256 和固定 probe 行为指纹去重；incumbent restore 不属于本卡。尚未运行 outcome-bearing episode。
+
 ## 2026-08-17 P3 lookup、P5 daily beam 与 foundation oracles
 
 - `CHAMP-P3-CONFIRM`：`sub/2026-08-17-p3-lookup-55575319` -> `2c6ea81`。15-bucket overlay 在 confirm/validation/holdout 三块均相对 production `8W/0L`，mean paired margin 约 `+6437/+6209/+7378`，CVaR 门通过，0 crash；上传为 `55575319`。长期 publicScore 约 `941.5`，显示有限线上改善而非本地 24W/0L 所暗示的架构阶跃。该 port 未合入 `main`。

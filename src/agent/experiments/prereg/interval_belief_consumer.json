@@ -1,0 +1,131 @@
+{
+  "experiment_id": "INTERVAL-BELIEF-CONSUMER-001",
+  "card": "CARD-MARKET-03",
+  "title": "Interval-belief robust/CVaR WHEAT-MELON consumer vs production, incumbent, and P3",
+  "preregistered_at": "2026-08-18",
+  "status": "APPROVED_BEFORE_RUN",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "not_a_continuation_of": ["CARD-MARKET-02", "CARD-OPP-01", "CARD-OPP-02", "CARD-E6"],
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "seed_registry": "src/agent/experiments/prereg/seed_registry.json",
+  "hypothesis": "A default-OFF consumer that maps next-day WHEAT (then gated MELON) opponent net-sell intervals from production-vs-incumbent and production-vs-P3 play into independent robust/CVaR backups will raise paired game-margin versus in-tree production, frozen incumbent 6ad08fe, and frozen P3 2c6ea81 on validation; forecast intervals must first beat persistence on nondegenerate labels.",
+  "controls": {
+    "production": "in-tree main.py IsolatedFileAgent; overlay_lookup absent; interval_cvar_consumer false",
+    "incumbent": "git archive 6ad08fe6bc4435176c6ee1ee98a812045b88b636 -> dist/incumbent-6ad08fe IsolatedFileAgent",
+    "p3": "git archive 2c6ea812917ede770e8b4434fef8c8e1379432aa -> dist/p3-55575319 IsolatedFileAgent; never write overlay_lookup into this tree strategy.json"
+  },
+  "candidate": {
+    "name": "interval_cvar_consumer",
+    "strategy_layer": "interval_cvar_consumer",
+    "default": false,
+    "must_prove_offpath_noop": true,
+    "does_not_reuse": "e6_consumer",
+    "operators": ["robust", "cvar"],
+    "cvar_alpha": 0.4,
+    "must_not_share_expected_continuation": true,
+    "belief": "train-only residual {q10,q90} interval around 3-day mean, discretized to integer net-sell atoms; not synthetic HMM types",
+    "products": {
+      "gate0": "WHEAT",
+      "gate1": "MELON",
+      "gate1_requires_forecast_and_closed_loop_wheat": true,
+      "strawberry_and_beyond": false
+    },
+    "actions": "WHEAT SELL {0,1,2,4,all_legal} within existing market_planner Top-10; no BUY_LAND/HIRE"
+  },
+  "forecast": {
+    "quantity": "opponent_net_sell",
+    "definition": "executed SELL minus BUY_PRODUCT, seat 1, summed over the next game day",
+    "window": "1_game_day",
+    "features_through": "end of day D-1",
+    "persistence": "yesterday plus train-only residual q10/q90",
+    "candidate": "mean of last L=3 complete daily nets plus train-only residual q10/q90",
+    "quantiles_fit_split": "evaluator_train",
+    "primary_opponent_for_fit": "incumbent",
+    "secondary_opponent_reported": "p3",
+    "forbidden": ["production_self_play", "CART", "HMM", "reuse prior holdouts to retune"]
+  },
+  "conservation": {
+    "products_that_can_veto": ["WHEAT", "MELON"],
+    "when": "seat-1 order net nonzero and not sell-blind",
+    "mismatch_allowed": 0,
+    "fertilizer_and_other_tracked": "diagnostic only; the prior one-unit FERTILIZER mismatch does not veto this card",
+    "load": "env.run IsolatedFileAgent native observations"
+  },
+  "seeds": {
+    "forecast_generator_development": {"lo": 13800, "hi": 13815, "use": "smoke 13800-13803 then conservation and stratum-n"},
+    "forecast_evaluator_train": {"lo": 13816, "hi": 13847, "use": "fit q10/q90 once"},
+    "forecast_validation": {"lo": 13848, "hi": 13863, "use": "sole forecast promotion read"},
+    "forecast_holdout": {"lo": 13864, "hi": 13879, "sealed": true, "unread_until_forecast_and_closed_loop_val_pass": true},
+    "closed_loop_smoke": {"lo": 13900, "hi": 13903, "use": "3 opponents x 2 seats, 0 crash/illegal"},
+    "closed_loop_validation": {"lo": 13908, "hi": 13923, "use": "sole closed-loop promotion read"},
+    "closed_loop_holdout": {"lo": 13924, "hi": 13939, "sealed": true, "unread_until_validation_pass": true}
+  },
+  "forbidden_seed_reuse": [
+    "13000-13159", "13200-13223", "13300-13315", "13400-13407",
+    "13500-13579", "13600-13639", "13700-13779"
+  ],
+  "gates": {
+    "conservation_wheat_melon": {"mismatch": 0},
+    "stratum_n_before_forecast_val": {"min_non_ood_days_per_primary_stratum": 30},
+    "forecast_validation": {
+      "wheat_nonzero_day_rate_min": 0.10,
+      "interval_score_max_frac_of_persistence": 0.9,
+      "coverage_min": 0.8,
+      "coverage_may_match_persistence_if_above_min": true,
+      "width_max_frac_of_persistence": 1.25,
+      "no_primary_stratum_coverage_below": 0.5
+    },
+    "closed_loop": {
+      "smoke_games": 24,
+      "cluster": "seed s, both seats, paired_margin = mean of two game-margins",
+      "opponents_required": ["production", "incumbent", "p3"],
+      "STRICTLY_BETTER": "Wilson 95% CI low on paired win rate > 0.5 AND mean paired margin >= 0",
+      "WORSE": "Wilson 95% CI high < 0.5",
+      "pass": "STRICTLY_BETTER versus all three required opponents on closed_loop_validation",
+      "fail_if_any_worse": true,
+      "metric_not_own_cash": true
+    },
+    "holdout": "same frozen closed-loop thresholds; no retune",
+    "offpath_noop": "interval_cvar_consumer false matches production action hashes on a frozen 4-seed smoke",
+    "challenger_identity": "enabled candidate must have a fixed-probe behavior fingerprint distinct from production, incumbent, P3, and every registered submission artifact",
+    "fail": "DECIDED_REJECT; do not read remaining holdouts; do not open MARKET-04 or a new foundation card; do not upload",
+    "fail_degenerate": "DECIDED_REJECT_DEGENERATE; do not claim forecast skill; do not enable consumer"
+  },
+  "distance_to_upload": [
+    "conservation_wheat_melon",
+    "forecast_nondegenerate_interval",
+    "offpath_noop",
+    "closed_loop_smoke",
+    "closed_loop_validation_three_opponents",
+    "closed_loop_holdout",
+    "release_gate",
+    "canonical_package_and_behavior_dedup_guard",
+    "upload"
+  ],
+  "production_freeze_until_pass": {
+    "interval_cvar_consumer": false,
+    "e6_consumer": false,
+    "overlay_lookup": "absent",
+    "upload": false
+  },
+  "on_full_pass": {
+    "enable_interval_cvar_consumer": true,
+    "run_submit_checklist": true,
+    "run_submission_guard": true,
+    "require_new_canonical_package_sha256": true,
+    "require_new_behavior_fingerprint": true,
+    "upload": true,
+    "stop_after_upload": true,
+    "no_market_04": true
+  },
+  "budget": {
+    "max_hours": 48,
+    "max_workers": 8,
+    "rss_stop_frac_of_physical": 0.75
+  },
+  "forbidden_metrics_for_promotion": ["publicScore", "own_cash"]
+}
