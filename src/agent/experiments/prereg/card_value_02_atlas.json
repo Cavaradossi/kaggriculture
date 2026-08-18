@@ -1,0 +1,66 @@
+{
+  "experiment_id": "CARD-VALUE-02",
+  "title": "Production-state value atlas: observable evaluator vs option terminal game-margin",
+  "preregistered_at": "2026-08-18",
+  "status": "PREREGISTERED",
+  "branch": "exp/win/value-atlas-prod",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "card": "CARD-VALUE-02",
+  "hypothesis": "States sampled from real production (and frozen P3) continuations, stratified by day/phase/liquidation posture, let at least one online-observable terminal evaluator rank option terminal game-margin with stable non-degenerate skill. Foundation scripted-atlas pooled Spearman does not answer this.",
+  "unique_change": "Offline tools/ runner + results summary only. Do not modify strategy.json, policy.py, scheduler, or market_planner. Do not upload.",
+  "inputs": {
+    "state_sources": ["main production IsolatedFileAgent", "frozen P3 overlay artifact from exp/win/p3-port 3db76c2"],
+    "continuation": "production continuation is a candidate at every forked state",
+    "features": "online-observable only for scoring; full env only for counterfactual labels"
+  },
+  "seeds": {
+    "generator_development": {"lo": 13000, "hi": 13031},
+    "evaluator_train": {"lo": 13032, "hi": 13095},
+    "validation": {"lo": 13096, "hi": 13127, "unread_until_train_gates": true},
+    "holdout": {"lo": 13128, "hi": 13159, "sealed": true},
+    "split_unit": "episode; different days of one episode must not cross splits"
+  },
+  "coverage": {
+    "days": [3, 5, 8, 11, 14, 18, 22, 25],
+    "sources": ["production", "p3"]
+  },
+  "correctness_oracle": [
+    "fork then production continuation action sequence matches unforked trajectory",
+    "same root/option/seed is deterministic",
+    "candidates legal and 0 crash",
+    "labels are terminal game-margin, never own-cash"
+  ],
+  "metrics": {
+    "primary": ["per phase/generator Spearman", "NDCG", "top-1 regret"],
+    "report": ["ties", "no-effect rate"],
+    "forbid": "pooled metrics alone cannot promote"
+  },
+  "gates": {
+    "enter_validation": "each {source, early/mid/late/liquidation} stratum has >=30 non-tie states and >=3 action-hash-distinct options",
+    "validation": "macro-averaged Spearman >= 0.35 and >= cash-only + 0.15; NDCG@3 >= 0.75; median top-1 regret <= 50% of cash-only; no key stratum Spearman < 0",
+    "fail": "DECIDED_REJECT; do not read holdout",
+    "holdout": "same metrics no-regression vs validation; thresholds frozen in this file"
+  },
+  "budget": {
+    "smoke": "<=100 states",
+    "cap": "2000 labeled states or 12 hours, whichever first",
+    "workers": "start at most 2; stop scaling at 75% physical RAM RSS",
+    "checkpoint": "required; failed tasks resume without double-counting"
+  },
+  "stop": [
+    "fork inequivalence",
+    "no behavioral option difference in a key stratum",
+    "validation not better than cash-only",
+    "resource cap hit"
+  ],
+  "forbid": [
+    "call smoke/pooled correlation a teacher success",
+    "distill without oracle gap",
+    "read holdout after reject",
+    "change production",
+    "upload",
+    "reuse .wt_value_atlas / exp/win/market-03",
+    "poll or patch live 55594744 during WAITING_FOR_CONVERGENCE"
+  ]
+}
