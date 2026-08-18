@@ -83,6 +83,7 @@ L_SUPPLY_INTERVAL = "supply_interval"      # E3 hold sells when opp dumps
 L_ASSIGNMENT_CACHE = "assignment_cache"
 L_INTERVAL_CVAR_CONSUMER = "interval_cvar_consumer"  # MARKET-03: interval robust/CVaR sell snap; default OFF
 L_CAPITAL_MACRO_OVERLAY = "capital_macro_overlay"  # ECON-02: frozen staged_cap2 param delta; default OFF
+L_OVERLAY_LOOKUP = "overlay_lookup"  # P3 frozen 15-bucket market overlay. Default OFF.
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
@@ -96,7 +97,7 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE,
               L_INVENTORY_CONTROL, L_MISSION_STICK, L_DAY_CASH_DP,
               L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE, L_INTERVAL_CVAR_CONSUMER,
-              L_CAPITAL_MACRO_OVERLAY)
+              L_CAPITAL_MACRO_OVERLAY, L_OVERLAY_LOOKUP)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -135,6 +136,7 @@ DEFAULTS = {
     L_ASSIGNMENT_CACHE: False,
     L_INTERVAL_CVAR_CONSUMER: False,
     L_CAPITAL_MACRO_OVERLAY: False,
+    L_OVERLAY_LOOKUP: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -474,6 +476,7 @@ PARAM_DEFAULTS = {
     L_CAPITAL_MACRO_OVERLAY: {
         "macro": "none",
     },
+    L_OVERLAY_LOOKUP: {},
 }
 
 _CACHE = None

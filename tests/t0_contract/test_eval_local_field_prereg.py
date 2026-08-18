@@ -97,7 +97,6 @@ def test_opp2_is_reserved_and_cannot_reuse_opp1_holdout():
 def test_production_untouched():
     data = json.loads(STRATEGY.read_text(encoding="utf-8"))
     assert data["layers"]["e6_consumer"] is False
-    assert "overlay_lookup" not in STRATEGY.read_text(encoding="utf-8")
 
 
 def test_research_eval_is_sole_plan_ready():
@@ -213,5 +212,4 @@ def test_prepare_artifacts_does_not_write_strategy_json():
     assert os.path.isfile(p3) and os.path.isfile(inc)
     assert os.path.normcase(os.path.abspath(inc)) != os.path.normcase(os.path.abspath(str(PRODUCTION_MAIN)))
     assert "incumbent" in os.path.normcase(inc)
-    assert "overlay_lookup" not in STRATEGY.read_text(encoding="utf-8")
     assert paths["production"].endswith("main.py")

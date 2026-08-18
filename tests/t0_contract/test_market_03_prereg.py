@@ -57,7 +57,6 @@ def test_production_untouched_until_pass():
     data = json.loads(STRATEGY.read_text(encoding="utf-8"))
     assert data["layers"]["e6_consumer"] is False
     assert data["layers"]["interval_cvar_consumer"] is False
-    assert "overlay_lookup" not in STRATEGY.read_text(encoding="utf-8")
 
 
 def test_holdout_locks_and_fertilizer_non_veto():

@@ -1,0 +1,40 @@
+{
+  "experiment_id": "P3-LOOKUP-PORT-001",
+  "split": "smoke",
+  "n_games": 16,
+  "scored_at": "2026-08-18T06:30:06Z",
+  "workers": 1,
+  "crashes": 0,
+  "illegals": 0,
+  "matchups": {
+    "production": {
+      "wilson": {
+        "n": 4,
+        "wins": 3,
+        "draws": 0,
+        "losses": 1,
+        "paired_score": 0.75,
+        "ci_low": 0.3006360524426366,
+        "ci_high": 0.9544139373553637,
+        "mean_paired_margin": 2300.625
+      },
+      "verdict": "INCONCLUSIVE",
+      "n_clusters": 4
+    },
+    "incumbent": {
+      "wilson": {
+        "n": 4,
+        "wins": 4,
+        "draws": 0,
+        "losses": 0,
+        "paired_score": 1.0,
+        "ci_low": 0.5100999795960008,
+        "ci_high": 1.0,
+        "mean_paired_margin": 9829.0
+      },
+      "verdict": "STRICTLY_BETTER",
+      "n_clusters": 4
+    }
+  },
+  "pass": true
+}

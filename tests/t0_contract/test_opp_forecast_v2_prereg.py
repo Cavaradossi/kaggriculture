@@ -124,7 +124,6 @@ def test_incumbent_artifact_is_not_in_tree_production():
 def test_production_untouched():
     data = json.loads(STRATEGY.read_text(encoding="utf-8"))
     assert data["layers"]["e6_consumer"] is False
-    assert "overlay_lookup" not in STRATEGY.read_text(encoding="utf-8")
     prereg = _load(PREREG)
     assert prereg["production_freeze"]["upload"] is False
 

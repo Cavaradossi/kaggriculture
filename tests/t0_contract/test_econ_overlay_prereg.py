@@ -63,7 +63,6 @@ def test_holdout_is_locked():
 def test_production_layer_stays_off():
     text = STRATEGY.read_text(encoding="utf-8")
     data = json.loads(text)
-    assert "overlay_lookup" not in text
     assert data["layers"]["capital_macro_overlay"] is False
     assert data["layers"]["option_consumer"] is False
     assert data["params"]["capital_macro_overlay"]["macro"] == "none"

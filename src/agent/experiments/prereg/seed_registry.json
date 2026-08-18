@@ -185,6 +185,13 @@
       "train": {"lo": 14104, "hi": 14111, "use": "macro selection only"},
       "validation": {"lo": 14112, "hi": 14127, "use": "sole promotion read"},
       "holdout": {"lo": 14128, "hi": 14143, "sealed": true, "use": "unread until validation pass"}
+    },
+    "P3-LOOKUP-PORT-001": {
+      "card": "CARD-POLICY-P3-PORT",
+      "status": "DECIDED_ACCEPT",
+      "smoke": {"lo": 14200, "hi": 14203},
+      "validation": {"lo": 14204, "hi": 14219, "use": "sole promotion read"},
+      "holdout": {"lo": 14220, "hi": 14235, "sealed": true, "use": "unread until validation pass"}
     }
   }
 }

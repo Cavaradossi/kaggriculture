@@ -70,7 +70,6 @@ def test_holdout_is_locked_without_explicit_unlock():
 def test_production_strategy_is_unchanged_by_this_prereg():
     text = STRATEGY.read_text(encoding="utf-8")
     data = json.loads(text)
-    assert "overlay_lookup" not in text
     assert data["layers"]["staged_cap2"] is True
     assert data["layers"]["capital_payback"] is False
     assert data["layers"]["day_cash_dp"] is False

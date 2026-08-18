@@ -9,12 +9,12 @@
 
 | 项目                | 当前事实                                                                                                                        | 证据与边界                                                                |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `main` production | `staged_cap2=true`、`terminal_sweep=true`、`opening_book=false`；三象限上限，wheat 50 / melon 15 / strawberry 34；Hungarian；其余研究层 OFF | `src/agent/params/strategy.json`；`main` 尚未合入 P3 overlay              |
-| incumbent         | `55475353` / `6ad08fe`，可恢复安全锚；`55514254`、`55575310` 是同策略 lineage 的 restore，不是新策略                                            | `SUBMISSIONS.md`；submission tags                                     |
-| 最新 challenger     | `55575319`，P3 15-bucket `overlay_lookup`；本地三块均对 production `8W/0L`，但长期 publicScore 约 `941.5`，只有有限线上改善，未形成夺冠级阶跃              | `sub/2026-08-17-p3-lookup-55575319^{commit}` = `2c6ea81`；动态场强限制跨提交比较 |
-| latest-2 最近记录     | `{55575319, 55575310}`                                                                                                      | 在线动作前必须重新查询，不从本文推断当前槽位或额度                                            |
-| 生产与线上差异           | `55575319` 的 `overlay_lookup=true` 仍只在远端实验分支；`main` 不能被称为该 artifact 的源码                                                     | 分支 diff 与 submission tag                                             |
-| 总体差距              | 多轮局部变体大多落在相近 rating 带；本地对自身 production 的极强结果没有等比例转化为强手层胜率                                                                   | P3 线上复核；历史 submissions；不可把 rating 当比例尺度                              |
+| `main` production | `staged_cap2=true`、`terminal_sweep=true`、`opening_book=false`、`overlay_lookup=true`（P3 冻结表端口）；三象限上限，wheat 50 / melon 15 / strawberry 34；Hungarian | `src/agent/params/strategy.json`；`exp/win/p3-port` |
+| incumbent         | `55475353` / `6ad08fe`；最新 restore `55594768`（`PENDING`） | `SUBMISSIONS.md`；CLI |
+| 最新 challenger     | `55594744`，P3 overlay 端口；未收敛。前一个 `55575319` 留存约 `889.0`（2026-08-18 CLI） | Kaggle CLI 2026-08-18 ~15:01 Asia/Shanghai |
+| latest-2 最近记录     | `{55594768, 55594744}` | CLI；动态槽位须重查 |
+| 生产与线上差异           | 本分支 `overlay_lookup=true` 已上传为 `55594744`；`main` 尚未合入 | 分支 diff |
+| 总体差距              | 多轮局部变体大多落在相近 rating 带；本地对自身 production 的强结果没有等比例转化为强手层胜率 | 历史 submissions；不可把 rating 当比例尺度 |
 
 
 
@@ -25,11 +25,11 @@
 | 路线        | Problem ID                        | 当前最好证据                                                                                | 已排除的具体实现                                                                                  | 当前状态                   | 下一问题                                                             |
 | --------- | --------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------- |
 | 机制与账本     | `MECH-01`                         | 1.32.6 的动作、价格、town、作物、动物与库存关键语义已有源码/微测                                                | 旧 1.32.4 town 阶跃、错误 SELL/BUY 假设                                                           | `STABLE_FOUNDATION`    | 仅在版本或未覆盖边界变化时重开                                                  |
-| 生产与资本     | `ECON-01`                         | 活农场 pickle fork 24 步 mismatch 0；冻结 macro 可执行；`score_candidate` 一日相对 MAE≈2.58 不是活农场 forward | 阈值守卫 `capital_payback`/`day_cash_dp`（OFF）；`option_consumer` 增产但转移给对手；账本当 1 日 forward；ECON-02 三冻结 overlay train 对 production 均值均负 | `OPEN`                 | `CARD-ECON-02` 已 `DECIDED_REJECT`。当前无 `PLAN_READY` |
+| 生产与资本     | `ECON-01`                         | 活农场 pickle fork 24 步 mismatch 0；冻结 macro 可执行；`score_candidate` 一日相对 MAE≈2.58 不是活农场 forward | 阈值守卫 `capital_payback`/`day_cash_dp`（OFF）；`option_consumer` 增产但转移给对手；账本当 1 日 forward；ECON-02 三冻结 overlay train 对 production 均值均负 | `OPEN`                 | `CARD-ECON-02` 已 `DECIDED_REJECT`。当前生产卡是 `CARD-POLICY-P3-PORT` |
 | 市场博弈      | `MARKET-01`、`OPP-01`              | 合成信念 WHEAT Bellman 已修；OPP-01 标签退化；EVAL incumbent WHEAT 非零日率约 `0.51`；OPP-02 FERTILIZER 守恒否决；MARKET-03 WHEAT 区间未过 `0.9×` persistence | E6 规则消费者、合成 HMM 当真实信念、production self-play 当唯一对照、未过门的 interval CVaR 消费者 | `OPEN`                 | 当前无 `PLAN_READY`。`CARD-MARKET-03` 已 `DECIDED_REJECT`；不自动开 MARKET-04 |
 | 路径与调度     | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010                                      | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN`                 | `CARD-SCHED-02` 规格已齐但仍不激活；禁止扩 foundation 随机图 |
 | 搜索与 value | `VALUE-01`                        | production-state atlas 已能打终局 option 标签；1 日 rollout 在 late/liq 有诊断相关 | P2-P2J 弱教师；P5 terminal evaluator；VALUE-02 `ledger_proxy`；VALUE-02 `phase_option_prior`（连设计集 early 也负） | `OPEN`                 | 快照+option 名的手写净值不够；未证明存在可观测 teacher。不自动开 VALUE-03 |
-| 蒸馏与 ML    | `DISTILL-01`、`OPP-01`             | P3 lookup 三个 split 均改善 production，端口等价                                                | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏                                    | `OPEN`                 | 教师未过 VALUE/OPP 前不选模型族；不单独开 DISTILL 卡                             |
+| 蒸馏与 ML    | `DISTILL-01`、`OPP-01`             | P3 lookup 端口在当前 production 上 validation/holdout 对 production 与 incumbent 均为 `STRICTLY_BETTER`；对冻结 P3 16 平 | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏                                    | `OPEN`                 | `CARD-POLICY-P3-PORT` 已 `DECIDED_ACCEPT`；教师未过 VALUE/OPP 前不选新模型族 |
 | 评测外部有效性   | `EVAL-01`                         | P3 对 production 与 incumbent 双座位 Wilson 均 `STRICTLY_BETTER`；配对 margin Spearman `≈-0.03`，production 不得再当唯一晋级对照 | 弱锚点饱和、own cash、塌缩 scripted、短期 publicScore                                        | `OPEN / CROSS-CUTTING` | `CARD-EVAL-01` 已决。holdout `13624–13639` 未读 |
 
 
@@ -73,7 +73,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 ## 4. 当前研究卡片
 
-卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。`CARD-MARKET-02`、`CARD-OPP-01`、`CARD-EVAL-01`、`CARD-OPP-02`、`CARD-MARKET-03`、`CARD-ECON-01`、`CARD-ECON-02` 均已决。`exp/win/econ-02` 在 train 选择失败后停止，不读 validation/holdout，不上传。不开 MARKET-04，不激活 SCHED-02，不自动开 VALUE-03。holdout `13564–13579`、`13624–13639`、`13764–13779`、`13864–13879`、`13924–13939`、`14032–14047`、`14128–14143` 仍密封。当前无 `PLAN_READY`（`STOP_AND_REPORT`）。
+卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。`CARD-MARKET-02`、`CARD-OPP-01`、`CARD-EVAL-01`、`CARD-OPP-02`、`CARD-MARKET-03`、`CARD-ECON-01`、`CARD-ECON-02`、`CARD-POLICY-P3-PORT` 均已决。不开 MARKET-04，不激活 SCHED-02，不自动开 VALUE-03。holdout `13564–13579`、`13624–13639`、`13764–13779`、`13864–13879`、`13924–13939`、`14032–14047`、`14128–14143` 仍密封（`14220–14235` 已按冻结阈值读完）。上传 challenger 后本分支停止并等待收敛。当前无新的 `PLAN_READY`。
 
 每张卡片必须包含以下组合治理字段：
 
@@ -203,7 +203,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 - **distance_to_upload**：`BLOCKED: train selection found no overlay with both mean paired margins >= 0`
 - **证据**：`exp/win/econ-02`；`src/agent/experiments/results/econ_overlay/decision.json`。offpath 2 seed 哈希相等。smoke 16 局 0 crash。train 96 局 0 crash。`wheat_cap_plus_5` vs production mean `-3.125`（7D/1L）、vs incumbent `+7830`。`expansion_hands_plus_2` vs production `-6768`（8L）。`max_paid_land_3` vs production `-3231`。未读 `14112–14143`。`capital_macro_overlay` 仍 false。
 - **决策**：拒绝本卡消费者。禁止用 train 改阈值或换第四个 macro。禁止上传。本分支停止。
-- **下一张 `PLAN_READY`**：无。`STOP_AND_REPORT`。
+- **下一张 `PLAN_READY`**：`CARD-POLICY-P3-PORT`（新分支 `exp/win/p3-port`）。不是 MARKET-04 / VALUE-03 / SCHED-02。
 - **Problem**：`ECON-01`、`EVAL-01`、`POLICY-01`。experiment ID `CAPITAL-MACRO-OVERLAY-001`。分支 `exp/win/econ-02`。不是 option_consumer 续跑，不是 MARKET-04，不写 `overlay_lookup`。
 - **唯一假设**：默认 OFF 的 `capital_macro_overlay` 把 train 上按引擎配对 game-margin 选出的**一个**冻结 `staged_cap2` 参数增量接到线上后，validation 对 IsolatedFileAgent production **和** incumbent `6ad08fe` 均为 Wilson `STRICTLY_BETTER`（`ci_low>0.5` 且 mean paired margin `>=0`）；对冻结 P3 `2c6ea81` 不得为 `WORSE`（INCONCLUSIVE 可过）。失败即拒，不改生产默认，不上传。
 - **冻结 macro**：`wheat_cap_plus_5`（`wheat_full_cap=55`）；`expansion_hands_plus_2`（`expansion_hands=14`）；`max_paid_land_3`（`max_paid_land=3`）。对照 = 当前 production（层 false）。线上无搜索、无 ledger。
@@ -212,6 +212,22 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 - **代码范围**：新层默认 false；`planner_day` 只 overlay 上述键；离线 `tools/econ_overlay.py` 只改 artifact `strategy.json`。通过前不改本树生产默认。
 - **通过则上传**：打开选出的 macro、跑 SUBMIT_CHECKLIST、查询额度与 latest-2、上传 challenger。之后本分支停止并等待收敛。
 - **禁止结论**：ECON-01 fork 可执行 ≠ 本卡 overlay 已晋级；对 production 的 Wilson ≠ 已过 incumbent。
+
+### CARD-POLICY-P3-PORT Frozen Overlay Port
+
+- **状态**：`DECIDED_ACCEPT`
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：`0`（本地闭环已过；出包/上传在本卡执行）
+- **证据**：`exp/win/p3-port`；`src/agent/experiments/results/p3_port/`。offpath 2 seed 哈希相等。smoke 16 局 0 crash。validation 96 局：vs production `16W/0L` mean `+3379` `STRICTLY_BETTER`；vs incumbent `16W/0L` mean `+8146` `STRICTLY_BETTER`；vs P3 `16D` margin `0` `INCONCLUSIVE`。holdout 96 局：vs production `16W/0L` `+3765`；vs incumbent `15W/1L` `+9294` 均为 `STRICTLY_BETTER`；vs P3 再 `16D`。未改表。
+- **决策**：接受冻结 P3 overlay 端口。本树 `overlay_lookup=true`。已上传 challenger `55594744` 与 incumbent restore `55594768`。禁止据此开新蒸馏族或 MARKET-04。本分支停止，等待多小时收敛。
+- **下一张 `PLAN_READY`**：无。收敛窗口内不开发、不轮询调参。
+- **Problem**：`DISTILL-01`、`EVAL-01`、`POLICY-01`。experiment ID `P3-LOOKUP-PORT-001`。分支 `exp/win/p3-port`。不是新蒸馏族，不是 ECON-02 续跑，不打开 `option_consumer`。
+- **唯一假设**：在当前 production（含 OFF 的 ECON-02/MARKET-03 层）上接入冻结 CHAMP-P3 15-bucket `overlay_lookup` 后，validation `14204–14219` 双座位对 IsolatedFileAgent production **和** incumbent `6ad08fe` 均为 Wilson `STRICTLY_BETTER`；对冻结 P3 `2c6ea81` 不得为 `WORSE`。失败即拒，不改表、不调阈值、不上传。
+- **代码范围**：`overlay_lookup.py` + `overlay_distill_table.json` 字节端口；`policy.py` 在 sanitize 之后条件调用；层默认 false；离线 `tools/p3_port.py` 只改 artifact。通过前不改本树生产默认。
+- **数据边界**：smoke `14200–14203`；validation `14204–14219`；sealed holdout `14220–14235`。与 `13000–14143` 互斥。无 train 选择。
+- **通过则上传**：artifact 打开 overlay、跑 checklist、查询额度与 latest-2；若上一线上提交上传后不足 2 小时则只打包并给出 CLI，不代传。
+- **禁止结论**：旧 split 8W/0L ≠ 本卡已过；线上 `55575319` publicScore ≠ 本卡门。
 
 ### CARD-OPP-01 Residual Supply Forecast
 

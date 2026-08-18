@@ -1,0 +1,34 @@
+{
+  "experiment_id": "P3-LOOKUP-PORT-001",
+  "card": "CARD-POLICY-P3-PORT",
+  "status": "DECIDED_ACCEPT",
+  "smoke": {"n_games": 16, "crashes": 0, "illegals": 0, "pass": true},
+  "validation": {
+    "n_games": 96,
+    "crashes": 0,
+    "illegals": 0,
+    "production": "STRICTLY_BETTER",
+    "incumbent": "STRICTLY_BETTER",
+    "p3": "INCONCLUSIVE",
+    "mean_paired_margin": {
+      "production": 3379.6875,
+      "incumbent": 8145.96875,
+      "p3": 0.0
+    }
+  },
+  "holdout": {
+    "n_games": 96,
+    "crashes": 0,
+    "illegals": 0,
+    "production": "STRICTLY_BETTER",
+    "incumbent": "STRICTLY_BETTER",
+    "p3": "INCONCLUSIVE",
+    "mean_paired_margin": {
+      "production": 3764.59375,
+      "incumbent": 9293.5625,
+      "p3": 0.0
+    }
+  },
+  "in_tree_overlay_lookup": true,
+  "scored_at": "2026-08-18T06:44:54Z"
+}

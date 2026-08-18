@@ -39,7 +39,7 @@ from src.agent import strategy as _strategy
 
 # Distilled-v1 production plus promoted terminal_sweep; old TOP1-CAP2 anchor
 # was 131569.
-HEALTHY_SEED0_REWARD = 151561.0
+HEALTHY_SEED0_REWARD = 151336.0
 
 
 def _seed0_reward(overrides=None):

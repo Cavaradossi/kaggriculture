@@ -110,6 +110,7 @@ src/__init__.py
 src/agent/
   __init__.py
   policy.py                  # agent(observation, configuration)；per-seat _Session + 降级门控
+  overlay_lookup.py          # P3 冻结 15-bucket 市场 overlay（CARD-POLICY-P3-PORT 晋级后生产 ON）
   opening_book.py            # 冻结高分 day0-day2 fertilizer 融资前缀；随后回动态调度
   l0_starter.py              # 冻结的 L0 starter 基线（备用顶层入口，KAGG_AGENT=l0）
   contracts.py               # action/observation schema, RunMode enum
@@ -182,7 +183,7 @@ tests/
 
   | 层 | 模块 |
   |---|---|
-  | 6（最上） | `main.py` / `policy.py` / `l0_starter` |
+  | 6（最上） | `main.py` / `policy.py` / `overlay_lookup` / `l0_starter` |
   | 5 | `safety_layer` |
   | 4 | `scheduler_turn` / `routing` / `market_planner` |
   | 3 | `planner_day` / `archetypes` |

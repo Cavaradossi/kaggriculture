@@ -1,0 +1,47 @@
+{
+  "experiment_id": "P3-LOOKUP-PORT-001",
+  "card": "CARD-POLICY-P3-PORT",
+  "title": "Port frozen P3 overlay_lookup onto current production vs production and incumbent",
+  "preregistered_at": "2026-08-18",
+  "status": "DECIDED_ACCEPT",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "not_a_continuation_of": ["CARD-ECON-02", "CARD-MARKET-03", "option_consumer"],
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "hypothesis": "IsolatedFileAgent current production plus frozen CHAMP-P3 15-bucket overlay_lookup (artifact ON only) is Wilson STRICTLY_BETTER than IsolatedFileAgent in-tree production and incumbent 6ad08fe on validation; versus frozen P3 2c6ea81 it is not WORSE.",
+  "layer": "overlay_lookup",
+  "default": false,
+  "must_prove_offpath_noop": true,
+  "table": {
+    "source_commit": "2c6ea812917ede770e8b4434fef8c8e1379432aa",
+    "path": "src/agent/params/overlay_distill_table.json",
+    "n_buckets": 15,
+    "do_not_retune": true
+  },
+  "controls": {
+    "production": "in-tree main.py IsolatedFileAgent; overlay_lookup false",
+    "incumbent": "git archive 6ad08fe6bc4435176c6ee1ee98a812045b88b636",
+    "p3": "git archive 2c6ea812917ede770e8b4434fef8c8e1379432aa; WORSE veto on validation"
+  },
+  "seeds": {
+    "smoke": {"lo": 14200, "hi": 14203},
+    "validation": {"lo": 14204, "hi": 14219},
+    "holdout": {"lo": 14220, "hi": 14235, "sealed": true, "unread_this_card": true}
+  },
+  "gates": {
+    "smoke": {"opponents": ["production", "incumbent"], "seats": 2, "crash": 0, "illegal": 0},
+    "validation": {
+      "production": "STRICTLY_BETTER",
+      "incumbent": "STRICTLY_BETTER",
+      "p3": "not WORSE"
+    }
+  },
+  "forbidden_seed_reuse": [
+    "13000-13159", "13200-13223", "13300-13315", "13400-13407",
+    "13500-13579", "13600-13639", "13700-13779", "13800-13939",
+    "14000-14047", "14100-14143"
+  ]
+}

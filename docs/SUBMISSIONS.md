@@ -6,6 +6,8 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
+| 2026-08-18 | `55594768` | `ART-TOP1-CAP2` | incumbent restore | 未打 tag；源 `6ad08fe`；`exp/win/p3-port` 工作区打包 | same-strategy rebuild | `PENDING`；分钟级分数不作结论 | `RESTORE_ONLY` / `WAITING` |
+| 2026-08-18 | `55594744` | `ART-P3-LOOKUP` | challenger | 未打 tag；`exp/win/p3-port` 脏工作区；`sub.tar.gz` | 冻结 15-bucket 表端口到当前 production | `PENDING`；CLI 曾见 `600.0` 为未收敛快照，不作结论 | `WAITING` |
 | 2026-08-17 | `55575319` | `ART-P3-LOOKUP` | challenger | `sub/2026-08-17-p3-lookup-55575319`；`2c6ea81` | 独立包，gzip `8c0b1238…` | publicScore 约 `941.5`，已收敛观察 | `REVIEWED` |
 | 2026-08-17 | `55575310` | `ART-TOP1-CAP2` | incumbent restore | `sub/2026-08-17-incumbent-restore-55575310`；`6ad08fe` | 同策略重建，gzip `f73c52e1…` | publicScore 约 `894.7` | `RESTORE_ONLY` |
 | 2026-08-16 | `55554071` | `ART-OPENING-OFF` | challenger | `sub/2026-08-16-opening-book-off-55554071`；`5110519` | 独立包，gzip `e106414b…` | publicScore 约 `893.3`，已收敛观察 | `REVIEWED` |
@@ -47,12 +49,12 @@ Artifact ID / submission IDs / source commit
 
 ### ART-P3-LOOKUP
 
-- **Submissions/source**：`55575319`；`sub/2026-08-17-p3-lookup-55575319` -> `2c6ea81`。
-- **唯一变化**：在 opening-book-off + terminal-sweep production 上启用 15-bucket `overlay_lookup`。
-- **本地证据**：confirm/validation/holdout 三块均相对 production `8W/0L`，mean paired margin 约 `+6437/+6209/+7378`；CVaR 门通过，0 crash；工具与打包动作端口等价。
-- **线上证据**：长期 publicScore 约 `941.5`，相对同日 restore 有可见但有限改善；人工发现败给长期稳定约 1050 的 `ishu`。
-- **风险**：本地 24W/0L 没有等比例转化为强手层效果，说明 control/opponent 分布外部有效性不足。
-- **结论**：lookup overlay 是真实小增益，不是夺冠级阶跃；port 仍未合入 `main`。
+- **Submissions/source**：`55575319`（`2c6ea81`）；`55594744`（`exp/win/p3-port` 端口，等待收敛）。
+- **唯一变化**：在 opening-book-off + terminal-sweep production 上启用 15-bucket `overlay_lookup`。`55594744` 把同一张冻结表接到含 OFF 研究层的当前 production。
+- **本地证据**：`55575319` confirm/val/holdout 相对当时 production `8W/0L`。`55594744` / `P3-LOOKUP-PORT-001`：validation/holdout 对 IsolatedFileAgent production 与 incumbent 均为 `STRICTLY_BETTER`；对冻结 P3 `2c6ea81` 各 16 平、margin 0。
+- **线上证据**：`55575319` 长期 publicScore 约 `889.0`（2026-08-18 CLI）。`55594744` 上传后不足数分钟，禁止用瞬时 publicScore 评价。
+- **风险**：本地对自身 production 的强结果没有等比例转化为强手层效果。
+- **结论**：lookup overlay 是真实小增益；端口已上传，等待多小时窗口。
 
 ### ART-TOP1-CAP2
 

@@ -66,7 +66,6 @@ def test_market_seeds_are_registered_and_disjoint_from_value_atlas():
 
 def test_production_strategy_untouched_by_market_prereg():
     data = json.loads(STRATEGY.read_text(encoding="utf-8"))
-    assert "overlay_lookup" not in STRATEGY.read_text(encoding="utf-8")
     assert data["layers"]["staged_cap2"] is True
     assert data["routing_mode"] == "hungarian"
     prereg = _load(PREREG)

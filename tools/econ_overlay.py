@@ -47,8 +47,8 @@ def ensure_on_artifact(macro):
     shutil.copytree(os.path.join(ROOT, "src"), os.path.join(dest, "src"), ignore=_ignore_copy)
     strat_path = os.path.join(dest, "src", "agent", "params", "strategy.json")
     data = json.loads(Path(strat_path).read_text(encoding="utf-8"))
-    if "overlay_lookup" in data.get("layers", {}):
-        raise RuntimeError("overlay_lookup must stay absent")
+    if data.get("layers", {}).get("overlay_lookup") is True:
+        raise RuntimeError("overlay_lookup must stay false in ECON-02 artifacts")
     data["layers"]["capital_macro_overlay"] = True
     data["layers"]["option_consumer"] = False
     data["layers"]["option_consumer_v2"] = False
