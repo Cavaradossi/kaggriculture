@@ -28,4 +28,9 @@ results, submission IDs, scores, hashes, and limits do not satisfy a current run
 ## After Upload
 
 - [ ] Record submission ID, artifact ID, commit/tag, BUILD_ID, canonical package SHA-256, behavior fingerprint, upload time, role, and latest-two snapshot in `docs/SUBMISSIONS.md` and the artifact registry.
-- [ ] Stop development and polling until the preregistered multi-hour convergence window has elapsed.
+- [ ] Output campaign state `UPLOADED_WAITING_CONVERGENCE`, then stop development and polling until the preregistered multi-hour convergence window has elapsed.
+
+`NO_QUALIFIED_CHALLENGER` is not an upload-checklist result. It is valid only when
+the campaign budget is exhausted or all admissible routes are evidence-blocked and
+no candidate passed this checklist. It must never be used to justify uploading an
+old, behavior-equivalent, or failed artifact.

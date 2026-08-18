@@ -63,7 +63,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 - **submission_capable**：只有 `PRODUCTION_CANDIDATE` 可为 `yes`；`yes` 仍不替代严格配对、安全、性能、打包和 latest-two 门禁。
 - **distance_to_upload**：列出上传前仍需完成的具名阶段数量和名称；若依赖尚未成立，写 `BLOCKED: <dependency>`，不得用主观百分比。
 
-一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
+一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门；卡片一旦 `DECIDED`，当前分支必须停止并保存证据，但 submission campaign 不因此结束。若 campaign 预算尚未耗尽，agent 必须重新比较路线，在从最新 `origin/main` 创建的新分支上启动下一张卡；需要前卡资产时只选择性移植已审计依赖，不沿用已决分支。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE` 或在 campaign 预算确已耗尽时结束。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
 ### CARD-VALUE-02 Production-State Value Atlas
 
@@ -126,13 +126,21 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 计划模式收到卡片 ID 后先做 completeness audit，再将步骤逐项映射到该卡的 oracle、指标、预算、停止条件和交付物。若卡片不是 `PLAN_READY`，只补规格或报告阻塞，不实现。
 
-目标模式每轮结束必须：
+一次 submission campaign 可以在同一轮对话或长任务中连续执行多张原子卡片。调用 prompt 必须明确卡片数、repair、算力/墙钟和上传授权预算；本文负责当前路线和卡片状态，不缓存该次授权。单卡失败、接受 foundation 或完成诊断都不是 campaign 结束条件。
+
+每张卡结束时必须：
 
 1. 将本轮卡片标为 `DECIDED`、`BLOCKED` 或保持 `RUNNING`，附 evidence commit/path。
 2. 重新比较路线看板，不默认继承当前 lane。
-3. 检查连续非生产卡计数；达到两张时执行 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT` 或请求组合/合成审批，不得自动续开第三张非生产卡。
-4. 留下恰好一个合规的 `PLAN_READY` 下一卡，或者明确记录“当前无可执行卡片”及缺失条件。
-5. 若上传 challenger，立即切换为收敛等待，不在等待窗口继续开发或轮询。
+3. 检查连续非生产卡计数；达到两张时下一张必须是 `PRODUCTION_CANDIDATE`，不得自动续开第三张非生产卡。
+4. 若 campaign 预算尚未耗尽，留下恰好一个合规的 `PLAN_READY` 下一卡，并从最新 `origin/main` 创建新实验分支继续；不得等待用户手工翻卡。
+
+一轮对话、目标执行或其他 agent 长任务的最终回复必须输出以下且仅以下一个正常终态：
+
+- `UPLOADED_WAITING_CONVERGENCE`：一个行为指纹全新的 challenger 已实际上传，submission ledger、artifact registry、commit/tag、包哈希和上传时间均已记录。随后立即停止开发与轮询。
+- `NO_QUALIFIED_CHALLENGER`：调用 prompt 给定的 campaign 卡片/repair/算力或墙钟预算已经耗尽，或所有可执行路线均有证据阻塞，且没有候选通过全部上传门禁。必须列出已关闭实现、剩余不确定性和下一轮最高价值路线；不得为制造上传而重提旧 artifact、提交失败候选或放宽门禁。
+
+`DECIDED_*`、`BLOCKED`、`FOUNDATION_PASS`、完成 release 之前的打包，以及单张卡没有 survivor，都只是卡片状态，不得冒充 campaign 终态。未明确给出上传授权的调用不构成 submission campaign；agent 必须在 completeness audit 阶段请求授权，不得先运行 outcome-bearing campaign 后再用权限缺失制造第三种终态。
 
 ## 6. 维护规则
 
