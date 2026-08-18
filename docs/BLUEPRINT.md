@@ -319,7 +319,7 @@ tests/
 
 - 根目录 `AGENTS.md`（≤200 行稳定 bootstrap）：仓库地图、接管读取顺序、文档 ownership、不可违反条款、六命令和记录规则；不得写入任何时点状态。当前事实只从代码、`RESEARCH.md`、`SUBMISSIONS.md` 和经审计 catalog 获取。
 - `SUBMISSIONS.md` 台账：date / kaggle id / tag / git+config+caps+env / pool hash / 摘要 / 本地指标 / **已知回归** / 线上状态。
-- tag 约定：`sub/YYYY-MM-DD-a`（普通提交，按时间顺序，全部可用）、`baseline/vX.Y`、`bt/1`、`bt/2`（**Bradley-Terry 入围提交** = 进入终评的末两次；用"角色"代替 `final` 语义，避免过早宣称终局，也契合"回滚 = 重提旧 tag"）；**回滚 = 重提旧 tag**（非 git revert，线上跟踪最近 2 个 submission）。
+- tag 约定：实际上传使用 `sub/YYYY-MM-DD-<slug>-<submission-id>`，冻结基线使用 `baseline/<name>`。challenger 的规范包哈希和固定 probe 行为指纹必须均不同于既有 artifact；只有 latest-two 已丢失冻结 incumbent 时，才允许从对应 submission tag 精确重建并执行 `incumbent_restore`。禁止按每日槽位轮换重提旧 tag。
 - `SUBMIT_CHECKLIST`：BUILD_ID 打印 / `TESTING.md` 提交强制集通过 / 边界扫描通过 / 720 满 / 0 Error / 终局可清算 / 已知回归已记录。
 - 不可变竞赛事实仅一行备注（Join 09-23 前 / Submit 09-30）；**不写开发排期**。
 

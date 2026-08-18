@@ -56,3 +56,15 @@ def test_research_cards_declare_execution_and_submission_boundaries():
         assert "**class**" in card
         assert "**submission_capable**" in card
         assert "**distance_to_upload**" in card
+
+
+def test_submission_contract_is_timeless_and_fail_closed():
+    bootstrap = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    assert "directly from the latest fetched `origin/main`" in bootstrap
+    assert "fail-closed submission guard" in bootstrap
+
+    checklist = (ROOT / "docs" / "SUBMIT_CHECKLIST.md").read_text(encoding="utf-8")
+    assert "- [x]" not in checklist.lower()
+    assert re.search(r"\b20\d{2}-\d{2}-\d{2}\b", checklist) is None
+    assert re.search(r"\b5{2}\d{6}\b", checklist) is None
+    assert "tools/submission_guard.py" in checklist

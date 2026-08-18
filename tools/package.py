@@ -19,6 +19,7 @@ Kept out of ``src/agent`` on purpose: this is build tooling, and §4 forbids the
 agent from importing ``tools``.
 """
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -79,6 +80,22 @@ def inspect(path):
         "escaping": [n for n in names if n.startswith("/") or ".." in n.split("/")],
         "pycache": [n for n in names if "__pycache__" in n or n.endswith(".pyc")],
     }
+
+
+def canonical_content_sha256(path):
+    """Hash sorted regular-member names and bytes, ignoring gzip metadata."""
+    digest = hashlib.sha256()
+    with tarfile.open(path, "r:gz") as tar:
+        members = sorted((m for m in tar.getmembers() if m.isfile()),
+                         key=lambda item: item.name)
+        for member in members:
+            payload = tar.extractfile(member).read()
+            name = member.name.encode("utf-8")
+            digest.update(len(name).to_bytes(8, "big"))
+            digest.update(name)
+            digest.update(len(payload).to_bytes(8, "big"))
+            digest.update(payload)
+    return digest.hexdigest()
 
 
 def verify_params(root=ROOT):
@@ -223,6 +240,7 @@ def main():
     print("root main.py : %s" % info["has_root_main"])
     print("escaping members : %s" % (info["escaping"] or "none"))
     print("pycache members  : %s" % (info["pycache"] or "none"))
+    print("canonical sha256 : %s" % canonical_content_sha256(args.out))
 
     if info["size"] > MAX_BYTES:
         print("FAIL: archive exceeds the 100 MiB submission ceiling")

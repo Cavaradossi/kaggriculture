@@ -2,7 +2,7 @@
 
 These cover the importable decision logic of:
   * tools/retain_replays.py  -- Hot/Warm/Cold retention (E1)
-  * tools/submit_rotation.py -- 5-slot submission rotation planner (E2)
+  * tools/submission_guard.py -- duplicate and restore upload guard (E2)
 
 No test here performs destructive filesystem work: ``retain_replays.plan`` is
 invoked against a throwaway ``tmp_path`` tree, and the CLI entrypoints are
@@ -10,15 +10,14 @@ exercised only through their pure helpers.
 """
 import os
 import sys
+import json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from tools.retain_replays import list_submission_ids, tier_for, plan  # noqa: E402
-from tools.submit_rotation import (  # noqa: E402
-    SLOT_TEMPLATE, next_role, rotation_plan,
-)
+from tools.submission_guard import submission_plan  # noqa: E402
 
 
 # --------------------------------------------------------------------------- #
@@ -79,67 +78,60 @@ def test_plan_tags_tiers_and_keeps_cold_as_compress(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# E2: submit_rotation.py
+# E2: submission_guard.py
 # --------------------------------------------------------------------------- #
-def test_slot_template_has_two_champion_slots():
-    assert SLOT_TEMPLATE.count("champion") == 2
-    assert SLOT_TEMPLATE == ["challengerA", "champion", "challengerB",
-                             "champion", "dailyBest"]
-
-
-def test_next_role_cycles_through_template():
-    assert next_role(0) == "challengerA"
-    assert next_role(1) == "champion"
-    assert next_role(2) == "challengerB"
-    assert next_role(3) == "champion"
-    assert next_role(4) == "dailyBest"
-    assert next_role(5) == "challengerA"  # wraps
-
-
-def test_next_role_negative_returns_none():
-    assert next_role(-1) is None
-
-
-def test_rotation_plan_blocks_when_limit_reached():
+def test_submission_plan_blocks_when_limit_reached():
     limits = {"numToday": 5, "numAllowedNow": 0, "numTotal": 30}
-    r = rotation_plan(5, limits, champion_id="C", candidate_id="X")
-    assert r["blocked"] is True
-    assert r["next_role"] is None
-    assert r["recommend_id"] is None
+    r = submission_plan(limits, "challenger", "X", "new", "new-behavior", [], [])
+    assert r["allowed"] is False
 
 
-def test_rotation_plan_treats_num_allowed_now_as_remaining_slots():
-    limits = {"numToday": 3, "numAllowedNow": 2, "numTotal": 30}
-    r = rotation_plan(3, limits, champion_id="CHAMP", candidate_id="CAND")
-    assert r["blocked"] is False
-    assert r["next_role"] == "champion"
+def test_new_challenger_requires_new_package_and_behavior():
+    limits = {"numAllowedNow": 2}
+    known = [{"artifact_id": "OLD", "canonical_sha256": "old-sha",
+              "behavior_fingerprint": "old-behavior"}]
+    exact = submission_plan(limits, "challenger", "X", "old-sha", "new", known, [])
+    same_behavior = submission_plan(
+        limits, "challenger", "X", "new-sha", "old-behavior", known, [])
+    fresh = submission_plan(
+        limits, "challenger", "X", "new-sha", "new-behavior", known, [])
+    assert exact["allowed"] is False
+    assert same_behavior["allowed"] is False
+    assert fresh["allowed"] is True
 
 
-def test_rotation_plan_champion_slot_uses_champion_id():
-    limits = {"numToday": 0, "numAllowedNow": 5, "numTotal": 30}
-    r = rotation_plan(1, limits, champion_id="CHAMP", candidate_id="CAND")
-    assert r["next_role"] == "champion"
-    assert r["recommend_id"] == "CHAMP"
-    assert r["blocked"] is False
+def test_challenger_requires_behavior_fingerprint():
+    result = submission_plan(
+        {"numAllowedNow": 1}, "challenger", "X", "new-sha", None, [], [])
+    assert result["allowed"] is False
 
 
-def test_rotation_plan_experimental_slot_uses_candidate_id():
-    limits = {"numToday": 0, "numAllowedNow": 5, "numTotal": 30}
-    r = rotation_plan(0, limits, champion_id="CHAMP", candidate_id="CAND")
-    assert r["next_role"] == "challengerA"
-    assert r["recommend_id"] == "CAND"
-    assert r["warn"] is None  # first of the day, no prior experimental slot
+def test_restore_blocked_when_incumbent_already_in_latest_two():
+    result = submission_plan(
+        {"numAllowedNow": 1}, "incumbent_restore", "INC", "inc-sha", None,
+        [], ["555"], incumbent_id="555", incumbent_sha256="inc-sha")
+    assert result["allowed"] is False
 
 
-def test_rotation_plan_warns_on_two_experimental_slots_in_a_row():
-    # Allow plenty of headroom so the slot logic (not the limit) is exercised.
-    limits = {"numToday": 0, "numAllowedNow": 10, "numTotal": 30}
-    # num_today=2 -> slot 2 (challengerB); prev slot 1 (champion) -> OK.
-    ok = rotation_plan(2, limits, champion_id="CHAMP", candidate_id="CAND")
-    assert ok["warn"] is None
-    # num_today=5 -> slot 0 (challengerA); prev slot 4 (dailyBest, experimental)
-    # -> two experimental in a row (G2 risk).
-    bad = rotation_plan(5, limits, champion_id="CHAMP", candidate_id="CAND")
-    assert bad["next_role"] == "challengerA"
-    assert bad["warn"] is not None
-    assert "two experimental slots" in bad["warn"]
+def test_restore_allowed_only_for_exact_missing_incumbent():
+    limits = {"numAllowedNow": 1}
+    wrong = submission_plan(
+        limits, "incumbent_restore", "INC", "other", None, [], ["NEW"],
+        incumbent_id="555", incumbent_sha256="inc-sha")
+    exact = submission_plan(
+        limits, "incumbent_restore", "INC", "inc-sha", None, [], ["NEW"],
+        incumbent_id="555", incumbent_sha256="inc-sha")
+    assert wrong["allowed"] is False
+    assert exact["allowed"] is True
+
+
+def test_artifact_registry_contains_audited_full_hashes():
+    path = os.path.join(ROOT, "replay_catalog", "submission_artifacts.json")
+    with open(path, encoding="utf-8") as handle:
+        registry = json.load(handle)
+    assert registry["schema_version"] == 1
+    assert registry["artifacts"]
+    for artifact in registry["artifacts"]:
+        value = artifact["canonical_sha256"]
+        assert len(value) == 64
+        int(value, 16)
