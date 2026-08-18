@@ -1,0 +1,24 @@
+{
+  "experiment_id": "OVERLAY-FORCESELL-001",
+  "card": "CARD-OVERLAY-FORCESELL",
+  "status": "DECIDED_ACCEPT",
+  "upload": true,
+  "submission_id": "55599729",
+  "canonical_sha256": "6a91bd721fc4e612078858b1dc3994cc3a561fb2999e7baca0c47f113d4b18ab",
+  "behavior_fingerprint": "6b2e1810ee9ad2493613b896e28a5b2eccf285e18fe4435df02f754a2278e63b",
+  "uploaded_at_utc": "2026-08-18T11:24:56Z",
+  "in_tree_overlay_lookup": false,
+  "rejected_probes": {
+    "windowed_days_8_14": "WORSE vs sticky",
+    "alldays_hour0_refresh": "WORSE vs sticky",
+    "sanitize_after": "INCONCLUSIVE identity vs sticky (4/4 draws)"
+  },
+  "accepted": {
+    "always_force_sell_from_day_8": {
+      "smoke": "summary_smoke_forcesell.json",
+      "validation": "summary_validation_forcesell.json",
+      "holdout": "summary_holdout_forcesell.json"
+    }
+  },
+  "notes": "P3-port body unchanged except apply_overlay. Production strategy.json on main remains overlay OFF."
+}

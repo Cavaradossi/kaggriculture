@@ -1,0 +1,32 @@
+{
+  "experiment_id": "OVERLAY-WINDOW-001",
+  "card": "CARD-POLICY-OVERLAY-WINDOW",
+  "title": "Window frozen P3 overlay to days 8-14 and re-sanitize vs sticky live port",
+  "preregistered_at": "2026-08-18",
+  "status": "PREREGISTERED",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "hypothesis": "IsolatedFileAgent production plus frozen 15-bucket overlay_lookup that applies only on days 8-14 (hour-0 refresh, re-sanitize after overlay) is Wilson STRICTLY_BETTER than in-tree production, incumbent 6ad08fe, and sticky P3-port 3db76c2 / 55594744 lineage.",
+  "unique_change": "Stop applying the last day-8-14 macro after day 14; re-sanitize after overlay. Do not retune the table.",
+  "layer": "overlay_lookup",
+  "default": false,
+  "seeds": {
+    "smoke": {"lo": 14300, "hi": 14303},
+    "validation": {"lo": 14304, "hi": 14319},
+    "holdout": {"lo": 14320, "hi": 14335, "sealed": true}
+  },
+  "controls": {
+    "production": "in-tree main.py IsolatedFileAgent; overlay_lookup false",
+    "incumbent": "git archive 6ad08fe",
+    "sticky": ".wt_p3_port/main.py overlay sticky after day 14"
+  },
+  "gates": {
+    "smoke": {"crash": 0, "illegal": 0, "opponents": ["production", "sticky"]},
+    "validation": {
+      "production": "STRICTLY_BETTER",
+      "incumbent": "STRICTLY_BETTER",
+      "sticky": "STRICTLY_BETTER"
+    }
+  },
+  "forbid": ["retune table", "read holdout after fail", "enable overlay_lookup on in-tree default"]
+}

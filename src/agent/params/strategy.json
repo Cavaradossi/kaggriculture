@@ -34,7 +34,8 @@
     "mission_stick": false,
     "day_cash_dp": false,
     "supply_interval": false,
-    "assignment_cache": false
+    "assignment_cache": false,
+    "overlay_lookup": false
   },
   "params": {
     "market_impact": {
@@ -282,7 +283,8 @@
       "dump_threshold": 6,
       "hold_cap": 0,
       "products": ["MELON", "STRAWBERRY"]
-    }
+    },
+    "overlay_lookup": {}
   },
   "_note": "Research layers default OFF unless explicitly promoted. Production explicitly enables staged_cap2, the verified opening_book, and terminal_sweep after terminal-sweep-001 passed train, validation, frozen-champion secondary, and holdout gates. The other layers are implemented and OPPONENT-GATED / CONFIDENCE-GATED (L2 throttles only when the OPPONENT drives the shared glut; L3 acts only when OpponentTracker.confidence()['WHEAT'] >= confidence_threshold; L4 only when opp_money is observable; phase_policy is a default-off sell-cadence lane; macro_mix is a default-off phase crop-mix bundle; deadline_sched is a default-off scheduler lane; market_priority is a default-off SELL-slot value ordering lane; opponent_supply_pressure is a default-off visible-supply front-run lane; market_commitment_guard is a default-off current-price crop commitment risk lane; supply_aware_macro is a default-off day9-11 visible-MELON pressure macro lane; pressure_exec_macro is a default-off richer visible-pressure plus self-executable MELON chain lane; option_consumer is a default-off P2/P3 day-boundary coupled option consumer; herd_feed_oracle is a default-off P2/P3 joint feed reserve and herd retention oracle; backlog_crew is a default-off day-level resource constraint lane; capital_payback is a default-off macro capex lane; animal_roi_guard is a default-off species-specific capex ROI lane). Promotion requires the BLUEPRINT double gate (mean+min non-regression on the frozen replay pool), recorded under src/agent/experiments/results/d_track_gate.json. IMPORTANT: the double gate (even with opponent-gating) shows all three layers REGRESS absolute reward on the frozen pool (market_impact -11.5k/-10.4k, e6_consumer -4.0k/-15.2k, meta_control -13.7k/-20.6k vs their own baseline), so they remain OFF. NOTE: the double gate optimizes absolute reward; the real promotion criterion is paired WIN RATE vs a representative opponent library (frozen pool is only 6 games). See MODELING §6.4 / BLUEPRINT §3 / AC-D."
 }

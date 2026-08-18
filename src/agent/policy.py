@@ -69,6 +69,11 @@ def reset_sessions():
         reset_q56_feature_log()
     except Exception:
         pass
+    try:
+        from src.agent.overlay_lookup import reset_overlay_state
+        reset_overlay_state()
+    except Exception:
+        pass
 
 
 def _session_for(player, turn):
@@ -239,6 +244,10 @@ def _compose(observation, state, session):
     }
     # safety_layer is NOT a rung -- BLUEPRINT §3 "最后才动 safety".
     action = sanitize(action, state)
+    if _strategy.is_enabled(_strategy.L_OVERLAY_LOOKUP):
+        from src.agent.overlay_lookup import apply_overlay
+        action = apply_overlay(action, observation, state.player)
+        action = sanitize(action, state)
     if ctl.stage_on(degrade.STAGE_OPP_INTERVAL):
         _track_opponent(observation, state, action, session)
     return action
