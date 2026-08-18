@@ -41,3 +41,18 @@ def test_problem_map_contains_no_volatile_state():
 def test_replay_governance_has_no_dated_snapshot_sections():
     text = (ROOT / "docs" / "REPLAY_GOVERNANCE.md").read_text(encoding="utf-8")
     assert re.search(r"^##+ 20\d{2}-\d{2}-\d{2}", text, flags=re.MULTILINE) is None
+
+
+def test_research_cards_declare_execution_and_submission_boundaries():
+    bootstrap = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    assert "exactly one research card" in bootstrap
+    assert "After two consecutive decided" in bootstrap
+    assert "Only a `PRODUCTION_CANDIDATE`" in bootstrap
+
+    research = (ROOT / "docs" / "RESEARCH.md").read_text(encoding="utf-8")
+    cards = re.split(r"^### CARD-", research, flags=re.MULTILINE)[1:]
+    assert cards
+    for card in cards:
+        assert "**class**" in card
+        assert "**submission_capable**" in card
+        assert "**distance_to_upload**" in card

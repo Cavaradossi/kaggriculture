@@ -75,9 +75,20 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。`CARD-MARKET-02`、`CARD-OPP-01`、`CARD-EVAL-01`、`CARD-OPP-02` 均已决。当前**没有** `PLAN_READY` 卡片：守恒门失败，不得写 MARKET-03 消费者规格，不激活 SCHED-02，不自动开 VALUE-03。ECON 仍是未齐字段的 DRAFT。OPP-01 holdout `13564–13579`、EVAL holdout `13624–13639`、OPP-02 holdout `13764–13779` 仍密封。
 
+每张卡片必须包含以下组合治理字段：
+
+- **class**：`FOUNDATION` 只建立可复用机制/工具；`DIAGNOSTIC` 只判别假设、数据或评测；`PRODUCTION_CANDIDATE` 必须包含从实现、闭环消融到 release gate 的明确路径。
+- **submission_capable**：只有 `PRODUCTION_CANDIDATE` 可为 `yes`；`yes` 仍不替代严格配对、安全、性能、打包和 latest-two 门禁。
+- **distance_to_upload**：列出上传前仍需完成的具名阶段数量和名称；若依赖尚未成立，写 `BLOCKED: <dependency>`，不得用主观百分比。
+
+一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
+
 ### CARD-VALUE-02 Production-State Value Atlas
 
 - **状态**：`DECIDED_REJECT`（本卡已测的可观测 evaluator，不关闭 `VALUE-01`）
+- **class**：`DIAGNOSTIC`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: observable evaluator showed no preregistered oracle gap; a later production card must still synthesize and close-loop gate a consumer`
 - **证据**：`exp/win/value-atlas-v1`；256 态 `generator_development_labels.jsonl`；`generator_development_score_13000_13015.json`。未读 validation/holdout，未训 student，未改 `strategy.json`。
 - **`ledger_proxy`**：`REJECTED_IMPLEMENTATION`。macro Spearman `-0.036`；mid / liquidation 为负。失败原因可核对：mid 终局赢家经常是 `withhold`（共享市场），该代理把 withhold 排最后；liquidation 赢家经常是 `continue`，该代理用虚构小麦残值抬高 `buy_land`。
 - **`phase_option_prior`**：`UNREGISTERED_POSTHOC`。用 13000-13015 的终局赢家做成 phase→option 表后，**同一设计集**上 early 仍为 `-0.084`（两源），已违反“任一层不得 <0”。不再用 13016-13031 去调表，也不读 validation。
@@ -103,6 +114,9 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 ### CARD-MARKET-02 Robust Bellman Repair
 
 - **状态**：`DECIDED_ACCEPT`（仅合成已知信念网格的 Bellman 正确性；不接生产、不蒸馏）
+- **class**：`FOUNDATION`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: synthetic-belief residual=0 does not specify a live opponent interval or a production consumer`
 - **证据**：`exp/win/value-atlas-v1`；`src/agent/experiments/results/market_bellman/summary.json`。未读 `13208-13223`，未改 `strategy.json`，未上传。
 - **门 0**：WHEAT `H=12`、45,864 态，三算子 residual `0`；至少一格 CVaR 动作≠ expected/robust；固定 dump 消融 mismatch `0`；共用 expected continuation 的 robust gap `≈2.72`。
 - **门 1**：WHEAT+MELON `H=3` residual `0`，337 格动作分歧。只说明联合备份仍可一致，不授权多品生产。
@@ -129,6 +143,9 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 ### CARD-SCHED-02 Engine-Aligned Task Graph
 
 - **状态**：`DRAFT`（规格已齐、阻塞已消；**不是**当前 `PLAN_READY`，计划模式不得实现）
+- **class**：`FOUNDATION`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: not the current PRODUCTION_CANDIDATE; task-graph exact benchmark is not a submission path`
 - **Problem**：`ROUTE-01`、`ASSIGN-01`、`SCHED-01`。
 - **目的**：用生产 `task_cost` 和真实轨迹切片做小型 exact benchmark，证明单回合指派与最多 3 回合窗口的调度 gap；不扩 foundation 随机 Manhattan 图。
 - **已冻结的任务图 schema**：节点 `{id, kind, target:[x,y], rank, bias, compatible, deadline_turn, requires[], produces[]}`。`kind ∈ {water, harvest, feed, care, pickup_wheat, pickup_product, drop, weed_dig, plant}`。**禁止**把 `SELL` 做成单位节点：`SELL` 只从 shed 出货，属同回合 `market_planner`。边是 precedence（空背包则 `pickup_wheat → feed`；背包满则 `harvest → drop`；濒死浇水 deadline 先于低 rank 收获）。
@@ -148,6 +165,9 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 ### CARD-ECON-01 Capital Forward Model
 
 - **状态**：`DRAFT`
+- **class**：`FOUNDATION`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: live-farm forward equivalence and promotion metric are unspecified`
 - **Problem**：`ECON-01`。
 - **事实，不是愿望**：当前生产资本决策就是 `staged_cap2` 手写日界（土地 6/11/12、三象限、wheat/melon/strawberry 上限、mixed herd）加上 `terminal_sweep`。它能活过 720 步，但没有被证明是最优承诺，也没有一个与引擎逐步对齐的联合 forward model。账本 `score_candidate` 评的是离线候选配额，不是“把活农场状态推到终局”的转移函数；`_fast_score_candidate` 只是 online proxy。
 - **已排除的是实现，不是“资本建模”这个词**：`capital_payback`（day18 停买动物）和 `day_cash_dp`（现金不足则冻扩张）都是默认 OFF 的阈值守卫，不是求解器。`option_consumer` 把作物产能推高后，出现过己方余额升、对手升得更多的配对（Q52/Q53 诊断）。`ART-TOP1-JOINT` 的第四象限在线上不如三象限 incumbent。这些只说明“再买一层资本/再推一层产能”经常有共享市场外部性，不能推出“必须上 DP/CP-SAT”。
@@ -158,6 +178,9 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 ### CARD-OPP-01 Residual Supply Forecast
 
 - **状态**：`DECIDED_ACCEPT`（冻结门禁字面通过；标签退化，无预报技能）
+- **class**：`DIAGNOSTIC`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: self-play labels were degenerate; not a consumer path`
 - **证据**：`src/agent/experiments/results/opp_forecast/summary.json`。守恒：对手订单非零时 0 mismatch（1.32.6）。validation 上 WHEAT/MELON 非 OOD 日净卖出恒为 0，两套区间都是 `{0,0}`，interval score 0、coverage 1。未读 holdout。未改 `strategy.json`，`e6_consumer` 仍 false。
 - **决策**：接受已冻通过线，但**禁止**把这当成 persistence 已被打败或可接 MARKET-02。根因是 production self-play 不产生 WHEAT/MELON 日净卖出，不是 3 日均值更准。holdout `13564–13579` 仍密封。`CARD-OPP-02` 已对 incumbent 测过并因守恒失败关闭。不得把本卡续跑成 OPP-02。
 - **Problem**：`OPP-01`。服务后续市场消费者，本卡不改生产、不接 MARKET-02 Bellman、不打开 `e6_consumer`。
@@ -195,6 +218,9 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 ### CARD-EVAL-01 Local-vs-Field Transfer
 
 - **状态**：`DECIDED_ACCEPT`（转移假设成立：production 不得再当唯一晋级对照；不晋级 overlay、不上传）
+- **class**：`DIAGNOSTIC`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: evaluation card; P3 overlay is not this card's candidate`
 - **证据**：`src/agent/experiments/results/eval_local_field/summary.json`。smoke `13600–13603` 16 局 0 crash/illegal。validation `13608–13623` 64 局、16 cluster。holdout `13624–13639` 未读。未改 `strategy.json`。
 - **转移**：Spearman `≈-0.032`，bootstrap 95% CI `[-0.48, 0.48]`，触发 `spearman_fire`（点估计 `<0.35` 且 CI 上界 `<0.50`）。符号一致率 `15/15=1.0`（`|x|<500` 的 13614 已过滤）；Wilson 对 production `15W/1L`、对 incumbent `16W/0L`，均为 `STRICTLY_BETTER`，无定性分歧。P3 能打赢两个冻结对手，但相对 production 的配对 margin **不能**排序相对 incumbent 的 margin。
 - **塌缩诊断**：validation 上 incumbent-as-seat1 WHEAT 非零日率 `≈0.508`（`>=0.10`），当时允许把 `CARD-OPP-02` 升为唯一 `PLAN_READY`。production-as-seat1 约 `0.65`。这不是预报技能。`CARD-OPP-02` 现已 `DECIDED_REJECT`（守恒）。
@@ -233,6 +259,9 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 ### CARD-OPP-02 Residual Supply vs Incumbent
 
 - **状态**：`DECIDED_REJECT`（守恒门失败；未评预报技能；不读 train/validation/holdout 晋级）
+- **class**：`DIAGNOSTIC`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: TRACKED conservation vetoed before WHEAT interval scoring`
 - **证据**：`src/agent/experiments/results/opp_forecast_v2/summary.json`。seat 0 = in-tree production IsolatedFileAgent，seat 1 = incumbent `6ad08fe` IsolatedFileAgent，`env.run`。smoke `13700–13703` 守恒 0 mismatch，终局现金约 5–12 万。generator_development 在 seed `13707` day 26 `FERTILIZER` 上 `label_net=12` vs `conserved_net=13`（1 回合，TRACKED 守恒）。按预注册 `conservation_mismatch==0` 停止。未拟合分位，未读 `13716–13763`，holdout `13764–13779` 未读，`13564–13579` / `13624–13639` 未读。未改 `strategy.json`，`e6_consumer` 仍 false。
 - **决策**：拒绝本卡。禁止声称 3 日均值打败 persistence。禁止退回 OPP-01 self-play 标签当信念。禁止打开 MARKET-03 / `e6_consumer`。1 单位肥料偏差不是意图识别，也不是 WHEAT 预报失败。
 - **下一张 `PLAN_READY`**：无。不写 MARKET-03 完整规格。
@@ -249,6 +278,9 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 ### CARD-MARKET-03 Interval-Belief Consumer
 
 - **状态**：`BLOCKED`（未授权写完整合同，更不是 `PLAN_READY`）
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：`BLOCKED: CARD-OPP-02 conservation veto still in force on this branch; a new experiment branch must freeze a WHEAT/MELON-scoped consumer card`
 - **阻塞**：`CARD-OPP-02` 未在非零净卖出标签上过预报门（守恒已拒）。不得把 MARKET-02 网格当消费者、不得续写 MARKET-02、不得打开 `e6_consumer`。
 - **预告（非 prereg）**：若将来开卡，Bellman 吃的是预报区间/信念，必须新 experiment ID，独立 seed，独立闭环门。不得把本阻塞卡升为 `PLAN_READY`。
 
@@ -260,8 +292,9 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 1. 将本轮卡片标为 `DECIDED`、`BLOCKED` 或保持 `RUNNING`，附 evidence commit/path。
 2. 重新比较路线看板，不默认继承当前 lane。
-3. 留下恰好一个 `PLAN_READY` 下一卡，或者明确记录“当前无可执行卡片”及缺失条件。
-4. 若上传 challenger，立即切换为收敛等待，不在等待窗口继续开发或轮询。
+3. 检查连续非生产卡计数；达到两张时执行 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT` 或请求组合/合成审批，不得自动续开第三张非生产卡。
+4. 留下恰好一个合规的 `PLAN_READY` 下一卡，或者明确记录“当前无可执行卡片”及缺失条件。
+5. 若上传 challenger，立即切换为收敛等待，不在等待窗口继续开发或轮询。
 
 
 
