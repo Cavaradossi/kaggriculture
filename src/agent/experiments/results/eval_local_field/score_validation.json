@@ -1,0 +1,159 @@
+{
+  "experiment_id": "LOCAL-FIELD-TRANSFER-001",
+  "card": "CARD-EVAL-01",
+  "split": "validation",
+  "n_games": 64,
+  "n_clusters": 16,
+  "crashes": 0,
+  "illegals": 0,
+  "clusters": [
+    {
+      "seed": 13608,
+      "x": 2759.5,
+      "y": 10938.0
+    },
+    {
+      "seed": 13609,
+      "x": 2212.5,
+      "y": 6260.5
+    },
+    {
+      "seed": 13610,
+      "x": 4052.5,
+      "y": 13341.0
+    },
+    {
+      "seed": 13611,
+      "x": 2205.0,
+      "y": 7903.0
+    },
+    {
+      "seed": 13612,
+      "x": 3539.5,
+      "y": 2706.0
+    },
+    {
+      "seed": 13613,
+      "x": 3460.0,
+      "y": 5609.5
+    },
+    {
+      "seed": 13614,
+      "x": -174.0,
+      "y": 11585.5
+    },
+    {
+      "seed": 13615,
+      "x": 4824.0,
+      "y": 6419.0
+    },
+    {
+      "seed": 13616,
+      "x": 9291.0,
+      "y": 10108.0
+    },
+    {
+      "seed": 13617,
+      "x": 2179.5,
+      "y": 4073.0
+    },
+    {
+      "seed": 13618,
+      "x": 2942.0,
+      "y": 6270.5
+    },
+    {
+      "seed": 13619,
+      "x": 2948.0,
+      "y": 12372.0
+    },
+    {
+      "seed": 13620,
+      "x": 2371.0,
+      "y": 15363.5
+    },
+    {
+      "seed": 13621,
+      "x": 2573.0,
+      "y": 11737.0
+    },
+    {
+      "seed": 13622,
+      "x": 4091.0,
+      "y": 7532.0
+    },
+    {
+      "seed": 13623,
+      "x": 3374.0,
+      "y": 11929.0
+    }
+  ],
+  "production_wilson": {
+    "n": 16,
+    "wins": 15,
+    "draws": 0,
+    "losses": 1,
+    "paired_score": 0.9375,
+    "ci_low": 0.7167073163197013,
+    "ci_high": 0.9888809426916687,
+    "mean_paired_margin": 3290.53125
+  },
+  "incumbent_wilson": {
+    "n": 16,
+    "wins": 16,
+    "draws": 0,
+    "losses": 0,
+    "paired_score": 1.0,
+    "ci_low": 0.8063865817272802,
+    "ci_high": 1.0,
+    "mean_paired_margin": 9009.21875
+  },
+  "cvar_paired_margin_production": 1002.75,
+  "cvar_paired_margin_incumbent": 3389.5,
+  "transfer": {
+    "spearman": -0.03235294117647059,
+    "bootstrap_ci": [
+      -0.47963235294117645,
+      0.47941176470588237
+    ],
+    "sign": {
+      "n": 15,
+      "agree": 15,
+      "rate": 1.0
+    },
+    "production_verdict": "STRICTLY_BETTER",
+    "incumbent_verdict": "STRICTLY_BETTER",
+    "wilson_qualitative_disagreement": false,
+    "triggers": {
+      "spearman_fire": true,
+      "sign_fire": false,
+      "wilson_disagree": false
+    },
+    "hypothesis_verdict": "CONFIRMED"
+  },
+  "collapse": {
+    "production_as_seat1": {
+      "n_days": 368,
+      "n_nonzero": 238,
+      "rate": 0.6467391304347826
+    },
+    "incumbent_as_seat1": {
+      "n_days": 368,
+      "n_nonzero": 187,
+      "rate": 0.5081521739130435
+    },
+    "p3_as_seat1": {
+      "n_days": 736,
+      "n_nonzero": 468,
+      "rate": 0.6358695652173914
+    }
+  },
+  "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 13608
+  },
+  "holdout_unread": true,
+  "e6_consumer": false,
+  "overlay_lookup": false,
+  "scored_at": "2026-08-18T03:00:38Z"
+}

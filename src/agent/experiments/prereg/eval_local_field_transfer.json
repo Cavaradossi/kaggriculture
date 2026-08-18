@@ -1,0 +1,165 @@
+{
+  "experiment_id": "LOCAL-FIELD-TRANSFER-001",
+  "card": "CARD-EVAL-01",
+  "title": "Paired-margin transfer: P3 vs production cannot predict P3 vs incumbent",
+  "preregistered_at": "2026-08-18",
+    "status": "COMPLETED_TRANSFER_CONFIRMED",
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "seed_registry": "src/agent/experiments/prereg/seed_registry.json",
+  "purpose": "evaluation contract only; not a new agent; not a promotion of overlay_lookup",
+  "hypothesis": "For frozen candidate P3, per-cluster paired game-margin versus in-tree production does not predict paired game-margin versus frozen incumbent 6ad08fe.",
+  "candidate": {
+    "name": "p3_overlay",
+    "commit": "2c6ea812917ede770e8b4434fef8c8e1379432aa",
+    "tag": "sub/2026-08-17-p3-lookup-55575319",
+    "submission_id": "55575319",
+    "load": "git archive into gitignored dist/p3-55575319; IsolatedFileAgent; never import overlay_lookup into this tree strategy.json"
+  },
+  "opponent_matrix": {
+    "required": {
+      "production": {
+        "agent": "in-tree src.agent.policy.agent",
+        "strategy": "main production; overlay_lookup must remain absent"
+      },
+      "incumbent": {
+        "commit": "6ad08fe6bc4435176c6ee1ee98a812045b88b636",
+        "tag": "sub/2026-08-13-top1-cap2-55475353",
+        "submission_id": "55475353",
+        "load": "git archive into gitignored dist/incumbent-6ad08fe; IsolatedFileAgent"
+      }
+    },
+    "optional_third": {
+      "name": "p3_as_opponent",
+      "allowed": false,
+      "reason": "candidate is P3; P3 vs P3 is self-play collapse of the same class as Q51"
+    },
+    "forbidden": [
+      "ishu or any external team without a frozen IsolatedFileAgent artifact",
+      "scripted_opponent_matrix as the transfer control",
+      "in-tree production vs in-tree production as the transfer pair",
+      "dynamic publicScore as a gate"
+    ]
+  },
+  "cluster": {
+    "definition": "one seed s with both seats: candidate as p0 and as p1 against the same opponent",
+    "paired_margin": "mean of the two game-margins (candidate_terminal_cash - opponent_terminal_cash)",
+    "game_margin_not_own_cash": true,
+    "mirror": true
+  },
+  "seeds": {
+    "generator_development": {"lo": 13600, "hi": 13607, "use": "smoke; crash/illegal; collapse diagnostic"},
+    "validation": {"lo": 13608, "hi": 13623, "use": "sole promotion read"},
+    "holdout": {"lo": 13624, "hi": 13639, "sealed": true, "unread_this_card": true}
+  },
+  "split_rule": "episode-level; no evaluator_train; thresholds frozen here; no hour-level rows",
+  "forbidden_seed_reuse": [
+    "13000-13159",
+    "13200-13223",
+    "13300-13315",
+    "13400-13407",
+    "13500-13579",
+    "13700-13779"
+  ],
+  "prediction_failure_stats": {
+    "spearman_of_paired_margins": {
+      "x": "paired_margin(candidate, production, seed)",
+      "y": "paired_margin(candidate, incumbent, seed)",
+      "split": "validation"
+    },
+    "sign_agreement_rate": {
+      "exclude_if_abs_x_lt": 500,
+      "exclude_if_abs_y_lt": 500,
+      "definition": "fraction of remaining seeds where sign(x)==sign(y)"
+    },
+    "wilson_qualitative_disagreement": {
+      "gate": "STRICTLY_BETTER iff Wilson 95% CI low on paired win rate > 0.5 and mean paired margin not worse than 0",
+      "WORSE": "Wilson 95% CI high < 0.5",
+      "disagreement": "production matchup STRICTLY_BETTER and incumbent matchup WORSE, or the reverse"
+    },
+    "bootstrap": {
+      "n_resamples": 1000,
+      "seed": 13608,
+      "report": "Spearman 95% percentile interval over validation clusters"
+    }
+  },
+  "gates": {
+    "before_validation": {
+      "smoke_seeds": [13600, 13601, 13602, 13603],
+      "required_games": "4 seeds x 2 opponents x 2 seats",
+      "crash": 0,
+      "illegal": 0
+    },
+    "transfer_hypothesis_confirmed": {
+      "meaning": "production self-play cannot be the sole promotion control",
+      "any_of": [
+        "spearman point < 0.35 AND bootstrap CI high < 0.50",
+        "sign_agreement_rate < 0.70 when at least 8 seeds remain after abs filters",
+        "wilson_qualitative_disagreement is true"
+      ]
+    },
+    "transfer_hypothesis_rejected": {
+      "meaning": "margins vs production do predict margins vs incumbent on this matrix; still does not authorize publicScore or overlay promotion",
+      "all_of": [
+        "spearman point >= 0.35",
+        "bootstrap CI low >= 0.20",
+        "wilson_qualitative_disagreement is false"
+      ]
+    },
+    "inconclusive": "neither confirmed nor rejected; do not read holdout; do not treat as field proof",
+    "fail_infra": "DECIDED_REJECT; do not read holdout",
+    "holdout": {
+      "unread_this_card": true,
+      "if_ever_read": "same stats; thresholds cannot be changed from validation"
+    }
+  },
+  "collapse_diagnostic": {
+    "quantity": "opponent_net_sell WHEAT summed over one game day for seat 1",
+    "nonzero_day_rate": "fraction of days 3-25 with abs(net) > 0",
+    "collapse_if_rate_lt": 0.10,
+    "report_for": ["production_as_seat1", "incumbent_as_seat1", "p3_as_seat1"],
+    "ood_days_excluded": [0, 1, 2],
+    "activation_for_opp_02": {
+      "require": "incumbent_as_seat1 nonzero_day_rate >= 0.10 on EVAL validation",
+      "else": "CARD-OPP-02 stays BLOCKED; do not fall back to production self-play"
+    }
+  },
+  "metrics_allowed": [
+    "paired_WDL",
+    "paired_game_margin",
+    "spearman",
+    "sign_agreement_rate",
+    "wilson",
+    "cvar_paired_margin",
+    "wheat_nonzero_day_rate"
+  ],
+  "forbidden_metrics_for_promotion": [
+    "publicScore",
+    "own_cash",
+    "win_rate_without_mirror",
+    "short_window_leaderboard"
+  ],
+  "budget": {
+    "smoke_max_hours": 4,
+    "max_hours": 24,
+    "max_workers": 8,
+    "rss_stop_expand_frac": 0.75
+  },
+  "production_freeze": {
+    "strategy_json": "unchanged",
+    "e6_consumer": false,
+    "overlay_lookup": "must remain absent in this tree",
+    "upload": false
+  },
+  "stop_conditions": [
+    "crash or illegal on smoke",
+    "missing IsolatedFileAgent for incumbent or P3",
+    "read holdout",
+    "change strategy.json",
+    "treat publicScore as a gate",
+    "use ishu without frozen artifact",
+    "activate CARD-OPP-02 before collapse diagnostic"
+  ]
+}

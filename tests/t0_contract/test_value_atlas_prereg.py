@@ -101,6 +101,37 @@ def test_option_wrap_does_not_import_write_strategy():
     assert STRATEGY.read_text(encoding="utf-8").count("overlay_lookup") == 0
 
 
+def test_option_ledger_proxy_is_option_conditioned():
+    from tools.value_atlas import option_evaluators
+
+    obs = {
+        "player": 0,
+        "farms": [{"money": 5000, "unlocked_quadrants": ["NW"]}],
+        "private": {"shed": {"WHEAT": 10}},
+        "market": {"inventory": {"WHEAT": 9600}},
+    }
+    scores = option_evaluators(obs, 0)
+    led = {k: v["ledger_proxy"] for k, v in scores.items()}
+    cash = {k: v["cash_only"] for k, v in scores.items()}
+    assert len(set(cash.values())) == 1
+    assert led["sell_available"] > led["withhold"]
+    assert led["buy_land"] != led["continue"]
+    obs["day"] = 8
+    mid = option_evaluators(obs, 0)
+    assert mid["withhold"]["phase_option_prior"] > mid["hire"]["phase_option_prior"]
+
+
+def test_state_jobs_interleave_sources():
+    from tools.value_atlas import iter_state_jobs
+
+    jobs = iter_state_jobs(["production", "p3"], [13000], limit=16)
+    sources = [j[0] for j in jobs]
+    assert sources.count("production") == 8
+    assert sources.count("p3") == 8
+    assert sources[0] == "production"
+    assert "p3" in sources[:9]
+
+
 def test_engine_pin_matches_prereg():
     from tools.value_atlas_common import ENGINE_SHA
 

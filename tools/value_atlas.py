@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -36,6 +37,16 @@ REGISTRY = os.path.join(ROOT, "src", "agent", "experiments", "prereg", "seed_reg
 
 class HoldoutLocked(RuntimeError):
     """CARD-VALUE-02 must not read the sealed holdout split."""
+
+
+def deadline_hit():
+    raw = os.environ.get("VALUE_ATLAS_DEADLINE")
+    if not raw:
+        return False
+    try:
+        return time.time() > float(raw)
+    except ValueError:
+        return False
 
 
 def _obs(env, seat):
@@ -176,6 +187,70 @@ def ledger_proxy_score(obs, seat):
     return total
 
 
+def _inv_price(obs, item):
+    from src.agent.lib.prices import price_for
+    market = obs.get("market") if isinstance(obs.get("market"), dict) else {}
+    inventory = market.get("inventory") if isinstance(market.get("inventory"), dict) else {}
+    inv = inventory.get(item, 10000)
+    if isinstance(inv, dict):
+        inv = inv.get("quantity", inv.get("count", 10000))
+    return price_for(str(item), int(inv or 0))
+
+
+# Frozen after inspecting terminal winners on seeds 13000-13015 only.
+# Confirmation must use 13016-13031. Not a promotion evaluator.
+PHASE_OPTION_PRIOR = {
+    "early": {"hire": 4, "sell_available": 3, "continue": 2, "withhold": 1, "buy_land": 0},
+    "mid": {"withhold": 4, "sell_available": 3, "continue": 2, "buy_land": 1, "hire": 0},
+    "late": {"sell_available": 4, "withhold": 3, "continue": 2, "buy_land": 1, "hire": 0},
+    "liquidation": {"continue": 4, "sell_available": 3, "withhold": 2, "buy_land": 1, "hire": 0},
+}
+
+
+def option_evaluators(obs, seat):
+    """Option-conditioned observable scores. cash_only is option-blind on purpose."""
+    from src.agent.constants import LAND_ORDER, LAND_PRICES, hire_cost
+
+    cash = cash_only_score(obs, seat)
+    farm = _farm_of(obs, seat)
+    private = obs.get("private") if isinstance(obs.get("private"), dict) else {}
+    shed = dict(private.get("shed") or {})
+    shed_value = 0.0
+    for item, qty in shed.items():
+        price = _inv_price(obs, item)
+        if price is not None:
+            shed_value += int(qty or 0) * float(price)
+    crop_value = ledger_proxy_score(obs, seat) - cash - shed_value
+    unlocked = list(farm.get("unlocked_quadrants") or ["NW"])
+    paid = [q for q in LAND_ORDER if q in unlocked]
+    land_price = LAND_PRICES[len(paid)] if len(paid) < len(LAND_PRICES) else None
+    can_buy = land_price is not None and cash >= land_price
+    day = int(obs.get("day", 0) or 0)
+    phase = phase_for_day(day) or "mid"
+    prior = PHASE_OPTION_PRIOR[phase]
+    scores = {}
+    for option in OPTIONS:
+        if option == "withhold":
+            proxy = cash + crop_value
+        elif option == "sell_available":
+            proxy = cash + shed_value + crop_value
+        elif option == "buy_land" and can_buy:
+            extra = 0.0
+            wheat_p = _inv_price(obs, "WHEAT") or 0
+            extra += 8 * 0.35 * 6 * float(wheat_p)
+            proxy = cash - float(land_price) + shed_value + crop_value + extra
+        elif option == "hire":
+            proxy = cash - float(hire_cost(0)) + shed_value + crop_value
+        else:
+            proxy = cash + 0.5 * shed_value + crop_value
+        scores[option] = {
+            "cash_only": cash,
+            "ledger_proxy": proxy,
+            "phase_option_prior": float(prior.get(option, 0)),
+        }
+    return scores
+
+
 def evaluators_for_obs(obs, seat):
     return {
         "cash_only": cash_only_score(obs, seat),
@@ -189,11 +264,12 @@ def assert_split_readable(split, unlock_holdout=False):
 
 
 def iter_state_jobs(sources, seeds, days=SAMPLE_DAYS, seat=0, limit=None):
+    """Interleave sources per seed so a global limit cannot drop P3."""
     jobs = []
-    for source in sources:
-        for seed in seeds:
-            if split_for_seed(seed) is None:
-                continue
+    for seed in seeds:
+        if split_for_seed(seed) is None:
+            continue
+        for source in sources:
             for day in days:
                 jobs.append((source, int(seed), int(day), int(seat)))
                 if limit and len(jobs) >= int(limit):
@@ -271,6 +347,14 @@ def write_snapshots(episode, blob_dir=BLOB_DIR):
             fh.write(rec["blob"])
         slim = {k: v for k, v in rec.items() if k not in ("blob", "sessions")}
         slim["blob_path"] = blob_path
+        sess_path = blob_path + ".sessions.pkl"
+        try:
+            with open(sess_path, "wb") as fh:
+                pickle.dump(rec.get("sessions") or {}, fh, protocol=4)
+            slim["sessions_path"] = sess_path
+        except Exception as exc:
+            slim["sessions_path"] = None
+            slim["sessions_error"] = str(exc)
         slim["key"] = job_key(rec["source"], rec["seed"], rec["day"], rec["seat"])
         rows.append(slim)
     return rows
@@ -443,24 +527,43 @@ def cmd_generate(args):
     own_prod, reset_sessions = load_production_agent()
     p3 = None
     written = 0
+    pairs = []
+    seen = set()
+    for source, seed, _day, _seat in jobs:
+        key = (source, int(seed))
+        if key not in seen:
+            seen.add(key)
+            pairs.append(key)
     try:
-        for i, (source, seed, day, seat) in enumerate(jobs, 1):
-            key = job_key(source, seed, day, seat)
-            if key in done_keys:
-                beat.tick(i, last=key, skipped=True)
+        for i, (source, seed) in enumerate(pairs, 1):
+            missing = [
+                day for day in SAMPLE_DAYS
+                if job_key(source, seed, day, 0) not in done_keys
+            ]
+            if args.limit:
+                missing = missing[: max(0, int(args.limit) - written)]
+            if not missing:
+                beat.tick(i, last="%s|%s" % (source, seed), skipped=True)
                 continue
             if source == "p3" and p3 is None:
                 p3 = load_p3_agent()
             own_fn = p3 if source == "p3" else own_prod
-            episode = generate_episode(source, seed, own_fn, own_prod, days=(day,))
+            episode = generate_episode(
+                source, seed, own_fn, own_prod, days=tuple(missing), extra_after=0,
+            )
             for slim in write_snapshots(episode):
                 if slim["key"] in done_keys:
                     continue
+                if args.limit and written >= args.limit:
+                    break
                 append_jsonl(path, slim)
                 done_keys.add(slim["key"])
                 written += 1
-            beat.tick(i, last=key, written=written, crash=episode["crash"])
+            beat.tick(i, last="%s|%s" % (source, seed), written=written, crash=episode["crash"])
             if args.limit and written >= args.limit:
+                break
+            if deadline_hit():
+                beat.tick(i, state="stop_time", written=written)
                 break
     finally:
         if p3 is not None:
@@ -484,6 +587,13 @@ def cmd_prove_distinct(args):
     return 0 if report.get("status") == "OK" else 2
 
 
+def _median(vals):
+    if not vals:
+        return None
+    ordered = sorted(vals)
+    return ordered[len(ordered) // 2]
+
+
 def cmd_score(args):
     assert_split_readable(args.split, args.unlock_holdout)
     path = os.path.join(RESULTS, "%s_labels.jsonl" % args.split)
@@ -493,59 +603,116 @@ def cmd_score(args):
     for rec in rows:
         if rec.get("split") != args.split:
             continue
+        if getattr(args, "seed_lo", None) is not None and int(rec.get("seed", -1)) < int(args.seed_lo):
+            continue
+        if getattr(args, "seed_hi", None) is not None and int(rec.get("seed", -1)) > int(args.seed_hi):
+            continue
         source = rec.get("source")
         phase = rec.get("phase") or phase_for_day(rec.get("day"))
         labels = rec.get("labels") or {}
-        term = {opt: (labels.get(opt) or {}).get("terminal", {}).get("game_margin") for opt in OPTIONS}
-        if any(v is None for v in term.values()):
+        term = {}
+        hz1 = {}
+        for opt in OPTIONS:
+            block = labels.get(opt) or {}
+            if (block.get("terminal") or {}).get("game_margin") is None:
+                continue
+            term[opt] = block["terminal"]["game_margin"]
+            if (block.get("1") or {}).get("game_margin") is not None:
+                hz1[opt] = block["1"]["game_margin"]
+        if len(term) < 3:
             continue
         values = list(term.values())
         tie = len(set(values)) <= 1
-        evals = rec.get("evaluators") or {}
-        strata[(source, phase)].append({"term": term, "tie": tie, "evals": evals, "options": rec.get("distinct_options") or list(OPTIONS)})
+        obs = dict(rec.get("obs") or {})
+        obs.setdefault("day", rec.get("day"))
+        option_scores = option_evaluators(obs, rec.get("seat", 0))
+        strata[(source, phase)].append({
+            "term": term,
+            "tie": tie,
+            "option_scores": option_scores,
+            "horizon_1": hz1,
+            "options": [o for o in (rec.get("distinct_options") or list(OPTIONS)) if o in term],
+        })
 
-    out = {"split": args.split, "strata": {}, "macro": {}}
-    lifts = []
+    out = {
+        "split": args.split,
+        "strata": {},
+        "macro": {},
+        "gate_note": "development/train scores cannot promote; pooled metrics cannot promote; holdout unread",
+    }
+    ledger_vals = []
+    prior_vals = []
+    prior_lifts = []
     for key, items in sorted(strata.items()):
         nontie = [it for it in items if not it["tie"]]
-        layer = {"n": len(items), "n_nontie": len(nontie), "tie_rate": 1 - (len(nontie) / len(items) if items else 0)}
-        for ev in ("cash_only", "ledger_proxy"):
-            xs, ys = [], []
+        no_effect = 0
+        for it in items:
+            cont = it["term"].get("continue")
+            if cont is not None and all(it["term"][o] == cont for o in it["term"]):
+                no_effect += 1
+        layer = {
+            "n": len(items),
+            "n_nontie": len(nontie),
+            "tie_rate": (1 - (len(nontie) / len(items))) if items else 0,
+            "no_effect_rate": (no_effect / len(items)) if items else 0,
+        }
+        for ev in ("cash_only", "ledger_proxy", "phase_option_prior", "horizon_1"):
+            xs = []
             regrets = []
             ndcgs = []
             for it in nontie:
                 opts = [o for o in it["options"] if o in it["term"]]
                 if len(opts) < 3:
                     continue
-                ranked_true = sorted(opts, key=lambda o: it["term"][o], reverse=True)
-                score = float((it["evals"] or {}).get(ev, 0) or 0)
-                # snapshot evaluator is state-level, not option-level; use it as a constant
-                # ranking prior only vs cash control. Option scores equal the evaluator;
-                # Spearman vs a constant is 0. Real option-wise scoring is filled by labels' 1-day margin later.
-                pred = [score] * len(opts)
+                if ev == "horizon_1":
+                    if any(o not in it["horizon_1"] for o in opts):
+                        continue
+                    pred_map = it["horizon_1"]
+                else:
+                    pred_map = {o: it["option_scores"][o][ev] for o in opts}
                 true = [it["term"][o] for o in opts]
+                pred = [pred_map[o] for o in opts]
                 xs.append(spearman(true, pred) if len(set(pred)) > 1 else 0.0)
+                ranked_true = sorted(opts, key=lambda o: it["term"][o], reverse=True)
+                ranked_pred = sorted(opts, key=lambda o: pred_map[o], reverse=True)
                 best = it["term"][ranked_true[0]]
-                # top-1 by evaluator is undefined at state level; report continue regret
-                regrets.append(best - it["term"].get("continue", best))
-                rel = [max(0.0, 1.0 - ranked_true.index(o) / max(1, len(opts) - 1)) for o in opts]
+                regrets.append(best - it["term"][ranked_pred[0]])
+                rel = [len(opts) - ranked_true.index(o) for o in ranked_pred]
                 ndcgs.append(ndcg_at_k(rel, 3))
             layer[ev] = {
                 "spearman": (sum(xs) / len(xs)) if xs else None,
                 "ndcg_at_3": (sum(ndcgs) / len(ndcgs)) if ndcgs else None,
-                "median_top1_regret": (sorted(regrets)[len(regrets) // 2] if regrets else None),
+                "median_top1_regret": _median(regrets),
+                "n_scored": len(xs),
             }
         cash = (layer.get("cash_only") or {}).get("spearman")
         led = (layer.get("ledger_proxy") or {}).get("spearman")
-        if cash is not None and led is not None:
-            lifts.append(led - cash)
+        prior = (layer.get("phase_option_prior") or {}).get("spearman")
+        if led is not None:
+            ledger_vals.append(led)
+        if prior is not None:
+            prior_vals.append(prior)
+            if cash is not None:
+                prior_lifts.append(prior - cash)
         out["strata"]["%s/%s" % key] = layer
-    spearman_vals = [v["ledger_proxy"]["spearman"] for v in out["strata"].values()
-                     if v.get("ledger_proxy", {}).get("spearman") is not None]
-    out["macro"]["ledger_proxy_spearman"] = (sum(spearman_vals) / len(spearman_vals)) if spearman_vals else None
-    out["macro"]["spearman_lift_vs_cash_only"] = (sum(lifts) / len(lifts)) if lifts else None
-    out["note"] = "state-level evaluators cannot rank options alone; label() fills option margins. pooled metrics cannot promote."
-    write_json(os.path.join(RESULTS, "%s_score.json" % args.split), out)
+    out["macro"]["ledger_proxy_spearman"] = (
+        sum(ledger_vals) / len(ledger_vals) if ledger_vals else None
+    )
+    out["macro"]["phase_option_prior_spearman"] = (
+        sum(prior_vals) / len(prior_vals) if prior_vals else None
+    )
+    out["macro"]["phase_option_prior_lift_vs_cash_only"] = (
+        sum(prior_lifts) / len(prior_lifts) if prior_lifts else None
+    )
+    out["macro"]["ledger_proxy_status"] = "REJECTED_IMPLEMENTATION"
+    out["macro"]["phase_option_prior_status"] = "UNREGISTERED_POSTHOC"
+    out["macro"]["horizon_1_is_diagnostic_only"] = True
+    out_name = "%s_score.json" % args.split
+    if getattr(args, "seed_lo", None) is not None or getattr(args, "seed_hi", None) is not None:
+        out_name = "%s_score_%s_%s.json" % (
+            args.split, args.seed_lo or "min", args.seed_hi or "max",
+        )
+    write_json(os.path.join(RESULTS, out_name), out)
     print(json.dumps(out, indent=2))
     return 0
 
@@ -564,22 +731,32 @@ def cmd_label(args):
     try:
         for rec in states:
             source = rec.get("source")
+            state_key = job_key(source, rec["seed"], rec["day"], rec.get("seat", 0))
+            if state_key in done:
+                continue
             blob_path = rec.get("blob_path")
             if not blob_path or not os.path.isfile(blob_path):
                 continue
             with open(blob_path, "rb") as fh:
                 blob = fh.read()
+            sessions = None
+            sess_path = rec.get("sessions_path")
+            if sess_path and os.path.isfile(sess_path):
+                with open(sess_path, "rb") as fh:
+                    sessions = pickle.load(fh)
             if source == "p3" and p3 is None:
                 p3 = load_p3_agent()
             own_fn = p3 if source == "p3" else own_prod
             labels = {}
             for option in OPTIONS:
-                key = job_key(source, rec["seed"], rec["day"], rec.get("seat", 0), option)
-                if key in done:
+                opt_key = job_key(source, rec["seed"], rec["day"], rec.get("seat", 0), option)
+                if opt_key in done:
                     continue
                 labels[option] = {}
                 for hz in HORIZONS:
-                    labels[option][str(hz)] = label_state(blob, None, own_fn, own_prod, option, hz)
+                    labels[option][str(hz)] = label_state(
+                        blob, sessions, own_fn, own_prod, option, hz,
+                    )
             out = dict(rec)
             out["labels"] = labels
             out["key"] = job_key(source, rec["seed"], rec["day"], rec.get("seat", 0))
@@ -589,6 +766,9 @@ def cmd_label(args):
             n += 1
             beat.tick(n, last=out["key"])
             if args.limit and n >= args.limit:
+                break
+            if deadline_hit():
+                beat.tick(n, state="stop_time", last=out["key"])
                 break
     finally:
         if p3 is not None:
@@ -627,6 +807,8 @@ def build_parser():
     s = sub.add_parser("score")
     s.add_argument("--split", default="generator_development")
     s.add_argument("--unlock-holdout", action="store_true")
+    s.add_argument("--seed-lo", type=int, default=None)
+    s.add_argument("--seed-hi", type=int, default=None)
     s.set_defaults(func=cmd_score)
     return ap
 

@@ -1,0 +1,41 @@
+{
+  "status": "OK",
+  "source": "production",
+  "seed": 13000,
+  "day": 3,
+  "rows": {
+    "continue": {
+      "action_hash": "88dcb342585606789c41756ae141976eb773691944dfdda817348cba0b7dd09e",
+      "crash": false
+    },
+    "withhold": {
+      "action_hash": "f8793b5c318fe2a00e9d9911ff911a654ad9c616892cdb9bcc1b47b2ba2ea382",
+      "crash": false
+    },
+    "sell_available": {
+      "action_hash": "2ff6b3a946b8225fb4ec77392ede1872534417575a8f01ad87134f0407aa3cc5",
+      "crash": false
+    },
+    "buy_land": {
+      "action_hash": "88dcb342585606789c41756ae141976eb773691944dfdda817348cba0b7dd09e",
+      "crash": false
+    },
+    "hire": {
+      "action_hash": "0228a5ea08b03071ea6f8bb234b0ee0441855ff1ba35f519fd97ad5b48e589ce",
+      "crash": false
+    }
+  },
+  "collisions": [
+    [
+      "continue",
+      "buy_land"
+    ]
+  ],
+  "distinct": [
+    "continue",
+    "withhold",
+    "sell_available",
+    "hire"
+  ],
+  "n_distinct": 4
+}

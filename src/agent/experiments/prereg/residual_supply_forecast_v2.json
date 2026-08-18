@@ -1,0 +1,115 @@
+{
+  "experiment_id": "RESIDUAL-SUPPLY-FORECAST-002",
+  "card": "CARD-OPP-02",
+  "title": "Next-day incumbent WHEAT net-sell interval vs persistence (non-collapsed opponent)",
+  "preregistered_at": "2026-08-18",
+  "status": "DECIDED_REJECT",
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "seed_registry": "src/agent/experiments/prereg/seed_registry.json",
+  "not_a_continuation_of": "CARD-OPP-01",
+  "activation_requires": {
+    "card": "CARD-EVAL-01",
+    "collapse_diagnostic": "incumbent_as_seat1 wheat nonzero_day_rate >= 0.10 on EVAL validation",
+    "eval_must_be_decided_first": true
+  },
+  "context_locked": {
+    "net_flow_is_accounting_not_intent": true,
+    "same_turn_buy_sell_unidentifiable": true,
+    "coverage_cannot_require_1": true,
+    "e6_consumer_stays_false": true,
+    "market_02_synthetic_types_are_not_this_hmm": true,
+    "do_not_continue_market_grid": true,
+    "opp_01_holdout_stays_sealed": true,
+    "opp_01_holdout": {"lo": 13564, "hi": 13579}
+  },
+  "target": {
+    "quantity": "opponent_net_sell",
+    "definition": "executed SELL units minus BUY_PRODUCT units for the product, seat 1, summed over one game day",
+    "product_gate0": "WHEAT",
+    "product_gate1": "MELON",
+    "gate1_requires_gate0_validation_pass": true,
+    "window": "1_game_day",
+    "turns_per_day": 24,
+    "issue_time": "day D hour 0",
+    "features_through": "end of day D-1",
+    "label_day": "D",
+    "forbidden_targets": ["intent", "phase", "land", "hire", "gross_buy_plus_sell"]
+  },
+  "sources": {
+    "seat0": "in-tree production",
+    "seat1": "incumbent IsolatedFileAgent 6ad08fe6bc4435176c6ee1ee98a812045b88b636 / 55475353",
+    "production_self_play": "forbidden",
+    "p3_as_seat1": "not this card; only if EVAL reports incumbent collapse and a later prereg names P3",
+    "opp_01_holdout": "forbidden (13564-13579)",
+    "eval_holdout": "forbidden (13624-13639)",
+    "value_atlas_validation_holdout": "forbidden (13096-13159)"
+  },
+  "forecasts": {
+    "persistence": {
+      "point": "yesterday_net_sell",
+      "interval": "point plus train-only residual quantiles q10 and q90 of (label - yesterday)"
+    },
+    "candidate": {
+      "point": "mean of last L=3 complete daily net sells",
+      "interval": "point plus train-only residual quantiles q10 and q90 of (label - mean3)",
+      "L": 3,
+      "model_family": "none; no CART/GBDT/HMM/deep net"
+    },
+    "quantiles_fit_split": "evaluator_train",
+    "quantiles_cannot_be_refit_on": ["validation", "holdout", "generator_development"]
+  },
+  "ood": {
+    "days": [0, 1, 2],
+    "also": ["conservation_not_ready", "sell_blind_floor"],
+    "scoring": "report separately; exclude from primary macro"
+  },
+  "strata": {
+    "warmup_ood": [0, 2],
+    "early": [3, 7],
+    "mid": [8, 16],
+    "late": [17, 25],
+    "liquidation": [26, 28],
+    "primary_macro": ["early", "mid", "late"]
+  },
+  "seeds": {
+    "generator_development": {"lo": 13700, "hi": 13715},
+    "evaluator_train": {"lo": 13716, "hi": 13747},
+    "validation": {"lo": 13748, "hi": 13763},
+    "holdout": {"lo": 13764, "hi": 13779, "sealed": true, "unread_this_card": true}
+  },
+  "gates": {
+    "before_validation": {
+      "conservation_mismatch": 0,
+      "min_non_ood_days_per_primary_stratum": 30
+    },
+    "validation": {
+      "interval_score_max_frac_of_persistence": 0.9,
+      "coverage_min": 0.8,
+      "coverage_may_match_persistence_if_above_min": true,
+      "width_max_frac_of_persistence": 1.25,
+      "no_primary_stratum_coverage_below": 0.5,
+      "wheat_nonzero_day_rate_min": 0.10
+    },
+    "holdout": {"unread_this_card": true},
+    "fail": "DECIDED_REJECT; do not read holdout; do not add MELON or a model family to hide a WHEAT miss",
+    "fail_degenerate": "DECIDED_REJECT_DEGENERATE; do not claim forecast skill",
+    "gate1_fail": "MELON_INCONCLUSIVE; does not overturn WHEAT"
+  },
+  "budget": {
+    "smoke_seeds": [13700, 13701, 13702, 13703],
+    "smoke_split": "generator_development",
+    "max_hours": 24,
+    "max_workers": 8,
+    "rss_stop_frac_of_physical": 0.75
+  },
+  "production_freeze": {
+    "strategy_json": "unchanged",
+    "e6_consumer": false,
+    "market_bellman_consumer": false,
+    "upload": false
+  },
+  "forbidden_metrics_for_promotion": ["win_rate", "publicScore", "own_cash"]
+}

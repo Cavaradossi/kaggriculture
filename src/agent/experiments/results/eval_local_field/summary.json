@@ -1,0 +1,69 @@
+{
+  "experiment_id": "LOCAL-FIELD-TRANSFER-001",
+  "verdict": "DECIDED_ACCEPT",
+  "reason": "transfer_hypothesis_confirmed",
+  "hypothesis_verdict": "CONFIRMED",
+  "transfer": {
+    "spearman": -0.03235294117647059,
+    "bootstrap_ci": [
+      -0.47963235294117645,
+      0.47941176470588237
+    ],
+    "sign": {
+      "n": 15,
+      "agree": 15,
+      "rate": 1.0
+    },
+    "production_verdict": "STRICTLY_BETTER",
+    "incumbent_verdict": "STRICTLY_BETTER",
+    "wilson_qualitative_disagreement": false,
+    "triggers": {
+      "spearman_fire": true,
+      "sign_fire": false,
+      "wilson_disagree": false
+    },
+    "hypothesis_verdict": "CONFIRMED"
+  },
+  "collapse": {
+    "production_as_seat1": {
+      "n_days": 368,
+      "n_nonzero": 238,
+      "rate": 0.6467391304347826
+    },
+    "incumbent_as_seat1": {
+      "n_days": 368,
+      "n_nonzero": 187,
+      "rate": 0.5081521739130435
+    },
+    "p3_as_seat1": {
+      "n_days": 736,
+      "n_nonzero": 468,
+      "rate": 0.6358695652173914
+    }
+  },
+  "production_wilson": {
+    "n": 16,
+    "wins": 15,
+    "draws": 0,
+    "losses": 1,
+    "paired_score": 0.9375,
+    "ci_low": 0.7167073163197013,
+    "ci_high": 0.9888809426916687,
+    "mean_paired_margin": 3290.53125
+  },
+  "incumbent_wilson": {
+    "n": 16,
+    "wins": 16,
+    "draws": 0,
+    "losses": 0,
+    "paired_score": 1.0,
+    "ci_low": 0.8063865817272802,
+    "ci_high": 1.0,
+    "mean_paired_margin": 9009.21875
+  },
+  "opp2_activation_allowed": true,
+  "holdout_unread": true,
+  "e6_consumer": false,
+  "overlay_lookup": false,
+  "prereg": "LOCAL-FIELD-TRANSFER-001"
+}

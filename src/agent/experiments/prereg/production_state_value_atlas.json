@@ -47,9 +47,10 @@
     "p3_source": "same for the isolated P3 policy suffix; continue on a P3-sourced state is production continuation and is allowed to diverge from the original P3 suffix"
   },
   "evaluators": {
-    "cash_only": "own cash at the snapshot; control",
-    "ledger_proxy": "own cash + shed * current observable price + standing-crop salvage using public obs and own private; no fit",
-    "fit_ranker": "optional; fit only on evaluator_train; validation is the first score; not fitted during prereg"
+    "cash_only": "own cash at the snapshot; control; option-blind",
+    "ledger_proxy": "REJECTED_IMPLEMENTATION on development: negative mid/liquidation Spearman; fictional buy_land wheat salvage",
+    "phase_option_prior": "UNREGISTERED_POSTHOC; phase-option lookup fit on terminal winners of 13000-13015; confirm only on 13016-13031; cannot authorize validation",
+    "fit_ranker": "optional; fit only on evaluator_train; validation is the first score; not fitted this card"
   },
   "metrics": ["spearman", "ndcg@3", "top1_regret", "tie_rate", "no_effect_rate"],
   "pooled_metrics_cannot_promote": true,

@@ -51,7 +51,7 @@ EVAL-01 ────────────────────────
 
 ### SCHED-01 跨回合资源与期限调度
 
-- **问题**：安排 WATER/FEED/CARE/HARVEST/PICKUP/DROP/SELL 等有依赖、有资源、有 deadline 的任务序列。
+- **问题**：安排 WATER/FEED/CARE/HARVEST/PICKUP/DROP 等有依赖、有资源、有 deadline 的单位任务序列。`SELL` 是同回合 `market_planner` 从 shed 出货，不是单位图上的节点。
 - **方法**：时间扩展网络、RCPSP、小窗口 DP/beam、滚动时域。
 - **输入/输出**：任务图、路径 cost、库存、单位状态、deadline -> 可执行 mission 序列。
 - **判定**：微型任务图与 exact oracle 一致；每一步经真实引擎执行；无资源穿越、无不可达目标。
@@ -82,7 +82,8 @@ EVAL-01 ────────────────────────
 - **方法**：区间滤波、EM/HMM、校准分类、CART/GBDT；不预测不可验证的“意图”。
 - **输入/输出**：公开历史窗口 -> 数值区间、事件概率或 archetype posterior。
 - **判定**：按 episode/opponent/time 切分，禁止同轨迹泄漏；OOD 时回退 unknown。
-- **指标**：区间 coverage/width、PR-AUC/F1（稀有事件）、log-loss/Brier、ECE；消费层另做闭环消融。
+- **指标**：区间 coverage/width、pinball/interval score、PR-AUC/F1（稀有事件）、log-loss/Brier、ECE；消费层另做闭环消融。
+- **边界**：公开守恒恢复的是当前净流量，不是意图或阶段类型。同回合 BUY+SELL 对公开库存不可辨识，coverage 不得要求 1.0。第一可执行实例是下一窗口净卖出区间相对 persistence，不是 HMM 意图、也不是 `e6_consumer`。
 
 ### VALUE-01 短视野与终局价值
 
@@ -109,7 +110,7 @@ EVAL-01 ────────────────────────
 - **输入/输出**：冻结 candidate/control/opponent matrix/splits -> promote/reject/continue/inconclusive。
 - **判定**：唯一变化、独立 split、0 crash/illegal、风险和性能门；public score 仅是长窗口外部证据。
 - **指标**：paired W/D/L、game-margin delta、Wilson、CVaR/disaster、p99。
-- **边界**：对旧弱锚点饱和、self-play 或单一 scripted bot 的胜率不能证明 field 泛化。
+- **边界**：对旧弱锚点饱和、self-play 或单一 scripted bot 的胜率不能证明 field 泛化。production self-play 不得作为唯一晋级对照，除非预注册的冻结对手矩阵（至少 production + 可复现 incumbent artifact）上的配对 margin 转移检验已经通过；塌缩脚本对手与同玩法对照属于同一失效模式。
 
 ### POLICY-01 模块组合与线上控制
 

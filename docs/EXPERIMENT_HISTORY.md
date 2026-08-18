@@ -9,6 +9,50 @@
 > 当前决策与下一步只看 `RESEARCH.md`；实施契约只看 `BLUEPRINT.md`；本文不得作为线上晋级授权。
 > 2026-08-14 迁移时保留原 §15/§16 编号，便于旧代码注释、提交记录和 Git 历史继续定位。
 
+## 2026-08-18 CARD-OPP-02 residual supply vs incumbent
+
+- 假设：production 座 0 vs incumbent IsolatedFileAgent 座 1 上，WHEAT 次日净卖出的 3 日均值残差区间优于 persistence，且非退化。
+- 实现：`tools/opp_forecast_v2.py`；`env.run` + IsolatedFileAgent；守恒与 OPP-01 相同；结果 `results/opp_forecast_v2/`。
+- 结果：smoke `13700–13703` 守恒 0 mismatch。generator_development seed `13707` day 26 FERTILIZER `label_net=12` vs `conserved_net=13`（1 回合）。按预注册守恒 0 mismatch 停止。未拟合 q10/q90，未读 validation/holdout。
+- 决策：`DECIDED_REJECT`。不接生产、不写 MARKET-03、不打开 `e6_consumer`。当前无 `PLAN_READY`。证据 `src/agent/experiments/results/opp_forecast_v2/summary.json`。
+
+## 2026-08-18 CARD-EVAL-01 local-vs-field transfer
+
+- 假设：冻结 P3 相对 production 的配对 margin 不能预测相对 incumbent `6ad08fe` 的配对 margin。
+- 实现：`tools/eval_local_field.py`；IsolatedFileAgent 矩阵；`env.run` 双座位。
+- 结果：smoke 16 局、validation 64 局，0 crash。Spearman `≈-0.032`，bootstrap CI 上界 `<0.50` → 假设 `CONFIRMED`。Wilson 对两对手均为 `STRICTLY_BETTER`。incumbent WHEAT 非零日率 `≈0.508`。holdout 未读。
+- 决策：`DECIDED_ACCEPT`。production self-play 不得再当唯一晋级对照。下一张唯一 `PLAN_READY`：`CARD-OPP-02`。不实现 OPP-02 本轮、不接 MARKET-03。证据 `src/agent/experiments/results/eval_local_field/summary.json`。
+
+
+## 2026-08-18 CARD-EVAL-01 preregistered local-vs-field transfer
+
+- 假设：冻结 P3 相对 production 的配对 margin 不能预测相对 incumbent `6ad08fe` 的配对 margin。
+- 本轮只冻结合同：prereg `eval_local_field_transfer.json`；seeds `13600–13639`。对手矩阵 = production + incumbent IsolatedFileAgent；禁止 ishu / P3 self-play / publicScore 门。
+- `CARD-OPP-02` 规格预占 `13700–13779`，`RESERVED_NOT_ACTIVATED`；OPP-01 holdout `13564–13579` 仍密封。`CARD-MARKET-03` BLOCKED。
+- 尚未跑 episode。下一张唯一 `PLAN_READY`：`CARD-EVAL-01`。
+
+
+## 2026-08-18 CARD-OPP-01 residual supply forecast
+
+- 假设：production self-play 上，WHEAT 次日净卖出的 3 日均值残差区间优于昨日 persistence。
+- 实现：`tools/opp_forecast.py`；1.32.6 守恒（对手有单时）；train 只估一次 q10/q90。
+- 结果：守恒过门。validation WHEAT/MELON 非 OOD 标签恒为 0，两套预报退化为零点区间，门禁字面 `DECIDED_ACCEPT`。holdout 未读。
+- 决策：不接生产、不接 MARKET-02、不打开 `e6_consumer`。退化标签不能证明预报技能。下一张 `PLAN_READY`：无。证据 `src/agent/experiments/results/opp_forecast/summary.json`。
+
+## 2026-08-18 CARD-MARKET-02 synthetic-belief Bellman repair
+
+- 假设：合成已知类型信念（非 replay HMM）上，expected/robust/CVaR 各自递推后 residual=0，且至少一格三策略动作不一致。
+- 实现：`tools/market_bellman.py`；prereg 修订为 `synthetic_belief`；微测 seed `13400-13407`。
+- 结果：引擎微测 0 mismatch。WHEAT `H=12` 45,864 态三 residual=0；固定 dump 动作塌缩；共用 `V_expected` 的 robust gap≈2.72。门 1 WHEAT+MELON residual=0。快照 `13200-13207` mean regret≈488。
+- 决策：`DECIDED_ACCEPT` 仅正确性；不接生产、不读 unused/holdout。下一张 `PLAN_READY`：无（不自动开 SCHED-02）。证据 `src/agent/experiments/results/market_bellman/summary.json`。
+
+## 2026-08-18 CARD-VALUE-02 production-state value atlas
+
+- 假设：production/P3 分层状态上，至少一种可观测 terminal evaluator 能稳定排序 option 终局 game-margin。
+- 实现：`exp/win/value-atlas-v1`；`tools/value_atlas.py`；prereg `production_state_value_atlas.json`。development 256 态（两源×四层各 32 非 tie）。
+- 结果：`ledger_proxy` development macro Spearman `-0.036`，mid/liquidation 为负 → `REJECTED_IMPLEMENTATION`。`phase_option_prior` 在其设计集 13000-13015 上 early 为 `-0.084` → `UNREGISTERED_POSTHOC`，不调表、不读 validation/holdout。
+- 决策：`DECIDED_REJECT` 本卡已测可观测 evaluator；不关闭 `VALUE-01`；不蒸馏、不改生产。证据 `src/agent/experiments/results/value_atlas/generator_development_score_13000_13015.json`。
+
 ## 2026-08-17 P3 lookup、P5 daily beam 与 foundation oracles
 
 - `CHAMP-P3-CONFIRM`：`sub/2026-08-17-p3-lookup-55575319` -> `2c6ea81`。15-bucket overlay 在 confirm/validation/holdout 三块均相对 production `8W/0L`，mean paired margin 约 `+6437/+6209/+7378`，CVaR 门通过，0 crash；上传为 `55575319`。长期 publicScore 约 `941.5`，显示有限线上改善而非本地 24W/0L 所暗示的架构阶跃。该 port 未合入 `main`。

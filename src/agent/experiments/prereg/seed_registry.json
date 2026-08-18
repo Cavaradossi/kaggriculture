@@ -36,6 +36,115 @@
         "sealed": true,
         "use": "unread in CARD-VALUE-02; thresholds frozen in prereg"
       }
+    },
+    "MARKET-BELLMAN-REPAIR-001": {
+      "card": "CARD-MARKET-02",
+      "engine_micros": {
+        "lo": 13400,
+        "hi": 13407,
+        "use": "BUY/SELL/town/lockstep micros only"
+      },
+      "grid_smoke": {
+        "use": "synthetic; no episode seed"
+      },
+      "snapshot_development": {
+        "lo": 13200,
+        "hi": 13207,
+        "use": "optional production WHEAT snapshots as eval states only"
+      },
+      "unused_confirm": {
+        "lo": 13208,
+        "hi": 13215,
+        "unread_this_card": true
+      },
+      "holdout": {
+        "lo": 13216,
+        "hi": 13223,
+        "sealed": true,
+        "use": "unread in CARD-MARKET-02"
+      }
+    },
+    "SCHED-TASK-GRAPH-001": {
+      "card": "CARD-SCHED-02",
+      "status": "RESERVED_NOT_ACTIVATED",
+      "development": {
+        "lo": 13300,
+        "hi": 13307,
+        "use": "reserved; do not run until CARD-SCHED-02 is the sole PLAN_READY"
+      },
+      "unused": {
+        "lo": 13308,
+        "hi": 13315,
+        "unread_this_card": true
+      }
+    },
+    "RESIDUAL-SUPPLY-FORECAST-001": {
+      "card": "CARD-OPP-01",
+      "generator_development": {
+        "lo": 13500,
+        "hi": 13515,
+        "use": "smoke, conservation oracle"
+      },
+      "evaluator_train": {
+        "lo": 13516,
+        "hi": 13547,
+        "use": "fit residual quantiles once"
+      },
+      "validation": {
+        "lo": 13548,
+        "hi": 13563,
+        "use": "sole promotion read"
+      },
+      "holdout": {
+        "lo": 13564,
+        "hi": 13579,
+        "sealed": true,
+        "use": "unread in CARD-OPP-01; CARD-OPP-02 must not use this block"
+      }
+    },
+    "LOCAL-FIELD-TRANSFER-001": {
+      "card": "CARD-EVAL-01",
+      "generator_development": {
+        "lo": 13600,
+        "hi": 13607,
+        "use": "smoke dual-seat matrix; collapse diagnostic only"
+      },
+      "validation": {
+        "lo": 13608,
+        "hi": 13623,
+        "use": "sole promotion read for transfer hypothesis and collapse rates"
+      },
+      "holdout": {
+        "lo": 13624,
+        "hi": 13639,
+        "sealed": true,
+        "use": "unread in CARD-EVAL-01"
+      }
+    },
+    "RESIDUAL-SUPPLY-FORECAST-002": {
+      "card": "CARD-OPP-02",
+      "status": "DECIDED_REJECT",
+      "generator_development": {
+        "lo": 13700,
+        "hi": 13715,
+        "use": "reserved; smoke/conservation after EVAL-01 collapse gate"
+      },
+      "evaluator_train": {
+        "lo": 13716,
+        "hi": 13747,
+        "use": "reserved; fit residual quantiles once"
+      },
+      "validation": {
+        "lo": 13748,
+        "hi": 13763,
+        "use": "reserved; sole promotion read"
+      },
+      "holdout": {
+        "lo": 13764,
+        "hi": 13779,
+        "sealed": true,
+        "use": "unread until a later card explicitly unlocks; never reuse 13564-13579"
+      }
     }
   }
 }

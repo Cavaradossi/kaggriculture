@@ -1,0 +1,203 @@
+{
+  "split": "generator_development",
+  "strata": {
+    "p3/early": {
+      "n": 32,
+      "n_nontie": 32,
+      "tie_rate": 0.0,
+      "no_effect_rate": 0.0,
+      "cash_only": {
+        "spearman": 0.0,
+        "ndcg_at_3": 0.625988985669935,
+        "median_top1_regret": 6077.0,
+        "n_scored": 32
+      },
+      "ledger_proxy": {
+        "spearman": 0.19999999999999996,
+        "ndcg_at_3": 0.7870623477813237,
+        "median_top1_regret": 5379.0,
+        "n_scored": 32
+      },
+      "horizon_1": {
+        "spearman": 0.19374999999999995,
+        "ndcg_at_3": 0.6601632264984916,
+        "median_top1_regret": 6077.0,
+        "n_scored": 32
+      }
+    },
+    "p3/late": {
+      "n": 32,
+      "n_nontie": 32,
+      "tie_rate": 0.0,
+      "no_effect_rate": 0.0,
+      "cash_only": {
+        "spearman": 0.0,
+        "ndcg_at_3": 0.885924849703262,
+        "median_top1_regret": 1770.0,
+        "n_scored": 32
+      },
+      "ledger_proxy": {
+        "spearman": 0.006249999999999999,
+        "ndcg_at_3": 0.7514062740242293,
+        "median_top1_regret": 0.0,
+        "n_scored": 32
+      },
+      "horizon_1": {
+        "spearman": 0.7187499999999999,
+        "ndcg_at_3": 0.9140008940926747,
+        "median_top1_regret": 0.0,
+        "n_scored": 32
+      }
+    },
+    "p3/liquidation": {
+      "n": 32,
+      "n_nontie": 32,
+      "tie_rate": 0.0,
+      "no_effect_rate": 0.0,
+      "cash_only": {
+        "spearman": 0.0,
+        "ndcg_at_3": 0.8931828965373338,
+        "median_top1_regret": 0.0,
+        "n_scored": 32
+      },
+      "ledger_proxy": {
+        "spearman": -0.17187499999999997,
+        "ndcg_at_3": 0.6499875211413217,
+        "median_top1_regret": 2983.0,
+        "n_scored": 32
+      },
+      "horizon_1": {
+        "spearman": 0.6937499999999999,
+        "ndcg_at_3": 0.8868711191919487,
+        "median_top1_regret": 2983.0,
+        "n_scored": 32
+      }
+    },
+    "p3/mid": {
+      "n": 32,
+      "n_nontie": 32,
+      "tie_rate": 0.0,
+      "no_effect_rate": 0.0,
+      "cash_only": {
+        "spearman": 0.0,
+        "ndcg_at_3": 0.8030569832252759,
+        "median_top1_regret": 8793.0,
+        "n_scored": 32
+      },
+      "ledger_proxy": {
+        "spearman": -0.17812499999999995,
+        "ndcg_at_3": 0.6661037228235599,
+        "median_top1_regret": 6925.0,
+        "n_scored": 32
+      },
+      "horizon_1": {
+        "spearman": 0.028124999999999994,
+        "ndcg_at_3": 0.7205636889203356,
+        "median_top1_regret": 6925.0,
+        "n_scored": 32
+      }
+    },
+    "production/early": {
+      "n": 32,
+      "n_nontie": 32,
+      "tie_rate": 0.0,
+      "no_effect_rate": 0.0,
+      "cash_only": {
+        "spearman": 0.0,
+        "ndcg_at_3": 0.7922175658845103,
+        "median_top1_regret": 5379.0,
+        "n_scored": 32
+      },
+      "ledger_proxy": {
+        "spearman": 0.19999999999999996,
+        "ndcg_at_3": 0.7870623477813237,
+        "median_top1_regret": 5379.0,
+        "n_scored": 32
+      },
+      "horizon_1": {
+        "spearman": 0.19374999999999995,
+        "ndcg_at_3": 0.75647276861219,
+        "median_top1_regret": 5379.0,
+        "n_scored": 32
+      }
+    },
+    "production/late": {
+      "n": 32,
+      "n_nontie": 32,
+      "tie_rate": 0.0,
+      "no_effect_rate": 0.0,
+      "cash_only": {
+        "spearman": 0.0,
+        "ndcg_at_3": 0.8919441960853682,
+        "median_top1_regret": 1343.0,
+        "n_scored": 32
+      },
+      "ledger_proxy": {
+        "spearman": 0.006249999999999999,
+        "ndcg_at_3": 0.7514062740242293,
+        "median_top1_regret": 0.0,
+        "n_scored": 32
+      },
+      "horizon_1": {
+        "spearman": 0.7187499999999999,
+        "ndcg_at_3": 0.9123514875918733,
+        "median_top1_regret": 0.0,
+        "n_scored": 32
+      }
+    },
+    "production/liquidation": {
+      "n": 32,
+      "n_nontie": 32,
+      "tie_rate": 0.0,
+      "no_effect_rate": 0.0,
+      "cash_only": {
+        "spearman": 0.0,
+        "ndcg_at_3": 0.8909979265966814,
+        "median_top1_regret": 0.0,
+        "n_scored": 32
+      },
+      "ledger_proxy": {
+        "spearman": -0.14999999999999997,
+        "ndcg_at_3": 0.6569137119835957,
+        "median_top1_regret": 2935.0,
+        "n_scored": 32
+      },
+      "horizon_1": {
+        "spearman": 0.7062499999999998,
+        "ndcg_at_3": 0.8916123400935704,
+        "median_top1_regret": 2935.0,
+        "n_scored": 32
+      }
+    },
+    "production/mid": {
+      "n": 32,
+      "n_nontie": 32,
+      "tie_rate": 0.0,
+      "no_effect_rate": 0.0,
+      "cash_only": {
+        "spearman": 0.0,
+        "ndcg_at_3": 0.8065200786464128,
+        "median_top1_regret": 8261.0,
+        "n_scored": 32
+      },
+      "ledger_proxy": {
+        "spearman": -0.19687499999999997,
+        "ndcg_at_3": 0.6591775319812859,
+        "median_top1_regret": 7234.0,
+        "n_scored": 32
+      },
+      "horizon_1": {
+        "spearman": 0.021874999999999995,
+        "ndcg_at_3": 0.7180074379593665,
+        "median_top1_regret": 7234.0,
+        "n_scored": 32
+      }
+    }
+  },
+  "macro": {
+    "ledger_proxy_spearman": -0.03554687499999999,
+    "spearman_lift_vs_cash_only": -0.03554687499999999,
+    "horizon_1_is_diagnostic_only": true
+  },
+  "gate_note": "development/train scores cannot promote; pooled metrics cannot promote; holdout unread"
+}
