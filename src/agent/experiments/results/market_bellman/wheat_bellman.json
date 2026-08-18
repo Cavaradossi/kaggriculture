@@ -1,0 +1,69 @@
+{
+  "experiment_id": "MARKET-BELLMAN-REPAIR-001",
+  "horizon": 12,
+  "n_states": 45864,
+  "residuals": {
+    "expected": {
+      "max_abs": 0.0,
+      "where": null
+    },
+    "robust": {
+      "max_abs": 0.0,
+      "where": null
+    },
+    "cvar": {
+      "max_abs": 0.0,
+      "where": null
+    }
+  },
+  "residual_pass": true,
+  "disagreement_count_sampled": 2,
+  "disagreement_examples": [
+    {
+      "state": {
+        "remaining_days": 4,
+        "own_shed": 4,
+        "I_bucket": 5,
+        "orders_left": 1,
+        "belief": [
+          0,
+          4,
+          1,
+          5
+        ]
+      },
+      "expected_q": 0,
+      "robust_q": 0,
+      "cvar_q": 1
+    },
+    {
+      "state": {
+        "remaining_days": 4,
+        "own_shed": 4,
+        "I_bucket": 6,
+        "orders_left": 1,
+        "belief": [
+          0,
+          4,
+          1,
+          5
+        ]
+      },
+      "expected_q": 0,
+      "robust_q": 0,
+      "cvar_q": 1
+    }
+  ],
+  "disagreement_pass": true,
+  "shared_expected_continuation_gap": 2.7191472700226313,
+  "shared_continuation_is_wrong": true,
+  "fixed_adversary_ablation": {
+    "experiment_id": "MARKET-BELLMAN-REPAIR-001",
+    "ablation": "fixed_dump",
+    "horizon": 4,
+    "mismatched_actions": 0,
+    "collapse_pass": true,
+    "note": "singleton path must collapse robust into expected"
+  },
+  "wheat_gate_pass": true
+}

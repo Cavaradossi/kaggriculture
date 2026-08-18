@@ -105,6 +105,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 - **唯一假设**：从 incumbent/P3 闭环数据得到的非退化次日 WHEAT（门后 MELON）净卖出区间，经独立 robust/CVaR continuation 消费后，能同时提高相对 production、incumbent 和 P3 的配对 game-margin。
 - **输入/输出**：仅公开历史、市场状态、己方库存和期限 -> 现有 Top-10 订单内的 WHEAT/MELON sell cap/rank。不得读取对手私有 shed。
 - **代码范围**：默认 OFF 的 `interval_cvar_consumer`、离线 forecast/闭环 runner、微测和结果；不复用 `e6_consumer`，不改 P3 artifact。
+- **已接入基础资产**：从 `archive/win/value-atlas-v1` 选择性移植 MARKET-02 的独立 expected/robust/CVaR Bellman 实现、预注册、小型结果与微测；通用区间指标位于 `tools/interval_metrics.py`。未合入旧 OPP-02 split/runner 或大型派生表，尚未实现本卡 consumer。
 - **数据边界**：forecast `13800-13879`；闭环 `13900-13939`；两个 holdout 密封到各自 validation 通过。既有 `13000-13779` 全部禁止复用。
 - **正确性与指标**：WHEAT/MELON 守恒 0 mismatch；forecast interval score/coverage/width；三个冻结对手均用双座位 cluster、Wilson 和 paired game-margin；own cash/publicScore 禁止晋级。
 - **通过线**：完整阈值见 `src/agent/experiments/prereg/interval_belief_consumer.json`。任一阶段失败即 `DECIDED_REJECT`，不得开 MARKET-04。

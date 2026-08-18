@@ -14,6 +14,7 @@
 - 从 `origin/main@a38d2fd` 创建干净分支 `exp/win/market-03-clean`，不继承已完成的 value-atlas 分支。
 - 冻结 forecast seeds `13800-13879`、closed-loop seeds `13900-13939`、三个 IsolatedFileAgent controls，以及 WHEAT/MELON 守恒边界。
 - challenger 必须同时通过规范 package SHA-256 和固定 probe 行为指纹去重；incumbent restore 不属于本卡。尚未运行 outcome-bearing episode。
+- 从 `archive/win/value-atlas-v1` 仅移植 MARKET-02 Bellman 核心、预注册、小型证据、微测和无 split 依赖的区间指标；未合入旧 OPP-02 runner/seed 或大型结果表，production 配置保持不变。
 
 ## 2026-08-17 P3 lookup、P5 daily beam 与 foundation oracles
 

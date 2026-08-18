@@ -1,0 +1,120 @@
+{
+  "experiment_id": "MARKET-BELLMAN-REPAIR-001",
+  "card": "CARD-MARKET-02",
+  "title": "Synthetic-belief WHEAT Bellman: separate expected/robust/CVaR backups",
+  "preregistered_at": "2026-08-18",
+  "amended_at": "2026-08-18",
+  "amendment": "Before any outcome-bearing run: official oracle is synthetic_belief, not set_valued or learned HMM. Budget raised. MELON gated after WHEAT pass.",
+  "status": "COMPLETED_WHEAT_AND_MELON_GATES",
+  "engine": {
+    "kaggle_environments": "1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "seed_registry": "src/agent/experiments/prereg/seed_registry.json",
+  "opponent_transition": {
+    "choice": "synthetic_belief",
+    "learned_belief": "forbidden",
+    "rejected": {
+      "fixed_adversary": "official oracle rejected; kept only as collapse ablation",
+      "set_valued": "superseded as official oracle; optional contrast only",
+      "learned_belief": "CARD-OPP-01 is DRAFT; public BUY+SELL is unidentifiable"
+    },
+    "types": ["withhold", "persist", "dump"],
+    "transition": [
+      [0.80, 0.15, 0.05],
+      [0.10, 0.80, 0.10],
+      [0.05, 0.15, 0.80]
+    ],
+    "emission_wheat": {"withhold": 0, "persist": 1, "dump": 3},
+    "belief_simplex_step": 0.2,
+    "hidden_state": true,
+    "closed_loop_belief_update": true,
+    "update_is_synthetic_not_learned": true
+  },
+  "product_boundary": {
+    "gate0_enumerate": ["WHEAT"],
+    "gate1_enumerate": ["WHEAT", "MELON"],
+    "gate1_requires_gate0_pass": true,
+    "multi_product_coupling": "gated_after_wheat_pass",
+    "strawberry_and_beyond": false
+  },
+  "state": {
+    "remaining_days": {"lo": 0, "hi_smoke": 6, "hi_full": 12, "clip": "min(H, 29-day)"},
+    "own_shed_wheat": [0, 1, 2, 4, 8, 16],
+    "market_I_wheat": {"I0": 10000, "bucket_width": 200, "n_buckets": 7},
+    "orders_left": [0, 1, 5, 10],
+    "cash": "legality of BUY only; not an objective",
+    "terminal_inventory_value": 0
+  },
+  "actions": {
+    "sell_qty": [0, 1, 2, 4, "all_legal"],
+    "qty_zero_means_withhold": true,
+    "not_enumerated": ["BUY_LAND", "HIRE", "STRAWBERRY_SELL"]
+  },
+  "operators": {
+    "must_not_share_expected_continuation": true,
+    "expected": "mean over predictive type mixture; backup V_expected(s', b')",
+    "robust": "min over predictive support; backup V_robust(s', b')",
+    "cvar": {"alpha": 0.4, "meaning": "weighted CVaR of predictive atoms; backup V_cvar"}
+  },
+  "fixed_adversary_ablation": {
+    "type": "dump",
+    "expect": "expected greedy qty equals robust greedy qty on that singleton path"
+  },
+  "seeds": {
+    "engine_micros": {"lo": 13400, "hi": 13407, "use": "BUY/SELL/town/lockstep micros only"},
+    "grid_smoke": {"use": "synthetic; no episode seed"},
+    "snapshot_development": {"lo": 13200, "hi": 13207, "use": "production WHEAT snapshots as eval states only"},
+    "unused_confirm": {"lo": 13208, "hi": 13215, "unread_this_card": true},
+    "holdout": {"lo": 13216, "hi": 13223, "sealed": true, "unread_this_card": true}
+  },
+  "split_rule": "episode-level if snapshots are used; synthetic grid is not a seed split",
+  "sources": {
+    "synthetic_grid": "primary",
+    "production_snapshots": "stress; in-tree production; overlay_lookup must remain absent",
+    "value_atlas_validation_holdout": "forbidden (13096-13159)",
+    "p3_overlay": "forbidden"
+  },
+  "oracles": {
+    "engine_micros": ["BUY", "SELL", "town", "lockstep", "order_cap", "terminal_residual_zero"],
+    "bellman_residual": {
+      "max_abs": 0.0,
+      "float_tol": 1e-9,
+      "operators": ["expected", "robust", "cvar"]
+    }
+  },
+  "metrics": ["bellman_residual", "policy_regret_vs_expected_dp", "worst_case_value", "cvar_value"],
+  "forbidden_metrics_for_promotion": ["win_rate", "publicScore", "own_cash"],
+  "gates": {
+    "pass": {
+      "residual_zero_all_operators": true,
+      "at_least_one_cell_action_disagreement": true,
+      "engine_micros_mismatch": 0,
+      "fixed_adversary_collapses": true
+    },
+    "gate1_fail": "MULTI_PRODUCT_INCONCLUSIVE; does not overturn WHEAT gate0",
+    "fail": "DECIDED_REJECT or BLOCKED; do not wire production; do not add products or change transition to hide residual"
+  },
+  "budget": {
+    "smoke_horizon": 6,
+    "full_horizon": 12,
+    "max_hours": 48,
+    "max_workers": 8,
+    "repair_passes": 1,
+    "rss_stop_frac_of_physical": 0.75
+  },
+  "stop": [
+    "engine micro mismatch",
+    "residual nonzero after one repair pass",
+    "no cell where expected/robust/cvar greedy actions differ",
+    "time or memory cap",
+    "any write to strategy.json",
+    "learned HMM or e6_consumer enable"
+  ],
+  "production_freeze": {
+    "strategy_json": "unchanged",
+    "market_planner": "unchanged",
+    "policy": "unchanged",
+    "upload": false
+  }
+}
