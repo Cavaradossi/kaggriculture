@@ -57,9 +57,20 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。
 
+每张卡片必须包含以下组合治理字段：
+
+- **class**：`FOUNDATION` 只建立可复用机制/工具；`DIAGNOSTIC` 只判别假设、数据或评测；`PRODUCTION_CANDIDATE` 必须包含从实现、闭环消融到 release gate 的明确路径。
+- **submission_capable**：只有 `PRODUCTION_CANDIDATE` 可为 `yes`；`yes` 仍不替代严格配对、安全、性能、打包和 latest-two 门禁。
+- **distance_to_upload**：列出上传前仍需完成的具名阶段数量和名称；若依赖尚未成立，写 `BLOCKED: <dependency>`，不得用主观百分比。
+
+一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
+
 ### CARD-VALUE-02 Production-State Value Atlas
 
 - **状态**：`PLAN_READY`
+- **class**：`DIAGNOSTIC`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: observable evaluator must first show a preregistered oracle gap; a later production card must still synthesize and close-loop gate a consumer`
 - **Problem**：`VALUE-01`、`EVAL-01`；服务 `DISTILL-01`，本轮不训练 student。
 - **唯一假设**：从真实 production continuation 采样、按 day/phase/liquidation posture 分层的状态，能使至少一种可观测 terminal evaluator 对 option 终局 game-margin 排序产生稳定、非退化的预测力；foundation scripted atlas 的 pooled 高相关不能回答此问题。
 - **输入**：从 `main` production 和冻结 P3 artifact 的真实引擎闭环状态；production continuation 必须是每个状态的候选；仅使用线上可观测特征训练/评分，完整环境只用于离线反事实标签。
@@ -77,6 +88,9 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 ### CARD-MARKET-02 Robust Bellman Repair
 
 - **状态**：`DRAFT`
+- **class**：`FOUNDATION`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: opponent transition and production consumer are unspecified`
 - **Problem**：`MARKET-01`。
 - **目的**：把 expected/robust/CVaR continuation 分开递推，并用小状态穷举验证 Bellman consistency。
 - **阻塞**：尚未确定 opponent transition 是否采用固定 adversary、set-valued transition 或 belief distribution，也未登记多产品耦合边界。补齐前不得直接执行。
@@ -84,6 +98,9 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 ### CARD-SCHED-02 Engine-Aligned Task Graph
 
 - **状态**：`DRAFT`
+- **class**：`FOUNDATION`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: task schema, exact objective, and production consumer are unspecified`
 - **Problem**：`ROUTE-01`、`ASSIGN-01`、`SCHED-01`。
 - **目的**：从真实 production `task_cost` 和任务依赖构造小型 exact benchmark。
 - **阻塞**：尚未冻结任务图 schema、资源携带语义和 exact objective；不得把 foundation 随机 Manhattan benchmark直接扩到更多实例。
@@ -96,8 +113,9 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 1. 将本轮卡片标为 `DECIDED`、`BLOCKED` 或保持 `RUNNING`，附 evidence commit/path。
 2. 重新比较路线看板，不默认继承当前 lane。
-3. 留下恰好一个 `PLAN_READY` 下一卡，或者明确记录“当前无可执行卡片”及缺失条件。
-4. 若上传 challenger，立即切换为收敛等待，不在等待窗口继续开发或轮询。
+3. 检查连续非生产卡计数；达到两张时执行 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT` 或请求组合/合成审批，不得自动续开第三张非生产卡。
+4. 留下恰好一个合规的 `PLAN_READY` 下一卡，或者明确记录“当前无可执行卡片”及缺失条件。
+5. 若上传 challenger，立即切换为收敛等待，不在等待窗口继续开发或轮询。
 
 ## 6. 维护规则
 
