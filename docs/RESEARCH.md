@@ -68,9 +68,9 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 2. **高通量肥料盆**（カワシギ、peikopon、Gekkotron、Galaxantic、Ueddy、Celiksoy）：land2 day 6、购地现金紧（~200–670）、day6 畜 6 / 作物格 19、集中卖 day 10；肥料 1800–2900，小麦也高。
 3. **中小麦、不砸肥**（ReCurSiON、Tschinkel、Timbs）：land2 day 6，肥料规模接近 tetsuya，小麦介于两盆之间。
 
-`day6 hands=0` 与 `hire≈277` 是计量缺陷（obs 未必带齐 crew；HIRE 是下单次数），不是「顶尖零雇工」。这三条盆**支持剪枝网格**（土地日 6/7、现金宽/紧、day6 畜 6/8、作物格 13/19、卖窗 10/13、肥 ~250 vs ~2000），**不支持**把 `strategy.json` 当大规模过夜搜索、也不支持克隆任一盆来打赢公开榜第一。yarn14 对 8 条 tetsuya 开环 **2W/6L mean −17438**；同网格旋钮未超过 yarn14。砸盘/对手建模没有被证伪：tetsuya 盆几乎不砸肥仍居该窗第一，只说明**当前 900 带缺的是能走进这些包络的资本/日程教师**，不是先做更好的 front-run 表。`MARKET-01`/`OPP-01` 组合冻结，直到教师在引擎里达到 dump 规模或证伪该规模。
+`day6 hands=0` 与 `hire≈277` 是计量缺陷（obs 未必带齐 crew；HIRE 是下单次数），不是「顶尖零雇工」。这三条盆**支持剪枝网格**，**不支持**克隆或过夜旋钮搜。Explain 已冻结：第一块付费地引擎价 1000；生产另要 1000 储备所以 land2 常拖到 day 8；tetsuya 8 畜+13 作物与砸盘盆 6+19 都超过单象限 25 格（按 2 格/畜）。肥料卖 266 件账本收入约 19551（末件 47），卖 2000 件约 26552（末件 1）。卖窗 day 10 vs 13 仍是 `empirical_hypothesis`。`MARKET-01` 仍冻结优先级。编译器候选 0 永远是 production continuation。
 
-过夜空转的原因是卡片在前提不成立时整卡停止，而不是机器算力不够。本卡**尚无**可排队的引擎编译器作业；禁止用旋钮笛卡尔积填夜。一旦编译器可断点，墙钟按预期约两倍留量，失败后接下一条已预注册作业。
+过夜空转的原因是卡片在前提不成立时整卡停止，而不是机器算力不够。教师 v1 已可断点排队（vs-pass seed0 已跑完）；禁止用旋钮笛卡尔积填夜。墙钟按预期约两倍留量，失败后接下一条已预注册作业。`19100–19199` 仍未读。
 
 ## 4. 当前研究卡片
 
@@ -90,7 +90,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 
-- **状态**：`RUNNING`（Observe/Infer 已入库；Explain 仅 partial；Synthesize 编译器未交付。json 旋钮搜未过 tetsuya 开环；禁止过夜旋钮搜）
+- **状态**：`RUNNING`（Explain 已冻结；教师 v1 vs-pass seed0 **0 crash**。相对 production continuation：expand_land **+6878**，fert_dump_pref **+11080**，fert_withhold **−118254**。对 `pass` 不是高分层证伪。19100 未读。禁止蒸馏/打包。）
 - **证据（Observe 2026-08-19T01:21:25Z）**：CLI TOP10 各 8 场最近公开局。三条结果盆见 §3.5。tetsuya 该窗 8/8、カワシギ 0/8 是近窗采样，不是 BT。yarn14 对 tetsuya 开环 8 局 **2W/6L mean −17438**。strategy.json 网格（land_day7/min_herd4/max_paid3）未超过 yarn14。禁止把开环 2/8 写成击败 leaderboard leader。产物：`.wt_oracle_frontier/src/agent/experiments/results/oracle_above_frontier/`（`observe_multislice.json`、`infer_grid.json`）。
 - **class**：`PRODUCTION_CANDIDATE`（教师未过 Falsify 前禁止蒸馏与上传）
 - **submission_capable**：`yes`（当前视为 `no`，直到 Falsify 过门）
@@ -111,7 +111,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **主指标**：paired W/D/L 与 mean game-margin vs replay-top 电池与 vs yarn14。Wilson 不单独晋级。
 - **通过线**：Observe 未交付则不得 Infer。Explain 未冻结则不得 Synthesize。Falsify 未过则不得蒸馏。蒸馏前再开学生门：学生必须 `online-budget` 且 holdout 相对 yarn14 `STRICTLY_BETTER`，且不得把高分层当标签。
 - **上传门**：学生 Falsify 通过之前永不 package。yarn14 2h 窗与公开分不构成本卡上传理由。
-- **预算**：Observe/Infer/Explain 为目录与账本，无对局矩阵。Synthesize/Falsify 为 `unbounded-offline`；workers 可升，断点续跑；不以 RSS 75% 作为教师失败。学生阶段才恢复 `online-budget`。当前**不具备**大规模过夜搜索：Explain 未冻结、无引擎打分编译器。有编译器后墙钟按预期约两倍留量并预注册失败后继作业。
+- **预算**：Observe/Infer/Explain 为目录与账本。Explain 已冻结。Synthesize/Falsify 为 `unbounded-offline`；第一版教师 `tools/engine_plan_teacher.py` 必须含 production continuation。vs-pass seed 0 是编译器冒烟，不消耗 `19100–19199`。有断点后墙钟按预期约两倍留量并预注册失败后继作业。
 - **停止条件**：跨级、把高分层当教师、用 P5 terminal 打分、用线上时限裁剪教师、crash、或把打赢 replay 轨迹写成击败 live leader。
 - **交付**：本卡一个 campaign；Observe 产物必须先入库再授权下一阶段。
 - **禁止**：CART/GBDT 先于教师；opening_book 当教师；再拧 melon/yarn 后上传。
