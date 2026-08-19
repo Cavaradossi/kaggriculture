@@ -1,7 +1,7 @@
 ﻿# Kaggriculture 建模方案
 
 > 文档作者：OpenAI Codex（GPT-5）  
-> 修订日期：2026-08-10
+> 修订日期：2026-08-19
 
 ## 1. 文档职责
 
@@ -9,7 +9,14 @@
 
 所有经济数值必须与环境版本、源码哈希及 capability 结果一起版本化。未解决的机制不得折算成无条件单点 ROI。
 
-比赛可以同时表达为 POSG、资源约束调度、共享库存博弈、图算法、潜变量估计和监督式 value/ranking 问题。形式化不等于可求解：每种模型必须声明状态压缩、不可观测量、计算预算、可验证输出和失效边界；无法与引擎微场景或数据指标对齐的公式只保留为假设生成器。
+比赛可以同时表达为 POSG、资源约束调度、共享库存博弈、图算法、潜变量估计和监督式 value/ranking 问题。形式化不等于可求解：每种模型必须声明状态压缩、不可观测量、**预算等级**、可验证输出和失效边界；无法与引擎微场景或数据指标对齐的公式只保留为假设生成器。
+
+计算预算分两级，不得混用：
+
+- `unbounded-offline`：寻找或编译 teacher、反事实引擎 rollout、日界 option 枚举、CP-SAT/MILP/DP/时间扩展网络、archetype 网格。不以比赛 `actTimeout`、整局 overage 或线上 RAM/磁盘上限作为模型停止条件。必须可断点、可复现、可审计；机器资源耗尽是工程故障，不是「教师不够强」的证明。
+- `online-budget`：提交热路径与 `DISTILL-01` 学生。必须满足每回合时限与 overage；禁止整局 MCTS、在线拟合、跨 episode 写盘。
+
+教师搜索先按 `unbounded-offline` 穷尽「如何打赢当前公开高分层的可执行对照」；只有出现独立 oracle gap 之后，才把该教师压进 `online-budget`。线上预算不得反向裁剪教师搜索空间。
 
 ## 2. 问题定义
 
@@ -82,10 +89,7 @@ Top-down 用于快速发现重复出现的节奏、里程碑和条件分支，�
 3. **Explain（机制解释）**：检查为什么是某日而非相邻日，以及回收期、现金储备、维护动作、
    animal/crop/shed 容量、产品吸收和对手供给能否共同支持该推断。无法由引擎、账本或可复现
    实验解释的规则标为 `empirical_hypothesis`，不得直接上线。
-4. **Synthesize（策略合成）**：把通过解释的候选蒸馏为三层控制器：阶段状态机 -> 每日目标与
-   资本配额 -> 实时任务调度与 safety。每个 option 至少携带 `precondition`、`target`、
-   `resource_reserve`、`task_bundle`、`termination`、`fallback` 和 `provenance`，使 agent 能在
-   杂草、对手和市场轨迹偏离 replay 时重新规划，而非继续播放固定脚本。
+4. **Synthesize（策略合成）**：通过解释的候选先编译为 `unbounded-offline` 教师（计划编译器 + 引擎反事实），再蒸馏为三层 `online-budget` 控制器：阶段状态机 -> 每日目标与资本配额 -> 实时任务调度与 safety。每个 option 至少携带 `precondition`、`target`、`resource_reserve`、`task_bundle`、`termination`、`fallback` 和 `provenance`。顶尖 replay 只提供 option 网格与剪枝先验，不提供教师标签。agent 必须在杂草、对手和市场轨迹偏离 replay 时重新规划，而非播放固定脚本。
 5. **Falsify（主动证伪）**：查找“败局触发却失败”和“胜局未触发反而更好”的反例；检查相同
    seed 双方换位、独立 seed cluster、冻结 incumbent/多样闭环对手/replay 压力输入，并区分胜率提升与
    仅绝对余额提升。生产晋级仍须满足 §8.4 的 paired gate；replay 只能提供校准和压力输入。
@@ -469,7 +473,7 @@ score(cands, ledger, opp_intervals) -> ranked
 select_or_switch(prev, ranked, events) -> active
 ```
 
-第一版 library 可包含深品纯作物、goose + 自种 wheat、限量 cow/sheep、melon + 深品、fertilizer 抢卖和混合路线。每个 `param_grid` 必须离线离散化并受 `max_instances` 限制；全库另设经 profiling 确定的 `N_candidates_max`，超限时按 capability、持久承诺和粗账本上界确定性裁剪，禁止在线展开笛卡尔积。预注册切换事件至少包括：商店解锁、价格触底、shed>90、capability 翻转、mirror/自毁信号和终局清算窗。在线流程固定为：状态/能力裁剪不可行候选 → ledger 打分 → 选择最高 → 事件触发切换，不进行组合空间搜索。
+第一版 library 可包含深品纯作物、goose + 自种 wheat、限量 cow/sheep、melon + 深品、fertilizer 抢卖和混合路线。每个 `param_grid` 必须离线离散化。`max_instances` 与经 profiling 确定的 `N_candidates_max` **只约束 ONLINE 热路径**：超限时按 capability、持久承诺和粗账本上界确定性裁剪，禁止在线展开笛卡尔积。`unbounded-offline` 教师编译不受 `N_candidates_max` 约束，但仍须把网格写成可复现的离散集合，并始终保留 production continuation 为候选。预注册切换事件至少包括：商店解锁、价格触底、shed>90、capability 翻转、mirror/自毁信号和终局清算窗。在线流程固定为：状态/能力裁剪不可行候选 → ledger 打分 → 选择最高 → 事件触发切换，不进行组合空间搜索。
 
 工程默认先求“离线生成的对手无关生产排程 + 基于实际价格、库存和已解锁商店的轻量闭环修正”。两块农场的直接生产彼此独立，但共享市场使完全开环策略仍可能失效；因此不预设存在全局 opponent-agnostic optimum，也不在 E6 以前引入重型对手模型。只有冻结回放证明对手区间能改善候选选择时，才升级该层。
 
@@ -660,6 +664,9 @@ Wilson 区间只适用于事前明确定义的二项事件。game-margin CVaR、
 - 无条件静态旋钮的局部搜索不能证明全局最优；失败结果只约束已搜索邻域与当时的对手/seed 分布。
 - 行为分歧若没有反事实 outcome 标签，不能作为 IF 规则的价值标签。
 - 任何历史 winner 在代码、引擎、生产基线或门禁口径变化后，都必须重新验证，不能沿用旧授权。
+- 打赢冻结 replay 轨迹不是打赢该队线上策略；开环 replay 不是反事实价值，也不能单独证明 oracle gap。
+- `unbounded-offline` 教师未被线上时限证伪，不构成可提交策略；`online-budget` 学生未被教师证伪，不构成蒸馏授权。
+- 公开 TOP10 近窗切片可分成多个生产包络盆（现金宽裕晚扩地、高通量肥料砸盘、中小麦不砸肥）。切片是结果不是因果，不能当模仿标签，也不能证明共享市场或对手估计无价值；它只约束搜索轴。无条件 `strategy.json` 旋钮网格已在 900 带近亲上饱和，不能代替引擎反事实教师。
 
 ## 附录 A：已退休的 L1 脚手架
 
@@ -783,11 +790,7 @@ E4/E5/E6 的日期型结果表已迁入 `EXPERIMENT_HISTORY.md §18.2`。B.3 只
 账本、官方环境差分和 paired A/B 负责证伪。固定 opening book 不扩展到 96/161/213，
 这些边界仅作为聚类与变点观察点。
 
-OR 求解器作为**离线计划编译器**：CP-SAT/MILP/DP/时间扩展网络联合搜索土地时点、
-动物与作物目标、hand、现金储备、销售窗口和任务容量，输出少量带来源与适用条件的
-archetype。ONLINE 只执行阶段识别、宏任务查表、Hungarian 分配和局部恢复；禁止每回合
-全局 MILP、整局 MCTS、网络或跨 episode 写盘。首个目标不是最大化模型内收益，而是
-生成可执行的运输/种植/销售 bundle，并在 strict gate 中击败冻结 incumbent control。
+OR 求解器作为**离线计划编译器**（预算等级 `unbounded-offline`）：CP-SAT/MILP/DP/时间扩展网络联合搜索土地时点、动物与作物目标、hand、现金储备、销售窗口和任务容量，用官方引擎反事实而不是启发式 terminal 打分，输出少量带来源与适用条件的 archetype。首问是「在不施加线上时限/内存的前提下，如何打赢当前公开高分层的可执行对照」；模型内收益、900 带旋钮和 imitation fidelity 都排在其后。ONLINE 只执行阶段识别、宏任务查表、Hungarian 分配和局部恢复（`online-budget`）；禁止每回合全局 MILP、整局 MCTS、网络或跨 episode 写盘。冻结 incumbent/yarn14 近亲对照只能证明离开 900 带启发式，不能代替对高分层的证伪。
 
 此前提出的“融资、填充、第一次扩地、第二轮扩张、第二次扩地、中期维护、终局清算”
 七段仅是 replay 宏事件的研究分解，不是真实隐状态或固定 schema。option 候选统一记录

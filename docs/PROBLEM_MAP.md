@@ -74,7 +74,7 @@ EVAL-01 ────────────────────────
 - **输入/输出**：己方库存、市场库存、未来供给区间、剩余期限和订单槽 -> 产品 sell cap/rank。
 - **判定**：BUY/SELL/town/lockstep 微场景与引擎一致；expected、robust、CVaR 必须各自递推，不能共享错误 continuation。
 - **指标**：policy regret、worst-case/CVaR value、calibration、闭环 paired margin。
-- **边界**：单品简化 DP 只能生成假设，不能直接授权多产品生产策略。
+- **边界**：单品简化 DP 只能生成假设，不能直接授权多产品生产策略。公开高分层的生产包络切片（土地日、畜、作物格、肥料/小麦卖量）是 Observe 结果，不是对共享市场价格路径价值的证伪；未达 dump 规模库存之前，不得用这些切片关闭本问题。
 
 ### OPP-01 对手隐藏供给与阶段估计
 
@@ -87,11 +87,12 @@ EVAL-01 ────────────────────────
 ### VALUE-01 短视野与终局价值
 
 - **问题**：估计候选 option/sequence 对终局 game margin 的排序，而非只预测己方现金。
-- **方法**：真实引擎 rollout、ranking model、GBDT/小型 MLP、保守 terminal value。
+- **方法**：真实引擎 rollout（教师）、ranking model、GBDT/小型 MLP（仅学生）；禁止把已证伪的 heuristic terminal 当作教师打分。
 - **输入/输出**：可观测日界状态和候选 -> value、rank、regret、confidence。
 - **判定**：状态生成器必须覆盖真实生产分布；按 generator/phase 分层；production continuation 永远作为候选。
-- **指标**：Spearman/Kendall、NDCG、top-k regret、rank calibration、随 compute/horizon 的 scaling。
-- **边界**：pooled 高相关若来自不改变终局的退化 macro，不算可用 teacher。
+- **预算**：教师搜索为 `unbounded-offline`；线上不得运行该教师。学生必须满足 `online-budget`。
+- **指标**：Spearman/Kendall、NDCG、top-k regret、rank calibration；教师闭环 paired margin 优先于相关。随 compute/horizon 的 scaling 只用于描述离线教师，不得用来裁剪教师。
+- **边界**：pooled 高相关若来自不改变终局的退化 macro，不算可用 teacher。打赢冻结 replay 轨迹不等于打赢该队线上策略。
 
 ### DISTILL-01 Oracle 压缩
 
@@ -99,8 +100,9 @@ EVAL-01 ────────────────────────
 - **输入/输出**：反事实 state-option-value 数据 -> 可审计 student 与 fallback。
 - **方法**：CART/GBDT、排序蒸馏、紧凑表；数据充足后才考虑更深网络。
 - **判定**：教师先于学生通过；train/validation/holdout 按 episode 隔离；工具与打包行为等价。
+- **预算**：学生必须满足 `online-budget`；不得把线上时限回加到教师搜索。
 - **指标**：ranking fidelity、value regret、OOD coverage、p99、闭环 paired margin。
-- **边界**：behavior cloning fidelity 不能代替反事实价值；学生不能粉饰无 oracle gap 的教师。
+- **边界**：behavior cloning fidelity 不能代替反事实价值；学生不能粉饰无 oracle gap 的教师。教师必须强于公开高分层的可执行对照，而不能以高分层为教师。
 
 ### EVAL-01 实验与外部有效性
 
@@ -109,7 +111,7 @@ EVAL-01 ────────────────────────
 - **输入/输出**：冻结 candidate/control/opponent matrix/splits -> promote/reject/continue/inconclusive。
 - **判定**：唯一变化、独立 split、0 crash/illegal、风险和性能门；public score 仅是长窗口外部证据。
 - **指标**：paired W/D/L、game-margin delta、Wilson、CVaR/disaster、p99。
-- **边界**：对旧弱锚点饱和、self-play 或单一 scripted bot 的胜率不能证明 field 泛化。
+- **边界**：对旧弱锚点饱和、self-play 或单一 scripted bot 的胜率不能证明 field 泛化。冻结高分层 replay-agent 是压力输入，不是该队线上策略；打赢轨迹不能单独称为击败 leaderboard leader。
 
 ### POLICY-01 模块组合与线上控制
 

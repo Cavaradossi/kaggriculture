@@ -16,7 +16,7 @@
 - **历史档案分离**：原 §15 明细与 §16 施工复盘已原样迁入 `EXPERIMENT_HISTORY.md`；不再向 Blueprint 追加日期型流水账。新研究只更新 `RESEARCH.md`，只有改变实施契约、门禁或长期机制模型时才回写本文件或 `MODELING.md`。
 - **Git 纪律**：`main` 是当前事实源；短期实验分支统一命名为 `exp/<os>/<topic>`。不重写已推送历史；实验分支必须在一个可审计里程碑合并。一个实验提交至少应成组包含 preregistration、代码、结果 JSON、结论索引；禁止为同一实验拆出“指令 / 中间输出 / 复述”多个 docs-only 提交。线上提交用 annotated tag `sub/YYYY-MM-DD-<slug>-<submission-id>` 追踪；同一包/同一 lineage 的重提保留多个 submission tag，并在 tag message 标明 shared package lineage。额度不是提交 KPI。
 - **漏预注册处置**：不得在看到结果后补写伪 preregistration。此类实验标为 `UNREGISTERED_POSTHOC`，保留原始产物并另写结构化 decision；只能否定已测试的具体实现，不能授权晋级、读取 holdout 或关闭整个架构族。
-- **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。
+- **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。过夜 `unbounded-offline` 作业必须可断点、预注册后续队列，并把墙钟按预期的约两倍留量；单卡因前提不成立而停止时，机器应接下一条已预注册作业，而不是空转。没有可执行编译器或未读 seed 矩阵时，禁止用旋钮笛卡尔积填满夜间。
 
 `PROBLEM_MAP.md` 只有在子问题边界、接口、oracle、指标族、预算等级或依赖关系发生持久变化时更新。它与 `MODELING.md` 不重复推导公式，也不得追加提交分数、实验日志、当前参数或阶段施工记录；当前实例统一由 `RESEARCH.md` 的研究卡片引用。比赛结束或问题合同迁入通用基准库后，该文件可退休。
 
@@ -44,7 +44,7 @@ Git ref 只使用以下命名：
 
 ## 1. 硬约束（来自 OVERVIEW，工程必须服从）
 
-- 时限：`actTimeout=1s`/回合；整局 `remainingOverageTime=60s` 初始储备（**非每回合预算**）；约 1.6 vCPU / 6.5 GiB RAM / 8 GiB HDD。
+- 时限：`actTimeout=1s`/回合；整局 `remainingOverageTime=60s` 初始储备（**非每回合预算**）；约 1.6 vCPU / 6.5 GiB RAM / 8 GiB HDD。该约束只作用于提交热路径与蒸馏学生（`online-budget`）。`tools/` 中的 teacher 编译、反事实 rollout 与计划搜索为 `unbounded-offline`，不得用本条反向裁剪教师。
 - 提交物：根目录 `main.py` 暴露 `agent()`；多文件打 `tar.gz` 且 `main.py` 在压缩包根；≤100 MiB；线上路径 `/kaggle_simulations/agent/`。
 - 封闭性：评测期 **禁 ingress/egress** → 代码/参数/数据随包序列化；线上禁首次构建大表、导入未用重型框架或 JIT warm-up。
 - 版本：最近 2 次提交进 BT 终评；每日 ≤5 次提交（额度为官方上限，不是必须用满的 KPI；采用 incumbent/challenger 轮换）。

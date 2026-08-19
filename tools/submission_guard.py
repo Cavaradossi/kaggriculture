@@ -8,7 +8,6 @@ independent of gzip timestamps and archive filenames.
 import argparse
 import json
 import os
-import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -88,10 +87,10 @@ def load_registry(path=DEFAULT_REGISTRY):
 
 def _read_limits_via_cli():
     try:
-        proc = subprocess.run(
-            [".venv/bin/kaggle", "competitions", "submission-limits",
-             "kaggriculture", "--json"],
-            cwd=ROOT, capture_output=True, text=True, timeout=60,
+        from tools.kaggle_cli import run_kaggle
+        proc = run_kaggle(
+            "competitions", "submission-limits", "kaggriculture", "--json",
+            timeout=60, check=False,
         )
         if proc.returncode == 0 and proc.stdout.strip():
             return json.loads(proc.stdout)

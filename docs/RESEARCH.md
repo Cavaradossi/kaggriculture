@@ -12,12 +12,13 @@
 |---|---|---|
 | `main` production | `staged_cap2=true`、`terminal_sweep=true`、`opening_book=false`；三象限上限，wheat 50 / melon 15 / strawberry 34；Hungarian；其余研究层 OFF | `src/agent/params/strategy.json`；`main` 尚未合入 P3 overlay |
 | incumbent | `55475353` / `6ad08fe`，可恢复安全锚；`55514254`、`55575310`、`55594768` 是同策略 lineage 的 restore，不是新策略 | `SUBMISSIONS.md` |
-| 最新 challenger | `55599729`，`ART-OVERLAY-FORCESELL`：P3-port 本体 + day≥8 固定 dump_shed。源 `.wt_overlay_window`。val/holdout 对 production、incumbent、sticky `55594744` 均为 `16/16` `STRICTLY_BETTER` | 上传 `2026-08-18 11:24:56` UTC = `19:24` 北京；CLI `PENDING`；canonical `6a91bd72…` |
-| 上一 challenger | `55594744`，P3 lookup port；CLI ~11:24 UTC publicScore **902.9**（早先 940.9） | `.wt_p3_port` `p3_port/decision.json`；将被 latest-2 新包挤出 |
-| 被挤出槽位 | `55575319` 现 publicScore **889.0**（曾约 941.5） | 同日 CLI；分数随场强变化 |
-| latest-2 最近记录 | `{55599729=PENDING, 55594768=883.5}`；`55594744=902.9` 仍在列表直至新包 COMPLETE | CLI 2026-08-18 ~11:25 UTC / 19:25 北京。额度 `numToday=3` `numAllowedNow=2` `numTotal=26`。墙钟等到 `13:24` UTC / `21:24` 北京后再判断 |
-| 生产与线上差异 | `main` 仍无 overlay。线上将变为 always-force-sell P3-port，不是 lookup 表 | 实验树 `overlay_lookup.py`；`main` 未改 |
-| 总体差距 | 本地对自身 production 的极强结果没有等比例转化为强手层胜率。公开榜第一约 3188（カワシギ，2026-08-18 CLI） | 不可把 rating 当比例尺度 |
+| 最新 challenger | `55611330` yarn14 | CLI **886.2** COMPLETE。35 公开 19W/16L。低于同窗 melon12 **888.4**、dump **914.2** | catalog `replay_catalog/submissions/55611330.json`；已有公开败局，分视为上限锁定 |
+| 上一 challenger | `55604954` melon12。同刻 CLI **888.4** | catalog 37 public 19W/18L |
+| dump 仍在榜 | `55599729` dump_shed。同刻 CLI **914.2** | 已不在 latest-2（被 yarn14 挤出） |
+| 被挤出槽位 | sticky `55594744`、restore `55594768`、dump `55599729` 均已离开 latest-2 | CLI 2026-08-19T03:41Z |
+| latest-2 | `{55611330=886.2, 55604954=888.4}` | 2h 等待已过。yarn14 未过 melon12/dump。禁止再传 yarn 类帽。 |
+| 生产与线上差异 | `main` 仍无 overlay、仍 melon 15 / yarn 18。线上最新包是 melon12+yarn14 | 实验树 `.wt_yarn_herd14`；`main` 未改 |
+| 总体差距 | 本地对自身 live 近亲的极强结果没有等比例转化为强手层胜率。公开榜第一 **tetsuya 3127.5**（2026-08-19 CLI）；カワシギ **3127.1** 第二。我方启发式带约 890–930 | 不可把 BT rating 当现金比例；第一名会换人 |
 
 ## 2. 路线组合看板
 
@@ -25,11 +26,11 @@
 |---|---|---|---|---|---|
 | 机制与账本 | `MECH-01` | 1.32.6 的动作、价格、town、作物、动物与库存关键语义已有源码/微测 | 旧 1.32.4 town 阶跃、错误 SELL/BUY 假设 | `STABLE_FOUNDATION` | 仅在版本或未覆盖边界变化时重开 |
 | 生产与资本 | `ECON-01` | staged 三象限、mixed herd、terminal sweep 构成当前启发式基线 | Q48 coarse posture、Windows capital beam v1/v2、P2/P2B 玩具账本 executor | `OPEN` | 需要 engine-aligned、能维持活农场且显示 oracle gap 的资本模型 |
-| 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现 | `OPEN` | 修正 robust/CVaR continuation，并在真实生产状态上验证，不直接接 production |
+| 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设。TOP10 近窗同时存在「不砸肥」与「肥 1800–2900」两盆，说明共享市场仍可能有价值，但当前瓶颈是我方达不到那些产能/现金路径 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现；用 TOP10 切片「关闭市场线」 | `OPEN / PORTFOLIO_FROZEN` | 教师能在引擎里达到 dump 规模库存或证明该规模无 oracle gap 之前，不新开 MARKET/OPP 卡 |
 | 路径与调度 | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010 | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN` | 建立含障碍、rank、资源、deadline 的 engine-aligned 小任务图 oracle |
-| 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator | `OPEN / HIGHEST` | 用 production continuation 生成分层状态 atlas，验证 value 是否预测终局 option 排序 |
-| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | P3 lookup 三个 split 均改善 production，端口等价 | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏 | `OPEN` | 先解决 VALUE/OPP 标签质量；不先选 CART、GBDT 或深网 |
-| 评测外部有效性 | `EVAL-01` | 双座位 cluster、Wilson、CVaR、封印 holdout 已形成工具链 | 旧弱锚点饱和、own cash、退化 scripted matrix、短期 public score | `OPEN / CROSS-CUTTING` | 解释本地 24W/0L 与线上有限增益之间的分布差异 |
+| 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator；把线上 1s/6.5GiB 当作教师停止条件 | `OPEN / HIGHEST` | `unbounded-offline` 计划编译器 + 引擎反事实，目标打赢公开高分层的可执行对照；高分层只做 Observe 网格 |
+| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | P3 lookup 三个 split 均改善 production，端口等价 | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏、**把高分层当教师** | `OPEN` | 教师必须强于高分 frontier；高分层只做搜索剪枝。不先选 CART、GBDT 或深网 |
+| 评测外部有效性 | `EVAL-01` | 双座位 cluster、Wilson、CVaR、封印 holdout；`55604954` 全窗口 19W/18L 显示败局主要是对手 SELL/现金更强，我方板面几乎相同 | 8 场 dump 便利样本、只留败局、弱锚点饱和、短期 public score、用 land2 day-6 签名冒充榜首 oracle | `OPEN / CROSS-CUTTING` | 高分层是剪枝/状态网格，不是蒸馏标签；不得用混合场 19/18 当强手层 Wilson |
 
 ## 3. 关键路线结论
 
@@ -57,6 +58,20 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 证据由 `archive/win/foundation-oracles-v1` 固定于 `580fb62`。不整体合入其约 29k 行结果；后续只选择性移植可复现工具、微测和摘要。
 
+### 3.5 高分层是剪枝先验，不是教师
+
+蒸馏学生的闭环上限被教师钉住：以高分层行为当标签，压缩后只会「法乎其中得其下」。高分层 replay 仍有用，但只进入 `MODELING.md` §2.3 的 Observe/Infer 网格与剪枝，不是 Synthesize 的教师。教师搜索预算为 `unbounded-offline`；`actTimeout`/overage/线上 RAM 只约束蒸馏学生。`CARD-TOP-TIER-TEACHER` 把 yarn14 上的 land-reserve/草莓序捆绑当成「榜首教师」，规格错误；smoke `19000–19003` 对冻结 yarn14 为 3W/1L、mean +4270、`INCONCLUSIVE`，land2 中位仍为 day 8。P5 否定的是 heuristic terminal，不否定引擎 rollout / CP-SAT / DP 教师家族。打赢冻结 replay 轨迹仍不是打赢 tetsuya 线上策略。
+
+TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，不是因果、不能当 `behavior_label`：
+
+1. **tetsuya**：land2 day 7、购地现金中位 ~2127、day6 畜 8 / 作物格 13 / 现金 ~831、集中卖约 day 13；小麦+草莓为主，肥料件数 ~266。
+2. **高通量肥料盆**（カワシギ、peikopon、Gekkotron、Galaxantic、Ueddy、Celiksoy）：land2 day 6、购地现金紧（~200–670）、day6 畜 6 / 作物格 19、集中卖 day 10；肥料 1800–2900，小麦也高。
+3. **中小麦、不砸肥**（ReCurSiON、Tschinkel、Timbs）：land2 day 6，肥料规模接近 tetsuya，小麦介于两盆之间。
+
+`day6 hands=0` 与 `hire≈277` 是计量缺陷（obs 未必带齐 crew；HIRE 是下单次数），不是「顶尖零雇工」。这三条盆**支持剪枝网格**（土地日 6/7、现金宽/紧、day6 畜 6/8、作物格 13/19、卖窗 10/13、肥 ~250 vs ~2000），**不支持**把 `strategy.json` 当大规模过夜搜索、也不支持克隆任一盆来打赢公开榜第一。yarn14 对 8 条 tetsuya 开环 **2W/6L mean −17438**；同网格旋钮未超过 yarn14。砸盘/对手建模没有被证伪：tetsuya 盆几乎不砸肥仍居该窗第一，只说明**当前 900 带缺的是能走进这些包络的资本/日程教师**，不是先做更好的 front-run 表。`MARKET-01`/`OPP-01` 组合冻结，直到教师在引擎里达到 dump 规模或证伪该规模。
+
+过夜空转的原因是卡片在前提不成立时整卡停止，而不是机器算力不够。本卡**尚无**可排队的引擎编译器作业；禁止用旋钮笛卡尔积填夜。一旦编译器可断点，墙钟按预期约两倍留量，失败后接下一条已预注册作业。
+
 ## 4. 当前研究卡片
 
 卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。
@@ -69,12 +84,119 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
+**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `RUNNING`。** 禁止打包。蒸馏未授权。
+
+Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
+
+### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
+
+- **状态**：`RUNNING`（Observe/Infer 已入库；Explain 仅 partial；Synthesize 编译器未交付。json 旋钮搜未过 tetsuya 开环；禁止过夜旋钮搜）
+- **证据（Observe 2026-08-19T01:21:25Z）**：CLI TOP10 各 8 场最近公开局。三条结果盆见 §3.5。tetsuya 该窗 8/8、カワシギ 0/8 是近窗采样，不是 BT。yarn14 对 tetsuya 开环 8 局 **2W/6L mean −17438**。strategy.json 网格（land_day7/min_herd4/max_paid3）未超过 yarn14。禁止把开环 2/8 写成击败 leaderboard leader。产物：`.wt_oracle_frontier/src/agent/experiments/results/oracle_above_frontier/`（`observe_multislice.json`、`infer_grid.json`）。
+- **class**：`PRODUCTION_CANDIDATE`（教师未过 Falsify 前禁止蒸馏与上传）
+- **submission_capable**：`yes`（当前视为 `no`，直到 Falsify 过门）
+- **distance_to_upload**：`BLOCKED` 直到 Observe → Infer → Explain → Synthesize → Falsify 全过；其后仍须 DISTILL 学生过 `online-budget` 与 `EVAL-01`。本阶段不上传。
+- **Problem**：`VALUE-01`、`DISTILL-01`、`EVAL-01`。协议真源 `MODELING.md` §2.3、§5.1、§8.4、§8.5、附录 D.1。
+- **首问**：在不施加 `actTimeout`、overage 或线上 RAM 的前提下，如何让离线教师打赢当前公开高分层的可执行对照。模型内收益、900 带旋钮、imitation fidelity、蒸馏时限一律后置。
+- **假设**：`unbounded-offline` 计划编译器（CP-SAT/MILP/日界 DP/时间扩展网络 + 官方引擎反事实，production continuation 永在候选集）能产生独立 oracle gap；高分层全窗口事件只生成 option 网格与剪枝先验（Observe/Infer），不得作为 `behavior_label`。
+- **分阶段（禁止跨级）**：
+  1. **Observe**：同步当前 CLI **TOP 10** 的公开 replay（每队含胜局与败局，禁止只留败局或只看第一名）。用 `tools/phase_profile.py` 提取 land/herd/crew/SELL/作物事件。现 `replay_catalog/references/top-live.json` 仍以 2026-08-13 カワシギ 为主、缺 tetsuya，必须先补。开环相关只生成候选，不是教师。
+  2. **Infer**：由变点提出有限 option 网格（土地日、herd、crop cap、hand、卖窗），含独立 exploration 格（少动物高作物、不同扩地日、四象限）。七段阶段名只是假设。
+  3. **Explain**：每条网格边用引擎/账本解释，否则标 `empirical_hypothesis`，不得进 Synthesize。
+  4. **Synthesize**：在冻结网格上跑 `unbounded-offline` 教师。打分必须是引擎 rollout 或引擎差分，禁止 P5 terminal、禁止 BC。必须可断点。RSS/时限不是停止条件。新分支 `exp/win/oracle-above-frontier` 从当时最新 `origin/main` 起；禁止在 `exp/win/top-tier-teacher` 续做。
+  5. **Falsify**：双座位 paired。0 crash/illegal。主压力：冻结高分层 replay-agent 电池（必要负例：打不赢轨迹则教师弱；打赢轨迹仍不得写成击败其线上策略）。次对照：冻结 yarn14，只证明离开 900 带近亲。晋级「frontier oracle gap」需要教师对 replay-top 电池 **非 WORSE** 且 mean margin `>0`，并在独立 seed 上对 yarn14 非 WORSE；仍须写明「非 live tetsuya 策略」。胜率提升与绝对余额分开报。
+- **输入/输出**：Observe 输出事件目录；Infer/Explain 输出带 provenance 的 option 网格；Synthesize 输出离线 `agent()` 教师；Falsify 输出 paired JSON。
+- **代码范围**：`tools/` 离线编译器与评测；教师 dist 不得改 `main` production 默认。
+- **数据边界**：Observe 用 catalog/API，不消耗闭环 seed。Synthesize/Falsify 未读 `19100–19199`。禁止复用 `13000/14700/16600/17000/18000/19000–19003`。`19004–19099` 仍封印。
+- **正确性 oracle**：引擎 pin 与仓库现行 hash 一致；教师相对 production 的 unique 是搜索出的计划，不是手拧 cap；网格文件哈希进入结果。
+- **主指标**：paired W/D/L 与 mean game-margin vs replay-top 电池与 vs yarn14。Wilson 不单独晋级。
+- **通过线**：Observe 未交付则不得 Infer。Explain 未冻结则不得 Synthesize。Falsify 未过则不得蒸馏。蒸馏前再开学生门：学生必须 `online-budget` 且 holdout 相对 yarn14 `STRICTLY_BETTER`，且不得把高分层当标签。
+- **上传门**：学生 Falsify 通过之前永不 package。yarn14 2h 窗与公开分不构成本卡上传理由。
+- **预算**：Observe/Infer/Explain 为目录与账本，无对局矩阵。Synthesize/Falsify 为 `unbounded-offline`；workers 可升，断点续跑；不以 RSS 75% 作为教师失败。学生阶段才恢复 `online-budget`。当前**不具备**大规模过夜搜索：Explain 未冻结、无引擎打分编译器。有编译器后墙钟按预期约两倍留量并预注册失败后继作业。
+- **停止条件**：跨级、把高分层当教师、用 P5 terminal 打分、用线上时限裁剪教师、crash、或把打赢 replay 轨迹写成击败 live leader。
+- **交付**：本卡一个 campaign；Observe 产物必须先入库再授权下一阶段。
+- **禁止**：CART/GBDT 先于教师；opening_book 当教师；再拧 melon/yarn 后上传。
+
+### CARD-TOP-TIER-TEACHER Closed-loop top-skeleton teacher vs live 900-band
+
+- **状态**：`DECIDED_REJECT`（规格错误：把高分层骨架当教师；smoke 亦未过板面门）。分支 `exp/win/top-tier-teacher`，工作区 `.wt_top_tier_teacher`。不得续做、不得 validation/holdout、不得蒸馏、不得打包。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: rejected`
+- **证据**：`.wt_top_tier_teacher/src/agent/experiments/results/top_tier_teacher/summary_smoke.json`。seeds `19000–19003` vs 冻结 yarn14：3W/1L，mean paired margin **+4270**，`INCONCLUSIVE`（非 WORSE）；land2 四 cluster 均为 day **8**，`n_le6=0`。`sell_mean=0` 视为计量缺陷，不作结论。
+- **Problem**：`ECON-01`、`VALUE-01`、`DISTILL-01`、`EVAL-01`。
+- **拒绝原因**：即使后来把 land2 调到 day 6，教师仍至多是高分层的有损仿制品，压缩后低于 frontier。smoke 还表明「只改 reserve+草莓序」并不能把 yarn14 体推到教师 day-6 节奏；day 8 仍被 `first_land_min_herd` 与现金路径钉住。`19004–19099` 未读，保持封印（`19000–19003` 已污染，下卡不得复用）。
+- **对照**：冻结 yarn14。
+- **禁止**：在本分支改搜索教师；把 3/4 vs yarn14 写成榜首 oracle gap。
+
+### CARD-YARN-HERD14 Cap yarn-branch herd 18→14 vs live dump
+
+- **状态**：`DECIDED_ACCEPT`（已上传 `55611330`；公开审未过 melon12/dump；未合入 `main`）。分支 `exp/win/yarn-herd14`，工作区 `.wt_yarn_herd14`。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：`0`；已上传。公开窗已过：CLI **886.2**，catalog 35 公开 **19W/16L**，land2 仍 day 8/9。不构成下一 challenger。
+- **证据**：`.wt_yarn_herd14/src/agent/experiments/results/yarn_herd14/summary_{smoke,validation,holdout}.json`。holdout vs dump **15/16** SB mean **+5627**；CVaR10 52388≥44215。canonical `32e9224c…`，fingerprint `9944b577…`。`main` 的 `yarn_branch_animals` 仍为 18。公开 catalog `replay_catalog/submissions/55611330.json`。
+- **Problem**：`ECON-01`、`EVAL-01`。
+- **假设**：混合场 19/18 不能用 dump 三场 day-8 单象限板解释。`55604954` 全窗口我方 37 场均 `max_quadrants=3`、land2 仅 day 8/9；我方 SELL mean 胜 110.4 / 负 106.2，峰值畜 16.8 / 17.2。败局对手终局现金 mean 108489、SELL 375.7、峰值畜 13.7；胜局对手 78686 / 221.3 / 13.8。`replay_catalog/references/top-live.json` 中カワシギ样本 land2 day 6、峰值畜 14、SELL 441。生产缺口是中后盘 yarn 支线把畜推到 18、挤占周转，而不是再叠 opening_book / 2c2s / staged-bind 捆绑。
+- **唯一变化**：在冻结 melon12 包（P3-port + always dump_shed + `melon_early_cap=12`，即 `55604954` 本体）上，仅将 `staged_cap2.yarn_branch_animals` 18→14。不改 `first_land_day`、现金 reserve、`plant_priority` 接线、`opening_book`、herd freeze-until-land。
+- **对照**：主对照冻结 `55599729`（当前 live dump）。次对照冻结 `55604954` 本体（证明 14 相对 18 有配对增益）。禁止只打 `main` production（无 overlay、melon 15）。
+- **输入/输出**：日界 `YARN_STORE` 支线畜目标 14；输出可执行 `animal_target` 与 schema-valid 动作。
+- **代码范围**：`src/agent/params/strategy.json` 的 `yarn_branch_animals`（及实验覆盖）；新分支 `exp/win/yarn-herd14` 从最新 `origin/main` 起，再移植 melon12 冻结本体。不得在已决的 `exp/win/melon12-prereg` / `overlay-window` / `ledger-herd` 上续做。
+- **数据边界**：未读 seed `18000–18035`；smoke 4、val 16、holdout 16；双座位 cluster。禁止复用 `14700`、`16600`、`17000`、`13000` 块。
+- **正确性 oracle**：0 crash/illegal；无 `YARN_STORE` 的 cow 支线保持 `cow_branch_animals=14`；候选相对 melon12 冻结包的 unique 仅为该整数。
+- **主指标**：双座位 paired W/D/L 与 mean game-margin vs `55599729`；兼报 vs `55604954`。Wilson 不得单独晋级。
+- **通过线**：smoke vs dump 4 cluster 非 `WORSE` 且 0 crash 才读 validation。validation vs dump `>=13/16` 且 mean margin `>0` 才读 holdout。holdout 同门且 CVaR10 终局现金不低于 dump 对照。任一对 `55604954` 本体为 `WORSE` 则 `INCONCLUSIVE`，不上传。不得用公开 19/18 或 8 场 dump 样本当本卡门。
+- **预算**：每 split 最多按 prereg 固定矩阵（16 seed × 2 seat × 对照数）；p99 与 overage 不超过现行 production 门；RSS 75% 停扩。
+- **停止条件**：smoke `WORSE`、validation 不足 13/16、holdout 回退、非法动作、或发现实现不是唯一变化。
+- **交付**：一个 `experiment(...)` 含 prereg+实现+结果+decision；更新本卡与 `EXPERIMENT_HISTORY.md`。通过才考虑 release/package；不自动上传。
+- **禁止**：CART/GBDT；只下载/只分析败局当门；把 LEDGER-HERD（开局冻 1c4s）或 STAGED-BIND 捆绑当作本卡；在本分支再改 land cash / plant_priority。
+- **与三把锁的关系**：dump 便利样本的「day-8 单象限」已被 melon12 全窗口证伪。仍可能相关的是畜群占格（本卡）以及 `buy_land_target>1` 才消费草莓 `plant_priority`（本卡不做，失败后再单独立项）。现金 reserve 导致 land2 晚于教师 day 6 是第三条候选，同样必须单独卡、未读 seed。
+
+### CARD-LIVE-TEACHER-DISTILL Engine teacher vs live dump
+
+- **状态**：`DECIDED_REJECT`。分支 `exp/win/live-teacher-distill`，`.wt_live_teacher`。Smoke `17000–17003` vs `55599729`：8 局 4 cluster **0W/4L**，mean cluster margin **−3368**，0 crash。标签 56 次：`force_sell` 30 / `prod` 26。Train/val/holdout 未读。
+- **class**：`DIAGNOSTIC`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: no oracle gap vs live dump; student forbidden`
+- **Problem**：`VALUE-01`、`DISTILL-01`、`EVAL-01`。
+- **禁止**：用这批标签拟合表/CART/GBDT；在同 seed 上调宏重跑。
+
+### CARD-MELON12-PREREG Dedicated melon_early_cap=12 vs 55599729
+
+- **状态**：`DECIDED_ACCEPT`（已上传，未合入 `main`）。隔离分支 `exp/win/melon12-prereg`，工作区 `.wt_melon12_prereg`。把 dump-gate 的 POSTHOC 瓜 12 重新预注册到未读 seed `16600–16635`。候选冻结包 P3-port + overlay + cap 12。未叠 staged-bind、未冻 5 头、未开 `opening_book`。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：`0`；已上传 `55604954`。CLI ~23:19 UTC publicScore **903.4**；catalog 37 public **19W/18L**。
+- **Problem**：`ECON-01`、`EVAL-01`。
+- **唯一变化**：`melon_early_cap` 15→12。
+- **证据**：`.wt_melon12_prereg/src/agent/experiments/results/melon12_prereg/summary_{smoke,validation,holdout}.json`；decision `decision.json`。holdout vs `55599729` 14/16 mean +4752。
+- **禁止**：把分钟级 publicScore 当轮换理由；在本分支再叠 bind/herd/2c2s。
+
+### CARD-EVAL-PUBLIC-WL Public episode W/L vs local self-family gates
+
+- **状态**：`DECIDED`。隔离分支 `exp/win/eval-public`，工作区 `.wt_eval_public`。Listing：`55599729` 14 public + 1 validation（自对弈，座位无法消歧）。Replay 样本 8 场公开：5W/3L，mean margin +17902，但败局对 `MinerUNLEASHED` (−8160)、`nattapon nakakong` (−8322)、`hxaxd` (−538）。弱手 blowout（如 `Lady and tech` +70361）抬高均值。假设得到支持：本地自家族门看不到这些对手。不晋级、不上传。
+- **class**：`DIAGNOSTIC`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: diagnostic has no upload path`
+- **Problem**：`EVAL-01`。
+- **证据**：`src/agent/experiments/results/eval_public/{episode_listings.json,replay_sample_wl.json,decision.json}`。
+- **禁止**：用该 8 场样本给 melon12 晋级或估计公开胜率；原始 replay 进 Git。后续公开诊断必须用 API 全窗口再按高分层，不得再抽便利 8 场。
+
+### CARD-DUMP-GATE Delay dump vs 55599729
+
+- **状态**：`DECIDED_REJECT_PROMOTION`（预注册 DELAY12/FLOOR 失败或无效；POSTHOC melon12 不得作为本卡上传授权）。Melon12 已由 `CARD-MELON12-PREREG` 独立完成。`DUMP-STRAW-FIRST-001` validation 14/16 但 holdout 未读，不得在本卡续跑。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：`BLOCKED: card decided; straw-first would need a new branch and unused seeds`
+- **Problem**：`MARKET-01`、`EVAL-01`。
+- **证据**：`.wt_dump_gate/src/agent/experiments/results/dump_gate/{probe_ledger.json,decision.json}`。
+- **禁止**：2h 窗未到不上传；把 POSTHOC holdout 当预注册晋级；把 `55599729` 早期低分当锁定上限。
+
 ### CARD-OVERLAY-FORCESELL Always dump_shed from day 8
 
 - **状态**：`DECIDED_ACCEPT`（已上传，未合入 `main`）。分支 `exp/win/overlay-window`，工作区 `.wt_overlay_window`。窗口化 overlay 与二次 sanitize 相对 sticky 为 `WORSE` 或行为恒等。Always `force_sell` 通过 smoke/validation/holdout。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`
-- **distance_to_upload**：`0`；已上传 `55599729`。公开收敛窗口未到。
+- **distance_to_upload**：`0`；已上传 `55599729`。CLI ~23:19 UTC **906.7**（16:32 UTC 快照 874.7）。仍在 latest-2。
 - **Problem**：`MARKET-01`、`DISTILL-01`、`EVAL-01`。
 - **唯一变化**：P3-port 本体上，day≥8 每回合 dump_shed，替代 15-bucket lookup + sticky 锁定。
 - **证据**：`exp/win/overlay-window` @ `9d58eee`；`src/agent/experiments/results/overlay_window/summary_{smoke,validation,holdout}_forcesell.json`。
@@ -82,7 +204,7 @@ P5 完成 micro、4-seed probe 和 4-seed calibration，未运行 720 train，�
 
 ### CARD-VALUE-02 Production-State Value Atlas
 
-- **状态**：`RUNNING`。隔离分支 `exp/win/value-atlas-prod`，工作区 `.wt_card_value_02`。Runner：`tools/card_value_02_atlas.py`。Smoke 8 状态（seed `13000`，days `5/11/18/25`，sources production+P3）：fork 等价通过；每层 ≥6 个 action-hash distinct option；0 crash。必须用 Kaggle `__get_shared_state` 观测，直接读 `env.state[i].observation` 会让座位 1 近乎 PASS。可观测 shed-MTM evaluator 的分层 Spearman 约 0 且 mid/liquidation 为负；labeled cash-only 与 game-margin 高度相关（~0.97）。**未进 validation、未读 holdout、未改生产、未上传**。不得把 smoke 称为 teacher 成功。证据 `exp/win/value-atlas-prod` @ `031dfc2`；`src/agent/experiments/results/card_value_02/smoke.json`。本卡 `submission_capable: no`，不能由 smoke 上传。
+- **状态**：`DECIDED_REJECT`。隔离分支 `exp/win/value-atlas-prod` @ `031dfc2`。Smoke 8 状态已证明可观测 shed-MTM evaluator 无排序力（分层 Spearman 约 0，mid/liquidation 为负）；cash-only 与 game-margin ~0.97 只说明固定对手时 margin≈own cash，不是 teacher。按停止条件不扩到 2,000 状态、不读 holdout、不蒸馏。fork 与 shared-state 观测事实保留给后续 VALUE 卡。
 - **class**：`DIAGNOSTIC`
 - **submission_capable**：`no`
 - **distance_to_upload**：`BLOCKED: observable evaluator must first show a preregistered oracle gap; a later production card must still synthesize and close-loop gate a consumer`

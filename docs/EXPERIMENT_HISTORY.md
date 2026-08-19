@@ -9,6 +9,26 @@
 > 当前决策与下一步只看 `RESEARCH.md`；实施契约只看 `BLUEPRINT.md`；本文不得作为线上晋级授权。
 > 2026-08-14 迁移时保留原 §15/§16 编号，便于旧代码注释、提交记录和 Git 历史继续定位。
 
+## 2026-08-19 YARN-HERD14-001 uploaded 55611330
+
+- 假设：冻结 melon12 上 `yarn_branch_animals` 18→14 相对 live dump 过 smoke/val/holdout。
+- 结果：smoke 4/4 SB；val dump 13/16 SB mean +5207；holdout dump **15/16** SB mean +5627，CVaR10 52388≥44215；vs melon12 INCONCLUSIVE 非 WORSE。0 crash。canonical `32e9224c…`。
+- 决策：`DECIDED_ACCEPT`；上传 `55611330` 于 `2026-08-19 00:42:37` UTC。`main` 未改。公开窗 CLI **886.2**，35 公开 19W/16L，低于 melon12/dump；不轮换。
+
+## 2026-08-19 YARN-HERD14-001 validation pass holdout sealed
+
+- 假设：冻结 melon12 本体上 `yarn_branch_animals` 18→14，相对 live dump `55599729` 在未读 seed 上非 WORSE，且 validation ≥13/16 且 mean margin>0；相对 melon12 本体不得 WORSE。
+- 实现：`exp/win/yarn-herd14` / `.wt_yarn_herd14`；候选 dist `yarn-herd14-on` 仅改该整数；不改 `main`。
+- 结果：smoke `18000–18003` vs dump 4/4 SB mean +7662。validation `18004–18019` vs dump 13/16 SB mean +5207；vs melon12 5W/7D/4L INCONCLUSIVE mean +185。0 crash。holdout 未读。
+- 决策：本轮停在 validation；holdout/打包/上传须另授权。本条不授权合入 `main`。
+
+## 2026-08-18 MELON12-PREREG-001 uploaded 55604954
+
+- 假设：在冻结 `55599729`（P3-port + day≥8 dump_shed）上把 `melon_early_cap` 15→12，能在未读 seed 上对 production、incumbent 与 live control 达到 `STRICTLY_BETTER`。
+- 实现：专用分支 `exp/win/melon12-prereg`；候选即冻结 `.wt_dump_gate/dist/dump-melon12`；不叠 staged-bind、herd freeze、`opening_book`。
+- 结果：smoke `16600–16603` vs forcesell `INCONCLUSIVE` 2/4 mean +505（非 WORSE）。validation `16604–16619`：production 16/16、incumbent 13/16、forcesell 12/16 均为 `STRICTLY_BETTER`。holdout `16620–16635`：16/16、14/16、14/16，forcesell mean +4752。0 crash。canonical `6d78b4ef…`，fingerprint `96efa724…`（对照 forcesell `6b2e1810…`）。
+- 决策：`DECIDED_ACCEPT`；上传 `55604954` 于 `2026-08-18 16:32:14` UTC。`main` 生产默认未改。墙钟等到 `18:32` UTC 后再看公开场。本条不授权再叠开局 knobs。
+
 ## 2026-08-17 P3 lookup、P5 daily beam 与 foundation oracles
 
 - `CHAMP-P3-CONFIRM`：`sub/2026-08-17-p3-lookup-55575319` -> `2c6ea81`。15-bucket overlay 在 confirm/validation/holdout 三块均相对 production `8W/0L`，mean paired margin 约 `+6437/+6209/+7378`，CVaR 门通过，0 crash；上传为 `55575319`。长期 publicScore 约 `941.5`，显示有限线上改善而非本地 24W/0L 所暗示的架构阶跃。该 port 未合入 `main`。

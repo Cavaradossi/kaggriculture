@@ -6,7 +6,9 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
-| 2026-08-18 | `55599729` | `ART-OVERLAY-FORCESELL` | challenger | 未打 tag；`exp/win/overlay-window`；P3-port body + always `force_sell` | 独立包，canonical `6a91bd72…` | 上传 `11:24:56` UTC = `19:24` 北京；CLI `PENDING`；墙钟至少等到 `13:24` UTC / `21:24` 北京 | `WAITING` |
+| 2026-08-19 | `55611330` | `ART-YARN-HERD14` | challenger | 未打 tag；`exp/win/yarn-herd14`；melon12 本体 + `yarn_branch_animals` 18→14 | 独立包，canonical `32e9224c…`，fingerprint `9944b577…`（seed 18020 vs pass，day≥12 动作） | 上传 `2026-08-19 00:42:37` UTC。CLI `2026-08-19T03:41:29Z` publicScore **886.2**（COMPLETE）。同刻 melon12 `55604954` **888.4**、dump `55599729` **914.2**。catalog 36 局（1 自对弈）；35 公开 **19W/16L**（0.543）。我方 35 场 `max_quadrants=3`，land2 仅 day 8/9。已出现公开败局，将该分视为实际上限已锁定。禁止按分钟轮换。 | `REVIEWED` / 未过 melon12 或 dump |
+| 2026-08-18 | `55604954` | `ART-MELON12-PREREG` | challenger | 未打 tag；`exp/win/melon12-prereg`；`55599729` 本体 + `melon_early_cap` 15→12 | 独立包，canonical `6d78b4ef…`，fingerprint `96efa724…` | 上传 `16:32:14` UTC；CLI ~23:19 UTC / 8/19 07:19 北京 publicScore **903.4**（COMPLETE）。同刻 dump `55599729` **906.7**，sticky `55594744` **902.9**。latest-2 `{55604954, 55599729}`。额度 `numToday=4` `numAllowedNow=1` `numTotal=27`。catalog `2026-08-18T23:30:06Z`：API 窗口 37 public + 1 validation 自对弈；非自对弈 **19W/18L**（win_rate 0.514）；`listing_complete=false` | `WAITING` / 分数已过 2h |
+| 2026-08-18 | `55599729` | `ART-OVERLAY-FORCESELL` | challenger | 未打 tag；`exp/win/overlay-window`；P3-port body + always `force_sell` | 独立包，canonical `6a91bd72…` | 上传 `11:24:56` UTC；同刻 CLI **906.7**（早先 16:32 UTC 快照 874.7） | `WAITING` |
 | 2026-08-18 | `55594768` | `ART-TOP1-CAP2` | incumbent restore | 未打 tag；源 `6ad08fe`；`exp/win/p3-port` @ `3db76c2` 工作区打包 | same-strategy rebuild | CLI 2026-08-18 ~09:47 UTC / 17:47 北京 publicScore **883.5**（更早快照 891.8）；不作消融 | `RESTORE_ONLY` / `WAITING` |
 | 2026-08-18 | `55594744` | `ART-P3-LOOKUP` | challenger | 未打 tag；`exp/win/p3-port` @ `3db76c2` | 冻结 15-bucket 表端口到当时 production | CLI 2026-08-18 ~11:24 UTC publicScore **902.9**（早先 940.9）；将被 latest-2 新 challenger挤出 | `WAITING` |
 | 2026-08-17 | `55575319` | `ART-P3-LOOKUP` | challenger | `sub/2026-08-17-p3-lookup-55575319`；`2c6ea81` | 独立包，gzip `8c0b1238…` | 曾约 `941.5`；2026-08-18 CLI **889.0**（已挤出 latest-2） | `REVIEWED` |
@@ -48,12 +50,30 @@ Artifact ID / submission IDs / source commit
 
 ## 3. Artifact 复盘
 
+### ART-YARN-HERD14
+
+- **Submissions/source**：`55611330`；`.wt_yarn_herd14` / `exp/win/yarn-herd14`；包 `dist/sub-yarn-herd14.tar.gz`。
+- **唯一变化**：冻结 melon12（`55604954`：P3-port + dump_shed + melon 12）上 `yarn_branch_animals` 18→14。
+- **本地证据**：seeds `18000–18035`。smoke vs dump 4/4 SB mean +7662。validation vs dump 13/16 SB mean +5207；vs melon12 5W/7D/4L INCONCLUSIVE mean +185。holdout vs dump **15/16** SB mean **+5627**；vs melon12 6W/7D/3L INCONCLUSIVE mean +1146；dump 局 CVaR10 现金 52388 ≥ dump 44215。0 crash。pytest 536 passed。package smoke OK。seed-0/220 步指纹与 melon12 相同（yarn 支线未触发）；seed 18020 全程 day≥12 指纹与 dump/melon12 均不同。
+- **线上证据**：上传 `2026-08-19 00:42:37` UTC。CLI `2026-08-19T03:41:29Z` publicScore **886.2** COMPLETE。catalog `replay_catalog/submissions/55611330.json`：35 公开 **19W/16L**，我方 35 场 `max_quadrants=3`，land2 仅 day 8/9。已有公开败局，分视为上限锁定。
+- **风险**：相对 melon12 本体大量平局；公开分低于 melon12 **888.4** 与 dump **914.2**。不得用分钟分轮换。`main` 未改。
+- **结论**：本地对 live dump 过门，公开窗未过 melon12/dump；**不轮换、未合入 `main`**。
+
+### ART-MELON12-PREREG
+
+- **Submissions/source**：`55604954`；`.wt_melon12_prereg` / `exp/win/melon12-prereg`；包 `dist/sub-melon12-prereg.tar.gz`。
+- **唯一变化**：冻结 overlay-forcesell 本体上 `melon_early_cap` 15→12。
+- **本地证据**：专用 seed `16600–16635`；holdout vs production 16/16、incumbent 14/16、`55599729` 14/16 SB，forcesell mean +4752；0 crash。canonical `6d78b4ef…`，fingerprint `96efa724…`。
+- **线上证据**：上传 `2026-08-18 16:32:14` UTC。CLI 约 23:19 UTC publicScore **903.4**；同刻 dump **906.7**、sticky **902.9**。catalog `replay_catalog/submissions/55604954.json`（`captured_at` 23:30 UTC）：37 场公开非自对弈 **19W/18L**，我方 reward mean 95466 / 对手 93185；API 窗口未宣称完整。18 场败局各对一名不同对手；margin 最差四场为 `vijaikm` −56479、`siman & bowwowforeach` −53447、`cjen07` −52013、`sky233` −40597。本窗口未抽到公开榜第一（カワシギ）。37 场我方 `max_quadrants=3`，第二象限解锁日 8（31）或 9（6），第三象限均在 day 12。本地打赢 dump 没有变成公开分领先 dump。
+- **风险**：不得沿用 dump 的 8 场便利样本，也不得把 dump 三场败局的 day-8 单象限板当成 melon12 的典型公开败局。本窗口仍是混合场，不是对强手层的 Wilson 估计。
+- **结论**：有限场上扰动，与当期启发式带重叠；**未合入 `main`**。
+
 ### ART-OVERLAY-FORCESELL
 
 - **Submissions/source**：`55599729`；工作区 `.wt_overlay_window` / `exp/win/overlay-window`；包 `dist/sub-overlay-forcesell.tar.gz`。
 - **唯一变化**：在冻结 P3-port 本体上，day≥8 每回合固定 `force_sell`（dump_shed），不再用 15-bucket lookup，也不把 day 8–14 的选项粘到终局以外的“表驱动”选择。
 - **本地证据**：smoke seeds `14700–14703` 对 production/sticky `4/4` `STRICTLY_BETTER`。validation `14704–14719` 与 holdout `14720–14735` 各 96 局：对 production / incumbent / sticky 均为 `16/16`，0 crash/illegal；holdout mean paired margin 约 `+5732 / +10737 / +2424`。窗口化 overlay 与二次 sanitize 未过 sticky 门。
-- **线上证据**：上传 `2026-08-18 11:24:56` UTC；当时 latest-2 `{55594744=902.9, 55594768=883.5}`；额度 `numToday=3` `numAllowedNow=2`。`PENDING`，未当收敛。
+- **线上证据**：上传 `2026-08-18 11:24:56` UTC。CLI ~23:19 UTC publicScore **906.7**（16:32 UTC 快照曾 874.7）。仍在 latest-2。不得用 `CARD-EVAL-PUBLIC-WL` 的 8 场便利样本当该包胜率。
 - **风险**：本地 16/16 对 sticky 仍可能是场强/种子块特异；未合入 `main`。
 - **结论**：相对线上 lookup/sticky lineage 的唯一行为 challenger；公开分需 ≥2 小时与足够对局后再判断。
 

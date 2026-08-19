@@ -8,7 +8,6 @@ import datetime as dt
 import io
 import json
 import os
-import shutil
 import subprocess
 import sys
 
@@ -17,19 +16,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from tools.kaggle_cli import kaggle_env, kaggle_executable  # noqa: E402
 from tools.replay_catalog import manifest, write_manifest  # noqa: E402
 from tools.replay_io import ReplayError  # noqa: E402
 from tools.replay_budget import budget_ok  # noqa: E402
-
-
-def kaggle_executable():
-    local = os.path.join(ROOT, ".venv", "bin", "kaggle")
-    if os.path.isfile(local):
-        return local
-    found = shutil.which("kaggle")
-    if not found:
-        raise FileNotFoundError("kaggle CLI not found; install it in .venv or PATH")
-    return found
 
 
 def run_cli(*args, attempts=4, base_backoff=1.5, max_backoff=20.0):
@@ -48,6 +38,7 @@ def run_cli(*args, attempts=4, base_backoff=1.5, max_backoff=20.0):
             result = subprocess.run(
                 [kaggle_executable(), *map(str, args)], cwd=ROOT,
                 text=True, capture_output=True, check=True,
+                env=kaggle_env(),
             )
             return result.stdout
         except subprocess.CalledProcessError as exc:  # noqa: PERF401 - need exc
