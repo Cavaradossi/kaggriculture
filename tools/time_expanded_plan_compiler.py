@@ -341,28 +341,33 @@ def run_engine_plan(
     env = make("kaggriculture", configuration={"seed": int(seed)})
     env.reset()
     opp = opponent_factory()
-    lookup = _plan_lookup(plan)
-    key = "terminal"
-    steps = 0
-    while not env.done:
-        if max_steps is not None and steps >= int(max_steps):
-            break
-        obs0, obs1 = _obs_pair(env)
-        teacher_obs = obs0 if candidate_first else obs1
-        day, hour = _day_hour(teacher_obs)
-        if state_key_day is not None and key == "terminal" and day >= int(state_key_day) and hour == 0:
-            key = observation_state_key(teacher_obs, 0 if candidate_first else 1)
-        option = lookup.get(day, PRODUCTION_CONTINUATION)
-        intent = _intent_by_name(option)
-        cfg = env.configuration
-        if candidate_first:
-            a0 = act_with_intent(obs0, cfg, intent, player=0)
-            a1 = opp(obs1, cfg)
-        else:
-            a0 = opp(obs0, cfg)
-            a1 = act_with_intent(obs1, cfg, intent, player=1)
-        env.step([_copy_action(a0), _copy_action(a1)])
-        steps += 1
+    try:
+        lookup = _plan_lookup(plan)
+        key = "terminal"
+        steps = 0
+        while not env.done:
+            if max_steps is not None and steps >= int(max_steps):
+                break
+            obs0, obs1 = _obs_pair(env)
+            teacher_obs = obs0 if candidate_first else obs1
+            day, hour = _day_hour(teacher_obs)
+            if state_key_day is not None and key == "terminal" and day >= int(state_key_day) and hour == 0:
+                key = observation_state_key(teacher_obs, 0 if candidate_first else 1)
+            option = lookup.get(day, PRODUCTION_CONTINUATION)
+            intent = _intent_by_name(option)
+            cfg = env.configuration
+            if candidate_first:
+                a0 = act_with_intent(obs0, cfg, intent, player=0)
+                a1 = opp(obs1, cfg)
+            else:
+                a0 = opp(obs0, cfg)
+                a1 = act_with_intent(obs1, cfg, intent, player=1)
+            env.step([_copy_action(a0), _copy_action(a1)])
+            steps += 1
+    finally:
+        close = getattr(opp, "close", None)
+        if callable(close):
+            close()
     rewards = terminal_rewards(env)
     seat = 0 if candidate_first else 1
     status = str(env.state[seat].status)
