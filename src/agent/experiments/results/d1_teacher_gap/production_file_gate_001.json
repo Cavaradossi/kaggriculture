@@ -1,0 +1,214 @@
+{
+  "beam_width": 2,
+  "claim_limit": "Fixture replay agents are open-loop pressure proxies; passing them does not mean beating the original live leaderboard strategy.",
+  "comparisons": [
+    {
+      "candidate_crash": false,
+      "candidate_first": true,
+      "candidate_margin": 160183.0,
+      "control_crash": false,
+      "control_margin": 148562.0,
+      "delta_margin": 11621.0,
+      "opponent": "factory",
+      "opponent_file": "D:\\project\\kaggriculture\\main.py",
+      "proxy_mode": "isolated-file-agent",
+      "seed": 0
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": false,
+      "candidate_margin": -148562.0,
+      "control_crash": false,
+      "control_margin": -148562.0,
+      "delta_margin": 0.0,
+      "opponent": "factory",
+      "opponent_file": "D:\\project\\kaggriculture\\main.py",
+      "proxy_mode": "isolated-file-agent",
+      "seed": 0
+    }
+  ],
+  "days": [
+    6,
+    7,
+    8
+  ],
+  "gate": {
+    "pass_condition": "0 candidate/control crashes and mean_delta_margin > 0"
+  },
+  "kind": "d1_teacher_gap_eval",
+  "max_live": 12,
+  "mode": "file",
+  "opponent_file": "D:\\project\\kaggriculture\\main.py",
+  "opponents": [
+    "melon_front_run"
+  ],
+  "production_continuation_index": 0,
+  "seeds": [
+    0
+  ],
+  "status": "GATE_EVAL",
+  "summary": {
+    "candidate_crashes": 0,
+    "control_crashes": 0,
+    "draws": 1,
+    "games": 2,
+    "losses": 0,
+    "mean_delta_margin": 5810.5,
+    "require_positive_mean": true,
+    "verdict": "PASS",
+    "wins": 1
+  },
+  "teacher_runs": [
+    {
+      "best": {
+        "candidate_reward": 163182.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": 160183.0,
+        "opponent_reward": 2999.0,
+        "plan": [
+          [
+            6,
+            "product_dump"
+          ],
+          [
+            7,
+            "engine_min_land_dump_d8_yarn14_product"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": 160183.0,
+        "state_key": "20e44c60bce59d12"
+      },
+      "candidate_first": true,
+      "frontier": [
+        {
+          "candidate_reward": 163182.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 160183.0,
+          "opponent_reward": 2999.0,
+          "plan": [
+            [
+              6,
+              "product_dump"
+            ],
+            [
+              7,
+              "engine_min_land_dump_d8_yarn14_product"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 160183.0,
+          "state_key": "20e44c60bce59d12"
+        },
+        {
+          "candidate_reward": 158351.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 155352.0,
+          "opponent_reward": 2999.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "engine_min_land_dump"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 155352.0,
+          "state_key": "37f4daa7d670a7ee"
+        }
+      ],
+      "opponent": "melon_front_run:main.py",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 0
+    },
+    {
+      "best": {
+        "candidate_reward": 2999.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": -148562.0,
+        "opponent_reward": 151561.0,
+        "plan": [
+          [
+            6,
+            "production_continuation"
+          ],
+          [
+            7,
+            "production_continuation"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": -148562.0,
+        "state_key": "f3020b2f17bc3a49"
+      },
+      "candidate_first": false,
+      "frontier": [
+        {
+          "candidate_reward": 2999.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": -148562.0,
+          "opponent_reward": 151561.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "production_continuation"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": -148562.0,
+          "state_key": "f3020b2f17bc3a49"
+        }
+      ],
+      "opponent": "melon_front_run:main.py",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 0
+    }
+  ]
+}

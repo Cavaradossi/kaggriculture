@@ -1,0 +1,1089 @@
+{
+  "beam_width": 2,
+  "claim_limit": "Fixture replay agents are open-loop pressure proxies; passing them does not mean beating the original live leaderboard strategy.",
+  "comparisons": [
+    {
+      "candidate_crash": false,
+      "candidate_first": true,
+      "candidate_margin": 153186.0,
+      "control_crash": false,
+      "control_margin": 147466.0,
+      "delta_margin": 5720.0,
+      "episode_id": "91537595",
+      "opponent": "factory",
+      "proxy_mode": "tracked-frozen-replay-pool",
+      "seed": 1544204358
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": false,
+      "candidate_margin": -114145.0,
+      "control_crash": false,
+      "control_margin": -114145.0,
+      "delta_margin": 0.0,
+      "episode_id": "91537595",
+      "opponent": "factory",
+      "proxy_mode": "tracked-frozen-replay-pool",
+      "seed": 1544204358
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": true,
+      "candidate_margin": 140095.0,
+      "control_crash": false,
+      "control_margin": 130759.0,
+      "delta_margin": 9336.0,
+      "episode_id": "91542164",
+      "opponent": "factory",
+      "proxy_mode": "tracked-frozen-replay-pool",
+      "seed": 1207933164
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": false,
+      "candidate_margin": -87800.0,
+      "control_crash": false,
+      "control_margin": -87800.0,
+      "delta_margin": 0.0,
+      "episode_id": "91542164",
+      "opponent": "factory",
+      "proxy_mode": "tracked-frozen-replay-pool",
+      "seed": 1207933164
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": true,
+      "candidate_margin": 140500.0,
+      "control_crash": false,
+      "control_margin": 124419.0,
+      "delta_margin": 16081.0,
+      "episode_id": "91600096",
+      "opponent": "factory",
+      "proxy_mode": "tracked-frozen-replay-pool",
+      "seed": 2021719427
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": false,
+      "candidate_margin": -181285.0,
+      "control_crash": false,
+      "control_margin": -181285.0,
+      "delta_margin": 0.0,
+      "episode_id": "91600096",
+      "opponent": "factory",
+      "proxy_mode": "tracked-frozen-replay-pool",
+      "seed": 2021719427
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": true,
+      "candidate_margin": 133336.0,
+      "control_crash": false,
+      "control_margin": 133336.0,
+      "delta_margin": 0.0,
+      "episode_id": "91603791",
+      "opponent": "factory",
+      "proxy_mode": "tracked-frozen-replay-pool",
+      "seed": 1686806276
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": false,
+      "candidate_margin": -118940.0,
+      "control_crash": false,
+      "control_margin": -118940.0,
+      "delta_margin": 0.0,
+      "episode_id": "91603791",
+      "opponent": "factory",
+      "proxy_mode": "tracked-frozen-replay-pool",
+      "seed": 1686806276
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": true,
+      "candidate_margin": 151007.0,
+      "control_crash": false,
+      "control_margin": 137194.0,
+      "delta_margin": 13813.0,
+      "episode_id": "91614855",
+      "opponent": "factory",
+      "proxy_mode": "tracked-frozen-replay-pool",
+      "seed": 1417578704
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": false,
+      "candidate_margin": -139769.0,
+      "control_crash": false,
+      "control_margin": -139769.0,
+      "delta_margin": 0.0,
+      "episode_id": "91614855",
+      "opponent": "factory",
+      "proxy_mode": "tracked-frozen-replay-pool",
+      "seed": 1417578704
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": true,
+      "candidate_margin": 157680.0,
+      "control_crash": false,
+      "control_margin": 151863.0,
+      "delta_margin": 5817.0,
+      "episode_id": "91620377",
+      "opponent": "factory",
+      "proxy_mode": "tracked-frozen-replay-pool",
+      "seed": 2117149310
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": false,
+      "candidate_margin": -183659.0,
+      "control_crash": false,
+      "control_margin": -183659.0,
+      "delta_margin": 0.0,
+      "episode_id": "91620377",
+      "opponent": "factory",
+      "proxy_mode": "tracked-frozen-replay-pool",
+      "seed": 2117149310
+    }
+  ],
+  "days": [
+    6,
+    7,
+    8
+  ],
+  "gate": {
+    "pass_condition": "0 candidate/control crashes and mean_delta_margin > 0"
+  },
+  "kind": "d1_teacher_gap_eval",
+  "max_live": 6,
+  "mode": "fixture",
+  "opponent_file": null,
+  "opponents": [
+    "melon_front_run"
+  ],
+  "production_continuation_index": 0,
+  "seeds": [
+    0
+  ],
+  "status": "GATE_EVAL",
+  "summary": {
+    "candidate_crashes": 0,
+    "control_crashes": 0,
+    "draws": 7,
+    "games": 12,
+    "losses": 0,
+    "mean_delta_margin": 4230.583333333333,
+    "require_positive_mean": true,
+    "verdict": "PASS",
+    "wins": 5
+  },
+  "teacher_runs": [
+    {
+      "best": {
+        "candidate_reward": 153186.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": 153186.0,
+        "opponent_reward": 0.0,
+        "plan": [
+          [
+            6,
+            "product_dump"
+          ],
+          [
+            7,
+            "engine_min_land_dump"
+          ],
+          [
+            8,
+            "product_dump"
+          ]
+        ],
+        "score": 153186.0,
+        "state_key": "aa68afe09e755d3f"
+      },
+      "candidate_first": true,
+      "frontier": [
+        {
+          "candidate_reward": 153186.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 153186.0,
+          "opponent_reward": 0.0,
+          "plan": [
+            [
+              6,
+              "product_dump"
+            ],
+            [
+              7,
+              "engine_min_land_dump"
+            ],
+            [
+              8,
+              "product_dump"
+            ]
+          ],
+          "score": 153186.0,
+          "state_key": "aa68afe09e755d3f"
+        },
+        {
+          "candidate_reward": 152894.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 152894.0,
+          "opponent_reward": 0.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "engine_min_land_dump_d8_yarn14_product"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 152894.0,
+          "state_key": "1da8a6bf793a7b7a"
+        }
+      ],
+      "opponent": "fixture:91537595:seat1",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 1544204358
+    },
+    {
+      "best": {
+        "candidate_reward": 2999.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": -114145.0,
+        "opponent_reward": 117144.0,
+        "plan": [
+          [
+            6,
+            "production_continuation"
+          ],
+          [
+            7,
+            "production_continuation"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": -114145.0,
+        "state_key": "c3d30192bdb3f503"
+      },
+      "candidate_first": false,
+      "frontier": [
+        {
+          "candidate_reward": 2999.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": -114145.0,
+          "opponent_reward": 117144.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "production_continuation"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": -114145.0,
+          "state_key": "c3d30192bdb3f503"
+        }
+      ],
+      "opponent": "fixture:91537595:seat0",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 1544204358
+    },
+    {
+      "best": {
+        "candidate_reward": 140095.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": 140095.0,
+        "opponent_reward": 0.0,
+        "plan": [
+          [
+            6,
+            "product_dump"
+          ],
+          [
+            7,
+            "product_dump"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": 140095.0,
+        "state_key": "dceee4f14ed869f3"
+      },
+      "candidate_first": true,
+      "frontier": [
+        {
+          "candidate_reward": 140095.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 140095.0,
+          "opponent_reward": 0.0,
+          "plan": [
+            [
+              6,
+              "product_dump"
+            ],
+            [
+              7,
+              "product_dump"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 140095.0,
+          "state_key": "dceee4f14ed869f3"
+        },
+        {
+          "candidate_reward": 135824.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 135824.0,
+          "opponent_reward": 0.0,
+          "plan": [
+            [
+              6,
+              "product_dump"
+            ],
+            [
+              7,
+              "engine_min_land_dump_d8_yarn14_product"
+            ],
+            [
+              8,
+              "product_dump"
+            ]
+          ],
+          "score": 135824.0,
+          "state_key": "fcaaea1c26995f65"
+        }
+      ],
+      "opponent": "fixture:91542164:seat1",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 1207933164
+    },
+    {
+      "best": {
+        "candidate_reward": 2999.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": -87800.0,
+        "opponent_reward": 90799.0,
+        "plan": [
+          [
+            6,
+            "production_continuation"
+          ],
+          [
+            7,
+            "production_continuation"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": -87800.0,
+        "state_key": "c4a25a84a569f4a7"
+      },
+      "candidate_first": false,
+      "frontier": [
+        {
+          "candidate_reward": 2999.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": -87800.0,
+          "opponent_reward": 90799.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "production_continuation"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": -87800.0,
+          "state_key": "c4a25a84a569f4a7"
+        }
+      ],
+      "opponent": "fixture:91542164:seat0",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 1207933164
+    },
+    {
+      "best": {
+        "candidate_reward": 140500.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": 140500.0,
+        "opponent_reward": 0.0,
+        "plan": [
+          [
+            6,
+            "product_dump"
+          ],
+          [
+            7,
+            "engine_min_land_dump_d8_yarn14_product"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": 140500.0,
+        "state_key": "d2b0abfaff4baf9b"
+      },
+      "candidate_first": true,
+      "frontier": [
+        {
+          "candidate_reward": 140500.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 140500.0,
+          "opponent_reward": 0.0,
+          "plan": [
+            [
+              6,
+              "product_dump"
+            ],
+            [
+              7,
+              "engine_min_land_dump_d8_yarn14_product"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 140500.0,
+          "state_key": "d2b0abfaff4baf9b"
+        },
+        {
+          "candidate_reward": 132931.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 132931.0,
+          "opponent_reward": 0.0,
+          "plan": [
+            [
+              6,
+              "product_dump"
+            ],
+            [
+              7,
+              "product_dump"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 132931.0,
+          "state_key": "60f7f93088ed89a4"
+        }
+      ],
+      "opponent": "fixture:91600096:seat1",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 2021719427
+    },
+    {
+      "best": {
+        "candidate_reward": 2999.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": -181285.0,
+        "opponent_reward": 184284.0,
+        "plan": [
+          [
+            6,
+            "production_continuation"
+          ],
+          [
+            7,
+            "production_continuation"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": -181285.0,
+        "state_key": "c4a25a84a569f4a7"
+      },
+      "candidate_first": false,
+      "frontier": [
+        {
+          "candidate_reward": 2999.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": -181285.0,
+          "opponent_reward": 184284.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "production_continuation"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": -181285.0,
+          "state_key": "c4a25a84a569f4a7"
+        }
+      ],
+      "opponent": "fixture:91600096:seat0",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 2021719427
+    },
+    {
+      "best": {
+        "candidate_reward": 133336.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": 133336.0,
+        "opponent_reward": 0.0,
+        "plan": [
+          [
+            6,
+            "production_continuation"
+          ],
+          [
+            7,
+            "production_continuation"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": 133336.0,
+        "state_key": "08643f567007c8be"
+      },
+      "candidate_first": true,
+      "frontier": [
+        {
+          "candidate_reward": 133336.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 133336.0,
+          "opponent_reward": 0.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "production_continuation"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 133336.0,
+          "state_key": "08643f567007c8be"
+        },
+        {
+          "candidate_reward": 118185.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 118185.0,
+          "opponent_reward": 0.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "production_continuation"
+            ],
+            [
+              8,
+              "engine_min_land_dump_d8"
+            ]
+          ],
+          "score": 118185.0,
+          "state_key": "b6564d564fef7166"
+        }
+      ],
+      "opponent": "fixture:91603791:seat1",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 1686806276
+    },
+    {
+      "best": {
+        "candidate_reward": 2999.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": -118940.0,
+        "opponent_reward": 121939.0,
+        "plan": [
+          [
+            6,
+            "production_continuation"
+          ],
+          [
+            7,
+            "production_continuation"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": -118940.0,
+        "state_key": "c4a25a84a569f4a7"
+      },
+      "candidate_first": false,
+      "frontier": [
+        {
+          "candidate_reward": 2999.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": -118940.0,
+          "opponent_reward": 121939.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "production_continuation"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": -118940.0,
+          "state_key": "c4a25a84a569f4a7"
+        }
+      ],
+      "opponent": "fixture:91603791:seat0",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 1686806276
+    },
+    {
+      "best": {
+        "candidate_reward": 151007.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": 151007.0,
+        "opponent_reward": 0.0,
+        "plan": [
+          [
+            6,
+            "product_dump"
+          ],
+          [
+            7,
+            "engine_min_land_dump_d8_yarn14_product"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": 151007.0,
+        "state_key": "d2b0abfaff4baf9b"
+      },
+      "candidate_first": true,
+      "frontier": [
+        {
+          "candidate_reward": 151007.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 151007.0,
+          "opponent_reward": 0.0,
+          "plan": [
+            [
+              6,
+              "product_dump"
+            ],
+            [
+              7,
+              "engine_min_land_dump_d8_yarn14_product"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 151007.0,
+          "state_key": "d2b0abfaff4baf9b"
+        },
+        {
+          "candidate_reward": 147459.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 147459.0,
+          "opponent_reward": 0.0,
+          "plan": [
+            [
+              6,
+              "product_dump"
+            ],
+            [
+              7,
+              "product_dump"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 147459.0,
+          "state_key": "60f7f93088ed89a4"
+        }
+      ],
+      "opponent": "fixture:91614855:seat1",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 1417578704
+    },
+    {
+      "best": {
+        "candidate_reward": 2999.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": -139769.0,
+        "opponent_reward": 142768.0,
+        "plan": [
+          [
+            6,
+            "production_continuation"
+          ],
+          [
+            7,
+            "production_continuation"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": -139769.0,
+        "state_key": "c3d30192bdb3f503"
+      },
+      "candidate_first": false,
+      "frontier": [
+        {
+          "candidate_reward": 2999.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": -139769.0,
+          "opponent_reward": 142768.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "production_continuation"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": -139769.0,
+          "state_key": "c3d30192bdb3f503"
+        }
+      ],
+      "opponent": "fixture:91614855:seat0",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 1417578704
+    },
+    {
+      "best": {
+        "candidate_reward": 157680.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": 157680.0,
+        "opponent_reward": 0.0,
+        "plan": [
+          [
+            6,
+            "production_continuation"
+          ],
+          [
+            7,
+            "product_dump"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": 157680.0,
+        "state_key": "908fbeb043571fa4"
+      },
+      "candidate_first": true,
+      "frontier": [
+        {
+          "candidate_reward": 157680.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 157680.0,
+          "opponent_reward": 0.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "product_dump"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 157680.0,
+          "state_key": "908fbeb043571fa4"
+        },
+        {
+          "candidate_reward": 157245.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 157245.0,
+          "opponent_reward": 0.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "engine_min_land_dump_d8_yarn14_product"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 157245.0,
+          "state_key": "7eee37b80496eaff"
+        }
+      ],
+      "opponent": "fixture:91620377:seat1",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 2117149310
+    },
+    {
+      "best": {
+        "candidate_reward": 2999.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": -183659.0,
+        "opponent_reward": 186658.0,
+        "plan": [
+          [
+            6,
+            "production_continuation"
+          ],
+          [
+            7,
+            "production_continuation"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": -183659.0,
+        "state_key": "c4a25a84a569f4a7"
+      },
+      "candidate_first": false,
+      "frontier": [
+        {
+          "candidate_reward": 2999.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": -183659.0,
+          "opponent_reward": 186658.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "production_continuation"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": -183659.0,
+          "state_key": "c4a25a84a569f4a7"
+        }
+      ],
+      "opponent": "fixture:91620377:seat0",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 2117149310
+    }
+  ]
+}

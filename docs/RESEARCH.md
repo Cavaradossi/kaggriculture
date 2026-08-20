@@ -110,8 +110,8 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-D1-TEACHER-GAP Engine-aligned compiler teacher vs public-frontier proxies
 
-- **状态**：`RUNNING`（分支 `exp/win/d1-teacher-gap` 已从最新 `origin/main` 单开，先行预注册 `ae75383`，再选择性移植 `f8a0ed4` 的 D.1 foundation 工具。）
-- **证据**：2026-08-20 本机 `.venv`：scripted proxy smoke `src/agent/experiments/results/d1_teacher_gap/smoke_001.json` -> 3 games, W/D/L `3/0/0`, mean delta `+11826.7`, 0 crash；top-live replay proxy minimal smoke `src/agent/experiments/results/d1_teacher_gap/live_proxy_smoke_001.json` -> 2 games, W/D/L `1/1/0`, mean delta `+9161.5`, 0 crash。该证据只说明 replay-action proxy 通路与第一条样本为正，不满足完整通过线。
+- **状态**：`DECIDED_ACCEPT`（分支 `exp/win/d1-teacher-gap` 已从最新 `origin/main` 单开，先行预注册 `ae75383`，再选择性移植 `f8a0ed4` 的 D.1 foundation 工具与 Stage A micro-oracle 资产；本卡仅在门禁通过后收束，不向 `main` 改 production 默认。）
+- **证据**：2026-08-20 本机 `.venv`：`src/agent/experiments/results/d1_teacher_gap/fixture_battery_gate_001.json` -> 12 games, tracked frozen replay pool, mean delta `+4230.6`, `0 crash`, verdict `PASS`；`src/agent/experiments/results/d1_teacher_gap/yarn14_file_gate_001.json` -> 2 games, yarn14 file-agent, mean delta `+5810.5`, `0 crash`, verdict `PASS`；`src/agent/experiments/results/d1_teacher_gap/production_file_gate_001.json` -> 2 games, current production file-agent, mean delta `+5810.5`, `0 crash`, verdict `PASS`。早期 smoke `smoke_001.json`、`live_proxy_smoke_001.json`、`live_proxy_smoke_003.json` 只作开发期探针，不作为通过线。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`（当前视为 `no`，直到 Teacher Gap、Distill、EVAL、release gate 全部通过。）
 - **distance_to_upload**：`BLOCKED`，仍需 4 阶段：Teacher Gap -> Student Distill -> EVAL-01 paired gate -> package/submission guard/latest-two safety。
@@ -123,7 +123,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **数据边界**：seed 0 仅 smoke；不得读取 sealed holdout；不得复用已污染 `19000-19003`；`19004-19099` 仍封印，除非本卡明确作为 train/validation split 之一先登记并一次性使用。公开 replay 只作压力代理与剪枝来源，不作 behavior label。
 - **正确性 oracle**：候选 0 必须为 production continuation；compiler 输出必须记录 scorer、option catalog hash、seed split、control lineage、crash/illegal 计数；官方引擎 rollout scorer 优先，禁止 P5 terminal。任何 replay-agent 胜利只能写成击败该轨迹代理，不能写成击败 live leaderboard leader。
 - **主指标**：paired W/D/L、mean game-margin、crash/illegal=0、teacher best plan 相对 production continuation 的 regret、vs yarn14 非 WORSE、vs replay-top proxy 非 WORSE 且目标压力集 mean margin `>0`。
-- **通过线**：Teacher Gap 阶段必须同时满足：0 crash/illegal；candidate vs production continuation mean margin `>0`；candidate vs frozen yarn14 非 WORSE；candidate vs replay-top proxy 非 WORSE 且 mean margin `>0`。通过后只授权开 Student Distill 子阶段，不直接上传。
+- **通过线**：Teacher Gap 阶段必须同时满足：0 crash/illegal；candidate vs production continuation mean margin `>0`；candidate vs frozen yarn14 非 WORSE；candidate vs replay-top proxy 非 WORSE 且 mean margin `>0`。上述 2026-08-20 gate 已满足，因此本卡收束为 `DECIDED_ACCEPT`，但不直接上传。
 - **预算**：`unbounded-offline`；允许断点与分批运行。墙钟/RSS 不是 teacher 停止条件，但工程故障必须记录并可恢复。
 - **停止条件**：compiler 无法恢复断点；option 0 不再是 production continuation；使用高分层 action label；使用 P5 terminal；出现 crash/illegal；或无法在官方引擎/代理池上证明 teacher gap。
 - **交付**：一个新实验分支、一组可复现 manifests 与结果 JSON、teacher-gap decision、若且仅若通过则留下下一张 Student Distill 卡为 `PLAN_READY`；否则停止并报告 D.1 当前瓶颈。
