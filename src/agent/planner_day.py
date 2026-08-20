@@ -1449,7 +1449,7 @@ def _phase_name(day):
 
 
 def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market=None,
-           opp_recent_net=None):
+           opp_recent_net=None, opp_confidence=None):
     bootstrap = (state.step == 0)
     acfg = _load_animal_cfg()
     bootstrap_animals = bool(acfg.get("enable")) and (
@@ -1866,7 +1866,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
     # L3 is controlled only by params/strategy.json. Offline A/B tools use the
     # explicit strategy.temporary_overrides context instead of a second flag.
     if e6_consumer.is_enabled() and opp_intervals:
-        plan = e6_consumer.apply_production(plan, opp_intervals)
+        plan = e6_consumer.apply_production(
+            plan, opp_intervals, confidence=opp_confidence
+        )
     # L4: tournament meta-control -- calibrate risk to the live money lead/lag
     # (gated by meta_control flag). No-op unless enabled.
     plan, _meta_mode = meta_controller.adjust_plan(plan, state.money(), opp_money)

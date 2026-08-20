@@ -77,7 +77,9 @@ def _confidence_for(confidence, product):
       * an OpponentTracker -> its ``confidence()`` accessor is used.
     """
     if confidence is None:
-        return 1.0
+        # Missing tracker data is not a confident observation. `force=True`
+        # remains the explicit offline-test escape hatch.
+        return 0.0
     if hasattr(confidence, "confidence"):
         try:
             return float(confidence.confidence().get(product, 0.0))

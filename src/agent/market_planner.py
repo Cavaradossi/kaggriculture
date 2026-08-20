@@ -523,7 +523,8 @@ def _supply_interval_sell_n(state, item, sell_n, liquidate, plan):
     return sell_n
 
 
-def build_market_orders(state, plan, budget, profile, opp_intervals=None):
+def build_market_orders(state, plan, budget, profile, opp_intervals=None,
+                        opp_confidence=None):
     """Compose the market orders for one turn.
 
     `budget` is a live input:
@@ -583,7 +584,9 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
     # strategy flags are on. During end-game liquidation we ignore the hold
     # signal: dumping beats holding when goods score nothing.
     mi_caps = market_impact.advise(state, plan, liquidate=liquidate)
-    e6_hold = e6_consumer.sell_hold_products(opp_intervals)
+    e6_hold = e6_consumer.sell_hold_products(
+        opp_intervals, confidence=opp_confidence
+    )
     hold_set = set() if liquidate else set(e6_hold)
     pressure_caps, pressure_priority = _opponent_supply_pressure_caps(state, plan)
     macro_caps, macro_priority = _supply_aware_macro_caps(state, plan)
@@ -787,9 +790,11 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None):
         # Buy one animal per turn to fill an empty pasture, up to the expansion
         # target. Legacy code only bought when NO structure had an animal, so
         # once the opening five were filled it never bought again -> herd froze.
+        animal_cost = ANIMAL_COST.get(species, 1 << 30)
         if (placed < target and deficit > 0 and empty and not have_animal
-                and state.money() - cash_reserve >= ANIMAL_COST.get(species, 1 << 30)):
+                and money - cash_reserve >= animal_cost):
             orders.append(["BUY_ANIMAL", species, 1])
+            money -= animal_cost
 
     orders = _enforce_shed_inequality(orders, state, feed_reserve, shed_buffer)
     return orders[:MAX_MARKET_ORDERS]

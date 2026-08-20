@@ -187,7 +187,9 @@ def _compose(observation, state, session):
         )
         if needs_replan:
             opp_recent_net = None
+            opp_confidence = None
             if session._tracker is not None:
+                opp_confidence = session._tracker
                 window = 1
                 try:
                     window = int(_strategy.params(
@@ -203,7 +205,8 @@ def _compose(observation, state, session):
                           allow_rescore=ctl.stage_on(degrade.STAGE_CANDIDATE_RESCORE),
                           opp_intervals=opp_intervals,
                           market=observation.get("market"),
-                          opp_recent_net=opp_recent_net)
+                          opp_recent_net=opp_recent_net,
+                          opp_confidence=opp_confidence)
             session.plan = plan
             session.plan_day = state.day
             session.plan_quadrants = current_quads
@@ -226,7 +229,11 @@ def _compose(observation, state, session):
 
     if ctl.stage_on(degrade.STAGE_CACHED_L1):
         market = build_market_orders(state, plan, budget, profile,
-                                     opp_intervals=opp_intervals)
+                                     opp_intervals=opp_intervals,
+                                     opp_confidence=(
+                                         session._tracker
+                                         if session._tracker is not None else None
+                                     ))
     else:
         market = []
 
