@@ -1,0 +1,142 @@
+{
+  "beam_width": 2,
+  "comparisons": [
+    {
+      "candidate_crash": false,
+      "candidate_first": true,
+      "candidate_margin": 127646.0,
+      "control_crash": false,
+      "control_margin": 109323.0,
+      "delta_margin": 18323.0,
+      "episode_id": "824b226a-97d4-11f1-943f-0242ac130204",
+      "opponent": "<lambda>",
+      "proxy_mode": "top-live-replay",
+      "seed": 900988263
+    },
+    {
+      "candidate_crash": false,
+      "candidate_first": false,
+      "candidate_margin": -27732.0,
+      "control_crash": false,
+      "control_margin": -27732.0,
+      "delta_margin": 0.0,
+      "episode_id": "824b226a-97d4-11f1-943f-0242ac130204",
+      "opponent": "<lambda>",
+      "proxy_mode": "top-live-replay",
+      "seed": 900988263
+    }
+  ],
+  "days": [
+    6,
+    7,
+    8
+  ],
+  "kind": "d1_teacher_gap_eval",
+  "max_live": 1,
+  "mode": "live",
+  "opponents": [
+    "melon_front_run"
+  ],
+  "production_continuation_index": 0,
+  "seeds": [
+    0
+  ],
+  "status": "SMOKE_ONLY",
+  "summary": {
+    "candidate_crashes": 0,
+    "control_crashes": 0,
+    "draws": 1,
+    "games": 2,
+    "losses": 0,
+    "mean_delta_margin": 9161.5,
+    "wins": 1
+  },
+  "teacher_runs": [
+    {
+      "best": {
+        "candidate_reward": 163182.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": 160183.0,
+        "opponent_reward": 2999.0,
+        "plan": [
+          [
+            6,
+            "product_dump"
+          ],
+          [
+            7,
+            "engine_min_land_dump_d8_yarn14_product"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": 160183.0,
+        "state_key": "20e44c60bce59d12"
+      },
+      "frontier": [
+        {
+          "candidate_reward": 163182.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 160183.0,
+          "opponent_reward": 2999.0,
+          "plan": [
+            [
+              6,
+              "product_dump"
+            ],
+            [
+              7,
+              "engine_min_land_dump_d8_yarn14_product"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 160183.0,
+          "state_key": "20e44c60bce59d12"
+        },
+        {
+          "candidate_reward": 162722.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 159723.0,
+          "opponent_reward": 2999.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "engine_min_land_dump"
+            ],
+            [
+              8,
+              "engine_min_land_dump_d8"
+            ]
+          ],
+          "score": 159723.0,
+          "state_key": "a0a90bb346c62103"
+        }
+      ],
+      "opponent": "melon_front_run",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 0
+    }
+  ]
+}

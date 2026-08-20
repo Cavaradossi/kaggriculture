@@ -111,6 +111,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 ### CARD-D1-TEACHER-GAP Engine-aligned compiler teacher vs public-frontier proxies
 
 - **状态**：`RUNNING`（分支 `exp/win/d1-teacher-gap` 已从最新 `origin/main` 单开，先行预注册 `ae75383`，再选择性移植 `f8a0ed4` 的 D.1 foundation 工具。）
+- **证据**：2026-08-20 本机 `.venv`：scripted proxy smoke `src/agent/experiments/results/d1_teacher_gap/smoke_001.json` -> 3 games, W/D/L `3/0/0`, mean delta `+11826.7`, 0 crash；top-live replay proxy minimal smoke `src/agent/experiments/results/d1_teacher_gap/live_proxy_smoke_001.json` -> 2 games, W/D/L `1/1/0`, mean delta `+9161.5`, 0 crash。该证据只说明 replay-action proxy 通路与第一条样本为正，不满足完整通过线。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`（当前视为 `no`，直到 Teacher Gap、Distill、EVAL、release gate 全部通过。）
 - **distance_to_upload**：`BLOCKED`，仍需 4 阶段：Teacher Gap -> Student Distill -> EVAL-01 paired gate -> package/submission guard/latest-two safety。
