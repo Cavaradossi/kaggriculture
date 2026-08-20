@@ -1,0 +1,128 @@
+{
+  "kind": "d1_plan_compiler_micro_oracle_diff",
+  "seed": 0,
+  "fields": [
+    "cash",
+    "shed",
+    "market_inventory",
+    "market_prices",
+    "reward",
+    "status"
+  ],
+  "mismatches": [],
+  "official": {
+    "cash": [
+      3049.0,
+      3025.0
+    ],
+    "shed": [
+      {},
+      {}
+    ],
+    "market_inventory": {
+      "WHEAT": 10002,
+      "CARROT": 9999,
+      "TOMATO": 9999,
+      "STRAWBERRY": 9999,
+      "MELON": 9999,
+      "EGG": 9999,
+      "MILK": 9999,
+      "WOOL": 9999,
+      "FERTILIZER": 10000
+    },
+    "market_prices": {
+      "WHEAT": 24,
+      "CARROT": 36,
+      "TOMATO": 60,
+      "STRAWBERRY": 128,
+      "MELON": 256,
+      "EGG": 50,
+      "MILK": 169,
+      "WOOL": 206,
+      "FERTILIZER": 100
+    },
+    "reward": [
+      0.0,
+      0.0
+    ],
+    "status": [
+      "ACTIVE",
+      "ACTIVE"
+    ]
+  },
+  "simulated": {
+    "cash": [
+      3049.0,
+      3025.0
+    ],
+    "shed": [
+      {},
+      {}
+    ],
+    "market_inventory": {
+      "WHEAT": 10002,
+      "CARROT": 9999,
+      "TOMATO": 9999,
+      "STRAWBERRY": 9999,
+      "MELON": 9999,
+      "EGG": 9999,
+      "MILK": 9999,
+      "WOOL": 9999,
+      "FERTILIZER": 10000
+    },
+    "market_prices": {
+      "WHEAT": 24,
+      "CARROT": 36,
+      "TOMATO": 60,
+      "STRAWBERRY": 128,
+      "MELON": 256,
+      "EGG": 50,
+      "MILK": 169,
+      "WOOL": 206,
+      "FERTILIZER": 100
+    },
+    "reward": [
+      0.0,
+      0.0
+    ],
+    "status": [
+      "ACTIVE",
+      "ACTIVE"
+    ],
+    "trace": [
+      {
+        "index": 0,
+        "player": 0,
+        "op": "SELL",
+        "item": "WHEAT",
+        "price": 25,
+        "cash": 3025,
+        "shed": 1
+      },
+      {
+        "index": 0,
+        "player": 1,
+        "op": "SELL",
+        "item": "WHEAT",
+        "price": 25,
+        "cash": 3025,
+        "shed": 0
+      },
+      {
+        "index": 0,
+        "player": 0,
+        "op": "SELL",
+        "item": "WHEAT",
+        "price": 24,
+        "cash": 3049,
+        "shed": 0
+      }
+    ],
+    "failed_orders": []
+  },
+  "provenance": {
+    "engine": "pinned kaggle_environments:kaggriculture",
+    "ledger": "src.agent.ledger.timeline.simulate_market_turn",
+    "claim_limit": "mechanism alignment only; not a frontier-gap result"
+  }
+}

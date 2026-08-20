@@ -1,0 +1,56 @@
+{
+  "id": "D1-PLAN-COMPILER-MICRO-ORACLE",
+  "card": "CARD-D1-PLAN-COMPILER",
+  "branch": "exp/win/d1-plan-compiler",
+  "class": "FOUNDATION",
+  "submission_capable": false,
+  "preregistered_at": "2026-08-20T00:00:00+08:00",
+  "governance_note": "Amendment preregistration for the Stage A takeover gap. The previous foundation commit remains UNREGISTERED_POSTHOC_LIMITED and cannot authorize promotion, holdout, distillation, packaging, or upload. This prereg only authorizes implementing and testing the missing micro-oracle alignment gate before any new outcome-bearing teacher-gap run.",
+  "problem_ids": ["MECH-01", "ECON-01", "MARKET-01", "VALUE-01"],
+  "hypothesis": "A small offline micro-oracle can replay official market/town transitions and expose cash, private shed, shared market inventory, market prices, and reward fields exactly enough for D.1 compiler diagnostics. This is a mechanism contract, not evidence of an oracle frontier gap.",
+  "code_scope": [
+    "tools/plan_micro_oracle.py",
+    "tests/t0_contract/test_plan_micro_oracle.py",
+    "docs/RESEARCH.md"
+  ],
+  "forbidden_scope": [
+    "src/agent/params/strategy.json",
+    "main.py",
+    "online policy defaults",
+    "Kaggle upload"
+  ],
+  "data_boundary": {
+    "seeds": [0],
+    "holdout": "not read",
+    "replay_top_actions": "not used as labels",
+    "allowed_scenarios": [
+      "pass/pass no-op transition",
+      "BUY_PRODUCT and HIRE market prefix",
+      "two-player SELL with private shed and town tick",
+      "short official-engine reward smoke"
+    ]
+  },
+  "oracle": {
+    "source": "pinned kaggle_environments kaggriculture interpreter",
+    "fields": ["cash", "shed", "market_inventory", "market_prices", "reward", "status"],
+    "required_mismatches": 0
+  },
+  "metrics": {
+    "contract_tests": "all pass",
+    "boundary_scan": "pass",
+    "production_diff": "no src/agent/params/strategy.json diff",
+    "claim_limit": "vs-PASS smoke only proves runnable compiler/micro-oracle"
+  },
+  "stop_conditions": [
+    "any field mismatch remains unexplained",
+    "implementation requires changing production defaults",
+    "implementation reads sealed holdout",
+    "implementation uses replay action labels",
+    "official environment unavailable"
+  ],
+  "deliverables": [
+    "micro-oracle tool with provenance fields",
+    "contract tests covering required fields",
+    "Stage A decision updated to remain foundation-only"
+  ]
+}

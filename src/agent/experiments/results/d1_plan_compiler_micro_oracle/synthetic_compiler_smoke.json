@@ -1,0 +1,400 @@
+{
+  "kind": "time_expanded_plan_compiler_result",
+  "production_continuation_index": 0,
+  "search_days": [
+    6,
+    7,
+    8
+  ],
+  "option_names": [
+    "production_continuation",
+    "dump_only",
+    "engine_min_land_dump",
+    "engine_min_land_dump_d8",
+    "engine_min_land_dump_d8_yarn14",
+    "product_dump",
+    "engine_min_land_dump_d8_yarn14_product",
+    "thin_herd_land3_dump"
+  ],
+  "beam_width": 4,
+  "best": {
+    "day": 9,
+    "state_key": "b76d5bc257fd557e",
+    "plan": [
+      [
+        6,
+        "dump_only"
+      ],
+      [
+        7,
+        "dump_only"
+      ],
+      [
+        8,
+        "dump_only"
+      ]
+    ],
+    "score": 3.0,
+    "margin": 3.0,
+    "candidate_reward": 3.0,
+    "opponent_reward": 0.0,
+    "crashes": 0
+  },
+  "frontier": [
+    {
+      "day": 9,
+      "state_key": "b76d5bc257fd557e",
+      "plan": [
+        [
+          6,
+          "dump_only"
+        ],
+        [
+          7,
+          "dump_only"
+        ],
+        [
+          8,
+          "dump_only"
+        ]
+      ],
+      "score": 3.0,
+      "margin": 3.0,
+      "candidate_reward": 3.0,
+      "opponent_reward": 0.0,
+      "crashes": 0
+    },
+    {
+      "day": 9,
+      "state_key": "ffa8513c2aeb3744",
+      "plan": [
+        [
+          6,
+          "dump_only"
+        ],
+        [
+          7,
+          "dump_only"
+        ],
+        [
+          8,
+          "production_continuation"
+        ]
+      ],
+      "score": 2.0,
+      "margin": 2.0,
+      "candidate_reward": 2.0,
+      "opponent_reward": 0.0,
+      "crashes": 0
+    },
+    {
+      "day": 9,
+      "state_key": "cc76418917a3f36d",
+      "plan": [
+        [
+          6,
+          "dump_only"
+        ],
+        [
+          7,
+          "product_dump"
+        ],
+        [
+          8,
+          "dump_only"
+        ]
+      ],
+      "score": 2.0,
+      "margin": 2.0,
+      "candidate_reward": 2.0,
+      "opponent_reward": 0.0,
+      "crashes": 0
+    },
+    {
+      "day": 9,
+      "state_key": "bb13e89e13d3cfc1",
+      "plan": [
+        [
+          6,
+          "dump_only"
+        ],
+        [
+          7,
+          "dump_only"
+        ],
+        [
+          8,
+          "product_dump"
+        ]
+      ],
+      "score": 2.0,
+      "margin": 2.0,
+      "candidate_reward": 2.0,
+      "opponent_reward": 0.0,
+      "crashes": 0
+    }
+  ],
+  "layers": [
+    {
+      "layer": 0,
+      "nodes": [
+        {
+          "day": 6,
+          "state_key": "root",
+          "plan": [],
+          "score": 0.0,
+          "margin": 0.0,
+          "candidate_reward": 0.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        }
+      ]
+    },
+    {
+      "layer": 1,
+      "nodes": [
+        {
+          "day": 7,
+          "state_key": "b146734caab3842c",
+          "plan": [
+            [
+              6,
+              "dump_only"
+            ]
+          ],
+          "score": 1.0,
+          "margin": 1.0,
+          "candidate_reward": 1.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        },
+        {
+          "day": 7,
+          "state_key": "d4c4b5beedae9409",
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ]
+          ],
+          "score": 0.0,
+          "margin": 0.0,
+          "candidate_reward": 0.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        },
+        {
+          "day": 7,
+          "state_key": "cdff2355bed8cd38",
+          "plan": [
+            [
+              6,
+              "engine_min_land_dump_d8_yarn14"
+            ]
+          ],
+          "score": 0.0,
+          "margin": 0.0,
+          "candidate_reward": 0.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        },
+        {
+          "day": 7,
+          "state_key": "c80434b6ff20da32",
+          "plan": [
+            [
+              6,
+              "engine_min_land_dump_d8"
+            ]
+          ],
+          "score": 0.0,
+          "margin": 0.0,
+          "candidate_reward": 0.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "nodes": [
+        {
+          "day": 8,
+          "state_key": "367b1c9e64e17696",
+          "plan": [
+            [
+              6,
+              "dump_only"
+            ],
+            [
+              7,
+              "dump_only"
+            ]
+          ],
+          "score": 2.0,
+          "margin": 2.0,
+          "candidate_reward": 2.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        },
+        {
+          "day": 8,
+          "state_key": "edb0707e2fe591a6",
+          "plan": [
+            [
+              6,
+              "dump_only"
+            ],
+            [
+              7,
+              "thin_herd_land3_dump"
+            ]
+          ],
+          "score": 1.0,
+          "margin": 1.0,
+          "candidate_reward": 1.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        },
+        {
+          "day": 8,
+          "state_key": "e1680beff66870b0",
+          "plan": [
+            [
+              6,
+              "engine_min_land_dump_d8_yarn14"
+            ],
+            [
+              7,
+              "dump_only"
+            ]
+          ],
+          "score": 1.0,
+          "margin": 1.0,
+          "candidate_reward": 1.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        },
+        {
+          "day": 8,
+          "state_key": "e0e590da12ded79f",
+          "plan": [
+            [
+              6,
+              "dump_only"
+            ],
+            [
+              7,
+              "product_dump"
+            ]
+          ],
+          "score": 1.0,
+          "margin": 1.0,
+          "candidate_reward": 1.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        }
+      ]
+    },
+    {
+      "layer": 3,
+      "nodes": [
+        {
+          "day": 9,
+          "state_key": "b76d5bc257fd557e",
+          "plan": [
+            [
+              6,
+              "dump_only"
+            ],
+            [
+              7,
+              "dump_only"
+            ],
+            [
+              8,
+              "dump_only"
+            ]
+          ],
+          "score": 3.0,
+          "margin": 3.0,
+          "candidate_reward": 3.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        },
+        {
+          "day": 9,
+          "state_key": "ffa8513c2aeb3744",
+          "plan": [
+            [
+              6,
+              "dump_only"
+            ],
+            [
+              7,
+              "dump_only"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 2.0,
+          "margin": 2.0,
+          "candidate_reward": 2.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        },
+        {
+          "day": 9,
+          "state_key": "cc76418917a3f36d",
+          "plan": [
+            [
+              6,
+              "dump_only"
+            ],
+            [
+              7,
+              "product_dump"
+            ],
+            [
+              8,
+              "dump_only"
+            ]
+          ],
+          "score": 2.0,
+          "margin": 2.0,
+          "candidate_reward": 2.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        },
+        {
+          "day": 9,
+          "state_key": "bb13e89e13d3cfc1",
+          "plan": [
+            [
+              6,
+              "dump_only"
+            ],
+            [
+              7,
+              "dump_only"
+            ],
+            [
+              8,
+              "product_dump"
+            ]
+          ],
+          "score": 2.0,
+          "margin": 2.0,
+          "candidate_reward": 2.0,
+          "opponent_reward": 0.0,
+          "crashes": 0
+        }
+      ]
+    }
+  ],
+  "not_behavior_clone": true,
+  "p5_terminal_forbidden": true,
+  "scorer": "synthetic_test_transition"
+}
