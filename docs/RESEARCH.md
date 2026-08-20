@@ -84,9 +84,48 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `RUNNING`。** 禁止打包。蒸馏未授权。
+**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-D1-PLAN-COMPILER` 为 `DECIDED_ACCEPT_FOUNDATION / UNREGISTERED_POSTHOC_LIMITED`。下一张最高优先级卡为 `CARD-D1-TEACHER-GAP`（`PLAN_READY`）。`CARD-ORACLE-ABOVE-FRONTIER` 的蒸馏/上传仍未授权。** 禁止打包。蒸馏未授权。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
+
+### CARD-D1-PLAN-COMPILER Time-expanded offline plan compiler foundation
+
+- **状态**：`DECIDED_ACCEPT_FOUNDATION / UNREGISTERED_POSTHOC_LIMITED`（分支 `exp/win/d1-plan-compiler`，从最新 `origin/main` 单开；从 `exp/win/oracle-above-frontier` 只选择性移植离线 teacher/日界 option 资产，不承接其蒸馏结论。`time_expanded_plan_compiler.py` 在旧分支曾为未跟踪原型，因此本卡只确认工具合同与迁移治理，不授权 promotion、holdout 或上传。）
+- **证据**：2026-08-20 本机 `.venv`：`pytest tests/t0_contract/test_day_boundary_compiler.py tests/t0_contract/test_time_expanded_plan_compiler.py -q` -> 8 passed；`python tools/time_expanded_plan_compiler.py --synthetic --days 6-8 --beam 4` -> `scorer=synthetic_test_transition`、best plan 三日 `dump_only`；`python tools/engine_plan_teacher.py --score --option production_continuation --seed 0 --max-steps 2` -> official-engine scorer、`crash=false`；`python tools/boundary_scan.py` -> `BOUNDARY SCAN OK`。
+- **class**：`FOUNDATION`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: teacher gap, distillation student, EVAL-01 release gate, package audit, latest-two safety`。本卡通过后必须停止并报告；不得自动进入打包或上传。
+- **Problem**：`VALUE-01`、`ECON-01`、`SCHED-01`、`DISTILL-01`、`EVAL-01`。稳定合同见 `PROBLEM_MAP.md`；机制目标见 `MODELING.md` §D.1。
+- **首问**：把 D.1 的「真 CP-SAT/MILP/DP/时间扩展网络离线计划编译器」先落成可复用的 engine-aligned 编译器基座：候选 0 永远是 production continuation，转移/打分可以由官方引擎反事实提供，状态合并、断点、结果 manifest 可审计。
+- **假设**：时间扩展 DP over day-boundary macro options 可以作为 D.1 的第一层 theory base，复用现有 production option/patch，但不把高分层 replay 当 behavior label，不使用 P5 heuristic terminal。若该基座能稳定运行，后续 CP-SAT/MILP/更细任务图可以替换 transition 或扩展 option generator，而不改线上 production 默认。
+- **输入/输出**：输入为离线 option catalog、search day 集合、官方引擎 seed/opponent factory 或 synthetic transition；输出为 checkpoint、frontier、best plan、option provenance、scorer 标记和 no-BC/no-P5 标记。
+- **代码范围**：`tools/engine_plan_teacher.py`、`tools/day_boundary_compiler.py`、`tools/time_expanded_plan_compiler.py`、`tests/t0_contract/test_day_boundary_compiler.py`、`tests/t0_contract/test_time_expanded_plan_compiler.py`。禁止改 `src/agent/params/strategy.json`，禁止改线上默认行为。
+- **数据边界**：本卡只做工具基座和 smoke。不得读取 sealed holdout；不得用公开高分层 action 作为标签；若运行官方引擎 rollout，seed 0 可作 smoke，不作为 frontier 证据。
+- **正确性 oracle**：合同测试证明 production continuation index 0、option catalog 可审计、DP state merge 取最高分、checkpoint resume 不重算已完成层、observation state key 稳定且随战略 posture 改变。官方引擎 transition 的 scorer 必须记录 `official_engine_terminal`。
+- **主指标**：t0 合同测试通过；`python tools/time_expanded_plan_compiler.py --synthetic --days 6-8 --beam 4` 可生成 manifest；`python tools/boundary_scan.py` 通过；若本机环境允许，再跑官方引擎短 smoke。
+- **通过线**：上述检查通过，且 `git diff` 显示无线上 production 默认改动。
+- **预算**：工具与 synthetic smoke 为本地快速检查；官方引擎 transition 属 `unbounded-offline`，但本卡不以搜索墙钟证明 teacher 强弱。
+- **停止条件**：测试失败且无法在本卡范围修复；发现需要改线上 production；需要把高分层 replay 当标签；需要读取 holdout；或官方引擎依赖不可用。若只是环境缺依赖，记录为验证缺口，不伪造通过。
+- **交付**：独立分支上的 foundation 编译器、合同测试、运行证据与下一步组合决策。通过本卡不代表 challenger 存在。
+
+### CARD-D1-TEACHER-GAP Engine-aligned compiler teacher vs public-frontier proxies
+
+- **状态**：`PLAN_READY`（下一分支必须从最新 `origin/main` 单开，例如 `exp/win/d1-teacher-gap`；可选择性移植 `127c225` 的 D.1 foundation 工具，但不得从 `exp/win/d1-plan-compiler` 或 `exp/win/oracle-above-frontier` 继续开发。）
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`（当前视为 `no`，直到 Teacher Gap、Distill、EVAL、release gate 全部通过。）
+- **distance_to_upload**：`BLOCKED`，仍需 4 阶段：Teacher Gap -> Student Distill -> EVAL-01 paired gate -> package/submission guard/latest-two safety。
+- **Problem**：`VALUE-01`、`ECON-01`、`SCHED-01`、`DISTILL-01`、`EVAL-01`。依赖 `MODELING.md` §D.1 与 `CARD-D1-PLAN-COMPILER` 的 foundation 工具。
+- **首问**：D.1 编译器能否在官方引擎反事实评分下产生一个独立 teacher gap：相对 production continuation、冻结 yarn14、以及公开高分层 replay-agent 代理均不差，并在至少一个主要压力集上有正 mean margin。
+- **假设**：以 `time_expanded_plan_compiler.py` 为 DP/时间扩展骨架，配合 `day_boundary_compiler.py` 的 production continuation 与有限 option catalog，可以先产出一个可审计离线 teacher plan；若现有 option catalog 不足，允许在本卡预注册范围内扩展 option generator，但每个新增 option 必须有 provenance、precondition、target、resource reserve、fallback，且不得来自高分层 action cloning。
+- **输入/输出**：输入为 D.1 foundation 工具、冻结 option catalog、seed split、opponent factories、公开高分层 replay-agent 代理池与 yarn14/production control；输出为 compiler manifest、best/frontier plan、paired matrix、teacher-gap decision、若通过则后续 distill prereg artifact。
+- **代码范围**：`tools/` 离线 teacher/compiler/eval；允许新增 `src/agent/experiments/results/d1_teacher_gap/` 结果文件。禁止改 `src/agent/params/strategy.json`、`main.py` 或线上 production 默认。
+- **数据边界**：seed 0 仅 smoke；不得读取 sealed holdout；不得复用已污染 `19000-19003`；`19004-19099` 仍封印，除非本卡明确作为 train/validation split 之一先登记并一次性使用。公开 replay 只作压力代理与剪枝来源，不作 behavior label。
+- **正确性 oracle**：候选 0 必须为 production continuation；compiler 输出必须记录 scorer、option catalog hash、seed split、control lineage、crash/illegal 计数；官方引擎 rollout scorer 优先，禁止 P5 terminal。任何 replay-agent 胜利只能写成击败该轨迹代理，不能写成击败 live leaderboard leader。
+- **主指标**：paired W/D/L、mean game-margin、crash/illegal=0、teacher best plan 相对 production continuation 的 regret、vs yarn14 非 WORSE、vs replay-top proxy 非 WORSE 且目标压力集 mean margin `>0`。
+- **通过线**：Teacher Gap 阶段必须同时满足：0 crash/illegal；candidate vs production continuation mean margin `>0`；candidate vs frozen yarn14 非 WORSE；candidate vs replay-top proxy 非 WORSE 且 mean margin `>0`。通过后只授权开 Student Distill 子阶段，不直接上传。
+- **预算**：`unbounded-offline`；允许断点与分批运行。墙钟/RSS 不是 teacher 停止条件，但工程故障必须记录并可恢复。
+- **停止条件**：compiler 无法恢复断点；option 0 不再是 production continuation；使用高分层 action label；使用 P5 terminal；出现 crash/illegal；或无法在官方引擎/代理池上证明 teacher gap。
+- **交付**：一个新实验分支、一组可复现 manifests 与结果 JSON、teacher-gap decision、若且仅若通过则留下下一张 Student Distill 卡为 `PLAN_READY`；否则停止并报告 D.1 当前瓶颈。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 
