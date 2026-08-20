@@ -260,6 +260,19 @@ def test_inv004_allows_buy_animal_when_headroom_exists():
     assert ["BUY_ANIMAL", "GOOSE", 1] in orders, orders
 
 
+def test_buy_animal_uses_cash_after_same_turn_hire_prefix():
+    state = _with_coop(_stub_state({}, 380, shed={"WHEAT": 0}))
+    state.hour = 1
+    state.farm["hires_today"] = 5
+    plan = dict(
+        _ANIMAL_PLAN,
+        hire_count=10,
+    )
+    orders = build_market(state, plan, _BUDGET, None)
+    assert orders.count(["HIRE"]) == 5
+    assert all(order[0] != "BUY_ANIMAL" for order in orders), orders
+
+
 def test_shop_conditioned_herd_buys_the_largest_species_deficit():
     state = _stub_state({}, 5000, shed={"WHEAT": 20})
     state.farm["tiles"][0][0] = {"kind": "PASTURE"}

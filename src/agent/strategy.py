@@ -7,8 +7,9 @@ opponent-flow consumer, tournament meta-control) that have passed the BLUEPRINT
 double gate (mean + min non-regression on the frozen replay pool).
 
 Promotion discipline (BLUEPRINT §3 / AC-D):
-  * Research layers default to ``false``. The promoted staged-cap2 path and the
-    verified opening book are explicit production settings; new experimental
+  * Research layers default to ``false``. The promoted staged-cap2 path is an
+    explicit production setting; the opening book is independently controlled;
+    new experimental
     layers must not be enabled by default.
   * A layer may be flipped on only after the paired replay-pool gate shows no
     mean AND no min regression against every pool opponent. The evidence lives
@@ -187,8 +188,8 @@ PARAM_DEFAULTS = {
         "strawberry_pre_cap": 34,
         "strawberry_open_cap": 34,
         "strawberry_full_cap": 34,
-        "wheat_full_cap": 40,
-        "melon_early_cap": 20,
+        "wheat_full_cap": 50,
+        "melon_early_cap": 15,
         "spatial_cluster": False,
         "cohort_control": False,
         "feed_pickup_batch": 2,

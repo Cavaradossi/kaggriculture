@@ -73,5 +73,15 @@ def test_no_sell_hold_when_flag_off(monkeypatch):
 def test_flag_path_enables_consumer(monkeypatch):
     import src.agent.e6_consumer as ec
     monkeypatch.setattr(ec, "strategy_is_enabled", lambda layer: True)
-    plan = apply_production(_plan(), _intervals(buy=(50, 50)))
+    plan = apply_production(
+        _plan(), _intervals(buy=(50, 50)),
+        confidence={"WHEAT": 1.0},
+    )
     assert plan["plant_caps"]["WHEAT"] == 41 + 5
+
+
+def test_enabled_consumer_fails_closed_without_confidence(monkeypatch):
+    import src.agent.e6_consumer as ec
+    monkeypatch.setattr(ec, "strategy_is_enabled", lambda layer: True)
+    plan = apply_production(_plan(), _intervals(buy=(50, 50)))
+    assert plan["plant_caps"] == _plan()["plant_caps"]
