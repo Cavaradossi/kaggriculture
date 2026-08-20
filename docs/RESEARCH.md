@@ -84,14 +84,14 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-D1-PLAN-COMPILER` 为 `DECIDED_ACCEPT_FOUNDATION / UNREGISTERED_POSTHOC_LIMITED`。下一张最高优先级卡为 `CARD-D1-TEACHER-GAP`（`PLAN_READY`）。`CARD-ORACLE-ABOVE-FRONTIER` 的蒸馏/上传仍未授权。** 禁止打包。蒸馏未授权。
+**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-D1-PLAN-COMPILER` 为 `DECIDED_ACCEPT_FOUNDATION / UNREGISTERED_POSTHOC_LIMITED`。`CARD-D1-TEACHER-GAP` 为 `RUNNING`。`CARD-ORACLE-ABOVE-FRONTIER` 的蒸馏/上传仍未授权。** 禁止打包。蒸馏未授权。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
 ### CARD-D1-PLAN-COMPILER Time-expanded offline plan compiler foundation
 
 - **状态**：`DECIDED_ACCEPT_FOUNDATION / UNREGISTERED_POSTHOC_LIMITED`（分支 `exp/win/d1-plan-compiler`，从最新 `origin/main` 单开；从 `exp/win/oracle-above-frontier` 只选择性移植离线 teacher/日界 option 资产，不承接其蒸馏结论。`time_expanded_plan_compiler.py` 在旧分支曾为未跟踪原型，因此本卡只确认工具合同与迁移治理，不授权 promotion、holdout 或上传。）
-- **证据**：2026-08-20 本机 `.venv`：`pytest tests/t0_contract/test_day_boundary_compiler.py tests/t0_contract/test_time_expanded_plan_compiler.py -q` -> 8 passed；`python tools/time_expanded_plan_compiler.py --synthetic --days 6-8 --beam 4` -> `scorer=synthetic_test_transition`、best plan 三日 `dump_only`；`python tools/engine_plan_teacher.py --score --option production_continuation --seed 0 --max-steps 2` -> official-engine scorer、`crash=false`；`python tools/boundary_scan.py` -> `BOUNDARY SCAN OK`。
+- **证据**：2026-08-20 本机 `.venv`：`pytest tests/t0_contract/test_day_boundary_compiler.py tests/t0_contract/test_time_expanded_plan_compiler.py -q` -> 8 passed；`python tools/d1_teacher_gap_eval.py --opponents melon_front_run --seeds 0 --days 6-8 --beam 2` -> `games=1`, `mean_delta_margin=11621.0`, `wins=1`, `losses=0`；`python tools/d1_teacher_gap_eval.py --opponents melon_front_run,fertilizer_wheat_dump,top_tier_cow_sheep_profile --seeds 0 --days 6-8 --beam 2 --out-json src/agent/experiments/results/d1_teacher_gap/smoke_001.json` -> `games=3`, `mean_delta_margin=11826.666...`, `wins=3`, `losses=0`；`python tools/boundary_scan.py` -> `BOUNDARY SCAN OK`。
 - **class**：`FOUNDATION`
 - **submission_capable**：`no`
 - **distance_to_upload**：`BLOCKED: teacher gap, distillation student, EVAL-01 release gate, package audit, latest-two safety`。本卡通过后必须停止并报告；不得自动进入打包或上传。
@@ -110,7 +110,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-D1-TEACHER-GAP Engine-aligned compiler teacher vs public-frontier proxies
 
-- **状态**：`PLAN_READY`（下一分支必须从最新 `origin/main` 单开，例如 `exp/win/d1-teacher-gap`；可选择性移植 `127c225` 的 D.1 foundation 工具，但不得从 `exp/win/d1-plan-compiler` 或 `exp/win/oracle-above-frontier` 继续开发。）
+- **状态**：`RUNNING`（分支 `exp/win/d1-teacher-gap` 已从最新 `origin/main` 单开，先行预注册 `ae75383`，再选择性移植 `f8a0ed4` 的 D.1 foundation 工具。）
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`（当前视为 `no`，直到 Teacher Gap、Distill、EVAL、release gate 全部通过。）
 - **distance_to_upload**：`BLOCKED`，仍需 4 阶段：Teacher Gap -> Student Distill -> EVAL-01 paired gate -> package/submission guard/latest-two safety。

@@ -1,0 +1,317 @@
+{
+  "beam_width": 2,
+  "comparisons": [
+    {
+      "candidate_crash": false,
+      "candidate_margin": 160183.0,
+      "control_crash": false,
+      "control_margin": 148562.0,
+      "delta_margin": 11621.0,
+      "opponent": "melon_front_run",
+      "seed": 0
+    },
+    {
+      "candidate_crash": false,
+      "candidate_margin": 160183.0,
+      "control_crash": false,
+      "control_margin": 148562.0,
+      "delta_margin": 11621.0,
+      "opponent": "fertilizer_wheat_dump",
+      "seed": 0
+    },
+    {
+      "candidate_crash": false,
+      "candidate_margin": 153798.0,
+      "control_crash": false,
+      "control_margin": 141560.0,
+      "delta_margin": 12238.0,
+      "opponent": "top_tier_cow_sheep_profile",
+      "seed": 0
+    }
+  ],
+  "days": [
+    6,
+    7,
+    8
+  ],
+  "kind": "d1_teacher_gap_eval",
+  "opponents": [
+    "melon_front_run",
+    "fertilizer_wheat_dump",
+    "top_tier_cow_sheep_profile"
+  ],
+  "production_continuation_index": 0,
+  "seeds": [
+    0
+  ],
+  "status": "SMOKE_ONLY",
+  "summary": {
+    "candidate_crashes": 0,
+    "control_crashes": 0,
+    "draws": 0,
+    "games": 3,
+    "losses": 0,
+    "mean_delta_margin": 11826.666666666666,
+    "wins": 3
+  },
+  "teacher_runs": [
+    {
+      "best": {
+        "candidate_reward": 163182.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": 160183.0,
+        "opponent_reward": 2999.0,
+        "plan": [
+          [
+            6,
+            "product_dump"
+          ],
+          [
+            7,
+            "engine_min_land_dump_d8_yarn14_product"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": 160183.0,
+        "state_key": "20e44c60bce59d12"
+      },
+      "frontier": [
+        {
+          "candidate_reward": 163182.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 160183.0,
+          "opponent_reward": 2999.0,
+          "plan": [
+            [
+              6,
+              "product_dump"
+            ],
+            [
+              7,
+              "engine_min_land_dump_d8_yarn14_product"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 160183.0,
+          "state_key": "20e44c60bce59d12"
+        },
+        {
+          "candidate_reward": 162722.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 159723.0,
+          "opponent_reward": 2999.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "engine_min_land_dump"
+            ],
+            [
+              8,
+              "engine_min_land_dump_d8"
+            ]
+          ],
+          "score": 159723.0,
+          "state_key": "a0a90bb346c62103"
+        }
+      ],
+      "opponent": "melon_front_run",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 0
+    },
+    {
+      "best": {
+        "candidate_reward": 163182.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": 160183.0,
+        "opponent_reward": 2999.0,
+        "plan": [
+          [
+            6,
+            "product_dump"
+          ],
+          [
+            7,
+            "engine_min_land_dump_d8_yarn14_product"
+          ],
+          [
+            8,
+            "production_continuation"
+          ]
+        ],
+        "score": 160183.0,
+        "state_key": "20e44c60bce59d12"
+      },
+      "frontier": [
+        {
+          "candidate_reward": 163182.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 160183.0,
+          "opponent_reward": 2999.0,
+          "plan": [
+            [
+              6,
+              "product_dump"
+            ],
+            [
+              7,
+              "engine_min_land_dump_d8_yarn14_product"
+            ],
+            [
+              8,
+              "production_continuation"
+            ]
+          ],
+          "score": 160183.0,
+          "state_key": "20e44c60bce59d12"
+        },
+        {
+          "candidate_reward": 162722.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 159723.0,
+          "opponent_reward": 2999.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "engine_min_land_dump"
+            ],
+            [
+              8,
+              "engine_min_land_dump_d8"
+            ]
+          ],
+          "score": 159723.0,
+          "state_key": "a0a90bb346c62103"
+        }
+      ],
+      "opponent": "fertilizer_wheat_dump",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 0
+    },
+    {
+      "best": {
+        "candidate_reward": 153997.0,
+        "crashes": 0,
+        "day": 9,
+        "margin": 153798.0,
+        "opponent_reward": 199.0,
+        "plan": [
+          [
+            6,
+            "production_continuation"
+          ],
+          [
+            7,
+            "engine_min_land_dump"
+          ],
+          [
+            8,
+            "engine_min_land_dump_d8"
+          ]
+        ],
+        "score": 153798.0,
+        "state_key": "6144472798d98d7a"
+      },
+      "frontier": [
+        {
+          "candidate_reward": 153997.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 153798.0,
+          "opponent_reward": 199.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "engine_min_land_dump"
+            ],
+            [
+              8,
+              "engine_min_land_dump_d8"
+            ]
+          ],
+          "score": 153798.0,
+          "state_key": "6144472798d98d7a"
+        },
+        {
+          "candidate_reward": 152187.0,
+          "crashes": 0,
+          "day": 9,
+          "margin": 151988.0,
+          "opponent_reward": 199.0,
+          "plan": [
+            [
+              6,
+              "production_continuation"
+            ],
+            [
+              7,
+              "engine_min_land_dump"
+            ],
+            [
+              8,
+              "product_dump"
+            ]
+          ],
+          "score": 151988.0,
+          "state_key": "3695472d654157e4"
+        }
+      ],
+      "opponent": "top_tier_cow_sheep_profile",
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "scorer": "official_engine_terminal",
+      "seed": 0
+    }
+  ]
+}
