@@ -84,9 +84,26 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `RUNNING`。** 禁止打包。蒸馏未授权。
+**`CARD-FRONTIER-ORACLE-GAP-REVERIFY` 为唯一 `PLAN_READY` 卡。旧 `oracle_frontier` replay Falsify 与 `d1_teacher_gap` tetsuya8 结果因 action offset 错误均为 `INVALIDATED_BY_REPLAY_ALIGNMENT`。** 禁止打包。蒸馏未授权。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
+
+### CARD-FRONTIER-ORACLE-GAP-REVERIFY Correct A/B evidence and rerun the shared gate
+
+- **状态**：`PLAN_READY`。分支 `exp/win/frontier-oracle-gap-reverify` 从 `origin/main@7b2f6c2` 创建。正式路线名为 `oracle_frontier`（Oracle Frontier Falsification）与 `d1_teacher_gap`（D1 Teacher Gap Compiler）。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`（当前视为 `no`；本卡不蒸馏、不打包、不上传。）
+- **distance_to_upload**：`BLOCKED: valid teacher gap -> separate DISTILL student card -> EVAL-01 -> release/package guard -> latest-two incumbent restore`。
+- **Problem**：`MECH-01`、`VALUE-01`、`DISTILL-01`、`EVAL-01`、`OPP-01`。
+- **假设**：修复 replay 的 `step+1` 动作契约和 provenance 后，`oracle_frontier` 或 `d1_teacher_gap` 至少一条路线仍能独立通过 Frontier Oracle Gap Gate；高分 replay 只作可执行压力轨迹，不作 action label。
+- **输入/输出**：输入为审计通过的 tetsuya replay 电池、冻结 yarn14、A/B 可恢复代码资产；输出为资产 manifest、修复后的共享 replay helper、PASS/E6/safety 诊断、并行等价报告、beam plateau 报告及两条路线各自 decision。
+- **正确性 oracle**：row 0 是初始化状态，observation step `s` 使用 replay row `s+1` 的 action；双座位共享 observation 与引擎一致；catalog missing/uncataloged 均为 0；workers 1/2 的 best plan、margin 与 frontier 摘要精确一致。
+- **数据边界**：cheap sweep 固定 3 局，覆盖两个 replay seat，并按旧结果选 easy/hard/boundary；固定 days、seed、代码与 option catalog，只改变 beam `8/16/32`。不读 sealed holdout。
+- **主指标**：每路线 0 crash/illegal；replay-top `NON_WORSE` 且 mean margin `>0`；独立 yarn14 `NON_WORSE`。PASS 分为 `intentional_pass`、`degraded_pass`、`exception_pass`，历史无 trace 仅能标 `SUSPECTED_FALLBACK`。
+- **beam 判据**：8/16/32 的 plan hash 与 margin 全相等则选 8；仅 16/32 全相等则选 16；32 改善则 plateau 未定，停止完整电池并报告。禁止事后容差。
+- **预算**：teacher 为可断点 `unbounded-offline`；episode 级进程并行默认 2，未测 RSS 前不得超过 2；父进程唯一写 checkpoint。ONLINE 只允许有界首次诊断，不写盘/联网。
+- **停止条件**：catalog audit 非零、串并行不等价、32 改善、crash/illegal、offset/shared-observation 测试失败，或把 frozen trace 结果写成击败 live policy。
+- **交付**：一个 prereg、implementation、record campaign。旧 A 4/8 与 B 8/8 不得恢复为证据；通过本卡只能授权另开 DISTILL 卡。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 

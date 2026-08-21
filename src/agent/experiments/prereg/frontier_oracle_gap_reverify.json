@@ -1,0 +1,67 @@
+{
+  "id": "FRONTIER-ORACLE-GAP-REVERIFY-001",
+  "card": "CARD-FRONTIER-ORACLE-GAP-REVERIFY",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "registered_before_implementation_and_outcome_runs": true,
+  "problem_ids": ["MECH-01", "VALUE-01", "DISTILL-01", "EVAL-01", "OPP-01"],
+  "hypothesis": "After correcting replay action alignment and provenance, at least one independently reported route, oracle_frontier or d1_teacher_gap, can satisfy the Frontier Oracle Gap Gate without replay action cloning.",
+  "invalidated_prior_evidence": {
+    "oracle_frontier": "All replay-agent Falsify results using steps[step] are INVALIDATED_BY_REPLAY_ALIGNMENT.",
+    "d1_teacher_gap": "The reported tetsuya8 8/8 result using steps[step] is INVALIDATED_BY_REPLAY_ALIGNMENT. Earlier non-replay gates remain descriptive only."
+  },
+  "code_scope": [
+    "tools replay-agent, catalog, oracle_frontier and d1_teacher_gap harnesses",
+    "episode-level process execution and parent-only checkpoints",
+    "src/agent PASS diagnostics, E6 directional confidence and safety sanitization",
+    "focused contract, ledger, stress and OFF-path tests"
+  ],
+  "data_boundary": {
+    "replay_battery": "Audited top-live tetsuya episodes with episode id, seat, seed, retrieval time and sha256; open-loop pressure only, never behavior labels.",
+    "beam_sweep": "Exactly three preregistered cheap episodes spanning both replay seats and easy/hard/boundary prior margins. Days, code, option catalog and seeds are fixed; only beam changes.",
+    "sealed": "No sealed holdout is opened by repair, equivalence, catalog, or beam-sweep stages."
+  },
+  "stages": [
+    "recover auditable assets and pass catalog audit",
+    "repair replay/shared-observation semantics and deterministic tests",
+    "repair E6, cumulative SELL and PASS observability with OFF-path equivalence",
+    "prove workers=1 and workers=2 deterministic equivalence",
+    "run beam 8/16/32 cheap sweep",
+    "rerun oracle_frontier and d1_teacher_gap gates independently"
+  ],
+  "beam_plateau_rule": {
+    "all_equal": "Use 8 when best-plan hash and exact margin are equal for 8, 16 and 32 on all three episodes.",
+    "sixteen_equals_thirty_two": "Use 16 when 16 and 32 match exactly on all three episodes and 8 differs.",
+    "thirty_two_improves": "Plateau unresolved; stop the full battery and report. No tolerance is allowed."
+  },
+  "frontier_oracle_gap_gate": {
+    "per_route_reporting": true,
+    "crash_illegal": 0,
+    "replay_top": "NON_WORSE and mean game margin > 0",
+    "yarn14": "NON_WORSE on independent seeds",
+    "claim_boundary": "Passing beats frozen executable traces only, not the live leaderboard policy."
+  },
+  "budgets": {
+    "teacher": "unbounded-offline with resumable checkpoints",
+    "parallel_default": 2,
+    "parallel_max_before_rss_measurement": 2,
+    "online": "No disk/network writes and bounded first-occurrence diagnostics only."
+  },
+  "stop_conditions": [
+    "catalog audit is nonzero",
+    "serial/parallel output differs",
+    "beam 32 improves over 16 in the cheap sweep",
+    "any crash or illegal action",
+    "shared observation or replay offset contract fails",
+    "a replay trajectory is described as the live opponent policy"
+  ],
+  "distance_to_upload": "BLOCKED: valid teacher gap -> separate DISTILL student card -> EVAL-01 -> release/package guard -> latest-two incumbent restore",
+  "deliverables": [
+    "auditable asset and replay manifests",
+    "corrected shared replay helper and regression tests",
+    "PASS reason trace, E6 and safety fixes",
+    "parallel equivalence and beam plateau results",
+    "separate oracle_frontier and d1_teacher_gap decisions"
+  ]
+}
