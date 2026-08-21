@@ -14,34 +14,8 @@ PARENT = os.path.abspath(os.path.join(ROOT, ".."))
 if PARENT not in sys.path:
     sys.path.insert(0, PARENT)
 
+from tools.replay_agent import file_replay_agent  # noqa: E402
 from tools.replay_io import load_episode  # noqa: E402
-
-
-def file_replay_agent(path, seat):
-    replay = load_episode(path)
-    seat = int(seat)
-    canned = []
-    for row in replay.get("steps") or []:
-        if not isinstance(row, list) or seat >= len(row):
-            canned.append({"farmer": ["PASS"], "hands": [], "market": []})
-            continue
-        item = row[seat] or {}
-        action = item.get("action")
-        if isinstance(action, dict):
-            canned.append(action)
-        else:
-            canned.append({"farmer": ["PASS"], "hands": [], "market": []})
-
-    def agent(obs, _config):
-        try:
-            step = int(obs.get("step", 0) or 0)
-        except (TypeError, ValueError):
-            step = 0
-        if 0 <= step < len(canned):
-            return canned[step]
-        return {"farmer": ["PASS"], "hands": [], "market": []}
-
-    return agent
 
 
 def run_one(cand_path, replay_path, replay_seat, candidate_first):

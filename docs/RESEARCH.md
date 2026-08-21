@@ -84,13 +84,13 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-FRONTIER-ORACLE-GAP-REVERIFY` 为唯一 `PLAN_READY` 卡。旧 `oracle_frontier` replay Falsify 与 `d1_teacher_gap` tetsuya8 结果因 action offset 错误均为 `INVALIDATED_BY_REPLAY_ALIGNMENT`。** 禁止打包。蒸馏未授权。
+**`CARD-FRONTIER-ORACLE-GAP-REVERIFY` 为唯一 `RUNNING` 卡。旧 `oracle_frontier` replay Falsify 与 `d1_teacher_gap` tetsuya8 结果因 action offset 错误均为 `INVALIDATED_BY_REPLAY_ALIGNMENT`。** 禁止打包。蒸馏未授权。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
 ### CARD-FRONTIER-ORACLE-GAP-REVERIFY Correct A/B evidence and rerun the shared gate
 
-- **状态**：`RUNNING / PLATEAU_UNRESOLVED`。分支 `exp/win/frontier-oracle-gap-reverify` 从 `origin/main@7b2f6c2` 创建。正式路线名为 `oracle_frontier`（Oracle Frontier Falsification）与 `d1_teacher_gap`（D1 Teacher Gap Compiler）。修复实现 `2a0fd71`：默认测试 554 passed、boundary scan OK、catalog 88/88 audit OK；workers 1/2 等价。beam-8 cheap sweep 未完成 episode，已原子断点于 easy/hard layer 8、boundary layer 4；beam 16/32 未启动，不得宣称 plateau。
+- **状态**：`RUNNING / PLATEAU_UNRESOLVED`。分支 `exp/win/frontier-oracle-gap-reverify` 从 `origin/main@7b2f6c2` 创建。正式路线名为 `oracle_frontier`（Oracle Frontier Falsification）与 `d1_teacher_gap`（D1 Teacher Gap Compiler）。修复实现 `2a0fd71`：默认测试 554 passed、boundary scan OK、权威 `replay_catalog/references/top-live.json` 88/88 audit OK；workers 1/2 等价。beam-8 cheap sweep 未完成 episode，已原子断点于 easy/hard layer 8、boundary layer 4；beam 16/32 未启动，不得宣称 plateau。损坏 `.wt_oracle_frontier` 已恢复为 `archive/win/oracle-above-frontier-recovered-invalid` 后移除；A 的正式工具已选择性迁入本分支并统一使用共享 replay helper。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`（当前视为 `no`；本卡不蒸馏、不打包、不上传。）
 - **distance_to_upload**：`BLOCKED: valid teacher gap -> separate DISTILL student card -> EVAL-01 -> release/package guard -> latest-two incumbent restore`。
@@ -107,8 +107,8 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 
-- **状态**：`RUNNING`（Explain 已冻结；教师 v1 vs-pass seed0 **0 crash**。相对 production continuation：expand_land **+6878**，fert_dump_pref **+11080**，fert_withhold **−118254**。对 `pass` 不是高分层证伪。19100 未读。禁止蒸馏/打包。）
-- **证据（Observe 2026-08-19T01:21:25Z）**：CLI TOP10 各 8 场最近公开局。三条结果盆见 §3.5。tetsuya 该窗 8/8、カワシギ 0/8 是近窗采样，不是 BT。yarn14 对 tetsuya 开环 8 局 **2W/6L mean −17438**。strategy.json 网格（land_day7/min_herd4/max_paid3）未超过 yarn14。禁止把开环 2/8 写成击败 leaderboard leader。产物：`.wt_oracle_frontier/src/agent/experiments/results/oracle_above_frontier/`（`observe_multislice.json`、`infer_grid.json`）。
+- **状态**：`ARCHIVED_RECOVERED_INVALID_EVIDENCE`。原 worktree 无有效 HEAD，且 replay-agent 使用错误的 `steps[step]` 动作对齐；全部 replay Falsify 结果失效。完整非忽略快照与 5 个唯一 grid-cell 配置保存在 `archive/win/oracle-above-frontier-recovered-invalid`，仅作 provenance/hypothesis recovery。禁止蒸馏/打包。
+- **历史证据（Observe 2026-08-19T01:21:25Z）**：CLI TOP10 各 8 场最近公开局。三条结果盆见 §3.5。该快照和后续结果均从 archive tag 检索；其中 replay 对局不得用于当前门禁。禁止把开环轨迹写成击败 leaderboard leader。
 - **class**：`PRODUCTION_CANDIDATE`（教师未过 Falsify 前禁止蒸馏与上传）
 - **submission_capable**：`yes`（当前视为 `no`，直到 Falsify 过门）
 - **distance_to_upload**：`BLOCKED` 直到 Observe → Infer → Explain → Synthesize → Falsify 全过；其后仍须 DISTILL 学生过 `online-budget` 与 `EVAL-01`。本阶段不上传。
