@@ -72,13 +72,28 @@ class GameState:
 
         self.day, day_ok = _safe_nonnegative_int(obs.get("day", 0))
         self.hour, hour_ok = _safe_nonnegative_int(obs.get("hour", 0))
-        self.step, step_ok = _safe_nonnegative_int(obs.get("step", 0))
+        # `step` is NOT a guaranteed observation key: the pinned engine emits it
+        # only for seat 0, so seat 1 sees no `step` at all. Reading it with a
+        # default of 0 makes an ABSENT key indistinguishable from a genuine
+        # step 0, and the reconciliation block below would then overwrite the
+        # real day/hour with divmod(0, 24) == (0, 0) -- freezing the agent at
+        # day 0 hour 0 for the whole episode. Track presence separately and
+        # derive step from day/hour when the key is absent.
+        if isinstance(obs, dict) and "step" in obs:
+            self.step, step_ok = _safe_nonnegative_int(obs.get("step"))
+            step_present = True
+        else:
+            self.step, step_ok = 0, False
+            step_present = False
         if not day_ok:
             self.parse_warnings.append("invalid_day")
         if not hour_ok or self.hour >= 24:
             self.hour = 0
             hour_ok = False
             self.parse_warnings.append("invalid_hour")
+        if not step_ok and (not step_present) and day_ok and hour_ok:
+            self.step = self.day * 24 + self.hour
+            step_ok = True
         if not step_ok:
             self.parse_warnings.append("invalid_step")
         if step_ok:
@@ -87,8 +102,6 @@ class GameState:
                 self.parse_warnings.append("day_hour_step_mismatch")
             self.day = step_day
             self.hour = step_hour
-        elif day_ok and hour_ok:
-            self.step = self.day * 24 + self.hour
 
         self.remaining_overage = _remaining_overage(
             obs.get("remainingOverageTime")

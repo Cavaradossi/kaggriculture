@@ -37,7 +37,8 @@ class _Session:
     """
 
     __slots__ = ("turn", "_tracker", "controller", "plan", "opp_window",
-                 "plan_day", "plan_quadrants", "missions", "assign_state")
+                 "plan_day", "plan_quadrants", "missions", "assign_state",
+                 "pass_counts", "pass_first_step", "last_exception")
 
     def __init__(self, turn):
         self.turn = turn
@@ -49,6 +50,13 @@ class _Session:
         self.plan_quadrants = ()
         self.missions = []
         self.assign_state = {}
+        self.pass_counts = {
+            "intentional_pass": 0,
+            "degraded_pass": 0,
+            "exception_pass": 0,
+        }
+        self.pass_first_step = {}
+        self.last_exception = None
 
     def tracker(self):
         # Imported lazily: PERF-001 forbids paying for E6 at import time.
@@ -69,6 +77,34 @@ def reset_sessions():
         reset_q56_feature_log()
     except Exception:
         pass
+
+
+def session_diagnostics():
+    """Return a copy of bounded per-session fallback diagnostics for harnesses."""
+    return {
+        player: {
+            "pass_counts": dict(session.pass_counts),
+            "pass_first_step": dict(session.pass_first_step),
+            "last_exception": session.last_exception,
+        }
+        for player, session in _SESSIONS.items()
+    }
+
+
+def _is_global_pass(action):
+    if not isinstance(action, dict) or action.get("market"):
+        return False
+    units = [action.get("farmer")] + list(action.get("hands") or [])
+    return bool(units) and all(unit == ["PASS"] for unit in units)
+
+
+def _record_pass(session, reason, step, exception=None):
+    if session is None:
+        return
+    session.pass_counts[reason] += 1
+    session.pass_first_step.setdefault(reason, int(step or 0))
+    if exception is not None:
+        session.last_exception = type(exception).__name__
 
 
 def _session_for(player, turn):
@@ -247,6 +283,8 @@ def _compose(observation, state, session):
 def agent(observation, configuration):
     # ONLINE: never raise; deterministic fallback to PASS (INV-001/015).
     # Other modes: surface the exception instead of masking it as a false green.
+    session = None
+    state = None
     try:
         state = GameState(observation)
         if not state.parse_valid:
@@ -255,10 +293,23 @@ def agent(observation, configuration):
         ctl = session.controller
         ctl.begin_turn(state.remaining_overage, state.step, state.hour)
         try:
-            return _compose(observation, state, session)
+            action = _compose(observation, state, session)
+            if _is_global_pass(action):
+                degraded = (
+                    not ctl.stage_on(degrade.STAGE_CACHED_L1)
+                    and session.plan is None
+                )
+                _record_pass(
+                    session,
+                    "degraded_pass" if degraded else "intentional_pass",
+                    state.step,
+                )
+            return action
         finally:
             ctl.end_turn()
-    except Exception:
+    except Exception as exc:
+        step = state.step if state is not None else 0
+        _record_pass(session, "exception_pass", step, exception=exc)
         if get_run_mode() == RunMode.ONLINE:
             return empty_action()
         raise

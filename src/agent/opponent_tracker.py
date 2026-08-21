@@ -324,7 +324,7 @@ class OpponentTracker:
         total += self._day_net.get(p, 0.0)  # current (in-progress) day
         return float(total)
 
-    def confidence(self):
+    def confidence(self, direction="buy"):
         """Per-product read confidence in [0, 1] for the live consumer.
 
         A read is confident only when the inventory-conservation signal is LIVE
@@ -333,13 +333,15 @@ class OpponentTracker:
         width. A consumer must not act on an uninformed bound: that is exactly
         the noise that regressed the paired gate. Callers gate L3 on this.
         """
+        if direction not in ("buy", "sell"):
+            raise ValueError("direction must be 'buy' or 'sell'")
         out = {}
         for p in TRACKED:
             if not self._conserved[p]:
                 out[p] = 0.0
                 continue
-            lo, hi = self.intervals[p]["buy"]
-            width = max(1, hi - lo)            # posterior width (buy side)
+            lo, hi = self.intervals[p][direction]
+            width = max(1, hi - lo)
             prior = _PRIOR_WIDTH[p]
             out[p] = max(0.0, min(1.0, 1.0 - width / prior))
         return out

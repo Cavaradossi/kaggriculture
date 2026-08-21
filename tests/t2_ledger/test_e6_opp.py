@@ -236,6 +236,15 @@ def test_led008_tracker_output_feeds_score_candidate():
     assert len(r["shared_procurement_cost_path"]["WHEAT"]) == 5
 
 
+def test_confidence_is_direction_specific():
+    tracker = OpponentTracker()
+    tracker._conserved["WHEAT"] = True
+    tracker.intervals["WHEAT"]["buy"] = [0, 24]
+    tracker.intervals["WHEAT"]["sell"] = [0, _PRIOR_WIDTH["WHEAT"]]
+    assert tracker.confidence("buy")["WHEAT"] > 0.9
+    assert tracker.confidence("sell")["WHEAT"] == 0.0
+
+
 def test_e6_wheat_pressure_changes_the_live_day_plan(monkeypatch):
     from src.agent.planner_day import decide
     from src.agent.state_parser import GameState

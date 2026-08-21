@@ -1,0 +1,62 @@
+{
+  "kind": "b_dp_teacher_gap_on_tetsuya8",
+  "harness": "parallel_equivalence_v1",
+  "run_key": "6cafe0d3d1cb0d8a6a2e59a0a08cd1d39d8ac8b44f073830899b12799a9a85c4",
+  "warning": "Winning a frozen trace is not beating that team's live policy.",
+  "battery": "src/agent/experiments/results/frontier_oracle_gap_reverify/tetsuya8_battery.json",
+  "battery_sha256": "f8e0653ba6612b70ef4d47addec4f39b6931e0d27bb8e75fbce891193d782971",
+  "days": [
+    6
+  ],
+  "beam_width": 2,
+  "workers": 2,
+  "n_done": 1,
+  "n_total": 1,
+  "crashes": 0,
+  "wins": 0,
+  "draws": 1,
+  "losses": 0,
+  "mean_delta_margin": 0.0,
+  "mean_candidate_margin": -12198.0,
+  "mean_control_margin": -12198.0,
+  "games": [
+    {
+      "opponent": "factory",
+      "seed": 745845701,
+      "candidate_first": false,
+      "control_margin": -12198.0,
+      "candidate_margin": -12198.0,
+      "delta_margin": 0.0,
+      "control_crash": false,
+      "candidate_crash": false,
+      "episode_id": 94355264,
+      "replay_path": "replay/reference/top-live/episodes/episode-94355264-replay.json",
+      "replay_sha256": "b6cc84a41e51524f4896b363aedcbc8710800086f774e6074a83c607da86a142",
+      "replay_seat": 0,
+      "index": 1,
+      "n_total": 1,
+      "best_plan": [
+        [
+          6,
+          "production_continuation"
+        ]
+      ],
+      "best_plan_sha256": "548be98b554a5ee24d1aaa098a451c795a32ed7fbc86e03f6411cbddc448ffda",
+      "option_names": [
+        "production_continuation",
+        "wheat_cap_only",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "rollout_count": null,
+      "frontier_size": 1,
+      "worker_pid": 48300,
+      "wall_seconds": 28.218982200021856
+    }
+  ]
+}

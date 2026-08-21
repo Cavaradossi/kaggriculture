@@ -66,7 +66,7 @@ def wheat_net_sell(opp_intervals):
     return _signed_midpoint(lv, "Q_sell_opp") - _signed_midpoint(lv, "Q_buy_opp")
 
 
-def _confidence_for(confidence, product):
+def _confidence_for(confidence, product, direction):
     """Resolve a per-product confidence in [0,1].
 
     ``confidence`` may be:
@@ -74,13 +74,13 @@ def _confidence_for(confidence, product):
                            and the legacy A/B harness, act unconditionally);
       * a dict          -> looked up by product (missing == 0.0, i.e. act only
                            when a real read exists);
-      * an OpponentTracker -> its ``confidence()`` accessor is used.
+      * an OpponentTracker -> its directional ``confidence()`` is used.
     """
     if confidence is None:
         return 1.0
     if hasattr(confidence, "confidence"):
         try:
-            return float(confidence.confidence().get(product, 0.0))
+            return float(confidence.confidence(direction).get(product, 0.0))
         except Exception:
             return 0.0
     if isinstance(confidence, dict):
@@ -110,7 +110,7 @@ def apply_production(plan, opp_intervals, cfg=None, force=False, confidence=None
     conf_thr = float(cfg.get("confidence_threshold", 0.5))
     if shift <= 0:
         return plan
-    if not force and _confidence_for(confidence, "WHEAT") < conf_thr:
+    if not force and _confidence_for(confidence, "WHEAT", "buy") < conf_thr:
         return plan
     pressure = wheat_net_buy(opp_intervals)
     if pressure <= threshold:
@@ -159,7 +159,7 @@ def sell_hold_products(opp_intervals, cfg=None, force=False, confidence=None):
     for product in products:
         if product == "FERTILIZER":
             continue  # we never sell fertilizer; nothing to hold
-        if not force and _confidence_for(confidence, product) < conf_thr:
+        if not force and _confidence_for(confidence, product, "sell") < conf_thr:
             continue
         if net_sell(opp_intervals, product) > threshold:
             held.add(product)

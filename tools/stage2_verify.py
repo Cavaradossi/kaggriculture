@@ -107,17 +107,8 @@ def live_pool():
 
 
 def live_replay_agent(steps, seat):
-    n = len(steps)
-    def agent(obs, _config):
-        step = int((obs or {}).get("step", 0))
-        if 0 <= step < n:
-            row = steps[step]
-            if isinstance(row, list) and seat < len(row):
-                a = row[seat].get("action")
-                if isinstance(a, dict):
-                    return a
-        return {"farmer": ["PASS"], "hands": [], "market": []}
-    return agent
+    from tools.replay_agent import replay_agent_from_steps
+    return replay_agent_from_steps(steps, seat)
 
 
 def run_gate_for(mode, opponents, seeds, combo, baseline=None,
