@@ -1535,6 +1535,18 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
                 # Top-1 liquidates the opening melon cohort around day 11 and
                 # does not recommit scarce expansion cash to another long cycle.
                 plant_caps["MELON"] = state.crop_count("MELON")
+    # P-option: clean WHEAT-only cap override (teacher conditional wheat lever).
+    # Enabled only via temporary_overrides (teacher option intent); OFF by
+    # default so production stays byte-identical. Overrides ONLY the WHEAT cap;
+    # every other crop keeps its production value (unlike the staged-cap2
+    # bundle, which also rewrites CARROT/TOMATO/MELON/STRAWBERRY). Placed after
+    # the staged block so it wins regardless of path.
+    if _strategy.is_enabled(_strategy.L_WHEAT_CAP_OVERRIDE):
+        plant_caps["WHEAT"] = int(
+            _strategy.params(_strategy.L_WHEAT_CAP_OVERRIDE).get(
+                "wheat_cap_override_value", 56
+            )
+        )
     # Plant priority is land-aware (see constants._CROP_PLANT_PRIORITY for the
     # rationale). Both paths bring STRAWBERRY forward so early capacity is not
     # swallowed by MELON/WHEAT before the diversified seeds are planted.

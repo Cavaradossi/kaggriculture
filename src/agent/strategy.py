@@ -35,6 +35,7 @@ L_META_CONTROL = "meta_control"     # L4: in-game lead/lag risk calibration
 # STRAWBERRY rather than being swallowed by MELON/WHEAT. Defaults OFF per the
 # BLUEPRINT promotion discipline: must pass the strict paired gate before ON.
 L_STAGED_CAP2 = "staged_cap2"
+L_WHEAT_CAP_OVERRIDE = "wheat_cap_override"  # P-option: clean WHEAT-only cap override (teacher conditional wheat lever); OFF by default, production byte-identical.
 L_SPATIAL_CLUSTER = "spatial_cluster"  # P1: crop-layout bias, independent of land
 L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
 L_TERMINAL_SWEEP = "terminal_sweep"    # dynamic day-29 crew from visible work
@@ -83,7 +84,7 @@ L_SUPPLY_INTERVAL = "supply_interval"      # E3 hold sells when opp dumps
 # because it patched Hungarian post-hoc; this replaces the re-run entirely.
 L_ASSIGNMENT_CACHE = "assignment_cache"
 
-ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
+ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2, L_WHEAT_CAP_OVERRIDE,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
@@ -101,6 +102,7 @@ DEFAULTS = {
     L_E6_CONSUMER: False,
     L_META_CONTROL: False,
     L_STAGED_CAP2: False,
+    L_WHEAT_CAP_OVERRIDE: False,
     L_SPATIAL_CLUSTER: False,
     L_TERMINAL_CREW: False,
     L_TERMINAL_SWEEP: False,
@@ -202,6 +204,7 @@ PARAM_DEFAULTS = {
         "maintenance_fallback_backlog_ratio": 1.5,
         "maintenance_fallback_cash_floor": 1000,
     },
+    L_WHEAT_CAP_OVERRIDE: {"wheat_cap_override_value": 56},
     L_SPATIAL_CLUSTER: {},
     L_TERMINAL_CREW: {"hands": 4},
     L_TERMINAL_SWEEP: {

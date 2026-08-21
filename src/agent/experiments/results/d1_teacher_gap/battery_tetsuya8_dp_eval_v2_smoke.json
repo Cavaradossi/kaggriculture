@@ -1,0 +1,63 @@
+{
+  "kind": "b_dp_teacher_gap_on_tetsuya8",
+  "harness": "b_dp_tetsuya8_v2_smoke",
+  "warning": "Winning a frozen trace is not beating that team's live policy.",
+  "battery": "D:/project/Kaggriculture/.wt_oracle_frontier/src/agent/experiments/results/oracle_above_frontier/falsify_yarn14_vs_tetsuya8.json",
+  "days": [
+    28,
+    29,
+    30
+  ],
+  "beam_width": 16,
+  "option_names": [
+    "production_continuation",
+    "wheat_cap_only",
+    "dump_only",
+    "engine_min_land_dump",
+    "engine_min_land_dump_d8",
+    "engine_min_land_dump_d8_yarn14",
+    "product_dump",
+    "engine_min_land_dump_d8_yarn14_product",
+    "thin_herd_land3_dump"
+  ],
+  "n_done": 1,
+  "n_total": 1,
+  "crashes": 0,
+  "wins": 1,
+  "draws": 0,
+  "losses": 0,
+  "mean_delta_margin": 130.0,
+  "mean_candidate_margin": 7681.0,
+  "mean_control_margin": 7551.0,
+  "games": [
+    {
+      "opponent": "factory",
+      "seed": 745845701,
+      "candidate_first": false,
+      "control_margin": 7551.0,
+      "candidate_margin": 7681.0,
+      "delta_margin": 130.0,
+      "control_crash": false,
+      "candidate_crash": false,
+      "episode_id": 94355264,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94355264-replay.json",
+      "replay_seat": 0,
+      "index": 1,
+      "n_total": 1,
+      "best_plan": [
+        [
+          28,
+          "product_dump"
+        ],
+        [
+          29,
+          "engine_min_land_dump"
+        ],
+        [
+          30,
+          "dump_only"
+        ]
+      ]
+    }
+  ]
+}

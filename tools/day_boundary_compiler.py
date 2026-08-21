@@ -44,6 +44,18 @@ def compile_day_options():
             "intent": {},
         },
         {
+            "name": "wheat_cap_only",
+            "always": False,
+            "edge_ids": ["wheat_feed_reserve_gap"],
+            "description": (
+                "Clean WHEAT-only cap override (56) through the "
+                "wheat_cap_override layer; no herd/land/melon/strawberry "
+                "changes. Isolates the conditional wheat-surplus lever from "
+                "the staged-cap2 bundle."
+            ),
+            "intent": {"wheat_cap_override": 56},
+        },
+        {
             "name": "dump_only",
             "always": False,
             "edge_ids": ["fertilizer_price_path"],
@@ -195,11 +207,25 @@ def act_with_intent(observation, configuration, intent, player=None):
     intent = intent or {}
     old_reserve = pd.LAND_CASH_RESERVE
     staged = intent.get("staged") or {}
+    wheat_ovr = intent.get("wheat_cap_override")
     try:
         if intent.get("engine_land_reserve"):
             pd.LAND_CASH_RESERVE = -int(WORKING_CAPITAL)
-        if staged:
+        if staged and wheat_ovr is not None:
             with st.temporary_overrides(params_by_layer={"staged_cap2": staged}):
+                with st.temporary_overrides(
+                    layers={st.L_WHEAT_CAP_OVERRIDE: True},
+                    params_by_layer={st.L_WHEAT_CAP_OVERRIDE: {"wheat_cap_override_value": int(wheat_ovr)}},
+                ):
+                    raw = production_agent(observation, configuration)
+        elif staged:
+            with st.temporary_overrides(params_by_layer={"staged_cap2": staged}):
+                raw = production_agent(observation, configuration)
+        elif wheat_ovr is not None:
+            with st.temporary_overrides(
+                layers={st.L_WHEAT_CAP_OVERRIDE: True},
+                params_by_layer={st.L_WHEAT_CAP_OVERRIDE: {"wheat_cap_override_value": int(wheat_ovr)}},
+            ):
                 raw = production_agent(observation, configuration)
         else:
             raw = production_agent(observation, configuration)
