@@ -1,0 +1,203 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "n": 8,
+  "wins": 4,
+  "draws": 0,
+  "losses": 4,
+  "paired_score": 0.5,
+  "ci_low": 0.21521252682444186,
+  "ci_high": 0.7847874731755582,
+  "mean_reward": 81180.1875,
+  "min_reward": 37763.0,
+  "crashes": 0,
+  "game_count": 16,
+  "game_wins": 7,
+  "game_draws": 0,
+  "game_losses": 9,
+  "clusters": [
+    {
+      "cluster": 0,
+      "games": 2,
+      "margin_sum": -882.0,
+      "outcome": 0.0
+    },
+    {
+      "cluster": 1,
+      "games": 2,
+      "margin_sum": 2543.0,
+      "outcome": 1.0
+    },
+    {
+      "cluster": 2,
+      "games": 2,
+      "margin_sum": -1333.0,
+      "outcome": 0.0
+    },
+    {
+      "cluster": 3,
+      "games": 2,
+      "margin_sum": -6766.0,
+      "outcome": 0.0
+    },
+    {
+      "cluster": 4,
+      "games": 2,
+      "margin_sum": -7790.0,
+      "outcome": 0.0
+    },
+    {
+      "cluster": 5,
+      "games": 2,
+      "margin_sum": 4472.0,
+      "outcome": 1.0
+    },
+    {
+      "cluster": 6,
+      "games": 2,
+      "margin_sum": 523.0,
+      "outcome": 1.0
+    },
+    {
+      "cluster": 7,
+      "games": 2,
+      "margin_sum": 803.0,
+      "outcome": 1.0
+    }
+  ],
+  "games": [
+    {
+      "seed": 0,
+      "candidate_reward": 63315.0,
+      "opponent_reward": 63756.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 0,
+      "candidate_reward": 63315.0,
+      "opponent_reward": 63756.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 1,
+      "candidate_reward": 108523.0,
+      "opponent_reward": 111507.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 1,
+      "candidate_reward": 114700.0,
+      "opponent_reward": 109173.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 2,
+      "candidate_reward": 52742.0,
+      "opponent_reward": 50316.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 2,
+      "candidate_reward": 61474.0,
+      "opponent_reward": 65233.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 3,
+      "candidate_reward": 100980.0,
+      "opponent_reward": 112374.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 3,
+      "candidate_reward": 108150.0,
+      "opponent_reward": 103522.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 4,
+      "candidate_reward": 39428.0,
+      "opponent_reward": 42926.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 4,
+      "candidate_reward": 37763.0,
+      "opponent_reward": 42055.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 5,
+      "candidate_reward": 103821.0,
+      "opponent_reward": 99497.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 5,
+      "candidate_reward": 102109.0,
+      "opponent_reward": 101961.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 6,
+      "candidate_reward": 94779.0,
+      "opponent_reward": 94239.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 6,
+      "candidate_reward": 107607.0,
+      "opponent_reward": 107624.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 7,
+      "candidate_reward": 69139.0,
+      "opponent_reward": 72180.0,
+      "status": "DONE"
+    },
+    {
+      "seed": 7,
+      "candidate_reward": 71038.0,
+      "opponent_reward": 67194.0,
+      "status": "DONE"
+    }
+  ],
+  "spec_path": "/Users/minerva/Downloads/Kaggriculture/src/agent/experiments/specs/macro_mix_relaxed.json",
+  "spec": {
+    "layers": {
+      "macro_mix": true
+    },
+    "params_by_layer": {
+      "macro_mix": {
+        "phase_priority": [
+          "STRAWBERRY",
+          "CARROT",
+          "TOMATO",
+          "WHEAT",
+          "MELON"
+        ],
+        "phase_seed_priority": [
+          "STRAWBERRY",
+          "CARROT",
+          "TOMATO",
+          "WHEAT",
+          "MELON"
+        ],
+        "expansion_melon_cap": 15,
+        "production_melon_cap": 12
+      }
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "opponent": "current production defaults",
+  "gate": "paired seed-cluster win rate vs current production"
+}

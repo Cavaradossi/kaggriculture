@@ -1,0 +1,35 @@
+{
+  "id": "cohort-control-standalone-001",
+  "status": "REJECTED_TRAIN_GATE",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/cohort_control_standalone.json",
+    "unique_change": "staged_cap2.cohort_control=true via temporary override only",
+    "production_defaults_changed": false
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree",
+    "routing_mode": "hungarian",
+    "staged_cap2": true,
+    "cohort_control": false
+  },
+  "train_gate": {
+    "evidence": "replay_catalog/references/cohort-control-standalone-001-train.json",
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "clusters": 8,
+    "wins": 2,
+    "draws": 0,
+    "losses": 6,
+    "paired_score": 0.25,
+    "wilson95": [0.07147768885802763, 0.5907301208974108],
+    "mean_reward": 75410.625,
+    "min_reward": 39380.0,
+    "crashes": 0,
+    "verdict": "INCONCLUSIVE"
+  },
+  "decision": {
+    "action": "do_not_promote",
+    "validation": "not_read",
+    "holdout": "sealed",
+    "reason": "Standalone cohort_control did not pass the preregistered train gate against current production. The result is not a crash or schema failure, but the paired seed-cluster direction is negative: only seeds 4 and 7 are positive after summing both seat orientations."
+  }
+}

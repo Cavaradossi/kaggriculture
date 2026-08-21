@@ -1,0 +1,67 @@
+{
+  "id": "option-consumer-001",
+  "stage": "strategy_candidate",
+  "hypothesis": "A coupled day-boundary macro option that jointly advances second paid land, crew envelope, crop mix, and cash reserve can improve paired closed-loop performance where isolated land, crew, and crop-cap switches failed.",
+  "unique_change": "Add a default-OFF option_consumer strategy layer. When a day9-18 normalized state satisfies cash, herd, crop, and shed preconditions, it switches to a joint production-push bundle: target second paid land, max-day-hand envelope, higher WHEAT/STRAWBERRY throughput, capped MELON, and explicit option telemetry.",
+  "architecture_family": "P2/P3 day-level option consumer",
+  "mechanism_explanation": "The compiler foundation proved feasible option labels, but no online consumer existed. This candidate consumes the same state shape at constant cost and changes only macro bundle outputs. The acceptance scenario requires expansion and production-push to be jointly feasible; if either cash reserve, herd, crop base, or shed headroom is missing, the candidate is a no-op.",
+  "minimal_deterministic_scenarios": [
+    "day9, cash 3200, one paid land, herd 10, 36 crops, shed 40: option_consumer triggers second paid land target plus production-push mix",
+    "same state with cash below land price plus reserve: no trigger",
+    "same state with full shed: no production-push trigger",
+    "layer OFF: production behavior is unchanged; telemetry remains false/null"
+  ],
+  "splits": {
+    "train": {
+      "seeds": [30, 31],
+      "opponents": [
+        "melon_front_run",
+        "fertilizer_wheat_dump",
+        "early_land2_capital",
+        "top_tier_cow_sheep_profile",
+        "melon_pressure_probe"
+      ],
+      "mirror": true,
+      "games": 20
+    },
+    "validation": {
+      "seeds": [32, 33],
+      "opponents": [
+        "melon_front_run",
+        "fertilizer_wheat_dump",
+        "early_land2_capital",
+        "top_tier_cow_sheep_profile",
+        "melon_pressure_probe"
+      ],
+      "mirror": true,
+      "sealed_until_train_passes": true
+    },
+    "holdout": {
+      "seeds": [34, 35],
+      "opponents": [
+        "melon_front_run",
+        "fertilizer_wheat_dump",
+        "early_land2_capital",
+        "top_tier_cow_sheep_profile",
+        "melon_pressure_probe"
+      ],
+      "mirror": true,
+      "sealed_until_validation_passes": true
+    }
+  },
+  "train_gate": {
+    "tool": "tools/scripted_opponent_matrix.py --compare-control",
+    "strictly_better": "candidate_vs_control wins > losses, mean_reward_delta > 0, min_reward_delta >= 0, candidate_crashes == 0, control_crashes == 0",
+    "failure": "If train gate fails, reject without reading validation or holdout. Do not tune thresholds inside this experiment."
+  },
+  "promotion_gate": {
+    "requires": [
+      "train gate pass",
+      "validation gate pass on sealed seeds",
+      "holdout read once and non-regression",
+      "frozen champion and current production control both beaten",
+      "default pytest, boundary, smoke720, package, BUILD_ID audit"
+    ],
+    "upload": "Allowed only if all strict gates pass and latest-2 contains a frozen champion restore."
+  }
+}

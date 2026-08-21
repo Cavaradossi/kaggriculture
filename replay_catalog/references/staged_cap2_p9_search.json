@@ -1,0 +1,746 @@
+{
+  "layer": "joint_strategic_option",
+  "opponent": "pass",
+  "train_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "held_out_seeds": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "workers": 10,
+  "start_method": "spawn",
+  "seconds": 132.66,
+  "n_combos": 12,
+  "grid": "p9",
+  "note": "P9 joint strategic-option Gate-B search (BLUEPRINT \u00a716.19.17). Activates ROUTE-ZONE-001 (routing='zone'; production is 'hungarian' so route_zone is dormant) jointly with staged_cap2 land/crew/cohort timing. staged_cap2 is ALREADY ON in production strategy.json -- the novel lever is route_zone activation + the \u00a716.6 joint option. Injected only via temporary_overrides; strategy.json untouched. Stage1 = min_s reward[s]/baseline[s] >= 0.98 on seeds 0-11. Stage2 = held-out 12-23 mean/min non-regression AND Wilson ci_low of P(combo>baseline) > 0.5.",
+  "baseline": {
+    "per_seed_reward": [
+      131569.0,
+      164051.0,
+      143857.0,
+      132352.0,
+      138200.0,
+      117859.0,
+      134128.0,
+      124421.0,
+      126274.0,
+      120585.0,
+      103061.0,
+      134011.0,
+      130861.0,
+      105024.0,
+      118991.0,
+      150896.0,
+      94249.0,
+      143754.0,
+      146481.0,
+      122040.0,
+      110138.0,
+      122241.0,
+      141729.0,
+      116644.0
+    ],
+    "train_mean": 130864.0,
+    "train_min": 103061.0,
+    "held_out_mean": 125254.0,
+    "held_out_min": 94249.0,
+    "seed0": 131569.0
+  },
+  "n_stage1_pass": 0,
+  "n_stage2_pass": 0,
+  "survivors": [],
+  "ranked": [
+    {
+      "params": {
+        "routing": "zone",
+        "layers": {
+          "staged_cap2": true,
+          "route_zone": true
+        },
+        "params": {
+          "route_zone": {
+            "zone_penalty": 8,
+            "shed_penalty": 6
+          }
+        }
+      },
+      "family": "p9_rz_pen",
+      "per_seed_reward": [
+        124137.0,
+        137552.0,
+        137202.0,
+        144228.0,
+        145705.0,
+        93376.0,
+        149831.0,
+        134650.0,
+        126448.0,
+        94726.0,
+        114225.0,
+        123806.0,
+        135733.0,
+        100413.0,
+        128279.0,
+        151406.0,
+        102515.0,
+        130570.0,
+        149262.0,
+        99371.0,
+        121115.0,
+        122942.0,
+        152920.0,
+        134462.0
+      ],
+      "stage1_pass": false,
+      "stage2_pass": false,
+      "train_min_ratio": 0.785554,
+      "n_wins_held_out": 9,
+      "wilson_ci_low": 0.46769,
+      "wilson_ci_high": 0.91106,
+      "mean": 127415.7,
+      "min": 99371.0,
+      "mean_delta": 2161.7,
+      "min_delta": 5122.0,
+      "train_mean": 127157.2,
+      "train_min": 93376.0,
+      "train_mean_delta": -3706.8,
+      "n_seeds_changed": 24
+    },
+    {
+      "params": {
+        "routing": "zone",
+        "layers": {
+          "staged_cap2": true,
+          "route_zone": true
+        },
+        "params": {
+          "route_zone": {
+            "zone_penalty": 8,
+            "shed_penalty": 2
+          }
+        }
+      },
+      "family": "p9_rz_pen",
+      "per_seed_reward": [
+        124137.0,
+        137552.0,
+        137202.0,
+        136656.0,
+        147926.0,
+        93376.0,
+        149831.0,
+        134650.0,
+        125221.0,
+        94726.0,
+        114225.0,
+        123806.0,
+        135733.0,
+        100413.0,
+        128279.0,
+        151406.0,
+        102515.0,
+        130570.0,
+        149262.0,
+        99371.0,
+        121115.0,
+        122942.0,
+        148283.0,
+        131113.0
+      ],
+      "stage1_pass": false,
+      "stage2_pass": false,
+      "train_min_ratio": 0.785554,
+      "n_wins_held_out": 9,
+      "wilson_ci_low": 0.46769,
+      "wilson_ci_high": 0.91106,
+      "mean": 126750.2,
+      "min": 99371.0,
+      "mean_delta": 1496.2,
+      "min_delta": 5122.0,
+      "train_mean": 126609.0,
+      "train_min": 93376.0,
+      "train_mean_delta": -4255.0,
+      "n_seeds_changed": 24
+    },
+    {
+      "params": {
+        "routing": "zone",
+        "layers": {
+          "staged_cap2": true,
+          "route_zone": true
+        },
+        "params": {
+          "staged_cap2": {
+            "second_land_day": 10
+          }
+        }
+      },
+      "family": "p9_land",
+      "per_seed_reward": [
+        87780.0,
+        145721.0,
+        120098.0,
+        141320.0,
+        142717.0,
+        90894.0,
+        142883.0,
+        118020.0,
+        139535.0,
+        144625.0,
+        121148.0,
+        131801.0,
+        127333.0,
+        131347.0,
+        127431.0,
+        137693.0,
+        89251.0,
+        136910.0,
+        134996.0,
+        102325.0,
+        118578.0,
+        128206.0,
+        144029.0,
+        122848.0
+      ],
+      "stage1_pass": false,
+      "stage2_pass": false,
+      "train_min_ratio": 0.667178,
+      "n_wins_held_out": 6,
+      "wilson_ci_low": 0.253778,
+      "wilson_ci_high": 0.746222,
+      "mean": 125078.9,
+      "min": 89251.0,
+      "mean_delta": -175.1,
+      "min_delta": -4998.0,
+      "train_mean": 127211.8,
+      "train_min": 87780.0,
+      "train_mean_delta": -3652.2,
+      "n_seeds_changed": 24
+    },
+    {
+      "params": {
+        "routing": "zone",
+        "layers": {
+          "staged_cap2": true,
+          "route_zone": true
+        },
+        "params": {
+          "staged_cap2": {
+            "cohort_control": true
+          }
+        }
+      },
+      "family": "p9_cohort",
+      "per_seed_reward": [
+        93836.0,
+        146642.0,
+        136770.0,
+        132313.0,
+        144547.0,
+        108074.0,
+        145077.0,
+        119728.0,
+        136536.0,
+        127224.0,
+        139362.0,
+        136867.0,
+        135173.0,
+        104337.0,
+        132657.0,
+        150810.0,
+        63223.0,
+        145260.0,
+        130588.0,
+        109238.0,
+        117709.0,
+        127732.0,
+        131298.0,
+        139348.0
+      ],
+      "stage1_pass": false,
+      "stage2_pass": false,
+      "train_min_ratio": 0.713208,
+      "n_wins_held_out": 6,
+      "wilson_ci_low": 0.253778,
+      "wilson_ci_high": 0.746222,
+      "mean": 123947.8,
+      "min": 63223.0,
+      "mean_delta": -1306.2,
+      "min_delta": -31026.0,
+      "train_mean": 130581.3,
+      "train_min": 93836.0,
+      "train_mean_delta": -282.7,
+      "n_seeds_changed": 24
+    },
+    {
+      "params": {
+        "routing": "zone",
+        "layers": {
+          "staged_cap2": true,
+          "route_zone": true
+        },
+        "params": {
+          "route_zone": {
+            "zone_penalty": 6,
+            "shed_penalty": 4
+          }
+        }
+      },
+      "family": "p9_rz_on",
+      "per_seed_reward": [
+        93836.0,
+        146642.0,
+        136770.0,
+        132313.0,
+        144547.0,
+        108011.0,
+        145077.0,
+        119728.0,
+        136211.0,
+        127224.0,
+        139362.0,
+        136867.0,
+        135173.0,
+        104242.0,
+        132657.0,
+        150810.0,
+        63224.0,
+        145260.0,
+        130544.0,
+        109238.0,
+        117709.0,
+        127732.0,
+        131298.0,
+        139336.0
+      ],
+      "stage1_pass": false,
+      "stage2_pass": false,
+      "train_min_ratio": 0.713208,
+      "n_wins_held_out": 6,
+      "wilson_ci_low": 0.253778,
+      "wilson_ci_high": 0.746222,
+      "mean": 123935.2,
+      "min": 63224.0,
+      "mean_delta": -1318.8,
+      "min_delta": -31025.0,
+      "train_mean": 130549.0,
+      "train_min": 93836.0,
+      "train_mean_delta": -315.0,
+      "n_seeds_changed": 24
+    },
+    {
+      "params": {
+        "routing": "zone",
+        "layers": {
+          "staged_cap2": true,
+          "route_zone": true
+        },
+        "params": {
+          "staged_cap2": {
+            "expansion_hands": 14
+          }
+        }
+      },
+      "family": "p9_crew",
+      "per_seed_reward": [
+        92471.0,
+        141748.0,
+        120686.0,
+        143309.0,
+        128175.0,
+        88744.0,
+        141648.0,
+        133123.0,
+        134134.0,
+        124893.0,
+        132289.0,
+        142219.0,
+        132972.0,
+        100157.0,
+        125713.0,
+        154993.0,
+        89778.0,
+        143894.0,
+        125199.0,
+        114166.0,
+        95867.0,
+        127879.0,
+        139293.0,
+        116900.0
+      ],
+      "stage1_pass": false,
+      "stage2_pass": false,
+      "train_min_ratio": 0.702833,
+      "n_wins_held_out": 6,
+      "wilson_ci_low": 0.253778,
+      "wilson_ci_high": 0.746222,
+      "mean": 122234.2,
+      "min": 89778.0,
+      "mean_delta": -3019.8,
+      "min_delta": -4471.0,
+      "train_mean": 126953.2,
+      "train_min": 88744.0,
+      "train_mean_delta": -3910.8,
+      "n_seeds_changed": 24
+    },
+    {
+      "params": {
+        "routing": "zone",
+        "layers": {
+          "staged_cap2": true,
+          "route_zone": true
+        },
+        "params": {
+          "route_zone": {
+            "zone_penalty": 4,
+            "shed_penalty": 6
+          }
+        }
+      },
+      "family": "p9_rz_pen",
+      "per_seed_reward": [
+        87336.0,
+        145829.0,
+        137164.0,
+        131948.0,
+        144162.0,
+        98560.0,
+        150481.0,
+        118796.0,
+        137348.0,
+        124122.0,
+        131897.0,
+        136387.0,
+        132565.0,
+        95668.0,
+        124096.0,
+        148136.0,
+        65494.0,
+        135780.0,
+        134319.0,
+        122917.0,
+        113063.0,
+        129120.0,
+        126638.0,
+        133584.0
+      ],
+      "stage1_pass": false,
+      "stage2_pass": false,
+      "train_min_ratio": 0.663804,
+      "n_wins_held_out": 6,
+      "wilson_ci_low": 0.253778,
+      "wilson_ci_high": 0.746222,
+      "mean": 121781.7,
+      "min": 65494.0,
+      "mean_delta": -3472.3,
+      "min_delta": -28755.0,
+      "train_mean": 128669.2,
+      "train_min": 87336.0,
+      "train_mean_delta": -2194.8,
+      "n_seeds_changed": 24
+    },
+    {
+      "params": {
+        "routing": "zone",
+        "layers": {
+          "staged_cap2": true,
+          "route_zone": true
+        },
+        "params": {
+          "staged_cap2": {
+            "second_land_day": 9
+          }
+        }
+      },
+      "family": "p9_land",
+      "per_seed_reward": [
+        89320.0,
+        146755.0,
+        144913.0,
+        139965.0,
+        146777.0,
+        94727.0,
+        137767.0,
+        128454.0,
+        131166.0,
+        110301.0,
+        121302.0,
+        134279.0,
+        122287.0,
+        94691.0,
+        126152.0,
+        144572.0,
+        52226.0,
+        144131.0,
+        132112.0,
+        110477.0,
+        119096.0,
+        127531.0,
+        138976.0,
+        124333.0
+      ],
+      "stage1_pass": false,
+      "stage2_pass": false,
+      "train_min_ratio": 0.678883,
+      "n_wins_held_out": 5,
+      "wilson_ci_low": 0.193257,
+      "wilson_ci_high": 0.680493,
+      "mean": 119715.3,
+      "min": 52226.0,
+      "mean_delta": -5538.7,
+      "min_delta": -42023.0,
+      "train_mean": 127143.8,
+      "train_min": 89320.0,
+      "train_mean_delta": -3720.2,
+      "n_seeds_changed": 24
+    },
+    {
+      "params": {
+        "routing": "zone",
+        "layers": {
+          "staged_cap2": true,
+          "route_zone": true
+        },
+        "params": {
+          "staged_cap2": {
+            "expansion_hands": 8
+          }
+        }
+      },
+      "family": "p9_crew",
+      "per_seed_reward": [
+        94587.0,
+        141084.0,
+        119731.0,
+        137603.0,
+        140067.0,
+        81350.0,
+        147081.0,
+        132507.0,
+        126696.0,
+        124025.0,
+        126473.0,
+        119492.0,
+        129061.0,
+        98275.0,
+        125583.0,
+        144655.0,
+        59148.0,
+        129421.0,
+        115780.0,
+        106813.0,
+        125806.0,
+        133199.0,
+        138903.0,
+        127817.0
+      ],
+      "stage1_pass": false,
+      "stage2_pass": false,
+      "train_min_ratio": 0.690232,
+      "n_wins_held_out": 4,
+      "wilson_ci_low": 0.138118,
+      "wilson_ci_high": 0.609382,
+      "mean": 119538.4,
+      "min": 59148.0,
+      "mean_delta": -5715.6,
+      "min_delta": -35101.0,
+      "train_mean": 124224.7,
+      "train_min": 81350.0,
+      "train_mean_delta": -6639.3,
+      "n_seeds_changed": 24
+    },
+    {
+      "params": {
+        "routing": "zone",
+        "layers": {
+          "staged_cap2": true,
+          "route_zone": true
+        },
+        "params": {
+          "staged_cap2": {
+            "expansion_hands": 10
+          }
+        }
+      },
+      "family": "p9_crew",
+      "per_seed_reward": [
+        94587.0,
+        141084.0,
+        119731.0,
+        137603.0,
+        140067.0,
+        81350.0,
+        147081.0,
+        132507.0,
+        126696.0,
+        124025.0,
+        126473.0,
+        119492.0,
+        129061.0,
+        98275.0,
+        125583.0,
+        144655.0,
+        59148.0,
+        129421.0,
+        115780.0,
+        106813.0,
+        125806.0,
+        133199.0,
+        138903.0,
+        127817.0
+      ],
+      "stage1_pass": false,
+      "stage2_pass": false,
+      "train_min_ratio": 0.690232,
+      "n_wins_held_out": 4,
+      "wilson_ci_low": 0.138118,
+      "wilson_ci_high": 0.609382,
+      "mean": 119538.4,
+      "min": 59148.0,
+      "mean_delta": -5715.6,
+      "min_delta": -35101.0,
+      "train_mean": 124224.7,
+      "train_min": 81350.0,
+      "train_mean_delta": -6639.3,
+      "n_seeds_changed": 24
+    },
+    {
+      "params": {
+        "routing": "zone",
+        "layers": {
+          "staged_cap2": true,
+          "route_zone": true
+        },
+        "params": {
+          "route_zone": {
+            "zone_penalty": 4,
+            "shed_penalty": 4
+          },
+          "staged_cap2": {
+            "expansion_hands": 12,
+            "second_land_day": 10
+          }
+        }
+      },
+      "family": "p9_joint",
+      "per_seed_reward": [
+        108665.0,
+        148044.0,
+        124975.0,
+        128944.0,
+        136938.0,
+        85383.0,
+        146308.0,
+        135402.0,
+        136653.0,
+        128889.0,
+        136869.0,
+        127155.0,
+        133589.0,
+        98881.0,
+        133784.0,
+        132669.0,
+        90581.0,
+        141698.0,
+        142333.0,
+        107785.0,
+        107329.0,
+        119253.0,
+        118754.0,
+        117043.0
+      ],
+      "stage1_pass": false,
+      "stage2_pass": false,
+      "train_min_ratio": 0.72445,
+      "n_wins_held_out": 3,
+      "wilson_ci_low": 0.08894,
+      "wilson_ci_high": 0.53231,
+      "mean": 120308.2,
+      "min": 90581.0,
+      "mean_delta": -4945.8,
+      "min_delta": -3668.0,
+      "train_mean": 128685.4,
+      "train_min": 85383.0,
+      "train_mean_delta": -2178.6,
+      "n_seeds_changed": 24
+    },
+    {
+      "params": {
+        "routing": "zone",
+        "layers": {
+          "staged_cap2": true,
+          "route_zone": true
+        },
+        "params": {
+          "route_zone": {
+            "zone_penalty": 4,
+            "shed_penalty": 2
+          }
+        }
+      },
+      "family": "p9_rz_pen",
+      "per_seed_reward": [
+        91301.0,
+        145829.0,
+        136397.0,
+        131948.0,
+        144162.0,
+        98560.0,
+        146952.0,
+        138141.0,
+        140065.0,
+        124207.0,
+        140202.0,
+        127288.0,
+        130163.0,
+        95668.0,
+        137191.0,
+        149730.0,
+        73129.0,
+        136556.0,
+        138308.0,
+        120773.0,
+        128501.0,
+        114909.0,
+        126094.0,
+        113430.0
+      ],
+      "stage1_pass": false,
+      "stage2_pass": false,
+      "train_min_ratio": 0.69394,
+      "n_wins_held_out": 2,
+      "wilson_ci_low": 0.046964,
+      "wilson_ci_high": 0.448036,
+      "mean": 122037.7,
+      "min": 73129.0,
+      "mean_delta": -3216.3,
+      "min_delta": -21120.0,
+      "train_mean": 130421.0,
+      "train_min": 91301.0,
+      "train_mean_delta": -443.0,
+      "n_seeds_changed": 24
+    }
+  ]
+}

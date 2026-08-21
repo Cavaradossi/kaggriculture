@@ -1,0 +1,727 @@
+{
+  "constraint_model": "live tasks plus per-unit private backpack compatibility",
+  "decision": {
+    "control": "legacy",
+    "gate": {
+      "max_agent_ms_below_300": true,
+      "nonnegative_mean_margin": true,
+      "nonnegative_median_reward": false,
+      "positive_mean_reward": true,
+      "reward_win_rate_at_least_half": false
+    },
+    "production_default": "legacy",
+    "selected_within_ab": "legacy",
+    "treatment": "greedy",
+    "treatment_promoted": false
+  },
+  "design": "paired mode x seed x player swap x fixed opponent",
+  "environment": "kaggriculture 1.32.6",
+  "modes": [
+    "legacy",
+    "greedy"
+  ],
+  "opponents": [
+    "pass",
+    "champion:legacy"
+  ],
+  "paired": {
+    "deltas": [
+      {
+        "margin_delta": -5389.0,
+        "opponent": "champion:legacy",
+        "play_seat": 0,
+        "reward_delta": -3181.0,
+        "seed": 0
+      },
+      {
+        "margin_delta": -3628.0,
+        "opponent": "pass",
+        "play_seat": 0,
+        "reward_delta": -3628.0,
+        "seed": 0
+      },
+      {
+        "margin_delta": 1759.0,
+        "opponent": "champion:legacy",
+        "play_seat": 1,
+        "reward_delta": 1696.0,
+        "seed": 0
+      },
+      {
+        "margin_delta": 4469.0,
+        "opponent": "pass",
+        "play_seat": 1,
+        "reward_delta": 4469.0,
+        "seed": 0
+      },
+      {
+        "margin_delta": -1630.0,
+        "opponent": "champion:legacy",
+        "play_seat": 0,
+        "reward_delta": -597.0,
+        "seed": 1
+      },
+      {
+        "margin_delta": -2833.0,
+        "opponent": "pass",
+        "play_seat": 0,
+        "reward_delta": -2833.0,
+        "seed": 1
+      },
+      {
+        "margin_delta": -1630.0,
+        "opponent": "champion:legacy",
+        "play_seat": 1,
+        "reward_delta": -597.0,
+        "seed": 1
+      },
+      {
+        "margin_delta": -2833.0,
+        "opponent": "pass",
+        "play_seat": 1,
+        "reward_delta": -2833.0,
+        "seed": 1
+      },
+      {
+        "margin_delta": 2193.0,
+        "opponent": "champion:legacy",
+        "play_seat": 0,
+        "reward_delta": -1213.0,
+        "seed": 2
+      },
+      {
+        "margin_delta": 8724.0,
+        "opponent": "pass",
+        "play_seat": 0,
+        "reward_delta": 8724.0,
+        "seed": 2
+      },
+      {
+        "margin_delta": -2227.0,
+        "opponent": "champion:legacy",
+        "play_seat": 1,
+        "reward_delta": -2355.0,
+        "seed": 2
+      },
+      {
+        "margin_delta": 4799.0,
+        "opponent": "pass",
+        "play_seat": 1,
+        "reward_delta": 4799.0,
+        "seed": 2
+      },
+      {
+        "margin_delta": 4054.0,
+        "opponent": "champion:legacy",
+        "play_seat": 0,
+        "reward_delta": 3867.0,
+        "seed": 3
+      },
+      {
+        "margin_delta": -652.0,
+        "opponent": "pass",
+        "play_seat": 0,
+        "reward_delta": -652.0,
+        "seed": 3
+      },
+      {
+        "margin_delta": 429.0,
+        "opponent": "champion:legacy",
+        "play_seat": 1,
+        "reward_delta": 954.0,
+        "seed": 3
+      },
+      {
+        "margin_delta": -4183.0,
+        "opponent": "pass",
+        "play_seat": 1,
+        "reward_delta": -4183.0,
+        "seed": 3
+      },
+      {
+        "margin_delta": 1277.0,
+        "opponent": "champion:legacy",
+        "play_seat": 0,
+        "reward_delta": 1612.0,
+        "seed": 4
+      },
+      {
+        "margin_delta": 6243.0,
+        "opponent": "pass",
+        "play_seat": 0,
+        "reward_delta": 6243.0,
+        "seed": 4
+      },
+      {
+        "margin_delta": -2292.0,
+        "opponent": "champion:legacy",
+        "play_seat": 1,
+        "reward_delta": -1301.0,
+        "seed": 4
+      },
+      {
+        "margin_delta": -2172.0,
+        "opponent": "pass",
+        "play_seat": 1,
+        "reward_delta": -2172.0,
+        "seed": 4
+      }
+    ],
+    "mean_margin_delta": 223.9,
+    "mean_reward_delta": 340.95,
+    "median_reward_delta": -624.5,
+    "n": 20,
+    "reward_tie_rate": 0.0,
+    "reward_win_rate": 0.4
+  },
+  "rows": [
+    {
+      "margin": 22282.0,
+      "max_agent_ms": 2.668578,
+      "mode": "legacy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.505176,
+      "play_seat": 0,
+      "reward": 25282.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "margin": 18654.0,
+      "max_agent_ms": 1.480997,
+      "mode": "greedy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.335516,
+      "play_seat": 0,
+      "reward": 21654.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "margin": 14219.0,
+      "max_agent_ms": 3.309201,
+      "mode": "legacy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.407528,
+      "play_seat": 1,
+      "reward": 17219.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "margin": 18688.0,
+      "max_agent_ms": 4.917251,
+      "mode": "greedy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.311711,
+      "play_seat": 1,
+      "reward": 21688.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "margin": 22286.0,
+      "max_agent_ms": 2.33839,
+      "mode": "legacy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.405945,
+      "play_seat": 0,
+      "reward": 25286.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "margin": 19453.0,
+      "max_agent_ms": 15.354594,
+      "mode": "greedy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.361541,
+      "play_seat": 0,
+      "reward": 22453.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "margin": 22286.0,
+      "max_agent_ms": 1.647103,
+      "mode": "legacy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.358543,
+      "play_seat": 1,
+      "reward": 25286.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "margin": 19453.0,
+      "max_agent_ms": 2.898298,
+      "mode": "greedy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.47839,
+      "play_seat": 1,
+      "reward": 22453.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "margin": 14915.0,
+      "max_agent_ms": 4.778719,
+      "mode": "legacy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.4977,
+      "play_seat": 0,
+      "reward": 17915.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "margin": 23639.0,
+      "max_agent_ms": 3.648229,
+      "mode": "greedy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.342268,
+      "play_seat": 0,
+      "reward": 26639.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "margin": 11996.0,
+      "max_agent_ms": 1.616063,
+      "mode": "legacy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.396996,
+      "play_seat": 1,
+      "reward": 14996.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "margin": 16795.0,
+      "max_agent_ms": 4.457069,
+      "mode": "greedy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.435745,
+      "play_seat": 1,
+      "reward": 19795.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "margin": 18333.0,
+      "max_agent_ms": 1.536676,
+      "mode": "legacy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.371676,
+      "play_seat": 0,
+      "reward": 21333.0,
+      "seed": 3,
+      "status": "DONE"
+    },
+    {
+      "margin": 17681.0,
+      "max_agent_ms": 1.834587,
+      "mode": "greedy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.346388,
+      "play_seat": 0,
+      "reward": 20681.0,
+      "seed": 3,
+      "status": "DONE"
+    },
+    {
+      "margin": 17427.0,
+      "max_agent_ms": 2.035773,
+      "mode": "legacy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.474134,
+      "play_seat": 1,
+      "reward": 20427.0,
+      "seed": 3,
+      "status": "DONE"
+    },
+    {
+      "margin": 13244.0,
+      "max_agent_ms": 2.59835,
+      "mode": "greedy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.366926,
+      "play_seat": 1,
+      "reward": 16244.0,
+      "seed": 3,
+      "status": "DONE"
+    },
+    {
+      "margin": 12492.0,
+      "max_agent_ms": 43.081389,
+      "mode": "legacy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 2.192485,
+      "play_seat": 0,
+      "reward": 15492.0,
+      "seed": 4,
+      "status": "DONE"
+    },
+    {
+      "margin": 18735.0,
+      "max_agent_ms": 1.842589,
+      "mode": "greedy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.402618,
+      "play_seat": 0,
+      "reward": 21735.0,
+      "seed": 4,
+      "status": "DONE"
+    },
+    {
+      "margin": 21769.0,
+      "max_agent_ms": 15.625933,
+      "mode": "legacy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.486084,
+      "play_seat": 1,
+      "reward": 24769.0,
+      "seed": 4,
+      "status": "DONE"
+    },
+    {
+      "margin": 19597.0,
+      "max_agent_ms": 4.124966,
+      "mode": "greedy",
+      "opponent": "pass",
+      "opponent_reward": 3000.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.355997,
+      "play_seat": 1,
+      "reward": 22597.0,
+      "seed": 4,
+      "status": "DONE"
+    },
+    {
+      "margin": 921.0,
+      "max_agent_ms": 2.177062,
+      "mode": "legacy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 16833.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.47926,
+      "play_seat": 0,
+      "reward": 17754.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "margin": -4468.0,
+      "max_agent_ms": 1.573256,
+      "mode": "greedy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 19041.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.369731,
+      "play_seat": 0,
+      "reward": 14573.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "margin": -921.0,
+      "max_agent_ms": 2.406835,
+      "mode": "legacy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 17754.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.404907,
+      "play_seat": 1,
+      "reward": 16833.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "margin": 838.0,
+      "max_agent_ms": 2.952374,
+      "mode": "greedy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 17691.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.365214,
+      "play_seat": 1,
+      "reward": 18529.0,
+      "seed": 0,
+      "status": "DONE"
+    },
+    {
+      "margin": 0.0,
+      "max_agent_ms": 6.0146,
+      "mode": "legacy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.635547,
+      "play_seat": 0,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "margin": -1630.0,
+      "max_agent_ms": 2.628019,
+      "mode": "greedy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 17692.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.334524,
+      "play_seat": 0,
+      "reward": 16062.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "margin": 0.0,
+      "max_agent_ms": 4.937197,
+      "mode": "legacy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 16659.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.362024,
+      "play_seat": 1,
+      "reward": 16659.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "margin": -1630.0,
+      "max_agent_ms": 3.34848,
+      "mode": "greedy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 17692.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.290993,
+      "play_seat": 1,
+      "reward": 16062.0,
+      "seed": 1,
+      "status": "DONE"
+    },
+    {
+      "margin": 0.0,
+      "max_agent_ms": 5.280672,
+      "mode": "legacy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.732575,
+      "play_seat": 0,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "margin": 2193.0,
+      "max_agent_ms": 3.136416,
+      "mode": "greedy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 13911.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.315156,
+      "play_seat": 0,
+      "reward": 16104.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "margin": 0.0,
+      "max_agent_ms": 25.900384,
+      "mode": "legacy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 17317.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.693008,
+      "play_seat": 1,
+      "reward": 17317.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "margin": -2227.0,
+      "max_agent_ms": 3.763048,
+      "mode": "greedy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 17189.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.392573,
+      "play_seat": 1,
+      "reward": 14962.0,
+      "seed": 2,
+      "status": "DONE"
+    },
+    {
+      "margin": 143.0,
+      "max_agent_ms": 20.502859,
+      "mode": "legacy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 16553.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 2.022259,
+      "play_seat": 0,
+      "reward": 16696.0,
+      "seed": 3,
+      "status": "DONE"
+    },
+    {
+      "margin": 4197.0,
+      "max_agent_ms": 3.145377,
+      "mode": "greedy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 16366.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.416778,
+      "play_seat": 0,
+      "reward": 20563.0,
+      "seed": 3,
+      "status": "DONE"
+    },
+    {
+      "margin": -143.0,
+      "max_agent_ms": 24.395748,
+      "mode": "legacy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 16696.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 4.850938,
+      "play_seat": 1,
+      "reward": 16553.0,
+      "seed": 3,
+      "status": "DONE"
+    },
+    {
+      "margin": 286.0,
+      "max_agent_ms": 1.794746,
+      "mode": "greedy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 17221.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.446888,
+      "play_seat": 1,
+      "reward": 17507.0,
+      "seed": 3,
+      "status": "DONE"
+    },
+    {
+      "margin": 3166.0,
+      "max_agent_ms": 15.004933,
+      "mode": "legacy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 15602.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.719522,
+      "play_seat": 0,
+      "reward": 18768.0,
+      "seed": 4,
+      "status": "DONE"
+    },
+    {
+      "margin": 4443.0,
+      "max_agent_ms": 2.985408,
+      "mode": "greedy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 15937.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.687802,
+      "play_seat": 0,
+      "reward": 20380.0,
+      "seed": 4,
+      "status": "DONE"
+    },
+    {
+      "margin": -3166.0,
+      "max_agent_ms": 2.411723,
+      "mode": "legacy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 18768.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.692515,
+      "play_seat": 1,
+      "reward": 15602.0,
+      "seed": 4,
+      "status": "DONE"
+    },
+    {
+      "margin": -5458.0,
+      "max_agent_ms": 2.975618,
+      "mode": "greedy",
+      "opponent": "champion:legacy",
+      "opponent_reward": 19759.0,
+      "opponent_status": "DONE",
+      "p99_agent_ms": 1.520123,
+      "play_seat": 1,
+      "reward": 14301.0,
+      "seed": 4,
+      "status": "DONE"
+    }
+  ],
+  "schema_version": 1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "summary": {
+    "greedy": {
+      "done_rate": 1.0,
+      "max_agent_ms": 15.354594,
+      "mean_margin": 9124.15,
+      "mean_reward": 19249.1,
+      "median_reward": 20087.5,
+      "n": 20,
+      "p99_episode_agent_ms": 1.687802
+    },
+    "legacy": {
+      "done_rate": 1.0,
+      "max_agent_ms": 43.081389,
+      "mean_margin": 8900.25,
+      "mean_reward": 18908.15,
+      "median_reward": 17317.0,
+      "n": 20,
+      "p99_episode_agent_ms": 4.850938
+    }
+  }
+}

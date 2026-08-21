@@ -1,0 +1,29 @@
+{
+  "id": "top-tier-pressure-coverage-001",
+  "stage": "foundation",
+  "hypothesis": "Before another P1 consumer is implemented, the existing top-tier diagnostic labels plus raw replay private shed state can quantify whether day9-11 visible MELON pressure coincides with our own executable sell/harvest coverage. This should explain why supply-aware-macro-001 had no closed-loop delta and define a non-threshold-tuning basis for the next consumer.",
+  "unique_change": "Add offline-only tools/top_tier_pressure_coverage.py and pure contract tests. No online agent policy, production parameter, routing, market ordering, scheduler, package, or submission behavior changes are authorized.",
+  "inputs": {
+    "diagnostic": "replay_catalog/references/top-tier-diagnostics-001.json",
+    "raw_replay_root": "replay/reference/top-live/episodes",
+    "raw_replay_policy": "raw replay remains gitignored and is only used to derive current self shed counts"
+  },
+  "parameters": {
+    "product": "MELON",
+    "window": 24,
+    "day_min": 9,
+    "day_max": 11,
+    "visible_threshold": 24,
+    "sell_threshold": 12,
+    "self_threshold": 1
+  },
+  "outputs": {
+    "coverage_report": "replay_catalog/references/top-tier-pressure-coverage-001.json",
+    "result_summary": "src/agent/experiments/results/top_tier_pressure_coverage.json"
+  },
+  "gate": {
+    "tool_contract": "deterministic JSON generation from tracked diagnostic artifact plus local raw replay files",
+    "tests": "focused pure contract test and boundary scan",
+    "promotion": "No strategy promotion or upload can result from this artifact alone. Any later consumer must preregister a new state representation, train/validation/holdout split, opponent matrix, and behavior-delta gate."
+  }
+}

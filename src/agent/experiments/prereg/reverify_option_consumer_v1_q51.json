@@ -1,0 +1,49 @@
+{
+  "id": "reverify-option-consumer-v1-large-001",
+  "kind": "UNREGISTERED_POSTHOC -- doubled-seed re-verification of option_consumer v1 (ex post; contains the run's result; NOT a valid preregistration)",
+  "preregistered_at": "EX POST. Written after the run. Per the user review this file is INVALID as a preregistration: it records results inline and the run had 4 methodological defects (paired-score metric not actual match margin; 'champion' was live production self-play not a frozen incumbent artifact; seeds 100-131 overlapped Q49; ex-post provenance). Authoritative preregistration is reverify_option_consumer_v1_fixed.json (Q52).",
+  "hypothesis": "option_consumer v1 was the only candidate with a positive point estimate at Q49 (paired 0.583, ci_low 0.483 -- one line short of the 0.5 gate). Doubling champion seeds (32->64) plus the fixed, action-differentiated scripted opponents will tighten the Wilson CI enough to decide: either STRICTLY_BETTER (ci_low>0.5 AND mean_paired_margin>=0 vs the fixed control) or confirm INCONCLUSIVE/margin-negative.",
+  "control_binding": {
+    "commit": "f6479fa053d5d945382c86aa404a34285a022bd9",
+    "build_id": "0.1+f6479fa-dirty.07ad3a03.8b39324d.c1660af2.a6679dae",
+    "strategy_sha8": "b055c8b9",
+    "env": "kaggle-environments==1.32.6 (kaggriculture.py SHA fb9215c5... upstream 1fa13d78)",
+    "control_definition": "Production main.py at HEAD f6479fa (in-process, per-call strategy._CACHE save/restore), on-disk strategy.json (staged_cap2 + opening_book + terminal_sweep ON; all research layers OFF, option_consumer OFF). No override applied. Scripted opponents BUILT WITH THE FIXED tools/scripted_opponents.py (pressure prepended, not truncated -- actions now differentiate).",
+    "note": "Run executed on a working tree with uncommitted harness changes: tools/scripted_opponents.py (pressure-prepend fix) + tools/reverify_survivor.py (progress-based watchdog + workers auto-default to min(cpu_count,8)). The '-dirty' build_id reflects these tools/ edits only; src/ (incl. strategy.json) is clean and matches f6479fa. Control reward was rebuilt from scratch for this run."
+  },
+  "gate": {
+    "primary_metric": "Paired W/D/L + Wilson 95% CI LOWER BOUND vs control (identical opponent, seed, seat).",
+    "risk_metrics": {
+      "cvar10": "mean of worst 10% of candidate end balances (attribution only)",
+      "disaster_rate": "fraction of episodes that CRASH or end balance < 0 (genuine failure, not low-positive tail)"
+    },
+    "single_min_rule": "SINGLE-MIN is recorded & attributed only; it NEVER vetoes alone.",
+    "verdict_STRICTLY_BETTER_iff": "ci_low > 0.5 AND crashes == 0 AND mean_paired_margin >= 0 AND disaster_rate(cand) <= disaster_rate(ctrl).",
+    "otherwise": "WORSE if ci_high<0.5 or mean_paired_margin<0 or disaster_rate worse; else INCONCLUSIVE."
+  },
+  "seed_plan": {
+    "champion_seeds": "100..163 -> 64 fresh (seeds 100-131 rebuild Q49 under the fixed opponents; 132-163 newly added)",
+    "scripted_seeds": "200..215 -> 16 fresh, disjoint from historical 0..23 / validation / holdout",
+    "seats": [0, 1],
+    "cluster_unit": "one seed after summing both seat orientations (mirror aggregation)",
+    "total_clusters": "128 (champion 64 + 4 scripted x 16)"
+  },
+  "opponent_matrix": {
+    "champion": "in-process production agent (main.agent) forced to production strategy via per-call strategy._CACHE save/restore; the only non-degenerate, meaningful head-to-head proxy (Bradley-Terry tournament).",
+    "scripted": ["melon_front_run", "fertilizer_wheat_dump", "early_land2_capital", "top_tier_cow_sheep_profile"],
+    "scripted_caveat": "After the pressure-prepend fix these archetypes produce DISTINCT market actions, but their realized rewards remain byte-identical across all 4 (mean_cand=128406.3, mean_ctrl=131357.1 in this run) -- they provide correlated, not independent, coverage. The effective independent sample is champion (64) + 1 undifferentiated scripted block."
+  },
+  "execution": {
+    "harness": "tools/reverify_survivor.py",
+    "max_workers": "auto min(cpu_count,8) = 8 on user machine",
+    "persistence": "per-game JSONL; resumable; infra ERROR records excluded from candidate-failure accounting",
+    "per_candidate_runs": "EXACTLY ONE original-form re-verification (no tuning, no metric swap, no seed peeking, no sealed-holdout read)"
+  },
+  "candidate": {
+    "label": "option_consumer_v1",
+    "spec_file": "src/agent/experiments/specs/reverify_option_consumer_v1.json",
+    "evidence": "RESEARCH.md Q43 (option-consumer-001); option-consumer-001 prereg; Q49 re-verify (paired 0.583, ci_low 0.483)",
+    "why_priority": "Only Q49 candidate with a positive point estimate; user flagged 'ci_low 0.483 only one line short' and approved a doubled-seed re-verify."
+  },
+  "outcome_policy": "Survivor forms an evidence commit ONLY. Does NOT modify production, package, or upload unless STRICTLY_BETTER. If STRICTLY_BETTER, deliver an uploadable agent + the manual submit command. A champion-only STRICTLY_BETTER (without the degenerate scripted margin bias) is recorded as a strong challenger signal and triggers a follow-up champion-only large test, not an automatic promotion."
+}

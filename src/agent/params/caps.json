@@ -1,0 +1,71 @@
+{
+  "env_version": "1.32.6",
+  "source_hash": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf",
+  "capabilities": {
+    "CAP_ACTION_SCHEMA": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:901-905",
+      "note": "non-dict action -> {} (PASS); non-list hands -> []; malformed sub-action -> no-op"
+    },
+    "CAP_SELL_SOURCE": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:640-647",
+      "note": "_commit_unit SELL branch reads private['shed'] only; empty shed -> False, which aborts the rest of that order. Sales at price<=1 do not return supply to market['inventory']"
+    },
+    "CAP_HIRE_TIMING": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:559-564,689-698,520-528",
+      "note": "HIRE is an atomic market op handled inside _process_market (after this turn's unit phase), so the new hand first acts next turn; cost = farmHandCostMult * _fib(hires_today); unaffordable -> no-op; farm['hands'] and hires_today reset in _end_of_day"
+    },
+    "CAP_SHED_ACCESS_CONCURRENCY": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:119-127,330-344,364-396,401,520-528",
+      "note": "four shed-access tiles shared, no mutex; _spawn_hand only breaks ties by occupancy. shed cap 100; BUY blocked when projected_shed+inbound > 100. 1.32.6: DROP/PLACE shed paths run BEFORE the `tile == \"LOCKED\"` guard (line 401), so the shed is reachable from LOCKED-adjacent access tiles; PLACE still clamps to shedCapacity room"
+    },
+    "CAP_PLANT_ATOMICITY": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:907-925",
+      "note": "PLANT over seed supply -> entire crop's PLANT silently dropped (atomic); demand is summed across farmer+hands before any unit acts"
+    },
+    "CAP_BUY_USE_ORDER": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:922-928",
+      "note": "unit actions (922-926) run before _process_market (928); same-turn BUY cannot feed same-turn PLANT/PLACE"
+    },
+    "CAP_UNIT_INVENTORY_CAP": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:279-297,649-673",
+      "note": "current wheel: NO per-unit inventory cap check (_farmer_inventory/_inv_add are plain dicts); only the shed is capped, in _commit_unit. Re-verify on version change"
+    },
+    "CAP_ONGOING_FERT_CAP": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:773-789",
+      "note": "ongoing lifecycle counted by planned events (production_count > max_yield -> skip); fert only changes current yield_units (+2 if fed+watered, else +1), does not add planned events"
+    },
+    "CAP_ANIMAL_ECONOMY": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:808-820",
+      "note": "base=1; fed+cared day banks +1 to pending_care_bonus; next fed planned yield cashes the bank; max_held clamps; fertilizer refreshes daily, non-cumulative"
+    },
+    "CAP_FEED_COST": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:492-499",
+      "note": "FEED consumes 1 wheat from executing unit's backpack via _inv_take; shed wheat must PICKUP first; already-fed tile -> no-op"
+    },
+    "CAP_HARVEST_GRANULARITY": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:433-460",
+      "note": "one HARVEST moves all current yield_units and zeroes; one-time crop removed after; animal branch identical"
+    },
+    "CAP_TOWN_BOUNDARY": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:715-736,847-878",
+      "note": "town consume reads town.unlocked_shops as a MULTISET; center removes a FLAT 1/product/event every townCenterSellInterval(24) turns (the 1.32.4 TOWN_CENTER_DEMAND_SCHEDULE ramp is deleted); shops consume every townShopSellInterval(4) turns, x2 for single-product shops; one instance unlocks every townShopUnlockInterval(3) days WITH REPLACEMENT up to MAX_SHOP_INSTANCES(8), so duplicates are normal and full variety is not guaranteed; TOWN_CENTER_PRODUCTS excludes FERTILIZER"
+    },
+    "CAP_OPP_FLOW_IDENTIFIABILITY": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:observation-schema + tools/calibrate_opp.py report",
+      "note": "public obs (money/tiles/market) bounds opponent net flow; width calibrated on frozen replays; at price floor balance-eq primary. Not a unique decomposition."
+    }
+  }
+}

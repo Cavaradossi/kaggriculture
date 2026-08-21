@@ -1,0 +1,489 @@
+{
+  "baseline_terminal_value": 14564,
+  "candidate_count": 972,
+  "environment": "kaggriculture 1.32.6",
+  "feasible_count": 33,
+  "interpretation": "The live 1 COW + 4 SHEEP archetype now shares the crop candidates' turn-ordered cash, market, shed, task, feed, fertilizer and product timeline. Terminal balance is a mean-field feasibility score, not a prediction of live reward; realized shops, weeds and route geometry remain explicit uncertainties.",
+  "schema_version": 1,
+  "stage": "E4",
+  "status": "closed-unified-timeline-screening",
+  "top_candidates": [
+    {
+      "params": {
+        "animals": {
+          "COW": 1,
+          "SHEEP": 4
+        },
+        "buy_land": 0,
+        "crops": {
+          "MELON": 5,
+          "WHEAT": 5
+        },
+        "fert_buy": 0,
+        "hands": 4,
+        "latest_commitment_day": 1,
+        "seed_cost": 450,
+        "wheat_buy": 0
+      },
+      "score": {
+        "binding_constraint": "cash",
+        "clearable_revenue": 73746,
+        "constraint_slack": {
+          "action": 20,
+          "cash": 143,
+          "land": 90,
+          "market": 3,
+          "shed": 47
+        },
+        "feasible": true,
+        "latest_commitment_day": 24,
+        "ledger_schema_version": 1,
+        "min_cash_balance": 143,
+        "route_violation_days": [],
+        "sale_timing_value_gap": 31917,
+        "shed_overflow": 0,
+        "shed_peak": 53,
+        "terminal_balance": 67692,
+        "terminal_value": 64692,
+        "uncertain": [
+          "realized_shop_unlocks",
+          "weed_workload",
+          "task_geometry"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "params": {
+        "animals": {
+          "COW": 1,
+          "SHEEP": 4
+        },
+        "buy_land": 0,
+        "crops": {
+          "MELON": 5,
+          "WHEAT": 5
+        },
+        "fert_buy": 0,
+        "hands": 6,
+        "latest_commitment_day": 1,
+        "seed_cost": 450,
+        "wheat_buy": 0
+      },
+      "score": {
+        "binding_constraint": "cash",
+        "clearable_revenue": 73746,
+        "constraint_slack": {
+          "action": 20,
+          "cash": 143,
+          "land": 90,
+          "market": 2,
+          "shed": 47
+        },
+        "feasible": true,
+        "latest_commitment_day": 24,
+        "ledger_schema_version": 1,
+        "min_cash_balance": 143,
+        "route_violation_days": [],
+        "sale_timing_value_gap": 31917,
+        "shed_overflow": 0,
+        "shed_peak": 53,
+        "terminal_balance": 67375,
+        "terminal_value": 64375,
+        "uncertain": [
+          "realized_shop_unlocks",
+          "weed_workload",
+          "task_geometry"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "params": {
+        "animals": {
+          "COW": 1,
+          "SHEEP": 4
+        },
+        "buy_land": 0,
+        "crops": {
+          "MELON": 5,
+          "WHEAT": 5
+        },
+        "fert_buy": 0,
+        "hands": 8,
+        "latest_commitment_day": 1,
+        "seed_cost": 450,
+        "wheat_buy": 0
+      },
+      "score": {
+        "binding_constraint": "market",
+        "clearable_revenue": 73746,
+        "constraint_slack": {
+          "action": 20,
+          "cash": 143,
+          "land": 90,
+          "market": 0,
+          "shed": 47
+        },
+        "feasible": true,
+        "latest_commitment_day": 24,
+        "ledger_schema_version": 1,
+        "min_cash_balance": 143,
+        "route_violation_days": [],
+        "sale_timing_value_gap": 31917,
+        "shed_overflow": 0,
+        "shed_peak": 53,
+        "terminal_balance": 66614,
+        "terminal_value": 63614,
+        "uncertain": [
+          "realized_shop_unlocks",
+          "weed_workload",
+          "task_geometry"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "params": {
+        "buy_land": 0,
+        "crops": {
+          "CARROT": 8,
+          "WHEAT": 16
+        },
+        "fert_buy": 0,
+        "hands": 8,
+        "latest_commitment_day": 1,
+        "seed_cost": 320,
+        "wheat_buy": 40
+      },
+      "score": {
+        "binding_constraint": "action",
+        "clearable_revenue": 19846,
+        "constraint_slack": {
+          "action": 19,
+          "cash": 1704,
+          "land": 76,
+          "market": 1,
+          "shed": 12
+        },
+        "feasible": true,
+        "latest_commitment_day": 24,
+        "ledger_schema_version": 1,
+        "min_cash_balance": 1704,
+        "route_violation_days": [],
+        "sale_timing_value_gap": 5448,
+        "shed_overflow": 0,
+        "shed_peak": 88,
+        "terminal_balance": 17496,
+        "terminal_value": 14496,
+        "uncertain": [
+          "realized_shop_unlocks",
+          "weed_workload",
+          "task_geometry"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "params": {
+        "buy_land": 0,
+        "crops": {
+          "CARROT": 8,
+          "WHEAT": 16
+        },
+        "fert_buy": 0,
+        "hands": 8,
+        "latest_commitment_day": 1,
+        "seed_cost": 320,
+        "wheat_buy": 20
+      },
+      "score": {
+        "binding_constraint": "action",
+        "clearable_revenue": 19235,
+        "constraint_slack": {
+          "action": 19,
+          "cash": 2254,
+          "land": 76,
+          "market": 1,
+          "shed": 12
+        },
+        "feasible": true,
+        "latest_commitment_day": 24,
+        "ledger_schema_version": 1,
+        "min_cash_balance": 2254,
+        "route_violation_days": [],
+        "sale_timing_value_gap": 4837,
+        "shed_overflow": 0,
+        "shed_peak": 88,
+        "terminal_balance": 17495,
+        "terminal_value": 14495,
+        "uncertain": [
+          "realized_shop_unlocks",
+          "weed_workload",
+          "task_geometry"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "params": {
+        "buy_land": 0,
+        "crops": {
+          "CARROT": 8,
+          "WHEAT": 16
+        },
+        "fert_buy": 0,
+        "hands": 8,
+        "latest_commitment_day": 1,
+        "seed_cost": 320,
+        "wheat_buy": 0
+      },
+      "score": {
+        "binding_constraint": "action",
+        "clearable_revenue": 18671,
+        "constraint_slack": {
+          "action": 19,
+          "cash": 2250,
+          "land": 76,
+          "market": 2,
+          "shed": 12
+        },
+        "feasible": true,
+        "latest_commitment_day": 24,
+        "ledger_schema_version": 1,
+        "min_cash_balance": 2250,
+        "route_violation_days": [],
+        "sale_timing_value_gap": 4273,
+        "shed_overflow": 0,
+        "shed_peak": 88,
+        "terminal_balance": 17491,
+        "terminal_value": 14491,
+        "uncertain": [
+          "realized_shop_unlocks",
+          "weed_workload",
+          "task_geometry"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "params": {
+        "buy_land": 0,
+        "crops": {
+          "CARROT": 4,
+          "WHEAT": 16
+        },
+        "fert_buy": 0,
+        "hands": 6,
+        "latest_commitment_day": 1,
+        "seed_cost": 240,
+        "wheat_buy": 40
+      },
+      "score": {
+        "binding_constraint": "action",
+        "clearable_revenue": 17579,
+        "constraint_slack": {
+          "action": 5,
+          "cash": 1810,
+          "land": 80,
+          "market": 3,
+          "shed": 24
+        },
+        "feasible": true,
+        "latest_commitment_day": 24,
+        "ledger_schema_version": 1,
+        "min_cash_balance": 1810,
+        "route_violation_days": [],
+        "sale_timing_value_gap": 5384,
+        "shed_overflow": 0,
+        "shed_peak": 76,
+        "terminal_balance": 16969,
+        "terminal_value": 13969,
+        "uncertain": [
+          "realized_shop_unlocks",
+          "weed_workload",
+          "task_geometry"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "params": {
+        "buy_land": 0,
+        "crops": {
+          "CARROT": 4,
+          "WHEAT": 16
+        },
+        "fert_buy": 0,
+        "hands": 6,
+        "latest_commitment_day": 1,
+        "seed_cost": 240,
+        "wheat_buy": 20
+      },
+      "score": {
+        "binding_constraint": "action",
+        "clearable_revenue": 16968,
+        "constraint_slack": {
+          "action": 5,
+          "cash": 2413,
+          "land": 80,
+          "market": 3,
+          "shed": 24
+        },
+        "feasible": true,
+        "latest_commitment_day": 24,
+        "ledger_schema_version": 1,
+        "min_cash_balance": 2413,
+        "route_violation_days": [],
+        "sale_timing_value_gap": 4773,
+        "shed_overflow": 0,
+        "shed_peak": 76,
+        "terminal_balance": 16968,
+        "terminal_value": 13968,
+        "uncertain": [
+          "realized_shop_unlocks",
+          "weed_workload",
+          "task_geometry"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "params": {
+        "buy_land": 0,
+        "crops": {
+          "CARROT": 4,
+          "WHEAT": 16
+        },
+        "fert_buy": 0,
+        "hands": 6,
+        "latest_commitment_day": 1,
+        "seed_cost": 240,
+        "wheat_buy": 0
+      },
+      "score": {
+        "binding_constraint": "action",
+        "clearable_revenue": 16404,
+        "constraint_slack": {
+          "action": 5,
+          "cash": 2580,
+          "land": 80,
+          "market": 4,
+          "shed": 24
+        },
+        "feasible": true,
+        "latest_commitment_day": 24,
+        "ledger_schema_version": 1,
+        "min_cash_balance": 2580,
+        "route_violation_days": [],
+        "sale_timing_value_gap": 4209,
+        "shed_overflow": 0,
+        "shed_peak": 76,
+        "terminal_balance": 16964,
+        "terminal_value": 13964,
+        "uncertain": [
+          "realized_shop_unlocks",
+          "weed_workload",
+          "task_geometry"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "params": {
+        "buy_land": 0,
+        "crops": {
+          "CARROT": 4,
+          "WHEAT": 20
+        },
+        "fert_buy": 0,
+        "hands": 8,
+        "latest_commitment_day": 1,
+        "seed_cost": 280,
+        "wheat_buy": 40
+      },
+      "score": {
+        "binding_constraint": "shed",
+        "clearable_revenue": 18327,
+        "constraint_slack": {
+          "action": 19,
+          "cash": 1744,
+          "land": 76,
+          "market": 1,
+          "shed": 8
+        },
+        "feasible": true,
+        "latest_commitment_day": 24,
+        "ledger_schema_version": 1,
+        "min_cash_balance": 1744,
+        "route_violation_days": [],
+        "sale_timing_value_gap": 3892,
+        "shed_overflow": 0,
+        "shed_peak": 92,
+        "terminal_balance": 16417,
+        "terminal_value": 13417,
+        "uncertain": [
+          "realized_shop_unlocks",
+          "weed_workload",
+          "task_geometry"
+        ],
+        "violations": []
+      }
+    }
+  ],
+  "violation_counts": {
+    "cash_or_order_execution": 3,
+    "cash_or_order_execution|nominal_route_capacity": 3,
+    "cash_or_order_execution|shed_capacity": 1,
+    "cash_or_order_execution|shed_capacity|nominal_route_capacity": 262,
+    "nominal_route_capacity": 36,
+    "none": 33,
+    "shed_capacity": 2,
+    "shed_capacity|nominal_route_capacity": 149
+  },
+  "winner": {
+    "params": {
+      "animals": {
+        "COW": 1,
+        "SHEEP": 4
+      },
+      "buy_land": 0,
+      "crops": {
+        "MELON": 5,
+        "WHEAT": 5
+      },
+      "fert_buy": 0,
+      "hands": 4,
+      "latest_commitment_day": 1,
+      "seed_cost": 450,
+      "wheat_buy": 0
+    },
+    "score": {
+      "binding_constraint": "cash",
+      "clearable_revenue": 73746,
+      "constraint_slack": {
+        "action": 20,
+        "cash": 143,
+        "land": 90,
+        "market": 3,
+        "shed": 47
+      },
+      "feasible": true,
+      "latest_commitment_day": 24,
+      "ledger_schema_version": 1,
+      "min_cash_balance": 143,
+      "route_violation_days": [],
+      "sale_timing_value_gap": 31917,
+      "shed_overflow": 0,
+      "shed_peak": 53,
+      "terminal_balance": 67692,
+      "terminal_value": 64692,
+      "uncertain": [
+        "realized_shop_unlocks",
+        "weed_workload",
+        "task_geometry"
+      ],
+      "violations": []
+    }
+  }
+}

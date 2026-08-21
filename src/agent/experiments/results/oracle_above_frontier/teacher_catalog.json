@@ -1,0 +1,42 @@
+{
+  "kind": "engine_plan_teacher_catalog",
+  "production_continuation_index": 0,
+  "options": [
+    {
+      "name": "production_continuation",
+      "always": true,
+      "edge_ids": [
+        "production_land_reserve_delay"
+      ],
+      "description": "Unmodified production agent; required baseline."
+    },
+    {
+      "name": "expand_land_engine_min_cash",
+      "always": false,
+      "edge_ids": [
+        "engine_first_land_price",
+        "production_land_reserve_delay",
+        "land2_day_6_7_feasible",
+        "land2_cash_regimes"
+      ],
+      "description": "If day>=6, paid_land<1, cash>=1000, inject BUY_LAND even when production still holds the extra 1000 reserve."
+    },
+    {
+      "name": "fert_dump_pref",
+      "always": false,
+      "edge_ids": [
+        "fertilizer_price_path"
+      ],
+      "description": "Prefer a FERTILIZER SELL when shed holds fertilizer."
+    },
+    {
+      "name": "fert_withhold",
+      "always": false,
+      "edge_ids": [
+        "fertilizer_price_path"
+      ],
+      "description": "Strip FERTILIZER SELL orders from the production list."
+    }
+  ],
+  "not_behavior_clone": true
+}

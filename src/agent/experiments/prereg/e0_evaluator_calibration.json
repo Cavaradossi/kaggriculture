@@ -1,0 +1,24 @@
+{
+  "experiment_id": "E0",
+  "title": "evaluator calibration: true game-margin, frozen incumbent 6ad08fe, P1 cash sanity",
+  "preregistered_at": "2026-08-16",
+  "status": "APPROVED_BEFORE_RUN",
+  "consumed_excluded": "0-45, 100-215, 300-363, 400-415, 500-579",
+  "seed_registry": {
+    "e0_calibrate": {"lo": 600, "hi": 615},
+    "e1_train": {"lo": 616, "hi": 647},
+    "e1_validation": {"lo": 648, "hi": 663},
+    "e1_holdout": {"lo": 664, "hi": 679, "sealed": true}
+  },
+  "incumbent": "frozen worktree .wt_champion_6ad08fe (55475353 / 6ad08fe)",
+  "not_authority": "dist/sub-FERT-PAIR-001-af14b0f.tar.gz",
+  "metrics": {
+    "promotion_paired_WDL": "sign of (cand_game_margin - ctrl_game_margin) per seed-seat; cluster = both seats",
+    "game_margin": "own_terminal_cash - opp_terminal_cash in the SAME episode",
+    "ties": "delta == 0 is a draw; Wilson uses wins + 0.5*draws as successes",
+    "not_promotion": "own-balance delta must not be named paired W/D/L"
+  },
+  "sanity": "after DONE, both seats cash > 100 on empty/positive controls",
+  "decision_rule": "E0 PASS iff empty delta ~0, positive control mean delta > 0, negative < 0, P1 cash sanity holds",
+  "command": "python tools/e0_evaluator_calibration.py --mode all --seeds 600-603 --workers 4"
+}

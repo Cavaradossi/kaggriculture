@@ -1,0 +1,34 @@
+{
+  "id": "day-option-compiler-001",
+  "stage": "foundation",
+  "hypothesis": "A small day-boundary option compiler can represent coupled land, production, cash-reserve, and liquidation choices with engine-compatible feasibility checks, producing deterministic labels before any online consumer is attempted.",
+  "unique_change": "Add offline-only tools/day_option_compiler.py plus pure contract tests and a replayable synthetic scenario artifact. No production policy, strategy parameter, routing, market, scheduler, package, or submission behavior changes are authorized.",
+  "architecture_family": "P2 day-level option/plan compiler",
+  "inputs": {
+    "schema": "normalized day-boundary snapshot",
+    "fields": [
+      "day",
+      "cash",
+      "paid_land",
+      "crew",
+      "herd",
+      "crop_units",
+      "mature_reachable_24",
+      "shed_used",
+      "forecast_sell_24"
+    ],
+    "holdout": "No replay holdout is consumed; this foundation gate uses sealed synthetic scenarios only."
+  },
+  "options": [
+    "maintain",
+    "expand_land",
+    "production_push",
+    "liquidate"
+  ],
+  "gate": {
+    "mechanism": "Every emitted option must pass cash, land, shed, and terminal reachability constraints; transition output must remain schema-valid and deterministic.",
+    "scenarios": "8 preregistered synthetic boundary scenarios, including exact cash, insufficient cash, land ceiling, shed capacity, and terminal liquidation boundaries.",
+    "promotion": "Foundation success authorizes only later closed-loop train/validation/holdout work. It does not authorize an online hook, strategy promotion, packaging, or upload.",
+    "failure": "If any transition or boundary case violates the pinned constraints, reject the compiler lane and do not tune thresholds in this experiment."
+  }
+}

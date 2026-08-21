@@ -1,0 +1,63 @@
+{
+  "id": "reverify-survivor-001",
+  "kind": "wrongly-killed re-verification (takeover task, fixed before running)",
+  "created_by": "takeover code-review pass",
+  "control_binding": {
+    "commit": "cc81886b473b4e0897b35151e2d4d09a6d445530",
+    "build_id": "0.1+cc81886-dirty.07ad3a03.8b39324d.c1660af2.b055c8b9",
+    "strategy_sha8": "b055c8b9",
+    "env": "kaggle-environments==1.32.6 (kaggriculture.py SHA fb9215c5... upstream 1fa13d78)",
+    "control_definition": "Production main.py at HEAD, on-disk strategy.json (staged_cap2 + opening_book + terminal_sweep ON; all research layers OFF). No override applied."
+  },
+  "gate": {
+    "primary_metric": "Paired W/D/L + Wilson 95% CI LOWER BOUND vs control (identical opponent, seed, seat).",
+    "risk_metrics": {
+      "cvar10": "mean of worst 10% of candidate end balances (attribution only)",
+      "disaster_rate": "fraction of episodes that CRASH or end balance < 0 (genuine failure, not low-positive tail)"
+    },
+    "single_min_rule": "SINGLE-MIN is recorded & attributed only; it NEVER vetoes alone.",
+    "verdict_STRICTLY_BETTER_iff": "ci_low > 0.5 AND crashes == 0 AND mean_paired_margin >= 0 AND disaster_rate(cand) <= disaster_rate(ctrl).",
+    "otherwise": "WORSE if ci_high<0.5 or mean_paired_margin<0 or disaster_rate worse; else INCONCLUSIVE."
+  },
+  "seed_plan": {
+    "champion_seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131],
+    "scripted_seeds": [200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215],
+    "disjoint_from": "historical train/validation/holdout 0..23, and any prior experiment seeds",
+    "seats": [0, 1],
+    "cluster_unit": "one seed after summing both seat orientations (mirror aggregation)"
+  },
+  "opponent_matrix": {
+    "champion": "IsolatedFileAgent(main.py) = frozen production control as closed-loop opponent",
+    "scripted": ["melon_front_run", "fertilizer_wheat_dump", "early_land2_capital", "top_tier_cow_sheep_profile"]
+  },
+  "execution": {
+    "harness": "tools/reverify_survivor.py",
+    "max_workers": 4,
+    "persistence": "per-game JSONL; resumable; infra ERROR records excluded from candidate-failure accounting",
+    "per_candidate_runs": "EXACTLY ONE original-form re-verification (no tuning, no metric swap, no seed peeking, no sealed-holdout read)"
+  },
+  "candidates": [
+    {
+      "label": "opening_book_false",
+      "spec_file": "src/agent/experiments/specs/reverify_opening_book_false.json",
+      "evidence": "RESEARCH.md Q15; opening-book-001 prereg",
+      "historical_verdict": "REJECTED lower-tail gate (min regression 1322.0 vs control) though Wilson [0.529,0.978]",
+      "why_suspect_wrongly_killed": "Killed by single-min/hard lower-tail veto; new protocol forbids sole-min veto. Re-test paired win-rate only."
+    },
+    {
+      "label": "p9_zp8_sp2",
+      "spec_file": "src/agent/experiments/specs/reverify_p9_zp8_sp2.json",
+      "evidence": "EXPERIMENT_HISTORY.md §16.19; tools/conditional_winrate_search.py _p9_cand(8,2)",
+      "historical_verdict": "WORSE (min): 21W/0D/3L, Wilson lower 0.690 (>0.5!), mean +4063, min 21473 vs control 39461",
+      "why_suspect_wrongly_killed": "ci_low 0.690 >> 0.5 and 0 losses; killed only by hard-coded single-min regression veto (min halved). New protocol's single-min attribution rule rescues if risk metrics hold."
+    },
+    {
+      "label": "option_consumer_v1",
+      "spec_file": "src/agent/experiments/specs/reverify_option_consumer_v1.json",
+      "evidence": "RESEARCH.md Q43; option-consumer-001 prereg; results/option_consumer_train.json",
+      "historical_verdict": "REJECTED_TRAIN_GATE: 9W/0D/1L, Wilson [0.596,0.982], mean delta +1189, but min delta -14355 on top_tier_cow_sheep_profile-s30",
+      "why_suspect_wrongly_killed": "Passed win-rate gate (ci_low 0.596 > 0.5) but killed by min-regression veto. New protocol forbids sole-min veto; re-test with full stratified matrix + risk metrics."
+    }
+  ],
+  "outcome_policy": "Survivor forms an evidence commit ONLY. Does NOT modify production, package, or upload. If a candidate is STRICTLY_BETTER, deliver an uploadable agent + the manual submit command (sandbox blocks AI upload)."
+}

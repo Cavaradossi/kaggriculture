@@ -1,0 +1,31 @@
+{
+  "id": "capital-payback-001",
+  "stage": "train",
+  "hypothesis": "A macro capital-payback guard can improve paired lower-tail outcomes by stopping new animal/structure capex after day 18, when the remaining production runway is too short to repay additional animals, while continuing to maintain and harvest already placed animals.",
+  "unique_change": "Candidate only: enable the default-OFF capital_payback layer through an offline temporary override. From day 18 onward the animal target is clamped to the number of already placed animals, preventing additional animal purchases and structure builds. Crop caps, land timing, routing mode, opening book, terminal_sweep, SELL ordering/quantity, and existing animal maintenance remain at production defaults.",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/capital_payback.json",
+    "implementation": "planner_day clamps animal_target after the preregistered cutoff day to current placed-animal count when capital_payback is enabled."
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree including terminal_sweep=true",
+    "safety_anchor": "latest-2 remains {55519807 challenger, 55514254 frozen champion restore}; no upload is authorized by this preregistration"
+  },
+  "splits": {
+    "train": [0, 1, 2, 3, 4, 5, 6, 7],
+    "validation": [8, 9, 10, 11, 12, 13, 14, 15],
+    "holdout": [16, 17, 18, 19, 20, 21, 22, 23]
+  },
+  "opponent_matrix": {
+    "primary": "current production defaults, both seats, paired per seed",
+    "secondary_if_train_passes": "frozen champion 55475353/6ad08fe file agent and latest terminal_sweep champion lineage where available",
+    "safety": ["pass smoke", "self-play smoke"]
+  },
+  "gate": {
+    "cluster_unit": "one seed after summing both seat orientations",
+    "train": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean and minimum reward are not below the matched control, and crash/status failures are zero.",
+    "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
+    "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
+  },
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+}

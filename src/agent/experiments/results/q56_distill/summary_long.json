@@ -1,0 +1,83 @@
+{
+  "experiment_id": "Q56",
+  "horizon": "long",
+  "max_steps": 720,
+  "min_day": 9,
+  "max_day": 18,
+  "seeds": [
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531
+  ],
+  "seats": [
+    0,
+    1
+  ],
+  "opponents": [
+    "incumbent"
+  ],
+  "n_rows": 128,
+  "arms": {
+    "control": {
+      "n": 64,
+      "paired_W": 0,
+      "paired_D": 64,
+      "paired_L": 0,
+      "mean_paired_game_delta": 0.0,
+      "cvar10_margin": -147580.0,
+      "cvar10_delta": 0.0,
+      "wilson95": [
+        0.38101888493214947,
+        0.6189811150678505
+      ],
+      "crashes": 0,
+      "n_feature_keys": 0
+    },
+    "pause": {
+      "n": 64,
+      "paired_W": 2,
+      "paired_D": 32,
+      "paired_L": 30,
+      "mean_paired_game_delta": -14668.28125,
+      "cvar10_margin": -147580.0,
+      "cvar10_delta": -47278.57142857143,
+      "wilson95": [
+        0.18593226105484584,
+        0.40134162399503504
+      ],
+      "crashes": 0,
+      "n_feature_keys": 1
+    }
+  },
+  "seed_addendum": "src\\agent\\experiments\\prereg\\option_consumer_q56_seed_addendum.json",
+  "note": "truncated horizons are diagnostic; promotion requires long/720 paired W/D/L"
+}

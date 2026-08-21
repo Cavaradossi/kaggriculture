@@ -1,0 +1,179 @@
+{
+  "experiment": "sch005-pickup-budget-001",
+  "split": "train",
+  "candidate": "shared_pickup_budget=true",
+  "control": "shared_pickup_budget=false",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "games": [
+    [
+      0,
+      39967.0,
+      41178.0,
+      "DONE"
+    ],
+    [
+      0,
+      39967.0,
+      41178.0,
+      "DONE"
+    ],
+    [
+      1,
+      105980.0,
+      112904.0,
+      "DONE"
+    ],
+    [
+      1,
+      114806.0,
+      115046.0,
+      "DONE"
+    ],
+    [
+      2,
+      53560.0,
+      56399.0,
+      "DONE"
+    ],
+    [
+      2,
+      69544.0,
+      63970.0,
+      "DONE"
+    ],
+    [
+      3,
+      75061.0,
+      82172.0,
+      "DONE"
+    ],
+    [
+      3,
+      97509.0,
+      90412.0,
+      "DONE"
+    ],
+    [
+      4,
+      30822.0,
+      30375.0,
+      "DONE"
+    ],
+    [
+      4,
+      38113.0,
+      41599.0,
+      "DONE"
+    ],
+    [
+      5,
+      99729.0,
+      98029.0,
+      "DONE"
+    ],
+    [
+      5,
+      104164.0,
+      106293.0,
+      "DONE"
+    ],
+    [
+      6,
+      106920.0,
+      111304.0,
+      "DONE"
+    ],
+    [
+      6,
+      108763.0,
+      112708.0,
+      "DONE"
+    ],
+    [
+      7,
+      64392.0,
+      65213.0,
+      "DONE"
+    ],
+    [
+      7,
+      72320.0,
+      76546.0,
+      "DONE"
+    ]
+  ],
+  "clusters": {
+    "n": 8,
+    "wins": 1,
+    "draws": 0,
+    "losses": 7,
+    "paired_score": 0.125,
+    "ci_low": 0.02241690886329617,
+    "ci_high": 0.4708948057698615,
+    "rows": [
+      {
+        "cluster": 0,
+        "games": 2,
+        "margin_sum": -2422.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 1,
+        "games": 2,
+        "margin_sum": -7164.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 2,
+        "games": 2,
+        "margin_sum": 2735.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 3,
+        "games": 2,
+        "margin_sum": -14.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4,
+        "games": 2,
+        "margin_sum": -3039.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 5,
+        "games": 2,
+        "margin_sum": -429.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 6,
+        "games": 2,
+        "margin_sum": -8329.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 7,
+        "games": 2,
+        "margin_sum": -5047.0,
+        "outcome": 0.0
+      }
+    ]
+  },
+  "candidate_mean_reward": 76351.0625,
+  "candidate_min_reward": 30822.0,
+  "control_mean_reward": 77832.875,
+  "control_min_reward": 30375.0,
+  "crashes": 0,
+  "verdict": "WORSE (mean regressed)"
+}

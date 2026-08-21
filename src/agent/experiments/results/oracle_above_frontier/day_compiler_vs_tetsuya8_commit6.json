@@ -1,0 +1,589 @@
+{
+  "kind": "day_compiler_vs_replay_battery",
+  "harness": "commit_day6_v1",
+  "warning": "Winning a frozen trace is not beating that team's live policy.",
+  "src": "D:\\project\\kaggriculture\\.wt_oracle_frontier\\src\\agent\\experiments\\results\\oracle_above_frontier\\falsify_yarn14_vs_tetsuya8.json",
+  "n_done": 8,
+  "n_total": 8,
+  "crashes": 0,
+  "wins": 3,
+  "mean_margin": -11349.875,
+  "games": [
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 745845701,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6
+      ],
+      "chosen_by_day": {
+        "6": "engine_min_land_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 7151.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": 3604.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -4607.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 1922.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 78137.0,
+      "opponent_reward": 60712.0,
+      "game_margin": 17425.0,
+      "win": true,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94355264,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94355264-replay.json",
+      "replay_seat": 0,
+      "index": 1,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 79121154,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6
+      ],
+      "chosen_by_day": {
+        "6": "land3_early_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -47091.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -36731.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -32189.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -36901.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -31728.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -47133.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 66469.0,
+      "opponent_reward": 98197.0,
+      "game_margin": -31728.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94355263,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94355263-replay.json",
+      "replay_seat": 0,
+      "index": 2,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 959074148,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6
+      ],
+      "chosen_by_day": {
+        "6": "land3_early_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -43211.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42004.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -39241.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -37453.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -29900.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -37079.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 40981.0,
+      "opponent_reward": 70881.0,
+      "game_margin": -29900.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94345389,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94345389-replay.json",
+      "replay_seat": 0,
+      "index": 3,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 988256600,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6
+      ],
+      "chosen_by_day": {
+        "6": "thin_herd_land3_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -11528.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -605.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2143.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -22114.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -17943.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 481.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 73544.0,
+      "opponent_reward": 73063.0,
+      "game_margin": 481.0,
+      "win": true,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94345388,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94345388-replay.json",
+      "replay_seat": 1,
+      "index": 4,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 283295489,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6
+      ],
+      "chosen_by_day": {
+        "6": "land3_early_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -31060.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -36486.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -28713.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -25297.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -18760.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -33964.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 54777.0,
+      "opponent_reward": 73537.0,
+      "game_margin": -18760.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94335819,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94335819-replay.json",
+      "replay_seat": 1,
+      "index": 5,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 737113053,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6
+      ],
+      "chosen_by_day": {
+        "6": "thin_herd_land3_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -11475.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -9209.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -12476.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -16024.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -12669.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -3436.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 74298.0,
+      "opponent_reward": 77734.0,
+      "game_margin": -3436.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94335818,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94335818-replay.json",
+      "replay_seat": 0,
+      "index": 6,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 1477989158,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6
+      ],
+      "chosen_by_day": {
+        "6": "engine_min_land_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -43928.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -45581.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -40096.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -54537.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 77277.0,
+      "opponent_reward": 115027.0,
+      "game_margin": -37750.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94324506,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94324506-replay.json",
+      "replay_seat": 1,
+      "index": 7,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 1101606241,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6
+      ],
+      "chosen_by_day": {
+        "6": "engine_min_land_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 6554.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -1884.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": 3928.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 2812.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 99624.0,
+      "opponent_reward": 86755.0,
+      "game_margin": 12869.0,
+      "win": true,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94324507,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94324507-replay.json",
+      "replay_seat": 1,
+      "index": 8,
+      "n_total": 8
+    }
+  ]
+}

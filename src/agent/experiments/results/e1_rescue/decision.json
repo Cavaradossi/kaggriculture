@@ -1,0 +1,28 @@
+{
+  "experiment_id": "E1",
+  "decided_at": "2026-08-16",
+  "incumbent": "D:\\project\\kaggriculture\\.wt_champion_6ad08fe\\main.py",
+  "train_seeds": "616-647",
+  "validation_seeds": "648-663",
+  "holdout_seeds": "664-679",
+  "executable_gate": "reverify_survivor.py frozen_artifact_block: ci_low>0.5 AND crashes==0 AND mean_paired_game_delta>=0 AND disaster_rate_cand<=disaster_rate_ctrl",
+  "prereg_extra": "e1_rescue.json also required CVaR10 not worse than control; that clause is NOT in classify_verdict",
+  "candidates": {
+    "option_consumer_v1": {
+      "train": {"wdl": [19, 0, 13], "ci_low": 0.4226, "mean_paired_game_delta": 44440.0, "cvar10_cand": 48853.0, "cvar10_ctrl": 50304.4, "verdict": "INCONCLUSIVE"},
+      "upsample": "not used (flag off)"
+    },
+    "p9_zp8_sp2": {
+      "train": {"wdl": [22, 0, 10], "ci_low": 0.5143, "mean_paired_game_delta": 2521.3, "cvar10_cand": 43856.0, "cvar10_ctrl": 50304.4, "verdict": "STRICTLY_BETTER", "cvar_prereg": "FAIL_TRAIN"},
+      "validation": {"wdl": [14, 0, 2], "ci_low": 0.6398, "mean_paired_game_delta": 3273.5, "cvar10_cand": 43027.8, "cvar10_ctrl": 37212.2, "verdict": "STRICTLY_BETTER", "cvar_prereg": "PASS_VAL"},
+      "holdout": "not read; opening_book_false consumed 664-679 first"
+    },
+    "opening_book_false": {
+      "train": {"wdl": [28, 0, 4], "ci_low": 0.7193, "mean_paired_game_delta": 10240.4, "cvar10_cand": 61938.4, "cvar10_ctrl": 50304.4, "verdict": "STRICTLY_BETTER", "cvar_prereg": "PASS_TRAIN"},
+      "validation": {"wdl": [12, 0, 4], "ci_low": 0.505, "mean_paired_game_delta": 15203.7, "cvar10_cand": 40644.0, "cvar10_ctrl": 37212.2, "verdict": "STRICTLY_BETTER", "cvar_prereg": "PASS_VAL"},
+      "holdout": {"wdl": [13, 0, 3], "ci_low": 0.57, "mean_paired_game_delta": 7269.0, "cvar10_cand": 33929.0, "cvar10_ctrl": 45562.0, "verdict": "STRICTLY_BETTER", "cvar_prereg": "FAIL_HOLDOUT"}
+    }
+  },
+  "decision": "NO_PROMOTE. Executable Wilson gate passed for opening_book_false on train/val/holdout, but E1 prereg CVaR10(not worse) fails on holdout (33929 vs control 45562). Production opening_book stays true. p9_zp8_sp2 is not uploaded (train CVaR worse; holdout not used). option_consumer_v1 INCONCLUSIVE. Next = E2.A inventory_control on seeds 680-695.",
+  "production_unchanged": true
+}

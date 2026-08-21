@@ -1,0 +1,81 @@
+{
+  "id": "option-consumer-v2-001",
+  "stage": "strategy_candidate_repair",
+  "hypothesis": "The seat/matchup-driven lower-tail of option-consumer-001 (min_reward_delta=-14355 on top_tier_cow_sheep_profile seed31) can be repaired by a mechanistic joint-risk fallback to maintain: when the macro option cannot simultaneously guarantee maintenance, cash reserve, shed headroom, and end-game liquidability, fall back to the null transform instead of pushing.",
+  "unique_change": "Add a default-OFF option_consumer_v2 strategy layer that applies the SAME production push as option-consumer-001 (WHEAT 50->56, STRAWBERRY 34->40, CARROT 4->8, MELON cap 10) ONLY when a joint-risk predicate holds (maintenance + cash reserve + shed headroom + end-game liquidability + COW-line capital reservation + crop-headroom ceiling). Otherwise it returns inputs unchanged (maintain, byte-identical to v1-OFF). This is the single allowed repair per the user rule.",
+  "architecture_family": "P2 day-level option consumer (repair lane)",
+  "mechanism_explanation": "option-consumer-001 won 9/10 train clusters but had an uncontrolled lower tail. v2 keeps the same push but gates it behind a joint-risk predicate so the tail cannot occur. If the predicate is too strict to ever fire, v2 degrades to a no-op (control) -- which removes the tail but also removes v1's mean gain; that is still a valid rejection (no STRICTLY_BETTER), not a tuning target.",
+  "minimal_deterministic_scenarios": [
+    "day9-18, all invariants satisfied: v2 applies the same push as v1",
+    "any invariant violated (e.g. shed_used + push extra_harvest > SHED_CAPACITY - headroom): v2 returns maintain (null transform)",
+    "layer OFF: identical to production; v1 push never applied by v2",
+    "seed30 vs seed31 identical trigger-day state: no plan-time predicate can discriminate the seat that diverges at day19+ (see Q44/Q45)"
+  ],
+  "splits": {
+    "train": {
+      "seeds": [30, 31],
+      "opponents": [
+        "melon_front_run",
+        "fertilizer_wheat_dump",
+        "early_land2_capital",
+        "top_tier_cow_sheep_profile",
+        "melon_pressure_probe"
+      ],
+      "mirror": true,
+      "games": 20
+    },
+    "validation": {
+      "seeds": [32, 33],
+      "opponents": [
+        "melon_front_run",
+        "fertilizer_wheat_dump",
+        "early_land2_capital",
+        "top_tier_cow_sheep_profile",
+        "melon_pressure_probe"
+      ],
+      "mirror": true,
+      "sealed_until_train_passes": true
+    },
+    "holdout": {
+      "seeds": [34, 35],
+      "opponents": [
+        "melon_front_run",
+        "fertilizer_wheat_dump",
+        "early_land2_capital",
+        "top_tier_cow_sheep_profile",
+        "melon_pressure_probe"
+      ],
+      "mirror": true,
+      "sealed_until_validation_passes": true
+    }
+  },
+  "train_gate": {
+    "tool": "tools/scripted_opponent_matrix.py --compare-control",
+    "strictly_better": "candidate_vs_control wins > losses, mean_reward_delta > 0, min_reward_delta >= 0, candidate_crashes == 0, control_crashes == 0",
+    "failure": "If train gate fails (including a 0-delta no-op that is NOT STRICTLY_BETTER), reject and archive the lane into cooldown. Do not tune thresholds inside this experiment."
+  },
+  "result": {
+    "decision": "REJECTED_TRAIN_GATE + ARCHIVED_COOLDOWN",
+    "train_clusters": 10,
+    "wins": 0,
+    "draws": 10,
+    "losses": 0,
+    "paired_score": 0.5,
+    "wilson95": [0.237, 0.763],
+    "mean_reward_delta": 0.0,
+    "min_reward_delta": 0.0,
+    "candidate_crashes": 0,
+    "evidence": "src/agent/experiments/results/option_consumer_v2_train_gate.json",
+    "telemetry": "v2 triggers 400+ times/game but joint-risk predicate fails on most trigger days (dominated by shed_headroom: push adds ~76 shed units exceeding mid-season headroom; secondary cow_capital/cash_reserve). Intermittent pushes do not reproduce v1's marginal win. v2 == control."
+  },
+  "promotion_gate": {
+    "requires": [
+      "train gate pass (STRICTLY_BETTER)",
+      "validation gate pass on sealed seeds",
+      "holdout read once and non-regression",
+      "frozen champion and current production control both beaten",
+      "default pytest, boundary, smoke720, package, BUILD_ID audit"
+    ],
+    "upload": "Not reached. Lane archived into cooldown; production option_consumer=false and option_consumer_v2=false unchanged. No tuning of v2 thresholds permitted."
+  }
+}

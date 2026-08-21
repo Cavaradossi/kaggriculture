@@ -1,0 +1,41 @@
+{
+  "id": "opponent-supply-pressure-001",
+  "status": "REJECTED_TRAIN_INCONCLUSIVE",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/opponent_supply_pressure.json",
+    "unique_change": "opponent_supply_pressure=true via temporary override only",
+    "production_defaults_changed": false
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree",
+    "terminal_sweep": true,
+    "opponent_supply_pressure": false
+  },
+  "train_gate": {
+    "evidence": "replay_catalog/references/opponent-supply-pressure-001-train.json",
+    "summary": {
+      "wins": 3,
+      "draws": 2,
+      "losses": 3,
+      "paired_score": 0.5,
+      "ci_low": 0.21521252682444186,
+      "ci_high": 0.7847874731755582,
+      "mean_reward": 76589.6875,
+      "min_reward": 39455.0,
+      "crashes": 0,
+      "verdict": "INCONCLUSIVE"
+    }
+  },
+  "validation_gate": {
+    "status": "not_read",
+    "reason": "Train gate was not STRICTLY_BETTER."
+  },
+  "holdout_gate": {
+    "status": "sealed",
+    "reason": "Train gate was not STRICTLY_BETTER."
+  },
+  "decision": {
+    "action": "reject",
+    "reason": "Visible opponent near-term supply front-run did not clear the preregistered train gate against current production. The default-OFF layer remains available only as archived experimental code; no production promotion or upload is authorized."
+  }
+}

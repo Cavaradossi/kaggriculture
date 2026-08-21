@@ -1,0 +1,74 @@
+{
+  "experiment_id": "Q54",
+  "title": "option_consumer v1 组件消融：识别 own+900/opp+960 共享市场位移的因果子组件",
+  "kind": "PREREGISTERED_COMPONENT_ABLATION -- arm-vs-arm causal identification of which sub-component drives the shared-market leakage; separate prereg from Q53 (NO threshold re-selection on Q53's 38/26); NO promotion, NO upload",
+  "preregistered_at": "2026-08-16",
+  "approved_at": "2026-08-16 (user: approve + implement harness; exact arm overrides frozen in tools/option_consumer_attribution_q54.py ARMS)",
+  "status": "APPROVED_FOR_IMPLEMENTATION",
+  "motivation": "Q53 描述性分解显示：开启 option_consumer 后我方净 margin +1514（干净 ctrl），但对手现金始终 +600~670（正片 +671 / 负片 +588），且生产组合转向 STRAWBERRY/MELON 高价作物。这是共现证据，不是因果。要指认'哪个子组件'把经济增量经共享市场转移给对手，必须做组件消融（Q53 prereg decision_rule 明确要求的下一步）。本实验与 Q53 的 38/26 post-outcome 分层严格隔离：不得据此选阈值再回报同一组 seed。",
+  "scope_limit": "因果声明仅限：在 FIXED 对手 + FIXED engine + seeds 300-363 下，哪一子组件（关闭后）使对手现金增量消失/反转而己方现金增量保持。按用户 6 点 review #1，'泄漏与对手强度无关'不成立，故本实验的因果结论不得外推到不同强度对手；对真实 champion 的复现作为 SECONDARY 鲁棒性检查，不升级为主因果声明。",
+  "hypothesis": "option_consumer 含若干子组件（新作物产能 / 新地 / 销售策略）。若关闭某一子组件后 (opp_cash_cand − opp_cash_ctrl) 回落至 ~0 而 (own_cash_cand − own_cash_ctrl) 保持，则该子组件是共享市场位移的驱动者。",
+  "method": {
+    "type": "offline_component_ablation",
+    "no_promotion": true,
+    "no_upload": true,
+    "isolated_from_q53_stratification": true,
+    "base_harness": "option_consumer_attribution_q53.py 扩展为多 arm：在现有 cand(option_consumer ON)/ctrl(option_consumer OFF) 之外，增加消融 arm。trace schema 复用 q53-trace-v1（已含 crop/land/sales/market inventory/双方 cash）。",
+    "arms": {
+      "control": "option_consumer OFF（干净基线，与 Q53 ctrl 一致）",
+      "v1_full": "option_consumer ON，全部子组件（与 Q53 cand 一致）",
+      "no_new_crop_capacity": "option_consumer ON，但关闭'新增作物产能'子组件",
+      "no_new_land": "option_consumer ON，但关闭'新增土地'子组件",
+      "swap_sales_strategy": "option_consumer ON，但用基线销售策略替换候选销售策略子组件"
+    },
+    "override_key_pin": "各 arm 的精确 layer/param 键在 IMPLEMENTATION 前冻结（写死到 harness 常量），运行时不依结果调整。基础 spec = src/agent/experiments/specs/reverify_option_consumer_v1.json。",
+    "opponent_primary": "冻结旧 artifact dist/sub-FERT-PAIR-001-af14b0f.tar.gz（55455634/af14b0f）——与 Q53 描述性发现同源，使 opp_cash +960 可测且稳定；消融主因果声明在此对手上成立。",
+    "opponent_secondary": "重建真实 champion dist/sub-TOP1-CAP2-55475353-6ad08fe.tar.gz（sha256 bf6d2608…，源 6ad08fe）——作为鲁棒性复现，不升级为主因果声明。",
+    "seeds": "incumbent 300-363（64 cluster，双座位）",
+    "seed_policy": {
+      "primary_contrast_is_arm_vs_control": "主对比是 arm-vs-control（及 arm-vs-v1_full）的配对差，不是 Q53 的 38/26 分层。",
+      "q53_38_26_explicitly_forbidden": "禁止用 Q53 的 38 positive / 26 negative 分层来'选阈值后回报'——消融是独立预注册，种子相同但分析轴不同。",
+      "secondary_slice_only": "38/26 仅可作 SECONDARY 描述性切片展示，绝不作为阈值选择依据或主因果证据。"
+    },
+    "primary_metric": "per-arm 配对 (own_cash_cand − own_cash_ctrl) 与 (opp_cash_cand − opp_cash_ctrl) 的 64-cluster 均值与 Wilson95 CI。组件归因 = (opp_cash delta of arm) − (opp_cash delta of v1_full)；benefit = (own_cash delta of arm) − (own_cash delta of v1_full)。",
+    "causal_interpretation": "若恰有一个 arm 关闭后 opp_cash delta 落回 ~0（或转负）且 own_cash delta 保持 → 该子组件为泄漏驱动者。多组件共贡献则无单一干净修复。因果限定于 scope_limit 所述固定对手上下文。",
+    "outputs": [
+      "src/agent/experiments/results/attribution_q54/traces/{arm}/seed{seed}_seat{seat}.jsonl.gz  (arm in control|v1_full|no_new_crop_capacity|no_new_land|swap_sales_strategy)",
+      "src/agent/experiments/results/attribution_q54/ablation_decomposition.json"
+    ]
+  },
+  "metrics": {
+    "primary": "per-arm paired own/opp cash delta vs control (causal, scoped to fixed opponent)",
+    "secondary": "arm-vs-v1_full delta (组件增量贡献)；38/26 仅作描述性切片",
+    "explicit_non_goal": "不声称跨对手强度泛化（6 点 #1）；不提供 promotion evidence；不评估当前 incumbent 的胜率（那是 Q52-rebuild 的职责）"
+  },
+  "decision_rule": "若单一子组件消融消除 opp_cash 增量而保留 own_cash 增量 → 锁定该组件为泄漏驱动，转入 v3 缓解实验（关闭/修改该组件后重新走 Q52-rebuild 干净复验）。若多组件共贡献或无非单一驱动 → 不宣称单一因果，重新审视 option_consumer 整体设计。绝不以 Q54 结果直接 promote 或调阈值回报。",
+  "evidence_chain": [
+    "src/agent/experiments/results/attribution_q53/descriptive_decomposition.json (Q53 描述性：opp_cash 始终 +600~670)",
+    "src/agent/experiments/prereg/option_consumer_v1_component_attribution_q53.json (Q53 component_ablation 字段要求的本实验)"
+  ],
+  "implementation_order": [
+    "1. 冻结各 arm 的精确 override 键（读 strategy.py 的 option_consumer 层与其子参数），写死到 harness 常量",
+    "2. 扩展 harness 支持多 arm（复用 q53-trace-v1 trace schema）",
+    "3. smoke：单 seed、control/v1_full/各消融 arm 对齐、trace 连续、cash 一致",
+    "4. 全量 64 seed × 5 arm（建议 --workers 控制内存）对 primary 对手 af14b0f",
+    "5. --aggregate-only 生成 ablation_decomposition.json（含 arm-vs-control 与 arm-vs-v1_full 配对差）",
+    "6. SECONDARY：同法对真实 champion 55475353 复现，仅作鲁棒性对照"
+  ],
+  "command_primary": "./.venv/bin/python tools/option_consumer_attribution_q54.py --spec src/agent/experiments/specs/reverify_option_consumer_v1.json --cache-root src/agent/experiments/results/attribution_q54 --incumbent-seeds 300-363 --incumbent-path dist/sub-FERT-PAIR-001-af14b0f.tar.gz --workers 2",
+  "command_secondary": "./.venv/bin/python tools/option_consumer_attribution_q54.py --spec src/agent/experiments/specs/reverify_option_consumer_v1.json --cache-root src/agent/experiments/results/attribution_q54_champion --incumbent-seeds 300-363 --incumbent-path dist/sub-TOP1-CAP2-55475353-6ad08fe.tar.gz --workers 2",
+  "implementation_status": {
+    "harness": "tools/option_consumer_attribution_q54.py implemented (multi-arm; reuses q53-trace-v1 machinery)",
+    "smoke": "PASS 2026-08-16 (seed=300 seat=0, all 5 arms, turn_snapshots=all): alignment + control OFF/others ON + each ablation arm differs from v1_full by exactly its channel + 719 contiguous turn rows + final cash/margin == engine state",
+    "frozen_arms": {
+      "control": "option_consumer OFF",
+      "v1_full": "option_consumer ON (default v1 params)",
+      "no_new_crop_capacity": "option_consumer ON, crop-cap push reverted to baseline (wheat 50/strawberry 34/melon 15; carrot/tomato 8/0)",
+      "no_new_land": "option_consumer ON, max_paid_land=0 (land push disabled)",
+      "swap_sales_strategy": "option_consumer ON (crop+land), target_hands=0 (revert extra execution) + all market/sell macro layers forced OFF -> baseline sales"
+    },
+    "full_sweep": "PRIMARY COMPLETE: 64 seeds x 2 seats x 5 arms against af14b0f; aggregate in attribution_q54/ablation_decomposition.json",
+    "secondary_sweep": "NOT_RUN: preregistered robustness run against incumbent 6ad08fe is not represented in the Q54 result"
+  },
+  "note": "本 prereg 在 Q53 描述性发现之后、依 Q53 decision_rule 要求而起草；与 Q53 的 post-outcome 38/26 分层严格隔离（禁止阈值重选回报）。harness 已实现并通过 smoke；三消融臂精确 override 已冻结于 harness ARMS（不依结果调整）。全量扫描由用户在终端运行后交我聚合解读。"
+}

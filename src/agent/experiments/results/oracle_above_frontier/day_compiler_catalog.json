@@ -1,0 +1,130 @@
+{
+  "kind": "day_boundary_compiler_catalog",
+  "production_continuation_index": 0,
+  "options": [
+    {
+      "name": "production_continuation",
+      "always": true,
+      "edge_ids": [
+        "production_land_reserve_delay"
+      ],
+      "description": "Unmodified production; required baseline.",
+      "intent": {}
+    },
+    {
+      "name": "engine_min_land",
+      "always": false,
+      "edge_ids": [
+        "engine_first_land_price",
+        "production_land_reserve_delay",
+        "land2_day_6_7_feasible",
+        "land2_cash_regimes"
+      ],
+      "description": "Engine land cash (reserve 0) plus BUY_LAND inject.",
+      "intent": {
+        "engine_land_reserve": true,
+        "patch": "expand_land_engine_min_cash",
+        "staged": {
+          "first_land_day": 6,
+          "first_land_min_herd": 0
+        }
+      }
+    },
+    {
+      "name": "engine_min_land_dump",
+      "always": false,
+      "edge_ids": [
+        "engine_first_land_price",
+        "fertilizer_price_path"
+      ],
+      "description": "Engine-min land plus fertilizer dump preference.",
+      "intent": {
+        "engine_land_reserve": true,
+        "patch": "expand_land_engine_min_cash",
+        "fert": "fert_dump_pref",
+        "staged": {
+          "first_land_day": 6,
+          "first_land_min_herd": 0
+        }
+      }
+    },
+    {
+      "name": "land3_early",
+      "always": false,
+      "edge_ids": [
+        "land2_day_6_7_feasible",
+        "land2_cash_regimes"
+      ],
+      "description": "Earlier second/third paid land with engine cash.",
+      "intent": {
+        "engine_land_reserve": true,
+        "patch": "expand_land_engine_min_cash",
+        "staged": {
+          "first_land_day": 6,
+          "second_land_day": 9,
+          "third_land_day": 11,
+          "first_land_min_herd": 4,
+          "second_land_min_herd": 8,
+          "third_land_min_herd": 10,
+          "max_paid_land": 3,
+          "third_land_requires_yarn": false
+        }
+      }
+    },
+    {
+      "name": "land3_early_dump",
+      "always": false,
+      "edge_ids": [
+        "land2_day_6_7_feasible",
+        "fertilizer_price_path"
+      ],
+      "description": "land3_early plus fertilizer dump preference.",
+      "intent": {
+        "engine_land_reserve": true,
+        "patch": "expand_land_engine_min_cash",
+        "fert": "fert_dump_pref",
+        "staged": {
+          "first_land_day": 6,
+          "second_land_day": 9,
+          "third_land_day": 11,
+          "first_land_min_herd": 4,
+          "second_land_min_herd": 8,
+          "third_land_min_herd": 10,
+          "max_paid_land": 3,
+          "third_land_requires_yarn": false
+        }
+      }
+    },
+    {
+      "name": "thin_herd_land3_dump",
+      "always": false,
+      "edge_ids": [
+        "day6_tile_packing",
+        "land2_day_6_7_feasible"
+      ],
+      "description": "Independent exploration: lower herd caps, earlier land, dump. Not a TOP10 behavior clone.",
+      "intent": {
+        "engine_land_reserve": true,
+        "patch": "expand_land_engine_min_cash",
+        "fert": "fert_dump_pref",
+        "staged": {
+          "first_land_day": 6,
+          "second_land_day": 9,
+          "third_land_day": 11,
+          "first_land_min_herd": 4,
+          "second_land_min_herd": 8,
+          "third_land_min_herd": 10,
+          "max_paid_land": 3,
+          "third_land_requires_yarn": false,
+          "cow_branch_animals": 10,
+          "yarn_branch_animals": 10,
+          "wheat_full_cap": 60,
+          "melon_early_cap": 20,
+          "strawberry_full_cap": 40
+        }
+      }
+    }
+  ],
+  "not_behavior_clone": true,
+  "p5_terminal_forbidden": true
+}

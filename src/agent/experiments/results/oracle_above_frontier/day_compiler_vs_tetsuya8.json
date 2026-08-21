@@ -1,0 +1,2717 @@
+{
+  "kind": "day_compiler_vs_replay_battery",
+  "harness": "p1_missing_step_v4",
+  "warning": "Winning a frozen trace is not beating that team's live policy.",
+  "src": "D:\\project\\kaggriculture\\.wt_oracle_frontier\\src\\agent\\experiments\\results\\oracle_above_frontier\\falsify_yarn14_vs_tetsuya8.json",
+  "n_done": 8,
+  "n_total": 8,
+  "crashes": 0,
+  "wins": 3,
+  "mean_margin": -9051.875,
+  "games": [
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 745845701,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "engine_min_land_dump",
+        "7": "engine_min_land_dump",
+        "8": "engine_min_land_dump",
+        "9": "engine_min_land_dump",
+        "10": "engine_min_land_dump",
+        "11": "engine_min_land_dump",
+        "12": "thin_herd_land3_dump",
+        "13": "thin_herd_land3_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 7151.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": 3604.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -4607.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 1922.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 7151.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": 3604.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -4607.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 1922.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": 3604.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -4607.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 1922.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": 3604.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -4607.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 1922.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -3344.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -5762.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 10147.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": 3719.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": 5952.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 8951.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": 3719.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": 5952.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 17628.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 10435.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 10435.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 16825.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": 3219.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": 5452.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 17628.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 79361.0,
+      "opponent_reward": 61733.0,
+      "game_margin": 17628.0,
+      "win": true,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94355264,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94355264-replay.json",
+      "replay_seat": 0,
+      "index": 1,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 79121154,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "land3_early_dump",
+        "7": "land3_early_dump",
+        "8": "land3_early_dump",
+        "9": "land3_early_dump",
+        "10": "thin_herd_land3_dump",
+        "11": "thin_herd_land3_dump",
+        "12": "thin_herd_land3_dump",
+        "13": "thin_herd_land3_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -47091.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -36731.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -32189.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -36901.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -31728.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -47133.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -47091.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -36731.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -32189.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -36901.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -31728.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -47133.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -36731.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -36731.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -32189.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -36901.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -31728.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -47133.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -36731.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -36731.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -32189.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -36901.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -31728.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -47133.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -41848.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -41848.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -38000.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -36901.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -31728.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -27832.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -53587.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -53587.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -33664.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -42573.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -33790.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -27832.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -33787.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -33787.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -28553.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -42088.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -33388.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -27832.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -52845.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -52845.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37014.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -47289.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -37579.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -27832.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 85792.0,
+      "opponent_reward": 113624.0,
+      "game_margin": -27832.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94355263,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94355263-replay.json",
+      "replay_seat": 0,
+      "index": 2,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 959074148,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "land3_early_dump",
+        "7": "land3_early_dump",
+        "8": "land3_early_dump",
+        "9": "land3_early_dump",
+        "10": "thin_herd_land3_dump",
+        "11": "thin_herd_land3_dump",
+        "12": "thin_herd_land3_dump",
+        "13": "thin_herd_land3_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -43211.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42004.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -39241.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -37453.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -29900.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -37079.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -43211.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42004.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -39241.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -37453.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -29900.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -37079.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -42004.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42004.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -39241.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -37453.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -29900.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -37079.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -42004.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42004.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -39241.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -37453.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -29900.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -37079.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -37208.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -37208.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -34652.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -37453.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -29900.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -25883.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -38608.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -38608.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -36941.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -39578.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -32538.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -25883.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -31992.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -31992.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -31039.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -36564.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -33794.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -25883.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -38348.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -38348.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -34050.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -33140.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -29675.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -25883.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 53124.0,
+      "opponent_reward": 79007.0,
+      "game_margin": -25883.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94345389,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94345389-replay.json",
+      "replay_seat": 0,
+      "index": 3,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 988256600,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "thin_herd_land3_dump",
+        "7": "thin_herd_land3_dump",
+        "8": "thin_herd_land3_dump",
+        "9": "thin_herd_land3_dump",
+        "10": "production_continuation",
+        "11": "production_continuation",
+        "12": "production_continuation",
+        "13": "production_continuation"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -11528.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -605.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2143.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -22114.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -17943.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 481.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -11528.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -605.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2143.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -22114.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -17943.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 481.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -605.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -605.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2143.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -22114.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -17943.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 481.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -605.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -605.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2143.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -22114.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -17943.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 481.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 1736.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 1736.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -11955.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -764.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 481.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 1736.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 1736.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -8273.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -7557.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -2223.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 1736.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 1736.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -8273.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -7557.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -941.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 1736.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 1736.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -8273.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -7557.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -941.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 75818.0,
+      "opponent_reward": 74082.0,
+      "game_margin": 1736.0,
+      "win": true,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94345388,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94345388-replay.json",
+      "replay_seat": 1,
+      "index": 4,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 283295489,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "land3_early_dump",
+        "7": "land3_early_dump",
+        "8": "land3_early_dump",
+        "9": "land3_early_dump",
+        "10": "thin_herd_land3_dump",
+        "11": "thin_herd_land3_dump",
+        "12": "thin_herd_land3_dump",
+        "13": "thin_herd_land3_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -31060.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -36486.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -28713.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -25297.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -18760.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -33964.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -31060.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -36486.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -28713.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -25297.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -18760.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -33964.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -36486.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -36486.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -28713.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -25297.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -18760.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -33964.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -36486.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -36486.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -28713.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -25297.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -18760.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -33964.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -38837.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -38837.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -35008.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -25297.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -18760.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -17147.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -29634.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -29634.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -17840.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -25297.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -18760.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -17147.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -42036.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42036.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -34840.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -34333.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -24584.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -17147.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -34039.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -34039.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -30022.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -27077.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -35688.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -17147.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 56039.0,
+      "opponent_reward": 73186.0,
+      "game_margin": -17147.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94335819,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94335819-replay.json",
+      "replay_seat": 1,
+      "index": 5,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 737113053,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "thin_herd_land3_dump",
+        "7": "thin_herd_land3_dump",
+        "8": "thin_herd_land3_dump",
+        "9": "thin_herd_land3_dump",
+        "10": "thin_herd_land3_dump",
+        "11": "thin_herd_land3_dump",
+        "12": "thin_herd_land3_dump",
+        "13": "thin_herd_land3_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -11475.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -9209.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -12476.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -16024.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -12669.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -3436.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -11475.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -9209.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -12476.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -16024.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -12669.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -3436.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -9209.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -9209.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -12476.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -16024.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -12669.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -3436.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -9209.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -9209.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -12476.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -16024.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -12669.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -3436.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -9977.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -9977.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -16653.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -14121.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -14087.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -3436.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -14543.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -14543.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -19401.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -14121.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -14087.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -3436.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -14139.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -14139.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -15355.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -16089.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -13216.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -3436.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -17368.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -17368.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -16430.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -13599.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -15453.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -3436.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 74298.0,
+      "opponent_reward": 77734.0,
+      "game_margin": -3436.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94335818,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94335818-replay.json",
+      "replay_seat": 0,
+      "index": 6,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 1477989158,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "engine_min_land_dump",
+        "7": "engine_min_land_dump",
+        "8": "engine_min_land_dump",
+        "9": "engine_min_land_dump",
+        "10": "engine_min_land_dump",
+        "11": "land3_early_dump",
+        "12": "land3_early_dump",
+        "13": "land3_early_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -43928.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -45581.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -40096.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -54537.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -43928.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -45581.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -40096.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -54537.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -45581.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -40096.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -54537.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -45581.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -40096.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -54537.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -45792.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -38254.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -40057.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -37925.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -31076.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -48048.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -37925.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -31076.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -48048.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "land3_early_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -37925.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": -31076.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -42992.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 91067.0,
+      "opponent_reward": 122143.0,
+      "game_margin": -31076.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94324506,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94324506-replay.json",
+      "replay_seat": 1,
+      "index": 7,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 1101606241,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "engine_min_land",
+        "engine_min_land_dump",
+        "land3_early",
+        "land3_early_dump",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "engine_min_land_dump",
+        "7": "engine_min_land_dump",
+        "8": "engine_min_land_dump",
+        "9": "engine_min_land_dump",
+        "10": "engine_min_land_dump",
+        "11": "engine_min_land_dump",
+        "12": "engine_min_land_dump",
+        "13": "thin_herd_land3_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 6554.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -1884.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": 3928.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 2812.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 6554.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -1884.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": 3928.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 2812.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -1884.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": 3928.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 2812.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": -1884.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": 3928.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 2812.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": 2629.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": 11628.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 2736.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": 778.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": 8354.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 8474.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": 778.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": 8354.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 8474.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early",
+              "game_margin": 778.0,
+              "crash": false
+            },
+            {
+              "option": "land3_early_dump",
+              "game_margin": 8354.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 13595.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 88340.0,
+      "opponent_reward": 74745.0,
+      "game_margin": 13595.0,
+      "win": true,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94324507,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94324507-replay.json",
+      "replay_seat": 1,
+      "index": 8,
+      "n_total": 8
+    }
+  ]
+}

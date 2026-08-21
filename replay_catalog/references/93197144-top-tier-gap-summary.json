@@ -1,0 +1,209 @@
+{
+  "id": "top-tier-live-gap-93197144",
+  "episode_id": 93197144,
+  "source_files": [
+    "93197144.json",
+    "93197144-0.json"
+  ],
+  "source_file_lifecycle": "temporary local files; do not commit raw replay; keep until the manual analysis is complete",
+  "module_version": "1.32.7",
+  "local_pinned_kaggle_environments": "1.32.6",
+  "teams": [
+    "Hoo Woo",
+    "Vaibhav Gupta"
+  ],
+  "seed": 1749981654,
+  "final_reward": {
+    "Hoo Woo": 19605.0,
+    "Vaibhav Gupta": 65607.0,
+    "margin": -46002.0
+  },
+  "agent_build_stdout": "BUILD_ID=0.1+tad245a5.07ad3a03.8b39324d.c1660af2.0d2973d0",
+  "key_day_end_snapshots": [
+    {
+      "day": 0,
+      "Hoo Woo": {
+        "money": 10.0,
+        "land": 1,
+        "hands": 4,
+        "animals": {
+          "COW": 1,
+          "SHEEP": 4
+        },
+        "crops": {
+          "WHEAT": 5,
+          "MELON": 5
+        }
+      },
+      "Vaibhav Gupta": {
+        "money": 19.0,
+        "land": 1,
+        "hands": 5,
+        "animals": {
+          "COW": 2,
+          "SHEEP": 2
+        },
+        "crops": {
+          "WHEAT": 7,
+          "MELON": 12
+        }
+      }
+    },
+    {
+      "day": 6,
+      "Hoo Woo": {
+        "money": 1021.0,
+        "land": 1,
+        "animals": {
+          "COW": 3,
+          "SHEEP": 4
+        },
+        "crops": {
+          "WHEAT": 13,
+          "MELON": 5
+        }
+      },
+      "Vaibhav Gupta": {
+        "money": 956.0,
+        "land": 2,
+        "animals": {
+          "COW": 4,
+          "SHEEP": 2
+        },
+        "crops": {
+          "STRAWBERRY": 4,
+          "MELON": 14,
+          "WHEAT": 3
+        }
+      }
+    },
+    {
+      "day": 10,
+      "Hoo Woo": {
+        "money": 4475.0,
+        "land": 2,
+        "animals": {
+          "COW": 8,
+          "SHEEP": 4
+        },
+        "crops": {
+          "WHEAT": 23,
+          "MELON": 10
+        },
+        "backpack": {
+          "MELON": 30,
+          "MILK": 3,
+          "WHEAT": 2
+        },
+        "shed": {
+          "WHEAT": 2
+        }
+      },
+      "Vaibhav Gupta": {
+        "money": 16410.0,
+        "land": 2,
+        "animals": {
+          "COW": 8,
+          "SHEEP": 4
+        },
+        "crops": {
+          "STRAWBERRY": 9,
+          "WHEAT": 11,
+          "MELON": 8
+        },
+        "backpack": {
+          "FERTILIZER": 12,
+          "MILK": 6,
+          "MELON": 12
+        },
+        "shed": {
+          "WHEAT": 13
+        }
+      }
+    },
+    {
+      "day": 11,
+      "Hoo Woo": {
+        "money": 5880.0,
+        "land": 3,
+        "crops": {
+          "WHEAT": 22,
+          "STRAWBERRY": 12,
+          "MELON": 10
+        }
+      },
+      "Vaibhav Gupta": {
+        "money": 13671.0,
+        "land": 3,
+        "crops": {
+          "STRAWBERRY": 28,
+          "WHEAT": 17,
+          "MELON": 8
+        }
+      }
+    },
+    {
+      "day": 24,
+      "Hoo Woo": {
+        "money": 12747.0,
+        "land": 3,
+        "animals": {
+          "COW": 9,
+          "SHEEP": 9
+        }
+      },
+      "Vaibhav Gupta": {
+        "money": 52460.0,
+        "land": 3,
+        "animals": {
+          "COW": 10,
+          "SHEEP": 4
+        }
+      }
+    }
+  ],
+  "action_totals": {
+    "Hoo Woo": {
+      "PLANT": 148,
+      "HARVEST": 332,
+      "WATER": 692,
+      "PICKUP": 288,
+      "PLACE": 21,
+      "DROP": 7,
+      "movement": 3950,
+      "plant_by_crop": {
+        "MELON": 15,
+        "WHEAT": 96,
+        "STRAWBERRY": 34,
+        "CARROT": 3
+      }
+    },
+    "Vaibhav Gupta": {
+      "PLANT": 192,
+      "HARVEST": 392,
+      "WATER": 953,
+      "PICKUP": 127,
+      "PLACE": 58,
+      "DROP": 9,
+      "movement": 3459,
+      "plant_by_crop": {
+        "WHEAT": 130,
+        "MELON": 20,
+        "STRAWBERRY": 34,
+        "CARROT": 8
+      }
+    }
+  },
+  "observations": [
+    "The decisive divergence occurs around day 10: the opponent converts MELON/FERTILIZER/WHEAT/MILK into cash while prices remain high, reaching 16410 money by day end; our agent holds 30 MELON in backpacks and ends day 10 at 4475.",
+    "The opponent unlocks land 2 on day 6 while our agent waits until day 8; both reach land 3 on day 11, but the opponent enters day 11 with much higher liquid capital and plants 28 STRAWBERRY by day end versus our 12.",
+    "The opponent keeps a stable 10 COW / 4 SHEEP herd; our agent drifts to 9 SHEEP / 9 COW by day 24 and spends more actions on pickup/movement while producing fewer PLANT/HARVEST/WATER actions.",
+    "Market order totals are request totals, not guaranteed executed quantities; conclusions should be checked with state deltas before promotion."
+  ],
+  "candidate_hypotheses": [
+    "Midgame product-to-cash timing for MELON/FERTILIZER/WHEAT around day 9-11 may be a higher-leverage lane than day-29 liquidation.",
+    "A shed-adjacent harvest/place/sell logistics policy for large MELON cohorts may reduce delayed liquidation and free expansion capital.",
+    "Early land-2 timing and day-10 cash reserve should be evaluated jointly with melon cohort sizing, not as independent knobs.",
+    "Late animal mix should penalize extra sheep once the cow target is reachable; the replay suggests top-tier play keeps a lean 10 COW / 4 SHEEP structure."
+  ]
+}

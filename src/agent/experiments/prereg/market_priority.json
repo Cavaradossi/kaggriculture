@@ -1,0 +1,31 @@
+{
+  "id": "market-priority-001",
+  "stage": "train",
+  "hypothesis": "A value-aware market-order scheduler can improve paired lower-tail outcomes by assigning scarce SELL order slots to the products with the largest immediately clearable cash value, instead of using one fixed product order on every turn.",
+  "unique_change": "Candidate only: enable the default-OFF market_priority layer through an offline temporary override. The layer changes only the ordering of eligible SELL products before the existing slot, quantity, reserve, price-floor, cohort, and liquidation guards are applied. Crop caps, land timing, routing mode, opening book, animal targets, production quantities, maintenance rules, phase_policy, macro_mix, and opponent layers remain at production defaults.",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/market_priority.json",
+    "implementation": "market_planner ranks non-hour-0 eligible SELL products by current quote times the quantity that can be sold under the existing per-turn cap. Production default is false."
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree",
+    "safety_anchor": "frozen champion lineage 55475353/55514254 remains the upload safety slot"
+  },
+  "splits": {
+    "train": [0, 1, 2, 3, 4, 5, 6, 7],
+    "validation": [8, 9, 10, 11, 12, 13, 14, 15],
+    "holdout": [16, 17, 18, 19, 20, 21, 22, 23]
+  },
+  "opponent_matrix": {
+    "primary": "current production defaults, both seats, paired per seed",
+    "secondary_if_train_passes": "frozen champion 55475353/6ad08fe file agent and distilled-v1 lineage where available",
+    "safety": ["pass smoke", "self-play smoke"]
+  },
+  "gate": {
+    "cluster_unit": "one seed after summing both seat orientations",
+    "train": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean and minimum reward are not below the matched control, and crash/status failures are zero.",
+    "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
+    "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
+  },
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+}

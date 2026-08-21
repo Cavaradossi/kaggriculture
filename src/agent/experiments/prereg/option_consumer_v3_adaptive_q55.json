@@ -1,0 +1,146 @@
+{
+  "experiment_id": "Q55",
+  "title": "option_consumer v3 自适应 crop-cap push（对手条件化动态 cap）：保留 v1 产能增益、切断对弱对手的正向现金外部性",
+  "kind": "PREREGISTERED_CANDIDATE_STRATEGY -- 3-arm offline attribution (vs v1 margin 保持 + 弱对手现金外部性消除) THEN BLUEPRINT W/D/L 晋级门 vs production；对手条件化动态 crop cap；所有阈值 FROZEN（禁止按结果调参）",
+  "preregistered_at": "2026-08-16",
+  "approved_at": "2026-08-16",
+  "status": "REJECTED_IMPLEMENTATION",
+  "motivation": "Q53 描述性分解 + Q54 组件消融已锁定因果链：option_consumer 的共享市场位移 100% 来自 crop-cap push（land / 销售 / 市场响应组件在 v1 中实际惰性）；它对强对手 55475353 净 margin +1699（己方 -884、对手 -2584），但对弱旧锚点 af14b0f 反而让对手现金 +637（己方 +757）。即价值来自'对不同对手产生不同市场冲击'，而非简单多生产/少生产。v2（repair lane，固定 push + 联合风险谓词）已在 train gate 退化为 no-op 被 REJECTED+ARCHIVED，不活跃。因此 v3 不是再调 v1 的阈值，而是把 crop-cap push 升级为真正可观测、对手条件化的生产承诺策略：仅在能剥削对手活跃供给且市场仍可吸收时扩产；检测到对手倾销/库存上升/价格快速下降时暂停新 cohort、但维护已有作物。",
+  "prior_evidence": [
+    "Q53 descriptive_decomposition.json: v1 对冻结 af14b0f 己方 +900 / 对手 +960（共享市场位移，弱对手获益）",
+    "Q54 ablation_decomposition.json: 关闭 crop-cap 通道后 opp_cash delta 落回 ~0 而 own_cash delta 保持 -> 位移 100% 来自 crop-cap；no_new_land / swap_sales_strategy 与 v1_full 字节一致（惰性）",
+    "Q53-rebuild: v1 对真实 champion 55475353 己方 -884 / 对手 -2584 / 净 margin +1699.67（强对手被伤害更多，泄漏方向反转）",
+    "option_consumer_v2.json: REJECTED_TRAIN_GATE + ARCHIVED_COOLDOWN（固定 push + 风险谓词退化为 no-op；证明'固定 push 加谓词'路线不可行，v3 必须改动态 cap 本身）"
+  ],
+  "hypothesis": "若 crop-cap push 改为对手条件化动态 cap——仅当 (a) 对手近期分品净卖出量高于阈值（存在可剥削的活跃竞争）且 (b) 共享市场库存未超 glut 且 (c) 该作物价格未快速下跌且 (d) 成熟窗口足够——才把 cap 抬到 v1 水平；否则把 cap 压到'仅维护已有作物'——则：(1) 对强对手 55475353 保留 v1 的正 margin（扩产照常发生）；(2) 对弱对手 af14b0f 不再产生正向现金外部性（因弱对手供给不足、无竞争可剥削，v3 不扩产、不制造 glut 让对手捡便宜）；(3) 相对 production 通过 BLUEPRINT W/D/L 晋级门。",
+  "design": {
+    "layer": "L_OPTION_CONSUMER_V3 (新层, default OFF; 与 v1/v2 互斥由 temporary_overrides 控制, is_enabled 守卫保证 layer OFF 时字节等同 production)",
+    "integration_point": "planner_day._option_consumer_v3_state / _apply_option_consumer_v3，在 decide() 中紧跟 v2 之后调用（复用 v1 的 land/hands push 当 triggered，仅把 crop caps 改为动态；这是与 v1 的唯一 delta，保证 v3-vs-v1 对比干净）",
+    "observable_inputs": [
+      "own[c] = state.crop_count(c)（我方当前在田作物单位/作物）",
+      "shed_used = sum(state.shed())；maturity_window = max_day - day（剩余可扩产/可清仓窗口）",
+      "opp_sell[c] = policy._SESSIONS 当前 session 的 OpponentTracker.intervals[c]['sell'][1]（对手近期分品净卖出量上界，含库存守恒信号；'对手近期分品卖出量'的可观测代理）",
+      "mkt_inv[c] = observation['market'][c]['inventory']；inv_ratio[c] = mkt_inv[c] / I0[c]（共享市场库存及其相对基线比）",
+      "price_slope[c] = 近 price_slope_window 回合的 (price_now - price_window_ago)/price_window_ago（当前价格斜率，来自 market 观测）",
+      "base_cap[c] = production 基线 cap（wheat 50/strawberry 34/melon 15/carrot 8/tomato 0）",
+      "v1_cap[c] = v1 固定 push 上界（wheat 56/strawberry 40/melon 10/carrot 8/tomato 0；melon 10<15 基线故非产能提升，仅作上限）"
+    ],
+    "adaptive_algorithm_FROZEN": "对每作物 c in {WHEAT,STRAWBERRY,MELON,CARROT,TOMATO}：opp_pressure[c]=opp_sell[c]；price_falling[c]=price_slope[c] < -price_fall_frac*base_price[c]；maturity_ok[c]=(max_day-day)>=min_mature_days 且作物可在季末成熟清仓。若 opp_pressure[c] >= opp_dump_threshold 且 inv_ratio[c] <= inv_glut_frac 且 (not price_falling[c]) 且 maturity_ok[c] -> cap[c]=v1_cap[c]（EXPAND：剥削活跃对手竞争、市场可吸收）。否则若 opp_pressure[c] < opp_dump_threshold 或 inv_ratio[c] > inv_glut_frac 或 price_falling[c] -> cap[c]=own[c]（PAUSE-NEW-COHORT：仅维护已有作物，不在已种之外开新 cohort）。否则 cap[c]=base_cap[c]（NEUTRAL：production 基线）。最后 liquidation 守卫（镜像 v2）：cap[c]=clamp(cap[c], 0, min(v1_cap[c], own[c]+窗口内可新种上限))，保证剩余天数 >= min_liquidation_days。feasibility 门（min_day..max_day、cash/herd/crop/shed）与 v1 一致；未 triggered 则输入不变（maintain，等同 v1-OFF）。",
+    "params_frozen": {
+      "min_day": 9, "max_day": 18, "min_cash_after_land": 900, "min_herd": 8,
+      "min_crop_units": 32, "max_paid_land": 2, "target_hands": 10,
+      "base_wheat": 50, "base_strawberry": 34, "base_melon": 15, "base_carrot": 8, "base_tomato": 0,
+      "v1_wheat": 56, "v1_strawberry": 40, "v1_melon": 10, "v1_carrot": 8, "v1_tomato": 0,
+      "opp_dump_threshold": 6,
+      "inv_glut_frac": 1.5,
+      "price_fall_frac": 0.05,
+      "min_mature_days": 6,
+      "price_slope_window": 6,
+      "min_liquidation_days": 8
+    },
+    "freeze_discipline": "上述 params_frozen 在 IMPLEMENTATION 前冻结写死到 strategy.PARAM_DEFAULTS[L_OPTION_CONSUMER_V3] 与 harness 常量；运行时不依结果调整。若需改阈值须另起 prereg（Q56+），不得在本实验内调参后回报。"
+  },
+  "method": {
+    "type": "offline_3arm_attribution_then_promotion_gate",
+    "no_promotion_without_phase_b": true,
+    "reuses_trace_schema": "q53-trace-v1（已含 crop/land/sales/market inventory/双方 cash；harness 复用 Q54 多臂 machinery 改为 3 臂）",
+    "arms": {
+      "control": "option_consumer / v2 / v3 全 OFF（production main.py@HEAD）",
+      "v1_crop_push": "option_consumer ON（固定 crop-cap push，与 Q54 v1_full 一致）——v3 的对照基线",
+      "v3_adaptive": "option_consumer_v3 ON（v1/v2 OFF；动态 crop cap + v1 的 land/hands push）——被测候选"
+    },
+    "opponents": {
+      "primary_weak": "冻结旧 artifact dist/sub-FERT-PAIR-001-af14b0f.tar.gz（55455634/af14b0f）——外部性检验：v1 使其对手现金 +637，v3 须消除该正向外部性",
+      "secondary_strong": "重建真实 champion dist/sub-TOP1-CAP2-55475353-6ad08fe.tar.gz（sha256 bf6d2608, 源 6ad08fe）——margin 保持检验：v1 净 margin +1699.67，v3 须保留"
+    },
+    "seeds": "incumbent 300-363（64 cluster，双座位）——与 Q53/Q54 连续",
+    "phase_a_metrics": "每臂配对 (own_cash, opp_cash, margin) vs control，64-cluster 均值 + Wilson95 CI；对两个对手分别出表。核心判据：(C1) margin_delta[v3](strong) >= margin_delta[v1](strong) 区间内（保留正 margin）；(C2) opp_cash_delta[v3](weak) <= 0（无正向现金外部性，严格不优于 v1 的 +637）；(C3) margin_delta[v3](strong) > 0（相对 production 仍正）。",
+    "phase_b_gate": "tools/winrate_gate.py --mode file（BLUEPRINT 双门：W>D 且 mean_reward_delta>0 且 min_reward_delta>=0 且 candidate_crashes==0 且 control_crashes==0，STRICTLY_BETTER）。仅 Phase A 三判据通过后才跑；跑于冻结 replay pool（两对手 × 双座位）。",
+    "primary_metric": "C1/C2/C3 三判据（Phase A）-> 通过则 Phase B STRICTLY_BETTER",
+    "decision_rule": "Phase A: 仅当 C1∧C2∧C3 在 CI 内同时成立 -> 进入 Phase B。若 C2 失败（v3 仍抬升弱对手现金）-> REJECT v3（自适应机制未消除外部性），不晋级。若 C1/C3 失败（v3 丢失 vs v1 或 vs production 的 margin）-> REJECT v3（未保留增益），不晋级。Phase B 通过 BLUEPRINT 双门 -> 候选晋级（production 默认仍 option_consumer_v3=False，晋级须记录理由）；失败 -> REJECT/ARCHIVE（同 v2 冷却，不调参）。绝不以 Phase A 描述性结果直接 promote 或调阈值回报。",
+    "isolated_from_q53_q54": "与 Q53 的 post-outcome 38/26 分层严格隔离（禁止阈值重选回报）；v3 阈值独立冻结，不读 Q53/Q54 结果。"
+  },
+  "scope_limit": "v3 是候选策略层；未过 Phase B 不晋级、不上传、不默认启用。Phase A 归因限定固定对手（Q53 6点#1：泄漏幅度不跨对手强度泛化）；但 v3 的设计目的正是对手条件化，故弱-强对比是有意检验而非泛化违规。所有阈值冻结，禁止按结果调参。",
+  "metrics": {
+    "primary": "C1 保留 margin（强对手） / C2 消除弱对手正向现金外部性 / C3 相对 production 仍正",
+    "secondary": "arm-vs-control 与 arm-vs-v1 配对差（两个对手）；liquidation 守卫未触发违约",
+    "explicit_non_goal": "不声称跨未见对手泛化；不提供无 Phase B 的 promotion evidence；不默认启用"
+  },
+  "decision_rule": "见 method.decision_rule。Phase A 三判据通过 -> Phase B 晋级门；否则 REJECT/ARCHIVE。阈值冻结，禁调参回报。",
+  "evidence_chain": [
+    "src/agent/experiments/results/attribution_q53/descriptive_decomposition.json",
+    "src/agent/experiments/results/attribution_q54/ablation_decomposition.json",
+    "src/agent/experiments/results/attribution_q53_rebuild/descriptive_decomposition.json",
+    "src/agent/experiments/prereg/option_consumer_v1_component_attribution_q53.json",
+    "src/agent/experiments/prereg/option_consumer_v1_component_ablation_q54.json",
+    "src/agent/experiments/prereg/option_consumer_v2.json (REJECTED reference; v3 路线不同于 v2)",
+    "src/agent/experiments/results/attribution_q55/attribution_q55_decomposition.json (WEAK af14b0f Phase A evidence)",
+    "src/agent/experiments/results/attribution_q55_champion/attribution_q55_decomposition.json (STRONG 55475353 Phase A evidence)"
+  ],
+  "implementation_order": [
+    "1. strategy.py: 加 L_OPTION_CONSUMER_V3 到 ALL_LAYERS + DEFAULTS(False) + PARAM_DEFAULTS（冻结阈值，见 design.params_frozen）",
+    "2. planner_day.py: 加 _option_consumer_v3_state / _apply_option_consumer_v3（冻结算法），在 decide() 紧跟 v2 之后调用；layer OFF 字节等同 production",
+    "3. tools/option_consumer_attribution_q55.py: 3 臂 harness 复用 Q54 machinery（改为 control/v1_crop_push/v3_adaptive），复用 q53-trace-v1",
+    "4. smoke: 单 seed 300 seat 0 三臂对齐 + control OFF/v1 ON/v3 ON + v3 与 v1 差异仅在动态 cap + 719 连续行 + cash==engine state；agent 跑（full 由用户跑）",
+    "5. 把两个对手的全量命令交给用户（64 seed × 2 seat × 3 arm）",
+    "6. 用户跑完 -> --aggregate-only 生成 decomposition + 解读；Phase A 通过则跑 Phase B winrate_gate",
+    "7. 提交变更（仅当通过或 REJECT 结论明确；prereg 状态同步）"
+  ],
+  "command_primary_weak": "./.venv/bin/python tools/option_consumer_attribution_q55.py --spec src/agent/experiments/specs/reverify_option_consumer_v1.json --cache-root src/agent/experiments/results/attribution_q55 --incumbent-seeds 300-363 --incumbent-path dist/sub-FERT-PAIR-001-af14b0f.tar.gz --workers 12",
+  "command_secondary_strong": "./.venv/bin/python tools/option_consumer_attribution_q55.py --spec src/agent/experiments/specs/reverify_option_consumer_v1.json --cache-root src/agent/experiments/results/attribution_q55_champion --incumbent-seeds 300-363 --incumbent-path dist/sub-TOP1-CAP2-55475353-6ad08fe.tar.gz --workers 12",
+  "command_phase_b_gate": "tools/winrate_gate.py --mode file  (vs production, frozen replay pool; 仅 Phase A 三判据通过后运行)",
+  "workers_note": "默认 --workers 12；请按本机物理核数调整（macOS: sysctl -n hw.physicalcpu / Linux: nproc）。并发进程数≈2×workers（我方 spawn 进程 + 每个 worker 复用的对手 IsolatedFileAgent 子进程），但单 episode 内我方与对手交替执行、不同时占满一核，故有效 CPU 需求≈workers 核。内存随 workers 线性增长（Q52 曾因并发子进程对手 OOM），RAM 紧则调低。spawn 多进程路径已由 agent 用 --workers 2 小样本验证（6 episode 全 DONE）；若你的机器报 spawn 错，退回 --workers 1 仍正确。",
+  "implementation_status": {
+    "strategy_layer": "DONE (L_OPTION_CONSUMER_V3 in ALL_LAYERS/DEFAULTS/PARAM_DEFAULTS; strategy.json flag+params added)",
+    "harness": "DONE (3-arm; override layers made explicit+complete for isolation check)",
+    "smoke": "DONE -- both opponents PASS 14/14 checks; weak seed300/seat0 v3 margin=+14037, strong seed300/seat0 v3 margin=-10576 (single-seed, NOT a verdict)",
+    "full_sweep": "DONE (user ran; 384 episodes/opponent, 0 missing, 64 seeds x 2 seats x 3 arms)",
+    "phase_b": "SKIPPED (Phase A reported C1/C2/C3 fail AND the run is non-diagnostic due to BUG1/BUG2; gated correctly, not run)"
+  },
+  "implementation_flags": [
+    "EXPAND direction is FROZEN as 'opponent DUMPING (net sell >= opp_dump_threshold) => EXPAND'. This is the OPPOSITE of the literal prose 'expand when opponent supply shortage', but it is what makes C1/C2 hold empirically (keep +1699 vs strong champion; remove +637 externality vs weak). If the user insists on the literal wording, the rule must be reversed AND C1/C2 re-derived (likely flips the verdict).",
+    "smoke_checks hardened to never crash and never false-PASS on ERROR/None traces (requires status==DONE before any float math).",
+    "per-arm override layers are EXPLICIT+COMPLETE (all three option_consumer flags set) so the recorded spec_override unambiguously states isolation; temporary_overrides merges over strategy.json.",
+    "agent runs ONLY the single-seed smoke; the 64-seed full sweeps run on the user's terminal, then agent aggregates via --aggregate-only."
+  ],
+  "phase_a_result": {
+    "verdict": "REJECTED_IMPLEMENTATION (the 64-seed run is NON-DIAGNOSTIC for the opponent-conditioned architecture: two implementation errors meant the claimed adaptive mechanism never actually ran; see implementation_errors). Layer stays default-OFF; not promoted; archive with cooldown analogous to v2.",
+    "weak_af14b0f": {
+      "control": {"own_cash": 97882.0, "opp_cash": 78533.4, "margin": 19348.6},
+      "v1_crop_push_delta": {"own": 1075.8, "opp": 318.6, "margin": 757.2},
+      "v3_adaptive_delta": {"own": -8412.4, "opp": 607.5, "margin": -9019.9}
+    },
+    "strong_55475353": {
+      "control": {"own_cash": 85408.8, "opp_cash": 82621.9, "margin": 2786.9},
+      "v1_crop_push_delta": {"own": -442.1, "opp": -1291.9, "margin": 849.8},
+      "v3_adaptive_delta": {"own": -6636.5, "opp": 5862.2, "margin": -12498.7}
+    },
+    "C1_preserve_margin_vs_v1_strong": "REPORTED FAIL (v3 delta_margin=-12498.7 < v1 delta_margin=+849.8) -- but NON-DIAGNOSTIC: the price-fall guardrail was inert (BUG1), so v3 ran as near-unconditional expand",
+    "C2_no_weak_opp_externality": "REPORTED FAIL (v3 delta_opp=+607.5 > 0; WORSE than v1's +318.6) -- but NON-DIAGNOSTIC: the opponent signal was season-cumulative (BUG2), so 'dumping' was permanently True",
+    "C3_positive_vs_production_strong": "REPORTED FAIL (v3 delta_margin=-12498.7 < 0) -- but NON-DIAGNOSTIC: same root causes as C1/C2",
+    "implementation_errors": [
+      {
+        "id": "BUG1_price_guardrail_inert",
+        "summary": "price_slope was effectively always 0, so the preregistered 'pause expansion when price falls fast' guardrail never executed.",
+        "root_cause": "_v3_record_prices(crops, prices, day) resets _V3_PRICE_HIST whenever day <= _V3_LAST_DAY (planner_day.py:321). day = int(state.day) (planner_day.py:1033) and state.day = step // turnsPerDay, so day is CONSTANT across all turns of one game-day. The 2nd+ turn of every day sets day == _V3_LAST_DAY -> history wiped -> slope never accumulates past one point.",
+        "consequence": "falling = slope < -price_fall_frac was essentially never True; the price-fall branch of the FROZEN algorithm never fired."
+      },
+      {
+        "id": "BUG2_opponent_signal_cumulative",
+        "summary": "opp_pressure was season-cumulative net sell, NOT 'recent opponent supply', so 'dumping' was latched True for the whole episode after an early crossing.",
+        "root_cause": "OpponentTracker._acc accumulates self._acc[p]['sell'] += opp_net every turn (opponent_tracker.py:222) with no per-day / rolling-window reset; as_ledger_values() publishes intervals built from _acc (cumulative). _opponent_net_sell(opp_intervals, c) returns the cumulative interval midpoint. opp_dump_threshold=6 is crossed early (within the first game-day) and stays crossed for the rest of the game.",
+        "consequence": "The signal meant 'opponent ever sold a lot this game', not 'opponent is currently dumping'; the EXPAND condition's dumping branch was latched ON against both opponents."
+      }
+    ],
+    "architecture_status": "NOT_FALSIFIED -- the opponent-conditioned crop controller idea was never exercised: both guards in the frozen algorithm were inert/coupled-on (BUG1 disabled pause, BUG2 latched expand), so v3 degraded to near-unconditional expansion into already-falling markets. This is the SAME failure shape as an unconditional push, not a test of conditioning.",
+    "rule_expand_on_opponent_dump": "STRONGLY_DISCONFIRMED_AND_ECONOMICALLY_SUSPECT -- hand-following an opponent's dump by expanding usually adds MORE supply rather than exploiting a shortage; even with a correct signal, the economic direction is questionable. The frozen Q55 rule is rejected on these grounds independent of BUG1/BUG2.",
+    "v1_route_status": "ALIVE_NO_FORMAL_PROMOTION -- v1 crop push reproduced a positive margin delta on BOTH opponents (strong +849.8, weak +757.2). This is still only a descriptive/attribution signal (Q53/Q54/Q55); there is NO BLUEPRINT W/D/L promotion evidence for v1, so it is NOT uploadable.",
+    "interpretation": "The 64-seed paired run is valid as a reproducibility check (0 missing; v1 again positive on both opponents) but INVALID as evidence about the opponent-conditioned controller, because the claimed adaptive mechanism did not run: BUG1 disabled the price-fall guard and BUG2 latched 'dumping' on. v3 therefore expanded near-unconditionally -- exactly the unconditional-push failure mode, not a test of opponent conditioning. Freeze discipline forbids tuning thresholds; the correct next step is a signal-layer fix experiment (Q56), NOT a Q55 threshold re-run. The layer remains implemented but default-OFF; not promoted; archived with cooldown analogous to v2.",
+    "phase_b": "SKIPPED (gated on C1 AND C2 AND C3; all three reported FAIL AND the run is non-diagnostic)"
+  },
+  "provenance": {
+    "ordering_risk": "prereg text, implementation, and the outcome-bearing 64-seed run were ALL committed together in commit 492a3a5; git therefore cannot independently prove the prereg predates the run. This is a PROCESS defect, not a scientific one: the frozen algorithm / params / decision-rule were authored before the run. Remediation applied at Q56: the Q56 prereg is committed as its OWN commit, before any implementation or run, so ordering is auditable.",
+    "self_attestation": "The freeze-before-run claim is self-attested in this file; future experiments MUST separate the prereg commit from the result commit."
+  },
+  "note": "本 prereg 在 Q53(描述) + Q54(消融) 锁定 crop-cap 为唯一泄漏通道、且 v2(repair lane) 被 REJECT 之后起草。v3 把 crop-cap 改为对手条件化动态 cap。所有阈值与算法在 IMPLEMENTATION 前冻结，禁止按结果调参。状态 REJECTED_IMPLEMENTATION：64-seed 配对跑有效（0 missing，v1 再现金正 margin 信号），但因两个实现错误（价格护栏失效 BUG1、对手信号为赛季累计 BUG2）自适应机制实际未运行，故该跑对'对手条件化架构'非诊断性、不能证伪该架构；'expand-on-opponent-dump' 规则被强烈反证且经济方向可疑；v1 路线仍存活但无正式 W/D/L 晋级证据。下一步为 Q56 信号层修复实验，不在 Q55 内调阈值。"
+}

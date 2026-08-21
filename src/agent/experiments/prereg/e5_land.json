@@ -1,0 +1,8 @@
+{
+  "id": "e5_land",
+  "stage": "E5",
+  "scope": "L2c search: BUY_LAND (NE/SW/SE) as a knob on the E4 winner core; land cost from LAND_PRICES=[1000,2000,4000]; +25 tiles/quadrant.",
+  "exit_rule": "best land-carrying candidate's (clearable_terminal - best_no_land_terminal) > its cumulative land cost (ledger口径, 非买地单价).",
+  "baseline_tag": "baseline/v0.1",
+  "note": "wired: planner consumes winner, buy_land capped by affordability, scheduler plants on unlocked tiles"
+}

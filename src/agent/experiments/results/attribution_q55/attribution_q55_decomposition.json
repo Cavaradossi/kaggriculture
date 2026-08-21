@@ -1,0 +1,136 @@
+{
+  "schema_version": "q55-trace-v1",
+  "opponent": "weak_af14b0f",
+  "causal_claim": true,
+  "causal_scope": "fixed opponent only; v3 opponent-conditioned so weak-vs-strong is the intended test",
+  "scope_limit": "Phase A: 3-arm offline attribution of option_consumer v3 against a FIXED opponent (weak af14b0f AND strong champion 55475353). Causal claim is scoped to each fixed opponent (per Q53 6-point #1, leakage magnitude does not generalize across opponent strength) -- but v3's whole design is opponent-conditioned, so the weak-vs-strong contrast is the intended test, not a generalization violation. NO promotion from Phase A alone; Phase B (tools/winrate_gate.py) is required and is gated on Phase A passing.",
+  "n_clusters": 64,
+  "arms": {
+    "control": {
+      "desc": "all option_consumer layers OFF (production baseline)",
+      "n": 128,
+      "mean_own_cash": 97882.0,
+      "mean_opp_cash": 78533.4296875,
+      "mean_own_margin": 19348.5703125,
+      "ci_own_cash": [
+        94934.7734375,
+        100958.890625
+      ],
+      "ci_opp_cash": [
+        75888.8828125,
+        81134.0625
+      ],
+      "ci_own_margin": [
+        18115.09375,
+        20681.078125
+      ]
+    },
+    "v1_crop_push": {
+      "desc": "option_consumer ON (fixed crop-cap push; mirror Q54 v1_full) -- v3's baseline",
+      "n": 128,
+      "mean_own_cash": 98957.7578125,
+      "mean_opp_cash": 78852.0078125,
+      "mean_own_margin": 20105.75,
+      "ci_own_cash": [
+        96030.6484375,
+        101855.6328125
+      ],
+      "ci_opp_cash": [
+        76220.890625,
+        81429.0390625
+      ],
+      "ci_own_margin": [
+        18710.625,
+        21493.640625
+      ]
+    },
+    "v3_adaptive": {
+      "desc": "option_consumer_v3 ON (opponent-conditioned dynamic crop caps + v1 land/hands push) -- tested candidate",
+      "n": 128,
+      "mean_own_cash": 89469.6171875,
+      "mean_opp_cash": 79140.9296875,
+      "mean_own_margin": 10328.6875,
+      "ci_own_cash": [
+        86642.671875,
+        92354.78125
+      ],
+      "ci_opp_cash": [
+        76517.296875,
+        81751.3125
+      ],
+      "ci_own_margin": [
+        9167.7890625,
+        11520.640625
+      ]
+    }
+  },
+  "paired_delta_vs_control": {
+    "v1_crop_push": {
+      "own_cash": 1075.7578125,
+      "opp_cash": 318.578125,
+      "own_margin": 757.1796875,
+      "ci_own_cash": [
+        140.5078125,
+        1960.7578125
+      ],
+      "ci_opp_cash": [
+        -189.6328125,
+        844.65625
+      ],
+      "ci_own_margin": [
+        -164.53125,
+        1639.0078125
+      ]
+    },
+    "v3_adaptive": {
+      "own_cash": -8412.3828125,
+      "opp_cash": 607.5,
+      "own_margin": -9019.8828125,
+      "ci_own_cash": [
+        -10683.1015625,
+        -6279.6484375
+      ],
+      "ci_opp_cash": [
+        -1587.09375,
+        2686.75
+      ],
+      "ci_own_margin": [
+        -10467.125,
+        -7666.40625
+      ]
+    }
+  },
+  "missing_pairs": [],
+  "missing_count": 0,
+  "phase_a_verdict_hints": {
+    "C1_preserve_margin_vs_v1": {
+      "v1_margin_delta": 757.1796875,
+      "v1_margin_delta_ci": [
+        -164.53125,
+        1639.0078125
+      ],
+      "v3_margin_delta": -9019.8828125,
+      "v3_margin_delta_ci": [
+        -10467.125,
+        -7666.40625
+      ],
+      "note": "C1 met if v3_margin_delta >= v1_margin_delta within CI. opponent=weak_af14b0f"
+    },
+    "C2_no_weak_opp_externality": {
+      "v3_opp_cash_delta": 607.5,
+      "v3_opp_cash_delta_ci": [
+        -1587.09375,
+        2686.75
+      ],
+      "note": "C2 met if v3_opp_cash_delta <= 0 (no positive cash externality to weak opponent). opponent=weak_af14b0f"
+    },
+    "C3_positive_vs_production": {
+      "v3_margin_delta": -9019.8828125,
+      "v3_margin_delta_ci": [
+        -10467.125,
+        -7666.40625
+      ],
+      "note": "C3 met if v3_margin_delta > 0 (still positive vs production). opponent=weak_af14b0f"
+    }
+  }
+}

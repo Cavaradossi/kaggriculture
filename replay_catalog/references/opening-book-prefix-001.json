@@ -1,0 +1,39 @@
+{
+  "experiment": "opening-book-prefix-001",
+  "source_commit": "c439776",
+  "preregistration": "src/agent/experiments/prereg/opening_book_prefix.json",
+  "candidate": "opening_book.max_step=24",
+  "control": "opening_book.max_step=49",
+  "train": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "n_clusters": 8,
+    "wins": 0,
+    "draws": 0,
+    "losses": 8,
+    "ci_low": 0.0,
+    "ci_high": 0.3244156195108769,
+    "candidate_mean_reward": 98.4375,
+    "candidate_min_reward": 92.0,
+    "control_mean_reward": 128892.0,
+    "control_min_reward": 100450.0,
+    "crashes": 0,
+    "evidence": "replay_catalog/references/opening-book-prefix-001-train-vs-control.json"
+  },
+  "decision": {
+    "verdict": "REJECTED_TRAIN_MEAN_AND_TAIL_REGRESSION",
+    "reason": "The 24-turn prefix leaves an intermediate state that the dynamic planner cannot recover: candidate mean/min are 98.4/92.0 versus control 128892.0/100450.0, with 8/8 cluster losses and zero crashes.",
+    "validation_read": false,
+    "holdout_read": false,
+    "production_default_unchanged": true,
+    "upload_authorized": false
+  }
+}

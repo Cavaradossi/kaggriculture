@@ -1,0 +1,74 @@
+{
+  "experiment": "FEED-BATCH-001",
+  "hypothesis": "Changing staged_cap2.feed_pickup_batch away from production default 2 improves paired performance against the current production policy.",
+  "command": ".venv/bin/python tools/stage2_verify.py --search-json /tmp/feed_batch_reset_recheck_search.json --top-k 2 --mode file --file-opponent /Users/minerva/Downloads/Kaggriculture/main.py --seeds 24,25,26,27,28,29,30,31 --output replay_catalog/references/feed-pickup-batch-reset-recheck.json --best-json /tmp/feed_batch_reset_recheck_best.json",
+  "note": "Corrected recheck after stage2_verify began resetting reusable file opponents before every game. Batch4 remains rejected by the existing PASS screen in feed-pickup-batch4-pass-screen.json.",
+  "mode": "file",
+  "layer": "staged_cap2",
+  "seeds": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "file_opponent": "/Users/minerva/Downloads/Kaggriculture/main.py",
+  "baseline": {
+    "n": 8,
+    "wins": 0,
+    "draws": 8,
+    "losses": 0,
+    "paired_score": 0.5,
+    "ci_low": 0.21521252682444186,
+    "ci_high": 0.7847874731755582,
+    "mean_reward": 81364.1875,
+    "min_reward": 46402.0,
+    "crashes": 0,
+    "verdict": "INCONCLUSIVE"
+  },
+  "n_survivors_checked": 2,
+  "n_strictly_better": 0,
+  "ranked": [
+    {
+      "combo": {
+        "feed_pickup_batch": 3
+      },
+      "search_mean": 0,
+      "search_min": 0,
+      "n": 8,
+      "wins": 7,
+      "draws": 0,
+      "losses": 1,
+      "paired_score": 0.875,
+      "ci_low": 0.5291051942301386,
+      "ci_high": 0.9775830911367038,
+      "mean_reward": 74791.125,
+      "min_reward": 38629.0,
+      "crashes": 0,
+      "verdict": "WORSE (mean regressed)"
+    },
+    {
+      "combo": {
+        "feed_pickup_batch": 1
+      },
+      "search_mean": 0,
+      "search_min": 0,
+      "n": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8,
+      "paired_score": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244156195108769,
+      "mean_reward": 73518.3125,
+      "min_reward": 36678.0,
+      "crashes": 0,
+      "verdict": "WORSE (mean regressed)"
+    }
+  ],
+  "best_combo": null,
+  "decision": "No survivor. Batch1 and batch3 both fail strict promotion because mean/min reward regress against production; keep feed_pickup_batch=2 and do not read holdout or upload."
+}

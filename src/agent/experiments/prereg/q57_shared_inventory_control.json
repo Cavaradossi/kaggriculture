@@ -1,0 +1,10 @@
+{
+  "id": "q57_shared_inventory_control",
+  "parent": "q56_option_consumer_signal_layer_fix",
+  "status": "PREREGISTERED_NOT_IMPLEMENTED",
+  "source": "docs/PERSPECTIVES_ANALYSIS.md shared-market inventory / batch sell-hold (not dump→expand)",
+  "hypothesis": "A default-OFF sell/hold policy that uses ledger-derived remaining-day prefix prices plus opponent recent_net_sell can raise paired game margin versus production control on Q56 addendum train seeds 500-531.",
+  "not_authorized": "This file does not enable production flags. Q56 closed NO_SURVIVOR; Q57 must still show oracle gap then STRICTLY_BETTER on unused seeds.",
+  "seeds_reserved": "Do not reuse Q52 300-363 or Q56 500-579. Next campaign must add a new addendum.",
+  "harness": "Reuse tools/q56_offline_distillation.py game-margin pairing; do not use winrate_gate --compare-control as the paired gate."
+}

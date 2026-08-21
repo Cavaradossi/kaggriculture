@@ -1,0 +1,78 @@
+{
+  "kind": "engine_plan_teacher_vs_pass",
+  "seed": 0,
+  "note": "compiler smoke vs pass; not 19100; not live tetsuya",
+  "production_continuation_reward": 151561.0,
+  "rows": [
+    {
+      "option": "production_continuation",
+      "seed": 0,
+      "opponent": "pass",
+      "candidate_reward": 151561.0,
+      "opponent_reward": 3000.0,
+      "game_margin": 148561.0,
+      "status_candidate": "DONE",
+      "crash": false,
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true
+    },
+    {
+      "option": "expand_land_engine_min_cash",
+      "seed": 0,
+      "opponent": "pass",
+      "candidate_reward": 158439.0,
+      "opponent_reward": 3000.0,
+      "game_margin": 155439.0,
+      "status_candidate": "DONE",
+      "crash": false,
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true
+    },
+    {
+      "option": "fert_dump_pref",
+      "seed": 0,
+      "opponent": "pass",
+      "candidate_reward": 162641.0,
+      "opponent_reward": 3000.0,
+      "game_margin": 159641.0,
+      "status_candidate": "DONE",
+      "crash": false,
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true
+    },
+    {
+      "option": "fert_withhold",
+      "seed": 0,
+      "opponent": "pass",
+      "candidate_reward": 33307.0,
+      "opponent_reward": 3000.0,
+      "game_margin": 30307.0,
+      "status_candidate": "DONE",
+      "crash": false,
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true
+    }
+  ],
+  "deltas_vs_production": [
+    {
+      "option": "production_continuation",
+      "delta_reward": 0.0,
+      "delta_margin": 0.0
+    },
+    {
+      "option": "expand_land_engine_min_cash",
+      "delta_reward": 6878.0,
+      "delta_margin": 6878.0
+    },
+    {
+      "option": "fert_dump_pref",
+      "delta_reward": 11080.0,
+      "delta_margin": 11080.0
+    },
+    {
+      "option": "fert_withhold",
+      "delta_reward": -118254.0,
+      "delta_margin": -118254.0
+    }
+  ]
+}

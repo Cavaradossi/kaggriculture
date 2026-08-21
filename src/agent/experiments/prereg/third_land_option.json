@@ -1,0 +1,31 @@
+{
+  "id": "third-land-option-001",
+  "stage": "train",
+  "hypothesis": "Allowing the existing staged day-level planner to take the third paid quadrant only when its preregistered observable preconditions are met can improve paired win rate by increasing late production capacity without changing execution, market, terminal, or animal-capex behavior.",
+  "unique_change": "Candidate only: override staged_cap2.max_paid_land from the production value 2 to 3. The candidate uses the existing _staged_land_target day/herd/crop/YARN/cash preconditions for the third land option. Crop caps, crew schedule, animal targets, opening book, terminal_sweep, routing mode, SELL behavior, opponent layers, and capital guards remain at production defaults.",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/third_land_option.json",
+    "implementation": "No hot-path code change; this experiment exercises the already implemented but production-disabled third-land branch in planner_day._staged_land_target through a temporary override."
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree including terminal_sweep=true and staged_cap2.max_paid_land=2",
+    "safety_anchor": "latest-2 remains {55519807 TERMINAL-SWEEP challenger, 55514254 frozen champion restore}; no upload is authorized by this preregistration"
+  },
+  "splits": {
+    "train": [48, 49, 50, 51, 52, 53, 54, 55],
+    "validation": [56, 57, 58, 59, 60, 61, 62, 63],
+    "holdout": [64, 65, 66, 67, 68, 69, 70, 71]
+  },
+  "opponent_matrix": {
+    "primary": "current production defaults, both seats, paired per seed",
+    "secondary_if_train_and_validation_pass": "frozen champion lineage file-agent comparison before any upload consideration",
+    "safety": ["targeted strategy tests", "boundary scan", "default regression proportional to changed files"]
+  },
+  "gate": {
+    "cluster_unit": "one seed after summing both seat orientations",
+    "train": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean and minimum reward are not below the matched control, and crash/status failures are zero.",
+    "validation": "read exactly once only if train passes, seeds 56..63, same strict gate.",
+    "holdout": "read exactly once only if validation passes, seeds 64..71; remain sealed otherwise."
+  },
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+}

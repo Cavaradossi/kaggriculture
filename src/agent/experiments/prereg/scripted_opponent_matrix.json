@@ -1,0 +1,23 @@
+{
+  "id": "scripted-opponent-matrix-001",
+  "stage": "foundation",
+  "hypothesis": "Before building SUPPLY-AWARE-MACRO-001, the local gate needs deterministic non-learning opponent archetypes so candidates are tested against replay-derived market/capital pressure instead of only current-production mirror.",
+  "unique_change": "Add offline-only scripted opponents and a matrix runner. No agent policy, production parameter, routing, market, scheduler, or package behavior changes are authorized by this foundation experiment.",
+  "opponents": [
+    "melon_front_run",
+    "fertilizer_wheat_dump",
+    "early_land2_capital",
+    "top_tier_cow_sheep_profile"
+  ],
+  "initial_smoke": {
+    "seeds": [0, 1],
+    "mirror": true,
+    "games": 16,
+    "result": "src/agent/experiments/results/scripted_opponent_matrix.json"
+  },
+  "gate": {
+    "tool_contract": "deterministic callable opponents usable by kaggle_environments.make('kaggriculture').run",
+    "default_pytest_policy": "Only pure contract tests remain in default pytest; full matrix games are promotion-gate tooling.",
+    "promotion": "No strategy promotion or upload can result from this artifact alone. Future candidates must preregister matrix size, train/validation/holdout seeds, and pass strict paired gates separately."
+  }
+}

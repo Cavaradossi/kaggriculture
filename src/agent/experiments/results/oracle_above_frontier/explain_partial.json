@@ -1,0 +1,26 @@
+{
+  "kind": "explain_notes",
+  "status": "partial",
+  "items": [
+    {
+      "claim": "TOP10 land2 concentrates on day 6, tetsuya slice median day 7",
+      "status": "observed",
+      "explain": "production first_land_day default is 6 but extra cash reserve and first_land_min_herd=5 often delay to day 8 locally; TOP10 traces show the feasible region is day 6-7, not day 8. empirical_hypothesis until cash-path micro confirms per team."
+    },
+    {
+      "claim": "peak animals 13-15 across TOP10",
+      "status": "observed",
+      "explain": "matches yarn14 target 14 better than 18; still not a teacher label."
+    },
+    {
+      "claim": "two SELL basins ~200 vs ~500",
+      "status": "observed",
+      "explain": "tetsuya and ReCurSiON/Tschinkel/Timbs sit lower SELL; カワシギ/peikopon/Gekkotron/Galaxantic/Ueddy high SELL. Search must keep both basins. Do not clone either."
+    },
+    {
+      "claim": "some TOP10 reach 4 quadrants",
+      "status": "observed",
+      "explain": "max_paid_land=3 is in the envelope; production max_paid_land=2 is an extra prune that may be too tight for frontier search."
+    }
+  ]
+}

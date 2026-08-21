@@ -1,0 +1,1528 @@
+{
+  "id": "day-option-compiler-001",
+  "scenarios": [
+    {
+      "compiled": {
+        "options": [
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "maintain",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "baseline option is always available",
+            "reserve": {
+              "cash": 80,
+              "shed": 60
+            },
+            "target": {
+              "crop_units": {
+                "MELON": 12,
+                "WHEAT": 20
+              },
+              "paid_land": 1
+            },
+            "task_bundle": [
+              "maintenance",
+              "water",
+              "feed"
+            ],
+            "termination": "day_boundary_complete"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "expand_land",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "cash, day, crew, and land ceiling preconditions",
+            "reserve": {
+              "cash": 80,
+              "shed": 60
+            },
+            "target": {
+              "land_price": 2000,
+              "paid_land": 2
+            },
+            "task_bundle": [
+              "reserve_cash",
+              "buy_land",
+              "seed_rebalance",
+              "maintenance"
+            ],
+            "termination": "target_land_bought_or_fallback"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "production_push",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "remaining board capacity and shed headroom",
+            "reserve": {
+              "cash": 160,
+              "shed": 60
+            },
+            "target": {
+              "additional_crop_units": 12,
+              "forecast_sell_24": 8
+            },
+            "task_bundle": [
+              "plant",
+              "water",
+              "harvest",
+              "shed"
+            ],
+            "termination": "target_crop_units_or_day24"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "liquidate",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "mature reachable inventory fits remaining shed capacity",
+            "reserve": {
+              "cash": 0,
+              "shed": 56
+            },
+            "target": {
+              "forecast_sell_24": 8,
+              "sellable_units": 4
+            },
+            "task_bundle": [
+              "harvest",
+              "drop",
+              "sell"
+            ],
+            "termination": "mature_reachable_cleared"
+          }
+        ],
+        "schema_version": 1,
+        "snapshot": {
+          "cash": 3200.0,
+          "crew": 4,
+          "crop_units": {
+            "MELON": 12,
+            "WHEAT": 20
+          },
+          "day": 10,
+          "forecast_sell_24": {
+            "MELON": 8
+          },
+          "herd": 10,
+          "mature_reachable_24": {
+            "MELON": 4
+          },
+          "paid_land": 1,
+          "shed_used": 40
+        }
+      },
+      "scenario": 0,
+      "transitions": [
+        {
+          "option": "maintain",
+          "state": {
+            "cash": 3200.0,
+            "crew": 4,
+            "crop_units": {
+              "MELON": 12,
+              "WHEAT": 20
+            },
+            "day": 10,
+            "forecast_sell_24": {
+              "MELON": 8
+            },
+            "herd": 10,
+            "mature_reachable_24": {
+              "MELON": 4
+            },
+            "paid_land": 1,
+            "shed_used": 40
+          }
+        },
+        {
+          "option": "expand_land",
+          "state": {
+            "cash": 1200.0,
+            "crew": 4,
+            "crop_units": {
+              "MELON": 12,
+              "WHEAT": 20
+            },
+            "day": 10,
+            "forecast_sell_24": {
+              "MELON": 8
+            },
+            "herd": 10,
+            "mature_reachable_24": {
+              "MELON": 4
+            },
+            "paid_land": 2,
+            "shed_used": 40
+          }
+        },
+        {
+          "option": "production_push",
+          "state": {
+            "cash": 3200.0,
+            "crew": 4,
+            "crop_units": {
+              "MELON": 24,
+              "WHEAT": 20
+            },
+            "day": 10,
+            "forecast_sell_24": {
+              "MELON": 8
+            },
+            "herd": 10,
+            "mature_reachable_24": {
+              "MELON": 4
+            },
+            "paid_land": 1,
+            "shed_used": 40
+          }
+        }
+      ]
+    },
+    {
+      "compiled": {
+        "options": [
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "maintain",
+            "precondition": {
+              "cash": 1079.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "baseline option is always available",
+            "reserve": {
+              "cash": 80,
+              "shed": 80
+            },
+            "target": {
+              "crop_units": {
+                "WHEAT": 20
+              },
+              "paid_land": 1
+            },
+            "task_bundle": [
+              "maintenance",
+              "water",
+              "feed"
+            ],
+            "termination": "day_boundary_complete"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "expand_land",
+            "precondition": {
+              "cash": 1079.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "cash, day, crew, and land ceiling preconditions",
+            "reserve": {
+              "cash": 80,
+              "shed": 80
+            },
+            "target": {
+              "land_price": 2000,
+              "paid_land": 1
+            },
+            "task_bundle": [
+              "reserve_cash",
+              "buy_land",
+              "seed_rebalance",
+              "maintenance"
+            ],
+            "termination": "target_land_bought_or_fallback"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "production_push",
+            "precondition": {
+              "cash": 1079.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "remaining board capacity and shed headroom",
+            "reserve": {
+              "cash": 160,
+              "shed": 80
+            },
+            "target": {
+              "additional_crop_units": 12,
+              "forecast_sell_24": 0
+            },
+            "task_bundle": [
+              "plant",
+              "water",
+              "harvest",
+              "shed"
+            ],
+            "termination": "target_crop_units_or_day24"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "liquidate",
+            "precondition": {
+              "cash": 1079.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "mature reachable inventory fits remaining shed capacity",
+            "reserve": {
+              "cash": 0,
+              "shed": 80
+            },
+            "target": {
+              "forecast_sell_24": 0,
+              "sellable_units": 0
+            },
+            "task_bundle": [
+              "harvest",
+              "drop",
+              "sell"
+            ],
+            "termination": "mature_reachable_cleared"
+          }
+        ],
+        "schema_version": 1,
+        "snapshot": {
+          "cash": 1079.0,
+          "crew": 4,
+          "crop_units": {
+            "WHEAT": 20
+          },
+          "day": 10,
+          "forecast_sell_24": {},
+          "herd": 10,
+          "mature_reachable_24": {},
+          "paid_land": 1,
+          "shed_used": 20
+        }
+      },
+      "scenario": 1,
+      "transitions": [
+        {
+          "option": "maintain",
+          "state": {
+            "cash": 1079.0,
+            "crew": 4,
+            "crop_units": {
+              "WHEAT": 20
+            },
+            "day": 10,
+            "forecast_sell_24": {},
+            "herd": 10,
+            "mature_reachable_24": {},
+            "paid_land": 1,
+            "shed_used": 20
+          }
+        },
+        {
+          "option": "production_push",
+          "state": {
+            "cash": 1079.0,
+            "crew": 4,
+            "crop_units": {
+              "MELON": 12,
+              "WHEAT": 20
+            },
+            "day": 10,
+            "forecast_sell_24": {},
+            "herd": 10,
+            "mature_reachable_24": {},
+            "paid_land": 1,
+            "shed_used": 20
+          }
+        }
+      ]
+    },
+    {
+      "compiled": {
+        "options": [
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "maintain",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 4,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "baseline option is always available",
+            "reserve": {
+              "cash": 80,
+              "shed": 80
+            },
+            "target": {
+              "crop_units": {
+                "WHEAT": 20
+              },
+              "paid_land": 1
+            },
+            "task_bundle": [
+              "maintenance",
+              "water",
+              "feed"
+            ],
+            "termination": "day_boundary_complete"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "expand_land",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 4,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "cash, day, crew, and land ceiling preconditions",
+            "reserve": {
+              "cash": 80,
+              "shed": 80
+            },
+            "target": {
+              "land_price": 2000,
+              "paid_land": 1
+            },
+            "task_bundle": [
+              "reserve_cash",
+              "buy_land",
+              "seed_rebalance",
+              "maintenance"
+            ],
+            "termination": "target_land_bought_or_fallback"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "production_push",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 4,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "remaining board capacity and shed headroom",
+            "reserve": {
+              "cash": 160,
+              "shed": 80
+            },
+            "target": {
+              "additional_crop_units": 12,
+              "forecast_sell_24": 0
+            },
+            "task_bundle": [
+              "plant",
+              "water",
+              "harvest",
+              "shed"
+            ],
+            "termination": "target_crop_units_or_day24"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "liquidate",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 4,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "mature reachable inventory fits remaining shed capacity",
+            "reserve": {
+              "cash": 0,
+              "shed": 80
+            },
+            "target": {
+              "forecast_sell_24": 0,
+              "sellable_units": 0
+            },
+            "task_bundle": [
+              "harvest",
+              "drop",
+              "sell"
+            ],
+            "termination": "mature_reachable_cleared"
+          }
+        ],
+        "schema_version": 1,
+        "snapshot": {
+          "cash": 3200.0,
+          "crew": 4,
+          "crop_units": {
+            "WHEAT": 20
+          },
+          "day": 4,
+          "forecast_sell_24": {},
+          "herd": 10,
+          "mature_reachable_24": {},
+          "paid_land": 1,
+          "shed_used": 20
+        }
+      },
+      "scenario": 2,
+      "transitions": [
+        {
+          "option": "maintain",
+          "state": {
+            "cash": 3200.0,
+            "crew": 4,
+            "crop_units": {
+              "WHEAT": 20
+            },
+            "day": 4,
+            "forecast_sell_24": {},
+            "herd": 10,
+            "mature_reachable_24": {},
+            "paid_land": 1,
+            "shed_used": 20
+          }
+        },
+        {
+          "option": "production_push",
+          "state": {
+            "cash": 3200.0,
+            "crew": 4,
+            "crop_units": {
+              "MELON": 12,
+              "WHEAT": 20
+            },
+            "day": 4,
+            "forecast_sell_24": {},
+            "herd": 10,
+            "mature_reachable_24": {},
+            "paid_land": 1,
+            "shed_used": 20
+          }
+        }
+      ]
+    },
+    {
+      "compiled": {
+        "options": [
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "maintain",
+            "precondition": {
+              "cash": 5000.0,
+              "crew": 4,
+              "day": 19,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "baseline option is always available",
+            "reserve": {
+              "cash": 80,
+              "shed": 80
+            },
+            "target": {
+              "crop_units": {
+                "WHEAT": 20
+              },
+              "paid_land": 1
+            },
+            "task_bundle": [
+              "maintenance",
+              "water",
+              "feed"
+            ],
+            "termination": "day_boundary_complete"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "expand_land",
+            "precondition": {
+              "cash": 5000.0,
+              "crew": 4,
+              "day": 19,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "cash, day, crew, and land ceiling preconditions",
+            "reserve": {
+              "cash": 80,
+              "shed": 80
+            },
+            "target": {
+              "land_price": 2000,
+              "paid_land": 1
+            },
+            "task_bundle": [
+              "reserve_cash",
+              "buy_land",
+              "seed_rebalance",
+              "maintenance"
+            ],
+            "termination": "target_land_bought_or_fallback"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "production_push",
+            "precondition": {
+              "cash": 5000.0,
+              "crew": 4,
+              "day": 19,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "remaining board capacity and shed headroom",
+            "reserve": {
+              "cash": 160,
+              "shed": 80
+            },
+            "target": {
+              "additional_crop_units": 12,
+              "forecast_sell_24": 0
+            },
+            "task_bundle": [
+              "plant",
+              "water",
+              "harvest",
+              "shed"
+            ],
+            "termination": "target_crop_units_or_day24"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "liquidate",
+            "precondition": {
+              "cash": 5000.0,
+              "crew": 4,
+              "day": 19,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "mature reachable inventory fits remaining shed capacity",
+            "reserve": {
+              "cash": 0,
+              "shed": 80
+            },
+            "target": {
+              "forecast_sell_24": 0,
+              "sellable_units": 0
+            },
+            "task_bundle": [
+              "harvest",
+              "drop",
+              "sell"
+            ],
+            "termination": "mature_reachable_cleared"
+          }
+        ],
+        "schema_version": 1,
+        "snapshot": {
+          "cash": 5000.0,
+          "crew": 4,
+          "crop_units": {
+            "WHEAT": 20
+          },
+          "day": 19,
+          "forecast_sell_24": {},
+          "herd": 10,
+          "mature_reachable_24": {},
+          "paid_land": 1,
+          "shed_used": 20
+        }
+      },
+      "scenario": 3,
+      "transitions": [
+        {
+          "option": "maintain",
+          "state": {
+            "cash": 5000.0,
+            "crew": 4,
+            "crop_units": {
+              "WHEAT": 20
+            },
+            "day": 19,
+            "forecast_sell_24": {},
+            "herd": 10,
+            "mature_reachable_24": {},
+            "paid_land": 1,
+            "shed_used": 20
+          }
+        },
+        {
+          "option": "production_push",
+          "state": {
+            "cash": 5000.0,
+            "crew": 4,
+            "crop_units": {
+              "MELON": 12,
+              "WHEAT": 20
+            },
+            "day": 19,
+            "forecast_sell_24": {},
+            "herd": 10,
+            "mature_reachable_24": {},
+            "paid_land": 1,
+            "shed_used": 20
+          }
+        }
+      ]
+    },
+    {
+      "compiled": {
+        "options": [
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "maintain",
+            "precondition": {
+              "cash": 6000.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 3
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "baseline option is always available",
+            "reserve": {
+              "cash": 80,
+              "shed": 80
+            },
+            "target": {
+              "crop_units": {
+                "WHEAT": 20
+              },
+              "paid_land": 3
+            },
+            "task_bundle": [
+              "maintenance",
+              "water",
+              "feed"
+            ],
+            "termination": "day_boundary_complete"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "expand_land",
+            "precondition": {
+              "cash": 6000.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 3
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "cash, day, crew, and land ceiling preconditions",
+            "reserve": {
+              "cash": 80,
+              "shed": 80
+            },
+            "target": {
+              "land_price": 0,
+              "paid_land": 3
+            },
+            "task_bundle": [
+              "reserve_cash",
+              "buy_land",
+              "seed_rebalance",
+              "maintenance"
+            ],
+            "termination": "target_land_bought_or_fallback"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "production_push",
+            "precondition": {
+              "cash": 6000.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 3
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "remaining board capacity and shed headroom",
+            "reserve": {
+              "cash": 160,
+              "shed": 80
+            },
+            "target": {
+              "additional_crop_units": 12,
+              "forecast_sell_24": 0
+            },
+            "task_bundle": [
+              "plant",
+              "water",
+              "harvest",
+              "shed"
+            ],
+            "termination": "target_crop_units_or_day24"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "liquidate",
+            "precondition": {
+              "cash": 6000.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 3
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "mature reachable inventory fits remaining shed capacity",
+            "reserve": {
+              "cash": 0,
+              "shed": 80
+            },
+            "target": {
+              "forecast_sell_24": 0,
+              "sellable_units": 0
+            },
+            "task_bundle": [
+              "harvest",
+              "drop",
+              "sell"
+            ],
+            "termination": "mature_reachable_cleared"
+          }
+        ],
+        "schema_version": 1,
+        "snapshot": {
+          "cash": 6000.0,
+          "crew": 4,
+          "crop_units": {
+            "WHEAT": 20
+          },
+          "day": 10,
+          "forecast_sell_24": {},
+          "herd": 10,
+          "mature_reachable_24": {},
+          "paid_land": 3,
+          "shed_used": 20
+        }
+      },
+      "scenario": 4,
+      "transitions": [
+        {
+          "option": "maintain",
+          "state": {
+            "cash": 6000.0,
+            "crew": 4,
+            "crop_units": {
+              "WHEAT": 20
+            },
+            "day": 10,
+            "forecast_sell_24": {},
+            "herd": 10,
+            "mature_reachable_24": {},
+            "paid_land": 3,
+            "shed_used": 20
+          }
+        },
+        {
+          "option": "production_push",
+          "state": {
+            "cash": 6000.0,
+            "crew": 4,
+            "crop_units": {
+              "MELON": 12,
+              "WHEAT": 20
+            },
+            "day": 10,
+            "forecast_sell_24": {},
+            "herd": 10,
+            "mature_reachable_24": {},
+            "paid_land": 3,
+            "shed_used": 20
+          }
+        }
+      ]
+    },
+    {
+      "compiled": {
+        "options": [
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "maintain",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "baseline option is always available",
+            "reserve": {
+              "cash": 80,
+              "shed": 0
+            },
+            "target": {
+              "crop_units": {
+                "WHEAT": 20
+              },
+              "paid_land": 1
+            },
+            "task_bundle": [
+              "maintenance",
+              "water",
+              "feed"
+            ],
+            "termination": "day_boundary_complete"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "expand_land",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "cash, day, crew, and land ceiling preconditions",
+            "reserve": {
+              "cash": 80,
+              "shed": 0
+            },
+            "target": {
+              "land_price": 2000,
+              "paid_land": 2
+            },
+            "task_bundle": [
+              "reserve_cash",
+              "buy_land",
+              "seed_rebalance",
+              "maintenance"
+            ],
+            "termination": "target_land_bought_or_fallback"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "production_push",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "remaining board capacity and shed headroom",
+            "reserve": {
+              "cash": 160,
+              "shed": 0
+            },
+            "target": {
+              "additional_crop_units": 12,
+              "forecast_sell_24": 8
+            },
+            "task_bundle": [
+              "plant",
+              "water",
+              "harvest",
+              "shed"
+            ],
+            "termination": "target_crop_units_or_day24"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "liquidate",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 10,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "mature reachable inventory fits remaining shed capacity",
+            "reserve": {
+              "cash": 0,
+              "shed": -4
+            },
+            "target": {
+              "forecast_sell_24": 8,
+              "sellable_units": 4
+            },
+            "task_bundle": [
+              "harvest",
+              "drop",
+              "sell"
+            ],
+            "termination": "mature_reachable_cleared"
+          }
+        ],
+        "schema_version": 1,
+        "snapshot": {
+          "cash": 3200.0,
+          "crew": 4,
+          "crop_units": {
+            "WHEAT": 20
+          },
+          "day": 10,
+          "forecast_sell_24": {
+            "MELON": 8
+          },
+          "herd": 10,
+          "mature_reachable_24": {
+            "MELON": 4
+          },
+          "paid_land": 1,
+          "shed_used": 100
+        }
+      },
+      "scenario": 5,
+      "transitions": [
+        {
+          "option": "maintain",
+          "state": {
+            "cash": 3200.0,
+            "crew": 4,
+            "crop_units": {
+              "WHEAT": 20
+            },
+            "day": 10,
+            "forecast_sell_24": {
+              "MELON": 8
+            },
+            "herd": 10,
+            "mature_reachable_24": {
+              "MELON": 4
+            },
+            "paid_land": 1,
+            "shed_used": 100
+          }
+        },
+        {
+          "option": "expand_land",
+          "state": {
+            "cash": 1200.0,
+            "crew": 4,
+            "crop_units": {
+              "WHEAT": 20
+            },
+            "day": 10,
+            "forecast_sell_24": {
+              "MELON": 8
+            },
+            "herd": 10,
+            "mature_reachable_24": {
+              "MELON": 4
+            },
+            "paid_land": 2,
+            "shed_used": 100
+          }
+        }
+      ]
+    },
+    {
+      "compiled": {
+        "options": [
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "maintain",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 27,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "baseline option is always available",
+            "reserve": {
+              "cash": 80,
+              "shed": 10
+            },
+            "target": {
+              "crop_units": {
+                "WHEAT": 20
+              },
+              "paid_land": 1
+            },
+            "task_bundle": [
+              "maintenance",
+              "water",
+              "feed"
+            ],
+            "termination": "day_boundary_complete"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "expand_land",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 27,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "cash, day, crew, and land ceiling preconditions",
+            "reserve": {
+              "cash": 80,
+              "shed": 10
+            },
+            "target": {
+              "land_price": 2000,
+              "paid_land": 1
+            },
+            "task_bundle": [
+              "reserve_cash",
+              "buy_land",
+              "seed_rebalance",
+              "maintenance"
+            ],
+            "termination": "target_land_bought_or_fallback"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "production_push",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 27,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "remaining board capacity and shed headroom",
+            "reserve": {
+              "cash": 160,
+              "shed": 10
+            },
+            "target": {
+              "additional_crop_units": 12,
+              "forecast_sell_24": 10
+            },
+            "task_bundle": [
+              "plant",
+              "water",
+              "harvest",
+              "shed"
+            ],
+            "termination": "target_crop_units_or_day24"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "liquidate",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 27,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "mature reachable inventory fits remaining shed capacity",
+            "reserve": {
+              "cash": 0,
+              "shed": 0
+            },
+            "target": {
+              "forecast_sell_24": 10,
+              "sellable_units": 10
+            },
+            "task_bundle": [
+              "harvest",
+              "drop",
+              "sell"
+            ],
+            "termination": "mature_reachable_cleared"
+          }
+        ],
+        "schema_version": 1,
+        "snapshot": {
+          "cash": 3200.0,
+          "crew": 4,
+          "crop_units": {
+            "WHEAT": 20
+          },
+          "day": 27,
+          "forecast_sell_24": {
+            "MELON": 10
+          },
+          "herd": 10,
+          "mature_reachable_24": {
+            "MELON": 10
+          },
+          "paid_land": 1,
+          "shed_used": 90
+        }
+      },
+      "scenario": 6,
+      "transitions": [
+        {
+          "option": "maintain",
+          "state": {
+            "cash": 3200.0,
+            "crew": 4,
+            "crop_units": {
+              "WHEAT": 20
+            },
+            "day": 27,
+            "forecast_sell_24": {
+              "MELON": 10
+            },
+            "herd": 10,
+            "mature_reachable_24": {
+              "MELON": 10
+            },
+            "paid_land": 1,
+            "shed_used": 90
+          }
+        },
+        {
+          "option": "liquidate",
+          "state": {
+            "cash": 3200.0,
+            "crew": 4,
+            "crop_units": {
+              "WHEAT": 20
+            },
+            "day": 27,
+            "forecast_sell_24": {
+              "MELON": 10
+            },
+            "herd": 10,
+            "mature_reachable_24": {
+              "MELON": 10
+            },
+            "paid_land": 1,
+            "shed_used": 100
+          }
+        }
+      ]
+    },
+    {
+      "compiled": {
+        "options": [
+          {
+            "fallback": "maintain",
+            "feasible": true,
+            "name": "maintain",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 27,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "baseline option is always available",
+            "reserve": {
+              "cash": 80,
+              "shed": 10
+            },
+            "target": {
+              "crop_units": {
+                "WHEAT": 20
+              },
+              "paid_land": 1
+            },
+            "task_bundle": [
+              "maintenance",
+              "water",
+              "feed"
+            ],
+            "termination": "day_boundary_complete"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "expand_land",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 27,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "cash, day, crew, and land ceiling preconditions",
+            "reserve": {
+              "cash": 80,
+              "shed": 10
+            },
+            "target": {
+              "land_price": 2000,
+              "paid_land": 1
+            },
+            "task_bundle": [
+              "reserve_cash",
+              "buy_land",
+              "seed_rebalance",
+              "maintenance"
+            ],
+            "termination": "target_land_bought_or_fallback"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "production_push",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 27,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "remaining board capacity and shed headroom",
+            "reserve": {
+              "cash": 160,
+              "shed": 10
+            },
+            "target": {
+              "additional_crop_units": 12,
+              "forecast_sell_24": 10
+            },
+            "task_bundle": [
+              "plant",
+              "water",
+              "harvest",
+              "shed"
+            ],
+            "termination": "target_crop_units_or_day24"
+          },
+          {
+            "fallback": "maintain",
+            "feasible": false,
+            "name": "liquidate",
+            "precondition": {
+              "cash": 3200.0,
+              "crew": 4,
+              "day": 27,
+              "herd": 10,
+              "paid_land": 1
+            },
+            "provenance": {
+              "schema_version": 1,
+              "source": "synthetic-normalized-day-boundary"
+            },
+            "reason": "mature reachable inventory fits remaining shed capacity",
+            "reserve": {
+              "cash": 0,
+              "shed": -1
+            },
+            "target": {
+              "forecast_sell_24": 10,
+              "sellable_units": 11
+            },
+            "task_bundle": [
+              "harvest",
+              "drop",
+              "sell"
+            ],
+            "termination": "mature_reachable_cleared"
+          }
+        ],
+        "schema_version": 1,
+        "snapshot": {
+          "cash": 3200.0,
+          "crew": 4,
+          "crop_units": {
+            "WHEAT": 20
+          },
+          "day": 27,
+          "forecast_sell_24": {
+            "MELON": 10
+          },
+          "herd": 10,
+          "mature_reachable_24": {
+            "MELON": 11
+          },
+          "paid_land": 1,
+          "shed_used": 90
+        }
+      },
+      "scenario": 7,
+      "transitions": [
+        {
+          "option": "maintain",
+          "state": {
+            "cash": 3200.0,
+            "crew": 4,
+            "crop_units": {
+              "WHEAT": 20
+            },
+            "day": 27,
+            "forecast_sell_24": {
+              "MELON": 10
+            },
+            "herd": 10,
+            "mature_reachable_24": {
+              "MELON": 11
+            },
+            "paid_land": 1,
+            "shed_used": 90
+          }
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "status": "FOUNDATION_PASS"
+}

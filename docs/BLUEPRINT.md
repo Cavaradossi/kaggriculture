@@ -1,0 +1,400 @@
+# Kaggriculture 工程化方案（Blueprint）
+
+> 对齐真源：MODELING.md / COMPETITION_OVERVIEW.md 机制复核 2026-08-11；TESTING.md 风险目录复核 2026-08-11
+> 版本追踪：E0 冻结时一并记录 MODELING.md / COMPETITION_OVERVIEW.md / TESTING.md 内容哈希与 `kaggriculture.py` 哈希，供 BUILD_ID 反查与防漂移。
+> 适用：单人 + AI coding agent；仅保留技术依赖与门禁，不含开发排期
+> 本地正式基线：PyPI `kaggle-environments==1.32.6`，wheel 内 `kaggriculture.py` SHA-256 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`；与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394）内容逐字节一致。相对 1.32.4 的引擎增量仅 2 个 commit（`0528e46c` LOCKED 访问格可用 shed、`1fa13d78` town 再平衡），其中 `townCenterSellInterval` 默认值 12→24 且 town center 爬坡被删除，属经济量级变化——详见 MODELING B.3。已完成环境创建与 720 回合冒烟；线上后台版本仍须由 replay/提交确认。
+
+## 0. 文档治理 v2（2026-08-14）
+
+- 根目录 `AGENTS.md` 是不含日期、排名、提交 ID、动态分数和当前策略判断的稳定 bootstrap / 接管契约；coding agent 必须先读它。动态接管状态只写 `RESEARCH.md`，因此不再建立 `TAKEOVER*.md` 或复制型 master prompt。
+- `COMPETITION_OVERVIEW.md`：稳定赛事事实；`MODELING.md`：机制模型、证据边界与长期结论；本文件：当前实施契约、依赖、门禁和迁移说明。
+- `PROBLEM_MAP.md`：稳定子问题合同，把理论编译为输入、输出、信息边界、oracle、任务指标、预算和依赖；不记录当前实验状态。
+- `RESEARCH.md`：唯一的当前研究索引，承接 hypothesis → preregistration → experiment → evidence → decision；原始 JSON 仍在 `replay_catalog/`，不在文档中复制大表。
+- `PERSPECTIVES_ANALYSIS.md`：多专家假设生成器，只提出可证伪方向，不记录提交或宣称结论。
+- `SUBMISSIONS.md`、`REPLAY_GOVERNANCE.md`、`TESTING.md`、`SUBMIT_CHECKLIST.md`：分别负责上传台账与 artifact 复盘、回放审计、测试契约和出包门禁。
+- **历史档案分离**：原 §15 明细与 §16 施工复盘已原样迁入 `EXPERIMENT_HISTORY.md`；不再向 Blueprint 追加日期型流水账。新研究只更新 `RESEARCH.md`，只有改变实施契约、门禁或长期机制模型时才回写本文件或 `MODELING.md`。
+- **Git 纪律**：`main` 是当前事实源；短期实验分支统一命名为 `exp/<os>/<topic>`。不重写已推送历史；实验分支必须在一个可审计里程碑合并。一个实验提交至少应成组包含 preregistration、代码、结果 JSON、结论索引；禁止为同一实验拆出“指令 / 中间输出 / 复述”多个 docs-only 提交。线上提交用 annotated tag `sub/YYYY-MM-DD-<slug>-<submission-id>` 追踪；同一包/同一 lineage 的重提保留多个 submission tag，并在 tag message 标明 shared package lineage。额度不是提交 KPI。
+- **漏预注册处置**：不得在看到结果后补写伪 preregistration。此类实验标为 `UNREGISTERED_POSTHOC`，保留原始产物并另写结构化 decision；只能否定已测试的具体实现，不能授权晋级、读取 holdout 或关闭整个架构族。
+- **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。
+
+`PROBLEM_MAP.md` 只有在子问题边界、接口、oracle、指标族、预算等级或依赖关系发生持久变化时更新。它与 `MODELING.md` 不重复推导公式，也不得追加提交分数、实验日志、当前参数或阶段施工记录；当前实例统一由 `RESEARCH.md` 的研究卡片引用。比赛结束或问题合同迁入通用基准库后，该文件可退休。
+
+Git ref 只使用以下命名：
+
+- `main`：唯一集成事实源和 GitHub default branch；不再保留 `master` 或第二条集成分支。
+- `exp/<os>/<topic>`：短期活动实验，`<os>` 为实际运行机器 `mac` 或 `win`；决策完成后删除分支。
+- `archive/<os>/<topic>`：含独有失败/基础证据的完成 campaign annotated tag；没有独有提交的已合入分支直接删除。
+- `sub/YYYY-MM-DD-<slug>-<submission-id>`：每次实际上传的 annotated tag；重复上传仍各有一个 tag。
+- `baseline/<name>`：长期可复现基线 tag。
+
+本次历史迁移仅在缺少 manifest 时采用机器归属推断：只存在本地且并非远端拉取的旧分支记为 `mac`；来自远端 campaign 的旧分支记为 `win`。新实验不得靠该推断，必须在 branch 名与 prereg 中显式登记。已发布 commit 不为翻译 message 而重写 hash；以下英文别名是关键旧提交的规范引用，新 commit subject/tag message 一律使用英文：
+
+| Commit | Canonical English description |
+|---|---|
+| `bac000f` | `docs: repair documentation, backfill experiment results, and remove false-green claims` |
+| `fd20fc2` | `docs: align town mechanics with Kaggriculture 1.32.6` |
+| `fbd29c3` | `docs: align modeling and land constraints with the 1.32.6 engine` |
+| `3566dc3` | `docs: adopt submission tag naming and rename final evaluation terminology` |
+| `9102724` | `experiment(q53): implement the event-trace harness and pass smoke` |
+| `662e68b` | `fix(q53): repair root-path resolution and rebuild the 38/26 strata` |
+| `4c2d56a` | `prereg(q54): approve ablation and correct the incumbent binding` |
+| `fc2c60c` | `record(q53-q54): document clean verification and ablation results` |
+| `6bc84f8` | `govern: align incumbent lineage and q53-q54 evidence boundaries` |
+
+## 1. 硬约束（来自 OVERVIEW，工程必须服从）
+
+- 时限：`actTimeout=1s`/回合；整局 `remainingOverageTime=60s` 初始储备（**非每回合预算**）；约 1.6 vCPU / 6.5 GiB RAM / 8 GiB HDD。
+- 提交物：根目录 `main.py` 暴露 `agent()`；多文件打 `tar.gz` 且 `main.py` 在压缩包根；≤100 MiB；线上路径 `/kaggle_simulations/agent/`。
+- 封闭性：评测期 **禁 ingress/egress** → 代码/参数/数据随包序列化；线上禁首次构建大表、导入未用重型框架或 JIT warm-up。
+- 版本：最近 2 次提交进 BT 终评；每日 ≤5 次提交（额度为官方上限，不是必须用满的 KPI；采用 incumbent/challenger 轮换）。
+- 不可变竞赛事实（仅作备注，非计划）：Join 须 **09-23 前**接受规则；最终提交 **09-30** 截止。
+- 资源事实：10×10 农场、5×5 象限按 `NE → SW → SE` 解锁；锁地可通行但 tile 操作为 no-op；shed 非种子容量 100；`SELL` 只从 shed 出货；shed 满会阻断 `BUY_PRODUCT/BUY_ANIMAL`；`maxMarketOrdersPerTurn=10`；开局资金 3,000。
+- 随机性边界：商店解锁对固定 seed 可复现，供本地 benchmark 枚举；seed 不暴露给线上 agent，线上规划只能读取已公开的 `town.unlocked_shops`。
+
+## 2. 核心原则（防过度工程）
+
+1. **单一账本生成源**：所有数值由 `ledger/core.py` 纯函数生成，禁止手算静态表当新真源（MODELING §3.6）。
+2. **消费门禁先行**：未 verified 机制不得折成无条件单点 ROI；CAP 翻转为 verified 后必须**重建账本行**才可消费（§6）。
+3. **Pin 纪律**：`kaggle-environments` 版本 + `kaggriculture.py` 哈希在 E0 冻结；capability 结果绑定 `(env 版本, 源码哈希)`。
+4. **离线构造、线上查表**：archetype 离线生成并序列化；线上只启发式 DP / 滚动缓存 / 局部修复。
+5. **真源链（冲突时调查而非盲信）**：当前正式环境的可执行行为为最高证据；pin 后源码与针对性微测应相互验证；其次 README / AGENTS；再次 OVERVIEW 转述；最后 Staff / 社区。源码与微测冲突时，先查测试前提与版本，不无条件采信任一方。
+6. **显式"不做"清单**（§12）。
+7. **Corner-case 目录**：详细用例、属性测试和 fuzz 域以 `TESTING.md` 为唯一目录；本文 T0–T6 只定义验收层级和提交门槛。
+
+## 3. 模块契约（对齐 MODELING §7）
+
+```text
+observation
+  -> state_parser + capability profile
+  -> ledger + opponent_intervals
+  -> planner_day / cached plan
+  -> scheduler_turn + local repair
+  -> market_planner Top-10 + safety_layer
+  -> schema-valid action
+```
+
+| 模块(文件) | 输入 | 输出 |
+|---|---|---|
+| `state_parser.py` | observation, env 版本 | 规范化公开/私有状态 |
+| `ledger/core.py` + `ledger/timeline.py` | 状态、候选产量、显式订单/入仓日程、情景、`opponent_intervals` | schema v1 时间线逐回合重放买后报价、同价锁步、town、现金、shed 与 Top-10；组合层输出 `binding_constraint` / `clearable_revenue_per_tile` / `clearable_revenue_per_action` / 各约束松弛量 / 逐日现金路径 / 终局余额 / `sale_timing_value_gap` / `latest_commitment_day`（MODELING §3.6 / §4.3 / §5.1）；路线保留 lower/nominal 界与 `uncertain` 标签 |
+| `opponent_tracker.py` | 公开农场、余额、市场变化 | `WHEAT`/`FERTILIZER` 供给/库存区间；实验消费者可开关且生产默认关闭，**非粒子 belief** |
+| `planner_day.py` | 账本、`opponent_intervals`、缓存 | 目标/配额/deadline/计划 |
+| `scheduler_turn.py` + `routing.py` | 计划、单位、地图、每单位私有背包 | farmer/hands 单位动作；生产用 `hungarian`（`strategy.json:routing_mode`，已晋升，见 MODELING §8.4 / SUBMISSIONS），`legacy` 保留为回退模式 |
+| `market_planner.py` | 配额、库存、订单槽 | ≤10 条订单 |
+| `safety_layer.py` | capability profile、资源 | 合法动作或确定性 fallback |
+
+- **双侧共享契约（MODELING §3.3 共享库存状态方程 / §3.6）**：账本对 wheat 与 fertilizer **必须**显式输出四个量而非单人曲线——`Q_buy_self` / `Q_buy_opp`（区间）/ `Q_sell_self` / `Q_sell_opp`（区间），以及由此生成的 **shared procurement cost path**（按可能的逐单位交错给出采购成本区间）。禁止用开局库存或单人采购曲线为整季买粮定价；自种 wheat 的影子价值须同时含"避免的当期采购成本"与"减少己方采购对后续共享价格路径的推高"。
+- **命名规范**：以 `planner_day` / `scheduler_turn` / `opponent_tracker` 为准；MODELING §7 的 `daily_planner` / `task_scheduler` / `opponent` 为同义别名，禁止双名并存。
+- **预算契约**：普通回合禁全量重算，仅 `parse + cached exec + Top-10 + safety`；日界增量更新；事件触发只标脏分区。越版本化安全阈值按固定序剥离：L3 deny → 对手区间细化 → 候选重评分 → 退化 L1/L2 cached；**最后才动 safety**。
+- **离线 vs 线上边界**：
+
+| 计算 | 离线账本 | 线上热路径 |
+|---|---|---|
+| 价格曲线积分 | ✅ | ✅ **分档**：小范围整数区间用预计算前缀缓存；超出缓存域（wheat 有效深度极大，全域前缀和不可行）用解析闭式或按需分段积分 |
+| 吸收日均 | ✅ | ⚠ 必须读 `obs.town.unlocked_shops` |
+| 完整共享库存联立（价格状态方程） | ✅ | ❌ 禁止全量重新求解（超预算） |
+| 对手区间追踪 | ✅ 生成更新规则/残差阈值/状态机参数 | ⚠ 每回合常数级增量更新（依赖本局实时公开状态与市场变化） |
+| 粒子 belief / 在线 MPC / MCTS / 重新拟合 / 全历史回放 | ❌ | ❌ 整删 |
+
+- **交互层战略层（L2/L3/L4）的晋级纪律（对齐 MODELING §6.4）**：三个可选战略层默认 `false`。E6 曾以统计不显著的 8/8/8 结果临时上线，但线上 score 713.3 低于当时 incumbent 780.3，现已回退为 challenger/off。任何层从 `false` 翻成 `true`，必须在代表性对手库达到 `STRICTLY_BETTER`，不能再以 `INCONCLUSIVE` 晋级。
+
+## 4. 目录结构
+
+本节是**磁盘实况的镜像**，不是愿景稿。新增/删除模块必须同步改这里、`tools/boundary_scan.py` 的 `LAYER` 表和下方层级表，三者任一不同步都算漂移。
+
+```text
+main.py                      # 入口 shim：from src.agent.policy import agent；
+                             # 随后 print_build_id()。提交包不读 env。
+                             # 本地 L0 基线：直接 import src.agent.l0_starter
+src/__init__.py
+src/agent/
+  __init__.py
+  policy.py                  # agent(observation, configuration)；per-seat _Session + 降级门控
+  opening_book.py            # 冻结高分 day0-day2 fertilizer 融资前缀；随后回动态调度
+  l0_starter.py              # 冻结的 L0 starter 基线（测试直接 import，不进提交开关）
+  contracts.py               # action/observation schema, RunMode enum
+  constants.py               # pin 后常量 + SOURCE 三态
+  capability.py              # CAP_ID 注册表 + 三态 + 阻塞矩阵
+  consumption.py             # provenance/usage 两字段 + can_score/can_enter_param_grid + prune()
+  state_parser.py
+  ledger/
+    __init__.py
+    core.py                  # 纯函数公共入口，组合并对外输出版本化账本
+    absorption.py            # 逐日 town 吸收（读 town.unlocked_shops）
+    animal.py                # 动物账本行（base=1 / CARE+1 / HARVEST 全收）
+    param_grid.py            # E4 L2b 联合网格搜索 + E5 buy_land 轴
+  opponent_tracker.py
+  archetypes.py              # generate/prune/score/select
+  planner_day.py
+  scheduler_turn.py
+  routing.py                 # 受背包兼容约束的 greedy/Hungarian 实验 kernel
+  market_planner.py
+  safety_layer.py
+  e6_consumer.py            # L3 对手流量消费（strategy 层；生产默认 off；D-track 接管新增）
+  market_impact.py          # L2 共享市场冲击（strategy 层；生产默认 off；D-track 接管新增）
+  meta_controller.py        # L4 锦标赛元控制（strategy 层；生产默认 off；D-track 接管新增）
+  strategy.py               # 读取 params/strategy.json 的 L2/L3/L4/terminal_sweep/phase_policy/macro_mix/deadline_sched/market_priority/market_commitment_guard/supply_aware_macro/pressure_exec_macro/option_consumer/option_consumer_v2(归档cooldown repair lane)/herd_feed_oracle/backlog_crew 开关（D-track 接管新增）
+  budget.py                  # 读 params/budget.json (profiling 冻结)
+  degrade.py                 # 降级阶梯控制器（第 0 层，理由见下）
+  build_id.py                # BUILD_ID 组装；随包发布，恒用源码树内容哈希（§8）
+  lib/
+    prices.py                # 价格与前缀缓存（§7）
+  params/
+    caps.json                # capability 三态结果 (B.3)，13 条
+    budget.json              # profiling 冻结预算
+  experiments/prereg/        # 预注册实验：e4_l2b.json / e5_land.json / e6_opp.json
+tools/                       # 均不随包发布
+  pin_env.py                 # pin + 记哈希
+  boundary_scan.py           # CI 边界扫描
+  package.py                 # 打包 + artifact 校验（PKG-001..004）
+  perf_baseline.py           # T6 性能基线（PERF-001/002）
+  calibrate_opp.py           # E6 对手区间标定报告
+  evaluate_e4.py             # E4 统一时间线结果
+  evaluate_e5.py             # E5 reactive land cap A/B
+  evaluate_e6.py             # E6 threshold/shift 开关消融
+  evaluate_routing_live.py   # 真实任务 routing reward A/B
+  top_tier_diagnostics.py    # P1 top-tier replay forecast labels（day0-15 supply/cash/land/reachability）
+  top_tier_pressure_coverage.py # P1 top-tier visible-pressure × self-executable coverage audit
+  scripted_opponents.py      # P2 deterministic non-learning opponent archetypes（offline-only）
+  scripted_opponent_matrix.py # P2 closed-loop scripted opponent matrix runner（promotion gate）
+  day_option_compiler.py     # P2 offline day-boundary option labels and feasibility transitions
+  smoke720.py                # 720 回合冒烟
+  run_episode.py             # 对手矩阵基准（pass/random/starter/自定义 + --seed）
+  print_build_id.py          # 线下 BUILD_ID（取 Git SHA，供 SUBMISSIONS.md 记账）
+tests/
+  t0_contract/ t1_capability/ t2_ledger/ t3_consumption/
+  t4_e2e/     t5_mirror/     t6_stress/
+```
+
+**登记与磁盘的一致性**（避免"文档写了=已存在"的误读）：
+
+- `tools/ledger/build.py`（序列化 `ledger.pack`）——**本轮结项，不再列为逾期**。依据三条客观证据：①`BUILD_ID` 的 `LEDGER_SHA8` 取的是 `src/agent/ledger` **源码树**内容哈希（`build_id.py:41`），从不读 pack；②全仓对 `ledger.pack` 的引用只剩 `lib/prices.py:60` 的一行注释，无任何代码依赖；③`budget.json` 现有 6 个键（`cash_reserve`/`shed_buffer`/`shed_warn_threshold`/`animals`/`perf_budget_s`/`overage_degrade_threshold`）中没有 §7 要求的 size-cap 键，即该契约从未开工。其唯一实质用途——小范围整数区间前缀缓存——已由 `lib/prices.py` 的**进程内**形式满足（step0 0.637s→0.051s，预算 0.5s）。结论：**功能已被包含，落盘形态无支撑，撤销该待办**（§7 同步改写）。
+- `src/agent/logmin.py`——从未建立却挂在 `boundary_scan.py` 的 `LAYER` 表里，是**死条目**。**本轮已删除**，并补上该表的对偶自检 `check_layer_table()`：`LAYER` 每个键都必须在磁盘上有对应模块。该自检上线即抓出第二个真实缺陷——`src/agent/lib` 已登记却没有 `__init__.py`（PEP 420 命名空间包），已补建空 `__init__.py`。
+- 打包侧同批修正：`tools/package.py` 新增 `EXCLUDE_NAMES`（`.DS_Store`/`Thumbs.db`/`.gitkeep`），此前有 4 个 `.DS_Store` 随提交包发布（41→38 members）。
+
+**边界规则**（~几十行检查，非重框架）：
+
+- `src/agent/**` 禁 import `tools`/`tests`；第三方仅白名单锁版本；禁网络/写盘/`subprocess`/读机密 env。
+- **允许的 import 方向（单向，反向即失败）**：下表中**上层可以 import 下层，下层禁止 import 上层**；同层禁互相 import。
+
+  | 层 | 模块 |
+  |---|---|
+  | 6（最上） | `main.py` / `policy.py` / `l0_starter` |
+  | 5 | `safety_layer` |
+  | 4 | `scheduler_turn` / `routing` / `market_planner` |
+  | 3 | `planner_day` / `archetypes` |
+  | 2 | `ledger/*` / `opponent_tracker` |
+  | 1 | `state_parser` |
+  | 0（最底） | `contracts` / `constants` / `capability` / `consumption` / `budget` / `degrade` / `build_id` / `lib/*` |
+
+  本表与 `boundary_scan.py` 的 `LAYER` 常量必须逐项一致，**双向**：`check_imports()` 查"用到但未登记"，`check_layer_table()` 查"登记但不存在"，两者都进 `boundary_scan.main()` 的返回码。当前无已知不一致。`ledger` 与 `lib` 是仅有的两个允许子模块继承包层级的包（判定口径 #2），故二者都必须是**真包**（带 `__init__.py`），否则登记项在磁盘上无锚点。
+
+- `safety_layer` 只依赖第 0–1 层与 capability profile，**不依赖对手区间细化与 L3 deny**（保证降级路径不被上层污染）。
+- `degrade` 置于第 0 层同理：降级控制器只可依赖 `contracts` / `budget`，若它反向依赖 planner/ledger，则"预算不足时剥离上层"会先执行一遍被剥离的上层，自相矛盾。
+
+**打包冒烟**：将 `tar.gz` 解压到空目录后，仅经根目录 `main.py` 调用 `agent()`，断言无任何隐式路径/绝对路径/侧车文件依赖；环境注入 `observation`/`configuration` 以 pin 后契约为准。
+
+## 5. Capability 三态 + 阻塞矩阵（`capability.py` + `params/caps.json`）
+
+三态：`verified` / `version_specific` / `unresolved`；每条绑定 `env_version + source_hash + source_location`（B.3）。
+
+11 个 P0 `CAP_ID`（对齐 B.1）：
+
+| CAP_ID | 阻塞对象 |
+|---|---|
+| `CAP_ACTION_SCHEMA` | 纯作物 L1 |
+| `CAP_SELL_SOURCE` | 纯作物 L1；预期 `SELL` 只取 shed |
+| `CAP_HIRE_TIMING` | 纯作物 L1 |
+| `CAP_SHED_ACCESS_CONCURRENCY` | 纯作物 L1 |
+| `CAP_PLANT_ATOMICITY` | 纯作物 L1 |
+| `CAP_BUY_USE_ORDER` | 纯作物 L1 |
+| `CAP_UNIT_INVENTORY_CAP` | 纯作物 L1；当前 wheel 无单位背包容量检查，版本变化时重验 |
+| `CAP_ONGOING_FERT_CAP` | ongoing-fertilizer；预期按计划事件计寿命 |
+| `CAP_ANIMAL_ECONOMY` | 动物核心；预期 base=1、CARE bank +1/合格日 |
+| `CAP_FEED_COST` | 动物核心；预期从执行单位背包扣 1 wheat |
+| `CAP_HARVEST_GRANULARITY` | 动物核心；预期一次取全部 `yield_units` |
+
+两个 P1 gate 有明确阶段绑定，不得只作"待办"：
+
+- `CAP_TOWN_BOUNDARY` —— **E4 前置条件**。verified（并按 §6 重建吸收行）之前，`daily_absorption` 只能读实际 `town.unlocked_shops`，**禁把 §3.4 表值写入 `param_grid`**；因此 E4 的逐日吸收配比搜索在该 gate 未过时不得启动。
+- `CAP_OPP_FLOW_IDENTIFIABILITY` —— **E6 验收范围内**。该实验只标定对手净流量的区间宽度，**不要求**从可买可卖品中恢复唯一买卖分解；价格触底时改以余额方程为主。
+
+## 6. 消费门禁（`consumption.py`）— 第一护栏
+
+数值来源 `provenance` 与用途 `usage` 为正交两字段：
+
+- `provenance`：`ledger-derived` / `gated(CAP_ID)` / `provisional`
+- `usage`：`quota_allowed`（可进候选配额网格）/ `score_only`（可作在线筛选锚点，**不进配额**）/ `experiment_only`（仅离线实验）
+
+`MODELING.md` 的 `ledger-derived | not-for-quota-search` 等价于 `provenance=ledger-derived, usage=score_only`。
+
+门禁暴露**两个互不替代**的接口，禁止合并为单一 `usable` 布尔量（合并会把合法的筛选锚点一起拒掉）：
+
+| 接口 | 通过条件 | 失败行为 |
+|---|---|---|
+| `can_score(value)` | `provenance == ledger-derived` 且源码哈希匹配 且 `usage ∈ {quota_allowed, score_only}` | `prune()` |
+| `can_enter_param_grid(value)` | `provenance == ledger-derived` 且源码哈希匹配 **且** `usage == quota_allowed` | `prune()` |
+
+- `gated(CAP_ID)` 在对应 CAP `verified` 之前**等同 `provisional`**，两个接口都拒绝。
+- **CAP 转 verified 不自动放行**：必须用实测口径由 `ledger/core.py` 重新生成该行、`provenance` 改写为 `ledger-derived` 后才可消费（MODELING §3 门禁定义）。仅翻转 CAP 状态而不重建账本行 = 门禁绕过，属红线违规。
+- CAP 为 `version_specific` 时，仅当 `env_version + source_hash` 与当前 pinned 环境完全匹配，才允许触发上一条的重建；不匹配即回落 `unresolved`。
+- `provisional` / `unresolved` / 版本不匹配 / `experiment_only` 一律 `prune()`。
+
+## 7. 单一账本生成源（`ledger/core.py`）
+
+- `ledger/core.py`：纯函数公共入口，实现 MODELING §3 全部联立（生产账本、双侧价格曲线、共享吸收与共享采购成本路径、资金与资本爬坡、情景可清算前沿）；可拆分 `ledger/{prices,production,absorption,cashflow,logistics}.py` 子模块，**仅 `core.py` 组合并对外输出版本化账本**，禁止他处计算经济数值。
+- ~~`tools/ledger/build.py`（序列化 `ledger.pack` + `docs/generated`）~~ **已撤销**（§4 给出三条证据：`LEDGER_SHA8` 取源码树哈希、全仓无 pack 依赖、`budget.json` 无 size-cap 键）。版本可追溯性由 `BUILD_ID` 的源码树哈希承担，落盘 pack 不再是前置条件；E0–E2 用 `caps.json` + 少量 `constants` SOURCE + 能跑的 L1。
+- `ledger.pack` 契约（**仅在未来确有落盘需求时才恢复**）：必须带 **schema 版本号 + 内容哈希 + 大小上限**（上限写进 `budget.json`，超限即打包失败）；只序列化"小范围整数区间前缀缓存 + 参数"，**不得**试图落盘全库存域价格前缀和。
+- **前缀缓存已落地（内存态）**：`lib/prices.py:price_path` 是官方 `BUY_PRODUCT` 的边际报价前缀 `[P(I0−1), P(I0−2), …]`；销售路径另用 `[P(I0), P(I0+1), …]`。两者是 `(item, I0)` 的纯函数且**前缀可复用**，E4 网格搜索会重复索取约 2.6k 次。缓存前 step0 = 0.637s（超 `budget.json` 的 0.5s），缓存后 = 0.051s。双向设界：**仅缓存默认 `I0`**（移位 `I0` 由对手实时净流量决定，缓存键会无界增长），且长度不超过 `_MAX_PREFIX`；越界请求直接计算不入缓存。等价性由 `tests/t2_ledger/test_price_path_cache.py` 逐点对齐朴素表达式并做变异验证。序列化落盘的 `ledger.pack` 仍按本节延后。
+- 禁止把 §3.1 / §3.3 / §3.4 手工静态表当新真源——派生表必须由同一账本生成。
+
+## 8. RunMode 与 BUILD_ID
+
+**四模式**（`contracts.py`）：`BUILD`（打包校验 capability）、`LOCAL_DEV`（违即抛）、`SIM_EVAL`（记警告不中断）、`ONLINE`（**零 assert**，submission 必须此模式）。
+
+**BUILD_ID**：`{VERSION}+{VCS7}.{CAPS_SHA8}.{LEDGER_SHA8}.{BUDGET_SHA8}.{STRATEGY_SHA8}`，step0 打印首行（含 env 指纹）。任一段变即代表可复现单元变。`STRATEGY_SHA8` 覆盖 routing mode、全部策略开关及其参数，防止行为不同的 submission 复用同一 ID。
+
+- `VCS7` 分线上/线下两种口径：**随包发布的 `src/agent/build_id.py` 恒取源码树内容哈希前 7 位并加 `t` 前缀**（如 `ta1b2c3d`）——它不得 `subprocess`、不得读 `.git`（§4 边界），所以线上永远是 `t` 形；**线下的 `tools/print_build_id.py`（不随包发布）才取 Git commit SHA 前 7 位**（工作区脏时追加 `-dirty`），供 `SUBMISSIONS.md` 记账用，取不到时同样回落 `t` 形。版本可追溯性由内容哈希保证，**打包合法性不依赖 `.git` 是否存在**。
+
+**边界扫描**（`tools/boundary_scan.py`，CI 门禁）：禁第三方 import（白名单外）、禁写盘、禁线上热路径 `assert`、禁读 env var / 网络、检查 §4 的 import 方向表。`src/agent/**` 走分层扫描；根目录 `main.py` 另做入口扫描（禁 `os.environ`/`getenv`），因其不在 agent 树 walk 内。
+
+判定口径（四条，均为踩过坑后固化）：
+1. **方向检查只对一方模块生效**。标准库不参与层比较——早期把未知模块默认成第 2 层，导致第 0 层的 `from enum import Enum` 被报成"下层 import 上层"。
+2. **未登记的一方模块 = 硬违规**，不做最长前缀猜测。只有 `ledger` / `lib` 两个包允许子模块继承包层级（§4 明确允许 `ledger/core.py` 组合同包子模块）；其余模块必须逐个登记，否则新增模块会静默绕过门禁。
+3. **禁用调用走 AST 而非子串匹配**。`build_id.py` 文档字符串里写着"no subprocess"曾被误判为违规。
+4. **`from pkg import submodule` 必须解析到子模块**。原实现只读 `ImportFrom.node.module`，于是 `from src.agent import safety_layer` 只被记成对包 `src.agent`（第 0 层）的依赖——第 3 层的 `planner_day` 借这种写法 import 第 5 层的 `safety_layer` 可以静默过闸，是**真漏洞不是误报**。现在对 `node.names` 逐个判定：若 `<base>.<name>` 在磁盘上确实存在（`<mod>.py` 或 `<mod>/__init__.py`，见 `is_module_on_disk`），就用该子模块边替换掉裸包边；符号（函数/常量）名磁盘上不存在，仍退回包边，不误伤。
+
+扫描器自身由 `tests/t0_contract/test_boundary_scan.py` 用变异用例守护：每条规则都有一个"故意违规的合成模块"证明它仍会触发，另有历史误报的回归用例。
+
+## 9. 测试七层 T0–T6
+
+详细测试 ID、oracle、边界值、并发顺序、属性测试和有状态 fuzz 见 `TESTING.md`。任何新增机制、状态字段、fallback 或市场分支必须先更新该目录；T0–T6 不允许只凭代码覆盖率判定通过。
+
+| 层 | 目标 | 关键断言 |
+|---|---|---|
+| T0 契约 | action/observation schema | `TESTING.md` `ACT-*` + `INV-001/002/014` 全绿；`policy.agent` 签名与 pin 后契约一致 |
+| T1 Capability | **11 项均有源码结论；仅歧义项有微测回归** | B.3 中 11 个 P0 CAP 每项填有 `source_location` 与源码结论；**只对源码歧义或版本相关项**写最小微测（避免为源码已明确的行为堆脆弱测试）；结果回填 `caps.json` 三态（含 `version_specific` 哈希绑定） |
+| T2 账本正确性 | 单一源正确且可复现 | hash 一致（E2 后启用）**+** 双侧价格分支与锚点 `P_wheat(I0−400)=45`；逐单位积分 vs 直接模拟差分；市场库存守恒；共享库存状态方程含双方买卖；**订单队列每个前缀 `cash_after_prefix >= reserve`**；**规划解满足 `projected_shed + inbound + feed_reserve <= capacity − safety_buffer`**；终局清算量只计可在剩余回合完成 `背包→shed→SELL` 的货；`provisional`/`gated` 输入不生成正式 quota；固定小场景对照 pin 后官方 environment（kaggriculture.py） |
+| T3 消费门禁 | 两接口语义正确 | `can_score` 放行 `score_only` 的 `ledger-derived` 值，`can_enter_param_grid` 拒之；`gated` 未 verified 两接口全拒；**CAP 翻 verified 但未重建账本行仍拒**；`provisional`/`unresolved`/版本不匹配被拒；`version_specific` 哈希匹配放行重建 |
+| T4 E2E | 720 回合闭环 + **运行时安全不变量** | `TESTING.md` `INV-*`、`SCH-*`、`END-*`、`E2E-001/002` 全绿；跑满、0 Error/非法、终局可清算；解压空目录仅经 `main.py` 调用；不得靠官方 environment no-op/部分失败兜底 |
+| T5 Mirror | **结构性自毁专项** | `TESTING.md` `E2E-003/004/005`：exact + 参数扰动 + 玩家编号交换均不 self-destruct |
+| T6 强度 | 性能 / 竞争回归 / 打包压力 **三类** | `TESTING.md` `PERF-*`、`PKG-*` 与 `E2E-006` 全绿；planner 超时注入仍返回 cached feasible action/PASS 且不 Error |
+
+**T6 实测基线**（`tools/perf_baseline.py`，seed=0，719 回合，`kaggle-environments==1.32.6`）：
+
+| 桶 | p50 | p99 | max | budget | 结论 |
+|---|---|---|---|---|---|
+| step0（独立冷进程） | — | 0.1352 | 0.1352 | 0.500 | PASS |
+| day_boundary | 0.00015 | 0.00043 | 0.00043 | 0.100 | PASS |
+| normal | 0.00015 | 0.00036 | 0.00045 | 0.050 | PASS |
+
+`param_grid` 每局重建 1 次（PERF-002 要求 ≤1）；旧纯作物整局 wall/reward `[5135.0, 3000.0]` 仅作历史快照，当前动物启动版本需重新记录配对基线。step0 必须在**新进程**里测——同进程复测量到的是热缓存，会假绿。账本差分修正后仍应以新进程冷启动和 720 回合实测为准。
+
+**E2E-006 既不能钉死 seed→首店表，也不能穷举"8 家店全覆盖"**：
+
+- *不能钉死映射*：env 的 `_end_of_day` 里 `_spawn_weeds` 与首店抽取**共用同一个 rng**，而 `if tile is None and rng.random() < chance` 的短路语义使抽取次数正比于空地块数，即随双方 agent 行为变化。同一 seed 0，`["pass","pass"]` 得 `YARN_STORE`，本方 agent 得 `ICE_CREAM_SHOP`。故映射改为**运行时自发现**。
+- *不能穷举覆盖*：1.32.6 起店铺**有放回**解锁（`unlocked_shops` 是多重集，上限 `MAX_SHOP_INSTANCES=8`），"本局见过 8 家店"不再是可达性质。即便只要求"首店抽取在 48 个 seed 内覆盖全部 8 家"，也是一场 coupon-collector 赌局：单店漏掉的概率 `(7/8)^48 ≈ 0.16%`，并集界给出约 **1.3% 的无故失败率**（约每 75 次跑挂 1 次）。故改为**分布式断言**：门槛设为 `len(SHOPS) - 2`，漏 2 家的概率 `C(8,2)·(6/8)^48 ≈ 3e-5` —— 失败即意味着抽取真的坏了，而非运气差。未被抽中的店对应的存活用例 `skip`（有意为之，覆盖度由上一条断言兜底）。
+- 另加两条 1.32.6 形状断言：整局结束时 `len(unlocked_shops) == 8` 且 **distinct < 8**（8 家互不相同在有放回抽取下是 ~0.24% 事件；若常态失败说明引擎退回了无放回解锁，吸收模型即刻过期）。
+
+**seed 擦除语义**：`resolve_episode_seed` **不删除** key，而是 `config["seed"] = None`（`kaggle_environments/utils.py:227-230`）。故 `"seed" in configuration` 恒为真、值为 `None`——`configuration.get("seed", 0)` 会拿到 `None` 而非 `0`，任何算术都会在 1s actTimeout 内抛异常。源码扫描据此只针对 `configuration`/`cfg`/`env`/`info` 根名，不再匹配 `CROPS[crop]["seed"]`（那是作物**种子售价**）。
+
+## 10. 依赖阶梯 E0–E7（历史 L1–L3 实施依赖）
+
+阈值一律取自**预注册**（`experiments/prereg/`）或 profiling 冻结的 `budget.json`，本表只定义**产物**与**判据形式**，不预设具体数字。
+
+| 阶段 | 入口条件 | 内容 | 产物 | 退出判据 |
+|---|---|---|---|---|
+| **E0** | — | 建立版本基线（有 Git 用 commit SHA，无 Git 用源码树内容哈希）；Pin wheel + 源码 commit；读源码填 B.3；测 `t_episode` | pinned 版本号 + `kaggriculture.py` 哈希 + B.3 骨架 + `t_episode` 基线 | BUILD_ID 可复现打印；B.3 每行有 `env_version/source_hash/source_location` 字段 |
+| **E1** | E0 | 完成 **7 个 L1 阻塞 CAP**（动物三项不在此阶段） | `caps.json` | 7 项为 `verified`，或 `version_specific` 且哈希与 pinned 环境匹配；每项在 B.3 有源码结论 |
+| **E2** | E1 | 实现并冻结 L0/L1：跑满 720、0 Error、闭环、终局清算 | 可提交 `tar.gz` + 冻结基线 tag（**E3 起所有竞争回归的对照基线**） | T0/T2/T3/T4 全绿（不卡胜率） |
+| **E3** | 动物三项 + `CAP_ONGOING_FERT_CAP` 已验证，且动物账本行已按固定 `base=1/CARE+1/HARVEST全收` 语义重建为 `ledger-derived` | 最小动物 L2a 闭环 | ≥1 个可跑动物 archetype + 预注册记录 | T5 全绿（无结构性自毁）；相对 E2 冻结基线的竞争回归**不劣化**（预注册边界判定）；未达成则按 §14 回退深品 ± 限量 melon |
+| **E4** | `CAP_TOWN_BOUNDARY` verified 且吸收行已重建为 `ledger-derived` | 整数排程—价格—逐日吸收—动作联立账本；L2b 搜动物/wheat/hand/fertilizer | L2b `param_grid` + 候选账本打分表（含 `binding_constraint` 与共享采购成本路径） | T2 全绿；**每个入网格候选均通过 `can_enter_param_grid`**；胜出候选相对 E2 基线的终局可清算价值提升越过预注册边界 |
+| **E5** | E4 | 在胜出核心上搜 `BUY_LAND`/通路/shed/weed | 扩地/通路候选集 + reactive champion 配对记录 | 账本只作筛选；生产 land cap 必须在相同 seed/座位/对手 A/B 中同时不回退 mean/min reward，且 T4/T6 全绿。2026-08-11 修复 seed-priority 和分回合买地后，cap1/2 × 5 seeds × 双座位 × reactive champion：mean 53,970.4/42,896.0、min 34,049/22,163，cap2 不晋级。顶尖 replay 常见 day6/day10 双扩地，故 E5 的“第二块新地”保持 reopened，下一次实验需捆绑路线/销售策略而非只抬 cap。 |
+| **E6** | `CAP_OPP_FLOW_IDENTIFIABILITY` 实验已执行并登记 | 建带来源/许可/版本/哈希的对手区间库，校准追踪器并对消费者做开关消融 | `opponent_intervals` 更新规则 + 标定报告 + threshold/shift 配对结果 | tracker 覆盖率/宽度/p99 通过；消费者只有在每类对手均有 reward 增益、无 margin 回退且无负配对时才上线，否则保留观测并默认关闭 |
+| **E7** | E5 且 E6 | 接 L3 市场否定/共享份额/滴卖/清算倒推 | L3 分支开关 + 预注册对照 | 四条红线全过；T6 三类全绿；相对 E5 冻结基线竞争回归不劣化；未达成则冻结简化 L3（§14） |
+
+每层同时做广度搜索；无人过上一层先 widen 不 deepen。任一层退出判据未达成时，回退动作由 §14 指定，**不得**降低判据。
+
+## 11. 运维最小集
+
+- 根目录 `AGENTS.md`（≤200 行稳定 bootstrap）：仓库地图、接管读取顺序、文档 ownership、不可违反条款、六命令和记录规则；不得写入任何时点状态。当前事实只从代码、`RESEARCH.md`、`SUBMISSIONS.md` 和经审计 catalog 获取。
+- `SUBMISSIONS.md` 台账：date / kaggle id / tag / git+config+caps+env / pool hash / 摘要 / 本地指标 / **已知回归** / 线上状态。
+- tag 约定：实际上传使用 `sub/YYYY-MM-DD-<slug>-<submission-id>`，冻结基线使用 `baseline/<name>`。challenger 的规范包哈希和固定 probe 行为指纹必须均不同于既有 artifact；只有 latest-two 已丢失冻结 incumbent 时，才允许从对应 submission tag 精确重建并执行 `incumbent_restore`。禁止按每日槽位轮换重提旧 tag。
+- `SUBMIT_CHECKLIST`：BUILD_ID 打印 / `TESTING.md` 提交强制集通过 / 边界扫描通过 / 720 满 / 0 Error / 终局可清算 / 已知回归已记录。
+- 不可变竞赛事实仅一行备注（Join 09-23 前 / Submit 09-30）；**不写开发排期**。
+
+### 11.1 离线机器学习资产契约
+
+机器学习是离线研究能力，不是新的在线框架。首批允许的任务为 terminal/option value、
+option ranking、对手供给区间和潜在 archetype/phase；直接从 replay 模仿原始动作不得宣称获得
+反事实价值。数据、训练器和模型导出均位于 `tools/` 或 `src/agent/experiments/`，只有通过独立
+闭环门禁的最小 consumer 才能进入 `src/agent/`。
+
+每个数据集 manifest 必须记录：engine 版本与哈希、状态生成器、对手、seed/episode/day/seat、
+特征 schema、`ONLINE_OBSERVABLE`/`PRIVILEGED_TEACHER_ONLY` 标记、label provenance、split group、
+生成代码 commit 与内容哈希。相同 episode 的相邻状态必须位于同一 split；replay 按采集时间做
+walk-forward，engine rollout 按 seed、生成器和对手分组，禁止逐行随机切分造成泄漏。
+
+训练基线顺序为多数表/常量预测器 -> CART/规则树 -> GBDT -> 小型 MLP；EM/HMM 仅用于潜变量
+估计。晋级比较使用独立 split 的 rank correlation、option regret、校准、OOD fallback 和闭环
+paired improvement，不能只看 accuracy、fidelity 或 loss。模型选择完成前 holdout 保持封印；
+超参数、early stop、树深和 cluster 数属于训练选择，必须只消费 train/validation。
+
+提交内模型必须导出为有 schema 版本和内容哈希的纯 Python 小树、查表或固定参数，不依赖
+sklearn/LightGBM/PyTorch，不在线训练、不访问网络/磁盘。consumer 默认 OFF，遇到缺失特征、
+未知 category、低置信度、schema/hash 不匹配或预算不足时回退 production。BUILD_ID 必须覆盖模型
+artifact；`package.py` 必须校验大小、导入边界和无 dev-only 依赖。
+
+ML readiness 分四级：`DATA_ONLY`（数据可复现）-> `MODEL_VALIDATED`（独立 ranking/regret 有效）
+-> `CLOSED_LOOP_PASS`（consumer 配对门禁通过）-> `PRODUCTION_READY`（性能、包与安全全过）。
+EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDATED`，不得跳级。
+
+## 12. 显式"不做"清单
+
+1. 不建 API / 文档站 / dashboard。
+2. 不做多环境（dev/staging/prod）配置体系。
+3. 不建线上告警 / 遥测回传系统（禁 egress，单人无需；本地 profiling 指标 `budget.json` 保留）。
+4. 不做灾备 / 异地备份（git + 本地即可）。
+5. 不做 CVE / 依赖审计流水线（依赖极少且随包冻结）。
+6. 不用 GitFlow（trunk + tag 足够）。
+7. 不配 CI 自动提交 / 自动部署 Kaggle。
+8. 不引入 Docker / 容器化（提交即 tar.gz）。
+9. 不实现在线搜索框架 / 在线笛卡尔积（archetypes 固定流程）。
+10. 不手写毫秒常数（预算来自 budget.json profiling）。
+11. v1 不引入完整 POSG MCTS / 端到端深度 RL（仅离线研究，附录 D）。
+12. 不为线上热路径预计算全库存域价格前缀和（改用解析式/分段积分，§3）。
+
+## 13. 四条红线（任何提交前必查）
+
+1. **无 unresolved 机制折成无条件 ROI** —— 未 verified 的 CAP 不得进配额/候选网格。
+2. **无候选无来源进 `param_grid`** —— 只接受通过 `can_enter_param_grid` 的 `ledger-derived` 值；`gated` 项须 CAP verified **且账本行已按实测口径重建**。
+3. **无单一"季度收入天花板"替代多约束联立** —— 必须走 §3.6 情景可清算前沿。
+4. **submission 内零 assert / 零网络 / 零写盘** —— 违反即 Error 或违规。
+
+## 14. 范围回退序（时间不足时按依赖削减，非日历）
+
+1. L3 市场 deny（E7）→ 整章可删。
+2. 对手区间细化（E6）→ 简化为常量情景。
+3. 动物 L2a/L2b（E3–E4）→ 退回纯深品作物 ± 限量 melon。
+4. 扩地 L2c（E5）→ 退回只种 NW。
+5. 附录 D RL/PSRO/MPEC → 整章可删。
+6. P1 线上告警系统 → 可删（本地 profiling 指标保留）。
+
+## 15. 当前 Readiness
+
+| 范围 | 状态 | 当前事实/剩余项 |
+|---|---|---|
+| E0–E1 环境与机制 | ready | wheel 1.32.6 与源码哈希已 pin；核心 capability 已覆盖，版本变化时必须重验 |
+| E2 运行与封装 | ready-with-gap | 449 tests（含 4 项文档 ownership 护栏）、BOUNDARY SCAN、720 smoke 与 PACKAGE 链路通过；END-004/005 仍缺独立机制测试 |
+| E3–E5 生产 | active | 三象限 mixed-herd + Hungarian 为稳定锚；distilled-v1 线上仍未证明优于 `55475353` |
+| E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
+| E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
+| 离线 ML | contract-only | 已定义数据、训练、导出与晋级契约；尚无模型因该契约自动获得 production 授权 |
+| 研究治理 | ready | 当前问题、假设、实验协议见 `RESEARCH.md`；历史明细见 `EXPERIMENT_HISTORY.md` |
+
+提交前执行 `SUBMIT_CHECKLIST.md` 与 `TESTING.md` 的完整契约。旧 P0 清单、E5 option 施工过程、回放复盘和 P0–P11 搜索记录已原样迁入 `EXPERIMENT_HISTORY.md §15–§16`。
+
+## 16. 历史记录索引
+
+§16 已于 2026-08-14 冻结并迁移到 `EXPERIMENT_HISTORY.md`，原章节号保持不变。禁止在本文件继续追加日期型施工日志；新实验只更新 `RESEARCH.md`，只有改变实施契约时才修改 Blueprint。

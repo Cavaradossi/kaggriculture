@@ -1,0 +1,73 @@
+{
+  "comparison": {
+    "high_value_only": {
+      "control_mean": 10970.13,
+      "control_min": 0.0,
+      "mean_delta": 24667.490000000005,
+      "min_delta": 22973.0,
+      "oracle_mean": 35637.62,
+      "oracle_min": 22973.0
+    },
+    "naive_wheat": {
+      "control_mean": 41116.54,
+      "control_min": 39522.0,
+      "mean_delta": -5478.919999999998,
+      "min_delta": -16549.0,
+      "oracle_mean": 35637.62,
+      "oracle_min": 22973.0
+    },
+    "production_like": {
+      "control_mean": 25645.285,
+      "control_min": 14170.0,
+      "mean_delta": 9992.335000000003,
+      "min_delta": 8803.0,
+      "oracle_mean": 35637.62,
+      "oracle_min": 22973.0
+    }
+  },
+  "controls_surrogate": {
+    "high_value_only": {
+      "max": 28954.0,
+      "mean": 10970.13,
+      "min": 0.0,
+      "n": 200
+    },
+    "naive_wheat": {
+      "max": 42043.0,
+      "mean": 41116.54,
+      "min": 39522.0,
+      "n": 200
+    },
+    "production_like": {
+      "max": 43157.0,
+      "mean": 25645.285,
+      "min": 14170.0,
+      "n": 200
+    }
+  },
+  "id": "resource-oracle-eval-001",
+  "market_pressure_intensity": 1500.0,
+  "oracle_posture": {
+    "animals": "deferred (P3 capital lane; held at production baseline)",
+    "buy_land": 3,
+    "crops": {
+      "MELON": 15,
+      "STRAWBERRY": 25,
+      "WHEAT": 60
+    },
+    "hands": 4
+  },
+  "oracle_value_surrogate": {
+    "max": 54547.0,
+    "mean": 35637.62,
+    "min": 22973.0,
+    "n": 200
+  },
+  "scenarios": 200,
+  "schema_version": 1,
+  "verdict": {
+    "caveat": "Surrogate lumps sales and under-values crew/animal throughput; this is calibration, NOT a win-rate proof. The authoritative oracle-vs-control proof is tools/winrate_gate.py --mode file on the real kaggle environment.",
+    "decision": "SURROGATE_ONLY_NO_PROMOTION",
+    "oracle_dominates_all_controls_in_surrogate": false
+  }
+}

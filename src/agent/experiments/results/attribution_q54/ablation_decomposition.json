@@ -1,0 +1,98 @@
+{
+  "schema_version": "q54-trace-v1",
+  "causal_claim": true,
+  "causal_scope": "fixed opponent only (per Q53 6-point #1); not generalized across opponent strength",
+  "scope_limit": "Component ablation against the fixed old artifact af14b0f/55455634. Within this tested implementation, engine, seeds and opponent, crop-cap push is the only behaviorally active tested v1 sub-channel. This does not generalize the effect or leakage magnitude across opponents. The preregistered secondary run against incumbent 6ad08fe/55475353 was not run and is not represented in this file. NO promotion, NO upload.",
+  "opponent": {
+    "role": "stale_fixed_reference",
+    "submission_id": 55455634,
+    "git_commit": "af14b0f",
+    "is_incumbent": false
+  },
+  "secondary_status": "NOT_RUN",
+  "n_clusters": 64,
+  "arms": {
+    "control": {
+      "desc": "option_consumer OFF (clean baseline)",
+      "n": 128,
+      "mean_own_cash": 97882.0,
+      "mean_opp_cash": 78533.4296875,
+      "mean_own_margin": 19348.5703125
+    },
+    "v1_full": {
+      "desc": "option_consumer ON, all sub-channels (crop-cap + land + hands/execution)",
+      "n": 128,
+      "mean_own_cash": 98957.7578125,
+      "mean_opp_cash": 78852.0078125,
+      "mean_own_margin": 20105.75
+    },
+    "no_new_crop_capacity": {
+      "desc": "option_consumer ON but crop-cap push reverted to baseline (wheat 50/strawberry 34/melon 15); land + hands/execution push kept",
+      "n": 128,
+      "mean_own_cash": 97874.4609375,
+      "mean_opp_cash": 78536.5390625,
+      "mean_own_margin": 19337.921875
+    },
+    "no_new_land": {
+      "desc": "option_consumer ON but land push disabled (max_paid_land=0); crop-cap + hands/execution push kept",
+      "n": 128,
+      "mean_own_cash": 98957.7578125,
+      "mean_opp_cash": 78852.0078125,
+      "mean_own_margin": 20105.75
+    },
+    "swap_sales_strategy": {
+      "desc": "option_consumer ON (crop+land push) but extra-execution channel (target_hands=0 -> baseline hire) + all market/sell macro layers OFF; isolates 'production push, baseline sales/execution'",
+      "n": 128,
+      "mean_own_cash": 98957.7578125,
+      "mean_opp_cash": 78852.0078125,
+      "mean_own_margin": 20105.75
+    }
+  },
+  "paired_delta_vs_control": {
+    "v1_full": {
+      "own_cash": 1075.7578125,
+      "opp_cash": 318.578125,
+      "own_margin": 757.1796875
+    },
+    "no_new_crop_capacity": {
+      "own_cash": -7.5390625,
+      "opp_cash": 3.109375,
+      "own_margin": -10.6484375
+    },
+    "no_new_land": {
+      "own_cash": 1075.7578125,
+      "opp_cash": 318.578125,
+      "own_margin": 757.1796875
+    },
+    "swap_sales_strategy": {
+      "own_cash": 1075.7578125,
+      "opp_cash": 318.578125,
+      "own_margin": 757.1796875
+    }
+  },
+  "paired_delta_vs_v1_full": {
+    "control": {
+      "own_cash": -1075.7578125,
+      "opp_cash": -318.578125,
+      "own_margin": -757.1796875
+    },
+    "no_new_crop_capacity": {
+      "own_cash": -1083.296875,
+      "opp_cash": -315.46875,
+      "own_margin": -767.828125
+    },
+    "no_new_land": {
+      "own_cash": 0.0,
+      "opp_cash": 0.0,
+      "own_margin": 0.0
+    },
+    "swap_sales_strategy": {
+      "own_cash": 0.0,
+      "opp_cash": 0.0,
+      "own_margin": 0.0
+    }
+  },
+  "missing_pairs": [],
+  "missing_count": 0,
+  "component_attribution_note": "paired_delta_vs_control is the residual effect of each arm, not the disabled channel's contribution. The effect removed by an ablation is v1_full minus that arm (the negative of paired_delta_vs_v1_full as stored here). no_new_crop_capacity removes approximately the entire observed v1 effect; no_new_land and swap_sales_strategy are behaviorally inert in this fixed context."
+}

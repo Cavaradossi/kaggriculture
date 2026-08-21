@@ -1,0 +1,59 @@
+{
+  "campaign": "bb-imported-crop-lanes-001",
+  "baseline": {
+    "submission": "55475353",
+    "commit": "6ad08fe",
+    "build_id": "0.1+tce47316.07ad3a03.8b39324d.c1660af2.60e63047"
+  },
+  "candidate_sources": [
+    {
+      "name": "bb-tokenized-single-farmer-crop-v20260815-0848",
+      "source_commit": "866efe49dd9d58b2c106440d00f1654bfdd1c5de",
+      "candidate_path": "/tmp/blackbox_tokenized_single_farmer.py",
+      "train_gate": "WORSE",
+      "clusters": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8,
+      "wilson95": [0.0, 0.324],
+      "mean_cand": 11995.0,
+      "min_cand": 11554.0,
+      "crashes": 0,
+      "evidence": "replay_catalog/references/bb-tokenized-single-farmer-001-train-vs-champion.json"
+    },
+    {
+      "name": "bb-multiworker-crop-grid-v20260815-0918",
+      "source_commit": "eb0f15c6d6a5ecfda03ffbe16bd466dc0d286168",
+      "candidate_path": "/Users/minerva/Downloads/Kaggriculture_blackbox/main.py",
+      "train_gate": "WORSE",
+      "clusters": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8,
+      "wilson95": [0.0, 0.324],
+      "mean_cand": 16396.9,
+      "min_cand": 15851.0,
+      "crashes": 0,
+      "evidence": "replay_catalog/references/bb-multiworker-crop-grid-001-train-vs-champion.json"
+    },
+    {
+      "name": "bb-landrush-crop-factory-v20260815-0942",
+      "source_commit": "a769b0828e35d4f36ebc19e45babbcd8de97252b",
+      "candidate_path": "/tmp/blackbox_landrush_crop_factory.py",
+      "train_gate": "WORSE",
+      "clusters": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8,
+      "wilson95": [0.0, 0.324],
+      "mean_cand": 22950.6,
+      "min_cand": 21452.0,
+      "crashes": 0,
+      "evidence": "replay_catalog/references/bb-landrush-crop-factory-001-train-vs-champion.json"
+    }
+  ],
+  "decision": {
+    "status": "NO_SURVIVOR_FOR_IMPORTED_BLACKBOX_CROP_LANES",
+    "reason": "Three behaviorally distinct imported crop architectures all lost the paired train gate against frozen champion 55475353; none crossed the strict win-rate lower bound and none improved mean/min balance."
+  }
+}

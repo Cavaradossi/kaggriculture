@@ -1,0 +1,64 @@
+{
+  "id": "herd-feed-oracle-001",
+  "status": "REJECTED_TRAIN_GATE",
+  "decision": "reject without reading validation or holdout",
+  "train_result": "src/agent/experiments/results/herd_feed_oracle_train.json",
+  "gate": {
+    "required": {
+      "wins_gt_losses": true,
+      "mean_reward_delta_gt_0": true,
+      "min_reward_delta_gte_0": true,
+      "candidate_crashes": 0,
+      "control_crashes": 0
+    },
+    "observed": {
+      "clusters": 10,
+      "wins": 8,
+      "draws": 0,
+      "losses": 2,
+      "paired_score": 0.8,
+      "ci_low": 0.49015684672072335,
+      "ci_high": 0.9433190520193067,
+      "mean_reward_delta": 5659.75,
+      "min_reward_delta": -12838.0,
+      "candidate_crashes": 0,
+      "control_crashes": 0
+    },
+    "failed_conditions": [
+      "min_reward_delta_gte_0",
+      "strict_winrate_evidence"
+    ]
+  },
+  "negative_clusters": [
+    {
+      "cluster": "early_land2_capital-s41",
+      "games": 2,
+      "margin_delta_sum": -7706.0,
+      "outcome": 0.0
+    },
+    {
+      "cluster": "melon_pressure_probe-s40",
+      "games": 2,
+      "margin_delta_sum": -3856.0,
+      "outcome": 0.0
+    }
+  ],
+  "worst_reward_row": {
+    "opponent": "early_land2_capital",
+    "seed": 41,
+    "candidate_first": false,
+    "candidate_reward": 63850.0,
+    "control_reward": 76688.0,
+    "reward_delta": -12838.0,
+    "candidate_margin": 22965.0,
+    "control_margin": 26756.0
+  },
+  "sealed": {
+    "validation": "unread",
+    "holdout": "unread"
+  },
+  "production": {
+    "strategy_json_layer": "herd_feed_oracle=false",
+    "upload_authorized": false
+  }
+}

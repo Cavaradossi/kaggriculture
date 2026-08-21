@@ -1,0 +1,25 @@
+{
+  "id": "top-tier-diagnostics-001",
+  "status": "FOUNDATION_COMPLETE",
+  "production_defaults_changed": false,
+  "artifact": {
+    "path": "replay_catalog/references/top-tier-diagnostics-001.json",
+    "schema_version": 1,
+    "source_manifest": "replay_catalog/references/top-live.json",
+    "raw_replay_root": "replay/reference/top-live/episodes",
+    "sequences": 10,
+    "labels": 3840,
+    "max_day_inclusive": 15,
+    "forecast_windows_turns": [6, 12, 24],
+    "products": ["MELON", "STRAWBERRY", "WOOL", "MILK", "WHEAT", "FERTILIZER"],
+    "mature_reachable_units": "self/opponent visible mature crop units by 6/12/24-turn transport window"
+  },
+  "verification": {
+    "focused_tests": "tests/t0_contract/test_top_tier_diagnostics.py and tests/t0_contract/test_phase_profile.py passed",
+    "boundary_scan": "BOUNDARY SCAN OK"
+  },
+  "decision": {
+    "action": "keep as P1 data foundation",
+    "reason": "The suite produces reproducible top-tier forecast labels without changing agent behavior. It should be used before any future supply-aware macro strategy candidate."
+  }
+}

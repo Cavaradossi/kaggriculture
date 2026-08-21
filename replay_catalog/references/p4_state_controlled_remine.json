@@ -1,0 +1,151 @@
+{
+  "captured_at_note": "P4 state-controlled re-mine: feed winner obs to our agent",
+  "cap_per_divergence": 150,
+  "per_divergence": [
+    {
+      "state": {
+        "day_bucket": 0,
+        "quads": 1,
+        "herd": 1,
+        "crops": 0,
+        "cash": 0,
+        "crew": 0
+      },
+      "top_consensus": [
+        "CARE"
+      ],
+      "our_self_trace_intent": [
+        "PASS"
+      ],
+      "n_matched": 150,
+      "n_collapse": 3,
+      "n_persist": 147,
+      "collapse_rate": 0.02,
+      "median_micro_animals_at_state": 5,
+      "verdict": "PERSIST"
+    },
+    {
+      "state": {
+        "day_bucket": 1,
+        "quads": 1,
+        "herd": 1,
+        "crops": 0,
+        "cash": 0,
+        "crew": 0
+      },
+      "top_consensus": [
+        "BUY_PRODUCT",
+        "WHEAT"
+      ],
+      "our_self_trace_intent": [
+        "COLLECT_FERTILIZER"
+      ],
+      "n_matched": 150,
+      "n_collapse": 0,
+      "n_persist": 150,
+      "collapse_rate": 0.0,
+      "median_micro_animals_at_state": 5,
+      "verdict": "PERSIST"
+    },
+    {
+      "state": {
+        "day_bucket": 0,
+        "quads": 1,
+        "herd": 0,
+        "crops": 0,
+        "cash": 0,
+        "crew": 1
+      },
+      "top_consensus": [
+        "PLANT",
+        "WHEAT"
+      ],
+      "our_self_trace_intent": [
+        "PASS"
+      ],
+      "n_matched": 150,
+      "n_collapse": 9,
+      "n_persist": 141,
+      "collapse_rate": 0.06,
+      "median_micro_animals_at_state": 3,
+      "verdict": "PERSIST"
+    },
+    {
+      "state": {
+        "day_bucket": 5,
+        "quads": 3,
+        "herd": 3,
+        "crops": 3,
+        "cash": 2,
+        "crew": 3
+      },
+      "top_consensus": [
+        "HARVEST"
+      ],
+      "our_self_trace_intent": [
+        "SELL",
+        "FERTILIZER"
+      ],
+      "n_matched": 42,
+      "n_collapse": 0,
+      "n_persist": 42,
+      "collapse_rate": 0.0,
+      "median_micro_animals_at_state": 14,
+      "verdict": "PERSIST"
+    },
+    {
+      "state": {
+        "day_bucket": 3,
+        "quads": 3,
+        "herd": 3,
+        "crops": 2,
+        "cash": 1,
+        "crew": 3
+      },
+      "top_consensus": [
+        "BUY_SEED",
+        "WHEAT"
+      ],
+      "our_self_trace_intent": [
+        "PLANT",
+        "STRAWBERRY"
+      ],
+      "n_matched": 26,
+      "n_collapse": 0,
+      "n_persist": 26,
+      "collapse_rate": 0.0,
+      "median_micro_animals_at_state": 14,
+      "verdict": "PERSIST"
+    },
+    {
+      "state": {
+        "day_bucket": 2,
+        "quads": 2,
+        "herd": 2,
+        "crops": 1,
+        "cash": 0,
+        "crew": 2
+      },
+      "top_consensus": [
+        "WATER"
+      ],
+      "our_self_trace_intent": [
+        "PLANT",
+        "MELON"
+      ],
+      "n_matched": 25,
+      "n_collapse": 1,
+      "n_persist": 24,
+      "collapse_rate": 0.04,
+      "median_micro_animals_at_state": 10,
+      "verdict": "PERSIST"
+    }
+  ],
+  "summary": {
+    "total_divergences": 6,
+    "with_matching_obs": 6,
+    "collapse": 0,
+    "persist": 6,
+    "no_matching_obs": 0
+  }
+}

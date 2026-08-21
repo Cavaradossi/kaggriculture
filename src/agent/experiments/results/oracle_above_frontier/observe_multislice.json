@@ -1,0 +1,5264 @@
+{
+  "kind": "observe_multi_slice",
+  "warning": "descriptive slices only; not causal; not teacher labels",
+  "captured_at": "2026-08-19T01:21:25.613899+00:00",
+  "teams": [
+    {
+      "rank": 1,
+      "team_name": "tetsuya",
+      "leaderboard_score": 3127.5,
+      "summary": {
+        "n": 8,
+        "wins": 8,
+        "losses": 0,
+        "median_land2_day": 7.0,
+        "median_land2_cash": 2127.0,
+        "median_land3_day": 9.5,
+        "median_first_sell_day": 0.0,
+        "median_concentrated_sell_day": 13.0,
+        "median_hire_orders": 312.0,
+        "median_day6_hands": 0.0,
+        "median_day6_herd": 8.0,
+        "median_day6_crop_tiles": 13.0,
+        "median_day6_cash": 831.0,
+        "median_day12_hands": 0.0,
+        "median_day12_herd": 13.5,
+        "median_day12_crop_tiles": 57.5,
+        "mean_sell_qty_by_product": {
+          "CARROT": 38.125,
+          "EGG": 36.125,
+          "FERTILIZER": 265.625,
+          "MELON": 71.25,
+          "MILK": 199.0,
+          "STRAWBERRY": 213.25,
+          "WHEAT": 372.875,
+          "WOOL": 185.875
+        },
+        "mean_buy_seed_by_crop": {
+          "CARROT": 13.25,
+          "MELON": 11.875,
+          "STRAWBERRY": 31.5,
+          "WHEAT": 151.375
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": 94355264,
+          "win": true,
+          "our_reward": 67547.0,
+          "opp_reward": 58028.0,
+          "land2_day": 7,
+          "land2_cash": 2007.0,
+          "land3_day": 10,
+          "land3_cash": 1553.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 9,
+          "hire_orders": 319,
+          "sell_by_product": {
+            "WHEAT": 419,
+            "FERTILIZER": 296,
+            "WOOL": 260,
+            "MILK": 165,
+            "CARROT": 81,
+            "STRAWBERRY": 159,
+            "MELON": 48
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 187,
+            "STRAWBERRY": 24,
+            "MELON": 8,
+            "CARROT": 27
+          },
+          "buy_animal": {
+            "COW": 5,
+            "SHEEP": 10
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "YARN_STORE": 6,
+            "FARMERS_MARKET": 9,
+            "BAKERY": 12,
+            "SMOOTHIE_SHOP": 15,
+            "PIZZA_SHOP": 18
+          },
+          "day6": {
+            "cash": 790.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 8,
+              "MELON": 5
+            },
+            "herd": 8,
+            "crop_tiles": 13
+          },
+          "day12": {
+            "cash": 3365.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 24,
+              "MELON": 8,
+              "WHEAT": 9,
+              "CARROT": 16
+            },
+            "herd": 15,
+            "crop_tiles": 57
+          }
+        },
+        {
+          "episode_id": 94355263,
+          "win": true,
+          "our_reward": 79869.0,
+          "opp_reward": 74542.0,
+          "land2_day": 7,
+          "land2_cash": 2127.0,
+          "land3_day": 10,
+          "land3_cash": 343.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 13,
+          "hire_orders": 312,
+          "sell_by_product": {
+            "WHEAT": 338,
+            "FERTILIZER": 255,
+            "WOOL": 163,
+            "MILK": 218,
+            "STRAWBERRY": 260,
+            "MELON": 72,
+            "EGG": 31
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 132,
+            "STRAWBERRY": 39,
+            "MELON": 12
+          },
+          "buy_animal": {
+            "COW": 8,
+            "SHEEP": 6,
+            "GOOSE": 1
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "FARMERS_MARKET": 6,
+            "ICE_CREAM_SHOP": 9,
+            "PIZZA_SHOP": 12,
+            "BAKERY": 15,
+            "YARN_STORE": 21,
+            "PET_CAFE": 24
+          },
+          "day6": {
+            "cash": 831.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 6,
+              "MELON": 7
+            },
+            "herd": 8,
+            "crop_tiles": 13
+          },
+          "day12": {
+            "cash": 1889.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 39,
+              "MELON": 12,
+              "WHEAT": 7
+            },
+            "herd": 13,
+            "crop_tiles": 58
+          }
+        },
+        {
+          "episode_id": 94345389,
+          "win": true,
+          "our_reward": 55330.0,
+          "opp_reward": 50388.0,
+          "land2_day": 7,
+          "land2_cash": 2096.0,
+          "land3_day": 10,
+          "land3_cash": 424.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 13,
+          "hire_orders": 312,
+          "sell_by_product": {
+            "WHEAT": 452,
+            "FERTILIZER": 231,
+            "WOOL": 159,
+            "MILK": 191,
+            "STRAWBERRY": 234,
+            "MELON": 48,
+            "CARROT": 24,
+            "EGG": 86
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 164,
+            "STRAWBERRY": 32,
+            "MELON": 8,
+            "CARROT": 8
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 6,
+            "GOOSE": 3
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "FARMERS_MARKET": 6,
+            "BAKERY": 9,
+            "PIZZA_SHOP": 12,
+            "BRUNCH_SPOT": 18,
+            "YARN_STORE": 21
+          },
+          "day6": {
+            "cash": 790.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 8,
+              "MELON": 5
+            },
+            "herd": 8,
+            "crop_tiles": 13
+          },
+          "day12": {
+            "cash": 2194.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 32,
+              "MELON": 8,
+              "WHEAT": 9,
+              "CARROT": 8
+            },
+            "herd": 13,
+            "crop_tiles": 57
+          }
+        },
+        {
+          "episode_id": 94345388,
+          "win": true,
+          "our_reward": 68485.0,
+          "opp_reward": 64742.0,
+          "land2_day": 7,
+          "land2_cash": 2127.0,
+          "land3_day": 10,
+          "land3_cash": 619.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 13,
+          "hire_orders": 310,
+          "sell_by_product": {
+            "WHEAT": 390,
+            "FERTILIZER": 270,
+            "WOOL": 209,
+            "MILK": 192,
+            "STRAWBERRY": 196,
+            "MELON": 90
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 160,
+            "STRAWBERRY": 30,
+            "MELON": 15
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 9
+          },
+          "shops_first_day": {
+            "FARMERS_MARKET": 3,
+            "BAKERY": 6,
+            "YARN_STORE": 9,
+            "PIZZA_SHOP": 12,
+            "ICE_CREAM_SHOP": 15,
+            "SMOOTHIE_SHOP": 21,
+            "BRUNCH_SPOT": 24
+          },
+          "day6": {
+            "cash": 831.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 6,
+              "MELON": 7
+            },
+            "herd": 8,
+            "crop_tiles": 13
+          },
+          "day12": {
+            "cash": 1924.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 30,
+              "MELON": 15,
+              "WHEAT": 13
+            },
+            "herd": 14,
+            "crop_tiles": 58
+          }
+        },
+        {
+          "episode_id": 94335819,
+          "win": true,
+          "our_reward": 83404.0,
+          "opp_reward": 61377.0,
+          "land2_day": 7,
+          "land2_cash": 2133.0,
+          "land3_day": 9,
+          "land3_cash": 429.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 13,
+          "hire_orders": 315,
+          "sell_by_product": {
+            "WHEAT": 407,
+            "FERTILIZER": 278,
+            "WOOL": 197,
+            "MILK": 192,
+            "STRAWBERRY": 201,
+            "MELON": 90,
+            "EGG": 35
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 162,
+            "STRAWBERRY": 30,
+            "MELON": 15
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 8,
+            "GOOSE": 1
+          },
+          "shops_first_day": {
+            "BAKERY": 3,
+            "SMOOTHIE_SHOP": 6,
+            "PET_CAFE": 9,
+            "YARN_STORE": 12,
+            "PIZZA_SHOP": 18
+          },
+          "day6": {
+            "cash": 831.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 6,
+              "MELON": 7
+            },
+            "herd": 8,
+            "crop_tiles": 13
+          },
+          "day12": {
+            "cash": 2998.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 28,
+              "MELON": 11,
+              "WHEAT": 17
+            },
+            "herd": 13,
+            "crop_tiles": 56
+          }
+        },
+        {
+          "episode_id": 94335818,
+          "win": true,
+          "our_reward": 73532.0,
+          "opp_reward": 64613.0,
+          "land2_day": 7,
+          "land2_cash": 2127.0,
+          "land3_day": 9,
+          "land3_cash": 307.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 13,
+          "hire_orders": 315,
+          "sell_by_product": {
+            "WHEAT": 456,
+            "FERTILIZER": 258,
+            "WOOL": 99,
+            "MILK": 308,
+            "STRAWBERRY": 199,
+            "MELON": 66
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 179,
+            "STRAWBERRY": 28,
+            "MELON": 11
+          },
+          "buy_animal": {
+            "COW": 12,
+            "SHEEP": 3
+          },
+          "shops_first_day": {
+            "BAKERY": 3,
+            "PIZZA_SHOP": 6,
+            "ICE_CREAM_SHOP": 9,
+            "BRUNCH_SPOT": 15,
+            "FARMERS_MARKET": 18,
+            "PET_CAFE": 21,
+            "YARN_STORE": 24
+          },
+          "day6": {
+            "cash": 831.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 6,
+              "MELON": 7
+            },
+            "herd": 8,
+            "crop_tiles": 13
+          },
+          "day12": {
+            "cash": 2821.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 28,
+              "MELON": 11,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 56
+          }
+        },
+        {
+          "episode_id": 94324506,
+          "win": true,
+          "our_reward": 134809.0,
+          "opp_reward": 128686.0,
+          "land2_day": 7,
+          "land2_cash": 2158.0,
+          "land3_day": 9,
+          "land3_cash": 220.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 13,
+          "hire_orders": 311,
+          "sell_by_product": {
+            "WHEAT": 289,
+            "FERTILIZER": 228,
+            "WOOL": 246,
+            "MILK": 134,
+            "STRAWBERRY": 292,
+            "EGG": 39,
+            "MELON": 90
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 123,
+            "STRAWBERRY": 40,
+            "MELON": 15
+          },
+          "buy_animal": {
+            "COW": 4,
+            "SHEEP": 10,
+            "GOOSE": 1
+          },
+          "shops_first_day": {
+            "YARN_STORE": 3,
+            "FARMERS_MARKET": 6,
+            "SMOOTHIE_SHOP": 9,
+            "ICE_CREAM_SHOP": 21
+          },
+          "day6": {
+            "cash": 825.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 14
+            },
+            "herd": 7,
+            "crop_tiles": 18
+          },
+          "day12": {
+            "cash": 2791.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 40,
+              "MELON": 15,
+              "WHEAT": 3
+            },
+            "herd": 13,
+            "crop_tiles": 58
+          }
+        },
+        {
+          "episode_id": 94324507,
+          "win": true,
+          "our_reward": 68737.0,
+          "opp_reward": 41889.0,
+          "land2_day": 7,
+          "land2_cash": 1915.0,
+          "land3_day": 9,
+          "land3_cash": 318.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 311,
+          "sell_by_product": {
+            "WHEAT": 232,
+            "FERTILIZER": 309,
+            "WOOL": 154,
+            "MILK": 192,
+            "EGG": 98,
+            "STRAWBERRY": 165,
+            "CARROT": 200,
+            "MELON": 66
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 104,
+            "STRAWBERRY": 29,
+            "MELON": 11,
+            "CARROT": 71
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 6,
+            "GOOSE": 3
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "BAKERY": 6,
+            "FARMERS_MARKET": 12,
+            "BRUNCH_SPOT": 18,
+            "YARN_STORE": 21
+          },
+          "day6": {
+            "cash": 840.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 6,
+              "MELON": 7
+            },
+            "herd": 8,
+            "crop_tiles": 13
+          },
+          "day12": {
+            "cash": 2148.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 29,
+              "MELON": 11,
+              "WHEAT": 10,
+              "CARROT": 8
+            },
+            "herd": 14,
+            "crop_tiles": 58
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "team_name": "カワシギ",
+      "leaderboard_score": 3127.1,
+      "summary": {
+        "n": 8,
+        "wins": 0,
+        "losses": 8,
+        "median_land2_day": 6.0,
+        "median_land2_cash": 297.0,
+        "median_land3_day": 11.0,
+        "median_first_sell_day": 0.0,
+        "median_concentrated_sell_day": 10.0,
+        "median_hire_orders": 277.0,
+        "median_day6_hands": 0.0,
+        "median_day6_herd": 6.0,
+        "median_day6_crop_tiles": 19.0,
+        "median_day6_cash": 106.0,
+        "median_day12_hands": 0.0,
+        "median_day12_herd": 14.0,
+        "median_day12_crop_tiles": 55.0,
+        "mean_sell_qty_by_product": {
+          "CARROT": 13.875,
+          "FERTILIZER": 1911.125,
+          "MELON": 120.0,
+          "MILK": 201.375,
+          "STRAWBERRY": 238.25,
+          "WHEAT": 1376.125,
+          "WOOL": 159.5
+        },
+        "mean_buy_seed_by_crop": {
+          "CARROT": 14.125,
+          "MELON": 20.0,
+          "STRAWBERRY": 34.0,
+          "WHEAT": 145.75
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": 94355264,
+          "win": false,
+          "our_reward": 58028.0,
+          "opp_reward": 67547.0,
+          "land2_day": 6,
+          "land2_cash": 296.0,
+          "land3_day": 11,
+          "land3_cash": 14450.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1758,
+            "FERTILIZER": 1664,
+            "WOOL": 251,
+            "MILK": 145,
+            "MELON": 120,
+            "STRAWBERRY": 240,
+            "CARROT": 5
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 160,
+            "MELON": 20,
+            "CARROT": 12,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "YARN_STORE": 6,
+            "FARMERS_MARKET": 9,
+            "BAKERY": 12,
+            "SMOOTHIE_SHOP": 15,
+            "PIZZA_SHOP": 18
+          },
+          "day6": {
+            "cash": 87.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 13633.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 31,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 56
+          }
+        },
+        {
+          "episode_id": 94355263,
+          "win": false,
+          "our_reward": 74542.0,
+          "opp_reward": 79869.0,
+          "land2_day": 6,
+          "land2_cash": 297.0,
+          "land3_day": 11,
+          "land3_cash": 14746.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1235,
+            "FERTILIZER": 2009,
+            "WOOL": 103,
+            "MILK": 224,
+            "MELON": 120,
+            "STRAWBERRY": 239,
+            "CARROT": 19
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 146,
+            "MELON": 20,
+            "CARROT": 16,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "FARMERS_MARKET": 6,
+            "ICE_CREAM_SHOP": 9,
+            "PIZZA_SHOP": 12,
+            "BAKERY": 15,
+            "YARN_STORE": 21,
+            "PET_CAFE": 24
+          },
+          "day6": {
+            "cash": 106.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 13643.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 30,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 55
+          }
+        },
+        {
+          "episode_id": 94345389,
+          "win": false,
+          "our_reward": 50388.0,
+          "opp_reward": 55330.0,
+          "land2_day": 6,
+          "land2_cash": 278.0,
+          "land3_day": 11,
+          "land3_cash": 12899.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1403,
+            "FERTILIZER": 2260,
+            "WOOL": 138,
+            "MILK": 185,
+            "MELON": 120,
+            "STRAWBERRY": 239,
+            "CARROT": 12
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 143,
+            "MELON": 20,
+            "CARROT": 15,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "FARMERS_MARKET": 6,
+            "BAKERY": 9,
+            "PIZZA_SHOP": 12,
+            "BRUNCH_SPOT": 18,
+            "YARN_STORE": 21
+          },
+          "day6": {
+            "cash": 87.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 13383.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 29,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94345388,
+          "win": false,
+          "our_reward": 64742.0,
+          "opp_reward": 68485.0,
+          "land2_day": 6,
+          "land2_cash": 297.0,
+          "land3_day": 11,
+          "land3_cash": 14312.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1093,
+            "FERTILIZER": 1665,
+            "WOOL": 197,
+            "MILK": 159,
+            "MELON": 120,
+            "STRAWBERRY": 255,
+            "CARROT": 12
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 131,
+            "MELON": 20,
+            "CARROT": 12,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 8
+          },
+          "shops_first_day": {
+            "FARMERS_MARKET": 3,
+            "BAKERY": 6,
+            "YARN_STORE": 9,
+            "PIZZA_SHOP": 12,
+            "ICE_CREAM_SHOP": 15,
+            "SMOOTHIE_SHOP": 21,
+            "BRUNCH_SPOT": 24
+          },
+          "day6": {
+            "cash": 106.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 13259.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 32,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 57
+          }
+        },
+        {
+          "episode_id": 94335819,
+          "win": false,
+          "our_reward": 61377.0,
+          "opp_reward": 83404.0,
+          "land2_day": 6,
+          "land2_cash": 297.0,
+          "land3_day": 11,
+          "land3_cash": 15330.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1341,
+            "FERTILIZER": 2075,
+            "WOOL": 120,
+            "MILK": 223,
+            "MELON": 120,
+            "STRAWBERRY": 246,
+            "CARROT": 22
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 142,
+            "MELON": 20,
+            "CARROT": 16,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BAKERY": 3,
+            "SMOOTHIE_SHOP": 6,
+            "PET_CAFE": 9,
+            "YARN_STORE": 12,
+            "PIZZA_SHOP": 18
+          },
+          "day6": {
+            "cash": 106.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 14243.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 30,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 55
+          }
+        },
+        {
+          "episode_id": 94335818,
+          "win": false,
+          "our_reward": 64613.0,
+          "opp_reward": 73532.0,
+          "land2_day": 6,
+          "land2_cash": 297.0,
+          "land3_day": 11,
+          "land3_cash": 15380.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1310,
+            "FERTILIZER": 1904,
+            "WOOL": 98,
+            "MILK": 249,
+            "MELON": 120,
+            "STRAWBERRY": 230,
+            "CARROT": 16
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 145,
+            "MELON": 20,
+            "CARROT": 15,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BAKERY": 3,
+            "PIZZA_SHOP": 6,
+            "ICE_CREAM_SHOP": 9,
+            "BRUNCH_SPOT": 15,
+            "FARMERS_MARKET": 18,
+            "PET_CAFE": 21,
+            "YARN_STORE": 24
+          },
+          "day6": {
+            "cash": 106.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 14266.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 30,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 55
+          }
+        },
+        {
+          "episode_id": 94324506,
+          "win": false,
+          "our_reward": 128686.0,
+          "opp_reward": 134809.0,
+          "land2_day": 6,
+          "land2_cash": 311.0,
+          "land3_day": 11,
+          "land3_cash": 15335.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1537,
+            "FERTILIZER": 1706,
+            "WOOL": 269,
+            "MILK": 189,
+            "MELON": 120,
+            "STRAWBERRY": 220,
+            "CARROT": 6
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 151,
+            "MELON": 20,
+            "CARROT": 11,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "shops_first_day": {
+            "YARN_STORE": 3,
+            "FARMERS_MARKET": 6,
+            "SMOOTHIE_SHOP": 9,
+            "ICE_CREAM_SHOP": 21
+          },
+          "day6": {
+            "cash": 90.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 14283.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 26,
+              "WHEAT": 18,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94310456,
+          "win": false,
+          "our_reward": 80468.0,
+          "opp_reward": 90118.0,
+          "land2_day": 6,
+          "land2_cash": 297.0,
+          "land3_day": 11,
+          "land3_cash": 15658.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1332,
+            "FERTILIZER": 2006,
+            "WOOL": 100,
+            "MILK": 237,
+            "MELON": 120,
+            "STRAWBERRY": 237,
+            "CARROT": 19
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 148,
+            "MELON": 20,
+            "CARROT": 16,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "ICE_CREAM_SHOP": 3,
+            "BRUNCH_SPOT": 6,
+            "SMOOTHIE_SHOP": 9,
+            "PET_CAFE": 12,
+            "BAKERY": 15,
+            "PIZZA_SHOP": 18
+          },
+          "day6": {
+            "cash": 106.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 14560.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 30,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 55
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "team_name": "peikopon",
+      "leaderboard_score": 3000.4,
+      "summary": {
+        "n": 8,
+        "wins": 6,
+        "losses": 2,
+        "median_land2_day": 6.0,
+        "median_land2_cash": 251.0,
+        "median_land3_day": 11.0,
+        "median_first_sell_day": 0.0,
+        "median_concentrated_sell_day": 10.0,
+        "median_hire_orders": 277.0,
+        "median_day6_hands": 0.0,
+        "median_day6_herd": 6.0,
+        "median_day6_crop_tiles": 19.0,
+        "median_day6_cash": 151.5,
+        "median_day12_hands": 0.0,
+        "median_day12_herd": 14.0,
+        "median_day12_crop_tiles": 52.0,
+        "mean_sell_qty_by_product": {
+          "CARROT": 42.875,
+          "FERTILIZER": 2076.25,
+          "MELON": 108.0,
+          "MILK": 286.5,
+          "STRAWBERRY": 260.875,
+          "WHEAT": 1039.375,
+          "WOOL": 158.5
+        },
+        "mean_buy_seed_by_crop": {
+          "CARROT": 16.875,
+          "MELON": 18.0,
+          "STRAWBERRY": 35.875,
+          "WHEAT": 118.5
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": 94356994,
+          "win": true,
+          "our_reward": 124520.0,
+          "opp_reward": 104865.0,
+          "land2_day": 6,
+          "land2_cash": 167.0,
+          "land3_day": 11,
+          "land3_cash": 14728.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1144,
+            "FERTILIZER": 1872,
+            "WOOL": 131,
+            "MILK": 328,
+            "MELON": 120,
+            "STRAWBERRY": 259,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 127,
+            "MELON": 20,
+            "CARROT": 6,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PIZZA_SHOP": 3,
+            "SMOOTHIE_SHOP": 9,
+            "YARN_STORE": 12,
+            "ICE_CREAM_SHOP": 18
+          },
+          "day6": {
+            "cash": 40.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 14582.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 27,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94347253,
+          "win": true,
+          "our_reward": 67725.0,
+          "opp_reward": 67673.0,
+          "land2_day": 6,
+          "land2_cash": 653.0,
+          "land3_day": 11,
+          "land3_cash": 11296.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 278,
+          "sell_by_product": {
+            "WHEAT": 677,
+            "FERTILIZER": 2750,
+            "WOOL": 178,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 275,
+            "CARROT": 10
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 123,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 5
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BAKERY": 3,
+            "FARMERS_MARKET": 6,
+            "PIZZA_SHOP": 9,
+            "ICE_CREAM_SHOP": 12,
+            "SMOOTHIE_SHOP": 18,
+            "BRUNCH_SPOT": 21
+          },
+          "day6": {
+            "cash": 306.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11149.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94338450,
+          "win": false,
+          "our_reward": 78412.0,
+          "opp_reward": 97634.0,
+          "land2_day": 6,
+          "land2_cash": 249.0,
+          "land3_day": 11,
+          "land3_cash": 12028.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 9,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1034,
+            "FERTILIZER": 1833,
+            "WOOL": 128,
+            "MILK": 312,
+            "MELON": 120,
+            "STRAWBERRY": 254,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 127,
+            "MELON": 20,
+            "CARROT": 6,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "YARN_STORE": 6,
+            "PIZZA_SHOP": 9,
+            "SMOOTHIE_SHOP": 12,
+            "BAKERY": 21
+          },
+          "day6": {
+            "cash": 247.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11905.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 27,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94327977,
+          "win": true,
+          "our_reward": 47123.0,
+          "opp_reward": 47008.0,
+          "land2_day": 6,
+          "land2_cash": 228.0,
+          "land3_day": 11,
+          "land3_cash": 11422.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 9,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1034,
+            "FERTILIZER": 1833,
+            "WOOL": 128,
+            "MILK": 304,
+            "MELON": 120,
+            "STRAWBERRY": 254,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 127,
+            "MELON": 20,
+            "CARROT": 6,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "BAKERY": 6,
+            "PIZZA_SHOP": 12,
+            "YARN_STORE": 15,
+            "PET_CAFE": 18,
+            "ICE_CREAM_SHOP": 24
+          },
+          "day6": {
+            "cash": 247.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11283.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 27,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94314731,
+          "win": true,
+          "our_reward": 109619.0,
+          "opp_reward": 107674.0,
+          "land2_day": 6,
+          "land2_cash": 223.0,
+          "land3_day": 11,
+          "land3_cash": 12900.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1143,
+            "FERTILIZER": 1872,
+            "WOOL": 134,
+            "MILK": 322,
+            "MELON": 120,
+            "STRAWBERRY": 260,
+            "CARROT": 95
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 107,
+            "MELON": 20,
+            "CARROT": 33,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PIZZA_SHOP": 3,
+            "SMOOTHIE_SHOP": 6,
+            "PET_CAFE": 9,
+            "FARMERS_MARKET": 15
+          },
+          "day6": {
+            "cash": 56.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 12789.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 27,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94298013,
+          "win": true,
+          "our_reward": 79230.0,
+          "opp_reward": 74040.0,
+          "land2_day": 6,
+          "land2_cash": 349.0,
+          "land3_day": 11,
+          "land3_cash": 12310.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 278,
+          "sell_by_product": {
+            "WHEAT": 1465,
+            "FERTILIZER": 1828,
+            "WOOL": 271,
+            "MILK": 189,
+            "MELON": 120,
+            "STRAWBERRY": 250,
+            "CARROT": 67
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 115,
+            "MELON": 20,
+            "CARROT": 27,
+            "STRAWBERRY": 33
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "shops_first_day": {
+            "YARN_STORE": 3,
+            "PET_CAFE": 6,
+            "BAKERY": 9,
+            "FARMERS_MARKET": 12,
+            "SMOOTHIE_SHOP": 21
+          },
+          "day6": {
+            "cash": 41.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 12169.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 30,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 55
+          }
+        },
+        {
+          "episode_id": 94260897,
+          "win": false,
+          "our_reward": 62696.0,
+          "opp_reward": 88272.0,
+          "land2_day": 6,
+          "land2_cash": 253.0,
+          "land3_day": 11,
+          "land3_cash": 13123.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1143,
+            "FERTILIZER": 1872,
+            "WOOL": 120,
+            "MILK": 279,
+            "MELON": 120,
+            "STRAWBERRY": 260,
+            "CARROT": 91
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 107,
+            "MELON": 20,
+            "CARROT": 33,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "FARMERS_MARKET": 3,
+            "PET_CAFE": 6,
+            "YARN_STORE": 12,
+            "BAKERY": 15
+          },
+          "day6": {
+            "cash": 53.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 13057.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 27,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94245932,
+          "win": true,
+          "our_reward": 58987.0,
+          "opp_reward": 54892.0,
+          "land2_day": 6,
+          "land2_cash": 665.0,
+          "land3_day": 11,
+          "land3_cash": 12374.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 278,
+          "sell_by_product": {
+            "WHEAT": 675,
+            "FERTILIZER": 2750,
+            "WOOL": 178,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 275,
+            "CARROT": 35
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 115,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 19
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "ICE_CREAM_SHOP": 3,
+            "PET_CAFE": 6,
+            "BRUNCH_SPOT": 9,
+            "BAKERY": 15,
+            "PIZZA_SHOP": 21
+          },
+          "day6": {
+            "cash": 318.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 12247.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "team_name": "ReCurSiON",
+      "leaderboard_score": 2968.0,
+      "summary": {
+        "n": 8,
+        "wins": 1,
+        "losses": 7,
+        "median_land2_day": 6.0,
+        "median_land2_cash": 1200.5,
+        "median_land3_day": 10.0,
+        "median_first_sell_day": 0.0,
+        "median_concentrated_sell_day": 10.0,
+        "median_hire_orders": 262.0,
+        "median_day6_hands": 0.0,
+        "median_day6_herd": 6.0,
+        "median_day6_crop_tiles": 18.0,
+        "median_day6_cash": 558.0,
+        "median_day12_hands": 0.0,
+        "median_day12_herd": 12.0,
+        "median_day12_crop_tiles": 63.0,
+        "mean_sell_qty_by_product": {
+          "FERTILIZER": 266.75,
+          "MELON": 114.0,
+          "MILK": 301.75,
+          "STRAWBERRY": 298.625,
+          "WHEAT": 460.5,
+          "WOOL": 200.75
+        },
+        "mean_buy_seed_by_crop": {
+          "MELON": 20.0,
+          "STRAWBERRY": 37.0,
+          "WHEAT": 142.625
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": 94356994,
+          "win": false,
+          "our_reward": 104865.0,
+          "opp_reward": 124520.0,
+          "land2_day": 6,
+          "land2_cash": 1201.0,
+          "land3_day": 10,
+          "land3_cash": 2330.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 262,
+          "sell_by_product": {
+            "WHEAT": 457,
+            "FERTILIZER": 265,
+            "WOOL": 200,
+            "MILK": 296,
+            "MELON": 114,
+            "STRAWBERRY": 290
+          },
+          "buy_seed_by_crop": {
+            "MELON": 20,
+            "WHEAT": 143,
+            "STRAWBERRY": 37
+          },
+          "buy_animal": {
+            "COW": 9,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PIZZA_SHOP": 3,
+            "SMOOTHIE_SHOP": 9,
+            "YARN_STORE": 12,
+            "ICE_CREAM_SHOP": 18
+          },
+          "day6": {
+            "cash": 558.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 7,
+              "MELON": 4,
+              "STRAWBERRY": 7
+            },
+            "herd": 6,
+            "crop_tiles": 18
+          },
+          "day12": {
+            "cash": 6379.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 13,
+              "STRAWBERRY": 36,
+              "MELON": 14
+            },
+            "herd": 12,
+            "crop_tiles": 63
+          }
+        },
+        {
+          "episode_id": 94346364,
+          "win": false,
+          "our_reward": 99583.0,
+          "opp_reward": 102455.0,
+          "land2_day": 6,
+          "land2_cash": 1200.0,
+          "land3_day": 10,
+          "land3_cash": 2950.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 262,
+          "sell_by_product": {
+            "WHEAT": 457,
+            "FERTILIZER": 265,
+            "WOOL": 200,
+            "MILK": 296,
+            "MELON": 114,
+            "STRAWBERRY": 290
+          },
+          "buy_seed_by_crop": {
+            "MELON": 20,
+            "WHEAT": 143,
+            "STRAWBERRY": 37
+          },
+          "buy_animal": {
+            "COW": 9,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "ICE_CREAM_SHOP": 3,
+            "BRUNCH_SPOT": 6,
+            "YARN_STORE": 9,
+            "PIZZA_SHOP": 12,
+            "BAKERY": 15,
+            "FARMERS_MARKET": 21,
+            "PET_CAFE": 24
+          },
+          "day6": {
+            "cash": 558.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 7,
+              "MELON": 4,
+              "STRAWBERRY": 7
+            },
+            "herd": 6,
+            "crop_tiles": 18
+          },
+          "day12": {
+            "cash": 6933.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 13,
+              "STRAWBERRY": 36,
+              "MELON": 14
+            },
+            "herd": 12,
+            "crop_tiles": 63
+          }
+        },
+        {
+          "episode_id": 94337503,
+          "win": false,
+          "our_reward": 114872.0,
+          "opp_reward": 115076.0,
+          "land2_day": 6,
+          "land2_cash": 1206.0,
+          "land3_day": 10,
+          "land3_cash": 2484.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 262,
+          "sell_by_product": {
+            "WHEAT": 457,
+            "FERTILIZER": 265,
+            "WOOL": 200,
+            "MILK": 296,
+            "MELON": 114,
+            "STRAWBERRY": 290
+          },
+          "buy_seed_by_crop": {
+            "MELON": 20,
+            "WHEAT": 143,
+            "STRAWBERRY": 37
+          },
+          "buy_animal": {
+            "COW": 9,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "SMOOTHIE_SHOP": 3,
+            "PET_CAFE": 6,
+            "PIZZA_SHOP": 9,
+            "ICE_CREAM_SHOP": 12,
+            "BRUNCH_SPOT": 21,
+            "YARN_STORE": 24
+          },
+          "day6": {
+            "cash": 555.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 7,
+              "MELON": 4,
+              "STRAWBERRY": 7
+            },
+            "herd": 6,
+            "crop_tiles": 18
+          },
+          "day12": {
+            "cash": 6561.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 13,
+              "STRAWBERRY": 36,
+              "MELON": 14
+            },
+            "herd": 12,
+            "crop_tiles": 63
+          }
+        },
+        {
+          "episode_id": 94326180,
+          "win": false,
+          "our_reward": 63303.0,
+          "opp_reward": 82748.0,
+          "land2_day": 6,
+          "land2_cash": 1209.0,
+          "land3_day": 10,
+          "land3_cash": 2230.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 263,
+          "sell_by_product": {
+            "WHEAT": 485,
+            "FERTILIZER": 279,
+            "WOOL": 189,
+            "MILK": 359,
+            "MELON": 114,
+            "STRAWBERRY": 313
+          },
+          "buy_seed_by_crop": {
+            "MELON": 20,
+            "WHEAT": 140,
+            "STRAWBERRY": 37
+          },
+          "buy_animal": {
+            "COW": 9,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "PIZZA_SHOP": 6,
+            "ICE_CREAM_SHOP": 9,
+            "FARMERS_MARKET": 12,
+            "BAKERY": 15,
+            "BRUNCH_SPOT": 24
+          },
+          "day6": {
+            "cash": 558.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 7,
+              "MELON": 4,
+              "STRAWBERRY": 7
+            },
+            "herd": 6,
+            "crop_tiles": 18
+          },
+          "day12": {
+            "cash": 5592.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 13,
+              "STRAWBERRY": 36,
+              "MELON": 14
+            },
+            "herd": 12,
+            "crop_tiles": 63
+          }
+        },
+        {
+          "episode_id": 94324507,
+          "win": false,
+          "our_reward": 41889.0,
+          "opp_reward": 68737.0,
+          "land2_day": 6,
+          "land2_cash": 1126.0,
+          "land3_day": 10,
+          "land3_cash": 1868.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 263,
+          "sell_by_product": {
+            "WHEAT": 457,
+            "FERTILIZER": 265,
+            "WOOL": 200,
+            "MILK": 296,
+            "MELON": 114,
+            "STRAWBERRY": 313
+          },
+          "buy_seed_by_crop": {
+            "MELON": 20,
+            "WHEAT": 143,
+            "STRAWBERRY": 37
+          },
+          "buy_animal": {
+            "COW": 9,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "BAKERY": 6,
+            "FARMERS_MARKET": 12,
+            "BRUNCH_SPOT": 18,
+            "YARN_STORE": 21
+          },
+          "day6": {
+            "cash": 493.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 7,
+              "MELON": 4,
+              "STRAWBERRY": 7
+            },
+            "herd": 6,
+            "crop_tiles": 18
+          },
+          "day12": {
+            "cash": 5171.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 13,
+              "STRAWBERRY": 36,
+              "MELON": 14
+            },
+            "herd": 12,
+            "crop_tiles": 63
+          }
+        },
+        {
+          "episode_id": 94322663,
+          "win": true,
+          "our_reward": 60620.0,
+          "opp_reward": 53692.0,
+          "land2_day": 6,
+          "land2_cash": 1201.0,
+          "land3_day": 10,
+          "land3_cash": 2346.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 262,
+          "sell_by_product": {
+            "WHEAT": 457,
+            "FERTILIZER": 265,
+            "WOOL": 200,
+            "MILK": 296,
+            "MELON": 114,
+            "STRAWBERRY": 290
+          },
+          "buy_seed_by_crop": {
+            "MELON": 20,
+            "WHEAT": 143,
+            "STRAWBERRY": 37
+          },
+          "buy_animal": {
+            "COW": 9,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "PIZZA_SHOP": 6,
+            "PET_CAFE": 9,
+            "FARMERS_MARKET": 12,
+            "YARN_STORE": 21
+          },
+          "day6": {
+            "cash": 558.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 7,
+              "MELON": 4,
+              "STRAWBERRY": 7
+            },
+            "herd": 6,
+            "crop_tiles": 18
+          },
+          "day12": {
+            "cash": 6336.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 13,
+              "STRAWBERRY": 36,
+              "MELON": 14
+            },
+            "herd": 12,
+            "crop_tiles": 63
+          }
+        },
+        {
+          "episode_id": 94316552,
+          "win": false,
+          "our_reward": 50191.0,
+          "opp_reward": 58050.0,
+          "land2_day": 6,
+          "land2_cash": 1200.0,
+          "land3_day": 10,
+          "land3_cash": 1892.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 262,
+          "sell_by_product": {
+            "WHEAT": 457,
+            "FERTILIZER": 265,
+            "WOOL": 200,
+            "MILK": 296,
+            "MELON": 114,
+            "STRAWBERRY": 290
+          },
+          "buy_seed_by_crop": {
+            "MELON": 20,
+            "WHEAT": 143,
+            "STRAWBERRY": 37
+          },
+          "buy_animal": {
+            "COW": 9,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BAKERY": 3,
+            "FARMERS_MARKET": 9,
+            "PIZZA_SHOP": 12,
+            "YARN_STORE": 15,
+            "SMOOTHIE_SHOP": 21,
+            "ICE_CREAM_SHOP": 24
+          },
+          "day6": {
+            "cash": 558.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 7,
+              "MELON": 4,
+              "STRAWBERRY": 7
+            },
+            "herd": 6,
+            "crop_tiles": 18
+          },
+          "day12": {
+            "cash": 5661.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 13,
+              "STRAWBERRY": 36,
+              "MELON": 14
+            },
+            "herd": 12,
+            "crop_tiles": 63
+          }
+        },
+        {
+          "episode_id": 94300659,
+          "win": false,
+          "our_reward": 123998.0,
+          "opp_reward": 136419.0,
+          "land2_day": 6,
+          "land2_cash": 1198.0,
+          "land3_day": 10,
+          "land3_cash": 4502.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 263,
+          "sell_by_product": {
+            "WHEAT": 457,
+            "FERTILIZER": 265,
+            "WOOL": 217,
+            "MILK": 279,
+            "MELON": 114,
+            "STRAWBERRY": 313
+          },
+          "buy_seed_by_crop": {
+            "MELON": 20,
+            "WHEAT": 143,
+            "STRAWBERRY": 37
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 7
+          },
+          "shops_first_day": {
+            "YARN_STORE": 3,
+            "SMOOTHIE_SHOP": 6,
+            "PIZZA_SHOP": 9,
+            "BRUNCH_SPOT": 12,
+            "FARMERS_MARKET": 15,
+            "ICE_CREAM_SHOP": 21,
+            "PET_CAFE": 24
+          },
+          "day6": {
+            "cash": 458.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 7,
+              "MELON": 4,
+              "STRAWBERRY": 7
+            },
+            "herd": 6,
+            "crop_tiles": 18
+          },
+          "day12": {
+            "cash": 7831.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 13,
+              "STRAWBERRY": 36,
+              "MELON": 14
+            },
+            "herd": 12,
+            "crop_tiles": 63
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "team_name": "Thomas Tschinkel",
+      "leaderboard_score": 2934.3,
+      "summary": {
+        "n": 8,
+        "wins": 6,
+        "losses": 2,
+        "median_land2_day": 6.0,
+        "median_land2_cash": 665.5,
+        "median_land3_day": 11.0,
+        "median_first_sell_day": 0.0,
+        "median_concentrated_sell_day": 10.0,
+        "median_hire_orders": 277.0,
+        "median_day6_hands": 0.0,
+        "median_day6_herd": 6.0,
+        "median_day6_crop_tiles": 19.0,
+        "median_day6_cash": 318.5,
+        "median_day12_hands": 0.0,
+        "median_day12_herd": 14.0,
+        "median_day12_crop_tiles": 54.0,
+        "mean_sell_qty_by_product": {
+          "CARROT": 43.25,
+          "FERTILIZER": 239.125,
+          "MELON": 78.0,
+          "MILK": 207.125,
+          "STRAWBERRY": 265.125,
+          "WHEAT": 587.75,
+          "WOOL": 140.375
+        },
+        "mean_buy_seed_by_crop": {
+          "CARROT": 26.5,
+          "MELON": 13.0,
+          "STRAWBERRY": 41.0,
+          "WHEAT": 111.25
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": 94362316,
+          "win": true,
+          "our_reward": 83469.0,
+          "opp_reward": 72836.0,
+          "land2_day": 6,
+          "land2_cash": 653.0,
+          "land3_day": 11,
+          "land3_cash": 11990.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 480,
+            "FERTILIZER": 231,
+            "WOOL": 116,
+            "MILK": 226,
+            "MELON": 72,
+            "STRAWBERRY": 274,
+            "CARROT": 88
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 86,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 50
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "SMOOTHIE_SHOP": 3,
+            "PET_CAFE": 6,
+            "YARN_STORE": 12,
+            "ICE_CREAM_SHOP": 15,
+            "BAKERY": 18
+          },
+          "day6": {
+            "cash": 306.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10965.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94350764,
+          "win": true,
+          "our_reward": 94384.0,
+          "opp_reward": 90370.0,
+          "land2_day": 6,
+          "land2_cash": 668.0,
+          "land3_day": 11,
+          "land3_cash": 10976.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 486,
+            "FERTILIZER": 231,
+            "WOOL": 116,
+            "MILK": 220,
+            "MELON": 72,
+            "STRAWBERRY": 274,
+            "CARROT": 88
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 86,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 50
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "FARMERS_MARKET": 3,
+            "PET_CAFE": 6,
+            "SMOOTHIE_SHOP": 9,
+            "YARN_STORE": 15,
+            "BRUNCH_SPOT": 21
+          },
+          "day6": {
+            "cash": 321.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 9917.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94347253,
+          "win": false,
+          "our_reward": 67673.0,
+          "opp_reward": 67725.0,
+          "land2_day": 6,
+          "land2_cash": 666.0,
+          "land3_day": 11,
+          "land3_cash": 10794.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 611,
+            "FERTILIZER": 234,
+            "WOOL": 98,
+            "MILK": 228,
+            "MELON": 72,
+            "STRAWBERRY": 268,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 13
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BAKERY": 3,
+            "FARMERS_MARKET": 6,
+            "PIZZA_SHOP": 9,
+            "ICE_CREAM_SHOP": 12,
+            "SMOOTHIE_SHOP": 18,
+            "BRUNCH_SPOT": 21
+          },
+          "day6": {
+            "cash": 319.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10168.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94346403,
+          "win": true,
+          "our_reward": 64632.0,
+          "opp_reward": 57857.0,
+          "land2_day": 6,
+          "land2_cash": 668.0,
+          "land3_day": 11,
+          "land3_cash": 10387.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 498,
+            "FERTILIZER": 231,
+            "WOOL": 164,
+            "MILK": 161,
+            "MELON": 72,
+            "STRAWBERRY": 274,
+            "CARROT": 88
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 86,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 50
+          },
+          "buy_animal": {
+            "COW": 7,
+            "SHEEP": 7
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "PET_CAFE": 6,
+            "ICE_CREAM_SHOP": 12,
+            "YARN_STORE": 15,
+            "SMOOTHIE_SHOP": 18,
+            "FARMERS_MARKET": 21
+          },
+          "day6": {
+            "cash": 321.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 9328.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94337599,
+          "win": true,
+          "our_reward": 108067.0,
+          "opp_reward": 103821.0,
+          "land2_day": 6,
+          "land2_cash": 653.0,
+          "land3_day": 11,
+          "land3_cash": 11664.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 554,
+            "FERTILIZER": 230,
+            "WOOL": 110,
+            "MILK": 253,
+            "MELON": 72,
+            "STRAWBERRY": 274,
+            "CARROT": 29
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 124,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 13
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "ICE_CREAM_SHOP": 6,
+            "SMOOTHIE_SHOP": 12,
+            "FARMERS_MARKET": 15,
+            "YARN_STORE": 18,
+            "BAKERY": 21,
+            "BRUNCH_SPOT": 24
+          },
+          "day6": {
+            "cash": 306.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10606.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94327009,
+          "win": true,
+          "our_reward": 89699.0,
+          "opp_reward": 89426.0,
+          "land2_day": 6,
+          "land2_cash": 668.0,
+          "land3_day": 11,
+          "land3_cash": 11965.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 564,
+            "FERTILIZER": 234,
+            "WOOL": 98,
+            "MILK": 277,
+            "MELON": 72,
+            "STRAWBERRY": 268,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 13
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "ICE_CREAM_SHOP": 3,
+            "PIZZA_SHOP": 6,
+            "BAKERY": 9,
+            "YARN_STORE": 24
+          },
+          "day6": {
+            "cash": 321.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11349.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94325319,
+          "win": false,
+          "our_reward": 93432.0,
+          "opp_reward": 95418.0,
+          "land2_day": 6,
+          "land2_cash": 354.0,
+          "land3_day": 11,
+          "land3_cash": 12026.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 891,
+            "FERTILIZER": 291,
+            "WOOL": 270,
+            "MILK": 127,
+            "MELON": 120,
+            "STRAWBERRY": 215,
+            "CARROT": 20
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 133,
+            "MELON": 20,
+            "CARROT": 10,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 5,
+            "SHEEP": 13
+          },
+          "shops_first_day": {
+            "YARN_STORE": 3,
+            "FARMERS_MARKET": 6,
+            "BRUNCH_SPOT": 12,
+            "PET_CAFE": 18,
+            "SMOOTHIE_SHOP": 24
+          },
+          "day6": {
+            "cash": 46.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10920.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 31,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 56
+          }
+        },
+        {
+          "episode_id": 94325322,
+          "win": true,
+          "our_reward": 52397.0,
+          "opp_reward": 48690.0,
+          "land2_day": 6,
+          "land2_cash": 665.0,
+          "land3_day": 11,
+          "land3_cash": 10380.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 618,
+            "FERTILIZER": 231,
+            "WOOL": 151,
+            "MILK": 165,
+            "MELON": 72,
+            "STRAWBERRY": 274,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 13
+          },
+          "buy_animal": {
+            "COW": 7,
+            "SHEEP": 7
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "BAKERY": 6,
+            "ICE_CREAM_SHOP": 12,
+            "PIZZA_SHOP": 18,
+            "FARMERS_MARKET": 24
+          },
+          "day6": {
+            "cash": 318.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 9770.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "team_name": "Gekkotron",
+      "leaderboard_score": 2926.2,
+      "summary": {
+        "n": 8,
+        "wins": 4,
+        "losses": 4,
+        "median_land2_day": 6.0,
+        "median_land2_cash": 663.0,
+        "median_land3_day": 11.0,
+        "median_first_sell_day": 0.0,
+        "median_concentrated_sell_day": 10.0,
+        "median_hire_orders": 277.0,
+        "median_day6_hands": 0.0,
+        "median_day6_herd": 6.0,
+        "median_day6_crop_tiles": 19.0,
+        "median_day6_cash": 308.5,
+        "median_day12_hands": 0.0,
+        "median_day12_herd": 14.0,
+        "median_day12_crop_tiles": 54.0,
+        "mean_sell_qty_by_product": {
+          "CARROT": 8.75,
+          "FERTILIZER": 2874.25,
+          "MELON": 72.0,
+          "MILK": 273.25,
+          "STRAWBERRY": 281.25,
+          "WHEAT": 941.0,
+          "WOOL": 193.5
+        },
+        "mean_buy_seed_by_crop": {
+          "CARROT": 12.0,
+          "MELON": 12.0,
+          "STRAWBERRY": 42.0,
+          "WHEAT": 133.75
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": 94355168,
+          "win": true,
+          "our_reward": 69010.0,
+          "opp_reward": 66562.0,
+          "land2_day": 6,
+          "land2_cash": 809.0,
+          "land3_day": 11,
+          "land3_cash": 11227.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1196,
+            "FERTILIZER": 2701,
+            "WOOL": 266,
+            "MILK": 252,
+            "MELON": 72,
+            "STRAWBERRY": 283,
+            "CARROT": 2
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 136,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 9
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "shops_first_day": {
+            "YARN_STORE": 3,
+            "PET_CAFE": 6,
+            "ICE_CREAM_SHOP": 9,
+            "BAKERY": 12,
+            "BRUNCH_SPOT": 18,
+            "SMOOTHIE_SHOP": 24
+          },
+          "day6": {
+            "cash": 301.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10374.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 42,
+              "WHEAT": 15
+            },
+            "herd": 14,
+            "crop_tiles": 57
+          }
+        },
+        {
+          "episode_id": 94344661,
+          "win": false,
+          "our_reward": 121442.0,
+          "opp_reward": 123812.0,
+          "land2_day": 6,
+          "land2_cash": 663.0,
+          "land3_day": 11,
+          "land3_cash": 11200.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 155,
+            "MILK": 280,
+            "MELON": 72,
+            "STRAWBERRY": 280,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 133,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 13
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PIZZA_SHOP": 3,
+            "BRUNCH_SPOT": 6,
+            "ICE_CREAM_SHOP": 9,
+            "SMOOTHIE_SHOP": 12,
+            "FARMERS_MARKET": 18
+          },
+          "day6": {
+            "cash": 316.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10116.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94343685,
+          "win": true,
+          "our_reward": 75169.0,
+          "opp_reward": 73144.0,
+          "land2_day": 6,
+          "land2_cash": 809.0,
+          "land3_day": 11,
+          "land3_cash": 11563.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1196,
+            "FERTILIZER": 2701,
+            "WOOL": 266,
+            "MILK": 256,
+            "MELON": 72,
+            "STRAWBERRY": 284,
+            "CARROT": 2
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 136,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 9
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "shops_first_day": {
+            "YARN_STORE": 3,
+            "BRUNCH_SPOT": 6,
+            "SMOOTHIE_SHOP": 9,
+            "PET_CAFE": 12,
+            "PIZZA_SHOP": 15,
+            "BAKERY": 18,
+            "ICE_CREAM_SHOP": 21
+          },
+          "day6": {
+            "cash": 301.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10713.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 42,
+              "WHEAT": 15
+            },
+            "herd": 14,
+            "crop_tiles": 57
+          }
+        },
+        {
+          "episode_id": 94334138,
+          "win": true,
+          "our_reward": 66955.0,
+          "opp_reward": 65442.0,
+          "land2_day": 6,
+          "land2_cash": 663.0,
+          "land3_day": 11,
+          "land3_cash": 10412.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 186,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 279,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 133,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 13
+          },
+          "buy_animal": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "shops_first_day": {
+            "FARMERS_MARKET": 3,
+            "BAKERY": 6,
+            "YARN_STORE": 12,
+            "PIZZA_SHOP": 18,
+            "BRUNCH_SPOT": 21
+          },
+          "day6": {
+            "cash": 316.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 9326.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94322663,
+          "win": false,
+          "our_reward": 53692.0,
+          "opp_reward": 60620.0,
+          "land2_day": 6,
+          "land2_cash": 607.0,
+          "land3_day": 11,
+          "land3_cash": 13283.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 148,
+            "MILK": 280,
+            "MELON": 72,
+            "STRAWBERRY": 287,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 133,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 13
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "PIZZA_SHOP": 6,
+            "PET_CAFE": 9,
+            "FARMERS_MARKET": 12,
+            "YARN_STORE": 21
+          },
+          "day6": {
+            "cash": 300.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 12210.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94307787,
+          "win": false,
+          "our_reward": 96137.0,
+          "opp_reward": 97677.0,
+          "land2_day": 6,
+          "land2_cash": 663.0,
+          "land3_day": 11,
+          "land3_cash": 11017.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 216,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 279,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 133,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 13
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 8
+          },
+          "shops_first_day": {
+            "FARMERS_MARKET": 3,
+            "ICE_CREAM_SHOP": 6,
+            "YARN_STORE": 9,
+            "PET_CAFE": 18,
+            "BRUNCH_SPOT": 24
+          },
+          "day6": {
+            "cash": 316.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 9941.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94289099,
+          "win": true,
+          "our_reward": 68276.0,
+          "opp_reward": 67892.0,
+          "land2_day": 6,
+          "land2_cash": 663.0,
+          "land3_day": 11,
+          "land3_cash": 10731.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 154,
+            "MILK": 280,
+            "MELON": 72,
+            "STRAWBERRY": 279,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 133,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 13
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "PIZZA_SHOP": 9,
+            "PET_CAFE": 15,
+            "SMOOTHIE_SHOP": 18,
+            "YARN_STORE": 24
+          },
+          "day6": {
+            "cash": 316.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 9645.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94289015,
+          "win": false,
+          "our_reward": 68161.0,
+          "opp_reward": 76326.0,
+          "land2_day": 6,
+          "land2_cash": 676.0,
+          "land3_day": 11,
+          "land3_cash": 13558.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 157,
+            "MILK": 280,
+            "MELON": 72,
+            "STRAWBERRY": 279,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 133,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 13
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "PIZZA_SHOP": 6,
+            "ICE_CREAM_SHOP": 12,
+            "YARN_STORE": 21,
+            "SMOOTHIE_SHOP": 24
+          },
+          "day6": {
+            "cash": 296.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 12549.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "team_name": "Galaxantic",
+      "leaderboard_score": 2921.8,
+      "summary": {
+        "n": 8,
+        "wins": 0,
+        "losses": 8,
+        "median_land2_day": 6.0,
+        "median_land2_cash": 659.0,
+        "median_land3_day": 11.0,
+        "median_first_sell_day": 0.0,
+        "median_concentrated_sell_day": 10.0,
+        "median_hire_orders": 277.0,
+        "median_day6_hands": 0.0,
+        "median_day6_herd": 6.0,
+        "median_day6_crop_tiles": 19.0,
+        "median_day6_cash": 313.0,
+        "median_day12_hands": 0.0,
+        "median_day12_herd": 14.0,
+        "median_day12_crop_tiles": 54.0,
+        "mean_sell_qty_by_product": {
+          "CARROT": 9.875,
+          "FERTILIZER": 2818.875,
+          "MELON": 78.0,
+          "MILK": 273.125,
+          "STRAWBERRY": 282.75,
+          "WHEAT": 954.125,
+          "WOOL": 193.875
+        },
+        "mean_buy_seed_by_crop": {
+          "CARROT": 4.625,
+          "MELON": 12.625,
+          "STRAWBERRY": 41.0,
+          "WHEAT": 127.5
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": 94355169,
+          "win": false,
+          "our_reward": 39444.0,
+          "opp_reward": 41214.0,
+          "land2_day": 6,
+          "land2_cash": 648.0,
+          "land3_day": 11,
+          "land3_cash": 10722.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 158,
+            "MILK": 280,
+            "MELON": 72,
+            "STRAWBERRY": 288,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 5
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "BAKERY": 6,
+            "ICE_CREAM_SHOP": 9,
+            "PIZZA_SHOP": 15,
+            "FARMERS_MARKET": 18
+          },
+          "day6": {
+            "cash": 301.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 9665.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94353482,
+          "win": false,
+          "our_reward": 101978.0,
+          "opp_reward": 102500.0,
+          "land2_day": 6,
+          "land2_cash": 663.0,
+          "land3_day": 11,
+          "land3_cash": 11985.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 158,
+            "MILK": 280,
+            "MELON": 72,
+            "STRAWBERRY": 288,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 5
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "ICE_CREAM_SHOP": 6,
+            "BAKERY": 15,
+            "FARMERS_MARKET": 21
+          },
+          "day6": {
+            "cash": 316.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10899.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94347257,
+          "win": false,
+          "our_reward": 94227.0,
+          "opp_reward": 99869.0,
+          "land2_day": 6,
+          "land2_cash": 663.0,
+          "land3_day": 11,
+          "land3_cash": 10795.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 214,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 296,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 5
+          },
+          "buy_animal": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "FARMERS_MARKET": 6,
+            "SMOOTHIE_SHOP": 12,
+            "ICE_CREAM_SHOP": 15,
+            "PIZZA_SHOP": 24
+          },
+          "day6": {
+            "cash": 316.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 9709.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94338451,
+          "win": false,
+          "our_reward": 51011.0,
+          "opp_reward": 55865.0,
+          "land2_day": 6,
+          "land2_cash": 661.0,
+          "land3_day": 11,
+          "land3_cash": 11853.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 158,
+            "MILK": 280,
+            "MELON": 72,
+            "STRAWBERRY": 288,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 5
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BAKERY": 3,
+            "ICE_CREAM_SHOP": 6,
+            "FARMERS_MARKET": 9,
+            "PIZZA_SHOP": 21,
+            "SMOOTHIE_SHOP": 24
+          },
+          "day6": {
+            "cash": 314.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10767.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 36,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 53
+          }
+        },
+        {
+          "episode_id": 94327977,
+          "win": false,
+          "our_reward": 47008.0,
+          "opp_reward": 47123.0,
+          "land2_day": 6,
+          "land2_cash": 657.0,
+          "land3_day": 11,
+          "land3_cash": 10992.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 214,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 296,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 5
+          },
+          "buy_animal": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "BAKERY": 6,
+            "PIZZA_SHOP": 12,
+            "YARN_STORE": 15,
+            "PET_CAFE": 18,
+            "ICE_CREAM_SHOP": 24
+          },
+          "day6": {
+            "cash": 312.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 9907.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94324372,
+          "win": false,
+          "our_reward": 66235.0,
+          "opp_reward": 68043.0,
+          "land2_day": 6,
+          "land2_cash": 648.0,
+          "land3_day": 11,
+          "land3_cash": 11802.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 158,
+            "MILK": 280,
+            "MELON": 72,
+            "STRAWBERRY": 288,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 5
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "SMOOTHIE_SHOP": 3,
+            "PET_CAFE": 6,
+            "BRUNCH_SPOT": 9,
+            "PIZZA_SHOP": 12,
+            "BAKERY": 15,
+            "YARN_STORE": 18,
+            "FARMERS_MARKET": 21
+          },
+          "day6": {
+            "cash": 301.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10769.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94323515,
+          "win": false,
+          "our_reward": 80184.0,
+          "opp_reward": 87565.0,
+          "land2_day": 6,
+          "land2_cash": 492.0,
+          "land3_day": 11,
+          "land3_cash": 11892.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1641,
+            "FERTILIZER": 2027,
+            "WOOL": 277,
+            "MILK": 228,
+            "MELON": 120,
+            "STRAWBERRY": 222,
+            "CARROT": 2
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 145,
+            "MELON": 17,
+            "STRAWBERRY": 34,
+            "CARROT": 2
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "YARN_STORE": 6,
+            "SMOOTHIE_SHOP": 9,
+            "BAKERY": 12,
+            "FARMERS_MARKET": 15,
+            "PET_CAFE": 18,
+            "PIZZA_SHOP": 21
+          },
+          "day6": {
+            "cash": 304.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10785.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 31,
+              "WHEAT": 17,
+              "MELON": 5
+            },
+            "herd": 14,
+            "crop_tiles": 53
+          }
+        },
+        {
+          "episode_id": 94308604,
+          "win": false,
+          "our_reward": 79537.0,
+          "opp_reward": 81227.0,
+          "land2_day": 6,
+          "land2_cash": 663.0,
+          "land3_day": 11,
+          "land3_cash": 11021.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 856,
+            "FERTILIZER": 2932,
+            "WOOL": 214,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 296,
+            "CARROT": 11
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 5
+          },
+          "buy_animal": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "FARMERS_MARKET": 6,
+            "PET_CAFE": 9,
+            "ICE_CREAM_SHOP": 12,
+            "YARN_STORE": 15,
+            "PIZZA_SHOP": 18
+          },
+          "day6": {
+            "cash": 316.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 9945.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "team_name": "Ueddy",
+      "leaderboard_score": 2920.3,
+      "summary": {
+        "n": 8,
+        "wins": 3,
+        "losses": 5,
+        "median_land2_day": 6.0,
+        "median_land2_cash": 209.5,
+        "median_land3_day": 11.0,
+        "median_first_sell_day": 0.0,
+        "median_concentrated_sell_day": 10.0,
+        "median_hire_orders": 277.0,
+        "median_day6_hands": 0.0,
+        "median_day6_herd": 6.0,
+        "median_day6_crop_tiles": 19.0,
+        "median_day6_cash": 301.0,
+        "median_day12_hands": 0.0,
+        "median_day12_herd": 14.0,
+        "median_day12_crop_tiles": 52.0,
+        "mean_sell_qty_by_product": {
+          "CARROT": 15.5,
+          "FERTILIZER": 1835.25,
+          "MELON": 114.0,
+          "MILK": 277.875,
+          "STRAWBERRY": 258.875,
+          "WHEAT": 1142.125,
+          "WOOL": 162.625
+        },
+        "mean_buy_seed_by_crop": {
+          "CARROT": 8.0,
+          "MELON": 19.0,
+          "STRAWBERRY": 35.0,
+          "WHEAT": 126.375
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": 94362316,
+          "win": false,
+          "our_reward": 72836.0,
+          "opp_reward": 83469.0,
+          "land2_day": 6,
+          "land2_cash": 200.0,
+          "land3_day": 11,
+          "land3_cash": 12523.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1142,
+            "FERTILIZER": 1906,
+            "WOOL": 150,
+            "MILK": 299,
+            "MELON": 120,
+            "STRAWBERRY": 250,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 127,
+            "MELON": 20,
+            "STRAWBERRY": 34,
+            "CARROT": 8
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "SMOOTHIE_SHOP": 3,
+            "PET_CAFE": 6,
+            "YARN_STORE": 12,
+            "ICE_CREAM_SHOP": 15,
+            "BAKERY": 18
+          },
+          "day6": {
+            "cash": 293.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11508.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 27,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94357908,
+          "win": false,
+          "our_reward": 61406.0,
+          "opp_reward": 68120.0,
+          "land2_day": 6,
+          "land2_cash": 208.0,
+          "land3_day": 11,
+          "land3_cash": 12326.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1142,
+            "FERTILIZER": 1906,
+            "WOOL": 141,
+            "MILK": 299,
+            "MELON": 120,
+            "STRAWBERRY": 252,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 127,
+            "MELON": 20,
+            "STRAWBERRY": 34,
+            "CARROT": 8
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "PIZZA_SHOP": 6,
+            "FARMERS_MARKET": 9,
+            "BRUNCH_SPOT": 15
+          },
+          "day6": {
+            "cash": 301.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11281.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 27,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94350764,
+          "win": false,
+          "our_reward": 90370.0,
+          "opp_reward": 94384.0,
+          "land2_day": 6,
+          "land2_cash": 211.0,
+          "land3_day": 11,
+          "land3_cash": 11418.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1142,
+            "FERTILIZER": 1906,
+            "WOOL": 171,
+            "MILK": 273,
+            "MELON": 120,
+            "STRAWBERRY": 252,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 127,
+            "MELON": 20,
+            "STRAWBERRY": 34,
+            "CARROT": 8
+          },
+          "buy_animal": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "shops_first_day": {
+            "FARMERS_MARKET": 3,
+            "PET_CAFE": 6,
+            "SMOOTHIE_SHOP": 9,
+            "YARN_STORE": 15,
+            "BRUNCH_SPOT": 21
+          },
+          "day6": {
+            "cash": 304.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10368.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 27,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94341119,
+          "win": true,
+          "our_reward": 39980.0,
+          "opp_reward": 36241.0,
+          "land2_day": 6,
+          "land2_cash": 208.0,
+          "land3_day": 11,
+          "land3_cash": 11338.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1140,
+            "FERTILIZER": 1906,
+            "WOOL": 179,
+            "MILK": 254,
+            "MELON": 120,
+            "STRAWBERRY": 251,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 127,
+            "MELON": 20,
+            "STRAWBERRY": 34,
+            "CARROT": 8
+          },
+          "buy_animal": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "BAKERY": 9,
+            "SMOOTHIE_SHOP": 12,
+            "PIZZA_SHOP": 15,
+            "YARN_STORE": 21
+          },
+          "day6": {
+            "cash": 301.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10310.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 27,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94331469,
+          "win": false,
+          "our_reward": 53804.0,
+          "opp_reward": 58051.0,
+          "land2_day": 6,
+          "land2_cash": 253.0,
+          "land3_day": 11,
+          "land3_cash": 13792.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1140,
+            "FERTILIZER": 1906,
+            "WOOL": 171,
+            "MILK": 284,
+            "MELON": 120,
+            "STRAWBERRY": 250,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 127,
+            "MELON": 20,
+            "CARROT": 8,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "shops_first_day": {
+            "BAKERY": 3,
+            "SMOOTHIE_SHOP": 6,
+            "PET_CAFE": 12,
+            "YARN_STORE": 15,
+            "ICE_CREAM_SHOP": 18,
+            "FARMERS_MARKET": 21,
+            "PIZZA_SHOP": 24
+          },
+          "day6": {
+            "cash": 53.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 13226.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 27,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94327979,
+          "win": true,
+          "our_reward": 94289.0,
+          "opp_reward": 75913.0,
+          "land2_day": 6,
+          "land2_cash": 660.0,
+          "land3_day": 11,
+          "land3_cash": 11519.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1151,
+            "FERTILIZER": 1340,
+            "WOOL": 207,
+            "MILK": 186,
+            "MELON": 72,
+            "STRAWBERRY": 313,
+            "CARROT": 19
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 122,
+            "MELON": 12,
+            "STRAWBERRY": 42,
+            "CARROT": 8
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 8
+          },
+          "shops_first_day": {
+            "PIZZA_SHOP": 3,
+            "BRUNCH_SPOT": 6,
+            "YARN_STORE": 9,
+            "FARMERS_MARKET": 12,
+            "BAKERY": 18,
+            "SMOOTHIE_SHOP": 21
+          },
+          "day6": {
+            "cash": 313.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10966.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 34,
+              "WHEAT": 19
+            },
+            "herd": 14,
+            "crop_tiles": 53
+          }
+        },
+        {
+          "episode_id": 94314731,
+          "win": false,
+          "our_reward": 107674.0,
+          "opp_reward": 109619.0,
+          "land2_day": 6,
+          "land2_cash": 223.0,
+          "land3_day": 11,
+          "land3_cash": 12878.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1138,
+            "FERTILIZER": 1906,
+            "WOOL": 141,
+            "MILK": 328,
+            "MELON": 120,
+            "STRAWBERRY": 253,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 127,
+            "MELON": 20,
+            "STRAWBERRY": 34,
+            "CARROT": 8
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PIZZA_SHOP": 3,
+            "SMOOTHIE_SHOP": 6,
+            "PET_CAFE": 9,
+            "FARMERS_MARKET": 15
+          },
+          "day6": {
+            "cash": 316.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 12288.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 27,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94309435,
+          "win": true,
+          "our_reward": 61788.0,
+          "opp_reward": 61262.0,
+          "land2_day": 6,
+          "land2_cash": 208.0,
+          "land3_day": 11,
+          "land3_cash": 11508.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1142,
+            "FERTILIZER": 1906,
+            "WOOL": 141,
+            "MILK": 300,
+            "MELON": 120,
+            "STRAWBERRY": 250,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 127,
+            "MELON": 20,
+            "CARROT": 8,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "PIZZA_SHOP": 6,
+            "BRUNCH_SPOT": 9,
+            "YARN_STORE": 12,
+            "BAKERY": 18,
+            "FARMERS_MARKET": 24
+          },
+          "day6": {
+            "cash": 41.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10464.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 27,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "team_name": "Efe Can Celiksoy",
+      "leaderboard_score": 2915.0,
+      "summary": {
+        "n": 8,
+        "wins": 4,
+        "losses": 4,
+        "median_land2_day": 6.0,
+        "median_land2_cash": 668.0,
+        "median_land3_day": 11.0,
+        "median_first_sell_day": 0.0,
+        "median_concentrated_sell_day": 10.0,
+        "median_hire_orders": 277.0,
+        "median_day6_hands": 0.0,
+        "median_day6_herd": 6.0,
+        "median_day6_crop_tiles": 19.0,
+        "median_day6_cash": 281.0,
+        "median_day12_hands": 0.0,
+        "median_day12_herd": 14.0,
+        "median_day12_crop_tiles": 52.0,
+        "mean_sell_qty_by_product": {
+          "CARROT": 17.0,
+          "FERTILIZER": 2013.0,
+          "MELON": 72.0,
+          "MILK": 279.0,
+          "STRAWBERRY": 286.0,
+          "WHEAT": 1004.0,
+          "WOOL": 119.25
+        },
+        "mean_buy_seed_by_crop": {
+          "CARROT": 16.0,
+          "MELON": 12.0,
+          "STRAWBERRY": 42.0,
+          "WHEAT": 126.0
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": 94359621,
+          "win": true,
+          "our_reward": 59603.0,
+          "opp_reward": 58290.0,
+          "land2_day": 6,
+          "land2_cash": 668.0,
+          "land3_day": 11,
+          "land3_cash": 12809.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1017,
+            "FERTILIZER": 2013,
+            "WOOL": 119,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 286,
+            "CARROT": 17
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 126,
+            "MELON": 12,
+            "CARROT": 16,
+            "STRAWBERRY": 42
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "SMOOTHIE_SHOP": 3,
+            "FARMERS_MARKET": 6,
+            "BAKERY": 9,
+            "PET_CAFE": 18,
+            "PIZZA_SHOP": 21
+          },
+          "day6": {
+            "cash": 281.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 3,
+              "STRAWBERRY": 4,
+              "MELON": 12
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11792.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 19,
+              "STRAWBERRY": 33
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94357896,
+          "win": false,
+          "our_reward": 87719.0,
+          "opp_reward": 94585.0,
+          "land2_day": 6,
+          "land2_cash": 689.0,
+          "land3_day": 11,
+          "land3_cash": 13398.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1020,
+            "FERTILIZER": 2013,
+            "WOOL": 119,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 286,
+            "CARROT": 17
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 126,
+            "MELON": 12,
+            "CARROT": 16,
+            "STRAWBERRY": 42
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "SMOOTHIE_SHOP": 3,
+            "YARN_STORE": 6,
+            "PET_CAFE": 9,
+            "FARMERS_MARKET": 12,
+            "PIZZA_SHOP": 18,
+            "BRUNCH_SPOT": 21
+          },
+          "day6": {
+            "cash": 281.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 3,
+              "STRAWBERRY": 4,
+              "MELON": 12
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 12412.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 19,
+              "STRAWBERRY": 33
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94355169,
+          "win": true,
+          "our_reward": 41214.0,
+          "opp_reward": 39444.0,
+          "land2_day": 6,
+          "land2_cash": 668.0,
+          "land3_day": 11,
+          "land3_cash": 11929.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1020,
+            "FERTILIZER": 2013,
+            "WOOL": 119,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 286,
+            "CARROT": 17
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 126,
+            "MELON": 12,
+            "CARROT": 16,
+            "STRAWBERRY": 42
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "BAKERY": 6,
+            "ICE_CREAM_SHOP": 9,
+            "PIZZA_SHOP": 15,
+            "FARMERS_MARKET": 18
+          },
+          "day6": {
+            "cash": 281.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 3,
+              "STRAWBERRY": 4,
+              "MELON": 12
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10912.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 19,
+              "STRAWBERRY": 33
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94344661,
+          "win": true,
+          "our_reward": 123812.0,
+          "opp_reward": 121442.0,
+          "land2_day": 6,
+          "land2_cash": 683.0,
+          "land3_day": 11,
+          "land3_cash": 12794.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1020,
+            "FERTILIZER": 2013,
+            "WOOL": 119,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 286,
+            "CARROT": 17
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 126,
+            "MELON": 12,
+            "CARROT": 16,
+            "STRAWBERRY": 42
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PIZZA_SHOP": 3,
+            "BRUNCH_SPOT": 6,
+            "ICE_CREAM_SHOP": 9,
+            "SMOOTHIE_SHOP": 12,
+            "FARMERS_MARKET": 18
+          },
+          "day6": {
+            "cash": 296.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 3,
+              "STRAWBERRY": 4,
+              "MELON": 12
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11750.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 19,
+              "STRAWBERRY": 33
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94335794,
+          "win": false,
+          "our_reward": 89899.0,
+          "opp_reward": 108530.0,
+          "land2_day": 6,
+          "land2_cash": 671.0,
+          "land3_day": 11,
+          "land3_cash": 12750.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 895,
+            "FERTILIZER": 2013,
+            "WOOL": 121,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 286,
+            "CARROT": 17
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 126,
+            "MELON": 12,
+            "CARROT": 16,
+            "STRAWBERRY": 42
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PIZZA_SHOP": 3,
+            "FARMERS_MARKET": 6,
+            "YARN_STORE": 9,
+            "SMOOTHIE_SHOP": 12,
+            "BRUNCH_SPOT": 15
+          },
+          "day6": {
+            "cash": 284.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 3,
+              "STRAWBERRY": 4,
+              "MELON": 12
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11714.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 19,
+              "STRAWBERRY": 33
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94324372,
+          "win": true,
+          "our_reward": 68043.0,
+          "opp_reward": 66235.0,
+          "land2_day": 6,
+          "land2_cash": 668.0,
+          "land3_day": 11,
+          "land3_cash": 12810.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1020,
+            "FERTILIZER": 2013,
+            "WOOL": 119,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 286,
+            "CARROT": 17
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 126,
+            "MELON": 12,
+            "CARROT": 16,
+            "STRAWBERRY": 42
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "SMOOTHIE_SHOP": 3,
+            "PET_CAFE": 6,
+            "BRUNCH_SPOT": 9,
+            "PIZZA_SHOP": 12,
+            "BAKERY": 15,
+            "YARN_STORE": 18,
+            "FARMERS_MARKET": 21
+          },
+          "day6": {
+            "cash": 281.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 3,
+              "STRAWBERRY": 4,
+              "MELON": 12
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11817.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 19,
+              "STRAWBERRY": 32
+            },
+            "herd": 14,
+            "crop_tiles": 51
+          }
+        },
+        {
+          "episode_id": 94309435,
+          "win": false,
+          "our_reward": 61262.0,
+          "opp_reward": 61788.0,
+          "land2_day": 6,
+          "land2_cash": 668.0,
+          "land3_day": 11,
+          "land3_cash": 12746.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1020,
+            "FERTILIZER": 2013,
+            "WOOL": 119,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 286,
+            "CARROT": 17
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 126,
+            "MELON": 12,
+            "CARROT": 16,
+            "STRAWBERRY": 42
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "PIZZA_SHOP": 6,
+            "BRUNCH_SPOT": 9,
+            "YARN_STORE": 12,
+            "BAKERY": 18,
+            "FARMERS_MARKET": 24
+          },
+          "day6": {
+            "cash": 281.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 3,
+              "STRAWBERRY": 4,
+              "MELON": 12
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11731.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 19,
+              "STRAWBERRY": 33
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        },
+        {
+          "episode_id": 94291117,
+          "win": false,
+          "our_reward": 58578.0,
+          "opp_reward": 77389.0,
+          "land2_day": 6,
+          "land2_cash": 668.0,
+          "land3_day": 11,
+          "land3_cash": 12575.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1020,
+            "FERTILIZER": 2013,
+            "WOOL": 119,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 286,
+            "CARROT": 17
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 126,
+            "MELON": 12,
+            "CARROT": 16,
+            "STRAWBERRY": 42
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "PIZZA_SHOP": 6,
+            "YARN_STORE": 9,
+            "FARMERS_MARKET": 12,
+            "SMOOTHIE_SHOP": 24
+          },
+          "day6": {
+            "cash": 281.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 3,
+              "STRAWBERRY": 4,
+              "MELON": 12
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11570.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 19,
+              "STRAWBERRY": 33
+            },
+            "herd": 14,
+            "crop_tiles": 52
+          }
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "team_name": "Michael Timbs",
+      "leaderboard_score": 2902.8,
+      "summary": {
+        "n": 8,
+        "wins": 6,
+        "losses": 2,
+        "median_land2_day": 6.0,
+        "median_land2_cash": 667.0,
+        "median_land3_day": 11.0,
+        "median_first_sell_day": 0.0,
+        "median_concentrated_sell_day": 10.0,
+        "median_hire_orders": 277.0,
+        "median_day6_hands": 0.0,
+        "median_day6_herd": 6.0,
+        "median_day6_crop_tiles": 19.0,
+        "median_day6_cash": 273.0,
+        "median_day12_hands": 0.0,
+        "median_day12_herd": 14.0,
+        "median_day12_crop_tiles": 54.0,
+        "mean_sell_qty_by_product": {
+          "CARROT": 12.25,
+          "FERTILIZER": 279.875,
+          "MELON": 93.75,
+          "MILK": 248.625,
+          "STRAWBERRY": 270.625,
+          "WHEAT": 712.5,
+          "WOOL": 151.375
+        },
+        "mean_buy_seed_by_crop": {
+          "CARROT": 12.75,
+          "MELON": 16.0,
+          "STRAWBERRY": 38.375,
+          "WHEAT": 131.375
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": 94359634,
+          "win": true,
+          "our_reward": 78240.0,
+          "opp_reward": 77016.0,
+          "land2_day": 6,
+          "land2_cash": 683.0,
+          "land3_day": 11,
+          "land3_cash": 11530.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 730,
+            "FERTILIZER": 283,
+            "WOOL": 120,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 291,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "CARROT": 15,
+            "STRAWBERRY": 42
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PIZZA_SHOP": 3,
+            "BAKERY": 6,
+            "SMOOTHIE_SHOP": 9,
+            "BRUNCH_SPOT": 12,
+            "YARN_STORE": 15
+          },
+          "day6": {
+            "cash": 296.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10454.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94355168,
+          "win": false,
+          "our_reward": 66562.0,
+          "opp_reward": 69010.0,
+          "land2_day": 6,
+          "land2_cash": 349.0,
+          "land3_day": 11,
+          "land3_cash": 12317.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 1005,
+            "FERTILIZER": 338,
+            "WOOL": 271,
+            "MILK": 188,
+            "MELON": 120,
+            "STRAWBERRY": 229,
+            "CARROT": 4
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 141,
+            "MELON": 20,
+            "CARROT": 10,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "shops_first_day": {
+            "YARN_STORE": 3,
+            "PET_CAFE": 6,
+            "ICE_CREAM_SHOP": 9,
+            "BAKERY": 12,
+            "BRUNCH_SPOT": 18,
+            "SMOOTHIE_SHOP": 24
+          },
+          "day6": {
+            "cash": 41.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11239.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 31,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 56
+          }
+        },
+        {
+          "episode_id": 94347245,
+          "win": true,
+          "our_reward": 117983.0,
+          "opp_reward": 116728.0,
+          "land2_day": 6,
+          "land2_cash": 667.0,
+          "land3_day": 11,
+          "land3_cash": 11821.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 730,
+            "FERTILIZER": 283,
+            "WOOL": 120,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 291,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "CARROT": 15,
+            "STRAWBERRY": 42
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "SMOOTHIE_SHOP": 3,
+            "BRUNCH_SPOT": 6,
+            "ICE_CREAM_SHOP": 9,
+            "YARN_STORE": 12,
+            "PIZZA_SHOP": 15,
+            "FARMERS_MARKET": 18
+          },
+          "day6": {
+            "cash": 280.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10763.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94338432,
+          "win": false,
+          "our_reward": 68067.0,
+          "opp_reward": 85796.0,
+          "land2_day": 6,
+          "land2_cash": 674.0,
+          "land3_day": 11,
+          "land3_cash": 11609.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 730,
+            "FERTILIZER": 283,
+            "WOOL": 120,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 291,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "CARROT": 15,
+            "STRAWBERRY": 42
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "YARN_STORE": 6,
+            "SMOOTHIE_SHOP": 12,
+            "FARMERS_MARKET": 15,
+            "ICE_CREAM_SHOP": 18,
+            "BAKERY": 24
+          },
+          "day6": {
+            "cash": 266.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 10583.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94332290,
+          "win": true,
+          "our_reward": 141592.0,
+          "opp_reward": 138820.0,
+          "land2_day": 6,
+          "land2_cash": 667.0,
+          "land3_day": 11,
+          "land3_cash": 12142.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 277,
+          "sell_by_product": {
+            "WHEAT": 730,
+            "FERTILIZER": 283,
+            "WOOL": 120,
+            "MILK": 279,
+            "MELON": 72,
+            "STRAWBERRY": 291,
+            "CARROT": 15
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 125,
+            "MELON": 12,
+            "CARROT": 15,
+            "STRAWBERRY": 42
+          },
+          "buy_animal": {
+            "COW": 10,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "SMOOTHIE_SHOP": 3,
+            "PIZZA_SHOP": 9,
+            "BRUNCH_SPOT": 12,
+            "ICE_CREAM_SHOP": 15,
+            "PET_CAFE": 21
+          },
+          "day6": {
+            "cash": 280.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 11107.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 37,
+              "WHEAT": 17
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94319989,
+          "win": true,
+          "our_reward": 130229.0,
+          "opp_reward": 122461.0,
+          "land2_day": 6,
+          "land2_cash": 271.0,
+          "land3_day": 11,
+          "land3_cash": 14754.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 276,
+          "sell_by_product": {
+            "WHEAT": 673,
+            "FERTILIZER": 281,
+            "WOOL": 164,
+            "MILK": 237,
+            "MELON": 120,
+            "STRAWBERRY": 246,
+            "CARROT": 17
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 132,
+            "MELON": 20,
+            "CARROT": 16,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "shops_first_day": {
+            "ICE_CREAM_SHOP": 3,
+            "YARN_STORE": 6,
+            "SMOOTHIE_SHOP": 15
+          },
+          "day6": {
+            "cash": 37.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 14150.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 29,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 54
+          }
+        },
+        {
+          "episode_id": 94304288,
+          "win": true,
+          "our_reward": 93527.0,
+          "opp_reward": 89802.0,
+          "land2_day": 6,
+          "land2_cash": 998.0,
+          "land3_day": 10,
+          "land3_cash": 1881.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 20,
+          "hire_orders": 264,
+          "sell_by_product": {
+            "WHEAT": 433,
+            "FERTILIZER": 216,
+            "WOOL": 132,
+            "MILK": 211,
+            "MELON": 102,
+            "STRAWBERRY": 278
+          },
+          "buy_seed_by_crop": {
+            "MELON": 20,
+            "WHEAT": 146,
+            "STRAWBERRY": 37
+          },
+          "buy_animal": {
+            "COW": 8,
+            "SHEEP": 4
+          },
+          "shops_first_day": {
+            "BRUNCH_SPOT": 3,
+            "PIZZA_SHOP": 6,
+            "SMOOTHIE_SHOP": 12,
+            "PET_CAFE": 15,
+            "FARMERS_MARKET": 21,
+            "YARN_STORE": 24
+          },
+          "day6": {
+            "cash": 356.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 6,
+              "MELON": 5,
+              "STRAWBERRY": 7
+            },
+            "herd": 6,
+            "crop_tiles": 18
+          },
+          "day12": {
+            "cash": 6679.0,
+            "hands": 0,
+            "crops": {
+              "WHEAT": 13,
+              "STRAWBERRY": 35,
+              "MELON": 12
+            },
+            "herd": 11,
+            "crop_tiles": 60
+          }
+        },
+        {
+          "episode_id": 94279198,
+          "win": true,
+          "our_reward": 84991.0,
+          "opp_reward": 67535.0,
+          "land2_day": 6,
+          "land2_cash": 226.0,
+          "land3_day": 11,
+          "land3_cash": 14033.0,
+          "first_sell_day": 0,
+          "first_concentrated_sell_day": 10,
+          "hire_orders": 276,
+          "sell_by_product": {
+            "WHEAT": 669,
+            "FERTILIZER": 272,
+            "WOOL": 164,
+            "MILK": 237,
+            "MELON": 120,
+            "STRAWBERRY": 248,
+            "CARROT": 17
+          },
+          "buy_seed_by_crop": {
+            "WHEAT": 132,
+            "MELON": 20,
+            "CARROT": 16,
+            "STRAWBERRY": 34
+          },
+          "buy_animal": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "shops_first_day": {
+            "PET_CAFE": 3,
+            "PIZZA_SHOP": 6,
+            "YARN_STORE": 9,
+            "FARMERS_MARKET": 21
+          },
+          "day6": {
+            "cash": 19.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 4,
+              "MELON": 12,
+              "WHEAT": 3
+            },
+            "herd": 6,
+            "crop_tiles": 19
+          },
+          "day12": {
+            "cash": 13441.0,
+            "hands": 0,
+            "crops": {
+              "STRAWBERRY": 30,
+              "WHEAT": 17,
+              "MELON": 8
+            },
+            "herd": 14,
+            "crop_tiles": 55
+          }
+        }
+      ]
+    }
+  ]
+}

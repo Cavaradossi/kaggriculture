@@ -1,0 +1,41 @@
+{
+  "id": "pressure-exec-macro-001",
+  "stage": "strategy_candidate",
+  "hypothesis": "When day9-11 public MELON pressure is visible and our own MELON is executable through shed or reachable harvest, a combined harvest-bias plus shed SELL front-run macro will create a measurable behavior delta and improve paired stability against a scripted pressure matrix.",
+  "unique_change": "Add default-OFF pressure_exec_macro layer. The trigger state includes opponent reachable MELON, self shed/reachable MELON, current MELON price ratio, and day/hour window. When triggered it freezes new MELON commitments to current count, biases MELON harvest tasks, and prioritizes capped MELON shed SELL. It does not change production defaults, opening_book, land max, animal targets, routing mode, terminal_sweep, previous supply_aware_macro, or any local SELL/cap/crew switch.",
+  "evidence_inputs": {
+    "coverage_foundation": "src/agent/experiments/results/top_tier_pressure_coverage.json",
+    "prior_negative_control": "Q39 supply-aware-macro-001 failed with 0W/16D/0L candidate-vs-control delta because it did not create closed-loop behavior difference."
+  },
+  "matrix_update": {
+    "reason": "The prior melon_front_run fixture mostly modified market orders and did not guarantee the richer pressure state was exposed. This experiment adds melon_pressure_probe to the offline scripted matrix so the preregistered pressure state can be observed.",
+    "opponents": [
+      "melon_pressure_probe",
+      "melon_front_run",
+      "fertilizer_wheat_dump",
+      "early_land2_capital",
+      "top_tier_cow_sheep_profile"
+    ]
+  },
+  "splits": {
+    "train": {
+      "seeds": [14, 15, 16, 17],
+      "mirror": true
+    },
+    "validation": {
+      "seeds": [18, 19, 20, 21],
+      "mirror": true
+    },
+    "holdout": {
+      "seeds": [22, 23, 24, 25],
+      "mirror": true,
+      "sealed_until": "train and validation both pass"
+    }
+  },
+  "gate": {
+    "train_pass": "Candidate must beat production control on seed-cluster paired score over the train scripted opponent matrix with Wilson95 lower > 0.5, 0 candidate crashes, no mean reward regression, and no min reward regression. Candidate-vs-control margin deltas must include at least one non-zero cluster to prove behavior was exercised.",
+    "validation_pass": "Same criteria on validation, read only if train passes.",
+    "holdout_pass": "Same criteria on holdout, read once only if validation passes.",
+    "upload": "Not authorized unless full local release gates, frozen champion comparison, latest-2 safety, package audit, and submission checklist also pass."
+  }
+}

@@ -1,0 +1,3373 @@
+{
+  "kind": "day_compiler_vs_replay_battery",
+  "harness": "product_dump_v1",
+  "warning": "Winning a frozen trace is not beating that team's live policy.",
+  "src": "D:\\project\\kaggriculture\\.wt_oracle_frontier\\src\\agent\\experiments\\results\\oracle_above_frontier\\falsify_yarn14_vs_tetsuya8.json",
+  "n_done": 8,
+  "n_total": 8,
+  "crashes": 0,
+  "wins": 4,
+  "mean_margin": -4079.875,
+  "games": [
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 745845701,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "engine_min_land_dump",
+        "7": "engine_min_land_dump",
+        "8": "dump_only",
+        "9": "dump_only",
+        "10": "dump_only",
+        "11": "dump_only",
+        "12": "thin_herd_land3_dump",
+        "13": "thin_herd_land3_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 7151.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 10688.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -11734.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -7877.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -43839.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -54194.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 1922.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 7151.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 10688.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -11734.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -7877.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -2067.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -4526.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 1922.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -11734.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -7877.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -36189.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -35798.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 1922.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 9536.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 9536.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -24973.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": 5881.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 1922.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 17290.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 17290.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": 5563.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -17552.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 10147.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": 7653.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -2610.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 8951.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11035.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 17425.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -932.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -6038.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 17628.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 10435.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 16825.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 16825.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 16825.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 16825.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": 12067.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": 4814.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 17628.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 79361.0,
+      "opponent_reward": 61733.0,
+      "game_margin": 17628.0,
+      "win": true,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94355264,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94355264-replay.json",
+      "replay_seat": 0,
+      "index": 1,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 79121154,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "engine_min_land_dump",
+        "7": "engine_min_land_dump",
+        "8": "dump_only",
+        "9": "engine_min_land_dump_d8_yarn14",
+        "10": "engine_min_land_dump_d8_yarn14",
+        "11": "engine_min_land_dump_d8_yarn14",
+        "12": "engine_min_land_dump_d8_yarn14",
+        "13": "engine_min_land_dump_d8_yarn14"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -47091.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -36852.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -32189.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -36363.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -36363.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -56516.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -67493.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -47133.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -47091.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -36852.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -32189.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -36363.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -36363.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -81141.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -40475.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -47133.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -36731.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -32189.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -32189.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -36363.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -36363.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -63928.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -81610.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -47133.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "engine_min_land_dump_d8_yarn14",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -36731.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -32189.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -32189.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -35409.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -27739.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -70362.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -79140.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -47133.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "engine_min_land_dump_d8_yarn14",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -41848.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -38000.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -38000.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -35409.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -27739.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -83456.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -75580.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -27832.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "engine_min_land_dump_d8_yarn14",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -40094.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -35409.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -35409.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -35409.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -27739.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -86717.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -71862.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -39043.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "engine_min_land_dump_d8_yarn14",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -40094.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -35409.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -35409.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -35409.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -27739.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -83616.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -81533.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -31147.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "engine_min_land_dump_d8_yarn14",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -40094.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -35409.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -35409.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -35409.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -27739.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -91324.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -79807.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -31147.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 70634.0,
+      "opponent_reward": 98373.0,
+      "game_margin": -27739.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94355263,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94355263-replay.json",
+      "replay_seat": 0,
+      "index": 2,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 959074148,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "engine_min_land_dump_d8_yarn14",
+        "7": "engine_min_land_dump_d8_yarn14",
+        "8": "engine_min_land_dump_d8_yarn14",
+        "9": "dump_only",
+        "10": "dump_only",
+        "11": "dump_only",
+        "12": "dump_only",
+        "13": "dump_only"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "engine_min_land_dump_d8_yarn14",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -43211.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -34006.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -39241.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -25293.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -22310.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -48207.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -62784.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -37079.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "engine_min_land_dump_d8_yarn14",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -43211.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -34006.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -39241.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -25293.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -22310.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -45613.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -69092.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -37079.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "engine_min_land_dump_d8_yarn14",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -42004.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -39241.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -39241.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -25293.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -22310.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -46423.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -67156.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -37079.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -13533.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -7269.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -24828.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -25293.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -22310.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -62132.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -64536.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -29115.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -13533.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -7269.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -24828.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -7437.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -24986.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -49476.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -50531.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -30603.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -13533.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -7269.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -24828.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -24828.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -19541.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -49598.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -67624.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -23241.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -13533.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -7269.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -7269.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -7269.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -24828.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -81101.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -47730.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -31194.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -13533.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -7269.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -7269.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -7269.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -8750.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -69643.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -45057.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -13202.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 71690.0,
+      "opponent_reward": 78959.0,
+      "game_margin": -7269.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94345389,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94345389-replay.json",
+      "replay_seat": 0,
+      "index": 3,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 988256600,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "thin_herd_land3_dump",
+        "7": "thin_herd_land3_dump",
+        "8": "thin_herd_land3_dump",
+        "9": "thin_herd_land3_dump",
+        "10": "production_continuation",
+        "11": "production_continuation",
+        "12": "production_continuation",
+        "13": "production_continuation"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -11528.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -7984.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2143.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -28167.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -25498.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -51857.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -44898.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 481.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -11528.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -7984.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2143.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -28167.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -25498.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -24396.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -12180.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 481.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -605.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -2143.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2143.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -28167.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -25498.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -69989.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -61564.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 481.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -605.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -2143.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2143.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -10719.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -9750.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -28179.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -26103.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 481.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 1736.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -7270.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -7270.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -10834.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -24722.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 481.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 1736.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -7794.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -19803.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -2223.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 1736.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -26126.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -32089.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -941.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 1736.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -2294.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -11250.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -20417.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -941.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 75818.0,
+      "opponent_reward": 74082.0,
+      "game_margin": 1736.0,
+      "win": true,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94345388,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94345388-replay.json",
+      "replay_seat": 1,
+      "index": 4,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 283295489,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "dump_only",
+        "7": "dump_only",
+        "8": "thin_herd_land3_dump",
+        "9": "thin_herd_land3_dump",
+        "10": "thin_herd_land3_dump",
+        "11": "thin_herd_land3_dump",
+        "12": "dump_only",
+        "13": "thin_herd_land3_dump"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -31060.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -26574.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -28713.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -26930.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -26930.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -72568.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -61932.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -33964.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -31060.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -26574.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -28713.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -26930.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -26930.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -35188.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -34511.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -33964.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -31060.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -26574.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -26574.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -26277.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -26277.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -72851.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -53769.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -21865.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -31060.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -26574.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -26574.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -31372.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -28355.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -65059.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -50661.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -21865.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -24272.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -21907.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -21907.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -32081.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -27112.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -78011.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -58491.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -21865.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -26518.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -32081.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -32081.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -32081.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -27112.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -88831.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -58833.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -21865.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -23889.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -21833.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -21833.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -21833.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -21833.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -41488.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -49510.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -21865.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "thin_herd_land3_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -23889.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -21833.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -21833.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -21833.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -21833.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -55234.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -45518.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -18946.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 44046.0,
+      "opponent_reward": 62992.0,
+      "game_margin": -18946.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94335819,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94335819-replay.json",
+      "replay_seat": 1,
+      "index": 5,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 737113053,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "engine_min_land_dump_d8",
+        "7": "engine_min_land_dump_d8",
+        "8": "engine_min_land_dump_d8",
+        "9": "dump_only",
+        "10": "dump_only",
+        "11": "dump_only",
+        "12": "dump_only",
+        "13": "dump_only"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "engine_min_land_dump_d8",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -11475.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -3430.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -12476.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 15264.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -8680.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -40280.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -44349.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -3436.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "engine_min_land_dump_d8",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -11475.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -3430.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -12476.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 15264.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -8680.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -52301.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -29310.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -3436.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "engine_min_land_dump_d8",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -9209.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -12476.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -12476.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 15264.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -8680.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -46430.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -32618.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -3436.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 8387.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 15264.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -8680.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -45520.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -27269.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 1002.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 8387.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 18186.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -17411.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -41082.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -21957.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 5938.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 8387.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -17254.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -41223.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -21862.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 3540.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 8387.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -17254.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -46646.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -32907.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 3540.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 8387.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 18354.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 15347.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -33072.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -23930.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 4323.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 101011.0,
+      "opponent_reward": 82657.0,
+      "game_margin": 18354.0,
+      "win": true,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94335818,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94335818-replay.json",
+      "replay_seat": 0,
+      "index": 6,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 1477989158,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "engine_min_land_dump_d8",
+        "7": "engine_min_land_dump_d8",
+        "8": "engine_min_land_dump_d8",
+        "9": "production_continuation",
+        "10": "production_continuation",
+        "11": "production_continuation",
+        "12": "production_continuation",
+        "13": "production_continuation"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "engine_min_land_dump_d8",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -43928.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -44173.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -36834.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -43412.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -85169.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -84719.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -54537.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "engine_min_land_dump_d8",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -43928.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -44173.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -36834.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -43412.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -123318.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -79360.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -54537.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "engine_min_land_dump_d8",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -42660.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -37750.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -36834.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -43412.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -118877.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -89292.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -54537.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -33306.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -34773.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -41634.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -36834.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -43412.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -108701.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -87417.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -43521.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -33306.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -34773.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -41634.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -41341.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -43162.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -122416.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -100568.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -49566.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -33306.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -34773.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -41634.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -41634.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -41285.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -122508.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -82839.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -46996.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -33306.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -34773.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -34773.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -34773.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -34053.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -114919.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -86542.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -47406.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "production_continuation",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": -33306.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": -34773.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": -34773.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": -34773.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": -34773.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -108435.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -85205.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": -48062.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 92115.0,
+      "opponent_reward": 125421.0,
+      "game_margin": -33306.0,
+      "win": false,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94324506,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94324506-replay.json",
+      "replay_seat": 1,
+      "index": 7,
+      "n_total": 8
+    },
+    {
+      "kind": "day_boundary_compiler_episode",
+      "seed": 1101606241,
+      "candidate_first": false,
+      "option_names": [
+        "production_continuation",
+        "dump_only",
+        "engine_min_land_dump",
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14",
+        "product_dump",
+        "engine_min_land_dump_d8_yarn14_product",
+        "thin_herd_land3_dump"
+      ],
+      "search_days": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "chosen_by_day": {
+        "6": "engine_min_land_dump",
+        "7": "engine_min_land_dump",
+        "8": "dump_only",
+        "9": "dump_only",
+        "10": "engine_min_land_dump_d8_yarn14",
+        "11": "engine_min_land_dump_d8_yarn14",
+        "12": "engine_min_land_dump_d8_yarn14",
+        "13": "engine_min_land_dump_d8_yarn14"
+      },
+      "search_log": [
+        {
+          "day": 6,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 6554.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 8331.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 2551.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 5875.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -3646.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -20989.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 2812.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "chosen": "engine_min_land_dump",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 6554.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 8331.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 2551.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 5875.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -4317.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -6179.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 2812.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 2551.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 5875.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -7618.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -64888.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 2812.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "chosen": "dump_only",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 4219.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 11231.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -54168.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -20359.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 2812.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "chosen": "engine_min_land_dump_d8_yarn14",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 11477.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12869.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 11919.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 16903.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -23344.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -42816.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 2736.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "chosen": "engine_min_land_dump_d8_yarn14",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 8374.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 11919.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 11919.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 11919.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 16903.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -39272.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -36181.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 12950.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "chosen": "engine_min_land_dump_d8_yarn14",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 8374.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 11919.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 11919.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 11919.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 16903.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -48445.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -26251.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 12950.0,
+              "crash": false
+            }
+          ]
+        },
+        {
+          "day": 13,
+          "chosen": "engine_min_land_dump_d8_yarn14",
+          "ranked": [
+            {
+              "option": "production_continuation",
+              "game_margin": 12582.0,
+              "crash": false
+            },
+            {
+              "option": "dump_only",
+              "game_margin": 12350.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump",
+              "game_margin": 12350.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8",
+              "game_margin": 12350.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14",
+              "game_margin": 16903.0,
+              "crash": false
+            },
+            {
+              "option": "product_dump",
+              "game_margin": -29929.0,
+              "crash": false
+            },
+            {
+              "option": "engine_min_land_dump_d8_yarn14_product",
+              "game_margin": -24604.0,
+              "crash": false
+            },
+            {
+              "option": "thin_herd_land3_dump",
+              "game_margin": 12950.0,
+              "crash": false
+            }
+          ]
+        }
+      ],
+      "candidate_reward": 96858.0,
+      "opponent_reward": 79955.0,
+      "game_margin": 16903.0,
+      "win": true,
+      "crash": false,
+      "status_candidate": "DONE",
+      "scorer": "official_engine_terminal",
+      "not_live_tetsuya": true,
+      "not_behavior_clone": true,
+      "p5_terminal_forbidden": true,
+      "episode_id": 94324507,
+      "replay_path": "D:\\project\\kaggriculture\\replay\\reference\\top-live\\episodes\\episode-94324507-replay.json",
+      "replay_seat": 1,
+      "index": 8,
+      "n_total": 8
+    }
+  ]
+}

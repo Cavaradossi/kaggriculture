@@ -1,0 +1,66 @@
+{
+  "id": "herd-feed-oracle-001",
+  "stage": "strategy_candidate",
+  "hypothesis": "A joint feed reserve and herd-retention oracle can prevent high-herd lower-tail collapse by preserving WHEAT capacity before allowing shallow cash-crop expansion, improving paired matrix performance without changing production defaults.",
+  "unique_change": "Add a default-OFF herd_feed_oracle layer. On day10-24, when herd size is high and the visible WHEAT runway is below a preregistered feed horizon, the planner raises WHEAT cap/priority and freezes STRAWBERRY/MELON/CARROT/TOMATO caps at current exposure. It does not alter land timing, sell ordering, terminal sweep, or option_consumer.",
+  "architecture_family": "P2/P3 joint resource oracle",
+  "mechanism_explanation": "The rejected option_consumer trajectory showed tail loss after WHEAT fell below control and COW retention broke. This candidate tests the opposite causal constraint: preserve feed runway and herd before cash-crop expansion. It is a state invariant consumer, not a threshold retune of option_consumer.",
+  "minimal_deterministic_scenarios": [
+    "day15, herd 12, low WHEAT crop+shed runway: WHEAT cap is raised, WHEAT moves first in plant/seed priority, and shallow cash-crop caps freeze at current exposure",
+    "same state with sufficient WHEAT runway: no cap or priority change",
+    "layer OFF: production plan remains unchanged except telemetry false/null"
+  ],
+  "splits": {
+    "train": {
+      "seeds": [40, 41],
+      "opponents": [
+        "melon_front_run",
+        "fertilizer_wheat_dump",
+        "early_land2_capital",
+        "top_tier_cow_sheep_profile",
+        "melon_pressure_probe"
+      ],
+      "mirror": true,
+      "games": 20
+    },
+    "validation": {
+      "seeds": [42, 43],
+      "opponents": [
+        "melon_front_run",
+        "fertilizer_wheat_dump",
+        "early_land2_capital",
+        "top_tier_cow_sheep_profile",
+        "melon_pressure_probe"
+      ],
+      "mirror": true,
+      "sealed_until_train_passes": true
+    },
+    "holdout": {
+      "seeds": [44, 45],
+      "opponents": [
+        "melon_front_run",
+        "fertilizer_wheat_dump",
+        "early_land2_capital",
+        "top_tier_cow_sheep_profile",
+        "melon_pressure_probe"
+      ],
+      "mirror": true,
+      "sealed_until_validation_passes": true
+    }
+  },
+  "train_gate": {
+    "tool": "tools/scripted_opponent_matrix.py --compare-control",
+    "strictly_better": "candidate_vs_control wins > losses, mean_reward_delta > 0, min_reward_delta >= 0, candidate_crashes == 0, control_crashes == 0",
+    "failure": "If train gate fails, reject without reading validation or holdout. Do not tune thresholds inside this experiment."
+  },
+  "promotion_gate": {
+    "requires": [
+      "train gate pass",
+      "validation gate pass on sealed seeds",
+      "holdout read once and non-regression",
+      "frozen champion and current production control both beaten",
+      "default pytest, boundary, smoke720, package, BUILD_ID audit"
+    ],
+    "upload": "Allowed only if all strict gates pass and latest-2 contains a frozen champion restore."
+  }
+}

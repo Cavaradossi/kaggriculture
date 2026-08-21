@@ -1,0 +1,53 @@
+{
+  "kind": "inferred_option_grid",
+  "status": "inferred_from_multislice_not_explained",
+  "provenance": "observe_multislice.json TOP10 x 8 public, captured_at 2026-08-19T01:21:25Z",
+  "not_teacher": true,
+  "warning": "Slices are outcomes. Do not clone. hire_orders counts HIRE ops not crew size; day6 hands=0 is likely an observation-schema miss, not zero labor.",
+  "basins": [
+    {
+      "name": "tetsuya_cash_rich_later_land",
+      "land2_day": 7,
+      "land2_cash_median": 2127,
+      "land3_day": 9.5,
+      "day6_herd": 8,
+      "day6_crop_tiles": 13,
+      "day6_cash": 831,
+      "concentrated_sell_day": 13,
+      "sell_mix": "WHEAT+FERTILIZER+STRAWBERRY, fertilizer qty ~266 not ~2000",
+      "seed": "WHEAT~151 STRAW~32 MELON~12"
+    },
+    {
+      "name": "high_throughput_fert_dump",
+      "example_teams": ["カワシギ", "peikopon", "Gekkotron", "Galaxantic", "Ueddy", "Efe Can Celiksoy"],
+      "land2_day": 6,
+      "land2_cash_median": "200-670",
+      "land3_day": 11,
+      "day6_herd": 6,
+      "day6_crop_tiles": 19,
+      "day6_cash": "100-320",
+      "concentrated_sell_day": 10,
+      "sell_mix": "FERTILIZER qty ~1800-2900 plus WHEAT~900-1400",
+      "seed": "WHEAT~120-146 STRAW~34-42 MELON~12-20"
+    },
+    {
+      "name": "mid_wheat_not_fert_dump",
+      "example_teams": ["ReCurSiON", "Thomas Tschinkel", "Michael Timbs"],
+      "land2_day": 6,
+      "land2_cash_median": "665-1200",
+      "land3_day": "10-11",
+      "sell_mix": "WHEAT primary, fertilizer ~240-280 like tetsuya scale"
+    }
+  ],
+  "search_axes_not_labels": {
+    "land2_day": [6, 7],
+    "land2_cash_regime": ["tight_200_700", "rich_2000"],
+    "land3_day": [9, 10, 11, 12],
+    "day6_herd": [6, 8],
+    "day6_crop_tiles": [13, 19],
+    "concentrated_sell_day": [10, 13],
+    "fertilizer_sell_scale": ["~250", "~2000"],
+    "wheat_sell_scale": ["~370", "~600", "~1100"]
+  },
+  "compiler_priority": "Score these axes with engine counterfactuals (maintain vs expand vs dump_fert vs withhold_fert) from production continuation. Do not fit SELL qty as a behavior clone."
+}

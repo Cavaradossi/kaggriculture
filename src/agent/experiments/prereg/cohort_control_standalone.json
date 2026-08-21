@@ -1,0 +1,32 @@
+{
+  "id": "cohort-control-standalone-001",
+  "stage": "train",
+  "hypothesis": "Enabling the existing staged_cap2 cohort_control guard as a standalone commitment-risk layer can improve paired lower-tail outcomes by refusing new STRAWBERRY cohorts when current exposure exceeds near-term town absorption under weak price or opponent dumping signals.",
+  "unique_change": "Candidate only: set staged_cap2.cohort_control=true through an offline temporary override. No production defaults, crop caps, land timing, routing mode, opening book, terminal crew, or market layer defaults change.",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/cohort_control_standalone.json",
+    "implementation": "Existing OFF-path logic in planner_day._cohort_commitment_allowed and planner_day.decide",
+    "production_default": "src/agent/params/strategy.json keeps staged_cap2.cohort_control=false"
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree",
+    "safety_anchor": "frozen champion lineage 55475353/55514254 remains the upload safety slot"
+  },
+  "splits": {
+    "train": [0, 1, 2, 3, 4, 5, 6, 7],
+    "validation": [8, 9, 10, 11, 12, 13, 14, 15],
+    "holdout": [16, 17, 18, 19, 20, 21, 22, 23]
+  },
+  "opponent_matrix": {
+    "primary": "current production defaults, both seats, paired per seed",
+    "secondary_if_train_passes": "frozen champion 55475353/6ad08fe file agent and distilled-v1 lineage where available",
+    "safety": ["pass smoke", "self-play smoke"]
+  },
+  "gate": {
+    "cluster_unit": "one seed after summing both seat orientations",
+    "train": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, mean and minimum candidate reward do not show a safety regression in review, and crash/status failures are zero.",
+    "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
+    "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
+  },
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+}

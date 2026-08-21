@@ -1,0 +1,43 @@
+{
+  "experiment_id": "Q56",
+  "verdict": "NO_SURVIVOR",
+  "production_defaults_unchanged": true,
+  "layers_remain_off": [
+    "option_consumer",
+    "option_consumer_v2",
+    "option_consumer_v3",
+    "option_consumer_q56"
+  ],
+  "oracle": {
+    "short_288": {
+      "pause_vs_control": {"paired_WDL": [32, 32, 0], "mean_paired_game_delta": 1710.47, "note": "diagnostic truncated cash, not promotion"},
+      "v1_push_vs_control": {"paired_WDL": [0, 32, 32], "mean_paired_game_delta": -240.47}
+    },
+    "mid_432": {
+      "pause_vs_control": {"paired_WDL": [29, 32, 3], "mean_paired_game_delta": 1095.88},
+      "v1_push_vs_control": {"paired_WDL": [0, 32, 32], "mean_paired_game_delta": -291.36}
+    },
+    "long_720": {
+      "pause_vs_control": {"paired_WDL": [2, 32, 30], "mean_paired_game_delta": -14668.28, "cvar10_delta": -47278.57, "wilson95": [0.186, 0.401]},
+      "v1_push": "not rerun at 720 after short/mid loss"
+    }
+  },
+  "distilled": {
+    "table": {"01001": "pause"},
+    "train_fidelity_note": "table copies the short/mid hindsight winner (pause)",
+    "closed_loop_value": "NEGATIVE at full 720 vs production control; high short-horizon fidelity does not promote"
+  },
+  "production_control": "current main.py research layers OFF; paired as arm=control",
+  "incumbent": "frozen worktree .wt_champion_6ad08fe (55475353 / 6ad08fe)",
+  "phase3": "NOT ENTERED — long-horizon teacher has no paired improvement vs production control",
+  "holdout_532_579": "unread",
+  "upload": false,
+  "next_family": "PERSPECTIVES shared-market inventory control (batch sell/hold along the price curve). Do not revive dump->expand or Q55 thresholds.",
+  "evidence": [
+    "src/agent/experiments/results/q56_distill/summary_short.json",
+    "src/agent/experiments/results/q56_distill/summary_mid.json",
+    "src/agent/experiments/results/q56_distill/summary_long.json",
+    "src/agent/experiments/prereg/option_consumer_q56_seed_addendum.json",
+    "src/agent/experiments/prereg/q57_shared_inventory_control.json"
+  ]
+}

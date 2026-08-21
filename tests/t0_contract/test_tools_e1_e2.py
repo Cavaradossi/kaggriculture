@@ -1,0 +1,137 @@
+"""Unit tests for the takeover E1/E2 operational tools (pure functions).
+
+These cover the importable decision logic of:
+  * tools/retain_replays.py  -- Hot/Warm/Cold retention (E1)
+  * tools/submission_guard.py -- duplicate and restore upload guard (E2)
+
+No test here performs destructive filesystem work: ``retain_replays.plan`` is
+invoked against a throwaway ``tmp_path`` tree, and the CLI entrypoints are
+exercised only through their pure helpers.
+"""
+import os
+import sys
+import json
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from tools.retain_replays import list_submission_ids, tier_for, plan  # noqa: E402
+from tools.submission_guard import submission_plan  # noqa: E402
+
+
+# --------------------------------------------------------------------------- #
+# E1: retain_replays.py
+# --------------------------------------------------------------------------- #
+def test_list_submission_ids_sorts_descending():
+    ids = list_submission_ids(os.path.join(ROOT, "replay_catalog", "submissions"))
+    # Catalog is non-empty in this repo; ordering must be by integer, newest first.
+    assert ids, "expected real catalog ids"
+    int_ids = [int(i) for i in ids if i.isdigit()]
+    assert int_ids == sorted(int_ids, reverse=True), "must sort newest-first"
+
+
+def test_list_submission_ids_empty_for_missing_dir(tmp_path):
+    assert list_submission_ids(os.path.join(str(tmp_path), "nope")) == []
+
+
+def test_tier_for_hot_warm_cold():
+    ids = ["10", "9", "8", "7", "6", "5", "4"]  # descending
+    # hot_n=2 -> 10,9 hot; warm_n=3 -> 8,7,6 warm; 5,4 cold
+    assert tier_for("10", ids, hot_n=2, warm_n=3) == "hot"
+    assert tier_for("9", ids, hot_n=2, warm_n=3) == "hot"
+    assert tier_for("8", ids, hot_n=2, warm_n=3) == "warm"
+    assert tier_for("6", ids, hot_n=2, warm_n=3) == "warm"
+    assert tier_for("5", ids, hot_n=2, warm_n=3) == "cold"
+    assert tier_for("4", ids, hot_n=2, warm_n=3) == "cold"
+
+
+def test_tier_for_unknown_id_is_coldest():
+    # Fallback rank = len(ids); only "cold" when that exceeds hot_n+warm_n.
+    ids = ["10", "9", "8", "7", "6", "5"]  # len 6 > hot(2)+warm(3)
+    assert tier_for("999", ids, hot_n=2, warm_n=3) == "cold"
+    # A fallback rank that still fits inside hot+warm is warm, not cold.
+    small = ["10", "9"]
+    assert tier_for("999", small, hot_n=2, warm_n=5) == "warm"
+
+
+def test_plan_tags_tiers_and_keeps_cold_as_compress(tmp_path):
+    submissions = os.path.join(str(tmp_path), "submissions")
+    catalog = os.path.join(str(tmp_path), "catalog")
+    os.makedirs(submissions)
+    os.makedirs(catalog)
+    # Three submissions; catalog lists all three newest-first.
+    for sid in ["3", "2", "1"]:
+        os.makedirs(os.path.join(submissions, sid, "episodes"))
+        with open(os.path.join(submissions, sid, "episodes", "ep1.json"), "w") as f:
+            f.write("{}")
+        with open(os.path.join(catalog, sid + ".json"), "w") as f:
+            f.write("{}")
+    actions = plan(submissions, catalog, hot_n=1, warm_n=1)
+    tiers = {a["id"]: a["tier"] for a in actions}
+    assert tiers == {"3": "hot", "2": "warm", "1": "cold"}
+    by_id = {a["id"]: a for a in actions}
+    assert by_id["3"]["action"] == "keep"
+    assert by_id["2"]["action"] == "keep"
+    assert by_id["1"]["action"] == "compress"
+    assert by_id["1"]["episodes"] == ["ep1.json"]
+
+
+# --------------------------------------------------------------------------- #
+# E2: submission_guard.py
+# --------------------------------------------------------------------------- #
+def test_submission_plan_blocks_when_limit_reached():
+    limits = {"numToday": 5, "numAllowedNow": 0, "numTotal": 30}
+    r = submission_plan(limits, "challenger", "X", "new", "new-behavior", [], [])
+    assert r["allowed"] is False
+
+
+def test_new_challenger_requires_new_package_and_behavior():
+    limits = {"numAllowedNow": 2}
+    known = [{"artifact_id": "OLD", "canonical_sha256": "old-sha",
+              "behavior_fingerprint": "old-behavior"}]
+    exact = submission_plan(limits, "challenger", "X", "old-sha", "new", known, [])
+    same_behavior = submission_plan(
+        limits, "challenger", "X", "new-sha", "old-behavior", known, [])
+    fresh = submission_plan(
+        limits, "challenger", "X", "new-sha", "new-behavior", known, [])
+    assert exact["allowed"] is False
+    assert same_behavior["allowed"] is False
+    assert fresh["allowed"] is True
+
+
+def test_challenger_requires_behavior_fingerprint():
+    result = submission_plan(
+        {"numAllowedNow": 1}, "challenger", "X", "new-sha", None, [], [])
+    assert result["allowed"] is False
+
+
+def test_restore_blocked_when_incumbent_already_in_latest_two():
+    result = submission_plan(
+        {"numAllowedNow": 1}, "incumbent_restore", "INC", "inc-sha", None,
+        [], ["555"], incumbent_id="555", incumbent_sha256="inc-sha")
+    assert result["allowed"] is False
+
+
+def test_restore_allowed_only_for_exact_missing_incumbent():
+    limits = {"numAllowedNow": 1}
+    wrong = submission_plan(
+        limits, "incumbent_restore", "INC", "other", None, [], ["NEW"],
+        incumbent_id="555", incumbent_sha256="inc-sha")
+    exact = submission_plan(
+        limits, "incumbent_restore", "INC", "inc-sha", None, [], ["NEW"],
+        incumbent_id="555", incumbent_sha256="inc-sha")
+    assert wrong["allowed"] is False
+    assert exact["allowed"] is True
+
+
+def test_artifact_registry_contains_audited_full_hashes():
+    path = os.path.join(ROOT, "replay_catalog", "submission_artifacts.json")
+    with open(path, encoding="utf-8") as handle:
+        registry = json.load(handle)
+    assert registry["schema_version"] == 1
+    assert registry["artifacts"]
+    for artifact in registry["artifacts"]:
+        value = artifact["canonical_sha256"]
+        assert len(value) == 64
+        int(value, 16)

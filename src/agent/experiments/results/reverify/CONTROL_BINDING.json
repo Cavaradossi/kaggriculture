@@ -1,0 +1,20 @@
+{
+  "control_definition": "Production main.py at HEAD, on-disk strategy.json (staged_cap2 + opening_book + terminal_sweep ON; all research layers OFF). No override applied.",
+  "commit": "cc81886b473b4e0897b35151e2d4d09a6d445530",
+  "build_id": "0.1+t857fbc1.07ad3a03.8b39324d.c1660af2.b055c8b9",
+  "strategy_sha8": "b055c8b9",
+  "env": "kaggle-environments==1.32.6 (kaggriculture.py SHA fb9215c5... upstream 1fa13d78)",
+  "note": "In the sandbox background run, `git` is unavailable so print_build_id.py fell back to vcs7='t'+tree_hash(src,7)='t857fbc1'. Verified identical to git HEAD cc81886 (dirty only by untracked takeover tooling: tools/reverify_survivor.py, specs, prereg). 'dirty' (git-available) form is 0.1+cc81886-dirty...; both label the same src/ tree. Production control behavior depends only on src/ + strategy.json, unchanged from HEAD.",
+  "seed_plan": {
+    "champion_seeds": "range(100,132) -> 32 fresh, disjoint from historical 0..23 / validation / holdout",
+    "scripted_seeds": "range(200,216) -> 16 fresh, disjoint",
+    "seats": [0, 1],
+    "cluster_unit": "one seed after summing both seat orientations (mirror aggregation)"
+  },
+  "opponent_matrix": {
+    "champion": "in-process production agent (main.agent) forced to production strategy via per-call strategy._CACHE save/restore (replaces IsolatedFileAgent subprocess for sandbox memory safety; behavior identical)",
+    "scripted": ["melon_front_run", "fertilizer_wheat_dump", "early_land2_capital", "top_tier_cow_sheep_profile"]
+  },
+  "harness": "tools/reverify_survivor.py",
+  "gate": "STRICTLY_BETTER iff ci_low>0.5 AND crashes==0 AND mean_paired_margin>=0 AND disaster_rate_cand<=disaster_rate_ctrl; else WORSE/INCONCLUSIVE. CVaR10 and single-min attribution-only."
+}

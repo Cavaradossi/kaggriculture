@@ -1,0 +1,15 @@
+{
+  "routing": "zone",
+  "layers": {
+    "staged_cap2": true,
+    "route_zone": true
+  },
+  "params_by_layer": {
+    "route_zone": {
+      "zone_penalty": 8,
+      "shed_penalty": 2
+    },
+    "staged_cap2": {}
+  },
+  "_note": "Candidate B (p9_zp8_sp2, EXPERIMENT_HISTORY §16.19). ROUTE-ZONE-001: switch routing_mode to 'zone' and enable the route_zone layer with zone_penalty=8, shed_penalty=2. staged_cap2 stays true (production default). Rebuildable from tools/conditional_winrate_search.py _p9_cand(8,2). Control = production no-override."
+}

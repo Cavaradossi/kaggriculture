@@ -1,0 +1,31 @@
+{
+  "id": "opponent-supply-pressure-001",
+  "stage": "train",
+  "hypothesis": "A public-state opponent supply forecast can improve paired outcomes by front-running shallow-product sales when the opponent already shows mature or near-mature visible supply that may soon crash the shared market.",
+  "unique_change": "Candidate only: enable the default-OFF opponent_supply_pressure layer through an offline temporary override. The layer changes only non-terminal SELL ordering and per-turn cap for MELON/STRAWBERRY/WOOL/MILK when visible opponent supply crosses the preregistered threshold and the current quote is still healthy. Crop caps, land timing, routing mode, opening book, animal targets, production quantities, maintenance rules, terminal_sweep, and other market layers remain at production defaults.",
+  "candidate": {
+    "override_spec": "src/agent/experiments/specs/opponent_supply_pressure.json",
+    "implementation": "market_planner estimates public opponent near-term supply from visible farm tiles/structures and, when thresholded, prioritizes and raises the sell cap for matching shallow products."
+  },
+  "baseline": {
+    "agent": "current production defaults in this worktree including terminal_sweep=true",
+    "safety_anchor": "latest-2 remains {55519807 challenger, 55514254 frozen champion restore}; no upload is authorized by this preregistration"
+  },
+  "splits": {
+    "train": [0, 1, 2, 3, 4, 5, 6, 7],
+    "validation": [8, 9, 10, 11, 12, 13, 14, 15],
+    "holdout": [16, 17, 18, 19, 20, 21, 22, 23]
+  },
+  "opponent_matrix": {
+    "primary": "current production defaults, both seats, paired per seed",
+    "secondary_if_train_passes": "frozen champion 55475353/6ad08fe file agent and latest terminal_sweep champion lineage where available",
+    "safety": ["pass smoke", "self-play smoke"]
+  },
+  "gate": {
+    "cluster_unit": "one seed after summing both seat orientations",
+    "train": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean and minimum reward are not below the matched control, and crash/status failures are zero.",
+    "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
+    "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
+  },
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+}
