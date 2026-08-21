@@ -1,0 +1,352 @@
+{
+  "routing_mode": "hungarian",
+  "layers": {
+    "market_impact": false,
+    "e6_consumer": false,
+    "meta_control": false,
+    "staged_cap2": true,
+    "spatial_cluster": false,
+    "terminal_crew": false,
+    "terminal_sweep": true,
+    "opening_book": false,
+    "shared_pickup_budget": false,
+    "phase_policy": false,
+    "macro_mix": false,
+    "deadline_sched": false,
+    "market_priority": false,
+    "opponent_supply_pressure": false,
+    "market_commitment_guard": false,
+    "supply_aware_macro": false,
+    "pressure_exec_macro": false,
+    "option_consumer": false,
+    "option_consumer_v2": false,
+    "option_consumer_v3": false,
+    "option_consumer_q56": false,
+    "herd_feed_oracle": false,
+    "resource_oracle": false,
+    "backlog_crew": false,
+    "capital_payback": false,
+    "animal_roi_guard": false,
+    "behavioral_search": false,
+    "planner_behavior": false,
+    "plan_cache": false,
+    "inventory_control": false,
+    "mission_stick": false,
+    "day_cash_dp": false,
+    "supply_interval": false,
+    "assignment_cache": false,
+    "interval_cvar_consumer": false,
+    "capital_macro_overlay": false,
+    "overlay_lookup": true
+  },
+  "params": {
+    "market_impact": {
+      "inventory_throttle_frac": 0.5,
+      "glut_sell_cap": 3
+    },
+    "e6_consumer": {
+      "wheat_pressure_threshold": 12,
+      "wheat_tile_shift": 5,
+      "wheat_sell_hold_threshold": 12,
+      "sell_hold_products": [
+        "WHEAT",
+        "MELON",
+        "STRAWBERRY",
+        "TOMATO",
+        "CARROT"
+      ]
+    },
+    "meta_control": {
+      "lead_frac_safe": 0.25,
+      "lag_frac_risk": -0.1
+    },
+    "staged_cap2": {
+      "first_land_day": 6,
+      "second_land_day": 11,
+      "third_land_day": 12,
+      "first_land_min_herd": 4,
+      "second_land_min_herd": 12,
+      "third_land_min_herd": 14,
+      "third_land_min_crops": 50,
+      "max_paid_land": 3,
+      "third_land_requires_yarn": true,
+      "expansion_hands": 12,
+      "shop_animal_mix": true,
+      "cow_branch_animals": 14,
+      "yarn_branch_animals": 14,
+      "strawberry_pre_cap": 34,
+      "strawberry_open_cap": 34,
+      "strawberry_full_cap": 34,
+      "wheat_full_cap": 50,
+      "melon_early_cap": 12,
+      "spatial_cluster": false,
+      "cohort_control": false,
+      "feed_pickup_batch": 2,
+      "cohort_sell_absorption_mult": 1.0,
+      "cohort_commitment_absorption_mult": 1.0,
+      "cohort_opponent_dump_threshold": 8,
+      "cohort_price_floor": 0.65
+    },
+    "spatial_cluster": {},
+    "terminal_crew": {
+      "hands": 4
+    },
+    "terminal_sweep": {
+      "max_hands": 4,
+      "mature_tasks_per_hand": 2,
+      "min_value_per_hand": 100
+    },
+    "opening_book": {
+      "max_step": 49
+    },
+    "phase_policy": {
+      "opening_sell_slots": 1,
+      "opening_sell_cap": 4,
+      "expansion_sell_slots": 2,
+      "expansion_sell_cap": 8,
+      "production_sell_slots": 4,
+      "production_sell_cap": 12,
+      "liquidation_sell_slots": 10,
+      "liquidation_sell_cap": 999
+    },
+    "macro_mix": {
+      "phase_priority": [
+        "STRAWBERRY",
+        "CARROT",
+        "TOMATO",
+        "WHEAT",
+        "MELON"
+      ],
+      "phase_seed_priority": [
+        "STRAWBERRY",
+        "CARROT",
+        "TOMATO",
+        "WHEAT",
+        "MELON"
+      ],
+      "expansion_melon_cap": 12,
+      "production_melon_cap": 8
+    },
+    "deadline_sched": {},
+    "market_priority": {},
+    "opponent_supply_pressure": {
+      "lookahead_days": 1,
+      "supply_threshold": 12,
+      "healthy_price_ratio": 0.85,
+      "sell_cap": 32,
+      "products": [
+        "MELON",
+        "STRAWBERRY",
+        "WOOL",
+        "MILK"
+      ]
+    },
+    "market_commitment_guard": {
+      "price_floor": 0.65,
+      "products": [
+        "MELON",
+        "STRAWBERRY"
+      ]
+    },
+    "supply_aware_macro": {
+      "product": "MELON",
+      "min_day": 9,
+      "max_day": 11,
+      "lookahead_days": 1,
+      "supply_threshold": 24,
+      "healthy_price_ratio": 0.7,
+      "sell_cap": 48
+    },
+    "pressure_exec_macro": {
+      "product": "MELON",
+      "min_day": 9,
+      "max_day": 11,
+      "window_turns": 24,
+      "opponent_reachable_threshold": 24,
+      "self_executable_threshold": 1,
+      "healthy_price_ratio": 0.7,
+      "sell_cap": 48
+    },
+    "option_consumer": {
+      "min_day": 9,
+      "max_day": 18,
+      "min_cash_after_land": 900,
+      "min_herd": 8,
+      "min_crop_units": 32,
+      "max_paid_land": 2,
+      "target_hands": 10,
+      "target_wheat": 56,
+      "target_strawberry": 40,
+      "target_melon": 10,
+      "target_carrot": 8,
+      "target_tomato": 0
+    },
+    "option_consumer_v2": {
+      "enabled": false,
+      "min_day": 9,
+      "max_day": 18,
+      "min_cash_after_land": 900,
+      "min_herd": 8,
+      "min_crop_units": 32,
+      "max_paid_land": 2,
+      "target_hands": 10,
+      "target_wheat": 56,
+      "target_strawberry": 40,
+      "target_melon": 10,
+      "target_carrot": 8,
+      "target_tomato": 0,
+      "shed_liquidation_headroom": 10,
+      "min_liquidation_days": 8,
+      "cow_capital_reserve_mult": 1.0,
+      "crop_push_headroom": 16
+    },
+    "option_consumer_v3": {
+      "min_day": 9,
+      "max_day": 18,
+      "min_cash_after_land": 900,
+      "min_herd": 8,
+      "min_crop_units": 32,
+      "max_paid_land": 2,
+      "target_hands": 10,
+      "base_wheat": 50,
+      "base_strawberry": 34,
+      "base_melon": 15,
+      "base_carrot": 8,
+      "base_tomato": 0,
+      "v1_wheat": 56,
+      "v1_strawberry": 40,
+      "v1_melon": 10,
+      "v1_carrot": 8,
+      "v1_tomato": 0,
+      "opp_dump_threshold": 6,
+      "inv_glut_frac": 1.5,
+      "price_fall_frac": 0.05,
+      "min_mature_days": 6,
+      "price_slope_window": 6,
+      "min_liquidation_days": 8,
+      "recent_net_window_days": 1
+    },
+    "option_consumer_q56": {
+      "min_day": 9,
+      "max_day": 18,
+      "arm": "base",
+      "recent_net_window_days": 1,
+      "primary_crop": "MELON",
+      "base_wheat": 50,
+      "base_strawberry": 34,
+      "base_melon": 15,
+      "base_carrot": 8,
+      "base_tomato": 0,
+      "v1_wheat": 56,
+      "v1_strawberry": 40,
+      "v1_melon": 10,
+      "v1_carrot": 8,
+      "v1_tomato": 0,
+      "opp_dump_threshold": 6,
+      "inv_glut_frac": 1.5,
+      "price_fall_frac": 0.05,
+      "min_mature_days": 6,
+      "price_slope_window": 6,
+      "distilled_table": {}
+    },
+    "herd_feed_oracle": {
+      "min_day": 10,
+      "max_day": 24,
+      "min_herd": 10,
+      "feed_days": 3,
+      "wheat_tiles_per_feed_unit": 1,
+      "min_wheat_cap": 50,
+      "freeze_crops": [
+        "STRAWBERRY",
+        "MELON",
+        "CARROT",
+        "TOMATO"
+      ]
+    },
+    "resource_oracle": {
+      "buy_land": 3,
+      "hands": 4,
+      "crops": {
+        "WHEAT": 60,
+        "STRAWBERRY": 25,
+        "MELON": 15
+      },
+      "_note": "Rejected legacy Q48 static coarse-posture surrogate. Default OFF; do not treat as a time-expanded DP or tune this posture grid."
+    },
+    "backlog_crew": {
+      "min_day": 5,
+      "max_day": 24,
+      "trigger_ratio": 1.25,
+      "tasks_per_actor": 2,
+      "max_hands": 14
+    },
+    "capital_payback": {
+      "animal_cutoff_day": 18
+    },
+    "animal_roi_guard": {
+      "min_roi": 1.0,
+      "sellable_until_day": 28
+    },
+    "behavioral_search": {
+      "open_care": false,
+      "open_care_day": 1,
+      "early_wheat_procure": false,
+      "early_wheat_day": 3,
+      "large_herd_rebalance": false,
+      "large_herd_threshold": 12
+    },
+    "planner_behavior": {
+      "route_animal_care": false,
+      "route_animal_care_day": 3,
+      "early_wheat_priority": false,
+      "early_wheat_day": 3,
+      "large_herd_redirect": false,
+      "large_herd_threshold": 12,
+      "large_herd_crop_factor": 0.5
+    },
+    "route_zone": {
+      "zone_penalty": 6,
+      "shed_penalty": 4
+    },
+    "inventory_control": {
+      "min_marginal_frac": 0.9,
+      "products": [
+        "MELON",
+        "STRAWBERRY",
+        "WOOL",
+        "MILK"
+      ]
+    },
+    "mission_stick": {},
+    "day_cash_dp": {
+      "min_reserve": 400
+    },
+    "supply_interval": {
+      "dump_threshold": 6,
+      "hold_cap": 0,
+      "products": [
+        "MELON",
+        "STRAWBERRY"
+      ]
+    },
+    "interval_cvar_consumer": {
+      "cvar_alpha": 0.4,
+      "melon_enabled": false,
+      "wheat": {
+        "q10": 0.0,
+        "q90": 0.0,
+        "fitted": false
+      },
+      "melon": {
+        "q10": 0.0,
+        "q90": 0.0,
+        "fitted": false
+      }
+    },
+    "capital_macro_overlay": {
+      "macro": "none"
+    },
+    "overlay_lookup": {}
+  },
+  "_note": "Research layers default OFF unless explicitly promoted. Production explicitly enables staged_cap2, the verified opening_book, and terminal_sweep after terminal-sweep-001 passed train, validation, frozen-champion secondary, and holdout gates. The other layers are implemented and OPPONENT-GATED / CONFIDENCE-GATED (L2 throttles only when the OPPONENT drives the shared glut; L3 acts only when OpponentTracker.confidence()['WHEAT'] >= confidence_threshold; L4 only when opp_money is observable; phase_policy is a default-off sell-cadence lane; macro_mix is a default-off phase crop-mix bundle; deadline_sched is a default-off scheduler lane; market_priority is a default-off SELL-slot value ordering lane; opponent_supply_pressure is a default-off visible-supply front-run lane; market_commitment_guard is a default-off current-price crop commitment risk lane; supply_aware_macro is a default-off day9-11 visible-MELON pressure macro lane; pressure_exec_macro is a default-off richer visible-pressure plus self-executable MELON chain lane; option_consumer is a default-off P2/P3 day-boundary coupled option consumer; herd_feed_oracle is a default-off P2/P3 joint feed reserve and herd retention oracle; backlog_crew is a default-off day-level resource constraint lane; capital_payback is a default-off macro capex lane; animal_roi_guard is a default-off species-specific capex ROI lane). Promotion requires the BLUEPRINT double gate (mean+min non-regression on the frozen replay pool), recorded under src/agent/experiments/results/d_track_gate.json. IMPORTANT: the double gate (even with opponent-gating) shows all three layers REGRESS absolute reward on the frozen pool (market_impact -11.5k/-10.4k, e6_consumer -4.0k/-15.2k, meta_control -13.7k/-20.6k vs their own baseline), so they remain OFF. NOTE: the double gate optimizes absolute reward; the real promotion criterion is paired WIN RATE vs a representative opponent library (frozen pool is only 6 games). See MODELING \u00a76.4 / BLUEPRINT \u00a73 / AC-D."
+}
