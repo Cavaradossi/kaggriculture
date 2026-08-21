@@ -90,7 +90,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-FRONTIER-ORACLE-GAP-REVERIFY Correct A/B evidence and rerun the shared gate
 
-- **状态**：`PLAN_READY`。分支 `exp/win/frontier-oracle-gap-reverify` 从 `origin/main@7b2f6c2` 创建。正式路线名为 `oracle_frontier`（Oracle Frontier Falsification）与 `d1_teacher_gap`（D1 Teacher Gap Compiler）。
+- **状态**：`RUNNING / PLATEAU_UNRESOLVED`。分支 `exp/win/frontier-oracle-gap-reverify` 从 `origin/main@7b2f6c2` 创建。正式路线名为 `oracle_frontier`（Oracle Frontier Falsification）与 `d1_teacher_gap`（D1 Teacher Gap Compiler）。修复实现 `2a0fd71`：默认测试 554 passed、boundary scan OK、catalog 88/88 audit OK；workers 1/2 等价。beam-8 cheap sweep 未完成 episode，已原子断点于 easy/hard layer 8、boundary layer 4；beam 16/32 未启动，不得宣称 plateau。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`（当前视为 `no`；本卡不蒸馏、不打包、不上传。）
 - **distance_to_upload**：`BLOCKED: valid teacher gap -> separate DISTILL student card -> EVAL-01 -> release/package guard -> latest-two incumbent restore`。

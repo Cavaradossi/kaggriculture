@@ -1,0 +1,28 @@
+{
+  "status": "RUNNING",
+  "decision": "PLATEAU_UNRESOLVED",
+  "observed_at": "2026-08-21T10:00:34Z",
+  "code_commit": "2a0fd71",
+  "run_key": "d62bb0927b8bcd4647d29bd982ca9476dc677abba36d99b19e3c70fa14cce2e0",
+  "configuration": {
+    "days": "1-30",
+    "beam": 8,
+    "episodes": [94355264, 94355263, 94324507],
+    "workers_initial": 2,
+    "workers_after_rss_measurement": 3
+  },
+  "completed_episodes": 0,
+  "checkpoints": [
+    {"episode_id": 94324507, "layer": 4, "nodes": 1, "sha256": "4fa118eb464a570f3d4a6351d6b6c2ad657addd822b8d7d70fce72cb89021de3"},
+    {"episode_id": 94355263, "layer": 8, "nodes": 8, "sha256": "d5e3af48250a43080031760927136f8a601d862a6954a735ebd63f1e878b4c5d"},
+    {"episode_id": 94355264, "layer": 8, "nodes": 8, "sha256": "e69046f18897a6d0afeb221dcba4207009640d5f2415ad072282b136b97acc86"}
+  ],
+  "engineering_findings": [
+    "Episode-level ProcessPoolExecutor is deterministic for workers 1 and 2 on the preregistered equivalence probe.",
+    "The original harness did not pass the compiler checkpoint path and forced resume=false.",
+    "After repair, checkpoints are atomic, validate beam width, and resume across worker-count changes.",
+    "Days 1-30 with beam 8 is not a cheap sweep after the frontier reaches width 8; beam 16 and 32 were not started."
+  ],
+  "claim_boundary": "No plateau, replay margin, teacher-gap, or live-opponent conclusion is authorized.",
+  "resume_command": "python tools/run_b_dp_on_tetsuya8.py --days 1-30 --beam 8 --workers 3 --episode-ids 94355264,94355263,94324507 --harness beam_plateau_v1 --out src/agent/experiments/results/frontier_oracle_gap_reverify/beam8_sweep.json"
+}
