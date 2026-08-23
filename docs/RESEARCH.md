@@ -84,9 +84,24 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `RUNNING`。** 禁止打包。蒸馏未授权。
+**`CARD-D1-TEACHER-DISTILL` 为唯一 `PLAN_READY` 卡。修复后的 D1 teacher gate 由冻结 decision `c2fb02c` 授权；旧 Oracle/D1 replay 证据仍无效。** 禁止打包和上传。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
+
+### CARD-D1-TEACHER-DISTILL Distill accepted D1 plans into an online lookup
+
+- **状态**：`PLAN_READY`。分支 `exp/win/d1-teacher-distill` 从 `origin/main@7b2f6c2` 创建；冻结 teacher decision 与两份 gate 结果选择性迁入，production 默认保持 OFF。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`（本卡不打包、不上传）
+- **distance_to_upload**：`validation -> sealed holdout -> EVAL-01 -> release/package guard`
+- **Problem**：`DISTILL-01`、`VALUE-01`、`EVAL-01`、`POLICY-01`。
+- **假设**：D1 day-boundary option 可压缩为 confidence-gated day lookup，低共识时回退 production continuation，并在独立 split 保留正 paired delta。
+- **输入/输出**：冻结 D1 plan/frontier evidence -> lookup、默认 OFF student、manifest、validation/holdout paired JSON。
+- **数据边界**：split、阈值和 sealed holdout 见 `src/agent/experiments/prereg/d1_teacher_distill.json`；validation 通过前不得读取 seed 19103。
+- **主指标**：option fidelity、fallback coverage、paired game-margin delta、crash/illegal、p99/overage。
+- **预算**：训练 offline；student 确定性 O(1) lookup，必须满足 online-budget。
+- **停止条件**：provenance/split/OFF-path/validation/预算任一失败即停止，不读 holdout、不进入 EVAL-01。
+- **交付**：prereg、student 与测试、train/validation/holdout decision；通过只授权另开 EVAL-01 卡。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 

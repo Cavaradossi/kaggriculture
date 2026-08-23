@@ -1,0 +1,37 @@
+{
+  "id": "D1-TEACHER-DISTILL-001",
+  "card": "CARD-D1-TEACHER-DISTILL",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "DISTILL validation -> sealed holdout -> EVAL-01 -> release/package guard",
+  "registered_before_student_implementation": true,
+  "teacher_decision": "src/agent/experiments/results/frontier_oracle_gap_reverify/decision.json",
+  "labels": "counterfactual teacher plan options only; replay actions are forbidden as labels",
+  "student_candidates": ["majority_day_lookup", "confidence_gated_day_lookup"],
+  "fallback": "production_continuation",
+  "splits": {
+    "train_replay_episode_ids": [94355264, 94355263, 94345389, 94345388, 94335819],
+    "train_yarn14_seeds": [19100, 19101],
+    "validation_replay_episode_ids": [94335818, 94324506, 94324507],
+    "validation_yarn14_seeds": [19102],
+    "sealed_holdout_yarn14_seeds": [19103]
+  },
+  "validation_gate": {
+    "exact_option_fidelity_min": 0.60,
+    "fallback_coverage_max": 0.50,
+    "closed_loop_mean_paired_delta_min_exclusive": 0,
+    "crashes": 0,
+    "illegal_actions": 0
+  },
+  "holdout_gate": {
+    "production_control": "NON_WORSE",
+    "frozen_yarn14": "NON_WORSE",
+    "crashes": 0,
+    "illegal_actions": 0,
+    "online_budget_required": true
+  },
+  "budget": {"student_runtime": "online-budget", "inference": "deterministic O(1) lookup"},
+  "stop_conditions": ["provenance mismatch", "split overlap", "validation failure", "OFF-path behavior change", "online budget failure", "crash or illegal action"],
+  "production_default": "OFF until EVAL-01 and release gates pass",
+  "upload": "forbidden by this card"
+}
