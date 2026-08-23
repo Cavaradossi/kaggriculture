@@ -309,6 +309,7 @@ class EngineTransition:
             candidate_first=self.candidate_first,
             plan=node.plan + ((int(day), option),),
             state_key_day=int(day) + 1,
+            close_opponent=False,
         )
         return TransitionResult(
             option=option,
@@ -340,6 +341,7 @@ def run_engine_plan(
     plan: Sequence[Tuple[int, str]],
     state_key_day: Optional[int] = None,
     max_steps: Optional[int] = None,
+    close_opponent: bool = True,
 ) -> Dict[str, Any]:
     from kaggle_environments import make
     from src.agent.contracts import RunMode, set_run_mode
@@ -352,6 +354,9 @@ def run_engine_plan(
     env.reset()
     opp = opponent_factory()
     try:
+        reset_opponent = getattr(opp, "reset", None)
+        if callable(reset_opponent):
+            reset_opponent()
         lookup = _plan_lookup(plan)
         key = "terminal"
         steps = 0
@@ -375,9 +380,10 @@ def run_engine_plan(
             env.step([_copy_action(a0), _copy_action(a1)])
             steps += 1
     finally:
-        close = getattr(opp, "close", None)
-        if callable(close):
-            close()
+        if close_opponent:
+            close = getattr(opp, "close", None)
+            if callable(close):
+                close()
     rewards = terminal_rewards(env)
     seat = 0 if candidate_first else 1
     status = str(env.state[seat].status)

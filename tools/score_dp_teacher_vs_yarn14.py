@@ -43,13 +43,15 @@ def _run(seed, candidate_first, yarn_path, days, beam, checkpoint_path):
         "crash": False,
         "not_live_yarn14": True,
     }
-    teacher = compile_teacher_with_factory(
-        seed, "yarn14", lambda: IsolatedFileAgent(yarn_path), days=days, beam=beam,
-        candidate_first=candidate_first, checkpoint_path=checkpoint_path, resume=True,
-    )
-    plan = tuple((int(day), str(name)) for day, name in teacher["best"]["plan"])
-    candidate = run_engine_plan(seed, lambda: IsolatedFileAgent(yarn_path), candidate_first, plan)
-    control = run_engine_plan(seed, lambda: IsolatedFileAgent(yarn_path), candidate_first, ())
+    with IsolatedFileAgent(yarn_path) as yarn:
+        factory = lambda: yarn
+        teacher = compile_teacher_with_factory(
+            seed, "yarn14", factory, days=days, beam=beam,
+            candidate_first=candidate_first, checkpoint_path=checkpoint_path, resume=True,
+        )
+        plan = tuple((int(day), str(name)) for day, name in teacher["best"]["plan"])
+        candidate = run_engine_plan(seed, factory, candidate_first, plan, close_opponent=False)
+        control = run_engine_plan(seed, factory, candidate_first, (), close_opponent=False)
     rec.update({
         "candidate_reward": candidate["candidate_reward"],
         "opponent_reward": candidate["opponent_reward"],
