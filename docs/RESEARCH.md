@@ -84,13 +84,13 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-FRONTIER-ORACLE-GAP-REVERIFY` 为唯一 `RUNNING` 卡。旧 `oracle_frontier` replay Falsify 与 `d1_teacher_gap` tetsuya8 结果因 action offset 错误均为 `INVALIDATED_BY_REPLAY_ALIGNMENT`。** 禁止打包。蒸馏未授权。
+**`CARD-FRONTIER-ORACLE-GAP-REVERIFY` 已由修复后的 `d1_teacher_gap` 路线 `DECIDED_ACCEPT_D1_TEACHER_GAP`。旧 A/B 结果仍为 `INVALIDATED_BY_REPLAY_ALIGNMENT`，不得恢复；新 D1 证据仅授权从最新 `origin/main` 另开 DISTILL 卡。** 当前仍禁止打包和上传。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
 ### CARD-FRONTIER-ORACLE-GAP-REVERIFY Correct A/B evidence and rerun the shared gate
 
-- **状态**：`RUNNING / PLATEAU_UNRESOLVED`。分支 `exp/win/frontier-oracle-gap-reverify` 从 `origin/main@7b2f6c2` 创建。正式路线名为 `oracle_frontier`（Oracle Frontier Falsification）与 `d1_teacher_gap`（D1 Teacher Gap Compiler）。修复实现 `2a0fd71`：默认测试 554 passed、boundary scan OK、权威 `replay_catalog/references/top-live.json` 88/88 audit OK；workers 1/2 等价。beam-8 cheap sweep 未完成 episode，已原子断点于 easy/hard layer 8、boundary layer 4；beam 16/32 未启动，不得宣称 plateau。损坏 `.wt_oracle_frontier` 已恢复为 `archive/win/oracle-above-frontier-recovered-invalid` 后移除；A 的正式工具已选择性迁入本分支并统一使用共享 replay helper。
+- **状态**：`DECIDED_ACCEPT_D1_TEACHER_GAP / DISTILL_UNLOCKED_ONLY`。分支 `exp/win/frontier-oracle-gap-reverify` 从 `origin/main@7b2f6c2` 创建。修复后的 D1 beam-32 对权威 tetsuya8 压力电池为 8/8、0 crash、mean paired delta `+30307.375`；对冻结 yarn14、seeds 19100–19103 双座位为 8/8、0 crash、mean paired delta `+28716.5`。catalog 88/88 audit OK。beam 32 仍改善，plateau 未定，不宣称最小 beam。`oracle_frontier` 未重跑：D1 已独立通过共享门，且恢复的 Oracle 工具仍绑定失效 legacy evidence。完整 decision 与哈希见 `src/agent/experiments/results/frontier_oracle_gap_reverify/decision.json`。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`（当前视为 `no`；本卡不蒸馏、不打包、不上传。）
 - **distance_to_upload**：`BLOCKED: valid teacher gap -> separate DISTILL student card -> EVAL-01 -> release/package guard -> latest-two incumbent restore`。

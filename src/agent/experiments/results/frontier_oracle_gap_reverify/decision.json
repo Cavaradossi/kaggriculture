@@ -1,0 +1,40 @@
+{
+  "card": "CARD-FRONTIER-ORACLE-GAP-REVERIFY",
+  "decision": "DECIDED_ACCEPT_D1_TEACHER_GAP",
+  "decided_at": "2026-08-23T15:05:28Z",
+  "code_commit": "8e3130d0e1c0c3b94474d4dcab71f446d2f6d84a",
+  "d1_teacher_gap": {
+    "configuration": {"days": "1-30", "beam": 32},
+    "replay_top": {
+      "path": "src/agent/experiments/results/frontier_oracle_gap_reverify/d1_beam32_full.json",
+      "sha256": "3b053e7b4313ee5f1751f4c178a327f14600b9b9600fb448d8ef0a3503c83cc8",
+      "games": 8,
+      "wins": 8,
+      "crashes": 0,
+      "mean_delta_margin": 30307.375,
+      "verdict": "PASS"
+    },
+    "yarn14": {
+      "path": "src/agent/experiments/results/frontier_oracle_gap_reverify/d1_beam32_vs_yarn14.json",
+      "sha256": "9f8026c29b1879cf23397adfdced6c8d65e0bf9a229f4518484a761b5e7a5ada",
+      "seeds": [19100, 19101, 19102, 19103],
+      "games": 8,
+      "wins": 8,
+      "crashes": 0,
+      "mean_delta_margin": 28716.5,
+      "verdict": "PASS_NON_WORSE"
+    }
+  },
+  "provenance": {
+    "battery_sha256": "cde0d63cc3da83467f66416bb78498905f866e1a3a5b3eec000115543c1b03e8",
+    "catalog_sha256": "f010e1f5826de5b732025a01d8b98f173286d0d265e99426f27ac1e334323041",
+    "catalog_audit": "REPLAY CATALOG OK: 88 episodes"
+  },
+  "oracle_frontier": {
+    "decision": "NOT_RERUN_NOT_REQUIRED_FOR_UNLOCK",
+    "reason": "D1 independently passed the shared gate; recovered Oracle tools still bind invalidated legacy evidence and require a separate corrected harness before reuse."
+  },
+  "beam_plateau": "UNRESOLVED_BEAM32_IMPROVED",
+  "claim_boundary": "The teacher beat frozen replay pressure traces and a frozen yarn14 artifact. This is not evidence of beating the live tetsuya policy.",
+  "authorization": "May create a separate DISTILL research card from latest origin/main. No production change, package, or upload is authorized by this decision."
+}
