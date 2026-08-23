@@ -1,0 +1,18 @@
+{
+  "kind": "seat1_live_evidence_reaudit",
+  "parser_fix_commit": "f5bb937",
+  "status_definitions": {
+    "PENDING_REAUDIT": "base predates parser fix and live seat-1 dependency is not yet proven",
+    "INVALIDATED_BY_STATE_PARSER_BUG": "confirmed missing-step parser path affected seat-1",
+    "VALID_UNAFFECTED": "harness does not use the affected production parser",
+    "REVERIFIED": "rerun after parser fix with seat-1 health check"
+  },
+  "entries": [
+    {"artifact": "d1_distill_student/validation_production_gate_001.json", "base": "pre-f5bb937", "status": "INVALIDATED_BY_STATE_PARSER_BUG"},
+    {"artifact": "d1_teacher_distill/train_validation.json", "base": "pre-f5bb937", "status": "INVALIDATED_BY_STATE_PARSER_BUG"},
+    {"artifact": "d1_distill_student_reverify/paired_train.json", "base": "f9e326e", "status": "REVERIFIED"},
+    {"artifact": "d1_teacher_distill_reverify/paired_train.json", "base": "f9e326e", "status": "REVERIFIED"},
+    {"artifact": "frontier_oracle_gap_reverify/d1_beam32_full.json", "base": "dedicated_replay_harness", "status": "VALID_UNAFFECTED"},
+    {"artifact": "frontier_oracle_gap_reverify/d1_beam32_vs_yarn14.json", "base": "dedicated_yarn14_harness", "status": "VALID_UNAFFECTED"}
+  ]
+}
