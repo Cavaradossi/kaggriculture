@@ -120,6 +120,30 @@ def test_act012_bad_or_inconsistent_time_marks_state_invalid(
     assert agent(obs, None) == empty_action()
 
 
+def test_missing_step_derives_from_valid_day_and_hour():
+    obs = _obs()
+    obs.pop("step")
+    obs.update({"day": 7, "hour": 13})
+
+    state = GameState(obs)
+
+    assert state.parse_valid is True
+    assert state.day == 7
+    assert state.hour == 13
+    assert state.step == 7 * 24 + 13
+    assert "missing_step" not in state.parse_warnings
+
+
+def test_explicit_invalid_step_is_not_replaced_by_day_and_hour():
+    obs = _obs()
+    obs.update({"day": 7, "hour": 13, "step": "bad"})
+
+    state = GameState(obs)
+
+    assert state.parse_valid is False
+    assert "invalid_step" in state.parse_warnings
+
+
 def test_act010_malformed_nested_fields_keep_accessors_total():
     obs = _obs()
     obs["farms"][0] = {
