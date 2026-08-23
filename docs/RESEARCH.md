@@ -84,13 +84,13 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-D1-TEACHER-DISTILL` 为唯一 `PLAN_READY` 卡。修复后的 D1 teacher gate 由冻结 decision `c2fb02c` 授权；旧 Oracle/D1 replay 证据仍无效。** 禁止打包和上传。
+**`CARD-D1-TEACHER-DISTILL` 已 `DECIDED_REJECT_DAY_LOOKUP_CAPACITY`。修复后的 D1 teacher gap 仍有效，但 day-only student 未过 validation；sealed holdout 未读。当前没有自动授权的下一卡。** 禁止 EVAL-01、打包和上传。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
 ### CARD-D1-TEACHER-DISTILL Distill accepted D1 plans into an online lookup
 
-- **状态**：`PLAN_READY`。分支 `exp/win/d1-teacher-distill` 从 `origin/main@7b2f6c2` 创建；冻结 teacher decision 与两份 gate 结果选择性迁入，production 默认保持 OFF。
+- **状态**：`DECIDED_REJECT_DAY_LOOKUP_CAPACITY`。majority lookup validation fidelity `0.520`、fallback `0`；confidence-gated lookup fidelity `0.5533`、fallback `0.50`，均未达预注册 `0.60`。seed 19103 sealed holdout 未读；production 未改。证据见 `src/agent/experiments/results/d1_teacher_distill/`。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`（本卡不打包、不上传）
 - **distance_to_upload**：`validation -> sealed holdout -> EVAL-01 -> release/package guard`

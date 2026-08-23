@@ -1,0 +1,882 @@
+{
+  "candidates": {
+    "confidence_gated_day_lookup": {
+      "fallback_days": [
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        18,
+        20,
+        22,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "lookup": {
+        "1": "production_continuation",
+        "10": "production_continuation",
+        "11": "production_continuation",
+        "12": "production_continuation",
+        "13": "production_continuation",
+        "14": "production_continuation",
+        "15": "production_continuation",
+        "16": "production_continuation",
+        "17": "production_continuation",
+        "18": "production_continuation",
+        "19": "dump_only",
+        "2": "production_continuation",
+        "20": "production_continuation",
+        "21": "dump_only",
+        "22": "production_continuation",
+        "23": "dump_only",
+        "24": "dump_only",
+        "25": "production_continuation",
+        "26": "production_continuation",
+        "27": "production_continuation",
+        "28": "production_continuation",
+        "29": "production_continuation",
+        "3": "production_continuation",
+        "30": "production_continuation",
+        "4": "production_continuation",
+        "5": "production_continuation",
+        "6": "production_continuation",
+        "7": "production_continuation",
+        "8": "production_continuation",
+        "9": "production_continuation"
+      },
+      "train": {
+        "by_day": {
+          "1": {
+            "hits": 9,
+            "n": 9
+          },
+          "10": {
+            "hits": 3,
+            "n": 9
+          },
+          "11": {
+            "hits": 4,
+            "n": 9
+          },
+          "12": {
+            "hits": 3,
+            "n": 9
+          },
+          "13": {
+            "hits": 7,
+            "n": 9
+          },
+          "14": {
+            "hits": 5,
+            "n": 9
+          },
+          "15": {
+            "hits": 7,
+            "n": 9
+          },
+          "16": {
+            "hits": 7,
+            "n": 9
+          },
+          "17": {
+            "hits": 7,
+            "n": 9
+          },
+          "18": {
+            "hits": 3,
+            "n": 9
+          },
+          "19": {
+            "hits": 6,
+            "n": 9
+          },
+          "2": {
+            "hits": 9,
+            "n": 9
+          },
+          "20": {
+            "hits": 4,
+            "n": 9
+          },
+          "21": {
+            "hits": 7,
+            "n": 9
+          },
+          "22": {
+            "hits": 5,
+            "n": 9
+          },
+          "23": {
+            "hits": 6,
+            "n": 9
+          },
+          "24": {
+            "hits": 6,
+            "n": 9
+          },
+          "25": {
+            "hits": 6,
+            "n": 9
+          },
+          "26": {
+            "hits": 3,
+            "n": 9
+          },
+          "27": {
+            "hits": 3,
+            "n": 9
+          },
+          "28": {
+            "hits": 4,
+            "n": 9
+          },
+          "29": {
+            "hits": 0,
+            "n": 9
+          },
+          "3": {
+            "hits": 9,
+            "n": 9
+          },
+          "30": {
+            "hits": 2,
+            "n": 9
+          },
+          "4": {
+            "hits": 9,
+            "n": 9
+          },
+          "5": {
+            "hits": 9,
+            "n": 9
+          },
+          "6": {
+            "hits": 5,
+            "n": 9
+          },
+          "7": {
+            "hits": 3,
+            "n": 9
+          },
+          "8": {
+            "hits": 6,
+            "n": 9
+          },
+          "9": {
+            "hits": 4,
+            "n": 9
+          }
+        },
+        "exact_option_fidelity": 0.5962962962962963,
+        "fallback_coverage": 0.5,
+        "n_labels": 270
+      },
+      "validation": {
+        "by_day": {
+          "1": {
+            "hits": 5,
+            "n": 5
+          },
+          "10": {
+            "hits": 4,
+            "n": 5
+          },
+          "11": {
+            "hits": 2,
+            "n": 5
+          },
+          "12": {
+            "hits": 3,
+            "n": 5
+          },
+          "13": {
+            "hits": 2,
+            "n": 5
+          },
+          "14": {
+            "hits": 1,
+            "n": 5
+          },
+          "15": {
+            "hits": 2,
+            "n": 5
+          },
+          "16": {
+            "hits": 2,
+            "n": 5
+          },
+          "17": {
+            "hits": 2,
+            "n": 5
+          },
+          "18": {
+            "hits": 2,
+            "n": 5
+          },
+          "19": {
+            "hits": 2,
+            "n": 5
+          },
+          "2": {
+            "hits": 5,
+            "n": 5
+          },
+          "20": {
+            "hits": 3,
+            "n": 5
+          },
+          "21": {
+            "hits": 3,
+            "n": 5
+          },
+          "22": {
+            "hits": 4,
+            "n": 5
+          },
+          "23": {
+            "hits": 2,
+            "n": 5
+          },
+          "24": {
+            "hits": 2,
+            "n": 5
+          },
+          "25": {
+            "hits": 3,
+            "n": 5
+          },
+          "26": {
+            "hits": 1,
+            "n": 5
+          },
+          "27": {
+            "hits": 3,
+            "n": 5
+          },
+          "28": {
+            "hits": 3,
+            "n": 5
+          },
+          "29": {
+            "hits": 1,
+            "n": 5
+          },
+          "3": {
+            "hits": 5,
+            "n": 5
+          },
+          "30": {
+            "hits": 1,
+            "n": 5
+          },
+          "4": {
+            "hits": 5,
+            "n": 5
+          },
+          "5": {
+            "hits": 5,
+            "n": 5
+          },
+          "6": {
+            "hits": 3,
+            "n": 5
+          },
+          "7": {
+            "hits": 1,
+            "n": 5
+          },
+          "8": {
+            "hits": 2,
+            "n": 5
+          },
+          "9": {
+            "hits": 4,
+            "n": 5
+          }
+        },
+        "exact_option_fidelity": 0.5533333333333333,
+        "fallback_coverage": 0.5,
+        "n_labels": 150
+      },
+      "validation_pass": false
+    },
+    "majority_day_lookup": {
+      "lookup": {
+        "1": "production_continuation",
+        "10": "production_continuation",
+        "11": "production_continuation",
+        "12": "production_continuation",
+        "13": "production_continuation",
+        "14": "production_continuation",
+        "15": "production_continuation",
+        "16": "production_continuation",
+        "17": "production_continuation",
+        "18": "dump_only",
+        "19": "dump_only",
+        "2": "production_continuation",
+        "20": "dump_only",
+        "21": "dump_only",
+        "22": "production_continuation",
+        "23": "dump_only",
+        "24": "dump_only",
+        "25": "production_continuation",
+        "26": "dump_only",
+        "27": "dump_only",
+        "28": "product_dump",
+        "29": "wheat_cap_only",
+        "3": "production_continuation",
+        "30": "product_dump",
+        "4": "production_continuation",
+        "5": "production_continuation",
+        "6": "production_continuation",
+        "7": "engine_min_land_dump",
+        "8": "production_continuation",
+        "9": "production_continuation"
+      },
+      "train": {
+        "by_day": {
+          "1": {
+            "hits": 9,
+            "n": 9
+          },
+          "10": {
+            "hits": 3,
+            "n": 9
+          },
+          "11": {
+            "hits": 4,
+            "n": 9
+          },
+          "12": {
+            "hits": 3,
+            "n": 9
+          },
+          "13": {
+            "hits": 7,
+            "n": 9
+          },
+          "14": {
+            "hits": 5,
+            "n": 9
+          },
+          "15": {
+            "hits": 7,
+            "n": 9
+          },
+          "16": {
+            "hits": 7,
+            "n": 9
+          },
+          "17": {
+            "hits": 7,
+            "n": 9
+          },
+          "18": {
+            "hits": 4,
+            "n": 9
+          },
+          "19": {
+            "hits": 6,
+            "n": 9
+          },
+          "2": {
+            "hits": 9,
+            "n": 9
+          },
+          "20": {
+            "hits": 4,
+            "n": 9
+          },
+          "21": {
+            "hits": 7,
+            "n": 9
+          },
+          "22": {
+            "hits": 5,
+            "n": 9
+          },
+          "23": {
+            "hits": 6,
+            "n": 9
+          },
+          "24": {
+            "hits": 6,
+            "n": 9
+          },
+          "25": {
+            "hits": 6,
+            "n": 9
+          },
+          "26": {
+            "hits": 3,
+            "n": 9
+          },
+          "27": {
+            "hits": 3,
+            "n": 9
+          },
+          "28": {
+            "hits": 4,
+            "n": 9
+          },
+          "29": {
+            "hits": 3,
+            "n": 9
+          },
+          "3": {
+            "hits": 9,
+            "n": 9
+          },
+          "30": {
+            "hits": 3,
+            "n": 9
+          },
+          "4": {
+            "hits": 9,
+            "n": 9
+          },
+          "5": {
+            "hits": 9,
+            "n": 9
+          },
+          "6": {
+            "hits": 5,
+            "n": 9
+          },
+          "7": {
+            "hits": 4,
+            "n": 9
+          },
+          "8": {
+            "hits": 6,
+            "n": 9
+          },
+          "9": {
+            "hits": 4,
+            "n": 9
+          }
+        },
+        "exact_option_fidelity": 0.6185185185185185,
+        "fallback_coverage": 0.0,
+        "n_labels": 270
+      },
+      "validation": {
+        "by_day": {
+          "1": {
+            "hits": 5,
+            "n": 5
+          },
+          "10": {
+            "hits": 4,
+            "n": 5
+          },
+          "11": {
+            "hits": 2,
+            "n": 5
+          },
+          "12": {
+            "hits": 3,
+            "n": 5
+          },
+          "13": {
+            "hits": 2,
+            "n": 5
+          },
+          "14": {
+            "hits": 1,
+            "n": 5
+          },
+          "15": {
+            "hits": 2,
+            "n": 5
+          },
+          "16": {
+            "hits": 2,
+            "n": 5
+          },
+          "17": {
+            "hits": 2,
+            "n": 5
+          },
+          "18": {
+            "hits": 1,
+            "n": 5
+          },
+          "19": {
+            "hits": 2,
+            "n": 5
+          },
+          "2": {
+            "hits": 5,
+            "n": 5
+          },
+          "20": {
+            "hits": 1,
+            "n": 5
+          },
+          "21": {
+            "hits": 3,
+            "n": 5
+          },
+          "22": {
+            "hits": 4,
+            "n": 5
+          },
+          "23": {
+            "hits": 2,
+            "n": 5
+          },
+          "24": {
+            "hits": 2,
+            "n": 5
+          },
+          "25": {
+            "hits": 3,
+            "n": 5
+          },
+          "26": {
+            "hits": 4,
+            "n": 5
+          },
+          "27": {
+            "hits": 1,
+            "n": 5
+          },
+          "28": {
+            "hits": 2,
+            "n": 5
+          },
+          "29": {
+            "hits": 0,
+            "n": 5
+          },
+          "3": {
+            "hits": 5,
+            "n": 5
+          },
+          "30": {
+            "hits": 0,
+            "n": 5
+          },
+          "4": {
+            "hits": 5,
+            "n": 5
+          },
+          "5": {
+            "hits": 5,
+            "n": 5
+          },
+          "6": {
+            "hits": 3,
+            "n": 5
+          },
+          "7": {
+            "hits": 1,
+            "n": 5
+          },
+          "8": {
+            "hits": 2,
+            "n": 5
+          },
+          "9": {
+            "hits": 4,
+            "n": 5
+          }
+        },
+        "exact_option_fidelity": 0.52,
+        "fallback_coverage": 0.0,
+        "n_labels": 150
+      },
+      "validation_pass": false
+    }
+  },
+  "consensus": {
+    "1": {
+      "confidence": 1.0,
+      "option": "production_continuation",
+      "votes": {
+        "production_continuation": 9
+      }
+    },
+    "10": {
+      "confidence": 0.3333333333333333,
+      "option": "production_continuation",
+      "votes": {
+        "engine_min_land_dump_d8": 2,
+        "engine_min_land_dump_d8_yarn14_product": 2,
+        "product_dump": 2,
+        "production_continuation": 3
+      }
+    },
+    "11": {
+      "confidence": 0.4444444444444444,
+      "option": "production_continuation",
+      "votes": {
+        "engine_min_land_dump": 1,
+        "product_dump": 1,
+        "production_continuation": 4,
+        "thin_herd_land3_dump": 3
+      }
+    },
+    "12": {
+      "confidence": 0.3333333333333333,
+      "option": "production_continuation",
+      "votes": {
+        "engine_min_land_dump_d8_yarn14": 2,
+        "engine_min_land_dump_d8_yarn14_product": 1,
+        "product_dump": 1,
+        "production_continuation": 3,
+        "thin_herd_land3_dump": 2
+      }
+    },
+    "13": {
+      "confidence": 0.7777777777777778,
+      "option": "production_continuation",
+      "votes": {
+        "product_dump": 1,
+        "production_continuation": 7,
+        "thin_herd_land3_dump": 1
+      }
+    },
+    "14": {
+      "confidence": 0.5555555555555556,
+      "option": "production_continuation",
+      "votes": {
+        "production_continuation": 5,
+        "thin_herd_land3_dump": 3,
+        "wheat_cap_only": 1
+      }
+    },
+    "15": {
+      "confidence": 0.7777777777777778,
+      "option": "production_continuation",
+      "votes": {
+        "engine_min_land_dump_d8_yarn14": 1,
+        "production_continuation": 7,
+        "wheat_cap_only": 1
+      }
+    },
+    "16": {
+      "confidence": 0.7777777777777778,
+      "option": "production_continuation",
+      "votes": {
+        "engine_min_land_dump_d8_yarn14": 1,
+        "production_continuation": 7,
+        "wheat_cap_only": 1
+      }
+    },
+    "17": {
+      "confidence": 0.7777777777777778,
+      "option": "production_continuation",
+      "votes": {
+        "dump_only": 2,
+        "production_continuation": 7
+      }
+    },
+    "18": {
+      "confidence": 0.4444444444444444,
+      "option": "dump_only",
+      "votes": {
+        "dump_only": 4,
+        "engine_min_land_dump_d8_yarn14_product": 2,
+        "production_continuation": 3
+      }
+    },
+    "19": {
+      "confidence": 0.6666666666666666,
+      "option": "dump_only",
+      "votes": {
+        "dump_only": 6,
+        "production_continuation": 3
+      }
+    },
+    "2": {
+      "confidence": 1.0,
+      "option": "production_continuation",
+      "votes": {
+        "production_continuation": 9
+      }
+    },
+    "20": {
+      "confidence": 0.4444444444444444,
+      "option": "dump_only",
+      "votes": {
+        "dump_only": 4,
+        "production_continuation": 4,
+        "thin_herd_land3_dump": 1
+      }
+    },
+    "21": {
+      "confidence": 0.7777777777777778,
+      "option": "dump_only",
+      "votes": {
+        "dump_only": 7,
+        "engine_min_land_dump_d8_yarn14_product": 1,
+        "production_continuation": 1
+      }
+    },
+    "22": {
+      "confidence": 0.5555555555555556,
+      "option": "production_continuation",
+      "votes": {
+        "dump_only": 3,
+        "production_continuation": 5,
+        "thin_herd_land3_dump": 1
+      }
+    },
+    "23": {
+      "confidence": 0.6666666666666666,
+      "option": "dump_only",
+      "votes": {
+        "dump_only": 6,
+        "production_continuation": 3
+      }
+    },
+    "24": {
+      "confidence": 0.6666666666666666,
+      "option": "dump_only",
+      "votes": {
+        "dump_only": 6,
+        "product_dump": 1,
+        "production_continuation": 2
+      }
+    },
+    "25": {
+      "confidence": 0.6666666666666666,
+      "option": "production_continuation",
+      "votes": {
+        "dump_only": 3,
+        "production_continuation": 6
+      }
+    },
+    "26": {
+      "confidence": 0.3333333333333333,
+      "option": "dump_only",
+      "votes": {
+        "dump_only": 3,
+        "engine_min_land_dump_d8_yarn14": 1,
+        "product_dump": 2,
+        "production_continuation": 3
+      }
+    },
+    "27": {
+      "confidence": 0.3333333333333333,
+      "option": "dump_only",
+      "votes": {
+        "dump_only": 3,
+        "engine_min_land_dump_d8_yarn14": 1,
+        "engine_min_land_dump_d8_yarn14_product": 2,
+        "production_continuation": 3
+      }
+    },
+    "28": {
+      "confidence": 0.4444444444444444,
+      "option": "product_dump",
+      "votes": {
+        "engine_min_land_dump_d8_yarn14_product": 1,
+        "product_dump": 4,
+        "production_continuation": 4
+      }
+    },
+    "29": {
+      "confidence": 0.3333333333333333,
+      "option": "wheat_cap_only",
+      "votes": {
+        "dump_only": 1,
+        "engine_min_land_dump_d8_yarn14": 1,
+        "product_dump": 2,
+        "thin_herd_land3_dump": 2,
+        "wheat_cap_only": 3
+      }
+    },
+    "3": {
+      "confidence": 1.0,
+      "option": "production_continuation",
+      "votes": {
+        "production_continuation": 9
+      }
+    },
+    "30": {
+      "confidence": 0.3333333333333333,
+      "option": "product_dump",
+      "votes": {
+        "dump_only": 1,
+        "engine_min_land_dump_d8": 1,
+        "product_dump": 3,
+        "production_continuation": 2,
+        "thin_herd_land3_dump": 1,
+        "wheat_cap_only": 1
+      }
+    },
+    "4": {
+      "confidence": 1.0,
+      "option": "production_continuation",
+      "votes": {
+        "production_continuation": 9
+      }
+    },
+    "5": {
+      "confidence": 1.0,
+      "option": "production_continuation",
+      "votes": {
+        "production_continuation": 9
+      }
+    },
+    "6": {
+      "confidence": 0.5555555555555556,
+      "option": "production_continuation",
+      "votes": {
+        "product_dump": 4,
+        "production_continuation": 5
+      }
+    },
+    "7": {
+      "confidence": 0.4444444444444444,
+      "option": "engine_min_land_dump",
+      "votes": {
+        "engine_min_land_dump": 4,
+        "engine_min_land_dump_d8_yarn14_product": 1,
+        "product_dump": 1,
+        "production_continuation": 3
+      }
+    },
+    "8": {
+      "confidence": 0.6666666666666666,
+      "option": "production_continuation",
+      "votes": {
+        "engine_min_land_dump_d8": 2,
+        "product_dump": 1,
+        "production_continuation": 6
+      }
+    },
+    "9": {
+      "confidence": 0.4444444444444444,
+      "option": "production_continuation",
+      "votes": {
+        "engine_min_land_dump_d8": 2,
+        "product_dump": 2,
+        "production_continuation": 4,
+        "thin_herd_land3_dump": 1
+      }
+    }
+  },
+  "consensus_min": 0.6,
+  "inputs": {
+    "prereg_sha256": "717f52b4a721aa1ea6d3b0238dd42b8bc032ec56ff9413cf77073232d611a705",
+    "replay_sha256": "3b053e7b4313ee5f1751f4c178a327f14600b9b9600fb448d8ef0a3503c83cc8",
+    "yarn14_sha256": "9f8026c29b1879cf23397adfdced6c8d65e0bf9a229f4518484a761b5e7a5ada"
+  },
+  "kind": "d1_day_lookup_distillation",
+  "sealed_holdout_read": false,
+  "selected_candidate": null,
+  "teacher_decision": "DECIDED_ACCEPT_D1_TEACHER_GAP",
+  "train_rows": 9,
+  "validation_pass": false,
+  "validation_rows": 5
+}

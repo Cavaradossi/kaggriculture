@@ -1,0 +1,14 @@
+{
+  "card": "CARD-D1-TEACHER-DISTILL",
+  "decision": "DECIDED_REJECT_DAY_LOOKUP_CAPACITY",
+  "validation": {
+    "majority_day_lookup": {"exact_option_fidelity": 0.52, "fallback_coverage": 0.0, "pass": false},
+    "confidence_gated_day_lookup": {"exact_option_fidelity": 0.5533333333333333, "fallback_coverage": 0.5, "pass": false},
+    "required_exact_option_fidelity": 0.60
+  },
+  "sealed_holdout_read": false,
+  "production_changed": false,
+  "eval_01_authorized": false,
+  "package_authorized": false,
+  "conclusion": "Day alone cannot represent the accepted D1 teacher plans. A future card needs observable state features and counterfactual option values; threshold tuning on this card is forbidden."
+}
