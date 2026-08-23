@@ -13,6 +13,6 @@
     {"artifact": "d1_distill_student_reverify/paired_train.json", "base": "f9e326e", "status": "REVERIFIED"},
     {"artifact": "d1_teacher_distill_reverify/paired_train.json", "base": "f9e326e", "status": "REVERIFIED"},
     {"artifact": "frontier_oracle_gap_reverify/d1_beam32_full.json", "base": "dedicated_replay_harness", "status": "VALID_UNAFFECTED"},
-    {"artifact": "frontier_oracle_gap_reverify/d1_beam32_vs_yarn14.json", "base": "dedicated_yarn14_harness", "status": "VALID_UNAFFECTED"}
+    {"artifact": "frontier_oracle_gap_reverify/d1_beam32_vs_yarn14.json", "base": "dedicated_yarn14_harness", "status": "INVALIDATED_BY_STATE_PARSER_BUG", "reason": "frozen yarn14 scores 2999 when loaded as seat 1; dedicated harness still forwards missing-step observation"}
   ]
 }
