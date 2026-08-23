@@ -7,6 +7,7 @@ The output is research evidence, not upload authorization.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor, as_completed
 import hashlib
 import json
 import os
@@ -71,6 +72,14 @@ def _run(seed, candidate_first, yarn_path, days, beam, checkpoint_path):
     return rec
 
 
+def _atomic_json(path, payload):
+    temporary = path + ".tmp"
+    with open(temporary, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2)
+        fh.write("\n")
+    os.replace(temporary, path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -78,6 +87,7 @@ def main():
     ap.add_argument("--days", default="1-30")
     ap.add_argument("--beam", type=int, default=32)
     ap.add_argument("--yarn14", default=YARN14)
+    ap.add_argument("--workers", type=int, default=1)
     args = ap.parse_args()
     if not os.path.isfile(args.yarn14):
         raise SystemExit("missing yarn14 artifact: %s" % args.yarn14)
@@ -96,28 +106,49 @@ def main():
             done = {(int(r["seed"]), bool(r["candidate_first"])): r for r in rows if not r.get("crash")}
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     checkpoint_root = os.path.join(os.path.dirname(os.path.abspath(args.out)), "yarn14_checkpoints")
+    pending = []
     for index, (seed, first) in enumerate(jobs, 1):
         key = (seed, first)
         if key in done:
             print("skip seed=%s first=%s %d/%d" % (seed, first, index, len(jobs)), flush=True)
             continue
-        print("score seed=%s first=%s %d/%d" % (seed, first, index, len(jobs)), flush=True)
         checkpoint_path = os.path.join(checkpoint_root, "%s-%s-%s.json" % (run_key, seed, int(first)))
-        row = _run(seed, first, args.yarn14, days, args.beam, checkpoint_path)
+        pending.append((index, seed, first, checkpoint_path))
+
+    def accept(index, seed, first, row):
+        nonlocal rows
+        key = (seed, first)
         row.update({"index": index, "n_total": len(jobs)})
         rows = [r for r in rows if (int(r["seed"]), bool(r["candidate_first"])) != key]
         rows.append(row)
         payload = {"kind": "dp_teacher_vs_yarn14", "run_key": run_key, "yarn14_sha256": yarn_sha256, "seeds": list(SEEDS), "beam": args.beam, "days": list(days), "n_done": len(rows), "n_total": len(jobs), "crashes": sum(bool(r.get("crash")) for r in rows), "games": rows}
-        with open(args.out, "w", encoding="utf-8") as fh:
-            json.dump(payload, fh, indent=2)
-            fh.write("\n")
+        _atomic_json(args.out, payload)
+        print("done seed=%s first=%s %d/%d" % (seed, first, len(rows), len(jobs)), flush=True)
         if row.get("crash"):
             raise SystemExit("crash in seed %s first=%s" % (seed, first))
+        return payload
+
+    if args.workers < 1:
+        ap.error("--workers must be >= 1")
+    payload = {"kind": "dp_teacher_vs_yarn14", "run_key": run_key, "games": rows}
+    if args.workers == 1:
+        for index, seed, first, checkpoint_path in pending:
+            print("score seed=%s first=%s %d/%d" % (seed, first, index, len(jobs)), flush=True)
+            row = _run(seed, first, args.yarn14, days, args.beam, checkpoint_path)
+            payload = accept(index, seed, first, row)
+    else:
+        with ProcessPoolExecutor(max_workers=args.workers) as executor:
+            futures = {
+                executor.submit(_run, seed, first, args.yarn14, days, args.beam, checkpoint_path):
+                (index, seed, first)
+                for index, seed, first, checkpoint_path in pending
+            }
+            for future in as_completed(futures):
+                index, seed, first = futures[future]
+                payload = accept(index, seed, first, future.result())
     margins = [float(r["delta_margin"]) for r in rows]
     payload.update({"n_done": len(rows), "crashes": sum(bool(r.get("crash")) for r in rows), "wins": sum(m > 0 for m in margins), "draws": sum(m == 0 for m in margins), "losses": sum(m < 0 for m in margins), "mean_delta_margin": sum(margins) / len(margins) if margins else 0.0, "games": rows})
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh, indent=2)
-        fh.write("\n")
+    _atomic_json(args.out, payload)
     print("wrote", args.out, flush=True)
 
 
