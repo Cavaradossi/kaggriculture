@@ -1,0 +1,161 @@
+{
+  "id": "YARN14-ENSEMBLE-CAPACITY-DISTILL-001",
+  "card": "CARD-YARN14-ENSEMBLE-CAPACITY-DISTILL",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "base_main_commit": "d1314efb1eba35af5a991535c7a30973193941d7",
+  "seat1_state_parser_fix_commit": "f5bb93734cccf837c6e1e4426d9009c6d8b5f5fe",
+  "source_failure": {
+    "card": "YARN14-SAFE-RESIDUAL-DISTILL-001",
+    "record_commit": "0404101050ebd1dfe273b6873c3822883be554ed",
+    "decision_sha256": "cc76b1dc93391e40c39871fd63b7547d1797fd1f8ce5c066f260f43944c97295",
+    "calibration_signal": "thin_herd_land3_dump mean_game_margin=1125.75 paired_score=0.6875",
+    "confirm_failure": "mean_game_margin=-412.0625 paired_score=0.5625 Wilson95_low=0.33178195606776517",
+    "failure_bucket": "context_selection_variance_and_seed_generalization"
+  },
+  "hypothesis": "Seed-cluster grouped bagging or compact gradient boosting can reduce the context-selection variance of a single shallow tree and preserve positive residual intent advantage over repaired yarn14 on disjoint closed-loop seed clusters.",
+  "single_design_dimension": "Student model capacity and aggregation. Teacher targets, online observable features, intent registry, action projection, repaired-yarn14 continuation, safety contracts, and production default remain fixed.",
+  "frozen_supervision": {
+    "ranking_dataset": "src/agent/experiments/results/intent_ranking_distill/ranking_train.json",
+    "ranking_dataset_source_commit": "b36fe140cd360845e7fe59051ad5358e053ab472",
+    "ranking_dataset_sha256": "fd8da42a5d58f35a36fed0e8d40d68da15d84567618f3ba476b305f25d51346d",
+    "ranking_rows": 348,
+    "ranking_seed_clusters": [23000, 23001, 23002, 23003, 23004, 23005],
+    "teacher_artifact_sha256": "4cde5519743c3e991d7d83727757fb7bbb4363b5d12ed93a1b7c0cef27bcd800",
+    "teacher_decision": "DECIDED_ACCEPT_D1_TEACHER_GAP",
+    "option_registry_sha256": "8d0921c3b5bf20db678e1f87a58554a82fcc1368999765174dceac9c31eeaa5b",
+    "ranking_semantics": "one-day option substitution with the frozen teacher tail; full-horizon value is privileged offline supervision",
+    "labels": "per-option counterfactual game-margin advantage, rank and regret relative to production continuation",
+    "forbidden_labels": ["replay action", "leaderboard action imitation", "public score"],
+    "repaired_yarn14_source_commit": "c1b16b4da4d5c560f1a9b572ba7616de85094dd1",
+    "repaired_yarn14_main_sha256": "f8e10e9580490168e296549e2ff2bdf6644d39016130195ad0e0876a007fd6b9"
+  },
+  "features": {
+    "source": "frozen conservative_intent_policy.extract_features",
+    "online_observable_only": true,
+    "families": [
+      "day/hour/liquidation horizon",
+      "self cash/paid land/crew/herd/crop cohorts/shed inventory",
+      "visible market prices and supply",
+      "opponent observable cash/land/crew/herd/crop supply"
+    ],
+    "forbidden": ["future state", "seed", "hidden opponent inventory", "network", "credential", "file read", "dev-only environment variable"]
+  },
+  "models": {
+    "single_regression_cart": {
+      "kind": "per-intent regression CART baseline",
+      "max_depth": 4,
+      "min_leaf_rows": 12,
+      "min_leaf_seed_clusters": 3,
+      "loss": "squared error on clipped advantage",
+      "advantage_clip": [-30000, 30000]
+    },
+    "grouped_bagged_cart": {
+      "kind": "seed-cluster bootstrap aggregation of the same CART",
+      "estimators": 31,
+      "bootstrap_unit": "seed cluster; both seats and every day row remain together",
+      "bootstrap_clusters_per_estimator": 6,
+      "minimum_unique_clusters": 3,
+      "random_seed": 237001,
+      "aggregation": "median predicted advantage per intent",
+      "tree_contract": "same depth, leaf and clipping contract as single_regression_cart"
+    },
+    "compact_gbdt": {
+      "kind": "pure-Python per-intent gradient boosted regression trees",
+      "estimators": 24,
+      "max_depth": 2,
+      "learning_rate": 0.08,
+      "min_leaf_rows": 12,
+      "min_leaf_seed_clusters": 3,
+      "loss": "squared error on clipped advantage",
+      "advantage_clip": [-30000, 30000],
+      "subsample": 1.0
+    }
+  },
+  "shared_decision_rule": {
+    "production_option": "production_continuation",
+    "selection": "choose the non-production intent with greatest predicted advantage only when predicted advantage is strictly positive; otherwise continue repaired yarn14",
+    "tie_break": "frozen option registry order",
+    "projection": "frozen conservative intent action projection",
+    "session_rule": "one intent prediction per day boundary, cached for the day",
+    "agent_voting_forbidden": true
+  },
+  "offline_model_selection": {
+    "split": "leave-one-seed-cluster-out over 23000-23005; mirrored seats and all day rows stay together",
+    "fit_final": "after OOF selection, refit the selected architecture once on all six ranking seed clusters",
+    "eligibility": [
+      "feature audit passes and unknown intents equal zero",
+      "positive-advantage precision >= 0.60",
+      "median regret <= production-continuation median regret",
+      "p90 regret <= production-continuation p90 regret",
+      "non-production prediction rate is in [0.01, 0.50]",
+      "serialized artifact <= 16 MiB"
+    ],
+    "winner_order": "lowest p90 regret, then lowest mean regret, then highest positive-advantage precision, then lowest model order single_regression_cart < grouped_bagged_cart < compact_gbdt",
+    "no_posthoc": "No hyperparameter, threshold, feature, option subset, ensemble subset, or voting-rule tuning after OOF results. If no model is eligible, reject before closed-loop train."
+  },
+  "splits": {
+    "unit": "seed cluster; mirrored seats remain together",
+    "closed_loop_train": [23700, 23701, 23702, 23703, 23704, 23705, 23706, 23707, 23708, 23709, 23710, 23711, 23712, 23713, 23714, 23715],
+    "validation": [23716, 23717, 23718, 23719, 23720, 23721, 23722, 23723, 23724, 23725, 23726, 23727, 23728, 23729, 23730, 23731],
+    "holdout": [23732, 23733, 23734, 23735, 23736, 23737, 23738, 23739, 23740, 23741, 23742, 23743, 23744, 23745, 23746, 23747],
+    "eval_reserve": [23748, 23749, 23750, 23751, 23752, 23753, 23754, 23755, 23756, 23757, 23758, 23759, 23760, 23761, 23762, 23763]
+  },
+  "candidate_control_pairing": "Frozen selected student over repaired yarn14 versus isolated repaired-yarn14 control on identical seed and both seats; one independent outcome per seed from summed mirrored game margins.",
+  "gates": {
+    "closed_loop_train": "STRICTLY_BETTER: Wilson95 lower > 0.5, mean game margin > 0, zero crash/status/schema/illegal/floor failures, action-change rate >= 0.01, fallback coverage <= 0.95, inference p99 <= 5 ms and student artifact <= 16 MiB.",
+    "validation": "Same frozen artifact, decision rule, control and STRICTLY_BETTER gate on validation.",
+    "holdout": "Same frozen artifact, decision rule, control and STRICTLY_BETTER gate on sealed holdout; no artifact or threshold changes.",
+    "EVAL-01": "On eval reserve, STRICTLY_BETTER versus current production and frozen incumbent, NON_WORSE versus repaired yarn14 with mean margin >= 0, and health/risk/behavior/online budgets pass.",
+    "release": "Only after EVAL-01; full repository release, package audit and fail-closed submission guard."
+  },
+  "diagnostics_required": [
+    "grouped OOF positive-advantage precision",
+    "top1 fidelity",
+    "mean/median/p90 regret and production regret",
+    "per-model intent distribution and model disagreement",
+    "action-change rate",
+    "fallback coverage",
+    "seat/day trigger coverage",
+    "paired margin, W/D/L, Wilson and CVaR",
+    "p50/p95/p99 inference milliseconds",
+    "artifact bytes and RSS"
+  ],
+  "runner": {
+    "workers": "user-selected --workers N in [1,16]",
+    "jobs": "seed x seat with independent checkpoints for closed-loop gates",
+    "checkpoint": "run key pins card, prereg, code, ranking data, teacher, model artifact, split, seeds and control identity",
+    "write": "only parent atomically writes final JSON",
+    "telemetry": ["stage", "model", "seed", "seat", "completed", "elapsed", "ETA", "parent RSS", "worker RSS"]
+  },
+  "health": [
+    "candidate and control complete in both seats",
+    "candidate and control reward > 3000 in both seats",
+    "zero status/schema/illegal failures",
+    "missing step recovers from legal day/hour",
+    "explicit invalid step returns schema-valid safe fallback",
+    "student OFF is fixed-probe behavior-equivalent to repaired yarn14"
+  ],
+  "budgets": {
+    "worker_processes_max": 16,
+    "RAM_GiB_max": 14,
+    "offline_fit_wall_minutes_max": 10,
+    "gate_wall_minutes_max": 30,
+    "online_inference_p99_ms_max": 5,
+    "online_student_RAM_MiB_max": 16,
+    "serialized_artifact_MiB_max": 16
+  },
+  "gate_order": ["implementation_smoke", "offline_model_selection", "closed_loop_train", "validation", "sealed_holdout", "EVAL-01", "release", "package", "submission_guard"],
+  "stop_conditions": [
+    "no offline-eligible model",
+    "closed-loop train, validation, holdout or EVAL-01 gate failure",
+    "artifact, split, run-key or provenance mismatch",
+    "seat health, schema, illegal-action, crash or online budget failure",
+    "OFF-path mismatch"
+  ],
+  "production_default": "OFF",
+  "holdout_policy": "sealed until validation passes; never inspect for tuning",
+  "teacher_generation": "Not required; reuse audited frozen ranking supervision and do not rerun the 30-hour teacher job.",
+  "upload": "forbidden without explicit user approval"
+}

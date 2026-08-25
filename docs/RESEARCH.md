@@ -29,7 +29,7 @@
 | 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设。TOP10 近窗同时存在「不砸肥」与「肥 1800–2900」两盆，说明共享市场仍可能有价值，但当前瓶颈是我方达不到那些产能/现金路径 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现；用 TOP10 切片「关闭市场线」 | `OPEN / PORTFOLIO_FROZEN` | 教师能在引擎里达到 dump 规模库存或证明该规模无 oracle gap 之前，不新开 MARKET/OPP 卡 |
 | 路径与调度 | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010 | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN` | 建立含障碍、rank、资源、deadline 的 engine-aligned 小任务图 oracle |
 | 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator；把线上 1s/6.5GiB 当作教师停止条件 | `OPEN / HIGHEST` | `unbounded-offline` 计划编译器 + 引擎反事实，目标打赢公开高分层的可执行对照；高分层只做 Observe 网格 |
-| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | P3 lookup 三个 split 均改善 production，端口等价 | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏、**把高分层当教师** | `OPEN` | 教师必须强于高分 frontier；高分层只做搜索剪枝。不先选 CART、GBDT 或深网 |
+| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher gap 已成立；single CART residual 的 calibration 有局部正信号但 disjoint confirm mean 回退 | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏、把高分层当教师；尚无 grouped bagging/GBDT 闭环证据 | `OPEN / HIGHEST` | `YARN14-ENSEMBLE-CAPACITY-DISTILL-001` 比较 single CART、seed-grouped bagged CART 与 compact GBDT |
 | 评测外部有效性 | `EVAL-01` | 双座位 cluster、Wilson、CVaR、封印 holdout；`55604954` 全窗口 19W/18L 显示败局主要是对手 SELL/现金更强，我方板面几乎相同 | 8 场 dump 便利样本、只留败局、弱锚点饱和、短期 public score、用 land2 day-6 签名冒充榜首 oracle | `OPEN / CROSS-CUTTING` | 高分层是剪枝/状态网格，不是蒸馏标签；不得用混合场 19/18 当强手层 Wilson |
 
 ## 3. 关键路线结论
@@ -84,9 +84,22 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `RUNNING`。** 禁止打包。蒸馏未授权。
+**D1 teacher gap 已在独立复验卡通过；`CARD-YARN14-ENSEMBLE-CAPACITY-DISTILL` 是当前唯一 `PLAN_READY` 卡。历史 publicScore 已过期，不参与本卡门禁。** EVAL-01 前禁止打包，用户批准前禁止上传。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
+
+### CARD-YARN14-ENSEMBLE-CAPACITY-DISTILL Grouped tree ensembles over repaired yarn14
+
+- **状态**：`PLAN_READY`。prereg `YARN14-ENSEMBLE-CAPACITY-DISTILL-001`，SHA-256 `2501be94e591e287c2936ee6710daa593272b8d2783bcedd6895bbe27f15efa2`；分支 `exp/win/yarn14-ensemble-capacity`，base `origin/main@d1314ef`。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`。
+- **distance_to_upload**：`implementation_smoke -> grouped OOF model selection -> closed_loop_train -> validation -> sealed_holdout -> EVAL-01 -> release -> package -> submission_guard`。
+- **Problem**：`DISTILL-01`、`EVAL-01`、`POLICY-01`。
+- **证据与瓶颈**：safe-residual calibration 中 `thin_herd_land3_dump` 为 `+1125.75` / paired `0.6875`，但同一 frozen single CART 在 disjoint confirm-train 为 `-412.0625` / paired `0.5625` / Wilson low `0.3318`。projection family 有局部正信号，当前瓶颈是 selector 方差与跨 seed 泛化，不是重新寻找 teacher。
+- **单一设计维度**：复用 audited ranking data、D1 teacher targets、在线可观测 features、完整 intent registry、action projection、repaired yarn14 continuation 和 safety contracts；只比较 student model capacity。候选为 single regression CART、31-tree seed-cluster bagged CART、24-stage compact GBDT。禁止完整 agent raw-action voting。
+- **离线选择**：对 ranking seeds `23000-23005` 做 leave-one-seed-cluster-out；同 seed 双座位和全部 day rows 不拆分。eligible 模型须 precision `>=0.60`、median/p90 regret 不劣于 production continuation、trigger rate `[0.01,0.50]`、artifact `<=16 MiB`；按冻结 lexicographic rule 选一个 winner 后全量 refit。禁止看闭环结果后调树数、深度、阈值、特征或 ensemble subset。
+- **闭环 split**：train `23700-23715`；validation `23716-23731`；holdout `23732-23747`；EVAL reserve `23748-23763`。每个 seed 双座位为一个独立 cluster。
+- **严格门**：每阶段 Wilson95 lower `>0.5`、mean game margin `>0`、0 crash/status/schema/illegal/floor、action-change `>=0.01`、fallback `<=0.95`、inference p99 `<=5 ms`。失败立即封存后续 split。EVAL-01 另要求对 current production 与 frozen incumbent `STRICTLY_BETTER`，对 repaired yarn14 `NON_WORSE` 且 mean `>=0`。
+- **工程与发布边界**：runner 提供用户选择的 `--workers 1..16`、per-job checkpoint、原子汇总、RSS/ETA。production 默认 OFF；OFF fixed-probe 必须等价 repaired yarn14。EVAL-01 通过前禁止 release/package，上传始终需要用户明确批准。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 
