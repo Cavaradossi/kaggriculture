@@ -42,3 +42,14 @@ def test_non_worse_control_accepts_strict_result_but_risk_remains_independent():
         _rows("repaired_yarn14", losing=2, loss_margin=-25000),
     )
     assert not risky["risk_pass"]
+
+
+def test_zero_reward_control_seat_is_a_health_failure():
+    rows = _rows("incumbent")
+    for row in rows:
+        if row["candidate_seat"] == 0:
+            row["control_reward"] = 0
+            row["game_margin"] = row["candidate_reward"]
+    summary = _summarize("incumbent", rows)
+    assert summary["control_2999_by_seat"]["1"] == 32
+    assert not summary["health_pass"]

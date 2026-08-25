@@ -176,11 +176,11 @@ def _summarize(label, rows):
     timings = [value for row in rows for value in row["inference_ms"]]
     failures = sum(bool(row["status_failure"]) for row in rows)
     candidate_floor = {
-        str(seat): sum(row["candidate_reward"] == 2999 for row in rows if row["candidate_seat"] == seat)
+        str(seat): sum(row["candidate_reward"] <= 3000 for row in rows if row["candidate_seat"] == seat)
         for seat in (0, 1)
     }
     control_floor = {
-        str(seat): sum(row["control_reward"] == 2999 for row in rows if 1 - row["candidate_seat"] == seat)
+        str(seat): sum(row["control_reward"] <= 3000 for row in rows if 1 - row["candidate_seat"] == seat)
         for seat in (0, 1)
     }
     complete = len(rows) == 64 and clusters["n"] == 32 and all(row["games"] == 2 for row in clusters["rows"])

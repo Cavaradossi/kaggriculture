@@ -84,13 +84,13 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-CONSERVATIVE-INTENT-EVAL-CONFIRM` 是当前唯一 `PLAN_READY` 卡。** 冻结 student 已通过内部 train/validation/holdout；本卡只用全新 seeds 做 confirmatory EVAL-01。通过前禁止打包。
+**`CARD-CONSERVATIVE-INTENT-EVAL-CONFIRM` 已在 EVAL-01 拒绝；当前没有 `PLAN_READY` 卡。** 冻结 student 对 production 过门，但对健康的 repaired yarn14 为 12W/20L、mean margin 负，触发停止。下一架构必须先重新做 portfolio selection；不得沿本卡调阈值或进入打包。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
 ### CARD-CONSERVATIVE-INTENT-EVAL-CONFIRM Frozen student confirmatory EVAL-01
 
-- **状态**：`RUNNING`。分支 `exp/win/conservative-intent-eval-confirm`，直接基于 `origin/main@d1314ef`；预注册真源 `src/agent/experiments/prereg/conservative_intent_eval_confirm.json`。开发 seed 23000 的 production 双座位 runner smoke 为 0 crash/seat floor、action-change `0.0501`、fallback `0.2670`、student deep-size `0.646 MiB`、inference p99 `0.296 ms`；仅证明 runner/预算健康，不计入 EVAL。
+- **状态**：`DECIDED_REJECT_EVAL_YARN14`。EVAL result SHA `4e47b97b...bc242`。production 为 24W/8L、Wilson lower `0.579`、mean `+2206`；repaired yarn14 两座位健康但为 12W/20L、mean `-1298.66`，未过 `NON_WORSE`。incumbent 6ad08fe 块因旧 parser 导致 control seat 1 全部 reward 0，原 evaluator 只查 2999 而误标健康，故该块作废；不影响 yarn14 独立拒绝。student 预算通过，production 默认仍 OFF。决策真源 `conservative_intent_eval_confirm/decision.json`。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`，但仅在本卡 EVAL-01 与 release 全过后。
 - **distance_to_upload**：`EVAL-01 → release → package → submission_guard`。
 - **冻结输入**：上一卡 record `7aac4b8`，student artifact SHA `1ecc0d46...20810c`；train/validation/holdout 三块均 `12W/4L`、Wilson lower `0.5050`、0 crash/seat floor。只允许逐字节移植，不重新拟合或改阈值。
