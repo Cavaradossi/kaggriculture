@@ -1,0 +1,128 @@
+{
+  "id": "YARN14-CALIBRATED-ENSEMBLE-DISTILL-001",
+  "card": "CARD-YARN14-CALIBRATED-ENSEMBLE-DISTILL",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "base_main_commit": "d1314efb1eba35af5a991535c7a30973193941d7",
+  "seat1_state_parser_fix_commit": "f5bb93734cccf837c6e1e4426d9009c6d8b5f5fe",
+  "source_failure": {
+    "card": "YARN14-ENSEMBLE-CAPACITY-DISTILL-001",
+    "record_commit": "7b41c1b5455ad5b79f718c40da26ad908b0b9987",
+    "decision": "DECIDED_REJECT_OFFLINE_MODEL_SELECTION",
+    "decision_sha256": "1096428b657fcf8a8cac1bf1ddf9564918b2b08630520e678ff045430088c435",
+    "student_artifact_sha256": "61f5a38780153dab184ec6dcc29e7db6517a4465eb284afaf2be678be2a39122",
+    "failure": "All uncalibrated models triggered on about 88 percent of grouped OOF rows; bagging improved precision only to 0.4286."
+  },
+  "hypothesis": "A frozen seed-group bootstrap committee that executes only when at least 80 percent of estimators agree on the same non-production intent and that intent's 10th-percentile predicted advantage is positive can convert the bagged CART's lower regret into a conservative residual policy over repaired yarn14.",
+  "single_design_dimension": "Uncertainty-aware execution calibration. Teacher labels, online features, intent registry, action projection, repaired-yarn14 continuation, 31-tree grouped bagging architecture, safety contracts, and production default remain fixed.",
+  "frozen_supervision": {
+    "ranking_dataset": "src/agent/experiments/results/intent_ranking_distill/ranking_train.json",
+    "ranking_dataset_sha256": "fd8da42a5d58f35a36fed0e8d40d68da15d84567618f3ba476b305f25d51346d",
+    "ranking_rows": 348,
+    "ranking_seed_clusters": [23000, 23001, 23002, 23003, 23004, 23005],
+    "teacher_artifact_sha256": "4cde5519743c3e991d7d83727757fb7bbb4363b5d12ed93a1b7c0cef27bcd800",
+    "teacher_decision": "DECIDED_ACCEPT_D1_TEACHER_GAP",
+    "option_registry_sha256": "8d0921c3b5bf20db678e1f87a58554a82fcc1368999765174dceac9c31eeaa5b",
+    "labels": "per-option engine counterfactual game-margin advantage, ranking, and regret relative to production continuation",
+    "forbidden_labels": ["replay action", "leaderboard action imitation", "public score"],
+    "teacher_generation": "Not required; reuse audited ranking supervision and do not rerun the 30-hour teacher job."
+  },
+  "model": {
+    "kind": "seed-cluster bootstrap regression-CART committee",
+    "estimators": 31,
+    "bootstrap_unit": "seed cluster; both seats and all day rows stay together",
+    "bootstrap_clusters_per_estimator": 6,
+    "minimum_unique_clusters": 3,
+    "random_seed": 237001,
+    "per_tree_max_depth": 4,
+    "per_tree_min_leaf_rows": 12,
+    "per_tree_min_leaf_seed_clusters": 3,
+    "advantage_clip": [-30000, 30000],
+    "committee_vote": "Each estimator votes production when every non-production advantage is <=0, otherwise it votes its registry-order top positive intent.",
+    "execution_rule": "Execute one non-production intent only when at least 0.80 of all estimators vote for that same intent and the linear-interpolated 0.10 quantile of its estimator advantages is >0; otherwise continue repaired yarn14.",
+    "tie_break": "frozen option registry order",
+    "thresholds_frozen_before_implementation": true,
+    "posthoc_threshold_scan_forbidden": true
+  },
+  "features": {
+    "source": "frozen conservative_intent_policy.extract_features from source card",
+    "online_observable_only": true,
+    "families": [
+      "day/hour/liquidation horizon",
+      "self cash/paid land/crew/herd/crop cohorts/shed inventory",
+      "visible market prices and supply",
+      "opponent observable cash/land/crew/herd/crop supply"
+    ],
+    "forbidden": ["future state", "seed", "hidden opponent inventory", "network", "credentials", "file read", "dev-only environment variable"]
+  },
+  "offline_gate": {
+    "split": "leave-one-seed-cluster-out over 23000-23005; same seed's seats and day rows never separate",
+    "eligibility": [
+      "feature audit passes and unknown intents equal zero",
+      "positive-advantage precision >=0.60",
+      "median regret <= production-continuation median regret",
+      "p90 regret <= production-continuation p90 regret",
+      "non-production trigger rate in [0.01,0.50]",
+      "serialized online artifact <=16 MiB"
+    ],
+    "no_posthoc": "No vote fraction, quantile, model parameter, feature, option subset, or intent threshold changes after OOF results. Failure rejects this card before closed-loop train."
+  },
+  "splits": {
+    "unit": "seed cluster; mirrored seats remain together",
+    "closed_loop_train": [23800, 23801, 23802, 23803, 23804, 23805, 23806, 23807, 23808, 23809, 23810, 23811, 23812, 23813, 23814, 23815],
+    "validation": [23816, 23817, 23818, 23819, 23820, 23821, 23822, 23823, 23824, 23825, 23826, 23827, 23828, 23829, 23830, 23831],
+    "holdout": [23832, 23833, 23834, 23835, 23836, 23837, 23838, 23839, 23840, 23841, 23842, 23843, 23844, 23845, 23846, 23847],
+    "eval_reserve": [23848, 23849, 23850, 23851, 23852, 23853, 23854, 23855, 23856, 23857, 23858, 23859, 23860, 23861, 23862, 23863]
+  },
+  "candidate_control_pairing": "Frozen calibrated committee over repaired yarn14 versus isolated repaired-yarn14 control on the same seed and both seats; the summed mirrored margin is one seed-cluster outcome.",
+  "gates": {
+    "closed_loop_train": "STRICTLY_BETTER: Wilson95 lower >0.5, mean game margin >0, zero crash/status/schema/illegal/floor failures, action-change >=0.01, fallback <=0.95, inference p99 <=5 ms.",
+    "validation": "Same frozen artifact/rule/control and STRICTLY_BETTER gate.",
+    "holdout": "Same frozen artifact/rule/control and STRICTLY_BETTER gate; no changes after validation.",
+    "EVAL-01": "STRICTLY_BETTER versus current production and frozen incumbent; NON_WORSE versus repaired yarn14 with mean margin >=0; health/risk/behavior/online budgets pass.",
+    "release": "Only after EVAL-01: full tests, release tests, boundary scan, smoke720, build ID, fixed probe, package audit, and fail-closed submission guard."
+  },
+  "diagnostics_required": [
+    "grouped OOF precision/regret/trigger/fallback",
+    "committee vote fraction and lower-quantile distribution",
+    "intent and seat/day trigger coverage",
+    "action-change rate",
+    "paired margin, W/D/L, Wilson and CVaR",
+    "p50/p95/p99 inference milliseconds",
+    "artifact bytes and worker RSS"
+  ],
+  "runner": {
+    "workers": "user-selected --workers N in [1,16]",
+    "jobs": "seed x seat with independent checkpoints",
+    "checkpoint": "run key pins card, prereg, code, teacher/ranking/model artifacts, split, seeds and control identity",
+    "write": "only parent atomically writes final JSON",
+    "telemetry": ["stage", "seed", "seat", "completed", "elapsed", "ETA", "parent RSS", "worker RSS"]
+  },
+  "health": [
+    "candidate and control complete in both seats",
+    "candidate and control reward >3000 in both seats",
+    "zero status/schema/illegal failures",
+    "missing step recovers from legal day/hour",
+    "explicit invalid step returns schema-valid safe fallback",
+    "student OFF is fixed-probe behavior-equivalent to repaired yarn14"
+  ],
+  "budgets": {
+    "worker_processes_max": 16,
+    "RAM_GiB_max": 14,
+    "offline_fit_wall_minutes_max": 15,
+    "gate_wall_minutes_max": 30,
+    "online_inference_p99_ms_max": 5,
+    "serialized_artifact_MiB_max": 16
+  },
+  "gate_order": ["implementation_smoke", "offline_calibration", "closed_loop_train", "validation", "sealed_holdout", "EVAL-01", "release", "package", "submission_guard"],
+  "stop_conditions": [
+    "offline calibration gate failure",
+    "closed-loop train, validation, holdout, or EVAL-01 failure",
+    "artifact, split, run-key, or provenance mismatch",
+    "seat health, schema, illegal-action, crash, OFF-path, or online-budget failure"
+  ],
+  "production_default": "OFF",
+  "holdout_policy": "sealed until validation passes; never inspect for tuning",
+  "upload": "forbidden without explicit user approval"
+}
