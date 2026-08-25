@@ -1,0 +1,7104 @@
+{
+  "context": {
+    "allowed_by_variant": {
+      "frozen_allowlist": [
+        "thin_herd_land3_dump"
+      ]
+    },
+    "allowlist_sha256": "935a9ea76cec22c17497e58ef82f333bcf94c985c5e4cb60f9f494a5b6ab605a",
+    "artifact_sha256": "6b0c7724445072fc67e22b08015993dcd29d159696cdb33277d4f419a00cfe8b",
+    "card": "YARN14-SAFE-RESIDUAL-DISTILL-001",
+    "code_sha256": {
+      "main.py": "f8e10e9580490168e296549e2ff2bdf6644d39016130195ad0e0876a007fd6b9",
+      "src\\agent\\conservative_intent_artifact.py": "6b0c7724445072fc67e22b08015993dcd29d159696cdb33277d4f419a00cfe8b",
+      "src\\agent\\conservative_intent_policy.py": "c4c1c1587983eba75fd6d84d6360bb2cac4d9b75a9074f8eae4b5cdd656f2fb4",
+      "src\\agent\\params\\strategy.json": "080b4fe6affb6014e81ff189774590700dbb0e3cb81331a2ed831991ca2e9354",
+      "src\\agent\\policy.py": "01d2afa38f0c82ae062773677b8166054c61cc31bbc226e1df160b2257b5b9ef",
+      "src\\agent\\strategy.py": "a43fb515b382cb08e646e8eacf05d61018e5efbc2eb09a1db5c9c2fce1a4c1cf",
+      "tools\\evaluate_yarn14_safe_residual_student.py": "07a08aa0d0f583036bb728e0887ca37acebb4c77376d2b7fbca8a4020f25dded"
+    },
+    "control": "same repaired-yarn14 source tree with residual student OFF",
+    "prereg_sha256": "e8d23be2bf10c67177a15dca3d2294e745358b6c35692e78b9cae8444bc629aa",
+    "prior_gate_sha256": null,
+    "seeds": [
+      23616,
+      23617,
+      23618,
+      23619,
+      23620,
+      23621,
+      23622,
+      23623,
+      23624,
+      23625,
+      23626,
+      23627,
+      23628,
+      23629,
+      23630,
+      23631
+    ],
+    "stage": "confirm_train",
+    "variants": [
+      "frozen_allowlist"
+    ]
+  },
+  "eligible_intents": null,
+  "formal": true,
+  "games": [
+    {
+      "action_changes": 31,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 74503.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 72273.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.222073554992676,
+      "game_margin": 2230.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.14450005255639553,
+        0.13979990035295486,
+        0.11539994738996029,
+        0.13950001448392868,
+        0.11110003106296062,
+        0.10660011321306229,
+        0.10860012844204903,
+        0.11770008131861687,
+        0.1634999644011259,
+        0.1278999261558056,
+        0.1322000753134489,
+        0.14479993842542171,
+        0.12809992767870426,
+        0.14200014993548393,
+        0.1458998303860426,
+        0.15300000086426735,
+        0.1742001622915268,
+        0.15890016220510006,
+        0.2536999527364969,
+        0.1629998441785574,
+        0.16240007244050503,
+        0.16469997353851795,
+        0.15609990805387497,
+        0.15169987455010414,
+        0.15520001761615276,
+        0.15949993394315243,
+        0.15300000086426735,
+        0.15189987607300282,
+        0.1322000753134489,
+        0.11659995652735233
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 31,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 157.9609375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 4,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 24,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23616,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 31,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 74503.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 72273.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.183975696563721,
+      "game_margin": 2230.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.1042000949382782,
+        0.09909993968904018,
+        0.09940005838871002,
+        0.11099991388618946,
+        0.10910001583397388,
+        0.10619987733662128,
+        0.17010001465678215,
+        0.16000005416572094,
+        0.11719996109604836,
+        0.1906000543385744,
+        0.13260007835924625,
+        0.1585001591593027,
+        0.13109995052218437,
+        0.15089986845850945,
+        0.14870008453726768,
+        0.23750006221234798,
+        0.17919996753335,
+        0.1620999537408352,
+        0.15680002979934216,
+        0.24800002574920654,
+        0.16309996135532856,
+        0.19689998589456081,
+        0.1580000389367342,
+        0.15030009672045708,
+        0.1862999051809311,
+        0.15580002218484879,
+        0.2476000227034092,
+        0.1466998364776373,
+        0.13729999773204327,
+        0.1105000264942646
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 31,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 157.71875,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 4,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 24,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23616,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 1,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 104735.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 104703.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.0944929122924805,
+      "game_margin": 32.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.14139991253614426,
+        0.09429990313947201,
+        0.0963001511991024,
+        0.11259992606937885,
+        0.1083998940885067,
+        0.10770000517368317,
+        0.10869977995753288,
+        0.11440017260611057,
+        0.21169986575841904,
+        0.11419993825256824,
+        0.12520002201199532,
+        0.13040006160736084,
+        0.1330999657511711,
+        0.14350004494190216,
+        0.13770000077784061,
+        0.13950001448392868,
+        0.15309988521039486,
+        0.15300000086426735,
+        0.14539994299411774,
+        0.21110009402036667,
+        0.2250999677926302,
+        0.15119998715817928,
+        0.1504998654127121,
+        0.15279999934136868,
+        0.1517999917268753,
+        0.14690007083117962,
+        0.14580017887055874,
+        0.18269987776875496,
+        0.12630014680325985,
+        0.13260007835924625
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 695
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 1,
+          "turns": 24
+        }
+      },
+      "intent_triggers": 24,
+      "rss_mib": 157.48046875,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 23617,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 1,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 104735.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 104703.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.1934614181518555,
+      "game_margin": 32.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.11619995348155499,
+        0.09560002945363522,
+        0.10269996710121632,
+        0.10710000060498714,
+        0.11090002954006195,
+        0.10689999908208847,
+        0.10540010407567024,
+        0.11900020763278008,
+        0.13870000839233398,
+        0.12360000982880592,
+        0.1246999017894268,
+        0.20590005442500114,
+        0.13289996422827244,
+        0.14999997802078724,
+        0.15580002218484879,
+        0.14949985779821873,
+        0.1534000039100647,
+        0.16479985788464546,
+        0.15840004198253155,
+        0.17339992336928844,
+        0.1680001150816679,
+        0.1650000922381878,
+        0.16489997506141663,
+        0.15660002827644348,
+        0.15959981828927994,
+        0.16280007548630238,
+        0.1572000328451395,
+        0.14060013927519321,
+        0.1354999840259552,
+        0.12059998698532581
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 695
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 1,
+          "turns": 24
+        }
+      },
+      "intent_triggers": 24,
+      "rss_mib": 157.1875,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 23617,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 4,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 115550.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 108719.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.284756422042847,
+      "game_margin": 6831.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.14350004494190216,
+        0.09850016795098782,
+        0.10449998080730438,
+        0.11850008741021156,
+        0.17190002836287022,
+        0.10950001887977123,
+        0.11059991084039211,
+        0.12429989874362946,
+        0.1642999704927206,
+        0.13209995813667774,
+        0.14739995822310448,
+        0.15360000543296337,
+        0.14459993690252304,
+        0.15469989739358425,
+        0.16189995221793652,
+        0.1683998852968216,
+        0.16150018200278282,
+        0.16540009528398514,
+        0.1776998396962881,
+        0.16300007700920105,
+        0.16189995221793652,
+        0.1696001272648573,
+        0.16930000856518745,
+        0.17570005729794502,
+        0.1626000739634037,
+        0.16289995983242989,
+        0.22660009562969208,
+        0.13880012556910515,
+        0.15820004045963287,
+        0.1154998317360878
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 4,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 157.99609375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23618,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 4,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 122431.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 121046.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.240325689315796,
+      "game_margin": 1385.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.10719988495111465,
+        0.09809993207454681,
+        0.10389997623860836,
+        0.1113000325858593,
+        0.10900013148784637,
+        0.10619987733662128,
+        0.10870001278817654,
+        0.11780019849538803,
+        0.11499994434416294,
+        0.12729992158710957,
+        0.14319992624223232,
+        0.14389981515705585,
+        0.1675998792052269,
+        0.15139998868107796,
+        0.14670006930828094,
+        0.14619994908571243,
+        0.1612999476492405,
+        0.15700003132224083,
+        0.157100148499012,
+        0.15159999020397663,
+        0.17159990966320038,
+        0.16230018809437752,
+        0.1572000328451395,
+        0.15259999781847,
+        0.16060005873441696,
+        0.15309988521039486,
+        0.15400000847876072,
+        0.14929985627532005,
+        0.1346999779343605,
+        0.11789985001087189
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 4,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 158.578125,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23618,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 1,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 84119.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 94225.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.252751588821411,
+      "game_margin": -10106.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.11639995500445366,
+        0.09349989704787731,
+        0.09700004011392593,
+        0.10089995339512825,
+        0.10870001278817654,
+        0.11650007218122482,
+        0.10640011169016361,
+        0.11250004172325134,
+        0.11099991388618946,
+        0.1175999641418457,
+        0.12289988808333874,
+        0.16760011203587055,
+        0.16410020180046558,
+        0.14700018800795078,
+        0.1403999049216509,
+        0.14490005560219288,
+        0.1539001241326332,
+        0.23579993285238743,
+        0.22240006364881992,
+        0.14909985475242138,
+        0.15700003132224083,
+        0.15450012870132923,
+        0.15490013174712658,
+        0.15189987607300282,
+        0.14820019714534283,
+        0.15700003132224083,
+        0.15289988368749619,
+        0.14120014384388924,
+        0.2498000394552946,
+        0.11819996871054173
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 695
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 1,
+          "turns": 24
+        }
+      },
+      "intent_triggers": 24,
+      "rss_mib": 158.22265625,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 23619,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 1,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 84119.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 94225.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.250389814376831,
+      "game_margin": -10106.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.13149995356798172,
+        0.11170003563165665,
+        0.10040006600320339,
+        0.11150003410875797,
+        0.11090002954006195,
+        0.10890001431107521,
+        0.15600002370774746,
+        0.11119991540908813,
+        0.11679995805025101,
+        0.1745999325066805,
+        0.12960005551576614,
+        0.19249995239078999,
+        0.13329996727406979,
+        0.1379000023007393,
+        0.20929984748363495,
+        0.14169979840517044,
+        0.16329996287822723,
+        0.15329988673329353,
+        0.14609983190894127,
+        0.14869985170662403,
+        0.15259999781847,
+        0.1610000617802143,
+        0.15480001457035542,
+        0.15219999477267265,
+        0.1534000039100647,
+        0.23010000586509705,
+        0.15569990500807762,
+        0.14860020019114017,
+        0.24060020223259926,
+        0.11889985762536526
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 695
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 1,
+          "turns": 24
+        }
+      },
+      "intent_triggers": 24,
+      "rss_mib": 158.05859375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 23619,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 7,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 48784.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 50971.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.270056962966919,
+      "game_margin": -2187.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.10249996557831764,
+        0.1268000341951847,
+        0.09809993207454681,
+        0.09769992902874947,
+        0.10649999603629112,
+        0.1091999001801014,
+        0.10499986819922924,
+        0.11010002344846725,
+        0.11559994891285896,
+        0.1251001376658678,
+        0.12720003724098206,
+        0.13020006008446217,
+        0.12609991244971752,
+        0.14219991862773895,
+        0.14370004646480083,
+        0.15029986388981342,
+        0.15290011651813984,
+        0.16709999181330204,
+        0.1525001134723425,
+        0.15909993089735508,
+        0.15490013174712658,
+        0.15540001913905144,
+        0.15249988064169884,
+        0.23339991457760334,
+        0.1542998943477869,
+        0.14979997649788857,
+        0.1542998943477869,
+        0.1431000418961048,
+        0.12960005551576614,
+        0.16579986549913883
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 647
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 7,
+          "turns": 72
+        }
+      },
+      "intent_triggers": 72,
+      "rss_mib": 157.77734375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 4,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23620,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 7,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 48784.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 50971.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.233550310134888,
+      "game_margin": -2187.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.10229996405541897,
+        0.09689992293715477,
+        0.09569991379976273,
+        0.13180007226765156,
+        0.1534998882561922,
+        0.10580010712146759,
+        0.10489998385310173,
+        0.11639995500445366,
+        0.15639979392290115,
+        0.12289988808333874,
+        0.19619986414909363,
+        0.14270003885030746,
+        0.13049994595348835,
+        0.14079990796744823,
+        0.1409999094903469,
+        0.15189987607300282,
+        0.16740011051297188,
+        0.18319999799132347,
+        0.20139990374445915,
+        0.3076998982578516,
+        0.16149994917213917,
+        0.15849992632865906,
+        0.15740003436803818,
+        0.16239983960986137,
+        0.1642000861465931,
+        0.15780003741383553,
+        0.24489988572895527,
+        0.13880012556910515,
+        0.15259999781847,
+        0.12330012395977974
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 647
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 7,
+          "turns": 72
+        }
+      },
+      "intent_triggers": 72,
+      "rss_mib": 157.3984375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 4,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23620,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 31,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 124615.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 120892.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.293973445892334,
+      "game_margin": 3723.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.10750000365078449,
+        0.09429990313947201,
+        0.09889993816614151,
+        0.10600010864436626,
+        0.16089994460344315,
+        0.15849992632865906,
+        0.10730000212788582,
+        0.1167000737041235,
+        0.11270004324615002,
+        0.1221999991685152,
+        0.12729992158710957,
+        0.13120006769895554,
+        0.1387998927384615,
+        0.21500000730156898,
+        0.14610006473958492,
+        0.1526998821645975,
+        0.15600002370774746,
+        0.15680002979934216,
+        0.16709999181330204,
+        0.17010001465678215,
+        0.16950001008808613,
+        0.16329996287822723,
+        0.16830000095069408,
+        0.14919997192919254,
+        0.2459001261740923,
+        0.15829992480576038,
+        0.15139998868107796,
+        0.1509999856352806,
+        0.14219991862773895,
+        0.11439993977546692
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 31,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 157.84375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 4,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 24,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23621,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 31,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 124709.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 120890.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.286998748779297,
+      "game_margin": 3819.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.14309980906546116,
+        0.09560002945363522,
+        0.11529983021318913,
+        0.10220007970929146,
+        0.11679995805025101,
+        0.10449998080730438,
+        0.11239992454648018,
+        0.11259992606937885,
+        0.1113000325858593,
+        0.12610014528036118,
+        0.1322000753134489,
+        0.13739988207817078,
+        0.14070002362132072,
+        0.1487999688833952,
+        0.14849985018372536,
+        0.15440001152455807,
+        0.16600009985268116,
+        0.25580008514225483,
+        0.17170002683997154,
+        0.157299917191267,
+        0.21779979579150677,
+        0.17030001617968082,
+        0.16600009985268116,
+        0.15940004959702492,
+        0.14979997649788857,
+        0.1735000405460596,
+        0.148500083014369,
+        0.14810007996857166,
+        0.161399831995368,
+        0.11070002801716328
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 31,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 157.99609375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 4,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 24,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23621,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 7,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 66120.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 67947.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.224011421203613,
+      "game_margin": -1827.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.10020006448030472,
+        0.1284999307245016,
+        0.09620003402233124,
+        0.09720004163682461,
+        0.10760012082755566,
+        0.10540010407567024,
+        0.11030002497136593,
+        0.11579995043575764,
+        0.10629999451339245,
+        0.13989978469908237,
+        0.13069994747638702,
+        0.13269996270537376,
+        0.12429989874362946,
+        0.14230003580451012,
+        0.15189987607300282,
+        0.1449999399483204,
+        0.14910008758306503,
+        0.23199990391731262,
+        0.15259999781847,
+        0.15529990196228027,
+        0.1534000039100647,
+        0.15900004655122757,
+        0.15070009976625443,
+        0.15709991566836834,
+        0.15360000543296337,
+        0.1572000328451395,
+        0.23230002261698246,
+        0.14030002057552338,
+        0.14350004494190216,
+        0.1175999641418457
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 647
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 7,
+          "turns": 72
+        }
+      },
+      "intent_triggers": 72,
+      "rss_mib": 157.5234375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 4,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23622,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 7,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 66120.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 67947.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.278807163238525,
+      "game_margin": -1827.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.11799996718764305,
+        0.09649991989135742,
+        0.10480009950697422,
+        0.09989994578063488,
+        0.11730007827281952,
+        0.14980020932853222,
+        0.10329997166991234,
+        0.11400016956031322,
+        0.1113000325858593,
+        0.12069987133145332,
+        0.1859001349657774,
+        0.13349996879696846,
+        0.13399985618889332,
+        0.14439993537962437,
+        0.14569982886314392,
+        0.15109986998140812,
+        0.1612999476492405,
+        0.15789992175996304,
+        0.17410004511475563,
+        0.15680002979934216,
+        0.16320007853209972,
+        0.23710005916655064,
+        0.1596999354660511,
+        0.22469996474683285,
+        0.16080006025731564,
+        0.16309996135532856,
+        0.16409996896982193,
+        0.14909985475242138,
+        0.12529990635812283,
+        0.11669984087347984
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 647
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 7,
+          "turns": 72
+        }
+      },
+      "intent_triggers": 72,
+      "rss_mib": 157.5,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 4,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23622,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 9,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 124909.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 122252.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.238116025924683,
+      "game_margin": 2657.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.10579987429082394,
+        0.09820004925131798,
+        0.10309997014701366,
+        0.10840012691915035,
+        0.10750000365078449,
+        0.14859996736049652,
+        0.11109979823231697,
+        0.1154998317360878,
+        0.11869985610246658,
+        0.12989994138479233,
+        0.1768998336046934,
+        0.13810000382363796,
+        0.13269996270537376,
+        0.148500083014369,
+        0.15069986693561077,
+        0.1987998839467764,
+        0.22609997540712357,
+        0.15430012717843056,
+        0.15610014088451862,
+        0.14869985170662403,
+        0.16190018504858017,
+        0.2258999738842249,
+        0.23330003023147583,
+        0.15660002827644348,
+        0.1727000344544649,
+        0.15909993089735508,
+        0.15590013936161995,
+        0.21319999359548092,
+        0.14670006930828094,
+        0.11389981955289841
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 9,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 158.03125,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 4,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23623,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 9,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 124909.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 122252.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.225900173187256,
+      "game_margin": 2657.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.10399986058473587,
+        0.12569990940392017,
+        0.10559987276792526,
+        0.10469998233020306,
+        0.10979990474879742,
+        0.10389997623860836,
+        0.10900013148784637,
+        0.11230004020035267,
+        0.11309981346130371,
+        0.170400133356452,
+        0.12569990940392017,
+        0.12949993833899498,
+        0.12779980897903442,
+        0.21860003471374512,
+        0.17899996601045132,
+        0.1455999445170164,
+        0.15600002370774746,
+        0.24279998615384102,
+        0.16149994917213917,
+        0.23610005155205727,
+        0.16120006330311298,
+        0.1558999065309763,
+        0.15449989587068558,
+        0.15709991566836834,
+        0.1517999917268753,
+        0.15169987455010414,
+        0.1588999293744564,
+        0.20219990983605385,
+        0.14949985779821873,
+        0.13970001600682735
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 9,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 157.75,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 4,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23623,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 4,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 83350.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 77606.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.154422760009766,
+      "game_margin": 5744.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.08490006439387798,
+        0.15690014697611332,
+        0.14260015450417995,
+        0.11659995652735233,
+        0.11829985305666924,
+        0.10990002192556858,
+        0.15109986998140812,
+        0.1175999641418457,
+        0.11090002954006195,
+        0.12199999764561653,
+        0.13489997945725918,
+        0.13890000991523266,
+        0.1354000996798277,
+        0.2218999434262514,
+        0.1484001986682415,
+        0.14919997192919254,
+        0.14820019714534283,
+        0.14650006778538227,
+        0.16309996135532856,
+        0.148500083014369,
+        0.1463000662624836,
+        0.19829999655485153,
+        0.1604999415576458,
+        0.2313000150024891,
+        0.14929985627532005,
+        0.15059998258948326,
+        0.14299992471933365,
+        0.13039982877671719,
+        0.18579978495836258,
+        0.15169987455010414
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 4,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 158.8828125,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23624,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 4,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 87061.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 78896.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.227996826171875,
+      "game_margin": 8165.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.11890009045600891,
+        0.09640003554522991,
+        0.10930001735687256,
+        0.11649983935058117,
+        0.12189988046884537,
+        0.10790000669658184,
+        0.11030002497136593,
+        0.15230011194944382,
+        0.11389981955289841,
+        0.13440009206533432,
+        0.1379000023007393,
+        0.1430001575499773,
+        0.14079990796744823,
+        0.22980011999607086,
+        0.15130010433495045,
+        0.14819996431469917,
+        0.15520001761615276,
+        0.16600009985268116,
+        0.24790014140307903,
+        0.1633001957088709,
+        0.16150018200278282,
+        0.2506000455468893,
+        0.16140006482601166,
+        0.2511998172849417,
+        0.14999997802078724,
+        0.15620002523064613,
+        0.2039000391960144,
+        0.1368001103401184,
+        0.12570014223456383,
+        0.14999997802078724
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 4,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 158.64453125,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23624,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 4,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 74034.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 70303.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.225570917129517,
+      "game_margin": 3731.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.12600002810359,
+        0.1680001150816679,
+        0.16309996135532856,
+        0.15940004959702492,
+        0.16830000095069408,
+        0.1297001726925373,
+        0.16469997353851795,
+        0.16899988986551762,
+        0.1159000676125288,
+        0.12369989417493343,
+        0.14190003275871277,
+        0.14670006930828094,
+        0.14389981515705585,
+        0.22500008344650269,
+        0.15820004045963287,
+        0.22789998911321163,
+        0.16240007244050503,
+        0.161399831995368,
+        0.1604999415576458,
+        0.1664001028984785,
+        0.15840004198253155,
+        0.15609990805387497,
+        0.16249995678663254,
+        0.16120006330311298,
+        0.1620999537408352,
+        0.1666999887675047,
+        0.1564000267535448,
+        0.1463000662624836,
+        0.1324999611824751,
+        0.11430005542933941
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 4,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 158.4765625,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23625,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 4,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 72040.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 70655.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.21019983291626,
+      "game_margin": 1385.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.1151000615209341,
+        0.09889993816614151,
+        0.14720018953084946,
+        0.12059998698532581,
+        0.12500002048909664,
+        0.11799996718764305,
+        0.1097000204026699,
+        0.14490005560219288,
+        0.11780019849538803,
+        0.14030002057552338,
+        0.14050002209842205,
+        0.14200014993548393,
+        0.1727000344544649,
+        0.15829992480576038,
+        0.1534998882561922,
+        0.1588999293744564,
+        0.24960003793239594,
+        0.2459001261740923,
+        0.16140006482601166,
+        0.16169995069503784,
+        0.15820004045963287,
+        0.161800067871809,
+        0.18480001017451286,
+        0.17330003902316093,
+        0.15689991414546967,
+        0.16229995526373386,
+        0.224800081923604,
+        0.13950001448392868,
+        0.12480001896619797,
+        0.10870001278817654
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 4,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 158.46875,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23625,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 4,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 117376.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 121033.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.213683366775513,
+      "game_margin": -3657.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.15460001304745674,
+        0.10309997014701366,
+        0.10470021516084671,
+        0.11530006304383278,
+        0.15549990348517895,
+        0.11569983325898647,
+        0.12320000678300858,
+        0.12420001439750195,
+        0.11850008741021156,
+        0.1284999307245016,
+        0.1401000190526247,
+        0.14150002971291542,
+        0.14439993537962437,
+        0.15149987302720547,
+        0.15270011499524117,
+        0.1626000739634037,
+        0.1551997847855091,
+        0.16569998115301132,
+        0.3361001145094633,
+        0.157100148499012,
+        0.1604999415576458,
+        0.16189995221793652,
+        0.23290002718567848,
+        0.15400000847876072,
+        0.1550999004393816,
+        0.17090002074837685,
+        0.1503999810665846,
+        0.13839988969266415,
+        0.12880004942417145,
+        0.11380016803741455
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 4,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 158.109375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23626,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 4,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 119194.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 123484.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.170014142990112,
+      "game_margin": -4290.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.08699996396899223,
+        0.09460002183914185,
+        0.13900012709200382,
+        0.1091999001801014,
+        0.1655002124607563,
+        0.11000013910233974,
+        0.11419993825256824,
+        0.16569998115301132,
+        0.112100038677454,
+        0.12529990635812283,
+        0.20839995704591274,
+        0.14180014841258526,
+        0.14110002666711807,
+        0.14869985170662403,
+        0.1450998242944479,
+        0.15009986236691475,
+        0.15279999934136868,
+        0.25589996948838234,
+        0.1970999874174595,
+        0.14950009062886238,
+        0.16240007244050503,
+        0.15079998411238194,
+        0.15810015611350536,
+        0.15380000695586205,
+        0.1431000418961048,
+        0.16289995983242989,
+        0.2047000452876091,
+        0.1379998866468668,
+        0.12139999307692051,
+        0.1376001164317131
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 4,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 159.08984375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23626,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 31,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 60728.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 54879.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.234792947769165,
+      "game_margin": 5849.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.1292000524699688,
+        0.090000219643116,
+        0.1067998819053173,
+        0.15789992175996304,
+        0.11490005999803543,
+        0.11439993977546692,
+        0.13400008901953697,
+        0.11530006304383278,
+        0.11519994586706161,
+        0.1262999139726162,
+        0.19620009697973728,
+        0.13189995661377907,
+        0.13440009206533432,
+        0.1493000891059637,
+        0.15620002523064613,
+        0.15190010890364647,
+        0.23579993285238743,
+        0.16419985331594944,
+        0.1604999415576458,
+        0.16540009528398514,
+        0.15660002827644348,
+        0.16779988072812557,
+        0.15849992632865906,
+        0.16399985179305077,
+        0.16149994917213917,
+        0.22869999520480633,
+        0.23619993589818478,
+        0.14690007083117962,
+        0.13910001143813133,
+        0.15980005264282227
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 31,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 158.30859375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 4,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 24,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23627,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 31,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 75131.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 76491.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.231042146682739,
+      "game_margin": -1360.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.10519986972212791,
+        0.09280000813305378,
+        0.14590006321668625,
+        0.11890009045600891,
+        0.11830008588731289,
+        0.12400001287460327,
+        0.17570005729794502,
+        0.11550006456673145,
+        0.11910009197890759,
+        0.12919981963932514,
+        0.13870000839233398,
+        0.14359992928802967,
+        0.13950001448392868,
+        0.15239999629557133,
+        0.1564000267535448,
+        0.15499978326261044,
+        0.16499985940754414,
+        0.17789984121918678,
+        0.16989978030323982,
+        0.1735000405460596,
+        0.17579994164407253,
+        0.16920012421905994,
+        0.18969993107020855,
+        0.16990001313388348,
+        0.17950008623301983,
+        0.16779988072812557,
+        0.18039997667074203,
+        0.15369988977909088,
+        0.13569998554885387,
+        0.12389989569783211
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 31,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 157.953125,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 4,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 24,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23627,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 1,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 109086.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 117066.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.081629514694214,
+      "game_margin": -7980.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.09300000965595245,
+        0.09549991227686405,
+        0.10699988342821598,
+        0.15529990196228027,
+        0.11239992454648018,
+        0.10819989256560802,
+        0.1450998242944479,
+        0.10940013453364372,
+        0.11259992606937885,
+        0.14050002209842205,
+        0.18620002083480358,
+        0.13349996879696846,
+        0.1246000174432993,
+        0.19700010307133198,
+        0.15450012870132923,
+        0.21829991601407528,
+        0.15230011194944382,
+        0.15840004198253155,
+        0.1596000511199236,
+        0.17530005425214767,
+        0.15859981067478657,
+        0.15609990805387497,
+        0.15869992785155773,
+        0.21119997836649418,
+        0.15199999324977398,
+        0.1441999338567257,
+        0.14459993690252304,
+        0.14860020019114017,
+        0.13739988207817078,
+        0.12389989569783211
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 695
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 1,
+          "turns": 24
+        }
+      },
+      "intent_triggers": 24,
+      "rss_mib": 158.296875,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 23628,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 1,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 115706.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 124350.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.021094560623169,
+      "game_margin": -8644.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.12449990026652813,
+        0.08880021050572395,
+        0.10830000974237919,
+        0.11439993977546692,
+        0.1674999948590994,
+        0.1520998775959015,
+        0.10810000821948051,
+        0.1134001649916172,
+        0.16559986397624016,
+        0.12129987590014935,
+        0.14579994603991508,
+        0.13929978013038635,
+        0.13209995813667774,
+        0.14839996583759785,
+        0.16109994612634182,
+        0.21540001034736633,
+        0.16309996135532856,
+        0.1759000588208437,
+        0.16950001008808613,
+        0.15079998411238194,
+        0.1572000328451395,
+        0.15829992480576038,
+        0.161800067871809,
+        0.15150010585784912,
+        0.15690014697611332,
+        0.14290004037320614,
+        0.1550000160932541,
+        0.1417999155819416,
+        0.1797000877559185,
+        0.11519994586706161
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 695
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 1,
+          "turns": 24
+        }
+      },
+      "intent_triggers": 24,
+      "rss_mib": 158.58984375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 23628,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 4,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 124323.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 123241.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.147742033004761,
+      "game_margin": 1082.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.10969978757202625,
+        0.0966999214142561,
+        0.1134001649916172,
+        0.12059998698532581,
+        0.17579994164407253,
+        0.11330004781484604,
+        0.11409982107579708,
+        0.11859997175633907,
+        0.11250004172325134,
+        0.12960005551576614,
+        0.14120014384388924,
+        0.14020013622939587,
+        0.13820012100040913,
+        0.21410011686384678,
+        0.1900999341160059,
+        0.1604999415576458,
+        0.24419999681413174,
+        0.15920004807412624,
+        0.15780003741383553,
+        0.22719986736774445,
+        0.15860004350543022,
+        0.23690005764365196,
+        0.15569990500807762,
+        0.15760003589093685,
+        0.15460001304745674,
+        0.15580002218484879,
+        0.1542998943477869,
+        0.1425000373274088,
+        0.13369997031986713,
+        0.11020014062523842
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 4,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 158.5859375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23629,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 4,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 121259.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 124126.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.198874235153198,
+      "game_margin": -2867.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.0825999304652214,
+        0.09070010855793953,
+        0.09560002945363522,
+        0.11070002801716328,
+        0.11430005542933941,
+        0.10349997319281101,
+        0.1137999352067709,
+        0.1612999476492405,
+        0.1550999004393816,
+        0.16499985940754414,
+        0.13739988207817078,
+        0.17570005729794502,
+        0.13830000534653664,
+        0.15740003436803818,
+        0.14560017734766006,
+        0.16110017895698547,
+        0.17330003902316093,
+        0.17539993859827518,
+        0.156699912622571,
+        0.15780003741383553,
+        0.15450012870132923,
+        0.15580002218484879,
+        0.2500000409781933,
+        0.1550000160932541,
+        0.1588999293744564,
+        0.23399991914629936,
+        0.1876000314950943,
+        0.17010001465678215,
+        0.12290012091398239,
+        0.10830000974237919
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 623
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 4,
+          "turns": 96
+        }
+      },
+      "intent_triggers": 96,
+      "rss_mib": 158.50390625,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23629,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 1,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 114745.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 111960.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.1614906787872314,
+      "game_margin": 2785.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.09050010703504086,
+        0.0950999092310667,
+        0.1037998590618372,
+        0.11560018174350262,
+        0.11529983021318913,
+        0.16589998267591,
+        0.12170011177659035,
+        0.1137999352067709,
+        0.11459994129836559,
+        0.18390011973679066,
+        0.1308999489992857,
+        0.13870000839233398,
+        0.18790015019476414,
+        0.14770007692277431,
+        0.15739980153739452,
+        0.15740003436803818,
+        0.15779980458319187,
+        0.16689999029040337,
+        0.24069985374808311,
+        0.1550999004393816,
+        0.1650999765843153,
+        0.17460016533732414,
+        0.15920004807412624,
+        0.1585001591593027,
+        0.24860003031790257,
+        0.15320000238716602,
+        0.2126998733729124,
+        0.17439993098378181,
+        0.13329996727406979,
+        0.13239984400570393
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 695
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 1,
+          "turns": 24
+        }
+      },
+      "intent_triggers": 24,
+      "rss_mib": 158.08984375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 23630,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 1,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 117188.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 115775.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.056066274642944,
+      "game_margin": 1413.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.11609983630478382,
+        0.10080006904900074,
+        0.10710000060498714,
+        0.1121999230235815,
+        0.1058999914675951,
+        0.10979990474879742,
+        0.15139998868107796,
+        0.11030002497136593,
+        0.10990002192556858,
+        0.12820004485547543,
+        0.1300000585615635,
+        0.13079983182251453,
+        0.12620002962648869,
+        0.14479993842542171,
+        0.16339984722435474,
+        0.1493000891059637,
+        0.1520998775959015,
+        0.17099990509450436,
+        0.16570021398365498,
+        0.15430012717843056,
+        0.15920004807412624,
+        0.15289988368749619,
+        0.17310003750026226,
+        0.1488998532295227,
+        0.1556000206619501,
+        0.21709990687668324,
+        0.156699912622571,
+        0.15609990805387497,
+        0.13839988969266415,
+        0.12090010568499565
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 695
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 1,
+          "turns": 24
+        }
+      },
+      "intent_triggers": 24,
+      "rss_mib": 158.46875,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 23630,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 1,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 43961.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 48199.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.201784372329712,
+      "game_margin": -4238.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.08860020898282528,
+        0.08979998528957367,
+        0.10220007970929146,
+        0.11010002344846725,
+        0.10979990474879742,
+        0.11070002801716328,
+        0.19959989003837109,
+        0.11139991693198681,
+        0.15899981372058392,
+        0.12589991092681885,
+        0.13420009054243565,
+        0.13970001600682735,
+        0.1322000753134489,
+        0.21149986423552036,
+        0.15259999781847,
+        0.15369988977909088,
+        0.23939996026456356,
+        0.16930000856518745,
+        0.17639994621276855,
+        0.16220007091760635,
+        0.16189995221793652,
+        0.17470004968345165,
+        0.2348001580685377,
+        0.15750015154480934,
+        0.1580000389367342,
+        0.15689991414546967,
+        0.15549990348517895,
+        0.14519994147121906,
+        0.14240015298128128,
+        0.18720002844929695
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 695
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 1,
+          "turns": 24
+        }
+      },
+      "intent_triggers": 24,
+      "rss_mib": 157.59375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 23631,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    },
+    {
+      "action_changes": 1,
+      "allowed_intents": [
+        "thin_herd_land3_dump"
+      ],
+      "candidate_reward": 39699.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 47359.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 6.1491539478302,
+      "game_margin": -7660.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.1362001057714224,
+        0.09859981946647167,
+        0.10609999299049377,
+        0.16729999333620071,
+        0.16089994460344315,
+        0.11300016194581985,
+        0.15649991109967232,
+        0.11119991540908813,
+        0.1129999291151762,
+        0.18239999189972878,
+        0.1276000402867794,
+        0.13310019858181477,
+        0.13609998859465122,
+        0.14070002362132072,
+        0.2234000712633133,
+        0.1463999506086111,
+        0.15219999477267265,
+        0.15490013174712658,
+        0.17419992946088314,
+        0.15870016068220139,
+        0.16990001313388348,
+        0.16629998572170734,
+        0.15580002218484879,
+        0.1659998670220375,
+        0.15520001761615276,
+        0.15680002979934216,
+        0.15110010281205177,
+        0.15059998258948326,
+        0.13569998554885387,
+        0.11910009197890759
+      ],
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 695
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 1,
+          "turns": 24
+        }
+      },
+      "intent_triggers": 24,
+      "rss_mib": 158.3984375,
+      "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 23631,
+      "status_failure": false,
+      "variant": "frozen_allowlist"
+    }
+  ],
+  "kind": "yarn14_safe_residual_student_gate",
+  "run_key": "ff70ee4d5b6dd795ececa87243799dd119cac1ddb36ed66eef6e5742fada7f71",
+  "stage": "confirm_train",
+  "summaries": {
+    "frozen_allowlist": {
+      "action_change_rate": 0.012256606397774686,
+      "candidate_floor_by_seat": {
+        "0": 0,
+        "1": 0
+      },
+      "ci_high": 0.7690163666481448,
+      "ci_low": 0.33178195606776517,
+      "cluster_rows": [
+        {
+          "cluster": 23616,
+          "games": 2,
+          "margin_sum": 4460.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 23617,
+          "games": 2,
+          "margin_sum": 64.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 23618,
+          "games": 2,
+          "margin_sum": 8216.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 23619,
+          "games": 2,
+          "margin_sum": -20212.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 23620,
+          "games": 2,
+          "margin_sum": -4374.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 23621,
+          "games": 2,
+          "margin_sum": 7542.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 23622,
+          "games": 2,
+          "margin_sum": -3654.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 23623,
+          "games": 2,
+          "margin_sum": 5314.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 23624,
+          "games": 2,
+          "margin_sum": 13909.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 23625,
+          "games": 2,
+          "margin_sum": 5116.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 23626,
+          "games": 2,
+          "margin_sum": -7947.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 23627,
+          "games": 2,
+          "margin_sum": 4489.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 23628,
+          "games": 2,
+          "margin_sum": -16624.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 23629,
+          "games": 2,
+          "margin_sum": -1785.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 23630,
+          "games": 2,
+          "margin_sum": 4198.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 23631,
+          "games": 2,
+          "margin_sum": -11898.0,
+          "outcome": 0.0
+        }
+      ],
+      "control_floor_by_seat": {
+        "0": 0,
+        "1": 0
+      },
+      "fallback_coverage": 0.9019471488178025,
+      "games": 32,
+      "illegal_actions": 0,
+      "inference_ms": {
+        "p50": 0.1490999711677432,
+        "p95": 0.2247049706056714,
+        "p99": 0.24901003343984482
+      },
+      "intent_counts": {
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 20752
+        },
+        "thin_herd_land3_dump": {
+          "action_changes": 282,
+          "turns": 2256
+        }
+      },
+      "mean_game_margin": -412.0625,
+      "paired_score": 0.5625,
+      "schema_failures": 0,
+      "seat_health": true,
+      "status_failures": 0,
+      "verdict": "FAIL_STRICT_GATE",
+      "worker_rss_mib_max": 159.08984375
+    }
+  },
+  "verdict": "FAIL_STRICT_GATE"
+}

@@ -91,9 +91,9 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-YARN14-SAFE-RESIDUAL-DISTILL Per-intent causal allowlist over repaired yarn14
 
-- **状态**：`RUNNING`。prereg `YARN14-SAFE-RESIDUAL-DISTILL-001` 已冻结于 `194188b`，SHA-256 `e8d23be2bf10c67177a15dca3d2294e745358b6c35692e78b9cae8444bc629aa`；实现与 smoke 已通过，正式 calibration 尚未运行。
+- **状态**：`DECIDED_REJECT_CONFIRM_TRAIN`。prereg `YARN14-SAFE-RESIDUAL-DISTILL-001` 冻结于 `194188b`，SHA-256 `e8d23be2bf10c67177a15dca3d2294e745358b6c35692e78b9cae8444bc629aa`。calibration 仅 `thin_herd_land3_dump` 合格（mean margin `+1125.75`、paired `0.6875`、action-change `1.756%`）；冻结 allowlist 在 disjoint confirm-train 得 mean margin `-412.0625`、paired `0.5625`、Wilson95 `[0.3318, 0.7690]`，因此未过严格门。32 局 0 status/schema/illegal、双座位健康；validation/holdout/EVAL reserve 未读，production 保持 OFF。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`。
-- **distance_to_upload**：`implementation -> calibration_train -> confirm_train -> validation -> sealed_holdout -> EVAL-01 -> release -> package -> submission_guard`。
+- **distance_to_upload**：`BLOCKED: this implementation rejected at confirm_train`；不得 validation、holdout、EVAL-01、release 或 package。
 - **Problem**：`DISTILL-01`、`EVAL-01`、`POLICY-01`。
 - **单一设计变化**：保留 frozen CART、features、thresholds、intent definitions、projection 与 repaired yarn14 continuation；新增由独立 calibration train 决定并冻结的 per-intent residual allowlist。
 - **split**：calibration `23600-23615`；confirm-train `23616-23631`；validation `23632-23647`；holdout `23648-23663`；EVAL reserve `23664-23679`。同 seed 双座位保持同 cluster。
@@ -101,7 +101,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **confirm 门**：冻结 allowlist 后，在 disjoint confirm-train 对 repaired yarn14 满足 Wilson95 lower `>0.5`、mean margin `>0`、0 health failure、action-change `>=0.01`、fallback `<=0.95`、p99 `<=5 ms`。失败不读 validation。
 - **复用边界**：复用 repaired yarn14、frozen artifact、并行/checkpoint runner、OFF fingerprint 与 seat/action health audit；不重新生成 teacher 数据。
 - **工程证据**：默认测试 `551 passed, 67 deselected`；boundary scan 通过。OFF fixed probe 与 repaired yarn14 `equivalent=true`，fingerprint `be1494ec635a4f9fbf56062b2de91c7870bb12c8ca6828947c552c0eb8b42a2e`。calibration smoke v2 使用 seed 23600、8 intent、双座位，0 status/schema/illegal/floor，worker RSS <159 MiB，p99 day-boundary inference <0.33 ms；单 seed方向不作 allowlist 结论。
-- **ML 方法边界**：仓库此前只真正评估 structured table、单 CART、linear/nearest ranker；bagging/boosting/ensemble 仅在稳定建模文档中被列为候选，尚无闭环证据。本卡不事后改变模型。若 calibration 证明至少一个 projection 对 yarn14 有因果增益，后继容量卡应在 fresh grouped split 比较单 CART、按 seed-cluster bagged CART 与 GBDT，并报告 OOF ranking/regret、校准、fallback、action-change 与 paired margin。多个完整 agent 不得直接按 raw action 投票；session、资源计划和 market order 必须由一个可审计 meta-policy 统一选择。
+- **ML 方法边界与决策**：仓库此前只真正评估 structured table、单 CART、linear/nearest ranker；bagging/boosting/ensemble 仅在稳定建模文档中被列为候选，尚无闭环证据。本卡不事后改变模型。calibration 已证明至少一个 projection 有正向因果信号，但单 CART 在 disjoint confirm clusters 上表现为高方差且 mean 回退；后继 fresh 容量卡应比较单 CART、按 seed-cluster bagged CART 与 compact GBDT，并报告 grouped OOF ranking/regret、校准、fallback、action-change 与 paired margin。多个完整 agent 不得直接按 raw action 投票；session、资源计划和 market order 必须由一个可审计 meta-policy 统一选择。
 - **动态线上边界**：leaderboard 已发生显著变化。只有本卡到达 EVAL/release 时才重新查询并冻结当时的 leaderboard/latest-two/submission limit；旧 publicScore 不参与内部 split 判定。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier

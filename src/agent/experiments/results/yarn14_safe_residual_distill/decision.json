@@ -1,0 +1,83 @@
+{
+  "card": "YARN14-SAFE-RESIDUAL-DISTILL-001",
+  "decision": "DECIDED_REJECT_CONFIRM_TRAIN",
+  "decision_stage": "confirm_train",
+  "base_main_commit": "d1314efb1eba35af5a991535c7a30973193941d7",
+  "seat1_state_parser_fix_commit": "f5bb93734cccf837c6e1e4426d9009c6d8b5f5fe",
+  "prereg_sha256": "e8d23be2bf10c67177a15dca3d2294e745358b6c35692e78b9cae8444bc629aa",
+  "calibration": {
+    "result": "src/agent/experiments/results/yarn14_safe_residual_distill/calibration_gate.json",
+    "result_sha256": "66c84714cca57ee7c6669ef1fb51b6ffb8a0bbabb641e8973d4c158eb479e4bf",
+    "allowlist": "src/agent/experiments/results/yarn14_safe_residual_distill/allowlist.json",
+    "allowlist_sha256": "935a9ea76cec22c17497e58ef82f333bcf94c985c5e4cb60f9f494a5b6ab605a",
+    "eligible_intents": [
+      "thin_herd_land3_dump"
+    ],
+    "mean_game_margin": 1125.75,
+    "paired_score": 0.6875,
+    "action_change_rate": 0.01755910987482615,
+    "games": 32,
+    "checkpoint_count": 256
+  },
+  "confirm_train": {
+    "result": "src/agent/experiments/results/yarn14_safe_residual_distill/confirm_train_gate.json",
+    "result_sha256": "65581dea37747ad5c071bfdfe765b40c588b045360606288c1dca8d87cbcad93",
+    "seeds": [
+      23616,
+      23617,
+      23618,
+      23619,
+      23620,
+      23621,
+      23622,
+      23623,
+      23624,
+      23625,
+      23626,
+      23627,
+      23628,
+      23629,
+      23630,
+      23631
+    ],
+    "games": 32,
+    "mean_game_margin": -412.0625,
+    "paired_score": 0.5625,
+    "wilson95_low": 0.33178195606776517,
+    "wilson95_high": 0.7690163666481448,
+    "action_change_rate": 0.012256606397774686,
+    "fallback_coverage": 0.9019471488178025,
+    "inference_p99_ms": 0.24901003343984482,
+    "status_failures": 0,
+    "schema_failures": 0,
+    "illegal_actions": 0,
+    "seat_health": true,
+    "verdict": "FAIL_STRICT_GATE",
+    "checkpoint_count": 32
+  },
+  "failed_requirements": [
+    "confirm_train mean_game_margin > 0",
+    "confirm_train Wilson95 lower > 0.5"
+  ],
+  "passed_health_requirements": [
+    "zero status failures",
+    "zero schema failures",
+    "zero illegal actions",
+    "both seats healthy",
+    "action_change_rate >= 0.01",
+    "fallback_coverage <= 0.95",
+    "inference p99 <= 5 ms"
+  ],
+  "failure_bucket": "context_selection_variance_and_seed_generalization",
+  "interpretation": "The calibrated intent has causal value on the calibration clusters but the frozen single-CART selector does not generalize with positive mean margin or a strict Wilson lower bound on disjoint confirm-train clusters. This rejects this implementation, not the teacher, projection family, or ensemble-capacity research lane.",
+  "unread_splits": [
+    "validation:23632-23647",
+    "holdout:23648-23663",
+    "eval_reserve:23664-23679"
+  ],
+  "production_default": "OFF",
+  "release_authorized": false,
+  "package_authorized": false,
+  "upload_authorized": false,
+  "next_portfolio_question": "Can seed-grouped bagged shallow trees or a compact GBDT estimate residual intent advantage more robustly than the frozen single CART while preserving the same audited teacher targets, online projection, continuation, and safety contracts?"
+}
