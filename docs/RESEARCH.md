@@ -4,7 +4,7 @@
 
 ## 1. 当前状态
 
-状态口径：2026-08-18 CLI；`date` 为 UTC，北京时间 = UTC+8。公开分是动态外部观测，不是跨时间策略消融。墙钟等待至少 **2 小时**；提交后若已出现公开败局，将该 submission 的 publicScore 视为实际上限已锁定。仍须攒够对局看 W/L，禁止按分钟分轮换。
+状态口径：本地研究状态更新至 2026-08-26。下表 leaderboard、latest-two 和 publicScore 仍是 2026-08-19 的历史快照，经过一周已明确过期，不得用于当前排名、上传安全或对手强度结论。只有候选通过 EVAL-01 与 release 后，才重新查询当时的 leaderboard、submission limits、latest-two 和 incumbent safety anchor。公开分是动态外部观测，不是跨时间策略消融。
 
 压缩/接管必须保留：`main` 是唯一集成真相；实验分支只许 `exp/<os>/<topic>`；teacher-v1 `0745be0` 是归档；脏工作区已 `stash@{0}`（勿合入 main）。`.wt_value_atlas` 停在 `exp/win/market-03`，不是 VALUE-02。
 
@@ -19,6 +19,7 @@
 | latest-2 | `{55611330=886.2, 55604954=888.4}` | 2h 等待已过。yarn14 未过 melon12/dump。禁止再传 yarn 类帽。 |
 | 生产与线上差异 | `main` 仍无 overlay、仍 melon 15 / yarn 18。线上最新包是 melon12+yarn14 | 实验树 `.wt_yarn_herd14`；`main` 未改 |
 | 总体差距 | 本地对自身 live 近亲的极强结果没有等比例转化为强手层胜率。公开榜第一 **tetsuya 3127.5**（2026-08-19 CLI）；カワシギ **3127.1** 第二。我方启发式带约 890–930 | 不可把 BT rating 当现金比例；第一名会换人 |
+| 当前研究卡 | `CARD-YARN14-SAFE-RESIDUAL-DISTILL`，`PRODUCTION_CANDIDATE / PLAN_READY` | 从 `origin/main@d1314ef` 建立；仅新增 calibration-derived per-intent allowlist。生产默认 OFF |
 
 ## 2. 路线组合看板
 
@@ -84,9 +85,22 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `RUNNING`。** 禁止打包。蒸馏未授权。
+**当前唯一执行卡是 `CARD-YARN14-SAFE-RESIDUAL-DISTILL / PLAN_READY`。** 前一卡 direct continuation swap 已 `DECIDED_REJECT_TRAIN`，validation/holdout 未读。repaired yarn14 继续作为硬门；EVAL-01 未过前禁止打包。2026-08-19 的线上快照不得作为当前发布授权。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
+
+### CARD-YARN14-SAFE-RESIDUAL-DISTILL Per-intent causal allowlist over repaired yarn14
+
+- **状态**：`PLAN_READY`。prereg `YARN14-SAFE-RESIDUAL-DISTILL-001` 必须先于实现和 outcome-bearing run。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`。
+- **distance_to_upload**：`implementation -> calibration_train -> confirm_train -> validation -> sealed_holdout -> EVAL-01 -> release -> package -> submission_guard`。
+- **Problem**：`DISTILL-01`、`EVAL-01`、`POLICY-01`。
+- **单一设计变化**：保留 frozen CART、features、thresholds、intent definitions、projection 与 repaired yarn14 continuation；新增由独立 calibration train 决定并冻结的 per-intent residual allowlist。
+- **split**：calibration `23600-23615`；confirm-train `23616-23631`；validation `23632-23647`；holdout `23648-23663`；EVAL reserve `23664-23679`。同 seed 双座位保持同 cluster。
+- **calibration 规则**：逐个非-production intent，仅在 CART 预测到该 intent 时允许 projection，其他预测回退 yarn14。16 clusters 全健康、mean margin `>0`、paired score `>0.5` 且 action-change `>0` 才入 allowlist；allowlist 是合格 intent 的并集，禁止 subset/threshold/interaction 搜索。空集即拒绝。
+- **confirm 门**：冻结 allowlist 后，在 disjoint confirm-train 对 repaired yarn14 满足 Wilson95 lower `>0.5`、mean margin `>0`、0 health failure、action-change `>=0.01`、fallback `<=0.95`、p99 `<=5 ms`。失败不读 validation。
+- **复用边界**：复用 repaired yarn14、frozen artifact、并行/checkpoint runner、OFF fingerprint 与 seat/action health audit；不重新生成 teacher 数据。
+- **动态线上边界**：leaderboard 已发生显著变化。只有本卡到达 EVAL/release 时才重新查询并冻结当时的 leaderboard/latest-two/submission limit；旧 publicScore 不参与内部 split 判定。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 

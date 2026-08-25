@@ -1,0 +1,79 @@
+{
+  "id": "YARN14-SAFE-RESIDUAL-DISTILL-001",
+  "card": "CARD-YARN14-SAFE-RESIDUAL-DISTILL",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "base_main_commit": "d1314efb1eba35af5a991535c7a30973193941d7",
+  "seat1_state_parser_fix_commit": "f5bb93734cccf837c6e1e4426d9009c6d8b5f5fe",
+  "source_failure": {
+    "card": "YARN14-RESIDUAL-INTENT-DISTILL-001",
+    "record_commit": "c40f01d3cccae824ad6751e40f1c8b9531f16b2b",
+    "result_sha256": "e51f27a3b2f9d000c92e0977f5881263b2a7ae825370530036f7b879fbd76889",
+    "primary_result": "3/16 winning clusters, mean_game_margin=-1821.59375",
+    "failure_bucket": "label_projection_and_continuation_incompatibility"
+  },
+  "single_design_change": "Add a calibration-derived per-intent residual allowlist. The frozen CART, features, thresholds, intent definitions, action projection, and repaired yarn14 continuation remain unchanged.",
+  "frozen_assets": {
+    "student_source_commit": "7aac4b8a30f16076d45bd0b642dc9954a04566bb",
+    "student_artifact_sha256": "1ecc0d4635e752c50ac787f3bdb5759d575e41de82a864600b1c4bf47520810c",
+    "artifact_module_sha256": "6b0c7724445072fc67e22b08015993dcd29d159696cdb33277d4f419a00cfe8b",
+    "policy_module_sha256": "ea53daa11815991c8cf17323005673d2df8b787bb684f0fc46e19f6d5b492604",
+    "model": "shallow_pairwise_cart",
+    "refit_forbidden": true,
+    "repaired_yarn14_source_commit": "c1b16b4da4d5c560f1a9b572ba7616de85094dd1",
+    "repaired_yarn14_main_sha256": "f8e10e9580490168e296549e2ff2bdf6644d39016130195ad0e0876a007fd6b9"
+  },
+  "splits": {
+    "unit": "seed cluster; mirrored seats remain together",
+    "calibration_train": [23600, 23601, 23602, 23603, 23604, 23605, 23606, 23607, 23608, 23609, 23610, 23611, 23612, 23613, 23614, 23615],
+    "confirm_train": [23616, 23617, 23618, 23619, 23620, 23621, 23622, 23623, 23624, 23625, 23626, 23627, 23628, 23629, 23630, 23631],
+    "validation": [23632, 23633, 23634, 23635, 23636, 23637, 23638, 23639, 23640, 23641, 23642, 23643, 23644, 23645, 23646, 23647],
+    "holdout": [23648, 23649, 23650, 23651, 23652, 23653, 23654, 23655, 23656, 23657, 23658, 23659, 23660, 23661, 23662, 23663],
+    "eval_reserve": [23664, 23665, 23666, 23667, 23668, 23669, 23670, 23671, 23672, 23673, 23674, 23675, 23676, 23677, 23678, 23679]
+  },
+  "calibration": {
+    "candidates": "Every non-production intent emitted by the frozen CART is evaluated independently. Only that intent may project an action; all other predictions continue with repaired yarn14.",
+    "selection_rule": "Allow an intent iff all 16 mirrored seed clusters complete with zero status/schema/illegal/floor failures, mean game margin > 0, paired score > 0.5, and action-change rate > 0.",
+    "combination_rule": "The allowlist is the set union of individually eligible intents. No subset search, threshold tuning, or interaction search is allowed.",
+    "empty_rule": "An empty allowlist is DECIDED_REJECT_CALIBRATION and stops the card before confirm-train."
+  },
+  "gates": {
+    "confirm_train": "Frozen CART plus frozen allowlist must be STRICTLY_BETTER versus repaired yarn14: Wilson95 lower > 0.5, mean game margin > 0, zero crash/status/schema/illegal/floor failures, action-change rate >= 0.01, fallback coverage <= 0.95, inference p99 <= 5 ms.",
+    "validation": "Same frozen artifact, allowlist, thresholds, control, and strict gate on validation.",
+    "holdout": "Same frozen artifact, allowlist, thresholds, control, and strict gate on sealed holdout.",
+    "EVAL-01": "STRICTLY_BETTER versus current production and frozen incumbent; NON_WORSE versus repaired yarn14 with mean margin >= 0; health, risk, behavior, and online budgets pass."
+  },
+  "runner": {
+    "workers": "user-selected --workers N in [1,16]",
+    "jobs": "intent x seed x seat for calibration; seed x seat for later gates",
+    "checkpoint": "independent checkpoint per job; run key pins card, prereg, code, artifacts, split, seeds, intent, allowlist, and control",
+    "write": "only parent atomically writes final JSON",
+    "telemetry": ["stage", "intent", "seed", "seat", "completed", "elapsed", "ETA", "parent RSS", "worker RSS"]
+  },
+  "health": [
+    "candidate and control complete in both seats",
+    "candidate and control reward > 3000 in both seats",
+    "zero status/schema/illegal failures",
+    "student OFF is fixed-probe behavior-equivalent to repaired yarn14",
+    "missing step and explicit invalid step parser guards pass"
+  ],
+  "budgets": {
+    "worker_processes_max": 16,
+    "RAM_GiB_max": 14,
+    "online_inference_p99_ms_max": 5,
+    "online_student_RAM_MiB_max": 16
+  },
+  "gate_order": ["implementation_smoke", "calibration_train", "confirm_train", "validation", "sealed_holdout", "EVAL-01", "release", "package", "submission_guard"],
+  "stop_conditions": [
+    "empty calibration allowlist",
+    "confirm-train, validation, holdout, or EVAL-01 gate failure",
+    "artifact, split, run-key, or provenance mismatch",
+    "seat health, schema, illegal-action, crash, or online budget failure",
+    "OFF-path mismatch"
+  ],
+  "production_default": "OFF",
+  "holdout_policy": "sealed until validation passes; never inspect for tuning",
+  "teacher_generation": "Not required; reuse audited frozen artifacts and do not rerun the 30-hour teacher job.",
+  "upload": "forbidden without explicit user approval"
+}
