@@ -90,8 +90,9 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-CONSERVATIVE-INTENT-EVAL-CONFIRM Frozen student confirmatory EVAL-01
 
-- **状态**：`PLAN_READY`。分支 `exp/win/conservative-intent-eval-confirm`，直接基于 `origin/main@d1314ef`；预注册真源 `src/agent/experiments/prereg/conservative_intent_eval_confirm.json`。
+- **状态**：`RUNNING`。分支 `exp/win/conservative-intent-eval-confirm`，直接基于 `origin/main@d1314ef`；预注册真源 `src/agent/experiments/prereg/conservative_intent_eval_confirm.json`。开发 seed 23000 的 production 双座位 runner smoke 为 0 crash/seat floor、action-change `0.0501`、fallback `0.2670`、student deep-size `0.646 MiB`、inference p99 `0.296 ms`；仅证明 runner/预算健康，不计入 EVAL。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`，但仅在本卡 EVAL-01 与 release 全过后。
+- **distance_to_upload**：`EVAL-01 → release → package → submission_guard`。
 - **冻结输入**：上一卡 record `7aac4b8`，student artifact SHA `1ecc0d46...20810c`；train/validation/holdout 三块均 `12W/4L`、Wilson lower `0.5050`、0 crash/seat floor。只允许逐字节移植，不重新拟合或改阈值。
 - **独立 EVAL**：production seeds `23300–23331`、incumbent `23332–23363`、repaired yarn14 `23364–23395`，各 32 seed 双座位。production/incumbent 必须 `STRICTLY_BETTER`；repaired yarn14 必须 `NON_WORSE`；另有 CVaR/disaster、行为、seat health 与 online budget硬门。
 - **边界**：repaired yarn14 只是冻结 research control；结果不代表击败 live yarn14、tetsuya 或 leaderboard leader。实际上传仍需用户明确批准。
@@ -100,6 +101,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 - **状态**：`DECIDED_ACCEPT_DISTILL_NOT_UPLOADABLE`。source record `7aac4b8`。冻结 student 已通过 train/validation/holdout；因原 prereg 未冻结 EVAL 专用 seeds 与定量风险门，本卡只接受 DISTILL，不授权 EVAL/package。结果 SHA 分别为 train `93d17060...`、validation `a3ed8a2b...`、holdout `8b40e0fc...`。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`no`（本卡已决）。
+- **distance_to_upload**：`BLOCKED: original card lacks EVAL-01 release authority`。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 

@@ -37,7 +37,8 @@ class _Session:
     """
 
     __slots__ = ("turn", "_tracker", "controller", "plan", "opp_window",
-                 "plan_day", "plan_quadrants", "missions", "assign_state")
+                 "plan_day", "plan_quadrants", "missions", "assign_state",
+                 "intent_day", "intent_name")
 
     def __init__(self, turn):
         self.turn = turn
@@ -49,6 +50,8 @@ class _Session:
         self.plan_quadrants = ()
         self.missions = []
         self.assign_state = {}
+        self.intent_day = -1
+        self.intent_name = "production_continuation"
 
     def tracker(self):
         # Imported lazily: PERF-001 forbids paying for E6 at import time.
@@ -262,7 +265,17 @@ def agent(observation, configuration):
         ctl = session.controller
         ctl.begin_turn(state.remaining_overage, state.step, state.hour)
         try:
-            return _compose(observation, state, session)
+            if not _strategy.is_enabled(_strategy.L_CONSERVATIVE_INTENT_POLICY):
+                return _compose(observation, state, session)
+            from src.agent import conservative_intent_policy as intent_policy
+            if session.intent_day != state.day:
+                session.intent_day = state.day
+                session.intent_name = intent_policy.predict(observation)
+            with intent_policy.intent_overrides(session.intent_name):
+                action = _compose(observation, state, session)
+            return sanitize(
+                intent_policy.apply_action(session.intent_name, action, state), state
+            )
         finally:
             ctl.end_turn()
     except Exception:
