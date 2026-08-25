@@ -563,31 +563,52 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
 HEALTHY_SEED0_REWARD = 151561.0
 
 
-def test_degrade_is_inert_on_a_healthy_episode():
+@pytest.mark.release
+def test_degrade_is_inert_on_a_healthy_episode(monkeypatch):
     """INV-013's other half: the ladder must cost nothing when nothing is wrong.
 
-    A healthy 720-turn episode must never latch a floor, never strip a stage,
-    and must reproduce the pre-ladder reward exactly.
+    Compare the current candidate with and without the degrade trigger. This
+    owns degrade inertness, not a particular production strategy fingerprint.
     """
     from kaggle_environments import make
-    from src.agent.capability import ENV_VERSION
     import main
 
-    env = make("kaggriculture", configuration={"seed": 0})
-    env.run([main.agent, "pass"])
+    def run_once():
+        policy.reset_sessions()
+        actions = []
 
-    assert [s.status for s in env.state] == ["DONE", "DONE"]
-    assert [s.reward for s in env.state] == [HEALTHY_SEED0_REWARD, 3000.0], (
-        "either the degrade ladder changed behaviour on a healthy episode, or "
-        f"the engine drifted off the {ENV_VERSION} pin -- run tools/pin_env.py "
-        "before touching HEALTHY_SEED0_REWARD")
-    sessions = list(policy._SESSIONS.values())
-    assert sessions, "no session was recorded -- the spy is looking at the wrong object"
-    for s in sessions:
-        snap = s.controller.snapshot()
+        def recording_agent(observation, configuration):
+            action = main.agent(observation, configuration)
+            actions.append(action)
+            return action
+
+        env = make("kaggriculture", configuration={"seed": 0})
+        env.run([recording_agent, "pass"])
+        snapshots = [s.controller.snapshot() for s in policy._SESSIONS.values()]
+        return env, actions, snapshots
+
+    normal_env, normal_actions, normal_snapshots = run_once()
+
+    real_controller = degrade.DegradeController
+
+    def no_degrade_controller():
+        return real_controller(
+            threshold=0,
+            budgets={"step0": float("inf"), "day_boundary": float("inf"),
+                     "normal": float("inf")},
+        )
+
+    monkeypatch.setattr(degrade, "DegradeController", no_degrade_controller)
+    reference_env, reference_actions, _ = run_once()
+
+    assert [s.status for s in normal_env.state] == ["DONE", "DONE"]
+    assert [s.status for s in reference_env.state] == ["DONE", "DONE"]
+    assert normal_actions == reference_actions
+    assert [s.reward for s in normal_env.state] == [
+        s.reward for s in reference_env.state
+    ]
+    assert normal_snapshots, "no session was recorded"
+    for snap in normal_snapshots:
         assert snap["floor"] == 0, snap
         assert snap["peak_level"] == 0, snap
-        # `overruns` is a wall-clock diagnostic and can increment under host
-        # contention even when no rung is stripped. Exact reward plus floor/peak
-        # zero are the deterministic contract this test owns.
         assert snap["stripped"] == (), snap

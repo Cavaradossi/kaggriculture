@@ -7,9 +7,8 @@ opponent-flow consumer, tournament meta-control) that have passed the BLUEPRINT
 double gate (mean + min non-regression on the frozen replay pool).
 
 Promotion discipline (BLUEPRINT §3 / AC-D):
-  * Research layers default to ``false``. The promoted staged-cap2 path is an
-    explicit production setting; the opening book is independently controlled;
-    new experimental
+  * Research layers default to ``false``. The promoted staged-cap2 path and the
+    verified opening book are explicit production settings; new experimental
     layers must not be enabled by default.
   * A layer may be flipped on only after the paired replay-pool gate shows no
     mean AND no min regression against every pool opponent. The evidence lives
@@ -35,6 +34,7 @@ L_META_CONTROL = "meta_control"     # L4: in-game lead/lag risk calibration
 # STRAWBERRY rather than being swallowed by MELON/WHEAT. Defaults OFF per the
 # BLUEPRINT promotion discipline: must pass the strict paired gate before ON.
 L_STAGED_CAP2 = "staged_cap2"
+L_WHEAT_CAP_OVERRIDE = "wheat_cap_override"
 L_SPATIAL_CLUSTER = "spatial_cluster"  # P1: crop-layout bias, independent of land
 L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
 L_TERMINAL_SWEEP = "terminal_sweep"    # dynamic day-29 crew from visible work
@@ -82,8 +82,13 @@ L_SUPPLY_INTERVAL = "supply_interval"      # E3 hold sells when opp dumps
 # per-turn reassignment churn that causes 51% move share. mission_stick failed
 # because it patched Hungarian post-hoc; this replaces the re-run entirely.
 L_ASSIGNMENT_CACHE = "assignment_cache"
+L_CONSERVATIVE_INTENT_POLICY = "conservative_intent_policy"
+L_INTERVAL_CVAR_CONSUMER = "interval_cvar_consumer"  # MARKET-03: interval robust/CVaR sell snap; default OFF
+L_CAPITAL_MACRO_OVERLAY = "capital_macro_overlay"  # ECON-02: frozen staged_cap2 param delta; default OFF
+L_OVERLAY_LOOKUP = "overlay_lookup"  # P3 frozen 15-bucket market overlay. Default OFF.
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
+              L_WHEAT_CAP_OVERRIDE,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
@@ -94,13 +99,16 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE,
               L_INVENTORY_CONTROL, L_MISSION_STICK, L_DAY_CASH_DP,
-              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE)
+              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE, L_INTERVAL_CVAR_CONSUMER,
+              L_CAPITAL_MACRO_OVERLAY, L_OVERLAY_LOOKUP,
+              L_CONSERVATIVE_INTENT_POLICY)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
     L_E6_CONSUMER: False,
     L_META_CONTROL: False,
     L_STAGED_CAP2: False,
+    L_WHEAT_CAP_OVERRIDE: False,
     L_SPATIAL_CLUSTER: False,
     L_TERMINAL_CREW: False,
     L_TERMINAL_SWEEP: False,
@@ -131,6 +139,10 @@ DEFAULTS = {
     L_DAY_CASH_DP: False,
     L_SUPPLY_INTERVAL: False,
     L_ASSIGNMENT_CACHE: False,
+    L_INTERVAL_CVAR_CONSUMER: False,
+    L_CAPITAL_MACRO_OVERLAY: False,
+    L_OVERLAY_LOOKUP: False,
+    L_CONSERVATIVE_INTENT_POLICY: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -140,6 +152,11 @@ ROUTING_MODES = ("legacy", "greedy", "hungarian", "zone")
 # promotion gates; they are NOT the final promoted values (those land in
 # experiments/results and, if promoted, in this file with a recorded reason).
 PARAM_DEFAULTS = {
+    L_WHEAT_CAP_OVERRIDE: {"wheat_cap_override_value": 56},
+    L_CONSERVATIVE_INTENT_POLICY: {
+        "model": "shallow_pairwise_cart",
+        "allowed_intents": [],
+    },
     L_MARKET_IMPACT: {
         # Fraction of a product's shared-market inventory (relative to its I0)
         # above which we throttle our own selling of that product.
@@ -188,8 +205,8 @@ PARAM_DEFAULTS = {
         "strawberry_pre_cap": 34,
         "strawberry_open_cap": 34,
         "strawberry_full_cap": 34,
-        "wheat_full_cap": 50,
-        "melon_early_cap": 15,
+        "wheat_full_cap": 40,
+        "melon_early_cap": 20,
         "spatial_cluster": False,
         "cohort_control": False,
         "feed_pickup_batch": 2,
@@ -461,6 +478,16 @@ PARAM_DEFAULTS = {
         "hold_cap": 0,
         "products": ["MELON", "STRAWBERRY"],
     },
+    L_INTERVAL_CVAR_CONSUMER: {
+        "cvar_alpha": 0.4,
+        "melon_enabled": False,
+        "wheat": {"q10": 0.0, "q90": 0.0, "fitted": False},
+        "melon": {"q10": 0.0, "q90": 0.0, "fitted": False},
+    },
+    L_CAPITAL_MACRO_OVERLAY: {
+        "macro": "none",
+    },
+    L_OVERLAY_LOOKUP: {},
 }
 
 _CACHE = None

@@ -6,7 +6,7 @@ buy/sell decomposition (BLUEPRINT §5).
 
 PRIMARY SIGNAL: MARKET INVENTORY CONSERVATION
 ---------------------------------------------
-In the pinned env (kaggriculture.py 1.32.4) market["inventory"] is mutated in
+In the pinned env (kaggriculture.py 1.32.6) market["inventory"] is mutated in
 exactly four places, and nowhere else:
 
     SELL          +1              line 637 (only when price > 1)

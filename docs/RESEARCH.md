@@ -19,7 +19,7 @@
 | latest-2 | `{55611330=886.2, 55604954=888.4}` | 2h 等待已过。yarn14 未过 melon12/dump。禁止再传 yarn 类帽。 |
 | 生产与线上差异 | `main` 仍无 overlay、仍 melon 15 / yarn 18。线上最新包是 melon12+yarn14 | 实验树 `.wt_yarn_herd14`；`main` 未改 |
 | 总体差距 | 本地对自身 live 近亲的极强结果没有等比例转化为强手层胜率。公开榜第一 **tetsuya 3127.5**（2026-08-19 CLI）；カワシギ **3127.1** 第二。我方启发式带约 890–930 | 不可把 BT rating 当现金比例；第一名会换人 |
-| 当前研究卡 | `CARD-YARN14-SAFE-RESIDUAL-DISTILL`，`PRODUCTION_CANDIDATE / PLAN_READY` | 从 `origin/main@d1314ef` 建立；仅新增 calibration-derived per-intent allowlist。生产默认 OFF |
+| 当前研究卡 | `CARD-YARN14-SAFE-RESIDUAL-DISTILL`，`PRODUCTION_CANDIDATE / RUNNING` | 从 `origin/main@d1314ef` 建立；仅新增 calibration-derived per-intent allowlist。实现与 smoke 通过，正式 calibration 尚未运行；生产默认 OFF |
 
 ## 2. 路线组合看板
 
@@ -30,7 +30,7 @@
 | 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设。TOP10 近窗同时存在「不砸肥」与「肥 1800–2900」两盆，说明共享市场仍可能有价值，但当前瓶颈是我方达不到那些产能/现金路径 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现；用 TOP10 切片「关闭市场线」 | `OPEN / PORTFOLIO_FROZEN` | 教师能在引擎里达到 dump 规模库存或证明该规模无 oracle gap 之前，不新开 MARKET/OPP 卡 |
 | 路径与调度 | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010 | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN` | 建立含障碍、rank、资源、deadline 的 engine-aligned 小任务图 oracle |
 | 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator；把线上 1s/6.5GiB 当作教师停止条件 | `OPEN / HIGHEST` | `unbounded-offline` 计划编译器 + 引擎反事实，目标打赢公开高分层的可执行对照；高分层只做 Observe 网格 |
-| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | P3 lookup 三个 split 均改善 production，端口等价 | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏、**把高分层当教师** | `OPEN` | 教师必须强于高分 frontier；高分层只做搜索剪枝。不先选 CART、GBDT 或深网 |
+| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher gap 已成立；structured table、单 CART、linear/nearest ranker 已有实验 | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏、把高分层当教师；尚未做 grouped bagging/GBDT 或策略 meta-selector 的预注册闭环实验 | `OPEN` | 先验证 intent projection 对 repaired yarn14 有因果增益；成立后比较单 CART、按 seed 分组 bagged CART 与 GBDT。若 projection 本身不兼容，ensemble 不得冒充修复 |
 | 评测外部有效性 | `EVAL-01` | 双座位 cluster、Wilson、CVaR、封印 holdout；`55604954` 全窗口 19W/18L 显示败局主要是对手 SELL/现金更强，我方板面几乎相同 | 8 场 dump 便利样本、只留败局、弱锚点饱和、短期 public score、用 land2 day-6 签名冒充榜首 oracle | `OPEN / CROSS-CUTTING` | 高分层是剪枝/状态网格，不是蒸馏标签；不得用混合场 19/18 当强手层 Wilson |
 
 ## 3. 关键路线结论
@@ -85,13 +85,13 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**当前唯一执行卡是 `CARD-YARN14-SAFE-RESIDUAL-DISTILL / PLAN_READY`。** 前一卡 direct continuation swap 已 `DECIDED_REJECT_TRAIN`，validation/holdout 未读。repaired yarn14 继续作为硬门；EVAL-01 未过前禁止打包。2026-08-19 的线上快照不得作为当前发布授权。
+**当前唯一执行卡是 `CARD-YARN14-SAFE-RESIDUAL-DISTILL / RUNNING`。** 前一卡 direct continuation swap 已 `DECIDED_REJECT_TRAIN`，validation/holdout 未读。repaired yarn14 继续作为硬门；EVAL-01 未过前禁止打包。2026-08-19 的线上快照不得作为当前发布授权。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
 ### CARD-YARN14-SAFE-RESIDUAL-DISTILL Per-intent causal allowlist over repaired yarn14
 
-- **状态**：`PLAN_READY`。prereg `YARN14-SAFE-RESIDUAL-DISTILL-001` 必须先于实现和 outcome-bearing run。
+- **状态**：`RUNNING`。prereg `YARN14-SAFE-RESIDUAL-DISTILL-001` 已冻结于 `194188b`，SHA-256 `e8d23be2bf10c67177a15dca3d2294e745358b6c35692e78b9cae8444bc629aa`；实现与 smoke 已通过，正式 calibration 尚未运行。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`。
 - **distance_to_upload**：`implementation -> calibration_train -> confirm_train -> validation -> sealed_holdout -> EVAL-01 -> release -> package -> submission_guard`。
 - **Problem**：`DISTILL-01`、`EVAL-01`、`POLICY-01`。
@@ -100,6 +100,8 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **calibration 规则**：逐个非-production intent，仅在 CART 预测到该 intent 时允许 projection，其他预测回退 yarn14。16 clusters 全健康、mean margin `>0`、paired score `>0.5` 且 action-change `>0` 才入 allowlist；allowlist 是合格 intent 的并集，禁止 subset/threshold/interaction 搜索。空集即拒绝。
 - **confirm 门**：冻结 allowlist 后，在 disjoint confirm-train 对 repaired yarn14 满足 Wilson95 lower `>0.5`、mean margin `>0`、0 health failure、action-change `>=0.01`、fallback `<=0.95`、p99 `<=5 ms`。失败不读 validation。
 - **复用边界**：复用 repaired yarn14、frozen artifact、并行/checkpoint runner、OFF fingerprint 与 seat/action health audit；不重新生成 teacher 数据。
+- **工程证据**：默认测试 `551 passed, 67 deselected`；boundary scan 通过。OFF fixed probe 与 repaired yarn14 `equivalent=true`，fingerprint `be1494ec635a4f9fbf56062b2de91c7870bb12c8ca6828947c552c0eb8b42a2e`。calibration smoke v2 使用 seed 23600、8 intent、双座位，0 status/schema/illegal/floor，worker RSS <159 MiB，p99 day-boundary inference <0.33 ms；单 seed方向不作 allowlist 结论。
+- **ML 方法边界**：仓库此前只真正评估 structured table、单 CART、linear/nearest ranker；bagging/boosting/ensemble 仅在稳定建模文档中被列为候选，尚无闭环证据。本卡不事后改变模型。若 calibration 证明至少一个 projection 对 yarn14 有因果增益，后继容量卡应在 fresh grouped split 比较单 CART、按 seed-cluster bagged CART 与 GBDT，并报告 OOF ranking/regret、校准、fallback、action-change 与 paired margin。多个完整 agent 不得直接按 raw action 投票；session、资源计划和 market order 必须由一个可审计 meta-policy 统一选择。
 - **动态线上边界**：leaderboard 已发生显著变化。只有本卡到达 EVAL/release 时才重新查询并冻结当时的 leaderboard/latest-two/submission limit；旧 publicScore 不参与内部 split 判定。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier

@@ -37,7 +37,8 @@ class _Session:
     """
 
     __slots__ = ("turn", "_tracker", "controller", "plan", "opp_window",
-                 "plan_day", "plan_quadrants", "missions", "assign_state")
+                 "plan_day", "plan_quadrants", "missions", "assign_state",
+                 "intent_day", "intent_name")
 
     def __init__(self, turn):
         self.turn = turn
@@ -49,6 +50,8 @@ class _Session:
         self.plan_quadrants = ()
         self.missions = []
         self.assign_state = {}
+        self.intent_day = -1
+        self.intent_name = "production_continuation"
 
     def tracker(self):
         # Imported lazily: PERF-001 forbids paying for E6 at import time.
@@ -67,6 +70,16 @@ def reset_sessions():
     try:
         from src.agent.planner_day import reset_q56_feature_log
         reset_q56_feature_log()
+    except Exception:
+        pass
+    try:
+        from src.agent.interval_cvar_consumer import reset_history
+        reset_history()
+    except Exception:
+        pass
+    try:
+        from src.agent.overlay_lookup import reset_overlay_state
+        reset_overlay_state()
     except Exception:
         pass
 
@@ -246,6 +259,9 @@ def _compose(observation, state, session):
     }
     # safety_layer is NOT a rung -- BLUEPRINT §3 "最后才动 safety".
     action = sanitize(action, state)
+    if _strategy.is_enabled(_strategy.L_OVERLAY_LOOKUP):
+        from src.agent.overlay_lookup import apply_overlay
+        action = apply_overlay(action, observation, state.player)
     if ctl.stage_on(degrade.STAGE_OPP_INTERVAL):
         _track_opponent(observation, state, action, session)
     return action
@@ -262,7 +278,24 @@ def agent(observation, configuration):
         ctl = session.controller
         ctl.begin_turn(state.remaining_overage, state.step, state.hour)
         try:
-            return _compose(observation, state, session)
+            if not _strategy.is_enabled(_strategy.L_CONSERVATIVE_INTENT_POLICY):
+                return _compose(observation, state, session)
+            from src.agent import conservative_intent_policy as intent_policy
+            if session.intent_day != state.day:
+                session.intent_day = state.day
+                intent_params = _strategy.params(
+                    _strategy.L_CONSERVATIVE_INTENT_POLICY
+                )
+                model_name = intent_params.get("model", "shallow_pairwise_cart")
+                session.intent_name = intent_policy.allowed_intent(
+                    intent_policy.predict(observation, model_name=model_name),
+                    intent_params.get("allowed_intents", ()),
+                )
+            with intent_policy.intent_overrides(session.intent_name):
+                action = _compose(observation, state, session)
+            return sanitize(
+                intent_policy.apply_action(session.intent_name, action, state), state
+            )
         finally:
             ctl.end_turn()
     except Exception:
