@@ -84,13 +84,13 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-CONSERVATIVE-INTENT-POLICY-DISTILL` 是当前唯一 `PLAN_READY` 卡。D1 repaired gate 已重新验证；旧盲座 yarn14 gate 仍为无效证据。** 禁止打包，直到 student 依次通过 train、validation、sealed holdout 与 EVAL-01。
+**`CARD-CONSERVATIVE-INTENT-POLICY-DISTILL` 是当前执行中的 `RUNNING` 卡。D1 repaired gate 已重新验证；旧盲座 yarn14 gate 仍为无效证据。** 禁止打包，直到 student 依次通过 train、validation、sealed holdout 与 EVAL-01。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
 ### CARD-CONSERVATIVE-INTENT-POLICY-DISTILL Robust state-conditioned intent policy
 
-- **状态**：`PLAN_READY`。分支 `exp/win/conservative-intent-policy-distill`，基于 `origin/main@d1314ef`。预注册真源：`src/agent/experiments/prereg/conservative_intent_policy_distill.json`。
+- **状态**：`RUNNING`。分支 `exp/win/conservative-intent-policy-distill`，基于 `origin/main@d1314ef`。预注册真源：`src/agent/experiments/prereg/conservative_intent_policy_distill.json`。开发 ranking artifact 的 leave-one-seed-out 门已冻结 `shallow_pairwise_cart` 为唯一 primary（positive-advantage precision `0.6142`、fallback `0.4339`、median regret `0`、feature contract 通过）；train seed `23200` 双座位仅作闭环 smoke，0 crash/seat floor、action-change `0.0654`、fallback `0.2893`、镜像 margin sum `+11145`，不作为 train gate 结论。正式 train `23200–23215` 尚未运行；validation/holdout 未读。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`
 - **distance_to_upload**：implementation → train → validation → sealed holdout → EVAL-01 → release → package → submission guard。

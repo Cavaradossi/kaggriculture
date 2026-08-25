@@ -35,6 +35,7 @@ L_META_CONTROL = "meta_control"     # L4: in-game lead/lag risk calibration
 # STRAWBERRY rather than being swallowed by MELON/WHEAT. Defaults OFF per the
 # BLUEPRINT promotion discipline: must pass the strict paired gate before ON.
 L_STAGED_CAP2 = "staged_cap2"
+L_WHEAT_CAP_OVERRIDE = "wheat_cap_override"
 L_SPATIAL_CLUSTER = "spatial_cluster"  # P1: crop-layout bias, independent of land
 L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
 L_TERMINAL_SWEEP = "terminal_sweep"    # dynamic day-29 crew from visible work
@@ -82,8 +83,10 @@ L_SUPPLY_INTERVAL = "supply_interval"      # E3 hold sells when opp dumps
 # per-turn reassignment churn that causes 51% move share. mission_stick failed
 # because it patched Hungarian post-hoc; this replaces the re-run entirely.
 L_ASSIGNMENT_CACHE = "assignment_cache"
+L_CONSERVATIVE_INTENT_POLICY = "conservative_intent_policy"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
+              L_WHEAT_CAP_OVERRIDE,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
@@ -94,13 +97,15 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE,
               L_INVENTORY_CONTROL, L_MISSION_STICK, L_DAY_CASH_DP,
-              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE)
+              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE,
+              L_CONSERVATIVE_INTENT_POLICY)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
     L_E6_CONSUMER: False,
     L_META_CONTROL: False,
     L_STAGED_CAP2: False,
+    L_WHEAT_CAP_OVERRIDE: False,
     L_SPATIAL_CLUSTER: False,
     L_TERMINAL_CREW: False,
     L_TERMINAL_SWEEP: False,
@@ -131,6 +136,7 @@ DEFAULTS = {
     L_DAY_CASH_DP: False,
     L_SUPPLY_INTERVAL: False,
     L_ASSIGNMENT_CACHE: False,
+    L_CONSERVATIVE_INTENT_POLICY: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -140,6 +146,7 @@ ROUTING_MODES = ("legacy", "greedy", "hungarian", "zone")
 # promotion gates; they are NOT the final promoted values (those land in
 # experiments/results and, if promoted, in this file with a recorded reason).
 PARAM_DEFAULTS = {
+    L_WHEAT_CAP_OVERRIDE: {"wheat_cap_override_value": 56},
     L_MARKET_IMPACT: {
         # Fraction of a product's shared-market inventory (relative to its I0)
         # above which we throttle our own selling of that product.
