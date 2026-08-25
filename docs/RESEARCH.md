@@ -84,9 +84,22 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `RUNNING`。** 禁止打包。蒸馏未授权。
+**`CARD-CONSERVATIVE-INTENT-EVAL-CONFIRM` 是当前唯一 `PLAN_READY` 卡。** 冻结 student 已通过内部 train/validation/holdout；本卡只用全新 seeds 做 confirmatory EVAL-01。通过前禁止打包。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
+
+### CARD-CONSERVATIVE-INTENT-EVAL-CONFIRM Frozen student confirmatory EVAL-01
+
+- **状态**：`PLAN_READY`。分支 `exp/win/conservative-intent-eval-confirm`，直接基于 `origin/main@d1314ef`；预注册真源 `src/agent/experiments/prereg/conservative_intent_eval_confirm.json`。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`，但仅在本卡 EVAL-01 与 release 全过后。
+- **冻结输入**：上一卡 record `7aac4b8`，student artifact SHA `1ecc0d46...20810c`；train/validation/holdout 三块均 `12W/4L`、Wilson lower `0.5050`、0 crash/seat floor。只允许逐字节移植，不重新拟合或改阈值。
+- **独立 EVAL**：production seeds `23300–23331`、incumbent `23332–23363`、repaired yarn14 `23364–23395`，各 32 seed 双座位。production/incumbent 必须 `STRICTLY_BETTER`；repaired yarn14 必须 `NON_WORSE`；另有 CVaR/disaster、行为、seat health 与 online budget硬门。
+- **边界**：repaired yarn14 只是冻结 research control；结果不代表击败 live yarn14、tetsuya 或 leaderboard leader。实际上传仍需用户明确批准。
+
+### CARD-CONSERVATIVE-INTENT-POLICY-DISTILL Robust state-conditioned intent policy
+
+- **状态**：`DECIDED_ACCEPT_DISTILL_NOT_UPLOADABLE`。source record `7aac4b8`。冻结 student 已通过 train/validation/holdout；因原 prereg 未冻结 EVAL 专用 seeds 与定量风险门，本卡只接受 DISTILL，不授权 EVAL/package。结果 SHA 分别为 train `93d17060...`、validation `a3ed8a2b...`、holdout `8b40e0fc...`。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`no`（本卡已决）。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 

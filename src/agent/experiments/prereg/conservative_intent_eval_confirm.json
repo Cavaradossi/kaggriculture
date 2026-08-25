@@ -1,0 +1,43 @@
+{
+  "id": "CONSERVATIVE-INTENT-EVAL-CONFIRM-001",
+  "card": "CARD-CONSERVATIVE-INTENT-EVAL-CONFIRM",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": ["implementation_transplant", "EVAL-01", "release", "package", "submission_guard"],
+  "base_main_commit": "d1314efb1eba35af5a991535c7a30973193941d7",
+  "seat1_state_parser_fix_commit": "f5bb93734cccf837c6e1e4426d9009c6d8b5f5fe",
+  "frozen_student": {
+    "source_record_commit": "7aac4b8a30f16076d45bd0b642dc9954a04566bb",
+    "decision": "DECIDED_ACCEPT_DISTILL_NOT_UPLOADABLE",
+    "artifact_sha256": "1ecc0d4635e752c50ac787f3bdb5759d575e41de82a864600b1c4bf47520810c",
+    "train_result_sha256": "93d17060edb3524c2d918eb9f0c48adc2d35d1f3438f23badb7354150a95b9fe",
+    "validation_result_sha256": "a3ed8a2b3528866fa2d45d4110e87e4cbfbdf01ff06be467420c8150dcf29a54",
+    "holdout_result_sha256": "8b40e0fcc08b5de5b7d888d95f6c97818245fc372ef95a6521bd67571f5815cd",
+    "transplant_rule": "byte-identical student artifact and online implementation; no refit, threshold change, option change, or model selection"
+  },
+  "hypothesis": "The frozen conservative intent student generalizes beyond its internal production-control splits and is strictly better than production and the frozen incumbent while remaining non-worse than the repaired frozen yarn14 research control, within online and lower-tail budgets.",
+  "controls": {
+    "production": {"identity": "origin/main@d1314ef with student OFF", "seeds": "23300-23331", "required_verdict": "STRICTLY_BETTER"},
+    "incumbent": {"identity": "ART-TOP1-CAP2 source commit 6ad08fe", "seeds": "23332-23363", "required_verdict": "STRICTLY_BETTER"},
+    "repaired_yarn14": {"identity": "main SHA-256 21cbdfaa14332d0f99605487f15d55118c70cce88c8e2ec4334f34c02ec0c9dd", "seeds": "23364-23395", "required_verdict": "NON_WORSE"}
+  },
+  "pairing": "candidate versus each frozen control on identical seed and both seats; one independent outcome per seed from summed mirrored game margins",
+  "metrics": {"primary": "seed-cluster paired W/D/L and Wilson95", "secondary": ["mean_game_margin", "cluster_margin_CVaR10", "disaster_rate", "action_change_rate", "fallback_coverage", "p50_p95_p99_inference_ms", "RSS", "status_and_seat_health"]},
+  "gates": {
+    "STRICTLY_BETTER": "Wilson95 lower > 0.5 and mean game margin > 0",
+    "NON_WORSE": "Wilson95 upper >= 0.5 and mean game margin >= 0",
+    "risk": "for every control, cluster-margin CVaR10 >= -15000 and disaster_rate(cluster margin <= -20000) <= 0.05",
+    "health": "zero crash, illegal action, or status failure; no candidate/control 2999 seat floor; exactly 32 complete mirrored seed clusters per control",
+    "behavior": "action-change rate >= 0.05 and fallback coverage <= 0.80 against production",
+    "performance": "student inference p99 <= 5ms and frozen student deep-size RAM <= 16MiB",
+    "overall": "all control verdicts, risk, health, behavior, and performance gates pass"
+  },
+  "risk_threshold_provenance": "Frozen before EVAL-01 using only the already-open internal holdout distribution; no EVAL seed or outcome has been read. The internal holdout worst two cluster margins average -6927.5, so -15000 CVaR and -20000 disaster define a wider confirmatory safety envelope without tuning on EVAL.",
+  "runner": {"workers": "user-selected --workers N, maximum 16", "jobs": "control x seed x seat with independent checkpoints", "resume": "run key includes card/prereg/student/control hashes and seeds", "write": "only parent atomically writes final JSON", "telemetry": ["control", "seed", "seat", "elapsed", "ETA", "RSS"]},
+  "budgets": {"wall_minutes_max": 30, "worker_processes_max": 16, "RAM_GiB_max": 14, "online_inference_p99_ms_max": 5, "online_student_RAM_MiB_max": 16},
+  "stop_conditions": ["artifact or provenance mismatch", "any control verdict failure", "risk failure", "crash or illegal action", "seat health failure", "online budget failure"],
+  "production_default": "OFF until EVAL-01 and release verification pass",
+  "release_order": ["pytest", "pytest_release", "boundary_scan", "smoke720", "build_id", "fixed_probe", "package", "package_audit", "submission_guard"],
+  "upload": "forbidden without explicit user approval"
+}
