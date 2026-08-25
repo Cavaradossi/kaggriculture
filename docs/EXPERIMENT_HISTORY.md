@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-08-26 YARN14-ENSEMBLE-CAPACITY-DISTILL-001 rejected offline
+
+- Compared a single regression CART, 31-tree seed-cluster bagging, and a 24-stage depth-2 compact GBDT on 348 audited counterfactual-ranking rows from seed clusters `23000-23005`.
+- Grouped OOF positive-advantage precision was `0.4137/0.4286/0.3269`; non-production trigger rate was `0.8822/0.8851/0.8879`; p90 regret was `14651.5/13886.8/13458.4`.
+- No model met the frozen precision `>=0.60` and trigger-rate `[0.01,0.50]` eligibility contract. Decision: `DECIDED_REJECT_OFFLINE_MODEL_SELECTION`; artifact SHA-256 `61f5a38780153dab184ec6dcc29e7db6517a4465eb284afaf2be678be2a39122`.
+- Closed-loop train `23700-23715`, validation `23716-23731`, holdout `23732-23747`, and EVAL reserve `23748-23763` were not read. Production stayed OFF. The reusable conclusion is that additional uncalibrated capacity reduces some regret but does not fix over-triggering; the next card must freeze uncertainty/consensus calibration before implementation.
+
 > **读取方式**：接管时不要顺序通读本文；先读根目录 `AGENTS.md` 与 `RESEARCH.md`，再用实验 ID、commit、submission ID 或假设关键词搜索。当前代码/config 与归档冲突时，以可执行证据复核并在 `RESEARCH.md` 登记。
 >
 > **导航**：§15 是早期 P0/E0–E2 清单；§16.1–16.18 是机制漂移、cap2、路由和线上复盘；§16.19 是离线搜索与蒸馏战役；§16.20 是长窗口三象限复核。§17 保存从提交台账与 replay 治理迁入的旧报告/快照；§18 保存从 MODELING 迁入的日期型实验结果。

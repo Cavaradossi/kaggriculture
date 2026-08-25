@@ -1,0 +1,55 @@
+{
+  "card": "YARN14-ENSEMBLE-CAPACITY-DISTILL-001",
+  "decision": "DECIDED_REJECT_OFFLINE_MODEL_SELECTION",
+  "decided_at": "2026-08-26",
+  "reason": "No preregistered model passed grouped OOF precision and trigger-rate eligibility; no primary model was frozen.",
+  "evidence": {
+    "artifact_path": "src/agent/experiments/results/yarn14_ensemble_capacity_distill/student_artifact.json",
+    "artifact_sha256": "61f5a38780153dab184ec6dcc29e7db6517a4465eb284afaf2be678be2a39122",
+    "prereg_sha256": "2501be94e591e287c2936ee6710daa593272b8d2783bcedd6895bbe27f15efa2",
+    "ranking_sha256": "fd8da42a5d58f35a36fed0e8d40d68da15d84567618f3ba476b305f25d51346d",
+    "teacher_sha256": "4cde5519743c3e991d7d83727757fb7bbb4363b5d12ed93a1b7c0cef27bcd800",
+    "option_registry_sha256": "8d0921c3b5bf20db678e1f87a58554a82fcc1368999765174dceac9c31eeaa5b",
+    "rows": 348,
+    "seed_clusters": [23000, 23001, 23002, 23003, 23004, 23005]
+  },
+  "thresholds": {
+    "positive_advantage_precision_min": 0.6,
+    "nonproduction_trigger_rate_min": 0.01,
+    "nonproduction_trigger_rate_max": 0.5
+  },
+  "models": {
+    "single_regression_cart": {
+      "positive_advantage_precision": 0.41368078175895767,
+      "nonproduction_trigger_rate": 0.882183908045977,
+      "p90_regret": 14651.500000000011,
+      "eligible": false
+    },
+    "grouped_bagged_cart": {
+      "positive_advantage_precision": 0.42857142857142855,
+      "nonproduction_trigger_rate": 0.8850574712643678,
+      "p90_regret": 13886.800000000001,
+      "eligible": false
+    },
+    "compact_gbdt": {
+      "positive_advantage_precision": 0.3268608414239482,
+      "nonproduction_trigger_rate": 0.8879310344827587,
+      "p90_regret": 13458.400000000001,
+      "eligible": false
+    }
+  },
+  "interpretation": {
+    "capacity": "Bagging and boosting reduced p90 regret relative to a single CART but did not provide conservative calibration.",
+    "shared_failure": "The shared predicted-advantage-above-zero execution rule over-triggered on about 88 percent of grouped OOF rows.",
+    "next_bottleneck": "Pre-registered uncertainty or consensus calibration, not additional uncalibrated tree capacity."
+  },
+  "unread_splits": {
+    "closed_loop_train": [23700, 23715],
+    "validation": [23716, 23731],
+    "holdout": [23732, 23747],
+    "eval_reserve": [23748, 23763]
+  },
+  "production_default": "OFF",
+  "release_authorized": false,
+  "upload_authorized": false
+}
