@@ -1,0 +1,31 @@
+{
+  "kind": "campaign_decision",
+  "card": "CONSERVATIVE-INTENT-POLICY-DISTILL-001",
+  "decision": "DECIDED_ACCEPT_DISTILL_NOT_UPLOADABLE",
+  "student_artifact_sha256": "1ecc0d4635e752c50ac787f3bdb5759d575e41de82a864600b1c4bf47520810c",
+  "gates": {
+    "train": {
+      "sha256": "93d17060edb3524c2d918eb9f0c48adc2d35d1f3438f23badb7354150a95b9fe",
+      "verdict": "STRICTLY_BETTER",
+      "seeds": "23200-23215"
+    },
+    "validation": {
+      "sha256": "a3ed8a2b3528866fa2d45d4110e87e4cbfbdf01ff06be467420c8150dcf29a54",
+      "verdict": "STRICTLY_BETTER",
+      "seeds": "23216-23231"
+    },
+    "holdout": {
+      "sha256": "8b40e0fcc08b5de5b7d888d95f6c97818245fc372ef95a6521bd67571f5815cd",
+      "verdict": "STRICTLY_BETTER",
+      "seeds": "23232-23247"
+    }
+  },
+  "health": {
+    "crash_or_status_failures": 0,
+    "seat_floor_failures": 0,
+    "production_default": "OFF"
+  },
+  "authorization": "The frozen student is accepted as DISTILL evidence and may be transplanted unchanged into a fresh confirmatory EVAL-01 card.",
+  "release_block": "The original preregistration named EVAL-01 controls but omitted EVAL-specific seeds and quantitative CVaR/disaster acceptance thresholds. Those fields cannot be backfilled after holdout. This card does not authorize EVAL-01, package, submission_guard, or upload.",
+  "claim_boundary": "Local paired evidence only; no claim about live leaderboard opponents."
+}
