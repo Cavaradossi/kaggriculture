@@ -1,0 +1,129 @@
+{
+  "id": "CONSERVATIVE-INTENT-POLICY-DISTILL-001",
+  "card": "CARD-CONSERVATIVE-INTENT-POLICY-DISTILL",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": ["implementation", "train", "validation", "sealed_holdout", "EVAL-01", "release", "package", "submission_guard"],
+  "base_main_commit": "d1314efb1eba35af5a991535c7a30973193941d7",
+  "seat1_state_parser_fix_commit": "f5bb93734cccf837c6e1e4426d9009c6d8b5f5fe",
+  "teacher_authorization": {
+    "source_commit": "345e247",
+    "decision_path": "src/agent/experiments/results/state_feature_distill/d1_teacher_reauthorization.json",
+    "decision_sha256": "dea0496ba4830af26ce594494b3ed5eed4efecf0eead3fc150a1aace5c1e1c87",
+    "paired_result_sha256": "0ca0dd6081d459b7c73aa596c78c0b2f083a62b3ee8921011b5ef43164023b53",
+    "opponent_main_sha256": "21cbdfaa14332d0f99605487f15d55118c70cce88c8e2ec4334f34c02ec0c9dd",
+    "claim_boundary": "Repaired-parser frozen yarn14 research control only; not live yarn14 or live leaderboard evidence."
+  },
+  "development_teacher_dataset": {
+    "source_commit": "53aa1b22d4ca1df807b78b8276f9b385442f24bc",
+    "path": "src/agent/experiments/results/intent_ranking_distill/ranking_train.json",
+    "sha256": "fd8da42a5d58f35a36fed0e8d40d68da15d84567618f3ba476b305f25d51346d",
+    "teacher_sha256": "4cde5519743c3e991d7d83727757fb7bbb4363b5d12ed93a1b7c0cef27bcd800",
+    "option_registry_sha256": "8d0921c3b5bf20db678e1f87a58554a82fcc1368999765174dceac9c31eeaa5b",
+    "seeds": [23000, 23001, 23002, 23003, 23004, 23005],
+    "use": "architecture development and fitting only; never promotion evidence",
+    "labels": "engine one-day option game-margin advantage/rank/regret relative to production continuation",
+    "replay_actions_forbidden": true
+  },
+  "hypothesis": "A symmetric, contract-checked state representation plus conservative robust intent ranking can retain positive engine option advantage without the near-continuous false-positive triggering of the rejected raw-SSE ranker.",
+  "models": {
+    "compact_structured_table": {
+      "role": "candidate",
+      "fit": "hierarchical grouped estimates of positive advantage and robust clipped advantage",
+      "fallback": "production continuation for unseen or unsupported cells"
+    },
+    "shallow_pairwise_cart": {
+      "role": "candidate",
+      "fit": "depth-limited grouped classification/ranking of positive option advantage; raw terminal margin SSE is forbidden",
+      "max_depth": 4,
+      "minimum_distinct_seed_groups_per_leaf": 3
+    }
+  },
+  "model_selection": {
+    "method": "leave-one-seed-out on development teacher dataset; both seats from one seed remain together",
+    "primary_metric": "positive_advantage_precision",
+    "secondary_metrics": ["median_regret", "top1_fidelity", "fallback_coverage", "predicted_intent_distribution"],
+    "offline_pass": {
+      "positive_advantage_precision_min": 0.60,
+      "median_regret_not_worse_than_production": true,
+      "unknown_intents": 0,
+      "constant_or_missing_required_features": 0
+    },
+    "freeze": "select exactly one primary before any outcome-bearing train game; the other remains diagnostic"
+  },
+  "online_features": {
+    "scalar": ["day", "hour", "cash", "paid_land", "unlocked_quadrants", "liquidation_horizon"],
+    "self_public": ["crop_counts_by_type", "crop_maturity_buckets_by_type", "animal_counts_by_type"],
+    "self_private": ["shed_inventory_by_item", "seed_inventory_by_crop"],
+    "market_public": ["price_by_item", "inventory_by_item"],
+    "opponent_public": ["cash", "paid_land", "crop_counts_by_type", "crop_maturity_buckets_by_type", "animal_counts_by_type"],
+    "excluded": ["player_asymmetry", "nonexistent_farm_supply", "hour0_daily_hands_as_crew_proxy", "network", "credentials", "files", "dev_environment"],
+    "contract": "Every required feature must be schema-tested and nonconstant where the development data contains variation; unavailable values use an explicit availability bit, never a silent zero masquerading as observed data."
+  },
+  "splits": {
+    "unit": "seed cluster; both seats remain together",
+    "development": [23000, 23001, 23002, 23003, 23004, 23005],
+    "train": [23200, 23201, 23202, 23203, 23204, 23205, 23206, 23207, 23208, 23209, 23210, 23211, 23212, 23213, 23214, 23215],
+    "validation": [23216, 23217, 23218, 23219, 23220, 23221, 23222, 23223, 23224, 23225, 23226, 23227, 23228, 23229, 23230, 23231],
+    "holdout": [23232, 23233, 23234, 23235, 23236, 23237, 23238, 23239, 23240, 23241, 23242, 23243, 23244, 23245, 23246, 23247]
+  },
+  "pairing": "candidate versus isolated production control on identical seed and both seats; one independent outcome per seed from summed mirrored game margins",
+  "gates": {
+    "train": "primary Wilson95 lower > 0.5, mean game margin > 0, zero crash/illegal/status failure, action-change rate >= 0.05, fallback coverage <= 0.80, seat health passes",
+    "validation": "same frozen primary and same strict gate on 16 sealed validation seed clusters",
+    "holdout": "same frozen primary and same strict gate on 16 sealed holdout seed clusters; no threshold or artifact changes",
+    "EVAL-01": "paired production control, frozen incumbent control, and repaired yarn14 control; zero crash/illegal, online budget pass, preregistered risk metrics pass",
+    "release": "only after EVAL-01; full repository release and package checks"
+  },
+  "diagnostics_required": [
+    "positive_advantage_precision",
+    "top1_fidelity",
+    "median_and_tail_regret",
+    "intent_distribution",
+    "action_change_rate",
+    "fallback_coverage",
+    "seat_day_trigger_coverage",
+    "feature_availability_and_cardinality",
+    "p50_p95_p99_inference_ms",
+    "RSS"
+  ],
+  "runner": {
+    "workers": "user-selected --workers N; maximum 16",
+    "jobs": "seed x seat with independent checkpoints",
+    "resume": "run key includes card ID, prereg SHA-256, artifact SHA-256, code SHA-256, split, seeds, model and control identity",
+    "write": "only parent atomically writes final JSON",
+    "telemetry": ["stage", "job", "elapsed", "ETA", "RSS"]
+  },
+  "budgets": {
+    "gate_wall_minutes_max": 30,
+    "worker_processes_max": 16,
+    "RAM_GiB_max": 14,
+    "online_inference_p99_ms_max": 5,
+    "online_student_RAM_MiB_max": 16
+  },
+  "health": [
+    "candidate and production both seats complete",
+    "no 2999 floor",
+    "missing step recovers from legal day/hour",
+    "explicit invalid step uses schema-valid safe fallback",
+    "zero crash and illegal action",
+    "OFF path behavior-equivalent to production"
+  ],
+  "production_default": "OFF",
+  "gate_order": ["offline_model_selection", "train", "validation", "sealed_holdout", "EVAL-01", "release", "package", "submission_guard"],
+  "stop_conditions": [
+    "offline model selection failure",
+    "train failure",
+    "validation failure",
+    "holdout failure",
+    "feature contract failure",
+    "seat health failure",
+    "crash or illegal action",
+    "online budget failure",
+    "provenance mismatch"
+  ],
+  "prereg_sha256_recording": "The frozen file SHA-256 must be embedded in every implementation/result run key and decision artifact.",
+  "holdout_policy": "sealed until validation passes; never read for tuning",
+  "upload": "forbidden without explicit user approval"
+}

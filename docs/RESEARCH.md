@@ -84,9 +84,24 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `RUNNING`。** 禁止打包。蒸馏未授权。
+**`CARD-CONSERVATIVE-INTENT-POLICY-DISTILL` 是当前唯一 `PLAN_READY` 卡。D1 repaired gate 已重新验证；旧盲座 yarn14 gate 仍为无效证据。** 禁止打包，直到 student 依次通过 train、validation、sealed holdout 与 EVAL-01。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
+
+### CARD-CONSERVATIVE-INTENT-POLICY-DISTILL Robust state-conditioned intent policy
+
+- **状态**：`PLAN_READY`。分支 `exp/win/conservative-intent-policy-distill`，基于 `origin/main@d1314ef`。预注册真源：`src/agent/experiments/prereg/conservative_intent_policy_distill.json`。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：implementation → train → validation → sealed holdout → EVAL-01 → release → package → submission guard。
+- **Problem**：`DISTILL-01`、`EVAL-01`。
+- **证据前提**：旧 `frontier_oracle_gap_reverify/d1_beam32_vs_yarn14.json` 因 seat-1 2999 失效；修复后结果 `state_feature_distill/d1_beam32_vs_yarn14_seat1_repaired.json` 在 `345e247` 上 8/8、0 crash、mean paired delta `+30122.125`，只授权 DISTILL，不代表击败 live yarn14 或 leaderboard leader。
+- **瓶颈**：被拒绝的 raw-SSE ranker 没有兑现高容量特征合同：`crew`/`opponent_supply` 静默恒零，table 忽略多数已登记特征，CART 在开发 teacher 状态 top-1 fidelity 仅 21.8% 却几乎持续触发。不得把该结果归因于唯一的 hindsight 根因。
+- **唯一变化**：实现对称、可用性显式的在线特征；比较 hierarchical structured table 与 shallow pairwise CART；使用 robust positive-advantage/ranking 目标，不再对原始 terminal margin 做逐 option SSE 回归。
+- **数据边界**：旧 `23000–23005` ranking artifact 仅作开发/拟合。正式 train `23200–23215`、validation `23216–23231`、holdout `23232–23247`，均按 seed 聚类并保持双座位同 split。validation/holdout 在前门通过前封印。
+- **通过线**：先通过分组离线 precision/regret/feature-contract 门并冻结唯一 primary；train、validation、holdout 各 16 seed，均要求 Wilson95 lower `>0.5`、mean game margin `>0`、0 crash/illegal、action-change `>=0.05`、fallback `<=0.80` 与 seat health。任一失败即 `DECIDED_REJECT`。
+- **预算与工程**：所有长任务提供 `--workers N`、独立 checkpoint、原子父汇总、RSS/ETA；线上 inference p99 `<=5ms`、student RAM `<=16MiB`；production 默认 OFF，OFF 路径必须行为等价。
+- **禁止**：重新生成同类 30 小时 teacher 来掩盖 student 缺陷；使用 replay action 标签；事后加 seed/降阈值；在 validation 前读取 holdout；未经 EVAL-01 进入 package；未经用户批准上传。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 
