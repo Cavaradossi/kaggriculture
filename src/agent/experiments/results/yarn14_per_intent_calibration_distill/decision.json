@@ -1,0 +1,26 @@
+{
+  "card": "YARN14-PER-INTENT-CALIBRATION-DISTILL-001",
+  "decision": "DECIDED_REJECT_CLOSED_LOOP_TRAIN",
+  "decided_at": "2026-08-26",
+  "reason": "Formal 32-game train gate was healthy and mean-positive but Wilson95 lower bound did not exceed the frozen 0.5 threshold.",
+  "evidence": {
+    "train_gate_path": "src/agent/experiments/results/yarn14_per_intent_calibration_distill/train_gate.json",
+    "train_gate_sha256": "f85067d8d445a82912867943dc404b136b7b1d8ace1cdd7d924d46b6a49764ed",
+    "artifact_sha256": "704c82b60980932e6a0e182213432fd1348fc41d3f532833c1094061974d64d2",
+    "games": 32,
+    "mean_game_margin": 1142.375,
+    "paired_score": 0.625,
+    "wilson95": {"low": 0.3864064709793481, "high": 0.815190174452472},
+    "crashes": 0,
+    "illegal_actions": 0,
+    "status_failures": 0,
+    "seat_health": true,
+    "action_change_rate": 0.02925069541029207,
+    "fallback_coverage": 0.42350486787204455,
+    "inference_p99_ms": 0.44445612467825407
+  },
+  "unread_splits": {"validation": [23916,23931], "holdout": [23932,23947], "eval_reserve": [23948,23963]},
+  "production_default": "OFF",
+  "release_authorized": false,
+  "upload_authorized": false
+}

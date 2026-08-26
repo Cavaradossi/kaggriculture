@@ -1,5 +1,11 @@
 # Kaggriculture Experiment History
 
+## 2026-08-26 YARN14-PER-INTENT-CALIBRATION-DISTILL-001 rejected closed-loop train
+
+- The frozen per-intent allowlist (`engine_min_land_dump_d8`, `engine_min_land_dump_d8_yarn14_product`) was evaluated on 16 preregistered seed clusters / 32 mirrored games.
+- Health was clean: zero crashes, illegal actions, status failures, or seat-floor failures. Mean margin was `+1142.375`, paired score `0.625`, but Wilson95 was `[0.3864, 0.8152]`, failing the frozen lower-bound `>0.5` gate.
+- Decision: `DECIDED_REJECT_CLOSED_LOOP_TRAIN`; train artifact SHA-256 `704c82b60980932e6a0e182213432fd1348fc41d3f532833c1094061974d64d2`, gate SHA-256 `f85067d8d445a82912867943dc404b136b7b1d8ace1cdd7d924d46b6a49764ed`. Validation, holdout and EVAL reserve were not read; production remained OFF.
+
 > **读取方式**：接管时不要顺序通读本文；先读根目录 `AGENTS.md` 与 `RESEARCH.md`，再用实验 ID、commit、submission ID 或假设关键词搜索。当前代码/config 与归档冲突时，以可执行证据复核并在 `RESEARCH.md` 登记。
 >
 > **导航**：§15 是早期 P0/E0–E2 清单；§16.1–16.18 是机制漂移、cap2、路由和线上复盘；§16.19 是离线搜索与蒸馏战役；§16.20 是长窗口三象限复核。§17 保存从提交台账与 replay 治理迁入的旧报告/快照；§18 保存从 MODELING 迁入的日期型实验结果。

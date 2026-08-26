@@ -88,11 +88,12 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 ### CARD-YARN14-PER-INTENT-CALIBRATION-DISTILL Per-intent calibrated grouped ensemble
 
-- **状态**：`RUNNING`（offline calibration passed; closed-loop train not yet run）。prereg `YARN14-PER-INTENT-CALIBRATION-DISTILL-001`，SHA-256 `d2d36e586b83d17402238ac142224410d45a10b1ce0f1b8c1c789e3f33d9e45c`；分支 `exp/win/yarn14-per-intent-calibration`，base `origin/main@d1314ef`，parser fix `f5bb937`。
+- **状态**：`DECIDED_REJECT_CLOSED_LOOP_TRAIN`。prereg `YARN14-PER-INTENT-CALIBRATION-DISTILL-001`，SHA-256 `d2d36e586b83d17402238ac142224410d45a10b1ce0f1b8c1c789e3f33d9e45c`；train gate SHA-256 `f85067d8d445a82912867943dc404b136b7b1d8ace1cdd7d924d46b6a49764ed`。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`。
 - **唯一变化**：固定 31-tree grouped bagged CART，仅允许 leave-one-seed-cluster-out OOF 中 precision `>=0.60` 且至少覆盖 3 个 seed cluster 的 intent；预测时只在该 allowlist 内选 positive median advantage，否则 continuation。
 - **offline 结果**：allowlist=`engine_min_land_dump_d8` (precision `0.6607`)、`engine_min_land_dump_d8_yarn14_product` (precision `0.6111`)，artifact SHA-256 `14cce1954a918084769976438ced5897f9b5d944dd840e8244e6f83e035c6dcb`。1-seed 双座位 smoke 健康：0 crash/schema/illegal/floor，action-change `0.03199`，fallback `0.4673`，p99 `0.351ms`，smoke SHA-256 `5f98c9072db190b10dee5d0737322908c7e0beb5078be769aabbf4af451b306d`。
 - **split**：calibration/ranking `23000-23005`；closed-loop train `23900-23915`；validation `23916-23931`；holdout `23932-23947`；EVAL `23948-23963`。前门未通过不得读取后 split。
+- **train 结果**：32 局、mean margin `+1142.375`、paired `0.625`、Wilson95 `[0.3864,0.8152]`，0 crash/illegal/status failure，seat health true，action-change `0.02925`，fallback `0.4235`，p99 `0.444ms`。因 Wilson 下界未过 `>0.5`，validation/holdout/EVAL 全部未读，production 保持 OFF。
 - **teacher/release**：复用现有 teacher/ranking hashes，不重跑 30 小时 teacher；production 默认 OFF；runner 要求用户选择 `--workers 1..16`、checkpoint、原子汇总和 ETA。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
