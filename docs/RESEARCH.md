@@ -99,13 +99,17 @@ consumer 或 ROUTE-ZONE policy 重新解释为 expert。
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**D1 teacher gap 已通过。`CARD-STRATEGY-ENSEMBLE-DISTILL` 是当前唯一 `PLAN_READY` 卡；旧 per-intent power-confirm 仅为未提交本地草稿，不是已注册并行卡。** EVAL-01 前禁止打包，用户批准前禁止上传。
+**D1 teacher gap 已通过。`CARD-STRATEGY-ENSEMBLE-DISTILL` 已完成 smoke 决策并拒绝当前实现；下一张卡必须重新从最新 `origin/main` 选择。** 旧 per-intent power-confirm 仅为未提交本地草稿，不是已注册并行卡。EVAL-01 前禁止打包，用户批准前禁止上传。
+
+当前没有新的 `PLAN_READY` student 卡：下一候选必须先解决 repaired-yarn14
+continuation transplant/compatibility，再重新登记 ensemble residual 组合；在此
+之前不运行正式 train、validation 或 holdout。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
 ### CARD-STRATEGY-ENSEMBLE-DISTILL Proposal-level ensemble over repaired yarn14
 
-- **状态**：`PLAN_READY`。prereg：`src/agent/experiments/prereg/strategy_ensemble_distill.json`。尚未实现、未读 `24100--24227`。
+- **状态**：`DECIDED_REJECT_SMOKE`。prereg：`src/agent/experiments/prereg/strategy_ensemble_distill.json`。仅完成单 seed mirrored-seat smoke；未读取正式 `24100--24227` split。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`，但当前无 release authority。
 - **distance_to_upload**：selective transplant/compatibility -> mirrored-seat smoke -> train matrix -> validation -> sealed holdout -> EVAL-01 -> release -> package/guard。
 - **Problem**：`DISTILL-01`、`POLICY-01`、`EVAL-01`。
@@ -117,6 +121,24 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **健康/预算**：0 crash/status/schema/illegal/floor；OFF probe 等价；action-change/fallback/conflict/overlap 分桶；p99 `<=5ms`。长任务提供 `--workers N`、arm/seed/seat checkpoint、原子汇总、RSS 和 ETA。
 - **停止条件**：artifact/provenance 不匹配、无法只移植允许子组件、smoke/strict gate/leave-one-out/validation/holdout/EVAL/release 任一失败。production 默认保持 OFF。
 - **禁止**：降低 yarn14 门、重跑 30 小时 teacher、读取 sealed split 调参、把 calibration 正信号当晋级、未经明确批准上传。
+
+#### Smoke decision (2026-08-26 UTC)
+
+`smoke4_24100.json` corrected the control-arm semantics so that
+`control_repaired_yarn14` runs the isolated repaired-yarn14 artifact against an
+independent copy of itself. The arm is healthy (zero crash/status/schema/illegal/
+floor; p99 3.30 ms) and produces zero margin as expected. The proposal arms are
+also mechanically healthy, but the conservative/per-intent/full ensemble arm is
+`-24,130.5` mean margin on the mirrored seed and crop-capacity is `-10,329.0`
+against repaired yarn14. This is a substantive continuation-compatibility
+failure, not a Wilson sample-size issue and not a seat-1 floor artifact. The
+formal 32-seed train was therefore not started; validation and holdout remain
+sealed. `smoke3_24100.json` is retained as an invalidated pre-control-fix run.
+
+Reusable assets remain registered, but this complete composition is not
+promotion-authorized. A future card must first transplant or reproduce the
+repaired-yarn14 continuation before testing residual proposals; it must not
+silently treat local production as the hard control.
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 

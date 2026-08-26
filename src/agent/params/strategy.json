@@ -5,6 +5,7 @@
     "e6_consumer": false,
     "meta_control": false,
     "staged_cap2": true,
+    "wheat_cap_override": false,
     "spatial_cluster": false,
     "terminal_crew": false,
     "terminal_sweep": true,
@@ -34,7 +35,8 @@
     "mission_stick": false,
     "day_cash_dp": false,
     "supply_interval": false,
-    "assignment_cache": false
+    "assignment_cache": false,
+    "conservative_intent_policy": false
   },
   "params": {
     "market_impact": {
@@ -127,6 +129,12 @@
       "supply_threshold": 24,
       "healthy_price_ratio": 0.70,
       "sell_cap": 48
+    },
+    "wheat_cap_override": {
+      "wheat_cap_override_value": 56
+    },
+    "conservative_intent_policy": {
+      "model": "shallow_pairwise_cart"
     },
     "pressure_exec_macro": {
       "product": "MELON",

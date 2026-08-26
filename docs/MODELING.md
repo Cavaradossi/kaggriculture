@@ -840,3 +840,9 @@ leave-one-out 闭环消融证明每个启用成员有非负边际贡献。完整
 导出、projection、fallback、runner 或机制测试。复用必须登记源 commit、artifact hash、原失败桶和允许
 的复用边界，再在 fresh card 上重新走完整闭环门；calibration split 上的正信号不能单独成为 ensemble
 成员，必须经 disjoint confirm 或同卡预注册的 train selection 后再进入 validation。
+
+本轮 strategy-ensemble smoke 进一步确认 continuation compatibility 是独立
+瓶颈：proposal 即使零 crash、零非法动作且低延迟，仍可相对 repaired yarn14
+出现大幅负 margin。因此可复用的 proposal/模型资产不能直接叠加到本地
+`BASE_AGENT`；hard-control artifact、continuation 实现和 proposal consumer
+必须在同一 runner 中分别实例化，并把各自 provenance 写入结果。

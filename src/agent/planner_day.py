@@ -1535,6 +1535,12 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
                 # Top-1 liquidates the opening melon cohort around day 11 and
                 # does not recommit scarce expansion cash to another long cycle.
                 plant_caps["MELON"] = state.crop_count("MELON")
+    if _strategy.is_enabled(_strategy.L_WHEAT_CAP_OVERRIDE):
+        plant_caps["WHEAT"] = int(
+            _strategy.params(_strategy.L_WHEAT_CAP_OVERRIDE).get(
+                "wheat_cap_override_value", 56
+            )
+        )
     # Plant priority is land-aware (see constants._CROP_PLANT_PRIORITY for the
     # rationale). Both paths bring STRAWBERRY forward so early capacity is not
     # swallowed by MELON/WHEAT before the diversified seeds are planted.
