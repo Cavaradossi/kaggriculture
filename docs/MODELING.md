@@ -828,3 +828,15 @@ posterior 覆盖与预测区间宽度。即使潜变量稳定，也只能先作�
 深度模型不被原则排除，但需与结构化基线同场比较。只有当数据量、状态交互和表格模型的独立
 验证误差显示明确容量瓶颈时，才升级到更深网络；GPU 空闲或模型更复杂不是采用依据。所有 student
 必须支持固定版本、内容哈希、输入 schema、确定性推理、超时/异常回退和无需在线依赖的提交导出。
+
+模型级 ensemble 与策略级组合是两个不同问题。对同一 option target 做 bagging、boosting 或委员会
+可以降低预测方差，但不能自动修复 label projection、continuation 不兼容、共享市场外部性或错误的
+触发覆盖。策略级组合必须在同一 seed/seat 上比较各 expert 的 proposal、冲突和失败 bucket，并用
+leave-one-out 闭环消融证明每个启用成员有非负边际贡献。完整 agent 的逐回合 action 含有隐式状态和
+跨回合承诺，禁止直接多数投票；expert 应输出可审计 proposal，经资源可行性、风险和 schema 门后至多
+选择一个，冲突、低置信或异常时回到冻结 continuation。
+
+卡片拒绝关闭的是被测试的 consumer 与其 promotion authority，不自动删除 teacher 数据、特征、模型
+导出、projection、fallback、runner 或机制测试。复用必须登记源 commit、artifact hash、原失败桶和允许
+的复用边界，再在 fresh card 上重新走完整闭环门；calibration split 上的正信号不能单独成为 ensemble
+成员，必须经 disjoint confirm 或同卡预注册的 train selection 后再进入 validation。

@@ -1,0 +1,105 @@
+{
+  "schema": "strategy-ensemble-asset-reuse-audit-v1",
+  "card": "STRATEGY-ENSEMBLE-DISTILL-001",
+  "as_of": "2026-08-26",
+  "base_main_commit": "d1314efb1eba35af5a991535c7a30973193941d7",
+  "scope": "Rejected or inconclusive strategy and distillation work that may supply an ensemble component, model input, safety contract, or research tool. Reuse never transfers the source card's promotion authority.",
+  "counts": {
+    "historical_candidate_cards_reviewed_approx": "15-20",
+    "conditionally_reusable_strategy_components": 4,
+    "reusable_foundation_asset_classes": 9,
+    "rejected_complete_strategies_authorized_for_release": 0
+  },
+  "strategy_components": [
+    {
+      "id": "option_consumer_v1_crop_capacity_channel",
+      "status": "CONDITIONAL_COMPONENT",
+      "source_evidence": [
+        "docs/EXPERIMENT_HISTORY.md#17.4-q53-q54",
+        "src/agent/experiments/results/attribution_q53_rebuild/descriptive_decomposition.json",
+        "src/agent/experiments/results/attribution_q54/ablation_decomposition.json"
+      ],
+      "retained_signal": "Q53/Q54 identified a context-limited positive margin signal and attributed the implemented effect to crop-capacity push.",
+      "known_failure": "The full consumer was not promoted and its shared-market effect changes with opponent context.",
+      "allowed_reuse": "A separately gated crop-capacity proposal in a fresh paired ablation; not the rejected full consumer."
+    },
+    {
+      "id": "conservative_intent_policy",
+      "status": "FROZEN_EXPERT_SOURCE",
+      "source_branch": "exp/win/conservative-intent-policy-distill",
+      "source_commit": "7aac4b8a30f16076d45bd0b642dc9954a04566bb",
+      "source_decision": "DECIDED_ACCEPT_DISTILL_NOT_UPLOADABLE",
+      "student_artifact_sha256": "1ecc0d4635e752c50ac787f3bdb5759d575e41de82a864600b1c4bf47520810c",
+      "retained_signal": "Passed its production train, validation, and holdout blocks with healthy seats and online budget.",
+      "known_failure": "Fresh EVAL was WORSE against repaired yarn14; the full policy is not release-authorized.",
+      "allowed_reuse": "Frozen features, proposal model, resource gate, projection, and fallback as an ablated expert over a repaired-yarn14 control."
+    },
+    {
+      "id": "per_intent_calibrated_grouped_bagged_cart",
+      "status": "FROZEN_EXPERT_SOURCE_POWER_UNCONFIRMED",
+      "source_branch": "exp/win/yarn14-per-intent-calibration",
+      "source_commit": "1d2721ae0d84c63d87b3d74a82300c25cc38b725",
+      "source_decision": "DECIDED_REJECT_CLOSED_LOOP_TRAIN",
+      "artifact_json_sha256": "14cce1954a918084769976438ced5897f9b5d944dd840e8244e6f83e035c6dcb",
+      "train_gate_sha256": "f85067d8d445a82912867943dc404b136b7b1d8ace1cdd7d924d46b6a49764ed",
+      "retained_signal": "Healthy 16-cluster train point estimate: mean margin +1142.375, paired score 0.625, zero crash or illegal action.",
+      "known_failure": "Wilson95 lower 0.386406 did not pass the frozen strict gate; validation and holdout remain unread.",
+      "allowed_reuse": "Frozen low-coverage intent proposal in a fresh, adequately powered paired ablation."
+    },
+    {
+      "id": "safe_residual_thin_herd_land3_dump",
+      "status": "DIAGNOSTIC_ONLY",
+      "source_branch": "exp/win/yarn14-safe-residual-distill",
+      "source_commit": "0404101050ebd1dfe273b6873c3822883be554ed",
+      "source_decision": "DECIDED_REJECT_CONFIRM_TRAIN",
+      "allowlist_sha256": "935a9ea76cec22c17497e58ef82f333bcf94c985c5e4cb60f9f494a5b6ab605a",
+      "retained_signal": "Calibration isolated one positive residual intent and preserved a causal attribution workflow.",
+      "known_failure": "Disjoint confirm-train mean margin was -412.0625; the selector did not generalize.",
+      "allowed_reuse": "Failure buckets, features, and calibration diagnostics only; not an enabled ensemble arm."
+    }
+  ],
+  "foundation_assets": [
+    "D1 engine teacher plans and option ranking/regret data",
+    "ONLINE-observable structured feature extraction",
+    "Pure-Python CART, grouped bagging, and compact GBDT inference",
+    "Intent registry and schema-valid action projection",
+    "Resource feasibility, sanitize, abstention, and fallback contracts",
+    "Seat-1 parser repair and mirrored-seat health checks",
+    "Parallel seed-seat runners, isolated workers, checkpoints, run keys, RSS, and ETA telemetry",
+    "Ledger, market, and opponent telemetry",
+    "BFS, A-star, Hungarian, replay, and package verification infrastructure"
+  ],
+  "excluded_as_ensemble_members": [
+    {
+      "id": "p5_terminal_evaluator",
+      "reason": "Mean future-margin Spearman was about -0.025; it is not a value teacher."
+    },
+    {
+      "id": "top_tier_replay_actions",
+      "reason": "Behavior observations are pruning inputs, not counterfactual labels or policy experts."
+    },
+    {
+      "id": "day_only_and_day_option_students",
+      "reason": "Healthy re-verification failed train; only parser, interface, and test lessons remain reusable."
+    },
+    {
+      "id": "rejected_full_option_consumers",
+      "reason": "Only attributed subcomponents and telemetry may be reused; rejection remains binding for the tested full consumer."
+    },
+    {
+      "id": "route_zone_policy",
+      "reason": "Routing benchmarks remain useful, but the closed-loop policy failed and is not an ensemble expert."
+    },
+    {
+      "id": "raw_full_agent_action_voting",
+      "reason": "Conflicting stateful agents cannot be combined safely by per-turn majority vote."
+    }
+  ],
+  "governance": {
+    "source_decision_is_immutable": true,
+    "reuse_requires_fresh_preregistration": true,
+    "reuse_requires_selective_transplant_and_hash_pin": true,
+    "production_default_remains_off": true,
+    "release_requires_full_new_gate_chain": true
+  }
+}

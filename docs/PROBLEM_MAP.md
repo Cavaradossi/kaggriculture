@@ -116,10 +116,11 @@ EVAL-01 ────────────────────────
 ### POLICY-01 模块组合与线上控制
 
 - **问题**：在一秒推理预算内组合生产、市场、对手、调度和 fallback。
-- **方法**：分层控制、事件触发、contextual policy selection、有限 PSRO。
-- **输入/输出**：在线 observation 和已晋级模块输出 -> schema-valid action。
-- **判定**：每个 consumer 独立消融；组合必须证明非冲突；degrade 后仍合法。
-- **指标**：闭环 paired gate、风险、p99/overage、fallback rate、package equivalence。
+- **方法**：分层控制、事件触发、contextual policy selection、有限 PSRO。多个 expert 先输出带来源、适用条件、置信度和资源需求的 proposal；组合层不得对有状态完整 agent 的原始逐回合 action 做多数投票。
+- **输入/输出**：在线 observation 和冻结 expert proposal -> 至多一个经资源/安全门过滤的 proposal，或确定性的 production/冻结 continuation -> schema-valid action。
+- **判定**：每个 consumer 独立消融；同 seed/seat 记录 proposal conflict、action-change/fallback overlap 与 leave-one-out 边际贡献；组合必须证明非冲突且每个启用成员边际贡献不为负；degrade 后仍合法。
+- **指标**：闭环 paired gate、成员边际 game-margin、失败相关性、proposal conflict、风险、p99/overage、fallback rate、package equivalence。
+- **边界**：源卡拒绝只允许复用明确登记的资产或子组件，不转移 promotion authority；完整被拒策略不能因进入 ensemble 绕过新的 train/validation/holdout/EVAL-01。
 
 ## 4. 研究卡片引用规则
 

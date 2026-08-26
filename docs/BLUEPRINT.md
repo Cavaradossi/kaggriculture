@@ -350,6 +350,18 @@ ML readiness 分四级：`DATA_ONLY`（数据可复现）-> `MODEL_VALIDATED`（
 -> `CLOSED_LOOP_PASS`（consumer 配对门禁通过）-> `PRODUCTION_READY`（性能、包与安全全过）。
 EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDATED`，不得跳级。
 
+被拒实验的资产复用记录放在对应 `src/agent/experiments/results/<card>/`，使用结构化 JSON，不新建
+日期型状态文档。Owner 是当前研究卡；更新触发是 portfolio checkpoint 或 selective transplant；记录
+至少包含源卡/commit、artifact hash、原 decision、保留信号、失败桶、允许/禁止复用范围和当前卡。
+生命周期随源实验的 archive tag 永久保留，动态优先级仍只写 `RESEARCH.md`。源卡的拒绝结论不可改写，
+资产复用不继承 promotion authority。
+
+策略级 ensemble 只能组合 proposal，不得对完整 agent 的原始 action 直接投票。每个 proposal 必须带
+expert id、适用条件、置信/风险、资源需求和 fallback；组合器至多选择一个非 continuation proposal。
+训练门必须在同一 seed/seat 做各单臂、全组合和 leave-one-out 消融，并记录 action-change/fallback
+overlap、冲突率、失败相关性与成员边际 game-margin。任一成员边际贡献为负、冲突未确定性解决或
+资源/schema 门失败时整卡不得进入 validation。
+
 ## 12. 显式"不做"清单
 
 1. 不建 API / 文档站 / dashboard。

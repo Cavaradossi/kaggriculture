@@ -1,0 +1,103 @@
+{
+  "id": "STRATEGY-ENSEMBLE-DISTILL-001",
+  "card": "CARD-STRATEGY-ENSEMBLE-DISTILL",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "base_main_commit": "d1314efb1eba35af5a991535c7a30973193941d7",
+  "seat1_state_parser_fix_commit": "f5bb93734cccf837c6e1e4426d9009c6d8b5f5fe",
+  "hypothesis": "A state-gated strategy ensemble can retain complementary positive components that failed as standalone consumers while repaired yarn14 remains the continuation and hard control, improving paired margin without inheriting each component's failure buckets.",
+  "single_card_boundary": "This card tests component selection and composition. It does not retrain the D1 teacher, change teacher labels, lower the repaired-yarn14 gate, or revive any rejected full consumer.",
+  "asset_audit": "src/agent/experiments/results/strategy_ensemble_distill/asset_reuse_audit.json",
+  "teacher": {
+    "decision": "DECIDED_ACCEPT_D1_TEACHER_GAP",
+    "labels": "engine counterfactual option value/ranking/regret only",
+    "new_teacher_generation": false,
+    "replay_action_labels": false
+  },
+  "control": {
+    "primary": "repaired yarn14 frozen artifact",
+    "role": "hard paired control and safe continuation",
+    "production": "diagnostic and later EVAL-01 control; not a substitute for repaired yarn14"
+  },
+  "candidate_pool": [
+    "repaired_yarn14_continuation",
+    "frozen_conservative_intent_proposal",
+    "frozen_per_intent_calibrated_bagged_cart_proposal",
+    "option_consumer_v1_attributed_crop_capacity_proposal"
+  ],
+  "composition_contract": {
+    "proposal_level_not_raw_action_vote": true,
+    "at_most_one_non_control_proposal_per_decision_boundary": true,
+    "all_proposals_must_pass_resource_and_schema_feasibility": true,
+    "conflict_or_abstention": "repaired_yarn14_continuation",
+    "selector_training": "train split only; candidate set, features, tie break, and selection metric are frozen before validation",
+    "safe_residual_selector": "diagnostic features only; not an enabled member"
+  },
+  "train_matrix": {
+    "same_seed_arms": [
+      "control_repaired_yarn14",
+      "control_plus_conservative_intent",
+      "control_plus_per_intent_calibrated",
+      "control_plus_crop_capacity",
+      "full_state_gated_ensemble"
+    ],
+    "required_attribution": [
+      "action-change overlap",
+      "fallback overlap",
+      "proposal conflict rate",
+      "per-seat/day/state-bucket margin",
+      "component leave-one-out marginal contribution",
+      "failure overlap and CVaR/disaster contribution"
+    ],
+    "selection_rule": "Only the full ensemble may advance, and only if it passes the strict train gate versus repaired yarn14 and every enabled component has non-negative leave-one-out mean contribution. Otherwise DECIDED_REJECT without reading validation."
+  },
+  "splits": {
+    "train": "24100-24131 (32 independent seed clusters, mirrored seats)",
+    "validation": "24132-24163 (32 independent seed clusters, mirrored seats)",
+    "holdout": "24164-24195 (32 independent seed clusters, mirrored seats; sealed)",
+    "eval_reserve": "24196-24227 (32 independent seed clusters, mirrored seats; sealed)"
+  },
+  "gates": {
+    "train": "STRICTLY_BETTER vs repaired yarn14: Wilson95 lower > 0.5, mean game margin > 0, CVaR/disaster not worse, zero crash/status/schema/illegal/floor, action-change >= 0.01, fallback <= 0.95, inference p99 <= 5 ms, and non-negative leave-one-out mean contribution for every enabled member.",
+    "validation": "Same frozen ensemble and strict gate on validation; no model, feature, threshold, member, or tie-break changes.",
+    "holdout": "Same frozen ensemble and strict gate; sealed until validation passes.",
+    "eval_01": "STRICTLY_BETTER vs current production and frozen incumbent, NON_WORSE vs repaired yarn14, risk/performance/health pass, then release verification.",
+    "release": "pytest -q; pytest -q -m release; boundary_scan; smoke720; build ID; fixed-probe fingerprint; package; package audit; submission_guard allowed=true."
+  },
+  "runner": {
+    "workers": "user-selected --workers N",
+    "jobs": "arm x seed x seat",
+    "checkpoint": "one file per arm/seed/seat; run key pins card, prereg, source commit, member artifacts, control, seed, and seat",
+    "write": "parent-only atomic final JSON",
+    "telemetry": ["stage", "arm", "seed", "seat", "elapsed", "ETA", "RSS"]
+  },
+  "health": [
+    "candidate and every control advance normally in both seats",
+    "no reward-floor signature",
+    "missing step recovers from legal day/hour",
+    "explicit invalid step uses legal fallback",
+    "OFF fixed-probe equivalence",
+    "zero crash, schema failure, and illegal action"
+  ],
+  "stop": [
+    "source artifact or provenance hash mismatch",
+    "member cannot be selectively transplanted without importing rejected full-policy behavior",
+    "smoke health or OFF equivalence failure",
+    "train strict gate or leave-one-out contribution failure",
+    "validation or holdout failure",
+    "EVAL-01, release, package, or submission guard failure"
+  ],
+  "distance_to_upload": [
+    "selective transplant and compatibility tests",
+    "mirrored-seat smoke",
+    "train matrix",
+    "validation",
+    "sealed holdout",
+    "EVAL-01",
+    "release verification",
+    "package and submission guard"
+  ],
+  "production_default": "OFF",
+  "upload": "forbidden without explicit user approval"
+}

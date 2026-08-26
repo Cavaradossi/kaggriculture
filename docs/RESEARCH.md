@@ -72,6 +72,21 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 过夜空转的原因是卡片在前提不成立时整卡停止，而不是机器算力不够。教师 v1 已可断点排队（vs-pass seed0 已跑完）；禁止用旋钮笛卡尔积填夜。墙钟按预期约两倍留量，失败后接下一条已预注册作业。`19100–19199` 仍未读。
 
+### 3.6 被拒 consumer 与可复用资产必须分开治理
+
+本轮 portfolio audit 复核约 15--20 个被拒或 inconclusive 候选。没有一个被拒的完整策略获得发布授权；
+但确认 4 个带条件复用价值的策略组件：`option_consumer_v1` 的作物产能通道、冻结
+`conservative_intent_policy` proposal、per-intent calibrated grouped bagged CART，以及仅供诊断的
+safe-residual calibration。另有 9 类 teacher/feature/model/projection/fallback/parser/runner/ledger/
+assignment 基础资产可选择性移植。结构化清单见
+`src/agent/experiments/results/strategy_ensemble_distill/asset_reuse_audit.json`。
+
+此前已测试单 CART、grouped bagged CART、compact GBDT 和 global committee；它们主要解决同一 target
+的模型方差，没有测试不同策略组件的同 seed 边际贡献。bagging/boosting 改善部分离线 regret，但未解决
+过触发或零触发 calibration。下一张卡因此研究 proposal-level strategy ensemble，不降低 repaired yarn14
+硬门，不重新生成 D1 teacher，也不把 P5 terminal、replay action、day-only student、完整 rejected
+consumer 或 ROUTE-ZONE policy 重新解释为 expert。
+
 ## 4. 当前研究卡片
 
 卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。
@@ -84,9 +99,24 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `RUNNING`。** 禁止打包。蒸馏未授权。
+**D1 teacher gap 已通过。`CARD-STRATEGY-ENSEMBLE-DISTILL` 是当前唯一 `PLAN_READY` 卡；旧 per-intent power-confirm 仅为未提交本地草稿，不是已注册并行卡。** EVAL-01 前禁止打包，用户批准前禁止上传。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
+
+### CARD-STRATEGY-ENSEMBLE-DISTILL Proposal-level ensemble over repaired yarn14
+
+- **状态**：`PLAN_READY`。prereg：`src/agent/experiments/prereg/strategy_ensemble_distill.json`。尚未实现、未读 `24100--24227`。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`，但当前无 release authority。
+- **distance_to_upload**：selective transplant/compatibility -> mirrored-seat smoke -> train matrix -> validation -> sealed holdout -> EVAL-01 -> release -> package/guard。
+- **Problem**：`DISTILL-01`、`POLICY-01`、`EVAL-01`。
+- **假设**：以 repaired yarn14 为 continuation 与硬对照，按状态选择冻结 intent proposal 与经 Q53/Q54 归因的 crop-capacity proposal，可保留互补正信号而不叠加各自失败桶。
+- **候选池**：repaired yarn14 continuation、冻结 conservative-intent proposal、冻结 per-intent calibrated bagged-CART proposal、`option_consumer_v1` 的 attributed crop-capacity proposal。safe residual 只提供诊断特征，不作为启用成员。
+- **组合边界**：proposal-level、每个 decision boundary 至多一个非 control proposal；资源/schema/风险不满足或冲突时回退 repaired yarn14。禁止完整 agent action voting，禁止直接移植 rejected full consumer。
+- **train**：`24100--24131`，32 独立 seed cluster、双座位、同 seed 五臂；除严格 paired gate 外，每个启用成员 leave-one-out mean contribution 必须非负。失败即 `DECIDED_REJECT`，不读 validation。
+- **后续 split**：validation `24132--24163`；sealed holdout `24164--24195`；EVAL reserve `24196--24227`。每块 32 独立 cluster。
+- **健康/预算**：0 crash/status/schema/illegal/floor；OFF probe 等价；action-change/fallback/conflict/overlap 分桶；p99 `<=5ms`。长任务提供 `--workers N`、arm/seed/seat checkpoint、原子汇总、RSS 和 ETA。
+- **停止条件**：artifact/provenance 不匹配、无法只移植允许子组件、smoke/strict gate/leave-one-out/validation/holdout/EVAL/release 任一失败。production 默认保持 OFF。
+- **禁止**：降低 yarn14 门、重跑 30 小时 teacher、读取 sealed split 调参、把 calibration 正信号当晋级、未经明确批准上传。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 
