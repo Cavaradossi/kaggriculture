@@ -1600,6 +1600,13 @@ held-out 12–23 vs PASS：`open_care` 与 `early_wheat_procure` 在全部阈值
 - **下一步（四步 + 组件归因）**：(1) 从 `6ad08fe` 精确重建并审计当前 incumbent artifact（`55475353`/`55514254`），替换 stale 锚点；(2) 修正评测主指标：先比较 candidate/control 各自实际 W/D/L，而非只比胜局 margin；(3) 在不会饱和的多样闭环对手上验证增量（scripted 4 archetype 仍退化，不可用）；(4) 真实配对门禁通过才进 validation/风险/release gate/打包。中间最有价值的实验 = **Q53 描述性轨迹归因（DESCRIPTIVE_DIAGNOSTIC / POST-OUTCOME SEED STRATIFICATION）**：对 Q52 的 `38` 正向 / `26` 负向 seed（post-outcome 探索性切片，非独立验证集）做事件级 trace，描述 option 触发日、土地购买、各品新增产量、双方销售、市场库存、对手余额增量的共现，描述性定位 `own +900 / opponent +960` 位移来源；**不声称组件级因果、不评估当前 incumbent、不授权线上结论**（因果需另起组件消融 prereg）。目标方向 = 保留生产增量、切断共享市场向对手的转移。`option_consumer_v1` 非可直接提交候选，是已定位缺陷的半成品。
 - **证据**：`src/agent/experiments/prereg/reverify_option_consumer_v1_fixed.json`（Q52 权威事前 prereg，commit `c747d16`）；`src/agent/experiments/results/reverify_q52/option_consumer_v1/result.json`（128 cluster，权威 `frozen_artifact_block.verdict=INCONCLUSIVE`）；`src/agent/experiments/results/reverify_q52/_control/*.jsonl`；`tools/reverify_survivor.py`（harness 修复链：`783f5f4` 指标/incumbent+文档、`5f6efd2` incumbent 路径、`f55a111` worker 收尾/回传抗 BrokenPipe+真因诊断）；`dist/sub-FERT-PAIR-001-af14b0f.tar.gz`（冻结 incumbent artifact）。
 
+### 17.5 Strategy ensemble smoke compatibility check (2026-08-26)
+
+- **Card**：`STRATEGY-ENSEMBLE-DISTILL-001`，branch `exp/win/strategy-ensemble-distill`。
+- **Harness correction**：首轮 `smoke3_24100.json` 将本地 `BASE_AGENT` 错称为 repaired-yarn14 control，已作废；修正版 control arm 独立实例化 repaired yarn14 两侧并记录 provenance。
+- **Result**：修正版 control 零 crash/status/schema/illegal/floor，且自对照 margin 为 0。proposal arms 机械健康但相对 repaired yarn14 明显退化：conservative/per-intent/full ensemble `-24,130.5`，crop-capacity `-10,329.0`（mirrored seed 24100）。正式 train、validation、holdout 均未读取；卡片决策为 `DECIDED_REJECT_SMOKE`。
+- **Reuse boundary**：teacher、feature、projection、fallback、runner 等资产仍可复用；完整组合及其 promotion authority 不可复用。后续卡必须先解决 repaired-yarn14 continuation compatibility，再测试 residual proposal。
+
 ### 17.4 Q53 干净复验（对 incumbent 55475353）与 Q54 组件消融（2026-08-16）
 
 **Q53 干净复验（rebuild）**
