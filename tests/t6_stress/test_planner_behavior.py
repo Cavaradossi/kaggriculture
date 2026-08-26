@@ -36,20 +36,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from kaggle_environments import make
 import main
 from src.agent import strategy as _strategy
+from tests.helpers_episode import seed0_reward as _seed0_reward
 
 # Distilled-v1 production plus promoted terminal_sweep; old TOP1-CAP2 anchor
 # was 131569.
 HEALTHY_SEED0_REWARD = 151561.0
-
-
-def _seed0_reward(overrides=None):
-    env = make("kaggriculture", configuration={"seed": 0})
-    if overrides:
-        with _strategy.temporary_overrides(**overrides):
-            env.run([main.agent, "pass"])
-    else:
-        env.run([main.agent, "pass"])
-    return env.state[0].reward
 
 
 def _pb_overrides(**kw):

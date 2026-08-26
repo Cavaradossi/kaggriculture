@@ -4,7 +4,7 @@ from enum import Enum
 class RunMode(Enum):
     BUILD = "build"          # packaging/CI: assert & verify
     LOCAL_DEV = "local_dev"  # raise on contract violation
-    SIM_EVAL = "sim_eval"    # warn, do not abort
+    SIM_EVAL = "sim_eval"    # simulation: fail fast on contract errors
     ONLINE = "online"        # submission: zero assert, never raise
 
 

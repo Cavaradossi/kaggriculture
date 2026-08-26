@@ -118,7 +118,8 @@ def _isolated_agent_worker(path, connection):
 class IsolatedFileAgent:
     """Callable proxy whose imports cannot leak across competing worktrees."""
 
-    def __init__(self, path):
+    def __init__(self, path, startup_timeout=30.0, action_timeout=5.0,
+                 reset_timeout=5.0):
         context = mp.get_context("spawn")
         parent, child = context.Pipe()
         self._connection = parent
@@ -127,6 +128,11 @@ class IsolatedFileAgent:
             daemon=True,
         )
         self._process.start()
+        self._action_timeout = action_timeout
+        self._reset_timeout = reset_timeout
+        if not self._connection.poll(startup_timeout):
+            self.close()
+            raise TimeoutError("isolated agent startup timed out: %s" % path)
         kind, payload = self._connection.recv()
         if kind != "ready":
             self.close()
@@ -134,14 +140,29 @@ class IsolatedFileAgent:
 
     def __call__(self, observation, configuration):
         from tools.obs_codec import encode_observation
-        self._connection.send((encode_observation(observation), configuration))
-        kind, payload = self._connection.recv()
+        try:
+            self._connection.send((encode_observation(observation), configuration))
+        except (BrokenPipeError, EOFError, OSError) as exc:
+            raise RuntimeError("isolated agent pipe failed") from exc
+        if not self._connection.poll(self._action_timeout):
+            self.close()
+            raise TimeoutError("isolated agent action timed out")
+        try:
+            kind, payload = self._connection.recv()
+        except (BrokenPipeError, EOFError, OSError) as exc:
+            raise RuntimeError("isolated agent pipe closed") from exc
         if kind == "error":
             raise RuntimeError(payload)
         return payload
 
     def reset(self):
-        self._connection.send(("reset",))
+        try:
+            self._connection.send(("reset",))
+        except (BrokenPipeError, EOFError, OSError) as exc:
+            raise RuntimeError("isolated agent reset pipe failed") from exc
+        if not self._connection.poll(self._reset_timeout):
+            self.close()
+            raise TimeoutError("isolated agent reset timed out")
         kind, payload = self._connection.recv()
         if kind == "error":
             raise RuntimeError(payload)
@@ -267,15 +288,39 @@ def seed_cluster_summary(games):
             "rows": rows}
 
 
+class _ObservedAgent:
+    def __init__(self, fn):
+        self.fn = fn
+        self.failure = None
+
+    def __call__(self, observation, configuration):
+        try:
+            return self.fn(observation, configuration)
+        except BaseException as exc:
+            self.failure = {
+                "kind": "timeout" if isinstance(exc, TimeoutError) else "exception",
+                "detail": repr(exc),
+            }
+            return {"farmer": ["PASS"], "hands": [], "market": []}
+
+
 def run_game(opp, seed, candidate_first, candidate):
     set_run_mode(RunMode.LOCAL_DEV)
     reset_sessions()
-    agents = [candidate, opp] if candidate_first else [opp, candidate]
-    env = make("kaggriculture", configuration={"seed": seed})
-    env.run(agents)
+    observed_candidate = _ObservedAgent(candidate)
+    observed_opp = _ObservedAgent(opp)
+    agents = ([observed_candidate, observed_opp] if candidate_first
+              else [observed_opp, observed_candidate])
+    try:
+        env = make("kaggriculture", configuration={"seed": seed})
+        env.run(agents)
+    except BaseException as exc:
+        return 0.0, 0.0, "CRASH"
     own = 0 if candidate_first else 1
     other = 1 - own
-    return env.state[own].reward, env.state[other].reward, env.state[own].status
+    failure = observed_candidate.failure or observed_opp.failure
+    status = "CRASH" if failure else env.state[own].status
+    return env.state[own].reward, env.state[other].reward, status
 
 
 def run_file_game(opponent_path, candidate_path, seed, candidate_first):
@@ -294,9 +339,17 @@ def run_file_games(opponent_path, candidate_path, seeds, seats):
             IsolatedFileAgent(opponent_path) as opponent:
         for seed in seeds:
             for cand_first in seats:
-                candidate.reset()
-                opponent.reset()
-                cr, orr, st = run_game(opponent, seed, cand_first, candidate)
+                reset_failure = None
+                for actor in (candidate, opponent):
+                    try:
+                        actor.reset()
+                    except BaseException as exc:
+                        reset_failure = repr(exc)
+                        break
+                if reset_failure:
+                    cr, orr, st = 0.0, 0.0, "CRASH"
+                else:
+                    cr, orr, st = run_game(opponent, seed, cand_first, candidate)
                 games.append((seed, cr, orr, st))
     return games
 

@@ -14,16 +14,9 @@ changes" release. Three mechanism changes are load-bearing for this agent:
      _apply_unit_action, so the shed is reachable from LOCKED-adjacent tiles.
 """
 from enum import Enum
-from dataclasses import dataclass
 
 ENV_VERSION = "1.32.6"
 SOURCE_HASH = "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
-
-
-class CapState(str, Enum):
-    VERIFIED = "verified"
-    VERSION_SPECIFIC = "version_specific"
-    UNRESOLVED = "unresolved"
 
 
 class CAP_ID(str, Enum):
@@ -34,6 +27,8 @@ class CAP_ID(str, Enum):
     SHED_ACCESS_CONCURRENCY = "CAP_SHED_ACCESS_CONCURRENCY"
     PLANT_ATOMICITY = "CAP_PLANT_ATOMICITY"
     BUY_USE_ORDER = "CAP_BUY_USE_ORDER"
+    BUY_PRODUCT = "CAP_BUY_PRODUCT"
+    BUY_ANIMAL = "CAP_BUY_ANIMAL"
     UNIT_INVENTORY_CAP = "CAP_UNIT_INVENTORY_CAP"
     # --- animal three + fert (E3) ---
     ANIMAL_ECONOMY = "CAP_ANIMAL_ECONOMY"
@@ -43,20 +38,3 @@ class CAP_ID(str, Enum):
     # --- P1 gates ---
     TOWN_BOUNDARY = "CAP_TOWN_BOUNDARY"
     OPP_FLOW_IDENTIFIABILITY = "CAP_OPP_FLOW_IDENTIFIABILITY"
-
-
-@dataclass
-class Capability:
-    cap_id: CAP_ID
-    state: CapState
-    env_version: str = ENV_VERSION
-    source_hash: str = SOURCE_HASH
-    source_location: str = ""
-    note: str = ""
-
-    def is_consumable(self) -> bool:
-        if self.state is CapState.VERIFIED:
-            return True
-        if self.state is CapState.VERSION_SPECIFIC:
-            return self.env_version == ENV_VERSION and self.source_hash == SOURCE_HASH
-        return False

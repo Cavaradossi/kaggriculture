@@ -10,9 +10,9 @@ Implements the three-tier retention from docs/REPLAY_GOVERNANCE.md \u00a7\u5b58\
             disk. Runs ONLY with ``--apply``; by default this is a dry run that
             touches nothing.
 
-SAFETY: never deletes. ``--apply`` gzips each Cold episode ``.json`` into a
-``.json.gz`` and removes the original (the documented "compress & archive"
-step); it is never performed unless ``--apply`` is given, and the tool refuses
+SAFETY: ``--apply`` gzips each Cold episode ``.json`` into a
+``.json.gz`` and removes the original inside the validated repo tree; it is
+never performed unless ``--apply`` is given, and the tool refuses
 to run against a path outside the repo's ``replay/`` tree unless ``--force`` is
 passed. ``reference/`` is never touched.
 
@@ -142,7 +142,11 @@ def main(argv=None):
     if not args.force:
         real = os.path.realpath(args.replay_root)
         repo = os.path.realpath(os.path.join(ROOT, "replay"))
-        if not real.startswith(repo):
+        try:
+            inside = os.path.commonpath([real, repo]) == repo
+        except ValueError:
+            inside = False
+        if not inside:
             ap.error("refusing to run outside %s (use --force)" % repo)
 
     actions = plan(submissions_root, args.catalog_root,

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "INVALID_REPLAY",
+  "scope": {
+    "branch": "origin/exp/win/frontier-oracle-gap-reverify",
+    "repair_commit": "2a0fd71",
+    "affected": [
+      "frontier-oracle-gap-reverify-top-live.json",
+      "frontier_oracle_gap_reverify/tetsuya8_battery.json",
+      "all conclusions that consumed tools/stage2_verify.py live replay actions before steps[step + 1] was canonicalized"
+    ]
+  },
+  "causes": [
+    "main used steps[step] although action for observation step s is stored in row s+1",
+    "main read configuration.seed and fell back to process-random Python hash() instead of requiring info.seed"
+  ],
+  "preservation": "Original JSON and logs remain on their archived experiment branch; this record does not rewrite them.",
+  "authorization": "INVALID_REPLAY evidence cannot authorize promotion, holdout access, packaging, or upload.",
+  "rerun": {
+    "status": "BLOCKED_MISSING_AUDITED_RAW_BATTERY",
+    "missing_episode_ids": [94355264, 94355263, 94345389, 94345388, 94335819, 94335818, 94324506, 94324507],
+    "rule": "Rerun only with the original preregistration, control, seed split and thresholds; do not substitute the current top-live pool."
+  }
+}

@@ -727,7 +727,8 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
         # Five placed animals consume at most five wheat/day.  Buy only the
         # shortage after accounting for shed and all backpacks; the preceding
         # fertilizer sale can finance this order in the same market queue.
-        if plan.get("enable_animals"):
+        can_product = profile is None or profile.is_consumable(CAP_ID.BUY_PRODUCT.value)
+        if plan.get("enable_animals") and can_product:
             need_feed = max(0, _placed_animals(state) - _inventory_total(state, "WHEAT"))
             if need_feed > 0:
                 unit = max(1.0, state.price("WHEAT"))
@@ -791,7 +792,8 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
         # target. Legacy code only bought when NO structure had an animal, so
         # once the opening five were filled it never bought again -> herd froze.
         animal_cost = ANIMAL_COST.get(species, 1 << 30)
-        if (placed < target and deficit > 0 and empty and not have_animal
+        can_animal = profile is None or profile.is_consumable(CAP_ID.BUY_ANIMAL.value)
+        if (can_animal and placed < target and deficit > 0 and empty and not have_animal
                 and money - cash_reserve >= animal_cost):
             orders.append(["BUY_ANIMAL", species, 1])
             money -= animal_cost

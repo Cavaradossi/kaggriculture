@@ -11,7 +11,8 @@ results, submission IDs, scores, hashes, and limits do not satisfy a current run
 
 ## Release Verification
 
-- [ ] `.venv/bin/python -m pytest -q` passes for the current clean commit.
+- [ ] `.venv/bin/python -m pytest -q` passes the default fast/integration set.
+- [ ] `.venv/bin/python -m pytest -q -m release` passes the explicit release set.
 - [ ] `.venv/bin/python tools/boundary_scan.py` passes.
 - [ ] `.venv/bin/python tools/smoke720.py` completes 720 turns with no crash or illegal action.
 - [ ] `.venv/bin/python tools/print_build_id.py` records the current clean BUILD_ID.

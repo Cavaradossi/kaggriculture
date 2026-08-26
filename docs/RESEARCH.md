@@ -4,7 +4,7 @@
 
 ## 1. 当前状态
 
-状态口径：2026-08-18 CLI；`date` 为 UTC，北京时间 = UTC+8。公开分是动态外部观测，不是跨时间策略消融。墙钟等待至少 **2 小时**；提交后若已出现公开败局，将该 submission 的 publicScore 视为实际上限已锁定。仍须攒够对局看 W/L，禁止按分钟分轮换。
+状态口径：2026-08-26T15:37:04Z CLI；`date` 为 UTC，北京时间 = UTC+8。公开分是动态外部观测，不是跨时间策略消融；历史分数随对手迭代会变弱，不能据此重写旧实验结论。墙钟等待至少 **2 小时**；提交后若已出现公开败局，将该 submission 的 publicScore 视为实际上限已锁定。仍须攒够对局看 W/L，禁止按分钟分轮换。
 
 压缩/接管必须保留：`main` 是唯一集成真相；实验分支只许 `exp/<os>/<topic>`；teacher-v1 `0745be0` 是归档；脏工作区已 `stash@{0}`（勿合入 main）。`.wt_value_atlas` 停在 `exp/win/market-03`，不是 VALUE-02。
 
@@ -12,11 +12,11 @@
 |---|---|---|
 | `main` production | `staged_cap2=true`、`terminal_sweep=true`、`opening_book=false`；三象限上限，wheat 50 / melon 15 / strawberry 34；Hungarian；其余研究层 OFF | `src/agent/params/strategy.json`；`main` 尚未合入 P3 overlay |
 | incumbent | `55475353` / `6ad08fe`，可恢复安全锚；`55514254`、`55575310`、`55594768` 是同策略 lineage 的 restore，不是新策略 | `SUBMISSIONS.md` |
-| 最新 challenger | `55611330` yarn14 | CLI **886.2** COMPLETE。35 公开 19W/16L。低于同窗 melon12 **888.4**、dump **914.2** | catalog `replay_catalog/submissions/55611330.json`；已有公开败局，分视为上限锁定 |
+| 最新 challenger | `55772526` repaired-yarn14 seat1 | CLI **860.3** COMPLETE（观察 `2026-08-26T15:37:04Z`；动态分）。artifact 不可恢复，暂不做策略归因 | `SUBMISSIONS.md` ledger；`ART-UNRECOVERED-55772526` / `LEGACY_NO_REVIEW` |
 | 上一 challenger | `55604954` melon12。同刻 CLI **888.4** | catalog 37 public 19W/18L |
 | dump 仍在榜 | `55599729` dump_shed。同刻 CLI **914.2** | 已不在 latest-2（被 yarn14 挤出） |
 | 被挤出槽位 | sticky `55594744`、restore `55594768`、dump `55599729` 均已离开 latest-2 | CLI 2026-08-19T03:41Z |
-| latest-2 | `{55611330=886.2, 55604954=888.4}` | 2h 等待已过。yarn14 未过 melon12/dump。禁止再传 yarn 类帽。 |
+| latest-2 | `{55772526=860.3, 55611330=860.9}` | CLI `2026-08-26T15:37:04Z`; publicScore 动态。55772526 artifact 不可恢复，禁止据此归因或重建。 |
 | 生产与线上差异 | `main` 仍无 overlay、仍 melon 15 / yarn 18。线上最新包是 melon12+yarn14 | 实验树 `.wt_yarn_herd14`；`main` 未改 |
 | 总体差距 | 本地对自身 live 近亲的极强结果没有等比例转化为强手层胜率。公开榜第一 **tetsuya 3127.5**（2026-08-19 CLI）；カワシギ **3127.1** 第二。我方启发式带约 890–930 | 不可把 BT rating 当现金比例；第一名会换人 |
 
@@ -84,13 +84,13 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `RUNNING`。** 禁止打包。蒸馏未授权。
+**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `BLOCKED_EVALUATOR_REPAIR`。** 禁止打包。蒸馏未授权。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 
-- **状态**：`RUNNING`（Explain 已冻结；教师 v1 vs-pass seed0 **0 crash**。相对 production continuation：expand_land **+6878**，fert_dump_pref **+11080**，fert_withhold **−118254**。对 `pass` 不是高分层证伪。19100 未读。禁止蒸馏/打包。）
+- **状态**：`BLOCKED_EVALUATOR_REPAIR`。旧 frontier/top-live Falsify 电池使用了错误 replay row 与非确定 seed fallback，统一标为 `INVALID_REPLAY`，不得授权晋级；详见 `src/agent/experiments/results/stage2_replay_invalidation.json`。原电池 8 个 raw episode 当前不在本地，禁止用当前 top-live 池替代原 prereg，因此重跑在恢复原始审计数据前阻塞。Explain 与 vs-pass 过程记录保留；19100 未读。禁止蒸馏/打包。
 - **证据（Observe 2026-08-19T01:21:25Z）**：CLI TOP10 各 8 场最近公开局。三条结果盆见 §3.5。tetsuya 该窗 8/8、カワシギ 0/8 是近窗采样，不是 BT。yarn14 对 tetsuya 开环 8 局 **2W/6L mean −17438**。strategy.json 网格（land_day7/min_herd4/max_paid3）未超过 yarn14。禁止把开环 2/8 写成击败 leaderboard leader。产物：`.wt_oracle_frontier/src/agent/experiments/results/oracle_above_frontier/`（`observe_multislice.json`、`infer_grid.json`）。
 - **class**：`PRODUCTION_CANDIDATE`（教师未过 Falsify 前禁止蒸馏与上传）
 - **submission_capable**：`yes`（当前视为 `no`，直到 Falsify 过门）

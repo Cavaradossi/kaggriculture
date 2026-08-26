@@ -223,6 +223,28 @@ def test_market_planner_respects_profile():
     assert all(o[0] != "BUY_SEED" for o in orders)
 
 
+@pytest.mark.parametrize("blocked_cap, forbidden_order, animal", [
+    (CAP_ID.BUY_PRODUCT.value, "BUY_PRODUCT", "GOOSE"),
+    (CAP_ID.BUY_ANIMAL.value, "BUY_ANIMAL", None),
+])
+def test_market_planner_gates_product_and_animal_spend(
+        blocked_cap, forbidden_order, animal):
+    class _SelectiveProfile:
+        def is_consumable(self, cap_id):
+            return cap_id != blocked_cap
+
+    state = _stub_state({}, 5000, shed={"WHEAT": 0})
+    state.farm["tiles"][0][0] = {"kind": "COOP"}
+    if animal:
+        state.farm["tiles"][0][0]["animal"] = animal
+    plan = {
+        "bootstrap_day0": False, "sell_products": [], "enable_animals": True,
+        "animal_species": "GOOSE", "animal_target": 1, "plant_caps": {},
+    }
+    orders = build_market(state, plan, _BUDGET, _SelectiveProfile())
+    assert all(order[0] != forbidden_order for order in orders), orders
+
+
 # --- INV-004: the shed inequality must reach the EMITTED orders -------------
 # check_shed_inequality() was ledger-only until now: it was unit-tested in
 # t2_ledger but nothing consumed it, so a violation could not actually be

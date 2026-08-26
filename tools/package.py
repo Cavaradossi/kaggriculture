@@ -9,7 +9,7 @@ Three jobs, in the order SUBMIT_CHECKLIST needs them:
      with ``main.py`` at the archive ROOT (Kaggle rejects nested roots), no
      ``__pycache__``, no ``.venv``, no absolute or parent-relative members.
   2. ``verify_params`` -- refuse to ship an artifact whose ``caps.json`` /
-     ``budget.json`` is missing, unparseable or structurally wrong. PKG-004:
+     ``budget.json`` / ``strategy.json`` is missing, unparseable or structurally wrong. PKG-004:
      the failure must be loud at BUILD time, never a silent default at runtime.
   3. ``smoke`` -- extract into an empty directory and call ``agent()`` through
      the root ``main.py`` only, with ``-S`` so nothing may come from
@@ -82,8 +82,8 @@ def inspect(path):
     }
 
 
-def canonical_content_sha256(path):
-    """Hash sorted regular-member names and bytes, ignoring gzip metadata."""
+def canonical_content_sha256_v1(path):
+    """Legacy hash of sorted regular-member names and bytes."""
     digest = hashlib.sha256()
     with tarfile.open(path, "r:gz") as tar:
         members = sorted((m for m in tar.getmembers() if m.isfile()),
@@ -96,6 +96,34 @@ def canonical_content_sha256(path):
             digest.update(len(payload).to_bytes(8, "big"))
             digest.update(payload)
     return digest.hexdigest()
+
+
+def canonical_content_sha256_v2(path):
+    """Canonical v2 hash including archive structure and link metadata."""
+    digest = hashlib.sha256()
+    with tarfile.open(path, "r:gz") as tar:
+        members = sorted(tar.getmembers(), key=lambda item: item.name)
+        for member in members:
+            name = member.name.encode("utf-8")
+            if member.isdir():
+                kind, payload = b"d", b""
+            elif member.issym():
+                kind, payload = b"l", member.linkname.encode("utf-8")
+            elif member.islnk():
+                kind, payload = b"h", member.linkname.encode("utf-8")
+            elif member.isfile():
+                kind = b"f"
+                payload = tar.extractfile(member).read()
+            else:
+                kind, payload = b"?", b""
+            digest.update(kind)
+            digest.update(len(name).to_bytes(8, "big")); digest.update(name)
+            digest.update(int(member.mode).to_bytes(4, "big", signed=False))
+            digest.update(len(payload).to_bytes(8, "big")); digest.update(payload)
+    return digest.hexdigest()
+
+
+canonical_content_sha256 = canonical_content_sha256_v2
 
 
 def verify_params(root=ROOT):
@@ -138,6 +166,21 @@ def verify_params(root=ROOT):
             problems.append("budget.json is unreadable: %s" % exc)
         else:
             err = budget_mod._validate(data, budget)
+            if err:
+                problems.append(err)
+
+    strategy = os.path.join(params, "strategy.json")
+    if not os.path.exists(strategy):
+        problems.append("strategy.json is missing at %s" % strategy)
+    else:
+        try:
+            with open(strategy) as f:
+                data = json.load(f)
+        except (ValueError, OSError) as exc:
+            problems.append("strategy.json is unreadable: %s" % exc)
+        else:
+            from src.agent import strategy as strategy_mod
+            err = strategy_mod._validate(data, strategy)
             if err:
                 problems.append(err)
     return problems

@@ -31,12 +31,23 @@ def load_episode(path):
     info = replay.get("info")
     if not isinstance(info, dict) or info.get("EpisodeId") is None:
         raise ReplayError(f"missing info.EpisodeId: {path}")
+    names = info.get("TeamNames")
+    if not isinstance(names, list) or len(names) < 2 or not all(isinstance(n, str) for n in names[:2]):
+        raise ReplayError(f"missing two-seat info.TeamNames: {path}")
     if not isinstance(replay.get("steps"), list):
         raise ReplayError(f"missing steps list: {path}")
     if not isinstance(replay.get("rewards"), list) or len(replay["rewards"]) < 2:
         raise ReplayError(f"missing two-seat rewards: {path}")
     if not isinstance(replay.get("statuses"), list) or len(replay["statuses"]) < 2:
         raise ReplayError(f"missing two-seat statuses: {path}")
+    if any(isinstance(value, bool) or not isinstance(value, (int, float, type(None)))
+           for value in replay["rewards"][:2]):
+        raise ReplayError(f"invalid two-seat rewards: {path}")
+    if any(not isinstance(value, str) for value in replay["statuses"][:2]):
+        raise ReplayError(f"invalid two-seat statuses: {path}")
+    for index, row in enumerate(replay["steps"]):
+        if not isinstance(row, list) or len(row) < 2:
+            raise ReplayError(f"malformed steps row {index}: {path}")
     return replay
 
 
@@ -78,6 +89,8 @@ def find_episode_file(root, episode_id):
 
 def team_seat(replay, team):
     names = replay.get("info", {}).get("TeamNames", [])
+    if not isinstance(names, list):
+        raise ReplayError(f"invalid TeamNames: {names!r}")
     matches = [index for index, name in enumerate(names) if name == team]
     if len(matches) != 1:
         raise ReplayError(f"team {team!r} must match exactly one seat; names={names!r}")
@@ -86,6 +99,8 @@ def team_seat(replay, team):
 
 def team_seats(replay, team):
     names = replay.get("info", {}).get("TeamNames", [])
+    if not isinstance(names, list):
+        raise ReplayError(f"invalid TeamNames: {names!r}")
     matches = [index for index, name in enumerate(names) if name == team]
     if not matches:
         raise ReplayError(f"team {team!r} not found; names={names!r}")
@@ -138,7 +153,12 @@ def _seat_metrics(replay, seat):
                 previous_quadrants = quadrants
             final_money = farm.get("money", final_money)
             plants = structures = animals = 0
-            for tile_row in farm.get("tiles") or []:
+            tile_rows = farm.get("tiles") or []
+            if not isinstance(tile_rows, list):
+                raise ReplayError("farm.tiles must be a list")
+            for tile_row in tile_rows:
+                if not isinstance(tile_row, list):
+                    raise ReplayError("farm tile row must be a list")
                 for tile in tile_row:
                     if not isinstance(tile, dict):
                         continue
@@ -170,12 +190,20 @@ def _seat_metrics(replay, seat):
 
 
 def episode_record(path, raw_root, team=None):
-    replay = load_episode(path)
+    try:
+        replay = load_episode(path)
+    except (ReplayError, json.JSONDecodeError, OSError, TypeError, ValueError) as exc:
+        if isinstance(exc, ReplayError):
+            raise
+        raise ReplayError(f"invalid replay {path}: {exc}") from exc
     info = replay["info"]
     names = list(info.get("TeamNames") or [])
     our_seats = team_seats(replay, team) if team is not None else []
     our_seat = our_seats[0] if len(our_seats) == 1 else None
-    seats = [_seat_metrics(replay, seat) for seat in range(min(2, len(replay["rewards"]))) ]
+    try:
+        seats = [_seat_metrics(replay, seat) for seat in range(2)]
+    except (IndexError, TypeError, ValueError, KeyError) as exc:
+        raise ReplayError(f"malformed replay metrics {path}: {exc}") from exc
     relative = os.path.relpath(os.path.abspath(path), os.path.abspath(raw_root)).replace(os.sep, "/")
     return {
         "episode_id": int(info["EpisodeId"]),

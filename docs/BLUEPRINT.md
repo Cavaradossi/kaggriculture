@@ -141,7 +141,7 @@ src/agent/
   lib/
     prices.py                # 价格与前缀缓存（§7）
   params/
-    caps.json                # capability 三态结果 (B.3)，13 条
+    caps.json                # capability 三态结果 (B.3)，15 条
     budget.json              # profiling 冻结预算
   experiments/prereg/        # 预注册实验：e4_l2b.json / e5_land.json / e6_opp.json
 tools/                       # 均不随包发布
@@ -251,13 +251,13 @@ tests/
 
 ## 8. RunMode 与 BUILD_ID
 
-**四模式**（`contracts.py`）：`BUILD`（打包校验 capability）、`LOCAL_DEV`（违即抛）、`SIM_EVAL`（记警告不中断）、`ONLINE`（**零 assert**，submission 必须此模式）。
+**四模式**（`contracts.py`）：`BUILD`（打包校验 capability）、`LOCAL_DEV`（违即抛）、`SIM_EVAL`（离线证据 fail-fast）、`ONLINE`（**零 assert**，submission 必须此模式并在异常时安全降级）。
 
 **BUILD_ID**：`{VERSION}+{VCS7}.{CAPS_SHA8}.{LEDGER_SHA8}.{BUDGET_SHA8}.{STRATEGY_SHA8}`，step0 打印首行（含 env 指纹）。任一段变即代表可复现单元变。`STRATEGY_SHA8` 覆盖 routing mode、全部策略开关及其参数，防止行为不同的 submission 复用同一 ID。
 
 - `VCS7` 分线上/线下两种口径：**随包发布的 `src/agent/build_id.py` 恒取源码树内容哈希前 7 位并加 `t` 前缀**（如 `ta1b2c3d`）——它不得 `subprocess`、不得读 `.git`（§4 边界），所以线上永远是 `t` 形；**线下的 `tools/print_build_id.py`（不随包发布）才取 Git commit SHA 前 7 位**（工作区脏时追加 `-dirty`），供 `SUBMISSIONS.md` 记账用，取不到时同样回落 `t` 形。版本可追溯性由内容哈希保证，**打包合法性不依赖 `.git` 是否存在**。
 
-**边界扫描**（`tools/boundary_scan.py`，CI 门禁）：禁第三方 import（白名单外）、禁写盘、禁线上热路径 `assert`、禁读 env var / 网络、检查 §4 的 import 方向表。`src/agent/**` 走分层扫描；根目录 `main.py` 另做入口扫描（禁 `os.environ`/`getenv`），因其不在 agent 树 walk 内。
+**边界扫描**（`tools/boundary_scan.py`，CI 门禁）：禁第三方 import（白名单外）、禁 `open`/`io.open`/`os.open` 等写盘、禁线上热路径 `assert`、禁读 env var / 网络、检查 §4 的 import 方向表。`src/agent/**` 走分层扫描；根目录 `main.py` 复用 import 与 runtime 扫描，因其不在 agent 树 walk 内。
 
 判定口径（四条，均为踩过坑后固化）：
 1. **方向检查只对一方模块生效**。标准库不参与层比较——早期把未知模块默认成第 2 层，导致第 0 层的 `from enum import Enum` 被报成"下层 import 上层"。
@@ -386,7 +386,7 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 | 范围 | 状态 | 当前事实/剩余项 |
 |---|---|---|
 | E0–E1 环境与机制 | ready | wheel 1.32.6 与源码哈希已 pin；核心 capability 已覆盖，版本变化时必须重验 |
-| E2 运行与封装 | ready-with-gap | 449 tests（含 4 项文档 ownership 护栏）、BOUNDARY SCAN、720 smoke 与 PACKAGE 链路通过；END-004/005 仍缺独立机制测试 |
+| E2 运行与封装 | ready-with-gap | 分层 pytest、显式 release marker、BOUNDARY SCAN、720 smoke 与 PACKAGE 链路构成发布验证；测试数量以 `pytest --collect-only` 实测为准，不在蓝图固化；END-004/005 仍缺独立机制测试 |
 | E3–E5 生产 | active | 三象限 mixed-herd + Hungarian 为稳定锚；distilled-v1 线上仍未证明优于 `55475353` |
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |

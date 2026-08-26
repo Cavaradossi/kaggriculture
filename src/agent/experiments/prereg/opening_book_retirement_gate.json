@@ -1,0 +1,18 @@
+{
+  "id": "opening-book-retirement-gate-001",
+  "status": "DRAFT",
+  "class": "DIAGNOSTIC",
+  "submission_capable": "no",
+  "hypothesis": "Disabling the historical opening-book macro changes only the first-book window; any retirement decision must be based on paired replay behavior, not dead-code assumptions.",
+  "candidate": {"layers": {"opening_book": false}},
+  "control": {"layers": {"opening_book": true}},
+  "invariants": ["all other strategy layers and params unchanged", "both seats evaluated", "release smoke passes", "zero crash and illegal actions"],
+  "data_boundary": "Use a newly registered, disjoint replay split; do not reuse prior E1 opening_book_false results as a promotion gate.",
+  "metrics": ["paired W/D/L", "game-margin delta", "CVaR10", "first-book action divergence"],
+  "stop_rule": "No deletion or production flag change until this card is preregistered with explicit seeds, thresholds, and audited replay provenance.",
+  "prior_evidence": [
+    "src/agent/experiments/prereg/opening_book.json",
+    "src/agent/experiments/prereg/opening_book_prefix.json",
+    "src/agent/experiments/results/e1_rescue/decision.json"
+  ]
+}

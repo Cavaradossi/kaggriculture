@@ -11,8 +11,8 @@ Failure policy is deliberately RunMode dependent (§8):
     budget file is a hard error. PKG-004 requires packaging to break loudly
     rather than ship an artifact whose parameters silently reverted to
     defaults.
-  * ``SIM_EVAL`` -- record the problem in ``last_error()`` and continue on
-    defaults, so a benchmark sweep is not aborted by one bad file.
+  * ``SIM_EVAL`` -- fail fast like ``LOCAL_DEV`` so evidence cannot silently
+    run with fallback parameters.
   * ``ONLINE`` -- never raise. A corrupt file must degrade to defaults instead
     of costing the episode, because raising here would surface as an Error.
 
@@ -21,6 +21,7 @@ mid-episode, so re-reading it 720 times only buys latency.
 """
 import json
 import os
+import math
 
 from src.agent.contracts import RunMode, get_run_mode
 
@@ -72,14 +73,31 @@ def _validate(data, path):
     missing = [k for k in REQUIRED_KEYS if k not in data]
     if missing:
         return "budget.json %s is missing required keys: %s" % (path, ", ".join(missing))
+    def number(value, positive=False, nonnegative=False):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return False
+        if not math.isfinite(float(value)):
+            return False
+        return value > 0 if positive else value >= 0 if nonnegative else True
+    for key in ("cash_reserve", "shed_buffer", "shed_warn_threshold"):
+        if not number(data.get(key), nonnegative=True):
+            return "budget.json %s has an invalid %s" % (path, key)
+    animals = data.get("animals")
+    animal_kind = animals.get("archetype") if isinstance(animals, dict) else None
+    if animal_kind is None and isinstance(animals, dict):
+        animal_kind = animals.get("species")
+    if (not isinstance(animals, dict) or
+            not isinstance(animals.get("enable"), bool) or
+            not isinstance(animal_kind, str) or not animal_kind):
+        return "budget.json %s has an invalid animals block" % path
     pb = data.get("perf_budget_s")
     if not isinstance(pb, dict) or not all(
-        isinstance(pb.get(k), (int, float)) and pb.get(k) > 0
+        number(pb.get(k), positive=True)
         for k in ("step0", "normal", "day_boundary")
     ):
         return "budget.json %s has an invalid perf_budget_s block" % path
     thr = data.get("overage_degrade_threshold")
-    if not isinstance(thr, (int, float)) or thr < 0:
+    if not number(thr, nonnegative=True):
         return "budget.json %s has an invalid overage_degrade_threshold" % path
     return None
 
@@ -106,7 +124,7 @@ def load(path=None, force=False):
 
     if err is not None:
         mode = get_run_mode()
-        if mode in (RunMode.BUILD, RunMode.LOCAL_DEV):
+        if mode in (RunMode.BUILD, RunMode.LOCAL_DEV, RunMode.SIM_EVAL):
             raise ValueError(err)
         _LAST_ERROR = err
         merged = dict(DEFAULTS)

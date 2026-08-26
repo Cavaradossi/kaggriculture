@@ -24,7 +24,7 @@
 测试按成本和用途分层，覆盖仍保留，只有默认执行面收窄：
 
 ```text
-默认：pytest -q
+默认快速/集成回归（`pytest.ini` 自动排除 release/promotion/research）：pytest -q
   代码契约、schema、纯函数和微型机制测试；目标 <3-5 分钟。
 
 release：pytest -q -m release + boundary_scan + smoke720 + package
@@ -261,7 +261,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 | `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `tools/package.py`；2026-08-11 本轮为 74.3 KiB / 49 members】 |
 | `PKG-002` | 禁网络、只读 cwd、无项目环境变量 | 720 回合可运行且零写盘。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（socket 打桩为抛异常 + 清空 env + 前后文件快照比对）】 |
 | `PKG-003` | 仅提交白名单依赖 | 无本地 `.venv`、绝对路径或隐式 site-packages 依赖。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（`-S` 无 site 冒烟 + 绝对路径扫描）。扫描口径为**真实机器绝对路径**：裸 `.venv` 子串会误伤 `build_id.py` 中的相对 walk 过滤器】 |
-| `PKG-004` | caps/ledger/budget 缺失或损坏 | BUILD 阻断；ONLINE artifact 冒烟不得静默带坏文件。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `src/agent/budget.py`（BUILD/LOCAL_DEV 抛错、SIM_EVAL/ONLINE 降级到 DEFAULTS 并留 `last_error()`）】 |
+| `PKG-004` | caps/budget/strategy 缺失或损坏 | BUILD 阻断；SIM_EVAL fail-fast；ONLINE 不抛异常但记录错误并降级。 | 【证据: implemented `tests/t6_stress/test_packaging.py`、`tests/t0_contract/test_repair_regressions.py` + runtime validators】 |
 | `SUB-001` | Kaggle 按**位置**取 agent：`get_last_callable` 返回 `[v for v in env.values() if callable(v)][-1]`，再按 `args[:fn.__code__.co_argcount]` 截参 | 被选中者必须是 `agent` 且 `co_argcount == 2`；对真实线上观测的 step 0 动作**不得等于**引擎缺省 `{"farmer":["PASS"],"hands":[],"market":[]}`。 | 【证据: implemented `tests/t0_contract/test_submission_entrypoint.py`（6 例，含"尾随零参 callable"反例）+ `tools/package.py` SUB-001 门禁（打印 `kaggle-selected callable`，非 `agent/2` 或返回缺省动作即 FAIL）。夹具 `tests/fixtures/server_obs_step0.json` 取自真实 episode 91554731。**此前所有测试都按名字 `from main import agent` 取函数，故对该缺陷完全不可见——这正是 55397849 全 720 回合空动作却测试全绿的原因**】 |
 
 > **`SUB-001` 为何单列**：它不检验 agent 的任何行为，只检验**入口绑定顺序**。`main.py` 曾先绑 `agent` 后绑 `print_build_id`，Kaggle 于是选中后者、以零参调用、拿到 `None`，引擎替换为缺省 PASS——全程无异常、无 stderr，ONLINE 兜底从未触发。任何"按名字取 agent"的测试都测不到它。

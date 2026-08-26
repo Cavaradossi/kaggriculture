@@ -70,8 +70,7 @@ def _confidence_for(confidence, product):
     """Resolve a per-product confidence in [0,1].
 
     ``confidence`` may be:
-      * None            -> treat as confident (callers that don't pass a read,
-                           and the legacy A/B harness, act unconditionally);
+      * None            -> 0.0 (missing tracker data is not evidence);
       * a dict          -> looked up by product (missing == 0.0, i.e. act only
                            when a real read exists);
       * an OpponentTracker -> its ``confidence()`` accessor is used.

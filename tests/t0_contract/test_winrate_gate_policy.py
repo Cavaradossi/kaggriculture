@@ -1,4 +1,5 @@
 import os
+import pytest
 
 from tools.winrate_gate import (IsolatedFileAgent, classify_verdict,
                                 cvar10, seed_cluster_summary, wilson_ci)
@@ -84,6 +85,20 @@ def test_file_agent_reset_clears_target_session_state(tmp_path):
         assert file_agent({}, {}) == {"count": 2}
         file_agent.reset()
         assert file_agent({}, {}) == {"count": 1}
+
+
+def test_file_agent_action_timeout_is_fail_closed(tmp_path):
+    main = tmp_path / "main.py"
+    main.write_text(
+        "import time\n"
+        "def agent(observation, configuration):\n"
+        "    time.sleep(10)\n"
+        "    return {'farmer': ['PASS'], 'hands': [], 'market': []}\n",
+        encoding="utf-8",
+    )
+    with IsolatedFileAgent(os.fspath(main), action_timeout=0.05) as file_agent:
+        with pytest.raises(TimeoutError):
+            file_agent({}, {})
 
 
 def test_cvar10_returns_mean_of_worst_decile():

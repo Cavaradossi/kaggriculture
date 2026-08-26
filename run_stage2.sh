@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Stage-2 verification driver for param_search survivors (Point #3 follow-up).
+# Cross-platform callers should invoke `python tools/run_stage2.py`; this shell
+# wrapper remains a thin POSIX convenience layer.
 #
 # Prereq: V4tl0T (tools/param_search.py) has finished and written
 #   replay_catalog/references/param_search.json

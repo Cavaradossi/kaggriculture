@@ -14,7 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from tools.package import canonical_content_sha256  # noqa: E402
+from tools.package import (canonical_content_sha256,  # noqa: E402
+                           canonical_content_sha256_v1)
 
 
 DEFAULT_REGISTRY = os.path.join(ROOT, "replay_catalog", "submission_artifacts.json")
@@ -29,7 +30,8 @@ def _blocked(reason, **facts):
 
 def submission_plan(limits, role, artifact_id, canonical_sha256,
                     behavior_fingerprint, known_artifacts, latest_two,
-                    incumbent_id=None, incumbent_sha256=None):
+                    incumbent_id=None, incumbent_sha256=None,
+                    canonical_sha256_v1=None):
     """Return an upload decision from explicit artifact and latest-two facts."""
     if int(limits.get("numAllowedNow", 0)) <= 0:
         return _blocked("no submission slot is currently available")
@@ -39,7 +41,10 @@ def submission_plan(limits, role, artifact_id, canonical_sha256,
         return _blocked("artifact id and canonical package sha256 are required")
 
     exact = [a for a in known_artifacts
-             if a.get("canonical_sha256") == canonical_sha256]
+             if (a.get("canonical_sha256_v2") == canonical_sha256 or
+                 a.get("canonical_sha256") == canonical_sha256 or
+                 canonical_sha256_v1 is not None and
+                 a.get("canonical_sha256") == canonical_sha256_v1)]
     same_behavior = [a for a in known_artifacts
                      if behavior_fingerprint
                      and a.get("behavior_fingerprint") == behavior_fingerprint]
@@ -65,7 +70,7 @@ def submission_plan(limits, role, artifact_id, canonical_sha256,
         return _blocked("restore requires the frozen incumbent id and package sha256")
     if str(incumbent_id) in {str(item) for item in latest_two}:
         return _blocked("latest-two already contains the frozen incumbent")
-    if canonical_sha256 != incumbent_sha256:
+    if incumbent_sha256 not in (canonical_sha256, canonical_sha256_v1):
         return _blocked("restore package does not match the frozen incumbent")
     return {
         "allowed": True,
@@ -121,6 +126,7 @@ def main(argv=None):
     try:
         known = load_registry(args.registry)
         package_sha = canonical_content_sha256(args.archive)
+        package_sha_v1 = canonical_content_sha256_v1(args.archive)
     except (OSError, ValueError) as exc:
         print(json.dumps(_blocked(str(exc)), indent=2))
         return 2
@@ -130,8 +136,10 @@ def main(argv=None):
         args.behavior_fingerprint, known, args.latest_two,
         incumbent_id=args.incumbent_id,
         incumbent_sha256=args.incumbent_sha256,
+        canonical_sha256_v1=package_sha_v1,
     )
     decision["canonical_sha256"] = package_sha
+    decision["canonical_sha256_v1"] = package_sha_v1
     print(json.dumps(decision, indent=2, sort_keys=True))
     return 0 if decision["allowed"] else 2
 

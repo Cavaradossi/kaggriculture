@@ -116,6 +116,27 @@ def _load_budget():
     return budget_mod.load()
 
 
+def _gate_opening_market(action, profile):
+    """Apply the same capability gates to the optional opening macro."""
+    if not isinstance(action, dict) or profile is None:
+        return action
+    gated = {
+        "HIRE": "CAP_HIRE_TIMING",
+        "BUY_SEED": "CAP_BUY_USE_ORDER",
+        "BUY_PRODUCT": "CAP_BUY_PRODUCT",
+        "BUY_ANIMAL": "CAP_BUY_ANIMAL",
+    }
+    market = []
+    for order in action.get("market", []):
+        key = order[0] if isinstance(order, list) and order else None
+        cap = gated.get(key)
+        if cap is None or profile.is_consumable(cap):
+            market.append(order)
+    result = dict(action)
+    result["market"] = market
+    return result
+
+
 def _track_opponent(observation, state, action, session):
     """E6: update opponent flow intervals from the PUBLIC observation.
 
@@ -222,6 +243,7 @@ def _compose(observation, state, session):
 
     book = opening_action(state, plan)
     if book is not None:
+        book = _gate_opening_market(book, profile)
         action = sanitize(book, state)
         if ctl.stage_on(degrade.STAGE_OPP_INTERVAL):
             _track_opponent(observation, state, action, session)

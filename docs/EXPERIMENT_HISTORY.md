@@ -1,5 +1,16 @@
 # Kaggriculture Experiment History
 
+## 2026-08-26 Replay evaluator invalidation
+
+The frontier/oracle stage2 battery is retained as historical process evidence
+but marked `INVALID_REPLAY`: the pre-repair evaluator read `steps[step]`
+instead of the action row `steps[step+1]`, and used a non-deterministic seed
+fallback. The repair is implemented on `main`; no old conclusion authorizes
+promotion or upload. Reproduction remains blocked until the original audited
+raw episodes are restored and rerun under the unchanged preregistration,
+control, seed split, and thresholds. See
+`src/agent/experiments/results/stage2_replay_invalidation.json`.
+
 > **读取方式**：接管时不要顺序通读本文；先读根目录 `AGENTS.md` 与 `RESEARCH.md`，再用实验 ID、commit、submission ID 或假设关键词搜索。当前代码/config 与归档冲突时，以可执行证据复核并在 `RESEARCH.md` 登记。
 >
 > **导航**：§15 是早期 P0/E0–E2 清单；§16.1–16.18 是机制漂移、cap2、路由和线上复盘；§16.19 是离线搜索与蒸馏战役；§16.20 是长窗口三象限复核。§17 保存从提交台账与 replay 治理迁入的旧报告/快照；§18 保存从 MODELING 迁入的日期型实验结果。

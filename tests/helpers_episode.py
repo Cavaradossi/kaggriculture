@@ -1,0 +1,14 @@
+from kaggle_environments import make
+
+import main
+from src.agent import strategy
+
+
+def seed0_reward(overrides=None):
+    env = make("kaggriculture", configuration={"seed": 0})
+    if overrides:
+        with strategy.temporary_overrides(**overrides):
+            env.run([main.agent, "pass"])
+    else:
+        env.run([main.agent, "pass"])
+    return env.state[0].reward

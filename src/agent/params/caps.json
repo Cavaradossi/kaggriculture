@@ -32,6 +32,16 @@
       "source_location": "kaggriculture.py:922-928",
       "note": "unit actions (922-926) run before _process_market (928); same-turn BUY cannot feed same-turn PLANT/PLACE"
     },
+    "CAP_BUY_PRODUCT": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:559-564",
+      "note": "BUY_PRODUCT is an engine market operation; affordability and shed-capacity checks are authoritative"
+    },
+    "CAP_BUY_ANIMAL": {
+      "state": "version_specific",
+      "source_location": "kaggriculture.py:559-564",
+      "note": "BUY_ANIMAL is an engine market operation; affordability and pasture placement are authoritative"
+    },
     "CAP_UNIT_INVENTORY_CAP": {
       "state": "version_specific",
       "source_location": "kaggriculture.py:279-297,649-673",

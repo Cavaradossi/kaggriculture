@@ -18,23 +18,12 @@ The three axes mirror policy_graph_self.json divergences:
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from kaggle_environments import make
-import main
 from src.agent import strategy as _strategy
+from tests.helpers_episode import seed0_reward as _seed0_reward
 
 # Distilled-v1 production (wheat=50, melon=15) plus promoted terminal_sweep.
 # The previous 131569 anchor belongs to TOP1-CAP2-001 before commit 1565e44.
 HEALTHY_SEED0_REWARD = 151561.0
-
-
-def _seed0_reward(overrides=None):
-    env = make("kaggriculture", configuration={"seed": 0})
-    if overrides:
-        with _strategy.temporary_overrides(**overrides):
-            env.run([main.agent, "pass"])
-    else:
-        env.run([main.agent, "pass"])
-    return env.state[0].reward
 
 
 def _bs_overrides(**kw):

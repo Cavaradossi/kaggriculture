@@ -39,6 +39,7 @@ STDLIB = set(getattr(sys, "stdlib_module_names", set()))
 # resolution uses longest-prefix match, so "src.agent.ledger" covers every
 # submodule under it. Layer 6 is the top, layer 0 the bottom.
 LAYER = {
+    "main": 7,
     "src.agent.policy": 6,
     "src.agent.l0_starter": 6,  # local L0 baseline; tests import it directly
     "src.agent.safety_layer": 5,
@@ -232,6 +233,11 @@ def check_runtime(tree, path):
             fn = node.func
             if isinstance(fn, ast.Name) and fn.id == "open" and _is_write_mode(node):
                 v.append(f"{path}:{node.lineno}: forbidden disk write via open(mode=w/a/x/+)")
+            elif (isinstance(fn, ast.Attribute) and fn.attr == "open"
+                  and isinstance(fn.value, ast.Name)
+                  and fn.value.id in ("io", "os")):
+                if fn.value.id == "os" or _is_write_mode(node):
+                    v.append(f"{path}:{node.lineno}: forbidden disk write via {fn.value.id}.open()")
             elif isinstance(fn, ast.Attribute) and fn.attr in DISK_WRITE_ATTRS:
                 v.append(f"{path}:{node.lineno}: forbidden disk write via .{fn.attr}()")
     return v
@@ -287,7 +293,7 @@ def check_submission_entrypoint(root=ROOT):
         return ["missing submission entry main.py"]
     with open(path, encoding="utf-8") as fh:
         tree = ast.parse(fh.read(), filename=path)
-    return check_runtime(tree, path)
+    return check_imports("main", tree, path, root=root) + check_runtime(tree, path)
 
 
 def main():

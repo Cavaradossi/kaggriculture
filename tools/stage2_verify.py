@@ -52,6 +52,8 @@ if ROOT not in sys.path:
 from src.agent import strategy as STRAT  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
+from tools.replay_io import ReplayError, load_episode  # noqa: E402
+from tools.replay_agent import replay_agent_from_steps  # noqa: E402
 
 # Import as a real module so IsolatedFileAgent's spawn target is picklable
 # on Windows (spec_from_file_location names it winrate_gate_stage2 and spawn
@@ -92,32 +94,27 @@ def live_pool():
     pat = os.path.join(ROOT, "replay", "reference", "top-live", "episodes",
                        "*.json")
     for path in sorted(glob.glob(pat)):
-        d = json.load(open(path))
+        d = load_episode(path)
         steps = d.get("steps", [])
         if not steps:
             continue
-        cfg = d.get("configuration") or {}
-        seed = cfg.get("seed")
-        if seed is None:
-            # Derive a stable, reproducible seed from the episode id.
-            eid = d.get("id") or os.path.basename(path)
-            seed = abs(hash(str(eid))) % (2 ** 31)
-        out.append((str(d.get("id")), int(seed), steps))
+        info = d.get("info")
+        if not isinstance(info, dict) or info.get("seed") is None:
+            raise ReplayError("replay %s is missing info.seed" % path)
+        raw_seed = info["seed"]
+        try:
+            if isinstance(raw_seed, bool) or (isinstance(raw_seed, float)
+                                                and not raw_seed.is_integer()):
+                raise ValueError("seed must be an integer")
+            seed = int(raw_seed)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ReplayError("replay %s has invalid info.seed" % path) from exc
+        out.append((str(info.get("EpisodeId", d.get("id"))), seed, steps))
     return out
 
 
 def live_replay_agent(steps, seat):
-    n = len(steps)
-    def agent(obs, _config):
-        step = int((obs or {}).get("step", 0))
-        if 0 <= step < n:
-            row = steps[step]
-            if isinstance(row, list) and seat < len(row):
-                a = row[seat].get("action")
-                if isinstance(a, dict):
-                    return a
-        return {"farmer": ["PASS"], "hands": [], "market": []}
-    return agent
+    return replay_agent_from_steps(steps, seat)
 
 
 def run_gate_for(mode, opponents, seeds, combo, baseline=None,

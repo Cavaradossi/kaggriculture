@@ -19,6 +19,7 @@ The loader mirrors ``budget.py``: cached, RunMode-aware, never raises ONLINE.
 """
 import json
 import os
+import math
 from contextlib import contextmanager
 
 from src.agent.contracts import RunMode, get_run_mode
@@ -179,7 +180,7 @@ PARAM_DEFAULTS = {
         "second_land_min_herd": 12,
         "third_land_min_herd": 14,
         "third_land_min_crops": 50,
-        "max_paid_land": 3,
+        "max_paid_land": 2,
         "third_land_requires_yarn": True,
         "expansion_hands": 12,
         "shop_animal_mix": True,
@@ -493,9 +494,50 @@ def _validate(data, path):
     for key in ALL_LAYERS:
         if key not in layers:
             return "strategy.json %s missing layer flag %r" % (path, key)
+        if type(layers[key]) is not bool:
+            return "strategy.json %s layer %r must be a boolean" % (path, key)
     if data.get("routing_mode") not in ROUTING_MODES:
         return "strategy.json %s has invalid routing_mode %r" % (
             path, data.get("routing_mode"))
+    params = data.get("params", {})
+    if not isinstance(params, dict):
+        return "strategy.json %s 'params' must be an object" % path
+    def check(value, where):
+        if isinstance(value, bool):
+            return None
+        if isinstance(value, (int, float)) and not math.isfinite(float(value)):
+            return "strategy.json %s %s must be finite" % (path, where)
+        if isinstance(value, dict):
+            for key, item in value.items():
+                err = check(item, "%s.%s" % (where, key))
+                if err:
+                    return err
+        elif isinstance(value, list):
+            for index, item in enumerate(value):
+                err = check(item, "%s[%d]" % (where, index))
+                if err:
+                    return err
+        return None
+    err = check(params, "params")
+    if err:
+        return err
+    for layer, defaults in PARAM_DEFAULTS.items():
+        supplied = params.get(layer)
+        if supplied is None:
+            continue
+        if not isinstance(supplied, dict):
+            return "strategy.json %s params.%s must be an object" % (path, layer)
+        for key, default in defaults.items():
+            if key not in supplied:
+                continue
+            value = supplied[key]
+            if isinstance(default, bool) and type(value) is not bool:
+                return "strategy.json %s params.%s.%s must be boolean" % (path, layer, key)
+            if isinstance(default, (int, float)) and not isinstance(default, bool):
+                if isinstance(value, bool) or not isinstance(value, (int, float)):
+                    return "strategy.json %s params.%s.%s must be numeric" % (path, layer, key)
+            if isinstance(default, list) and not isinstance(value, list):
+                return "strategy.json %s params.%s.%s must be a list" % (path, layer, key)
     return None
 
 
@@ -520,7 +562,7 @@ def load(path=None, force=False):
 
     if err is not None:
         mode = get_run_mode()
-        if mode in (RunMode.BUILD, RunMode.LOCAL_DEV):
+        if mode in (RunMode.BUILD, RunMode.LOCAL_DEV, RunMode.SIM_EVAL):
             raise ValueError(err)
         _LAST_ERROR = err
         merged = {
@@ -531,7 +573,7 @@ def load(path=None, force=False):
     else:
         _LAST_ERROR = None
         layers = dict(DEFAULTS)
-        layers.update({k: bool(data["layers"].get(k, DEFAULTS[k])) for k in ALL_LAYERS})
+        layers.update({k: data["layers"].get(k, DEFAULTS[k]) for k in ALL_LAYERS})
         params = {k: dict(v) for k, v in PARAM_DEFAULTS.items()}
         for k in params:
             if isinstance(data.get("params", {}).get(k), dict):

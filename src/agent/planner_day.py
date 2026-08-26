@@ -261,7 +261,7 @@ def _staged_land_target(state, params=None):
             and herd >= int(params.get("third_land_min_herd", 14))
             and crops >= int(params.get("third_land_min_crops", 50))):
         desired = 3
-    desired = min(desired, int(params.get("max_paid_land", 3)))
+    desired = min(desired, int(params.get("max_paid_land", 2)))
     desired = max(owned, desired)
     # Cap by what we can actually afford from the current owned count.
     k = owned
