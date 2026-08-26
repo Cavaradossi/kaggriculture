@@ -1437,6 +1437,23 @@ def _apply_resource_oracle(state, buy_land_target, hire_count, plant_caps,
     return (new_land, new_hands, adjusted, plant_priority, seed_priority, oracle_state)
 
 
+def _apply_capital_macro_overlay(staged_params):
+    """ECON-02: default-OFF frozen staged_cap2 key overlay. No option_consumer."""
+    overlay = _strategy.params(_strategy.L_CAPITAL_MACRO_OVERLAY)
+    name = str(overlay.get("macro") or "none")
+    frozen = {
+        "wheat_cap_plus_5": {"wheat_full_cap": 55},
+        "expansion_hands_plus_2": {"expansion_hands": 14},
+        "max_paid_land_3": {"max_paid_land": 3},
+    }
+    delta = frozen.get(name) or {}
+    if not delta:
+        return staged_params
+    out = dict(staged_params)
+    out.update(delta)
+    return out
+
+
 def _phase_name(day):
     day = int(day)
     if day < 5:
@@ -1466,6 +1483,8 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
     # proven cap1 path (flag OFF) is left byte-for-byte unchanged.
     staged = _strategy.is_enabled(_strategy.L_STAGED_CAP2)
     staged_params = _strategy.params(_strategy.L_STAGED_CAP2)
+    if _strategy.is_enabled(_strategy.L_CAPITAL_MACRO_OVERLAY):
+        staged_params = _apply_capital_macro_overlay(staged_params)
     if staged:
         buy_land_target = _staged_land_target(state, staged_params)
     else:
@@ -1535,6 +1554,10 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
                 # Top-1 liquidates the opening melon cohort around day 11 and
                 # does not recommit scarce expansion cash to another long cycle.
                 plant_caps["MELON"] = state.crop_count("MELON")
+    if _strategy.is_enabled(_strategy.L_WHEAT_CAP_OVERRIDE):
+        plant_caps["WHEAT"] = int(
+            _strategy.params(_strategy.L_WHEAT_CAP_OVERRIDE).get(
+                "wheat_cap_override_value", 56))
     # Plant priority is land-aware (see constants._CROP_PLANT_PRIORITY for the
     # rationale). Both paths bring STRAWBERRY forward so early capacity is not
     # swallowed by MELON/WHEAT before the diversified seeds are planted.

@@ -1,0 +1,533 @@
+{
+  "context": {
+    "allowed_by_variant": {
+      "per_intent_calibrated_grouped_bagged_cart": [
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14_product"
+      ]
+    },
+    "artifact_sha256": "704c82b60980932e6a0e182213432fd1348fc41d3f532833c1094061974d64d2",
+    "card": "YARN14-PER-INTENT-CALIBRATION-DISTILL-001",
+    "code_sha256": {
+      "main.py": "f884d0d5681e2605546de74251d29f432945950534ced32871fbe5df70af3287",
+      "src\\agent\\conservative_intent_artifact.py": "704c82b60980932e6a0e182213432fd1348fc41d3f532833c1094061974d64d2",
+      "src\\agent\\conservative_intent_policy.py": "54040822f381fe6ae242af507994a72ab5f4d767a699eb62ad9c7a2607f0cbee",
+      "src\\agent\\params\\strategy.json": "ab7220fc9d4a6d017cf8ede55edff0c51fba7cc509a8f96c3f6a3bfd30b174b8",
+      "src\\agent\\policy.py": "1229259c27620fe837872a74ae04d5621cee0fb8116c37c6f81c20faf7836eac",
+      "src\\agent\\strategy.py": "ef87f1601baa4c8f63eb49c03b2ca5d63c32e97d5ee5af9a3a6b1c4416421e1e",
+      "tools\\evaluate_yarn14_ensemble_student.py": "78e0e372b8cf710af6173e56f2879fac137609875ae7d746350b873d543230f5"
+    },
+    "control": "same repaired-yarn14 source tree with ensemble student OFF",
+    "prereg_sha256": "d2d36e586b83d17402238ac142224410d45a10b1ce0f1b8c1c789e3f33d9e45c",
+    "prior_gate_sha256": null,
+    "seeds": [
+      23900
+    ],
+    "stage": "closed_loop_train",
+    "variants": [
+      "per_intent_calibrated_grouped_bagged_cart"
+    ]
+  },
+  "eligible_intents": null,
+  "formal": false,
+  "games": [
+    {
+      "action_changes": 23,
+      "allowed_intents": [
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14_product"
+      ],
+      "candidate_reward": 105849.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 105371.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 4.864599227905273,
+      "game_margin": 478.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.22609997540712357,
+        0.1612999476492405,
+        0.17199991270899773,
+        0.15159999020397663,
+        0.19609997980296612,
+        0.17319992184638977,
+        0.21920003928244114,
+        0.16959989443421364,
+        0.15590013936161995,
+        0.3502999898046255,
+        0.21139997988939285,
+        0.2242999617010355,
+        0.2536999527364969,
+        0.2546000760048628,
+        0.25809998624026775,
+        0.2590999938547611,
+        0.25219982489943504,
+        0.25569996796548367,
+        0.2553998492658138,
+        0.25940011255443096,
+        0.25189993903040886,
+        0.2625000197440386,
+        0.2552999649196863,
+        0.2521001733839512,
+        0.2536000683903694,
+        0.2633999101817608,
+        0.24940003640949726,
+        0.23290002718567848,
+        0.2258999738842249,
+        0.22629997693002224
+      ],
+      "intent_counts": {
+        "engine_min_land_dump_d8": {
+          "action_changes": 11,
+          "turns": 288
+        },
+        "engine_min_land_dump_d8_yarn14_product": {
+          "action_changes": 12,
+          "turns": 95
+        },
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 336
+        }
+      },
+      "intent_triggers": 383,
+      "rss_mib": 157.68359375,
+      "run_key": "4a5aaa4e7c7f78fbd6289fab54aad3ac3708a016350565bc4d0ab41b03dd37bd",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 8,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "17": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "5": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23900,
+      "status_failure": false,
+      "variant": "per_intent_calibrated_grouped_bagged_cart"
+    },
+    {
+      "action_changes": 23,
+      "allowed_intents": [
+        "engine_min_land_dump_d8",
+        "engine_min_land_dump_d8_yarn14_product"
+      ],
+      "candidate_reward": 112053.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "candidate_turns": 719,
+      "control_reward": 106667.0,
+      "control_status": "DONE",
+      "elapsed_seconds": 4.824653387069702,
+      "game_margin": 5386.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.2126998733729124,
+        0.1821001060307026,
+        0.18660002388060093,
+        0.16569998115301132,
+        0.27989991940557957,
+        0.1783999614417553,
+        0.21580001339316368,
+        0.32909982837736607,
+        0.24310010485351086,
+        0.20050001330673695,
+        0.20270003005862236,
+        0.2125999890267849,
+        0.2663000486791134,
+        0.24710013531148434,
+        0.2587998751550913,
+        0.25049992837011814,
+        0.25969999842345715,
+        0.2516999375075102,
+        0.25669997557997704,
+        0.3521998878568411,
+        0.2500999253243208,
+        0.2593998797237873,
+        0.2576000988483429,
+        0.25269994512200356,
+        0.25289994664490223,
+        0.2536000683903694,
+        0.2337999176234007,
+        0.23540016263723373,
+        0.23370003327727318,
+        0.246299896389246
+      ],
+      "intent_counts": {
+        "engine_min_land_dump_d8": {
+          "action_changes": 11,
+          "turns": 288
+        },
+        "engine_min_land_dump_d8_yarn14_product": {
+          "action_changes": 12,
+          "turns": 95
+        },
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 336
+        }
+      },
+      "intent_triggers": 383,
+      "rss_mib": 157.15625,
+      "run_key": "4a5aaa4e7c7f78fbd6289fab54aad3ac3708a016350565bc4d0ab41b03dd37bd",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 8,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "17": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "18": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "5": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        }
+      },
+      "seed": 23900,
+      "status_failure": false,
+      "variant": "per_intent_calibrated_grouped_bagged_cart"
+    }
+  ],
+  "kind": "yarn14_ensemble_capacity_student_gate",
+  "run_key": "4a5aaa4e7c7f78fbd6289fab54aad3ac3708a016350565bc4d0ab41b03dd37bd",
+  "stage": "closed_loop_train",
+  "summaries": {
+    "per_intent_calibrated_grouped_bagged_cart": {
+      "action_change_rate": 0.031988873435326845,
+      "candidate_floor_by_seat": {
+        "0": 0,
+        "1": 0
+      },
+      "ci_high": 1.0,
+      "ci_low": 0.20654329147389294,
+      "cluster_rows": [
+        {
+          "cluster": 23900,
+          "games": 2,
+          "margin_sum": 5864.0,
+          "outcome": 1.0
+        }
+      ],
+      "control_floor_by_seat": {
+        "0": 0,
+        "1": 0
+      },
+      "fallback_coverage": 0.4673157162726008,
+      "games": 2,
+      "illegal_actions": 0,
+      "inference_ms": {
+        "p50": 0.24974998086690903,
+        "p95": 0.2823599148541687,
+        "p99": 0.3510789480060339
+      },
+      "intent_counts": {
+        "engine_min_land_dump_d8": {
+          "action_changes": 22,
+          "turns": 576
+        },
+        "engine_min_land_dump_d8_yarn14_product": {
+          "action_changes": 24,
+          "turns": 190
+        },
+        "production_continuation": {
+          "action_changes": 0,
+          "turns": 672
+        }
+      },
+      "mean_game_margin": 2932.0,
+      "paired_score": 1.0,
+      "schema_failures": 0,
+      "seat_health": true,
+      "status_failures": 0,
+      "verdict": "FAIL_STRICT_GATE",
+      "worker_rss_mib_max": 157.68359375
+    }
+  },
+  "verdict": "SMOKE_ONLY"
+}

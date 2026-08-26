@@ -29,7 +29,7 @@
 | 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设。TOP10 近窗同时存在「不砸肥」与「肥 1800–2900」两盆，说明共享市场仍可能有价值，但当前瓶颈是我方达不到那些产能/现金路径 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现；用 TOP10 切片「关闭市场线」 | `OPEN / PORTFOLIO_FROZEN` | 教师能在引擎里达到 dump 规模库存或证明该规模无 oracle gap 之前，不新开 MARKET/OPP 卡 |
 | 路径与调度 | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010 | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN` | 建立含障碍、rank、资源、deadline 的 engine-aligned 小任务图 oracle |
 | 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator；把线上 1s/6.5GiB 当作教师停止条件 | `OPEN / HIGHEST` | `unbounded-offline` 计划编译器 + 引擎反事实，目标打赢公开高分层的可执行对照；高分层只做 Observe 网格 |
-| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | P3 lookup 三个 split 均改善 production，端口等价 | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏、**把高分层当教师** | `OPEN` | 教师必须强于高分 frontier；高分层只做搜索剪枝。不先选 CART、GBDT 或深网 |
+| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher gap；bagging/GBDT 降低部分 OOF regret；全局共识门 0/348 触发 | replay 动作模仿、无 oracle gap teacher、复用 seed crop-cap、未校准树、过严全局共识 | `OPEN / HIGHEST` | `YARN14-PER-INTENT-CALIBRATION-DISTILL-001`：冻结 per-intent OOF allowlist |
 | 评测外部有效性 | `EVAL-01` | 双座位 cluster、Wilson、CVaR、封印 holdout；`55604954` 全窗口 19W/18L 显示败局主要是对手 SELL/现金更强，我方板面几乎相同 | 8 场 dump 便利样本、只留败局、弱锚点饱和、短期 public score、用 land2 day-6 签名冒充榜首 oracle | `OPEN / CROSS-CUTTING` | 高分层是剪枝/状态网格，不是蒸馏标签；不得用混合场 19/18 当强手层 Wilson |
 
 ## 3. 关键路线结论
@@ -84,7 +84,16 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `RUNNING`。** 禁止打包。蒸馏未授权。
+**D1 teacher gap 已通过；ensemble capacity 与 global committee calibration 均已离线拒绝。`CARD-YARN14-PER-INTENT-CALIBRATION-DISTILL` 是当前唯一 `PLAN_READY` 卡。** EVAL-01 前禁止打包，用户批准前禁止上传。
+
+### CARD-YARN14-PER-INTENT-CALIBRATION-DISTILL Per-intent calibrated grouped ensemble
+
+- **状态**：`RUNNING`（offline calibration passed; closed-loop train not yet run）。prereg `YARN14-PER-INTENT-CALIBRATION-DISTILL-001`，SHA-256 `d2d36e586b83d17402238ac142224410d45a10b1ce0f1b8c1c789e3f33d9e45c`；分支 `exp/win/yarn14-per-intent-calibration`，base `origin/main@d1314ef`，parser fix `f5bb937`。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`。
+- **唯一变化**：固定 31-tree grouped bagged CART，仅允许 leave-one-seed-cluster-out OOF 中 precision `>=0.60` 且至少覆盖 3 个 seed cluster 的 intent；预测时只在该 allowlist 内选 positive median advantage，否则 continuation。
+- **offline 结果**：allowlist=`engine_min_land_dump_d8` (precision `0.6607`)、`engine_min_land_dump_d8_yarn14_product` (precision `0.6111`)，artifact SHA-256 `14cce1954a918084769976438ced5897f9b5d944dd840e8244e6f83e035c6dcb`。1-seed 双座位 smoke 健康：0 crash/schema/illegal/floor，action-change `0.03199`，fallback `0.4673`，p99 `0.351ms`，smoke SHA-256 `5f98c9072db190b10dee5d0737322908c7e0beb5078be769aabbf4af451b306d`。
+- **split**：calibration/ranking `23000-23005`；closed-loop train `23900-23915`；validation `23916-23931`；holdout `23932-23947`；EVAL `23948-23963`。前门未通过不得读取后 split。
+- **teacher/release**：复用现有 teacher/ranking hashes，不重跑 30 小时 teacher；production 默认 OFF；runner 要求用户选择 `--workers 1..16`、checkpoint、原子汇总和 ETA。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 

@@ -45,6 +45,7 @@ LAYER = {
     "src.agent.scheduler_turn": 4,
     "src.agent.routing": 4,
     "src.agent.market_planner": 4,
+    "src.agent.conservative_intent_policy": 4,
     "src.agent.planner_day": 3,
     "src.agent.archetypes": 3,
     "src.agent.opening_book": 3,
@@ -55,6 +56,8 @@ LAYER = {
     "src.agent.e6_consumer": 2,   # L3 opponent-flow consumer
     "src.agent.market_impact": 2,  # L2 shared-market price coordination
     "src.agent.meta_controller": 2,  # L4 tournament meta-control
+    "src.agent.interval_cvar_consumer": 2,
+    "src.agent.overlay_lookup": 2,
     "src.agent.state_parser": 1,
     "src.agent.contracts": 0,
     "src.agent.constants": 0,
@@ -64,6 +67,7 @@ LAYER = {
     "src.agent.degrade": 0,
     "src.agent.strategy": 0,  # takeover D-track feature-flag config primitive
     "src.agent.build_id": 0,
+    "src.agent.conservative_intent_artifact": 0,
     "src.agent.lib": 0,
     "src.agent": 0,  # package __init__ must stay inert
     "src": 0,

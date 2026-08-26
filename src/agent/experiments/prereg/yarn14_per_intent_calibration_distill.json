@@ -1,0 +1,36 @@
+{
+  "id": "YARN14-PER-INTENT-CALIBRATION-DISTILL-001",
+  "card": "CARD-YARN14-PER-INTENT-CALIBRATION-DISTILL",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "base_main_commit": "d1314efb1eba35af5a991535c7a30973193941d7",
+  "seat1_state_parser_fix_commit": "f5bb93734cccf837c6e1e4426d9009c6d8b5f5fe",
+  "source_failure": {"card": "YARN14-CALIBRATED-ENSEMBLE-DISTILL-001", "record_commit": "4b2bec8", "failure": "global 0.80 committee vote and q10 gate triggered 0/348 OOF rows"},
+  "hypothesis": "Intent-specific OOF calibration will retain only residual intents with stable positive advantage, avoiding both the global committee's zero-trigger collapse and the uncalibrated ensemble's 88 percent over-triggering.",
+  "single_design_dimension": "Per-intent calibration allowlist; grouped bagged CART, teacher targets, features, projection, control, and production OFF behavior remain fixed.",
+  "frozen_supervision": {
+    "ranking_dataset": "src/agent/experiments/results/intent_ranking_distill/ranking_train.json",
+    "ranking_dataset_sha256": "fd8da42a5d58f35a36fed0e8d40d68da15d84567618f3ba476b305f25d51346d",
+    "ranking_rows": 348,
+    "teacher_artifact_sha256": "4cde5519743c3e991d7d83727757fb7bbb4363b5d12ed93a1b7c0cef27bcd800",
+    "option_registry_sha256": "8d0921c3b5bf20db678e1f87a58554a82fcc1368999765174dceac9c31eeaa5b",
+    "teacher_generation": "Not required; reuse audited ranking supervision."
+  },
+  "model": {"kind": "grouped_bagged_cart_with_frozen_per_intent_allowlist", "estimators": 31, "bootstrap_unit": "seed cluster", "random_seed": 237001, "aggregation": "median predicted advantage", "selection": "registry-order top positive intent among calibrated allowlist"},
+  "calibration": {
+    "split": "leave-one-seed-cluster-out over 23000-23005; seats and day rows stay together",
+    "intent_precision_min": 0.60,
+    "intent_min_seed_clusters": 3,
+    "intent_positive_advantage_required": true,
+    "allowlist_frozen_before_closed_loop": true,
+    "no_posthoc": "No threshold, intent subset, feature, tree, or vote-rule changes after OOF. If allowlist is empty, reject before closed-loop train."
+  },
+  "splits": {"closed_loop_train": [23900,23901,23902,23903,23904,23905,23906,23907,23908,23909,23910,23911,23912,23913,23914,23915], "validation": [23916,23917,23918,23919,23920,23921,23922,23923,23924,23925,23926,23927,23928,23929,23930,23931], "holdout": [23932,23933,23934,23935,23936,23937,23938,23939,23940,23941,23942,23943,23944,23945,23946,23947], "eval_reserve": [23948,23949,23950,23951,23952,23953,23954,23955,23956,23957,23958,23959,23960,23961,23962,23963]},
+  "gates": {"closed_loop_train": "STRICTLY_BETTER: Wilson95 lower >0.5, mean margin >0, zero crash/status/schema/illegal/floor, action-change >=0.01, fallback <=0.95, p99 <=5ms", "validation": "same frozen artifact and gate", "holdout": "same frozen artifact and gate; no changes", "EVAL-01": "STRICTLY_BETTER vs production/incumbent and NON_WORSE vs repaired yarn14; then release/package/guard"},
+  "runner": {"workers": "user-selected --workers N in [1,16]", "jobs": "seed x seat with independent checkpoints", "write": "parent atomic final JSON", "telemetry": ["stage","seed","seat","elapsed","ETA","RSS"]},
+  "health": ["seat 0/1 candidate and control healthy", "zero crash/schema/illegal/floor", "missing step legal fallback", "OFF fixed-probe equivalence"],
+  "production_default": "OFF",
+  "holdout_policy": "sealed until validation passes",
+  "upload": "forbidden without explicit user approval"
+}
