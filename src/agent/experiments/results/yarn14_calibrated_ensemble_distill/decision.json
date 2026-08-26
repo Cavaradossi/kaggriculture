@@ -1,0 +1,35 @@
+{
+  "card": "YARN14-CALIBRATED-ENSEMBLE-DISTILL-001",
+  "decision": "DECIDED_REJECT_OFFLINE_CALIBRATION",
+  "decided_at": "2026-08-26",
+  "reason": "The frozen 0.80 committee agreement and q10-positive execution rule selected no intent on any grouped OOF row; no model was eligible for closed-loop train.",
+  "evidence": {
+    "artifact_path": "src/agent/experiments/results/yarn14_calibrated_ensemble_distill/student_artifact.json",
+    "artifact_sha256": "37c158baf6c1699a2bc4bf0810c5631088ccc3c8204577674c83539af0d2815a",
+    "prereg_sha256": "88622fd48c930282cd1d0247168e02b1bb059b7f1bf2142862e5ed588b70de03",
+    "ranking_sha256": "fd8da42a5d58f35a36fed0e8d40d68da15d84567618f3ba476b305f25d51346d",
+    "teacher_sha256": "4cde5519743c3e991d7d83727757fb7bbb4363b5d12ed93a1b7c0cef27bcd800",
+    "rows": 348,
+    "seed_clusters": [23000, 23001, 23002, 23003, 23004, 23005]
+  },
+  "metrics": {
+    "max_committee_vote_fraction": 0.7741935483870968,
+    "committee_vote_fraction_p50": 0.3225806451612903,
+    "committee_vote_fraction_p90": 0.5161290322580645,
+    "committee_q10_advantage_p50": -1116.5369674185463,
+    "positive_advantage_precision": 0.0,
+    "nonproduction_trigger_rate": 0.0,
+    "fallback_coverage": 1.0,
+    "mean_regret": 4592.0718390804595,
+    "p90_regret": 18451.300000000003
+  },
+  "unread_splits": {
+    "closed_loop_train": [23800, 23815],
+    "validation": [23816, 23831],
+    "holdout": [23832, 23847],
+    "eval_reserve": [23848, 23863]
+  },
+  "production_default": "OFF",
+  "release_authorized": false,
+  "upload_authorized": false
+}

@@ -29,7 +29,7 @@
 | 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设。TOP10 近窗同时存在「不砸肥」与「肥 1800–2900」两盆，说明共享市场仍可能有价值，但当前瓶颈是我方达不到那些产能/现金路径 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现；用 TOP10 切片「关闭市场线」 | `OPEN / PORTFOLIO_FROZEN` | 教师能在引擎里达到 dump 规模库存或证明该规模无 oracle gap 之前，不新开 MARKET/OPP 卡 |
 | 路径与调度 | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010 | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN` | 建立含障碍、rank、资源、deadline 的 engine-aligned 小任务图 oracle |
 | 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator；把线上 1s/6.5GiB 当作教师停止条件 | `OPEN / HIGHEST` | `unbounded-offline` 计划编译器 + 引擎反事实，目标打赢公开高分层的可执行对照；高分层只做 Observe 网格 |
-| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher gap 已成立；bagging/GBDT 降低部分 OOF regret，但未校准 consumer 约 88% 过度触发 | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏、把高分层当教师；继续堆未校准树容量 | `OPEN / HIGHEST` | `YARN14-CALIBRATED-ENSEMBLE-DISTILL-001` 冻结 seed-group committee agreement + lower-quantile 执行门 |
+| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher gap 已成立；bagging/GBDT 降低部分 OOF regret，但未校准 consumer 约 88% 过度触发；0.80 committee/q10 门又无任何触发 | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏、继续堆未校准树容量、过严共识门 | `OPEN / HIGHEST` | 下一张卡需预注册可解释的 per-intent calibration/abstention contract；不得事后调本卡阈值 |
 | 评测外部有效性 | `EVAL-01` | 双座位 cluster、Wilson、CVaR、封印 holdout；`55604954` 全窗口 19W/18L 显示败局主要是对手 SELL/现金更强，我方板面几乎相同 | 8 场 dump 便利样本、只留败局、弱锚点饱和、短期 public score、用 land2 day-6 签名冒充榜首 oracle | `OPEN / CROSS-CUTTING` | 高分层是剪枝/状态网格，不是蒸馏标签；不得用混合场 19/18 当强手层 Wilson |
 
 ## 3. 关键路线结论
@@ -84,13 +84,13 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**D1 teacher gap 已在独立复验卡通过；未校准 ensemble capacity 卡已在 grouped OOF 离线门拒绝。`CARD-YARN14-CALIBRATED-ENSEMBLE-DISTILL` 是当前唯一 `PLAN_READY` 卡，只改变 committee 不确定性门控。历史 publicScore 已过期，不参与本卡门禁。** EVAL-01 前禁止打包，用户批准前禁止上传。
+**D1 teacher gap 已在独立复验卡通过；未校准 ensemble capacity 卡和 0.80 committee calibration 卡均已在离线门拒绝。当前没有可执行卡，下一张必须从最新 `origin/main` 新建并解决 per-intent calibration/abstention。历史 publicScore 已过期，不参与内部门禁。** EVAL-01 前禁止打包，用户批准前禁止上传。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
 ### CARD-YARN14-CALIBRATED-ENSEMBLE-DISTILL Conservative grouped committee over repaired yarn14
 
-- **状态**：`PLAN_READY`。prereg `YARN14-CALIBRATED-ENSEMBLE-DISTILL-001`，SHA-256 `88622fd48c930282cd1d0247168e02b1bb059b7f1bf2142862e5ed588b70de03`；分支 `exp/win/yarn14-calibrated-ensemble`，base `origin/main@d1314ef`，包含 seat-1 parser 修复 `f5bb937`。
+- **状态**：`DECIDED_REJECT_OFFLINE_CALIBRATION`。prereg `YARN14-CALIBRATED-ENSEMBLE-DISTILL-001`，SHA-256 `88622fd48c930282cd1d0247168e02b1bb059b7f1bf2142862e5ed588b70de03`；分支 `exp/win/yarn14-calibrated-ensemble`，base `origin/main@d1314ef`；结果 artifact SHA-256 `37c158baf6c1699a2bc4bf0810c5631088ccc3c8204577674c83539af0d2815a`。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`。
 - **distance_to_upload**：`implementation_smoke -> offline_calibration -> closed_loop_train -> validation -> sealed_holdout -> EVAL-01 -> release -> package -> submission_guard`。
 - **Problem**：`DISTILL-01`、`EVAL-01`、`POLICY-01`。
@@ -98,6 +98,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **唯一变化**：固定 31-tree seed-group bagged CART；每棵树先投 production 或一个 top-positive intent。只有同一非-production intent 获至少 `0.80` 全体票且该 intent 的 estimator advantage `q10>0` 才执行，否则 repaired yarn14 continuation。阈值已在实现前冻结，禁止 OOF 后扫描。
 - **离线门**：ranking seeds `23000-23005` leave-one-cluster-out；precision `>=0.60`、trigger `[0.01,0.50]`、median/p90 regret 不劣于 continuation、unknown=0、artifact `<=16 MiB`。失败则不运行闭环 train。
 - **闭环 split**：train `23800-23815`；validation `23816-23831`；holdout `23832-23847`；EVAL reserve `23848-23863`。每个 seed 双座位为一个 cluster，前一门未过不得读取后一 split。
+- **结果**：OOF 最大 committee vote fraction `0.7742`，p50 `0.3226`、p90 `0.5161`；committee q10 advantage p50 `-1116.5`。因此 trigger rate `0`、fallback `1`、positive precision `0`，没有运行 `23800-23815`，validation/holdout/EVAL 全部未读。
 - **发布边界**：production 默认 OFF；runner 必须 `--workers 1..16`、独立 checkpoint、原子汇总和 ETA。EVAL-01 前禁止 release/package，上传始终需要用户明确批准。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier

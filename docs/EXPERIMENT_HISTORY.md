@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-08-26 YARN14-CALIBRATED-ENSEMBLE-DISTILL-001 rejected offline
+
+- Reused the frozen 31-tree seed-cluster bagged CART and preregistered a `0.80` same-intent committee vote plus positive q10 advantage execution contract.
+- Grouped OOF over 348 rows from seed clusters `23000-23005` reached maximum vote fraction `0.7742`; q10 advantage median was `-1116.5`. The frozen consumer therefore triggered on `0/348` rows, with fallback coverage `1.0` and positive precision `0.0`.
+- Decision: `DECIDED_REJECT_OFFLINE_CALIBRATION`; artifact SHA-256 `37c158baf6c1699a2bc4bf0810c5631088ccc3c8204577674c83539af0d2815a`. Closed-loop `23800-23815`, validation `23816-23831`, holdout `23832-23847`, and EVAL reserve `23848-23863` were not read.
+- Reusable conclusion: global committee agreement is too weak for a single all-intent gate, while uncalibrated positive prediction is too aggressive. A next card must pre-register per-intent calibration/abstention, not tune the global threshold after this result.
+
 > **读取方式**：接管时不要顺序通读本文；先读根目录 `AGENTS.md` 与 `RESEARCH.md`，再用实验 ID、commit、submission ID 或假设关键词搜索。当前代码/config 与归档冲突时，以可执行证据复核并在 `RESEARCH.md` 登记。
 >
 > **导航**：§15 是早期 P0/E0–E2 清单；§16.1–16.18 是机制漂移、cap2、路由和线上复盘；§16.19 是离线搜索与蒸馏战役；§16.20 是长窗口三象限复核。§17 保存从提交台账与 replay 治理迁入的旧报告/快照；§18 保存从 MODELING 迁入的日期型实验结果。
