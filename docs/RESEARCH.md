@@ -116,6 +116,18 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **交付**：本卡一个 campaign；Observe 产物必须先入库再授权下一阶段。
 - **禁止**：CART/GBDT 先于教师；opening_book 当教师；再拧 melon/yarn 后上传。
 
+### CARD-PHASE2-CONTEXTUAL-OPTION-STATE Observable contextual option contract
+
+- **状态**：`RUNNING / CONTRACT_ONLY`。本卡是 Phase 2 的第一条垂直切片，仅实现可观测状态规范化、可审计学生模型格式和 production fallback；不修改 `policy.py`、`strategy.json`，不打包、不上传。
+- **class**：`FOUNDATION`
+- **submission_capable**：`no`
+- **distance_to_upload**：`BLOCKED: engine-teacher labels -> independent student validation -> EVAL-01 -> release/package guard`
+- **Problem**：`VALUE-01`、`DISTILL-01`、`POLICY-01`。
+- **实现**：`tools/contextual_option_policy.py`；特征只来自己方私有状态、双方公开 farm 和共享 market；模型为带 schema/fingerprint 的 centroid ranker；无效状态、坏模型、未知 option 或低置信度一律回到 `production_continuation`。
+- **未解决问题**：D1 teacher gap 只证明离线完整计划可超过冻结压力输入；尚未证明这些计划可以由当前状态特征在线识别，也尚未完成对当前强手 league 的闭环泛化。
+- **本卡验收**：T0 契约测试通过；模型 JSON 可复现；不能读取对手私有库存；production 行为与配置字节不变。任何 teacher label、validation/holdout 或线上结论必须另开 `DISTILL`/`PRODUCTION_CANDIDATE` 卡。
+- **边界**：本卡初始合同实现早于卡片登记，明确标注为 contract-only，未运行结果性实验，不回填 prereg 或晋级授权。
+
 ### CARD-TOP-TIER-TEACHER Closed-loop top-skeleton teacher vs live 900-band
 
 - **状态**：`DECIDED_REJECT`（规格错误：把高分层骨架当教师；smoke 亦未过板面门）。分支 `exp/win/top-tier-teacher`，工作区 `.wt_top_tier_teacher`。不得续做、不得 validation/holdout、不得蒸馏、不得打包。

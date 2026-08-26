@@ -84,6 +84,11 @@ observation
 | `market_planner.py` | 配额、库存、订单槽 | ≤10 条订单 |
 | `safety_layer.py` | capability profile、资源 | 合法动作或确定性 fallback |
 
+Phase 2 的离线/学生垂直切片位于 `tools/contextual_option_policy.py`。它消费固定的
+`MacroState` 特征和带 fingerprint 的 centroid 模型；当前不从 `policy.py` 接线。未来
+若通过独立 `DISTILL-01` 与 `EVAL-01`，只允许作为事件触发的 macro intent 选择器接入，
+并保留 `production_continuation` 作为零号 option 和所有 OOD/预算失败的回退。
+
 - **双侧共享契约（MODELING §3.3 共享库存状态方程 / §3.6）**：账本对 wheat 与 fertilizer **必须**显式输出四个量而非单人曲线——`Q_buy_self` / `Q_buy_opp`（区间）/ `Q_sell_self` / `Q_sell_opp`（区间），以及由此生成的 **shared procurement cost path**（按可能的逐单位交错给出采购成本区间）。禁止用开局库存或单人采购曲线为整季买粮定价；自种 wheat 的影子价值须同时含"避免的当期采购成本"与"减少己方采购对后续共享价格路径的推高"。
 - **命名规范**：以 `planner_day` / `scheduler_turn` / `opponent_tracker` 为准；MODELING §7 的 `daily_planner` / `task_scheduler` / `opponent` 为同义别名，禁止双名并存。
 - **预算契约**：普通回合禁全量重算，仅 `parse + cached exec + Top-10 + safety`；日界增量更新；事件触发只标脏分区。越版本化安全阈值按固定序剥离：L3 deny → 对手区间细化 → 候选重评分 → 退化 L1/L2 cached；**最后才动 safety**。

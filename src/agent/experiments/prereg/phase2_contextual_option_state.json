@@ -1,0 +1,63 @@
+{
+  "id": "PHASE2-CONTEXTUAL-OPTION-STATE-001",
+  "card": "CARD-PHASE2-CONTEXTUAL-OPTION-STATE",
+  "class": "FOUNDATION",
+  "submission_capable": false,
+  "distance_to_upload": "BLOCKED: engine-teacher labels -> independent closed-loop student gate -> release verification",
+  "status": "RUNNING",
+  "implementation_scope": "observable MacroState extraction and deterministic centroid ranker only; no production hook",
+  "hypothesis": "A fixed feature contract using only online-observable state can represent contextual option choices without leaking opponent-private state, while invalid or out-of-distribution inputs safely select production_continuation.",
+  "inputs": [
+    "current engine observation",
+    "own private shed and own farm state",
+    "opponent public farm state",
+    "shared market inventory"
+  ],
+  "forbidden_inputs": [
+    "opponent private shed",
+    "replay action labels at runtime",
+    "future observations",
+    "network or filesystem access in the online policy"
+  ],
+  "outputs": [
+    "versioned MacroState feature vector",
+    "versioned centroid model with fingerprint",
+    "deterministic option ranking and production fallback"
+  ],
+  "options": [
+    "production_continuation",
+    "expand_land_engine_min_cash",
+    "fert_dump_pref",
+    "fert_withhold",
+    "product_dump_pref"
+  ],
+  "data_splits": {
+    "teacher_train": "required for fitting; rows must be explicitly split=train",
+    "validation": "sealed until a later DISTILL card",
+    "holdout": "sealed until EVAL-01"
+  },
+  "metrics": [
+    "feature schema validity",
+    "model fingerprint validity",
+    "deterministic ranking",
+    "fallback correctness",
+    "closed-loop paired game-margin delta (future card only)"
+  ],
+  "gates": {
+    "current": ["T0 contract tests", "no production import or flag change"],
+    "future": ["teacher oracle gap", "student validation ranking", "EVAL-01 paired W/D/L", "online budget", "release package"]
+  },
+  "budget": {
+    "offline": "unbounded-offline teacher only after a separate preregistration",
+    "online_student": "deterministic O(number_of_options * number_of_features)",
+    "production": "unchanged and not enabled by this card"
+  },
+  "stop_conditions": [
+    "feature leakage",
+    "schema or fingerprint mismatch",
+    "non-finite model values",
+    "fallback not production_continuation",
+    "any production behavior change"
+  ],
+  "provenance_note": "The initial contract-only implementation was created before this card was recorded; no outcome-bearing run or promotion claim is backfilled."
+}
