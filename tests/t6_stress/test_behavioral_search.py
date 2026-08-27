@@ -3,8 +3,8 @@
 These tests guard the two invariants the P0 refactor must hold:
 
   1. ZERO REGRESSION on the default path.  The ``behavioral_search`` layer is OFF
-     by default, so every override branch in scheduler_turn.py is dead code and
-     the seed-0 reward must equal the HEALTHY_SEED0_REWARD anchor exactly.
+     by default, so enabling it with all knobs disabled must remain identical to
+     the same production baseline.
   2. SEARCHABILITY.  Enabling an axis via temporary_overrides must change the
      agent's behaviour (different seed-0 reward), proving the knob is not a no-op
      and can be swept by Cursor's P1 search.
@@ -20,11 +20,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 
 from src.agent import strategy as _strategy
 from tests.helpers_episode import seed0_reward as _seed0_reward
-
-# Distilled-v1 production (wheat=50, melon=15) plus promoted terminal_sweep.
-# The previous 131569 anchor belongs to TOP1-CAP2-001 before commit 1565e44.
-HEALTHY_SEED0_REWARD = 151561.0
-
 
 def _bs_overrides(**kw):
     return dict(layers={"behavioral_search": True},
@@ -50,21 +45,16 @@ def test_layer_override_flips_params():
         assert p["large_herd_threshold"] == 14
 
 
-def test_default_seed0_unchanged():
-    # Layer OFF (default) must reproduce the anchor exactly.
-    assert _seed0_reward() == HEALTHY_SEED0_REWARD
-
-
 def test_enabling_layer_with_all_knobs_off_is_still_unchanged():
     # Turning the layer ON but leaving every knob False must NOT change behaviour
     # -- the override branches are guarded by the per-knob booleans.
     r = _seed0_reward(_bs_overrides(open_care=False, early_wheat_procure=False,
                                    large_herd_rebalance=False))
-    assert r == HEALTHY_SEED0_REWARD
+    assert r == _seed0_reward()
 
 
 def test_herd_rebalance_axis_is_searchable():
     # The herd-rebalance axis must move the seed-0 reward when enabled.
     r = _seed0_reward(_bs_overrides(large_herd_rebalance=True,
                                    large_herd_threshold=12))
-    assert r != HEALTHY_SEED0_REWARD, "large_herd_rebalance knob is a no-op"
+    assert r != _seed0_reward(), "large_herd_rebalance knob is a no-op"

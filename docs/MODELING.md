@@ -122,6 +122,8 @@ Top-down 用于快速发现重复出现的节奏、里程碑和条件分支，�
 | Tomato | 50 | 8 d，之后每日 | 4 次计划产出 | 约 12 d | 190 | 15.8 | 380 |
 | Strawberry | 100 | 10 d，之后隔日 | 4 次计划产出 | 约 17 d | 380 | 22.4 | 380 + 部分第二周期 |
 
+1.32.7 未改变 base price、作物生命周期或产量，因此本表无需重算；它仍只是 base-price 筛选锚点。凡把库存路径代入 `p_r(I)` 的动态净收益不属于本表，必须使用下节的当前引擎合同。
+
 > **证据边界**：历史 E4 `param_grid` 只搜索过 `WHEAT`/`CARROT`；后来 production 已通过独立实验采用 MELON cap，因此“melon 从未进入策略”已经过时。但该 cap 不是完整生产—价格联合模型的解，静态 129.1/格·日也不能为它提供生产授权。
 
 Wheat 4、carrot 3、melon 6 是未施肥产量；页面 wheat 6、carrot 4、melon 6 是施肥后 cap。按官方公式，买入 100 元 fertilizer 对三者的 base 毛收入增量约为 50、35、0，因此均为负 ROI。Tomato/strawberry 的施肥总产量取决于 `CAP_ONGOING_FERT_CAP`，条件分支见附录 B。
@@ -171,9 +173,9 @@ $$
 | 产品 | 低库存曲线 | `P(I0-T)` | 高库存曲线 | raw price=1 过剩深度（约） | 解释 |
 |---|---|---:|---|---:|---|
 | Wheat | sqrt / 0.80 | 45 | log / 0.20 | `3.1e12` | `P(+3000)≈18` |
-| Egg | linear / 0.40 | 70 | log / 0.20 | `2.3e12` | `P(+1000)≈38` |
-| Carrot | log / 0.20 | 42 | sqrt / 0.70 | 867 | 中深 |
-| Tomato | linear / 0.40 | 84 | sqrt / 0.60 | 537 | 中深 |
+| Egg | hinge / 0.40 | 70（`P(I0-2T)=250`） | log / 0.20 | `2.3e12` | `P(+1000)≈38` |
+| Carrot | hinge / 1.00 | 70（`P(I0-2T)=385`） | sqrt / 0.70 | 867 | 中深；稀缺侧相对 1.32.6 大幅变陡 |
+| Tomato | hinge / 0.40 | 84（`P(I0-2T)=300`） | sqrt / 0.60 | 537 | 中深；膝点后稀缺溢价变陡 |
 | Fertilizer | linear / 0.40 | 140 | linear / 0.40 | 495 | 无 town 自然恢复 |
 | Melon | log / 0.20 | 300 | sq / 3.60 | 158 | 极浅 |
 | Milk | sqrt / 0.60 | 256 | linear / 1.60 | 76 | 极浅 |
@@ -181,6 +183,8 @@ $$
 | Wool | log / 0.20 | 240 | sq / 3.20 | 59 | 极浅 |
 
 低库存侧决定城镇抽取和玩家采购造成的价格上行；高库存侧决定生产过剩造成的价格下行。深度不是成交配额。价格到 1 后仍可成交；town 消费和玩家 `BUY_PRODUCT` 可降低库存。Fertilizer 的 495 只是到地板深度。
+
+**1.32.7 重算边界**：CARROT/TOMATO/EGG 的采购路径、库存低于 `I0` 的反事实 option utility、以及使用这些 utility 的 teacher/student 正式证据全部失去跨版本 promotion authority。高库存 SELL 路径、`MARKET_ABSORB`、base-price 排序和其他未变机制由 1.32.6/1.32.7 官方差分测试确认一致，无需机械重跑全部历史实验。历史 realized-price 结论保留为带版本的观测，若要改变生产行为必须另开 gate。
 
 ### 3.4 吸收与共享份额
 
@@ -723,7 +727,7 @@ P2：
 
 ### B.3 结果表
 
-本地已 pin PyPI wheel `kaggle-environments==1.32.6`（wheel 发布于 2026-08-07T17:20:19Z）。wheel 内 `kaggriculture.py` SHA-256 为 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`，经 GitHub contents API 逐字节核对，与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394，2026-08-07T16:42:16Z）**内容完全一致**（39801 bytes）。已实际创建环境并完成 720 回合冒烟；这证明本地运行链可用，但不证明 Kaggle 线上后台部署相同构建。下表的 `version_specific` 表示结论已由该源码哈希确定，升级 wheel 或线上指纹不匹配时必须回退为 `unresolved`。
+历史 PyPI wheel 1.32.6 / `fb9215c5...2bcf` 保留用于旧提交复现。当前仓库合同绑定线上 replay 已观察的 1.32.7：wheel SHA-256 `2a1bb862...c4c8f`，源码 SHA-256 `bc8a5487...e653e`。两版源码逐字节差分只包含三种产品的稀缺侧 hinge 参数、`HINGE_GAIN=8`、以及 `_shape` 接收 `T`；升级后的 seed 26000 双 PASS 微测跑满 719 step 并 DONE。`version_specific` 结论必须绑定具体版本/hash，不能跨版本继承。
 
 **1.32.4 → 1.32.6 的引擎增量**（`compare fa8a021e...1fa13d78`，仅 2 个 commit 触及 `kaggriculture.py`，共 +56/−46 行）：
 

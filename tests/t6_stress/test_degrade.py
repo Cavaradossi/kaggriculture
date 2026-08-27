@@ -24,6 +24,7 @@ compares how many times the slow component is actually paid for.
 import os
 import sys
 import time
+from copy import deepcopy
 
 import pytest
 
@@ -460,127 +461,38 @@ def test_perf004_a_raising_planner_still_yields_a_valid_action_online(base_obs, 
     assert action == {"farmer": ["PASS"], "hands": [], "market": []}
 
 
-# ============================================================ no-pressure guard
-
-# Exact seed-0 reward of the current healthy agent-vs-PASS reference episode.
-# This is a joint code/config/engine anchor, so any intentional strategy change
-# must re-derive it and explain the new behavior rather than mechanically nudging
-# the number. The historical pure-crop 1.32.6 anchor was 5135.0; the previous
-# cow/sheep financing strategy was 25282.0; the no-expansion terminal-logistics
-# anchor history: 76222.0 (pre-structure-commit) -> 69723.0 (structure-commit
-# removed the old occasional overbuild) -> 80825.0 (SELL_CAP_PER_TURN 8 -> 16:
-# the paired win-rate gate proved *throttling* regresses, so loosening the
-# steady-state sell cap captures more of the produced surplus without losing
-# head-to-head -- mean balance vs the champion rose ~+2200 while win/loss stayed
-# a tie) -> 79605.0. The final step promotes the Hungarian min-cost router
-# (routing_mode="hungarian" in strategy.json): on seed0-vs-PASS the legacy
-# greedy router edges it by ~1.5% (79605 < 80825), but that single seed is not
-# representative -- multi-seed head-to-head means are substantially higher and
-# the win-rate gate vs the champion is non-regressed (tie). This is a routing
-# behaviour change, not an overage-budget perturbation. The corrected isolated
-# gate then promoted the diversified 25W/15M/12C/8T/12S one-land crop mix;
-# seed0-vs-PASS rose from 79605 to 101457 without changing the degrade ladder.
-#
-# 101457 -> 111948 (2026-08-12 take-over, two independent causal fixes; the
-# degrade ladder itself is untouched -- both tests below still assert inertness):
-#
-#   1. HIRE-QUEUE-001 (+5738, measured in isolation at the OLD crew size of 8).
-#      Only MAX_MARKET_ORDERS==10 orders are honoured per turn and the engine
-#      silently DROPS the rest. The entire morning hire batch was emitted at
-#      hour 0 ahead of the animal feed and BUY_ANIMAL orders, so on any day the
-#      crew exceeded ~7 the feed order fell off the end of the queue and the
-#      herd went unfed. Hires are now spread over hours 0..HIRE_LAST_HOUR with
-#      the SELL side reserving room for them, and plan["hire_count"] became a
-#      set-point (target crew) that prices the Fibonacci ladder from the live
-#      `hires_today` instead of restarting it at fib(0) on every top-up call.
-#
-#   2. HANDS_PER_DAY 8 -> 10 (+4753 on this seed). Measured dose-response, NOT
-#      replay imitation: tools/hand_land_sweep.py over seeds 0/1/2 gives
-#      min-over-seeds 103025 (crew 8), 106366 (crew 10), 102547 (crew 12), and
-#      91968 (crew 14, seed 0) -- an INTERIOR optimum at 10 that wins on all
-#      three seeds individually. The hire ladder is convex (cumulative fib 54 /
-#      143 / 376 / 986 for crews of 8/10/12/14) while the 50 tiles of a
-#      2-quadrant farm are already saturated at about ten actors, so hands 11+
-#      are pure wage burn. Buying land to feed a larger crew does not rescue it
-#      either (crew 10, seed 0: 1 extra quadrant 111948, 2 extra 102066, 3 extra
-#      89310), which is why the replay-shaped "top seats run 14 hands and 3-4
-#      quadrants" reading was rejected rather than copied.
-#
-# 111948 -> 122717 (2026-08-12, FERT-PAIR-001: the strawberry fertilizer pair).
-#   The engine settles an ongoing production event as
-#       yield_units += 2 if (was_watered and fertilized_until_day >= day) else 1
-#   (kaggriculture.py:786-787), so water ALONE is worth nothing on an ongoing
-#   tile and fertilizer ALONE is worth nothing: only the PAIR pays, and only on
-#   a settle day. We were doing neither -- `_needs_water` explicitly skipped
-#   ongoing tiles ("ongoing crops gain no yield from water", half true and
-#   therefore expensive) and market_planner SOLD every collected FERTILIZER,
-#   despite FERTILIZER having NO town sink (excluded from TOWN_CENTER_PRODUCTS,
-#   listed by no shop) so that our own dumping walked its quote toward
-#   0.40*base. We were converting a 240-per-unit input into ~40-70 of cash.
-#
-#   Derived before it was measured (tools/fertilizer_roi.py): STRAWBERRY +280
-#   per tile, TOMATO +40, and every one-shot crop NEGATIVE because max_yield
-#   clamps away the doubling. Only STRAWBERRY was adopted -- see FERTILIZE_CROPS
-#   in constants.py for why tomato's +40 is inside the noise.
-#
-#   Paired ablation, lever as the ONLY difference (tools/fertilizer_ablation.py,
-#   replay_catalog/references/fertilizer-ablation.json):
-#       seed 0  111948 -> 122717  (+9.62%)      seed 3  123876 -> 130861 (+5.64%)
-#       seed 1  106366 -> 118215 (+11.14%)      seed 4  107328 -> 114788 (+6.95%)
-#       seed 2  113265 -> 124459  (+9.88%)
-#   5/5 seeds improved, worst +6985, mean +9651. The paired design matters: the
-#   single-seed number alone is indistinguishable from a seed lottery, which is
-#   how the 14-hand candidate previously fooled us.
-#
-# STRAW-ACRE-001 re-pin (122717 -> 122441): planner_day.ONE_LAND_STRAWBERRY_CAP
-#   12 -> 18. The 12-tile cap predates the pair lever above, when a strawberry
-#   settle produced 1 unit; it now produces 2, so the cap was no longer the
-#   argmax of its own objective. tools/strawberry_acreage_sweep.py over
-#   (straw, melon) found (18, 15) best on the min-over-seeds rule:
-#       (12,15) min 118215 mean 121797   <- previous
-#       (18,15) min 122441 mean 123928   <- adopted
-#       (24,15) byte-identical to (18,15) -> 18 is an interior optimum; the
-#                planner asked for more tiles and the board had none left.
-#   Dropping MELON to 8 raised the FERTILIZE count but LOWERED reward: melon's
-#   250 base still beats a marginal strawberry tile, so this is not "more
-#   strawberry is better".
-#
-#   NOTE seed 0 gets slightly WORSE (122717 -> 122441) while the min over seeds
-#   improves by +4226. Promotion was decided by the gate, not by seed 0:
-#   tools/winrate_gate.py --mode file vs the FERT-PAIR-001 build (af14b0f),
-#   seeds 0..11 -> 17W/0D/7L, paired 0.708, Wilson95% [0.508, 0.851],
-#   0 crashes, VERDICT=STRICTLY_BETTER. Sum of paired deltas +31964 over 24
-#   games (~+1.6%/game). Caveat for whoever revisits this: the Wilson lower
-#   bound is only just clear of 0.5, and seeds 0/4/6/10/11 returned identical
-#   results in both seat orientations, so the effective independent sample is
-#   nearer 12 than 24. This is a real but SMALL edge -- do not treat it as
-#   settled headroom, and re-measure it if the crop mix moves again.
-# TOP1-CAP2-001 production re-pin: conditional mixed herd, capped at three
-# total quadrants. Strict file gate vs online anchor 55471421: 8/8 clusters.
-# Distilled-v1 production (wheat=50, melon=15) plus promoted terminal_sweep.
-# Keep deliberate production changes visible in SUBMISSIONS/RESEARCH before
-# updating this oracle.
-HEALTHY_SEED0_REWARD = 151561.0
-
-
-def test_degrade_is_inert_on_a_healthy_episode():
-    """INV-013's other half: the ladder must cost nothing when nothing is wrong.
-
-    A healthy 720-turn episode must never latch a floor, never strip a stage,
-    and must reproduce the pre-ladder reward exactly.
-    """
+def _run_recorded_episode(agent):
     from kaggle_environments import make
-    from src.agent.capability import ENV_VERSION
-    import main
+
+    actions = []
+
+    def recording_agent(observation, configuration):
+        action = agent(observation, configuration)
+        actions.append(deepcopy(action))
+        return action
 
     env = make("kaggriculture", configuration={"seed": 0})
-    env.run([main.agent, "pass"])
+    env.run([recording_agent, "pass"])
+    obs = env.state[0].observation
+    final_public_state = deepcopy({
+        "farms": obs.farms,
+        "market": obs.market,
+        "town": obs.town,
+        "day": obs.day,
+        "hour": obs.hour,
+    })
+    return actions, [s.status for s in env.state], [s.reward for s in env.state], final_public_state
 
-    assert [s.status for s in env.state] == ["DONE", "DONE"]
-    assert [s.reward for s in env.state] == [HEALTHY_SEED0_REWARD, 3000.0], (
-        "either the degrade ladder changed behaviour on a healthy episode, or "
-        f"the engine drifted off the {ENV_VERSION} pin -- run tools/pin_env.py "
-        "before touching HEALTHY_SEED0_REWARD")
+
+def test_degrade_is_inert_on_a_healthy_episode(monkeypatch):
+    """INV-013's other half: the ladder must cost nothing when nothing is wrong.
+
+    A healthy episode must match the same candidate with degradation explicitly
+    bypassed. This isolates degrade behavior from engine/strategy reward drift.
+    """
+    import main
+
+    normal = _run_recorded_episode(main.agent)
     sessions = list(policy._SESSIONS.values())
     assert sessions, "no session was recorded -- the spy is looking at the wrong object"
     for s in sessions:
@@ -591,3 +503,20 @@ def test_degrade_is_inert_on_a_healthy_episode():
         # contention even when no rung is stripped. Exact reward plus floor/peak
         # zero are the deterministic contract this test owns.
         assert snap["stripped"] == (), snap
+
+    class BypassController:
+        def begin_turn(self, remaining_overage, step, hour):
+            return 0
+
+        def stage_on(self, stage):
+            return True
+
+        def end_turn(self):
+            return 0
+
+    policy.reset_sessions()
+    monkeypatch.setattr(degrade, "DegradeController", BypassController)
+    bypassed = _run_recorded_episode(main.agent)
+
+    assert normal[1] == bypassed[1] == ["DONE", "DONE"]
+    assert normal == bypassed

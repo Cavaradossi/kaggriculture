@@ -4,7 +4,7 @@
 > 调研日期：2026-08-04（Asia/Shanghai）；机制刷新复核：2026-08-06；页面信息复核：2026-08-10
 > 赛事主页：<https://www.kaggle.com/competitions/kaggriculture>  
 > 文档定位：供后续 coding agent 快速建立完整赛事上下文。本文优先记录官方页面与 Kaggle Staff 信息；社区发现会明确标为“待实测”。
-> 本轮正式本地基线：PyPI `kaggle-environments==1.32.6`；wheel 内 `kaggriculture.py` SHA-256 为 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`。该内容与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394，2026-08-07 16:42 UTC）逐字节一致。已用该 wheel 创建环境并完成双 `PASS` 720 回合冒烟；线上后台是否部署同一构建仍须由 replay/提交产物确认。
+> 当前机制基线：线上 replay 已观察 `module_version=1.32.7`；审计 wheel SHA-256 `2a1bb862ad2d6463080f80f6a766f46d94b53fd57168cfeddb9857fc3dbc4c8f`，其中 `kaggriculture.py` SHA-256 `bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e`。历史 1.32.6 / `fb9215c5...2bcf` 只用于旧证据复现，不能授权当前 promotion。
 
 ## 1. 一页结论
 
@@ -172,6 +172,8 @@ agent 返回一个字典，典型形式：
 ### 5.2 市场动作
 
 每回合最多处理 `maxMarketOrdersPerTurn=10` 个订单，超出部分静默丢弃。订单按列表顺序处理；双方订单逐单位并发推进：若双方首单都是 `SELL CARROT 10`，官方 environment先按当前价格各成交 1 个、市场库存增加 2，再重新定价并继续。订单顺序和对手订单因此都会影响结果。
+
+1.32.7 只改变已审计源码中的稀缺侧价格：CARROT、TOMATO、EGG 在库存低于 `I0` 时使用 gain=8 的 hinge。关键锚点（1.32.6 -> 1.32.7）为 CARROT `P(I0-T): 42->70`、`P(I0-2T): 45->385`，TOMATO `P(I0-2T): 108->300`，EGG `P(I0-2T): 90->250`。所有高库存销售侧曲线逐项未变。
 
 - `BUY_SEED <crop> <n>`：买种子；
 - `BUY_ANIMAL <animal> <n>`：逐单位买入 shed，shed 已满时订单停止；之后仍需搬运并放置；
@@ -429,7 +431,8 @@ kaggle competitions topics list kaggriculture --format json
 ### 14.1 本地环境
 
 ```bash
-pip install -U kaggle-environments
+python tools/bootstrap_env.py
+./.venv/bin/python tools/verify_engine.py --expect current
 ```
 
 当前官方 agent 规范支持三种 Kaggle CLI 鉴权方式：将 API token 保存到 `~/.kaggle/access_token`（Unix 下可执行 `chmod 600 ~/.kaggle/access_token`）、运行 `kaggle auth login`，或设置 `KAGGLE_API_TOKEN` 环境变量。Windows 不使用 `chmod`，应采用等价的用户私有文件权限；token 不得写入日志、提交包或公开 notebook。可用 `kaggle competitions pages kaggriculture --content` 拉取竞赛页面正文，具体命令以当前 CLI 版本的 `--help` 为准。

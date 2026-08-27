@@ -1,6 +1,6 @@
 # Kaggriculture 测试与 Corner-Case 目录
 
-> 适用基线：`kaggle-environments==1.32.6`；`kaggriculture.py` SHA-256 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`（与 upstream commit `1fa13d78` 逐字节一致）。
+> 当前基线：`kaggle-environments==1.32.7`；`kaggriculture.py` SHA-256 `bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e`。1.32.6 / `fb9215c5...2bcf` 只在显式历史环境中复现旧证据；当前测试 fail-closed 拒绝错版本。
 > 职责：本文是详细测试目录；`BLUEPRINT.md` T0–T6 定义验收层级，`COMPETITION_OVERVIEW.md` 定义机制事实，`MODELING.md` 定义模型不变量。
 >
 > 证据标注约定（遵循 §1.2 三种证据分离）：
@@ -77,7 +77,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 | `INV-010` | 终局价值只计剩余回合内可完成 `HARVEST→背包→shed→SELL` 的数量。 | 【证据: implemented `src/agent/scheduler_turn.py::_terminal_action` + `tests/t4_e2e/test_terminal.py` END-001/006 cases】 |
 | `INV-011` | 任意市场前缀模拟与 pin 后官方 environment在 money/inventory/price/shed 上一致。 | 【证据: implemented `tests/t2_ledger/test_official_differential.py`（9 产品曲线、BUY/SELL 方向）+ `test_timeline.py`（买后报价、town 顺序、双方同价锁步）】 |
 | `INV-012` | 固定 seed、构建和玩家编号时输出可复现；交换玩家编号不产生 schema/Error 差异。 | 【证据: source:kaggriculture.py:847-849,865-868（同 seed 稳定 RNG 可复现）+ design】 |
-| `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: implemented 前半句 `tests/t6_stress/test_perf.py::test_perf002_normal_turns_do_not_recompute_the_grid`（`param_grid` 每局重建计数 = 1）；后半句 `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`（剥离前缀 + safety 恒开 + 健康 seed0 reward 69,723，阶梯无压力时零副作用）】 |
+| `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: implemented 前半句 `tests/t6_stress/test_perf.py::test_perf002_normal_turns_do_not_recompute_the_grid`（`param_grid` 每局重建计数 = 1）；后半句 `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`（剥离前缀 + safety 恒开 + 同一候选 normal-vs-bypass 的完整 action trace/reward/final-state 差分，避免把 degrade 正确性与策略收益指纹混为一谈）】 |
 | `INV-014` | 非有限数、负数量、越界索引和未知枚举不得进入最终 action。 | 【证据: implemented `tests/t0_contract/test_schema.py::test_inv001_rejects_non_finite_counts_without_raising` + `test_inv014_*`，含 op-specific item enum 清洗】 |
 | `INV-015` | 任意完整 episode 最终状态不是 `ERROR`/`INVALID`，且无未记录 fallback 风暴。 | 【证据: implemented `tests/t4_e2e/test_e2e.py::test_e2e_full_run`（720 turn DONE/DONE、非 false-green）+ `tests/t6_stress/test_degrade.py::test_degrade_is_inert_on_a_healthy_episode`（健康 episode degrade snapshot 无 stripped/floor/peak）+ `test_perf004_episode_survives_a_slow_planner_without_error` / `test_perf004_a_raising_planner_still_yields_a_valid_action_online`（慢/异常 planner 仍 DONE 或 ONLINE PASS fallback）】 |
 
@@ -186,6 +186,8 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 | `MKT-014` | HIRE 边际成本、余额刚好不足、日内 hires_today | Fibonacci 成本与失败前缀一致；日终重置计数。 | 【证据: source:kaggriculture.py:675-685（`_hire_cost=mult*fib(n)`）；859（日终 `hires_today=0`）】 |
 | `MKT-015` | BUY_LAND 余额边界及超过全部象限 | 按 NE→SW→SE；无钱或全解锁时 no-op。 | 【证据: source:kaggriculture.py:83-84,689-702（`LAND_ORDER=["NE","SW","SE"]`；`LAND_PRICES`；`n_unlocked_extra>=len(LAND_ORDER)`→no-op）】 |
 | `MKT-016` | 同回合 HIRE/BUY_LAND 与其它订单的位置交换 | 原子订单按订单索引处理，现金路径随顺序改变。 | 【证据: source:kaggriculture.py:548-558（HIRE/BUY_LAND 先于 per-unit lockstep，按 `player_id` 顺序）】 |
+| `MKT-017` | 1.32.7 CARROT/TOMATO/EGG 稀缺侧 `I0-T` / `I0-2T` | 仓库 price oracle 与官方 hinge 完全一致；锚点分别为 CARROT 70/385、TOMATO 84/300、EGG 70/250。 | 【证据: implemented `tests/t2_ledger/test_official_differential.py::test_1327_hinge_price_anchors`】 |
+| `MKT-018` | 1.32.6 -> 1.32.7 所有产品高库存侧 `I0+T` / `I0+2T` | 两版官方解释器逐项相同；仓库 price oracle 固定这些不变锚点，防止升级误伤 sell-side ledger。 | 【证据: implemented `tests/t2_ledger/test_official_differential.py::test_excess_supply_price_anchors_remain_unchanged_from_1326`】 |
 
 ### 5.5 Town、日界和随机性
 
@@ -258,6 +260,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 | `PERF-002` | 普通/日界/事件触发回合 | 分别记录 p50/p95/p99/max；普通回合无全量重算。 | 【证据: implemented `tests/t6_stress/test_perf.py` + `tools/perf_baseline.py`；2026-08-11 normal p99 0.00137s / day_boundary p99 0.00048s；`param_grid` 每局重建计数 = 1】 |
 | `PERF-003` | overage 60/阈值/0 | 按固定顺序降级，safety 永不被关闭。 | 【证据: implemented `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`。剥离集恒为固定序列的**前缀**（`stripped_stages` 断言），故「跳序剥离」在结构上不可能；`safety` 不是 rung，`enabled(SAFETY, *)` 恒 True。档位表实测：overage 60→L0、10（阈值）→L1、5→L2、2.5→L3、0→L4；断言打在 `decide`/`build_market_orders`/`_track_opponent`/`sanitize` 四个**真实调用点**上而非控制器自述。L3 deny 标记 `implemented=False`（E7 未落地，不虚报保护）】 |
 | `PERF-004` | 人工注入慢 ledger/planner | 超时返回 cache/PASS，episode 不 Error。 | 【证据: implemented `tests/t6_stress/test_degrade.py`。差分实验注入 360ms planner（超过冻结 normal 300ms）；对照组预算抬至 999s，处理组必须显著减少慢调用并保留再探测；整局 status `DONE/DONE`、reward 非 None】 |
+| `PERF-005` | 当前 production 配置 + 当前 engine pin | seed-0 固定行为指纹只作为 release-only production canary；不得代替 degrade、OFF-path 或候选机制测试。 | 【证据: implemented `tests/t6_stress/test_production_fingerprint.py`；1.32.7 当前锚点 151593】 |
 | `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `tools/package.py`；2026-08-11 本轮为 74.3 KiB / 49 members】 |
 | `PKG-002` | 禁网络、只读 cwd、无项目环境变量 | 720 回合可运行且零写盘。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（socket 打桩为抛异常 + 清空 env + 前后文件快照比对）】 |
 | `PKG-003` | 仅提交白名单依赖 | 无本地 `.venv`、绝对路径或隐式 site-packages 依赖。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（`-S` 无 site 冒烟 + 绝对路径扫描）。扫描口径为**真实机器绝对路径**：裸 `.venv` 子串会误伤 `build_id.py` 中的相对 walk 过滤器】 |

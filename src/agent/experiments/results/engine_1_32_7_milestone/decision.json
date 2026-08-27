@@ -1,0 +1,56 @@
+{
+  "experiment_id": "ENGINE-1.32.7-MILESTONE-001",
+  "card": "CARD-ENGINE-1.32.7-MILESTONE",
+  "class": "FOUNDATION",
+  "decision": "DECIDED_ACCEPT_FOUNDATION",
+  "decided_at": "2026-08-27",
+  "base_main_commit": "88f6c847481a5ff7460168dd0d0a856acab8da0d",
+  "prereg_commit": "86b3855",
+  "implementation_commit": "d604e93",
+  "engine": {
+    "current_package": "kaggle-environments==1.32.7",
+    "wheel_sha256": "2a1bb862ad2d6463080f80f6a766f46d94b53fd57168cfeddb9857fc3dbc4c8f",
+    "source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+    "historical_package": "kaggle-environments==1.32.6",
+    "historical_source_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "mechanism_delta": {
+    "changed": [
+      "CARROT scarcity-side price curve",
+      "TOMATO scarcity-side price curve",
+      "EGG scarcity-side price curve"
+    ],
+    "unchanged": "all audited excess-supply price anchors and all non-price source behavior",
+    "recalculation_required": "CARROT/TOMATO/EGG scarcity procurement paths, counterfactual option utility, and price-sensitive teacher/student promotion evidence",
+    "historical_only": "1.32.6 price-sensitive evidence remains reproducible but cannot authorize current promotion"
+  },
+  "verification": {
+    "focused": "76 passed, 14 deselected",
+    "default_pytest": "562 passed, 65 deselected",
+    "release_pytest": "39 passed, 588 deselected",
+    "boundary_scan": "OK",
+    "smoke720": {
+      "status": ["DONE", "DONE"],
+      "reward": [151593.0, 3000.0],
+      "candidate_non_empty_actions": 719
+    },
+    "mirrored_seed_26000": {
+      "candidate_seat0_reward": 93634.0,
+      "candidate_seat1_reward": 93634.0,
+      "status_both_runs": ["DONE", "DONE"]
+    },
+    "package": {
+      "status": "PACKAGE OK",
+      "canonical_sha256_before_record_commit": "fee700391eb5eb7064f3f898ec2c6a0404563f91c5fe56ced42619e6d3dc5525"
+    }
+  },
+  "test_governance": {
+    "degrade": "same-candidate normal-versus-bypass differential compares complete action trace, rewards/status, and final public state",
+    "production_fingerprint": "separate release-only canary pinned to the current 1.32.7 production configuration",
+    "historical_experiment_layers": "OFF/no-op and searchability tests use same-seed relative baselines rather than copied engine-dependent reward constants"
+  },
+  "production_strategy_flags_changed": false,
+  "submission_capable": false,
+  "upload": false,
+  "next_card": "CARD-ON-POLICY-RESIDUAL-DISTILL"
+}

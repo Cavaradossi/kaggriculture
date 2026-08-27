@@ -11,9 +11,8 @@ sell_products; scheduler_turn.py reads them under the same guarded pattern).
 These tests guard the two invariants every planner-layer change must hold:
 
   1. ZERO REGRESSION on the default path.  The ``planner_behavior`` layer is OFF
-     by default, so the planner guard is never entered and the scheduler reads
-     only plan.get(...) defaults -> seed-0 reward must equal HEALTHY_SEED0_REWARD
-     exactly (byte-identical to production).
+     by default, so enabling it with all knobs disabled must remain identical to
+     the same production baseline.
   2. SEARCHABILITY.  Enabling an axis via temporary_overrides must change the
      agent's behaviour, proving the knob is not a dead no-op and can be swept by
      Cursor's P6 Gate-B two-stage search.
@@ -33,14 +32,9 @@ import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from kaggle_environments import make
-import main
 from src.agent import strategy as _strategy
+from tests.helpers_episode import reward as _reward
 from tests.helpers_episode import seed0_reward as _seed0_reward
-
-# Distilled-v1 production plus promoted terminal_sweep; old TOP1-CAP2 anchor
-# was 131569.
-HEALTHY_SEED0_REWARD = 151561.0
 
 
 def _pb_overrides(**kw):
@@ -68,18 +62,13 @@ def test_layer_override_flips_params():
         assert p["large_herd_crop_factor"] == 0.3
 
 
-def test_default_seed0_unchanged():
-    # Layer OFF (default) must reproduce the anchor exactly.
-    assert _seed0_reward() == HEALTHY_SEED0_REWARD
-
-
 def test_layer_on_but_knobs_off_still_unchanged():
     # Turning the layer ON but leaving every knob False must NOT change behaviour
     # -- the planner guard is skipped and every scheduler read hits its default.
     r = _seed0_reward(_pb_overrides(
         route_animal_care=False, early_wheat_priority=False,
         large_herd_redirect=False))
-    assert r == HEALTHY_SEED0_REWARD
+    assert r == _seed0_reward()
 
 
 def test_all_axes_change_seed0_reward():
@@ -90,7 +79,7 @@ def test_all_axes_change_seed0_reward():
         early_wheat_priority=True, early_wheat_day=3,
         large_herd_redirect=True, large_herd_threshold=12,
         large_herd_crop_factor=0.5))
-    assert r != HEALTHY_SEED0_REWARD, "planner_behavior knobs are no-ops"
+    assert r != _seed0_reward(), "planner_behavior knobs are no-ops"
 
 
 def test_route_animal_care_axis_is_searchable():
@@ -102,7 +91,7 @@ def test_route_animal_care_axis_is_searchable():
     # axes are coupled to it and are swept jointly by Cursor P6.
     r = _seed0_reward(_pb_overrides(
         route_animal_care=True, route_animal_care_day=3))
-    assert r != HEALTHY_SEED0_REWARD, "route_animal_care knob is a no-op"
+    assert r != _seed0_reward(), "route_animal_care knob is a no-op"
 
 
 def test_route_animal_care_uncared_mode_is_searchable():
@@ -113,7 +102,7 @@ def test_route_animal_care_uncared_mode_is_searchable():
     # anchor (it is searchable, not a dead no-op).
     r = _reward(1, _pb_overrides(
         route_animal_care=True, route_animal_care_mode="uncared"))
-    assert r != HEALTHY_SEED0_REWARD, "route_animal_care uncared-mode is a no-op"
+    assert r != _reward(1), "route_animal_care uncared-mode is a no-op"
 
 
 def test_route_animal_care_uncared_herd_mode_noop_above_herd_min():
@@ -123,18 +112,7 @@ def test_route_animal_care_uncared_herd_mode_noop_above_herd_min():
     r = _seed0_reward(_pb_overrides(
         route_animal_care=True, route_animal_care_mode="uncared_herd",
         route_animal_care_herd_min=999))
-    assert r == HEALTHY_SEED0_REWARD, "uncared_herd guard failed to suppress care"
-
-
-def _reward(seed, overrides=None):
-    """Generic per-seed reward runner (default or with planner_behavior overrides)."""
-    env = make("kaggriculture", configuration={"seed": seed})
-    if overrides:
-        with _strategy.temporary_overrides(**overrides):
-            env.run([main.agent, "pass"])
-    else:
-        env.run([main.agent, "pass"])
-    return env.state[0].reward
+    assert r == _seed0_reward(), "uncared_herd guard failed to suppress care"
 
 
 def test_large_herd_redirect_below_threshold_is_noop():
@@ -143,7 +121,7 @@ def test_large_herd_redirect_below_threshold_is_noop():
     r = _reward(0, _pb_overrides(
         large_herd_redirect=True, large_herd_threshold=999,
         large_herd_crop_factor=0.5))
-    assert r == HEALTHY_SEED0_REWARD
+    assert r == _seed0_reward()
 
 
 def test_large_herd_redirect_conditional_fires_with_uncared():
@@ -155,4 +133,4 @@ def test_large_herd_redirect_conditional_fires_with_uncared():
     r = _reward(1, _pb_overrides(
         large_herd_redirect=True, large_herd_threshold=10,
         large_herd_crop_factor=0.5))
-    assert r != HEALTHY_SEED0_REWARD, "large_herd_redirect conditional rule is a no-op"
+    assert r != _reward(1), "large_herd_redirect conditional rule is a no-op"

@@ -5,7 +5,11 @@ from src.agent import strategy
 
 
 def seed0_reward(overrides=None):
-    env = make("kaggriculture", configuration={"seed": 0})
+    return reward(0, overrides)
+
+
+def reward(seed, overrides=None):
+    env = make("kaggriculture", configuration={"seed": seed})
     if overrides:
         with strategy.temporary_overrides(**overrides):
             env.run([main.agent, "pass"])

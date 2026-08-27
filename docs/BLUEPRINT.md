@@ -3,7 +3,7 @@
 > 对齐真源：MODELING.md / COMPETITION_OVERVIEW.md 机制复核 2026-08-11；TESTING.md 风险目录复核 2026-08-11
 > 版本追踪：E0 冻结时一并记录 MODELING.md / COMPETITION_OVERVIEW.md / TESTING.md 内容哈希与 `kaggriculture.py` 哈希，供 BUILD_ID 反查与防漂移。
 > 适用：单人 + AI coding agent；仅保留技术依赖与门禁，不含开发排期
-> 本地正式基线：PyPI `kaggle-environments==1.32.6`，wheel 内 `kaggriculture.py` SHA-256 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`；与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394）内容逐字节一致。相对 1.32.4 的引擎增量仅 2 个 commit（`0528e46c` LOCKED 访问格可用 shed、`1fa13d78` town 再平衡），其中 `townCenterSellInterval` 默认值 12→24 且 town center 爬坡被删除，属经济量级变化——详见 MODELING B.3。已完成环境创建与 720 回合冒烟；线上后台版本仍须由 replay/提交确认。
+> 当前机制基线：PyPI `kaggle-environments==1.32.7`，wheel/source SHA-256 `2a1bb862...c4c8f` / `bc8a5487...e653e`；线上 replay 已观察相同 module version。1.32.6 环境只用于历史复现。当前 `.venv` 必须由 `tools/bootstrap_env.py` 创建并由 `tools/verify_engine.py` fail-closed 验证。
 
 ## 0. 文档治理 v2（2026-08-14）
 
@@ -17,6 +17,7 @@
 - **Git 纪律**：`main` 是当前事实源；短期实验分支统一命名为 `exp/<os>/<topic>`。不重写已推送历史；实验分支必须在一个可审计里程碑合并。一个实验提交至少应成组包含 preregistration、代码、结果 JSON、结论索引；禁止为同一实验拆出“指令 / 中间输出 / 复述”多个 docs-only 提交。线上提交用 annotated tag `sub/YYYY-MM-DD-<slug>-<submission-id>` 追踪；同一包/同一 lineage 的重提保留多个 submission tag，并在 tag message 标明 shared package lineage。额度不是提交 KPI。
 - **漏预注册处置**：不得在看到结果后补写伪 preregistration。此类实验标为 `UNREGISTERED_POSTHOC`，保留原始产物并另写结构化 decision；只能否定已测试的具体实现，不能授权晋级、读取 holdout 或关闭整个架构族。
 - **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。过夜 `unbounded-offline` 作业必须可断点、预注册后续队列，并把墙钟按预期的约两倍留量；单卡因前提不成立而停止时，机器应接下一条已预注册作业，而不是空转。没有可执行编译器或未读 seed 矩阵时，禁止用旋钮笛卡尔积填满夜间。
+- **环境命名与重建**：`.venv` 永远表示当前 main 的默认引擎；`python tools/bootstrap_env.py` 从 `requirements-dev.txt` + `requirements-engine.txt` 重建它。历史复现使用 `.venv-kaggriculture-<version>`，例如 `--historical` 创建 1.32.6。禁止通过移动/重命名 venv 目录升级；venv 内脚本和 `.pth` 可能含绝对路径。所有 `.venv*` 均不进入 Git 或 package。
 
 `PROBLEM_MAP.md` 只有在子问题边界、接口、oracle、指标族、预算等级或依赖关系发生持久变化时更新。它与 `MODELING.md` 不重复推导公式，也不得追加提交分数、实验日志、当前参数或阶段施工记录；当前实例统一由 `RESEARCH.md` 的研究卡片引用。比赛结束或问题合同迁入通用基准库后，该文件可退休。
 
@@ -385,7 +386,7 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 
 | 范围 | 状态 | 当前事实/剩余项 |
 |---|---|---|
-| E0–E1 环境与机制 | ready | wheel 1.32.6 与源码哈希已 pin；核心 capability 已覆盖，版本变化时必须重验 |
+| E0–E1 环境与机制 | ready | wheel/source 1.32.7 已 pin；hinge 差分、engine hash、双环境 verifier 与 719-step smoke 已覆盖；1.32.6 仅历史复现 |
 | E2 运行与封装 | ready-with-gap | 分层 pytest、显式 release marker、BOUNDARY SCAN、720 smoke 与 PACKAGE 链路构成发布验证；测试数量以 `pytest --collect-only` 实测为准，不在蓝图固化；END-004/005 仍缺独立机制测试 |
 | E3–E5 生产 | active | 三象限 mixed-herd + Hungarian 为稳定锚；distilled-v1 线上仍未证明优于 `55475353` |
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |

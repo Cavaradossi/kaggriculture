@@ -1,10 +1,10 @@
-"""Pinned constants for kaggle-environments==1.32.6 (source hash fb9215c5...)."""
+"""Pinned constants for kaggle-environments==1.32.7 (source hash bc8a5487...)."""
 from src.agent.capability import ENV_VERSION, SOURCE_HASH
 
 BOARD_SIZE = 10
 TILES_PER_QUADRANT = BOARD_SIZE * BOARD_SIZE // 4   # 10*10/4 = 25
 
-# Land economics — source: kaggriculture.py (pinned kaggle_environments==1.32.6).
+# Land economics -- source: kaggriculture.py (pinned kaggle_environments==1.32.7).
 # Shared by the live planner and ledger; ledger/core.py imports these values so
 # the engine mirror has one source of truth.
 LAND_ORDER = ["NE", "SW", "SE"]      # unlock order for the 3 extra quadrants (beyond NW)
@@ -248,15 +248,15 @@ SHOPS = {
 }
 
 TOWN_CENTER_PRODUCTS = [p for p in PRODUCTS if p != "FERTILIZER"]
-# Town center demand is FLAT in 1.32.6: `market["inventory"][item] -= 1` for every
+# Town center demand remains FLAT in 1.32.7: `market["inventory"][item] -= 1` for every
 # TOWN_CENTER_PRODUCTS item, once per center event. The 1.32.4 day-threshold ramp
 # (TOWN_CENTER_DEMAND_SCHEDULE = [(20,4),(10,2),(0,1)]) was deleted upstream.
 TOWN_CENTER_DEMAND_PER_EVENT = 1
-# Town consume cadence (kaggriculture.py _town_consume, pinned env 1.32.6).
+# Town consume cadence (kaggriculture.py _town_consume, pinned env 1.32.7).
 TOWN_SHOP_SELL_INTERVAL = 4     # towns consume from shops every N turns
 TOWN_CENTER_SELL_INTERVAL = 24  # town center consumes every N turns (was 12 in 1.32.4)
 
-# Shop unlock (kaggriculture.py _end_of_day, pinned env 1.32.6).
+# Shop unlock (kaggriculture.py _end_of_day, pinned env 1.32.7).
 # One instance is drawn every TOWN_SHOP_UNLOCK_INTERVAL days, WITH REPLACEMENT,
 # until MAX_SHOP_INSTANCES instances exist. `unlocked_shops` is therefore a
 # MULTISET: duplicates are normal and each copy consumes independently. Do not
