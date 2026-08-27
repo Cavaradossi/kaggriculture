@@ -1,0 +1,71 @@
+{
+  "kind": "experiment_decision",
+  "card_id": "HIGH-CAPACITY-STATE-DISTILL-002",
+  "decision": "DECIDED_REJECT_DEVELOPMENT_FEASIBILITY",
+  "scope": "Reject this best-plan-prefix table/CART student implementation; do not reject distillation, the teacher search assets, or tree/table model families.",
+  "formal_teacher_started": false,
+  "train_read": false,
+  "validation_read": false,
+  "holdout_read": false,
+  "eval_01_run": false,
+  "package_run": false,
+  "upload_run": false,
+  "engine": {
+    "package": "kaggle-environments==1.32.7",
+    "kaggriculture_py_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"
+  },
+  "development_fit": {
+    "source": "predecessor 1.32.6 partial teacher rows; development-only",
+    "rows": 928,
+    "structured_table": {
+      "option_fidelity": 0.9946120689655172,
+      "mean_option_regret": 0.07758620689655173,
+      "fallback_coverage": 0.9633620689655172
+    },
+    "shallow_cart": {
+      "option_fidelity": 0.4676724137931034,
+      "mean_option_regret": 3.382543103448276,
+      "fallback_coverage": 0.4525862068965517
+    }
+  },
+  "development_closed_loop": {
+    "seeds": "26990-26993",
+    "mirrored_seats": true,
+    "health": "zero crash/status/schema/illegal/floor failures; both seats healthy",
+    "structured_table_vs_production": {
+      "mean_candidate_vs_opponent_margin": 512.125,
+      "paired_score": 0.75,
+      "action_change_rate": 0.0003477051460361613,
+      "fallback_coverage": 0.9916550764951322,
+      "interpretation": "near-exact no-op; fails action-change and fallback requirements"
+    },
+    "shallow_cart_vs_production": {
+      "mean_candidate_vs_opponent_margin": -24205.875,
+      "paired_score": 0.0,
+      "action_change_rate": 0.11839360222531294,
+      "fallback_coverage": 0.49235048678720444,
+      "interpretation": "all four seed clusters lost; non-production extrapolation is destructive"
+    },
+    "shallow_cart_vs_repaired_yarn14": {
+      "mean_candidate_vs_opponent_margin": -24335.5,
+      "paired_score": 0.0
+    }
+  },
+  "failure_classification": [
+    "opponent distribution and engine-version shift",
+    "state-distribution mismatch: labels cover teacher-best trajectories, while the student acts on production/student-reachable states",
+    "coverage: the exact table falls back almost everywhere",
+    "unsafe extrapolation: CART repeatedly selects dump/product intents outside supported trajectories"
+  ],
+  "compute_decision": "DO_NOT_RUN_FULL_30_HOUR_TEACHER_FOR_THIS_PIPELINE",
+  "rationale": "More independent best-plan trajectories do not repair the missing production/on-policy state support. The next card must change the state generator before paying for another full teacher run.",
+  "reusable_assets": [
+    "1.32.7 isolated runtime and engine audit",
+    "engine/source/opponent/prereg checkpoint identity schema",
+    "official-engine utility/rank/regret extraction",
+    "observable feature extractor and static inference",
+    "mirrored parallel runner, health guards, checkpoints, RSS and ETA",
+    "fitted artifacts and failure-bucket telemetry"
+  ],
+  "next_card": "CARD-ON-POLICY-RESIDUAL-DISTILL"
+}

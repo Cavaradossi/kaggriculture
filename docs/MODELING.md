@@ -723,7 +723,9 @@ P2：
 
 ### B.3 结果表
 
-本地已 pin PyPI wheel `kaggle-environments==1.32.6`（wheel 发布于 2026-08-07T17:20:19Z）。wheel 内 `kaggriculture.py` SHA-256 为 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`，经 GitHub contents API 逐字节核对，与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394，2026-08-07T16:42:16Z）**内容完全一致**（39801 bytes）。已实际创建环境并完成 720 回合冒烟；这证明本地运行链可用，但不证明 Kaggle 线上后台部署相同构建。下表的 `version_specific` 表示结论已由该源码哈希确定，升级 wheel 或线上指纹不匹配时必须回退为 `unresolved`。
+本地已 pin PyPI wheel `kaggle-environments==1.32.6`（wheel 发布于 2026-08-07T17:20:19Z）。wheel 内 `kaggriculture.py` SHA-256 为 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`，经 GitHub contents API 逐字节核对，与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394，2026-08-07T16:42:16Z）**内容完全一致**（39801 bytes）。该环境现为历史复现基线。线上 replay 已观察 `module_version=1.32.7`，独立审计 wheel SHA-256 `2a1bb862...c4c8f`、源码 SHA-256 `bc8a5487...e653e` 并完成 seed 26000 的 719-step 双 DONE 微测。下表的 `version_specific` 必须绑定具体版本/hash，不能跨版本继承 promotion authority。
+
+**1.32.6 -> 1.32.7 行为增量**：CARROT、TOMATO、EGG 的 scarcity-side 曲线改为 `hinge`（gain 8）。审计价格锚点为 CARROT `I0-T 42->70`、`I0-2T 45->385`，TOMATO `I0-2T 108->300`，EGG `I0-2T 90->250`。这会改变 option utility、市场外部性与 teacher rollout；所有依赖旧曲线的账本行和正式 teacher/student 证据都必须重建。完整结构化证据见 `src/agent/experiments/results/high_capacity_state_distill_v2/engine_1_32_7_audit.json`。
 
 **1.32.4 → 1.32.6 的引擎增量**（`compare fa8a021e...1fa13d78`，仅 2 个 commit 触及 `kaggriculture.py`，共 +56/−46 行）：
 

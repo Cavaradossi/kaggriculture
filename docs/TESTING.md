@@ -1,6 +1,6 @@
 # Kaggriculture 测试与 Corner-Case 目录
 
-> 适用基线：`kaggle-environments==1.32.6`；`kaggriculture.py` SHA-256 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`（与 upstream commit `1fa13d78` 逐字节一致）。
+> 双版本边界：1.32.6 / `fb9215c5...2bcf` 仅用于历史复现；当前线上观测与 promotion 测试绑定已审计 1.32.7 / `bc8a5487...e653e`。版本专属断言必须显式声明 engine version/hash，禁止跨版本复用期望值。
 > 职责：本文是详细测试目录；`BLUEPRINT.md` T0–T6 定义验收层级，`COMPETITION_OVERVIEW.md` 定义机制事实，`MODELING.md` 定义模型不变量。
 >
 > 证据标注约定（遵循 §1.2 三种证据分离）：
@@ -186,6 +186,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 | `MKT-014` | HIRE 边际成本、余额刚好不足、日内 hires_today | Fibonacci 成本与失败前缀一致；日终重置计数。 | 【证据: source:kaggriculture.py:675-685（`_hire_cost=mult*fib(n)`）；859（日终 `hires_today=0`）】 |
 | `MKT-015` | BUY_LAND 余额边界及超过全部象限 | 按 NE→SW→SE；无钱或全解锁时 no-op。 | 【证据: source:kaggriculture.py:83-84,689-702（`LAND_ORDER=["NE","SW","SE"]`；`LAND_PRICES`；`n_unlocked_extra>=len(LAND_ORDER)`→no-op）】 |
 | `MKT-016` | 同回合 HIRE/BUY_LAND 与其它订单的位置交换 | 原子订单按订单索引处理，现金路径随顺序改变。 | 【证据: source:kaggriculture.py:548-558（HIRE/BUY_LAND 先于 per-unit lockstep，按 `player_id` 顺序）】 |
+| `MKT-017` | 1.32.7 CARROT/TOMATO/EGG 稀缺侧 `I0-T` / `I0-2T` | 用 1.32.7 source hash 锚定 hinge 曲线和价格；1.32.6 历史锚点必须保留为独立参数化用例，禁止共享常量。 | 【证据: `src/agent/experiments/results/high_capacity_state_distill_v2/engine_1_32_7_audit.json`；待合入 main 的机制微测】 |
 
 ### 5.5 Town、日界和随机性
 

@@ -1,0 +1,32 @@
+{
+  "kind": "interrupted_teacher_run_manifest",
+  "card_id": "HIGH-CAPACITY-STATE-DISTILL-001",
+  "source_branch": "exp/win/high-capacity-state-distill",
+  "source_commit": "d7c0f871e4281c56fc2f616934792c9e98f11f85",
+  "base_main_commit": "d1314efb1eba35af5a991535c7a30973193941d7",
+  "engine_package": "kaggle-environments==1.32.6",
+  "run_key": "abf44f13e91fb2bafe46dfc946506da29063d8cdbf21ec7f3339f099194795af",
+  "teacher_json_sha256": "1dafe6d0f1c2d25ebf9b3482da6053970dfc60ec93748897307ad1cdf0b02edd",
+  "checkpoint_set": {
+    "count": 48,
+    "total_bytes": 3150537,
+    "sha256": "ea02a87ecbd7b0816cdea00bcae480b3e4836b9841e36278b9f5099af4d53073",
+    "complete_layer_30": 32,
+    "partial_layer_14": 16
+  },
+  "aggregate": {
+    "n_done": 32,
+    "n_total": 64,
+    "completed_seeds": "25000-25015",
+    "partial_seeds": "25016-25023",
+    "crashes": 0
+  },
+  "invalid_for_formal_reuse": [
+    "The preregistered base differs from release-safe main 88f6c84.",
+    "The run used engine 1.32.6 while online replay evidence and the audited wheel show 1.32.7.",
+    "Legacy checkpoint payloads omit run key, card, seed, seat, source, prereg, engine, and opponent identity.",
+    "The search included unreachable day 30; only day 1-29 observations exist, making the old formal fitter contract impossible."
+  ],
+  "decision": "SUPERSEDED_BY_RELEASE_BASE_AND_ENGINE_CHANGE",
+  "reuse": "Preserve locally for development diagnostics and compute accounting only; never resume, complete, or cite for promotion."
+}

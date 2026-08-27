@@ -1,0 +1,7130 @@
+{
+  "context": {
+    "artifact_sha256": "e0188f925e5c3938d8a647ab58be2996a7a5ee1125603625844301e08f96ae80",
+    "card_id": "HIGH-CAPACITY-STATE-DISTILL-002",
+    "engine_package_version": "1.32.7",
+    "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+    "models": [
+      "structured_table",
+      "shallow_cart"
+    ],
+    "opponents": {
+      "production": {
+        "entry_sha256": "25496a327943a7a79d41ad2dd80592e0f771b352770ff20f4660386a172912a6",
+        "path": "D:\\project\\kaggriculture\\.wt_high_capacity_state_distill_v2\\main.py",
+        "tree_sha256": "b07eefd365860689d008ba772eed5adf2108eb145fba22f49d6aca2d437dd386"
+      },
+      "repaired_yarn14": {
+        "entry_sha256": "21cbdfaa14332d0f99605487f15d55118c70cce88c8e2ec4334f34c02ec0c9dd",
+        "path": "D:\\project\\kaggriculture\\.wt_state_feature_distill\\src\\agent\\experiments\\artifacts\\state_feature_distill\\yarn14-seat1-repaired\\main.py",
+        "tree_sha256": "4388833cba4dca132075848635df1a609caa6a5ff779594dd600e0d0e7ef5c42"
+      }
+    },
+    "prereg_sha256": "18a19588e949a59a6020ae5f99ff052bfdef754ebe92140008cd4e53081e189f",
+    "prior_gate_sha256": null,
+    "runner_sha256": "791de4ed6d0cf43487d633008466ce0a8afa4cbbb32b537cd82dac460ab7f388",
+    "seeds": [
+      26990,
+      26991,
+      26992,
+      26993
+    ],
+    "stage": "development",
+    "student_code_sha256": "b16caf006ce311b9f76b10c2c06e6c47544d8457e0e29f26f10751b67e105f5e"
+  },
+  "eligible_models": [],
+  "formal": false,
+  "games": [
+    {
+      "candidate_reward": 60266.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 26,
+      "elapsed_seconds": 8.99856424331665,
+      "fallback": 336,
+      "game_margin": -12321.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.16060005873441696,
+        0.21440000273287296,
+        0.19910000264644623,
+        0.16629998572170734,
+        0.15600002370774746,
+        0.17630006186664104,
+        0.24750013835728168,
+        0.1756001729518175,
+        0.2058998215943575,
+        0.20350003615021706,
+        0.18279999494552612,
+        0.18289987929165363,
+        0.1783999614417553,
+        0.18910015933215618,
+        0.23739994503557682,
+        0.20979996770620346,
+        0.2039000391960144,
+        0.3084999043494463,
+        0.3087001387029886,
+        0.20899996161460876,
+        0.36470009945333004,
+        0.2022001426666975,
+        0.20890007726848125,
+        0.20439992658793926,
+        0.3005999606102705,
+        0.19890000112354755,
+        0.20050001330673695,
+        0.28609996661543846,
+        0.21750014275312424,
+        0.19429996609687805
+      ],
+      "model": "shallow_cart",
+      "opponent": "production",
+      "opponent_reward": 72587.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "engine_min_land_dump_d8_yarn14_product": {
+          "changes": 4,
+          "turns": 48
+        },
+        "product_dump": {
+          "changes": 22,
+          "turns": 335
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 336
+        }
+      },
+      "rss_mib": 159.48046875,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "16": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "17": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 3,
+          "triggers": 24,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26990,
+      "status_failure": false,
+      "triggers": 383,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 58683.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 25,
+      "elapsed_seconds": 9.088075160980225,
+      "fallback": 336,
+      "game_margin": -15049.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.197199871763587,
+        0.20779995247721672,
+        0.24119997397065163,
+        0.20320015028119087,
+        0.1821999903768301,
+        0.22309995256364346,
+        0.1734001561999321,
+        0.28909998945891857,
+        0.28779986314475536,
+        0.1916999462991953,
+        0.19269995391368866,
+        0.3440999425947666,
+        0.26490003801882267,
+        0.242199981585145,
+        0.2998998388648033,
+        0.36509986966848373,
+        0.22629997693002224,
+        0.27229986153542995,
+        0.38640014827251434,
+        0.21569989621639252,
+        0.2644001506268978,
+        0.327100045979023,
+        0.22929999977350235,
+        0.5234000273048878,
+        0.33730012364685535,
+        0.2321999054402113,
+        0.3199998755007982,
+        0.2429999876767397,
+        0.23240013979375362,
+        0.30070007778704166
+      ],
+      "model": "shallow_cart",
+      "opponent": "production",
+      "opponent_reward": 73732.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "dump_only": {
+          "changes": 1,
+          "turns": 24
+        },
+        "engine_min_land_dump_d8_yarn14_product": {
+          "changes": 4,
+          "turns": 48
+        },
+        "product_dump": {
+          "changes": 20,
+          "turns": 311
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 336
+        }
+      },
+      "rss_mib": 160.1875,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "16": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "17": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 3,
+          "triggers": 24,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26990,
+      "status_failure": false,
+      "triggers": 383,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 74109.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 34,
+      "elapsed_seconds": 8.986612796783447,
+      "fallback": 240,
+      "game_margin": -42871.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.15009986236691475,
+        0.14839996583759785,
+        0.170400133356452,
+        0.23010000586509705,
+        0.23690005764365196,
+        0.17190002836287022,
+        0.1729000359773636,
+        0.28200005181133747,
+        0.19669998437166214,
+        0.1852000132203102,
+        0.18790015019476414,
+        0.18249987624585629,
+        0.278000021353364,
+        0.19180006347596645,
+        0.30109984800219536,
+        0.31269993633031845,
+        0.19899988546967506,
+        0.19759987480938435,
+        0.20190002396702766,
+        0.39650010876357555,
+        0.19950000569224358,
+        0.21540001034736633,
+        0.19720010459423065,
+        0.32890005968511105,
+        0.2582999877631664,
+        0.20739994943141937,
+        0.2117999829351902,
+        0.19320007413625717,
+        0.19240006804466248,
+        0.28089992702007294
+      ],
+      "model": "shallow_cart",
+      "opponent": "production",
+      "opponent_reward": 116980.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "product_dump": {
+          "changes": 34,
+          "turns": 479
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 240
+        }
+      },
+      "rss_mib": 159.8515625,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "13": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "15": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "16": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "17": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "18": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26991,
+      "status_failure": false,
+      "triggers": 479,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 71975.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 25,
+      "elapsed_seconds": 9.033048868179321,
+      "fallback": 240,
+      "game_margin": -34416.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.17520016990602016,
+        0.17950008623301983,
+        0.18429988995194435,
+        0.18259999342262745,
+        0.1805999781936407,
+        0.2677999436855316,
+        0.2663000486791134,
+        0.2547998446971178,
+        0.27350010350346565,
+        0.1900999341160059,
+        0.21209986880421638,
+        0.29630004428327084,
+        0.1916999462991953,
+        0.30419998802244663,
+        0.19689998589456081,
+        0.30880002304911613,
+        0.2989999484270811,
+        0.220100162550807,
+        0.21549989469349384,
+        0.33119996078312397,
+        0.21980004385113716,
+        0.3106000367552042,
+        0.2223001793026924,
+        0.2197998110204935,
+        0.2517998218536377,
+        0.20459992811083794,
+        0.21190010011196136,
+        0.36770012229681015,
+        0.21530012600123882,
+        0.24860003031790257
+      ],
+      "model": "shallow_cart",
+      "opponent": "production",
+      "opponent_reward": 106391.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "dump_only": {
+          "changes": 5,
+          "turns": 168
+        },
+        "product_dump": {
+          "changes": 20,
+          "turns": 311
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 240
+        }
+      },
+      "rss_mib": 160.3203125,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "13": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "15": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "16": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "17": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "18": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26991,
+      "status_failure": false,
+      "triggers": 479,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 43786.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 278,
+      "elapsed_seconds": 8.969786405563354,
+      "fallback": 288,
+      "game_margin": -50644.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.1496998593211174,
+        0.15329988673329353,
+        0.16680010594427586,
+        0.264100031927228,
+        0.1805000938475132,
+        0.169999897480011,
+        0.17329980619251728,
+        0.16789999790489674,
+        0.1680999994277954,
+        0.1759999431669712,
+        0.2812999300658703,
+        0.22099982015788555,
+        0.2940001431852579,
+        0.29630004428327084,
+        0.20039989612996578,
+        0.20290003158152103,
+        0.24250010028481483,
+        0.3007999621331692,
+        0.2093999646604061,
+        0.22929999977350235,
+        0.24489988572895527,
+        0.27449987828731537,
+        0.29360014013946056,
+        0.22860011085867882,
+        0.21309987641870975,
+        0.309899915009737,
+        0.22499985061585903,
+        0.31109992414712906,
+        0.19999989308416843,
+        0.18599978648126125
+      ],
+      "model": "shallow_cart",
+      "opponent": "production",
+      "opponent_reward": 94430.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "engine_min_land_dump_d8_yarn14_product": {
+          "changes": 278,
+          "turns": 431
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 288
+        }
+      },
+      "rss_mib": 159.6640625,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 21,
+          "triggers": 24,
+          "turns": 24
+        },
+        "13": {
+          "changes": 24,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 18,
+          "triggers": 24,
+          "turns": 24
+        },
+        "15": {
+          "changes": 14,
+          "triggers": 24,
+          "turns": 24
+        },
+        "16": {
+          "changes": 12,
+          "triggers": 24,
+          "turns": 24
+        },
+        "17": {
+          "changes": 21,
+          "triggers": 24,
+          "turns": 24
+        },
+        "18": {
+          "changes": 15,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 12,
+          "triggers": 24,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 8,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 8,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 16,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 23,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 11,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 10,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 20,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 21,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 23,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26992,
+      "status_failure": false,
+      "triggers": 431,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 57113.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 276,
+      "elapsed_seconds": 9.024325370788574,
+      "fallback": 288,
+      "game_margin": -29549.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.2054001670330763,
+        0.17150002531707287,
+        0.24409987963736057,
+        0.29009999707341194,
+        0.215600011870265,
+        0.25669997557997704,
+        0.19260006956756115,
+        0.19829999655485153,
+        0.20330003462731838,
+        0.21369988098740578,
+        0.2894999925047159,
+        0.19029993563890457,
+        0.22929999977350235,
+        0.3233999013900757,
+        0.25180005468428135,
+        0.26279990561306477,
+        0.20210002548992634,
+        0.367600005120039,
+        0.3215000033378601,
+        0.3166000824421644,
+        0.2576000988483429,
+        0.228899996727705,
+        0.2536000683903694,
+        0.34389994107186794,
+        0.2212999388575554,
+        0.2654001582413912,
+        0.21389988251030445,
+        0.25589996948838234,
+        0.24500000290572643,
+        0.24339999072253704
+      ],
+      "model": "shallow_cart",
+      "opponent": "production",
+      "opponent_reward": 86662.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "engine_min_land_dump_d8_yarn14_product": {
+          "changes": 276,
+          "turns": 431
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 288
+        }
+      },
+      "rss_mib": 160.05078125,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 19,
+          "triggers": 24,
+          "turns": 24
+        },
+        "13": {
+          "changes": 17,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 10,
+          "triggers": 24,
+          "turns": 24
+        },
+        "15": {
+          "changes": 9,
+          "triggers": 24,
+          "turns": 24
+        },
+        "16": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "17": {
+          "changes": 22,
+          "triggers": 24,
+          "turns": 24
+        },
+        "18": {
+          "changes": 15,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 6,
+          "triggers": 24,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 24,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 15,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 18,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 21,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 13,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 22,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 15,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 23,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 24,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26992,
+      "status_failure": false,
+      "triggers": 431,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 112992.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 10,
+      "elapsed_seconds": 8.8957998752594,
+      "fallback": 552,
+      "game_margin": -12136.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.1993000041693449,
+        0.2006001304835081,
+        0.16780011355876923,
+        0.30860002152621746,
+        0.21520000882446766,
+        0.16920012421905994,
+        0.16629998572170734,
+        0.23460015654563904,
+        0.17060013487935066,
+        0.18319999799132347,
+        0.2584001049399376,
+        0.1829999964684248,
+        0.29300013557076454,
+        0.2039000391960144,
+        0.23930007591843605,
+        0.19990000873804092,
+        0.24540000595152378,
+        0.20330003462731838,
+        0.20309980027377605,
+        0.27740001678466797,
+        0.2638001460582018,
+        0.20510004833340645,
+        0.47120009548962116,
+        0.20219990983605385,
+        0.22339983843266964,
+        0.20359992049634457,
+        0.31100003980100155,
+        0.1946000847965479,
+        0.21690013818442822,
+        0.18989993259310722
+      ],
+      "model": "shallow_cart",
+      "opponent": "production",
+      "opponent_reward": 125128.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "product_dump": {
+          "changes": 10,
+          "turns": 167
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 552
+        }
+      },
+      "rss_mib": 160.578125,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26993,
+      "status_failure": false,
+      "triggers": 167,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 120162.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 7,
+      "elapsed_seconds": 8.881470680236816,
+      "fallback": 552,
+      "game_margin": 3339.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.1862999051809311,
+        0.24560000747442245,
+        0.2834000624716282,
+        0.39980001747608185,
+        0.26430003345012665,
+        0.3128000535070896,
+        0.20699994638562202,
+        0.26979995891451836,
+        0.23230002261698246,
+        0.1976999919861555,
+        0.21790014579892159,
+        0.2622001338750124,
+        0.3315999638289213,
+        0.20219990983605385,
+        0.3132999408990145,
+        0.21159998141229153,
+        0.2590999938547611,
+        0.2460000105202198,
+        0.21570012904703617,
+        0.21929992362856865,
+        0.2562999725341797,
+        0.2318001352250576,
+        0.21520000882446766,
+        0.2071999479085207,
+        0.3768999595195055,
+        0.2489001490175724,
+        0.26590004563331604,
+        0.19740010611712933,
+        0.2921000123023987,
+        0.2313000150024891
+      ],
+      "model": "shallow_cart",
+      "opponent": "production",
+      "opponent_reward": 116823.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "dump_only": {
+          "changes": 2,
+          "turns": 71
+        },
+        "product_dump": {
+          "changes": 5,
+          "turns": 96
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 552
+        }
+      },
+      "rss_mib": 160.23046875,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26993,
+      "status_failure": false,
+      "triggers": 167,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 48440.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 18,
+      "elapsed_seconds": 8.885250806808472,
+      "fallback": 456,
+      "game_margin": -18466.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.2123001031577587,
+        0.16480009071528912,
+        0.16959989443421364,
+        0.24819979444146156,
+        0.2622001338750124,
+        0.17310003750026226,
+        0.17190002836287022,
+        0.16789999790489674,
+        0.1829999964684248,
+        0.2009000163525343,
+        0.2796000335365534,
+        0.24459999985992908,
+        0.1922999508678913,
+        0.18740002997219563,
+        0.20410004071891308,
+        0.21379999816417694,
+        0.26919995434582233,
+        0.19779987633228302,
+        0.26139989495277405,
+        0.2025999128818512,
+        0.20139990374445915,
+        0.20659994333982468,
+        0.36619999445974827,
+        0.29470003210008144,
+        0.33430010080337524,
+        0.19839988090097904,
+        0.20330003462731838,
+        0.20159990526735783,
+        0.20450004376471043,
+        0.2679000608623028
+      ],
+      "model": "shallow_cart",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 66906.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "engine_min_land_dump_d8_yarn14_product": {
+          "changes": 6,
+          "turns": 72
+        },
+        "product_dump": {
+          "changes": 12,
+          "turns": 191
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 456
+        }
+      },
+      "rss_mib": 159.3515625,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 3,
+          "triggers": 24,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26990,
+      "status_failure": false,
+      "triggers": 263,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 48440.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 18,
+      "elapsed_seconds": 8.857837438583374,
+      "fallback": 456,
+      "game_margin": -18466.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.20039989612996578,
+        0.22689998149871826,
+        0.16520009376108646,
+        0.19859988242387772,
+        0.26169978082180023,
+        0.2905000001192093,
+        0.20890007726848125,
+        0.17119990661740303,
+        0.170599902048707,
+        0.20779995247721672,
+        0.21199998445808887,
+        0.3248997963964939,
+        0.3274001646786928,
+        0.36070006899535656,
+        0.2429999876767397,
+        0.3606998361647129,
+        0.3472000826150179,
+        0.36880001425743103,
+        0.24269986897706985,
+        0.2575002145022154,
+        0.25630020536482334,
+        0.2657999284565449,
+        0.26839994825422764,
+        0.26420014910399914,
+        0.2554000820964575,
+        0.33030007034540176,
+        0.24850014597177505,
+        0.20210002548992634,
+        0.19240006804466248,
+        0.18249987624585629
+      ],
+      "model": "shallow_cart",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 66906.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "engine_min_land_dump_d8_yarn14_product": {
+          "changes": 6,
+          "turns": 72
+        },
+        "product_dump": {
+          "changes": 12,
+          "turns": 191
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 456
+        }
+      },
+      "rss_mib": 158.98828125,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 3,
+          "triggers": 24,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26990,
+      "status_failure": false,
+      "triggers": 263,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 82506.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 23,
+      "elapsed_seconds": 8.938520431518555,
+      "fallback": 360,
+      "game_margin": -16726.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.16620010137557983,
+        0.22440007887780666,
+        0.15940004959702492,
+        0.1610000617802143,
+        0.24259998463094234,
+        0.23709982633590698,
+        0.21330011077225208,
+        0.27859979309141636,
+        0.2685999497771263,
+        0.19729998894035816,
+        0.3445001784712076,
+        0.1884999219328165,
+        0.193099956959486,
+        0.1968001015484333,
+        0.19729998894035816,
+        0.21389988251030445,
+        0.30780001543462276,
+        0.20610005594789982,
+        0.23579993285238743,
+        0.2063000574707985,
+        0.2592001110315323,
+        0.2148000057786703,
+        0.22089993581175804,
+        0.19809999503195286,
+        0.20949984900653362,
+        0.28750021010637283,
+        0.2109999768435955,
+        0.19429996609687805,
+        0.28799986466765404,
+        0.2367000561207533
+      ],
+      "model": "shallow_cart",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 99232.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "product_dump": {
+          "changes": 23,
+          "turns": 359
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 360
+        }
+      },
+      "rss_mib": 159.3984375,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "13": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "15": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "16": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "17": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "18": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26991,
+      "status_failure": false,
+      "triggers": 359,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 72777.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 18,
+      "elapsed_seconds": 8.943292140960693,
+      "fallback": 264,
+      "game_margin": -16754.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.16789999790489674,
+        0.2454998902976513,
+        0.22660009562969208,
+        0.2313998993486166,
+        0.19890000112354755,
+        0.20119990222156048,
+        0.26530004106462,
+        0.2009000163525343,
+        0.16789999790489674,
+        0.3160999622195959,
+        0.1968001015484333,
+        0.3253999166190624,
+        0.2125999890267849,
+        0.3454000689089298,
+        0.31739985570311546,
+        0.3692999016493559,
+        0.3665001131594181,
+        0.3432999365031719,
+        0.250800047069788,
+        0.23060012608766556,
+        0.3440000582486391,
+        0.2696998417377472,
+        0.34699984826147556,
+        0.2139001153409481,
+        0.21680002100765705,
+        0.32810005359351635,
+        0.26689982041716576,
+        0.24700001813471317,
+        0.3171998541802168,
+        0.19789999350905418
+      ],
+      "model": "shallow_cart",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 89531.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "dump_only": {
+          "changes": 11,
+          "turns": 359
+        },
+        "product_dump": {
+          "changes": 7,
+          "turns": 96
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 264
+        }
+      },
+      "rss_mib": 160.8203125,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "12": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "13": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "15": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "18": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26991,
+      "status_failure": false,
+      "triggers": 455,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 40789.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 233,
+      "elapsed_seconds": 8.9255051612854,
+      "fallback": 359,
+      "game_margin": -45389.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.15480001457035542,
+        0.179799972102046,
+        0.2484000287950039,
+        0.17719995230436325,
+        0.193099956959486,
+        0.25390018709003925,
+        0.1876000314950943,
+        0.24869991466403008,
+        0.26999996043741703,
+        0.17909985035657883,
+        0.18570013344287872,
+        0.1962999813258648,
+        0.21059997379779816,
+        0.26979995891451836,
+        0.18790015019476414,
+        0.2922997809946537,
+        0.29550003819167614,
+        0.21120021119713783,
+        0.300699844956398,
+        0.20319991745054722,
+        0.20810007117688656,
+        0.21909992210566998,
+        0.2383999526500702,
+        0.3062000032514334,
+        0.19919988699257374,
+        0.2055000513792038,
+        0.19619986414909363,
+        0.2924001310020685,
+        0.18889992497861385,
+        0.21389988251030445
+      ],
+      "model": "shallow_cart",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 86178.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "engine_min_land_dump_d8_yarn14_product": {
+          "changes": 233,
+          "turns": 360
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 359
+        }
+      },
+      "rss_mib": 159.28515625,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 21,
+          "triggers": 24,
+          "turns": 24
+        },
+        "13": {
+          "changes": 24,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 18,
+          "triggers": 24,
+          "turns": 24
+        },
+        "15": {
+          "changes": 14,
+          "triggers": 24,
+          "turns": 24
+        },
+        "16": {
+          "changes": 12,
+          "triggers": 24,
+          "turns": 24
+        },
+        "17": {
+          "changes": 21,
+          "triggers": 24,
+          "turns": 24
+        },
+        "18": {
+          "changes": 15,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 12,
+          "triggers": 24,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 8,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 8,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 16,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 23,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 11,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 10,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 20,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26992,
+      "status_failure": false,
+      "triggers": 360,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 65249.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 276,
+      "elapsed_seconds": 8.98625373840332,
+      "fallback": 288,
+      "game_margin": -30785.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.16140006482601166,
+        0.1781000755727291,
+        0.250999815762043,
+        0.1743000466376543,
+        0.2848999574780464,
+        0.20769983530044556,
+        0.2047999296337366,
+        0.2359999343752861,
+        0.18540001474320889,
+        0.23479992523789406,
+        0.19860011525452137,
+        0.3268001601099968,
+        0.2335000317543745,
+        0.25320006534457207,
+        0.24909991770982742,
+        0.20709983073174953,
+        0.2553998492658138,
+        0.35099987871944904,
+        0.26659993454813957,
+        0.2662001643329859,
+        0.2669999375939369,
+        0.3068000078201294,
+        0.2614001277834177,
+        0.22309995256364346,
+        0.20800018683075905,
+        0.32160012051463127,
+        0.3652998711913824,
+        0.3676998894661665,
+        0.34360005520284176,
+        0.31759985722601414
+      ],
+      "model": "shallow_cart",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 96034.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "engine_min_land_dump_d8_yarn14_product": {
+          "changes": 276,
+          "turns": 431
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 288
+        }
+      },
+      "rss_mib": 160.48046875,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 19,
+          "triggers": 24,
+          "turns": 24
+        },
+        "13": {
+          "changes": 17,
+          "triggers": 24,
+          "turns": 24
+        },
+        "14": {
+          "changes": 10,
+          "triggers": 24,
+          "turns": 24
+        },
+        "15": {
+          "changes": 9,
+          "triggers": 24,
+          "turns": 24
+        },
+        "16": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "17": {
+          "changes": 22,
+          "triggers": 24,
+          "turns": 24
+        },
+        "18": {
+          "changes": 15,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 6,
+          "triggers": 24,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 24,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 15,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 18,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 21,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 13,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 22,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 15,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 23,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 24,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26992,
+      "status_failure": false,
+      "triggers": 431,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 113462.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 19,
+      "elapsed_seconds": 8.916539192199707,
+      "fallback": 432,
+      "game_margin": -24570.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.23150001652538776,
+        0.15450012870132923,
+        0.24039996787905693,
+        0.1821999903768301,
+        0.1767000649124384,
+        0.25889999233186245,
+        0.17470004968345165,
+        0.24800002574920654,
+        0.19529997371137142,
+        0.18390011973679066,
+        0.18369988538324833,
+        0.1875001471489668,
+        0.18420000560581684,
+        0.20810007117688656,
+        0.21329987794160843,
+        0.20950008183717728,
+        0.24540000595152378,
+        0.28300005942583084,
+        0.22939988411962986,
+        0.19589997828006744,
+        0.2603998873382807,
+        0.22149994038045406,
+        0.327899819239974,
+        0.21379999816417694,
+        0.20769983530044556,
+        0.20469981245696545,
+        0.22659986279904842,
+        0.30220020562410355,
+        0.20120013505220413,
+        0.1900000497698784
+      ],
+      "model": "shallow_cart",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 138032.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "product_dump": {
+          "changes": 19,
+          "turns": 287
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 432
+        }
+      },
+      "rss_mib": 159.4140625,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26993,
+      "status_failure": false,
+      "triggers": 287,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 110856.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 16,
+      "elapsed_seconds": 8.873347759246826,
+      "fallback": 432,
+      "game_margin": -23528.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.1539001241326332,
+        0.1808998640626669,
+        0.250800047069788,
+        0.1938999630510807,
+        0.20330003462731838,
+        0.23140013217926025,
+        0.25649997405707836,
+        0.1952000893652439,
+        0.170400133356452,
+        0.18900004215538502,
+        0.22909999825060368,
+        0.24509988725185394,
+        0.3287999425083399,
+        0.2568999771028757,
+        0.21030008792877197,
+        0.20530004985630512,
+        0.3744000568985939,
+        0.2587998751550913,
+        0.3185998648405075,
+        0.25759986601769924,
+        0.21879980340600014,
+        0.2460998948663473,
+        0.23539992980659008,
+        0.2794000320136547,
+        0.3744999412447214,
+        0.22600009106099606,
+        0.2848000731319189,
+        0.20769983530044556,
+        0.3128000535070896,
+        0.21740002557635307
+      ],
+      "model": "shallow_cart",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 134384.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "dump_only": {
+          "changes": 4,
+          "turns": 96
+        },
+        "product_dump": {
+          "changes": 12,
+          "turns": 191
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 432
+        }
+      },
+      "rss_mib": 159.81640625,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "19": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "21": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "22": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "23": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "24": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 2,
+          "triggers": 24,
+          "turns": 24
+        },
+        "26": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "27": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "28": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "29": {
+          "changes": 1,
+          "triggers": 23,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26993,
+      "status_failure": false,
+      "triggers": 287,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 78139.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 1,
+      "elapsed_seconds": 8.79115605354309,
+      "fallback": 695,
+      "game_margin": 1036.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.18570013344287872,
+        0.13880012556910515,
+        0.1626000739634037,
+        0.1268000341951847,
+        0.21039997227489948,
+        0.18070009537041187,
+        0.21549989469349384,
+        0.20279991440474987,
+        0.13970001600682735,
+        0.17630006186664104,
+        0.16400008462369442,
+        0.21490012295544147,
+        0.18179998733103275,
+        0.15789992175996304,
+        0.1642000861465931,
+        0.16329996287822723,
+        0.16830000095069408,
+        0.16439985483884811,
+        0.197600107640028,
+        0.1666999887675047,
+        0.2777001354843378,
+        0.16689999029040337,
+        0.2014001365751028,
+        0.17159990966320038,
+        0.1727000344544649,
+        0.2166999038308859,
+        0.1870999112725258,
+        0.1656000968068838,
+        0.2680998295545578,
+        0.16409996896982193
+      ],
+      "model": "structured_table",
+      "opponent": "production",
+      "opponent_reward": 77103.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "dump_only": {
+          "changes": 1,
+          "turns": 24
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 695
+        }
+      },
+      "rss_mib": 159.75,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26990,
+      "status_failure": false,
+      "triggers": 24,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 77664.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 8.975941896438599,
+      "fallback": 719,
+      "game_margin": 0.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.15239999629557133,
+        0.1401000190526247,
+        0.20949984900653362,
+        0.21290010772645473,
+        0.14819996431469917,
+        0.24710013531148434,
+        0.18740002997219563,
+        0.1647002063691616,
+        0.2250999677926302,
+        0.1946999691426754,
+        0.18850015476346016,
+        0.19740010611712933,
+        0.24729990400373936,
+        0.2000001259148121,
+        0.30209985561668873,
+        0.18829992040991783,
+        0.21920003928244114,
+        0.19689998589456081,
+        0.21780002862215042,
+        0.19910000264644623,
+        0.22440007887780666,
+        0.2196000423282385,
+        0.20350003615021706,
+        0.23819995112717152,
+        0.19319984130561352,
+        0.19740010611712933,
+        0.33810012973845005,
+        0.33359997905790806,
+        0.3228001296520233,
+        0.3377001266926527
+      ],
+      "model": "structured_table",
+      "opponent": "production",
+      "opponent_reward": 77664.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 159.43359375,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26990,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 95772.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 8.953032493591309,
+      "fallback": 719,
+      "game_margin": 0.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.20779995247721672,
+        0.12230011634528637,
+        0.13189995661377907,
+        0.18819980323314667,
+        0.2164999023079872,
+        0.14230003580451012,
+        0.16959989443421364,
+        0.1441999338567257,
+        0.14500017277896404,
+        0.15760003589093685,
+        0.15569990500807762,
+        0.1764001790434122,
+        0.15680002979934216,
+        0.24449988268315792,
+        0.20350003615021706,
+        0.1729999203234911,
+        0.20080013200640678,
+        0.18780003301799297,
+        0.183899886906147,
+        0.1776998396962881,
+        0.19420008175075054,
+        0.278000021353364,
+        0.18480001017451286,
+        0.17150002531707287,
+        0.1770998351275921,
+        0.3334998618811369,
+        0.18739979714155197,
+        0.19489997066557407,
+        0.25940011255443096,
+        0.16589998267591
+      ],
+      "model": "structured_table",
+      "opponent": "production",
+      "opponent_reward": 95772.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 159.5234375,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26991,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 95772.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 8.930287837982178,
+      "fallback": 719,
+      "game_margin": 0.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.22389995865523815,
+        0.21290010772645473,
+        0.14610006473958492,
+        0.21629990078508854,
+        0.21430011838674545,
+        0.2570999786257744,
+        0.2226999495178461,
+        0.21279999054968357,
+        0.13930001296103,
+        0.1775999553501606,
+        0.27199997566640377,
+        0.1550000160932541,
+        0.1868999097496271,
+        0.19950000569224358,
+        0.17830007709562778,
+        0.17939996905624866,
+        0.2218999434262514,
+        0.34229992888867855,
+        0.3606998361647129,
+        0.2546000760048628,
+        0.21540001034736633,
+        0.1821001060307026,
+        0.18310011364519596,
+        0.34600007347762585,
+        0.2932001370936632,
+        0.2980001736432314,
+        0.16709999181330204,
+        0.2172000240534544,
+        0.3065001219511032,
+        0.28820009902119637
+      ],
+      "model": "structured_table",
+      "opponent": "production",
+      "opponent_reward": 95772.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 159.41796875,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26991,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 91871.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 1,
+      "elapsed_seconds": 9.061224699020386,
+      "fallback": 695,
+      "game_margin": -7739.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.1192998606711626,
+        0.21359999664127827,
+        0.18969993107020855,
+        0.16080006025731564,
+        0.25880010798573494,
+        0.13409997336566448,
+        0.1346999779343605,
+        0.13839988969266415,
+        0.14609983190894127,
+        0.14839996583759785,
+        0.15199999324977398,
+        0.19440008327364922,
+        0.2576999831944704,
+        0.1892000436782837,
+        0.17200014553964138,
+        0.17470004968345165,
+        0.17370004206895828,
+        0.17910008318722248,
+        0.2749999985098839,
+        0.17279991880059242,
+        0.2014001365751028,
+        0.18019997514784336,
+        0.18450012430548668,
+        0.18540001474320889,
+        0.2856000792235136,
+        0.18740002997219563,
+        0.17649983055889606,
+        0.19129994325339794,
+        0.19550020806491375,
+        0.1897001639008522
+      ],
+      "model": "structured_table",
+      "opponent": "production",
+      "opponent_reward": 99610.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "dump_only": {
+          "changes": 1,
+          "turns": 24
+        },
+        "production_continuation": {
+          "changes": 0,
+          "turns": 695
+        }
+      },
+      "rss_mib": 159.08984375,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 1,
+          "triggers": 24,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26992,
+      "status_failure": false,
+      "triggers": 24,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 98694.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 9.013121366500854,
+      "fallback": 719,
+      "game_margin": 10800.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.1846000086516142,
+        0.17719995230436325,
+        0.13970001600682735,
+        0.14699995517730713,
+        0.16009993851184845,
+        0.259599881246686,
+        0.2413999754935503,
+        0.23310002870857716,
+        0.16939989291131496,
+        0.1805000938475132,
+        0.22160005755722523,
+        0.2134998794645071,
+        0.1930000726133585,
+        0.17869984731078148,
+        0.19980012439191341,
+        0.20659994333982468,
+        0.27520000003278255,
+        0.30269986018538475,
+        0.2047000452876091,
+        0.21689990535378456,
+        0.24879979901015759,
+        0.1821999903768301,
+        0.21909992210566998,
+        0.22280006669461727,
+        0.23540016263723373,
+        0.28680008836090565,
+        0.18989993259310722,
+        0.3044998738914728,
+        0.21359999664127827,
+        0.20289979875087738
+      ],
+      "model": "structured_table",
+      "opponent": "production",
+      "opponent_reward": 87894.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 159.08203125,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26992,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 117171.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 8.982673168182373,
+      "fallback": 719,
+      "game_margin": -8354.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.1914000604301691,
+        0.13320008292794228,
+        0.2047000452876091,
+        0.21879980340600014,
+        0.13980013318359852,
+        0.13839988969266415,
+        0.13870000839233398,
+        0.20340015180408955,
+        0.13739988207817078,
+        0.15580002218484879,
+        0.24230009876191616,
+        0.15239999629557133,
+        0.1564000267535448,
+        0.16680010594427586,
+        0.1962999813258648,
+        0.18039997667074203,
+        0.18019997514784336,
+        0.26369979605078697,
+        0.1784998457878828,
+        0.1762998290359974,
+        0.17550005577504635,
+        0.2816000487655401,
+        0.2671000547707081,
+        0.16739987768232822,
+        0.17479993402957916,
+        0.18900004215538502,
+        0.16739987768232822,
+        0.17829984426498413,
+        0.16529997810721397,
+        0.2410002052783966
+      ],
+      "model": "structured_table",
+      "opponent": "production",
+      "opponent_reward": 125525.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 159.52734375,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26993,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 125525.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 9.237083196640015,
+      "fallback": 719,
+      "game_margin": 8354.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.13110018335282803,
+        0.18070009537041187,
+        0.1721999142318964,
+        0.22569997236132622,
+        0.2351999282836914,
+        0.23030000738799572,
+        0.24250010028481483,
+        0.22619985975325108,
+        0.1688001211732626,
+        0.24069985374808311,
+        0.219699926674366,
+        0.27909991331398487,
+        0.16240007244050503,
+        0.19289995543658733,
+        0.17780018970370293,
+        0.1743000466376543,
+        0.3146999515593052,
+        0.21410011686384678,
+        0.24969992227852345,
+        0.24189986288547516,
+        0.22149994038045406,
+        0.26459991931915283,
+        0.20740018226206303,
+        0.29680016450583935,
+        0.22660009562969208,
+        0.3464999608695507,
+        0.260799890384078,
+        0.20159990526735783,
+        0.17409981228411198,
+        0.15740003436803818
+      ],
+      "model": "structured_table",
+      "opponent": "production",
+      "opponent_reward": 117171.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 159.59375,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26993,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 66585.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 9.185510396957397,
+      "fallback": 719,
+      "game_margin": -11215.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.18470012582838535,
+        0.17280015163123608,
+        0.19599986262619495,
+        0.1970999874174595,
+        0.13930001296103,
+        0.22120005451142788,
+        0.14139991253614426,
+        0.13820012100040913,
+        0.2177001442760229,
+        0.15940004959702492,
+        0.15400000847876072,
+        0.2388001885265112,
+        0.1533001195639372,
+        0.16649998724460602,
+        0.16309996135532856,
+        0.2641999162733555,
+        0.1838000025600195,
+        0.19409996457397938,
+        0.17739995382726192,
+        0.2911000046879053,
+        0.17450004816055298,
+        0.1775000710040331,
+        0.1830998808145523,
+        0.17099990509450436,
+        0.19080005586147308,
+        0.17140014097094536,
+        0.19190018065273762,
+        0.17250003293156624,
+        0.18239999189972878,
+        0.19349996000528336
+      ],
+      "model": "structured_table",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 77800.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 159.0078125,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26990,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 66585.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 9.13886046409607,
+      "fallback": 719,
+      "game_margin": -11215.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.20519993267953396,
+        0.15580002218484879,
+        0.17199991270899773,
+        0.2134998794645071,
+        0.18700002692639828,
+        0.17279991880059242,
+        0.23780018091201782,
+        0.24829991161823273,
+        0.17579994164407253,
+        0.17530005425214767,
+        0.2538000699132681,
+        0.16699987463653088,
+        0.2568999771028757,
+        0.1645998563617468,
+        0.2080998383462429,
+        0.22430019453167915,
+        0.20570005290210247,
+        0.30589988455176353,
+        0.21379999816417694,
+        0.2202000468969345,
+        0.30479999259114265,
+        0.19620009697973728,
+        0.2975999377667904,
+        0.17879996448755264,
+        0.19689998589456081,
+        0.22029993124306202,
+        0.3401001449674368,
+        0.17699995078146458,
+        0.16649998724460602,
+        0.1620999537408352
+      ],
+      "model": "structured_table",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 77800.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 159.01171875,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26990,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 78652.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 9.120103359222412,
+      "fallback": 719,
+      "game_margin": -9536.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.13810000382363796,
+        0.13519986532628536,
+        0.13189995661377907,
+        0.1292999368160963,
+        0.20530004985630512,
+        0.1433000434190035,
+        0.1371998805552721,
+        0.2087999600917101,
+        0.13640010729432106,
+        0.15279999934136868,
+        0.15540001913905144,
+        0.1588000450283289,
+        0.24129985831677914,
+        0.26110000908374786,
+        0.17910008318722248,
+        0.1642000861465931,
+        0.1680001150816679,
+        0.1900000497698784,
+        0.16920012421905994,
+        0.18540001474320889,
+        0.17250003293156624,
+        0.22460008040070534,
+        0.2625000197440386,
+        0.16700010746717453,
+        0.1860000193119049,
+        0.2630001399666071,
+        0.18740002997219563,
+        0.1829001121222973,
+        0.24729990400373936,
+        0.23419992066919804
+      ],
+      "model": "structured_table",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 88188.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 158.9453125,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26991,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 78652.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 9.193555355072021,
+      "fallback": 719,
+      "game_margin": -9536.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.13759988360106945,
+        0.1938999630510807,
+        0.2039000391960144,
+        0.20739994943141937,
+        0.2202000468969345,
+        0.18620002083480358,
+        0.18789991736412048,
+        0.16160006634891033,
+        0.17060013487935066,
+        0.1509999856352806,
+        0.1855997834354639,
+        0.17080013640224934,
+        0.1797000877559185,
+        0.16479985788464546,
+        0.3258998040109873,
+        0.27359998784959316,
+        0.22080005146563053,
+        0.20299991592764854,
+        0.31429994851350784,
+        0.23870007134974003,
+        0.193099956959486,
+        0.3955999854952097,
+        0.22780010476708412,
+        0.22479984909296036,
+        0.19040005281567574,
+        0.3315999638289213,
+        0.2865998540073633,
+        0.23690005764365196,
+        0.2731999848037958,
+        0.3627000842243433
+      ],
+      "model": "structured_table",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 88188.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 158.7578125,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26991,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 67817.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 9.253883600234985,
+      "fallback": 719,
+      "game_margin": -6672.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.1246000174432993,
+        0.1409000251442194,
+        0.19980012439191341,
+        0.143399927765131,
+        0.13269996270537376,
+        0.1446001697331667,
+        0.16440008766949177,
+        0.1417999155819416,
+        0.13980013318359852,
+        0.2794000320136547,
+        0.15450012870132923,
+        0.16089994460344315,
+        0.25749998167157173,
+        0.16769999638199806,
+        0.1783999614417553,
+        0.1651998609304428,
+        0.17719995230436325,
+        0.27520000003278255,
+        0.1781000755727291,
+        0.19589997828006744,
+        0.27600000612437725,
+        0.282099936157465,
+        0.17250003293156624,
+        0.17630006186664104,
+        0.2593998797237873,
+        0.19890000112354755,
+        0.2758000046014786,
+        0.27600000612437725,
+        0.20110001787543297,
+        0.2066998276859522
+      ],
+      "model": "structured_table",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 74489.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 158.4140625,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26992,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 95786.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 9.202575445175171,
+      "fallback": 719,
+      "game_margin": 5936.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.12640003114938736,
+        0.15909993089735508,
+        0.147499842569232,
+        0.15690014697611332,
+        0.13449997641146183,
+        0.15139998868107796,
+        0.13329996727406979,
+        0.16289995983242989,
+        0.13830000534653664,
+        0.23589981719851494,
+        0.15059998258948326,
+        0.18159998580813408,
+        0.20679994486272335,
+        0.2707999665290117,
+        0.2916001249104738,
+        0.21039997227489948,
+        0.210900092497468,
+        0.20949984900653362,
+        0.29610004276037216,
+        0.22240006364881992,
+        0.22389995865523815,
+        0.2794000320136547,
+        0.21399999968707561,
+        0.2188999205827713,
+        0.28280005790293217,
+        0.17770007252693176,
+        0.2196000423282385,
+        0.22609997540712357,
+        0.19149994477629662,
+        0.1604999415576458
+      ],
+      "model": "structured_table",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 89850.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 159.234375,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26992,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 119600.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 9.176673650741577,
+      "fallback": 719,
+      "game_margin": -17906.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.125400023534894,
+        0.13400008901953697,
+        0.15400000847876072,
+        0.17650006338953972,
+        0.13509998098015785,
+        0.1450998242944479,
+        0.18949992954730988,
+        0.20839995704591274,
+        0.13810000382363796,
+        0.1512998715043068,
+        0.1504998654127121,
+        0.15050009824335575,
+        0.16760011203587055,
+        0.16409996896982193,
+        0.28000003658235073,
+        0.33570011146366596,
+        0.1759000588208437,
+        0.3383001312613487,
+        0.16709999181330204,
+        0.18269987776875496,
+        0.1960000954568386,
+        0.20290003158152103,
+        0.1775999553501606,
+        0.27279998175799847,
+        0.1835001166909933,
+        0.17010001465678215,
+        0.25349995121359825,
+        0.17199991270899773,
+        0.16369996592402458,
+        0.24720001965761185
+      ],
+      "model": "structured_table",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 137506.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 158.87890625,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26993,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    },
+    {
+      "candidate_reward": 127425.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "changes": 0,
+      "elapsed_seconds": 9.173618078231812,
+      "fallback": 719,
+      "game_margin": -5403.0,
+      "illegal_actions": 0,
+      "inference_ms": [
+        0.14159991405904293,
+        0.13810000382363796,
+        0.2101000864058733,
+        0.23559993132948875,
+        0.15660002827644348,
+        0.16289995983242989,
+        0.23709982633590698,
+        0.15549990348517895,
+        0.2297998871654272,
+        0.26190001517534256,
+        0.16620010137557983,
+        0.16460008919239044,
+        0.22580008953809738,
+        0.16480009071528912,
+        0.2576999831944704,
+        0.1813999842852354,
+        0.2166999038308859,
+        0.18960004672408104,
+        0.1846998929977417,
+        0.21239998750388622,
+        0.220100162550807,
+        0.23569981567561626,
+        0.3270998131483793,
+        0.29990007169544697,
+        0.4208001773804426,
+        0.17830007709562778,
+        0.23170001804828644,
+        0.28389994986355305,
+        0.18660002388060093,
+        0.2679999452084303
+      ],
+      "model": "structured_table",
+      "opponent": "repaired_yarn14",
+      "opponent_reward": 132828.0,
+      "opponent_status": "DONE",
+      "option_counts": {
+        "production_continuation": {
+          "changes": 0,
+          "turns": 719
+        }
+      },
+      "rss_mib": 159.17578125,
+      "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+      "schema_failures": 0,
+      "seat_day": {
+        "0": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "1": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "10": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "11": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "12": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "13": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "14": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "15": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "16": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "17": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "18": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "19": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "2": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "20": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "21": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "22": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "23": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "24": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "25": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "26": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "27": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "28": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "29": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 23
+        },
+        "3": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "4": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "5": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "6": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "7": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "8": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        },
+        "9": {
+          "changes": 0,
+          "triggers": 0,
+          "turns": 24
+        }
+      },
+      "seed": 26993,
+      "status_failure": false,
+      "triggers": 0,
+      "turns": 719
+    }
+  ],
+  "kind": "high_capacity_state_student_gate",
+  "run_key": "931c93017c6e6ccb786f5e07e41aacea0a59a2b0c825abb818dc482b82955491",
+  "selected_model": null,
+  "stage": "development",
+  "summaries": {
+    "shallow_cart": {
+      "production": {
+        "action_change_rate": 0.11839360222531294,
+        "candidate_floor_by_seat": {
+          "0": 0,
+          "1": 0
+        },
+        "ci_high": 0.48990002040399916,
+        "ci_low": 0.0,
+        "cluster_rows": [
+          {
+            "cluster": 26990,
+            "games": 2,
+            "margin_sum": -27370.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 26991,
+            "games": 2,
+            "margin_sum": -77287.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 26992,
+            "games": 2,
+            "margin_sum": -80193.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 26993,
+            "games": 2,
+            "margin_sum": -8797.0,
+            "outcome": 0.0
+          }
+        ],
+        "cvar_20_game_margin": -46757.5,
+        "fallback_coverage": 0.49235048678720444,
+        "games": 8,
+        "illegal_actions": 0,
+        "inference_ms": {
+          "p50": 0.21979992743581533,
+          "p95": 0.3376301145181059,
+          "p99": 0.39851305307820434
+        },
+        "mean_candidate_vs_opponent_margin": -24205.875,
+        "opponent_floor_by_seat": {
+          "0": 0,
+          "1": 0
+        },
+        "paired_score": 0.0,
+        "schema_failures": 0,
+        "seat_health": true,
+        "status_failures": 0,
+        "verdict": "FAIL_STRICT_GATE",
+        "worker_rss_mib_max": 160.578125
+      },
+      "repaired_yarn14": {
+        "action_change_rate": 0.1079624478442281,
+        "candidate_floor_by_seat": {
+          "0": 0,
+          "1": 0
+        },
+        "ci_high": 0.48990002040399916,
+        "ci_low": 0.0,
+        "cluster_rows": [
+          {
+            "cluster": 26990,
+            "games": 2,
+            "margin_sum": -36932.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 26991,
+            "games": 2,
+            "margin_sum": -33480.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 26992,
+            "games": 2,
+            "margin_sum": -76174.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 26993,
+            "games": 2,
+            "margin_sum": -48098.0,
+            "outcome": 0.0
+          }
+        ],
+        "cvar_20_game_margin": -38087.0,
+        "fallback_coverage": 0.5297287899860917,
+        "games": 8,
+        "illegal_actions": 0,
+        "inference_ms": {
+          "p50": 0.22520008496940136,
+          "p95": 0.3470098599791527,
+          "p99": 0.3691049455665052
+        },
+        "mean_candidate_vs_opponent_margin": -24335.5,
+        "opponent_floor_by_seat": {
+          "0": 0,
+          "1": 0
+        },
+        "paired_score": 0.0,
+        "schema_failures": 0,
+        "seat_health": true,
+        "status_failures": 0,
+        "verdict": "FAIL_STRICT_GATE",
+        "worker_rss_mib_max": 160.8203125
+      }
+    },
+    "structured_table": {
+      "production": {
+        "action_change_rate": 0.0003477051460361613,
+        "candidate_floor_by_seat": {
+          "0": 0,
+          "1": 0
+        },
+        "ci_high": 0.9544139373553637,
+        "ci_low": 0.3006360524426366,
+        "cluster_rows": [
+          {
+            "cluster": 26990,
+            "games": 2,
+            "margin_sum": 1036.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 26991,
+            "games": 2,
+            "margin_sum": 0.0,
+            "outcome": 0.5
+          },
+          {
+            "cluster": 26992,
+            "games": 2,
+            "margin_sum": 3061.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 26993,
+            "games": 2,
+            "margin_sum": 0.0,
+            "outcome": 0.5
+          }
+        ],
+        "cvar_20_game_margin": -8046.5,
+        "fallback_coverage": 0.9916550764951322,
+        "games": 8,
+        "illegal_actions": 0,
+        "inference_ms": {
+          "p50": 0.19215000793337822,
+          "p95": 0.3027898608706891,
+          "p99": 0.34455701708793635
+        },
+        "mean_candidate_vs_opponent_margin": 512.125,
+        "opponent_floor_by_seat": {
+          "0": 0,
+          "1": 0
+        },
+        "paired_score": 0.75,
+        "schema_failures": 0,
+        "seat_health": true,
+        "status_failures": 0,
+        "verdict": "FAIL_STRICT_GATE",
+        "worker_rss_mib_max": 159.75
+      },
+      "repaired_yarn14": {
+        "action_change_rate": 0.0,
+        "candidate_floor_by_seat": {
+          "0": 0,
+          "1": 0
+        },
+        "ci_high": 0.48990002040399916,
+        "ci_low": 0.0,
+        "cluster_rows": [
+          {
+            "cluster": 26990,
+            "games": 2,
+            "margin_sum": -22430.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 26991,
+            "games": 2,
+            "margin_sum": -19072.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 26992,
+            "games": 2,
+            "margin_sum": -736.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 26993,
+            "games": 2,
+            "margin_sum": -23309.0,
+            "outcome": 0.0
+          }
+        ],
+        "cvar_20_game_margin": -14560.5,
+        "fallback_coverage": 1.0,
+        "games": 8,
+        "illegal_actions": 0,
+        "inference_ms": {
+          "p50": 0.1868000254034996,
+          "p95": 0.30014506774023164,
+          "p99": 0.35388610791414943
+        },
+        "mean_candidate_vs_opponent_margin": -8193.375,
+        "opponent_floor_by_seat": {
+          "0": 0,
+          "1": 0
+        },
+        "paired_score": 0.0,
+        "schema_failures": 0,
+        "seat_health": true,
+        "status_failures": 0,
+        "verdict": "FAIL_STRICT_GATE",
+        "worker_rss_mib_max": 159.234375
+      }
+    }
+  },
+  "verdict": "SMOKE_ONLY"
+}

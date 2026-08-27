@@ -4,7 +4,7 @@
 
 ## 1. 当前状态
 
-状态口径：2026-08-26T15:37:04Z CLI；`date` 为 UTC，北京时间 = UTC+8。公开分是动态外部观测，不是跨时间策略消融；历史分数随对手迭代会变弱，不能据此重写旧实验结论。墙钟等待至少 **2 小时**；提交后若已出现公开败局，将该 submission 的 publicScore 视为实际上限已锁定。仍须攒够对局看 W/L，禁止按分钟分轮换。
+状态口径：2026-08-27。公开榜快照均为带时间的动态外部观测，不能作为当前排名或跨时间策略消融；历史分数随对手迭代会变弱。线上 replay 已观察到 `module_version=1.32.7`，审计 wheel 证明其相对历史本地 1.32.6 存在稀缺侧定价行为变化，因此旧引擎 teacher/student 证据只保留历史或开发诊断效力。
 
 压缩/接管必须保留：`main` 是唯一集成真相；实验分支只许 `exp/<os>/<topic>`；teacher-v1 `0745be0` 是归档；脏工作区已 `stash@{0}`（勿合入 main）。`.wt_value_atlas` 停在 `exp/win/market-03`，不是 VALUE-02。
 
@@ -12,24 +12,24 @@
 |---|---|---|
 | `main` production | `staged_cap2=true`、`terminal_sweep=true`、`opening_book=false`；三象限上限，wheat 50 / melon 15 / strawberry 34；Hungarian；其余研究层 OFF | `src/agent/params/strategy.json`；`main` 尚未合入 P3 overlay |
 | incumbent | `55475353` / `6ad08fe`，可恢复安全锚；`55514254`、`55575310`、`55594768` 是同策略 lineage 的 restore，不是新策略 | `SUBMISSIONS.md` |
-| 最新 challenger | `55772526` repaired-yarn14 seat1 | CLI **860.3** COMPLETE（观察 `2026-08-26T15:37:04Z`；动态分）。artifact 不可恢复，暂不做策略归因 | `SUBMISSIONS.md` ledger；`ART-UNRECOVERED-55772526` / `LEGACY_NO_REVIEW` |
-| 上一 challenger | `55604954` melon12。同刻 CLI **888.4** | catalog 37 public 19W/18L |
-| dump 仍在榜 | `55599729` dump_shed。同刻 CLI **914.2** | 已不在 latest-2（被 yarn14 挤出） |
+| 2026-08-26 challenger 快照 | `55772526` repaired-yarn14 seat1 | CLI **860.3** COMPLETE（观察 `2026-08-26T15:37:04Z`；不是当前分）。artifact 不可恢复，暂不做策略归因 | `SUBMISSIONS.md` ledger；`ART-UNRECOVERED-55772526` / `LEGACY_NO_REVIEW` |
+| 同期上一 challenger 快照 | `55604954` melon12。同刻 CLI **888.4** | catalog 37 public 19W/18L；不能外推到当前榜 |
+| 同期 dump 快照 | `55599729` dump_shed。同刻 CLI **914.2** | 当时已不在 latest-2（被 yarn14 挤出） |
 | 被挤出槽位 | sticky `55594744`、restore `55594768`、dump `55599729` 均已离开 latest-2 | CLI 2026-08-19T03:41Z |
-| latest-2 | `{55772526=860.3, 55611330=860.9}` | CLI `2026-08-26T15:37:04Z`; publicScore 动态。55772526 artifact 不可恢复，禁止据此归因或重建。 |
+| latest-2 历史快照 | `{55772526=860.3, 55611330=860.9}` | 仅指 CLI `2026-08-26T15:37:04Z`；当前状态必须上传前实时查询。55772526 artifact 不可恢复，禁止据此归因或重建。 |
 | 生产与线上差异 | `main` 仍无 overlay、仍 melon 15 / yarn 18。线上最新包是 melon12+yarn14 | 实验树 `.wt_yarn_herd14`；`main` 未改 |
-| 总体差距 | 本地对自身 live 近亲的极强结果没有等比例转化为强手层胜率。公开榜第一 **tetsuya 3127.5**（2026-08-19 CLI）；カワシギ **3127.1** 第二。我方启发式带约 890–930 | 不可把 BT rating 当现金比例；第一名会换人 |
+| 总体差距（历史观测） | 本地对自身 live 近亲的极强结果没有等比例转化为强手层胜率。`2026-08-19` CLI 曾观察 tetsuya 3127.5、カワシギ 3127.1、我方约 890–930；这些数值已过时 | 不可把 BT rating 当现金比例；任何当前排名必须实时查询 |
 
 ## 2. 路线组合看板
 
 | 路线 | Problem ID | 当前最好证据 | 已排除的具体实现 | 当前状态 | 下一问题 |
 |---|---|---|---|---|---|
-| 机制与账本 | `MECH-01` | 1.32.6 的动作、价格、town、作物、动物与库存关键语义已有源码/微测 | 旧 1.32.4 town 阶跃、错误 SELL/BUY 假设 | `STABLE_FOUNDATION` | 仅在版本或未覆盖边界变化时重开 |
+| 机制与账本 | `MECH-01` | 1.32.6 历史环境已 pin；1.32.7 wheel/source 已审计并完成 719-step 微测 | 旧 1.32.4 town 阶跃、错误 SELL/BUY 假设；用 1.32.6 teacher 授权 1.32.7 promotion | `REOPENED_VERSION_DELTA` | 补齐 1.32.7 scarcity hinge 的机制测试与所有依赖账本重建 |
 | 生产与资本 | `ECON-01` | staged 三象限、mixed herd、terminal sweep 构成当前启发式基线 | Q48 coarse posture、Windows capital beam v1/v2、P2/P2B 玩具账本 executor | `OPEN` | 需要 engine-aligned、能维持活农场且显示 oracle gap 的资本模型 |
 | 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设。TOP10 近窗同时存在「不砸肥」与「肥 1800–2900」两盆，说明共享市场仍可能有价值，但当前瓶颈是我方达不到那些产能/现金路径 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现；用 TOP10 切片「关闭市场线」 | `OPEN / PORTFOLIO_FROZEN` | 教师能在引擎里达到 dump 规模库存或证明该规模无 oracle gap 之前，不新开 MARKET/OPP 卡 |
 | 路径与调度 | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010 | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN` | 建立含障碍、rank、资源、deadline 的 engine-aligned 小任务图 oracle |
 | 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator；把线上 1s/6.5GiB 当作教师停止条件 | `OPEN / HIGHEST` | `unbounded-offline` 计划编译器 + 引擎反事实，目标打赢公开高分层的可执行对照；高分层只做 Observe 网格 |
-| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | P3 lookup 三个 split 均改善 production，端口等价 | replay 动作模仿、无 oracle gap teacher、复用 seed 的 crop-cap 蒸馏、**把高分层当教师** | `OPEN` | 教师必须强于高分 frontier；高分层只做搜索剪枝。不先选 CART、GBDT 或深网 |
+| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher/ranking、observable feature extractor、table/CART、projection/fallback 与并行评测资产可复用 | replay 动作模仿、day-only/no-op student、best-plan-prefix 状态覆盖不足、**把高分层当教师** | `OPEN / HIGHEST` | 用 production/on-policy mixture 修复训练状态支持，再评估 residual student；不重复同类 30 小时 teacher run |
 | 评测外部有效性 | `EVAL-01` | 双座位 cluster、Wilson、CVaR、封印 holdout；`55604954` 全窗口 19W/18L 显示败局主要是对手 SELL/现金更强，我方板面几乎相同 | 8 场 dump 便利样本、只留败局、弱锚点饱和、短期 public score、用 land2 day-6 签名冒充榜首 oracle | `OPEN / CROSS-CUTTING` | 高分层是剪枝/状态网格，不是蒸馏标签；不得用混合场 19/18 当强手层 Wilson |
 
 ## 3. 关键路线结论
@@ -87,6 +87,28 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 **`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `BLOCKED_EVALUATOR_REPAIR`。** 禁止打包。蒸馏未授权。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
+
+### CARD-HIGH-CAPACITY-STATE-DISTILL-V2 Current-engine table/CART feasibility
+
+- **状态**：`DECIDED_REJECT_DEVELOPMENT_FEASIBILITY`。分支 `exp/win/high-capacity-state-distill-v2`，base `origin/main@88f6c84`。正式 teacher 未启动；train/validation/holdout 未读；EVAL-01/package/upload 未运行。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`no`（本实现已决）；**distance_to_upload**：`BLOCKED: rejected implementation`。
+- **引擎边界**：线上 replay 观察 1.32.7；审计 wheel SHA-256 `2a1bb862...c4c8f`，`kaggriculture.py` SHA-256 `bc8a5487...e653e`。1.32.7 将 CARROT/TOMATO/EGG 稀缺侧曲线改为 hinge，旧 1.32.6 正式证据不能授权当前 promotion。
+- **前任卡**：`HIGH-CAPACITY-STATE-DISTILL-001` 在 1.32.6 完成 32/64 jobs 后中断，另有 16 个 layer-14 checkpoint；因 base、engine、checkpoint identity 与不可达 day-30 合同失效，标 `SUPERSEDED_BY_RELEASE_BASE_AND_ENGINE_CHANGE`，只可作开发诊断，禁止续跑。
+- **低成本判断**：旧 928 行拟合中 table fidelity `0.9946` 但 fallback `0.9634`；CART fidelity `0.4677`、fallback `0.4526`。1.32.7 development closed-loop 中 table 相对 production action-change `0.00035`、fallback `0.9917`，是近 no-op；CART 相对 production mean margin `-24205.875`，四个 seed cluster 全负。两者均 0 crash/illegal/floor，说明链路健康但状态支持错误。
+- **决策范围**：拒绝“只在 teacher best-plan prefix 上标注，再用 exact table/CART 直接闭环”的具体实现；不拒绝蒸馏、table/tree 家族、teacher 搜索或已审计 runner。确定结论为 `DO_NOT_RUN_FULL_30_HOUR_TEACHER_FOR_THIS_PIPELINE`，因为增加独立 best trajectory 不会补齐 production/student-reachable states。
+- **证据**：`src/agent/experiments/results/high_capacity_state_distill_v2/{engine_1_32_7_audit,predecessor_interrupted_manifest,development_student_from_partial_1_32_6,development_closed_loop,decision}.json`。
+
+### CARD-ON-POLICY-RESIDUAL-DISTILL Production-supported residual student
+
+- **状态**：`PLAN_READY`；下一实验必须从届时最新 `origin/main` 新建 `exp/win/on-policy-residual-distill`，不得在已决 CARD-002 分支继续。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：development support audit -> teacher/train -> validation -> sealed holdout -> EVAL-01 -> release/package/guard。
+- **Problem**：`VALUE-01`、`DISTILL-01`、`EVAL-01`。单一设计变化是把 label state generator 从 teacher-best-only 改为 production/on-policy mixture；feature extractor、official-engine utility/rank/regret、projection/fallback、checkpoint schema v2 和 paired runner 保持冻结。
+- **假设**：对 production-reachable 与受控 student-deviation states 做 counterfactual option valuation，可让 residual student 在 action-change `>=0.05`、fallback `<=0.50` 下保留正向闭环 margin；replay action 仍禁止作为 label。
+- **输入/输出与信息边界**：输入仅含 ONLINE 可观测 state；输出为相对 production continuation 的 option utility/rank/regret 与默认安全 fallback。seed 必须按 cluster 分组且 train/validation/holdout disjoint；teacher 的未来 rollout 是离线 privileged supervision，不得泄露到在线特征。
+- **开发门**：先用少量未封存 development seeds 构造 production roll-in + bounded intervention states，审计 state-support overlap、option regret、action-change、fallback、seat/day/state bucket 与闭环 margin。若 table 仍近 no-op 或树仍在 OOD bucket 破坏性外推，则 `DECIDED_REJECT_DEVELOPMENT_FEASIBILITY`，不得启动长 teacher。
+- **正式门**：开发门通过后才冻结新 prereg、engine/source/opponent hashes 和 fresh splits；长 teacher/search 由用户选择 `--workers`。随后严格按 train -> validation -> sealed holdout -> EVAL-01 -> release 执行，不降低 repaired yarn14 硬门，任一门失败即停止且不读后续 split。
+- **预算与健康**：短 fit/paired smoke 可由代理自行以 `<=16 workers` 执行；长 teacher 必须 checkpoint/ETA/RSS/父进程原子汇总并停在 human-in-the-loop。0 crash/status/schema/illegal/floor，双座位健康，p99 inference `<=5ms`，production 默认 OFF 与 OFF no-op 必须通过。
+- **交付**：新 prereg、state-mixture manifest/hash、支持度与 regret 诊断、冻结 student artifact、paired gates、decision；无用户明确批准不得上传 Kaggle。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 

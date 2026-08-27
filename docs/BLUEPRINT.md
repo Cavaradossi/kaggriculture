@@ -3,7 +3,7 @@
 > 对齐真源：MODELING.md / COMPETITION_OVERVIEW.md 机制复核 2026-08-11；TESTING.md 风险目录复核 2026-08-11
 > 版本追踪：E0 冻结时一并记录 MODELING.md / COMPETITION_OVERVIEW.md / TESTING.md 内容哈希与 `kaggriculture.py` 哈希，供 BUILD_ID 反查与防漂移。
 > 适用：单人 + AI coding agent；仅保留技术依赖与门禁，不含开发排期
-> 本地正式基线：PyPI `kaggle-environments==1.32.6`，wheel 内 `kaggriculture.py` SHA-256 `fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf`；与 upstream commit `1fa13d78387eb3661b1e621a4f5df150e6c3b646`（"Kaggriculture town rebalance" #1394）内容逐字节一致。相对 1.32.4 的引擎增量仅 2 个 commit（`0528e46c` LOCKED 访问格可用 shed、`1fa13d78` town 再平衡），其中 `townCenterSellInterval` 默认值 12→24 且 town center 爬坡被删除，属经济量级变化——详见 MODELING B.3。已完成环境创建与 720 回合冒烟；线上后台版本仍须由 replay/提交确认。
+> 环境基线按用途分离：1.32.6 / `fb9215c5...2bcf` 保留历史复现；当前线上 replay 与新 promotion 工作绑定已审计 1.32.7 / `bc8a5487...e653e`。1.32.7 的 scarcity hinge 属行为变化，依赖价格的 capability、账本、teacher 和学生证据必须重新绑定，不能从 1.32.6 继承授权。
 
 ## 0. 文档治理 v2（2026-08-14）
 
@@ -385,12 +385,12 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 
 | 范围 | 状态 | 当前事实/剩余项 |
 |---|---|---|
-| E0–E1 环境与机制 | ready | wheel 1.32.6 与源码哈希已 pin；核心 capability 已覆盖，版本变化时必须重验 |
+| E0–E1 环境与机制 | ready-with-version-gap | 1.32.6 历史 pin 可复现；1.32.7 wheel/source 已审计且 719-step smoke 通过，scarcity hinge 依赖的 capability/账本微测仍须在 main 补齐 |
 | E2 运行与封装 | ready-with-gap | 分层 pytest、显式 release marker、BOUNDARY SCAN、720 smoke 与 PACKAGE 链路构成发布验证；测试数量以 `pytest --collect-only` 实测为准，不在蓝图固化；END-004/005 仍缺独立机制测试 |
 | E3–E5 生产 | active | 三象限 mixed-herd + Hungarian 为稳定锚；distilled-v1 线上仍未证明优于 `55475353` |
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
-| 离线 ML | contract-only | 已定义数据、训练、导出与晋级契约；尚无模型因该契约自动获得 production 授权 |
+| 离线 ML | active-with-state-support-gap | teacher/ranking、table/CART、projection、checkpoint v2 与 paired runner 可复用；best-plan-prefix student 已因 production/on-policy state support 不足被拒，下一卡只改变 state generator |
 | 研究治理 | ready | 当前问题、假设、实验协议见 `RESEARCH.md`；历史明细见 `EXPERIMENT_HISTORY.md` |
 
 提交前执行 `SUBMIT_CHECKLIST.md` 与 `TESTING.md` 的完整契约。旧 P0 清单、E5 option 施工过程、回放复盘和 P0–P11 搜索记录已原样迁入 `EXPERIMENT_HISTORY.md §15–§16`。
