@@ -64,6 +64,7 @@ LAYER = {
     "src.agent.budget": 0,
     "src.agent.degrade": 0,
     "src.agent.strategy": 0,  # takeover D-track feature-flag config primitive
+    "src.agent.state_feature_student": 0,  # static observable features + tree inference
     "src.agent.build_id": 0,
     "src.agent.lib": 0,
     "src.agent": 0,  # package __init__ must stay inert
