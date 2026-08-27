@@ -1,0 +1,55 @@
+{
+  "id": "ENGINE-1.32.7-MILESTONE-001",
+  "card": "CARD-ENGINE-1.32.7-MILESTONE",
+  "status": "PLAN_READY",
+  "class": "FOUNDATION",
+  "submission_capable": false,
+  "distance_to_upload": "not applicable; foundation milestone cannot authorize upload",
+  "base_main_commit": "88f6c847481a5ff7460168dd0d0a856acab8da0d",
+  "problem_ids": ["MECH-01", "ECON-01", "VALUE-01", "DISTILL-01"],
+  "hypothesis": "Binding the repository price oracle, tests, economic documentation, and bootstrap contract to the observed 1.32.7 engine removes cross-version false evidence while preserving unaffected 1.32.6 conclusions as historical reproduction only.",
+  "engine": {
+    "current_package": "kaggle-environments==1.32.7",
+    "wheel_sha256": "2a1bb862ad2d6463080f80f6a766f46d94b53fd57168cfeddb9857fc3dbc4c8f",
+    "source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+    "historical_package": "kaggle-environments==1.32.6",
+    "historical_source_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "verified_delta_scope": {
+    "changed": "CARROT, TOMATO, and EGG scarcity-side curves add hinge behavior; market_price passes T into shape evaluation",
+    "unchanged_by_source_diff": "all other kaggriculture.py behavior and all excess-supply price branches",
+    "affected_repository_consumers": [
+      "src/agent/lib/prices.py",
+      "src/agent/ledger/core.py",
+      "src/agent/ledger/timeline.py",
+      "src/agent/market_impact.py",
+      "counterfactual teacher and student evidence using 1.32.6"
+    ]
+  },
+  "scope": {
+    "code": "update the single price oracle to 1.32.7 and add fail-closed engine verification",
+    "tests": "official differential checks, hinge anchors, version/hash contract, unchanged excess-supply regression",
+    "economics": "recalculate MODELING 3.2/3.3 dynamic price claims and classify downstream evidence by version",
+    "bootstrap": ".venv is the current default; historical environments use explicit versioned names; no virtualenv directory is committed",
+    "governance": "archive completed engine-transition experiments and make main a self-contained handoff milestone"
+  },
+  "acceptance": [
+    "current engine package and source hash match the frozen contract",
+    "all official market-price differential probes pass on 1.32.7",
+    "CARROT/TOMATO/EGG hinge anchors match audited values",
+    "all excess-supply price curves remain unchanged from 1.32.6",
+    "default and release pytest sets pass",
+    "boundary scan, smoke720, mirrored episode, build ID, and package verification pass",
+    "production strategy flags are unchanged",
+    "documents distinguish current 1.32.7 authority from historical 1.32.6 reproduction",
+    "origin/main advances only by verified fast-forward and receives an annotated baseline tag"
+  ],
+  "stop_conditions": [
+    "source diff exceeds the preregistered price-scarcity scope",
+    "production behavior changes outside the price oracle and tests",
+    "any release verification fails without an in-scope repair",
+    "origin/main moves and prevents a clean audited fast-forward"
+  ],
+  "upload": "forbidden",
+  "historical_evidence_policy": "preserve artifacts and tags; do not rerun unaffected history, but invalidate promotion authority for any 1.32.6 price-sensitive teacher, ledger, or student result"
+}

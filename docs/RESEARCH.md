@@ -88,6 +88,16 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
+### CARD-ENGINE-1.32.7-MILESTONE Repository engine authority migration
+
+- **状态**：`PLAN_READY`。分支 `exp/win/engine-1.32.7-milestone`，base `origin/main@88f6c84`。这是引擎升级 FOUNDATION，不是策略实验。
+- **class**：`FOUNDATION`；**submission_capable**：`no`；**distance_to_upload**：`not applicable`。
+- **Problem**：`MECH-01`、`ECON-01`、`VALUE-01`、`DISTILL-01`。协议见 `src/agent/experiments/prereg/engine_1_32_7_milestone.json`。
+- **假设**：将价格真源、差分测试、解析经济模型、环境 bootstrap 和证据版本边界统一绑定到线上已观察并审计的 1.32.7，可消除跨版本假绿，同时保留 1.32.6 作为历史复现环境。
+- **影响边界**：源码逐字节差分只发现 CARROT/TOMATO/EGG 稀缺侧新增 hinge 及 `_shape(..., T)` 接线；其余引擎行为和所有过剩销售侧曲线不变。动态价格/采购/teacher utility 需重算；base-price 筛选锚点和未变机制不整体推倒。
+- **交付与通过线**：engine contract、1.32.7 price oracle、官方差分/版本 hash/hinge anchors、`.venv` 当前默认与历史环境约定、文档重算边界、完整 release set；全部通过后才允许快进 `origin/main` 并创建 `baseline/kaggriculture-1.32.7`。
+- **禁止**：本卡不改 production strategy flags，不授权 student/teacher 晋级，不读取 holdout，不上传 Kaggle，不删除历史证据。
+
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 
 - **状态**：`BLOCKED_EVALUATOR_REPAIR`。旧 frontier/top-live Falsify 电池使用了错误 replay row 与非确定 seed fallback，统一标为 `INVALID_REPLAY`，不得授权晋级；详见 `src/agent/experiments/results/stage2_replay_invalidation.json`。原电池 8 个 raw episode 当前不在本地，禁止用当前 top-live 池替代原 prereg，因此重跑在恢复原始审计数据前阻塞。Explain 与 vs-pass 过程记录保留；19100 未读。禁止蒸馏/打包。
