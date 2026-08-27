@@ -118,6 +118,7 @@ def compile_teacher_with_factory(
     beam: int,
     candidate_first: bool = True,
     checkpoint_path: str = None,
+    checkpoint_identity: Mapping[str, Any] = None,
     resume: bool = True,
 ):
     compiler = TimeExpandedCompiler(
@@ -130,6 +131,7 @@ def compile_teacher_with_factory(
         ),
         beam_width=int(beam),
         checkpoint_path=checkpoint_path,
+        checkpoint_identity=checkpoint_identity,
     )
     return compiler.run(DPNode(day=int(days[0]), state_key="root"), resume=resume)
 

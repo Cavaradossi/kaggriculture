@@ -1,3 +1,5 @@
+import pytest
+
 from tools.day_boundary_compiler import PRODUCTION_CONTINUATION
 from tools.time_expanded_plan_compiler import (
     DPNode,
@@ -65,6 +67,7 @@ def test_dp_checkpoint_resume(tmp_path):
         transition=transition,
         beam_width=2,
         checkpoint_path=str(ckpt),
+        checkpoint_identity={"run_key": "run-a", "seed": 1, "seat": 0},
     )
     first = compiler.run(DPNode(day=6, state_key="root"), resume=False)
     assert ckpt.exists()
@@ -79,25 +82,68 @@ def test_dp_checkpoint_resume(tmp_path):
         transition=transition2,
         beam_width=2,
         checkpoint_path=str(ckpt),
+        checkpoint_identity={"run_key": "run-a", "seed": 1, "seat": 0},
     ).run(DPNode(day=6, state_key="root"), resume=True)
     assert resumed["best"] == first["best"]
     assert transition2.calls == []
 
 
-def test_checkpoint_with_different_beam_is_not_resumed(tmp_path):
+def test_checkpoint_with_different_beam_is_rejected(tmp_path):
     ckpt = tmp_path / "beam-checkpoint.json"
     options = (PRODUCTION_CONTINUATION, "option_a")
     TimeExpandedCompiler(
         search_days=(6,), options=options,
         transition=SyntheticTransition({PRODUCTION_CONTINUATION: 0, "option_a": 2}),
         beam_width=1, checkpoint_path=str(ckpt),
+        checkpoint_identity={"run_key": "run-a", "seed": 1, "seat": 0},
     ).run(DPNode(day=6, state_key="root"), resume=False)
     transition = SyntheticTransition({PRODUCTION_CONTINUATION: 0, "option_a": 2})
+    with pytest.raises(ValueError, match="beam_width mismatch"):
+        TimeExpandedCompiler(
+            search_days=(6,), options=options, transition=transition,
+            beam_width=2, checkpoint_path=str(ckpt),
+            checkpoint_identity={"run_key": "run-a", "seed": 1, "seat": 0},
+        ).run(DPNode(day=6, state_key="root"), resume=True)
+
+
+def test_checkpoint_rejects_seed_or_seat_swap(tmp_path):
+    ckpt = tmp_path / "identity-checkpoint.json"
+    options = (PRODUCTION_CONTINUATION, "option_a")
     TimeExpandedCompiler(
-        search_days=(6,), options=options, transition=transition,
+        search_days=(6,), options=options,
+        transition=SyntheticTransition({"option_a": 2}),
         beam_width=2, checkpoint_path=str(ckpt),
-    ).run(DPNode(day=6, state_key="root"), resume=True)
-    assert transition.calls
+        checkpoint_identity={"run_key": "run-a", "seed": 1, "seat": 0},
+    ).run(DPNode(day=6, state_key="root"), resume=False)
+
+    for identity in (
+        {"run_key": "run-a", "seed": 2, "seat": 0},
+        {"run_key": "run-a", "seed": 1, "seat": 1},
+    ):
+        with pytest.raises(ValueError, match="checkpoint identity mismatch"):
+            TimeExpandedCompiler(
+                search_days=(6,), options=options,
+                transition=SyntheticTransition({"option_a": 2}),
+                beam_width=2, checkpoint_path=str(ckpt),
+                checkpoint_identity=identity,
+            ).run(DPNode(day=6, state_key="root"), resume=True)
+
+
+def test_checkpoint_rejects_legacy_payload_without_provenance(tmp_path):
+    ckpt = tmp_path / "legacy-checkpoint.json"
+    ckpt.write_text(
+        '{"kind":"time_expanded_plan_compiler_checkpoint","layer":0}',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="provenance schema mismatch"):
+        TimeExpandedCompiler(
+            search_days=(6,),
+            options=(PRODUCTION_CONTINUATION, "option_a"),
+            transition=SyntheticTransition({"option_a": 2}),
+            beam_width=2,
+            checkpoint_path=str(ckpt),
+            checkpoint_identity={"run_key": "run-a", "seed": 1, "seat": 0},
+        ).run(DPNode(day=6, state_key="root"), resume=True)
 
 
 def test_observation_state_key_is_stable_and_changes_with_posture():

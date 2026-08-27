@@ -160,6 +160,7 @@ class TimeExpandedCompiler:
         transition: TransitionFn,
         beam_width: int = 16,
         checkpoint_path: Optional[str] = None,
+        checkpoint_identity: Optional[Mapping[str, Any]] = None,
         production_name: str = PRODUCTION_CONTINUATION,
     ) -> None:
         if not options:
@@ -171,13 +172,33 @@ class TimeExpandedCompiler:
         self.transition = transition
         self.beam_width = max(1, int(beam_width))
         self.checkpoint_path = checkpoint_path
+        self.checkpoint_identity = dict(checkpoint_identity or {})
+        if self.checkpoint_path and not self.checkpoint_identity:
+            raise ValueError("checkpoint_identity is required when checkpoint_path is set")
         self.production_name = production_name
 
-    def _save(self, layer: int, nodes: Sequence[DPNode]) -> None:
+    def _expected_checkpoint_identity(self, initial: DPNode) -> Dict[str, Any]:
+        identity = dict(self.checkpoint_identity)
+        identity["initial_node_sha256"] = hashlib.sha256(
+            json.dumps(
+                initial.to_json(), sort_keys=True, separators=(",", ":"),
+                ensure_ascii=True,
+            ).encode("utf-8")
+        ).hexdigest()
+        return identity
+
+    def _save(
+        self,
+        layer: int,
+        nodes: Sequence[DPNode],
+        checkpoint_identity: Mapping[str, Any],
+    ) -> None:
         if not self.checkpoint_path:
             return
         payload = {
             "kind": "time_expanded_plan_compiler_checkpoint",
+            "schema_version": 2,
+            "checkpoint_identity": dict(checkpoint_identity),
             "layer": int(layer),
             "search_days": list(self.search_days),
             "option_names": list(self.options),
@@ -196,17 +217,25 @@ class TimeExpandedCompiler:
             if os.path.exists(temporary):
                 os.unlink(temporary)
 
-    def _load(self) -> Optional[Tuple[int, List[DPNode]]]:
+    def _load(
+        self, checkpoint_identity: Mapping[str, Any]
+    ) -> Optional[Tuple[int, List[DPNode]]]:
         if not self.checkpoint_path or not os.path.isfile(self.checkpoint_path):
             return None
         with open(self.checkpoint_path, encoding="utf-8") as fh:
             payload = json.load(fh)
+        if payload.get("kind") != "time_expanded_plan_compiler_checkpoint":
+            raise ValueError("checkpoint kind mismatch: %s" % self.checkpoint_path)
+        if int(payload.get("schema_version", 0)) != 2:
+            raise ValueError("checkpoint provenance schema mismatch: %s" % self.checkpoint_path)
+        if payload.get("checkpoint_identity") != dict(checkpoint_identity):
+            raise ValueError("checkpoint identity mismatch: %s" % self.checkpoint_path)
         if tuple(payload.get("search_days") or []) != self.search_days:
-            return None
+            raise ValueError("checkpoint search_days mismatch: %s" % self.checkpoint_path)
         if tuple(payload.get("option_names") or []) != self.options:
-            return None
+            raise ValueError("checkpoint option_names mismatch: %s" % self.checkpoint_path)
         if int(payload.get("beam_width", 0)) != self.beam_width:
-            return None
+            raise ValueError("checkpoint beam_width mismatch: %s" % self.checkpoint_path)
         nodes = [DPNode.from_json(row) for row in payload.get("nodes") or []]
         return int(payload.get("layer", 0)), nodes
 
@@ -225,12 +254,13 @@ class TimeExpandedCompiler:
         return ranked[:beam_width]
 
     def run(self, initial: DPNode, resume: bool = True) -> Dict[str, Any]:
-        loaded = self._load() if resume else None
+        checkpoint_identity = self._expected_checkpoint_identity(initial)
+        loaded = self._load(checkpoint_identity) if resume else None
         if loaded:
             start_layer, frontier = loaded
         else:
             start_layer, frontier = 0, [initial]
-            self._save(0, frontier)
+            self._save(0, frontier, checkpoint_identity)
         layers = [{"layer": start_layer, "nodes": [n.to_json() for n in frontier]}]
         for layer_index, day in enumerate(self.search_days[start_layer:], start_layer + 1):
             candidates: List[DPNode] = []
@@ -249,7 +279,7 @@ class TimeExpandedCompiler:
                         crashes=node.crashes + int(bool(result.crash)),
                     ))
             frontier = self._select(candidates, self.beam_width)
-            self._save(layer_index, frontier)
+            self._save(layer_index, frontier, checkpoint_identity)
             layers.append({"layer": layer_index, "nodes": [n.to_json() for n in frontier]})
         best = max(frontier, key=lambda n: (n.score, n.margin, -n.crashes))
         return {
@@ -465,6 +495,12 @@ def main() -> int:
         transition=transition,
         beam_width=args.beam,
         checkpoint_path=args.checkpoint,
+        checkpoint_identity={
+            "tool": "time_expanded_plan_compiler",
+            "mode": "synthetic" if args.synthetic else "engine",
+            "seed": int(args.seed),
+            "candidate_first": True,
+        } if args.checkpoint else None,
     ).run(initial, resume=bool(args.checkpoint))
     if args.out_json:
         os.makedirs(os.path.dirname(os.path.abspath(args.out_json)), exist_ok=True)

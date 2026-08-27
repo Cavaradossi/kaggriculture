@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import hashlib
+import importlib.metadata
+import inspect
 import json
 import os
 import sys
@@ -16,6 +18,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from kaggle_environments import make  # noqa: E402
+from kaggle_environments.envs.kaggriculture import kaggriculture as engine_module  # noqa: E402
 from tools.d1_teacher_gap_eval import compile_teacher_with_factory  # noqa: E402
 from tools.obs_codec import terminal_rewards  # noqa: E402
 from tools.time_expanded_plan_compiler import run_engine_plan  # noqa: E402
@@ -160,7 +163,10 @@ def _day_option_values(frontier, options, reference_plan=None):
     return _day_option_evidence(frontier, options, reference_plan)[0]
 
 
-def _run(seed, candidate_first, yarn_path, days, beam, checkpoint_path, trace):
+def _run(
+    seed, candidate_first, yarn_path, days, beam, checkpoint_path, trace,
+    checkpoint_identity,
+):
     started = time.time()
     rec = {
         "seed": int(seed),
@@ -174,6 +180,7 @@ def _run(seed, candidate_first, yarn_path, days, beam, checkpoint_path, trace):
         teacher = compile_teacher_with_factory(
             seed, "yarn14", factory, days=days, beam=beam,
             candidate_first=candidate_first, checkpoint_path=checkpoint_path, resume=True,
+            checkpoint_identity=checkpoint_identity,
         )
         plan = tuple((int(day), str(name)) for day, name in teacher["best"]["plan"])
         candidate = run_engine_plan(seed, factory, candidate_first, plan, close_opponent=False, trace_day_boundaries=trace)
@@ -270,6 +277,9 @@ def main():
         "engine_plan_teacher.py": _sha256(os.path.join(ROOT, "tools", "engine_plan_teacher.py")),
     }
     source_tree_sha256 = _source_tree_sha256()
+    engine_source_path = inspect.getfile(engine_module)
+    engine_source_sha256 = _sha256(engine_source_path)
+    engine_package_version = importlib.metadata.version("kaggle-environments")
     selected_seeds = tuple(int(value) for value in args.seeds.split(",") if value.strip())
     jobs = [(seed, first) for seed in selected_seeds for first in (True, False)]
     if args.limit:
@@ -285,6 +295,8 @@ def main():
         "prereg_sha256": prereg_sha256,
         "code_sha256": code_sha256,
         "source_tree_sha256": source_tree_sha256,
+        "engine_package_version": engine_package_version,
+        "engine_source_sha256": engine_source_sha256,
         "checkpoint_dir": os.path.abspath(args.checkpoint_dir) if args.checkpoint_dir else None,
     }
     run_key = hashlib.sha256(json.dumps(context, sort_keys=True).encode()).hexdigest()
@@ -306,7 +318,20 @@ def main():
             print("skip seed=%s first=%s %d/%d" % (seed, first, index, len(jobs)), flush=True)
             continue
         checkpoint_path = os.path.join(checkpoint_root, "%s-%s-%s.json" % (run_key, seed, int(first)))
-        pending.append((index, seed, first, checkpoint_path))
+        checkpoint_identity = {
+            "run_key": run_key,
+            "card_id": args.card_id,
+            "seed": int(seed),
+            "candidate_first": bool(first),
+            "source_tree_sha256": source_tree_sha256,
+            "prereg_sha256": prereg_sha256,
+            "yarn14_sha256": yarn_sha256,
+            "yarn14_tree_sha256": yarn_tree_sha256,
+            "engine_package_version": engine_package_version,
+            "engine_source_sha256": engine_source_sha256,
+            "code_sha256": code_sha256,
+        }
+        pending.append((index, seed, first, checkpoint_path, checkpoint_identity))
 
     started = time.time()
 
@@ -336,16 +361,22 @@ def main():
         ap.error("--workers must be >= 1")
     payload = {"kind": "high_capacity_state_teacher_dataset", "run_key": run_key, "context": context, "games": rows}
     if args.workers == 1:
-        for index, seed, first, checkpoint_path in pending:
+        for index, seed, first, checkpoint_path, checkpoint_identity in pending:
             print("score seed=%s first=%s %d/%d" % (seed, first, index, len(jobs)), flush=True)
-            row = _run(seed, first, args.yarn14, days, args.beam, checkpoint_path, args.trace)
+            row = _run(
+                seed, first, args.yarn14, days, args.beam, checkpoint_path,
+                args.trace, checkpoint_identity,
+            )
             payload = accept(index, seed, first, row)
     else:
         with ProcessPoolExecutor(max_workers=args.workers) as executor:
             futures = {
-                executor.submit(_run, seed, first, args.yarn14, days, args.beam, checkpoint_path, args.trace):
+                executor.submit(
+                    _run, seed, first, args.yarn14, days, args.beam,
+                    checkpoint_path, args.trace, checkpoint_identity,
+                ):
                 (index, seed, first)
-                for index, seed, first, checkpoint_path in pending
+                for index, seed, first, checkpoint_path, checkpoint_identity in pending
             }
             for future in as_completed(futures):
                 index, seed, first = futures[future]
