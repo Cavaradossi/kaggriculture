@@ -3,7 +3,42 @@
 from kaggle_environments.envs.kaggriculture import kaggriculture as official
 
 from src.agent.ledger.core import _candidate_schedule, crop_cycle_days, crop_yield
+from tools.engine_contract import PACKAGE_VERSION, SOURCE_SHA256, verify_installed_engine
 from src.agent.lib.prices import price_for, price_path, sale_price_path
+
+
+def test_installed_engine_matches_current_repository_contract():
+    identity = verify_installed_engine()
+    assert identity == {
+        "package_version": PACKAGE_VERSION,
+        "source_sha256": SOURCE_SHA256,
+    }
+
+
+def test_1327_hinge_price_anchors():
+    anchors = {
+        "CARROT": (70, 385),
+        "TOMATO": (84, 300),
+        "EGG": (70, 250),
+    }
+    for item, (at_t, at_2t) in anchors.items():
+        params = official.MARKET_PARAMS[item]
+        i0, t = params["I0"], params["T"]
+        assert price_for(item, i0 - t) == at_t
+        assert price_for(item, i0 - 2 * t) == at_2t
+
+
+def test_excess_supply_price_anchors_remain_unchanged_from_1326():
+    anchors = {
+        "WHEAT": (20, 19), "CARROT": (10, 1), "TOMATO": (24, 9),
+        "STRAWBERRY": (1, 1), "MELON": (1, 1), "EGG": (40, 39),
+        "MILK": (1, 1), "WOOL": (1, 1), "FERTILIZER": (60, 20),
+    }
+    for item, (at_t, at_2t) in anchors.items():
+        params = official.MARKET_PARAMS[item]
+        i0, t = params["I0"], params["T"]
+        assert price_for(item, i0 + t) == at_t
+        assert price_for(item, i0 + 2 * t) == at_2t
 
 
 def test_all_market_price_curves_match_official_interpreter():

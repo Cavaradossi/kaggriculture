@@ -7,29 +7,43 @@ import ban (BLUEPRINT §4). Only this module computes economic price numbers.
 import math
 
 _PRICE_FLOOR = 1
-# Pinned market params (kaggriculture.py MARKET_PARAMS, lines 41-51).
+# Pinned market params (kaggle-environments 1.32.7 kaggriculture.py).
 # Keep the complete official table here.  The previous partial table forced the
 # ledger to value six products at a flat base-price proxy, which made shallow
 # markets look much deeper than they are and prevented differential testing of
 # the products used by the live strategy.
 _MARKET = {
     "WHEAT":  {"base": 25, "I0": 10000, "T": 400, "below": ("sqrt", 0.80), "above": ("log", 0.20)},
-    "CARROT": {"base": 35, "I0": 10000, "T": 450, "below": ("log", 0.20), "above": ("sqrt", 0.70)},
-    "TOMATO": {"base": 60, "I0": 10000, "T": 200, "below": ("linear", 0.40), "above": ("sqrt", 0.60)},
+    "CARROT": {"base": 35, "I0": 10000, "T": 450, "below": ("hinge", 1.00), "above": ("sqrt", 0.70)},
+    "TOMATO": {"base": 60, "I0": 10000, "T": 200, "below": ("hinge", 0.40), "above": ("sqrt", 0.60)},
     "STRAWBERRY": {"base": 120, "I0": 10000, "T": 100, "below": ("sqrt", 0.70), "above": ("linear", 1.60)},
     "MELON": {"base": 250, "I0": 10000, "T": 300, "below": ("log", 0.20), "above": ("sq", 3.60)},
-    "EGG": {"base": 50, "I0": 10000, "T": 332, "below": ("linear", 0.40), "above": ("log", 0.20)},
+    "EGG": {"base": 50, "I0": 10000, "T": 332, "below": ("hinge", 0.40), "above": ("log", 0.20)},
     "MILK": {"base": 160, "I0": 10000, "T": 122, "below": ("sqrt", 0.60), "above": ("linear", 1.60)},
     "WOOL": {"base": 200, "I0": 10000, "T": 105, "below": ("log", 0.20), "above": ("sq", 3.20)},
     "FERTILIZER": {"base": 100, "I0": 10000, "T": 200, "below": ("linear", 0.40), "above": ("linear", 0.40)},
 }
-_SHAPE = {
-    "linear": lambda x: x,
-    "sq": lambda x: x * x,
-    "sqrt": lambda x: x ** 0.5,
-    "log": math.log1p,
-    "log10": lambda x: math.log10(1 + x),
-}
+_HINGE_GAIN = 8.0
+
+
+def _shape(name, x, T=None):
+    x = max(0.0, x)
+    if name == "linear":
+        return x
+    if name == "sq":
+        return x * x
+    if name == "sqrt":
+        return x ** 0.5
+    if name == "log":
+        return math.log1p(x)
+    if name == "log10":
+        return math.log10(1 + x)
+    if name == "hinge":
+        if not T or T <= 0:
+            return x
+        u = x / T
+        return u + _HINGE_GAIN * max(0.0, u - 1.0) ** 2
+    return x
 
 
 def market_i0(item):
@@ -49,12 +63,12 @@ def price_for(item, inventory):
     I0, base, T = p["I0"], p["base"], p["T"]
     if inventory < I0:
         fn, tgt = p["below"]
-        amp = tgt * base / _SHAPE[fn](T)
-        price = base + amp * _SHAPE[fn](I0 - inventory)
+        amp = tgt * base / _shape(fn, T, T)
+        price = base + amp * _shape(fn, I0 - inventory, T)
     else:
         fn, tgt = p["above"]
-        amp = tgt * base / _SHAPE[fn](T)
-        price = base - amp * _SHAPE[fn](inventory - I0)
+        amp = tgt * base / _shape(fn, T, T)
+        price = base - amp * _shape(fn, inventory - I0, T)
     return max(_PRICE_FLOOR, int(round(price)))
 
 

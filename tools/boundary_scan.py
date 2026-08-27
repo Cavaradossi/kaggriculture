@@ -269,7 +269,7 @@ def scan(agent_dir=AGENT, root=ROOT):
     so tests can point both at a synthetic ``<tmp>/src/agent`` fixture."""
     bad = []
     for cur, dirs, files in os.walk(agent_dir):
-        dirs[:] = [d for d in dirs if d not in ("__pycache__", ".venv")]
+        dirs[:] = [d for d in dirs if d != "__pycache__" and not d.startswith(".venv")]
         for fn in sorted(files):
             if not fn.endswith(".py"):
                 continue
