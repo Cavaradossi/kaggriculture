@@ -1,0 +1,80 @@
+{
+  "id": "HIGH-CAPACITY-STATE-DISTILL-001",
+  "card": "CARD-HIGH-CAPACITY-STATE-DISTILL",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "base_main_commit": "d1314efb1eba35af5a991535c7a30973193941d7",
+  "seat1_state_parser_fix_commit": "f5bb93734cccf837c6e1e4426d9009c6d8b5f5fe",
+  "preregistration_hash": "computed externally from the committed prereg blob and pinned by every runner run key; self-hash is intentionally not embedded",
+  "teacher_decision_artifact": "src/agent/experiments/results/high_capacity_state_distill/d1_teacher_reauthorization.json",
+  "teacher_decision_sha256": "a59a081cd8dd24f616b8f0b6dddac84936bebc7b5c36b543b94deb41bcb8d453",
+  "hypothesis": "A compact observable-state student with conservative option projection can preserve a positive subset of engine counterfactual teacher value without inheriting the day-only lookup's capacity and continuation failures.",
+  "models": ["structured_table", "shallow_cart"],
+  "features": [
+    "day", "hour", "cash", "paid_land", "unlocked_quadrants", "crew",
+    "herd", "crop_cohorts", "crop_caps", "shed_inventory",
+    "visible_market_prices", "visible_market_supply",
+    "opponent_observable_supply", "remaining_liquidation_horizon"
+  ],
+  "labels": "engine option id plus teacher utility/rank when available; replay actions forbidden",
+  "teacher": {
+    "decision": "DECIDED_ACCEPT_D1_TEACHER_GAP",
+    "new_generation": "required for formal train split; existing 21000-21005 rows are development-only",
+    "train_artifact": "src/agent/experiments/results/high_capacity_state_distill/teacher_train.json",
+    "validation_and_holdout_teacher_generation": "forbidden; these splits are closed-loop gates for the frozen train-selected artifact"
+  },
+  "splits": {
+    "train": "25000-25031",
+    "validation": "25032-25063",
+    "holdout": "25064-25095",
+    "eval_reserve": "25096-25127"
+  },
+  "gates": {
+    "train": "mean paired margin > 0, Wilson95 lower > 0.5, zero crash/status/schema/illegal/floor, action-change >= 0.05 diagnostic, fallback <= 0.50, p99 <= 5ms, both models reported",
+    "validation": "same frozen artifact and strict gate on disjoint seeds",
+    "holdout": "same frozen artifact and strict gate; sealed until validation passes",
+    "eval_01": "STRICTLY_BETTER vs production and frozen incumbent, NON_WORSE vs repaired yarn14, health/risk/online-budget pass",
+    "release": "full pytest, release markers, boundary scan, smoke720, build ID, fingerprint, package audit, submission_guard"
+  },
+  "model_selection": {
+    "eligible": "a model must independently pass every train gate",
+    "selection": "highest Wilson95 lower bound, then mean paired margin, then lower fallback coverage, then model name",
+    "frozen_after_train": true,
+    "neither_eligible": "DECIDED_REJECT without reading validation"
+  },
+  "candidate_control": {
+    "candidate": "student projection ON",
+    "production_control": "same source with student OFF",
+    "repaired_yarn14_control": "isolated repaired yarn14 artifact, used as hard release reference",
+    "pairing": "same seed, mirrored seats, independent opponent process"
+  },
+  "projection": {
+    "proposal_only": true,
+    "resource_schema_risk_gate": true,
+    "at_most_one_non_production_option_per_boundary": true,
+    "conflict_or_low_confidence": "production continuation",
+    "replay_action_labels": false
+  },
+  "runner": {
+    "long_tasks": "user-selected --workers N",
+    "jobs": "model x seed x seat x opponent",
+    "checkpoint": "one file per model/seed/seat/opponent",
+    "write": "parent-only atomic final JSON",
+    "telemetry": ["stage", "job", "elapsed", "ETA", "RSS"]
+  },
+  "budgets": {
+    "teacher": "offline unbounded search; checkpoint required; any run expected to exceed 2 hours requires user-selected workers",
+    "student_fit": "<=10 minutes wall clock and <=2 GiB RSS",
+    "closed_loop_worker": "<=512 MiB RSS per worker",
+    "online_inference": "p99 <=5 ms and no online model fitting, file IO, network, credential or dev-environment access"
+  },
+  "stop_conditions": [
+    "teacher provenance/hash mismatch", "parser or seat health failure",
+    "train failure", "validation failure", "holdout failure", "crash",
+    "illegal action", "budget failure", "OFF no-op failure",
+    "fallback/action-change coverage failure", "EVAL-01 failure"
+  ],
+  "production_default": "OFF",
+  "upload": "forbidden without explicit user approval"
+}

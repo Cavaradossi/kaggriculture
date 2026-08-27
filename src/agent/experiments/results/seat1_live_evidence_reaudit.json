@@ -12,7 +12,7 @@
     {"artifact": "d1_teacher_distill/train_validation.json", "base": "pre-f5bb937", "status": "INVALIDATED_BY_STATE_PARSER_BUG"},
     {"artifact": "d1_distill_student_reverify/paired_train.json", "base": "f9e326e", "status": "REVERIFIED"},
     {"artifact": "d1_teacher_distill_reverify/paired_train.json", "base": "f9e326e", "status": "REVERIFIED"},
-    {"artifact": "frontier_oracle_gap_reverify/d1_beam32_full.json", "base": "dedicated_replay_harness", "status": "VALID_UNAFFECTED"},
+    {"artifact": "frontier_oracle_gap_reverify/d1_beam32_full.json", "source_commit": "c2fb02c", "base": "equivalent_parser_fix_2a0fd719", "status": "REVERIFIED", "reason": "result lineage contains equivalent missing-step seat-1 repair 2a0fd719; git blame attributes the day/hour-derived step logic to that commit, and the completed both-seat D1 run reports zero crash/floor"},
     {"artifact": "frontier_oracle_gap_reverify/d1_beam32_vs_yarn14.json", "base": "dedicated_yarn14_harness", "status": "INVALIDATED_BY_STATE_PARSER_BUG", "reason": "frozen yarn14 scores 2999 when loaded as seat 1; dedicated harness still forwards missing-step observation"},
     {"artifact": "state_feature_distill/d1_beam32_vs_yarn14_seat1_repaired.json", "source_commit": "345e247", "base": "dedicated_yarn14_harness_with_repaired_opponent", "status": "REVERIFIED", "result_sha256": "0ca0dd6081d459b7c73aa596c78c0b2f083a62b3ee8921011b5ef43164023b53", "opponent_main_sha256": "21cbdfaa14332d0f99605487f15d55118c70cce88c8e2ec4334f34c02ec0c9dd", "scope": "8 games, seeds 19100-19103, both seats, zero crash, no 2999 floor; repaired-parser frozen yarn14 research control only"}
   ]

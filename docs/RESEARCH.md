@@ -84,9 +84,22 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `BLOCKED_EVALUATOR_REPAIR`。** 禁止打包。蒸馏未授权。
+**`CARD-HIGH-CAPACITY-STATE-DISTILL` 为当前接手中的 student 卡，状态 `RUNNING`，仅允许继续 formal train；不得读取 validation/holdout。`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `BLOCKED_EVALUATOR_REPAIR`。** 禁止打包、上传或按 smoke 结果晋级。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
+
+### CARD-HIGH-CAPACITY-STATE-DISTILL Observable-state table and CART
+
+- **状态**：`RUNNING / TAKEOVER_TRANSPLANTED`。prereg `src/agent/experiments/prereg/high_capacity_state_distill.json`，接手分支 `exp/win/high-capacity-state-distill-takeover` 从 `origin/main@88f6c84` 起，选择性移植旧分支 teacher/student 资产并保留 Phase 1 replay/release/schema 安全修复。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`，但当前无 release authority。
+- **distance_to_upload**：formal teacher train -> train gate -> validation -> sealed holdout -> EVAL-01 -> release/package/guard；任一前置失败即停。
+- **Problem**：`VALUE-01`、`DISTILL-01`、`EVAL-01`。
+- **Teacher**：D1 engine counterfactual plan；teacher authorization SHA-256 `a59a081cd8dd24f616b8f0b6dddac84936bebc7b5c36b543b94deb41bcb8d453`，repaired-yarn14 evidence SHA-256 `0ca0dd6081d459b7c73aa596c78c0b2f083a62b3ee8921011b5ef43164023b53`。禁止 replay action labels。
+- **Models**：compact structured table 与 shallow CART。输入只含 ONLINE-observable day/hour/cash/land/crew/herd/crop/shed/market/opponent-visible/liquidation features；production continuation 为安全回退。
+- **Splits**：train `25000-25031`；validation `25032-25063`；sealed holdout `25064-25095`；EVAL reserve `25096-25127`。旧 development/preflight rows 不授权模型选择。
+- **当前证据**：已移植 `d1_beam32_vs_yarn14_seat1_repaired.json`、`d1_teacher_reauthorization.json`、`teacher_preflight_d1_d4_b4.json`、`preflight_student.json` 和 `final_provenance_smoke.json`。这些均为 provenance/smoke evidence；旧 `.wt_high_capacity_state_distill` 中 `score_dp_teacher_vs_yarn14.py` formal train 仍在运行，结果未完成。
+- **边界**：不得移植旧分支对 `strategy.py`、`planner_day.py`、`boundary_scan.py`、replay/stage2 工具的安全回退。formal train 未跑满 64 jobs 前不得训练 formal artifact；train 未 `STRICTLY_BETTER` 前不得读 validation；validation 未过不得读 holdout。
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 
