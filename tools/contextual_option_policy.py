@@ -325,9 +325,9 @@ def rank_options(state: MacroState, model: Any, feasible: Optional[Iterable[str]
 def fit_centroid_model(rows: Sequence[Mapping[str, Any]], *, options: Sequence[str] = OPTION_NAMES) -> Dict[str, Any]:
     """Fit a deterministic centroid ranker from train-only teacher rows.
 
-    Each row must contain ``features`` and a teacher ``label``.  Rows marked
-    with a split other than ``train`` are rejected to prevent accidental
-    validation/holdout leakage.
+    Each row must contain ``features``, a teacher ``label``, and an explicit
+    ``split="train"`` marker.  Rows missing the marker or marked with any
+    other split are rejected to prevent accidental validation/holdout leakage.
     """
     selected = tuple(options)
     if not selected or selected[0] != PRODUCTION_CONTINUATION:
@@ -339,7 +339,7 @@ def fit_centroid_model(rows: Sequence[Mapping[str, Any]], *, options: Sequence[s
     sums = {option: {name: 0.0 for name in FEATURE_NAMES} for option in selected}
     counts = {option: 0 for option in selected}
     for row in rows:
-        if not isinstance(row, Mapping) or row.get("split", "train") != "train":
+        if not isinstance(row, Mapping) or row.get("split") != "train":
             raise ValueError("fit requires train-only rows")
         label = row.get("label")
         if label not in selected:

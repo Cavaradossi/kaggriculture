@@ -109,6 +109,8 @@ def test_rank_is_deterministic_and_feasible_filter_keeps_production():
 def test_fit_rejects_non_train_rows_and_unknown_labels():
     features = {name: 0.0 for name in FEATURE_NAMES}
     with pytest.raises(ValueError, match="train-only"):
+        fit_centroid_model([{"label": PRODUCTION_CONTINUATION, "features": features}])
+    with pytest.raises(ValueError, match="train-only"):
         fit_centroid_model([{"split": "validation", "label": PRODUCTION_CONTINUATION, "features": features}])
     with pytest.raises(ValueError, match="unknown teacher label"):
         fit_centroid_model([{"split": "train", "label": "future_action", "features": features}])
