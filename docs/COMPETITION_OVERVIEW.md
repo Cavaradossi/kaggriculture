@@ -253,7 +253,7 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 
 策略上应把 `town.unlocked_shops`、当前库存和当前价格作为销售时机输入，而不是只按固定日程清仓。
 
-注：以上 town center（每 24 回合、固定每种 1 件）与商店（有放回抽取、上限 `MAX_SHOP_INSTANCES=8` 个副本）机制自 PR #1394「Kaggriculture town rebalance」起生效，与本文 L7 声明的 wheel 1.32.6 基线逐字节一致；旧版为每 12 回合且第 10/20 天后 2×/4× 递增、商店不放回。
+注：以上 town center（每 24 回合、固定每种 1 件）与商店（有放回抽取、上限 `MAX_SHOP_INSTANCES=8` 个副本）机制自 PR #1394「Kaggriculture town rebalance」起生效；历史 1.32.6 与当前审计的 1.32.7 在这部分源码逐字节一致。更旧版本为每 12 回合且第 10/20 天后 2×/4× 递增、商店不放回。
 
 ## 8. 回合结算顺序
 
@@ -394,7 +394,7 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 9. `HARVEST` 一次取走 tile 当前全部 `yield_units`。
 10. `BUY_PRODUCT` 与 `BUY_ANIMAL` 逐单位进入 shed；shed 满时对应订单停止。
 
-上述机制已绑定到本地 PyPI wheel `1.32.6` 及其源码哈希，证据见 `MODELING.md` B.3。仍需版本化处理的是 Kaggle 线上后台是否部署相同构建；Notebook UI 与 CLI submission artifact 的差异也仍需通过空目录打包冒烟确认。
+上述机制已绑定到当前 PyPI wheel `1.32.7` 及其源码哈希，历史 1.32.6 只用于复现旧证据，详见 `MODELING.md` B.3。线上 replay 已观察 `module_version=1.32.7`，但版本号不等于精确源码哈希证明；每次 submission 的实际后端构建仍须由 replay/log 证据确认。Notebook UI 与 CLI submission artifact 的差异也仍需通过空目录打包冒烟确认。
 
 商店解锁在官方 environment内部对固定 seed 可复现，但 seed 从 configuration 读取后被清除，不暴露给 agent。因此可用于本地 deterministic benchmark，不能让线上 agent 预知未来商店；在线仍只能依据已经公开的 `town.unlocked_shops` 更新计划。
 
@@ -496,7 +496,7 @@ kaggle competitions leaderboard kaggriculture -s
 
 - Daily Top Episodes Dataset 的字段和使用许可；
 - Rules 中通用资格限制对当前参赛者个人情况的适用性；
-- Kaggle 线上评测后端是否部署与本地 `kaggle-environments==1.32.6` 完全相同的环境构建；仍需通过 submission replay 与日志验证。
+- Kaggle 线上 replay 已观察 `module_version=1.32.7`，但线上评测后端是否与本地审计的 1.32.7 源码哈希完全相同仍需通过 submission replay 与日志验证；不得从版本字符串单独推出字节级等价。
 - 页面文档、下载 kit、本地 PyPI wheel 和线上评测后端是否完全同版本。
 
 环境或官方资料更新时，应重新下载 kit、记录版本与哈希、重验受影响 capability，并由 `BLUEPRINT.md` 的依赖关系确定需要重建的账本和策略组件。
