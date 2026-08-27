@@ -1,0 +1,89 @@
+{
+  "id": "HIGH-CAPACITY-STATE-DISTILL-002",
+  "card": "CARD-HIGH-CAPACITY-STATE-DISTILL-V2",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "teacher reauthorization -> train -> validation -> sealed holdout -> EVAL-01 -> release/package/guard",
+  "base_main_commit": "88f6c8445ab657463c368036f66e0c5a086b3bcf",
+  "engine": {
+    "package": "kaggle-environments==1.32.7",
+    "wheel_sha256": "2a1bb862ad2d6463080f80f6a766f46d94b53fd57168cfeddb9857fc3dbc4c8f",
+    "kaggriculture_py_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+    "audit_artifact": "src/agent/experiments/results/high_capacity_state_distill_v2/engine_1_32_7_audit.json",
+    "historical_1_32_6_results": "development-only; cannot authorize teacher or student promotion"
+  },
+  "predecessor": {
+    "card_id": "HIGH-CAPACITY-STATE-DISTILL-001",
+    "decision": "SUPERSEDED_BY_RELEASE_BASE_AND_ENGINE_CHANGE",
+    "formal_teacher_status": "INTERRUPTED_32_OF_64",
+    "reuse": "completed rows may be used only for offline feasibility diagnostics; checkpoints are legacy schema and must never resume"
+  },
+  "hypothesis": "On the current 1.32.7 market mechanism, a compact observable-state utility student can preserve a positive subset of a reauthorized engine counterfactual teacher while remaining within the online budget.",
+  "problem_ids": ["VALUE-01", "DISTILL-01", "EVAL-01"],
+  "models": ["structured_table", "shallow_cart"],
+  "single_design_change": "repair build/engine provenance and checkpoint identity while retaining the predecessor's table-versus-CART student comparison",
+  "features": [
+    "day", "hour", "cash", "paid_land", "unlocked_quadrants", "crew",
+    "herd", "crop_cohorts", "crop_caps", "shed_inventory",
+    "visible_market_prices", "visible_market_supply",
+    "opponent_observable_supply", "remaining_liquidation_horizon"
+  ],
+  "labels": "official 1.32.7 engine counterfactual option utility/rank/regret conditioned on the traced best-plan prefix; replay actions forbidden",
+  "splits": {
+    "development_smoke": "26990-26993",
+    "train": "27000-27031",
+    "validation": "27032-27063",
+    "holdout": "27064-27095",
+    "eval_reserve": "27096-27127"
+  },
+  "teacher_gate": {
+    "search_days": "1-29; the engine exposes day indices 0-29 and has no executable day-30 boundary",
+    "formal_jobs": "32 train seeds x 2 mirrored seats",
+    "requirements": "64/64 complete, zero crash/status/schema/illegal/floor, exact engine/code/source/opponent/prereg provenance, mean delta margin > 0 versus production continuation, and paired health against repaired yarn14",
+    "failure": "DECIDED_REJECT_TEACHER without fitting a formal student"
+  },
+  "student_gates": {
+    "train": "mean paired margin > 0, Wilson95 lower > 0.5, zero crash/status/schema/illegal/floor, action-change >= 0.05 diagnostic, fallback <= 0.50, p99 <= 5ms, both models reported",
+    "validation": "same frozen selected artifact and strict gate on disjoint seeds",
+    "holdout": "same frozen artifact and strict gate; sealed until validation passes",
+    "eval_01": "STRICTLY_BETTER versus production and frozen incumbent, NON_WORSE versus repaired yarn14, health/risk/online-budget pass",
+    "release": "full pytest, release markers, boundary scan, smoke720, build ID, fingerprint, package audit, submission_guard"
+  },
+  "model_selection": {
+    "eligible": "a model must independently pass every train gate",
+    "selection": "highest Wilson95 lower bound, then mean paired margin, then lower fallback coverage, then model name",
+    "frozen_after_train": true,
+    "neither_eligible": "DECIDED_REJECT without reading validation"
+  },
+  "development_reuse": {
+    "predecessor_teacher_rows": "allowed only for fitter, fidelity, regret, coverage, and no-op diagnostics",
+    "closed_loop_smoke": "must use 1.32.7 and only development_smoke seeds",
+    "promotion_authority": false
+  },
+  "checkpoint_contract": {
+    "schema_version": 2,
+    "identity_fields": [
+      "run_key", "card_id", "seed", "candidate_first", "source_tree_sha256",
+      "prereg_sha256", "yarn14_sha256", "yarn14_tree_sha256",
+      "engine_package_version", "engine_source_sha256", "code_sha256",
+      "initial_node_sha256"
+    ],
+    "legacy_or_mismatch": "fail closed",
+    "write": "one file per job; parent-only atomic final JSON"
+  },
+  "budgets": {
+    "teacher": "long task; user selects --workers N; checkpoint and ETA required",
+    "student_fit": "<=10 minutes wall clock and <=2 GiB RSS",
+    "short_train_validation": "agent may run autonomously with <=16 workers",
+    "closed_loop_worker": "<=512 MiB RSS per worker",
+    "online_inference": "p99 <=5ms; no online fitting, file IO, network, credentials, or dev-only environment"
+  },
+  "production_default": "OFF",
+  "stop_conditions": [
+    "engine/provenance/checkpoint mismatch", "teacher gate failure", "parser or seat health failure",
+    "train failure", "validation failure", "holdout failure", "EVAL-01 failure",
+    "crash", "illegal action", "budget failure", "OFF no-op failure"
+  ],
+  "upload": "forbidden without explicit user approval"
+}

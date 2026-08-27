@@ -1,0 +1,38 @@
+{
+  "kind": "kaggriculture_engine_version_audit",
+  "observed_at": "2026-08-27T00:00:00+08:00",
+  "local_historical_pin": {
+    "package": "kaggle-environments==1.32.6",
+    "kaggriculture_py_sha256": "fb9215c5e21a25243e2d13e75b3d70a79cf7d78fff150a90f1bb5eacf9ba2bcf"
+  },
+  "current_online_observation": {
+    "module_version": "1.32.7",
+    "evidence": "replay_catalog/references/93197144-top-tier-gap-summary.json"
+  },
+  "audited_wheel": {
+    "package": "kaggle-environments==1.32.7",
+    "wheel_sha256": "2a1bb862ad2d6463080f80f6a766f46d94b53fd57168cfeddb9857fc3dbc4c8f",
+    "kaggriculture_py_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"
+  },
+  "mechanism_changes": {
+    "scope": "scarcity-side market pricing",
+    "hinge_gain": 8.0,
+    "resources": {
+      "CARROT": {"old_below": "log/0.20", "new_below": "hinge/1.00", "price_at_i0_minus_t": [42, 70], "price_at_i0_minus_2t": [45, 385]},
+      "TOMATO": {"old_below": "linear/0.40", "new_below": "hinge/0.40", "price_at_i0_minus_t": [84, 84], "price_at_i0_minus_2t": [108, 300]},
+      "EGG": {"old_below": "linear/0.40", "new_below": "hinge/0.40", "price_at_i0_minus_t": [70, 70], "price_at_i0_minus_2t": [90, 250]}
+    }
+  },
+  "isolated_microtest": {
+    "seed": 26000,
+    "steps": 719,
+    "statuses": ["DONE", "DONE"],
+    "rewards": [3000.0, 3000.0]
+  },
+  "decision": "BEHAVIOR_CHANGE_REQUIRES_1_32_7_TEACHER_REAUTHORIZATION",
+  "boundaries": [
+    "The repository 1.32.6 environment remains available for historical reproduction.",
+    "No 1.32.6 teacher or student result authorizes promotion under 1.32.7.",
+    "Replay observations remain open-loop evidence and are not behavior labels."
+  ]
+}
