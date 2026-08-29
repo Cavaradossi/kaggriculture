@@ -7,6 +7,7 @@ import importlib.util
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -289,3 +290,28 @@ def test_pkg004_verify_params_detects_a_broken_caps_file(tmp_path, broken):
     problems = pkg.verify_params(root=str(tmp_path))
     assert problems, "verify_params() missed a broken caps.json (%s)" % broken
     assert any("caps.json" in p for p in problems), problems
+
+
+@pytest.mark.parametrize("broken", ["missing", "corrupt", "string_bool"])
+def test_pkg004_verify_params_detects_a_broken_strategy_file(tmp_path, broken):
+    """The package gate must reject strategy corruption instead of allowing
+    ONLINE fallback defaults to silently change the submitted policy.
+    """
+    fake = tmp_path / "src" / "agent" / "params"
+    fake.mkdir(parents=True)
+    real_params = os.path.join(ROOT, "src", "agent", "params")
+    for name in ("caps.json", "budget.json"):
+        shutil.copyfile(os.path.join(real_params, name), fake / name)
+
+    strategy_path = fake / "strategy.json"
+    if broken == "corrupt":
+        strategy_path.write_text("{not json,,,")
+    elif broken == "string_bool":
+        data = json.loads(open(os.path.join(real_params, "strategy.json")).read())
+        data["layers"]["opening_book"] = "false"
+        strategy_path.write_text(json.dumps(data))
+    # "missing": leave the file absent
+
+    problems = pkg.verify_params(root=str(tmp_path))
+    assert problems, "verify_params() missed a broken strategy.json (%s)" % broken
+    assert any("strategy.json" in p for p in problems), problems

@@ -38,6 +38,15 @@ def test_e3_caps_present_and_consumable():
         assert profile.is_consumable(cap.value), f"{cap.value} not consumable (hash mismatch?)"
 
 
+def test_capability_registry_matches_caps_json_exactly():
+    """CAP_ID and the shipped capability manifest are one registry.
+
+    An entry present in only one side cannot be safely consumed or audited.
+    """
+    data = json.loads(CAPS_PATH.read_text())
+    assert set(data["capabilities"]) == {cap.value for cap in CAP_ID}
+
+
 def test_e3_caps_source_locations_recorded():
     """Each E3 cap must carry its pinned-wheel source location (MODELING.md B.3)."""
     data = json.loads(CAPS_PATH.read_text())

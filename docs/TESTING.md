@@ -40,8 +40,10 @@ research batch：pytest -q -m research 或独立批处理
 ```
 
 `tests/t2_ledger/test_e5_land.py` 的 cap1/cap2 多局 A/B、`t6_stress` 的
-behavioral/planner 历史实验标为 `research`；打包、720 回合、多 seed 压力套件
-标为 `release`；paired winrate、scripted opponent matrix 和 replay diagnostic 的
+behavioral/planner 历史实验标为 `research`；E5 土地 A/B 仍是显式晋级门禁，
+不会从覆盖中删除。打包、720 回合、多 seed 压力套件以及
+`tests/t5_mirror/test_animal_archetype.py` 的动物镜像/极端对手整局检查标为 `release`；
+paired winrate、scripted opponent matrix 和 replay diagnostic 的
 整局/批量检查标为 `promotion` 或只通过 `tools/` 产出 artifact。这些测试不能作为普通回归
 的阻塞门，但在对应发布或晋级清单中仍必须显式运行。分层是隔离成本，不是删除安全断言；
 T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速覆盖。

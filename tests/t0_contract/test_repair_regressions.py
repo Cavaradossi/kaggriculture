@@ -56,6 +56,21 @@ def test_strategy_rejects_string_bool_and_non_object_params():
     assert "object" in strategy._validate(bad, "strategy.json")
 
 
+def test_strategy_json_overlapping_defaults_match_code_defaults():
+    """The JSON file may omit values that intentionally use code defaults, but
+    any value it supplies must be identical to the executable fallback.  This
+    catches silent production/fallback drift when one side is edited alone.
+    """
+    path = Path(strategy.default_path())
+    data = json.loads(path.read_text())
+    assert set(data["layers"]) == set(strategy.ALL_LAYERS)
+    for layer, defaults in strategy.PARAM_DEFAULTS.items():
+        supplied = data.get("params", {}).get(layer, {})
+        for key, expected in defaults.items():
+            if key in supplied:
+                assert supplied[key] == expected, (layer, key, supplied[key], expected)
+
+
 @pytest.mark.parametrize("mutation", [
     lambda data: data["perf_budget_s"].update(step0=float("inf")),
     lambda data: data.update(animals="bad"),

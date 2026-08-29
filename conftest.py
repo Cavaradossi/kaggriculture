@@ -28,7 +28,14 @@ def pytest_configure(config):
 def pytest_collection_modifyitems(items):
     """Classify expensive historical experiments without deleting coverage."""
     research_modules = {"test_behavioral_search.py", "test_planner_behavior.py"}
-    release_modules = {"test_packaging.py", "test_seed_coverage.py"}
+    release_modules = {
+        "test_packaging.py",
+        "test_seed_coverage.py",
+        # These are full-episode production safety checks, not research-only
+        # evidence: exact mirror, perturbed, frozen-top, random, and animal
+        # survival paths must run in the release gate.
+        "test_animal_archetype.py",
+    }
     for item in items:
         name = Path(str(item.fspath)).name
         if name in research_modules:
