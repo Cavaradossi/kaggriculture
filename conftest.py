@@ -50,10 +50,10 @@ except ImportError:  # pragma: no cover - environment guard
     sys.stderr.write(
         "\n[conftest] ERROR: `kaggle_environments` is not importable from the "
         "Python that is running pytest.\n"
-        "This project pins kaggle_environments==1.32.6 inside its own .venv.\n"
+        "This project pins kaggle-environments in requirements-engine.txt.\n"
         "Fix: run pytest through the project venv, e.g.\n"
-        "    source .venv/bin/activate && python -m pytest -q\n"
+        "    python tools/bootstrap_env.py\n"
         "or invoke the venv interpreter directly:\n"
-        "    .venv/bin/python -m pytest -q\n"
+        "    .venv\\Scripts\\python.exe -m pytest -q\n"
     )
     raise
