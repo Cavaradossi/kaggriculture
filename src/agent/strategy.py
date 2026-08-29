@@ -538,6 +538,14 @@ def _validate(data, path):
                     return "strategy.json %s params.%s.%s must be numeric" % (path, layer, key)
             if isinstance(default, list) and not isinstance(value, list):
                 return "strategy.json %s params.%s.%s must be a list" % (path, layer, key)
+            # The executable fallback is the handoff contract.  Keep any
+            # overlapping on-disk value byte-for-byte equivalent so a damaged
+            # or partially edited strategy cannot silently run a second policy.
+            if key in supplied and value != default:
+                return (
+                    "strategy.json %s params.%s.%s must match code default %r"
+                    % (path, layer, key, default)
+                )
     return None
 
 

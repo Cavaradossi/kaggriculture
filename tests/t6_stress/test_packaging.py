@@ -292,7 +292,7 @@ def test_pkg004_verify_params_detects_a_broken_caps_file(tmp_path, broken):
     assert any("caps.json" in p for p in problems), problems
 
 
-@pytest.mark.parametrize("broken", ["missing", "corrupt", "string_bool"])
+@pytest.mark.parametrize("broken", ["missing", "corrupt", "string_bool", "drift"])
 def test_pkg004_verify_params_detects_a_broken_strategy_file(tmp_path, broken):
     """The package gate must reject strategy corruption instead of allowing
     ONLINE fallback defaults to silently change the submitted policy.
@@ -309,6 +309,10 @@ def test_pkg004_verify_params_detects_a_broken_strategy_file(tmp_path, broken):
     elif broken == "string_bool":
         data = json.loads(open(os.path.join(real_params, "strategy.json")).read())
         data["layers"]["opening_book"] = "false"
+        strategy_path.write_text(json.dumps(data))
+    elif broken == "drift":
+        data = json.loads(open(os.path.join(real_params, "strategy.json")).read())
+        data["params"]["staged_cap2"]["max_paid_land"] = 3
         strategy_path.write_text(json.dumps(data))
     # "missing": leave the file absent
 
