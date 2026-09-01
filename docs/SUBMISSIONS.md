@@ -6,6 +6,7 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
+| 2026-09-01 | `55931105` | `ART-SHIP-MAIN-PRODUCTION` | challenger | `sub/2026-09-01-ship-main-55931105`；源 `4010e04`，与 main `dfc2aa1` 字节等价（canonical 复现一致） | 独立包，canonical `5199b0cd…`，fingerprint `edfd4d4a…`；BUILD_ID `0.1+4010e04.c46195f1.cf2f1a8d.839e5ecb.470a9ac4` | 上传 `2026-09-01 03:46:14` UTC（北京 11:46）。CLI `2026-09-01T15:24:59Z` publicScore **822.3**（活跃漂移：同日约 `07:20Z` 观测 813.5，8h 内 **+8.8**）。latest-2 `{55931105, 55772526}`；额度 `numToday=1` `numAllowedNow=4` `numTotal=30`。37 局（1 validation + 36 public）。**同刻唯一可比对** `55772526` **830.5**，差 8.2 < 自身 8h 漂移量 8.8 → **不可判定**。已 exit 冻结包（914.2 / 931.4 等）跨退出日期**不可比**，禁止据此排序。 | `REVIEWED` / 公开窗已过，胜负证据待快照 |
 | 2026-08-25 | `55772526` | `ART-UNRECOVERED-55772526` | challenger (CLI description) | 未打 tag；上传文件 `repaired-yarn14-seat1-repaired.tar.gz` | artifact/raw package unavailable locally; no hash reconstructed | CLI `2026-08-26T15:37:04Z` COMPLETE, publicScore **860.3** (dynamic observation; earlier snapshots differed) | `LEGACY_NO_REVIEW` / artifact unavailable |
 | 2026-08-19 | `55611330` | `ART-YARN-HERD14` | challenger | 未打 tag；`exp/win/yarn-herd14`；melon12 本体 + `yarn_branch_animals` 18→14 | 独立包，canonical `32e9224c…`，fingerprint `9944b577…`（seed 18020 vs pass，day≥12 动作） | 上传 `2026-08-19 00:42:37` UTC。CLI `2026-08-19T03:41:29Z` publicScore **886.2**（COMPLETE）。同刻 melon12 `55604954` **888.4**、dump `55599729` **914.2**。catalog 36 局（1 自对弈）；35 公开 **19W/16L**（0.543）。我方 35 场 `max_quadrants=3`，land2 仅 day 8/9。已出现公开败局，将该分视为实际上限已锁定。禁止按分钟轮换。 | `REVIEWED` / 未过 melon12 或 dump |
 | 2026-08-18 | `55604954` | `ART-MELON12-PREREG` | challenger | 未打 tag；`exp/win/melon12-prereg`；`55599729` 本体 + `melon_early_cap` 15→12 | 独立包，canonical `6d78b4ef…`，fingerprint `96efa724…` | 上传 `16:32:14` UTC；CLI ~23:19 UTC / 8/19 07:19 北京 publicScore **903.4**（COMPLETE）。同刻 dump `55599729` **906.7**，sticky `55594744` **902.9**。latest-2 `{55604954, 55599729}`。额度 `numToday=4` `numAllowedNow=1` `numTotal=27`。catalog `2026-08-18T23:30:06Z`：API 窗口 37 public + 1 validation 自对弈；非自对弈 **19W/18L**（win_rate 0.514）；`listing_complete=false` | `WAITING` / 分数已过 2h |
@@ -27,12 +28,18 @@
 | 2026-08-12 | `55455634` | `ART-FERT-PAIR` | challenger | `sub/2026-08-12-c`；`af14b0f` | 独立包 | publicScore `818.3`（当日快照） | `REVIEWED` |
 | 2026-08-12 | `55450941` | `ART-HYBRID-CROP` | challenger | `sub/2026-08-12-b`；`979d146` | 独立包 | publicScore `771.5`（当日快照） | `PARTIAL_REVIEW` |
 | 2026-08-12 | `55448422` | `ART-INCUMBENT-LOCK` | restore/control | `sub/2026-08-12-a`；`0443629` | 独立重建 | publicScore `739.7`（当日快照） | `PARTIAL_REVIEW` |
+| 2026-08-12 | `55445472` | `ART-E6-MARKET-TIMING` | challenger | 未打 tag；ship commit `b8edfba`，记录 commit `c77c6e2`；CLI description 未带 SHA | 独立包 `sub.tar.gz` | 上传 `2026-08-12 00:57:14` UTC。CLI `2026-08-30` publicScore **741.3**（COMPLETE）。同刻 Hungarian `55438265` **780.3**，即本机 promotion gate 的 8/8/8 未转为线上增益 | `LEGACY_NO_REVIEW` |
+| 2026-08-11 | `55438265` | `ART-HUNGARIAN` | challenger | 未打 tag；ship commit `8dae59f`，记录 commit `9165e93`；CLI description 未带 SHA | 独立包 `sub.tar.gz` | 上传 `2026-08-11 17:06:44` UTC。CLI `2026-08-30` publicScore **780.3**（COMPLETE）。该分是当日高点，随后 `55445472` 回落至 741.3 | `LEGACY_NO_REVIEW` |
+| 2026-08-11 | `55436502` | `ART-SELLCAP16` | challenger | 未打 tag；ship commit `96c4703`。CLI description 记 `@420564c`，那是**记录**该候选的 docs commit，非 ship commit | 独立包 `sub.tar.gz` | 上传 `2026-08-11 15:34:17` UTC。CLI `2026-08-30` publicScore **713.3**（COMPLETE） | `LEGACY_NO_REVIEW` |
+| 2026-08-11 | `55430463` | `ART-INTERACTION-OFF` | challenger | 未打 tag；HEAD `7b3c936`（交互层 default-OFF 的 ship commit 为 `068be19`）；CLI description 记 `@7b3c936` | 独立包 `sub.tar.gz` | 上传 `2026-08-11 10:49:25` UTC。CLI `2026-08-30` publicScore **685.8**（COMPLETE） | `LEGACY_NO_REVIEW` |
 | 2026-08-11 | `55422258` | `ART-HERD13` | challenger | `sub/2026-08-11-b`；`bdb5889` | 独立包 | publicScore `663.0`（历史 catalog） | `PARTIAL_REVIEW` |
 | 2026-08-11 | `55413748` | `ART-LIVE-RECOVERY` | challenger | `sub/2026-08-11-a`；`84d490f` | 独立包 | publicScore `616.5`（历史 CLI） | `PARTIAL_REVIEW` |
 | 2026-08-10 | `55405320` | `ART-DIAGNOSTIC` | diagnostic | `sub/2026-08-10-b`；`ce45fd0` | 独立包 | publicScore `477.5`（历史 CLI） | `LEGACY_NO_REVIEW` |
 | 2026-08-10 | `55397849` | `ART-BROKEN-ENTRY` | invalid submission | `sub/2026-08-10-a`；`fbd29c3` | 入口未接线 | 初始 `372.9`，后续 `217.6` | `INCIDENT_REVIEWED` |
 
 缺失可靠 package、replay 或上下文的更早提交不在此补写推断；发现实际上传证据后可增加一行并标 `LEGACY_NO_REVIEW`。
+
+**时区约定（绑定上传与 commit 时必须遵守）**：Kaggle CLI 的时间戳是 **UTC**；本仓库 git 的 author/commit 时间是 **+0800 北京**。两者相差 8 小时，不换算会把 commit 误判为"晚于上传"而错误排除。校准锚点：`55475353` CLI `2026-08-13 05:44:23` UTC == commit `6ad08fe` 的 `2026-08-13 13:43:58 +0800`，相差 25 秒。另注意 CLI description 里的 `@<sha>` 常是打包时的 **HEAD**，往往等于"记录该候选的 docs commit"而非真正改动代码的 ship commit，两者都要记。
 
 ## 2. Artifact 复盘格式
 
@@ -50,6 +57,20 @@ Artifact ID / submission IDs / source commit
 策略相同但重新打包的 restore 共用 Artifact ID，并在上传台账保留各自 gzip hash。只有归档字节相同才标 `exact resubmit`。
 
 ## 3. Artifact 复盘
+
+### ART-SHIP-MAIN-PRODUCTION
+
+- **Submissions/source**：`55931105`；`exp/win/ship-main-production` @ `4010e04`；包 `dist/sub-ship-main-production.tar.gz` / `sub.tar.gz`。
+- **唯一策略变化**：提交当时 `origin/main` 的 production 树本身——Kaggriculture 1.32.7、seat-1 `step` 缺失修复、`staged_cap2` + `terminal_sweep` + Hungarian、`opening_book=false`。**无** overlay / melon12 / yarn14。不是 `6ad08fe` restore。
+- **字节等价性（2026-09-01 复验）**：对 main `dfc2aa1` 重跑 `tools/package.py`，canonical sha256 得 `5199b0cdb081dc45cffb4c7f82cc5d0ff05691fbedc3d9c85f78eca36f984c60`，与上传记录**逐字节相同**；另用独立算法交叉验证 `dist/sub-verify-main.tar.gz` 与 `dist/sub-ship-main-production.tar.gz` 均得 `aeee2d81…`（36 members）。故 main 工作树与线上 `55931105` 是同一个 agent，**本地门禁证据对该包直接适用**。`PACKAGE OK` / `kaggle-selected callable: agent/2`（SUB-001 契约满足）。
+- **本地证据**：`SHIP-MAIN-PRODUCTION-001`，seeds `20000–20035` vs 冻结 incumbent `6ad08fe`。smoke 4/4（Wilson [0.510, 1.000]，mean margin +4767）；validation 16/16（Wilson [0.806, 1.000]，mean +7195）；holdout 14/16（败 cluster `20025`/`20033`），Wilson [0.640, 0.965]，mean +4993，CVaR10 cand 56356.75 ≥ opp 54291.75；0 crash。release：default 543 passed / release 64 passed / boundary OK / smoke720 `[151593, 3000]`。`submission_guard` `allowed: true new challenger`。
+- **线上证据与观察窗口**：上传 `2026-09-01 03:46:14` UTC（北京 11:46），最早复核点 `05:46:14` UTC。**公开窗已过**：至 `2026-09-01T15:24:59Z` 已约 11.6 小时、37 局（1 validation + 36 public）。publicScore **822.3**，且观测到活跃漂移（同日约 `07:20Z` 为 813.5，8h 内 **+8.8**）。
+- **已知风险或反证**：
+  - **不可与冻结分排序**。同刻快照中 `55599729` 914.2、`55475353` 931.4 等均已退出 latest-2，分数在退出时冻结（冻结假设已由 `replay_catalog/submissions/*.json` 复验，差值 0.0）。冻结分高于活跃分是"早期对手弱"的产物，不是策略优劣证据。
+  - **同刻唯一可比对**是 `55772526`（830.5，仍在 latest-2 活跃期），差 8.2 分；而本包自身 8 小时就漂了 8.8 分 → 该差值**落在漂移噪声内，不可判定优劣**。
+  - 不得把"本地打赢 `6ad08fe`"写成打赢 yarn14 `55611330`、tetsuya 或任何 leaderboard leader。
+  - **未**在本 file-agent harness 里证明 seat-1 塌到约 3000 的崩溃（IsolatedFileAgent 下 incumbent seat-1 未塌）。在线 Kaggle 仍可能省略 seat-1 `step`，这是禁止 restore `6ad08fe` 的理由，但本门禁不是该缺陷的消融。
+- **结论与适用边界**：可恢复、座位正确的 production challenger 已占住 latest-2 候选槽；本地对照为 STRICTLY_BETTER，公开分因漂移与冻结口径**无法给出排序**。若要与 `55772526` 做真实比较，必须再花提交槽位让两者在同一短窗口内被同时观测。
 
 ### ART-YARN-HERD14
 

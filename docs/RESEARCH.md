@@ -4,21 +4,24 @@
 
 ## 1. 当前状态
 
-状态口径：2026-08-27。公开榜数值均为带时间的动态快照，不能冒充当前排名或跨时间策略消融。线上 replay 已观察 `module_version=1.32.7`；`ENGINE-1.32.7-MILESTONE-001` 已通过完整 release set，作为当前 main 机制、账本、测试和环境合同的接管节点。
+状态口径：**2026-09-01**（UTC `15:24:59Z` 采样）。公开榜数值均为带时间的动态快照，不能冒充当前排名或跨时间策略消融。线上 replay 已观察 `module_version=1.32.7`；`ENGINE-1.32.7-MILESTONE-001` 已通过完整 release set，作为当前 main 机制、账本、测试和环境合同的接管节点。
 
-压缩/接管必须保留：`main` 是唯一集成真相；实验分支只许 `exp/<os>/<topic>`；teacher-v1 `0745be0` 是归档；脏工作区已 `stash@{0}`（勿合入 main）。`.wt_value_atlas` 停在 `exp/win/market-03`，不是 VALUE-02。
+压缩/接管必须保留：`main` 是唯一集成真相；实验分支只许 `exp/<os>/<topic>`；teacher-v1 `0745be0` 是归档。`.wt_value_atlas` 停在 `exp/win/market-03`，不是 VALUE-02。
+
+**公开分口径铁律（2026-08-30 定量确认，2026-09-01 复验，禁止违反）**：分数在被挤出 latest-2 时**冻结**（exit 后快照与当前 CLI 值差 0.0）；活跃期内持续漂移且不可拟合——`55931105` 在约 8 小时内 `813.5 → 822.3`（+8.8），而历史观测跨 `-25.6 .. +4.5 分/天`且跨过 0。**不存在可外推的衰减常数**，任何跨 exit 日期的分数校正都是伪造精度。唯一可信比较是**同刻 cohort 中仍处活跃期**的提交。故"challenger 没跑赢 incumbent"这类跨冻结日期的前提**不成立**。
+
+**实验分支记录必须回迁 main**：`exp/win/ship-main-production` 曾完成 prereg→门禁→上传 `55931105`→台账→registry，但全部滞留在未合并分支，导致 `tools/submission_guard.py` 对该 artifact 是**盲区**。已于 2026-09-01 选择性移植修复（台账行、registry 条目、复盘段、`.gitignore`）。按 AGENTS.md 用 transplant，**不要 merge 整个 exp 分支**。
 
 | 项目 | 当前事实 | 证据与边界 |
 |---|---|---|
 | `main` production | `staged_cap2=true`、`terminal_sweep=true`、`opening_book=false`；三象限上限，wheat 50 / melon 15 / strawberry 34；Hungarian；其余研究层 OFF | `src/agent/params/strategy.json`；`main` 尚未合入 P3 overlay |
 | incumbent | `55475353` / `6ad08fe`，可恢复安全锚；`55514254`、`55575310`、`55594768` 是同策略 lineage 的 restore，不是新策略 | `SUBMISSIONS.md` |
-| 2026-08-26 challenger 快照 | `55772526` repaired-yarn14 seat1 | CLI **860.3** COMPLETE（观察 `2026-08-26T15:37:04Z`；不是当前分）。artifact 不可恢复，暂不做策略归因 | `SUBMISSIONS.md` ledger；`ART-UNRECOVERED-55772526` / `LEGACY_NO_REVIEW` |
-| 同期上一 challenger 快照 | `55604954` melon12。同刻 CLI **888.4** | catalog 37 public 19W/18L；不能外推到当前榜 |
-| 同期 dump 快照 | `55599729` dump_shed。同刻 CLI **914.2** | 当时已不在 latest-2（被 yarn14 挤出） |
-| 被挤出槽位 | sticky `55594744`、restore `55594768`、dump `55599729` 均已离开 latest-2 | CLI 2026-08-19T03:41Z |
-| latest-2 历史快照 | `{55772526=860.3, 55611330=860.9}` | 仅指 CLI `2026-08-26T15:37:04Z`；当前状态必须在上传前实时查询。 |
-| 生产与线上差异 | `main` 仍无 overlay、仍 melon 15 / yarn 18。线上最新包是 melon12+yarn14 | 实验树 `.wt_yarn_herd14`；`main` 未改 |
-| 总体差距（历史观测） | `2026-08-19` CLI 曾观察 tetsuya 3127.5、カワシギ 3127.1、我方约 890–930；数值已过时 | 不可把 BT rating 当现金比例；任何当前排名必须实时查询 |
+| **2026-09-01 challenger（当前）** | `55931105` `ART-SHIP-MAIN-PRODUCTION` = main production 树本身（`staged_cap2` + `terminal_sweep` + Hungarian，无 overlay） | 上传 `2026-09-01 03:46:14Z`。CLI `2026-09-01T15:24:59Z` **822.3**（**活跃**，同日约 `07:20Z` 为 813.5，8h +8.8）。37 局。**与 main `dfc2aa1` 字节等价**（`tools/package.py` 复现 canonical `5199b0cd…`），故本地门禁证据直接适用 |
+| 与 `55931105` 同刻唯一可比 | `55772526` **830.5**（仍活跃） | 差 8.2 < `55931105` 自身 8h 漂移 8.8 → **不可判定**。要真比须再花槽位让两者同窗观测 |
+| 已冻结、不可比（禁止用于排序） | `55599729` 914.2、`55475353` 931.4、`55594744` 902.9、`55514254` 899.4、`55604954` 836.6、`55611330` 820.5 | 均已退出 latest-2，分在退出时冻结。冻结分高于活跃分是**早期对手弱**的产物，不是策略优劣证据 |
+| latest-2 当前 | `{55931105=822.3, 55772526=830.5}`（活跃）；额度 `numToday=1` `numAllowedNow=4` `numTotal=30` | CLI `2026-09-01T15:24:59Z`；上传前必须实时查询 |
+| 生产与线上差异 | **已消除**：`55931105` 就是 main production 树（`opening_book=false`、melon 15 / yarn 18、无 overlay） | 字节等价验证见上；`src/` 内 grep 无 `force_sell`/`dump_shed`/`overlay_lookup` |
+| 总体差距（2026-09-01 实测） | 我方 `Hoo Woo` **3372 / 7190 队**，Score **830.5**；榜首 tetsuya **2943.6**、OceanMix 2881.6、Crop Dusta 2878.6 | 约 **3.5 倍**量级差。截止 **2026-09-30 23:59 UTC**，余约 29 天。不可把 BT rating 当现金比例；任何当前排名必须实时查询 |
 
 ## 2. 路线组合看板
 
@@ -84,9 +87,25 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `BLOCKED_EVALUATOR_REPAIR`。** 禁止打包。蒸馏未授权。
+**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `BLOCKED_EVALUATOR_REPAIR`。**
+
+**蒸馏仍未授权**：`CARD-ON-POLICY-RESIDUAL-DISTILL` 未过 state-support gate，任何教师标签不得进 production。
+
+**`CARD-SHIP-MAIN-PRODUCTION` 为 `DECIDED_ACCEPT`，已于 2026-09-01 上传 `55931105`，占住 latest-2 候选槽（详见下方卡片）。** 该卡的性质是「把 main production 树本身送上线并验证可恢复」，**不是**新策略增量、**不是**蒸馏产物、**不是**对 incumbent 的线上超越证明。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
+
+### CARD-SHIP-MAIN-PRODUCTION Ship main production tree as recoverable challenger
+
+- **状态**：`DECIDED_ACCEPT`（2026-09-01）。分支 `exp/win/ship-main-production`，base `origin/main@dfc2aa1`；prereg `29c12c2`、experiment `4010e04`、record `e5f041d`；tag `sub/2026-09-01-ship-main-55931105`。结构化决定见该分支的 `src/agent/experiments/results/ship_main_production/decision.json`。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：已完成（0）。
+- **动机**：`55772526` 是 artifact 不可恢复的 repaired-yarn14，`55611330` 已被挤出 latest-2。latest-2 需要一个**从 main 可重建、座位正确、通过完整 release 门禁**的槽位，避免终评时 latest-2 里只有不可恢复或已冻结的包。
+- **唯一行为变化**：提交当时 `origin/main` 的 production 树本身（1.32.7 + seat-1 `step` 修复 + `staged_cap2` + `terminal_sweep` + Hungarian + `opening_book=false`）。**无** overlay / melon12 / yarn14。**不是** `6ad08fe` restore。
+- **本地证据**：`SHIP-MAIN-PRODUCTION-001`，seeds `20000–20035` vs 冻结 incumbent `6ad08fe`。smoke 4/4（Wilson [0.510, 1.000]，mean +4767）；validation 16/16（Wilson [0.806, 1.000]，mean +7195）；holdout 14/16（败 cluster `20025`/`20033`）Wilson [0.640, 0.965]，mean +4993，CVaR10 cand 56356.75 ≥ opp 54291.75；0 crash。release：default 543 / release 64 / boundary OK / smoke720 `[151593, 3000]`。`submission_guard` `allowed: true new challenger`。
+- **字节等价（2026-09-01 复验，重要）**：对 main `dfc2aa1` 重跑 `tools/package.py` 得 canonical `5199b0cdb081dc45cffb4c7f82cc5d0ff05691fbedc3d9c85f78eca36f984c60`，与上传记录逐字节相同。→ **main 工作树与线上 `55931105` 是同一个 agent，本地门禁证据对该包直接适用。**
+- **线上证据**：上传 `2026-09-01 03:46:14Z`；CLI `2026-09-01T15:24:59Z` publicScore **822.3**（活跃，8h 内 +8.8）；37 局。公开窗已过。
+- **`forbidden_claims`（禁止写成别的结论）**：① 没打赢 yarn14 `55611330`；② 没打赢 tetsuya 或任何 leaderboard leader；③ **没**在本 file-agent harness 里证明 seat-1 塌到约 3000 的崩溃。
+- **结论与边界**：目标是**可恢复性 + 门禁合规**，不是线上分数超越。公开分因活跃漂移与冻结口径**无法与任何历史包排序**；同刻唯一可比 `55772526` 差 8.2 分 < 自身 8h 漂移 8.8 → 不可判定。要真比须再花槽位让两者同窗观测。
 
 ### CARD-ENGINE-1.32.7-MILESTONE Repository engine authority migration
 
