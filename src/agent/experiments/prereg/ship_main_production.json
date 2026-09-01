@@ -1,0 +1,90 @@
+{
+  "id": "SHIP-MAIN-PRODUCTION-001",
+  "card": "CARD-SHIP-MAIN-PRODUCTION",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": [
+    "smoke vs incumbent 6ad08fe",
+    "validation vs incumbent",
+    "sealed holdout vs incumbent",
+    "release set",
+    "package + behavior fingerprint + submission_guard",
+    "upload as challenger if guard allows"
+  ],
+  "branch": "exp/win/ship-main-production",
+  "base_main_commit": "dfc2aa126e9010afa270ae62e966002e4978ed02",
+  "problem_ids": ["EVAL-01", "POLICY-01"],
+  "hypothesis": "The current origin/main production tree (Kaggriculture 1.32.7, seat-1 step repair, staged_cap2 + terminal_sweep + hungarian, opening_book off, no overlay) is STRICTLY_BETTER than frozen incumbent 6ad08fe on dual-seat seed clusters because seat 1 no longer collapses to the ~3000 no-op baseline, and the resulting package is a new recoverable latest-two anchor rather than a byte-identical restore.",
+  "unique_change": "No strategy.json or online-policy edit. The candidate is the frozen main tree at base_main_commit. Versus 6ad08fe this includes the seat-1 parser repair, the 1.32.7 price oracle, terminal_sweep, opening_book=false, and other mainline commits already on origin/main. Versus live latest-two it is a locally recoverable source tree: 55772526 is unrecovered and 55611330 yarn14 was never merged to main.",
+  "candidate": {
+    "kind": "origin/main production",
+    "commit": "dfc2aa126e9010afa270ae62e966002e4978ed02",
+    "strategy_layers_on": ["staged_cap2", "terminal_sweep"],
+    "opening_book": false,
+    "routing_mode": "hungarian",
+    "overlay_dump_shed": false,
+    "melon_early_cap": 15,
+    "yarn_branch_animals": 18
+  },
+  "controls": {
+    "primary": {
+      "name": "incumbent_6ad08fe",
+      "commit": "6ad08fe",
+      "submission_id": "55475353",
+      "worktree": ".wt_incumbent_6ad08fe",
+      "required": true,
+      "note": "Not an exact restore. Old code runs on the current 1.32.7 engine. Seat-1 blindness is the load-bearing defect under test."
+    },
+    "secondary": {
+      "name": "yarn14_55611330",
+      "required": false,
+      "status": "UNAVAILABLE_LOCALLY",
+      "reason": "No .wt_yarn_herd14 worktree, no dist/sub-yarn-herd14.tar.gz, and no exp/win/yarn-herd14 branch on origin. Do not reconstruct overlay+melon12+yarn14 from memory. Skip this control; do not treat the skip as beating yarn14."
+    }
+  },
+  "data_boundary": {
+    "engine": "kaggle-environments==1.32.7 / source SHA-256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+    "smoke_seeds": [20000, 20001, 20002, 20003],
+    "validation_seeds": [20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012, 20013, 20014, 20015, 20016, 20017, 20018, 20019],
+    "holdout_seeds": [20020, 20021, 20022, 20023, 20024, 20025, 20026, 20027, 20028, 20029, 20030, 20031, 20032, 20033, 20034, 20035],
+    "do_not_reuse": ["0-45", "100-215", "300-363", "400-415", "500-579", "600-759", "13000-13159", "14700-14735", "16600-16635", "17000-17003", "18000-18035", "19000-19003", "19004-19099", "19100-19199"],
+    "holdout_sealed_until_validation_pass": true,
+    "cluster_unit": "one seed after summing both seat orientations"
+  },
+  "metrics": {
+    "primary": "seed-clustered paired W/D/L and Wilson 95% interval under winrate_primary",
+    "also_report": ["mean paired game-margin", "CVaR10 own cash", "seat-0 vs seat-1 split", "crash/illegal/timeout count"]
+  },
+  "gates": {
+    "smoke": "0 crash/illegal/timeout AND verdict is not WORSE. INCONCLUSIVE may proceed. Read validation only after smoke.",
+    "validation": "STRICTLY_BETTER (cluster Wilson ci_low > 0.5) AND mean cluster margin_sum > 0 AND 0 crash. Else stop; do not read holdout.",
+    "holdout": "Same STRICTLY_BETTER and mean-margin gates as validation AND candidate CVaR10 own cash >= incumbent CVaR10. Else reject upload.",
+    "release": "default pytest, pytest -m release, boundary_scan, smoke720, print_build_id, package.py empty-dir smoke",
+    "fingerprint": "SHA-256 of canonical JSON of candidate actions vs pass on seed 20000, all 720 steps, seat 0. Must differ from every non-null registry fingerprint.",
+    "guard": "tools/submission_guard.py role=challenger against live latest-two and replay_catalog/submission_artifacts.json"
+  },
+  "budget": {
+    "split_matrix": "at most 16 seeds x 2 seats x 1 required control per split",
+    "online_budget": "p99 and overage must not exceed current production canary; no new online search",
+    "workers": "sequential IsolatedFileAgent unless RSS stays under 75% of physical RAM"
+  },
+  "stop_conditions": [
+    "any crash, illegal action, or isolated-agent timeout",
+    "smoke WORSE vs incumbent",
+    "validation or holdout not STRICTLY_BETTER",
+    "mean cluster margin_sum <= 0 on validation or holdout",
+    "strategy.json or online policy edited on this branch",
+    "overlay, melon12, yarn14, opening_book, or distill stacked onto the candidate",
+    "exact restore of 6ad08fe / 55475353",
+    "treating 55772526 as a recoverable package",
+    "reading holdout before validation passes",
+    "uploading on publicScore movement"
+  ],
+  "upload": "allowed only after holdout and release and submission_guard allowed=true; challenger, not incumbent_restore",
+  "forbidden_conclusions": [
+    "Beating 6ad08fe is not beating tetsuya or any live leaderboard leader.",
+    "Skipping yarn14 locally is not evidence that main beats 55611330.",
+    "This card does not promote overlay, melon12, yarn14, or a distilled student."
+  ]
+}

@@ -4,21 +4,18 @@
 
 ## 1. 当前状态
 
-状态口径：2026-08-27。公开榜数值均为带时间的动态快照，不能冒充当前排名或跨时间策略消融。线上 replay 已观察 `module_version=1.32.7`；`ENGINE-1.32.7-MILESTONE-001` 已通过完整 release set，作为当前 main 机制、账本、测试和环境合同的接管节点。
+状态口径：2026-09-01。公开榜数值均为带时间的动态快照，不能冒充当前排名或跨时间策略消融。线上 replay 已观察 `module_version=1.32.7`；`ENGINE-1.32.7-MILESTONE-001` 已通过完整 release set，作为当前 main 机制、账本、测试和环境合同的接管节点。
 
-压缩/接管必须保留：`main` 是唯一集成真相；实验分支只许 `exp/<os>/<topic>`；teacher-v1 `0745be0` 是归档；脏工作区已 `stash@{0}`（勿合入 main）。`.wt_value_atlas` 停在 `exp/win/market-03`，不是 VALUE-02。
+压缩/接管必须保留：`main` 是唯一集成真相；实验分支只许 `exp/<os>/<topic>`；teacher-v1 `0745be0` 是归档。接管工作区曾暂存 `stash@{0}` pin/gitignore/台账补行（勿合入本卡）。`.wt_yarn_herd14` 本地不存在。
 
 | 项目 | 当前事实 | 证据与边界 |
 |---|---|---|
 | `main` production | `staged_cap2=true`、`terminal_sweep=true`、`opening_book=false`；三象限上限，wheat 50 / melon 15 / strawberry 34；Hungarian；其余研究层 OFF | `src/agent/params/strategy.json`；`main` 尚未合入 P3 overlay |
-| incumbent | `55475353` / `6ad08fe`，可恢复安全锚；`55514254`、`55575310`、`55594768` 是同策略 lineage 的 restore，不是新策略 | `SUBMISSIONS.md` |
-| 2026-08-26 challenger 快照 | `55772526` repaired-yarn14 seat1 | CLI **860.3** COMPLETE（观察 `2026-08-26T15:37:04Z`；不是当前分）。artifact 不可恢复，暂不做策略归因 | `SUBMISSIONS.md` ledger；`ART-UNRECOVERED-55772526` / `LEGACY_NO_REVIEW` |
-| 同期上一 challenger 快照 | `55604954` melon12。同刻 CLI **888.4** | catalog 37 public 19W/18L；不能外推到当前榜 |
-| 同期 dump 快照 | `55599729` dump_shed。同刻 CLI **914.2** | 当时已不在 latest-2（被 yarn14 挤出） |
-| 被挤出槽位 | sticky `55594744`、restore `55594768`、dump `55599729` 均已离开 latest-2 | CLI 2026-08-19T03:41Z |
-| latest-2 历史快照 | `{55772526=860.3, 55611330=860.9}` | 仅指 CLI `2026-08-26T15:37:04Z`；当前状态必须在上传前实时查询。 |
-| 生产与线上差异 | `main` 仍无 overlay、仍 melon 15 / yarn 18。线上最新包是 melon12+yarn14 | 实验树 `.wt_yarn_herd14`；`main` 未改 |
-| 总体差距（历史观测） | `2026-08-19` CLI 曾观察 tetsuya 3127.5、カワシギ 3127.1、我方约 890–930；数值已过时 | 不可把 BT rating 当现金比例；任何当前排名必须实时查询 |
+| incumbent | `55475353` / `6ad08fe` 仍是冻结 lineage，但 seat-1 缺 `step` 会整局停在 day0；**禁止原样 restore**。`55514254`、`55575310`、`55594768` 是同策略 restore | `SUBMISSIONS.md`；`f5bb937` |
+| latest-2（CLI 2026-09-01） | `{55772526=827.9, 55611330=820.5}`；额度 `numTotal=29` `numAllowedNow=5` | Kaggle CLI；公开分已低于 2026-08-26 快照 |
+| 不可恢复包 | `55772526` repaired-yarn14 | `ART-UNRECOVERED-55772526` / `LEGACY_NO_REVIEW` |
+| 生产与线上差异 | `main` 仍无 overlay、仍 melon 15 / yarn 18，且带 seat-1 修复与 1.32.7。线上 latest-two 是 yarn14 家族 | 本卡 `CARD-SHIP-MAIN-PRODUCTION` |
+| 公开榜第一（本页快照） | tetsuya **2939.2**（`submissionDate` 2026-08-31 02:24:44 UTC） | 不是我方 incumbent；不可当现金比例 |
 
 ## 2. 路线组合看板
 
@@ -29,7 +26,7 @@
 | 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设。TOP10 近窗同时存在「不砸肥」与「肥 1800–2900」两盆，说明共享市场仍可能有价值，但当前瓶颈是我方达不到那些产能/现金路径 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现；用 TOP10 切片「关闭市场线」 | `OPEN / PORTFOLIO_FROZEN` | 教师能在引擎里达到 dump 规模库存或证明该规模无 oracle gap 之前，不新开 MARKET/OPP 卡 |
 | 路径与调度 | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010 | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN` | 建立含障碍、rank、资源、deadline 的 engine-aligned 小任务图 oracle |
 | 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator；把线上 1s/6.5GiB 当作教师停止条件 | `OPEN / HIGHEST` | `unbounded-offline` 计划编译器 + 引擎反事实，目标打赢公开高分层的可执行对照；高分层只做 Observe 网格 |
-| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher/ranking、observable features、table/CART、projection/fallback 与并行 runner 可复用 | replay 动作模仿、day-only/no-op student、best-plan-prefix 状态支持不足、**把高分层当教师** | `PLAN_READY` | 从里程碑后的 origin/main 新建 production/on-policy residual 卡 |
+| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher/ranking、observable features、table/CART、projection/fallback 与并行 runner 可复用 | replay 动作模仿、day-only/no-op student、best-plan-prefix 状态支持不足、**把高分层当教师** | `DEFERRED_FOR_ANCHOR` | 等可恢复、座位正确的 production 进入 latest-two，且教师有独立 oracle gap 后再开 residual 卡 |
 | 评测外部有效性 | `EVAL-01` | 双座位 cluster、Wilson、CVaR、封印 holdout；`55604954` 全窗口 19W/18L 显示败局主要是对手 SELL/现金更强，我方板面几乎相同 | 8 场 dump 便利样本、只留败局、弱锚点饱和、短期 public score、用 land2 day-6 签名冒充榜首 oracle | `OPEN / CROSS-CUTTING` | 高分层是剪枝/状态网格，不是蒸馏标签；不得用混合场 19/18 当强手层 Wilson |
 
 ## 3. 关键路线结论
@@ -84,7 +81,24 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `BLOCKED_EVALUATOR_REPAIR`。** 禁止打包。蒸馏未授权。
+**`CARD-SHIP-MAIN-PRODUCTION` 是当前唯一 `PLAN_READY` 卡。** `CARD-ON-POLICY-RESIDUAL-DISTILL` 因 latest-two 无可恢复座位正确锚而 `DEFERRED_FOR_ANCHOR`。`CARD-YARN-HERD14` 公开窗未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `BLOCKED_EVALUATOR_REPAIR`。本卡未过 holdout/release/guard 前禁止打包。
+
+### CARD-SHIP-MAIN-PRODUCTION Recoverable 1.32.7 production latest-two anchor
+
+- **状态**：`PLAN_READY`。分支 `exp/win/ship-main-production`，base `origin/main@dfc2aa1`。协议 `src/agent/experiments/prereg/ship_main_production.json`。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：smoke vs `6ad08fe` -> validation -> sealed holdout -> release/package/guard -> upload
+- **Problem**：`EVAL-01`、`POLICY-01`
+- **假设**：当前 `main` production（1.32.7、seat-1 `step` 修复、`staged_cap2` + `terminal_sweep` + Hungarian、`opening_book=false`、无 overlay）在双座位 seed cluster 上相对冻结 incumbent `6ad08fe` 为 `STRICTLY_BETTER`，因为 seat 1 不再塌成约 3000 的无操作基线；产出包是可恢复 latest-two 锚，不是逐字节 restore。
+- **唯一变化**：不改 `strategy.json` 与线上策略代码。候选即 `dfc2aa1` 生产树。相对 `6ad08fe` 的差异是已在 `main` 上的提交区间（含 `f5bb937` 与 1.32.7）。相对线上 latest-two：`55772526` 不可恢复，`55611330` 未合入 `main`。
+- **对照**：主对照冻结 incumbent `6ad08fe` / `55475353`，工作区 `.wt_incumbent_6ad08fe`，在当前 1.32.7 引擎上跑旧代码。次对照 yarn14 `55611330` 因本地无 worktree/包/分支标 `UNAVAILABLE_LOCALLY`，跳过；跳过不得写成打赢 yarn14。
+- **数据边界**：未读 seed `20000–20035`。smoke 4、validation 16、holdout 16；双座位 cluster。禁止复用 `13000`、`14700`、`16600`、`17000`、`18000`、`19000–19003`、`19004–19099`、`19100–19199`。holdout 在 validation 通过前封印。
+- **主指标**：seed-clustered paired W/D/L 与 Wilson 95%（`winrate_primary`）；兼报 mean paired margin、双方 CVaR10、seat 分列。
+- **通过线**：smoke 0 crash 且非 `WORSE` 才读 validation。validation 须 `STRICTLY_BETTER`（`ci_low>0.5`）且 mean cluster margin_sum `>0` 才读 holdout。holdout 同门且候选 CVaR10 现金不低于 incumbent。过门后才跑 release/package/`submission_guard`；guard `allowed: true` 才上传 challenger。
+- **预算**：每 split 最多 16 seed × 2 seat × 1 个必选对照；顺序 IsolatedFileAgent，RSS 达物理内存 75% 不扩并发。
+- **停止条件**：crash/illegal/timeout；smoke `WORSE`；validation/holdout 非 SB 或 mean margin `<=0`；本分支改生产策略；叠 overlay/melon12/yarn14/opening_book/蒸馏；原样 restore `6ad08fe`；把 `55772526` 当可复现包；用公开分轮换。
+- **禁止**：宣称打赢 tetsuya 或任何 leaderboard leader；把跳过 yarn14 写成击败 `55611330`；本卡晋级 overlay 或学生。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
@@ -107,8 +121,8 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-ON-POLICY-RESIDUAL-DISTILL Production-supported residual student
 
-- **状态**：`PLAN_READY`，且是唯一下一卡。必须从里程碑后的最新 `origin/main` 新建分支，不能续做已决 CARD-002。
-- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：development state-support gate -> teacher/train -> validation -> sealed holdout -> EVAL-01 -> release/package/guard。
+- **状态**：`DEFERRED_FOR_ANCHOR`。不再是下一卡。latest-two 缺少可恢复、座位正确的 production 锚；教师仍无独立 frontier oracle gap。本卡规格保留，必须等 `CARD-SHIP-MAIN-PRODUCTION` 决定后再从当时最新 `origin/main` 新建分支，不能续做已决 CARD-002。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：`BLOCKED: recoverable seat-correct production anchor plus teacher oracle gap`。
 - **唯一设计变化**：label state generator 从 teacher-best-only 改为 production roll-in + bounded on-policy/intervention mixture；feature、official-engine utility/rank/regret、projection/fallback、checkpoint v2 与 runner 冻结复用。
 - **解锁条件**：1.32.7 main milestone 已完成。先用未封存 development seeds 证明 state-support overlap、非 no-op action-change、fallback 和正向闭环信号，才允许请求长 teacher 的 workers。
 

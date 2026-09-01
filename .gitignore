@@ -1,5 +1,16 @@
 .venv*/
 .audit/
+# Agent working data (session memory, scratch). Kept out of the index because
+# tools/print_build_id.py derives the BUILD_ID from `git status --porcelain`:
+# ANY entry, including an untracked one, stamps the id "-dirty", which makes a
+# packaged submission irreproducible. Same contract as the .wt_* fixtures below.
+.workbuddy/
+# Machine-local engine pin written by tools/pin_env.py. It embeds an absolute
+# path into whichever .venv ran it, so tracking it made every cross-machine
+# sync conflict (mac /Users/... vs Windows D:\...). Nothing reads this file:
+# the authoritative pin is src/agent/params/caps.json (env_version +
+# source_hash), which IS tracked and IS consumed by code and tests.
+tools/pin_env.json
 __pycache__/
 *.pyc
 .DS_Store
