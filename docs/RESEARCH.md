@@ -12,9 +12,9 @@
 |---|---|---|
 | `main` production | `staged_cap2=true`、`terminal_sweep=true`、`opening_book=false`；三象限上限，wheat 50 / melon 15 / strawberry 34；Hungarian；其余研究层 OFF | `src/agent/params/strategy.json`；`main` 尚未合入 P3 overlay |
 | incumbent | `55475353` / `6ad08fe` 仍是冻结 lineage，但 seat-1 缺 `step` 会整局停在 day0；**禁止原样 restore**。`55514254`、`55575310`、`55594768` 是同策略 restore | `SUBMISSIONS.md`；`f5bb937` |
-| latest-2（CLI 2026-09-01） | `{55772526=827.9, 55611330=820.5}`；额度 `numTotal=29` `numAllowedNow=5` | Kaggle CLI；公开分已低于 2026-08-26 快照 |
+| latest-2（CLI `2026-09-01T03:46Z`） | `{55931105 PENDING, 55772526=831.5}`；额度 `numToday=1` `numTotal=30` `numAllowedNow=4` | Kaggle CLI；`55611330` yarn14 已被挤出 latest-two |
 | 不可恢复包 | `55772526` repaired-yarn14 | `ART-UNRECOVERED-55772526` / `LEGACY_NO_REVIEW` |
-| 生产与线上差异 | `main` 仍无 overlay、仍 melon 15 / yarn 18，且带 seat-1 修复与 1.32.7。线上 latest-two 是 yarn14 家族 | 本卡 `CARD-SHIP-MAIN-PRODUCTION` |
+| 生产与线上差异 | `55931105` 是当前 `main` production 的可恢复包（无 overlay，melon 15 / yarn 18，seat-1 修复，1.32.7） | `CARD-SHIP-MAIN-PRODUCTION` / `ART-SHIP-MAIN-PRODUCTION` |
 | 公开榜第一（本页快照） | tetsuya **2939.2**（`submissionDate` 2026-08-31 02:24:44 UTC） | 不是我方 incumbent；不可当现金比例 |
 
 ## 2. 路线组合看板
@@ -81,19 +81,19 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-SHIP-MAIN-PRODUCTION` 已 `DECIDED_ACCEPT`（holdout 14/16 SB）。** 上传前仍须 package + `submission_guard`。`CARD-ON-POLICY-RESIDUAL-DISTILL` 保持 `DEFERRED_FOR_ANCHOR`。上传后进入 ≥2h UTC 收敛等待，不另开下一卡。
+**当前无可执行卡片。** `CARD-SHIP-MAIN-PRODUCTION` 已上传 `55931105`，进入 ≥2h UTC 收敛等待（最早复核 `2026-09-01T05:46:14Z` / 北京 13:46）。`CARD-ON-POLICY-RESIDUAL-DISTILL` 保持 `DEFERRED_FOR_ANCHOR`。禁止在等待窗开发、轮询或轮换。
 
 ### CARD-SHIP-MAIN-PRODUCTION Recoverable 1.32.7 production latest-two anchor
 
-- **状态**：`DECIDED_ACCEPT`。分支 `exp/win/ship-main-production`，base `origin/main@dfc2aa1`，prereg `29c12c2`。证据 `src/agent/experiments/results/ship_main_production/`。
+- **状态**：`DECIDED_ACCEPT` / `WAITING_PUBLIC_WINDOW`。分支 `exp/win/ship-main-production`，base `origin/main@dfc2aa1`，prereg `29c12c2`，experiment `4010e04`。证据 `src/agent/experiments/results/ship_main_production/`。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`
-- **distance_to_upload**：package + submission_guard + upload
+- **distance_to_upload**：`0`；已上传 `55931105`。等待公开窗。
 - **Problem**：`EVAL-01`、`POLICY-01`
 - **假设**：当前 `main` production 相对冻结 incumbent `6ad08fe` 在双座位 cluster 上为 `STRICTLY_BETTER`。本地 file-agent 观测下 incumbent seat-1 **没有**塌到约 3000，因此配对增益是 1.32.7 生产树对 `6ad08fe` 旧代码，不是纯 seat-1 消融。
 - **证据**：smoke `20000–20003` **4/4** SB mean margin **+4767**。validation `20004–20019` **16/16** SB mean **+7195** Wilson [0.806,1.000]。holdout `20020–20035` **14/16** SB mean **+4993** Wilson [0.640,0.965]；败 cluster `20025`/`20033`（margin_sum −242/−829）；CVaR10 56357≥54292。0 crash。fingerprint `edfd4d4a…` 与 registry 已知指纹不重复。yarn14 对照本地不可用，已跳过。
-- **release**：default pytest 543 passed；release 64 passed；boundary OK；smoke720 `[151593, 3000]`。
-- **上传授权**：challenger，不是 restore `6ad08fe`。过 `submission_guard` 后上传。不得宣称打赢 tetsuya 或 yarn14。
+- **release**：default pytest 543 passed；release 64 passed；boundary OK；smoke720 `[151593, 3000]`。package canonical `5199b0cd…`；`submission_guard` allowed。
+- **上传**：challenger `55931105` at `2026-09-01T03:46:14Z`。不是 restore `6ad08fe`。不得宣称打赢 tetsuya 或 yarn14。公开窗未开前不决策。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
@@ -116,7 +116,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-ON-POLICY-RESIDUAL-DISTILL Production-supported residual student
 
-- **状态**：`DEFERRED_FOR_ANCHOR`。不再是下一卡。latest-two 缺少可恢复、座位正确的 production 锚；教师仍无独立 frontier oracle gap。本卡规格保留，必须等 `CARD-SHIP-MAIN-PRODUCTION` 决定后再从当时最新 `origin/main` 新建分支，不能续做已决 CARD-002。
+- **状态**：`DEFERRED_FOR_ANCHOR`。不再是下一卡。`55931105` 已上传，须先过公开窗；教师仍无独立 frontier oracle gap。本卡规格保留，必须等锚点公开窗结束后从当时最新 `origin/main` 新建分支，不能续做已决 CARD-002。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：`BLOCKED: recoverable seat-correct production anchor plus teacher oracle gap`。
 - **唯一设计变化**：label state generator 从 teacher-best-only 改为 production roll-in + bounded on-policy/intervention mixture；feature、official-engine utility/rank/regret、projection/fallback、checkpoint v2 与 runner 冻结复用。
 - **解锁条件**：1.32.7 main milestone 已完成。先用未封存 development seeds 证明 state-support overlap、非 no-op action-change、fallback 和正向闭环信号，才允许请求长 teacher 的 workers。

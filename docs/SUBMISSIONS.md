@@ -6,6 +6,7 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
+| 2026-09-01 | `55931105` | `ART-SHIP-MAIN-PRODUCTION` | challenger | `sub/2026-09-01-ship-main-55931105`；源 `4010e04` | 独立包，canonical `5199b0cd…`，fingerprint `edfd4d4a…`；BUILD_ID `0.1+4010e04.c46195f1.cf2f1a8d.839e5ecb.470a9ac4` | 上传 `2026-09-01 03:46:14` UTC（北京 11:46）。CLI 同刻 PENDING。latest-two 快照 `{55931105, 55772526}`。额度 `numToday=1` `numAllowedNow=4` `numTotal=30`。最早复核 `2026-09-01T05:46:14Z`（北京 13:46）。 | `WAITING` |
 | 2026-08-25 | `55772526` | `ART-UNRECOVERED-55772526` | challenger (CLI description) | 未打 tag；上传文件 `repaired-yarn14-seat1-repaired.tar.gz` | artifact/raw package unavailable locally; no hash reconstructed | CLI `2026-08-26T15:37:04Z` COMPLETE, publicScore **860.3** (dynamic observation; earlier snapshots differed) | `LEGACY_NO_REVIEW` / artifact unavailable |
 | 2026-08-19 | `55611330` | `ART-YARN-HERD14` | challenger | 未打 tag；`exp/win/yarn-herd14`；melon12 本体 + `yarn_branch_animals` 18→14 | 独立包，canonical `32e9224c…`，fingerprint `9944b577…`（seed 18020 vs pass，day≥12 动作） | 上传 `2026-08-19 00:42:37` UTC。CLI `2026-08-19T03:41:29Z` publicScore **886.2**（COMPLETE）。同刻 melon12 `55604954` **888.4**、dump `55599729` **914.2**。catalog 36 局（1 自对弈）；35 公开 **19W/16L**（0.543）。我方 35 场 `max_quadrants=3`，land2 仅 day 8/9。已出现公开败局，将该分视为实际上限已锁定。禁止按分钟轮换。 | `REVIEWED` / 未过 melon12 或 dump |
 | 2026-08-18 | `55604954` | `ART-MELON12-PREREG` | challenger | 未打 tag；`exp/win/melon12-prereg`；`55599729` 本体 + `melon_early_cap` 15→12 | 独立包，canonical `6d78b4ef…`，fingerprint `96efa724…` | 上传 `16:32:14` UTC；CLI ~23:19 UTC / 8/19 07:19 北京 publicScore **903.4**（COMPLETE）。同刻 dump `55599729` **906.7**，sticky `55594744` **902.9**。latest-2 `{55604954, 55599729}`。额度 `numToday=4` `numAllowedNow=1` `numTotal=27`。catalog `2026-08-18T23:30:06Z`：API 窗口 37 public + 1 validation 自对弈；非自对弈 **19W/18L**（win_rate 0.514）；`listing_complete=false` | `WAITING` / 分数已过 2h |
@@ -50,6 +51,15 @@ Artifact ID / submission IDs / source commit
 策略相同但重新打包的 restore 共用 Artifact ID，并在上传台账保留各自 gzip hash。只有归档字节相同才标 `exact resubmit`。
 
 ## 3. Artifact 复盘
+
+### ART-SHIP-MAIN-PRODUCTION
+
+- **Submissions/source**：`55931105`；`exp/win/ship-main-production` @ `4010e04`；包 `dist/sub-ship-main-production.tar.gz` / `sub.tar.gz`。
+- **唯一变化**：提交当时 `origin/main` production（Kaggriculture 1.32.7、seat-1 `step` 修复、`staged_cap2` + `terminal_sweep` + Hungarian、`opening_book=false`）。无 overlay / melon12 / yarn14。不是 `6ad08fe` restore。
+- **本地证据**：seeds `20000–20035` vs incumbent `6ad08fe`。smoke 4/4 SB mean +4767；validation 16/16 SB mean +7195 Wilson [0.806,1.000]；holdout 14/16 SB mean +4993 Wilson [0.640,0.965]，败 cluster `20025`/`20033`。0 crash。release：default 543 passed，release 64 passed，boundary OK，smoke720 `[151593, 3000]`。canonical `5199b0cdb081dc45cffb4c7f82cc5d0ff05691fbedc3d9c85f78eca36f984c60`，fingerprint `edfd4d4a8c35c5b03dc9a934eb6eba8403562f288741671eaf6cfcd6627524f2`。`submission_guard` `allowed: true`。IsolatedFileAgent 下 incumbent seat-1 **未**塌到约 3000；yarn14 对照本地不可用。
+- **线上证据**：上传 `2026-09-01 03:46:14` UTC。CLI 同刻 PENDING，尚无 publicScore。公开窗未开。
+- **风险**：不得把打赢 `6ad08fe` 写成打赢 tetsuya 或 yarn14 `55611330`。在线 Kaggle 仍可能省略 seat-1 `step`，这是禁止 restore `6ad08fe` 的理由，但本 file-agent 门禁不是该缺陷的消融。
+- **结论**：可恢复、座位正确的 production challenger 已进 latest-two 候选槽；**等待 ≥2h UTC 公开窗**，禁止轮换。
 
 ### ART-YARN-HERD14
 

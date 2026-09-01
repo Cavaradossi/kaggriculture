@@ -59,7 +59,21 @@
     "behavior_fingerprint": "edfd4d4a8c35c5b03dc9a934eb6eba8403562f288741671eaf6cfcd6627524f2",
     "duplicates": []
   },
-  "upload": "authorized as challenger after package canonical sha and submission_guard allowed=true; not an incumbent restore",
+  "upload": {
+    "status": "UPLOADED",
+    "role": "challenger",
+    "submission_id": "55931105",
+    "uploaded_at_utc": "2026-09-01T03:46:14Z",
+    "earliest_review_utc": "2026-09-01T05:46:14Z",
+    "canonical_sha256": "5199b0cdb081dc45cffb4c7f82cc5d0ff05691fbedc3d9c85f78eca36f984c60",
+    "canonical_sha256_v1": "da858accf0f0b2ecc3bc7fa67251910b9fc3b4cc58c7488400cbf5414473bcd7",
+    "behavior_fingerprint": "edfd4d4a8c35c5b03dc9a934eb6eba8403562f288741671eaf6cfcd6627524f2",
+    "build_id": "0.1+4010e04.c46195f1.cf2f1a8d.839e5ecb.470a9ac4",
+    "latest_two_at_upload": ["55931105", "55772526"],
+    "limits_at_upload": {"numToday": 1, "numAllowedNow": 4, "numTotal": 30},
+    "guard": "allowed:true new challenger package and behavior fingerprint",
+    "not_restore": true
+  },
   "forbidden_claims": [
     "did not beat yarn14 locally",
     "did not beat tetsuya or any leaderboard leader",
