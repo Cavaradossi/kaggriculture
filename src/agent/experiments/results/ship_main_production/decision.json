@@ -1,0 +1,68 @@
+{
+  "experiment_id": "SHIP-MAIN-PRODUCTION-001",
+  "card": "CARD-SHIP-MAIN-PRODUCTION",
+  "class": "PRODUCTION_CANDIDATE",
+  "decision": "DECIDED_ACCEPT",
+  "decided_at": "2026-09-01",
+  "base_main_commit": "dfc2aa126e9010afa270ae62e966002e4978ed02",
+  "prereg_commit": "29c12c2",
+  "candidate": "origin/main production tree; no strategy.json edit",
+  "primary_control": {
+    "commit": "6ad08fe",
+    "submission_id": "55475353",
+    "worktree": ".wt_incumbent_6ad08fe"
+  },
+  "secondary_control": {
+    "name": "yarn14_55611330",
+    "status": "UNAVAILABLE_LOCALLY",
+    "skipped": true
+  },
+  "harness_note": "IsolatedFileAgent observations did not collapse incumbent seat-1 cash to ~3000. The paired gap is therefore current-main vs 6ad08fe-on-1.32.7, not a pure seat-1-blindness ablation. Beating 6ad08fe is not beating tetsuya.",
+  "gates": {
+    "smoke": {
+      "path": "src/agent/experiments/results/ship_main_production/summary_smoke.json",
+      "clusters": "4/4",
+      "wilson": [0.510, 1.0],
+      "mean_margin": 4767.125,
+      "crashes": 0,
+      "verdict": "STRICTLY_BETTER"
+    },
+    "validation": {
+      "path": "src/agent/experiments/results/ship_main_production/summary_validation.json",
+      "clusters": "16/16",
+      "wilson": [0.806, 1.0],
+      "mean_margin": 7194.5625,
+      "crashes": 0,
+      "verdict": "STRICTLY_BETTER"
+    },
+    "holdout": {
+      "path": "src/agent/experiments/results/ship_main_production/summary_holdout.json",
+      "clusters": "14/16",
+      "losses": [20025, 20033],
+      "wilson": [0.640, 0.965],
+      "mean_margin": 4993.125,
+      "cvar10_cand": 56356.75,
+      "cvar10_opp": 54291.75,
+      "crashes": 0,
+      "verdict": "STRICTLY_BETTER"
+    }
+  },
+  "release": {
+    "default_pytest": "543 passed, 90 deselected",
+    "release_pytest": "64 passed, 569 deselected",
+    "boundary_scan": "OK",
+    "smoke720": {"status": ["DONE", "DONE"], "reward": [151593.0, 3000.0], "non_empty": 719},
+    "engine": "1.32.7 / bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"
+  },
+  "fingerprint": {
+    "path": "src/agent/experiments/results/ship_main_production/fingerprint.json",
+    "behavior_fingerprint": "edfd4d4a8c35c5b03dc9a934eb6eba8403562f288741671eaf6cfcd6627524f2",
+    "duplicates": []
+  },
+  "upload": "authorized as challenger after package canonical sha and submission_guard allowed=true; not an incumbent restore",
+  "forbidden_claims": [
+    "did not beat yarn14 locally",
+    "did not beat tetsuya or any leaderboard leader",
+    "did not prove the seat-1 3000 collapse inside this file-agent harness"
+  ]
+}

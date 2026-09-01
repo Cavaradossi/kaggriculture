@@ -1,0 +1,131 @@
+{
+  "verdict": "STRICTLY_BETTER",
+  "gate_policy": "winrate_primary",
+  "n_clusters": 4,
+  "wins": 4,
+  "draws": 0,
+  "losses": 0,
+  "paired_score": 1.0,
+  "ci_low": 0.5100999795960008,
+  "ci_high": 1.0,
+  "mean_cand": 93836.5,
+  "mean_opp": 89069.375,
+  "mean_margin": 4767.125,
+  "mean_cluster_margin_sum": 9534.25,
+  "min_cand": 74529.0,
+  "cvar10_cand": 74529.0,
+  "cvar10_opp": 72913.0,
+  "crashes": 0,
+  "game_count": 8,
+  "seat0_candidate_first": {
+    "n": 4,
+    "wins": 3,
+    "draws": 0,
+    "losses": 1,
+    "mean_cand": 89666.75,
+    "mean_opp": 85169.5,
+    "mean_margin": 4497.25
+  },
+  "seat1_candidate_second": {
+    "n": 4,
+    "wins": 4,
+    "draws": 0,
+    "losses": 0,
+    "mean_cand": 98006.25,
+    "mean_opp": 92969.25,
+    "mean_margin": 5037.0
+  },
+  "clusters": [
+    {
+      "cluster": 20000,
+      "games": 2,
+      "margin_sum": 22982.0,
+      "outcome": 1.0
+    },
+    {
+      "cluster": 20001,
+      "games": 2,
+      "margin_sum": 2112.0,
+      "outcome": 1.0
+    },
+    {
+      "cluster": 20002,
+      "games": 2,
+      "margin_sum": 3273.0,
+      "outcome": 1.0
+    },
+    {
+      "cluster": 20003,
+      "games": 2,
+      "margin_sum": 9770.0,
+      "outcome": 1.0
+    }
+  ],
+  "games": [
+    {
+      "seed": 20000,
+      "cand_reward": 100218.0,
+      "opp_reward": 89602.0,
+      "status": "DONE",
+      "candidate_first": true
+    },
+    {
+      "seed": 20000,
+      "cand_reward": 96304.0,
+      "opp_reward": 83938.0,
+      "status": "DONE",
+      "candidate_first": false
+    },
+    {
+      "seed": 20001,
+      "cand_reward": 80064.0,
+      "opp_reward": 82102.0,
+      "status": "DONE",
+      "candidate_first": true
+    },
+    {
+      "seed": 20001,
+      "cand_reward": 123796.0,
+      "opp_reward": 119646.0,
+      "status": "DONE",
+      "candidate_first": false
+    },
+    {
+      "seed": 20002,
+      "cand_reward": 75020.0,
+      "opp_reward": 73363.0,
+      "status": "DONE",
+      "candidate_first": true
+    },
+    {
+      "seed": 20002,
+      "cand_reward": 74529.0,
+      "opp_reward": 72913.0,
+      "status": "DONE",
+      "candidate_first": false
+    },
+    {
+      "seed": 20003,
+      "cand_reward": 103365.0,
+      "opp_reward": 95611.0,
+      "status": "DONE",
+      "candidate_first": true
+    },
+    {
+      "seed": 20003,
+      "cand_reward": 97396.0,
+      "opp_reward": 95380.0,
+      "status": "DONE",
+      "candidate_first": false
+    }
+  ],
+  "split": "smoke",
+  "seeds": [
+    20000,
+    20001,
+    20002,
+    20003
+  ],
+  "candidate": "D:\\project\\Kaggriculture\\main.py",
+  "opponent": "D:\\project\\Kaggriculture\\.wt_incumbent_6ad08fe\\main.py"
+}

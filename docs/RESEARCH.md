@@ -81,24 +81,19 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**`CARD-SHIP-MAIN-PRODUCTION` 是当前唯一 `PLAN_READY` 卡。** `CARD-ON-POLICY-RESIDUAL-DISTILL` 因 latest-two 无可恢复座位正确锚而 `DEFERRED_FOR_ANCHOR`。`CARD-YARN-HERD14` 公开窗未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `BLOCKED_EVALUATOR_REPAIR`。本卡未过 holdout/release/guard 前禁止打包。
+**`CARD-SHIP-MAIN-PRODUCTION` 已 `DECIDED_ACCEPT`（holdout 14/16 SB）。** 上传前仍须 package + `submission_guard`。`CARD-ON-POLICY-RESIDUAL-DISTILL` 保持 `DEFERRED_FOR_ANCHOR`。上传后进入 ≥2h UTC 收敛等待，不另开下一卡。
 
 ### CARD-SHIP-MAIN-PRODUCTION Recoverable 1.32.7 production latest-two anchor
 
-- **状态**：`PLAN_READY`。分支 `exp/win/ship-main-production`，base `origin/main@dfc2aa1`。协议 `src/agent/experiments/prereg/ship_main_production.json`。
+- **状态**：`DECIDED_ACCEPT`。分支 `exp/win/ship-main-production`，base `origin/main@dfc2aa1`，prereg `29c12c2`。证据 `src/agent/experiments/results/ship_main_production/`。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`
-- **distance_to_upload**：smoke vs `6ad08fe` -> validation -> sealed holdout -> release/package/guard -> upload
+- **distance_to_upload**：package + submission_guard + upload
 - **Problem**：`EVAL-01`、`POLICY-01`
-- **假设**：当前 `main` production（1.32.7、seat-1 `step` 修复、`staged_cap2` + `terminal_sweep` + Hungarian、`opening_book=false`、无 overlay）在双座位 seed cluster 上相对冻结 incumbent `6ad08fe` 为 `STRICTLY_BETTER`，因为 seat 1 不再塌成约 3000 的无操作基线；产出包是可恢复 latest-two 锚，不是逐字节 restore。
-- **唯一变化**：不改 `strategy.json` 与线上策略代码。候选即 `dfc2aa1` 生产树。相对 `6ad08fe` 的差异是已在 `main` 上的提交区间（含 `f5bb937` 与 1.32.7）。相对线上 latest-two：`55772526` 不可恢复，`55611330` 未合入 `main`。
-- **对照**：主对照冻结 incumbent `6ad08fe` / `55475353`，工作区 `.wt_incumbent_6ad08fe`，在当前 1.32.7 引擎上跑旧代码。次对照 yarn14 `55611330` 因本地无 worktree/包/分支标 `UNAVAILABLE_LOCALLY`，跳过；跳过不得写成打赢 yarn14。
-- **数据边界**：未读 seed `20000–20035`。smoke 4、validation 16、holdout 16；双座位 cluster。禁止复用 `13000`、`14700`、`16600`、`17000`、`18000`、`19000–19003`、`19004–19099`、`19100–19199`。holdout 在 validation 通过前封印。
-- **主指标**：seed-clustered paired W/D/L 与 Wilson 95%（`winrate_primary`）；兼报 mean paired margin、双方 CVaR10、seat 分列。
-- **通过线**：smoke 0 crash 且非 `WORSE` 才读 validation。validation 须 `STRICTLY_BETTER`（`ci_low>0.5`）且 mean cluster margin_sum `>0` 才读 holdout。holdout 同门且候选 CVaR10 现金不低于 incumbent。过门后才跑 release/package/`submission_guard`；guard `allowed: true` 才上传 challenger。
-- **预算**：每 split 最多 16 seed × 2 seat × 1 个必选对照；顺序 IsolatedFileAgent，RSS 达物理内存 75% 不扩并发。
-- **停止条件**：crash/illegal/timeout；smoke `WORSE`；validation/holdout 非 SB 或 mean margin `<=0`；本分支改生产策略；叠 overlay/melon12/yarn14/opening_book/蒸馏；原样 restore `6ad08fe`；把 `55772526` 当可复现包；用公开分轮换。
-- **禁止**：宣称打赢 tetsuya 或任何 leaderboard leader；把跳过 yarn14 写成击败 `55611330`；本卡晋级 overlay 或学生。
+- **假设**：当前 `main` production 相对冻结 incumbent `6ad08fe` 在双座位 cluster 上为 `STRICTLY_BETTER`。本地 file-agent 观测下 incumbent seat-1 **没有**塌到约 3000，因此配对增益是 1.32.7 生产树对 `6ad08fe` 旧代码，不是纯 seat-1 消融。
+- **证据**：smoke `20000–20003` **4/4** SB mean margin **+4767**。validation `20004–20019` **16/16** SB mean **+7195** Wilson [0.806,1.000]。holdout `20020–20035` **14/16** SB mean **+4993** Wilson [0.640,0.965]；败 cluster `20025`/`20033`（margin_sum −242/−829）；CVaR10 56357≥54292。0 crash。fingerprint `edfd4d4a…` 与 registry 已知指纹不重复。yarn14 对照本地不可用，已跳过。
+- **release**：default pytest 543 passed；release 64 passed；boundary OK；smoke720 `[151593, 3000]`。
+- **上传授权**：challenger，不是 restore `6ad08fe`。过 `submission_guard` 后上传。不得宣称打赢 tetsuya 或 yarn14。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
