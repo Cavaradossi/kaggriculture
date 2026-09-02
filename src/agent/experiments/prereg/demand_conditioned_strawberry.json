@@ -1,0 +1,53 @@
+{
+  "id": "demand-conditioned-strawberry-001",
+  "stage": "train",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": "yes",
+  "hypothesis": "Our reward is hostage to an exogenous town shop draw whose realised per-good demand is visible in observation.town.unlocked_shops from the day each shop opens. Splitting our 34 public games on the strawberry shops visible at day 9 separates them completely: 0 shops is 0-6 with a -15,702 mean margin, 1 shop is 3-5, while 2 shops is 11-4 and 3 shops is 4-1. Our strawberry commitment happens on days 11-13 (0 plants on days 6-10, 8 on day 11, 23 on day 12, 34 on day 13), so at the day 9 decision point 100% of the strawberry investment is still adjustable and the decision point coincides with the information point. Reducing the strawberry target when the day 9 draw is poor should raise the reward floor without costing the games where the draw is good.",
+  "unique_change": "Condition the staged strawberry target on the number of strawberry-consuming shops visible at the end of day 9. Nothing else changes: no other crop cap, no land or herd logic, no market or routing behavior, no scheduler change. Tiles released by a reduced strawberry target are left unplanted in this experiment so that the change is a single variable; reallocating them is deliberately NOT part of this card and requires its own preregistration.",
+  "inputs": {
+    "control": "production control = current main tree, staged_cap2 + terminal_sweep, strawberry caps fixed at 34",
+    "evidence_trace": "replay_catalog/references/55931105-crash-diagnosis.json",
+    "evidence_prices": "replay_catalog/references/55931105-price-paths.json",
+    "evidence_top_tier": "replay_catalog/references/top-live-2026-09-02.json",
+    "forecastability": "tools/attribute_shop_forecastability.py",
+    "signal_source": "observation.town.unlocked_shops, already exposed by state_parser.py:331 unlocked_shops()",
+    "absorption_model": "src/agent/ledger/absorption.py (verified correct against observed prices; its consumers are gated by cohort_control, which is false in production)"
+  },
+  "parameters": {
+    "decision_day": 9,
+    "signal": "count of unlocked shops at end of day 9 whose product list contains STRAWBERRY",
+    "strawberry_shop_types": ["BRUNCH_SPOT", "ICE_CREAM_SHOP", "SMOOTHIE_SHOP", "FARMERS_MARKET"],
+    "low_signal_max": 1,
+    "arm_control_cap": 34,
+    "arm_a_low_signal_cap": 17,
+    "arm_b_low_signal_cap": 8,
+    "high_signal_cap": 34,
+    "released_tiles_policy": "left unplanted (single-variable requirement)",
+    "seeds_train": [0, 1, 2, 3, 4, 5, 6, 7],
+    "seeds_validation": [8, 9, 10, 11, 12, 13, 14, 15],
+    "seeds_holdout": [16, 17, 18, 19, 20, 21, 22, 23]
+  },
+  "outputs": {
+    "result_summary": "src/agent/experiments/results/demand_conditioned_strawberry.json",
+    "required_stratification": "results must be reported split by the realised day 9 strawberry shop count as well as pooled; a pooled-only result is not acceptable because the hypothesis is conditional"
+  },
+  "gate": {
+    "cluster_unit": "one seed after summing both seat orientations",
+    "train": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean and minimum reward are not below the matched control, and crash/status failures are zero.",
+    "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
+    "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
+  },
+  "falsification": {
+    "primary": "If a reduced low-signal cap does not improve the low-signal subgroup's win rate and margin, the hypothesis that strawberry exposure causes the collapse is falsified and the card must be closed, not retuned.",
+    "substitute_risk": "If reducing strawberry lowers pooled mean, then the released capacity has no adequate substitute and the substitute-goods risk from RESEARCH 3.7 boundary 6 is confirmed. Report as WORSE and close; do not reinterpret as partial success.",
+    "weed_risk": "Leaving tiles unplanted lets WEED occupy them. Monitor terminal WEED count; if it rises materially versus control, the clean single-variable design is contaminated and the result must be labelled UNREGISTERED_POSTHOC with respect to that confound.",
+    "no_retuning": "No threshold, cap, or seed set may be changed after an outcome is observed. A failed arm is a closed arm."
+  },
+  "boundaries": {
+    "observational_origin": "The attribution is observational. Explained variance is not the size of the prize; only the preregistered intervention measures the prize.",
+    "opponent_drift": "Per RESEARCH 3.8 a static strategy decays as the field improves, so win rate is a moving target. Compare arms within the same seed set and do not compare this card's win rates against numbers measured in a different period.",
+    "sample_size": "The day 9 bands are small (0 shops n=6, 1 shop n=8). Significance comes from the monotone trend across bands, not from any single band comparison.",
+    "not_authorized": "No production parameter change, no upload, no holdout access until the preregistered gates pass in order."
+  }
+}
