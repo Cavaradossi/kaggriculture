@@ -28,6 +28,8 @@ replay/
 replay_catalog/
   submissions/<submission-id>.json              # tracked 派生 manifest
   references/{top-manual,top-live,top-live-branches,frozen-pool}.json
+  references/leaderboard-<YYYY-MM-DD>.json      # 带时间戳的榜单快照（见 §证据新鲜度）
+  references/<submission-id>-<topic>.json       # 派生诊断，文件名带来源 submission
 ```
 
 原始文件可能达到数百 MB，不进入 Git。catalog 记录 episode ID、seed、队伍、
@@ -122,6 +124,59 @@ liquidation(27–29) 汇总。四段只是可解释的报告窗口，不宣称�
 若我方进入 top10，自有 replay 仍放在 `submissions/<id>` 并保留 lineage，只增加
 逻辑标签 `self_top`；不得复制成 external reference，也不得把它用于自己的
 holdout。外部 top 样本继续独立保留，避免把自有策略的成功局当作泛化证据。
+
+## 证据新鲜度与时效标签（takeover 新增：2026-09-02）
+
+**为什么需要这一节**：2026-09-02 实测，`2026-08-13` 采集的 `top-live.json` 榜首
+（カワシギ 3244.4）在 20 天后只剩 1669.2、rank 1132；**旧 top10 全部跌出新 top10，
+换血 100%**，旧 top10 平均 **−1,293 分**。任何以"榜首水平"为对照的结论，
+只要用了超过两周的快照，对照对象已经不是同一批选手。证据固化于
+`replay_catalog/references/leaderboard-2026-09-02.json`。
+
+**机制未验证（不得断言单一原因）**：旧 top 队伍的分数下滑可能来自全局
+Bradley-Terry 重估、这些队伍自身持续提交产生新对局、或对手池整体变强，
+三者都会产生同样的观测。**未做机制验证前，只陈述观测事实，不解释成因。**
+
+### 强制字段
+
+任何进入 `replay_catalog/references/` 的**外部**证据必须带：
+
+- `captured_at`：ISO 8601 带时区（Kaggle CLI 返回 UTC，见 `SUBMISSIONS.md` 时区约定）
+- `source`：产生它的确切命令或下载路径
+- `kind`：例如 `public_leaderboard_snapshot` / `top_tier_replay` / `derived_diagnostic`
+
+缺任一字段的证据**不得被引用**，且 `catalog audit` 应 fail-closed。
+
+### 时效分级
+
+| 证据类型 | 有效窗口 | 过期后 |
+|---|---:|---|
+| 公开榜单快照、top-tier 对手池 | **7 天** | 必须重采样才能用于"与榜首差距"类论断 |
+| 单个 submission 的公开分 | 见 `RESEARCH.md §1` 冻结/漂移铁律 | 冻结值不可与活跃值比较 |
+| 我方 submission replay manifest | 与该 submission 生命周期绑定 | 退出 latest-2 后仍可用于机制研究，不可用于当前分推断 |
+| 引擎行为、定价公式、常量 | **随 pin 版本，不随时间过期** | 引擎 pin 变更时重新验证（见 `caps.json`） |
+
+引擎机制类结论**不受时间影响**：定价公式、商店抽取节奏、土地价格这类由
+`kaggle_environments` pin 决定的事实，只要 pin 未变就长期有效，
+不需要因为"快照旧了"而重新验证。**过期的是对手池，不是引擎。**
+
+### 引用纪律
+
+1. 引用外部证据时必须同时给出**采集时间与年龄**（例："榜首 tetsuya 2891.5，
+   2026-09-02 采样"），不得只给数字不给时间。
+2. 用超过有效窗口的快照做对照时，必须显式标注 `STALE:<n>天`，
+   并说明结论中哪些部分**不依赖**该快照（否则结论整体待重估）。
+3. 结论的**核心部分应尽可能只依赖自身分布**（我方公开局的 win rate / CV /
+   尾部比例），把外部对照降级为量级参考而非判据。这样对照过期时，
+   核心结论仍然成立。
+4. 重采样后**必须更新本文件与 `RESEARCH.md §1` 的状态表**，并把旧快照保留为
+   带日期的文件（不覆盖），以便计算换血率。
+
+### 重采样触发条件（满足任一即执行）
+
+- 距上次榜单快照 > 7 天
+- 准备写任何"与榜首 / 与 top-tier 的差距"类论断
+- 距离最终提交截止 < 14 天（对手池加速变化，缩短到 3 天）
 
 ### 远程实验机权限
 

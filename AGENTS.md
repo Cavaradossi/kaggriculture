@@ -14,6 +14,19 @@ When sources disagree, investigate instead of copying the most convenient claim:
 
 Replay correlation is not counterfactual value. Public leaderboard score is a dynamic external observation, not a mechanism proof. Documents are maintained models, not authority over executable behavior.
 
+## Time scope of external evidence
+
+Every external observation carries a capture time, and the opponent pool of this competition turns over fast: a measured leaderboard top-10 was found to have **complete turnover within a few weeks**, with every tracked team losing a large share of its score. Recorded snapshots live in `replay_catalog/references/leaderboard-*.json`, and the dated figures belong in `docs/RESEARCH.md`. The cause is **not verified**: global Bradley-Terry re-estimation, those teams still generating episodes, and a strengthening field all produce the same observation. State the observation; do not assert a single mechanism without a test.
+
+Rules:
+
+1. Any external evidence committed under `replay_catalog/references/` must carry `captured_at` (ISO 8601 with timezone), `source` (the exact command), and `kind`. Evidence missing any of these must not be cited, and catalog audit should fail closed.
+2. When citing external evidence, always state the capture time together with the figure. Never quote a number without its timestamp.
+3. Leaderboard snapshots and top-tier opponent pools are valid for a short window defined in `docs/REPLAY_GOVERNANCE.md`. Older snapshots must be labelled `STALE:<n>d`, and any conclusion built on them must state which parts survive without that snapshot.
+4. Conclusions should rest primarily on **our own distribution** (win rate, CV, tail fraction over public episodes) and treat external comparison as an order-of-magnitude reference, not as the deciding test. That keeps the core claim standing when the comparison set goes stale.
+5. **Engine facts do not expire.** Pricing formulas, shop cadence, land prices, and other behavior pinned by `kaggle_environments` stay valid as long as the pin does. What goes stale is the opponent pool, not the engine. Do not re-derive engine facts merely because a snapshot is old.
+6. Re-sample the leaderboard before writing any "gap versus the leader / top tier" claim, and again close to the final submission deadline. Preserve prior snapshots as separate dated files instead of overwriting them, so turnover stays measurable.
+
 ## Bootstrap reading order
 
 1. Read this file completely.
@@ -49,7 +62,7 @@ Historical documents and immutable ledger rows may contain `champion`. Unless th
 - `docs/RESEARCH.md`: the only current, dated research-state index: hypothesis, preregistration, evidence, decision, and next question.
 - `docs/EXPERIMENT_HISTORY.md`: append-only archive. Completed campaigns and superseded reports live here.
 - `docs/SUBMISSIONS.md`: one immutable ledger row per actual upload plus one evidence-backed review per strategy artifact. Exact resubmits and same-strategy rebuilds remain separate ledger rows but share a review.
-- `docs/REPLAY_GOVERNANCE.md`: replay provenance, retention, synchronization, and audit rules only.
+- `docs/REPLAY_GOVERNANCE.md`: replay provenance, retention, synchronization, evidence freshness/validity windows, and audit rules only.
 - `docs/PERSPECTIVES_ANALYSIS.md`: hypothesis generator; it does not authorize implementation or promotion.
 - `docs/TESTING.md` and `docs/SUBMIT_CHECKLIST.md`: verification and release contracts.
 - `replay_catalog/` and `src/agent/experiments/results/`: auditable evidence, not narrative truth.
