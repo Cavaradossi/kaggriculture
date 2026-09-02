@@ -27,7 +27,9 @@ replay/
   reference/frozen-pool/*.json                  # 测试使用的压力池来源
 replay_catalog/
   submissions/<submission-id>.json              # tracked 派生 manifest
-  references/{top-manual,top-live,top-live-branches,frozen-pool}.json
+  references/{top-manual,top-live-branches,frozen-pool}.json
+  references/top-live.json                      # 当前 top-tier，重采样会覆盖 → 不可被引用
+  references/top-live-<YYYY-MM-DD>.json         # 冻结副本，captured_at 即文件名日期
   references/leaderboard-<YYYY-MM-DD>.json      # 带时间戳的榜单快照（见 §证据新鲜度）
   references/<submission-id>-<topic>.json       # 派生诊断，文件名带来源 submission
 ```
@@ -171,6 +173,16 @@ Bradley-Terry 重估、这些队伍自身持续提交产生新对局、或对手
    核心结论仍然成立。
 4. 重采样后**必须更新本文件与 `RESEARCH.md §1` 的状态表**，并把旧快照保留为
    带日期的文件（不覆盖），以便计算换血率。
+
+### 冻结规则（易踩坑）
+
+`sync_top_replays.py --output` 默认指向 `top-live.json`，**重采样会直接覆盖它**。
+凡是已经写进结论的对照，必须先把 `top-live.json` 另存为
+`top-live-<captured_at 日期>.json`，并把文档中的引用改指冻结副本。
+
+- **可被引用**：`top-live-<YYYY-MM-DD>.json`、`leaderboard-<YYYY-MM-DD>.json`
+- **不可被引用**：`top-live.json`（"当前"语义，随时会被下一次重采样改写）
+- 冻结时以文件内的 `captured_at` 命名，**不要用文件 mtime**（两者可能相差数日）。
 
 ### 重采样触发条件（满足任一即执行）
 
