@@ -34,7 +34,8 @@
     "mission_stick": false,
     "day_cash_dp": false,
     "supply_interval": false,
-    "assignment_cache": false
+    "assignment_cache": false,
+    "land_funding_sell": false
   },
   "params": {
     "market_impact": {
@@ -282,6 +283,9 @@
       "dump_threshold": 6,
       "hold_cap": 0,
       "products": ["MELON", "STRAWBERRY"]
+    },
+    "land_funding_sell": {
+      "products": ["WOOL"]
     }
   },
   "_note": "Research layers default OFF unless explicitly promoted. Production enables staged_cap2 and terminal_sweep; opening_book is explicitly OFF in the current production configuration. E6 is confidence-gated: when enabled, planner and market consumers receive the live OpponentTracker confidence, and missing confidence fails closed. Promotion requires the BLUEPRINT double gate (mean+min non-regression on the frozen replay pool), recorded under src/agent/experiments/results/d_track_gate.json. Current staged production parameters are wheat_full_cap=50, melon_early_cap=15, and yarn_branch_animals=18; strategy.py fallback defaults mirror these values. See MODELING §6.4 / BLUEPRINT §3 / AC-D."

@@ -4,9 +4,9 @@
 
 ## 1. 当前状态
 
-状态口径：**2026-09-02**（UTC `02:59Z` 采样）。公开榜数值均为带时间的动态快照，不能冒充当前排名或跨时间策略消融。线上 replay 已观察 `module_version=1.32.7`；`ENGINE-1.32.7-MILESTONE-001` 已通过完整 release set，作为当前 main 机制、账本、测试和环境合同的接管节点。
+状态口径：**2026-09-03**（UTC `06:24:43Z` 榜单页；`06:25:52Z` top-3 replay 重采样）。公开榜数值均为带时间的动态快照，不能冒充当前排名或跨时间策略消融。线上 replay 已观察 `module_version=1.32.7`；`ENGINE-1.32.7-MILESTONE-001` 已通过完整 release set，作为当前 main 机制、账本、测试和环境合同的接管节点。
 
-**★ 对手池换血警报（2026-09-02 实测，引用外部对照前必读）**：`2026-08-13` 采集的 `top-live.json` 榜首（カワシギ 3244.4）20 天后只剩 **1669.2 / rank 1132**；**旧 top10 全部跌出新 top10，换血 100%**，旧 top10 平均 **−1,293 分**，榜首值 3244.4 → 2891.5。**成因未验证**（全局 BT 重估 / 这些队伍持续产生新对局 / 对手池变强，三者观测相同）——只陈述事实，不断言机制。证据：`replay_catalog/references/leaderboard-2026-09-02.json`。时效规则见 `REPLAY_GOVERNANCE.md §证据新鲜度` 与 `AGENTS.md §Time scope of external evidence`：**榜单与 top-tier 对照有效期 7 天，过期须标 `STALE:<n>d` 并说明结论中哪些部分不依赖它**。引擎事实（定价公式、商店节奏、地价）**不随快照过期**，只随 pin 失效。
+**★ 对手池换血警报（2026-09-02 实测，引用外部对照前必读）**：`2026-08-13` 采集的 `top-live.json` 榜首（カワシギ 3244.4）20 天后只剩 **1669.2 / rank 1132**；**旧 top10 全部跌出新 top10，换血 100%**，旧 top10 平均 **−1,293 分**，榜首值 3244.4 → 2891.5。**成因未验证**（全局 BT 重估 / 这些队伍持续产生新对局 / 对手池变强，三者观测相同）——只陈述事实，不断言机制。证据：`replay_catalog/references/leaderboard-2026-09-02.json`。时效规则见 `REPLAY_GOVERNANCE.md §证据新鲜度` 与 `AGENTS.md §Time scope of external evidence`：**榜首身份 3 天**；**top-tier 收益分布 7 天**。过期须标 `STALE:<n>d` 并说明结论中哪些部分不依赖它。引擎事实（定价公式、商店节奏、地价）**不随快照过期**，只随 pin 失效。
 
 压缩/接管必须保留：`main` 是唯一集成真相；实验分支只许 `exp/<os>/<topic>`；teacher-v1 `0745be0` 是归档。`.wt_value_atlas` 停在 `exp/win/market-03`，不是 VALUE-02。
 
@@ -23,10 +23,10 @@
 | 已冻结、不可比（禁止用于排序） | `55599729` 914.2、`55475353` 931.4、`55594744` 902.9、`55514254` 899.4、`55604954` 836.6、`55611330` 820.5 | 均已退出 latest-2，分在退出时冻结。冻结分高于活跃分是**早期对手弱**的产物，不是策略优劣证据 |
 | latest-2 当前 | `{55931105=822.3, 55772526=830.5}`（活跃）；额度 `numToday=1` `numAllowedNow=4` `numTotal=30` | CLI `2026-09-01T15:24:59Z`；上传前必须实时查询 |
 | 生产与线上差异 | **已消除**：`55931105` 就是 main production 树（`opening_book=false`、melon 15 / yarn 18、无 overlay） | 字节等价验证见上；`src/` 内 grep 无 `force_sell`/`dump_shed`/`overlay_lookup` |
-| 总体差距（2026-09-02 实测） | 我方 `Hoo Woo` **3452 / 7250 队**，Score **815.5**；榜首 **tetsuya 2891.5**、Crop Dusta 2890.2、RngRng 2863.7 | 约 **3.5 倍**量级差。截止 **2026-09-30 23:59 UTC**，余约 **28 天**。不可把 BT rating 当现金比例；任何当前排名必须实时查询 |
-| **收益对照（2026-09-02 新鲜采样）** | 当前 top-tier mean **95,583** / CV **23.9%** / max 137,135（n=44 座位） | 我方 `55931105` mean **81,808**（−14.4%）/ CV **34.7%** / max **135,177**。详见 **§3.6.1**，已替代 `STALE:20d` 的カワシギ对照 |
-| 榜单快照时效 | `leaderboard-2026-09-02.json` 有效至 **2026-09-09**；`top-live-2026-09-02.json` 同源 | 过期后重采样；旧快照**不覆盖**（`top-live-2026-08-13.json` 已冻结保留），以便计算换血率 |
-| 榜首身份 | **数小时内会变**：2026-09-02 02:59Z 采样为 tetsuya，08:56Z 采样已变为 Crop Dusta 2905.4 | 引用"榜首"必须带采样时刻；跨小时比较无意义 |
+| 总体差距（2026-09-03 06:24:43Z 顶 50 页） | 榜首 **curiosity 2943.8**、Crop Dusta 2937.1、Dmitry Larko 2935.7。本快照是 `--page-size 50`，**不含**我方名次 | 截止 **2026-09-30 23:59 UTC**。不可把 BT rating 当现金比例；任何当前排名必须实时查询 |
+| **收益对照（same-draw，不是无条件均值）** | 见 **§3.9**。差抽取（day-9 草莓店实例 ≤1）上 top-tier 中位收益仍约 9.2万–9.6万，我方约 6.5万 | 禁止再用「我方倒霉子集均值 − 他们无条件均值」当主缺口 |
+| 榜单快照时效 | `leaderboard-2026-09-03.json`：身份引用有效至 **2026-09-06**；收益分布有效至 **2026-09-10**。`top-live-2026-09-03.json` 同源 top-3。`leaderboard-2026-09-02.json` / `top-live-2026-09-02.json` 保留作换血对照 | 过期后重采样；旧快照**不覆盖** |
+| 榜首身份 | **数小时内会变**：2026-09-02 02:59Z tetsuya 2891.5；08:56Z Crop Dusta 2905.4；**2026-09-03 06:24:43Z curiosity 2943.8** | 引用"榜首"必须带采样时刻；跨小时比较无意义 |
 
 ## 2. 路线组合看板
 
@@ -37,29 +37,27 @@
 | 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设。TOP10 近窗同时存在「不砸肥」与「肥 1800–2900」两盆，说明共享市场仍可能有价值，但当前瓶颈是我方达不到那些产能/现金路径 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现；用 TOP10 切片「关闭市场线」 | `OPEN / PORTFOLIO_FROZEN` | 教师能在引擎里达到 dump 规模库存或证明该规模无 oracle gap 之前，不新开 MARKET/OPP 卡 |
 | 路径与调度 | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010 | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN` | 建立含障碍、rank、资源、deadline 的 engine-aligned 小任务图 oracle |
 | 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator；把线上 1s/6.5GiB 当作教师停止条件 | `OPEN / HIGHEST` | `unbounded-offline` 计划编译器 + 引擎反事实，目标打赢公开高分层的可执行对照；高分层只做 Observe 网格 |
-| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher/ranking、observable features、table/CART、projection/fallback 与并行 runner 可复用 | replay 动作模仿、day-only/no-op student、best-plan-prefix 状态支持不足、**把高分层当教师** | `PLAN_READY` | 从里程碑后的 origin/main 新建 production/on-policy residual 卡 |
+| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher/ranking、observable features、table/CART、projection/fallback 与并行 runner 可复用 | replay 动作模仿、day-only/no-op student、best-plan-prefix 状态支持不足、**把高分层当教师** | `HELD` | 不阻塞 `CARD-LAND-FUNDING-WOOL-SELL` |
 | 评测外部有效性 | `EVAL-01` | 双座位 cluster、Wilson、CVaR、封印 holdout；`55604954` 全窗口 19W/18L 显示败局主要是对手 SELL/现金更强，我方板面几乎相同 | 8 场 dump 便利样本、只留败局、弱锚点饱和、短期 public score、用 land2 day-6 签名冒充榜首 oracle | `OPEN / CROSS-CUTTING` | 高分层是剪枝/状态网格，不是蒸馏标签；不得用混合场 19/18 当强手层 Wilson |
 
 **2026-09-02 优先级修正（见 §3.6 / §3.7）**：`55931105` 的 34 场公开局显示 win_rate 仅 0.529、CV 34.7%，而我方单局 max 135,177 高于**当时**榜首 114,753、mean 仅差 14.1%。即**产量不是瓶颈，尾部崩溃才是**。§3.7 进一步把机制定位为**外生城镇商店抽取决定的商品日需求 + 生产零响应**，且该条件**可观测、可预测、对手适应度更低**。
 
 > ⚠ 上段中"榜首 114,753 / mean 差 14.1%"取自 `2026-08-13` 快照，**STALE:20d**（见 §1 换血警报）。**不依赖该快照的部分**仍然成立：win_rate 0.529、CV 34.7%、10/34 局收益低于 67,210 刻度、以及 §3.7 的全部机制链条（需求→库存→价格→收入，每步已独立验证）。
 
-**因此下一张 `PRODUCTION_CANDIDATE` 应定位为「需求条件化的生产承诺」，而非产量提升或长周期教师搜索。**
+**2026-09-03 同窗换血（27 小时）**：`2026-09-02T02:59Z` 的 top-10 到 `2026-09-03T06:24:43Z` **只剩 Crop Dusta 与 3정훈**，其余 8 席换人。08:56Z 的 top-3 replay 对照（Crop Dusta / 3정훈 / RngRng）里，RngRng 已跌出 09-03 top-10。**成因未验证**。same-draw 板面差用 09-02 大样本（n_top=29）做主表、09-03 新鲜 top-3（curiosity / Crop Dusta / Dmitry Larko，n_top=12）做复现。
 
-> **2026-09-02 补数据后的目标重定义（见 §3.6.1）**：新鲜 top-tier 对照显示我方
-> **max 135,177 ≈ top 137,135**，而 **median 84,940 vs 97,258（−12.7%）**、**min 18,455 vs 47,160**。
-> 即**目标不是"抬上限"，而是"抬中位数与下限"**——让更多局稳定落到 95k 的水平，
-> 而不是让最好的局更高。这与 §3.7 的"消除尾部崩溃"同一方向，但口径更精确。
+**下一张 `PRODUCTION_CANDIDATE` 是 hour-0 用地前卖羊毛**（`CARD-LAND-FUNDING-WOOL-SELL`）。必须从最新 fetched `origin/main` 新建 `exp/win/land-funding-wool-sell`；本诊断分支停止。不是降 reserve、不是再调草莓 cap、不是 wheat cap、不是全局 `opening_sell_slots`。
 
-三条路径的排队判断（余约 28 天）：
+三条路径的排队判断（余约 27 天）：
 
 | 路径 | 预估周期 | 依赖长 worker | 是否直接命中已定量瓶颈 | 排队建议 |
 |---|---|---:|---|---|
-| **需求条件化生产承诺**（§3.7） | 短（天级） | 否 | **是**——直接消除 0 胜 9 负的需求不利局 | **先做** |
-| `VALUE-01` / `CARD-ON-POLICY-RESIDUAL-DISTILL` | **24–48 h**（历史经验） | **是** | 否——目标是产量/策略上限，而上限已被证明非瓶颈 | 与上一行并行起 worker，但不阻塞 |
-| 继续推产量上限 | 中 | 视实现 | 否——我方上限已超过（当时）榜首 | 降优先 |
+| **hour-0 用地前卖羊毛**（§3.9） | 短（天级） | 否 | **是**——我方 34/34 在 day 7 hour 0 棚里已有约 9 羊毛 / $1800，但 hour 0 只卖肥料，地要等到 day 8 | **先做**；预测 land2 8→**7 且在 hour 0** |
+| 日间 `BUY_LAND` | 短 | 否 | 也能 8→7，但发生在 day 7 卖完羊毛之后，浪费当天两地工时 | 本卡失败或仍停在 day 7 后再点名 |
+| 当天收剪羊毛并入库（为 day 6 造现金） | 短 | 否 | top-tier 在 day 6 卖 11 羊毛并在 hour 7 买地；我方 day 6 峰现金 768，0/34 ≥1000 | 本卡之后才可能打到 day 6 |
+| `VALUE-01` / 蒸馏 | **24–48 h** | **是** | 否——上限不是当前缺口 | 不阻塞下一张生产卡 |
 
-**`VALUE-01` 的 `HIGHEST` 标注不再自动延续**，需在下次组合评审与「需求条件化」重新比较。若同时启动长 worker，必须保证它**不占用** `PRODUCTION_CANDIDATE` 的门禁与提交槽位。
+**`VALUE-01` 的 `HIGHEST` 标注不再自动延续。** 长 worker 不得占用下一张 `PRODUCTION_CANDIDATE` 的门禁与提交槽位。
 
 ## 3. 关键路线结论
 
@@ -97,7 +95,7 @@ TOP10 各 8 场公开局（`2026-08-19T01:21:25Z`）分成三条**结果盆**，
 2. **高通量肥料盆**（カワシギ、peikopon、Gekkotron、Galaxantic、Ueddy、Celiksoy）：land2 day 6、购地现金紧（~200–670）、day6 畜 6 / 作物格 19、集中卖 day 10；肥料 1800–2900，小麦也高。
 3. **中小麦、不砸肥**（ReCurSiON、Tschinkel、Timbs）：land2 day 6，肥料规模接近 tetsuya，小麦介于两盆之间。
 
-`day6 hands=0` 与 `hire≈277` 是计量缺陷（obs 未必带齐 crew；HIRE 是下单次数），不是「顶尖零雇工」。这三条盆**支持剪枝网格**，**不支持**克隆或过夜旋钮搜。Explain 已冻结：第一块付费地引擎价 1000；生产另要 1000 储备所以 land2 常拖到 day 8；tetsuya 8 畜+13 作物与砸盘盆 6+19 都超过单象限 25 格（按 2 格/畜）。肥料卖 266 件账本收入约 19551（末件 47），卖 2000 件约 26552（末件 1）。卖窗 day 10 vs 13 仍是 `empirical_hypothesis`。`MARKET-01` 仍冻结优先级。编译器候选 0 永远是 production continuation。
+`day6 hands=0` 与 `hire≈277` 是计量缺陷（obs 未必带齐 crew；HIRE 是下单次数），不是「顶尖零雇工」。这三条盆**支持剪枝网格**，**不支持**克隆或过夜旋钮搜。Explain 已冻结：第一块付费地引擎价 1000；生产另要 1000 储备所以当时把 land2 拖到 day 8 归因于 reserve。**2026-09-03 更正**：公开局绑定的是隔夜现金，reserve 整数在实际买地那个早上并不绑，见 §3.9。tetsuya 8 畜+13 作物与砸盘盆 6+19 都超过单象限 25 格（按 2 格/畜）。肥料卖 266 件账本收入约 19551（末件 47），卖 2000 件约 26552（末件 1）。卖窗 day 10 vs 13 仍是 `empirical_hypothesis`。`MARKET-01` 仍冻结优先级。编译器候选 0 永远是 production continuation。
 
 过夜空转的原因是卡片在前提不成立时整卡停止，而不是机器算力不够。教师 v1 已可断点排队（vs-pass seed0 已跑完）；禁止用旋钮笛卡尔积填夜。墙钟按预期约两倍留量，失败后接下一条已预注册作业。`19100–19199` 仍未读。
 
@@ -272,7 +270,7 @@ price(inv) = base ± amp * f(|inv − I0|)，I0 = 10000，amp = target * base / 
 
 **可操作窗口存在**：草莓承诺发生在 day 10→14（0 → 23 → 34 封顶），而 day 9/12 的商店抽取正好在其之前。**决策点与信息点重合。**
 
-**对路线的含义**：§3.6 说"尾部崩溃是瓶颈、需条件化保守回退"。§3.7 把"条件"具体化为**城镇商店抽取决定的商品日需求**，并证明该条件**可观测、可预测、且对手适应度更低**。下一张 `PRODUCTION_CANDIDATE` 应定位为**需求条件化的生产承诺**（低需求商品减配、高需求商品加配），而非产量提升，也非无条件的保守回退。
+**对路线的含义**：§3.6 说"尾部崩溃是瓶颈、需条件化保守回退"。§3.7 把"条件"具体化为**城镇商店抽取决定的商品日需求**，并证明该条件**可观测、可预测、且对手适应度更低**。2026-09-03：针对草莓 cap 的条件化干预已 `REJECT_TRAIN_GATE`；§3.9 把对 top-tier 的 same-draw 缺口改点名为**更早 land2**，但 **reserve-only 已撤回**（预测 no-op），不是再调草莓。
 
 **自批判与边界（必读，不得跳过）**：
 
@@ -303,9 +301,11 @@ price(inv) = base ± amp * f(|inv − I0|)，I0 = 10000，amp = target * base / 
 - **高需求（≥31，n=14）：我方 mean 101,886 —— 超过 top-tier 6.6%**
 - **低需求（≤13，n=5）：我方 mean 44,543 —— 落后 top-tier 53.4%**
 
-**这是本轮任务边界的精确锁定**：**在需求有利的局，我方产出已达到并超过当前 top-tier
-水平；全部差距集中在需求不利的局。** 它与 §3.6.1「目标 = 抬中位数与下限，不抬上限」
-完全吻合，并把 §3.7 从"一个有希望的假设"提升为"**唯一直接命中缺口的路径**"。
+**这是本轮任务边界的精确锁定**：**在需求有利的局，我方产出已达到并超过当时 top-tier
+水平；我方内部的崩溃带集中在需求不利的局。** 它与 §3.6.1「目标 = 抬中位数与下限，不抬上限」
+完全吻合。
+
+> **§3.7.1 的 53.4% 落后不能再当对 top-tier 的主缺口。** 那一行把我方低需求 n=5 的均值去减他们的**无条件** mean。§3.9 按同一商店前缀切开后，差抽取上他们中位仍约 9.2万–9.6万、我方约 6.5万，缺口还在，但口径换成 same-draw。草莓株数在差抽取上双方仍约 32–34，**不要再碰草莓 cap**。
 
 **反事实上界**（把低于阈值的局抬到该阈值；**假设抬升无代价，故为上界**）：
 
@@ -373,6 +373,73 @@ price(inv) = base ± amp * f(|inv − I0|)，I0 = 10000，amp = target * base / 
   有并行分配，代理可能失真——但 122 局的单调趋势很难用分配噪声解释。
 - 未验证对手池变强的**成因**（新队伍涌入 / 存量队伍改进 / 匹配机制变化）。
 
+### 3.9 same-draw 板面差：差抽取上稳定出现、且不是草莓株数（2026-09-03）
+
+商店计数是 `constants.SHOPS` 多重集，前缀长度 = `unlocked_instance_count(day)`，**从不用 `set()`**。same-draw = 同一 day-9 草莓店实例数档，不是同一 episode。工具：`tools/same_draw_board_gap.py`。我方：`55931105` 公开非自对弈 34 座位。
+
+两份 top-tier 对照（都必须带采集时间）：
+
+| 对照 | captured_at | 队伍 | n_top | 差抽取 n（草莓店≤1） |
+|---|---|---|---:|---:|
+| `top-live-2026-09-02.json` | `2026-09-02T08:56:03Z` | Crop Dusta / 3정훈 / RngRng | 29 | 14 / 16 |
+| `top-live-2026-09-03.json` | `2026-09-03T06:25:52Z` | curiosity / Crop Dusta / Dmitry Larko | 12 | 14 / 8 |
+
+09-03 是当前 top-3 的 4 局/队重采样（episode_id ≥ 105000000）。09-02 样本更大，含他们的差局；09-03 的 0 店档终于有 n_top=3。完整 replay 同步曾因缓存 11.93 GB > 8 GB 预算被拒，top-3 用 `--force` 写入，未覆盖 09-02 冻结副本。
+
+**差抽取行为表（中位数，top − 我方；主表 09-02，括号内 09-03 复现）**
+
+| 指标 | 我方低档 | top 低档 09-02 | 低档差 | pooled 差 | 09-03 低档差 |
+|---|---:|---:|---:|---:|---:|
+| reward | 64,807 | 96,075 | +31,268 | +17,238 | +27,007 |
+| land2_day | **8** | **6** | **−2** | **−2** | **−2** |
+| land2 购地时现金 | 1,832 | 519 | −1,313 | −1,406 | −1,593 |
+| wheat_day13 | 7 | 24 | +17 | +17 | +17 |
+| melon_day10 | 13 | 0 | −13 | −13 | −13 |
+| first_strawberry_sell_day | **22** | **15** | **−7** | **−7** | **−7** |
+| buy_fertilizer | 0 | 51 | +51 | +51 | +45 |
+| cows_day10 | 8 | 7 | −1 | 0 | −0.5 |
+| cows_day6 | 4 | 6 | +2 | +2 | +1 |
+| strawberry_day13 | **34** | **32** | −2 | −1 | −2.5 |
+| terminal_weeds | 14.5 | 0 | −14.5 | −15 | −13.5 |
+
+**完全分隔（两份对照零重叠）**：我方 34/34 座位 land2 = day 8、首次卖草莓 = day 22、不买商店肥料、day-10 甜瓜=13、day-13 小麦=7。top-tier land2 只有 day 5 或 6；首次卖草莓只有 day 13/15/16。
+
+**09-03 的 0 店档（n=6/3）**：我方中位 55,741 / 草莓 30 / land2 day 8；他们 87,449 / 草莓 32 / land2 day 6。差抽取上他们仍种满草莓。**草莓 cap 关闭。**
+
+**队伍不是一个教师**（09-03 中位）：Crop Dusta land2 day 5、草莓 24、小麦 27.5、卖窗 day 13；curiosity（当时榜首）land2 day 6、草莓 38、小麦 21、卖窗 day 15、购地现金 24；Dmitry Larko land2 day 6、草莓 35。禁止把肥料件数或草莓株数写成克隆教师。
+
+**牛奶/畜群未点名**：day-10 奶牛在差抽取上不稳（09-02 低档 8 vs 7，pooled 8 vs 8）。09-02 的 0 牛奶店档（n=9/10）双方 day-10 奶牛都是 8。他们没有在低牛奶店时少养牛。
+
+**门禁**：非草莓株数的稳定差 ≥1 条 → **通过**。本卡不实现 unique_change。
+
+**观测 ≠ 因果**：更早的地、更多小麦、更早卖窗高度共线。下一张生产卡只许动其中一个。
+
+**现金路径更正（2026-09-03，`55931105` 全部 34 公开座位 EOD；不是 20 局样本）**：`BUY_LAND` 只在 `hour == 0` 发出（`market_planner.setup_land_hire`）。planner 门槛是 `day≥6` 且 `herd≥5` 且 `money ≥ 1000 + LAND_CASH_RESERVE + WORKING_CAPITAL`（各 500，合计还要再留 1000）。Herd 不是瓶颈：day 6 畜群中位已是 8。绑定的是**隔夜现金**。
+
+| day | 我方中位 | ≥2000 | ≥1000 | top 09-02 中位 |
+|---|---:|---:|---:|---:|
+| 5 | 320 | 0/34 | 0/34 | 47（许多人已经买过地） |
+| 6 | 364 | 0/34 | 0/34 | 465（仅 4/29 ≥1000） |
+| 7 | 2219 | 34/34 | 34/34 | 361 |
+| 8 | 1230 | 2/34 | 32/34 | 858 |
+
+降 reserve 到 0，day 7 早上仍只有 364，**连地价 1000 都不够**。day 7 晚上已经 2219，现行 2000 门槛在实际买地的那个早上并不绑。因此 reserve-only 对 `land2_day` 的预测是 **no-op（仍是 day 8）**。`first_land_day=6` 冻结则不能复制 Crop Dusta 的 day 5；他们能在 day 5 hour 2 买地，是因为**当天中途有现金尖峰就买**，EOD 只剩个位数。
+
+**day 6（绑定日）作物**：我方甜瓜 8 / 小麦 5；top-tier 甜瓜 12 / 小麦 7——他们早期甜瓜**更多**不是更少。13×80=1040 是 **day-10** 甜瓜（我们 day 8 买地后再加种）。`melon_early_cap=15` 在 day 6 **未绑定**（只种了 8）。`wheat_full_cap=50` 也未绑：一地时 `seed_priority = [MELON, STRAWBERRY, CARROT, TOMATO, WHEAT]`（小麦最后）；第二块地之后才变成草莓/小麦优先。`opening_sell_slots=1`。day-13 小麦 24 vs 7 主要是扩地后的共线项，不是独立的早期杠杆。
+
+**因此撤回** `CARD-EARLIER-LAND2-VIA-CASH-RESERVE`，也**不**开 `reserve × melon_early_cap` 2×2。
+
+**羊毛才是 day 7 现金（2026-09-03，同一 34 座位逐小时扫描）**：`market_planner` 在 `hour == 0` 把 `sale_items` 收成只卖 `FERTILIZER`，注释写「其余销售留给当天另外 23 个小时」。结果是：
+
+| | 我方 34 座位 | top 09-02 34 座位 |
+|---|---|---|
+| land2 时刻 | **34/34 都是 day 8 hour 1** | day 6 hour 7（20）、day 5 hour 2（12）、day 6 hour 11（2）；**从无 hour 0** |
+| day 6 hour 0 棚 | 小麦 5.9 + 肥 5，**无羊毛**；峰现金 768；0/34 ≥1000 | 小麦 15.8 + 肥 2.1；当天卖羊毛 11.3 / $2273；13/34 峰≥2000 |
+| day 7 hour 0 棚 | 现金 364 + 棚值 **3626**（小麦 26、**羊毛 9.1**、肥 5.1） | 已买过地，棚值 ~1189 |
+| day 7 售出 | 羊毛 9.1 / $1800、肥 $462、小麦 $160 | 肥/小麦为主 |
+
+所以：日间 `BUY_LAND` 在 day 6 **点不着**（峰 768），只能在 day 7 把已经卖掉的羊毛现金提前花掉。wheat 种子序也不是绑定杠杆。**绑定的是 hour 0 不准卖羊毛**：day 7 早上棚里已经够付地价+储备，却要等到 day 8。下一 unique_change 只许在用地 hour 把 WOOL 加入 `sale_items`（仅当 `buy_land_target` 被现金挡住），让已有的 `projected_sale_cash` 把门打开。
+
 ## 4. 当前研究卡片
 
 卡片状态遵循 `PROBLEM_MAP.md`：`DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可为 `BLOCKED`。任何目标模式结束后必须重新比较路线瓶颈，只留下一个最高优先级 `PLAN_READY` 卡片；不得因上一轮做过某路线便自动延续。
@@ -407,17 +474,38 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-DEMAND-CONDITIONED-STRAWBERRY Condition the strawberry target on the day 9 town draw
 
-- **状态**：`PLAN_READY`，且是**唯一下一卡**（2026-09-03 组合评审裁定，用户批准）。必须**新建** `exp/win/demand-conditioned-strawberry` 分支，base 为最新 fetched `origin/main`。
-- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：train gate → validation → sealed holdout → EVAL-01 → release/package/guard。
-- **动机（§3.7.1）**：按草莓日需求分带与新鲜 top-tier mean 95,583 对位后，**高需求局（≥31，n=14）我方 101,886 已超过 top 6.6%；低需求局（≤13，n=5）只有 44,543，落后 53.4%**。**全部差距集中在需求不利的局**，与 §3.6.1「抬中位数与下限，不抬上限」完全吻合。
-- **唯一行为变化**：把 staged 路径的草莓目标从常数 34 改为 **day 9 可见草莓商店数的函数**。**不**改其他作物 cap、土地/畜群逻辑、市场卖节奏、路由或调度。低信号分支释放的 tiles **留空不补种**（保持单一变量；"转给 WHEAT"属第二变量，需独立 prereg）。
-- **prereg**：`src/agent/experiments/prereg/demand_conditioned_strawberry.json`（commit `2368850`，**先于任何实现**）。参数：`decision_day=9`、`low_signal_max=1`、arm `control 34 / A 17 / B 8`、高信号一律 34；门禁 train seeds 0–7 → validation 8–15 → holdout 16–23。
-- **干预窗口已验证（开卡前提）**：草莓株数 day 6–10 全为 **0**，day 11=8、day 12=23、day 13=34。→ **day 9 决策可干预 100% 的草莓投入**，且 day 9 是预测力最强的点（r=0.798 > 终局 0.705）。**决策点与信息点重合。**
-- **信号来源**：`observation.town.unlocked_shops`，已由 `state_parser.py:331` 的 `unlocked_shops()` 暴露；吸收模型 `src/agent/ledger/absorption.py` 经独立复算验证正确。**当前生产对它的响应为零**——两个吸收感知消费者都被 `cohort_control` 把守，而该层为 `false`（`strategy.json:74`）。
-- **门禁**：`cluster_unit` = 一个 seed 合并双座位；`STRICTLY_BETTER` 仅当 Wilson 95% 下界 > 0.5、candidate 的 mean 与 min 均不低于匹配对照、且零 crash/非法动作。validation 只在 train 通过后读一次，holdout 只在 validation 通过后读一次，否则保持封印。
-- **结果报告要求**：**必须按 day 9 实际草莓商店数分层报告，只报 pooled 不可接受**——假设本身是条件化的，pooled 结果会掩盖信号。
-- **`forbidden_claims`（失败时禁止改写为别的结论）**：① 不得把"低信号子组改善"说成"整体策略变强"；② 不得把 pooled mean 下降重新解释为"部分成功"——那是 §3.7 边界 6「替代品更差」被证实，须报 `WORSE` 并关闭；③ 不得与任何**不同时期**观测的胜率比较（§3.8 对手池侵蚀，胜率是移动靶子）；④ 不得把本卡结果当成"商店抽取机制已被因果证明"——仅当预注册干预成功才构成干预证据。
-- **结论与边界**：机会规模见 §3.7.1 反事实（floor 67,210 → −8.4%、win 0.647；floor 75,000 → −5.5%、win 0.765），但那是**横截面上界且不含 §3.8 的对手侵蚀**，实际达成会更低。**这些数字定义机会，不是承诺。**
+- **状态**：`DECIDED_REJECT_TRAIN_GATE`。实现树由 annotated tag `archive/win/demand-conditioned-strawberry`（`de7756d`，parent `origin/exp/win/demand-conditioned-strawberry` `5b69a2e`）固定；本地 stash 仍保留至确认后可丢。实现**不在**本诊断分支上。本树不改 `strategy.json`。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`no`；**distance_to_upload**：关闭。
+- **结果（对 production 克隆，seeds 0–7 双座位）**：arm A cap 17 与 arm B cap 8 均为 0W/3D/5L；1 店档全败，2–3 店档与对照打平；砍得越多输得越多。留空的替代收益是 0。
+- **同日 §3.9**：差抽取上 top-tier 仍种约 32–34 株草莓。**禁止再调草莓 cap，禁止把失败改口成种小麦。**
+
+### CARD-SAME-DRAW-BOARD-GAP Same-draw shop-prefix board gap vs top-tier
+
+- **状态**：`DECIDED_PASS`（诊断门通过，2026-09-03）。分支 `exp/win/same-draw-board-gap`。prereg `src/agent/experiments/prereg/same_draw_board_gap.json`。证据：`src/agent/experiments/results/same_draw_board_gap.json`（09-02 对照）与 `same_draw_board_gap_2026-09-03.json`（当前 top-3 复现）。
+- **class**：`DIAGNOSTIC`；**submission_capable**：`no`；**distance_to_upload**：`not applicable`。
+- **假设**：按 day-9/12 商店实例前缀切开后，差抽取上至少有一条**不是草莓株数**的稳定板面差。
+- **门禁**：通过。稳定差包括 land2 日/购地现金、小麦/甜瓜株数、首次卖草莓日、买肥、终局杂草。草莓株数仍约满。
+- **禁止**：本卡不实现、不晋级 unique_change；不读草莓卡 val/holdout；不把肥料件数当教师；不用我方倒霉均值减他们无条件均值。
+- **下一问**：`CARD-LAND-FUNDING-WOOL-SELL`（hour 0 用地前卖羊毛）。本分支停止。
+
+### CARD-EARLIER-LAND2-VIA-CASH-RESERVE Buy the second land earlier by lowering the cash reserve
+
+- **状态**：`WITHDRAWN`（2026-09-03 现金路径更正）。**不是** `PLAN_READY`，也不是当前唯一下一卡。不得新建该分支、不得在诊断分支上改 planner。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`no`；**distance_to_upload**：关闭。
+- **撤回原因**：公开局 EOD 在 day 6 中位 364（0/34 ≥1000），day 7 早上仍不够地价；day 8 早上已有 2219，现行 reserve 在实际买地那个早上不绑定。预测 land2 **仍为 day 8**。`melon_early_cap` 在 day 6 未绑定，2×2 测不到杠杆。
+- **禁止**：不把撤回改口成「已证明更早土地无用」；缺口仍在（land2 day 8 vs 5–6）。下一张生产卡是 `CARD-LAND-FUNDING-WOOL-SELL`，不是再降 reserve。
+- **`forbidden_claims`**：① 不得把 land2 日相同的内部崩盘组说成已解释（§3.7 崩溃组与健康组 land2 都是 day 8）；② 不得把小麦/卖窗的伴随变化写成第二个变量已经过门；③ 不得克隆 top-tier 肥料件数；④ 不得用 `first_land_day` 冒充早扩。
+
+### CARD-LAND-FUNDING-WOOL-SELL Sell wool at hour 0 when cash is blocking the first paid land
+
+- **状态**：`PLAN_READY`，且是**唯一下一卡**（2026-09-03，§3.9 羊毛现金路径）。必须**新建** `exp/win/land-funding-wool-sell` 分支，base 为最新 fetched `origin/main`。不得在 `exp/win/same-draw-board-gap` 上改 planner/market。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：prereg → train → validation → sealed holdout → EVAL-01 → release/package/guard。
+- **Problem**：`ECON-01`、`EVAL-01`。
+- **动机**：我方 34/34 公开座位 land2 = day 8 hour 1。day 7 hour 0 现金 364，但棚里已有约 9.1 羊毛（中位棚值 3626）。`market_planner` 在 hour 0 只卖 `FERTILIZER`，`projected_sale_cash` 用不上海毛。top-tier 在 day 6 卖约 11 羊毛并在当天 hour 7 买地；本卡不复制他们的买地小时，只打开我方 day 7 早上已经存在的羊毛现金。
+- **唯一行为变化**：默认 OFF 层 `land_funding_sell`。仅当 hour 0、`buy_land_target` 大于已付费地、且隔夜现金不够地价+储备时，把 `WOOL` 加入 hour-0 `sale_items`。不改 `first_land_day`、reserve、草莓/小麦/甜瓜 cap、畜群日程、全局卖窗、肥料购买、日间 `BUY_LAND`。
+- **对照**：生产（层 OFF）。按 day-9 草莓店实例分层报告。
+- **预测**：land2 8→7 且发生在 hour 0。**不能**复制 Crop Dusta day 5；day 6 hour 0 棚里还没有羊毛。
+- **`forbidden_claims`**：① 不得把伴随的小麦/草莓卖窗变化写成第二个变量已过门；② 不得把 day 7 仍晚于 top-tier day 5–6 说成本卡失败（预测就是 7）；③ 不得把层 ON 后 hour 0 多卖羊毛写成「打开了 opening_sell_slots」。
 
 ### CARD-ENGINE-1.32.7-MILESTONE Repository engine authority migration
 
@@ -438,7 +526,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-ON-POLICY-RESIDUAL-DISTILL Production-supported residual student
 
-- **状态**：`HELD`（**不再是唯一下一卡** —— 2026-09-03 组合评审改由 `CARD-DEMAND-CONDITIONED-STRAWBERRY` 承接）。按 `AGENTS.md` 第 119 行，下一张卡必须解决**当前**瓶颈且不得因连续性继承上一条 lane；§3.6/§3.7/§3.7.1 已把瓶颈定量为「外生城镇需求 + 生产零响应」，本卡（teacher 蒸馏提策略质量）不直接命中。恢复本卡需重新走组合评审。若日后重启，仍必须从最新 fetched `origin/main` 新建分支，不能续做已决 CARD-002。
+- **状态**：`HELD`（**不是唯一下一卡**。草莓条件化卡已 `DECIDED_REJECT_TRAIN_GATE`；land2 reserve 卡已 `WITHDRAWN`；下一生产卡是 `CARD-LAND-FUNDING-WOOL-SELL`）。按 `AGENTS.md` 第 119 行，下一张卡必须解决**当前**瓶颈且不得因连续性继承上一条 lane；本卡（teacher 蒸馏提策略质量）不直接命中。恢复本卡需重新走组合评审。若日后重启，仍必须从最新 fetched `origin/main` 新建分支，不能续做已决 CARD-002。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：development state-support gate -> teacher/train -> validation -> sealed holdout -> EVAL-01 -> release/package/guard。
 - **唯一设计变化**：label state generator 从 teacher-best-only 改为 production roll-in + bounded on-policy/intervention mixture；feature、official-engine utility/rank/regret、projection/fallback、checkpoint v2 与 runner 冻结复用。
 - **解锁条件**：1.32.7 main milestone 已完成。先用未封存 development seeds 证明 state-support overlap、非 no-op action-change、fallback 和正向闭环信号，才允许请求长 teacher 的 workers。
@@ -446,7 +534,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
   1. **"唯一下一卡"的标注已过期。** 该标注产生于 §3.6/§3.7 之前。按 `AGENTS.md` 第 119 行「下一张卡必须解决**当前**瓶颈，不得因连续性继承上一条 lane」，而 §3.6/§3.7 已把当前瓶颈定量为**外生城镇商店需求 + 生产零响应**——本卡（teacher 蒸馏提策略质量）**不直接命中**该瓶颈。**须在下次组合评审重新裁定，不得自动继承 `PLAN_READY`。**
   2. **解锁条件本身尚未满足。** 卡片明文要求"**先**用未封存 development seeds 证明 state-support overlap / 非 no-op action-change / fallback / 正向闭环信号，**才**允许请求长 teacher 的 workers"。该 development-seed 可行性门禁**尚未执行**。未通过就起 24–48 h 长 worker 属违反本卡 prereg。
   3. **成本与收益不匹配已确认部分。** 24–48 h 长 worker 在 28 天预算中占 2–7%，绝对成本可接受；但 §3.6 已证明**产量不是瓶颈**（我方单局 max 超过当时榜首），而 teacher 蒸馏优化的主要是产量/策略上限。
-- **建议顺序**（待组合评审确认）：① 先跑**小时级**的 development-seed 可行性门禁（卡片自己的前置要求，也是判断是否值得投 24–48 h 的唯一依据）；② 优先推 §3.7 的「需求条件化生产承诺」（天级，直接命中已定量瓶颈，不需长 worker）；③ ①② 有结果后再裁定是否为蒸馏卡投长 worker。**长 worker 不得占用门禁与提交槽位。**
+- **建议顺序**：① 先跑本卡自己的 development-seed 可行性门禁；② 当前生产卡是 `CARD-LAND-FUNDING-WOOL-SELL`；③ 再裁定是否为蒸馏投长 worker。**长 worker 不得占用门禁与提交槽位。**
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 

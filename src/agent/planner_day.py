@@ -1716,6 +1716,13 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         "day_cash_dp": _strategy.is_enabled(_strategy.L_DAY_CASH_DP),
         "day_cash_hold": day_cash_hold,
         "supply_interval": _strategy.is_enabled(_strategy.L_SUPPLY_INTERVAL),
+        "land_funding_sell": _strategy.is_enabled(_strategy.L_LAND_FUNDING_SELL),
+        "land_funding_products": (
+            list(_strategy.params(_strategy.L_LAND_FUNDING_SELL).get(
+                "products", ["WOOL"]
+            ))
+            if _strategy.is_enabled(_strategy.L_LAND_FUNDING_SELL) else []
+        ),
         "opp_recent_net": dict(opp_recent_net) if isinstance(opp_recent_net, dict) else {},
         "market_priority": _strategy.is_enabled(_strategy.L_MARKET_PRIORITY),
         "opponent_supply_pressure": _strategy.is_enabled(

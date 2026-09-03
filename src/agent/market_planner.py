@@ -605,6 +605,21 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
         # fertilizer before the same-turn HIRE/BUY_PRODUCT orders.  Other sales
         # wait so the ten-slot prefix remains deterministic.
         sale_items = ["FERTILIZER"] if plan.get("enable_animals") else []
+        # CARD-LAND-FUNDING-WOOL-SELL: if the first paid land is desired but
+        # overnight cash cannot cover price + reserve, also sell WOOL so
+        # projected_sale_cash can open the BUY_LAND gate on this same hour-0
+        # turn. Layer OFF keeps the fertilizer-only prefix.
+        if plan.get("land_funding_sell"):
+            unlocked = list(state.farm.get("unlocked_quadrants", ["NW"]))
+            target = int(plan.get("buy_land_target", plan.get("buy_land", 0)))
+            owned_paid = max(0, len(unlocked) - 1)
+            if target > owned_paid and owned_paid < len(LAND_PRICES):
+                price = LAND_PRICES[owned_paid]
+                land_reserve = max(cash_reserve, WORKING_CAPITAL)
+                if state.money() - price - land_reserve < 0:
+                    for item in plan.get("land_funding_products") or ["WOOL"]:
+                        if item not in sale_items:
+                            sale_items.append(item)
     elif pressure_priority:
         sale_items = sorted(
             sale_items,

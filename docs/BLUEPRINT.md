@@ -135,7 +135,7 @@ src/agent/
   e6_consumer.py            # L3 对手流量消费（strategy 层；生产默认 off；D-track 接管新增）
   market_impact.py          # L2 共享市场冲击（strategy 层；生产默认 off；D-track 接管新增）
   meta_controller.py        # L4 锦标赛元控制（strategy 层；生产默认 off；D-track 接管新增）
-  strategy.py               # 读取 params/strategy.json 的 L2/L3/L4/terminal_sweep/phase_policy/macro_mix/deadline_sched/market_priority/market_commitment_guard/supply_aware_macro/pressure_exec_macro/option_consumer/option_consumer_v2(归档cooldown repair lane)/herd_feed_oracle/backlog_crew 开关（D-track 接管新增）
+  strategy.py               # 读取 params/strategy.json 的 L2/L3/L4/terminal_sweep/phase_policy/macro_mix/deadline_sched/market_priority/market_commitment_guard/supply_aware_macro/pressure_exec_macro/option_consumer/option_consumer_v2(归档cooldown repair lane)/herd_feed_oracle/backlog_crew/land_funding_sell 开关（D-track 接管新增）
   budget.py                  # 读 params/budget.json (profiling 冻结)
   degrade.py                 # 降级阶梯控制器（第 0 层，理由见下）
   build_id.py                # BUILD_ID 组装；随包发布，恒用源码树内容哈希（§8）

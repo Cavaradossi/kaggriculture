@@ -83,6 +83,10 @@ L_SUPPLY_INTERVAL = "supply_interval"      # E3 hold sells when opp dumps
 # per-turn reassignment churn that causes 51% move share. mission_stick failed
 # because it patched Hungarian post-hoc; this replaces the re-run entirely.
 L_ASSIGNMENT_CACHE = "assignment_cache"
+# Hour-0 land funding: sell WOOL in the land-setup turn only when overnight
+# cash cannot cover the next paid quadrant. Default OFF. Does not open general
+# hour-0 selling and does not change first_land_day or the cash reserve.
+L_LAND_FUNDING_SELL = "land_funding_sell"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
@@ -95,7 +99,7 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE,
               L_INVENTORY_CONTROL, L_MISSION_STICK, L_DAY_CASH_DP,
-              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE)
+              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE, L_LAND_FUNDING_SELL)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -132,6 +136,7 @@ DEFAULTS = {
     L_DAY_CASH_DP: False,
     L_SUPPLY_INTERVAL: False,
     L_ASSIGNMENT_CACHE: False,
+    L_LAND_FUNDING_SELL: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -461,6 +466,9 @@ PARAM_DEFAULTS = {
         "dump_threshold": 6,
         "hold_cap": 0,
         "products": ["MELON", "STRAWBERRY"],
+    },
+    L_LAND_FUNDING_SELL: {
+        "products": ["WOOL"],
     },
 }
 
