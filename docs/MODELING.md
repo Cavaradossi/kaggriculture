@@ -424,6 +424,8 @@ $$
 \text{HIRE slots}+\text{production-buy slots}+\text{sell slots}\le10.
 $$
 
+引擎不把 `BUY_LAND` 锁在某个 hour。当前 production 把 hour 0 留给肥料前缀、至多一笔 `BUY_LAND`、饲料/买羊和雇工；雇工继续占到 `HIRE_LAST_HOUR`（现为 5）。因此「top-tier 从不在 hour 0 买地」首先是我方 10 单雇工包的结构，不是引擎禁令。把大额 `SELL WOOL` 和 `BUY_LAND` 同时塞进该包，会挤掉后续雇工/买羊，这是订单槽耦合，不是商店抽取定律。
+
 Hand 日成本为 Fibonacci 累加：
 
 $$
@@ -455,6 +457,8 @@ $$
 成本包括 seeds、动物、建筑、土地、wheat/fertilizer 采购和逐日 hand 工资；收入只在对应销售订单实际成交后计入。市场订单按列表和逐单位结算，因此还要对订单队列的每个前缀检查 `cash_after_prefix >= reserve`，不能把后序预期销售收入提前用于前序采购。钱不足时的部分成交或停止语义必须绑定 B.3 的源码结论；safety layer 不得依赖订单失败来维持可行性。
 
 日级规划器把资本爬坡作为小型时序子问题，输出 `min_cash_balance`、`cash_reserve`、资产最早可行购买时点和因现金约束推迟的 commitment。所谓“快现金 → 资本资产”是账本产生的切换事件，不预设固定作物或固定日期。
+
+付费第一象限（地价 1000）的现金路径是生产结构事实，不随榜单过期。在 `55931105` 的 34 个公开座位上（2026-09-03 逐小时扫描）：day 6 峰现金中位 768、0/34 ≥1000，日间买地点不着；day 7 结束现金中位 2219、34/34 ≥2000，够地价加现有 `LAND_CASH_RESERVE`/`WORKING_CAPITAL`；production 仍在 day 8 hour 1 才买到，因为 hour 0 只卖肥料，当天其余 23 小时卖掉的羊毛要到次日早上才变成可付地款的隔夜现金。日历/畜群「想买」与现金钳必须拆开：作物 cap 只读钳过的 `buy_land_target`；用钳后目标当「想买」信号会得到永久 no-op。把买地挪到雇工包之后、用本回合已投影销售付款，可以把 land2 从 day 8 移到 day 7 hour 7；这证明开火条件，不证明闭环价值，也不能复制 top-tier 的 day 5–6。
 
 ## 5. 两时间尺度求解
 
@@ -671,6 +675,7 @@ Wilson 区间只适用于事前明确定义的二项事件。game-margin CVaR、
 - 打赢冻结 replay 轨迹不是打赢该队线上策略；开环 replay 不是反事实价值，也不能单独证明 oracle gap。
 - `unbounded-offline` 教师未被线上时限证伪，不构成可提交策略；`online-budget` 学生未被教师证伪，不构成蒸馏授权。
 - 公开 TOP10 近窗切片可分成多个生产包络盆（现金宽裕晚扩地、高通量肥料砸盘、中小麦不砸肥）。切片是结果不是因果，不能当模仿标签，也不能证明共享市场或对手估计无价值；它只约束搜索轴。无条件 `strategy.json` 旋钮网格已在 900 带近亲上饱和，不能代替引擎反事实教师。
+- 机制命中而 Wilson 未过门，积累的是开火条件与失败耦合，不是 cluster 分数。n=8 要 7/8 才使 `ci_low > 0.5`；5/8 与 6/8 都是 `INCONCLUSIVE`，不能当半个通过或同一 unique_change 的余量。`MECHANISM_MISS` 关闭该开火条件；机制命中且价值未晋级的零件留在 `RESEARCH.md` §2，直到组合评审退休它。
 
 ## 附录 A：已退休的 L1 脚手架
 

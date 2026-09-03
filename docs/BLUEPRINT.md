@@ -10,7 +10,7 @@
 - 根目录 `AGENTS.md` 是不含日期、排名、提交 ID、动态分数和当前策略判断的稳定 bootstrap / 接管契约；coding agent 必须先读它。动态接管状态只写 `RESEARCH.md`，因此不再建立 `TAKEOVER*.md` 或复制型 master prompt。
 - `COMPETITION_OVERVIEW.md`：稳定赛事事实；`MODELING.md`：机制模型、证据边界与长期结论；本文件：当前实施契约、依赖、门禁和迁移说明。
 - `PROBLEM_MAP.md`：稳定子问题合同，把理论编译为输入、输出、信息边界、oracle、任务指标、预算和依赖；不记录当前实验状态。
-- `RESEARCH.md`：唯一的当前研究索引，承接 hypothesis → preregistration → experiment → evidence → decision；原始 JSON 仍在 `replay_catalog/`，不在文档中复制大表。
+- `RESEARCH.md`：唯一的当前研究索引，承接 hypothesis → preregistration → experiment → evidence → decision；§2 近门禁零件表是机制命中但价值未晋级的当前状态，不是新文档。原始 JSON 仍在 `replay_catalog/`，不在文档中复制大表。
 - `PERSPECTIVES_ANALYSIS.md`：多专家假设生成器，只提出可证伪方向，不记录提交或宣称结论。
 - `SUBMISSIONS.md`、`REPLAY_GOVERNANCE.md`、`TESTING.md`、`SUBMIT_CHECKLIST.md`：分别负责上传台账与 artifact 复盘、回放审计、测试契约和出包门禁。
 - **历史档案分离**：原 §15 明细与 §16 施工复盘已原样迁入 `EXPERIMENT_HISTORY.md`；不再向 Blueprint 追加日期型流水账。新研究只更新 `RESEARCH.md`，只有改变实施契约、门禁或长期机制模型时才回写本文件或 `MODELING.md`。
@@ -25,7 +25,7 @@ Git ref 只使用以下命名：
 
 - `main`：唯一集成事实源和 GitHub default branch；不再保留 `master` 或第二条集成分支。
 - `exp/<os>/<topic>`：短期活动实验，`<os>` 为实际运行机器 `mac` 或 `win`；决策完成后删除分支。
-- `archive/<os>/<topic>`：含独有失败/基础证据的完成 campaign annotated tag；没有独有提交的已合入分支直接删除。
+- `archive/<os>/<topic>`：含独有失败/基础证据的完成 campaign annotated tag；没有独有提交的已合入分支直接删除。该 tag 是失败默认 OFF 层的唯一移植源；禁止从已停 `exp/*` 续做或默写该层。
 - `sub/YYYY-MM-DD-<slug>-<submission-id>`：每次实际上传的 annotated tag；重复上传仍各有一个 tag。
 - `baseline/<name>`：长期可复现基线 tag。
 
@@ -392,7 +392,7 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
 | 离线 ML | contract-only | 已定义数据、训练、导出与晋级契约；尚无模型因该契约自动获得 production 授权 |
-| 研究治理 | ready | 当前问题、假设、实验协议见 `RESEARCH.md`；历史明细见 `EXPERIMENT_HISTORY.md` |
+| 研究治理 | ready | 当前问题、假设、实验协议与近门禁零件见 `RESEARCH.md`；耐久机制见 `MODELING.md`；历史明细见 `EXPERIMENT_HISTORY.md` |
 
 提交前执行 `SUBMIT_CHECKLIST.md` 与 `TESTING.md` 的完整契约。旧 P0 清单、E5 option 施工过程、回放复盘和 P0–P11 搜索记录已原样迁入 `EXPERIMENT_HISTORY.md §15–§16`。
 

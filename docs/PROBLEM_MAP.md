@@ -65,7 +65,7 @@ EVAL-01 ────────────────────────
 - **输入/输出**：日界状态、价格/吸收情景、执行容量 -> 少量可执行 macro option 或 posture。
 - **判定**：先证明 forward model 的现金、产能和执行约束与真实引擎等价，再比较反事实终局 margin。
 - **指标**：oracle gap、regret、破产/饥饿率、CVaR、闭环 paired margin。
-- **边界**：可形式化不等于可求解；无法证明状态转移等价的“大模型”只算 surrogate。
+- **边界**：可形式化不等于可求解；无法证明状态转移等价的“大模型”只算 surrogate。引擎不限制 `BUY_LAND` 的 hour；当前 production 把它放在 hour-0 雇工包里。日历「想买」与现金钳必须分列，作物 cap 只读钳后目标。
 
 ### MARKET-01 共享市场库存与出售
 
@@ -109,9 +109,9 @@ EVAL-01 ────────────────────────
 - **问题**：判断模块或组合是否提高目标对手分布上的稳定配对胜率。
 - **方法**：预注册消融、双座位 seed cluster、Wilson/bootstrap、CVaR、对手分层。
 - **输入/输出**：冻结 candidate/control/opponent matrix/splits -> promote/reject/continue/inconclusive。
-- **判定**：唯一变化、独立 split、0 crash/illegal、风险和性能门；public score 仅是长窗口外部证据。
+- **判定**：唯一变化、独立 split、0 crash/illegal、风险和性能门；public score 仅是长窗口外部证据。闭环记录必须把机制开火与价值晋级分开：`MECHANISM_MISS` 关闭该开火条件；机制命中但未过 Wilson/`STRICTLY_BETTER` 不得晋级，也不得把 cluster 分数当部分信用。
 - **指标**：paired W/D/L、game-margin delta、Wilson、CVaR/disaster、p99。
-- **边界**：对旧弱锚点饱和、self-play 或单一 scripted bot 的胜率不能证明 field 泛化。冻结高分层 replay-agent 是压力输入，不是该队线上策略；打赢轨迹不能单独称为击败 leaderboard leader。
+- **边界**：对旧弱锚点饱和、self-play 或单一 scripted bot 的胜率不能证明 field 泛化。冻结高分层 replay-agent 是压力输入，不是该队线上策略；打赢轨迹不能单独称为击败 leaderboard leader。n=8 双座位 cluster 的 Wilson 晋级线是 7/8；5/8 与 6/8 均为 `INCONCLUSIVE`。
 
 ### POLICY-01 模块组合与线上控制
 

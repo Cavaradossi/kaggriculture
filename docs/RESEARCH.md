@@ -33,7 +33,7 @@
 | 路线 | Problem ID | 当前最好证据 | 已排除的具体实现 | 当前状态 | 下一问题 |
 |---|---|---|---|---|---|
 | 机制与账本 | `MECH-01` | 1.32.7 source/wheel、hinge 价格真源、capability 与差分测试已由 main 里程碑固化 | 旧 1.32.4 town 阶跃、错误 SELL/BUY 假设、跨版本复用 1.32.6 utility | `READY` | 后续机制结论绑定 1.32.7 hash；升级时重新审计差分 |
-| 生产与资本 | `ECON-01` | staged 三象限、mixed herd、terminal sweep 构成当前启发式基线 | Q48 coarse posture、Windows capital beam v1/v2、P2/P2B 玩具账本 executor | `OPEN` | 需要 engine-aligned、能维持活农场且显示 oracle gap 的资本模型 |
+| 生产与资本 | `ECON-01` | staged 三象限、mixed herd、terminal sweep 构成当前启发式基线；雇工包之后买地能把 land2 推到 day 7，但闭环价值未过 Wilson（§2 零件） | Q48 coarse posture、Windows capital beam v1/v2、P2/P2B 玩具账本 executor；条件化草莓 cap；hour-0 羊毛灌进雇工包；单独拧 `BUY_LAND` hour | `OPEN` | 需要 engine-aligned、能维持活农场且显示 oracle gap 的资本模型；组合评审须过 §2 零件表 |
 | 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设。TOP10 近窗同时存在「不砸肥」与「肥 1800–2900」两盆，说明共享市场仍可能有价值，但当前瓶颈是我方达不到那些产能/现金路径 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现；用 TOP10 切片「关闭市场线」 | `OPEN / PORTFOLIO_FROZEN` | 教师能在引擎里达到 dump 规模库存或证明该规模无 oracle gap 之前，不新开 MARKET/OPP 卡 |
 | 路径与调度 | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010 | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN` | 建立含障碍、rank、资源、deadline 的 engine-aligned 小任务图 oracle |
 | 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator；把线上 1s/6.5GiB 当作教师停止条件 | `OPEN / HIGHEST` | `unbounded-offline` 计划编译器 + 引擎反事实，目标打赢公开高分层的可执行对照；高分层只做 Observe 网格 |
@@ -48,7 +48,7 @@
 
 **`CARD-INTRADAY-BUY-LAND` train 未过门（2026-09-03）。** 16/16 局 land2 为 day 7 hour 7（对照生产 day 8 早上），hour-0 无 `SELL WOOL`，机制命中。对 production 克隆 **6W/2L**，Wilson `[0.409, 0.929]`，mean 92,200 ≥ 对照 88,777，min 34,383 ≥ 对照 33,969，0 crash，`INCONCLUSIVE`。败簇 seed 5/6。不读 val/holdout。生产层保持 OFF。n=8 要 7/8 才过 Wilson；6/8 仍不够。
 
-**当前无 `PLAN_READY` 生产卡。** land2 8→7 对克隆已测两次（羊毛 5/8、日间 6/8）都未过门，不能再拧买地小时或打开羊毛层。day 6 峰现金 768 仍挡住 top-tier 的 day 5–6，但「更早买地」的闭环价值未证明。下一 unique_change 须经组合评审；候选方向仍是 day 6 当天收剪/变现羊毛，**不得**在本分支实现。
+**当前无 `PLAN_READY` 生产卡。** land2 8→7 对克隆已测两次（羊毛 5/8、日间 6/8）都未过门，不能再拧买地小时或打开羊毛层。日间买地作为零件留在下表，不是半个通过。day 6 峰现金 768 仍挡住 top-tier 的 day 5–6。下一 unique_change 须过零件表做组合评审；候选方向仍是 day 6 当天收剪/变现羊毛，**不得**在本分支实现。
 
 三条路径的排队判断（余约 27 天）：
 
@@ -60,6 +60,18 @@
 | `VALUE-01` / 蒸馏 | **24–48 h** | **是** | 否 | 不自动占下一张生产卡 |
 
 **`VALUE-01` 的 `HIGHEST` 标注不再自动延续。** 长 worker 不得占用下一张 `PRODUCTION_CANDIDATE` 的门禁与提交槽位。
+
+### 近门禁零件（机制命中、价值未晋级）
+
+只收 `MECHANISM_HIT` 且价值为 `INCONCLUSIVE` 或门禁拒绝的条目。`MECHANISM_MISS`、机制与价值一并失败的实现、以及未测假设都不进此表。n=8 的 5/8、6/8 不是「还差一局」的可积累分数。`EXPERIMENT_HISTORY.md` 里的旧 `INCONCLUSIVE` 默认不进表，除非组合评审显式提升。失败层只从 annotated `archive/<os>/<topic>` 选择性移植；禁止从已停 `exp/*` 续做，禁止默写一遍。生产默认保持 OFF，直到新卡过 `EVAL-01`。
+
+| 零件 | 机制 | 价值 | 移植源 | 禁止再试 | 允许的组合 |
+|---|---|---|---|---|---|
+| 雇工包之后至多一笔 `BUY_LAND`（默认 OFF 层 `intraday_buy_land`；含日历 `land_desired_target` 与现金钳 `buy_land_target` 拆分） | 16/16 局 land2 = day 7 hour 7；hour-0 无 `SELL WOOL` | train 6W/2L，Wilson `[0.409, 0.929]`，`INCONCLUSIVE`；未读 val/holdout | `archive/win/intraday-buy-land` @ `c35d49e` | 不把 hour 写成常数、不打开 `land_funding_sell`、不降 reserve、不改 `first_land_day`、不得把 6/8 当半个通过 | 可与「day 6 当天收剪/变现羊毛以造现金」组合；不可单独再拧买地小时 |
+
+不进此表、记入「已排除」的同日实现：条件化草莓 cap（机制与价值一并失败）；hour-0 把 `SELL WOOL` 灌进雇工包（`archive/win/land-funding-wool-sell`：land2 虽 8→7，失败耦合就是该 unique_change，禁止再启用该层）。
+
+组合评审必须过一遍本表。下一张 `PLAN_READY` 须声明用哪个零件、明确不用哪个、以及为什么不是拒绝实现上再拧一格。
 
 ## 3. 关键路线结论
 
@@ -440,7 +452,7 @@ price(inv) = base ± amp * f(|inv − I0|)，I0 = 10000，amp = target * base / 
 | day 7 hour 0 棚 | 现金 364 + 棚值 **3626**（小麦 26、**羊毛 9.1**、肥 5.1） | 已买过地，棚值 ~1189 |
 | day 7 售出 | 羊毛 9.1 / $1800、肥 $462、小麦 $160 | 肥/小麦为主 |
 
-所以：日间 `BUY_LAND` 在 day 6 **点不着**（峰 768），只能在 day 7 把已经卖掉的羊毛现金提前花掉。wheat 种子序也不是绑定杠杆。**绑定的是 hour 0 不准卖羊毛**：day 7 早上棚里已经够付地价+储备，却要等到 day 8。下一 unique_change 只许在用地 hour 把 WOOL 加入 `sale_items`（仅当 `buy_land_target` 被现金挡住），让已有的 `projected_sale_cash` 把门打开。
+所以：日间 `BUY_LAND` 在 day 6 **点不着**（峰 768），只能在 day 7 把已经卖掉的羊毛现金提前花掉。wheat 种子序也不是绑定杠杆。**绑定的是 hour 0 不准卖羊毛**：day 7 早上棚里已经够付地价+储备，却要等到 day 8。该 hour-0 羊毛 unique_change 以及后续的日间买地卡均已闭环：机制命中、train 未过 Wilson，见 §2 零件表。上句不再授权再做 hour-0 卖羊毛或再拧买地小时。耐久事实见 `MODELING.md` §4.1 / §4.3。
 
 ## 4. 当前研究卡片
 
@@ -453,6 +465,8 @@ price(inv) = base ± amp * f(|inv − I0|)，I0 = 10000，amp = target * base / 
 - **distance_to_upload**：列出上传前仍需完成的具名阶段数量和名称；若依赖尚未成立，写 `BLOCKED: <dependency>`，不得用主观百分比。
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
+
+闭环 `record()` 必须写四字段残差：**机制**（命中 / `MECHANISM_MISS`）、**价值**（`STRICTLY_BETTER` / `INCONCLUSIVE` / reject）、**可复用零件**（或「无」）、**禁止再试**。机制命中且价值未晋级 → 写入 §2 零件表；机制未开火或机制与价值一并失败 → 只进看板「已排除」。新 `PLAN_READY` 必须点名用/不用哪些零件。失败层只从 `archive/<os>/<topic>` 移植。
 
 **`CARD-YARN-HERD14` 公开窗已审：886.2，19W/16L，未过 melon12/dump，不轮换。`CARD-TOP-TIER-TEACHER` 为 `DECIDED_REJECT`。`CARD-ORACLE-ABOVE-FRONTIER` 为 `BLOCKED_EVALUATOR_REPAIR`。**
 
@@ -479,6 +493,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **状态**：`DECIDED_REJECT_TRAIN_GATE`。实现树由 annotated tag `archive/win/demand-conditioned-strawberry`（`de7756d`，parent `origin/exp/win/demand-conditioned-strawberry` `5b69a2e`）固定；本地 stash 仍保留至确认后可丢。实现**不在**本诊断分支上。本树不改 `strategy.json`。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`no`；**distance_to_upload**：关闭。
 - **结果（对 production 克隆，seeds 0–7 双座位）**：arm A cap 17 与 arm B cap 8 均为 0W/3D/5L；1 店档全败，2–3 店档与对照打平；砍得越多输得越多。留空的替代收益是 0。
+- **残差**：机制与价值一并失败。**不进** §2 零件表。进看板「已排除」。
 - **同日 §3.9**：差抽取上 top-tier 仍种约 32–34 株草莓。**禁止再调草莓 cap，禁止把失败改口成种小麦。**
 
 ### CARD-SAME-DRAW-BOARD-GAP Same-draw shop-prefix board gap vs top-tier
@@ -500,25 +515,25 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-LAND-FUNDING-WOOL-SELL Sell wool at hour 0 when cash is blocking the first paid land
 
-- **状态**：`DECIDED_REJECT_TRAIN_GATE`（2026-09-03）。分支 `exp/win/land-funding-wool-sell`，base `origin/main@5b69a2e`。prereg `src/agent/experiments/prereg/land_funding_wool_sell.json`。证据 `src/agent/experiments/results/land_funding_wool_sell.json`。
+- **状态**：`DECIDED_REJECT_TRAIN_GATE`（2026-09-03）。分支 `exp/win/land-funding-wool-sell`，base `origin/main@5b69a2e`。归档 `archive/win/land-funding-wool-sell`。prereg `src/agent/experiments/prereg/land_funding_wool_sell.json`。证据 `src/agent/experiments/results/land_funding_wool_sell.json`。该层**不是**可复用零件。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`no`；**distance_to_upload**：关闭。
 - **实现**：默认 OFF 层 `land_funding_sell`。hour 0 在 `land_desired_target`（日/畜群，未按现金钳）大于已有付费地且隔夜现金不够时卖 WOOL，再用 `projected_sale_cash` 买地。作物 cap 仍读现金钳过的 `buy_land_target`。`strategy.json` 保持 `false`。
 - **接线空转**：第一版按 `buy_land_target` 开门，该值已被现金钳成 0，train 8/8 簇平（双方字节对称）。不算假设证伪。
 - **正式 train**（seeds 0–7 双座位 vs production）：5W/3L，Wilson `[0.306, 0.863]`，mean 91,355，min 36,407，0 crash，`INCONCLUSIVE`。败簇 seed 2/4/6。不读 validation/holdout。
 - **败局复核（2026-09-03，对已决 train 的机制扫描，不是第二张卡）**：16/16 局候选 land2 均为 day 7（对照 day 8），所以不是 MECHANISM_MISS。n=8 的 Wilson 晋级线是 7/8（6/8 的 ci_low 仍约 0.41）。seed 0 偶数且赢，seed 5 奇数且有一局败，even-seed 不是商店定律。真实耦合是：把 `BUY_LAND` 和 10 单位羊毛塞进 hour-0 的 10 单雇工/买羊包，day 9 现金更薄，yarn 世界（seed 2/6 有 `YARN_STORE`）少羊，高草莓世界（seed 4/5）少牛和小麦。禁止按 2/4/6 再调产品列表。
-- **禁止**：不在本卡上加日间 `BUY_LAND`、不改产品列表、不降 reserve、不改 `first_land_day`。不得把 5/8 说成可晋级。
+- **残差**：机制命中；价值 `INCONCLUSIVE`；**可复用零件 = 无**（unique_change 本身就是雇工包耦合）。日历/现金钳拆分已并入 §2 日间买地零件。禁止再启用 `land_funding_sell`、不改产品列表、不降 reserve、不改 `first_land_day`、不得把 5/8 说成可晋级。
 
 ### CARD-INTRADAY-BUY-LAND Buy the first paid land on any hour once day and cash allow
 
-- **状态**：`DECIDED_REJECT_TRAIN_GATE`（2026-09-03）。分支 `exp/win/intraday-buy-land`，base `origin/main@5b69a2e`。prereg `src/agent/experiments/prereg/intraday_buy_land.json`。证据 `src/agent/experiments/results/intraday_buy_land.json`。羊毛实现未合入。
+- **状态**：`DECIDED_REJECT_TRAIN_GATE`（2026-09-03）。分支 `exp/win/intraday-buy-land`，base `origin/main@5b69a2e`。移植源 `archive/win/intraday-buy-land` @ `c35d49e`。prereg `src/agent/experiments/prereg/intraday_buy_land.json`。证据 `src/agent/experiments/results/intraday_buy_land.json`。羊毛实现未合入。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`no`；**distance_to_upload**：关闭。
 - **Problem**：`ECON-01`（何时把现金变成付费象限）、`EVAL-01`（闭环配对门）。
 - **实现**：默认 OFF 层 `intraday_buy_land`。`hour > HIRE_LAST_HOUR` 时若 `land_desired_target` 大于已有付费地且现金+本回合投影销售够地价+储备，发出至多一笔 `BUY_LAND`。作物 cap 仍读钳过的 `buy_land_target`。hour-0 卖单仍只有肥料。`strategy.json` 保持 `false`。
 - **正式 train**（seeds 0–7 双座位 vs production）：6W/2L，Wilson `[0.409, 0.929]`，mean 92,200 / min 34,383（对照 mean 88,777 / min 33,969），0 crash，`INCONCLUSIVE`。败簇 seed 5（座位分裂，P1 −7167）与 seed 6（双败 −3152 / −5116）。
 - **机制**：16/16 局候选 land2 = **day 7 hour 7**（对照 day 8 hour 1）；hour-0 `SELL WOOL` = 0。不是 `MECHANISM_MISS`。n=8 晋级线仍是 7/8。
 - **分层（局级，day-9 草莓店实例）**：0 店 1W/0L；1 店 4W/3L；2 店 7W/1L。yarn 世界不单一：seed 2 双赢，seed 6 双败。不得把败局写成草莓店定律。
-- **禁止**：不读 validation/holdout；不改 hour 阈值；不打开羊毛层；不降 reserve；不改 `first_land_day`。不得把 6/8 说成可晋级。本分支停止。
-- **下一问**：不自动留下 `PLAN_READY`。day 6 收剪羊毛须重新组合评审。
+- **残差**：机制命中；价值 `INCONCLUSIVE`；可复用零件 = §2 表「雇工包之后 `BUY_LAND`」。不读 val/holdout。禁止再拧 hour、打开羊毛层、降 reserve、改 `first_land_day`，不得把 6/8 说成可晋级。本分支停止。
+- **下一问**：不自动留下 `PLAN_READY`。组合评审必须过 §2 零件表后再决定是否做 day 6 收剪羊毛。
 
 ### CARD-ENGINE-1.32.7-MILESTONE Repository engine authority migration
 
@@ -709,15 +724,15 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 目标模式每轮结束必须：
 
-1. 将本轮卡片标为 `DECIDED`、`BLOCKED` 或保持 `RUNNING`，附 evidence commit/path。
-2. 重新比较路线看板，不默认继承当前 lane。
+1. 将本轮卡片标为 `DECIDED`、`BLOCKED` 或保持 `RUNNING`，附 evidence commit/path，并写四字段残差（机制 / 价值 / 零件 / 禁止再试）。
+2. 重新比较路线看板，不默认继承当前 lane；**过一遍 §2 近门禁零件表**。
 3. 检查连续非生产卡计数；达到两张时执行 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT` 或请求组合/合成审批，不得自动续开第三张非生产卡。
-4. 留下恰好一个合规的 `PLAN_READY` 下一卡，或者明确记录“当前无可执行卡片”及缺失条件。
+4. 留下恰好一个合规的 `PLAN_READY` 下一卡，或者明确记录“当前无可执行卡片”及缺失条件。该卡必须声明用/不用哪些零件，且 unique_change 不得是已拒绝实现上再拧一格。
 5. 若上传 challenger，立即切换为收敛等待（至少 2 小时 UTC 墙钟 + 足够对局；CLI `date` 先按 UTC 换算）。不在等待窗口继续开发或轮询。首场公开败局视为该分实际上限已锁定。
 
 ## 6. 维护规则
 
-- 当前路线状态和卡片只写本文；完成细节归档到 `EXPERIMENT_HISTORY.md`。
+- 当前路线状态、近门禁零件和卡片只写本文；完成细节归档到 `EXPERIMENT_HISTORY.md`。耐久机制事实写 `MODELING.md`。
 - `PERSPECTIVES_ANALYSIS.md` 只能生成 DRAFT 假设，不能直接创建 PLAN_READY 或授权实现。
 - `SUBMISSIONS.md` 只记录实际上传与 artifact 复盘；没有可靠旧证据时标 `LEGACY_NO_REVIEW`，禁止补写故事。
 - 远端实验结果必须带 branch、commit 和 evidence path。只有选择性审计合入后，才可称为 `main` 资产。

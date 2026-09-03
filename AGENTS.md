@@ -31,7 +31,7 @@ Rules:
 
 1. Read this file completely.
 2. Read `docs/COMPETITION_OVERVIEW.md` sections 1 and 3 for the task and scoring frame.
-3. Read `docs/RESEARCH.md` sections 1 and 2 for current state and active conclusions.
+3. Read `docs/RESEARCH.md` sections 1 and 2 for current state, active conclusions, and the live near-miss ingredient table.
 4. For research or planning work, read the selected card in `docs/RESEARCH.md` and its stable contract in `docs/PROBLEM_MAP.md`.
 5. Read only the relevant sections of `docs/BLUEPRINT.md`, `docs/MODELING.md`, and `docs/TESTING.md` for the requested change.
 6. Search `docs/EXPERIMENT_HISTORY.md` by experiment ID, commit, submission ID, or hypothesis. Do not read it front-to-back and do not treat archived decisions as current authorization.
@@ -95,7 +95,7 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 - `main` is the current integration and handoff branch. Treat it as the only current repository truth unless the user explicitly names another branch.
 - Short-lived experiment branches use `exp/<os>/<topic>`, where `<os>` is the machine class that ran the experiment, for example `exp/win/q56-signal-distill` or `exp/mac/replay-audit`. Do not continue new work on legacy `codex/*`, `windows-*`, or ad hoc campaign branches after their results have been merged or archived.
 - Create every new experiment branch directly from the latest fetched `origin/main`. Never start a card from another `exp/*` branch or merge `main` into a completed experiment branch in order to continue research; selectively transplant audited assets instead.
-- Completed campaigns with unique evidence use annotated tags `archive/<os>/<topic>` and no long-lived branch. Submission artifacts use `sub/YYYY-MM-DD-<slug>-<submission-id>`; baselines use `baseline/<name>`. Commit subjects, branch names, tag names, and tag messages must be English.
+- Completed campaigns with unique evidence use annotated tags `archive/<os>/<topic>` and no long-lived branch. That tag is the only transplant source for a failed default-OFF layer. Do not continue a stopped `exp/*` branch, and do not silently rewrite the layer. Submission artifacts use `sub/YYYY-MM-DD-<slug>-<submission-id>`; baselines use `baseline/<name>`. Commit subjects, branch names, tag names, and tag messages must be English.
 - Online submission milestones are annotated Git tags, not long-lived branches. Use `sub/YYYY-MM-DD-<slug>-<submission-id>` for each actual upload. If two submissions are the same rebuilt package or lineage, keep two submission tags pointing to the relevant source commit and state the shared package lineage in both tag messages.
 - One experiment should produce one logical milestone: preregistration, implementation, result artifacts, decision, and documentation update.
 - One experiment branch may execute exactly one research card. A card may contain preregistered staged gates, but after that card reaches a decision the branch must stop; proposing or executing another card requires a new branch and a fresh portfolio selection.
@@ -116,7 +116,9 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 - Every research card must declare `class` as `FOUNDATION`, `DIAGNOSTIC`, or `PRODUCTION_CANDIDATE`, plus `submission_capable` and `distance_to_upload`. Only a `PRODUCTION_CANDIDATE` card may advance automatically from its preregistered internal gates into release verification and upload; the other classes must stop and report their decision.
 - In plan mode, map plan steps directly to that card's acceptance criteria. If required fields are missing, report the card as `DRAFT` or `BLOCKED`; do not invent thresholds or begin implementation.
 - After two consecutive decided `FOUNDATION` or `DIAGNOSTIC` cards, do not mark another non-production card `PLAN_READY` automatically. The next action must be a `PRODUCTION_CANDIDATE`, `STOP_AND_REPORT`, or an explicit request for portfolio/synthesis approval.
-- At the end of every research goal, re-evaluate the portfolio from current evidence. Record the decision on the completed card and leave exactly one highest-priority next card as `PLAN_READY`, or explicitly record why no card is ready. The next card must solve the current bottleneck; it must not inherit the previous lane merely for continuity.
+- At the end of every research goal, re-evaluate the portfolio from current evidence, including the live near-miss ingredient table in `docs/RESEARCH.md`. Record the decision on the completed card and leave exactly one highest-priority next card as `PLAN_READY`, or explicitly record why no card is ready. The next card must solve the current bottleneck; it must not inherit the previous lane merely for continuity.
+- A new `PLAN_READY` card must name which live ingredients it will use, which it will not use, and why the unique change is not a knob retune of a rejected implementation.
+- `MECHANISM_MISS` closes the tested firing condition. A mechanism hit with `VALUE_INCONCLUSIVE` or a gate reject does not discard the ingredient; keep it in the live table until a later portfolio review retires it. Cluster fractions below the Wilson gate are not partial credit and must not be “finished later” on the same unique change.
 - A completed implementation does not imply a solved subproblem. Task-level acceptance is necessary; production promotion still requires the closed-loop gate in `EVAL-01`.
 
 ## Verification
@@ -136,6 +138,8 @@ Before submission or replay analysis, audit the relevant `replay_catalog/*.json`
 
 ## Recording outcomes
 
+- Every closed-loop `record()` writes four residue fields on the card: mechanism status, value status, reusable ingredient or none, and forbidden retry. If the mechanism hit and value did not promote, add or update a row in the live ingredient table in `docs/RESEARCH.md`. If the mechanism missed, or mechanism and value failed together, put the implementation in the excluded column, not in the ingredient table.
+- Durable engine or production-structure facts belong in `docs/MODELING.md`. Cluster win fractions are not durable facts.
 - Update `docs/RESEARCH.md` while a question is current; include evidence paths and time scope.
 - Update `docs/MODELING.md` only when a durable mechanism, evidence boundary, or strategic conclusion changes.
 - Update `docs/PROBLEM_MAP.md` only when a stable subproblem boundary, interface, oracle, metric family, budget class, or dependency changes.

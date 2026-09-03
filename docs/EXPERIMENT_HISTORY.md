@@ -7,6 +7,7 @@
 - 机制：16/16 局 land2 day 7 hour 7（对照 day 8 hour 1）；hour-0 `SELL WOOL` 为 0。不是 MECHANISM_MISS。
 - 分层（局级，day-9 草莓店实例）：0 店 1W/0L；1 店 4W/3L；2 店 7W/1L。yarn 世界混合（seed 2 双赢、seed 6 双败），不是草莓店定律。
 - 决策：`DECIDED_REJECT_TRAIN_GATE`。生产层保持 OFF。不读 val/holdout。禁止再调 hour 阈值或打开羊毛层。本分支停止。不自动写下一张 `PLAN_READY`。
+- 残差：机制命中；价值 `INCONCLUSIVE`；零件 = `intraday_buy_land` @ `archive/win/intraday-buy-land`；禁止把 6/8 当半个通过。
 
 ## 2026-09-03 LAND-FUNDING-WOOL-SELL-001 train inconclusive
 
@@ -15,6 +16,7 @@
 - 正式 train：seeds 0–7 双座位 vs production，5W/3L，Wilson `[0.306, 0.863]`，mean 91355，min 36407，0 crash，`INCONCLUSIVE`。
 - 败局复核：16/16 局 land2 8→7，不是没开火。Wilson 晋级要 7/8。seed 2/4 座位分裂小负分；seed 6 yarn 世界双败（后期少羊）。失败耦合是 hour-0 雇工包里同时 `SELL WOOL 10` + `BUY_LAND`，不是 even-seed 商店定律。
 - 决策：`DECIDED_REJECT_TRAIN_GATE`。生产层保持 OFF。不读 val/holdout。禁止在本卡上加日间买地。下一卡 `CARD-INTRADAY-BUY-LAND` 已写成完整 `PLAN_READY` 合同（`hour > HIRE_LAST_HOUR`，不打开羊毛层）。本分支在该 record 之后停止；实现必须从最新 `origin/main` 新建 `exp/win/intraday-buy-land`。
+- 残差：机制命中；价值 `INCONCLUSIVE`；**零件 = 无**（雇工包耦合即 unique_change）。禁止再启用 `land_funding_sell`。日历/现金钳拆分已并入日间买地零件。
 
 ## 2026-09-03 SAME-DRAW cash-path correction: reserve-only withdrawn
 
