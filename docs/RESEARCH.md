@@ -46,14 +46,14 @@
 
 **2026-09-03 同窗换血（27 小时）**：`2026-09-02T02:59Z` 的 top-10 到 `2026-09-03T06:24:43Z` **只剩 Crop Dusta 与 3정훈**，其余 8 席换人。08:56Z 的 top-3 replay 对照（Crop Dusta / 3정훈 / RngRng）里，RngRng 已跌出 09-03 top-10。**成因未验证**。same-draw 板面差用 09-02 大样本（n_top=29）做主表、09-03 新鲜 top-3（curiosity / Crop Dusta / Dmitry Larko，n_top=12）做复现。
 
-**`CARD-LAND-FUNDING-WOOL-SELL` train 未过门（2026-09-03）。** 层会改变行为（不再是 8 平），但对 production 克隆 5W/3L、Wilson `[0.306, 0.863]`，`INCONCLUSIVE`。不读 val/holdout，生产层保持 OFF。下一张卡是日间 `BUY_LAND`，必须从最新 `origin/main` 新建分支，不能在本分支上改第二个旋钮。
+**`CARD-LAND-FUNDING-WOOL-SELL` train 未过门（2026-09-03）。** 层会改变行为（不再是 8 平），但对 production 克隆 5W/3L、Wilson `[0.306, 0.863]`，`INCONCLUSIVE`。不读 val/holdout，生产层保持 OFF。**败簇不是 even-seed 商店定律**：16/16 局 land2 都是 8→7，早上包是同一组 `SELL 肥 5 + SELL 羊毛 10 + BUY_LAND + 5×HIRE + BUY_ANIMAL SHEEP`。seed 2/4 是座位分裂的小负分；唯一双败是 yarn 世界 seed 6（后期少 1 只羊）。Wilson n=8 要 7/8 才 `ci_low>0.5`。下一张卡仍是日间 `BUY_LAND`（可负担就买，避开雇工包），必须从最新 `origin/main` 新建分支，不能在本分支上改第二个旋钮、不能再调羊毛产品列表。
 
 三条路径的排队判断（余约 27 天）：
 
 | 路径 | 预估周期 | 依赖长 worker | 是否直接命中已定量瓶颈 | 排队建议 |
 |---|---|---:|---|---|
 | hour-0 用地前卖羊毛 | 短 | 否 | 机制能开火，但 train 5W/3L 未过 Wilson | **已关**；禁止在本卡上加日间买地或再改产品列表 |
-| **日间 `BUY_LAND`**（保持 `day≥6` / hour-0 肥料前缀） | 短 | 否 | top-tier 34 座位全部在 hour 2/7/11 买地，从无 hour 0 | **下一张**；预测仍是 8→7，且不在 hour 0 抛售羊毛 |
+| **日间 `BUY_LAND`**（保持 `day≥6` / hour-0 肥料前缀） | 短 | 否 | 引擎允许任意小时买地；hour 0 是我方 10 单雇工包，不是引擎事实。top-tier 的 hour 2/7 是现金出现的时刻 | **下一张**；可负担就买，避开 `HIRE_LAST_HOUR` 包。预测仍是 8→7，且不在 hour 0 抛售羊毛 |
 | 当天收剪羊毛并入库（为 day 6 造现金） | 短 | 否 | day 6 峰现金 768，0/34 ≥1000 | 日间买地卡之后 |
 | `VALUE-01` / 蒸馏 | **24–48 h** | **是** | 否 | 不阻塞下一张生产卡 |
 
@@ -503,18 +503,29 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **实现**：默认 OFF 层 `land_funding_sell`。hour 0 在 `land_desired_target`（日/畜群，未按现金钳）大于已有付费地且隔夜现金不够时卖 WOOL，再用 `projected_sale_cash` 买地。作物 cap 仍读现金钳过的 `buy_land_target`。`strategy.json` 保持 `false`。
 - **接线空转**：第一版按 `buy_land_target` 开门，该值已被现金钳成 0，train 8/8 簇平（双方字节对称）。不算假设证伪。
 - **正式 train**（seeds 0–7 双座位 vs production）：5W/3L，Wilson `[0.306, 0.863]`，mean 91,355，min 36,407，0 crash，`INCONCLUSIVE`。败簇 seed 2/4/6。不读 validation/holdout。
+- **败局复核（2026-09-03，对已决 train 的机制扫描，不是第二张卡）**：16/16 局候选 land2 均为 day 7（对照 day 8），所以不是 MECHANISM_MISS。n=8 的 Wilson 晋级线是 7/8（6/8 的 ci_low 仍约 0.41）。seed 0 偶数且赢，seed 5 奇数且有一局败，even-seed 不是商店定律。真实耦合是：把 `BUY_LAND` 和 10 单位羊毛塞进 hour-0 的 10 单雇工/买羊包，day 9 现金更薄，yarn 世界（seed 2/6 有 `YARN_STORE`）少羊，高草莓世界（seed 4/5）少牛和小麦。禁止按 2/4/6 再调产品列表。
 - **禁止**：不在本卡上加日间 `BUY_LAND`、不改产品列表、不降 reserve、不改 `first_land_day`。不得把 5/8 说成可晋级。
 
 ### CARD-INTRADAY-BUY-LAND Buy the first paid land on any hour once day and cash allow
 
-- **状态**：`PLAN_READY`，且是**唯一下一卡**（2026-09-03，羊毛卡 train 未过门）。必须**新建** `exp/win/intraday-buy-land` 分支，base 为最新 fetched `origin/main`。不得在 `exp/win/land-funding-wool-sell` 上改第二个旋钮；不要合入未晋级的羊毛层。
-- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：prereg → train → validation → sealed holdout → EVAL-01 → release/package/guard。
-- **Problem**：`ECON-01`、`EVAL-01`。
-- **动机**：top-tier 09-02 的 34 座位 land2 全在 day 5 hour 2 / day 6 hour 7 / day 6 hour 11，**从无 hour 0**。我方 hour 0 只买地；羊毛卡证明「早上把羊毛卖掉再买地」在闭环里过不了 Wilson。本卡只放开买地小时，不改 hour-0 卖单前缀。
-- **唯一行为变化**：默认 OFF 层。当 `day ≥ first_land_day`、`buy_land_target`（或等价的可负担目标）大于已有付费地、且当前现金+本回合已投影销售够地价+储备时，允许 `hour != 0` 发出 `BUY_LAND`。不改 `first_land_day`、reserve、作物 cap、畜群、hour-0 `sale_items`、羊毛层。
-- **对照**：生产。按 day-9 草莓店实例分层报告。
-- **预测**：公开局路径上 land2 8→7（day 7 峰现金 2219，34/34 ≥2000）。day 6 峰 768，0/34 ≥1000，故**不能**复制 day 5–6。
-- **`forbidden_claims`**：① 不得把羊毛层一并打开；② 不得声称打到了 top-tier 的 day 5/6；③ 不得把 `first_land_day` 改成 5。
+- **状态**：`PLAN_READY`，且是**唯一下一卡**（2026-09-03，羊毛卡 train 未过门）。必须**新建** `exp/win/intraday-buy-land` 分支，base 为最新 fetched `origin/main`。不得在 `exp/win/land-funding-wool-sell` 上改第二个旋钮；不要合入未晋级的羊毛层。本羊毛分支在本 `record` 之后停止。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：prereg → implement + OFF no-op → train vs production clone → validation → sealed holdout → EVAL-01 / release set / package / `submission_guard`。
+- **Problem**：`ECON-01`（何时把现金变成付费象限）、`EVAL-01`（闭环配对门）。
+- **假设**：生产把 `BUY_LAND` 锁在 `hour == 0`，而 hour 0 的 10 单被雇工/买羊占用。公开 `55931105` 路径上羊毛在 day 7 的 hour 1+ 滴卖，EOD 现金 2219（34/34 ≥2000），足够过现有 `buy_land_target` 现金钳（地价 1000 + `LAND_CASH_RESERVE` + `WORKING_CAPITAL`）。把买地改成「日历与现金钳已允许，且不在雇工包里」后，land2 中位 8→7，且不把 10 单位羊毛塞进早上包。这不能复制 top-tier day 5–6（day 6 峰 768）。
+- **唯一行为变化**：默认 OFF 层 `intraday_buy_land`。当层 ON、`day` 与畜群已让现金钳过的 `buy_land_target` 大于已有付费地、且 `state.money() + projected_sale_cash` 够地价+市场储备时，允许在 **`hour > HIRE_LAST_HOUR`（当前 5）** 发出至多一笔 `BUY_LAND`。仍走现有 SELL→BUY 前缀和 10 单上限。不改 `first_land_day`、planner 现金钳、reserve、作物 cap、畜群、hour-0 `sale_items`、`land_funding_sell`。禁止用 `land_desired_target` 绕过现金钳（那是羊毛卡的第二效应）。禁止把 hour 写成 7。
+- **代码范围**：`src/agent/strategy.py` + `strategy.json`（默认 `false`）；`src/agent/market_planner.py`（hour-0 买地循环保持；层 ON 时在雇工包之后复用同一负担循环）；`src/agent/planner_day.py` 只透传开关，不改 cap。`tools/boundary_scan.py` / `docs/BLUEPRINT.md` 层表同步。测试 `tests/t3_consumption/test_intraday_buy_land.py`。prereg `src/agent/experiments/prereg/intraday_buy_land.json`；spec `src/agent/experiments/specs/intraday_buy_land.json`；结果 `src/agent/experiments/results/intraday_buy_land.json`。
+- **对照 / 数据**：生产控制 = 当时 `origin/main` 树（`staged_cap2` + `terminal_sweep`，本层 false）。候选只经 `temporary_overrides` 打开本层。train `[0..7]`、validation `[8..15]`、holdout `[16..23]`，双座位 cluster。holdout 封印至 validation 通过。按 day-9 草莓店实例分层报告；另报 yarn 世界（`YARN_STORE` 在 day-9 前缀）因为羊毛卡败在少羊。
+- **指标**：主指标 EVAL-01 双座位 cluster Wilson；机制指标 land2_day 中位、首次 `BUY_LAND` 的 hour（须 `> HIRE_LAST_HOUR`）、hour-0 是否出现 `SELL WOOL`（须否）。次指标 mean/min reward、crash=0。
+- **门禁**：train `STRICTLY_BETTER` 当且仅当 Wilson 95% 下界 `> 0.5`、候选 mean 与 min 不低于配对对照、0 crash。n=8 实际要 7/8。validation / holdout 各读一次、同一严门。OFF 路径必须与生产字节级 no-op（8/8 簇平或订单指纹对称）。
+- **预算**：无在线搜索；每回合常数级。本地 train 16 局官方 env，约 2 分钟。
+- **停止**：train 非 `STRICTLY_BETTER` 则关卡，不改 hour 阈值、不打开羊毛层、不降 reserve、不改 `first_land_day`。land2 中位仍为 8 则 `MECHANISM_MISS` 并关闭。不得把 5/8 说成可晋级。
+- **预测**：land2 8→7，买地 hour 落在 6–23。不能声称 day 5/6。
+- **`forbidden_claims`**：① 不得把羊毛层一并打开；② 不得声称打到了 top-tier 的 day 5/6；③ 不得把 `first_land_day` 改成 5；④ 不得把 hour=7 写成常数。
+- **实施顺序（映射到验收，尚未开工）**：
+  1. `git fetch origin` 后从最新 `origin/main` 建 `exp/win/intraday-buy-land`。可选择性移植本文件与 `EXPERIMENT_HISTORY.md` 的已决羊毛/same-draw 段，**禁止** merge 羊毛分支、禁止带上 `land_funding_sell` 实现。
+  2. `prereg(...)`：落地 prereg/spec JSON，卡片 `RUNNING`。
+  3. `experiment(...)`：层 + market_planner + OFF/ON 单测 + 边界扫描所列层表。先证明 OFF no-op，再 `tools/strategy_override_gate.py --spec ... --seeds 0,1,2,3,4,5,6,7`。
+  4. `record(...)`：写入结果、Wilson、land2_day/hour 分层、是否读 val/holdout、生产层保持 false。分支停止。
 
 ### CARD-ENGINE-1.32.7-MILESTONE Repository engine authority migration
 

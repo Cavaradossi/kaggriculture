@@ -5,7 +5,8 @@
 - 假设：hour 0 只卖肥料，导致 day 7 棚里的羊毛不能当场付地款。层 ON 时按日/畜群 `land_desired_target` 卖羊毛并用 `projected_sale_cash` 买地。
 - 接线空转：若按现金钳过的 `buy_land_target` 开门，条件永不成立，8/8 簇平。
 - 正式 train：seeds 0–7 双座位 vs production，5W/3L，Wilson `[0.306, 0.863]`，mean 91355，min 36407，0 crash，`INCONCLUSIVE`。
-- 决策：`DECIDED_REJECT_TRAIN_GATE`。生产层保持 OFF。不读 val/holdout。禁止在本卡上加日间买地。下一卡点名 `CARD-INTRADAY-BUY-LAND`。
+- 败局复核：16/16 局 land2 8→7，不是没开火。Wilson 晋级要 7/8。seed 2/4 座位分裂小负分；seed 6 yarn 世界双败（后期少羊）。失败耦合是 hour-0 雇工包里同时 `SELL WOOL 10` + `BUY_LAND`，不是 even-seed 商店定律。
+- 决策：`DECIDED_REJECT_TRAIN_GATE`。生产层保持 OFF。不读 val/holdout。禁止在本卡上加日间买地。下一卡 `CARD-INTRADAY-BUY-LAND` 已写成完整 `PLAN_READY` 合同（`hour > HIRE_LAST_HOUR`，不打开羊毛层）。本分支在该 record 之后停止；实现必须从最新 `origin/main` 新建 `exp/win/intraday-buy-land`。
 
 ## 2026-09-03 SAME-DRAW cash-path correction: reserve-only withdrawn
 
