@@ -1,5 +1,28 @@
 # Kaggriculture Experiment History
 
+## 2026-09-03 LAND-FUNDING-WOOL-SELL-001 train inconclusive
+
+- 假设：hour 0 只卖肥料，导致 day 7 棚里的羊毛不能当场付地款。层 ON 时按日/畜群 `land_desired_target` 卖羊毛并用 `projected_sale_cash` 买地。
+- 接线空转：若按现金钳过的 `buy_land_target` 开门，条件永不成立，8/8 簇平。
+- 正式 train：seeds 0–7 双座位 vs production，5W/3L，Wilson `[0.306, 0.863]`，mean 91355，min 36407，0 crash，`INCONCLUSIVE`。
+- 败局复核：16/16 局 land2 8→7，不是没开火。Wilson 晋级要 7/8。seed 2/4 座位分裂小负分；seed 6 yarn 世界双败（后期少羊）。失败耦合是 hour-0 雇工包里同时 `SELL WOOL 10` + `BUY_LAND`，不是 even-seed 商店定律。
+- 决策：`DECIDED_REJECT_TRAIN_GATE`。生产层保持 OFF。不读 val/holdout。禁止在本卡上加日间买地。下一卡 `CARD-INTRADAY-BUY-LAND` 已写成完整 `PLAN_READY` 合同（`hour > HIRE_LAST_HOUR`，不打开羊毛层）。本分支在该 record 之后停止；实现必须从最新 `origin/main` 新建 `exp/win/intraday-buy-land`。
+
+## 2026-09-03 SAME-DRAW cash-path correction: reserve-only withdrawn
+
+- 在 SAME-DRAW-BOARD-GAP-001 点名「降购地现金 reserve」之后，用同一批 `55931105` 34 座位核对 EOD 现金与 hour-0 买地约束。
+- day 6 中位 364、0/34 ≥1000；day 7 早上仍不够地价；day 8 早上已有 2219。`BUY_LAND` 仅 hour 0。reserve-only 预测 land2 仍为 day 8。
+- day 6 甜瓜 8 / 小麦 5，`melon_early_cap=15` 未绑定；不开展 `reserve × melon_early_cap` 2×2。
+- 决策：`CARD-EARLIER-LAND2-VIA-CASH-RESERVE` `WITHDRAWN`。缺口（land2 day 8 vs 5–6）仍在。
+- 同日逐小时扫描：day 7 hour 0 棚中位值 3626（羊毛 9.1 / 小麦 26 / 肥 5.1），但 hour 0 只卖肥料，land2 34/34 落在 day 8 hour 1。day 6 峰现金 768，日间买地点不着。下一 unique_change 点名为 hour-0 用地前卖羊毛。
+
+## 2026-09-03 SAME-DRAW-BOARD-GAP-001 diagnostic pass
+
+- 假设：按 day-9 草莓店实例前缀切开后，差抽取上存在不是草莓株数的稳定板面差。
+- 对照：`55931105` 34 座位 vs `top-live-2026-09-02`（Crop Dusta/3정훈/RngRng，n=29）与 `top-live-2026-09-03`（curiosity/Crop Dusta/Dmitry Larko，n=12）。
+- 结果：差抽取草莓株数仍约 32–34。完全分隔：land2 day 8 vs 5–6、首次卖草莓 day 22 vs 13–16、不买肥 vs 买肥、小麦 7 vs 21–24、甜瓜 13 vs 0。day-10 奶牛不稳。
+- 决策：`DECIDED_PASS`。不实现。点名降低购地现金 reserve 的下一步已被同日现金路径更正撤回；见上一条。禁止改 `first_land_day`、禁止再调草莓 cap。
+
 ## 2026-08-26 Replay evaluator invalidation
 
 The frontier/oracle stage2 battery is retained as historical process evidence
