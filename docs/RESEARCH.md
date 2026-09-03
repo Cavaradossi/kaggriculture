@@ -405,6 +405,20 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **`forbidden_claims`（禁止写成别的结论）**：① 没打赢 yarn14 `55611330`；② 没打赢 tetsuya 或任何 leaderboard leader；③ **没**在本 file-agent harness 里证明 seat-1 塌到约 3000 的崩溃。
 - **结论与边界**：目标是**可恢复性 + 门禁合规**，不是线上分数超越。公开分因活跃漂移与冻结口径**无法与任何历史包排序**；同刻唯一可比 `55772526` 差 8.2 分 < 自身 8h 漂移 8.8 → 不可判定。要真比须再花槽位让两者同窗观测。
 
+### CARD-DEMAND-CONDITIONED-STRAWBERRY Condition the strawberry target on the day 9 town draw
+
+- **状态**：`PLAN_READY`，且是**唯一下一卡**（2026-09-03 组合评审裁定，用户批准）。必须**新建** `exp/win/demand-conditioned-strawberry` 分支，base 为最新 fetched `origin/main`。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：train gate → validation → sealed holdout → EVAL-01 → release/package/guard。
+- **动机（§3.7.1）**：按草莓日需求分带与新鲜 top-tier mean 95,583 对位后，**高需求局（≥31，n=14）我方 101,886 已超过 top 6.6%；低需求局（≤13，n=5）只有 44,543，落后 53.4%**。**全部差距集中在需求不利的局**，与 §3.6.1「抬中位数与下限，不抬上限」完全吻合。
+- **唯一行为变化**：把 staged 路径的草莓目标从常数 34 改为 **day 9 可见草莓商店数的函数**。**不**改其他作物 cap、土地/畜群逻辑、市场卖节奏、路由或调度。低信号分支释放的 tiles **留空不补种**（保持单一变量；"转给 WHEAT"属第二变量，需独立 prereg）。
+- **prereg**：`src/agent/experiments/prereg/demand_conditioned_strawberry.json`（commit `2368850`，**先于任何实现**）。参数：`decision_day=9`、`low_signal_max=1`、arm `control 34 / A 17 / B 8`、高信号一律 34；门禁 train seeds 0–7 → validation 8–15 → holdout 16–23。
+- **干预窗口已验证（开卡前提）**：草莓株数 day 6–10 全为 **0**，day 11=8、day 12=23、day 13=34。→ **day 9 决策可干预 100% 的草莓投入**，且 day 9 是预测力最强的点（r=0.798 > 终局 0.705）。**决策点与信息点重合。**
+- **信号来源**：`observation.town.unlocked_shops`，已由 `state_parser.py:331` 的 `unlocked_shops()` 暴露；吸收模型 `src/agent/ledger/absorption.py` 经独立复算验证正确。**当前生产对它的响应为零**——两个吸收感知消费者都被 `cohort_control` 把守，而该层为 `false`（`strategy.json:74`）。
+- **门禁**：`cluster_unit` = 一个 seed 合并双座位；`STRICTLY_BETTER` 仅当 Wilson 95% 下界 > 0.5、candidate 的 mean 与 min 均不低于匹配对照、且零 crash/非法动作。validation 只在 train 通过后读一次，holdout 只在 validation 通过后读一次，否则保持封印。
+- **结果报告要求**：**必须按 day 9 实际草莓商店数分层报告，只报 pooled 不可接受**——假设本身是条件化的，pooled 结果会掩盖信号。
+- **`forbidden_claims`（失败时禁止改写为别的结论）**：① 不得把"低信号子组改善"说成"整体策略变强"；② 不得把 pooled mean 下降重新解释为"部分成功"——那是 §3.7 边界 6「替代品更差」被证实，须报 `WORSE` 并关闭；③ 不得与任何**不同时期**观测的胜率比较（§3.8 对手池侵蚀，胜率是移动靶子）；④ 不得把本卡结果当成"商店抽取机制已被因果证明"——仅当预注册干预成功才构成干预证据。
+- **结论与边界**：机会规模见 §3.7.1 反事实（floor 67,210 → −8.4%、win 0.647；floor 75,000 → −5.5%、win 0.765），但那是**横截面上界且不含 §3.8 的对手侵蚀**，实际达成会更低。**这些数字定义机会，不是承诺。**
+
 ### CARD-ENGINE-1.32.7-MILESTONE Repository engine authority migration
 
 - **状态**：`DECIDED_ACCEPT_FOUNDATION`。分支 `exp/win/engine-1.32.7-milestone`，base `origin/main@88f6c84`。prereg `86b3855`，implementation `d604e93`；结构化决定见 `src/agent/experiments/results/engine_1_32_7_milestone/decision.json`。这是引擎升级 FOUNDATION，不是策略实验。
@@ -424,7 +438,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-ON-POLICY-RESIDUAL-DISTILL Production-supported residual student
 
-- **状态**：`PLAN_READY`，且是唯一下一卡。必须从里程碑后的最新 `origin/main` 新建分支，不能续做已决 CARD-002。
+- **状态**：`HELD`（**不再是唯一下一卡** —— 2026-09-03 组合评审改由 `CARD-DEMAND-CONDITIONED-STRAWBERRY` 承接）。按 `AGENTS.md` 第 119 行，下一张卡必须解决**当前**瓶颈且不得因连续性继承上一条 lane；§3.6/§3.7/§3.7.1 已把瓶颈定量为「外生城镇需求 + 生产零响应」，本卡（teacher 蒸馏提策略质量）不直接命中。恢复本卡需重新走组合评审。若日后重启，仍必须从最新 fetched `origin/main` 新建分支，不能续做已决 CARD-002。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：development state-support gate -> teacher/train -> validation -> sealed holdout -> EVAL-01 -> release/package/guard。
 - **唯一设计变化**：label state generator 从 teacher-best-only 改为 production roll-in + bounded on-policy/intervention mixture；feature、official-engine utility/rank/regret、projection/fallback、checkpoint v2 与 runner 冻结复用。
 - **解锁条件**：1.32.7 main milestone 已完成。先用未封存 development seeds 证明 state-support overlap、非 no-op action-change、fallback 和正向闭环信号，才允许请求长 teacher 的 workers。
