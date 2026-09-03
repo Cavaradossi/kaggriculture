@@ -50,6 +50,29 @@ HIRE_ORDERS_PER_TURN = 5
 # Last hour at which hiring is still worth the wage (hands are wiped nightly).
 HIRE_LAST_HOUR = 5
 
+
+def _append_buy_land(orders, state, plan, money, land_reserve, use_desired):
+    """Emit at most one affordable BUY_LAND. Mutates `orders`, returns cash."""
+    if len(orders) >= MAX_MARKET_ORDERS:
+        return money
+    unlocked = list(state.farm.get("unlocked_quadrants", ["NW"]))
+    target = int(plan.get("buy_land_target", plan.get("buy_land", 0)))
+    if use_desired:
+        desired = int(plan.get("land_desired_target", target))
+        if desired > target:
+            target = desired
+    land_buys = 0
+    while (land_buys < 1 and len(unlocked) < 1 + target
+           and (len(unlocked) - 1) < len(LAND_PRICES)):
+        price = LAND_PRICES[len(unlocked) - 1]
+        if money - price - land_reserve < 0:
+            break
+        orders.append(["BUY_LAND"])
+        money -= price
+        unlocked.append("X")
+        land_buys += 1
+    return money
+
 # A crop dies after 2 consecutive unwatered days (kaggriculture.py:770), so the
 # sustained farm size is bounded by how many tiles the actors can water: each
 # tile needs ~1 WATER per 2 days. With H actors that is ~2*H tiles. Buying more
@@ -683,27 +706,18 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
 
     # --- 2) BUYS (day-start setup only) ------------------------------------
     money = state.money() + projected_sale_cash
+    land_reserve = max(cash_reserve, WORKING_CAPITAL)
     if setup_land_hire:
         # 2a) Land: unlock NE->SW->SE progressively, as soon as affordable.
-        unlocked = list(state.farm.get("unlocked_quadrants", ["NW"]))
-        target = int(plan.get("buy_land_target", plan.get("buy_land", 0)))
-        # Land must also leave working capital behind: a quadrant that costs us
-        # the next morning's hands is a bad trade (25 idle tiles).
-        land_reserve = max(cash_reserve, WORKING_CAPITAL)
-        land_buys = 0
         # Keep each purchase as an observable stage transition. If a prior
         # milestone was missed, buying two quadrants in the same morning would
         # skip the cash/crew/herd re-check and collapse the option into a static
         # cap raise.
-        while (land_buys < 1 and len(unlocked) < 1 + target
-               and (len(unlocked) - 1) < len(LAND_PRICES)):
-            price = LAND_PRICES[len(unlocked) - 1]
-            if money - price - land_reserve < 0:
-                break
-            orders.append(["BUY_LAND"])
-            money -= price
-            unlocked.append("X")
-            land_buys += 1
+        money = _append_buy_land(orders, state, plan, money, land_reserve, False)
+    elif plan.get("intraday_buy_land") and hour > HIRE_LAST_HOUR:
+        # CARD-INTRADAY-BUY-LAND: same affordability loop after the hire packet.
+        # Calendar want uses land_desired_target; payment uses this-turn sales.
+        money = _append_buy_land(orders, state, plan, money, land_reserve, True)
     # 2b) Hands: re-hire every morning (they are wiped at day-end). The
     #     dominant PERF-GAP lever -- a 14-hand crew vs the old solo farmer.
     #     HIRE-QUEUE-001: emitted over hours 0..HIRE_LAST_HOUR rather than dumped
