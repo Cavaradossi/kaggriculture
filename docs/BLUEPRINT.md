@@ -100,6 +100,20 @@ observation
 
 - **交互层战略层（L2/L3/L4）的晋级纪律（对齐 MODELING §6.4）**：三个可选战略层默认 `false`。E6 曾以统计不显著的 8/8/8 结果临时上线，但线上 score 713.3 低于当时 incumbent 780.3，现已回退为 challenger/off。任何层从 `false` 翻成 `true`，必须在代表性对手库达到 `STRICTLY_BETTER`，不能再以 `INCONCLUSIVE` 晋级。
 
+### 3.1 生产旋钮：名义 vs 绑定
+
+代码 `strategy.DEFAULTS` 是 ONLINE 读坏 `strategy.json` 时的安全骨架（`staged_cap2=false`）。生产真源是 json 的 layers：当前仅 `staged_cap2` 与 `terminal_sweep` 为 true，路由为 `hungarian`。其余研究层保持 OFF 与原参数，不删模块，以便 `temporary_overrides` 和历史门禁对照仍能复现。
+
+名义整数不等于绑定约束。后续生产卡必须声明真正绑定的约束和对照（崩盘分层或当前前列），禁止再对 PASS 或「当时的自己」晋级产量 cap。yarn14 / melon12 若要对齐，必须在当前 main 树上重跑 EVAL-01，不得把另一包装上的 holdout 当作授权。
+
+- `first_land_day=6`：日历空转（6↔8 已是 null alias）。键留下给 override。公开局绑定的是 `_staged_land_target` 的 `reserve = LAND_CASH_RESERVE + WORKING_CAPITAL`（1000）加地价 1000，第二象限观测为第 8 天。不把该日历改成 8 来「消歧义」。早扩地是独立卡，要动 reserve 或前期现金路径。
+- `strawberry_pre_cap` / `strawberry_open_cap` / `strawberry_full_cap`：生产三键同为 34，不是 6→12→18 的 cohort 曲线。`cohort_control` 及吸收乘数 train 已 `REJECTED_TRAIN_GATE`，保持 false，键留下。
+- `wheat_full_cap=50` / `melon_early_cap=15`：P10 对当时生产自己的蒸馏，对照不是当前崩盘带。本卡不重搜、不改数。
+- `yarn_branch_animals=18`：yarn14 在另一包装上过门、公开未赢、未合入 main。本卡不改、不合入。
+- `expansion_hands=12` 与 `HANDS_PER_DAY=10`：注释里的局部度量与 staged 补丁打架，未对差抽取消融。本卡不改。
+- `spatial_cluster`：已被 PASS 门禁拒绝。`staged_params.get(..., False)` 缺键时不得打开。`max_paid_land=2` 是有证据的生产选择。`capital_payback` 等拒绝层保持 OFF。
+- `demand_conditioned_strawberry`：默认 false。控制臂 `low_signal_cap=34` 必须与层 OFF 字节级相同。
+
 ## 4. 目录结构
 
 本节是**磁盘实况的镜像**，不是愿景稿。新增/删除模块必须同步改这里、`tools/boundary_scan.py` 的 `LAYER` 表和下方层级表，三者任一不同步都算漂移。
@@ -161,6 +175,7 @@ tools/                       # 均不随包发布
   scripted_opponent_matrix.py # P2 closed-loop scripted opponent matrix runner（promotion gate）
   day_option_compiler.py     # P2 offline day-boundary option labels and feasibility transitions
   smoke720.py                # 720 回合冒烟
+  demand_conditioned_strawberry_gate.py  # day-9 shop-count strawberry cap paired gate
   run_episode.py             # 对手矩阵基准（pass/random/starter/自定义 + --seed）
   print_build_id.py          # 线下 BUILD_ID（取 Git SHA，供 SUBMISSIONS.md 记账）
 tests/

@@ -27,6 +27,7 @@
     "backlog_crew": false,
     "capital_payback": false,
     "animal_roi_guard": false,
+    "demand_conditioned_strawberry": false,
     "behavioral_search": false,
     "planner_behavior": false,
     "plan_cache": false,
@@ -249,6 +250,12 @@
       "min_roi": 1.0,
       "sellable_until_day": 28
     },
+    "demand_conditioned_strawberry": {
+      "decision_day": 9,
+      "low_signal_max": 1,
+      "low_signal_cap": 34,
+      "high_signal_cap": 34
+    },
     "behavioral_search": {
       "open_care": false,
       "open_care_day": 1,
@@ -284,5 +291,5 @@
       "products": ["MELON", "STRAWBERRY"]
     }
   },
-  "_note": "Research layers default OFF unless explicitly promoted. Production enables staged_cap2 and terminal_sweep; opening_book is explicitly OFF in the current production configuration. E6 is confidence-gated: when enabled, planner and market consumers receive the live OpponentTracker confidence, and missing confidence fails closed. Promotion requires the BLUEPRINT double gate (mean+min non-regression on the frozen replay pool), recorded under src/agent/experiments/results/d_track_gate.json. Current staged production parameters are wheat_full_cap=50, melon_early_cap=15, and yarn_branch_animals=18; strategy.py fallback defaults mirror these values. See MODELING §6.4 / BLUEPRINT §3 / AC-D."
+  "_note": "Two sources of truth, do not merge them. strategy.py DEFAULTS is the ONLINE fail-close skeleton when strategy.json is missing or invalid (staged_cap2 false, single-quadrant path). This file is production: staged_cap2 and terminal_sweep on, remaining research layers off including demand_conditioned_strawberry. Overlapping params.* values must match PARAM_DEFAULTS byte-for-byte. Current staged production parameters are wheat_full_cap=50, melon_early_cap=15, and yarn_branch_animals=18. See MODELING §6.4 / BLUEPRINT §3 / AC-D."
 }

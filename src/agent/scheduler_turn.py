@@ -205,6 +205,31 @@ def _planted_total(state):
     return sum(state.crop_count(c) for c in CROPS)
 
 
+def _free_plantable_count(state):
+    n = 0
+    tiles = state.farm.get("tiles", []) or []
+    for y in range(len(tiles)):
+        row = tiles[y]
+        if not isinstance(row, list):
+            continue
+        for x in range(len(row)):
+            if row[x] is None and state.is_unlocked(x, y) \
+                    and not state.is_shed_access(x, y):
+                n += 1
+    return n
+
+
+def _reservation_blocks_planting(state, plan, budget):
+    """True when planting another tile would consume a reserved-empty slot."""
+    reserved = int(plan.get("reserved_empty") or 0)
+    if reserved <= 0:
+        return False
+    on_board = _planted_total(state)
+    new_plants = max(0, int(budget.get("total", 0)) - on_board)
+    remaining_free = _free_plantable_count(state) - new_plants
+    return remaining_free <= reserved
+
+
 def _plant_budget(state):
     """Mutable per-turn tally of planted tiles and seeds on hand.
 
@@ -262,6 +287,8 @@ def _crop_to_plant(state, plan, budget=None):
     max_planted = plan.get("max_planted")
     if max_planted is not None and budget["total"] >= max_planted:
         return None     # crew is already at its watering limit
+    if _reservation_blocks_planting(state, plan, budget):
+        return None
     priority = _CROP_PLANT_PRIORITY
     if plan.get("staged_cap2") and int(plan.get("buy_land_target", 1)) > 1:
         priority = plan.get("plant_priority") or priority
@@ -306,6 +333,8 @@ def _under_planted_capacity(state, plan, budget=None):
     caps = plan.get("plant_caps", {})
     max_planted = plan.get("max_planted")
     if max_planted is not None and budget["total"] >= max_planted:
+        return False
+    if _reservation_blocks_planting(state, plan, budget):
         return False
     for c, cap in caps.items():
         if budget["per_crop"].get(c, 0) < cap and budget["seeds"].get(c, 0) > 0:

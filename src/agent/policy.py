@@ -65,8 +65,8 @@ def reset_sessions():
     """Test hook: forget every seat's belief/degrade/plan state."""
     _SESSIONS.clear()
     try:
-        from src.agent.planner_day import reset_q56_feature_log
-        reset_q56_feature_log()
+        from src.agent.planner_day import reset_planner_episode_state
+        reset_planner_episode_state()
     except Exception:
         pass
 
@@ -82,6 +82,11 @@ def _session_for(player, turn):
     if s is None or turn is None or turn <= 0 or turn <= s.turn:
         s = _Session(-1 if turn is None else int(turn))
         _SESSIONS[player] = s
+        try:
+            from src.agent.planner_day import reset_planner_episode_state
+            reset_planner_episode_state()
+        except Exception:
+            pass
     else:
         s.turn = int(turn)
     return s

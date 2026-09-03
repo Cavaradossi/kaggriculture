@@ -33,11 +33,11 @@
 | 路线 | Problem ID | 当前最好证据 | 已排除的具体实现 | 当前状态 | 下一问题 |
 |---|---|---|---|---|---|
 | 机制与账本 | `MECH-01` | 1.32.7 source/wheel、hinge 价格真源、capability 与差分测试已由 main 里程碑固化 | 旧 1.32.4 town 阶跃、错误 SELL/BUY 假设、跨版本复用 1.32.6 utility | `READY` | 后续机制结论绑定 1.32.7 hash；升级时重新审计差分 |
-| 生产与资本 | `ECON-01` | staged 三象限、mixed herd、terminal sweep 构成当前启发式基线 | Q48 coarse posture、Windows capital beam v1/v2、P2/P2B 玩具账本 executor | `OPEN` | 需要 engine-aligned、能维持活农场且显示 oracle gap 的资本模型 |
+| 生产与资本 | `ECON-01` | staged 三象限、mixed herd、terminal sweep 构成当前启发式基线 | Q48 coarse posture、Windows capital beam v1/v2、P2/P2B 玩具账本 executor；**day-9 草莓 cap 17/8 且留空不补种**（train `WORSE`） | `OPEN` | 需求条件化家族仍开放，但本卡 unique_change 已关；下一张须新分支+新 prereg |
 | 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设。TOP10 近窗同时存在「不砸肥」与「肥 1800–2900」两盆，说明共享市场仍可能有价值，但当前瓶颈是我方达不到那些产能/现金路径 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现；用 TOP10 切片「关闭市场线」 | `OPEN / PORTFOLIO_FROZEN` | 教师能在引擎里达到 dump 规模库存或证明该规模无 oracle gap 之前，不新开 MARKET/OPP 卡 |
 | 路径与调度 | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010 | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN` | 建立含障碍、rank、资源、deadline 的 engine-aligned 小任务图 oracle |
 | 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator；把线上 1s/6.5GiB 当作教师停止条件 | `OPEN / HIGHEST` | `unbounded-offline` 计划编译器 + 引擎反事实，目标打赢公开高分层的可执行对照；高分层只做 Observe 网格 |
-| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher/ranking、observable features、table/CART、projection/fallback 与并行 runner 可复用 | replay 动作模仿、day-only/no-op student、best-plan-prefix 状态支持不足、**把高分层当教师** | `PLAN_READY` | 从里程碑后的 origin/main 新建 production/on-policy residual 卡 |
+| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher/ranking、observable features、table/CART、projection/fallback 与并行 runner 可复用 | replay 动作模仿、day-only/no-op student、best-plan-prefix 状态支持不足、**把高分层当教师** | `HELD` | 草莓卡已决且失败；蒸馏仍须组合评审，不得自动变 `PLAN_READY` |
 | 评测外部有效性 | `EVAL-01` | 双座位 cluster、Wilson、CVaR、封印 holdout；`55604954` 全窗口 19W/18L 显示败局主要是对手 SELL/现金更强，我方板面几乎相同 | 8 场 dump 便利样本、只留败局、弱锚点饱和、短期 public score、用 land2 day-6 签名冒充榜首 oracle | `OPEN / CROSS-CUTTING` | 高分层是剪枝/状态网格，不是蒸馏标签；不得用混合场 19/18 当强手层 Wilson |
 
 **2026-09-02 优先级修正（见 §3.6 / §3.7）**：`55931105` 的 34 场公开局显示 win_rate 仅 0.529、CV 34.7%，而我方单局 max 135,177 高于**当时**榜首 114,753、mean 仅差 14.1%。即**产量不是瓶颈，尾部崩溃才是**。§3.7 进一步把机制定位为**外生城镇商店抽取决定的商品日需求 + 生产零响应**，且该条件**可观测、可预测、对手适应度更低**。
@@ -45,6 +45,8 @@
 > ⚠ 上段中"榜首 114,753 / mean 差 14.1%"取自 `2026-08-13` 快照，**STALE:20d**（见 §1 换血警报）。**不依赖该快照的部分**仍然成立：win_rate 0.529、CV 34.7%、10/34 局收益低于 67,210 刻度、以及 §3.7 的全部机制链条（需求→库存→价格→收入，每步已独立验证）。
 
 **因此下一张 `PRODUCTION_CANDIDATE` 应定位为「需求条件化的生产承诺」，而非产量提升或长周期教师搜索。**
+
+> **2026-09-03 第一张需求条件化卡已决。** `CARD-DEMAND-CONDITIONED-STRAWBERRY` train 双臂均为 `WORSE`：低信号（day-9 草莓店=1，5 cluster）全负，pooled mean 下降（A −9828 / B −19546）。高信号局与生产逐局打平（层在 ≥2 家店时为恒等）。终局 WEED 低于对照，不是杂草污染。§3.7 边界 6（留空减配、替代品更差）在该 unique_change 上被证实。validation / holdout 未读。生产 json 未改。当前**没有** `PLAN_READY` 下一卡：改种小麦或动土地现金闸都是另一张卡，须新分支与新 prereg，不得在本卡上改阈值。
 
 > **2026-09-02 补数据后的目标重定义（见 §3.6.1）**：新鲜 top-tier 对照显示我方
 > **max 135,177 ≈ top 137,135**，而 **median 84,940 vs 97,258（−12.7%）**、**min 18,455 vs 47,160**。
@@ -55,7 +57,7 @@
 
 | 路径 | 预估周期 | 依赖长 worker | 是否直接命中已定量瓶颈 | 排队建议 |
 |---|---|---:|---|---|
-| **需求条件化生产承诺**（§3.7） | 短（天级） | 否 | **是**——直接消除 0 胜 9 负的需求不利局 | **先做** |
+| **需求条件化生产承诺**（§3.7） | 短（天级） | 否 | 瓶颈仍在；**留空减草莓**这张卡已 `REJECTED_TRAIN_GATE` | 关臂；下一干预须新卡 |
 | `VALUE-01` / `CARD-ON-POLICY-RESIDUAL-DISTILL` | **24–48 h**（历史经验） | **是** | 否——目标是产量/策略上限，而上限已被证明非瓶颈 | 与上一行并行起 worker，但不阻塞 |
 | 继续推产量上限 | 中 | 视实现 | 否——我方上限已超过（当时）榜首 | 降优先 |
 
@@ -272,16 +274,16 @@ price(inv) = base ± amp * f(|inv − I0|)，I0 = 10000，amp = target * base / 
 
 **可操作窗口存在**：草莓承诺发生在 day 10→14（0 → 23 → 34 封顶），而 day 9/12 的商店抽取正好在其之前。**决策点与信息点重合。**
 
-**对路线的含义**：§3.6 说"尾部崩溃是瓶颈、需条件化保守回退"。§3.7 把"条件"具体化为**城镇商店抽取决定的商品日需求**，并证明该条件**可观测、可预测、且对手适应度更低**。下一张 `PRODUCTION_CANDIDATE` 应定位为**需求条件化的生产承诺**（低需求商品减配、高需求商品加配），而非产量提升，也非无条件的保守回退。
+**对路线的含义**：§3.6 说"尾部崩溃是瓶颈、需条件化保守回退"。§3.7 把"条件"具体化为**城镇商店抽取决定的商品日需求**，并证明该条件**可观测、可预测、且对手适应度更低**。下一张 `PRODUCTION_CANDIDATE` 应定位为**需求条件化的生产承诺**（低需求商品减配、高需求商品加配），而非产量提升，也非无条件的保守回退。2026-09-03：第一张卡（减草莓且留空）train 失败，关闭的是该实现，不是整条家族。
 
 **自批判与边界（必读，不得跳过）**：
 
-1. **这是观察性归因，不是干预实验。** 商店抽取是外生的，机制链条（需求→库存→价格→收入）每一步都已独立验证，但"减产草莓"的**收益上界未知**。
+1. **这是观察性归因，不是干预实验。** 商店抽取是外生的，机制链条（需求→库存→价格→收入）每一步都已独立验证，但"减产草莓"的**收益上界未知**。2026-09-03 已对「留空减配」测过：train 收益为负，该 unique_change 的上界不是正的。
 2. **r² = 0.50 是"被该变量线性解释的方差比例"，不是"消除它就能减少 50% 方差"。** 后者需要干预实验。
 3. **分带样本量小**：day 12 草莓商店 ≤1 仅 n=9，≥2 为 n=25。虽然 Wilson 区间不重叠，但 n=9 仍是小样本。
 4. **在同一批 34 局上既发现又评估，无留出集。** 验证必须是 preregistered 干预实验。
 5. **不对称性可能不稳定**：`r(对手) = 0.359` 来自当前对手池快照。赛事后期对手更强，可能本身就更适应抽取，我们的不对称优势可能消失。
-6. **替代品可能更差**：低草莓需求局，MELON 需求恒为 1（无商店消耗）、WOOL 需求不稳定。**减配草莓未必改善**——这是最需要实验否证的假设。
+6. **替代品可能更差**：低草莓需求局，MELON 需求恒为 1（无商店消耗）、WOOL 需求不稳定。**减配草莓未必改善**。2026-09-03：`CARD-DEMAND-CONDITIONED-STRAWBERRY` 已用预注册干预检验「day-9 ≤1 家草莓店则把 cap 从 34 降到 17 或 8、释放格留空」——双臂 train `WORSE`，低信号 5/5 负，pooled mean 下降。该 unique_change 关闭。不得改口去种小麦或改阈值；那是另一张卡。
 7. **种子混淆未完全排除**：商店抽取来自环境 RNG，同一 seed 也决定其他外生事件。定价公式的逐点复算排除了价格侧的隐藏状态，但不能排除其他 seed 相关因素对残差的贡献。
 8. **在机制诊断之外未改动任何生产参数。** 本轮新增文件全部位于 `tools/` 与 `replay_catalog/references/`。
 
@@ -407,17 +409,22 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-DEMAND-CONDITIONED-STRAWBERRY Condition the strawberry target on the day 9 town draw
 
-- **状态**：`PLAN_READY`，且是**唯一下一卡**（2026-09-03 组合评审裁定，用户批准）。必须**新建** `exp/win/demand-conditioned-strawberry` 分支，base 为最新 fetched `origin/main`。
-- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：train gate → validation → sealed holdout → EVAL-01 → release/package/guard。
+- **状态**：`DECIDED_REJECT_TRAIN_GATE`（2026-09-03）。分支 `exp/win/demand-conditioned-strawberry`。prereg `2368850`。生产 json 未改，未上传，validation/holdout 未读。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：`BLOCKED: train gate failed`。
 - **动机（§3.7.1）**：按草莓日需求分带与新鲜 top-tier mean 95,583 对位后，**高需求局（≥31，n=14）我方 101,886 已超过 top 6.6%；低需求局（≤13，n=5）只有 44,543，落后 53.4%**。**全部差距集中在需求不利的局**，与 §3.6.1「抬中位数与下限，不抬上限」完全吻合。
 - **唯一行为变化**：把 staged 路径的草莓目标从常数 34 改为 **day 9 可见草莓商店数的函数**。**不**改其他作物 cap、土地/畜群逻辑、市场卖节奏、路由或调度。低信号分支释放的 tiles **留空不补种**（保持单一变量；"转给 WHEAT"属第二变量，需独立 prereg）。
 - **prereg**：`src/agent/experiments/prereg/demand_conditioned_strawberry.json`（commit `2368850`，**先于任何实现**）。参数：`decision_day=9`、`low_signal_max=1`、arm `control 34 / A 17 / B 8`、高信号一律 34；门禁 train seeds 0–7 → validation 8–15 → holdout 16–23。
-- **干预窗口已验证（开卡前提）**：草莓株数 day 6–10 全为 **0**，day 11=8、day 12=23、day 13=34。→ **day 9 决策可干预 100% 的草莓投入**，且 day 9 是预测力最强的点（r=0.798 > 终局 0.705）。**决策点与信息点重合。**
-- **信号来源**：`observation.town.unlocked_shops`，已由 `state_parser.py:331` 的 `unlocked_shops()` 暴露；吸收模型 `src/agent/ledger/absorption.py` 经独立复算验证正确。**当前生产对它的响应为零**——两个吸收感知消费者都被 `cohort_control` 把守，而该层为 `false`（`strategy.json:74`）。
-- **门禁**：`cluster_unit` = 一个 seed 合并双座位；`STRICTLY_BETTER` 仅当 Wilson 95% 下界 > 0.5、candidate 的 mean 与 min 均不低于匹配对照、且零 crash/非法动作。validation 只在 train 通过后读一次，holdout 只在 validation 通过后读一次，否则保持封印。
-- **结果报告要求**：**必须按 day 9 实际草莓商店数分层报告，只报 pooled 不可接受**——假设本身是条件化的，pooled 结果会掩盖信号。
-- **`forbidden_claims`（失败时禁止改写为别的结论）**：① 不得把"低信号子组改善"说成"整体策略变强"；② 不得把 pooled mean 下降重新解释为"部分成功"——那是 §3.7 边界 6「替代品更差」被证实，须报 `WORSE` 并关闭；③ 不得与任何**不同时期**观测的胜率比较（§3.8 对手池侵蚀，胜率是移动靶子）；④ 不得把本卡结果当成"商店抽取机制已被因果证明"——仅当预注册干预成功才构成干预证据。
-- **结论与边界**：机会规模见 §3.7.1 反事实（floor 67,210 → −8.4%、win 0.647；floor 75,000 → −5.5%、win 0.765），但那是**横截面上界且不含 §3.8 的对手侵蚀**，实际达成会更低。**这些数字定义机会，不是承诺。**
+- **实现**：独立层 `demand_conditioned_strawberry` 默认 false；信号是 `unlocked_shops` 前缀多重集里产品含 STRAWBERRY 的实例数（由 `SHOPS` 推导，不用 `set()`）。`reserved_empty` 写入 plan，买种与种植都扣这块预算。卫生改动保持生产 seed-0 指纹 **151593**。
+- **train 证据**（对照 = 层 OFF 的当前生产；双座位 cluster；工具 `tools/demand_conditioned_strawberry_gate.py`）：
+  - 摘要：`src/agent/experiments/results/demand_conditioned_strawberry.json`
+  - A cap=17：`demand_conditioned_strawberry_arm_a_train.json` — 0W/3D/5L，Wilson [0.045, 0.533]，mean 88062 vs 97890（**−9828**），min 48415 vs 60912，0 crash。
+  - B cap=8：`demand_conditioned_strawberry_arm_b_train.json` — 0W/3D/5L，Wilson [0.045, 0.533]，mean 80359 vs 99905（**−19546**），min 36518 vs 67248，0 crash。
+  - **分层（day-9 草莓店实例数）**：0 家本 train 未出现；**1 家（seeds 0/1/3/6/7，n=5）A 0-5 margin −15725，B 0-5 margin −31273**；2 家（seeds 4/5）与 3 家（seed 2）对生产 **margin 0（逐局打平）**。
+  - 终局 WEED：A 8.25 vs 对照 17.25；B 8.06 vs 16.81。**不是杂草升高污染**；损失来自少种草莓。
+- **决策**：两臂都关。不得改阈值/切分/种子，不得把 pooled 变差说成部分成功，不得事后改口去种小麦。观察性商店分带**没有**被本干预证实为因果杠杆。
+- **`forbidden_claims`**：① 不得把"低信号子组改善"说成"整体策略变强"（本卡低信号子组也更差）；② 不得把 pooled mean 下降重新解释为"部分成功"——那是 §3.7 边界 6「替代品更差」被证实，须报 `WORSE` 并关闭；③ 不得与任何**不同时期**观测的胜率比较；④ 不得把本卡结果当成"商店抽取机制已被因果证明"。
+- **下一卡**：本分支停止。当前**没有** `PLAN_READY` 卡。改种小麦、动 `LAND_CASH_RESERVE`、或其它需求条件化承诺都需要新分支和新 prereg；蒸馏卡保持 `HELD`。
+- **结论与边界**：§3.7.1 的横截面机会数字仍然只是观察上界。本卡检验的是「看见低草莓店就少种草莓并留空」，不是「需求条件化」这个家族。
 
 ### CARD-ENGINE-1.32.7-MILESTONE Repository engine authority migration
 

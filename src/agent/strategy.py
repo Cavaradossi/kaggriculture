@@ -7,9 +7,10 @@ opponent-flow consumer, tournament meta-control) that have passed the BLUEPRINT
 double gate (mean + min non-regression on the frozen replay pool).
 
 Promotion discipline (BLUEPRINT §3 / AC-D):
-  * Research layers default to ``false``. The promoted staged-cap2 path is an
-    explicit production setting; the opening book is independently controlled;
-    new experimental
+  * Research layers default to ``false``. That DEFAULTS map is the ONLINE
+    fail-close skeleton if strategy.json is unreadable; it is not the
+    production configuration. Production layers live in params/strategy.json
+    (currently staged_cap2 and terminal_sweep). New experimental
     layers must not be enabled by default.
   * A layer may be flipped on only after the paired replay-pool gate shows no
     mean AND no min regression against every pool opponent. The evidence lives
@@ -58,6 +59,12 @@ L_RESOURCE_ORACLE = "resource_oracle"  # legacy Q48 static coarse-posture surrog
 L_BACKLOG_CREW = "backlog_crew"        # macro: raise crew target when same-day maintenance backlog exceeds capacity
 L_CAPITAL_PAYBACK = "capital_payback"  # macro: stop late animal capex with too little payback runway
 L_ANIMAL_ROI_GUARD = "animal_roi_guard"  # macro: species-specific remaining-runway ROI gate
+# Day-9 town-shop-draw conditioned strawberry target.
+# Prereg: src/agent/experiments/prereg/demand_conditioned_strawberry.json.
+# Default OFF. Layer OFF, and layer ON at low_signal_cap=34, must stay
+# byte-identical to production. Shop types are derived from constants.SHOPS;
+# do not keep a parallel name list here.
+L_DEMAND_CONDITIONED_STRAWBERRY = "demand_conditioned_strawberry"
 # P0 (2026-08-13): mechanism-constrained-imitation knobs for the three
 # graph-mined behavioral axes (policy_graph_self.json divergences). Each axis is
 # OFF by default; only an offline search (Cursor P1) may flip them via
@@ -93,6 +100,7 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_OPTION_CONSUMER_V3, L_OPTION_CONSUMER_Q56,
               L_HERD_FEED_ORACLE, L_RESOURCE_ORACLE,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
+              L_DEMAND_CONDITIONED_STRAWBERRY,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE,
               L_INVENTORY_CONTROL, L_MISSION_STICK, L_DAY_CASH_DP,
               L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE)
@@ -124,6 +132,7 @@ DEFAULTS = {
     L_BACKLOG_CREW: False,
     L_CAPITAL_PAYBACK: False,
     L_ANIMAL_ROI_GUARD: False,
+    L_DEMAND_CONDITIONED_STRAWBERRY: False,
     L_BEHAVIORAL_SEARCH: False,
     L_PLANNER_BEHAVIOR: False,
     L_PLAN_CACHE: False,
@@ -202,6 +211,14 @@ PARAM_DEFAULTS = {
         "maintenance_fallback_min_day": 8,
         "maintenance_fallback_backlog_ratio": 1.5,
         "maintenance_fallback_cash_floor": 1000,
+    },
+    L_DEMAND_CONDITIONED_STRAWBERRY: {
+        "decision_day": 9,
+        "low_signal_max": 1,
+        # Control value equals the production strawberry cap. Experiment arms
+        # override only through temporary_overrides; 34 must remain a no-op.
+        "low_signal_cap": 34,
+        "high_signal_cap": 34,
     },
     L_SPATIAL_CLUSTER: {},
     L_TERMINAL_CREW: {"hands": 4},

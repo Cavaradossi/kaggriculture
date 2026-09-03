@@ -755,6 +755,9 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
             if max_planted is not None:
                 planted = sum(state.crop_count(c) for c in CROPS)
                 free_tiles = min(free_tiles, max(0, int(max_planted) - planted))
+            reserved_empty = int(plan.get("reserved_empty") or 0)
+            if reserved_empty > 0:
+                free_tiles = max(0, free_tiles - reserved_empty)
             alloc = _allocate_seeds(
                 state, plan.get("plant_caps", {}), free_tiles,
                 money - cash_reserve, priority=plan.get("seed_priority"),

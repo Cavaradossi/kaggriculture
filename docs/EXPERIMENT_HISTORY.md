@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-09-03 DEMAND-CONDITIONED-STRAWBERRY-001 rejected at train
+
+- 假设：day 9 可见草莓商店实例数 ≤1 时把草莓 cap 从 34 降到 17 或 8，释放格留空，能抬低信号局下限且不伤高信号局。
+- 实现：`exp/win/demand-conditioned-strawberry`；层 `demand_conditioned_strawberry` 默认 OFF；臂只经 `temporary_overrides`。卫生保持 seed-0 指纹 151593。
+- 结果：train seeds 0–7 双座位。A 0W/3D/5L mean −9828；B 0W/3D/5L mean −19546。分层：1 家店 5 cluster 全负；≥2 家与生产打平。WEED 低于对照。validation/holdout 未读。
+- 决策：`REJECTED_TRAIN_GATE`。两臂关闭。不改生产 json，不上传，不改种小麦，不改阈值。
+
 ## 2026-08-26 Replay evaluator invalidation
 
 The frontier/oracle stage2 battery is retained as historical process evidence

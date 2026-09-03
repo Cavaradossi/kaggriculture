@@ -3,7 +3,7 @@ from src.agent.constants import (
     L1_CROP_CAPS, CROPS, STARTING_MONEY, LAND_PRICES, TILES_PER_QUADRANT,
     HANDS_PER_DAY, TILES_PER_ACTOR, WORKING_CAPITAL, hire_cost,
     _CROP_PLANT_PRIORITY, is_production_day, PRODUCTS, ANIMAL_COST,
-    SHED_CAPACITY,
+    SHED_CAPACITY, SHOPS,
 )
 from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
@@ -11,7 +11,7 @@ from src.agent.archetypes import FERTILIZER_BOOTSTRAP
 from src.agent import e6_consumer  # L3 opponent-flow consumer (takeover D-track)
 from src.agent import meta_controller  # L4 tournament meta-control (takeover D-track)
 from src.agent import strategy as _strategy  # feature flags (E5-OPTION-002 staged_cap2)
-from src.agent.ledger.absorption import daily_absorption
+from src.agent.ledger.absorption import daily_absorption, unlocked_instance_count
 
 # Products we liquidate, highest unit value first. Order matters: market orders
 # are truncated to MAX_MARKET_ORDERS per turn (INV-002), so the valuable goods
@@ -215,26 +215,24 @@ def _live_land_target(state, seed_cost, want, bootstrap):
 
 
 def _staged_land_target(state, params=None):
-    """E5-OPTION-002 staged cap2 bundle: land target from a day/cash schedule.
+    """Paid-land target from the staged day/cash/herd schedule.
 
-    Replaces the frozen ledger ``want`` (which pins us at 1 extra quadrant and
-    is why we sit on 13-14k cash on day 11 without expanding). Mirrors the live
-    Top-10 main path observed in ``live-gap-cap2-review.json``:
+    Production json enables ``staged_cap2``, so this *is* the live land
+    target. ``strategy.DEFAULTS`` keeps the layer false as the ONLINE
+    fail-close skeleton; do not read this docstring as "the path is dead".
 
-        CREW_4+HERD_5 -> CROPS_20+LAND_2 -> HERD_10
-        -> ...+LAND_3 -> CROPS_60 -> LIQUIDATE
-        (LAND_2 median day 6, LAND_3 median day 10)
+    ``first_land_day`` (default 6) is a calendar floor, not the observed
+    purchase day. The binding constraint in public games is cash: this
+    function requires ``reserve = LAND_CASH_RESERVE + WORKING_CAPITAL``
+    (1000) *plus* the first paid-land price (1000), so the second quadrant
+    is bought on day 8 when cash finally clears ~2000. Changing
+    ``first_land_day`` between 6 and 8 is a documented null alias; do not
+    retune that integer as if it moved land. A later card that wants earlier
+    land must change the reserve or the early-game cash path.
 
-    Returns the TOTAL number of paid quadrants to own. The replay milestones
-    count total unlocked quadrants, so LAND_2/day6 means the FIRST paid land
-    and LAND_3/day10 means the SECOND; confusing those counters previously
-    advanced the whole option by one stage. Cash or herd shortfalls preserve
-    the currently-owned target, which is the runtime fallback.
-
-    This is intentionally NOT "just raise the land cap": the schedule is joint
-    with the day gate, the cash reserve, the (already land-scaled) crop caps,
-    the D5 plant_priority wiring, and the cap1 fallback. The win-rate gate
-    decides promotion; until then the flag is OFF and this code path is dead.
+    Replay counters count total unlocked quadrants, so LAND_2 means the
+    first paid land. Returns the total number of paid quadrants to own.
+    Cash or herd shortfalls preserve the currently-owned target.
     """
     params = params or _strategy.params(_strategy.L_STAGED_CAP2)
     day = int(state.day)
@@ -320,6 +318,23 @@ Q56_FEATURE_LOG = []       # LOCAL_DEV distillation samples; never consumed ONLI
 def reset_q56_feature_log():
     global Q56_FEATURE_LOG
     Q56_FEATURE_LOG = []
+
+
+def reset_v3_price_hist():
+    """Drop module-level v3/q56 price history. Call on episode boundaries.
+
+    These globals are only written when option_consumer_v3/q56 are ON, but
+    they are not keyed by seat. Clearing them on session reset prevents
+    in-process eval from leaking slope across episodes.
+    """
+    global _V3_PRICE_HIST, _V3_LAST_RECORDED_DAY
+    _V3_PRICE_HIST = {}
+    _V3_LAST_RECORDED_DAY = None
+
+
+def reset_planner_episode_state():
+    reset_q56_feature_log()
+    reset_v3_price_hist()
 
 
 def _v3_record_prices(crops, prices, day):
@@ -410,6 +425,51 @@ def _cohort_commitment_allowed(state, crop, opp_intervals, params):
         params.get("cohort_opponent_dump_threshold", 8)
     )
     return not ((soft or dumping) and exposure >= clearable)
+
+
+PRODUCTION_STRAWBERRY_CAP = 34
+
+
+def strawberry_shop_instance_count(unlocked_shops, decision_day=9):
+    """Count strawberry-consuming shop INSTANCES in the day-N freeze prefix.
+
+    ``unlocked_shops`` is a multiset: two ICE_CREAM_SHOP rows count as 2.
+    Later-day unlocks are ignored by keeping only
+    ``unlocked_instance_count(decision_day)`` leading entries.
+    """
+    n_keep = unlocked_instance_count(int(decision_day))
+    prefix = list(unlocked_shops or [])[:n_keep]
+    return sum(1 for shop in prefix if "STRAWBERRY" in SHOPS.get(shop, []))
+
+
+def _apply_demand_conditioned_strawberry(state, plant_caps, reference_cap):
+    """Maybe cut the strawberry cap; return (caps, reserved_empty tiles).
+
+    Pure function of observation shops + current day + layer params. No
+    module globals. Layer OFF or a control cap of 34 leaves reserved_empty=0.
+    """
+    if not _strategy.is_enabled(_strategy.L_DEMAND_CONDITIONED_STRAWBERRY):
+        return plant_caps, 0
+    params = _strategy.params(_strategy.L_DEMAND_CONDITIONED_STRAWBERRY)
+    try:
+        decision_day = int(params.get("decision_day", 9))
+        low_signal_max = int(params.get("low_signal_max", 1))
+        low_signal_cap = int(params.get("low_signal_cap", 34))
+        high_signal_cap = int(params.get("high_signal_cap", 34))
+        reference_cap = int(reference_cap)
+    except (TypeError, ValueError):
+        return plant_caps, 0
+    if int(state.day) < decision_day:
+        return plant_caps, 0
+    n = strawberry_shop_instance_count(state.unlocked_shops(), decision_day)
+    cap = low_signal_cap if n <= low_signal_max else high_signal_cap
+    adjusted = dict(plant_caps)
+    applied = min(int(adjusted.get("STRAWBERRY", 0)), cap)
+    adjusted["STRAWBERRY"] = applied
+    reserved = 0
+    if n <= low_signal_max:
+        reserved = max(0, reference_cap - applied)
+    return adjusted, reserved
 
 
 def _animal_target(day):
@@ -1505,17 +1565,20 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
     if staged:
         unlocked = len(state.farm.get("unlocked_quadrants", ["NW"]))
         second_day = int(staged_params.get("second_land_day", 10))
+        # Production pins all three strawberry keys at 34; the 6/12/18
+        # values were an E5 cohort ramp that is not in effect. Fallback
+        # must match PARAM_DEFAULTS so a missing json key cannot revive it.
         if unlocked < 3:
             plant_caps["STRAWBERRY"] = int(
-                staged_params.get("strawberry_pre_cap", 6)
+                staged_params.get("strawberry_pre_cap", 34)
             )
         elif state.day <= second_day:
             plant_caps["STRAWBERRY"] = int(
-                staged_params.get("strawberry_open_cap", 12)
+                staged_params.get("strawberry_open_cap", 34)
             )
         else:
             plant_caps["STRAWBERRY"] = int(
-                staged_params.get("strawberry_full_cap", 18)
+                staged_params.get("strawberry_full_cap", 34)
             )
         if (staged_params.get("cohort_control", False)
                 and not _cohort_commitment_allowed(
@@ -1657,6 +1720,13 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         crop = pressure_exec_macro["product"]
         plant_caps = dict(plant_caps)
         plant_caps[crop] = min(int(plant_caps.get(crop, 0)), state.crop_count(crop))
+    strawberry_reference = int(
+        staged_params.get("strawberry_full_cap", PRODUCTION_STRAWBERRY_CAP)
+        if staged else PRODUCTION_STRAWBERRY_CAP
+    )
+    plant_caps, reserved_empty = _apply_demand_conditioned_strawberry(
+        state, plant_caps, strawberry_reference
+    )
     plan = {
         "plant_caps": plant_caps,
         "plant_priority": plant_priority,
@@ -1665,13 +1735,14 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         # has to water them. Land and seed caps say what we MAY plant; this
         # says what we can actually keep alive.
         "max_planted": TILES_PER_ACTOR * (1 + hire_count),
+        "reserved_empty": int(reserved_empty),
         "sell_products": list(SELL_PRODUCTS),
         "buy_land": buy_land,
         "buy_land_target": buy_land_target,
         "staged_cap2": staged,
         "spatial_cluster": bool(
             _strategy.is_enabled(_strategy.L_SPATIAL_CLUSTER)
-            or (staged and staged_params.get("spatial_cluster", True))
+            or (staged and staged_params.get("spatial_cluster", False))
         ),
         "plant_quadrants": {
             "STRAWBERRY": ["SW", "NE", "NW"],
