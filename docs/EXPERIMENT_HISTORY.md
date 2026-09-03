@@ -1,5 +1,13 @@
 # Kaggriculture Experiment History
 
+## 2026-09-03 INTRADAY-BUY-LAND-001 train inconclusive
+
+- 假设：把 `BUY_LAND` 从 hour 0 雇工包挪到 `hour > HIRE_LAST_HOUR`，用日历 `land_desired_target` 加本回合投影销售付款，land2 8→7 且不在早上抛羊毛。
+- 正式 train：seeds 0–7 双座位 vs production，6W/2L，Wilson `[0.409, 0.929]`，mean 92200 ≥ 对照 88777，min 34383 ≥ 对照 33969，0 crash，`INCONCLUSIVE`。败簇 seed 5（座位分裂，P1 −7167）与 seed 6（双败）。
+- 机制：16/16 局 land2 day 7 hour 7（对照 day 8 hour 1）；hour-0 `SELL WOOL` 为 0。不是 MECHANISM_MISS。
+- 分层（局级，day-9 草莓店实例）：0 店 1W/0L；1 店 4W/3L；2 店 7W/1L。yarn 世界混合（seed 2 双赢、seed 6 双败），不是草莓店定律。
+- 决策：`DECIDED_REJECT_TRAIN_GATE`。生产层保持 OFF。不读 val/holdout。禁止再调 hour 阈值或打开羊毛层。本分支停止。不自动写下一张 `PLAN_READY`。
+
 ## 2026-09-03 LAND-FUNDING-WOOL-SELL-001 train inconclusive
 
 - 假设：hour 0 只卖肥料，导致 day 7 棚里的羊毛不能当场付地款。层 ON 时按日/畜群 `land_desired_target` 卖羊毛并用 `projected_sale_cash` 买地。
