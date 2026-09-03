@@ -11,7 +11,7 @@
     "EVAL-01 / release set / package / submission_guard"
   ],
   "hypothesis": "Our 34 public 55931105 seats buy the first paid land on day 8 hour 1. At day 7 hour 0 the median wallet is 364 but the shed already holds ~9.1 wool (median shed mark-to-market 3626). market_planner restricts hour-0 sale_items to FERTILIZER, so projected_sale_cash never sees the wool and BUY_LAND waits until the next morning. Adding WOOL to that hour-0 prefix only when buy_land_target is cash-blocked will buy land on day 7 hour 0. This does not copy top-tier day 5/6 intra-day buys: day 6 hour 0 still has no wool (peak cash 768, 0/34 >= 1000).",
-  "unique_change": "Candidate only: enable the default-OFF land_funding_sell layer through an offline temporary override. When the layer is ON, hour 0 may SELL WOOL in addition to FERTILIZER if and only if buy_land_target exceeds currently owned paid land and overnight cash cannot cover LAND_PRICES[owned]+reserve. first_land_day, cash reserve, crop caps, herd schedule, global sell slots, fertilizer buys, and the hour==0 BUY_LAND gate stay at production defaults.",
+  "unique_change": "Candidate only: enable the default-OFF land_funding_sell layer through an offline temporary override. When the layer is ON, hour 0 may SELL WOOL in addition to FERTILIZER if and only if the day/herd desired paid-land count (pre-cash-clamp land_desired_target) exceeds currently owned paid land and overnight cash cannot cover LAND_PRICES[owned]+reserve. After those sells, BUY_LAND may use the desired count if projected_sale_cash now covers the price. Crop caps keep using the cash-clamped buy_land_target. first_land_day, cash reserve, crop caps, herd schedule, global sell slots, fertilizer buys, and the hour==0 BUY_LAND gate stay at production defaults.",
   "inputs": {
     "control": "production control = current main tree, staged_cap2 + terminal_sweep, land_funding_sell false",
     "public_seats": "replay_catalog/submissions/55931105.json, 34 non-self-play seats",
@@ -40,7 +40,7 @@
     "day6_claim": "A day-7 land2 is the predicted success. Do not claim the card copied top-tier day 5-6."
   },
   "boundaries": {
-    "not_authorized": "No production parameter change, no upload, no holdout access until the preregistered gates pass in order.",
+    "wiring_note": "Train smoke 2026-09-03 8/8 cluster draws was a no-op: gating on cash-clamped buy_land_target never fired. Official train is the land_desired_target predicate below. Do not treat the no-op smoke as a closed hypothesis."
     "layer_off": "strategy.json keeps land_funding_sell false. The candidate is injected only via temporary_overrides."
   }
 }

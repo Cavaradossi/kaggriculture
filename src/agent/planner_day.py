@@ -242,6 +242,30 @@ def _staged_land_target(state, params=None):
     owned = max(0, len(list(state.farm.get("unlocked_quadrants", ["NW"]))) - 1)
     # Reserve enough to still hire a crew next morning after a land purchase.
     reserve = LAND_CASH_RESERVE + WORKING_CAPITAL
+    desired = _staged_land_desired(state, params)
+    # Cap by what we can actually afford from the current owned count.
+    k = owned
+    for price in LAND_PRICES[owned:]:
+        if k >= desired:
+            break
+        if money - price - reserve < 0:
+            break
+        money -= price
+        k += 1
+    return k
+
+
+def _staged_land_desired(state, params=None):
+    """Day/herd/yarn desired paid-land count, ignoring current cash.
+
+    `_staged_land_target` cash-clamps this. Crop caps must keep using the
+    clamped value so a land-funding sell cannot silently raise one-land
+    wheat/melon caps. Market hour 0 reads this field to know that land is
+    *wanted* even when the wallet is still short.
+    """
+    params = params or _strategy.params(_strategy.L_STAGED_CAP2)
+    day = int(state.day)
+    owned = max(0, len(list(state.farm.get("unlocked_quadrants", ["NW"]))) - 1)
     herd = len(state.animal_structures())
     first_day = int(params.get("first_land_day", 6))
     second_day = int(params.get("second_land_day", 11))
@@ -262,17 +286,7 @@ def _staged_land_target(state, params=None):
             and crops >= int(params.get("third_land_min_crops", 50))):
         desired = 3
     desired = min(desired, int(params.get("max_paid_land", 2)))
-    desired = max(owned, desired)
-    # Cap by what we can actually afford from the current owned count.
-    k = owned
-    for price in LAND_PRICES[owned:]:
-        if k >= desired:
-            break
-        if money - price - reserve < 0:
-            break
-        money -= price
-        k += 1
-    return k
+    return max(owned, desired)
 
 
 def _opponent_wheat_pressure(opp_intervals):
@@ -1468,10 +1482,12 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
     staged_params = _strategy.params(_strategy.L_STAGED_CAP2)
     if staged:
         buy_land_target = _staged_land_target(state, staged_params)
+        land_desired_target = _staged_land_desired(state, staged_params)
     else:
         # Progressive land target: recomputed every turn as money grows, so we
         # keep buying NE/SW/SE the moment we can afford them (not just on step 0).
         buy_land_target = _live_land_target(state, seed_cost, want, bootstrap)
+        land_desired_target = buy_land_target
     if bootstrap_animals and not staged:
         # Current router/maintenance capacity cannot monetize more than one
         # extra quadrant.  Paired local ablation (seeds 0..2) gave cap-1
@@ -1668,6 +1684,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         "sell_products": list(SELL_PRODUCTS),
         "buy_land": buy_land,
         "buy_land_target": buy_land_target,
+        "land_desired_target": land_desired_target,
         "staged_cap2": staged,
         "spatial_cluster": bool(
             _strategy.is_enabled(_strategy.L_SPATIAL_CLUSTER)

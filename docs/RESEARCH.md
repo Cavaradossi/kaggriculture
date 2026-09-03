@@ -37,7 +37,7 @@
 | 市场博弈 | `MARKET-01`、`OPP-01` | opponent tracker 与引擎 market micros 可用；foundation 单品 WHEAT DP 生成 front-run/withhold 假设。TOP10 近窗同时存在「不砸肥」与「肥 1800–2900」两盆，说明共享市场仍可能有价值，但当前瓶颈是我方达不到那些产能/现金路径 | E7/E8 粗响应、E2.A、E3、Q55 错误 consumer 实现；用 TOP10 切片「关闭市场线」 | `OPEN / PORTFOLIO_FROZEN` | 教师能在引擎里达到 dump 规模库存或证明该规模无 oracle gap 之前，不新开 MARKET/OPP 卡 |
 | 路径与调度 | `ROUTE-01`、`ASSIGN-01`、`SCHED-01` | Hungarian 生产可用；foundation 上 BFS=A* 10,010/10,010 | ROUTE-ZONE-001、mission stick、旧 deadline scheduler；foundation 随机 Manhattan gap 不能评价生产 cost | `OPEN` | 建立含障碍、rank、资源、deadline 的 engine-aligned 小任务图 oracle |
 | 搜索与 value | `VALUE-01` | P2K 小 option 曾产生可蒸馏标签；foundation atlas runner 可断点续跑 | P2-P2J 多个饥饿/弱教师；P4 宽目录；P5 当前 terminal evaluator；把线上 1s/6.5GiB 当作教师停止条件 | `OPEN / HIGHEST` | `unbounded-offline` 计划编译器 + 引擎反事实，目标打赢公开高分层的可执行对照；高分层只做 Observe 网格 |
-| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher/ranking、observable features、table/CART、projection/fallback 与并行 runner 可复用 | replay 动作模仿、day-only/no-op student、best-plan-prefix 状态支持不足、**把高分层当教师** | `HELD` | 不阻塞 `CARD-LAND-FUNDING-WOOL-SELL` |
+| 蒸馏与 ML | `DISTILL-01`、`OPP-01` | D1 teacher/ranking、observable features、table/CART、projection/fallback 与并行 runner 可复用 | replay 动作模仿、day-only/no-op student、best-plan-prefix 状态支持不足、**把高分层当教师** | `HELD` | 不阻塞 `CARD-INTRADAY-BUY-LAND` |
 | 评测外部有效性 | `EVAL-01` | 双座位 cluster、Wilson、CVaR、封印 holdout；`55604954` 全窗口 19W/18L 显示败局主要是对手 SELL/现金更强，我方板面几乎相同 | 8 场 dump 便利样本、只留败局、弱锚点饱和、短期 public score、用 land2 day-6 签名冒充榜首 oracle | `OPEN / CROSS-CUTTING` | 高分层是剪枝/状态网格，不是蒸馏标签；不得用混合场 19/18 当强手层 Wilson |
 
 **2026-09-02 优先级修正（见 §3.6 / §3.7）**：`55931105` 的 34 场公开局显示 win_rate 仅 0.529、CV 34.7%，而我方单局 max 135,177 高于**当时**榜首 114,753、mean 仅差 14.1%。即**产量不是瓶颈，尾部崩溃才是**。§3.7 进一步把机制定位为**外生城镇商店抽取决定的商品日需求 + 生产零响应**，且该条件**可观测、可预测、对手适应度更低**。
@@ -46,16 +46,16 @@
 
 **2026-09-03 同窗换血（27 小时）**：`2026-09-02T02:59Z` 的 top-10 到 `2026-09-03T06:24:43Z` **只剩 Crop Dusta 与 3정훈**，其余 8 席换人。08:56Z 的 top-3 replay 对照（Crop Dusta / 3정훈 / RngRng）里，RngRng 已跌出 09-03 top-10。**成因未验证**。same-draw 板面差用 09-02 大样本（n_top=29）做主表、09-03 新鲜 top-3（curiosity / Crop Dusta / Dmitry Larko，n_top=12）做复现。
 
-**下一张 `PRODUCTION_CANDIDATE` 是 hour-0 用地前卖羊毛**（`CARD-LAND-FUNDING-WOOL-SELL`）。必须从最新 fetched `origin/main` 新建 `exp/win/land-funding-wool-sell`；本诊断分支停止。不是降 reserve、不是再调草莓 cap、不是 wheat cap、不是全局 `opening_sell_slots`。
+**`CARD-LAND-FUNDING-WOOL-SELL` train 未过门（2026-09-03）。** 层会改变行为（不再是 8 平），但对 production 克隆 5W/3L、Wilson `[0.306, 0.863]`，`INCONCLUSIVE`。不读 val/holdout，生产层保持 OFF。下一张卡是日间 `BUY_LAND`，必须从最新 `origin/main` 新建分支，不能在本分支上改第二个旋钮。
 
 三条路径的排队判断（余约 27 天）：
 
 | 路径 | 预估周期 | 依赖长 worker | 是否直接命中已定量瓶颈 | 排队建议 |
 |---|---|---:|---|---|
-| **hour-0 用地前卖羊毛**（§3.9） | 短（天级） | 否 | **是**——我方 34/34 在 day 7 hour 0 棚里已有约 9 羊毛 / $1800，但 hour 0 只卖肥料，地要等到 day 8 | **先做**；预测 land2 8→**7 且在 hour 0** |
-| 日间 `BUY_LAND` | 短 | 否 | 也能 8→7，但发生在 day 7 卖完羊毛之后，浪费当天两地工时 | 本卡失败或仍停在 day 7 后再点名 |
-| 当天收剪羊毛并入库（为 day 6 造现金） | 短 | 否 | top-tier 在 day 6 卖 11 羊毛并在 hour 7 买地；我方 day 6 峰现金 768，0/34 ≥1000 | 本卡之后才可能打到 day 6 |
-| `VALUE-01` / 蒸馏 | **24–48 h** | **是** | 否——上限不是当前缺口 | 不阻塞下一张生产卡 |
+| hour-0 用地前卖羊毛 | 短 | 否 | 机制能开火，但 train 5W/3L 未过 Wilson | **已关**；禁止在本卡上加日间买地或再改产品列表 |
+| **日间 `BUY_LAND`**（保持 `day≥6` / hour-0 肥料前缀） | 短 | 否 | top-tier 34 座位全部在 hour 2/7/11 买地，从无 hour 0 | **下一张**；预测仍是 8→7，且不在 hour 0 抛售羊毛 |
+| 当天收剪羊毛并入库（为 day 6 造现金） | 短 | 否 | day 6 峰现金 768，0/34 ≥1000 | 日间买地卡之后 |
+| `VALUE-01` / 蒸馏 | **24–48 h** | **是** | 否 | 不阻塞下一张生产卡 |
 
 **`VALUE-01` 的 `HIGHEST` 标注不再自动延续。** 长 worker 不得占用下一张 `PRODUCTION_CANDIDATE` 的门禁与提交槽位。
 
@@ -498,14 +498,23 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-LAND-FUNDING-WOOL-SELL Sell wool at hour 0 when cash is blocking the first paid land
 
-- **状态**：`PLAN_READY`，且是**唯一下一卡**（2026-09-03，§3.9 羊毛现金路径）。必须**新建** `exp/win/land-funding-wool-sell` 分支，base 为最新 fetched `origin/main`。不得在 `exp/win/same-draw-board-gap` 上改 planner/market。
+- **状态**：`DECIDED_REJECT_TRAIN_GATE`（2026-09-03）。分支 `exp/win/land-funding-wool-sell`，base `origin/main@5b69a2e`。prereg `src/agent/experiments/prereg/land_funding_wool_sell.json`。证据 `src/agent/experiments/results/land_funding_wool_sell.json`。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`no`；**distance_to_upload**：关闭。
+- **实现**：默认 OFF 层 `land_funding_sell`。hour 0 在 `land_desired_target`（日/畜群，未按现金钳）大于已有付费地且隔夜现金不够时卖 WOOL，再用 `projected_sale_cash` 买地。作物 cap 仍读现金钳过的 `buy_land_target`。`strategy.json` 保持 `false`。
+- **接线空转**：第一版按 `buy_land_target` 开门，该值已被现金钳成 0，train 8/8 簇平（双方字节对称）。不算假设证伪。
+- **正式 train**（seeds 0–7 双座位 vs production）：5W/3L，Wilson `[0.306, 0.863]`，mean 91,355，min 36,407，0 crash，`INCONCLUSIVE`。败簇 seed 2/4/6。不读 validation/holdout。
+- **禁止**：不在本卡上加日间 `BUY_LAND`、不改产品列表、不降 reserve、不改 `first_land_day`。不得把 5/8 说成可晋级。
+
+### CARD-INTRADAY-BUY-LAND Buy the first paid land on any hour once day and cash allow
+
+- **状态**：`PLAN_READY`，且是**唯一下一卡**（2026-09-03，羊毛卡 train 未过门）。必须**新建** `exp/win/intraday-buy-land` 分支，base 为最新 fetched `origin/main`。不得在 `exp/win/land-funding-wool-sell` 上改第二个旋钮；不要合入未晋级的羊毛层。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：prereg → train → validation → sealed holdout → EVAL-01 → release/package/guard。
 - **Problem**：`ECON-01`、`EVAL-01`。
-- **动机**：我方 34/34 公开座位 land2 = day 8 hour 1。day 7 hour 0 现金 364，但棚里已有约 9.1 羊毛（中位棚值 3626）。`market_planner` 在 hour 0 只卖 `FERTILIZER`，`projected_sale_cash` 用不上海毛。top-tier 在 day 6 卖约 11 羊毛并在当天 hour 7 买地；本卡不复制他们的买地小时，只打开我方 day 7 早上已经存在的羊毛现金。
-- **唯一行为变化**：默认 OFF 层 `land_funding_sell`。仅当 hour 0、`buy_land_target` 大于已付费地、且隔夜现金不够地价+储备时，把 `WOOL` 加入 hour-0 `sale_items`。不改 `first_land_day`、reserve、草莓/小麦/甜瓜 cap、畜群日程、全局卖窗、肥料购买、日间 `BUY_LAND`。
-- **对照**：生产（层 OFF）。按 day-9 草莓店实例分层报告。
-- **预测**：land2 8→7 且发生在 hour 0。**不能**复制 Crop Dusta day 5；day 6 hour 0 棚里还没有羊毛。
-- **`forbidden_claims`**：① 不得把伴随的小麦/草莓卖窗变化写成第二个变量已过门；② 不得把 day 7 仍晚于 top-tier day 5–6 说成本卡失败（预测就是 7）；③ 不得把层 ON 后 hour 0 多卖羊毛写成「打开了 opening_sell_slots」。
+- **动机**：top-tier 09-02 的 34 座位 land2 全在 day 5 hour 2 / day 6 hour 7 / day 6 hour 11，**从无 hour 0**。我方 hour 0 只买地；羊毛卡证明「早上把羊毛卖掉再买地」在闭环里过不了 Wilson。本卡只放开买地小时，不改 hour-0 卖单前缀。
+- **唯一行为变化**：默认 OFF 层。当 `day ≥ first_land_day`、`buy_land_target`（或等价的可负担目标）大于已有付费地、且当前现金+本回合已投影销售够地价+储备时，允许 `hour != 0` 发出 `BUY_LAND`。不改 `first_land_day`、reserve、作物 cap、畜群、hour-0 `sale_items`、羊毛层。
+- **对照**：生产。按 day-9 草莓店实例分层报告。
+- **预测**：公开局路径上 land2 8→7（day 7 峰现金 2219，34/34 ≥2000）。day 6 峰 768，0/34 ≥1000，故**不能**复制 day 5–6。
+- **`forbidden_claims`**：① 不得把羊毛层一并打开；② 不得声称打到了 top-tier 的 day 5/6；③ 不得把 `first_land_day` 改成 5。
 
 ### CARD-ENGINE-1.32.7-MILESTONE Repository engine authority migration
 
@@ -526,7 +535,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### CARD-ON-POLICY-RESIDUAL-DISTILL Production-supported residual student
 
-- **状态**：`HELD`（**不是唯一下一卡**。草莓条件化卡已 `DECIDED_REJECT_TRAIN_GATE`；land2 reserve 卡已 `WITHDRAWN`；下一生产卡是 `CARD-LAND-FUNDING-WOOL-SELL`）。按 `AGENTS.md` 第 119 行，下一张卡必须解决**当前**瓶颈且不得因连续性继承上一条 lane；本卡（teacher 蒸馏提策略质量）不直接命中。恢复本卡需重新走组合评审。若日后重启，仍必须从最新 fetched `origin/main` 新建分支，不能续做已决 CARD-002。
+- **状态**：`HELD`（**不是唯一下一卡**。草莓条件化卡已 `DECIDED_REJECT_TRAIN_GATE`；羊毛用地卡已 `DECIDED_REJECT_TRAIN_GATE`；下一生产卡是 `CARD-INTRADAY-BUY-LAND`）。按 `AGENTS.md` 第 119 行，下一张卡必须解决**当前**瓶颈且不得因连续性继承上一条 lane；本卡（teacher 蒸馏提策略质量）不直接命中。恢复本卡需重新走组合评审。若日后重启，仍必须从最新 fetched `origin/main` 新建分支，不能续做已决 CARD-002。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：development state-support gate -> teacher/train -> validation -> sealed holdout -> EVAL-01 -> release/package/guard。
 - **唯一设计变化**：label state generator 从 teacher-best-only 改为 production roll-in + bounded on-policy/intervention mixture；feature、official-engine utility/rank/regret、projection/fallback、checkpoint v2 与 runner 冻结复用。
 - **解锁条件**：1.32.7 main milestone 已完成。先用未封存 development seeds 证明 state-support overlap、非 no-op action-change、fallback 和正向闭环信号，才允许请求长 teacher 的 workers。
@@ -534,7 +543,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
   1. **"唯一下一卡"的标注已过期。** 该标注产生于 §3.6/§3.7 之前。按 `AGENTS.md` 第 119 行「下一张卡必须解决**当前**瓶颈，不得因连续性继承上一条 lane」，而 §3.6/§3.7 已把当前瓶颈定量为**外生城镇商店需求 + 生产零响应**——本卡（teacher 蒸馏提策略质量）**不直接命中**该瓶颈。**须在下次组合评审重新裁定，不得自动继承 `PLAN_READY`。**
   2. **解锁条件本身尚未满足。** 卡片明文要求"**先**用未封存 development seeds 证明 state-support overlap / 非 no-op action-change / fallback / 正向闭环信号，**才**允许请求长 teacher 的 workers"。该 development-seed 可行性门禁**尚未执行**。未通过就起 24–48 h 长 worker 属违反本卡 prereg。
   3. **成本与收益不匹配已确认部分。** 24–48 h 长 worker 在 28 天预算中占 2–7%，绝对成本可接受；但 §3.6 已证明**产量不是瓶颈**（我方单局 max 超过当时榜首），而 teacher 蒸馏优化的主要是产量/策略上限。
-- **建议顺序**：① 先跑本卡自己的 development-seed 可行性门禁；② 当前生产卡是 `CARD-LAND-FUNDING-WOOL-SELL`；③ 再裁定是否为蒸馏投长 worker。**长 worker 不得占用门禁与提交槽位。**
+- **建议顺序**：① 先跑本卡自己的 development-seed 可行性门禁；② 当前生产卡是 `CARD-INTRADAY-BUY-LAND`；③ 再裁定是否为蒸馏投长 worker。**长 worker 不得占用门禁与提交槽位。**
 
 ### CARD-ORACLE-ABOVE-FRONTIER Unbounded-offline teacher vs public frontier
 

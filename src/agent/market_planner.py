@@ -605,15 +605,16 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
         # fertilizer before the same-turn HIRE/BUY_PRODUCT orders.  Other sales
         # wait so the ten-slot prefix remains deterministic.
         sale_items = ["FERTILIZER"] if plan.get("enable_animals") else []
-        # CARD-LAND-FUNDING-WOOL-SELL: if the first paid land is desired but
-        # overnight cash cannot cover price + reserve, also sell WOOL so
-        # projected_sale_cash can open the BUY_LAND gate on this same hour-0
-        # turn. Layer OFF keeps the fertilizer-only prefix.
+        # CARD-LAND-FUNDING-WOOL-SELL: buy_land_target is cash-clamped, so it
+        # stays 0 on the morning the wool is sitting in the shed. Gate on the
+        # day/herd desired count instead, then let projected_sale_cash raise
+        # affordability for the BUY_LAND loop below.
         if plan.get("land_funding_sell"):
             unlocked = list(state.farm.get("unlocked_quadrants", ["NW"]))
-            target = int(plan.get("buy_land_target", plan.get("buy_land", 0)))
+            desired = int(plan.get("land_desired_target",
+                                   plan.get("buy_land_target", 0)))
             owned_paid = max(0, len(unlocked) - 1)
-            if target > owned_paid and owned_paid < len(LAND_PRICES):
+            if desired > owned_paid and owned_paid < len(LAND_PRICES):
                 price = LAND_PRICES[owned_paid]
                 land_reserve = max(cash_reserve, WORKING_CAPITAL)
                 if state.money() - price - land_reserve < 0:
@@ -702,6 +703,10 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
         # 2a) Land: unlock NE->SW->SE progressively, as soon as affordable.
         unlocked = list(state.farm.get("unlocked_quadrants", ["NW"]))
         target = int(plan.get("buy_land_target", plan.get("buy_land", 0)))
+        if plan.get("land_funding_sell"):
+            desired = int(plan.get("land_desired_target", target))
+            if desired > target:
+                target = desired
         # Land must also leave working capital behind: a quadrant that costs us
         # the next morning's hands is a bad trade (25 idle tiles).
         land_reserve = max(cash_reserve, WORKING_CAPITAL)

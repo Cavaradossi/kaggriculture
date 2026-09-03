@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-09-03 LAND-FUNDING-WOOL-SELL-001 train inconclusive
+
+- 假设：hour 0 只卖肥料，导致 day 7 棚里的羊毛不能当场付地款。层 ON 时按日/畜群 `land_desired_target` 卖羊毛并用 `projected_sale_cash` 买地。
+- 接线空转：若按现金钳过的 `buy_land_target` 开门，条件永不成立，8/8 簇平。
+- 正式 train：seeds 0–7 双座位 vs production，5W/3L，Wilson `[0.306, 0.863]`，mean 91355，min 36407，0 crash，`INCONCLUSIVE`。
+- 决策：`DECIDED_REJECT_TRAIN_GATE`。生产层保持 OFF。不读 val/holdout。禁止在本卡上加日间买地。下一卡点名 `CARD-INTRADAY-BUY-LAND`。
+
 ## 2026-09-03 SAME-DRAW cash-path correction: reserve-only withdrawn
 
 - 在 SAME-DRAW-BOARD-GAP-001 点名「降购地现金 reserve」之后，用同一批 `55931105` 34 座位核对 EOD 现金与 hour-0 买地约束。

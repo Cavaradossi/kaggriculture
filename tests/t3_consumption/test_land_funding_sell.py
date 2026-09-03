@@ -29,13 +29,16 @@ def _state(day=7, hour=0, money=364, shed=None, quadrants=None):
     return GameState(obs)
 
 
-def _plan(funding):
+def _plan(funding, buy_land_target=1, land_desired_target=None):
+    if land_desired_target is None:
+        land_desired_target = buy_land_target
     return {
         "plant_caps": {},
         "max_planted": 0,
         "sell_products": ["FERTILIZER", "WOOL", "WHEAT"],
         "buy_land": 1,
-        "buy_land_target": 1,
+        "buy_land_target": buy_land_target,
+        "land_desired_target": land_desired_target,
         "hire_count": 0,
         "enable_animals": True,
         "bootstrap_day0": False,
@@ -44,10 +47,10 @@ def _plan(funding):
     }
 
 
-def _orders(state, funding):
+def _orders(state, funding, buy_land_target=1, land_desired_target=None):
     return build_market_orders(
         state,
-        _plan(funding),
+        _plan(funding, buy_land_target, land_desired_target),
         {"cash_reserve": 500, "shed_buffer": 10, "shed_warn_threshold": 90},
         None,
     )
@@ -55,15 +58,16 @@ def _orders(state, funding):
 
 def test_land_funding_sell_off_keeps_hour0_fertilizer_only():
     state = _state(shed={"FERTILIZER": 5, "WOOL": 9, "WHEAT": 26})
-    verbs = [(row[0], row[1] if len(row) > 1 else None) for row in _orders(state, False)]
+    verbs = [(row[0], row[1] if len(row) > 1 else None)
+             for row in _orders(state, False, buy_land_target=0, land_desired_target=1)]
     assert ("SELL", "FERTILIZER") in verbs
     assert ("SELL", "WOOL") not in verbs
     assert ("BUY_LAND", None) not in verbs
 
 
-def test_land_funding_sell_on_sells_wool_and_buys_land():
+def test_land_funding_sell_on_sells_wool_and_buys_land_when_target_is_cash_clamped():
     state = _state(shed={"FERTILIZER": 5, "WOOL": 9, "WHEAT": 26})
-    orders = _orders(state, True)
+    orders = _orders(state, True, buy_land_target=0, land_desired_target=1)
     verbs = [(row[0], row[1] if len(row) > 1 else None) for row in orders]
     assert ("SELL", "WOOL") in verbs
     assert ("BUY_LAND", None) in verbs
