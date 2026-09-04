@@ -245,6 +245,15 @@ def test_market_planner_gates_product_and_animal_spend(
     assert all(order[0] != forbidden_order for order in orders), orders
 
 
+def test_market_planner_does_not_spend_unconfirmed_sale_cash():
+    state = _stub_state({"WHEAT": 1}, 1000, shed={"FERTILIZER": 1})
+    state.hour = 2
+    plan = {"bootstrap_day0": False, "sell_products": ["FERTILIZER"],
+            "plant_caps": {}, "buy_land_target": 0, "buy_land": 0}
+    orders = build_market(state, plan, {"cash_reserve": 0.0, "shed_buffer": 0}, None)
+    assert orders == [["SELL", "FERTILIZER", 1]]
+
+
 # --- INV-004: the shed inequality must reach the EMITTED orders -------------
 # check_shed_inequality() was ledger-only until now: it was unit-tested in
 # t2_ledger but nothing consumed it, so a violation could not actually be

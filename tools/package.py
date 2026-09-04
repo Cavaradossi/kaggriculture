@@ -65,8 +65,27 @@ def _filter(info):
 def build(dest, root=ROOT):
     with tarfile.open(dest, "w:gz") as tar:
         for m in MEMBERS:
-            tar.add(os.path.join(root, m), arcname=m, filter=_filter)
+            source = os.path.join(root, m)
+            for path, arcname in _publishable_entries(source, m):
+                tar.add(path, arcname=arcname, recursive=False, filter=_filter)
     return dest
+
+
+def _publishable_entries(path, arcname):
+    """Yield package members while omitting directories with no shipped files."""
+    if os.path.isdir(path):
+        children = []
+        for name in sorted(os.listdir(path)):
+            child = os.path.join(path, name)
+            child_arcname = arcname + "/" + name
+            if name in EXCLUDE_DIRS or name in EXCLUDE_NAMES or name.endswith(".pyc"):
+                continue
+            children.extend(_publishable_entries(child, child_arcname))
+        return ([(path, arcname)] + children) if children else []
+    basename = os.path.basename(path)
+    if basename in EXCLUDE_NAMES or basename.endswith(".pyc"):
+        return []
+    return [(path, arcname)]
 
 
 def inspect(path):
@@ -123,7 +142,33 @@ def canonical_content_sha256_v2(path):
     return digest.hexdigest()
 
 
-canonical_content_sha256 = canonical_content_sha256_v2
+def canonical_content_sha256_v3(path):
+    """Stable canonical hash independent of archive mode bits."""
+    digest = hashlib.sha256()
+    with tarfile.open(path, "r:gz") as tar:
+        members = sorted(tar.getmembers(), key=lambda item: item.name)
+        for member in members:
+            name = member.name.encode("utf-8")
+            if member.isdir():
+                kind, payload = b"d", b""
+            elif member.issym():
+                kind, payload = b"l", member.linkname.encode("utf-8")
+            elif member.islnk():
+                kind, payload = b"h", member.linkname.encode("utf-8")
+            elif member.isfile():
+                kind = b"f"
+                payload = tar.extractfile(member).read()
+            else:
+                kind, payload = b"?", b""
+            digest.update(kind)
+            digest.update(len(name).to_bytes(8, "big"))
+            digest.update(name)
+            digest.update(len(payload).to_bytes(8, "big"))
+            digest.update(payload)
+    return digest.hexdigest()
+
+
+canonical_content_sha256 = canonical_content_sha256_v3
 
 
 def verify_params(root=ROOT):

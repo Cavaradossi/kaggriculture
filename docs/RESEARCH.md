@@ -14,11 +14,18 @@
 
 **实验分支记录必须回迁 main**：`exp/win/ship-main-production` 曾完成 prereg→门禁→上传 `55931105`→台账→registry，但全部滞留在未合并分支，导致 `tools/submission_guard.py` 对该 artifact 是**盲区**。已于 2026-09-01 选择性移植修复（台账行、registry 条目、复盘段、`.gitignore`）。按 AGENTS.md 用 transplant，**不要 merge 整个 exp 分支**。
 
+**Seed registry audit（2026-09-04）**：历史 prereg 中有 15 张卡复用
+`0–23`（同一 train/validation/holdout 三分段），因此这些卡的结果保留为历史
+观测，但不再被视为相互独立的统计证据。`e0_seed_registry.json` 已显式登记该
+方法学缺陷，并预留下一张新卡的 train `216–247`、validation `248–279`、
+sealed holdout `364–395`；治理分支合入 `main` 前不得使用这些块启动新卡或读取
+validation/holdout。
+
 | 项目 | 当前事实 | 证据与边界 |
 |---|---|---|
 | `main` production | `staged_cap2=true`、`terminal_sweep=true`、`opening_book=false`；三象限上限，wheat 50 / melon 15 / strawberry 34；Hungarian；其余研究层 OFF | `src/agent/params/strategy.json`；`main` 尚未合入 P3 overlay |
 | incumbent | `55475353` / `6ad08fe`，可恢复安全锚；`55514254`、`55575310`、`55594768` 是同策略 lineage 的 restore，不是新策略 | `SUBMISSIONS.md` |
-| **2026-09-01 challenger（当前）** | `55931105` `ART-SHIP-MAIN-PRODUCTION` = main production 树本身（`staged_cap2` + `terminal_sweep` + Hungarian，无 overlay） | 上传 `2026-09-01 03:46:14Z`。CLI `2026-09-01T15:24:59Z` **822.3**（**活跃**，同日约 `07:20Z` 为 813.5，8h +8.8）。37 局。**与 main `dfc2aa1` 字节等价**（`tools/package.py` 复现 canonical `5199b0cd…`），故本地门禁证据直接适用 |
+| **2026-09-01 challenger（当前）** | `55931105` `ART-SHIP-MAIN-PRODUCTION` = main production 树本身（`staged_cap2` + `terminal_sweep` + Hungarian，无 overlay） | 上传 `2026-09-01 03:46:14Z`。CLI `2026-09-01T15:24:59Z` **822.3**（**活跃**，同日约 `07:20Z` 为 813.5，8h +8.8）。37 局。内容层 v1=`2e2accf6…`、v3=`75f57ccc…` 已复核；旧 `5199b0cd…` 无法复现，标记 `UNVERIFIED_LEGACY`，不作为唯一身份依据 |
 | 与 `55931105` 同刻唯一可比 | `55772526` **830.5**（仍活跃） | 差 8.2 < `55931105` 自身 8h 漂移 8.8 → **不可判定**。要真比须再花槽位让两者同窗观测 |
 | 已冻结、不可比（禁止用于排序） | `55599729` 914.2、`55475353` 931.4、`55594744` 902.9、`55514254` 899.4、`55604954` 836.6、`55611330` 820.5 | 均已退出 latest-2，分在退出时冻结。冻结分高于活跃分是**早期对手弱**的产物，不是策略优劣证据 |
 | latest-2 当前 | `{55931105=822.3, 55772526=830.5}`（活跃）；额度 `numToday=1` `numAllowedNow=4` `numTotal=30` | CLI `2026-09-01T15:24:59Z`；上传前必须实时查询 |
@@ -400,24 +407,24 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **动机**：`55772526` 是 artifact 不可恢复的 repaired-yarn14，`55611330` 已被挤出 latest-2。latest-2 需要一个**从 main 可重建、座位正确、通过完整 release 门禁**的槽位，避免终评时 latest-2 里只有不可恢复或已冻结的包。
 - **唯一行为变化**：提交当时 `origin/main` 的 production 树本身（1.32.7 + seat-1 `step` 修复 + `staged_cap2` + `terminal_sweep` + Hungarian + `opening_book=false`）。**无** overlay / melon12 / yarn14。**不是** `6ad08fe` restore。
 - **本地证据**：`SHIP-MAIN-PRODUCTION-001`，seeds `20000–20035` vs 冻结 incumbent `6ad08fe`。smoke 4/4（Wilson [0.510, 1.000]，mean +4767）；validation 16/16（Wilson [0.806, 1.000]，mean +7195）；holdout 14/16（败 cluster `20025`/`20033`）Wilson [0.640, 0.965]，mean +4993，CVaR10 cand 56356.75 ≥ opp 54291.75；0 crash。release：default 543 / release 64 / boundary OK / smoke720 `[151593, 3000]`。`submission_guard` `allowed: true new challenger`。
-- **字节等价（2026-09-01 复验，重要）**：对 main `dfc2aa1` 重跑 `tools/package.py` 得 canonical `5199b0cdb081dc45cffb4c7f82cc5d0ff05691fbedc3d9c85f78eca36f984c60`，与上传记录逐字节相同。→ **main 工作树与线上 `55931105` 是同一个 agent，本地门禁证据对该包直接适用。**
+- **字节等价（2026-09-04 hash governance 复验，重要）**：对 main `dfc2aa1` 的干净树重建，v1=`2e2accf6…`、v3=`75f57ccc…`；旧记录 `5199b0cd…` 在干净树与工作树均无法复现，已在 registry 标记 `UNVERIFIED_LEGACY`。→ **main 工作树与线上 `55931105` 的内容层等价得到 v1/v3 支持；旧 hash 不再作为唯一判据。**
 - **线上证据**：上传 `2026-09-01 03:46:14Z`；CLI `2026-09-01T15:24:59Z` publicScore **822.3**（活跃，8h 内 +8.8）；37 局。公开窗已过。
 - **`forbidden_claims`（禁止写成别的结论）**：① 没打赢 yarn14 `55611330`；② 没打赢 tetsuya 或任何 leaderboard leader；③ **没**在本 file-agent harness 里证明 seat-1 塌到约 3000 的崩溃。
 - **结论与边界**：目标是**可恢复性 + 门禁合规**，不是线上分数超越。公开分因活跃漂移与冻结口径**无法与任何历史包排序**；同刻唯一可比 `55772526` 差 8.2 分 < 自身 8h 漂移 8.8 → 不可判定。要真比须再花槽位让两者同窗观测。
 
 ### CARD-DEMAND-CONDITIONED-STRAWBERRY Condition the strawberry target on the day 9 town draw
 
-- **状态**：`PLAN_READY`，且是**唯一下一卡**（2026-09-03 组合评审裁定，用户批准）。必须**新建** `exp/win/demand-conditioned-strawberry` 分支，base 为最新 fetched `origin/main`。
+- **状态**：`DECIDED_REJECT_TRAIN_GATE`（2026-09-03 运行完成；train gate 未过，已关闭）。`exp/win/demand-conditioned-strawberry` 分支已执行，不得重跑、不得调阈值、不得读 validation/holdout。
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：train gate → validation → sealed holdout → EVAL-01 → release/package/guard。
 - **动机（§3.7.1）**：按草莓日需求分带与新鲜 top-tier mean 95,583 对位后，**高需求局（≥31，n=14）我方 101,886 已超过 top 6.6%；低需求局（≤13，n=5）只有 44,543，落后 53.4%**。**全部差距集中在需求不利的局**，与 §3.6.1「抬中位数与下限，不抬上限」完全吻合。
 - **唯一行为变化**：把 staged 路径的草莓目标从常数 34 改为 **day 9 可见草莓商店数的函数**。**不**改其他作物 cap、土地/畜群逻辑、市场卖节奏、路由或调度。低信号分支释放的 tiles **留空不补种**（保持单一变量；"转给 WHEAT"属第二变量，需独立 prereg）。
 - **prereg**：`src/agent/experiments/prereg/demand_conditioned_strawberry.json`（commit `2368850`，**先于任何实现**）。参数：`decision_day=9`、`low_signal_max=1`、arm `control 34 / A 17 / B 8`、高信号一律 34；门禁 train seeds 0–7 → validation 8–15 → holdout 16–23。
 - **干预窗口已验证（开卡前提）**：草莓株数 day 6–10 全为 **0**，day 11=8、day 12=23、day 13=34。→ **day 9 决策可干预 100% 的草莓投入**，且 day 9 是预测力最强的点（r=0.798 > 终局 0.705）。**决策点与信息点重合。**
 - **信号来源**：`observation.town.unlocked_shops`，已由 `state_parser.py:331` 的 `unlocked_shops()` 暴露；吸收模型 `src/agent/ledger/absorption.py` 经独立复算验证正确。**当前生产对它的响应为零**——两个吸收感知消费者都被 `cohort_control` 把守，而该层为 `false`（`strategy.json:74`）。
-- **门禁**：`cluster_unit` = 一个 seed 合并双座位；`STRICTLY_BETTER` 仅当 Wilson 95% 下界 > 0.5、candidate 的 mean 与 min 均不低于匹配对照、且零 crash/非法动作。validation 只在 train 通过后读一次，holdout 只在 validation 通过后读一次，否则保持封印。
+- **门禁**：`cluster_unit` = 一个 seed 合并双座位；`STRICTLY_BETTER` 仅当 Wilson 95% 下界 > 0.5、candidate 的 mean 与 min 均不低于匹配对照、且零 crash/非法动作。validation 只在 train 通过后读一次，holdout 只在 validation 通过后读一次，否则保持封印。此卡已在 train 处关闭。
 - **结果报告要求**：**必须按 day 9 实际草莓商店数分层报告，只报 pooled 不可接受**——假设本身是条件化的，pooled 结果会掩盖信号。
 - **`forbidden_claims`（失败时禁止改写为别的结论）**：① 不得把"低信号子组改善"说成"整体策略变强"；② 不得把 pooled mean 下降重新解释为"部分成功"——那是 §3.7 边界 6「替代品更差」被证实，须报 `WORSE` 并关闭；③ 不得与任何**不同时期**观测的胜率比较（§3.8 对手池侵蚀，胜率是移动靶子）；④ 不得把本卡结果当成"商店抽取机制已被因果证明"——仅当预注册干预成功才构成干预证据。
-- **结论与边界**：机会规模见 §3.7.1 反事实（floor 67,210 → −8.4%、win 0.647；floor 75,000 → −5.5%、win 0.765），但那是**横截面上界且不含 §3.8 的对手侵蚀**，实际达成会更低。**这些数字定义机会，不是承诺。**
+- **结论与边界**：train gate 失败，低信号分支未形成可晋级改进。`RESEARCH.md` 不再保留该卡的 `PLAN_READY` 状态；后续若要复启，必须重新组合评审并另起新卡。
 
 ### CARD-ENGINE-1.32.7-MILESTONE Repository engine authority migration
 

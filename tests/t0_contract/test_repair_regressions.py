@@ -120,11 +120,26 @@ def _tar(path, mode):
         archive.addfile(info, io.BytesIO(payload))
 
 
-def test_canonical_v2_hash_includes_member_mode(tmp_path):
+def test_canonical_v3_hash_ignores_member_mode(tmp_path):
     one, two = tmp_path / "one.tar.gz", tmp_path / "two.tar.gz"
     _tar(one, 0o644); _tar(two, 0o755)
     assert package.canonical_content_sha256_v1(one) == package.canonical_content_sha256_v1(two)
     assert package.canonical_content_sha256_v2(one) != package.canonical_content_sha256_v2(two)
+    assert package.canonical_content_sha256_v3(one) == package.canonical_content_sha256_v3(two)
+
+
+def test_package_skips_empty_nonshipped_directories(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    (root / "main.py").write_text("pass\n")
+    campaign = root / "src" / "agent" / "campaign"
+    campaign.mkdir(parents=True)
+    (campaign / "__pycache__").mkdir()
+    (campaign / "__pycache__" / "junk.pyc").write_bytes(b"")
+    archive = tmp_path / "out.tar.gz"
+    package.build(str(archive), root=str(root))
+    names = package.inspect(str(archive))["names"]
+    assert not any("src/agent/campaign" in n for n in names)
 
 
 def test_boundary_scan_checks_root_import_and_qualified_open(tmp_path):

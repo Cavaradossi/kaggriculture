@@ -62,7 +62,7 @@ Artifact ID / submission IDs / source commit
 
 - **Submissions/source**：`55931105`；`exp/win/ship-main-production` @ `4010e04`；包 `dist/sub-ship-main-production.tar.gz` / `sub.tar.gz`。
 - **唯一策略变化**：提交当时 `origin/main` 的 production 树本身——Kaggriculture 1.32.7、seat-1 `step` 缺失修复、`staged_cap2` + `terminal_sweep` + Hungarian、`opening_book=false`。**无** overlay / melon12 / yarn14。不是 `6ad08fe` restore。
-- **字节等价性（2026-09-01 复验）**：对 main `dfc2aa1` 重跑 `tools/package.py`，canonical sha256 得 `5199b0cdb081dc45cffb4c7f82cc5d0ff05691fbedc3d9c85f78eca36f984c60`，与上传记录**逐字节相同**；另用独立算法交叉验证 `dist/sub-verify-main.tar.gz` 与 `dist/sub-ship-main-production.tar.gz` 均得 `aeee2d81…`（36 members）。故 main 工作树与线上 `55931105` 是同一个 agent，**本地门禁证据对该包直接适用**。`PACKAGE OK` / `kaggle-selected callable: agent/2`（SUB-001 契约满足）。
+- **字节等价性（2026-09-04 hash governance 复验）**：对 main `dfc2aa1` 的干净树重建，v1=`2e2accf6…`、v3=`75f57ccc…`；旧记录 `5199b0cd…` 无法复现，已在 registry 标为 `UNVERIFIED_LEGACY`，不再作为唯一身份依据。内容层等价由 v1/v3 支持；`PACKAGE OK` / `kaggle-selected callable: agent/2`（SUB-001 契约满足）。
 - **本地证据**：`SHIP-MAIN-PRODUCTION-001`，seeds `20000–20035` vs 冻结 incumbent `6ad08fe`。smoke 4/4（Wilson [0.510, 1.000]，mean margin +4767）；validation 16/16（Wilson [0.806, 1.000]，mean +7195）；holdout 14/16（败 cluster `20025`/`20033`），Wilson [0.640, 0.965]，mean +4993，CVaR10 cand 56356.75 ≥ opp 54291.75；0 crash。release：default 543 passed / release 64 passed / boundary OK / smoke720 `[151593, 3000]`。`submission_guard` `allowed: true new challenger`。
 - **线上证据与观察窗口**：上传 `2026-09-01 03:46:14` UTC（北京 11:46），最早复核点 `05:46:14` UTC。**公开窗已过**：至 `2026-09-01T15:24:59Z` 已约 11.6 小时、37 局（1 validation + 36 public）。publicScore **822.3**，且观测到活跃漂移（同日约 `07:20Z` 为 813.5，8h 内 **+8.8**）。
 - **已知风险或反证**：

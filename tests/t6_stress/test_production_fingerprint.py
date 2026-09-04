@@ -11,7 +11,7 @@ from tests.helpers_episode import seed0_reward
 
 pytestmark = pytest.mark.release
 
-PRODUCTION_SEED0_REWARD_1_32_7 = 151593.0
+PRODUCTION_SEED0_REWARD_1_32_7 = 149519.0
 
 
 def test_current_production_seed0_fingerprint():

@@ -83,6 +83,20 @@ def test_pkg001_every_shipped_package_has_an_init(archive):
     assert missing == [], "shipped package dirs without __init__.py: %s" % missing
 
 
+def test_pkg001_empty_ignored_directories_do_not_ship(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    (root / "main.py").write_text("pass\n")
+    campaign = root / "src" / "agent" / "campaign"
+    campaign.mkdir(parents=True)
+    (campaign / "__pycache__").mkdir()
+    (campaign / "__pycache__" / "junk.pyc").write_bytes(b"")
+    archive = tmp_path / "sub.tar.gz"
+    pkg.build(str(archive), root=str(root))
+    names = pkg.inspect(str(archive))["names"]
+    assert not any("src/agent/campaign" in n for n in names)
+
+
 def test_pkg001_extracted_package_runs_from_an_empty_dir(archive, obs_cfg):
     obs, cfg = obs_cfg
     res = pkg.smoke(archive, obs, cfg)

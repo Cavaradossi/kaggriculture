@@ -2,8 +2,8 @@
 
 This tool never uploads. It rejects exact package reuse, behavior-equivalent
 challengers, and unnecessary incumbent restores before an agent reaches the
-Kaggle CLI. Package identity uses package.canonical_content_sha256, which is
-independent of gzip timestamps and archive filenames.
+Kaggle CLI. Package identity uses package.canonical_content_sha256_v3 by
+default; v1/v2 remain available for explicit compatibility checks.
 """
 import argparse
 import json
@@ -15,7 +15,9 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from tools.package import (canonical_content_sha256,  # noqa: E402
-                           canonical_content_sha256_v1)
+                           canonical_content_sha256_v1,
+                           canonical_content_sha256_v2,
+                           canonical_content_sha256_v3)
 
 
 DEFAULT_REGISTRY = os.path.join(ROOT, "replay_catalog", "submission_artifacts.json")
@@ -31,7 +33,8 @@ def _blocked(reason, **facts):
 def submission_plan(limits, role, artifact_id, canonical_sha256,
                     behavior_fingerprint, known_artifacts, latest_two,
                     incumbent_id=None, incumbent_sha256=None,
-                    canonical_sha256_v1=None):
+                    canonical_sha256_v1=None, canonical_sha256_v2=None,
+                    incumbent_sha256_version=None):
     """Return an upload decision from explicit artifact and latest-two facts."""
     if int(limits.get("numAllowedNow", 0)) <= 0:
         return _blocked("no submission slot is currently available")
@@ -41,10 +44,13 @@ def submission_plan(limits, role, artifact_id, canonical_sha256,
         return _blocked("artifact id and canonical package sha256 are required")
 
     exact = [a for a in known_artifacts
-             if (a.get("canonical_sha256_v2") == canonical_sha256 or
-                 a.get("canonical_sha256") == canonical_sha256 or
-                 canonical_sha256_v1 is not None and
-                 a.get("canonical_sha256") == canonical_sha256_v1)]
+        if (a.get("canonical_sha256_v3") == canonical_sha256 or
+                a.get("canonical_sha256") == canonical_sha256 or
+                (canonical_sha256_v2 is not None
+                 and a.get("canonical_sha256_v2") == canonical_sha256_v2
+                 and a.get("canonical_sha256_v2") != "UNVERIFIED_LEGACY") or
+                (canonical_sha256_v1 is not None
+                 and a.get("canonical_sha256_v1") == canonical_sha256_v1))]
     same_behavior = [a for a in known_artifacts
                      if behavior_fingerprint
                      and a.get("behavior_fingerprint") == behavior_fingerprint]
@@ -66,11 +72,17 @@ def submission_plan(limits, role, artifact_id, canonical_sha256,
         }
 
     # A restore is an explicit exception to duplicate rejection, not a daily slot.
-    if not incumbent_id or not incumbent_sha256:
-        return _blocked("restore requires the frozen incumbent id and package sha256")
+    if (not incumbent_id or not incumbent_sha256
+            or incumbent_sha256_version not in ("v1", "v2", "v3")):
+        return _blocked("restore requires the frozen incumbent id, package sha256, and hash version")
     if str(incumbent_id) in {str(item) for item in latest_two}:
         return _blocked("latest-two already contains the frozen incumbent")
-    if incumbent_sha256 not in (canonical_sha256, canonical_sha256_v1):
+    package_hashes = {
+        "v1": canonical_sha256_v1,
+        "v2": canonical_sha256_v2,
+        "v3": canonical_sha256,
+    }
+    if incumbent_sha256 != package_hashes[incumbent_sha256_version]:
         return _blocked("restore package does not match the frozen incumbent")
     return {
         "allowed": True,
@@ -114,6 +126,7 @@ def main(argv=None):
     parser.add_argument("--latest-two", nargs="*", default=[])
     parser.add_argument("--incumbent-id")
     parser.add_argument("--incumbent-sha256")
+    parser.add_argument("--incumbent-sha256-version", choices=("v1", "v2", "v3"))
     parser.add_argument("--num-allowed-now", type=int)
     args = parser.parse_args(argv)
 
@@ -127,6 +140,8 @@ def main(argv=None):
         known = load_registry(args.registry)
         package_sha = canonical_content_sha256(args.archive)
         package_sha_v1 = canonical_content_sha256_v1(args.archive)
+        package_sha_v2 = canonical_content_sha256_v2(args.archive)
+        package_sha_v3 = canonical_content_sha256_v3(args.archive)
     except (OSError, ValueError) as exc:
         print(json.dumps(_blocked(str(exc)), indent=2))
         return 2
@@ -136,10 +151,14 @@ def main(argv=None):
         args.behavior_fingerprint, known, args.latest_two,
         incumbent_id=args.incumbent_id,
         incumbent_sha256=args.incumbent_sha256,
+        incumbent_sha256_version=args.incumbent_sha256_version,
         canonical_sha256_v1=package_sha_v1,
+        canonical_sha256_v2=package_sha_v2,
     )
     decision["canonical_sha256"] = package_sha
     decision["canonical_sha256_v1"] = package_sha_v1
+    decision["canonical_sha256_v2"] = package_sha_v2
+    decision["canonical_sha256_v3"] = package_sha_v3
     print(json.dumps(decision, indent=2, sort_keys=True))
     return 0 if decision["allowed"] else 2
 

@@ -627,7 +627,6 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
             ),
             reverse=True,
         )
-    projected_sale_cash = 0.0
     for item in sale_items:
         if len(orders) >= sell_slots:
             break  # HIRE-QUEUE-001 reservation
@@ -658,7 +657,6 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
         sell_n = _supply_interval_sell_n(state, item, sell_n, liquidate, plan)
         if sell_n > 0:
             orders.append(["SELL", item, sell_n])
-            projected_sale_cash += sell_n * state.price(item)
     # INV-004 proactive flush (unconditional; was dead code under enable_animals).
     if budget:
         threshold = float(budget.get("shed_warn_threshold", 90)) / 100.0
@@ -682,7 +680,9 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
                     orders.append(["SELL", item, q])
 
     # --- 2) BUYS (day-start setup only) ------------------------------------
-    money = state.money() + projected_sale_cash
+    # SELLs are only intended orders at planning time. If a SELL is rejected or
+    # partially fills, downstream BUYs still must not spend unconfirmed cash.
+    money = state.money()
     if setup_land_hire:
         # 2a) Land: unlock NE->SW->SE progressively, as soon as affordable.
         unlocked = list(state.farm.get("unlocked_quadrants", ["NW"]))

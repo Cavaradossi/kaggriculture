@@ -1,15 +1,20 @@
 import math
+from numbers import Real
 
 from src.agent.constants import BOARD_SIZE, MARKET_BASE
 
+INITIAL_REMAINING_OVERAGE = 60.0
 
-def _remaining_overage(value):
+
+def _remaining_overage(value, present=True):
+    if not present:
+        return INITIAL_REMAINING_OVERAGE
     try:
         out = float(value)
     except (TypeError, ValueError, OverflowError):
-        return 0.0
+        return INITIAL_REMAINING_OVERAGE
     if not math.isfinite(out) or out < 0:
-        return 0.0
+        return INITIAL_REMAINING_OVERAGE
     return out
 
 
@@ -49,6 +54,23 @@ def _economic_values_ok(mapping):
         if not ok:
             return False
     return True
+
+
+def _coordinate(value):
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
+        return None
+    coords = []
+    for part in value:
+        if isinstance(part, bool) or not isinstance(part, Real):
+            return None
+        number = float(part)
+        if not math.isfinite(number) or not number.is_integer():
+            return None
+        coordinate = int(number)
+        if not 0 <= coordinate < BOARD_SIZE:
+            return None
+        coords.append(coordinate)
+    return tuple(coords)
 
 
 class GameState:
@@ -103,9 +125,20 @@ class GameState:
             self.day = step_day
             self.hour = step_hour
 
+        overage_present = "remainingOverageTime" in obs
         self.remaining_overage = _remaining_overage(
-            obs.get("remainingOverageTime")
+            obs.get("remainingOverageTime"), present=overage_present
         )
+        if not overage_present:
+            self.parse_warnings.append("missing_remaining_overage")
+        else:
+            try:
+                overage = float(obs.get("remainingOverageTime"))
+                overage_ok = math.isfinite(overage) and overage >= 0
+            except (TypeError, ValueError, OverflowError):
+                overage_ok = False
+            if not overage_ok:
+                self.parse_warnings.append("invalid_remaining_overage")
         self.farms = _safe_sequence(obs.get("farms"))
         if not self.farms:
             self.parse_warnings.append("missing_farms")
@@ -198,11 +231,24 @@ class GameState:
     # --- units ---
     def unit_positions(self):
         farmer = self.farm.get("farmer")
-        hands = self.farm.get("hands", []) or []
-        out = [tuple(farmer)] if isinstance(farmer, (list, tuple)) else []
+        hands = self.farm.get("hands", [])
+        out = []
+        farmer_pos = _coordinate(farmer)
+        if farmer_pos is None:
+            if "invalid_farmer_position" not in self.parse_warnings:
+                self.parse_warnings.append("invalid_farmer_position")
+        else:
+            out.append(farmer_pos)
+        if not isinstance(hands, (list, tuple)):
+            if "invalid_hands" not in self.parse_warnings:
+                self.parse_warnings.append("invalid_hands")
+            return out
         for h in hands:
-            if isinstance(h, (list, tuple)):
-                out.append(tuple(h))
+            position = _coordinate(h)
+            if position is not None:
+                out.append(position)
+            elif "invalid_hand_position" not in self.parse_warnings:
+                self.parse_warnings.append("invalid_hand_position")
         return out
 
     # --- inventories ---
@@ -225,10 +271,8 @@ class GameState:
         mid-morning top-up can price itself correctly instead of restarting the
         Fibonacci ladder at 1.
         """
-        try:
-            return max(0, int(self.farm.get("hires_today", 0) or 0))
-        except Exception:
-            return 0
+        value, ok = _safe_nonnegative_int(self.farm.get("hires_today", 0))
+        return value if ok else 0
 
     def hand_count(self):
         hands = self.farm.get("hands", []) or []

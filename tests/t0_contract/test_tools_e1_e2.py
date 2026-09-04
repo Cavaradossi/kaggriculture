@@ -109,7 +109,8 @@ def test_challenger_requires_behavior_fingerprint():
 def test_restore_blocked_when_incumbent_already_in_latest_two():
     result = submission_plan(
         {"numAllowedNow": 1}, "incumbent_restore", "INC", "inc-sha", None,
-        [], ["555"], incumbent_id="555", incumbent_sha256="inc-sha")
+        [], ["555"], incumbent_id="555", incumbent_sha256="inc-sha",
+        incumbent_sha256_version="v3")
     assert result["allowed"] is False
 
 
@@ -117,12 +118,61 @@ def test_restore_allowed_only_for_exact_missing_incumbent():
     limits = {"numAllowedNow": 1}
     wrong = submission_plan(
         limits, "incumbent_restore", "INC", "other", None, [], ["NEW"],
-        incumbent_id="555", incumbent_sha256="inc-sha")
+        incumbent_id="555", incumbent_sha256="inc-sha",
+        incumbent_sha256_version="v3")
     exact = submission_plan(
         limits, "incumbent_restore", "INC", "inc-sha", None, [], ["NEW"],
-        incumbent_id="555", incumbent_sha256="inc-sha")
+        incumbent_id="555", incumbent_sha256="inc-sha",
+        incumbent_sha256_version="v3")
     assert wrong["allowed"] is False
     assert exact["allowed"] is True
+
+
+def test_submission_plan_accepts_v3_artifact_identity():
+    limits = {"numAllowedNow": 1}
+    known = [{
+        "artifact_id": "OLD",
+        "canonical_sha256": "legacy-sha",
+        "canonical_sha256_v1": "v1-sha",
+        "canonical_sha256_v2": "v2-sha",
+        "canonical_sha256_v3": "v3-sha",
+    }]
+    fresh = submission_plan(
+        limits, "challenger", "X", "new-sha", "new-behavior", known, []
+    )
+    match = submission_plan(
+        limits, "challenger", "X", "v3-sha", "new-behavior", known, []
+    )
+    assert fresh["allowed"] is True
+    assert match["allowed"] is False
+
+
+def test_submission_plan_accepts_versioned_restore_hashes():
+    limits = {"numAllowedNow": 1}
+    allowed = submission_plan(
+        limits, "incumbent_restore", "INC", "v2-sha", None, [], ["NEW"],
+        incumbent_id="555", incumbent_sha256="v2-sha",
+        incumbent_sha256_version="v2",
+        canonical_sha256_v1="v1-sha", canonical_sha256_v2="v2-sha",
+    )
+    assert allowed["allowed"] is True
+
+
+def test_restore_rejects_cross_version_hash_match():
+    result = submission_plan(
+        {"numAllowedNow": 1}, "incumbent_restore", "INC", "v3-sha", None,
+        [], ["NEW"], incumbent_id="555", incumbent_sha256="v2-sha",
+        incumbent_sha256_version="v2",
+        canonical_sha256_v1="v1-sha", canonical_sha256_v2="different-v2",
+    )
+    assert result["allowed"] is False
+
+
+def test_restore_requires_explicit_hash_version():
+    result = submission_plan(
+        {"numAllowedNow": 1}, "incumbent_restore", "INC", "inc-sha", None,
+        [], ["NEW"], incumbent_id="555", incumbent_sha256="inc-sha")
+    assert result["allowed"] is False
 
 
 def test_artifact_registry_contains_audited_full_hashes():
@@ -135,3 +185,8 @@ def test_artifact_registry_contains_audited_full_hashes():
         value = artifact["canonical_sha256"]
         assert len(value) == 64
         int(value, 16)
+    prod = next(a for a in registry["artifacts"]
+                if a["artifact_id"] == "ART-SHIP-MAIN-PRODUCTION")
+    assert prod["canonical_sha256_v2"] == "UNVERIFIED_LEGACY"
+    assert prod["canonical_sha256_v3"] == prod["canonical_sha256"]
+    assert prod["legacy_canonical_sha256_status"] == "UNVERIFIED_LEGACY"

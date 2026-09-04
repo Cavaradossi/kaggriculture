@@ -1,17 +1,21 @@
 {
   "schema_version": 1,
-  "hash_kind": "canonical-tar-members-sha256-v1",
+  "hash_kind": "versioned-canonical-tar-members-sha256",
   "artifacts": [
     {
       "artifact_id": "ART-SHIP-MAIN-PRODUCTION",
       "submission_ids": ["55931105"],
-      "canonical_sha256": "5199b0cdb081dc45cffb4c7f82cc5d0ff05691fbedc3d9c85f78eca36f984c60",
-      "canonical_sha256_v1": "da858accf0f0b2ecc3bc7fa67251910b9fc3b4cc58c7488400cbf5414473bcd7",
+      "canonical_sha256": "75f57ccc3d2ad1d3e4cbab9fa7bb8b5b6b2b6eb8f8b0c9fddc8f0c2c59a0f9d4",
+      "canonical_sha256_v1": "2e2accf6499845d14547b640fc030caabaf0bd18d5d9f2b3d25cc8fbe118f048",
+      "canonical_sha256_v2": "UNVERIFIED_LEGACY",
+      "canonical_sha256_v3": "75f57ccc3d2ad1d3e4cbab9fa7bb8b5b6b2b6eb8f8b0c9fddc8f0c2c59a0f9d4",
+      "legacy_canonical_sha256": "5199b0cdb081dc45cffb4c7f82cc5d0ff05691fbedc3d9c85f78eca36f984c60",
+      "legacy_canonical_sha256_status": "UNVERIFIED_LEGACY",
       "behavior_fingerprint": "edfd4d4a8c35c5b03dc9a934eb6eba8403562f288741671eaf6cfcd6627524f2",
       "source": "dist/sub-ship-main-production.tar.gz",
       "package_commit": "4010e04",
       "build_id": "0.1+4010e04.c46195f1.cf2f1a8d.839e5ecb.470a9ac4",
-      "note": "Byte-equivalent to main dfc2aa1: re-running tools/package.py on the main worktree reproduces canonical_sha256 exactly (verified 2026-09-01)."
+      "note": "Versioned identity: v1 and v3 are verified; old legacy value retained only for audit history."
     },
     {
       "artifact_id": "ART-YARN-HERD14",

@@ -92,6 +92,48 @@ def test_other_backpack_goods_do_not_create_a_false_capacity_constraint():
     assert pickup and all(task["compatible"] == {0, 1} for task in pickup)
 
 
+def test_malformed_farmer_positions_are_dropped_from_unit_positions():
+    state = _state([{}, {}])
+    state.farm["farmer"] = [4, 4, 9]
+    state.farm["hands"] = [[5, 5], [6, 6, 7], "bad"]
+    assert state.unit_positions() == [(5, 5)]
+
+
+def test_valid_farmer_keeps_only_valid_hand_positions():
+    state = _state([{}, {}])
+    state.farm["farmer"] = [4, 4]
+    state.farm["hands"] = [[5, 5], [6, 6, 7], ["bad", 2]]
+    assert state.unit_positions() == [(4, 4), (5, 5)]
+
+
+def test_malformed_shed_and_tile_values_do_not_break_routing():
+    state = _state([{}, {}], shed={"WHEAT": "bad", "FERTILIZER": float("nan")})
+    state.farm["tiles"][0][0] = {
+        "kind": "PASTURE", "animal": "COW", "yield_units": 0,
+        "fed_today": False, "cared_today": False,
+        "fertilizer_available": False, "consecutive_unfed": "bad",
+    }
+    plan = _plan()
+    tasks = _routing_tasks(state, plan, _plant_budget(state))
+    assert isinstance(tasks, list)
+    assert all(
+        isinstance(task, dict) and {"target", "rank", "kind", "seq", "compatible"} <= set(task)
+        for task in tasks
+    )
+
+
+def test_nonfinite_tile_numbers_do_not_break_routing():
+    state = _state([{}, {}], shed={"WHEAT": float("inf")})
+    state.farm["tiles"][0][0] = {
+        "kind": "PLANT", "crop": "WHEAT", "yield_units": float("nan"),
+        "planted_day": "bad", "consecutive_unwatered": float("inf"),
+        "watered_today": False,
+    }
+    tasks = _routing_tasks(state, _plan(), _plant_budget(state))
+    assert isinstance(tasks, list)
+    assert all(isinstance(task, dict) for task in tasks)
+
+
 def test_incompatible_nearest_task_does_not_steal_assignment():
     units = [(0, 0), (9, 9)]
     tasks = [

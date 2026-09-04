@@ -29,14 +29,18 @@ def test_act014_positive_remaining_overage_is_preserved():
 
 
 @pytest.mark.parametrize("bad", [None, -1, float("nan"), float("inf"), "bad"])
-def test_act014_bad_remaining_overage_maps_to_conservative_zero(bad):
+def test_act014_bad_remaining_overage_maps_to_safe_default(bad):
     value = GameState(_obs(bad)).remaining_overage
-    assert value == 0.0
+    assert value == 60.0
     assert math.isfinite(value)
 
 
-def test_act014_missing_remaining_overage_maps_to_conservative_zero():
-    assert GameState(_obs(include=False)).remaining_overage == 0.0
+def test_act014_missing_remaining_overage_maps_to_safe_default():
+    assert GameState(_obs(include=False)).remaining_overage == 60.0
+
+
+def test_act014_real_zero_remaining_overage_is_preserved():
+    assert GameState(_obs(0.0)).remaining_overage == 0.0
 
 
 @pytest.mark.parametrize("bad_obs", [None, object(), 7])
@@ -168,6 +172,38 @@ def test_act010_malformed_nested_fields_keep_accessors_total():
     assert state.animal_structures() == []
     assert state.price("WHEAT") == 25.0
     assert state.unlocked_shops() == []
+
+
+def test_act011_farmer_and_hand_positions_must_be_pairs():
+    obs = _obs()
+    obs["farms"][0]["farmer"] = [4, 4, 9]
+    obs["farms"][0]["hands"] = [[1, 2], [3, 4, 5], "bad"]
+
+    state = GameState(obs)
+
+    assert state.unit_positions() == [(1, 2)]
+
+
+def test_act011_valid_farmer_keeps_valid_hands_and_drops_bad_ones():
+    obs = _obs()
+    obs["farms"][0]["farmer"] = [4, 4]
+    obs["farms"][0]["hands"] = [[1, 2], [3, 4, 5], [10, 10]]
+
+    state = GameState(obs)
+
+    assert state.unit_positions() == [(4, 4), (1, 2)]
+
+
+@pytest.mark.parametrize("farmer", [["a", 2], [float("nan"), 2], [float("inf"), 2],
+                                    [10, 10]])
+def test_act011_invalid_coordinate_elements_do_not_reassign_units(farmer):
+    obs = _obs()
+    obs["farms"][0]["farmer"] = farmer
+    obs["farms"][0]["hands"] = [[1, 2]]
+
+    state = GameState(obs)
+
+    assert state.unit_positions() == [(1, 2)]
 
 
 @pytest.mark.parametrize(

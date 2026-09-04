@@ -119,6 +119,16 @@ def test_sell_then_buy_cash_prefix_and_shed_are_order_sensitive():
     assert good["players"][0]["cash"] < bad["players"][0]["cash"]
 
 
+def test_sell_orders_do_not_authorize_buys_from_unconfirmed_cash():
+    player = {"cash": 0, "shed": {"FERTILIZER": 1}}
+    simulated = simulate_market_turn(
+        [player], None,
+        [[["SELL", "FERTILIZER", 1], ["BUY_PRODUCT", "WHEAT", 1]]],
+        step=1,
+    )
+    assert simulated["players"][0]["shed"].get("WHEAT", 0) == 1
+
+
 def test_day_ledger_reports_real_peak_and_overflow_at_capacity_boundaries():
     at_capacity = day_indexed_ledger(
         day_inbound={0: {"WHEAT": 100}}, season_days=1,

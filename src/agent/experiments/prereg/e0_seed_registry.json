@@ -1,6 +1,36 @@
 {
   "campaign": "codex/e0-championship",
   "do_not_reuse": ["0-45", "100-215", "300-363", "400-415", "500-579"],
+  "historical_reuse_audit": {
+    "status": "KNOWN_METHODOLOGICAL_DEFECT",
+    "range": "0-23",
+    "affected_preregs": [
+      "bb_multiworker_crop_grid",
+      "capital_payback",
+      "cohort_control_standalone",
+      "deadline_sched",
+      "demand_conditioned_strawberry",
+      "macro_mix",
+      "macro_mix_relaxed",
+      "maintenance_fallback",
+      "market_priority",
+      "opening_book",
+      "opening_book_prefix",
+      "opponent_supply_pressure",
+      "phase_policy",
+      "sch005_pickup_budget",
+      "terminal_sweep"
+    ],
+    "interpretation": "These historical cards are not independent statistical evidence because they reused the same train/validation/holdout seeds. Preserve their artifacts, but do not treat repeated outcomes as independent confirmations."
+  },
+  "reserved_future_blocks": {
+    "next_production_candidate": {
+      "train": {"lo": 216, "hi": 247},
+      "validation": {"lo": 248, "hi": 279, "unread_until_train_pass": true},
+      "holdout": {"lo": 364, "hi": 395, "sealed": true}
+    },
+    "reservation_status": "Reserved for a new preregistered card after hardening is integrated; no validation or holdout access is authorized by this registry entry alone."
+  },
   "e0_calibrate": [600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615],
   "e1_train": {"lo": 616, "hi": 647},
   "e1_validation": {"lo": 648, "hi": 663, "unread_until_train_pass": true},

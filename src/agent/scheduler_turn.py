@@ -1,3 +1,5 @@
+import math
+
 from src.agent.constants import (CROPS, ANIMALS, ANIMAL_COST, SHED_CAPACITY,
                                  _CROP_PLANT_PRIORITY, FERTILIZE_CROPS,
                                  is_production_day, is_fertilizer_day,
@@ -7,6 +9,23 @@ from src.agent.routing import unit_home_quadrant
 from src.agent.strategy import routing_mode as strategy_routing_mode
 from src.agent.strategy import route_zone_params
 from src.agent import strategy as _strategy  # P0: behavioral_search layer access
+
+
+def _safe_int(value, default=0):
+    try:
+        if isinstance(value, bool):
+            return default
+        out = float(value)
+        if not math.isfinite(out) or not out.is_integer():
+            return default
+        return int(out)
+    except (TypeError, ValueError, OverflowError):
+        return default
+
+
+def _safe_nonnegative_int(value, default=0):
+    out = _safe_int(value, default)
+    return out if out >= 0 else default
 
 
 
@@ -44,12 +63,12 @@ def _is_mature(tile, day):
     """
     crop = tile.get("crop")
     spec = CROPS.get(crop)
-    units = tile.get("yield_units", 0)
+    units = _safe_nonnegative_int(tile.get("yield_units", 0))
     if spec is None:
         return units > 0
     if units <= 0:
         return False
-    age = day - tile.get("planted_day", 0)
+    age = day - _safe_int(tile.get("planted_day", 0))
     if age < spec["first_yield_day"]:
         return False        # engine would reject the HARVEST
     if spec.get("ongoing"):
@@ -125,9 +144,9 @@ def _needs_fertilizer(tile, day, inv=None):
         return False
     if not _fertilizer_pays(tile.get("crop")):
         return False
-    if inv is not None and int(inv.get("FERTILIZER", 0) or 0) <= 0:
+    if inv is not None and _safe_nonnegative_int(inv.get("FERTILIZER", 0)) <= 0:
         return False
-    if int(tile.get("fertilized_until_day", -1)) >= day:
+    if _safe_int(tile.get("fertilized_until_day", -1), -1) >= day:
         return False            # today's settle is already paid for
     return is_fertilizer_day(tile, day)
 
@@ -150,15 +169,15 @@ def _fertilizer_pickup(state, unit_idx, n_units=1):
     hands empty-handed in front of tiles that pay 120 tonight.
     """
     inv = state.farmer_inventory(unit_idx)
-    if int(inv.get("FERTILIZER", 0) or 0) > 0:
+    if _safe_nonnegative_int(inv.get("FERTILIZER", 0)) > 0:
         return 0
-    stock = int(state.shed().get("FERTILIZER", 0) or 0)
+    stock = _safe_nonnegative_int(state.shed().get("FERTILIZER", 0))
     if stock <= 0:
         return 0
     demand = _fertilizer_demand(state)
     if demand <= 0:
         return 0
-    share = -(-demand // max(1, int(n_units)))       # ceil
+    share = -(-demand // max(1, _safe_nonnegative_int(n_units, 1)))       # ceil
     return max(1, min(stock, share))
 
 
@@ -186,7 +205,7 @@ def _needs_water(tile, day):
     """
     if tile.get("watered_today", False):
         return False
-    if tile.get("consecutive_unwatered", 0) >= 1:
+    if _safe_nonnegative_int(tile.get("consecutive_unwatered", 0)) >= 1:
         return True
     spec = CROPS.get(tile.get("crop"))
     if spec is None:
@@ -194,8 +213,8 @@ def _needs_water(tile, day):
     if spec.get("ongoing"):
         # Only on a settle day, and only if the fertilizer half is already paid.
         return (_is_production_day(tile, day, spec)
-                and int(tile.get("fertilized_until_day", -1)) >= day)
-    age = day - tile.get("planted_day", 0)
+                and _safe_int(tile.get("fertilized_until_day", -1), -1) >= day)
+    age = day - _safe_int(tile.get("planted_day", 0))
     window_start, window_end = ripening_window(spec)
     return window_start <= age <= window_end
 
@@ -263,7 +282,7 @@ def _crop_to_plant(state, plan, budget=None):
     if max_planted is not None and budget["total"] >= max_planted:
         return None     # crew is already at its watering limit
     priority = _CROP_PLANT_PRIORITY
-    if plan.get("staged_cap2") and int(plan.get("buy_land_target", 1)) > 1:
+    if plan.get("staged_cap2") and _safe_nonnegative_int(plan.get("buy_land_target", 1), 1) > 1:
         priority = plan.get("plant_priority") or priority
     for crop in priority:
         if crop not in CROPS:
@@ -343,12 +362,12 @@ def _nearest_shed_access(pos, state):
 
 def _terminal_turns_left(state):
     # The final callable observation is hour 22; hour 23 is recorded DONE.
-    return max(0, 23 - int(state.hour))
+    return max(0, 23 - _safe_nonnegative_int(state.hour))
 
 
 def _terminal_product_units(state, unit_idx):
     inv = state.farmer_inventory(unit_idx)
-    return sum(max(0, int(inv.get(item, 0))) for item in inv if item in CROPS or item in (
+    return sum(max(0, _safe_nonnegative_int(inv.get(item, 0))) for item in inv if item in CROPS or item in (
         "EGG", "MILK", "WOOL", "FERTILIZER"
     ))
 
@@ -363,16 +382,16 @@ def _urgent_maintenance_exists(state, plan):
                 if _is_mature(tile, state.day):
                     return True
                 if (_needs_water(tile, state.day)
-                        and int(tile.get("consecutive_unwatered", 0) or 0) >= 1):
+                        and _safe_nonnegative_int(tile.get("consecutive_unwatered", 0)) >= 1):
                     return True
     if plan.get("enable_animals"):
         for _x, _y, tile in state.animal_structures():
             if not tile.get("animal"):
                 continue
-            if tile.get("yield_units", 0) > 0:
+            if _safe_nonnegative_int(tile.get("yield_units", 0)) > 0:
                 return True
             if (not tile.get("fed_today", False)
-                    and int(tile.get("consecutive_unfed", 0) or 0) >= 1):
+                    and _safe_nonnegative_int(tile.get("consecutive_unfed", 0)) >= 1):
                 return True
     return False
 
@@ -389,7 +408,7 @@ def _terminal_action(pos, state, plan, claimed, acted, unit_idx):
         if distance + 2 > turns_left:  # move + DROP + next-observation SELL
             return ["PASS"]
         if state.is_shed_access(*pos):
-            free = SHED_CAPACITY - sum(int(v) for v in state.shed().values())
+            free = SHED_CAPACITY - sum(_safe_nonnegative_int(v) for v in state.shed().values())
             if free >= carried and pos not in acted:
                 acted.add(pos)
                 return ["DROP"]
@@ -435,7 +454,7 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0,
     #   thirsty -- in the yield window; each skipped water is -1 unit
     #   free    -- expansion
     dying, mature, thirsty, fertilize, free, weeds = [], [], [], [], [], []
-    carrying_fert = state.farmer_inventory(unit_idx).get("FERTILIZER", 0) > 0
+    carrying_fert = _safe_nonnegative_int(state.farmer_inventory(unit_idx).get("FERTILIZER", 0)) > 0
     for y in range(len(state.farm.get("tiles", []))):
         for x in range(len(state.farm["tiles"][y])):
             if not state.is_unlocked(x, y):
@@ -445,7 +464,7 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0,
                 if _is_mature(tile, state.day):
                     mature.append((x, y))
                 elif _needs_water(tile, state.day):
-                    if tile.get("consecutive_unwatered", 0) >= 1:
+                    if _safe_nonnegative_int(tile.get("consecutive_unwatered", 0)) >= 1:
                         dying.append((x, y))
                     else:
                         thirsty.append((x, y))
@@ -478,7 +497,7 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0,
     if atask is not None:
         return atask
     # Nothing else to do: go stock up on FERTILIZER for the next settle day.
-    if (not carrying_fert and state.shed().get("FERTILIZER", 0) > 0
+    if (not carrying_fert and _safe_nonnegative_int(state.shed().get("FERTILIZER", 0)) > 0
             and _fertilizer_demand(state) > 0):
         return _nearest(pos, state.shed_access_tiles(), claimed)
     return None
@@ -491,7 +510,7 @@ def _preferred_task_valid(task, state, plan, under_cap, unit_idx):
         return False
     x, y = target
     try:
-        x, y = int(x), int(y)
+        x, y = _safe_int(x), _safe_int(y)
         tile = state.tile(x, y)
     except (IndexError, TypeError, ValueError):
         return False
@@ -531,7 +550,7 @@ def _apply_mission_stick(units, ordered_tasks, assignment, prev_missions):
     for j, task in enumerate(ordered_tasks):
         target = task.get("target")
         if isinstance(target, (list, tuple)) and len(target) == 2:
-            index_of.setdefault((int(target[0]), int(target[1]), task.get("kind")), j)
+            index_of.setdefault((_safe_int(target[0]), _safe_int(target[1]), task.get("kind")), j)
     for idx in range(n):
         prev = None
         if isinstance(prev_missions, (list, tuple)) and idx < len(prev_missions):
@@ -541,13 +560,13 @@ def _apply_mission_stick(units, ordered_tasks, assignment, prev_missions):
         target = prev.get("target")
         if not isinstance(target, (list, tuple)) or len(target) != 2:
             continue
-        key = (int(target[0]), int(target[1]), prev.get("kind"))
+        key = (_safe_int(target[0]), _safe_int(target[1]), prev.get("kind"))
         stick_j = index_of.get(key)
         if stick_j is None:
             continue
         hung = out[idx]
-        hung_rank = 10 ** 9 if hung is None else int(ordered_tasks[hung].get("rank", 9))
-        stick_rank = int(ordered_tasks[stick_j].get("rank", 9))
+        hung_rank = 10 ** 9 if hung is None else _safe_int(ordered_tasks[hung].get("rank", 9), 9)
+        stick_rank = _safe_int(ordered_tasks[stick_j].get("rank", 9), 9)
         if hung is not None and hung_rank < stick_rank:
             continue
         holder = next((u for u in range(n) if out[u] == stick_j), None)
@@ -566,9 +585,9 @@ def _record_missions(ordered_tasks, assignment):
         task = ordered_tasks[idx]
         target = task.get("target")
         if isinstance(target, (list, tuple)) and len(target) == 2:
-            missions.append({"target": (int(target[0]), int(target[1])),
+            missions.append({"target": (_safe_int(target[0]), _safe_int(target[1])),
                              "kind": task.get("kind"),
-                             "rank": int(task.get("rank", 9))})
+                             "rank": _safe_int(task.get("rank", 9), 9)})
         else:
             missions.append(None)
     return missions
@@ -584,7 +603,7 @@ def _task_key(task):
     target = task.get("target")
     if not isinstance(target, (list, tuple)) or len(target) != 2:
         return None
-    return (int(target[0]), int(target[1]), task.get("kind", ""))
+    return (_safe_int(target[0]), _safe_int(target[1]), task.get("kind", ""))
 
 
 def _maintain_assignment(units, ordered_tasks, assign_state, state,
@@ -673,8 +692,8 @@ def _maintain_assignment(units, ordered_tasks, assign_state, state,
             tgt = t.get("target")
             if not isinstance(tgt, (list, tuple)):
                 continue
-            dist = abs(ux - int(tgt[0])) + abs(uy - int(tgt[1]))
-            score = int(t.get("rank", 9)) * 10000 + dist
+            dist = abs(ux - _safe_int(tgt[0])) + abs(uy - _safe_int(tgt[1]))
+            score = _safe_int(t.get("rank", 9), 9) * 10000 + dist
             if score < best_score:
                 best_score = score
                 best_j = j
@@ -686,17 +705,17 @@ def _maintain_assignment(units, ordered_tasks, assign_state, state,
     #    nearest unit that is not already on a rank-0 task.
     taken = set(j for j in assignment if j is not None)
     for j, task in enumerate(ordered_tasks):
-        if int(task.get("rank", 9)) != 0 or j in taken:
+        if _safe_int(task.get("rank", 9), 9) != 0 or j in taken:
             continue
         tgt = task.get("target")
         if not isinstance(tgt, (list, tuple)):
             continue
-        tx, ty = int(tgt[0]), int(tgt[1])
+        tx, ty = _safe_int(tgt[0]), _safe_int(tgt[1])
         best_idx = None
         best_dist = 10 ** 9
         for idx in range(n):
             cj = assignment[idx]
-            if cj is not None and int(ordered_tasks[cj].get("rank", 9)) == 0:
+            if cj is not None and _safe_int(ordered_tasks[cj].get("rank", 9), 9) == 0:
                 continue
             ux, uy = units[idx]
             dist = abs(ux - tx) + abs(uy - ty)
@@ -721,8 +740,8 @@ def _maintain_assignment(units, ordered_tasks, assign_state, state,
                         tg2 = t2.get("target")
                         if not isinstance(tg2, (list, tuple)):
                             continue
-                        d2 = abs(ux2 - int(tg2[0])) + abs(uy2 - int(tg2[1]))
-                        s2 = int(t2.get("rank", 9)) * 10000 + d2
+                        d2 = abs(ux2 - _safe_int(tg2[0])) + abs(uy2 - _safe_int(tg2[1]))
+                        s2 = _safe_int(t2.get("rank", 9), 9) * 10000 + d2
                         if s2 < bs:
                             bs = s2
                             bj = jj
@@ -789,7 +808,7 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
             # day-indexed target and could still afford the animal. (Legacy code
             # built only when NO structures existed, so the herd froze at 5.)
             species = plan.get("animal_species", "GOOSE")
-            target = int(plan.get("animal_target", 5))
+            target = _safe_nonnegative_int(plan.get("animal_target", 5), 5)
             if (len(state.animal_structures()) < target
                     and state.money() >= ANIMAL_COST.get(species, 1 << 30)):
                 struct = ANIMALS.get(species, "COOP")
@@ -911,7 +930,7 @@ def _routing_tasks(state, plan, budget, behavior=None):
                         bias = -64
                     add(pos, 1, "harvest", bias=bias)
                 elif _needs_water(tile, state.day):
-                    rank = 0 if tile.get("consecutive_unwatered", 0) >= 1 else 2
+                    rank = 0 if _safe_nonnegative_int(tile.get("consecutive_unwatered", 0)) >= 1 else 2
                     add(pos, rank, "water")
                 elif _needs_fertilizer(tile, state.day):
                     # The elif chain is load-bearing and self-sequencing here.
@@ -922,7 +941,7 @@ def _routing_tasks(state, plan, budget, behavior=None):
                     # the pair closes before the night settle.
                     if fert_carriers:
                         add(pos, 2, "fertilize", fert_carriers)
-                    elif state.shed().get("FERTILIZER", 0) > 0:
+                    elif _safe_nonnegative_int(state.shed().get("FERTILIZER", 0)) > 0:
                         needs_fert_pickup = True
             elif _is_weed(tile) and not state.is_shed_access(x, y):
                 add(pos, 4, "weed")
@@ -946,7 +965,7 @@ def _routing_tasks(state, plan, budget, behavior=None):
                 add(pos, 1, "place", compatible)
             else:
                 for species, structure in ANIMALS.items():
-                    if structure == tile.get("kind") and state.shed().get(species, 0) > 0:
+                    if structure == tile.get("kind") and _safe_nonnegative_int(state.shed().get(species, 0)) > 0:
                         needs_species.add(species)
             continue
         if tile.get("yield_units", 0) > 0:
@@ -955,9 +974,9 @@ def _routing_tasks(state, plan, budget, behavior=None):
             compatible = [index for index in all_units
                           if state.farmer_inventory(index).get("WHEAT", 0) > 0]
             if compatible:
-                rank = 0 if int(tile.get("consecutive_unfed", 0)) >= 1 else 2
+                rank = 0 if _safe_nonnegative_int(tile.get("consecutive_unfed", 0)) >= 1 else 2
                 add(pos, rank, "feed", compatible)
-            elif state.shed().get("WHEAT", 0) > 0:
+            elif _safe_nonnegative_int(state.shed().get("WHEAT", 0)) > 0:
                 needs_wheat = True
         elif not tile.get("cared_today", False):
             # P0 axis 1 (open_care): elevate CARE above bootstrap planting on the
@@ -971,7 +990,7 @@ def _routing_tasks(state, plan, budget, behavior=None):
 
     add_crop_free = False
     if plan.get("enable_animals"):
-        target = int(plan.get("animal_target", 5))
+        target = _safe_nonnegative_int(plan.get("animal_target", 5), 5)
         if len(structures) < target and state.day >= 1:
             for pos in free:
                 add(pos, 1, "build")
@@ -1040,22 +1059,22 @@ def _behavior_context(state):
     """
     p = _strategy.params(_strategy.L_BEHAVIORAL_SEARCH)
     on = _strategy.is_enabled(_strategy.L_BEHAVIORAL_SEARCH)
-    day = int(state.day)
+    day = _safe_nonnegative_int(state.day)
     herd = len(state.animal_structures())
     return {
         "on": on,
         "open_care": on and bool(p.get("open_care", False))
-        and day <= int(p.get("open_care_day", 1)),
+        and day <= _safe_nonnegative_int(p.get("open_care_day", 1), 1),
         "early_wheat": on and bool(p.get("early_wheat_procure", False))
-        and day <= int(p.get("early_wheat_day", 3)),
+        and day <= _safe_nonnegative_int(p.get("early_wheat_day", 3), 3),
         "herd_rebalance": on and bool(p.get("large_herd_rebalance", False))
-        and herd >= int(p.get("large_herd_threshold", 12)),
+        and herd >= _safe_nonnegative_int(p.get("large_herd_threshold", 12), 12),
         "herd": herd,
     }
 
 
 def _sort_tasks(tasks):
-    return sorted(tasks, key=lambda task: int(task.get("seq", 0)))
+    return sorted(tasks, key=lambda task: _safe_int(task.get("seq", 0)))
 
 
 def build_turn_actions(state, plan, routing_mode=None, missions=None,
@@ -1078,7 +1097,7 @@ def build_turn_actions(state, plan, routing_mode=None, missions=None,
     budget = _plant_budget(state)
     placed = max(1, _placed_animal_count(state))
     configured_pickup_batch = plan.get("feed_pickup_batch")
-    pickup_batch = (int(configured_pickup_batch)
+    pickup_batch = (_safe_nonnegative_int(configured_pickup_batch, 1)
                     if configured_pickup_batch is not None else
                     max(1, (placed + max(1, len(units)) - 1) // max(1, len(units))))
     # P0: resolve behavioral-search knobs once per turn (cheap; all False unless
@@ -1094,8 +1113,8 @@ def build_turn_actions(state, plan, routing_mode=None, missions=None,
             "home_quadrants": [unit_home_quadrant(i, unlocked)
                                for i in range(len(units))],
             "quadrant_of": state.quadrant_of,
-            "zone_penalty": int(rp.get("zone_penalty", 6)),
-            "shed_penalty": int(rp.get("shed_penalty", 4)),
+            "zone_penalty": _safe_int(rp.get("zone_penalty", 6), 6),
+            "shed_penalty": _safe_int(rp.get("shed_penalty", 4), 4),
         }
     ordered_tasks = _sort_tasks(tasks)
     if (assign_state is not None
@@ -1109,7 +1128,7 @@ def build_turn_actions(state, plan, routing_mode=None, missions=None,
         assignment = _apply_mission_stick(units, ordered_tasks, assignment, missions)
     if isinstance(missions, list):
         missions[:] = _record_missions(ordered_tasks, assignment)
-    pickup_remaining = ({"WHEAT": int(state.shed().get("WHEAT", 0) or 0)}
+    pickup_remaining = ({"WHEAT": _safe_nonnegative_int(state.shed().get("WHEAT", 0))}
                         if plan.get("shared_pickup_budget") else None)
     actions = []
     for idx, pos in enumerate(units):
@@ -1121,7 +1140,8 @@ def build_turn_actions(state, plan, routing_mode=None, missions=None,
         if (pickup_remaining is not None and len(action) >= 3
                 and action[:2] == ["PICKUP", "WHEAT"]):
             pickup_remaining["WHEAT"] = max(
-                0, int(pickup_remaining.get("WHEAT", 0)) - int(action[2])
+                0, _safe_nonnegative_int(pickup_remaining.get("WHEAT", 0))
+                - _safe_nonnegative_int(action[2], 0)
             )
         actions.append(action)
     return actions
@@ -1140,9 +1160,10 @@ def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1, behavior=None
             for species, structure in ANIMALS.items():
                 if structure == t.get("kind") and state.animals_in_backpack(species, unit_idx) > 0:
                     return ["PLACE", species]
-        elif t.get("yield_units", 0) > 0:
+        elif _safe_nonnegative_int(t.get("yield_units", 0)) > 0:
             return ["HARVEST"]
-        elif not t.get("fed_today", False) and inv.get("WHEAT", 0) > 0:
+        elif (not t.get("fed_today", False)
+              and _safe_nonnegative_int(inv.get("WHEAT", 0)) > 0):
             return ["FEED"]
         elif t.get("fed_today", False) and not t.get("cared_today", False):
             return ["CARE"]
@@ -1156,13 +1177,14 @@ def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1, behavior=None
         # Empty structures may still need an animal from the shed (non-book
         # fallback).  Pick a species whose structure matches an empty tile.
         for species in ("COW", "SHEEP", "GOOSE"):
-            if inv.get(species, 0) == 0 and state.shed().get(species, 0) > 0:
+            if (_safe_nonnegative_int(inv.get(species, 0)) == 0
+                    and _safe_nonnegative_int(state.shed().get(species, 0)) > 0):
                 return ["PICKUP", species, 1]
-        stock = (int(pickup_remaining.get("WHEAT", 0))
+        stock = (_safe_nonnegative_int(pickup_remaining.get("WHEAT", 0))
                  if pickup_remaining is not None
-                 else int(state.shed().get("WHEAT", 0)))
+                 else _safe_nonnegative_int(state.shed().get("WHEAT", 0)))
         if inv.get("WHEAT", 0) == 0 and stock > 0:
-            n = min(stock, max(1, int(pickup_batch)))
+            n = min(stock, max(1, _safe_nonnegative_int(pickup_batch, 1)))
             return ["PICKUP", "WHEAT", n]
         return None
     # 1) On an animal structure tile: place / tend.
@@ -1175,10 +1197,10 @@ def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1, behavior=None
                 return ["PLACE", species]
         return None
     # occupied: harvest product, feed, care, collect fertilizer (priority order)
-    if t.get("yield_units", 0) > 0:
+    if _safe_nonnegative_int(t.get("yield_units", 0)) > 0:
         return ["HARVEST"]
     if not t.get("fed_today", False):
-        if state.farmer_inventory(unit_idx).get("WHEAT", 0) > 0:
+        if _safe_nonnegative_int(state.farmer_inventory(unit_idx).get("WHEAT", 0)) > 0:
             return ["FEED"]
         return None  # no WHEAT in backpack -> movement layer routes to shed
     if not t.get("cared_today", False):
@@ -1190,8 +1212,8 @@ def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1, behavior=None
         # room. Guarded by the behavioral_search layer; unchanged otherwise.
         if ((behavior and behavior.get("early_wheat"))
                 or plan.get("early_wheat_topup")) and \
-                state.shed().get("WHEAT", 0) > 0 and \
-                sum(int(v) for v in state.shed().values()) < SHED_CAPACITY:
+                _safe_nonnegative_int(state.shed().get("WHEAT", 0)) > 0 and \
+                sum(_safe_nonnegative_int(v) for v in state.shed().values()) < SHED_CAPACITY:
             return ["BUY_PRODUCT", "WHEAT", 1]
         return ["COLLECT_FERTILIZER"]
     return None
@@ -1204,7 +1226,7 @@ def _placed_animal_count(state):
 
 def _animal_urgent(tile):
     return (tile.get("animal") and not tile.get("fed_today", False)
-            and int(tile.get("consecutive_unfed", 0)) >= 1)
+            and _safe_nonnegative_int(tile.get("consecutive_unfed", 0)) >= 1)
 
 
 def _nearest_animal_task(pos, state, plan, claimed=None, unit_idx=0,
@@ -1245,12 +1267,12 @@ def _nearest_animal_task(pos, state, plan, claimed=None, unit_idx=0,
                     actionable.append((sx, sy))
                     break
             continue
-        if st.get("yield_units", 0) > 0:
+        if _safe_nonnegative_int(st.get("yield_units", 0)) > 0:
             actionable.append((sx, sy))
         elif not st.get("fed_today", False):
-            if inv.get("WHEAT", 0) > 0:
+            if _safe_nonnegative_int(inv.get("WHEAT", 0)) > 0:
                 actionable.append((sx, sy))
-            elif state.shed().get("WHEAT", 0) > 0:
+            elif _safe_nonnegative_int(state.shed().get("WHEAT", 0)) > 0:
                 needs_wheat = True
         elif not st.get("cared_today", False) or st.get("fertilizer_available", False):
             actionable.append((sx, sy))
