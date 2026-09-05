@@ -311,6 +311,20 @@ class GameState:
                     out.append((x, y, t))
         return out
 
+    def occupied_animal_structures(self):
+        """Return only animal structures that still contain a live animal.
+
+        Empty coops/pastures remain visible through :meth:`animal_structures`
+        for capacity- and placement-aware consumers, but herd-sized decisions
+        should read this helper so escaped animals do not masquerade as live
+        inventory.
+        """
+        return [
+            (x, y, tile)
+            for (x, y, tile) in self.animal_structures()
+            if isinstance(tile, dict) and tile.get("animal")
+        ]
+
     def shed_access_tiles(self):
         """Four inner-corner tiles around the shed (kaggriculture._shed_access_tiles)."""
         half = BOARD_SIZE // 2

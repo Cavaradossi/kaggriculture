@@ -237,12 +237,28 @@ def _staged_land_target(state, params=None):
     decides promotion; until then the flag is OFF and this code path is dead.
     """
     params = params or _strategy.params(_strategy.L_STAGED_CAP2)
-    day = int(state.day)
     money = state.money()
     owned = max(0, len(list(state.farm.get("unlocked_quadrants", ["NW"]))) - 1)
     # Reserve enough to still hire a crew next morning after a land purchase.
     reserve = LAND_CASH_RESERVE + WORKING_CAPITAL
-    herd = len(state.animal_structures())
+    desired = _staged_land_desired(state, params)
+    k = owned
+    for price in LAND_PRICES[owned:]:
+        if k >= desired:
+            break
+        if money - price - reserve < 0:
+            break
+        money -= price
+        k += 1
+    return k
+
+
+def _staged_land_desired(state, params=None):
+    """Return the staged calendar target before the cash clamp."""
+    params = params or _strategy.params(_strategy.L_STAGED_CAP2)
+    day = int(state.day)
+    owned = max(0, len(list(state.farm.get("unlocked_quadrants", ["NW"]))) - 1)
+    herd = len(state.occupied_animal_structures())
     first_day = int(params.get("first_land_day", 6))
     second_day = int(params.get("second_land_day", 11))
     third_day = int(params.get("third_land_day", 12))
@@ -262,17 +278,7 @@ def _staged_land_target(state, params=None):
             and crops >= int(params.get("third_land_min_crops", 50))):
         desired = 3
     desired = min(desired, int(params.get("max_paid_land", 2)))
-    desired = max(owned, desired)
-    # Cap by what we can actually afford from the current owned count.
-    k = owned
-    for price in LAND_PRICES[owned:]:
-        if k >= desired:
-            break
-        if money - price - reserve < 0:
-            break
-        money -= price
-        k += 1
-    return k
+    return max(owned, desired)
 
 
 def _opponent_wheat_pressure(opp_intervals):
@@ -825,7 +831,7 @@ def _option_consumer_state(state, buy_land_target, hire_count, plant_caps):
         return None
     day = int(state.day)
     paid_land = _paid_land_count(state)
-    herd = len(state.animal_structures())
+    herd = len(state.occupied_animal_structures())
     crop_units = sum(state.crop_count(crop) for crop in CROPS)
     shed_used = sum(max(0, int(state.shed().get(product, 0) or 0))
                     for product in PRODUCTS)
@@ -938,7 +944,7 @@ def _option_consumer_v2_state(state, buy_land_target, hire_count, plant_caps):
         return None
     day = int(state.day)
     paid_land = _paid_land_count(state)
-    herd = len(state.animal_structures())
+    herd = len(state.occupied_animal_structures())
     crop_units = sum(state.crop_count(crop) for crop in CROPS)
     shed_used = sum(max(0, int(state.shed().get(product, 0) or 0))
                     for product in PRODUCTS)
@@ -1093,7 +1099,7 @@ def _option_consumer_v3_state(state, buy_land_target, hire_count, plant_caps,
         return None
     day = int(state.day)
     paid_land = _paid_land_count(state)
-    herd = len(state.animal_structures())
+    herd = len(state.occupied_animal_structures())
     crop_units = sum(state.crop_count(crop) for crop in CROPS)
     shed_used = sum(max(0, int(state.shed().get(product, 0) or 0))
                     for product in PRODUCTS)
@@ -1792,7 +1798,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
     # OFF) leaves `plan` untouched, so behaviour is byte-identical to production.
     if _strategy.is_enabled(_strategy.L_PLANNER_BEHAVIOR):
         pb = _strategy.params(_strategy.L_PLANNER_BEHAVIOR)
-        herd_n = len(state.animal_structures())
+        herd_n = len(state.occupied_animal_structures())
         # Axis 1 -- early tend existing animals: signal the scheduler to route
         # idle/available units to uncared animals (CARE) at highest priority.
         # CRITICAL coupling (found via P5 diagnostic): the scheduler's branch order
@@ -1815,7 +1821,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
             if care_mode == "day":
                 care_fire = day_ok
             elif care_mode in ("uncared", "uncared_herd") and day_ok:
-                _animals = list(state.animal_structures())
+                _animals = list(state.occupied_animal_structures())
                 _uncared = sum(
                     1 for (_x, _y, _t) in _animals
                     if not _t.get("cared_today", False))

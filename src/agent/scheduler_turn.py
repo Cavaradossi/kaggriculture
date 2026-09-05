@@ -807,6 +807,9 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
             # Expand the herd: build a new pasture whenever we are below the
             # day-indexed target and could still afford the animal. (Legacy code
             # built only when NO structures existed, so the herd froze at 5.)
+            # This gate is intentionally capacity-based: empty coops/pastures
+            # still count as housing, and PLACE tasks refill them without a new
+            # BUILD. Only true structural shortage should open fresh pasture.
             species = plan.get("animal_species", "GOOSE")
             target = _safe_nonnegative_int(plan.get("animal_target", 5), 5)
             if (len(state.animal_structures()) < target
@@ -991,6 +994,9 @@ def _routing_tasks(state, plan, budget, behavior=None):
     add_crop_free = False
     if plan.get("enable_animals"):
         target = _safe_nonnegative_int(plan.get("animal_target", 5), 5)
+        # Same capacity gate as the direct-action planner: empty animal
+        # structures are refillable housing, not evidence that we need another
+        # BUILD task.
         if len(structures) < target and state.day >= 1:
             for pos in free:
                 add(pos, 1, "build")
@@ -1060,7 +1066,7 @@ def _behavior_context(state):
     p = _strategy.params(_strategy.L_BEHAVIORAL_SEARCH)
     on = _strategy.is_enabled(_strategy.L_BEHAVIORAL_SEARCH)
     day = _safe_nonnegative_int(state.day)
-    herd = len(state.animal_structures())
+    herd = len(state.occupied_animal_structures())
     return {
         "on": on,
         "open_care": on and bool(p.get("open_care", False))

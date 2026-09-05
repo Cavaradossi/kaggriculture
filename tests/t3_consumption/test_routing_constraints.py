@@ -4,10 +4,11 @@ import pytest
 
 from src.agent.routing import (greedy_assignment, hungarian_assignment,
                                unit_home_quadrant, zone_assignment)
-from src.agent.scheduler_turn import (_plant_budget, _routing_tasks,
-                                      _sort_tasks, _unit_action,
-                                      build_turn_actions)
+from src.agent.scheduler_turn import (_behavior_context, _plant_budget,
+                                      _routing_tasks, _sort_tasks,
+                                      _unit_action, build_turn_actions)
 from src.agent.market_planner import _cohort_sell_cap, build_market_orders
+from src.agent.planner_day import _staged_land_target
 from src.agent.state_parser import GameState
 from src.agent import strategy
 
@@ -104,6 +105,58 @@ def test_valid_farmer_keeps_only_valid_hand_positions():
     state.farm["farmer"] = [4, 4]
     state.farm["hands"] = [[5, 5], [6, 6, 7], ["bad", 2]]
     assert state.unit_positions() == [(4, 4), (5, 5)]
+
+
+def test_occupied_animal_structures_ignore_empty_coops_and_pastures():
+    state = _state([{}, {}])
+    state.farm["tiles"][0][0] = {
+        "kind": "PASTURE", "yield_units": 0, "fed_today": False,
+        "cared_today": False, "fertilizer_available": False,
+        "consecutive_unfed": 0,
+    }
+    state.farm["tiles"][0][1] = {
+        "kind": "COOP", "animal": "GOOSE", "yield_units": 0,
+        "fed_today": False, "cared_today": False,
+        "fertilizer_available": False, "consecutive_unfed": 1,
+    }
+
+    assert len(state.animal_structures()) == 2
+    assert state.occupied_animal_structures() == [(1, 0, state.farm["tiles"][0][1])]
+
+
+def test_staged_land_target_ignores_empty_animal_structures():
+    state = _state([{}, {}])
+    state.day = 6
+    state.hour = 0
+    state.step = state.day * 24
+    state.farm["tiles"][0][0] = {
+        "kind": "PASTURE", "yield_units": 0, "fed_today": False,
+        "cared_today": False, "fertilizer_available": False,
+        "consecutive_unfed": 0,
+    }
+    state.farm["tiles"][0][1] = {
+        "kind": "PASTURE", "yield_units": 0, "fed_today": False,
+        "cared_today": False, "fertilizer_available": False,
+        "consecutive_unfed": 0,
+    }
+    state.farm["tiles"][0][2] = {
+        "kind": "PASTURE", "yield_units": 0, "fed_today": False,
+        "cared_today": False, "fertilizer_available": False,
+        "consecutive_unfed": 0,
+    }
+    state.farm["tiles"][0][3] = {
+        "kind": "PASTURE", "yield_units": 0, "fed_today": False,
+        "cared_today": False, "fertilizer_available": False,
+        "consecutive_unfed": 0,
+    }
+    state.farm["tiles"][0][4] = {
+        "kind": "PASTURE", "yield_units": 0, "fed_today": False,
+        "cared_today": False, "fertilizer_available": False,
+        "consecutive_unfed": 0,
+    }
+
+    assert _staged_land_target(state) == 0
+    assert _behavior_context(state)["herd"] == 0
 
 
 def test_malformed_shed_and_tile_values_do_not_break_routing():
