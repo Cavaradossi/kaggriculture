@@ -1474,10 +1474,12 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
     staged_params = _strategy.params(_strategy.L_STAGED_CAP2)
     if staged:
         buy_land_target = _staged_land_target(state, staged_params)
+        land_desired_target = _staged_land_desired(state, staged_params)
     else:
         # Progressive land target: recomputed every turn as money grows, so we
         # keep buying NE/SW/SE the moment we can afford them (not just on step 0).
         buy_land_target = _live_land_target(state, seed_cost, want, bootstrap)
+        land_desired_target = buy_land_target
     if bootstrap_animals and not staged:
         # Current router/maintenance capacity cannot monetize more than one
         # extra quadrant.  Paired local ablation (seeds 0..2) gave cap-1
@@ -1674,7 +1676,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         "sell_products": list(SELL_PRODUCTS),
         "buy_land": buy_land,
         "buy_land_target": buy_land_target,
+        "land_desired_target": land_desired_target,
         "staged_cap2": staged,
+        "intraday_buy_land": _strategy.is_enabled(_strategy.L_INTRADAY_BUY_LAND),
         "spatial_cluster": bool(
             _strategy.is_enabled(_strategy.L_SPATIAL_CLUSTER)
             or (staged and staged_params.get("spatial_cluster", True))

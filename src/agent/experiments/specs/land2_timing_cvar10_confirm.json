@@ -1,0 +1,30 @@
+{
+  "card": "CARD-LAND2-TIMING-CONFIRM",
+  "engine": "kaggle-environments==1.32.7",
+  "candidate": {
+    "layers": {
+      "intraday_buy_land": true
+    },
+    "params_by_layer": {}
+  },
+  "control": {
+    "layers": {},
+    "params_by_layer": {}
+  },
+  "tail_metric": {
+    "name": "CVaR10",
+    "definition": "mean of the worst ceil(0.10*n) mirrored game-row final rewards, at least one row",
+    "raw_minimum": "diagnostic_only"
+  },
+  "splits": {
+    "train": [1200, 1263],
+    "validation": [1264, 1327],
+    "holdout": [1328, 1391]
+  },
+  "parallel": {
+    "train_and_validation": true,
+    "validation_sealed_until_train_pass": true,
+    "holdout_precompute": false,
+    "default_workers": "min(max(1,cpu_count()-2),8)"
+  }
+}

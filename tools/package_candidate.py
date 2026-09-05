@@ -36,13 +36,16 @@ BACKUP = STRATEGY + ".prod_backup"
 
 
 def apply_spec(prod, spec):
+    # New prereg cards keep candidate/control under explicit namespaces;
+    # retain support for the older flat reverify specs.
+    candidate_spec = spec.get("candidate", spec)
     cand = {
         "routing_mode": spec.get("routing") or prod.get("routing_mode"),
         "layers": dict(prod.get("layers", {})),
         "params": {k: dict(v) for k, v in prod.get("params", {}).items()},
     }
-    cand["layers"].update(spec.get("layers", {}))
-    for k, vals in (spec.get("params_by_layer") or {}).items():
+    cand["layers"].update(candidate_spec.get("layers", {}))
+    for k, vals in (candidate_spec.get("params_by_layer") or {}).items():
         cand["params"].setdefault(k, {}).update(vals)
     if "_note" in prod:
         cand["_note"] = prod["_note"]

@@ -29,7 +29,16 @@
       "validation": {"lo": 248, "hi": 279, "unread_until_train_pass": true},
       "holdout": {"lo": 364, "hi": 395, "sealed": true}
     },
-    "reservation_status": "Reserved for a new preregistered card after hardening is integrated; no validation or holdout access is authorized by this registry entry alone."
+    "land2_timing_cvar10_confirm": {
+      "card": "CARD-LAND2-TIMING-CONFIRM",
+      "branch": "exp/win/land2-timing-cvar10-confirm",
+      "train": {"lo": 1200, "hi": 1263},
+      "validation": {"lo": 1264, "hi": 1327, "unread_until_train_pass": true},
+      "holdout": {"lo": 1328, "hi": 1391, "sealed": true},
+      "engine": "kaggle-environments==1.32.7",
+      "reservation_status": "RESERVED_AND_UNREAD"
+    },
+    "reservation_status": "The 216-279/364-395 block remains reserved but is not used by this card. The land2 CVaR10 card has a separate 1200-1391 reservation; validation and holdout remain sealed by preregistration."
   },
   "e0_calibrate": [600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615],
   "e1_train": {"lo": 616, "hi": 647},

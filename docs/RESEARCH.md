@@ -558,6 +558,18 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **证据**：`.wt_dump_gate/src/agent/experiments/results/dump_gate/{probe_ledger.json,decision.json}`。
 - **禁止**：2h 窗未到不上传；把 POSTHOC holdout 当预注册晋级；把 `55599729` 早期低分当锁定上限。
 
+### CARD-LAND2-TIMING-CONFIRM Intraday land timing vs production control
+
+- **状态**：`DECIDED_ACCEPT`。三段 split 均 `STRICTLY_BETTER`；train `46/0/18`、validation `49/0/15`、holdout `51/0/13`，candidate mean/CVaR10 均高于 control，land2 中位从 day 9 前移到 day 7，0 crash / 0 illegal / 0 non-DONE，hour0 WOOL SELL = 0。候选包已通过 `tools/submission_guard.py`（current latest-two `{55931105, 55772526}`，limits `numAllowedNow=5`）。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：`EVAL-01 -> explicit upload authorization`
+- **问题**：`ECON-01`、`EVAL-01`
+- **假设**：`intraday_buy_land` 在 `hour > HIRE_LAST_HOUR` 后只看 `state.money()` 和既有 `cash_reserve / WORKING_CAPITAL`，不把同回合未确认 SELL 收益计入现金；实验结果支持该行为改善 land2 时机且不拖累 tail。
+- **预注册门**：`train` / `validation` / `holdout` 分离，`CVaR10(final reward)` 作为 promotion tail metric；`raw min` 只做诊断。旧 factorial 的 raw-min 硬门在 3/6 split 上翻转，信息量不足，因此不再作为单独 veto。
+- **证据**：`src/agent/experiments/prereg/land2_timing_cvar10_confirm.json`、`src/agent/experiments/specs/land2_timing_cvar10_confirm.json`、`tools/land2_timing_cvar10_gate.py`、`src/agent/experiments/results/land2_timing_cvar10_confirm/`。
+- **停止**：若后续上传窗口或审计失败，则记录到 `docs/SUBMISSIONS.md` / `docs/EXPERIMENT_HISTORY.md` 后再处理，不回退此卡的结果。
+
 ### CARD-OVERLAY-FORCESELL Always dump_shed from day 8
 
 - **状态**：`DECIDED_ACCEPT`（已上传，未合入 `main`）。分支 `exp/win/overlay-window`，工作区 `.wt_overlay_window`。窗口化 overlay 与二次 sanitize 相对 sticky 为 `WORSE` 或行为恒等。Always `force_sell` 通过 smoke/validation/holdout。

@@ -1,0 +1,138 @@
+{
+  "id": "land2-timing-cvar10-confirm-001",
+  "card": "CARD-LAND2-TIMING-CONFIRM",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": "yes",
+  "distance_to_upload": [
+    "fresh paired train gate on seeds 1200-1263",
+    "single sealed validation adjudication on seeds 1264-1327",
+    "single sealed holdout gate on seeds 1328-1391",
+    "EVAL-01",
+    "release/package/submission_guard",
+    "current latest-two and submission-limits query",
+    "explicit upload authorization"
+  ],
+  "hypothesis": "Allowing the staged production planner to buy at most one next paid quadrant after the hire packet, when the calendar wants it and current state.money() plus the existing reserve can pay for it, will move the second-land transition earlier without sacrificing the production control lower tail.",
+  "baseline": {
+    "name": "production control",
+    "commit": "origin/main@3608fc8 plus common animal-count repair 0d7fcbd",
+    "engine": "kaggle-environments==1.32.7",
+    "production_defaults": {
+      "staged_cap2": true,
+      "terminal_sweep": true,
+      "opening_book": false,
+      "intraday_buy_land": false,
+      "wheat_full_cap": 50,
+      "melon_early_cap": 15
+    }
+  },
+  "candidate": {
+    "name": "land_timing",
+    "layers": {
+      "intraday_buy_land": true
+    },
+    "params_by_layer": {},
+    "unique_behavior_difference": "Only the intraday_buy_land layer is enabled. The common baseline repair changes live-animal counting while preserving animal_structures() capacity semantics."
+  },
+  "inputs": {
+    "problem_map": [
+      "ECON-01",
+      "EVAL-01"
+    ],
+    "mechanism_source": "archive/win/intraday-buy-land",
+    "engine_pin": "kaggle-environments==1.32.7",
+    "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+    "seed_scan": {
+      "status": "PASS",
+      "scanned_refs": "all local and remote refs",
+      "scanned_paths": [
+        "src/agent/experiments/prereg",
+        "src/agent/experiments/results",
+        "branch manifests and current research docs"
+      ],
+      "requested_ranges": [
+        "1200-1263",
+        "1264-1327",
+        "1328-1391"
+      ],
+      "conflicts": []
+    }
+  },
+  "splits": {
+    "train": {
+      "lo": 1200,
+      "hi": 1263,
+      "n_clusters": 64,
+      "games_per_arm": 128,
+      "read_validation_if": "train STRICTLY_BETTER"
+    },
+    "validation": {
+      "lo": 1264,
+      "hi": 1327,
+      "n_clusters": 64,
+      "games_per_arm": 128,
+      "sealed_until": "train gate passes",
+      "read_exactly_once_if": "train STRICTLY_BETTER"
+    },
+    "holdout": {
+      "lo": 1328,
+      "hi": 1391,
+      "n_clusters": 64,
+      "games_per_arm": 128,
+      "sealed": true,
+      "read_exactly_once_if": "validation STRICTLY_BETTER"
+    }
+  },
+  "metrics": {
+    "primary": [
+      "seed-cluster paired W/D/L after summing both seat orientations",
+      "Wilson 95% lower bound",
+      "candidate mean final reward >= production control mean",
+      "candidate CVaR10(final reward) >= production control CVaR10(final reward)"
+    ],
+    "diagnostic": [
+      "raw minimum final reward",
+      "day-9 realised strawberry-shop strata",
+      "land2 day and hour",
+      "first BUY_LAND hour histogram",
+      "hour-0 WOOL SELL count",
+      "candidate/control seed and seat alignment"
+    ],
+    "cvar10_definition": "Sort the mirrored game-row final rewards and average the worst ceil(10% of rows), with at least one row. CVaR10 is a promotion risk metric; raw minimum remains diagnostic and is not a standalone veto for this card."
+  },
+  "gate": {
+    "train": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean reward and CVaR10 are not below matched production control, all candidate and control statuses are DONE, and crash/illegal/non-DONE counts are zero.",
+    "validation": "Apply the identical gate exactly once to the sealed validation artifact after train passes.",
+    "holdout": "Apply the identical gate exactly once to the sealed holdout artifact after validation passes.",
+    "raw_minimum": "Report candidate and control raw minimum values and their delta, but do not use raw minimum as a separate promotion veto.",
+    "stratification": "Report low/high/unknown day-9 realised strawberry-shop strata without replacing the pooled gate."
+  },
+  "design": {
+    "seat_pairing": "Every seed runs candidate-first and control-first. One seed cluster is one independent unit after summing both seat margins.",
+    "control_reuse": "Control uses the same immutable production-control override for every comparison and never receives candidate overrides.",
+    "parallel_execution": "Train and validation may be computed by independent spawned processes. Validation output is sealed and only its completion status and SHA-256 may be observed before train adjudication.",
+    "holdout_execution": "Holdout is not precomputed; it starts only after validation passes.",
+    "worker_default_windows": "min(max(1, cpu_count()-2), 8), with --workers allowed to lower it."
+  },
+  "boundaries": {
+    "land_window": "Candidate BUY_LAND is allowed only when hour > HIRE_LAST_HOUR and at most one BUY_LAND is emitted per turn.",
+    "hour0": "Hour 0 remains fertilizer-only for sales; candidate emits no hour-0 BUY_LAND or WOOL SELL.",
+    "cash": "BUY_LAND uses current state.money() and max(cash_reserve, WORKING_CAPITAL); unconfirmed SELL proceeds are never used.",
+    "caps": "Crop caps, route, scheduler, market cadence, animal targets, and terminal logic remain production defaults.",
+    "defaults": "Production strategy.json keeps intraday_buy_land false and the OFF path is required to be byte-equivalent."
+  },
+  "stop_rules": {
+    "train_failure": "Record DECIDED_INCONCLUSIVE or DECIDED_REJECT, do not read validation or holdout, do not retune, do not rerun this card, and do not upload.",
+    "validation_failure": "Record the decision, do not read holdout, do not retune, do not rerun this card, and do not upload.",
+    "holdout_failure": "Record the decision and do not upload.",
+    "invalid_scope": "Projected sale cash, land_funding_sell, extra crop/cap changes, or any non-declared behavior invalidates the card."
+  },
+  "deliverables": {
+    "spec": "src/agent/experiments/specs/land2_timing_cvar10_confirm.json",
+    "gate_tool": "tools/land2_timing_cvar10_gate.py",
+    "result": "src/agent/experiments/results/land2_timing_cvar10_confirm.json",
+    "sealed_validation": "src/agent/experiments/results/land2_timing_cvar10_confirm/validation.sealed.json"
+  },
+  "upload_policy": "No upload is authorized by this preregistration. A complete pass still requires EVAL-01, release/package, fail-closed submission_guard, current latest-two and submission-limits, and explicit user authorization."
+}

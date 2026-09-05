@@ -48,6 +48,12 @@ paired winrate、scripted opponent matrix 和 replay diagnostic 的
 的阻塞门，但在对应发布或晋级清单中仍必须显式运行。分层是隔离成本，不是删除安全断言；
 T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速覆盖。
 
+`CARD-LAND2-TIMING-CONFIRM` 的 gate runner `tools/land2_timing_cvar10_gate.py`
+属于 `promotion`/research batch：train、validation、holdout 三段 seed disjoint，
+validation 可先被 sealed 计算但在 train 通过前不得判读，holdout 必须在 validation 通过后
+才开始。该卡的 promotion tail metric 是 `CVaR10(final reward)`；raw minimum 只做诊断，
+不再是单独 veto。`pytest -q` 只覆盖相关 contract/focused tests，不替代这张卡的 paired gate。
+
 ## 2. 记录格式与状态
 
 每个测试记录：`id / layer / source_hash / seed / initial_state / actions / oracle / observed / status / regression_file`。
