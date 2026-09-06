@@ -37,3 +37,17 @@ No file is removed unless `rg` and `git grep` show no effective reference, dynam
 4. `market_planner.py`, `state_parser.py`, `strategy.py`: only unambiguous private names.
 
 Experiment identifiers and public action/configuration names remain unchanged.
+
+## Reference audit snapshot
+
+The 2026-09-06 audit found 165 private functions/classes in `src/agent`. The following are explicit KEEP_ARCHIVE or COMPAT_RENAME examples because they are referenced by tests, offline tools, dynamic loading, or governance records:
+
+| Symbol family | Evidence boundary | Classification |
+|---|---|---|
+| `policy._Session`, `policy._SESSIONS` | cross-turn state and tests | COMPAT_RENAME |
+| `strategy.L_*` including `E6`, `Q56`, `V2` labels | serialized configuration and experiment records | KEEP_ARCHIVE |
+| `ledger.*` private helpers | accounting source and differential tests | KEEP_ARCHIVE |
+| `market_planner.*`, `planner_day.*`, `scheduler_turn.*` | production path plus layered tests | SAFE_RENAME only per function |
+| `l0_starter`, `opening_book`, `e6_consumer`, `market_impact`, `meta_controller` | explicit test/offline entry or guarded feature layer | KEEP_ARCHIVE |
+
+Short names such as `c`, `j`, `st`, `q`, `idx`, and coordinate pairs are not automatically safe to replace: each occurrence must be reviewed in its enclosing function because several represent distinct domains (crop, task, state, quantity, or index).
