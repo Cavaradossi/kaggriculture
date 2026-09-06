@@ -2,6 +2,18 @@
 
 本文记录公开实现的结构级审计和本地代码卫生边界。公开分数只作为带时间的外部观察，不作为机制证明或生产授权。
 
+## 留存与更新规则
+
+应当拉取代码，但采用分层留存：
+
+1. **临时副本**：用 `kaggle kernels pull <owner>/<slug> -p .research/open_source/<slug> -m` 获取源码和元数据，只用于静态审计；目录保持 ignored，不进入 submission package。
+2. **长期证据**：提交 notebook 的 owner、slug、精确拉取命令、`captured_at`、页面更新时间、版本/commit（若有）、源码包 SHA-256 和审计结论。不把没有明确许可证的第三方代码复制进生产源码。
+3. **可移植实现**：只有经过本地重写、许可证确认、disjoint seed 验证和研究卡门禁后，才进入 `src/agent`；移植代码必须保留来源注释和与原实现的差异说明。
+
+外部页面会变化，因此每次复查都新建一条带时间的记录，不覆盖旧结论。页面分数只记录为当时快照；结构结论只有在源码再次拉取、哈希变化检查和本地复现实验后才能升级。每次新 notebook 出现、源码 hash 改变、赛事引擎 pin 改变或当前研究卡切换时更新本文；单纯分数波动不触发生产改动。
+
+当前建议留存的首批来源是：`destbreso/97-predictable-extracting-decision-trees`、`paiky1995/inside-the-kaggriculture-market-machine`、`thomastschinkel/kaggriculture-public-state-router-74-5-win-rate`、`flexonafft/kaggriculture-adaptive-farm-intelligence` 和 `prvsiyan/where-the-wheat-remembers-tomorrow-kaggriculture`。Apex 已完成一次源码留存与结构审计；其余来源在网络可用时按同一规则拉取。
+
 ## 当前结论
 
 本地实现的主要优势是可验证性：引擎 1.32.7 已 pin，`ledger` 统一经济推导，`state_parser`/`safety_layer` 提供异常降级，Hungarian 路由处理单位任务分配，回放 catalog 对 raw、哈希和派生指标 fail-closed。生产配置只启用 `staged_cap2` 与 `terminal_sweep`，研究层默认关闭。
