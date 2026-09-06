@@ -14,6 +14,8 @@
 
 当前建议留存的首批来源是：`destbreso/97-predictable-extracting-decision-trees`、`paiky1995/inside-the-kaggriculture-market-machine`、`thomastschinkel/kaggriculture-public-state-router-74-5-win-rate`、`flexonafft/kaggriculture-adaptive-farm-intelligence` 和 `prvsiyan/where-the-wheat-remembers-tomorrow-kaggriculture`。Apex 已完成一次源码留存与结构审计；其余来源在网络可用时按同一规则拉取。
 
+2026-09-06 批量审计结果保存在 ignored manifest `.research/open_source/manifest.json`：Adaptive Farm、Apex、800 paired 成功并记录文件 SHA-256；Decision Trees、Market Machine、Public State Router、Wheat 拉取因 Kaggle API 连接重置失败，manifest 保留了错误和时间戳，不能视为已审计源码。
+
 ## 当前结论
 
 本地实现的主要优势是可验证性：引擎 1.32.7 已 pin，`ledger` 统一经济推导，`state_parser`/`safety_layer` 提供异常降级，Hungarian 路由处理单位任务分配，回放 catalog 对 raw、哈希和派生指标 fail-closed。生产配置只启用 `staged_cap2` 与 `terminal_sweep`，研究层默认关闭。

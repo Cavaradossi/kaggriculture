@@ -1,0 +1,25 @@
+{
+  "id": "MARKET-TIMING-STAGE5-001",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": "yes",
+  "distance_to_upload": "offline oracle gap -> train gate -> validation -> sealed holdout -> EVAL-01 -> release/package/guard",
+  "hypothesis": "A price-and-cash-aware sales intent can reduce lower-tail terminal cash loss while preserving production mean against the current production control.",
+  "problem_map": ["MARKET-01", "ECON-01", "EVAL-01"],
+  "control": "current main production: staged_cap2 + terminal_sweep + Hungarian; all other research layers OFF",
+  "inputs": ["public market inventory and prices", "own shed inventory", "feed/fertilizer reserves", "cash", "planned purchases and land timing", "day and hour"],
+  "output": "deterministic day-level sales intent consumed by market_planner; safety_layer remains final validator",
+  "scope": ["market timing", "tail-risk measurement", "cash feasibility", "terminal liquidation"],
+  "splits": {
+    "train_seeds": "216-247",
+    "validation_seeds": "248-279",
+    "sealed_holdout_seeds": "364-395",
+    "disjoint_from": "historical reused 0-23 blocks and prior experiment seed blocks"
+  },
+  "metrics": ["paired win rate", "mean terminal cash", "median terminal cash", "minimum terminal cash", "CV", "CVaR10", "crashes", "illegal actions", "performance p99"],
+  "gates": ["engine-aligned oracle gap before student compression", "train mean and lower-tail non-regression", "validation non-regression", "sealed holdout non-regression", "full release set"],
+  "budget": "offline measurement may use replay/engine tools; online implementation must respect existing per-turn and total overage budgets",
+  "stop_conditions": ["no oracle gap", "any crash or illegal action", "lower-tail regression", "price signal unavailable or non-finite", "candidate requires enabling an unrelated research layer"],
+  "deliverables": ["market timing measurement artifact", "deterministic intent implementation or rejection record", "paired gate result", "updated RESEARCH.md and EXPERIMENT_HISTORY.md if decided"],
+  "not_authorized": "This preregistration does not enable production flags or authorize upload before all gates pass."
+}
