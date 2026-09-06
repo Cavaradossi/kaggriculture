@@ -27,6 +27,8 @@ Feature-layer keys and constants (`e6`, `q56`, `v2`), experiment specs/results, 
 
 No file is removed unless `rg` and `git grep` show no effective reference, dynamic loading and packaging have been checked, the file is not provenance evidence, and the full release verification remains green.
 
+`tools/code_hygiene_audit.py` provides a repeatable read-only inventory. Its output is advisory: zero textual references do not override dynamic import, packaging, or provenance checks.
+
 ## Phase-two target order
 
 1. `policy.py`: session/profile lifecycle names and private state helpers.
