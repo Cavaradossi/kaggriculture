@@ -78,13 +78,13 @@ def _session_for(player, turn):
     backwards, which also keeps repeated in-process runs (self-play harnesses,
     tests) from leaking belief state between episodes.
     """
-    s = _SESSIONS.get(player)
-    if s is None or turn is None or turn <= 0 or turn <= s.turn:
-        s = _Session(-1 if turn is None else int(turn))
-        _SESSIONS[player] = s
+    session_state = _SESSIONS.get(player)
+    if session_state is None or turn is None or turn <= 0 or turn <= session_state.turn:
+        session_state = _Session(-1 if turn is None else int(turn))
+        _SESSIONS[player] = session_state
     else:
-        s.turn = int(turn)
-    return s
+        session_state.turn = int(turn)
+    return session_state
 
 
 def _caps_path():
@@ -184,11 +184,11 @@ def _compose(observation, state, session):
     market layer. Because the ladder is a prefix of a fixed list, re-reading can
     only ever strip more, never resurrect an already-cut stage.
     """
-    ctl = session.controller
+    degrade_controller = session.controller
     profile = _profile()
     budget = _load_budget()
 
-    if ctl.stage_on(degrade.STAGE_CACHED_L1):
+    if degrade_controller.stage_on(degrade.STAGE_CACHED_L1):
         opp_intervals = session.opp_window if state.hour <= 1 else None
         if opp_intervals is None and session._tracker is not None:
             opp_intervals = session._tracker.as_ledger_values()
@@ -223,7 +223,7 @@ def _compose(observation, state, session):
                     for crop in ("WHEAT", "STRAWBERRY", "MELON", "CARROT", "TOMATO")
                 }
             plan = decide(state,
-                          allow_rescore=ctl.stage_on(degrade.STAGE_CANDIDATE_RESCORE),
+                          allow_rescore=degrade_controller.stage_on(degrade.STAGE_CANDIDATE_RESCORE),
                           opp_intervals=opp_intervals,
                           market=observation.get("market"),
                           opp_recent_net=opp_recent_net,
@@ -245,11 +245,11 @@ def _compose(observation, state, session):
     if book is not None:
         book = _gate_opening_market(book, profile)
         action = sanitize(book, state)
-        if ctl.stage_on(degrade.STAGE_OPP_INTERVAL):
+        if degrade_controller.stage_on(degrade.STAGE_OPP_INTERVAL):
             _track_opponent(observation, state, action, session)
         return action
 
-    if ctl.stage_on(degrade.STAGE_CACHED_L1):
+    if degrade_controller.stage_on(degrade.STAGE_CACHED_L1):
         market = build_market_orders(state, plan, budget, profile,
                                      opp_intervals=opp_intervals,
                                      opp_confidence=(
@@ -268,7 +268,7 @@ def _compose(observation, state, session):
     }
     # safety_layer is NOT a rung -- BLUEPRINT §3 "最后才动 safety".
     action = sanitize(action, state)
-    if ctl.stage_on(degrade.STAGE_OPP_INTERVAL):
+    if degrade_controller.stage_on(degrade.STAGE_OPP_INTERVAL):
         _track_opponent(observation, state, action, session)
     return action
 
@@ -281,12 +281,12 @@ def agent(observation, configuration):
         if not state.parse_valid:
             return empty_action()
         session = _session_for(state.player, state.day * TURNS_PER_DAY + state.hour)
-        ctl = session.controller
-        ctl.begin_turn(state.remaining_overage, state.step, state.hour)
+        degrade_controller = session.controller
+        degrade_controller.begin_turn(state.remaining_overage, state.step, state.hour)
         try:
             return _compose(observation, state, session)
         finally:
-            ctl.end_turn()
+            degrade_controller.end_turn()
     except Exception:
         if get_run_mode() == RunMode.ONLINE:
             return empty_action()
