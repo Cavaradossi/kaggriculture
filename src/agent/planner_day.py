@@ -55,8 +55,9 @@ def _land_winner_buy(allow_rescore=True):
         return _WINNER_CACHE
     if not allow_rescore:
         return FALLBACK_BUY_LAND
-    w = build_param_grid(detailed=False).get("winner")
-    _WINNER_CACHE = w["params"].get("buy_land", 0) if w else 0
+    winner_record = build_param_grid(detailed=False).get("winner")
+    _WINNER_CACHE = (winner_record["params"].get("buy_land", 0)
+                     if winner_record else 0)
     return _WINNER_CACHE
 
 def _affordable_land(seed_cost):
@@ -1131,10 +1132,10 @@ def _option_consumer_v3_state(state, buy_land_target, hire_count, plant_caps,
     inv_ratio = {}
     for c in crops:
         try:
-            iv = float(inv.get(c, I0))
+            inventory_level = float(inv.get(c, I0))
         except (TypeError, ValueError):
-            iv = I0
-        inv_ratio[c] = iv / I0
+            inventory_level = I0
+        inv_ratio[c] = inventory_level / I0
     base_cap = {
         "WHEAT": int(params.get("base_wheat", 50)),
         "STRAWBERRY": int(params.get("base_strawberry", 34)),
@@ -1791,7 +1792,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
     # planner-authored flags consumed by scheduler_turn.py -- the DEFAULT (layer
     # OFF) leaves `plan` untouched, so behaviour is byte-identical to production.
     if _strategy.is_enabled(_strategy.L_PLANNER_BEHAVIOR):
-        pb = _strategy.params(_strategy.L_PLANNER_BEHAVIOR)
+        planner_behavior_params = _strategy.params(_strategy.L_PLANNER_BEHAVIOR)
         herd_n = len(state.animal_structures())
         # Axis 1 -- early tend existing animals: signal the scheduler to route
         # idle/available units to uncared animals (CARE) at highest priority.
@@ -1801,7 +1802,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         # the animal stays unfed and no CARE task is ever generated -- which is
         # exactly why P0's care-rank tweak was a no-op. So enabling route_animal_care
         # ALSO forces the wheat top-up (Axis 2's signal) so animals get fed -> cared.
-        if bool(pb.get("route_animal_care", False)):
+        if bool(planner_behavior_params.get("route_animal_care", False)):
             # P8 conditional gate: default mode="day" keeps the legacy fixed-day
             # window (zero-regression vs production). The conditional modes fire
             # care-routing + the coupled wheat topup ONLY when there is real
@@ -1809,8 +1810,8 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
             # conditional rule. This is the fragile-seed guard the P6/P7 Gate-B
             # failures demanded: on seeds/states where forcing early care backfires
             # (no backlog to clear) the gate is a no-op -> production-identical.
-            care_mode = pb.get("route_animal_care_mode", "day")
-            day_ok = state.day <= int(pb.get("route_animal_care_day", 3))
+            care_mode = planner_behavior_params.get("route_animal_care_mode", "day")
+            day_ok = state.day <= int(planner_behavior_params.get("route_animal_care_day", 3))
             care_fire = False
             if care_mode == "day":
                 care_fire = day_ok
@@ -1824,14 +1825,14 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
                         care_fire = True
                     else:  # uncared_herd: also require a meaningful herd
                         care_fire = len(_animals) >= int(
-                            pb.get("route_animal_care_herd_min", 8))
+                            planner_behavior_params.get("route_animal_care_herd_min", 8))
             if care_fire:
                 plan["route_animal_care"] = True
                 plan["early_wheat_topup"] = True
         # Axis 2 -- early WHEAT procurement: raise WHEAT in seed/plant priority
         # so the opening allocates to wheat alongside the cash crops.
-        if (bool(pb.get("early_wheat_priority", False))
-                and state.day <= int(pb.get("early_wheat_day", 3))):
+        if (bool(planner_behavior_params.get("early_wheat_priority", False))
+                and state.day <= int(planner_behavior_params.get("early_wheat_day", 3))):
             for _prio in ("plant_priority", "seed_priority"):
                 if "WHEAT" in plan[_prio]:
                     plan[_prio].remove("WHEAT")
@@ -1845,8 +1846,8 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         # diversion proportionally to the uncared share (capped at crop_factor).
         # When the herd is large but already tended (uncared_n == 0) this is a
         # no-op, so we never sacrifice cash-crop output for nothing.
-        if (bool(pb.get("large_herd_redirect", False))
-                and herd_n >= int(pb.get("large_herd_threshold", 12))):
+        if (bool(planner_behavior_params.get("large_herd_redirect", False))
+                and herd_n >= int(planner_behavior_params.get("large_herd_threshold", 12))):
             uncared_n = sum(
                 1 for (_x, _y, t) in state.animal_structures()
                 if not t.get("cared_today", False))
@@ -1854,7 +1855,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
                 # crop_factor = MAX fraction of cash-crop cap diverted (when every
                 # animal is uncared). Diversion scales with the uncared share.
                 divert = min(uncared_n / max(herd_n, 1), 1.0) * float(
-                    pb.get("large_herd_crop_factor", 0.5))
+                    planner_behavior_params.get("large_herd_crop_factor", 0.5))
                 scale = 1.0 - divert
                 plan["plant_caps"]["STRAWBERRY"] = int(
                     plan["plant_caps"].get("STRAWBERRY", 0) * scale)

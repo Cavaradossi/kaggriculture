@@ -733,8 +733,8 @@ def _maintain_assignment(units, ordered_tasks, assign_state, state,
                     if assignment[idx2] is not None:
                         continue
                     ux2, uy2 = units[idx2]
-                    bj = None
-                    bs = 10 ** 18
+                    best_task_index = None
+                    best_assignment_cost = 10 ** 18
                     for jj in available:
                         t2 = ordered_tasks[jj]
                         tg2 = t2.get("target")
@@ -742,12 +742,12 @@ def _maintain_assignment(units, ordered_tasks, assign_state, state,
                             continue
                         d2 = abs(ux2 - _safe_int(tg2[0])) + abs(uy2 - _safe_int(tg2[1]))
                         s2 = _safe_int(t2.get("rank", 9), 9) * 10000 + d2
-                        if s2 < bs:
-                            bs = s2
-                            bj = jj
-                    if bj is not None:
-                        assignment[idx2] = bj
-                        available.discard(bj)
+                        if s2 < best_assignment_cost:
+                            best_assignment_cost = s2
+                            best_task_index = jj
+                    if best_task_index is not None:
+                        assignment[idx2] = best_task_index
+                        available.discard(best_task_index)
                     break
 
     assign_state["assignment"] = list(assignment)
@@ -1107,14 +1107,14 @@ def build_turn_actions(state, plan, routing_mode=None, missions=None,
     tasks = [] if mode == "legacy" else _routing_tasks(state, plan, budget, behavior)
     zone_params = None
     if mode == "zone":
-        rp = route_zone_params()
+        route_parameters = route_zone_params()
         unlocked = state.farm.get("unlocked_quadrants", ["NW"])
         zone_params = {
             "home_quadrants": [unit_home_quadrant(i, unlocked)
                                for i in range(len(units))],
             "quadrant_of": state.quadrant_of,
-            "zone_penalty": _safe_int(rp.get("zone_penalty", 6), 6),
-            "shed_penalty": _safe_int(rp.get("shed_penalty", 4), 4),
+            "zone_penalty": _safe_int(route_parameters.get("zone_penalty", 6), 6),
+            "shed_penalty": _safe_int(route_parameters.get("shed_penalty", 4), 4),
         }
     ordered_tasks = _sort_tasks(tasks)
     if (assign_state is not None
@@ -1254,28 +1254,28 @@ def _nearest_animal_task(pos, state, plan, claimed=None, unit_idx=0,
     inv = state.farmer_inventory(unit_idx)
     actionable = []
     needs_wheat = False
-    for sx, sy, st in structs:
-        if claimed and (sx, sy) in claimed:
+    for structure_x, structure_y, structure in structs:
+        if claimed and (structure_x, structure_y) in claimed:
             continue
-        if urgent_only and not _animal_urgent(st):
+        if urgent_only and not _animal_urgent(structure):
             continue
-        if st.get("animal") is None:
+        if structure.get("animal") is None:
             if urgent_only:
                 continue
-            for species, structure in ANIMALS.items():
-                if structure == st.get("kind") and inv.get(species, 0) > 0:
-                    actionable.append((sx, sy))
+            for species, required_structure_kind in ANIMALS.items():
+                if required_structure_kind == structure.get("kind") and inv.get(species, 0) > 0:
+                    actionable.append((structure_x, structure_y))
                     break
             continue
-        if _safe_nonnegative_int(st.get("yield_units", 0)) > 0:
-            actionable.append((sx, sy))
-        elif not st.get("fed_today", False):
+        if _safe_nonnegative_int(structure.get("yield_units", 0)) > 0:
+            actionable.append((structure_x, structure_y))
+        elif not structure.get("fed_today", False):
             if _safe_nonnegative_int(inv.get("WHEAT", 0)) > 0:
-                actionable.append((sx, sy))
+                actionable.append((structure_x, structure_y))
             elif _safe_nonnegative_int(state.shed().get("WHEAT", 0)) > 0:
                 needs_wheat = True
-        elif not st.get("cared_today", False) or st.get("fertilizer_available", False):
-            actionable.append((sx, sy))
+        elif not structure.get("cared_today", False) or structure.get("fertilizer_available", False):
+            actionable.append((structure_x, structure_y))
     target = _nearest(pos, actionable, claimed)
     if target is not None:
         return target
