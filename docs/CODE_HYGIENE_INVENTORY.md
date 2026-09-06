@@ -1,0 +1,37 @@
+# Code hygiene inventory
+
+This is the phase-one inventory for the layered refactor. It is intentionally conservative: production behavior and historical evidence remain unchanged until each rename has an explicit reference audit.
+
+## Baseline
+
+- Production path: `main.py → policy → state_parser → planner_day → scheduler_turn / market_planner → safety_layer`.
+- Production flags are defined by `src/agent/params/strategy.json`; only `staged_cap2` and `terminal_sweep` are enabled.
+- The current source tree contains 31 agent Python modules and 309 function/class definitions (inventory generated 2026-09-06).
+- Existing user evidence files are intentionally outside this change.
+
+## Rename classes
+
+### SAFE_RENAME
+
+Private helpers and local variables in the production path whose names do not appear in tests, tools, dynamic imports, serialized data, or evidence. A rename must update all source references and preserve the production fingerprint.
+
+### COMPAT_RENAME
+
+Private symbols imported by tests or offline tools, such as policy session helpers. Rename the implementation, update first-party callers, and retain a clearly documented alias only when removing it would break a stable test hook or replay tool.
+
+### KEEP_ARCHIVE
+
+Feature-layer keys and constants (`e6`, `q56`, `v2`), experiment specs/results, replay catalog records, `l0_starter`, ledger modules, and submission/recovery tooling. These identifiers are provenance or governance keys, not ordinary business names.
+
+## Removal gate
+
+No file is removed unless `rg` and `git grep` show no effective reference, dynamic loading and packaging have been checked, the file is not provenance evidence, and the full release verification remains green.
+
+## Phase-two target order
+
+1. `policy.py`: session/profile lifecycle names and private state helpers.
+2. `planner_day.py`: local plan and market decision names.
+3. `scheduler_turn.py`: task/assignment locals.
+4. `market_planner.py`, `state_parser.py`, `strategy.py`: only unambiguous private names.
+
+Experiment identifiers and public action/configuration names remain unchanged.
