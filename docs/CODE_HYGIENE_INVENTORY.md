@@ -51,3 +51,7 @@ The 2026-09-06 audit found 165 private functions/classes in `src/agent`. The fol
 | `l0_starter`, `opening_book`, `e6_consumer`, `market_impact`, `meta_controller` | explicit test/offline entry or guarded feature layer | KEEP_ARCHIVE |
 
 Short names such as `c`, `j`, `st`, `q`, `idx`, and coordinate pairs are not automatically safe to replace: each occurrence must be reviewed in its enclosing function because several represent distinct domains (crop, task, state, quantity, or index).
+
+## Stage-three deletion record
+
+Removed `tools/_e5_debug.py` and `tools/_e5_quicktest.py` on 2026-09-06. Both had zero effective references in `src`, `tests`, `tools`, `docs`, replay metadata, or packaging inputs. The still-referenced `_e5_joint_game.py` and `_route_zone_game.py` remain. Full tests, boundary scan, 720 smoke, and package verification passed after removal.
