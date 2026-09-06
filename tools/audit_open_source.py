@@ -9,7 +9,6 @@ import argparse
 import hashlib
 import json
 import subprocess
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -24,6 +23,7 @@ SOURCES = (
     "prvsiyan/where-the-wheat-remembers-tomorrow-kaggriculture",
     "avioon/kaggriculture-apex-v7-god-emperor",
     "busyaprime/kaggriculture-800-paired-games-and-the-map-wins",
+    "destbreso/x-ray-your-agent",
 )
 
 
@@ -37,7 +37,7 @@ def sha256(path: Path) -> str:
 
 def pull(source: str, root: Path) -> dict:
     slug = source.replace("/", "__")
-    destination = root / slug
+    destination = root / slug / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     destination.mkdir(parents=True, exist_ok=True)
     kaggle_exe = ROOT / ".venv" / "Scripts" / "kaggle.exe"
     command = [str(kaggle_exe if kaggle_exe.exists() else "kaggle"), "kernels", "pull", source, "-p", str(destination), "-m"]
@@ -59,22 +59,78 @@ def pull(source: str, root: Path) -> dict:
     }
 
 
+def inventory_local(source: str, root: Path) -> dict:
+    """Inspect supplied bytes without executing notebook cells or inventing capture times."""
+    destination = root / source.replace("/", "__")
+    notebooks = sorted(destination.glob("*.ipynb"))
+    if len(notebooks) != 1:
+        raise ValueError(f"Expected one original notebook in {destination}")
+    notebook = notebooks[0]
+    raw = json.loads(notebook.read_text(encoding="utf-8-sig"))
+    if raw.get("nbformat") != 4 or not isinstance(raw.get("cells"), list):
+        raise ValueError(f"Invalid notebook: {notebook}")
+    digest = sha256(notebook)
+    derived = destination / "extracted" / digest
+    derived.mkdir(parents=True, exist_ok=True)
+    code = "\n\n".join(
+        f"# Notebook cell {index}\n" + "".join(cell["source"])
+        for index, cell in enumerate(raw["cells"])
+        if cell["cell_type"] == "code"
+    )
+    code_path = derived / "cells.txt"
+    if code_path.exists() and code_path.read_text(encoding="utf-8") != code:
+        raise ValueError(f"Existing extraction differs: {code_path}")
+    code_path.write_text(code, encoding="utf-8")
+    return {
+        "source": source,
+        "source_url": f"https://www.kaggle.com/code/{source}",
+        "kind": "local_notebook_inventory",
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "capture_scope": "local inventory time; browser download time unknown",
+        "command": f"python tools/audit_open_source.py --local --source {source}",
+        "download_command": None,
+        "page_updated_at": None,
+        "license_status": "UNVERIFIED; no production copying authorized",
+        "status": "inventoried_not_executed",
+        "metadata": raw.get("metadata", {}),
+        "files": [{"path": notebook.relative_to(root).as_posix(), "sha256": digest}],
+        "extracted": {"path": code_path.relative_to(root).as_posix(), "sha256": sha256(code_path)},
+    }
+
+
+def save_manifest(root: Path, records: list[dict]) -> Path:
+    manifest_path = root / "manifest.json"
+    if manifest_path.exists():
+        previous = manifest_path.read_bytes()
+        backups = root / "manifest_history"
+        backups.mkdir(exist_ok=True)
+        backup = backups / (hashlib.sha256(previous).hexdigest() + ".json")
+        if not backup.exists():
+            backup.write_bytes(previous)
+        manifest = json.loads(previous.decode("utf-8-sig"))
+    else:
+        manifest = {"sources": []}
+    manifest["schema_version"] = 2
+    manifest["sources"].extend(records)
+    manifest["captured_at"] = datetime.now(timezone.utc).isoformat()
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    return manifest_path
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     parser.add_argument("--source", action="append", dest="sources")
+    parser.add_argument("--local", action="store_true", help="Inventory existing notebooks; no network or execution")
     args = parser.parse_args()
     root = args.root if args.root.is_absolute() else ROOT / args.root
     root.mkdir(parents=True, exist_ok=True)
     sources = tuple(args.sources or SOURCES)
-    manifest = {
-        "schema_version": 1,
-        "captured_at": datetime.now(timezone.utc).isoformat(),
-        "sources": [pull(source, root) for source in sources],
-    }
-    manifest_path = root / "manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
-    for item in manifest["sources"]:
+    if any(source not in SOURCES for source in sources):
+        parser.error("Unknown source; add the audited owner/slug to SOURCES first")
+    records = [(inventory_local if args.local else pull)(source, root) for source in sources]
+    manifest_path = save_manifest(root, records)
+    for item in records:
         print(item["status"], item["source"], "files", len(item["files"]))
     print(manifest_path)
 

@@ -18,6 +18,32 @@
 
 ## 当前结论
 
+### 2026-09-06 手动下载补充审计
+
+本地登记时间 `2026-09-06T07:43:01Z`（不是浏览器下载时间）。用户提供此前失败的四个原始 notebook，并补充同作者的 `destbreso/x-ray-your-agent`。五份文件均可解析为 nbformat 4，原始字节保留在 ignored `.research/open_source/<owner>__<slug>/`；静态代码单元提取到其下 `extracted/<notebook-sha256>/cells.txt`。未执行第三方 notebook、安装依赖或运行其评估。以下 owner/slug 来自用户给定页面和文件名映射，页面版本、更新时间与完整许可证仍待页面核验；papermill 的运行时间不能代替页面更新时间。
+
+| 来源（Kaggle owner/slug） | 原始 ipynb SHA-256 |
+|---|---|
+| `destbreso/97-predictable-extracting-decision-trees` | `1828304ca3883006402ab82adec5d6da0a15a096c77fbb31bf1a4405ced94a6e` |
+| `paiky1995/inside-the-kaggriculture-market-machine` | `ceed330ba7da3cbf16ee9a90fad08a69b9188e456cd8be0ad917dd1fa6be19de` |
+| `thomastschinkel/kaggriculture-public-state-router-74-5-win-rate` | `10fdff92519130f3224a1e252725e374fca8c2e4abcc2add787a4106ea8d8803` |
+| `prvsiyan/where-the-wheat-remembers-tomorrow-kaggriculture` | `e1e2d32103f31993ce3bce732a33d140e943541ad065e98c4084bb9df97997f1` |
+| `destbreso/x-ray-your-agent` | `fcab9f5bf5d83fd6ec5b4becb8cf2883ba78ff189c99fc5d93a48305398b1ec1` |
+
+登记命令为 `python tools/audit_open_source.py --local`（可用 `--source <owner>/<slug>` 限定）。它不伪造浏览器下载命令，保留 notebook metadata，使用明确的本地登记时间。旧版工具单来源重跑曾覆盖其他来源的 manifest；被覆盖的原始失败日志无法从当前 manifest 恢复，早期“失败证据完整保留”的表述撤回。旧条目中由本地重建写入的 API 命令和时间也不能当作真实抓取日志；以 `kind=local_notebook_inventory` 新记录及原始文件哈希为准。工具现将旧 manifest 按内容哈希备份，追加新记录，API 新下载使用独立时间目录。
+
+| 来源 | 静态源码/文本实际内容 | 本地对应与边界 |
+|---|---|---|
+| Decision Trees | 分支点提取、可见特征 decision stump、置换检验和 leave-one-out；上述登记版本声称 123/126 个留出分支预测正确 | 映射 replay fingerprint / `OPP-01`。不是环境或全部动作的 97% 可预测率；不是策略胜率，不能直接产生反事实 oracle |
+| X-ray | PLAN/WHOLE 动作一致性、日级 barcode、按商店 world 分组、经济/行动分布、分支诊断；含在线 replay 获取代码 | 映射离线 replay catalog 工具。必须替换为本地审计输入；其 crater 损失是数量乘价差的一阶相关性估计，不是因果收益 |
+| Market Machine | `price_at`、`sell_series`、价格跌至 floor 的量与需求恢复；`market_aware_sell` 按边际单价阈值限制数量 | 映射 `ledger` / `market_planner`。示例在线导入引擎并有 fallback 参数，不直接复制；缺现金缺口、饲料储备、容量、终局约束及对手成交后的调整 |
+| Public State Router | `_switch_ok` 比较全部历史动作前缀；`future_sells` 后缀销售表；同回合 DROP/PLACE 入库预估、卖单数量夹紧、余货清理和杂草修复 | 映射 intent / `market_planner` / `safety_layer`。前缀相同不能保证经过在线修复后的实际状态完全相同；原 notebook 胜率图为内嵌数字，没有随 notebook 提供完整基准原始局 |
+| Wheat | 文本说明固定公开轨迹的开局从 buy 53 / sell 48 改成 buy 45 / sell 40；嵌入 Base64 agent，执行单元会物化、exec 和打包 | 更接近开局资金/共享市场扰动，而非通用跨日记忆。尚未解码审计 payload；本轮不执行，也不认定其模拟大样本等价于精确引擎验证 |
+
+同次静态复核：Adaptive Farm 也采用 C++ tape、step 360 路由和 72-turn budget guard，与 Apex 属同类结构，不能按标题算作独立自适应算法证据。800 paired 文本报告市场预测更准但替换路由后结果下降；完整 runner、市场模型和逐局结果在附属 dataset，当前 notebook 不足以复现。它支持将“价格拟合准确度”和“闭环晋级”分开验收，不能证明市场路线整体无效。
+
+许可证结论：Apex/Adaptive 的部分 C++ 单元可见 Apache-2.0 SPDX，800 paired 引用的上游 router 声称 Apache-2.0；这些都不自动覆盖整个 notebook、嵌入轨迹或附属数据。五份手动下载源完整授权未核验，当前只允许静态研究，生产移植仍须逐来源完成许可证与来源审计。
+
 本地实现的主要优势是可验证性：引擎 1.32.7 已 pin，`ledger` 统一经济推导，`state_parser`/`safety_layer` 提供异常降级，Hungarian 路由处理单位任务分配，回放 catalog 对 raw、哈希和派生指标 fail-closed。生产配置只启用 `staged_cap2` 与 `terminal_sweep`，研究层默认关闭。
 
 本地实现的主要短板是上层决策仍以固定规则和大量 feature flag 组合表达，跨天意图、资金约束和销售节奏没有一个清晰的可观测“宏观决策 -> 执行器”接口。大量历史实验模块是有意保留的离线证据，不应仅因文件名含 `e6`、`q56`、`v2` 等标识而删除。

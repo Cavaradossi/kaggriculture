@@ -39,6 +39,8 @@ validation/holdout。
 
 ## 2. 路线组合看板
 
+**2026-09-06 公开方案补充（本地登记 `07:43:01Z`）**：四份 API 失败源码已由用户提供原始 ipynb，另增加 `destbreso/x-ray-your-agent`；哈希、静态审计和许可证缺口见 `OPEN_SOURCE_COMPARISON.md` 的手动下载补充段。Decision Trees 的“97%”是分支预测准确率，Wheat 是固定轨迹开局买卖调参；都不能据标题升级为环境 oracle 或通用跨日规划。市场阈值出售、未来销售储备与现金 guard 可作为阶段五假设输入，未复现公开胜率、未改变 production。旧 manifest 覆盖缺陷已修复，但丢失日志无法追溯补造；新清单明确区分本地登记时间与未知下载时间。阶段五骨架的 `PLAN_READY` 标注仍须在启动前审计具体对手、数值门槛和计算预算，不能仅凭该状态进入 outcome-bearing runs。
+
 | 路线 | Problem ID | 当前最好证据 | 已排除的具体实现 | 当前状态 | 下一问题 |
 |---|---|---|---|---|---|
 | 机制与账本 | `MECH-01` | 1.32.7 source/wheel、hinge 价格真源、capability 与差分测试已由 main 里程碑固化 | 旧 1.32.4 town 阶跃、错误 SELL/BUY 假设、跨版本复用 1.32.6 utility | `READY` | 后续机制结论绑定 1.32.7 hash；升级时重新审计差分 |
