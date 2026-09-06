@@ -52,6 +52,10 @@ The 2026-09-06 audit found 165 private functions/classes in `src/agent`. The fol
 
 Short names such as `c`, `j`, `st`, `q`, `idx`, and coordinate pairs are not automatically safe to replace: each occurrence must be reviewed in its enclosing function because several represent distinct domains (crop, task, state, quantity, or index).
 
+## Final pre-stage-four sweep
+
+Completed 2026-09-06. Renamed the remaining unambiguous production locals in `state_parser.py` and the assignment-cache index map in `scheduler_turn.py`. No removable compatibility alias remained after source/test/tool audit. Release verification stayed green: 561 passed, boundary scan OK, SMOKE720 AGENT OK, PACKAGE OK; seed-0 reward remained 149519.0. The resulting package hash was `d75d366c05107463f43480e32ab7eda75db4fab939dbd00bbd2af6821017b962`.
+
 ## Stage-three deletion record
 
 Removed `tools/_e5_debug.py` and `tools/_e5_quicktest.py` on 2026-09-06. Both had zero effective references in `src`, `tests`, `tools`, `docs`, replay metadata, or packaging inputs. The still-referenced `_e5_joint_game.py` and `_route_zone_game.py` remain. Full tests, boundary scan, 720 smoke, and package verification passed after removal.

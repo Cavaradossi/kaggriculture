@@ -547,10 +547,10 @@ def _apply_mission_stick(units, ordered_tasks, assignment, prev_missions):
     if not ordered_tasks or n == 0:
         return out
     index_of = {}
-    for j, task in enumerate(ordered_tasks):
+    for task_index, task in enumerate(ordered_tasks):
         target = task.get("target")
         if isinstance(target, (list, tuple)) and len(target) == 2:
-            index_of.setdefault((_safe_int(target[0]), _safe_int(target[1]), task.get("kind")), j)
+            index_of.setdefault((_safe_int(target[0]), _safe_int(target[1]), task.get("kind")), task_index)
     for idx in range(n):
         prev = None
         if isinstance(prev_missions, (list, tuple)) and idx < len(prev_missions):
@@ -650,11 +650,11 @@ def _maintain_assignment(units, ordered_tasks, assign_state, state,
     # --- Incremental maintenance ---
 
     # Build current task-key -> index map (first occurrence wins).
-    task_index = {}
-    for j, task in enumerate(ordered_tasks):
+    task_indices = {}
+    for task_position, task in enumerate(ordered_tasks):
         key = _task_key(task)
-        if key is not None and key not in task_index:
-            task_index[key] = j
+        if key is not None and key not in task_indices:
+            task_indices[key] = task_position
 
     assignment = list(prev)
     # Adjust length for hire/fire.
@@ -665,13 +665,13 @@ def _maintain_assignment(units, ordered_tasks, assign_state, state,
     # 1) Validate: remap each unit's previous target to its current index,
     #    or release if the target task no longer exists.
     for idx in range(n):
-        j = assignment[idx]
-        if j is None or j >= len(ordered_tasks):
+        task_position = assignment[idx]
+        if task_position is None or task_position >= len(ordered_tasks):
             assignment[idx] = None
             continue
-        key = _task_key(ordered_tasks[j])
-        if key is not None and key in task_index:
-            assignment[idx] = task_index[key]
+        key = _task_key(ordered_tasks[task_position])
+        if key is not None and key in task_indices:
+            assignment[idx] = task_indices[key]
         else:
             assignment[idx] = None
 
@@ -704,7 +704,7 @@ def _maintain_assignment(units, ordered_tasks, assign_state, state,
     # 3) Rank-0 preemption: if a dying task still has no unit, steal the
     #    nearest unit that is not already on a rank-0 task.
     taken = set(j for j in assignment if j is not None)
-    for j, task in enumerate(ordered_tasks):
+    for task_index, task in enumerate(ordered_tasks):
         if _safe_int(task.get("rank", 9), 9) != 0 or j in taken:
             continue
         tgt = task.get("target")
@@ -1282,3 +1282,4 @@ def _nearest_animal_task(pos, state, plan, claimed=None, unit_idx=0,
     if needs_wheat:
         return _nearest(pos, state.shed_access_tiles(), claimed)
     return None
+

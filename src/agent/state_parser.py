@@ -50,8 +50,8 @@ def _economic_values_ok(mapping):
     if not isinstance(mapping, dict):
         return False
     for value in mapping.values():
-        _out, ok = _safe_nonnegative_float(value)
-        if not ok:
+        _out, is_valid = _safe_nonnegative_float(value)
+        if not is_valid:
             return False
     return True
 
@@ -243,8 +243,8 @@ class GameState:
             if "invalid_hands" not in self.parse_warnings:
                 self.parse_warnings.append("invalid_hands")
             return out
-        for h in hands:
-            position = _coordinate(h)
+        for hand in hands:
+            position = _coordinate(hand)
             if position is not None:
                 out.append(position)
             elif "invalid_hand_position" not in self.parse_warnings:
@@ -259,9 +259,9 @@ class GameState:
         return _safe_mapping(self.private.get("seeds"))
 
     def money(self):
-        m = self.farm.get("money", 0)
-        value, ok = _safe_nonnegative_float(m)
-        return value if ok else 0.0
+        money_value = self.farm.get("money", 0)
+        value, is_valid = _safe_nonnegative_float(money_value)
+        return value if is_valid else 0.0
 
     def hires_today(self):
         """Hands already hired THIS day (env resets it at day rollover:868).
@@ -271,8 +271,8 @@ class GameState:
         mid-morning top-up can price itself correctly instead of restarting the
         Fibonacci ladder at 1.
         """
-        value, ok = _safe_nonnegative_int(self.farm.get("hires_today", 0))
-        return value if ok else 0
+        value, is_valid = _safe_nonnegative_int(self.farm.get("hires_today", 0))
+        return value if is_valid else 0
 
     def hand_count(self):
         hands = self.farm.get("hands", []) or []
@@ -360,8 +360,8 @@ class GameState:
             p = None
         if p is None:
             return float(MARKET_BASE.get(item, 0))
-        value, ok = _safe_nonnegative_float(p)
-        return value if ok else float(MARKET_BASE.get(item, 0))
+        value, is_valid = _safe_nonnegative_float(p)
+        return value if is_valid else float(MARKET_BASE.get(item, 0))
 
     def price_ratio(self, item):
         """Quote as a fraction of base price (1.0 == unglutted market)."""
