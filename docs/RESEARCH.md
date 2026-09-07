@@ -6,7 +6,7 @@
 
 状态口径：**2026-09-07**（CLI submissions `2026-09-07T02:19Z`）。公开榜数值均为带时间的动态快照，不能冒充当前排名或跨时间策略消融。线上 replay 已观察 `module_version=1.32.7`；`ENGINE-1.32.7-MILESTONE-001` 已通过完整 release set，作为当前 main 机制、账本、测试和环境合同的接管节点。
 
-**当前 `PLAN_READY` 无。** `CARD-DEAD-STOCK-SELL` 三段均为 `STRICTLY_BETTER`，正在走 release/upload。对照为 `cfb9537` 雇工后再买地瘦热路径。`CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。把雇工后再买地写入生产默认、以及指纹等价瘦热路径，是 work item，不是研究卡。
+**当前无 `PLAN_READY` 研究卡。** `CARD-DEAD-STOCK-SELL` 已上传 `56069010`（2026-09-07 04:44 UTC）。`CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。把雇工后再买地写入生产默认、以及指纹等价瘦热路径，是 work item，不是研究卡。
 
 **★ 对手池换血警报（2026-09-02 实测，引用外部对照前必读）**：`2026-08-13` 采集的 `top-live.json` 榜首（カワシギ 3244.4）20 天后只剩 **1669.2 / rank 1132**；**旧 top10 全部跌出新 top10，换血 100%**，旧 top10 平均 **−1,293 分**，榜首值 3244.4 → 2891.5。**成因未验证**（全局 BT 重估 / 这些队伍持续产生新对局 / 对手池变强，三者观测相同）——只陈述事实，不断言机制。证据：`replay_catalog/references/leaderboard-2026-09-02.json`。时效规则见 `REPLAY_GOVERNANCE.md §证据新鲜度` 与 `AGENTS.md §Time scope of external evidence`：**榜单与 top-tier 对照有效期 7 天，过期须标 `STALE:<n>d` 并说明结论中哪些部分不依赖它**。该快照在 2026-09-07 已 **`STALE:5d`**。引擎事实（定价公式、商店节奏、地价）**不随快照过期**，只随 pin 失效。
 
@@ -391,16 +391,16 @@ price(inv) = base ± amp * f(|inv − I0|)，I0 = 10000，amp = target * base / 
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**当前无新的 `PLAN_READY` 卡。** `CARD-DEAD-STOCK-SELL` 三段 `STRICTLY_BETTER`，生产 JSON 在本分支已打开该层。研究卡只用于允许改行为的实验。
+**当前无新的 `PLAN_READY` 卡。** `CARD-DEAD-STOCK-SELL` 已上传 `56069010`。研究卡只用于允许改行为的实验。
 
-**`CARD-DEAD-STOCK-SELL` 为 holdout `STRICTLY_BETTER`（待上传）。`CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。`CARD-LAND2-TIMING-CONFIRM` 为 `DECIDED_ACCEPT` 且已上传 `56027559`。`CARD-SHIP-MAIN-PRODUCTION` 为 `DECIDED_ACCEPT`（`55931105`），仍在 latest-2。**
+**`CARD-DEAD-STOCK-SELL` 为 `DECIDED_ACCEPT`（`56069010`）。`CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。`CARD-LAND2-TIMING-CONFIRM` 为 `DECIDED_ACCEPT` 且已上传 `56027559`。`CARD-SHIP-MAIN-PRODUCTION` 为 `DECIDED_ACCEPT`（`55931105`）。**
 
 ### CARD-DEAD-STOCK-SELL Spare-slot dead-stock sells vs hire-then-land control
 
-- **状态**：三段均 `STRICTLY_BETTER`。分支 `exp/win/dead-stock-sell`。train `57W/0D/7L` Wilson low `0.791`，mean `88590` vs `84608`，CVaR10 `56458` vs `52625`；validation `58W/0D/6L` Wilson low `0.810`，mean `89881` vs `83732`，CVaR10 `54357` vs `48134`；holdout `57W/0D/7L` Wilson low `0.791`，mean `87991` vs `82288`，CVaR10 `53746` vs `49620`；0 crash。本分支已把 `dead_stock_sell` 设为 true 以便打包上传。
+- **状态**：`DECIDED_ACCEPT`（已上传 `56069010`，2026-09-07 04:44 UTC）。三段均 `STRICTLY_BETTER`。train `57/0/7`、validation `58/0/6`、holdout `57/0/7`，candidate mean/CVaR10 均高于雇工后再买地对照，0 crash。本分支 `dead_stock_sell=true`。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`
-- **distance_to_upload**：EVAL-01 本地门已过；待 release / package / `submission_guard` / 实时 latest-two / kaggle.exe 上传
+- **distance_to_upload**：`0`（已上传；行为等价重建不得再占槽）
 - **问题**：`MARKET-01`、`ECON-01`、`EVAL-01`
 - **假设**：得到 train/validation/holdout 支持。
 - **唯一变化**：`dead_stock_sell` 层。`milk_inventory_hold` 保持 false。

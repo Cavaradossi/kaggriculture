@@ -6,8 +6,8 @@
 - Train `1600–1663`: 57W/0D/7L, Wilson low 0.791, mean 88590 vs 84608, CVaR10 56458 vs 52625.
 - Validation `1664–1727`: 58W/0D/6L, Wilson low 0.810, mean 89881 vs 83732, CVaR10 54357 vs 48134.
 - Holdout `1728–1791`: 57W/0D/7L, Wilson low 0.791, mean 87991 vs 82288, CVaR10 53746 vs 49620. 0 crash.
-- Decision: `STRICTLY_BETTER` on all three splits. Production JSON on this branch enables the layer for upload. Seed-0 vs PASS fingerprint 166836.
-- Evidence: `src/agent/experiments/results/dead_stock_sell/`.
+- Decision: `STRICTLY_BETTER` on all three splits. Uploaded `56069010` at 2026-09-07 04:44:44 UTC. Seed-0 vs PASS fingerprint 166836.
+- Evidence: `src/agent/experiments/results/dead_stock_sell/`; tag `sub/2026-09-07-dead-stock-sell-56069010`.
 
 ## 2026-09-07 CARD-MILK-INVENTORY-HOLD train rejected
 
