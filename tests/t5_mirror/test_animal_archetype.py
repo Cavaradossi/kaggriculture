@@ -59,6 +59,7 @@ def test_fertilizer_bootstrap_runnable_and_profitable(enable_animals):
     assert reward > 5000
 
 
+@pytest.mark.archive
 def test_fertilizer_bootstrap_keeps_all_animals_alive_after_financing_day(enable_animals):
     set_run_mode(RunMode.LOCAL_DEV)
     from src.agent import strategy
@@ -239,6 +240,7 @@ def test_macro_mix_changes_only_crop_mix_fields(enable_animals):
     assert candidate["plant_caps"]["MELON"] <= base["plant_caps"]["MELON"]
 
 
+@pytest.mark.archive
 def test_market_commitment_guard_freezes_soft_shallow_crop_caps(enable_animals):
     from src.agent import strategy
     state = GameState(json.load(open("tests/fixtures/server_obs_step0.json"))["observation"])
@@ -262,6 +264,7 @@ def test_market_commitment_guard_freezes_soft_shallow_crop_caps(enable_animals):
     }
 
 
+@pytest.mark.archive
 def test_supply_aware_macro_freezes_melon_only_under_visible_pressure(enable_animals):
     from src.agent import strategy
     state = GameState(json.load(open("tests/fixtures/server_obs_step0.json"))["observation"])

@@ -21,6 +21,8 @@ def pytest_configure(config):
         ("integration", "small mechanism and limited episode checks"),
         ("release", "full episode, packaging, performance and multi-seed checks"),
         ("research", "historical or experimental campaign checks; never default"),
+        ("promotion", "paired winrate, opponent matrix and replay diagnostic gates"),
+        ("archive", "historical OFF-layer tests not on the production hot path"),
     ):
         config.addinivalue_line("markers", f"{name}: {desc}")
 
@@ -41,7 +43,8 @@ def pytest_collection_modifyitems(items):
         if name in research_modules:
             item.add_marker(pytest.mark.research)
         elif name in release_modules:
-            item.add_marker(pytest.mark.release)
+            if item.get_closest_marker("archive") is None:
+                item.add_marker(pytest.mark.release)
         elif "/t0_contract/" in str(item.fspath):
             item.add_marker(pytest.mark.fast)
         else:

@@ -32,7 +32,6 @@ from src.agent.capability import CAP_ID
 from src.agent.ledger.core import check_shed_inequality
 from src.agent.ledger.absorption import daily_absorption
 from src.agent.strategy import is_enabled as strategy_is_enabled, params as strategy_params
-from src.agent import market_impact, e6_consumer  # L2 / L3 sell-side layers
 from src.agent import strategy as _strategy
 
 # Hire pricing comes from constants.hire_cost (HIRE-FIB-001). This module used to
@@ -598,14 +597,10 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
     # Endgame: unsold goods score nothing (reward == final money), so on the
     # last days we liquidate everything regardless of price.
     liquidate = state.day >= LIQUIDATE_FROM_DAY
-    # L2/L3 sell-side coordination. Both are no-ops unless their unified
-    # strategy flags are on. During end-game liquidation we ignore the hold
-    # signal: dumping beats holding when goods score nothing.
-    mi_caps = market_impact.advise(state, plan, liquidate=liquidate)
-    e6_hold = e6_consumer.sell_hold_products(
-        opp_intervals, confidence=opp_confidence
-    )
-    hold_set = set() if liquidate else set(e6_hold)
+    # Archived L2/L3 sell-side modules remain in-tree for historical tests.
+    # Production never imports them; empty caps/holds match the default-OFF path.
+    mi_caps = {}
+    hold_set = set()
     pressure_caps, pressure_priority = _opponent_supply_pressure_caps(state, plan)
     macro_caps, macro_priority = _supply_aware_macro_caps(state, plan)
     pressure_caps.update(macro_caps)

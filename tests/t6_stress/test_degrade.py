@@ -231,8 +231,7 @@ _LEVEL_TABLE = [
 def test_perf003_agent_strips_exactly_the_documented_stages(
         base_obs, spy, overage, level, track, rescore, market, decide):
     obs, cfg = base_obs
-    # Use the first post-book turn. During the frozen opening market actions are
-    # intentionally supplied by opening_book rather than market_planner, so a
+    # Use an early in-day turn. Hour 0 is reserved for land/hire setup, so a
     # step-0 spy would not exercise this ladder boundary.
     action = policy.agent(_obs(obs, day=2, hour=1, overage=overage), cfg)
 

@@ -8,8 +8,6 @@ from src.agent.constants import (
 from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
 from src.agent.archetypes import FERTILIZER_BOOTSTRAP
-from src.agent import e6_consumer  # L3 opponent-flow consumer (takeover D-track)
-from src.agent import meta_controller  # L4 tournament meta-control (takeover D-track)
 from src.agent import strategy as _strategy  # feature flags (E5-OPTION-002 staged_cap2)
 from src.agent.ledger.absorption import daily_absorption
 
@@ -1559,11 +1557,6 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         # promoted one-land cash allocation instead of letting a second WHEAT
         # tranche consume all diversified-crop seed cash.
         seed_priority = ["MELON", "STRAWBERRY", "CARROT", "TOMATO", "WHEAT"]
-    # L3 opponent-flow consumer (takeover D-track). Delegated to e6_consumer,
-    # which shifts WHEAT/MELON tiles when the public conservation tracker says
-    # the opponent is a net WHEAT buyer. Gated by the ``e6_consumer`` strategy
-    # flag in params/strategy.json (pinned by the experiment-decision contract).
-    # The layer promotes only after the BLUEPRINT double gate passes.
     # Past a crop's planting deadline the seed can never mature -- zero the cap
     # so neither the seed buyer nor the scheduler wastes cash/actions on it.
     for crop in list(plant_caps):
@@ -1605,32 +1598,16 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         buy_land_target = min(buy_land_target, owned)
         for crop in ("STRAWBERRY", "MELON", "CARROT", "TOMATO"):
             plant_caps[crop] = min(int(plant_caps.get(crop, 0)), state.crop_count(crop))
-    buy_land_target, hire_count, plant_caps, option_consumer_state = (
-        _apply_option_consumer(state, buy_land_target, hire_count, plant_caps)
-    )
-    buy_land_target, hire_count, plant_caps, option_consumer_v2_state = (
-        _apply_option_consumer_v2(state, buy_land_target, hire_count, plant_caps)
-    )
-    buy_land_target, hire_count, plant_caps, option_consumer_v3_state = (
-        _apply_option_consumer_v3(
-            state, buy_land_target, hire_count, plant_caps,
-            opp_intervals=opp_intervals, market=market,
-            opp_recent_net=opp_recent_net)
-    )
-    plant_caps, option_consumer_q56_state = _apply_option_consumer_q56(
-        state, plant_caps, opp_recent_net=opp_recent_net, market=market)
-    plant_caps, plant_priority, seed_priority, herd_feed_oracle_state = (
-        _apply_herd_feed_oracle(
-            state, plant_caps, plant_priority, seed_priority
-        )
-    )
-    # P2/P3 resource-oracle lane (default OFF). Pure no-op unless the
-    # ``resource_oracle`` layer is enabled; see _apply_resource_oracle.
-    (buy_land_target, hire_count, plant_caps, plant_priority, seed_priority,
-     resource_oracle_state) = _apply_resource_oracle(
-        state, buy_land_target, hire_count, plant_caps,
-        plant_priority, seed_priority,
-    )
+    # Archived default-OFF consumers stay as functions for historical tests.
+    # Production never calls them; keep the plan keys as the OFF no-op values.
+    option_consumer_state = None
+    option_consumer_v2_state = None
+    option_consumer_v3_state = None
+    option_consumer_q56_state = None
+    herd_feed_oracle_state = None
+    day_cash_hold = False
+    market_commitment_guarded = False
+    supply_aware_macro_triggered = False
     for crop in list(plant_caps):
         if crop in CROPS and state.day > _plant_deadline(crop):
             plant_caps[crop] = 0
@@ -1651,15 +1628,6 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         state, animal_targets, animal_target
     )
     animal_target = _capital_payback_animal_target(state, animal_target)
-    buy_land_target, animal_target, day_cash_hold = _apply_day_cash_dp(
-        state, buy_land_target, animal_target
-    )
-    plant_caps, market_commitment_guarded = _apply_market_commitment_guard(
-        state, plant_caps
-    )
-    plant_caps, supply_aware_macro_triggered = _apply_supply_aware_macro(
-        state, plant_caps
-    )
     pressure_exec_macro = _pressure_exec_macro_state(state)
     if pressure_exec_macro and pressure_exec_macro["triggered"]:
         crop = pressure_exec_macro["product"]
@@ -1873,13 +1841,4 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
                 if "FERTILIZER" in plan["sell_products"]:
                     plan["sell_products"] = [
                         p for p in plan["sell_products"] if p != "FERTILIZER"]
-    # L3 is controlled only by params/strategy.json. Offline A/B tools use the
-    # explicit strategy.temporary_overrides context instead of a second flag.
-    if e6_consumer.is_enabled() and opp_intervals:
-        plan = e6_consumer.apply_production(
-            plan, opp_intervals, confidence=opp_confidence
-        )
-    # L4: tournament meta-control -- calibrate risk to the live money lead/lag
-    # (gated by meta_control flag). No-op unless enabled.
-    plan, _meta_mode = meta_controller.adjust_plan(plan, state.money(), opp_money)
     return plan

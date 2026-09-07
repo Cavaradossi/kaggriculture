@@ -6,7 +6,7 @@
 
 状态口径：**2026-09-07**（CLI submissions `2026-09-07T02:19Z`）。公开榜数值均为带时间的动态快照，不能冒充当前排名或跨时间策略消融。线上 replay 已观察 `module_version=1.32.7`；`ENGINE-1.32.7-MILESTONE-001` 已通过完整 release set，作为当前 main 机制、账本、测试和环境合同的接管节点。
 
-**当前无 `PLAN_READY` 研究卡。** `MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`（screen 失败，validation/holdout 未读）。把已上传的雇工后再买地规则写进生产默认、以及后续指纹等价瘦热路径，是 work item，不是研究卡。下一张允许改行为的卡须另开分支、使用未消耗种子，对照为雇工后再买地生产树。
+**当前无 `PLAN_READY` 研究卡。** `MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`（screen 失败，validation/holdout 未读）。把已上传的雇工后再买地规则写进生产默认、以及后续指纹等价瘦热路径，是 work item，不是研究卡。商店/库存意图分叉或 DIG/clamp/dead-stock 等**改行为**工作须另开新分支（例如 `exp/win/intent-early-branch`），对照为雇工后再买地（瘦热路径后）生产树，种子 `1400–1591`，Wilson + CVaR10；在那之前不要标 `PLAN_READY`。
 
 **★ 对手池换血警报（2026-09-02 实测，引用外部对照前必读）**：`2026-08-13` 采集的 `top-live.json` 榜首（カワシギ 3244.4）20 天后只剩 **1669.2 / rank 1132**；**旧 top10 全部跌出新 top10，换血 100%**，旧 top10 平均 **−1,293 分**，榜首值 3244.4 → 2891.5。**成因未验证**（全局 BT 重估 / 这些队伍持续产生新对局 / 对手池变强，三者观测相同）——只陈述事实，不断言机制。证据：`replay_catalog/references/leaderboard-2026-09-02.json`。时效规则见 `REPLAY_GOVERNANCE.md §证据新鲜度` 与 `AGENTS.md §Time scope of external evidence`：**榜单与 top-tier 对照有效期 7 天，过期须标 `STALE:<n>d` 并说明结论中哪些部分不依赖它**。该快照在 2026-09-07 已 **`STALE:5d`**。引擎事实（定价公式、商店节奏、地价）**不随快照过期**，只随 pin 失效。
 
@@ -28,7 +28,7 @@ factorial `760–855`、land2 confirm `1200–1391`、stage5 `260906000–260906
 | **2026-09-05 challenger（hire-then-land）** | `56027559` `ART-LAND2-TIMING-CVAR10`：production + 雇工后再买地 | 上传 `2026-09-05 07:32:10Z`。CLI `2026-09-07T02:19Z` publicScore **750.8**（活跃漂移）。catalog `2026-09-05T11:29:02Z`：35 局、非自对弈 **19W/16L** |
 | **2026-09-01 challenger** | `55931105` `ART-SHIP-MAIN-PRODUCTION` = 当时 main production（无雇工后再买地） | 上传 `2026-09-01 03:46:14Z`。CLI `2026-09-07T02:19Z` publicScore **776.4**（活跃漂移）。冻结分不可与该分排序 |
 | latest-2 当前 | `{56027559=750.8, 55931105=776.4}`（均 COMPLETE / 活跃漂移） | CLI `2026-09-07T02:19Z`；上传前必须实时查询。分数不是机制证明 |
-| 生产与线上差异 | **对齐中**：本 promote 分支把 `intraday_buy_land` 设为生产默认，使 `main` 与 `56027559` 同规则。行为等价包不是 challenger，本 work item **不上传** | seed-0 fingerprint 1.32.7 锚点 **145512**（vs PASS）；旧 hardening 锚点 149519 为 flag-off |
+| 生产与线上差异 | **已对齐规则**：`intraday_buy_land` 为生产默认；slim-hot-path 已卸下默认 OFF 的 import/调用链，seed-0 指纹仍为 **145512**。行为等价包不是 challenger，本 work item **不上传** | seed-0 fingerprint 1.32.7 锚点 **145512**（vs PASS）；旧 hardening 锚点 149519 为 flag-off |
 | 总体差距（2026-09-02 实测，**STALE:5d**） | 我方当时 Score **815.5**；榜首 **tetsuya 2891.5** | 量级参考；截止 **2026-09-30 23:59 UTC**。不可把 BT rating 当现金比例 |
 | 榜单快照时效 | `leaderboard-2026-09-02.json` 已过 7 日窗，标 `STALE:5d` | 写「与榜首差距」前须重采样；旧快照不覆盖 |
 

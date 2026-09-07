@@ -1,4 +1,5 @@
 import sys, os
+import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from src.agent.opponent_tracker import (
     OpponentTracker, _PRIOR_WIDTH, town_consume_units,
@@ -236,6 +237,7 @@ def test_led008_tracker_output_feeds_score_candidate():
     assert len(r["shared_procurement_cost_path"]["WHEAT"]) == 5
 
 
+@pytest.mark.archive
 def test_e6_wheat_pressure_changes_the_live_day_plan(monkeypatch):
     from src.agent.planner_day import decide
     from src.agent.state_parser import GameState

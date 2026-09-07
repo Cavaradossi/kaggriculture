@@ -16,7 +16,10 @@ The three axes mirror policy_graph_self.json divergences:
                           WHEAT instead of STRAWBERRY/MELON expansion
 """
 import os, sys
+import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+pytestmark = pytest.mark.archive
 
 from src.agent import strategy as _strategy
 from tests.helpers_episode import seed0_reward as _seed0_reward

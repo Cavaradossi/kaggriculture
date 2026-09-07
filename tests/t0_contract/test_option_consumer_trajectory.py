@@ -1,4 +1,8 @@
+import pytest
+
 from tools.option_consumer_trajectory import _market_action_counts
+
+pytestmark = pytest.mark.archive
 
 
 def test_market_action_counts_sums_quantities_by_op_and_item():

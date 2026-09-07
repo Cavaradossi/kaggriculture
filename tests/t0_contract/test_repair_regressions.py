@@ -151,6 +151,6 @@ def test_boundary_scan_checks_root_import_and_qualified_open(tmp_path):
 
 def test_pytest_default_and_release_markers_are_explicit():
     ini = Path("pytest.ini").read_text()
-    assert 'addopts = -m "not release and not promotion and not research"' in ini
-    for marker in ("release:", "promotion:", "research:"):
+    assert 'addopts = -m "not release and not promotion and not research and not archive"' in ini
+    for marker in ("release:", "promotion:", "research:", "archive:"):
         assert marker in ini

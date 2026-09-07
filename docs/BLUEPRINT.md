@@ -111,8 +111,8 @@ main.py                      # 入口 shim：from src.agent.policy import agent�
 src/__init__.py
 src/agent/
   __init__.py
-  policy.py                  # agent(observation, configuration)；per-seat _Session + 降级门控
-  opening_book.py            # 冻结高分 day0-day2 fertilizer 融资前缀；随后回动态调度
+  policy.py                  # agent(observation, configuration)；per-seat _Session + 降级门控；不 import opening_book
+  opening_book.py            # 归档：冻结高分 day0-day2 前缀仍在磁盘；生产热路径不再 import
   l0_starter.py              # 冻结的 L0 starter 基线（测试直接 import，不进提交开关）
   contracts.py               # action/observation schema, RunMode enum
   constants.py               # pin 后常量 + SOURCE 三态
@@ -132,9 +132,9 @@ src/agent/
   routing.py                 # 受背包兼容约束的 greedy/Hungarian 实验 kernel
   market_planner.py
   safety_layer.py
-  e6_consumer.py            # L3 对手流量消费（strategy 层；生产默认 off；D-track 接管新增）
-  market_impact.py          # L2 共享市场冲击（strategy 层；生产默认 off；D-track 接管新增）
-  meta_controller.py        # L4 锦标赛元控制（strategy 层；生产默认 off；D-track 接管新增）
+  e6_consumer.py            # 归档 L3：磁盘保留；planner_day / market_planner 不再 import
+  market_impact.py          # 归档 L2：磁盘保留；market_planner 不再 import
+  meta_controller.py        # 归档 L4：磁盘保留；planner_day 不再 import
   strategy.py               # 读取 params/strategy.json 的 L2/L3/L4/terminal_sweep/phase_policy/macro_mix/deadline_sched/market_priority/market_commitment_guard/supply_aware_macro/pressure_exec_macro/option_consumer/option_consumer_v2(归档cooldown repair lane)/intraday_buy_land/herd_feed_oracle/backlog_crew 开关（D-track 接管新增）
   budget.py                  # 读 params/budget.json (profiling 冻结)
   degrade.py                 # 降级阶梯控制器（第 0 层，理由见下）

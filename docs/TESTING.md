@@ -24,7 +24,7 @@
 测试按成本和用途分层，覆盖仍保留，只有默认执行面收窄：
 
 ```text
-默认快速/集成回归（`pytest.ini` 自动排除 release/promotion/research）：pytest -q
+默认快速/集成回归（`pytest.ini` 自动排除 release/promotion/research/archive）：pytest -q
   代码契约、schema、纯函数和微型机制测试；目标 <3-5 分钟。
 
 release：pytest -q -m release + boundary_scan + smoke720 + package
@@ -36,11 +36,14 @@ promotion gate：pytest -q -m promotion 或对应 tools/*
 research batch：pytest -q -m research 或独立批处理
   大规模 replay、scaling、蒸馏和历史 campaign；不进入默认 pytest。
 
-完整：pytest -q -m "fast or integration or release or promotion or research"
+archive：pytest -q -m archive
+  已从热路径卸下的默认 OFF 层（option consumer / e6 / opening_book 接线等）；不进入默认 pytest。
+
+完整：pytest -q -m "fast or integration or release or promotion or research or archive"
 ```
 
 `tests/t2_ledger/test_e5_land.py` 的 cap1/cap2 多局 A/B、`t6_stress` 的
-behavioral/planner 历史实验标为 `research`；E5 土地 A/B 仍是显式晋级门禁，
+behavioral/planner 历史实验标为 `research` 或 `archive`；E5 土地 A/B 仍是显式晋级门禁，
 不会从覆盖中删除。打包、720 回合、多 seed 压力套件以及
 `tests/t5_mirror/test_animal_archetype.py` 的动物镜像/极端对手整局检查标为 `release`；
 paired winrate、scripted opponent matrix 和 replay diagnostic 的

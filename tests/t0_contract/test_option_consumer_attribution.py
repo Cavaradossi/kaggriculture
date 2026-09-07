@@ -1,4 +1,8 @@
+import pytest
+
 from tools.option_consumer_attribution import build_attribution
+
+pytestmark = pytest.mark.archive
 
 
 def test_option_consumer_attribution_finds_tail_cluster_and_worst_row():

@@ -1,7 +1,11 @@
 """Q56 Phase1 signal tests plus default-OFF consumer contract."""
+import pytest
+
 from tools import q56_signal_validation as q56
 from src.agent import strategy as _strategy
 from src.agent.planner_day import _apply_option_consumer_q56
+
+pytestmark = pytest.mark.archive
 
 
 def test_q56_phase1_foundation():

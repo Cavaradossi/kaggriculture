@@ -309,6 +309,7 @@ def test_animal_roi_guard_blocks_unpayable_species_targets_only():
     assert candidate["animal_roi_guard"] is True
 
 
+@pytest.mark.archive
 def test_option_consumer_requires_joint_macro_preconditions():
     from src.agent.planner_day import decide
 
@@ -347,6 +348,7 @@ def test_option_consumer_requires_joint_macro_preconditions():
     assert candidate["plant_caps"]["MELON"] <= base["plant_caps"]["MELON"]
 
 
+@pytest.mark.archive
 def test_option_consumer_is_noop_when_cash_gate_fails():
     from src.agent.planner_day import decide
 
@@ -364,6 +366,7 @@ def test_option_consumer_is_noop_when_cash_gate_fails():
     assert candidate["option_consumer_state"]["triggered"] is False
 
 
+@pytest.mark.archive
 def test_herd_feed_oracle_preserves_wheat_runway_before_cash_crops():
     from src.agent.planner_day import decide
 
@@ -406,6 +409,7 @@ def test_herd_feed_oracle_preserves_wheat_runway_before_cash_crops():
     assert candidate["plant_caps"]["MELON"] == state.crop_count("MELON")
 
 
+@pytest.mark.archive
 def test_herd_feed_oracle_is_noop_when_wheat_runway_is_sufficient():
     from src.agent.planner_day import decide
 
