@@ -1,0 +1,2694 @@
+{
+  "candidate": {
+    "cvar10": 54356.692307692305,
+    "extra_sell_turns": 8714,
+    "mean_reward": 89880.65625,
+    "min_reward": 43384.0,
+    "statuses": {
+      "DONE": 128
+    }
+  },
+  "card": "CARD-DEAD-STOCK-SELL",
+  "control": {
+    "cvar10": 48134.230769230766,
+    "extra_sell_turns": 8872,
+    "mean_reward": 83731.7421875,
+    "min_reward": 35245.0,
+    "statuses": {
+      "DONE": 128
+    }
+  },
+  "decision": "STRICTLY_BETTER",
+  "diagnostics": {
+    "candidate_mean_market_orders": 0.6659722222222222,
+    "control_mean_market_orders": 0.6180989583333334
+  },
+  "gate": {
+    "holdout": "same gate, read once only after validation passes",
+    "raw_minimum": "diagnostic_only",
+    "train": "Wilson low > 0.5; mean and CVaR10 must be non-regressing vs control; 0 crash/illegal/non-DONE.",
+    "validation": "same gate, read once only after train passes"
+  },
+  "paired": {
+    "candidate_cvar10": 54356.692307692305,
+    "candidate_mean_reward": 89880.65625,
+    "candidate_min_reward": 43384.0,
+    "candidate_statuses": {
+      "DONE": 128
+    },
+    "ci_high": 0.9563223421687121,
+    "ci_low": 0.8101690141672233,
+    "clusters": {
+      "ci_high": 0.9563223421687121,
+      "ci_low": 0.8101690141672233,
+      "draws": 0,
+      "losses": 6,
+      "n": 64,
+      "paired_score": 0.90625,
+      "rows": [
+        {
+          "cluster": 1664,
+          "games": 2,
+          "margin_sum": 20274.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1665,
+          "games": 2,
+          "margin_sum": 23823.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1666,
+          "games": 2,
+          "margin_sum": 6406.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1667,
+          "games": 2,
+          "margin_sum": 4160.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1668,
+          "games": 2,
+          "margin_sum": 7432.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1669,
+          "games": 2,
+          "margin_sum": 14713.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1670,
+          "games": 2,
+          "margin_sum": 8949.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1671,
+          "games": 2,
+          "margin_sum": 20774.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1672,
+          "games": 2,
+          "margin_sum": 22841.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1673,
+          "games": 2,
+          "margin_sum": 5962.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1674,
+          "games": 2,
+          "margin_sum": -4839.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1675,
+          "games": 2,
+          "margin_sum": 15325.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1676,
+          "games": 2,
+          "margin_sum": 3372.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1677,
+          "games": 2,
+          "margin_sum": 12270.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1678,
+          "games": 2,
+          "margin_sum": 8650.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1679,
+          "games": 2,
+          "margin_sum": 10898.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1680,
+          "games": 2,
+          "margin_sum": 8322.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1681,
+          "games": 2,
+          "margin_sum": -6188.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1682,
+          "games": 2,
+          "margin_sum": 6093.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1683,
+          "games": 2,
+          "margin_sum": 12986.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1684,
+          "games": 2,
+          "margin_sum": -3486.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1685,
+          "games": 2,
+          "margin_sum": 8254.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1686,
+          "games": 2,
+          "margin_sum": 5322.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1687,
+          "games": 2,
+          "margin_sum": 33559.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1688,
+          "games": 2,
+          "margin_sum": 4927.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1689,
+          "games": 2,
+          "margin_sum": 14380.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1690,
+          "games": 2,
+          "margin_sum": 34271.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1691,
+          "games": 2,
+          "margin_sum": 15524.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1692,
+          "games": 2,
+          "margin_sum": 20966.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1693,
+          "games": 2,
+          "margin_sum": 10108.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1694,
+          "games": 2,
+          "margin_sum": 23540.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1695,
+          "games": 2,
+          "margin_sum": 9954.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1696,
+          "games": 2,
+          "margin_sum": 16512.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1697,
+          "games": 2,
+          "margin_sum": 9834.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1698,
+          "games": 2,
+          "margin_sum": 12921.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1699,
+          "games": 2,
+          "margin_sum": 10132.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1700,
+          "games": 2,
+          "margin_sum": -559.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1701,
+          "games": 2,
+          "margin_sum": 7860.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1702,
+          "games": 2,
+          "margin_sum": 3831.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1703,
+          "games": 2,
+          "margin_sum": 16133.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1704,
+          "games": 2,
+          "margin_sum": 4748.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1705,
+          "games": 2,
+          "margin_sum": 34252.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1706,
+          "games": 2,
+          "margin_sum": 25196.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1707,
+          "games": 2,
+          "margin_sum": 19958.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1708,
+          "games": 2,
+          "margin_sum": 23585.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1709,
+          "games": 2,
+          "margin_sum": -3287.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1710,
+          "games": 2,
+          "margin_sum": 17244.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1711,
+          "games": 2,
+          "margin_sum": -2820.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1712,
+          "games": 2,
+          "margin_sum": 4413.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1713,
+          "games": 2,
+          "margin_sum": 7915.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1714,
+          "games": 2,
+          "margin_sum": 3857.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1715,
+          "games": 2,
+          "margin_sum": 28230.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1716,
+          "games": 2,
+          "margin_sum": 7681.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1717,
+          "games": 2,
+          "margin_sum": 20529.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1718,
+          "games": 2,
+          "margin_sum": 11646.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1719,
+          "games": 2,
+          "margin_sum": 5546.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1720,
+          "games": 2,
+          "margin_sum": 25377.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1721,
+          "games": 2,
+          "margin_sum": 4111.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1722,
+          "games": 2,
+          "margin_sum": 14455.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1723,
+          "games": 2,
+          "margin_sum": 25219.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1724,
+          "games": 2,
+          "margin_sum": 15360.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1725,
+          "games": 2,
+          "margin_sum": 5098.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1726,
+          "games": 2,
+          "margin_sum": 30812.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1727,
+          "games": 2,
+          "margin_sum": 1730.0,
+          "outcome": 1.0
+        }
+      ],
+      "wins": 58
+    },
+    "control_cvar10": 48134.230769230766,
+    "control_mean_reward": 83731.7421875,
+    "control_min_reward": 35245.0,
+    "control_statuses": {
+      "DONE": 128
+    },
+    "draws": 0,
+    "games": 128,
+    "losses": 6,
+    "non_done_count": 0,
+    "paired_score": 0.90625,
+    "wins": 58
+  },
+  "rows": [
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6847222222222222
+      },
+      "candidate_reward": 128334.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6138888888888889
+      },
+      "control_reward": 118202.0,
+      "control_status": "DONE",
+      "seed": 1664,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6847222222222222
+      },
+      "candidate_reward": 128344.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6138888888888889
+      },
+      "control_reward": 118202.0,
+      "control_status": "DONE",
+      "seed": 1664,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6819444444444445
+      },
+      "candidate_reward": 101875.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.625
+      },
+      "control_reward": 96598.0,
+      "control_status": "DONE",
+      "seed": 1665,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6763888888888889
+      },
+      "candidate_reward": 112816.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 72,
+        "mean_market_orders": 0.6111111111111112
+      },
+      "control_reward": 94270.0,
+      "control_status": "DONE",
+      "seed": 1665,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 75620.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6166666666666667
+      },
+      "control_reward": 72417.0,
+      "control_status": "DONE",
+      "seed": 1666,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 75620.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6166666666666667
+      },
+      "control_reward": 72417.0,
+      "control_status": "DONE",
+      "seed": 1666,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 77057.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 72,
+        "mean_market_orders": 0.6166666666666667
+      },
+      "control_reward": 74977.0,
+      "control_status": "DONE",
+      "seed": 1667,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 77057.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 72,
+        "mean_market_orders": 0.6166666666666667
+      },
+      "control_reward": 74977.0,
+      "control_status": "DONE",
+      "seed": 1667,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 62812.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 72,
+        "mean_market_orders": 0.6138888888888889
+      },
+      "control_reward": 64338.0,
+      "control_status": "DONE",
+      "seed": 1668,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6444444444444445
+      },
+      "candidate_reward": 74681.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6152777777777778
+      },
+      "control_reward": 65723.0,
+      "control_status": "DONE",
+      "seed": 1668,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6402777777777777
+      },
+      "candidate_reward": 107025.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6291666666666667
+      },
+      "control_reward": 98384.0,
+      "control_status": "DONE",
+      "seed": 1669,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6666666666666666
+      },
+      "candidate_reward": 115376.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6041666666666666
+      },
+      "control_reward": 109304.0,
+      "control_status": "DONE",
+      "seed": 1669,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 113532.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6055555555555555
+      },
+      "control_reward": 116253.0,
+      "control_status": "DONE",
+      "seed": 1670,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6375
+      },
+      "candidate_reward": 123324.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6166666666666667
+      },
+      "control_reward": 111654.0,
+      "control_status": "DONE",
+      "seed": 1670,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6625
+      },
+      "candidate_reward": 106754.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.6263888888888889
+      },
+      "control_reward": 99446.0,
+      "control_status": "DONE",
+      "seed": 1671,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6833333333333333
+      },
+      "candidate_reward": 93024.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6138888888888889
+      },
+      "control_reward": 79558.0,
+      "control_status": "DONE",
+      "seed": 1671,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6625
+      },
+      "candidate_reward": 124163.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6166666666666667
+      },
+      "control_reward": 121341.0,
+      "control_status": "DONE",
+      "seed": 1672,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6583333333333333
+      },
+      "candidate_reward": 133653.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6138888888888889
+      },
+      "control_reward": 113634.0,
+      "control_status": "DONE",
+      "seed": 1672,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6583333333333333
+      },
+      "candidate_reward": 104805.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 102109.0,
+      "control_status": "DONE",
+      "seed": 1673,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 105351.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 102085.0,
+      "control_status": "DONE",
+      "seed": 1673,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6888888888888889
+      },
+      "candidate_reward": 77680.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6361111111111111
+      },
+      "control_reward": 84533.0,
+      "control_status": "DONE",
+      "seed": 1674,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6736111111111112
+      },
+      "candidate_reward": 83899.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6097222222222223
+      },
+      "control_reward": 81885.0,
+      "control_status": "DONE",
+      "seed": 1674,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6694444444444444
+      },
+      "candidate_reward": 114560.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6097222222222223
+      },
+      "control_reward": 104073.0,
+      "control_status": "DONE",
+      "seed": 1675,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6583333333333333
+      },
+      "candidate_reward": 117603.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6333333333333333
+      },
+      "control_reward": 112765.0,
+      "control_status": "DONE",
+      "seed": 1675,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6569444444444444
+      },
+      "candidate_reward": 112720.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6152777777777778
+      },
+      "control_reward": 107224.0,
+      "control_status": "DONE",
+      "seed": 1676,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6888888888888889
+      },
+      "candidate_reward": 101334.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6333333333333333
+      },
+      "control_reward": 103458.0,
+      "control_status": "DONE",
+      "seed": 1676,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6722222222222223
+      },
+      "candidate_reward": 72220.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 74,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 66085.0,
+      "control_status": "DONE",
+      "seed": 1677,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6722222222222223
+      },
+      "candidate_reward": 72220.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 74,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 66085.0,
+      "control_status": "DONE",
+      "seed": 1677,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6805555555555556
+      },
+      "candidate_reward": 99522.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.6125
+      },
+      "control_reward": 91242.0,
+      "control_status": "DONE",
+      "seed": 1678,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6847222222222222
+      },
+      "candidate_reward": 81988.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.6069444444444444
+      },
+      "control_reward": 81618.0,
+      "control_status": "DONE",
+      "seed": 1678,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6527777777777778
+      },
+      "candidate_reward": 117413.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6361111111111111
+      },
+      "control_reward": 105478.0,
+      "control_status": "DONE",
+      "seed": 1679,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6416666666666667
+      },
+      "candidate_reward": 111515.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6
+      },
+      "control_reward": 112552.0,
+      "control_status": "DONE",
+      "seed": 1679,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6680555555555555
+      },
+      "candidate_reward": 104892.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6194444444444445
+      },
+      "control_reward": 100054.0,
+      "control_status": "DONE",
+      "seed": 1680,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6333333333333333
+      },
+      "candidate_reward": 120861.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.625
+      },
+      "control_reward": 117377.0,
+      "control_status": "DONE",
+      "seed": 1680,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 118129.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6222222222222222
+      },
+      "control_reward": 121826.0,
+      "control_status": "DONE",
+      "seed": 1681,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6611111111111111
+      },
+      "candidate_reward": 122321.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6291666666666667
+      },
+      "control_reward": 124812.0,
+      "control_status": "DONE",
+      "seed": 1681,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6847222222222222
+      },
+      "candidate_reward": 123773.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6222222222222222
+      },
+      "control_reward": 124958.0,
+      "control_status": "DONE",
+      "seed": 1682,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6694444444444444
+      },
+      "candidate_reward": 118645.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6152777777777778
+      },
+      "control_reward": 111367.0,
+      "control_status": "DONE",
+      "seed": 1682,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6652777777777777
+      },
+      "candidate_reward": 109555.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.6277777777777778
+      },
+      "control_reward": 101229.0,
+      "control_status": "DONE",
+      "seed": 1683,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.675
+      },
+      "candidate_reward": 120389.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6333333333333333
+      },
+      "control_reward": 115729.0,
+      "control_status": "DONE",
+      "seed": 1683,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6888888888888889
+      },
+      "candidate_reward": 94579.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6208333333333333
+      },
+      "control_reward": 96322.0,
+      "control_status": "DONE",
+      "seed": 1684,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6888888888888889
+      },
+      "candidate_reward": 94579.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6208333333333333
+      },
+      "control_reward": 96322.0,
+      "control_status": "DONE",
+      "seed": 1684,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 104344.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 100217.0,
+      "control_status": "DONE",
+      "seed": 1685,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 104344.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 100217.0,
+      "control_status": "DONE",
+      "seed": 1685,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 96973.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6236111111111111
+      },
+      "control_reward": 98710.0,
+      "control_status": "DONE",
+      "seed": 1686,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6666666666666666
+      },
+      "candidate_reward": 91476.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6166666666666667
+      },
+      "control_reward": 84417.0,
+      "control_status": "DONE",
+      "seed": 1686,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6819444444444445
+      },
+      "candidate_reward": 116521.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.5986111111111111
+      },
+      "control_reward": 94968.0,
+      "control_status": "DONE",
+      "seed": 1687,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6347222222222222
+      },
+      "candidate_reward": 121190.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6263888888888889
+      },
+      "control_reward": 109184.0,
+      "control_status": "DONE",
+      "seed": 1687,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6611111111111111
+      },
+      "candidate_reward": 93309.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6222222222222222
+      },
+      "control_reward": 95106.0,
+      "control_status": "DONE",
+      "seed": 1688,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 77183.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6194444444444445
+      },
+      "control_reward": 70459.0,
+      "control_status": "DONE",
+      "seed": 1688,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 70673.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 63483.0,
+      "control_status": "DONE",
+      "seed": 1689,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 70673.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 63483.0,
+      "control_status": "DONE",
+      "seed": 1689,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 104157.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6152777777777778
+      },
+      "control_reward": 83387.0,
+      "control_status": "DONE",
+      "seed": 1690,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6583333333333333
+      },
+      "candidate_reward": 103478.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6097222222222223
+      },
+      "control_reward": 89977.0,
+      "control_status": "DONE",
+      "seed": 1690,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6430555555555556
+      },
+      "candidate_reward": 57045.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6361111111111111
+      },
+      "control_reward": 49436.0,
+      "control_status": "DONE",
+      "seed": 1691,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 57924.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.6166666666666667
+      },
+      "control_reward": 50009.0,
+      "control_status": "DONE",
+      "seed": 1691,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6847222222222222
+      },
+      "candidate_reward": 85721.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.6083333333333333
+      },
+      "control_reward": 75238.0,
+      "control_status": "DONE",
+      "seed": 1692,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6847222222222222
+      },
+      "candidate_reward": 85721.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.6083333333333333
+      },
+      "control_reward": 75238.0,
+      "control_status": "DONE",
+      "seed": 1692,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6861111111111111
+      },
+      "candidate_reward": 50627.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 46037.0,
+      "control_status": "DONE",
+      "seed": 1693,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6680555555555555
+      },
+      "candidate_reward": 46038.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.6138888888888889
+      },
+      "control_reward": 40520.0,
+      "control_status": "DONE",
+      "seed": 1693,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6708333333333333
+      },
+      "candidate_reward": 105853.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6041666666666666
+      },
+      "control_reward": 94083.0,
+      "control_status": "DONE",
+      "seed": 1694,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6708333333333333
+      },
+      "candidate_reward": 105853.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6041666666666666
+      },
+      "control_reward": 94083.0,
+      "control_status": "DONE",
+      "seed": 1694,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 71297.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6236111111111111
+      },
+      "control_reward": 66311.0,
+      "control_status": "DONE",
+      "seed": 1695,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 72070.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6236111111111111
+      },
+      "control_reward": 67102.0,
+      "control_status": "DONE",
+      "seed": 1695,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6680555555555555
+      },
+      "candidate_reward": 68656.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6236111111111111
+      },
+      "control_reward": 60400.0,
+      "control_status": "DONE",
+      "seed": 1696,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6680555555555555
+      },
+      "candidate_reward": 68656.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6236111111111111
+      },
+      "control_reward": 60400.0,
+      "control_status": "DONE",
+      "seed": 1696,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6805555555555556
+      },
+      "candidate_reward": 92480.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6138888888888889
+      },
+      "control_reward": 82206.0,
+      "control_status": "DONE",
+      "seed": 1697,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 80363.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6138888888888889
+      },
+      "control_reward": 80803.0,
+      "control_status": "DONE",
+      "seed": 1697,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.675
+      },
+      "candidate_reward": 52084.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 72,
+        "mean_market_orders": 0.6305555555555555
+      },
+      "control_reward": 48850.0,
+      "control_status": "DONE",
+      "seed": 1698,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6777777777777778
+      },
+      "candidate_reward": 69251.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6041666666666666
+      },
+      "control_reward": 59564.0,
+      "control_status": "DONE",
+      "seed": 1698,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6680555555555555
+      },
+      "candidate_reward": 84099.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6111111111111112
+      },
+      "control_reward": 80136.0,
+      "control_status": "DONE",
+      "seed": 1699,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 69931.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6152777777777778
+      },
+      "control_reward": 63762.0,
+      "control_status": "DONE",
+      "seed": 1699,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6625
+      },
+      "candidate_reward": 85994.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6208333333333333
+      },
+      "control_reward": 87362.0,
+      "control_status": "DONE",
+      "seed": 1700,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6402777777777777
+      },
+      "candidate_reward": 92945.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6041666666666666
+      },
+      "control_reward": 92136.0,
+      "control_status": "DONE",
+      "seed": 1700,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6819444444444445
+      },
+      "candidate_reward": 64250.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6319444444444444
+      },
+      "control_reward": 56819.0,
+      "control_status": "DONE",
+      "seed": 1701,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 58921.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6111111111111112
+      },
+      "control_reward": 58492.0,
+      "control_status": "DONE",
+      "seed": 1701,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6680555555555555
+      },
+      "candidate_reward": 75822.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6194444444444445
+      },
+      "control_reward": 74136.0,
+      "control_status": "DONE",
+      "seed": 1702,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6569444444444444
+      },
+      "candidate_reward": 74836.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6152777777777778
+      },
+      "control_reward": 72691.0,
+      "control_status": "DONE",
+      "seed": 1702,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6819444444444445
+      },
+      "candidate_reward": 102372.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6375
+      },
+      "control_reward": 93792.0,
+      "control_status": "DONE",
+      "seed": 1703,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6444444444444445
+      },
+      "candidate_reward": 124335.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6222222222222222
+      },
+      "control_reward": 116782.0,
+      "control_status": "DONE",
+      "seed": 1703,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6541666666666667
+      },
+      "candidate_reward": 78018.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6375
+      },
+      "control_reward": 75644.0,
+      "control_status": "DONE",
+      "seed": 1704,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6541666666666667
+      },
+      "candidate_reward": 78018.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6375
+      },
+      "control_reward": 75644.0,
+      "control_status": "DONE",
+      "seed": 1704,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6583333333333333
+      },
+      "candidate_reward": 110520.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6152777777777778
+      },
+      "control_reward": 93394.0,
+      "control_status": "DONE",
+      "seed": 1705,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6583333333333333
+      },
+      "candidate_reward": 110520.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6152777777777778
+      },
+      "control_reward": 93394.0,
+      "control_status": "DONE",
+      "seed": 1705,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6847222222222222
+      },
+      "candidate_reward": 89016.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6125
+      },
+      "control_reward": 76418.0,
+      "control_status": "DONE",
+      "seed": 1706,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6847222222222222
+      },
+      "candidate_reward": 89016.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6125
+      },
+      "control_reward": 76418.0,
+      "control_status": "DONE",
+      "seed": 1706,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6847222222222222
+      },
+      "candidate_reward": 83844.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6152777777777778
+      },
+      "control_reward": 70144.0,
+      "control_status": "DONE",
+      "seed": 1707,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6722222222222223
+      },
+      "candidate_reward": 63568.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 72,
+        "mean_market_orders": 0.625
+      },
+      "control_reward": 57310.0,
+      "control_status": "DONE",
+      "seed": 1707,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6583333333333333
+      },
+      "candidate_reward": 99924.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6375
+      },
+      "control_reward": 91086.0,
+      "control_status": "DONE",
+      "seed": 1708,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6513888888888889
+      },
+      "candidate_reward": 107863.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6152777777777778
+      },
+      "control_reward": 93116.0,
+      "control_status": "DONE",
+      "seed": 1708,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6680555555555555
+      },
+      "candidate_reward": 122804.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6055555555555555
+      },
+      "control_reward": 131548.0,
+      "control_status": "DONE",
+      "seed": 1709,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6513888888888889
+      },
+      "candidate_reward": 110071.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6111111111111112
+      },
+      "control_reward": 104614.0,
+      "control_status": "DONE",
+      "seed": 1709,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6819444444444445
+      },
+      "candidate_reward": 66308.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 73,
+        "mean_market_orders": 0.6097222222222223
+      },
+      "control_reward": 49832.0,
+      "control_status": "DONE",
+      "seed": 1710,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6819444444444445
+      },
+      "candidate_reward": 56587.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 55819.0,
+      "control_status": "DONE",
+      "seed": 1710,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6680555555555555
+      },
+      "candidate_reward": 66596.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.625
+      },
+      "control_reward": 68006.0,
+      "control_status": "DONE",
+      "seed": 1711,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6680555555555555
+      },
+      "candidate_reward": 66596.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.625
+      },
+      "control_reward": 68006.0,
+      "control_status": "DONE",
+      "seed": 1711,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6694444444444444
+      },
+      "candidate_reward": 78372.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6125
+      },
+      "control_reward": 80200.0,
+      "control_status": "DONE",
+      "seed": 1712,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 85317.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6125
+      },
+      "control_reward": 79076.0,
+      "control_status": "DONE",
+      "seed": 1712,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 66027.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6138888888888889
+      },
+      "control_reward": 60143.0,
+      "control_status": "DONE",
+      "seed": 1713,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6555555555555556
+      },
+      "candidate_reward": 66857.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6083333333333333
+      },
+      "control_reward": 64826.0,
+      "control_status": "DONE",
+      "seed": 1713,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6569444444444444
+      },
+      "candidate_reward": 72037.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 64668.0,
+      "control_status": "DONE",
+      "seed": 1714,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6555555555555556
+      },
+      "candidate_reward": 71009.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.6152777777777778
+      },
+      "control_reward": 74521.0,
+      "control_status": "DONE",
+      "seed": 1714,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6722222222222223
+      },
+      "candidate_reward": 98671.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 79540.0,
+      "control_status": "DONE",
+      "seed": 1715,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6444444444444445
+      },
+      "candidate_reward": 89662.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 80563.0,
+      "control_status": "DONE",
+      "seed": 1715,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 43384.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6236111111111111
+      },
+      "control_reward": 39970.0,
+      "control_status": "DONE",
+      "seed": 1716,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6583333333333333
+      },
+      "candidate_reward": 53926.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.625
+      },
+      "control_reward": 49659.0,
+      "control_status": "DONE",
+      "seed": 1716,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6819444444444445
+      },
+      "candidate_reward": 63308.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 72,
+        "mean_market_orders": 0.6166666666666667
+      },
+      "control_reward": 55171.0,
+      "control_status": "DONE",
+      "seed": 1717,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6555555555555556
+      },
+      "candidate_reward": 62285.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 72,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 49893.0,
+      "control_status": "DONE",
+      "seed": 1717,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6847222222222222
+      },
+      "candidate_reward": 98871.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6111111111111112
+      },
+      "control_reward": 95087.0,
+      "control_status": "DONE",
+      "seed": 1718,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6763888888888889
+      },
+      "candidate_reward": 105271.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6055555555555555
+      },
+      "control_reward": 97409.0,
+      "control_status": "DONE",
+      "seed": 1718,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 83089.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6166666666666667
+      },
+      "control_reward": 80316.0,
+      "control_status": "DONE",
+      "seed": 1719,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 83089.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6166666666666667
+      },
+      "control_reward": 80316.0,
+      "control_status": "DONE",
+      "seed": 1719,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6611111111111111
+      },
+      "candidate_reward": 84608.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.625
+      },
+      "control_reward": 70358.0,
+      "control_status": "DONE",
+      "seed": 1720,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6583333333333333
+      },
+      "candidate_reward": 89100.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.6194444444444445
+      },
+      "control_reward": 77973.0,
+      "control_status": "DONE",
+      "seed": 1720,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 125791.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6305555555555555
+      },
+      "control_reward": 117444.0,
+      "control_status": "DONE",
+      "seed": 1721,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6722222222222223
+      },
+      "candidate_reward": 114121.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6180555555555556
+      },
+      "control_reward": 118357.0,
+      "control_status": "DONE",
+      "seed": 1721,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6736111111111112
+      },
+      "candidate_reward": 43775.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6236111111111111
+      },
+      "control_reward": 35245.0,
+      "control_status": "DONE",
+      "seed": 1722,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6583333333333333
+      },
+      "candidate_reward": 61229.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 70,
+        "mean_market_orders": 0.6125
+      },
+      "control_reward": 55304.0,
+      "control_status": "DONE",
+      "seed": 1722,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6819444444444445
+      },
+      "candidate_reward": 80314.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.6166666666666667
+      },
+      "control_reward": 68113.0,
+      "control_status": "DONE",
+      "seed": 1723,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6819444444444445
+      },
+      "candidate_reward": 83731.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 71,
+        "mean_market_orders": 0.6194444444444445
+      },
+      "control_reward": 70713.0,
+      "control_status": "DONE",
+      "seed": 1723,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 68406.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6125
+      },
+      "control_reward": 60726.0,
+      "control_status": "DONE",
+      "seed": 1724,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 68406.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6125
+      },
+      "control_reward": 60726.0,
+      "control_status": "DONE",
+      "seed": 1724,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6597222222222222
+      },
+      "candidate_reward": 79808.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6097222222222223
+      },
+      "control_reward": 77192.0,
+      "control_status": "DONE",
+      "seed": 1725,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6555555555555556
+      },
+      "candidate_reward": 93721.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6222222222222222
+      },
+      "control_reward": 91239.0,
+      "control_status": "DONE",
+      "seed": 1725,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6680555555555555
+      },
+      "candidate_reward": 114669.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6152777777777778
+      },
+      "control_reward": 96022.0,
+      "control_status": "DONE",
+      "seed": 1726,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6583333333333333
+      },
+      "candidate_reward": 110734.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 68,
+        "mean_market_orders": 0.6222222222222222
+      },
+      "control_reward": 98569.0,
+      "control_status": "DONE",
+      "seed": 1726,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 88391.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6208333333333333
+      },
+      "control_reward": 87526.0,
+      "control_status": "DONE",
+      "seed": 1727,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "extra_sell_turns": 67,
+        "mean_market_orders": 0.6638888888888889
+      },
+      "candidate_reward": 88391.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "extra_sell_turns": 69,
+        "mean_market_orders": 0.6208333333333333
+      },
+      "control_reward": 87526.0,
+      "control_status": "DONE",
+      "seed": 1727,
+      "status": "DONE"
+    }
+  ],
+  "seeds": [
+    1664,
+    1665,
+    1666,
+    1667,
+    1668,
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674,
+    1675,
+    1676,
+    1677,
+    1678,
+    1679,
+    1680,
+    1681,
+    1682,
+    1683,
+    1684,
+    1685,
+    1686,
+    1687,
+    1688,
+    1689,
+    1690,
+    1691,
+    1692,
+    1693,
+    1694,
+    1695,
+    1696,
+    1697,
+    1698,
+    1699,
+    1700,
+    1701,
+    1702,
+    1703,
+    1704,
+    1705,
+    1706,
+    1707,
+    1708,
+    1709,
+    1710,
+    1711,
+    1712,
+    1713,
+    1714,
+    1715,
+    1716,
+    1717,
+    1718,
+    1719,
+    1720,
+    1721,
+    1722,
+    1723,
+    1724,
+    1725,
+    1726,
+    1727
+  ],
+  "split": "validation"
+}

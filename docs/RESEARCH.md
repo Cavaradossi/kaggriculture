@@ -6,7 +6,7 @@
 
 状态口径：**2026-09-07**（CLI submissions `2026-09-07T02:19Z`）。公开榜数值均为带时间的动态快照，不能冒充当前排名或跨时间策略消融。线上 replay 已观察 `module_version=1.32.7`；`ENGINE-1.32.7-MILESTONE-001` 已通过完整 release set，作为当前 main 机制、账本、测试和环境合同的接管节点。
 
-**当前 `PLAN_READY`：`CARD-DEAD-STOCK-SELL`。** 对照为 `cfb9537` 雇工后再买地瘦热路径生产。`CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`（train 失败，validation/holdout 未读，未调参）。失败后不调参，立刻在新分支上执行下一把 OSS 唯一变化。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。把雇工后再买地写入生产默认、以及指纹等价瘦热路径，是 work item，不是研究卡。
+**当前 `PLAN_READY` 无。** `CARD-DEAD-STOCK-SELL` 三段均为 `STRICTLY_BETTER`，正在走 release/upload。对照为 `cfb9537` 雇工后再买地瘦热路径。`CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。把雇工后再买地写入生产默认、以及指纹等价瘦热路径，是 work item，不是研究卡。
 
 **★ 对手池换血警报（2026-09-02 实测，引用外部对照前必读）**：`2026-08-13` 采集的 `top-live.json` 榜首（カワシギ 3244.4）20 天后只剩 **1669.2 / rank 1132**；**旧 top10 全部跌出新 top10，换血 100%**，旧 top10 平均 **−1,293 分**，榜首值 3244.4 → 2891.5。**成因未验证**（全局 BT 重估 / 这些队伍持续产生新对局 / 对手池变强，三者观测相同）——只陈述事实，不断言机制。证据：`replay_catalog/references/leaderboard-2026-09-02.json`。时效规则见 `REPLAY_GOVERNANCE.md §证据新鲜度` 与 `AGENTS.md §Time scope of external evidence`：**榜单与 top-tier 对照有效期 7 天，过期须标 `STALE:<n>d` 并说明结论中哪些部分不依赖它**。该快照在 2026-09-07 已 **`STALE:5d`**。引擎事实（定价公式、商店节奏、地价）**不随快照过期**，只随 pin 失效。
 
@@ -23,12 +23,12 @@ factorial `760–855`、land2 confirm `1200–1391`、stage5 `260906000–260906
 
 | 项目 | 当前事实 | 证据与边界 |
 |---|---|---|
-| `main` production | `staged_cap2=true`、`terminal_sweep=true`、`intraday_buy_land=true`、`opening_book=false`；三象限；雇工包之后买地；wheat 50 / melon 15 / strawberry 34；`YARN_STORE` 牛/羊分叉；Hungarian；其余研究层 OFF | `src/agent/params/strategy.json`；对齐已上传 `56027559` / `46758a6`，不是 hour-0 买地的 `3608fc8` |
+| `main` production | `staged_cap2=true`、`terminal_sweep=true`、`intraday_buy_land=true`、`opening_book=false`；三象限；雇工包之后买地；wheat 50 / melon 15 / strawberry 34；`YARN_STORE` 牛/羊分叉；Hungarian；其余研究层 OFF | 线上对齐 `56027559` / hire-then-land；seed-0 vs PASS fingerprint **145512**。本实验分支另开 `dead_stock_sell` |
 | incumbent | `55475353` / `6ad08fe`，可恢复安全锚；若干 restore 同策略 | `SUBMISSIONS.md` |
 | **2026-09-05 challenger（hire-then-land）** | `56027559` `ART-LAND2-TIMING-CVAR10`：production + 雇工后再买地 | 上传 `2026-09-05 07:32:10Z`。CLI `2026-09-07T02:19Z` publicScore **750.8**（活跃漂移）。catalog `2026-09-05T11:29:02Z`：35 局、非自对弈 **19W/16L** |
 | **2026-09-01 challenger** | `55931105` `ART-SHIP-MAIN-PRODUCTION` = 当时 main production（无雇工后再买地） | 上传 `2026-09-01 03:46:14Z`。CLI `2026-09-07T02:19Z` publicScore **776.4**（活跃漂移）。冻结分不可与该分排序 |
 | latest-2 当前 | `{56027559=750.8, 55931105=776.4}`（均 COMPLETE / 活跃漂移） | CLI `2026-09-07T02:19Z`；上传前必须实时查询。分数不是机制证明 |
-| 生产与线上差异 | **已对齐规则**：`intraday_buy_land` 为生产默认；slim-hot-path 已卸下默认 OFF 的 import/调用链，seed-0 指纹仍为 **145512**。行为等价包不是 challenger，本 work item **不上传** | seed-0 fingerprint 1.32.7 锚点 **145512**（vs PASS）；旧 hardening 锚点 149519 为 flag-off |
+| 生产与线上差异 | hire-then-land 已写入生产默认。`CARD-DEAD-STOCK-SELL` 在 `exp/win/dead-stock-sell` 上 holdout `STRICTLY_BETTER`，本分支 `dead_stock_sell=true`，seed-0 fingerprint **166836**，动作指纹 `282f2e222e…` | 行为已不同于 `145512` / `56027559`，可作为 challenger |
 | 总体差距（2026-09-02 实测，**STALE:5d**） | 我方当时 Score **815.5**；榜首 **tetsuya 2891.5** | 量级参考；截止 **2026-09-30 23:59 UTC**。不可把 BT rating 当现金比例 |
 | 榜单快照时效 | `leaderboard-2026-09-02.json` 已过 7 日窗，标 `STALE:5d` | 写「与榜首差距」前须重采样；旧快照不覆盖 |
 
@@ -391,21 +391,20 @@ price(inv) = base ± amp * f(|inv − I0|)，I0 = 10000，amp = target * base / 
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**当前 `PLAN_READY`：`CARD-DEAD-STOCK-SELL`（`PRODUCTION_CANDIDATE`）。** 研究卡只用于允许改行为的实验。把 `56027559` 的雇工后再买地写入生产默认、以及指纹等价瘦热路径，不走 `FOUNDATION`/`PLAN_READY` 模板。
+**当前无新的 `PLAN_READY` 卡。** `CARD-DEAD-STOCK-SELL` 三段 `STRICTLY_BETTER`，生产 JSON 在本分支已打开该层。研究卡只用于允许改行为的实验。
 
-**`CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。`CARD-LAND2-TIMING-CONFIRM` 为 `DECIDED_ACCEPT` 且已上传 `56027559`，现写入生产默认。`CARD-SHIP-MAIN-PRODUCTION` 为 `DECIDED_ACCEPT`（`55931105`），仍在 latest-2。**
+**`CARD-DEAD-STOCK-SELL` 为 holdout `STRICTLY_BETTER`（待上传）。`CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。`CARD-LAND2-TIMING-CONFIRM` 为 `DECIDED_ACCEPT` 且已上传 `56027559`。`CARD-SHIP-MAIN-PRODUCTION` 为 `DECIDED_ACCEPT`（`55931105`），仍在 latest-2。**
 
 ### CARD-DEAD-STOCK-SELL Spare-slot dead-stock sells vs hire-then-land control
 
-- **状态**：`PLAN_READY`。分支 `exp/win/dead-stock-sell`。
+- **状态**：三段均 `STRICTLY_BETTER`。分支 `exp/win/dead-stock-sell`。train `57W/0D/7L` Wilson low `0.791`，mean `88590` vs `84608`，CVaR10 `56458` vs `52625`；validation `58W/0D/6L` Wilson low `0.810`，mean `89881` vs `83732`，CVaR10 `54357` vs `48134`；holdout `57W/0D/7L` Wilson low `0.791`，mean `87991` vs `82288`，CVaR10 `53746` vs `49620`；0 crash。本分支已把 `dead_stock_sell` 设为 true 以便打包上传。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`
-- **distance_to_upload**：train `1600–1663` → sealed validation `1664–1727` → sealed holdout `1728–1791` → EVAL-01 / release / package / `submission_guard` / 实时 latest-two；仅 holdout `STRICTLY_BETTER` 才上传。
+- **distance_to_upload**：EVAL-01 本地门已过；待 release / package / `submission_guard` / 实时 latest-two / kaggle.exe 上传
 - **问题**：`MARKET-01`、`ECON-01`、`EVAL-01`
-- **假设**：day-28 前用空余市场槽卖掉节奏层留下的棚库存（保留饲料/肥料储备），相对雇工后再买地对照提高 Wilson 下界与 CVaR10。
-- **唯一变化**：`dead_stock_sell` 层。`milk_inventory_hold` 保持 false。不复制 kernel `future_sells`。
-- **预注册**：`src/agent/experiments/prereg/dead_stock_sell.json`。生产 JSON 默认 `false`；OFF 指纹必须仍为 **145512**。看到 train 后不得改 `min_quote`。
-- **失败后续**：`DECIDED_REJECT` 后本分支停止；下一刀 `ignored_action_weed_dig` / `exp/win/ignored-action-weed-dig` / 种子 `1800–1991`。
+- **假设**：得到 train/validation/holdout 支持。
+- **唯一变化**：`dead_stock_sell` 层。`milk_inventory_hold` 保持 false。
+- **证据**：`src/agent/experiments/prereg/dead_stock_sell.json`、`src/agent/experiments/results/dead_stock_sell/`。seed-0 vs PASS fingerprint **166836**；动作指纹 `282f2e222edacf1e58382292633c01a43317a79d23fb4416aa18af7c3ff7beaf`。
 
 ### CARD-MILK-INVENTORY-HOLD Public milk inventory hold vs hire-then-land control
 
