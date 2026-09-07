@@ -4,11 +4,13 @@
 
 ## 1. 当前状态
 
-状态口径：**2026-09-07**（CLI submissions `2026-09-07T09:09:44Z` 上传后；榜单仍用 `2026-09-07T06:54:24Z`）。公开榜数值均为带时间的动态快照。线上 replay 已观察 `module_version=1.32.7`。
+状态口径：**2026-09-07**（CLI submissions `2026-09-07T11:11:27Z`；榜单 `2026-09-07T11:13:07Z`；catalog Tschinkel `2026-09-07T11:16:21Z`、yamakawanin `2026-09-07T11:19:56Z`）。公开榜数值均为带时间的动态快照。线上 replay 仍观察 `module_version=1.32.7`。
 
-**`CARD-PUBLIC-AGENT-CLOSED-LOOP` 已上传。** 没有下一张 `PLAN_READY`：先等这两个隔离包满 2 小时 UTC 并出现足够公开局。第一次公开败局锁定该提交的实际上限。禁止分钟轮换。冻结 incumbent `55475353` 按本卡决定不回 latest-two。`CARD-IGNORED-ACTION-WEED-DIG` 仍为 `HELD`。
+**公开窗已过 2h UTC。今后上传控制线是隔离 Tschinkel 磁带包 `56073606` / tag `sub/2026-09-07-tschinkel-router-56073606`，不是 Hungarian `src/agent/`。** 它同时是新 incumbent。旧 incumbent `55475353` 不回 latest-two。
 
-**CLI `2026-09-07T09:09Z`**：`56073619`（yamakawanin）与 `56073606`（Tschinkel Router）均为 PENDING。额度 `numToday=3` `numAllowedNow=2` `numTotal=34`。满 2h 最早 **11:09:10Z / 11:09:44Z**（北京 19:09）。同刻仍列出的旧提交 `56069010=751.2`、`56027559=749.5` 将被挤出 latest-two。
+**其它公开 notebook 不再单独复现、不另打隔离包。** 06:54Z 作者榜 / Code 卡徽章不是复现队列。已关掉：Lynxx Farming Score、flexonafft Smart Farm / Apex、evgendvorkin、prvsiyan、avioon Apex V7、destbreso 分析向、Adil cheatsheet、Models 页权重。yamakawanin `56073619` 已在 latest-two 第二槽，不再当下一控制线。下一张卡只许改这份 Tschinkel `main.py` 的独特行为，新开 `exp/win/<topic>`。本分支停止。当前无 `PLAN_READY`（独特变化尚未命名）。`CARD-IGNORED-ACTION-WEED-DIG` 仍为 `HELD`。
+
+**CLI `2026-09-07T11:11:27Z`**：latest-two `{56073606=2304.8, 56073619=1350.1}`，均为 COMPLETE。额度 `numToday=3` `numAllowedNow=2` `numTotal=34`。已挤出的 Hungarian `56069010=751.2`、`56027559=749.5` 为冻结分，不可与活跃分排序。两包均已出现公开败局，各自 publicScore 视为实际上限已锁定；禁止按分钟轮换。catalog 采集瞬间 Tschinkel **2323.1**（`11:16:21Z`）、yamakawanin **1338.7**（`11:19:56Z`）仍是活跃漂移。
 
 **`56069010` 满 2 小时 UTC（上传 `04:44:44` UTC）**：CLI `2026-09-07T06:46Z` publicScore **762.4**（活跃漂移）。同刻 latest-2 `{56069010=762.4, 56027559=754.2}`；`55931105=771.1` 已挤出，冻结分不可与该分排序。相对雇工后再买地兄提交约 **+8** 公开分，不是把公开分抬到榜首量级。catalog `2026-09-07T07:02:07Z`：API 窗口 31 局（1 自对弈 + 30 公开），非自对弈 **16W/14L**（win_rate 0.533），我方 mean **90050**、median **92338**、min **39478**、max **136394**。30 公开局均为三象限，第二块地 day 7 hour 7。败局里对手 SELL 次数常远高于我方（例如 410/513/584 vs 我方约 120–140），板面作物峰值接近。已有公开败局，该分视为实际上限已锁定；禁止按分钟轮换。
 
@@ -18,18 +20,15 @@
 
 **2026-09-07 本工作树（`exp/win/public-agent-closed-loop`，从 `dead_stock_sell` 生产树分出）**：`milk_inventory_hold` 拒绝；`dead_stock_sell` 已上传 `56069010`。本卡把两份公开 agent 做成隔离提交包，过安全门后上传。
 
-**失分点（分层，禁止混成一句「差在匈牙利」或「差在没贴磁带」）**：
+**失分点（分层；Hungarian 窗与磁带窗不要混写）**：
 
-1. **对我们自己的公开窗（已测）**：`56069010` 30 局 16W/14L。农场能活（三象限、第二块地 day 7、作物峰值与对手接近）。败局对手 SELL 次数经常是我方的 2–4 倍，终局现金更高。尾部我方 39478 / 48083。这是 **卖出规模与尾部现金**，不是浇水分配器挂了。
-2. **对我们自己的收益分布（§3.6/§3.7，不依赖过期榜首）**：上限已经不差；中位数和下限差。生产承诺几乎不看当天商店需求。草莓减产那条具体规则已失败，**机制仍在**：需求变了，cap 不变。
-3. **对公开高分 notebook（尚未在本仓引擎闭环测过）**：它们的 74.5% 是磁带对磁带、同 seed 录制对手。把那套轨迹接到我们自己长出来的农场上会打空格。在测出「它们 vs 我们的 `agent()` 终局现金/SELL」之前，不能把「本地有高分代码」当成已经少了 2000 公开分。
-4. **对 2859 公开榜分（`2026-09-07T06:54Z`）**：那是 Bradley-Terry 整场分，量纲不是单局现金，也不是 notebook 标题。我方同刻 **762.4 / rank 4041**。
+1. **Tschinkel 磁带包公开窗（当前上传控制，`11:16:21Z` catalog）**：37 公开 **26W/5D/6L**，mean **102804** / median **101530** / min **49370** / max **154801**。全部三象限，第二块地全是 day 6。SELL 均值 228 vs 对手 250。已有公开败局。这是当前要解释的分布，不是 762 分那套 Hungarian 故事。
+2. **Hungarian `56069010` 窗（已挤出，只作对照）**：30 公开 16W/14L，mean 90050，SELL 约 132 vs 对手常 400+。那条「卖出规模」诊断停在该 lineage，不再描述 latest-two。
+3. **对 2864 公开榜分（`2026-09-07T11:13Z`）**：Bradley-Terry 整场分。我方同刻 **2304.8 / rank 485**，榜首 Mengfei Li **2864.4**。作者 Thomas Tschinkel 同刻 **1774.6 / rank 1266**。作者现分低于我方拷贝不是机制证明（对手池与 latest-two 配对不同）。
 
-匈牙利算法管「谁去浇/喂/搬」。失分点在「种什么、囤什么、何时以多大规模卖掉」。执行器可以以后单独做消融；现在没有证据表明它是 762 对 2859 的主洞。
+**★ 对手池换血警报**：`2026-08-13` 采集的 `top-live.json` 榜首（カワシギ 3244.4）在 `2026-09-02` 只剩 **1669.2 / rank 1132**；当时旧 top10 全部跌出新 top10。**成因未验证**。写差距用 `replay_catalog/references/leaderboard-2026-09-07T1113Z.json`（`2026-09-07T11:13:07Z`，8016 队）：榜首 **Mengfei Li 2864.4**；我方 **Hoo Woo 2304.8 / rank 485**。同日 06:54Z 快照（762.4 / rank 4041，榜首 ymg_aq 2859.2）保留作换血对照，不再当当前排名。引擎事实不随快照过期。
 
-**★ 对手池换血警报**：`2026-08-13` 采集的 `top-live.json` 榜首（カワシギ 3244.4）在 `2026-09-02` 只剩 **1669.2 / rank 1132**；当时旧 top10 全部跌出新 top10。**成因未验证**。新鲜对照用 `replay_catalog/references/leaderboard-2026-09-07.json`（`2026-09-07T06:54:24Z`，7970 队）：榜首 **ymg_aq 2859.2**；我方 **Hoo Woo 762.4 / rank 4041**。`leaderboard-2026-09-02.json` 标 **`STALE:5d`**，不再用于「与榜首差距」。引擎事实不随快照过期。
-
-**公开 notebook 与 2000+ 分**：`2026-09-07T06:54Z` 榜首约 **2859** 是公开榜 Bradley-Terry 分，不是单局现金。Public State Router 自称的是磁带对磁带 HOLD **74.5%**，不是 2000 公开分。Apex / Adaptive 是预编码 720 步磁带 + 少数换轨。前缀相同才许换尾巴；接到本仓每局不同的 Hungarian 农场上会打空格。本卡不把磁带并进 Hungarian：羊毛店分叉与站在杂草上 DIG、空棚 SELL 丢弃已在生产里；牛奶库存 hold 已拒绝；死库存空槽卖出已上传且公开窗增益有限。隔离包按原文磁带跑，不靠 `future_sells` 接到活农场上。
+**公开 notebook**：不再单独复现其它内核。隔离 Tschinkel 包在 `11:11:27Z` 已到 **2304.8**。Apex 二进制仍不进包。接到 Hungarian 活农场上的 `future_sells` 仍禁止。今后改行为只许改该隔离 `main.py`。Lynxx「终局把 SELL 扩到投影库存」若以后要测，也是该包上的一张独特变化卡，不是再抽一份 Farming Score 上传。
 
 压缩/接管必须保留：`main` 是唯一集成真相；实验分支只许 `exp/<os>/<topic>`；teacher-v1 `0745be0` 是归档。`.wt_value_atlas` 停在 `exp/win/market-03`，不是 VALUE-02。
 
@@ -44,17 +43,15 @@ factorial `760–855`、land2 confirm `1200–1391`、stage5 `260906000–260906
 
 | 项目 | 当前事实 | 证据与边界 |
 |---|---|---|
-| `main` production | `staged_cap2=true`、`terminal_sweep=true`、`intraday_buy_land=true`、`opening_book=false`；三象限；雇工包之后买地；wheat 50 / melon 15 / strawberry 34；`YARN_STORE` 牛/羊分叉；Hungarian；其余研究层 OFF | 线上对齐 `56027559`；seed-0 vs PASS fingerprint **145512**。本实验分支另开 `dead_stock_sell` |
-| incumbent | `55475353` / `6ad08fe`，可恢复安全锚 | `SUBMISSIONS.md` |
-| **2026-09-07 challenger（yamakawanin）** | `56073619` `ART-PUBLIC-YAMAKAWA-MULTI-ROUTE` | 上传 `2026-09-07 09:09:44Z`。CLI 同刻 PENDING。隔离 `main.py` |
-| **2026-09-07 challenger（Tschinkel Router）** | `56073606` `ART-PUBLIC-TSCHINKEL-ROUTER` | 上传 `2026-09-07 09:09:10Z`。CLI 同刻 PENDING。隔离 `main.py` |
-| **2026-09-07 challenger（dead-stock）** | `56069010` `ART-DEAD-STOCK-SELL` | 上传 `2026-09-07 04:44:44Z`。CLI `2026-09-07T09:09Z` **751.2**（将被挤出 latest-2） |
-| **2026-09-05 challenger（hire-then-land）** | `56027559` `ART-LAND2-TIMING-CVAR10` | 上传 `2026-09-05 07:32:10Z`。CLI `2026-09-07T09:09Z` **749.5**（将被挤出 latest-2） |
-| **2026-09-01 challenger** | `55931105` `ART-SHIP-MAIN-PRODUCTION` | 上传 `2026-09-01 03:46:14Z`。已挤出 latest-2，冻结分不可与活跃分排序 |
-| latest-2 目标 | `{56073619, 56073606}` PENDING | CLI `2026-09-07T09:09Z`；满 2h 最早 `11:09:10Z`。冻结 incumbent `55475353` 不回槽 |
-| 生产与线上差异 | 本分支 `dead_stock_sell=true`，fingerprint **166836** | 行为已不同于 `145512` / `56027559` |
-| 总体差距（2026-09-07 实测） | 我方 **762.4 / rank 4041**；榜首 **ymg_aq 2859.2** | `leaderboard-2026-09-07.json`；不可把 BT 分当现金比例 |
-| 榜单快照时效 | 引用榜首用 `leaderboard-2026-09-07.json`；`leaderboard-2026-09-02.json` 为 `STALE:5d` | 写差距前须用未过期快照 |
+| 上传控制 / 新 incumbent | 隔离 Tschinkel `main.py` 包 `56073606` / `ART-PUBLIC-TSCHINKEL-ROUTER` / tag `sub/2026-09-07-tschinkel-router-56073606` | 不并入 `src/agent/`。今后实验从该 tag 移植，不从 Hungarian `strategy.json` |
+| 仓库 Hungarian 树 | `dead_stock_sell=true` 等仍在本分支 `src/agent/`；seed-0 vs PASS **166836** | 诊断对照，不是上传控制 |
+| **Tschinkel Router** | `56073606` | CLI `2026-09-07T11:11:27Z` **2304.8**。catalog `11:16:21Z`：37 公开 **26W/5D/6L**，mean **102804** |
+| **yamakawanin（latest-two 兄提交）** | `56073619` `ART-PUBLIC-YAMAKAWA-MULTI-ROUTE` | CLI 同刻 **1350.1**。catalog `11:19:56Z`：32 公开 **19W/0D/13L**，mean **89416** |
+| 已挤出 Hungarian | `56069010` **751.2**；`56027559` **749.5** | 冻结分不可与 2304 排序 |
+| 历史 incumbent | `55475353` / `6ad08fe` | 可恢复旧包；不回槽 |
+| latest-2 | `{56073606=2304.8, 56073619=1350.1}` | CLI `2026-09-07T11:11:27Z` |
+| 总体差距（2026-09-07 11:13Z） | 我方 **2304.8 / rank 485**；榜首 **Mengfei Li 2864.4** | `leaderboard-2026-09-07T1113Z.json`；不可把 BT 分当现金比例 |
+| 榜单快照时效 | 当前差距用 `leaderboard-2026-09-07T1113Z.json`；`leaderboard-2026-09-07.json` 为同日 06:54Z 对照 | 写差距前须用未过期快照 |
 
 ## 2. 路线组合看板
 
@@ -74,7 +71,7 @@ factorial `760–855`、land2 confirm `1200–1391`、stage5 `260906000–260906
 
 **因此下一张 `PRODUCTION_CANDIDATE` 应定位为「需求条件化的生产承诺」，而非产量提升或长周期教师搜索。**
 
-**2026-09-07 组合重选**：边角修补（杂草忽略动作 DIG、胡萝卜报价分叉）离榜首太远，从 `PLAN_READY` 拿下。下一张可执行卡是 `CARD-PUBLIC-AGENT-CLOSED-LOOP`：在 pin 住的 1.32.7 里把两份公开 agent 抽成隔离 `main.py` 包，过安全门后上传并占满 latest-two。对照仍是本仓 `dead_stock_sell` 生产；Wilson 对生产的成对比赛只作测量，不挡上传。Apex 二进制仍不进包。
+**2026-09-07 组合重选（晚间）**：`CARD-PUBLIC-AGENT-CLOSED-LOOP` 已上传并过 2h 窗。控制线钉在 Tschinkel `56073606`。其余公开 notebook 不再复现。Apex 二进制仍不进包。Hungarian 边角修补保持 `HELD`。
 
 > **2026-09-02 补数据后的目标重定义（见 §3.6.1）**：新鲜 top-tier 对照显示我方
 > **max 135,177 ≈ top 137,135**，而 **median 84,940 vs 97,258（−12.7%）**、**min 18,455 vs 47,160**。
@@ -417,29 +414,27 @@ price(inv) = base ± amp * f(|inv − I0|)，I0 = 10000，amp = target * base / 
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**当前无 `PLAN_READY`。** `CARD-PUBLIC-AGENT-CLOSED-LOOP` 已上传。`CARD-IGNORED-ACTION-WEED-DIG` 为 `HELD`。`CARD-DEAD-STOCK-SELL` 已上传 `56069010`。
+**当前无 `PLAN_READY`。** 上传控制是 Tschinkel `56073606`。其它公开 notebook 已从复现队列拿下。`CARD-IGNORED-ACTION-WEED-DIG` 为 `HELD`。下一张卡须命名该 `main.py` 上的独特变化后再开新分支。
 
 **`CARD-DEAD-STOCK-SELL` 为 `DECIDED_ACCEPT`（`56069010`）。`CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。`CARD-LAND2-TIMING-CONFIRM` 为 `DECIDED_ACCEPT` 且已上传 `56027559`。`CARD-SHIP-MAIN-PRODUCTION` 为 `DECIDED_ACCEPT`（`55931105`）。**
 
 ### CARD-PUBLIC-AGENT-CLOSED-LOOP Isolated public-state tape packages on 1.32.7
 
-- **状态**：`DECIDED_ACCEPT`（已上传 `56073606`、`56073619`，2026-09-07 09:09 UTC）。公开窗未满 2h。本分支停止。
+- **状态**：`DECIDED_ACCEPT`（已上传 `56073606`、`56073619`）。公开窗已过 2h。Tschinkel 升为新 incumbent 与今后上传控制线。本分支停止。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`
 - **distance_to_upload**：`0`（已上传；行为等价重建不得再占槽）
 - **问题**：`EVAL-01`、`POLICY-01`、`MECH-01`
-- **假设**：得到安全门支持。两个隔离包均能在 1.32.7 上跑完 720 步。本地对生产 16/0/0 只作测量。
-- **实现**：隔离 `main.py`，不并入 Hungarian / `src/agent/`。提交文件用本仓英文领域词；原文提取 gitignore。zlib/hex 载荷未改。
-- **证据**：`src/agent/experiments/prereg/public_agent_closed_loop.json`、`src/agent/experiments/results/public_agent_closed_loop/`。Tschinkel seed-0 动作摘要 `a26889f3…` 与原文提取相同；yamakawanin `4ddb8ed7…` 相同。vs PASS seed 0/1 双座位 720 `DONE`、reward > 3000、0 crash。seeds `2200–2215` vs `dead_stock_sell` 生产：两者均为 16W/0D/0L，0 crash；Wilson [0.806, 1.000] 不是上传否决。
-- **latest-two**：目标 `{56073619, 56073606}`。冻结 incumbent `55475353` 不回槽。
-- **停止**：下一张卡须等公开窗（满 2h UTC，最早 `11:09:10Z`）后再组合评审。`2216–2271` 仍封印。本地打赢 PASS 或 Hungarian ≠ 线上 2000 分。
+- **线上证据**：CLI `2026-09-07T11:11:27Z` `{56073606=2304.8, 56073619=1350.1}`。catalog `replay_catalog/submissions/56073606.json`（`11:16:21Z`）：37 公开 **26W/5D/6L**，mean 102804，SELL 228 vs 250，land2 全 day 6。`56073619`（`11:19:56Z`）：32 公开 **19W/0D/13L**，mean 89416。两包均有公开败局。
+- **latest-two**：`{56073606, 56073619}`。新 incumbent = `56073606`。旧 `55475353` 不回槽。
+- **停止**：不要把磁带并进 Hungarian。其它公开 notebook 不再单独复现。下一张实验从 tag `sub/2026-09-07-tschinkel-router-56073606` 移植隔离 `main.py`。`2216–2271` 仍封印。
 
 ### CARD-IGNORED-ACTION-WEED-DIG Dig when a scheduled action would be ignored on a weed
 
 - **状态**：`HELD`。不是当前瓶颈。不新开分支，不消耗 `1800–1991`。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`
-- **distance_to_upload**：`BLOCKED: portfolio deselected; wait for public-agent 2h window`
+- **distance_to_upload**：`BLOCKED: portfolio deselected; Hungarian edge repair is not the upload control`
 - **问题**：`SCHED-01`、`EVAL-01`
 - **唯一变化**：默认关闭的 `ignored_action_weed_dig` 层（规格仍有效，未实现）。
 - **停止**：恢复须重新组合评审。胡萝卜报价分叉同样 `HELD`，种子 `2000–2191` 仍预留未消耗。

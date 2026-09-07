@@ -53,6 +53,29 @@ Use these terms consistently. Do not use bare `champion` in current-state prose:
 
 Historical documents and immutable ledger rows may contain `champion`. Unless they explicitly mean the global leaderboard leader or final competition winner, interpret that legacy term as `incumbent`. Avoid `online champion`, which is ambiguous between our best live submission and the global leaderboard leader.
 
+## Term registry
+
+Prefer ordinary words in chat and in current-state docs. A shorthand may appear only if it is already listed here. Adding a new shorthand requires updating this list in the same change.
+
+Keep these because files, gates, and tags already use them. First use in a reply must say what they mean:
+
+- `research card`: one bounded experiment that is allowed to change actions. One branch runs one card.
+- `PLAN_READY`: the card's fields are complete and implementation may start.
+- `preregistration` / `prereg`: freeze the hypothesis, splits, and pass/fail lines before any outcome-bearing run.
+- `holdout`: the last sealed seed block. Do not read it to tune.
+- `hygiene`: cleanup that must not change actions (docs, rename, delete unused files, same-behavior slims).
+- `behavior fingerprint`: seed-0 versus PASS probe used to prove hygiene did not change actions.
+- `hot path`: code imported and executed each turn in the uploaded agent.
+- `transplant`: copy named commits or a tag. Do not merge the whole experiment branch.
+
+Do not use these. They are not repository terms:
+
+- `OSS` for public notebooks. Write "public notebook". In `exp/<os>/<topic>`, `os` is only the machine class (`win` / `mac`).
+- `knife` / `刀` for an experiment. Write "research card" or "the next experiment".
+- `leftover notes` for unused ideas on a closed card. Write "hypotheses this card did not test".
+- `work item` as a status badge in Chinese current-state prose. Write "不改动作的清洁工作".
+- `screen` as an unexplained experiment stage. Write "预筛种子" or "small seed filter".
+
 ## Document ownership
 
 - `docs/COMPETITION_OVERVIEW.md`: stable rules, environment facts, and scoring semantics.
@@ -64,6 +87,7 @@ Historical documents and immutable ledger rows may contain `champion`. Unless th
 - `docs/SUBMISSIONS.md`: one immutable ledger row per actual upload plus one evidence-backed review per strategy artifact. Exact resubmits and same-strategy rebuilds remain separate ledger rows but share a review.
 - `docs/REPLAY_GOVERNANCE.md`: replay provenance, retention, synchronization, evidence freshness/validity windows, and audit rules only.
 - `docs/PERSPECTIVES_ANALYSIS.md`: hypothesis generator; it does not authorize implementation or promotion.
+- Term registry (this file): allowed shorthand and forbidden slang. Current-state docs must not invent unlisted abbreviations.
 - `docs/TESTING.md` and `docs/SUBMIT_CHECKLIST.md`: verification and release contracts.
 - `replay_catalog/` and `src/agent/experiments/results/`: auditable evidence, not narrative truth.
 
@@ -95,7 +119,7 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 - `main` is the current integration and handoff branch. Treat it as the only current repository truth unless the user explicitly names another branch.
 - Short-lived experiment branches use `exp/<os>/<topic>`, where `<os>` is the machine class that ran the experiment, for example `exp/win/slim-hot-path` or `exp/mac/replay-audit`. Do not continue new work on legacy `codex/*`, `windows-*`, or ad hoc campaign branches after their results have been merged or archived.
 - Create every new *research card* from the current **control lineage**: the recoverable production / online-best tree, which is `main` only when `main` already contains that lineage. When `main` lags an uploaded tagged lineage, transplant from that tag. Do not start a card from another `exp/*` branch, and do not re-measure an already-gated delta against a weaker `main`.
-- Hygiene that does not change actions (docs alignment, dead-code deletion, fingerprint-identical slims) is a work item with a merge gate, not a research card. Research cards resume when behavior is allowed to change.
+- Hygiene that does not change actions (docs alignment, dead-code deletion, fingerprint-identical slims) has a merge gate; it is not a research card. Research cards resume when behavior is allowed to change.
 - New hot-path modules, strategy keys, and tests use English domain words. Campaign tokens (`e6`, `q56`, `v2`, `E5-OPTION`) stay in provenance JSON, git tags, `EXPERIMENT_HISTORY.md`, and frozen filenames. Do not invent new modules named after experiment codes.
 - Completed campaigns with unique evidence use annotated tags `archive/<os>/<topic>` and no long-lived branch. Submission artifacts use `sub/YYYY-MM-DD-<slug>-<submission-id>`; baselines use `baseline/<name>`. Commit subjects, branch names, tag names, and tag messages must be English.
 - Online submission milestones are annotated Git tags, not long-lived branches. Use `sub/YYYY-MM-DD-<slug>-<submission-id>` for each actual upload. If two submissions are the same rebuilt package or lineage, keep two submission tags pointing to the relevant source commit and state the shared package lineage in both tag messages.
@@ -114,7 +138,7 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 ## Review, planning, and rolling targets
 
 - For a code review, inspect Git status and recent commits, production configuration, submission tags, the relevant module boundaries, OFF-path behavior, and the matching test layers before reading historical narrative.
-- A research implementation starts from one `PLAN_READY` card in `docs/RESEARCH.md`. Hygiene and production-alignment work items do not need that template. The card must reference `docs/PROBLEM_MAP.md` and specify its hypothesis, inputs/outputs, code scope, data splits, task-appropriate metrics, gates, compute/memory limits, stop conditions, and deliverables.
+- A research implementation starts from one `PLAN_READY` card in `docs/RESEARCH.md`. Hygiene and production-alignment cleanup do not need that template. The card must reference `docs/PROBLEM_MAP.md` and specify its hypothesis, inputs/outputs, code scope, data splits, task-appropriate metrics, gates, compute/memory limits, stop conditions, and deliverables.
 - Every research card must declare `class` as `FOUNDATION`, `DIAGNOSTIC`, or `PRODUCTION_CANDIDATE`, plus `submission_capable` and `distance_to_upload`. Only a `PRODUCTION_CANDIDATE` card may advance automatically from its preregistered internal gates into release verification and upload; the other classes must stop and report their decision.
 - In plan mode, map plan steps directly to that card's acceptance criteria. If required fields are missing, report the card as `DRAFT` or `BLOCKED`; do not invent thresholds or begin implementation.
 - After two consecutive decided `FOUNDATION` or `DIAGNOSTIC` cards, do not mark another non-production card `PLAN_READY` automatically. The next action must be a `PRODUCTION_CANDIDATE`, `STOP_AND_REPORT`, or an explicit request for portfolio/synthesis approval.

@@ -81,11 +81,11 @@ L_SUPPLY_INTERVAL = "supply_interval"      # E3 hold sells when opp dumps
 # per-turn reassignment churn that causes 51% move share. mission_stick failed
 # because it patched Hungarian post-hoc; this replaces the re-run entirely.
 L_ASSIGNMENT_CACHE = "assignment_cache"
-# OSS rewrite: public milk-inventory glut hold. Default OFF. When ON and
+# Public-notebook milk-inventory glut hold. Default OFF. When ON and
 # day >= min_day and market.inventory MILK >= I0 + glut_margin, freeze new
 # cow commitments and withhold SELL MILK except day-28 liquidation.
 L_MILK_INVENTORY_HOLD = "milk_inventory_hold"
-# OSS rewrite: spare-slot sell of shed leftovers that the cadence left behind.
+# Public-notebook spare-slot sell of shed goods the cadence left unsold.
 # Default OFF. When ON, unused market slots before day-28 liquidation sell
 # shed goods that are not the wheat-feed or fertilizer reserve.
 L_DEAD_STOCK_SELL = "dead_stock_sell"

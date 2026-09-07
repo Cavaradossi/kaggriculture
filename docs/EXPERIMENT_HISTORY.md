@@ -1,5 +1,22 @@
 # Kaggriculture Experiment History
 
+## 2026-09-07 portfolio: stop reproducing other public notebooks
+
+- Upload control remains isolated Tschinkel `56073606`. Do not extract Farming Score, Smart Farm Lab, Apex, evgendvorkin, or other public kernels as extra file-agent packages.
+- Yamakawanin `56073619` stays in latest-two as the sibling slot only.
+- No `PLAN_READY` until a unique change on the Tschinkel `main.py` is named on a new branch.
+
+## 2026-09-07 public window: Tschinkel becomes upload control
+
+- CLI `2026-09-07T11:11:27Z`: `56073606=2304.8`, `56073619=1350.1`. Leaderboard `11:13:07Z`: Hoo Woo 2304.8 rank 485, leader Mengfei Li 2864.4.
+- Catalog `56073606` at `11:16:21Z`: 37 public 26W/5D/6L, mean 102804, land2 day 6, SELL 228 vs 250. Catalog `56073619` at `11:19:56Z`: 32 public 19W/0D/13L, mean 89416.
+- Decision: new incumbent and future upload control is the isolated Tschinkel file-agent tag `sub/2026-09-07-tschinkel-router-56073606`. Do not merge tapes into Hungarian. Do not restore `55475353`. First public losses already exist; do not rotate on drift.
+- Evidence: `replay_catalog/submissions/56073606.json`, `replay_catalog/submissions/56073619.json`, `replay_catalog/references/leaderboard-2026-09-07T1113Z.json`.
+
+## 2026-09-07 hygiene on public-agent branch
+
+- Deleted unused `tools/_e5_debug.py` and `tools/_e5_quicktest.py` (no remaining references; keep `_e5_joint_game.py`). Dropped throwaway leaderboard parsers. `.research/` and `.hygiene_inventory.json` stay local. Hungarian `milk_inventory_hold` / `dead_stock_sell` layers remain behind flags; they are not the upload control. Seed-0 vs PASS fingerprint still **166836**.
+
 ## 2026-09-07 CARD-PUBLIC-AGENT-CLOSED-LOOP uploaded 56073606 and 56073619
 
 - Branch `exp/win/public-agent-closed-loop` from `dead_stock_sell` production. Isolated renamed `main.py` packages; not merged into Hungarian.
