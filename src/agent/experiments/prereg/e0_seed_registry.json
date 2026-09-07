@@ -1,6 +1,17 @@
 {
   "campaign": "codex/e0-championship",
-  "do_not_reuse": ["0-45", "100-215", "300-363", "400-415", "500-579"],
+  "do_not_reuse": [
+    "0-45",
+    "100-215",
+    "216-279",
+    "300-363",
+    "364-395",
+    "400-415",
+    "500-579",
+    "760-855",
+    "1200-1391",
+    "260906000-260906095"
+  ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
     "range": "0-23",
@@ -23,22 +34,45 @@
     ],
     "interpretation": "These historical cards are not independent statistical evidence because they reused the same train/validation/holdout seeds. Preserve their artifacts, but do not treat repeated outcomes as independent confirmations."
   },
-  "reserved_future_blocks": {
-    "next_production_candidate": {
+  "consumed_allocations": {
+    "melon_to_wheat_substitution": {
       "train": {"lo": 216, "hi": 247},
-      "validation": {"lo": 248, "hi": 279, "unread_until_train_pass": true},
-      "holdout": {"lo": 364, "hi": 395, "sealed": true}
+      "validation": {"lo": 248, "hi": 279, "unread": true},
+      "holdout": {"lo": 364, "hi": 395, "sealed_unread": true},
+      "status": "DECIDED_INCONCLUSIVE_TRAIN_GATE",
+      "note": "Train executed; the whole reserved block is closed even though validation/holdout were not read."
+    },
+    "land2_timing_x_melon_wheat_factorial": {
+      "train": {"lo": 760, "hi": 791},
+      "validation": {"lo": 792, "hi": 823},
+      "holdout": {"lo": 824, "hi": 855, "sealed_unread": true},
+      "status": "DECIDED_INCONCLUSIVE_VALIDATION"
     },
     "land2_timing_cvar10_confirm": {
       "card": "CARD-LAND2-TIMING-CONFIRM",
-      "branch": "exp/win/land2-timing-cvar10-confirm",
       "train": {"lo": 1200, "hi": 1263},
-      "validation": {"lo": 1264, "hi": 1327, "unread_until_train_pass": true},
-      "holdout": {"lo": 1328, "hi": 1391, "sealed": true},
-      "engine": "kaggle-environments==1.32.7",
-      "reservation_status": "RESERVED_AND_UNREAD"
+      "validation": {"lo": 1264, "hi": 1327},
+      "holdout": {"lo": 1328, "hi": 1391},
+      "status": "DECIDED_ACCEPT",
+      "holdout_read": true
     },
-    "reservation_status": "The 216-279/364-395 block remains reserved but is not used by this card. The land2 CVaR10 card has a separate 1200-1391 reservation; validation and holdout remain sealed by preregistration."
+    "market_timing_stage5": {
+      "card": "MARKET-TIMING-STAGE5-001",
+      "train": {"lo": 260906000, "hi": 260906031},
+      "screen": {"lo": 260906000, "hi": 260906007, "subset_of_train": true, "consumed": true},
+      "validation": {"lo": 260906032, "hi": 260906063, "unread": true},
+      "holdout": {"lo": 260906064, "hi": 260906095, "sealed_unread": true},
+      "status": "DECIDED_REJECT",
+      "note": "Screen failed; do not reuse any seed in 260906000-260906095."
+    }
+  },
+  "reserved_future_blocks": {
+    "next_behavior_bet": {
+      "train": {"lo": 1400, "hi": 1463},
+      "validation": {"lo": 1464, "hi": 1527, "unread_until_train_pass": true},
+      "holdout": {"lo": 1528, "hi": 1591, "sealed": true}
+    },
+    "reservation_status": "Unused. A future behavior-changing research card may consume this block after preregistration. Hygiene and fingerprint-identical slims do not consume seeds."
   },
   "e0_calibrate": [600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615],
   "e1_train": {"lo": 616, "hi": 647},

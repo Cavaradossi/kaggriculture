@@ -14,7 +14,7 @@
 - `PERSPECTIVES_ANALYSIS.md`：多专家假设生成器，只提出可证伪方向，不记录提交或宣称结论。
 - `SUBMISSIONS.md`、`REPLAY_GOVERNANCE.md`、`TESTING.md`、`SUBMIT_CHECKLIST.md`：分别负责上传台账与 artifact 复盘、回放审计、测试契约和出包门禁。
 - **历史档案分离**：原 §15 明细与 §16 施工复盘已原样迁入 `EXPERIMENT_HISTORY.md`；不再向 Blueprint 追加日期型流水账。新研究只更新 `RESEARCH.md`，只有改变实施契约、门禁或长期机制模型时才回写本文件或 `MODELING.md`。
-- **Git 纪律**：`main` 是当前事实源；短期实验分支统一命名为 `exp/<os>/<topic>`。不重写已推送历史；实验分支必须在一个可审计里程碑合并。一个实验提交至少应成组包含 preregistration、代码、结果 JSON、结论索引；禁止为同一实验拆出“指令 / 中间输出 / 复述”多个 docs-only 提交。线上提交用 annotated tag `sub/YYYY-MM-DD-<slug>-<submission-id>` 追踪；同一包/同一 lineage 的重提保留多个 submission tag，并在 tag message 标明 shared package lineage。额度不是提交 KPI。
+- **Git 纪律**：`main` 是当前集成真相，但实验对照是**当前可恢复的生产/线上最佳 lineage**。`main` 落后时从该 tag transplant，不要对弱 `main` 再量一遍已过门的差异。短期实验分支统一命名为 `exp/<os>/<topic>`。研究卡（改行为）一分支一张；卫生/指纹等价瘦身是 work item。不重写已推送历史。线上提交用 annotated tag `sub/YYYY-MM-DD-<slug>-<submission-id>` 追踪。额度不是提交 KPI。新热路径标识用英文领域词，不用实验编号当模块名。
 - **漏预注册处置**：不得在看到结果后补写伪 preregistration。此类实验标为 `UNREGISTERED_POSTHOC`，保留原始产物并另写结构化 decision；只能否定已测试的具体实现，不能授权晋级、读取 holdout 或关闭整个架构族。
 - **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。过夜 `unbounded-offline` 作业必须可断点、预注册后续队列，并把墙钟按预期的约两倍留量；单卡因前提不成立而停止时，机器应接下一条已预注册作业，而不是空转。没有可执行编译器或未读 seed 矩阵时，禁止用旋钮笛卡尔积填满夜间。
 - **环境命名与重建**：`.venv` 永远表示当前 main 的默认引擎；`python tools/bootstrap_env.py` 从 `requirements-dev.txt` + `requirements-engine.txt` 重建它。历史复现使用 `.venv-kaggriculture-<version>`，例如 `--historical` 创建 1.32.6。禁止通过移动/重命名 venv 目录升级；venv 内脚本和 `.pth` 可能含绝对路径。所有 `.venv*` 均不进入 Git 或 package。
@@ -98,7 +98,7 @@ observation
 | 对手区间追踪 | ✅ 生成更新规则/残差阈值/状态机参数 | ⚠ 每回合常数级增量更新（依赖本局实时公开状态与市场变化） |
 | 粒子 belief / 在线 MPC / MCTS / 重新拟合 / 全历史回放 | ❌ | ❌ 整删 |
 
-- **交互层战略层（L2/L3/L4）的晋级纪律（对齐 MODELING §6.4）**：三个可选战略层默认 `false`。E6 曾以统计不显著的 8/8/8 结果临时上线，但线上 score 713.3 低于当时 incumbent 780.3，现已回退为 challenger/off。任何层从 `false` 翻成 `true`，必须在代表性对手库达到 `STRICTLY_BETTER`，不能再以 `INCONCLUSIVE` 晋级。
+- **交互层战略层（L2/L3/L4）**：`strategy.json` 里默认 OFF 的研究层是**归档层，默认不进入热路径**，不是「待晋级生产」。新行为须 Wilson + CVaR10；raw min 只诊断。E6 曾以统计不显著的 8/8/8 结果临时上线，线上 score 低于当时 incumbent，现已回退。不能再以 `INCONCLUSIVE` 晋级。
 
 ## 4. 目录结构
 
@@ -312,7 +312,7 @@ tests/
 | **E2** | E1 | 实现并冻结 L0/L1：跑满 720、0 Error、闭环、终局清算 | 可提交 `tar.gz` + 冻结基线 tag（**E3 起所有竞争回归的对照基线**） | T0/T2/T3/T4 全绿（不卡胜率） |
 | **E3** | 动物三项 + `CAP_ONGOING_FERT_CAP` 已验证，且动物账本行已按固定 `base=1/CARE+1/HARVEST全收` 语义重建为 `ledger-derived` | 最小动物 L2a 闭环 | ≥1 个可跑动物 archetype + 预注册记录 | T5 全绿（无结构性自毁）；相对 E2 冻结基线的竞争回归**不劣化**（预注册边界判定）；未达成则按 §14 回退深品 ± 限量 melon |
 | **E4** | `CAP_TOWN_BOUNDARY` verified 且吸收行已重建为 `ledger-derived` | 整数排程—价格—逐日吸收—动作联立账本；L2b 搜动物/wheat/hand/fertilizer | L2b `param_grid` + 候选账本打分表（含 `binding_constraint` 与共享采购成本路径） | T2 全绿；**每个入网格候选均通过 `can_enter_param_grid`**；胜出候选相对 E2 基线的终局可清算价值提升越过预注册边界 |
-| **E5** | E4 | 在胜出核心上搜 `BUY_LAND`/通路/shed/weed | 扩地/通路候选集 + reactive champion 配对记录 | 账本只作筛选；生产 land cap 必须在相同 seed/座位/对手 A/B 中同时不回退 mean/min reward，且 T4/T6 全绿。2026-08-11 修复 seed-priority 和分回合买地后，cap1/2 × 5 seeds × 双座位 × reactive champion：mean 53,970.4/42,896.0、min 34,049/22,163，cap2 不晋级。顶尖 replay 常见 day6/day10 双扩地，故 E5 的“第二块新地”保持 reopened，下一次实验需捆绑路线/销售策略而非只抬 cap。 |
+| **E5** | E4 | 在胜出核心上搜 `BUY_LAND`/通路/shed/weed | 扩地/通路候选集 + reactive champion 配对记录 | 账本只作筛选。**现行**配对晋级用 Wilson + CVaR10，raw min 只诊断。历史 2026-08-11 cap1/2 × 5 seeds 记录 mean 53,970.4/42,896.0、min 34,049/22,163，cap2 当时不晋级，那是当时的门，不是当前 veto。生产雇工后再买地已由 land2 CVaR10 卡过门并上传 `56027559`。 |
 | **E6** | `CAP_OPP_FLOW_IDENTIFIABILITY` 实验已执行并登记 | 建带来源/许可/版本/哈希的对手区间库，校准追踪器并对消费者做开关消融 | `opponent_intervals` 更新规则 + 标定报告 + threshold/shift 配对结果 | tracker 覆盖率/宽度/p99 通过；消费者只有在每类对手均有 reward 增益、无 margin 回退且无负配对时才上线，否则保留观测并默认关闭 |
 | **E7** | E5 且 E6 | 接 L3 市场否定/共享份额/滴卖/清算倒推 | L3 分支开关 + 预注册对照 | 四条红线全过；T6 三类全绿；相对 E5 冻结基线竞争回归不劣化；未达成则冻结简化 L3（§14） |
 
@@ -388,7 +388,7 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 | 范围 | 状态 | 当前事实/剩余项 |
 |---|---|---|
 | E0–E1 环境与机制 | ready | wheel/source 1.32.7 已 pin；hinge 差分、engine hash、双环境 verifier 与 719-step smoke 已覆盖；1.32.6 仅历史复现 |
-| E2 运行与封装 | ready-with-gap | 分层 pytest、显式 release marker、BOUNDARY SCAN、720 smoke 与 PACKAGE 链路构成发布验证；测试数量以 `pytest --collect-only` 实测为准，不在蓝图固化；END-004/005 仍缺独立机制测试 |
+| E2 运行与封装 | ready | 分层 pytest、显式 release marker、BOUNDARY SCAN、720 smoke 与 PACKAGE 链路构成发布验证；测试数量以 `pytest --collect-only` 实测为准，不在蓝图固化；END-004/005 由 deadline-aware terminal routing 与 day-29 分支覆盖（见 TESTING），不再单列缺失 |
 | E3–E5 生产 | active | 三象限 mixed-herd + Hungarian 为稳定锚；distilled-v1 线上仍未证明优于 `55475353` |
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |

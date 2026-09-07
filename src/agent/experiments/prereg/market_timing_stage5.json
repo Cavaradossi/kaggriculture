@@ -1,0 +1,122 @@
+{
+  "id": "MARKET-TIMING-STAGE5-001",
+  "status": "DECIDED_REJECT",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": "yes",
+  "distance_to_upload": "offline oracle gap -> train gate -> validation -> sealed holdout -> EVAL-01 -> release/package/guard",
+  "hypothesis": "A price-and-cash-aware sales intent can reduce lower-tail terminal cash loss while preserving production mean against the current production control.",
+  "problem_map": [
+    "MARKET-01",
+    "ECON-01",
+    "EVAL-01"
+  ],
+  "control": "current main production: staged_cap2 + terminal_sweep + Hungarian; all other research layers OFF",
+  "inputs": [
+    "public market inventory and prices",
+    "own shed inventory",
+    "feed/fertilizer reserves",
+    "cash",
+    "planned purchases and land timing",
+    "day and hour"
+  ],
+  "output": "deterministic day-level sales intent consumed by market_planner; safety_layer remains final validator",
+  "scope": [
+    "market timing",
+    "tail-risk measurement",
+    "cash feasibility",
+    "terminal liquidation"
+  ],
+  "splits": {
+    "train_seeds": "260906000-260906031",
+    "screen_seeds": "260906000-260906007",
+    "validation_seeds": "260906032-260906063",
+    "sealed_holdout_seeds": "260906064-260906095",
+    "disjoint_from": "historical reused 0-23 blocks and prior experiment seed blocks"
+  },
+  "metrics": [
+    "paired win rate",
+    "mean terminal cash",
+    "median terminal cash",
+    "minimum terminal cash",
+    "CV",
+    "CVaR10",
+    "crashes",
+    "illegal actions",
+    "performance p99"
+  ],
+  "gates": [
+    "engine-aligned oracle gap before student compression",
+    "train mean and lower-tail non-regression",
+    "validation non-regression",
+    "sealed holdout non-regression",
+    "full release set"
+  ],
+  "budget": "offline measurement may use replay/engine tools; online implementation must respect existing per-turn and total overage budgets",
+  "stop_conditions": [
+    "no oracle gap",
+    "any crash or illegal action",
+    "lower-tail regression",
+    "price signal unavailable or non-finite",
+    "candidate requires enabling an unrelated research layer"
+  ],
+  "deliverables": [
+    "market timing measurement artifact",
+    "deterministic intent implementation or rejection record",
+    "paired gate result",
+    "updated RESEARCH.md and EXPERIMENT_HISTORY.md if decided"
+  ],
+  "not_authorized": "No upload in this stage; pressure fixtures alone cannot pass independent EVAL-01 field gate.",
+  "registration_revision": 2,
+  "registration_note": "Control corrected after audit: includes live-animal counting repair; intraday land remains a separate default-OFF layer and is not enabled in this card.",
+  "control_commit": "a0a41fc",
+  "engine_version": "1.32.7",
+  "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+  "code_scope": [
+    "tools/market_timing_stage5.py",
+    "tests/t2_ledger/test_market_timing_stage5.py"
+  ],
+  "arms": {
+    "control": "Unchanged production orders",
+    "price_guard": "Trim existing premium SELL at marginal price >=0.85 * pinned base",
+    "cash_guard": "price_guard when funded; on shortage sell available premium stock up to shortage, lowest visible town recovery first, within original/free slots; required cash = working capital + next daily crew cost + one day feed shortage + next currently planned land cost",
+    "reserve_guard": "price_guard and sell only premium stock exceeding max(4, current visible daily town absorption)",
+    "terminal_guard": "control until day27; from day27 expand premium SELL to shed quantity and append missing premium SELL within free slots"
+  },
+  "premium_products": [
+    "STRAWBERRY",
+    "MELON",
+    "MILK",
+    "WOOL"
+  ],
+  "common_safety": "No change before day3. No new slots at hours0..5. Holding bypassed if shed plus inbound >=90 or day>=28. Preserve WHEAT/feed/FERTILIZER and all non-SELL orders in their original relative order; sanitize remains final. Offline intent only; no production flags.",
+  "opponents": [
+    "production",
+    "premium_dump"
+  ],
+  "opponent_definition": "Both reactive: production is frozen control; premium_dump expands only its existing premium SELL to current shed amounts before sanitize. No new slots or other changes.",
+  "pairing": "Same seed/opponent/seat for each arm and control, 720 steps, both seats. Cluster across both opponents and seats within seed, not four independent samples.",
+  "measurement": "Pinned price differential, lockstep SELL and town tests; daily public price/inventory/shed/cash; requested sales and exact committed sale revenue; remaining shed. No replay counterfactual claims.",
+  "oracle": {
+    "kind": "finite-menu hindsight bound, not global optimum or deployable teacher",
+    "definition": "Best mean game margin over opponents/seats for each screen seed across all arms including control",
+    "min_mean_gap": 500,
+    "min_positive_seed_fraction": 0.5,
+    "boundary": "No compression before gate; fixed arms use no hidden seed/future observations; failure rejects this menu only"
+  },
+  "numeric_gates": {
+    "screen": "Oracle passes; at least one fixed arm has margin delta>0; own cash mean/median/min/CVaR10 >=control; CV<=control; match win rate>=control; each opponent cash mean/CVaR10>=control; failures=0, p99<0.30s, max<1s",
+    "train": "Screen risk gates on all32 seeds plus seed-cluster margin Wilson95 lower>0.5",
+    "selection": "Among passing train arms maximize mean margin delta then alphabetical arm ID. Freeze selection; no retuning or runner-up after validation",
+    "validation": "Only selected arm/control after train pass; same train gates",
+    "holdout": "Only selected arm/control after validation pass; same train gates"
+  },
+  "compute_budget": {
+    "workers": 6,
+    "wall_minutes": 90,
+    "memory_limit_gib": 8,
+    "max_games": 1152,
+    "p99_seconds": 0.3,
+    "max_seconds": 1.0
+  },
+  "stop_addendum": "No fixed arm passes screen or any subsequent gate fails: record decision and leave later splits unread. No threshold relaxation. Phase-six entry is portfolio selection only, not automatic promotion."
+}

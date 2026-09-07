@@ -5,7 +5,7 @@
     "e6_consumer": false,
     "meta_control": false,
     "staged_cap2": true,
-    "intraday_buy_land": false,
+    "intraday_buy_land": true,
     "spatial_cluster": false,
     "terminal_crew": false,
     "terminal_sweep": true,
@@ -285,5 +285,5 @@
       "products": ["MELON", "STRAWBERRY"]
     }
   },
-  "_note": "Research layers default OFF unless explicitly promoted. Production enables staged_cap2 and terminal_sweep; opening_book is explicitly OFF in the current production configuration. E6 is confidence-gated: when enabled, planner and market consumers receive the live OpponentTracker confidence, and missing confidence fails closed. Promotion requires the BLUEPRINT double gate (mean+min non-regression on the frozen replay pool), recorded under src/agent/experiments/results/d_track_gate.json. Current staged production parameters are wheat_full_cap=50, melon_early_cap=15, and yarn_branch_animals=18; strategy.py fallback defaults mirror these values. See MODELING §6.4 / BLUEPRINT §3 / AC-D."
+  "_note": "Research layers default OFF unless explicitly promoted. Production enables staged_cap2, terminal_sweep, and intradaily buy-land after the hire packet; opening_book is OFF. Archived research layers stay in this file but are not the hot-path strategy language. Paired promotion uses Wilson plus CVaR10; raw min is diagnostic. Overlapping params keys must equal strategy.py PARAM_DEFAULTS. See AGENTS.md / BLUEPRINT §3."
 }

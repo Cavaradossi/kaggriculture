@@ -6,7 +6,8 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
-| 2026-09-01 | `55931105` | `ART-SHIP-MAIN-PRODUCTION` | challenger | `sub/2026-09-01-ship-main-55931105`；源 `4010e04`，与 main `dfc2aa1` 字节等价（canonical 复现一致） | 独立包，canonical `5199b0cd…`，fingerprint `edfd4d4a…`；BUILD_ID `0.1+4010e04.c46195f1.cf2f1a8d.839e5ecb.470a9ac4` | 上传 `2026-09-01 03:46:14` UTC（北京 11:46）。CLI `2026-09-01T15:24:59Z` publicScore **822.3**（活跃漂移：同日约 `07:20Z` 观测 813.5，8h 内 **+8.8**）。latest-2 `{55931105, 55772526}`；额度 `numToday=1` `numAllowedNow=4` `numTotal=30`。37 局（1 validation + 36 public）。**同刻唯一可比对** `55772526` **830.5**，差 8.2 < 自身 8h 漂移量 8.8 → **不可判定**。已 exit 冻结包（914.2 / 931.4 等）跨退出日期**不可比**，禁止据此排序。 | `REVIEWED` / 公开窗已过，胜负证据待快照 |
+| 2026-09-05 | `56027559` | `ART-LAND2-TIMING-CVAR10` | challenger | `sub/2026-09-05-land2-timing-cvar10-56027559`；源 `46758a6` | 独立包，canonical `8bd6ce5d…`；BUILD_ID `0.1+46758a6.c46195f1.cf2f1a8d.839e5ecb.1b343797`；catalog `replay_catalog/submissions/56027559.json` | 上传 `2026-09-05 07:32:10` UTC。catalog `2026-09-05T11:29:02Z`：35 局（1 validation + 34 public 窗口），非自对弈 **19W/16L**（win_rate 0.559），我方 mean **91895**。CLI `2026-09-07T02:19Z` publicScore **750.8**（活跃漂移，不得与冻结分排序）。latest-2 与 `55931105` 同窗。雇工后再买地；第一次购地 hour 7。行为等价重建**不是** challenger。 | `REVIEWED` / 公开分仍漂移 |
+| 2026-09-01 | `55931105` | `ART-SHIP-MAIN-PRODUCTION` | challenger | `sub/2026-09-01-ship-main-55931105`；源 `4010e04`，与 main `dfc2aa1` 字节等价（canonical 复现一致） | 独立包，canonical `5199b0cd…`，fingerprint `edfd4d4a…`；BUILD_ID `0.1+4010e04.c46195f1.cf2f1a8d.839e5ecb.470a9ac4` | 上传 `2026-09-01 03:46:14` UTC（北京 11:46）。CLI `2026-09-01T15:24:59Z` publicScore **822.3**（活跃漂移：同日约 `07:20Z` 观测 813.5，8h 内 **+8.8**）。CLI `2026-09-07T02:19Z` **776.4**。已 exit 冻结包跨退出日期**不可比**，禁止据此排序。 | `REVIEWED` / 公开窗已过，胜负证据待快照 |
 | 2026-08-25 | `55772526` | `ART-UNRECOVERED-55772526` | challenger (CLI description) | 未打 tag；上传文件 `repaired-yarn14-seat1-repaired.tar.gz` | artifact/raw package unavailable locally; no hash reconstructed | CLI `2026-08-26T15:37:04Z` COMPLETE, publicScore **860.3** (dynamic observation; earlier snapshots differed) | `LEGACY_NO_REVIEW` / artifact unavailable |
 | 2026-08-19 | `55611330` | `ART-YARN-HERD14` | challenger | 未打 tag；`exp/win/yarn-herd14`；melon12 本体 + `yarn_branch_animals` 18→14 | 独立包，canonical `32e9224c…`，fingerprint `9944b577…`（seed 18020 vs pass，day≥12 动作） | 上传 `2026-08-19 00:42:37` UTC。CLI `2026-08-19T03:41:29Z` publicScore **886.2**（COMPLETE）。同刻 melon12 `55604954` **888.4**、dump `55599729` **914.2**。catalog 36 局（1 自对弈）；35 公开 **19W/16L**（0.543）。我方 35 场 `max_quadrants=3`，land2 仅 day 8/9。已出现公开败局，将该分视为实际上限已锁定。禁止按分钟轮换。 | `REVIEWED` / 未过 melon12 或 dump |
 | 2026-08-18 | `55604954` | `ART-MELON12-PREREG` | challenger | 未打 tag；`exp/win/melon12-prereg`；`55599729` 本体 + `melon_early_cap` 15→12 | 独立包，canonical `6d78b4ef…`，fingerprint `96efa724…` | 上传 `16:32:14` UTC；CLI ~23:19 UTC / 8/19 07:19 北京 publicScore **903.4**（COMPLETE）。同刻 dump `55599729` **906.7**，sticky `55594744` **902.9**。latest-2 `{55604954, 55599729}`。额度 `numToday=4` `numAllowedNow=1` `numTotal=27`。catalog `2026-08-18T23:30:06Z`：API 窗口 37 public + 1 validation 自对弈；非自对弈 **19W/18L**（win_rate 0.514）；`listing_complete=false` | `WAITING` / 分数已过 2h |
@@ -57,6 +58,14 @@ Artifact ID / submission IDs / source commit
 策略相同但重新打包的 restore 共用 Artifact ID，并在上传台账保留各自 gzip hash。只有归档字节相同才标 `exact resubmit`。
 
 ## 3. Artifact 复盘
+
+### ART-LAND2-TIMING-CVAR10
+
+- **Submissions/source**：`56027559`；`46758a6` / tag `sub/2026-09-05-land2-timing-cvar10-56027559`；catalog `replay_catalog/submissions/56027559.json`。
+- **唯一策略变化**：在当时 production（`staged_cap2` + `terminal_sweep` + Hungarian）上打开 `intraday_buy_land`：雇工包（hour 0–5）之后最多买一块付费地，现金只用 `state.money()` 加既有储备，不用未确认 SELL。共同修复空栏 vs 活畜计数。不是作物 cap 表，也不是 hour-0 买地。
+- **本地证据**：seeds `1200–1391` 三段均 `STRICTLY_BETTER`（Wilson + CVaR10）；holdout mean 82979 vs 78436，CVaR10 42829 vs 40726；第一次 `BUY_LAND` 全在 hour 7。raw min 只诊断。0 crash。
+- **线上证据**：上传 `2026-09-05 07:32:10` UTC。catalog `2026-09-05T11:29:02Z` 35 局、非自对弈 **19W/16L**。CLI `2026-09-07T02:19Z` publicScore **750.8**（漂移）。不得与冻结分排序。
+- **结论**：已过配对门并占 latest-2。写入 `main` 生产默认是对齐已上船规则，不是新 challenger；不得再上传行为等价包。
 
 ### ART-SHIP-MAIN-PRODUCTION
 

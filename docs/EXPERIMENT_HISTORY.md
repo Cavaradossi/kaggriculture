@@ -5,7 +5,14 @@
 - **范围**：从 `origin/main` 新建 `exp/win/land2-timing-cvar10-confirm`，只移植共同活体动物计数修复与 `intraday_buy_land` 候选开关；旧 factorial 760–823 只作为 pilot 诊断，不再当作正式证据。`train` / `validation` / `holdout` 分别为 `1200–1263`、`1264–1327`、`1328–1391`。
 - **结果**：train `46/0/18`（Wilson low `0.5987`，candidate mean `94087.0` vs control `88790.4`，CVaR10 `62081.5` vs `60502.8`，min `52037` vs `50801`）；validation `49/0/15`（Wilson low `0.6487`，mean `91104.6` vs `85254.8`，CVaR10 `55774.8` vs `53363.8`）；holdout `51/0/13`（Wilson low `0.6829`，mean `82979.2` vs `78436.4`，CVaR10 `42828.7` vs `40726.3`）。三段均 `STRICTLY_BETTER`，0 crash / 0 illegal / 0 non-DONE，hour0 WOOL SELL = 0，land2 中位数从 day 9 前移到 day 7。
 - **门禁与包**：focused tests、default pytest、release pytest、boundary_scan、smoke720、package 全绿；候选包 `sub_land2_timing_cvar10_confirm.tar.gz` 通过 `tools/submission_guard.py`，当前 latest-two 为 `{55931105, 55772526}`，额度 `numAllowedNow=5`。行为指纹使用 seed 0 的固定探针动作轨迹 SHA-256 `15000572bb9a35b2b80ba97ad7996a829a961b3437ef971cb09a0233fcd53d43`。
-- **决策**：`DECIDED_ACCEPT` / `UPLOAD_READY`。生产默认 `intraday_buy_land=false` 未改；下一步只剩上传授权与提交台账，不再继续扩同一卡。
+- **决策**：`DECIDED_ACCEPT`；已上传 `56027559`（2026-09-05）。2026-09-07 起生产默认 `intraday_buy_land=true`，使 `main` 对齐该 lineage。行为等价包不再上传。
+
+## 2026-09-06 MARKET-TIMING-STAGE5-001 screen rejected
+
+- Branch: `exp/win/market-timing-stage5`; control commit `6bf8235`; prereg revision 2.
+- Screen seeds `260906000–007` failed the preregistered gate. Validation and sealed holdout remain unread.
+- Decision: `DECIDED_REJECT`. Production flags and submission unchanged by that branch. Do not transplant its sales rules. The branch must stop.
+- Seeds `260906000–260906095` are consumed in `e0_seed_registry.json`.
 
 ## 2026-08-26 Replay evaluator invalidation
 

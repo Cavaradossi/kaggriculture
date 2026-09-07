@@ -60,7 +60,7 @@ def test_research_cards_declare_execution_and_submission_boundaries():
 
 def test_submission_contract_is_timeless_and_fail_closed():
     bootstrap = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    assert "directly from the latest fetched `origin/main`" in bootstrap
+    assert "control lineage" in bootstrap
     assert "fail-closed submission guard" in bootstrap
 
     checklist = (ROOT / "docs" / "SUBMIT_CHECKLIST.md").read_text(encoding="utf-8")

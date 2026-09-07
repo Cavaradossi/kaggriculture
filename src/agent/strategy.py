@@ -1,19 +1,16 @@
-"""Strategy feature-flag layer (takeover addition: D-track L2/L3/L4).
+"""Strategy feature-flag layer.
 
 This is deliberately ORTHOGONAL to the degrade ladder in ``degrade.py``. The
 ladder is about shedding expensive stages when the turn budget is exhausted;
-these flags are about *promoting* optional strategic layers (market impact,
-opponent-flow consumer, tournament meta-control) that have passed the BLUEPRINT
-double gate (mean + min non-regression on the frozen replay pool).
+these flags are about optional research layers. Production economics live in
+code defaults plus the few promoted keys in ``params/strategy.json``.
 
-Promotion discipline (BLUEPRINT §3 / AC-D):
-  * Research layers default to ``false``. The promoted staged-cap2 path is an
-    explicit production setting; the opening book is independently controlled;
-    new experimental
-    layers must not be enabled by default.
-  * A layer may be flipped on only after the paired replay-pool gate shows no
-    mean AND no min regression against every pool opponent. The evidence lives
-    in ``src/agent/experiments/results/``.
+Promotion discipline:
+  * Research layers default to ``false``. Production currently enables
+    staged_cap2, terminal_sweep, and intradaily buy-land after the hire packet.
+  * A *new behavior* may be flipped on only after the paired gate: Wilson 95%
+    lower bound plus CVaR10, zero crash. Raw minimum is diagnostic, not a veto.
+  * Hygiene that does not change actions is not a research card.
 
 The loader mirrors ``budget.py``: cached, RunMode-aware, never raises ONLINE.
 """

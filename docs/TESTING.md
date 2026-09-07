@@ -48,11 +48,12 @@ paired winrate、scripted opponent matrix 和 replay diagnostic 的
 的阻塞门，但在对应发布或晋级清单中仍必须显式运行。分层是隔离成本，不是删除安全断言；
 T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速覆盖。
 
+Paired promotion for a **new behavior** uses seed-cluster Wilson 95% lower bound plus `CVaR10(final reward)` and zero crash. Raw minimum is recorded for diagnosis and is not a standalone veto. Fingerprint-identical hygiene does not run this gate.
+
 `CARD-LAND2-TIMING-CONFIRM` 的 gate runner `tools/land2_timing_cvar10_gate.py`
 属于 `promotion`/research batch：train、validation、holdout 三段 seed disjoint，
 validation 可先被 sealed 计算但在 train 通过前不得判读，holdout 必须在 validation 通过后
-才开始。该卡的 promotion tail metric 是 `CVaR10(final reward)`；raw minimum 只做诊断，
-不再是单独 veto。`pytest -q` 只覆盖相关 contract/focused tests，不替代这张卡的 paired gate。
+才开始。该卡已 `DECIDED_ACCEPT` 并上传 `56027559`；`pytest -q` 只覆盖相关 contract/focused tests，不替代当时的 paired gate。
 
 ## 2. 记录格式与状态
 
@@ -268,7 +269,7 @@ validation 可先被 sealed 计算但在 train 通过前不得判读，holdout �
 | `PERF-002` | 普通/日界/事件触发回合 | 分别记录 p50/p95/p99/max；普通回合无全量重算。 | 【证据: implemented `tests/t6_stress/test_perf.py` + `tools/perf_baseline.py`；2026-08-11 normal p99 0.00137s / day_boundary p99 0.00048s；`param_grid` 每局重建计数 = 1】 |
 | `PERF-003` | overage 60/阈值/0 | 按固定顺序降级，safety 永不被关闭。 | 【证据: implemented `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`。剥离集恒为固定序列的**前缀**（`stripped_stages` 断言），故「跳序剥离」在结构上不可能；`safety` 不是 rung，`enabled(SAFETY, *)` 恒 True。档位表实测：overage 60→L0、10（阈值）→L1、5→L2、2.5→L3、0→L4；断言打在 `decide`/`build_market_orders`/`_track_opponent`/`sanitize` 四个**真实调用点**上而非控制器自述。L3 deny 标记 `implemented=False`（E7 未落地，不虚报保护）】 |
 | `PERF-004` | 人工注入慢 ledger/planner | 超时返回 cache/PASS，episode 不 Error。 | 【证据: implemented `tests/t6_stress/test_degrade.py`。差分实验注入 360ms planner（超过冻结 normal 300ms）；对照组预算抬至 999s，处理组必须显著减少慢调用并保留再探测；整局 status `DONE/DONE`、reward 非 None】 |
-| `PERF-005` | 当前 production 配置 + 当前 engine pin | seed-0 固定行为指纹只作为 release-only production canary；不得代替 degrade、OFF-path 或候选机制测试。 | 【证据: implemented `tests/t6_stress/test_production_fingerprint.py`；hardening 工作树 1.32.7 锚点 149519；历史 main 锚点 151593】 |
+| `PERF-005` | 当前 production 配置 + 当前 engine pin | seed-0 固定行为指纹只作为 release-only production canary；不得代替 degrade、OFF-path 或候选机制测试。 | 【证据: implemented `tests/t6_stress/test_production_fingerprint.py`；hire-then-land 生产默认 1.32.7 锚点 **145512**；flag-off hardening 锚点 149519；历史 main 锚点 151593】 |
 | `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `tools/package.py`；2026-08-11 本轮为 74.3 KiB / 49 members】 |
 | `PKG-002` | 禁网络、只读 cwd、无项目环境变量 | 720 回合可运行且零写盘。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（socket 打桩为抛异常 + 清空 env + 前后文件快照比对）】 |
 | `PKG-003` | 仅提交白名单依赖 | 无本地 `.venv`、绝对路径或隐式 site-packages 依赖。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（`-S` 无 site 冒烟 + 绝对路径扫描）。扫描口径为**真实机器绝对路径**：裸 `.venv` 子串会误伤 `build_id.py` 中的相对 walk 过滤器】 |
