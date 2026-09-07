@@ -84,10 +84,18 @@ def _isolated_agent_worker(path, connection):
         namespace = {"__file__": path, "__name__": "__isolated_agent__"}
         with open(path, encoding="utf-8") as source:
             exec(compile(source.read(), path, "exec"), namespace)
+        named = namespace.get("agent")
+        if not callable(named):
+            raise RuntimeError("no callable agent() in %s" % path)
         callables = [value for value in namespace.values() if callable(value)]
-        if not callables:
-            raise RuntimeError(f"no callable found in {path}")
-        agent = callables[-1]
+        last = callables[-1]
+        if last is not named:
+            raise RuntimeError(
+                "agent() must be the last module-level callable in %s "
+                "(Kaggle get_last_callable); last was %r"
+                % (path, getattr(last, "__name__", last))
+            )
+        argcount = getattr(getattr(named, "__code__", None), "co_argcount", 2)
 
         def reset_target_state():
             hook = namespace.get("reset_sessions")
@@ -108,7 +116,8 @@ def _isolated_agent_worker(path, connection):
                 connection.send(("reset", None))
                 continue
             observation, configuration = message
-            connection.send(("action", agent(observation, configuration)))
+            args = [observation, configuration][:argcount]
+            connection.send(("action", named(*args)))
     except BaseException:
         connection.send(("error", traceback.format_exc()))
     finally:

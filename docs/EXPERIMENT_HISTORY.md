@@ -1,5 +1,26 @@
 # Kaggriculture Experiment History
 
+## 2026-09-07 CARD-PUBLIC-AGENT-CLOSED-LOOP uploaded 56073606 and 56073619
+
+- Branch `exp/win/public-agent-closed-loop` from `dead_stock_sell` production. Isolated renamed `main.py` packages; not merged into Hungarian.
+- Safety vs PASS seeds 0 and 1, both seats: both agents PASS, 720 DONE, reward > 3000, 0 crash. Rename seed-0 action digest matches verbatim extract.
+- Pair measure seeds `2200–2215` vs production: both 16W/0D/0L (Wilson [0.806, 1.000], not an upload veto). Tschinkel mean 117439 vs 64985; yamakawanin mean 111046 vs 73083. Land2 probe seed 2200: day 11 / 11.
+- Uploaded Router `56073606` at `2026-09-07 09:09:10` UTC then yamakawanin `56073619` at `09:09:44` UTC. Incumbent `55475353` stays out of latest-two. Wait until `11:09:10Z`. First public loss locks that submission's practical ceiling.
+- Evidence: `src/agent/experiments/results/public_agent_closed_loop/`. Tags `sub/2026-09-07-tschinkel-router-56073606` and `sub/2026-09-07-yamakawa-multi-route-56073619`.
+
+## 2026-09-07 portfolio: measure public agents, hold edge repairs
+
+- Deselected `CARD-IGNORED-ACTION-WEED-DIG` (`HELD`). Next card was `CARD-PUBLIC-AGENT-CLOSED-LOOP`; executed and uploaded the same day.
+- Scoring-loss statement lives in `docs/RESEARCH.md` §1: public-window sell-volume/tail cash; demand-unresponsive caps; BT 2859 is not notebook publicScore.
+- Seeds `2200–2215` consumed. `2216–2271` remain sealed. `1800–2191` remain reserved unused.
+
+## 2026-09-07 CARD-DEAD-STOCK-SELL public window after 2h UTC
+
+- Submission `56069010`; CLI `2026-09-07T06:46Z` publicScore 762.4 vs sibling `56027559=754.2`.
+- Catalog `replay_catalog/submissions/56069010.json` captured `2026-09-07T07:02:07Z`: 31 episodes, 1 self-play, public 16W/14L, our mean 90050, min 39478, max 136394. All 30 public games three quadrants, land2 day 7 hour 7.
+- Leaderboard `replay_catalog/references/leaderboard-2026-09-07.json` captured `2026-09-07T06:54:24Z`: n=7970, leader ymg_aq 2859.2, Hoo Woo 762.4 rank 4041.
+- Decision: keep in latest-2; do not rotate. Next unique-change card is `CARD-IGNORED-ACTION-WEED-DIG` on a new branch from this dead-stock control. Do not splice public-notebook tapes.
+
 ## 2026-09-07 CARD-DEAD-STOCK-SELL holdout STRICTLY_BETTER
 
 - Branch: `exp/win/dead-stock-sell`; control `cfb9537` hire-then-land; unique change `dead_stock_sell`.
@@ -13,8 +34,16 @@
 
 - Branch: `exp/win/milk-inventory-hold`; control commit `cfb9537`; unique change `milk_inventory_hold` (glut_margin 67 frozen).
 - Train seeds `1400–1463`: 5W/45D/14L, Wilson low 0.316, candidate mean 86837 vs control 88181, CVaR10 45254 vs 52707, 0 crash. Validation and holdout unread.
-- Decision: `DECIDED_REJECT`. Production flag stays false. Do not retune. Next OSS knife is `dead_stock_sell` on a new branch with seeds `1600–1791`.
+- Decision: `DECIDED_REJECT`. Production flag stays false. Do not retune. Next experiment is `dead_stock_sell` on a new branch with seeds `1600–1791`.
 - Evidence: `src/agent/experiments/results/milk_inventory_hold/`.
+
+## 2026-09-06 Hygiene inventory then MARKET-TIMING-STAGE5-001 rejected
+
+- **不改动作的清洁工作（非研究卡）**，本地 `main` `c3419fb`–`67dbaf4`：`OPEN_SOURCE_COMPARISON.md` 与 BLUEPRINT 清洁边界；开源三层留存（`577f5ea`）；`CODE_HYGIENE_INVENTORY.md`；只读 `tools/code_hygiene_audit.py` 与 165 私有定义快照；`policy.py` / planner / scheduler 命名澄清；删除 `_e5_debug.py`、`_e5_quicktest.py`。行为指纹与对照相同，不改动作，不消耗种子。
+- **研究卡**：`a0902f3` 注册 `MARKET-TIMING-STAGE5-001`；`5f58066` 冻结销售意图预筛与成对门；`38fd770` 关闭。
+- Branch: `exp/win/market-timing-stage5`; 预筛种子 `260906000–007` failed. Validation and sealed holdout unread.
+- Decision: `DECIDED_REJECT`. Production flags unchanged. Do not retune, do not copy its sales rules into production, do not start the next experiment from hypotheses this card did not test.
+- Seeds `260906000–260906095` are consumed in `e0_seed_registry.json`.
 
 ## 2026-09-05 LAND2-TIMING-CVAR10-CONFIRM
 
@@ -22,13 +51,6 @@
 - **结果**：train `46/0/18`（Wilson low `0.5987`，candidate mean `94087.0` vs control `88790.4`，CVaR10 `62081.5` vs `60502.8`，min `52037` vs `50801`）；validation `49/0/15`（Wilson low `0.6487`，mean `91104.6` vs `85254.8`，CVaR10 `55774.8` vs `53363.8`）；holdout `51/0/13`（Wilson low `0.6829`，mean `82979.2` vs `78436.4`，CVaR10 `42828.7` vs `40726.3`）。三段均 `STRICTLY_BETTER`，0 crash / 0 illegal / 0 non-DONE，hour0 WOOL SELL = 0，land2 中位数从 day 9 前移到 day 7。
 - **门禁与包**：focused tests、default pytest、release pytest、boundary_scan、smoke720、package 全绿；候选包 `sub_land2_timing_cvar10_confirm.tar.gz` 通过 `tools/submission_guard.py`，当前 latest-two 为 `{55931105, 55772526}`，额度 `numAllowedNow=5`。行为指纹使用 seed 0 的固定探针动作轨迹 SHA-256 `15000572bb9a35b2b80ba97ad7996a829a961b3437ef971cb09a0233fcd53d43`。
 - **决策**：`DECIDED_ACCEPT`；已上传 `56027559`（2026-09-05）。2026-09-07 起生产默认 `intraday_buy_land=true`，使 `main` 对齐该 lineage。行为等价包不再上传。
-
-## 2026-09-06 MARKET-TIMING-STAGE5-001 screen rejected
-
-- Branch: `exp/win/market-timing-stage5`; control commit `6bf8235`; prereg revision 2.
-- Screen seeds `260906000–007` failed the preregistered gate. Validation and sealed holdout remain unread.
-- Decision: `DECIDED_REJECT`. Production flags and submission unchanged by that branch. Do not transplant its sales rules. The branch must stop.
-- Seeds `260906000–260906095` are consumed in `e0_seed_registry.json`.
 
 ## 2026-08-26 Replay evaluator invalidation
 

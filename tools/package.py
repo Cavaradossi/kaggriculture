@@ -71,6 +71,22 @@ def build(dest, root=ROOT):
     return dest
 
 
+def build_file_agent(dest, main_py):
+    """Deterministic tar.gz with only ``main.py`` at the archive root."""
+    source = os.path.abspath(main_py)
+    if not os.path.isfile(source):
+        raise FileNotFoundError(source)
+    if os.path.basename(source) != "main.py":
+        raise ValueError("file-agent packer requires a file named main.py, got %s"
+                         % os.path.basename(source))
+    dest_dir = os.path.dirname(os.path.abspath(dest))
+    if dest_dir:
+        os.makedirs(dest_dir, exist_ok=True)
+    with tarfile.open(dest, "w:gz") as tar:
+        tar.add(source, arcname="main.py", recursive=False, filter=_filter)
+    return dest
+
+
 def _publishable_entries(path, arcname):
     """Yield package members while omitting directories with no shipped files."""
     if os.path.isdir(path):
@@ -312,16 +328,23 @@ def smoke(archive, observation, configuration, python=None, no_site=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-o", "--out", default=os.path.join(ROOT, "sub.tar.gz"))
+    ap.add_argument(
+        "--file-agent",
+        default=None,
+        help="pack only this main.py at archive root (no src, skip repo param verify)",
+    )
     args = ap.parse_args()
 
-    problems = verify_params()
-    if problems:
-        print("ARTIFACT VERIFY FAILED:")
-        for p in problems:
-            print("  -", p)
-        return 1
-
-    build(args.out)
+    if args.file_agent:
+        build_file_agent(args.out, args.file_agent)
+    else:
+        problems = verify_params()
+        if problems:
+            print("ARTIFACT VERIFY FAILED:")
+            for p in problems:
+                print("  -", p)
+            return 1
+        build(args.out)
     info = inspect(args.out)
     print("archive : %s (%.1f KiB, %d members)"
           % (args.out, info["size"] / 1024.0, len(info["names"])))
@@ -359,11 +382,10 @@ def main():
     if not res["ok"]:
         print("FAIL: packaged agent did not return a valid action")
         return 1
-    # A schema-valid action is not enough: the engine's default PASS is also
-    # schema-valid, which is precisely how 720 no-op turns scored as a green
-    # package. On a fresh board the agent has money and empty land, so a
-    # do-nothing first turn means the pipeline is not actually running.
-    if res["empty"]:
+    # Repo production must not no-op on step 0. Isolated tape packages may
+    # replay a recorded PASS on the opening turn; the 720-step smoke is the
+    # activity check for those archives.
+    if res["empty"] and not args.file_agent:
         print("FAIL: packaged agent returned the default PASS action on step 0 "
               "(farmer PASS, no hands, no market). This is the zero-action "
               "signature -- the agent pipeline is not running.")

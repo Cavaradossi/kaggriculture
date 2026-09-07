@@ -281,6 +281,8 @@ validation 可先被 sealed 计算但在 train 通过前不得判读，holdout �
 
 > **`SUB-001` 为何单列**：它不检验 agent 的任何行为，只检验**入口绑定顺序**。`main.py` 曾先绑 `agent` 后绑 `print_build_id`，Kaggle 于是选中后者、以零参调用、拿到 `None`，引擎替换为缺省 PASS——全程无异常、无 stderr，ONLINE 兜底从未触发。任何"按名字取 agent"的测试都测不到它。
 
+隔离 `main.py` 磁带包用 `tools/package.py --file-agent`：归档根只有该文件，不含 `src`。仍要求 Kaggle 选中 `agent/2`。step-0 空 PASS 否决对磁带包关闭（磁带第一步可以是 PASS）；崩溃与终局奖励由 `smoke720` vs PASS 把门。`IsolatedFileAgent` 绑定名字 `agent` 并断言它是模块最后一个 callable，避免辅助函数抢走入口。
+
 ## 9. 属性测试与有状态 Fuzz
 
 ### 9.1 生成域

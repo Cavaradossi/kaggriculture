@@ -155,3 +155,29 @@ def test_legacy_policy_still_vetoes_min_regression():
         {"mean_reward": 65000, "min_reward": 40000},
         gate_policy="legacy",
     ) == "WORSE (min regressed)"
+
+
+def test_file_agent_rejects_helper_stealing_the_last_callable_slot(tmp_path):
+    main = tmp_path / "main.py"
+    main.write_text(
+        "def agent(observation, configuration):\n"
+        "    return {'ok': True}\n"
+        "def helper(observation, configuration):\n"
+        "    return {'ok': False}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(RuntimeError, match="last module-level callable"):
+        IsolatedFileAgent(os.fspath(main))
+
+
+def test_file_agent_binds_the_named_agent_when_helpers_precede_it(tmp_path):
+    main = tmp_path / "main.py"
+    main.write_text(
+        "def helper():\n"
+        "    return {'stolen': True}\n"
+        "def agent(observation, configuration):\n"
+        "    return {'farmer': ['PASS'], 'hands': [], 'market': []}\n",
+        encoding="utf-8",
+    )
+    with IsolatedFileAgent(os.fspath(main)) as file_agent:
+        assert file_agent({}, {}) == {"farmer": ["PASS"], "hands": [], "market": []}

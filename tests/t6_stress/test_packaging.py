@@ -333,3 +333,23 @@ def test_pkg004_verify_params_detects_a_broken_strategy_file(tmp_path, broken):
     problems = pkg.verify_params(root=str(tmp_path))
     assert problems, "verify_params() missed a broken strategy.json (%s)" % broken
     assert any("strategy.json" in p for p in problems), problems
+
+
+def test_file_agent_archive_contains_only_root_main(tmp_path):
+    main = tmp_path / "main.py"
+    main.write_text(
+        "def helper():\n    return 1\n"
+        "def agent(observation, configuration):\n"
+        "    return {'farmer': ['PASS'], 'hands': [], 'market': []}\n",
+        encoding="utf-8",
+    )
+    dest = tmp_path / "file_agent.tar.gz"
+    pkg.build_file_agent(str(dest), str(main))
+    info = pkg.inspect(str(dest))
+    assert info["names"] == ["main.py"]
+    assert info["has_root_main"]
+    assert info["escaping"] == []
+    assert info["size"] <= pkg.MAX_BYTES
+    again = tmp_path / "file_agent2.tar.gz"
+    pkg.build_file_agent(str(again), str(main))
+    assert pkg.canonical_content_sha256(str(dest)) == pkg.canonical_content_sha256(str(again))

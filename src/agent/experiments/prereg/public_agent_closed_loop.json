@@ -1,0 +1,110 @@
+{
+  "id": "public-agent-closed-loop-001",
+  "card": "CARD-PUBLIC-AGENT-CLOSED-LOOP",
+  "status": "DECIDED_ACCEPT",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": "yes",
+  "distance_to_upload": 0,
+  "submissions": {
+    "tschinkel_router": "56073606",
+    "yamakawanin_multi_route": "56073619",
+    "uploaded_at_utc": ["2026-09-07T09:09:10Z", "2026-09-07T09:09:44Z"],
+    "public_window_earliest_utc": "2026-09-07T11:09:10Z"
+  },
+  "hypothesis": "Tschinkel Public State Router and yamakawanin Adaptive Public-State Multi-Route, extracted as isolated renamed main.py packages on kaggle-environments==1.32.7, complete 720-step games versus PASS with DONE statuses, zero crashes, and candidate reward above 3000. After that safety gate both are uploaded to replace the current latest-two.",
+  "idea_source": "Public notebooks thomastschinkel/kaggriculture-public-state-router-74-5-win-rate and yamakawanin/kaggriculture-adaptive-public-state-multi-route. Isolated packages only. Identifiers renamed to this repository's English domain words. Zlib and hex tape payloads unchanged. Not merged into src/agent.",
+  "baseline": {
+    "name": "dead_stock_sell production control",
+    "branch": "exp/win/dead-stock-sell",
+    "engine": "kaggle-environments==1.32.7",
+    "production_defaults": {
+      "staged_cap2": true,
+      "terminal_sweep": true,
+      "opening_book": false,
+      "intraday_buy_land": true,
+      "dead_stock_sell": true,
+      "milk_inventory_hold": false
+    },
+    "fingerprint_seed0_vs_pass": 166836.0
+  },
+  "candidates": [
+    {
+      "name": "tschinkel_router",
+      "source_slug": "thomastschinkel/kaggriculture-public-state-router-74-5-win-rate",
+      "artifact_id": "ART-PUBLIC-TSCHINKEL-ROUTER"
+    },
+    {
+      "name": "yamakawanin_multi_route",
+      "source_slug": "yamakawanin/kaggriculture-adaptive-public-state-multi-route",
+      "artifact_id": "ART-PUBLIC-YAMAKAWA-MULTI-ROUTE"
+    }
+  ],
+  "inputs": {
+    "problem_map": ["EVAL-01", "POLICY-01", "MECH-01"],
+    "engine_pin": "kaggle-environments==1.32.7",
+    "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+    "seed_scan": {
+      "status": "PASS",
+      "scanned_refs": "e0_seed_registry.json do_not_reuse and consumed_allocations",
+      "requested_ranges": ["2200-2215", "2216-2271"],
+      "conflicts": []
+    }
+  },
+  "splits": {
+    "safety": {
+      "seeds": [0, 1],
+      "opponent": "pass",
+      "seats": "both"
+    },
+    "pair_measure": {
+      "lo": 2200,
+      "hi": 2215,
+      "n_seeds": 16,
+      "games_per_arm": 32,
+      "veto": false
+    },
+    "reserved_unread": {
+      "lo": 2216,
+      "hi": 2271,
+      "sealed": true
+    }
+  },
+  "metrics": {
+    "safety_pass": [
+      "720 steps",
+      "both statuses DONE",
+      "zero crashes",
+      "candidate reward > 3000",
+      "schema-valid actions"
+    ],
+    "measurement_only": [
+      "seed-cluster paired W/D/L versus dead_stock_sell production",
+      "Wilson 95% interval (not an upload veto)",
+      "mean and CVaR10 cash",
+      "SELL counts",
+      "land2 day"
+    ]
+  },
+  "gate": {
+    "upload": "Safety smoke must pass per agent. Wilson versus production does not block upload. Fail-closed if agent() is missing, import fails, or illegal-action flood.",
+    "incumbent": "Do not restore 55475353 into latest-two.",
+    "rename_proof": "Seed-0 versus PASS action digest of the renamed file must match the verbatim extract."
+  },
+  "design": {
+    "seat_pairing": "Every pair seed runs candidate-first and control-first.",
+    "control": "This worktree production main.py with dead_stock_sell true.",
+    "naming": "Submitted files use repository English domain words. Tape payloads stay. Do not import src.agent.",
+    "worker_default_windows": "min(max(1, cpu_count()-2), 8)"
+  },
+  "stop_rules": {
+    "safety_failure": "DECIDED_REJECT that agent. The other agent may still upload if it passed safety.",
+    "both_fail": "DECIDED_REJECT the card. Do not upload."
+  },
+  "deliverables": {
+    "extract": ".research/file_agents/<name>/verbatim_main.py and main.py",
+    "gate_tool": "tools/winrate_gate.py",
+    "packer": "tools/package.py --file-agent",
+    "result": "src/agent/experiments/results/public_agent_closed_loop/"
+  },
+  "upload_policy": "Upload each agent that passed safety. Query limits and latest-two with kaggle.exe inheriting the user proxy. Never tools/kaggle_cli.py. Router first, then yamakawanin."
+}

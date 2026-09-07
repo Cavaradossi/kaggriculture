@@ -13,8 +13,12 @@
 - `RESEARCH.md`：唯一的当前研究索引，承接 hypothesis → preregistration → experiment → evidence → decision；原始 JSON 仍在 `replay_catalog/`，不在文档中复制大表。
 - `PERSPECTIVES_ANALYSIS.md`：多专家假设生成器，只提出可证伪方向，不记录提交或宣称结论。
 - `SUBMISSIONS.md`、`REPLAY_GOVERNANCE.md`、`TESTING.md`、`SUBMIT_CHECKLIST.md`：分别负责上传台账与 artifact 复盘、回放审计、测试契约和出包门禁。
+- `docs/OPEN_SOURCE_COMPARISON.md`：公开高分 notebook 的结构级审计、可复现来源、与本地架构的差距，以及代码清洁候选项。它不授权生产参数、提交或删除历史实验资产；策略变更仍须经 `RESEARCH.md` 研究卡和既有门禁。更新触发：新增可复现公开实现、确认模块边界漂移、或完成一次清洁。对应条目完成后转为历史记录，不另建日期型文档。
+- `docs/CODE_HYGIENE_INVENTORY.md`：冻结生产路径、命名分类和删除门槛。清洁工作必须不改动作（行为指纹与对照相同），不是研究卡，不消耗种子。
+- 公开 notebook 留存分三层：临时副本、长期证据、可移植实现。`.research/open_source` 必须带来源、采集时间、内容哈希和许可证状态。可移植实现可以是改写进本仓规划器的决策规则，也可以是隔离的 `main.py` 提交包（不并入 `src/agent/`）。出处未核验时仍须记录来源、采集时间和内容哈希；Apex 等无法在本机加载的二进制不进提交包。
+- 用语登记只在根目录 `AGENTS.md` 的 Term registry。对话和当前状态文档里出现的缩写必须已在该表；新缩写须同一改动里补登记。禁止用 `OSS`、`刀`/`knife`、`leftover notes` 指代实验。
 - **历史档案分离**：原 §15 明细与 §16 施工复盘已原样迁入 `EXPERIMENT_HISTORY.md`；不再向 Blueprint 追加日期型流水账。新研究只更新 `RESEARCH.md`，只有改变实施契约、门禁或长期机制模型时才回写本文件或 `MODELING.md`。
-- **Git 纪律**：`main` 是当前集成真相，但实验对照是**当前可恢复的生产/线上最佳 lineage**。`main` 落后时从该 tag transplant，不要对弱 `main` 再量一遍已过门的差异。短期实验分支统一命名为 `exp/<os>/<topic>`。研究卡（改行为）一分支一张；卫生/指纹等价瘦身是 work item。不重写已推送历史。线上提交用 annotated tag `sub/YYYY-MM-DD-<slug>-<submission-id>` 追踪。额度不是提交 KPI。新热路径标识用英文领域词，不用实验编号当模块名。
+- **Git 纪律**：`main` 是当前集成真相，但实验对照是**当前可恢复的生产/线上最佳提交树**。`main` 落后时只复制指定 tag/commit，不要对弱 `main` 再量一遍已过门的差异。短期实验分支统一命名为 `exp/<os>/<topic>`（此处 `os` 是机器类型 `win`/`mac`）。研究卡（改行为）一分支一张；不改动作的清洁/瘦身走合并门禁。不重写已推送历史。线上提交用 annotated tag `sub/YYYY-MM-DD-<slug>-<submission-id>` 追踪。额度不是提交 KPI。新提交路径模块名用英文领域词，不用实验编号当模块名。
 - **漏预注册处置**：不得在看到结果后补写伪 preregistration。此类实验标为 `UNREGISTERED_POSTHOC`，保留原始产物并另写结构化 decision；只能否定已测试的具体实现，不能授权晋级、读取 holdout 或关闭整个架构族。
 - **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。过夜 `unbounded-offline` 作业必须可断点、预注册后续队列，并把墙钟按预期的约两倍留量；单卡因前提不成立而停止时，机器应接下一条已预注册作业，而不是空转。没有可执行编译器或未读 seed 矩阵时，禁止用旋钮笛卡尔积填满夜间。
 - **环境命名与重建**：`.venv` 永远表示当前 main 的默认引擎；`python tools/bootstrap_env.py` 从 `requirements-dev.txt` + `requirements-engine.txt` 重建它。历史复现使用 `.venv-kaggriculture-<version>`，例如 `--historical` 创建 1.32.6。禁止通过移动/重命名 venv 目录升级；venv 内脚本和 `.pth` 可能含绝对路径。所有 `.venv*` 均不进入 Git 或 package。
@@ -148,7 +152,7 @@ src/agent/
 tools/                       # 均不随包发布
   pin_env.py                 # pin + 记哈希
   boundary_scan.py           # CI 边界扫描
-  package.py                 # 打包 + artifact 校验（PKG-001..004）
+  package.py                 # 打包 + artifact 校验（PKG-001..004）；`--file-agent` 只打根目录 main.py，不含 src
   perf_baseline.py           # T6 性能基线（PERF-001/002）
   calibrate_opp.py           # E6 对手区间标定报告
   evaluate_e4.py             # E4 统一时间线结果
@@ -156,6 +160,7 @@ tools/                       # 均不随包发布
   land2_timing_cvar10_gate.py # CARD-LAND2-TIMING-CONFIRM paired train/validation/holdout gate (CVaR10 promotion metric)
   milk_inventory_hold_gate.py # CARD-MILK-INVENTORY-HOLD paired train/validation/holdout gate (CVaR10 promotion metric)
   dead_stock_sell_gate.py     # CARD-DEAD-STOCK-SELL paired train/validation/holdout gate (CVaR10 promotion metric)
+  code_hygiene_audit.py       # read-only private-def and debug-scaffold reference audit; does not change actions
   evaluate_e6.py             # E6 threshold/shift 开关消融
   evaluate_routing_live.py   # 真实任务 routing reward A/B
   top_tier_diagnostics.py    # P1 top-tier replay forecast labels（day0-15 supply/cash/land/reachability）

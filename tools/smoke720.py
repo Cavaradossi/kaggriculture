@@ -8,6 +8,7 @@ green while the submitted agent was completely broken.
 """
 from __future__ import annotations
 
+import argparse
 import os
 import time
 
@@ -18,36 +19,60 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENT_FILE = os.path.join(ROOT, "main.py")
 
 
-def main():
+def run_smoke(agent_file, seed, candidate_first=True):
     t0 = time.perf_counter()
-    env = make("kaggriculture", configuration={"seed": 0})
-    env.run([AGENT_FILE, "pass"])
+    env = make("kaggriculture", configuration={"seed": seed})
+    pair = [agent_file, "pass"] if candidate_first else ["pass", agent_file]
+    env.run(pair)
     elapsed = time.perf_counter() - t0
-
+    seat = 0 if candidate_first else 1
     status_list = [s.status for s in env.state]
     reward_list = [s.reward for s in env.state]
     num_steps = len(env.steps)
     candidate_actions = [
-        step[0].action for step in env.steps
-        if step and getattr(step[0], "action", None)
+        step[seat].action for step in env.steps
+        if step and getattr(step[seat], "action", None)
     ]
-    non_empty = sum(
-        action != {"farmer": ["PASS"], "hands": [], "market": []}
-        for action in candidate_actions
-    )
+    empty = {"farmer": ["PASS"], "hands": [], "market": []}
+    non_empty = sum(action != empty for action in candidate_actions)
+    return {
+        "agent": agent_file,
+        "seed": seed,
+        "candidate_first": candidate_first,
+        "steps": num_steps,
+        "status": status_list,
+        "reward": reward_list,
+        "candidate_reward": reward_list[seat],
+        "non_empty": non_empty,
+        "elapsed": elapsed,
+    }
 
-    print("agent :", AGENT_FILE)
-    print("steps :", num_steps, "(expect 720)")
-    print("status:", status_list, "(expect ['DONE', 'DONE'])")
-    print("reward:", reward_list)
-    print("non-empty candidate actions:", non_empty)
-    print("t_episode = %.3fs" % elapsed)
 
-    assert num_steps == 720
-    assert status_list == ["DONE", "DONE"]
-    assert reward_list[0] > 3000.0, "candidate never converted its opening into income"
-    assert non_empty > 0, "candidate emitted only the engine default PASS"
+def _check(row):
+    print("agent :", row["agent"])
+    print("seed  :", row["seed"], "candidate_first=", row["candidate_first"])
+    print("steps :", row["steps"], "(expect 720)")
+    print("status:", row["status"], "(expect ['DONE', 'DONE'])")
+    print("reward:", row["reward"])
+    print("non-empty candidate actions:", row["non_empty"])
+    print("t_episode = %.3fs" % row["elapsed"])
+    assert row["steps"] == 720
+    assert row["status"] == ["DONE", "DONE"]
+    assert row["candidate_reward"] > 3000.0, "candidate never converted its opening into income"
+    assert row["non_empty"] > 0, "candidate emitted only the engine default PASS"
     print("SMOKE720 AGENT OK")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--agent", default=AGENT_FILE)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--both-seats", action="store_true")
+    args = parser.parse_args()
+    agent_file = os.path.abspath(args.agent)
+    seats = [True, False] if args.both_seats else [True]
+    for candidate_first in seats:
+        _check(run_smoke(agent_file, args.seed, candidate_first))
 
 
 if __name__ == "__main__":

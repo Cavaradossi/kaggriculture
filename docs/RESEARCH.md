@@ -4,33 +4,57 @@
 
 ## 1. 当前状态
 
-状态口径：**2026-09-07**（CLI submissions `2026-09-07T02:19Z`）。公开榜数值均为带时间的动态快照，不能冒充当前排名或跨时间策略消融。线上 replay 已观察 `module_version=1.32.7`；`ENGINE-1.32.7-MILESTONE-001` 已通过完整 release set，作为当前 main 机制、账本、测试和环境合同的接管节点。
+状态口径：**2026-09-07**（CLI submissions `2026-09-07T09:09:44Z` 上传后；榜单仍用 `2026-09-07T06:54:24Z`）。公开榜数值均为带时间的动态快照。线上 replay 已观察 `module_version=1.32.7`。
 
-**当前无 `PLAN_READY` 研究卡。** `CARD-DEAD-STOCK-SELL` 已上传 `56069010`（2026-09-07 04:44 UTC）。`CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。把雇工后再买地写入生产默认、以及指纹等价瘦热路径，是 work item，不是研究卡。
+**`CARD-PUBLIC-AGENT-CLOSED-LOOP` 已上传。** 没有下一张 `PLAN_READY`：先等这两个隔离包满 2 小时 UTC 并出现足够公开局。第一次公开败局锁定该提交的实际上限。禁止分钟轮换。冻结 incumbent `55475353` 按本卡决定不回 latest-two。`CARD-IGNORED-ACTION-WEED-DIG` 仍为 `HELD`。
 
-**★ 对手池换血警报（2026-09-02 实测，引用外部对照前必读）**：`2026-08-13` 采集的 `top-live.json` 榜首（カワシギ 3244.4）20 天后只剩 **1669.2 / rank 1132**；**旧 top10 全部跌出新 top10，换血 100%**，旧 top10 平均 **−1,293 分**，榜首值 3244.4 → 2891.5。**成因未验证**（全局 BT 重估 / 这些队伍持续产生新对局 / 对手池变强，三者观测相同）——只陈述事实，不断言机制。证据：`replay_catalog/references/leaderboard-2026-09-02.json`。时效规则见 `REPLAY_GOVERNANCE.md §证据新鲜度` 与 `AGENTS.md §Time scope of external evidence`：**榜单与 top-tier 对照有效期 7 天，过期须标 `STALE:<n>d` 并说明结论中哪些部分不依赖它**。该快照在 2026-09-07 已 **`STALE:5d`**。引擎事实（定价公式、商店节奏、地价）**不随快照过期**，只随 pin 失效。
+**CLI `2026-09-07T09:09Z`**：`56073619`（yamakawanin）与 `56073606`（Tschinkel Router）均为 PENDING。额度 `numToday=3` `numAllowedNow=2` `numTotal=34`。满 2h 最早 **11:09:10Z / 11:09:44Z**（北京 19:09）。同刻仍列出的旧提交 `56069010=751.2`、`56027559=749.5` 将被挤出 latest-two。
+
+**`56069010` 满 2 小时 UTC（上传 `04:44:44` UTC）**：CLI `2026-09-07T06:46Z` publicScore **762.4**（活跃漂移）。同刻 latest-2 `{56069010=762.4, 56027559=754.2}`；`55931105=771.1` 已挤出，冻结分不可与该分排序。相对雇工后再买地兄提交约 **+8** 公开分，不是把公开分抬到榜首量级。catalog `2026-09-07T07:02:07Z`：API 窗口 31 局（1 自对弈 + 30 公开），非自对弈 **16W/14L**（win_rate 0.533），我方 mean **90050**、median **92338**、min **39478**、max **136394**。30 公开局均为三象限，第二块地 day 7 hour 7。败局里对手 SELL 次数常远高于我方（例如 410/513/584 vs 我方约 120–140），板面作物峰值接近。已有公开败局，该分视为实际上限已锁定；禁止按分钟轮换。
+
+**2026-09-06 不改动作的清洁工作（非研究卡；本地 `main` `c3419fb`–`67dbaf4`）**：先定公开方案比较与清洁边界（`docs/OPEN_SOURCE_COMPARISON.md`，`BLUEPRINT.md` 责任段），再定开源证据三层留存——临时副本、长期证据、可移植实现；`.research/open_source` 须带来源、采集时间、内容哈希和许可证状态。随后冻结 `docs/CODE_HYGIENE_INVENTORY.md`（生产路径、命名分类、删除门槛），并加只读 `tools/code_hygiene_audit.py` 与 165 个私有定义/类的引用快照。提交包每回合会跑到的代码只做命名澄清、不改动作：`policy.py` 局部 `s`→`session_state`、`ctl`→`degrade_controller`（`a575992`）；`planner_day.py` / `scheduler_turn.py` 局部命名与遮蔽修复（`875a99b`）；`67dbaf4` 收尾。删除无有效引用的 `tools/_e5_debug.py`、`tools/_e5_quicktest.py`；保留仍被实验工具引用的 `_e5_joint_game.py`、`_route_zone_game.py`。清洁工作不消耗种子。这些文件在本地 `main` 上，本实验分支未整树合并该线。
+
+**同日研究卡**：`a0902f3` 把 `MARKET-TIMING-STAGE5-001` 从清洁/文档治理推进为可执行的市场时序实验入口；`5f58066` 冻结销售意图预筛与成对 Wilson+CVaR10 门；`38fd770` 在 `exp/win/market-timing-stage5` 上预筛失败后关闭——不调参、不读 validation/holdout、不上传、不把本卡未测试的假设拿去开下一张实验。
+
+**2026-09-07 本工作树（`exp/win/public-agent-closed-loop`，从 `dead_stock_sell` 生产树分出）**：`milk_inventory_hold` 拒绝；`dead_stock_sell` 已上传 `56069010`。本卡把两份公开 agent 做成隔离提交包，过安全门后上传。
+
+**失分点（分层，禁止混成一句「差在匈牙利」或「差在没贴磁带」）**：
+
+1. **对我们自己的公开窗（已测）**：`56069010` 30 局 16W/14L。农场能活（三象限、第二块地 day 7、作物峰值与对手接近）。败局对手 SELL 次数经常是我方的 2–4 倍，终局现金更高。尾部我方 39478 / 48083。这是 **卖出规模与尾部现金**，不是浇水分配器挂了。
+2. **对我们自己的收益分布（§3.6/§3.7，不依赖过期榜首）**：上限已经不差；中位数和下限差。生产承诺几乎不看当天商店需求。草莓减产那条具体规则已失败，**机制仍在**：需求变了，cap 不变。
+3. **对公开高分 notebook（尚未在本仓引擎闭环测过）**：它们的 74.5% 是磁带对磁带、同 seed 录制对手。把那套轨迹接到我们自己长出来的农场上会打空格。在测出「它们 vs 我们的 `agent()` 终局现金/SELL」之前，不能把「本地有高分代码」当成已经少了 2000 公开分。
+4. **对 2859 公开榜分（`2026-09-07T06:54Z`）**：那是 Bradley-Terry 整场分，量纲不是单局现金，也不是 notebook 标题。我方同刻 **762.4 / rank 4041**。
+
+匈牙利算法管「谁去浇/喂/搬」。失分点在「种什么、囤什么、何时以多大规模卖掉」。执行器可以以后单独做消融；现在没有证据表明它是 762 对 2859 的主洞。
+
+**★ 对手池换血警报**：`2026-08-13` 采集的 `top-live.json` 榜首（カワシギ 3244.4）在 `2026-09-02` 只剩 **1669.2 / rank 1132**；当时旧 top10 全部跌出新 top10。**成因未验证**。新鲜对照用 `replay_catalog/references/leaderboard-2026-09-07.json`（`2026-09-07T06:54:24Z`，7970 队）：榜首 **ymg_aq 2859.2**；我方 **Hoo Woo 762.4 / rank 4041**。`leaderboard-2026-09-02.json` 标 **`STALE:5d`**，不再用于「与榜首差距」。引擎事实不随快照过期。
+
+**公开 notebook 与 2000+ 分**：`2026-09-07T06:54Z` 榜首约 **2859** 是公开榜 Bradley-Terry 分，不是单局现金。Public State Router 自称的是磁带对磁带 HOLD **74.5%**，不是 2000 公开分。Apex / Adaptive 是预编码 720 步磁带 + 少数换轨。前缀相同才许换尾巴；接到本仓每局不同的 Hungarian 农场上会打空格。本卡不把磁带并进 Hungarian：羊毛店分叉与站在杂草上 DIG、空棚 SELL 丢弃已在生产里；牛奶库存 hold 已拒绝；死库存空槽卖出已上传且公开窗增益有限。隔离包按原文磁带跑，不靠 `future_sells` 接到活农场上。
 
 压缩/接管必须保留：`main` 是唯一集成真相；实验分支只许 `exp/<os>/<topic>`；teacher-v1 `0745be0` 是归档。`.wt_value_atlas` 停在 `exp/win/market-03`，不是 VALUE-02。
 
 **公开分口径铁律（2026-08-30 定量确认，2026-09-01 复验，禁止违反）**：分数在被挤出 latest-2 时**冻结**（exit 后快照与当前 CLI 值差 0.0）；活跃期内持续漂移且不可拟合——`55931105` 在约 8 小时内 `813.5 → 822.3`（+8.8），而历史观测跨 `-25.6 .. +4.5 分/天`且跨过 0。**不存在可外推的衰减常数**，任何跨 exit 日期的分数校正都是伪造精度。唯一可信比较是**同刻 cohort 中仍处活跃期**的提交。故"challenger 没跑赢 incumbent"这类跨冻结日期的前提**不成立**。
 
-**实验分支记录必须回迁 main**：`exp/win/ship-main-production` 曾完成 prereg→门禁→上传 `55931105`→台账→registry，但全部滞留在未合并分支，导致 `tools/submission_guard.py` 对该 artifact 是**盲区**。已于 2026-09-01 选择性移植修复（台账行、registry 条目、复盘段、`.gitignore`）。按 AGENTS.md 用 transplant，**不要 merge 整个 exp 分支**。
+**实验分支记录必须回迁 main**：`exp/win/ship-main-production` 曾完成 prereg→门禁→上传 `55931105`→台账→registry，但全部滞留在未合并分支，导致 `tools/submission_guard.py` 对该 artifact 是**盲区**。已于 2026-09-01 选择性复制指定提交修复（台账行、registry 条目、复盘段、`.gitignore`）。按 AGENTS.md 只复制指定提交，**不要把整个 exp 分支 merge 进来**。
 
 **Seed registry audit（2026-09-07）**：历史 prereg 中有 15 张卡复用
 `0–23`。`216–247` 已被 melon-to-wheat train 消耗（validation/holdout 未读但整块关闭）；
 factorial `760–855`、land2 confirm `1200–1391`、stage5 `260906000–260906095` 均已登记消耗。
-`CARD-MILK-INVENTORY-HOLD` 消耗 `1400–1591`（`DECIDED_REJECT`）。`CARD-DEAD-STOCK-SELL` 消耗 `1600–1791`。后续 OSS 刀：`1800–1991`、`2000–2191`。卫生工作不消耗种子。
+`CARD-MILK-INVENTORY-HOLD` 消耗 `1400–1591`（`DECIDED_REJECT`）。`CARD-DEAD-STOCK-SELL` 消耗 `1600–1791`。`1800–2191` 预留但 `HELD` 未消耗。`CARD-PUBLIC-AGENT-CLOSED-LOOP` 预留 `2200–2271`。清洁工作不消耗种子。
 
 | 项目 | 当前事实 | 证据与边界 |
 |---|---|---|
-| `main` production | `staged_cap2=true`、`terminal_sweep=true`、`intraday_buy_land=true`、`opening_book=false`；三象限；雇工包之后买地；wheat 50 / melon 15 / strawberry 34；`YARN_STORE` 牛/羊分叉；Hungarian；其余研究层 OFF | 线上对齐 `56027559` / hire-then-land；seed-0 vs PASS fingerprint **145512**。本实验分支另开 `dead_stock_sell` |
-| incumbent | `55475353` / `6ad08fe`，可恢复安全锚；若干 restore 同策略 | `SUBMISSIONS.md` |
-| **2026-09-05 challenger（hire-then-land）** | `56027559` `ART-LAND2-TIMING-CVAR10`：production + 雇工后再买地 | 上传 `2026-09-05 07:32:10Z`。CLI `2026-09-07T02:19Z` publicScore **750.8**（活跃漂移）。catalog `2026-09-05T11:29:02Z`：35 局、非自对弈 **19W/16L** |
-| **2026-09-01 challenger** | `55931105` `ART-SHIP-MAIN-PRODUCTION` = 当时 main production（无雇工后再买地） | 上传 `2026-09-01 03:46:14Z`。CLI `2026-09-07T02:19Z` publicScore **776.4**（活跃漂移）。冻结分不可与该分排序 |
-| latest-2 当前 | `{56027559=750.8, 55931105=776.4}`（均 COMPLETE / 活跃漂移） | CLI `2026-09-07T02:19Z`；上传前必须实时查询。分数不是机制证明 |
-| 生产与线上差异 | hire-then-land 已写入生产默认。`CARD-DEAD-STOCK-SELL` 在 `exp/win/dead-stock-sell` 上 holdout `STRICTLY_BETTER`，本分支 `dead_stock_sell=true`，seed-0 fingerprint **166836**，动作指纹 `282f2e222e…` | 行为已不同于 `145512` / `56027559`，可作为 challenger |
-| 总体差距（2026-09-02 实测，**STALE:5d**） | 我方当时 Score **815.5**；榜首 **tetsuya 2891.5** | 量级参考；截止 **2026-09-30 23:59 UTC**。不可把 BT rating 当现金比例 |
-| 榜单快照时效 | `leaderboard-2026-09-02.json` 已过 7 日窗，标 `STALE:5d` | 写「与榜首差距」前须重采样；旧快照不覆盖 |
+| `main` production | `staged_cap2=true`、`terminal_sweep=true`、`intraday_buy_land=true`、`opening_book=false`；三象限；雇工包之后买地；wheat 50 / melon 15 / strawberry 34；`YARN_STORE` 牛/羊分叉；Hungarian；其余研究层 OFF | 线上对齐 `56027559`；seed-0 vs PASS fingerprint **145512**。本实验分支另开 `dead_stock_sell` |
+| incumbent | `55475353` / `6ad08fe`，可恢复安全锚 | `SUBMISSIONS.md` |
+| **2026-09-07 challenger（yamakawanin）** | `56073619` `ART-PUBLIC-YAMAKAWA-MULTI-ROUTE` | 上传 `2026-09-07 09:09:44Z`。CLI 同刻 PENDING。隔离 `main.py` |
+| **2026-09-07 challenger（Tschinkel Router）** | `56073606` `ART-PUBLIC-TSCHINKEL-ROUTER` | 上传 `2026-09-07 09:09:10Z`。CLI 同刻 PENDING。隔离 `main.py` |
+| **2026-09-07 challenger（dead-stock）** | `56069010` `ART-DEAD-STOCK-SELL` | 上传 `2026-09-07 04:44:44Z`。CLI `2026-09-07T09:09Z` **751.2**（将被挤出 latest-2） |
+| **2026-09-05 challenger（hire-then-land）** | `56027559` `ART-LAND2-TIMING-CVAR10` | 上传 `2026-09-05 07:32:10Z`。CLI `2026-09-07T09:09Z` **749.5**（将被挤出 latest-2） |
+| **2026-09-01 challenger** | `55931105` `ART-SHIP-MAIN-PRODUCTION` | 上传 `2026-09-01 03:46:14Z`。已挤出 latest-2，冻结分不可与活跃分排序 |
+| latest-2 目标 | `{56073619, 56073606}` PENDING | CLI `2026-09-07T09:09Z`；满 2h 最早 `11:09:10Z`。冻结 incumbent `55475353` 不回槽 |
+| 生产与线上差异 | 本分支 `dead_stock_sell=true`，fingerprint **166836** | 行为已不同于 `145512` / `56027559` |
+| 总体差距（2026-09-07 实测） | 我方 **762.4 / rank 4041**；榜首 **ymg_aq 2859.2** | `leaderboard-2026-09-07.json`；不可把 BT 分当现金比例 |
+| 榜单快照时效 | 引用榜首用 `leaderboard-2026-09-07.json`；`leaderboard-2026-09-02.json` 为 `STALE:5d` | 写差距前须用未过期快照 |
 
 ## 2. 路线组合看板
 
@@ -49,6 +73,8 @@ factorial `760–855`、land2 confirm `1200–1391`、stage5 `260906000–260906
 > ⚠ 上段中"榜首 114,753 / mean 差 14.1%"取自 `2026-08-13` 快照，**STALE:20d**（见 §1 换血警报）。**不依赖该快照的部分**仍然成立：win_rate 0.529、CV 34.7%、10/34 局收益低于 67,210 刻度、以及 §3.7 的全部机制链条（需求→库存→价格→收入，每步已独立验证）。
 
 **因此下一张 `PRODUCTION_CANDIDATE` 应定位为「需求条件化的生产承诺」，而非产量提升或长周期教师搜索。**
+
+**2026-09-07 组合重选**：边角修补（杂草忽略动作 DIG、胡萝卜报价分叉）离榜首太远，从 `PLAN_READY` 拿下。下一张可执行卡是 `CARD-PUBLIC-AGENT-CLOSED-LOOP`：在 pin 住的 1.32.7 里把两份公开 agent 抽成隔离 `main.py` 包，过安全门后上传并占满 latest-two。对照仍是本仓 `dead_stock_sell` 生产；Wilson 对生产的成对比赛只作测量，不挡上传。Apex 二进制仍不进包。
 
 > **2026-09-02 补数据后的目标重定义（见 §3.6.1）**：新鲜 top-tier 对照显示我方
 > **max 135,177 ≈ top 137,135**，而 **median 84,940 vs 97,258（−12.7%）**、**min 18,455 vs 47,160**。
@@ -391,9 +417,32 @@ price(inv) = base ± amp * f(|inv − I0|)，I0 = 10000，amp = target * base / 
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**当前无新的 `PLAN_READY` 卡。** `CARD-DEAD-STOCK-SELL` 已上传 `56069010`。研究卡只用于允许改行为的实验。
+**当前无 `PLAN_READY`。** `CARD-PUBLIC-AGENT-CLOSED-LOOP` 已上传。`CARD-IGNORED-ACTION-WEED-DIG` 为 `HELD`。`CARD-DEAD-STOCK-SELL` 已上传 `56069010`。
 
 **`CARD-DEAD-STOCK-SELL` 为 `DECIDED_ACCEPT`（`56069010`）。`CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。`CARD-LAND2-TIMING-CONFIRM` 为 `DECIDED_ACCEPT` 且已上传 `56027559`。`CARD-SHIP-MAIN-PRODUCTION` 为 `DECIDED_ACCEPT`（`55931105`）。**
+
+### CARD-PUBLIC-AGENT-CLOSED-LOOP Isolated public-state tape packages on 1.32.7
+
+- **状态**：`DECIDED_ACCEPT`（已上传 `56073606`、`56073619`，2026-09-07 09:09 UTC）。公开窗未满 2h。本分支停止。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：`0`（已上传；行为等价重建不得再占槽）
+- **问题**：`EVAL-01`、`POLICY-01`、`MECH-01`
+- **假设**：得到安全门支持。两个隔离包均能在 1.32.7 上跑完 720 步。本地对生产 16/0/0 只作测量。
+- **实现**：隔离 `main.py`，不并入 Hungarian / `src/agent/`。提交文件用本仓英文领域词；原文提取 gitignore。zlib/hex 载荷未改。
+- **证据**：`src/agent/experiments/prereg/public_agent_closed_loop.json`、`src/agent/experiments/results/public_agent_closed_loop/`。Tschinkel seed-0 动作摘要 `a26889f3…` 与原文提取相同；yamakawanin `4ddb8ed7…` 相同。vs PASS seed 0/1 双座位 720 `DONE`、reward > 3000、0 crash。seeds `2200–2215` vs `dead_stock_sell` 生产：两者均为 16W/0D/0L，0 crash；Wilson [0.806, 1.000] 不是上传否决。
+- **latest-two**：目标 `{56073619, 56073606}`。冻结 incumbent `55475353` 不回槽。
+- **停止**：下一张卡须等公开窗（满 2h UTC，最早 `11:09:10Z`）后再组合评审。`2216–2271` 仍封印。本地打赢 PASS 或 Hungarian ≠ 线上 2000 分。
+
+### CARD-IGNORED-ACTION-WEED-DIG Dig when a scheduled action would be ignored on a weed
+
+- **状态**：`HELD`。不是当前瓶颈。不新开分支，不消耗 `1800–1991`。
+- **class**：`PRODUCTION_CANDIDATE`
+- **submission_capable**：`yes`
+- **distance_to_upload**：`BLOCKED: portfolio deselected; wait for public-agent 2h window`
+- **问题**：`SCHED-01`、`EVAL-01`
+- **唯一变化**：默认关闭的 `ignored_action_weed_dig` 层（规格仍有效，未实现）。
+- **停止**：恢复须重新组合评审。胡萝卜报价分叉同样 `HELD`，种子 `2000–2191` 仍预留未消耗。
 
 ### CARD-DEAD-STOCK-SELL Spare-slot dead-stock sells vs hire-then-land control
 
@@ -414,9 +463,9 @@ price(inv) = base ± amp * f(|inv − I0|)，I0 = 10000，amp = target * base / 
 - **distance_to_upload**：`BLOCKED: card decided reject; next unique change is dead_stock_sell on a new branch with seeds 1600-1791`
 - **问题**：`MARKET-01`、`ECON-01`、`EVAL-01`
 - **假设**：未得到 train 支持。公开 MILK 库存在 day 9 时多数局低于 10067，层经常不触发；触发时均值与 CVaR10 均低于雇工后再买地对照。
-- **唯一变化**：`milk_inventory_hold` 层。不复制 kernel 文件。
+- **唯一变化**：`milk_inventory_hold` 层。不复制公开 notebook 文件。
 - **证据**：`src/agent/experiments/prereg/milk_inventory_hold.json`、`src/agent/experiments/results/milk_inventory_hold/`。
-- **停止**：本分支停止。下一刀 `exp/win/dead-stock-sell`，种子 `1600–1791`。不得从本卡 leftover 笔记挑下一假设。
+- **停止**：本分支停止。下一张实验 `exp/win/dead-stock-sell`，种子 `1600–1791`。不得从本卡未测试的假设里挑下一张实验。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
@@ -593,9 +642,10 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 
 ### MARKET-TIMING-STAGE5-001 Premium-dump sales intents (offline)
 
-- **状态**：`DECIDED_REJECT`。分支 `exp/win/market-timing-stage5` 必须停止。screen seeds `260906000–007` 失败；validation/holdout 未读。生产 flag 未开、未上传。
+- **状态**：`DECIDED_REJECT`。分支 `exp/win/market-timing-stage5` 必须停止。预筛种子 `260906000–007` 失败；validation/holdout 未读。生产 flag 未开、未上传。
 - **class**：当时标为 `PRODUCTION_CANDIDATE`；失败后不得改写为别的成功叙事。
-- **证据**：`src/agent/experiments/prereg/market_timing_stage5.json`（仍在该实验分支上）；`docs/EXPERIMENT_HISTORY.md` 2026-09-06 条。实现不得移植进生产。
+- **证据**：`src/agent/experiments/prereg/market_timing_stage5.json`（仍在 `exp/win/market-timing-stage5`）；commits `a0902f3` / `5f58066` / `38fd770`；`docs/EXPERIMENT_HISTORY.md` 2026-09-06 条。实现不得移植进生产。
+- **前置清洁**：同日 `main` 上开源比较与清洁清单是不改动作的清洁工作，不授权本卡，也不因本卡失败而作废。
 - **种子**：`260906000–260906095` 整块消耗，见 `e0_seed_registry.json`。
 
 ### CARD-OVERLAY-FORCESELL Always dump_shed from day 8
@@ -658,7 +708,7 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 1. 将本轮卡片标为 `DECIDED`、`BLOCKED` 或保持 `RUNNING`，附 evidence commit/path。
 2. 重新比较路线看板，不默认继承当前 lane。
 3. 检查连续非生产卡计数；达到两张时执行 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT` 或请求组合/合成审批，不得自动续开第三张非生产卡。
-4. 留下恰好一个合规的 `PLAN_READY` 下一卡，或者明确记录“当前无可执行卡片”及缺失条件。卫生 work item 不占用这张槽。
+4. 留下恰好一个合规的 `PLAN_READY` 下一卡，或者明确记录“当前无可执行卡片”及缺失条件。不改动作的清洁工作不占用这张槽。
 5. 若上传 challenger，立即切换为收敛等待（至少 2 小时 UTC 墙钟 + 足够对局；CLI `date` 先按 UTC 换算）。不在等待窗口继续开发或轮询。首场公开败局视为该分实际上限已锁定。
 
 ## 6. 维护规则

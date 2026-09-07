@@ -86,21 +86,30 @@
     }
   },
   "reserved_future_blocks": {
-    "oss_campaign_queue": {
+    "public_notebook_queue": {
       "ignored_action_weed_dig": {
         "branch": "exp/win/ignored-action-weed-dig",
         "train": {"lo": 1800, "hi": 1863},
         "validation": {"lo": 1864, "hi": 1927, "unread_until_train_pass": true},
-        "holdout": {"lo": 1928, "hi": 1991, "sealed": true}
+        "holdout": {"lo": 1928, "hi": 1991, "sealed": true},
+        "status": "HELD_NOT_STARTED"
       },
       "carrot_price_intent": {
         "branch": "exp/win/carrot-price-intent",
         "train": {"lo": 2000, "hi": 2063},
         "validation": {"lo": 2064, "hi": 2127, "unread_until_train_pass": true},
-        "holdout": {"lo": 2128, "hi": 2191, "sealed": true}
+        "holdout": {"lo": 2128, "hi": 2191, "sealed": true},
+        "status": "HELD_NOT_STARTED"
       }
     },
-    "reservation_status": "Reserved for remaining OSS unique-change cards. Consume a block only when that card starts on a new branch. Hygiene and fingerprint-identical slims do not consume seeds."
+    "public_agent_closed_loop": {
+      "card": "CARD-PUBLIC-AGENT-CLOSED-LOOP",
+      "branch": "exp/win/public-agent-closed-loop",
+      "smoke_and_pair": {"lo": 2200, "hi": 2215, "consumed": true},
+      "reserved_unread": {"lo": 2216, "hi": 2271, "sealed": true},
+      "status": "UPLOADED_WAITING_PUBLIC"
+    },
+    "reservation_status": "1800-2191 remain reserved but HELD. 2200-2271 reserved for CARD-PUBLIC-AGENT-CLOSED-LOOP. Cleanup that does not change actions does not consume seeds."
   },
   "e0_calibrate": [600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615],
   "e1_train": {"lo": 616, "hi": 647},

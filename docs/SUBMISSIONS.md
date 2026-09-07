@@ -6,7 +6,9 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
-| 2026-09-07 | `56069010` | `ART-DEAD-STOCK-SELL` | challenger | `sub/2026-09-07-dead-stock-sell-56069010`；源 `bb10558` | 独立包，canonical v3 `8c9541eb…`；fingerprint `282f2e22…`；BUILD_ID `0.1+bb10558-dirty.c46195f1.cf2f1a8d.839e5ecb.a26f245e` | 上传 `2026-09-07 04:44:44` UTC（北京 12:44）。CLI 当时 PENDING。上传前 latest-2 `{56027559=750.8, 55931105=771.1}`（`2026-09-07T04:44Z` 量级）。最早复核 `2026-09-07 06:44:44` UTC。第一次公开败局锁定实际上限；禁止分钟轮换。 | `WAITING` / 未满 2h UTC |
+| 2026-09-07 | `56073619` | `ART-PUBLIC-YAMAKAWA-MULTI-ROUTE` | challenger | `sub/2026-09-07-yamakawa-multi-route-56073619` | 隔离 `main.py` 包，canonical v3 `061edd4a…`；fingerprint `4ddb8ed7…` | 上传 `2026-09-07 09:09:44` UTC。CLI 同刻 PENDING。latest-two 目标 `{56073619, 56073606}`。冻结 incumbent `55475353` 不回槽。满 2h UTC 前禁止轮换。 | `WAITING` / 未满 2h |
+| 2026-09-07 | `56073606` | `ART-PUBLIC-TSCHINKEL-ROUTER` | challenger | `sub/2026-09-07-tschinkel-router-56073606` | 隔离 `main.py` 包，canonical v3 `25209e3c…`；fingerprint `a26889f3…` | 上传 `2026-09-07 09:09:10` UTC。CLI 同刻 PENDING。安全门 vs PASS 双座位 seed 0/1 通过。 | `WAITING` / 未满 2h |
+| 2026-09-07 | `56069010` | `ART-DEAD-STOCK-SELL` | challenger | `sub/2026-09-07-dead-stock-sell-56069010`；源 `bb10558` | 独立包，canonical v3 `8c9541eb…`；fingerprint `282f2e22…`；BUILD_ID `0.1+bb10558-dirty.c46195f1.cf2f1a8d.839e5ecb.a26f245e` | 上传 `2026-09-07 04:44:44` UTC。CLI `2026-09-07T06:46Z` publicScore **762.4**（活跃漂移）。catalog `2026-09-07T07:02:07Z`：31 局（1 自对弈），公开 **16W/14L**，我方 mean **90050**。同刻 latest-2 `{56069010=762.4, 56027559=754.2}`。已有公开败局，该分视为实际上限已锁定。禁止分钟轮换。 | `REVIEWED` / 满 2h，分仍漂移 |
 | 2026-09-05 | `56027559` | `ART-LAND2-TIMING-CVAR10` | challenger | `sub/2026-09-05-land2-timing-cvar10-56027559`；源 `46758a6` | 独立包，canonical `8bd6ce5d…`；BUILD_ID `0.1+46758a6.c46195f1.cf2f1a8d.839e5ecb.1b343797`；catalog `replay_catalog/submissions/56027559.json` | 上传 `2026-09-05 07:32:10` UTC。catalog `2026-09-05T11:29:02Z`：35 局（1 validation + 34 public 窗口），非自对弈 **19W/16L**（win_rate 0.559），我方 mean **91895**。CLI `2026-09-07T02:19Z` publicScore **750.8**（活跃漂移，不得与冻结分排序）。latest-2 与 `55931105` 同窗。雇工后再买地；第一次购地 hour 7。行为等价重建**不是** challenger。 | `REVIEWED` / 公开分仍漂移 |
 | 2026-09-01 | `55931105` | `ART-SHIP-MAIN-PRODUCTION` | challenger | `sub/2026-09-01-ship-main-55931105`；源 `4010e04`，与 main `dfc2aa1` 字节等价（canonical 复现一致） | 独立包，canonical `5199b0cd…`，fingerprint `edfd4d4a…`；BUILD_ID `0.1+4010e04.c46195f1.cf2f1a8d.839e5ecb.470a9ac4` | 上传 `2026-09-01 03:46:14` UTC（北京 11:46）。CLI `2026-09-01T15:24:59Z` publicScore **822.3**（活跃漂移：同日约 `07:20Z` 观测 813.5，8h 内 **+8.8**）。CLI `2026-09-07T02:19Z` **776.4**。已 exit 冻结包跨退出日期**不可比**，禁止据此排序。 | `REVIEWED` / 公开窗已过，胜负证据待快照 |
 | 2026-08-25 | `55772526` | `ART-UNRECOVERED-55772526` | challenger (CLI description) | 未打 tag；上传文件 `repaired-yarn14-seat1-repaired.tar.gz` | artifact/raw package unavailable locally; no hash reconstructed | CLI `2026-08-26T15:37:04Z` COMPLETE, publicScore **860.3** (dynamic observation; earlier snapshots differed) | `LEGACY_NO_REVIEW` / artifact unavailable |
@@ -60,13 +62,32 @@ Artifact ID / submission IDs / source commit
 
 ## 3. Artifact 复盘
 
+### ART-PUBLIC-YAMAKAWA-MULTI-ROUTE
+
+- **Submissions/source**：`56073619`；`exp/win/public-agent-closed-loop`；包 `dist/yamakawanin_multi_route.tar.gz`。
+- **唯一策略变化**：隔离 `main.py` 磁带包装器，不改 `src/agent/` 或 `strategy.json`。标识符改成本仓英文词；zlib/base85 载荷与原文提取一致。
+- **本地证据**：vs PASS seed 0/1 双座位 720 `DONE`，reward > 3000，0 crash。seed-0 动作摘要与原文提取相同 `4ddb8ed7…`。vs `dead_stock_sell` 生产 seeds `2200–2215`：16/0/0，Wilson [0.806, 1.000]（测量，非上传否决）；mean 111046 vs 73083；SELL 约 497 vs 132。`submission_guard` `allowed: true`。canonical v3 `061edd4a…`。
+- **线上证据**：上传 `2026-09-07 09:09:44` UTC。CLI 同刻 PENDING。满 2h 最早 `11:09:44` UTC（北京 19:09）。
+- **已知风险**：本地赢 Hungarian 不是线上 2000 分。第一次公开败局锁定该分上限。
+- **结论**：已上船占 latest-two。未满 2h，禁止轮换。
+
+### ART-PUBLIC-TSCHINKEL-ROUTER
+
+- **Submissions/source**：`56073606`；`exp/win/public-agent-closed-loop`；包 `dist/tschinkel_router.tar.gz`。
+- **唯一策略变化**：隔离 `main.py` 公开状态换轨磁带，不并入 Hungarian。
+- **本地证据**：vs PASS seed 0/1 双座位通过。seed-0 动作摘要与原文相同 `a26889f3…`。vs 生产 `2200–2215`：16/0/0，mean 117439 vs 64985；SELL 约 228 vs 132。canonical v3 `25209e3c…`。
+- **线上证据**：上传 `2026-09-07 09:09:10` UTC。CLI 同刻 PENDING。满 2h 最早 `11:09:10` UTC（北京 19:09）。
+- **已知风险**：磁带对 PASS / 对本仓活农场的本地优势不是 BT 公开分。
+- **结论**：已上船。未满 2h，禁止轮换。冻结 incumbent `55475353` 按本卡决定不回槽。
+
 ### ART-DEAD-STOCK-SELL
 
 - **Submissions/source**：`56069010`；`exp/win/dead-stock-sell` @ `bb10558`；tag `sub/2026-09-07-dead-stock-sell-56069010`；包 `sub.tar.gz`。
 - **唯一策略变化**：在雇工后再买地生产上打开 `dead_stock_sell`：day-28 前把空余市场槽填成棚里尚未卖掉的货物，保留饲料/肥料储备。`milk_inventory_hold` 保持 false。不是 Router 磁带或 `future_sells`。
 - **本地证据**：seeds `1600–1791` 三段均 `STRICTLY_BETTER`。train 57/0/7 Wilson low 0.791；validation 58/0/6 Wilson low 0.810；holdout 57/0/7 Wilson low 0.791；candidate mean/CVaR10 均高于 hire-then-land 对照；0 crash。release：default 555 / release 62 / boundary OK / smoke720 `[166836, 3000]`。`submission_guard` `allowed: true new challenger`。seed-0 vs PASS **166836**；动作指纹 `282f2e222edacf1e58382292633c01a43317a79d23fb4416aa18af7c3ff7beaf`。canonical v3 `8c9541ebd045bea0d22eea4f08e065eec97f8463c7cf70b7943d308ea1c8f956`。
-- **线上证据**：上传 `2026-09-07 04:44:44` UTC。当时 PENDING。上传前 latest-2 `{56027559=750.8, 55931105=771.1}`。最早复核 `06:44:44` UTC。第一次公开败局锁定实际上限。
-- **结论**：本地门已过并已上传。公开分与胜负在 2h UTC 窗之前不得用于轮换。
+- **线上证据**：上传 `2026-09-07 04:44:44` UTC。CLI `2026-09-07T06:46Z` publicScore **762.4**。catalog `replay_catalog/submissions/56069010.json`（`2026-09-07T07:02:07Z`）：30 公开 **16W/14L**，mean 90050 / min 39478 / max 136394。同刻 `56027559=754.2`。榜单 `2026-09-07T06:54:24Z` 我方 **762.4 / rank 4041**，榜首 ymg_aq **2859.2**。已有公开败局。
+- **已知风险**：本地 holdout 相对雇工后再买地为 `STRICTLY_BETTER`，公开窗对手不同，胜率 0.533 与 `56027559` 当时 0.559 窗口不可做因果消融。败局常见对手 SELL 次数远高于我方。
+- **结论**：可留在 latest-2。公开增益有限，不能当作「已经复现高分 notebook」。行为等价重建不得再占槽。
 
 ### ART-LAND2-TIMING-CVAR10
 
