@@ -103,6 +103,8 @@ def _append_dead_stock_sells(orders, state, plan, feed_reserve, fert_reserve):
         leftover = have - int(planned.get(item, 0) or 0)
         if leftover <= 0:
             continue
+        if _milk_inventory_hold_blocks_sell(state, item, False):
+            continue
         try:
             quote = float(state.price(item))
         except (TypeError, ValueError):

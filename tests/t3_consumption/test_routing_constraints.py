@@ -466,11 +466,12 @@ def test_phase_policy_sell_cadence_is_default_off():
         "plant_caps": {}, "max_planted": 0,
     }
 
-    default_orders = build_market_orders(state, plan, {}, None)
-    on_plan = dict(plan, phase_policy=True,
-                   phase_sell_slots={"production": 2},
-                   phase_sell_cap={"production": 5})
-    candidate_orders = build_market_orders(state, on_plan, {}, None)
+    with strategy.temporary_overrides(layers={"dead_stock_sell": False}):
+        default_orders = build_market_orders(state, plan, {}, None)
+        on_plan = dict(plan, phase_policy=True,
+                       phase_sell_slots={"production": 2},
+                       phase_sell_cap={"production": 5})
+        candidate_orders = build_market_orders(state, on_plan, {}, None)
 
     assert default_orders[:3] == [
         ["SELL", "WHEAT", 16],
@@ -492,10 +493,11 @@ def test_market_priority_reorders_only_the_sell_sequence():
         "plant_caps": {}, "max_planted": 0,
     }
 
-    default_orders = build_market_orders(state, plan, {}, None)
-    priority_orders = build_market_orders(
-        state, dict(plan, market_priority=True), {}, None
-    )
+    with strategy.temporary_overrides(layers={"dead_stock_sell": False}):
+        default_orders = build_market_orders(state, plan, {}, None)
+        priority_orders = build_market_orders(
+            state, dict(plan, market_priority=True), {}, None
+        )
 
     assert default_orders[:2] == [
         ["SELL", "MELON", 1],

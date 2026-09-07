@@ -95,9 +95,10 @@ def test_intraday_buy_land_skips_hire_packet_hours():
 
 def test_intraday_buy_land_hour0_stays_fertilizer_only():
     state = _state(hour=0, money=364, shed={"FERTILIZER": 5, "WOOL": 9, "WHEAT": 26})
-    verbs = _verbs(_orders(
-        state, True, buy_land_target=0, land_desired_target=0,
-    ))
+    with strategy.temporary_overrides(layers={"dead_stock_sell": False}):
+        verbs = _verbs(_orders(
+            state, True, buy_land_target=0, land_desired_target=0,
+        ))
     assert ("SELL", "FERTILIZER") in verbs
     assert ("SELL", "WOOL") not in verbs
     assert ("BUY_LAND", None) not in verbs

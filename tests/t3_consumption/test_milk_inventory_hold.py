@@ -64,7 +64,7 @@ def _sell_items(orders):
 
 def test_milk_inventory_hold_off_is_noop_on_glut():
     state = _state()
-    with strategy.temporary_overrides(layers={"milk_inventory_hold": False}):
+    with strategy.temporary_overrides(layers={"milk_inventory_hold": False, "dead_stock_sell": False}):
         plan = decide(state)
         orders = _orders(state)
     assert plan["milk_inventory_hold"] is False
@@ -76,7 +76,7 @@ def test_milk_inventory_hold_off_is_noop_on_glut():
 def test_milk_inventory_hold_on_fires_only_on_public_inventory():
     glut = _state(milk_inventory=10067, cows=2)
     below = _state(milk_inventory=10000, cows=2)
-    with strategy.temporary_overrides(layers={"milk_inventory_hold": True}):
+    with strategy.temporary_overrides(layers={"milk_inventory_hold": True, "dead_stock_sell": False}):
         glut_plan = decide(glut)
         below_plan = decide(below)
         glut_sells = _sell_items(_orders(glut))
@@ -93,7 +93,7 @@ def test_milk_inventory_hold_on_fires_only_on_public_inventory():
 
 def test_milk_inventory_hold_does_not_fire_before_min_day():
     state = _state(day=8, milk_inventory=10067, cows=2)
-    with strategy.temporary_overrides(layers={"milk_inventory_hold": True}):
+    with strategy.temporary_overrides(layers={"milk_inventory_hold": True, "dead_stock_sell": False}):
         plan = decide(state)
         sells = _sell_items(_orders(state))
     assert plan["milk_inventory_hold_triggered"] is False
@@ -103,7 +103,7 @@ def test_milk_inventory_hold_does_not_fire_before_min_day():
 
 def test_milk_inventory_hold_still_sells_milk_during_liquidation():
     state = _state(day=LIQUIDATE_FROM_DAY, milk_inventory=10067, cows=2)
-    with strategy.temporary_overrides(layers={"milk_inventory_hold": True}):
+    with strategy.temporary_overrides(layers={"milk_inventory_hold": True, "dead_stock_sell": False}):
         plan = decide(state)
         sells = _sell_items(_orders(state))
     assert plan["milk_inventory_hold_triggered"] is True
