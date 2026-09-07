@@ -59,6 +59,65 @@ def _milk_inventory_hold_blocks_sell(state, item, liquidate):
     except Exception:
         return False
 
+
+def _dead_stock_min_quote():
+    params = _strategy.params(_strategy.L_DEAD_STOCK_SELL)
+    try:
+        return float(params.get("min_quote", 1))
+    except (TypeError, ValueError):
+        return 1.0
+
+
+def _append_dead_stock_sells(orders, state, plan, feed_reserve, fert_reserve):
+    """Fill leftover market slots with shed goods the cadence did not sell."""
+    if not _strategy.is_enabled(_strategy.L_DEAD_STOCK_SELL):
+        return orders
+    try:
+        day = int(getattr(state, "day", 0) or 0)
+    except (TypeError, ValueError):
+        day = 0
+    if day >= LIQUIDATE_FROM_DAY:
+        return orders
+    if len(orders) >= MAX_MARKET_ORDERS:
+        return orders
+    planned = {}
+    for row in orders:
+        if not (isinstance(row, list) and row and row[0] == "SELL" and len(row) >= 3):
+            continue
+        item = row[1]
+        try:
+            planned[item] = planned.get(item, 0) + int(row[2])
+        except (TypeError, ValueError):
+            continue
+    min_quote = _dead_stock_min_quote()
+    extras = []
+    for item in PRODUCTS:
+        try:
+            have = int(state.shed().get(item, 0) or 0)
+        except (TypeError, ValueError):
+            have = 0
+        if item == "WHEAT" and plan.get("enable_animals"):
+            have = max(0, have - int(feed_reserve or 0))
+        if item == "FERTILIZER":
+            have = max(0, have - int(fert_reserve or 0))
+        leftover = have - int(planned.get(item, 0) or 0)
+        if leftover <= 0:
+            continue
+        try:
+            quote = float(state.price(item))
+        except (TypeError, ValueError):
+            quote = 0.0
+        if quote <= min_quote:
+            continue
+        extras.append((quote * leftover, item, leftover))
+    extras.sort(reverse=True)
+    filled = list(orders)
+    for _value, item, leftover in extras:
+        if len(filled) >= MAX_MARKET_ORDERS:
+            break
+        filled.append(["SELL", item, leftover])
+    return filled
+
 # A crop dies after 2 consecutive unwatered days (kaggriculture.py:770), so the
 # sustained farm size is bounded by how many tiles the actors can water: each
 # tile needs ~1 WATER per 2 days. With H actors that is ~2*H tiles. Buying more
@@ -823,4 +882,5 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
             money -= animal_cost
 
     orders = _enforce_shed_inequality(orders, state, feed_reserve, shed_buffer)
+    orders = _append_dead_stock_sells(orders, state, plan, feed_reserve, fert_reserve)
     return orders[:MAX_MARKET_ORDERS]

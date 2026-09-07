@@ -155,6 +155,7 @@ tools/                       # 均不随包发布
   evaluate_e5.py             # E5 reactive land cap A/B
   land2_timing_cvar10_gate.py # CARD-LAND2-TIMING-CONFIRM paired train/validation/holdout gate (CVaR10 promotion metric)
   milk_inventory_hold_gate.py # CARD-MILK-INVENTORY-HOLD paired train/validation/holdout gate (CVaR10 promotion metric)
+  dead_stock_sell_gate.py     # CARD-DEAD-STOCK-SELL paired train/validation/holdout gate (CVaR10 promotion metric)
   evaluate_e6.py             # E6 threshold/shift 开关消融
   evaluate_routing_live.py   # 真实任务 routing reward A/B
   top_tier_diagnostics.py    # P1 top-tier replay forecast labels（day0-15 supply/cash/land/reachability）

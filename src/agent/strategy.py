@@ -85,6 +85,10 @@ L_ASSIGNMENT_CACHE = "assignment_cache"
 # day >= min_day and market.inventory MILK >= I0 + glut_margin, freeze new
 # cow commitments and withhold SELL MILK except day-28 liquidation.
 L_MILK_INVENTORY_HOLD = "milk_inventory_hold"
+# OSS rewrite: spare-slot sell of shed leftovers that the cadence left behind.
+# Default OFF. When ON, unused market slots before day-28 liquidation sell
+# shed goods that are not the wheat-feed or fertilizer reserve.
+L_DEAD_STOCK_SELL = "dead_stock_sell"
 
 ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_INTRADAY_BUY_LAND, L_SPATIAL_CLUSTER, L_TERMINAL_CREW,
@@ -98,7 +102,8 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE,
               L_INVENTORY_CONTROL, L_MISSION_STICK, L_DAY_CASH_DP,
-              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE, L_MILK_INVENTORY_HOLD)
+              L_SUPPLY_INTERVAL, L_ASSIGNMENT_CACHE, L_MILK_INVENTORY_HOLD,
+              L_DEAD_STOCK_SELL)
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
@@ -137,6 +142,7 @@ DEFAULTS = {
     L_SUPPLY_INTERVAL: False,
     L_ASSIGNMENT_CACHE: False,
     L_MILK_INVENTORY_HOLD: False,
+    L_DEAD_STOCK_SELL: False,
 }
 
 DEFAULT_ROUTING_MODE = "hungarian"
@@ -471,6 +477,9 @@ PARAM_DEFAULTS = {
         "min_day": 9,
         "glut_margin": 67,
         "inventory_i0": 10000,
+    },
+    L_DEAD_STOCK_SELL: {
+        "min_quote": 1,
     },
 }
 
