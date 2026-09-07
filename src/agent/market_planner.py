@@ -33,6 +33,7 @@ from src.agent.ledger.core import check_shed_inequality
 from src.agent.ledger.absorption import daily_absorption
 from src.agent.strategy import is_enabled as strategy_is_enabled, params as strategy_params
 from src.agent import strategy as _strategy
+from src.agent.planner_day import milk_inventory_hold_state
 
 # Hire pricing comes from constants.hire_cost (HIRE-FIB-001). This module used to
 # carry its OWN 11-entry copy of the fib table; when HANDS_PER_DAY was raised to
@@ -48,6 +49,15 @@ from src.agent import strategy as _strategy
 HIRE_ORDERS_PER_TURN = 5
 # Last hour at which hiring is still worth the wage (hands are wiped nightly).
 HIRE_LAST_HOUR = 5
+
+
+def _milk_inventory_hold_blocks_sell(state, item, liquidate):
+    if item != "MILK" or liquidate:
+        return False
+    try:
+        return bool(milk_inventory_hold_state(state).get("triggered"))
+    except Exception:
+        return False
 
 # A crop dies after 2 consecutive unwatered days (kaggriculture.py:770), so the
 # sustained farm size is bounded by how many tiles the actors can water: each
@@ -654,6 +664,8 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
             q = max(0, q - fert_reserve)
         if q <= 0:
             continue
+        if _milk_inventory_hold_blocks_sell(state, item, liquidate):
+            continue
         # Price gate: market inventory only recovers via slow town consumption,
         # so a glutted product stays glutted. Holding is strictly better than
         # selling into the floor -- STRAWBERRY/MILK/WOOL reach PRICE_FLOOR (1)
@@ -689,6 +701,10 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
                     q = max(0, q - feed_reserve)
                 if item == "FERTILIZER" and not liquidate:
                     q = max(0, q - fert_reserve)
+                if q <= 0:
+                    continue
+                if _milk_inventory_hold_blocks_sell(state, item, liquidate):
+                    continue
                 if q > 0:
                     orders.append(["SELL", item, q])
 

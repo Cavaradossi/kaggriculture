@@ -652,6 +652,75 @@ def _animal_roi_guard_targets(state, animal_targets, animal_target):
     return animal_targets, animal_target
 
 
+def _public_market_inventory(state, product):
+    market = getattr(state, "market", None) or {}
+    if not isinstance(market, dict):
+        return 0.0
+    inventory = market.get("inventory") or {}
+    if not isinstance(inventory, dict):
+        return 0.0
+    try:
+        return float(inventory.get(product, 0) or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def milk_inventory_hold_state(state):
+    """Public MILK glut switch. Safe no-op when the layer is OFF."""
+    enabled = _strategy.is_enabled(_strategy.L_MILK_INVENTORY_HOLD)
+    params = _strategy.params(_strategy.L_MILK_INVENTORY_HOLD)
+    try:
+        min_day = int(params.get("min_day", 9))
+    except (TypeError, ValueError):
+        min_day = 9
+    try:
+        glut_margin = int(params.get("glut_margin", 67))
+    except (TypeError, ValueError):
+        glut_margin = 67
+    try:
+        inventory_i0 = int(params.get("inventory_i0", 10000))
+    except (TypeError, ValueError):
+        inventory_i0 = 10000
+    threshold = inventory_i0 + glut_margin
+    milk = _public_market_inventory(state, "MILK")
+    try:
+        day = int(getattr(state, "day", 0) or 0)
+    except (TypeError, ValueError):
+        day = 0
+    triggered = bool(enabled and day >= min_day and milk >= threshold)
+    return {
+        "enabled": enabled,
+        "triggered": triggered,
+        "min_day": min_day,
+        "threshold": threshold,
+        "milk_inventory": milk,
+    }
+
+
+def _occupied_species_count(state, species):
+    count = 0
+    try:
+        structures = state.occupied_animal_structures()
+    except Exception:
+        return 0
+    for _x, _y, tile in structures:
+        if isinstance(tile, dict) and tile.get("animal") == species:
+            count += 1
+    return count
+
+
+def _apply_milk_inventory_hold(state, animal_targets, animal_target):
+    hold = milk_inventory_hold_state(state)
+    if not hold["triggered"]:
+        return animal_targets, animal_target, hold
+    cows = _occupied_species_count(state, "COW")
+    if animal_targets:
+        adjusted = dict(animal_targets)
+        adjusted["COW"] = cows
+        return adjusted, sum(int(value) for value in adjusted.values()), hold
+    return animal_targets, animal_target, hold
+
+
 def _apply_market_commitment_guard(state, plant_caps):
     if not _strategy.is_enabled(_strategy.L_MARKET_COMMITMENT_GUARD):
         return plant_caps, False
@@ -1628,6 +1697,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         state, animal_targets, animal_target
     )
     animal_target = _capital_payback_animal_target(state, animal_target)
+    animal_targets, animal_target, milk_hold = _apply_milk_inventory_hold(
+        state, animal_targets, animal_target
+    )
     pressure_exec_macro = _pressure_exec_macro_state(state)
     if pressure_exec_macro and pressure_exec_macro["triggered"]:
         crop = pressure_exec_macro["product"]
@@ -1724,6 +1796,9 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         "herd_feed_oracle_state": herd_feed_oracle_state,
         "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),
         "animal_roi_guard": _strategy.is_enabled(_strategy.L_ANIMAL_ROI_GUARD),
+        "milk_inventory_hold": milk_hold["enabled"],
+        "milk_inventory_hold_triggered": milk_hold["triggered"],
+        "milk_inventory_hold_state": milk_hold,
     }
     if _strategy.is_enabled(_strategy.L_PHASE_POLICY):
         phase_cfg = _strategy.params(_strategy.L_PHASE_POLICY)

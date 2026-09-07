@@ -135,7 +135,7 @@ src/agent/
   e6_consumer.py            # 归档 L3：磁盘保留；planner_day / market_planner 不再 import
   market_impact.py          # 归档 L2：磁盘保留；market_planner 不再 import
   meta_controller.py        # 归档 L4：磁盘保留；planner_day 不再 import
-  strategy.py               # 读取 params/strategy.json 的 L2/L3/L4/terminal_sweep/phase_policy/macro_mix/deadline_sched/market_priority/market_commitment_guard/supply_aware_macro/pressure_exec_macro/option_consumer/option_consumer_v2(归档cooldown repair lane)/intraday_buy_land/herd_feed_oracle/backlog_crew 开关（D-track 接管新增）
+  strategy.py               # 读取 params/strategy.json 的 L2/L3/L4/terminal_sweep/phase_policy/macro_mix/deadline_sched/market_priority/market_commitment_guard/supply_aware_macro/pressure_exec_macro/option_consumer/option_consumer_v2(归档cooldown repair lane)/intraday_buy_land/milk_inventory_hold/herd_feed_oracle/backlog_crew 开关（D-track 接管新增）
   budget.py                  # 读 params/budget.json (profiling 冻结)
   degrade.py                 # 降级阶梯控制器（第 0 层，理由见下）
   build_id.py                # BUILD_ID 组装；随包发布，恒用源码树内容哈希（§8）
@@ -154,6 +154,7 @@ tools/                       # 均不随包发布
   evaluate_e4.py             # E4 统一时间线结果
   evaluate_e5.py             # E5 reactive land cap A/B
   land2_timing_cvar10_gate.py # CARD-LAND2-TIMING-CONFIRM paired train/validation/holdout gate (CVaR10 promotion metric)
+  milk_inventory_hold_gate.py # CARD-MILK-INVENTORY-HOLD paired train/validation/holdout gate (CVaR10 promotion metric)
   evaluate_e6.py             # E6 threshold/shift 开关消融
   evaluate_routing_live.py   # 真实任务 routing reward A/B
   top_tier_diagnostics.py    # P1 top-tier replay forecast labels（day0-15 supply/cash/land/reachability）

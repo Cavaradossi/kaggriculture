@@ -35,7 +35,8 @@
     "mission_stick": false,
     "day_cash_dp": false,
     "supply_interval": false,
-    "assignment_cache": false
+    "assignment_cache": false,
+    "milk_inventory_hold": false
   },
   "params": {
     "market_impact": {
@@ -283,6 +284,11 @@
       "dump_threshold": 6,
       "hold_cap": 0,
       "products": ["MELON", "STRAWBERRY"]
+    },
+    "milk_inventory_hold": {
+      "min_day": 9,
+      "glut_margin": 67,
+      "inventory_i0": 10000
     }
   },
   "_note": "Research layers default OFF unless explicitly promoted. Production enables staged_cap2, terminal_sweep, and intradaily buy-land after the hire packet; opening_book is OFF. Archived research layers stay in this file but are not the hot-path strategy language. Paired promotion uses Wilson plus CVaR10; raw min is diagnostic. Overlapping params keys must equal strategy.py PARAM_DEFAULTS. See AGENTS.md / BLUEPRINT §3."
