@@ -1,0 +1,2952 @@
+{
+  "candidate": {
+    "cvar10": 45254.46153846154,
+    "mean_reward": 86837.3671875,
+    "milk_sells_before_liquidation": 1968,
+    "min_reward": 25377.0,
+    "statuses": {
+      "DONE": 128
+    }
+  },
+  "card": "CARD-MILK-INVENTORY-HOLD",
+  "control": {
+    "cvar10": 52707.46153846154,
+    "mean_reward": 88181.125,
+    "milk_sells_before_liquidation": 2103,
+    "min_reward": 31504.0,
+    "statuses": {
+      "DONE": 128
+    }
+  },
+  "decision": "DECIDED_REJECT",
+  "diagnostics": {
+    "candidate_first_day9_milk_inventory": [
+      9955,
+      9955,
+      9973,
+      9973,
+      9973,
+      9973,
+      9937,
+      9937,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9955,
+      9955,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9973,
+      9973,
+      9955,
+      9955,
+      9973,
+      9973,
+      9991,
+      9991,
+      9937,
+      9937,
+      9991,
+      9991,
+      9991,
+      9991,
+      9955,
+      9955,
+      9955,
+      9955,
+      9973,
+      9973,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9973,
+      9973,
+      9991,
+      9991,
+      9991,
+      9991,
+      9973,
+      9973,
+      9973,
+      9973,
+      9955,
+      9955,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9955,
+      9955,
+      9955,
+      9955,
+      9973,
+      9973,
+      9955,
+      9955,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9937,
+      9937,
+      9991,
+      9991,
+      9937,
+      9937,
+      9973,
+      9973,
+      9955,
+      9955,
+      9991,
+      9991,
+      9973,
+      9973,
+      9973,
+      9973,
+      9991,
+      9991,
+      9973,
+      9973,
+      9937,
+      9937,
+      9955,
+      9955,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9955,
+      9955,
+      9973,
+      9973,
+      9937,
+      9937,
+      9955,
+      9955
+    ],
+    "control_first_day9_milk_inventory": [
+      9955,
+      9955,
+      9973,
+      9973,
+      9973,
+      9973,
+      9937,
+      9937,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9955,
+      9955,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9973,
+      9973,
+      9955,
+      9955,
+      9973,
+      9973,
+      9991,
+      9991,
+      9937,
+      9937,
+      9991,
+      9991,
+      9991,
+      9991,
+      9955,
+      9955,
+      9955,
+      9955,
+      9973,
+      9973,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9973,
+      9973,
+      9991,
+      9991,
+      9991,
+      9991,
+      9973,
+      9973,
+      9973,
+      9973,
+      9955,
+      9955,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9955,
+      9955,
+      9955,
+      9955,
+      9973,
+      9973,
+      9955,
+      9955,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9937,
+      9937,
+      9991,
+      9991,
+      9937,
+      9937,
+      9973,
+      9973,
+      9955,
+      9955,
+      9991,
+      9991,
+      9973,
+      9973,
+      9973,
+      9973,
+      9991,
+      9991,
+      9973,
+      9973,
+      9937,
+      9937,
+      9955,
+      9955,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9991,
+      9955,
+      9955,
+      9973,
+      9973,
+      9937,
+      9937,
+      9955,
+      9955
+    ]
+  },
+  "gate": {
+    "holdout": "same gate, read once only after validation passes",
+    "raw_minimum": "diagnostic_only",
+    "train": "Wilson low > 0.5; mean and CVaR10 must be non-regressing vs control; 0 crash/illegal/non-DONE.",
+    "validation": "same gate, read once only after train passes"
+  },
+  "paired": {
+    "candidate_cvar10": 45254.46153846154,
+    "candidate_mean_reward": 86837.3671875,
+    "candidate_min_reward": 25377.0,
+    "candidate_statuses": {
+      "DONE": 128
+    },
+    "ci_high": 0.5515350759312604,
+    "ci_low": 0.31580295854905843,
+    "clusters": {
+      "ci_high": 0.5515350759312604,
+      "ci_low": 0.31580295854905843,
+      "draws": 45,
+      "losses": 14,
+      "n": 64,
+      "paired_score": 0.4296875,
+      "rows": [
+        {
+          "cluster": 1400,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1401,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1402,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1403,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1404,
+          "games": 2,
+          "margin_sum": -11341.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1405,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1406,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1407,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1408,
+          "games": 2,
+          "margin_sum": 3491.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1409,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1410,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1411,
+          "games": 2,
+          "margin_sum": 56.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1412,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1413,
+          "games": 2,
+          "margin_sum": -8106.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1414,
+          "games": 2,
+          "margin_sum": -4782.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1415,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1416,
+          "games": 2,
+          "margin_sum": -518.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1417,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1418,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1419,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1420,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1421,
+          "games": 2,
+          "margin_sum": -26234.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1422,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1423,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1424,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1425,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1426,
+          "games": 2,
+          "margin_sum": -39837.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1427,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1428,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1429,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1430,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1431,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1432,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1433,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1434,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1435,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1436,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1437,
+          "games": 2,
+          "margin_sum": 2302.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1438,
+          "games": 2,
+          "margin_sum": -919.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1439,
+          "games": 2,
+          "margin_sum": -21399.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1440,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1441,
+          "games": 2,
+          "margin_sum": -3791.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1442,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1443,
+          "games": 2,
+          "margin_sum": -2606.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1444,
+          "games": 2,
+          "margin_sum": -6902.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1445,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1446,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1447,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1448,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1449,
+          "games": 2,
+          "margin_sum": -971.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1450,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1451,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1452,
+          "games": 2,
+          "margin_sum": -26078.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1453,
+          "games": 2,
+          "margin_sum": 5683.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1454,
+          "games": 2,
+          "margin_sum": 678.0,
+          "outcome": 1.0
+        },
+        {
+          "cluster": 1455,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1456,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1457,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1458,
+          "games": 2,
+          "margin_sum": -30727.0,
+          "outcome": 0.0
+        },
+        {
+          "cluster": 1459,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1460,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1461,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1462,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        },
+        {
+          "cluster": 1463,
+          "games": 2,
+          "margin_sum": 0.0,
+          "outcome": 0.5
+        }
+      ],
+      "wins": 5
+    },
+    "control_cvar10": 52707.46153846154,
+    "control_mean_reward": 88181.125,
+    "control_min_reward": 31504.0,
+    "control_statuses": {
+      "DONE": 128
+    },
+    "draws": 45,
+    "games": 128,
+    "losses": 14,
+    "non_done_count": 0,
+    "paired_score": 0.4296875,
+    "wins": 5
+  },
+  "rows": [
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 95076.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 87241.0,
+      "control_status": "DONE",
+      "seed": 1400,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 87241.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 95076.0,
+      "control_status": "DONE",
+      "seed": 1400,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 61107.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 61107.0,
+      "control_status": "DONE",
+      "seed": 1401,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 61107.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 61107.0,
+      "control_status": "DONE",
+      "seed": 1401,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 85961.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 85961.0,
+      "control_status": "DONE",
+      "seed": 1402,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 85961.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 85961.0,
+      "control_status": "DONE",
+      "seed": 1402,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 103288.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 103288.0,
+      "control_status": "DONE",
+      "seed": 1403,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 103288.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 103288.0,
+      "control_status": "DONE",
+      "seed": 1403,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 14
+      },
+      "candidate_reward": 67147.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 65335.0,
+      "control_status": "DONE",
+      "seed": 1404,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 13
+      },
+      "candidate_reward": 62247.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 75400.0,
+      "control_status": "DONE",
+      "seed": 1404,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 87204.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 91510.0,
+      "control_status": "DONE",
+      "seed": 1405,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 91510.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 87204.0,
+      "control_status": "DONE",
+      "seed": 1405,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 101179.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 98439.0,
+      "control_status": "DONE",
+      "seed": 1406,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 98439.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 101179.0,
+      "control_status": "DONE",
+      "seed": 1406,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 106466.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 98491.0,
+      "control_status": "DONE",
+      "seed": 1407,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 98491.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 106466.0,
+      "control_status": "DONE",
+      "seed": 1407,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 14
+      },
+      "candidate_reward": 71628.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 69305.0,
+      "control_status": "DONE",
+      "seed": 1408,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 14
+      },
+      "candidate_reward": 70358.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 69190.0,
+      "control_status": "DONE",
+      "seed": 1408,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 113013.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 109086.0,
+      "control_status": "DONE",
+      "seed": 1409,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 109086.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 113013.0,
+      "control_status": "DONE",
+      "seed": 1409,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 103503.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 15
+      },
+      "control_reward": 96207.0,
+      "control_status": "DONE",
+      "seed": 1410,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 15
+      },
+      "candidate_reward": 96207.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 103503.0,
+      "control_status": "DONE",
+      "seed": 1410,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 58672.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 55076.0,
+      "control_status": "DONE",
+      "seed": 1411,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 55108.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 58648.0,
+      "control_status": "DONE",
+      "seed": 1411,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 84511.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 83308.0,
+      "control_status": "DONE",
+      "seed": 1412,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 83308.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 84511.0,
+      "control_status": "DONE",
+      "seed": 1412,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 13
+      },
+      "candidate_reward": 73823.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 78507.0,
+      "control_status": "DONE",
+      "seed": 1413,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 15
+      },
+      "candidate_reward": 76991.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 80413.0,
+      "control_status": "DONE",
+      "seed": 1413,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 10
+      },
+      "candidate_reward": 69978.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 14
+      },
+      "control_reward": 70788.0,
+      "control_status": "DONE",
+      "seed": 1414,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 10
+      },
+      "candidate_reward": 72236.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 15
+      },
+      "control_reward": 76208.0,
+      "control_status": "DONE",
+      "seed": 1414,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 118366.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 118351.0,
+      "control_status": "DONE",
+      "seed": 1415,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 118351.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 118366.0,
+      "control_status": "DONE",
+      "seed": 1415,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 11
+      },
+      "candidate_reward": 59034.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 60686.0,
+      "control_status": "DONE",
+      "seed": 1416,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 11
+      },
+      "candidate_reward": 60575.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 59441.0,
+      "control_status": "DONE",
+      "seed": 1416,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 124357.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 128964.0,
+      "control_status": "DONE",
+      "seed": 1417,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 128964.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 124357.0,
+      "control_status": "DONE",
+      "seed": 1417,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 98146.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 96238.0,
+      "control_status": "DONE",
+      "seed": 1418,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 96238.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 98146.0,
+      "control_status": "DONE",
+      "seed": 1418,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 82244.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 82768.0,
+      "control_status": "DONE",
+      "seed": 1419,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 82768.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 82244.0,
+      "control_status": "DONE",
+      "seed": 1419,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 85138.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 85138.0,
+      "control_status": "DONE",
+      "seed": 1420,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 85138.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 85138.0,
+      "control_status": "DONE",
+      "seed": 1420,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 7
+      },
+      "candidate_reward": 36527.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 13
+      },
+      "control_reward": 49644.0,
+      "control_status": "DONE",
+      "seed": 1421,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 7
+      },
+      "candidate_reward": 36527.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 13
+      },
+      "control_reward": 49644.0,
+      "control_status": "DONE",
+      "seed": 1421,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 94943.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 94943.0,
+      "control_status": "DONE",
+      "seed": 1422,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 94943.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 94943.0,
+      "control_status": "DONE",
+      "seed": 1422,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 77831.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 74163.0,
+      "control_status": "DONE",
+      "seed": 1423,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 74163.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 77831.0,
+      "control_status": "DONE",
+      "seed": 1423,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 92061.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 92061.0,
+      "control_status": "DONE",
+      "seed": 1424,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 92061.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 92061.0,
+      "control_status": "DONE",
+      "seed": 1424,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 56557.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 54408.0,
+      "control_status": "DONE",
+      "seed": 1425,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 54408.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 56557.0,
+      "control_status": "DONE",
+      "seed": 1425,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 7
+      },
+      "candidate_reward": 51604.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 15
+      },
+      "control_reward": 68994.0,
+      "control_status": "DONE",
+      "seed": 1426,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 7
+      },
+      "candidate_reward": 48915.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 15
+      },
+      "control_reward": 71362.0,
+      "control_status": "DONE",
+      "seed": 1426,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 101005.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 101005.0,
+      "control_status": "DONE",
+      "seed": 1427,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 101005.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 101005.0,
+      "control_status": "DONE",
+      "seed": 1427,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 114334.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 119079.0,
+      "control_status": "DONE",
+      "seed": 1428,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 119079.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 114334.0,
+      "control_status": "DONE",
+      "seed": 1428,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 114346.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 114470.0,
+      "control_status": "DONE",
+      "seed": 1429,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 114470.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 114346.0,
+      "control_status": "DONE",
+      "seed": 1429,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 106626.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 112531.0,
+      "control_status": "DONE",
+      "seed": 1430,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 112531.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 106626.0,
+      "control_status": "DONE",
+      "seed": 1430,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 102188.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 108034.0,
+      "control_status": "DONE",
+      "seed": 1431,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 108034.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 102188.0,
+      "control_status": "DONE",
+      "seed": 1431,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 114927.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 114927.0,
+      "control_status": "DONE",
+      "seed": 1432,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 114927.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 114927.0,
+      "control_status": "DONE",
+      "seed": 1432,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 89786.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 99852.0,
+      "control_status": "DONE",
+      "seed": 1433,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 99852.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 89786.0,
+      "control_status": "DONE",
+      "seed": 1433,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 109016.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 109016.0,
+      "control_status": "DONE",
+      "seed": 1434,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 109016.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 109016.0,
+      "control_status": "DONE",
+      "seed": 1434,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 116554.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 113786.0,
+      "control_status": "DONE",
+      "seed": 1435,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 113786.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 116554.0,
+      "control_status": "DONE",
+      "seed": 1435,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 108974.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 108557.0,
+      "control_status": "DONE",
+      "seed": 1436,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 108557.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 108974.0,
+      "control_status": "DONE",
+      "seed": 1436,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 78401.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 77250.0,
+      "control_status": "DONE",
+      "seed": 1437,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 78401.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 77250.0,
+      "control_status": "DONE",
+      "seed": 1437,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 72496.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 74555.0,
+      "control_status": "DONE",
+      "seed": 1438,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 75279.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 74139.0,
+      "control_status": "DONE",
+      "seed": 1438,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 9
+      },
+      "candidate_reward": 25748.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 15
+      },
+      "control_reward": 31504.0,
+      "control_status": "DONE",
+      "seed": 1439,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 7
+      },
+      "candidate_reward": 25377.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 15
+      },
+      "control_reward": 41020.0,
+      "control_status": "DONE",
+      "seed": 1439,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 79761.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 91368.0,
+      "control_status": "DONE",
+      "seed": 1440,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 91368.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 79761.0,
+      "control_status": "DONE",
+      "seed": 1440,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 10
+      },
+      "candidate_reward": 91069.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 14
+      },
+      "control_reward": 85299.0,
+      "control_status": "DONE",
+      "seed": 1441,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 9
+      },
+      "candidate_reward": 82354.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 15
+      },
+      "control_reward": 91915.0,
+      "control_status": "DONE",
+      "seed": 1441,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 118478.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 117874.0,
+      "control_status": "DONE",
+      "seed": 1442,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 117874.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 118478.0,
+      "control_status": "DONE",
+      "seed": 1442,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 12
+      },
+      "candidate_reward": 67563.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 68866.0,
+      "control_status": "DONE",
+      "seed": 1443,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 12
+      },
+      "candidate_reward": 67563.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 68866.0,
+      "control_status": "DONE",
+      "seed": 1443,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 51540.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 54987.0,
+      "control_status": "DONE",
+      "seed": 1444,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 51536.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 54991.0,
+      "control_status": "DONE",
+      "seed": 1444,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 76431.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 81121.0,
+      "control_status": "DONE",
+      "seed": 1445,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 81121.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 76431.0,
+      "control_status": "DONE",
+      "seed": 1445,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 84829.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 83181.0,
+      "control_status": "DONE",
+      "seed": 1446,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 83181.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 84829.0,
+      "control_status": "DONE",
+      "seed": 1446,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 107793.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 108796.0,
+      "control_status": "DONE",
+      "seed": 1447,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 108796.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 107793.0,
+      "control_status": "DONE",
+      "seed": 1447,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 86615.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 86105.0,
+      "control_status": "DONE",
+      "seed": 1448,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 86105.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 86615.0,
+      "control_status": "DONE",
+      "seed": 1448,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 76891.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 78421.0,
+      "control_status": "DONE",
+      "seed": 1449,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 78161.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 77602.0,
+      "control_status": "DONE",
+      "seed": 1449,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 102542.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 19
+      },
+      "control_reward": 115206.0,
+      "control_status": "DONE",
+      "seed": 1450,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 19
+      },
+      "candidate_reward": 115206.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 102542.0,
+      "control_status": "DONE",
+      "seed": 1450,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 75292.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 69487.0,
+      "control_status": "DONE",
+      "seed": 1451,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 69487.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 75292.0,
+      "control_status": "DONE",
+      "seed": 1451,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 10
+      },
+      "candidate_reward": 48599.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 58591.0,
+      "control_status": "DONE",
+      "seed": 1452,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 9
+      },
+      "candidate_reward": 45862.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 61948.0,
+      "control_status": "DONE",
+      "seed": 1452,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 14
+      },
+      "candidate_reward": 88468.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 89860.0,
+      "control_status": "DONE",
+      "seed": 1453,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 13
+      },
+      "candidate_reward": 94115.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 87040.0,
+      "control_status": "DONE",
+      "seed": 1453,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 68111.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 67772.0,
+      "control_status": "DONE",
+      "seed": 1454,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 68111.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 67772.0,
+      "control_status": "DONE",
+      "seed": 1454,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 100782.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 100782.0,
+      "control_status": "DONE",
+      "seed": 1455,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 100782.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 100782.0,
+      "control_status": "DONE",
+      "seed": 1455,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 13
+      },
+      "candidate_reward": 77151.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 15
+      },
+      "control_reward": 91958.0,
+      "control_status": "DONE",
+      "seed": 1456,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 15
+      },
+      "candidate_reward": 91958.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 13
+      },
+      "control_reward": 77151.0,
+      "control_status": "DONE",
+      "seed": 1456,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 99123.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 96726.0,
+      "control_status": "DONE",
+      "seed": 1457,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 96726.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 99123.0,
+      "control_status": "DONE",
+      "seed": 1457,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 6
+      },
+      "candidate_reward": 65173.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 84777.0,
+      "control_status": "DONE",
+      "seed": 1458,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 7
+      },
+      "candidate_reward": 71535.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 82658.0,
+      "control_status": "DONE",
+      "seed": 1458,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 105991.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 105991.0,
+      "control_status": "DONE",
+      "seed": 1459,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "candidate_reward": 105991.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9991,
+        "milk_sells_before_liquidation": 16
+      },
+      "control_reward": 105991.0,
+      "control_status": "DONE",
+      "seed": 1459,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 99480.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 99708.0,
+      "control_status": "DONE",
+      "seed": 1460,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 99708.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 99480.0,
+      "control_status": "DONE",
+      "seed": 1460,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 89420.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "control_reward": 90503.0,
+      "control_status": "DONE",
+      "seed": 1461,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 18
+      },
+      "candidate_reward": 90503.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9973,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 89420.0,
+      "control_status": "DONE",
+      "seed": 1461,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 95249.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 95441.0,
+      "control_status": "DONE",
+      "seed": 1462,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 95441.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9937,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 95249.0,
+      "control_status": "DONE",
+      "seed": 1462,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": true,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 73320.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 73320.0,
+      "control_status": "DONE",
+      "seed": 1463,
+      "status": "DONE"
+    },
+    {
+      "candidate_first": false,
+      "candidate_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "candidate_reward": 73320.0,
+      "candidate_status": "DONE",
+      "control_metrics": {
+        "first_day9_milk_inventory": 9955,
+        "milk_sells_before_liquidation": 17
+      },
+      "control_reward": 73320.0,
+      "control_status": "DONE",
+      "seed": 1463,
+      "status": "DONE"
+    }
+  ],
+  "seeds": [
+    1400,
+    1401,
+    1402,
+    1403,
+    1404,
+    1405,
+    1406,
+    1407,
+    1408,
+    1409,
+    1410,
+    1411,
+    1412,
+    1413,
+    1414,
+    1415,
+    1416,
+    1417,
+    1418,
+    1419,
+    1420,
+    1421,
+    1422,
+    1423,
+    1424,
+    1425,
+    1426,
+    1427,
+    1428,
+    1429,
+    1430,
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436,
+    1437,
+    1438,
+    1439,
+    1440,
+    1441,
+    1442,
+    1443,
+    1444,
+    1445,
+    1446,
+    1447,
+    1448,
+    1449,
+    1450,
+    1451,
+    1452,
+    1453,
+    1454,
+    1455,
+    1456,
+    1457,
+    1458,
+    1459,
+    1460,
+    1461,
+    1462,
+    1463
+  ],
+  "split": "train"
+}

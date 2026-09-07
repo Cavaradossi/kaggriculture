@@ -1,0 +1,53 @@
+{
+  "card": "CARD-MILK-INVENTORY-HOLD",
+  "decision": "DECIDED_REJECT",
+  "holdout": {
+    "reason": "train DECIDED_REJECT",
+    "status": "UNREAD"
+  },
+  "reason": "train gate failed; validation and holdout unread; no retune",
+  "split": "all",
+  "train": {
+    "artifact_path": "src/agent/experiments/results/milk_inventory_hold/train.json",
+    "artifact_sha256": "5f3525bea192d7529cb12e353a5bd2be7f3705f534a3f81af8b49ebc5f046587",
+    "candidate": {
+      "cvar10": 45254.46153846154,
+      "mean_reward": 86837.3671875,
+      "milk_sells_before_liquidation": 1968,
+      "min_reward": 25377.0,
+      "statuses": {
+        "DONE": 128
+      }
+    },
+    "control": {
+      "cvar10": 52707.46153846154,
+      "mean_reward": 88181.125,
+      "milk_sells_before_liquidation": 2103,
+      "min_reward": 31504.0,
+      "statuses": {
+        "DONE": 128
+      }
+    },
+    "decision": "DECIDED_REJECT",
+    "paired": {
+      "candidate_cvar10": 45254.46153846154,
+      "candidate_mean_reward": 86837.3671875,
+      "candidate_min_reward": 25377.0,
+      "ci_high": 0.5515350759312604,
+      "ci_low": 0.31580295854905843,
+      "control_cvar10": 52707.46153846154,
+      "control_mean_reward": 88181.125,
+      "control_min_reward": 31504.0,
+      "draws": 45,
+      "games": 128,
+      "losses": 14,
+      "non_done_count": 0,
+      "paired_score": 0.4296875,
+      "wins": 5
+    }
+  },
+  "validation": {
+    "reason": "train DECIDED_REJECT",
+    "status": "UNREAD"
+  }
+}

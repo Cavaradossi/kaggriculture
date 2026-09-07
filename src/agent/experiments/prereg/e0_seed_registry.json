@@ -71,8 +71,8 @@
       "train": {"lo": 1400, "hi": 1463},
       "validation": {"lo": 1464, "hi": 1527, "unread_until_train_pass": true},
       "holdout": {"lo": 1528, "hi": 1591, "sealed": true},
-      "status": "PLAN_READY",
-      "note": "Consumed when CARD-MILK-INVENTORY-HOLD started. Do not reuse 1400-1591 after reject."
+      "status": "DECIDED_REJECT",
+      "note": "Train failed; do not reuse any seed in 1400-1591. Validation and holdout unread."
     }
   },
   "reserved_future_blocks": {

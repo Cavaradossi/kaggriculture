@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-09-07 CARD-MILK-INVENTORY-HOLD train rejected
+
+- Branch: `exp/win/milk-inventory-hold`; control commit `cfb9537`; unique change `milk_inventory_hold` (glut_margin 67 frozen).
+- Train seeds `1400–1463`: 5W/45D/14L, Wilson low 0.316, candidate mean 86837 vs control 88181, CVaR10 45254 vs 52707, 0 crash. Validation and holdout unread.
+- Decision: `DECIDED_REJECT`. Production flag stays false. Do not retune. Next OSS knife is `dead_stock_sell` on a new branch with seeds `1600–1791`.
+- Evidence: `src/agent/experiments/results/milk_inventory_hold/`.
+
 ## 2026-09-05 LAND2-TIMING-CVAR10-CONFIRM
 
 - **范围**：从 `origin/main` 新建 `exp/win/land2-timing-cvar10-confirm`，只移植共同活体动物计数修复与 `intraday_buy_land` 候选开关；旧 factorial 760–823 只作为 pilot 诊断，不再当作正式证据。`train` / `validation` / `holdout` 分别为 `1200–1263`、`1264–1327`、`1328–1391`。

@@ -6,7 +6,7 @@
 
 状态口径：**2026-09-07**（CLI submissions `2026-09-07T02:19Z`）。公开榜数值均为带时间的动态快照，不能冒充当前排名或跨时间策略消融。线上 replay 已观察 `module_version=1.32.7`；`ENGINE-1.32.7-MILESTONE-001` 已通过完整 release set，作为当前 main 机制、账本、测试和环境合同的接管节点。
 
-**当前 `PLAN_READY`：`CARD-MILK-INVENTORY-HOLD`。** 对照为 `cfb9537` 雇工后再买地瘦热路径生产（`intraday_buy_land=true`，fingerprint **145512**）。失败后不调参、不读已封印 split，立刻在新分支上执行下一把 OSS 唯一变化。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。把雇工后再买地写入生产默认、以及指纹等价瘦热路径，是 work item，不是研究卡。
+**当前无 `PLAN_READY` 研究卡（本分支已停）。** `CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`（train 失败，validation/holdout 未读，未调参）。下一刀 `dead_stock_sell` 必须在新分支 `exp/win/dead-stock-sell`、种子 `1600–1791` 上启动。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。把雇工后再买地写入生产默认、以及指纹等价瘦热路径，是 work item，不是研究卡。
 
 **★ 对手池换血警报（2026-09-02 实测，引用外部对照前必读）**：`2026-08-13` 采集的 `top-live.json` 榜首（カワシギ 3244.4）20 天后只剩 **1669.2 / rank 1132**；**旧 top10 全部跌出新 top10，换血 100%**，旧 top10 平均 **−1,293 分**，榜首值 3244.4 → 2891.5。**成因未验证**（全局 BT 重估 / 这些队伍持续产生新对局 / 对手池变强，三者观测相同）——只陈述事实，不断言机制。证据：`replay_catalog/references/leaderboard-2026-09-02.json`。时效规则见 `REPLAY_GOVERNANCE.md §证据新鲜度` 与 `AGENTS.md §Time scope of external evidence`：**榜单与 top-tier 对照有效期 7 天，过期须标 `STALE:<n>d` 并说明结论中哪些部分不依赖它**。该快照在 2026-09-07 已 **`STALE:5d`**。引擎事实（定价公式、商店节奏、地价）**不随快照过期**，只随 pin 失效。
 
@@ -391,22 +391,21 @@ price(inv) = base ± amp * f(|inv − I0|)，I0 = 10000，amp = target * base / 
 
 一条 `exp/<os>/<topic>` 分支只能执行一张卡片。卡片内部可以有预注册的分阶段停止门，但卡片一旦 `DECIDED`，当前分支和目标执行必须停止；下一张卡只能经重新比较组合后在新分支启动。连续两张已决卡若均为 `FOUNDATION`/`DIAGNOSTIC`，不得自动把第三张非生产卡设为 `PLAN_READY`；下一步只能是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`，或明确请求组合/合成审批。非生产卡不得因某项离线门通过而自动接生产、进入 release gate 或上传。
 
-**当前 `PLAN_READY`：`CARD-MILK-INVENTORY-HOLD`（`PRODUCTION_CANDIDATE`）。** 研究卡只用于允许改行为的实验。把 `56027559` 的雇工后再买地写入生产默认、以及指纹等价瘦热路径，不走 `FOUNDATION`/`PLAN_READY` 模板。
+**当前无 `PLAN_READY` 卡。** 研究卡只用于允许改行为的实验。把 `56027559` 的雇工后再买地写入生产默认、以及指纹等价瘦热路径，不走 `FOUNDATION`/`PLAN_READY` 模板。下一 OSS 刀在新分支启动，不得在本分支续跑。
 
-**`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。`CARD-LAND2-TIMING-CONFIRM` 为 `DECIDED_ACCEPT` 且已上传 `56027559`，现写入生产默认。`CARD-SHIP-MAIN-PRODUCTION` 为 `DECIDED_ACCEPT`（`55931105`），仍在 latest-2。**
+**`CARD-MILK-INVENTORY-HOLD` 为 `DECIDED_REJECT`。`MARKET-TIMING-STAGE5-001` 为 `DECIDED_REJECT`。`CARD-LAND2-TIMING-CONFIRM` 为 `DECIDED_ACCEPT` 且已上传 `56027559`，现写入生产默认。`CARD-SHIP-MAIN-PRODUCTION` 为 `DECIDED_ACCEPT`（`55931105`），仍在 latest-2。**
 
 ### CARD-MILK-INVENTORY-HOLD Public milk inventory hold vs hire-then-land control
 
-- **状态**：`PLAN_READY`。分支 `exp/win/milk-inventory-hold`，base `cfb9537`。
+- **状态**：`DECIDED_REJECT`。分支 `exp/win/milk-inventory-hold`，base `cfb9537`。train `1400–1463`：5W/45D/14L，Wilson low `0.316`，candidate mean `86837` vs control `88181`，CVaR10 `45254` vs `52707`，0 crash。validation/holdout 未读。生产 JSON 保持 `milk_inventory_hold=false`。未调 `glut_margin`。
 - **class**：`PRODUCTION_CANDIDATE`
 - **submission_capable**：`yes`
-- **distance_to_upload**：train `1400–1463` → sealed validation `1464–1527` → sealed holdout `1528–1591` → EVAL-01 / release / package / `submission_guard` / 实时 latest-two；仅 holdout `STRICTLY_BETTER` 才上传。
+- **distance_to_upload**：`BLOCKED: card decided reject; next unique change is dead_stock_sell on a new branch with seeds 1600-1791`
 - **问题**：`MARKET-01`、`ECON-01`、`EVAL-01`
-- **假设**：`day >= 9` 且公开 `market.inventory["MILK"] >= 10000 + glut_margin`（冻结 `glut_margin=67`）时，把新牛承诺冻在当前已占牧场，并除 day-28 清算外不 `SELL MILK`，相对雇工后再买地对照提高 Wilson 下界与 CVaR10。
-- **唯一变化**：`milk_inventory_hold` 层。不复制 kernel 文件、720 步磁带或 Router 回合下标。作物、土地、Hungarian、雇工后再买地不变。
-- **预注册**：`src/agent/experiments/prereg/milk_inventory_hold.json`。生产 JSON 默认 `false`；OFF 指纹必须仍为 **145512**。看到 train 后不得改 `glut_margin`。
-- **门禁**：双座位 cluster；Wilson 95% 下界 `> 0.5`；candidate mean 与 CVaR10 均不低于对照；0 crash/illegal。raw min 只诊断。
-- **失败后续**：`DECIDED_REJECT` 后本分支停止；下一刀 `dead_stock_sell` / `exp/win/dead-stock-sell` / 种子 `1600–1791`，不从失败卡的 leftover 笔记挑假设。
+- **假设**：未得到 train 支持。公开 MILK 库存在 day 9 时多数局低于 10067，层经常不触发；触发时均值与 CVaR10 均低于雇工后再买地对照。
+- **唯一变化**：`milk_inventory_hold` 层。不复制 kernel 文件。
+- **证据**：`src/agent/experiments/prereg/milk_inventory_hold.json`、`src/agent/experiments/results/milk_inventory_hold/`。
+- **停止**：本分支停止。下一刀 `exp/win/dead-stock-sell`，种子 `1600–1791`。不得从本卡 leftover 笔记挑下一假设。
 
 Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开局（含胜局与自对弈标记）。禁止只存败局。解剖可以先看败局和高分层，但必须用胜局当对照。开环 replay 不是反事实价值。高分层统计只允许进入搜索剪枝/网格，不允许当作教师或 student 标签。
 
