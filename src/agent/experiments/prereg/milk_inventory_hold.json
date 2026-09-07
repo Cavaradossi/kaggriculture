@@ -1,0 +1,147 @@
+{
+  "id": "milk-inventory-hold-001",
+  "card": "CARD-MILK-INVENTORY-HOLD",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": "yes",
+  "distance_to_upload": [
+    "fresh paired train gate on seeds 1400-1463",
+    "single sealed validation adjudication on seeds 1464-1527",
+    "single sealed holdout gate on seeds 1528-1591",
+    "EVAL-01",
+    "release/package/submission_guard",
+    "current latest-two and submission-limits query via kaggle.exe inheriting user proxy"
+  ],
+  "hypothesis": "When day >= 9 and public market.inventory[MILK] is at least I0 10000 plus a frozen glut_margin of 67, freezing new COW commitments at currently occupied cow pastures and withholding SELL MILK except during day-28 liquidation will raise paired Wilson lower bound and CVaR10 versus the hire-then-land slim production control.",
+  "idea_source": "Rewritten public milk-inventory switch from inventoried high-score kernels. Mechanisms only; no notebook main.py, zlib tapes, Apex blobs, or Router turn indices 226/360/433.",
+  "baseline": {
+    "name": "hire-then-land slim production control",
+    "commit": "cfb9537",
+    "engine": "kaggle-environments==1.32.7",
+    "production_defaults": {
+      "staged_cap2": true,
+      "terminal_sweep": true,
+      "opening_book": false,
+      "intraday_buy_land": true,
+      "milk_inventory_hold": false,
+      "wheat_full_cap": 50,
+      "melon_early_cap": 15
+    },
+    "fingerprint_seed0_vs_pass": 145512.0
+  },
+  "candidate": {
+    "name": "milk_inventory_hold",
+    "layers": {
+      "milk_inventory_hold": true
+    },
+    "params_by_layer": {
+      "milk_inventory_hold": {
+        "min_day": 9,
+        "glut_margin": 67,
+        "inventory_i0": 10000
+      }
+    },
+    "unique_behavior_difference": "Only milk_inventory_hold is enabled. Hire-then-land, crop caps, Hungarian routing, yarn shop split, standing-on-weed DIG, skip-empty-shed SELL, and day-28 liquidation remain production defaults. glut_margin is frozen; do not retune after seeing train."
+  },
+  "inputs": {
+    "problem_map": [
+      "MARKET-01",
+      "ECON-01",
+      "EVAL-01"
+    ],
+    "mechanism_source": "open-source kernel milk-inventory decision rule, rewritten into planner_day.py and market_planner.py",
+    "engine_pin": "kaggle-environments==1.32.7",
+    "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+    "seed_scan": {
+      "status": "PASS",
+      "scanned_refs": "e0_seed_registry.json do_not_reuse and consumed_allocations",
+      "scanned_paths": [
+        "src/agent/experiments/prereg",
+        "src/agent/experiments/results",
+        "src/agent/experiments/prereg/e0_seed_registry.json"
+      ],
+      "requested_ranges": [
+        "1400-1463",
+        "1464-1527",
+        "1528-1591"
+      ],
+      "conflicts": []
+    }
+  },
+  "splits": {
+    "train": {
+      "lo": 1400,
+      "hi": 1463,
+      "n_clusters": 64,
+      "games_per_arm": 128,
+      "read_validation_if": "train STRICTLY_BETTER"
+    },
+    "validation": {
+      "lo": 1464,
+      "hi": 1527,
+      "n_clusters": 64,
+      "games_per_arm": 128,
+      "sealed_until": "train gate passes",
+      "read_exactly_once_if": "train STRICTLY_BETTER"
+    },
+    "holdout": {
+      "lo": 1528,
+      "hi": 1591,
+      "n_clusters": 64,
+      "games_per_arm": 128,
+      "sealed": true,
+      "read_exactly_once_if": "validation STRICTLY_BETTER"
+    }
+  },
+  "metrics": {
+    "primary": [
+      "seed-cluster paired W/D/L after summing both seat orientations",
+      "Wilson 95% lower bound",
+      "candidate mean final reward >= hire-then-land production control mean",
+      "candidate CVaR10(final reward) >= hire-then-land production control CVaR10(final reward)"
+    ],
+    "diagnostic": [
+      "raw minimum final reward",
+      "day-9 public MILK inventory",
+      "candidate SELL MILK count on day >= 9 before liquidation",
+      "candidate/control seed and seat alignment"
+    ],
+    "cvar10_definition": "Sort the mirrored game-row final rewards and average the worst ceil(10% of rows), with at least one row. CVaR10 is a promotion risk metric; raw minimum remains diagnostic and is not a standalone veto for this card."
+  },
+  "gate": {
+    "train": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean reward and CVaR10 are not below matched hire-then-land production control, all candidate and control statuses are DONE, and crash/illegal/non-DONE counts are zero.",
+    "validation": "Apply the identical gate exactly once to the sealed validation artifact after train passes.",
+    "holdout": "Apply the identical gate exactly once to the sealed holdout artifact after validation passes.",
+    "raw_minimum": "Report candidate and control raw minimum values and their delta, but do not use raw minimum as a separate promotion veto."
+  },
+  "design": {
+    "seat_pairing": "Every seed runs candidate-first and control-first. One seed cluster is one independent unit after summing both seat margins.",
+    "control_reuse": "Control is production with milk_inventory_hold false and intradaily_buy_land true. Control never receives candidate overrides.",
+    "parallel_execution": "Train is adjudicated first. Validation may be computed sealed but is not inspected until train passes. Holdout starts only after validation passes.",
+    "worker_default_windows": "min(max(1, cpu_count()-2), 8), with --workers allowed to lower it."
+  },
+  "boundaries": {
+    "observable": "Public market.inventory MILK versus I0 10000 plus glut_margin 67. Do not copy Router turn indices.",
+    "cows": "Freeze new COW commitments at occupied cow pastures. Do not request animal removals. Sheep, geese, crops, land, hire-then-land, and Hungarian stay production.",
+    "milk_sell": "Withhold SELL MILK while triggered except when day >= LIQUIDATE_FROM_DAY (28).",
+    "defaults": "Production strategy.json keeps milk_inventory_hold false. OFF path must remain fingerprint 145512 versus PASS on seed 0.",
+    "no_retune": "Do not change glut_margin, min_day, or inventory_i0 after seeing train, validation, or holdout."
+  },
+  "stop_rules": {
+    "train_failure": "Record DECIDED_REJECT, do not read validation or holdout, do not retune, do not rerun this card, do not upload, and immediately start the next queued unique change on a new branch with a fresh seed block.",
+    "validation_failure": "Record DECIDED_REJECT, do not read holdout, do not retune, do not rerun this card, do not upload, and immediately start the next queued unique change on a new branch.",
+    "holdout_failure": "Record DECIDED_REJECT, do not upload, and immediately start the next queued unique change on a new branch.",
+    "invalid_scope": "Copying kernel files, splicing 720-step tapes, enabling a second OSS knife on this branch, or retuning glut_margin after outcome runs invalidates the card."
+  },
+  "campaign_queue_on_reject": [
+    "exp/win/dead-stock-sell / dead_stock_sell / seeds 1600-1791",
+    "exp/win/ignored-action-weed-dig / ignored_action_weed_dig / seeds 1800-1991",
+    "exp/win/carrot-price-intent / carrot_price_intent / seeds 2000-2191"
+  ],
+  "deliverables": {
+    "spec": "src/agent/experiments/specs/milk_inventory_hold.json",
+    "gate_tool": "tools/milk_inventory_hold_gate.py",
+    "result": "src/agent/experiments/results/milk_inventory_hold/milk_inventory_hold.json"
+  },
+  "upload_policy": "Upload is authorized only if holdout is STRICTLY_BETTER. Then run the release set, submission_guard (challenger, fingerprint not 145512 and not 56027559), and kaggle.exe submit inheriting the user proxy. Never tools/kaggle_cli.py."
+}

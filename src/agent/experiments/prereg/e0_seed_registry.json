@@ -10,6 +10,7 @@
     "500-579",
     "760-855",
     "1200-1391",
+    "1400-1591",
     "260906000-260906095"
   ],
   "historical_reuse_audit": {
@@ -64,15 +65,38 @@
       "holdout": {"lo": 260906064, "hi": 260906095, "sealed_unread": true},
       "status": "DECIDED_REJECT",
       "note": "Screen failed; do not reuse any seed in 260906000-260906095."
+    },
+    "milk_inventory_hold": {
+      "card": "CARD-MILK-INVENTORY-HOLD",
+      "train": {"lo": 1400, "hi": 1463},
+      "validation": {"lo": 1464, "hi": 1527, "unread_until_train_pass": true},
+      "holdout": {"lo": 1528, "hi": 1591, "sealed": true},
+      "status": "PLAN_READY",
+      "note": "Consumed when CARD-MILK-INVENTORY-HOLD started. Do not reuse 1400-1591 after reject."
     }
   },
   "reserved_future_blocks": {
-    "next_behavior_bet": {
-      "train": {"lo": 1400, "hi": 1463},
-      "validation": {"lo": 1464, "hi": 1527, "unread_until_train_pass": true},
-      "holdout": {"lo": 1528, "hi": 1591, "sealed": true}
+    "oss_campaign_queue": {
+      "dead_stock_sell": {
+        "branch": "exp/win/dead-stock-sell",
+        "train": {"lo": 1600, "hi": 1663},
+        "validation": {"lo": 1664, "hi": 1727, "unread_until_train_pass": true},
+        "holdout": {"lo": 1728, "hi": 1791, "sealed": true}
+      },
+      "ignored_action_weed_dig": {
+        "branch": "exp/win/ignored-action-weed-dig",
+        "train": {"lo": 1800, "hi": 1863},
+        "validation": {"lo": 1864, "hi": 1927, "unread_until_train_pass": true},
+        "holdout": {"lo": 1928, "hi": 1991, "sealed": true}
+      },
+      "carrot_price_intent": {
+        "branch": "exp/win/carrot-price-intent",
+        "train": {"lo": 2000, "hi": 2063},
+        "validation": {"lo": 2064, "hi": 2127, "unread_until_train_pass": true},
+        "holdout": {"lo": 2128, "hi": 2191, "sealed": true}
+      }
     },
-    "reservation_status": "Unused. A future behavior-changing research card may consume this block after preregistration. Hygiene and fingerprint-identical slims do not consume seeds."
+    "reservation_status": "Reserved for remaining OSS unique-change cards. Consume a block only when that card starts on a new branch. Hygiene and fingerprint-identical slims do not consume seeds."
   },
   "e0_calibrate": [600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615],
   "e1_train": {"lo": 616, "hi": 647},

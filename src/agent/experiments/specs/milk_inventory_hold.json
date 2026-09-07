@@ -1,0 +1,39 @@
+{
+  "card": "CARD-MILK-INVENTORY-HOLD",
+  "engine": "kaggle-environments==1.32.7",
+  "candidate": {
+    "layers": {
+      "milk_inventory_hold": true
+    },
+    "params_by_layer": {
+      "milk_inventory_hold": {
+        "min_day": 9,
+        "glut_margin": 67,
+        "inventory_i0": 10000
+      }
+    }
+  },
+  "control": {
+    "layers": {
+      "milk_inventory_hold": false,
+      "intraday_buy_land": true
+    },
+    "params_by_layer": {}
+  },
+  "tail_metric": {
+    "name": "CVaR10",
+    "definition": "mean of the worst ceil(0.10*n) mirrored game-row final rewards, at least one row",
+    "raw_minimum": "diagnostic_only"
+  },
+  "splits": {
+    "train": [1400, 1463],
+    "validation": [1464, 1527],
+    "holdout": [1528, 1591]
+  },
+  "parallel": {
+    "train_first": true,
+    "validation_sealed_until_train_pass": true,
+    "holdout_precompute": false,
+    "default_workers": "min(max(1,cpu_count()-2),8)"
+  }
+}
