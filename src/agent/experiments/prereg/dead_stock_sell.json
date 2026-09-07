@@ -1,0 +1,103 @@
+{
+  "id": "dead-stock-sell-001",
+  "card": "CARD-DEAD-STOCK-SELL",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": "yes",
+  "distance_to_upload": [
+    "fresh paired train gate on seeds 1600-1663",
+    "single sealed validation adjudication on seeds 1664-1727",
+    "single sealed holdout gate on seeds 1728-1791",
+    "EVAL-01",
+    "release/package/submission_guard",
+    "current latest-two and submission-limits query via kaggle.exe inheriting user proxy"
+  ],
+  "hypothesis": "Filling leftover market-order slots before day-28 liquidation with shed goods that the cadence left unsold, while keeping wheat-feed and fertilizer reserves, will raise paired Wilson lower bound and CVaR10 versus the hire-then-land slim production control.",
+  "idea_source": "Rewritten public dead-stock spare-slot sell from inventoried high-score kernels. Mechanisms only; no notebook main.py, zlib tapes, Apex blobs, or Router future_sells tape helper.",
+  "baseline": {
+    "name": "hire-then-land slim production control",
+    "commit": "cfb9537",
+    "engine": "kaggle-environments==1.32.7",
+    "production_defaults": {
+      "staged_cap2": true,
+      "terminal_sweep": true,
+      "opening_book": false,
+      "intraday_buy_land": true,
+      "dead_stock_sell": false,
+      "milk_inventory_hold": false
+    },
+    "fingerprint_seed0_vs_pass": 145512.0
+  },
+  "candidate": {
+    "name": "dead_stock_sell",
+    "layers": {
+      "dead_stock_sell": true
+    },
+    "params_by_layer": {
+      "dead_stock_sell": {
+        "min_quote": 1
+      }
+    },
+    "unique_behavior_difference": "Only dead_stock_sell is enabled. milk_inventory_hold stays false. Hire-then-land, crop caps, Hungarian routing, and day-28 liquidation remain production defaults. min_quote is frozen."
+  },
+  "inputs": {
+    "problem_map": ["MARKET-01", "ECON-01", "EVAL-01"],
+    "mechanism_source": "open-source kernel spare-slot dead-stock sell, rewritten into market_planner.py",
+    "engine_pin": "kaggle-environments==1.32.7",
+    "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+    "seed_scan": {
+      "status": "PASS",
+      "scanned_refs": "e0_seed_registry.json do_not_reuse and consumed_allocations",
+      "requested_ranges": ["1600-1663", "1664-1727", "1728-1791"],
+      "conflicts": []
+    }
+  },
+  "splits": {
+    "train": {"lo": 1600, "hi": 1663, "n_clusters": 64, "games_per_arm": 128, "read_validation_if": "train STRICTLY_BETTER"},
+    "validation": {"lo": 1664, "hi": 1727, "n_clusters": 64, "games_per_arm": 128, "sealed_until": "train gate passes", "read_exactly_once_if": "train STRICTLY_BETTER"},
+    "holdout": {"lo": 1728, "hi": 1791, "n_clusters": 64, "games_per_arm": 128, "sealed": true, "read_exactly_once_if": "validation STRICTLY_BETTER"}
+  },
+  "metrics": {
+    "primary": [
+      "seed-cluster paired W/D/L after summing both seat orientations",
+      "Wilson 95% lower bound",
+      "candidate mean final reward >= hire-then-land production control mean",
+      "candidate CVaR10(final reward) >= hire-then-land production control CVaR10(final reward)"
+    ],
+    "diagnostic": ["raw minimum final reward", "market-order occupancy"],
+    "cvar10_definition": "Sort the mirrored game-row final rewards and average the worst ceil(10% of rows), with at least one row. Raw minimum remains diagnostic."
+  },
+  "gate": {
+    "train": "STRICTLY_BETTER only when Wilson 95% lower bound is > 0.5, candidate mean reward and CVaR10 are not below matched hire-then-land production control, all candidate and control statuses are DONE, and crash/illegal/non-DONE counts are zero.",
+    "validation": "Apply the identical gate exactly once after train passes.",
+    "holdout": "Apply the identical gate exactly once after validation passes.",
+    "raw_minimum": "diagnostic_only"
+  },
+  "design": {
+    "seat_pairing": "Every seed runs candidate-first and control-first.",
+    "control_reuse": "Control is production with dead_stock_sell false and intradaily_buy_land true.",
+    "worker_default_windows": "min(max(1, cpu_count()-2), 8)"
+  },
+  "boundaries": {
+    "spare_slots": "Extra SELL orders occupy only leftover market slots after the production cadence and buys, truncated to MAX_MARKET_ORDERS.",
+    "reserves": "Do not sell wheat below the feed reserve or fertilizer below the fertilizer reserve.",
+    "window": "No extra sells on day >= 28; production liquidation already covers the terminal window.",
+    "defaults": "Production strategy.json keeps dead_stock_sell false. OFF path must remain fingerprint 145512 versus PASS on seed 0.",
+    "no_retune": "Do not change min_quote after seeing train, validation, or holdout."
+  },
+  "stop_rules": {
+    "train_failure": "Record DECIDED_REJECT, do not read validation or holdout, do not retune, do not rerun this card, do not upload, and immediately start ignored_action_weed_dig on a new branch with seeds 1800-1991.",
+    "validation_failure": "Record DECIDED_REJECT, do not read holdout, do not retune, do not upload, and start the next queued unique change.",
+    "holdout_failure": "Record DECIDED_REJECT, do not upload, and start the next queued unique change."
+  },
+  "campaign_queue_on_reject": [
+    "exp/win/ignored-action-weed-dig / ignored_action_weed_dig / seeds 1800-1991",
+    "exp/win/carrot-price-intent / carrot_price_intent / seeds 2000-2191"
+  ],
+  "deliverables": {
+    "spec": "src/agent/experiments/specs/dead_stock_sell.json",
+    "gate_tool": "tools/dead_stock_sell_gate.py",
+    "result": "src/agent/experiments/results/dead_stock_sell/dead_stock_sell.json"
+  },
+  "upload_policy": "Upload is authorized only if holdout is STRICTLY_BETTER. Never tools/kaggle_cli.py."
+}

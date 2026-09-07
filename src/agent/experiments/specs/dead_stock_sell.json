@@ -1,0 +1,21 @@
+{
+  "card": "CARD-DEAD-STOCK-SELL",
+  "engine": "kaggle-environments==1.32.7",
+  "candidate": {
+    "layers": {"dead_stock_sell": true},
+    "params_by_layer": {"dead_stock_sell": {"min_quote": 1}}
+  },
+  "control": {
+    "layers": {"dead_stock_sell": false, "intraday_buy_land": true},
+    "params_by_layer": {}
+  },
+  "tail_metric": {
+    "name": "CVaR10",
+    "raw_minimum": "diagnostic_only"
+  },
+  "splits": {
+    "train": [1600, 1663],
+    "validation": [1664, 1727],
+    "holdout": [1728, 1791]
+  }
+}
