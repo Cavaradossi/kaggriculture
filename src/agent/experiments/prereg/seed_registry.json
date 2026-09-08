@@ -1,0 +1,217 @@
+{
+  "campaign": "codex/e0-championship",
+  "do_not_reuse": [
+    "0-45",
+    "100-215",
+    "216-279",
+    "300-363",
+    "364-395",
+    "400-415",
+    "500-579",
+    "760-855",
+    "1200-1391",
+    "1400-1591",
+    "1600-1791",
+    "2272-2471",
+    "2500-2507",
+    "2472-2479",
+    "2510-2701",
+    "2710-2909",
+    "2910-2973",
+    "260906000-260906095"
+  ],
+  "historical_reuse_audit": {
+    "status": "KNOWN_METHODOLOGICAL_DEFECT",
+    "range": "0-23",
+    "affected_preregs": [
+      "bb_multiworker_crop_grid",
+      "capital_payback",
+      "cohort_control_standalone",
+      "deadline_sched",
+      "demand_conditioned_strawberry",
+      "macro_mix",
+      "macro_mix_relaxed",
+      "maintenance_fallback",
+      "market_priority",
+      "opening_book",
+      "opening_book_prefix",
+      "opponent_supply_pressure",
+      "phase_policy",
+      "sch005_pickup_budget",
+      "terminal_sweep"
+    ],
+    "interpretation": "These historical cards are not independent statistical evidence because they reused the same train/validation/holdout seeds. Preserve their artifacts, but do not treat repeated outcomes as independent confirmations."
+  },
+  "consumed_allocations": {
+    "melon_to_wheat_substitution": {
+      "train": {"lo": 216, "hi": 247},
+      "validation": {"lo": 248, "hi": 279, "unread": true},
+      "holdout": {"lo": 364, "hi": 395, "sealed_unread": true},
+      "status": "DECIDED_INCONCLUSIVE_TRAIN_GATE",
+      "note": "Train executed; the whole reserved block is closed even though validation/holdout were not read."
+    },
+    "land2_timing_x_melon_wheat_factorial": {
+      "train": {"lo": 760, "hi": 791},
+      "validation": {"lo": 792, "hi": 823},
+      "holdout": {"lo": 824, "hi": 855, "sealed_unread": true},
+      "status": "DECIDED_INCONCLUSIVE_VALIDATION"
+    },
+    "land2_timing_cvar10_confirm": {
+      "card": "CARD-LAND2-TIMING-CONFIRM",
+      "train": {"lo": 1200, "hi": 1263},
+      "validation": {"lo": 1264, "hi": 1327},
+      "holdout": {"lo": 1328, "hi": 1391},
+      "status": "DECIDED_ACCEPT",
+      "holdout_read": true
+    },
+    "market_timing_stage5": {
+      "card": "MARKET-TIMING-STAGE5-001",
+      "train": {"lo": 260906000, "hi": 260906031},
+      "screen": {"lo": 260906000, "hi": 260906007, "subset_of_train": true, "consumed": true},
+      "validation": {"lo": 260906032, "hi": 260906063, "unread": true},
+      "holdout": {"lo": 260906064, "hi": 260906095, "sealed_unread": true},
+      "status": "DECIDED_REJECT",
+      "note": "Screen failed; do not reuse any seed in 260906000-260906095."
+    },
+    "milk_inventory_hold": {
+      "card": "CARD-MILK-INVENTORY-HOLD",
+      "train": {"lo": 1400, "hi": 1463},
+      "validation": {"lo": 1464, "hi": 1527, "unread_until_train_pass": true},
+      "holdout": {"lo": 1528, "hi": 1591, "sealed": true},
+      "status": "DECIDED_REJECT",
+      "note": "Train failed; do not reuse any seed in 1400-1591. Validation and holdout unread."
+    },
+    "dead_stock_sell": {
+      "card": "CARD-DEAD-STOCK-SELL",
+      "train": {"lo": 1600, "hi": 1663},
+      "validation": {"lo": 1664, "hi": 1727, "unread_until_train_pass": true},
+      "holdout": {"lo": 1728, "hi": 1791, "sealed": true},
+      "status": "DECIDED_ACCEPT",
+      "holdout_read": true,
+      "note": "Train/validation/holdout all STRICTLY_BETTER. Do not reuse 1600-1791."
+    },
+    "strawberry_tape_tail": {
+      "card": "CARD-STRAWBERRY-TAPE-TAIL",
+      "train": {"lo": 2280, "hi": 2343},
+      "record": {"lo": 2272, "hi": 2279},
+      "validation": {"lo": 2344, "hi": 2407, "unread_until_train_pass": true},
+      "holdout": {"lo": 2408, "hi": 2471, "sealed": true},
+      "status": "DECIDED_REJECT",
+      "note": "Consumed on sibling branch exp/win/strawberry-tape-tail. Do not reuse 2272-2471."
+    },
+    "unregistered_king_h2h": {
+      "card": "UNREGISTERED_POSTHOC",
+      "seeds": {"lo": 2500, "hi": 2507},
+      "status": "DO_NOT_REUSE",
+      "note": "Unregistered King vs Tschinkel 8-cluster H2H. Not a promotion split."
+    },
+    "terminal_settlement": {
+      "card": "CARD-TERMINAL-SETTLEMENT",
+      "identity": {"lo": 2472, "hi": 2479},
+      "train": {"lo": 2510, "hi": 2573},
+      "validation": {"lo": 2574, "hi": 2637, "unread_until_train_pass": true},
+      "holdout": {"lo": 2638, "hi": 2701, "sealed": true},
+      "status": "DECIDED_REJECT",
+      "note": "Train pooled INCONCLUSIVE 0W/64D/0L. Do not reuse 2472-2479 or 2510-2701. Validation and holdout unread."
+    },
+    "early_market_suffix": {
+      "card": "CARD-EARLY-MARKET-SUFFIX",
+      "record": {"lo": 2710, "hi": 2717},
+      "train": {"lo": 2718, "hi": 2781},
+      "validation": {"lo": 2782, "hi": 2845, "unread_until_train_pass": true},
+      "holdout": {"lo": 2846, "hi": 2909, "sealed": true},
+      "status": "DECIDED_REJECT",
+      "note": "Train pooled WORSE 0W/0D/64L. Do not reuse 2710-2909. Validation and holdout unread. Did not try episode 106439312."
+    },
+    "router_vs_king_h2h": {
+      "card": "CARD-ROUTER-VS-KING-H2H",
+      "h2h": {"lo": 2910, "hi": 2973},
+      "status": "STOP_AND_REPORT",
+      "note": "H2H 59W/0D/5L STRICTLY_BETTER. Diagnostic only. Do not reuse 2910-2973 as a new Wilson split."
+    },
+    "king_h2h_diff": {
+      "card": "CARD-KING-H2H-DIFF",
+      "replay_of_consumed": {"lo": 2910, "hi": 2973},
+      "losses": [2921, 2932, 2933, 2939, 2951],
+      "closest_wins": [2973, 2965, 2949, 2952, 2934, 2918, 2962, 2950],
+      "status": "STOP_AND_REPORT",
+      "note": "Replay of consumed 2910-2973. named_unique_change NONE. First diverge step 1 market-only on all 26 games. Not a new seed allocation."
+    },
+    "public_package_vs_king": {
+      "card": "CARD-PUBLIC-PACKAGE-VS-KING",
+      "train": {"lo": 2974, "hi": 3037, "unread": true},
+      "validation": {"lo": 3038, "hi": 3101, "unread": true},
+      "holdout": {"lo": 3102, "hi": 3165, "sealed_unread": true},
+      "status": "NOT_CONSUMED_ELIGIBILITY_REJECT",
+      "note": "Eligibility fingerprint seed 0 vs PASS matched Tschinkel a26889f3. Wilson 2974-3165 unread. Not in do_not_reuse. A later card may allocate them only after a fresh seed scan."
+    }
+  },
+  "reserved_future_blocks": {
+    "public_notebook_queue": {
+      "ignored_action_weed_dig": {
+        "branch": "exp/win/ignored-action-weed-dig",
+        "train": {"lo": 1800, "hi": 1863},
+        "validation": {"lo": 1864, "hi": 1927, "unread_until_train_pass": true},
+        "holdout": {"lo": 1928, "hi": 1991, "sealed": true},
+        "status": "HELD_NOT_STARTED"
+      },
+      "carrot_price_intent": {
+        "branch": "exp/win/carrot-price-intent",
+        "train": {"lo": 2000, "hi": 2063},
+        "validation": {"lo": 2064, "hi": 2127, "unread_until_train_pass": true},
+        "holdout": {"lo": 2128, "hi": 2191, "sealed": true},
+        "status": "HELD_NOT_STARTED"
+      }
+    },
+    "public_agent_closed_loop": {
+      "card": "CARD-PUBLIC-AGENT-CLOSED-LOOP",
+      "branch": "exp/win/public-agent-closed-loop",
+      "smoke_and_pair": {"lo": 2200, "hi": 2215, "consumed": true},
+      "reserved_unread": {"lo": 2216, "hi": 2271, "sealed": true},
+      "status": "UPLOADED_WAITING_PUBLIC"
+    },
+    "early_market_suffix": {
+      "card": "CARD-EARLY-MARKET-SUFFIX",
+      "branch": "exp/win/early-market-suffix",
+      "record": {"lo": 2710, "hi": 2717},
+      "train": {"lo": 2718, "hi": 2781},
+      "validation": {"lo": 2782, "hi": 2845, "unread_until_train_pass": true},
+      "holdout": {"lo": 2846, "hi": 2909, "sealed": true},
+      "status": "DECIDED_REJECT"
+    },
+    "king_h2h_diff": {
+      "card": "CARD-KING-H2H-DIFF",
+      "branch": "exp/win/king-h2h-diff",
+      "replay_of_consumed": {"lo": 2910, "hi": 2973},
+      "status": "STOP_AND_REPORT"
+    },
+    "public_package_vs_king": {
+      "card": "CARD-PUBLIC-PACKAGE-VS-KING",
+      "branch": "exp/win/public-package-vs-king",
+      "train": {"lo": 2974, "hi": 3037, "unread": true},
+      "validation": {"lo": 3038, "hi": 3101, "unread": true},
+      "holdout": {"lo": 3102, "hi": 3165, "sealed_unread": true},
+      "status": "DECIDED_REJECT_ELIGIBILITY_NOT_CONSUMED"
+    },
+    "public_package_fingerprint_scan": {
+      "card": "CARD-PUBLIC-PACKAGE-FINGERPRINT-SCAN",
+      "branch": "exp/win/public-package-fingerprint-scan",
+      "wilson_seeds": [],
+      "identity_probe": {
+        "seed": 0,
+        "opponent": "pass",
+        "not_an_allocation": true
+      },
+      "status": "DECIDED_NONE_STOP_AND_REPORT"
+    },
+    "reservation_status": "1800-2191 remain reserved but HELD. 2200-2271 reserved for CARD-PUBLIC-AGENT-CLOSED-LOOP. 2272-2471 consumed by CARD-STRAWBERRY-TAPE-TAIL. 2500-2507 do_not_reuse. 2472-2479 and 2510-2701 consumed by CARD-TERMINAL-SETTLEMENT. 2710-2909 consumed by CARD-EARLY-MARKET-SUFFIX (validation/holdout unread). 2910-2973 consumed by CARD-ROUTER-VS-KING-H2H; CARD-KING-H2H-DIFF only replays them. 2974-3165 were reserved for CARD-PUBLIC-PACKAGE-VS-KING then released unread after eligibility reject. CARD-PUBLIC-PACKAGE-FINGERPRINT-SCAN does not reserve or consume Wilson seeds; seed 0 vs PASS is identity. Cleanup that does not change actions does not consume seeds."
+  },
+  "e0_calibrate": [600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615],
+  "e1_train": {"lo": 616, "hi": 647},
+  "e1_validation": {"lo": 648, "hi": 663, "unread_until_train_pass": true},
+  "e1_holdout": {"lo": 664, "hi": 679, "sealed": true},
+  "e2a_train": {"lo": 680, "hi": 695},
+  "e2b_e3_train": {"lo": 696, "hi": 727},
+  "e2b_e3_validation": {"lo": 728, "hi": 743, "unread_until_train_pass": true},
+  "e2b_e3_holdout": {"lo": 744, "hi": 759, "sealed": true}
+}

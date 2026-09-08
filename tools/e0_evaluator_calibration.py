@@ -26,7 +26,7 @@ PARENT = os.path.dirname(ROOT)
 DEFAULT_INCUMBENT = os.path.join(PARENT, ".wt_champion_6ad08fe", "main.py")
 DEFAULT_PROD = os.path.join(ROOT, "main.py")
 REGISTRY = os.path.join(
-    ROOT, "src", "agent", "experiments", "prereg", "e0_seed_registry.json")
+    ROOT, "src", "agent", "experiments", "prereg", "seed_registry.json")
 OUT_DIR = os.path.join(
     ROOT, "src", "agent", "experiments", "results", "e0_calibration")
 MIN_CASH = 100.0

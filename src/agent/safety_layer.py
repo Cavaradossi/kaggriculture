@@ -65,6 +65,7 @@ def _clean_market(state, orders):
         shed = {}
     if not isinstance(shed, dict):
         shed = {}
+    remaining = dict(shed)
     out = []
     for o in (orders or []):
         if not isinstance(o, list) or not o:
@@ -81,15 +82,18 @@ def _clean_market(state, orders):
                 continue
             if op == "SELL":
                 try:
-                    available = max(0, int(shed.get(item, 0)))
+                    available = max(0, int(remaining.get(item, 0)))
                 except (TypeError, ValueError, OverflowError):
                     available = 0
                 n = min(n, available)  # INV-005
                 if n <= 0:
                     continue
+                remaining[item] = available - n
             out.append([op, item, n])
         else:  # HIRE / BUY_LAND
             out.append([op])
+        if len(out) >= MAX_MARKET_ORDERS:
+            break
     return out[:MAX_MARKET_ORDERS]  # INV-002
 
 
