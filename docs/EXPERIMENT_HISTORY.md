@@ -1,5 +1,32 @@
 # Kaggriculture Experiment History
 
+## 2026-09-08 CARD-PUBLIC-PACKAGE-HUNT DECIDED
+
+- 假设：本轮新 `captured_at` 的公开 notebook 中，至少一份可抽取 agent 的 seed-0 vs PASS 摘要 ≠ King `2861fa46…`、≠ Tschinkel `a26889f3…`、≠ 已上传 yamakawanin multi-route。
+- 实现：分支 `exp/win/public-package-hunt-2026-09-08`；`tools/public_package_hunt.py` 经 `kaggle.exe`+代理拉取最多 10 个非冻结-14 slug；禁止 `tools.winrate_gate`。
+- 结果：`captured_at=2026-09-08T13:31:50.439373+00:00`。King 探针未漂移。`recommended_next_slug=salemali7/kaggriculture-2900`（digest `e60a9812…`，reward 157087）。其余 9 份 skip。不上传。
+- 决策：`DECIDED`。本分支停止。整包隔离生产卡须另开新分支；本卡不授权上传。
+
+## 2026-09-08 King 56079669 API-window stratification
+
+- 工作项，非研究卡。`captured_at=2026-09-08T13:28:19.776821+00:00`。当前 API 窗口 183 ids 全进目录。公开 182 局 116W/66L。
+- 败局 64/66 同钟 `(6,7,151)`；另一盆 2/66；主导开环形态 `tape_or_cash_mismatch` 57。`named_unique_change=null`。
+- 决策：本轨不授权 King 单节点生产卡。开环相关不是因果。
+
+## 2026-09-08 K-CASH-ANIMAL-01 DECIDED_REJECT
+
+- 假设：BASE 下 `BUY_ANIMAL` 在会吃掉次日 HIRE 储备时推迟一张单，能对冻结 King 形成可验证改善。
+- 实现：误写在 `_opening_capital_guard`（仅 step 1），`reserve` 未定义，except 退回原动作。未合入 `main`。
+- 结果：vs King seeds 0–3 双座位 8 局 margin 0。vs PASS / Tschinkel 的 Wilson 不是晋级证据。
+- 决策：`DECIDED_REJECT`。不开 holdout、不上传。分支 `exp/win/cash-animal-gate` 停止。
+
+## 2026-09-08 K-MARKET-01 DECIDED_REJECT
+
+- 假设：高棚压尾部追加 SELL 能改善公开败局 margin。
+- 实现：`shed>=90` 尾巴。未合入干净 `main`。
+- 结果：探针上对 King/PASS 未触发或无改善。
+- 决策：`DECIDED_REJECT`。禁止再做加减 SELL。
+
 ## 2026-08-26 Replay evaluator invalidation
 
 The frontier/oracle stage2 battery is retained as historical process evidence

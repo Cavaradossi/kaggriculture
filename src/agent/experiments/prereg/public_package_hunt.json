@@ -1,0 +1,62 @@
+{
+  "baseline": {
+    "file_agent": "tests/fixtures/submissions/king/main.py",
+    "name": "frozen King 56079669",
+    "seed0_vs_pass_digest": "2861fa469333ad0c2274943baff88e9a73d8a1707c36cafccca9223ba3f6989d"
+  },
+  "card": "CARD-PUBLIC-PACKAGE-HUNT",
+  "class": "DIAGNOSTIC",
+  "distance_to_upload": "BLOCKED: diagnostic hunt; this card never uploads and never starts Wilson",
+  "falsification": {
+    "no_frozen_retest": "Do not treat the previous 14 slugs as new challengers.",
+    "no_production_card": "This branch stops after DECIDED.",
+    "no_upload": "Never CLI-submit.",
+    "no_wilson": "Do not import tools.winrate_gate."
+  },
+  "gate": {
+    "king_probe": "King seed-0 vs PASS digest must remain 2861fa46. Else fail closed.",
+    "recommend": "recommended_next_slug is the first ok slug or NONE."
+  },
+  "hypothesis": "At least one newly captured public notebook (captured_at this round, slug not in the frozen 14) has a seed-0 vs PASS digest distinct from King 2861fa46, Tschinkel a26889f3, and the uploaded yamakawanin multi-route slug.",
+  "id": "public-package-hunt-2026-09-08",
+  "metrics": {
+    "not_this_card": [
+      "Wilson paired gate",
+      "holdout",
+      "upload"
+    ],
+    "primary": [
+      "seed-0 vs PASS action digest",
+      "720 DONE",
+      "reward > 3000"
+    ]
+  },
+  "problem_map": [
+    "EVAL-01",
+    "POLICY-01"
+  ],
+  "safety_anchor": {
+    "file_agent": "tests/fixtures/submissions/tschinkel/main.py",
+    "name": "frozen Tschinkel restore 56079695",
+    "seed0_vs_pass_digest": "a26889f3afd25a2f5c82c2842ea893629fd892f7d659da0867c4b72c5570f775"
+  },
+  "scan_result": {
+    "king_digest_ok": true,
+    "n_ok": 1,
+    "n_rows": 10,
+    "recommended_next_slug": "salemali7/kaggriculture-2900",
+    "wilson_seeds_consumed": false
+  },
+  "scan_set": {
+    "frozen_slugs": 14,
+    "max_new_kernels": 10,
+    "retest_frozen": false
+  },
+  "status": "DECIDED",
+  "stop_rules": {
+    "named_slug": "DECIDED. recommended_next_slug is that slug. This branch stops.",
+    "none": "DECIDED. recommended_next_slug is NONE. Join the public-window track."
+  },
+  "submission_capable": "no",
+  "upload_policy": "Never upload on this card."
+}
