@@ -1,5 +1,22 @@
 # Kaggriculture 工程化方案（Blueprint）
 
+## King baseline ownership
+
+The root `main.py` is the production King policy after the baseline migration.
+`src/agent/` retains the legacy Hungarian implementation for explicit comparison;
+its configuration does not configure King. `tests/fixtures/submissions/` owns
+byte-frozen submitted source and `manifest.json` records source and package identity.
+These fixtures are updated only when adopting a different submitted baseline, remain
+immutable per submission, and retire only when no supported recovery or regression
+check uses them. They are excluded from production packages. No replay or credential
+belongs in this directory. `tools/package.py` defaults to the single-file King;
+`--legacy` explicitly packages the legacy entrypoint and modules.
+
+This migration is an action-preserving work item, not a strategy research card.
+King is the user-selected production and research control; Tschinkel remains the
+previous safety lineage. Historical submission roles and observations are not
+rewritten as current online status. Behavioral changes require a separate gate.
+
 > 对齐真源：MODELING.md / COMPETITION_OVERVIEW.md 机制复核 2026-08-11；TESTING.md 风险目录复核 2026-08-11
 > 版本追踪：E0 冻结时一并记录 MODELING.md / COMPETITION_OVERVIEW.md / TESTING.md 内容哈希与 `kaggriculture.py` 哈希，供 BUILD_ID 反查与防漂移。
 > 适用：单人 + AI coding agent；仅保留技术依赖与门禁，不含开发排期
