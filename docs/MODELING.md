@@ -5,6 +5,11 @@
 
 ## 1. 文档职责
 
+实现边界：当前 King 使用商店条件动作序列和公开状态市场样本匹配。
+本文的日级规划、账本消费者和 Hungarian 调度是旧实现或研究模型，不能据此描述 King。
+`oracle` 专指有明确正确性判据或最优性依据的参考实现；固定资源目标、启发式估值
+和普通规则不称 oracle。历史实验中的名称只标识当时实现，不证明其最优性。
+
 本文是多模型机制库：定义 Kaggriculture 的状态、经济机制、约束、对手不确定性、可用数学表达和证据边界，回答“系统如何运作、某种模型何时适用”。它不承诺由一个统一运筹模型生成 production，也不维护当前研究任务；可执行子问题合同见 `PROBLEM_MAP.md`，当前卡片见 `RESEARCH.md`，工程接口见 `BLUEPRINT.md`。机制真源是 [COMPETITION_OVERVIEW.md](COMPETITION_OVERVIEW.md)。
 
 所有经济数值必须与环境版本、源码哈希及 capability 结果一起版本化。未解决的机制不得折算成无条件单点 ROI。
@@ -565,7 +570,7 @@ $$
 
 | 层 | 文件 | 作用 | 默认 | 关键护栏 |
 |---|---|---|---|---|
-| L3 对手流消费 | `e6_consumer.py` | 对手净买 WHEAT → 平移 WHEAT/MELON tile；对手倾销 → 持有我方 WHEAT 卖出（不与之共毁价格） | `false` | 仅在 `OpponentTracker.confidence()["WHEAT"]` 高于 `confidence_threshold` 时行动；弱/无读数为 no-op |
+| L3 对手流消费 | `opponent_flow_consumer.py` | 对手净买 WHEAT → 平移 WHEAT/MELON tile；对手倾销 → 持有我方 WHEAT 卖出（不与之共毁价格） | `false` | 仅在 `OpponentTracker.confidence()["WHEAT"]` 高于 `confidence_threshold` 时行动；弱/无读数为 no-op |
 | L2 共享市场冲击 | `market_impact.py` | 共享盘过剩时收紧单品种卖出上限 | `false` | **仅当过剩由对手贡献时**才收紧（`shared - 我方 shed/背包`）；我方自身 harvest 必须继续卖以实现收益，否则是纯自损 |
 | L4 锦标赛元控制 | `meta_controller.py` | 按资金领先/落后校准风险档位 | `false` | 需可观测 `opp_money`（来自公开 `observation.farms[1-p].money`）；无读数时退化为 neutral |
 
@@ -714,9 +719,9 @@ P1（每条须**显式指派到测试层**，否则等同未覆盖）：
 | # | Gate | 内容 | 指派层 | 守护测试 |
 |---|---|---|---|---|
 | 1 | `CAP_TOWN_BOUNDARY` | Market/Town 顺序、订单交错；**1.32.6 起 town center 为恒定速率，1.32.4 的 day10/day20 阶跃已随 `TOWN_CENTER_DEMAND_SCHEDULE` 删除**，改验「有放回解锁 → `unlocked_shops` 多重集」与 `center_interval=24` | T1 + T2 | `tests/t1_capability/test_cap_town_boundary.py`；`tests/t2_ledger/test_absorption.py` |
-| 2 | `CAP_OPP_FLOW_IDENTIFIABILITY` | 己方连续零市场交易，用公开生产、town 消费、市场库存与余额变化测对手净流量残差；价格触底改以余额方程为主。只标定区间宽度，不要求唯一买卖分解 | T2 | `tests/t2_ledger/test_e6_opp.py`；`tools/calibrate_opp.py`（B.4 实测） |
+| 2 | `CAP_OPP_FLOW_IDENTIFIABILITY` | 己方连续零市场交易，用公开生产、town 消费、市场库存与余额变化测对手净流量残差；价格触底改以余额方程为主。只标定区间宽度，不要求唯一买卖分解 | T2 | `tests/t2_ledger/test_opponent_flow.py`；`tools/calibrate_opp.py`（B.4 实测） |
 | 3 | 作物生产次数、未 harvest 衰减、fertilizer 生效边界 | 一次性作物的 WATER 窗口 `[⌈max_yield_day/2⌉, max_yield_day]` 与 max_yield 截断；ongoing 作物的计划事件耗尽；fertilizer 三日窗口且**须当日浇水**方生效；连续 2 日未浇水成 WEED；过 `max_lifespan_step` 后每 2 步掉 1 单位直至 WEED | T1 | `tests/t1_capability/test_crop_lifecycle.py`（10 项，含引擎哈希门；5 个引擎变异全部被捕获） |
-| 4 | 价格为 1 时的库存更新、Top-10 截断、异构订单交错 | `price<=1` 的 SELL 不回吐市场库存；`INV-002` 按 `MAX_MARKET_ORDERS=10` 截断且**丢尾不丢头**；异构订单按 `_process_market` 逐 index 交错 | T0 + T2 | `tests/t0_contract/test_schema.py`（`INV-002` 4 项）；`tests/t2_ledger/test_e6_opp.py`（价格触底致盲卖方） |
+| 4 | 价格为 1 时的库存更新、Top-10 截断、异构订单交错 | `price<=1` 的 SELL 不回吐市场库存；`INV-002` 按 `MAX_MARKET_ORDERS=10` 截断且**丢尾不丢头**；异构订单按 `_process_market` 逐 index 交错 | T0 + T2 | `tests/t0_contract/test_schema.py`（`INV-002` 4 项）；`tests/t2_ledger/test_opponent_flow.py`（价格触底致盲卖方） |
 
 第 3 条为本轮新增（此前无任何测试触及作物衰减/施肥边界，属真实缺口而非登记遗漏）。第 4 条的 Top-10 截断此前只有一条 `len(market) <= 10` 的**空断言**（输入仅 2 单，恒真），已替换为真实截断/优先级/计数断言。
 

@@ -48,7 +48,7 @@ def test_e5_live_route_cost_guard_prefers_one_extra_quadrant(monkeypatch):
     "实验：土地上限 A/B".
     """
     from kaggle_environments import make
-    from main import agent
+    from src.agent.policy import agent
     import src.agent.planner_day as planner
     from src.agent.policy import reset_sessions
     from src.agent.contracts import RunMode, set_run_mode
@@ -56,7 +56,7 @@ def test_e5_live_route_cost_guard_prefers_one_extra_quadrant(monkeypatch):
     set_run_mode(RunMode.LOCAL_DEV)
     SEEDS = list(range(0, 5))  # 0..4
     means = {1: [], 2: []}
-    with strategy.temporary_overrides(layers={"staged_cap2": False}):
+    with strategy.temporary_overrides(layers={"staged_land_expansion": False}):
         for cap in (1, 2):
             for seed in SEEDS:
                 with monkeypatch.context() as m:
@@ -96,7 +96,7 @@ def _fake_state(step=0, money=3000):
     return GameState(obs)
 
 def test_e5_planner_buys_affordable_land():
-    with strategy.temporary_overrides(layers={"staged_cap2": False}):
+    with strategy.temporary_overrides(layers={"staged_land_expansion": False}):
         plan = planner_decide(_fake_state(step=0))
     assert plan["buy_land"] == 1, plan          # winner wants 2 but only 1 affordable
     from src.agent.planner_day import ONE_LAND_WHEAT_BONUS
@@ -104,7 +104,7 @@ def test_e5_planner_buys_affordable_land():
     assert plan["plant_priority"] == _CROP_PLANT_PRIORITY
 
 def test_e5_market_emits_buy_land_on_bootstrap():
-    with strategy.temporary_overrides(layers={"staged_cap2": False}):
+    with strategy.temporary_overrides(layers={"staged_land_expansion": False}):
         plan = planner_decide(_fake_state(step=0))
     orders = build_market_orders(_fake_state(step=0), plan, {"cash_reserve": 0.0}, None)
     lands = [o for o in orders if o[0] == "BUY_LAND"]
@@ -181,10 +181,10 @@ def test_staged_plan_publishes_feed_pickup_batch_without_affecting_cap1():
     state = _fake_state(step=12 * 24, money=20000)
     state.day = 12
     with strategy.temporary_overrides(
-            layers={"staged_cap2": True},
-            params_by_layer={"staged_cap2": {"feed_pickup_batch": 2}}):
+            layers={"staged_land_expansion": True},
+            params_by_layer={"staged_land_expansion": {"feed_pickup_batch": 2}}):
         staged = planner_decide(state)
-    with strategy.temporary_overrides(layers={"staged_cap2": False}):
+    with strategy.temporary_overrides(layers={"staged_land_expansion": False}):
         cap1 = planner_decide(state)
     assert staged["feed_pickup_batch"] == 2
     assert cap1["feed_pickup_batch"] is None

@@ -41,7 +41,7 @@ STDLIB = set(getattr(sys, "stdlib_module_names", set()))
 LAYER = {
     "main": 7,
     "src.agent.policy": 6,
-    "src.agent.l0_starter": 6,  # local L0 baseline; tests import it directly
+    "src.agent.starter_policy": 6,  # local L0 baseline; tests import it directly
     "src.agent.safety_layer": 5,
     "src.agent.scheduler_turn": 4,
     "src.agent.routing": 4,
@@ -53,7 +53,7 @@ LAYER = {
     "src.agent.opponent_tracker": 2,
     # Takeover D-track strategy layers (import only layer-0 config; called by
     # planner_day=3 and market_planner=4, so they sit at layer 2):
-    "src.agent.e6_consumer": 2,   # L3 opponent-flow consumer
+    "src.agent.opponent_flow_consumer": 2,   # L3 opponent-flow consumer
     "src.agent.market_impact": 2,  # L2 shared-market price coordination
     "src.agent.meta_controller": 2,  # L4 tournament meta-control
     "src.agent.state_parser": 1,

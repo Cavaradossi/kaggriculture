@@ -8,7 +8,7 @@ import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PYTHON = os.path.join(ROOT, ".venv", "bin", "python")
-GAME = os.path.join(ROOT, "tools", "_e5_joint_game.py")
+GAME = os.path.join(ROOT, "tools", "_land_joint_game.py")
 
 
 def main():

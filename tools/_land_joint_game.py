@@ -110,10 +110,10 @@ def main():
     cap1_spatial = params == "cap1_spatial"
     terminal = params in ("terminal2", "terminal4", "terminal6")
     staged_params = None if (cap1_spatial or terminal) else params
-    layers = {"staged_cap2": staged_params is not None,
+    layers = {"staged_land_expansion": staged_params is not None,
               "spatial_cluster": cap1_spatial,
               "terminal_crew": terminal}
-    overrides = ({"staged_cap2": staged_params} if staged_params is not None else {})
+    overrides = ({"staged_land_expansion": staged_params} if staged_params is not None else {})
     if terminal:
         overrides["terminal_crew"] = {"hands": int(params[-1])}
     with strategy.temporary_overrides(layers=layers, params_by_layer=overrides):

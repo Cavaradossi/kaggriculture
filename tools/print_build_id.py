@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from src.agent.build_id import VERSION, _sha8_of_file, _tree_hash  # noqa: E402
+import hashlib
 try:
     sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"],
                                   cwd=ROOT).decode().strip()
@@ -21,9 +21,7 @@ try:
                                     cwd=ROOT).decode().strip()
     vcs7 = sha + ("-dirty" if dirty else "")
 except Exception:
-    vcs7 = "t" + _tree_hash(os.path.join(ROOT, "src"), 7)
-caps8 = _sha8_of_file(os.path.join(ROOT, "src", "agent", "params", "caps.json"))
-ledger8 = _tree_hash(os.path.join(ROOT, "src", "agent", "ledger"), 8)
-budget8 = _sha8_of_file(os.path.join(ROOT, "src", "agent", "params", "budget.json"))
-strategy8 = _sha8_of_file(os.path.join(ROOT, "src", "agent", "params", "strategy.json"))
-print(f"{VERSION}+{vcs7}.{caps8}.{ledger8}.{budget8}.{strategy8}")
+    vcs7 = "unknown"
+with open(os.path.join(ROOT, "main.py"), "rb") as source:
+    source_hash = hashlib.sha256(source.read()).hexdigest()
+print(f"king+{vcs7}.sha256:{source_hash}")

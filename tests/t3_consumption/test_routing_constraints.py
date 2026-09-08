@@ -168,7 +168,7 @@ def test_spatial_crop_bias_is_consumed_after_herd_target_is_reached():
     plan = {
         "enable_animals": True, "animal_target": 1,
         "plant_caps": {"STRAWBERRY": 3}, "max_planted": 3,
-        "staged_cap2": True, "buy_land_target": 2,
+        "staged_land_expansion": True, "buy_land_target": 2,
         "plant_priority": ["STRAWBERRY"], "spatial_cluster": True,
         "plant_quadrants": {"STRAWBERRY": ["SW", "NE", "NW"]},
     }
@@ -256,7 +256,7 @@ def test_animal_roi_guard_blocks_unpayable_species_targets_only():
     assert candidate["animal_roi_guard"] is True
 
 
-def test_option_consumer_requires_joint_macro_preconditions():
+def test_fixed_expansion_targets_requires_joint_macro_preconditions():
     from src.agent.planner_day import decide
 
     state = _state([{}, {}])
@@ -279,14 +279,14 @@ def test_option_consumer_requires_joint_macro_preconditions():
             "consecutive_unwatered": 0,
         }
 
-    with strategy.temporary_overrides(layers={strategy.L_OPTION_CONSUMER: False}):
+    with strategy.temporary_overrides(layers={strategy.L_FIXED_EXPANSION_TARGETS: False}):
         base = decide(state)
-    with strategy.temporary_overrides(layers={strategy.L_OPTION_CONSUMER: True}):
+    with strategy.temporary_overrides(layers={strategy.L_FIXED_EXPANSION_TARGETS: True}):
         candidate = decide(state)
 
-    assert base["option_consumer"] is False
-    assert candidate["option_consumer"] is True
-    assert candidate["option_consumer_state"]["triggered"] is True
+    assert base["fixed_expansion_targets"] is False
+    assert candidate["fixed_expansion_targets"] is True
+    assert candidate["fixed_expansion_targets_state"]["triggered"] is True
     assert candidate["buy_land_target"] >= base["buy_land_target"]
     assert candidate["hire_count"] > base["hire_count"]
     assert candidate["hire_count"] == 10
@@ -294,7 +294,7 @@ def test_option_consumer_requires_joint_macro_preconditions():
     assert candidate["plant_caps"]["MELON"] <= base["plant_caps"]["MELON"]
 
 
-def test_option_consumer_is_noop_when_cash_gate_fails():
+def test_fixed_expansion_targets_is_noop_when_cash_gate_fails():
     from src.agent.planner_day import decide
 
     state = _state([{}, {}])
@@ -304,14 +304,14 @@ def test_option_consumer_is_noop_when_cash_gate_fails():
     state.farm["money"] = 1000
     state.farm["unlocked_quadrants"] = ["NW", "NE"]
 
-    with strategy.temporary_overrides(layers={strategy.L_OPTION_CONSUMER: True}):
+    with strategy.temporary_overrides(layers={strategy.L_FIXED_EXPANSION_TARGETS: True}):
         candidate = decide(state)
 
-    assert candidate["option_consumer"] is True
-    assert candidate["option_consumer_state"]["triggered"] is False
+    assert candidate["fixed_expansion_targets"] is True
+    assert candidate["fixed_expansion_targets_state"]["triggered"] is False
 
 
-def test_herd_feed_oracle_preserves_wheat_runway_before_cash_crops():
+def test_herd_feed_budget_preserves_wheat_runway_before_cash_crops():
     from src.agent.planner_day import decide
 
     state = _state([{}, {}], shed={"WHEAT": 1})
@@ -339,13 +339,13 @@ def test_herd_feed_oracle_preserves_wheat_runway_before_cash_crops():
             "consecutive_unwatered": 0,
         }
 
-    with strategy.temporary_overrides(layers={strategy.L_HERD_FEED_ORACLE: False}):
+    with strategy.temporary_overrides(layers={strategy.L_HERD_FEED_BUDGET: False}):
         base = decide(state)
-    with strategy.temporary_overrides(layers={strategy.L_HERD_FEED_ORACLE: True}):
+    with strategy.temporary_overrides(layers={strategy.L_HERD_FEED_BUDGET: True}):
         candidate = decide(state)
 
-    assert candidate["herd_feed_oracle"] is True
-    assert candidate["herd_feed_oracle_state"]["triggered"] is True
+    assert candidate["herd_feed_budget"] is True
+    assert candidate["herd_feed_budget_state"]["triggered"] is True
     assert candidate["plant_priority"][0] == "WHEAT"
     assert candidate["seed_priority"][0] == "WHEAT"
     assert candidate["plant_caps"]["WHEAT"] >= base["plant_caps"]["WHEAT"]
@@ -353,7 +353,7 @@ def test_herd_feed_oracle_preserves_wheat_runway_before_cash_crops():
     assert candidate["plant_caps"]["MELON"] == state.crop_count("MELON")
 
 
-def test_herd_feed_oracle_is_noop_when_wheat_runway_is_sufficient():
+def test_herd_feed_budget_is_noop_when_wheat_runway_is_sufficient():
     from src.agent.planner_day import decide
 
     state = _state([{}, {}], shed={"WHEAT": 40})
@@ -368,13 +368,13 @@ def test_herd_feed_oracle_is_noop_when_wheat_runway_is_sufficient():
             "fertilizer_available": False, "consecutive_unfed": 0,
         }
 
-    with strategy.temporary_overrides(layers={strategy.L_HERD_FEED_ORACLE: False}):
+    with strategy.temporary_overrides(layers={strategy.L_HERD_FEED_BUDGET: False}):
         base = decide(state)
-    with strategy.temporary_overrides(layers={strategy.L_HERD_FEED_ORACLE: True}):
+    with strategy.temporary_overrides(layers={strategy.L_HERD_FEED_BUDGET: True}):
         candidate = decide(state)
 
-    assert candidate["herd_feed_oracle"] is True
-    assert candidate["herd_feed_oracle_state"]["triggered"] is False
+    assert candidate["herd_feed_budget"] is True
+    assert candidate["herd_feed_budget_state"]["triggered"] is False
     assert candidate["plant_caps"] == base["plant_caps"]
     assert candidate["plant_priority"] == base["plant_priority"]
 

@@ -2,16 +2,16 @@
 """Q56 Phase 1: deterministic micro-scenario validation of the corrected signals.
 
 Validates, on synthetic inputs, that:
-  (1) the pure 4-state classifier `_q56_classify_state` labels dump / withhold /
+  (1) the pure 4-state classifier `_classify_opponent_supply_state` labels dump / withhold /
       price_falling / glut correctly under each designed condition and combo;
-  (2) the BUG1 fix: `_v3_record_prices` samples ONE price point per game-day
-      (not per turn) and resets across episodes, so `_v3_price_slope` is real;
+  (2) the BUG1 fix: `_record_daily_prices` samples ONE price point per game-day
+      (not per turn) and resets across episodes, so `_daily_price_change_fraction` is real;
   (3) the BUG2 fix: `OpponentTracker.recent_net_sell` returns a RECENT window
       (not the season-cumulative `_acc`), both via direct injection and via a
       real `update()` day-bucket flush.
 
 FOUNDATION_PASS (exit 0) is required before Q56 Phase 2 (offline distillation).
-Run: ./.venv/bin/python tools/q56_signal_validation.py
+Run: ./.venv/bin/python tools/supply_signal_validation.py
 """
 import os
 import sys
@@ -19,8 +19,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from src.agent.planner_day import (_q56_classify_state, _v3_record_prices,
-                                   _v3_price_slope)
+from src.agent.planner_day import (_classify_opponent_supply_state, _record_daily_prices,
+                                   _daily_price_change_fraction)
 from src.agent.opponent_tracker import OpponentTracker
 
 OPP_DUMP_THRESHOLD = 6.0
@@ -31,7 +31,7 @@ CROP = "WHEAT"
 
 
 def _classify(rns, slope, inv_ratio):
-    return _q56_classify_state(rns, slope, inv_ratio, OPP_DUMP_THRESHOLD,
+    return _classify_opponent_supply_state(rns, slope, inv_ratio, OPP_DUMP_THRESHOLD,
                                PRICE_FALL_FRAC, INV_GLUT_FRAC)
 
 
@@ -66,27 +66,27 @@ def test_classifier_scenarios():
 def test_price_history_day_sampled():
     """One price sample per game-day; slope real; episode reset clears."""
     import src.agent.planner_day as pd
-    pd._V3_PRICE_HIST = {}
-    pd._V3_LAST_RECORDED_DAY = None
+    pd._DAILY_PRICE_HISTORY = {}
+    pd._LAST_PRICE_SAMPLE_DAY = None
     # 3 game-days, 24 turns each (TURNS_PER_DAY); day constant within a day.
     for d in range(3):
         price = 100.0 - 10.0 * d
         for _ in range(24):
-            _v3_record_prices([CROP], {CROP: price}, d)
-    hist = pd._V3_PRICE_HIST[CROP]
+            _record_daily_prices([CROP], {CROP: price}, d)
+    hist = pd._DAILY_PRICE_HISTORY[CROP]
     if len(hist) != 3:
         return ("price_history_day_sampled", False,
                 {"expected_points": 3, "got": len(hist), "hist": hist})
     if hist != [(0, 100.0), (1, 90.0), (2, 80.0)]:
         return ("price_history_day_sampled", False, {"hist": hist})
-    slope = _v3_price_slope([CROP], 2)[CROP]
+    slope = _daily_price_change_fraction([CROP], 2)[CROP]
     if abs(slope - (-0.20)) > 1e-9:
         return ("price_history_day_sampled", False, {"slope": slope})
     # episode reset: day rolls back to 0 -> history cleared to one fresh point
-    _v3_record_prices([CROP], {CROP: 100.0}, 0)
-    if len(pd._V3_PRICE_HIST[CROP]) != 1 or pd._V3_PRICE_HIST[CROP][0] != (0, 100.0):
+    _record_daily_prices([CROP], {CROP: 100.0}, 0)
+    if len(pd._DAILY_PRICE_HISTORY[CROP]) != 1 or pd._DAILY_PRICE_HISTORY[CROP][0] != (0, 100.0):
         return ("price_history_day_sampled", False,
-                {"after_reset": pd._V3_PRICE_HIST[CROP]})
+                {"after_reset": pd._DAILY_PRICE_HISTORY[CROP]})
     return ("price_history_day_sampled", True, {"points": 3, "slope": slope})
 
 

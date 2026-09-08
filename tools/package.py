@@ -5,7 +5,8 @@
 
 Three jobs, in the order SUBMIT_CHECKLIST needs them:
 
-  1. ``build`` -- deterministic tar.gz containing exactly ``main.py`` + ``src``
+  1. ``build`` -- deterministic tar.gz containing only production ``main.py``;
+     explicit ``legacy=True`` includes the legacy entrypoint plus ``src``
      with ``main.py`` at the archive ROOT (Kaggle rejects nested roots), no
      ``__pycache__``, no ``.venv``, no absolute or parent-relative members.
   2. ``verify_params`` -- refuse to ship an artifact whose ``caps.json`` /
@@ -26,6 +27,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import gzip
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEMBERS = ("main.py", "src")
@@ -62,12 +64,26 @@ def _filter(info):
     return info
 
 
-def build(dest, root=ROOT):
-    with tarfile.open(dest, "w:gz") as tar:
-        for m in MEMBERS:
+def build(dest, root=ROOT, legacy=False):
+    """Build production King by default; legacy explicitly includes src/."""
+    with open(dest, "wb") as output, gzip.GzipFile(
+            filename="", mode="wb", fileobj=output, mtime=0) as compressed, \
+            tarfile.open(fileobj=compressed, mode="w") as tar:
+        for m in MEMBERS if legacy else ("main.py",):
             source = os.path.join(root, m)
+            if legacy and m == "main.py":
+                source = os.path.join(root, "legacy_main.py")
             for path, arcname in _publishable_entries(source, m):
                 tar.add(path, arcname=arcname, recursive=False, filter=_filter)
+    return dest
+
+
+def build_file_agent(dest, main_py):
+    """Build an exact frozen single-file submission without local sidecars."""
+    with open(dest, "wb") as output, gzip.GzipFile(
+            filename="", mode="wb", fileobj=output, mtime=0) as compressed, \
+            tarfile.open(fileobj=compressed, mode="w") as tar:
+        tar.add(main_py, arcname="main.py", filter=_filter)
     return dest
 
 
@@ -312,16 +328,17 @@ def smoke(archive, observation, configuration, python=None, no_site=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-o", "--out", default=os.path.join(ROOT, "sub.tar.gz"))
+    ap.add_argument("--legacy", action="store_true", help="package the retained Hungarian policy")
     args = ap.parse_args()
 
-    problems = verify_params()
+    problems = verify_params() if args.legacy else []
     if problems:
         print("ARTIFACT VERIFY FAILED:")
         for p in problems:
             print("  -", p)
         return 1
 
-    build(args.out)
+    build(args.out, legacy=args.legacy)
     info = inspect(args.out)
     print("archive : %s (%.1f KiB, %d members)"
           % (args.out, info["size"] / 1024.0, len(info["names"])))

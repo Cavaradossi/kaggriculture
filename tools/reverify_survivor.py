@@ -202,7 +202,7 @@ def _make_production_opponent(underlying, prod_cache):
 
 def _run_job(role, spec, label, opponent, seeds, out_dir):
     from kaggle_environments import make
-    from main import agent as prod_agent
+    from src.agent.policy import agent as prod_agent
     from src.agent.contracts import RunMode, set_run_mode
     from src.agent.policy import reset_sessions
     from src.agent import strategy as _strategy
@@ -633,7 +633,8 @@ def main():
 
     cache_root = os.path.abspath(args.cache_root)
     with open(args.spec, encoding="utf-8") as fh:
-        spec = json.load(fh)
+        from tools.legacy_config import translate_spec
+        spec = translate_spec(json.load(fh))
 
     if args.incumbent_path:
         INCUMBENT_ARTIFACT = args.incumbent_path

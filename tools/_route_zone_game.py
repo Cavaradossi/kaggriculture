@@ -14,7 +14,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from kaggle_environments import make  # noqa: E402
-from main import agent as imported_candidate  # noqa: E402
+from src.agent.policy import agent as imported_candidate  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
 from src.agent import strategy as _strategy  # noqa: E402
@@ -50,7 +50,7 @@ def main():
     reset_sessions()
     override = {"routing": args.mode}
     if args.cap2:
-        override["layers"] = {"staged_cap2": True}
+        override["layers"] = {"staged_land_expansion": True}
     if args.zone_penalty is not None:
         override["params_by_layer"] = {"route_zone": {
             "zone_penalty": args.zone_penalty, "shed_penalty": 4}}

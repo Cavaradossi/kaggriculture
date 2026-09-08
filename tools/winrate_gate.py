@@ -356,11 +356,11 @@ def run_file_games(opponent_path, candidate_path, seeds, seats):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["pool", "builtin", "file", "matrix"], default="pool")
+    ap.add_argument("--mode", choices=["pool", "builtin", "file", "matrix"], default="file")
     ap.add_argument("--builtin", default="pass")
     ap.add_argument("--candidate", default=None,
                     help="agent .py file path for --mode file; defaults to repo main.py")
-    ap.add_argument("--opponent", default=None,
+    ap.add_argument("--opponent", default=os.path.join(ROOT, "tests", "fixtures", "submissions", "king", "main.py"),
                     help="agent .py file path for --mode file")
     ap.add_argument("--seeds", default=None,
                     help="seed list; default 0..11 (file) / 0..7 (builtin) / 0..3 (matrix)")
@@ -377,11 +377,15 @@ def main():
                          "matrix mode, legacy otherwise")
     ap.add_argument("--spec", default=None,
                     help="strategy override JSON for --mode matrix candidate")
+    ap.add_argument("--legacy", action="store_true", help="explicitly target legacy Hungarian overrides")
     ap.add_argument("--opponents", default="all",
                     help="comma list of scripted archetypes for --mode matrix")
     ap.add_argument("--compare-control", action="store_true",
                     help="--mode matrix: also run production control and compute delta")
     args = ap.parse_args()
+
+    if args.spec and not args.legacy:
+        ap.error("--spec changes legacy Hungarian only; pass --legacy explicitly")
 
     if args.mode == "file" and not args.opponent:
         ap.error("--mode file requires --opponent PATH")
@@ -402,11 +406,14 @@ def main():
     matrix_spec = None
     if args.mode == "matrix" and args.spec:
         with open(args.spec, encoding="utf-8") as f:
-            matrix_spec = json.load(f)
+            from tools.legacy_config import translate_spec
+            matrix_spec = translate_spec(json.load(f))
 
     def _matrix_candidate():
+        from src.agent.policy import agent as legacy_candidate
+        selected = legacy_candidate if args.legacy else imported_candidate
         if not matrix_spec:
-            return imported_candidate
+            return selected
 
         def agent(observation, configuration):
             with _strategy.temporary_overrides(
@@ -414,7 +421,7 @@ def main():
                 layers=matrix_spec.get("layers"),
                 params_by_layer=matrix_spec.get("params_by_layer"),
             ):
-                return imported_candidate(observation, configuration)
+                return selected(observation, configuration)
         return agent
 
     matrix_candidate = _matrix_candidate()

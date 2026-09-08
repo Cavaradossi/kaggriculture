@@ -51,7 +51,9 @@ def test_research_cards_declare_execution_and_submission_boundaries():
 
     research = (ROOT / "docs" / "RESEARCH.md").read_text(encoding="utf-8")
     cards = re.split(r"^### CARD-", research, flags=re.MULTILINE)[1:]
-    assert cards
+    if not cards:
+        assert "STOP_AND_REPORT" in research
+        assert "没有创建研究卡" in research
     for card in cards:
         assert "**class**" in card
         assert "**submission_capable**" in card

@@ -54,7 +54,7 @@ def run_cell(straw, melon, seed):
     planner_day.ONE_LAND_STRAWBERRY_CAP = straw
     planner_day.ONE_LAND_MELON_CAP = melon
 
-    from main import agent as live_agent
+    from src.agent.policy import agent as live_agent
 
     env = make("kaggriculture", configuration={"seed": seed})
     t0 = time.perf_counter()

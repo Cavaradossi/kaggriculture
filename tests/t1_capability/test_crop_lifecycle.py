@@ -6,7 +6,7 @@ a version bump that changes the crop lifecycle fails here instead of silently
 invalidating the ledger's yield assumptions.
 
 Why T1 and not T2: nothing here reads `src/agent/ledger`. These are statements
-about the *engine*, exactly like `test_l1_caps.py`. The ledger consumes the
+about the *engine*, exactly like `test_runtime_capabilities.py`. The ledger consumes the
 numbers proven here; T2 checks the ledger's arithmetic on top of them.
 """
 import json

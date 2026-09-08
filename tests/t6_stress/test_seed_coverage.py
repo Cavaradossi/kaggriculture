@@ -62,7 +62,7 @@ if ROOT not in sys.path:
 
 from kaggle_environments import make  # noqa: E402
 
-from main import agent  # noqa: E402
+from src.agent.policy import agent  # noqa: E402
 from src.agent.constants import MAX_SHOP_INSTANCES, SHOPS  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 

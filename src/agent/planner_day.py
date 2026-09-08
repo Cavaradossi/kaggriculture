@@ -8,9 +8,9 @@ from src.agent.constants import (
 from src.agent import budget as budget_mod
 from src.agent.ledger.param_grid import build_param_grid
 from src.agent.archetypes import FERTILIZER_BOOTSTRAP
-from src.agent import e6_consumer  # L3 opponent-flow consumer (takeover D-track)
+from src.agent import opponent_flow_consumer  # L3 opponent-flow consumer (takeover D-track)
 from src.agent import meta_controller  # L4 tournament meta-control (takeover D-track)
-from src.agent import strategy as _strategy  # feature flags (E5-OPTION-002 staged_cap2)
+from src.agent import strategy as _strategy  # feature flags (E5-OPTION-002 staged_land_expansion)
 from src.agent.ledger.absorption import daily_absorption
 
 # Products we liquidate, highest unit value first. Order matters: market orders
@@ -158,14 +158,12 @@ def _terminal_sweep_hires(state, params):
 SEASON_DAYS = 30        # 720 turns / 24 turns-per-day; valid days are 0..29
 LAND_CASH_RESERVE = WORKING_CAPITAL
 ANIMAL_MAX_EXTRA_LAND = 1  # live route-cost ablation; independent of ledger winner
-# Production crop mix selected by the corrected isolated champion gate.  Keep
 # these explicit: they are strategy parameters, not geometry-derived quadrant
 # capacities.  One-land totals are 25W/15M/12C/8T/12S.
 ONE_LAND_WHEAT_BONUS = 9
 ONE_LAND_MELON_CAP = 15
 ONE_LAND_STRAWBERRY_CAP = 18
 # The tracker remains live, but the decision consumer is opt-in.  The paired
-# ablation found no response against the reactive champion and seed-dependent
 # gains/losses against the pressure replay, so no empirical threshold is safe
 # enough to ship as a production default yet.
 def _plant_deadline(crop):
@@ -194,7 +192,7 @@ def _live_land_target(state, seed_cost, want, bootstrap):
     """How many extra quadrants we should own by now.
 
     At bootstrap this is the ledger grid's answer, clamped by opening cash
-    (test_e5_land pins it at 1). After that it is re-derived from LIVE money
+    (test_land_expansion pins it at 1). After that it is re-derived from LIVE money
     every morning: land is the single highest-leverage purchase in the game --
     each quadrant is 25 tiles and melon nets ~118/tile/day -- so we keep
     unlocking NE/SW/SE the moment the cash is there, rather than freezing at
@@ -237,7 +235,7 @@ def _staged_land_target(state, params=None):
     the D5 plant_priority wiring, and the cap1 fallback. The win-rate gate
     decides promotion; until then the flag is OFF and this code path is dead.
     """
-    params = params or _strategy.params(_strategy.L_STAGED_CAP2)
+    params = params or _strategy.params(_strategy.L_STAGED_LAND_EXPANSION)
     day = int(state.day)
     money = state.money()
     owned = max(0, len(list(state.farm.get("unlocked_quadrants", ["NW"]))) - 1)
@@ -297,33 +295,19 @@ def _opponent_net_sell(opp_intervals, product):
         return 0.0
 
 
-# --- option_consumer_v3 (P2 opponent-conditioned ADAPTIVE crop-cap push) -----
-# v3 raises the crop cap toward the v1 push level ONLY when the opponent is
-# actively supplying that crop (exploitable competition) AND the shared market
-# can still absorb more supply (not glutted, price not crashing) AND the crop
-# can still mature and sell before season end. Otherwise it holds the cap at the
-# current standing units (maintain existing crops, start no new cohort). This is
-# the opposite of v1's unconditional fixed push: v1 over-produced even against
-# weak opponents, which turned the shared-market glut into a +637 cash externality
-# for the weak opponent (Q54). v3 conditions expansion on opponent strength, so it
-# keeps the +1699 margin vs the strong champion while removing the weak-opponent
-# externality. See prereg option_consumer_v3_adaptive_q55.json (algorithm FROZEN).
-# --- Q56 signal-layer fix (BUG1 from Q55): price history sampled ONCE per
-# game-day, retained across days within an episode, reset across episodes. The
-# old version reset on every repeated-day turn (day <= _V3_LAST_DAY) so slope
-# was always ~0 and the price-fall guardrail never fired. See prereg
-# option_consumer_signal_layer_fix_q56.json.
-_V3_PRICE_HIST = {}        # crop -> list of (day, price), one point per game-day
-_V3_LAST_RECORDED_DAY = None
-Q56_FEATURE_LOG = []       # LOCAL_DEV distillation samples; never consumed ONLINE
+# Legacy crop-controller state. Price samples are recorded once per game day;
+# archived experiments explain the original implementation and its limitations.
+_DAILY_PRICE_HISTORY = {}        # crop -> list of (day, price), one point per game-day
+_LAST_PRICE_SAMPLE_DAY = None
+CROP_CONTROLLER_FEATURE_LOG = []       # LOCAL_DEV distillation samples; never consumed ONLINE
 
 
-def reset_q56_feature_log():
-    global Q56_FEATURE_LOG
-    Q56_FEATURE_LOG = []
+def reset_crop_feature_log():
+    global CROP_CONTROLLER_FEATURE_LOG
+    CROP_CONTROLLER_FEATURE_LOG = []
 
 
-def _v3_record_prices(crops, prices, day):
+def _record_daily_prices(crops, prices, day):
     """Append ONE price point per game-day to the trailing history.
 
     `day` is the game-day (state.day == step // TURNS_PER_DAY), constant across
@@ -332,14 +316,14 @@ def _v3_record_prices(crops, prices, day):
     rollback (day < last recorded) means a new episode started -> reset so one
     episode never leaks its slope into the next.
     """
-    global _V3_PRICE_HIST, _V3_LAST_RECORDED_DAY
-    new_episode = (_V3_LAST_RECORDED_DAY is not None and day < _V3_LAST_RECORDED_DAY)
+    global _DAILY_PRICE_HISTORY, _LAST_PRICE_SAMPLE_DAY
+    new_episode = (_LAST_PRICE_SAMPLE_DAY is not None and day < _LAST_PRICE_SAMPLE_DAY)
     if new_episode:
-        _V3_PRICE_HIST = {}  # new episode started
-    if _V3_LAST_RECORDED_DAY is None or new_episode or day > _V3_LAST_RECORDED_DAY:
+        _DAILY_PRICE_HISTORY = {}  # new episode started
+    if _LAST_PRICE_SAMPLE_DAY is None or new_episode or day > _LAST_PRICE_SAMPLE_DAY:
         # first call, a day rollback (new episode), or a strictly-greater day:
         # record exactly one sample for this game-day.
-        _V3_LAST_RECORDED_DAY = day
+        _LAST_PRICE_SAMPLE_DAY = day
         for c in crops:
             p = prices.get(c) if isinstance(prices, dict) else None
             if p is None:
@@ -348,20 +332,20 @@ def _v3_record_prices(crops, prices, day):
                 p = float(p)
             except (TypeError, ValueError):
                 continue
-            hist = _V3_PRICE_HIST.setdefault(c, [])
+            hist = _DAILY_PRICE_HISTORY.setdefault(c, [])
             hist.append((day, p))
             if len(hist) > 24:
                 del hist[:len(hist) - 24]
 
 
-def _v3_price_slope(crops, window):
+def _daily_price_change_fraction(crops, window):
     """Trailing price slope per crop over `window` GAME-DAYS: (now - window_ago)/ref.
 
     Returns 0.0 when there is not enough history (no false pause on cold start).
     """
     out = {}
     for c in crops:
-        hist = _V3_PRICE_HIST.get(c, [])
+        hist = _DAILY_PRICE_HISTORY.get(c, [])
         if len(hist) < 2:
             out[c] = 0.0
             continue
@@ -377,7 +361,7 @@ def _v3_price_slope(crops, window):
     return out
 
 
-def _q56_classify_state(recent_net_sell, price_slope, inv_ratio,
+def _classify_opponent_supply_state(recent_net_sell, price_slope, inv_ratio,
                         opp_dump_threshold, price_fall_frac, inv_glut_frac):
     """Pure 4-state classifier for the opponent-conditioned crop controller.
 
@@ -728,7 +712,6 @@ def _visible_reachable_crop_units(farms, crop, day, window_turns):
                 if age < int(spec.get("first_yield_day", 0)):
                     continue
                 # HARVEST + route to shed access + DROP. SELL can occur on the
-                # next observation, matching the Q40 top-tier coverage audit.
                 if 1 + _distance_to_shed(x, y) + 1 <= int(window_turns):
                     total += units
     return total
@@ -810,10 +793,10 @@ def _paid_land_count(state):
     return max(0, len(list(state.farm.get("unlocked_quadrants", ["NW"]))) - 1)
 
 
-def _option_consumer_state(state, buy_land_target, hire_count, plant_caps):
-    if not _strategy.is_enabled(_strategy.L_OPTION_CONSUMER):
+def _fixed_expansion_targets_state(state, buy_land_target, hire_count, plant_caps):
+    if not _strategy.is_enabled(_strategy.L_FIXED_EXPANSION_TARGETS):
         return None
-    params = _strategy.params(_strategy.L_OPTION_CONSUMER)
+    params = _strategy.params(_strategy.L_FIXED_EXPANSION_TARGETS)
     try:
         min_day = int(params.get("min_day", 9))
         max_day = int(params.get("max_day", 18))
@@ -869,13 +852,13 @@ def _option_consumer_state(state, buy_land_target, hire_count, plant_caps):
     }
 
 
-def _apply_option_consumer(state, buy_land_target, hire_count, plant_caps):
-    option_state = _option_consumer_state(
+def _apply_fixed_expansion_targets(state, buy_land_target, hire_count, plant_caps):
+    option_state = _fixed_expansion_targets_state(
         state, buy_land_target, hire_count, plant_caps
     )
     if not option_state or not option_state["triggered"]:
         return buy_land_target, hire_count, plant_caps, option_state
-    params = _strategy.params(_strategy.L_OPTION_CONSUMER)
+    params = _strategy.params(_strategy.L_FIXED_EXPANSION_TARGETS)
     adjusted = dict(plant_caps)
     for crop, key in (
         ("WHEAT", "target_wheat"),
@@ -900,7 +883,6 @@ def _apply_option_consumer(state, buy_land_target, hire_count, plant_caps):
     )
 
 
-# --- option_consumer_v2 (P2 repair lane) ------------------------------------
 # v1 applies a fixed crop-cap push (WHEAT 50->56, STRAWBERRY 34->40, CARROT
 # 4->8, +16 tiles) on days 9-18. On seat/matchup-driven cases this over-commits
 # the daily action budget and the downstream scheduler shifts the high-value
@@ -919,10 +901,10 @@ def _projected_cow_floor(state):
     return max(8, _animal_target(state.day))
 
 
-def _option_consumer_v2_state(state, buy_land_target, hire_count, plant_caps):
-    if not _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_V2):
+def _reserve_guarded_expansion_state(state, buy_land_target, hire_count, plant_caps):
+    if not _strategy.is_enabled(_strategy.L_RESERVE_GUARDED_EXPANSION):
         return None
-    params = _strategy.params(_strategy.L_OPTION_CONSUMER_V2)
+    params = _strategy.params(_strategy.L_RESERVE_GUARDED_EXPANSION)
     try:
         min_day = int(params.get("min_day", 9))
         max_day = int(params.get("max_day", 18))
@@ -1049,8 +1031,8 @@ def _option_consumer_v2_state(state, buy_land_target, hire_count, plant_caps):
     }
 
 
-def _apply_option_consumer_v2(state, buy_land_target, hire_count, plant_caps):
-    option_state = _option_consumer_v2_state(
+def _apply_reserve_guarded_expansion(state, buy_land_target, hire_count, plant_caps):
+    option_state = _reserve_guarded_expansion_state(
         state, buy_land_target, hire_count, plant_caps
     )
     if (not option_state or not option_state["triggered"]
@@ -1066,17 +1048,15 @@ def _apply_option_consumer_v2(state, buy_land_target, hire_count, plant_caps):
     )
 
 
-# --- option_consumer_v3 (P2 opponent-conditioned ADAPTIVE crop-cap push) -----
 # Reuses v1's land/hands push (when triggered) but replaces the fixed crop caps
-# with dynamic, opponent-conditioned caps. The algorithm is FROZEN (prereg Q55):
 # expand toward v1 caps only when the opponent is actively supplying that crop
 # (exploitable competition) AND the shared market can absorb more AND the crop
 # can still mature; otherwise hold at current standing units (maintain existing).
-def _option_consumer_v3_state(state, buy_land_target, hire_count, plant_caps,
+def _supply_conditioned_expansion_state(state, buy_land_target, hire_count, plant_caps,
                               opp_intervals=None, market=None, opp_recent_net=None):
-    if not _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_V3):
+    if not _strategy.is_enabled(_strategy.L_SUPPLY_CONDITIONED_EXPANSION):
         return None
-    params = _strategy.params(_strategy.L_OPTION_CONSUMER_V3)
+    params = _strategy.params(_strategy.L_SUPPLY_CONDITIONED_EXPANSION)
     try:
         min_day = int(params.get("min_day", 9))
         max_day = int(params.get("max_day", 18))
@@ -1120,9 +1100,8 @@ def _option_consumer_v3_state(state, buy_land_target, hire_count, plant_caps,
     mkt = market if isinstance(market, dict) else {}
     prices = mkt.get("prices") if isinstance(mkt.get("prices"), dict) else {}
     inv = mkt.get("inventory") if isinstance(mkt.get("inventory"), dict) else {}
-    _v3_record_prices(crops, prices, day)
-    slope = _v3_price_slope(crops, price_slope_window)
-    # Q56 BUG2: prefer near-window net sell. Cumulative _acc / ledger intervals
+    _record_daily_prices(crops, prices, day)
+    slope = _daily_price_change_fraction(crops, price_slope_window)
     # remain available for other consumers via _opponent_net_sell.
     if isinstance(opp_recent_net, dict) and opp_recent_net:
         opp_pressure = {c: float(opp_recent_net.get(c, 0.0) or 0.0) for c in crops}
@@ -1190,9 +1169,9 @@ def _option_consumer_v3_state(state, buy_land_target, hire_count, plant_caps,
     }
 
 
-def _apply_option_consumer_v3(state, buy_land_target, hire_count, plant_caps,
+def _apply_supply_conditioned_expansion(state, buy_land_target, hire_count, plant_caps,
                               opp_intervals=None, market=None, opp_recent_net=None):
-    option_state = _option_consumer_v3_state(
+    option_state = _supply_conditioned_expansion_state(
         state, buy_land_target, hire_count, plant_caps,
         opp_intervals=opp_intervals, market=market,
         opp_recent_net=opp_recent_net)
@@ -1208,7 +1187,7 @@ def _apply_option_consumer_v3(state, buy_land_target, hire_count, plant_caps,
     )
 
 
-def _q56_arm_caps(arm, state, params):
+def _crop_action_caps(arm, state, params):
     """Map a Q56 crop arm onto plant caps. Crop-only; no land/hands push."""
     base = {
         "WHEAT": int(params.get("base_wheat", 50)),
@@ -1231,7 +1210,7 @@ def _q56_arm_caps(arm, state, params):
     return dict(base)
 
 
-def _q56_feature_key(flags):
+def _supply_feature_key(flags):
     return "%d%d%d%d%d" % (
         int(bool(flags.get("dump"))),
         int(bool(flags.get("withhold"))),
@@ -1241,11 +1220,11 @@ def _q56_feature_key(flags):
     )
 
 
-def _apply_option_consumer_q56(state, plant_caps, opp_recent_net=None, market=None):
+def _apply_supply_crop_controller(state, plant_caps, opp_recent_net=None, market=None):
     """Default-OFF distilled/search crop-cap consumer. Null transform when OFF."""
-    if not _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_Q56):
+    if not _strategy.is_enabled(_strategy.L_SUPPLY_CROP_CONTROLLER):
         return plant_caps, None
-    params = _strategy.params(_strategy.L_OPTION_CONSUMER_Q56)
+    params = _strategy.params(_strategy.L_SUPPLY_CROP_CONTROLLER)
     try:
         min_day = int(params.get("min_day", 9))
         max_day = int(params.get("max_day", 18))
@@ -1265,8 +1244,8 @@ def _apply_option_consumer_q56(state, plant_caps, opp_recent_net=None, market=No
     mkt = market if isinstance(market, dict) else {}
     prices = mkt.get("prices") if isinstance(mkt.get("prices"), dict) else {}
     inv = mkt.get("inventory") if isinstance(mkt.get("inventory"), dict) else {}
-    _v3_record_prices(crops, prices, day)
-    slope = _v3_price_slope(crops, price_slope_window)
+    _record_daily_prices(crops, prices, day)
+    slope = _daily_price_change_fraction(crops, price_slope_window)
     rns = 0.0
     if isinstance(opp_recent_net, dict):
         try:
@@ -1280,10 +1259,10 @@ def _apply_option_consumer_q56(state, plant_caps, opp_recent_net=None, market=No
         inv_ratio = 1.0
     crop_slope = float(slope.get(primary, 0.0) or 0.0)
     maturity_ok = (max_day - day) >= min_mature_days
-    flags = _q56_classify_state(
+    flags = _classify_opponent_supply_state(
         rns, crop_slope, inv_ratio, opp_dump_threshold, price_fall_frac, inv_glut_frac)
     flags["maturity_ok"] = bool(maturity_ok)
-    key = _q56_feature_key(flags)
+    key = _supply_feature_key(flags)
     chosen = arm
     table = params.get("distilled_table") or {}
     if arm == "distilled":
@@ -1291,7 +1270,7 @@ def _apply_option_consumer_q56(state, plant_caps, opp_recent_net=None, market=No
         if chosen not in ("pause", "base", "v1_push"):
             chosen = "base"
     adjusted = dict(plant_caps)
-    adjusted.update(_q56_arm_caps(chosen, state, params))
+    adjusted.update(_crop_action_caps(chosen, state, params))
     rec = {
         "triggered": True,
         "day": day,
@@ -1308,16 +1287,16 @@ def _apply_option_consumer_q56(state, plant_caps, opp_recent_net=None, market=No
     try:
         from src.agent.contracts import RunMode, get_run_mode
         if get_run_mode() != RunMode.ONLINE:
-            Q56_FEATURE_LOG.append(dict(rec))
+            CROP_CONTROLLER_FEATURE_LOG.append(dict(rec))
     except Exception:
         pass
     return adjusted, rec
 
 
-def _herd_feed_oracle_state(state, plant_caps):
-    if not _strategy.is_enabled(_strategy.L_HERD_FEED_ORACLE):
+def _herd_feed_budget_state(state, plant_caps):
+    if not _strategy.is_enabled(_strategy.L_HERD_FEED_BUDGET):
         return None
-    params = _strategy.params(_strategy.L_HERD_FEED_ORACLE)
+    params = _strategy.params(_strategy.L_HERD_FEED_BUDGET)
     try:
         min_day = int(params.get("min_day", 10))
         max_day = int(params.get("max_day", 24))
@@ -1356,11 +1335,11 @@ def _herd_feed_oracle_state(state, plant_caps):
     }
 
 
-def _apply_herd_feed_oracle(state, plant_caps, plant_priority, seed_priority):
-    oracle_state = _herd_feed_oracle_state(state, plant_caps)
+def _apply_herd_feed_budget(state, plant_caps, plant_priority, seed_priority):
+    oracle_state = _herd_feed_budget_state(state, plant_caps)
     if not oracle_state or not oracle_state["triggered"]:
         return plant_caps, plant_priority, seed_priority, oracle_state
-    params = _strategy.params(_strategy.L_HERD_FEED_ORACLE)
+    params = _strategy.params(_strategy.L_HERD_FEED_BUDGET)
     adjusted = dict(plant_caps)
     wheat_needed_cap = (
         state.crop_count("WHEAT")
@@ -1390,18 +1369,18 @@ def _apply_herd_feed_oracle(state, plant_caps, plant_priority, seed_priority):
     )
 
 
-def _resource_oracle_state(state, buy_land_target, hire_count, plant_caps):
+def _fixed_resource_targets_state(state, buy_land_target, hire_count, plant_caps):
     """Legacy Q48 static coarse-posture consumer. Rejected and default OFF.
 
-    When the ``resource_oracle`` layer is enabled, this overrides the crop caps,
+    When the ``fixed_resource_targets`` layer is enabled, this overrides the crop caps,
     land target and (pre-terminal) crew target with the posture serialized by
-    tools/resource_oracle.py. When the layer is disabled it is a
+    tools/fixed_resource_targets.py. When the layer is disabled it is a
     pure no-op: it returns ``None`` and the caller passes the inputs through
-    unchanged, so production stays byte-identical to the staged_cap2 baseline.
+    unchanged, so production stays byte-identical to the staged_land_expansion baseline.
     """
-    if not _strategy.is_enabled(_strategy.L_RESOURCE_ORACLE):
+    if not _strategy.is_enabled(_strategy.L_FIXED_RESOURCE_TARGETS):
         return None
-    params = _strategy.params(_strategy.L_RESOURCE_ORACLE)
+    params = _strategy.params(_strategy.L_FIXED_RESOURCE_TARGETS)
     try:
         posture_land = int(params.get("buy_land", buy_land_target))
         posture_hands = int(params.get("hands", hire_count))
@@ -1419,9 +1398,9 @@ def _resource_oracle_state(state, buy_land_target, hire_count, plant_caps):
     }
 
 
-def _apply_resource_oracle(state, buy_land_target, hire_count, plant_caps,
+def _apply_fixed_resource_targets(state, buy_land_target, hire_count, plant_caps,
                            plant_priority, seed_priority):
-    oracle_state = _resource_oracle_state(state, buy_land_target, hire_count, plant_caps)
+    oracle_state = _fixed_resource_targets_state(state, buy_land_target, hire_count, plant_caps)
     if not oracle_state or not oracle_state.get("enabled"):
         return (buy_land_target, hire_count, plant_caps,
                 plant_priority, seed_priority, oracle_state)
@@ -1462,11 +1441,10 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
     # Always defined; for the staged path the actual purchase is driven by
     # `buy_land_target` in market_planner, so this only matters at bootstrap.
     buy_land = min(want, _affordable_land(seed_cost)) if bootstrap else 0
-    # E5-OPTION-002: when the staged_cap2 flag is ON, derive the land target
     # from the day/cash schedule instead of the frozen ledger `want`. The
     # proven cap1 path (flag OFF) is left byte-for-byte unchanged.
-    staged = _strategy.is_enabled(_strategy.L_STAGED_CAP2)
-    staged_params = _strategy.params(_strategy.L_STAGED_CAP2)
+    staged = _strategy.is_enabled(_strategy.L_STAGED_LAND_EXPANSION)
+    staged_params = _strategy.params(_strategy.L_STAGED_LAND_EXPANSION)
     if staged:
         buy_land_target = _staged_land_target(state, staged_params)
     else:
@@ -1478,7 +1456,6 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         # extra quadrant.  Paired local ablation (seeds 0..2) gave cap-1
         # 17.9k..25.3k versus cap-2 13.1k..18.3k.  Keep this empirical guard
         # separate from the ledger winner until route costs enter that oracle.
-        # E5-OPTION-002 (staged_cap2 ON) deliberately lifts the clamp: the
         # staged bundle's whole point is the 2nd/3rd land expansion, and the
         # router already walks every unlocked tile, so the cap1 regression is not
         # a foregone conclusion once the land-aware caps + strawberry cohort
@@ -1552,9 +1529,8 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         # promoted one-land cash allocation instead of letting a second WHEAT
         # tranche consume all diversified-crop seed cash.
         seed_priority = ["MELON", "STRAWBERRY", "CARROT", "TOMATO", "WHEAT"]
-    # L3 opponent-flow consumer (takeover D-track). Delegated to e6_consumer,
     # which shifts WHEAT/MELON tiles when the public conservation tracker says
-    # the opponent is a net WHEAT buyer. Gated by the ``e6_consumer`` strategy
+    # the opponent is a net WHEAT buyer. Gated by the ``opponent_flow_consumer`` strategy
     # flag in params/strategy.json (pinned by the experiment-decision contract).
     # The layer promotes only after the BLUEPRINT double gate passes.
     # Past a crop's planting deadline the seed can never mature -- zero the cap
@@ -1598,29 +1574,28 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         buy_land_target = min(buy_land_target, owned)
         for crop in ("STRAWBERRY", "MELON", "CARROT", "TOMATO"):
             plant_caps[crop] = min(int(plant_caps.get(crop, 0)), state.crop_count(crop))
-    buy_land_target, hire_count, plant_caps, option_consumer_state = (
-        _apply_option_consumer(state, buy_land_target, hire_count, plant_caps)
+    buy_land_target, hire_count, plant_caps, fixed_expansion_targets_state = (
+        _apply_fixed_expansion_targets(state, buy_land_target, hire_count, plant_caps)
     )
-    buy_land_target, hire_count, plant_caps, option_consumer_v2_state = (
-        _apply_option_consumer_v2(state, buy_land_target, hire_count, plant_caps)
+    buy_land_target, hire_count, plant_caps, reserve_guarded_expansion_state = (
+        _apply_reserve_guarded_expansion(state, buy_land_target, hire_count, plant_caps)
     )
-    buy_land_target, hire_count, plant_caps, option_consumer_v3_state = (
-        _apply_option_consumer_v3(
+    buy_land_target, hire_count, plant_caps, supply_conditioned_expansion_state = (
+        _apply_supply_conditioned_expansion(
             state, buy_land_target, hire_count, plant_caps,
             opp_intervals=opp_intervals, market=market,
             opp_recent_net=opp_recent_net)
     )
-    plant_caps, option_consumer_q56_state = _apply_option_consumer_q56(
+    plant_caps, supply_crop_controller_state = _apply_supply_crop_controller(
         state, plant_caps, opp_recent_net=opp_recent_net, market=market)
-    plant_caps, plant_priority, seed_priority, herd_feed_oracle_state = (
-        _apply_herd_feed_oracle(
+    plant_caps, plant_priority, seed_priority, herd_feed_budget_state = (
+        _apply_herd_feed_budget(
             state, plant_caps, plant_priority, seed_priority
         )
     )
-    # P2/P3 resource-oracle lane (default OFF). Pure no-op unless the
-    # ``resource_oracle`` layer is enabled; see _apply_resource_oracle.
+    # ``fixed_resource_targets`` layer is enabled; see _apply_fixed_resource_targets.
     (buy_land_target, hire_count, plant_caps, plant_priority, seed_priority,
-     resource_oracle_state) = _apply_resource_oracle(
+     fixed_resource_targets_state) = _apply_fixed_resource_targets(
         state, buy_land_target, hire_count, plant_caps,
         plant_priority, seed_priority,
     )
@@ -1669,7 +1644,7 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         "sell_products": list(SELL_PRODUCTS),
         "buy_land": buy_land,
         "buy_land_target": buy_land_target,
-        "staged_cap2": staged,
+        "staged_land_expansion": staged,
         "spatial_cluster": bool(
             _strategy.is_enabled(_strategy.L_SPATIAL_CLUSTER)
             or (staged and staged_params.get("spatial_cluster", True))
@@ -1735,16 +1710,16 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         ),
         "pressure_exec_macro_state": pressure_exec_macro,
         "backlog_crew": _strategy.is_enabled(_strategy.L_BACKLOG_CREW),
-        "option_consumer": _strategy.is_enabled(_strategy.L_OPTION_CONSUMER),
-        "option_consumer_state": option_consumer_state,
-        "option_consumer_v2": _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_V2),
-        "option_consumer_v2_state": option_consumer_v2_state,
-        "option_consumer_v3": _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_V3),
-        "option_consumer_v3_state": option_consumer_v3_state,
-        "option_consumer_q56": _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_Q56),
-        "option_consumer_q56_state": option_consumer_q56_state,
-        "herd_feed_oracle": _strategy.is_enabled(_strategy.L_HERD_FEED_ORACLE),
-        "herd_feed_oracle_state": herd_feed_oracle_state,
+        "fixed_expansion_targets": _strategy.is_enabled(_strategy.L_FIXED_EXPANSION_TARGETS),
+        "fixed_expansion_targets_state": fixed_expansion_targets_state,
+        "reserve_guarded_expansion": _strategy.is_enabled(_strategy.L_RESERVE_GUARDED_EXPANSION),
+        "reserve_guarded_expansion_state": reserve_guarded_expansion_state,
+        "supply_conditioned_expansion": _strategy.is_enabled(_strategy.L_SUPPLY_CONDITIONED_EXPANSION),
+        "supply_conditioned_expansion_state": supply_conditioned_expansion_state,
+        "supply_crop_controller": _strategy.is_enabled(_strategy.L_SUPPLY_CROP_CONTROLLER),
+        "supply_crop_controller_state": supply_crop_controller_state,
+        "herd_feed_budget": _strategy.is_enabled(_strategy.L_HERD_FEED_BUDGET),
+        "herd_feed_budget_state": herd_feed_budget_state,
         "capital_payback": _strategy.is_enabled(_strategy.L_CAPITAL_PAYBACK),
         "animal_roi_guard": _strategy.is_enabled(_strategy.L_ANIMAL_ROI_GUARD),
     }
@@ -1786,7 +1761,6 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
                     int(macro.get("production_melon_cap", 8)),
                 )
             plan["plant_caps"] = plant_caps
-    # P5 (post-P4, EXPERIMENT_HISTORY 16.19.10): the 3 graph-mined divergences are REAL
     # (state-controlled re-mine 6/6 persist), but the cause is day-level planner
     # resource allocation, not turn-scheduler task rank. So these corrections are
     # planner-authored flags consumed by scheduler_turn.py -- the DEFAULT (layer
@@ -1796,18 +1770,13 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
         herd_n = len(state.animal_structures())
         # Axis 1 -- early tend existing animals: signal the scheduler to route
         # idle/available units to uncared animals (CARE) at highest priority.
-        # CRITICAL coupling (found via P5 diagnostic): the scheduler's branch order
         # is fed -> care, so an UNFED animal only ever gets a FEED task, and FEED
         # only fires if a unit / the shed has WHEAT. Without wheat procurement
         # the animal stays unfed and no CARE task is ever generated -- which is
-        # exactly why P0's care-rank tweak was a no-op. So enabling route_animal_care
         # ALSO forces the wheat top-up (Axis 2's signal) so animals get fed -> cared.
         if bool(planner_behavior_params.get("route_animal_care", False)):
-            # P8 conditional gate: default mode="day" keeps the legacy fixed-day
             # window (zero-regression vs production). The conditional modes fire
             # care-routing + the coupled wheat topup ONLY when there is real
-            # upkeep backlog to clear (uncared animals), mirroring the P7 Axis-3
-            # conditional rule. This is the fragile-seed guard the P6/P7 Gate-B
             # failures demanded: on seeds/states where forcing early care backfires
             # (no backlog to clear) the gate is a no-op -> production-identical.
             care_mode = planner_behavior_params.get("route_animal_care_mode", "day")
@@ -1838,8 +1807,6 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
                     plan[_prio].remove("WHEAT")
                     plan[_prio].insert(0, "WHEAT")
             plan["early_wheat_topup"] = True
-        # Axis 3 -- large-herd midgame CONDITIONAL rule (P7, EXPERIMENT_HISTORY 16.19.13):
-        # P6 Gate-B proved the OLD unconditional cap-scaling crashed fragile seeds
         # (forced large_herd_redirect=True -> train min ratio 0.8477). Fix: only
         # divert cash-crop expansion / stop FERTILIZER sales when there is REAL
         # upkeep to redirect to -- i.e. uncared animals exist -- and scale the
@@ -1866,8 +1833,8 @@ def decide(state, allow_rescore=True, opp_intervals=None, opp_money=None, market
                         p for p in plan["sell_products"] if p != "FERTILIZER"]
     # L3 is controlled only by params/strategy.json. Offline A/B tools use the
     # explicit strategy.temporary_overrides context instead of a second flag.
-    if e6_consumer.is_enabled() and opp_intervals:
-        plan = e6_consumer.apply_production(
+    if opponent_flow_consumer.is_enabled() and opp_intervals:
+        plan = opponent_flow_consumer.apply_production(
             plan, opp_intervals, confidence=opp_confidence
         )
     # L4: tournament meta-control -- calibrate risk to the live money lead/lag

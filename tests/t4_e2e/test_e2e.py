@@ -5,7 +5,7 @@ from kaggle_environments import make
 # Load through main.py so the import path matches the real Kaggle submission
 # (BLUEPRINT §191: "only invoked via main.py"). This removes the exec()-based
 # __file__ NameError that was the root cause of the [3000, 3000] false green.
-from main import agent
+from src.agent.policy import agent
 from src.agent.contracts import RunMode, set_run_mode
 
 

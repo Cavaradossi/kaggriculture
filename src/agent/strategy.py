@@ -1,21 +1,8 @@
-"""Strategy feature-flag layer (takeover addition: D-track L2/L3/L4).
+"""Legacy Hungarian configuration; King does not consume these keys.
 
-This is deliberately ORTHOGONAL to the degrade ladder in ``degrade.py``. The
-ladder is about shedding expensive stages when the turn budget is exhausted;
-these flags are about *promoting* optional strategic layers (market impact,
-opponent-flow consumer, tournament meta-control) that have passed the BLUEPRINT
-double gate (mean + min non-regression on the frozen replay pool).
-
-Promotion discipline (BLUEPRINT §3 / AC-D):
-  * Research layers default to ``false``. The promoted staged-cap2 path is an
-    explicit production setting; the opening book is independently controlled;
-    new experimental
-    layers must not be enabled by default.
-  * A layer may be flipped on only after the paired replay-pool gate shows no
-    mean AND no min regression against every pool opponent. The evidence lives
-    in ``src/agent/experiments/results/``.
-
-The loader mirrors ``budget.py``: cached, RunMode-aware, never raises ONLINE.
+Optional layers remain off unless previously promoted. New behavior requires
+paired Wilson/CVaR10 evidence and release verification, not replay correlation.
+The cached loader validates inputs and returns conservative defaults online.
 """
 import json
 import os
@@ -26,16 +13,15 @@ from src.agent.contracts import RunMode, get_run_mode
 
 # Layer keys. Keep in sync with params/strategy.json.
 L_MARKET_IMPACT = "market_impact"   # L2: shared-price coordination / sell cadence
-L_E6_CONSUMER = "e6_consumer"       # L3: opponent-flow-driven production + sell hold
+L_OPPONENT_FLOW_CONSUMER = "opponent_flow_consumer"       # L3: opponent-flow-driven production + sell hold
 L_META_CONTROL = "meta_control"     # L4: in-game lead/lag risk calibration
-# E5-OPTION-002: staged second/third land expansion bundle. When ON, the day
 # planner derives the land target from a day/cash/crew precondition schedule
 # (LAND_2 ~day6, LAND_3 ~day10, mirroring live Top-10) instead of the frozen
 # ledger `want` (which pins us at 1 extra quadrant forever). The scheduler also
 # reads plan["plant_priority"] so the expanded board diversifies into
 # STRAWBERRY rather than being swallowed by MELON/WHEAT. Defaults OFF per the
 # BLUEPRINT promotion discipline: must pass the strict paired gate before ON.
-L_STAGED_CAP2 = "staged_cap2"
+L_STAGED_LAND_EXPANSION = "staged_land_expansion"
 L_SPATIAL_CLUSTER = "spatial_cluster"  # P1: crop-layout bias, independent of land
 L_TERMINAL_CREW = "terminal_crew"      # P1: cheap day-29 liquidation labour
 L_TERMINAL_SWEEP = "terminal_sweep"    # dynamic day-29 crew from visible work
@@ -49,18 +35,16 @@ L_OPPONENT_SUPPLY_PRESSURE = "opponent_supply_pressure"  # market: front-run vis
 L_MARKET_COMMITMENT_GUARD = "market_commitment_guard"  # macro: freeze shallow crop commitments under current market glut
 L_SUPPLY_AWARE_MACRO = "supply_aware_macro"  # macro: day9-11 visible MELON pressure response
 L_PRESSURE_EXEC_MACRO = "pressure_exec_macro"  # macro: visible pressure plus self executable harvest/sell chain
-L_OPTION_CONSUMER = "option_consumer"  # macro: P2 day-boundary coupled option consumer
-L_OPTION_CONSUMER_V2 = "option_consumer_v2"  # macro: P2 repair lane -- v1 push + mechanistic joint-risk fallback to maintain
-L_OPTION_CONSUMER_V3 = "option_consumer_v3"  # macro: P2 opponent-conditioned ADAPTIVE crop-cap push (v3): expand only when opponent is actively supplying (exploitable competition) AND market can absorb; otherwise maintain existing crops. Decouples v1's fixed push from a dynamic, observable, opponent-conditioned production commitment. REJECTED_PHASE_A 2026-08-16: 64-seed paired gate failed C1/C2/C3 -- frozen 'expand-on-dump' over-produced into falling markets vs BOTH opponents (strong: opp cash +5862 vs v1's -1292, own -6637; weak: opp cash +607, own -8412). Layer stays default-OFF; no tuning (freeze discipline); archive with cooldown like option_consumer_v2. See prereg option_consumer_v3_adaptive_q55.json.
-L_OPTION_CONSUMER_Q56 = "option_consumer_q56"  # Q56 distilled crop-cap arm (pause/base/v1_push/table). Default OFF. Does not revive Q55 dump->expand.
-L_HERD_FEED_ORACLE = "herd_feed_oracle"  # macro: joint feed reserve and herd retention oracle
-L_RESOURCE_ORACLE = "resource_oracle"  # legacy Q48 static coarse-posture surrogate; rejected/default OFF
+L_FIXED_EXPANSION_TARGETS = "fixed_expansion_targets"  # macro: P2 day-boundary coupled option consumer
+L_RESERVE_GUARDED_EXPANSION = "reserve_guarded_expansion"  # macro: P2 repair lane -- v1 push + mechanistic joint-risk fallback to maintain
+L_SUPPLY_CONDITIONED_EXPANSION = "supply_conditioned_expansion"  # legacy supply-conditioned crop targets
+L_SUPPLY_CROP_CONTROLLER = "supply_crop_controller"  # Q56 distilled crop-cap arm (pause/base/v1_push/table). Default OFF. Does not revive Q55 dump->expand.
+L_HERD_FEED_BUDGET = "herd_feed_budget"  # macro: joint feed reserve and herd retention oracle
+L_FIXED_RESOURCE_TARGETS = "fixed_resource_targets"  # legacy Q48 static coarse-posture surrogate; rejected/default OFF
 L_BACKLOG_CREW = "backlog_crew"        # macro: raise crew target when same-day maintenance backlog exceeds capacity
 L_CAPITAL_PAYBACK = "capital_payback"  # macro: stop late animal capex with too little payback runway
 L_ANIMAL_ROI_GUARD = "animal_roi_guard"  # macro: species-specific remaining-runway ROI gate
-# P0 (2026-08-13): mechanism-constrained-imitation knobs for the three
 # graph-mined behavioral axes (policy_graph_self.json divergences). Each axis is
-# OFF by default; only an offline search (Cursor P1) may flip them via
 # temporary_overrides, and they promote ONLY through the BLUEPRINT double gate.
 # The DEFAULT (layer OFF) must remain byte-identical to production -- every
 # override in scheduler_turn.py is guarded by `if behavior[...]`.
@@ -80,18 +64,17 @@ L_SUPPLY_INTERVAL = "supply_interval"      # E3 hold sells when opp dumps
 # maintenance. Hungarian runs ONCE per day (or on quadrant growth); each turn
 # validates existing assignments, releases invalid targets, greedily reassigns
 # released units, and preempts for rank-0 (dying) tasks. This eliminates the
-# per-turn reassignment churn that causes 51% move share. mission_stick failed
 # because it patched Hungarian post-hoc; this replaces the re-run entirely.
 L_ASSIGNMENT_CACHE = "assignment_cache"
 
-ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
+ALL_LAYERS = (L_MARKET_IMPACT, L_OPPONENT_FLOW_CONSUMER, L_META_CONTROL, L_STAGED_LAND_EXPANSION,
               L_SPATIAL_CLUSTER, L_TERMINAL_CREW, L_TERMINAL_SWEEP, L_OPENING_BOOK,
               L_SHARED_PICKUP_BUDGET, L_PHASE_POLICY, L_MACRO_MIX,
               L_DEADLINE_SCHED, L_MARKET_PRIORITY, L_OPPONENT_SUPPLY_PRESSURE,
               L_MARKET_COMMITMENT_GUARD, L_SUPPLY_AWARE_MACRO,
-              L_PRESSURE_EXEC_MACRO,               L_OPTION_CONSUMER, L_OPTION_CONSUMER_V2,
-              L_OPTION_CONSUMER_V3, L_OPTION_CONSUMER_Q56,
-              L_HERD_FEED_ORACLE, L_RESOURCE_ORACLE,
+              L_PRESSURE_EXEC_MACRO,               L_FIXED_EXPANSION_TARGETS, L_RESERVE_GUARDED_EXPANSION,
+              L_SUPPLY_CONDITIONED_EXPANSION, L_SUPPLY_CROP_CONTROLLER,
+              L_HERD_FEED_BUDGET, L_FIXED_RESOURCE_TARGETS,
               L_BACKLOG_CREW, L_CAPITAL_PAYBACK, L_ANIMAL_ROI_GUARD,
               L_BEHAVIORAL_SEARCH, L_PLANNER_BEHAVIOR, L_PLAN_CACHE,
               L_INVENTORY_CONTROL, L_MISSION_STICK, L_DAY_CASH_DP,
@@ -99,9 +82,9 @@ ALL_LAYERS = (L_MARKET_IMPACT, L_E6_CONSUMER, L_META_CONTROL, L_STAGED_CAP2,
 
 DEFAULTS = {
     L_MARKET_IMPACT: False,
-    L_E6_CONSUMER: False,
+    L_OPPONENT_FLOW_CONSUMER: False,
     L_META_CONTROL: False,
-    L_STAGED_CAP2: False,
+    L_STAGED_LAND_EXPANSION: False,
     L_SPATIAL_CLUSTER: False,
     L_TERMINAL_CREW: False,
     L_TERMINAL_SWEEP: False,
@@ -115,12 +98,12 @@ DEFAULTS = {
     L_MARKET_COMMITMENT_GUARD: False,
     L_SUPPLY_AWARE_MACRO: False,
     L_PRESSURE_EXEC_MACRO: False,
-    L_OPTION_CONSUMER: False,
-    L_OPTION_CONSUMER_V2: False,
-    L_OPTION_CONSUMER_V3: False,
-    L_OPTION_CONSUMER_Q56: False,
-    L_HERD_FEED_ORACLE: False,
-    L_RESOURCE_ORACLE: False,
+    L_FIXED_EXPANSION_TARGETS: False,
+    L_RESERVE_GUARDED_EXPANSION: False,
+    L_SUPPLY_CONDITIONED_EXPANSION: False,
+    L_SUPPLY_CROP_CONTROLLER: False,
+    L_HERD_FEED_BUDGET: False,
+    L_FIXED_RESOURCE_TARGETS: False,
     L_BACKLOG_CREW: False,
     L_CAPITAL_PAYBACK: False,
     L_ANIMAL_ROI_GUARD: False,
@@ -149,7 +132,7 @@ PARAM_DEFAULTS = {
         # the shared book is already glutted (in addition to SELL_CAP_PER_TURN).
         "glut_sell_cap": 3,
     },
-    L_E6_CONSUMER: {
+    L_OPPONENT_FLOW_CONSUMER: {
         "enabled": False,
         # Signed midpoint (buy - sell) of opponent WHEAT flow above which we
         # shift tiles from shallow MELON into WHEAT to defend feed/cash supply.
@@ -172,7 +155,7 @@ PARAM_DEFAULTS = {
         # and one extra land when affordable.
         "lag_frac_risk": -0.10,
     },
-    L_STAGED_CAP2: {
+    L_STAGED_LAND_EXPANSION: {
         "first_land_day": 6,
         "second_land_day": 11,
         "third_land_day": 12,
@@ -259,7 +242,7 @@ PARAM_DEFAULTS = {
         "healthy_price_ratio": 0.70,
         "sell_cap": 48,
     },
-    L_OPTION_CONSUMER: {
+    L_FIXED_EXPANSION_TARGETS: {
         "min_day": 9,
         "max_day": 18,
         "min_cash_after_land": 900,
@@ -273,9 +256,9 @@ PARAM_DEFAULTS = {
         "target_carrot": 8,
         "target_tomato": 0,
     },
-    L_OPTION_CONSUMER_V2: {
+    L_RESERVE_GUARDED_EXPANSION: {
         # v2 reuses v1's push vocabulary; the repair is the joint-risk fallback
-        # (see planner_day._option_consumer_v2_state), not new option targets.
+        # (see planner_day._reserve_guarded_expansion_state), not new option targets.
         "min_day": 9,
         "max_day": 18,
         "min_cash_after_land": 900,
@@ -303,11 +286,10 @@ PARAM_DEFAULTS = {
         # safety comes from the cash/shed/cow checks, not a blind cap.
         "crop_push_headroom": 16,
     },
-    L_OPTION_CONSUMER_V3: {
+    L_SUPPLY_CONDITIONED_EXPANSION: {
         # v3 REPLACES v1's fixed crop-cap push with a dynamic, opponent-conditioned
         # cap. It keeps v1's land/hands push (when triggered) but computes each
         # crop's cap at decision time from opponent flow + shared-market signals.
-        # All thresholds below are FROZEN (prereg Q55): no post-hoc tuning.
         "min_day": 9,
         "max_day": 18,
         "min_cash_after_land": 900,
@@ -330,7 +312,7 @@ PARAM_DEFAULTS = {
         "min_liquidation_days": 8,   # liquidation guard (mirror v2)
         "recent_net_window_days": 1,  # Q56 BUG2: dump/withhold uses near-window, not _acc
     },
-    L_OPTION_CONSUMER_Q56: {
+    L_SUPPLY_CROP_CONTROLLER: {
         "min_day": 9,
         "max_day": 18,
         "arm": "base",
@@ -347,7 +329,7 @@ PARAM_DEFAULTS = {
         "price_slope_window": 6,
         "distilled_table": {},
     },
-    L_HERD_FEED_ORACLE: {
+    L_HERD_FEED_BUDGET: {
         "min_day": 10,
         "max_day": 24,
         "min_herd": 10,
@@ -356,10 +338,9 @@ PARAM_DEFAULTS = {
         "min_wheat_cap": 50,
         "freeze_crops": ["STRAWBERRY", "MELON", "CARROT", "TOMATO"],
     },
-    L_RESOURCE_ORACLE: {
-        # Posture produced by the rejected Q48 static surrogate. Consumed
+    L_FIXED_RESOURCE_TARGETS: {
         # ONLY when this layer is enabled. When OFF the consumer is a no-op and
-        # production is byte-identical to the staged_cap2 baseline. The posture
+        # production is byte-identical to the staged_land_expansion baseline. The posture
         # values below are the surrogate's current output and are NOT promoted
         # until the closed-loop paired gate (tools/winrate_gate.py --mode file)
         # shows STRICTLY_BETTER with no crash/regression.
@@ -381,7 +362,6 @@ PARAM_DEFAULTS = {
         "min_roi": 1.0,
         "sellable_until_day": 28,
     },
-    # P0 behavioral-search knobs (graph-mined axes). All OFF by default.
     L_BEHAVIORAL_SEARCH: {
         # Axis 1 -- opening CARE: winner CAREs animals on day 0..open_care_day;
         # we PASS (policy_graph divergence #1). Elevates the CARE task rank so a
@@ -401,22 +381,15 @@ PARAM_DEFAULTS = {
         "large_herd_rebalance": False,
         "large_herd_threshold": 12,
     },
-    # P5 (post-P4, EXPERIMENT_HISTORY 16.19.10): the 3 graph-mined divergences are REAL
     # (state-controlled re-mine 6/6 persist), but the cause is day-level planner
-    # resource allocation, not turn-scheduler task rank (that is why P0's
     # behavioral_search knobs were no-ops). These planner-authored flags are
     # consumed by scheduler_turn.py under the same guard pattern. ALL OFF; the
     # DEFAULT (layer OFF) must stay byte-identical to production.
     L_PLANNER_BEHAVIOR: {
         # Axis 1 -- early tend existing animals: route idle/available units to
-        # uncared animals (CARE) at highest priority. GATING (P8): the OLD fixed
         # day window (route_animal_care_day) forced care onto every seed during
-        # opening days, which crashed fragile seeds (P6/P7 Gate-B, train min
-        # ratio 0.8477). P8 adds a state predicate so care fires ONLY when there
         # is real upkeep backlog (uncared animals) -- the same observable-state
-        # guard P7 already shipped for Axis 3. mode="day" reproduces the legacy
         # window (default, zero-regression); "uncared" / "uncared_herd" are the
-        # conditional variants P8 searches. route_animal_care_day is the safety
         # cap (max day the gate may still fire) in every mode.
         "route_animal_care": False,
         "route_animal_care_day": 3,
@@ -426,11 +399,9 @@ PARAM_DEFAULTS = {
         # and let a hungry in-place animal top up the shed via BUY_PRODUCT WHEAT.
         "early_wheat_priority": False,
         "early_wheat_day": 3,
-        # Axis 3 -- large-herd midgame CONDITIONAL rule (P7): only shrink
         # cash-crop expansion / stop selling FERTILIZER when uncared animals exist
         # (real upkeep to redirect to), scaling the diversion proportionally to the
         # uncared share, capped at large_herd_crop_factor (max diversion fraction).
-        # Fixes the P6 Gate-B crash where the OLD unconditional scaling killed fragile
         # seeds (train min ratio 0.8477). Large-herd but already-tended -> no-op.
         "large_herd_redirect": False,
         "large_herd_threshold": 12,

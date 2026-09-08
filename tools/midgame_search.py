@@ -7,7 +7,7 @@ Combos are injected in memory via strategy.temporary_overrides.
 Two-stage filter, both required:
   1. vs-PASS screen: every seed >= 0.98 x that seed's production baseline,
      mean not worse, min >= 0.98 x baseline min (anti-overfit).
-  2. tools/stage2_verify.py --mode pool STRICTLY_BETTER (Wilson ci_low>0.5
+  2. tools/candidate_confirmation.py --mode pool STRICTLY_BETTER (Wilson ci_low>0.5
      and mean/min non-regression vs production on the frozen replay pool).
 
 This is not a revival of param_search.py / herd_sweep.py.
@@ -66,7 +66,7 @@ def _init():
         sys.path.insert(0, ROOT)
     from src.agent.contracts import RunMode, set_run_mode
     from src.agent.policy import reset_sessions
-    from main import agent as a
+    from src.agent.policy import agent as a
     _AGENT = a
     set_run_mode(RunMode.LOCAL_DEV)
     reset_sessions()
@@ -125,8 +125,8 @@ def _run(job):
 
     reset_sessions()
     with STRAT.temporary_overrides(
-            layers={"staged_cap2": True},
-            params_by_layer={"staged_cap2": dict(combo)}):
+            layers={"staged_land_expansion": True},
+            params_by_layer={"staged_land_expansion": dict(combo)}):
         env = kaggle_environments.make(
             "kaggriculture", configuration={"seed": seed})
         env.run([_AGENT, "pass"])
@@ -153,9 +153,9 @@ def _screen_gate(rewards, baseline_by_seed, seeds):
     return True, "pass"
 
 
-def _run_stage2(search_json, output, best_json, top_k):
+def _run_confirmation(search_json, output, best_json, top_k):
     cmd = [
-        sys.executable, os.path.join(ROOT, "tools", "stage2_verify.py"),
+        sys.executable, os.path.join(ROOT, "tools", "candidate_confirmation.py"),
         "--search-json", search_json,
         "--mode", "pool",
         "--top-k", str(top_k),
@@ -275,7 +275,7 @@ def main():
     elif not survivors:
         print("no screen survivors; stage2 not run")
     else:
-        stage2_rc = _run_stage2(args.output, stage2_out, stage2_best,
+        stage2_rc = _run_confirmation(args.output, stage2_out, stage2_best,
                                 args.top_k)
         if os.path.exists(stage2_out):
             report = json.load(open(stage2_out, encoding="utf-8"))

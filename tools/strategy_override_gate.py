@@ -15,7 +15,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from kaggle_environments import make  # noqa: E402
-from main import agent as BASE_AGENT  # noqa: E402
+from src.agent.policy import agent as BASE_AGENT  # noqa: E402
 from src.agent import strategy as _strategy  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
@@ -24,7 +24,8 @@ from tools.winrate_gate import classify_verdict, seed_cluster_summary  # noqa: E
 
 def _load_spec(path):
     with open(path, encoding="utf-8") as f:
-        spec = json.load(f)
+        from tools.legacy_config import translate_spec
+        spec = translate_spec(json.load(f))
     if not isinstance(spec, dict):
         raise ValueError("override spec must be a JSON object")
     return spec

@@ -14,7 +14,7 @@ FERT_STOCK_DAYS = 4
 # still on hand at the final turn are worth exactly nothing.
 LIQUIDATE_FROM_DAY = 28
 
-# Opponent-aware sell-HOLD (L3 e6_consumer) only withholds a crop when its quote
+# Opponent-aware sell-HOLD (L3 opponent_flow_consumer) only withholds a crop when its quote
 # is already SOFT (below this fraction of base), i.e. the opponent is actively
 # crashing that market. If the price is still healthy we sell and capture it --
 # holding a high-quoting crop would just forfeit revenue, not protect anything.
@@ -32,7 +32,7 @@ from src.agent.capability import CAP_ID
 from src.agent.ledger.core import check_shed_inequality
 from src.agent.ledger.absorption import daily_absorption
 from src.agent.strategy import is_enabled as strategy_is_enabled, params as strategy_params
-from src.agent import market_impact, e6_consumer  # L2 / L3 sell-side layers
+from src.agent import market_impact, opponent_flow_consumer  # L2 / L3 sell-side layers
 from src.agent import strategy as _strategy
 
 # Hire pricing comes from constants.hire_cost (HIRE-FIB-001). This module used to
@@ -584,7 +584,7 @@ def build_market_orders(state, plan, budget, profile, opp_intervals=None,
     # strategy flags are on. During end-game liquidation we ignore the hold
     # signal: dumping beats holding when goods score nothing.
     mi_caps = market_impact.advise(state, plan, liquidate=liquidate)
-    e6_hold = e6_consumer.sell_hold_products(
+    e6_hold = opponent_flow_consumer.sell_hold_products(
         opp_intervals, confidence=opp_confidence
     )
     hold_set = set() if liquidate else set(e6_hold)

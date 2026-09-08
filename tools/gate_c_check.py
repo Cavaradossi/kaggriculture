@@ -8,7 +8,7 @@ P10 found a win-rate Gate-B survivor: crop caps w50_m15_s34
 production champion 17/0/7 (ci_low=0.508) under the paired win-rate gate.
 
 P11 distills that survivor into the production default by editing
-`src/agent/params/strategy.json` (staged_cap2 caps). After the edit, this
+`src/agent/params/strategy.json` (staged_land_expansion caps). After the edit, this
 harness re-confirms the *baked-in* default still beats the *old champion*
 under the SAME win-rate gate (Gate C). Promotion (committing the
 strategy.json edit) is only authorized if this returns STRICTLY_BETTER.
@@ -108,15 +108,15 @@ def _make_agent(override_caps):
     Per-call temporary_overrides so the two seats can share one process without
     leaking caps. Pool workers must not spawn children (Windows daemons).
     """
-    from main import agent as imported_agent
+    from src.agent.policy import agent as imported_agent
     from src.agent import strategy as _strategy
 
     def agent(observation, configuration):
         if override_caps is None:
             return imported_agent(observation, configuration)
         with _strategy.temporary_overrides(
-                layers={"staged_cap2": True},
-                params_by_layer={"staged_cap2": override_caps}):
+                layers={"staged_land_expansion": True},
+                params_by_layer={"staged_land_expansion": override_caps}):
             return imported_agent(observation, configuration)
     return agent
 
@@ -145,10 +145,10 @@ def _run_one_game(args):
     }
 
 
-def _load_strategy_staged_cap2(path):
+def _load_strategy_staged_land_expansion(path):
     with open(path) as f:
         cfg = json.load(f)
-    sc = cfg["params"]["staged_cap2"]
+    sc = cfg["params"]["staged_land_expansion"]
     return {
         "wheat_full_cap": sc["wheat_full_cap"],
         "melon_early_cap": sc["melon_early_cap"],
@@ -161,7 +161,7 @@ def _load_strategy_staged_cap2(path):
 def _verify_on_disk_against_args(strategy_path, wheat, melon, straw):
     """Abort unless the on-disk strategy.json already encodes the distilled caps
     we are about to verify. Prevents silently running Gate C on the wrong config."""
-    disk = _load_strategy_staged_cap2(strategy_path)
+    disk = _load_strategy_staged_land_expansion(strategy_path)
     expect = {
         "wheat_full_cap": wheat,
         "melon_early_cap": melon,

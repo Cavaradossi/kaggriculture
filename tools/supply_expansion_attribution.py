@@ -1,32 +1,34 @@
-"""Q54 -- option_consumer v1 component ablation (multi-arm trace harness).
+"""Q55 -- option_consumer v3 adaptive crop-cap push: 3-arm attribution + promotion gate.
 
 Reuses the Q53 trace machinery (TraceRecorder / instrument_engine / frozen-artifact
-loader / schema q53-trace-v1) but generalizes from a 2-arm (cand/ctrl) contrast to a
-5-arm COMPONENT ABLATION:
+loader / schema q53-trace-v1) generalized to a 3-ARM candidate comparison:
 
-    control              option_consumer OFF (clean baseline)
-    v1_full              option_consumer ON, all sub-channels
-    no_new_crop_capacity option_consumer ON, crop-cap push reverted to baseline
-    no_new_land          option_consumer ON, land push disabled (max_paid_land=0)
-    swap_sales_strategy  option_consumer ON (crop+land), extra-execution (target_hands)
-                         reverted to baseline + all market/sell macro layers forced OFF
+    control        all option_consumer layers OFF  (production baseline)
+    v1_crop_push   option_consumer ON (fixed crop-cap push; mirror Q54 v1_full)
+    v3_adaptive    option_consumer_v3 ON (opponent-conditioned DYNAMIC crop caps
+                   + v1 land/hands push; the tested candidate)
 
-Each ablation arm removes exactly ONE channel from v1_full, so the per-arm paired
-delta vs control (and vs v1_full) identifies which channel drives the shared-market
-leakage (own_cash up / opp_cash up). This is the CAUSAL-identification experiment Q53
-explicitly deferred to; it is SEPARATE from Q53's post-outcome 38/26 stratification
-(no threshold re-selection on that slice).
+Phase A (this tool, offline, fixed opponent): per-arm paired (own_cash, opp_cash,
+margin) vs control, 64-cluster mean + Wilson95 CI, on BOTH opponents:
+  * weak opponent  af14b0f (55455634)  -> externality check (v1 gave +637 opp cash)
+  * strong champion 55475353 (6ad08fe) -> margin-preservation check (v1 gave +1699)
 
-Override keys are FROZEN here (pre-registered) and documented -- see ARMS below and
-prereg option_consumer_v1_component_ablation_q54.json. They are not adapted to results.
+Core criteria (prereg Q55):
+  C1 preserve margin:  margin_delta[v3](strong) >= margin_delta[v1](strong)
+  C2 no weak-opp externality:  opp_cash_delta[v3](weak) <= 0
+  C3 still positive vs production:  margin_delta[v3](strong) > 0
 
+Phase B (separate, only if Phase A passes): tools/winrate_gate.py --mode file
+(BLUEPRINT double gate W/D/L, STRICTLY_BETTER).
+
+Override keys are FROZEN in ARMS (pre-registered) and NOT adapted to results.
 Run:
-    ./.venv/bin/python tools/option_consumer_attribution_q54.py --smoke
-    ./.venv/bin/python tools/option_consumer_attribution_q54.py \
-        --cache-root src/agent/experiments/results/attribution_q54 \
+    ./.venv/bin/python tools/supply_expansion_attribution.py --smoke
+    ./.venv/bin/python tools/supply_expansion_attribution.py \
+        --cache-root src/agent/experiments/results/attribution_q55 \
         --incumbent-seeds 300-363 --incumbent-path dist/sub-FERT-PAIR-001-af14b0f.tar.gz --workers 2
-    ./.venv/bin/python tools/option_consumer_attribution_q54.py --aggregate-only \
-        --cache-root src/agent/experiments/results/attribution_q54
+    ./.venv/bin/python tools/supply_expansion_attribution.py --aggregate-only \
+        --cache-root src/agent/experiments/results/attribution_q55
 """
 import argparse
 import gzip
@@ -42,92 +44,73 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 
-def _load_q53():
+def _load_trace_attribution():
     """Load the Q53 trace module without relying on package layout."""
     spec = importlib.util.spec_from_file_location(
-        "q53_trace", os.path.join(ROOT, "tools", "option_consumer_attribution_q53.py"))
+        "q53_trace", os.path.join(ROOT, "tools", "expansion_trace_attribution.py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
-q53 = _load_q53()
-TraceRecorder = q53.TraceRecorder
-instrument_engine = q53.instrument_engine
-_traced_interpreter = q53._traced_interpreter
-_load_frozen_artifact_agent = q53._load_frozen_artifact_agent
-_animal_fields_available = q53._animal_fields_available
-_artifact_sha = q53._artifact_sha
-_parse_seeds = q53._parse_seeds
-summarize_trace = q53.summarize_trace
+trace_attribution = _load_trace_attribution()
+TraceRecorder = trace_attribution.TraceRecorder
+instrument_engine = trace_attribution.instrument_engine
+_traced_interpreter = trace_attribution._traced_interpreter
+_load_frozen_artifact_agent = trace_attribution._load_frozen_artifact_agent
+_animal_fields_available = trace_attribution._animal_fields_available
+_artifact_sha = trace_attribution._artifact_sha
+_parse_seeds = trace_attribution._parse_seeds
+summarize_trace = trace_attribution.summarize_trace
 
-SCHEMA_VERSION = "q54-trace-v1"
+SCHEMA_VERSION = "q55-trace-v1"
 SCOPE_LIMIT = (
-    "Component ablation: identifies WHICH option_consumer sub-channel drives the "
-    "shared-market leakage, against a FIXED opponent. Causal claim is scoped to that "
-    "fixed opponent (per Q53 6-point review #1, leakage magnitude does NOT generalize "
-    "across opponent strength). Primary opponent = frozen old artifact af14b0f "
-    "(55455634); secondary = real champion 55475353 (6ad08fe) as robustness check. "
-    "NO promotion, NO upload. NOT a win-rate evaluation of the current incumbent."
+    "Phase A: 3-arm offline attribution of fixed_expansion_targets v3 against a FIXED "
+    "opponent (weak af14b0f AND strong champion 55475353). Causal claim is scoped "
+    "to each fixed opponent (per Q53 6-point #1, leakage magnitude does not "
+    "generalize across opponent strength) -- but v3's whole design is opponent-"
+    "conditioned, so the weak-vs-strong contrast is the intended test, not a "
+    "generalization violation. NO promotion from Phase A alone; Phase B "
+    "(tools/winrate_gate.py) is required and is gated on Phase A passing."
 )
 OVERRIDE_KEYS = ("routing", "layers", "params_by_layer")
 
-# Baseline crop caps = production (staged_cap2) values from src/agent/params/strategy.json
-# (wheat_full_cap 50, strawberry_*_cap 34, melon_early_cap 15). option_consumer v1 raises
-# wheat->56, strawberry->40 (the 'new crop capacity' push); melon target 10 is below the
-# 15 baseline so it is not a capacity increase. carrot/tomato v1 targets (8/0) are left at
-# v1 since they are not 'new capacity' pushes.
-BASE_CROP_CAPS = {"target_wheat": 50, "target_strawberry": 34, "target_melon": 15,
-                  "target_carrot": 8, "target_tomato": 0, "min_crop_units": 32}
-
-V1_FULL_LAYERS = {"option_consumer": True}
-CONTROL_LAYERS = {"option_consumer": False}
-# Market/sell macro layers that, when forced OFF, give the production baseline sales behavior.
-_SELL_MACRO_LAYERS = ("market_impact", "phase_policy", "macro_mix", "market_priority",
-                      "opponent_supply_pressure")
+# Baseline (production) caps -- informational; v3 reads these from its params.
+# Each arm's override layers is EXPLICIT AND COMPLETE (all three fixed_expansion_targets
+# flags set) so the recorded spec_override unambiguously states the intended
+# isolation and the smoke layer-check can verify it. temporary_overrides merges
+# these over strategy.json, so explicitly disabling the siblings is a no-op vs
+# the default but makes the per-arm contract self-documenting.
+CONTROL_LAYERS = {"fixed_expansion_targets": False, "reserve_guarded_expansion": False,
+                  "supply_conditioned_expansion": False}
+FIXED_EXPANSION_LAYERS = {"fixed_expansion_targets": True, "reserve_guarded_expansion": False,
+             "supply_conditioned_expansion": False}
+SUPPLY_EXPANSION_LAYERS = {"fixed_expansion_targets": False, "reserve_guarded_expansion": False,
+             "supply_conditioned_expansion": True}
 
 ARMS = {
     "control": {
         "routing": "hungarian",
         "layers": dict(CONTROL_LAYERS),
         "params_by_layer": {},
-        "desc": "option_consumer OFF (clean baseline)",
+        "desc": "all fixed_expansion_targets layers OFF (production baseline)",
     },
-    "v1_full": {
+    "v1_crop_push": {
         "routing": "hungarian",
-        "layers": dict(V1_FULL_LAYERS),
-        "params_by_layer": {"option_consumer": {}},
-        "desc": "option_consumer ON, all sub-channels (crop-cap + land + hands/execution)",
+        "layers": dict(FIXED_EXPANSION_LAYERS),
+        "params_by_layer": {"fixed_expansion_targets": {}},
+        "desc": "fixed_expansion_targets ON (fixed crop-cap push; mirror Q54 v1_full) -- v3's baseline",
     },
-    "no_new_crop_capacity": {
+    "v3_adaptive": {
         "routing": "hungarian",
-        "layers": dict(V1_FULL_LAYERS),
-        "params_by_layer": {"option_consumer": dict(BASE_CROP_CAPS)},
-        "desc": "option_consumer ON but crop-cap push reverted to baseline "
-                "(wheat 50/strawberry 34/melon 15); land + hands/execution push kept",
-    },
-    "no_new_land": {
-        "routing": "hungarian",
-        "layers": dict(V1_FULL_LAYERS),
-        "params_by_layer": {"option_consumer": {"max_paid_land": 0,
-                                                "min_cash_after_land": 10 ** 9}},
-        "desc": "option_consumer ON but land push disabled (max_paid_land=0); "
-                "crop-cap + hands/execution push kept",
-    },
-    "swap_sales_strategy": {
-        # crop + land push kept; extra-execution (target_hands) reverted to baseline
-        # via target_hands=0 (planner uses max(hire,0)=production baseline hire) and
-        # all market/sell macro layers forced OFF (production baseline sales).
-        "routing": "hungarian",
-        "layers": dict(V1_FULL_LAYERS, **{k: False for k in _SELL_MACRO_LAYERS}),
-        "params_by_layer": {"option_consumer": {"target_hands": 0}},
-        "desc": "option_consumer ON (crop+land push) but extra-execution channel "
-                "(target_hands=0 -> baseline hire) + all market/sell macro layers OFF; "
-                "isolates 'production push, baseline sales/execution'",
+        "layers": dict(SUPPLY_EXPANSION_LAYERS),
+        "params_by_layer": {"supply_conditioned_expansion": {}},
+        "desc": "supply_conditioned_expansion ON (opponent-conditioned dynamic crop caps "
+                "+ v1 land/hands push) -- tested candidate",
     },
 }
-ARM_ORDER = ["control", "v1_full", "no_new_crop_capacity", "no_new_land", "swap_sales_strategy"]
-_ANIMALS_OK = True  # re-probed in run_episode()
+ARM_ORDER = ["control", "v1_crop_push", "v3_adaptive"]
+_ANIMALS_OK = True  # re-probed in run_episode
 
 
 def trace_path(cache_root, arm, seed, seat):
@@ -139,10 +122,11 @@ def run_episode(arm, seed, seat, opp, artifact_sha, turn_snapshots, out_path):
     """Run ONE traced episode for `arm` and write its trace atomically."""
     global _ANIMALS_OK
     from kaggle_environments import make
-    from main import agent as prod_agent
+    from src.agent.policy import agent as prod_agent
     from src.agent.contracts import RunMode, set_run_mode
     from src.agent.policy import reset_sessions
     from src.agent import strategy as _strategy
+    from src.agent.planner_day import decide as _decide  # noqa: F401 (ensures import side-effects)
 
     spec = ARMS[arm]
     _ANIMALS_OK = _animal_fields_available()
@@ -184,8 +168,13 @@ def run_episode(arm, seed, seat, opp, artifact_sha, turn_snapshots, out_path):
         "kind": "header",
         "schema_version": SCHEMA_VERSION,
         "scope_limit": SCOPE_LIMIT,
-        "causal_claim": True,  # scoped -- see SCOPE_LIMIT; ablation is the causal tool
-        "causal_scope": "fixed opponent only; not generalized across opponent strength",
+        "causal_claim": True,  # scoped -- see SCOPE_LIMIT; Phase A is arm-vs-control attribution
+        "causal_scope": "fixed opponent only (per Q53 6-point #1); v3 is opponent-conditioned so weak-vs-strong contrast is the intended test",
+        "phase_a_criteria": {
+            "C1_preserve_margin_vs_v1_strong": "margin_delta[v3](strong) >= margin_delta[v1](strong)",
+            "C2_no_weak_opp_externality": "opp_cash_delta[v3](weak) <= 0",
+            "C3_positive_vs_production_strong": "margin_delta[v3](strong) > 0",
+        },
         "episode_id": rec.episode_id,
         "arm": arm,
         "arm_desc": spec["desc"],
@@ -313,10 +302,47 @@ def _read_summary(cache_root, arm, seed, seat):
         return None
 
 
-def aggregate(cache_root, seeds, seats):
-    """Fold all arm traces into per-arm paired deltas vs control and vs v1_full."""
+def _boot_ci(values, n=2000, seed=12345):
+    """Percentile bootstrap 95% CI for the mean. Returns (lo, hi) or None.
+
+    The prereg claimed Wilson/CI; for continuous margin/cash deltas a
+    percentile bootstrap over the per-cluster values is the honest analog
+    (Wilson applies to the win-rate PROPORTIONS evaluated in Phase B).
+    """
+    import random
+    if not values:
+        return None
+    vals = list(values)
+    m = len(vals)
+    if m < 2:
+        return (vals[0], vals[0])
+    rng = random.Random(seed)
+    acc = sorted(sum(rng.choice(vals) for _ in range(m)) / m for _ in range(n))
+    lo = acc[int(0.025 * (n - 1))]
+    hi = acc[int(0.975 * (n - 1))]
+    return (lo, hi)
+
+
+def _infer_opponent(cache_root):
+    base = os.path.basename(cache_root or "")
+    if "champion" in base or "55475353" in base or "6ad08fe" in base:
+        return "strong_55475353"
+    if "af14b0f" in base or "weak" in base or "FERT" in base or base.startswith("attribution_q55"):
+        return "weak_af14b0f"
+    return "unknown"
+
+
+def aggregate(cache_root, seeds, seats, opponent_label=None):
+    """Fold all arm traces into per-arm paired deltas vs control.
+
+    Emits the Phase A quantities needed for C1/C2/C3, with bootstrap 95% CIs
+    on every per-arm mean and every paired delta (the prereg claimed
+    Wilson/CI; for continuous margin/cash deltas the percentile bootstrap over
+    the 128 paired clusters is the correct analog -- Wilson is for the Phase B
+    win-rate proportions).
+    """
+    opponent = opponent_label or _infer_opponent(cache_root)
     arms = ARM_ORDER
-    # per (arm) -> list of per-cluster (own_cash, opp_cash, own_margin)
     by_arm = {a: [] for a in arms}
     missing = []
     for seed in seeds:
@@ -333,27 +359,28 @@ def aggregate(cache_root, seeds, seats):
                     "own_margin": float(s.get("own_final_margin", 0.0)),
                 })
     ctrl = by_arm["control"]
-    v1 = by_arm["v1_full"]
 
     def _mean(vals, key):
         return sum(v[key] for v in vals) / len(vals) if vals else None
 
-    def _paired(arm_rows, ref_rows, key):
-        # match by (seed, seat)
+    def _paired_list(arm_rows, ref_rows, key):
         ref_map = {(r["seed"], r["seat"]): r for r in ref_rows}
-        ds = [a[key] - ref_map[(a["seed"], a["seat"])][key]
-              for a in arm_rows if (a["seed"], a["seat"]) in ref_map]
+        return [a[key] - ref_map[(a["seed"], a["seat"])][key]
+                for a in arm_rows if (a["seed"], a["seat"]) in ref_map]
+
+    def _paired(arm_rows, ref_rows, key):
+        ds = _paired_list(arm_rows, ref_rows, key)
         return (sum(ds) / len(ds)) if ds else None
 
     out = {
         "schema_version": SCHEMA_VERSION,
+        "opponent": opponent,
         "causal_claim": True,
-        "causal_scope": "fixed opponent only (per Q53 6-point #1); not generalized across opponent strength",
+        "causal_scope": "fixed opponent only; v3 opponent-conditioned so weak-vs-strong is the intended test",
         "scope_limit": SCOPE_LIMIT,
         "n_clusters": len(seeds),
         "arms": {},
         "paired_delta_vs_control": {},
-        "paired_delta_vs_v1_full": {},
         "missing_pairs": missing[:50],
         "missing_count": len(missing),
     }
@@ -365,27 +392,46 @@ def aggregate(cache_root, seeds, seats):
             "mean_own_cash": _mean(rows, "own_cash"),
             "mean_opp_cash": _mean(rows, "opp_cash"),
             "mean_own_margin": _mean(rows, "own_margin"),
+            "ci_own_cash": _boot_ci([v["own_cash"] for v in rows]),
+            "ci_opp_cash": _boot_ci([v["opp_cash"] for v in rows]),
+            "ci_own_margin": _boot_ci([v["own_margin"] for v in rows]),
         }
         if a != "control" and ctrl:
+            ds_own = _paired_list(rows, ctrl, "own_cash")
+            ds_opp = _paired_list(rows, ctrl, "opp_cash")
+            ds_margin = _paired_list(rows, ctrl, "own_margin")
             out["paired_delta_vs_control"][a] = {
                 "own_cash": _paired(rows, ctrl, "own_cash"),
                 "opp_cash": _paired(rows, ctrl, "opp_cash"),
                 "own_margin": _paired(rows, ctrl, "own_margin"),
+                "ci_own_cash": _boot_ci(ds_own),
+                "ci_opp_cash": _boot_ci(ds_opp),
+                "ci_own_margin": _boot_ci(ds_margin),
             }
-        if a != "v1_full" and v1:
-            out["paired_delta_vs_v1_full"][a] = {
-                "own_cash": _paired(rows, v1, "own_cash"),
-                "opp_cash": _paired(rows, v1, "opp_cash"),
-                "own_margin": _paired(rows, v1, "own_margin"),
-            }
-    # component attribution: the delta (vs control) of an ablation arm that DISABLES a
-    # channel tells us how much that channel contributed to own/opp cash.
-    out["component_attribution_note"] = (
-        "For each ablation arm, paired_delta_vs_control[arm].opp_cash == how much the "
-        "DISABLED channel contributed to opponent cash (leak). If disabling a channel "
-        "drops opp_cash delta to ~0 while own_cash delta holds, that channel is the "
-        "leak driver. Causal only within this fixed opponent context."
-    )
+    # Phase A verdict hints (informational; authoritative rule is in the prereg)
+    def _v(d, k):
+        return d.get(k) if isinstance(d, dict) else None
+    v1 = out["paired_delta_vs_control"].get("v1_crop_push", {})
+    v3 = out["paired_delta_vs_control"].get("v3_adaptive", {})
+    out["phase_a_verdict_hints"] = {
+        "C1_preserve_margin_vs_v1": {
+            "v1_margin_delta": _v(v1, "own_margin"),
+            "v1_margin_delta_ci": _v(v1, "ci_own_margin"),
+            "v3_margin_delta": _v(v3, "own_margin"),
+            "v3_margin_delta_ci": _v(v3, "ci_own_margin"),
+            "note": "C1 met if v3_margin_delta >= v1_margin_delta within CI. opponent=%s" % opponent,
+        },
+        "C2_no_weak_opp_externality": {
+            "v3_opp_cash_delta": _v(v3, "opp_cash"),
+            "v3_opp_cash_delta_ci": _v(v3, "ci_opp_cash"),
+            "note": "C2 met if v3_opp_cash_delta <= 0 (no positive cash externality to weak opponent). opponent=%s" % opponent,
+        },
+        "C3_positive_vs_production": {
+            "v3_margin_delta": _v(v3, "own_margin"),
+            "v3_margin_delta_ci": _v(v3, "ci_own_margin"),
+            "note": "C3 met if v3_margin_delta > 0 (still positive vs production). opponent=%s" % opponent,
+        },
+    }
     return out
 
 
@@ -403,54 +449,64 @@ def smoke_checks(cache_root, seed, seat):
     def add(name, ok, detail=None):
         checks.append({"check": name, "pass": bool(ok), "detail": detail or {}})
 
-    # alignment: every arm shares seed/seat/opponent (read from header sub-field)
     def _hdr(a):
         return (summaries[a] or {}).get("header") or {}
 
+    # alignment: every arm shares seed/seat/opponent
     opps = {_hdr(a).get("opponent_artifact_sha256_12") for a in arms if summaries[a]}
     add("alignment_seed_seat_opponent",
         len(opps) == 1 and all(summaries[a] and _hdr(a).get("seed") == seed for a in arms),
         {"arms": arms, "opponent_shas": list(opps)})
 
-    # control OFF, all others ON (option_consumer layer)
-    oc = {a: _hdr(a).get("spec_override", {}).get("layers", {}).get("option_consumer")
-          for a in arms}
-    add("control_option_consumer_off_others_on",
-        oc.get("control") is False and all(oc[a] is True for a in arms if a != "control"),
-        oc)
+    # layer config: control OFF/OFF; v1 ON/OFF; v3 OFF/ON
+    def _lay(a):
+        return _hdr(a).get("spec_override", {}).get("layers", {})
+    add("control_layers_off",
+        _lay("control").get("fixed_expansion_targets") is False
+        and _lay("control").get("supply_conditioned_expansion") is False, _lay("control"))
+    add("v1_crop_push_option_consumer_on_v3_off",
+        _lay("v1_crop_push").get("fixed_expansion_targets") is True
+        and _lay("v1_crop_push").get("supply_conditioned_expansion") is False, _lay("v1_crop_push"))
+    add("v3_adaptive_option_consumer_v3_on_v1_off",
+        _lay("v3_adaptive").get("supply_conditioned_expansion") is True
+        and _lay("v3_adaptive").get("fixed_expansion_targets") is False, _lay("v3_adaptive"))
 
-    # each ablation arm differs from v1_full by exactly its channel
-    v1hdr = _hdr("v1_full")
-    v1layers = v1hdr.get("spec_override", {}).get("layers", {})
-    v1params = v1hdr.get("spec_override", {}).get("params_by_layer", {}).get("option_consumer", {})
-    for a in ("no_new_crop_capacity", "no_new_land", "swap_sales_strategy"):
-        al = _hdr(a).get("spec_override", {}).get("layers", {})
-        ap = _hdr(a).get("spec_override", {}).get("params_by_layer", {}).get("option_consumer", {})
-        diff_layers = {k: (al.get(k), v1layers.get(k)) for k in set(al) | set(v1layers) if al.get(k) != v1layers.get(k)}
-        diff_params = {k: (ap.get(k), v1params.get(k)) for k in set(ap) | set(v1params) if ap.get(k) != v1params.get(k)}
-        add("arm_%s_differs_from_v1_full" % a,
-            bool(diff_layers or diff_params),
-            {"layer_diffs": diff_layers, "param_diffs": diff_params})
+    # v3 differs from v1 by its layer (dynamic cap behavior follows at runtime)
+    add("v3_layer_distinct_from_v1",
+        _lay("v3_adaptive").get("supply_conditioned_expansion") is True
+        and _lay("v1_crop_push").get("fixed_expansion_targets") is True
+        and _lay("v3_adaptive").get("fixed_expansion_targets") is not True,
+        {"v1_layers": _lay("v1_crop_push"), "v3_layers": _lay("v3_adaptive")})
 
     for a in arms:
         s = summaries[a]
-        if not s:
-            add("turn_rows_contiguous_%s" % a, False, {"missing": True})
-            add("final_cash_matches_engine_state_%s" % a, False, {"missing": True})
+        status = (s or {}).get("status")
+        if not s or status != "DONE":
+            # An ERROR/None trace must FAIL the integrity checks, never crash
+            # (float(None)) and never emit a false PASS.
+            add("turn_rows_contiguous_%s" % a, False,
+                {"missing": s is None, "status": status})
+            add("final_cash_matches_engine_state_%s" % a, False,
+                {"missing": s is None, "status": status})
+            add("margin_equals_cash_difference_%s" % a, False,
+                {"missing": s is None, "status": status})
             continue
-        # contiguous: turns 0..718 (719 rows) -- Q53 fixed the phantom/early-done bug
         rows = s.get("n_turn_rows", 0)
-        add("turn_rows_contiguous_%s" % a, rows == 719,
-            {"rows": rows, "expected": 719})
-        add("final_cash_matches_engine_state_%s" % a,
-            s.get("status") == "DONE" and abs(float(s.get("own_final_cash", 0))
-                                              - float(s.get("engine_state_own_reward", 0))) < 1e-6,
-            {"own_final_cash": s.get("own_final_cash"),
-             "engine_state_own_reward": s.get("engine_state_own_reward")})
-        add("margin_equals_cash_difference_%s" % a,
-            abs(float(s.get("own_final_margin", 0))
-                - (float(s.get("own_final_cash", 0)) - float(s.get("opp_final_cash", 0)))) < 1e-6,
-            {})
+        add("turn_rows_contiguous_%s" % a, rows == 719, {"rows": rows, "expected": 719})
+        own_cash = s.get("own_final_cash")
+        engine_reward = s.get("engine_state_own_reward")
+        ok_cash = (isinstance(own_cash, (int, float))
+                   and isinstance(engine_reward, (int, float))
+                   and abs(float(own_cash) - float(engine_reward)) < 1e-6)
+        add("final_cash_matches_engine_state_%s" % a, ok_cash,
+            {"own_final_cash": own_cash, "engine_state_own_reward": engine_reward})
+        own_margin = s.get("own_final_margin")
+        opp_cash = s.get("opp_final_cash")
+        ok_margin = (isinstance(own_margin, (int, float))
+                     and isinstance(own_cash, (int, float))
+                     and isinstance(opp_cash, (int, float))
+                     and abs(float(own_margin) - (float(own_cash) - float(opp_cash))) < 1e-6)
+        add("margin_equals_cash_difference_%s" % a, ok_margin, {})
     return {"pass": all(c["pass"] for c in checks), "checks": checks}
 
 
@@ -462,17 +518,20 @@ def main():
     ap.add_argument("--spec", default=os.path.join(ROOT, "src", "agent", "experiments",
                                                     "specs", "reverify_option_consumer_v1.json"))
     ap.add_argument("--cache-root", default=os.path.join(ROOT, "src", "agent", "experiments",
-                                                         "results", "attribution_q54"))
+                                                         "results", "attribution_q55"))
     ap.add_argument("--incumbent-seeds", default="300-363")
     ap.add_argument("--incumbent-path",
                     default=os.path.join(ROOT, "dist", "sub-FERT-PAIR-001-af14b0f.tar.gz"),
-                    help="Primary opponent = frozen old artifact af14b0f (55455634)")
+                    help="Primary weak opponent = frozen old artifact af14b0f (55455634)")
     ap.add_argument("--seats", default="0,1")
     ap.add_argument("--turn-snapshots", default="all", choices=["all", "day"])
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--smoke", action="store_true",
-                    help="single seed 300 seat 0, all 5 arms, all snapshots")
+                    help="single seed 300 seat 0, all 3 arms, all snapshots")
     ap.add_argument("--aggregate-only", action="store_true")
+    ap.add_argument("--opponent", default=None, choices=["weak", "strong"],
+                    help="label for the fixed opponent in the decomposition (optional; "
+                         "inferred from --cache-root basename if omitted)")
     args = ap.parse_args()
 
     global INCUMBENT_ARTIFACT
@@ -498,19 +557,20 @@ def main():
         return 0 if rep["pass"] else 1
 
     if args.aggregate_only:
-        res = aggregate(args.cache_root, seeds, seats)
-        out = os.path.join(args.cache_root, "ablation_decomposition.json")
+        opp = {"weak": "weak_af14b0f", "strong": "strong_55475353"}.get(args.opponent)
+        res = aggregate(args.cache_root, seeds, seats, opponent_label=opp)
+        out = os.path.join(args.cache_root, "attribution_q55_decomposition.json")
         with open(out, "w") as fh:
             json.dump(res, fh, indent=2)
-        print("=== Q54 ablation decomposition (CAUSAL, scoped to fixed opponent) ===")
+        print("=== Q55 Phase A decomposition (scoped to fixed opponent) ===")
         print("n_clusters=%d missing=%d" % (res["n_clusters"], res["missing_count"]))
         for a in ARM_ORDER:
             ai = res["arms"][a]
-            print("  %-20s n=%s own_cash=%.1f opp_cash=%.1f margin=%.1f"
+            print("  %-14s n=%s own_cash=%.1f opp_cash=%.1f margin=%.1f"
                   % (a, ai["n"], ai["mean_own_cash"], ai["mean_opp_cash"], ai["mean_own_margin"]))
-        for a in ("no_new_crop_capacity", "no_new_land", "swap_sales_strategy"):
+        for a in ("v1_crop_push", "v3_adaptive"):
             d = res["paired_delta_vs_control"].get(a, {})
-            print("  delta(vs control) %-20s own=%s opp=%s margin=%s"
+            print("  delta(vs control) %-14s own=%s opp=%s margin=%s"
                   % (a, _r(d.get("own_cash")), _r(d.get("opp_cash")), _r(d.get("own_margin"))))
         print("wrote %s" % out)
         return 0

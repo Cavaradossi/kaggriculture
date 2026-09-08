@@ -41,7 +41,7 @@ def _init():
         sys.path.insert(0, ROOT)
     from src.agent.contracts import RunMode, set_run_mode
     from src.agent.policy import reset_sessions
-    from main import agent as a
+    from src.agent.policy import agent as a
     _AGENT = a
     set_run_mode(RunMode.LOCAL_DEV)
     reset_sessions()
@@ -95,8 +95,8 @@ def _run(job):
 
     reset_sessions()
     with STRAT.temporary_overrides(
-            layers={"staged_cap2": True},
-            params_by_layer={"staged_cap2": {
+            layers={"staged_land_expansion": True},
+            params_by_layer={"staged_land_expansion": {
                 "yarn_branch_animals": int(yarn_n),
                 "max_paid_land": 2,
             }}):

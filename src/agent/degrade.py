@@ -55,15 +55,15 @@ from src.agent.contracts import RunMode, get_run_mode
 # reader assumes protection that does not exist.
 Rung = namedtuple("Rung", "name implemented note")
 
-STAGE_L3_DENY = "l3_deny"
+STAGE_MARKET_DENIAL = "l3_deny"
 STAGE_OPP_INTERVAL = "opponent_interval"
 STAGE_CANDIDATE_RESCORE = "candidate_rescore"
-STAGE_CACHED_L1 = "cached_l1_plan"
+STAGE_PLAN_REBUILD = "cached_l1_plan"
 STAGE_SAFETY = "safety"
 
 #: Fixed strip order, first stripped first. Mirrors BLUEPRINT §3 verbatim.
 LADDER = (
-    Rung(STAGE_L3_DENY, False,
+    Rung(STAGE_MARKET_DENIAL, False,
          "E7 has not landed. The rung is reserved so the documented order does "
          "not shift under later work; nothing queries it yet."),
     Rung(STAGE_OPP_INTERVAL, True,
@@ -71,7 +71,7 @@ LADDER = (
          "intervals while fresh refinement is stripped."),
     Rung(STAGE_CANDIDATE_RESCORE, True,
          "the ledger param-grid search; falls back to the pinned winner."),
-    Rung(STAGE_CACHED_L1, True,
+    Rung(STAGE_PLAN_REBUILD, True,
          "reuse the cached day plan and drop the market layer (TESTING.md "
          "PERF-004 'return cache/PASS')."),
 )

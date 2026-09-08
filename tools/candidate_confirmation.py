@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage-2 verification of param_search survivors (Point #3 follow-up).
 
-After `param_search.py` screens the staged_cap2 bundle by absolute PASS
+After `param_search.py` screens the staged_land_expansion bundle by absolute PASS
 throughput and emits a ranked shortlist of survivors, this tool runs the
 *real* promotion gate on each survivor: a paired win-rate evaluation against
 actual opponents (not the PASS proxy). It is the auditable "Falsify" step
@@ -9,7 +9,7 @@ required before any survivor may replace the champion.
 
 Design
 ------
-- Survivor combos are parameters of the `staged_cap2` strategy layer. We inject
+- Survivor combos are parameters of the `staged_land_expansion` strategy layer. We inject
   them IN MEMORY via `strategy.temporary_overrides` (no mutation of
   `strategy.json` on disk, so the repo never lands in a dirty state).
 - The candidate is the in-process imported `main.agent`; the override is live
@@ -118,7 +118,7 @@ def live_replay_agent(steps, seat):
 
 
 def run_gate_for(mode, opponents, seeds, combo, baseline=None,
-                 layer="staged_cap2"):
+                 layer="staged_land_expansion"):
     """Run the paired gate for one combo (None = production baseline).
 
     `opponents` is a list of (label, opponent_callable, seed_or_None) where
@@ -134,8 +134,8 @@ def run_gate_for(mode, opponents, seeds, combo, baseline=None,
         )
     else:
         override_ctx = STRAT.temporary_overrides(
-            layers={"staged_cap2": True},
-            params_by_layer={"staged_cap2": {**BASE_OVERRIDES, **combo}},
+            layers={"staged_land_expansion": True},
+            params_by_layer={"staged_land_expansion": {**BASE_OVERRIDES, **combo}},
         )
 
     games = []
@@ -220,7 +220,7 @@ def main():
                     default="replay_catalog/references/stage2_report.json")
     ap.add_argument("--best-json",
                     default="replay_catalog/references/stage2_best.json")
-    ap.add_argument("--layer", default="staged_cap2",
+    ap.add_argument("--layer", default="staged_land_expansion",
                     help="strategy layer to inject survivor combos into")
     ap.add_argument("--smoke", action="store_true",
                     help="validate imports + override mechanism, no gate run")
@@ -251,14 +251,14 @@ def main():
             test_combo = survivors[0]["combo"] if survivors else \
                 {"first_land_day": 6, "second_land_day": 10}
             with STRAT.temporary_overrides(
-                    layers={"staged_cap2": True},
-                    params_by_layer={"staged_cap2": {**BASE_OVERRIDES,
+                    layers={"staged_land_expansion": True},
+                    params_by_layer={"staged_land_expansion": {**BASE_OVERRIDES,
                                                      **test_combo}}):
-                got = STRAT.params("staged_cap2")
+                got = STRAT.params("staged_land_expansion")
                 ok = (got.get("first_land_day") ==
                       test_combo.get("first_land_day") and
                       got.get("max_paid_land") == 2 and
-                      STRAT.is_enabled("staged_cap2"))
+                      STRAT.is_enabled("staged_land_expansion"))
         print(f"override smoke: combo applied={ok}; "
               f"top survivor example={survivors[0]['combo'] if survivors else None}")
         print("SMOKE OK")

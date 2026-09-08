@@ -8,7 +8,7 @@ import pytest
 
 from src.agent import budget, strategy
 from src.agent.contracts import RunMode, get_run_mode, set_run_mode
-from tools import boundary_scan, package, stage2_verify, winrate_gate
+from tools import boundary_scan, package, candidate_confirmation, winrate_gate
 from tools.replay_agent import action_for_step
 from tools.replay_io import ReplayError, episode_record
 
@@ -31,9 +31,9 @@ def test_stage2_rejects_missing_or_invalid_info_seed(tmp_path, monkeypatch, seed
         "info": info, "steps": [[{}, {}]],
         "rewards": [0, 0], "statuses": ["DONE", "DONE"],
     }))
-    monkeypatch.setattr(stage2_verify.glob, "glob", lambda _pattern: [str(path)])
+    monkeypatch.setattr(candidate_confirmation.glob, "glob", lambda _pattern: [str(path)])
     with pytest.raises(ReplayError, match="info.seed"):
-        stage2_verify.live_pool()
+        candidate_confirmation.live_pool()
 
 
 def test_throwing_agent_is_recorded_as_crash():

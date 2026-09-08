@@ -23,7 +23,7 @@ import json, sys, os, time
 # so that `import main` and `from src.agent...` resolve.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from kaggle_environments import make
-from main import agent
+from src.agent.policy import agent
 from src.agent.opponent_tracker import OpponentTracker, _PRIOR_WIDTH, TRACKED
 from src.agent.constants import TURNS_PER_DAY
 

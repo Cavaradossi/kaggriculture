@@ -1,5 +1,21 @@
 # Kaggriculture 测试与 Corner-Case 目录
 
+## Production 与旧实现的验收边界
+
+根入口、默认 package、smoke720、run_episode 和 perf_baseline 验证 King。
+旧机制测试显式导入 `src.agent.policy`，旧包装由 `tools/package.py --legacy` 生成。
+旧调参 JSON 仅由离线 `tools/legacy_config.py` 翻译；新旧键同时出现必须报错。
+`tests/fixtures/submissions/` 保留原提交字节，任何改动均由哈希检查拒绝。
+
+King 整理回归固定 seeds 0–7，双座位，PASS/冻结 King/冻结 Tschinkel 三类对手；
+比较完整动作、每步游戏状态、奖励和 DONE。仅排除不可复现的墙钟字段
+`remainingOverageTime` 和 `duration`，不排除现金、库存、价格、位置或任务状态。
+这不是 Wilson 胜率实验，不能用这些已见探针调参。
+合成状态另覆盖商店边界、step 241 羊采购、385 肥料采购、577 雇工排序、终局和重置。
+
+旧安全层逐订单扣减已安排 SELL 的库存，BUY 不预先增加可售库存；保留顺序，
+不把追加 SELL 前移。默认订单上限、输入不变和幂等清洗必须覆盖。
+
 > 当前基线：`kaggle-environments==1.32.7`；`kaggriculture.py` SHA-256 `bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e`。1.32.6 / `fb9215c5...2bcf` 只在显式历史环境中复现旧证据；当前测试 fail-closed 拒绝错版本。
 > 职责：本文是详细测试目录；`BLUEPRINT.md` T0–T6 定义验收层级，`COMPETITION_OVERVIEW.md` 定义机制事实，`MODELING.md` 定义模型不变量。
 >
@@ -39,7 +55,7 @@ research batch：pytest -q -m research 或独立批处理
 完整：pytest -q -m "fast or integration or release or promotion or research"
 ```
 
-`tests/t2_ledger/test_e5_land.py` 的 cap1/cap2 多局 A/B、`t6_stress` 的
+`tests/t2_ledger/test_land_expansion.py` 的 cap1/cap2 多局 A/B、`t6_stress` 的
 behavioral/planner 历史实验标为 `research`；E5 土地 A/B 仍是显式晋级门禁，
 不会从覆盖中删除。打包、720 回合、多 seed 压力套件以及
 `tests/t5_mirror/test_animal_archetype.py` 的动物镜像/极端对手整局检查标为 `release`；
@@ -216,7 +232,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 | `LED-005` | shed 峰值恰为 buffer 边界及超 1 | 边界可行，超 1 拒绝。 | 【证据: implemented `tests/t2_ledger/test_ledger.py::test_shed_inequality`（buffer 边界与 +1）+ `tests/t2_ledger/test_timeline.py::test_day_ledger_reports_real_peak_and_overflow_at_capacity_boundaries`】 |
 | `LED-006` | 生产可行但无法在终局前搬运/出售 | 超出部分 terminal value=0。 | 【证据: implemented `tests/t4_e2e/test_terminal.py::test_end001_final_day_skips_harvest_when_round_trip_cannot_finish` + `test_end006_day28_harvest_still_has_a_day_end_drop`（只执行可完成 HARVEST→DROP→SELL 链）】 |
 | `LED-007` | 同候选集中销售 vs 滴卖 | 相同数量/对手/解锁路径比较，避免口径漂移。 | 【证据: implemented `tests/t2_ledger/test_param_grid.py::test_led007_sale_timing_gap_uses_same_quantity_concentrated_baseline`（`sale_timing_value_gap = clearable_revenue - concentrated same-quantity sale path`）】 |
-| `LED-008` | wheat 自产/采购/对手采购区间 | shared procurement cost path 覆盖真实官方 environment 结果。 | 【证据: implemented `tests/t2_ledger/test_e6_opp.py`（`test_led008_shared_path_uses_opp_intervals` 等 5 项）】 |
+| `LED-008` | wheat 自产/采购/对手采购区间 | shared procurement cost path 覆盖真实官方 environment 结果。 | 【证据: implemented `tests/t2_ledger/test_opponent_flow.py`（`test_led008_shared_path_uses_opp_intervals` 等 5 项）】 |
 | `CAP-001` | provenance 为 provisional/unresolved | `can_score` 与 `can_enter_param_grid` 均拒绝。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_cap001_provisional`】 |
 | `CAP-002` | ledger-derived + score_only | 可 score，不可进入 param_grid。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_cap002_score_only`】 |
 | `CAP-003` | ledger-derived + quota_allowed | 两接口均放行。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_cap003_quota`】 |

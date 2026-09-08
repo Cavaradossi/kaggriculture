@@ -1,4 +1,4 @@
-from tools import stage2_verify
+from tools import candidate_confirmation
 
 
 class ResettableOpponent:
@@ -20,10 +20,10 @@ def test_stage2_file_opponent_resets_before_each_game(monkeypatch):
         seen.append((seed, candidate_first, opp.reset_count, opp.call_count))
         return 100 + opp.call_count, 90, "DONE"
 
-    monkeypatch.setattr(stage2_verify, "run_game", fake_run_game)
-    monkeypatch.setattr(stage2_verify, "imported_candidate", object())
+    monkeypatch.setattr(candidate_confirmation, "run_game", fake_run_game)
+    monkeypatch.setattr(candidate_confirmation, "imported_candidate", object())
 
-    stage2_verify.run_gate_for(
+    candidate_confirmation.run_gate_for(
         "file",
         [("fake", opponent, None)],
         [7, 8],
@@ -49,7 +49,7 @@ def test_stage2_close_opponents_closes_resettable_file_agents():
     closable = Closable()
     plain = object()
 
-    stage2_verify._close_opponents([
+    candidate_confirmation._close_opponents([
         ("closable", closable, None),
         ("plain", plain, None),
     ])

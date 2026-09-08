@@ -17,7 +17,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from kaggle_environments import make  # noqa: E402
-from main import agent as base_agent  # noqa: E402
+from src.agent.policy import agent as base_agent  # noqa: E402
 from src.agent import strategy as _strategy  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.planner_day import decide  # noqa: E402
@@ -92,14 +92,14 @@ def _plan_telemetry(obs, spec, enabled):
     state = GameState(dict(obs))
     if not state.parse_valid:
         return {"parse_valid": False}
-    layers = spec.get("layers") if enabled else {"option_consumer": False}
+    layers = spec.get("layers") if enabled else {"fixed_expansion_targets": False}
     params = spec.get("params_by_layer") if enabled else None
     with _strategy.temporary_overrides(layers=layers, params_by_layer=params):
         plan = decide(state)
-    option_state = plan.get("option_consumer_state")
+    option_state = plan.get("fixed_expansion_targets_state")
     return {
         "parse_valid": True,
-        "option_consumer": bool(plan.get("option_consumer")),
+        "fixed_expansion_targets": bool(plan.get("fixed_expansion_targets")),
         "option_triggered": bool(
             option_state and option_state.get("triggered")
         ),

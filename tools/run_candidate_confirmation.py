@@ -1,7 +1,7 @@
 """Cross-platform Stage-2 verification driver.
 
 This replaces the repository-root shell wrapper for Windows/macOS parity while
-keeping all evaluation semantics in :mod:`tools.stage2_verify`.
+keeping all evaluation semantics in :mod:`tools.candidate_confirmation`.
 """
 import argparse
 import os
@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from tools import stage2_verify
+from tools import candidate_confirmation
 
 
 def main(argv=None):
@@ -29,7 +29,7 @@ def main(argv=None):
         if not args.file_opponent:
             parser.error("file mode requires an opponent path")
         forwarded += ["--file-opponent", args.file_opponent]
-    return stage2_verify.main(forwarded)
+    return candidate_confirmation.main(forwarded)
 
 
 if __name__ == "__main__":

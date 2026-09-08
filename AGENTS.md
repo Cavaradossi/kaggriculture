@@ -36,7 +36,7 @@ Rules:
 5. Read only the relevant sections of `docs/BLUEPRINT.md`, `docs/MODELING.md`, and `docs/TESTING.md` for the requested change.
 6. Search `docs/EXPERIMENT_HISTORY.md` by experiment ID, commit, submission ID, or hypothesis. Do not read it front-to-back and do not treat archived decisions as current authorization.
 
-Before changing behavior, inspect Git status and recent commits, identify the production configuration from code and `src/agent/params/strategy.json`, and verify that narrative claims still match the implementation. Before replay conclusions, audit the relevant catalog. Before an online action, query current submission state and limits; never infer them from prose.
+Before changing behavior, inspect Git status and recent commits, identify the production entrypoint and its actual configuration dependencies, and verify that narrative claims match implementation. `src/agent/params/strategy.json` configures the legacy policy only. Before replay conclusions, audit the relevant catalog. Before an online action, query current submission state and limits; never infer them from prose.
 
 ## Competition terminology
 
@@ -45,7 +45,7 @@ Use these terms consistently. Do not use bare `champion` in current-state prose:
 - `incumbent`: our frozen, recoverable, best reliable submission lineage used as the promotion and latest-two safety anchor. It need not have the highest current dynamic public score.
 - `incumbent restore`: an exact rebuild or resubmission of the incumbent lineage to restore a latest-two safety slot. It is not a challenger or a strategy improvement.
 - `challenger`: an experimental candidate that has not replaced the incumbent, including an uploaded candidate still awaiting a meaningful public convergence window.
-- `production`: the behavior currently enabled by repository code and `src/agent/params/strategy.json`. It may differ from the incumbent artifact.
+- `production`: the behavior exposed by root `main.py`. It may differ from the incumbent artifact; legacy configuration does not configure this entrypoint.
 - `control`: the baseline preregistered for one experiment. Always qualify it, for example `production control` or `incumbent control`.
 - `leaderboard leader`: the team or submission currently ranked first on the public leaderboard, always accompanied by an observation time because the ranking is dynamic.
 - `reference-top` or `top-tier reference`: an external high-quality strategy, replay, or derived archetype used for research. It is not necessarily the current leaderboard leader and is not a closed-loop oracle.
@@ -72,7 +72,7 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 ## Repository map
 
 - `main.py` is the submission entry point.
-- `src/agent/` contains the online policy pipeline; `src/agent/params/` contains production configuration.
+- `src/agent/` retains the legacy policy pipeline; `src/agent/params/` configures that policy. `legacy_main.py` explicitly selects it; default packages contain only root `main.py`.
 - `src/agent/ledger/` is the single source for economic/accounting derivations.
 - `tools/` is offline-only evaluation, replay, packaging, and audit tooling.
 - `tests/t0_*` through `tests/t6_*` are the layered verification suite.

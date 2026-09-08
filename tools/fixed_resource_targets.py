@@ -74,7 +74,7 @@ HANDS_GRID = [4, 6, 8, 10, 12]
 # lane (Q32/Q33) and is NOT re-opened here per the anti-anchoring rule.
 BASELINE_HERD = {"COW": 10, "SHEEP": 6}
 
-# Day windows mirror src/agent/params/strategy.json staged_cap2 (the production
+# Day windows mirror src/agent/params/strategy.json staged_land_expansion (the production
 # land schedule) and the foundation option predicates (days 5..18 expand,
 # <=24 produce, >=27 liquidate).
 FIRST_LAND_DAY = 6
@@ -318,7 +318,7 @@ def main():
         handle.write("\n")
     p = policy["posture"]
     v = policy["value"]
-    print("resource_oracle scored=%d posture=land%d hands%d crops=%s "
+    print("fixed_resource_targets scored=%d posture=land%d hands%d crops=%s "
           "terminal=%.1f min_cash=%.1f -> %s"
           % (policy["candidates_scored"], p["buy_land"], p["hands"],
              p["crops"], v["terminal_balance"], v["min_cash_balance"],

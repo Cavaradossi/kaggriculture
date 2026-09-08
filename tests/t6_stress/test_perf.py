@@ -73,7 +73,7 @@ def test_perf001_no_heavy_table_build_at_import_time():
     code = (
         "import time,sys; sys.path.insert(0, %r);"
         "t=time.perf_counter();"
-        "import src.agent.policy;"
+        "import main;"
         "print('%%.4f' %% (time.perf_counter()-t))" % ROOT
     )
     out = subprocess.run([sys.executable, "-c", code], cwd=ROOT,
@@ -105,7 +105,7 @@ def test_perf002_normal_turns_do_not_recompute_the_grid(episode):
     A wall-clock assertion would pass on a fast machine even if the grid were
     rebuilt every turn; the counter cannot be fooled that way.
     """
-    assert episode["param_grid_calls"] <= 1, (
+    assert episode["param_grid_calls"] == 0, (
         "param_grid was rebuilt %d times in one episode -- the day planner is "
         "recomputing on normal turns" % episode["param_grid_calls"])
 

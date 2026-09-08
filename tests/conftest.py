@@ -15,8 +15,8 @@ def isolate_agent_global_state():
     policy.reset_sessions()
     policy._PROFILE = None
     planner._WINNER_CACHE = None
-    planner._V3_PRICE_HIST = {}
-    planner._V3_LAST_RECORDED_DAY = None
+    planner._DAILY_PRICE_HISTORY = {}
+    planner._LAST_PRICE_SAMPLE_DAY = None
     reset_path_cache()
     yield
     set_run_mode(RunMode.ONLINE)
@@ -25,6 +25,6 @@ def isolate_agent_global_state():
     policy.reset_sessions()
     policy._PROFILE = None
     planner._WINNER_CACHE = None
-    planner._V3_PRICE_HIST = {}
-    planner._V3_LAST_RECORDED_DAY = None
+    planner._DAILY_PRICE_HISTORY = {}
+    planner._LAST_PRICE_SAMPLE_DAY = None
     reset_path_cache()

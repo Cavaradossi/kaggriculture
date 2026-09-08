@@ -1,7 +1,7 @@
-from tools.option_consumer_attribution import build_attribution
+from tools.fixed_expansion_targets_attribution import build_attribution
 
 
-def test_option_consumer_attribution_finds_tail_cluster_and_worst_row():
+def test_fixed_expansion_targets_attribution_finds_tail_cluster_and_worst_row():
     data = {
         "id": "matrix",
         "status": "FOUNDATION_COMPLETE",

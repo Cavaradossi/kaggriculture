@@ -1,7 +1,7 @@
 """Q56 Phase1 signal tests plus default-OFF consumer contract."""
-from tools import q56_signal_validation as q56
+from tools import supply_signal_validation as q56
 from src.agent import strategy as _strategy
-from src.agent.planner_day import _apply_option_consumer_q56
+from src.agent.planner_day import _apply_supply_crop_controller
 
 
 def test_q56_phase1_foundation():
@@ -16,7 +16,7 @@ def test_q56_phase1_foundation():
 
 
 def test_q56_layer_default_off():
-    assert _strategy.is_enabled(_strategy.L_OPTION_CONSUMER_Q56) is False
+    assert _strategy.is_enabled(_strategy.L_SUPPLY_CROP_CONTROLLER) is False
 
 
 class _FakeState:
@@ -28,6 +28,6 @@ class _FakeState:
 
 def test_q56_off_is_null_transform():
     caps = {"WHEAT": 50, "STRAWBERRY": 34, "MELON": 15}
-    out, st = _apply_option_consumer_q56(_FakeState(), dict(caps))
+    out, st = _apply_supply_crop_controller(_FakeState(), dict(caps))
     assert st is None
     assert out == caps

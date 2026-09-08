@@ -2,7 +2,7 @@ import json
 import os
 
 import src.agent.planner_day as planner
-from src.agent.strategy import (L_E6_CONSUMER, L_SPATIAL_CLUSTER,
+from src.agent.strategy import (L_OPPONENT_FLOW_CONSUMER, L_SPATIAL_CLUSTER,
                                 L_TERMINAL_CREW, is_enabled, routing_mode)
 
 
@@ -31,7 +31,7 @@ def test_e5_result_matches_production_land_cap():
 def test_e6_result_matches_disabled_production_consumer():
     report = _result("e6_consumer_ab.json")
     assert report["decision"]["selected"] == "off"
-    assert report["decision"]["production_enabled"] is is_enabled(L_E6_CONSUMER) is False
+    assert report["decision"]["production_enabled"] is is_enabled(L_OPPONENT_FLOW_CONSUMER) is False
 
 
 def test_routing_production_default_promoted_to_hungarian():

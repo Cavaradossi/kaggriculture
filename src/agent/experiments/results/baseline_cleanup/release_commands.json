@@ -1,0 +1,105 @@
+[
+  {
+    "command": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "tools/boundary_scan.py"
+    ],
+    "returncode": 0,
+    "stdout": "BOUNDARY SCAN OK\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "tools/smoke720.py"
+    ],
+    "returncode": 0,
+    "stdout": "Loading environment open_spiel_env failed: No module named 'pyspiel'\nagent : D:\\project\\kaggriculture-king-cleanup\\main.py\nsteps : 720 (expect 720)\nstatus: ['DONE', 'DONE'] (expect ['DONE', 'DONE'])\nreward: [149105.0, 3000.0]\nnon-empty candidate actions: 719\nt_episode = 2.772s\nSMOKE720 AGENT OK\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "tools/print_build_id.py"
+    ],
+    "returncode": 0,
+    "stdout": "king+f6abe1f-dirty.sha256:c9358f222a2a1d9ef96b829b6f70390e59ba66d03de54b3245fde267355ee667\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "tools/run_episode.py",
+      "--p0",
+      "main.py",
+      "--p1",
+      "tests/fixtures/submissions/king/main.py",
+      "--seed",
+      "0"
+    ],
+    "returncode": 0,
+    "stdout": "Loading environment open_spiel_env failed: No module named 'pyspiel'\nseed=0 steps=720 t=4.559s\nstatus: ['DONE', 'DONE']\nreward: [57892.0, 57892.0]\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "tools/package.py"
+    ],
+    "returncode": 0,
+    "stdout": "archive : D:\\project\\kaggriculture-king-cleanup\\sub.tar.gz (348.6 KiB, 1 members)\nroot main.py : True\nescaping members : none\npycache members  : none\ncanonical sha256 : 7360df88c57a6897b5f496fcffc4f6677bb86ea21d7f30be7397ff82320876f7\nLoading environment open_spiel_env failed: No module named 'pyspiel'\nsmoke (-S, empty dir) : ok=True keys=['farmer', 'hands', 'market']\nkaggle-selected callable : agent/2\nPACKAGE OK\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "tools/package.py",
+      "--legacy",
+      "-o",
+      "dist/legacy.tar.gz"
+    ],
+    "returncode": 0,
+    "stdout": "archive : dist/legacy.tar.gz (117.0 KiB, 41 members)\nroot main.py : True\nescaping members : none\npycache members  : none\ncanonical sha256 : 430a7180ea0dddd54354c0a6f9e4f75dc150d03872a0db50e3982fd6c40de1ac\nLoading environment open_spiel_env failed: No module named 'pyspiel'\nsmoke (-S, empty dir) : ok=True keys=['farmer', 'hands', 'market']\nkaggle-selected callable : agent/2\nPACKAGE OK\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "tools/perf_baseline.py",
+      "--json"
+    ],
+    "returncode": 0,
+    "stdout": "Loading environment open_spiel_env failed: No module named 'pyspiel'\n{\n  \"budget\": {\n    \"step0\": 0.9,\n    \"normal\": 0.3,\n    \"day_boundary\": 0.5\n  },\n  \"cold_start\": {\n    \"cold_s\": 0.08895389968529344,\n    \"action_ok\": true\n  },\n  \"episode\": {\n    \"seed\": 0,\n    \"turns\": 719,\n    \"episode_wall_s\": 2.64693390019238,\n    \"step0_s\": 0.00025930022820830345,\n    \"day_boundary\": {\n      \"n\": 29,\n      \"p50\": 0.00023700017482042313,\n      \"p95\": 0.0002774996683001518,\n      \"p99\": 0.0002942001447081566,\n      \"max\": 0.0002942001447081566\n    },\n    \"normal\": {\n      \"n\": 689,\n      \"p50\": 0.0002457001246511936,\n      \"p95\": 0.0003431001678109169,\n      \"p99\": 0.0005715000443160534,\n      \"max\": 0.08007480017840862\n    },\n    \"param_grid_calls\": 0,\n    \"status\": [\n      \"DONE\",\n      \"DONE\"\n    ],\n    \"reward\": [\n      149105.0,\n      3000.0\n    ]\n  },\n  \"verdict\": {\n    \"step0\": true,\n    \"normal_p99\": true,\n    \"day_boundary_p99\": true,\n    \"single_grid_build\": true\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/t6_stress/test_perf.py"
+    ],
+    "returncode": 0,
+    "stdout": "......                                                                   [100%]\n6 passed in 4.14s\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "D:\\project\\Kaggriculture\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-m",
+      "",
+      "tests/t0_contract/test_supply_signal_layer.py",
+      "tests/t2_ledger/test_opponent_flow.py",
+      "tests/t2_ledger/test_opponent_flow_consumer.py",
+      "tests/t0_contract/test_mission_supply_layers.py",
+      "tests/t0_contract/test_fixed_resource_targets.py"
+    ],
+    "returncode": 0,
+    "stdout": ".......................................                                  [100%]\n39 passed in 0.22s\n",
+    "stderr": ""
+  }
+]

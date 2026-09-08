@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tools/option_consumer_attribution_q53.py -- Q53 DESCRIPTIVE trace decomposition.
+"""tools/expansion_trace_attribution.py -- Q53 DESCRIPTIVE trace decomposition.
 
 PREREGISTERED: src/agent/experiments/prereg/option_consumer_v1_component_attribution_q53.json
 
@@ -86,13 +86,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-SCHEMA_VERSION = "q53-trace-v1"
+SCHEMA_VERSION = "trace_attribution-trace-v1"
 DEFAULT_SEEDS = list(range(300, 364))          # Q52 incumbent block, reused as POST-OUTCOME strata
 DEFAULT_INCUMBENT_ARTIFACT = os.path.join(
     ROOT, "dist", "sub-FERT-PAIR-001-af14b0f.tar.gz")
 INCUMBENT_ARTIFACT = os.environ.get("KAGG_INCUMBENT_ARTIFACT",
                                     DEFAULT_INCUMBENT_ARTIFACT)
-DEFAULT_Q52_RESULTS = os.path.join(
+DEFAULT_EXPANSION_RESULTS = os.path.join(
     ROOT, "src", "agent", "experiments", "results", "reverify_q52")
 
 ARMS = ("cand", "ctrl")
@@ -100,7 +100,7 @@ SEATS = (0, 1)
 OVERRIDE_KEYS = ("routing", "layers", "params_by_layer")
 
 SCOPE_LIMIT = (
-    "Descriptive diagnostic only. Conclusions limited to option_consumer v1 vs the "
+    "Descriptive diagnostic only. Conclusions limited to fixed_expansion_targets v1 vs the "
     "FROZEN artifact dist/sub-FERT-PAIR-001-af14b0f.tar.gz (OLD 55455634/af14b0f) on "
     "this kaggriculture engine and seeds 300-363. Does NOT evaluate the current "
     "incumbent (55475353/6ad08fe), does NOT provide promotion evidence, does NOT "
@@ -486,7 +486,7 @@ def run_episode(arm, spec, seed, seat, opp, artifact_sha, turn_snapshots, out_pa
     """Run ONE traced episode and write its trace atomically. Returns a summary dict."""
     global _ANIMALS_OK
     from kaggle_environments import make
-    from main import agent as prod_agent
+    from src.agent.policy import agent as prod_agent
     from src.agent.contracts import RunMode, set_run_mode
     from src.agent.policy import reset_sessions
     from src.agent import strategy as _strategy
@@ -496,7 +496,7 @@ def run_episode(arm, spec, seed, seat, opp, artifact_sha, turn_snapshots, out_pa
     override_kwargs = {k: v for k, v in (spec or {}).items() if k in OVERRIDE_KEYS}
     # cand = candidate (enable the toggled layer); ctrl = baseline (explicitly
     # DISABLE the candidate layer). routing + params_by_layer are shared so the two
-    # arms differ ONLY in the toggled layer(s) -- the cleanest option_consumer
+    # arms differ ONLY in the toggled layer(s) -- the cleanest fixed_expansion_targets
     # attribution contrast. The default production layer is already OFF, so
     # disabling it is a no-op behaviorally, but recording it explicitly keeps the
     # trace honest and robust to a future default change.
@@ -683,7 +683,7 @@ def run_all(seeds, spec, seats, arms, cache_root, artifact_path, turn_snapshots,
 # --------------------------------------------------------------------------- #
 # Q52 post-outcome stratification
 # --------------------------------------------------------------------------- #
-def load_q52_stratification(q52_root, label="option_consumer_v1", opponent="incumbent"):
+def load_expansion_stratification(expansion_results_root, label="option_consumer_v1", opponent="incumbent"):
     """Recompute Q52's per-seed cluster paired game-margin delta and split the seeds.
 
     POST-OUTCOME: this split is defined by looking at Q52's outcome. It is an
@@ -702,17 +702,17 @@ def load_q52_stratification(q52_root, label="option_consumer_v1", opponent="incu
             return fallback, True
         return primary, False
 
-    cand_primary = os.path.join(q52_root, label, "%s.jsonl" % opponent)
-    cand_fallback = os.path.join(q52_root, "%s.jsonl" % opponent)
-    ctrl_primary = os.path.join(q52_root, "_control", "%s.jsonl" % opponent)
-    ctrl_fallback = os.path.join(os.path.dirname(q52_root.rstrip(os.sep)),
+    cand_primary = os.path.join(expansion_results_root, label, "%s.jsonl" % opponent)
+    cand_fallback = os.path.join(expansion_results_root, "%s.jsonl" % opponent)
+    ctrl_primary = os.path.join(expansion_results_root, "_control", "%s.jsonl" % opponent)
+    ctrl_fallback = os.path.join(os.path.dirname(expansion_results_root.rstrip(os.sep)),
                                  "_control", "%s.jsonl" % opponent)
     cand_p, cand_fixed = _resolve(cand_primary, cand_fallback)
     ctrl_p, ctrl_fixed = _resolve(ctrl_primary, ctrl_fallback)
     if cand_fixed or ctrl_fixed:
         sys.stderr.write(
-            "[q53] WARN: --q52-root %r did not contain '%s/'; fell back to %s\n"
-            % (q52_root, label, cand_p if cand_fixed else ctrl_p))
+            "[trace_attribution] WARN: --q52-root %r did not contain '%s/'; fell back to %s\n"
+            % (expansion_results_root, label, cand_p if cand_fixed else ctrl_p))
 
     def read(path):
         out = {}
@@ -971,7 +971,7 @@ def _opponent_block_from_traces(cache_root, seeds, seats):
     }
 
 
-def aggregate(cache_root, seeds, seats, q52_root):
+def aggregate(cache_root, seeds, seats, expansion_results_root):
     """Paired cand-vs-ctrl descriptive decomposition, per seed cluster (both seats)."""
     clusters, missing = {}, []
     per_item = {}
@@ -1001,13 +1001,13 @@ def aggregate(cache_root, seeds, seats, q52_root):
                     for k, v in d.items():
                         tgt[k] = round(tgt.get(k, 0) + v, 2)
 
-    strat = load_q52_stratification(q52_root)
+    strat = load_expansion_stratification(expansion_results_root)
     pos, neg = set(strat["positive_seeds"]), set(strat["negative_seeds"])
     opp = _opponent_block_from_traces(cache_root, seeds, seats)
     scope_limit = (SCOPE_LIMIT
                    if not opp["is_current_incumbent"] else
                    "Clean re-verify: evaluates the CURRENT incumbent (55475353/6ad08fe) "
-                   "with a clean option_consumer-OFF baseline, to resolve the Q52 "
+                   "with a clean fixed_expansion_targets-OFF baseline, to resolve the Q52 "
                    "control-misbinding sign conflict. NOT a causal generalization; NOT "
                    "promotion evidence; NOT upload authorization.")
 
@@ -1183,7 +1183,7 @@ def main():
     ap.add_argument("--incumbent-seeds", default="300-363",
                     help="Q52 frozen-artifact block, reused as POST-OUTCOME strata.")
     ap.add_argument("--incumbent-path", default=INCUMBENT_ARTIFACT)
-    ap.add_argument("--q52-root", default=DEFAULT_Q52_RESULTS)
+    ap.add_argument("--q52-root", default=DEFAULT_EXPANSION_RESULTS)
     ap.add_argument("--seats", default="0,1")
     ap.add_argument("--arms", default="cand,ctrl")
     ap.add_argument("--workers", type=int, default=1,
@@ -1240,14 +1240,14 @@ def main():
         print("wrote %s" % out)
         return 0 if report["pass"] else 1
 
-    res = aggregate(cache_root, seeds, seats, os.path.abspath(args.q52_root))
+    res = aggregate(cache_root, seeds, seats, os.path.abspath(args.expansion_results_root))
     out = os.path.join(cache_root, "descriptive_decomposition.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(res, fh, indent=2, ensure_ascii=False)
     st = res["stratification"]
     if st["n_clusters"] == 0:
         sys.stderr.write(
-            "[q53] WARN: Q52 stratification EMPTY (n_clusters=0) -> exploratory slice "
+            "[trace_attribution] WARN: Q52 stratification EMPTY (n_clusters=0) -> exploratory slice "
             "empty. Check --q52-root points at the parent results dir (.../reverify_q52) "
             "or the per-candidate dir (.../reverify_q52/option_consumer_v1); both forms "
             "are now accepted.\n")

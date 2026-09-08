@@ -114,7 +114,7 @@ def test_player_swap_rng_is_reproducible_for_each_fixed_order():
     # Weed spawning and shop draws share the same RNG. Player order may or may
     # not change the resulting sequence as the engine evolves; the contractual
     # property is deterministic replay for each fixed order.
-    from main import agent
+    from src.agent.policy import agent
     from src.agent.contracts import RunMode, set_run_mode
     set_run_mode(RunMode.LOCAL_DEV)
 

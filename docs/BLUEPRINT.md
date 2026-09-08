@@ -80,7 +80,11 @@ Git ref 只使用以下命名：
 6. **显式"不做"清单**（§12）。
 7. **Corner-case 目录**：详细用例、属性测试和 fuzz 域以 `TESTING.md` 为唯一目录；本文 T0–T6 只定义验收层级和提交门槛。
 
-## 3. 模块契约（对齐 MODELING §7）
+## 3. Legacy Hungarian 模块契约（对齐 MODELING §7）
+
+本节只描述显式 `legacy_main.py` 入口。King 的接口为根 `main.py` 中的
+`agent(observation, configuration)`；动作序列与市场样本内嵌于单文件，
+不读取 legacy 参数、账本或预算文件。King 原提交中的函数对象捕获顺序保持不变。
 
 ```text
 observation
@@ -104,7 +108,7 @@ observation
 
 - **双侧共享契约（MODELING §3.3 共享库存状态方程 / §3.6）**：账本对 wheat 与 fertilizer **必须**显式输出四个量而非单人曲线——`Q_buy_self` / `Q_buy_opp`（区间）/ `Q_sell_self` / `Q_sell_opp`（区间），以及由此生成的 **shared procurement cost path**（按可能的逐单位交错给出采购成本区间）。禁止用开局库存或单人采购曲线为整季买粮定价；自种 wheat 的影子价值须同时含"避免的当期采购成本"与"减少己方采购对后续共享价格路径的推高"。
 - **命名规范**：以 `planner_day` / `scheduler_turn` / `opponent_tracker` 为准；MODELING §7 的 `daily_planner` / `task_scheduler` / `opponent` 为同义别名，禁止双名并存。
-- **预算契约**：普通回合禁全量重算，仅 `parse + cached exec + Top-10 + safety`；日界增量更新；事件触发只标脏分区。越版本化安全阈值按固定序剥离：L3 deny → 对手区间细化 → 候选重评分 → 退化 L1/L2 cached；**最后才动 safety**。
+- **旧实现预算**：`plan_cache=false` 时每回合调用 `decide()`，账本网格缓存不等于计划缓存。降级按市场否定、对手区间、候选评分、计划重建顺序停用；安全清洗始终启用。当前描述不承诺日界外不重建计划。
 - **离线 vs 线上边界**：
 
 | 计算 | 离线账本 | 线上热路径 |
@@ -124,13 +128,13 @@ observation
 ```text
 main.py                      # 入口 shim：from src.agent.policy import agent；
                              # 随后 print_build_id()。提交包不读 env。
-                             # 本地 L0 基线：直接 import src.agent.l0_starter
+                             # 本地 L0 基线：直接 import src.agent.starter_policy
 src/__init__.py
 src/agent/
   __init__.py
   policy.py                  # agent(observation, configuration)；per-seat _Session + 降级门控
   opening_book.py            # 冻结高分 day0-day2 fertilizer 融资前缀；随后回动态调度
-  l0_starter.py              # 冻结的 L0 starter 基线（测试直接 import，不进提交开关）
+  starter_policy.py              # 冻结的 L0 starter 基线（测试直接 import，不进提交开关）
   contracts.py               # action/observation schema, RunMode enum
   constants.py               # pin 后常量 + SOURCE 三态
   capability.py              # CAP_ID 注册表 + 三态 + 阻塞矩阵
@@ -149,10 +153,10 @@ src/agent/
   routing.py                 # 受背包兼容约束的 greedy/Hungarian 实验 kernel
   market_planner.py
   safety_layer.py
-  e6_consumer.py            # L3 对手流量消费（strategy 层；生产默认 off；D-track 接管新增）
+  opponent_flow_consumer.py            # L3 对手流量消费（strategy 层；生产默认 off；D-track 接管新增）
   market_impact.py          # L2 共享市场冲击（strategy 层；生产默认 off；D-track 接管新增）
   meta_controller.py        # L4 锦标赛元控制（strategy 层；生产默认 off；D-track 接管新增）
-  strategy.py               # 读取 params/strategy.json 的 L2/L3/L4/terminal_sweep/phase_policy/macro_mix/deadline_sched/market_priority/market_commitment_guard/supply_aware_macro/pressure_exec_macro/option_consumer/option_consumer_v2(归档cooldown repair lane)/herd_feed_oracle/backlog_crew 开关（D-track 接管新增）
+  strategy.py               # 读取 params/strategy.json 的 L2/L3/L4/terminal_sweep/phase_policy/macro_mix/deadline_sched/market_priority/market_commitment_guard/supply_aware_macro/pressure_exec_macro/fixed_expansion_targets/reserve_guarded_expansion(归档cooldown repair lane)/herd_feed_budget/backlog_crew 开关（D-track 接管新增）
   budget.py                  # 读 params/budget.json (profiling 冻结)
   degrade.py                 # 降级阶梯控制器（第 0 层，理由见下）
   build_id.py                # BUILD_ID 组装；随包发布，恒用源码树内容哈希（§8）
@@ -168,9 +172,9 @@ tools/                       # 均不随包发布
   package.py                 # 打包 + artifact 校验（PKG-001..004）
   perf_baseline.py           # T6 性能基线（PERF-001/002）
   calibrate_opp.py           # E6 对手区间标定报告
-  evaluate_e4.py             # E4 统一时间线结果
-  evaluate_e5.py             # E5 reactive land cap A/B
-  evaluate_e6.py             # E6 threshold/shift 开关消融
+  evaluate_animal_allocation.py             # E4 统一时间线结果
+  evaluate_land_expansion.py             # E5 reactive land cap A/B
+  evaluate_opponent_flow.py             # E6 threshold/shift 开关消融
   evaluate_routing_live.py   # 真实任务 routing reward A/B
   top_tier_diagnostics.py    # P1 top-tier replay forecast labels（day0-15 supply/cash/land/reachability）
   top_tier_pressure_coverage.py # P1 top-tier visible-pressure × self-executable coverage audit
@@ -198,7 +202,7 @@ tests/
 
   | 层 | 模块 |
   |---|---|
-  | 6（最上） | `main.py` / `policy.py` / `l0_starter` |
+  | 6（最上） | `main.py` / `policy.py` / `starter_policy` |
   | 5 | `safety_layer` |
   | 4 | `scheduler_turn` / `routing` / `market_planner` |
   | 3 | `planner_day` / `archetypes` |
@@ -268,6 +272,11 @@ tests/
 - 禁止把 §3.1 / §3.3 / §3.4 手工静态表当新真源——派生表必须由同一账本生成。
 
 ## 8. RunMode 与 BUILD_ID
+
+本节以下旧五段编号及 RunMode 只适用于 Hungarian。King 不读取这些模块；
+其离线编号为 `king+<git revision>.sha256:<root source SHA-256>`，由
+`tools/print_build_id.py` 输出。默认包和冻结包另核对 canonical v3。
+King 保持原提交打印行为，不增加在线编号计算。
 
 **四模式**（`contracts.py`）：`BUILD`（打包校验 capability）、`LOCAL_DEV`（违即抛）、`SIM_EVAL`（离线证据 fail-fast）、`ONLINE`（**零 assert**，submission 必须此模式并在异常时安全降级）。
 
@@ -401,11 +410,15 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 
 ## 15. 当前 Readiness
 
+当前 production 为 King。冻结身份、改名映射、完整动作等价和发布验证归于
+`src/agent/experiments/results/baseline_cleanup/`。下表保留旧 Hungarian 能力状态，
+不表示这些模块是 King 的运行依赖，也不授权恢复旧实验。
+
 | 范围 | 状态 | 当前事实/剩余项 |
 |---|---|---|
 | E0–E1 环境与机制 | ready | wheel/source 1.32.7 已 pin；hinge 差分、engine hash、双环境 verifier 与 719-step smoke 已覆盖；1.32.6 仅历史复现 |
 | E2 运行与封装 | ready-with-gap | 分层 pytest、显式 release marker、BOUNDARY SCAN、720 smoke 与 PACKAGE 链路构成发布验证；测试数量以 `pytest --collect-only` 实测为准，不在蓝图固化；END-004/005 仍缺独立机制测试 |
-| E3–E5 生产 | active | 三象限 mixed-herd + Hungarian 为稳定锚；distilled-v1 线上仍未证明优于 `55475353` |
+| E3–E5 旧实现 | legacy-only | 三象限 mixed-herd + Hungarian 保留用于显式比较，不是默认生产或研究对照 |
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
 | 离线 ML | contract-only | 已定义数据、训练、导出与晋级契约；尚无模型因该契约自动获得 production 授权 |

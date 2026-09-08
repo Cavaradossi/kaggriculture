@@ -165,8 +165,6 @@ class OpponentTracker:
         self._acc = {p: {"buy": 0, "sell": 0} for p in TRACKED}
         self._conserved = {p: False for p in TRACKED}   # inventory signal live
         self._sell_blind = {p: False for p in TRACKED}  # floor hit -> sells hidden
-        # --- Q56 signal-layer fix (BUG2 from Q55): recent-window opponent supply.
-        # _acc is season-cumulative (Q55 used this as 'dumping' -> latched on).
         # _recent holds per-game-day net-sell buckets so recent_net_sell(p, W)
         # returns the LAST W game-days' net sell, not the whole game. Additive;
         # _acc is unchanged for existing consumers. See prereg
@@ -209,10 +207,8 @@ class OpponentTracker:
         dm = (money - self._prev_money) if self._prev_money is not None else 0.0
         inv = _inventory_of(market)
 
-        # --- Q56: flush per-game-day net-sell buckets on day change ---
         # step is day*TURNS_PER_DAY + hour; bucket opp_net by game-day so
         # recent_net_sell(p, W) sees only the last W days, not the whole game
-        # (fixes Q55 BUG2 where 'dumping' latched on from cumulative _acc).
         if step is not None:
             _day = step // TURNS_PER_DAY
             if self._cur_day is None:

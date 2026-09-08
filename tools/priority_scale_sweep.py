@@ -128,7 +128,7 @@ def _tally(env):
 def run_cell(scale, seed):
     routing.PRIORITY_SCALE = scale
 
-    from main import agent as live_agent
+    from src.agent.policy import agent as live_agent
 
     env = make("kaggriculture", configuration={"seed": seed})
     t0 = time.perf_counter()

@@ -4,7 +4,7 @@ import pytest
 import hashlib
 import json
 from kaggle_environments import make
-from main import agent
+from src.agent.policy import agent
 from src.agent.contracts import RunMode, set_run_mode
 from src.agent.archetypes import FERTILIZER_BOOTSTRAP
 from src.agent.opening_book import _DAY0, opening_action
@@ -171,7 +171,7 @@ def test_maintenance_fallback_is_explicit_and_freezes_shallow_commitments(enable
     assert default_plan["plant_caps"]["STRAWBERRY"] > state.crop_count("STRAWBERRY")
 
     with strategy.temporary_overrides(
-            params_by_layer={"staged_cap2": {"maintenance_fallback": True}}):
+            params_by_layer={"staged_land_expansion": {"maintenance_fallback": True}}):
         fallback_plan = decide(state)
     assert fallback_plan["maintenance_fallback"] is True
     assert fallback_plan["plant_caps"]["STRAWBERRY"] == state.crop_count("STRAWBERRY")

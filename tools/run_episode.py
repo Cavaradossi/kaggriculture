@@ -31,7 +31,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--steps", type=int, default=720)
-    parser.add_argument("--p0", default="pass")
+    parser.add_argument("--p0", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "main.py"))
     parser.add_argument("--p1", default="pass")
     parser.add_argument("--cfg", default="")   # optional JSON overrides
     args = parser.parse_args()

@@ -124,10 +124,10 @@ def spy(monkeypatch):
 def test_perf003_ladder_order_matches_the_blueprint_text():
     """BLUEPRINT §3: L3 deny -> 对手区间细化 -> 候选重评分 -> 退化 L1/L2 cached."""
     assert [r.name for r in degrade.LADDER] == [
-        degrade.STAGE_L3_DENY,
+        degrade.STAGE_MARKET_DENIAL,
         degrade.STAGE_OPP_INTERVAL,
         degrade.STAGE_CANDIDATE_RESCORE,
-        degrade.STAGE_CACHED_L1,
+        degrade.STAGE_PLAN_REBUILD,
     ]
     assert degrade.STAGE_SAFETY not in [r.name for r in degrade.LADDER], (
         "safety must not be a rung -- '最后才动 safety' means it is never a rung "
@@ -138,9 +138,9 @@ def test_perf003_unimplemented_rungs_are_declared_as_such():
     """L3 deny is reserved for E7. Recording it as implemented would advertise
     protection that no code provides."""
     by_name = {r.name: r for r in degrade.LADDER}
-    assert by_name[degrade.STAGE_L3_DENY].implemented is False
+    assert by_name[degrade.STAGE_MARKET_DENIAL].implemented is False
     for name in (degrade.STAGE_OPP_INTERVAL, degrade.STAGE_CANDIDATE_RESCORE,
-                 degrade.STAGE_CACHED_L1):
+                 degrade.STAGE_PLAN_REBUILD):
         assert by_name[name].implemented is True, name
 
 
@@ -424,7 +424,7 @@ def test_perf004_episode_survives_a_slow_planner_without_error(monkeypatch):
     """Full 720-turn episode with a planner that blows the normal-turn
     allowance every time it runs. The ladder is what keeps this affordable."""
     from kaggle_environments import make
-    import main
+    from src.agent import policy as main
 
     real_decide = policy.decide
     calls = {"n": 0}
@@ -490,7 +490,7 @@ def test_degrade_is_inert_on_a_healthy_episode(monkeypatch):
     A healthy episode must match the same candidate with degradation explicitly
     bypassed. This isolates degrade behavior from engine/strategy reward drift.
     """
-    import main
+    from src.agent import policy as main
 
     normal = _run_recorded_episode(main.agent)
     sessions = list(policy._SESSIONS.values())

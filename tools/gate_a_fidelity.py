@@ -97,7 +97,7 @@ def _run_seed0(overrides=None):
     from src.agent.contracts import RunMode, set_run_mode
     from src.agent.policy import reset_sessions
     from src.agent import strategy as STRAT
-    import main
+    from src.agent import policy as main
 
     set_run_mode(RunMode.LOCAL_DEV)
     reset_sessions()

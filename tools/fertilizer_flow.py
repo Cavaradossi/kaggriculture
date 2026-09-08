@@ -42,7 +42,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
 
-    from main import agent as live_agent
+    from src.agent.policy import agent as live_agent
 
     env = make("kaggriculture", configuration={"seed": args.seed})
     env.run([live_agent, "pass"])

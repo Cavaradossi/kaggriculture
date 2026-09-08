@@ -37,25 +37,19 @@ def test_checklist_tool_runs_from_the_repo_root(script):
     assert res.returncode == 0, "%s failed:\n%s\n%s" % (script, res.stdout, res.stderr)
 
 
-def test_print_build_id_emits_the_five_segment_id():
-    """BLUEPRINT §8 also fingerprints strategy.json, the behavior switch source."""
+def test_print_build_id_identifies_production_source():
+    """King has no runtime parameter sidecars; identify the shipped source."""
     out = _run("print_build_id.py").stdout.strip().splitlines()[-1]
-    assert re.fullmatch(r"\d+\.\d+\+[0-9a-ft]+(-dirty)?(?:\.[0-9a-f]{8}){4}",
+    assert re.fullmatch(r"king\+[0-9a-f]+(-dirty)?\.sha256:[0-9a-f]{64}",
                         out), out
 
 
-def test_offline_and_shipped_build_ids_agree_on_the_pinned_segments():
-    """The git-SHA form (tools) and the tree-hash form (shipped agent) may differ
-    in VCS7 only -- the caps/ledger/budget fingerprints must be identical, or the
-    id recorded in SUBMISSIONS.md would not describe the submitted artifact."""
-    sys.path.insert(0, ROOT)
-    from src.agent.build_id import compute_build_id
-
+def test_build_id_matches_exact_shipped_source():
+    import hashlib
     offline = _run("print_build_id.py").stdout.strip().splitlines()[-1]
-    shipped = compute_build_id()
-    # VERSION itself contains a dot ("0.1"), so the fingerprints are the LAST
-    # four dot-separated segments, not everything after the first one.
-    assert offline.split(".")[-4:] == shipped.split(".")[-4:], (offline, shipped)
+    with open(os.path.join(ROOT, "main.py"), "rb") as source:
+        expected = hashlib.sha256(source.read()).hexdigest()
+    assert offline.endswith(".sha256:" + expected)
 
 
 def test_build_id_changes_when_only_strategy_changes(tmp_path, monkeypatch):
@@ -72,10 +66,10 @@ def test_build_id_changes_when_only_strategy_changes(tmp_path, monkeypatch):
     (params / "caps.json").write_text("{}")
     (params / "budget.json").write_text("{}")
     strategy = params / "strategy.json"
-    strategy.write_text(json.dumps({"layers": {"staged_cap2": False}}))
+    strategy.write_text(json.dumps({"layers": {"staged_land_expansion": False}}))
     monkeypatch.setattr(build_id, "_ROOT", str(root))
     before = build_id.compute_build_id()
-    strategy.write_text(json.dumps({"layers": {"staged_cap2": True}}))
+    strategy.write_text(json.dumps({"layers": {"staged_land_expansion": True}}))
     assert build_id.compute_build_id() != before
 
 

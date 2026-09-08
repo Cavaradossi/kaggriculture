@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from kaggle_environments import make
 
 from src.agent.contracts import RunMode, set_run_mode
-from src.agent.l0_starter import agent as l0_agent
+from src.agent.starter_policy import agent as l0_agent
 
 
 def _run(agent_a, agent_b, seed=0):

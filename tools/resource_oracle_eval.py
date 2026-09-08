@@ -3,7 +3,7 @@
 
 IMPORTANT -- this is NOT a promotion gate or a mechanism-equivalence test. It
 ranks one static posture against a few reference postures under sampled market
-pressure using the same season-aggregate surrogate as resource_oracle.py. Q48
+pressure using the same season-aggregate surrogate as fixed_resource_targets.py. Q48
 is retained only as posthoc negative evidence.
 
 Why it cannot arbitrate promotion (documented honestly):
@@ -33,7 +33,7 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
-from tools import resource_oracle as ro  # noqa: E402
+from tools import fixed_resource_targets as ro  # noqa: E402
 
 
 # Reference control postures (all within engine bounds; land/hands chosen to

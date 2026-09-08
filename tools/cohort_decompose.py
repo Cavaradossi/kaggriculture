@@ -241,14 +241,14 @@ def estimate_2nd_land(land_events, end_crop_tiles, sales_cash, sales_qty):
     }
 
 
-def capture(seed, p0, p1, staged_cap2, replay_out):
+def capture(seed, p0, p1, staged_land_expansion, replay_out):
     strat = os.path.join(ROOT, "src", "agent", "params", "strategy.json")
     orig = None
-    if staged_cap2:
+    if staged_land_expansion:
         with open(strat) as f:
             orig = f.read()
         obj = json.loads(orig)
-        obj["layers"]["staged_cap2"] = True
+        obj["layers"]["staged_land_expansion"] = True
         with open(strat, "w") as f:
             json.dump(obj, f, indent=2)
     try:
@@ -309,7 +309,7 @@ def main():
     ap.add_argument("--p0", default="main.py")
     ap.add_argument("--p1", default=".wt_fert_base/main.py")
     ap.add_argument("--staged-cap2", action="store_true",
-                   help="enable staged_cap2 in root strategy.json during capture (reproduce cohort challenger)")
+                   help="enable staged_land_expansion in root strategy.json during capture (reproduce cohort challenger)")
     ap.add_argument("--replay-out", default="replay/references/cohort-decompose/seed.json")
     ap.add_argument("--load", default=None, help="analyze an existing replay JSON instead of running")
     ap.add_argument("--out", default=None, help="write analysis JSON here")
@@ -319,7 +319,7 @@ def main():
         with open(args.load) as f:
             rep = json.load(f)
     else:
-        rep = capture(args.seed, args.p0, args.p1, args.staged_cap2, args.replay_out)
+        rep = capture(args.seed, args.p0, args.p1, args.staged_land_expansion, args.replay_out)
     analysis = decompose(rep)
     print_report(analysis)
     if args.out:

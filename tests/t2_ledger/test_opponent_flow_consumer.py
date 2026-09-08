@@ -8,7 +8,7 @@ if ROOT not in sys.path:
 
 from src.agent.capability import ENV_VERSION, SOURCE_HASH  # noqa: E402
 from src.agent.consumption import LedgerValue, Provenance, Usage  # noqa: E402
-from src.agent.e6_consumer import (  # noqa: E402
+from src.agent.opponent_flow_consumer import (  # noqa: E402
     wheat_net_buy, wheat_net_sell, apply_production, sell_hold_products,
 )
 
@@ -51,7 +51,7 @@ def test_shift_on_strong_buy_pressure_forced():
 
 def test_no_shift_when_flag_off_and_not_forced(monkeypatch):
     # Explicitly disable the layer; without force the plan is unchanged.
-    import src.agent.e6_consumer as ec
+    import src.agent.opponent_flow_consumer as ec
     monkeypatch.setattr(ec, "strategy_is_enabled", lambda layer: False)
     plan = apply_production(_plan(), _intervals(buy=(50, 50)))
     assert plan["plant_caps"] == _plan()["plant_caps"]
@@ -64,14 +64,14 @@ def test_sell_hold_on_opponent_dump_forced():
 
 def test_no_sell_hold_when_flag_off(monkeypatch):
     # Explicitly disable the layer; without force nothing is held.
-    import src.agent.e6_consumer as ec
+    import src.agent.opponent_flow_consumer as ec
     monkeypatch.setattr(ec, "strategy_is_enabled", lambda layer: False)
     held = sell_hold_products(_intervals(buy=(0, 0), sell=(50, 50)))
     assert held == set()
 
 
 def test_flag_path_enables_consumer(monkeypatch):
-    import src.agent.e6_consumer as ec
+    import src.agent.opponent_flow_consumer as ec
     monkeypatch.setattr(ec, "strategy_is_enabled", lambda layer: True)
     plan = apply_production(
         _plan(), _intervals(buy=(50, 50)),
@@ -81,7 +81,7 @@ def test_flag_path_enables_consumer(monkeypatch):
 
 
 def test_enabled_consumer_fails_closed_without_confidence(monkeypatch):
-    import src.agent.e6_consumer as ec
+    import src.agent.opponent_flow_consumer as ec
     monkeypatch.setattr(ec, "strategy_is_enabled", lambda layer: True)
     plan = apply_production(_plan(), _intervals(buy=(50, 50)))
     assert plan["plant_caps"] == _plan()["plant_caps"]

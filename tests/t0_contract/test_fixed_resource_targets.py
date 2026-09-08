@@ -9,7 +9,7 @@ import json
 
 import pytest
 
-from tools import resource_oracle as ro
+from tools import fixed_resource_targets as ro
 from tools.day_option_compiler import (
     SHED_CAPACITY,
     apply_option,

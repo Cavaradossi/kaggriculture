@@ -183,7 +183,7 @@ def _entropy(counter):
 # --------------------------------------------------------------------------
 def collect_self_pairs(seeds):
     from kaggle_environments import make  # noqa: E402
-    from main import agent as live_agent  # noqa: E402
+    from src.agent.policy import agent as live_agent  # noqa: E402
     from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
     from src.agent.policy import reset_sessions  # noqa: E402
     pairs = []

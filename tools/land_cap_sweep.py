@@ -111,7 +111,7 @@ def run_cell(lands, seed):
     planner_day.FALLBACK_BUY_LAND = lands
     planner_day.ANIMAL_MAX_EXTRA_LAND = lands
 
-    from main import agent as live_agent
+    from src.agent.policy import agent as live_agent
 
     env = make("kaggriculture", configuration={"seed": seed})
     t0 = time.perf_counter()

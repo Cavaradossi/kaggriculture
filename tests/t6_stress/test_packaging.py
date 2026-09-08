@@ -57,10 +57,16 @@ def test_pkg001_archive_layout_is_submission_safe(archive):
     assert info["escaping"] == [], "absolute or parent-relative members: %s" % info["escaping"]
     assert info["pycache"] == [], "__pycache__/.pyc must not ship: %s" % info["pycache"]
     assert info["size"] <= pkg.MAX_BYTES, info["size"]
-    assert any(n.startswith("src/agent/") for n in info["names"])
-    # params/ must ride along, otherwise the agent silently falls back to defaults
-    assert "src/agent/params/budget.json" in info["names"]
-    assert "src/agent/params/caps.json" in info["names"]
+    assert info["names"] == ["main.py"]
+
+
+def test_legacy_package_is_explicit(tmp_path, obs_cfg):
+    dest = tmp_path / "legacy.tar.gz"
+    pkg.build(str(dest), legacy=True)
+    names = pkg.inspect(dest)["names"]
+    assert "src/agent/params/budget.json" in names
+    assert "src/agent/params/caps.json" in names
+    assert pkg.smoke(str(dest), *obs_cfg)["ok"]
 
 
 def test_pkg001_no_os_junk_ships(archive):
@@ -326,7 +332,7 @@ def test_pkg004_verify_params_detects_a_broken_strategy_file(tmp_path, broken):
         strategy_path.write_text(json.dumps(data))
     elif broken == "drift":
         data = json.loads(open(os.path.join(real_params, "strategy.json")).read())
-        data["params"]["staged_cap2"]["max_paid_land"] = 3
+        data["params"]["staged_land_expansion"]["max_paid_land"] = 3
         strategy_path.write_text(json.dumps(data))
     # "missing": leave the file absent
 

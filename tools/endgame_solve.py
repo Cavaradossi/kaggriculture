@@ -37,7 +37,7 @@ def run_one(liquidate_day, seed, opponent):
     from src.agent import market_planner as mp
     from src.agent.contracts import RunMode, set_run_mode
     from src.agent.policy import reset_sessions
-    from main import agent
+    from src.agent.policy import agent
 
     mp.LIQUIDATE_FROM_DAY = liquidate_day  # monkeypatch the endgame trigger
     set_run_mode(RunMode.LOCAL_DEV)

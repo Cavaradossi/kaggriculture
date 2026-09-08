@@ -59,7 +59,7 @@ def main():
     ap.add_argument("--seeds", default="0,1,2")
     ap.add_argument("--opponent", default="pass")
     ap.add_argument("--cap2", action="store_true",
-                    help="enable staged_cap2 so zoning is tested on an expanded board")
+                    help="enable staged_land_expansion so zoning is tested on an expanded board")
     ap.add_argument("--zone-penalty", default=None,
                     help="comma list of zone_penalty values to sweep as zone_pN modes")
     ap.add_argument("--modes", default="hungarian,zone")

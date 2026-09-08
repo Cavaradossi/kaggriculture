@@ -1,6 +1,6 @@
 from kaggle_environments import make
 
-import main
+from src.agent import policy as main
 from src.agent import strategy
 
 

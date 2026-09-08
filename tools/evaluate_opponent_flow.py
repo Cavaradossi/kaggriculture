@@ -10,11 +10,11 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from kaggle_environments import make  # noqa: E402
-from main import agent as live_agent  # noqa: E402
+from src.agent.policy import agent as live_agent  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
 import src.agent.planner_day as planner  # noqa: E402
-from src.agent.strategy import L_E6_CONSUMER, temporary_overrides  # noqa: E402
+from src.agent.strategy import L_OPPONENT_FLOW_CONSUMER, temporary_overrides  # noqa: E402
 from tests.fixtures.replay_opponents import replay_agent  # noqa: E402
 
 
@@ -34,8 +34,8 @@ def configured_agent(config):
             planner._WINNER_CACHE = 2
             with temporary_overrides(
                     routing="legacy",
-                    layers={L_E6_CONSUMER: config["enabled"]},
-                    params_by_layer={L_E6_CONSUMER: {
+                    layers={L_OPPONENT_FLOW_CONSUMER: config["enabled"]},
+                    params_by_layer={L_OPPONENT_FLOW_CONSUMER: {
                         "wheat_pressure_threshold": config["threshold"],
                         "wheat_tile_shift": config["shift"],
                     }}):

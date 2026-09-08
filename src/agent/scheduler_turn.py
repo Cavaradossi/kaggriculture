@@ -261,11 +261,11 @@ def _crop_to_plant(state, plan, budget=None):
 
     D5 (EXPERIMENT_HISTORY §16.2): ``plan["plant_priority"]`` was a dead field -- this
     loop always used the hardcoded ``_CROP_PLANT_PRIORITY``. We now honor it
-    when the staged_cap2 bundle is active (the land-aware ordering is what makes
+    when the staged_land_expansion bundle is active (the land-aware ordering is what makes
     the expanded board diversify into STRAWBERRY instead of being swallowed by
     MELON/WHEAT).
 
-    SUPERSET DISCIPLINE (regression guard): staged_cap2 must be a *true
+    SUPERSET DISCIPLINE (regression guard): staged_land_expansion must be a *true
     superset* of cap1 -- when no extra land is actually intended (``buy_land_target
     <= 1``) the production path is byte-for-byte identical to cap1, including the
     proven 1-land ``_CROP_PLANT_PRIORITY`` ordering. Applying the reordered
@@ -282,7 +282,7 @@ def _crop_to_plant(state, plan, budget=None):
     if max_planted is not None and budget["total"] >= max_planted:
         return None     # crew is already at its watering limit
     priority = _CROP_PLANT_PRIORITY
-    if plan.get("staged_cap2") and _safe_nonnegative_int(plan.get("buy_land_target", 1), 1) > 1:
+    if plan.get("staged_land_expansion") and _safe_nonnegative_int(plan.get("buy_land_target", 1), 1) > 1:
         priority = plan.get("plant_priority") or priority
     for crop in priority:
         if crop not in CROPS:
@@ -481,7 +481,6 @@ def _nearest_task(pos, state, plan, claimed=None, under_cap=True, unit_idx=0,
     # A settle day cannot be deferred: the bonus is decided tonight and the
     # window is gone tomorrow. So fertilize outranks expansion, but never
     # outranks a dying tile or a harvest that recycles the board.
-    # P0 axis 3 (large_herd_rebalance): when the herd is large, the winner
     # reallocates labour from cash-crop expansion + fertilizer-selling toward
     # HARVEST (mature) and WHEAT upkeep (thirsty). Demote `free` (expansion)
     # and `fertilize` below `weeds` so a large herd prioritises harvest/water.
@@ -819,13 +818,11 @@ def _unit_action(pos, state, plan, claimed=None, budget=None, unit_idx=0,
         # same night (consecutive_unwatered starts at 1).
         if (not defer_expansion) and under_cap and state.hour <= 22:
             crop = _crop_to_plant(state, plan, budget)
-            # P0 axis 3 (large_herd_rebalance): when the herd is large, the
             # winner reallocates labour from STRAWBERRY/MELON cash-crop expansion
             # toward HARVEST + WHEAT upkeep + WATER. Defer those two expansion
             # crops ONLY when there is actual harvest/water work to redirect to,
             # so the farmer routes via _nearest_task instead of starving the
             # crop economy when nothing needs harvesting. Mild first-pass; the
-            # search (Cursor P1) tunes the threshold. Guarded by the layer.
             if (behavior and behavior.get("herd_rebalance")
                     and crop in ("STRAWBERRY", "MELON")):
                 has_harvest_work = False
@@ -979,7 +976,6 @@ def _routing_tasks(state, plan, budget, behavior=None):
             elif _safe_nonnegative_int(state.shed().get("WHEAT", 0)) > 0:
                 needs_wheat = True
         elif not tile.get("cared_today", False):
-            # P0 axis 1 (open_care): elevate CARE above bootstrap planting on the
             # opening days so the animal is tended like the winner does. Guarded
             # by the behavioral_search layer; rank 2 otherwise (unchanged).
             care_rank = 0 if ((behavior and behavior.get("open_care"))
@@ -1081,11 +1077,10 @@ def build_turn_actions(state, plan, routing_mode=None, missions=None,
                        assign_state=None):
     """One action per unit (index 0 = farmer, 1+ = hands).
 
-    `claimed` is threaded through so units pick DISTINCT targets: the router is
-    greedy-nearest, and without it all 9 actors converge on the same tile every
-    turn and the crew does one farmer's worth of work.
+    Hungarian assignment selects compatible tasks; `claimed` and `acted`
+    prevent duplicate targets during local action construction.
 
-    ``assign_state`` (Q57): when the ``assignment_cache`` layer is ON and a
+    ``assign_state``: when the ``assignment_cache`` layer is ON and a
     mutable dict is passed, the assignment is maintained cross-turn via
     ``_maintain_assignment`` instead of re-running Hungarian every turn.
     """
@@ -1100,7 +1095,6 @@ def build_turn_actions(state, plan, routing_mode=None, missions=None,
     pickup_batch = (_safe_nonnegative_int(configured_pickup_batch, 1)
                     if configured_pickup_batch is not None else
                     max(1, (placed + max(1, len(units)) - 1) // max(1, len(units))))
-    # P0: resolve behavioral-search knobs once per turn (cheap; all False unless
     # the behavioral_search layer is enabled).
     behavior = _behavior_context(state)
     mode = routing_mode or plan.get("routing_mode") or strategy_routing_mode()
@@ -1206,7 +1200,6 @@ def _animal_in_place(pos, state, plan, unit_idx=0, pickup_batch=1, behavior=None
     if not t.get("cared_today", False):
         return ["CARE"]
     if t.get("fertilizer_available", False):
-        # P0 axis 2 (early_wheat_procure): on the opening days the winner buys
         # WHEAT product instead of only collecting fertilizer. Swap the
         # COLLECT_FERTILIZER action for BUY_PRODUCT WHEAT when the shed still has
         # room. Guarded by the behavioral_search layer; unchanged otherwise.

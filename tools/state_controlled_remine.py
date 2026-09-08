@@ -19,11 +19,11 @@ Streams winner episodes one at a time (loading all 61 at once would OOM an 8GB
 machine). Per-probe session isolation via reset_sessions().
 
 Usage:
-  ./.venv/bin/python tools/p4_state_controlled_remine.py \
+  ./.venv/bin/python tools/state_controlled_remine.py \
       --manifest replay_catalog/references/top-live.json \
       --replay-root replay/reference/top-live/episodes \
       --divergences replay_catalog/references/policy_graph_self.json \
-      --output replay_catalog/references/p4_state_controlled_remine.json \
+      --output replay_catalog/references/state_controlled_remine.json \
       --cap 150
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ from tools.policy_graph import (  # noqa: E402
     state_sig, primary_intent, SIG_LABELS, label_sig, load_episode,
 )
 from kaggle_environments import make  # noqa: E402
-from main import agent as live_agent  # noqa: E402
+from src.agent.policy import agent as live_agent  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
 
@@ -107,7 +107,7 @@ def main():
     ap.add_argument("--divergences",
                     default="replay_catalog/references/policy_graph_self.json")
     ap.add_argument("--output",
-                    default="replay_catalog/references/p4_state_controlled_remine.json")
+                    default="replay_catalog/references/state_controlled_remine.json")
     ap.add_argument("--cap", type=int, default=150,
                     help="max winner obs probed per divergence coarse-state")
     ap.add_argument("--max-episodes", type=int, default=10**9,

@@ -21,15 +21,15 @@ The E6 A/B (src/agent/experiments/results/e6_consumer_ab.json) closed as
 OFF by default and is promoted only after a fresh paired gate passes.
 """
 from src.agent.strategy import (
-    L_E6_CONSUMER,
+    L_OPPONENT_FLOW_CONSUMER,
     is_enabled as strategy_is_enabled,
     params as strategy_params,
 )
 
 
 def is_enabled():
-    """Convenience: is the e6_consumer strategy layer promoted?"""
-    return strategy_is_enabled(L_E6_CONSUMER)
+    """Convenience: is the opponent_flow_consumer strategy layer promoted?"""
+    return strategy_is_enabled(L_OPPONENT_FLOW_CONSUMER)
 
 
 def _signed_midpoint(ledger_value, key):
@@ -101,11 +101,11 @@ def apply_production(plan, opp_intervals, cfg=None, force=False, confidence=None
     ``force=True`` bypasses the strategy flag and confidence gate for focused
     unit tests. Offline A/B runs override the unified strategy configuration.
     """
-    if not (force or strategy_is_enabled(L_E6_CONSUMER)):
+    if not (force or strategy_is_enabled(L_OPPONENT_FLOW_CONSUMER)):
         return plan
     if not opp_intervals:
         return plan
-    cfg = cfg or strategy_params(L_E6_CONSUMER)
+    cfg = cfg or strategy_params(L_OPPONENT_FLOW_CONSUMER)
     threshold = float(cfg.get("wheat_pressure_threshold", 12))
     shift = int(cfg.get("wheat_tile_shift", 5))
     conf_thr = float(cfg.get("confidence_threshold", 0.5))
@@ -141,18 +141,18 @@ def sell_hold_products(opp_intervals, cfg=None, force=False, confidence=None):
     price crash, so we wait and sell later (when the price recovers or at
     end-game liquidation). Covers the price-sensitive sellable crops
     (MELON/STRAWBERRY/TOMATO/CARROT) plus WHEAT, configured via
-    ``sell_hold_products`` in params/e6_consumer.
+    ``sell_hold_products`` in params/opponent_flow_consumer.
 
     Only acts on a CONFIDENT read when not forced; a weak/absent read holds
     nothing. The live market_planner path additionally guards the hold behind a
     price-soft check (state.price_ratio < HOLD_SOFT_FRAC) so we never withhold a
     crop that is still quoting well.
     """
-    if not (force or strategy_is_enabled(L_E6_CONSUMER)):
+    if not (force or strategy_is_enabled(L_OPPONENT_FLOW_CONSUMER)):
         return set()
     if not opp_intervals:
         return set()
-    cfg = cfg or strategy_params(L_E6_CONSUMER)
+    cfg = cfg or strategy_params(L_OPPONENT_FLOW_CONSUMER)
     threshold = float(cfg.get("wheat_sell_hold_threshold", 12))
     conf_thr = float(cfg.get("confidence_threshold", 0.5))
     products = cfg.get("sell_hold_products") or ["WHEAT"]

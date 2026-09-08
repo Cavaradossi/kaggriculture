@@ -1,6 +1,6 @@
 from kaggle_environments import make
 
-from main import agent
+from src.agent.policy import agent
 from src.agent.contracts import RunMode, set_run_mode
 from src.agent.policy import reset_sessions
 from tests.fixtures.replay_opponents import load_pool, replay_agent

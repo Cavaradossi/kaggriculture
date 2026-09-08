@@ -65,8 +65,8 @@ def reset_sessions():
     """Test hook: forget every seat's belief/degrade/plan state."""
     _SESSIONS.clear()
     try:
-        from src.agent.planner_day import reset_q56_feature_log
-        reset_q56_feature_log()
+        from src.agent.planner_day import reset_crop_feature_log
+        reset_crop_feature_log()
     except Exception:
         pass
 
@@ -188,7 +188,7 @@ def _compose(observation, state, session):
     profile = _profile()
     budget = _load_budget()
 
-    if degrade_controller.stage_on(degrade.STAGE_CACHED_L1):
+    if degrade_controller.stage_on(degrade.STAGE_PLAN_REBUILD):
         opp_intervals = session.opp_window if state.hour <= 1 else None
         if opp_intervals is None and session._tracker is not None:
             opp_intervals = session._tracker.as_ledger_values()
@@ -214,7 +214,7 @@ def _compose(observation, state, session):
                 window = 1
                 try:
                     window = int(_strategy.params(
-                        _strategy.L_OPTION_CONSUMER_Q56).get(
+                        _strategy.L_SUPPLY_CROP_CONTROLLER).get(
                             "recent_net_window_days", 1) or 1)
                 except Exception:
                     window = 1
@@ -249,7 +249,7 @@ def _compose(observation, state, session):
             _track_opponent(observation, state, action, session)
         return action
 
-    if degrade_controller.stage_on(degrade.STAGE_CACHED_L1):
+    if degrade_controller.stage_on(degrade.STAGE_PLAN_REBUILD):
         market = build_market_orders(state, plan, budget, profile,
                                      opp_intervals=opp_intervals,
                                      opp_confidence=(

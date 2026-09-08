@@ -214,14 +214,14 @@ def _p8_cand(mode, day, herd_min, lhr, lht=None, lhf=None):
 
 
 def _p9_cand(zp, sp, staged_extra=None, zone_default=False):
-    """route_zone activation + staged_cap2 override spec (P9 joint option)."""
+    """route_zone activation + staged_land_expansion override spec (P9 joint option)."""
     rz = {"zone_penalty": 6, "shed_penalty": 4} if zone_default else {
         "zone_penalty": zp, "shed_penalty": sp}
     staged = dict(staged_extra or {})
     return {
         "routing": "zone",
-        "layers": {"staged_cap2": True, "route_zone": True},
-        "params_by_layer": {"route_zone": rz, "staged_cap2": staged},
+        "layers": {"staged_land_expansion": True, "route_zone": True},
+        "params_by_layer": {"route_zone": rz, "staged_land_expansion": staged},
     }
 
 
@@ -243,7 +243,7 @@ def build_grid():
     cells.append((_p8_cand("uncared_herd", 9, 8, True, 12, 0.5), "p8_uncared_herd_d9_h12_05"))
     # uncared d=9 herd OFF       -> held -5248 / +4004 (P7-day reference behavior)
     cells.append((_p8_cand("uncared", 9, 8, False), "p8_uncared_d9"))
-    # ---- P9: joint strategic option (route_zone + staged_cap2) ----
+    # ---- P9: joint strategic option (route_zone + staged_land_expansion) ----
     # zp=8 sp=6  -> held +2162 / +5122 (P9 best)
     cells.append((_p9_cand(8, 6), "p9_zp8_sp6"))
     # zp=8 sp=2  -> held +1496 / +5122
@@ -265,7 +265,7 @@ def build_grid():
 
 def evaluate_cell(spec, family, opponent_path, seeds, workers=None):
     from kaggle_environments import make
-    from main import agent as imported_candidate
+    from src.agent.policy import agent as imported_candidate
     from src.agent.contracts import RunMode, set_run_mode
     from src.agent.policy import reset_sessions
     from src.agent import strategy as _strategy

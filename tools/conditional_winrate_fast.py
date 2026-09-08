@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 import conditional_winrate_search as base  # build_grid, verdict helpers
 from kaggle_environments import make
-from main import agent as BASE
+from src.agent.policy import agent as BASE
 from src.agent import strategy as _strategy
 from src.agent.contracts import RunMode, set_run_mode
 from src.agent.policy import reset_sessions

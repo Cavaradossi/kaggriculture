@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """P9 Gate-B search over the JOINT STRATEGIC OPTION (EXPERIMENT_HISTORY §16.19.17).
 
-Joint option = staged_cap2 (land timing + crew scaling + animal ramp) ACTIVATED
+Joint option = staged_land_expansion (land timing + crew scaling + animal ramp) ACTIVATED
 TOGETHER WITH ROUTE-ZONE-001 (routing_mode "zone"). In production
-(params/strategy.json) staged_cap2 is ALREADY ON (line 7) but routing_mode is
+(params/strategy.json) staged_land_expansion is ALREADY ON (line 7) but routing_mode is
 "hungarian", so route_zone is dormant -- §16.6 says the neutral land-expansion
 only turns positive when route_zone + crew scaling are added. This is the
 distillation charter's "strategic-decision granularity" lever (land timing /
@@ -53,7 +53,7 @@ def _init():
         sys.path.insert(0, ROOT)
     from src.agent.contracts import RunMode, set_run_mode
     from src.agent.policy import reset_sessions
-    from main import agent as a
+    from src.agent.policy import agent as a
     _AGENT = a
     set_run_mode(RunMode.LOCAL_DEV)
     reset_sessions()
@@ -66,7 +66,7 @@ def _combo_key(spec):
 def build_grid_p9():
     """Bounded diagnostic-first sweep of the joint strategic option.
 
-    Control = pure production (routing hungarian, staged_cap2 ON, route_zone
+    Control = pure production (routing hungarian, staged_land_expansion ON, route_zone
     dormant). Every other combo activates route_zone (routing='zone') and varies
     ONE facet at a time so we can localise what (if anything) lifts fragile seeds
     over the 0.98 floor. ~12 combos.
@@ -76,7 +76,7 @@ def build_grid_p9():
     # 1) pure route_zone activation on top of production
     out.append(({
         "routing": "zone",
-        "layers": {"staged_cap2": True, "route_zone": True},
+        "layers": {"staged_land_expansion": True, "route_zone": True},
         "params": {"route_zone": dict(ZONE_DEF)},
     }, "p9_rz_on"))
     # 2) route_zone penalty sweep (routing zone)
@@ -84,36 +84,36 @@ def build_grid_p9():
         for sp in (2, 6):
             out.append(({
                 "routing": "zone",
-                "layers": {"staged_cap2": True, "route_zone": True},
+                "layers": {"staged_land_expansion": True, "route_zone": True},
                 "params": {"route_zone": {"zone_penalty": zp, "shed_penalty": sp}},
             }, "p9_rz_pen"))
     # 3) crew scaling (expansion_hands) -- the §16.6 second required piece
     for h in (8, 10, 14):
         out.append(({
             "routing": "zone",
-            "layers": {"staged_cap2": True, "route_zone": True},
-            "params": {"staged_cap2": {"expansion_hands": h}},
+            "layers": {"staged_land_expansion": True, "route_zone": True},
+            "params": {"staged_land_expansion": {"expansion_hands": h}},
         }, "p9_crew"))
     # 4) land timing (second_land_day)
     for d in (9, 10):
         out.append(({
             "routing": "zone",
-            "layers": {"staged_cap2": True, "route_zone": True},
-            "params": {"staged_cap2": {"second_land_day": d}},
+            "layers": {"staged_land_expansion": True, "route_zone": True},
+            "params": {"staged_land_expansion": {"second_land_day": d}},
         }, "p9_land"))
     # 5) cohort discipline reference
     out.append(({
         "routing": "zone",
-        "layers": {"staged_cap2": True, "route_zone": True},
-        "params": {"staged_cap2": {"cohort_control": True}},
+        "layers": {"staged_land_expansion": True, "route_zone": True},
+        "params": {"staged_land_expansion": {"cohort_control": True}},
     }, "p9_cohort"))
     # 6) joint best-guess (all pieces at §16.6-prescribed values)
     out.append(({
         "routing": "zone",
-        "layers": {"staged_cap2": True, "route_zone": True},
+        "layers": {"staged_land_expansion": True, "route_zone": True},
         "params": {
             "route_zone": {"zone_penalty": 4, "shed_penalty": 4},
-            "staged_cap2": {"expansion_hands": 12, "second_land_day": 10},
+            "staged_land_expansion": {"expansion_hands": 12, "second_land_day": 10},
         },
     }, "p9_joint"))
     return out
@@ -137,7 +137,7 @@ def _run(job):
 
     reset_sessions()
     if spec is None:
-        # pure production baseline (routing hungarian, staged_cap2 ON, rz dormant)
+        # pure production baseline (routing hungarian, staged_land_expansion ON, rz dormant)
         ctx = STRAT.temporary_overrides()
     else:
         ctx = STRAT.temporary_overrides(
@@ -197,7 +197,7 @@ def _spec_label(spec):
     rz = p.get("route_zone")
     if rz:
         parts.append("zp=%s sp=%s" % (rz.get("zone_penalty"), rz.get("shed_penalty")))
-    sc = p.get("staged_cap2")
+    sc = p.get("staged_land_expansion")
     if sc:
         for k in ("expansion_hands", "second_land_day", "cohort_control"):
             if k in sc:
@@ -319,8 +319,8 @@ def main():
         "note": (
             "P9 joint strategic-option Gate-B search (EXPERIMENT_HISTORY §16.19.17). "
             "Activates ROUTE-ZONE-001 (routing='zone'; production is 'hungarian' "
-            "so route_zone is dormant) jointly with staged_cap2 land/crew/cohort "
-            "timing. staged_cap2 is ALREADY ON in production strategy.json -- the "
+            "so route_zone is dormant) jointly with staged_land_expansion land/crew/cohort "
+            "timing. staged_land_expansion is ALREADY ON in production strategy.json -- the "
             "novel lever is route_zone activation + the §16.6 joint option. "
             "Injected only via temporary_overrides; strategy.json untouched. "
             "Stage1 = min_s reward[s]/baseline[s] >= 0.98 on seeds 0-11. "

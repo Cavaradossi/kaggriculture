@@ -15,7 +15,7 @@ Why a new gate at all?
 
 Gate (Gate B, win-rate reconstruction):
   - candidate = current production policy (main.agent) with crop caps overridden
-    via `temporary_overrides` on the `staged_cap2` layer.
+    via `temporary_overrides` on the `staged_land_expansion` layer.
   - opponent = unmodified production policy (main.py loaded in an isolated
     interpreter, so the override never leaks to the opponent seat).
   - paired win rate over seeds 0..23 (2 seats each -> 12 independent clusters).
@@ -198,7 +198,7 @@ class IsolatedFileAgent:
 
 
 # ---------------------------------------------------------------------------
-# Grid definition: crop caps on the staged_cap2 layer (already override-able).
+# Grid definition: crop caps on the staged_land_expansion layer (already override-able).
 # ---------------------------------------------------------------------------
 
 def build_grid_p10():
@@ -222,9 +222,9 @@ def build_grid_p10():
             for s in straw:
                 fam = "w%d_m%d_s%d" % (w, m, s)
                 spec = {
-                    "layers": {"staged_cap2": True},
+                    "layers": {"staged_land_expansion": True},
                     "params_by_layer": {
-                        "staged_cap2": {
+                        "staged_land_expansion": {
                             "wheat_full_cap": w,
                             "melon_early_cap": m,
                             "strawberry_pre_cap": s,
@@ -253,7 +253,7 @@ def evaluate_cell(spec, family, opponent_path, seeds, workers=None):
     """
     # Engine + policy imports are lazy so this module compiles without the engine.
     from kaggle_environments import make
-    from main import agent as imported_candidate
+    from src.agent.policy import agent as imported_candidate
     from src.agent.contracts import RunMode, set_run_mode
     from src.agent.policy import reset_sessions
     from src.agent import strategy as _strategy

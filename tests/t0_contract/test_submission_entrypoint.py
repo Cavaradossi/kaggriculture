@@ -135,7 +135,7 @@ def test_l1_binding_stays_last():
     assert fn.__code__.co_argcount == 2
 
 
-def test_l0_starter_is_importable_without_env():
-    from src.agent.l0_starter import agent as l0_agent
+def test_starter_policy_is_importable_without_env():
+    from src.agent.starter_policy import agent as l0_agent
     assert l0_agent.__name__ == "agent"
     assert l0_agent.__code__.co_argcount == 2

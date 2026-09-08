@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Q56 Phase2: offline counterfactual crop-arm search and table distillation.
 
-Arms (default-OFF layer option_consumer_q56):
+Arms (default-OFF layer supply_crop_controller):
   control  research layers OFF (production)
   pause    hold crop caps at standing units during [min_day, max_day]
   v1_push  Q54 crop-cap push
@@ -42,12 +42,12 @@ SEED_ADDENDUM = os.path.join(
 
 HORIZON_STEPS = {"short": 288, "mid": 432, "long": 720}
 CONTROL_LAYERS = {
-    "option_consumer": False,
-    "option_consumer_v2": False,
-    "option_consumer_v3": False,
-    "option_consumer_q56": False,
+    "fixed_expansion_targets": False,
+    "reserve_guarded_expansion": False,
+    "supply_conditioned_expansion": False,
+    "supply_crop_controller": False,
 }
-Q56_CROPS = ("WHEAT", "STRAWBERRY", "MELON", "CARROT", "TOMATO")
+CONTROLLER_CROPS = ("WHEAT", "STRAWBERRY", "MELON", "CARROT", "TOMATO")
 
 
 def _parse_seeds(text):
@@ -109,7 +109,7 @@ def _arm_layers(arm):
     layers = dict(CONTROL_LAYERS)
     if arm == "control":
         return layers
-    layers["option_consumer_q56"] = True
+    layers["supply_crop_controller"] = True
     return layers
 
 
@@ -125,7 +125,7 @@ def _arm_params(arm, min_day, max_day, table=None):
     }
     if arm == "distilled":
         params["distilled_table"] = dict(table or {})
-    return {"option_consumer_q56": params}
+    return {"supply_crop_controller": params}
 
 
 def _farm_money(obs, player):
@@ -191,7 +191,7 @@ def _get_opp(opp_path):
 
 
 def play_one(job):
-    from main import agent as prod_agent
+    from src.agent.policy import agent as prod_agent
     from src.agent.contracts import RunMode, set_run_mode
     from src.agent.policy import reset_sessions
     from src.agent import strategy as _strategy
@@ -219,7 +219,7 @@ def play_one(job):
         from tools.obs_codec import farm_money, terminal_rewards
         set_run_mode(RunMode.LOCAL_DEV)
         reset_sessions()
-        pd.reset_q56_feature_log()
+        pd.reset_crop_feature_log()
         opp = _get_opp(opp_path)
         ctx = _strategy.temporary_overrides(
             routing="hungarian",
@@ -241,8 +241,8 @@ def play_one(job):
                 "game_margin": own_cash - opp_cash,
                 "reward": rewards[own],
                 "opp_reward": rewards[1 - own],
-                "feature_key": _feature_mode(pd.Q56_FEATURE_LOG),
-                "n_feature_rows": len(pd.Q56_FEATURE_LOG),
+                "feature_key": _feature_mode(pd.CROP_CONTROLLER_FEATURE_LOG),
+                "n_feature_rows": len(pd.CROP_CONTROLLER_FEATURE_LOG),
                 "elapsed_s": round(time.perf_counter() - t0, 3),
             })
     except BaseException:

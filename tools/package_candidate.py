@@ -30,12 +30,14 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from tools import package as _pkg
+from tools.legacy_config import translate_spec
 
 STRATEGY = os.path.join(ROOT, "src", "agent", "params", "strategy.json")
 BACKUP = STRATEGY + ".prod_backup"
 
 
 def apply_spec(prod, spec):
+    spec = translate_spec(spec)
     cand = {
         "routing_mode": spec.get("routing") or prod.get("routing_mode"),
         "layers": dict(prod.get("layers", {})),
@@ -52,6 +54,8 @@ def apply_spec(prod, spec):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", required=True)
+    ap.add_argument("--legacy", action="store_true", required=True,
+                    help="this strategy-override builder only targets legacy Hungarian")
     ap.add_argument("--spec", required=True)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -72,7 +76,7 @@ def main():
             for p in problems:
                 print("  -", p)
             return 1
-        _pkg.build(out)
+        _pkg.build(out, legacy=True)
         info = _pkg.inspect(out)
         from kaggle_environments import make
         env = make("kaggriculture", configuration={"seed": 0})

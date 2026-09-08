@@ -70,7 +70,7 @@ def run_cell(seed, enabled):
 
     # In-process agent: env.run([<file>, ...]) re-imports main.py in a fresh
     # namespace and would discard the patch above.
-    from main import agent as live_agent
+    from src.agent.policy import agent as live_agent
 
     env = make("kaggriculture", configuration={"seed": seed})
     t0 = time.perf_counter()
