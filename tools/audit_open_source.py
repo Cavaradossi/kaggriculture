@@ -24,7 +24,21 @@ SOURCES = (
     "avioon/kaggriculture-apex-v7-god-emperor",
     "busyaprime/kaggriculture-800-paired-games-and-the-map-wins",
     "destbreso/x-ray-your-agent",
+    "flexonafft/kaggriculture-farm-signal-engine",
+    "aurax7/kaggriculture-reactive-router",
 )
+
+
+REQUIRED_EXTERNAL_FIELDS = ("captured_at", "source", "kind")
+
+
+def assert_external_evidence(document, path=None):
+    """Fail closed if a citable catalog JSON is missing provenance fields."""
+    missing = [name for name in REQUIRED_EXTERNAL_FIELDS if not document.get(name)]
+    if missing:
+        label = path or "<memory>"
+        raise ValueError("%s missing required fields: %s" % (label, ", ".join(missing)))
+    return document
 
 
 def sha256(path: Path) -> str:
@@ -122,7 +136,21 @@ def main() -> None:
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     parser.add_argument("--source", action="append", dest="sources")
     parser.add_argument("--local", action="store_true", help="Inventory existing notebooks; no network or execution")
+    parser.add_argument(
+        "--validate",
+        action="append",
+        dest="validate_paths",
+        type=Path,
+        help="Fail closed if JSON lacks captured_at/source/kind",
+    )
     args = parser.parse_args()
+    if args.validate_paths:
+        for path in args.validate_paths:
+            payload = json.loads(path.read_text(encoding="utf-8-sig"))
+            assert_external_evidence(payload, path)
+            print("ok", path)
+        if not args.local and not args.sources:
+            return
     root = args.root if args.root.is_absolute() else ROOT / args.root
     root.mkdir(parents=True, exist_ok=True)
     sources = tuple(args.sources or SOURCES)

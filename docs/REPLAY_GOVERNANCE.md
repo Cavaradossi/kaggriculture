@@ -31,6 +31,8 @@ replay_catalog/
   references/top-live.json                      # 当前 top-tier，重采样会覆盖 → 不可被引用
   references/top-live-<YYYY-MM-DD>.json         # 冻结副本，captured_at 即文件名日期
   references/leaderboard-<YYYY-MM-DD>.json      # 带时间戳的榜单快照（见 §证据新鲜度）
+  references/oss-families.json                  # 开源核可执行家族指纹（耐久；非现榜）
+  references/top-tape-census-<YYYY-MM-DD>.json  # 公开局走路/买地普查（按 payload captured_at 日期命名，不覆盖）
   references/<submission-id>-<topic>.json       # 派生诊断，文件名带来源 submission
 ```
 
@@ -145,7 +147,7 @@ Bradley-Terry 重估、这些队伍自身持续提交产生新对局、或对手
 
 - `captured_at`：ISO 8601 带时区（Kaggle CLI 返回 UTC，见 `SUBMISSIONS.md` 时区约定）
 - `source`：产生它的确切命令或下载路径
-- `kind`：例如 `public_leaderboard_snapshot` / `top_tier_replay` / `derived_diagnostic`
+- `kind`：例如 `public_leaderboard_snapshot` / `top_tier_replay` / `derived_diagnostic` / `oss_family_fingerprint` / `public_tape_census`
 
 缺任一字段的证据**不得被引用**，且 `catalog audit` 应 fail-closed。
 
@@ -153,10 +155,13 @@ Bradley-Terry 重估、这些队伍自身持续提交产生新对局、或对手
 
 | 证据类型 | 有效窗口 | 过期后 |
 |---|---:|---|
-| 公开榜单快照、top-tier 对手池 | **7 天** | 必须重采样才能用于"与榜首差距"类论断 |
+| 公开榜单快照、top-tier 对手池、`public_tape_census` | **7 天** | 必须重采样才能用于"与榜首差距 / 现榜谁在播带子"类论断 |
 | 单个 submission 的公开分 | 见 `RESEARCH.md §1` 冻结/漂移铁律 | 冻结值不可与活跃值比较 |
 | 我方 submission replay manifest | 与该 submission 生命周期绑定 | 退出 latest-2 后仍可用于机制研究，不可用于当前分推断 |
+| `oss_family_fingerprint`（开源核磁带哈希与切点） | **随 pin 版本，不随时间过期** | 引擎 pin 变更时重新验证；新 notebook 哈希变化则追加成员，不覆盖旧行 |
 | 引擎行为、定价公式、常量 | **随 pin 版本，不随时间过期** | 引擎 pin 变更时重新验证（见 `caps.json`） |
+
+`public_tape_census` 的当前行按 **`submission_id` + `captured_at`** 引用，不按队名。同一队伍换了提交 ID，旧行立即作废，即使仍在 7 天窗口内。名次和 publicScore 只是量级，不是机制证明，也不是配对门。`leaderboard-2026-09-02.json` 在 2026-09-09 已过窗，不得当作现榜。
 
 引擎机制类结论**不受时间影响**：定价公式、商店抽取节奏、土地价格这类由
 `kaggle_environments` pin 决定的事实，只要 pin 未变就长期有效，
@@ -180,7 +185,7 @@ Bradley-Terry 重估、这些队伍自身持续提交产生新对局、或对手
 凡是已经写进结论的对照，必须先把 `top-live.json` 另存为
 `top-live-<captured_at 日期>.json`，并把文档中的引用改指冻结副本。
 
-- **可被引用**：`top-live-<YYYY-MM-DD>.json`、`leaderboard-<YYYY-MM-DD>.json`
+- **可被引用**：`top-live-<YYYY-MM-DD>.json`、`leaderboard-<YYYY-MM-DD>.json`、`oss-families.json`、`top-tape-census-<YYYY-MM-DD>.json`（后两者仍须带 `captured_at`；普查还受 7 天窗约束）
 - **不可被引用**：`top-live.json`（"当前"语义，随时会被下一次重采样改写）
 - 冻结时以文件内的 `captured_at` 命名，**不要用文件 mtime**（两者可能相差数日）。
 

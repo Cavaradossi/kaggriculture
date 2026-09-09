@@ -433,3 +433,7 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 ## 17. 开源方案比较与代码卫生
 
 `docs/OPEN_SOURCE_COMPARISON.md` 负责维护公开方案的结构级审计、可复现来源、与本地架构的差距，以及代码卫生候选项。它不授权生产参数、提交或删除历史实验资产；任何策略变更仍须经过 `RESEARCH.md` 的研究卡和既有门禁。更新触发条件是新增可复现公开实现、确认本地模块边界漂移，或完成一次卫生清理。完成对应移植/清理并记录证据后，相关条目转为历史记录，不另建日期型文档。
+
+机器可读家族指纹在 `replay_catalog/references/oss-families.json`（`kind=oss_family_fingerprint`）。`family_id` 只来自可执行键（磁带规范化哈希、切点、第一笔 `BUY_LAND`、开局雇工/牲口/种子）；同一磁带加后处理只加 `overlay` 标签，不另开家族。作者名和 notebook 标题不是键。原始 notebook 字节留在 gitignored `.research/open_source/`，由 `tools/audit_open_source.py` 登记。
+
+线上走路/买地推测只写入带日期的 `replay_catalog/references/top-tape-census-<UTC-date>.json`（`kind=public_tape_census`），按 `submission_id` + `captured_at` 钉死，不写入 `RESEARCH.md` 现榜表，也不另建开源档案文档。匹配某 `family_id` 不等于打赢该族线上策略，不授权拼接或上传。时效窗口见 `docs/REPLAY_GOVERNANCE.md`。

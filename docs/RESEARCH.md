@@ -17,6 +17,7 @@
 组合为 `STOP_AND_REPORT`，没有 `PLAN_READY` 研究卡。先完成用户授权的基准迁移，
 下一张行为实验必须从可恢复 King control 创建新分支，重新明确数据划分和闭环门槛。
 固定 seeds 0–7 是整理回归探针，不是未见样本，不用于 Wilson 推断或策略选择。
+开源核血缘在 `replay_catalog/references/oss-families.json` 与 `docs/OPEN_SOURCE_COMPARISON.md`，不是研究卡，也不构成下一张 `PLAN_READY`。现榜走路普查若引用须带 `captured_at`，见 `top-tape-census-*.json`，禁止把名次写进本节当当前状态。
 
 ## 3. 关键实现与证据边界
 

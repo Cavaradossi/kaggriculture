@@ -48,6 +48,17 @@
 
 本地实现的主要短板是上层决策仍以固定规则和大量 feature flag 组合表达，跨天意图、资金约束和销售节奏没有一个清晰的可观测“宏观决策 -> 执行器”接口。大量历史实验模块是有意保留的离线证据，不应仅因文件名含 `e6`、`q56`、`v2` 等标识而删除。
 
+### 2026-09-09 四盘 shop-state 磁带（追加，不覆盖上文）
+
+本地登记 `2026-09-09T07:17:36Z`（`python tools/audit_open_source.py --local`）。机器指纹在 `replay_catalog/references/oss-families.json`，`family_id=tape-shopforge-yarn144-egg648`。原始 ipynb 在 ignored `.research/open_source/<owner>__<slug>/`，未执行 notebook 单元。
+
+| 来源（Kaggle owner/slug） | 原始 ipynb SHA-256 | overlay |
+|---|---|---|
+| `flexonafft/kaggriculture-farm-signal-engine` | `973fa79b75627c964ae3c70469b58218b99b977a49391eeeafecf397dce15ce2` | `none`（四文件包整步回放） |
+| `aurax7/kaggriculture-reactive-router` | `a2a329405ea8d1ae2fd0b5170adc1a6e4e175a0d587a9f9a75630fbe849747e8` | `repair`（工人对齐、除草、提前卖、步 718 清仓） |
+
+两条 notebook 的四条 719 步磁带哈希相同。切点是步 144 纱店是否解锁、步 648 鸡蛋库存是否 ≤ 9888。第一笔 `BUY_LAND` 为第 6 日 6 时、第 150 步；开局步 1 为 5 次雇工 + 牛 2 羊 2，随后买瓜种。这不是 Tschinkel（226/360/433）、不是 King 72 步块（麦 30/25、买地 151）、不是 Apex C++ `tape.inc` 第 360 步决策，也不是 SpaTaro 那种按对局从第 2–4 步就分叉的走路。许可证未核验，禁止生产复制、拼接或上传。匹配该 `family_id` 不等于打赢 Otter 或 SpaTaro。
+
 ## 已审计的公开结构
 
 ### Apex V7 God Emperor

@@ -1,0 +1,2718 @@
+{
+  "schema_version": 1,
+  "kind": "public_tape_census",
+  "captured_at": "2026-09-08T23:14:26.088199+00:00",
+  "classified_at": "2026-09-08T23:38:43.916419+00:00",
+  "source": "kaggle competitions leaderboard kaggriculture -s --csv --page-size N; kaggle competitions team-submissions TEAM --csv; kaggle competitions episodes SUBMISSION --csv",
+  "transcribed_from": ".research/top100_tape_class.json (gitignored; games payloads dropped)",
+  "structure_valid_until": "2026-09-15T23:14:26Z",
+  "note": "Ranks and scores are the 2026-09-08 snapshot and are not a current board. Structure labels (walk tape vs not_walk_tape) may be used until structure_valid_until. A new submission_id for the same team invalidates that row immediately. family_id is uncertain unless a later oss-families fingerprint matches; do not equate tape_class with Otter/SpaTaro/King identity. Do not cite leaderboard-2026-09-02.json as current ranks.",
+  "downloaded": 210,
+  "reused": 56,
+  "counts": {
+    "NEED_MORE": 8,
+    "NOT_TAPE": 1,
+    "TAPE_FROZEN": 75,
+    "TAPE_OVERLAY": 12,
+    "TAPE_ROUTER": 4
+  },
+  "n_rows": 100,
+  "rows": [
+    {
+      "submission_id": 56097405,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "NEED_MORE",
+      "team_name": "Otter Vibe",
+      "rank": 1,
+      "leaderboard_score": 2950.0,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 98,
+      "walk_identical_until_max": 243,
+      "walk_pairs": 15,
+      "land2": [
+        [
+          5,
+          1,
+          121
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106932415,
+        106928793,
+        106928802,
+        106925252,
+        106922122,
+        106918468
+      ],
+      "why": "walk min/max=98/243; still not a closed test"
+    },
+    {
+      "submission_id": 56089825,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "not_walk_tape",
+      "tape_class": "NOT_TAPE",
+      "team_name": "SpaTaro",
+      "rank": 2,
+      "leaderboard_score": 2939.1,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 2,
+      "walk_identical_until_max": 2,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 3,
+      "episode_ids": [
+        106932485,
+        106928793,
+        106928797
+      ],
+      "why": "three-plus games vs different opponents diverge in walk before step 20"
+    },
+    {
+      "submission_id": 56096542,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "NEED_MORE",
+      "team_name": "Matthew Huang",
+      "rank": 3,
+      "leaderboard_score": 2917.3,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 93,
+      "walk_identical_until_max": 531,
+      "walk_pairs": 15,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933338,
+        106932415,
+        106932498,
+        106928802,
+        106925259,
+        106922126
+      ],
+      "why": "walk min/max=93/531; still not a closed test"
+    },
+    {
+      "submission_id": 56100257,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "mtmr_s1",
+      "rank": 4,
+      "leaderboard_score": 2875.7,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933432,
+        106929856,
+        106929650
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56092906,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "NEED_MORE",
+      "team_name": "binghua",
+      "rank": 5,
+      "leaderboard_score": 2873.2,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 26,
+      "walk_identical_until_max": 124,
+      "walk_pairs": 15,
+      "land2": [
+        [
+          3,
+          16,
+          88
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106932688,
+        106932413,
+        106929012,
+        106925910,
+        106922313,
+        106918723
+      ],
+      "why": "walk min/max=26/124; still not a closed test"
+    },
+    {
+      "submission_id": 56047440,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_OVERLAY",
+      "team_name": "Mengfei Li",
+      "rank": 6,
+      "leaderboard_score": 2871.9,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 253,
+      "walk_identical_until_max": 290,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106932498,
+        106931569,
+        106928798
+      ],
+      "why": "walk matches through 120; market splits earlier"
+    },
+    {
+      "submission_id": 56101456,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "自己找差距",
+      "rank": 7,
+      "leaderboard_score": 2857.2,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 153,
+      "walk_identical_until_max": 198,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933430,
+        106929856,
+        106926763
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56058327,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "NEED_MORE",
+      "team_name": "Ad Space Available",
+      "rank": 8,
+      "leaderboard_score": 2852.8,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 26,
+      "walk_identical_until_max": 147,
+      "walk_pairs": 15,
+      "land2": [
+        [
+          4,
+          1,
+          97
+        ],
+        [
+          6,
+          2,
+          146
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934390,
+        106933165,
+        106932413,
+        106928799,
+        106925256,
+        106922124
+      ],
+      "why": "walk min/max=26/147; still not a closed test"
+    },
+    {
+      "submission_id": 56091994,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Tarang222",
+      "rank": 9,
+      "leaderboard_score": 2851.3,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 290,
+      "walk_identical_until_max": 290,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106932434,
+        106928843,
+        106925300
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56092842,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "carbonapi",
+      "rank": 10,
+      "leaderboard_score": 2848.1,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 146,
+      "walk_identical_until_max": 237,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106932725,
+        106929705,
+        106926199
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56097354,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_OVERLAY",
+      "team_name": "Jun_value",
+      "rank": 11,
+      "leaderboard_score": 2844.9,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934113,
+        106932666,
+        106929013
+      ],
+      "why": "walk matches through 120; market splits earlier"
+    },
+    {
+      "submission_id": 56098520,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Subin An",
+      "rank": 12,
+      "leaderboard_score": 2843.9,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934481,
+        106933338,
+        106929706
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56102490,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "DECEM",
+      "rank": 13,
+      "leaderboard_score": 2827.2,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106931768,
+        106928608,
+        106926126
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56102189,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "mikelou1",
+      "rank": 14,
+      "leaderboard_score": 2826.7,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933430,
+        106931662,
+        106929851
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56105372,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_ROUTER",
+      "team_name": "ultimatum_game",
+      "rank": 15,
+      "leaderboard_score": 2820.5,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 26,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 6,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935670,
+        106933195,
+        106932252,
+        106931311
+      ],
+      "why": "few walk prefixes, each internally long-matching"
+    },
+    {
+      "submission_id": 56082927,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Suliman Tadros",
+      "rank": 16,
+      "leaderboard_score": 2819.8,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 147,
+      "walk_identical_until_max": 197,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934616,
+        106931329,
+        106930385
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56104301,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_OVERLAY",
+      "team_name": "maco-macoo",
+      "rank": 17,
+      "leaderboard_score": 2817.9,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106932684,
+        106932688,
+        106932421
+      ],
+      "why": "walk matches through 120; market splits earlier"
+    },
+    {
+      "submission_id": 56102661,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "let cats farm",
+      "rank": 18,
+      "leaderboard_score": 2814.7,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 299,
+      "walk_identical_until_max": 370,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934395,
+        106930784,
+        106927528
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56089409,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "NEED_MORE",
+      "team_name": "THUNDER THUNDER",
+      "rank": 19,
+      "leaderboard_score": 2810.3,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 98,
+      "walk_identical_until_max": 146,
+      "walk_pairs": 15,
+      "land2": [
+        [
+          4,
+          8,
+          104
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933422,
+        106929850,
+        106928013,
+        106924737,
+        106922312,
+        106921842
+      ],
+      "why": "walk min/max=98/146; still not a closed test"
+    },
+    {
+      "submission_id": 56103576,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "在高速上逆行是危险的",
+      "rank": 20,
+      "leaderboard_score": 2809.3,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933352,
+        106932666,
+        106932421
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56097499,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_OVERLAY",
+      "team_name": "bharat",
+      "rank": 21,
+      "leaderboard_score": 2807.6,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 145,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106932610,
+        106929654,
+        106926131
+      ],
+      "why": "walk matches through 120; market splits earlier"
+    },
+    {
+      "submission_id": 56097078,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "AI是我的豆包",
+      "rank": 22,
+      "leaderboard_score": 2805.3,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 146,
+      "walk_identical_until_max": 267,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933337,
+        106933437,
+        106929706
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56102381,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "unreal",
+      "rank": 23,
+      "leaderboard_score": 2804.1,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106932725,
+        106931311,
+        106928851
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56105473,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_ROUTER",
+      "team_name": "hidenov",
+      "rank": 24,
+      "leaderboard_score": 2801.8,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 34,
+      "walk_identical_until_max": 188,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934113,
+        106933165,
+        106932215
+      ],
+      "why": "few walk prefixes, each internally long-matching"
+    },
+    {
+      "submission_id": 56101041,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "heinado",
+      "rank": 25,
+      "leaderboard_score": 2800.5,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106932797,
+        106929384,
+        106928851
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56100828,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "KouFu",
+      "rank": 26,
+      "leaderboard_score": 2795.4,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 145,
+      "walk_identical_until_max": 146,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934410,
+        106932408,
+        106928797
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56103179,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_ROUTER",
+      "team_name": "t3l3k3n3sis",
+      "rank": 27,
+      "leaderboard_score": 2784.3,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 34,
+      "walk_identical_until_max": 169,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933059,
+        106932562,
+        106932662
+      ],
+      "why": "few walk prefixes, each internally long-matching"
+    },
+    {
+      "submission_id": 56100698,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Asterios Terzis",
+      "rank": 28,
+      "leaderboard_score": 2781.7,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933770,
+        106931742,
+        106930380
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56099416,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Atakan Aldemir",
+      "rank": 29,
+      "leaderboard_score": 2779.6,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 253,
+      "walk_identical_until_max": 481,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106931659,
+        106929440,
+        106927425
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56100847,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_OVERLAY",
+      "team_name": "kaggricodex",
+      "rank": 30,
+      "leaderboard_score": 2775.4,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 431,
+      "walk_identical_until_max": 527,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934168,
+        106934616,
+        106932797
+      ],
+      "why": "walk matches through 120; market splits earlier"
+    },
+    {
+      "submission_id": 56099257,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Uncle Scooge",
+      "rank": 31,
+      "leaderboard_score": 2773.4,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934602,
+        106933686,
+        106930513
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56100389,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_OVERLAY",
+      "team_name": "Driz Lo",
+      "rank": 32,
+      "leaderboard_score": 2770.5,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935526,
+        106935670,
+        106932677
+      ],
+      "why": "walk matches through 120; market splits earlier"
+    },
+    {
+      "submission_id": 56104675,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "PapaSoda",
+      "rank": 33,
+      "leaderboard_score": 2769.1,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935631,
+        106933426,
+        106933686
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56101910,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Farmers From Punjab",
+      "rank": 34,
+      "leaderboard_score": 2766.9,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934481,
+        106930906,
+        106927796
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56104171,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Dania Amer",
+      "rank": 35,
+      "leaderboard_score": 2766.2,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933069,
+        106932319,
+        106931387
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56092604,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_OVERLAY",
+      "team_name": "keiz",
+      "rank": 36,
+      "leaderboard_score": 2766.2,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 153,
+      "walk_identical_until_max": 255,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933422,
+        106931145,
+        106929636
+      ],
+      "why": "walk matches through 120; market splits earlier"
+    },
+    {
+      "submission_id": 56061801,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "John Doge",
+      "rank": 37,
+      "leaderboard_score": 2764.1,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 152,
+      "walk_identical_until_max": 377,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934439,
+        106930847,
+        106927736
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56100827,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Zachary Zhang",
+      "rank": 38,
+      "leaderboard_score": 2755.0,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106931755,
+        106931571,
+        106928014
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56100759,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Tomoki Hirose",
+      "rank": 39,
+      "leaderboard_score": 2755.0,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935535,
+        106934395,
+        106933645
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56106161,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "CurveCowboy",
+      "rank": 40,
+      "leaderboard_score": 2754.8,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 188,
+      "walk_identical_until_max": 503,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935025,
+        106934061,
+        106934697
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56071845,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "NEED_MORE",
+      "team_name": "kwa",
+      "rank": 41,
+      "leaderboard_score": 2752.6,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 74,
+      "walk_identical_until_max": 147,
+      "walk_pairs": 10,
+      "land2": [
+        [
+          6,
+          1,
+          145
+        ],
+        [
+          6,
+          3,
+          147
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933770,
+        106930610,
+        106927082,
+        106923737,
+        106922397
+      ],
+      "why": "walk min/max=74/147; still not a closed test"
+    },
+    {
+      "submission_id": 56102713,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "cqupt_sdq",
+      "rank": 42,
+      "leaderboard_score": 2751.3,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935474,
+        106931897
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56087904,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_OVERLAY",
+      "team_name": "Agent 0",
+      "rank": 43,
+      "leaderboard_score": 2751.2,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 267,
+      "walk_identical_until_max": 267,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106932582,
+        106932255
+      ],
+      "why": "walk matches through 120; market splits earlier"
+    },
+    {
+      "submission_id": 56100427,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Ioannis Tzachristas",
+      "rank": 44,
+      "leaderboard_score": 2750.8,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934439,
+        106933437
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56100452,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "NEED_MORE",
+      "team_name": "M & M & P & Q",
+      "rank": 45,
+      "leaderboard_score": 2749.9,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 4,
+      "walk_identical_until_max": 98,
+      "walk_pairs": 10,
+      "land2": [
+        [
+          7,
+          1,
+          169
+        ],
+        [
+          8,
+          1,
+          193
+        ],
+        [
+          9,
+          1,
+          217
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935588,
+        106932419,
+        106928800,
+        106926897,
+        106925165
+      ],
+      "why": "walk min/max=4/98; still not a closed test"
+    },
+    {
+      "submission_id": 56102764,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "My second life",
+      "rank": 46,
+      "leaderboard_score": 2748.7,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935631,
+        106932451
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56102493,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Sijie Ma",
+      "rank": 47,
+      "leaderboard_score": 2748.1,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934602,
+        106931272
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56102509,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Lonnie",
+      "rank": 48,
+      "leaderboard_score": 2747.5,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 169,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935382,
+        106931662
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56105064,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Farmers Is All You Need",
+      "rank": 49,
+      "leaderboard_score": 2743.1,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 169,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935160,
+        106934163
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56095205,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "VanKoha",
+      "rank": 50,
+      "leaderboard_score": 2741.9,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 191,
+      "walk_identical_until_max": 191,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935294,
+        106931659
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56101260,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "JezzLynn",
+      "rank": 51,
+      "leaderboard_score": 2740.3,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935610,
+        106932434
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56106395,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Ko",
+      "rank": 52,
+      "leaderboard_score": 2739.8,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 169,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934962,
+        106934004
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56082690,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "JustinLee",
+      "rank": 53,
+      "leaderboard_score": 2735.6,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 505,
+      "walk_identical_until_max": 505,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933573,
+        106933214
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56083084,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_OVERLAY",
+      "team_name": "mandgeee",
+      "rank": 54,
+      "leaderboard_score": 2734.4,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 564,
+      "walk_identical_until_max": 564,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935665,
+        106932485
+      ],
+      "why": "walk matches through 120; market splits earlier"
+    },
+    {
+      "submission_id": 56079724,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Zhenghongshuang",
+      "rank": 55,
+      "leaderboard_score": 2733.6,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 146,
+      "walk_identical_until_max": 146,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935520,
+        106932086
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56093836,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "peikopon",
+      "rank": 56,
+      "leaderboard_score": 2733.4,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 184,
+      "walk_identical_until_max": 184,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935563,
+        106933426
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56100897,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "4eta",
+      "rank": 57,
+      "leaderboard_score": 2728.0,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935291,
+        106931658
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56099081,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Kaichi Morimoto",
+      "rank": 58,
+      "leaderboard_score": 2726.8,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 223,
+      "walk_identical_until_max": 223,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106932582,
+        106929634
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56105110,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Marwan Ashref",
+      "rank": 59,
+      "leaderboard_score": 2726.1,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934157,
+        106933210
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56099810,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "ColorGram",
+      "rank": 60,
+      "leaderboard_score": 2723.5,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935563,
+        106932215
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56106376,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "ReCurSiON",
+      "rank": 61,
+      "leaderboard_score": 2723.3,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 169,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935939,
+        106934980
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56103021,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "massi0411",
+      "rank": 62,
+      "leaderboard_score": 2722.4,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933492,
+        106933352
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56094266,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Ueddy",
+      "rank": 63,
+      "leaderboard_score": 2719.2,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 176,
+      "walk_identical_until_max": 176,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933105,
+        106931656
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56104098,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_ROUTER",
+      "team_name": "Albert Wang",
+      "rank": 64,
+      "leaderboard_score": 2716.9,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 26,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 3,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935526,
+        106932108,
+        106931430
+      ],
+      "why": "few walk prefixes, each internally long-matching"
+    },
+    {
+      "submission_id": 56099751,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "DeeSaa",
+      "rank": 65,
+      "leaderboard_score": 2715.8,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935575,
+        106932265
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56082102,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Gleb Tumanov",
+      "rank": 66,
+      "leaderboard_score": 2712.6,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 365,
+      "walk_identical_until_max": 365,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935098,
+        106932686
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56075397,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "NEED_MORE",
+      "team_name": "Giulio Ravasio",
+      "rank": 67,
+      "leaderboard_score": 2710.9,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 63,
+      "walk_identical_until_max": 88,
+      "walk_pairs": 10,
+      "land2": [
+        [
+          6,
+          2,
+          146
+        ],
+        [
+          6,
+          6,
+          150
+        ],
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934725,
+        106933668,
+        106930368,
+        106928334,
+        106927110
+      ],
+      "why": "walk min/max=63/88; still not a closed test"
+    },
+    {
+      "submission_id": 56103080,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "yangyiqing6",
+      "rank": 68,
+      "leaderboard_score": 2708.9,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934971,
+        106934061
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56104265,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "GURU Prasaatha S",
+      "rank": 69,
+      "leaderboard_score": 2707.5,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 305,
+      "walk_identical_until_max": 305,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935535,
+        106932130
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56096009,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Subramanya N",
+      "rank": 70,
+      "leaderboard_score": 2704.7,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 146,
+      "walk_identical_until_max": 146,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935346,
+        106935290
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56097925,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Aamod06",
+      "rank": 71,
+      "leaderboard_score": 2702.5,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 169,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933667,
+        106930367
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56103819,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "TIM",
+      "rank": 72,
+      "leaderboard_score": 2701.4,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106936198,
+        106934391
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56097352,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "t-enstar",
+      "rank": 73,
+      "leaderboard_score": 2701.1,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 289,
+      "walk_identical_until_max": 289,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935542,
+        106932153
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56107182,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Vishal Kishore",
+      "rank": 74,
+      "leaderboard_score": 2700.2,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934883,
+        106934101
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56101835,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "lc今天刷了吗",
+      "rank": 75,
+      "leaderboard_score": 2698.8,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 169,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935576,
+        106933683
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56106667,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Akhil Chinta",
+      "rank": 76,
+      "leaderboard_score": 2695.5,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935893,
+        106934941
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56084266,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_OVERLAY",
+      "team_name": "Syed Asad Ali",
+      "rank": 77,
+      "leaderboard_score": 2695.4,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 153,
+      "walk_identical_until_max": 153,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934400,
+        106930796
+      ],
+      "why": "walk matches through 120; market splits earlier"
+    },
+    {
+      "submission_id": 56093002,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "parv goyal2",
+      "rank": 78,
+      "leaderboard_score": 2693.2,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 153,
+      "walk_identical_until_max": 153,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106936223,
+        106932562
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56098446,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Mohammad Alnajdawi",
+      "rank": 79,
+      "leaderboard_score": 2693.0,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 169,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935423,
+        106933679
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56100275,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Sinh Nguyễn Đức",
+      "rank": 80,
+      "leaderboard_score": 2692.1,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934608,
+        106931303
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56097013,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Pramit Das",
+      "rank": 81,
+      "leaderboard_score": 2690.0,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934304,
+        106930644
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56098848,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "nao.kwmr",
+      "rank": 82,
+      "leaderboard_score": 2689.3,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 169,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935665,
+        106934163
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56103657,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "pupen_o",
+      "rank": 83,
+      "leaderboard_score": 2689.1,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934371,
+        106934608
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56094864,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_OVERLAY",
+      "team_name": "Sebastian Mateus",
+      "rank": 84,
+      "leaderboard_score": 2688.1,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934962,
+        106934155
+      ],
+      "why": "walk matches through 120; market splits earlier"
+    },
+    {
+      "submission_id": 56100461,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Vaibhav Patel",
+      "rank": 85,
+      "leaderboard_score": 2685.8,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935382,
+        106932642
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56100119,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "那个男人",
+      "rank": 86,
+      "leaderboard_score": 2682.7,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106936604,
+        106934704
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56099102,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "rui xiong",
+      "rank": 87,
+      "leaderboard_score": 2681.5,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935416,
+        106931835
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56097546,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Follow Me Gradient",
+      "rank": 88,
+      "leaderboard_score": 2679.9,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 169,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934579,
+        106931194
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56098731,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Masashi Nishimoto",
+      "rank": 89,
+      "leaderboard_score": 2679.8,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106936122,
+        106935672
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56083971,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_OVERLAY",
+      "team_name": "Hello San Francisco",
+      "rank": 90,
+      "leaderboard_score": 2679.8,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 176,
+      "walk_identical_until_max": 176,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935605,
+        106935520
+      ],
+      "why": "walk matches through 120; market splits earlier"
+    },
+    {
+      "submission_id": 56103332,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "ymg_aq",
+      "rank": 91,
+      "leaderboard_score": 2679.2,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 146,
+      "walk_identical_until_max": 146,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935452,
+        106931871
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56098072,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "HaoKwok",
+      "rank": 92,
+      "leaderboard_score": 2678.7,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106936303,
+        106936223
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56096627,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Baran Akyıldız",
+      "rank": 93,
+      "leaderboard_score": 2677.5,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106933683,
+        106933775
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56103363,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "KharinTymofii",
+      "rank": 94,
+      "leaderboard_score": 2677.0,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935575,
+        106933573
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56097307,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Canon",
+      "rank": 95,
+      "leaderboard_score": 2677.0,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935385,
+        106933535
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56099999,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "delai50",
+      "rank": 96,
+      "leaderboard_score": 2676.4,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 720,
+      "walk_identical_until_max": 720,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935290,
+        106932646
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56101532,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Beyond",
+      "rank": 97,
+      "leaderboard_score": 2675.0,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 169,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934883,
+        106933515
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56100300,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "GUAM",
+      "rank": 98,
+      "leaderboard_score": 2673.7,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 650,
+      "walk_identical_until_max": 650,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934027,
+        106933774
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56099370,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Hồ Tuấn Khôi",
+      "rank": 99,
+      "leaderboard_score": 2671.9,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 169,
+      "walk_identical_until_max": 169,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106935976,
+        106933461
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    },
+    {
+      "submission_id": 56100734,
+      "captured_at": "2026-09-08T23:14:26.088199+00:00",
+      "family_id": "uncertain",
+      "tape_class": "TAPE_FROZEN",
+      "team_name": "Hanserong",
+      "rank": 100,
+      "leaderboard_score": 2671.7,
+      "rank_score_role": "magnitude_only_not_current_board",
+      "walk_identical_until": 146,
+      "walk_identical_until_max": 146,
+      "walk_pairs": 1,
+      "land2": [
+        [
+          6,
+          7,
+          151
+        ]
+      ],
+      "n_step1": 1,
+      "episode_ids": [
+        106934941,
+        106935451
+      ],
+      "why": "full actions match through step 120 vs different opponents"
+    }
+  ]
+}
