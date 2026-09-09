@@ -1,0 +1,12 @@
+---
+description: Cursor-only. Do not move_agent_to_root between same-repo Git linked worktrees.
+alwaysApply: true
+---
+
+# Cursor linked worktrees（仅 Cursor）
+
+本文件只给 **Cursor IDE / Agents Window** 读。不是仓库研究合同。不要把这条写进 `AGENTS.md`，也不要用它约束 Codex 或其它 coding agent。
+
+当前工作区如果已经是 Git **linked worktree**（目录里的 `.git` 是 `gitdir` 文件，指向主仓 `.git/worktrees/…`），禁止对同一仓库的另一份已有 linked worktree 调用 `move_agent_to_root` 或 `move_agent_to_cloned_root`。Cursor 会尝试 detach HEAD；Agents 窗口常没有 Git context provider，会报 `Failed to move agent root: Cannot migrate: failed to detach worktree HEAD`。
+
+正确做法：请用户 **File → Open Folder** 打开目标 worktree，Trust 后在那个窗口新开 chat。本对话若继续，用绝对路径和 `cwd`，不要 `git checkout` 已被另一 worktree 占用的分支。
