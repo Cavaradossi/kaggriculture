@@ -1,0 +1,191 @@
+"""Spawn-isolated file-path agent. Does not import root main.py."""
+from __future__ import annotations
+
+import hashlib
+import json
+import multiprocessing as mp
+import os
+import sys
+import traceback
+from copy import deepcopy
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _isolated_agent_worker(path, connection):
+    try:
+        for key, value in (
+            ("OPENBLAS_NUM_THREADS", "1"),
+            ("OMP_NUM_THREADS", "1"),
+            ("MKL_NUM_THREADS", "1"),
+            ("NUMEXPR_NUM_THREADS", "1"),
+        ):
+            os.environ.setdefault(key, value)
+        root = os.path.dirname(os.path.abspath(path))
+        os.chdir(root)
+        for name in list(sys.modules):
+            if name == "main" or name == "src" or name.startswith("src."):
+                del sys.modules[name]
+        sys.path[:] = [
+            entry for entry in sys.path
+            if os.path.abspath(entry or os.curdir) != ROOT
+        ]
+        sys.path.insert(0, root)
+        namespace = {"__file__": path, "__name__": "__isolated_agent__"}
+        with open(path, encoding="utf-8") as source:
+            exec(compile(source.read(), path, "exec"), namespace)
+        if "agent" in namespace and callable(namespace["agent"]):
+            agent = namespace["agent"]
+        elif "king_v4e_rc4" in namespace and callable(namespace["king_v4e_rc4"]):
+            agent = namespace["king_v4e_rc4"]
+        else:
+            callables = [value for value in namespace.values() if callable(value)]
+            if not callables:
+                raise RuntimeError("no callable found in %s" % path)
+            agent = callables[-1]
+
+        def reset_target_state():
+            hook = namespace.get("reset_sessions")
+            if callable(hook):
+                hook()
+
+        connection.send(("ready", None))
+        while True:
+            message = connection.recv()
+            if message is None:
+                break
+            if message == ("reset",):
+                reset_target_state()
+                connection.send(("reset", None))
+                continue
+            observation, configuration = message
+            try:
+                result = agent(observation, configuration)
+            except TypeError:
+                result = agent(observation)
+            connection.send(("action", result))
+    except BaseException:
+        connection.send(("error", traceback.format_exc()))
+    finally:
+        connection.close()
+
+
+class IsolatedFileAgent:
+    """Callable proxy whose imports cannot leak across competing worktrees."""
+
+    def __init__(self, path, startup_timeout=60.0, action_timeout=30.0,
+                 reset_timeout=10.0):
+        context = mp.get_context("spawn")
+        parent, child = context.Pipe()
+        self._connection = parent
+        self._process = context.Process(
+            target=_isolated_agent_worker,
+            args=(os.path.abspath(path), child),
+            daemon=False,
+        )
+        self._process.start()
+        self._action_timeout = action_timeout
+        self._reset_timeout = reset_timeout
+        if not self._connection.poll(startup_timeout):
+            self.close()
+            raise TimeoutError("isolated agent startup timed out: %s" % path)
+        kind, payload = self._connection.recv()
+        if kind != "ready":
+            self.close()
+            raise RuntimeError(payload)
+
+    def __call__(self, observation, configuration):
+        from tools.obs_codec import encode_observation
+        try:
+            self._connection.send((encode_observation(observation),
+                                   configuration))
+        except (BrokenPipeError, EOFError, OSError) as exc:
+            raise RuntimeError("isolated agent pipe failed") from exc
+        if not self._connection.poll(self._action_timeout):
+            self.close()
+            raise TimeoutError("isolated agent action timed out")
+        try:
+            kind, payload = self._connection.recv()
+        except (BrokenPipeError, EOFError, OSError) as exc:
+            raise RuntimeError("isolated agent pipe closed") from exc
+        if kind == "error":
+            raise RuntimeError(payload)
+        return payload
+
+    def reset(self):
+        try:
+            self._connection.send(("reset",))
+        except (BrokenPipeError, EOFError, OSError) as exc:
+            raise RuntimeError("isolated agent reset pipe failed") from exc
+        if not self._connection.poll(self._reset_timeout):
+            self.close()
+            raise TimeoutError("isolated agent reset timed out")
+        kind, payload = self._connection.recv()
+        if kind == "error":
+            raise RuntimeError(payload)
+        if kind != "reset":
+            raise RuntimeError("unexpected isolated agent response %r" % kind)
+
+    def close(self):
+        if getattr(self, "_connection", None) is not None:
+            try:
+                self._connection.send(None)
+            except (BrokenPipeError, EOFError, OSError):
+                pass
+            self._connection.close()
+            self._connection = None
+        if getattr(self, "_process", None) is not None:
+            self._process.join(timeout=2)
+            if self._process.is_alive():
+                self._process.terminate()
+                self._process.join(timeout=2)
+            self._process = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+
+class ObservedAgent:
+    def __init__(self, inner):
+        self.inner = inner
+        self.actions = []
+        self.failure = None
+
+    def __call__(self, observation, configuration):
+        try:
+            action = self.inner(observation, configuration)
+        except BaseException as exc:
+            self.failure = repr(exc)
+            action = {"farmer": ["PASS"], "hands": [], "market": []}
+        self.actions.append(deepcopy(action))
+        return action
+
+
+def action_digest(actions):
+    blob = json.dumps(actions, sort_keys=True, separators=(",", ":"),
+                      allow_nan=False).encode()
+    return hashlib.sha256(blob).hexdigest()
+
+
+def fingerprint_vs_pass(path, seed=0, startup_timeout=90.0, action_timeout=120.0):
+    """Run IsolatedFileAgent vs PASS at ``seed``. Does not import root main.py."""
+    from kaggle_environments import make
+
+    with IsolatedFileAgent(path, startup_timeout=startup_timeout,
+                           action_timeout=action_timeout) as agent:
+        observed = ObservedAgent(agent)
+        env = make("kaggriculture", configuration={"seed": seed})
+        env.run([observed, "pass"])
+    failure = observed.failure
+    status = "CRASH" if failure else env.state[0].status
+    return {
+        "seed": seed,
+        "status": status,
+        "error": failure,
+        "digest": action_digest(observed.actions) if not failure else None,
+        "steps": len(env.steps),
+        "reward": float(env.state[0].reward or 0.0),
+    }

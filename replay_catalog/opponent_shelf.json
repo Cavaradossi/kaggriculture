@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "kind": "opponent_shelf",
+  "captured_at": "2026-09-10T00:30:00+08:00",
+  "source": "CARD-OPPONENT-SHELF v1 git-tracked IsolatedFileAgent rows; research_untracked appended by tools/opponent_shelf.py extract",
+  "agents": [
+    {
+      "agent_id": "king-buy30",
+      "kind": "file",
+      "path": "tests/fixtures/submissions/king/main.py",
+      "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def",
+      "captured_at": "2026-09-10T00:30:00+08:00",
+      "source": "tests/fixtures/submissions/manifest.json king; submission 56079669; public King body plus return king_v4e_rc4 / del agent",
+      "license_status": "ours",
+      "optional_in_ci": false,
+      "g0_pass_digest": "e23332ab91d04a35ab3607e48c75dac3f5232080d2374c516cea1c9e2ba602ef",
+      "g0_steps": 720,
+      "g0_reward": 149105.0
+    },
+    {
+      "agent_id": "tschinkel-router",
+      "kind": "file",
+      "path": "tests/fixtures/submissions/tschinkel/main.py",
+      "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
+      "captured_at": "2026-09-10T00:30:00+08:00",
+      "source": "tests/fixtures/submissions/manifest.json tschinkel; submission 56079695",
+      "license_status": "ours",
+      "optional_in_ci": false,
+      "g0_pass_digest": "5ea21dc05c7dc12d55f8cbb87b30f3db30f2cf070db055f118dc2b4563dae10e",
+      "g0_steps": 720,
+      "g0_reward": 205578.0
+    },
+    {
+      "agent_id": "q32-buy32-hold5",
+      "kind": "file",
+      "path": "tests/fixtures/opponents/q32-buy32-hold5/main.py",
+      "source_sha256": "ac48ce97d2661654791710bfc5f2f3373a4e777a14bac365c92e2d5565262264",
+      "captured_at": "2026-09-10T00:30:00+08:00",
+      "source": "Copied from opp_opening_wheat_precheck contestants/q32/main.py; public submission 56114304 ART-KING-WHEAT-PROBE-Q32; opening_wheat_buy=32 hold=5",
+      "license_status": "ours",
+      "optional_in_ci": false,
+      "g0_pass_digest": "ad82929987516dfbc20fb416f3bfd77022c09db0f405400b5aebdc8c0f4c5f74",
+      "g0_steps": 720,
+      "g0_reward": 149105.0
+    },
+    {
+      "agent_id": "buy16-hold0",
+      "kind": "file",
+      "path": "tests/fixtures/opponents/buy16-hold0/main.py",
+      "source_sha256": "dfd3db1f1fc5bb8edc08d441cf57f5b7ca988c655329902536ad7a6b4d3c9860",
+      "captured_at": "2026-09-10T00:30:00+08:00",
+      "source": "Copied from opp_opening_wheat_precheck contestants/buy16/main.py; public submission 56120209; diagnostic contrast, not the public King representative",
+      "license_status": "ours",
+      "optional_in_ci": false,
+      "g0_pass_digest": "e5a31a0ebe0ce9275681350cd908c964f2cc8a335cd4af14c6bdbbd02a0d8896",
+      "g0_steps": 720,
+      "g0_reward": 194321.0
+    },
+    {
+      "agent_id": "oss-shop-router-0909",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-shop-router-0909/main.py",
+      "source_sha256": "f7acb3fbab058eb019500552d792d2aaa8e400aea983cfc66cb232d799fc675a",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull yhay81/shop-router-0909 into wheat worktree pulls_20260909 (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\yhay81__shop-router-0909\\shop-router-0909.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [
+        "aurax7/kaggriculture-shop-router-reactive-v2",
+        "guruprasaathas111/kaggriculture-structured-economic-policy-v2"
+      ],
+      "extra_sha256": {
+        "actions.json": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+        "LICENSE.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+      },
+      "g0_pass_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "g0_steps": 720,
+      "g0_reward": 195736.0
+    },
+    {
+      "agent_id": "oss-shop-router-0908",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-shop-router-0908/main.py",
+      "source_sha256": "66585d1a5dbfe11c946a3c400278592f860342bc4a8f5e5f87f2a9293348984b",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull yhay81/shop-router-0908 into wheat worktree pulls_20260909 (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\yhay81__shop-router-0908\\shop-router-0908.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [
+        "navazshfathi/shop-router-0908",
+        "nusrati/2715-6",
+        "IgorZharov_FarmSignalEngine (local 0908 tar)"
+      ],
+      "extra_sha256": {
+        "actions.json": "171c8550addac9fdb49acb44af36f64b4eb54e34c561eb6f3d4a83e2dcc803a6",
+        "model.json": "e6a3a8eff5d499a1764001943c9989bfe5a8ed3da8a5ab457d53012c56f9a378",
+        "observation.py": "516aee86ca84550839ecc5217cff3464c896a6a69d338f91f7ccfa16fee73fa9"
+      },
+      "g0_pass_digest": "be1bf9c7fe620f20ed3caa9b7bcfa51fdccba0723869f0e18d18e74a0a44c325",
+      "g0_steps": 720,
+      "g0_reward": 186840.0
+    },
+    {
+      "agent_id": "oss-king-v4e-rc4-public",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-king-v4e-rc4-public/main.py",
+      "source_sha256": "26ffba5273e4432dbc4ec822d5a65b09d3e9f1473c3ce813c528812eeb45779d",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "decoded King-v4e RC4 notebook main.py SHA 26ffba52; not the packaged fixture; file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\extracted\\yamakawanin_main.py",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [],
+      "extra_sha256": null,
+      "g0_pass_digest": "e23332ab91d04a35ab3607e48c75dac3f5232080d2374c516cea1c9e2ba602ef",
+      "g0_steps": 720,
+      "g0_reward": 149105.0
+    },
+    {
+      "agent_id": "oss-seven-turn-rescue",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-seven-turn-rescue/main.py",
+      "source_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull dmitriigluzdov/kaggriculture-seven-turn-rescue-best-lb-2800 (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\dmitriigluzdov__kaggriculture-seven-turn-rescue-best-lb-2800\\kaggriculture-seven-turn-rescue-best-lb-2800.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [
+        "flexonafft/kaggriculture-most-powerfull-route"
+      ],
+      "extra_sha256": {
+        "actions.json": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+        "LICENSE.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "NOTICE.txt": "ed18b9586714fe3d0aaa135501be7dc5506ce1004b469029a11d26d1f5b8940d",
+        "policy.py": "39c0ed6f0a03fa7030e2a3a7a5e6f72e342258df490a60141916d895567b497c",
+        "router_parent.py": "f7acb3fbab058eb019500552d792d2aaa8e400aea983cfc66cb232d799fc675a",
+        "settings.json": "5adbe3b7b0dd40743134985fee3af3a19bd00b4471555ccbadbcacab802d9f5f",
+        "terminal_planner.py": "6544a265cb28c522dedb5d415a39aa2546195f87016a88779705fcdcc1afe4ec",
+        "unit_model.py": "9fd624d6843dd172e3800bf83b6117bb0dcba0d7c5902b6e9f727ca77fee3f09"
+      },
+      "g0_pass_digest": "630855177f9f6fd2689bdd53803b8e3d6d4bd12f89eb9fc4d83fd18482daa136",
+      "g0_steps": 720,
+      "g0_reward": 196012.0
+    },
+    {
+      "agent_id": "oss-tschinkel-93-8",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-tschinkel-93-8/main.py",
+      "source_sha256": "91772fda544e2d5768afff819e2de75ecb7a12db8acb40a48ee9edcf76aca434",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull thomastschinkel/kaggriculture-93-8-win-rate-public-state-router (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\thomastschinkel__kaggriculture-93-8-win-rate-public-state-router\\kaggriculture-93-8-win-rate-public-state-router.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [],
+      "g0_pass_digest": "4a598893f29f0158bb597735b0cf380ec149497e12850f9a34151c96f84c5c3d",
+      "g0_steps": 720,
+      "g0_reward": 190395.0
+    },
+    {
+      "agent_id": "oss-tschinkel-95-5",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-tschinkel-95-5/main.py",
+      "source_sha256": "a47db032e599d8768cf05ee76229487a8362278d4db5a5a0ece2ab37406d1f96",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull thomastschinkel/kaggriculture-95-5-win-rate-via-replay-routing (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\thomastschinkel__kaggriculture-95-5-win-rate-via-replay-routing\\kaggriculture-95-5-win-rate-via-replay-routing.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [],
+      "g0_pass_digest": "66704920421ec13b9f70abe0e760c0781713ff1416b31c336dfd4c0fcafa0f77",
+      "g0_steps": 720,
+      "g0_reward": 201793.0
+    },
+    {
+      "agent_id": "oss-farming-score",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-farming-score/main.py",
+      "source_sha256": "c62d6b5e96ae53dc3537f3949832a1acdd96505061b904d180eb07b580a9f661",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull lynnsakurai/farming-score-a-mathematical-approach payload 1dc166ae (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\lynnsakurai__farming-score-a-mathematical-approach\\farming-score-a-mathematical-approach.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [
+        "tokenjunkielabs/titan-arlene-v14-source",
+        "kunaldesale2408/kaggriculture-ttv1"
+      ],
+      "g0_pass_digest": "5ea21dc05c7dc12d55f8cbb87b30f3db30f2cf070db055f118dc2b4563dae10e",
+      "g0_steps": 720,
+      "g0_reward": 205578.0
+    },
+    {
+      "agent_id": "oss-ahmed-v27",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-ahmed-v27/main.py",
+      "source_sha256": "b6c10a5cac8552e3da80d951da31b65268729283cc0aaf93a1fc8ba65b8b4037",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull ahmedberatozer/notebookfea7d71a35 (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\ahmedberatozer__notebookfea7d71a35\\notebookfea7d71a35.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [
+        "evgendvorkin/kaggriculture (near clone of v27)"
+      ],
+      "g0_pass_digest": "56e719b4bb03fcc656fcd96361fc3e5c08bc9e9f3f5deb3568bacf58b3717441",
+      "g0_steps": 720,
+      "g0_reward": 204306.0
+    },
+    {
+      "agent_id": "oss-aurax7-reactive-router",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-aurax7-reactive-router/main.py",
+      "source_sha256": "a8e28686169f99b897694d8c2a0b2aa8e22da5693d56117bd58cb3cd7b305430",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "MAIN Yaxon_Kaggriculture_reactive_router local copy; live aurax7 pull may differ in notebook envelope; file D:\\project\\kaggriculture\\.research\\open_source\\Yaxon_Kaggriculture_reactive_router\\kaggriculture-reactive-router.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [
+        "aurax7/kaggriculture-reactive-router"
+      ],
+      "g0_pass_digest": "29971fa52e52dea74591366ad8c08b621e605e46e5d865f3147c3f16a797eaff",
+      "g0_steps": 720,
+      "g0_reward": 196876.0
+    },
+    {
+      "agent_id": "oss-y3uanm-v4-impact",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-y3uanm-v4-impact/main.py",
+      "source_sha256": "34eef9f636d11434a2f371ae9113e82719e521e037f00ad3593f7901178751c4",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "MAIN y3uanm/kaggriculture-market-impact-router-v4 (Tschinkel 74.5 + _rank_sell_orders); file D:\\project\\kaggriculture\\.research\\open_source\\y3uanm__kaggriculture-market-impact-router-v4\\kaggriculture-market-impact-router-v4.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [],
+      "g0_pass_digest": "5ea21dc05c7dc12d55f8cbb87b30f3db30f2cf070db055f118dc2b4563dae10e",
+      "g0_steps": 720,
+      "g0_reward": 205578.0
+    },
+    {
+      "agent_id": "oss-prvsiyan-moon-counts",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-prvsiyan-moon-counts/main.py",
+      "source_sha256": "9ebc3fb8f82782fd4c4aefdba824b3ccd2881622e9c0727ca1fde65d0a4654ae",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull prvsiyan/kaggriculture-frontier-the-moon-counts-melons (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\prvsiyan__kaggriculture-frontier-the-moon-counts-melons\\kaggriculture-frontier-the-moon-counts-melons.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [],
+      "g0_pass_digest": "263459a7e568d180063e7103c14b76130604ab26536c8fdbf0064032e3a9e89e",
+      "g0_steps": 720,
+      "g0_reward": 167072.0
+    },
+    {
+      "agent_id": "oss-mzcao7-forkable",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-mzcao7-forkable/main.py",
+      "source_sha256": "de0aed19a82a3b922eb59ca9ddcc92b075c49a90873eb5c8df9ebf11dad6d9c0",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull mzcao7/kaggriculture-forkable-baseline-paired-tests (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\mzcao7__kaggriculture-forkable-baseline-paired-tests\\kaggriculture-forkable-baseline-paired-tests.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [],
+      "g0_pass_digest": "904d07495091bdab4734838ab953cb6e485375bde8c2a216693a6ae48fd74266",
+      "g0_steps": 720,
+      "g0_reward": 136541.0
+    },
+    {
+      "agent_id": "oss-tetsutani-market-smart",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-tetsutani-market-smart/main.py",
+      "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull tetsutani/market-smart-farming-kaggriculture (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\tetsutani__market-smart-farming-kaggriculture\\market-smart-farming-kaggriculture.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [],
+      "extra_sha256": {
+        "actions.json": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+        "policy.py": "f0dbb1d343d3ea21f4e0f2b88d51a99bc5afe112754ab21dc07f30d4cb03bc82",
+        "router_parent.py": "2f9a9ae199b01f31383e3375b4184359f7d9396f1791d23f6f761717878f77c2",
+        "settings.json": "f84c3a0c4d50c744e1e4b8269b731380a614cf7f471fd0777323f541775ec0f8",
+        "terminal_planner.py": "e2a101aeca2511aec66ef3848c7250e413770f6ff11cf3b289871190d8cab271",
+        "unit_model.py": "e14d92178795876b2bc8e8f07dca7ae2599863b0c86c526fcae8864562bf7383"
+      },
+      "g0_pass_digest": "626f3cbbc048e5c640c52a85592137155197172d13408007de79facca2c4a41c",
+      "g0_steps": 720,
+      "g0_reward": 196127.0
+    },
+    {
+      "agent_id": "oss-tetsutani-shape-the-shop",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-tetsutani-shape-the-shop/main.py",
+      "source_sha256": "98f3ea0da201739ad6abb614672f26138a38400ae1a6cf4e6abafad84a544a04",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull tetsutani/shape-the-shop-work-the-pasture-kaggriculture (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\tetsutani__shape-the-shop-work-the-pasture-kaggriculture\\shape-the-shop-work-the-pasture-kaggriculture.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [],
+      "g0_pass_digest": "5ea21dc05c7dc12d55f8cbb87b30f3db30f2cf070db055f118dc2b4563dae10e",
+      "g0_steps": 720,
+      "g0_reward": 205578.0
+    },
+    {
+      "agent_id": "oss-farming-score-v4",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-farming-score-v4/main.py",
+      "source_sha256": "330b7aa1a0ffc46bbd712bb42d082713bf82185c5426da6ad29ab2f7734c735a",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull lynnsakurai/farming-score-v4-a-better-shop (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\lynnsakurai__farming-score-v4-a-better-shop\\farming-score-v4-a-better-shop.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [],
+      "g0_pass_digest": "fef5d5b5d797d5a0082b76ffd59a091c093e7310579fc8750cb65f8b5ff41132",
+      "g0_steps": 720,
+      "g0_reward": 205578.0
+    },
+    {
+      "agent_id": "oss-yamakawanin-adaptive-multi-route",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-yamakawanin-adaptive-multi-route/main.py",
+      "source_sha256": "1e9896a6b388595c909d15a97715adb559e12a981b6bc7cf8fc92110c4663f7a",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "MAIN yamakawanin/kaggriculture-adaptive-public-state-multi-route; file D:\\project\\kaggriculture\\.research\\open_source\\yamakawanin__kaggriculture-adaptive-public-state-multi-route\\kaggriculture-adaptive-public-state-multi-route.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [],
+      "g0_pass_digest": "416560a3f83f64f3bd17f18a9d31e63f0770f4da7de868eba9ac637fe1ef6cd2",
+      "g0_steps": 720,
+      "g0_reward": 168166.0
+    },
+    {
+      "agent_id": "oss-ahmed-v25",
+      "kind": "research_untracked",
+      "path": ".research/open_source/extracted_agents/oss-ahmed-v25/main.py",
+      "source_sha256": "24cc628f529b6692829d1486dd9d17d90bb0f71eae682e496e901f6ec47493ff",
+      "captured_at": "2026-09-09T16:33:19.873313+00:00",
+      "source": "kaggle kernels pull ahmedberatozer/notebook07b5f4563e (2026-09-09); file D:\\project\\kaggriculture-salemali7-opp-wheat\\.research\\open_source\\pulls_20260909\\ahmedberatozer__notebook07b5f4563e\\notebook07b5f4563e.ipynb",
+      "license_status": "UNVERIFIED",
+      "optional_in_ci": true,
+      "aliases": [],
+      "g0_pass_digest": "29971fa52e52dea74591366ad8c08b621e605e46e5d865f3147c3f16a797eaff",
+      "g0_steps": 720,
+      "g0_reward": 196876.0
+    }
+  ]
+}

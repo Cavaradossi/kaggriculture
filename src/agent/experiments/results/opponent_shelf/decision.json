@@ -1,0 +1,56 @@
+{
+  "experiment_id": "OPPONENT-SHELF-001",
+  "card": "CARD-OPPONENT-SHELF",
+  "class": "FOUNDATION",
+  "decision": "DECIDED_ACCEPT_FOUNDATION",
+  "decided_at": "2026-09-10T07:48:32+08:00",
+  "branch": "exp/win/opponent-shelf",
+  "base_main_commit": "10b6df5",
+  "hypothesis_held": true,
+  "unique_change": "Hash-pinned IsolatedFileAgent catalog, spawn helper, git-tracked q32/buy16 fixtures referencing existing king/tschinkel paths, local research_untracked extracts.",
+  "production_strategy_flags_changed": false,
+  "root_main_py_changed": false,
+  "submission_capable": false,
+  "upload": false,
+  "wilson_seeds": [],
+  "identity_probe": {
+    "seed": 0,
+    "opponent": "pass",
+    "not_an_allocation": true
+  },
+  "do_not_reuse": "3982-4205",
+  "verification": {
+    "audit": "ok 21 rows",
+    "audit_include_untracked": "ok 21 rows",
+    "default_pytest": "632 passed, 92 deselected",
+    "fingerprint": "src/agent/experiments/results/opponent_shelf/fingerprint.json"
+  },
+  "git_file_agents": [
+    "king-buy30",
+    "tschinkel-router",
+    "q32-buy32-hold5",
+    "buy16-hold0"
+  ],
+  "g0_collisions_on_seed0_vs_pass": {
+    "king-buy30": ["oss-king-v4e-rc4-public"],
+    "tschinkel-router": [
+      "oss-farming-score",
+      "oss-y3uanm-v4-impact",
+      "oss-tetsutani-shape-the-shop"
+    ],
+    "oss-aurax7-reactive-router": ["oss-ahmed-v25"]
+  },
+  "not_loadable": [
+    "oss-prvsiyan-soil-remembers",
+    "oss-gluzdov-cow-placement"
+  ],
+  "not_authorized": [
+    "production flag",
+    "upload",
+    "Wilson paired gate",
+    "OPP-01 consumer",
+    "intelligent routing"
+  ],
+  "next_card": null,
+  "next_card_reason": "Foundation card forbids auto-opening a consumer. No PLAN_READY successor. A later PRODUCTION_CANDIDATE must start from fetched origin/main, scan replay_catalog/opponent_shelf.json, use unused seeds, and keep King restore 56114315 in latest-two until an out-of-family gate passes."
+}
