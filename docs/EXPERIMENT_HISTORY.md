@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-09-10 CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL
+
+- 假设：相对生产买 30，冻结买 32 / 留 5 在 Tschinkel 与至少一个身份指纹不同的货架对手上，对每个对手都 `STRICTLY_BETTER`（配对相对对照）。
+- 实现：`exp/win/buy32-hold5-out-of-family-panel`；`tools/out_of_family_panel.py`；候选夹具 `tests/fixtures/opponents/q32-buy32-hold5/main.py`；对照根 `main.py`；面板 `tschinkel-router` + `oss-shop-router-0909`。
+- 结果：train seeds `4206–4269`，512 局，0 crash。Tschinkel 配对 0W/33D/31L、Wilson `[0.167, 0.377]`、`WORSE`。0909 配对 0W/60D/4L、Wilson `[0.352, 0.589]`、`INCONCLUSIVE`。validation / holdout 未读。根 `main.py` 未改。
+- 决策：`DECIDED_REJECT`。不上传，不把买 32 / 留 5 写入生产，本出族假设关闭。证据 `src/agent/experiments/results/buy32_hold5_out_of_family_panel/`。
+
 ## 2026-09-10 CARD-OPPONENT-SHELF IsolatedFileAgent catalog
 
 - 假设：hash 钉死的 IsolatedFileAgent catalog（冻结夹具 + 本地解出的公开 notebook）足以让后续生产卡 `scan` 到 King / Tschinkel / Q=32 / canonical 开源行并 spawn。
