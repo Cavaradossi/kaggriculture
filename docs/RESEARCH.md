@@ -2,12 +2,13 @@
 
 ## 1. 当前状态
 
-2026-09-10：生产源码是根 `main.py` 的 shop-router-0909（侧车 `actions.json` + Apache `LICENSE.txt`）。被替换的买 30 King 冻结在 `tests/fixtures/opponents/king-buy30-sell25/main.py`。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`。**一包都不传**，直至人确认 SUBMIT_CHECKLIST 与新的 latest-two。
+2026-09-10：生产源码是根 `main.py` 的 shop-router-0909（侧车 `actions.json` + Apache `LICENSE.txt`）。被替换的买 30 King 冻结在 `tests/fixtures/opponents/king-buy30-sell25/main.py`。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`，挑战包已上传为 `56146840`。研究下一主方向是自研离线动作表（`CARD-OFFLINE-TAPE-FACTORY`，`DRAFT`），不是再调 King 外壳或开局买麦。
 
 线上 latest-two（CLI `python -m kaggle competitions submissions kaggriculture --csv`，
-`captured_at` **2026-09-10T14:56:59Z**）：`56120209` 买 16/留 0 **1250.5**；
-`56114315` King restore **1872.3**。再传一次会挤掉 restore。submission_guard 对
-`ART-OSS-0909-ISOLATED` 为 `allowed: true`。**一包都不传**，直至人再确认。
+`captured_at` **2026-09-10T15:07:28Z**）：`56146840` shop-router-0909 PENDING；
+`56120209` 买 16/留 0 **1250.5**。King restore `56114315` 已被挤出（操作者授权）。
+上传时刻 `2026-09-10 15:07:24` UTC；满 2h 最早 **17:07:24Z**（北京 09-11 01:07）。
+首场公开败局锁定该分实际上限；禁止按分钟轮换。
 
 种子 `3982–4205`、`4206–4397`、`4400–4411`、`4412–4603` 不重用。下一未用块从 `4604` 起。
 
@@ -23,6 +24,7 @@
 | `CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` | `PRODUCTION_CANDIDATE` | `DECIDED_REJECT` |
 | `CARD-KING-SHELF-ARENA` | `DIAGNOSTIC` | `DECIDED_ACCEPT_DIAGNOSTIC` |
 | `CARD-OSS-0909-ISOLATED-ADOPT` | `PRODUCTION_CANDIDATE` | `DECIDED_ACCEPT` |
+| `CARD-OFFLINE-TAPE-FACTORY` | `FOUNDATION` | `DRAFT` |
 
 `STOP_AND_REPORT`（行为线）：买 32 / 留 5 相对买 30 未能在 Tschinkel + shop-router-0909 上过门。
 对照仍为源码买 30。不得把买 32 / 留 5 写入生产。开局买麦邻域关闭。
@@ -32,7 +34,7 @@
 “打赢 King”当族外晋级门。完整结果与身份补充见 `src/agent/experiments/results/king_shelf_arena/`。
 `UNVERIFIED` 行仍只作对手；结果里的许可证审查名单不是采用许可，本卡不开展许可证审查。
 
-`CARD-OSS-0909-ISOLATED-ADOPT` 已过闭环门并替换根包。没有新的 `PLAN_READY` 卡：下一步是人跑 SUBMIT_CHECKLIST、重采 latest-two，并明确确认是否上传。跨家族选择器仍不做进已关闭的本卡。
+`CARD-OSS-0909-ISOLATED-ADOPT` 已过闭环门、替换根包，并以上传 `56146840` 进入公开窗。研究下一主方向是自研离线动作表。公开强包是离线对着引擎录的整盘磁带加薄修补，不是线上智能；C++ 只是查表载体，现在不是优先项；夜间互打只用于以后给商店磁带排座次，不产生策略。`CARD-OFFLINE-TAPE-FACTORY` 仍为 `DRAFT`：缺生成器、预算和第一张门禁，不能开工。开源 `actions.json` 不是训练集。新卡必须从最新 `origin/main` 新开分支，不在 `exp/win/oss-0909-isolated-adopt` 上续做。种子从 `4604` 起。
 
 开源核血缘在 `replay_catalog/references/oss-families.json`，不是研究卡。现榜走路普查见
 `top-tape-census-*.json`，引用须带 `captured_at`，禁止把名次写进本节当当前状态。
@@ -110,11 +112,11 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 - **依赖**：`replay_catalog/opponent_shelf.json`、`tools/isolated_file_agent.py`、`tools/winrate_gate.py` 的 `run_game` / `seed_cluster_summary`。
 - **未授权**：upload、package、submission_guard、拷贝 UNVERIFIED、开局买麦搜索、把竞技场胜者直接写入生产。
 - **证据**：`src/agent/experiments/results/king_shelf_arena/decision.json`、`survey.json`、`survey_games.jsonl`、`cluster_identity.json`；完成细节归档到 `docs/EXPERIMENT_HISTORY.md` 的本卡条目。
-- **下一步**：`STOP_AND_REPORT`；无下一张 `PLAN_READY`。自主动作表生成和夜间互打仅是讨论方向，须另获点名并新开分支。
+- **下一步**：已点名自研离线动作表为下一研究主方向；本卡仍不启动工厂或互打。
 
 ### CARD-OSS-0909-ISOLATED-ADOPT
 
-- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：内部三门已过，根包已换；SUBMIT_CHECKLIST 后人确认 latest-two；本卡不自动上传。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：`none`（已上传 `56146840`）。
 - **状态**：`DECIDED_ACCEPT`。
 - **Problem**：`EVAL-01`、`POLICY-01`（跨家族选择器明确不做进本卡）。
 - **假设**：隔离的 shop-router-0909 相对当时生产买 30 King，直接 H2H 为 `STRICTLY_BETTER`；双方打 Tschinkel 不是 `WORSE`；双方打 aurax7 为 `STRICTLY_BETTER`。**成立。**
@@ -124,11 +126,27 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 - **对照**：面板锁定时的根买 30 King，现冻结为 `tests/fixtures/opponents/king-buy30-sell25/main.py`。
 - **生产**：根 `main.py` + `actions.json` + `LICENSE.txt`。seed 0 vs PASS 奖励 **195736.0**。
 - **证据**：`src/agent/experiments/results/oss_0909_isolated_adopt/decision.json`。holdout H2H `STRICTLY_BETTER` 60W/2D/2L，Wilson `[0.871, 0.984]`；vs Tschinkel `INCONCLUSIVE`（`not_WORSE` 过）；vs aurax7 `STRICTLY_BETTER`。
-- **下一卡**：无 `PLAN_READY`。下一步是人确认是否上传，不是再开一张研究卡。
+- **下一卡**：本卡上传已完成。研究下一张是 `CARD-OFFLINE-TAPE-FACTORY`（`DRAFT`），不在本分支执行。线上满 2h 最早 `2026-09-10T17:07:24Z`。
+
+### CARD-OFFLINE-TAPE-FACTORY
+
+- **class**：`FOUNDATION`；**submission_capable**：`no`；**distance_to_upload**：`none`；**状态**：`DRAFT`。
+- **Problem**：`POLICY-01`（线上只查表加薄修补）、`EVAL-01`（自研盘的考官是 Tschinkel 与商店磁带，不能只打赢 King）。
+- **假设（未钉死，缺生成器故不能升 `PLAN_READY`）**：离线对着 pin 引擎搜/录我们自己的 719 步经济动作表，按公开分叉（至少前两家商店）切盘，线上只播盘加观测错位修补，能改进生产路线、资金安排和商店分支；这比再搜已关闭的开局买麦更接近当前瓶颈。公开 notebook 只发表查表结果，不能当生成方法的证明；「分支更多就更强」必须另做独立对照，不能从 0909 有十三盘直接推出。
+- **已锁定的边界**：
+  - 线上 1 秒不搜。离线录整局。修补是磁带与观测的胶水，不是第二套规划器。
+  - 开源 `actions.json`（含 UNVERIFIED，也不把生产 0909 磁带当模仿训练集）不得当训练集；0909 只作生产对照/考官。
+  - 考官：Tschinkel + 商店磁带族。打赢 King 或族内镜像不够。
+  - 本卡不做 C++ 迁移，不做夜间互打排座次，不调开局买麦，不上传。
+- **缺的 `PLAN_READY` 字段（补齐前禁止实现）**：命名的离线生成器（目标函数、分叉事件集、搜索算法）；第一张卡是「能录并能回放」还是「自研盘对 0909 过闭环门」；种子块（下一未用从 `4604` 起，锁定前不写入 `do_not_reuse`）；墙钟/进程/断点预算；停止条件。
+- **划分**：未分配。seed 0 vs PASS 只做身份。不重用 `3982–4603`。
+- **指标**：身份用 `g0_pass_digest`；闭环仍用逐局现金 W/D/L、seed 均值、Wilson n = seed 数。未发明新阈值。
+- **未授权**：在本 `DRAFT` 上写生成器、拷贝公开磁带当训练、C++、夜间互打、改根包、上传。
+- **下一卡**：无。升 `PLAN_READY` 须先补生成器与预算，并从最新 fetched `origin/main` 新开 `exp/win/offline-tape-factory`。
 
 ## 5. 滚动目标与计划模式
 
-`CARD-OSS-0909-ISOLATED-ADOPT` 已 `DECIDED_ACCEPT`。没有下一张 `PLAN_READY` 卡：生产已换成 0909，上传仍须人确认 latest-two。买 32 / 留 5 出族检验仍关闭。开局买麦邻域关闭。
+研究主方向是自研离线动作表。当前唯一研究卡是 `CARD-OFFLINE-TAPE-FACTORY`，状态 `DRAFT`，不是 `PLAN_READY`，不得实现。0909 已上传 `56146840`，公开窗未满。买 32 / 留 5 与开局买麦邻域关闭。C++ 与夜间互打不进本卡。
 两文件互打必须用 IsolatedFileAgent。seed 0 对 PASS 指纹等于 Tschinkel 或 King 的开源行
 不得拿来凑族外对照。
 
