@@ -22,7 +22,7 @@ train 未过：相对买 30，买 32 / 留 5 在族外面板上不是 `STRICTLY_
 
 种子 `3982–4205`、`4206–4397`、`4400–4411` 不重用。下一未用块从 `4412` 起。
 `CARD-OSS-0909-ISOLATED-ADOPT` 为 `PLAN_READY`：隔离采用 shop-router-0909，许可证审查已
-`PASS_FOR_ISOLATED_COPY`。未过闭环门前不改根 `main.py`，不上传。
+`PASS_FOR_ISOLATED_COPY`。train `4412–4475` 已过门。未过 validation/holdout 前不改根 `main.py`，不上传。
 
 ## 2. 路线组合看板
 
@@ -129,16 +129,16 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 ### CARD-OSS-0909-ISOLATED-ADOPT
 
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：许可证已过 → 夹具 → train/val/holdout → 过门才改根包 → 人确认 latest-two；本卡不自动上传。
-- **状态**：`PLAN_READY`。
+- **状态**：`PLAN_READY`。train 已过；validation 未读完；holdout 仍封印。根 `main.py` 未改。
 - **Problem**：`EVAL-01`、`POLICY-01`（后续跨家族选择器明确不做进本卡）。
 - **假设**：隔离的 shop-router-0909 相对生产买 30 King，直接 H2H 为 `STRICTLY_BETTER`；双方打 Tschinkel 不是 `WORSE`；双方打 aurax7 为 `STRICTLY_BETTER`。
 - **唯一变化**：0909 底盘（`main.py` + `actions.json`）。不合并 seven-turn / aurax7 / 0908，不调开局买麦。
 - **许可证**：`src/agent/experiments/results/oss_0909_isolated_adopt/license_review.json`。页面字段 Apache 2.0（`https://www.kaggle.com/code/yhay81/shop-router-0909`，检查 `2026-09-10T11:42:00Z`）。不覆盖其他 slug。
-- **划分**：train `4412–4475`；validation `4476–4539` 未读至 train 过；holdout `4540–4603` 封印。seed 0 vs PASS 只做身份。
+- **划分**：train `4412–4475` 已过；validation `4476–4539` 现可读；holdout `4540–4603` 封印。seed 0 vs PASS 只做身份。
 - **对照**：根 `main.py` IsolatedFileAgent。候选夹具 `tests/fixtures/opponents/oss-shop-router-0909/`。
 - **停止**：任一门失败 → `DECIDED_REJECT`，生产保持买 30。不读后续 split。
 - **未授权**：过门前改根包、跨家族路由、上传（须人再点）。
-- **证据**：预注册 `src/agent/experiments/prereg/oss_0909_isolated_adopt.json`。
+- **证据**：预注册 `src/agent/experiments/prereg/oss_0909_isolated_adopt.json`。train `src/agent/experiments/results/oss_0909_isolated_adopt/train.json`：H2H `STRICTLY_BETTER` 57W/2D/5L，Wilson `[0.810, 0.956]`；vs Tschinkel `INCONCLUSIVE`（`not_WORSE` 过）；vs aurax7 `STRICTLY_BETTER`。0 crash。
 - **下一卡**：无。本分支只执行本卡。
 
 ## 5. 滚动目标与计划模式

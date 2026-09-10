@@ -1,0 +1,31 @@
+{
+  "status": "LOCKED",
+  "locked_at": "2026-09-10T11:50:00.520242+00:00",
+  "candidate": {
+    "agent_id": "oss-shop-router-0909",
+    "path": "D:/project/kaggriculture/tests/fixtures/opponents/oss-shop-router-0909/main.py",
+    "relative": "tests/fixtures/opponents/oss-shop-router-0909/main.py"
+  },
+  "control": {
+    "path": "main.py",
+    "opening": "buy 30 / sell 25"
+  },
+  "h2h": {
+    "opponent_id": "king-buy30",
+    "path": "main.py"
+  },
+  "opponents": [
+    {
+      "agent_id": "tschinkel-router",
+      "path": "tests/fixtures/submissions/tschinkel/main.py",
+      "required": "not_WORSE"
+    },
+    {
+      "agent_id": "oss-aurax7-reactive-router",
+      "path": ".research/open_source/extracted_agents/oss-aurax7-reactive-router/main.py",
+      "required": "STRICTLY_BETTER"
+    }
+  ],
+  "seeds_consumed": true,
+  "do_not_reuse": "4412-4603"
+}
