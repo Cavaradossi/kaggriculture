@@ -320,7 +320,7 @@
         "hi": 4411
       },
       "status": "DECIDED_ACCEPT_DIAGNOSTIC",
-      "note": "Survey complete: 432 games, 18 opponents, both seats, 0 crash. Do not reuse 4400-4411. Next unused block starts at 4412; no new allocation."
+      "note": "Survey complete: 432 games, 18 opponents, both seats, 0 crash. Do not reuse 4400-4411."
     }
   },
   "reserved_future_blocks": {
@@ -495,7 +495,26 @@
       },
       "status": "DECIDED_ACCEPT_DIAGNOSTIC"
     },
-    "reservation_status": "1800-2191 remain reserved but HELD. 2200-2271 reserved for CARD-PUBLIC-AGENT-CLOSED-LOOP. 2272-2471 consumed by CARD-STRAWBERRY-TAPE-TAIL. 2500-2507 do_not_reuse. 2472-2479 and 2510-2701 consumed by CARD-TERMINAL-SETTLEMENT. 2710-2909 consumed by CARD-EARLY-MARKET-SUFFIX (validation/holdout unread). 2910-2973 consumed by CARD-ROUTER-VS-KING-H2H; CARD-KING-H2H-DIFF only replays them. 2974-3165 were reserved for CARD-PUBLIC-PACKAGE-VS-KING then released unread after eligibility reject. CARD-PUBLIC-PACKAGE-FINGERPRINT-SCAN does not reserve or consume Wilson seeds; seed 0 vs PASS is identity. CARD-OPPONENT-SHELF and CARD-EVAL-GATE-PROD-CONTRACT use seed 0 vs PASS as identity only and must not reuse 3982-4205. Cleanup that does not change actions does not consume seeds. CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL is DECIDED_REJECT; 4206-4397 closed, validation and holdout unread. CARD-KING-SHELF-ARENA is DECIDED_ACCEPT_DIAGNOSTIC; 4400-4411 consumed and closed. Next unused block starts at 4412; no new allocation."
+    "oss_0909_isolated_adopt": {
+      "card": "CARD-OSS-0909-ISOLATED-ADOPT",
+      "branch": "exp/win/oss-0909-isolated-adopt",
+      "train": {
+        "lo": 4412,
+        "hi": 4475
+      },
+      "validation": {
+        "lo": 4476,
+        "hi": 4539,
+        "unread_until_train_pass": true
+      },
+      "holdout": {
+        "lo": 4540,
+        "hi": 4603,
+        "sealed": true
+      },
+      "status": "PLAN_READY_NOT_CONSUMED"
+    },
+    "reservation_status": "1800-2191 remain reserved but HELD. 2200-2271 reserved for CARD-PUBLIC-AGENT-CLOSED-LOOP. 2272-2471 consumed by CARD-STRAWBERRY-TAPE-TAIL. 2500-2507 do_not_reuse. 2472-2479 and 2510-2701 consumed by CARD-TERMINAL-SETTLEMENT. 2710-2909 consumed by CARD-EARLY-MARKET-SUFFIX (validation/holdout unread). 2910-2973 consumed by CARD-ROUTER-VS-KING-H2H; CARD-KING-H2H-DIFF only replays them. 2974-3165 were reserved for CARD-PUBLIC-PACKAGE-VS-KING then released unread after eligibility reject. CARD-PUBLIC-PACKAGE-FINGERPRINT-SCAN does not reserve or consume Wilson seeds; seed 0 vs PASS is identity. CARD-OPPONENT-SHELF and CARD-EVAL-GATE-PROD-CONTRACT use seed 0 vs PASS as identity only and must not reuse 3982-4205. Cleanup that does not change actions does not consume seeds. CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL is DECIDED_REJECT; 4206-4397 closed, validation and holdout unread. CARD-KING-SHELF-ARENA is DECIDED_ACCEPT_DIAGNOSTIC; 4400-4411 consumed and closed. CARD-OSS-0909-ISOLATED-ADOPT names 4412-4603 but must not consume them until panel lock."
   },
   "e0_calibrate": [
     600,

@@ -1,0 +1,72 @@
+{
+  "id": "OSS-0909-ISOLATED-ADOPT-001",
+  "card": "CARD-OSS-0909-ISOLATED-ADOPT",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "license-pass -> fixture copy -> train -> validation -> sealed holdout -> replace root main.py plus actions.json -> SUBMIT_CHECKLIST -> operator latest-two confirm; upload not automatic",
+  "branch": "exp/win/oss-0909-isolated-adopt",
+  "base_main_commit": "9a84450",
+  "problem_ids": ["EVAL-01", "POLICY-01"],
+  "hypothesis": "An IsolatedFileAgent copy of yhay81/shop-router-0909 (main.py plus actions.json) is STRICTLY_BETTER than production King buy 30 / sell 25 in direct H2H, is not WORSE than King when both play tschinkel-router, and is STRICTLY_BETTER than King when both play oss-aurax7-reactive-router.",
+  "unique_change": "Isolated whole-package 0909 chassis only. No seven-turn, no aurax7 merge, no cross-family selector, no opening-wheat retune.",
+  "not_changed": [
+    "root main.py until every split passes",
+    "opening wheat buy 30 / sell 25 on production King",
+    "cross-family routing",
+    "upload without operator confirm"
+  ],
+  "license_review": "src/agent/experiments/results/oss_0909_isolated_adopt/license_review.json",
+  "control": {
+    "path": "main.py",
+    "loader": "tools.isolated_file_agent.IsolatedFileAgent",
+    "opening": "buy 30 / sell 25"
+  },
+  "candidate": {
+    "agent_id": "oss-shop-router-0909",
+    "path": "tests/fixtures/opponents/oss-shop-router-0909/main.py",
+    "sidecar": "tests/fixtures/opponents/oss-shop-router-0909/actions.json",
+    "expected_main_sha256": "f7acb3fbab058eb019500552d792d2aaa8e400aea983cfc66cb232d799fc675a",
+    "expected_actions_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9"
+  },
+  "gates": {
+    "h2h_vs_control": {
+      "kind": "direct_h2h",
+      "required": "STRICTLY_BETTER"
+    },
+    "field_tschinkel": {
+      "opponent_id": "tschinkel-router",
+      "required": "not_WORSE"
+    },
+    "field_aurax7": {
+      "opponent_id": "oss-aurax7-reactive-router",
+      "required": "STRICTLY_BETTER"
+    }
+  },
+  "splits": {
+    "identity_probe": {
+      "seed": 0,
+      "opponent": "pass",
+      "not_an_allocation": true
+    },
+    "train": {"lo": 4412, "hi": 4475},
+    "validation": {"lo": 4476, "hi": 4539, "unread_until_train_pass": true},
+    "holdout": {"lo": 4540, "hi": 4603, "sealed": true},
+    "do_not_reuse_after_lock": "4412-4603"
+  },
+  "metrics": [
+    "per-game cash W/D/L then mean by seed",
+    "H2H uses candidate cash versus control cash",
+    "field gates use paired_cluster_value versus control on the same opponent",
+    "Wilson n = seed count",
+    "gate_policy=winrate_primary",
+    "margins reported, not in STRICTLY_BETTER"
+  ],
+  "stop_conditions": [
+    "license not PASS_FOR_ISOLATED_COPY: BLOCKED, no copy",
+    "any split fails a required gate: DECIDED_REJECT, keep King buy 30",
+    "holdout pass: replace root only after operator confirm of SUBMIT_CHECKLIST; upload still requires a fresh latest-two query"
+  ],
+  "upload": "operator_after_holdout_and_checklist",
+  "budget": "train 64 seeds x 2 seats x (1 H2H + 2 roles x 2 field opponents) = 640 games; JSONL checkpoint; no online search"
+}

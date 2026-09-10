@@ -78,12 +78,26 @@ def build(dest, root=ROOT, legacy=False):
     return dest
 
 
-def build_file_agent(dest, main_py):
-    """Build an exact frozen single-file submission without local sidecars."""
+def build_file_agent(dest, main_py, sidecars=None):
+    """Build a file-agent archive. Default production still ships only main.py.
+
+    ``sidecars`` are extra files placed at the archive root by basename.
+    Production King does not use this; 0909 needs actions.json only after
+    a closed-loop pass replaces the root entrypoint.
+    """
+    extra = list(sidecars or [])
+    names = ["main.py"]
+    for path in extra:
+        name = os.path.basename(path)
+        if name in names:
+            raise ValueError("duplicate archive member %s" % name)
+        names.append(name)
     with open(dest, "wb") as output, gzip.GzipFile(
             filename="", mode="wb", fileobj=output, mtime=0) as compressed, \
             tarfile.open(fileobj=compressed, mode="w") as tar:
         tar.add(main_py, arcname="main.py", filter=_filter)
+        for path in extra:
+            tar.add(path, arcname=os.path.basename(path), filter=_filter)
     return dest
 
 

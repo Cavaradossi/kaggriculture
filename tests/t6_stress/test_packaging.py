@@ -60,6 +60,22 @@ def test_pkg001_archive_layout_is_submission_safe(archive):
     assert info["names"] == ["main.py"]
 
 
+def test_file_agent_archive_can_include_sidecars(tmp_path):
+    """0909 needs actions.json beside main.py. Default production still ships only main.py."""
+    main = tmp_path / "main.py"
+    sidecar = tmp_path / "actions.json"
+    main.write_text(
+        "def agent(observation, configuration):\n    return {'farmer': ['PASS'], 'hands': [], 'market': []}\n",
+        encoding="utf-8",
+    )
+    sidecar.write_text("{}\n", encoding="utf-8")
+    dest = tmp_path / "sub.tar.gz"
+    pkg.build_file_agent(str(dest), str(main), sidecars=[str(sidecar)])
+    names = pkg.inspect(str(dest))["names"]
+    assert "main.py" in names
+    assert "actions.json" in names
+
+
 def test_legacy_package_is_explicit(tmp_path, obs_cfg):
     dest = tmp_path / "legacy.tar.gz"
     pkg.build(str(dest), legacy=True)
