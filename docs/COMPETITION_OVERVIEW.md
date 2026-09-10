@@ -238,7 +238,7 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 
 ### 7.2 城镇商店
 
-`townShopUnlockInterval=3` 明确规定首家商店在官方 environment `day == 3` 时解锁；之后每隔 3 天从全部商店中**有放回**随机抽取一个解锁（同一商店可重复出现，每个副本独立消费），新商店永久生效。该选择对固定 episode seed 可复现，但 seed 不暴露给 agent，因此只可用于本地 benchmark，线上不可提前知道未来顺序。每 4 回合所有已解锁商店发生一次消费；一家普通 wheat 商店每天消耗 \(24/4=6\) 件，单品商店每次消费 2 件即每天 12 件。town center 每 **24** 回合（每天 1 次）消费除 fertilizer 外的每种产品，**固定每种 1 件，全程无阶梯增量**。day 边界仍应按 observation 的 0-based 字段和当前官方 environment微测确认。
+`townShopUnlockInterval=3` 明确规定首家商店在官方 environment `day == 3` 时解锁；之后每隔 3 天从全部商店中**有放回**随机抽取一个解锁（同一商店可重复出现，每个副本独立消费），新商店永久生效。日终 `_end_of_day` 先对两边空地 `_spawn_weeds`（每个 `None` 格消耗一次 `rng.random()`），再用**同一随机流** `rng.choice` 抽商店。因此对固定 episode seed **且空地轨迹相同**时可复现；策略改变空地数量，可能改变后续商店。seed 不暴露给 agent，因此只可用于本地 benchmark，线上不可提前知道未来顺序。配对种子仍有价值，分析必须记录实际 `town.unlocked_shops`。每 4 回合所有已解锁商店发生一次消费；一家普通 wheat 商店每天消耗 \(24/4=6\) 件，单品商店每次消费 2 件即每天 12 件。town center 每 **24** 回合（每天 1 次）消费除 fertilizer 外的每种产品，**固定每种 1 件，全程无阶梯增量**。day 边界仍应按 observation 的 0-based 字段和当前官方 environment微测确认。
 
 | 商店 | 增加需求的商品 |
 |---|---|
@@ -396,7 +396,7 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 
 上述机制已绑定到当前 PyPI wheel `1.32.7` 及其源码哈希，历史 1.32.6 只用于复现旧证据，详见 `MODELING.md` B.3。线上 replay 已观察 `module_version=1.32.7`，但版本号不等于精确源码哈希证明；每次 submission 的实际后端构建仍须由 replay/log 证据确认。Notebook UI 与 CLI submission artifact 的差异也仍需通过空目录打包冒烟确认。
 
-商店解锁在官方 environment内部对固定 seed 可复现，但 seed 从 configuration 读取后被清除，不暴露给 agent。因此可用于本地 deterministic benchmark，不能让线上 agent 预知未来商店；在线仍只能依据已经公开的 `town.unlocked_shops` 更新计划。
+商店解锁在官方 environment内部对固定 seed **且空地轨迹相同**时可复现；杂草生成与商店抽取共用日终 RNG（pin 1.32.7，`kaggriculture.py` `_end_of_day`）。seed 从 configuration 读取后被清除，不暴露给 agent。因此可用于本地 deterministic benchmark，不能让线上 agent 预知未来商店；在线仍只能依据已经公开的 `town.unlocked_shops` 更新计划。
 
 ## 13. 数据、公开代码与社区资源
 

@@ -2,13 +2,13 @@
 
 ## 1. 当前状态
 
-2026-09-10：生产源码是根 `main.py` 的 shop-router-0909（侧车 `actions.json` + Apache `LICENSE.txt`）。被替换的买 30 King 冻结在 `tests/fixtures/opponents/king-buy30-sell25/main.py`。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`，挑战包已上传为 `56146840`。研究下一主方向是自研离线动作表（`CARD-OFFLINE-TAPE-FACTORY`，`DRAFT`），不是再调 King 外壳或开局买麦。
+2026-09-10：生产源码是根 `main.py` 的 shop-router-0909（侧车 `actions.json` + Apache `LICENSE.txt`）。被替换的买 30 King 冻结在 `tests/fixtures/opponents/king-buy30-sell25/main.py`。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`，挑战包已上传为 `56146840`。研究下一主方向是自研离线动作表（`CARD-OFFLINE-TAPE-FACTORY`，`DRAFT`），不是再调 King 外壳或开局买麦。2026-09-11 源码核验修正了公开包分类（同 13 盘库不是同策略），未改生产、未开工生成器、未上传。
 
 线上 latest-two（CLI `python -m kaggle competitions submissions kaggriculture --csv`，
 `captured_at` **2026-09-10T15:07:28Z**）：`56146840` shop-router-0909 PENDING；
 `56120209` 买 16/留 0 **1250.5**。King restore `56114315` 已被挤出（操作者授权）。
 上传时刻 `2026-09-10 15:07:24` UTC；满 2h 最早 **17:07:24Z**（北京 09-11 01:07）。
-首场公开败局锁定该分实际上限；禁止按分钟轮换。
+禁止按分钟轮换。单场公开败局不锁定该分上限：操作者观察（2026-09-10）`56114304` 早期输给 Kobe BRYANT 后靠后续胜局把分拉回。
 
 种子 `3982–4205`、`4206–4397`、`4400–4411`、`4412–4603` 不重用。下一未用块从 `4604` 起。
 
@@ -34,9 +34,9 @@
 “打赢 King”当族外晋级门。完整结果与身份补充见 `src/agent/experiments/results/king_shelf_arena/`。
 `UNVERIFIED` 行仍只作对手；结果里的许可证审查名单不是采用许可，本卡不开展许可证审查。
 
-`CARD-OSS-0909-ISOLATED-ADOPT` 已过闭环门、替换根包，并以上传 `56146840` 进入公开窗。研究下一主方向是自研离线动作表。公开强包是离线对着引擎录的整盘磁带加薄修补，不是线上智能；C++ 只是查表载体，现在不是优先项；夜间互打只用于以后给商店磁带排座次，不产生策略。`CARD-OFFLINE-TAPE-FACTORY` 仍为 `DRAFT`：缺生成器、预算和第一张门禁，不能开工。开源 `actions.json` 不是训练集。新卡必须从最新 `origin/main` 新开分支，不在 `exp/win/oss-0909-isolated-adopt` 上续做。种子从 `4604` 起。
+`CARD-OSS-0909-ISOLATED-ADOPT` 已过闭环门、替换根包，并以上传 `56146840` 进入公开窗。研究下一主方向是自研离线动作表。公开 13 盘库被多份 notebook 共用，但同盘库不是同策略：有的只查表加修补，有的热路径另开经济 overlay 或终局搜索。没有找到能重建整季盘库的完整搜索流程。C++ 现在不是优先项；夜间互打只用于以后给商店磁带排座次，不产生策略。`CARD-OFFLINE-TAPE-FACTORY` 仍为 `DRAFT`：缺生成器、预算和第一张门禁，不能开工。开源 `actions.json` 不是训练集。新卡必须从最新 `origin/main` 新开分支，不在 `exp/win/oss-0909-isolated-adopt` 上续做。种子从 `4604` 起。
 
-开源核血缘在 `replay_catalog/references/oss-families.json`，不是研究卡。现榜走路普查见
+开源核血缘在 `replay_catalog/references/oss-families.json`，不是研究卡。2026-09-10 已追加 13 盘家族 `tape-shoprouter-first2shops144-plan648-13`，与 4 盘 shopforge 分行。现榜走路普查见
 `top-tape-census-*.json`，引用须带 `captured_at`，禁止把名次写进本节当当前状态。
 固定 seeds 0–7 是整理回归探针，不是未见样本，不用于 Wilson 推断或策略选择。
 
@@ -126,15 +126,16 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 - **对照**：面板锁定时的根买 30 King，现冻结为 `tests/fixtures/opponents/king-buy30-sell25/main.py`。
 - **生产**：根 `main.py` + `actions.json` + `LICENSE.txt`。seed 0 vs PASS 奖励 **195736.0**。
 - **证据**：`src/agent/experiments/results/oss_0909_isolated_adopt/decision.json`。holdout H2H `STRICTLY_BETTER` 60W/2D/2L，Wilson `[0.871, 0.984]`；vs Tschinkel `INCONCLUSIVE`（`not_WORSE` 过）；vs aurax7 `STRICTLY_BETTER`。
-- **下一卡**：本卡上传已完成。研究下一张是 `CARD-OFFLINE-TAPE-FACTORY`（`DRAFT`），不在本分支执行。线上满 2h 最早 `2026-09-10T17:07:24Z`。
+- **下一卡**：本卡上传已完成。研究下一张是 `CARD-OFFLINE-TAPE-FACTORY`（`DRAFT`），不在本分支执行。线上满 2h 最早 `2026-09-10T17:07:24Z`；禁止按分钟轮换。
 
 ### CARD-OFFLINE-TAPE-FACTORY
 
 - **class**：`FOUNDATION`；**submission_capable**：`no`；**distance_to_upload**：`none`；**状态**：`DRAFT`。
-- **Problem**：`POLICY-01`（线上只查表加薄修补）、`EVAL-01`（自研盘的考官是 Tschinkel 与商店磁带，不能只打赢 King）。
-- **假设（未钉死，缺生成器故不能升 `PLAN_READY`）**：离线对着 pin 引擎搜/录我们自己的 719 步经济动作表，按公开分叉（至少前两家商店）切盘，线上只播盘加观测错位修补，能改进生产路线、资金安排和商店分支；这比再搜已关闭的开局买麦更接近当前瓶颈。公开 notebook 只发表查表结果，不能当生成方法的证明；「分支更多就更强」必须另做独立对照，不能从 0909 有十三盘直接推出。
+- **Problem**：`POLICY-01`（线上预算内播盘、修补与已晋级 overlay）、`EVAL-01`（自研盘的考官是 Tschinkel 与商店磁带，不能只打赢 King）。
+- **假设（未钉死，缺生成器故不能升 `PLAN_READY`）**：从明确的失败机制出发，离线生成我们自己的经济计划和可执行日程（资金、库存、单位位置、雇工、未完成任务都要接得上），再按经济条件切路线，用独立对手检验新增胜利。生产 `SHOP_PLANS` 给 **15** 个含纱店有序对起了名，其余 **49** 个无纱组合共用默认 plan 0；默认不是缺失。新增路线应回答「哪类公开条件下现有安排反复造成可挽回的失败」，不是把表堆到 64。现金、空闲劳动、损耗用于诊断和搜索辅助；是否采用仍由逐局现金 W/D/L 及其跨对手稳定性决定。同一种子不保证同商店：日终杂草与商店抽取共用随机流，空地数量变了后续商店可能变，分析必须记录实际 `town.unlocked_shops`。公开 notebook 共用 13 盘库，但同盘库不是同策略，也没有公开的整季盘库搜索流程；局部规划、搜索代码和动态执行器已经公开，不能统称为「只有查表」。「复制恢复约 88% 评级」和「榜首玩家的盘最差」都不能关闭本方向。
+- **OOD 合同（已落地分类器，不是生成器）**：`tools/tape_ood.py` 把三类分开。执行错位 = 提交单位动作被引擎静默 no-op。商店世界 = 实际 `unlocked_shops`（64 对闭集；15 含纱点名，49 走 plan 0，plan 0 不是 unknown）。考官 = Tschinkel / 商店磁带才算独立；vs-PASS 与 King 家族不够。族谱仍只做身份。本分类器不改生产播盘、不消耗 `4604+`、不授权上传。
 - **已锁定的边界**：
-  - 线上 1 秒不搜。离线录整局。修补是磁带与观测的胶水，不是第二套规划器。
+  - 线上 1 秒不搜。离线录整局。修补是磁带与观测的胶水。Market-Smart 步 712 最多 256 次候选模拟不是已证明的 1s 预算，不授权抄进生产。
   - 开源 `actions.json`（含 UNVERIFIED，也不把生产 0909 磁带当模仿训练集）不得当训练集；0909 只作生产对照/考官。
   - 考官：Tschinkel + 商店磁带族。打赢 King 或族内镜像不够。
   - 本卡不做 C++ 迁移，不做夜间互打排座次，不调开局买麦，不上传。

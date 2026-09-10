@@ -112,6 +112,7 @@ EVAL-01 ────────────────────────
 - **判定**：唯一变化、独立 split、0 crash/illegal、风险和性能门；public score 仅是长窗口外部证据。
 - **指标**：每局现金先判 W/D/L（`>`/`=`/`<` → 1/0.5/0），再按 seed（或 cluster key）取均值；Wilson 的 n 是 seed 数，不得把双座位当两次独立 Bernoulli。`margin_sum` / mean margin / CVaR 另报，不进入 `paired_score` 与 `STRICTLY_BETTER`。历史 verdict 仍按当时口径阅读。
 - **边界**：对旧弱锚点饱和、self-play 或单一 scripted bot 的胜率不能证明 field 泛化。冻结高分层 replay-agent 是压力输入，不是该队线上策略；打赢轨迹不能单独称为击败 leaderboard leader。King 家族变体（开局买麦微调、同指纹克隆）不得用族内镜像 H2H 授权上传；上传前必须过族外 IsolatedFileAgent 面板。面板上的配对 W/D/L 是「该 seed 上候选相对对照是否更好」，不是候选对对手的逐局平局。
+- **磁带 OOD**：对手池 OOD 用本问题的考官（Tschinkel 与商店磁带），不能用 vs-PASS 或 King 族内镜像代替。
 
 ### POLICY-01 模块组合与线上控制
 
@@ -120,6 +121,7 @@ EVAL-01 ────────────────────────
 - **输入/输出**：在线 observation 和已晋级模块输出 -> schema-valid action。
 - **判定**：每个 consumer 独立消融；组合必须证明非冲突；degrade 后仍合法。
 - **指标**：闭环 paired gate、风险、p99/overage、fallback rate、package equivalence。
+- **磁带 OOD（离线分层，不是线上 unknown）**：三类分开记录——（1）提交动作被引擎静默 no-op 的执行错位；（2）实际 `unlocked_shops`（前两家是闭集 64 对；未点名的 49 对共用 plan 0，仍在支持集内）；（3）考官标签。族谱指纹只做身份。生产不得把 plan 0 改成 PASS。实现：`tools/tape_ood.py`。
 
 ## 4. 研究卡片引用规则
 

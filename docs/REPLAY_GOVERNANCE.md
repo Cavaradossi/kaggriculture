@@ -208,9 +208,9 @@ replay、submission 状态和 leaderboard 快照，以便让实现者同时接�
 
 Cursor 仅在 `RESEARCH.md` 定义的预注册质量门全部通过后获得一次 challenger 上传权限。
 上传后至少等待 2 小时（CLI `date` 为 UTC，换算北京时间须 +8）并积累足够真实对局，
-再同步 replay 和判断。提交后若已出现公开败局，将该 submission 的 publicScore
-视为实际上限已锁定，不再为“分数还可能回去”而延长等待或轮换。不得根据 PENDING
-状态、分钟级分数或少量连胜继续轮换 submission。任何上传前后都必须保证 latest-2
+再同步 replay 和判断。单场公开败局不锁定 publicScore：后续胜局仍可把 BT 拉回
+（操作者观察，2026-09-10：`56114304` 早期输给 Kobe BRYANT 后回升）。不得根据 PENDING
+状态、分钟级分数或少量连胜继续轮换 submission。早期冲高也不授权再传。任何上传前后都必须保证 latest-2
 至少包含一个冻结 incumbent。
 
 raw 变化后必须重建并审查 diff，不得手改 episode record 掩盖变化。Kaggle 分数

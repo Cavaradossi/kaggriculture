@@ -45,7 +45,7 @@ Other behavioral changes still require a separate gate.
 - **历史档案分离**：原 §15 明细与 §16 施工复盘已原样迁入 `EXPERIMENT_HISTORY.md`；不再向 Blueprint 追加日期型流水账。新研究只更新 `RESEARCH.md`，只有改变实施契约、门禁或长期机制模型时才回写本文件或 `MODELING.md`。
 - **Git 纪律**：`main` 是当前事实源；短期实验分支统一命名为 `exp/<os>/<topic>`。不重写已推送历史；实验分支必须在一个可审计里程碑合并。一个实验提交至少应成组包含 preregistration、代码、结果 JSON、结论索引；禁止为同一实验拆出“指令 / 中间输出 / 复述”多个 docs-only 提交。线上提交用 annotated tag `sub/YYYY-MM-DD-<slug>-<submission-id>` 追踪；同一包/同一 lineage 的重提保留多个 submission tag，并在 tag message 标明 shared package lineage。额度不是提交 KPI。
 - **漏预注册处置**：不得在看到结果后补写伪 preregistration。此类实验标为 `UNREGISTERED_POSTHOC`，保留原始产物并另写结构化 decision；只能否定已测试的具体实现，不能授权晋级、读取 holdout 或关闭整个架构族。
-- **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。过夜 `unbounded-offline` 作业必须可断点、预注册后续队列，并把墙钟按预期的约两倍留量；单卡因前提不成立而停止时，机器应接下一条已预注册作业，而不是空转。没有可执行编译器或未读 seed 矩阵时，禁止用旋钮笛卡尔积填满夜间。
+- **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。过夜作业必须可断点续跑（JSONL 按局追加）、写心跳文件（进程、当前局、开始时刻），并把墙钟写成「局数 × 已测秒/局 × 分割数」，再按约两倍留量。只写 train 局数不算墙钟：`CARD-OSS-0909-ISOLATED-ADOPT` 预注册只报 train 640 局，三门合计约 1920 局，实测约 3 小时。单卡因前提不成立而停止时，机器应接下一条已预注册作业，而不是空转。没有可执行生成器或未读 seed 矩阵时，禁止用旋钮笛卡尔积填满夜间。
 - **环境命名与重建**：`.venv` 永远表示当前 main 的默认引擎；`python tools/bootstrap_env.py` 从 `requirements-dev.txt` + `requirements-engine.txt` 重建它。历史复现使用 `.venv-kaggriculture-<version>`，例如 `--historical` 创建 1.32.6。禁止通过移动/重命名 venv 目录升级；venv 内脚本和 `.pth` 可能含绝对路径。所有 `.venv*` 均不进入 Git 或 package。
 
 `PROBLEM_MAP.md` 只有在子问题边界、接口、oracle、指标族、预算等级或依赖关系发生持久变化时更新。它与 `MODELING.md` 不重复推导公式，也不得追加提交分数、实验日志、当前参数或阶段施工记录；当前实例统一由 `RESEARCH.md` 的研究卡片引用。比赛结束或问题合同迁入通用基准库后，该文件可退休。
@@ -80,7 +80,7 @@ Git ref 只使用以下命名：
 - 版本：最近 2 次提交进 BT 终评；每日 ≤5 次提交（额度为官方上限，不是必须用满的 KPI；采用 incumbent/challenger 轮换）。
 - 不可变竞赛事实（仅作备注，非计划）：Join 须 **09-23 前**接受规则；最终提交 **09-30** 截止。
 - 资源事实：10×10 农场、5×5 象限按 `NE → SW → SE` 解锁；锁地可通行但 tile 操作为 no-op；shed 非种子容量 100；`SELL` 只从 shed 出货；shed 满会阻断 `BUY_PRODUCT/BUY_ANIMAL`；`maxMarketOrdersPerTurn=10`；开局资金 3,000。
-- 随机性边界：商店解锁对固定 seed 可复现，供本地 benchmark 枚举；seed 不暴露给线上 agent，线上规划只能读取已公开的 `town.unlocked_shops`。
+- 随机性边界：商店解锁对固定 seed **且空地轨迹相同**时可复现，供本地 benchmark 枚举。日终先对两边空地生杂草，再用同一随机流抽商店；策略改变空地数量可能改变后续商店。seed 不暴露给线上 agent，线上规划只能读取已公开的 `town.unlocked_shops`。
 
 ## 2. 核心原则（防过度工程）
 
@@ -198,6 +198,7 @@ tools/                       # 均不随包发布
   day_option_compiler.py     # P2 offline day-boundary option labels and feasibility transitions
   smoke720.py                # 720 回合冒烟
   run_episode.py             # 对手矩阵基准（pass/random/starter/自定义 + --seed）
+  tape_ood.py                # 磁带 OOD 分层：执行 no-op / 实际商店 / 考官标签；不改生产
   print_build_id.py          # 线下 BUILD_ID（取 Git SHA，供 SUBMISSIONS.md 记账）
 tests/
   t0_contract/ t1_capability/ t2_ledger/ t3_consumption/
@@ -454,7 +455,7 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 
 `docs/OPEN_SOURCE_COMPARISON.md` 负责维护公开方案的结构级审计、可复现来源、与本地架构的差距，以及代码卫生候选项。它不授权生产参数、提交或删除历史实验资产；任何策略变更仍须经过 `RESEARCH.md` 的研究卡和既有门禁。更新触发条件是新增可复现公开实现、确认本地模块边界漂移，或完成一次卫生清理。完成对应移植/清理并记录证据后，相关条目转为历史记录，不另建日期型文档。
 
-机器可读家族指纹在 `replay_catalog/references/oss-families.json`（`kind=oss_family_fingerprint`）。`family_id` 只来自可执行键（磁带规范化哈希、切点、第一笔 `BUY_LAND`、开局雇工/牲口/种子）；同一磁带加后处理只加 `overlay` 标签，不另开家族。作者名和 notebook 标题不是键。原始 notebook 字节若存在则留在 gitignored `.research/open_source/`，由 `tools/audit_open_source.py` 登记。本 checkout 可以没有该目录。
+机器可读家族指纹在 `replay_catalog/references/oss-families.json`（`kind=oss_family_fingerprint`）。`family_id` 只来自可执行键（磁带规范化哈希、切点、第一笔 `BUY_LAND`、开局雇工/牲口/种子）；同一磁带加后处理只加 `overlay` 标签，不另开家族。`overlay` 可以是 `repair` / `economic` / `terminal_search` / `livestock` / `packaging` / `clone`，同磁带不是同策略。作者名和 notebook 标题不是键。13 盘、前两家商店@144 / 终局 plan 2@648 的 `tape-shoprouter-first2shops144-plan648-13` 与 4 盘 `tape-shopforge-yarn144-egg648` 分开：开局和买地可以相同，甚至共享一条磁带哈希，只要盘数或切点特征不同就不得并家。追加成员不得改已有 `family_id` 或已钉死的 `tape_sha256`。原始 notebook 字节若存在则留在 gitignored `.research/open_source/`，由 `tools/audit_open_source.py` 登记。本 checkout 可以没有该目录。
 
 线上走路/买地推测只写入带日期的 `replay_catalog/references/top-tape-census-<UTC-date>.json`（`kind=public_tape_census`），按 `submission_id` + `captured_at` 钉死，不写入 `RESEARCH.md` 现榜表，也不另建开源档案文档。匹配某 `family_id` 不等于打赢该族线上策略，不授权拼接或上传。时效窗口见 `docs/REPLAY_GOVERNANCE.md`。
 

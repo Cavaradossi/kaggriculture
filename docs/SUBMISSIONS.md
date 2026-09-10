@@ -69,7 +69,7 @@ Artifact ID / submission IDs / source commit
 - **Submissions/source**：`56146840`；tag `sub/2026-09-10-oss-0909-isolated-56146840`；源 `add829c`；包 `dist/sub-oss-0909-isolated-56146840.tar.gz` / `sub.tar.gz`。
 - **唯一策略变化**：隔离整包采用 `yhay81/shop-router-0909`（Apache 2.0）加上既有 ONLINE PASS 外壳。不合并 seven-turn / aurax7 / 0908，不调开局买麦，不是跨家族选择器。
 - **本地证据**：`OSS-0909-ISOLATED-ADOPT-001`，seeds `4412–4603` vs 冻结买 30 King。holdout H2H `STRICTLY_BETTER` 60W/2D/2L Wilson `[0.871, 0.984]`；vs Tschinkel `INCONCLUSIVE`（`not_WORSE` 过）；vs aurax7 `STRICTLY_BETTER`；0 crash。seed 0 vs PASS 奖励 **195736.0**，`g0_pass_digest` `f86af8b5…`。`submission_guard` `allowed: true new challenger`。
-- **线上证据与观察窗口**：上传 `2026-09-10 15:07:24` UTC（北京 23:07）。CLI 当时 PENDING，尚无 publicScore。满 2h 最早 `2026-09-10T17:07:24Z`（北京 09-11 01:07）。首场公开败局锁定该分实际上限；禁止按分钟轮换。
+- **线上证据与观察窗口**：上传 `2026-09-10 15:07:24` UTC（北京 23:07）。CLI 当时 PENDING，尚无 publicScore。满 2h 最早 `2026-09-10T17:07:24Z`（北京 09-11 01:07）。禁止按分钟轮换。单场公开败局不锁定上限（见 `56114304` 对 Kobe BRYANT 后回升）。
 - **已知风险或反证**：人授权挤掉 King restore `56114315`。latest-two 现为 0909 + 买 16 / 留 0 `56120209`，没有冻结 King 安全槽。公开 BT 尚未收敛，本地 H2H 不是线上分数证明。
 - **结论与适用边界**：`WAITING`。生产源码已是该包；线上评价未满窗。
 
@@ -78,8 +78,8 @@ Artifact ID / submission IDs / source commit
 - **Submissions/source**：`56114304`；夹具 `tests/fixtures/opponents/q32-buy32-hold5`。无 `sub/` tag。
 - **唯一策略变化**：King 家族开局买 32 / 留 5（Q=32）。不是根 `main.py` 买 30。
 - **本地证据**：对手台 G0 与 buy-30 King 不同 digest；seed 0 vs PASS 奖励 149105.0。未跑本卡 Wilson。
-- **线上证据与观察窗口**：CLI `captured_at` **2026-09-10T03:43:09Z** publicScore **1962.5**（已挤出 latest-two，冻结）。操作者观察：该包是 King 家族线上峰值。不得与活跃分排序。
-- **已知风险或反证**：缺公开 catalog 复盘。不得把 WorkBuddy 买 6 分层写成已审计 catalog。不授权灌回生产或再传。
+- **线上证据与观察窗口**：CLI `captured_at` **2026-09-10T03:43:09Z** publicScore **1962.5**（已挤出 latest-two，冻结）。操作者观察：该包是 King 家族线上峰值；早期输给 Kobe BRYANT 后靠后续胜局把分拉回。不得与活跃分排序。
+- **已知风险或反证**：缺公开 catalog 复盘。不得把 WorkBuddy 买 6 分层写成已审计 catalog。不授权灌回生产或再传。单场公开败局不锁定 publicScore。
 - **结论与适用边界**：`PARTIAL_REVIEW`。研究参考 Q=32；生产对照仍是买 30 源码。
 
 ### ART-PUBLIC-KING-V4E-RC4 restore `56114315`
@@ -206,7 +206,7 @@ Artifact ID / submission IDs / source commit
 
 ## 4. 维护规则
 
-- 实际上传后立即增加台账行；未收敛时写 `WAITING`，收敛复核后只更新该行和对应 artifact review。CLI `date` 是 UTC：换算北京时间须 +8，禁止把无后缀时刻当本地时间。墙钟至少等 2 小时并攒够对局；提交后若已出现公开败局，将该 publicScore 视为实际上限已锁定，仍须看 W/L，不得按分钟分轮换。
+- 实际上传后立即增加台账行；未收敛时写 `WAITING`，收敛复核后只更新该行和对应 artifact review。CLI `date` 是 UTC：换算北京时间须 +8，禁止把无后缀时刻当本地时间。墙钟至少等 2 小时并攒够对局，仍须看 W/L，不得按分钟分轮换。单场公开败局不锁定 publicScore；后续胜局仍可把 BT 拉回（操作者观察：`56114304` 对 Kobe BRYANT）。早期冲高也不授权再传。
 - 重提不创建虚假的新策略结论。逐字节相同写 `exact resubmit`；同策略重新打包写 `same-strategy rebuild`。
 - artifact review 只引用已审计 replay、catalog、结果 JSON 和带时间范围的线上观察。缺证据写 `LEGACY_NO_REVIEW`。
 - 候选研究、预注册和失败过程属于 `RESEARCH.md`/`EXPERIMENT_HISTORY.md`，不进入本文件。

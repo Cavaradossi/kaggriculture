@@ -81,10 +81,10 @@ seed 0 vs PASS 上 G0 与 Tschinkel 相同的货架行（`oss-farming-score` / `
 
 | 维度 | 公开方案常见做法 | 本地现状 | 建议 |
 |---|---|---|---|
-| 宏观决策 | 分段 tape/路线选择 | 生产 King：72 步块 + 市场近邻；legacy Hungarian 仍是 `planner_day` 多层条件 | 下一张行为卡从 opponent shelf 扫 G0 不同的对手，对照买 30 |
+| 宏观决策 | 分段 tape/路线选择 | 生产 shop-router-0909：前两家商店选盘 + 719 步磁带；King 72 步块是冻结对照 | 开源磁带与 overlay 只当假设；自研盘的考官是 Tschinkel 和商店磁带，打赢 King 不够 |
 | 现金流 | segment budget guard | ledger 有推导，King 热路径不读 ledger 文件 | 复用 ledger 建立只读 feasibility guard 仍是 legacy/研究层 |
 | 销售时机 | 训练/规则预测卖出窗口 | King 市场近邻；Hungarian 市场层多为 OFF | 先做 open-loop measurement，禁止直接以 replay 相关性宣称胜率 |
-| 执行与移动 | 固定动作或 BFS/Hungarian | 生产是 King tape；Hungarian + safety 是 legacy | 不得把 Hungarian 测试冒充生产 canary |
+| 执行与移动 | 固定动作或 BFS/Hungarian | 生产是 shop-router-0909 磁带加修补；Hungarian + safety 是 legacy | 不得把 Hungarian 测试冒充生产 canary |
 | 评估 | 大量 paired games | 逐局 W/D/L + seed 聚类 Wilson；历史 verdict 按当时口径 | 保留 fail-closed 审计和最新两版治理 |
 
 ## 代码卫生边界
@@ -95,7 +95,7 @@ seed 0 vs PASS 上 G0 与 Tschinkel 相同的货架行（`oss-farming-score` / `
 
 ## 下一步研究接口
 
-下一张研究卡应围绕“日级 intent + 可行性 guard + 销售时机观测”定义输入、输出、预算和 disjoint seeds。它通过 `planner_day` 产生意图，由现有 `scheduler_turn`、`market_planner` 和 `safety_layer` 执行；在获得 paired gate 前不得开启生产 flag 或上传。
+当前主方向是自研离线动作表（`CARD-OFFLINE-TAPE-FACTORY`，`DRAFT`），不是再给 Hungarian 加日级 intent。公开 notebook 共用 13 盘库，但同盘库不是同策略：有的只有查表加修补，有的在热路径上另开经济 overlay 或终局搜索。没有找到能重建整季盘库的完整搜索流程。下文热门本是假设来源，不授权拷贝或上传。
 
 ### 2026-09-09 公开 notebook 快照指针
 
@@ -111,3 +111,110 @@ Adaptive Farm）与分析本不是 IsolatedFileAgent。许可证仍为 `UNVERIFI
 家族指纹在 `replay_catalog/references/oss-families.json`（`kind=oss_family_fingerprint`）。
 本地提取物不是 Git 资产；不得把其他 worktree 路径写进契约。
 G0 与 Tschinkel 相同的行不得当独立族外对照。
+
+### 2026-09-10 热门本静态审计（追加，不覆盖上文）
+
+拉取命令 `kaggle kernels pull <owner>/<slug> -p .research/open_source/pulls_20260910T153000Z/<owner>__<slug> -m`，`captured_at` **2026-09-10T15:30:00Z**。清单 `kaggle kernels list --competition kaggriculture --sort-by dateRun --page-size 50` 写入 ignored `.research/open_source/kernel_list_20260910.csv`（不是全库）。页面许可证当场核验；kernel-metadata.json 没有 `license_name` 字段。未执行第三方 notebook 单元。禁止把 notebook Best Score 写成当前线上实力。
+
+人点名的四份：
+
+| 来源 | 页面许可证（检查时刻） | 可执行物（2026-09-11 源码核验） | 与生产 0909 |
+|---|---|---|---|
+| `leoprovorov/kaggricult-man-reverse-engineering-top-agents` | Apache 2.0（2026-09-10T15:40Z）；Best Score **2605.5** V1 | 冻结 Seven-Turn 底盘；最终入口 `sale_mode="adaptive_lead_two"` **且** `crop_guard=True`（低价暂缓销售、有限草莓换番茄）。分析图不是提交热路径 | 同 13 盘叙事，不是 0909 逐字节。页面 Apache 仍须正式许可证审查才可隔离拷贝 |
+| `guruprasaathas111/kaggriculture-structured-economic-policy-v2` | Apache 2.0（约 15:45Z）；Public **1383.3**，Best **2712.8** V3 | **不是无损包装。** 文件头仍写 prvsiyan lossless，热路径在 0909 磁带之上启用补饲料、劳动调度、番茄投资、牛羊替换。长文公式仍不是可执行策略 | 货架仍把该 slug 标成 0909 别名，该别名过时。禁止当 0909 马甲对照 |
+| `tetsutani/market-smart-farming-kaggriculture` | Apache 2.0（约 15:38Z）；Best Score **2698.4** V6 | 同一 13 盘库 **加上在线终局搜索**：步 712 规划剩余 7 步，候选模拟上限 256；基线模拟另计。上限不是已证明的 1s 预算 | 货架 `oss-tetsutani-market-smart` 已有 2026-09-09 提取物。磁带文件哈希 `17d503f2…` 与 Reyhan 解开后的 `actions.json` 相同 |
+| `reyhanksatria/kaggriculture-dynamic-route-agent` | Apache 2.0（约 15:46Z）；Public/Best **2501.3** V2 | Base85 解开后 13×719 磁带；`json.loads` 与生产 0909 `actions.json` 相等；`main.py` 另有除草顺延、提前卖、仓容阀 | 同盘库的薄修补。这是四份里最接近「查表加胶水」的 |
+
+`leoprovorov` 附图（Field Worlds，自称 2026-09-10 研究服务器截图，不是合成数）：日 6 前两家商店有 **64** 种有序对。生产 `SHOP_PLANS` 配置了 **15** 个含纱店的有序组合，其余 **49** 个无纱组合共用默认 plan 0。默认路线是刻意的经济安排，不等于缺失路线。「只覆盖 14 个世界」不准确。作者 98 局样本只覆盖 54/64 世界。该图的「平局率 0%」是跨许多无关队伍对局的波动描述，不是我们的 Wilson。Field Ledger 明写预计价值用收获时的**实际未来价格**，「自由现金」扣除完整回放里后来发生的支出：只适合事后找问题，不能当当时可用的预测特征。商店世界也不是与谁参赛无关，见下节引擎 RNG。
+
+同次 `dateRun` 前 50 里其余 46 份已于 `captured_at` **2026-09-10T15:55:14Z–15:59:38Z** 拉进 ignored `.research/open_source/pulls_20260910T160000Z/`（`kaggle kernels pull -m`，代理 `127.0.0.1:7897`）。45 份成功；`ahmedberatozer/notebook22beb6025a` 返回 API 403，未审。未执行第三方单元。静态提取在 `.research/open_source/extracted_hot_20260910_remaining/`。13 盘家族行已追加到 `replay_catalog/references/oss-families.json`，不改 `tape-shopforge-yarn144-egg648`。
+
+#### Daily Replays 方法（不是策略家族）
+
+`georgymamarin/kaggriculture-daily-replays-the-live-meta-report`（notebook sha256 `e2016c38f97a…`）是挂在 `kaggriculture-episodes` 数据集上的定时报告。本地 `kernels pull` 没有带运行输出，所以不能引用它正文里的现算数字；能用的是方法。
+
+- 指纹来自 `episode_features.csv`：`peak_crew`、`total_hires`、`first_land_day`、作物计数。作者自己把 `elbow_day` 从相关图里拿掉：它和终局现金相关约 0.8，但是用终局现金定义的（跨过自身终值 1/10 的那一天），是算术不是策略。
+- 劳动力与终局现金的 Spearman 最强；`first_land_day` 接近 0。买地日不是可直接当旋钮的相关项。
+- 同一局里两家现金相关 +0.73（共享市场/天气）；跨局比绝对现金脏，局内分差更干净。这和我们对局现金 W/D/L 一致。
+- 连续对局串相关（匹配链），把 Wilson 当成「n 局独立」会过窄。环境杂草骰子只移动几百现金（destbreso ablation），同 bot 跨局价差是数万，主要是对手不是骰子。
+- 血缘用前缀 `stream_hN`，不是 `stream_h719`。满盘哈希标识的是那一局，不是那个 agent。turn 48 前几乎没有可观测差异，所以开局前两天一致不是抄袭证据。
+- 爬取不是普查；指纹默认每份提交只看最好一局；H2H 格子常常只有几局。验证自对弈必须滤掉。
+
+这些支持现有门禁（局内现金、seed 聚类、前缀身份），不授权抄它的现算排行。
+
+#### Colosseum 测试框（不是 file agent）
+
+`nathanjacob/colosseum-876-2600-agent-testing-framework`（sha256 `9b55a4ba6703…`）。可执行洞察几乎全在包装：他的 agent 要 `actions.json`（13 盘），`tar czf submission.tar.gz main.py` 漏了侧车，每局崩溃，公开分 876。0909 包必须继续带 `actions.json` + `LICENSE.txt`，提交前 `tar tzf` 不够，还要解到临时目录再跑。
+
+框架本身是 round-robin + 换座位 + Wilson。比我们松：`except: continue` 会把崩溃局丢掉；没有 seed 聚类；约 2 秒/局的自称墙钟不能代替我们的实测。他画的 H2H 有非传递：D 对所有更弱对手 100%，对 B 只有 14%。「对一个对手 100%」没有意义。样本表：真胜率 60% 时 20 局 95% CI 约 39–78%，50 局才到 46–72%。这支持「不要用小样本轮换」，不授权换成他的 runner。
+
+#### destbreso x-ray（点名集外，但同页）
+
+2026-09-10 拉取 sha256 `846156b91b90…`，与 2026-09-06 本地登记 `fcab9f5bf5…` 不同，本已更新。WORLD 定义为步 72 与 144 揭示的前两家商店有序对（64 个世界）；第三家是未决问题。全局看起来很自适应、同一世界内几乎不变 = 商店路由器；同一世界内计划通道也分叉 = 活策略。PLAN 一致 / WHOLE 一致区分底盘与卖单 overlay。这和 13 盘家族切点、leoprovorov 的 64 世界图是同一张地图。
+
+先前点到、当时未拉的 6 份现已哈希：Two Coins 是 Moon/0909 的日 12 / 步 288 起 `sale_horizon=2` overlay（`actions.json` 文件 `17d503f2…`）；Soil Remembers Rain 是可加载畜牧 overlay（09-09 空提取作废）；crystalbaby 与 tetsutani 同标题、同 27 格、同磁带文件，notebook 字节不同——若 tetsutani 热路径含终局搜索，克隆本默认同样对待，直至另证；Melon Baseline v4 是启发式 `submission.py`，不是 13 盘；Daily Replays 与 Colosseum 见上。
+
+#### 其余 dateRun-50（点名 4 + 上面 6 份之外还有 40 份）
+
+| 来源 | 角色 | 身份 |
+|---|---|---|
+| `prvsiyan/kaggriculture-frontier-the-moon-counts-melons` | 0909 单文件包装实验室 | 13 盘家族 `packaging`；货架已有 09-09 行 |
+| `destbreso/x-ray-your-agent` | 分析 | 见上；不当 `family_id` 成员 |
+| `destbreso/can-i-clone-you-from-your-dna` | 分析 | DNA/前缀；不当成员 |
+| `ashok205/top10-replay-dataset-archive` | 数据集维护 | 不当成员 |
+| `yhay81/when-do-daily-top-episodes-see-your-agent` | 分析 | 匹配时滞 |
+| `busyaprime/what-actually-wins-on-the-kaggriculture-ladder` | 分析 | 回放读榜 |
+| `busyaprime/kaggriculture-five-days-of-the-ladder` | 叙事/观察 | 未当家族键 |
+| `dariushafshar/18-144-episodes-local-win-rate-ranks-backwards` | 评测 | 本地池胜率与公开分可以反向，这点仍有用。**统计代码不能照搬**：同一种子的双座位被当成独立样本；现金平局记成非胜、与输同值。「参数不可达」若只比终局余额，证据不足 |
+| `dariushafshar/same-file-9-days-apart-1839-vs-1238` | 评测 | 同文件隔 9 天分数变 |
+| `dariushafshar/rating-decay-near-the-medal-line-80-pts-day` | 评测 | 奖牌线附近衰减 |
+| `zhincez/replaying-someone-elses-tape-gets-you-88-percent` | 分析 | **站不住。** 把两份回放的现金恢复比例直接乘公开评级，既无转换模型也无胜负分布。不能当作复制策略的普遍上限，更不能关闭自研动作表 |
+| `zhincez/ten-ppo-runs-one-fake-win-zero-real-ones` | 分析 | PPO 失败叙事 |
+| `zhincez/the-market-half-is-worth-zero-on-its-own` | 分析 | 市场半边单独为 0 |
+| `rogerrogerroger3r/the-best-player-s-tape-is-not-the-best-tape` | 分析 | 只证明**特定移植实验**：同一 C++ 执行器、单一基准下 16 条高分带 14/16 为负。不能单独归因「原作者更动态」；执行器不兼容、起始状态和样本选择都未排除。不关闭自研盘方向 |
+| `rogerrogerroger3r/test-a-public-agent-before-you-spend-a-slot` | 评测短文 | 槽位前试公开包 |
+| `starkhushi/kaggriculture-6-engine-traps-each-one-measured` | 引擎陷阱 | 不当成员 |
+| `az05192000gmailcom/kaggriculture-from-orders-to-actual-trades` | 订单≠成交 | 映射 ledger |
+| `adilshamim8/kaggriculture-101` | 教程 | 不当成员 |
+| `yhay81/shop-router-0909` | 生产底盘 | 本次拉取 notebook 哈希与许可证审查相同 `a36029e34448…` |
+| `yhay81/shop-router-0908` / `navazshfathi/shop-router-0908` / `nusrati/2715-6` | 0908 马甲 | 货架 0908 行；不是 13 盘家族 |
+| `aurax7/kaggriculture-reactive-router` | 4 盘 shopforge overlay | 已在 `tape-shopforge-yarn144-egg648` |
+| `aurax7/kaggriculture-shop-router-reactive-v2` | 0909 马甲 | 货架 0909 `aliases` |
+| `dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800` | 13 盘 + 终局 7 步搜索 | 已入 13 盘家族 `terminal_search` |
+| `flexonafft/kaggriculture-most-powerfull-route` | seven-turn 马甲 | 货架 alias |
+| `ahmedberatozer/notebookfea7d71a35` / `notebook07b5f4563e` / `notebook5d4a0f4e5c` | v27 / v25 / v31 | 货架 Ahmed 行；v31 标题含生产优先，未并进 13 盘 |
+| `ahmedberatozer/notebook22beb6025a` | 拉失败 | 403 Forbidden |
+| `evgendvorkin/kaggriculture` | 近克隆 v27 | 货架 alias |
+| `mzcao7/kaggriculture-forkable-baseline-paired-tests` | 可叉基线 | 货架已有 |
+| `tokenjunkielabs/tokenjunkielabs-farm-manager` | TITAN 包装 | 2 格，未当新家族 |
+| `dmitriigluzdov/kaggriculture-cow-placement-historical-lb-2531` | 历史 overlay | 09-09 `not_loadable` |
+| `dmitriigluzdov/kaggriculture-what-we-learned` / `kc-last-mile-harvest-planner-historical-lb-2409` | Gluzdov 实验叙事 | 未并家 |
+| `ayeshasummaiyya/fields-of-fortune-strategic-farming-agent` | 自写 agent | 未并家 |
+| `nagatakengo/kaggriculture` | V6.1 `%%writefile main.py` | 未并家 |
+| `salemali7/kaggriculture-2900` | HarvestForge-X | 从三条公开轨迹多数表决；目标 8 牛 4 羊，与 0909 开局不同；本地自称 60/60，未当机制证明、未并进 13 盘 |
+| `muelsyse111/kaggriculture-exp20260908-01-funding-audit` | 已拒绝的资金触发实验 | 不当生产 |
+
+页面 Apache 2.0 不等于已经通过本仓库的隔离拷贝审查。0909 的 `PASS_FOR_ISOLATED_COPY` 不覆盖 seven-turn、tetsutani 终局搜索、Reyhan overlay、Two Coins、Soil 畜牧层、Economic Policy 经济 overlay。开源 `actions.json` 仍不得当训练集。
+
+#### 身份哈希摘要（本批）
+
+| 键 | 值 |
+|---|---|
+| 0909 13 条规范化磁带 | `oss-families.json` `tape-shoprouter-first2shops144-plan648-13` |
+| 与 4 盘 shopforge 共享的那一条 | `291af96e4f62…`（不并家） |
+| Two Coins / tetsutani / crystalbaby `actions.json` 文件 | `17d503f2fd20d59f…` |
+| 生产夹具 `actions.json` 文件 | `978925b8f2e14963…`（`json.loads` 仍可相等） |
+| x-ray 相对 2026-09-06 | `fcab9f5bf5…` → `846156b91b90…` |
+
+#### 2026-09-11 源码核验（追加，不覆盖拉取 provenance）
+
+核验对象是 2026-09-10T15:30Z 的四份点名本，以及 15:55–15:59Z 其余热门本。静态源码与附图已核验；作者内嵌实验数字未独立复跑；动画因 notebook 无运行输出未验证。
+
+**同盘库不能推出同策略。** 四份 `actions.json` 内容相同，但 Economic Policy v2 热路径是经济 overlay，Market-Smart / Seven-Turn 有在线终局搜索，Dynamic Route 才是薄修补。没有公开的整季盘库搜索流程。次数上限（256）不等于已证明符合 1 秒预算。
+
+**Economic Policy 作者记录（未复跑）** 比标题有用。同次采集 `late_summary.json` 的 fresh **72** 局：新旧都是 **60 胜 12 负、零胜负翻转**，平均现金差改善约 **921**。发现样本有改善，但 fresh 提醒：赚得更多尚未转化成更多胜利。采用仍看逐局胜负及其跨对手稳定性。
+
+**引擎：同种子不保证同商店。** pin `kaggle-environments==1.32.7` 的 `_end_of_day` 先对两边空地 `_spawn_weeds`（每个 `None` 格消耗一次 `rng.random()`），再用**同一随机流**抽商店。策略改变空地数量，可能改变后续商店。配对种子仍有价值，分析必须记录实际 `town.unlocked_shops`，不能默认两名选手经历同一商店世界。Field Worlds「商店与谁参赛无关」不成立。
+
+自研方向因此具体化为：从明确的失败机制出发，离线生成自己的经济计划和可执行日程（资金、库存、单位位置、雇工、未完成任务都要接得上），再用独立对手检验新增胜利。现金、空闲劳动、损耗用于诊断；是否采用仍由真实逐局 W/D/L 决定。新增路线应回答「哪类公开条件下现有经济安排反复造成可挽回的失败」，而不是把 49 个默认世界都补成新表。磁带 OOD 分层在 `tools/tape_ood.py`：执行错位、实际商店世界、考官标签分开记；plan 0 不是 unknown；族谱不做覆盖率。`CARD-OFFLINE-TAPE-FACTORY` 仍为 `DRAFT`。开源磁带仍不得当训练集。
+

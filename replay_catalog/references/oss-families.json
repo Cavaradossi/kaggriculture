@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "oss_family_fingerprint",
-  "captured_at": "2026-09-09T07:17:36+00:00",
-  "source": "python tools/audit_open_source.py --local --source flexonafft/kaggriculture-farm-signal-engine --source aurax7/kaggriculture-reactive-router; static decode of writefile/actions.json (cells not executed)",
+  "captured_at": "2026-09-10T17:30:00+00:00",
+  "source": "2026-09-09T07:17:36Z python tools/audit_open_source.py --local --source flexonafft/kaggriculture-farm-signal-engine --source aurax7/kaggriculture-reactive-router; static decode of writefile/actions.json (cells not executed). 2026-09-10T16:05:00Z append tape-shoprouter-first2shops144-plan648-13 from tests/fixtures/opponents/oss-shop-router-0909/actions.json canonical per-tape sha256 plus pulls_20260910T153000Z notebook bytes (cells not executed). 2026-09-10T17:30:00Z overlay reclass from static review of .research/notebook_review_20260911 (cells not executed): Guru economic; tetsutani terminal_search; named yarn-in-first-two pairs 15.",
   "engine_pin": "kaggle-environments==1.32.7",
-  "note": "family_id is an executable fingerprint, not an author or notebook title. Same tapes plus overlay stay one family. Match is not a live-policy identity and does not authorize splice or upload.",
+  "note": "family_id is an executable fingerprint, not an author or notebook title. Same tapes plus overlay stay one family. Overlay is not a live-policy identity and does not authorize splice or upload. Do not merge the 13-tape first-two-shops family into tape-shopforge-yarn144-egg648: they share opening, BUY_LAND, and one tape hash, but n_tapes and switch features differ.",
   "families": [
     {
       "family_id": "tape-shopforge-yarn144-egg648",
@@ -46,6 +46,120 @@
           "license_status": "UNVERIFIED; no production copying authorized"
         }
       ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "switches": [
+        {"step": 144, "feature": "first_two_shops"},
+        {"step": 648, "feature": "terminal_plan_2"}
+      ],
+      "land2": {"day": 6, "hour": 6, "step": 150},
+      "land3": {"day": 11, "hour": 1, "step": 265},
+      "opening": {
+        "step1_hires": 5,
+        "animals": [["COW", 2], ["SHEEP", 2]],
+        "first_seed_sku": "MELON"
+      },
+      "n_tapes": 13,
+      "named_shop_pairs": 15,
+      "unnamed_pairs_share_plan": 0,
+      "named_pair_feature": "yarn_in_first_two_shops",
+      "tape_len": 719,
+      "tape_sha256": [
+        "d529e0ef2ce561ad3d776d3da551c58df0451bcc66e0f3053fb13c213ae78e55",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "bb4cb7b61a4f51b98f72564106babe543f908a72b10443c28f8a1f23eb78d063",
+        "65c4c525118a2a5336f3e99e12db6c0d0654abf29f101b215ab36dbbd6ad1c57",
+        "2c4391c9a5a63369cb9825ef527c992c9d270894ed0538f01e1ebf0ee996a278",
+        "9417a741510ef0d4c2c0a806e335a8d09dd56f8fe134ea627cc73125e593104a",
+        "b3847705aef078484b1fc1b0c6ad1d1b428141f58d8979405d92e8fc3f3e1b67",
+        "93816db80bf25ba33cbdd58b78983b6c4ff35ed347938c366fb65eb86e67bbb1",
+        "426efecc46a06e01a9f9a04456f145429fd65aabc881672e7fffa14d8a50392c",
+        "03a5329f3158b9e7a322a475a757f39bdbe4d286f0f891bec9c38821f16e8f31",
+        "9dc1ecc26dc50bc3b958cfa5589536b8d155d39e1556b90362d7d7c2862eb5b6",
+        "cbb4b64fb7e76eb27102b77c6208706f8316bf7bcdc05a2cd81407a21ff829cc",
+        "985c89d5f1eda67c729991424409bc9c522b44304b385abf6aef365db6a1f9e1"
+      ],
+      "shared_tape_sha256_with": {
+        "family_id": "tape-shopforge-yarn144-egg648",
+        "sha256": "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "note": "One shared tape does not merge families."
+      },
+      "members": [
+        {
+          "source": "yhay81/shop-router-0909",
+          "notebook_sha256": "a36029e34448e823b6b11990ad06a86e255da6b629cbfb30035b542422592dd4",
+          "overlay": "repair",
+          "overlay_detail": "weed_defer same-day, sell_lead 1, terminal liquidate; published production chassis",
+          "captured_at": "2026-09-10T11:42:00+00:00",
+          "license_status": "apache-2.0 PASS_FOR_ISOLATED_COPY LICENSE-OSS-SHOP-ROUTER-0909-001; overlays of this family are not covered"
+        },
+        {
+          "source": "guruprasaathas111/kaggriculture-structured-economic-policy-v2",
+          "notebook_sha256": "cfc9438284ab7bc1f86e9b4170fe04bd50c1aacf29fb71955672982b468c160e",
+          "overlay": "economic",
+          "overlay_detail": "header still says prvsiyan lossless pack; hot path enables feed top-up, labor scheduling, tomato investment, cattle/sheep replacement on the 0909 tapes. Not a 0909 alias.",
+          "captured_at": "2026-09-10T15:30:00+00:00",
+          "license_status": "UNVERIFIED; page Apache 2.0 is not PASS_FOR_ISOLATED_COPY"
+        },
+        {
+          "source": "reyhanksatria/kaggriculture-dynamic-route-agent",
+          "notebook_sha256": "e979309f73955cc3eee86c866bccc99cbf7f3c4c5bc0874fb5966e9b4cb1c713",
+          "overlay": "repair",
+          "overlay_detail": "json.loads(actions.json) equals production 0909 tapes; main.py adds weed_defer, sell_lead, room_guard",
+          "captured_at": "2026-09-10T15:30:00+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "tetsutani/market-smart-farming-kaggriculture",
+          "notebook_sha256": "ad23b99c717d212c0a57be39219c0bbdd832f85b8c6f0c5a364cbb28fa0ff926",
+          "overlay": "terminal_search",
+          "overlay_detail": "same 13-tape library; day-close capacity valve; at step 712 plans remaining seven steps with at most 256 candidate simulations (baseline sim extra). Cap is not a proven 1s budget.",
+          "captured_at": "2026-09-10T15:30:00+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+          "notebook_sha256": "fa8ea18646dfb82668dce461db51b9f37cca50d4c267b29eb8ba7f5c10874fcb",
+          "overlay": "repair",
+          "overlay_detail": "parent Moon v37 / 0909 13 tapes; actions.json file sha256 17d503f2; sale_horizon 2 from day 12 step 288 with reservation so stock is not sold twice",
+          "captured_at": "2026-09-10T15:55:25+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "crystalbaby/market-smart-farming-kaggriculture",
+          "notebook_sha256": "98a581baad7c2c173e565c62a90488cba793d8c75e9dd50e774c4073cd690986",
+          "overlay": "clone",
+          "overlay_detail": "same 27-cell Market-Smart heading and actions.json file sha256 17d503f2 as tetsutani; notebook bytes differ. Treat as possibly the same terminal_search hot path until independently decoded.",
+          "captured_at": "2026-09-10T15:55:38+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "prvsiyan/kaggriculture-frontier-the-moon-counts-melons",
+          "notebook_sha256": "7c2b9d2d5f805dc84d868636efe52b83b1bea6bbf9c1deb60ff9fe7518cf03b2",
+          "overlay": "packaging",
+          "overlay_detail": "lossless single-file pack of yhay81 0909; source claims routing/repair/liquidation unchanged; tapes not independently rehashed this pass",
+          "captured_at": "2026-09-10T15:55:38+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "prvsiyan/kaggriculture-frontier-the-soil-remembers-rain",
+          "notebook_sha256": "266eae20c3b47272e1b8d2564a25a2815d58ae3ad5af56e590a0886dc73c3200",
+          "overlay": "livestock",
+          "overlay_detail": "Moon pack plus cattle switch steps 216-227 and day-12 financed sheep; 09-09 shelf extract was empty/not_loadable; this slug is a later loadable lab; tapes claimed 0909, not independently rehashed this pass",
+          "captured_at": "2026-09-10T15:55:38+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+          "notebook_sha256": "e2dcbae10e4af1d4996c0d913a67966bf986a62b1596de2c8f02751386e4eaa2",
+          "overlay": "terminal_search",
+          "overlay_detail": "shelf extra actions.json sha256 17d503f2; router_parent.py matched 0909 main.py; seven-turn terminal overlay",
+          "captured_at": "2026-09-10T15:55:38+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        }
+      ],
+      "note": "Production 0909 chassis. Whole-file actions.json hashes may differ by serialization (978925b8 vs 17d503f2) while json.loads equality holds. Same tapes are not the same live policy: overlays include repair, economic, terminal_search, livestock, packaging, clone. SHOP_PLANS names 15 yarn-in-first-two ordered pairs; the other 49 share plan 0. leoprovorov Seven-Turn plus adaptive_lead_two and crop_guard is the same routing story but not a member until its written actions.json is hashed. destbreso x-ray independently defines a WORLD as the ordered first two shops at steps 72 and 144 (64 worlds). Do not copy overlays into production from this row."
     },
     {
       "family_id": "tape-tschinkel-226-360-433",

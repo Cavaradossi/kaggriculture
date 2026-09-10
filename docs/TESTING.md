@@ -98,7 +98,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 | `INV-009` | provisional/unresolved/哈希不匹配的数据不能进入正式 quota；CAP 通过后仍须重建账本行。 | 【证据: implemented `tests/t3_consumption/test_consumption.py::test_inv009_hash_mismatch_rejects_ledger_values` + `test_cap005_*`（hash mismatch 不可进入 quota；能力重建仍受 pin 约束）】 |
 | `INV-010` | 终局价值只计剩余回合内可完成 `HARVEST→背包→shed→SELL` 的数量。 | 【证据: implemented `src/agent/scheduler_turn.py::_terminal_action` + `tests/t4_e2e/test_terminal.py` END-001/006 cases】 |
 | `INV-011` | 任意市场前缀模拟与 pin 后官方 environment在 money/inventory/price/shed 上一致。 | 【证据: implemented `tests/t2_ledger/test_official_differential.py`（9 产品曲线、BUY/SELL 方向）+ `test_timeline.py`（买后报价、town 顺序、双方同价锁步）】 |
-| `INV-012` | 固定 seed、构建和玩家编号时输出可复现；交换玩家编号不产生 schema/Error 差异。 | 【证据: source:kaggriculture.py:847-849,865-868（同 seed 稳定 RNG 可复现）+ design】 |
+| `INV-012` | 固定 seed、构建和玩家编号时输出可复现；交换玩家编号不产生 schema/Error 差异。 | 【证据: source:kaggriculture.py:869-891（同 seed **且空地轨迹相同**时可复现；杂草与商店共用日终 RNG）+ design】 |
 | `INV-013` | 普通回合不得触发全量日级规划；超时/预算不足时只降级复杂度，不移除 safety。 | 【证据: implemented 前半句 `tests/t6_stress/test_perf.py::test_perf002_normal_turns_do_not_recompute_the_grid`（`param_grid` 每局重建计数 = 1）；后半句 `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`（剥离前缀 + safety 恒开 + 同一候选 normal-vs-bypass 的完整 action trace/reward/final-state 差分，避免把 degrade 正确性与策略收益指纹混为一谈）】 |
 | `INV-014` | 非有限数、负数量、越界索引和未知枚举不得进入最终 action。 | 【证据: implemented `tests/t0_contract/test_schema.py::test_inv001_rejects_non_finite_counts_without_raising` + `test_inv014_*`，含 op-specific item enum 清洗】 |
 | `INV-015` | 任意完整 episode 最终状态不是 `ERROR`/`INVALID`，且无未记录 fallback 风暴。 | 【证据: implemented `tests/t4_e2e/test_e2e.py::test_e2e_full_run`（720 turn DONE/DONE、非 false-green）+ `tests/t6_stress/test_degrade.py::test_degrade_is_inert_on_a_healthy_episode`（健康 episode degrade snapshot 无 stripped/floor/peak）+ `test_perf004_episode_survives_a_slow_planner_without_error` / `test_perf004_a_raising_planner_still_yields_a_valid_action_online`（慢/异常 planner 仍 DONE 或 ONLINE PASS fallback）】 |
@@ -107,6 +107,8 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 
 | ID | Corner case | Oracle | 证据 |
 |---|---|---|---|
+| `TAPE-OOD-001` | 64 个前两家有序对；未知店名；NORTH 未位移 | 15 含纱点名、49 为 in-support plan 0；未知店名才是 shop-key OOD；位移失败记 execution_noop。plan 0 不得标 unknown。 | 【证据: implemented `tests/t0_contract/test_tape_ood_strata.py` + `tools/tape_ood.py`。生产 `SHOP_PLANS.get(..., 0)` 不变】 |
+| `TAPE-OOD-002` | 生产 0909 vs PASS，截到步 150 | 记录实际 `unlocked_shops`，不是 seed 身份；vs-PASS 标 `builtin_not_eval01`。 | 【证据: implemented `tests/t0_contract/test_tape_ood_probe.py`】 |
 | `ACT-001` | 标准 `farmer/hands/market` 三键 | 合法并保持语义。 | 【证据: implemented `tests/t0_contract/test_schema.py::test_act001_standard_three_key_action_is_preserved`】 |
 | `ACT-002` | action 为 `None`、字符串、列表、空对象 | safety 输出默认合法 PASS；不抛异常。 | 【证据: source:kaggriculture.py:891（非 dict→`{}`→PASS）+ implemented `tests/t0_contract/test_schema.py::test_act002_non_dict_or_empty_action_becomes_schema_pass`】 |
 | `ACT-003` | 缺 farmer/hands/market 中任一键或全部缺失 | 缺失项使用安全默认值。 | 【证据: source:kaggriculture.py:892-893（缺键→`["PASS"]`/`[]`）+ implemented `tests/t0_contract/test_schema.py::test_act003_missing_top_level_keys_use_safe_defaults`】 |
@@ -221,9 +223,9 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 | `TOWN-004` | 商店解锁日 day 3/6/9/12/15/18/21/24（每 3 天，共 8 个实例） | 每次有放回抽取一个商店实例；允许重复，不保证八类齐全。 | 【证据: `tests/t1_capability/test_cap_town_boundary.py::test_unlock_is_with_replacement_not_a_permutation` 与固定 seed 多重集轨迹】 |
 | `TOWN-005` | 普通店、单品店、无关产品 | 每 tick 分别 1/2/0 件。 | 【证据: source:kaggriculture.py:715-720（单品店 `multiplier=2`，多品店 `=1`，无关产品不在 SHOPS 内则不减）】 |
 | `TOWN-006` | 市场库存不足 town 消费量 | 允许库存降至官方 environment定义范围，价格同步刷新。 | 【证据: source:kaggriculture.py:715-725（直接 `inventory-=mult`，无下限钳制，可为负）】 |
-| `TOWN-007` | 同 seed 重跑、不同 seed、玩家编号交换 | 同 seed 解锁序列可复现；线上 agent 不读取隐藏 seed。 | 【证据: source:kaggriculture.py:847-849,865-868（稳定 RNG：seed 与 day 派生）；`+design`（不读隐藏 seed 为 agent 约束）】 |
+| `TOWN-007` | 同 seed 重跑、不同 seed、玩家编号交换、空地轨迹变化 | 同 seed **且空地轨迹相同**时解锁序列可复现；空地数量变了后续商店可能变。线上 agent 不读取隐藏 seed。 | 【证据: source:kaggriculture.py:869-891（`rng = Random((seed * 1_000_003) ^ day)`；先 `_spawn_weeds` 再 `rng.choice` 抽店）；`+design`（不读隐藏 seed 为 agent 约束）。E2E-006 已记录该耦合】 |
 | `TOWN-008` | 已有 8 个商店实例后继续到解锁日 | 列表不再增长但可包含重复类型；实例数不超过 8。 | 【证据: `tests/t1_capability/test_cap_town_boundary.py` 的 cap 与 duplicate guards】 |
-| `TOWN-009` | weedSpawnChance=0/1/default，固定 seed | 0 不生成、1 对可用空地生成、default 可复现。 | 【证据: source:kaggriculture.py:814-818（仅 `None` 格、概率 `weedChance`；RNG 由 seed 派生）】 |
+| `TOWN-009` | weedSpawnChance=0/1/default，固定 seed | 0 不生成、1 对可用空地生成、default 可复现。 | 【证据: source:kaggriculture.py:836-840（仅 `None` 格、概率 `weedChance`；RNG 由 seed 与 day 派生，与商店抽取共用日终流）】 |
 
 ## 6. T2/T3：账本和 Capability 门禁
 
@@ -277,7 +279,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 | `E2E-003` | agent 精确自博弈，固定 seed | 双方调用相同 `agent`，均 DONE 且己方余额 >3000。 | 【证据: implemented `tests/t5_mirror/test_animal_archetype.py::test_e2e003_exact_mirror`】 |
 | `E2E-004` | 同 archetype 小参数扰动 | 对手少买 1 melon seed，其余继续走 live policy；双方 DONE/DONE。 | 【证据: implemented `tests/fixtures/frozen_top_opening.py::perturbed_agent` + `test_e2e004_param_perturb`】 |
 | `E2E-005` | 对手极端（`random` agent）早卖/晚卖/不卖/大量买 wheat | 己方仍保持现金、shed、feed 和清算可行（双方 DONE/DONE）。 | 【证据: implemented `tests/t5_mirror/test_animal_archetype.py::test_e2e005_opponent_extreme`】 |
-| `E2E-006` | 多 seed 覆盖所有首店及解锁排列代表 | 不依赖隐藏 seed；观测驱动承诺正确。 | 【证据: implemented `tests/t6_stress/test_seed_coverage.py`（首店映射**运行时自发现**，不可钉表：source :813-817/:847-868 中 `_spawn_weeds` 与首店抽取共用同一 rng，抽取位置随 agent 行为漂移。seed 擦除为置 `None` 而非删键，见 `utils.py:227-230`）】 |
+| `E2E-006` | 多 seed 覆盖所有首店及解锁排列代表 | 不依赖隐藏 seed；观测驱动承诺正确。 | 【证据: implemented `tests/t6_stress/test_seed_coverage.py`（首店映射**运行时自发现**，不可钉表：source :836-840/:869-891 中 `_spawn_weeds` 与首店抽取共用同一 rng，抽取位置随 agent 行为漂移。seed 擦除为置 `None` 而非删键，见 `utils.py:227-230`）】 |
 | `PERF-001` | step 0 冷启动 | import、初始化和首动作在预算内；不在线建大表/JIT。 | 【证据: implemented `tests/t6_stress/test_perf.py`（**必须新进程测**，同进程会量到热缓存假绿）；2026-08-11 实测 0.0286s / budget 0.900s】 |
 | `PERF-002` | 普通/日界/事件触发回合 | 分别记录 p50/p95/p99/max；普通回合无全量重算。 | 【证据: implemented `tests/t6_stress/test_perf.py` + `tools/perf_baseline.py`；2026-08-11 normal p99 0.00137s / day_boundary p99 0.00048s；`param_grid` 每局重建计数 = 1】 |
 | `PERF-003` | overage 60/阈值/0 | 按固定顺序降级，safety 永不被关闭。 | 【证据: implemented `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`。剥离集恒为固定序列的**前缀**（`stripped_stages` 断言），故「跳序剥离」在结构上不可能；`safety` 不是 rung，`enabled(SAFETY, *)` 恒 True。档位表实测：overage 60→L0、10（阈值）→L1、5→L2、2.5→L3、0→L4；断言打在 `decide`/`build_market_orders`/`_track_opponent`/`sanitize` 四个**真实调用点**上而非控制器自述。L3 deny 标记 `implemented=False`（E7 未落地，不虚报保护）】 |

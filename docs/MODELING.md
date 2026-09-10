@@ -45,7 +45,7 @@ $$
 - 公共状态：双方余额、农场地图、土地、单位位置、玩家编号、市场库存与价格、商店和时间；
 - 私有状态：己方 seeds、shed 和单位背包；
 - 隐状态：对手 seeds、shed、背包、计划和策略类型；
-- 随机量：weed、商店解锁顺序、订单交错边界及对手行为。
+- 随机量：weed 与商店解锁共用日终 RNG（每个空地消耗一次随机数后再抽商店）、订单交错边界及对手行为。同 seed 不保证两名选手经历同一商店世界。
 
 在线不要求完整 belief。第一版以 §6 的库存—余额区间追踪器为主；在冷启动、价格地板或观测残差过大时才退化为低/中/高供给情景：
 
@@ -193,7 +193,7 @@ $$
 
 ### 3.4 吸收与共享份额
 
-状态：商店每次消费数量为 `ledger-derived`；线上未揭示解锁序列下的整季期望为 `provisional`；town center 为 `gated(CAP_TOWN_BOUNDARY)` 的恒定 1/事件（无 day10/day20 边界）。官方 environment（kaggriculture.py）对固定 seed 可复现解锁序列，但 seed 不暴露给 agent：离线 benchmark 可精确枚举，线上仍只能把期望作为情景标签，不能作为开局产能目标或候选网格输入。
+状态：商店每次消费数量为 `ledger-derived`；线上未揭示解锁序列下的整季期望为 `provisional`；town center 为 `gated(CAP_TOWN_BOUNDARY)` 的恒定 1/事件（无 day10/day20 边界）。官方 environment（kaggriculture.py）对固定 seed **且空地轨迹相同**时可复现解锁序列；空地数量变了，后续商店可能变。seed 不暴露给 agent：离线 benchmark 可在相同空地轨迹下精确枚举，线上仍只能把期望作为情景标签，不能作为开局产能目标或候选网格输入。
 
 数值账本统一表示为：
 
