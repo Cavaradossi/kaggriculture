@@ -180,6 +180,8 @@ tools/                       # 均不随包发布
   top_tier_pressure_coverage.py # P1 top-tier visible-pressure × self-executable coverage audit
   scripted_opponents.py      # P2 deterministic non-learning opponent archetypes（offline-only）
   scripted_opponent_matrix.py # P2 closed-loop scripted opponent matrix runner（promotion gate）
+  isolated_file_agent.py     # spawn IsolatedFileAgent；不 import 根 main.py
+  opponent_shelf.py          # 对手台 scan/audit/append/extract/fingerprint
   day_option_compiler.py     # P2 offline day-boundary option labels and feasibility transitions
   smoke720.py                # 720 回合冒烟
   run_episode.py             # 对手矩阵基准（pass/random/starter/自定义 + --seed）
@@ -187,6 +189,10 @@ tools/                       # 均不随包发布
 tests/
   t0_contract/ t1_capability/ t2_ledger/ t3_consumption/
   t4_e2e/     t5_mirror/     t6_stress/
+  fixtures/submissions/      # 冻结 King / Tschinkel 提交字节；对手台引用，不复制
+  fixtures/opponents/        # git 跟踪的 file agent（q32 / buy16）；不含 UNVERIFIED 开源
+replay_catalog/
+  opponent_shelf.json        # IsolatedFileAgent 对手台；追加不改写 identity 字段
 ```
 
 **登记与磁盘的一致性**（避免"文档写了=已存在"的误读）：
@@ -422,6 +428,7 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
 | 离线 ML | contract-only | 已定义数据、训练、导出与晋级契约；尚无模型因该契约自动获得 production 授权 |
+| 对手台 | ready | `replay_catalog/opponent_shelf.json` v1；git 四条 G0 互异；canonical OSS 本机 `research_untracked`；不授权 consumer 或上传 |
 | 研究治理 | ready | 当前问题、假设、实验协议见 `RESEARCH.md`；历史明细见 `EXPERIMENT_HISTORY.md` |
 
 提交前执行 `SUBMIT_CHECKLIST.md` 与 `TESTING.md` 的完整契约。旧 P0 清单、E5 option 施工过程、回放复盘和 P0–P11 搜索记录已原样迁入 `EXPERIMENT_HISTORY.md §15–§16`。
@@ -433,3 +440,5 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 ## 17. 开源方案比较与代码卫生
 
 `docs/OPEN_SOURCE_COMPARISON.md` 负责维护公开方案的结构级审计、可复现来源、与本地架构的差距，以及代码卫生候选项。它不授权生产参数、提交或删除历史实验资产；任何策略变更仍须经过 `RESEARCH.md` 的研究卡和既有门禁。更新触发条件是新增可复现公开实现、确认本地模块边界漂移，或完成一次卫生清理。完成对应移植/清理并记录证据后，相关条目转为历史记录，不另建日期型文档。
+
+可执行对照走 `replay_catalog/opponent_shelf.json`：git 跟踪的 `kind=file` 行必须 fail-closed；`kind=research_untracked` 指向 gitignored `.research/open_source/extracted_agents/<id>/main.py`，CI 缺文件 skip。主仓 `D:\project\kaggriculture\.research\open_source` 与 wheat worktree `pulls_20260909` 是两个根，同一 slug 哈希不同时以带 `captured_at` 的新 pull 为准。同一 `source_sha256` 只保留 canonical `agent_id`，马甲进 `aliases`。UNVERIFIED 源码不得复制进 `src/agent`、根 `main.py` 或 `tests/fixtures/opponents/`。两文件互打禁止 `tools/winrate_gate.py`（仍会 import 根 `main.py`）；用 `tools/isolated_file_agent.py`。

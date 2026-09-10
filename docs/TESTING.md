@@ -64,6 +64,8 @@ paired winrate、scripted opponent matrix 和 replay diagnostic 的
 的阻塞门，但在对应发布或晋级清单中仍必须显式运行。分层是隔离成本，不是删除安全断言；
 T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速覆盖。
 
+后续 `PRODUCTION_CANDIDATE` 从 `replay_catalog/opponent_shelf.json` 扫描对手，而不是硬编码路径。本机存在 gitignored 提取物时扫描包含 `research_untracked`；CI 缺这些路径不得红灯。两文件互打两侧都是 `tools/isolated_file_agent.py` 的 IsolatedFileAgent。`tools/winrate_gate.py --mode file` 仍会 import 根 `main.py`，不能单独充当能力矩阵。公开 replay / 开局买麦分组只是诊断标签。身份指纹是 seed 0 vs PASS 的 `g0_pass_digest`，默认 pytest 不跑 720 步开源指纹。
+
 ## 2. 记录格式与状态
 
 每个测试记录：`id / layer / source_hash / seed / initial_state / actions / oracle / observed / status / regression_file`。

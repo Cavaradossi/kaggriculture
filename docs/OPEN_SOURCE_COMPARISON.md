@@ -83,3 +83,12 @@
 ## 下一步研究接口
 
 下一张研究卡应围绕“日级 intent + 可行性 guard + 销售时机观测”定义输入、输出、预算和 disjoint seeds。它通过 `planner_day` 产生意图，由现有 `scheduler_turn`、`market_planner` 和 `safety_layer` 执行；在获得 paired gate 前不得开启生产 flag 或上传。
+
+### 2026-09-09 公开 notebook 快照指针
+
+`captured_at` **2026-09-09T15:40:24Z** 的 kernel 列表在 wheat worktree
+`.research/open_source/kernels_list_20260909T154024Z.json`（461 份，未穷尽）。
+可加载提取物进 `replay_catalog/opponent_shelf.json` 的 `research_untracked` 行，
+不把作者本地胜率写成机制证明。克隆折叠：Shop Router 0909 / 0908 / Seven-Turn /
+Farming Score `1dc166ae` / Ahmed v27 近克隆各一条 canonical。C++ tape（Apex /
+Adaptive Farm）与分析本不是 IsolatedFileAgent。许可证仍为 `UNVERIFIED`。

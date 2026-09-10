@@ -1,0 +1,80 @@
+{
+  "id": "CARD-OPPONENT-SHELF",
+  "status": "DECIDED_ACCEPT_FOUNDATION",
+  "class": "FOUNDATION",
+  "submission_capable": "no",
+  "distance_to_upload": "none",
+  "problem_map": ["EVAL-01", "OPP-01"],
+  "hypothesis": "A hash-pinned IsolatedFileAgent catalog of frozen fixtures plus extracted public notebooks gives later production cards a scannable executable opponent set. Open-source bytes stay gitignored; CI skips missing untracked rows.",
+  "unique_change": "Add replay_catalog/opponent_shelf.json, tools/isolated_file_agent.py, tools/opponent_shelf.py, git-tracked q32/buy16 fixtures that reference existing king/tschinkel paths, and local research_untracked extracts. No production main.py change, no upload, no Wilson allocation.",
+  "inputs": [
+    "tests/fixtures/submissions/king/main.py",
+    "tests/fixtures/submissions/tschinkel/main.py",
+    "q32 and buy16 contestant main.py copies",
+    "gitignored notebooks under wheat pulls_20260909 and MAIN .research/open_source"
+  ],
+  "output": "append-only opponent shelf catalog with source_sha256, captured_at, source, license_status, and seed-0 vs PASS g0_pass_digest",
+  "scope": [
+    "catalog audit fail-closed for git file rows",
+    "uncataloged tests/fixtures/opponents/**/main.py fails",
+    "research_untracked optional_in_ci skip unless --include-untracked",
+    "clone folding via aliases",
+    "no copy of UNVERIFIED source into src/agent, root main.py, or git opponent fixtures beyond ours"
+  ],
+  "splits": {
+    "identity_probe": {
+      "seed": 0,
+      "opponent": "pass",
+      "not_an_allocation": true
+    },
+    "wilson_seeds": [],
+    "do_not_reuse": "3982-4205"
+  },
+  "metrics": [
+    "audit failures = 0 on git rows",
+    "g0_pass_digest distinct across king-buy30, tschinkel-router, q32-buy32-hold5, buy16-hold0",
+    "canonical untracked rows load locally with g0_pass_digest"
+  ],
+  "gates": [
+    "python tools/opponent_shelf.py audit",
+    "seed 0 vs PASS IsolatedFileAgent for git rows",
+    "local audit --include-untracked for canonical OSS extracts",
+    "pytest -q including tests/t0_contract/test_opponent_shelf.py",
+    "root main.py unchanged",
+    "no upload"
+  ],
+  "budget": "offline IsolatedFileAgent 720-step identity games only; no online search",
+  "stop_conditions": [
+    "cannot extract a canonical standalone main.py: record not_loadable, do not fake a row",
+    "hash drift or uncataloged git opponent main.py",
+    "any attempt to copy UNVERIFIED bytes into production"
+  ],
+  "canonical_untracked": [
+    "oss-shop-router-0909",
+    "oss-shop-router-0908",
+    "oss-king-v4e-rc4-public",
+    "oss-seven-turn-rescue",
+    "oss-tschinkel-93-8",
+    "oss-tschinkel-95-5",
+    "oss-farming-score",
+    "oss-ahmed-v27",
+    "oss-aurax7-reactive-router",
+    "oss-y3uanm-v4-impact"
+  ],
+  "not_loadable": [
+    {
+      "agent_id": "oss-prvsiyan-soil-remembers",
+      "reason": "notebook has no standalone main.py with def agent"
+    },
+    {
+      "agent_id": "oss-gluzdov-cow-placement",
+      "reason": "notebook has no standalone main.py with def agent"
+    }
+  ],
+  "not_loadable_expected": [
+    "avioon/kaggriculture-apex-v7-god-emperor (C++)",
+    "flexonafft/kaggriculture-adaptive-farm-intelligence (C++)",
+    "analysis notebooks and discussion posts"
+  ],
+  "not_authorized": "No production flag, no upload, no Wilson paired gate, no OPP-01 consumer."
+}

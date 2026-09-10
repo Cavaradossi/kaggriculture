@@ -108,7 +108,7 @@ EVAL-01 ────────────────────────
 
 - **问题**：判断模块或组合是否提高目标对手分布上的稳定配对胜率。
 - **方法**：预注册消融、双座位 seed cluster、Wilson/bootstrap、CVaR、对手分层。
-- **输入/输出**：冻结 candidate/control/opponent matrix/splits -> promote/reject/continue/inconclusive。
+- **输入/输出**：冻结 candidate/control、**冻结 opponent shelf**（`replay_catalog/opponent_shelf.json` 的 IsolatedFileAgent 行）、splits -> promote/reject/continue/inconclusive。公开买麦标签与 replay 分组不是 shelf 行。
 - **判定**：唯一变化、独立 split、0 crash/illegal、风险和性能门；public score 仅是长窗口外部证据。
 - **指标**：paired W/D/L、game-margin delta、Wilson、CVaR/disaster、p99。
 - **边界**：对旧弱锚点饱和、self-play 或单一 scripted bot 的胜率不能证明 field 泛化。冻结高分层 replay-agent 是压力输入，不是该队线上策略；打赢轨迹不能单独称为击败 leaderboard leader。
