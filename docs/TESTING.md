@@ -2,7 +2,7 @@
 
 ## Production 与旧实现的验收边界
 
-根入口、默认 package、smoke720、run_episode 和 perf_baseline 验证 King。
+根入口、默认 package、smoke720、run_episode 和 perf_baseline 验证生产 shop-router-0909。
 旧机制测试显式导入 `src.agent.policy`，旧包装由 `tools/package.py --legacy` 生成。
 旧调参 JSON 仅由离线 `tools/legacy_config.py` 翻译；新旧键同时出现必须报错。
 `tests/fixtures/submissions/` 保留原提交字节，任何改动均由哈希检查拒绝。
@@ -66,7 +66,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 
 后续 `PRODUCTION_CANDIDATE` 从 `replay_catalog/opponent_shelf.json` 扫描对手，而不是硬编码路径。本机存在 gitignored 提取物时扫描包含 `research_untracked`；CI 缺这些路径不得红灯。两文件互打两侧都是 `tools/isolated_file_agent.py` 的 IsolatedFileAgent。`tools/winrate_gate.py --mode file` 不再 import 根 King；builtin/pool/matrix 才懒加载。公开 replay / 开局买麦分组只是诊断标签。身份指纹是 seed 0 vs PASS 的 `g0_pass_digest`，默认 pytest 不跑 720 步开源指纹。
 
-配对门禁（2026-09-10 起）：`seed_cluster_summary` 对每一局先比现金，同一 seed 取逐局 1/0.5/0 的均值；Wilson n = seed 数。`margin_sum` 不决定 `paired_score`。历史 `STRICTLY_BETTER` JSON 仍按当时口径阅读，本修复不授权否定旧实验。King 家族变体的上传前门是 `tools/out_of_family_panel.py`：候选与生产对照各打同一套族外货架行，再按 seed 比较配对得分。该工具的配对平局表示「候选与对照在该 seed 上对对手的得分相同」，不是两局现金打平。无 margin 阈值。生产 King 对货架摸底用 `tools/king_shelf_arena.py`：绝对 W/D/L，不跟另一份 King 配对，不授权上传。隔离采用 0909 用 `tools/oss_0909_isolated_adopt.py`：直接 H2H 加 Tschinkel 非 WORSE 与 aurax7 STRICTLY_BETTER；默认 package 在过门前仍只含根 `main.py`。
+配对门禁（2026-09-10 起）：`seed_cluster_summary` 对每一局先比现金，同一 seed 取逐局 1/0.5/0 的均值；Wilson n = seed 数。`margin_sum` 不决定 `paired_score`。历史 `STRICTLY_BETTER` JSON 仍按当时口径阅读，本修复不授权否定旧实验。King 家族变体的上传前门是 `tools/out_of_family_panel.py`：候选与生产对照各打同一套族外货架行，再按 seed 比较配对得分。该工具的配对平局表示「候选与对照在该 seed 上对对手的得分相同」，不是两局现金打平。无 margin 阈值。生产 King 对货架摸底用 `tools/king_shelf_arena.py`：绝对 W/D/L，不跟另一份 King 配对，不授权上传。隔离采用 0909 用 `tools/oss_0909_isolated_adopt.py`：直接 H2H 加 Tschinkel 非 WORSE 与 aurax7 STRICTLY_BETTER；train/validation/holdout 均已过门后，默认 package 为根 `main.py` + `actions.json` + `LICENSE.txt`。
 
 ## 2. 记录格式与状态
 
@@ -282,8 +282,8 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 | `PERF-002` | 普通/日界/事件触发回合 | 分别记录 p50/p95/p99/max；普通回合无全量重算。 | 【证据: implemented `tests/t6_stress/test_perf.py` + `tools/perf_baseline.py`；2026-08-11 normal p99 0.00137s / day_boundary p99 0.00048s；`param_grid` 每局重建计数 = 1】 |
 | `PERF-003` | overage 60/阈值/0 | 按固定顺序降级，safety 永不被关闭。 | 【证据: implemented `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`。剥离集恒为固定序列的**前缀**（`stripped_stages` 断言），故「跳序剥离」在结构上不可能；`safety` 不是 rung，`enabled(SAFETY, *)` 恒 True。档位表实测：overage 60→L0、10（阈值）→L1、5→L2、2.5→L3、0→L4；断言打在 `decide`/`build_market_orders`/`_track_opponent`/`sanitize` 四个**真实调用点**上而非控制器自述。L3 deny 标记 `implemented=False`（E7 未落地，不虚报保护）】 |
 | `PERF-004` | 人工注入慢 ledger/planner | 超时返回 cache/PASS，episode 不 Error。 | 【证据: implemented `tests/t6_stress/test_degrade.py`。差分实验注入 360ms planner（超过冻结 normal 300ms）；对照组预算抬至 999s，处理组必须显著减少慢调用并保留再探测；整局 status `DONE/DONE`、reward 非 None】 |
-| `PERF-005` | 当前 production 配置 + 当前 engine pin | seed-0 固定行为指纹只作为 release-only production canary；不得代替 degrade、OFF-path 或候选机制测试。 | 【证据: implemented `tests/t6_stress/test_production_fingerprint.py`（根 King vs PASS seed 0 锚点 **149105.0**）；**149519 是 legacy Hungarian**，不再叫 production；历史 Hungarian main 锚点 151593】 |
-| `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `tools/package.py`；2026-08-11 本轮为 74.3 KiB / 49 members】 |
+| `PERF-005` | 当前 production 配置 + 当前 engine pin | seed-0 固定行为指纹只作为 release-only production canary；不得代替 degrade、OFF-path 或候选机制测试。 | 【证据: implemented `tests/t6_stress/test_production_fingerprint.py`（根 shop-router-0909 vs PASS seed 0 锚点 **195736.0**）；**149105 是 displaced King buy 30**；**149519 是 legacy Hungarian**；历史 Hungarian main 锚点 151593】 |
+| `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `tools/package.py`；0909 生产包约 167.6 KiB / 3 members（main.py + actions.json + LICENSE.txt）】 |
 | `PKG-002` | 禁网络、只读 cwd、无项目环境变量 | 720 回合可运行且零写盘。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（socket 打桩为抛异常 + 清空 env + 前后文件快照比对）】 |
 | `PKG-003` | 仅提交白名单依赖 | 无本地 `.venv`、绝对路径或隐式 site-packages 依赖。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（`-S` 无 site 冒烟 + 绝对路径扫描）。扫描口径为**真实机器绝对路径**：裸 `.venv` 子串会误伤 `build_id.py` 中的相对 walk 过滤器】 |
 | `PKG-004` | caps/budget/strategy 缺失或损坏 | BUILD 阻断；SIM_EVAL fail-fast；ONLINE 不抛异常但记录错误并降级。 | 【证据: implemented `tests/t6_stress/test_packaging.py`、`tests/t0_contract/test_repair_regressions.py` + runtime validators】 |

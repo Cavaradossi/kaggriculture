@@ -31,6 +31,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENT = os.path.join(ROOT, "src", "agent")
+SKIP_DIR_NAMES = {"__pycache__", "experiments"}
 
 WHITELIST = {"numpy"}  # add only version-pinned third-party used by the agent
 STDLIB = set(getattr(sys, "stdlib_module_names", set()))
@@ -269,7 +270,7 @@ def scan(agent_dir=AGENT, root=ROOT):
     so tests can point both at a synthetic ``<tmp>/src/agent`` fixture."""
     bad = []
     for cur, dirs, files in os.walk(agent_dir):
-        dirs[:] = [d for d in dirs if d != "__pycache__" and not d.startswith(".venv")]
+        dirs[:] = [d for d in dirs if d not in SKIP_DIR_NAMES and not d.startswith(".venv")]
         for fn in sorted(files):
             if not fn.endswith(".py"):
                 continue

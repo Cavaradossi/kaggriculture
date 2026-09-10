@@ -1,0 +1,68 @@
+{
+  "experiment_id": "OSS-0909-ISOLATED-ADOPT-001",
+  "card": "CARD-OSS-0909-ISOLATED-ADOPT",
+  "class": "PRODUCTION_CANDIDATE",
+  "decision": "DECIDED_ACCEPT",
+  "decided_at": "2026-09-10T14:45:00Z",
+  "decision_date": "2026-09-10",
+  "timezone": "Asia/Shanghai",
+  "branch": "exp/win/oss-0909-isolated-adopt",
+  "base_main_commit": "9a84450",
+  "preregistration_commit": "ccd1dbf",
+  "problem_ids": ["EVAL-01", "POLICY-01"],
+  "hypothesis_held": true,
+  "decision_reason": "Train, validation, and sealed holdout all passed the preregistered gates. Isolated shop-router-0909 replaces root production. Upload still requires operator latest-two confirm.",
+  "license": {
+    "path": "src/agent/experiments/results/oss_0909_isolated_adopt/license_review.json",
+    "verdict": "PASS_FOR_ISOLATED_COPY"
+  },
+  "control": {
+    "path": "tests/fixtures/opponents/king-buy30-sell25/main.py",
+    "opening": "buy 30 / sell 25",
+    "source_sha256": "708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48",
+    "frozen_from": "root main.py at panel lock"
+  },
+  "production": {
+    "path": "main.py",
+    "sidecar": "actions.json",
+    "license": "LICENSE.txt",
+    "notebook_main_sha256": "f7acb3fbab058eb019500552d792d2aaa8e400aea983cfc66cb232d799fc675a",
+    "actions_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+    "license_sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    "production_main_sha256_with_online_fallback": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+    "seed0_vs_pass_reward": 195736.0,
+    "package_canonical_sha256_v3": "f63d529e0949ff9385e6ec1bc3d65bb705a4ed8c1bd7c3317860b42868e08e51",
+    "unique_change": "whole-package 0909 plus existing ONLINE PASS wrapper; no seven-turn, no aurax7 merge, no cross-family selector, no opening-wheat retune"
+  },
+  "gates": {
+    "h2h_vs_control": "STRICTLY_BETTER",
+    "field_tschinkel": "not_WORSE",
+    "field_aurax7": "STRICTLY_BETTER",
+    "crashes": 0
+  },
+  "splits": {
+    "train": {
+      "seeds": "4412-4475",
+      "panel_passed": true,
+      "h2h": "STRICTLY_BETTER 57W/2D/5L paired=0.906 Wilson[0.810,0.956]",
+      "tschinkel": "INCONCLUSIVE 7W/57D/0L paired=0.555",
+      "aurax7": "STRICTLY_BETTER 57W/7D/0L paired=0.945"
+    },
+    "validation": {
+      "seeds": "4476-4539",
+      "panel_passed": true,
+      "h2h": "STRICTLY_BETTER 60W/0D/4L paired=0.938 Wilson[0.850,0.975]",
+      "tschinkel": "INCONCLUSIVE 6W/58D/0L paired=0.547",
+      "aurax7": "STRICTLY_BETTER 58W/6D/0L paired=0.953"
+    },
+    "holdout": {
+      "seeds": "4540-4603",
+      "panel_passed": true,
+      "h2h": "STRICTLY_BETTER 60W/2D/2L paired=0.953 Wilson[0.871,0.984]",
+      "tschinkel": "INCONCLUSIVE 6W/58D/0L paired=0.547",
+      "aurax7": "STRICTLY_BETTER 57W/7D/0L paired=0.945"
+    }
+  },
+  "upload": "operator_after_checklist_and_fresh_latest_two",
+  "next_card": "none; waiting for operator latest-two and upload confirm"
+}

@@ -68,7 +68,7 @@ CLUSTER_RULE = "per_game_wdl_mean_by_seed"
 
 
 def load_imported_candidate():
-    """Import root King only when a builtin/pool/matrix path actually needs it."""
+    """Import root production only when a builtin/pool/matrix path actually needs it."""
     from main import agent as imported_candidate
     return imported_candidate
 

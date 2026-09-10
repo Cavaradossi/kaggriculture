@@ -1,10 +1,10 @@
 {
   "id": "OSS-0909-ISOLATED-ADOPT-001",
   "card": "CARD-OSS-0909-ISOLATED-ADOPT",
-  "status": "PLAN_READY",
+  "status": "DECIDED_ACCEPT",
   "class": "PRODUCTION_CANDIDATE",
   "submission_capable": true,
-  "distance_to_upload": "license-pass -> fixture copy -> train -> validation -> sealed holdout -> replace root main.py plus actions.json -> SUBMIT_CHECKLIST -> operator latest-two confirm; upload not automatic",
+  "distance_to_upload": "internal gates passed; production root replaced; SUBMIT_CHECKLIST then operator latest-two confirm; upload not automatic",
   "branch": "exp/win/oss-0909-isolated-adopt",
   "base_main_commit": "9a84450",
   "problem_ids": ["EVAL-01", "POLICY-01"],

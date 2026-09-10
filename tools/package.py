@@ -5,10 +5,12 @@
 
 Three jobs, in the order SUBMIT_CHECKLIST needs them:
 
-  1. ``build`` -- deterministic tar.gz containing only production ``main.py``;
-     explicit ``legacy=True`` includes the legacy entrypoint plus ``src``
-     with ``main.py`` at the archive ROOT (Kaggle rejects nested roots), no
-     ``__pycache__``, no ``.venv``, no absolute or parent-relative members.
+  1. ``build`` -- deterministic tar.gz containing production ``main.py``
+     plus ``actions.json`` and ``LICENSE.txt`` when those files exist at the
+     repo root; explicit ``legacy=True`` includes the legacy entrypoint plus
+     ``src`` with ``main.py`` at the archive ROOT (Kaggle rejects nested
+     roots), no ``__pycache__``, no ``.venv``, no absolute or parent-relative
+     members.
   2. ``verify_params`` -- refuse to ship an artifact whose ``caps.json`` /
      ``budget.json`` / ``strategy.json`` is missing, unparseable or structurally wrong. PKG-004:
      the failure must be loud at BUILD time, never a silent default at runtime.
@@ -31,6 +33,7 @@ import gzip
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEMBERS = ("main.py", "src")
+PRODUCTION_SIDECARS = ("actions.json", "LICENSE.txt")
 EXCLUDE_DIRS = {"__pycache__", ".venv", ".git", ".pytest_cache", "experiments"}
 # `src/agent/experiments/*` are dev-only evidence JSONs (win-rate gates, A/B
 # reports). They are not imported by the agent at runtime (verified: no runtime
@@ -65,25 +68,32 @@ def _filter(info):
 
 
 def build(dest, root=ROOT, legacy=False):
-    """Build production King by default; legacy explicitly includes src/."""
+    """Build production shop-router-0909 by default; legacy includes src/."""
     with open(dest, "wb") as output, gzip.GzipFile(
             filename="", mode="wb", fileobj=output, mtime=0) as compressed, \
             tarfile.open(fileobj=compressed, mode="w") as tar:
-        for m in MEMBERS if legacy else ("main.py",):
-            source = os.path.join(root, m)
-            if legacy and m == "main.py":
-                source = os.path.join(root, "legacy_main.py")
-            for path, arcname in _publishable_entries(source, m):
-                tar.add(path, arcname=arcname, recursive=False, filter=_filter)
+        if legacy:
+            members = MEMBERS
+            for m in members:
+                source = os.path.join(root, m)
+                if m == "main.py":
+                    source = os.path.join(root, "legacy_main.py")
+                for path, arcname in _publishable_entries(source, m):
+                    tar.add(path, arcname=arcname, recursive=False, filter=_filter)
+        else:
+            tar.add(os.path.join(root, "main.py"), arcname="main.py", filter=_filter)
+            for name in PRODUCTION_SIDECARS:
+                source = os.path.join(root, name)
+                if os.path.isfile(source):
+                    tar.add(source, arcname=name, filter=_filter)
     return dest
 
 
 def build_file_agent(dest, main_py, sidecars=None):
-    """Build a file-agent archive. Default production still ships only main.py.
+    """Build a file-agent archive with optional root sidecars.
 
-    ``sidecars`` are extra files placed at the archive root by basename.
-    Production King does not use this; 0909 needs actions.json only after
-    a closed-loop pass replaces the root entrypoint.
+    Production ``build()`` ships ``main.py`` plus ``actions.json`` and
+    ``LICENSE.txt`` when those files exist at the repo root.
     """
     extra = list(sidecars or [])
     names = ["main.py"]
@@ -366,6 +376,9 @@ def main():
         return 1
     if not info["has_root_main"] or info["escaping"] or info["pycache"]:
         print("FAIL: archive layout is not submission-safe")
+        return 1
+    if not args.legacy and "actions.json" not in info["names"]:
+        print("FAIL: production package must include actions.json beside main.py")
         return 1
 
     sys.path.insert(0, ROOT)

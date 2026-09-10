@@ -24,4 +24,4 @@ except Exception:
     vcs7 = "unknown"
 with open(os.path.join(ROOT, "main.py"), "rb") as source:
     source_hash = hashlib.sha256(source.read()).hexdigest()
-print(f"king+{vcs7}.sha256:{source_hash}")
+print(f"oss0909+{vcs7}.sha256:{source_hash}")

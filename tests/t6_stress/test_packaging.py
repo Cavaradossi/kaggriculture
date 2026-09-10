@@ -57,11 +57,11 @@ def test_pkg001_archive_layout_is_submission_safe(archive):
     assert info["escaping"] == [], "absolute or parent-relative members: %s" % info["escaping"]
     assert info["pycache"] == [], "__pycache__/.pyc must not ship: %s" % info["pycache"]
     assert info["size"] <= pkg.MAX_BYTES, info["size"]
-    assert info["names"] == ["main.py"]
+    assert set(info["names"]) == {"main.py", "actions.json", "LICENSE.txt"}
 
 
 def test_file_agent_archive_can_include_sidecars(tmp_path):
-    """0909 needs actions.json beside main.py. Default production still ships only main.py."""
+    """0909 ships actions.json beside main.py. Default production includes that sidecar."""
     main = tmp_path / "main.py"
     sidecar = tmp_path / "actions.json"
     main.write_text(

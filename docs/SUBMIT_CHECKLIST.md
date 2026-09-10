@@ -1,12 +1,11 @@
 # Submission Checklist
 
-Default production is the root King single-file policy. `tools/package.py` packages
-only that file; `--legacy` explicitly selects Hungarian. `tools/print_build_id.py`
-identifies the actual production source SHA-256. Canonical package identity and
-behavior fingerprints remain separate checks. An action-equivalent cleanup is
-not a new challenger and does not authorize another upload. A future 0909
-production package may add `actions.json` at the archive root; that is not the
-current default.
+Default production is shop-router-0909: root `main.py` plus `actions.json` and
+`LICENSE.txt`. `tools/package.py` packages those files; `--legacy` explicitly
+selects Hungarian. `tools/print_build_id.py` identifies the actual production
+source SHA-256. Canonical package identity and behavior fingerprints remain
+separate checks. An action-equivalent cleanup is not a new challenger and does
+not authorize another upload.
 
 This is a timeless, per-upload checklist. Start with every item unchecked; prior
 results, submission IDs, scores, hashes, and limits do not satisfy a current run.

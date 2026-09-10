@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-09-10 CARD-OSS-0909-ISOLATED-ADOPT
+
+- 假设：隔离整包 `yhay81/shop-router-0909` 相对当时生产买 30 King，直接 H2H `STRICTLY_BETTER`；双方打 Tschinkel 非 `WORSE`；双方打 aurax7 `STRICTLY_BETTER`。
+- 实现：`exp/win/oss-0909-isolated-adopt`；许可证 `PASS_FOR_ISOLATED_COPY`；夹具 `tests/fixtures/opponents/oss-shop-router-0909/`；对照锁定时的根买 30，现冻结 `tests/fixtures/opponents/king-buy30-sell25/main.py`。
+- 结果：train/validation/holdout 各 64 seed、640 局，0 crash。holdout H2H 60W/2D/2L、Wilson `[0.871, 0.984]`；Tschinkel `INCONCLUSIVE` 6W/58D/0L；aurax7 `STRICTLY_BETTER` 57W/7D/0L。seed 0 vs PASS 奖励 195736.0。
+- 决策：`DECIDED_ACCEPT`。根包换成 `main.py` + `actions.json` + `LICENSE.txt`，外层保留 ONLINE PASS。不自动上传。证据 `src/agent/experiments/results/oss_0909_isolated_adopt/`。
+
 ## 2026-09-10 CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL
 
 - 假设：相对生产买 30，冻结买 32 / 留 5 在 Tschinkel 与至少一个身份指纹不同的货架对手上，对每个对手都 `STRICTLY_BETTER`（配对相对对照）。

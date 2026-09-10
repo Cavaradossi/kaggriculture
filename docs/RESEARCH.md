@@ -2,27 +2,17 @@
 
 ## 1. 当前状态
 
-2026-09-10：生产源码仍是根 `main.py` 的买 30 King（卖 25；`virtual_cash_entry`）。冻结源码在
-`tests/fixtures/submissions/manifest.json`。`CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL`
-train 未过：相对买 30，买 32 / 留 5 在族外面板上不是 `STRICTLY_BETTER`。生产保持买 30。
-该出族假设关闭，不再回头、不再调开局买麦。validation / holdout 未读。
-
-族外面板在上传前拦住了与买 16 / 留 0 同类的诱惑（族内镜像好看、冻结公开分曾高于 restore）。
-该面板保留为 King 家族变体的常设上传前门。开局买麦局部扰动关闭。
+2026-09-10：生产源码是根 `main.py` 的 shop-router-0909（侧车 `actions.json` + Apache `LICENSE.txt`）。被替换的买 30 King 冻结在 `tests/fixtures/opponents/king-buy30-sell25/main.py`。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`。**一包都不传**，直至人确认 SUBMIT_CHECKLIST 与新的 latest-two。
 
 线上 latest-two（CLI `python -m kaggle competitions submissions kaggriculture --csv`，
-`captured_at` **2026-09-10T03:43:09Z**）：`56120209` 买 16/留 0 **1252.2**；
-`56114315` King restore **1863.5**。已挤出冻结包 `56114304` 买 32 / 留 5 **1962.5**。
-冻结分不可与活跃分排序。再传一次会挤掉 restore。**一包都不传。**
+`captured_at` **2026-09-10T14:56:59Z**）：`56120209` 买 16/留 0 **1250.5**；
+`56114315` King restore **1872.3**。再传一次会挤掉 restore。submission_guard 对
+`ART-OSS-0909-ISOLATED` 为 `allowed: true`。**一包都不传**，直至人再确认。
 
-`CARD-KING-SHELF-ARENA` 已完成并结项为 `DECIDED_ACCEPT_DIAGNOSTIC`：
-生产 King 对 18 个可加载货架行，survey `4400–4411` 双座位共 432 局，0 crash。
-汇总生成于 `2026-09-10T10:13:43.201091+00:00`，仅描述该固定筛查样本。
-当前唯一 `PLAN_READY` 是 `CARD-OSS-0909-ISOLATED-ADOPT`。生产仍为买 30 / 卖 25。**一包都不传**，直至本卡闭环门与人确认 latest-two。
+种子 `3982–4205`、`4206–4397`、`4400–4411`、`4412–4603` 不重用。下一未用块从 `4604` 起。
 
-种子 `3982–4205`、`4206–4397`、`4400–4411` 不重用。下一未用块从 `4412` 起。
-`CARD-OSS-0909-ISOLATED-ADOPT` 为 `PLAN_READY`：隔离采用 shop-router-0909，许可证审查已
-`PASS_FOR_ISOLATED_COPY`。train `4412–4475` 已过门。未过 validation/holdout 前不改根 `main.py`，不上传。
+`CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` 仍为 `DECIDED_REJECT`：开局买麦邻域关闭。
+`CARD-KING-SHELF-ARENA` 仍为 `DECIDED_ACCEPT_DIAGNOSTIC`。
 
 ## 2. 路线组合看板
 
@@ -32,7 +22,7 @@ train 未过：相对买 30，买 32 / 留 5 在族外面板上不是 `STRICTLY_
 | `CARD-EVAL-GATE-PROD-CONTRACT` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
 | `CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` | `PRODUCTION_CANDIDATE` | `DECIDED_REJECT` |
 | `CARD-KING-SHELF-ARENA` | `DIAGNOSTIC` | `DECIDED_ACCEPT_DIAGNOSTIC` |
-| `CARD-OSS-0909-ISOLATED-ADOPT` | `PRODUCTION_CANDIDATE` | `PLAN_READY` |
+| `CARD-OSS-0909-ISOLATED-ADOPT` | `PRODUCTION_CANDIDATE` | `DECIDED_ACCEPT` |
 
 `STOP_AND_REPORT`（行为线）：买 32 / 留 5 相对买 30 未能在 Tschinkel + shop-router-0909 上过门。
 对照仍为源码买 30。不得把买 32 / 留 5 写入生产。开局买麦邻域关闭。
@@ -42,11 +32,7 @@ train 未过：相对买 30，买 32 / 留 5 在族外面板上不是 `STRICTLY_
 “打赢 King”当族外晋级门。完整结果与身份补充见 `src/agent/experiments/results/king_shelf_arena/`。
 `UNVERIFIED` 行仍只作对手；结果里的许可证审查名单不是采用许可，本卡不开展许可证审查。
 
-下一张唯一最高优先级卡是 `CARD-OSS-0909-ISOLATED-ADOPT`：隔离整包采用
-`yhay81/shop-router-0909`（`main.py` + `actions.json`）。许可证已按与公开 King / Tschinkel
-相同流程审查为 Apache 2.0。闭环门：对生产 King 直接 H2H 必须 `STRICTLY_BETTER`；双方打
-Tschinkel 不得 `WORSE`；双方打 aurax7 必须 `STRICTLY_BETTER`。种子 `4412–4603`。失败保持买 30。
-跨家族选择器不进本卡。从 `9a84450` 新开 `exp/win/oss-0909-isolated-adopt`，不在已删竞技场分支续做。
+`CARD-OSS-0909-ISOLATED-ADOPT` 已过闭环门并替换根包。没有新的 `PLAN_READY` 卡：下一步是人跑 SUBMIT_CHECKLIST、重采 latest-two，并明确确认是否上传。跨家族选择器仍不做进已关闭的本卡。
 
 开源核血缘在 `replay_catalog/references/oss-families.json`，不是研究卡。现榜走路普查见
 `top-tape-census-*.json`，引用须带 `captured_at`，禁止把名次写进本节当当前状态。
@@ -128,23 +114,21 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 ### CARD-OSS-0909-ISOLATED-ADOPT
 
-- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：许可证已过 → 夹具 → train/val/holdout → 过门才改根包 → 人确认 latest-two；本卡不自动上传。
-- **状态**：`PLAN_READY`。train 已过；validation 未读完；holdout 仍封印。根 `main.py` 未改。
-- **Problem**：`EVAL-01`、`POLICY-01`（后续跨家族选择器明确不做进本卡）。
-- **假设**：隔离的 shop-router-0909 相对生产买 30 King，直接 H2H 为 `STRICTLY_BETTER`；双方打 Tschinkel 不是 `WORSE`；双方打 aurax7 为 `STRICTLY_BETTER`。
-- **唯一变化**：0909 底盘（`main.py` + `actions.json`）。不合并 seven-turn / aurax7 / 0908，不调开局买麦。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：内部三门已过，根包已换；SUBMIT_CHECKLIST 后人确认 latest-two；本卡不自动上传。
+- **状态**：`DECIDED_ACCEPT`。
+- **Problem**：`EVAL-01`、`POLICY-01`（跨家族选择器明确不做进本卡）。
+- **假设**：隔离的 shop-router-0909 相对当时生产买 30 King，直接 H2H 为 `STRICTLY_BETTER`；双方打 Tschinkel 不是 `WORSE`；双方打 aurax7 为 `STRICTLY_BETTER`。**成立。**
+- **唯一变化**：0909 底盘（`main.py` + `actions.json`）加上既有 ONLINE PASS 外壳。不合并 seven-turn / aurax7 / 0908，不调开局买麦。
 - **许可证**：`src/agent/experiments/results/oss_0909_isolated_adopt/license_review.json`。页面字段 Apache 2.0（`https://www.kaggle.com/code/yhay81/shop-router-0909`，检查 `2026-09-10T11:42:00Z`）。不覆盖其他 slug。
-- **划分**：train `4412–4475` 已过；validation `4476–4539` 现可读；holdout `4540–4603` 封印。seed 0 vs PASS 只做身份。
-- **对照**：根 `main.py` IsolatedFileAgent。候选夹具 `tests/fixtures/opponents/oss-shop-router-0909/`。
-- **停止**：任一门失败 → `DECIDED_REJECT`，生产保持买 30。不读后续 split。
-- **未授权**：过门前改根包、跨家族路由、上传（须人再点）。
-- **证据**：预注册 `src/agent/experiments/prereg/oss_0909_isolated_adopt.json`。train `src/agent/experiments/results/oss_0909_isolated_adopt/train.json`：H2H `STRICTLY_BETTER` 57W/2D/5L，Wilson `[0.810, 0.956]`；vs Tschinkel `INCONCLUSIVE`（`not_WORSE` 过）；vs aurax7 `STRICTLY_BETTER`。0 crash。
-- **下一卡**：无。本分支只执行本卡。
+- **划分**：train `4412–4475`；validation `4476–4539`；holdout `4540–4603`。三门全过，0 crash。
+- **对照**：面板锁定时的根买 30 King，现冻结为 `tests/fixtures/opponents/king-buy30-sell25/main.py`。
+- **生产**：根 `main.py` + `actions.json` + `LICENSE.txt`。seed 0 vs PASS 奖励 **195736.0**。
+- **证据**：`src/agent/experiments/results/oss_0909_isolated_adopt/decision.json`。holdout H2H `STRICTLY_BETTER` 60W/2D/2L，Wilson `[0.871, 0.984]`；vs Tschinkel `INCONCLUSIVE`（`not_WORSE` 过）；vs aurax7 `STRICTLY_BETTER`。
+- **下一卡**：无 `PLAN_READY`。下一步是人确认是否上传，不是再开一张研究卡。
 
 ## 5. 滚动目标与计划模式
 
-`CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` 与 `CARD-KING-SHELF-ARENA` 均已结束。
-当前唯一 `PLAN_READY` 是 `CARD-OSS-0909-ISOLATED-ADOPT`。生产对照保持买 30。买 32 / 留 5 出族检验已关闭。开局买麦邻域关闭。
+`CARD-OSS-0909-ISOLATED-ADOPT` 已 `DECIDED_ACCEPT`。没有下一张 `PLAN_READY` 卡：生产已换成 0909，上传仍须人确认 latest-two。买 32 / 留 5 出族检验仍关闭。开局买麦邻域关闭。
 两文件互打必须用 IsolatedFileAgent。seed 0 对 PASS 指纹等于 Tschinkel 或 King 的开源行
 不得拿来凑族外对照。
 

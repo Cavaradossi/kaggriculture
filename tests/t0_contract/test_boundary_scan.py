@@ -60,7 +60,7 @@ def test_layer_table_covers_every_first_party_module():
     """An unregistered module would be reported, so the table must be complete."""
     missing = []
     for cur, dirs, files in os.walk(bs.AGENT):
-        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        dirs[:] = [d for d in dirs if d not in bs.SKIP_DIR_NAMES]
         for fn in files:
             if not fn.endswith(".py"):
                 continue

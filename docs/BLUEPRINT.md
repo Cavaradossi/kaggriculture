@@ -1,20 +1,26 @@
 # Kaggriculture 工程化方案（Blueprint）
 
-## King baseline ownership
+## Production ownership
 
-The root `main.py` is the production King policy after the baseline migration.
-`src/agent/` retains the legacy Hungarian implementation for explicit comparison;
-its configuration does not configure King. `tests/fixtures/submissions/` owns
-byte-frozen submitted source and `manifest.json` records source and package identity.
+The root `main.py` is the production shop-router-0909 policy after
+`CARD-OSS-0909-ISOLATED-ADOPT`. `src/agent/` retains the legacy Hungarian
+implementation for explicit comparison; its configuration does not configure
+production. The displaced King buy 30 / sell 25 control is frozen at
+`tests/fixtures/opponents/king-buy30-sell25/main.py`.
+`tests/fixtures/submissions/` owns byte-frozen submitted source and `manifest.json`
+records source and package identity.
 These fixtures are updated only when adopting a different submitted baseline, remain
 immutable per submission, and retire only when no supported recovery or regression
 check uses them. They are excluded from production packages. No replay or credential
-belongs in this directory. `tools/package.py` defaults to the single-file King;
-`--legacy` explicitly packages the legacy entrypoint and modules.
+belongs in this directory. `tools/package.py` defaults to `main.py` plus
+`actions.json` and `LICENSE.txt`; `--legacy` explicitly packages the legacy
+entrypoint and modules.
 
 This migration is an action-preserving work item, not a strategy research card.
-King is the user-selected production and research control; Tschinkel remains the
-previous safety lineage. Production opening wheat stays buy 30 / sell 25.
+King remains a frozen research control at
+`tests/fixtures/opponents/king-buy30-sell25/main.py`; Tschinkel remains the
+previous safety lineage. Production is shop-router-0909. The displaced King
+opening wheat stays buy 30 / sell 25.
 Local perturbations of that opening (including buy 16 / hold 0 and buy 32 / hold 5)
 are closed: they do not authorize another search or upload. King-family variants
 must pass an out-of-family IsolatedFileAgent panel (Tschinkel plus at least one
@@ -132,8 +138,9 @@ observation
 本节是**磁盘实况的镜像**，不是愿景稿。新增/删除模块必须同步改这里、`tools/boundary_scan.py` 的 `LAYER` 表和下方层级表，三者任一不同步都算漂移。
 
 ```text
-main.py                      # King production：72 步 PROGRAM + 市场近邻；
-                             # 最后可调用对象必须是 agent()；默认 package 只有此文件。
+main.py                      # production shop-router-0909；最后可调用对象必须是 agent()
+actions.json                 # 13 条 719 步商店路线磁带；与 main.py 同目录
+LICENSE.txt                  # Apache 2.0；与 notebook 授权副本一并出包
 legacy_main.py               # Hungarian shim：from src.agent.policy import agent
 src/__init__.py
 src/agent/
@@ -227,7 +234,7 @@ replay_catalog/
 - `safety_layer` 只依赖第 0–1 层与 capability profile，**不依赖对手区间细化与 L3 deny**（保证降级路径不被上层污染）。
 - `degrade` 置于第 0 层同理：降级控制器只可依赖 `contracts` / `budget`，若它反向依赖 planner/ledger，则"预算不足时剥离上层"会先执行一遍被剥离的上层，自相矛盾。
 
-**打包冒烟**：将 `tar.gz` 解压到空目录后，仅经根目录 `main.py` 调用 `agent()`，断言无任何隐式路径/绝对路径/侧车文件依赖；环境注入 `observation`/`configuration` 以 pin 后契约为准。
+**打包冒烟**：将 `tar.gz` 解压到空目录后，仅经根目录 `main.py` 调用 `agent()`，`actions.json` 必须在同一目录；不得有绝对路径或未声明侧车。环境注入 `observation`/`configuration` 以 pin 后契约为准。
 
 ## 5. Capability 三态 + 阻塞矩阵（`capability.py` + `params/caps.json`）
 

@@ -1,7 +1,7 @@
 """Hungarian legacy episode helpers.
 
 This is not the production canary. Production seed-0 vs PASS lives in
-`tests/t6_stress/test_production_fingerprint.py` (root King, 149105.0).
+`tests/t6_stress/test_production_fingerprint.py` (root shop-router-0909).
 These helpers remain for `test_behavioral_search` / `test_planner_behavior`.
 """
 from kaggle_environments import make

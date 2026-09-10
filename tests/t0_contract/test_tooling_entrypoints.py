@@ -38,9 +38,9 @@ def test_checklist_tool_runs_from_the_repo_root(script):
 
 
 def test_print_build_id_identifies_production_source():
-    """King has no runtime parameter sidecars; identify the shipped source."""
+    """Identify the shipped production source, including the 0909 sidecar."""
     out = _run("print_build_id.py").stdout.strip().splitlines()[-1]
-    assert re.fullmatch(r"king\+[0-9a-f]+(-dirty)?\.sha256:[0-9a-f]{64}",
+    assert re.fullmatch(r"oss0909\+[0-9a-f]+(-dirty)?\.sha256:[0-9a-f]{64}",
                         out), out
 
 

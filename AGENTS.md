@@ -72,7 +72,7 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 ## Repository map
 
 - `main.py` is the submission entry point.
-- `src/agent/` retains the legacy policy pipeline; `src/agent/params/` configures that policy. `legacy_main.py` explicitly selects it; default packages contain only root `main.py`.
+- `src/agent/` retains the legacy policy pipeline; `src/agent/params/` configures that policy. `legacy_main.py` explicitly selects it; default packages contain root `main.py` plus `actions.json` and `LICENSE.txt`.
 - `src/agent/ledger/` is the single source for economic/accounting derivations.
 - `tools/` is offline-only evaluation, replay, packaging, and audit tooling.
 - `tests/t0_*` through `tests/t6_*` are the layered verification suite.
@@ -80,7 +80,7 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 
 ## Non-negotiable runtime rules
 
-1. The package exposes `agent()` through root `main.py`; no absolute paths or sidecar dependencies.
+1. The package exposes `agent()` through root `main.py`; no absolute paths. Production shop-router-0909 also ships `actions.json` and Apache `LICENSE.txt` at the archive root.
 2. Respect the per-turn and total overage budgets. No online search, MCTS, model fitting, or large-model inference.
 3. ONLINE code contains no assertions as control flow; on unexpected input, return a schema-valid safe fallback.
 4. NW starts unlocked; paid quadrants follow the engine's frozen land order. Do not infer land semantics from informal names.

@@ -23,7 +23,7 @@ def test_frozen_submission_identity(name, tmp_path):
 @pytest.fixture
 def namespaces():
     before = load_namespace(FIXTURES / "king/main.py")
-    after = load_namespace(ROOT / "main.py")
+    after = load_namespace(ROOT / "tests/fixtures/opponents/king-buy30-sell25/main.py")
     mapping = json.loads((ROOT / "src/agent/experiments/results/baseline_cleanup/name_map.json").read_text())["king_symbols"]
     return before, after, mapping
 

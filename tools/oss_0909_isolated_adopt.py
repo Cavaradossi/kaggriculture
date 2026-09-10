@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Isolated 0909 adopt panel. Offline only. Does not write root main.py."""
+"""Isolated 0909 adopt panel. Offline only. Root replacement is a later record step."""
 from __future__ import annotations
 
 import argparse
@@ -39,7 +39,7 @@ FIXTURE_DIR = ROOT / "tests" / "fixtures" / "opponents" / "oss-shop-router-0909"
 H2H_ID = "king-buy30"
 TSCHINKEL_ID = "tschinkel-router"
 AURAX7_ID = "oss-aurax7-reactive-router"
-CONTROL_RELATIVE = "main.py"
+CONTROL_RELATIVE = "tests/fixtures/opponents/king-buy30-sell25/main.py"
 SEED_BLOCK = "4412-4603"
 SPLITS = {
     "train": (4412, 4475),
