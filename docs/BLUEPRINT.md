@@ -14,8 +14,14 @@ belongs in this directory. `tools/package.py` defaults to the single-file King;
 
 This migration is an action-preserving work item, not a strategy research card.
 King is the user-selected production and research control; Tschinkel remains the
-previous safety lineage. Historical submission roles and observations are not
-rewritten as current online status. Behavioral changes require a separate gate.
+previous safety lineage. Production opening wheat stays buy 30 / sell 25.
+Local perturbations of that opening (including buy 16 / hold 0 and buy 32 / hold 5)
+are closed: they do not authorize another search or upload. King-family variants
+must pass an out-of-family IsolatedFileAgent panel (Tschinkel plus at least one
+shelf row whose seed-0-vs-PASS digest differs from King and Tschinkel) before
+upload consideration. Beating an in-family clone is not that panel. Historical
+submission roles and observations are not rewritten as current online status.
+Other behavioral changes still require a separate gate.
 
 > 对齐真源：MODELING.md / COMPETITION_OVERVIEW.md 机制复核 2026-08-11；TESTING.md 风险目录复核 2026-08-11
 > 版本追踪：E0 冻结时一并记录 MODELING.md / COMPETITION_OVERVIEW.md / TESTING.md 内容哈希与 `kaggriculture.py` 哈希，供 BUILD_ID 反查与防漂移。

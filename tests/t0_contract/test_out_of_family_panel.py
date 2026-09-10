@@ -214,6 +214,26 @@ def test_paired_games_encode_comparison_for_wilson():
     assert summary["paired_score"] == 0.5
 
 
+def test_paired_draw_is_same_seed_score_not_cash_tie():
+    """Both roles lose both seats: paired draw, even when cash never ties."""
+    candidate = [
+        {"seed": 1, "our_reward": 1000.0, "opp_reward": 9000.0, "status": "DONE"},
+        {"seed": 1, "our_reward": 1100.0, "opp_reward": 9100.0, "status": "DONE"},
+    ]
+    control = [
+        {"seed": 1, "our_reward": 2000.0, "opp_reward": 8000.0, "status": "DONE"},
+        {"seed": 1, "our_reward": 2100.0, "opp_reward": 8100.0, "status": "DONE"},
+    ]
+    cand = side_report(candidate)
+    ctrl = side_report(control)
+    assert (cand["wins"], cand["draws"], cand["losses"]) == (0, 0, 1)
+    assert (ctrl["wins"], ctrl["draws"], ctrl["losses"]) == (0, 0, 1)
+    summary = seed_cluster_summary(
+        paired_games_from_outcomes(cand["rows"], ctrl["rows"]))
+    assert (summary["wins"], summary["draws"], summary["losses"]) == (0, 1, 0)
+    assert summary["paired_score"] == 0.5
+
+
 def test_side_report_does_not_use_margin_sum_for_score():
     rows = [
         {"seed": 0, "our_reward": 200.0, "opp_reward": 100.0, "status": "DONE"},

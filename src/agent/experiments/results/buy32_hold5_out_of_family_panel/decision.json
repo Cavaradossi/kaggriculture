@@ -61,7 +61,38 @@
         "control_vs_opponent_paired_score": 0.0625,
         "note": "Absolute scores are diagnostic. The gate used paired_vs_control."
       }
-    ]
+    ],
+    "wdl_audit": {
+      "rule": "win iff our_reward > opp_reward; draw iff equal cash; no margin threshold",
+      "exact_cash_ties": {
+        "oss-shop-router-0909": 0,
+        "tschinkel-router": 0
+      },
+      "head_to_head_games": {
+        "oss-shop-router-0909": {
+          "candidate": {"wins": 0, "draws": 0, "losses": 128, "min_abs_margin": 5204.0},
+          "control": {"wins": 8, "draws": 0, "losses": 120, "min_abs_margin": 182.0}
+        },
+        "tschinkel-router": {
+          "candidate": {"wins": 58, "draws": 0, "losses": 70, "min_abs_margin": 12.0},
+          "control": {"wins": 120, "draws": 0, "losses": 8, "min_abs_margin": 14.0}
+        }
+      },
+      "paired_draws_are_not_head_to_head_draws": {
+        "oss-shop-router-0909": {
+          "paired_draws": 60,
+          "both_lost_to_opponent": 60,
+          "both_won": 0,
+          "paired_losses_seeds": [4233, 4248, 4256, 4264]
+        },
+        "tschinkel-router": {
+          "paired_draws": 33,
+          "both_won": 27,
+          "both_lost": 2,
+          "same_nonzero_split": 4
+        }
+      }
+    }
   },
   "validation": {
     "seeds": "4270-4333",
@@ -82,6 +113,11 @@
     "read validation",
     "read holdout",
     "retune buy/hold",
-    "revisit this hypothesis"
-  ]
+    "revisit this hypothesis",
+    "opening wheat local perturbation"
+  ],
+  "standing_practice": {
+    "out_of_family_panel": "keep as promotion gate for King-family variants; in-family clone H2H cannot authorize upload",
+    "opening_wheat": "frozen at production buy 30 / sell 25; do not retune"
+  }
 }

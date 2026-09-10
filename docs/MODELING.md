@@ -658,7 +658,7 @@ control_game_margin   = control_reward - control_opponent_reward
 paired_delta_margin   = candidate_game_margin - control_game_margin
 ```
 
-候选自身余额变化不是 W/D/L；候选对弱 bot 的绝对胜率也不是相对 production control 的改进。镜像座位用于消除 seat bias，同一 seed 的两个座位不能被当作两个独立随机世界。
+候选自身余额变化不是 W/D/L；候选对弱 bot 的绝对胜率也不是相对 production control 的改进。镜像座位用于消除 seat bias，同一 seed 的两个座位不能被当作两个独立随机世界。族外面板上的配对 W/D/L 比较的是「同一 seed 上候选相对对照的 seed 均值」：两边都输给对手会记成配对平局，即使两局现金都不相等。无 margin 阈值；逐局平局只在 `our_reward == opp_reward`。
 
 Wilson 区间只适用于事前明确定义的二项事件。game-margin CVaR、severe-loss rate、crash、illegal 和 timeout 应单独报告；单局 minimum 可以归因，但不应在没有预注册的情况下独自否决候选。样本不足的正确结论是 `INCONCLUSIVE`。
 
@@ -671,6 +671,7 @@ Wilson 区间只适用于事前明确定义的二项事件。game-margin CVaR、
 
 - replay 中的强手配比只能生成候选，不能直接授权复制；晋级依赖隔离、闭环、配对门禁。
 - 无条件静态旋钮的局部搜索不能证明全局最优；失败结果只约束已搜索邻域与当时的对手/seed 分布。
+- 生产 King 的开局买麦（买 30 / 卖 25）对其自身对局是校准过的。只改买量 ±2 或沿买/留格子做 Hooke–Jeeves 局部搜索，已在买 16 / 留 0（公开崩）和买 32 / 留 5（族外对 Tschinkel 绝对得分 0.938→0.453）上失败。该邻域关闭，不授权再搜开局买麦。
 - 行为分歧若没有反事实 outcome 标签，不能作为 IF 规则的价值标签。
 - 任何历史 winner 在代码、引擎、生产基线或门禁口径变化后，都必须重新验证，不能沿用旧授权。
 - 打赢冻结 replay 轨迹不是打赢该队线上策略；开环 replay 不是反事实价值，也不能单独证明 oracle gap。
