@@ -1,0 +1,102 @@
+{
+  "experiment_id": "KING-SHELF-ARENA-001",
+  "card": "CARD-KING-SHELF-ARENA",
+  "class": "DIAGNOSTIC",
+  "decision": "DECIDED_ACCEPT_DIAGNOSTIC",
+  "decided_at": "2026-09-10T11:33:39Z",
+  "decision_date": "2026-09-10",
+  "timezone": "Asia/Shanghai",
+  "branch": "exp/win/king-shelf-arena",
+  "base_main_commit": "4831594",
+  "preregistration_commit": "548c104",
+  "archive_tag": "archive/win/king-shelf-arena",
+  "problem_ids": ["EVAL-01"],
+  "decision_reason": "The preregistered survey is complete and its summary matches all recorded games. This accepts the diagnostic deliverable, not a strategy promotion or a ranking of the opponent field.",
+  "production": {
+    "path": "main.py",
+    "opening": "buy 30 / sell 25",
+    "changed_from_base_main": false,
+    "source_sha256_at_closeout": "708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48"
+  },
+  "survey": {
+    "plan_captured_at": "2026-09-10T09:28:08.963882+00:00",
+    "summary_captured_at": "2026-09-10T10:13:43.201091+00:00",
+    "seeds": {"lo": 4400, "hi": 4411},
+    "seats_per_seed": 2,
+    "playable_rows": 18,
+    "distinct_action_fingerprints": 15,
+    "games": 432,
+    "duplicate_game_keys": 0,
+    "missing_games": 0,
+    "extra_games": 0,
+    "crashes_observed_by_runner": 0,
+    "nonfinite_rewards": 0,
+    "summary_recompute_equal": true,
+    "cluster_rule": "per_game_wdl_mean_by_seed",
+    "metric": "Absolute production King W/D/L against each opponent; candidate-control sign comparison is not used.",
+    "skipped_self": "king-buy30",
+    "skipped_missing_files": [
+      "oss-y3uanm-v4-impact",
+      "oss-yamakawanin-adaptive-multi-route"
+    ],
+    "report": "src/agent/experiments/results/king_shelf_arena/survey.json",
+    "recorded_games": "src/agent/experiments/results/king_shelf_arena/survey_games.jsonl"
+  },
+  "conclusions": [
+    "Shop-based action-table opponents usually beat production King in this fixed survey. Median cash margin against King does not rank those opponents against each other.",
+    "King beats the frozen Tschinkel and matching-fingerprint shelf rows in this survey, often by small margins. Later Tschinkel notebook variants score better against King.",
+    "Our buy-32 and buy-16 fixtures also beat King in this survey. These within-family results do not reverse the completed out-of-family rejection or authorize opening-wheat search.",
+    "Public King has twelve tied seed clusters, but its individual games are 1 win, 22 draws and 1 loss from King's perspective. Seed 4411 has opposite seat margins of +457 and -457; the other games have equal cash.",
+    "Different full-game action fingerprints are not proof of independent strategy families. A shared fingerprint is not proof of equality in every state.",
+    "The ten public rows in the existing license_review_candidates field are a survey list only. No license review or package adoption was performed."
+  ],
+  "supplemental_identity": {
+    "registration_status": "UNREGISTERED_POSTHOC",
+    "purpose": "Identity comparison only; preserve the observed artifacts without extending the original preregistration.",
+    "original_preregistered_probe": "seed 0 versus PASS",
+    "additional_probe": "six shelf rows, fifteen pairs, both seats, seed 0",
+    "games": 30,
+    "crashes_observed_by_runner": 0,
+    "original_capture_time": null,
+    "time_note": "The original identity JSON has no run timestamp or source command. Closeout audit time and hashes do not reconstruct the original run time.",
+    "part_of_survey": false,
+    "authorizes_wilson_ranking": false,
+    "authorizes_promotion": false,
+    "report": "src/agent/experiments/results/king_shelf_arena/cluster_identity.json"
+  },
+  "verification": {
+    "audit_report": "src/agent/experiments/results/king_shelf_arena/audit.json",
+    "focused_tests_command": ".venv/Scripts/python.exe -m pytest -q tests/t0_contract/test_king_shelf_arena.py tests/t0_contract/test_opponent_shelf.py tests/t0_contract/test_winrate_gate_policy.py",
+    "focused_tests_result": "28 passed in 3.12s",
+    "shelf_audit": "ok 21 rows",
+    "shelf_audit_include_untracked": "Fails only for the two missing files already skipped by the preregistered survey; no hash drift among played sources.",
+    "new_games_run_at_closeout": 0
+  },
+  "evidence_limits": [
+    "Twelve seeds per opponent are screening evidence, not a promotion gate or an estimate of current leaderboard rank.",
+    "The JSONL records rewards and runner status, not a full replay, both final player statuses, step counts, or illegal-action counts. Zero observed crashes does not certify zero illegal actions or full release compliance.",
+    "The original plan did not freeze control and opponent source hashes. Current source hashes and checked-in base code are closeout provenance, not a fabricated run-time snapshot.",
+    "The supplemental seed-0 head-to-head probe cannot authorize holdout access, promotion, or closure of an architecture family.",
+    "Unverified third-party source and action tables remain outside production and tracked opponent fixtures. Beating a shelf artifact is not beating the author's online private strategy."
+  ],
+  "seeds": {
+    "closed_block": "4400-4411",
+    "next_unused_start": 4412,
+    "new_block_allocated": false,
+    "buy32_validation_and_holdout": "unread; 4206-4397 remains closed"
+  },
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "upload": false,
+  "package_built": false,
+  "license_review_started": false,
+  "opening_wheat_search_closed": true,
+  "portfolio_decision": "STOP_AND_REPORT",
+  "next_card": null,
+  "next_card_reason": "The user has not authorized an action-table generator or a new opponent round robin. Either requires an explicitly named new card and a new branch from freshly fetched origin/main. No second card starts on this branch.",
+  "discussion_only": [
+    "Self-generated economic action tables are a candidate direction; published tables do not disclose their complete generation method or prove that more tables improve strength.",
+    "C++ is an execution option whose value depends on measured runtime cost; changing language does not by itself improve economic decisions.",
+    "A future opponent round robin could compare distinct strategies directly, but no new matches are authorized here."
+  ]
+}

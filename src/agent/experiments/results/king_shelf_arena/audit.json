@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "kind": "research_card_closure_audit",
+  "card": "CARD-KING-SHELF-ARENA",
+  "audited_at": "2026-09-10T11:30:40Z",
+  "artifact_hashes_observed_at": "2026-09-10T11:28:16.549562Z",
+  "scope": "Closure audit of existing survey and supplemental identity artifacts. No new games, no buy-32 validation or holdout access, and no license review. Hashes describe files observed during this audit; they are not claimed to have been frozen at the original run time.",
+  "repository": {
+    "base_main_commit": "4831594",
+    "prereg_commit": "548c104",
+    "branch_observed": "exp/win/king-shelf-arena",
+    "production_diff_from_base": [],
+    "production_diff_command": "git diff --exit-code 4831594 -- main.py",
+    "production_diff_exit_code": 0
+  },
+  "survey": {
+    "plan_captured_at": "2026-09-10T09:28:08.963882+00:00",
+    "summary_captured_at": "2026-09-10T10:13:43.201091+00:00",
+    "games": 432,
+    "playable_rows": 18,
+    "unique_g0_pass_digests": 15,
+    "seed_range": {"lo": 4400, "hi": 4411},
+    "seed_count": 12,
+    "seats_per_opponent_seed": 2,
+    "key_fields": ["opponent_id", "seed", "candidate_first"],
+    "expected_keys": 432,
+    "unique_keys": 432,
+    "duplicate_keys": 0,
+    "missing_keys": 0,
+    "extra_keys": 0,
+    "status_counts": {"DONE": 432},
+    "nonfinite_reward_values": 0,
+    "crashes_observed_by_runner": 0,
+    "summary_recompute": {
+      "method": "Read existing plan.json and survey_games.jsonl; call tools.king_shelf_arena.summarize_arena(plan.playable, rows, plan.skipped); compare every returned field to survey.json; separately compare survey.games to JSONL row count.",
+      "equal": true,
+      "differing_fields": [],
+      "game_count_equal": true
+    },
+    "skipped": [
+      {"agent_id": "king-buy30", "reason": "skip_self"},
+      {"agent_id": "oss-y3uanm-v4-impact", "reason": "missing file", "path": ".research/open_source/extracted_agents/oss-y3uanm-v4-impact/main.py"},
+      {"agent_id": "oss-yamakawanin-adaptive-multi-route", "reason": "missing file", "path": ".research/open_source/extracted_agents/oss-yamakawanin-adaptive-multi-route/main.py"}
+    ],
+    "public_king_comparison": {
+      "opponent_id": "oss-king-v4e-rc4-public",
+      "game_count": 24,
+      "game_wins": 1,
+      "exact_cash_draws": 22,
+      "game_losses": 1,
+      "seed_wins": 0,
+      "seed_draws": 12,
+      "seed_losses": 0,
+      "king_seed_score": 0.5,
+      "mean_margin": 0.0,
+      "median_margin": 0.0,
+      "gap_lt_100_share": 0.9166666666666666,
+      "nonzero_margin_games": [
+        {"seed": 4411, "candidate_first": true, "king_seat": 0, "our_reward": 99249.0, "opp_reward": 98792.0, "king_minus_opponent": 457.0, "status": "DONE"},
+        {"seed": 4411, "candidate_first": false, "king_seat": 1, "our_reward": 98792.0, "opp_reward": 99249.0, "king_minus_opponent": -457.0, "status": "DONE"}
+      ],
+      "interpretation": "Twelve tied seed means and median margin zero do not mean all 24 games have equal cash. The two nonzero margins cancel within seed 4411. This audit does not attribute their cause to a policy difference or prove global behavior equivalence."
+    }
+  },
+  "shelf_audits": [
+    {
+      "command": ".venv\\Scripts\\python.exe -B tools/opponent_shelf.py audit",
+      "exit_code": 0,
+      "stdout": "ok 21 rows",
+      "failures": []
+    },
+    {
+      "command": ".venv\\Scripts\\python.exe -B tools/opponent_shelf.py audit --include-untracked",
+      "exit_code": 1,
+      "failures": [
+        "missing file: D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\oss-y3uanm-v4-impact\\main.py (oss-y3uanm-v4-impact)",
+        "missing file: D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\oss-yamakawanin-adaptive-multi-route\\main.py (oss-yamakawanin-adaptive-multi-route)"
+      ],
+      "source_or_sidecar_hash_drift_reported": false,
+      "missing_files_match_survey_skips": true,
+      "closure_effect": "Expected optional local rows are recorded as not loadable under this preregistration; the two missing files do not invalidate the 18 completed rows."
+    }
+  ],
+  "catalog_capture_metadata": {
+    "selected_rows": 18,
+    "recorded_capture_times": [
+      {"captured_at": "2026-09-10T00:30:00+08:00", "row_count": 3, "kind": "file"},
+      {"captured_at": "2026-09-09T16:33:19.873313+00:00", "row_count": 15, "kind": "research_untracked"}
+    ],
+    "source_reference": "replay_catalog/opponent_shelf.json source, source_sha256, extra_sha256 and captured_at fields",
+    "interpretation": "These are catalog-recorded capture times and source descriptions, not a new external fetch or proof of an original download execution time."
+  },
+  "supplemental_identity": {
+    "classification": "UNREGISTERED_POSTHOC",
+    "artifact": "src/agent/experiments/results/king_shelf_arena/cluster_identity.json",
+    "original_captured_at": null,
+    "original_execution_command": null,
+    "original_source_field": null,
+    "reason": "The original preregistration specified a seed-0 versus PASS identity probe. The separate six-agent seed-0 H2H matrix was not preregistered and its JSON contains no captured_at or source field. Preserve it as a post-hoc diagnostic supplement without backfilling preregistration or original execution time.",
+    "agent_ids": [
+      "oss-shop-router-0909",
+      "oss-seven-turn-rescue",
+      "oss-tetsutani-market-smart",
+      "oss-shop-router-0908",
+      "oss-aurax7-reactive-router",
+      "oss-ahmed-v27"
+    ],
+    "seeds": [0],
+    "agent_count": 6,
+    "pair_count": 15,
+    "games": 30,
+    "unique_game_keys": 30,
+    "status_counts": {"DONE": 30},
+    "exact_cash_ties": 1,
+    "read_only_recomputations": {
+      "king_side_from_arena_jsonl_equal": true,
+      "h2h_summary_from_existing_h2h_games_equal": true,
+      "six_current_main_and_selected_sidecar_hashes_equal": true,
+      "method": "Load cluster_identity.py without calling main or run_h2h; call king_side_compare(load_rows(), CLUSTER), summarize_h2h(existing h2h_games), and sidecar_report(current catalog), then compare to existing JSON fields.",
+      "identity_sidecar_names": ["actions.json", "model.json", "router_parent.py"]
+    },
+    "limits": [
+      "Seed-0 H2H is not an independent win-rate ranking or promotion gate.",
+      "Matching rewards on the observed King survey do not prove matching actions or behavior on all states.",
+      "A matching G0 PASS action fingerprint is probe equivalence, not proof of a distinct or identical strategy family.",
+      "The supplemental sidecar comparison covers only its three named sidecar types; the separate shelf audit covers catalog-listed extras.",
+      "No license eligibility conclusion is made."
+    ]
+  },
+  "sha256_observed_at_closure": {
+    "main.py": "708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48",
+    "replay_catalog/opponent_shelf.json": "61689ad9f7928c54f26c5566fb400affe9770bef504b1fdbeb5b835f1b3ee2c6",
+    "src/agent/experiments/results/king_shelf_arena/cluster_identity.json": "f2c6534a408cc9277c2bfbce0494d2eb033dae7e71f4a0d0020030818b8ff03c",
+    "src/agent/experiments/results/king_shelf_arena/cluster_identity.py": "bc6df4a0eee6e9872c0cb36eeb8da4428f46fe9642cf407fbc2cc4fd89f5d868",
+    "src/agent/experiments/results/king_shelf_arena/plan.json": "ff4a42cc8c3f2c2fa473710b3c265fe7cab8c74f39aed8b30d30760dcbf68a40",
+    "src/agent/experiments/results/king_shelf_arena/survey.json": "17214c199b5cbb5d423a9d278a1464b184540a98717cde2a9fb91efa57fbdac2",
+    "src/agent/experiments/results/king_shelf_arena/survey.log": "afb29cadc6952cdbb0beab4bbcaacef41698b6ffbfff883edd265dc371891946",
+    "src/agent/experiments/results/king_shelf_arena/survey_games.jsonl": "892bea0e2a9f94a0ca12fa2bce01799cab79356e80e57ec1e5deb918658880ce"
+  },
+  "evidence_limits": [
+    "plan.json records paths and G0 fingerprints but does not embed the run-time control/opponent source hashes or catalog hash. The closure hashes cannot retroactively prove original run-time byte identity.",
+    "The existing survey report has captured_at, but per-game execution timestamps and the original survey command line are not preserved in JSONL.",
+    "cluster_identity.json has no original captured_at or source. Filesystem timestamps were not substituted for capture time.",
+    "run_game records the King's final status and catches invocation failures from both agents. Existing JSONL does not preserve both final statuses, exact step counts or illegal-action counts. DONE and zero detected crashes must not be expanded to an independent per-game proof of 720 steps and zero illegal actions.",
+    "The twelve-seed survey is descriptive across fixed executable shelf rows. It does not establish public leaderboard superiority, an independent-family count, or a production promotion."
+  ],
+  "closure_assessment": {
+    "survey_integrity_blockers": [],
+    "recommended_decision": "DECIDED_ACCEPT_DIAGNOSTIC",
+    "production_changed": false,
+    "upload_authorized": false,
+    "next_card_authorized": false
+  }
+}

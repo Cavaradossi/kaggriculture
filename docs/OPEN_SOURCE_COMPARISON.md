@@ -44,7 +44,7 @@
 
 许可证结论：Apex/Adaptive 的部分 C++ 单元可见 Apache-2.0 SPDX，800 paired 引用的上游 router 声称 Apache-2.0；这些都不自动覆盖整个 notebook、嵌入轨迹或附属数据。五份手动下载源完整授权未核验，当前只允许静态研究，生产移植仍须逐来源完成许可证与来源审计。
 
-本地实现的主要优势是可验证性：引擎 1.32.7 已 pin，生产是根 `main.py` 的 King 72 步块加市场近邻，`ledger` 统一经济推导仍服务 legacy Hungarian，回放 catalog 对 raw、哈希和派生指标 fail-closed。Hungarian 路由是 `legacy_main.py` 入口，不是默认提交包。本 checkout 没有 `.research/open_source`。
+本地实现的主要优势是可验证性：引擎 1.32.7 已 pin，生产是根 `main.py` 的 King 72 步块加市场近邻，`ledger` 统一经济推导仍服务 legacy Hungarian，回放 catalog 对 raw、哈希和派生指标 fail-closed。Hungarian 路由是 `legacy_main.py` 入口，不是默认提交包。本地提取物可位于 gitignored `.research/open_source/extracted_agents/`；各行是否存在及哈希是否匹配须由货架审计确认。
 
 本地实现的主要短板是 King 不是统一最优规划器；上层决策与开源 notebook 的作者胜率都不能代替 EVAL-01 闭环。大量历史实验模块是有意保留的离线证据，不应仅因文件名含 `e6`、`q56`、`v2` 等标识而删除。
 
@@ -109,5 +109,5 @@ Adaptive Farm）与分析本不是 IsolatedFileAgent。许可证仍为 `UNVERIFI
 ### 2026-09-10 oss-families 指针
 
 家族指纹在 `replay_catalog/references/oss-families.json`（`kind=oss_family_fingerprint`）。
-本 checkout 没有 `.research/open_source`；不得把其他 worktree 路径写进契约。
+本地提取物不是 Git 资产；不得把其他 worktree 路径写进契约。
 G0 与 Tschinkel 相同的行不得当独立族外对照。

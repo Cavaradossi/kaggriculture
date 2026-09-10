@@ -2290,3 +2290,16 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - `SUBMISSIONS.md` 只记录实际上传与 artifact 复盘；没有可靠旧证据时标 `LEGACY_NO_REVIEW`，禁止补写故事。
 - 远端实验结果必须带 branch、commit 和 evidence path。只有选择性审计合入后，才可称为 `main` 资产。
 - 在线动作前重新查询 submission、latest-2 和额度；本文不缓存操作授权。
+
+## 2026-09-10 CARD-KING-SHELF-ARENA
+
+- 来源：`exp/win/king-shelf-arena`，基于 `4831594`；预注册及工具提交 `548c104`。固定生产 King 买 30 / 卖 25，对可加载货架行筛查；不改策略、不上传。
+- 样本：survey `4400–4411`，18 个对手、双座位，432 局全部 DONE。计划记录于 `2026-09-10T09:28:08.963882+00:00`，汇总生成于 `2026-09-10T10:13:43.201091+00:00`。逐局唯一键完整，重算与 `survey.json` 全部字段一致。跳过自身 King；`oss-y3uanm-v4-impact` 与 `oss-yamakawanin-adaptive-multi-route` 缺源码，未假装运行。以下 W/D/L 为 **King 视角的 seed 聚类结果**；中间 seed 均值不等于现金平局。
+- 主要结果：对 `tschinkel-router`、`oss-farming-score`、`oss-tetsutani-shape-the-shop`，King 均为 12W/0D/0L，中位现金差 +122；公开 King notebook 为 0W/12D/0L，逐局实际为 1W/22D/1L。seed 4411 两座位的 King 分差为 +457 / -457，其余 22 局现金相等；seed 均值全平与平均分差 0 不等于逐局全平，也不能仅凭这两局断言策略不同。King 对自己的买 32 为 0W/0D/12L，对买 16 为 1W/0D/11L；这些族内结果不改变买 32 族外否决。
+- 商店路线：King 对 0909、seven-turn、tetsutani-market-smart 均为 1W/0D/11L；对 aurax7 与 ahmed-v25 均为 0W/1D/11L；对 0908 为 1W/1D/10L。Tschinkel 后作 `oss-tschinkel-95-5` 为 3W/1D/8L、`oss-tschinkel-93-8` 为 5W/1D/6L。这是小样本筛查，不给这些对手排总体实力座次，也不代表击败对应队伍的线上私有策略。
+- 身份补充：保留 `cluster_identity.py/json`。0909 / seven-turn / tetsutani-market-smart 整局动作指纹不同；survey 对应的 24 局 King 现金全部相同、对手现金全部不同。seven-turn 的 `router_parent.py` 与 0909 的 `main.py` 相同；seven-turn 与 tetsutani-market-smart 共用另一份 `actions.json`。原预注册仅列 seed 0 对 PASS，后来六个对手之间 30 局 seed 0 互打标为 `UNREGISTERED_POSTHOC` 身份补充：不计入 432 局、不用于 Wilson 排名或晋级，不补写原预注册。原身份文件没有内置运行时间；其文件哈希与结项审计时间另记在 `decision.json`。
+- 身份探针中，上述三者互打现金差为 2 / 5 / 7；aurax7 对 King 的中位优势更大，却在 seed 0 互打输给 0909。只能说明“对 King 分差”不能代替两者直接对局，不能由此给簇内排座次。源码家族解释继续引用 `replay_catalog/references/oss-families.json` 与 `docs/OPEN_SOURCE_COMPARISON.md`，不因共享部分文件而合并许可证。
+- 验证：竞技场、货架、逐局聚类的既有聚焦测试 28 passed；货架默认 audit 通过。包含本地提取物的完整 audit 仅报上述两份计划内缺失源码，已参赛文件无哈希漂移。生产根文件与 `4831594` 一致。
+- 决策：`DECIDED_ACCEPT_DIAGNOSTIC`；交付固定样本结果和已有候选名单，停止。`UNVERIFIED` 只作对手，不进入生产或夹具；本卡未开展许可证审查。种子 `4400–4411` 已决且不重用，后续块从 `4412` 起，未新分配。
+- 后续：`STOP_AND_REPORT`，没有 `PLAN_READY`。自主离线生成动作表是值得讨论的方向，但公开动作表不公开其完整生成方法，更多表也不自动证明收益；C++ 是执行载体。磁带工厂和去重后夜间互打均待操作者点名，必须另从最新 fetched `origin/main` 新开分支，本卡不启动。
+- 证据：`src/agent/experiments/results/king_shelf_arena/{decision.json,survey.json,survey_games.jsonl,plan.json,cluster_identity.json,cluster_identity.py}`。归档标签 `archive/win/king-shelf-arena` 标识结项源码。

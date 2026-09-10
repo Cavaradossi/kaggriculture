@@ -15,7 +15,12 @@ train 未过：相对买 30，买 32 / 留 5 在族外面板上不是 `STRICTLY_
 `56114315` King restore **1863.5**。已挤出冻结包 `56114304` 买 32 / 留 5 **1962.5**。
 冻结分不可与活跃分排序。再传一次会挤掉 restore。**一包都不传。**
 
-种子 `3982–4205` 与 `4206–4397` 不重用。下一张诊断卡若开跑，用未见块 `4400+`。
+`CARD-KING-SHELF-ARENA` 已完成并结项为 `DECIDED_ACCEPT_DIAGNOSTIC`：
+生产 King 对 18 个可加载货架行，survey `4400–4411` 双座位共 432 局，0 crash。
+汇总生成于 `2026-09-10T10:13:43.201091+00:00`，仅描述该固定筛查样本。
+当前 `STOP_AND_REPORT`，没有 `PLAN_READY` 卡。
+
+种子 `3982–4205`、`4206–4397`、`4400–4411` 不重用。下一未用块从 `4412` 起；本轮不分配新种子。
 
 ## 2. 路线组合看板
 
@@ -24,14 +29,19 @@ train 未过：相对买 30，买 32 / 留 5 在族外面板上不是 `STRICTLY_
 | `CARD-OPPONENT-SHELF` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
 | `CARD-EVAL-GATE-PROD-CONTRACT` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
 | `CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` | `PRODUCTION_CANDIDATE` | `DECIDED_REJECT` |
-| `CARD-KING-SHELF-ARENA` | `DIAGNOSTIC` | `RUNNING` |
+| `CARD-KING-SHELF-ARENA` | `DIAGNOSTIC` | `DECIDED_ACCEPT_DIAGNOSTIC` |
 
 `STOP_AND_REPORT`（行为线）：买 32 / 留 5 相对买 30 未能在 Tschinkel + shop-router-0909 上过门。
 对照仍为源码买 30。不得把买 32 / 留 5 写入生产。开局买麦邻域关闭。
 
-下一张唯一最高优先级卡是 `CARD-KING-SHELF-ARENA`：用现成 IsolatedFileAgent harness，让生产买 30
-对货架上每一家可加载行打绝对 W/D/L。零上传。压过 King 的 `UNVERIFIED` 行不得进包，须先走许可证审查。
-本卡必须从合入后的事实线新开 `exp/win/king-shelf-arena`，不得在买 32 实验分支上续做。
+竞技场完成了生产 King 的货架筛查。商店动作表路线在本样本上明显压过 King，Tschinkel
+原版及同指纹行被 King 小幅击败；自己的买 32、买 16 夹具也能击败 King，因此不能把
+“打赢 King”当族外晋级门。完整结果与身份补充见 `src/agent/experiments/results/king_shelf_arena/`。
+`UNVERIFIED` 行仍只作对手；结果里的许可证审查名单不是采用许可，本卡不开展许可证审查。
+
+下一方向只讨论：自主离线生成经济动作表，或去重后的对手互打。两者均未获开工授权，
+没有下一张可执行卡。必须由操作者点名，再从最新 fetched `origin/main` 新开 `exp/win/...`；
+不得在竞技场分支续开第二张卡。C++ 仅是可能的执行载体，不以换语言推断策略增益。
 
 开源核血缘在 `replay_catalog/references/oss-families.json`，不是研究卡。现榜走路普查见
 `top-tape-census-*.json`，引用须带 `captured_at`，禁止把名次写进本节当当前状态。
@@ -93,7 +103,7 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 ### CARD-KING-SHELF-ARENA
 
-- **class**：`DIAGNOSTIC`；**submission_capable**：`no`；**distance_to_upload**：`none`；**状态**：`RUNNING`。
+- **class**：`DIAGNOSTIC`；**submission_capable**：`no`；**distance_to_upload**：`none`；**状态**：`DECIDED_ACCEPT_DIAGNOSTIC`。
 - **Problem**：`EVAL-01`（生产 King 对可执行货架行的绝对 W/D/L 摸底）。
 - **假设**：根 `main.py` 买 30 对 `replay_catalog/opponent_shelf.json` 每一家可加载 IsolatedFileAgent 行，用未见种子双座位打绝对 seed 聚类 W/D/L，足以排出谁压过生产 King，并标出与 King / Tschinkel 指纹碰撞的同族行。不假设任何一行可进包。
 - **唯一变化**：离线竞技场 harness（生产 King 文件代理 vs 货架行）。不改根 `main.py`，不改开局买麦，不上传。
@@ -102,15 +112,19 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 - **指标**：逐局现金 `>`/`=`/`<` → 1/0.5/0，再按 seed 取均值；Wilson n = seed 数。主表按绝对 seed 得分排序，**不用**候选相对另一 King 的 `paired_cluster_value`。指纹与 King 或 Tschinkel 相同的行标 `same-fingerprint`，不得算成额外族外胜。median margin 与 `|gap|<100` 只防误读，不宣布领先。
 - **门**：0 crash。缺路径跳过。`UNVERIFIED` 可当对手打，**不得**拷进 `src/agent`、根 `main.py` 或 `tests/fixtures/opponents/`。压过 King 的行只进许可证审查名单。CI 缺 gitignored 提取物不得红灯。
 - **预算**：约 12 seed × 2 座位 × 可加载行数；断点 JSONL；无在线搜索、无 MCTS。
-- **停止 / 决策**：写出排名与许可证审查名单后 `DECIDED_ACCEPT_DIAGNOSTIC` 或等价结项。不授权整包采用、不授权上传、不授权再动开局买麦。
-- **oracle**：引擎 pin `kaggle-environments==1.32.7` 下 IsolatedFileAgent 满 720 局现金。
+- **结果**：432 局 = 18 行 × 12 seed × 双座位，全部 DONE；汇总与逐局 JSONL 重算一致。两份缺失源码如实跳过；跳过 King 自身。公开 King 的 seed 聚类 0W/12D/0L 对应逐局 1W/22D/1L，seed 4411 两座位分差 +457 / -457，并非逐局全平。现成聚焦测试 28 passed。货架默认 audit 通过；包含本地提取物的 audit 仅报计划内两份缺失文件，已参赛文件无哈希漂移。完整结果、跳过项、验证范围见 `decision.json`。
+- **身份边界**：0909 / seven-turn / tetsutani-market-smart 的整局动作指纹不同，在该 survey 中使 King 获得相同现金，不等于程序相同。另有 30 局 seed 0 互打作为 `UNREGISTERED_POSTHOC` 身份补充，原预注册只列 seed 0 对 PASS；不纳入 432 局筛查、Wilson 排名或晋级证据，不补写预注册。身份原文件没有运行时间字段，结项只记录审计时间，不伪造采集时刻。
+- **停止 / 决策**：筛查及候选名单已交付，`DECIDED_ACCEPT_DIAGNOSTIC`。不是实力定级，不授权整包采用、上传或开局买麦调整；本卡不启动许可证审查。
+- **环境与判定依据**：引擎 pin `kaggle-environments==1.32.7` 下 IsolatedFileAgent 满 720 局现金。
 - **依赖**：`replay_catalog/opponent_shelf.json`、`tools/isolated_file_agent.py`、`tools/winrate_gate.py` 的 `run_game` / `seed_cluster_summary`。
 - **未授权**：upload、package、submission_guard、拷贝 UNVERIFIED、开局买麦搜索、把竞技场胜者直接写入生产。
+- **证据**：`src/agent/experiments/results/king_shelf_arena/decision.json`、`survey.json`、`survey_games.jsonl`、`cluster_identity.json`；完成细节归档到 `docs/EXPERIMENT_HISTORY.md` 的本卡条目。
+- **下一步**：`STOP_AND_REPORT`；无下一张 `PLAN_READY`。自主动作表生成和夜间互打仅是讨论方向，须另获点名并新开分支。
 
 ## 5. 滚动目标与计划模式
 
-`CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` 已结束。`CARD-KING-SHELF-ARENA` 正在跑生产买 30 对货架行的绝对 W/D/L 摸底。
-没有第二张 `PLAN_READY`。生产对照保持买 30。买 32 / 留 5 出族检验已关闭。开局买麦邻域关闭。
+`CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` 与 `CARD-KING-SHELF-ARENA` 均已结束。
+当前 `STOP_AND_REPORT`，没有 `PLAN_READY`。生产对照保持买 30。买 32 / 留 5 出族检验已关闭。开局买麦邻域关闭。
 两文件互打必须用 IsolatedFileAgent。seed 0 对 PASS 指纹等于 Tschinkel 或 King 的开源行
 不得拿来凑族外对照。
 
