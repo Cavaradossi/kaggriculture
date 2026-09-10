@@ -64,7 +64,9 @@ paired winrate、scripted opponent matrix 和 replay diagnostic 的
 的阻塞门，但在对应发布或晋级清单中仍必须显式运行。分层是隔离成本，不是删除安全断言；
 T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速覆盖。
 
-后续 `PRODUCTION_CANDIDATE` 从 `replay_catalog/opponent_shelf.json` 扫描对手，而不是硬编码路径。本机存在 gitignored 提取物时扫描包含 `research_untracked`；CI 缺这些路径不得红灯。两文件互打两侧都是 `tools/isolated_file_agent.py` 的 IsolatedFileAgent。`tools/winrate_gate.py --mode file` 仍会 import 根 `main.py`，不能单独充当能力矩阵。公开 replay / 开局买麦分组只是诊断标签。身份指纹是 seed 0 vs PASS 的 `g0_pass_digest`，默认 pytest 不跑 720 步开源指纹。
+后续 `PRODUCTION_CANDIDATE` 从 `replay_catalog/opponent_shelf.json` 扫描对手，而不是硬编码路径。本机存在 gitignored 提取物时扫描包含 `research_untracked`；CI 缺这些路径不得红灯。两文件互打两侧都是 `tools/isolated_file_agent.py` 的 IsolatedFileAgent。`tools/winrate_gate.py --mode file` 不再 import 根 King；builtin/pool/matrix 才懒加载。公开 replay / 开局买麦分组只是诊断标签。身份指纹是 seed 0 vs PASS 的 `g0_pass_digest`，默认 pytest 不跑 720 步开源指纹。
+
+配对门禁（2026-09-10 起）：`seed_cluster_summary` 对每一局先比现金，同一 seed 取逐局 1/0.5/0 的均值；Wilson n = seed 数。`margin_sum` 不决定 `paired_score`。历史 `STRICTLY_BETTER` JSON 仍按当时口径阅读，本修复不授权否定旧实验。
 
 ## 2. 记录格式与状态
 
@@ -85,7 +87,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 
 | ID | 不变量 | 证据 |
 |---|---|---|
-| `INV-001` | `agent(obs, cfg)` 在任何可解析输入上返回对象；ONLINE 模式不向外抛异常。 | 【证据: implemented `tests/t6_stress/test_degrade.py::test_perf004_a_raising_planner_still_yields_a_valid_action_online`（raise 路径下仍返回合法动作 `{"farmer":["PASS"],"hands":[],"market":[]}`，ONLINE 不抛）】 |
+| `INV-001` | `agent(obs, cfg)` 在任何可解析输入上返回对象；ONLINE 模式不向外抛异常。 | 【证据: implemented `tests/t6_stress/test_degrade.py::test_perf004_a_raising_planner_still_yields_a_valid_action_online`（Hungarian raise 路径仍合法 PASS）；King 最外层 `tests/t0_contract/test_king_online_fallback.py`（非法 `player` / 非 dict observation 不抛，返回 schema-valid 动作）。不声称官方会喂这些输入】 |
 | `INV-002` | 返回值始终满足 action schema；market 订单数 `<=10`，hands 动作数不越过公开 hand 数。 | 【证据: source:kaggriculture.py:537（`q[:max_orders]`, `maxMarketOrdersPerTurn=10`）+ design（schema 由安全层保证）】 |
 | `INV-003` | 计划订单每个执行前缀的预计现金均 `>= cash_reserve >= 0`。 | 【证据: implemented `ledger/timeline.py::simulate_market_turn` + `tests/t2_ledger/test_timeline.py::test_sell_then_buy_cash_prefix_and_shed_are_order_sensitive`；live 发单另由 market planner 预算门禁】 |
 | `INV-004` | `projected_shed + inbound + feed_reserve <= shedCapacity - safety_buffer`。 | 【证据: implemented `check_shed_inequality` 经 `tests/t2_ledger/test_ledger.py` 单测，并由 `market_planner._enforce_shed_inequality` 接入所有 shed-inbound 订单；混合动物 feed reserve 与背包 inbound 有回归覆盖】 |
@@ -258,7 +260,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 | `SCH-010` | cached plan 与最新状态漂移 | 每回合轻量校验；失效任务局部删除，不盲执行。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py::test_sch010_stale_preferred_free_task_is_locally_repaired`（缓存 free-task 作物与当前预算不一致时丢弃 stale target 并重选）】 |
 | `SCH-011` | 多单位 FEED/PLACE/PICKUP 与私有背包不匹配 | 任务只分配给实际持有对应物品的单位；当前 wheel 无背包容量上限，携带其它货不构成不可分配。 | 【证据: implemented `tests/t3_consumption/test_routing_constraints.py` + `CAP_UNIT_INVENTORY_CAP`】 |
 | `SCH-012` | legacy/greedy/Hungarian 或 E6 开关的实验结果与生产默认漂移 | 版本化结果文件的 decision 必须与 `ROUTING_MODE` / land cap / E6 默认一致。 | 【证据: implemented `tests/t6_stress/test_experiment_decisions.py`】 |
-| `GATE-ISO-001` | 两个 file agent 来自不同 worktree，但导入同名 package（如 `src.agent.*`） | 每个 agent 必须在独立解释器加载并持续执行；不得通过共享 `sys.modules` 复用另一 worktree 的实现。两个同名 package 返回不同 marker 时必须保持可区分。 | 【证据: implemented `tools/winrate_gate.py::IsolatedFileAgent` + `tests/t0_contract/test_winrate_gate_policy.py::test_file_agents_isolate_same_named_packages`】 |
+| `GATE-ISO-001` | 两个 file agent 来自不同 worktree，但导入同名 package（如 `src.agent.*`） | 每个 agent 必须在独立解释器加载并持续执行；不得通过共享 `sys.modules` 复用另一 worktree 的实现。两个同名 package 返回不同 marker 时必须保持可区分。 | 【证据: implemented `tools/isolated_file_agent.py::IsolatedFileAgent`（`tools/winrate_gate.py` 再导出）+ `tests/t0_contract/test_winrate_gate_policy.py::test_file_agents_isolate_same_named_packages`】 |
 | `END-001` | day 29 成熟作物在近/远 shed、剩余回合恰好不足/足够 | 只安排能在 step 718 前完成 `HARVEST→移动→DROP→SELL` 的作物；不可 blanket PASS。 | 【证据: implemented `src/agent/scheduler_turn.py::_terminal_action` + `tests/t4_e2e/test_terminal.py::test_end001_*`】 |
 | `END-002` | 最终回合 shed 多产品且订单种类 9/10/11 | Top-10 选择最大可清算价值，未入选货价值为 0。 | 【证据: implemented `tests/t4_e2e/test_terminal.py::test_end002_*`，含 11 类合成输入 Top-10 截断】 |
 | `END-003` | 最终销售价格为 1 | 仍出售，严格优于持有归零。 | 【证据: implemented `tests/t4_e2e/test_terminal.py::test_end002_end003_liquidate_all_shed_products_even_at_price_floor`】 |
@@ -280,7 +282,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 | `PERF-002` | 普通/日界/事件触发回合 | 分别记录 p50/p95/p99/max；普通回合无全量重算。 | 【证据: implemented `tests/t6_stress/test_perf.py` + `tools/perf_baseline.py`；2026-08-11 normal p99 0.00137s / day_boundary p99 0.00048s；`param_grid` 每局重建计数 = 1】 |
 | `PERF-003` | overage 60/阈值/0 | 按固定顺序降级，safety 永不被关闭。 | 【证据: implemented `src/agent/degrade.py` + `tests/t6_stress/test_degrade.py`。剥离集恒为固定序列的**前缀**（`stripped_stages` 断言），故「跳序剥离」在结构上不可能；`safety` 不是 rung，`enabled(SAFETY, *)` 恒 True。档位表实测：overage 60→L0、10（阈值）→L1、5→L2、2.5→L3、0→L4；断言打在 `decide`/`build_market_orders`/`_track_opponent`/`sanitize` 四个**真实调用点**上而非控制器自述。L3 deny 标记 `implemented=False`（E7 未落地，不虚报保护）】 |
 | `PERF-004` | 人工注入慢 ledger/planner | 超时返回 cache/PASS，episode 不 Error。 | 【证据: implemented `tests/t6_stress/test_degrade.py`。差分实验注入 360ms planner（超过冻结 normal 300ms）；对照组预算抬至 999s，处理组必须显著减少慢调用并保留再探测；整局 status `DONE/DONE`、reward 非 None】 |
-| `PERF-005` | 当前 production 配置 + 当前 engine pin | seed-0 固定行为指纹只作为 release-only production canary；不得代替 degrade、OFF-path 或候选机制测试。 | 【证据: implemented `tests/t6_stress/test_production_fingerprint.py`；hardening 工作树 1.32.7 锚点 149519；历史 main 锚点 151593】 |
+| `PERF-005` | 当前 production 配置 + 当前 engine pin | seed-0 固定行为指纹只作为 release-only production canary；不得代替 degrade、OFF-path 或候选机制测试。 | 【证据: implemented `tests/t6_stress/test_production_fingerprint.py`（根 King vs PASS seed 0 锚点 **149105.0**）；**149519 是 legacy Hungarian**，不再叫 production；历史 Hungarian main 锚点 151593】 |
 | `PKG-001` | tar.gz 根目录 main.py、大小边界、无父目录依赖 | 空目录解压后可导入和调用。 | 【证据: implemented `tests/t6_stress/test_packaging.py` + `tools/package.py`；2026-08-11 本轮为 74.3 KiB / 49 members】 |
 | `PKG-002` | 禁网络、只读 cwd、无项目环境变量 | 720 回合可运行且零写盘。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（socket 打桩为抛异常 + 清空 env + 前后文件快照比对）】 |
 | `PKG-003` | 仅提交白名单依赖 | 无本地 `.venv`、绝对路径或隐式 site-packages 依赖。 | 【证据: implemented `tests/t6_stress/test_packaging.py`（`-S` 无 site 冒烟 + 绝对路径扫描）。扫描口径为**真实机器绝对路径**：裸 `.venv` 子串会误伤 `build_id.py` 中的相对 walk 过滤器】 |

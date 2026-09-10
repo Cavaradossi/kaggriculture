@@ -49,146 +49,28 @@ exits non-zero. Use --allow-inconclusive only for challenger research runs.
 import argparse
 import json
 import math
-import multiprocessing as mp
 import os
 import sys
-import traceback
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from kaggle_environments import make  # noqa: E402
-from main import agent as imported_candidate  # noqa: E402
 from src.agent.contracts import RunMode, set_run_mode  # noqa: E402
 from src.agent.policy import reset_sessions  # noqa: E402
 from tests.fixtures.replay_opponents import load_pool, replay_agent  # noqa: E402
+from tools.isolated_file_agent import IsolatedFileAgent  # noqa: E402
 from tools.scripted_opponents import available_archetypes, make_scripted_opponent  # noqa: E402
 from src.agent import strategy as _strategy  # noqa: E402
 
-
-def _isolated_agent_worker(path, connection):
-    """Load one file agent in a dedicated interpreter and serve actions."""
-    try:
-        root = os.path.dirname(os.path.abspath(path))
-        os.chdir(root)
-        # ``spawn`` imports this module before entering the worker, so the
-        # parent repository's ``main``/``src.*`` may already be cached. Remove
-        # them and the parent ROOT path before executing the target worktree.
-        for name in list(sys.modules):
-            if name == "main" or name == "src" or name.startswith("src."):
-                del sys.modules[name]
-        sys.path[:] = [entry for entry in sys.path
-                       if os.path.abspath(entry or os.curdir) != ROOT]
-        sys.path.insert(0, root)
-        namespace = {"__file__": path, "__name__": "__isolated_agent__"}
-        with open(path, encoding="utf-8") as source:
-            exec(compile(source.read(), path, "exec"), namespace)
-        callables = [value for value in namespace.values() if callable(value)]
-        if not callables:
-            raise RuntimeError(f"no callable found in {path}")
-        agent = callables[-1]
-
-        def reset_target_state():
-            hook = namespace.get("reset_sessions")
-            if callable(hook):
-                hook()
-            policy = sys.modules.get("src.agent.policy")
-            hook = getattr(policy, "reset_sessions", None)
-            if callable(hook):
-                hook()
-
-        connection.send(("ready", None))
-        while True:
-            message = connection.recv()
-            if message is None:
-                break
-            if message == ("reset",):
-                reset_target_state()
-                connection.send(("reset", None))
-                continue
-            observation, configuration = message
-            connection.send(("action", agent(observation, configuration)))
-    except BaseException:
-        connection.send(("error", traceback.format_exc()))
-    finally:
-        connection.close()
+CLUSTER_RULE = "per_game_wdl_mean_by_seed"
 
 
-class IsolatedFileAgent:
-    """Callable proxy whose imports cannot leak across competing worktrees."""
-
-    def __init__(self, path, startup_timeout=30.0, action_timeout=5.0,
-                 reset_timeout=5.0):
-        context = mp.get_context("spawn")
-        parent, child = context.Pipe()
-        self._connection = parent
-        self._process = context.Process(
-            target=_isolated_agent_worker, args=(os.path.abspath(path), child),
-            daemon=True,
-        )
-        self._process.start()
-        self._action_timeout = action_timeout
-        self._reset_timeout = reset_timeout
-        if not self._connection.poll(startup_timeout):
-            self.close()
-            raise TimeoutError("isolated agent startup timed out: %s" % path)
-        kind, payload = self._connection.recv()
-        if kind != "ready":
-            self.close()
-            raise RuntimeError(payload)
-
-    def __call__(self, observation, configuration):
-        from tools.obs_codec import encode_observation
-        try:
-            self._connection.send((encode_observation(observation), configuration))
-        except (BrokenPipeError, EOFError, OSError) as exc:
-            raise RuntimeError("isolated agent pipe failed") from exc
-        if not self._connection.poll(self._action_timeout):
-            self.close()
-            raise TimeoutError("isolated agent action timed out")
-        try:
-            kind, payload = self._connection.recv()
-        except (BrokenPipeError, EOFError, OSError) as exc:
-            raise RuntimeError("isolated agent pipe closed") from exc
-        if kind == "error":
-            raise RuntimeError(payload)
-        return payload
-
-    def reset(self):
-        try:
-            self._connection.send(("reset",))
-        except (BrokenPipeError, EOFError, OSError) as exc:
-            raise RuntimeError("isolated agent reset pipe failed") from exc
-        if not self._connection.poll(self._reset_timeout):
-            self.close()
-            raise TimeoutError("isolated agent reset timed out")
-        kind, payload = self._connection.recv()
-        if kind == "error":
-            raise RuntimeError(payload)
-        if kind != "reset":
-            raise RuntimeError(f"unexpected isolated agent response {kind!r}")
-
-    def close(self):
-        if getattr(self, "_connection", None) is not None:
-            try:
-                self._connection.send(None)
-            except (BrokenPipeError, EOFError, OSError):
-                pass
-            self._connection.close()
-            self._connection = None
-        if getattr(self, "_process", None) is not None:
-            self._process.join(timeout=2)
-            if self._process.is_alive():
-                self._process.terminate()
-                self._process.join(timeout=2)
-            self._process = None
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *_):
-        self.close()
+def load_imported_candidate():
+    """Import root King only when a builtin/pool/matrix path actually needs it."""
+    from main import agent as imported_candidate
+    return imported_candidate
 
 
 def wilson_ci(k, n, z=1.96):
@@ -260,32 +142,50 @@ def classify_verdict(ci_low, ci_high, mean_reward, min_reward, crashes,
     return "INCONCLUSIVE"
 
 
+def _game_wdl(candidate_reward, opponent_reward):
+    if candidate_reward > opponent_reward:
+        return 1.0
+    if candidate_reward == opponent_reward:
+        return 0.5
+    return 0.0
+
+
 def seed_cluster_summary(games):
     """Collapse mirrored seats into independent, seat-balanced seed outcomes.
 
-    The two seat orientations for one seed share a random world. Counting them
-    as independent Bernoulli observations narrows the interval without adding
-    an independent draw. Decide one outcome per seed from the sum of its reward
-    margins instead.
+    Each game is scored first from cash: win=1, draw=0.5, loss=0. The cluster
+    score for one seed (or cluster key) is the mean of those game outcomes, so
+    one win and one loss is 0.5 rather than the sign of the summed margins.
+    Wilson n is the number of clusters, not the number of seats. margin_sum and
+    mean_margin are reported and must not decide paired_score.
     """
-    margins = {}
+    groups = {}
     for seed, candidate_reward, opponent_reward, _status in games:
-        margins.setdefault(seed, []).append(candidate_reward - opponent_reward)
+        groups.setdefault(seed, []).append(
+            (candidate_reward - opponent_reward,
+             _game_wdl(candidate_reward, opponent_reward))
+        )
     rows = []
-    for seed in sorted(margins):
-        margin = sum(margins[seed])
-        outcome = 1.0 if margin > 0 else 0.5 if margin == 0 else 0.0
-        rows.append({"cluster": seed, "games": len(margins[seed]),
-                     "margin_sum": margin, "outcome": outcome})
+    for seed in sorted(groups):
+        items = groups[seed]
+        margin = sum(delta for delta, _wdl in items)
+        outcome = sum(wdl for _delta, wdl in items) / len(items)
+        rows.append({
+            "cluster": seed,
+            "games": len(items),
+            "margin_sum": margin,
+            "mean_margin": margin / len(items),
+            "outcome": outcome,
+        })
     n = len(rows)
     wins = sum(row["outcome"] == 1.0 for row in rows)
     draws = sum(row["outcome"] == 0.5 for row in rows)
     losses = sum(row["outcome"] == 0.0 for row in rows)
-    score = (wins + 0.5 * draws) / n if n else 0.0
-    low, high = wilson_ci(wins + 0.5 * draws, n)
+    score = sum(row["outcome"] for row in rows) / n if n else 0.0
+    low, high = wilson_ci(score * n, n)
     return {"n": n, "wins": wins, "draws": draws, "losses": losses,
             "paired_score": score, "ci_low": low, "ci_high": high,
-            "rows": rows}
+            "cluster_rule": CLUSTER_RULE, "rows": rows}
 
 
 class _ObservedAgent:
@@ -396,10 +296,11 @@ def main():
         "winrate_primary" if args.mode == "matrix" else "legacy"
     )
 
-    candidate = (os.path.abspath(args.candidate)
-                 if args.mode == "file" and args.candidate
-                 else os.path.join(ROOT, "main.py")
-                 if args.mode == "file" else imported_candidate)
+    if args.mode == "file":
+        candidate = (os.path.abspath(args.candidate) if args.candidate
+                     else os.path.join(ROOT, "main.py"))
+    else:
+        candidate = load_imported_candidate()
     seats = [True, False] if not args.no_mirror else [True]
 
     # --mode matrix: strategy override wrapper around the imported candidate.
@@ -411,7 +312,7 @@ def main():
 
     def _matrix_candidate():
         from src.agent.policy import agent as legacy_candidate
-        selected = legacy_candidate if args.legacy else imported_candidate
+        selected = legacy_candidate if args.legacy else load_imported_candidate()
         if not matrix_spec:
             return selected
 
@@ -487,7 +388,8 @@ def main():
             opp = make_scripted_opponent(opp_name)
             for seed in seeds_ctrl:
                 for cand_first in seats:
-                    cr, orr, st = run_game(opp, seed, cand_first, imported_candidate)
+                    cr, orr, st = run_game(
+                        opp, seed, cand_first, load_imported_candidate())
                     control_games.append(("%s-s%d" % (opp_name, seed), cr, orr, st))
         control_cvar = cvar10([cr for _, cr, _, _ in control_games])
 
@@ -548,7 +450,8 @@ def main():
                 "control_cvar10": control_cvar,
                 "crashes": crashes, "game_count": game_n,
                 "game_wins": game_wins, "game_draws": game_draws,
-                "game_losses": game_losses, "clusters": clusters["rows"],
+                "game_losses": game_losses, "cluster_rule": CLUSTER_RULE,
+                "clusters": clusters["rows"],
             }, f, indent=2)
         print(f"wrote {args.out_json}")
 

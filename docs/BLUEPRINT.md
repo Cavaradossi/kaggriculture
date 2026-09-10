@@ -126,9 +126,9 @@ observation
 本节是**磁盘实况的镜像**，不是愿景稿。新增/删除模块必须同步改这里、`tools/boundary_scan.py` 的 `LAYER` 表和下方层级表，三者任一不同步都算漂移。
 
 ```text
-main.py                      # 入口 shim：from src.agent.policy import agent；
-                             # 随后 print_build_id()。提交包不读 env。
-                             # 本地 L0 基线：直接 import src.agent.starter_policy
+main.py                      # King production：72 步 PROGRAM + 市场近邻；
+                             # 最后可调用对象必须是 agent()；默认 package 只有此文件。
+legacy_main.py               # Hungarian shim：from src.agent.policy import agent
 src/__init__.py
 src/agent/
   __init__.py
@@ -441,4 +441,4 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 
 `docs/OPEN_SOURCE_COMPARISON.md` 负责维护公开方案的结构级审计、可复现来源、与本地架构的差距，以及代码卫生候选项。它不授权生产参数、提交或删除历史实验资产；任何策略变更仍须经过 `RESEARCH.md` 的研究卡和既有门禁。更新触发条件是新增可复现公开实现、确认本地模块边界漂移，或完成一次卫生清理。完成对应移植/清理并记录证据后，相关条目转为历史记录，不另建日期型文档。
 
-可执行对照走 `replay_catalog/opponent_shelf.json`：git 跟踪的 `kind=file` 行必须 fail-closed；`kind=research_untracked` 指向 gitignored `.research/open_source/extracted_agents/<id>/main.py`，CI 缺文件 skip。主仓 `D:\project\kaggriculture\.research\open_source` 与 wheat worktree `pulls_20260909` 是两个根，同一 slug 哈希不同时以带 `captured_at` 的新 pull 为准。同一 `source_sha256` 只保留 canonical `agent_id`，马甲进 `aliases`。UNVERIFIED 源码不得复制进 `src/agent`、根 `main.py` 或 `tests/fixtures/opponents/`。两文件互打禁止 `tools/winrate_gate.py`（仍会 import 根 `main.py`）；用 `tools/isolated_file_agent.py`。
+可执行对照走 `replay_catalog/opponent_shelf.json`：git 跟踪的 `kind=file` 行必须 fail-closed；`kind=research_untracked` 指向 gitignored `.research/open_source/extracted_agents/<id>/main.py`，CI 缺文件 skip。主仓 `D:\project\kaggriculture\.research\open_source` 与 wheat worktree `pulls_20260909` 是两个根，同一 slug 哈希不同时以带 `captured_at` 的新 pull 为准。同一 `source_sha256` 只保留 canonical `agent_id`，马甲进 `aliases`。UNVERIFIED 源码不得复制进 `src/agent`、根 `main.py` 或 `tests/fixtures/opponents/`。两文件互打用 `tools/isolated_file_agent.py`。`tools/winrate_gate.py --mode file` 不再 import 根 King。

@@ -70,7 +70,14 @@ classify_verdict = wg.classify_verdict
 load_pool = wg.load_pool
 replay_agent = wg.replay_agent
 IsolatedFileAgent = wg.IsolatedFileAgent
-imported_candidate = wg.imported_candidate
+imported_candidate = None
+
+
+def _candidate():
+    global imported_candidate
+    if imported_candidate is None:
+        imported_candidate = wg.load_imported_candidate()
+    return imported_candidate
 
 BASE_OVERRIDES = {"max_paid_land": 2}  # 3-quadrant regime (Point #1 verdict)
 
@@ -148,7 +155,7 @@ def run_gate_for(mode, opponents, seeds, combo, baseline=None,
                     reset_sessions()
                     _reset_opponent(opp)
                     cr, orr, st = run_game(opp, seed, cand_first,
-                                          imported_candidate)
+                                          _candidate())
                     games.append((f"{label}-s{seed}", cr, orr, st))
 
     clusters = seed_cluster_summary(games)

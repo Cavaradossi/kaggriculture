@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "kind": "oss_family_fingerprint",
+  "captured_at": "2026-09-09T07:17:36+00:00",
+  "source": "python tools/audit_open_source.py --local --source flexonafft/kaggriculture-farm-signal-engine --source aurax7/kaggriculture-reactive-router; static decode of writefile/actions.json (cells not executed)",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "note": "family_id is an executable fingerprint, not an author or notebook title. Same tapes plus overlay stay one family. Match is not a live-policy identity and does not authorize splice or upload.",
+  "families": [
+    {
+      "family_id": "tape-shopforge-yarn144-egg648",
+      "switches": [
+        {"step": 144, "feature": "yarn_unlocked"},
+        {"step": 648, "feature": "egg_inventory_le_9888"}
+      ],
+      "land2": {"day": 6, "hour": 6, "step": 150},
+      "land3": {"day": 11, "hour": 1, "step": 265},
+      "opening": {
+        "step1_hires": 5,
+        "animals": [["COW", 2], ["SHEEP", 2]],
+        "first_seed_sku": "MELON"
+      },
+      "n_tapes": 4,
+      "tape_len": 719,
+      "tape_sha256": [
+        "2c413946a556e6fb93d939d31db64ec39fddba53b45ac3873ad687451889beb5",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "d44a2b71bda9a3852c7cc03a56e07c9c52f3d3845ce497b49582d35b088392d9",
+        "ae5266ed3a5f7bebca746636c1fd7976a21d414bcfe0cde0d88a46082d8b48ad"
+      ],
+      "walk_identical_until": 168,
+      "market_identical_until": 169,
+      "members": [
+        {
+          "source": "flexonafft/kaggriculture-farm-signal-engine",
+          "notebook_sha256": "973fa79b75627c964ae3c70469b58218b99b977a49391eeeafecf397dce15ce2",
+          "overlay": "none",
+          "captured_at": "2026-09-09T07:17:36.169616+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "aurax7/kaggriculture-reactive-router",
+          "notebook_sha256": "a2a329405ea8d1ae2fd0b5170adc1a6e4e175a0d587a9f9a75630fbe849747e8",
+          "overlay": "repair",
+          "overlay_detail": "hand_align, weed_repair, sell_lead, terminal drop-and-sell at step 718",
+          "captured_at": "2026-09-09T07:17:36.200435+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        }
+      ]
+    },
+    {
+      "family_id": "tape-tschinkel-226-360-433",
+      "switches": [
+        {"step": 226, "feature": "shop_YARN_STORE"},
+        {"step": 360, "feature": "px_CARROT"},
+        {"step": 433, "feature": "inv_MILK"}
+      ],
+      "members": [],
+      "note": "Public-state router fixture lineage; do not merge with yarn144/egg648."
+    },
+    {
+      "family_id": "tape-king-72block",
+      "switches": [],
+      "land2": {"day": 6, "hour": 7, "step": 151},
+      "opening": {"wheat_buy": 30, "wheat_sell": 25},
+      "overlay": "neighbor_market",
+      "members": [],
+      "note": "Production King 72-step walk blocks plus sparse market overlay; not a four-tape shop-state router."
+    },
+    {
+      "family_id": "tape-apex-cpp-360",
+      "switches": [
+        {"step": 360, "feature": "bakery_fertilizer_or_pet_cafe_rival_plants"}
+      ],
+      "segment_turns": 72,
+      "members": [],
+      "note": "C++ tape.inc shopstate router. Leftover observation-module name hybrid_shopforge_3day_frontier_state_router_r5 on Igor does not move Igor into this family."
+    },
+    {
+      "family_id": "tape-yamakawa-first3shops",
+      "switches": [
+        {"step": null, "feature": "first_2_or_3_unlocked_shops"}
+      ],
+      "members": [],
+      "note": "Named multi-route (moon/mutoy/munib) keyed by early unlocked shops, not the 144/648 binary tree."
+    }
+  ]
+}
+
