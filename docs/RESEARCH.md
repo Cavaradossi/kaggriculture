@@ -24,7 +24,7 @@ train 未过：相对买 30，买 32 / 留 5 在族外面板上不是 `STRICTLY_
 | `CARD-OPPONENT-SHELF` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
 | `CARD-EVAL-GATE-PROD-CONTRACT` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
 | `CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` | `PRODUCTION_CANDIDATE` | `DECIDED_REJECT` |
-| `CARD-KING-SHELF-ARENA` | `DIAGNOSTIC` | `PLAN_READY` |
+| `CARD-KING-SHELF-ARENA` | `DIAGNOSTIC` | `RUNNING` |
 
 `STOP_AND_REPORT`（行为线）：买 32 / 留 5 相对买 30 未能在 Tschinkel + shop-router-0909 上过门。
 对照仍为源码买 30。不得把买 32 / 留 5 写入生产。开局买麦邻域关闭。
@@ -93,7 +93,7 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 ### CARD-KING-SHELF-ARENA
 
-- **class**：`DIAGNOSTIC`；**submission_capable**：`no`；**distance_to_upload**：`none`；**状态**：`PLAN_READY`。
+- **class**：`DIAGNOSTIC`；**submission_capable**：`no`；**distance_to_upload**：`none`；**状态**：`RUNNING`。
 - **Problem**：`EVAL-01`（生产 King 对可执行货架行的绝对 W/D/L 摸底）。
 - **假设**：根 `main.py` 买 30 对 `replay_catalog/opponent_shelf.json` 每一家可加载 IsolatedFileAgent 行，用未见种子双座位打绝对 seed 聚类 W/D/L，足以排出谁压过生产 King，并标出与 King / Tschinkel 指纹碰撞的同族行。不假设任何一行可进包。
 - **唯一变化**：离线竞技场 harness（生产 King 文件代理 vs 货架行）。不改根 `main.py`，不改开局买麦，不上传。
@@ -109,8 +109,8 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 ## 5. 滚动目标与计划模式
 
-`CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` 已结束。唯一 `PLAN_READY` 是 `CARD-KING-SHELF-ARENA`。
-生产对照保持买 30。买 32 / 留 5 出族检验已关闭。开局买麦邻域关闭。
+`CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` 已结束。`CARD-KING-SHELF-ARENA` 正在跑生产买 30 对货架行的绝对 W/D/L 摸底。
+没有第二张 `PLAN_READY`。生产对照保持买 30。买 32 / 留 5 出族检验已关闭。开局买麦邻域关闭。
 两文件互打必须用 IsolatedFileAgent。seed 0 对 PASS 指纹等于 Tschinkel 或 King 的开源行
 不得拿来凑族外对照。
 

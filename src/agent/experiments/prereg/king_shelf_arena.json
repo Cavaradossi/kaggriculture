@@ -1,0 +1,64 @@
+{
+  "id": "KING-SHELF-ARENA-001",
+  "card": "CARD-KING-SHELF-ARENA",
+  "status": "RUNNING",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "branch": "exp/win/king-shelf-arena",
+  "base_main_commit": "4831594",
+  "problem_ids": ["EVAL-01"],
+  "hypothesis": "Playing production King (root main.py, buy 30 / sell 25) against every loadable IsolatedFileAgent row on the opponent shelf, with unused seeds and both seats, ranks who beats production on absolute per-seed W/D/L. Fingerprint collisions are labeled same-family, not extra out-of-family wins. No row is assumed package-eligible.",
+  "unique_change": "Offline King-versus-shelf arena harness. No root main.py change, no opening-wheat change, no upload.",
+  "not_changed": [
+    "root main.py",
+    "opening wheat buy 30 / sell 25",
+    "production package",
+    "upload"
+  ],
+  "control": {
+    "path": "main.py",
+    "loader": "tools.isolated_file_agent.IsolatedFileAgent",
+    "opening": "buy 30 / sell 25"
+  },
+  "opponents": {
+    "catalog": "replay_catalog/opponent_shelf.json",
+    "skip_ids": ["king-buy30"],
+    "skip_missing_files": true,
+    "include_untracked_locally": true,
+    "untracked_optional_in_ci": true,
+    "label_fingerprint_collisions": true
+  },
+  "splits": {
+    "identity_probe": {
+      "seed": 0,
+      "opponent": "pass",
+      "not_an_allocation": true
+    },
+    "survey": {"lo": 4400, "hi": 4411},
+    "do_not_reuse_after_start": "4400-4411"
+  },
+  "metrics": [
+    "per-game cash W/D/L (win iff King reward > opponent reward; draw iff equal; no margin threshold)",
+    "seed mean of those game values; Wilson n = seed count",
+    "cluster_rule=per_game_wdl_mean_by_seed",
+    "absolute King-versus-opponent score; not paired_cluster_value versus another King",
+    "median game margin and |gap|<100 share are diagnostic only"
+  ],
+  "gates": [
+    "0 crash on completed games",
+    "missing files recorded as not_loadable, not played",
+    "UNVERIFIED rows may be opponents only; do not copy into src/agent, root main.py, or tests/fixtures/opponents/",
+    "same g0_pass_digest as king-buy30 or tschinkel-router labeled same-fingerprint",
+    "no upload",
+    "no STRICTLY_BETTER promotion"
+  ],
+  "stop_conditions": [
+    "write ranking and license-review list, then decide DIAGNOSTIC",
+    "do not adopt a whole package on this card",
+    "do not retune opening wheat"
+  ],
+  "upload": "forbidden",
+  "budget": "about 12 seeds x 2 seats x loadable shelf rows; JSONL checkpoint; no online search",
+  "next_card": null
+}
