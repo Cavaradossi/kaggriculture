@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-09-10 CARD-OPPONENT-SHELF IsolatedFileAgent catalog
+
+- 假设：hash 钉死的 IsolatedFileAgent catalog（冻结夹具 + 本地解出的公开 notebook）足以让后续生产卡 `scan` 到 King / Tschinkel / Q=32 / canonical 开源行并 spawn。
+- 实现：`exp/win/opponent-shelf`；`replay_catalog/opponent_shelf.json`、`tools/isolated_file_agent.py`、`tools/opponent_shelf.py`；git 跟踪 `tests/fixtures/opponents/{q32-buy32-hold5,buy16-hold0}`，King/Tschinkel 只引用 `tests/fixtures/submissions/`；UNVERIFIED 提取物 gitignored。
+- 结果：`audit` 与 `--include-untracked` 均为 `ok 21 rows`。git 四条 seed 0 vs PASS G0 互异。默认 pytest 632 passed / 92 deselected。根 `main.py` 未改。G0 碰撞：公开 King notebook 与 `king-buy30`；Farming Score / y3uanm / shape-the-shop 与 Tschinkel；Ahmed v25 与 aurax7。`not_loadable`：soil-remembers、cow-placement。种子 `3982–4205` 未用，保持 `do_not_reuse`。
+- 决策：`DECIDED_ACCEPT_FOUNDATION`。不上传，不改生产默认，不自动开路由或 OPP-01 消费者。证据 `src/agent/experiments/results/opponent_shelf/`。
+
 ## 2026-08-26 Replay evaluator invalidation
 
 The frontier/oracle stage2 battery is retained as historical process evidence

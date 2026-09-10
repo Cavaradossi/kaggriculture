@@ -44,9 +44,11 @@
 
 许可证结论：Apex/Adaptive 的部分 C++ 单元可见 Apache-2.0 SPDX，800 paired 引用的上游 router 声称 Apache-2.0；这些都不自动覆盖整个 notebook、嵌入轨迹或附属数据。五份手动下载源完整授权未核验，当前只允许静态研究，生产移植仍须逐来源完成许可证与来源审计。
 
-本地实现的主要优势是可验证性：引擎 1.32.7 已 pin，`ledger` 统一经济推导，`state_parser`/`safety_layer` 提供异常降级，Hungarian 路由处理单位任务分配，回放 catalog 对 raw、哈希和派生指标 fail-closed。生产配置只启用 `staged_cap2` 与 `terminal_sweep`，研究层默认关闭。
+本地实现的主要优势是可验证性：引擎 1.32.7 已 pin，生产是根 `main.py` 的 King 72 步块加市场近邻，`ledger` 统一经济推导仍服务 legacy Hungarian，回放 catalog 对 raw、哈希和派生指标 fail-closed。Hungarian 路由是 `legacy_main.py` 入口，不是默认提交包。本 checkout 没有 `.research/open_source`。
 
-本地实现的主要短板是上层决策仍以固定规则和大量 feature flag 组合表达，跨天意图、资金约束和销售节奏没有一个清晰的可观测“宏观决策 -> 执行器”接口。大量历史实验模块是有意保留的离线证据，不应仅因文件名含 `e6`、`q56`、`v2` 等标识而删除。
+本地实现的主要短板是 King 不是统一最优规划器；上层决策与开源 notebook 的作者胜率都不能代替 EVAL-01 闭环。大量历史实验模块是有意保留的离线证据，不应仅因文件名含 `e6`、`q56`、`v2` 等标识而删除。
+
+seed 0 vs PASS 上 G0 与 Tschinkel 相同的货架行（`oss-farming-score` / `oss-y3uanm-v4-impact` / `oss-tetsutani-shape-the-shop`）不是独立族外对照。G0 与 King 相同的公开 King 提取物同理。
 
 ### 2026-09-09 四盘 shop-state 磁带（追加，不覆盖上文）
 
@@ -79,11 +81,11 @@
 
 | 维度 | 公开方案常见做法 | 本地现状 | 建议 |
 |---|---|---|---|
-| 宏观决策 | 分段 tape/路线选择 | `planner_day` 内多层条件 | 提取显式日级 intent 数据结构，保持执行器不变 |
-| 现金流 | segment budget guard | ledger 有推导，在线约束分散 | 复用 ledger 建立只读 feasibility guard，先做 FOUNDATION 卡 |
-| 销售时机 | 训练/规则预测卖出窗口 | 市场层多为 OFF，卖出由 planner 触发 | 先做 open-loop measurement，禁止直接以 replay 相关性宣称胜率 |
-| 执行与移动 | 固定动作或 BFS/Hungarian | Hungarian + safety 已生产验证 | 保留并作为不可替换执行底座 |
-| 评估 | 大量 paired games | 有严格分层测试与 catalog | 保留 fail-closed 审计和最新两版治理 |
+| 宏观决策 | 分段 tape/路线选择 | 生产 King：72 步块 + 市场近邻；legacy Hungarian 仍是 `planner_day` 多层条件 | 下一张行为卡从 opponent shelf 扫 G0 不同的对手，对照买 30 |
+| 现金流 | segment budget guard | ledger 有推导，King 热路径不读 ledger 文件 | 复用 ledger 建立只读 feasibility guard 仍是 legacy/研究层 |
+| 销售时机 | 训练/规则预测卖出窗口 | King 市场近邻；Hungarian 市场层多为 OFF | 先做 open-loop measurement，禁止直接以 replay 相关性宣称胜率 |
+| 执行与移动 | 固定动作或 BFS/Hungarian | 生产是 King tape；Hungarian + safety 是 legacy | 不得把 Hungarian 测试冒充生产 canary |
+| 评估 | 大量 paired games | 逐局 W/D/L + seed 聚类 Wilson；历史 verdict 按当时口径 | 保留 fail-closed 审计和最新两版治理 |
 
 ## 代码卫生边界
 
@@ -94,3 +96,18 @@
 ## 下一步研究接口
 
 下一张研究卡应围绕“日级 intent + 可行性 guard + 销售时机观测”定义输入、输出、预算和 disjoint seeds。它通过 `planner_day` 产生意图，由现有 `scheduler_turn`、`market_planner` 和 `safety_layer` 执行；在获得 paired gate 前不得开启生产 flag 或上传。
+
+### 2026-09-09 公开 notebook 快照指针
+
+`captured_at` **2026-09-09T15:40:24Z** 的 kernel 列表在 wheat worktree
+`.research/open_source/kernels_list_20260909T154024Z.json`（461 份，未穷尽）。
+可加载提取物进 `replay_catalog/opponent_shelf.json` 的 `research_untracked` 行，
+不把作者本地胜率写成机制证明。克隆折叠：Shop Router 0909 / 0908 / Seven-Turn /
+Farming Score `1dc166ae` / Ahmed v27 近克隆各一条 canonical。C++ tape（Apex /
+Adaptive Farm）与分析本不是 IsolatedFileAgent。许可证仍为 `UNVERIFIED`。
+
+### 2026-09-10 oss-families 指针
+
+家族指纹在 `replay_catalog/references/oss-families.json`（`kind=oss_family_fingerprint`）。
+本 checkout 没有 `.research/open_source`；不得把其他 worktree 路径写进契约。
+G0 与 Tschinkel 相同的行不得当独立族外对照。

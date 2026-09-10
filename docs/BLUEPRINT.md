@@ -126,9 +126,9 @@ observation
 本节是**磁盘实况的镜像**，不是愿景稿。新增/删除模块必须同步改这里、`tools/boundary_scan.py` 的 `LAYER` 表和下方层级表，三者任一不同步都算漂移。
 
 ```text
-main.py                      # 入口 shim：from src.agent.policy import agent；
-                             # 随后 print_build_id()。提交包不读 env。
-                             # 本地 L0 基线：直接 import src.agent.starter_policy
+main.py                      # King production：72 步 PROGRAM + 市场近邻；
+                             # 最后可调用对象必须是 agent()；默认 package 只有此文件。
+legacy_main.py               # Hungarian shim：from src.agent.policy import agent
 src/__init__.py
 src/agent/
   __init__.py
@@ -180,6 +180,8 @@ tools/                       # 均不随包发布
   top_tier_pressure_coverage.py # P1 top-tier visible-pressure × self-executable coverage audit
   scripted_opponents.py      # P2 deterministic non-learning opponent archetypes（offline-only）
   scripted_opponent_matrix.py # P2 closed-loop scripted opponent matrix runner（promotion gate）
+  isolated_file_agent.py     # spawn IsolatedFileAgent；不 import 根 main.py
+  opponent_shelf.py          # 对手台 scan/audit/append/extract/fingerprint
   day_option_compiler.py     # P2 offline day-boundary option labels and feasibility transitions
   smoke720.py                # 720 回合冒烟
   run_episode.py             # 对手矩阵基准（pass/random/starter/自定义 + --seed）
@@ -187,6 +189,10 @@ tools/                       # 均不随包发布
 tests/
   t0_contract/ t1_capability/ t2_ledger/ t3_consumption/
   t4_e2e/     t5_mirror/     t6_stress/
+  fixtures/submissions/      # 冻结 King / Tschinkel 提交字节；对手台引用，不复制
+  fixtures/opponents/        # git 跟踪的 file agent（q32 / buy16）；不含 UNVERIFIED 开源
+replay_catalog/
+  opponent_shelf.json        # IsolatedFileAgent 对手台；追加不改写 identity 字段
 ```
 
 **登记与磁盘的一致性**（避免"文档写了=已存在"的误读）：
@@ -422,6 +428,7 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
 | 离线 ML | contract-only | 已定义数据、训练、导出与晋级契约；尚无模型因该契约自动获得 production 授权 |
+| 对手台 | ready | `replay_catalog/opponent_shelf.json` v1；git 四条 G0 互异；canonical OSS 本机 `research_untracked`；不授权 consumer 或上传 |
 | 研究治理 | ready | 当前问题、假设、实验协议见 `RESEARCH.md`；历史明细见 `EXPERIMENT_HISTORY.md` |
 
 提交前执行 `SUBMIT_CHECKLIST.md` 与 `TESTING.md` 的完整契约。旧 P0 清单、E5 option 施工过程、回放复盘和 P0–P11 搜索记录已原样迁入 `EXPERIMENT_HISTORY.md §15–§16`。
@@ -434,6 +441,8 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 
 `docs/OPEN_SOURCE_COMPARISON.md` 负责维护公开方案的结构级审计、可复现来源、与本地架构的差距，以及代码卫生候选项。它不授权生产参数、提交或删除历史实验资产；任何策略变更仍须经过 `RESEARCH.md` 的研究卡和既有门禁。更新触发条件是新增可复现公开实现、确认本地模块边界漂移，或完成一次卫生清理。完成对应移植/清理并记录证据后，相关条目转为历史记录，不另建日期型文档。
 
-机器可读家族指纹在 `replay_catalog/references/oss-families.json`（`kind=oss_family_fingerprint`）。`family_id` 只来自可执行键（磁带规范化哈希、切点、第一笔 `BUY_LAND`、开局雇工/牲口/种子）；同一磁带加后处理只加 `overlay` 标签，不另开家族。作者名和 notebook 标题不是键。原始 notebook 字节留在 gitignored `.research/open_source/`，由 `tools/audit_open_source.py` 登记。
+机器可读家族指纹在 `replay_catalog/references/oss-families.json`（`kind=oss_family_fingerprint`）。`family_id` 只来自可执行键（磁带规范化哈希、切点、第一笔 `BUY_LAND`、开局雇工/牲口/种子）；同一磁带加后处理只加 `overlay` 标签，不另开家族。作者名和 notebook 标题不是键。原始 notebook 字节若存在则留在 gitignored `.research/open_source/`，由 `tools/audit_open_source.py` 登记。本 checkout 可以没有该目录。
 
 线上走路/买地推测只写入带日期的 `replay_catalog/references/top-tape-census-<UTC-date>.json`（`kind=public_tape_census`），按 `submission_id` + `captured_at` 钉死，不写入 `RESEARCH.md` 现榜表，也不另建开源档案文档。匹配某 `family_id` 不等于打赢该族线上策略，不授权拼接或上传。时效窗口见 `docs/REPLAY_GOVERNANCE.md`。
+
+可执行对照走 `replay_catalog/opponent_shelf.json`：git 跟踪的 `kind=file` 行必须 fail-closed；`kind=research_untracked` 指向 gitignored `.research/open_source/extracted_agents/<id>/main.py`，CI 缺文件 skip。同一 `source_sha256` 只保留 canonical `agent_id`，马甲进 `aliases`。UNVERIFIED 源码不得复制进 `src/agent`、根 `main.py` 或 `tests/fixtures/opponents/`。两文件互打用 `tools/isolated_file_agent.py`。`tools/winrate_gate.py --mode file` 不再 import 根 King。

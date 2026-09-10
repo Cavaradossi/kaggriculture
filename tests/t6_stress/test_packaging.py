@@ -205,41 +205,55 @@ _DEV_PATH_PATTERNS = (
 )
 
 
+def _shipped_python_paths(root, legacy=False):
+    """Python files tools/package.py would put in the archive."""
+    if not legacy:
+        yield os.path.join(root, "main.py")
+        return
+    yield os.path.join(root, "legacy_main.py")
+    src = os.path.join(root, "src")
+    for cur, dirs, files in os.walk(src):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        for fn in files:
+            if fn.endswith(".py"):
+                yield os.path.join(cur, fn)
+
+
+def _dev_path_hits(src):
+    hits = [pat for pat in _DEV_PATH_PATTERNS if pat in src]
+    if re.search(r"[A-Za-z]:\\\\", src):
+        hits.append("drive-absolute")
+    return hits
+
+
+def _dev_path_offenders(root, legacy=False):
+    offenders = []
+    for path in _shipped_python_paths(root, legacy=legacy):
+        if not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8") as handle:
+            src = handle.read()
+        hits = _dev_path_hits(src)
+        if hits:
+            offenders.append((os.path.relpath(path, root), hits))
+    return offenders
+
+
 def test_pkg003_no_absolute_dev_paths_in_shipped_sources():
     """PKG-003: shipped code must locate itself relative to __file__, never via a
     path that only exists on the dev machine or inside this virtualenv."""
-    offenders = []
-    for cur, dirs, files in os.walk(os.path.join(ROOT, "src")):
-        dirs[:] = [d for d in dirs if d != "__pycache__"]
-        for fn in files:
-            if not fn.endswith(".py"):
-                continue
-            p = os.path.join(cur, fn)
-            with open(p, encoding="utf-8") as f:
-                src = f.read()
-            hits = [pat for pat in _DEV_PATH_PATTERNS if pat in src]
-            # Windows drive-absolute form, e.g. "C:\\Users\\..."
-            if re.search(r"[A-Za-z]:\\\\", src):
-                hits.append("drive-absolute")
-            if hits:
-                offenders.append((os.path.relpath(p, ROOT), hits))
+    offenders = _dev_path_offenders(ROOT, legacy=False)
     assert offenders == [], "hardcoded machine paths in shipped sources: %s" % offenders
 
 
 def test_pkg003_dev_path_scan_actually_fires(tmp_path):
     """Mutation guard: the scan above is only meaningful if it still catches a
     real offender. Without this, narrowing the patterns could silently disarm it."""
-    src_dir = tmp_path / "src" / "agent"
-    src_dir.mkdir(parents=True)
-    (src_dir / "bad.py").write_text('CAPS = "%s/src/agent/params/caps.json"\n' % ROOT)
-
-    offenders = []
-    for cur, dirs, files in os.walk(str(tmp_path / "src")):
-        for fn in files:
-            src = open(os.path.join(cur, fn)).read()
-            if any(pat in src for pat in _DEV_PATH_PATTERNS):
-                offenders.append(fn)
-    assert offenders == ["bad.py"]
+    (tmp_path / "main.py").write_text(
+        'CAPS = "%s/src/agent/params/caps.json"\n' % ROOT, encoding="utf-8"
+    )
+    offenders = _dev_path_offenders(str(tmp_path), legacy=False)
+    assert [os.path.basename(path) for path, _hits in offenders] == ["main.py"]
 
 
 # ---------------------------------------------------------------- PKG-004

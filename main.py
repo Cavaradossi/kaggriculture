@@ -1588,8 +1588,31 @@ def late_hire_entry(observation, configuration=None):
     except Exception:
         pass
     return a
+def _online_pass_fallback(observation):
+    nh = 0
+    try:
+        if isinstance(observation, dict):
+            farms = observation.get('farms') or []
+            raw = observation.get('player', 0)
+            try:
+                p = int(raw or 0)
+            except (TypeError, ValueError):
+                p = 0
+            if isinstance(farms, (list, tuple)) and 0 <= p < len(farms):
+                farm = farms[p]
+                if isinstance(farm, dict):
+                    hands = farm.get('hands') or []
+                    if isinstance(hands, (list, tuple)):
+                        nh = len(hands)
+    except Exception:
+        nh = 0
+    return {'farmer': ['PASS'], 'hands': [['PASS'] for _ in range(nh)], 'market': []}
+
 agent = late_hire_entry
 del agent
 
 def agent(observation, configuration=None):
-    return late_hire_entry(observation, configuration)
+    try:
+        return late_hire_entry(observation, configuration)
+    except Exception:
+        return _online_pass_fallback(observation)

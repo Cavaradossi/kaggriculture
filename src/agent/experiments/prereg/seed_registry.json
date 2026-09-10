@@ -18,6 +18,7 @@
     "2510-2701",
     "2710-2909",
     "2910-2973",
+    "3982-4205",
     "260906000-260906095"
   ],
   "historical_reuse_audit": {
@@ -204,7 +205,29 @@
       },
       "status": "DECIDED_NONE_STOP_AND_REPORT"
     },
-    "reservation_status": "1800-2191 remain reserved but HELD. 2200-2271 reserved for CARD-PUBLIC-AGENT-CLOSED-LOOP. 2272-2471 consumed by CARD-STRAWBERRY-TAPE-TAIL. 2500-2507 do_not_reuse. 2472-2479 and 2510-2701 consumed by CARD-TERMINAL-SETTLEMENT. 2710-2909 consumed by CARD-EARLY-MARKET-SUFFIX (validation/holdout unread). 2910-2973 consumed by CARD-ROUTER-VS-KING-H2H; CARD-KING-H2H-DIFF only replays them. 2974-3165 were reserved for CARD-PUBLIC-PACKAGE-VS-KING then released unread after eligibility reject. CARD-PUBLIC-PACKAGE-FINGERPRINT-SCAN does not reserve or consume Wilson seeds; seed 0 vs PASS is identity. Cleanup that does not change actions does not consume seeds."
+    "opponent_shelf": {
+      "card": "CARD-OPPONENT-SHELF",
+      "branch": "exp/win/opponent-shelf",
+      "wilson_seeds": [],
+      "identity_probe": {
+        "seed": 0,
+        "opponent": "pass",
+        "not_an_allocation": true
+      },
+      "status": "DECIDED_ACCEPT_FOUNDATION"
+    },
+    "eval_gate_prod_contract": {
+      "card": "CARD-EVAL-GATE-PROD-CONTRACT",
+      "branch": "exp/win/eval-gate-prod-contract",
+      "wilson_seeds": [],
+      "identity_probe": {
+        "seed": 0,
+        "opponent": "pass",
+        "not_an_allocation": true
+      },
+      "status": "DECIDED_ACCEPT_FOUNDATION"
+    },
+    "reservation_status": "1800-2191 remain reserved but HELD. 2200-2271 reserved for CARD-PUBLIC-AGENT-CLOSED-LOOP. 2272-2471 consumed by CARD-STRAWBERRY-TAPE-TAIL. 2500-2507 do_not_reuse. 2472-2479 and 2510-2701 consumed by CARD-TERMINAL-SETTLEMENT. 2710-2909 consumed by CARD-EARLY-MARKET-SUFFIX (validation/holdout unread). 2910-2973 consumed by CARD-ROUTER-VS-KING-H2H; CARD-KING-H2H-DIFF only replays them. 2974-3165 were reserved for CARD-PUBLIC-PACKAGE-VS-KING then released unread after eligibility reject. CARD-PUBLIC-PACKAGE-FINGERPRINT-SCAN does not reserve or consume Wilson seeds; seed 0 vs PASS is identity. CARD-OPPONENT-SHELF and CARD-EVAL-GATE-PROD-CONTRACT use seed 0 vs PASS as identity only and must not reuse 3982-4205. Cleanup that does not change actions does not consume seeds."
   },
   "e0_calibrate": [600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615],
   "e1_train": {"lo": 616, "hi": 647},

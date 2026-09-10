@@ -75,6 +75,9 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
 分析或提交前，对每个 catalog 运行 `replay_catalog.py audit`。缺文件、哈希或
 元数据漂移、重复 ID、损坏 JSON、合法 raw 未入 catalog 都必须阻断。审计通过
 后，才能用 `build_replay_pool.py` 生成压缩、版本化的开放环测试夹具。
+对手台 `replay_catalog/opponent_shelf.json` 与回放一样追加、fail-closed：旧行的
+`agent_id` / `path` / `source_sha256` 不可改写；`tests/fixtures/opponents/**/main.py`
+未编目即失败；`research_untracked` 缺 gitignored 提取物在 CI 中 skip。
 
 动态 Top-N 快照与分支分析：
 

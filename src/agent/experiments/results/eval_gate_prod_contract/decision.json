@@ -1,0 +1,59 @@
+{
+  "experiment_id": "EVAL-GATE-PROD-CONTRACT-001",
+  "card": "CARD-EVAL-GATE-PROD-CONTRACT",
+  "class": "FOUNDATION",
+  "decision": "DECIDED_ACCEPT_FOUNDATION",
+  "decided_at": "2026-09-10T12:00:00+08:00",
+  "branch": "exp/win/eval-gate-prod-contract",
+  "base_main_commit": "82f15d5",
+  "hypothesis_held": true,
+  "unique_change": "Per-game W/D/L clustered by seed; production tests and package scan target root King main.py; outer ONLINE PASS fallback. oss-families catalog transplanted from 7df5885.",
+  "production_strategy_flags_changed": false,
+  "opening_wheat_changed": false,
+  "root_main_py_changed": "outer agent() try/except PASS only; buy 30 / sell 25 unchanged",
+  "submission_capable": false,
+  "upload": false,
+  "wilson_seeds": [],
+  "identity_probe": {
+    "seed": 0,
+    "opponent": "pass",
+    "reward": 149105.0,
+    "not_an_allocation": true
+  },
+  "do_not_reuse": "3982-4205",
+  "verification": {
+    "default_pytest": "638 passed, 92 deselected",
+    "king_vs_pass_seed0": 149105.0,
+    "boundary_scan": "OK",
+    "smoke720": "DONE/DONE reward [149105.0, 3000.0]",
+    "package": "OK kaggle-selected callable agent/2 members=1"
+  },
+  "king_family_online_peak": {
+    "label": "Q=32",
+    "buy": 32,
+    "hold": 5,
+    "submission_id": "56114304",
+    "kind": "operator_observation",
+    "observed_on": "2026-09-10",
+    "written_to_production": false
+  },
+  "latest_two_cli": {
+    "captured_at": "2026-09-10T03:43:09Z",
+    "source": "python -m kaggle competitions submissions kaggriculture --csv",
+    "active": {
+      "56120209": 1252.2,
+      "56114315": 1863.5
+    },
+    "frozen_squeezed_out": {
+      "56114304": 1962.5
+    }
+  },
+  "not_authorized": [
+    "challenger upload",
+    "Q=32 in production",
+    "rewrite historical STRICTLY_BETTER",
+    "PLAN_READY successor on this branch"
+  ],
+  "next_card": null,
+  "next_card_reason": "Foundation contract repair. A later behavior card must start from fetched origin/main, scan replay_catalog/opponent_shelf.json, keep buy-30 source as control, and treat Q=32 as family online-peak reference only."
+}

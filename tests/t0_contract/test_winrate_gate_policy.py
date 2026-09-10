@@ -37,10 +37,31 @@ def test_mirrored_games_are_clustered_by_seed_before_wilson_interval():
     ]
     report = seed_cluster_summary(games)
     assert report["n"] == 3
+    assert report["cluster_rule"] == "per_game_wdl_mean_by_seed"
     assert (report["wins"], report["draws"], report["losses"]) == (1, 1, 1)
     assert report["paired_score"] == 0.5
     assert [row["games"] for row in report["rows"]] == [2, 2, 2]
     assert [row["cluster"] for row in report["rows"]] == [0, 1, 2]
+
+
+def test_asymmetric_seat_margins_cluster_by_per_game_wdl_not_margin_sum():
+    games = [
+        (0, 200, 100, "DONE"),
+        (0, 90, 100, "DONE"),
+    ]
+    report = seed_cluster_summary(games)
+    assert report["n"] == 1
+    assert report["cluster_rule"] == "per_game_wdl_mean_by_seed"
+    assert (report["wins"], report["draws"], report["losses"]) == (0, 1, 0)
+    assert report["paired_score"] == 0.5
+    assert report["rows"][0]["margin_sum"] == 90
+    assert report["rows"][0]["outcome"] == 0.5
+
+
+def test_winrate_gate_import_does_not_bind_root_king():
+    import tools.winrate_gate as wg
+    assert not hasattr(wg, "imported_candidate")
+    assert callable(wg.load_imported_candidate)
 
 
 def test_file_agents_isolate_same_named_packages(tmp_path):

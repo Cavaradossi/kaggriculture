@@ -6,6 +6,9 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
+| 2026-09-09 | `56120209` | `ART-KING-OPENING-WHEAT-BUY16-HOLD0` | challenger | `sub/2026-09-09-king-opening-wheat-buy16-hold0-56120209` | King 家族开局买 16 / 留 0；夹具 `tests/fixtures/opponents/buy16-hold0` | CLI `captured_at` **2026-09-10T03:43:09Z** publicScore **1252.2**（活跃 latest-two）。不是源码买 30 对照。 | `PARTIAL_REVIEW` / 缺 catalog |
+| 2026-09-09 | `56114315` | `ART-PUBLIC-KING-V4E-RC4` | incumbent restore | 未为本 ID 单打 `sub/` tag；与 `56079669` 同 canonical v3 `149971cf…` | King restore，占用 latest-two 安全槽 | CLI `captured_at` **2026-09-10T03:43:09Z** publicScore **1863.5**（活跃）。再传会挤掉本 restore。 | `RESTORE_ONLY` / `PARTIAL_REVIEW` |
+| 2026-09-09 | `56114304` | `ART-KING-WHEAT-PROBE-Q32` | challenger | 无 `sub/` tag；`sub/2026-09-09-king-opening-wheat-buy16-hold0-56120209` **不是**它的 tag。夹具 `tests/fixtures/opponents/q32-buy32-hold5` | Q=32 买 32 / 留 5；King 家族线上峰值（操作者观察，2026-09-10） | CLI `captured_at` **2026-09-10T03:43:09Z** publicScore **1962.5**（已挤出冻结）。禁止与活跃分排序，不授权灌回生产。 | `PARTIAL_REVIEW` / 缺 catalog |
 | 2026-09-07 | `56079695` | `ART-PUBLIC-TSCHINKEL-ROUTER` | incumbent restore | `sub/2026-09-07-tschinkel-restore-56079695` | 与 `56073606` 同 canonical v3 `25209e3c…`；fingerprint `a26889f3…`；包名 `sub.tar.gz` | 上传 `2026-09-07 15:21:23` UTC，CLI PENDING。King `56079669` 挤出 `56073606` 后的安全槽。满 2h 最早 **17:21:23Z**（北京 09-08 01:21）。不是策略改进。 | `RESTORE_ONLY` / 等 2h |
 | 2026-09-07 | `56079669` | `ART-PUBLIC-KING-V4E-RC4` | challenger | `sub/2026-09-07-king-v4e-rc4-56079669` | 隔离 `main.py` 包，canonical v3 `149971cf…`；fingerprint `2861fa46…`；包名 `sub.tar.gz` | 上传 `2026-09-07 15:20:22` UTC，CLI PENDING。人授权占用当日剩余槽，**没有**对 `56073606` 的 paired STRICTLY_BETTER。满 2h 最早 **17:20:22Z**（北京 09-08 01:20）。禁止分钟轮换。 | `WAITING` / 未满 2h |
 | 2026-09-01 | `55931105` | `ART-SHIP-MAIN-PRODUCTION` | challenger | `sub/2026-09-01-ship-main-55931105`；源 `4010e04`，与 main `dfc2aa1` 字节等价（canonical 复现一致） | 独立包，canonical `5199b0cd…`，fingerprint `edfd4d4a…`；BUILD_ID `0.1+4010e04.c46195f1.cf2f1a8d.839e5ecb.470a9ac4` | 上传 `2026-09-01 03:46:14` UTC（北京 11:46）。CLI `2026-09-01T15:24:59Z` publicScore **822.3**（活跃漂移：同日约 `07:20Z` 观测 813.5，8h 内 **+8.8**）。latest-2 `{55931105, 55772526}`；额度 `numToday=1` `numAllowedNow=4` `numTotal=30`。37 局（1 validation + 36 public）。**同刻唯一可比对** `55772526` **830.5**，差 8.2 < 自身 8h 漂移量 8.8 → **不可判定**。已 exit 冻结包（914.2 / 931.4 等）跨退出日期**不可比**，禁止据此排序。 | `REVIEWED` / 公开窗已过，胜负证据待快照 |
@@ -59,6 +62,32 @@ Artifact ID / submission IDs / source commit
 策略相同但重新打包的 restore 共用 Artifact ID，并在上传台账保留各自 gzip hash。只有归档字节相同才标 `exact resubmit`。
 
 ## 3. Artifact 复盘
+
+### ART-KING-WHEAT-PROBE-Q32
+
+- **Submissions/source**：`56114304`；夹具 `tests/fixtures/opponents/q32-buy32-hold5`。无 `sub/` tag。
+- **唯一策略变化**：King 家族开局买 32 / 留 5（Q=32）。不是根 `main.py` 买 30。
+- **本地证据**：对手台 G0 与 buy-30 King 不同 digest；seed 0 vs PASS 奖励 149105.0。未跑本卡 Wilson。
+- **线上证据与观察窗口**：CLI `captured_at` **2026-09-10T03:43:09Z** publicScore **1962.5**（已挤出 latest-two，冻结）。操作者观察：该包是 King 家族线上峰值。不得与活跃分排序。
+- **已知风险或反证**：缺公开 catalog 复盘。不得把 WorkBuddy 买 6 分层写成已审计 catalog。不授权灌回生产或再传。
+- **结论与适用边界**：`PARTIAL_REVIEW`。研究参考 Q=32；生产对照仍是买 30 源码。
+
+### ART-PUBLIC-KING-V4E-RC4 restore `56114315`
+
+- **Submissions/source**：`56114315`；与 `56079669` 同 canonical v3 `149971cf…`。
+- **唯一策略变化**：无。incumbent restore。
+- **本地证据**：生产根 `main.py` 买 30；seed 0 vs PASS 149105.0。
+- **线上证据与观察窗口**：CLI `captured_at` **2026-09-10T03:43:09Z** publicScore **1863.5**（活跃 latest-two）。再传会挤掉本槽。
+- **结论与适用边界**：`RESTORE_ONLY` / `PARTIAL_REVIEW`。latest-two 安全锚。
+
+### ART-KING-OPENING-WHEAT-BUY16-HOLD0
+
+- **Submissions/source**：`56120209`；tag `sub/2026-09-09-king-opening-wheat-buy16-hold0-56120209`；夹具 `tests/fixtures/opponents/buy16-hold0`。
+- **唯一策略变化**：King 家族开局买 16 / 留 0。不是源码买 30，也不是 Q=32。
+- **本地证据**：对手台 G0 digest 与 buy-30 / Q=32 不同。未跑本卡 Wilson。
+- **线上证据与观察窗口**：CLI `captured_at` **2026-09-10T03:43:09Z** publicScore **1252.2**（活跃 latest-two）。
+- **已知风险或反证**：缺 catalog。不得把该包当成生产对照或族外对手。
+- **结论与适用边界**：`PARTIAL_REVIEW`。诊断对照；不授权复制到其他家族。
 
 ### ART-SHIP-MAIN-PRODUCTION
 

@@ -1,0 +1,45 @@
+{
+  "id": "EVAL-GATE-PROD-CONTRACT-001",
+  "card": "CARD-EVAL-GATE-PROD-CONTRACT",
+  "status": "DECIDED_ACCEPT_FOUNDATION",
+  "class": "FOUNDATION",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "branch": "exp/win/eval-gate-prod-contract",
+  "base_main_commit": "82f15d5",
+  "problem_ids": ["EVAL-01"],
+  "hypothesis": "Retargeting EVAL-01 clustering to per-game W/D/L means by seed, pointing production fingerprint and default-package scans at root King main.py, and wrapping the outer agent() in an ONLINE PASS fallback makes the acceptance object match the shipped King package without changing opening wheat 30/25.",
+  "unique_change": "seed_cluster_summary per-game W/D/L mean by seed; lazy-load root King from winrate_gate builtin/pool/matrix paths; production fingerprint 149105; PKG-003 scans default-package main.py; outer agent() PASS fallback. Transplant oss-families catalog from 7df5885 without merging local main.",
+  "not_changed": [
+    "opening wheat buy 30 / sell 25",
+    "King tape",
+    "historical STRICTLY_BETTER JSON",
+    "t4/t5 Hungarian e2e retarget",
+    "upload"
+  ],
+  "splits": {
+    "wilson_seeds": [],
+    "identity_probe": {
+      "seed": 0,
+      "opponent": "pass",
+      "not_an_allocation": true
+    }
+  },
+  "metrics": [
+    "cluster_rule=per_game_wdl_mean_by_seed",
+    "Wilson n = seed count",
+    "King vs PASS seed 0 reward 149105.0"
+  ],
+  "gates": [
+    "default pytest",
+    "fingerprint / packaging / king_baseline / winrate_gate unit tests",
+    "boundary_scan / smoke720 / package"
+  ],
+  "stop_conditions": [
+    "fingerprint reward leaves 149105.0",
+    "upload or Q=32 written into production",
+    "rewrite of historical STRICTLY_BETTER artifacts"
+  ],
+  "upload": "forbidden",
+  "next_card": null
+}
