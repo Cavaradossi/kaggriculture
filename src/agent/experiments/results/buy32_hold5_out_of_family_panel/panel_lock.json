@@ -1,0 +1,36 @@
+{
+  "status": "LOCKED",
+  "locked_at": "2026-09-10T08:00:45.038922+00:00",
+  "failures": [],
+  "second_choice_reasons": [],
+  "candidate": {
+    "agent_id": "q32-buy32-hold5",
+    "path": "tests/fixtures/opponents/q32-buy32-hold5/main.py",
+    "source_sha256": "ac48ce97d2661654791710bfc5f2f3373a4e777a14bac365c92e2d5565262264",
+    "g0_pass_digest": "ad82929987516dfbc20fb416f3bfd77022c09db0f405400b5aebdc8c0f4c5f74",
+    "opening": "buy 32 / hold 5"
+  },
+  "control": {
+    "path": "main.py",
+    "opening": "buy 30 / sell 25",
+    "loader": "IsolatedFileAgent"
+  },
+  "opponents": [
+    {
+      "agent_id": "tschinkel-router",
+      "path": "tests/fixtures/submissions/tschinkel/main.py",
+      "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
+      "g0_pass_digest": "5ea21dc05c7dc12d55f8cbb87b30f3db30f2cf070db055f118dc2b4563dae10e",
+      "kind": "file"
+    },
+    {
+      "agent_id": "oss-shop-router-0909",
+      "path": ".research/open_source/extracted_agents/oss-shop-router-0909/main.py",
+      "source_sha256": "f7acb3fbab058eb019500552d792d2aaa8e400aea983cfc66cb232d799fc675a",
+      "g0_pass_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "kind": "research_untracked"
+    }
+  ],
+  "seeds_consumed": true,
+  "do_not_reuse": "4206-4397"
+}

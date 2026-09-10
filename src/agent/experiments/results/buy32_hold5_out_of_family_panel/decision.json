@@ -1,0 +1,87 @@
+{
+  "experiment_id": "BUY32-HOLD5-OUT-OF-FAMILY-PANEL-001",
+  "card": "CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL",
+  "class": "PRODUCTION_CANDIDATE",
+  "decision": "DECIDED_REJECT",
+  "decided_at": "2026-09-10T08:50:00Z",
+  "branch": "exp/win/buy32-hold5-out-of-family-panel",
+  "base_main_commit": "ca665ec",
+  "hypothesis_held": false,
+  "upload": false,
+  "root_main_py_changed": false,
+  "opening_wheat_changed": false,
+  "production_opening": "buy 30 / sell 25",
+  "candidate_opening": "buy 32 / hold 5",
+  "panel_lock": {
+    "status": "LOCKED",
+    "opponents": ["tschinkel-router", "oss-shop-router-0909"],
+    "second_choice": "oss-shop-router-0909",
+    "g0_pass_digest": {
+      "tschinkel-router": "5ea21dc05c7dc12d55f8cbb87b30f3db30f2cf070db055f118dc2b4563dae10e",
+      "oss-shop-router-0909": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9"
+    }
+  },
+  "train": {
+    "seeds": "4206-4269",
+    "n": 64,
+    "seats": 2,
+    "games": 512,
+    "panel_passed": false,
+    "panel_verdict": "WORSE",
+    "crashes": 0,
+    "elapsed_ms": 2915264,
+    "opponents": [
+      {
+        "opponent_id": "tschinkel-router",
+        "verdict": "WORSE",
+        "paired_vs_control": {
+          "wins": 0,
+          "draws": 33,
+          "losses": 31,
+          "paired_score": 0.2578125,
+          "ci_low": 0.16653520824375656,
+          "ci_high": 0.37651802163289727
+        },
+        "candidate_vs_opponent_paired_score": 0.453125,
+        "control_vs_opponent_paired_score": 0.9375,
+        "note": "Absolute scores are diagnostic. The gate used paired_vs_control."
+      },
+      {
+        "opponent_id": "oss-shop-router-0909",
+        "verdict": "INCONCLUSIVE",
+        "paired_vs_control": {
+          "wins": 0,
+          "draws": 60,
+          "losses": 4,
+          "paired_score": 0.46875,
+          "ci_low": 0.3517578764404486,
+          "ci_high": 0.5892812499952487
+        },
+        "candidate_vs_opponent_paired_score": 0.0,
+        "control_vs_opponent_paired_score": 0.0625,
+        "note": "Absolute scores are diagnostic. The gate used paired_vs_control."
+      }
+    ]
+  },
+  "validation": {
+    "seeds": "4270-4333",
+    "read": false,
+    "reason": "train panel did not pass"
+  },
+  "holdout": {
+    "seeds": "4334-4397",
+    "read": false,
+    "reason": "train panel did not pass; remain sealed"
+  },
+  "hypothesis_closed": "buy-32/hold-5 out-of-family transfer versus production buy-30",
+  "not_authorized": [
+    "copy buy-32/hold-5 into root main.py",
+    "package",
+    "submission_guard",
+    "upload",
+    "read validation",
+    "read holdout",
+    "retune buy/hold",
+    "revisit this hypothesis"
+  ]
+}
