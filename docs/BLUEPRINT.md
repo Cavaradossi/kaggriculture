@@ -430,9 +430,9 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 
 ## 15. 当前 Readiness
 
-当前 production 为 King。冻结身份、改名映射、完整动作等价和发布验证归于
+当前 production 为 shop-router-0909（根 `main.py` + `actions.json` + Apache `LICENSE.txt`）。被替换的买 30 King 冻结在 `tests/fixtures/opponents/king-buy30-sell25/main.py`。冻结身份、改名映射、完整动作等价和发布验证归于
 `src/agent/experiments/results/baseline_cleanup/`。下表保留旧 Hungarian 能力状态，
-不表示这些模块是 King 的运行依赖，也不授权恢复旧实验。
+不表示这些模块是 0909 的运行依赖，也不授权恢复旧实验。
 
 | 范围 | 状态 | 当前事实/剩余项 |
 |---|---|---|
