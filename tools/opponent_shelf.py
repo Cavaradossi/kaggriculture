@@ -373,7 +373,6 @@ EXTRACT_SOURCES = [
         "source": "kaggle kernels pull yhay81/shop-router-0909 into wheat worktree pulls_20260909 (2026-09-09)",
         "aliases": [
             "aurax7/kaggriculture-shop-router-reactive-v2",
-            "guruprasaathas111/kaggriculture-structured-economic-policy-v2",
         ],
     },
     {
@@ -472,6 +471,15 @@ EXTRACT_SOURCES = [
         "notebook": WHEAT_PULLS / "tetsutani__market-smart-farming-kaggriculture" / "market-smart-farming-kaggriculture.ipynb",
         "source": "kaggle kernels pull tetsutani/market-smart-farming-kaggriculture (2026-09-09)",
         "aliases": [],
+        "extra": True,
+    },
+    {
+        "agent_id": "oss-guru-economic-policy",
+        "notebook": MAIN_OSS / "pulls_20260910T153000Z" / "guruprasaathas111__kaggriculture-structured-economic-policy-v2" / "kaggriculture-structured-economic-policy-v2.ipynb",
+        "source": "local pull guruprasaathas111/kaggriculture-structured-economic-policy-v2 in pulls_20260910T153000Z; 13-tape economic overlay, not a 0909 alias",
+        "aliases": [
+            "guruprasaathas111/kaggriculture-structured-economic-policy-v2",
+        ],
         "extra": True,
     },
     {

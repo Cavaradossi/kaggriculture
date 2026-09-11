@@ -1,0 +1,82 @@
+{
+  "id": "FAMILY-CHAMPION-MATRIX-001",
+  "card": "CARD-FAMILY-CHAMPION-MATRIX",
+  "captured_at": "2026-09-11T09:08:55.063469+00:00",
+  "decision": "DECIDED_ACCEPT_DIAGNOSTIC",
+  "class": "DIAGNOSTIC",
+  "upload": "forbidden",
+  "promotion": "forbidden",
+  "root_main_unchanged": true,
+  "games": 96,
+  "crashes": 0,
+  "seeds": "4844-4851",
+  "playable": [
+    "oss-guru-economic-policy",
+    "tschinkel-router",
+    "oss-aurax7-reactive-router",
+    "production-0909"
+  ],
+  "skipped": [],
+  "pair_table": [
+    {
+      "pair": "Guru vs Tschinkel",
+      "left_wdl": "8-0-0",
+      "left_seed_score": 1.0,
+      "wilson": [0.676, 1.0],
+      "median_margin": 6528.0,
+      "point_estimate": "still_ahead"
+    },
+    {
+      "pair": "Guru vs aurax7",
+      "left_wdl": "8-0-0",
+      "left_seed_score": 1.0,
+      "wilson": [0.676, 1.0],
+      "median_margin": 6089.5,
+      "point_estimate": "still_ahead"
+    },
+    {
+      "pair": "Guru vs 0909",
+      "left_wdl": "8-0-0",
+      "left_seed_score": 1.0,
+      "wilson": [0.676, 1.0],
+      "median_margin": 3915.0,
+      "point_estimate": "still_ahead"
+    },
+    {
+      "pair": "aurax7 vs Tschinkel",
+      "left_wdl": "8-0-0",
+      "left_seed_score": 1.0,
+      "wilson": [0.676, 1.0],
+      "median_margin": 5530.0,
+      "point_estimate": "still_ahead"
+    },
+    {
+      "pair": "0909 vs Tschinkel",
+      "left_wdl": "8-0-0",
+      "left_seed_score": 1.0,
+      "wilson": [0.676, 1.0],
+      "median_margin": 5721.0,
+      "point_estimate": "still_ahead"
+    },
+    {
+      "pair": "aurax7 vs 0909",
+      "left_wdl": "0-0-8",
+      "left_seed_score": 0.0,
+      "wilson": [0.0, 0.324],
+      "median_margin": -4479.0,
+      "point_estimate": "collapse"
+    }
+  ],
+  "guru_vs": {
+    "tschinkel-router": "still_ahead",
+    "oss-aurax7-reactive-router": "still_ahead",
+    "production-0909": "still_ahead"
+  },
+  "hypothesis_result": "Guru is not only a 0909-killer on this unused-seed panel. Point estimate 8-0 versus Tschinkel and versus aurax7. Wilson is descriptive only.",
+  "not_authorized": [
+    "upload",
+    "STRICTLY_BETTER promotion",
+    "adopting aurax7",
+    "replacing root main.py"
+  ]
+}

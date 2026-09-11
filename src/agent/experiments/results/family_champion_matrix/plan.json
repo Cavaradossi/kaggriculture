@@ -1,0 +1,68 @@
+{
+  "status": "RUNNING",
+  "captured_at": "2026-09-11T08:59:26.383030+00:00",
+  "card": "CARD-FAMILY-CHAMPION-MATRIX",
+  "seeds": [
+    4844,
+    4845,
+    4846,
+    4847,
+    4848,
+    4849,
+    4850,
+    4851
+  ],
+  "playable": [
+    {
+      "agent_id": "oss-guru-economic-policy",
+      "path": "D:\\project\\kaggriculture-family-champion-matrix\\.research\\open_source\\extracted_agents\\oss-guru-economic-policy\\main.py",
+      "kind": "research_untracked",
+      "license_status": "UNVERIFIED",
+      "g0_pass_digest": "e5528af1aaa601fb94decf7b66ec0f5b286c49bb1a98e01a442627fa07d03043",
+      "fingerprint_family": "tape-shoprouter-13",
+      "fingerprint_mates": []
+    },
+    {
+      "agent_id": "tschinkel-router",
+      "path": "D:\\project\\kaggriculture-family-champion-matrix\\tests\\fixtures\\submissions\\tschinkel\\main.py",
+      "kind": "file",
+      "license_status": "ours",
+      "g0_pass_digest": "5ea21dc05c7dc12d55f8cbb87b30f3db30f2cf070db055f118dc2b4563dae10e",
+      "fingerprint_family": "tschinkel",
+      "fingerprint_mates": [
+        "oss-farming-score",
+        "oss-y3uanm-v4-impact",
+        "oss-tetsutani-shape-the-shop"
+      ]
+    },
+    {
+      "agent_id": "oss-aurax7-reactive-router",
+      "path": "D:\\project\\kaggriculture-family-champion-matrix\\.research\\open_source\\extracted_agents\\oss-aurax7-reactive-router\\main.py",
+      "kind": "research_untracked",
+      "license_status": "UNVERIFIED",
+      "g0_pass_digest": "29971fa52e52dea74591366ad8c08b621e605e46e5d865f3147c3f16a797eaff",
+      "fingerprint_family": "shopforge",
+      "fingerprint_mates": [
+        "oss-ahmed-v25"
+      ]
+    },
+    {
+      "agent_id": "production-0909",
+      "path": "D:\\project\\kaggriculture-family-champion-matrix\\main.py",
+      "kind": "production",
+      "license_status": "ours",
+      "g0_pass_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "fingerprint_family": "0909-control",
+      "fingerprint_mates": []
+    }
+  ],
+  "skipped": [],
+  "pairs": [
+    "oss-guru-economic-policy vs tschinkel-router",
+    "oss-guru-economic-policy vs oss-aurax7-reactive-router",
+    "oss-guru-economic-policy vs production-0909",
+    "tschinkel-router vs oss-aurax7-reactive-router",
+    "tschinkel-router vs production-0909",
+    "oss-aurax7-reactive-router vs production-0909"
+  ]
+}

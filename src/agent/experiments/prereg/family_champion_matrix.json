@@ -1,0 +1,66 @@
+{
+  "id": "FAMILY-CHAMPION-MATRIX-001",
+  "card": "CARD-FAMILY-CHAMPION-MATRIX",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "upload": "forbidden",
+  "branch": "exp/win/family-champion-matrix",
+  "base_main_commit": "52f63e0",
+  "problem_ids": [
+    "EVAL-01"
+  ],
+  "hypothesis": "On unused seeds, IsolatedFileAgent round-robin among family representatives answers whether Guru is only a 0909-killer or also holds versus other family champs. Same-fingerprint rows are collisions, not extra families.",
+  "unique_change": "Offline round-robin harness. No overlay splice, no root package change, no upload.",
+  "not_changed": [
+    "root main.py",
+    "root actions.json",
+    "src/agent",
+    "latest-two",
+    "CARD-0909-LIVESTOCK-RESTOCK"
+  ],
+  "family_reps": {
+    "tape_shoprouter_13": "oss-guru-economic-policy",
+    "tschinkel": "tschinkel-router",
+    "shopforge": "oss-aurax7-reactive-router",
+    "control_seat_only": "production-0909",
+    "skip": ["king-buy30", "king-buy30-sell25"]
+  },
+  "splits": {
+    "survey": {
+      "lo": 4844,
+      "hi": 4851
+    },
+    "do_not_reuse_after_start": "4844-4851",
+    "do_not_reuse_prior": "3982-4843",
+    "unread_wilson": {
+      "lo": 4612,
+      "hi": 4803,
+      "sealed": true
+    },
+    "idle_no_promote": {
+      "lo": 4816,
+      "hi": 4823
+    }
+  },
+  "budget": "4 agents, 6 unordered pairs, 8 seeds x 2 seats = 96 IsolatedFileAgent games; JSONL checkpoint",
+  "metrics": [
+    "per-game cash W/D/L",
+    "seed mean; n = seed count",
+    "point estimate plus Wilson for description only",
+    "no STRICTLY_BETTER promotion",
+    "extra cash on a still-L is not a win"
+  ],
+  "gates": [
+    "0 crash on completed games",
+    "missing extract = skip that pair, fail closed",
+    "CI must not require gitignored Guru/aurax7"
+  ],
+  "stop_conditions": [
+    "write the 6-pair table",
+    "state whether Guru vs Tschinkel / aurax7 is a collapse, a split, or still ahead",
+    "DECIDED_ACCEPT_DIAGNOSTIC",
+    "does not authorize another upload or adopting aurax7"
+  ]
+}

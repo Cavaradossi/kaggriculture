@@ -1,5 +1,33 @@
 # Kaggriculture Experiment History
 
+## 2026-09-11 CARD-FAMILY-CHAMPION-MATRIX
+
+- 假设：未见种子上家族代表循环赛能回答 Guru 是否只克 0909。
+- 实现：`exp/win/family-champion-matrix` from `origin/main` `52f63e0`，移植 Guru 货架。`tools/family_champion_matrix.py`。根 `main.py` 未改。不上传。
+- 结果：seeds `4844–4851` 96 局 0 crash。Guru vs Tschinkel 8–0（中位 +6528）；vs aurax7 8–0（中位 +6089.5）；vs 0909 8–0（中位 +3915）。aurax7 vs 0909 0–8。Wilson 只描述。
+- 决策：`DECIDED_ACCEPT_DIAGNOSTIC`。Guru 不是只克 0909。不授权采用 aurax7。证据 `src/agent/experiments/results/family_champion_matrix/`。
+
+## 2026-09-11 CARD-GURU-MINUS-0909
+
+- 假设：对 0909 的缺口来自 V231 / V226 / V219，而不是开局后 `BUY_ANIMAL` 补栏。
+- 实现：`exp/win/guru-minus-0909`。研究用剥层文件代理。机制面板复用 `4832–4839`。
+- 结果：64 局 vs 0909 + 16 局 minus_v231 vs Tschinkel，0 crash。四配置对 0909 均为 8–0。knife=null。livestock `PARKED`。完整 Guru seed 均差中位 3749.5。
+- 决策：`DECIDED_ACCEPT_DIAGNOSTIC`。没有可拼接的命名刀。不自动剥 V218/V224。证据 `src/agent/experiments/results/guru_minus_0909/`。
+
+## 2026-09-11 CARD-GURU-ISOLATED-CHALLENGER
+
+- 假设：隔离 Guru（digest `e5528af1…`，不是 0909 马甲）在未见短烟测上仍赢生产 0909，且对 Tschinkel 不是明显更弱。许可证审查 / EVAL 64+64+64 / 家族冠军全矩阵不是上传门。
+- 实现：`exp/win/guru-isolated-challenger` from `origin/main` `52f63e0`。根 `main.py` 未改。`tools/guru_isolated_challenger.py`；`tools/package.py --from-dir`。
+- 结果：seeds `4840–4843` 16 局 0 crash。vs 0909 4–0；vs Tschinkel 4–0。包 `dist/sub-guru-isolated-challenger.tar.gz` canonical v3 `439f033b…`；`submission_guard` allowed challenger。latest-two at `2026-09-11T08:05:21Z`：`56146840` **2193.5**，`56120209` **1216.7**。
+- 决策：`DECIDED_ACCEPT`。已上传 `56161972`（`2026-09-11 08:29:35` UTC PENDING）。挤掉 `56120209`，保留 incumbent `56146840`。满 2h 最早 `2026-09-11T10:29:35Z`。`CARD-0909-LIVESTOCK-RESTOCK` 保持 `PARKED`。证据 `src/agent/experiments/results/guru_isolated_challenger/`。
+
+## 2026-09-11 CARD-0909-EXAMINER-ARENA
+
+- 假设：生产 0909 对独立家族代表加拆别名后的 Guru 给出考官顺序。
+- 实现：`exp/win/0909-examiner-arena`。本卡不在该分支续做。
+- 结果：survey `4832–4839` 96 局 0 crash。0909 vs Guru 0–8，中位差 −3750。Guru digest `e5528af1…` ≠ 0909 `f86af8b5…`。
+- 决策：`DECIDED_ACCEPT_DIAGNOSTIC`。证据留在 `exp/win/0909-examiner-arena`。
+
 ## 2026-09-10 CARD-OSS-0909-ISOLATED-ADOPT
 
 - 假设：隔离整包 `yhay81/shop-router-0909` 相对当时生产买 30 King，直接 H2H `STRICTLY_BETTER`；双方打 Tschinkel 非 `WORSE`；双方打 aurax7 `STRICTLY_BETTER`。
