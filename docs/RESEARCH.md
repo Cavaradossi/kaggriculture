@@ -2,15 +2,13 @@
 
 ## 1. 当前状态
 
-2026-09-10：生产源码是根 `main.py` 的 shop-router-0909（侧车 `actions.json` + Apache `LICENSE.txt`）。被替换的买 30 King 冻结在 `tests/fixtures/opponents/king-buy30-sell25/main.py`。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`，挑战包已上传为 `56146840`。研究下一主方向是自研离线动作表（`CARD-OFFLINE-TAPE-FACTORY`，`DRAFT`），不是再调 King 外壳或开局买麦。2026-09-11 源码核验修正了公开包分类（同 13 盘库不是同策略），未改生产、未开工生成器、未上传。
+2026-09-11：生产源码是根 `main.py` 的 shop-router-0909。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`，挑战包 `56146840`。CLI `captured_at` **2026-09-11T03:05:27Z** publicScore **2204.4**（COMPLETE）。latest-two 为 `56146840` **2204.4** 与 `56120209` **1215.7**。公开榜 `captured_at` **2026-09-11T03:07:02Z**（`kaggle competitions leaderboard --download`）：`n_teams=8593`，榜首 SpaTaro **3141.8**，Hoo Woo rank **1072** / **2204.4**。分数是动态 BT，不是机制证明；本地 Tschinkel 191–1 不能解释该公开分。禁止按分钟轮换。`CARD-0909-OWN-SCHEDULE` 为 `DECIDED_REJECT`：否决的是终局 SELL / HARVEST-haul 和仓压清仓 SELL，不是全部中期路线。中期面板实际 **32** 局，不是 3 局。保持根 `main.py` 0909。
 
-线上 latest-two（CLI `python -m kaggle competitions submissions kaggriculture --csv`，
-`captured_at` **2026-09-10T15:07:28Z**）：`56146840` shop-router-0909 PENDING；
-`56120209` 买 16/留 0 **1250.5**。King restore `56114315` 已被挤出（操作者授权）。
-上传时刻 `2026-09-10 15:07:24` UTC；满 2h 最早 **17:07:24Z**（北京 09-11 01:07）。
-禁止按分钟轮换。单场公开败局不锁定该分上限：操作者观察（2026-09-10）`56114304` 早期输给 Kobe BRYANT 后靠后续胜局把分拉回。
+唯一 `PLAN_READY` 卡：`CARD-0909-HIRE-FEED-TAKEOVER`。公开大败 `107615409` 的断点在商店分流之前：步 25 现金 0 三次 `HIRE` 失败，步 48 两头牛逃走。下一跳是农夫紧急喂养接管，不是再抠最后一天，也不是预先限定只改中期/plan 0。本分支是 `exp/win/0909-hire-feed-takeover`。冻结回放不是 vasujain7 的线上程序。Hiro Nomo 的 SELL overlay 不在本卡。
 
-种子 `3982–4205`、`4206–4397`、`4400–4411`、`4412–4603` 不重用。下一未用块从 `4604` 起。
+**给其它 agent 的停点：** 开源普查、`OPEN_SOURCE_COMPARISON.md` 热门本核验、`tape_ood` 新卡、许可证审查都不是下一步。未预注册不得实现。
+
+种子 `3982–4205`、`4206–4397`、`4400–4411`、`4412–4603`、`4604–4611` 不重用。新卡屏 `4824–4831`。Wilson 改用未读的 `4612–4803`。空闲货架 `4816–4823` 不能当晋级样本。
 
 `CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` 仍为 `DECIDED_REJECT`：开局买麦邻域关闭。
 `CARD-KING-SHELF-ARENA` 仍为 `DECIDED_ACCEPT_DIAGNOSTIC`。
@@ -24,7 +22,8 @@
 | `CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` | `PRODUCTION_CANDIDATE` | `DECIDED_REJECT` |
 | `CARD-KING-SHELF-ARENA` | `DIAGNOSTIC` | `DECIDED_ACCEPT_DIAGNOSTIC` |
 | `CARD-OSS-0909-ISOLATED-ADOPT` | `PRODUCTION_CANDIDATE` | `DECIDED_ACCEPT` |
-| `CARD-OFFLINE-TAPE-FACTORY` | `FOUNDATION` | `DRAFT` |
+| `CARD-0909-OWN-SCHEDULE` | `PRODUCTION_CANDIDATE` | `DECIDED_REJECT` |
+| `CARD-0909-HIRE-FEED-TAKEOVER` | `PRODUCTION_CANDIDATE` | `PLAN_READY` |
 
 `STOP_AND_REPORT`（行为线）：买 32 / 留 5 相对买 30 未能在 Tschinkel + shop-router-0909 上过门。
 对照仍为源码买 30。不得把买 32 / 留 5 写入生产。开局买麦邻域关闭。
@@ -34,7 +33,7 @@
 “打赢 King”当族外晋级门。完整结果与身份补充见 `src/agent/experiments/results/king_shelf_arena/`。
 `UNVERIFIED` 行仍只作对手；结果里的许可证审查名单不是采用许可，本卡不开展许可证审查。
 
-`CARD-OSS-0909-ISOLATED-ADOPT` 已过闭环门、替换根包，并以上传 `56146840` 进入公开窗。研究下一主方向是自研离线动作表。公开 13 盘库被多份 notebook 共用，但同盘库不是同策略：有的只查表加修补，有的热路径另开经济 overlay 或终局搜索。没有找到能重建整季盘库的完整搜索流程。C++ 现在不是优先项；夜间互打只用于以后给商店磁带排座次，不产生策略。`CARD-OFFLINE-TAPE-FACTORY` 仍为 `DRAFT`：缺生成器、预算和第一张门禁，不能开工。开源 `actions.json` 不是训练集。新卡必须从最新 `origin/main` 新开分支，不在 `exp/win/oss-0909-isolated-adopt` 上续做。种子从 `4604` 起。
+`CARD-OSS-0909-ISOLATED-ADOPT` 已过闭环门、替换根包，并以上传 `56146840` 进入公开窗。`CARD-0909-OWN-SCHEDULE` 已 `DECIDED_REJECT`。当前唯一 `PLAN_READY` 是 `CARD-0909-HIRE-FEED-TAKEOVER`。公开 13 盘库被多份 notebook 共用，但同盘库不是同策略。没有找到能重建整季盘库的完整搜索流程。C++ 现在不是优先项。开源 `actions.json` 不是训练集。本卡在 `exp/win/0909-hire-feed-takeover`。不重用 `3982–4603` 和 `4604–4611`。
 
 开源核血缘在 `replay_catalog/references/oss-families.json`，不是研究卡。2026-09-10 已追加 13 盘家族 `tape-shoprouter-first2shops144-plan648-13`，与 4 盘 shopforge 分行。现榜走路普查见
 `top-tape-census-*.json`，引用须带 `captured_at`，禁止把名次写进本节当当前状态。
@@ -126,30 +125,47 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 - **对照**：面板锁定时的根买 30 King，现冻结为 `tests/fixtures/opponents/king-buy30-sell25/main.py`。
 - **生产**：根 `main.py` + `actions.json` + `LICENSE.txt`。seed 0 vs PASS 奖励 **195736.0**。
 - **证据**：`src/agent/experiments/results/oss_0909_isolated_adopt/decision.json`。holdout H2H `STRICTLY_BETTER` 60W/2D/2L，Wilson `[0.871, 0.984]`；vs Tschinkel `INCONCLUSIVE`（`not_WORSE` 过）；vs aurax7 `STRICTLY_BETTER`。
-- **下一卡**：本卡上传已完成。研究下一张是 `CARD-OFFLINE-TAPE-FACTORY`（`DRAFT`），不在本分支执行。线上满 2h 最早 `2026-09-10T17:07:24Z`；禁止按分钟轮换。
+- **下一卡**：`CARD-0909-HIRE-FEED-TAKEOVER`（`PLAN_READY`）。不在 adopt 分支执行。禁止按分钟轮换。
 
-### CARD-OFFLINE-TAPE-FACTORY
+### CARD-0909-OWN-SCHEDULE
 
-- **class**：`FOUNDATION`；**submission_capable**：`no`；**distance_to_upload**：`none`；**状态**：`DRAFT`。
-- **Problem**：`POLICY-01`（线上预算内播盘、修补与已晋级 overlay）、`EVAL-01`（自研盘的考官是 Tschinkel 与商店磁带，不能只打赢 King）。
-- **假设（未钉死，缺生成器故不能升 `PLAN_READY`）**：从明确的失败机制出发，离线生成我们自己的经济计划和可执行日程（资金、库存、单位位置、雇工、未完成任务都要接得上），再按经济条件切路线，用独立对手检验新增胜利。生产 `SHOP_PLANS` 给 **15** 个含纱店有序对起了名，其余 **49** 个无纱组合共用默认 plan 0；默认不是缺失。新增路线应回答「哪类公开条件下现有安排反复造成可挽回的失败」，不是把表堆到 64。现金、空闲劳动、损耗用于诊断和搜索辅助；是否采用仍由逐局现金 W/D/L 及其跨对手稳定性决定。同一种子不保证同商店：日终杂草与商店抽取共用随机流，空地数量变了后续商店可能变，分析必须记录实际 `town.unlocked_shops`。公开 notebook 共用 13 盘库，但同盘库不是同策略，也没有公开的整季盘库搜索流程；局部规划、搜索代码和动态执行器已经公开，不能统称为「只有查表」。「复制恢复约 88% 评级」和「榜首玩家的盘最差」都不能关闭本方向。
-- **OOD 合同（已落地分类器，不是生成器）**：`tools/tape_ood.py` 把三类分开。执行错位 = 提交单位动作被引擎静默 no-op。商店世界 = 实际 `unlocked_shops`（64 对闭集；15 含纱点名，49 走 plan 0，plan 0 不是 unknown）。考官 = Tschinkel / 商店磁带才算独立；vs-PASS 与 King 家族不够。族谱仍只做身份。本分类器不改生产播盘、不消耗 `4604+`、不授权上传。
-- **已锁定的边界**：
-  - 线上 1 秒不搜。离线录整局。修补是磁带与观测的胶水。Market-Smart 步 712 最多 256 次候选模拟不是已证明的 1s 预算，不授权抄进生产。
-  - 开源 `actions.json`（含 UNVERIFIED，也不把生产 0909 磁带当模仿训练集）不得当训练集；0909 只作生产对照/考官。
-  - 考官：Tschinkel + 商店磁带族。打赢 King 或族内镜像不够。
-  - 本卡不做 C++ 迁移，不做夜间互打排座次，不调开局买麦，不上传。
-- **缺的 `PLAN_READY` 字段（补齐前禁止实现）**：命名的离线生成器（目标函数、分叉事件集、搜索算法）；第一张卡是「能录并能回放」还是「自研盘对 0909 过闭环门」；种子块（下一未用从 `4604` 起，锁定前不写入 `do_not_reuse`）；墙钟/进程/断点预算；停止条件。
-- **划分**：未分配。seed 0 vs PASS 只做身份。不重用 `3982–4603`。
-- **指标**：身份用 `g0_pass_digest`；闭环仍用逐局现金 W/D/L、seed 均值、Wilson n = seed 数。未发明新阈值。
-- **未授权**：在本 `DRAFT` 上写生成器、拷贝公开磁带当训练、C++、夜间互打、改根包、上传。
-- **下一卡**：无。升 `PLAN_READY` 须先补生成器与预算，并从最新 fetched `origin/main` 新开 `exp/win/offline-tape-factory`。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：`none`；**状态**：`DECIDED_REJECT`。
+- **Problem**：`POLICY-01`、`EVAL-01`。
+- **假设**：未用种子 `4604–4611` 上，生产 0909 仍会对 Tschinkel / seven-turn / Market-Smart / shop-router-0908 输掉若干现金局；其中一部分败局有最后一天未采、满仓背包、未成交 SELL 或终局执行 no-op。保留 0909 前段、离线生成自己的终局采收/运输/清仓后缀，能把至少一局败局翻成胜局。若有败局但无终局症状，同一张卡改做中期资产与劳动。若点名考官和剩余可加载货架都没有现金败局，终局与中期都停。空闲货架互打不能晋级。
+- **唯一变化**：自研终局后缀；终局否决后才武装中期生成器。不抄 overlay，不开展许可证审查，不调开局买麦，不做 C++。
+- **生成器（已命名，Stage 0 通过前不跑搜索）**：`own_terminal_harvest_haul_liquidate`：目标是引擎终局现金，采用仍看逐局 W/D/L；从步 696 合法观测做离线引擎贪心可行 HARVEST→归仓→SELL，不是 Market-Smart 的 256 次在线模拟。`own_midgame_asset_labor`：只在终局否决或 Stage 2 只在已胜局多现金时武装；接不上可执行衔接则停，不扩工厂。
+- **Stage 0**：8 种子 × 双座位 × 四考官，先快速 W/D/L，再只对败局做终局分层。继续终局当且仅当存在现金 L 且至少一局 L 有 `last_day_symptom`。仓里剩货本身不是症状。点名考官打满零败则同一种子扫剩余可加载货架；仍零败则 `DECIDED_REJECT`。
+- **Stage 2 门禁**（有候选才锁 Wilson `4612–4803`）：对冻结 0909 直接 H2H 要 `STRICTLY_BETTER`；双方打 Tschinkel 不是 `WORSE`；双方打 Stage 0 败局家族（否则 seven-turn）为 `STRICTLY_BETTER`。只在已胜局多现金 → 停终局。
+- **划分**：屏 `4604–4611`；train `4612–4675`；validation `4676–4739`；holdout `4740–4803`。空闲货架 `4816–4823` 不是晋级样本。seed 0 vs PASS 只做身份。
+- **指标**：闭环仍用逐局现金 W/D/L、seed 均值、Wilson n = seed 数。未发明新阈值。`last_day_symptom` 只诊断。
+- **预算**：屏 64 局快打 + 败局回放；货架余量可选；Stage 2 仅在有候选时 train 640 局。JSONL 断点。无在线搜索。
+- **停止**：考官加载失败 `BLOCKED`；屏零可翻败局 `DECIDED_REJECT`；生成器翻不了屏上的 L 则否决该生成器；Stage 2 失败保持生产 0909。
+- **未授权**：把 UNVERIFIED overlay 拷进生产；把开源磁带当训练集；把空闲货架胜率当 `STRICTLY_BETTER`；未预注册就读 holdout。
+- **证据**：预注册 `src/agent/experiments/prereg/own_0909_schedule.json`；面板 `tools/own_schedule_panel.py`；结项 `src/agent/experiments/results/own_0909_schedule/decision.json`。Stage 0 屏 `CONTINUE_TERMINAL`：Tschinkel / 0908 16–0，seven-turn / Market-Smart 0–16（+5 / +7）。Stage 1：712–717 只加 SELL 为 0 flip、与 0909 同现金；696 贪心 HARVEST/haul 0–32 且现金更差（seed 4604：140985 vs 0909 的 142220）。中期实现是仓压≥90 后**整表替换为清仓 SELL**，不是资产/劳动日程；`stage1_midgame.json` 为 **32** 局 0–32，seed 4604 对 seven-turn 124109 vs 0909 的 142220。`decision.json` 曾误写 3 局 / early-stop；`continue_midgame=true` 是终局否决模板残留。根包未改。Wilson `4612–4803` 未读，已改挂新卡。公开局 125 公开 **84W/10D/31L**。不是配对门。
+- **下一卡**：`CARD-0909-HIRE-FEED-TAKEOVER`（`PLAN_READY`）。不得在 own-schedule 分支执行。
+
+`CARD-OFFLINE-TAPE-FACTORY` 的 `DRAFT` 已吸收进 OWN-SCHEDULE，不再作为可执行卡片。
+
+### CARD-0909-HIRE-FEED-TAKEOVER
+
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：`only after Stage 2 holdout`；**状态**：`PLAN_READY`。
+- **Problem**：`SCHED-01`、`POLICY-01`、`EVAL-01`。
+- **假设**：生产 0909 在雇工失败后仍播放依赖这些工人的日程。若当时观测满足：实际缺工、已有牛当天再未喂就会逃走、农夫有合法短喂养路径（含站在未喂牛格上 `PASS`）、仓内或背包有麦，则由农夫执行短 `PICKUP`/`FEED` 再接回 0909，能把这些牛留到次日。未用种子上，这能翻至少一局对「制造早期雇工缺口」的可执行考官的现金败局。冻结回放 `107615409` 只做机制验证，不能冒充 vasujain7 程序，也不能用保住牛声称追回 110501。
+- **唯一变化**：农夫紧急喂养接管。不改开局买麦，不抄小麦 overlay，不改雇工价格，不改 `SHOP_PLANS`，不抄 Market-Smart，不抠最后一天。
+- **发现（catalog `2026-09-11T03:18:46Z`，raw `episode-107615409-replay.json`）**：终局 57554 vs 168055。步 24 现金 0；步 25 三次 `HIRE` 失败，对手雇到 3 人；步 33 农夫在 `(4,4)` 未喂牛格上 `PLACE FERTILIZER`，仓内 2 麦、背包空；步 34–47 连续 `PASS`；步 48 两头牛逃走、对手两头牛在。plan 0 在步 144，当时已 2 vs 6 只动物。公开 31 负里动物峰值我方落后 ≥3 的只有 2 局（本局与 `Benjamin H Pepper`）。Hiro Nomo 不是本卡。
+- **Stage 0**：公开败局扫描该触发；从步 33 做合法农夫喂养，oracle 是步 48 牛还在；屏 `4824–4831` 对 Tschinkel / seven-turn / `wheat-squeeze-0909`（用本局观察到的步 1 小麦单做考官，不是生产）。机制检查失败则 `DECIDED_REJECT`。
+- **Stage 2 门禁**（有候选才读 Wilson `4612–4803`）：对冻结 0909 直接 H2H 为 `not_WORSE`（稀有触发，大量平局是预期，不要求 `STRICTLY_BETTER`）；双方打 Tschinkel 不是 `WORSE`；双方打 `wheat-squeeze-0909` 为 `STRICTLY_BETTER`。只在已胜局多现金 → 否决。
+- **划分**：屏 `4824–4831`；train `4612–4675`；validation `4676–4739`；holdout `4740–4803`。不重用 `4604–4611`。空闲货架 `4816–4823` 不是晋级样本。
+- **指标**：机制看次日动物还在；闭环仍用逐局现金 W/D/L。公开回放 open-loop 不能晋级。
+- **预算**：一局机制 rollout + 屏 48 局；有候选才 train 640 局。无在线搜索。
+- **未授权**：把考官拷进生产；用冻结回放当 vasujain7；在本卡扩 Hiro Nomo / 通用中期工厂；未预注册读 holdout。
+- **证据**：预注册 `src/agent/experiments/prereg/own_0909_hire_feed_takeover.json`；发现记录 `src/agent/experiments/results/own_0909_schedule/episode_107615409_opening.json`。
+- **分支**：`exp/win/0909-hire-feed-takeover`，从 `origin/main` `52f63e0` 新开。
 
 ## 5. 滚动目标与计划模式
 
-研究主方向是自研离线动作表。当前唯一研究卡是 `CARD-OFFLINE-TAPE-FACTORY`，状态 `DRAFT`，不是 `PLAN_READY`，不得实现。0909 已上传 `56146840`，公开窗未满。买 32 / 留 5 与开局买麦邻域关闭。C++ 与夜间互打不进本卡。
-两文件互打必须用 IsolatedFileAgent。seed 0 对 PASS 指纹等于 Tschinkel 或 King 的开源行
-不得拿来凑族外对照。
+操作者要求提高吞吐：非互斥阶段写进同一张 `PRODUCTION_CANDIDATE` 的预注册门，阶段之间不另开诊断卡、不另做许可证审查、不等用户确认。晋级规则不变。抄更新的公开 notebook 不是研究阶段。C++ 与纯 RL 仍降优先。
+0909 CLI `2026-09-11T03:05:27Z` publicScore **2204.4**。`CARD-0909-OWN-SCHEDULE` 已否决仓压清仓，不是否决全部中期。当前 `PLAN_READY` 是雇工失败后的农夫喂养接管。其它 agent 不要从 `OPEN_SOURCE_COMPARISON.md` 接活。
 
 ## 6. 维护规则
 

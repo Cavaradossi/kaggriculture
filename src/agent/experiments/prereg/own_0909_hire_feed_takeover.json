@@ -1,0 +1,98 @@
+{
+  "id": "OWN-0909-HIRE-FEED-TAKEOVER-001",
+  "card": "CARD-0909-HIRE-FEED-TAKEOVER",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "only after Stage 2 holdout field STRICTLY_BETTER, package audit, and operator latest-two confirm; upload is not automatic",
+  "branch": "exp/win/0909-hire-feed-takeover",
+  "base_main_commit": "from latest fetched origin/main; do not continue exp/win/0909-own-schedule",
+  "problem_ids": ["SCHED-01", "POLICY-01", "EVAL-01"],
+  "hypothesis": "When production 0909 has actually failed its day-1 HIREs, at least one placed cow has consecutive_unfed>=1, shed wheat is available, and the farmer has a legal short PICKUP/move/FEED path (including replacing PASS while standing on that tile), a farmer-only emergency feed takeover that then returns to the 0909 tape keeps those cows through the next end-of-day. On unused seeds this flips at least one cash L against an IsolatedFileAgent examiner that creates an early hire hole. Saving animals on frozen episode 107615409 is a mechanism check only. The frozen replay is not vasujain7's live program. Hiro Nomo SELL overlay is out of scope.",
+  "unique_change": "Farmer-only emergency FEED takeover on the frozen 0909 prefix. Trigger uses the current observation only: missing hands after submitted HIRE, cows that would escape tonight, farmer idle or standing on an unfed animal, wheat in shed or backpack, path feasible. Then resume 0909. No wheat-trade overlay, no hire-cost rewrite, no last-day suffix, no Market-Smart 256 search, no opening-wheat retune, no C++.",
+  "not_changed": [
+    "root main.py until Stage 2 holdout passes",
+    "actions.json as a training set",
+    "opening wheat neighborhood",
+    "SHOP_PLANS / plan 0 tables",
+    "online 1s search",
+    "upload without operator confirm"
+  ],
+  "control": {
+    "path": "main.py",
+    "loader": "tools.isolated_file_agent.IsolatedFileAgent",
+    "identity": "production shop-router-0909"
+  },
+  "candidate": {
+    "wrapper": "tests/fixtures/opponents/own-hire-feed-0909/main.py",
+    "keeps": "0909 units and market except farmer emergency feed when the trigger holds"
+  },
+  "examiners": {
+    "safety": "tschinkel-router",
+    "terminal_overlay": "oss-seven-turn-rescue",
+    "hire_hole": {
+      "id": "wheat-squeeze-0909",
+      "kind": "named_file_examine_as_independent",
+      "path": "tests/fixtures/opponents/wheat-squeeze-0909/main.py",
+      "construction": "0909 tape with step-1 market replaced by the observed vasujain7 orders from episode 107615409 (BUY_PRODUCT WHEAT 13, BUY_PRODUCT WHEAT 30, SELL WHEAT 30). Examiner only. Not production. Not a claim that this file is vasujain7.",
+      "license_status": "UNVERIFIED"
+    }
+  },
+  "stage0": {
+    "public_audit": "among 31 public L, count day-1 HIRE at cash 0 plus unfed cows plus later farmer idle with shed wheat; 107615409 is the discovery case; Benjamin H Pepper animal-peak gap is recorded, not this unique change",
+    "mechanism": "from step 33 of 107615409, legal farmer PICKUP/FEED must keep both cows to step 48; oracle is animal presence, not cash W/L",
+    "screen": "4824-4831 both seats vs tschinkel-router, oss-seven-turn-rescue, wheat-squeeze-0909",
+    "continue_if": "mechanism check passes AND (screen has a cash L against wheat-squeeze-0909 or public_audit shows the trigger on more than this one replay)",
+    "reject_if": "mechanism check fails (cows still gone after the legal farmer suffix) OR trigger never appears on wheat-squeeze-0909 and public_audit finds no other hire-fail+unfed-cow L"
+  },
+  "gates": {
+    "stage2_h2h_vs_0909": {
+      "kind": "direct_h2h",
+      "required": "not_WORSE",
+      "note": "rare trigger; many draws are expected; STRICTLY_BETTER vs 0909 is not required"
+    },
+    "stage2_field_tschinkel": {
+      "opponent_id": "tschinkel-router",
+      "required": "not_WORSE"
+    },
+    "stage2_field_hire_hole": {
+      "opponent_id": "wheat-squeeze-0909",
+      "required": "STRICTLY_BETTER"
+    }
+  },
+  "splits": {
+    "identity_probe": {
+      "seed": 0,
+      "opponent": "pass",
+      "not_an_allocation": true
+    },
+    "screen": {"lo": 4824, "hi": 4831},
+    "train": {"lo": 4612, "hi": 4675, "unread_until_stage1_candidate": true},
+    "validation": {"lo": 4676, "hi": 4739, "unread_until_train_pass": true},
+    "holdout": {"lo": 4740, "hi": 4803, "sealed": true},
+    "do_not_reuse": "3982-4205, 4206-4397, 4400-4411, 4412-4603, 4604-4611",
+    "idle_shelf_not_used": "4816-4823"
+  },
+  "metrics": [
+    "mechanism: cows alive at next day-start after the legal farmer suffix",
+    "Stage 0/2: per-game cash W/D/L then mean by seed",
+    "Wilson n = seed count",
+    "gate_policy=winrate_primary",
+    "margins reported, not in STRICTLY_BETTER",
+    "open-loop public replay W/D/L cannot promote"
+  ],
+  "stop_conditions": [
+    "wheat-squeeze examiner unloadable: BLOCKED",
+    "mechanism check fails: DECIDED_REJECT, keep 0909",
+    "screen has no hire-hole L and public_audit finds no second trigger case: DECIDED_REJECT",
+    "Stage 1 flips no screen hire-hole L: DECIDED_REJECT",
+    "Stage 2 train field not STRICTLY_BETTER or Tschinkel/H2H WORSE: DECIDED_REJECT, keep 0909",
+    "extra cash only on already-wins: DECIDED_REJECT",
+    "no license review",
+    "UNVERIFIED examiners remain opponents only",
+    "do not expand into Hiro Nomo SELL overlay or a general midgame factory on this branch"
+  ],
+  "upload": "operator_after_holdout_and_checklist",
+  "budget": "Stage 0 public audit is catalog/raw scan plus one episode mechanism rollout. Screen 8 seeds x 2 seats x 3 examiners = 48 fast games. Stage 2 only if a candidate exists: 64 seeds x 2 seats x (1 H2H + 2 roles x 2 field) = 640 train games. JSONL checkpoint. No online search.",
+  "process": "One PRODUCTION_CANDIDATE with preregistered sequential stages. No extra DIAGNOSTIC card. Implement only on a new branch from latest origin/main. Copying a newer public notebook is not a stage."
+}

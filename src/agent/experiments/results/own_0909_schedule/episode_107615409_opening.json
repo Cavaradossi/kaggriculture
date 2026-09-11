@@ -1,0 +1,128 @@
+{
+  "captured_at": "2026-09-11T04:20:00+00:00",
+  "source": "python src/agent/experiments/results/own_0909_schedule/audit_107615409.py on replay/submissions/56146840/episodes/episode-107615409-replay.json",
+  "catalog_snapshot": "replay_catalog/submissions/56146840.json submission_snapshot.captured_at 2026-09-11T03:18:46Z",
+  "episode_id": 107615409,
+  "seed": 117898449,
+  "teams": ["Hoo Woo", "vasujain7"],
+  "our_seat": 0,
+  "rewards": [57554.0, 168055.0],
+  "route_at_144": ["PIZZA_SHOP", "FARMERS_MARKET"],
+  "plan_id": 0,
+  "discovery_not_a_gate": true,
+  "frozen_replay_is_not_vasujain7_program": true,
+  "corrections_to_codex_table": [
+    "cash is 0 at step 24 (day 1 hour 0); the three failed HIRE are step 25, not 24",
+    "step 33 farmer action is PLACE FERTILIZER; consecutive PASS starts at step 34 while standing on the unfed cow at (4,4)",
+    "shed wheat at step 33 is 2, not a later leftover-harvest symptom",
+    "first cash gap >= 500 is step 119 day 4 hour 23 (187 vs 730), after the cows are already gone",
+    "keeping the two cows is a mechanism check; it does not recover 110501"
+  ],
+  "timeline": [
+    {
+      "step": 1,
+      "note": "wheat overlay already splits cash: we BUY13/SELL13/BUY13, opponent BUY13/BUY30/SELL30; end of step 1 we 2604 they 2656"
+    },
+    {
+      "step": 23,
+      "day": 0,
+      "hour": 23,
+      "our_money": 0.0,
+      "opp_money": 52.0,
+      "note": "both sides placed 2 cow + 2 sheep; both cows unfed on day 0; both sheep fed"
+    },
+    {
+      "step": 24,
+      "day": 1,
+      "hour": 0,
+      "our_money": 0.0,
+      "opp_money": 52.0,
+      "our_hands": 0,
+      "opp_hands": 0,
+      "farmer": ["PASS"],
+      "farmer_xy": [4, 4],
+      "shed_wheat": 3,
+      "hire_submitted": 0
+    },
+    {
+      "step": 25,
+      "day": 1,
+      "hour": 1,
+      "our_money": 0.0,
+      "opp_money": 48.0,
+      "our_hires_today": 0,
+      "opp_hires_today": 3,
+      "our_hands": 0,
+      "opp_hands": 3,
+      "farmer": ["PICKUP", "WHEAT"],
+      "hire_submitted_both": 3,
+      "note": "our three HIRE no-op at cash 0; opponent three HIRE succeed"
+    },
+    {
+      "step": 28,
+      "note": "both submit farmer FEED plus hand FEED; only opponent hands exist, so opponent feeds a cow; we feed one sheep"
+    },
+    {
+      "step": 33,
+      "day": 1,
+      "hour": 9,
+      "our_money": 100.0,
+      "opp_money": 231.0,
+      "farmer": ["PLACE", "FERTILIZER"],
+      "farmer_xy": [4, 4],
+      "backpack": {},
+      "shed_wheat": 2,
+      "our_cows_fed": false,
+      "opp_cows_fed": true,
+      "note": "farmer is standing on our unfed cow"
+    },
+    {
+      "step": 34,
+      "through": 47,
+      "farmer": ["PASS"],
+      "farmer_xy": [4, 4],
+      "shed_wheat_at_34": 3,
+      "note": "14 consecutive farmer PASS on the unfed cow tile with wheat in shed"
+    },
+    {
+      "step": 48,
+      "day": 2,
+      "hour": 0,
+      "our_animals": ["SHEEP", "SHEEP"],
+      "opp_animals": ["SHEEP", "COW", "SHEEP", "COW"],
+      "note": "our two cows escaped consecutive_unfed>=2; opponent cows survived"
+    },
+    {
+      "step": 119,
+      "day": 4,
+      "hour": 23,
+      "our_money": 187.0,
+      "opp_money": 730.0,
+      "note": "first cash gap >= 500"
+    },
+    {
+      "step": 144,
+      "day": 6,
+      "hour": 0,
+      "our_animals_n": 2,
+      "opp_animals_n": 6,
+      "our_money": 231.0,
+      "opp_money": 858.0,
+      "note": "plan 0 join; production state already behind"
+    },
+    {
+      "step": 216,
+      "day": 9,
+      "hour": 0,
+      "note": "second animal-loss event 6->3 on our seat; opponent 12"
+    }
+  ],
+  "public_loss_context": {
+    "n_public_L": 31,
+    "peak_animals_our_plus_3_le_opp": 2,
+    "those_episodes": [
+      {"episode_id": 107615409, "opponent": "vasujain7", "our_peak_animals": 6, "opp_peak_animals": 17},
+      {"episode_id": 107571638, "opponent": "Benjamin H Pepper", "our_peak_animals": 8, "opp_peak_animals": 17, "note": "our HIRE 276 vs opp 260; not the same cash-0 hire fail"}
+    ]
+  }
+}
