@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from tools.replay_budget import DEFAULT_BUDGET_GB, EPISODE_BYTES_EST  # noqa: E402
 from tools.retain_replays import list_submission_ids, tier_for, plan  # noqa: E402
 from tools.submission_guard import submission_plan  # noqa: E402
 
@@ -29,6 +30,13 @@ def test_list_submission_ids_sorts_descending():
     assert ids, "expected real catalog ids"
     int_ids = [int(i) for i in ids if i.isdigit()]
     assert int_ids == sorted(int_ids, reverse=True), "must sort newest-first"
+
+
+def test_replay_budget_default_fits_current_api_window():
+    assert DEFAULT_BUDGET_GB >= 24.0
+    assert EPISODE_BYTES_EST >= 32_000_000
+    # One 126-episode window must fit with leftover cache.
+    assert 126 * EPISODE_BYTES_EST / 1_073_741_824 < DEFAULT_BUDGET_GB / 2
 
 
 def test_list_submission_ids_empty_for_missing_dir(tmp_path):

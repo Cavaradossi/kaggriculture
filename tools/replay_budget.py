@@ -1,9 +1,8 @@
 """Replay storage budget guard (takeover addition: addresses review point 4).
 
-``replay/`` caches raw Kaggle episode JSON. Each episode is ~22 MB; the cache
-was observed at 6.4 GB / 275 files and grows on every ``sync_*_replays.py`` run
-(which pulls a submission's full ~29-episode window). This tool prevents
-unbounded growth with three sub-commands:
+``replay/`` caches raw Kaggle episode JSON. Each episode is ~32 MB; one
+current API window is ~126 episodes ≈ 4 GB. This tool prevents unbounded growth
+with three sub-commands:
 
   report   -- human-readable size breakdown by tier + the largest episodes.
   check    -- exit 2 (and print) when ``replay/`` exceeds --max-gb.
@@ -30,6 +29,10 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# One current API window is ~126 episodes * ~32 MB ≈ 4 GB. Latest-two plus
+# warm/reference no longer fit in the old 8 GB default.
+DEFAULT_BUDGET_GB = 24.0
+EPISODE_BYTES_EST = 34_000_000
 
 try:
     from tools.retain_replays import list_submission_ids, tier_for
@@ -228,8 +231,8 @@ def main(argv=None):
     common.add_argument("--catalog-root", default=catalog_root_default())
     common.add_argument("--hot-n", type=int, default=2)
     common.add_argument("--warm-n", type=int, default=5)
-    common.add_argument("--max-gb", type=float, default=4.0,
-                        help="Quota for replay/ (default 4 GB)")
+    common.add_argument("--max-gb", type=float, default=DEFAULT_BUDGET_GB,
+                        help="Quota for replay/ (default %.0f GB)" % DEFAULT_BUDGET_GB)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("report", parents=[common]).set_defaults(func="report")

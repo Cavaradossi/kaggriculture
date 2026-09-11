@@ -2,12 +2,13 @@
 
 
 def encode_observation(obs):
-    """Return a pickle-safe dict with `player` preserved.
+    """Return a pickle-safe dict with `player` and `step` preserved.
 
-    Struct.toDict() has dropped `player` in some harnesses, which made P1
-    agents default to farms[0] and left seat-1 cash near 0.
+    Struct.toDict() has dropped `player` and `step` in some harnesses, which
+    made P1 agents default to farms[0] and left seat-1 cash near the opening.
     """
     player = None
+    extras = {}
     if isinstance(obs, dict):
         data = dict(obs)
         player = data.get("player")
@@ -19,12 +20,15 @@ def encode_observation(obs):
             data = dict(raw) if isinstance(raw, dict) else {}
         else:
             data = {}
-            for key in (
-                "player", "day", "hour", "step", "farms", "market", "town",
-                "private", "remainingOverageTime",
-            ):
-                if hasattr(obs, key):
-                    data[key] = getattr(obs, key)
+        for key in (
+            "player", "day", "hour", "step", "farms", "market", "town",
+            "private", "remainingOverageTime",
+        ):
+            if key in data and data[key] is not None:
+                continue
+            if hasattr(obs, key):
+                extras[key] = getattr(obs, key)
+        data.update(extras)
     if player is None:
         player = data.get("player", 0)
     try:

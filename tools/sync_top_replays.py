@@ -19,7 +19,11 @@ from tools.replay_io import (  # noqa: E402
     discover_episode_files, episode_record, load_episode, team_seat,
 )
 from tools.sync_submission_replays import run_cli  # noqa: E402
-from tools.replay_budget import budget_ok  # noqa: E402
+from tools.replay_budget import (  # noqa: E402
+    DEFAULT_BUDGET_GB,
+    EPISODE_BYTES_EST,
+    budget_ok,
+)
 
 
 def csv_rows(output, id_field):
@@ -142,17 +146,18 @@ def main():
     parser.add_argument("--episodes-per-team", type=int, default=2)
     parser.add_argument("--replay-root", default="replay/reference/top-live/episodes")
     parser.add_argument("--output", default="replay_catalog/references/top-live.json")
-    parser.add_argument("--budget-gb", type=float, default=8.0,
+    parser.add_argument("--budget-gb", type=float, default=DEFAULT_BUDGET_GB,
                         help="Refuse the sync if replay/ would exceed this "
-                             "quota after the incoming episodes (review pt 4). "
-                             "Lower it to enforce a tighter cap; --force bypasses.")
+                             "quota after the incoming episodes. One current "
+                             "API window is ~4 GB. Lower it to enforce a "
+                             "tighter cap; --force bypasses.")
     parser.add_argument("--force", action="store_true",
                         help="Bypass the budget guard")
     args = parser.parse_args()
     if args.top < 1 or args.episodes_per_team < 1:
         raise SystemExit("--top and --episodes-per-team must be positive")
     if not args.force:
-        est_incoming = args.top * args.episodes_per_team * 22_000_000
+        est_incoming = args.top * args.episodes_per_team * EPISODE_BYTES_EST
         ok, cur_gb, msg = budget_ok(os.path.join(ROOT, "replay"),
                                     args.budget_gb, est_incoming)
         if not ok:

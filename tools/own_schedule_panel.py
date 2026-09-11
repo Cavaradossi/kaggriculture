@@ -45,9 +45,16 @@ PREREG_PATH = (
 SEED_REGISTRY = ROOT / "src" / "agent" / "experiments" / "prereg" / "seed_registry.json"
 DEFAULT_OUT = ROOT / "src" / "agent" / "experiments" / "results" / "own_0909_schedule"
 CANDIDATE_RELATIVE = "main.py"
+STAGE1_CANDIDATE = (
+    ROOT / "tests" / "fixtures" / "opponents" / "own-terminal-0909" / "main.py"
+)
 SEATS = (True, False)
 SELF_IDS = ("oss-shop-router-0909",)
 KING_SKIP = ("king-buy30", "king-buy30-sell25", "q32-buy32-hold5", "buy16-hold0")
+TERMINAL_OVERLAY_IDS = (
+    "oss-seven-turn-rescue",
+    "oss-tetsutani-market-smart",
+)
 
 
 def load_prereg(path=None):
@@ -189,10 +196,27 @@ def remaining_shelf_ids(screen_ids, catalog=None):
     return playable, skipped
 
 
-def _state_obs(state):
+def _raw_observation(state):
     if isinstance(state, dict):
-        return _obs_mapping(state.get("observation"))
-    return _obs_mapping(getattr(state, "observation", state))
+        return state.get("observation")
+    return getattr(state, "observation", state)
+
+
+def _state_obs(state):
+    raw = _raw_observation(state)
+    mapped = _obs_mapping(raw)
+    if not isinstance(mapped, dict):
+        mapped = {}
+    else:
+        mapped = dict(mapped)
+    for key in ("player", "day", "hour", "step"):
+        if mapped.get(key) is not None:
+            continue
+        if isinstance(raw, dict) and raw.get(key) is not None:
+            mapped[key] = raw[key]
+        elif hasattr(raw, key):
+            mapped[key] = getattr(raw, key)
+    return mapped
 
 
 def _reward_status(state):
@@ -214,14 +238,15 @@ def instrumented_game(candidate, opponent, seed, candidate_first):
     unit_noops = 0
     while not env.done:
         before_states = list(env.state)
+        raw_obs = [_raw_observation(state) for state in before_states]
         before_obs = [_state_obs(state) for state in before_states]
         before_farms = [copy.deepcopy(obs["farms"][seat]) for seat, obs in enumerate(before_obs)]
         actions = []
         for seat, agent in enumerate(agents):
             try:
-                actions.append(agent(before_obs[seat], env.configuration))
+                actions.append(agent(raw_obs[seat], env.configuration))
             except TypeError:
-                actions.append(agent(before_obs[seat]))
+                actions.append(agent(raw_obs[seat]))
         env.step(actions)
         after_obs = [_state_obs(state) for state in env.state]
         own_action = actions[own] if own < len(actions) else {}
@@ -328,6 +353,7 @@ def run_instrumented_losses(fast_rows, jobs_by_key, jsonl_path, candidate_path, 
     done = {
         game_key(row["opponent_id"], row["seed"], row["candidate_first"]): row
         for row in load_jsonl(jsonl_path)
+        if row.get("status") == "DONE"
     }
     targets = [
         row for row in fast_rows
@@ -345,42 +371,41 @@ def run_instrumented_losses(fast_rows, jobs_by_key, jsonl_path, candidate_path, 
         by_opponent.setdefault(job["opponent_id"], []).append(job)
     for opponent_id, pair_jobs in by_opponent.items():
         opp_path = pair_jobs[0]["opponent_path"]
-        with IsolatedFileAgent(str(candidate_path)) as candidate, \
-                IsolatedFileAgent(opp_path) as opp:
-            for job in pair_jobs:
-                write_heartbeat(
-                    out_dir, phase="instrument", opponent_id=opponent_id,
-                    seed=job["seed"], candidate_first=job["candidate_first"])
-                for actor in (candidate, opp):
-                    actor.reset()
-                try:
+        for job in pair_jobs:
+            write_heartbeat(
+                out_dir, phase="instrument", opponent_id=opponent_id,
+                seed=job["seed"], candidate_first=job["candidate_first"])
+            try:
+                with IsolatedFileAgent(str(candidate_path), action_timeout=120.0) as candidate, \
+                        IsolatedFileAgent(opp_path, action_timeout=120.0) as opp:
                     result = instrumented_game(
                         candidate, opp, job["seed"], job["candidate_first"])
                     error = None
-                except BaseException as exc:
-                    result = {
-                        "our_reward": 0.0,
-                        "opp_reward": 0.0,
-                        "status": "CRASH",
-                        "wdl": None,
-                        "last_day_symptom": False,
-                    }
-                    error = repr(exc)
-                row = {
-                    "kind": "instrumented",
-                    "opponent_id": opponent_id,
-                    "examiner_class": examiner_class(opponent_id),
-                    "license_status": pair_jobs[0].get("license_status"),
-                    "seed": job["seed"],
-                    "candidate_first": job["candidate_first"],
+            except BaseException as exc:
+                result = {
+                    "our_reward": 0.0,
+                    "opp_reward": 0.0,
+                    "status": "CRASH",
+                    "wdl": None,
+                    "last_day_symptom": False,
                 }
-                row.update(result)
-                if error:
-                    row["error"] = error
-                append_jsonl(jsonl_path, row)
-                print("instrument %s seed=%s symptom=%s" % (
-                    opponent_id, job["seed"], row.get("last_day_symptom")))
-    return load_jsonl(jsonl_path)
+                error = repr(exc)
+            row = {
+                "kind": "instrumented",
+                "opponent_id": opponent_id,
+                "examiner_class": examiner_class(opponent_id),
+                "license_status": pair_jobs[0].get("license_status"),
+                "seed": job["seed"],
+                "candidate_first": job["candidate_first"],
+            }
+            row.update(result)
+            if error:
+                row["error"] = error
+            append_jsonl(jsonl_path, row)
+            print("instrument %s seed=%s symptom=%s status=%s" % (
+                opponent_id, job["seed"], row.get("last_day_symptom"),
+                row.get("status")))
+    return [row for row in load_jsonl(jsonl_path) if row.get("status") == "DONE"]
 
 
 def stage0_decision(fast_rows, instrumented_rows, missing, shelf_note=None):
@@ -414,17 +439,33 @@ def stage0_decision(fast_rows, instrumented_rows, missing, shelf_note=None):
             })
     n_fast = len(fast_rows)
     n_loss = len(losses)
-    if losses_with_symptom:
+    overlay_losses = [
+        row for row in losses if row.get("opponent_id") in TERMINAL_OVERLAY_IDS
+    ]
+    if losses_with_symptom or overlay_losses:
         return {
             "verdict": "CONTINUE_TERMINAL",
-            "reason": "at least one cash loss has a last-day leftover symptom",
+            "reason": (
+                "at least one cash loss has a last-day leftover symptom"
+                if losses_with_symptom
+                else "cash losses against seven-turn or Market-Smart; last-day leftover not required"
+            ),
             "continue_terminal": True,
             "continue_midgame": False,
             "run_shelf_remainder": False,
             "games": n_fast,
             "losses": n_loss,
             "losses_with_last_day_symptom": len(losses_with_symptom),
-            "examples": losses_with_symptom[:8],
+            "overlay_losses": len(overlay_losses),
+            "examples": losses_with_symptom[:8] or [
+                {
+                    "opponent_id": row["opponent_id"],
+                    "seed": row["seed"],
+                    "our_reward": row.get("our_reward"),
+                    "opp_reward": row.get("opp_reward"),
+                }
+                for row in overlay_losses[:8]
+            ],
         }
     if n_loss:
         return {
@@ -447,6 +488,75 @@ def stage0_decision(fast_rows, instrumented_rows, missing, shelf_note=None):
         "games": n_fast,
         "losses": 0,
         "shelf_note": shelf_note,
+    }
+
+
+def stage1_decision(stage0_fast, stage1_fast):
+    """Flip screen overlay losses, or reject last-day and continue midgame once."""
+    crashes = [row for row in stage1_fast if row.get("status") != "DONE"]
+    if crashes:
+        return {
+            "verdict": "BLOCKED",
+            "reason": "Stage 1 candidate crashed",
+            "continue_stage2": False,
+            "continue_midgame": False,
+            "flips": 0,
+            "crashes": len(crashes),
+        }
+    control_losses = [
+        row for row in stage0_fast
+        if row.get("status") == "DONE"
+        and row.get("wdl") == "L"
+        and row.get("opponent_id") in TERMINAL_OVERLAY_IDS
+    ]
+    by_key = {
+        game_key(row["opponent_id"], row["seed"], row["candidate_first"]): row
+        for row in stage1_fast
+        if row.get("status") == "DONE"
+    }
+    flips = []
+    still_loss = 0
+    extra_cash_still_loss = 0
+    for row in control_losses:
+        cand = by_key.get(game_key(
+            row["opponent_id"], row["seed"], row["candidate_first"]))
+        if cand is None:
+            continue
+        if cand.get("wdl") in ("W", "D"):
+            flips.append({
+                "opponent_id": row["opponent_id"],
+                "seed": row["seed"],
+                "candidate_first": row["candidate_first"],
+                "control_wdl": "L",
+                "candidate_wdl": cand.get("wdl"),
+                "control_reward": row.get("our_reward"),
+                "candidate_reward": cand.get("our_reward"),
+                "opp_reward": cand.get("opp_reward"),
+            })
+        elif cand.get("wdl") == "L":
+            still_loss += 1
+            if (cand.get("our_reward") or 0) > (row.get("our_reward") or 0):
+                extra_cash_still_loss += 1
+    if flips:
+        return {
+            "verdict": "CONTINUE_STAGE2",
+            "reason": "own last-day suffix flipped overlay losses on the Stage 0 screen",
+            "continue_stage2": True,
+            "continue_midgame": False,
+            "flips": len(flips),
+            "still_loss": still_loss,
+            "extra_cash_still_loss": extra_cash_still_loss,
+            "examples": flips[:8],
+        }
+    return {
+        "verdict": "DECIDED_REJECT_TERMINAL",
+        "reason": "own last-day suffix flipped no Stage 0 overlay loss; continue midgame once",
+        "continue_stage2": False,
+        "continue_midgame": True,
+        "flips": 0,
+        "still_loss": still_loss,
+        "extra_cash_still_loss": extra_cash_still_loss,
+        "note": "Guru-style extra cash on still-L is not a flip",
     }
 
 
@@ -555,6 +665,68 @@ def cmd_stage0(args):
     return 0 if decision["verdict"] != "BLOCKED" else 1
 
 
+def cmd_stage1(args):
+    prereg = load_prereg()
+    catalog = load_catalog()
+    seeds = seed_range(prereg["splits"]["screen"]["lo"],
+                       prereg["splits"]["screen"]["hi"])
+    out_dir = Path(args.out) if args.out else DEFAULT_OUT
+    out_dir.mkdir(parents=True, exist_ok=True)
+    candidate_path = Path(args.candidate) if args.candidate else STAGE1_CANDIDATE
+    prefix = "stage1_%s" % args.tag if args.tag else "stage1"
+    jobs, missing = planned_jobs(list(TERMINAL_OVERLAY_IDS), seeds, catalog)
+    write_json(out_dir / ("%s_plan.json" % prefix), {
+        "status": "RUNNING",
+        "captured_at": utc_now(),
+        "card": prereg["card"],
+        "candidate": str(candidate_path),
+        "generator": "own_terminal_harvest_haul_liquidate",
+        "suffix": "greedy HARVEST/haul from 696, projected-shed SELL 712-717",
+        "seeds": seeds,
+        "examiners": list(TERMINAL_OVERLAY_IDS),
+        "planned_games": len(jobs),
+        "missing": missing,
+        "production_unchanged": True,
+        "tag": args.tag or "",
+    })
+    if missing:
+        decision = {
+            "verdict": "BLOCKED",
+            "reason": "Stage 1 examiner unloadable",
+            "missing": missing,
+        }
+        write_json(out_dir / "stage1_decision.json", decision)
+        print(json.dumps(decision, indent=2, ensure_ascii=False))
+        return 1
+    rows = run_fast_jobs(
+        jobs, out_dir / ("%s_fast.jsonl" % prefix), candidate_path, out_dir)
+    stage0_fast = load_jsonl(out_dir / "stage0_fast.jsonl")
+    decision = stage1_decision(stage0_fast, rows)
+    summary = {
+        "captured_at": utc_now(),
+        "source": "python tools/own_schedule_panel.py stage1",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "production_unchanged": True,
+        "candidate": str(candidate_path),
+        "tag": args.tag or "",
+        "by_opponent": summarize_fast(rows),
+        "decision": decision,
+    }
+    write_json(out_dir / ("%s.json" % prefix), summary)
+    write_json(out_dir / ("%s_decision.json" % prefix), decision)
+    if prefix != "stage1":
+        write_json(out_dir / "stage1_decision.json", decision)
+    write_heartbeat(out_dir, phase="stage1_done", verdict=decision["verdict"],
+                    tag=args.tag or "")
+    print(json.dumps({
+        "verdict": decision["verdict"],
+        "by_opponent": summary["by_opponent"],
+        "flips": decision.get("flips"),
+        "out": str(out_dir / "stage1_decision.json"),
+    }, indent=2, ensure_ascii=False))
+    return 0 if decision["verdict"] != "BLOCKED" else 1
+
+
 def cmd_idle_shelf(args):
     prereg = load_prereg()
     catalog = load_catalog()
@@ -591,7 +763,7 @@ def cmd_idle_shelf(args):
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        description="0909 own-schedule panel (Stage 0 + idle shelf)")
+        description="0909 own-schedule panel (Stage 0/1 + idle shelf)")
     sub = parser.add_subparsers(dest="cmd", required=True)
     stage0 = sub.add_parser("stage0")
     stage0.add_argument("--out", default=None)
@@ -599,6 +771,12 @@ def build_parser():
     stage0.add_argument("--skip-shelf", action="store_true")
     stage0.add_argument("--allow-missing", action="store_true")
     stage0.set_defaults(func=cmd_stage0)
+    stage1 = sub.add_parser("stage1")
+    stage1.add_argument("--out", default=None)
+    stage1.add_argument("--candidate", default=None)
+    stage1.add_argument("--tag", default="",
+                       help="Result file prefix, e.g. harvest -> stage1_harvest_*.json")
+    stage1.set_defaults(func=cmd_stage1)
     idle = sub.add_parser("idle-shelf")
     idle.add_argument("--out", default=None)
     idle.add_argument("--named-only", action="store_true")

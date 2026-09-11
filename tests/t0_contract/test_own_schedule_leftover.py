@@ -74,21 +74,37 @@ def test_stage0_continue_requires_loss_and_symptom():
 
 def test_stage0_losses_without_symptom_skip_terminal():
     fast = [{
-        "opponent_id": "oss-seven-turn-rescue",
+        "opponent_id": "oss-shop-router-0908",
         "seed": 4604,
         "candidate_first": True,
         "wdl": "L",
         "status": "DONE",
     }]
     inst = [{
-        "opponent_id": "oss-seven-turn-rescue",
+        "opponent_id": "oss-shop-router-0908",
         "seed": 4604,
         "candidate_first": True,
         "last_day_symptom": False,
+        "status": "DONE",
     }]
     decision = stage0_decision(fast, inst, [])
     assert decision["verdict"] == "SKIP_TERMINAL_CONTINUE_MIDGAME"
     assert decision["continue_midgame"] is True
+
+
+def test_stage0_overlay_losses_continue_terminal_without_leftover():
+    fast = [{
+        "opponent_id": "oss-seven-turn-rescue",
+        "seed": 4604,
+        "candidate_first": True,
+        "wdl": "L",
+        "status": "DONE",
+        "our_reward": 100.0,
+        "opp_reward": 105.0,
+    }]
+    decision = stage0_decision(fast, [], [])
+    assert decision["verdict"] == "CONTINUE_TERMINAL"
+    assert decision["continue_terminal"] is True
 
 
 def test_stage0_no_losses_is_saturated_not_a_win():

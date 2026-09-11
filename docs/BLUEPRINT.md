@@ -201,6 +201,8 @@ tools/                       # 均不随包发布
   tape_ood.py                # 磁带 OOD 分层：执行 no-op / 实际商店 / 考官标签；不改生产
   own_schedule_leftover.py  # 0909 最后一天未采/满仓背包/未成交 SELL；只诊断
   own_schedule_panel.py     # CARD-0909-OWN-SCHEDULE Stage 0 与空闲货架；不改生产
+  own_schedule_public.py    # 已上传 0909 公开局 W/D/L；不能晋级
+  own_schedule_public_opponents.py  # 公开败局对手分层；不能晋级
   print_build_id.py          # 线下 BUILD_ID（取 Git SHA，供 SUBMISSIONS.md 记账）
 tests/
   t0_contract/ t1_capability/ t2_ledger/ t3_consumption/

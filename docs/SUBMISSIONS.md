@@ -6,7 +6,7 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
-| 2026-09-10 | `56146840` | `ART-OSS-0909-ISOLATED` | challenger | `sub/2026-09-10-oss-0909-isolated-56146840`；源 `add829c` | 隔离 shop-router-0909 整包（`main.py` + `actions.json` + Apache `LICENSE.txt`）；canonical v3 `f63d529e…`；fingerprint `f86af8b5…` | 上传 `2026-09-10 15:07:24` UTC，CLI PENDING。人授权挤掉 King restore `56114315`。latest-two `{56146840, 56120209}`。额度 `numToday=1` `numAllowedNow=4` `numTotal=40`。满 2h 最早 **17:07:24Z**（北京 09-11 01:07）。禁止分钟轮换。 | `WAITING` / 未满 2h |
+| 2026-09-10 | `56146840` | `ART-OSS-0909-ISOLATED` | challenger | `sub/2026-09-10-oss-0909-isolated-56146840`；源 `add829c` | 隔离 shop-router-0909 整包（`main.py` + `actions.json` + Apache `LICENSE.txt`）；canonical v3 `f63d529e…`；fingerprint `f86af8b5…` | 上传 `2026-09-10 15:07:24` UTC。CLI `captured_at` **2026-09-11T03:05:27Z** COMPLETE publicScore **2204.4**。同刻 `56120209` **1215.7**。latest-two `{56146840, 56120209}`。公开榜 `captured_at` **2026-09-11T03:07:02Z** Hoo Woo rank **1072** / **2204.4**（8593 队，榜首 SpaTaro **3141.8**）。满 2h 已过。禁止分钟轮换。 | `PARTIAL_REVIEW` / catalog 同步中 |
 | 2026-09-09 | `56120209` | `ART-KING-OPENING-WHEAT-BUY16-HOLD0` | challenger | `sub/2026-09-09-king-opening-wheat-buy16-hold0-56120209` | King 家族开局买 16 / 留 0；夹具 `tests/fixtures/opponents/buy16-hold0` | CLI `captured_at` **2026-09-10T15:07:28Z** publicScore **1250.5**（仍在 latest-two，与 `56146840` 配对）。不是源码买 30 对照。 | `PARTIAL_REVIEW` / 缺 catalog |
 | 2026-09-09 | `56114315` | `ART-PUBLIC-KING-V4E-RC4` | incumbent restore | 未为本 ID 单打 `sub/` tag；与 `56079669` 同 canonical v3 `149971cf…` | King restore | CLI `captured_at` **2026-09-10T15:07:28Z** publicScore **1867.0**（已被 `56146840` 挤出 latest-two）。 | `RESTORE_ONLY` / `PARTIAL_REVIEW` |
 | 2026-09-09 | `56114304` | `ART-KING-WHEAT-PROBE-Q32` | challenger | 无 `sub/` tag；`sub/2026-09-09-king-opening-wheat-buy16-hold0-56120209` **不是**它的 tag。夹具 `tests/fixtures/opponents/q32-buy32-hold5` | Q=32 买 32 / 留 5；King 家族线上峰值（操作者观察，2026-09-10） | CLI `captured_at` **2026-09-10T03:43:09Z** publicScore **1962.5**（已挤出冻结）。禁止与活跃分排序，不授权灌回生产。 | `PARTIAL_REVIEW` / 缺 catalog |
@@ -69,9 +69,9 @@ Artifact ID / submission IDs / source commit
 - **Submissions/source**：`56146840`；tag `sub/2026-09-10-oss-0909-isolated-56146840`；源 `add829c`；包 `dist/sub-oss-0909-isolated-56146840.tar.gz` / `sub.tar.gz`。
 - **唯一策略变化**：隔离整包采用 `yhay81/shop-router-0909`（Apache 2.0）加上既有 ONLINE PASS 外壳。不合并 seven-turn / aurax7 / 0908，不调开局买麦，不是跨家族选择器。
 - **本地证据**：`OSS-0909-ISOLATED-ADOPT-001`，seeds `4412–4603` vs 冻结买 30 King。holdout H2H `STRICTLY_BETTER` 60W/2D/2L Wilson `[0.871, 0.984]`；vs Tschinkel `INCONCLUSIVE`（`not_WORSE` 过）；vs aurax7 `STRICTLY_BETTER`；0 crash。seed 0 vs PASS 奖励 **195736.0**，`g0_pass_digest` `f86af8b5…`。`submission_guard` `allowed: true new challenger`。
-- **线上证据与观察窗口**：上传 `2026-09-10 15:07:24` UTC（北京 23:07）。CLI 当时 PENDING，尚无 publicScore。满 2h 最早 `2026-09-10T17:07:24Z`（北京 09-11 01:07）。禁止按分钟轮换。单场公开败局不锁定上限（见 `56114304` 对 Kobe BRYANT 后回升）。
-- **已知风险或反证**：人授权挤掉 King restore `56114315`。latest-two 现为 0909 + 买 16 / 留 0 `56120209`，没有冻结 King 安全槽。公开 BT 尚未收敛，本地 H2H 不是线上分数证明。
-- **结论与适用边界**：`WAITING`。生产源码已是该包；线上评价未满窗。
+- **线上证据与观察窗口**：上传 `2026-09-10 15:07:24` UTC（北京 23:07）。CLI `captured_at` **2026-09-11T03:05:27Z** COMPLETE publicScore **2204.4**。同刻 latest-two 另一槽 `56120209` **1215.7**。公开榜 `captured_at` **2026-09-11T03:07:02Z**：Hoo Woo rank **1072** / **2204.4**，榜首 SpaTaro **3141.8**（8593 队）。分数是动态 BT。满 2h 已过。禁止按分钟轮换。单场公开败局不锁定上限（见 `56114304` 对 Kobe BRYANT 后回升）。
+- **已知风险或反证**：人授权挤掉 King restore `56114315`。latest-two 为 0909 + 买 16 / 留 0，没有冻结 King 安全槽。本地 holdout 对 Tschinkel 63W/1L 不能解释公开 2204；公开对局 catalog 正在同步 `56146840`。
+- **结论与适用边界**：生产源码已是该包。公开分已离开 PENDING。复盘以 catalog 胜负为准，不以现金差或榜位差晋级。
 
 ### ART-KING-WHEAT-PROBE-Q32
 

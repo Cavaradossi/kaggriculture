@@ -1,0 +1,34 @@
+{
+  "captured_at": "2026-09-11T03:41:34.409121+00:00",
+  "source": "python tools/own_schedule_panel.py stage1",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "production_unchanged": true,
+  "candidate": "D:\\project\\kaggriculture\\tests\\fixtures\\opponents\\own-midgame-0909\\main.py",
+  "tag": "midgame",
+  "by_opponent": {
+    "oss-seven-turn-rescue": {
+      "W": 0,
+      "D": 0,
+      "L": 16,
+      "CRASH": 0,
+      "n": 16
+    },
+    "oss-tetsutani-market-smart": {
+      "W": 0,
+      "D": 0,
+      "L": 16,
+      "CRASH": 0,
+      "n": 16
+    }
+  },
+  "decision": {
+    "verdict": "DECIDED_REJECT_TERMINAL",
+    "reason": "own last-day suffix flipped no Stage 0 overlay loss; continue midgame once",
+    "continue_stage2": false,
+    "continue_midgame": true,
+    "flips": 0,
+    "still_loss": 32,
+    "extra_cash_still_loss": 0,
+    "note": "Guru-style extra cash on still-L is not a flip"
+  }
+}

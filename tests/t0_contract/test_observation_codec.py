@@ -26,6 +26,25 @@ def test_encode_observation_keeps_player():
     assert encoded["private"]["seeds"] == {}
 
 
+def test_encode_observation_keeps_step_when_todict_omits_it():
+    class _Obs:
+        player = 1
+        step = 712
+        day = 29
+        hour = 16
+        farms = [{}, {}]
+        private = {}
+        market = {}
+        town = {}
+
+        def toDict(self):
+            return {"day": self.day, "hour": self.hour, "farms": self.farms}
+
+    encoded = encode_observation(_Obs())
+    assert encoded["step"] == 712
+    assert encoded["player"] == 1
+
+
 def test_farm_money_reads_shared_farms():
     class _Farm(dict):
         pass

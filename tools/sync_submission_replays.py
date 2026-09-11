@@ -19,7 +19,11 @@ if ROOT not in sys.path:
 from tools.kaggle_cli import kaggle_env, kaggle_executable  # noqa: E402
 from tools.replay_catalog import manifest, write_manifest  # noqa: E402
 from tools.replay_io import ReplayError  # noqa: E402
-from tools.replay_budget import budget_ok  # noqa: E402
+from tools.replay_budget import (  # noqa: E402
+    DEFAULT_BUDGET_GB,
+    EPISODE_BYTES_EST,
+    budget_ok,
+)
 
 
 def run_cli(*args, attempts=4, base_backoff=1.5, max_backoff=20.0):
@@ -121,10 +125,11 @@ def main():
     parser.add_argument("--build-id")
     parser.add_argument("--package-sha256")
     parser.add_argument("--no-download", action="store_true")
-    parser.add_argument("--budget-gb", type=float, default=8.0,
+    parser.add_argument("--budget-gb", type=float, default=DEFAULT_BUDGET_GB,
                         help="Refuse the sync if replay/ would exceed this "
-                             "quota after the incoming episodes (review pt 4). "
-                             "Lower it to enforce a tighter cap; --force bypasses.")
+                             "quota after the incoming episodes. One current "
+                             "API window is ~4 GB. Lower it to enforce a "
+                             "tighter cap; --force bypasses.")
     parser.add_argument("--force", action="store_true",
                         help="Bypass the budget guard")
     args = parser.parse_args()
@@ -140,7 +145,7 @@ def main():
         missing = sum(1 for row in listing
                       if not os.path.isfile(os.path.join(
                           destination, f"episode-{int(row['id'])}-replay.json")))
-        est_incoming = missing * 22_000_000  # ~22 MB per episode
+        est_incoming = missing * EPISODE_BYTES_EST
         ok, cur_gb, msg = budget_ok(args.replay_root, args.budget_gb, est_incoming)
         if not ok:
             print(f"[budget] REFUSED: {msg} (use --force to override)",

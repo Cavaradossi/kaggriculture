@@ -1,0 +1,98 @@
+{
+  "captured_at": "2026-09-11T03:17:37.074749+00:00",
+  "source": "python tools/own_schedule_panel.py stage0",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "production_unchanged": true,
+  "by_opponent": {
+    "tschinkel-router": {
+      "W": 16,
+      "D": 0,
+      "L": 0,
+      "CRASH": 0,
+      "n": 16
+    },
+    "oss-seven-turn-rescue": {
+      "W": 0,
+      "D": 0,
+      "L": 16,
+      "CRASH": 0,
+      "n": 16
+    },
+    "oss-tetsutani-market-smart": {
+      "W": 0,
+      "D": 0,
+      "L": 16,
+      "CRASH": 0,
+      "n": 16
+    },
+    "oss-shop-router-0908": {
+      "W": 16,
+      "D": 0,
+      "L": 0,
+      "CRASH": 0,
+      "n": 16
+    }
+  },
+  "instrumented_losses": 16,
+  "decision": {
+    "verdict": "CONTINUE_TERMINAL",
+    "reason": "cash losses against seven-turn or Market-Smart; last-day leftover not required",
+    "continue_terminal": true,
+    "continue_midgame": false,
+    "run_shelf_remainder": false,
+    "games": 64,
+    "losses": 32,
+    "losses_with_last_day_symptom": 0,
+    "overlay_losses": 32,
+    "examples": [
+      {
+        "opponent_id": "oss-seven-turn-rescue",
+        "seed": 4604,
+        "our_reward": 142220.0,
+        "opp_reward": 142225.0
+      },
+      {
+        "opponent_id": "oss-seven-turn-rescue",
+        "seed": 4604,
+        "our_reward": 142220.0,
+        "opp_reward": 142225.0
+      },
+      {
+        "opponent_id": "oss-seven-turn-rescue",
+        "seed": 4605,
+        "our_reward": 118705.0,
+        "opp_reward": 118710.0
+      },
+      {
+        "opponent_id": "oss-seven-turn-rescue",
+        "seed": 4605,
+        "our_reward": 118705.0,
+        "opp_reward": 118710.0
+      },
+      {
+        "opponent_id": "oss-seven-turn-rescue",
+        "seed": 4606,
+        "our_reward": 56504.0,
+        "opp_reward": 56509.0
+      },
+      {
+        "opponent_id": "oss-seven-turn-rescue",
+        "seed": 4606,
+        "our_reward": 56504.0,
+        "opp_reward": 56509.0
+      },
+      {
+        "opponent_id": "oss-seven-turn-rescue",
+        "seed": 4607,
+        "our_reward": 101788.0,
+        "opp_reward": 101793.0
+      },
+      {
+        "opponent_id": "oss-seven-turn-rescue",
+        "seed": 4607,
+        "our_reward": 101788.0,
+        "opp_reward": 101793.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "captured_at": "2026-09-11T03:39:20+00:00",
+  "source": "python tools/own_schedule_panel.py stage1 --tag midgame; early-stopped after first seeds",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "card": "CARD-0909-OWN-SCHEDULE",
+  "verdict": "DECIDED_REJECT",
+  "production_unchanged": true,
+  "wilson_unread": true,
+  "terminal": {
+    "sell_712": "0 flips, same cash as 0909, 32 L",
+    "harvest_696": "0 flips, less cash than 0909, 32 L"
+  },
+  "midgame": {
+    "kind": "shed_pressure_sell_ge_90_after_route",
+    "games": 3,
+    "early_stop": true,
+    "example": "seed 4604 both seats 124109 vs seven-turn 143291"
+  },
+  "keep": "root main.py shop-router-0909"
+}

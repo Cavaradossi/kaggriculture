@@ -223,9 +223,9 @@ raw 变化后必须重建并审查 diff，不得手改 episode record 掩盖变�
 
 ## 存储配额与下载护栏（takeover 新增：复盘点 4）
 
-`replay/` 单局原始 JSON 约 22 MB，全量同步一次 submission（约 29 局）即 ~0.6 GB，
-`sync_top_replays.py` 滚动采集会持续累积（实测曾达 6.4 GB / 275 文件）。为防止无限
-膨胀，新增 `tools/replay_budget.py` 与两处下载护栏：
+`replay/` 单局原始 JSON 现约 32 MB，一次 submission 的当前 API 窗口约 126 局即 ~4 GB。
+`sync_top_replays.py` 滚动采集会持续累积。为防止无限膨胀，使用 `tools/replay_budget.py`
+与两处下载护栏：
 
 - `replay_budget.py report`：按 class/tier 汇总 `replay/` 体积与最大单局。
 - `replay_budget.py check --max-gb X`：超过配额即退出码 2（可用于 CI 门禁）。
@@ -234,9 +234,11 @@ raw 变化后必须重建并审查 diff，不得手改 episode record 掩盖变�
   Hot/Warm 原始、LOST 局、reference 顶尖对局默认全部保留（`--allow-lose` /
   `--allow-reference` 才放开，不推荐）。
 - `sync_submission_replays.py` 与 `sync_top_replays.py` 已加 `--budget-gb`（默认
-  8 GB）护栏：估算入站体积后若会超配额则拒绝下载（除非 `--force`）。
+  24 GB）护栏：估算入站体积后若会超配额则拒绝下载（除非 `--force`）。
+  8 GB 默认已不够装 latest-two 的当前窗口。下载新窗口前应先
+  `retain_replays.py --apply` 压缩 Cold 原始。
 
-建议工作流：下载新 submission 前先 `retain_replays.py --apply` 压缩 Cold/Warm 原始，
+建议工作流：下载新 submission 前先 `retain_replays.py --apply` 压缩 Cold 原始，
 再用 `replay_budget.py check` 复核；只有确需回收空间才 `prune --allow-raw`。
 护栏只防"无限膨胀"，不替代 §留存与复核 的三层归档策略。
 
