@@ -1,0 +1,123 @@
+{
+  "id": "OWN-0909-SCHEDULE-001",
+  "card": "CARD-0909-OWN-SCHEDULE",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "only after Stage 2 holdout STRICTLY_BETTER, package audit, and operator latest-two confirm; upload is not automatic",
+  "branch": "exp/win/0909-own-schedule",
+  "base_main_commit": "52f63e0",
+  "problem_ids": ["EVAL-01", "POLICY-01"],
+  "hypothesis": "On unused seeds 4604-4611, production shop-router-0909 still loses some cash games to Tschinkel, seven-turn, Market-Smart, or shop-router-0908. A subset of those losses show last-day leftover harvest, haul-with-full-shed, unfilled SELL, or last-day execution no-ops. An offline own last-day harvest/haul/liquidate suffix that keeps the 0909 prefix can flip at least one such loss. If there are losses but no last-day symptoms, the same card continues to an own midgame asset/labor schedule. If 0909 has no cash losses on those examiners or the remaining loadable shelf, last-day and midgame both stop; idle shelf ranking cannot promote.",
+  "unique_change": "Own generated last-day suffix on the frozen 0909 prefix, then own midgame only if terminal is rejected. No overlay copy, no license review, no opening-wheat retune, no C++.",
+  "not_changed": [
+    "root main.py until Stage 2 holdout passes",
+    "actions.json tapes as a training set",
+    "opening wheat neighborhood",
+    "online 1s search",
+    "upload without operator confirm"
+  ],
+  "control": {
+    "path": "main.py",
+    "loader": "tools.isolated_file_agent.IsolatedFileAgent",
+    "identity": "production shop-router-0909"
+  },
+  "candidate": {
+    "stage0": "production 0909 measured, not replaced",
+    "stage1": "0909 prefix through step 695 plus own_terminal_harvest_haul_liquidate suffix",
+    "stage3": "own_midgame_asset_labor only if terminal is rejected or Stage 2 is cash-only on already-wins"
+  },
+  "generators": {
+    "own_terminal_harvest_haul_liquidate": {
+      "objective": "engine terminal cash; promotion remains per-game cash W/D/L",
+      "branch_events": "day 29 harvestable tiles, backpack with full shed, unfilled SELL, last-day unit no-ops",
+      "search": "offline engine rollouts from legal obs at last-day start (step 696); greedy feasible HARVEST then haul to shed then SELL; not Market-Smart 256 online sims",
+      "prefix": "keep production 0909 through step 695",
+      "compress": "condition on actual unlocked_shops plus leftover counts to a short suffix",
+      "not_training": "open-source actions.json is not a training set; validate the executed candidate, not the best offline search path"
+    },
+    "own_midgame_asset_labor": {
+      "armed_if": "SKIP_TERMINAL_CONTINUE_MIDGAME or Stage 2 cash-only on already-wins",
+      "objective": "flip remaining losses via asset mix, expansion timing, labor, and sales after route step 144",
+      "search": "offline engine; executable join on cash, inventory, units, hires, unfinished tasks",
+      "early_stop": "if no flipped W/L on screen losses, DECIDED_REJECT; do not expand factory tooling"
+    }
+  },
+  "stage0": {
+    "examiners": [
+      "tschinkel-router",
+      "oss-seven-turn-rescue",
+      "oss-tetsutani-market-smart",
+      "oss-shop-router-0908"
+    ],
+    "seats": [true, false],
+    "record": [
+      "actual unlocked_shops",
+      "named yarn key vs default plan 0",
+      "cash W/D/L",
+      "last-day leftover harvest",
+      "backpack with full shed",
+      "unfilled SELL",
+      "last-day unit execution no-ops"
+    ],
+    "continue_terminal_if": "at least one cash L and at least one of those L has last_day_symptom",
+    "skip_terminal_continue_midgame_if": "cash L exist and none have last_day_symptom",
+    "screen_saturated_then": "fast remainder of loadable shelf on the same 4604-4611 seeds; still zero L => DECIDED_REJECT",
+    "not_a_gate": "cash margin, self-play extra cash, Guru-style overlay cash without W/L flips"
+  },
+  "gates": {
+    "stage0": "existence of flippable losses; not Wilson",
+    "stage2_h2h_vs_0909": {
+      "kind": "direct_h2h",
+      "required": "STRICTLY_BETTER"
+    },
+    "stage2_field_tschinkel": {
+      "opponent_id": "tschinkel-router",
+      "required": "not_WORSE"
+    },
+    "stage2_field_loss_family": {
+      "opponent_id": "the Stage 0 examiner that produced last-day losses, else oss-seven-turn-rescue",
+      "required": "STRICTLY_BETTER"
+    }
+  },
+  "splits": {
+    "identity_probe": {
+      "seed": 0,
+      "opponent": "pass",
+      "not_an_allocation": true
+    },
+    "screen": {"lo": 4604, "hi": 4611},
+    "train": {"lo": 4612, "hi": 4675, "unread_until_stage1_candidate": true},
+    "validation": {"lo": 4676, "hi": 4739, "unread_until_train_pass": true},
+    "holdout": {"lo": 4740, "hi": 4803, "sealed": true},
+    "idle_shelf": {
+      "lo": 4816,
+      "hi": 4823,
+      "not_a_promotion_split": true
+    },
+    "do_not_reuse_after_screen_lock": "4604-4611",
+    "wilson_not_in_do_not_reuse_until_stage1": "4612-4803"
+  },
+  "metrics": [
+    "Stage 0: per-game cash W/D/L; last_day_symptom is diagnostic only",
+    "Stage 2: per-game cash W/D/L then mean by seed",
+    "H2H uses candidate cash versus 0909 control cash",
+    "field gates use paired_cluster_value versus 0909 control on the same opponent",
+    "Wilson n = seed count",
+    "gate_policy=winrate_primary",
+    "margins reported, not in STRICTLY_BETTER"
+  ],
+  "stop_conditions": [
+    "named examiner unloadable: BLOCKED, no generator",
+    "Stage 0 DECIDED_REJECT: keep production 0909, do not build generator",
+    "Stage 1 flips no screen loss: DECIDED_REJECT last-day, continue midgame once",
+    "Stage 2 train not STRICTLY_BETTER or field WORSE: DECIDED_REJECT, keep 0909",
+    "Stage 2 extra cash only on already-wins: stop last-day, continue midgame once",
+    "midgame also flips no loss: DECIDED_REJECT",
+    "no license review",
+    "UNVERIFIED rows remain opponents only"
+  ],
+  "upload": "operator_after_holdout_and_checklist",
+  "budget": "Stage 0 screen 8 seeds x 2 seats x 4 examiners = 64 fast games, then instrument losses only; optional same-seed shelf remainder; Stage 2 only if a candidate exists (64 seeds x 2 seats x (1 H2H + 2 roles x 2 field) = 640 train games). JSONL checkpoint. No online search. Idle shelf 4816-4823 cannot promote.",
+  "process": "One PRODUCTION_CANDIDATE with preregistered sequential stages. No extra DIAGNOSTIC card. Idle shelf may run when Stage 0 is not using the machine. Copying a newer public notebook is not a stage."
+}

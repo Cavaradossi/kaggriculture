@@ -22,7 +22,8 @@
     "260906000-260906095",
     "4206-4397",
     "4400-4411",
-    "4412-4603"
+    "4412-4603",
+    "4604-4611"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -340,6 +341,24 @@
         "sealed": true
       },
       "status": "DECIDED_ACCEPT"
+    },
+    "own_0909_schedule": {
+      "card": "CARD-0909-OWN-SCHEDULE",
+      "screen": {
+        "lo": 4604,
+        "hi": 4611
+      },
+      "wilson_reserved_unread": {
+        "lo": 4612,
+        "hi": 4803
+      },
+      "idle_shelf": {
+        "lo": 4816,
+        "hi": 4823,
+        "not_a_promotion_split": true
+      },
+      "status": "SCREEN_LOCKED",
+      "note": "Stage 0 screen consumes 4604-4611. Do not reuse them. Wilson 4612-4803 stay unread until a Stage 1 candidate exists. Idle 4816-4823 cannot promote."
     }
   },
   "reserved_future_blocks": {
@@ -533,7 +552,24 @@
       },
       "status": "DECIDED_ACCEPT"
     },
-    "reservation_status": "1800-2191 remain reserved but HELD. 2200-2271 reserved for CARD-PUBLIC-AGENT-CLOSED-LOOP. 2272-2471 consumed by CARD-STRAWBERRY-TAPE-TAIL. 2500-2507 do_not_reuse. 2472-2479 and 2510-2701 consumed by CARD-TERMINAL-SETTLEMENT. 2710-2909 consumed by CARD-EARLY-MARKET-SUFFIX (validation/holdout unread). 2910-2973 consumed by CARD-ROUTER-VS-KING-H2H; CARD-KING-H2H-DIFF only replays them. 2974-3165 were reserved for CARD-PUBLIC-PACKAGE-VS-KING then released unread after eligibility reject. CARD-PUBLIC-PACKAGE-FINGERPRINT-SCAN does not reserve or consume Wilson seeds; seed 0 vs PASS is identity. CARD-OPPONENT-SHELF and CARD-EVAL-GATE-PROD-CONTRACT use seed 0 vs PASS as identity only and must not reuse 3982-4205. Cleanup that does not change actions does not consume seeds. CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL is DECIDED_REJECT; 4206-4397 closed, validation and holdout unread. CARD-KING-SHELF-ARENA is DECIDED_ACCEPT_DIAGNOSTIC; 4400-4411 consumed and closed. CARD-OSS-0909-ISOLATED-ADOPT is DECIDED_ACCEPT; 4412-4603 consumed and closed."
+    "own_0909_schedule": {
+      "card": "CARD-0909-OWN-SCHEDULE",
+      "branch": "exp/win/0909-own-schedule",
+      "screen": {
+        "lo": 4604,
+        "hi": 4611
+      },
+      "wilson_reserved_unread": {
+        "lo": 4612,
+        "hi": 4803
+      },
+      "idle_shelf": {
+        "lo": 4816,
+        "hi": 4823
+      },
+      "status": "SCREEN_LOCKED"
+    },
+    "reservation_status": "1800-2191 remain reserved but HELD. 2200-2271 reserved for CARD-PUBLIC-AGENT-CLOSED-LOOP. 2272-2471 consumed by CARD-STRAWBERRY-TAPE-TAIL. 2500-2507 do_not_reuse. 2472-2479 and 2510-2701 consumed by CARD-TERMINAL-SETTLEMENT. 2710-2909 consumed by CARD-EARLY-MARKET-SUFFIX (validation/holdout unread). 2910-2973 consumed by CARD-ROUTER-VS-KING-H2H; CARD-KING-H2H-DIFF only replays them. 2974-3165 were reserved for CARD-PUBLIC-PACKAGE-VS-KING then released unread after eligibility reject. CARD-PUBLIC-PACKAGE-FINGERPRINT-SCAN does not reserve or consume Wilson seeds; seed 0 vs PASS is identity. CARD-OPPONENT-SHELF and CARD-EVAL-GATE-PROD-CONTRACT use seed 0 vs PASS as identity only and must not reuse 3982-4205. Cleanup that does not change actions does not consume seeds. CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL is DECIDED_REJECT; 4206-4397 closed, validation and holdout unread. CARD-KING-SHELF-ARENA is DECIDED_ACCEPT_DIAGNOSTIC; 4400-4411 consumed and closed. CARD-OSS-0909-ISOLATED-ADOPT is DECIDED_ACCEPT; 4412-4603 consumed and closed. CARD-0909-OWN-SCHEDULE Stage 0 locks 4604-4611; Wilson 4612-4803 reserved unread until Stage 1; idle shelf 4816-4823 cannot promote."
   },
   "e0_calibrate": [
     600,
