@@ -1,6 +1,6 @@
 # 开源方案与本地实现比较
 
-**停点（2026-09-11）：** 本文是结构审计档案，不是当前策略授权。当前索引是 `docs/RESEARCH.md` §1。不要继续热门本核验、族谱扩写、`tape_ood` 新卡或许可证审查。生产是 shop-router-0909。`CARD-0909-OWN-SCHEDULE` 已 `DECIDED_REJECT`。唯一 `PLAN_READY` 是 `CARD-0909-HIRE-FEED-TAKEOVER`。
+**停点（2026-09-11）：** 本文是结构审计档案，不是当前策略授权。当前索引是 `docs/RESEARCH.md` §1。不要继续热门本核验、族谱扩写、`tape_ood` 新卡或许可证审查。生产是 shop-router-0909。`CARD-0909-OWN-SCHEDULE` 与 `CARD-0909-HIRE-FEED-TAKEOVER` 均已 `DECIDED_REJECT`。没有 `PLAN_READY` 卡。
 本文记录公开实现的结构级审计和本地代码卫生边界。公开分数只作为带时间的外部观察，不作为机制证明或生产授权。
 
 ## 留存与更新规则
@@ -96,7 +96,7 @@ seed 0 vs PASS 上 G0 与 Tschinkel 相同的货架行（`oss-farming-score` / `
 
 ## 下一步研究接口
 
-当前没有授权从本文开工。`CARD-OFFLINE-TAPE-FACTORY` 已吸收进 `CARD-0909-OWN-SCHEDULE` 并随该卡 `DECIDED_REJECT`。当前 `PLAN_READY` 在 `docs/RESEARCH.md` 的 `CARD-0909-HIRE-FEED-TAKEOVER`。公开 notebook 共用 13 盘库，但同盘库不是同策略。没有找到能重建整季盘库的完整搜索流程。下文热门本是假设来源，不授权拷贝或上传。
+当前没有授权从本文开工。`CARD-OFFLINE-TAPE-FACTORY` 已吸收进 `CARD-0909-OWN-SCHEDULE` 并随该卡 `DECIDED_REJECT`。`CARD-0909-HIRE-FEED-TAKEOVER` 亦为 `DECIDED_REJECT`。`docs/RESEARCH.md` 当前没有 `PLAN_READY` 卡。公开 notebook 共用 13 盘库，但同盘库不是同策略。没有找到能重建整季盘库的完整搜索流程。下文热门本是假设来源，不授权拷贝或上传。
 
 ### 2026-09-09 公开 notebook 快照指针
 

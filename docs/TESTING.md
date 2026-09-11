@@ -107,6 +107,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 
 | ID | Corner case | Oracle | 证据 |
 |---|---|---|---|
+| `OWN-HIRE-FEED-001` | 冻结步 33 快照；雇工存在 / 牛已喂 / 无麦 / 农夫在别处忙；小麦挤兑只改开局买麦包 | 触发为真时只改农夫为 `PICKUP WHEAT`；假触发保持 0909；挤兑考官只替换 opening wheat 订单且不拷贝 overlay。 | 【证据: implemented `tests/t0_contract/test_own_hire_feed.py` + `tests/fixtures/opponents/own-hire-feed-0909/main.py` + `tests/fixtures/opponents/wheat-squeeze-0909/main.py`。根 `main.py` 不变】 |
 | `TAPE-OOD-001` | 64 个前两家有序对；未知店名；NORTH 未位移 | 15 含纱点名、49 为 in-support plan 0；未知店名才是 shop-key OOD；位移失败记 execution_noop。plan 0 不得标 unknown。 | 【证据: implemented `tests/t0_contract/test_tape_ood_strata.py` + `tools/tape_ood.py`。生产 `SHOP_PLANS.get(..., 0)` 不变】 |
 | `TAPE-OOD-002` | 生产 0909 vs PASS，截到步 150 | 记录实际 `unlocked_shops`，不是 seed 身份；vs-PASS 标 `builtin_not_eval01`。 | 【证据: implemented `tests/t0_contract/test_tape_ood_probe.py`】 |
 | `ACT-001` | 标准 `farmer/hands/market` 三键 | 合法并保持语义。 | 【证据: implemented `tests/t0_contract/test_schema.py::test_act001_standard_three_key_action_is_preserved`】 |

@@ -1,0 +1,196 @@
+{
+  "card": "CARD-0909-HIRE-FEED-TAKEOVER",
+  "recorded_at": "2026-09-11T04:57:50.129945+00:00",
+  "discovery_episode": 107615409,
+  "replay_path": "D:/project/kaggriculture/replay/submissions/56146840/episodes/episode-107615409-replay.json",
+  "snapshot_path": "D:/project/kaggriculture/tests/fixtures/hire_feed/episode_107615409_step33.json",
+  "coord_convention": "farm.farmer is [x,y]; tiles[y][x]",
+  "cows_xy": [
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "snapshot_trigger": true,
+  "snapshot_farmer": [
+    "PICKUP",
+    "WHEAT"
+  ],
+  "expected_first_cmd": [
+    "PICKUP",
+    "WHEAT"
+  ],
+  "mechanism": {
+    "seed": 117898449,
+    "our_seat": 0,
+    "splice_from_step": 33,
+    "oracle_step": 48,
+    "step33_reconstruction": {
+      "money": 100.0,
+      "hands": 0,
+      "farmer": [
+        4,
+        4
+      ],
+      "cows": [
+        {
+          "xy": [
+            4,
+            3
+          ],
+          "consecutive_unfed": 1,
+          "fed_today": false
+        },
+        {
+          "xy": [
+            4,
+            4
+          ],
+          "consecutive_unfed": 1,
+          "fed_today": false
+        }
+      ]
+    },
+    "hire_hole_reproduced": true,
+    "cows_at_48": [
+      {
+        "xy": [
+          4,
+          3
+        ],
+        "consecutive_unfed": 0,
+        "fed_today": false
+      },
+      {
+        "xy": [
+          4,
+          4
+        ],
+        "consecutive_unfed": 0,
+        "fed_today": false
+      }
+    ],
+    "cow_count_at_48": 2,
+    "passed": true,
+    "farmer_cmds_33_40": [
+      {
+        "step": 33,
+        "farmer": [
+          "PICKUP",
+          "WHEAT"
+        ]
+      },
+      {
+        "step": 34,
+        "farmer": [
+          "FEED"
+        ]
+      },
+      {
+        "step": 35,
+        "farmer": [
+          "PICKUP",
+          "WHEAT"
+        ]
+      },
+      {
+        "step": 36,
+        "farmer": [
+          "NORTH"
+        ]
+      },
+      {
+        "step": 37,
+        "farmer": [
+          "FEED"
+        ]
+      },
+      {
+        "step": 38,
+        "farmer": [
+          "PASS"
+        ]
+      },
+      {
+        "step": 39,
+        "farmer": [
+          "PASS"
+        ]
+      },
+      {
+        "step": 40,
+        "farmer": [
+          "PASS"
+        ]
+      }
+    ],
+    "final_status": [
+      "ACTIVE",
+      "ACTIVE"
+    ],
+    "stopped_early": true,
+    "seat1_step_injected_from_seat0": true
+  },
+  "passed": true,
+  "status": "PASS",
+  "public_audit": {
+    "n_public_L": 31,
+    "hire_fail_unfed_cow_idle": 2,
+    "trigger_episodes": [
+      {
+        "episode_id": 107571638,
+        "opponent": "Benjamin H Pepper",
+        "rewards": [
+          109787.0,
+          65504.0
+        ]
+      },
+      {
+        "episode_id": 107615409,
+        "opponent": "vasujain7",
+        "rewards": [
+          57554.0,
+          168055.0
+        ]
+      }
+    ],
+    "benjamin_h_pepper": {
+      "episode_id": 107571638,
+      "path": "D:\\project\\kaggriculture\\replay\\submissions\\56146840\\episodes\\episode-107571638-replay.json",
+      "our_seat": 1,
+      "teams": [
+        "Benjamin H Pepper",
+        "Hoo Woo"
+      ],
+      "opponent": "Benjamin H Pepper",
+      "rewards": [
+        109787.0,
+        65504.0
+      ],
+      "seed": 1195686350,
+      "day1_hire_at_cash_0": true,
+      "unfed_cows_day1": true,
+      "farmer_idle_with_shed_wheat": true,
+      "hire_fail_unfed_cow_idle": true,
+      "hire_obs_steps": [
+        24
+      ],
+      "idle_obs_steps": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    "note": "Benjamin H Pepper is recorded as an animal-peak gap, not this unique cash-0 hire-fail change."
+  },
+  "oracle": "both cows present at step 48; cash W/L is not the oracle"
+}
