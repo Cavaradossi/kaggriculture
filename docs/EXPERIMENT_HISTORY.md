@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-09-11 CARD-GURU-SKU-LAG12
+
+- 假设：相对未改 Guru 磁带，把草莓（无纱）或羊毛（有纱）SELL 平移 ±12 步能提高对磁带双胞胎的 seed 现金 W/D/L。
+- 实现：`exp/win/guru-sku-lag12`；`tools/sku_lag12_overlay.py` + `tools/guru_sku_lag12.py`；IsolatedFileAgent 包装 gitignored extract；根 `main.py` 未改。
+- 结果：身份 lag=0 digest 等于 Guru `e5528af1…`。G1 seeds `4852–4859` 32 局 0 crash。early12 vs tape 0W/0D/8L；late12 vs tape 0W/0D/8L。冻结表保持磁带。G2 跳过。未 DP，未上传。
+- 决策：`DECIDED_REJECT`。证据 `src/agent/experiments/results/guru_sku_lag12/`。
+
 ## 2026-09-10 CARD-OSS-0909-ISOLATED-ADOPT
 
 - 假设：隔离整包 `yhay81/shop-router-0909` 相对当时生产买 30 King，直接 H2H `STRICTLY_BETTER`；双方打 Tschinkel 非 `WORSE`；双方打 aurax7 `STRICTLY_BETTER`。

@@ -32,6 +32,7 @@ replay_catalog/
   references/top-live-<YYYY-MM-DD>.json         # 冻结副本，captured_at 即文件名日期
   references/leaderboard-<YYYY-MM-DD>.json      # 带时间戳的榜单快照（见 §证据新鲜度）
   references/oss-families.json                  # 开源核可执行家族指纹（耐久；非现榜）
+  references/oss-lineage-dag.json               # 开源节点/边图谱；不替代家族指纹或对手台
   references/top-tape-census-<YYYY-MM-DD>.json  # 公开局走路/买地普查（按 payload captured_at 日期命名，不覆盖）
   references/<submission-id>-<topic>.json       # 派生诊断，文件名带来源 submission
 ```

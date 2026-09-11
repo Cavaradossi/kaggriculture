@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "checked_at": "2026-09-11T12:56:50.820128+00:00",
+  "source": {
+    "status": "ok",
+    "path": ".research/open_source/extracted_agents/oss-guru-economic-policy/main.py",
+    "main_sha256": "02b1fee4b0e48027d4d3baeeb99518346f4fc5a14724cdb202d09a3425b15a79",
+    "actions_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+    "checked_at": "2026-09-11T12:56:37.668225+00:00"
+  },
+  "agents": [
+    {
+      "config_id": "tape",
+      "lag": 0,
+      "path": "src/agent/experiments/results/guru_sku_lag12/agents/tape/main.py",
+      "inner_sha256": "02b1fee4b0e48027d4d3baeeb99518346f4fc5a14724cdb202d09a3425b15a79",
+      "wrapper_sha256": "d41284d3d355bd94ca5903112df587495235ee1391cc770ac2befbe54dc26d3c"
+    },
+    {
+      "config_id": "early12",
+      "lag": -12,
+      "path": "src/agent/experiments/results/guru_sku_lag12/agents/early12/main.py",
+      "inner_sha256": "02b1fee4b0e48027d4d3baeeb99518346f4fc5a14724cdb202d09a3425b15a79",
+      "wrapper_sha256": "c8bf06ca33cde51a0b643f6d2cc2e435cc39708180e5799291fb4a9fd4b150fc"
+    },
+    {
+      "config_id": "late12",
+      "lag": 12,
+      "path": "src/agent/experiments/results/guru_sku_lag12/agents/late12/main.py",
+      "inner_sha256": "02b1fee4b0e48027d4d3baeeb99518346f4fc5a14724cdb202d09a3425b15a79",
+      "wrapper_sha256": "c645d02c22a60f88e563e874e6b0a4e56f767118d103011cf8cc0fe76c166d89"
+    }
+  ],
+  "rows": [
+    {
+      "label": "production-0909",
+      "path": "D:\\project\\kaggriculture\\main.py",
+      "status": "DONE",
+      "digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "reward": 195736.0,
+      "steps": 720,
+      "error": null,
+      "sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5"
+    },
+    {
+      "label": "tape",
+      "path": "D:\\project\\kaggriculture\\src\\agent\\experiments\\results\\guru_sku_lag12\\agents\\tape\\main.py",
+      "status": "DONE",
+      "digest": "e5528af1aaa601fb94decf7b66ec0f5b286c49bb1a98e01a442627fa07d03043",
+      "reward": 195744.0,
+      "steps": 720,
+      "error": null,
+      "sha256": "d41284d3d355bd94ca5903112df587495235ee1391cc770ac2befbe54dc26d3c"
+    },
+    {
+      "label": "early12",
+      "path": "D:\\project\\kaggriculture\\src\\agent\\experiments\\results\\guru_sku_lag12\\agents\\early12\\main.py",
+      "status": "DONE",
+      "digest": "f8331fb069830a3bb97d337829ecc25551abc81dd90df1e6d14cb0abdc91c576",
+      "reward": 96637.0,
+      "steps": 720,
+      "error": null,
+      "sha256": "c8bf06ca33cde51a0b643f6d2cc2e435cc39708180e5799291fb4a9fd4b150fc"
+    },
+    {
+      "label": "late12",
+      "path": "D:\\project\\kaggriculture\\src\\agent\\experiments\\results\\guru_sku_lag12\\agents\\late12\\main.py",
+      "status": "DONE",
+      "digest": "39564499dee8454449ab8c316ffc55901f9550edbb7ac9c91b219a1357f6a7b9",
+      "reward": 94314.0,
+      "steps": 720,
+      "error": null,
+      "sha256": "c645d02c22a60f88e563e874e6b0a4e56f767118d103011cf8cc0fe76c166d89"
+    }
+  ],
+  "tape_equals_guru_digest": true,
+  "early_differs_from_0909": true,
+  "late_differs_from_0909": true,
+  "early_differs_from_tape": true,
+  "late_differs_from_tape": true
+}

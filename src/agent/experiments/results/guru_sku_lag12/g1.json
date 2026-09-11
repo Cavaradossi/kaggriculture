@@ -1,0 +1,171 @@
+{
+  "stage": "g1",
+  "checked_at": "2026-09-11T12:59:38.920665+00:00",
+  "seeds": {
+    "lo": 4852,
+    "hi": 4859,
+    "n": 8
+  },
+  "early": {
+    "n": 8,
+    "wins": 0,
+    "draws": 0,
+    "losses": 8,
+    "paired_score": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.3244156195108769,
+    "cluster_rule": "per_game_wdl_mean_by_seed",
+    "rows": [
+      {
+        "cluster": 4852,
+        "games": 2,
+        "margin_sum": -10540.0,
+        "mean_margin": -5270.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4853,
+        "games": 2,
+        "margin_sum": -13460.0,
+        "mean_margin": -6730.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4854,
+        "games": 2,
+        "margin_sum": -11688.0,
+        "mean_margin": -5844.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4855,
+        "games": 2,
+        "margin_sum": -65272.0,
+        "mean_margin": -32636.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4856,
+        "games": 2,
+        "margin_sum": -50034.0,
+        "mean_margin": -25017.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4857,
+        "games": 2,
+        "margin_sum": -5154.0,
+        "mean_margin": -2577.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4858,
+        "games": 2,
+        "margin_sum": -11054.0,
+        "mean_margin": -5527.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4859,
+        "games": 2,
+        "margin_sum": -16672.0,
+        "mean_margin": -8336.0,
+        "outcome": 0.0
+      }
+    ],
+    "config_id": "early12",
+    "opponent_id": "guru-tape",
+    "games": 16,
+    "crashes": 0
+  },
+  "late": {
+    "n": 8,
+    "wins": 0,
+    "draws": 0,
+    "losses": 8,
+    "paired_score": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.3244156195108769,
+    "cluster_rule": "per_game_wdl_mean_by_seed",
+    "rows": [
+      {
+        "cluster": 4852,
+        "games": 2,
+        "margin_sum": -3418.0,
+        "mean_margin": -1709.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4853,
+        "games": 2,
+        "margin_sum": -8370.0,
+        "mean_margin": -4185.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4854,
+        "games": 2,
+        "margin_sum": -7898.0,
+        "mean_margin": -3949.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4855,
+        "games": 2,
+        "margin_sum": -51490.0,
+        "mean_margin": -25745.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4856,
+        "games": 2,
+        "margin_sum": -33506.0,
+        "mean_margin": -16753.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4857,
+        "games": 2,
+        "margin_sum": -8776.0,
+        "mean_margin": -4388.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4858,
+        "games": 2,
+        "margin_sum": -8050.0,
+        "mean_margin": -4025.0,
+        "outcome": 0.0
+      },
+      {
+        "cluster": 4859,
+        "games": 2,
+        "margin_sum": -10562.0,
+        "mean_margin": -5281.0,
+        "outcome": 0.0
+      }
+    ],
+    "config_id": "late12",
+    "opponent_id": "guru-tape",
+    "games": 16,
+    "crashes": 0
+  },
+  "freeze": {
+    "status": "DECIDED_REJECT",
+    "reason": "neither_constant_beat_tape",
+    "kind": null,
+    "lookup": {
+      "no_yarn": 0,
+      "yarn": 0
+    },
+    "early_score": 0.0,
+    "late_score": 0.0
+  },
+  "source": {
+    "status": "ok",
+    "path": ".research/open_source/extracted_agents/oss-guru-economic-policy/main.py",
+    "main_sha256": "02b1fee4b0e48027d4d3baeeb99518346f4fc5a14724cdb202d09a3425b15a79",
+    "actions_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+    "checked_at": "2026-09-11T12:57:01.344233+00:00"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "GURU-SKU-LAG12-001",
+  "card": "CARD-GURU-SKU-LAG12",
+  "status": "DECIDED_REJECT",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "gates may pass; upload remains forbidden until the operator says so",
+  "branch": "exp/win/guru-sku-lag12",
+  "base_main_commit": "52f63e0",
+  "problem_ids": [
+    "EVAL-01",
+    "POLICY-01"
+  ],
+  "hypothesis": "Shifting only strawberry (no yarn in first two shops) or wool (yarn in first two) SELL by plus or minus 12 steps raises seed-clustered cash W/D/L versus an unmodified Guru-tape twin, and the frozen lookup does not collapse versus production 0909 or Tschinkel.",
+  "unique_change": "IsolatedFileAgent wrapper around the gitignored Guru extract rewrites one SKU's SELL lines. Farmer, hands, and other market orders stay Guru-live. Root main.py stays shop-router-0909.",
+  "not_changed": [
+    "root main.py",
+    "root actions.json",
+    "root LICENSE.txt",
+    "opening wheat",
+    "incumbent 56146840",
+    "challenger 56161972 until operator upload"
+  ],
+  "control": {
+    "path": "src/agent/experiments/results/guru_sku_lag12/agents/tape/main.py",
+    "loader": "tools.isolated_file_agent.IsolatedFileAgent",
+    "identity": "Guru extract with lag 0",
+    "g0_pass_digest": "e5528af1aaa601fb94decf7b66ec0f5b286c49bb1a98e01a442627fa07d03043"
+  },
+  "candidate": {
+    "source_path": ".research/open_source/extracted_agents/oss-guru-economic-policy/main.py",
+    "source_sha256": "02b1fee4b0e48027d4d3baeeb99518346f4fc5a14724cdb202d09a3425b15a79",
+    "actions_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+    "lags": [-12, 0, 12],
+    "sku_rule": "YARN_STORE in first_two_shops at step 144 -> WOOL else STRAWBERRY",
+    "license_status": "UNVERIFIED"
+  },
+  "opponents": {
+    "guru_tape": {
+      "id": "guru-tape",
+      "gate": "seed_score > 0.5 on clone screen or reject"
+    },
+    "production_0909": {
+      "id": "production-0909",
+      "path": "main.py",
+      "gate": "seed_score > 0.5"
+    },
+    "tschinkel": {
+      "id": "tschinkel-router",
+      "path": "tests/fixtures/submissions/tschinkel/main.py",
+      "gate": "seed_score >= 0.5"
+    }
+  },
+  "splits": {
+    "identity_probe": {
+      "seed": 0,
+      "opponent": "pass",
+      "not_an_allocation": true
+    },
+    "clone_screen": {
+      "lo": 4852,
+      "hi": 4859
+    },
+    "examiner": {
+      "lo": 4860,
+      "hi": 4867
+    },
+    "do_not_reuse_after_start": "4852-4867",
+    "prior_not_reused": "3982-4851",
+    "unread_wilson": {
+      "lo": 4612,
+      "hi": 4803,
+      "sealed": true
+    },
+    "idle_no_promote": {
+      "lo": 4816,
+      "hi": 4823
+    }
+  },
+  "metrics": [
+    "per-game cash W/D/L (win iff candidate reward > opponent; draw iff equal)",
+    "seed mean of those game values; n = seed count",
+    "point estimate, not Wilson STRICTLY_BETTER",
+    "extra own cash on a still-L is not a win"
+  ],
+  "gates": [
+    "extract hashes match pinned source_sha256 and actions_sha256",
+    "lag-0 digest equals Guru g0_pass_digest",
+    "early12 and late12 digests differ from production 0909",
+    "0 crash on completed games",
+    "G1: max(early12, late12) seed_score vs guru-tape > 0.5 else DECIDED_REJECT, no G2, no DP, no upload",
+    "G1b freeze a constant or yarn-split lookup; never a fourth action",
+    "G2: vs production 0909 seed_score > 0.5 and vs tschinkel-router seed_score >= 0.5 else reject",
+    "root main.py remains 0909",
+    "upload is not a gate and is forbidden until the operator says so"
+  ],
+  "stop_conditions": [
+    "hash mismatch or missing extract -> STOP",
+    "any crash -> STOP",
+    "G1 neither constant beats tape -> DECIDED_REJECT",
+    "G2 examiner collapse -> DECIDED_REJECT",
+    "do not peel V218/V224",
+    "do not unpark livestock restock"
+  ],
+  "upload": "forbidden until operator; if later allowed, kick 56161972 only and keep incumbent 56146840",
+  "budget": "identity 4 fingerprints; G1 32 IsolatedFileAgent games; G2 32 games if G1 passes; JSONL checkpoint; no online search",
+  "next_card": "report; do not auto-open another diagnostic card"
+}
