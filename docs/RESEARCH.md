@@ -2,15 +2,15 @@
 
 ## 1. 当前状态
 
-2026-09-10：生产源码是根 `main.py` 的 shop-router-0909（侧车 `actions.json` + Apache `LICENSE.txt`）。被替换的买 30 King 冻结在 `tests/fixtures/opponents/king-buy30-sell25/main.py`。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`，挑战包已上传为 `56146840`。研究下一主方向是自研离线动作表（`CARD-OFFLINE-TAPE-FACTORY`，`DRAFT`），不是再调 King 外壳或开局买麦。2026-09-11 源码核验修正了公开包分类（同 13 盘库不是同策略），未改生产、未开工生成器、未上传。
+2026-09-11：生产仍是根 `main.py` 的 shop-router-0909。冻结 incumbent `56146840` 必须留在 latest-two。`CARD-0909-EXAMINER-ARENA` 已在 `exp/win/0909-examiner-arena` `DECIDED_ACCEPT_DIAGNOSTIC`。操作者授权薄流程：许可证审查、EVAL-01 64+64+64、家族冠军全矩阵都不是上传前置。`CARD-GURU-ISOLATED-CHALLENGER` 已上传 `56161972`（PENDING）。根 `main.py` 仍是 0909。当前没有下一张 `PLAN_READY` 研究卡。`CARD-0909-LIVESTOCK-RESTOCK` 为 `PARKED`。`CARD-OFFLINE-TAPE-FACTORY` 仍为 `DRAFT`。
 
 线上 latest-two（CLI `python -m kaggle competitions submissions kaggriculture --csv`，
-`captured_at` **2026-09-10T15:07:28Z**）：`56146840` shop-router-0909 PENDING；
-`56120209` 买 16/留 0 **1250.5**。King restore `56114315` 已被挤出（操作者授权）。
-上传时刻 `2026-09-10 15:07:24` UTC；满 2h 最早 **17:07:24Z**（北京 09-11 01:07）。
-禁止按分钟轮换。单场公开败局不锁定该分上限：操作者观察（2026-09-10）`56114304` 早期输给 Kobe BRYANT 后靠后续胜局把分拉回。
+`captured_at` **2026-09-11T08:30:04Z**）：`56161972` Guru isolated challenger PENDING；`56146840` shop-router-0909 COMPLETE publicScore **2193.5**。`56120209` 已被挤出 latest-two。禁止按分钟轮换；禁止挤掉 `56146840`。满 2h 最早 **10:29:35Z**（北京 18:29）。
+公开榜 `captured_at` **2026-09-11T03:07:02Z**：SpaTaro **3141.8**，Hoo Woo 排名 **1072** / **2204.4**，`n_teams=8593`。截止 **2026-09-30 23:59 UTC**。
 
-种子 `3982–4205`、`4206–4397`、`4400–4411`、`4412–4603` 不重用。下一未用块从 `4604` 起。
+种子 `3982–4603`、`4604–4611`、`4824–4831`、`4832–4839` 不重用。本卡烟测 `4840–4843`。Wilson `4612–4803` 仍封印。Idle `4816–4823` 不能晋级。
+
+兄弟分支（未合入本 `origin/main` 快照，不在本工作区重开）：`CARD-0909-OWN-SCHEDULE` 与 `CARD-0909-HIRE-FEED-TAKEOVER` 均为拒绝/停止。本卡不得续做 hire-feed 或补栏。
 
 `CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` 仍为 `DECIDED_REJECT`：开局买麦邻域关闭。
 `CARD-KING-SHELF-ARENA` 仍为 `DECIDED_ACCEPT_DIAGNOSTIC`。
@@ -24,6 +24,9 @@
 | `CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL` | `PRODUCTION_CANDIDATE` | `DECIDED_REJECT` |
 | `CARD-KING-SHELF-ARENA` | `DIAGNOSTIC` | `DECIDED_ACCEPT_DIAGNOSTIC` |
 | `CARD-OSS-0909-ISOLATED-ADOPT` | `PRODUCTION_CANDIDATE` | `DECIDED_ACCEPT` |
+| `CARD-0909-EXAMINER-ARENA` | `DIAGNOSTIC` | `DECIDED_ACCEPT_DIAGNOSTIC` |
+| `CARD-GURU-ISOLATED-CHALLENGER` | `PRODUCTION_CANDIDATE` | `DECIDED_ACCEPT` |
+| `CARD-0909-LIVESTOCK-RESTOCK` | `PRODUCTION_CANDIDATE` | `PARKED` |
 | `CARD-OFFLINE-TAPE-FACTORY` | `FOUNDATION` | `DRAFT` |
 
 `STOP_AND_REPORT`（行为线）：买 32 / 留 5 相对买 30 未能在 Tschinkel + shop-router-0909 上过门。
@@ -34,7 +37,7 @@
 “打赢 King”当族外晋级门。完整结果与身份补充见 `src/agent/experiments/results/king_shelf_arena/`。
 `UNVERIFIED` 行仍只作对手；结果里的许可证审查名单不是采用许可，本卡不开展许可证审查。
 
-`CARD-OSS-0909-ISOLATED-ADOPT` 已过闭环门、替换根包，并以上传 `56146840` 进入公开窗。研究下一主方向是自研离线动作表。公开 13 盘库被多份 notebook 共用，但同盘库不是同策略：有的只查表加修补，有的热路径另开经济 overlay 或终局搜索。没有找到能重建整季盘库的完整搜索流程。C++ 现在不是优先项；夜间互打只用于以后给商店磁带排座次，不产生策略。`CARD-OFFLINE-TAPE-FACTORY` 仍为 `DRAFT`：缺生成器、预算和第一张门禁，不能开工。开源 `actions.json` 不是训练集。新卡必须从最新 `origin/main` 新开分支，不在 `exp/win/oss-0909-isolated-adopt` 上续做。种子从 `4604` 起。
+`CARD-OSS-0909-ISOLATED-ADOPT` 已过闭环门、替换根包，并以上传 `56146840` 进入公开窗。`CARD-0909-EXAMINER-ARENA` 在未见种子 `4832–4839` 上把 Guru 从 0909 别名拆出：0909 对 Guru 为 0–8、中位现金差 −3750。公开 13 盘库被多份 notebook 共用，但同盘库不是同策略。Guru 属于 `tape-shoprouter-first2shops144-plan648-13` 的 `economic` overlay，**不是** 0909 马甲。操作者授权把隔离 Guru 当作第二槽 challenger：短烟测过了就打包，不把许可证审查或 EVAL-01 长门当开工许可。第二级互打和 Guru−0909 消融在 challenger 上线后并行。`CARD-0909-LIVESTOCK-RESTOCK` 从主线拿掉，除非消融证明那一刀能 L→W。`CARD-OFFLINE-TAPE-FACTORY` 仍为 `DRAFT`。开源 `actions.json` 不是训练集。根 `main.py` 在本卡保持 0909。
 
 开源核血缘在 `replay_catalog/references/oss-families.json`，不是研究卡。2026-09-10 已追加 13 盘家族 `tape-shoprouter-first2shops144-plan648-13`，与 4 盘 shopforge 分行。现榜走路普查见
 `top-tape-census-*.json`，引用须带 `captured_at`，禁止把名次写进本节当当前状态。
@@ -126,7 +129,38 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 - **对照**：面板锁定时的根买 30 King，现冻结为 `tests/fixtures/opponents/king-buy30-sell25/main.py`。
 - **生产**：根 `main.py` + `actions.json` + `LICENSE.txt`。seed 0 vs PASS 奖励 **195736.0**。
 - **证据**：`src/agent/experiments/results/oss_0909_isolated_adopt/decision.json`。holdout H2H `STRICTLY_BETTER` 60W/2D/2L，Wilson `[0.871, 0.984]`；vs Tschinkel `INCONCLUSIVE`（`not_WORSE` 过）；vs aurax7 `STRICTLY_BETTER`。
-- **下一卡**：本卡上传已完成。研究下一张是 `CARD-OFFLINE-TAPE-FACTORY`（`DRAFT`），不在本分支执行。线上满 2h 最早 `2026-09-10T17:07:24Z`；禁止按分钟轮换。
+- **下一卡**：上传已完成。当前执行卡是 `CARD-GURU-ISOLATED-CHALLENGER`。禁止按分钟轮换。
+
+### CARD-0909-EXAMINER-ARENA
+
+- **class**：`DIAGNOSTIC`；**submission_capable**：`no`；**distance_to_upload**：`none`；**状态**：`DECIDED_ACCEPT_DIAGNOSTIC`。
+- **Problem**：`EVAL-01`（给下一张生产卡提供独立家族考官座次，不是实力总榜）。
+- **假设**：未见种子上，生产 0909 对每个独立家族一份 IsolatedFileAgent（外加 Guru 作为独立 13 盘 economic overlay，而不是 0909 马甲）能给出 W/D/L 考官顺序。**成立（诊断交付）。**
+- **唯一变化**：离线 harness 在 `exp/win/0909-examiner-arena`。根 `main.py` 冻结。
+- **划分**：survey **`4832–4839`**（8 seed × 双座位，96 局，0 crash）。
+- **结果（0909 视角 seed 聚类）**：Guru 0W/0D/8L，中位现金差 **−3750**。seven-turn / Market-Smart 0–8，中位 −5 / −7（全部 `|gap|<100`）。King / aurax7 / Tschinkel 均为 8W/0D/0L。Guru seed 0 vs PASS digest `e5528af1…` ≠ 0909 `f86af8b5…`。
+- **停止 / 决策**：`DECIDED_ACCEPT_DIAGNOSTIC`。证据在 `exp/win/0909-examiner-arena` 的 `src/agent/experiments/results/own_0909_examiner_arena/`。本分支不重跑该 survey。
+- **下一卡**：`CARD-GURU-ISOLATED-CHALLENGER`。补栏不自动升 `PLAN_READY`。
+
+### CARD-GURU-ISOLATED-CHALLENGER
+
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：`none`（已上传 `56161972`）；**状态**：`DECIDED_ACCEPT`。
+- **Problem**：`EVAL-01`。
+- **假设**：隔离拷贝 Guru 在未见短烟测上仍能赢生产 0909，且对 Tschinkel 不是明显更弱。过了就占第二个 latest-two 槽。许可证审查、64+64+64、家族冠军全矩阵不是本卡门。**成立（短烟测）。**
+- **唯一变化**：challenger 包 = gitignored extract 的 `main.py` + `actions.json`。根生产仍是 0909。incumbent `56146840` 留槽；挤 `56120209`。
+- **对照**：根 `main.py` IsolatedFileAgent。
+- **划分**：smoke **`4840–4843`**（4 seed × 双座位 × 0909 + Tschinkel = 16 局）。不重用 `3982–4839`。不读 Wilson `4612–4803`。
+- **结果**：seeds `4840–4843` 双座位 16 局，0 crash。对生产 0909 **4W/0D/0L**，中位 mean margin +3079 / +4461 / +2072 / +6142.5。对 Tschinkel **4W/0D/0L**。`package.py --from-dir` `PACKAGE OK`，canonical v3 `439f033b…`，Kaggle 选中 `agent/2`。`submission_guard` `allowed: true`。
+- **门**：extract 哈希钉死；digest ≠ 0909；0 crash；对 0909 seed 得分 `> 0.5`；对 Tschinkel seed 得分 `>= 0.5`；`package.py --from-dir`；`submission_guard` challenger。点估计，不用 Wilson `STRICTLY_BETTER` 当短烟测门。全部过。
+- **未授权**：改根 `main.py`；挤 `56146840`；按分钟轮换；把许可证审查当门；把补栏当本卡实现。
+- **证据**：`src/agent/experiments/prereg/guru_isolated_challenger.json`；结果 `src/agent/experiments/results/guru_isolated_challenger/`。
+- **下一卡**：上线后并行家族互打 / Guru−0909 消融。`CARD-0909-LIVESTOCK-RESTOCK` 保持 `PARKED`。
+
+### CARD-0909-LIVESTOCK-RESTOCK
+
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：`none`；**状态**：`PARKED`。
+- **假设**：开局后牛/羊补栏能在 Guru 上 L→W。未做消融，不得当主线。
+- **停止**：除非 Guru−0909 消融证明这一刀能 L→W，否则不开工。无种子预留。
 
 ### CARD-OFFLINE-TAPE-FACTORY
 
@@ -147,9 +181,8 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 ## 5. 滚动目标与计划模式
 
-研究主方向是自研离线动作表。当前唯一研究卡是 `CARD-OFFLINE-TAPE-FACTORY`，状态 `DRAFT`，不是 `PLAN_READY`，不得实现。0909 已上传 `56146840`，公开窗未满。买 32 / 留 5 与开局买麦邻域关闭。C++ 与夜间互打不进本卡。
-两文件互打必须用 IsolatedFileAgent。seed 0 对 PASS 指纹等于 Tschinkel 或 King 的开源行
-不得拿来凑族外对照。
+没有下一张 `PLAN_READY` 研究卡：Guru challenger `56161972` 已上传，公开窗未满。许可证审查、EVAL-01 64+64+64、家族冠军全矩阵不是上传前置。0909 incumbent `56146840` 必须留在 latest-two。`CARD-0909-LIVESTOCK-RESTOCK` 为 `PARKED`。`CARD-OFFLINE-TAPE-FACTORY` 仍为 `DRAFT`。买 32 / 留 5 与开局买麦邻域关闭。根 `main.py` 在本卡保持 0909。
+两文件互打必须用 IsolatedFileAgent。seed 0 对 PASS 指纹等于 0909 的提取物不得当独立考官打。
 
 ## 6. 维护规则
 

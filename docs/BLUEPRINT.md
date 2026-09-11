@@ -14,7 +14,8 @@ immutable per submission, and retire only when no supported recovery or regressi
 check uses them. They are excluded from production packages. No replay or credential
 belongs in this directory. `tools/package.py` defaults to `main.py` plus
 `actions.json` and `LICENSE.txt`; `--legacy` explicitly packages the legacy
-entrypoint and modules.
+entrypoint and modules. `--from-dir` packages an IsolatedFileAgent directory
+as a challenger artifact without replacing root production.
 
 This migration is an action-preserving work item, not a strategy research card.
 King remains a frozen research control at

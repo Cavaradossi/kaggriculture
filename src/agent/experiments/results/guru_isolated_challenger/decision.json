@@ -1,0 +1,149 @@
+{
+  "id": "GURU-ISOLATED-CHALLENGER-001",
+  "card": "CARD-GURU-ISOLATED-CHALLENGER",
+  "captured_at": "2026-09-11T08:03:33.641427+00:00",
+  "identity": {
+    "status": "ok",
+    "path": ".research/open_source/extracted_agents/oss-guru-economic-policy/main.py",
+    "main_sha256": "02b1fee4b0e48027d4d3baeeb99518346f4fc5a14724cdb202d09a3425b15a79",
+    "actions_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+    "expected_main": "02b1fee4b0e48027d4d3baeeb99518346f4fc5a14724cdb202d09a3425b15a79",
+    "expected_actions": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+    "g0_pass_digest": "e5528af1aaa601fb94decf7b66ec0f5b286c49bb1a98e01a442627fa07d03043",
+    "control_g0_pass_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+    "distinct_from_0909": true,
+    "checked_at": "2026-09-11T08:02:13.168168+00:00"
+  },
+  "vs_0909": {
+    "n": 4,
+    "wins": 4,
+    "draws": 0,
+    "losses": 0,
+    "paired_score": 1.0,
+    "ci_low": 0.5100999795960008,
+    "ci_high": 1.0,
+    "cluster_rule": "per_game_wdl_mean_by_seed",
+    "rows": [
+      {
+        "cluster": 4840,
+        "games": 2,
+        "margin_sum": 8922.0,
+        "mean_margin": 4461.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 4841,
+        "games": 2,
+        "margin_sum": 4144.0,
+        "mean_margin": 2072.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 4842,
+        "games": 2,
+        "margin_sum": 6158.0,
+        "mean_margin": 3079.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 4843,
+        "games": 2,
+        "margin_sum": 12285.0,
+        "mean_margin": 6142.5,
+        "outcome": 1.0
+      }
+    ],
+    "opponent_id": "production-0909",
+    "games": 8,
+    "crashes": 0
+  },
+  "vs_tschinkel": {
+    "n": 4,
+    "wins": 4,
+    "draws": 0,
+    "losses": 0,
+    "paired_score": 1.0,
+    "ci_low": 0.5100999795960008,
+    "ci_high": 1.0,
+    "cluster_rule": "per_game_wdl_mean_by_seed",
+    "rows": [
+      {
+        "cluster": 4840,
+        "games": 2,
+        "margin_sum": 29820.0,
+        "mean_margin": 14910.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 4841,
+        "games": 2,
+        "margin_sum": 52330.0,
+        "mean_margin": 26165.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 4842,
+        "games": 2,
+        "margin_sum": 15938.0,
+        "mean_margin": 7969.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 4843,
+        "games": 2,
+        "margin_sum": 33526.0,
+        "mean_margin": 16763.0,
+        "outcome": 1.0
+      }
+    ],
+    "opponent_id": "tschinkel-router",
+    "games": 8,
+    "crashes": 0
+  },
+  "passed": true,
+  "package": {
+    "archive": "dist/sub-guru-isolated-challenger.tar.gz",
+    "members": [
+      "main.py",
+      "actions.json"
+    ],
+    "size_bytes": 203616,
+    "canonical_sha256_v3": "439f033b34a9a86ab1b8d33bc8df96b6a89e826e21790789ff3ce2ee328f856e",
+    "canonical_sha256_v1": "748ff9c3949df09ec5cff2f30c72921021557141e357c48f0d30484eb0fe4174",
+    "canonical_sha256_v2": "697bab0544614f1a633d788d857b25b67197306926f9c37efe27ed9fb527646f",
+    "behavior_fingerprint": "e5528af1aaa601fb94decf7b66ec0f5b286c49bb1a98e01a442627fa07d03043",
+    "kaggle_selected": "agent/2",
+    "package_ok": true,
+    "root_main_unchanged": true
+  },
+  "root_main_unchanged": true,
+  "fail_reason": null,
+  "decision": "DECIDED_ACCEPT_PACKAGE",
+  "submission_guard": {
+    "allowed": true,
+    "role": "challenger",
+    "artifact_id": "ART-GURU-ISOLATED-CHALLENGER",
+    "reason": "new challenger package and behavior fingerprint",
+    "latest_two_at_guard": [
+      "56146840",
+      "56120209"
+    ],
+    "latest_two_captured_at": "2026-09-11T08:05:21Z",
+    "incumbent_public_score": 2193.5,
+    "kick_public_score": 1216.7
+  },
+  "upload": {
+    "submission_id": "56161972",
+    "uploaded_at": "2026-09-11T08:29:35.847000Z",
+    "status": "PENDING",
+    "wait_until": "2026-09-11T10:29:35Z",
+    "latest_two": [
+      "56161972",
+      "56146840"
+    ],
+    "kicked": "56120209",
+    "incumbent": "56146840",
+    "cli_captured_at": "2026-09-11T08:30:04Z",
+    "num_remaining_today": 4
+  }
+}

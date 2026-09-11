@@ -6,8 +6,9 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
+| 2026-09-11 | `56161972` | `ART-GURU-ISOLATED` | challenger | tag 待 commit 后打 `sub/2026-09-11-guru-isolated-56161972`；分支 `exp/win/guru-isolated-challenger` |隔离 Guru overlay（`main.py` + `actions.json`）；canonical v3 `439f033b…`；fingerprint `e5528af1…`；根生产仍是 0909 |上传 `2026-09-11 08:29:35` UTC，CLI PENDING。挤掉买 16 `56120209`。latest-two `{56161972, 56146840}`。额度当日还剩 4 次。满 2h 最早 **10:29:35Z**（北京 18:29）。禁止分钟轮换。 | `WAITING` / 未满 2h |
 | 2026-09-10 | `56146840` | `ART-OSS-0909-ISOLATED` | challenger | `sub/2026-09-10-oss-0909-isolated-56146840`；源 `add829c` | 隔离 shop-router-0909 整包（`main.py` + `actions.json` + Apache `LICENSE.txt`）；canonical v3 `f63d529e…`；fingerprint `f86af8b5…` | 上传 `2026-09-10 15:07:24` UTC，CLI PENDING。人授权挤掉 King restore `56114315`。latest-two `{56146840, 56120209}`。额度 `numToday=1` `numAllowedNow=4` `numTotal=40`。满 2h 最早 **17:07:24Z**（北京 09-11 01:07）。禁止分钟轮换。 | `WAITING` / 未满 2h |
-| 2026-09-09 | `56120209` | `ART-KING-OPENING-WHEAT-BUY16-HOLD0` | challenger | `sub/2026-09-09-king-opening-wheat-buy16-hold0-56120209` | King 家族开局买 16 / 留 0；夹具 `tests/fixtures/opponents/buy16-hold0` | CLI `captured_at` **2026-09-10T15:07:28Z** publicScore **1250.5**（仍在 latest-two，与 `56146840` 配对）。不是源码买 30 对照。 | `PARTIAL_REVIEW` / 缺 catalog |
+| 2026-09-09 | `56120209` | `ART-KING-OPENING-WHEAT-BUY16-HOLD0` | challenger | `sub/2026-09-09-king-opening-wheat-buy16-hold0-56120209` | King 家族开局买 16 / 留 0；夹具 `tests/fixtures/opponents/buy16-hold0` | 已被 `56161972` 挤出 latest-two。先前 CLI `captured_at` **2026-09-11T08:05:21Z** publicScore **1216.7**。不是源码买 30 对照。 | `PARTIAL_REVIEW` / 缺 catalog |
 | 2026-09-09 | `56114315` | `ART-PUBLIC-KING-V4E-RC4` | incumbent restore | 未为本 ID 单打 `sub/` tag；与 `56079669` 同 canonical v3 `149971cf…` | King restore | CLI `captured_at` **2026-09-10T15:07:28Z** publicScore **1867.0**（已被 `56146840` 挤出 latest-two）。 | `RESTORE_ONLY` / `PARTIAL_REVIEW` |
 | 2026-09-09 | `56114304` | `ART-KING-WHEAT-PROBE-Q32` | challenger | 无 `sub/` tag；`sub/2026-09-09-king-opening-wheat-buy16-hold0-56120209` **不是**它的 tag。夹具 `tests/fixtures/opponents/q32-buy32-hold5` | Q=32 买 32 / 留 5；King 家族线上峰值（操作者观察，2026-09-10） | CLI `captured_at` **2026-09-10T03:43:09Z** publicScore **1962.5**（已挤出冻结）。禁止与活跃分排序，不授权灌回生产。 | `PARTIAL_REVIEW` / 缺 catalog |
 | 2026-09-07 | `56079695` | `ART-PUBLIC-TSCHINKEL-ROUTER` | incumbent restore | `sub/2026-09-07-tschinkel-restore-56079695` | 与 `56073606` 同 canonical v3 `25209e3c…`；fingerprint `a26889f3…`；包名 `sub.tar.gz` | 上传 `2026-09-07 15:21:23` UTC，CLI PENDING。King `56079669` 挤出 `56073606` 后的安全槽。满 2h 最早 **17:21:23Z**（北京 09-08 01:21）。不是策略改进。 | `RESTORE_ONLY` / 等 2h |
@@ -63,6 +64,16 @@ Artifact ID / submission IDs / source commit
 策略相同但重新打包的 restore 共用 Artifact ID，并在上传台账保留各自 gzip hash。只有归档字节相同才标 `exact resubmit`。
 
 ## 3. Artifact 复盘
+
+
+### ART-GURU-ISOLATED
+
+- **Submissions/source**：`56161972`；包 `dist/sub-guru-isolated-challenger.tar.gz`；canonical v3 `439f033b…`；fingerprint `e5528af1…`。根 `main.py` 未改。
+- **唯一策略变化**：隔离拷贝 `guruprasaathas111/kaggriculture-structured-economic-policy-v2` 整包进第二槽。不是 0909 马甲。不改 incumbent 源码。
+- **本地证据**：短烟测 seeds `4840–4843` 16 局 0 crash；vs 生产 0909 4–0；vs Tschinkel 4–0。`package.py --from-dir` `PACKAGE OK`。`submission_guard` `allowed: true`。
+- **线上证据与观察窗口**：上传 `2026-09-11 08:29:35` UTC。CLI `captured_at` **2026-09-11T08:30:04Z** PENDING。满 2h 最早 `2026-09-11T10:29:35Z`。latest-two `{56161972, 56146840}`。
+- **已知风险或反证**：许可证 `UNVERIFIED`，操作者授权跳过审查门。n=4 点估计不是公开 BT 预言。作者 72 局表未重跑。
+- **结论与适用边界**：`WAITING`。禁止按分钟轮换；禁止挤掉 `56146840`。
 
 ### ART-OSS-0909-ISOLATED
 

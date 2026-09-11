@@ -1,0 +1,101 @@
+{
+  "id": "GURU-ISOLATED-CHALLENGER-001",
+  "card": "CARD-GURU-ISOLATED-CHALLENGER",
+  "status": "DECIDED_ACCEPT_PACKAGE",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "same-day short smoke then isolated package; operator occupies the second latest-two slot",
+  "branch": "exp/win/guru-isolated-challenger",
+  "base_main_commit": "52f63e0",
+  "problem_ids": [
+    "EVAL-01"
+  ],
+  "hypothesis": "An isolated copy of guruprasaathas111/kaggriculture-structured-economic-policy-v2 (distinct 13-tape economic overlay, not a 0909 alias) still beats production 0909 and does not collapse versus Tschinkel on a same-day unused-seed smoke. That is enough to occupy the second latest-two slot. License review, EVAL-01 64+64+64, and a family-champion matrix are optional research, not this upload gate.",
+  "unique_change": "Challenger package is IsolatedFileAgent Guru main.py plus sidecar actions.json. Root production main.py stays shop-router-0909. Incumbent 56146840 stays in latest-two. Kick 56120209 only.",
+  "not_changed": [
+    "root main.py",
+    "root actions.json",
+    "root LICENSE.txt",
+    "opening wheat",
+    "incumbent 56146840"
+  ],
+  "control": {
+    "path": "main.py",
+    "loader": "tools.isolated_file_agent.IsolatedFileAgent",
+    "identity": "production shop-router-0909 plus sidecar actions.json",
+    "g0_pass_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9"
+  },
+  "candidate": {
+    "path": ".research/open_source/extracted_agents/oss-guru-economic-policy/main.py",
+    "loader": "tools.isolated_file_agent.IsolatedFileAgent",
+    "source_sha256": "02b1fee4b0e48027d4d3baeeb99518346f4fc5a14724cdb202d09a3425b15a79",
+    "actions_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+    "g0_pass_digest": "e5528af1aaa601fb94decf7b66ec0f5b286c49bb1a98e01a442627fa07d03043",
+    "g0_reward": 195744.0,
+    "license_status": "UNVERIFIED",
+    "license_review": "operator waived as a process gate; not a PASS_FOR_ISOLATED_COPY claim"
+  },
+  "opponents": {
+    "production_0909": {
+      "id": "production-0909",
+      "path": "main.py",
+      "gate": "seed_score > 0.5"
+    },
+    "tschinkel": {
+      "id": "tschinkel-router",
+      "path": "tests/fixtures/submissions/tschinkel/main.py",
+      "gate": "seed_score >= 0.5"
+    }
+  },
+  "splits": {
+    "identity_probe": {
+      "seed": 0,
+      "opponent": "pass",
+      "not_an_allocation": true,
+      "source": "examiner-arena identity; re-check file hashes only"
+    },
+    "smoke": {
+      "lo": 4840,
+      "hi": 4843
+    },
+    "do_not_reuse_after_start": "4840-4843",
+    "prior_examiner_survey_not_reused": "4832-4839",
+    "unread_wilson": {
+      "lo": 4612,
+      "hi": 4803,
+      "sealed": true
+    },
+    "idle_no_promote": {
+      "lo": 4816,
+      "hi": 4823
+    }
+  },
+  "metrics": [
+    "per-game cash W/D/L of Guru (win iff Guru reward > opponent; draw iff equal; no margin threshold)",
+    "seed mean of those game values; n = seed count",
+    "point estimate, not Wilson STRICTLY_BETTER",
+    "author 72-game table is not a public BT prophecy"
+  ],
+  "gates": [
+    "extract hashes match pinned source_sha256 and actions_sha256",
+    "g0_pass_digest differs from production 0909",
+    "0 crash on completed smoke games",
+    "vs production 0909 seed_score > 0.5",
+    "vs tschinkel-router seed_score >= 0.5",
+    "isolated package via tools/package.py --from-dir; do not replace root main.py",
+    "submission_guard role=challenger allowed:true",
+    "license review is not a gate",
+    "EVAL-01 64+64+64 is not a gate",
+    "family-champion matrix is not a gate"
+  ],
+  "stop_conditions": [
+    "hash mismatch or missing extract -> STOP, no package",
+    "any crash -> STOP, no package",
+    "vs 0909 seed_score <= 0.5 -> STOP, no package",
+    "vs Tschinkel seed_score < 0.5 -> STOP, no package",
+    "root main.py must remain 0909"
+  ],
+  "upload": "operator occupies second slot; kick 56120209; keep incumbent 56146840; wait >=2h UTC after CLI date; no minute-scale rotation",
+  "budget": "4 seeds x 2 seats x 2 opponents = 16 IsolatedFileAgent games; JSONL checkpoint; no online search",
+  "next_card": "after live: optional family round-robin and Guru-minus-0909 ablation in parallel; CARD-0909-LIVESTOCK-RESTOCK stays PARKED unless ablation shows L->W"
+}

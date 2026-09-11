@@ -1,5 +1,19 @@
 # Kaggriculture Experiment History
 
+## 2026-09-11 CARD-GURU-ISOLATED-CHALLENGER
+
+- 假设：隔离 Guru（digest `e5528af1…`，不是 0909 马甲）在未见短烟测上仍赢生产 0909，且对 Tschinkel 不是明显更弱。许可证审查 / EVAL 64+64+64 / 家族冠军全矩阵不是上传门。
+- 实现：`exp/win/guru-isolated-challenger` from `origin/main` `52f63e0`。根 `main.py` 未改。`tools/guru_isolated_challenger.py`；`tools/package.py --from-dir`。
+- 结果：seeds `4840–4843` 16 局 0 crash。vs 0909 4–0；vs Tschinkel 4–0。包 `dist/sub-guru-isolated-challenger.tar.gz` canonical v3 `439f033b…`；`submission_guard` allowed challenger。latest-two at `2026-09-11T08:05:21Z`：`56146840` **2193.5**，`56120209` **1216.7**。
+- 决策：`DECIDED_ACCEPT`。已上传 `56161972`（`2026-09-11 08:29:35` UTC PENDING）。挤掉 `56120209`，保留 incumbent `56146840`。满 2h 最早 `2026-09-11T10:29:35Z`。`CARD-0909-LIVESTOCK-RESTOCK` 保持 `PARKED`。证据 `src/agent/experiments/results/guru_isolated_challenger/`。
+
+## 2026-09-11 CARD-0909-EXAMINER-ARENA
+
+- 假设：生产 0909 对独立家族代表加拆别名后的 Guru 给出考官顺序。
+- 实现：`exp/win/0909-examiner-arena`。本卡不在该分支续做。
+- 结果：survey `4832–4839` 96 局 0 crash。0909 vs Guru 0–8，中位差 −3750。Guru digest `e5528af1…` ≠ 0909 `f86af8b5…`。
+- 决策：`DECIDED_ACCEPT_DIAGNOSTIC`。证据留在 `exp/win/0909-examiner-arena`。
+
 ## 2026-09-10 CARD-OSS-0909-ISOLATED-ADOPT
 
 - 假设：隔离整包 `yhay81/shop-router-0909` 相对当时生产买 30 King，直接 H2H `STRICTLY_BETTER`；双方打 Tschinkel 非 `WORSE`；双方打 aurax7 `STRICTLY_BETTER`。

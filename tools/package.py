@@ -89,6 +89,25 @@ def build(dest, root=ROOT, legacy=False):
     return dest
 
 
+def build_from_dir(dest, directory):
+    """Package an IsolatedFileAgent directory without touching repo-root production.
+
+    Ships ``main.py`` plus ``actions.json`` / ``LICENSE.txt`` when those files
+    exist beside it. Used for a challenger copy that must not replace root
+    ``main.py``.
+    """
+    directory = os.path.abspath(directory)
+    main_py = os.path.join(directory, "main.py")
+    if not os.path.isfile(main_py):
+        raise FileNotFoundError("main.py missing in %s" % directory)
+    sidecars = []
+    for name in PRODUCTION_SIDECARS:
+        path = os.path.join(directory, name)
+        if os.path.isfile(path):
+            sidecars.append(path)
+    return build_file_agent(dest, main_py, sidecars=sidecars)
+
+
 def build_file_agent(dest, main_py, sidecars=None):
     """Build a file-agent archive with optional root sidecars.
 
@@ -353,7 +372,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-o", "--out", default=os.path.join(ROOT, "sub.tar.gz"))
     ap.add_argument("--legacy", action="store_true", help="package the retained Hungarian policy")
+    ap.add_argument("--from-dir", help="package IsolatedFileAgent dir instead of repo-root production")
     args = ap.parse_args()
+
+    if args.from_dir and args.legacy:
+        print("FAIL: --from-dir cannot be combined with --legacy")
+        return 1
 
     problems = verify_params() if args.legacy else []
     if problems:
@@ -362,7 +386,10 @@ def main():
             print("  -", p)
         return 1
 
-    build(args.out, legacy=args.legacy)
+    if args.from_dir:
+        build_from_dir(args.out, args.from_dir)
+    else:
+        build(args.out, legacy=args.legacy)
     info = inspect(args.out)
     print("archive : %s (%.1f KiB, %d members)"
           % (args.out, info["size"] / 1024.0, len(info["names"])))
