@@ -1,0 +1,110 @@
+{
+  "id": "OFFLINE-TAPE-FACTORY-001",
+  "card": "CARD-OFFLINE-TAPE-FACTORY",
+  "status": "DECIDED_ACCEPT_FOUNDATION",
+  "class": "FOUNDATION",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "branch": "exp/win/offline-tape-factory",
+  "base_main_commit": "52f63e0",
+  "problem_ids": ["TAPE-01", "POLICY-01", "EVAL-01"],
+  "generator": {
+    "name": "connected_schedule_factory",
+    "search_algorithm": "engine_rollout_beam_at_named_fork",
+    "search_authorized_on_this_card": false,
+    "search_objective": "own_terminal_cash_vs_recording_opponent",
+    "adoption_metric": "per_game_cash_wdl_seed_mean_wilson_n_seeds",
+    "adoption_threshold": null,
+    "diagnostic_only": ["idle_labor", "spoilage", "shed_peak", "execution_noop"]
+  },
+  "fork_events": {
+    "always_record": [
+      "F1_first_two_shops_step_144",
+      "F2_yarn_in_first_two",
+      "F3_final_plan_step_648",
+      "F4_later_shop_unlocks"
+    ],
+    "forbidden_knobs": [
+      "seed_identity",
+      "first_land_day",
+      "elbow_day",
+      "fill_49_plan0_worlds",
+      "assume_tape_never_buys_land4",
+      "opening_wheat",
+      "sku_lag"
+    ]
+  },
+  "hypothesis": "Recording production 0909 submitted actions after repairs, then replaying them with a stateless tape player on the same seed/seat/opponent, yields byte-equal per-step actions and equal terminal cash. Passing proves factory plumbing only.",
+  "unique_change": "Offline record/replay plumbing for 719-step submitted-action tapes. No root policy change.",
+  "not_changed": [
+    "root main.py",
+    "actions.json",
+    "production weed/sale/liquidate repairs",
+    "upload",
+    "Stage 1 beam search"
+  ],
+  "stage_0": {
+    "name": "record_and_replay",
+    "authorized": true,
+    "opponent": "pass",
+    "loader": "tools.isolated_file_agent.IsolatedFileAgent",
+    "source_agent": "root main.py plus actions.json via IsolatedFileAgent",
+    "identity": {
+      "seed": 0,
+      "opponent": "pass",
+      "not_an_allocation": true,
+      "expected_reward": 195736.0,
+      "expected_behavior_fingerprint": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9"
+    },
+    "replay_block": {
+      "lo": 4964,
+      "hi": 4971,
+      "seats": [0, 1],
+      "passes": ["record", "replay"],
+      "n_episodes": 32
+    },
+    "oracle": [
+      "per_step_submitted_action_json_equal",
+      "terminal_cash_equal",
+      "DONE/DONE",
+      "zero_crash",
+      "zero_illegal",
+      "plan_0_not_unknown"
+    ],
+    "wall_clock": {
+      "sec_per_game_source": "CARD-OSS-0909-ISOLATED-ADOPT ~1920 games / ~3 h => ~5.6 s/game",
+      "n_games": 32,
+      "single_process_seconds_nominal": 179,
+      "buffer_multiple": 2,
+      "limit_minutes": 10,
+      "workers_start": 1,
+      "spawn": "Windows spawn",
+      "checkpoint": "JSONL per episode plus heartbeat"
+    }
+  },
+  "stage_1": {
+    "name": "engine_rollout_beam_at_named_fork",
+    "authorized": false,
+    "requires": "Stage 0 DECIDED_ACCEPT_FOUNDATION plus a new branch from then-current origin/main plus a preregistered finite option list",
+    "keep_production_continuation": true
+  },
+  "skipped_seed_ranges": {
+    "4604-4963": "operator-local unpublished OSS/lineage work; do not reuse on this card; do not write to do_not_reuse until a seed scan",
+    "4612-4803": "unread Wilson reservation; not consumed by this card"
+  },
+  "stop": [
+    "action mismatch",
+    "cash mismatch",
+    "crash or illegal",
+    "identity fingerprint drift",
+    "stage_1 implementation",
+    "root package change",
+    "upload"
+  ],
+  "deliverables": [
+    "src/agent/experiments/prereg/offline_tape_factory.json",
+    "src/agent/experiments/results/offline_tape_factory/",
+    "tools/tape_factory.py once Stage 0 is implemented",
+    "tests/t0_contract/test_tape_factory_record_replay.py once Stage 0 is implemented"
+  ]
+}

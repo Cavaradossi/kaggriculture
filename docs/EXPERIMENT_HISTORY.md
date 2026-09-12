@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-09-12 CARD-OFFLINE-TAPE-FACTORY
+
+- 假设：生产 0909 的 submitted 动作可录成 719 步磁带，无状态回放后逐步 action 与终局现金相等。过门只证明工厂管道。
+- 实现：`exp/win/offline-tape-factory`；`tools/tape_factory.py` 经 `IsolatedFileAgent` 加载根 0909，不 import `main`；T0 `tests/t0_contract/test_tape_factory_record_replay.py`。
+- 结果：身份 seed 0 vs PASS digest `f86af8b5…`、奖励 195736.0。Stage 0 `4964–4971` 双座位 vs PASS 16/16 相等，墙钟 91.841 s。16 局均为 in-support plan 0；含纱路径由身份探针覆盖。根包未改。
+- 决策：`DECIDED_ACCEPT_FOUNDATION`。`STOP_AND_REPORT`，没有 `PLAN_READY`。不搜盘、不改根包、不上传。证据 `src/agent/experiments/results/offline_tape_factory/`。
+
 ## 2026-09-10 CARD-OSS-0909-ISOLATED-ADOPT
 
 - 假设：隔离整包 `yhay81/shop-router-0909` 相对当时生产买 30 King，直接 H2H `STRICTLY_BETTER`；双方打 Tschinkel 非 `WORSE`；双方打 aurax7 `STRICTLY_BETTER`。

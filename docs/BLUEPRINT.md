@@ -199,6 +199,7 @@ tools/                       # 均不随包发布
   smoke720.py                # 720 回合冒烟
   run_episode.py             # 对手矩阵基准（pass/random/starter/自定义 + --seed）
   tape_ood.py                # 磁带 OOD 分层：执行 no-op / 实际商店 / 考官标签；不改生产
+  tape_factory.py            # 离线录回放；IsolatedFileAgent 加载 0909；Stage 0 已过门；禁止 Stage 1 beam
   print_build_id.py          # 线下 BUILD_ID（取 Git SHA，供 SUBMISSIONS.md 记账）
 tests/
   t0_contract/ t1_capability/ t2_ledger/ t3_consumption/
@@ -208,6 +209,8 @@ tests/
 replay_catalog/
   opponent_shelf.json        # IsolatedFileAgent 对手台；追加不改写 identity 字段
 ```
+
+`CARD-OFFLINE-TAPE-FACTORY` Stage 0 入口是 `tools/tape_factory.py`。只许离线运行，经 `IsolatedFileAgent` 加载生产 0909，禁止被根 `main.py` import。Stage 0 录回放已过门；本分支禁止执行 Stage 1 beam。
 
 **登记与磁盘的一致性**（避免"文档写了=已存在"的误读）：
 
@@ -443,6 +446,7 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
 | 离线 ML | contract-only | 已定义数据、训练、导出与晋级契约；尚无模型因该契约自动获得 production 授权 |
 | 对手台 | ready | `replay_catalog/opponent_shelf.json` v1；git 四条 G0 互异；canonical OSS 本机 `research_untracked`；不授权 consumer 或上传 |
+| 磁带工厂 | Stage 0 ready | `tools/tape_factory.py` 录回放 16/16 过门；证据 `src/agent/experiments/results/offline_tape_factory/`；不授权搜盘、改根包或上传 |
 | 研究治理 | ready | 当前问题、假设、实验协议见 `RESEARCH.md`；历史明细见 `EXPERIMENT_HISTORY.md` |
 
 提交前执行 `SUBMIT_CHECKLIST.md` 与 `TESTING.md` 的完整契约。旧 P0 清单、E5 option 施工过程、回放复盘和 P0–P11 搜索记录已原样迁入 `EXPERIMENT_HISTORY.md §15–§16`。

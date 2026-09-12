@@ -1,0 +1,45 @@
+{
+  "card": "CARD-OFFLINE-TAPE-FACTORY",
+  "class": "FOUNDATION",
+  "status": "DECIDED_ACCEPT_FOUNDATION",
+  "submission_capable": false,
+  "stage_0": "record_and_replay",
+  "stage_1_ran": false,
+  "root_main_py_changed": false,
+  "upload": false,
+  "captured_at": "2026-09-12T11:47:35Z",
+  "source": "python tools/tape_factory.py stage0",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "identity": {
+    "ok": true,
+    "digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+    "expected_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+    "reward": 195736.0,
+    "expected_reward": 195736.0,
+    "status": [
+      "DONE",
+      "DONE"
+    ],
+    "n_actions": 719,
+    "route": {
+      "pair": [
+        "SMOOTHIE_SHOP",
+        "YARN_STORE"
+      ],
+      "plan_id": 8,
+      "route_kind": "named_yarn",
+      "in_support": true,
+      "shop_key_ood": false,
+      "yarn_in_first_two": true
+    },
+    "crash": null
+  },
+  "n_record_replay": 16,
+  "n_expected": 16,
+  "n_ok": 16,
+  "mismatches": [],
+  "wall_clock_seconds": 91.841,
+  "limit_minutes": 10,
+  "seeds": "4964-4971",
+  "next": "STOP_AND_REPORT"
+}

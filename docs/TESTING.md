@@ -109,6 +109,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 |---|---|---|---|
 | `TAPE-OOD-001` | 64 个前两家有序对；未知店名；NORTH 未位移 | 15 含纱点名、49 为 in-support plan 0；未知店名才是 shop-key OOD；位移失败记 execution_noop。plan 0 不得标 unknown。 | 【证据: implemented `tests/t0_contract/test_tape_ood_strata.py` + `tools/tape_ood.py`。生产 `SHOP_PLANS.get(..., 0)` 不变】 |
 | `TAPE-OOD-002` | 生产 0909 vs PASS，截到步 150 | 记录实际 `unlocked_shops`，不是 seed 身份；vs-PASS 标 `builtin_not_eval01`。 | 【证据: implemented `tests/t0_contract/test_tape_ood_probe.py`】 |
+| `TAPE-FACTORY-001` | 生产 0909 submitted 动作录成 719 步磁带后无状态回放 | 同 seed/seat/对手逐步 action JSON 相等、终局现金相等、DONE/DONE、0 crash；plan 0 不得标 unknown。seed 0 vs PASS 奖励 195736.0。 | 【证据: implemented `tests/t0_contract/test_tape_factory_record_replay.py` + `test_offline_tape_factory_prereg.py`；Stage 0 `python tools/tape_factory.py stage0` → `src/agent/experiments/results/offline_tape_factory/decision.json`（16/16，墙钟 91.841 s，`captured_at` 2026-09-12T11:47:35Z）】 |
 | `ACT-001` | 标准 `farmer/hands/market` 三键 | 合法并保持语义。 | 【证据: implemented `tests/t0_contract/test_schema.py::test_act001_standard_three_key_action_is_preserved`】 |
 | `ACT-002` | action 为 `None`、字符串、列表、空对象 | safety 输出默认合法 PASS；不抛异常。 | 【证据: source:kaggriculture.py:891（非 dict→`{}`→PASS）+ implemented `tests/t0_contract/test_schema.py::test_act002_non_dict_or_empty_action_becomes_schema_pass`】 |
 | `ACT-003` | 缺 farmer/hands/market 中任一键或全部缺失 | 缺失项使用安全默认值。 | 【证据: source:kaggriculture.py:892-893（缺键→`["PASS"]`/`[]`）+ implemented `tests/t0_contract/test_schema.py::test_act003_missing_top_level_keys_use_safe_defaults`】 |

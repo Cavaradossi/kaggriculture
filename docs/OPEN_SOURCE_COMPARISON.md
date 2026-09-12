@@ -95,7 +95,7 @@ seed 0 vs PASS 上 G0 与 Tschinkel 相同的货架行（`oss-farming-score` / `
 
 ## 下一步研究接口
 
-当前主方向是自研离线动作表（`CARD-OFFLINE-TAPE-FACTORY`，`DRAFT`），不是再给 Hungarian 加日级 intent。公开 notebook 共用 13 盘库，但同盘库不是同策略：有的只有查表加修补，有的在热路径上另开经济 overlay 或终局搜索。没有找到能重建整季盘库的完整搜索流程。下文热门本是假设来源，不授权拷贝或上传。
+当前主方向是自研离线动作表。`CARD-OFFLINE-TAPE-FACTORY` Stage 0 已 `DECIDED_ACCEPT_FOUNDATION`（录回放管道），不是再给 Hungarian 加日级 intent。公开 notebook 共用 13 盘库，但同盘库不是同策略：有的只有查表加修补，有的在热路径上另开经济 overlay 或终局搜索。没有找到能重建整季盘库的完整搜索流程。下文热门本是假设来源，不授权拷贝或上传。Stage 0 过门不授权把公开盘当训练集，也不授权 Stage 1 beam。
 
 ### 2026-09-09 公开 notebook 快照指针
 
@@ -216,5 +216,5 @@ G0 与 Tschinkel 相同的行不得当独立族外对照。
 
 **引擎：同种子不保证同商店。** pin `kaggle-environments==1.32.7` 的 `_end_of_day` 先对两边空地 `_spawn_weeds`（每个 `None` 格消耗一次 `rng.random()`），再用**同一随机流**抽商店。策略改变空地数量，可能改变后续商店。配对种子仍有价值，分析必须记录实际 `town.unlocked_shops`，不能默认两名选手经历同一商店世界。Field Worlds「商店与谁参赛无关」不成立。
 
-自研方向因此具体化为：从明确的失败机制出发，离线生成自己的经济计划和可执行日程（资金、库存、单位位置、雇工、未完成任务都要接得上），再用独立对手检验新增胜利。现金、空闲劳动、损耗用于诊断；是否采用仍由真实逐局 W/D/L 决定。新增路线应回答「哪类公开条件下现有经济安排反复造成可挽回的失败」，而不是把 49 个默认世界都补成新表。磁带 OOD 分层在 `tools/tape_ood.py`：执行错位、实际商店世界、考官标签分开记；plan 0 不是 unknown；族谱不做覆盖率。`CARD-OFFLINE-TAPE-FACTORY` 仍为 `DRAFT`。开源磁带仍不得当训练集。
+自研方向因此具体化为：从明确的失败机制出发，离线生成自己的经济计划和可执行日程（资金、库存、单位位置、雇工、未完成任务都要接得上），再用独立对手检验新增胜利。现金、空闲劳动、损耗用于诊断；是否采用仍由真实逐局 W/D/L 决定。新增路线应回答「哪类公开条件下现有经济安排反复造成可挽回的失败」，而不是把 49 个默认世界都补成新表。磁带 OOD 分层在 `tools/tape_ood.py`：执行错位、实际商店世界、考官标签分开记；plan 0 不是 unknown；族谱不做覆盖率。`CARD-OFFLINE-TAPE-FACTORY` Stage 0 为 `DECIDED_ACCEPT_FOUNDATION`（录回放）；Stage 1 beam 未授权。开源磁带仍不得当训练集。
 
