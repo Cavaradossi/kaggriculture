@@ -64,9 +64,9 @@ paired winrate、scripted opponent matrix 和 replay diagnostic 的
 的阻塞门，但在对应发布或晋级清单中仍必须显式运行。分层是隔离成本，不是删除安全断言；
 T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速覆盖。
 
-后续 `PRODUCTION_CANDIDATE` 从 `replay_catalog/opponent_shelf.json` 扫描对手，而不是硬编码路径。本机存在 gitignored 提取物时扫描包含 `research_untracked`；CI 缺这些路径不得红灯。两文件互打两侧都是 `tools/isolated_file_agent.py` 的 IsolatedFileAgent。`tools/winrate_gate.py --mode file` 不再 import 根 King；builtin/pool/matrix 才懒加载。公开 replay / 开局买麦分组只是诊断标签。身份指纹是 seed 0 vs PASS 的 `g0_pass_digest`，默认 pytest 不跑 720 步开源指纹。
+后续 `PRODUCTION_CANDIDATE` 从 `replay_catalog/opponent_shelf.json` 扫描对手，而不是硬编码路径。本机存在 gitignored 提取物时扫描包含 `research_untracked`；CI 缺这些路径不得红灯。两文件互打两侧都是 `tools/isolated_file_agent.py` 的 IsolatedFileAgent。`tools/winrate_gate.py --mode file` 不再 import 根 King；builtin/pool/matrix 才懒加载。公开 replay / 开局买麦分组只是诊断标签。身份指纹是 seed 0 vs PASS 的 `g0_pass_digest`，默认 pytest 不跑 720 步开源指纹。OSS 血缘边由 `tools/oss_lineage.py` 的 T0 契约检查；过夜互打是 `tools/oss_arena.py`，默认 pytest 不跑。扫描器 `tools/oss_kernel_scan.py` 不得开局。
 
-配对门禁（2026-09-10 起）：`seed_cluster_summary` 对每一局先比现金，同一 seed 取逐局 1/0.5/0 的均值；Wilson n = seed 数。`margin_sum` 不决定 `paired_score`。历史 `STRICTLY_BETTER` JSON 仍按当时口径阅读，本修复不授权否定旧实验。King 家族变体的上传前门是 `tools/out_of_family_panel.py`：候选与生产对照各打同一套族外货架行，再按 seed 比较配对得分。该工具的配对平局表示「候选与对照在该 seed 上对对手的得分相同」，不是两局现金打平。无 margin 阈值。生产 King 对货架摸底用 `tools/king_shelf_arena.py`：绝对 W/D/L，不跟另一份 King 配对，不授权上传。隔离采用 0909 用 `tools/oss_0909_isolated_adopt.py`：直接 H2H 加 Tschinkel 非 WORSE 与 aurax7 STRICTLY_BETTER；train/validation/holdout 均已过门后，默认 package 为根 `main.py` + `actions.json` + `LICENSE.txt`。
+配对门禁（2026-09-10 起）：`seed_cluster_summary` 对每一局先比现金，同一 seed 取逐局 1/0.5/0 的均值；Wilson n = seed 数。`margin_sum` 不决定 `paired_score`。历史 `STRICTLY_BETTER` JSON 仍按当时口径阅读，本修复不授权否定旧实验。King 家族变体的上传前门是 `tools/out_of_family_panel.py`。生产 King 对货架摸底用 `tools/king_shelf_arena.py`，不授权上传。**默认生产配对门是 8/8/8 seed 对冻结对照 H2H，墙钟目标 ≤ 20 分钟**；0909 的 64+64+64 多对手矩阵是那张卡的过夜预算，不是常设。隔离拷贝公开 agent 只做身份指纹、包 smoke 和 `submission_guard`。
 
 ## 2. 记录格式与状态
 

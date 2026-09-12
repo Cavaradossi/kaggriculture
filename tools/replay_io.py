@@ -87,11 +87,20 @@ def find_episode_file(root, episode_id):
     return matches[0]
 
 
+def _team_match_set(team):
+    from tools.operator_identity import is_our_team_name, team_name_aliases
+
+    if is_our_team_name(team):
+        return set(team_name_aliases())
+    return {team}
+
+
 def team_seat(replay, team):
     names = replay.get("info", {}).get("TeamNames", [])
     if not isinstance(names, list):
         raise ReplayError(f"invalid TeamNames: {names!r}")
-    matches = [index for index, name in enumerate(names) if name == team]
+    wanted = _team_match_set(team)
+    matches = [index for index, name in enumerate(names) if name in wanted]
     if len(matches) != 1:
         raise ReplayError(f"team {team!r} must match exactly one seat; names={names!r}")
     return matches[0]
@@ -101,7 +110,8 @@ def team_seats(replay, team):
     names = replay.get("info", {}).get("TeamNames", [])
     if not isinstance(names, list):
         raise ReplayError(f"invalid TeamNames: {names!r}")
-    matches = [index for index, name in enumerate(names) if name == team]
+    wanted = _team_match_set(team)
+    matches = [index for index, name in enumerate(names) if name in wanted]
     if not matches:
         raise ReplayError(f"team {team!r} not found; names={names!r}")
     return matches

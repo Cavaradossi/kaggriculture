@@ -1,0 +1,18 @@
+{
+  "kind": "oss_latest_two_loss_audit_decision",
+  "captured_at": "2026-09-12T08:32:11.463778+00:00",
+  "card": "CARD-OSS-LATEST-TWO-LOSS-AUDIT",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+  "decision": "hold-latest-two",
+  "named_interface": null,
+  "tape_factory": false,
+  "wrap_interface_card": "not_opened",
+  "eval01": "not_run",
+  "reason": "The only unknown crater (Crop Dusta 108086932) raced land-3 on day 8 in a BAKERY/BAKERY plan-0 world. Sale counts after step 288 match other 2700 losses; PLACE-animal after 288 is 0. Same-tape losses are close or late-game. That is not a one-function sale/order/inventory patch and is one shop-world, not a repeated skeleton failure.",
+  "next": "STOP_AND_REPORT",
+  "evidence": [
+    "src/agent/experiments/results/oss_latest_two_loss_audit/public_losses.json",
+    "src/agent/experiments/results/oss_latest_two_loss_audit/breakpoint_catalog.json",
+    "src/agent/experiments/results/oss_latest_two_loss_audit/live_slots_snapshot.json"
+  ]
+}

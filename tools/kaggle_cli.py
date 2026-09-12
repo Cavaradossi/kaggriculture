@@ -1,9 +1,4 @@
-"""Windows-safe Kaggle CLI invocation.
-
-Python on Windows reads the WinINET proxy even when HTTP_PROXY is unset.
-A stale local proxy (commonly 127.0.0.1:7897) resets TLS to api.kaggle.com.
-Child processes inherit that unless NO_PROXY=* is set.
-"""
+"""Kaggle CLI invocation. Inherit the operator proxy; do not set NO_PROXY."""
 from __future__ import annotations
 
 import os
@@ -29,10 +24,7 @@ def kaggle_executable():
 
 
 def kaggle_env(base=None):
-    env = os.environ.copy() if base is None else dict(base)
-    env["NO_PROXY"] = "*"
-    env["no_proxy"] = "*"
-    return env
+    return os.environ.copy() if base is None else dict(base)
 
 
 def run_kaggle(*args, timeout=120, check=True):

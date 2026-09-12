@@ -1,0 +1,12 @@
+---
+description: Default EVAL-01 paired gates must finish in minutes, not hours
+alwaysApply: true
+---
+
+# EVAL-01 budget
+
+Default production paired gate is **8/8/8 unseen seeds**, dual seat, **H2H vs frozen control**, wall clock **≤ 20 minutes**. Stop after a failed train split.
+
+Do not default to 64 seeds, extra field opponents, or ~1920-game overnight matrices. Those need `budget_class=overnight` on the card, with game count and wall clock written up front.
+
+Isolated public-agent copies skip this gate entirely (fingerprint, package smoke, `submission_guard` only).

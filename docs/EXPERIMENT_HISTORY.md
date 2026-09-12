@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-09-12 CARD-OSS-LATEST-TWO-LOSS-AUDIT
+
+- 假设：Two Coins `56176853` 与 Herd-Safe 2700 `56178485` 的公开败局可按对手和现金缺口聚类。开环回放不能证明补丁。
+- 实现：`exp/win/oss-lineage-arena`；同步 catalog；`tools/oss_loss_breakpoint_catalog.py` 读焦点回放。不改根 `main.py`。
+- 结果：公开窗 `2026-09-12T07:31:25Z` 2700 **37W/3D/12L** n=52，Two Coins **43W/13D/23L** n=79。断点目录 `2026-09-12T08:32:11Z`：8 场焦点里 7 场对手土地节奏像 13 盘；唯一未知铁坑是 Crop Dusta `108086932`（第 8 天买第三块地，`BAKERY`/`BAKERY`）。第 288 步后 PLACE 牲口次数为 0。King-damon 第 18 天买满四象限。
+- 决策：`DECIDED_ACCEPT_DIAGNOSTIC`。维持 latest-two。不开命名接口 EVAL-01。工厂仍 `DRAFT`。证据 `src/agent/experiments/results/oss_latest_two_loss_audit/`。
+
 ## 2026-09-10 CARD-OSS-0909-ISOLATED-ADOPT
 
 - 假设：隔离整包 `yhay81/shop-router-0909` 相对当时生产买 30 King，直接 H2H `STRICTLY_BETTER`；双方打 Tschinkel 非 `WORSE`；双方打 aurax7 `STRICTLY_BETTER`。

@@ -1,0 +1,67 @@
+{
+  "id": "OSS-TWO-COINS-ISOLATED-ADOPT-001",
+  "card": "CARD-OSS-TWO-COINS-ISOLATED-ADOPT",
+  "status": "RUNNING",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "internal gates then isolated package; do not replace git root main.py",
+  "branch": "exp/win/oss-lineage-arena",
+  "problem_ids": ["EVAL-01"],
+  "hypothesis": "An IsolatedFileAgent copy of dmitriigluzdov two-coins (sale_horizon=2 repair wrap of the 13-tape chassis) is STRICTLY_BETTER than production shop-router-0909 in direct H2H, is not WORSE than 0909 when both play tschinkel-router, and is STRICTLY_BETTER than 0909 when both play oss-aurax7-reactive-router.",
+  "unique_change": "Isolated whole-package two-coins file agent (main.py, policy.py, router.py, settings.json, actions.json). No git root replacement. No 0911. No license review.",
+  "not_changed": [
+    "root main.py",
+    "opening wheat",
+    "cross-family routing"
+  ],
+  "control": {
+    "agent_id": "oss-shop-router-0909",
+    "path": "tests/fixtures/opponents/oss-shop-router-0909/main.py",
+    "loader": "tools.isolated_file_agent.IsolatedFileAgent"
+  },
+  "candidate": {
+    "agent_id": "oss-two-coins-lb-2650",
+    "path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py",
+    "expected_g0_pass_digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c"
+  },
+  "gates": {
+    "h2h_vs_control": {
+      "kind": "direct_h2h",
+      "required": "STRICTLY_BETTER"
+    },
+    "field_tschinkel": {
+      "opponent_id": "tschinkel-router",
+      "required": "not_WORSE"
+    },
+    "field_aurax7": {
+      "opponent_id": "oss-aurax7-reactive-router",
+      "required": "not_WORSE"
+    }
+  },
+  "splits": {
+    "identity_probe": {
+      "seed": 0,
+      "opponent": "pass",
+      "not_an_allocation": true
+    },
+    "train": {"lo": 4892, "hi": 4907},
+    "validation": {"lo": 4908, "hi": 4923, "unread_until_train_pass": true},
+    "holdout": {"lo": 4924, "hi": 4939, "sealed": true},
+    "do_not_reuse_after_lock": "4892-4939"
+  },
+  "metrics": [
+    "per-game cash W/D/L then mean by seed",
+    "H2H uses candidate cash versus control cash",
+    "field gates use paired_cluster_value versus control on the same opponent",
+    "Wilson n = seed count",
+    "gate_policy=winrate_primary"
+  ],
+  "stop_conditions": [
+    "identity digest equals production 0909 f86af8b5: BLOCKED, not a challenger",
+    "any split fails a required gate: DECIDED_REJECT, do not upload",
+    "holdout pass: isolated package upload only; git root stays 0909"
+  ],
+  "upload": "operator_after_holdout_isolated_package",
+  "budget": "16 seeds x 2 seats x (1 H2H + 2 roles x 2 field opponents) = 160 games per split; 16 workers; JSONL checkpoint; no online search; no license review",
+  "latest_two_warning": "live latest-two is Guru 56161972 plus 0909 56146840; this challenger kicks 0909"
+}

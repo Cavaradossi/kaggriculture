@@ -6,6 +6,8 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
+| 2026-09-12 | `56178485` | `ART-OSS-HERD-SAFE-2700-ISOLATED` | challenger | 未打 `sub/` tag；工作区 dirty；包 `dist/sub-herd-safe-2700-isolated-56178485.tar.gz` | 隔离 Herd-Safe 2700（`sale_horizon=3`）；canonical v3 `b98b6402…`；fingerprint `294837d1…`。**未改** git 根 `main.py`。 | CLI `captured_at` **2026-09-12T08:32:52Z** COMPLETE **2441.6**（动态）。catalog `07:31:25Z` 公开 **37W/3D/12L** n=52。禁止分钟轮换。 | `WAITING` / 败局审计已决，维持槽位 |
+| 2026-09-12 | `56176853` | `ART-OSS-TWO-COINS-ISOLATED` | challenger | 未打 `sub/` tag；工作区 dirty；包 `dist/sub-two-coins-isolated-56176853.tar.gz` | 隔离 two-coins（`sale_horizon=2`）；canonical v3 `f5a5b6ea…`；fingerprint `1c5e277a…`。**未改** git 根 `main.py`。 | CLI `captured_at` **2026-09-12T08:32:52Z** COMPLETE **2391.3**（动态）。catalog `07:31:25Z` 公开 **43W/13D/23L** n=79。禁止分钟轮换。 | `WAITING` / 败局审计已决，维持槽位 |
 | 2026-09-10 | `56146840` | `ART-OSS-0909-ISOLATED` | challenger | `sub/2026-09-10-oss-0909-isolated-56146840`；源 `add829c` | 隔离 shop-router-0909 整包（`main.py` + `actions.json` + Apache `LICENSE.txt`）；canonical v3 `f63d529e…`；fingerprint `f86af8b5…` | 上传 `2026-09-10 15:07:24` UTC，CLI PENDING。人授权挤掉 King restore `56114315`。latest-two `{56146840, 56120209}`。额度 `numToday=1` `numAllowedNow=4` `numTotal=40`。满 2h 最早 **17:07:24Z**（北京 09-11 01:07）。禁止分钟轮换。 | `WAITING` / 未满 2h |
 | 2026-09-09 | `56120209` | `ART-KING-OPENING-WHEAT-BUY16-HOLD0` | challenger | `sub/2026-09-09-king-opening-wheat-buy16-hold0-56120209` | King 家族开局买 16 / 留 0；夹具 `tests/fixtures/opponents/buy16-hold0` | CLI `captured_at` **2026-09-10T15:07:28Z** publicScore **1250.5**（仍在 latest-two，与 `56146840` 配对）。不是源码买 30 对照。 | `PARTIAL_REVIEW` / 缺 catalog |
 | 2026-09-09 | `56114315` | `ART-PUBLIC-KING-V4E-RC4` | incumbent restore | 未为本 ID 单打 `sub/` tag；与 `56079669` 同 canonical v3 `149971cf…` | King restore | CLI `captured_at` **2026-09-10T15:07:28Z** publicScore **1867.0**（已被 `56146840` 挤出 latest-two）。 | `RESTORE_ONLY` / `PARTIAL_REVIEW` |
@@ -63,6 +65,24 @@ Artifact ID / submission IDs / source commit
 策略相同但重新打包的 restore 共用 Artifact ID，并在上传台账保留各自 gzip hash。只有归档字节相同才标 `exact resubmit`。
 
 ## 3. Artifact 复盘
+
+### ART-OSS-HERD-SAFE-2700-ISOLATED
+
+- **Submissions/source**：`56178485`；包 `dist/sub-herd-safe-2700-isolated-56178485.tar.gz`。无 `sub/` tag。
+- **唯一策略变化**：隔离提交 Herd-Safe 2700（`sale_horizon=3`）。git 根 `main.py` 仍是 0909。
+- **本地证据**：seed 0 vs PASS digest `294837d1…` / 奖励 195776，与 Two Coins `1c5e277a…` 和 0909 `f86af8b5…` 都不同。包 smoke OK。`submission_guard` `allowed: true new challenger`。卖窗 H2H 相对冻结 Two Coins 三门 8–0（`CARD-OSS-SALE-WINDOW-H2H`），那是诊断不是本拷贝的门。
+- **线上证据与观察窗口**：上传 `2026-09-12 04:29:45` UTC（北京 12:29）。CLI `captured_at` **2026-09-12T08:32:52Z** COMPLETE publicScore **2441.6**（同日 `07:18:47Z` 曾 **2446.0**）。满 2h 最早 `2026-09-12T06:29:45Z`。COMPLETE 不是评分收敛。
+- **已知风险或反证**：人授权挤掉 Guru `56161972`。latest-two 为 Two Coins `56176853` + 2700。开环败局审计 `DECIDED_ACCEPT_DIAGNOSTIC`：Crop Dusta 是未知快扩，其余焦点败局多为同磁带惜败。不是立即替换 Two Coins 的理由。不得与 Two Coins 合并成「2700 严格优于 2」的线上因果。
+- **结论与适用边界**：`WAITING`。隔离拷贝，不是根生产晋级。维持 latest-two。
+
+### ART-OSS-TWO-COINS-ISOLATED
+
+- **Submissions/source**：`56176853`；包 `dist/sub-two-coins-isolated-56176853.tar.gz`；工作区 `52f63e0` dirty。无 `sub/` tag。
+- **唯一策略变化**：隔离提交 `dmitriigluzdov` two-coins（`sale_horizon=2` 的 13 盘 repair wrap）。git 根 `main.py` 仍是 0909。
+- **本地证据**：相对生产 0909 的 H2H，seeds `4892–4939` 三块各 16 seed 双座位全胜（每块 16–0，Wilson `[0.806, 1.000]`），0 crash。fingerprint `1c5e277a…` 与 0909 `f86af8b5…` 不同。`submission_guard` `allowed: true`。对 Tschinkel / aurax7 的场上配对是双方都赢对手，判 `INCONCLUSIVE` / `not_WORSE`，不是训练。
+- **线上证据与观察窗口**：上传 `2026-09-12 02:45:55` UTC（北京 10:45）。CLI `captured_at` **2026-09-12T08:32:52Z** COMPLETE publicScore **2391.3**（同日 `07:18:47Z` 曾 **2379.6**）。满 2h 最早 `2026-09-12T04:45:55Z`。
+- **已知风险或反证**：人授权挤掉 0909 `56146840`。Guru `56161972` 已被 2700 `56178485` 挤出 latest-two。本地打赢 0909 不是线上分数证明。开环败局审计后仍保留为独立线上样本，不因 2700 暂时更高分而轮换。
+- **结论与适用边界**：`WAITING`。维持 latest-two。
 
 ### ART-OSS-0909-ISOLATED
 

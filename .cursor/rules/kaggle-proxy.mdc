@@ -1,0 +1,12 @@
+---
+description: Never bypass the operator proxy when calling Kaggle or the network
+alwaysApply: true
+---
+
+# Proxy
+
+`tools/kaggle_cli.py` and every other network subprocess **inherit** the operator proxy.
+
+Forbidden: `NO_PROXY=*`, `no_proxy=*`, deleting `HTTP_PROXY` / `HTTPS_PROXY` / `http_proxy` / `https_proxy`, or rewriting `kaggle_env` to strip the proxy because a past TLS reset looked like a stale proxy.
+
+If Kaggle hangs, do not "fix" it with `NO_PROXY`. Use the existing proxy.

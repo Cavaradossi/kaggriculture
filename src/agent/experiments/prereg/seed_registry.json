@@ -22,7 +22,12 @@
     "260906000-260906095",
     "4206-4397",
     "4400-4411",
-    "4412-4603"
+    "4412-4603",
+    "4604-4867",
+    "4868-4883",
+    "4884-4891",
+    "4892-4939",
+    "4940-4963"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -340,6 +345,67 @@
         "sealed": true
       },
       "status": "DECIDED_ACCEPT"
+    },
+    "guru_sku_lag12": {
+      "card": "CARD-GURU-SKU-LAG12",
+      "clone_screen": {
+        "lo": 4852,
+        "hi": 4859
+      },
+      "examiner": {
+        "lo": 4860,
+        "hi": 4867
+      },
+      "status": "DECIDED_REJECT",
+      "note": "Sibling branch exp/win/guru-sku-lag12. Clone screen 4852-4859 consumed. Examiner 4860-4867 unread; still do not reuse. Sibling occupied 4604-4851. Wilson 4612-4803 unread."
+    },
+    "oss_lineage_arena": {
+      "card": "CARD-OSS-LINEAGE-ARENA",
+      "wrap_round_robin": {
+        "lo": 4868,
+        "hi": 4883
+      },
+      "cross_board": {
+        "lo": 4884,
+        "hi": 4891
+      },
+      "status": "RUNNING",
+      "note": "Identity uses seed 0 vs PASS only. Do not reuse 4868-4891 after overnight start. Do not reuse 3982-4867."
+    },
+    "oss_two_coins_isolated_adopt": {
+      "card": "CARD-OSS-TWO-COINS-ISOLATED-ADOPT",
+      "train": {
+        "lo": 4892,
+        "hi": 4907
+      },
+      "validation": {
+        "lo": 4908,
+        "hi": 4923
+      },
+      "holdout": {
+        "lo": 4924,
+        "hi": 4939
+      },
+      "status": "RUNNING"
+    },
+    "reservation_status": "CARD-OSS-TWO-COINS-ISOLATED-ADOPT reserved 4892-4939. CARD-OSS-SALE-WINDOW-H2H reserved 4940-4963; train 4940-4947 first.",
+    "oss_sale_window_h2h": {
+      "card": "CARD-OSS-SALE-WINDOW-H2H",
+      "train": {
+        "lo": 4940,
+        "hi": 4947
+      },
+      "validation": {
+        "lo": 4948,
+        "hi": 4955,
+        "unread_until_train_pass": true
+      },
+      "holdout": {
+        "lo": 4956,
+        "hi": 4963,
+        "sealed": true
+      },
+      "status": "DECIDED_ACCEPT_DIAGNOSTIC"
     }
   },
   "reserved_future_blocks": {
@@ -533,7 +599,52 @@
       },
       "status": "DECIDED_ACCEPT"
     },
-    "reservation_status": "1800-2191 remain reserved but HELD. 2200-2271 reserved for CARD-PUBLIC-AGENT-CLOSED-LOOP. 2272-2471 consumed by CARD-STRAWBERRY-TAPE-TAIL. 2500-2507 do_not_reuse. 2472-2479 and 2510-2701 consumed by CARD-TERMINAL-SETTLEMENT. 2710-2909 consumed by CARD-EARLY-MARKET-SUFFIX (validation/holdout unread). 2910-2973 consumed by CARD-ROUTER-VS-KING-H2H; CARD-KING-H2H-DIFF only replays them. 2974-3165 were reserved for CARD-PUBLIC-PACKAGE-VS-KING then released unread after eligibility reject. CARD-PUBLIC-PACKAGE-FINGERPRINT-SCAN does not reserve or consume Wilson seeds; seed 0 vs PASS is identity. CARD-OPPONENT-SHELF and CARD-EVAL-GATE-PROD-CONTRACT use seed 0 vs PASS as identity only and must not reuse 3982-4205. Cleanup that does not change actions does not consume seeds. CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL is DECIDED_REJECT; 4206-4397 closed, validation and holdout unread. CARD-KING-SHELF-ARENA is DECIDED_ACCEPT_DIAGNOSTIC; 4400-4411 consumed and closed. CARD-OSS-0909-ISOLATED-ADOPT is DECIDED_ACCEPT; 4412-4603 consumed and closed."
+    "guru_sku_lag12": {
+      "card": "CARD-GURU-SKU-LAG12",
+      "branch": "exp/win/guru-sku-lag12",
+      "clone_screen": {
+        "lo": 4852,
+        "hi": 4859
+      },
+      "examiner": {
+        "lo": 4860,
+        "hi": 4867
+      },
+      "status": "DECIDED_REJECT"
+    },
+    "own_0909_wilson_later": {
+      "train": {
+        "lo": 4612,
+        "hi": 4675,
+        "unread_until_named": true
+      },
+      "validation": {
+        "lo": 4676,
+        "hi": 4739,
+        "unread_until_train_pass": true
+      },
+      "holdout": {
+        "lo": 4740,
+        "hi": 4803,
+        "sealed": true
+      },
+      "status": "SEALED_UNREAD",
+      "note": "Wilson 4612-4803 stays unread."
+    },
+    "oss_lineage_arena": {
+      "card": "CARD-OSS-LINEAGE-ARENA",
+      "branch": "exp/win/oss-lineage-arena",
+      "wrap_round_robin": {
+        "lo": 4868,
+        "hi": 4883
+      },
+      "cross_board": {
+        "lo": 4884,
+        "hi": 4891
+      },
+      "status": "RUNNING"
+    },
+    "reservation_status": "1800-2191 remain reserved but HELD. 2200-2271 reserved for CARD-PUBLIC-AGENT-CLOSED-LOOP. 2272-2471 consumed by CARD-STRAWBERRY-TAPE-TAIL. 2500-2507 do_not_reuse. 2472-2479 and 2510-2701 consumed by CARD-TERMINAL-SETTLEMENT. 2710-2909 consumed by CARD-EARLY-MARKET-SUFFIX (validation/holdout unread). 2910-2973 consumed by CARD-ROUTER-VS-KING-H2H; CARD-KING-H2H-DIFF only replays them. 2974-3165 were reserved for CARD-PUBLIC-PACKAGE-VS-KING then released unread after eligibility reject. CARD-PUBLIC-PACKAGE-FINGERPRINT-SCAN does not reserve or consume Wilson seeds; seed 0 vs PASS is identity. CARD-OPPONENT-SHELF and CARD-EVAL-GATE-PROD-CONTRACT use seed 0 vs PASS as identity only and must not reuse 3982-4205. Cleanup that does not change actions does not consume seeds. CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL is DECIDED_REJECT; 4206-4397 closed, validation and holdout unread. CARD-KING-SHELF-ARENA is DECIDED_ACCEPT_DIAGNOSTIC; 4400-4411 consumed and closed. CARD-OSS-0909-ISOLATED-ADOPT is DECIDED_ACCEPT; 4412-4603 consumed and closed. Sibling CARD-GURU-SKU-LAG12 occupied 4604-4867 (examiner 4860-4867 unread). Wilson 4612-4803 sealed unread. CARD-OSS-LINEAGE-ARENA uses 4868-4883 wrap round-robin and 4884-4891 cross board."
   },
   "e0_calibrate": [
     600,

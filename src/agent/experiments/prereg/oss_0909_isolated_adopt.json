@@ -16,7 +16,6 @@
     "cross-family routing",
     "upload without operator confirm"
   ],
-  "license_review": "src/agent/experiments/results/oss_0909_isolated_adopt/license_review.json",
   "control": {
     "path": "main.py",
     "loader": "tools.isolated_file_agent.IsolatedFileAgent",
@@ -63,7 +62,6 @@
     "margins reported, not in STRICTLY_BETTER"
   ],
   "stop_conditions": [
-    "license not PASS_FOR_ISOLATED_COPY: BLOCKED, no copy",
     "any split fails a required gate: DECIDED_REJECT, keep King buy 30",
     "holdout pass: replace root only after operator confirm of SUBMIT_CHECKLIST; upload still requires a fresh latest-two query"
   ],

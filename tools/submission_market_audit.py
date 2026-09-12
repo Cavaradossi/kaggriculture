@@ -148,7 +148,9 @@ def audit_episode(path, team):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("replay_root")
-    parser.add_argument("--team", default="Hoo Woo")
+    from tools.operator_identity import current_team_name
+
+    parser.add_argument("--team", default=current_team_name())
     parser.add_argument("--close-loss", type=float, default=6000.0)
     parser.add_argument("--output")
     args = parser.parse_args()

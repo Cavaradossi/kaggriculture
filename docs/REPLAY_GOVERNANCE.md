@@ -32,6 +32,8 @@ replay_catalog/
   references/top-live-<YYYY-MM-DD>.json         # 冻结副本，captured_at 即文件名日期
   references/leaderboard-<YYYY-MM-DD>.json      # 带时间戳的榜单快照（见 §证据新鲜度）
   references/oss-families.json                  # 开源核可执行家族指纹（耐久；非现榜）
+  references/oss-lineage-dag.json               # 开源派生图（血缘边，非排名）
+  references/operator-identity.json             # 我方 Kaggle 用户名/TeamId；队名是可变标签
   references/top-tape-census-<YYYY-MM-DD>.json  # 公开局走路/买地普查（按 payload captured_at 日期命名，不覆盖）
   references/<submission-id>-<topic>.json       # 派生诊断，文件名带来源 submission
 ```
@@ -46,8 +48,13 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
 - submission catalog 必须覆盖 Kaggle API 当前返回窗口中的全部 episode；API 未提供
   生命周期分页/结束标志，因此不能声称 catalog 等于该 submission 的全部历史对局。
   当前窗口之外的历史 episode 只要已下载且哈希未漂移，应允许继续保留。
-- 队伍只按完整名称精确匹配。自博弈记录为 `self_play=true`、
-  `our_seats=[0,1]`、`our_seat=null`，不猜主座位，也不计普通胜率。
+- 座位匹配以 `replay_catalog/references/operator-identity.json` 为准：耐久句柄是
+  Kaggle 用户名 `hoowoo` 与 `team_id`，不是展示名。当前队名 `OnlyFarms`、展示名
+  `CavaradØssi`。历史 episode 的 `TeamNames` 仍可能是 `Hoo Woo`，那是同一队的旧标签，
+  不得当成对手或第二支队伍。`tools/replay_io.py` 对我方别名做精确字符串集合匹配，
+  不猜座位。自博弈记录为 `self_play=true`、`our_seats=[0,1]`、`our_seat=null`。
+  不要新建 `CHANGELOG.md`；队名/展示名变更只追加该 JSON 的 `former_*` 并更新
+  `captured_at` / `source`。
 - reference replay 必须是 `DONE/DONE` 并保留原始来源与哈希。冻结池还要求
   双方终局余额至少 60,000；它只能提供开放环压力，不能充当 reactive 胜率
   oracle。
@@ -59,7 +66,7 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
 
 ```text
 .venv/bin/python tools/sync_submission_replays.py 55422258 \
-  --team 'Hoo Woo' --git-commit <commit> --tag <tag> \
+  --team 'OnlyFarms' --git-commit <commit> --tag <tag> \
   --build-id <build-id> --package-sha256 <sha256>
 ```
 
@@ -188,7 +195,7 @@ Bradley-Terry 重估、这些队伍自身持续提交产生新对局、或对手
 凡是已经写进结论的对照，必须先把 `top-live.json` 另存为
 `top-live-<captured_at 日期>.json`，并把文档中的引用改指冻结副本。
 
-- **可被引用**：`top-live-<YYYY-MM-DD>.json`、`leaderboard-<YYYY-MM-DD>.json`、`oss-families.json`、`top-tape-census-<YYYY-MM-DD>.json`（后两者仍须带 `captured_at`；普查还受 7 天窗约束）
+- **可被引用**：`top-live-<YYYY-MM-DD>.json`、`leaderboard-<YYYY-MM-DD>.json`、`oss-families.json`、`oss-lineage-dag.json`、`top-tape-census-<YYYY-MM-DD>.json`（后三者仍须带 `captured_at`；普查还受 7 天窗约束）
 - **不可被引用**：`top-live.json`（"当前"语义，随时会被下一次重采样改写）
 - 冻结时以文件内的 `captured_at` 命名，**不要用文件 mtime**（两者可能相差数日）。
 

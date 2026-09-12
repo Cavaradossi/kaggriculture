@@ -112,7 +112,7 @@ def test_absolute_score_is_not_paired_versus_another_king():
     assert report["point_estimate_opponent_ahead"] is True
 
 
-def test_license_review_skips_same_fingerprint_and_ours(tmp_path):
+def test_arena_does_not_queue_license_reviews(tmp_path):
     catalog = _catalog(tmp_path)
     playable, skipped = select_opponents(
         catalog, root=tmp_path, include_untracked=True)
@@ -130,9 +130,4 @@ def test_license_review_skips_same_fingerprint_and_ours(tmp_path):
                 "status": "DONE",
             })
     summary = summarize_arena(playable, rows, skipped)
-    review_ids = [item["opponent_id"] for item in
-                  summary["license_review_candidates"]]
-    assert "oss-shop-router-0909" in review_ids
-    assert "oss-clone" in review_ids
-    assert "oss-farming-score" not in review_ids
-    assert "tschinkel-router" not in review_ids
+    assert summary["license_review_candidates"] == []

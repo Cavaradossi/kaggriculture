@@ -104,7 +104,7 @@ def inventory_local(source: str, root: Path) -> dict:
         "command": f"python tools/audit_open_source.py --local --source {source}",
         "download_command": None,
         "page_updated_at": None,
-        "license_status": "UNVERIFIED; no production copying authorized",
+        "license_status": "not_recorded",
         "status": "inventoried_not_executed",
         "metadata": raw.get("metadata", {}),
         "files": [{"path": notebook.relative_to(root).as_posix(), "sha256": digest}],

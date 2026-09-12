@@ -36,6 +36,8 @@ Rules:
 5. Read only the relevant sections of `docs/BLUEPRINT.md`, `docs/MODELING.md`, and `docs/TESTING.md` for the requested change.
 6. Search `docs/EXPERIMENT_HISTORY.md` by experiment ID, commit, submission ID, or hypothesis. Do not read it front-to-back and do not treat archived decisions as current authorization.
 
+An optional operator-local cache may exist at `~/.workbuddy/KAGGRICULTURE_STATE.md`. It is not in Git and is not citable. If it disagrees with `docs/RESEARCH.md`, ignore the cache. Do not copy it into `docs/`.
+
 Before changing behavior, inspect Git status and recent commits, identify the production entrypoint and its actual configuration dependencies, and verify that narrative claims match implementation. `src/agent/params/strategy.json` configures the legacy policy only. Before replay conclusions, audit the relevant catalog. Before an online action, query current submission state and limits; never infer them from prose.
 
 ## Competition terminology
@@ -88,6 +90,9 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 6. When a capability becomes verified, rebuild dependent ledger rows before allowing production consumption.
 7. Online code must not read credentials, access the network, write files, or depend on dev-only environment variables.
 8. Opponent estimates and learned values remain observation/experiment inputs until a preregistered closed-loop gate promotes a consumer.
+9. Do not review OSS notebook licenses, write license-review documents, or block opponent play, isolated packaging, or upload on a license field. Closed-loop paired gates, package audit, and `submission_guard` still apply.
+10. Kaggle CLI and other network tools inherit the operator proxy. Do not set `NO_PROXY`/`no_proxy`, and do not strip `HTTP_PROXY`/`HTTPS_PROXY`. A hung submit is not authorization to bypass the proxy.
+11. Isolated public-agent copy uploads are not ML experiments. Do not invent train/validation/holdout or run overnight paired panels to copy a notebook into `sub.tar.gz`. Required: identity fingerprint vs PASS, package smoke, `submission_guard`, live limits/latest-two. The paired gate for **our** policy changes defaults to 8/8/8 H2H (see `EVAL-01`), not 64-seed overnight matrices.
 
 ## Change and experiment discipline
 
@@ -102,9 +107,9 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 - A normal experiment may use at most these milestone commits: `prereg(...)`, `experiment(...)`, and `record(...)`. Small experiments should be a single `experiment(...)` commit containing preregistration, implementation, result, and decision. Docs-only commits on `main` are reserved for actual submission ledger updates or completed experiment archival; do not commit prompt tweaks, wording-only restatements, or intermediate logs to `main`.
 - Preregistration must exist before candidate implementation or outcome-bearing runs. If this is missed, do not backfill a fake preregistration: label the work `UNREGISTERED_POSTHOC`, preserve the observed artifacts, and restrict conclusions to the tested implementation. Such work cannot authorize promotion, holdout access, or closure of an architecture family.
 - Production defaults remain unchanged when an experiment fails. OFF-path experimental hooks must also prove no-op behavior.
-- Train, validation, and holdout must be preregistered and disjoint. Do not inspect holdout to tune thresholds.
+- Train, validation, and holdout must be preregistered and disjoint. Do not inspect holdout to tune thresholds. Default EVAL-01 size is **8/8/8 seeds**, dual seat, H2H vs the frozen control, wall clock **≤ 20 minutes**. Do not default to 64-seed multi-opponent overnight panels.
 - Open-loop replay is suitable for calibration and stress tests, not paired win-rate claims.
-- A new submission requires the repository's strict paired gate, zero crash/illegal actions, performance compliance, package audit, and a frozen recoverable incumbent in the latest-two policy.
+- A new **policy** submission requires the repository's strict paired gate, zero crash/illegal actions, performance compliance, package audit, and a frozen recoverable incumbent in the latest-two policy. An **isolated public-agent copy** uses identity fingerprint, package smoke, and `submission_guard` instead of a three-split Wilson panel.
 - Before upload, run the fail-closed submission guard with the canonical package hash and a fixed-probe behavior fingerprint. An exact or behavior-equivalent artifact is not a challenger. An incumbent restore is allowed only when the current latest-two no longer contains the frozen incumbent; daily slot rotation is forbidden.
 - After upload, wait at least 2 hours on the UTC wall clock from the CLI `date` (convert +8 for Beijing; never treat a bare CLI clock as local) and enough public matches. Do not rotate on minute-scale score movement. A first public loss does not lock that submission's publicScore: later wins can still raise Bradley-Terry (operator observation, 2026-09-10: `56114304` lost early to Kobe BRYANT then recovered). An early spike also does not authorize rotation.
 - Credentials and raw replay never enter Git. Remote experiment branches may push reproducible code, manifests, derived results, and documentation.

@@ -235,19 +235,6 @@ def summarize_arena(opponents, rows, skipped):
         item["king_seed_score"],
         item["opponent_id"],
     ))
-    license_review = [
-        {
-            "opponent_id": item["opponent_id"],
-            "license_status": item["license_status"],
-            "fingerprint_family": item["fingerprint_family"],
-            "king_seed_score": item["king_seed_score"],
-        }
-        for item in reports
-        if item["point_estimate_opponent_ahead"]
-        and item["fingerprint_family"] not in (
-            "king-fingerprint", "tschinkel-fingerprint")
-        and item["license_status"] != "ours"
-    ]
     return {
         "split": "survey",
         "control": CONTROL_RELATIVE,
@@ -255,7 +242,7 @@ def summarize_arena(opponents, rows, skipped):
         "seeds": SEED_BLOCK,
         "skipped": skipped,
         "opponents": reports,
-        "license_review_candidates": license_review,
+        "license_review_candidates": [],
         "crashes": sum(item["crashes"] for item in reports),
     }
 

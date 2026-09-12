@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "oss_lineage_dag",
-  "captured_at": "2026-09-11T14:16:36.021081+00:00",
-  "source": "python -m kaggle kernels pull yhay81/shop-router-0911-simple -p .research/open_source/pulls_20260911T141257Z/yhay81__shop-router-0911-simple -m; IsolatedFileAgent fingerprint_vs_pass seed 0 vs PASS; oss-families.json tape-shoprouter-first2shops144-plan648-13",
+  "captured_at": "2026-09-12T03:29:07.842251+00:00",
+  "source": "python -m kaggle kernels pull yhay81/shop-router-0911-simple -p .research/open_source/pulls_20260911T141257Z/yhay81__shop-router-0911-simple -m; IsolatedFileAgent fingerprint_vs_pass seed 0 vs PASS; oss-families.json tape-shoprouter-first2shops144-plan648-13; 2026-09-12 sale-window screen: kaggle kernels pull -p .research/open_source/pulls_20260912T0323Z -m; extract_notebook + fingerprint_vs_pass seed 0 vs PASS",
   "engine_pin": "kaggle-environments==1.32.7",
-  "note": "Provenance graph, not a ranking and not a promotion gate. Does not replace oss-families.json (tape-family fingerprints) or opponent_shelf.json (executable rows). shares_payload_with requires canonical tape sha256 overlap. behaviorally_same_as requires a named probe and engine pin; one matching output is not enough. This first revision only registers 0911 Simple against 0909. It does not ingest Guru, Seven-Turn, Market-Smart, or a kernel scanner.",
+  "note": "Provenance graph, not a ranking and not a promotion gate. Does not replace oss-families.json or opponent_shelf.json. shares_payload_with requires canonical tape sha256 overlap. wraps requires a loadable Python agent() and tape overlap with the 0909 chassis. Scanner output must not draw edges or start games.",
   "edge_types": [
     "derived_from",
     "shares_payload_with",
@@ -42,10 +42,18 @@
       "named_shop_pairs": 64,
       "unique_route_targets": 12,
       "switches": [
-        {"step": 144, "feature": "first_two_shops"},
-        {"step": 648, "feature": "terminal_plan_2"}
+        {
+          "step": 144,
+          "feature": "first_two_shops"
+        },
+        {
+          "step": 648,
+          "feature": "terminal_plan_2"
+        }
       ],
-      "entry_files": ["main.py"],
+      "entry_files": [
+        "main.py"
+      ],
       "sidecar_files": [],
       "payload_encoding": "inline_b85_zlib_in_main_py",
       "extract_path": ".research/open_source/extracted_agents/oss-shop-router-0911-simple/main.py",
@@ -68,7 +76,8 @@
         "production-0909-equivalent",
         "author-live-0911",
         "stronger-than-guru-by-notebook-shape"
-      ]
+      ],
+      "family_id": "tape-shoprouter-first2shops144-plan648-14"
     },
     {
       "id": "yhay81/shop-router-0909",
@@ -80,8 +89,14 @@
       "named_shop_pairs": 15,
       "unnamed_pairs_share_plan": 0,
       "switches": [
-        {"step": 144, "feature": "first_two_shops"},
-        {"step": 648, "feature": "terminal_plan_2"}
+        {
+          "step": 144,
+          "feature": "first_two_shops"
+        },
+        {
+          "step": 648,
+          "feature": "terminal_plan_2"
+        }
       ],
       "overlay": "repair",
       "kernel_last_run_at": "2026-09-09T04:35:30.277000Z",
@@ -92,25 +107,30 @@
     },
     {
       "id": "production-0909",
-      "kind": "production_package",
+      "kind": "extract",
       "role": "incumbent_chassis",
       "path": "main.py",
-      "main_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
-      "sidecar_files": ["actions.json", "LICENSE.txt"],
+      "main_sha256": "f7acb3fbab058eb019500552d792d2aaa8e400aea983cfc66cb232d799fc675a",
+      "sidecar_files": [
+        "actions.json",
+        "LICENSE.txt"
+      ],
       "actions_file_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
       "license_status": "apache-2.0 PASS_FOR_ISOLATED_COPY LICENSE-OSS-SHOP-ROUTER-0909-001",
       "independently_loadable": true,
       "smoke720_vs_pass": {
         "status": "DONE",
         "seed": 0,
-        "steps": 720,
-        "reward": 195736.0,
+        "opponent": "pass",
         "g0_pass_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
-        "harness": "IsolatedFileAgent seed 0 vs PASS",
+        "reward": 195736.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
         "engine_pin": "kaggle-environments==1.32.7"
       },
-      "closed_loop_games": true,
-      "family_id": "tape-shoprouter-first2shops144-plan648-13"
+      "closed_loop_games": false,
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "overlay": "repair",
+      "extract_path": "tests/fixtures/opponents/oss-shop-router-0909/main.py"
     },
     {
       "id": "family:tape-shoprouter-first2shops144-plan648-13",
@@ -120,6 +140,266 @@
       "catalog": "replay_catalog/references/oss-families.json",
       "independently_loadable": false,
       "closed_loop_games": false
+    },
+    {
+      "id": "family:tape-shoprouter-first2shops144-plan648-14",
+      "kind": "tape_family",
+      "family_id": "tape-shoprouter-first2shops144-plan648-14",
+      "n_tapes": 14,
+      "catalog": "replay_catalog/references/oss-families.json",
+      "independently_loadable": false,
+      "closed_loop_games": false
+    },
+    {
+      "id": "guruprasaathas111/kaggriculture-structured-economic-policy-v2",
+      "kind": "notebook",
+      "overlay": "economic",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "independently_loadable": true,
+      "closed_loop_games": false,
+      "extract_path": ".research/open_source/extracted_agents/oss-guru-economic-policy/main.py",
+      "main_sha256": "02b1fee4b0e48027d4d3baeeb99518346f4fc5a14724cdb202d09a3425b15a79",
+      "actions_file_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "smoke720_vs_pass": {
+        "status": "DONE",
+        "seed": 0,
+        "opponent": "pass",
+        "g0_pass_digest": "e5528af1aaa601fb94decf7b66ec0f5b286c49bb1a98e01a442627fa07d03043",
+        "reward": 195744.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
+        "engine_pin": "kaggle-environments==1.32.7"
+      }
+    },
+    {
+      "id": "reyhanksatria/kaggriculture-dynamic-route-agent",
+      "kind": "notebook",
+      "overlay": "repair",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "independently_loadable": true,
+      "closed_loop_games": false,
+      "extract_path": ".research/open_source/extracted_hot_20260910/reyhanksatria__kaggriculture-dynamic-route-agent/decoded/main.py",
+      "main_sha256": "f2b220fc188ef8682debf729ea76f377b8a23a424c05eb375ef287dbc5533281",
+      "actions_file_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "smoke720_vs_pass": {
+        "status": "DONE",
+        "seed": 0,
+        "opponent": "pass",
+        "g0_pass_digest": "290fe76c5cb4001306f2397a60e481d19d8e767b818740d624228f2552383d20",
+        "reward": 195893.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
+        "engine_pin": "kaggle-environments==1.32.7"
+      }
+    },
+    {
+      "id": "tetsutani/market-smart-farming-kaggriculture",
+      "kind": "notebook",
+      "overlay": "terminal_search",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "independently_loadable": true,
+      "closed_loop_games": false,
+      "extract_path": ".research/open_source/extracted_agents/oss-tetsutani-market-smart/main.py",
+      "main_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc",
+      "actions_file_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "smoke720_vs_pass": {
+        "status": "DONE",
+        "seed": 0,
+        "opponent": "pass",
+        "g0_pass_digest": "626f3cbbc048e5c640c52a85592137155197172d13408007de79facca2c4a41c",
+        "reward": 196127.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
+        "engine_pin": "kaggle-environments==1.32.7"
+      }
+    },
+    {
+      "id": "dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+      "kind": "notebook",
+      "overlay": "terminal_search",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "independently_loadable": true,
+      "closed_loop_games": false,
+      "extract_path": ".research/open_source/extracted_agents/oss-seven-turn-historical/main.py",
+      "main_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977",
+      "actions_file_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "smoke720_vs_pass": {
+        "status": "DONE",
+        "seed": 0,
+        "opponent": "pass",
+        "g0_pass_digest": "630855177f9f6fd2689bdd53803b8e3d6d4bd12f89eb9fc4d83fd18482daa136",
+        "reward": 196012.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
+        "engine_pin": "kaggle-environments==1.32.7"
+      }
+    },
+    {
+      "id": "prvsiyan/kaggriculture-frontier-the-moon-counts-melons",
+      "kind": "notebook",
+      "overlay": "packaging",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "independently_loadable": true,
+      "closed_loop_games": false,
+      "extract_path": ".research/open_source/extracted_agents/oss-prvsiyan-moon-counts/main.py",
+      "main_sha256": "9ebc3fb8f82782fd4c4aefdba824b3ccd2881622e9c0727ca1fde65d0a4654ae",
+      "smoke720_vs_pass": {
+        "status": "DONE",
+        "seed": 0,
+        "opponent": "pass",
+        "g0_pass_digest": "263459a7e568d180063e7103c14b76130604ab26536c8fdbf0064032e3a9e89e",
+        "reward": 167072.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
+        "engine_pin": "kaggle-environments==1.32.7"
+      },
+      "wraps_skipped": "no_tape_overlap_with_13"
+    },
+    {
+      "id": "prvsiyan/kaggriculture-frontier-the-soil-remembers-rain",
+      "kind": "notebook",
+      "overlay": "livestock",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "independently_loadable": true,
+      "closed_loop_games": false,
+      "extract_path": ".research/open_source/extracted_agents/oss-prvsiyan-soil-remembers-hot/main.py",
+      "main_sha256": "6c1f6dfa29f1064608f7760e827897aa6c590f9ba7550ecff23610c5ecabac2d",
+      "smoke720_vs_pass": {
+        "status": "DONE",
+        "seed": 0,
+        "opponent": "pass",
+        "g0_pass_digest": "083aa6975b1e12dd6808ec121e0083b3ddbddbd1fdce7b1fcb7e4265b68be8e6",
+        "reward": 198892.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
+        "engine_pin": "kaggle-environments==1.32.7"
+      }
+    },
+    {
+      "id": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+      "kind": "notebook",
+      "overlay": "repair",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "independently_loadable": true,
+      "closed_loop_games": false,
+      "extract_path": ".research/open_source/extracted_agents/oss-two-coins-lb-2650/main.py",
+      "main_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977",
+      "actions_file_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "smoke720_vs_pass": {
+        "status": "DONE",
+        "seed": 0,
+        "opponent": "pass",
+        "g0_pass_digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
+        "reward": 195817.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
+        "engine_pin": "kaggle-environments==1.32.7"
+      }
+    },
+    {
+      "id": "crystalbaby/market-smart-farming-kaggriculture",
+      "kind": "notebook",
+      "overlay": "clone",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "independently_loadable": true,
+      "closed_loop_games": false,
+      "extract_path": ".research/open_source/extracted_agents/oss-crystalbaby-market-smart/main.py",
+      "main_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc",
+      "actions_file_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "smoke720_vs_pass": {
+        "status": "DONE",
+        "seed": 0,
+        "opponent": "pass",
+        "g0_pass_digest": "ea6805d5a7a218d70eb15fe575890ca882c7a65bc742e3ee007a1e633982aaad",
+        "reward": 196165.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
+        "engine_pin": "kaggle-environments==1.32.7"
+      }
+    },
+    {
+      "id": "dmitriigluzdov/kaggriculture-herd-safe-sale-window-lb-2700",
+      "kind": "notebook",
+      "overlay": "repair",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "independently_loadable": true,
+      "closed_loop_games": false,
+      "extract_path": ".research/open_source/extracted_agents/oss-herd-safe-lb-2700/main.py",
+      "main_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977",
+      "actions_file_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "smoke720_vs_pass": {
+        "status": "DONE",
+        "seed": 0,
+        "opponent": "pass",
+        "g0_pass_digest": "294837d1b4b8cc68d1883c503360d53774c938616f58cffa2048ef384161ec76",
+        "reward": 195776.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
+        "engine_pin": "kaggle-environments==1.32.7"
+      },
+      "notebook_sha256": "108ba5247ae1213e986190cb71c9a7e9c8007e7334037b3608863d31f697e396",
+      "overlay_detail": "Same main/router/policy/actions as Two Coins; settings sale_horizon 3 instead of 2. Overlay still starts at step 288. Seed 0 vs PASS digest 294837d1… reward 195776; Two Coins is 1c5e277a… / 195817. vs-PASS cash is identity, not W/D/L.",
+      "sale_horizon": 3
+    },
+    {
+      "id": "leoprovorov/two-coins-at-high-noon-small-improvement",
+      "kind": "notebook",
+      "overlay": "repair",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "independently_loadable": true,
+      "closed_loop_games": false,
+      "extract_path": ".research/open_source/extracted_agents/oss-two-coins-high-noon/main.py",
+      "main_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977",
+      "actions_file_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "smoke720_vs_pass": {
+        "status": "DONE",
+        "seed": 0,
+        "opponent": "pass",
+        "g0_pass_digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
+        "reward": 195817.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
+        "engine_pin": "kaggle-environments==1.32.7"
+      },
+      "notebook_sha256": "2f15f037ce15d8d29d7b8a644ff593904c538402c69e8fedf69043ded24b4690",
+      "overlay_detail": "First 960 router lines identical to Two Coins. Appended mirror overlay sets SALE_HORIZON=3 only if public farm tile similarity >= 0.90 for 6 steps and rival money-delta matches a horizon-2 probe. vs PASS seed 0 digest equals Two Coins; the extra path is dormant against PASS. Not a byte-identical notebook skin.",
+      "sale_horizon": 2
+    },
+    {
+      "id": "hgh1024/kaggriculture-herd-safe-v2-sale-horizon-2",
+      "kind": "notebook",
+      "overlay": "clone",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "independently_loadable": true,
+      "closed_loop_games": false,
+      "extract_path": ".research/open_source/extracted_agents/oss-herd-safe-v2/main.py",
+      "main_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977",
+      "actions_file_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "smoke720_vs_pass": {
+        "status": "DONE",
+        "seed": 0,
+        "opponent": "pass",
+        "g0_pass_digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
+        "reward": 195817.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
+        "engine_pin": "kaggle-environments==1.32.7"
+      },
+      "notebook_sha256": "1ff3a8ede89779afececcd3a04b60da6a463e5cdf746e3a27229cd01e4f46f5b",
+      "overlay_detail": "Byte-identical hot-path files to Two Coins including sale_horizon 2. Notebook wrapper only. Discard from analysis.",
+      "sale_horizon": 2
+    },
+    {
+      "id": "sunil123kumar/kaggriculture-sale-window",
+      "kind": "notebook",
+      "overlay": "clone",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "independently_loadable": true,
+      "closed_loop_games": false,
+      "extract_path": ".research/open_source/extracted_agents/oss-sunil-sale-window/main.py",
+      "main_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977",
+      "actions_file_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "smoke720_vs_pass": {
+        "status": "DONE",
+        "seed": 0,
+        "opponent": "pass",
+        "g0_pass_digest": "294837d1b4b8cc68d1883c503360d53774c938616f58cffa2048ef384161ec76",
+        "reward": 195776.0,
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass",
+        "engine_pin": "kaggle-environments==1.32.7"
+      },
+      "notebook_sha256": "97f6966eb2a5278f853242fab014825805e5a1c171c349a934a35e6bf52c5b71",
+      "overlay_detail": "Byte-identical hot-path files to Herd-Safe 2700 including sale_horizon 3. Clone of the horizon-3 variant, not of Two Coins 2600. Discard from analysis.",
+      "sale_horizon": 3
     }
   ],
   "edges": [
@@ -165,6 +445,624 @@
       "from": "yhay81/shop-router-0909",
       "to": "family:tape-shoprouter-first2shops144-plan648-13",
       "evidence": "Member of tape-shoprouter-first2shops144-plan648-13 in oss-families.json."
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "yhay81/shop-router-0911-simple",
+      "to": "family:tape-shoprouter-first2shops144-plan648-14",
+      "evidence": "Member of tape-shoprouter-first2shops144-plan648-14. Empty overlap with the 13-tape family."
+    },
+    {
+      "type": "wraps",
+      "from": "guruprasaathas111/kaggriculture-structured-economic-policy-v2",
+      "to": "yhay81/shop-router-0909",
+      "overlay": "economic",
+      "tape_sha256_overlap": [
+        "03a5329f3158b9e7a322a475a757f39bdbe4d286f0f891bec9c38821f16e8f31",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "2c4391c9a5a63369cb9825ef527c992c9d270894ed0538f01e1ebf0ee996a278",
+        "426efecc46a06e01a9f9a04456f145429fd65aabc881672e7fffa14d8a50392c",
+        "65c4c525118a2a5336f3e99e12db6c0d0654abf29f101b215ab36dbbd6ad1c57",
+        "93816db80bf25ba33cbdd58b78983b6c4ff35ed347938c366fb65eb86e67bbb1",
+        "9417a741510ef0d4c2c0a806e335a8d09dd56f8fe134ea627cc73125e593104a",
+        "985c89d5f1eda67c729991424409bc9c522b44304b385abf6aef365db6a1f9e1",
+        "9dc1ecc26dc50bc3b958cfa5589536b8d155d39e1556b90362d7d7c2862eb5b6",
+        "b3847705aef078484b1fc1b0c6ad1d1b428141f58d8979405d92e8fc3f3e1b67",
+        "bb4cb7b61a4f51b98f72564106babe543f908a72b10443c28f8a1f23eb78d063",
+        "cbb4b64fb7e76eb27102b77c6208706f8316bf7bcdc05a2cd81407a21ff829cc",
+        "d529e0ef2ce561ad3d776d3da551c58df0451bcc66e0f3053fb13c213ae78e55"
+      ],
+      "evidence": "Loadable Python agent() wrapping the 13-tape 0909 chassis. Canonical tape sha256 intersection is non-empty."
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "guruprasaathas111/kaggriculture-structured-economic-policy-v2",
+      "to": "family:tape-shoprouter-first2shops144-plan648-13",
+      "evidence": "Canonical tape sha256 overlap with tape-shoprouter-first2shops144-plan648-13."
+    },
+    {
+      "type": "wraps",
+      "from": "reyhanksatria/kaggriculture-dynamic-route-agent",
+      "to": "yhay81/shop-router-0909",
+      "overlay": "repair",
+      "tape_sha256_overlap": [
+        "03a5329f3158b9e7a322a475a757f39bdbe4d286f0f891bec9c38821f16e8f31",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "2c4391c9a5a63369cb9825ef527c992c9d270894ed0538f01e1ebf0ee996a278",
+        "426efecc46a06e01a9f9a04456f145429fd65aabc881672e7fffa14d8a50392c",
+        "65c4c525118a2a5336f3e99e12db6c0d0654abf29f101b215ab36dbbd6ad1c57",
+        "93816db80bf25ba33cbdd58b78983b6c4ff35ed347938c366fb65eb86e67bbb1",
+        "9417a741510ef0d4c2c0a806e335a8d09dd56f8fe134ea627cc73125e593104a",
+        "985c89d5f1eda67c729991424409bc9c522b44304b385abf6aef365db6a1f9e1",
+        "9dc1ecc26dc50bc3b958cfa5589536b8d155d39e1556b90362d7d7c2862eb5b6",
+        "b3847705aef078484b1fc1b0c6ad1d1b428141f58d8979405d92e8fc3f3e1b67",
+        "bb4cb7b61a4f51b98f72564106babe543f908a72b10443c28f8a1f23eb78d063",
+        "cbb4b64fb7e76eb27102b77c6208706f8316bf7bcdc05a2cd81407a21ff829cc",
+        "d529e0ef2ce561ad3d776d3da551c58df0451bcc66e0f3053fb13c213ae78e55"
+      ],
+      "evidence": "Loadable Python agent() wrapping the 13-tape 0909 chassis. Canonical tape sha256 intersection is non-empty."
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "reyhanksatria/kaggriculture-dynamic-route-agent",
+      "to": "family:tape-shoprouter-first2shops144-plan648-13",
+      "evidence": "Canonical tape sha256 overlap with tape-shoprouter-first2shops144-plan648-13."
+    },
+    {
+      "type": "wraps",
+      "from": "tetsutani/market-smart-farming-kaggriculture",
+      "to": "yhay81/shop-router-0909",
+      "overlay": "terminal_search",
+      "tape_sha256_overlap": [
+        "03a5329f3158b9e7a322a475a757f39bdbe4d286f0f891bec9c38821f16e8f31",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "2c4391c9a5a63369cb9825ef527c992c9d270894ed0538f01e1ebf0ee996a278",
+        "426efecc46a06e01a9f9a04456f145429fd65aabc881672e7fffa14d8a50392c",
+        "65c4c525118a2a5336f3e99e12db6c0d0654abf29f101b215ab36dbbd6ad1c57",
+        "93816db80bf25ba33cbdd58b78983b6c4ff35ed347938c366fb65eb86e67bbb1",
+        "9417a741510ef0d4c2c0a806e335a8d09dd56f8fe134ea627cc73125e593104a",
+        "985c89d5f1eda67c729991424409bc9c522b44304b385abf6aef365db6a1f9e1",
+        "9dc1ecc26dc50bc3b958cfa5589536b8d155d39e1556b90362d7d7c2862eb5b6",
+        "b3847705aef078484b1fc1b0c6ad1d1b428141f58d8979405d92e8fc3f3e1b67",
+        "bb4cb7b61a4f51b98f72564106babe543f908a72b10443c28f8a1f23eb78d063",
+        "cbb4b64fb7e76eb27102b77c6208706f8316bf7bcdc05a2cd81407a21ff829cc",
+        "d529e0ef2ce561ad3d776d3da551c58df0451bcc66e0f3053fb13c213ae78e55"
+      ],
+      "evidence": "Loadable Python agent() wrapping the 13-tape 0909 chassis. Canonical tape sha256 intersection is non-empty."
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "tetsutani/market-smart-farming-kaggriculture",
+      "to": "family:tape-shoprouter-first2shops144-plan648-13",
+      "evidence": "Canonical tape sha256 overlap with tape-shoprouter-first2shops144-plan648-13."
+    },
+    {
+      "type": "wraps",
+      "from": "dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+      "to": "yhay81/shop-router-0909",
+      "overlay": "terminal_search",
+      "tape_sha256_overlap": [
+        "03a5329f3158b9e7a322a475a757f39bdbe4d286f0f891bec9c38821f16e8f31",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "2c4391c9a5a63369cb9825ef527c992c9d270894ed0538f01e1ebf0ee996a278",
+        "426efecc46a06e01a9f9a04456f145429fd65aabc881672e7fffa14d8a50392c",
+        "65c4c525118a2a5336f3e99e12db6c0d0654abf29f101b215ab36dbbd6ad1c57",
+        "93816db80bf25ba33cbdd58b78983b6c4ff35ed347938c366fb65eb86e67bbb1",
+        "9417a741510ef0d4c2c0a806e335a8d09dd56f8fe134ea627cc73125e593104a",
+        "985c89d5f1eda67c729991424409bc9c522b44304b385abf6aef365db6a1f9e1",
+        "9dc1ecc26dc50bc3b958cfa5589536b8d155d39e1556b90362d7d7c2862eb5b6",
+        "b3847705aef078484b1fc1b0c6ad1d1b428141f58d8979405d92e8fc3f3e1b67",
+        "bb4cb7b61a4f51b98f72564106babe543f908a72b10443c28f8a1f23eb78d063",
+        "cbb4b64fb7e76eb27102b77c6208706f8316bf7bcdc05a2cd81407a21ff829cc",
+        "d529e0ef2ce561ad3d776d3da551c58df0451bcc66e0f3053fb13c213ae78e55"
+      ],
+      "evidence": "Loadable Python agent() wrapping the 13-tape 0909 chassis. Canonical tape sha256 intersection is non-empty."
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+      "to": "family:tape-shoprouter-first2shops144-plan648-13",
+      "evidence": "Canonical tape sha256 overlap with tape-shoprouter-first2shops144-plan648-13."
+    },
+    {
+      "type": "wraps",
+      "from": "prvsiyan/kaggriculture-frontier-the-soil-remembers-rain",
+      "to": "yhay81/shop-router-0909",
+      "overlay": "livestock",
+      "tape_sha256_overlap": [
+        "03a5329f3158b9e7a322a475a757f39bdbe4d286f0f891bec9c38821f16e8f31",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "2c4391c9a5a63369cb9825ef527c992c9d270894ed0538f01e1ebf0ee996a278",
+        "426efecc46a06e01a9f9a04456f145429fd65aabc881672e7fffa14d8a50392c",
+        "65c4c525118a2a5336f3e99e12db6c0d0654abf29f101b215ab36dbbd6ad1c57",
+        "93816db80bf25ba33cbdd58b78983b6c4ff35ed347938c366fb65eb86e67bbb1",
+        "9417a741510ef0d4c2c0a806e335a8d09dd56f8fe134ea627cc73125e593104a",
+        "985c89d5f1eda67c729991424409bc9c522b44304b385abf6aef365db6a1f9e1",
+        "9dc1ecc26dc50bc3b958cfa5589536b8d155d39e1556b90362d7d7c2862eb5b6",
+        "b3847705aef078484b1fc1b0c6ad1d1b428141f58d8979405d92e8fc3f3e1b67",
+        "bb4cb7b61a4f51b98f72564106babe543f908a72b10443c28f8a1f23eb78d063",
+        "cbb4b64fb7e76eb27102b77c6208706f8316bf7bcdc05a2cd81407a21ff829cc",
+        "d529e0ef2ce561ad3d776d3da551c58df0451bcc66e0f3053fb13c213ae78e55"
+      ],
+      "evidence": "Loadable Python agent() wrapping the 13-tape 0909 chassis. Canonical tape sha256 intersection is non-empty."
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "prvsiyan/kaggriculture-frontier-the-soil-remembers-rain",
+      "to": "family:tape-shoprouter-first2shops144-plan648-13",
+      "evidence": "Canonical tape sha256 overlap with tape-shoprouter-first2shops144-plan648-13."
+    },
+    {
+      "type": "wraps",
+      "from": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+      "to": "yhay81/shop-router-0909",
+      "overlay": "repair",
+      "tape_sha256_overlap": [
+        "03a5329f3158b9e7a322a475a757f39bdbe4d286f0f891bec9c38821f16e8f31",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "2c4391c9a5a63369cb9825ef527c992c9d270894ed0538f01e1ebf0ee996a278",
+        "426efecc46a06e01a9f9a04456f145429fd65aabc881672e7fffa14d8a50392c",
+        "65c4c525118a2a5336f3e99e12db6c0d0654abf29f101b215ab36dbbd6ad1c57",
+        "93816db80bf25ba33cbdd58b78983b6c4ff35ed347938c366fb65eb86e67bbb1",
+        "9417a741510ef0d4c2c0a806e335a8d09dd56f8fe134ea627cc73125e593104a",
+        "985c89d5f1eda67c729991424409bc9c522b44304b385abf6aef365db6a1f9e1",
+        "9dc1ecc26dc50bc3b958cfa5589536b8d155d39e1556b90362d7d7c2862eb5b6",
+        "b3847705aef078484b1fc1b0c6ad1d1b428141f58d8979405d92e8fc3f3e1b67",
+        "bb4cb7b61a4f51b98f72564106babe543f908a72b10443c28f8a1f23eb78d063",
+        "cbb4b64fb7e76eb27102b77c6208706f8316bf7bcdc05a2cd81407a21ff829cc",
+        "d529e0ef2ce561ad3d776d3da551c58df0451bcc66e0f3053fb13c213ae78e55"
+      ],
+      "evidence": "Loadable Python agent() wrapping the 13-tape 0909 chassis. Canonical tape sha256 intersection is non-empty."
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+      "to": "family:tape-shoprouter-first2shops144-plan648-13",
+      "evidence": "Canonical tape sha256 overlap with tape-shoprouter-first2shops144-plan648-13."
+    },
+    {
+      "type": "wraps",
+      "from": "crystalbaby/market-smart-farming-kaggriculture",
+      "to": "yhay81/shop-router-0909",
+      "overlay": "clone",
+      "tape_sha256_overlap": [
+        "03a5329f3158b9e7a322a475a757f39bdbe4d286f0f891bec9c38821f16e8f31",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "2c4391c9a5a63369cb9825ef527c992c9d270894ed0538f01e1ebf0ee996a278",
+        "426efecc46a06e01a9f9a04456f145429fd65aabc881672e7fffa14d8a50392c",
+        "65c4c525118a2a5336f3e99e12db6c0d0654abf29f101b215ab36dbbd6ad1c57",
+        "93816db80bf25ba33cbdd58b78983b6c4ff35ed347938c366fb65eb86e67bbb1",
+        "9417a741510ef0d4c2c0a806e335a8d09dd56f8fe134ea627cc73125e593104a",
+        "985c89d5f1eda67c729991424409bc9c522b44304b385abf6aef365db6a1f9e1",
+        "9dc1ecc26dc50bc3b958cfa5589536b8d155d39e1556b90362d7d7c2862eb5b6",
+        "b3847705aef078484b1fc1b0c6ad1d1b428141f58d8979405d92e8fc3f3e1b67",
+        "bb4cb7b61a4f51b98f72564106babe543f908a72b10443c28f8a1f23eb78d063",
+        "cbb4b64fb7e76eb27102b77c6208706f8316bf7bcdc05a2cd81407a21ff829cc",
+        "d529e0ef2ce561ad3d776d3da551c58df0451bcc66e0f3053fb13c213ae78e55"
+      ],
+      "evidence": "Loadable Python agent() wrapping the 13-tape 0909 chassis. Canonical tape sha256 intersection is non-empty."
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "crystalbaby/market-smart-farming-kaggriculture",
+      "to": "family:tape-shoprouter-first2shops144-plan648-13",
+      "evidence": "Canonical tape sha256 overlap with tape-shoprouter-first2shops144-plan648-13."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "guruprasaathas111/kaggriculture-structured-economic-policy-v2",
+      "to": "production-0909",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "e5528af1aaa601fb94decf7b66ec0f5b286c49bb1a98e01a442627fa07d03043",
+      "to_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "from_reward": 195744.0,
+      "to_reward": 195736.0,
+      "evidence": "Seed 0 vs PASS digest differs from production 0909. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "reyhanksatria/kaggriculture-dynamic-route-agent",
+      "to": "production-0909",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "290fe76c5cb4001306f2397a60e481d19d8e767b818740d624228f2552383d20",
+      "to_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "from_reward": 195893.0,
+      "to_reward": 195736.0,
+      "evidence": "Seed 0 vs PASS digest differs from production 0909. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "tetsutani/market-smart-farming-kaggriculture",
+      "to": "production-0909",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "626f3cbbc048e5c640c52a85592137155197172d13408007de79facca2c4a41c",
+      "to_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "from_reward": 196127.0,
+      "to_reward": 195736.0,
+      "evidence": "Seed 0 vs PASS digest differs from production 0909. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+      "to": "production-0909",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "630855177f9f6fd2689bdd53803b8e3d6d4bd12f89eb9fc4d83fd18482daa136",
+      "to_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "from_reward": 196012.0,
+      "to_reward": 195736.0,
+      "evidence": "Seed 0 vs PASS digest differs from production 0909. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "prvsiyan/kaggriculture-frontier-the-moon-counts-melons",
+      "to": "production-0909",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "263459a7e568d180063e7103c14b76130604ab26536c8fdbf0064032e3a9e89e",
+      "to_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "from_reward": 167072.0,
+      "to_reward": 195736.0,
+      "evidence": "Seed 0 vs PASS digest differs from production 0909. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "prvsiyan/kaggriculture-frontier-the-soil-remembers-rain",
+      "to": "production-0909",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "083aa6975b1e12dd6808ec121e0083b3ddbddbd1fdce7b1fcb7e4265b68be8e6",
+      "to_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "from_reward": 198892.0,
+      "to_reward": 195736.0,
+      "evidence": "Seed 0 vs PASS digest differs from production 0909. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+      "to": "production-0909",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
+      "to_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "from_reward": 195817.0,
+      "to_reward": 195736.0,
+      "evidence": "Seed 0 vs PASS digest differs from production 0909. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "crystalbaby/market-smart-farming-kaggriculture",
+      "to": "production-0909",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "ea6805d5a7a218d70eb15fe575890ca882c7a65bc742e3ee007a1e633982aaad",
+      "to_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "from_reward": 196165.0,
+      "to_reward": 195736.0,
+      "evidence": "Seed 0 vs PASS digest differs from production 0909. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "wraps",
+      "from": "dmitriigluzdov/kaggriculture-herd-safe-sale-window-lb-2700",
+      "to": "yhay81/shop-router-0909",
+      "overlay": "repair",
+      "tape_sha256_overlap": [
+        "03a5329f3158b9e7a322a475a757f39bdbe4d286f0f891bec9c38821f16e8f31",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "2c4391c9a5a63369cb9825ef527c992c9d270894ed0538f01e1ebf0ee996a278",
+        "426efecc46a06e01a9f9a04456f145429fd65aabc881672e7fffa14d8a50392c",
+        "65c4c525118a2a5336f3e99e12db6c0d0654abf29f101b215ab36dbbd6ad1c57",
+        "93816db80bf25ba33cbdd58b78983b6c4ff35ed347938c366fb65eb86e67bbb1",
+        "9417a741510ef0d4c2c0a806e335a8d09dd56f8fe134ea627cc73125e593104a",
+        "985c89d5f1eda67c729991424409bc9c522b44304b385abf6aef365db6a1f9e1",
+        "9dc1ecc26dc50bc3b958cfa5589536b8d155d39e1556b90362d7d7c2862eb5b6",
+        "b3847705aef078484b1fc1b0c6ad1d1b428141f58d8979405d92e8fc3f3e1b67",
+        "bb4cb7b61a4f51b98f72564106babe543f908a72b10443c28f8a1f23eb78d063",
+        "cbb4b64fb7e76eb27102b77c6208706f8316bf7bcdc05a2cd81407a21ff829cc",
+        "d529e0ef2ce561ad3d776d3da551c58df0451bcc66e0f3053fb13c213ae78e55"
+      ],
+      "evidence": "Loadable Python agent() wrapping the 13-tape 0909 chassis. Canonical tape sha256 intersection is non-empty."
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "dmitriigluzdov/kaggriculture-herd-safe-sale-window-lb-2700",
+      "to": "family:tape-shoprouter-first2shops144-plan648-13",
+      "evidence": "Canonical tape sha256 overlap with tape-shoprouter-first2shops144-plan648-13."
+    },
+    {
+      "type": "derived_from",
+      "from": "dmitriigluzdov/kaggriculture-herd-safe-sale-window-lb-2700",
+      "to": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+      "evidence": "Same main/router/policy/actions as Two Coins; settings sale_horizon 3 instead of 2. Overlay still starts at step 288. Seed 0 vs PASS digest 294837d1… reward 195776; Two Coins is 1c5e277a… / 195817. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "dmitriigluzdov/kaggriculture-herd-safe-sale-window-lb-2700",
+      "to": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "294837d1b4b8cc68d1883c503360d53774c938616f58cffa2048ef384161ec76",
+      "to_digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
+      "from_reward": 195776.0,
+      "to_reward": 195817.0,
+      "evidence": "Seed 0 vs PASS digest differs from Two Coins. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "dmitriigluzdov/kaggriculture-herd-safe-sale-window-lb-2700",
+      "to": "production-0909",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "294837d1b4b8cc68d1883c503360d53774c938616f58cffa2048ef384161ec76",
+      "to_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "from_reward": 195776.0,
+      "to_reward": 195736.0,
+      "evidence": "Seed 0 vs PASS digest differs from production 0909. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "wraps",
+      "from": "leoprovorov/two-coins-at-high-noon-small-improvement",
+      "to": "yhay81/shop-router-0909",
+      "overlay": "repair",
+      "tape_sha256_overlap": [
+        "03a5329f3158b9e7a322a475a757f39bdbe4d286f0f891bec9c38821f16e8f31",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "2c4391c9a5a63369cb9825ef527c992c9d270894ed0538f01e1ebf0ee996a278",
+        "426efecc46a06e01a9f9a04456f145429fd65aabc881672e7fffa14d8a50392c",
+        "65c4c525118a2a5336f3e99e12db6c0d0654abf29f101b215ab36dbbd6ad1c57",
+        "93816db80bf25ba33cbdd58b78983b6c4ff35ed347938c366fb65eb86e67bbb1",
+        "9417a741510ef0d4c2c0a806e335a8d09dd56f8fe134ea627cc73125e593104a",
+        "985c89d5f1eda67c729991424409bc9c522b44304b385abf6aef365db6a1f9e1",
+        "9dc1ecc26dc50bc3b958cfa5589536b8d155d39e1556b90362d7d7c2862eb5b6",
+        "b3847705aef078484b1fc1b0c6ad1d1b428141f58d8979405d92e8fc3f3e1b67",
+        "bb4cb7b61a4f51b98f72564106babe543f908a72b10443c28f8a1f23eb78d063",
+        "cbb4b64fb7e76eb27102b77c6208706f8316bf7bcdc05a2cd81407a21ff829cc",
+        "d529e0ef2ce561ad3d776d3da551c58df0451bcc66e0f3053fb13c213ae78e55"
+      ],
+      "evidence": "Loadable Python agent() wrapping the 13-tape 0909 chassis. Canonical tape sha256 intersection is non-empty."
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "leoprovorov/two-coins-at-high-noon-small-improvement",
+      "to": "family:tape-shoprouter-first2shops144-plan648-13",
+      "evidence": "Canonical tape sha256 overlap with tape-shoprouter-first2shops144-plan648-13."
+    },
+    {
+      "type": "derived_from",
+      "from": "leoprovorov/two-coins-at-high-noon-small-improvement",
+      "to": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+      "evidence": "First 960 router lines identical to Two Coins. Appended mirror overlay sets SALE_HORIZON=3 only if public farm tile similarity >= 0.90 for 6 steps and rival money-delta matches a horizon-2 probe. vs PASS seed 0 digest equals Two Coins; the extra path is dormant against PASS. Not a byte-identical notebook skin."
+    },
+    {
+      "type": "behaviorally_same_as",
+      "from": "leoprovorov/two-coins-at-high-noon-small-improvement",
+      "to": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
+      "evidence": "Seed 0 vs PASS action digest matches dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "leoprovorov/two-coins-at-high-noon-small-improvement",
+      "to": "production-0909",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
+      "to_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "from_reward": 195817.0,
+      "to_reward": 195736.0,
+      "evidence": "Seed 0 vs PASS digest differs from production 0909. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "wraps",
+      "from": "hgh1024/kaggriculture-herd-safe-v2-sale-horizon-2",
+      "to": "yhay81/shop-router-0909",
+      "overlay": "clone",
+      "tape_sha256_overlap": [
+        "03a5329f3158b9e7a322a475a757f39bdbe4d286f0f891bec9c38821f16e8f31",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "2c4391c9a5a63369cb9825ef527c992c9d270894ed0538f01e1ebf0ee996a278",
+        "426efecc46a06e01a9f9a04456f145429fd65aabc881672e7fffa14d8a50392c",
+        "65c4c525118a2a5336f3e99e12db6c0d0654abf29f101b215ab36dbbd6ad1c57",
+        "93816db80bf25ba33cbdd58b78983b6c4ff35ed347938c366fb65eb86e67bbb1",
+        "9417a741510ef0d4c2c0a806e335a8d09dd56f8fe134ea627cc73125e593104a",
+        "985c89d5f1eda67c729991424409bc9c522b44304b385abf6aef365db6a1f9e1",
+        "9dc1ecc26dc50bc3b958cfa5589536b8d155d39e1556b90362d7d7c2862eb5b6",
+        "b3847705aef078484b1fc1b0c6ad1d1b428141f58d8979405d92e8fc3f3e1b67",
+        "bb4cb7b61a4f51b98f72564106babe543f908a72b10443c28f8a1f23eb78d063",
+        "cbb4b64fb7e76eb27102b77c6208706f8316bf7bcdc05a2cd81407a21ff829cc",
+        "d529e0ef2ce561ad3d776d3da551c58df0451bcc66e0f3053fb13c213ae78e55"
+      ],
+      "evidence": "Loadable Python agent() wrapping the 13-tape 0909 chassis. Canonical tape sha256 intersection is non-empty."
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "hgh1024/kaggriculture-herd-safe-v2-sale-horizon-2",
+      "to": "family:tape-shoprouter-first2shops144-plan648-13",
+      "evidence": "Canonical tape sha256 overlap with tape-shoprouter-first2shops144-plan648-13."
+    },
+    {
+      "type": "derived_from",
+      "from": "hgh1024/kaggriculture-herd-safe-v2-sale-horizon-2",
+      "to": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+      "evidence": "Byte-identical hot-path files to Two Coins including sale_horizon 2. Notebook wrapper only. Discard from analysis."
+    },
+    {
+      "type": "behaviorally_same_as",
+      "from": "hgh1024/kaggriculture-herd-safe-v2-sale-horizon-2",
+      "to": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
+      "evidence": "Seed 0 vs PASS action digest matches dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "hgh1024/kaggriculture-herd-safe-v2-sale-horizon-2",
+      "to": "production-0909",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
+      "to_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "from_reward": 195817.0,
+      "to_reward": 195736.0,
+      "evidence": "Seed 0 vs PASS digest differs from production 0909. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "wraps",
+      "from": "sunil123kumar/kaggriculture-sale-window",
+      "to": "yhay81/shop-router-0909",
+      "overlay": "clone",
+      "tape_sha256_overlap": [
+        "03a5329f3158b9e7a322a475a757f39bdbe4d286f0f891bec9c38821f16e8f31",
+        "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919",
+        "2c4391c9a5a63369cb9825ef527c992c9d270894ed0538f01e1ebf0ee996a278",
+        "426efecc46a06e01a9f9a04456f145429fd65aabc881672e7fffa14d8a50392c",
+        "65c4c525118a2a5336f3e99e12db6c0d0654abf29f101b215ab36dbbd6ad1c57",
+        "93816db80bf25ba33cbdd58b78983b6c4ff35ed347938c366fb65eb86e67bbb1",
+        "9417a741510ef0d4c2c0a806e335a8d09dd56f8fe134ea627cc73125e593104a",
+        "985c89d5f1eda67c729991424409bc9c522b44304b385abf6aef365db6a1f9e1",
+        "9dc1ecc26dc50bc3b958cfa5589536b8d155d39e1556b90362d7d7c2862eb5b6",
+        "b3847705aef078484b1fc1b0c6ad1d1b428141f58d8979405d92e8fc3f3e1b67",
+        "bb4cb7b61a4f51b98f72564106babe543f908a72b10443c28f8a1f23eb78d063",
+        "cbb4b64fb7e76eb27102b77c6208706f8316bf7bcdc05a2cd81407a21ff829cc",
+        "d529e0ef2ce561ad3d776d3da551c58df0451bcc66e0f3053fb13c213ae78e55"
+      ],
+      "evidence": "Loadable Python agent() wrapping the 13-tape 0909 chassis. Canonical tape sha256 intersection is non-empty."
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "sunil123kumar/kaggriculture-sale-window",
+      "to": "family:tape-shoprouter-first2shops144-plan648-13",
+      "evidence": "Canonical tape sha256 overlap with tape-shoprouter-first2shops144-plan648-13."
+    },
+    {
+      "type": "derived_from",
+      "from": "sunil123kumar/kaggriculture-sale-window",
+      "to": "dmitriigluzdov/kaggriculture-herd-safe-sale-window-lb-2700",
+      "evidence": "Byte-identical hot-path files to Herd-Safe 2700 including sale_horizon 3. Clone of the horizon-3 variant, not of Two Coins 2600. Discard from analysis."
+    },
+    {
+      "type": "behaviorally_same_as",
+      "from": "sunil123kumar/kaggriculture-sale-window",
+      "to": "dmitriigluzdov/kaggriculture-herd-safe-sale-window-lb-2700",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "digest": "294837d1b4b8cc68d1883c503360d53774c938616f58cffa2048ef384161ec76",
+      "evidence": "Seed 0 vs PASS action digest matches dmitriigluzdov/kaggriculture-herd-safe-sale-window-lb-2700. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "sunil123kumar/kaggriculture-sale-window",
+      "to": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "294837d1b4b8cc68d1883c503360d53774c938616f58cffa2048ef384161ec76",
+      "to_digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
+      "from_reward": 195776.0,
+      "to_reward": 195817.0,
+      "evidence": "Seed 0 vs PASS digest differs from Two Coins. vs-PASS cash is identity, not W/D/L."
+    },
+    {
+      "type": "behaviorally_distinct_from",
+      "from": "sunil123kumar/kaggriculture-sale-window",
+      "to": "production-0909",
+      "probe": {
+        "kind": "g0_pass_digest",
+        "engine_pin": "kaggle-environments==1.32.7",
+        "seed": 0,
+        "opponent": "pass",
+        "harness": "tools.isolated_file_agent.fingerprint_vs_pass"
+      },
+      "from_digest": "294837d1b4b8cc68d1883c503360d53774c938616f58cffa2048ef384161ec76",
+      "to_digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9",
+      "from_reward": 195776.0,
+      "to_reward": 195736.0,
+      "evidence": "Seed 0 vs PASS digest differs from production 0909. vs-PASS cash is identity, not W/D/L."
     }
   ]
 }

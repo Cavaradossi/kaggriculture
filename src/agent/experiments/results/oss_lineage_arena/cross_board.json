@@ -1,0 +1,387 @@
+{
+  "kind": "cross_board",
+  "captured_at": "2026-09-11T16:19:42.279443+00:00",
+  "source": "tools/oss_arena.py cross-board",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "seeds": "4884-4891",
+  "wrap_winner": "two_coins_repair",
+  "skipped": [
+    {
+      "pair": [
+        "production_0909",
+        "wrap_winner"
+      ],
+      "reason": "already_in_wrap_round_robin"
+    }
+  ],
+  "pairwise": [
+    {
+      "player_a": "production_0909",
+      "player_b": "shop_router_0911_simple",
+      "n_games": 16,
+      "summary": {
+        "n": 8,
+        "wins": 0,
+        "draws": 0,
+        "losses": 8,
+        "paired_score": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.3244156195108769,
+        "cluster_rule": "per_game_wdl_mean_by_seed",
+        "rows": [
+          {
+            "cluster": 4884,
+            "games": 2,
+            "margin_sum": -172440.0,
+            "mean_margin": -86220.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4885,
+            "games": 2,
+            "margin_sum": -171420.0,
+            "mean_margin": -85710.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4886,
+            "games": 2,
+            "margin_sum": -92878.0,
+            "mean_margin": -46439.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4887,
+            "games": 2,
+            "margin_sum": -200882.0,
+            "mean_margin": -100441.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4888,
+            "games": 2,
+            "margin_sum": -118840.0,
+            "mean_margin": -59420.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4889,
+            "games": 2,
+            "margin_sum": -114180.0,
+            "mean_margin": -57090.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4890,
+            "games": 2,
+            "margin_sum": -190882.0,
+            "mean_margin": -95441.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4891,
+            "games": 2,
+            "margin_sum": -118372.0,
+            "mean_margin": -59186.0,
+            "outcome": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "player_a": "production_0909",
+      "player_b": "tschinkel",
+      "n_games": 16,
+      "summary": {
+        "n": 8,
+        "wins": 8,
+        "draws": 0,
+        "losses": 0,
+        "paired_score": 1.0,
+        "ci_low": 0.6755843804891231,
+        "ci_high": 1.0,
+        "cluster_rule": "per_game_wdl_mean_by_seed",
+        "rows": [
+          {
+            "cluster": 4884,
+            "games": 2,
+            "margin_sum": 32562.0,
+            "mean_margin": 16281.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4885,
+            "games": 2,
+            "margin_sum": 35755.0,
+            "mean_margin": 17877.5,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4886,
+            "games": 2,
+            "margin_sum": 14674.0,
+            "mean_margin": 7337.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4887,
+            "games": 2,
+            "margin_sum": 11316.0,
+            "mean_margin": 5658.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4888,
+            "games": 2,
+            "margin_sum": 35692.0,
+            "mean_margin": 17846.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4889,
+            "games": 2,
+            "margin_sum": 6268.0,
+            "mean_margin": 3134.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4890,
+            "games": 2,
+            "margin_sum": 23544.0,
+            "mean_margin": 11772.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4891,
+            "games": 2,
+            "margin_sum": 25866.0,
+            "mean_margin": 12933.0,
+            "outcome": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "player_a": "shop_router_0911_simple",
+      "player_b": "tschinkel",
+      "n_games": 16,
+      "summary": {
+        "n": 8,
+        "wins": 8,
+        "draws": 0,
+        "losses": 0,
+        "paired_score": 1.0,
+        "ci_low": 0.6755843804891231,
+        "ci_high": 1.0,
+        "cluster_rule": "per_game_wdl_mean_by_seed",
+        "rows": [
+          {
+            "cluster": 4884,
+            "games": 2,
+            "margin_sum": 27230.0,
+            "mean_margin": 13615.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4885,
+            "games": 2,
+            "margin_sum": 11894.0,
+            "mean_margin": 5947.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4886,
+            "games": 2,
+            "margin_sum": 12144.0,
+            "mean_margin": 6072.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4887,
+            "games": 2,
+            "margin_sum": 11468.0,
+            "mean_margin": 5734.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4888,
+            "games": 2,
+            "margin_sum": 2724.0,
+            "mean_margin": 1362.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4889,
+            "games": 2,
+            "margin_sum": 5242.0,
+            "mean_margin": 2621.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4890,
+            "games": 2,
+            "margin_sum": 852.0,
+            "mean_margin": 426.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4891,
+            "games": 2,
+            "margin_sum": 3814.0,
+            "mean_margin": 1907.0,
+            "outcome": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "player_a": "shop_router_0911_simple",
+      "player_b": "wrap_winner",
+      "n_games": 16,
+      "summary": {
+        "n": 8,
+        "wins": 3,
+        "draws": 0,
+        "losses": 5,
+        "paired_score": 0.375,
+        "ci_low": 0.13684175946152105,
+        "ci_high": 0.6942621454161981,
+        "cluster_rule": "per_game_wdl_mean_by_seed",
+        "rows": [
+          {
+            "cluster": 4884,
+            "games": 2,
+            "margin_sum": 1572.0,
+            "mean_margin": 786.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4885,
+            "games": 2,
+            "margin_sum": -38679.0,
+            "mean_margin": -19339.5,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4886,
+            "games": 2,
+            "margin_sum": 4092.0,
+            "mean_margin": 2046.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4887,
+            "games": 2,
+            "margin_sum": 5714.0,
+            "mean_margin": 2857.0,
+            "outcome": 1.0
+          },
+          {
+            "cluster": 4888,
+            "games": 2,
+            "margin_sum": -26352.0,
+            "mean_margin": -13176.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4889,
+            "games": 2,
+            "margin_sum": -13194.0,
+            "mean_margin": -6597.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4890,
+            "games": 2,
+            "margin_sum": -19922.0,
+            "mean_margin": -9961.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4891,
+            "games": 2,
+            "margin_sum": -18420.0,
+            "mean_margin": -9210.0,
+            "outcome": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "player_a": "tschinkel",
+      "player_b": "wrap_winner",
+      "n_games": 16,
+      "summary": {
+        "n": 8,
+        "wins": 0,
+        "draws": 0,
+        "losses": 8,
+        "paired_score": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.3244156195108769,
+        "cluster_rule": "per_game_wdl_mean_by_seed",
+        "rows": [
+          {
+            "cluster": 4884,
+            "games": 2,
+            "margin_sum": -30458.0,
+            "mean_margin": -15229.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4885,
+            "games": 2,
+            "margin_sum": -33966.0,
+            "mean_margin": -16983.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4886,
+            "games": 2,
+            "margin_sum": -12902.0,
+            "mean_margin": -6451.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4887,
+            "games": 2,
+            "margin_sum": -10546.0,
+            "mean_margin": -5273.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4888,
+            "games": 2,
+            "margin_sum": -34218.0,
+            "mean_margin": -17109.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4889,
+            "games": 2,
+            "margin_sum": -19848.0,
+            "mean_margin": -9924.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4890,
+            "games": 2,
+            "margin_sum": -22728.0,
+            "mean_margin": -11364.0,
+            "outcome": 0.0
+          },
+          {
+            "cluster": 4891,
+            "games": 2,
+            "margin_sum": -23184.0,
+            "mean_margin": -11592.0,
+            "outcome": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "crashed": [],
+  "root_main_py_changed": false,
+  "note": "Public 0911 Simple is not the private 0911 and is not a production candidate. Winning here does not authorize replacing root main.py."
+}

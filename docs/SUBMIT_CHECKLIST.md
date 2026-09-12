@@ -12,7 +12,16 @@ results, submission IDs, scores, hashes, and limits do not satisfy a current run
 
 ## Candidate Evidence
 
-- [ ] The card is `PRODUCTION_CANDIDATE`, its unique behavioral change is recorded, and all preregistered train/validation/holdout gates passed without retuning.
+Isolated public-agent copy (no new fitted policy):
+
+- [ ] Unique change is the frozen extract package; git root may stay unchanged.
+- [ ] Seed 0 vs PASS fingerprint differs from every prior submission lineage.
+- [ ] Package smoke is schema-valid; `submission_guard` returns `allowed: true`.
+- [ ] Do **not** run train/validation/holdout or overnight paired panels for the copy.
+
+Own policy change:
+
+- [ ] Own policy: preregistered **8/8/8** (unless the card names `budget_class=overnight`) H2H vs frozen control passed without retuning; train fail stops the card.
 - [ ] The candidate is `STRICTLY_BETTER` against every required frozen control; crash, illegal-action, timeout, disaster, and preregistered tail-risk gates pass.
 - [ ] A fixed-probe action trace differs from every prior submission lineage intended as a control, and its behavior fingerprint is recorded.
 

@@ -39,13 +39,14 @@ Other behavioral changes still require a separate gate.
 - 根目录 `AGENTS.md` 是不含日期、排名、提交 ID、动态分数和当前策略判断的稳定 bootstrap / 接管契约；coding agent 必须先读它。动态接管状态只写 `RESEARCH.md`，因此不再建立 `TAKEOVER*.md` 或复制型 master prompt。
 - `COMPETITION_OVERVIEW.md`：稳定赛事事实；`MODELING.md`：机制模型、证据边界与长期结论；本文件：当前实施契约、依赖、门禁和迁移说明。
 - `PROBLEM_MAP.md`：稳定子问题合同，把理论编译为输入、输出、信息边界、oracle、任务指标、预算和依赖；不记录当前实验状态。
-- `RESEARCH.md`：唯一的当前研究索引，承接 hypothesis → preregistration → experiment → evidence → decision；原始 JSON 仍在 `replay_catalog/`，不在文档中复制大表。
+- `RESEARCH.md`：唯一的当前研究索引，承接 hypothesis → preregistration → experiment → evidence → decision；原始 JSON 仍在 `replay_catalog/`，不在文档中复制大表。操作者本机 `~/.workbuddy/KAGGRICULTURE_STATE.md` 只是该索引的缓存：不进 Git、不可引用、不得复制进 `docs/`。coding agent 上手仍走 `AGENTS.md` 阅读顺序。
 - `PERSPECTIVES_ANALYSIS.md`：多专家假设生成器，只提出可证伪方向，不记录提交或宣称结论。
 - `SUBMISSIONS.md`、`REPLAY_GOVERNANCE.md`、`TESTING.md`、`SUBMIT_CHECKLIST.md`：分别负责上传台账与 artifact 复盘、回放审计、测试契约和出包门禁。
+- **不建仓库级 `CHANGELOG.md`。** 研究决策走 `RESEARCH.md` → 完成后进 `EXPERIMENT_HISTORY.md`；上传走 `SUBMISSIONS.md`；实施契约走本文件。Kaggle 账号/队伍改名不是研究卡：耐久句柄写入 `replay_catalog/references/operator-identity.json`（`kind=operator_kaggle_identity`，须有 `captured_at`/`source`/`kind`）。当前用户名 `hoowoo`、`team_id` `16658365`、展示名 `CavaradØssi`、队名 `OnlyFarms`；旧队名 `Hoo Woo` 留在 `former_team_names` / `team_name_aliases`。更新触发：Kaggle 展示名、队名、用户名或 TeamId 变化。比赛结束且不再拉回放后可随 catalog 退休。GitHub owner `Cavaradossi` 与 Kaggle 展示名不是同一字段。鉴权文件 `~/.kaggle/access_token` 绑用户名，改展示名/队名不必换 token，也不得入库。
 - **历史档案分离**：原 §15 明细与 §16 施工复盘已原样迁入 `EXPERIMENT_HISTORY.md`；不再向 Blueprint 追加日期型流水账。新研究只更新 `RESEARCH.md`，只有改变实施契约、门禁或长期机制模型时才回写本文件或 `MODELING.md`。
 - **Git 纪律**：`main` 是当前事实源；短期实验分支统一命名为 `exp/<os>/<topic>`。不重写已推送历史；实验分支必须在一个可审计里程碑合并。一个实验提交至少应成组包含 preregistration、代码、结果 JSON、结论索引；禁止为同一实验拆出“指令 / 中间输出 / 复述”多个 docs-only 提交。线上提交用 annotated tag `sub/YYYY-MM-DD-<slug>-<submission-id>` 追踪；同一包/同一 lineage 的重提保留多个 submission tag，并在 tag message 标明 shared package lineage。额度不是提交 KPI。
 - **漏预注册处置**：不得在看到结果后补写伪 preregistration。此类实验标为 `UNREGISTERED_POSTHOC`，保留原始产物并另写结构化 decision；只能否定已测试的具体实现，不能授权晋级、读取 holdout 或关闭整个架构族。
-- **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。过夜作业必须可断点续跑（JSONL 按局追加）、写心跳文件（进程、当前局、开始时刻），并把墙钟写成「局数 × 已测秒/局 × 分割数」，再按约两倍留量。只写 train 局数不算墙钟：`CARD-OSS-0909-ISOLATED-ADOPT` 预注册只报 train 640 局，三门合计约 1920 局，实测约 3 小时。单卡因前提不成立而停止时，机器应接下一条已预注册作业，而不是空转。没有可执行生成器或未读 seed 矩阵时，禁止用旋钮笛卡尔积填满夜间。
+- **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。过夜作业必须可断点续跑（JSONL 按局追加）、写心跳文件（进程、当前局、开始时刻），并把墙钟写成「局数 × 已测秒/局 × 分割数」，再按约两倍留量。只写 train 局数不算墙钟。**默认 EVAL-01 不是过夜**：8/8/8 H2H，目标 ≤ 20 分钟。`CARD-OSS-0909-ISOLATED-ADOPT` 那种 train 640 × 三门约 1920 局 / 约 3 小时，只有卡上写了 `budget_class=overnight` 才允许。单卡因前提不成立而停止时，机器应停下报告，而不是自动开下一张过夜矩阵。没有可执行生成器或未读 seed 矩阵时，禁止用旋钮笛卡尔积填满夜间。
 - **环境命名与重建**：`.venv` 永远表示当前 main 的默认引擎；`python tools/bootstrap_env.py` 从 `requirements-dev.txt` + `requirements-engine.txt` 重建它。历史复现使用 `.venv-kaggriculture-<version>`，例如 `--historical` 创建 1.32.6。禁止通过移动/重命名 venv 目录升级；venv 内脚本和 `.pth` 可能含绝对路径。所有 `.venv*` 均不进入 Git 或 package。
 
 `PROBLEM_MAP.md` 只有在子问题边界、接口、oracle、指标族、预算等级或依赖关系发生持久变化时更新。它与 `MODELING.md` 不重复推导公式，也不得追加提交分数、实验日志、当前参数或阶段施工记录；当前实例统一由 `RESEARCH.md` 的研究卡片引用。比赛结束或问题合同迁入通用基准库后，该文件可退休。
@@ -195,6 +196,12 @@ tools/                       # 均不随包发布
   scripted_opponent_matrix.py # P2 closed-loop scripted opponent matrix runner（promotion gate）
   isolated_file_agent.py     # spawn IsolatedFileAgent；不 import 根 main.py
   opponent_shelf.py          # 对手台 scan/audit/append/extract/fingerprint
+  oss_lineage.py             # OSS 血缘 DAG：audit / add-0911 / add-wrap / identity / ingest-sale-window（不开局）
+  oss_sale_window_screen.py  # 卖窗本拉取/提取/seed-0-vs-PASS 换皮筛；不开局
+  oss_sale_window_h2h.py     # 卖窗 8/8/8 H2H；不开过夜矩阵；不改根包
+  oss_arena.py               # 13 盘包装循环赛与 0911 交叉对照；JSONL 断点
+  oss_kernel_scan.py         # dateRun-50 哈希差；不开局、不画边
+  operator_identity.py       # 读取 operator-identity.json；队名别名
   day_option_compiler.py     # P2 offline day-boundary option labels and feasibility transitions
   smoke720.py                # 720 回合冒烟
   run_episode.py             # 对手矩阵基准（pass/random/starter/自定义 + --seed）
@@ -358,7 +365,7 @@ King 保持原提交打印行为，不增加在线编号计算。
 | **E3** | 动物三项 + `CAP_ONGOING_FERT_CAP` 已验证，且动物账本行已按固定 `base=1/CARE+1/HARVEST全收` 语义重建为 `ledger-derived` | 最小动物 L2a 闭环 | ≥1 个可跑动物 archetype + 预注册记录 | T5 全绿（无结构性自毁）；相对 E2 冻结基线的竞争回归**不劣化**（预注册边界判定）；未达成则按 §14 回退深品 ± 限量 melon |
 | **E4** | `CAP_TOWN_BOUNDARY` verified 且吸收行已重建为 `ledger-derived` | 整数排程—价格—逐日吸收—动作联立账本；L2b 搜动物/wheat/hand/fertilizer | L2b `param_grid` + 候选账本打分表（含 `binding_constraint` 与共享采购成本路径） | T2 全绿；**每个入网格候选均通过 `can_enter_param_grid`**；胜出候选相对 E2 基线的终局可清算价值提升越过预注册边界 |
 | **E5** | E4 | 在胜出核心上搜 `BUY_LAND`/通路/shed/weed | 扩地/通路候选集 + reactive champion 配对记录 | 账本只作筛选；生产 land cap 必须在相同 seed/座位/对手 A/B 中同时不回退 mean/min reward，且 T4/T6 全绿。2026-08-11 修复 seed-priority 和分回合买地后，cap1/2 × 5 seeds × 双座位 × reactive champion：mean 53,970.4/42,896.0、min 34,049/22,163，cap2 不晋级。顶尖 replay 常见 day6/day10 双扩地，故 E5 的“第二块新地”保持 reopened，下一次实验需捆绑路线/销售策略而非只抬 cap。 |
-| **E6** | `CAP_OPP_FLOW_IDENTIFIABILITY` 实验已执行并登记 | 建带来源/许可/版本/哈希的对手区间库，校准追踪器并对消费者做开关消融 | `opponent_intervals` 更新规则 + 标定报告 + threshold/shift 配对结果 | tracker 覆盖率/宽度/p99 通过；消费者只有在每类对手均有 reward 增益、无 margin 回退且无负配对时才上线，否则保留观测并默认关闭 |
+| **E6** | `CAP_OPP_FLOW_IDENTIFIABILITY` 实验已执行并登记 | 建带来源/版本/哈希的对手区间库，校准追踪器并对消费者做开关消融；不审查许可证 | `opponent_intervals` 更新规则 + 标定报告 + threshold/shift 配对结果 | tracker 覆盖率/宽度/p99 通过；消费者只有在每类对手均有 reward 增益、无 margin 回退且无负配对时才上线，否则保留观测并默认关闭 |
 | **E7** | E5 且 E6 | 接 L3 市场否定/共享份额/滴卖/清算倒推 | L3 分支开关 + 预注册对照 | 四条红线全过；T6 三类全绿；相对 E5 冻结基线竞争回归不劣化；未达成则冻结简化 L3（§14） |
 
 每层同时做广度搜索；无人过上一层先 widen 不 deepen。任一层退出判据未达成时，回退动作由 §14 指定，**不得**降低判据。
@@ -455,8 +462,10 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 
 `docs/OPEN_SOURCE_COMPARISON.md` 负责维护公开方案的结构级审计、可复现来源、与本地架构的差距，以及代码卫生候选项。它不授权生产参数、提交或删除历史实验资产；任何策略变更仍须经过 `RESEARCH.md` 的研究卡和既有门禁。更新触发条件是新增可复现公开实现、确认本地模块边界漂移，或完成一次卫生清理。完成对应移植/清理并记录证据后，相关条目转为历史记录，不另建日期型文档。
 
-机器可读家族指纹在 `replay_catalog/references/oss-families.json`（`kind=oss_family_fingerprint`）。`family_id` 只来自可执行键（磁带规范化哈希、切点、第一笔 `BUY_LAND`、开局雇工/牲口/种子）；同一磁带加后处理只加 `overlay` 标签，不另开家族。`overlay` 可以是 `repair` / `economic` / `terminal_search` / `livestock` / `packaging` / `clone`，同磁带不是同策略。作者名和 notebook 标题不是键。13 盘、前两家商店@144 / 终局 plan 2@648 的 `tape-shoprouter-first2shops144-plan648-13` 与 4 盘 `tape-shopforge-yarn144-egg648` 分开：开局和买地可以相同，甚至共享一条磁带哈希，只要盘数或切点特征不同就不得并家。追加成员不得改已有 `family_id` 或已钉死的 `tape_sha256`。原始 notebook 字节若存在则留在 gitignored `.research/open_source/`，由 `tools/audit_open_source.py` 登记。本 checkout 可以没有该目录。
+机器可读家族指纹在 `replay_catalog/references/oss-families.json`（`kind=oss_family_fingerprint`）。`family_id` 只来自可执行键（磁带规范化哈希、切点、第一笔 `BUY_LAND`、开局雇工/牲口/种子）；同一磁带加后处理只加 `overlay` 标签，不另开家族。`overlay` 可以是 `repair` / `economic` / `terminal_search` / `livestock` / `packaging` / `clone`，同磁带不是同策略。作者名和 notebook 标题不是键。13 盘、前两家商店@144 / 终局 plan 2@648 的 `tape-shoprouter-first2shops144-plan648-13` 与 4 盘 `tape-shopforge-yarn144-egg648` 分开：开局和买地可以相同，甚至共享一条磁带哈希，只要盘数或切点特征不同就不得并家。14 盘公开简化底盘 `tape-shoprouter-first2shops144-plan648-14`（`yhay81/shop-router-0911-simple`）另开一行：规范化磁带 sha256 与 13 盘家族交集为空，不得写 `shares_payload_with` 到 13 盘行。追加成员不得改已有 `family_id` 或已钉死的 `tape_sha256`。原始 notebook 字节若存在则留在 gitignored `.research/open_source/`，由 `tools/audit_open_source.py` 登记。本 checkout 可以没有该目录。
+
+开源派生图是 `replay_catalog/references/oss-lineage-dag.json`（`kind=oss_lineage_dag`）。它回答「谁从谁来、是否共享磁带字节、谁包装谁、行为探针是否相同」，不替代 `family_id`，不进对手台，不授权上传。边类型仅限 `derived_from`、`shares_payload_with`、`wraps`、`behaviorally_same_as`、`behaviorally_distinct_from`。`shares_payload_with` 必须有规范化磁带 sha256 交集；`wraps` 还要求可加载 Python `agent()`。`behaviorally_same_as` 必须带命名探针与引擎 pin，禁止用单次相同输出判等价。`yhay81/shop-router-0911-simple` 是公开简化参考节点：14 条 719 步磁带、64 个商店对、无修补层；不是生产 0909 的等价更新，也不是作者私有 0911。更新触发：新拉到可哈希 notebook 且与已有节点磁带/入口哈希不同。原始 notebook 留在 gitignored `.research/open_source/`。扫描器 `tools/oss_kernel_scan.py` 只写 gitignored 哈希差；入库仍须人工 `add-wrap` / 新家族行，禁止扫描器画边或开局。13 盘包装循环赛与 0911 交叉对照是 `tools/oss_arena.py` 的离线工具，默认 pytest 不跑过夜对局。不写许可证审查、不因许可证停手。
 
 线上走路/买地推测只写入带日期的 `replay_catalog/references/top-tape-census-<UTC-date>.json`（`kind=public_tape_census`），按 `submission_id` + `captured_at` 钉死，不写入 `RESEARCH.md` 现榜表，也不另建开源档案文档。匹配某 `family_id` 不等于打赢该族线上策略，不授权拼接或上传。时效窗口见 `docs/REPLAY_GOVERNANCE.md`。
 
-可执行对照走 `replay_catalog/opponent_shelf.json`：git 跟踪的 `kind=file` 行必须 fail-closed；`kind=research_untracked` 指向 gitignored `.research/open_source/extracted_agents/<id>/main.py`，CI 缺文件 skip。同一 `source_sha256` 只保留 canonical `agent_id`，马甲进 `aliases`。UNVERIFIED 源码不得复制进 `src/agent`、根 `main.py` 或 `tests/fixtures/opponents/`，除非该 notebook 已按与公开 King / Tschinkel 相同流程完成许可证审查且审查记录可复核。通过后只允许拷进夹具；根入口仍须闭环门才替换。两文件互打用 `tools/isolated_file_agent.py`。`tools/winrate_gate.py --mode file` 不再 import 根 King。
+可执行对照走 `replay_catalog/opponent_shelf.json`：git 跟踪的 `kind=file` 行必须 fail-closed；`kind=research_untracked` 指向 gitignored `.research/open_source/extracted_agents/<id>/main.py`，CI 缺文件 skip。同一 `source_sha256` 只保留 canonical `agent_id`，马甲进 `aliases`。可加载公开提取物可当对手打；隔离打包或换根入口仍须闭环配对门禁，**不另开许可证审查、不因许可证停手**。两文件互打用 `tools/isolated_file_agent.py`。`tools/winrate_gate.py --mode file` 不再 import 根 King。

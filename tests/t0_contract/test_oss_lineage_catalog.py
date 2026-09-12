@@ -44,6 +44,10 @@ def test_oss_families_has_shoprouter_13_distinct_from_shopforge():
     assert members["dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650"] == "repair"
     assert members["crystalbaby/market-smart-farming-kaggriculture"] == "clone"
     assert members["prvsiyan/kaggriculture-frontier-the-soil-remembers-rain"] == "livestock"
+    assert members["dmitriigluzdov/kaggriculture-herd-safe-sale-window-lb-2700"] == "repair"
+    assert members["leoprovorov/two-coins-at-high-noon-small-improvement"] == "repair"
+    assert members["hgh1024/kaggriculture-herd-safe-v2-sale-horizon-2"] == "clone"
+    assert members["sunil123kumar/kaggriculture-sale-window"] == "clone"
     assert shopforge["n_tapes"] == 4
     shared = "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919"
     assert shared in shop13["tape_sha256"]
@@ -52,6 +56,27 @@ def test_oss_families_has_shoprouter_13_distinct_from_shopforge():
     ids = [f["family_id"] for f in doc["families"]]
     assert ids.count("tape-shopforge-yarn144-egg648") == 1
     assert ids.count("tape-shoprouter-first2shops144-plan648-13") == 1
+
+
+def test_oss_families_has_shoprouter_14_distinct_from_13():
+    doc = assert_external_evidence(_load(FAMILIES), FAMILIES)
+    shop14 = next(
+        f for f in doc["families"] if f["family_id"] == "tape-shoprouter-first2shops144-plan648-14"
+    )
+    shop13 = next(
+        f for f in doc["families"] if f["family_id"] == "tape-shoprouter-first2shops144-plan648-13"
+    )
+    assert shop14["n_tapes"] == 14
+    assert len(shop14["tape_sha256"]) == 14
+    assert shop14["tape_len"] == 719
+    assert shop14["named_shop_pairs"] == 64
+    assert shop14["switches"][0] == {"step": 144, "feature": "first_two_shops"}
+    assert shop14["switches"][1] == {"step": 648, "feature": "terminal_plan_2"}
+    assert set(shop14["tape_sha256"]).isdisjoint(shop13["tape_sha256"])
+    members = {m["source"]: m["overlay"] for m in shop14["members"]}
+    assert members["yhay81/shop-router-0911-simple"] == "none"
+    ids = [f["family_id"] for f in doc["families"]]
+    assert ids.count("tape-shoprouter-first2shops144-plan648-14") == 1
 
 
 def test_top_tape_census_keys_rows_by_submission_not_as_current_board():

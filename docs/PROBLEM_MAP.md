@@ -110,6 +110,7 @@ EVAL-01 ────────────────────────
 - **方法**：预注册消融、双座位 seed cluster、Wilson/bootstrap、CVaR、对手分层。
 - **输入/输出**：冻结 candidate/control、**冻结 opponent shelf**（`replay_catalog/opponent_shelf.json` 的 IsolatedFileAgent 行）、splits -> promote/reject/continue/inconclusive。公开买麦标签与 replay 分组不是 shelf 行。
 - **判定**：唯一变化、独立 split、0 crash/illegal、风险和性能门；public score 仅是长窗口外部证据。
+- **预算默认（人等得完）**：每个 split **8** 个未见 seed、双座位、对冻结对照 **直接 H2H**。Wilson n = 8；8 连胜即可 `STRICTLY_BETTER`（`ci_low≈0.675>0.5`）。train 失败立即停，不读 val/holdout。默认墙钟目标 **≤ 20 分钟**（按已测秒/局 × 局数写进卡，禁止只报 train 局数）。**禁止**把 64 seed × 双座位 × 多对手 × 三门（约 1920 局 / 数小时）当成默认。更大 n、场上第二考官或过夜矩阵必须在该卡写明 `budget_class=overnight`、局数和墙钟；未写则按 8/8/8 H2H。隔离拷贝公开 agent 不走本条，见 `AGENTS.md` 第 11 条。
 - **指标**：每局现金先判 W/D/L（`>`/`=`/`<` → 1/0.5/0），再按 seed（或 cluster key）取均值；Wilson 的 n 是 seed 数，不得把双座位当两次独立 Bernoulli。`margin_sum` / mean margin / CVaR 另报，不进入 `paired_score` 与 `STRICTLY_BETTER`。历史 verdict 仍按当时口径阅读。
 - **边界**：对旧弱锚点饱和、self-play 或单一 scripted bot 的胜率不能证明 field 泛化。冻结高分层 replay-agent 是压力输入，不是该队线上策略；打赢轨迹不能单独称为击败 leaderboard leader。King 家族变体（开局买麦微调、同指纹克隆）不得用族内镜像 H2H 授权上传；上传前必须过族外 IsolatedFileAgent 面板。面板上的配对 W/D/L 是「该 seed 上候选相对对照是否更好」，不是候选对对手的逐局平局。
 - **磁带 OOD**：对手池 OOD 用本问题的考官（Tschinkel 与商店磁带），不能用 vs-PASS 或 King 族内镜像代替。

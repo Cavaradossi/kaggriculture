@@ -1,0 +1,64 @@
+{
+  "id": "OSS-LINEAGE-ARENA-001",
+  "card": "CARD-OSS-LINEAGE-ARENA",
+  "status": "RUNNING",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "branch": "exp/win/oss-lineage-arena",
+  "problem_ids": ["EVAL-01"],
+  "hypothesis": "On the 13-tape shop-router payload, digest-unique loadable wraps can be ranked by dual-seat seed-mean W/D/L. Separately, public 0911 Simple (14-tape chassis) can be compared to production 0909, that wrap winner, and Tschinkel. 0911 Simple is not a 13-tape wrap and is not a production candidate.",
+  "unique_change": "OSS lineage DAG family-14 row, wraps/identity edges, offline wrap round-robin and cross board, kernel scan. No root main.py change.",
+  "not_changed": [
+    "root main.py",
+    "actions.json production tapes",
+    "incumbent latest-two slot",
+    "upload"
+  ],
+  "splits": {
+    "identity_probe": {
+      "seed": 0,
+      "opponent": "pass",
+      "not_an_allocation": true
+    },
+    "wrap_round_robin": {"lo": 4868, "hi": 4883},
+    "cross_board": {"lo": 4884, "hi": 4891},
+    "do_not_reuse_after_start": "4868-4891",
+    "do_not_reuse_prior": "3982-4867"
+  },
+  "wrap_round_robin": {
+    "question": "which wrap wins on the same 13-tape payload",
+    "seeds": "4868-4883",
+    "seats": "dual",
+    "workers_default": 16,
+    "exclude": ["shop_router_0911_simple", "tschinkel"],
+    "resume": "(player_a, player_b, seed, seat) JSONL keys",
+    "crash": "record CRASH and stop that opponent"
+  },
+  "cross_board": {
+    "question": "does public 0911 Simple hold up against production 0909, the wrap winner, and Tschinkel",
+    "seeds": "4884-4891",
+    "seats": "dual",
+    "players": [
+      "shop_router_0911_simple",
+      "production_0909",
+      "wrap_winner",
+      "tschinkel"
+    ],
+    "skip_production_vs_wrap_winner_if_already_played": true
+  },
+  "metrics": [
+    "per-game cash W/D/L, no margin threshold",
+    "seed mean of those game values; Wilson n = seed count",
+    "cash difference is explanation only"
+  ],
+  "gates": [
+    "0 new production change",
+    "scanner never starts games or writes DAG edges",
+    "0911 Simple not mixed into the 13-tape wrap round-robin",
+    "no upload"
+  ],
+  "upload": "forbidden",
+  "budget": "16 workers; JSONL + heartbeat.json resume; no online search",
+  "next_card": "STOP_AND_REPORT until wrap and cross artifacts are read"
+}

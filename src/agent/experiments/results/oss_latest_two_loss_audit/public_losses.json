@@ -1,0 +1,2162 @@
+{
+  "kind": "latest_two_public_loss_audit",
+  "captured_at": "2026-09-12T07:31:25.788212+00:00",
+  "source": "python tools/oss_latest_two_loss_audit.py D:\\project\\kaggriculture\\replay_catalog\\submissions\\56178485.json D:\\project\\kaggriculture\\replay_catalog\\submissions\\56176853.json",
+  "operator_team": "OnlyFarms",
+  "note": "Open-loop public window. Correlation is not counterfactual value. Does not authorize a patch or rotation.",
+  "boards": [
+    {
+      "submission_id": "56178485",
+      "team": "OnlyFarms",
+      "snapshot_status": "SubmissionStatus.COMPLETE",
+      "snapshot_public_score": 2468.9,
+      "snapshot_captured_at": "2026-09-12T07:23:33.926128+00:00",
+      "listing_count": 53,
+      "catalog_episodes": 53,
+      "validation_episodes": 1,
+      "unknown_type_episodes": 0,
+      "public_non_self_play": 52,
+      "public_W": 37,
+      "public_D": 3,
+      "public_L": 12,
+      "public_win_rate": 0.7115384615384616,
+      "loss_opponent_histogram": {
+        "King-damon": 1,
+        "src": 1,
+        "Dude and Destroy": 1,
+        "Crop Dusta": 1,
+        "Arul Prasad S P": 1,
+        "PUN": 1,
+        "Chiranjieev": 1,
+        "ikevayansky": 1,
+        "Kagdew Valley_HeNU": 1,
+        "Sohshi Nakamura": 1,
+        "Nikita Biryukov": 1,
+        "lucataco": 1
+      },
+      "worst_losses": [
+        {
+          "episode_id": 108086932,
+          "opponent": "Crop Dusta",
+          "our_reward": 47413.0,
+          "opp_reward": 69183.0,
+          "gap": -21770.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108088620,
+          "opponent": "Chiranjieev",
+          "our_reward": 125905.0,
+          "opp_reward": 134559.0,
+          "gap": -8654.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108086663,
+          "opponent": "Dude and Destroy",
+          "our_reward": 55770.0,
+          "opp_reward": 60479.0,
+          "gap": -4709.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108095745,
+          "opponent": "lucataco",
+          "our_reward": 125210.0,
+          "opp_reward": 129046.0,
+          "gap": -3836.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108092716,
+          "opponent": "Sohshi Nakamura",
+          "our_reward": 122934.0,
+          "opp_reward": 125852.0,
+          "gap": -2918.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108088683,
+          "opponent": "ikevayansky",
+          "our_reward": 86240.0,
+          "opp_reward": 89097.0,
+          "gap": -2857.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108088298,
+          "opponent": "PUN",
+          "our_reward": 82980.0,
+          "opp_reward": 84817.0,
+          "gap": -1837.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108087583,
+          "opponent": "Arul Prasad S P",
+          "our_reward": 129547.0,
+          "opp_reward": 131335.0,
+          "gap": -1788.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108073546,
+          "opponent": "King-damon",
+          "our_reward": 111949.0,
+          "opp_reward": 113496.0,
+          "gap": -1547.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        },
+        {
+          "episode_id": 108075582,
+          "opponent": "src",
+          "our_reward": 126130.0,
+          "opp_reward": 127230.0,
+          "gap": -1100.0,
+          "max_quadrants": 3,
+          "peak_animals": 16,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108091698,
+          "opponent": "Kagdew Valley_HeNU",
+          "our_reward": 106043.0,
+          "opp_reward": 106285.0,
+          "gap": -242.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108094738,
+          "opponent": "Nikita Biryukov",
+          "our_reward": 105946.0,
+          "opp_reward": 106139.0,
+          "gap": -193.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        }
+      ],
+      "all_losses": [
+        {
+          "episode_id": 108086932,
+          "opponent": "Crop Dusta",
+          "our_reward": 47413.0,
+          "opp_reward": 69183.0,
+          "gap": -21770.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108088620,
+          "opponent": "Chiranjieev",
+          "our_reward": 125905.0,
+          "opp_reward": 134559.0,
+          "gap": -8654.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108086663,
+          "opponent": "Dude and Destroy",
+          "our_reward": 55770.0,
+          "opp_reward": 60479.0,
+          "gap": -4709.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108095745,
+          "opponent": "lucataco",
+          "our_reward": 125210.0,
+          "opp_reward": 129046.0,
+          "gap": -3836.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108092716,
+          "opponent": "Sohshi Nakamura",
+          "our_reward": 122934.0,
+          "opp_reward": 125852.0,
+          "gap": -2918.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108088683,
+          "opponent": "ikevayansky",
+          "our_reward": 86240.0,
+          "opp_reward": 89097.0,
+          "gap": -2857.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108088298,
+          "opponent": "PUN",
+          "our_reward": 82980.0,
+          "opp_reward": 84817.0,
+          "gap": -1837.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108087583,
+          "opponent": "Arul Prasad S P",
+          "our_reward": 129547.0,
+          "opp_reward": 131335.0,
+          "gap": -1788.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108073546,
+          "opponent": "King-damon",
+          "our_reward": 111949.0,
+          "opp_reward": 113496.0,
+          "gap": -1547.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        },
+        {
+          "episode_id": 108075582,
+          "opponent": "src",
+          "our_reward": 126130.0,
+          "opp_reward": 127230.0,
+          "gap": -1100.0,
+          "max_quadrants": 3,
+          "peak_animals": 16,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108091698,
+          "opponent": "Kagdew Valley_HeNU",
+          "our_reward": 106043.0,
+          "opp_reward": 106285.0,
+          "gap": -242.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108094738,
+          "opponent": "Nikita Biryukov",
+          "our_reward": 105946.0,
+          "opp_reward": 106139.0,
+          "gap": -193.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "submission_id": "56176853",
+      "team": "OnlyFarms",
+      "snapshot_status": "SubmissionStatus.COMPLETE",
+      "snapshot_public_score": 2374.4,
+      "snapshot_captured_at": "2026-09-12T07:29:27.183306+00:00",
+      "listing_count": 80,
+      "catalog_episodes": 80,
+      "validation_episodes": 1,
+      "unknown_type_episodes": 0,
+      "public_non_self_play": 79,
+      "public_W": 43,
+      "public_D": 13,
+      "public_L": 23,
+      "public_win_rate": 0.5443037974683544,
+      "loss_opponent_histogram": {
+        "Ken_Ken_Pa": 2,
+        "Eusebius": 1,
+        "cf696666": 1,
+        "Glenn Dalbey": 1,
+        "suzy su": 1,
+        "DI27 RF": 1,
+        "Satoshi_SsSs": 1,
+        "yuuuki1111": 1,
+        "ZengHL": 1,
+        "whm8016": 1,
+        "@Suzumaru_1666": 1,
+        "Lee Shit Hoo": 1,
+        "Nikoo Yu": 1,
+        "tongmian1314": 1,
+        "Takahiro Saito": 1,
+        "Ryosei Hara": 1,
+        "mamematcha": 1,
+        "Planned Economy": 1,
+        "atsu0905": 1,
+        "TTANE": 1,
+        "mkai1981": 1,
+        "infamemconculcemus": 1
+      },
+      "worst_losses": [
+        {
+          "episode_id": 108087803,
+          "opponent": "Planned Economy",
+          "our_reward": 79983.0,
+          "opp_reward": 86676.0,
+          "gap": -6693.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        },
+        {
+          "episode_id": 108050437,
+          "opponent": "Eusebius",
+          "our_reward": 51186.0,
+          "opp_reward": 56455.0,
+          "gap": -5269.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        },
+        {
+          "episode_id": 108058708,
+          "opponent": "DI27 RF",
+          "our_reward": 90187.0,
+          "opp_reward": 95260.0,
+          "gap": -5073.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108065735,
+          "opponent": "ZengHL",
+          "our_reward": 88205.0,
+          "opp_reward": 93025.0,
+          "gap": -4820.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108070556,
+          "opponent": "Lee Shit Hoo",
+          "our_reward": 98773.0,
+          "opp_reward": 103283.0,
+          "gap": -4510.0,
+          "max_quadrants": 3,
+          "peak_animals": 16,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108081771,
+          "opponent": "Takahiro Saito",
+          "our_reward": 125073.0,
+          "opp_reward": 129426.0,
+          "gap": -4353.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        },
+        {
+          "episode_id": 108095592,
+          "opponent": "TTANE",
+          "our_reward": 86971.0,
+          "opp_reward": 91087.0,
+          "gap": -4116.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108067760,
+          "opponent": "@Suzumaru_1666",
+          "our_reward": 143439.0,
+          "opp_reward": 147137.0,
+          "gap": -3698.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108062726,
+          "opponent": "Satoshi_SsSs",
+          "our_reward": 104177.0,
+          "opp_reward": 107651.0,
+          "gap": -3474.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        },
+        {
+          "episode_id": 108091201,
+          "opponent": "atsu0905",
+          "our_reward": 66601.0,
+          "opp_reward": 69704.0,
+          "gap": -3103.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108053691,
+          "opponent": "cf696666",
+          "our_reward": 128371.0,
+          "opp_reward": 130719.0,
+          "gap": -2348.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108064735,
+          "opponent": "yuuuki1111",
+          "our_reward": 50488.0,
+          "opp_reward": 52386.0,
+          "gap": -1898.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108097892,
+          "opponent": "infamemconculcemus",
+          "our_reward": 128570.0,
+          "opp_reward": 130286.0,
+          "gap": -1716.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108074786,
+          "opponent": "tongmian1314",
+          "our_reward": 138579.0,
+          "opp_reward": 140290.0,
+          "gap": -1711.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108071755,
+          "opponent": "Nikoo Yu",
+          "our_reward": 136276.0,
+          "opp_reward": 137861.0,
+          "gap": -1585.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        }
+      ],
+      "all_losses": [
+        {
+          "episode_id": 108087803,
+          "opponent": "Planned Economy",
+          "our_reward": 79983.0,
+          "opp_reward": 86676.0,
+          "gap": -6693.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        },
+        {
+          "episode_id": 108050437,
+          "opponent": "Eusebius",
+          "our_reward": 51186.0,
+          "opp_reward": 56455.0,
+          "gap": -5269.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        },
+        {
+          "episode_id": 108058708,
+          "opponent": "DI27 RF",
+          "our_reward": 90187.0,
+          "opp_reward": 95260.0,
+          "gap": -5073.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108065735,
+          "opponent": "ZengHL",
+          "our_reward": 88205.0,
+          "opp_reward": 93025.0,
+          "gap": -4820.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108070556,
+          "opponent": "Lee Shit Hoo",
+          "our_reward": 98773.0,
+          "opp_reward": 103283.0,
+          "gap": -4510.0,
+          "max_quadrants": 3,
+          "peak_animals": 16,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108081771,
+          "opponent": "Takahiro Saito",
+          "our_reward": 125073.0,
+          "opp_reward": 129426.0,
+          "gap": -4353.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        },
+        {
+          "episode_id": 108095592,
+          "opponent": "TTANE",
+          "our_reward": 86971.0,
+          "opp_reward": 91087.0,
+          "gap": -4116.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108067760,
+          "opponent": "@Suzumaru_1666",
+          "our_reward": 143439.0,
+          "opp_reward": 147137.0,
+          "gap": -3698.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108062726,
+          "opponent": "Satoshi_SsSs",
+          "our_reward": 104177.0,
+          "opp_reward": 107651.0,
+          "gap": -3474.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        },
+        {
+          "episode_id": 108091201,
+          "opponent": "atsu0905",
+          "our_reward": 66601.0,
+          "opp_reward": 69704.0,
+          "gap": -3103.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108053691,
+          "opponent": "cf696666",
+          "our_reward": 128371.0,
+          "opp_reward": 130719.0,
+          "gap": -2348.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108064735,
+          "opponent": "yuuuki1111",
+          "our_reward": 50488.0,
+          "opp_reward": 52386.0,
+          "gap": -1898.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108097892,
+          "opponent": "infamemconculcemus",
+          "our_reward": 128570.0,
+          "opp_reward": 130286.0,
+          "gap": -1716.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108074786,
+          "opponent": "tongmian1314",
+          "our_reward": 138579.0,
+          "opp_reward": 140290.0,
+          "gap": -1711.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108071755,
+          "opponent": "Nikoo Yu",
+          "our_reward": 136276.0,
+          "opp_reward": 137861.0,
+          "gap": -1585.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        },
+        {
+          "episode_id": 108060716,
+          "opponent": "Ken_Ken_Pa",
+          "our_reward": 71768.0,
+          "opp_reward": 73290.0,
+          "gap": -1522.0,
+          "max_quadrants": 3,
+          "peak_animals": 16,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108084780,
+          "opponent": "Ryosei Hara",
+          "our_reward": 56342.0,
+          "opp_reward": 57851.0,
+          "gap": -1509.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108086806,
+          "opponent": "mamematcha",
+          "our_reward": 71033.0,
+          "opp_reward": 72490.0,
+          "gap": -1457.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108096865,
+          "opponent": "mkai1981",
+          "our_reward": 57924.0,
+          "opp_reward": 59225.0,
+          "gap": -1301.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108066746,
+          "opponent": "whm8016",
+          "our_reward": 136485.0,
+          "opp_reward": 137712.0,
+          "gap": -1227.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108056708,
+          "opponent": "Glenn Dalbey",
+          "our_reward": 78102.0,
+          "opp_reward": 78715.0,
+          "gap": -613.0,
+          "max_quadrants": 3,
+          "peak_animals": 16,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108049125,
+          "opponent": "Ken_Ken_Pa",
+          "our_reward": 80730.0,
+          "opp_reward": 81149.0,
+          "gap": -419.0,
+          "max_quadrants": 3,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ]
+        },
+        {
+          "episode_id": 108058320,
+          "opponent": "suzy su",
+          "our_reward": 96511.0,
+          "opp_reward": 96791.0,
+          "gap": -280.0,
+          "max_quadrants": 4,
+          "peak_animals": 17,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            },
+            {
+              "day": 18,
+              "extra_land_count": 3,
+              "hour": 2,
+              "step_index": 434,
+              "total_quadrants": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

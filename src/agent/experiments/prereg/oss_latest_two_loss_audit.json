@@ -1,0 +1,42 @@
+{
+  "id": "OSS-LATEST-TWO-LOSS-AUDIT-001",
+  "card": "CARD-OSS-LATEST-TWO-LOSS-AUDIT",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "budget_class": "replay_window",
+  "branch": "exp/win/oss-lineage-arena",
+  "problem_ids": ["EVAL-01"],
+  "hypothesis": "Public losses of isolated Two Coins 56176853 and Herd-Safe 2700 56178485 cluster on observable shop/sale/herd breakpoints rather than random noise. Open-loop replay can name opponent strings and cash gaps; it cannot prove a production patch.",
+  "unique_change": "Sync current API episode windows, rebuild catalogs, summarize public W/D/L, then label focal losses with opponent identity and sale/land traces. No root main.py change. No upload. No local H2H.",
+  "not_changed": [
+    "root main.py",
+    "latest-two slots",
+    "upload"
+  ],
+  "inputs": {
+    "submissions": ["56176853", "56178485"],
+    "team_aliases": "replay_catalog/references/operator-identity.json"
+  },
+  "splits": {
+    "identity_probe": {"not_an_allocation": true},
+    "note": "Open-loop public API window. No train/validation/holdout seeds."
+  },
+  "metrics": [
+    "public non-self-play cash W/D/L",
+    "opponent TeamNames histogram on losses",
+    "reward gap and max_quadrants on losses",
+    "validation self-play excluded from public W/D/L"
+  ],
+  "gates": {
+    "catalog_audit": "replay_catalog.py audit for each synced submission",
+    "not_a_promotion_gate": true
+  },
+  "stop_conditions": [
+    "download or catalog audit fail: stop",
+    "no production change from this card"
+  ],
+  "upload": "forbidden",
+  "budget": "API current window only (~50-80 episodes per submission, ~22MB each). Inherit operator proxy. No overnight H2H."
+}

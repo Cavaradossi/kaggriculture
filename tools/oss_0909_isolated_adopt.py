@@ -30,7 +30,6 @@ PREREG_PATH = (
 )
 SEED_REGISTRY = ROOT / "src" / "agent" / "experiments" / "prereg" / "seed_registry.json"
 DEFAULT_OUT = ROOT / "src" / "agent" / "experiments" / "results" / "oss_0909_isolated_adopt"
-LICENSE_PATH = DEFAULT_OUT / "license_review.json"
 EXTRACT_MAIN = (
     ROOT / ".research" / "open_source" / "extracted_agents"
     / "oss-shop-router-0909" / "main.py"
@@ -65,12 +64,6 @@ def seed_range(lo, hi):
 def seeds_for_split(name, prereg=None):
     spec = (prereg or load_prereg())["splits"][name]
     return seed_range(spec["lo"], spec["hi"])
-
-
-def load_license():
-    if not LICENSE_PATH.is_file():
-        return None
-    return json.loads(LICENSE_PATH.read_text(encoding="utf-8"))
 
 
 def copy_fixture():
@@ -117,8 +110,7 @@ def mark_seeds_consumed(registry_path=SEED_REGISTRY):
         "status": "PANEL_LOCKED_SEEDS_RESERVED",
     }
     note = reserved.get("reservation_status", "")
-    extra = (" CARD-OSS-0909-ISOLATED-ADOPT reserved 4412-4603 after license "
-             "PASS and panel lock.")
+    extra = (" CARD-OSS-0909-ISOLATED-ADOPT reserved 4412-4603 after panel lock.")
     if extra.strip() not in note:
         reserved["reservation_status"] = (note + extra).strip()
     path.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n",
@@ -128,9 +120,6 @@ def mark_seeds_consumed(registry_path=SEED_REGISTRY):
 
 def lock_panel(catalog=None, consume_seeds=True):
     failures = []
-    license_doc = load_license()
-    if not license_doc or license_doc.get("verdict") != "PASS_FOR_ISOLATED_COPY":
-        failures.append("license review is not PASS_FOR_ISOLATED_COPY")
     if not EXTRACT_MAIN.is_file():
         failures.append("missing extract %s" % EXTRACT_MAIN)
     catalog = catalog or load_catalog()

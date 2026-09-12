@@ -7,8 +7,8 @@
 应当拉取代码，但采用分层留存：
 
 1. **临时副本**：用 `kaggle kernels pull <owner>/<slug> -p .research/open_source/<slug> -m` 获取源码和元数据，只用于静态审计；目录保持 ignored，不进入 submission package。
-2. **长期证据**：提交 notebook 的 owner、slug、精确拉取命令、`captured_at`、页面更新时间、版本/commit（若有）、源码包 SHA-256 和审计结论。不把没有明确许可证的第三方代码复制进生产源码。
-3. **可移植实现**：只有经过本地重写、许可证确认、disjoint seed 验证和研究卡门禁后，才进入 `src/agent`；移植代码必须保留来源注释和与原实现的差异说明。
+2. **长期证据**：提交 notebook 的 owner、slug、精确拉取命令、`captured_at`、页面更新时间、版本/commit（若有）、源码包 SHA-256 和结构审计结论。
+3. **可移植实现**：只有经过本地重写、disjoint seed 验证和研究卡门禁后，才进入 `src/agent`；移植代码必须保留来源注释和与原实现的差异说明。不审查第三方许可证，不因许可证字段停手。
 
 外部页面会变化，因此每次复查都新建一条带时间的记录，不覆盖旧结论。页面分数只记录为当时快照；结构结论只有在源码再次拉取、哈希变化检查和本地复现实验后才能升级。每次新 notebook 出现、源码 hash 改变、赛事引擎 pin 改变或当前研究卡切换时更新本文；单纯分数波动不触发生产改动。
 
@@ -20,7 +20,7 @@
 
 ### 2026-09-06 手动下载补充审计
 
-本地登记时间 `2026-09-06T07:43:01Z`（不是浏览器下载时间）。用户提供此前失败的四个原始 notebook，并补充同作者的 `destbreso/x-ray-your-agent`。五份文件均可解析为 nbformat 4，原始字节保留在 ignored `.research/open_source/<owner>__<slug>/`；静态代码单元提取到其下 `extracted/<notebook-sha256>/cells.txt`。未执行第三方 notebook、安装依赖或运行其评估。以下 owner/slug 来自用户给定页面和文件名映射，页面版本、更新时间与完整许可证仍待页面核验；papermill 的运行时间不能代替页面更新时间。
+本地登记时间 `2026-09-06T07:43:01Z`（不是浏览器下载时间）。用户提供此前失败的四个原始 notebook，并补充同作者的 `destbreso/x-ray-your-agent`。五份文件均可解析为 nbformat 4，原始字节保留在 ignored `.research/open_source/<owner>__<slug>/`；静态代码单元提取到其下 `extracted/<notebook-sha256>/cells.txt`。未执行第三方 notebook、安装依赖或运行其评估。以下 owner/slug 来自用户给定页面和文件名映射；papermill 的运行时间不能代替页面更新时间。不审查许可证。
 
 | 来源（Kaggle owner/slug） | 原始 ipynb SHA-256 |
 |---|---|
@@ -42,8 +42,6 @@
 
 同次静态复核：Adaptive Farm 也采用 C++ tape、step 360 路由和 72-turn budget guard，与 Apex 属同类结构，不能按标题算作独立自适应算法证据。800 paired 文本报告市场预测更准但替换路由后结果下降；完整 runner、市场模型和逐局结果在附属 dataset，当前 notebook 不足以复现。它支持将“价格拟合准确度”和“闭环晋级”分开验收，不能证明市场路线整体无效。
 
-许可证结论：Apex/Adaptive 的部分 C++ 单元可见 Apache-2.0 SPDX，800 paired 引用的上游 router 声称 Apache-2.0；这些都不自动覆盖整个 notebook、嵌入轨迹或附属数据。五份手动下载源完整授权未核验，当前只允许静态研究，生产移植仍须逐来源完成许可证与来源审计。
-
 本地实现的主要优势是可验证性：引擎 1.32.7 已 pin，生产是根 `main.py` 的 King 72 步块加市场近邻，`ledger` 统一经济推导仍服务 legacy Hungarian，回放 catalog 对 raw、哈希和派生指标 fail-closed。Hungarian 路由是 `legacy_main.py` 入口，不是默认提交包。本地提取物可位于 gitignored `.research/open_source/extracted_agents/`；各行是否存在及哈希是否匹配须由货架审计确认。
 
 本地实现的主要短板是 King 不是统一最优规划器；上层决策与开源 notebook 的作者胜率都不能代替 EVAL-01 闭环。大量历史实验模块是有意保留的离线证据，不应仅因文件名含 `e6`、`q56`、`v2` 等标识而删除。
@@ -59,7 +57,7 @@ seed 0 vs PASS 上 G0 与 Tschinkel 相同的货架行（`oss-farming-score` / `
 | `flexonafft/kaggriculture-farm-signal-engine` | `973fa79b75627c964ae3c70469b58218b99b977a49391eeeafecf397dce15ce2` | `none`（四文件包整步回放） |
 | `aurax7/kaggriculture-reactive-router` | `a2a329405ea8d1ae2fd0b5170adc1a6e4e175a0d587a9f9a75630fbe849747e8` | `repair`（工人对齐、除草、提前卖、步 718 清仓） |
 
-两条 notebook 的四条 719 步磁带哈希相同。切点是步 144 纱店是否解锁、步 648 鸡蛋库存是否 ≤ 9888。第一笔 `BUY_LAND` 为第 6 日 6 时、第 150 步；开局步 1 为 5 次雇工 + 牛 2 羊 2，随后买瓜种。这不是 Tschinkel（226/360/433）、不是 King 72 步块（麦 30/25、买地 151）、不是 Apex C++ `tape.inc` 第 360 步决策，也不是 SpaTaro 那种按对局从第 2–4 步就分叉的走路。许可证未核验，禁止生产复制、拼接或上传。匹配该 `family_id` 不等于打赢 Otter 或 SpaTaro。
+两条 notebook 的四条 719 步磁带哈希相同。切点是步 144 纱店是否解锁、步 648 鸡蛋库存是否 ≤ 9888。第一笔 `BUY_LAND` 为第 6 日 6 时、第 150 步；开局步 1 为 5 次雇工 + 牛 2 羊 2，随后买瓜种。这不是 Tschinkel（226/360/433）、不是 King 72 步块（麦 30/25、买地 151）、不是 Apex C++ `tape.inc` 第 360 步决策，也不是 SpaTaro 那种按对局从第 2–4 步就分叉的走路。匹配该 `family_id` 不等于打赢 Otter 或 SpaTaro。隔离打包或换根入口仍须闭环配对门禁，不另开许可证审查。
 
 ## 已审计的公开结构
 
@@ -104,7 +102,7 @@ seed 0 vs PASS 上 G0 与 Tschinkel 相同的货架行（`oss-farming-score` / `
 可加载提取物进 `replay_catalog/opponent_shelf.json` 的 `research_untracked` 行，
 不把作者本地胜率写成机制证明。克隆折叠：Shop Router 0909 / 0908 / Seven-Turn /
 Farming Score `1dc166ae` / Ahmed v27 近克隆各一条 canonical。C++ tape（Apex /
-Adaptive Farm）与分析本不是 IsolatedFileAgent。许可证仍为 `UNVERIFIED`。
+Adaptive Farm）与分析本不是 IsolatedFileAgent。
 
 ### 2026-09-10 oss-families 指针
 
@@ -114,13 +112,13 @@ G0 与 Tschinkel 相同的行不得当独立族外对照。
 
 ### 2026-09-10 热门本静态审计（追加，不覆盖上文）
 
-拉取命令 `kaggle kernels pull <owner>/<slug> -p .research/open_source/pulls_20260910T153000Z/<owner>__<slug> -m`，`captured_at` **2026-09-10T15:30:00Z**。清单 `kaggle kernels list --competition kaggriculture --sort-by dateRun --page-size 50` 写入 ignored `.research/open_source/kernel_list_20260910.csv`（不是全库）。页面许可证当场核验；kernel-metadata.json 没有 `license_name` 字段。未执行第三方 notebook 单元。禁止把 notebook Best Score 写成当前线上实力。
+拉取命令 `kaggle kernels pull <owner>/<slug> -p .research/open_source/pulls_20260910T153000Z/<owner>__<slug> -m`，`captured_at` **2026-09-10T15:30:00Z**。清单 `kaggle kernels list --competition kaggriculture --sort-by dateRun --page-size 50` 写入 ignored `.research/open_source/kernel_list_20260910.csv`（不是全库）。未执行第三方 notebook 单元。禁止把 notebook Best Score 写成当前线上实力。不审查许可证。
 
 人点名的四份：
 
-| 来源 | 页面许可证（检查时刻） | 可执行物（2026-09-11 源码核验） | 与生产 0909 |
+| 来源 | 页面快照（检查时刻） | 可执行物（2026-09-11 源码核验） | 与生产 0909 |
 |---|---|---|---|
-| `leoprovorov/kaggricult-man-reverse-engineering-top-agents` | Apache 2.0（2026-09-10T15:40Z）；Best Score **2605.5** V1 | 冻结 Seven-Turn 底盘；最终入口 `sale_mode="adaptive_lead_two"` **且** `crop_guard=True`（低价暂缓销售、有限草莓换番茄）。分析图不是提交热路径 | 同 13 盘叙事，不是 0909 逐字节。页面 Apache 仍须正式许可证审查才可隔离拷贝 |
+| `leoprovorov/kaggricult-man-reverse-engineering-top-agents` | Apache 2.0（2026-09-10T15:40Z）；Best Score **2605.5** V1 | 冻结 Seven-Turn 底盘；最终入口 `sale_mode="adaptive_lead_two"` **且** `crop_guard=True`（低价暂缓销售、有限草莓换番茄）。分析图不是提交热路径 | 同 13 盘叙事，不是 0909 逐字节 |
 | `guruprasaathas111/kaggriculture-structured-economic-policy-v2` | Apache 2.0（约 15:45Z）；Public **1383.3**，Best **2712.8** V3 | **不是无损包装。** 文件头仍写 prvsiyan lossless，热路径在 0909 磁带之上启用补饲料、劳动调度、番茄投资、牛羊替换。长文公式仍不是可执行策略 | 货架仍把该 slug 标成 0909 别名，该别名过时。禁止当 0909 马甲对照 |
 | `tetsutani/market-smart-farming-kaggriculture` | Apache 2.0（约 15:38Z）；Best Score **2698.4** V6 | 同一 13 盘库 **加上在线终局搜索**：步 712 规划剩余 7 步，候选模拟上限 256；基线模拟另计。上限不是已证明的 1s 预算 | 货架 `oss-tetsutani-market-smart` 已有 2026-09-09 提取物。磁带文件哈希 `17d503f2…` 与 Reyhan 解开后的 `actions.json` 相同 |
 | `reyhanksatria/kaggriculture-dynamic-route-agent` | Apache 2.0（约 15:46Z）；Public/Best **2501.3** V2 | Base85 解开后 13×719 磁带；`json.loads` 与生产 0909 `actions.json` 相等；`main.py` 另有除草顺延、提前卖、仓容阀 | 同盘库的薄修补。这是四份里最接近「查表加胶水」的 |
@@ -176,7 +174,7 @@ G0 与 Tschinkel 相同的行不得当独立族外对照。
 | `starkhushi/kaggriculture-6-engine-traps-each-one-measured` | 引擎陷阱 | 不当成员 |
 | `az05192000gmailcom/kaggriculture-from-orders-to-actual-trades` | 订单≠成交 | 映射 ledger |
 | `adilshamim8/kaggriculture-101` | 教程 | 不当成员 |
-| `yhay81/shop-router-0909` | 生产底盘 | 本次拉取 notebook 哈希与许可证审查相同 `a36029e34448…` |
+| `yhay81/shop-router-0909` | 生产底盘 | 本次拉取 notebook 哈希 `a36029e34448…` |
 | `yhay81/shop-router-0908` / `navazshfathi/shop-router-0908` / `nusrati/2715-6` | 0908 马甲 | 货架 0908 行；不是 13 盘家族 |
 | `aurax7/kaggriculture-reactive-router` | 4 盘 shopforge overlay | 已在 `tape-shopforge-yarn144-egg648` |
 | `aurax7/kaggriculture-shop-router-reactive-v2` | 0909 马甲 | 货架 0909 `aliases` |
@@ -194,7 +192,20 @@ G0 与 Tschinkel 相同的行不得当独立族外对照。
 | `salemali7/kaggriculture-2900` | HarvestForge-X | 从三条公开轨迹多数表决；目标 8 牛 4 羊，与 0909 开局不同；本地自称 60/60，未当机制证明、未并进 13 盘 |
 | `muelsyse111/kaggriculture-exp20260908-01-funding-audit` | 已拒绝的资金触发实验 | 不当生产 |
 
-页面 Apache 2.0 不等于已经通过本仓库的隔离拷贝审查。0909 的 `PASS_FOR_ISOLATED_COPY` 不覆盖 seven-turn、tetsutani 终局搜索、Reyhan overlay、Two Coins、Soil 畜牧层、Economic Policy 经济 overlay。开源 `actions.json` 仍不得当训练集。
+开源 `actions.json` 仍不得当训练集。不另开许可证审查。
+
+#### 2026-09-12 卖窗四本（追加，不覆盖上文）
+
+拉取 `captured_at` **2026-09-12T03:29:07Z**（`kaggle kernels pull -p .research/open_source/pulls_20260912T0323Z -m`；seed 0 vs PASS，engine 1.32.7）。四份都是 13 盘家族、`actions.json` 文件 `17d503f2…`、`main.py`/`policy.py` 与 Two Coins 相同。未开局。
+
+| 来源 | notebook sha256 | 结论 |
+|---|---|---|
+| `dmitriigluzdov/kaggriculture-herd-safe-sale-window-lb-2700` | `108ba5247ae1…` | 唯一总是生效的差：`sale_horizon=3`（Two Coins 为 2）。digest `294837d1…`，vs PASS 现金 195776（Two Coins `1c5e277a…` / 195817）。标题 LB 2700 不是机制证明。 |
+| `leoprovorov/two-coins-at-high-noon-small-improvement` | `2f15f037ce15…` | vs PASS 等于 Two Coins。router 前 960 行相同，后面多了一段镜像 overlay：公开地块相似度 ≥0.90 连续 6 步且对手现金差贴近 horizon-2 探针时才把 `SALE_HORIZON` 调到 3。对 PASS 不触发。 |
+| `hgh1024/kaggriculture-herd-safe-v2-sale-horizon-2` | `1ff3a8ede897…` | Two Coins 热路径字节相同，`sale_horizon=2`。扔掉。 |
+| `sunil123kumar/kaggriculture-sale-window` | `97f6966eb2a5…` | Herd-Safe 2700 热路径字节相同，`sale_horizon=3`。扔掉。 |
+
+horizon 3 只是把预约窗口从 2 步扩到 3 步（仍从 step 288 起、不跨 72 步商店边界）。vs PASS 现金略低于 horizon 2，不是 W/D/L。EVAL-01 8/8/8 双座位 H2H（`4940–4963`，engine 1.32.7）：Herd-Safe 2700 对 Two Coins、High Noon 对 Two Coins、2700 对 High Noon 三门均为 8–0（holdout `captured_at` **2026-09-12T03:51:56Z**）。这是族内卖窗对打，不是上场证明。不授权改根包或自动上传 2700。
 
 #### 身份哈希摘要（本批）
 

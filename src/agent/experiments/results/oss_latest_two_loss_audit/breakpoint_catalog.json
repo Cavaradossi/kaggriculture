@@ -1,0 +1,3048 @@
+{
+  "kind": "oss_latest_two_breakpoint_catalog",
+  "captured_at": "2026-09-12T08:32:11.463778+00:00",
+  "source": "python tools/oss_loss_breakpoint_catalog.py",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "note": "Open-loop public losses. Correlation is not counterfactual value. Does not authorize upload or git-root change. Opponent identity uses land cadence and crop mix, not a seed-0-vs-PASS digest.",
+  "label_counts": {
+    "three-quadrant cash stall while the opponent races": 1,
+    "three-quadrant high-score loss": 1,
+    "unexplained / opponent simply stronger, including same-tape collision with no coupled break": 6
+  },
+  "identity_counts": {
+    "unknown": 1,
+    "same-tape collision": 7
+  },
+  "decision": "hold-latest-two",
+  "decision_reason": "The only unknown crater (Crop Dusta) raced land-3 on day 8 in a BAKERY/BAKERY plan-0 world. Sale counts after 288 match other 2700 losses; PLACE-animal after 288 is 0. Same-tape losses are close or late-game. That is not a one-function sale/order/inventory patch and is one shop-world, not a repeated skeleton failure.",
+  "named_interface": null,
+  "tape_factory": false,
+  "episodes": [
+    {
+      "submission_id": "56178485",
+      "episode_id": 108086932,
+      "role": "2700 crater 3-quad",
+      "opponent_team": "Crop Dusta",
+      "our_team": "OnlyFarms",
+      "our_seat": 0,
+      "our_reward": 47413.0,
+      "opp_reward": 69183.0,
+      "gap": -21770.0,
+      "our_max_quadrants": 3,
+      "opp_max_quadrants": 3,
+      "our_peak_animals": 17,
+      "opp_peak_animals": 14,
+      "our_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        }
+      ],
+      "opp_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 9,
+          "step_index": 153,
+          "total_quadrants": 2
+        },
+        {
+          "day": 8,
+          "extra_land_count": 2,
+          "hour": 12,
+          "step_index": 204,
+          "total_quadrants": 3
+        }
+      ],
+      "our_cadence_matches_13tape": true,
+      "opp_cadence_matches_13tape": false,
+      "our_ops": {
+        "BUILD_COOP": 5,
+        "BUILD_PASTURE": 14,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT": 65,
+        "BUY_SEED": 189,
+        "CARE": 417,
+        "COLLECT_FERTILIZER": 367,
+        "DIG": 35,
+        "DROP": 48,
+        "EAST": 559,
+        "FEED": 367,
+        "FERTILIZE": 61,
+        "HARVEST": 476,
+        "HIRE": 260,
+        "NORTH": 896,
+        "PASS": 425,
+        "PICKUP": 201,
+        "PLACE": 97,
+        "PLANT": 239,
+        "SELL": 391,
+        "SOUTH": 490,
+        "WATER": 1110,
+        "WEST": 837
+      },
+      "opp_ops": {
+        "BUILD_COOP": 8,
+        "BUILD_PASTURE": 6,
+        "BUY_ANIMAL": 11,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT": 137,
+        "BUY_SEED": 178,
+        "CARE": 295,
+        "COLLECT_FERTILIZER": 330,
+        "DIG": 7,
+        "DROP": 43,
+        "EAST": 581,
+        "FEED": 307,
+        "FERTILIZE": 149,
+        "HARVEST": 515,
+        "HIRE": 279,
+        "NORTH": 952,
+        "PASS": 688,
+        "PICKUP": 166,
+        "PLACE": 14,
+        "PLANT": 269,
+        "SELL": 402,
+        "SOUTH": 562,
+        "WATER": 1209,
+        "WEST": 852
+      },
+      "opponent_identity": "unknown",
+      "outcome_class": "crater",
+      "traces": {
+        "raw_present": true,
+        "first_two_shops": [
+          "BAKERY",
+          "BAKERY"
+        ],
+        "gap_open_day": 10,
+        "place_animal_turns_after_288": 0,
+        "full_order_slot_turns_after_288": 13,
+        "sell_orders_after_288": 320,
+        "sell_qty_after_288": 85259,
+        "turns_hire_or_land_with_sell_after_288": 30,
+        "daily_cash": [
+          {
+            "day": 0,
+            "our_cash": 2643,
+            "opp_cash": 2008,
+            "lead": 635,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 1,
+            "our_cash": 27,
+            "opp_cash": 48,
+            "lead": -21,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 2,
+            "our_cash": 91,
+            "opp_cash": 46,
+            "lead": 45,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 3,
+            "our_cash": 205,
+            "opp_cash": 168,
+            "lead": 37,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 4,
+            "our_cash": 292,
+            "opp_cash": 237,
+            "lead": 55,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 5,
+            "our_cash": 691,
+            "opp_cash": 166,
+            "lead": 525,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 6,
+            "our_cash": 806,
+            "opp_cash": 222,
+            "lead": 584,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 7,
+            "our_cash": 811,
+            "opp_cash": 180,
+            "lead": 631,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 8,
+            "our_cash": 613,
+            "opp_cash": 215,
+            "lead": 398,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 9,
+            "our_cash": 1110,
+            "opp_cash": 1225,
+            "lead": -115,
+            "our_quads": 2,
+            "opp_quads": 3
+          },
+          {
+            "day": 10,
+            "our_cash": 1931,
+            "opp_cash": 2431,
+            "lead": -500,
+            "our_quads": 2,
+            "opp_quads": 3
+          },
+          {
+            "day": 11,
+            "our_cash": 14566,
+            "opp_cash": 11311,
+            "lead": 3255,
+            "our_quads": 2,
+            "opp_quads": 3
+          },
+          {
+            "day": 12,
+            "our_cash": 13816,
+            "opp_cash": 15404,
+            "lead": -1588,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 13,
+            "our_cash": 16503,
+            "opp_cash": 19043,
+            "lead": -2540,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 14,
+            "our_cash": 17956,
+            "opp_cash": 20835,
+            "lead": -2879,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 15,
+            "our_cash": 19717,
+            "opp_cash": 23287,
+            "lead": -3570,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 16,
+            "our_cash": 22277,
+            "opp_cash": 27247,
+            "lead": -4970,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 17,
+            "our_cash": 25312,
+            "opp_cash": 33386,
+            "lead": -8074,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 18,
+            "our_cash": 28522,
+            "opp_cash": 36187,
+            "lead": -7665,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 19,
+            "our_cash": 31046,
+            "opp_cash": 37654,
+            "lead": -6608,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 20,
+            "our_cash": 32714,
+            "opp_cash": 39876,
+            "lead": -7162,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 21,
+            "our_cash": 34400,
+            "opp_cash": 43675,
+            "lead": -9275,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 22,
+            "our_cash": 35617,
+            "opp_cash": 45932,
+            "lead": -10315,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 23,
+            "our_cash": 36312,
+            "opp_cash": 48268,
+            "lead": -11956,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 24,
+            "our_cash": 37373,
+            "opp_cash": 50259,
+            "lead": -12886,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 25,
+            "our_cash": 38289,
+            "opp_cash": 52570,
+            "lead": -14281,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 26,
+            "our_cash": 39221,
+            "opp_cash": 54172,
+            "lead": -14951,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 27,
+            "our_cash": 39903,
+            "opp_cash": 56619,
+            "lead": -16716,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 28,
+            "our_cash": 40770,
+            "opp_cash": 59474,
+            "lead": -18704,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 29,
+            "our_cash": 42538,
+            "opp_cash": 62436,
+            "lead": -19898,
+            "our_quads": 3,
+            "opp_quads": 3
+          }
+        ]
+      },
+      "note": "Open-loop. TeamName is a label. Cadence match is not a digest.",
+      "primary_label": "three-quadrant cash stall while the opponent races"
+    },
+    {
+      "submission_id": "56178485",
+      "episode_id": 108088620,
+      "role": "2700 high-score 3-quad",
+      "opponent_team": "Chiranjieev",
+      "our_team": "OnlyFarms",
+      "our_seat": 1,
+      "our_reward": 125905.0,
+      "opp_reward": 134559.0,
+      "gap": -8654.0,
+      "our_max_quadrants": 3,
+      "opp_max_quadrants": 3,
+      "our_peak_animals": 17,
+      "opp_peak_animals": 17,
+      "our_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        }
+      ],
+      "opp_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        }
+      ],
+      "our_cadence_matches_13tape": true,
+      "opp_cadence_matches_13tape": true,
+      "our_ops": {
+        "BUILD_COOP": 5,
+        "BUILD_PASTURE": 14,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT": 65,
+        "BUY_SEED": 189,
+        "CARE": 417,
+        "COLLECT_FERTILIZER": 374,
+        "DIG": 35,
+        "DROP": 51,
+        "EAST": 561,
+        "FEED": 368,
+        "FERTILIZE": 61,
+        "HARVEST": 476,
+        "HIRE": 260,
+        "NORTH": 898,
+        "PASS": 403,
+        "PICKUP": 202,
+        "PLACE": 97,
+        "PLANT": 239,
+        "SELL": 392,
+        "SOUTH": 492,
+        "WATER": 1110,
+        "WEST": 841
+      },
+      "opp_ops": {
+        "BUILD_COOP": 5,
+        "BUILD_PASTURE": 14,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT": 72,
+        "BUY_SEED": 189,
+        "CARE": 417,
+        "COLLECT_FERTILIZER": 372,
+        "DIG": 36,
+        "DROP": 51,
+        "EAST": 576,
+        "FEED": 367,
+        "FERTILIZE": 107,
+        "HARVEST": 476,
+        "HIRE": 269,
+        "NORTH": 934,
+        "PASS": 441,
+        "PICKUP": 210,
+        "PLACE": 97,
+        "PLANT": 239,
+        "SELL": 405,
+        "SOUTH": 510,
+        "WATER": 1110,
+        "WEST": 871
+      },
+      "opponent_identity": "same-tape collision",
+      "outcome_class": "close high score",
+      "traces": {
+        "raw_present": true,
+        "first_two_shops": [
+          "ICE_CREAM_SHOP",
+          "ICE_CREAM_SHOP"
+        ],
+        "gap_open_day": 24,
+        "place_animal_turns_after_288": 0,
+        "full_order_slot_turns_after_288": 13,
+        "sell_orders_after_288": 320,
+        "sell_qty_after_288": 85264,
+        "turns_hire_or_land_with_sell_after_288": 30,
+        "daily_cash": [
+          {
+            "day": 0,
+            "our_cash": 2604,
+            "opp_cash": 2656,
+            "lead": -52,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 1,
+            "our_cash": 28,
+            "opp_cash": 52,
+            "lead": -24,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 2,
+            "our_cash": 89,
+            "opp_cash": 113,
+            "lead": -24,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 3,
+            "our_cash": 202,
+            "opp_cash": 226,
+            "lead": -24,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 4,
+            "our_cash": 255,
+            "opp_cash": 309,
+            "lead": -54,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 5,
+            "our_cash": 660,
+            "opp_cash": 714,
+            "lead": -54,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 6,
+            "our_cash": 775,
+            "opp_cash": 829,
+            "lead": -54,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 7,
+            "our_cash": 724,
+            "opp_cash": 778,
+            "lead": -54,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 8,
+            "our_cash": 523,
+            "opp_cash": 574,
+            "lead": -51,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 9,
+            "our_cash": 1745,
+            "opp_cash": 1796,
+            "lead": -51,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 10,
+            "our_cash": 2472,
+            "opp_cash": 2623,
+            "lead": -151,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 11,
+            "our_cash": 15255,
+            "opp_cash": 15406,
+            "lead": -151,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 12,
+            "our_cash": 15083,
+            "opp_cash": 15234,
+            "lead": -151,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 13,
+            "our_cash": 18903,
+            "opp_cash": 19063,
+            "lead": -160,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 14,
+            "our_cash": 21571,
+            "opp_cash": 21731,
+            "lead": -160,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 15,
+            "our_cash": 25814,
+            "opp_cash": 25985,
+            "lead": -171,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 16,
+            "our_cash": 34189,
+            "opp_cash": 34418,
+            "lead": -229,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 17,
+            "our_cash": 40912,
+            "opp_cash": 41190,
+            "lead": -278,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 18,
+            "our_cash": 46096,
+            "opp_cash": 46374,
+            "lead": -278,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 19,
+            "our_cash": 53491,
+            "opp_cash": 53844,
+            "lead": -353,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 20,
+            "our_cash": 59676,
+            "opp_cash": 61269,
+            "lead": -1593,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 21,
+            "our_cash": 67372,
+            "opp_cash": 68983,
+            "lead": -1611,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 22,
+            "our_cash": 75823,
+            "opp_cash": 77171,
+            "lead": -1348,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 23,
+            "our_cash": 82883,
+            "opp_cash": 83713,
+            "lead": -830,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 24,
+            "our_cash": 88440,
+            "opp_cash": 90917,
+            "lead": -2477,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 25,
+            "our_cash": 93068,
+            "opp_cash": 96581,
+            "lead": -3513,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 26,
+            "our_cash": 98801,
+            "opp_cash": 104105,
+            "lead": -5304,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 27,
+            "our_cash": 102477,
+            "opp_cash": 109482,
+            "lead": -7005,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 28,
+            "our_cash": 109832,
+            "opp_cash": 115577,
+            "lead": -5745,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 29,
+            "our_cash": 113204,
+            "opp_cash": 124346,
+            "lead": -11142,
+            "our_quads": 3,
+            "opp_quads": 3
+          }
+        ]
+      },
+      "note": "Open-loop. TeamName is a label. Cadence match is not a digest.",
+      "primary_label": "three-quadrant high-score loss"
+    },
+    {
+      "submission_id": "56178485",
+      "episode_id": 108086663,
+      "role": "2700 mid crater",
+      "opponent_team": "Dude and Destroy",
+      "our_team": "OnlyFarms",
+      "our_seat": 0,
+      "our_reward": 55770.0,
+      "opp_reward": 60479.0,
+      "gap": -4709.0,
+      "our_max_quadrants": 3,
+      "opp_max_quadrants": 3,
+      "our_peak_animals": 17,
+      "opp_peak_animals": 17,
+      "our_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        }
+      ],
+      "opp_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        }
+      ],
+      "our_cadence_matches_13tape": true,
+      "opp_cadence_matches_13tape": true,
+      "our_ops": {
+        "BUILD_COOP": 5,
+        "BUILD_PASTURE": 14,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT": 65,
+        "BUY_SEED": 189,
+        "CARE": 417,
+        "COLLECT_FERTILIZER": 374,
+        "DIG": 35,
+        "DROP": 51,
+        "EAST": 561,
+        "FEED": 367,
+        "FERTILIZE": 61,
+        "HARVEST": 476,
+        "HIRE": 260,
+        "NORTH": 898,
+        "PASS": 405,
+        "PICKUP": 201,
+        "PLACE": 97,
+        "PLANT": 239,
+        "SELL": 392,
+        "SOUTH": 492,
+        "WATER": 1110,
+        "WEST": 841
+      },
+      "opp_ops": {
+        "BUILD_COOP": 5,
+        "BUILD_PASTURE": 14,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT": 67,
+        "BUY_SEED": 189,
+        "CARE": 417,
+        "COLLECT_FERTILIZER": 374,
+        "DIG": 35,
+        "DROP": 51,
+        "EAST": 561,
+        "FEED": 368,
+        "FERTILIZE": 61,
+        "HARVEST": 476,
+        "HIRE": 260,
+        "NORTH": 898,
+        "PASS": 403,
+        "PICKUP": 202,
+        "PLACE": 97,
+        "PLANT": 239,
+        "SELL": 395,
+        "SOUTH": 492,
+        "WATER": 1110,
+        "WEST": 841
+      },
+      "opponent_identity": "same-tape collision",
+      "outcome_class": "close low score",
+      "traces": {
+        "raw_present": true,
+        "first_two_shops": [
+          "BRUNCH_SPOT",
+          "BAKERY"
+        ],
+        "gap_open_day": 28,
+        "place_animal_turns_after_288": 0,
+        "full_order_slot_turns_after_288": 13,
+        "sell_orders_after_288": 321,
+        "sell_qty_after_288": 85264,
+        "turns_hire_or_land_with_sell_after_288": 30,
+        "daily_cash": [
+          {
+            "day": 0,
+            "our_cash": 2630,
+            "opp_cash": 2630,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 1,
+            "our_cash": 26,
+            "opp_cash": 54,
+            "lead": -28,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 2,
+            "our_cash": 87,
+            "opp_cash": 115,
+            "lead": -28,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 3,
+            "our_cash": 200,
+            "opp_cash": 228,
+            "lead": -28,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 4,
+            "our_cash": 283,
+            "opp_cash": 281,
+            "lead": 2,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 5,
+            "our_cash": 688,
+            "opp_cash": 686,
+            "lead": 2,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 6,
+            "our_cash": 803,
+            "opp_cash": 801,
+            "lead": 2,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 7,
+            "our_cash": 752,
+            "opp_cash": 750,
+            "lead": 2,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 8,
+            "our_cash": 544,
+            "opp_cash": 483,
+            "lead": 61,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 9,
+            "our_cash": 1078,
+            "opp_cash": 949,
+            "lead": 129,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 10,
+            "our_cash": 1802,
+            "opp_cash": 1673,
+            "lead": 129,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 11,
+            "our_cash": 13560,
+            "opp_cash": 13431,
+            "lead": 129,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 12,
+            "our_cash": 12080,
+            "opp_cash": 11951,
+            "lead": 129,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 13,
+            "our_cash": 14754,
+            "opp_cash": 14700,
+            "lead": 54,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 14,
+            "our_cash": 16185,
+            "opp_cash": 16131,
+            "lead": 54,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 15,
+            "our_cash": 17689,
+            "opp_cash": 17646,
+            "lead": 43,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 16,
+            "our_cash": 20468,
+            "opp_cash": 20483,
+            "lead": -15,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 17,
+            "our_cash": 24159,
+            "opp_cash": 24844,
+            "lead": -685,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 18,
+            "our_cash": 27992,
+            "opp_cash": 28682,
+            "lead": -690,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 19,
+            "our_cash": 31913,
+            "opp_cash": 33288,
+            "lead": -1375,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 20,
+            "our_cash": 34575,
+            "opp_cash": 36100,
+            "lead": -1525,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 21,
+            "our_cash": 36860,
+            "opp_cash": 38514,
+            "lead": -1654,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 22,
+            "our_cash": 38406,
+            "opp_cash": 40302,
+            "lead": -1896,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 23,
+            "our_cash": 39133,
+            "opp_cash": 41300,
+            "lead": -2167,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 24,
+            "our_cash": 40266,
+            "opp_cash": 42580,
+            "lead": -2314,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 25,
+            "our_cash": 41433,
+            "opp_cash": 44017,
+            "lead": -2584,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 26,
+            "our_cash": 42389,
+            "opp_cash": 45321,
+            "lead": -2932,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 27,
+            "our_cash": 43568,
+            "opp_cash": 46318,
+            "lead": -2750,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 28,
+            "our_cash": 45453,
+            "opp_cash": 49171,
+            "lead": -3718,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 29,
+            "our_cash": 47865,
+            "opp_cash": 52144,
+            "lead": -4279,
+            "our_quads": 3,
+            "opp_quads": 3
+          }
+        ]
+      },
+      "note": "Open-loop. TeamName is a label. Cadence match is not a digest.",
+      "primary_label": "unexplained / opponent simply stronger, including same-tape collision with no coupled break"
+    },
+    {
+      "submission_id": "56178485",
+      "episode_id": 108073546,
+      "role": "2700 four-quad close",
+      "opponent_team": "King-damon",
+      "our_team": "OnlyFarms",
+      "our_seat": 1,
+      "our_reward": 111949.0,
+      "opp_reward": 113496.0,
+      "gap": -1547.0,
+      "our_max_quadrants": 4,
+      "opp_max_quadrants": 4,
+      "our_peak_animals": 17,
+      "opp_peak_animals": 17,
+      "our_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        },
+        {
+          "day": 18,
+          "extra_land_count": 3,
+          "hour": 2,
+          "step_index": 434,
+          "total_quadrants": 4
+        }
+      ],
+      "opp_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        },
+        {
+          "day": 18,
+          "extra_land_count": 3,
+          "hour": 2,
+          "step_index": 434,
+          "total_quadrants": 4
+        }
+      ],
+      "our_cadence_matches_13tape": true,
+      "opp_cadence_matches_13tape": true,
+      "our_ops": {
+        "BUILD_COOP": 5,
+        "BUILD_PASTURE": 14,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 3,
+        "BUY_PRODUCT": 67,
+        "BUY_SEED": 190,
+        "CARE": 417,
+        "COLLECT_FERTILIZER": 367,
+        "DIG": 35,
+        "DROP": 48,
+        "EAST": 645,
+        "FEED": 367,
+        "FERTILIZE": 81,
+        "HARVEST": 516,
+        "HIRE": 282,
+        "NORTH": 903,
+        "PASS": 530,
+        "PICKUP": 204,
+        "PLACE": 108,
+        "PLANT": 249,
+        "SELL": 399,
+        "SOUTH": 513,
+        "WATER": 1220,
+        "WEST": 897
+      },
+      "opp_ops": {
+        "BUILD_COOP": 5,
+        "BUILD_PASTURE": 14,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 3,
+        "BUY_PRODUCT": 67,
+        "BUY_SEED": 190,
+        "CARE": 417,
+        "COLLECT_FERTILIZER": 367,
+        "DIG": 35,
+        "DROP": 48,
+        "EAST": 645,
+        "FEED": 367,
+        "FERTILIZE": 81,
+        "HARVEST": 516,
+        "HIRE": 282,
+        "NORTH": 903,
+        "PASS": 530,
+        "PICKUP": 204,
+        "PLACE": 108,
+        "PLANT": 249,
+        "SELL": 416,
+        "SOUTH": 513,
+        "WATER": 1220,
+        "WEST": 897
+      },
+      "opponent_identity": "same-tape collision",
+      "outcome_class": "close high score",
+      "traces": {
+        "raw_present": true,
+        "first_two_shops": [
+          "PIZZA_SHOP",
+          "SMOOTHIE_SHOP"
+        ],
+        "gap_open_day": null,
+        "place_animal_turns_after_288": 0,
+        "full_order_slot_turns_after_288": 14,
+        "sell_orders_after_288": 328,
+        "sell_qty_after_288": 85329,
+        "turns_hire_or_land_with_sell_after_288": 32,
+        "daily_cash": [
+          {
+            "day": 0,
+            "our_cash": 2630,
+            "opp_cash": 2630,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 1,
+            "our_cash": 26,
+            "opp_cash": 26,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 2,
+            "our_cash": 85,
+            "opp_cash": 85,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 3,
+            "our_cash": 198,
+            "opp_cash": 198,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 4,
+            "our_cash": 281,
+            "opp_cash": 281,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 5,
+            "our_cash": 686,
+            "opp_cash": 686,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 6,
+            "our_cash": 801,
+            "opp_cash": 801,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 7,
+            "our_cash": 748,
+            "opp_cash": 748,
+            "lead": 0,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 8,
+            "our_cash": 545,
+            "opp_cash": 545,
+            "lead": 0,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 9,
+            "our_cash": 1780,
+            "opp_cash": 1780,
+            "lead": 0,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 10,
+            "our_cash": 2519,
+            "opp_cash": 2619,
+            "lead": -100,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 11,
+            "our_cash": 15338,
+            "opp_cash": 15438,
+            "lead": -100,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 12,
+            "our_cash": 15175,
+            "opp_cash": 15275,
+            "lead": -100,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 13,
+            "our_cash": 19000,
+            "opp_cash": 19082,
+            "lead": -82,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 14,
+            "our_cash": 21652,
+            "opp_cash": 21733,
+            "lead": -81,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 15,
+            "our_cash": 25883,
+            "opp_cash": 25964,
+            "lead": -81,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 16,
+            "our_cash": 33973,
+            "opp_cash": 34054,
+            "lead": -81,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 17,
+            "our_cash": 40065,
+            "opp_cash": 40065,
+            "lead": 0,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 18,
+            "our_cash": 44232,
+            "opp_cash": 44232,
+            "lead": 0,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 19,
+            "our_cash": 45726,
+            "opp_cash": 45483,
+            "lead": 243,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 20,
+            "our_cash": 50108,
+            "opp_cash": 51023,
+            "lead": -915,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 21,
+            "our_cash": 53483,
+            "opp_cash": 54156,
+            "lead": -673,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 22,
+            "our_cash": 56376,
+            "opp_cash": 56958,
+            "lead": -582,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 23,
+            "our_cash": 60175,
+            "opp_cash": 60719,
+            "lead": -544,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 24,
+            "our_cash": 63163,
+            "opp_cash": 64972,
+            "lead": -1809,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 25,
+            "our_cash": 65891,
+            "opp_cash": 67596,
+            "lead": -1705,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 26,
+            "our_cash": 70640,
+            "opp_cash": 72953,
+            "lead": -2313,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 27,
+            "our_cash": 78813,
+            "opp_cash": 81185,
+            "lead": -2372,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 28,
+            "our_cash": 88991,
+            "opp_cash": 89853,
+            "lead": -862,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 29,
+            "our_cash": 95799,
+            "opp_cash": 97704,
+            "lead": -1905,
+            "our_quads": 4,
+            "opp_quads": 4
+          }
+        ]
+      },
+      "note": "Open-loop. TeamName is a label. Cadence match is not a digest.",
+      "primary_label": "unexplained / opponent simply stronger, including same-tape collision with no coupled break"
+    },
+    {
+      "submission_id": "56176853",
+      "episode_id": 108087803,
+      "role": "Two Coins four-quad close",
+      "opponent_team": "Planned Economy",
+      "our_team": "OnlyFarms",
+      "our_seat": 1,
+      "our_reward": 79983.0,
+      "opp_reward": 86676.0,
+      "gap": -6693.0,
+      "our_max_quadrants": 4,
+      "opp_max_quadrants": 3,
+      "our_peak_animals": 17,
+      "opp_peak_animals": 12,
+      "our_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        },
+        {
+          "day": 18,
+          "extra_land_count": 3,
+          "hour": 2,
+          "step_index": 434,
+          "total_quadrants": 4
+        }
+      ],
+      "opp_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 1,
+          "step_index": 265,
+          "total_quadrants": 3
+        }
+      ],
+      "our_cadence_matches_13tape": true,
+      "opp_cadence_matches_13tape": true,
+      "our_ops": {
+        "BUILD_COOP": 5,
+        "BUILD_PASTURE": 14,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 3,
+        "BUY_PRODUCT": 66,
+        "BUY_SEED": 190,
+        "CARE": 417,
+        "COLLECT_FERTILIZER": 367,
+        "DIG": 35,
+        "DROP": 48,
+        "EAST": 645,
+        "FEED": 367,
+        "FERTILIZE": 71,
+        "HARVEST": 516,
+        "HIRE": 282,
+        "NORTH": 903,
+        "PASS": 542,
+        "PICKUP": 202,
+        "PLACE": 108,
+        "PLANT": 249,
+        "SELL": 398,
+        "SOUTH": 513,
+        "WATER": 1220,
+        "WEST": 897
+      },
+      "opp_ops": {
+        "BUILD_COOP": 37,
+        "BUILD_PASTURE": 28,
+        "BUY_ANIMAL": 9,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT": 21,
+        "BUY_SEED": 30,
+        "CARE": 228,
+        "COLLECT_FERTILIZER": 300,
+        "DIG": 43,
+        "EAST": 471,
+        "FEED": 300,
+        "FERTILIZE": 135,
+        "HARVEST": 450,
+        "HIRE": 245,
+        "NORTH": 802,
+        "PASS": 594,
+        "PICKUP": 212,
+        "PLACE": 161,
+        "PLANT": 201,
+        "SELL": 162,
+        "SOUTH": 486,
+        "WATER": 1048,
+        "WEST": 792
+      },
+      "opponent_identity": "same-tape collision",
+      "outcome_class": "close low score",
+      "traces": {
+        "raw_present": true,
+        "first_two_shops": [
+          "PIZZA_SHOP",
+          "BRUNCH_SPOT"
+        ],
+        "gap_open_day": 25,
+        "place_animal_turns_after_288": 0,
+        "full_order_slot_turns_after_288": 14,
+        "sell_orders_after_288": 327,
+        "sell_qty_after_288": 85309,
+        "turns_hire_or_land_with_sell_after_288": 32,
+        "daily_cash": [
+          {
+            "day": 0,
+            "our_cash": 2630,
+            "opp_cash": 1690,
+            "lead": 940,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 1,
+            "our_cash": 60,
+            "opp_cash": 71,
+            "lead": -11,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 2,
+            "our_cash": 122,
+            "opp_cash": 282,
+            "lead": -160,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 3,
+            "our_cash": 236,
+            "opp_cash": 244,
+            "lead": -8,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 4,
+            "our_cash": 320,
+            "opp_cash": 43,
+            "lead": 277,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 5,
+            "our_cash": 726,
+            "opp_cash": 47,
+            "lead": 679,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 6,
+            "our_cash": 844,
+            "opp_cash": 513,
+            "lead": 331,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 7,
+            "our_cash": 753,
+            "opp_cash": 1305,
+            "lead": -552,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 8,
+            "our_cash": 554,
+            "opp_cash": 142,
+            "lead": 412,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 9,
+            "our_cash": 1732,
+            "opp_cash": 2538,
+            "lead": -806,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 10,
+            "our_cash": 2566,
+            "opp_cash": 3823,
+            "lead": -1257,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 11,
+            "our_cash": 15479,
+            "opp_cash": 18839,
+            "lead": -3360,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 12,
+            "our_cash": 15016,
+            "opp_cash": 15082,
+            "lead": -66,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 13,
+            "our_cash": 18755,
+            "opp_cash": 18073,
+            "lead": 682,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 14,
+            "our_cash": 21275,
+            "opp_cash": 18261,
+            "lead": 3014,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 15,
+            "our_cash": 25507,
+            "opp_cash": 24346,
+            "lead": 1161,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 16,
+            "our_cash": 31763,
+            "opp_cash": 25362,
+            "lead": 6401,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 17,
+            "our_cash": 37068,
+            "opp_cash": 28266,
+            "lead": 8802,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 18,
+            "our_cash": 41403,
+            "opp_cash": 35924,
+            "lead": 5479,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 19,
+            "our_cash": 41737,
+            "opp_cash": 39189,
+            "lead": 2548,
+            "our_quads": 4,
+            "opp_quads": 3
+          },
+          {
+            "day": 20,
+            "our_cash": 45207,
+            "opp_cash": 44635,
+            "lead": 572,
+            "our_quads": 4,
+            "opp_quads": 3
+          },
+          {
+            "day": 21,
+            "our_cash": 47901,
+            "opp_cash": 48567,
+            "lead": -666,
+            "our_quads": 4,
+            "opp_quads": 3
+          },
+          {
+            "day": 22,
+            "our_cash": 50105,
+            "opp_cash": 50476,
+            "lead": -371,
+            "our_quads": 4,
+            "opp_quads": 3
+          },
+          {
+            "day": 23,
+            "our_cash": 52423,
+            "opp_cash": 54502,
+            "lead": -2079,
+            "our_quads": 4,
+            "opp_quads": 3
+          },
+          {
+            "day": 24,
+            "our_cash": 54722,
+            "opp_cash": 56073,
+            "lead": -1351,
+            "our_quads": 4,
+            "opp_quads": 3
+          },
+          {
+            "day": 25,
+            "our_cash": 56912,
+            "opp_cash": 58963,
+            "lead": -2051,
+            "our_quads": 4,
+            "opp_quads": 3
+          },
+          {
+            "day": 26,
+            "our_cash": 60414,
+            "opp_cash": 63480,
+            "lead": -3066,
+            "our_quads": 4,
+            "opp_quads": 3
+          },
+          {
+            "day": 27,
+            "our_cash": 63639,
+            "opp_cash": 68530,
+            "lead": -4891,
+            "our_quads": 4,
+            "opp_quads": 3
+          },
+          {
+            "day": 28,
+            "our_cash": 67127,
+            "opp_cash": 72249,
+            "lead": -5122,
+            "our_quads": 4,
+            "opp_quads": 3
+          },
+          {
+            "day": 29,
+            "our_cash": 71064,
+            "opp_cash": 74339,
+            "lead": -3275,
+            "our_quads": 4,
+            "opp_quads": 3
+          }
+        ]
+      },
+      "note": "Open-loop. TeamName is a label. Cadence match is not a digest.",
+      "primary_label": "unexplained / opponent simply stronger, including same-tape collision with no coupled break"
+    },
+    {
+      "submission_id": "56176853",
+      "episode_id": 108050437,
+      "role": "Two Coins four-quad crater",
+      "opponent_team": "Eusebius",
+      "our_team": "Hoo Woo",
+      "our_seat": 0,
+      "our_reward": 51186.0,
+      "opp_reward": 56455.0,
+      "gap": -5269.0,
+      "our_max_quadrants": 4,
+      "opp_max_quadrants": 4,
+      "our_peak_animals": 17,
+      "opp_peak_animals": 17,
+      "our_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        },
+        {
+          "day": 18,
+          "extra_land_count": 3,
+          "hour": 2,
+          "step_index": 434,
+          "total_quadrants": 4
+        }
+      ],
+      "opp_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        },
+        {
+          "day": 18,
+          "extra_land_count": 3,
+          "hour": 2,
+          "step_index": 434,
+          "total_quadrants": 4
+        }
+      ],
+      "our_cadence_matches_13tape": true,
+      "opp_cadence_matches_13tape": true,
+      "our_ops": {
+        "BUILD_COOP": 5,
+        "BUILD_PASTURE": 14,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 3,
+        "BUY_PRODUCT": 67,
+        "BUY_SEED": 190,
+        "CARE": 417,
+        "COLLECT_FERTILIZER": 367,
+        "DIG": 35,
+        "DROP": 48,
+        "EAST": 645,
+        "FEED": 367,
+        "FERTILIZE": 81,
+        "HARVEST": 516,
+        "HIRE": 282,
+        "NORTH": 903,
+        "PASS": 530,
+        "PICKUP": 204,
+        "PLACE": 108,
+        "PLANT": 249,
+        "SELL": 401,
+        "SOUTH": 513,
+        "WATER": 1220,
+        "WEST": 897
+      },
+      "opp_ops": {
+        "BUILD_COOP": 5,
+        "BUILD_PASTURE": 14,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 3,
+        "BUY_PRODUCT": 67,
+        "BUY_SEED": 190,
+        "CARE": 417,
+        "COLLECT_FERTILIZER": 367,
+        "DIG": 35,
+        "DROP": 48,
+        "EAST": 645,
+        "FEED": 367,
+        "FERTILIZE": 81,
+        "HARVEST": 516,
+        "HIRE": 282,
+        "NORTH": 903,
+        "PASS": 530,
+        "PICKUP": 204,
+        "PLACE": 108,
+        "PLANT": 249,
+        "SELL": 402,
+        "SOUTH": 513,
+        "WATER": 1220,
+        "WEST": 897
+      },
+      "opponent_identity": "same-tape collision",
+      "outcome_class": "close low score",
+      "traces": {
+        "raw_present": true,
+        "first_two_shops": [
+          "PET_CAFE",
+          "PET_CAFE"
+        ],
+        "gap_open_day": 28,
+        "place_animal_turns_after_288": 0,
+        "full_order_slot_turns_after_288": 14,
+        "sell_orders_after_288": 330,
+        "sell_qty_after_288": 85329,
+        "turns_hire_or_land_with_sell_after_288": 32,
+        "daily_cash": [
+          {
+            "day": 0,
+            "our_cash": 2630,
+            "opp_cash": 2630,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 1,
+            "our_cash": 26,
+            "opp_cash": 26,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 2,
+            "our_cash": 85,
+            "opp_cash": 85,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 3,
+            "our_cash": 198,
+            "opp_cash": 198,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 4,
+            "our_cash": 279,
+            "opp_cash": 279,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 5,
+            "our_cash": 689,
+            "opp_cash": 689,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 6,
+            "our_cash": 802,
+            "opp_cash": 802,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 7,
+            "our_cash": 752,
+            "opp_cash": 752,
+            "lead": 0,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 8,
+            "our_cash": 549,
+            "opp_cash": 549,
+            "lead": 0,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 9,
+            "our_cash": 1142,
+            "opp_cash": 1142,
+            "lead": 0,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 10,
+            "our_cash": 1912,
+            "opp_cash": 1912,
+            "lead": 0,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 11,
+            "our_cash": 13970,
+            "opp_cash": 13970,
+            "lead": 0,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 12,
+            "our_cash": 12776,
+            "opp_cash": 12776,
+            "lead": 0,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 13,
+            "our_cash": 15810,
+            "opp_cash": 15885,
+            "lead": -75,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 14,
+            "our_cash": 17648,
+            "opp_cash": 17723,
+            "lead": -75,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 15,
+            "our_cash": 20105,
+            "opp_cash": 20180,
+            "lead": -75,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 16,
+            "our_cash": 23485,
+            "opp_cash": 23560,
+            "lead": -75,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 17,
+            "our_cash": 25876,
+            "opp_cash": 26092,
+            "lead": -216,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 18,
+            "our_cash": 27853,
+            "opp_cash": 28069,
+            "lead": -216,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 19,
+            "our_cash": 24221,
+            "opp_cash": 24665,
+            "lead": -444,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 20,
+            "our_cash": 24489,
+            "opp_cash": 25146,
+            "lead": -657,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 21,
+            "our_cash": 24853,
+            "opp_cash": 25655,
+            "lead": -802,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 22,
+            "our_cash": 25856,
+            "opp_cash": 27136,
+            "lead": -1280,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 23,
+            "our_cash": 26368,
+            "opp_cash": 28155,
+            "lead": -1787,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 24,
+            "our_cash": 27180,
+            "opp_cash": 29372,
+            "lead": -2192,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 25,
+            "our_cash": 27734,
+            "opp_cash": 30328,
+            "lead": -2594,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 26,
+            "our_cash": 28585,
+            "opp_cash": 31649,
+            "lead": -3064,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 27,
+            "our_cash": 31350,
+            "opp_cash": 34685,
+            "lead": -3335,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 28,
+            "our_cash": 33868,
+            "opp_cash": 38289,
+            "lead": -4421,
+            "our_quads": 4,
+            "opp_quads": 4
+          },
+          {
+            "day": 29,
+            "our_cash": 38959,
+            "opp_cash": 43568,
+            "lead": -4609,
+            "our_quads": 4,
+            "opp_quads": 4
+          }
+        ]
+      },
+      "note": "Open-loop. TeamName is a label. Cadence match is not a digest.",
+      "primary_label": "unexplained / opponent simply stronger, including same-tape collision with no coupled break"
+    },
+    {
+      "submission_id": "56176853",
+      "episode_id": 108049125,
+      "role": "Two Coins repeat Ken_Ken_Pa",
+      "opponent_team": "Ken_Ken_Pa",
+      "our_team": "Hoo Woo",
+      "our_seat": 0,
+      "our_reward": 80730.0,
+      "opp_reward": 81149.0,
+      "gap": -419.0,
+      "our_max_quadrants": 3,
+      "opp_max_quadrants": 3,
+      "our_peak_animals": 17,
+      "opp_peak_animals": 17,
+      "our_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        }
+      ],
+      "opp_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        }
+      ],
+      "our_cadence_matches_13tape": true,
+      "opp_cadence_matches_13tape": true,
+      "our_ops": {
+        "BUILD_COOP": 5,
+        "BUILD_PASTURE": 14,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT": 65,
+        "BUY_SEED": 189,
+        "CARE": 417,
+        "COLLECT_FERTILIZER": 374,
+        "DIG": 35,
+        "DROP": 51,
+        "EAST": 561,
+        "FEED": 367,
+        "FERTILIZE": 61,
+        "HARVEST": 476,
+        "HIRE": 260,
+        "NORTH": 898,
+        "PASS": 405,
+        "PICKUP": 201,
+        "PLACE": 97,
+        "PLANT": 239,
+        "SELL": 392,
+        "SOUTH": 492,
+        "WATER": 1110,
+        "WEST": 841
+      },
+      "opp_ops": {
+        "BUILD_COOP": 5,
+        "BUILD_PASTURE": 14,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT": 64,
+        "BUY_SEED": 189,
+        "CARE": 417,
+        "COLLECT_FERTILIZER": 372,
+        "DIG": 35,
+        "DROP": 51,
+        "EAST": 562,
+        "FEED": 367,
+        "FERTILIZE": 61,
+        "HARVEST": 476,
+        "HIRE": 260,
+        "NORTH": 897,
+        "PASS": 408,
+        "PICKUP": 201,
+        "PLACE": 97,
+        "PLANT": 239,
+        "SELL": 430,
+        "SOUTH": 491,
+        "WATER": 1110,
+        "WEST": 841
+      },
+      "opponent_identity": "same-tape collision",
+      "outcome_class": "we-look-fine they-were-better",
+      "traces": {
+        "raw_present": true,
+        "first_two_shops": [
+          "BRUNCH_SPOT",
+          "PET_CAFE"
+        ],
+        "gap_open_day": null,
+        "place_animal_turns_after_288": 0,
+        "full_order_slot_turns_after_288": 13,
+        "sell_orders_after_288": 321,
+        "sell_qty_after_288": 85264,
+        "turns_hire_or_land_with_sell_after_288": 30,
+        "daily_cash": [
+          {
+            "day": 0,
+            "our_cash": 2630,
+            "opp_cash": 2630,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 1,
+            "our_cash": 26,
+            "opp_cash": 26,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 2,
+            "our_cash": 85,
+            "opp_cash": 85,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 3,
+            "our_cash": 198,
+            "opp_cash": 198,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 4,
+            "our_cash": 281,
+            "opp_cash": 281,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 5,
+            "our_cash": 686,
+            "opp_cash": 686,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 6,
+            "our_cash": 801,
+            "opp_cash": 801,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 7,
+            "our_cash": 748,
+            "opp_cash": 1127,
+            "lead": -379,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 8,
+            "our_cash": 540,
+            "opp_cash": 547,
+            "lead": -7,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 9,
+            "our_cash": 1092,
+            "opp_cash": 1099,
+            "lead": -7,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 10,
+            "our_cash": 1834,
+            "opp_cash": 1841,
+            "lead": -7,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 11,
+            "our_cash": 13631,
+            "opp_cash": 13638,
+            "lead": -7,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 12,
+            "our_cash": 12167,
+            "opp_cash": 12153,
+            "lead": 14,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 13,
+            "our_cash": 14951,
+            "opp_cash": 15012,
+            "lead": -61,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 14,
+            "our_cash": 16368,
+            "opp_cash": 16428,
+            "lead": -60,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 15,
+            "our_cash": 19360,
+            "opp_cash": 19417,
+            "lead": -57,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 16,
+            "our_cash": 22166,
+            "opp_cash": 22218,
+            "lead": -52,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 17,
+            "our_cash": 28516,
+            "opp_cash": 29018,
+            "lead": -502,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 18,
+            "our_cash": 32467,
+            "opp_cash": 32962,
+            "lead": -495,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 19,
+            "our_cash": 38067,
+            "opp_cash": 38557,
+            "lead": -490,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 20,
+            "our_cash": 42293,
+            "opp_cash": 42142,
+            "lead": 151,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 21,
+            "our_cash": 46001,
+            "opp_cash": 46611,
+            "lead": -610,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 22,
+            "our_cash": 49436,
+            "opp_cash": 49982,
+            "lead": -546,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 23,
+            "our_cash": 51857,
+            "opp_cash": 52393,
+            "lead": -536,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 24,
+            "our_cash": 54648,
+            "opp_cash": 55101,
+            "lead": -453,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 25,
+            "our_cash": 57751,
+            "opp_cash": 58512,
+            "lead": -761,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 26,
+            "our_cash": 60462,
+            "opp_cash": 61182,
+            "lead": -720,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 27,
+            "our_cash": 62840,
+            "opp_cash": 62954,
+            "lead": -114,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 28,
+            "our_cash": 65522,
+            "opp_cash": 66446,
+            "lead": -924,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 29,
+            "our_cash": 71185,
+            "opp_cash": 71378,
+            "lead": -193,
+            "our_quads": 3,
+            "opp_quads": 3
+          }
+        ]
+      },
+      "note": "Open-loop. TeamName is a label. Cadence match is not a digest.",
+      "primary_label": "unexplained / opponent simply stronger, including same-tape collision with no coupled break"
+    },
+    {
+      "submission_id": "56176853",
+      "episode_id": 108060716,
+      "role": "Two Coins repeat Ken_Ken_Pa",
+      "opponent_team": "Ken_Ken_Pa",
+      "our_team": "OnlyFarms",
+      "our_seat": 0,
+      "our_reward": 71768.0,
+      "opp_reward": 73290.0,
+      "gap": -1522.0,
+      "our_max_quadrants": 3,
+      "opp_max_quadrants": 3,
+      "our_peak_animals": 16,
+      "opp_peak_animals": 16,
+      "our_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        }
+      ],
+      "opp_land_unlocks": [
+        {
+          "day": 0,
+          "extra_land_count": 0,
+          "hour": 0,
+          "step_index": 0,
+          "total_quadrants": 1
+        },
+        {
+          "day": 6,
+          "extra_land_count": 1,
+          "hour": 7,
+          "step_index": 151,
+          "total_quadrants": 2
+        },
+        {
+          "day": 11,
+          "extra_land_count": 2,
+          "hour": 2,
+          "step_index": 266,
+          "total_quadrants": 3
+        }
+      ],
+      "our_cadence_matches_13tape": true,
+      "opp_cadence_matches_13tape": true,
+      "our_ops": {
+        "BUILD_COOP": 2,
+        "BUILD_PASTURE": 17,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT": 50,
+        "BUY_SEED": 189,
+        "CARE": 398,
+        "COLLECT_FERTILIZER": 382,
+        "DIG": 35,
+        "DROP": 32,
+        "EAST": 641,
+        "FEED": 367,
+        "FERTILIZE": 61,
+        "HARVEST": 475,
+        "HIRE": 276,
+        "NORTH": 952,
+        "PASS": 579,
+        "PICKUP": 149,
+        "PLACE": 108,
+        "PLANT": 239,
+        "SELL": 476,
+        "SOUTH": 559,
+        "WATER": 1102,
+        "WEST": 895
+      },
+      "opp_ops": {
+        "BUILD_COOP": 2,
+        "BUILD_PASTURE": 17,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT": 49,
+        "BUY_SEED": 189,
+        "CARE": 397,
+        "COLLECT_FERTILIZER": 382,
+        "DIG": 35,
+        "DROP": 32,
+        "EAST": 642,
+        "FEED": 367,
+        "FERTILIZE": 61,
+        "HARVEST": 475,
+        "HIRE": 276,
+        "NORTH": 951,
+        "PASS": 581,
+        "PICKUP": 149,
+        "PLACE": 108,
+        "PLANT": 239,
+        "SELL": 513,
+        "SOUTH": 558,
+        "WATER": 1102,
+        "WEST": 895
+      },
+      "opponent_identity": "same-tape collision",
+      "outcome_class": "close low score",
+      "traces": {
+        "raw_present": true,
+        "first_two_shops": [
+          "PET_CAFE",
+          "YARN_STORE"
+        ],
+        "gap_open_day": null,
+        "place_animal_turns_after_288": 0,
+        "full_order_slot_turns_after_288": 12,
+        "sell_orders_after_288": 414,
+        "sell_qty_after_288": 117838,
+        "turns_hire_or_land_with_sell_after_288": 29,
+        "daily_cash": [
+          {
+            "day": 0,
+            "our_cash": 2630,
+            "opp_cash": 2630,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 1,
+            "our_cash": 26,
+            "opp_cash": 26,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 2,
+            "our_cash": 85,
+            "opp_cash": 85,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 3,
+            "our_cash": 198,
+            "opp_cash": 198,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 4,
+            "our_cash": 279,
+            "opp_cash": 279,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 5,
+            "our_cash": 689,
+            "opp_cash": 689,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 6,
+            "our_cash": 802,
+            "opp_cash": 802,
+            "lead": 0,
+            "our_quads": 1,
+            "opp_quads": 1
+          },
+          {
+            "day": 7,
+            "our_cash": 805,
+            "opp_cash": 1193,
+            "lead": -388,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 8,
+            "our_cash": 334,
+            "opp_cash": 307,
+            "lead": 27,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 9,
+            "our_cash": 978,
+            "opp_cash": 951,
+            "lead": 27,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 10,
+            "our_cash": 3649,
+            "opp_cash": 3622,
+            "lead": 27,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 11,
+            "our_cash": 16442,
+            "opp_cash": 16415,
+            "lead": 27,
+            "our_quads": 2,
+            "opp_quads": 2
+          },
+          {
+            "day": 12,
+            "our_cash": 14431,
+            "opp_cash": 14404,
+            "lead": 27,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 13,
+            "our_cash": 17390,
+            "opp_cash": 17363,
+            "lead": 27,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 14,
+            "our_cash": 18947,
+            "opp_cash": 19010,
+            "lead": -63,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 15,
+            "our_cash": 22125,
+            "opp_cash": 22350,
+            "lead": -225,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 16,
+            "our_cash": 29806,
+            "opp_cash": 30045,
+            "lead": -239,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 17,
+            "our_cash": 35298,
+            "opp_cash": 34781,
+            "lead": 517,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 18,
+            "our_cash": 41488,
+            "opp_cash": 41825,
+            "lead": -337,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 19,
+            "our_cash": 46842,
+            "opp_cash": 47066,
+            "lead": -224,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 20,
+            "our_cash": 50266,
+            "opp_cash": 50890,
+            "lead": -624,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 21,
+            "our_cash": 53153,
+            "opp_cash": 54317,
+            "lead": -1164,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 22,
+            "our_cash": 54390,
+            "opp_cash": 56219,
+            "lead": -1829,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 23,
+            "our_cash": 54843,
+            "opp_cash": 56816,
+            "lead": -1973,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 24,
+            "our_cash": 55390,
+            "opp_cash": 57776,
+            "lead": -2386,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 25,
+            "our_cash": 56639,
+            "opp_cash": 58391,
+            "lead": -1752,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 26,
+            "our_cash": 57645,
+            "opp_cash": 59229,
+            "lead": -1584,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 27,
+            "our_cash": 58161,
+            "opp_cash": 59588,
+            "lead": -1427,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 28,
+            "our_cash": 60550,
+            "opp_cash": 62015,
+            "lead": -1465,
+            "our_quads": 3,
+            "opp_quads": 3
+          },
+          {
+            "day": 29,
+            "our_cash": 63385,
+            "opp_cash": 65340,
+            "lead": -1955,
+            "our_quads": 3,
+            "opp_quads": 3
+          }
+        ]
+      },
+      "note": "Open-loop. TeamName is a label. Cadence match is not a digest.",
+      "primary_label": "unexplained / opponent simply stronger, including same-tape collision with no coupled break"
+    }
+  ]
+}
