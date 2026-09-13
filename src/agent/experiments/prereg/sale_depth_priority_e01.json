@@ -1,0 +1,55 @@
+{
+  "id": "SALE-DEPTH-PRIORITY-E01",
+  "card": "CARD-SALE-DEPTH-PRIORITY-E01",
+  "status": "PLAN_READY",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "full EVAL-01 + release gates",
+  "branch": "exp/win/sale-depth-priority",
+  "base_main_commit": "70d0d94",
+  "problem_ids": ["EVAL-01", "POLICY-01"],
+  "hypothesis": "When the current market list contains distinct existing SELL products, sorting those orders by the price loss caused by a hypothetical rival half-batch sale improves cash outcomes without changing quantities, farming actions, route boundaries, or the inherited sale-debt interface.",
+  "unique_change": "Independent implementation of market-depth SELL-order priority only.",
+  "not_changed": [
+    "Herd-Safe 2700 actions and farming tape",
+    "sale horizon and 72-step reservation boundaries",
+    "SELL quantities and order-slot limits",
+    "first 288 actions",
+    "terminal liquidation",
+    "SHOP_PLANS, tomato, FEED, planner_day.py",
+    "production, incumbent, latest-two, upload"
+  ],
+  "control": "tests/fixtures/submissions/herd-safe-2700",
+  "examiners": ["tschinkel", "independent_shop_router_family"],
+  "engine": "kaggle-environments==1.32.7",
+  "seats": "both",
+  "splits": {
+    "train": {"seeds": "4604-4667", "count": 64},
+    "validation": {"seeds": "4668-4731", "count": 64},
+    "holdout": {"seeds": "4732-4795", "count": 64}
+  },
+  "metrics": [
+    "per-game W/D/L",
+    "Wilson lower bound",
+    "own-cash margin versus control",
+    "zero crash and illegal action",
+    "behavior-difference probe limited to SELL-order permutation"
+  ],
+  "gates": [
+    "both seats and both examiners complete in each split",
+    "no examiner degradation",
+    "at least one independent examiner shows preregistered W/D/L improvement",
+    "pytest, boundary_scan, smoke720, build fingerprint, package and fail-closed submission guard"
+  ],
+  "stop_conditions": [
+    "any crash, illegal action, timeout or resource violation",
+    "any examiner degradation",
+    "any behavior change outside eligible SELL-order permutation",
+    "license, lineage, hash or artifact audit failure"
+  ],
+  "upload": "forbidden until all gates pass and incumbent safety check succeeds",
+  "evidence": [
+    "src/agent/experiments/results/sale_depth_priority_e01/",
+    "replay_catalog/references/oss-captures-2026-09-13.json"
+  ]
+}
