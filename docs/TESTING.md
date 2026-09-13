@@ -1,5 +1,12 @@
 # Kaggriculture 测试与 Corner-Case 目录
 
+Observer engineering checks: `tests/t0_contract/test_competition_observer.py`
+covers preview/apply retention, protected/pinned IDs, path escapes, hash drift,
+OS-lock release/exclusion, CSV footer noise, incomplete replay rejection,
+child timeout/output limits, Windows memory enforcement, pressure pruning and
+deduplication after eviction. Run with the existing project venv. These are
+offline infrastructure checks, not EVAL-01 and not evidence of strategy strength.
+
 ## Production 与旧实现的验收边界
 
 根入口、默认 package、smoke720、run_episode 和 perf_baseline 验证生产 shop-router-0909。

@@ -1,5 +1,65 @@
 # Replay 治理规范
 
+## Bounded periodic observer
+
+The user-authorized observer writes only `.research/competition-observer/` under
+the explicit `--workspace`. Existing `replay/`, catalogs, fixtures and notebooks
+outside this private cache are never deleted. Existing retention tools are not
+invoked automatically.
+
+Run with the installed project Python:
+
+```powershell
+D:/project/kaggriculture/.venv/Scripts/python.exe D:/project/kaggriculture-competition-observer/tools/observe_competition.py status --workspace D:/project/kaggriculture
+D:/project/kaggriculture/.venv/Scripts/python.exe D:/project/kaggriculture-competition-observer/tools/observe_competition.py run --workspace D:/project/kaggriculture
+D:/project/kaggriculture/.venv/Scripts/python.exe D:/project/kaggriculture-competition-observer/tools/observe_competition.py cleanup --workspace D:/project/kaggriculture
+```
+
+`cleanup` previews; `cleanup --apply` applies. Each `run` automatically prunes
+eligible private raw before reserving space for the next download. Defaults:
+8 GiB cache; 15 GiB free disk reserve; 128 MiB maximum staged download; 2 GiB
+Windows Job Object aggregate child memory; enough free physical RAM for that
+allowance before launch; 180-second child timeout; serial work; at most 24 new
+replays and 8 kernels per run. Disk monitoring polls every 0.2 seconds, so the
+disk quota is a stop threshold with bounded polling overshoot, not an OS disk
+quota. Parent metadata is rejected above 32 MiB. No model tokens are used by
+the collector. Non-Windows execution has no Job Object memory guarantee.
+
+Replay raw expires after 7 days, or sooner under pressure. Current latest-two
+observed episodes, manually pinned IDs, and IDs found in repository catalogs,
+docs and experiment results are protected. Put additional cross-worktree
+references in `.research/competition-observer/pins.json`, for example
+`{"episode_ids": [108086932]}`. Other worktrees are not implicitly scanned.
+Protected data filling the quota pauses downloads; it does not authorize deletion.
+Notebook source stays UNVERIFIED and retained. A missing/drifted file blocks its
+consumer. Eviction retains summaries/hashes with `evicted_at`; old IDs are not
+redownloaded every poll. Historical raw is not guaranteed downloadable forever.
+Do not rely on this cache as the sole archive of a research result.
+
+Default selection is bounded: first 40 entries of each dateRun/hotness ordering,
+latest 8 complete public episodes per own submission, latest 2 per top-10 team.
+This is not a complete census or an unbiased outcome sample. Every run records
+exact commands, start/completion timestamps, current submission and selection
+rows, errors and hashes. Exceeding a per-run item cap leaves a backlog; transport,
+audit and budget errors yield PARTIAL/exit 2. The collector never declares score
+convergence: 2 hours and 8 observed defeats yield only READY_FOR_REVIEW_NOT_CONVERGENCE.
+
+Optional native schedule (not installed merely by running the collector):
+
+```powershell
+pwsh -NoProfile -File D:/project/kaggriculture-competition-observer/tools/schedule_observer.ps1 -Action Install -Workspace D:/project/kaggriculture -IntervalHours 8
+pwsh -NoProfile -File D:/project/kaggriculture-competition-observer/tools/schedule_observer.ps1 -Action Status -Workspace D:/project/kaggriculture
+pwsh -NoProfile -File D:/project/kaggriculture-competition-observer/tools/schedule_observer.ps1 -Action Remove -Workspace D:/project/kaggriculture
+```
+
+The task uses the logged-in user's credentials, limited privileges, pythonw when
+available, no overlapping instances and a two-hour execution limit. Codex need
+not be open; Windows must be running and this user logged in. It does not wake a
+powered-off computer, run after logoff, or guarantee network availability.
+Keep the script worktree until integration; remove/reinstall the task when moving
+its script path. A Goal may read latest.json and pending source reviews; neither
+the task nor collector changes Codex thinking/model settings or starts a Goal.
+
 `replay/` 是本地原始数据缓存，保持 gitignored。版本库中的可审查真源是
 `replay_catalog/`：只有原始 JSON 存在且字节哈希一致时，catalog 记录才有效。
 

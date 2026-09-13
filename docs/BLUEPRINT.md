@@ -1,5 +1,31 @@
 # Kaggriculture 工程化方案（Blueprint）
 
+## Competition observer maintenance
+
+`tools/observe_competition.py` owns bounded incremental CLI collection of our
+latest-two replays, recent top-team replays, and dateRun/hotness notebook samples.
+This user-authorized engineering maintenance does not execute agents, consume
+evaluation seeds, change strategy, infer causal mechanisms, or authorize uploads.
+It uses `tools/observer_storage.py` for OS locking, path containment, child memory
+limits and private-cache retention. `tools/schedule_observer.ps1` installs an
+optional per-user Windows task; it refuses to overwrite an existing task.
+
+Data belongs exclusively to `.research/competition-observer/`: `state.json`
+indexes content hashes and retained/evicted raw, `objects/` contains unexecuted
+source and replay bytes, `runs/` holds at most 90 operational snapshots, and
+`latest.json` is the Goal handoff. `pins.json` has `episode_ids` to protect manual
+selections. These are disposable operational records, not new research authority.
+Research-selected raw must be pinned and promoted to the existing replay/catalog
+contract before citation. Never cite an evicted raw as currently hash-audited.
+This cache retires when recurring observation stops; pinned research data must
+first be preserved in its owning catalog. Stable operation/retention instructions
+belong in REPLAY_GOVERNANCE, checks in TESTING; no new status document is created.
+
+Current scripts collect source hashes and a pending review queue, not a verified
+DAG or an automated replay causal review. CLI list rows lack reliable kernel
+version IDs: retain lastRunTime and downloaded hashes, leave version_id null.
+No downloaded notebook is executed or automatically unpacked into production.
+
 ## Production ownership
 
 The root `main.py` is the production shop-router-0909 policy after
