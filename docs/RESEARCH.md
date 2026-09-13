@@ -19,6 +19,8 @@ This smoke test does not measure strategy quality or create a replay research po
 
 本阶段不再开 `PLAN_READY`。下一张生产卡的准入前提是：在 latest-two 的同一机制层找出一个可审计、可观察、能接回原日程的分歧，并给出跨至少两个独立考官的预注册闭环设计。每张卡结束先回答最大不确定性是否下降；连续两张未改善 latest-two-control 的闭环胜率后，必须再次 `STOP_AND_REPORT`，不得自动继续相邻旋钮。上传后的 challenger 至少满足 2 小时、完整对局量、约 8 场败局或预注册样本条件、无错误及 latest-two 安全检查前，一律 `WAITING_FOR_CONVERGENCE`。
 
+latest-two 夹具审计随后确认：Two Coins 与 Herd-Safe 2700 的 `main.py`、`policy.py`、`router.py` 逐规范化字节相同，`actions.json` 解析值相同；唯一行为配置差为 `settings.json` 的 `sale_horizon: 2` 对 `3`。因此不得把 Herd-Safe 的差异归因于番茄、饲料、肥料、牲畜或订单重排——这些层已同时存在于两个包。此结论由 `tests/t0_contract/test_latest_two_fixture_integrity.py` 固定；它是代码血缘/行为身份事实，不是 horizon 3 相对 2 的新闭环价值证据。
+
 2026-09-10：生产源码是根 `main.py` 的 shop-router-0909（侧车 `actions.json` + Apache `LICENSE.txt`）。被替换的买 30 King 冻结在 `tests/fixtures/opponents/king-buy30-sell25/main.py`。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`，挑战包已上传为 `56146840`。研究下一主方向是自研离线动作表（`CARD-OFFLINE-TAPE-FACTORY`，`DRAFT`），不是再调 King 外壳或开局买麦。2026-09-11 源码核验修正了公开包分类（同 13 盘库不是同策略），未改生产、未开工生成器、未上传。
 
 线上 latest-two（CLI `python -m kaggle competitions submissions kaggriculture --csv`，
