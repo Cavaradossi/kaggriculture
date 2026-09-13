@@ -10,9 +10,9 @@ invoked automatically.
 Run with the installed project Python:
 
 ```powershell
-D:/project/kaggriculture/.venv/Scripts/python.exe D:/project/kaggriculture-competition-observer/tools/observe_competition.py status --workspace D:/project/kaggriculture
-D:/project/kaggriculture/.venv/Scripts/python.exe D:/project/kaggriculture-competition-observer/tools/observe_competition.py run --workspace D:/project/kaggriculture
-D:/project/kaggriculture/.venv/Scripts/python.exe D:/project/kaggriculture-competition-observer/tools/observe_competition.py cleanup --workspace D:/project/kaggriculture
+.venv/Scripts/python.exe tools/observe_competition.py status --workspace .
+.venv/Scripts/python.exe tools/observe_competition.py run --workspace .
+.venv/Scripts/python.exe tools/observe_competition.py cleanup --workspace .
 ```
 
 `cleanup` previews; `cleanup --apply` applies. Each `run` automatically prunes
@@ -47,17 +47,17 @@ convergence: 2 hours and 8 observed defeats yield only READY_FOR_REVIEW_NOT_CONV
 Optional native schedule (not installed merely by running the collector):
 
 ```powershell
-pwsh -NoProfile -File D:/project/kaggriculture-competition-observer/tools/schedule_observer.ps1 -Action Install -Workspace D:/project/kaggriculture -IntervalHours 8
-pwsh -NoProfile -File D:/project/kaggriculture-competition-observer/tools/schedule_observer.ps1 -Action Status -Workspace D:/project/kaggriculture
-pwsh -NoProfile -File D:/project/kaggriculture-competition-observer/tools/schedule_observer.ps1 -Action Remove -Workspace D:/project/kaggriculture
+pwsh -NoProfile -File tools/schedule_observer.ps1 -Action Install -Workspace . -IntervalHours 8
+pwsh -NoProfile -File tools/schedule_observer.ps1 -Action Status -Workspace .
+pwsh -NoProfile -File tools/schedule_observer.ps1 -Action Remove -Workspace .
 ```
 
 The task uses the logged-in user's credentials, limited privileges, pythonw when
 available, no overlapping instances and a two-hour execution limit. Codex need
 not be open; Windows must be running and this user logged in. It does not wake a
 powered-off computer, run after logoff, or guarantee network availability.
-Keep the script worktree until integration; remove/reinstall the task when moving
-its script path. A Goal may read latest.json and pending source reviews; neither
+If a previously installed task points to a retired worktree, inspect it and
+remove/reinstall it against the main checkout. A Goal may read latest.json and pending source reviews; neither
 the task nor collector changes Codex thinking/model settings or starts a Goal.
 
 `replay/` 是本地原始数据缓存，保持 gitignored。版本库中的可审查真源是

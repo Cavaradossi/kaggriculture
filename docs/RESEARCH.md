@@ -2,8 +2,8 @@
 
 ## User-requested observer maintenance (2026-09-13)
 
-Engineering branch `exp/win/competition-observer` starts at fetched origin/main
-`52f63e0`. Adds a bounded observation cache and optional native scheduler; no
+Observer maintenance is integrated into main. The implementation originated at
+`52f63e0` and adds a bounded observation cache and optional native scheduler; no
 strategy research, new evaluation seeds, upload, production change, automatic
 DAG inference or convergence decision. Current strategy card authorizations are
 not changed. Contracts and commands: BLUEPRINT / REPLAY_GOVERNANCE observer sections.

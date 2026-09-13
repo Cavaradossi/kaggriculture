@@ -10,6 +10,13 @@ It uses `tools/observer_storage.py` for OS locking, path containment, child memo
 limits and private-cache retention. `tools/schedule_observer.ps1` installs an
 optional per-user Windows task; it refuses to overwrite an existing task.
 
+Goal bootstrap contract: discover the observer through this document and
+REPLAY_GOVERNANCE in the current main checkout. Inspect git status, actual
+scheduled-task status and cache freshness; reuse tools/observe_competition.py
+and tools/schedule_observer.ps1. Read latest.json/state.json as operational
+inputs, not as promotion evidence. Do not depend on a historical branch,
+commit, worktree path or assumed task installation state.
+
 Data belongs exclusively to `.research/competition-observer/`: `state.json`
 indexes content hashes and retained/evicted raw, `objects/` contains unexecuted
 source and replay bytes, `runs/` holds at most 90 operational snapshots, and
