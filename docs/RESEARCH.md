@@ -1,5 +1,18 @@
 # Kaggriculture Research Portfolio
 
+## User-requested observer maintenance (2026-09-13)
+
+Observer maintenance is integrated into main. The implementation originated at
+`52f63e0` and adds a bounded observation cache and optional native scheduler; no
+strategy research, new evaluation seeds, upload, production change, automatic
+DAG inference or convergence decision. Current strategy card authorizations are
+not changed. Contracts and commands: BLUEPRINT / REPLAY_GOVERNANCE observer sections.
+Validation: 14 focused tests passed, PowerShell parser passed, diff check passed.
+Online smoke run started 2026-09-13T02:00:46Z and completed 02:01:38Z; collected
+3 complete replays plus 1 notebook with no errors after the CSV-footer fix.
+Exact command history and hashes are in the local observer latest.json/state.json.
+This smoke test does not measure strategy quality or create a replay research pool.
+
 ## 1. 当前状态
 
 2026-09-10：生产源码是根 `main.py` 的 shop-router-0909（侧车 `actions.json` + Apache `LICENSE.txt`）。被替换的买 30 King 冻结在 `tests/fixtures/opponents/king-buy30-sell25/main.py`。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`，挑战包已上传为 `56146840`。研究下一主方向是自研离线动作表（`CARD-OFFLINE-TAPE-FACTORY`，`DRAFT`），不是再调 King 外壳或开局买麦。2026-09-11 源码核验修正了公开包分类（同 13 盘库不是同策略），未改生产、未开工生成器、未上传。
