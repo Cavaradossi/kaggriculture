@@ -1,0 +1,76 @@
+{
+  "id": "OSS-SALE-WINDOW-H2H-001",
+  "card": "CARD-OSS-SALE-WINDOW-H2H",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "budget_class": "eval01_default",
+  "branch": "exp/win/oss-lineage-arena",
+  "problem_ids": ["EVAL-01"],
+  "hypothesis": "Herd-Safe sale_horizon=3 is STRICTLY_BETTER than frozen Two Coins sale_horizon=2 in direct dual-seat H2H on 8 unseen seeds. High Noon is the same vs PASS as Two Coins; H2H vs Two Coins tests whether the dormant mirror overlay fires against a similar farm.",
+  "unique_change": "Offline IsolatedFileAgent H2H among already-extracted sale-window skins. No root main.py change. No upload.",
+  "not_changed": [
+    "root main.py",
+    "actions.json production tapes",
+    "incumbent latest-two slot",
+    "upload"
+  ],
+  "control": {
+    "arena_id": "two_coins",
+    "path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py",
+    "sale_horizon": 2,
+    "g0_pass_digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c"
+  },
+  "candidates": [
+    {
+      "arena_id": "herd_safe_2700",
+      "path": ".research/open_source/extracted_agents/oss-herd-safe-lb-2700/main.py",
+      "sale_horizon": 3,
+      "g0_pass_digest": "294837d1b4b8cc68d1883c503360d53774c938616f58cffa2048ef384161ec76"
+    },
+    {
+      "arena_id": "high_noon",
+      "path": ".research/open_source/extracted_agents/oss-two-coins-high-noon/main.py",
+      "sale_horizon": 2,
+      "g0_pass_digest": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
+      "note": "Opponent-conditional horizon 3; dormant vs PASS"
+    }
+  ],
+  "pairs": [
+    ["herd_safe_2700", "two_coins"],
+    ["high_noon", "two_coins"],
+    ["herd_safe_2700", "high_noon"]
+  ],
+  "splits": {
+    "identity_probe": {
+      "seed": 0,
+      "opponent": "pass",
+      "not_an_allocation": true
+    },
+    "train": {"lo": 4940, "hi": 4947},
+    "validation": {"lo": 4948, "hi": 4955, "unread_until_train_pass": true},
+    "holdout": {"lo": 4956, "hi": 4963, "sealed": true},
+    "do_not_reuse_after_lock": "4940-4963"
+  },
+  "metrics": [
+    "per-game cash W/D/L then mean by seed",
+    "Wilson n = seed count",
+    "gate_policy=winrate_primary",
+    "cash difference is explanation only"
+  ],
+  "gates": {
+    "h2h_vs_two_coins": {
+      "kind": "direct_h2h",
+      "required": "STRICTLY_BETTER",
+      "stop_after_failed_train": true
+    }
+  },
+  "stop_conditions": [
+    "train not STRICTLY_BETTER for herd_safe_2700 vs two_coins: stop, do not read validation or holdout",
+    "any CRASH: stop that pair",
+    "no upload"
+  ],
+  "upload": "forbidden",
+  "budget": "train 8 seeds x 2 seats x 3 pairs = 48 games; workers 8; wall clock target <= 20 minutes; JSONL resume; no field opponents; no overnight matrix"
+}

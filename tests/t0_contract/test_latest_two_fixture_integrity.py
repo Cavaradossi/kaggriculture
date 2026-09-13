@@ -1,5 +1,6 @@
 """Pinned latest-two research fixtures must retain their recorded identity."""
 import json
+import hashlib
 from pathlib import Path
 
 from tools.isolated_file_agent import fingerprint_vs_pass
@@ -15,7 +16,11 @@ def test_two_coins_fixture_matches_recorded_uploaded_identity():
     assert sha256_file(TWO_COINS / "main.py") == (
         "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977"
     )
-    assert sha256_file(TWO_COINS / "actions.json") == (
+    # Git's Windows checkout may convert this JSON's CRLF, but the uploaded
+    # package hash is for LF bytes.  Verify that stable normalized payload,
+    # then separately verify parsed actions below.
+    payload = (TWO_COINS / "actions.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(payload).hexdigest() == (
         "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef"
     )
     result = fingerprint_vs_pass(str(TWO_COINS / "main.py"))

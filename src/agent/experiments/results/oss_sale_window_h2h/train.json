@@ -1,0 +1,57 @@
+{
+  "kind": "oss_sale_window_h2h",
+  "captured_at": "2026-09-12T03:45:19.338167+00:00",
+  "source": "tools/oss_sale_window_h2h.py train; IsolatedFileAgent dual-seat H2H",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "split": "train",
+  "seeds": "4940-4947",
+  "games": 48,
+  "panel_passed": true,
+  "pairs": [
+    {
+      "n": 8,
+      "wins": 8,
+      "draws": 0,
+      "losses": 0,
+      "paired_score": 1.0,
+      "ci_low": 0.6755843804891231,
+      "ci_high": 1.0,
+      "cluster_rule": "per_game_wdl_mean_by_seed",
+      "candidate": "herd_safe_2700",
+      "control": "two_coins",
+      "crashes": 0,
+      "verdict": "STRICTLY_BETTER"
+    },
+    {
+      "n": 8,
+      "wins": 8,
+      "draws": 0,
+      "losses": 0,
+      "paired_score": 1.0,
+      "ci_low": 0.6755843804891231,
+      "ci_high": 1.0,
+      "cluster_rule": "per_game_wdl_mean_by_seed",
+      "candidate": "high_noon",
+      "control": "two_coins",
+      "crashes": 0,
+      "verdict": "STRICTLY_BETTER"
+    },
+    {
+      "n": 8,
+      "wins": 8,
+      "draws": 0,
+      "losses": 0,
+      "paired_score": 1.0,
+      "ci_low": 0.6755843804891231,
+      "ci_high": 1.0,
+      "cluster_rule": "per_game_wdl_mean_by_seed",
+      "candidate": "herd_safe_2700",
+      "control": "high_noon",
+      "crashes": 0,
+      "verdict": "STRICTLY_BETTER"
+    }
+  ],
+  "stop": null,
+  "root_main_py_changed": false,
+  "upload": "forbidden"
+}
