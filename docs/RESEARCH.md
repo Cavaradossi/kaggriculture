@@ -17,7 +17,7 @@ This smoke test does not measure strategy quality or create a replay research po
 
 2026-09-13 阶段收口（`CARD-PORTFOLIO-STAGE-RESET`，`STOP_AND_REPORT`）：近期 root-0909 的 route remap、孤立 feed、terminal fertilizer、sales-first、wheat top-up 等小修补没有形成可晋级的跨考官闭环改善；它们不再构成可继续搜索的旋钮族。**当前线上安全锚是 latest-two，不是根 0909**：Herd-Safe 2700 `56178485` 与 Two Coins `56176853`。上一次有界观察 `.research/competition-observer/latest.json` 的 `captured_at` **2026-09-13T02:01:38.899647Z** 只各抽到一局（2700 为 1L、Two Coins 为 1W），两者均 `WAITING_FOR_OBSERVATIONS`，不得据此轮换、宣称优劣或写成收敛。Herd-Safe 相对根 0909 的旧 file-mode 探针虽为 6/6（`src/agent/experiments/results/herdsafe_vs_root_probe.json`），但该反向结果只说明完整包值得作为参考，不证明任何组成部分，也不授权复制。Two Coins 的外部许可证结论仍为 UNVERIFIED，不能作为生产来源；但其已上传包的完整夹具现由 `main.py`、`actions.json` 哈希和 seed-0 行为指纹冻结，可作为 latest-two 的审计考官。
 
-本阶段不再开 `PLAN_READY`。下一张生产卡的准入前提是：在 latest-two 的同一机制层找出一个可审计、可观察、能接回原日程的分歧，并给出跨至少两个独立考官的预注册闭环设计。每张卡结束先回答最大不确定性是否下降；连续两张未改善 latest-two-control 的闭环胜率后，必须再次 `STOP_AND_REPORT`，不得自动继续相邻旋钮。上传后的 challenger 至少满足 2 小时、完整对局量、约 8 场败局或预注册样本条件、无错误及 latest-two 安全检查前，一律 `WAITING_FOR_CONVERGENCE`。
+本阶段仅授权 `CARD-SALE-DEPTH-PRIORITY-E01` 这一张 `PLAN_READY` 生产卡：它满足“latest-two 同机制层、可审计、可观察、可接回原日程、至少两个独立考官”的准入条件。每张卡结束先回答最大不确定性是否下降；连续两张未改善 latest-two-control 的闭环胜率后，必须再次 `STOP_AND_REPORT`，不得自动继续相邻旋钮。上传后的 challenger 至少满足 2 小时、完整对局量、约 8 场败局或预注册样本条件、无错误及 latest-two 安全检查前，一律 `WAITING_FOR_CONVERGENCE`。
 
 latest-two 夹具审计随后确认：Two Coins 与 Herd-Safe 2700 的 `main.py`、`policy.py`、`router.py` 逐规范化字节相同，`actions.json` 解析值相同；唯一行为配置差为 `settings.json` 的 `sale_horizon: 2` 对 `3`。因此不得把 Herd-Safe 的差异归因于番茄、饲料、肥料、牲畜或订单重排——这些层已同时存在于两个包。此结论由 `tests/t0_contract/test_latest_two_fixture_integrity.py` 固定；它是代码血缘/行为身份事实，不是 horizon 3 相对 2 的新闭环价值证据。
 
@@ -149,26 +149,22 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 - **证据**：`src/agent/experiments/results/oss_0909_isolated_adopt/decision.json`。holdout H2H `STRICTLY_BETTER` 60W/2D/2L，Wilson `[0.871, 0.984]`；vs Tschinkel `INCONCLUSIVE`（`not_WORSE` 过）；vs aurax7 `STRICTLY_BETTER`。
 - **下一卡**：本卡上传已完成。研究下一张是 `CARD-OFFLINE-TAPE-FACTORY`（`DRAFT`），不在本分支执行。线上满 2h 最早 `2026-09-10T17:07:24Z`；禁止按分钟轮换。
 
-### CARD-OFFLINE-TAPE-FACTORY
+### CARD-SALE-DEPTH-PRIORITY-E01
 
-- **class**：`FOUNDATION`；**submission_capable**：`no`；**distance_to_upload**：`none`；**状态**：`DRAFT`。
-- **Problem**：`POLICY-01`（线上预算内播盘、修补与已晋级 overlay）、`EVAL-01`（自研盘的考官是 Tschinkel 与商店磁带，不能只打赢 King）。
-- **假设（未钉死，缺生成器故不能升 `PLAN_READY`）**：从明确的失败机制出发，离线生成我们自己的经济计划和可执行日程（资金、库存、单位位置、雇工、未完成任务都要接得上），再按经济条件切路线，用独立对手检验新增胜利。生产 `SHOP_PLANS` 给 **15** 个含纱店有序对起了名，其余 **49** 个无纱组合共用默认 plan 0；默认不是缺失。新增路线应回答「哪类公开条件下现有安排反复造成可挽回的失败」，不是把表堆到 64。现金、空闲劳动、损耗用于诊断和搜索辅助；是否采用仍由逐局现金 W/D/L 及其跨对手稳定性决定。同一种子不保证同商店：日终杂草与商店抽取共用随机流，空地数量变了后续商店可能变，分析必须记录实际 `town.unlocked_shops`。公开 notebook 共用 13 盘库，但同盘库不是同策略，也没有公开的整季盘库搜索流程；局部规划、搜索代码和动态执行器已经公开，不能统称为「只有查表」。「复制恢复约 88% 评级」和「榜首玩家的盘最差」都不能关闭本方向。
-- **OOD 合同（已落地分类器，不是生成器）**：`tools/tape_ood.py` 把三类分开。执行错位 = 提交单位动作被引擎静默 no-op。商店世界 = 实际 `unlocked_shops`（64 对闭集；15 含纱点名，49 走 plan 0，plan 0 不是 unknown）。考官 = Tschinkel / 商店磁带才算独立；vs-PASS 与 King 家族不够。族谱仍只做身份。本分类器不改生产播盘、不消耗 `4604+`、不授权上传。
-- **已锁定的边界**：
-  - 线上 1 秒不搜。离线录整局。修补是磁带与观测的胶水。Market-Smart 步 712 最多 256 次候选模拟不是已证明的 1s 预算，不授权抄进生产。
-  - 开源 `actions.json`（含 UNVERIFIED，也不把生产 0909 磁带当模仿训练集）不得当训练集；0909 只作生产对照/考官。
-  - 考官：Tschinkel + 商店磁带族。打赢 King 或族内镜像不够。
-  - 本卡不做 C++ 迁移，不做夜间互打排座次，不调开局买麦，不上传。
-- **缺的 `PLAN_READY` 字段（补齐前禁止实现）**：命名的离线生成器（目标函数、分叉事件集、搜索算法）；第一张卡是「能录并能回放」还是「自研盘对 0909 过闭环门」；种子块（下一未用从 `4604` 起，锁定前不写入 `do_not_reuse`）；墙钟/进程/断点预算；停止条件。
-- **划分**：未分配。seed 0 vs PASS 只做身份。不重用 `3982–4603`。
-- **指标**：身份用 `g0_pass_digest`；闭环仍用逐局现金 W/D/L、seed 均值、Wilson n = seed 数。未发明新阈值。
-- **未授权**：在本 `DRAFT` 上写生成器、拷贝公开磁带当训练、C++、夜间互打、改根包、上传。
-- **下一卡**：无。升 `PLAN_READY` 须先补生成器与预算，并从最新 fetched `origin/main` 新开 `exp/win/offline-tape-factory`。
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；**distance_to_upload**：`full EVAL-01 + release gates`；**状态**：`PLAN_READY`。
+- **Problem**：`EVAL-01` / `POLICY-01`：在 Herd-Safe 2700 已有的销售债务、库存预测、订单槽和现金义务接口上，验证一个新的、可接回原日程的市场深度排序机制。
+- **假设**：当当前 market list 中存在多个不同 SKU 的既有 SELL 订单时，按“对手先卖半批（向上取整）造成的己方潜在价差损失”排序，能减少共享市场库存导致的销售损失；不改变 SELL 数量、农活、首 288 步、终局清算或 72-step 边界。混合买卖、重复 SKU、未知价格或库存投影不确定时保持 control 顺序。
+- **实现范围**：仅新建候选分支；生产入口只允许 `main.py` + `actions.json` 依赖链中的独立实现。不得复制 notebook 整包，不得改 `planner_day.py`、`SHOP_PLANS`、番茄、FEED 或 sale horizon。
+- **对照与考官**：control = `tests/fixtures/submissions/herd-safe-2700`（当前 latest-two 行为）；独立考官 = Tschinkel 与一条非 H3 克隆的商店磁带。双座位 `IsolatedFileAgent`，固定引擎 1.32.7。
+- **划分与预算**：train `4604–4667`、validation `4668–4731`、holdout `4732–4795`，每块 64 seed；不重用 `3982–4603`。每局 720 步，标准库实现，单候选单进程；任一考官出现 crash/非法动作或候选逐局退化即早停拒绝。
+- **主指标与门禁**：逐局现金 W/D/L、Wilson 下界、候选相对 control 的 own-margin；三块均完成且两考官均 `not_WORSE`，并至少在一个独立考官取得预注册的胜率改善后才进入发布验证。不得用开放环回放或 public score 替代闭环。
+- **发布条件**：通过 `pytest -q`、`boundary_scan.py`、`smoke720.py`、构建指纹、`package.py` 及 fail-closed submission guard；上传后至少 2 小时、足够完整对局、约 8 场败局或预注册样本条件、无错误，状态保持 `WAITING_FOR_CONVERGENCE` 直到满足观察门槛。
+- **停止条件**：train 任一考官退化、实现改变非销售排序行为、资源/性能超限、哈希或许可证审计失败，立即 `DECIDED_REJECT`，production/incumbent/latest-two 不变。
+- **证据与交付物**：新增 prereg JSON、双考官三块逐局 JSONL、行为差异探针、许可证/血缘审计、EVAL-01 decision；不执行第三方 notebook。
 
 ## 5. 滚动目标与计划模式
 
-研究主方向是自研离线动作表。当前唯一研究卡是 `CARD-OFFLINE-TAPE-FACTORY`，状态 `DRAFT`，不是 `PLAN_READY`，不得实现。0909 已上传 `56146840`，公开窗未满。买 32 / 留 5 与开局买麦邻域关闭。C++ 与夜间互打不进本卡。
+当前唯一研究卡是 `CARD-SALE-DEPTH-PRIORITY-E01`，状态 `PLAN_READY`。它只验证一个接在 Herd-Safe 2700 销售接口上的市场深度排序机制；不抄公开整包、不改根工作树、不重开已关闭旋钮。0909 已上传 `56146840`，买 32 / 留 5 与开局买麦邻域关闭。C++ 与夜间互打不进本卡。
 两文件互打必须用 IsolatedFileAgent。seed 0 对 PASS 指纹等于 Tschinkel 或 King 的开源行
 不得拿来凑族外对照。
 
