@@ -77,6 +77,21 @@ def test_plan_tags_tiers_and_keeps_cold_as_compress(tmp_path):
     assert by_id["1"]["episodes"] == ["ep1.json"]
 
 
+def test_plan_fail_closed_keeps_uncataloged_raw(tmp_path):
+    submissions = os.path.join(str(tmp_path), "submissions")
+    catalog = os.path.join(str(tmp_path), "catalog")
+    os.makedirs(os.path.join(submissions, "999", "episodes"))
+    os.makedirs(catalog)
+    with open(os.path.join(submissions, "999", "episodes", "ep1.json"), "w") as f:
+        f.write("{}")
+
+    row = plan(submissions, catalog)[0]
+
+    assert row["action"] == "keep"
+    assert row["catalog_file"] is None
+    assert row["protection_reason"] == "uncataloged_raw"
+
+
 # --------------------------------------------------------------------------- #
 # E2: submission_guard.py
 # --------------------------------------------------------------------------- #

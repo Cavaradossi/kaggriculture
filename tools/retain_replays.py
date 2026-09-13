@@ -9,6 +9,8 @@ Implements the three-tier retention from docs/REPLAY_GOVERNANCE.md \u00a7\u5b58\
   * Cold -- everything older. Compress the raw episode files to free working
             disk. Runs ONLY with ``--apply``; by default this is a dry run that
             touches nothing.
+  * Uncataloged raw -- always keep. A submission must first have a complete
+            catalog before retention can classify it as Cold.
 
 SAFETY: ``--apply`` gzips each Cold episode ``.json`` into a
 ``.json.gz`` and removes the original inside the validated repo tree; it is
@@ -77,13 +79,19 @@ def plan(submissions_root, catalog_root, hot_n=2, warm_n=5):
         if os.path.isdir(episodes_dir):
             episodes = [f for f in os.listdir(episodes_dir)
                         if f.endswith(".json") and not f.endswith(".json.gz")]
-        action = "keep" if tier in ("hot", "warm") else "compress"
+        # Fail closed: a raw directory absent from the catalog may be a current
+        # latest-two submission that has not yet completed its first sync.  The
+        # governance contract protects current observations, and raw must be
+        # cataloged before it becomes eligible for Cold compression.
+        uncataloged = not os.path.exists(catalog_file)
+        action = "keep" if uncataloged or tier in ("hot", "warm") else "compress"
         actions.append({
             "id": sub,
             "tier": tier,
             "raw_dir": raw_dir,
-            "catalog_file": catalog_file if os.path.exists(catalog_file) else None,
+            "catalog_file": catalog_file if not uncataloged else None,
             "action": action,
+            "protection_reason": "uncataloged_raw" if uncataloged else None,
             "episodes": episodes,
         })
     # Submissions known only from the catalog (raw missing) still get a row so
@@ -156,8 +164,9 @@ def main(argv=None):
         summary[a["action"] if a["action"] != "keep" else a["tier"]] = \
             summary.get(a["tier"], 0) + (0 if a["action"] == "keep" else 0)
         summary[a["tier"]] = summary.get(a["tier"], 0) + 1
-        print("[%s] %s  (%d episodes)  -> %s"
-              % (a["tier"].upper(), a["id"], len(a["episodes"]), a["action"]))
+        suffix = " (uncataloged raw protected)" if a.get("protection_reason") else ""
+        print("[%s] %s  (%d episodes)  -> %s%s"
+              % (a["tier"].upper(), a["id"], len(a["episodes"]), a["action"], suffix))
         if a["action"] == "compress":
             if args.apply:
                 _compress_episodes(a["raw_dir"], dry_run=False, log=print)
