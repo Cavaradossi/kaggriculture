@@ -1,0 +1,20 @@
+{
+  "id": "connected-suffix-e01",
+  "card": "CARD-CONNECTED-SUFFIX-E01",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "EVAL-01 train -> validation -> holdout -> release gates; no upload before all gates",
+  "status": "PLAN_READY",
+  "preregistered_at": "2026-09-13T06:45:00Z",
+  "problem_ids": ["TAPE-01", "EVAL-01"],
+  "hypothesis": "After the frozen production 0909 prefix reaches the named terminal fork at step 648, a state-connected liquidation continuation that preserves farmer/hands actions and sells only currently carried stock can improve terminal cash without breaking the schedule.",
+  "unique_change": "Replace only market operations at steps >= 648 with a deterministic liquidation list derived from the current observation inventory; steps < 648 and all farmer/hands actions remain byte-identical to production.",
+  "control": "root main.py + actions.json production 0909 loaded through IsolatedFileAgent",
+  "candidate": "tools/connected_suffix.py wrapper around the same production agent; no root package change during experiment",
+  "examiners": ["tests/fixtures/submissions/tschinkel/main.py", "tests/fixtures/submissions/oss-two-coins-lb-2650/main.py", "tests/fixtures/submissions/herd-safe-2700/main.py"],
+  "splits": {"train": "seeds 5000-5003, both seats", "validation": "seeds 5004-5007, both seats", "holdout": "seeds 5008-5011, both seats"},
+  "metrics": ["per-game W/D/L", "seed-cluster paired score", "terminal cash delta", "crash/illegal", "prefix action equality through step 647"],
+  "decision_rule": "Candidate must be non-worse on every examiner, improve paired seed-cluster score on at least two independent examiners, and have zero crashes/illegal actions; otherwise DECIDED_REJECT.",
+  "stop": ["prefix mismatch", "cash/inventory discontinuity", "crash or illegal action", "candidate is no-op on all train games", "any examiner worse"],
+  "upload": false
+}

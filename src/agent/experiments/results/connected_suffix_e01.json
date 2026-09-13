@@ -1,0 +1,42 @@
+{
+  "card": "CARD-CONNECTED-SUFFIX-E01",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED_REJECT",
+  "captured_at": "2026-09-13T06:52:00Z",
+  "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe tools/eval_connected_suffix.py; early stop after preregistered first train seed",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "control": "root main.py production 0909 via IsolatedFileAgent",
+  "candidate": "tools/connected_suffix.py: replace only market actions at step >=648 with observed-inventory liquidation",
+  "examiner": "tests/fixtures/submissions/tschinkel/main.py",
+  "split": "train",
+  "seed": 5000,
+  "rows": [
+    {
+      "seat": 0,
+      "candidate_rewards": [100441.0, 99856.0],
+      "control_rewards": [119380.0, 96603.0],
+      "candidate_our_minus_opp": 585.0,
+      "control_our_minus_opp": 22777.0,
+      "candidate_prefix_len": 648,
+      "candidate_suffix_len": 71,
+      "candidate_status": ["DONE", "DONE"],
+      "control_status": ["DONE", "DONE"]
+    },
+    {
+      "seat": 1,
+      "candidate_rewards": [99856.0, 100441.0],
+      "control_rewards": [96603.0, 119380.0],
+      "candidate_our_minus_opp": 585.0,
+      "control_our_minus_opp": 22777.0,
+      "candidate_prefix_len": 648,
+      "candidate_suffix_len": 71,
+      "candidate_status": ["DONE", "DONE"],
+      "control_status": ["DONE", "DONE"]
+    }
+  ],
+  "decision": "DECIDED_REJECT",
+  "reason": "preregistered stop condition: candidate is worse on Tschinkel at first train seed in both seats; no further seeds, examiners, validation, or holdout were run",
+  "root_main_py_changed": false,
+  "actions_json_changed": false,
+  "upload": false
+}
