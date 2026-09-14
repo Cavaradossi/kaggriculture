@@ -116,6 +116,8 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 |---|---|---|---|
 | `TAPE-OOD-001` | 64 个前两家有序对；未知店名；NORTH 未位移 | 15 含纱点名、49 为 in-support plan 0；未知店名才是 shop-key OOD；位移失败记 execution_noop。plan 0 不得标 unknown。 | 【证据: implemented `tests/t0_contract/test_tape_ood_strata.py` + `tools/tape_ood.py`。生产 `SHOP_PLANS.get(..., 0)` 不变】 |
 | `TAPE-OOD-002` | 生产 0909 vs PASS，截到步 150 | 记录实际 `unlocked_shops`，不是 seed 身份；vs-PASS 标 `builtin_not_eval01`。 | 【证据: implemented `tests/t0_contract/test_tape_ood_probe.py`】 |
+| `TAPE-FACTORY-001` | 生产 0909 submitted 动作录成 719 步磁带后无状态回放 | 同 seed/seat/对手逐步 action JSON 相等、终局现金相等、DONE/DONE、0 crash；plan 0 不得标 unknown。seed 0 vs PASS 奖励 195736.0。 | 【证据: implemented `tests/t0_contract/test_tape_factory_record_replay.py` + `test_offline_tape_factory_prereg.py`；Stage 0 `python tools/tape_factory.py stage0` → `src/agent/experiments/results/offline_tape_factory/decision.json`（16/16，墙钟 91.841 s，`captured_at` 2026-09-12T11:47:35Z）】 |
+| `LOSS-MECH-001` | 0909 绝对败局按命名公开状态计数，写出 ≤8 条 option 草稿 | 不搜盘；King 败局只加注；公开层开放环；不占新 Wilson 种子。Tschinkel JSONL 绝对负 2，King 26。公开 0909 败局 82；top-10 现金败局 69 仅作对照。 | 【证据: implemented `tests/t0_contract/test_0909_loss_mechanisms_prereg.py`；`python tools/loss_mechanisms.py decide` → `src/agent/experiments/results/0909_loss_mechanisms/decision.json`（`DECIDED_ACCEPT_DIAGNOSTIC`，`captured_at` 2026-09-12T15:20:05Z，草稿 8 条含 continuation）；番茄在 0909 公开败局为 0，未进草稿】 |
 | `ACT-001` | 标准 `farmer/hands/market` 三键 | 合法并保持语义。 | 【证据: implemented `tests/t0_contract/test_schema.py::test_act001_standard_three_key_action_is_preserved`】 |
 | `ACT-002` | action 为 `None`、字符串、列表、空对象 | safety 输出默认合法 PASS；不抛异常。 | 【证据: source:kaggriculture.py:891（非 dict→`{}`→PASS）+ implemented `tests/t0_contract/test_schema.py::test_act002_non_dict_or_empty_action_becomes_schema_pass`】 |
 | `ACT-003` | 缺 farmer/hands/market 中任一键或全部缺失 | 缺失项使用安全默认值。 | 【证据: source:kaggriculture.py:892-893（缺键→`["PASS"]`/`[]`）+ implemented `tests/t0_contract/test_schema.py::test_act003_missing_top_level_keys_use_safe_defaults`】 |
@@ -137,7 +139,7 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 |---|---|---|---|
 | `RPL-001` | team 不存在、重复命名或 self-play | 只接受 exact match；self-play 记录双座位且不猜主座位、不计普通胜率。 | 【证据: implemented `tests/t0_contract/test_replay_catalog.py`】 |
 | `RPL-002` | 同 episode 重复、JSON 损坏、raw 缺失或新增 raw 未入 catalog | build/audit fail-closed，不静默跳过或产生部分统计。 | 【证据: implemented `tools/replay_io.py`、`tools/replay_catalog.py` + catalog tests】 |
-| `RPL-003` | raw 内容或解析指标变化 | SHA-256、字节数和全部派生 episode record 必须逐项匹配；drift 阻断分析/提交。 | 【证据: implemented `replay_catalog.py audit`；当前 6 个 catalog 对 68 局 raw 全通过】 |
+| `RPL-003` | raw 内容或解析指标变化 | SHA-256、字节数和全部派生 episode record 必须逐项匹配；drift 阻断分析/提交。 | 【证据: implemented `replay_catalog.py audit`；对每个 manifest 点名的 raw 根 fail-closed。局数不是冻结常量】 |
 | `RPL-004` | Kaggle episode listing 与本地下载不完整 | sync 后 listed IDs 必须与 catalog IDs 完全相等，否则失败。 | 【证据: implemented `tools/sync_submission_replays.py`】 |
 
 ## 5. T1：环境 Capability 边界

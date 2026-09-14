@@ -85,6 +85,8 @@ replay/
   reference/top/*.json                          # 手工选择的高分对局
   reference/top-live/episodes/*.json            # 动态 Top-N 累计原始对局
   reference/frozen-pool/*.json                  # 测试使用的压力池来源
+  # reference/ is the contracted raw tree (singular).
+  # replay/references/ (plural) is not contracted leftover and may be deleted locally.
 replay_catalog/
   submissions/<submission-id>.json              # tracked 派生 manifest
   references/{top-manual,top-live-branches,frozen-pool}.json
@@ -108,6 +110,11 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
   当前窗口之外的历史 episode 只要已下载且哈希未漂移，应允许继续保留。
 - 队伍只按完整名称精确匹配。自博弈记录为 `self_play=true`、
   `our_seats=[0,1]`、`our_seat=null`，不猜主座位，也不计普通胜率。
+  我方座位匹配用 `replay_catalog/references/operator-identity.json` 的
+  `team_name` / `team_name_aliases` / `former_team_names`（当前 `OnlyFarms`，
+  旧名 `Hoo Woo`）。稳定唯一键是 `kaggle_username=hoowoo` 与 `team_id=16658365`。
+  **展示名 `CavaradØssi` 不是队名**，不得传给 `--team` 或 `team_seats`。
+  GitHub owner `Cavaradossi` 也不是 Kaggle 队名。
 - reference replay 必须是 `DONE/DONE` 并保留原始来源与哈希。冻结池还要求
   双方终局余额至少 60,000；它只能提供开放环压力，不能充当 reactive 胜率
   oracle。
@@ -119,8 +126,10 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
 
 ```text
 .venv/bin/python tools/sync_submission_replays.py 55422258 \
-  --team 'Hoo Woo' --git-commit <commit> --tag <tag> \
+  --team 'OnlyFarms' --git-commit <commit> --tag <tag> \
   --build-id <build-id> --package-sha256 <sha256>
+# 历史窗若 TeamNames 仍是 Hoo Woo，把 --team 换成那个旧队名。
+# 不要把展示名 CavaradØssi 传给 --team。
 ```
 
 新增或删除 reference raw 后重建 catalog：
@@ -197,7 +206,8 @@ holdout。外部 top 样本继续独立保留，避免把自有策略的成功�
 **为什么需要这一节**：2026-09-02 实测，`2026-08-13` 采集的 `top-live.json` 榜首
 （カワシギ 3244.4）在 20 天后只剩 1669.2、rank 1132；**旧 top10 全部跌出新 top10，
 换血 100%**，旧 top10 平均 **−1,293 分**。任何以"榜首水平"为对照的结论，
-只要用了超过两周的快照，对照对象已经不是同一批选手。证据固化于
+只要用了超过两周的快照，对照对象已经不是同一批选手。冲刺期默认窗口现为 **2 天**
+（截止前 14 天再缩到 1 天），见下表。证据固化于
 `replay_catalog/references/leaderboard-2026-09-02.json`。
 
 **机制未验证（不得断言单一原因）**：旧 top 队伍的分数下滑可能来自全局
@@ -218,13 +228,13 @@ Bradley-Terry 重估、这些队伍自身持续提交产生新对局、或对手
 
 | 证据类型 | 有效窗口 | 过期后 |
 |---|---:|---|
-| 公开榜单快照、top-tier 对手池、`public_tape_census` | **7 天** | 必须重采样才能用于"与榜首差距 / 现榜谁在播带子"类论断 |
+| 公开榜单快照、top-tier 对手池、`public_tape_census` | **2 天**（冲刺默认；原 7 天过宽） | 必须重采样才能用于"与榜首差距 / 现榜谁在播带子"类论断 |
 | 单个 submission 的公开分 | 见 `RESEARCH.md §1` 冻结/漂移铁律 | 冻结值不可与活跃值比较 |
 | 我方 submission replay manifest | 与该 submission 生命周期绑定 | 退出 latest-2 后仍可用于机制研究，不可用于当前分推断 |
 | `oss_family_fingerprint`（开源核磁带哈希与切点） | **随 pin 版本，不随时间过期** | 引擎 pin 变更时重新验证；新 notebook 哈希变化则追加成员，不覆盖旧行 |
 | 引擎行为、定价公式、常量 | **随 pin 版本，不随时间过期** | 引擎 pin 变更时重新验证（见 `caps.json`） |
 
-`public_tape_census` 的当前行按 **`submission_id` + `captured_at`** 引用，不按队名。同一队伍换了提交 ID，旧行立即作废，即使仍在 7 天窗口内。名次和 publicScore 只是量级，不是机制证明，也不是配对门。`leaderboard-2026-09-02.json` 在 2026-09-09 已过窗，不得当作现榜。
+`public_tape_census` 的当前行按 **`submission_id` + `captured_at`** 引用，不按队名。同一队伍换了提交 ID，旧行立即作废，即使仍在 2 天窗口内。名次和 publicScore 只是量级，不是机制证明，也不是配对门。`leaderboard-2026-09-02.json` 与 `top-tape-census-2026-09-08.json` 的名次在冲刺 2 天窗下均已过期；普查文件内的 `structure_valid_until` 是当时按 7 天写的，现已被本节覆盖，引用结构标签时仍须标 `STALE`。
 
 引擎机制类结论**不受时间影响**：定价公式、商店抽取节奏、土地价格这类由
 `kaggle_environments` pin 决定的事实，只要 pin 未变就长期有效，
@@ -248,15 +258,15 @@ Bradley-Terry 重估、这些队伍自身持续提交产生新对局、或对手
 凡是已经写进结论的对照，必须先把 `top-live.json` 另存为
 `top-live-<captured_at 日期>.json`，并把文档中的引用改指冻结副本。
 
-- **可被引用**：`top-live-<YYYY-MM-DD>.json`、`leaderboard-<YYYY-MM-DD>.json`、`oss-families.json`、`top-tape-census-<YYYY-MM-DD>.json`（后两者仍须带 `captured_at`；普查还受 7 天窗约束）
+- **可被引用**：`top-live-<YYYY-MM-DD>.json`、`leaderboard-<YYYY-MM-DD>.json`、`oss-families.json`、`top-tape-census-<YYYY-MM-DD>.json`、`operator-identity.json`（普查与榜单仍须带 `captured_at`；普查/榜单/top-tier 现受 **2 天**窗约束。身份 JSON 的 username/team_id 不随展示名过期）
 - **不可被引用**：`top-live.json`（"当前"语义，随时会被下一次重采样改写）
 - 冻结时以文件内的 `captured_at` 命名，**不要用文件 mtime**（两者可能相差数日）。
 
 ### 重采样触发条件（满足任一即执行）
 
-- 距上次榜单快照 > 7 天
+- 距上次榜单快照 > 2 天
 - 准备写任何"与榜首 / 与 top-tier 的差距"类论断
-- 距离最终提交截止 < 14 天（对手池加速变化，缩短到 3 天）
+- 距离最终提交截止 < 14 天（对手池加速变化，缩短到 **1 天**）
 
 ### 远程实验机权限
 

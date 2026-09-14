@@ -34,7 +34,9 @@ def submission_plan(limits, role, artifact_id, canonical_sha256,
                     behavior_fingerprint, known_artifacts, latest_two,
                     incumbent_id=None, incumbent_sha256=None,
                     canonical_sha256_v1=None, canonical_sha256_v2=None,
-                    incumbent_sha256_version=None):
+                    incumbent_sha256_version=None,
+                    confirm_restore=False,
+                    current_incumbent_artifact_id=None):
     """Return an upload decision from explicit artifact and latest-two facts."""
     if int(limits.get("numAllowedNow", 0)) <= 0:
         return _blocked("no submission slot is currently available")
@@ -71,7 +73,19 @@ def submission_plan(limits, role, artifact_id, canonical_sha256,
             "artifact_id": artifact_id,
         }
 
-    # A restore is an explicit exception to duplicate rejection, not a daily slot.
+    # Restore is an exception to duplicate rejection, never a standing upload order.
+    if not confirm_restore:
+        return _blocked("restore requires --confirm-restore; ledger role is not an upload order")
+    if not current_incumbent_artifact_id:
+        return _blocked("restore requires registry current_incumbent_artifact_id")
+    if artifact_id != current_incumbent_artifact_id:
+        return _blocked("restore artifact is not the registry current incumbent")
+    row = next((item for item in known_artifacts
+                if item.get("artifact_id") == artifact_id), None)
+    if row is not None and row.get("restore_eligible") is False:
+        return _blocked("artifact is not restore-eligible")
+    if row is not None and row.get("status") == "RETIRED_LEGACY":
+        return _blocked("artifact is RETIRED_LEGACY")
     if (not incumbent_id or not incumbent_sha256
             or incumbent_sha256_version not in ("v1", "v2", "v3")):
         return _blocked("restore requires the frozen incumbent id, package sha256, and hash version")
@@ -86,20 +100,24 @@ def submission_plan(limits, role, artifact_id, canonical_sha256,
         return _blocked("restore package does not match the frozen incumbent")
     return {
         "allowed": True,
-        "reason": "latest-two lacks the frozen incumbent; exact restore allowed",
+        "reason": "operator-confirmed restore of registry current incumbent",
         "role": role,
         "artifact_id": artifact_id,
     }
 
 
-def load_registry(path=DEFAULT_REGISTRY):
+def load_registry_document(path=DEFAULT_REGISTRY):
     if not os.path.isfile(path):
         raise ValueError("artifact registry is missing: %s" % path)
     with open(path, encoding="utf-8") as handle:
         data = json.load(handle)
     if data.get("schema_version") != 1 or not isinstance(data.get("artifacts"), list):
         raise ValueError("artifact registry has an unsupported schema")
-    return data["artifacts"]
+    return data
+
+
+def load_registry(path=DEFAULT_REGISTRY):
+    return load_registry_document(path)["artifacts"]
 
 
 def _read_limits_via_cli():
@@ -128,6 +146,8 @@ def main(argv=None):
     parser.add_argument("--incumbent-sha256")
     parser.add_argument("--incumbent-sha256-version", choices=("v1", "v2", "v3"))
     parser.add_argument("--num-allowed-now", type=int)
+    parser.add_argument("--confirm-restore", action="store_true",
+                        help="required for incumbent_restore; never implied")
     args = parser.parse_args(argv)
 
     limits = ({"numAllowedNow": args.num_allowed_now}
@@ -137,7 +157,8 @@ def main(argv=None):
         return 2
 
     try:
-        known = load_registry(args.registry)
+        document = load_registry_document(args.registry)
+        known = document["artifacts"]
         package_sha = canonical_content_sha256(args.archive)
         package_sha_v1 = canonical_content_sha256_v1(args.archive)
         package_sha_v2 = canonical_content_sha256_v2(args.archive)
@@ -154,6 +175,8 @@ def main(argv=None):
         incumbent_sha256_version=args.incumbent_sha256_version,
         canonical_sha256_v1=package_sha_v1,
         canonical_sha256_v2=package_sha_v2,
+        confirm_restore=args.confirm_restore,
+        current_incumbent_artifact_id=document.get("current_incumbent_artifact_id"),
     )
     decision["canonical_sha256"] = package_sha
     decision["canonical_sha256_v1"] = package_sha_v1

@@ -121,11 +121,20 @@ def test_challenger_requires_behavior_fingerprint():
     assert result["allowed"] is False
 
 
+def _restore_ok(**extra):
+    kwargs = dict(
+        confirm_restore=True,
+        current_incumbent_artifact_id="INC",
+    )
+    kwargs.update(extra)
+    return kwargs
+
+
 def test_restore_blocked_when_incumbent_already_in_latest_two():
     result = submission_plan(
         {"numAllowedNow": 1}, "incumbent_restore", "INC", "inc-sha", None,
         [], ["555"], incumbent_id="555", incumbent_sha256="inc-sha",
-        incumbent_sha256_version="v3")
+        incumbent_sha256_version="v3", **_restore_ok())
     assert result["allowed"] is False
 
 
@@ -134,13 +143,40 @@ def test_restore_allowed_only_for_exact_missing_incumbent():
     wrong = submission_plan(
         limits, "incumbent_restore", "INC", "other", None, [], ["NEW"],
         incumbent_id="555", incumbent_sha256="inc-sha",
-        incumbent_sha256_version="v3")
+        incumbent_sha256_version="v3", **_restore_ok())
     exact = submission_plan(
         limits, "incumbent_restore", "INC", "inc-sha", None, [], ["NEW"],
         incumbent_id="555", incumbent_sha256="inc-sha",
-        incumbent_sha256_version="v3")
+        incumbent_sha256_version="v3", **_restore_ok())
     assert wrong["allowed"] is False
     assert exact["allowed"] is True
+
+
+def test_restore_requires_confirm_flag():
+    result = submission_plan(
+        {"numAllowedNow": 1}, "incumbent_restore", "INC", "inc-sha", None,
+        [], ["NEW"], incumbent_id="555", incumbent_sha256="inc-sha",
+        incumbent_sha256_version="v3",
+        current_incumbent_artifact_id="INC", confirm_restore=False)
+    assert result["allowed"] is False
+    assert "confirm-restore" in result["reason"]
+
+
+def test_restore_rejects_non_current_and_retired_artifacts():
+    limits = {"numAllowedNow": 1}
+    wrong_id = submission_plan(
+        limits, "incumbent_restore", "TOP1", "inc-sha", None,
+        [{"artifact_id": "TOP1", "restore_eligible": False, "status": "RETIRED_LEGACY"}],
+        ["NEW"], incumbent_id="555", incumbent_sha256="inc-sha",
+        incumbent_sha256_version="v3",
+        confirm_restore=True, current_incumbent_artifact_id="INC")
+    retired = submission_plan(
+        limits, "incumbent_restore", "INC", "inc-sha", None,
+        [{"artifact_id": "INC", "restore_eligible": False, "status": "RETIRED_LEGACY"}],
+        ["NEW"], incumbent_id="555", incumbent_sha256="inc-sha",
+        incumbent_sha256_version="v3", **_restore_ok())
+    assert wrong_id["allowed"] is False
+    assert retired["allowed"] is False
 
 
 def test_submission_plan_accepts_v3_artifact_identity():
@@ -169,6 +205,7 @@ def test_submission_plan_accepts_versioned_restore_hashes():
         incumbent_id="555", incumbent_sha256="v2-sha",
         incumbent_sha256_version="v2",
         canonical_sha256_v1="v1-sha", canonical_sha256_v2="v2-sha",
+        **_restore_ok(),
     )
     assert allowed["allowed"] is True
 
@@ -179,7 +216,7 @@ def test_restore_rejects_cross_version_hash_match():
         [], ["NEW"], incumbent_id="555", incumbent_sha256="v2-sha",
         incumbent_sha256_version="v2",
         canonical_sha256_v1="v1-sha", canonical_sha256_v2="different-v2",
-    )
+        **_restore_ok())
     assert result["allowed"] is False
 
 
@@ -195,7 +232,12 @@ def test_artifact_registry_contains_audited_full_hashes():
     with open(path, encoding="utf-8") as handle:
         registry = json.load(handle)
     assert registry["schema_version"] == 1
+    assert registry["current_incumbent_artifact_id"] == "ART-OSS-HERD-SAFE-2700-ISOLATED"
     assert registry["artifacts"]
+    top1 = next(a for a in registry["artifacts"]
+                if a["artifact_id"] == "ART-TOP1-CAP2")
+    assert top1["restore_eligible"] is False
+    assert top1["status"] == "RETIRED_LEGACY"
     for artifact in registry["artifacts"]:
         value = artifact["canonical_sha256"]
         assert len(value) == 64

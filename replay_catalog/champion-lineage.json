@@ -1,7 +1,8 @@
 {
   "competition": "kaggriculture",
-  "role": "incumbent",
-  "schema_note": "Legacy filename retained for tool compatibility; this record identifies the frozen incumbent lineage, not a leaderboard champion.",
+  "role": "hungarian_offline_lock",
+  "schema_note": "Legacy filename retained for tool compatibility. This record is the frozen Hungarian attribution lock (55475353 / 6ad08fe), not a leaderboard champion and not submission-guard restore identity. Restore identity is replay_catalog/submission_artifacts.json current_incumbent_artifact_id.",
+  "upload_restore_eligible": false,
   "submission_id": 55475353,
   "git_commit": "6ad08fe6bc4435176c6ee1ee98a812045b88b636",
   "git_tag": "sub/2026-08-13-top1-cap2",
@@ -10,9 +11,9 @@
   "artifact_sha256": "bf6d2608cc0ffb50dbca5d8d0947f9a795401746c84eecd75c91c8f4eceaf239",
   "gate_policy": "independent_seed_clusters",
   "selection_basis": [
-    "frozen recoverable artifact",
+    "frozen recoverable Hungarian artifact",
     "valid paired local evidence",
-    "latest-two safety anchor"
+    "historical offline attribution lock, not latest-two upload restore"
   ],
   "excluded_selection_signals": [
     "historical peak public score",

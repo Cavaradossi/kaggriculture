@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "hash_kind": "versioned-canonical-tar-members-sha256",
+  "current_incumbent_artifact_id": "ART-OSS-HERD-SAFE-2700-ISOLATED",
   "artifacts": [
     {
       "artifact_id": "ART-SHIP-MAIN-PRODUCTION",
@@ -51,11 +52,20 @@
       "submission_ids": [
         "55475353",
         "55514254",
-        "55575310"
+        "55575310",
+        "56205001"
       ],
-      "canonical_sha256": "c72d12d417a33d4adb633a714a65f54177d580d3e207ef641be4c6a214e1281e",
+      "canonical_sha256": "a6bc4d8b9ddabc7933ab2ac3c48ede79eaa7d3d20f4d109a4079a28bd8aa842a",
+      "canonical_sha256_v1": "e0626ca24bd841daae9d10ba686d594ee554cd090f184dc7d3f3889e94991219",
+      "canonical_sha256_v2": "1a78c797f7dc386555a06bcf5725b5ee73f68bbe8a36795ec2bc40f4aebf5266",
+      "canonical_sha256_v3": "a6bc4d8b9ddabc7933ab2ac3c48ede79eaa7d3d20f4d109a4079a28bd8aa842a",
       "behavior_fingerprint": null,
-      "source": "dist/sub-TOP1-CAP2-55475353-6ad08fe.tar.gz"
+      "source": "dist/sub-TOP1-CAP2-55475353-6ad08fe.tar.gz",
+      "package_commit": "6ad08fe",
+      "source_tag": "sub/2026-09-13-top1-cap2-56205001",
+      "restore_eligible": false,
+      "status": "RETIRED_LEGACY",
+      "note": "RETIRED_LEGACY. 56205001 was an accidental restore accepted when latest-two no longer contained 55475353; do not restore again. Hungarian lock is not the upload incumbent."
     },
     {
       "artifact_id": "ART-FERT-PAIR",
@@ -131,6 +141,64 @@
       "canonical_sha256_v3": "25209e3cc55ae78ab450c17814214d3b240466e6206d9479dffc44e2c95b0b65",
       "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
       "source_tag": "sub/2026-09-07-tschinkel-restore-56079695"
+    },
+    {
+      "artifact_id": "ART-OSS-GURU-ISOLATED",
+      "submission_ids": [
+        "56161972"
+      ],
+      "canonical_sha256": "439f033b34a9a86ab1b8d33bc8df96b6a89e826e21790789ff3ce2ee328f856e",
+      "canonical_sha256_v1": "748ff9c3949df09ec5cff2f30c72921021557141e357c48f0d30484eb0fe4174",
+      "canonical_sha256_v2": "697bab0544614f1a633d788d857b25b67197306926f9c37efe27ed9fb527646f",
+      "canonical_sha256_v3": "439f033b34a9a86ab1b8d33bc8df96b6a89e826e21790789ff3ce2ee328f856e",
+      "behavior_fingerprint": "e5528af1aaa601fb94decf7b66ec0f5b286c49bb1a98e01a442627fa07d03043",
+      "source": "dist/sub-guru-isolated-challenger.tar.gz",
+      "note": "Isolated Guru overlay copy. Highest frozen publicScore of any of our uploads; local dual-seat H2H is the weakest of the OSS-era set, so the frozen score is time-biased evidence, not current strength.",
+      "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected."
+    },
+    {
+      "artifact_id": "ART-OSS-TWO-COINS-ISOLATED",
+      "submission_ids": [
+        "56176853"
+      ],
+      "canonical_sha256": "f5a5b6ea7d0b5ce738ff0dbb443d964552899d22934fcf7ff0082498d545b26f",
+      "canonical_sha256_v1": "e7f2f166e26e485f48c80e83c15b00b188f38acb34b14c4f806c6c7d009f675f",
+      "canonical_sha256_v2": "d5340c9664917a806383bdc7ba70dea23d352c542aa07bc9e8c7b9461bdca033",
+      "canonical_sha256_v3": "f5a5b6ea7d0b5ce738ff0dbb443d964552899d22934fcf7ff0082498d545b26f",
+      "behavior_fingerprint": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
+      "source": "dist/sub-two-coins-isolated.tar.gz",
+      "note": "Isolated dmitriigluzdov two-coins (sale_horizon=2). Source fixture lives in the local checkpoint a2614b2, not on main; tag target is that checkpoint.",
+      "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected."
+    },
+    {
+      "artifact_id": "ART-OSS-HERD-SAFE-2700-ISOLATED",
+      "submission_ids": [
+        "56178485"
+      ],
+      "canonical_sha256": "b98b64024dce940772ce26ff0c8803518547355421ec5e755e5edd330844b4e1",
+      "canonical_sha256_v1": "0622efeeb5dd0d35ad9aef190edc1e62295072658ad41338a9d8ab3b22a1c142",
+      "canonical_sha256_v2": "211df46aa273e6b375956e6a3da7a4ac70788c8d87fd24ce2bb1edf1311fa7d9",
+      "canonical_sha256_v3": "b98b64024dce940772ce26ff0c8803518547355421ec5e755e5edd330844b4e1",
+      "behavior_fingerprint": "294837d1b4b8cc68d1883c503360d53774c938616f58cffa2048ef384161ec76",
+      "source": "dist/sub-herd-safe-2700-isolated.tar.gz",
+      "package_commit": "e49cfaa",
+      "note": "Isolated dmitriigluzdov herd-safe sale_horizon=3. Source is byte-frozen in tests/fixtures/submissions/herd-safe-2700 by e49cfaa.",
+      "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected."
+    },
+    {
+      "artifact_id": "ART-SALE-DEPTH-PRIORITY-E01",
+      "submission_ids": [
+        "56203590"
+      ],
+      "canonical_sha256": "832f4dea6cf1aa94fd43265e09f15c4504f034466db4c8ee0cef181d91875975",
+      "canonical_sha256_v1": "f84862b62051126eae0617122b3d63f5afffea9124862ae18ec68600bc7e8214",
+      "canonical_sha256_v2": "2c8a7058ccc4edb768cf6936c1258d4f0d251da6a628e1c1aba209aa745a47fd",
+      "canonical_sha256_v3": "832f4dea6cf1aa94fd43265e09f15c4504f034466db4c8ee0cef181d91875975",
+      "canonical_sha256_v3_status": "RECONSTRUCTED",
+      "behavior_fingerprint": "8752d9ab06ad0df87d83f41812742dababe13e2fa23090a20c2f2b61d7334673",
+      "source": "dist/sub-sale-depth-priority-e01-56203590.tar.gz",
+      "note": "Original upload package was not retained locally. Hash recomputed from the member set under src/agent/experiments/candidates/sale_depth_priority_e01 on exp/win/sale-depth-priority; treat as RECONSTRUCTED for duplicate detection only.",
+      "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected."
     }
   ]
 }

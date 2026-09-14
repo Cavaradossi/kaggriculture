@@ -29,9 +29,9 @@ results, submission IDs, scores, hashes, and limits do not satisfy a current run
 
 - [ ] Query current Kaggle submission limits and latest-two state; do not infer either from repository prose.
 - [ ] Update or audit `replay_catalog/submission_artifacts.json` against `docs/SUBMISSIONS.md` and locally retained packages.
-- [ ] Run `tools/submission_guard.py` with the package, role, behavior fingerprint, current latest-two, and frozen incumbent identity; it returns `allowed: true`.
+- [ ] Run `tools/submission_guard.py` with the package, role, behavior fingerprint, current latest-two, and frozen incumbent identity; it returns `allowed: true`. That is not `kaggle submit`.
 - [ ] For `challenger`, neither canonical package hash nor behavior fingerprint matches a prior artifact.
-- [ ] For `incumbent_restore`, latest-two lacks the frozen incumbent and the package hash exactly matches it. Restore is an exception, not a scheduled rotation slot.
+- [ ] For `incumbent_restore`, the operator names the registry `current_incumbent_artifact_id` in the same request; latest-two lacks that lineage; the package hash matches; the artifact is not `RETIRED_LEGACY`; `--confirm-restore` is set. Ledger `role=incumbent restore` is not an upload order. Do not infer restore from `champion-lineage.json` or an old table row. Restore of any pack over the current latest-two still needs that explicit name.
 
 ## After Upload
 

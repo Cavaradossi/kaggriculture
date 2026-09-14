@@ -4,10 +4,10 @@ This is the phase-one inventory for the layered refactor. It is intentionally co
 
 ## Baseline
 
-- Production path: `main.py → policy → state_parser → planner_day → scheduler_turn / market_planner → safety_layer`.
-- Production flags are defined by `src/agent/params/strategy.json`; only `staged_cap2` and `terminal_sweep` are enabled.
-- The current source tree contains 31 agent Python modules and 309 function/class definitions (inventory generated 2026-09-06).
-- Existing user evidence files are intentionally outside this change.
+- Production path is root `main.py` shop-router-0909 plus `actions.json` and Apache `LICENSE.txt`. The Hungarian tree `src/agent/` (`policy → planner_day → scheduler_turn / market_planner`) is KEEP_ARCHIVE comparison code; it does not configure production.
+- Hungarian-era rename phases listed below are closed. This file is not a current-status report.
+- Production flags in `src/agent/params/strategy.json` configure the legacy policy only.
+- Existing user evidence files remain outside hygiene deletions. KEEP_ARCHIVE still forbids deleting `src/agent/` modules or catalog records for cleanliness.
 
 ## Rename classes
 
