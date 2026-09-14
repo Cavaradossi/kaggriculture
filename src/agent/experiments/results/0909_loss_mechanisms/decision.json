@@ -1,0 +1,203 @@
+{
+  "card": "CARD-0909-LOSS-MECHANISMS",
+  "class": "DIAGNOSTIC",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+  "submission_capable": false,
+  "stage_1_ran": false,
+  "root_main_py_changed": false,
+  "upload": false,
+  "new_wilson_seeds": false,
+  "captured_at": "2026-09-12T15:20:05Z",
+  "source": "python tools/loss_mechanisms.py decide",
+  "n_public_losses": 82,
+  "n_public_losses_all_synced": 169,
+  "n_live_slot_not_0909": 87,
+  "n_closed_loop_rerecord": 28,
+  "n_top_tier_losses": 69,
+  "top_tier_winner_mechanism_counts": {
+    "F1_first_two_shops_step_144": 69,
+    "F3_final_plan_step_648": 69,
+    "F4_later_shop_unlocks": 69,
+    "cow_sheep_swap": 69,
+    "feed_gap": 69,
+    "labor_schedule": 69,
+    "restock_feed": 69,
+    "shed_peak": 68,
+    "terminal_suffix_market": 68,
+    "F2_plan0": 51,
+    "tomato_invest": 51,
+    "F2_yarn_in_first_two": 18,
+    "execution_noop": 9
+  },
+  "closed_loop_wall_clock_seconds": 149.047,
+  "limit_minutes": 20,
+  "ranked_mechanisms": [
+    {
+      "mechanism": "F1_first_two_shops_step_144",
+      "public_loss_count": 82,
+      "tschinkel_loss_count": 2,
+      "king_loss_count": 26,
+      "king_annotation_only": true,
+      "overlay_class_match": false,
+      "eligible_for_option_draft": true
+    },
+    {
+      "mechanism": "F3_final_plan_step_648",
+      "public_loss_count": 82,
+      "tschinkel_loss_count": 2,
+      "king_loss_count": 26,
+      "king_annotation_only": true,
+      "overlay_class_match": false,
+      "eligible_for_option_draft": true
+    },
+    {
+      "mechanism": "F4_later_shop_unlocks",
+      "public_loss_count": 82,
+      "tschinkel_loss_count": 2,
+      "king_loss_count": 26,
+      "king_annotation_only": true,
+      "overlay_class_match": false,
+      "eligible_for_option_draft": true
+    },
+    {
+      "mechanism": "cow_sheep_swap",
+      "public_loss_count": 82,
+      "tschinkel_loss_count": 2,
+      "king_loss_count": 26,
+      "king_annotation_only": true,
+      "overlay_class_match": true,
+      "eligible_for_option_draft": true
+    },
+    {
+      "mechanism": "execution_noop",
+      "public_loss_count": 82,
+      "tschinkel_loss_count": 2,
+      "king_loss_count": 26,
+      "king_annotation_only": true,
+      "overlay_class_match": true,
+      "eligible_for_option_draft": true
+    },
+    {
+      "mechanism": "feed_gap",
+      "public_loss_count": 82,
+      "tschinkel_loss_count": 2,
+      "king_loss_count": 26,
+      "king_annotation_only": true,
+      "overlay_class_match": true,
+      "eligible_for_option_draft": true
+    },
+    {
+      "mechanism": "labor_schedule",
+      "public_loss_count": 82,
+      "tschinkel_loss_count": 2,
+      "king_loss_count": 26,
+      "king_annotation_only": true,
+      "overlay_class_match": true,
+      "eligible_for_option_draft": true
+    },
+    {
+      "mechanism": "restock_feed",
+      "public_loss_count": 82,
+      "tschinkel_loss_count": 2,
+      "king_loss_count": 26,
+      "king_annotation_only": true,
+      "overlay_class_match": true,
+      "eligible_for_option_draft": true
+    },
+    {
+      "mechanism": "shed_peak",
+      "public_loss_count": 82,
+      "tschinkel_loss_count": 2,
+      "king_loss_count": 26,
+      "king_annotation_only": true,
+      "overlay_class_match": false,
+      "eligible_for_option_draft": true
+    },
+    {
+      "mechanism": "terminal_suffix_market",
+      "public_loss_count": 82,
+      "tschinkel_loss_count": 2,
+      "king_loss_count": 26,
+      "king_annotation_only": true,
+      "overlay_class_match": true,
+      "eligible_for_option_draft": true
+    },
+    {
+      "mechanism": "F2_yarn_in_first_two",
+      "public_loss_count": 15,
+      "tschinkel_loss_count": 2,
+      "king_loss_count": 22,
+      "king_annotation_only": true,
+      "overlay_class_match": false,
+      "eligible_for_option_draft": true
+    },
+    {
+      "mechanism": "idle_labor",
+      "public_loss_count": 0,
+      "tschinkel_loss_count": 0,
+      "king_loss_count": 0,
+      "king_annotation_only": true,
+      "overlay_class_match": false,
+      "eligible_for_option_draft": false
+    },
+    {
+      "mechanism": "tomato_invest",
+      "public_loss_count": 0,
+      "tschinkel_loss_count": 0,
+      "king_loss_count": 0,
+      "king_annotation_only": true,
+      "overlay_class_match": false,
+      "eligible_for_option_draft": false
+    }
+  ],
+  "option_draft": [
+    {
+      "id": "production_continuation",
+      "kind": "keep_0909_suffix"
+    },
+    {
+      "id": "F1_first_two_shops_step_144",
+      "kind": "named_public_state_option_draft",
+      "public_loss_count": 82
+    },
+    {
+      "id": "F3_final_plan_step_648",
+      "kind": "named_public_state_option_draft",
+      "public_loss_count": 82
+    },
+    {
+      "id": "F4_later_shop_unlocks",
+      "kind": "named_public_state_option_draft",
+      "public_loss_count": 82
+    },
+    {
+      "id": "cow_sheep_swap",
+      "kind": "named_public_state_option_draft",
+      "public_loss_count": 82
+    },
+    {
+      "id": "execution_noop",
+      "kind": "named_public_state_option_draft",
+      "public_loss_count": 82
+    },
+    {
+      "id": "feed_gap",
+      "kind": "named_public_state_option_draft",
+      "public_loss_count": 82
+    },
+    {
+      "id": "labor_schedule",
+      "kind": "named_public_state_option_draft",
+      "public_loss_count": 82
+    }
+  ],
+  "option_draft_n": 8,
+  "next": "STOP_AND_REPORT",
+  "notes": [
+    "Open-loop public losses are hypotheses, not paired EVAL-01.",
+    "King closed-loop losses are annotation only.",
+    "Live latest-two losses that are not submission 56146840 are annotation only.",
+    "Top-10 cash losses are open-loop contrast for how the current field gets beaten; not an imitation set.",
+    "Stage 1 beam remains unauthorized."
+  ]
+}

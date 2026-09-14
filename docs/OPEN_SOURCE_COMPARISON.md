@@ -95,7 +95,7 @@ seed 0 vs PASS 上 G0 与 Tschinkel 相同的货架行（`oss-farming-score` / `
 
 ## 下一步研究接口
 
-当前主方向是自研离线动作表（`CARD-OFFLINE-TAPE-FACTORY`，`DRAFT`），不是再给 Hungarian 加日级 intent。公开 notebook 共用 13 盘库，但同盘库不是同策略：有的只有查表加修补，有的在热路径上另开经济 overlay 或终局搜索。没有找到能重建整季盘库的完整搜索流程。下文热门本是假设来源，不授权拷贝或上传。
+当前主方向是自研离线动作表。`CARD-OFFLINE-TAPE-FACTORY` Stage 0 已 `DECIDED_ACCEPT_FOUNDATION`（录回放管道），不是再给 Hungarian 加日级 intent。公开 notebook 共用 13 盘库，但同盘库不是同策略：有的只有查表加修补，有的在热路径上另开经济 overlay 或终局搜索。没有找到能重建整季盘库的完整搜索流程。下文热门本是假设来源，不授权拷贝或上传。Stage 0 过门不授权把公开盘当训练集，也不授权 Stage 1 beam。
 
 ### 2026-09-09 公开 notebook 快照指针
 
@@ -216,5 +216,25 @@ G0 与 Tschinkel 相同的行不得当独立族外对照。
 
 **引擎：同种子不保证同商店。** pin `kaggle-environments==1.32.7` 的 `_end_of_day` 先对两边空地 `_spawn_weeds`（每个 `None` 格消耗一次 `rng.random()`），再用**同一随机流**抽商店。策略改变空地数量，可能改变后续商店。配对种子仍有价值，分析必须记录实际 `town.unlocked_shops`，不能默认两名选手经历同一商店世界。Field Worlds「商店与谁参赛无关」不成立。
 
-自研方向因此具体化为：从明确的失败机制出发，离线生成自己的经济计划和可执行日程（资金、库存、单位位置、雇工、未完成任务都要接得上），再用独立对手检验新增胜利。现金、空闲劳动、损耗用于诊断；是否采用仍由真实逐局 W/D/L 决定。新增路线应回答「哪类公开条件下现有经济安排反复造成可挽回的失败」，而不是把 49 个默认世界都补成新表。磁带 OOD 分层在 `tools/tape_ood.py`：执行错位、实际商店世界、考官标签分开记；plan 0 不是 unknown；族谱不做覆盖率。`CARD-OFFLINE-TAPE-FACTORY` 仍为 `DRAFT`。开源磁带仍不得当训练集。
+自研方向因此具体化为：从明确的失败机制出发，离线生成自己的经济计划和可执行日程（资金、库存、单位位置、雇工、未完成任务都要接得上），再用独立对手检验新增胜利。现金、空闲劳动、损耗用于诊断；是否采用仍由真实逐局 W/D/L 决定。新增路线应回答「哪类公开条件下现有经济安排反复造成可挽回的失败」，而不是把 49 个默认世界都补成新表。磁带 OOD 分层在 `tools/tape_ood.py`：执行错位、实际商店世界、考官标签分开记；plan 0 不是 unknown；族谱不做覆盖率。`CARD-OFFLINE-TAPE-FACTORY` Stage 0 为 `DECIDED_ACCEPT_FOUNDATION`（录回放）；Stage 1 beam 未授权。开源磁带仍不得当训练集。
+
+#### 2026-09-14 公开核复扫（追加，不覆盖上文）
+
+拉取命令与 notebook 哈希见 `replay_catalog/references/oss-captures-2026-09-14.json`（`captured_at` **2026-09-14T03:20:47Z**）。未执行 notebook 单元。页面热度不是实力。
+
+| 来源 | 静态结论 | 家族 |
+|---|---|---|
+| `ahmedberatozer/kaggriculture-v41-review-candidate` | v39 底盘 + Rayk 资金化原子开局（`_r124/_r127/_r128`）。13 盘与 0909 逐条哈希相同。作者文称对 v39/v40 各 128/128，精英回放门失败；本仓 seed 0 双座位草图 V41 胜过 aurax7 v4 与 0913，`UNREGISTERED_POSTHOC` | `tape-shoprouter-first2shops144-plan648-13` `repair` |
+| `ahmedberatozer/kaggriculture-v39-ready-before-the-rush` | 13 盘 + 修补 SETTINGS + r42 开局买麦改写。`main.py` 与 Guru v53 / Renji best-agent 逐字节相同 | 同上 |
+| `aurax7/kaggriculture-shop-router-reactive-v4` | 同一 13 盘 payload，不同 `main.py`。已隔离上传 `56207479` | 同上 |
+| `ahmedberatozer/kaggriculture-v40` | 本拍 pull `403`；公开列表无此 slug。仅存本仓隔离上传 `56207467` | 未再解码 |
+| `yhay81/shop-router-0913` | **新盘库**：29 条 719 步磁带、64 个前两店世界、步 648 固定 plan 1。作者写明无修补/销售/终局。与 0909 的 13 盘零重叠 | `tape-shoprouter-0913-first2shops144-plan648-29` `none` |
+| `guruprasaathas111/kaggriculture-master-engine-v53e01d74d8f` / `renjistarfall/kaggriculture-best-agent` | v39 克隆 | 13 盘 `clone` |
+| `reyhanksatria/kaggriculture-dynamic-route-agent` | 同 slug 2026-09-14 重跑已变成 V41 头克隆（notebook `461a60ba…`），不是 09-10 的 0909 修补成员 `e979309f…` | 保留两条捕获，不并成一个身份 |
+| `xuantianfengwu/kaggriculture-adaptive-land-allocator` | 自写 2/3/4 地分配，非磁带家族 | 未并家 |
+| `degnonguidi/kaggriculture-utils-v1` | 评测/梯子工具，热度第一 | 不当成员 |
+| `alperen5252525/kaggriculture-metacounter-r1` | 分析 | 不当成员 |
+| `nathanjacob/no-cow-left-behind-v40-autopsy-fix` | v40 公开败局法医（日 1 死牛）；分析 | 不当成员 |
+
+本拍 strongest：**V41** 是公开可执行累积层的顶端（模块加在 13 盘修补底盘上）。0913 是作者换盘库，不是更强 overlay。线上 latest-two 仍是 v4 / v40 隔离包，V41 未上传。0909 的 `PASS_FOR_ISOLATED_COPY` 不覆盖 V41、v4、0913。
 

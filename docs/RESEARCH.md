@@ -15,7 +15,13 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
-2026-09-14：生产 git 根仍是 shop-router-0909。CLI submissions `--csv`（`captured_at` **2026-09-14T00:12:36Z**）latest-two 为隔离包 `56207479` aurax7 reactive-v4 **2559.5** 与 `56207467` Ahmed v40 **1770.0**（均 COMPLETE；满 2h 已过；分数仍可动，不轮换）。同拍 `numTotal=47` `numAllowedNow=5`。两包 license UNVERIFIED，不是 git 根生产。操作者预测 v40 最终会靠近 aurax7，**不是**已测收敛。没有 `PLAN_READY` 卡。不搜盘、不改根包、不自动 restore。
+2026-09-14 开源复扫（`captured_at` **2026-09-14T03:16:36Z** list / **03:20:47Z** pull）：生产 git 根仍是 shop-router-0909。CLI submissions `--csv`（`captured_at` **2026-09-14T03:19:52Z**）latest-two 为隔离包 `56207479` aurax7 reactive-v4 **2534.1** 与 `56207467` Ahmed v40 **1814.8**（均 COMPLETE；满 2h 已过；相对 00:12Z 的 2559.5 / 1770.0 仍在动，不轮换）。v40 公开 notebook 本拍 `403 Forbidden`，不在 `kernels list --user ahmedberatozer`；线上隔离包是仅存副本。公开新核里**最强可执行层**是 `ahmedberatozer/kaggriculture-v41-review-candidate`：13 盘 0909 家族 + v39 修补 + 资金化原子开局模块（`_r124/_r127/_r128`，改编自 Rayk）。同拍 IsolatedFileAgent seed 0 vs PASS：V41 **204781**、v39 **204784**、aurax7 v4 **204431**、生产 0909 **195736**、`yhay81/shop-router-0913` **162963**。seed 0 双座位草图 V41 两座位胜过 v4 与 0913；这是 `UNREGISTERED_POSTHOC`，不是 STRICTLY_BETTER，也不是作者自称的 128/128。0913 是新家族（29 盘 / 64 世界，与 0909 的 13 盘零哈希重叠），但是薄查表、无修补，本草图弱于 V41。Guru v53 与 Renji best-agent 的 `main.py` 与 v39 逐字节相同，不是新家族。热度榜第一的 `kaggriculture_utils_v1` 是评测本，不是对手。license 仍 UNVERIFIED；不改根包、不上传、不自动 restore。没有 `PLAN_READY` 卡。
+
+操作者诊断（累积失败，不是新搜盘卡）：① 全量 `STRICTLY_BETTER` 适合选最终包，不适合增量施工；公开作者用「针对情境改善 + 不破坏其它」叠层（Ahmed v25→v41）。我们约 20 张卡全量拒绝、从对照重开，零累积层。② 对已收敛 13 盘做边缘扰动的期望收益≈0；公开进展是加状态函数式模块（市场模型 / 终局规划 / 探针 / 开局资金），不是旋钮。③ 考官只有饱和的 Tschinkel 或同族 2700，好想法和坏想法看起来一样。禁止序列拼接仍然成立；模块级添加（读状态、返回调整）才是公开生态的组合方式，header 互相 attribution。本诊断不自动开下一张 `FOUNDATION`/`DIAGNOSTIC`。
+
+公开局复盘（catalog `submission_snapshot.captured_at` **2026-09-14T03:40:34Z**）：aurax7 v4 `56207479` 本地 135 局（含 1 场 VALIDATION 自对弈），公开 **74W/7D/53L**，胜率 0.552；己方现金均值 99876、中位 96362、最小 45555；扩地 3 象限 101 / 4 象限 33。败局对手分散（无单一克星），最大分差 `feel the agi` 10259。v40 `56207467` 只编了 API 窗口 93 局里最近 32 局（`local_raw_only`，snapshot **2026-09-14T03:44:59Z**），**29W/1D/2L**，不能拿 0.91 去比 v4 的 0.55，也不能当成 BT 已收敛；两场负是 `kimuraaa`（分差 25702）和 `Junliang Ye`（1068）。Hungarian 时代 raw 已从 `replay/submissions/` 删除，catalog 仍在。Herd-Safe 2700 的 102 局已 gzip。不轮换、不上传 V41。
+
+2026-09-14 早：生产 git 根仍是 shop-router-0909。CLI submissions `--csv`（`captured_at` **2026-09-14T00:12:36Z**）latest-two 为隔离包 `56207479` aurax7 reactive-v4 **2559.5** 与 `56207467` Ahmed v40 **1770.0**（均 COMPLETE；满 2h 已过；分数仍可动，不轮换）。同拍 `numTotal=47` `numAllowedNow=5`。两包 license UNVERIFIED，不是 git 根生产。操作者预测 v40 最终会靠近 aurax7，**不是**已测收敛。没有 `PLAN_READY` 卡。不搜盘、不改根包、不自动 restore。
 
 2026-09-13 阶段收口（`CARD-PORTFOLIO-STAGE-RESET`，`STOP_AND_REPORT`）：近期 root-0909 的 route remap、孤立 feed、terminal fertilizer、sales-first、wheat top-up 等小修补没有形成可晋级的跨考官闭环改善；它们不再构成可继续搜索的旋钮族。**当前线上安全锚是 latest-two，不是根 0909**：Herd-Safe 2700 `56178485` 与 Two Coins `56176853`。上一次有界观察 `.research/competition-observer/latest.json` 的 `captured_at` **2026-09-13T02:01:38.899647Z** 只各抽到一局（2700 为 1L、Two Coins 为 1W），两者均 `WAITING_FOR_OBSERVATIONS`，不得据此轮换、宣称优劣或写成收敛。Herd-Safe 相对根 0909 的旧 file-mode 探针虽为 6/6（`src/agent/experiments/results/herdsafe_vs_root_probe.json`），但该反向结果只说明完整包值得作为参考，不证明任何组成部分，也不授权复制。Two Coins 的外部许可证结论仍为 UNVERIFIED，不能作为生产来源；但其已上传包的完整夹具现由 `main.py`、`actions.json` 哈希和 seed-0 行为指纹冻结，可作为 latest-two 的审计考官。
 
@@ -65,7 +71,7 @@ latest-two 夹具审计随后确认：Two Coins 与 Herd-Safe 2700 的 `main.py`
 
 `CARD-OSS-0909-ISOLATED-ADOPT` 已过闭环门、替换根包，并以上传 `56146840` 进入公开窗。`CARD-OSS-LINEAGE-ARENA` 已决：包装层第一不是全维冠军；Two Coins 与 Herd-Safe 2700 是两个独立样本，不合成一条策略。Codex 写进 `exp/win/oss-lineage-arena` 的耐久机制（保留可执行骨架、只修销售/库存/订单槽/现金义务/牲畜安全的联动断点）尚未合入本分支的 `MODELING.md` §8.5。研究下一主方向仍是自研离线动作表。`CARD-OFFLINE-TAPE-FACTORY` 已 `DECIDED_ACCEPT_FOUNDATION`（覆盖 Codex 收口时的 `DRAFT`）。`CARD-0909-LOSS-MECHANISMS` 已 `DECIDED_ACCEPT_DIAGNOSTIC` 并停止。开源 `actions.json` 不是训练集。不得在 `exp/win/offline-tape-factory` 或 `exp/win/oss-lineage-arena` 上续做。不得自动再开诊断或 Stage 1。
 
-开源核血缘在 `replay_catalog/references/oss-families.json`，不是研究卡。2026-09-10 已追加 13 盘家族 `tape-shoprouter-first2shops144-plan648-13`，与 4 盘 shopforge 分行。现榜走路普查见
+开源核血缘在 `replay_catalog/references/oss-families.json`，不是研究卡。2026-09-10 已追加 13 盘家族 `tape-shoprouter-first2shops144-plan648-13`，与 4 盘 shopforge 分行。2026-09-14 再追加 Ahmed v39/v41 与 aurax7 reactive-v4 为该 13 盘家族的 `repair` 成员，以及新家族 `tape-shoprouter-0913-first2shops144-plan648-29`。现榜走路普查见
 `top-tape-census-*.json`，引用须带 `captured_at`，禁止把名次写进本节当当前状态。
 固定 seeds 0–7 是整理回归探针，不是未见样本，不用于 Wilson 推断或策略选择。
 
@@ -76,7 +82,7 @@ King 依据商店阶段选择预存动作序列，再用公开状态特征选择
 seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为逐局现金 W/D/L（`>` / `=` / `<`，
 无 margin 阈值），再按 seed 取均值。族外面板再把候选与对照的 seed 得分做成 1/0.5/0 配对：
 配对平局表示「该 seed 上两边对对手的得分相同」，不是两局现金打平。
-历史 `STRICTLY_BETTER` 仍按当时口径阅读。
+历史 `STRICTLY_BETTER` 仍按当时口径阅读。全量配对 `STRICTLY_BETTER` 用来**选最终包**；增量施工的门是「在针对的情境里改善，且不破坏其它已过的情境」。对已收敛磁带做边缘扰动不是加模块。开放环拼接动作序列（任意切点接上下游磁带）不是状态函数式模块组合。饱和考官（Tschinkel 12/12、同族 2700）没有分辨率，不能单独迭代。
 
 ## 4. 当前研究卡片
 

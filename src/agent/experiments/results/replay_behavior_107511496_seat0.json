@@ -1,0 +1,809 @@
+{
+  "kind": "replay_behavior_comparison",
+  "replay": "replay/submissions/56146840/episodes/episode-107511496-replay.json",
+  "seat": 0,
+  "recorded_steps": 720,
+  "mismatch_count": 719,
+  "first_mismatches": [
+    {
+      "step": 0,
+      "recorded": {
+        "farmer": [
+          "PASS"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "PASS"
+        ],
+        "hands": [],
+        "market": [
+          [
+            "BUY_PRODUCT",
+            "WHEAT",
+            13
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            13
+          ],
+          [
+            "BUY_PRODUCT",
+            "WHEAT",
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "recorded": {
+        "farmer": [
+          "PASS"
+        ],
+        "hands": [],
+        "market": [
+          [
+            "BUY_LAND"
+          ],
+          [
+            "BUY_SEED",
+            "MELON",
+            15
+          ],
+          [
+            "BUY_ANIMAL",
+            "COW",
+            1
+          ]
+        ]
+      },
+      "current": {
+        "farmer": [
+          "NORTH"
+        ],
+        "hands": [],
+        "market": [
+          [
+            "SELL",
+            "WHEAT",
+            13
+          ],
+          [
+            "BUY_PRODUCT",
+            "WHEAT",
+            5
+          ],
+          [
+            "HIRE"
+          ],
+          [
+            "HIRE"
+          ],
+          [
+            "HIRE"
+          ],
+          [
+            "HIRE"
+          ],
+          [
+            "HIRE"
+          ],
+          [
+            "BUY_ANIMAL",
+            "COW",
+            2
+          ],
+          [
+            "BUY_ANIMAL",
+            "SHEEP",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "recorded": {
+        "farmer": [
+          "BUILD_PASTURE"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "SOUTH"
+        ],
+        "hands": [
+          [
+            "PICKUP",
+            "COW"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "NORTH"
+          ],
+          [
+            "NORTH"
+          ],
+          [
+            "PICKUP",
+            "COW"
+          ]
+        ],
+        "market": []
+      }
+    },
+    {
+      "step": 3,
+      "recorded": {
+        "farmer": [
+          "PICKUP",
+          "COW",
+          5
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "PICKUP",
+          "SHEEP"
+        ],
+        "hands": [
+          [
+            "NORTH"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "NORTH"
+          ],
+          [
+            "NORTH"
+          ],
+          [
+            "BUILD_PASTURE"
+          ]
+        ],
+        "market": []
+      }
+    },
+    {
+      "step": 4,
+      "recorded": {
+        "farmer": [
+          "WEST"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "PICKUP",
+          "WHEAT"
+        ],
+        "hands": [
+          [
+            "BUILD_PASTURE"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "NORTH"
+          ],
+          [
+            "NORTH"
+          ],
+          [
+            "PLACE",
+            "COW"
+          ]
+        ],
+        "market": []
+      }
+    },
+    {
+      "step": 5,
+      "recorded": {
+        "farmer": [
+          "PLANT",
+          "MELON"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "NORTH"
+        ],
+        "hands": [
+          [
+            "PLACE",
+            "COW"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "NORTH"
+          ],
+          [
+            "WEST"
+          ],
+          [
+            "CARE"
+          ]
+        ],
+        "market": []
+      }
+    },
+    {
+      "step": 6,
+      "recorded": {
+        "farmer": [
+          "WATER"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "WEST"
+        ],
+        "hands": [
+          [
+            "NORTH"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "NORTH"
+          ],
+          [
+            "WEST"
+          ],
+          [
+            "PICKUP",
+            "SHEEP"
+          ]
+        ],
+        "market": [
+          [
+            "BUY_SEED",
+            "MELON",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "recorded": {
+        "farmer": [
+          "NORTH"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "BUILD_PASTURE"
+        ],
+        "hands": [
+          [
+            "NORTH"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "PLANT",
+            "MELON"
+          ],
+          [
+            "PLANT",
+            "MELON"
+          ],
+          [
+            "PICKUP",
+            "WHEAT"
+          ]
+        ],
+        "market": [
+          [
+            "BUY_SEED",
+            "MELON",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "recorded": {
+        "farmer": [
+          "PLANT",
+          "MELON"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "PLACE",
+          "SHEEP"
+        ],
+        "hands": [
+          [
+            "PLANT",
+            "MELON"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "WATER"
+          ],
+          [
+            "WATER"
+          ],
+          [
+            "WEST"
+          ]
+        ],
+        "market": []
+      }
+    },
+    {
+      "step": 9,
+      "recorded": {
+        "farmer": [
+          "WATER"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "FEED"
+        ],
+        "hands": [
+          [
+            "WATER"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "WEST"
+          ],
+          [
+            "NORTH"
+          ],
+          [
+            "BUILD_PASTURE"
+          ]
+        ],
+        "market": [
+          [
+            "BUY_SEED",
+            "MELON",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "recorded": {
+        "farmer": [
+          "EAST"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "CARE"
+        ],
+        "hands": [
+          [
+            "WEST"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "PLANT",
+            "MELON"
+          ],
+          [
+            "WEST"
+          ],
+          [
+            "PLACE",
+            "SHEEP"
+          ]
+        ],
+        "market": [
+          [
+            "BUY_SEED",
+            "MELON",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "step": 11,
+      "recorded": {
+        "farmer": [
+          "PLANT",
+          "MELON"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "WEST"
+        ],
+        "hands": [
+          [
+            "PLANT",
+            "MELON"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "WATER"
+          ],
+          [
+            "PLANT",
+            "MELON"
+          ],
+          [
+            "FEED"
+          ]
+        ],
+        "market": [
+          [
+            "BUY_SEED",
+            "MELON",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 12,
+      "recorded": {
+        "farmer": [
+          "WATER"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "PLANT",
+          "MELON"
+        ],
+        "hands": [
+          [
+            "WATER"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "WEST"
+          ],
+          [
+            "WATER"
+          ],
+          [
+            "CARE"
+          ]
+        ],
+        "market": [
+          [
+            "BUY_SEED",
+            "WHEAT",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 13,
+      "recorded": {
+        "farmer": [
+          "NORTH"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "WATER"
+        ],
+        "hands": [
+          [
+            "SOUTH"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "PLANT",
+            "WHEAT"
+          ],
+          [
+            "WEST"
+          ],
+          [
+            "WEST"
+          ]
+        ],
+        "market": [
+          [
+            "BUY_SEED",
+            "WHEAT",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 14,
+      "recorded": {
+        "farmer": [
+          "PLANT",
+          "MELON"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "WEST"
+        ],
+        "hands": [
+          [
+            "WEST"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "WATER"
+          ],
+          [
+            "PLANT",
+            "WHEAT"
+          ],
+          [
+            "WEST"
+          ]
+        ],
+        "market": [
+          [
+            "BUY_SEED",
+            "MELON",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "step": 15,
+      "recorded": {
+        "farmer": [
+          "WATER"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "PLANT",
+          "MELON"
+        ],
+        "hands": [
+          [
+            "PLANT",
+            "MELON"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "WEST"
+          ],
+          [
+            "WATER"
+          ],
+          [
+            "PLANT",
+            "MELON"
+          ]
+        ],
+        "market": [
+          [
+            "BUY_SEED",
+            "WHEAT",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 16,
+      "recorded": {
+        "farmer": [
+          "WEST"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "WATER"
+        ],
+        "hands": [
+          [
+            "WATER"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "PLANT",
+            "WHEAT"
+          ],
+          [
+            "WEST"
+          ],
+          [
+            "WATER"
+          ]
+        ],
+        "market": [
+          [
+            "BUY_SEED",
+            "WHEAT",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 17,
+      "recorded": {
+        "farmer": [
+          "PLANT",
+          "MELON"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "PASS"
+        ],
+        "hands": [
+          [
+            "WEST"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "WATER"
+          ],
+          [
+            "PLANT",
+            "WHEAT"
+          ],
+          [
+            "WEST"
+          ]
+        ],
+        "market": [
+          [
+            "BUY_SEED",
+            "MELON",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "step": 18,
+      "recorded": {
+        "farmer": [
+          "WATER"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "PASS"
+        ],
+        "hands": [
+          [
+            "PLANT",
+            "MELON"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "WATER"
+          ],
+          [
+            "PLANT",
+            "MELON"
+          ]
+        ],
+        "market": []
+      }
+    },
+    {
+      "step": 19,
+      "recorded": {
+        "farmer": [
+          "NORTH"
+        ],
+        "hands": [],
+        "market": []
+      },
+      "current": {
+        "farmer": [
+          "PASS"
+        ],
+        "hands": [
+          [
+            "WATER"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "PASS"
+          ],
+          [
+            "NORTH"
+          ],
+          [
+            "WATER"
+          ]
+        ],
+        "market": [
+          [
+            "BUY_SEED",
+            "WHEAT",
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "recorded_sha256": "6655886dc2d46fce46e5aff3de27f90e36cfb7c0dbc3db960eb88147f5754844"
+}

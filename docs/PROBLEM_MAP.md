@@ -15,6 +15,7 @@ MECH-01 ─┬─ ROUTE-01 ─ ASSIGN-01 ─ SCHED-01 ─┐
          ├─ ECON-01 ──────────────────────────┤
          └─ MARKET-01 ─ OPP-01 ───────────────┤
                                                ├─ VALUE-01 ─ DISTILL-01 ─ POLICY-01
+TAPE-01 ───────────────────────────────────────┤
 EVAL-01 ───────────────────────────────────────┘
 ```
 
@@ -57,6 +58,19 @@ EVAL-01 ────────────────────────
 - **判定**：微型任务图与 exact oracle 一致；每一步经真实引擎执行；无资源穿越、无不可达目标。
 - **指标**：任务价值、deadline miss、work/move share、optimality gap、p99；闭环再看 paired margin。
 - **预算**：线上必须有确定性截止与 production fallback。
+
+### TAPE-01 离线磁带录制、衔接与回放
+
+- **问题**：把一整局 `step 0..718` 的 schema-valid 动作序列录成可回放磁带，并只在公开分叉事件上离线搜索可衔接的后半盘；线上只查表加薄修补。
+- **方法**：官方引擎回合录制；无状态回放；在命名分叉点做 `unbounded-offline` 引擎 rollout beam。禁止线上搜索、整局 MCTS、在线拟合。
+- **输入/输出**：冻结 agent 路径、seed、seat、对手、engine pin -> 719 条 **submitted** 动作 + 实际 `town.unlocked_shops` + `tape_ood` 分层 + 回放等价证明。搜索阶段另输入一个命名分叉事件与预注册离散 option 集 -> 候选磁带；**production continuation 永远是候选**。
+- **判定（录回放）**：同 seed / seat / 对手下，回放与原局逐步 submitted action JSON 相等、终局现金相等、`DONE/DONE`、0 crash。`plan 0` 不得标 unknown。seed 0 vs PASS 只做身份。
+- **判定（搜索）**：候选必须在引擎上可执行（资金、库存、单位位置、雇工、未完成任务接得上）。搜索目标是己方终局现金。是否采用仍由 `EVAL-01` 逐局现金 W/D/L 决定；本问题不发明 Wilson 阈值。
+- **预算**：教师为 `unbounded-offline`；播放器进入 `POLICY-01` 后必须满足 `online-budget`。墙钟写成「局数 × 已测秒/局 × 分割数」再按约两倍留量。
+- **指标**：逐步 action 等价、终局现金差 `=0`、execution no-op 计数（诊断）、`g0_pass_digest`（仅 seed 0 vs PASS）。空闲劳动、损耗、shed 峰值只诊断。不得用 vs-PASS 胜率或公开 BT 关闭本问题。
+- **边界**：开源或生产 `actions.json` 都不是训练集。不得把 64 个前两家世界补满当作目标。不得用 `first_land_day` 或 `elbow_day` 当分叉旋钮。不得把「磁带从不买第四块地」当生成前提。考官不得只用 King 族内镜像或 builtin PASS。同 seed 不保证同商店；分析必须记录实际 `unlocked_shops`。
+- **接口**：分层已落地 `tools/tape_ood.py`。录回放入口已落地 `tools/tape_factory.py`（经 `IsolatedFileAgent` 加载生产 0909，禁止 import 根 `main.py`）。两文件互打用 `IsolatedFileAgent`。搜索 beam 不在本接口授权。
+- **依赖**：`MECH-01`。衔接语言借用 `SCHED-01`，不把 Hungarian 日级调度当成播放器。`VALUE-01` 的 production-continuation 规则适用于搜索阶段。采用卡才消费 `EVAL-01`。
 
 ### ECON-01 资本与生产承诺
 
@@ -121,7 +135,7 @@ EVAL-01 ────────────────────────
 - **输入/输出**：在线 observation 和已晋级模块输出 -> schema-valid action。
 - **判定**：每个 consumer 独立消融；组合必须证明非冲突；degrade 后仍合法。
 - **指标**：闭环 paired gate、风险、p99/overage、fallback rate、package equivalence。
-- **磁带 OOD（离线分层，不是线上 unknown）**：三类分开记录——（1）提交动作被引擎静默 no-op 的执行错位；（2）实际 `unlocked_shops`（前两家是闭集 64 对；未点名的 49 对共用 plan 0，仍在支持集内）；（3）考官标签。族谱指纹只做身份。生产不得把 plan 0 改成 PASS。实现：`tools/tape_ood.py`。
+- **磁带 OOD（离线分层，不是线上 unknown）**：三类分开记录——（1）提交动作被引擎静默 no-op 的执行错位；（2）实际 `unlocked_shops`（前两家是闭集 64 对；未点名的 49 对共用 plan 0，仍在支持集内）；（3）考官标签。族谱指纹只做身份。生产不得把 plan 0 改成 PASS。实现：`tools/tape_ood.py`。查表输入若来自自研盘，必须先满足 `TAPE-01` 的录回放判定。
 
 ## 4. 研究卡片引用规则
 

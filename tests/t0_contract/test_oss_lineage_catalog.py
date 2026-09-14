@@ -6,6 +6,8 @@ import json
 ROOT = Path(__file__).resolve().parents[2]
 FAMILIES = ROOT / "replay_catalog" / "references" / "oss-families.json"
 CENSUS = ROOT / "replay_catalog" / "references" / "top-tape-census-2026-09-08.json"
+CAPTURES = ROOT / "replay_catalog" / "references" / "oss-captures-2026-09-14.json"
+PROBE = ROOT / "replay_catalog" / "references" / "oss-ingest-probe-2026-09-14.json"
 
 
 def _load(path):
@@ -44,6 +46,9 @@ def test_oss_families_has_shoprouter_13_distinct_from_shopforge():
     assert members["dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650"] == "repair"
     assert members["crystalbaby/market-smart-farming-kaggriculture"] == "clone"
     assert members["prvsiyan/kaggriculture-frontier-the-soil-remembers-rain"] == "livestock"
+    assert members["ahmedberatozer/kaggriculture-v41-review-candidate"] == "repair"
+    assert members["aurax7/kaggriculture-shop-router-reactive-v4"] == "repair"
+    assert members["guruprasaathas111/kaggriculture-master-engine-v53e01d74d8f"] == "clone"
     assert shopforge["n_tapes"] == 4
     shared = "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919"
     assert shared in shop13["tape_sha256"]
@@ -52,6 +57,18 @@ def test_oss_families_has_shoprouter_13_distinct_from_shopforge():
     ids = [f["family_id"] for f in doc["families"]]
     assert ids.count("tape-shopforge-yarn144-egg648") == 1
     assert ids.count("tape-shoprouter-first2shops144-plan648-13") == 1
+    shop0913 = next(
+        f for f in doc["families"]
+        if f["family_id"] == "tape-shoprouter-0913-first2shops144-plan648-29"
+    )
+    assert shop0913["n_tapes"] == 29
+    assert shop0913["n_routes"] == 64
+    assert len(shop0913["tape_sha256"]) == 29
+    assert shop0913["switches"][0] == {"step": 144, "feature": "first_two_shops_64worlds"}
+    assert shop0913["switches"][1] == {"step": 648, "feature": "terminal_plan_1"}
+    assert set(shop0913["tape_sha256"]).isdisjoint(set(shop13["tape_sha256"]))
+    members_0913 = {m["source"]: m["overlay"] for m in shop0913["members"]}
+    assert members_0913["yhay81/shop-router-0913"] == "none"
 
 
 def test_top_tape_census_keys_rows_by_submission_not_as_current_board():
@@ -64,3 +81,20 @@ def test_top_tape_census_keys_rows_by_submission_not_as_current_board():
     assert spataro["family_id"] == "not_walk_tape"
     assert spataro["rank_score_role"] == "magnitude_only_not_current_board"
     assert all(r.get("submission_id") for r in doc["rows"])
+
+
+def test_oss_20260914_captures_and_probe_carry_provenance():
+    captures = assert_external_evidence(_load(CAPTURES), CAPTURES)
+    probe = assert_external_evidence(_load(PROBE), PROBE)
+    assert captures["kind"] == "oss_notebook_capture_index"
+    assert probe["kind"] == "oss_ingest_identity_probe"
+    ids = {row["kernel_id"] for row in captures["captures"]}
+    assert "ahmedberatozer/kaggriculture-v41-review-candidate" in ids
+    assert "yhay81/shop-router-0913" in ids
+    v41 = next(
+        row for row in captures["captures"]
+        if row["kernel_id"] == "ahmedberatozer/kaggriculture-v41-review-candidate"
+    )
+    assert v41["family_id"] == "tape-shoprouter-first2shops144-plan648-13"
+    assert probe["vs_pass_seed0"]["ahmed_v41"]["status"] == "DONE"
+    assert all(game["winner"] == "v41" for game in probe["h2h_seed0_both_seats"] if "v41" in (game["a"], game["b"]) and game["a"] == "v41")

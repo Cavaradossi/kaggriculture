@@ -1,5 +1,19 @@
 # Kaggriculture Experiment History
 
+## 2026-09-12 CARD-0909-LOSS-MECHANISMS
+
+- 假设：0909 可恢复失败集中在少数命名公开状态机制，分层计数足以写出 ≤8 条 option 草稿。不搜盘、不占新 Wilson 种子。
+- 实现：`exp/win/0909-loss-mechanisms`；`tools/loss_mechanisms.py`；IsolatedFileAgent 加载根 0909。公开层 `56146840`（TeamNames 仍为 `Hoo Woo`）。top-10 最近 3 局对照之外，另采每队最多 8 场现金败局（扫描最近 20 场公开局）。
+- 结果：闭环复录 28/28 奖励吻合，墙钟 149.047 s。公开 0909 败局 82；多数命名旗标 82/82 常亮，不是败局特有。`tomato_invest` / `idle_labor` 在 0909 败局里为 0。top-10 败局 69（`captured_at` **2026-09-12T14:08:35Z**）：胜者座位 `tomato_invest` 51/69、`execution_noop` 9/69。草稿 8 条：continuation + F1/F3/F4/`cow_sheep_swap`/`execution_noop`/`feed_gap`/`labor_schedule`。番茄未进草稿。根包未改。
+- 决策：`DECIDED_ACCEPT_DIAGNOSTIC`。`STOP_AND_REPORT`，没有 `PLAN_READY`。不得自动开 Stage 1。证据 `src/agent/experiments/results/0909_loss_mechanisms/`。
+
+## 2026-09-12 CARD-OFFLINE-TAPE-FACTORY
+
+- 假设：生产 0909 的 submitted 动作可录成 719 步磁带，无状态回放后逐步 action 与终局现金相等。过门只证明工厂管道。
+- 实现：`exp/win/offline-tape-factory`；`tools/tape_factory.py` 经 `IsolatedFileAgent` 加载根 0909，不 import `main`；T0 `tests/t0_contract/test_tape_factory_record_replay.py`。
+- 结果：身份 seed 0 vs PASS digest `f86af8b5…`、奖励 195736.0。Stage 0 `4964–4971` 双座位 vs PASS 16/16 相等，墙钟 91.841 s。16 局均为 in-support plan 0；含纱路径由身份探针覆盖。根包未改。
+- 决策：`DECIDED_ACCEPT_FOUNDATION`。`STOP_AND_REPORT`，没有 `PLAN_READY`。不搜盘、不改根包、不上传。证据 `src/agent/experiments/results/offline_tape_factory/`。
+
 ## 2026-09-10 CARD-OSS-0909-ISOLATED-ADOPT
 
 - 假设：隔离整包 `yhay81/shop-router-0909` 相对当时生产买 30 King，直接 H2H `STRICTLY_BETTER`；双方打 Tschinkel 非 `WORSE`；双方打 aurax7 `STRICTLY_BETTER`。

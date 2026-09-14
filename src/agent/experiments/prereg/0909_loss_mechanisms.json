@@ -1,0 +1,120 @@
+{
+  "id": "0909-LOSS-MECHANISMS-001",
+  "card": "CARD-0909-LOSS-MECHANISMS",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "branch": "exp/win/0909-loss-mechanisms",
+  "base_main_commit": "52f63e0",
+  "problem_ids": ["TAPE-01", "EVAL-01"],
+  "hypothesis": "0909 recoverable failures concentrate on a small set of named public-state mechanisms (F1-F4 or idle labor, feed gap, shed peak, execution no-op), not seed identity. Layered counts can write at most 8 option drafts. This card does not search and does not claim STRICTLY_BETTER.",
+  "unique_change": "Offline loss-mechanism ranking over public 0909-lineage episodes, a fresh top-10 replay snapshot, and re-recorded closed-loop losses on already consumed seeds 4412-4603. No root policy change.",
+  "not_changed": [
+    "root main.py",
+    "actions.json",
+    "Stage 1 beam search",
+    "upload",
+    "new Wilson seeds"
+  ],
+  "search_authorized_on_this_card": false,
+  "adoption_threshold": null,
+  "forbidden_knobs": [
+    "seed_identity",
+    "first_land_day",
+    "elbow_day",
+    "fill_49_plan0_worlds",
+    "assume_tape_never_buys_land4",
+    "opening_wheat",
+    "sku_lag"
+  ],
+  "named_observations": [
+    "F1_first_two_shops_step_144",
+    "F2_yarn_in_first_two",
+    "F3_final_plan_step_648",
+    "F4_later_shop_unlocks",
+    "idle_labor",
+    "feed_gap",
+    "shed_peak",
+    "execution_noop"
+  ],
+  "overlay_hypotheses": [
+    "restock_feed",
+    "labor_schedule",
+    "tomato_invest",
+    "cow_sheep_swap",
+    "terminal_suffix_market"
+  ],
+  "appearance_thresholds": {
+    "idle_labor": {"idle_frac_ge": 0.20},
+    "feed_gap": {"hungry_animal_turns_ge": 24},
+    "shed_peak": {"peak_shed_ge": 70},
+    "execution_noop": {"unit_noops_ge": 10},
+    "restock_feed": {"feed_or_buy_wheat_ge": 1},
+    "labor_schedule": {"hire_after_step24_ge": 1},
+    "tomato_invest": {"plant_tomato_ge": 1},
+    "cow_sheep_swap": {"buy_cow_or_sheep_ge": 1},
+    "terminal_suffix_market": {"market_ops_step_ge_712_ge": 3}
+  },
+  "option_draft_rule": {
+    "max_options": 8,
+    "must_include_production_continuation": true,
+    "public_loss_min_for_entry": 2,
+    "or_one_public_loss_plus_oss_overlay_class": true,
+    "king_losses_annotation_only": true
+  },
+  "closed_loop_replay": {
+    "source_card": "CARD-OSS-0909-ISOLATED-ADOPT",
+    "seeds": "4412-4603",
+    "new_wilson_seeds": false,
+    "opponents": {
+      "tschinkel-router": "tests/fixtures/submissions/tschinkel/main.py",
+      "king-buy30": "tests/fixtures/opponents/king-buy30-sell25/main.py"
+    },
+    "source_agent": "root main.py via IsolatedFileAgent",
+    "expected": {
+      "tschinkel_losses": 2,
+      "king_losses": 26
+    }
+  },
+  "public_layer": {
+    "kind": "open_loop_hypothesis_only",
+    "min_submission_id": 56146840,
+    "also_sync_current_latest_two": true,
+    "loss_definition": "our_seat_cash_lt_opponent",
+    "option_draft_submission_ids": [56146840],
+    "live_slots_annotation_only": true,
+    "budget_gb": 20.0
+  },
+  "top_tier_layer": {
+    "kind": "open_loop_hypothesis_only",
+    "command": "python tools/sync_top_replays.py --top 10 --episodes-per-team 3",
+    "losses_command": "python tools/sync_top_replays.py --top 10 --losses-per-team 8 --loss-scan-limit 20",
+    "losses_per_team": 8,
+    "loss_scan_limit": 20,
+    "freeze_top_live_before_overwrite": true,
+    "budget_gb": 24.0
+  },
+  "forbidden_primary": "offline_tape_factory vs-PASS seeds 4964-4971",
+  "wall_clock": {
+    "local_rerecord_games_nominal": 28,
+    "sec_per_game": 5.6,
+    "buffer_multiple": 2,
+    "limit_minutes": 20,
+    "workers": 1
+  },
+  "stop": [
+    "identity fingerprint drift",
+    "root package change",
+    "stage_1 beam",
+    "open-loop written as paired gate",
+    "option draft exceeds 8 or includes forbidden knobs",
+    "new Wilson seed consumption"
+  ],
+  "deliverables": [
+    "src/agent/experiments/prereg/0909_loss_mechanisms.json",
+    "src/agent/experiments/results/0909_loss_mechanisms/",
+    "tools/loss_mechanisms.py",
+    "tests/t0_contract/test_0909_loss_mechanisms_prereg.py"
+  ]
+}

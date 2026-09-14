@@ -1,0 +1,75 @@
+{
+  "captured_at": "2026-09-12T13:57:40.464056+00:00",
+  "source": "python tools/sync_top_replays.py --top 10 --episodes-per-team 3",
+  "kind": "derived_diagnostic",
+  "n_teams": 10,
+  "dated_top_live": "replay_catalog/references/top-live-2026-09-12.json",
+  "dated_leaderboard": "replay_catalog/references/leaderboard-2026-09-12.json",
+  "oss_overlay_classes": [
+    "clone",
+    "economic",
+    "livestock",
+    "none",
+    "packaging",
+    "repair",
+    "terminal_search"
+  ],
+  "oss_overlays": [
+    {
+      "family_id": "tape-shopforge-yarn144-egg648",
+      "source": "flexonafft/kaggriculture-farm-signal-engine",
+      "overlay": "none"
+    },
+    {
+      "family_id": "tape-shopforge-yarn144-egg648",
+      "source": "aurax7/kaggriculture-reactive-router",
+      "overlay": "repair"
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "source": "yhay81/shop-router-0909",
+      "overlay": "repair"
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "source": "guruprasaathas111/kaggriculture-structured-economic-policy-v2",
+      "overlay": "economic"
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "source": "reyhanksatria/kaggriculture-dynamic-route-agent",
+      "overlay": "repair"
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "source": "tetsutani/market-smart-farming-kaggriculture",
+      "overlay": "terminal_search"
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "source": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2650",
+      "overlay": "repair"
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "source": "crystalbaby/market-smart-farming-kaggriculture",
+      "overlay": "clone"
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "source": "prvsiyan/kaggriculture-frontier-the-moon-counts-melons",
+      "overlay": "packaging"
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "source": "prvsiyan/kaggriculture-frontier-the-soil-remembers-rain",
+      "overlay": "livestock"
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "source": "dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+      "overlay": "terminal_search"
+    }
+  ],
+  "do_not_cite": "replay_catalog/references/top-live.json"
+}
