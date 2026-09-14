@@ -15,6 +15,17 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
+2026-09-14 V5 生产候选卡已预注册为唯一当前 `PLAN_READY`：
+`CARD-AURAX-V5-CANDIDATE-SCREEN`，分支 `exp/win/aurax-v5-candidate`，基线
+`origin/main` `5347e04`。本卡先测试完整 Aurax v5 源包，不拆模块、不改根
+`main.py`、不上传。观察：v5 是 aurax7 reactive 线的新捕获后继，v4 已有线上导入效率，
+V41 是当前已记录的 OnlyFarms 最高线上隔离包；旧三考官面板对强同族候选饱和。
+假设：如果 v5 的资金化开局、care horizon、wheat reserve、输入保护和动物存活保护
+真有价值，完整包应先在加入 `production_0909` 的非饱和闭环面板上不劣于 v4/V41/production，
+并至少对每个同列 peer 有一个严格优势。train seeds `5200-5215`；validation
+`5216-5231`、holdout `5232-5247` 封存到对应门打开。预注册见
+`src/agent/experiments/prereg/aurax_v5_candidate_screen.json`。
+
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
 索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为
 `tape-shoprouter-first2shops144-plan648-13` 家族的 `repair` 后继，notebook SHA-256
@@ -135,6 +146,28 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 历史 `STRICTLY_BETTER` 仍按当时口径阅读。全量配对 `STRICTLY_BETTER` 用来**选最终包**；增量施工的门是「在针对的情境里改善，且不破坏其它已过的情境」。对已收敛磁带做边缘扰动不是加模块。开放环拼接动作序列（任意切点接上下游磁带）不是状态函数式模块组合。饱和考官（Tschinkel 12/12、同族 2700）没有分辨率，不能单独迭代。
 
 ## 4. 当前研究卡片
+
+### CARD-AURAX-V5-CANDIDATE-SCREEN
+
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；
+  **distance_to_upload**：`train_screen_first`；**状态**：`PLAN_READY`。
+- **Problem**：`POLICY-01`、`EVAL-01`。
+- **Observation**：Aurax v5 是 v4 的最新同源后继；v4 已被隔离上传验证导入效率，
+  V41 是当前已记录的本队最高线上隔离包。旧筛查面板对 v39/V41/v5 全胜饱和，
+  因此不能排序同族强候选。
+- **Assumption**：完整 v5 的资金化开局、care-credit horizon、grain reserve、
+  input protection 和 animal survival repair 可能修复现金、粮食、输入异常与动物损失问题；
+  若这些修补有实战价值，完整包会先在非饱和面板上表现出来。
+- **Solution**：用完整文件 agent 跑 `aurax_v5`、`v41`、`aurax_v4`、`production_0909`
+  对 `tschinkel`、`two_coins`、`herd_safe_2700`、`production_0909`。不做模块抠取。
+- **划分**：train `5200-5215` 双座位；validation `5216-5231`、holdout `5232-5247`
+  均在 train 决策前封存。
+- **门**：v5 需 0 non-DONE，且加入 production 考官后不为
+  `SATURATED_NO_RESOLUTION`；对每个 peer、每个考官 seed-cluster score 不劣，
+  并对每个 peer 至少存在一个严格优势，才进入 validation。否则 `STOP_AND_REPORT`。
+- **未授权**：上传、restore、改根包、改 `actions.json`、拆模块、读取 validation/holdout。
+- **证据入口**：预注册 `src/agent/experiments/prereg/aurax_v5_candidate_screen.json`；
+  结果将写入 `src/agent/experiments/results/aurax_v5_candidate_screen/`。
 
 ### CARD-OSS-V39-MODULE-COMPOSITION
 
@@ -285,11 +318,11 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 ## 5. 滚动目标与计划模式
 
-公开可执行父底盘上的本轮**模块级组合**已在 train screen 失败收口；
-当前没有 `PLAN_READY` 卡。下一步须重新进行 portfolio review，不能自动
-继续 opening、grain 或 service 邻域。V39/V41 均不因此进入 production 或上传。
-工厂 FOUNDATION + 败局 DIAGNOSTIC 的结果仍只作输入，不在旧分支续做。买 32 /
-留 5 与开局买麦邻域关闭。
+公开可执行父底盘上的 V39 模块级组合已在 train screen 失败收口；
+当前唯一 `PLAN_READY` 为 `CARD-AURAX-V5-CANDIDATE-SCREEN`，它从最新
+`origin/main` 测完整 Aurax v5 源包，不继承旧分支的模块抠取 lane。V39/V41 均不因此进入
+production；V41 已作为隔离包上传但未命名 incumbent，v5 尚未上传。工厂 FOUNDATION +
+败局 DIAGNOSTIC 的结果仍只作输入，不在旧分支续做。买 32 / 留 5 与开局买麦邻域关闭。
 两文件互打必须用 IsolatedFileAgent。seed 0 对 PASS 指纹等于 Tschinkel 或 King 的开源行
 不得拿来凑族外对照。
 
