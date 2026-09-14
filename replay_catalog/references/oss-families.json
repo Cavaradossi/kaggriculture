@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kind": "oss_family_fingerprint",
-  "captured_at": "2026-09-14T03:20:47.902772+00:00",
-  "source": "2026-09-09T07:17:36Z python tools/audit_open_source.py --local --source flexonafft/kaggriculture-farm-signal-engine --source aurax7/kaggriculture-reactive-router; static decode of writefile/actions.json (cells not executed). 2026-09-10T16:05:00Z append tape-shoprouter-first2shops144-plan648-13 from tests/fixtures/opponents/oss-shop-router-0909/actions.json canonical per-tape sha256 plus pulls_20260910T153000Z notebook bytes (cells not executed). 2026-09-10T17:30:00Z overlay reclass from static review of .research/notebook_review_20260911 (cells not executed): Guru economic; tetsutani terminal_search; named yarn-in-first-two pairs 15. 2026-09-14T03:16:36Z kaggle kernels list --competition kaggriculture --sort-by dateRun/hotness --page-size 50 --csv; kaggle kernels pull into .research/open_source/pulls_20260914T031636Z (cells not executed). Static reconstruct of Ahmed/aurax7/tetsutani base+patches yields the 13 0909 tapes. yhay81/shop-router-0913 b85+zlib payload is a new 29-tape / 64-world library with zero hash overlap.",
+  "captured_at": "2026-09-14T09:00:41.034614+00:00",
+  "source": "2026-09-09T07:17:36Z python tools/audit_open_source.py --local --source flexonafft/kaggriculture-farm-signal-engine --source aurax7/kaggriculture-reactive-router; static decode of writefile/actions.json (cells not executed). 2026-09-10T16:05:00Z append tape-shoprouter-first2shops144-plan648-13 from tests/fixtures/opponents/oss-shop-router-0909/actions.json canonical per-tape sha256 plus pulls_20260910T153000Z notebook bytes (cells not executed). 2026-09-10T17:30:00Z overlay reclass from static review of .research/notebook_review_20260911 (cells not executed): Guru economic; tetsutani terminal_search; named yarn-in-first-two pairs 15. 2026-09-14T03:16:36Z kaggle kernels list --competition kaggriculture --sort-by dateRun/hotness --page-size 50 --csv; kaggle kernels pull into .research/open_source/pulls_20260914T031636Z (cells not executed). Static reconstruct of Ahmed/aurax7/tetsutani base+patches yields the 13 0909 tapes. yhay81/shop-router-0913 b85+zlib payload is a new 29-tape / 64-world library with zero hash overlap. 2026-09-14T09:00:41.034614Z python tools/open_source_lineage_ingest.py --source arsgorynich/kaggriculture-v40-challenger --source nathanjacob/no-cow-left-behind-v40-autopsy-fix --source mansiaggarwal88/kaggriculture-can-specialists-beat-one-agent --source reyhanksatria/kaggriculture-dynamic-route-agent --source alperen5252525/kaggriculture-metacounter-r1-scored-agent --source premaananda108/rule-agent-ecobot-v7-arena-analytics --source guruprasaathas111/kaggriculture-master-engine-v3; cells not executed. arsgorynich seed-0 PASS digest matches the V39 member and is classified as a wrapper/behavior clone. 2026-09-14T11:42:56.822083+00:00 python tools/open_source_lineage_ingest.py --source aurax7/kaggriculture-shop-router-reactive-v5 --probe; cells not executed. Static comparison identifies v5 as a same-payload successor with opening, care-cost, wheat-reserve, input-protection and animal-survival overlays; no behavior-ranking claim.",
   "engine_pin": "kaggle-environments==1.32.7",
   "note": "family_id is an executable fingerprint, not an author or notebook title. Same tapes plus overlay stay one family. Overlay is not a live-policy identity and does not authorize splice or upload. Do not merge the 13-tape first-two-shops family into tape-shopforge-yarn144-egg648: they share opening, BUY_LAND, and one tape hash, but n_tapes and switch features differ.",
   "families": [
@@ -232,6 +232,15 @@
           "license_status": "UNVERIFIED; no production copying authorized"
         },
         {
+          "source": "aurax7/kaggriculture-shop-router-reactive-v5",
+          "notebook_sha256": "95766a037a346c3905d417f26c927636e53e007666903c461e0fd2675332ece1",
+          "main_sha256": "7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea",
+          "overlay": "repair",
+          "overlay_detail": "Same 13-tape payload family as v4/V41; changes funded opening to BUY 5 + 10 WHEAT and SELL 60, adds care-cost horizon logic, wheat reserve trimming, market input protection and animal-survival rescue. Static successor review only; no ranking or promotion claim.",
+          "captured_at": "2026-09-14T11:42:50.008657+00:00",
+          "license_status": "UNVERIFIED"
+        },
+        {
           "source": "guruprasaathas111/kaggriculture-master-engine-v53e01d74d8f",
           "notebook_sha256": "0a81deda86ba2a191f985090a6fe2c586c74012bd83b74ac0c54fff43f717d26",
           "main_sha256": "ec8851db556ae9f406af3a9a7aec49f380c0cedbcbc245ad6ab2bed84363197e",
@@ -257,6 +266,17 @@
           "overlay_detail": "Near-clone of Ahmed v39 (314095 vs 314097 bytes).",
           "captured_at": "2026-09-14T03:20:47.902772+00:00",
           "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "arsgorynich/kaggriculture-v40-challenger",
+          "notebook_sha256": "32f90d8d652ae524e716df64c2bcbb8bb669e4aa5ecd2a90a5e3297b3344c8df",
+          "main_sha256": "46b958c244520449d69adc9c98e888f6e7b4a4fe6dc8d4f35448445bdd07b5f5",
+          "overlay": "packaging",
+          "overlay_detail": "Source bytes differ from V39; seed-0 PASS digest matches only that probe. Temporarily held from new experiments, not proven behaviorally equivalent or permanently excluded.",
+          "captured_at": "2026-09-14T09:00:14.831216+00:00",
+          "license_status": "UNVERIFIED",
+          "reviewed_at": "2026-09-14T11:13:40.512071+00:00",
+          "review_evidence": "src/agent/experiments/results/oss_v41_composition/closeout_audit.json"
         }
       ],
       "note": "Production 0909 chassis. Whole-file actions.json hashes may differ by serialization (978925b8 vs 17d503f2) while json.loads equality holds. Same tapes are not the same live policy: overlays include repair, economic, terminal_search, livestock, packaging, clone. SHOP_PLANS names 15 yarn-in-first-two ordered pairs; the other 49 share plan 0. leoprovorov Seven-Turn plus adaptive_lead_two and crop_guard is the same routing story but not a member until its written actions.json is hashed. destbreso x-ray independently defines a WORLD as the ordered first two shops at steps 72 and 144 (64 worlds). Do not copy overlays into production from this row. 2026-09-14: Ahmed v39/v41 and aurax7 reactive-v4 reconstruct the same 13 tapes (delta encoding). V41 adds funded-opening modules; Guru v53 / Renji best-agent are v39 byte clones. Same-slug reyhanksatria/kaggriculture-dynamic-route-agent re-pulled 2026-09-14 is a V41-header clone (notebook 461a60ba…), not the 2026-09-10 repair member e979309f…; keep both captures, do not merge identities."

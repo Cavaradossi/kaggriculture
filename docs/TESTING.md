@@ -75,6 +75,12 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 
 配对门禁（2026-09-10 起）：`seed_cluster_summary` 对每一局先比现金，同一 seed 取逐局 1/0.5/0 的均值；Wilson n = seed 数。`margin_sum` 不决定 `paired_score`。历史 `STRICTLY_BETTER` JSON 仍按当时口径阅读，本修复不授权否定旧实验。King 家族变体的上传前门是 `tools/out_of_family_panel.py`：候选与生产对照各打同一套族外货架行，再按 seed 比较配对得分。该工具的配对平局表示「候选与对照在该 seed 上对对手的得分相同」，不是两局现金打平。无 margin 阈值。生产 King 对货架摸底用 `tools/king_shelf_arena.py`：绝对 W/D/L，不跟另一份 King 配对，不授权上传。隔离采用 0909 用 `tools/oss_0909_isolated_adopt.py`：直接 H2H 加 Tschinkel 非 WORSE 与 aurax7 STRICTLY_BETTER；train/validation/holdout 均已过门后，默认 package 为根 `main.py` + `actions.json` + `LICENSE.txt`。
 
+公开候选筛查另有分辨力门：若一个候选对面板中的每个考官均无负局
+（等价于该对手的 `losses == 0`、`paired_score == 1.0` 或 `ci_low == 1.0`），
+该候选标为 `SATURATED_NO_RESOLUTION`。只要面板中出现此状态，工具保留原始
+逐局摘要但清空 `ranking`，不得从该面板输出接受或晋级结论。契约测试见
+`tests/t0_contract/test_public_candidate_screen.py`。
+
 ## 2. 记录格式与状态
 
 每个测试记录：`id / layer / source_hash / seed / initial_state / actions / oracle / observed / status / regression_file`。

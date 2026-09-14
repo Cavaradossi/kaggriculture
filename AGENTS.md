@@ -88,6 +88,9 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 6. When a capability becomes verified, rebuild dependent ledger rows before allowing production consumption.
 7. Online code must not read credentials, access the network, write files, or depend on dev-only environment variables.
 8. Opponent estimates and learned values remain observation/experiment inputs until a preregistered closed-loop gate promotes a consumer.
+9. A public candidate screen with no losing observation against every opponent is
+   `SATURATED_NO_RESOLUTION`: retain raw summaries for diagnosis, but do not rank
+   candidates or emit an acceptance/promotion conclusion from that panel.
 
 ## Change and experiment discipline
 

@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "kind": "oss_notebook_capture_index",
+  "captured_at": "2026-09-14T09:00:41.034614+00:00",
+  "source": "python tools/open_source_lineage_ingest.py --source arsgorynich/kaggriculture-v40-challenger --source nathanjacob/no-cow-left-behind-v40-autopsy-fix --source mansiaggarwal88/kaggriculture-can-specialists-beat-one-agent --source reyhanksatria/kaggriculture-dynamic-route-agent --source alperen5252525/kaggriculture-metacounter-r1-scored-agent --source premaananda108/rule-agent-ecobot-v7-arena-analytics --source guruprasaathas111/kaggriculture-master-engine-v3",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "note": "Notebook cells were not executed. Hash/digest equivalence only removes wrappers from the experimental candidate set; it is not a ranking or promotion gate.",
+  "captures": [
+    {
+      "kernel_id": "arsgorynich/kaggriculture-v40-challenger",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-14T09:00:14.831216+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull arsgorynich/kaggriculture-v40-challenger -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\arsgorynich__kaggriculture-v40-challenger -m",
+      "source_url": "https://www.kaggle.com/code/arsgorynich/kaggriculture-v40-challenger",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\arsgorynich__kaggriculture-v40-challenger\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "arsgorynich/kaggriculture-v40-challenger",
+        "id_no": 134279236,
+        "title": "Kaggriculture V40 Challenger",
+        "code_file": "kaggriculture-v40-challenger.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "32f90d8d652ae524e716df64c2bcbb8bb669e4aa5ecd2a90a5e3297b3344c8df",
+      "decoded_main_sha256": "46b958c244520449d69adc9c98e888f6e7b4a4fe6dc8d4f35448445bdd07b5f5",
+      "extract_path": ".research/open_source/extracted_agents/arsgorynich__kaggriculture-v40-challenger/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260914_late/arsgorynich__kaggriculture-v40-challenger/kaggriculture-v40-challenger.ipynb",
+          "sha256": "32f90d8d652ae524e716df64c2bcbb8bb669e4aa5ecd2a90a5e3297b3344c8df",
+          "bytes": 315127
+        },
+        {
+          "path": ".research/open_source/pulls_20260914_late/arsgorynich__kaggriculture-v40-challenger/kernel-metadata.json",
+          "sha256": "3cb2cecd30181cc389329638e2f92bb3ee0acebbc0428aced63040b30cf62cfa",
+          "bytes": 632
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/arsgorynich__kaggriculture-v40-challenger/main.py",
+          "sha256": "46b958c244520449d69adc9c98e888f6e7b4a4fe6dc8d4f35448445bdd07b5f5",
+          "bytes": 288434,
+          "extract_kind": "writefile"
+        }
+      ],
+      "identity_probe": {
+        "seed": 0,
+        "status": "DONE",
+        "error": null,
+        "digest": "7bf2fcf26c086511a447e01b5a3c7899a0d442fac5304ac98febe99b2807dc38",
+        "steps": 720,
+        "reward": 204784.0
+      },
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "nathanjacob/no-cow-left-behind-v40-autopsy-fix",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-14T09:00:21.721980+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull nathanjacob/no-cow-left-behind-v40-autopsy-fix -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\nathanjacob__no-cow-left-behind-v40-autopsy-fix -m",
+      "source_url": "https://www.kaggle.com/code/nathanjacob/no-cow-left-behind-v40-autopsy-fix",
+      "status": "no_agent_extracted",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\nathanjacob__no-cow-left-behind-v40-autopsy-fix\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "nathanjacob/no-cow-left-behind-v40-autopsy-fix",
+        "id_no": 134272107,
+        "title": "No Cow Left Behind: v40 Autopsy + Fix",
+        "code_file": "no-cow-left-behind-v40-autopsy-fix.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [],
+        "dataset_sources": [
+          ""
+        ],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "702941cc99c28d2f5b05bd11bd2a7ced9dbd6ac4312ca238ab5947e142d03236",
+      "decoded_main_sha256": null,
+      "extract_path": null,
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260914_late/nathanjacob__no-cow-left-behind-v40-autopsy-fix/kernel-metadata.json",
+          "sha256": "e572257fc1c1c65ce983a116ca6d086749d11e62e2bad5fd397c21d81e06f749",
+          "bytes": 665
+        },
+        {
+          "path": ".research/open_source/pulls_20260914_late/nathanjacob__no-cow-left-behind-v40-autopsy-fix/no-cow-left-behind-v40-autopsy-fix.ipynb",
+          "sha256": "702941cc99c28d2f5b05bd11bd2a7ced9dbd6ac4312ca238ab5947e142d03236",
+          "bytes": 10971
+        }
+      ],
+      "extracted_files": [],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "mansiaggarwal88/kaggriculture-can-specialists-beat-one-agent",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-14T09:00:24.557074+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull mansiaggarwal88/kaggriculture-can-specialists-beat-one-agent -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\mansiaggarwal88__kaggriculture-can-specialists-beat-one-agent -m",
+      "source_url": "https://www.kaggle.com/code/mansiaggarwal88/kaggriculture-can-specialists-beat-one-agent",
+      "status": "no_agent_extracted",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\mansiaggarwal88__kaggriculture-can-specialists-beat-one-agent\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "mansiaggarwal88/kaggriculture-can-specialists-beat-one-agent",
+        "id_no": 132799835,
+        "title": "🚜 Kaggriculture: Can Specialists Beat One Agent?",
+        "code_file": "kaggriculture-can-specialists-beat-one-agent.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [
+          "python"
+        ],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "f0d29143644dc2e0b7750a6bdafeab980e693be427be211cc54bdfdcd0029153",
+      "decoded_main_sha256": null,
+      "extract_path": null,
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260914_late/mansiaggarwal88__kaggriculture-can-specialists-beat-one-agent/kaggriculture-can-specialists-beat-one-agent.ipynb",
+          "sha256": "f0d29143644dc2e0b7750a6bdafeab980e693be427be211cc54bdfdcd0029153",
+          "bytes": 29397
+        },
+        {
+          "path": ".research/open_source/pulls_20260914_late/mansiaggarwal88__kaggriculture-can-specialists-beat-one-agent/kernel-metadata.json",
+          "sha256": "87ef90caaee9d2fd8b85ad149ddf0ed0a7c226d0cb832fe59ca48c95f161e0ee",
+          "bytes": 716
+        }
+      ],
+      "extracted_files": [],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "reyhanksatria/kaggriculture-dynamic-route-agent",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-14T09:00:27.981039+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull reyhanksatria/kaggriculture-dynamic-route-agent -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\reyhanksatria__kaggriculture-dynamic-route-agent -m",
+      "source_url": "https://www.kaggle.com/code/reyhanksatria/kaggriculture-dynamic-route-agent",
+      "status": "no_agent_extracted",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\reyhanksatria__kaggriculture-dynamic-route-agent\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "reyhanksatria/kaggriculture-dynamic-route-agent",
+        "id_no": 133115940,
+        "title": "Kaggriculture: Dynamic Route Agent",
+        "code_file": "kaggriculture-dynamic-route-agent.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "461a60ba6da5d4dcfc32146b5942e72fe4d002eeea4287bd07e5a6a6a3cb665d",
+      "decoded_main_sha256": null,
+      "extract_path": null,
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260914_late/reyhanksatria__kaggriculture-dynamic-route-agent/kaggriculture-dynamic-route-agent.ipynb",
+          "sha256": "461a60ba6da5d4dcfc32146b5942e72fe4d002eeea4287bd07e5a6a6a3cb665d",
+          "bytes": 197438
+        },
+        {
+          "path": ".research/open_source/pulls_20260914_late/reyhanksatria__kaggriculture-dynamic-route-agent/kernel-metadata.json",
+          "sha256": "be4d6037f26b744e1626f9ccf07b7d4a22f91fd86e4420673e78f82e21f06db3",
+          "bytes": 649
+        }
+      ],
+      "extracted_files": [],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "alperen5252525/kaggriculture-metacounter-r1-scored-agent",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-14T09:00:31.951828+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull alperen5252525/kaggriculture-metacounter-r1-scored-agent -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\alperen5252525__kaggriculture-metacounter-r1-scored-agent -m",
+      "source_url": "https://www.kaggle.com/code/alperen5252525/kaggriculture-metacounter-r1-scored-agent",
+      "status": "no_single_notebook",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\alperen5252525__kaggriculture-metacounter-r1-scored-agent\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "alperen5252525/kaggriculture-metacounter-r1-scored-agent",
+        "id_no": 134246361,
+        "title": "Kaggriculture MetaCounter R1 — Scored Agent",
+        "code_file": "kaggriculture-metacounter-r1-scored-agent.py",
+        "language": "python",
+        "kernel_type": "script",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": null,
+      "decoded_main_sha256": null,
+      "extract_path": null,
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260914_late/alperen5252525__kaggriculture-metacounter-r1-scored-agent/kaggriculture-metacounter-r1-scored-agent.py",
+          "sha256": "85c8b53208a311e9101cf27ce02918e90b925e5b108d572a306d3b08a83dbdc3",
+          "bytes": 289319
+        },
+        {
+          "path": ".research/open_source/pulls_20260914_late/alperen5252525__kaggriculture-metacounter-r1-scored-agent/kernel-metadata.json",
+          "sha256": "a05878ce8f76f6baf7fc4f8375923942478192244a1d56b7be411773ab02ca2c",
+          "bytes": 676
+        }
+      ],
+      "extracted_files": [],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "premaananda108/rule-agent-ecobot-v7-arena-analytics",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-14T09:00:35.154227+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull premaananda108/rule-agent-ecobot-v7-arena-analytics -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\premaananda108__rule-agent-ecobot-v7-arena-analytics -m",
+      "source_url": "https://www.kaggle.com/code/premaananda108/rule-agent-ecobot-v7-arena-analytics",
+      "status": "no_agent_extracted",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\premaananda108__rule-agent-ecobot-v7-arena-analytics\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "premaananda108/rule-agent-ecobot-v7-arena-analytics",
+        "id_no": 131369359,
+        "title": "Rule Agent (EcoBot v7) + Arena + Analytics",
+        "code_file": "rule-agent-ecobot-v7-arena-analytics.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [
+          "premaananda108/kaggricult-eco7lite"
+        ],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "aac68c4f44e6615f9bf0543c06787da544fa659f258f6b5bdf232c521fa76d25",
+      "decoded_main_sha256": null,
+      "extract_path": null,
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260914_late/premaananda108__rule-agent-ecobot-v7-arena-analytics/kernel-metadata.json",
+          "sha256": "9743660de49f17787e6988d91f90c26054da8b74da4e1932694141929f3b1d7d",
+          "bytes": 710
+        },
+        {
+          "path": ".research/open_source/pulls_20260914_late/premaananda108__rule-agent-ecobot-v7-arena-analytics/rule-agent-ecobot-v7-arena-analytics.ipynb",
+          "sha256": "aac68c4f44e6615f9bf0543c06787da544fa659f258f6b5bdf232c521fa76d25",
+          "bytes": 10525
+        }
+      ],
+      "extracted_files": [],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "guruprasaathas111/kaggriculture-master-engine-v3",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-14T09:00:37.872223+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull guruprasaathas111/kaggriculture-master-engine-v3 -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\guruprasaathas111__kaggriculture-master-engine-v3 -m",
+      "source_url": "https://www.kaggle.com/code/guruprasaathas111/kaggriculture-master-engine-v3",
+      "status": "no_agent_extracted",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_late\\guruprasaathas111__kaggriculture-master-engine-v3\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "guruprasaathas111/kaggriculture-master-engine-v3",
+        "id_no": 133017305,
+        "title": "Kaggriculture Master Engine V3",
+        "code_file": "kaggriculture-master-engine-v3.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "8b91b0b2b4d1f9579252c4b220ee93fa5a6d067a25a78c9bc20f317d781cfe9e",
+      "decoded_main_sha256": null,
+      "extract_path": null,
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260914_late/guruprasaathas111__kaggriculture-master-engine-v3/kaggriculture-master-engine-v3.ipynb",
+          "sha256": "8b91b0b2b4d1f9579252c4b220ee93fa5a6d067a25a78c9bc20f317d781cfe9e",
+          "bytes": 212427
+        },
+        {
+          "path": ".research/open_source/pulls_20260914_late/guruprasaathas111__kaggriculture-master-engine-v3/kernel-metadata.json",
+          "sha256": "f001be657cfa155e4009d01fcbb16002801236443e4484b3268689e2cc622b22",
+          "bytes": 643
+        }
+      ],
+      "extracted_files": [],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    }
+  ],
+  "dedup": {
+    "main_sha256": {},
+    "g0_pass_digest": {}
+  }
+}

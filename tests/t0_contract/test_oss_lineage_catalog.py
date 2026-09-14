@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FAMILIES = ROOT / "replay_catalog" / "references" / "oss-families.json"
 CENSUS = ROOT / "replay_catalog" / "references" / "top-tape-census-2026-09-08.json"
 CAPTURES = ROOT / "replay_catalog" / "references" / "oss-captures-2026-09-14.json"
+V5_CAPTURES = ROOT / "replay_catalog" / "references" / "oss-captures-2026-09-14-v5.json"
 PROBE = ROOT / "replay_catalog" / "references" / "oss-ingest-probe-2026-09-14.json"
 
 
@@ -48,6 +49,7 @@ def test_oss_families_has_shoprouter_13_distinct_from_shopforge():
     assert members["prvsiyan/kaggriculture-frontier-the-soil-remembers-rain"] == "livestock"
     assert members["ahmedberatozer/kaggriculture-v41-review-candidate"] == "repair"
     assert members["aurax7/kaggriculture-shop-router-reactive-v4"] == "repair"
+    assert members["aurax7/kaggriculture-shop-router-reactive-v5"] == "repair"
     assert members["guruprasaathas111/kaggriculture-master-engine-v53e01d74d8f"] == "clone"
     assert shopforge["n_tapes"] == 4
     shared = "291af96e4f62a5dee66bab2d74b6f2fbeebc918faf77cc36ec7bf9e59e42b919"
@@ -98,3 +100,16 @@ def test_oss_20260914_captures_and_probe_carry_provenance():
     assert v41["family_id"] == "tape-shoprouter-first2shops144-plan648-13"
     assert probe["vs_pass_seed0"]["ahmed_v41"]["status"] == "DONE"
     assert all(game["winner"] == "v41" for game in probe["h2h_seed0_both_seats"] if "v41" in (game["a"], game["b"]) and game["a"] == "v41")
+
+
+def test_oss_20260914_v5_capture_carries_provenance_and_identity_probe():
+    captures = assert_external_evidence(_load(V5_CAPTURES), V5_CAPTURES)
+    assert captures["kind"] == "oss_notebook_capture_index"
+    row = captures["captures"][0]
+    assert row["kernel_id"] == "aurax7/kaggriculture-shop-router-reactive-v5"
+    assert row["notebook_sha256"] == "95766a037a346c3905d417f26c927636e53e007666903c461e0fd2675332ece1"
+    assert row["decoded_main_sha256"] == "7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea"
+    assert row["identity_probe"]["status"] == "DONE"
+    assert row["identity_probe"]["reward"] == 204781.0
+    assert row["family_id"] == "tape-shoprouter-first2shops144-plan648-13"
+    assert row["lineage_status"] == "DEDUP_CONFIRMED_BY_OSS_FAMILIES"

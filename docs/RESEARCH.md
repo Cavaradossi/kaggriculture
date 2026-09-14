@@ -15,6 +15,56 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
+2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
+索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为
+`tape-shoprouter-first2shops144-plan648-13` 家族的 `repair` 后继，notebook SHA-256
+`95766a...2ece1`，提取 `main.py` SHA-256 `7c821b...1e3ea`，engine pin
+`kaggle-environments==1.32.7`，seed-0 PASS 探针 `DONE` / `204781.0`。相对 v4
+的静态差异包括资金化开局、care horizon、wheat reserve、输入保护和动物存活保护；
+这些是代码血缘事实，不是强度排序或晋级证据。Ahmed 当前列表没有 v42+；最新仍为
+v41（列表观测时间 **2026-09-14**，命令输出受 Windows 编码修复后确认）。v5
+尚未进入实验卡、production 或线上提交。
+
+2026-09-14 评估仪器修复：`tools/public_candidate_screen.py` 现对“对每个考官均无负局”的
+候选标记 `SATURATED_NO_RESOLUTION`，并在该面板存在饱和候选时清空 `ranking`；原始逐局、
+逐考官摘要仍保留。该变更只修复可分辨性契约，不改变 production、latest-two、策略代码或
+任何线上提交。契约测试 `tests/t0_contract/test_public_candidate_screen.py` 5 项通过；
+当前仍没有 `PLAN_READY` 卡，也未因此启动新实验。
+
+2026-09-14 收口审计更正：当前 **STOP_AND_REPORT，没有 PLAN_READY**。
+V41 整包筛查与 V39 模块移植是两个历史阶段/卡号，不将它们改名合并或补造预注册。
+`closeout_audit.json` 已逐项重算 240 局，唯一键、源码清单哈希及汇总均吻合。
+但是原 B 组缺少声称装入的 `_r124`；开局替换范围过宽，B/E 重复插入了父包
+已有 wrapper（顶层 agent 定义 A=22、B=44、E=47）。因此 B/E 的
+`18W/0D/30L` 只说明错误装配物退化，**不能否定正确的 funded opening**。
+C/D 与 A 的 48 局终局奖励和胜负相同，未采动作轨迹、触发率和被吞合同错误，
+不能声称行为等价、未触发或机制无效；DONE/0 crash 不等于 0 illegal。
+
+原 `DECIDED_REJECT_TRAIN_SCREEN` 只保留在 `status_history`；当前登记状态改为
+`INVALIDATED_INVALID_ASSEMBLY_AND_INCOMPLETE_MEASUREMENT`，机制结论为
+`INCONCLUSIVE_INVALID_ASSEMBLY_AND_INCOMPLETE_MEASUREMENT`。
+144 局 V41 整包筛查中 V39/V41/aurax_v5 均扫过三个考官，但完整面板缺少原注册
+的 production control，不能宣称通过其严格改善门；现金排序只是描述性筛选。
+V39 模块卡仅找到可变 Markdown 规格，没有独立、可核验时序的 prereg JSON，
+登记 `UNREGISTERED_POSTHOC` 的证据边界，不补写伪预注册。
+详见 `src/agent/experiments/results/oss_v41_composition/closeout_audit.json`；
+历史细节见 `EXPERIMENT_HISTORY.md` 对应收口条目。
+
+装配器已修正边界和 B 缺层，并拒绝覆盖已有产物；本次仅做合成/静态工程验证，
+没有生成新对局结果。原 240 局、原生成物/清单保留，已见 train
+`5000–5007`、`5100–5107` 禁止作为新验证样本，validation/holdout 保持未读。
+新 OSS ingest 刷新使用独立捕获目录，失败或未提取时不得执行旧缓存 agent。
+7 份晚批 capture 的已列文件全部通过哈希审计。arsgorynich 仅在 seed-0 PASS
+探针中未被区分，继续暂缓实验；不据单探针建立全行为等价 DAG 边或永久排除。
+
+CLI `captured_at` **2026-09-14T11:08:53.897647+00:00**（北京 19:08:53）：
+V41 `56227059` **2681.3**、`56207479` **2494.7**，均 COMPLETE，仍为 latest-two。
+此前 **2026-09-14T10:10:23Z** 的 2187.8 / 2487.8 是较早观测，已被新快照覆盖；
+分数变化不能单独归因为 Bradley–Terry，也不构成收敛或晋级结论。
+上传台账、包哈希及两槽索引已补记，见 `SUBMISSIONS.md` 和
+`replay_catalog/references/onlyfarms-submission-closeout-2026-09-14.json`。
+本次没有上传/轮换/生产修改，没有指定命名 incumbent。
+
 2026-09-14 开源复扫（`captured_at` **2026-09-14T03:16:36Z** list / **03:20:47Z** pull）：生产 git 根仍是 shop-router-0909。CLI submissions `--csv`（`captured_at` **2026-09-14T03:19:52Z**）latest-two 为隔离包 `56207479` aurax7 reactive-v4 **2534.1** 与 `56207467` Ahmed v40 **1814.8**（均 COMPLETE；满 2h 已过；相对 00:12Z 的 2559.5 / 1770.0 仍在动，不轮换）。v40 公开 notebook 本拍 `403 Forbidden`，不在 `kernels list --user ahmedberatozer`；线上隔离包是仅存副本。公开新核里**最强可执行层**是 `ahmedberatozer/kaggriculture-v41-review-candidate`：13 盘 0909 家族 + v39 修补 + 资金化原子开局模块（`_r124/_r127/_r128`，改编自 Rayk）。同拍 IsolatedFileAgent seed 0 vs PASS：V41 **204781**、v39 **204784**、aurax7 v4 **204431**、生产 0909 **195736**、`yhay81/shop-router-0913` **162963**。seed 0 双座位草图 V41 两座位胜过 v4 与 0913；这是 `UNREGISTERED_POSTHOC`，不是 STRICTLY_BETTER，也不是作者自称的 128/128。0913 是新家族（29 盘 / 64 世界，与 0909 的 13 盘零哈希重叠），但是薄查表、无修补，本草图弱于 V41。Guru v53 与 Renji best-agent 的 `main.py` 与 v39 逐字节相同，不是新家族。热度榜第一的 `kaggriculture_utils_v1` 是评测本，不是对手。license 仍 UNVERIFIED；不改根包、不上传、不自动 restore。没有 `PLAN_READY` 卡。
 
 操作者诊断（累积失败，不是新搜盘卡）：① 全量 `STRICTLY_BETTER` 适合选最终包，不适合增量施工；公开作者用「针对情境改善 + 不破坏其它」叠层（Ahmed v25→v41）。我们约 20 张卡全量拒绝、从对照重开，零累积层。② 对已收敛 13 盘做边缘扰动的期望收益≈0；公开进展是加状态函数式模块（市场模型 / 终局规划 / 探针 / 开局资金），不是旋钮。③ 考官只有饱和的 Tschinkel 或同族 2700，好想法和坏想法看起来一样。禁止序列拼接仍然成立；模块级添加（读状态、返回调整）才是公开生态的组合方式，header 互相 attribution。本诊断不自动开下一张 `FOUNDATION`/`DIAGNOSTIC`。
@@ -85,6 +135,27 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 历史 `STRICTLY_BETTER` 仍按当时口径阅读。全量配对 `STRICTLY_BETTER` 用来**选最终包**；增量施工的门是「在针对的情境里改善，且不破坏其它已过的情境」。对已收敛磁带做边缘扰动不是加模块。开放环拼接动作序列（任意切点接上下游磁带）不是状态函数式模块组合。饱和考官（Tschinkel 12/12、同族 2700）没有分辨率，不能单独迭代。
 
 ## 4. 当前研究卡片
+
+### CARD-OSS-V39-MODULE-COMPOSITION
+
+- **class**：原登记 `PRODUCTION_CANDIDATE`；**submission_capable**：当前 `no`；
+  **distance_to_upload**：`none`；**状态**：已停止，`STOP_AND_REPORT`。
+- **Problem**：`POLICY-01`、`EVAL-01`。历史原结论 `DECIDED_REJECT_TRAIN_SCREEN`
+  仅保留在 `status_history`；当前状态为
+  `INVALIDATED_INVALID_ASSEMBLY_AND_INCOMPLETE_MEASUREMENT`，不能据此关闭原版模块机制。
+- **身份**：前阶段 `CARD-OSS-V41-COMPOSITION` 是完整来源筛查；本阶段是 V39
+  上的模块移植。两卡曾在同一分支执行，作为历史执行偏移记录，不再沿此分支开卡。
+  找不到本阶段独立且事前可核验的注册文件，标为 `UNREGISTERED_POSTHOC`；不补写。
+- **实际候选**：A 为 V39；B 是开局改动 + 重复父层且漏掉 `_r124`；C 是 `_r127`；
+  D 是 `_r127+_r128`（依赖组合，非纯 `_r128`）；E 含三层但混入重复父层。
+- **证据**：`src/agent/experiments/results/oss_v41_composition/`
+  下 `module_composition_decision.json`、`v39_module_train_summary.json`、
+  `v39_module_train_screen.jsonl`、`module_manifest.json`、`closeout_audit.json`。
+- **边界**：240 局数值有效，B/E 的模块归因无效；C/D 仅终局结果相同。
+  validation `5108–5115`、holdout `5116–5123` 均未读，无上传授权。
+- **下一优先级**：先在合成状态和 seed-0 工程探针上核验装入层、动作差异和合同错误
+  计数，再决定是否另从最新 origin/main 注册一次有界复测。当前只完成静态修复，
+  不立即重跑 240 局，不扩组合空间，不因饱和考官宣称最强底盘。
 
 ### CARD-OPPONENT-SHELF
 
@@ -214,7 +285,11 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 ## 5. 滚动目标与计划模式
 
-研究主方向仍是自研离线动作表。当前 **没有** `PLAN_READY` 卡。工厂 FOUNDATION + 本 DIAGNOSTIC 已连续两张非生产卡。下一张搜盘卡必须是带 EVAL-01 的 `PRODUCTION_CANDIDATE`（考官仍是 Tschinkel + 商店磁带族），或再次明确组合审批。番茄对照只是下一问，不自动 `PLAN_READY`。买 32 / 留 5 与开局买麦邻域关闭。
+公开可执行父底盘上的本轮**模块级组合**已在 train screen 失败收口；
+当前没有 `PLAN_READY` 卡。下一步须重新进行 portfolio review，不能自动
+继续 opening、grain 或 service 邻域。V39/V41 均不因此进入 production 或上传。
+工厂 FOUNDATION + 败局 DIAGNOSTIC 的结果仍只作输入，不在旧分支续做。买 32 /
+留 5 与开局买麦邻域关闭。
 两文件互打必须用 IsolatedFileAgent。seed 0 对 PASS 指纹等于 Tschinkel 或 King 的开源行
 不得拿来凑族外对照。
 

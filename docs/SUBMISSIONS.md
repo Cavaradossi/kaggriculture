@@ -6,6 +6,7 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
+| 2026-09-14 | `56227059` | `ART-AHMED-V41-ISOLATED` | challenger | `sub/2026-09-14-ahmed-v41-isolated-56227059`（补记证据标签；非可重建源码标签）；本地 `dist/sub-v41-isolated.tar.gz` | 隔离 Ahmed V41；tar SHA-256 `309f2908…c8185`，canonical v3 `1c7be08c…370aa`，成员 main.py SHA-256 `8951ff93…10f3`；与本地来源逐字节相同 | 上传 `2026-09-14T08:56:33.793000Z`；CLI **2026-09-14T11:08:53.897647+00:00**：COMPLETE，公开分 **2681.3**；同刻 `56207479` **2494.7**，两者 latest-two。未判断收敛 | `PARTIAL_REVIEW`；未重建发布门；许可审查按操作者要求跳过 |
 | 2026-09-13 | `56207479` | `ART-AURAX7-REACTIVE-V4-ISOLATED` | challenger | `sub/2026-09-13-aurax7-reactive-v4-isolated-56207479`（指向 `a59bf7a`）；本机保留 `dist/sub-aurax7v4-isolated.tar.gz`，canonical v3 `070a9bd9…` | 隔离 `aurax7/kaggriculture-shop-router-reactive-v4`；license UNVERIFIED；不是 git 根生产 | 上传 `2026-09-13 13:03:33.923000` UTC。CLI `captured_at` **2026-09-14T03:19:52Z** publicScore **2534.1** COMPLETE（00:12Z 曾为 2559.5）。满 2h 已过。latest-two `{56207479, 56207467}`。分数仍可动，不轮换。catalog snapshot **2026-09-14T03:40:34Z**：本地 135 局（1 自对弈）公开 **74W/7D/53L** | `PARTIAL_REVIEW` / license UNVERIFIED / 本地 catalog |
 | 2026-09-13 | `56207467` | `ART-AHMED-V40-ISOLATED` | challenger | `sub/2026-09-13-ahmed-v40-isolated-56207467`（指向 `a59bf7a`）；本机保留 `dist/sub-v40-isolated.tar.gz`，canonical v3 `7d3dd3fa…` | 隔离 `ahmedberatozer/kaggriculture-v40`；license UNVERIFIED；不是 git 根生产；公开 notebook 2026-09-14 pull `403` | 上传 `2026-09-13 13:03:07.310000` UTC。CLI `captured_at` **2026-09-14T03:19:52Z** publicScore **1814.8** COMPLETE（00:12Z 曾为 1770.0）。满 2h 已过。与 `56207479` 同为 latest-two。操作者预测最终会靠近 aurax7，**不是**已测收敛。catalog snapshot **2026-09-14T03:44:59Z**：API 窗口 93 局里最近 32 局 **29W/1D/2L**（`local_raw_only`） | `PARTIAL_REVIEW` / license UNVERIFIED / 局部 catalog |
 | 2026-09-13 | `56205001` | `ART-TOP1-CAP2` | incumbent restore（事故） | `sub/2026-09-13-top1-cap2-56205001`；源 `6ad08fe` | 与 `55475353` 同一 Hungarian lineage；canonical v3 `a6bc4d8b…`；包 SHA-256 `D4583D42DCDEB77C47B80A84AD709E1F721E36C86950F8C3C7A5FCC294E5312F` | 上传 `2026-09-13 10:32:12.077000` UTC。CLI `captured_at` **2026-09-14T00:12:36Z** publicScore **696.3**（已挤出 latest-two）。不是现行 restore 资格。 | `RESTORE_ONLY` / `RETIRED_LEGACY` |
@@ -69,6 +70,15 @@ Artifact ID / submission IDs / source commit
 策略相同但重新打包的 restore 共用 Artifact ID，并在上传台账保留各自 gzip hash。只有归档字节相同才标 `exact resubmit`。
 
 ## 3. Artifact 复盘
+
+### ART-AHMED-V41-ISOLATED
+
+- **Submissions/source**：`56227059`，上传于 `2026-09-14T08:56:33.793000Z`；完整上游 V41 隔离包，非根 production，非本轮模块移植候选。
+- **身份**：本地 tar 仅包含 `main.py`，其 SHA-256 与本地 V41 提取物一致；CLI description 记录的源码/包哈希前缀均吻合。完整哈希与同刻 latest-two 见 `replay_catalog/references/onlyfarms-submission-closeout-2026-09-14.json`。没有下载服务器端归档，不能将前缀核对写成服务器全字节核验。
+- **本地证据**：来源整包的旧 train screen 与后续 V39 移植消融分开；后者的装配缺陷不适用于这个完整来源包，也不能替它补造发布门禁。
+- **线上证据**：CLI `captured_at` **2026-09-14T11:08:53.897647+00:00**：V41 **2681.3**、`56207479` **2494.7**，均 COMPLETE；只更新事实台账，不据此晋级、回退或判断收敛。
+- **结论**：`PARTIAL_REVIEW`。补记标签标识证据提交，源码仍在 gitignored 路径，签出标签不能独立重建上传包。没有命名 incumbent；恢复通道保持关闭。许可证审查按操作者明确要求跳过，来源与归因保留。
+
 
 ### ART-OSS-HERD-SAFE-2700 / ART-OSS-TWO-COINS-ISOLATED
 

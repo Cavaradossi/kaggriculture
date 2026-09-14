@@ -221,12 +221,16 @@ G0 与 Tschinkel 相同的行不得当独立族外对照。
 #### 2026-09-14 公开核复扫（追加，不覆盖上文）
 
 拉取命令与 notebook 哈希见 `replay_catalog/references/oss-captures-2026-09-14.json`（`captured_at` **2026-09-14T03:20:47Z**）。未执行 notebook 单元。页面热度不是实力。
+Aurax v5 的独立捕获、哈希与 family 去重记录见
+`replay_catalog/references/oss-captures-2026-09-14-v5.json`
+（`captured_at` **2026-09-14T11:42:56.822083+00:00**）；同样未执行 notebook 单元。
 
 | 来源 | 静态结论 | 家族 |
 |---|---|---|
 | `ahmedberatozer/kaggriculture-v41-review-candidate` | v39 底盘 + Rayk 资金化原子开局（`_r124/_r127/_r128`）。13 盘与 0909 逐条哈希相同。作者文称对 v39/v40 各 128/128，精英回放门失败；本仓 seed 0 双座位草图 V41 胜过 aurax7 v4 与 0913，`UNREGISTERED_POSTHOC` | `tape-shoprouter-first2shops144-plan648-13` `repair` |
 | `ahmedberatozer/kaggriculture-v39-ready-before-the-rush` | 13 盘 + 修补 SETTINGS + r42 开局买麦改写。`main.py` 与 Guru v53 / Renji best-agent 逐字节相同 | 同上 |
 | `aurax7/kaggriculture-shop-router-reactive-v4` | 同一 13 盘 payload，不同 `main.py`。已隔离上传 `56207479` | 同上 |
+| `aurax7/kaggriculture-shop-router-reactive-v5` | v4 的直接后继；capture 已按 `oss-families.json` 去重到同一 13 盘 payload。静态新增资金化开局、care horizon、wheat reserve、输入保护和动物存活保护。seed-0 PASS 为 `DONE` / `204781.0`，仅作身份探针 | 同上 `repair` |
 | `ahmedberatozer/kaggriculture-v40` | 本拍 pull `403`；公开列表无此 slug。仅存本仓隔离上传 `56207467` | 未再解码 |
 | `yhay81/shop-router-0913` | **新盘库**：29 条 719 步磁带、64 个前两店世界、步 648 固定 plan 1。作者写明无修补/销售/终局。与 0909 的 13 盘零重叠 | `tape-shoprouter-0913-first2shops144-plan648-29` `none` |
 | `guruprasaathas111/kaggriculture-master-engine-v53e01d74d8f` / `renjistarfall/kaggriculture-best-agent` | v39 克隆 | 13 盘 `clone` |
@@ -236,5 +240,5 @@ G0 与 Tschinkel 相同的行不得当独立族外对照。
 | `alperen5252525/kaggriculture-metacounter-r1` | 分析 | 不当成员 |
 | `nathanjacob/no-cow-left-behind-v40-autopsy-fix` | v40 公开败局法医（日 1 死牛）；分析 | 不当成员 |
 
-本拍 strongest：**V41** 是公开可执行累积层的顶端（模块加在 13 盘修补底盘上）。0913 是作者换盘库，不是更强 overlay。线上 latest-two 仍是 v4 / v40 隔离包，V41 未上传。0909 的 `PASS_FOR_ISOLATED_COPY` 不覆盖 V41、v4、0913。
+本拍静态候选优先级：**Aurax v5** 是当前最值得进入下一张正式研究卡的同源后继，V41 是已有的资金化开局参考；两者的 seed-0 探针都不能替代跨考官闭环。0913 是作者换盘库，不是更强 overlay。V41 已作为隔离包上传为 `56227059`；v5 尚未上传。0909 的 `PASS_FOR_ISOLATED_COPY` 不覆盖 V41、v4、v5、0913。
 

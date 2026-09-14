@@ -1,0 +1,96 @@
+{
+  "card_id": "CARD-OSS-V41-COMPOSITION",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "INVALIDATED_SATURATED_PANEL_AND_MISSING_CONTROL",
+  "status_history": [
+    {
+      "status": "DECIDED_REJECT_TRAIN_SCREEN",
+      "reason": "Original label before the saturated-panel gate and closeout audit were applied."
+    }
+  ],
+  "submission_capable": true,
+  "distance_to_upload": "train_screen_first",
+  "problem_ids": [
+    "POLICY-01",
+    "EVAL-01"
+  ],
+  "hypothesis": "The strongest current public executable layer is the V41/Aurax-v5 lineage, and a source-preserving screen can identify whether its funded opening and repair stack is a better next production candidate than the current root 0909/latest-two controls before any local reimplementation or wider search.",
+  "registered_at": "2026-09-14T08:45:00+00:00",
+  "source_refresh": {
+    "kernel_list": ".research/open_source/kernel_list_20260914_refresh.csv",
+    "pulled_notebooks": [
+      "ahmedberatozer/kaggriculture-v41-review-candidate",
+      "ahmedberatozer/kaggriculture-v39-ready-before-the-rush",
+      "aurax7/kaggriculture-shop-router-reactive-v4",
+      "aurax7/kaggriculture-shop-router-reactive-v5",
+      "guruprasaathas111/kaggriculture-master-engine-v3",
+      "premaananda108/rule-agent-ecobot-v7-arena-analytics",
+      "xuantianfengwu/kaggriculture-adaptive-land-allocator-r10",
+      "yhay81/shop-router-0913"
+    ],
+    "notebook_execution": false,
+    "source_storage": "gitignored .research/open_source only"
+  },
+  "candidate_files": {
+    "production_0909": "main.py",
+    "v39": ".research/open_source/extracted_agents/v39/main.py",
+    "v41": ".research/open_source/extracted_agents/v41/main.py",
+    "aurax_v4": ".research/open_source/extracted_agents/aurax_v4/main.py",
+    "aurax_v5": ".research/open_source/extracted_agents/aurax_v5/main.py",
+    "shop0913": ".research/open_source/extracted_agents/shop0913/main.py",
+    "land_r10": ".research/open_source/extracted_agents/land_r10/submission.py"
+  },
+  "control": "current root production shop-router-0909",
+  "opponents": {
+    "tschinkel": "tests/fixtures/submissions/tschinkel/main.py",
+    "two_coins": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py",
+    "herd_safe_2700": "tests/fixtures/submissions/herd-safe-2700/main.py"
+  },
+  "train_screen": {
+    "seeds": [
+      5000,
+      5001,
+      5002,
+      5003,
+      5004,
+      5005,
+      5006,
+      5007
+    ],
+    "seats": "both",
+    "purpose": "rank executable public candidates and select at most one candidate family for a wider EVAL-01 gate"
+  },
+  "metrics": [
+    "DONE/DONE and isolated-agent failures",
+    "per-game cash W/D/L",
+    "seed-clustered W/D/L and paired_score per candidate/opponent",
+    "mean_reward, cvar10, min_reward",
+    "seed-0 PASS digest for identity only"
+  ],
+  "gates": {
+    "continue_to_wider_gate": "one candidate has no crashes and is not worse than production_0909 on any listed opponent by seed-cluster score, with at least one strict seed-cluster advantage",
+    "reject": "all candidates crash, fail to load, or are worse than production_0909 on at least one listed opponent",
+    "no_upload": "this screen alone cannot upload; upload requires the repository release suite, package audit, submission guard, and an explicit upload instruction"
+  },
+  "forbidden": [
+    "Kaggle upload",
+    "restore",
+    "online search",
+    "copying public actions as a training dataset",
+    "claiming notebook author scores as EVAL-01",
+    "reading validation or holdout before train screen decision"
+  ],
+  "deliverables": [
+    "tools/public_candidate_screen.py",
+    "src/agent/experiments/results/oss_v41_composition/g0_pass_screen.json",
+    "src/agent/experiments/results/oss_v41_composition/train_screen.jsonl",
+    "src/agent/experiments/results/oss_v41_composition/key_candidate_summary.json",
+    "src/agent/experiments/results/oss_v41_composition/decision.json"
+  ],
+  "closeout_review": {
+    "captured_at": "2026-09-14T11:13:40.512071+00:00",
+    "evidence": "src/agent/experiments/results/oss_v41_composition/closeout_audit.json",
+    "status_scope": "Historical file was marked REJECT after a separate V39 module stage. This JSON defines only the V41 whole-source screen on 5000-5007; no V39 preregistration is being backfilled.",
+    "current_decision": "STOP_AND_REPORT"
+  }
+}
