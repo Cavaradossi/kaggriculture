@@ -9,6 +9,11 @@
 .research/
 # Local candidate packages are review scratch, not repository artifacts.
 .tomato_candidate_*/
+# Cursor plans are local task notes, not repository governance.
+.cursor/plans/
+# These dated snapshots lack the required external-evidence provenance fields.
+replay_catalog/references/top-live-branches-*.json
+replay_catalog/references/top-live-phase-profile-*.json
 # Machine-local engine pin written by tools/pin_env.py. It embeds an absolute
 # path into whichever .venv ran it, so tracking it made every cross-machine
 # sync conflict (mac /Users/... vs Windows D:\...). Nothing reads this file:
