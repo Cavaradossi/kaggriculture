@@ -1,0 +1,500 @@
+{
+  "candidate_sha256": {
+    "aurax_v4": "3dd123c5b484b533eb5b6d50a4d549433d715c92efb79a7dbe8e1e324c3c32e8",
+    "aurax_v5": "7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea",
+    "production_0909": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+    "v41": "8951ff93742015cba535b125223cf2e541bb7b602080fc4584f30c2613d210f3"
+  },
+  "candidates": [
+    "production_0909",
+    "aurax_v4",
+    "v41",
+    "aurax_v5"
+  ],
+  "candidates_summary": {
+    "aurax_v4": {
+      "crashes": 0,
+      "cvar10_reward": 65787.76923076923,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 128
+      },
+      "games": 128,
+      "mean_margin": 26455.59375,
+      "mean_reward": 114696.5,
+      "min_reward": 64327.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "aurax_v5": {
+      "crashes": 0,
+      "cvar10_reward": 65735.38461538461,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 128
+      },
+      "games": 128,
+      "mean_margin": 8038.765625,
+      "mean_reward": 106246.59375,
+      "min_reward": 64701.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "production_0909": {
+      "crashes": 0,
+      "cvar10_reward": 59377.07692307692,
+      "game_wdl": {
+        "D": 32,
+        "L": 64,
+        "W": 32
+      },
+      "games": 128,
+      "mean_margin": 1317.2265625,
+      "mean_reward": 102209.765625,
+      "min_reward": 58084.0,
+      "seed_clusters": {
+        "ci_high": 0.613593529020652,
+        "ci_low": 0.18480982554752806,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 0.375,
+        "wins": 0
+      }
+    },
+    "v41": {
+      "crashes": 0,
+      "cvar10_reward": 65745.69230769231,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 128
+      },
+      "games": 128,
+      "mean_margin": 8040.2421875,
+      "mean_reward": 106252.2890625,
+      "min_reward": 64714.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    }
+  },
+  "notes": [
+    "This is a train screen, not an upload gate.",
+    "Wilson n is the number of seed clusters per candidate/opponent.",
+    "Public notebook author scores are not used.",
+    "A candidate with no losing observation against every opponent is SATURATED_NO_RESOLUTION; the panel cannot rank or accept it."
+  ],
+  "opponents": [
+    "tschinkel",
+    "two_coins",
+    "herd_safe_2700",
+    "production_0909"
+  ],
+  "pairs": {
+    "aurax_v4__vs__herd_safe_2700": {
+      "crashes": 0,
+      "cvar10_reward": 65473.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 5512.5,
+      "mean_reward": 105145.9375,
+      "min_reward": 64515.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "aurax_v4__vs__production_0909": {
+      "crashes": 0,
+      "cvar10_reward": 103635.5,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 80958.9375,
+      "mean_reward": 141374.8125,
+      "min_reward": 94803.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "aurax_v4__vs__tschinkel": {
+      "crashes": 0,
+      "cvar10_reward": 66300.5,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 13763.5625,
+      "mean_reward": 107040.0625,
+      "min_reward": 64819.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "aurax_v4__vs__two_coins": {
+      "crashes": 0,
+      "cvar10_reward": 65384.5,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 5587.375,
+      "mean_reward": 105225.1875,
+      "min_reward": 64327.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "aurax_v5__vs__herd_safe_2700": {
+      "crashes": 0,
+      "cvar10_reward": 65790.5,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 5855.25,
+      "mean_reward": 105642.5625,
+      "min_reward": 64891.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "aurax_v5__vs__production_0909": {
+      "crashes": 0,
+      "cvar10_reward": 66228.5,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 6235.0,
+      "mean_reward": 106235.5,
+      "min_reward": 65269.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "aurax_v5__vs__tschinkel": {
+      "crashes": 0,
+      "cvar10_reward": 66874.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 14141.0,
+      "mean_reward": 107390.4375,
+      "min_reward": 65436.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "aurax_v5__vs__two_coins": {
+      "crashes": 0,
+      "cvar10_reward": 65700.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 5923.8125,
+      "mean_reward": 105717.875,
+      "min_reward": 64701.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "production_0909__vs__herd_safe_2700": {
+      "crashes": 0,
+      "cvar10_reward": 58398.5,
+      "game_wdl": {
+        "D": 0,
+        "L": 32,
+        "W": 0
+      },
+      "games": 32,
+      "mean_margin": -3066.625,
+      "mean_reward": 100634.75,
+      "min_reward": 58084.0,
+      "seed_clusters": {
+        "ci_high": 0.19361341827271994,
+        "ci_low": 0.0,
+        "draws": 0,
+        "losses": 16,
+        "n": 16,
+        "paired_score": 0.0,
+        "wins": 0
+      }
+    },
+    "production_0909__vs__production_0909": {
+      "crashes": 0,
+      "cvar10_reward": 61058.5,
+      "game_wdl": {
+        "D": 32,
+        "L": 0,
+        "W": 0
+      },
+      "games": 32,
+      "mean_margin": 0.0,
+      "mean_reward": 102753.1875,
+      "min_reward": 60910.0,
+      "seed_clusters": {
+        "ci_high": 0.7200076238864916,
+        "ci_low": 0.2799923761135083,
+        "draws": 16,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 0.5,
+        "wins": 0
+      }
+    },
+    "production_0909__vs__tschinkel": {
+      "crashes": 0,
+      "cvar10_reward": 63566.5,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 11370.53125,
+      "mean_reward": 104708.625,
+      "min_reward": 63179.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "production_0909__vs__two_coins": {
+      "crashes": 0,
+      "cvar10_reward": 58528.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 32,
+        "W": 0
+      },
+      "games": 32,
+      "mean_margin": -3035.0,
+      "mean_reward": 100742.5,
+      "min_reward": 58256.0,
+      "seed_clusters": {
+        "ci_high": 0.19361341827271994,
+        "ci_low": 0.0,
+        "draws": 0,
+        "losses": 16,
+        "n": 16,
+        "paired_score": 0.0,
+        "wins": 0
+      }
+    },
+    "v41__vs__herd_safe_2700": {
+      "crashes": 0,
+      "cvar10_reward": 65798.5,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 5851.0625,
+      "mean_reward": 105646.75,
+      "min_reward": 64904.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "v41__vs__production_0909": {
+      "crashes": 0,
+      "cvar10_reward": 66241.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 6242.375,
+      "mean_reward": 106242.875,
+      "min_reward": 65288.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "v41__vs__tschinkel": {
+      "crashes": 0,
+      "cvar10_reward": 66884.5,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 14147.90625,
+      "mean_reward": 107397.46875,
+      "min_reward": 65449.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    },
+    "v41__vs__two_coins": {
+      "crashes": 0,
+      "cvar10_reward": 65708.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 32
+      },
+      "games": 32,
+      "mean_margin": 5919.625,
+      "mean_reward": 105722.0625,
+      "min_reward": 64714.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.8063865817272802,
+        "draws": 0,
+        "losses": 0,
+        "n": 16,
+        "paired_score": 1.0,
+        "wins": 16
+      }
+    }
+  },
+  "panel_resolution": {
+    "aurax_v4": "SATURATED_NO_RESOLUTION",
+    "aurax_v5": "SATURATED_NO_RESOLUTION",
+    "production_0909": "RESOLVED",
+    "v41": "SATURATED_NO_RESOLUTION"
+  },
+  "ranking": [],
+  "schema": "public_candidate_screen_v1",
+  "seats": [
+    "candidate_first",
+    "candidate_second"
+  ],
+  "seeds": [
+    5248,
+    5249,
+    5250,
+    5251,
+    5252,
+    5253,
+    5254,
+    5255,
+    5256,
+    5257,
+    5258,
+    5259,
+    5260,
+    5261,
+    5262,
+    5263
+  ]
+}

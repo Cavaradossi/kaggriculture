@@ -25,12 +25,14 @@ LF/CRLF 上不同，规范化后相同。因此这批结果不能作为登记 v5
 `INVALIDATED_WRONG_SOURCE_ARTIFACT`。证据见
 `src/agent/experiments/results/aurax_v5_candidate_screen/decision.json`。
 
-当前唯一 `PLAN_READY` 卡是 `CARD-AURAX-V5-EXACT-CAPTURE-SCREEN`，分支
-`exp/win/aurax-v5-exact-capture`，基线仍为 `origin/main` `5347e04`。它只使用
-登记 capture `7c821bdf...`，并在首局前由 `tools/public_candidate_screen.py`
-核对每个候选的精确 SHA-256。新 train 为 `5248-5263` 双座位；validation
-`5264-5279`、holdout `5280-5295` 封存。只有来源核对、运行安全和面板分辨率
-均通过，才允许进入下一 split；旧结果不会复用。
+`CARD-AURAX-V5-EXACT-CAPTURE-SCREEN` 已完成 exact-source train 并停止：
+分支 `exp/win/aurax-v5-exact-capture`，基线 `origin/main` `eef4483`。登记 capture
+`7c821bdf...` 在首局前通过精确 SHA-256 核对；`5248-5263` 双座位共 512 局全部
+`DONE`。v5、v4、V41 均为 `128W/0D/0L`，面板仍为
+`SATURATED_NO_RESOLUTION`；production_0909 暴露 `32W/32D/64L` 的弱基线差异。
+因此不排序、不晋级、不读取 validation `5264-5279` 或 holdout `5280-5295`，
+当前没有 `PLAN_READY`。正式决策与逐局证据见
+`src/agent/experiments/results/aurax_v5_exact_capture_screen/`。
 
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
 索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为
@@ -183,8 +185,9 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 ### CARD-AURAX-V5-EXACT-CAPTURE-SCREEN
 
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；
-  **distance_to_upload**：`train_screen_first`；**状态**：`PLAN_READY`；
-  **Problem**：`POLICY-01`、`EVAL-01`。
+  **distance_to_upload**：`train_screen_first`；
+  **状态**：`DECIDED_INCONCLUSIVE_SATURATED_TRAIN_PANEL`；
+  **决策**：`STOP_AND_REPORT`；**Problem**：`POLICY-01`、`EVAL-01`。
 - **Observation → assumption → solution**：旧卡暴露了“执行臂路径”和“登记来源”
   可以脱离的问题。规范化源码相同只能说明换行差异，不能替代 exact provenance。
   新卡假设登记 capture 在精确来源锁定后才值得评价；先对路径和 SHA-256 做硬校验，
@@ -198,6 +201,9 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
   均双座位，后两块在 train/validation 门前封存。
 - **门**：任一来源哈希不匹配、加载失败、非 `DONE`、v5 面板饱和或 v5 对任一
   对手的 seed-cluster 配对得分低于登记 peer，立即 `STOP_AND_REPORT`；不读取后续 split。
+- **结果**：exact capture 通过来源校验，train `5248-5263` 共 512/512 `DONE`；
+  v5、v4、V41 各为 `128W/0D/0L`，均无 crash，三者均饱和，不能作同族排名。
+- **未读取**：validation `5264-5279`、holdout `5280-5295`。
 - **未授权**：上传、restore、改根包、改 `actions.json`、改 `LICENSE.txt`、模块
   拆分或基于作者分数做 EVAL-01 结论。
 - **交付**：预注册
@@ -354,8 +360,8 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 ## 5. 滚动目标与计划模式
 
-公开可执行父底盘上的 V39 模块级组合与旧 V5 完整包筛查均已停止；
-当前唯一 `PLAN_READY` 是上面的 exact-capture 重跑卡。V39/V41/v5 均不因此进入 production；V41 已作为隔离包上传但未命名
+公开可执行父底盘上的 V39 模块级组合与两次 V5 完整包筛查均已停止；
+当前没有 `PLAN_READY`。V39/V41/v5 均不因此进入 production；V41 已作为隔离包上传但未命名
 incumbent，v5 尚未上传。下一步若继续，必须寻找能击穿 13-tape 同源族的独立回放/考官，
 先完成观察与预注册，再开新的生产候选卡；不能继续扩大当前饱和面板，也不能读取旧卡封存的
 validation/holdout。工厂 FOUNDATION + 败局 DIAGNOSTIC 的结果仍只作输入，不在旧分支续做。

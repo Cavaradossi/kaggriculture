@@ -2390,3 +2390,19 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
   `5216-5231` and holdout `5232-5247` remain sealed unread. No module extraction,
   upload, restore or production change is authorized. Evidence:
   `src/agent/experiments/results/aurax_v5_candidate_screen/`.
+
+## 2026-09-15 Aurax v5 exact registered capture screen
+
+- Branch `exp/win/aurax-v5-exact-capture`, base `origin/main` `eef4483`.
+  The registered capture path was checked before games and matched SHA-256
+  `7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea`.
+- Train seeds `5248-5263`, both seats, four candidates and four examiners produced
+  512/512 `DONE` games with zero crashes. Aurax v5, aurax v4 and V41 each had
+  `128W/0D/0L`; production_0909 had `32W/32D/64L`.
+- The exact-source repair fixed the provenance defect, but the examiner panel still
+  cannot distinguish the three strong 13-tape candidates. Decision:
+  `DECIDED_INCONCLUSIVE_SATURATED_TRAIN_PANEL` / `STOP_AND_REPORT`.
+  Validation `5264-5279` and holdout `5280-5295` remain sealed unread. No module
+  extraction, promotion, upload or production change is authorized.
+- Evidence:
+  `src/agent/experiments/results/aurax_v5_exact_capture_screen/`.
