@@ -15,7 +15,8 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
-<<<<<<< HEAD
+2026-09-14：生产 git 根仍是 shop-router-0909。CLI submissions `--csv`（`captured_at` **2026-09-14T00:12:36Z**）latest-two 为隔离包 `56207479` aurax7 reactive-v4 **2559.5** 与 `56207467` Ahmed v40 **1770.0**（均 COMPLETE；满 2h 已过；分数仍可动，不轮换）。同拍 `numTotal=47` `numAllowedNow=5`。两包 license UNVERIFIED，不是 git 根生产。操作者预测 v40 最终会靠近 aurax7，**不是**已测收敛。没有 `PLAN_READY` 卡。不搜盘、不改根包、不自动 restore。
+
 2026-09-13 阶段收口（`CARD-PORTFOLIO-STAGE-RESET`，`STOP_AND_REPORT`）：近期 root-0909 的 route remap、孤立 feed、terminal fertilizer、sales-first、wheat top-up 等小修补没有形成可晋级的跨考官闭环改善；它们不再构成可继续搜索的旋钮族。**当前线上安全锚是 latest-two，不是根 0909**：Herd-Safe 2700 `56178485` 与 Two Coins `56176853`。上一次有界观察 `.research/competition-observer/latest.json` 的 `captured_at` **2026-09-13T02:01:38.899647Z** 只各抽到一局（2700 为 1L、Two Coins 为 1W），两者均 `WAITING_FOR_OBSERVATIONS`，不得据此轮换、宣称优劣或写成收敛。Herd-Safe 相对根 0909 的旧 file-mode 探针虽为 6/6（`src/agent/experiments/results/herdsafe_vs_root_probe.json`），但该反向结果只说明完整包值得作为参考，不证明任何组成部分，也不授权复制。Two Coins 的外部许可证结论仍为 UNVERIFIED，不能作为生产来源；但其已上传包的完整夹具现由 `main.py`、`actions.json` 哈希和 seed-0 行为指纹冻结，可作为 latest-two 的审计考官。
 
 本阶段不再开 `PLAN_READY`。下一张生产卡的准入前提是：在 latest-two 的同一机制层找出一个可审计、可观察、能接回原日程的分歧，并给出跨至少两个独立考官的预注册闭环设计。每张卡结束先回答最大不确定性是否下降；连续两张未改善 latest-two-control 的闭环胜率后，必须再次 `STOP_AND_REPORT`，不得自动继续相邻旋钮。上传后的 challenger 至少满足 2 小时、完整对局量、约 8 场败局或预注册样本条件、无错误及 latest-two 安全检查前，一律 `WAITING_FOR_CONVERGENCE`。
@@ -24,16 +25,11 @@ latest-two 夹具审计随后确认：Two Coins 与 Herd-Safe 2700 的 `main.py`
 
 已归档的 `CARD-OSS-SALE-WINDOW-H2H` 则给出该唯一差异的**同族诊断**价值证据：`captured_at` **2026-09-12T03:45:19Z / 03:48:40Z / 03:51:56Z**，隔离双座位 H2H 的 train、validation、holdout 三个互斥 8-seed 块中，Herd-Safe 2700（horizon 3）均相对 Two Coins（horizon 2）为 `8W/0D/0L`，Wilson 下界各为 `0.676`，零 crash；原始 JSONL 与预注册现存于 `src/agent/experiments/{prereg,results}/oss_sale_window_h2h/`。该卡 class 为 `DIAGNOSTIC`、明确禁止上传，故只解释为何 2700 已在 latest-two，**不**证明相对外部考官或线上场的提升，也不授权重跑 horizon 邻域。
 
-2026-09-10：生产源码是根 `main.py` 的 shop-router-0909（侧车 `actions.json` + Apache `LICENSE.txt`）。被替换的买 30 King 冻结在 `tests/fixtures/opponents/king-buy30-sell25/main.py`。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`，挑战包已上传为 `56146840`。研究下一主方向是自研离线动作表（`CARD-OFFLINE-TAPE-FACTORY`，`DRAFT`），不是再调 King 外壳或开局买麦。2026-09-11 源码核验修正了公开包分类（同 13 盘库不是同策略），未改生产、未开工生成器、未上传。
-=======
-2026-09-14：生产 git 根仍是 shop-router-0909。CLI submissions `--csv`（`captured_at` **2026-09-14T00:12:36Z**）latest-two 为隔离包 `56207479` aurax7 reactive-v4 **2559.5** 与 `56207467` Ahmed v40 **1770.0**（均 COMPLETE；满 2h 已过；分数仍可动，不轮换）。同拍 `numTotal=47` `numAllowedNow=5`。两包 license UNVERIFIED，不是 git 根生产。操作者预测 v40 最终会靠近 aurax7，**不是**已测收敛。没有 `PLAN_READY` 卡。不搜盘、不改根包、不自动 restore。
-
 2026-09-12：生产 git 根仍是 shop-router-0909。`CARD-OSS-LINEAGE-ARENA` 已在分支 `exp/win/oss-lineage-arena` 收为 `DECIDED_ACCEPT_DIAGNOSTIC`（包装循环赛 `captured_at` **2026-09-11T16:14:51Z**：`two_coins_repair` 1.0，`guru_economic` / `soil_livestock` 并列 0.786；交叉板 **2026-09-11T16:19:42Z**：0911 Simple 对 0909 与 Tschinkel 8–0，对 `two_coins_repair` 3–5）。该分支当时未合入 `origin/main`；Codex 收口时工厂卡仍标 `DRAFT`，线上 CLI **2026-09-12T06:38:58Z** 为 Two Coins `56176853` **2364.4**、Herd-Safe 2700 `56178485` **2484.8**（均 COMPLETE；2700 的 2h 最早 06:29:45Z，分数仍可动，不轮换）。其后本仓从 `origin/main` `52f63e0` 开 `exp/win/0909-loss-mechanisms`：选择性移植工厂为 `DECIDED_ACCEPT_FOUNDATION`，`CARD-0909-LOSS-MECHANISMS` 为 `DECIDED_ACCEPT_DIAGNOSTIC` 并 **STOP_AND_REPORT**。没有 `PLAN_READY` 卡。不搜盘、不改根包、不上传。Kaggle 稳定身份见 `replay_catalog/references/operator-identity.json`（`captured_at` **2026-09-12T05:42:14Z**）：username `hoowoo`，TeamId `16658365`；展示名 `CavaradØssi`，队名 `OnlyFarms`；旧 `TeamNames` `Hoo Woo` 是同一队，不是另一支。榜单/top-tier/普查有效窗现为 **2 天**（截止前 14 天 1 天）。`top-tape-census-2026-09-08.json`（`captured_at` **2026-09-08T23:14:26Z**）为 `STALE:4d`。新鲜榜单 `leaderboard-2026-09-12.json`（`captured_at` **2026-09-12T13:57:40Z**）：榜首 Majkel1337 **3234.6**。本卡 CLI submissions `--csv`（`captured_at` **2026-09-12T13:03:33Z**）：Herd-Safe 2700 `56178485` **2411.2**，Two Coins `56176853` **2355.3**；0909 `56146840` **2064.8** 已出槽，仍作 warm 族谱。分数相对 Codex 那一拍已变，只说明 BT 在动，不轮换。
 
 2026-09-12 早些时候：生产源码仍是根 `main.py` 的 shop-router-0909（侧车 `actions.json` + Apache `LICENSE.txt`）。当时执行 `CARD-0909-LOSS-MECHANISMS`。
 
-2026-09-10：生产源码是根 `main.py` 的 shop-router-0909。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`，挑战包已上传为 `56146840`。2026-09-11 源码核验修正了公开包分类（同 13 盘库不是同策略）。
->>>>>>> a8ab0d8 (record(hygiene): split raw replay from catalog and block retired restore)
+2026-09-10：生产源码是根 `main.py` 的 shop-router-0909（侧车 `actions.json` + Apache `LICENSE.txt`）。被替换的买 30 King 冻结在 `tests/fixtures/opponents/king-buy30-sell25/main.py`。`CARD-OSS-0909-ISOLATED-ADOPT` 为 `DECIDED_ACCEPT`，挑战包已上传为 `56146840`。研究下一主方向是自研离线动作表（`CARD-OFFLINE-TAPE-FACTORY`，`DRAFT`），不是再调 King 外壳或开局买麦。2026-09-11 源码核验修正了公开包分类（同 13 盘库不是同策略），未改生产、未开工生成器、未上传。
 
 线上 latest-two（CLI `python -m kaggle competitions submissions kaggriculture --csv`，
 `captured_at` **2026-09-10T15:07:28Z**）：`56146840` shop-router-0909 PENDING；
