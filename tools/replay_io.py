@@ -1,10 +1,19 @@
 """Shared, strict replay parsing for offline governance and analysis tools."""
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
+import sys
 from collections import Counter
+
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from tools.operator_identity import team_name_aliases  # noqa: E402
 
 
 SCHEMA_VERSION = 1
@@ -15,17 +24,53 @@ class ReplayError(ValueError):
     pass
 
 
+def _payload_digest(blob):
+    return hashlib.sha256(blob).hexdigest()
+
+
 def sha256_file(path):
-    digest = hashlib.sha256()
+    """SHA-256 of an episode payload, independent of the retention container.
+
+    A Cold episode may live as ``.json`` or ``.json.gz``; callers must get the
+    same digest either way, so this hashes the decompressed payload rather than
+    the file's on-disk bytes. Otherwise retention compression would read as raw
+    corruption to the catalog audit.
+    """
+    return _payload_digest(_read_replay_bytes(path))
+
+
+def episode_identity_path(path):
+    """The episode's identity path, independent of its on-disk container.
+
+    Retention rewrites ``episode-N-replay.json`` into ``episode-N-replay.json.gz``.
+    A catalog names episodes, not files, so both forms must resolve to the same
+    path — otherwise every compressed episode reads as missing *and* as
+    uncataloged, and the governance-mandated audit fails on frozen raw.
+    """
+    return path[: -len(".gz")] if path.endswith(".gz") else path
+
+
+def _read_replay_bytes(path):
+    """Episode payload bytes, transparently undoing the retention ``.gz`` form.
+
+    Cold raw episodes are archived as ``.json.gz``. Without this the loader dies
+    on the gzip magic bytes, so every archived episode would silently become
+    unreadable — contradicting ``REPLAY_GOVERNANCE``, which keeps episodes usable
+    for mechanism research after they leave the latest-two window. Detection is
+    by magic bytes, so it does not depend on the filename.
+    """
     with open(path, "rb") as source:
-        for chunk in iter(lambda: source.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+        blob = source.read()
+    if blob[:2] == b"\x1f\x8b":
+        blob = gzip.decompress(blob)
+    return blob
 
 
-def load_episode(path):
-    with open(path, encoding="utf-8") as source:
-        replay = json.load(source)
+def _read_replay_text(path):
+    return _read_replay_bytes(path).decode("utf-8")
+
+
+def _parse_episode(replay, path):
     if not isinstance(replay, dict):
         raise ReplayError(f"not an episode object: {path}")
     info = replay.get("info")
@@ -51,6 +96,10 @@ def load_episode(path):
     return replay
 
 
+def load_episode(path):
+    return _parse_episode(json.loads(_read_replay_text(path)), path)
+
+
 def discover_episode_files(path, strict=False):
     if os.path.isfile(path):
         return [os.path.abspath(path)]
@@ -58,7 +107,7 @@ def discover_episode_files(path, strict=False):
     for root, dirs, files in os.walk(path):
         dirs.sort()
         for name in sorted(files):
-            if not name.endswith(".json"):
+            if not name.endswith(".json") and not name.endswith(".json.gz"):
                 continue
             candidate = os.path.join(root, name)
             try:
@@ -69,6 +118,7 @@ def discover_episode_files(path, strict=False):
                 continue
             found.append(os.path.abspath(candidate))
     return found
+
 
 
 def find_episode_file(root, episode_id):
@@ -87,22 +137,44 @@ def find_episode_file(root, episode_id):
     return matches[0]
 
 
-def team_seat(replay, team):
+def accepted_team_names(team):
+    """Normalize a team spec into the set of names that count as ours.
+
+    A team label is mutable and a submission outlives the rename: episodes
+    created before it record ``Hoo Woo`` and later ones ``OnlyFarms``, so a
+    single directory legitimately mixes both. Matching one literal therefore
+    drops real episodes — 91 of 123 for one submission — which also makes
+    retention read the directory as uncataloged and refuse to compress it.
+    Pass ``team_name_aliases()`` to accept every name the operator has used;
+    a plain string still means exactly that one name.
+    """
+    if team is None:
+        return ()
+    if isinstance(team, str):
+        return (team,)
+    return tuple(team)
+
+
+def _matching_seats(replay, team):
     names = replay.get("info", {}).get("TeamNames", [])
     if not isinstance(names, list):
         raise ReplayError(f"invalid TeamNames: {names!r}")
-    matches = [index for index, name in enumerate(names) if name == team]
+    accepted = set(accepted_team_names(team))
+    return [index for index, name in enumerate(names) if name in accepted]
+
+
+def team_seat(replay, team):
+    matches = _matching_seats(replay, team)
     if len(matches) != 1:
+        names = replay.get("info", {}).get("TeamNames", [])
         raise ReplayError(f"team {team!r} must match exactly one seat; names={names!r}")
     return matches[0]
 
 
 def team_seats(replay, team):
-    names = replay.get("info", {}).get("TeamNames", [])
-    if not isinstance(names, list):
-        raise ReplayError(f"invalid TeamNames: {names!r}")
-    matches = [index for index, name in enumerate(names) if name == team]
+    matches = _matching_seats(replay, team)
     if not matches:
+        names = replay.get("info", {}).get("TeamNames", [])
         raise ReplayError(f"team {team!r} not found; names={names!r}")
     return matches
 
@@ -191,8 +263,13 @@ def _seat_metrics(replay, seat):
 
 def episode_record(path, raw_root, team=None):
     try:
-        replay = load_episode(path)
-    except (ReplayError, json.JSONDecodeError, OSError, TypeError, ValueError) as exc:
+        blob = _read_replay_bytes(path)
+    except OSError as exc:
+        raise ReplayError(f"invalid replay {path}: {exc}") from exc
+    try:
+        replay = _parse_episode(json.loads(blob.decode("utf-8")), path)
+    except (ReplayError, UnicodeDecodeError, json.JSONDecodeError,
+            TypeError, ValueError) as exc:
         if isinstance(exc, ReplayError):
             raise
         raise ReplayError(f"invalid replay {path}: {exc}") from exc
@@ -204,7 +281,12 @@ def episode_record(path, raw_root, team=None):
         seats = [_seat_metrics(replay, seat) for seat in range(2)]
     except (IndexError, TypeError, ValueError, KeyError) as exc:
         raise ReplayError(f"malformed replay metrics {path}: {exc}") from exc
-    relative = os.path.relpath(os.path.abspath(path), os.path.abspath(raw_root)).replace(os.sep, "/")
+    # Identity is container-independent: an episode archived as .json.gz keeps the
+    # same raw_path, byte count and digest as its uncompressed self, so auditing
+    # a catalog cannot mistake retention compression for raw corruption.
+    relative = os.path.relpath(
+        os.path.abspath(episode_identity_path(path)), os.path.abspath(raw_root)
+    ).replace(os.sep, "/")
     return {
         "episode_id": int(info["EpisodeId"]),
         "seed": info.get("seed"),
@@ -216,8 +298,8 @@ def episode_record(path, raw_root, team=None):
         "our_seats": our_seats,
         "self_play": len(our_seats) == 2,
         "raw_path": relative,
-        "bytes": os.path.getsize(path),
-        "sha256": sha256_file(path),
+        "bytes": len(blob),
+        "sha256": _payload_digest(blob),
         "seats": seats,
     }
 

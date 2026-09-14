@@ -9,14 +9,17 @@ Implements the three-tier retention from docs/REPLAY_GOVERNANCE.md \u00a7\u5b58\
   * Cold -- everything older. Compress the raw episode files to free working
             disk. Runs ONLY with ``--apply``; by default this is a dry run that
             touches nothing.
-  * Uncataloged raw -- always keep. A submission must first have a complete
-            catalog before retention can classify it as Cold.
+  * Uncataloged raw -- always keep. A submission needs a catalog (possibly an
+            explicitly partial ``--scope local`` one) before retention may
+            classify it as Cold.
+  * reference/ -- outside the submission tier rules; compressed only when
+            ``--include-reference`` is passed explicitly.
 
 SAFETY: ``--apply`` gzips each Cold episode ``.json`` into a
 ``.json.gz`` and removes the original inside the validated repo tree; it is
 never performed unless ``--apply`` is given, and the tool refuses
 to run against a path outside the repo's ``replay/`` tree unless ``--force`` is
-passed. ``reference/`` is never touched.
+passed. Every archive is read back byte-identical before the source is dropped.
 
 Pure logic (``tier_for``, ``plan``) is importable and unit-tested without any
 filesystem access.
@@ -125,12 +128,42 @@ def _compress_episodes(raw_dir, dry_run, log):
             log("  [dry-run] would gzip %s -> %s" % (src, dst))
             n += 1
             continue
-        with open(src, "rb") as fin, gzip.open(dst, "wb") as fout:
-            shutil.copyfileobj(fin, fout)
+        with open(src, "rb") as fin:
+            payload = fin.read()
+        with gzip.open(dst, "wb", compresslevel=6) as fout:
+            fout.write(payload)
+        # Fail closed: never drop the source until the archive reads back byte-identical.
+        with gzip.open(dst, "rb") as check:
+            if check.read() != payload:
+                os.remove(dst)
+                raise RuntimeError("gzip round-trip mismatch; source kept: %s" % src)
         os.remove(src)
         log("  gzip %s" % dst)
         n += 1
     return n
+
+
+def _compress_reference(reference_root, dry_run, log):
+    """Gzip episode raw under every reference pool.
+
+    Reference pools are external archives, not submissions, so they have no
+    hot/warm/cold lifecycle: once a dated snapshot is frozen its raw is cold by
+    definition. They used to sit outside retention entirely, which is why the
+    largest single block of raw on disk was never compressed.
+    """
+    if not os.path.isdir(reference_root):
+        return 0
+    total = 0
+    for name in sorted(os.listdir(reference_root)):
+        pool = os.path.join(reference_root, name)
+        if not os.path.isdir(pool):
+            continue
+        n = _compress_episodes(pool, dry_run=dry_run, log=log)
+        if n:
+            log("[reference] %s: %d episode(s) -> %s"
+                % (name, n, "would compress" if dry_run else "compressed"))
+        total += n
+    return total
 
 
 def main(argv=None):
@@ -144,6 +177,10 @@ def main(argv=None):
                     help="Actually compress Cold raw (default: dry-run)")
     ap.add_argument("--force", action="store_true",
                     help="Allow running outside the repo replay/ tree")
+    ap.add_argument("--include-reference", action="store_true",
+                    help="Also compress raw under every replay/reference/<pool>/episodes/")
+    ap.add_argument("--reference-root", default=os.path.join(ROOT, "replay", "reference"),
+                    help="Root holding reference pools (used with --include-reference)")
     args = ap.parse_args(argv)
 
     submissions_root = os.path.join(args.replay_root, "submissions")
@@ -172,6 +209,9 @@ def main(argv=None):
                 _compress_episodes(a["raw_dir"], dry_run=False, log=print)
             else:
                 _compress_episodes(a["raw_dir"], dry_run=True, log=print)
+    if args.include_reference:
+        n = _compress_reference(args.reference_root, dry_run=not args.apply, log=print)
+        summary["reference_episodes"] = n
     print("summary:", json.dumps(summary))
     if not args.apply:
         print("(dry-run: no files were modified; pass --apply to compress Cold raw)")

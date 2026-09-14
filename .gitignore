@@ -7,6 +7,8 @@
 .workbuddy/
 .hygiene_inventory.json
 .research/
+# Local candidate packages are review scratch, not repository artifacts.
+.tomato_candidate_*/
 # Machine-local engine pin written by tools/pin_env.py. It embeds an absolute
 # path into whichever .venv ran it, so tracking it made every cross-machine
 # sync conflict (mac /Users/... vs Windows D:\...). Nothing reads this file:

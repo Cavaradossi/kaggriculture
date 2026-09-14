@@ -59,6 +59,13 @@ def select_episodes(rows, limit):
     return completed[:limit]
 
 
+def is_loss_for_team(replay, team_name):
+    """True when this team's seat cash is strictly behind the opponent."""
+    seat = team_seat(replay, team_name)
+    rewards = [float(item or 0.0) for item in replay["rewards"][:2]]
+    return rewards[seat] < rewards[1 - seat], seat, rewards
+
+
 def sync(top_n, episodes_per_team, replay_root, output):
     leaderboard = csv_rows(run_cli(
         "competitions", "leaderboard", "kaggriculture", "-s", "--csv",
@@ -136,10 +143,117 @@ def sync(top_n, episodes_per_team, replay_root, output):
     return document
 
 
+def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output):
+    """Download recent public games until each top team has up to N cash losses.
+
+    Episode listings have no scores; win/loss is known only after the replay
+    JSON exists. This is open-loop contrast for how top-10 get beaten, not a
+    paired gate and not an imitation corpus.
+    """
+    leaderboard = csv_rows(run_cli(
+        "competitions", "leaderboard", "kaggriculture", "-s", "--csv",
+        "--page-size", max(20, top_n)), "teamId")[:top_n]
+    captured_at = dt.datetime.now(dt.timezone.utc).isoformat()
+    os.makedirs(replay_root, exist_ok=True)
+    teams = []
+    for rank, team in enumerate(leaderboard, 1):
+        team_id = int(team["teamId"])
+        team_name = team["teamName"]
+        leaderboard_score = score(team.get("score"))
+        submissions = csv_rows(run_cli(
+            "competitions", "team-submissions", team_id, "--csv"), "id")
+        selected = select_submission(submissions, leaderboard_score)
+        submission_id = int(selected["id"])
+        public = select_episodes(csv_rows(run_cli(
+            "competitions", "episodes", submission_id, "--csv"), "id"),
+            scan_limit)
+        found = []
+        scanned = 0
+        wins = 0
+        draws = 0
+        for episode in public:
+            if len(found) >= losses_per_team:
+                break
+            episode_id = int(episode["id"])
+            path = os.path.join(replay_root, f"episode-{episode_id}-replay.json")
+            if not os.path.isfile(path):
+                print("download-loss rank=%s team=%r episode=%s" % (
+                    rank, team_name, episode_id), flush=True)
+                run_cli("competitions", "replay", episode_id, "-p", replay_root)
+            replay = load_episode(path)
+            lost, seat, rewards = is_loss_for_team(replay, team_name)
+            scanned += 1
+            if rewards[seat] > rewards[1 - seat]:
+                wins += 1
+            elif rewards[seat] == rewards[1 - seat]:
+                draws += 1
+            if not lost:
+                continue
+            names = (replay.get("info") or {}).get("TeamNames") or [None, None]
+            found.append({
+                "episode_id": episode_id,
+                "seat": seat,
+                "winner_seat": 1 - seat,
+                "winner_name": names[1 - seat] if len(names) > 1 - seat else None,
+                "team_reward": rewards[seat],
+                "winner_reward": rewards[1 - seat],
+                "ended_at": episode.get("endTime"),
+                "raw_path": os.path.basename(path),
+            })
+            print("loss rank=%s team=%r episode=%s have=%s/%s" % (
+                rank, team_name, episode_id, len(found), losses_per_team),
+                flush=True)
+        teams.append({
+            "rank": rank,
+            "team_id": team_id,
+            "team_name": team_name,
+            "leaderboard_score": leaderboard_score,
+            "submission_id": submission_id,
+            "scanned_public": scanned,
+            "scan_limit": scan_limit,
+            "wins_in_scan": wins,
+            "draws_in_scan": draws,
+            "n_losses": len(found),
+            "losses": found,
+        })
+    document = {
+        "schema_version": 1,
+        "kind": "top_tier_loss_sample",
+        "captured_at": captured_at,
+        "source": (
+            "python tools/sync_top_replays.py --top %s --losses-per-team %s "
+            "--loss-scan-limit %s" % (top_n, losses_per_team, scan_limit)
+        ),
+        "competition": "kaggriculture",
+        "selection_policy": {
+            "top_n": top_n,
+            "losses_per_team": losses_per_team,
+            "scan_limit": scan_limit,
+            "episodes": (
+                "most recent completed public episodes, kept only when the "
+                "top-10 seat cash is strictly behind; not an imitation set"
+            ),
+        },
+        "leaderboard": teams,
+        "n_losses": sum(row["n_losses"] for row in teams),
+    }
+    os.makedirs(os.path.dirname(os.path.abspath(output)), exist_ok=True)
+    with open(output, "w", encoding="utf-8") as destination:
+        json.dump(document, destination, indent=2, sort_keys=True, ensure_ascii=False)
+        destination.write("\n")
+    print(json.dumps({"teams": len(teams), "n_losses": document["n_losses"],
+                      "output": output}, ensure_ascii=False))
+    return document
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--top", type=int, default=10)
     parser.add_argument("--episodes-per-team", type=int, default=2)
+    parser.add_argument("--losses-per-team", type=int, default=0,
+                        help="If >0, collect cash losses instead of the recent-N snapshot.")
+    parser.add_argument("--loss-scan-limit", type=int, default=20,
+                        help="Max recent public episodes to open per team while hunting losses.")
     parser.add_argument("--replay-root", default="replay/reference/top-live/episodes")
     parser.add_argument("--output", default="replay_catalog/references/top-live.json")
     parser.add_argument("--budget-gb", type=float, default=8.0,
@@ -149,16 +263,28 @@ def main():
     parser.add_argument("--force", action="store_true",
                         help="Bypass the budget guard")
     args = parser.parse_args()
-    if args.top < 1 or args.episodes_per_team < 1:
-        raise SystemExit("--top and --episodes-per-team must be positive")
+    if args.top < 1:
+        raise SystemExit("--top must be positive")
+    if args.losses_per_team:
+        if args.losses_per_team < 1 or args.loss_scan_limit < 1:
+            raise SystemExit("--losses-per-team and --loss-scan-limit must be positive")
+        n_est = args.top * args.loss_scan_limit
+    else:
+        if args.episodes_per_team < 1:
+            raise SystemExit("--episodes-per-team must be positive")
+        n_est = args.top * args.episodes_per_team
     if not args.force:
-        est_incoming = args.top * args.episodes_per_team * 22_000_000
+        est_incoming = n_est * 22_000_000
         ok, cur_gb, msg = budget_ok(os.path.join(ROOT, "replay"),
                                     args.budget_gb, est_incoming)
         if not ok:
             print(f"[budget] REFUSED: {msg} (use --force to override)",
                   file=sys.stderr)
             raise SystemExit(2)
+    if args.losses_per_team:
+        collect_top_losses(args.top, args.losses_per_team, args.loss_scan_limit,
+                           args.replay_root, args.output)
+        return
     sync(args.top, args.episodes_per_team, args.replay_root, args.output)
 
 

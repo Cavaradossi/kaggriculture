@@ -36,3 +36,20 @@ def test_select_episodes_uses_latest_completed_public_only():
          "type": "EpisodeType.EPISODE_TYPE_PUBLIC"},
     ]
     assert [row["id"] for row in select_episodes(rows, 2)] == ["3", "1"]
+
+
+def test_is_loss_for_team_uses_strict_cash():
+    from tools.sync_top_replays import is_loss_for_team
+    replay = {
+        "info": {"TeamNames": ["Alpha", "Beta"], "EpisodeId": 1},
+        "rewards": [100.0, 200.0],
+        "steps": [[], []],
+        "statuses": ["DONE", "DONE"],
+    }
+    lost, seat, rewards = is_loss_for_team(replay, "Alpha")
+    assert lost is True
+    assert seat == 0
+    assert rewards == [100.0, 200.0]
+    lost_b, seat_b, _ = is_loss_for_team(replay, "Beta")
+    assert lost_b is False
+    assert seat_b == 1

@@ -17,9 +17,32 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from tools.kaggle_cli import kaggle_env, kaggle_executable  # noqa: E402
+from tools.operator_identity import team_name_aliases  # noqa: E402
 from tools.replay_catalog import manifest, write_manifest  # noqa: E402
 from tools.replay_io import ReplayError  # noqa: E402
 from tools.replay_budget import budget_ok  # noqa: E402
+
+
+def team_spec(value):
+    """Resolve ``--team`` into the tuple of names that count as ours.
+
+    Defaults to every name in ``replay_catalog/references/operator-identity.json``
+    (current ``OnlyFarms`` plus former ``Hoo Woo``). A single explicit name still
+    means exactly that name, which is only correct for a submission whose whole
+    local window predates the rename.
+
+    Called twice on purpose: argparse applies ``type`` only to a *string*
+    default, so a ``None`` default arrives unresolved and must be resolved again
+    after parsing. Passing a resolved tuple through is a no-op.
+    """
+    if value is None:
+        return team_name_aliases()
+    if isinstance(value, (tuple, list)):
+        return tuple(value)
+    names = tuple(part.strip() for part in str(value).split(",") if part.strip())
+    if not names:
+        raise argparse.ArgumentTypeError("--team needs at least one name")
+    return names
 
 
 def run_cli(*args, attempts=4, base_backoff=1.5, max_backoff=20.0):
@@ -110,10 +133,25 @@ def require_listing_coverage(document, listing):
         )
 
 
+def episode_raw_present(destination, episode_id):
+    """True if the episode raw is on disk, compressed by retention or not.
+
+    Retention rewrites cold raw to ``.json.gz``; checking only for ``.json``
+    would make every archived episode look absent and re-download ~22 MB we
+    already hold.
+    """
+    path = os.path.join(destination, f"episode-{episode_id}-replay.json")
+    return os.path.isfile(path) or os.path.isfile(path + ".gz")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("submission_id", type=int)
-    parser.add_argument("--team", required=True)
+    parser.add_argument("--team", type=team_spec,
+                        help="Team name(s) that count as ours, comma-separated. "
+                             "Default: every alias from operator-identity.json "
+                             "(OnlyFarms + former Hoo Woo) — which is what a "
+                             "submission that outlived the rename needs.")
     parser.add_argument("--replay-root", default="replay")
     parser.add_argument("--catalog-root", default="replay_catalog")
     parser.add_argument("--git-commit")
@@ -127,7 +165,16 @@ def main():
                              "Lower it to enforce a tighter cap; --force bypasses.")
     parser.add_argument("--force", action="store_true",
                         help="Bypass the budget guard")
+    parser.add_argument("--scope", choices=("api", "local"), default="api",
+                        help="api (default): require the catalog to cover the "
+                             "whole API listing window. local: build an "
+                             "explicitly partial catalog over the locally "
+                             "present raw only, skipping episodes whose two-seat "
+                             "team names match no alias of ours.")
     args = parser.parse_args()
+    # argparse leaves a non-string default untouched, so --team must be resolved
+    # here rather than relying on its ``type`` callback.
+    args.team = team_spec(args.team)
 
     destination = os.path.join(
         args.replay_root, "submissions", str(args.submission_id), "episodes"
@@ -138,8 +185,7 @@ def main():
     # refuse the download if it would push replay/ past the quota.
     if not args.no_download and not args.force:
         missing = sum(1 for row in listing
-                      if not os.path.isfile(os.path.join(
-                          destination, f"episode-{int(row['id'])}-replay.json")))
+                      if not episode_raw_present(destination, int(row["id"])))
         est_incoming = missing * 22_000_000  # ~22 MB per episode
         ok, cur_gb, msg = budget_ok(args.replay_root, args.budget_gb, est_incoming)
         if not ok:
@@ -148,16 +194,24 @@ def main():
             raise SystemExit(2)
     for row in listing:
         episode_id = int(row["id"])
-        path = os.path.join(destination, f"episode-{episode_id}-replay.json")
-        if os.path.isfile(path) or args.no_download:
+        if episode_raw_present(destination, episode_id) or args.no_download:
             continue
         print(f"download episode {episode_id}")
         run_cli("competitions", "replay", episode_id, "-p", destination)
 
     snapshot = submission_snapshot(args.submission_id)
     snapshot["episode_listing_window"] = listing
-    snapshot["episode_listing_scope"] = "latest_api_window"
+    local_scope = args.scope == "local"
+    snapshot["episode_listing_scope"] = (
+        "local_raw_only" if local_scope else "latest_api_window")
     snapshot["episode_listing_count"] = len(listing)
+    if local_scope:
+        snapshot["coverage_note"] = (
+            "PARTIAL BY CONSTRUCTION: this catalog covers only the raw present "
+            "on this machine, not the whole API listing window. It exists so "
+            "retention can treat the local raw as catalogued; it must not be "
+            "read as a complete record of the submission's public episodes."
+        )
     # The API does not expose a lifecycle-complete flag or pagination contract.
     snapshot["listing_complete"] = False
     lineage = {key: value for key, value in {
@@ -169,13 +223,26 @@ def main():
     document = manifest(
         destination, "submission", args.submission_id, team=args.team,
         lineage=lineage, snapshot=snapshot,
+        skip_unresolvable=local_scope,
     )
-    require_listing_coverage(document, listing)
+    if not local_scope:
+        require_listing_coverage(document, listing)
     output = os.path.join(
         args.catalog_root, "submissions", f"{args.submission_id}.json"
     )
     write_manifest(document, output)
+    print(f"team aliases: {list(args.team)}")
     print(json.dumps(document["summary"], sort_keys=True))
+    if snapshot.get("unresolved_team_count"):
+        print(f"[warn] {snapshot['unresolved_team_count']} episode(s) matched no "
+              f"alias of ours; see snapshot.unresolved_team_episodes in {output}",
+              file=sys.stderr)
+    # Kaggle runs exactly one VALIDATION self-play episode per submission, with
+    # our name on both seats. More than one means either a re-run or a third
+    # party reusing a former name, and the latter would corrupt win rates.
+    if document["summary"].get("self_play_episodes", 0) > 1:
+        print("[warn] more than one two-seat-ours episode: check for a third "
+              "party holding a former team name", file=sys.stderr)
     print(f"catalog: {output}")
 
 

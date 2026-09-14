@@ -20,6 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from tools.operator_identity import team_name_aliases  # noqa: E402
 from tools.replay_io import discover_episode_files, load_episode, team_seats  # noqa: E402
 
 
@@ -148,10 +149,15 @@ def audit_episode(path, team):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("replay_root")
-    parser.add_argument("--team", default="Hoo Woo")
+    parser.add_argument("--team", default=",".join(team_name_aliases()),
+                        help="Team name(s) that count as ours, comma-separated. "
+                             "Default: every operator alias (OnlyFarms + former "
+                             "Hoo Woo) — a submission outlives the rename, so a "
+                             "single literal would abort the whole audit.")
     parser.add_argument("--close-loss", type=float, default=6000.0)
     parser.add_argument("--output")
     args = parser.parse_args()
+    args.team = tuple(part.strip() for part in args.team.split(",") if part.strip())
 
     episodes = []
     for path in discover_episode_files(args.replay_root, strict=True):

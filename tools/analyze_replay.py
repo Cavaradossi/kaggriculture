@@ -82,11 +82,14 @@ def tile_counts(farm):
     return counts, animals, weed, free
 
 
-def detect_our_seat(replay, name="Hoo Woo"):
-    """Locate our seat by team name. Falls back to None if absent."""
+def detect_our_seat(replay, name=None):
+    """Locate our seat by current or former team name. None if absent."""
+    from tools.operator_identity import is_our_team_name, team_name_aliases
+
     names = replay.get("info", {}).get("TeamNames", [])
+    wanted = set(team_name_aliases()) if name is None or is_our_team_name(name) else {name}
     for i, n in enumerate(names):
-        if n == name:
+        if n in wanted:
             return i
     return None
 

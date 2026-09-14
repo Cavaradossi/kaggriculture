@@ -62,6 +62,7 @@ the task nor collector changes Codex thinking/model settings or starts a Goal.
 
 `replay/` 是本地原始数据缓存，保持 gitignored。版本库中的可审查真源是
 `replay_catalog/`：只有原始 JSON 存在且字节哈希一致时，catalog 记录才有效。
+Hungarian 时代提交（约 `55397849`–`55931105` 以及 TOP1 误 restore `56205001`）的 raw 可由操作者从 `replay/submissions/<id>/` 删除以瘦身；对应 `replay_catalog/submissions/<id>.json` 保留。缺 raw 时 audit 对该 catalog fail-closed，这是有意的冷档，不是允许把 Hungarian 分数当成现行证据。King / 0909 / Guru / Two Coins / Herd-Safe / aurax7 / v40 的 raw 不按这条删。`replay/reference/top-live/` 不是 Hungarian-only，默认保留。
 
 ## 本轮可验收目标
 
@@ -108,11 +109,22 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
 - submission catalog 必须覆盖 Kaggle API 当前返回窗口中的全部 episode；API 未提供
   生命周期分页/结束标志，因此不能声称 catalog 等于该 submission 的全部历史对局。
   当前窗口之外的历史 episode 只要已下载且哈希未漂移，应允许继续保留。
-- 队伍只按完整名称精确匹配。自博弈记录为 `self_play=true`、
-  `our_seats=[0,1]`、`our_seat=null`，不猜主座位，也不计普通胜率。
-  我方座位匹配用 `replay_catalog/references/operator-identity.json` 的
-  `team_name` / `team_name_aliases` / `former_team_names`（当前 `OnlyFarms`，
-  旧名 `Hoo Woo`）。稳定唯一键是 `kaggle_username=hoowoo` 与 `team_id=16658365`。
+- 队伍按**完整名称精确匹配，但必须对全部别名匹配**。队名可变，且一个 submission
+  会跨越改名，所以同一个 `episodes/` 目录可以合法地同时含 `Hoo Woo`（改名前）与
+  `OnlyFarms`（改名后）两类局——它们属于同一 submission，必须进同一份 catalog。
+  匹配集合取自 `replay_catalog/references/operator-identity.json` 的
+  `team_name` / `team_name_aliases` / `former_team_names`，由
+  `tools/operator_identity.team_name_aliases()` 提供、`tools/replay_io.accepted_team_names()`
+  归一化。catalog 把该集合记在 `team_aliases`，`audit` 用**同一集合**复算，
+  否则旧名局会被误判成哈希漂移。
+  **只按单个字面名匹配是错的**（2026-09-14 修）：实测把某 submission 123 局中的
+  91 局判成"不属于它"，并连带让 retention 认为该目录未编目而拒绝压缩。
+  自博弈记录为 `self_play=true`、`our_seats=[0,1]`、`our_seat=null`，
+  不猜主座位，也不计普通胜率。一个 submission 应**恰好 1 局**自博弈（Kaggle 上传
+  后约 1 秒的 `EPISODE_TYPE_VALIDATION`）；多于 1 局按异常排查——可能是第三方
+  占用了我们的旧队名，那会污染胜率统计。
+  稳定唯一键是 `kaggle_username=hoowoo` 与 `team_id=16658365`（回放里**不含**
+  TeamId，只有可变的 `info.TeamNames` / `info.Agents`，所以只能靠别名集合）。
   **展示名 `CavaradØssi` 不是队名**，不得传给 `--team` 或 `team_seats`。
   GitHub owner `Cavaradossi` 也不是 Kaggle 队名。
 - reference replay 必须是 `DONE/DONE` 并保留原始来源与哈希。冻结池还要求
@@ -126,10 +138,12 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
 
 ```text
 .venv/bin/python tools/sync_submission_replays.py 55422258 \
-  --team 'OnlyFarms' --git-commit <commit> --tag <tag> \
+  --git-commit <commit> --tag <tag> \
   --build-id <build-id> --package-sha256 <sha256>
-# 历史窗若 TeamNames 仍是 Hoo Woo，把 --team 换成那个旧队名。
-# 不要把展示名 CavaradØssi 传给 --team。
+# --team 默认取 operator-identity.json 的全部别名（OnlyFarms + 旧名 Hoo Woo）。
+# 这是跨越改名的 submission 唯一正确的用法；只有整个本地窗口都早于改名时，
+# 才用 --team 'Hoo Woo' 这类单名（语义是"只认这一个名字"，别的局一律判为不可解析）。
+# 多个名字用逗号分隔。不要把展示名 CavaradØssi 传给 --team。
 ```
 
 新增或删除 reference raw 后重建 catalog：
@@ -193,7 +207,33 @@ liquidation(27–29) 汇总。四段只是可解释的报告窗口，不宣称�
 - **Cold**：其余完整 raw 在 catalog 与代表样本核验后压缩归档，释放工作盘空间；
   本轮默认 dry-run，不自动删除任何已有 raw。
 
-`reference/` 不随 submission retention 清理。手工高分样本必须记录
+**压缩的三条硬约束**（2026-09-14 补）：① 压缩端在 `os.remove` 原文件**之前**必须做
+gzip round-trip 校验，读回字节与原文不一致就删掉归档、保留原件、抛错；② 读取端必须
+**透明支持 `.json.gz`**——`tools/replay_io` 按 gzip magic bytes 判定，因此归档后的
+episode 仍可被机制研究读取；③ **全链路容器无关**：`discover_episode_files` 同时接受
+`.json` 与 `.json.gz`；`episode_record` 的 `raw_path` / `bytes` / `sha256` 一律按
+**解压后的载荷**归一化（`episode_identity_path`），所以同一 episode 压缩前后的记录
+完全相同；`replay_catalog.py audit` 接受 `.gz` 兄弟文件，并把"同一 episode 存在两个
+容器"报成 `duplicate replay container`；`sync_submission_replays.py` 把已压缩的局视为
+"已在本地"，否则会白白重下 ~22 MB/局。缺 ② 或 ③，压缩就是把它变成死档，或让审计把
+留存压缩误报成 raw 损坏。
+
+`reference/` 不随 submission 的三层留存自动清理（它是外部样本，不是 submission）。
+冻结的 reference raw 用**显式**的 `retain_replays.py --include-reference` 单独压缩归档，
+默认关闭；这不是 tier 规则的一部分，也不会被 submission 留存顺带触发。任何情况下都
+不得因压缩而丢失 episode。
+
+**局部窗口 catalog（`sync_submission_replays.py --scope local`）**：默认 `--scope api`
+要求 catalog 覆盖整个 API listing 窗口；当某个历史 submission 的窗口里有大量未下载的
+episode 时，为解锁 cold 压缩而去下载它们往往得不偿失（实测：补 314 局 ≈9.7 GiB 只为换
+8.41 GiB 压缩）。`--scope local` 允许生成一个**显式自述为局部**的 catalog：只覆盖本机
+已有的 raw，`episode_listing_scope = "local_raw_only"` 并附 `coverage_note`，同时把
+无法解析两座位队名的 episode 记入 `unresolved_team_episodes`（不静默丢弃）。
+**这种 catalog 只可用于留存分层判定，不得当作该 submission 公开局的完整记录，也不得
+用于覆盖率或胜率类结论。** 同一 submission 的显示名会在生命周期中改变（`Hoo Woo` →
+`OnlyFarms`），因此目录里混名是正常的，不是数据损坏。
+
+手工高分样本必须记录
 `captured_at`、当时可见的 rank/score（若可得）、环境版本、选择规则和策略簇；
 按行为聚类去重，并拆分 tuning 与 holdout。当前 reference 适合研究双扩地、
 高产和开放环压力，但不是无偏的 top benchmark，也不能直接当 reactive 胜率 oracle。
