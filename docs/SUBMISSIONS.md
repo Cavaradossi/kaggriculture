@@ -78,6 +78,7 @@ Artifact ID / submission IDs / source commit
 - **线上证据与观察窗口**：observer CLI 快照为 Herd-Safe `2026-09-13T04:56:21.908976Z`、Two Coins `2026-09-13T04:57:24.719863Z`，均 COMPLETE。两个 8 局有界 raw manifest 分别在 `replay_catalog/references/onlyfarms-56178485-bounded-2026-09-13.json` 与 `onlyfarms-56176853-bounded-2026-09-13.json`，各已通过同目录 raw audit；结果为 `2W/0D/6L` 与 `2W/2D/4L`。样本不是完整 API 窗口，仍没有 `replay_catalog/submissions/<id>.json`。
 - **已知风险或反证**：两包均无 annotated `sub/` tag，archive 根也没有默认发布合同所需 `LICENSE.txt`；外部许可未审查。故二者即使当前占据 latest-two，也不是可恢复、可审计的 active incumbent；不得据动态分数或该有界样本轮换。
 - **结论与适用边界**：`PARTIAL_REVIEW` / `WAITING_FOR_CONVERGENCE`。先完成 lineage、许可、包重建和 replay catalog 审计，才可重新评估安全锚身份。
+- **2026-09-14 指定变更（操作者决定）**：**不再指定任何命名 incumbent**。线上安全锚＝当前 latest-two 的两个槽位（`captured_at` **2026-09-14T00:12:36Z**：`56207479` aurax7 reactive-v4 **2559.5**、`56207467` Ahmed v40 **1770.0**）。`replay_catalog/submission_artifacts.json` 的 `current_incumbent_artifact_id` 置为 `null`，因此 `submission_guard` 会拒绝一切 restore（它只在该指针非空且被点名时才放行）——这是**有意冻结 restore 通道**，避免 2026-09-13 把 Hungarian 包拉回槽位的事故重演。本小节与 Two Coins 自此只作历史谱系记录，**不再是安全锚**。
 ### ART-AURAX7-REACTIVE-V4-ISOLATED
 
 - **Submissions/source**：`56207479`；上传文件 `sub-aurax7v4-isolated.tar.gz`。本机无原包，无 `sub/` tag。
