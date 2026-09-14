@@ -93,21 +93,6 @@
       "note": "Isolated shop-router-0909 whole package plus ONLINE PASS wrapper. Operator authorized displacing King restore 56114315."
     },
     {
-      "artifact_id": "ART-OSS-HERD-SAFE-2700",
-      "submission_ids": [
-        "56178485"
-      ],
-      "canonical_sha256": "b98b64024dce940772ce26ff0c8803518547355421ec5e755e5edd330844b4e1",
-      "canonical_sha256_v3": "b98b64024dce940772ce26ff0c8803518547355421ec5e755e5edd330844b4e1",
-      "source_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977",
-      "package_sha256": "c39aaffaca3401fab080f169debce46cb93b2a117c71153e4ffa54430a38aa1f",
-      "source": "dist/sub-herd-safe-2700-isolated-56178485.tar.gz",
-      "fixture": "tests/fixtures/submissions/herd-safe-2700",
-      "source_tag": null,
-      "license_status": "UNVERIFIED",
-      "note": "Archive members match the frozen fixture. No annotated submission tag, license review, LICENSE.txt package member, or audited replay manifest exists. Not an incumbent safety anchor."
-    },
-    {
       "artifact_id": "ART-OSS-TWO-COINS-ISOLATED",
       "submission_ids": [
         "56176853"
@@ -157,20 +142,6 @@
       "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected."
     },
     {
-      "artifact_id": "ART-OSS-TWO-COINS-ISOLATED",
-      "submission_ids": [
-        "56176853"
-      ],
-      "canonical_sha256": "f5a5b6ea7d0b5ce738ff0dbb443d964552899d22934fcf7ff0082498d545b26f",
-      "canonical_sha256_v1": "e7f2f166e26e485f48c80e83c15b00b188f38acb34b14c4f806c6c7d009f675f",
-      "canonical_sha256_v2": "d5340c9664917a806383bdc7ba70dea23d352c542aa07bc9e8c7b9461bdca033",
-      "canonical_sha256_v3": "f5a5b6ea7d0b5ce738ff0dbb443d964552899d22934fcf7ff0082498d545b26f",
-      "behavior_fingerprint": "1c5e277a2f169fdae02cb33d64b9b85dee8a72c2a7ad627635392bc04d8f3e7c",
-      "source": "dist/sub-two-coins-isolated.tar.gz",
-      "note": "Isolated dmitriigluzdov two-coins (sale_horizon=2). Source fixture lives in the local checkpoint a2614b2, not on main; tag target is that checkpoint.",
-      "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected."
-    },
-    {
       "artifact_id": "ART-OSS-HERD-SAFE-2700-ISOLATED",
       "submission_ids": [
         "56178485"
@@ -183,7 +154,12 @@
       "source": "dist/sub-herd-safe-2700-isolated.tar.gz",
       "package_commit": "e49cfaa",
       "note": "Isolated dmitriigluzdov herd-safe sale_horizon=3. Source is byte-frozen in tests/fixtures/submissions/herd-safe-2700 by e49cfaa.",
-      "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected."
+      "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected.",
+      "source_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977",
+      "package_sha256": "c39aaffaca3401fab080f169debce46cb93b2a117c71153e4ffa54430a38aa1f",
+      "fixture": "tests/fixtures/submissions/herd-safe-2700",
+      "source_tag": null,
+      "license_status": "UNVERIFIED"
     },
     {
       "artifact_id": "ART-SALE-DEPTH-PRIORITY-E01",
