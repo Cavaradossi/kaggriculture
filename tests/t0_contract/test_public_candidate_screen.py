@@ -2,9 +2,12 @@ from tools.public_candidate_screen import (
     classify_panel_resolution,
     parse_named_path,
     parse_named_sha256,
+    run_pair_jobs,
     verify_candidate_sources,
+    worker_count,
     summarize_games,
 )
+from pathlib import Path
 
 
 def test_parse_named_path_requires_explicit_name():
@@ -39,6 +42,43 @@ def test_candidate_source_hash_guard_rejects_wrong_bytes(tmp_path):
         assert "SHA256 mismatch" in str(exc)
     else:
         raise AssertionError("source hash mismatch was not rejected")
+
+
+def test_worker_count_rejects_non_positive_values():
+    assert worker_count("2") == 2
+    try:
+        worker_count("0")
+    except Exception as exc:
+        assert "positive" in str(exc)
+    else:
+        raise AssertionError("zero workers should be rejected")
+
+
+def test_pair_jobs_preserve_candidate_opponent_order(monkeypatch, tmp_path):
+    first = tmp_path / "first.py"
+    second = tmp_path / "second.py"
+    opponent = tmp_path / "opponent.py"
+    first.write_text("", encoding="utf-8")
+    second.write_text("", encoding="utf-8")
+    opponent.write_text("", encoding="utf-8")
+
+    def fake_run_file_games(opponent_path, candidate_path, seeds, seats):
+        value = 2.0 if Path(candidate_path).name == "second.py" else 1.0
+        return [(seed, value, 0.0, "DONE") for seed in seeds for _seat in seats]
+
+    monkeypatch.setattr(
+        "tools.public_candidate_screen.run_file_games",
+        fake_run_file_games,
+    )
+    rows = run_pair_jobs(
+        [("first", first), ("second", second)],
+        [("opponent", opponent)],
+        [7],
+        {},
+        1,
+    )
+    assert [row["candidate"] for row in rows] == ["first", "first", "second", "second"]
+    assert [row["candidate_reward"] for row in rows] == [1.0, 1.0, 2.0, 2.0]
 
 
 def test_summarize_games_uses_seed_clusters():

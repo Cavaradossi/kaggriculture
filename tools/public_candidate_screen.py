@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import math
@@ -50,6 +51,13 @@ def resolve_path(path: str) -> Path:
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def display_path(path: Path) -> str:
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def verify_candidate_sources(
@@ -138,6 +146,80 @@ def classify_panel_resolution(
     return "RESOLVED"
 
 
+def worker_count(value: str) -> int:
+    try:
+        count = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("workers must be a positive integer") from exc
+    if count < 1:
+        raise argparse.ArgumentTypeError("workers must be a positive integer")
+    return count
+
+
+def _run_pair(job: tuple) -> list[dict]:
+    (
+        candidate_name,
+        candidate_path,
+        candidate_sha256,
+        opponent_name,
+        opponent_path,
+        seeds,
+    ) = job
+    raw_games = run_file_games(
+        str(opponent_path),
+        str(candidate_path),
+        seeds,
+        [True, False],
+    )
+    rows = []
+    for index, (seed, candidate_reward, opponent_reward, status) in enumerate(raw_games):
+        candidate_value = float(candidate_reward or 0.0)
+        opponent_value = float(opponent_reward or 0.0)
+        rows.append({
+            "candidate": candidate_name,
+            "candidate_path": display_path(candidate_path),
+            "candidate_sha256": candidate_sha256,
+            "opponent": opponent_name,
+            "opponent_path": display_path(opponent_path),
+            "seed": seed,
+            "candidate_first": index % 2 == 0,
+            "candidate_reward": candidate_value,
+            "opponent_reward": opponent_value,
+            "status": status,
+            "outcome": _game_outcome(candidate_value, opponent_value),
+        })
+    return rows
+
+
+def run_pair_jobs(
+    candidates: list[tuple[str, Path]],
+    opponents: list[tuple[str, Path]],
+    seeds: list[int],
+    candidate_hashes: dict[str, str],
+    workers: int,
+) -> list[dict]:
+    jobs = [
+        (
+            candidate_name,
+            candidate_path,
+            candidate_hashes.get(candidate_name),
+            opponent_name,
+            opponent_path,
+            seeds,
+        )
+        for candidate_name, candidate_path in candidates
+        for opponent_name, opponent_path in opponents
+    ]
+    if workers <= 1:
+        grouped_rows = [_run_pair(job) for job in jobs]
+    else:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=min(workers, len(jobs))
+        ) as executor:
+            grouped_rows = list(executor.map(_run_pair, jobs))
+    return [row for rows in grouped_rows for row in rows]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", action="append", type=parse_named_path, required=True)
@@ -146,6 +228,12 @@ def main() -> int:
     parser.add_argument("--seeds", required=True)
     parser.add_argument("--out-jsonl", type=Path, required=True)
     parser.add_argument("--out-summary", type=Path, required=True)
+    parser.add_argument(
+        "--workers",
+        type=worker_count,
+        default=1,
+        help="parallel candidate/opponent pairs; 1 preserves serial execution",
+    )
     args = parser.parse_args()
 
     seeds = [int(item) for item in args.seeds.split(",") if item]
@@ -159,28 +247,10 @@ def main() -> int:
                 raise FileNotFoundError(f"{label} {name}: {path}")
 
     args.out_jsonl.parent.mkdir(parents=True, exist_ok=True)
-    rows: list[dict] = []
+    rows = run_pair_jobs(candidates, opponents, seeds, candidate_hashes, args.workers)
     with args.out_jsonl.open("w", encoding="utf-8", newline="\n") as handle:
-        for candidate_name, candidate_path in candidates:
-            for opponent_name, opponent_path in opponents:
-                raw_games = run_file_games(str(opponent_path), str(candidate_path), seeds, [True, False])
-                for index, (seed, candidate_reward, opponent_reward, status) in enumerate(raw_games):
-                    row = {
-                        "candidate": candidate_name,
-                        "candidate_path": str(candidate_path.relative_to(ROOT)),
-                        "candidate_sha256": candidate_hashes.get(candidate_name),
-                        "opponent": opponent_name,
-                        "opponent_path": str(opponent_path.relative_to(ROOT)),
-                        "seed": seed,
-                        "candidate_first": index % 2 == 0,
-                        "candidate_reward": float(candidate_reward or 0.0),
-                        "opponent_reward": float(opponent_reward or 0.0),
-                        "status": status,
-                        "outcome": _game_outcome(float(candidate_reward or 0.0), float(opponent_reward or 0.0)),
-                    }
-                    rows.append(row)
-                    handle.write(json.dumps(row, sort_keys=True) + "\n")
-                    handle.flush()
+        for row in rows:
+            handle.write(json.dumps(row, sort_keys=True) + "\n")
 
     by_pair: dict[str, dict] = {}
     by_candidate: dict[str, list[dict]] = {}
@@ -226,6 +296,7 @@ def main() -> int:
         "candidates": [name for name, _path in candidates],
         "candidate_sha256": candidate_hashes,
         "opponents": [name for name, _path in opponents],
+        "workers": args.workers,
         "pairs": by_pair,
         "candidates_summary": candidate_summary,
         "panel_resolution": panel_resolution,
