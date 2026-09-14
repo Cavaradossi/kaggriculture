@@ -285,8 +285,34 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 ## 5. 滚动目标与计划模式
 
+### CARD-OSS-ROUND-ROBIN
+
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；
+  **distance_to_upload**：本地天梯 -> 来源复核 -> 独立闭环候选门。
+- **状态**：`PLAN_READY`。这是本分支唯一的当前研究卡。
+- **Problem**：`EVAL-01`、`POLICY-01`。
+- **观察 -> 假设 -> 方案 -> 结论边界**：标准考官对 V4/V5/V41 层出现
+  `SATURATED_NO_RESOLUTION`，无法排序。假设强度相近的候选互打会恢复
+  分辨力；方案是源码哈希锁定的无向 pair、双座位、固定 seed 集、按 seed
+  聚合，并同时报告 Wilson、现金差和尾部表现。天梯只给本地相对座次，
+  不预测线上排名，也不自动授权上传。
+- **候选输入**：`src/agent/experiments/prereg/oss_round_robin.json` 中的
+  11 个源码不同条目；同字节路径只保留一次。V42/Guru/Rohitt 的相同
+  seed-0 身份指纹只作为行为族注记，不当作三个独立机制。
+- **划分**：`5200–5207`，双座位；holdout 不使用。精确源码哈希、捕获索引、
+  family/behavior 注记随清单保存。55 个无向 pair，共 880 局。
+- **门禁**：manifest 哈希、无 self-play、双座位、逐局 `DONE`/失败不丢失、
+  seed-cluster 汇总及输出可复现测试必须通过。`effective_workers =
+  min(requested_workers, pair_count)`；4x4 通常使用 4–8。新代码先与当前
+  高位候选做定位是待测假设，不能自动替代完整天梯。
+- **禁止**：上传、restore、改根 `main.py`、读取 holdout、把本地座次写成
+  线上强弱或从天梯直接晋级。
+
+当前状态从上一轮 `STOP_AND_REPORT` 重新进入研究，仅因操作者明确指定本卡；
+V42 线上初始分数与最新-two 规则仍不因本卡改变。
+
 公开可执行父底盘上的本轮**模块级组合**已在 train screen 失败收口；
-当前没有 `PLAN_READY` 卡。下一步须重新进行 portfolio review，不能自动
+当前没有其它 `PLAN_READY` 卡。下一步须重新进行 portfolio review，不能自动
 继续 opening、grain 或 service 邻域。V39/V41 均不因此进入 production 或上传。
 工厂 FOUNDATION + 败局 DIAGNOSTIC 的结果仍只作输入，不在旧分支续做。买 32 /
 留 5 与开局买麦邻域关闭。

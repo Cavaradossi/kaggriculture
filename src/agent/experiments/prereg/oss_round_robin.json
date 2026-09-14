@@ -1,0 +1,173 @@
+{
+  "card_id": "CARD-OSS-ROUND-ROBIN",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "local ladder -> source review -> separate closed-loop candidate gate",
+  "problem_ids": [
+    "EVAL-01",
+    "POLICY-01"
+  ],
+  "hypothesis": "When the standard external panel is saturated, a source-locked round robin among distinct executable public agents can provide a useful local ordering and identify a small set of candidates for later closed-loop evaluation. The local ordering is not assumed to predict public leaderboard order.",
+  "observation_assumption_solution_conclusion": {
+    "observation": "V4, V5, V41 and related candidates have no losing observation against the current standard panel, so that panel cannot distinguish them.",
+    "assumption": "Candidates with comparable strength will produce more informative pairwise outcomes than a saturated external panel.",
+    "solution": "Run every unordered pair with both seats on one fixed seed block, retain raw cash/status rows, and aggregate only after collapsing mirrored seats by seed.",
+    "conclusion_rule": "Report local ordering and uncertainty; do not infer online ranking, mechanism value, or upload eligibility from the ladder alone."
+  },
+  "source_manifest": {
+    "capture_index": "replay_catalog/references/oss-captures-2026-09-15-latest.json",
+    "source_storage": "gitignored .research/open_source only",
+    "duplicate_rule": "exact source bytes are admitted once; behavior-family aliases remain annotated",
+    "candidate_files": [
+      {
+        "name": "v39",
+        "path": ".research/open_source/extracted_agents/v39/main.py",
+        "source_sha256": "708c7485fa964853b193f175dcd83020602c005e159ce82e38dc350b22e970c8",
+        "capture_ref": "ahmedberatozer/kaggriculture-v39-ready-before-the-rush",
+        "family_id": "tape-shoprouter-first2shops144-plan648-13",
+        "behavior_digest": null,
+        "notes": "canonical source; distinct from V41"
+      },
+      {
+        "name": "v41",
+        "path": ".research/open_source/extracted_agents/v41/main.py",
+        "source_sha256": "8951ff93742015cba535b125223cf2e541bb7b602080fc4584f30c2613d210f3",
+        "capture_ref": "ahmedberatozer/kaggriculture-v41-review-candidate",
+        "family_id": "tape-shoprouter-first2shops144-plan648-13",
+        "behavior_digest": null,
+        "notes": "canonical source"
+      },
+      {
+        "name": "aurax_v4",
+        "path": ".research/open_source/extracted_agents/aurax_v4/main.py",
+        "source_sha256": "3dd123c5b484b533eb5b6d50a4d549433d715c92efb79a7dbe8e1e324c3c32e8",
+        "capture_ref": "aurax7/kaggriculture-shop-router-reactive-v4",
+        "family_id": "tape-shoprouter-first2shops144-plan648-13",
+        "behavior_digest": null,
+        "notes": "canonical source"
+      },
+      {
+        "name": "aurax_v5_exact",
+        "path": ".research/open_source/extracted_agents/aurax7__kaggriculture-shop-router-reactive-v5/capture-dhkm78hy/main.py",
+        "source_sha256": "7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea",
+        "capture_ref": "aurax7/kaggriculture-shop-router-reactive-v5",
+        "family_id": "tape-shoprouter-first2shops144-plan648-13",
+        "behavior_digest": null,
+        "notes": "exact captured source; do not use the old convenience path"
+      },
+      {
+        "name": "ahmed_v42",
+        "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
+        "source_sha256": "ffeb182b4dfcba9f8be87b45549a3259e6497898d37925dcfab061cb97aa81ae",
+        "capture_ref": "ahmedberatozer/kaggriculture-v42-production-that-fits-the-marke",
+        "family_id": "behavior-08b57dc4",
+        "behavior_digest": "08b57dc48e7a",
+        "notes": "same seed-0 identity probe as Guru dynamic and Rohitt; not three independent mechanisms"
+      },
+      {
+        "name": "lynn_farming_v4",
+        "path": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py",
+        "source_sha256": "82d87084a84d4249f93a663dbc706104177cefbec5c82b712958c5ce1623f3e8",
+        "capture_ref": "lynnsakurai/farming-score-v4-a-better-shop",
+        "family_id": "unclassified",
+        "behavior_digest": null,
+        "notes": "distinct executable source; family requires ladder evidence"
+      },
+      {
+        "name": "guru_dynamic",
+        "path": ".research/open_source/extracted_agents/guruprasaathas111__kaggriculture-fully-dynamic-autonomous-agent/capture-tfqqryu8/main.py",
+        "source_sha256": "ec4f7128b564d5ca3a9ca316848ed0c2a98d7b2f8f176ab30287f13695755d2b",
+        "capture_ref": "guruprasaathas111/kaggriculture-fully-dynamic-autonomous-agent",
+        "family_id": "behavior-08b57dc4",
+        "behavior_digest": "08b57dc48e7a",
+        "notes": "same seed-0 identity probe as Ahmed V42 and Rohitt; not an independent strength claim"
+      },
+      {
+        "name": "rohitt_route",
+        "path": ".research/open_source/extracted_agents/rohitt94__kaggriculture-route-replay-agent/capture-rip2kyp0/main.py",
+        "source_sha256": "1b1da245d739ff6721e9137c6794a2cb7e3915f3ec04f23324338f97be5fd2bb",
+        "capture_ref": "rohitt94/kaggriculture-route-replay-agent",
+        "family_id": "behavior-08b57dc4",
+        "behavior_digest": "08b57dc48e7a",
+        "notes": "same seed-0 identity probe as Ahmed V42 and Guru dynamic; not an independent strength claim"
+      },
+      {
+        "name": "shop0913",
+        "path": ".research/open_source/extracted_agents/shop0913/main.py",
+        "source_sha256": "77cf67723a753be957cf70fdb8abbce7ef5c020299e8acd16ed8d2dc8b929dfa",
+        "capture_ref": "yhay81/shop-router-0913",
+        "family_id": "tape-shoprouter-0913-first2shops144-plan648-29",
+        "behavior_digest": null,
+        "notes": "distinct 29-tape family"
+      },
+      {
+        "name": "land_r10",
+        "path": ".research/open_source/extracted_agents/land_r10/submission.py",
+        "source_sha256": "3b8a1d4d0115968dbef2b3414b23346653cd402fe006c37bed63b30a27854423",
+        "capture_ref": "xuantianfengwu/kaggriculture-hour-4-financing-allocator-r10",
+        "family_id": "unclassified",
+        "behavior_digest": null,
+        "notes": "executable source; family requires ladder evidence"
+      },
+      {
+        "name": "arsgorynich_v40",
+        "path": ".research/open_source/extracted_agents/arsgorynich__kaggriculture-v40-challenger/main.py",
+        "source_sha256": "46b958c244520449d69adc9c98e888f6e7b4a4fe6dc8d4f35448445bdd07b5f5",
+        "capture_ref": "arsgorynich/kaggriculture-v40-challenger",
+        "family_id": "unclassified",
+        "behavior_digest": null,
+        "notes": "seed-0 identity did not prove full behavioral equivalence; retain as a separate source"
+      }
+    ]
+  },
+  "allocation": {
+    "train": {
+      "lo": 5200,
+      "hi": 5207,
+      "seeds": [
+        5200,
+        5201,
+        5202,
+        5203,
+        5204,
+        5205,
+        5206,
+        5207
+      ]
+    },
+    "seats": "both",
+    "holdout": "not used by this card"
+  },
+  "metrics": [
+    "DONE/DONE and isolated-agent failures",
+    "per-game cash W/D/L",
+    "per-pair seed-cluster W/D/L and paired_score",
+    "candidate-level Wilson interval, mean margin, CVaR10, crash count",
+    "source SHA-256 and capture provenance"
+  ],
+  "gates": {
+    "tool_gate": "manifest hashes, pair enumeration, both seats, seed clustering, crash retention, and deterministic output tests pass",
+    "ladder_output": "rank only as local relative order with uncertainty; no upload or production conclusion",
+    "incremental_rule": "a future new source may first face the current ladder leader for triage, but this is an assumption requiring measurement and cannot replace the full ladder automatically"
+  },
+  "budget": {
+    "pair_count": 55,
+    "games": 880,
+    "worker_rule": "effective_workers = min(requested_workers, pair_count); for a 4x4 ladder normally use 4-8"
+  },
+  "forbidden": [
+    "Kaggle upload",
+    "restore",
+    "production main.py changes",
+    "holdout access",
+    "treating a seed-0 behavior fingerprint as proof of equivalence",
+    "treating local ladder order as public leaderboard order"
+  ],
+  "deliverables": [
+    "tools/oss_round_robin.py",
+    "tests/t0_contract/test_oss_round_robin.py",
+    "src/agent/experiments/results/oss_round_robin/ladder.jsonl",
+    "src/agent/experiments/results/oss_round_robin/summary.json"
+  ]
+}
