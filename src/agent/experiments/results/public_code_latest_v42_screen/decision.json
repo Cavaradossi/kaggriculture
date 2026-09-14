@@ -25,8 +25,16 @@
     "train": {
       "seeds": "5296-5303",
       "games": 16,
-      "game_wdl": {"W": 14, "D": 2, "L": 0},
-      "seed_cluster_wdl": {"W": 7, "D": 1, "L": 0},
+      "game_wdl": {
+        "W": 14,
+        "D": 2,
+        "L": 0
+      },
+      "seed_cluster_wdl": {
+        "W": 7,
+        "D": 1,
+        "L": 0
+      },
       "paired_score": 0.9375,
       "ci_low": 0.5976960535308933,
       "mean_margin": 2443.5,
@@ -35,8 +43,16 @@
     "validation": {
       "seeds": "5304-5319",
       "games": 32,
-      "game_wdl": {"W": 24, "D": 8, "L": 0},
-      "seed_cluster_wdl": {"W": 12, "D": 4, "L": 0},
+      "game_wdl": {
+        "W": 24,
+        "D": 8,
+        "L": 0
+      },
+      "seed_cluster_wdl": {
+        "W": 12,
+        "D": 4,
+        "L": 0
+      },
       "paired_score": 0.875,
       "ci_low": 0.6397666856325173,
       "mean_margin": 1742.0,
@@ -45,8 +61,16 @@
     "holdout": {
       "seeds": "5320-5335",
       "games": 32,
-      "game_wdl": {"W": 24, "D": 6, "L": 2},
-      "seed_cluster_wdl": {"W": 12, "D": 3, "L": 1},
+      "game_wdl": {
+        "W": 24,
+        "D": 6,
+        "L": 2
+      },
+      "seed_cluster_wdl": {
+        "W": 12,
+        "D": 3,
+        "L": 1
+      },
       "paired_score": 0.84375,
       "ci_low": 0.6041210596215869,
       "mean_margin": 1939.875,
@@ -55,8 +79,16 @@
     "combined": {
       "seeds": "5296-5335",
       "games": 80,
-      "game_wdl": {"W": 62, "D": 16, "L": 2},
-      "seed_cluster_wdl": {"W": 31, "D": 8, "L": 1},
+      "game_wdl": {
+        "W": 62,
+        "D": 16,
+        "L": 2
+      },
+      "seed_cluster_wdl": {
+        "W": 31,
+        "D": 8,
+        "L": 1
+      },
       "paired_score": 0.875,
       "ci_low": 0.7388757932976187,
       "ci_high": 0.9454058022645873,
@@ -68,21 +100,34 @@
     "lynn_farming_score_v4_train": {
       "seeds": "5296-5303",
       "games": 16,
-      "game_wdl": {"W": 12, "D": 4, "L": 0},
-      "seed_cluster_wdl": {"W": 6, "D": 2, "L": 0},
+      "game_wdl": {
+        "W": 12,
+        "D": 4,
+        "L": 0
+      },
+      "seed_cluster_wdl": {
+        "W": 6,
+        "D": 2,
+        "L": 0
+      },
       "paired_score": 0.875,
       "reason": "descriptive train-only source; not part of the upload gate"
     },
     "extra_seed_5336": {
       "status": "DONE_DONE",
-      "reward": [100302.0, 97363.0],
+      "reward": [
+        100302.0,
+        97363.0
+      ],
       "reason": "release smoke only; consumed and not counted in the promotion gate"
     }
   },
   "package": {
     "path": "dist/sub-ahmed-v42-isolated.tar.gz",
     "size_bytes": 132547,
-    "members": ["main.py"],
+    "members": [
+      "main.py"
+    ],
     "canonical_sha256_v1": "721b49cbbc21f79a702e574c06e9ab4e6adc6c6e5e34b17d35ec23957351a8f5",
     "canonical_sha256_v2": "ed742e2b46a30d3d9e9b45d665bd0b51276b25f20432f046d33d9f116e50c436",
     "canonical_sha256_v3": "61551ca6f4f728d58a08625ff18d5ae1b7ddd96b05d935dc7fdb8d991d9b9f09",
@@ -105,9 +150,15 @@
     "uploaded_at": "2026-09-14T16:24:56.527000Z",
     "post_upload_cli_captured_at": "2026-09-14T16:25:06.2354997Z",
     "status": "PENDING",
-    "latest_two": ["56235304", "56227059"],
+    "latest_two": [
+      "56235304",
+      "56227059"
+    ],
     "num_allowed_now": 3,
-    "wait_until_at_least": "2026-09-14T18:24:56.527000Z"
+    "wait_until_at_least": "2026-09-14T18:24:56.527000Z",
+    "latest_cli_status": "COMPLETE",
+    "latest_public_score": 600.0,
+    "latest_cli_captured_at": "2026-09-14T16:29:10.6759826Z"
   },
   "next": "WAIT_FOR_CONVERGENCE"
 }

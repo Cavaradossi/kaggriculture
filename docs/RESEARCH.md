@@ -28,10 +28,10 @@ Ahmed V42、Guru dynamic、Rohitt route replay 源码哈希不同但 seed-0-vs-P
 `[0.739, 0.945]`，0 crash。V42 单文件包
 `dist/sub-ahmed-v42-isolated.tar.gz` canonical v3 `61551ca6...9f09`，
 submission guard 返回 `allowed: true`。Kaggle submission `56235304` 上传于
-**2026-09-14T16:24:56.527000Z**；CLI **2026-09-14T16:25:06.2354997Z**
-状态 `PENDING`，无 publicScore，latest-two 为 `{56235304, 56227059}`。
+**2026-09-14T16:24:56.527000Z**；CLI **2026-09-14T16:29:10.6759826Z**
+状态 COMPLETE，publicScore **600.0**，latest-two 为 `{56235304, 56227059}`。
 满 2h 最早 **2026-09-14T18:24:56.527000Z**（北京 2026-09-15 02:24:56），
-当前只能记为 `WAITING_FOR_CONVERGENCE`。根 `main.py` / `actions.json` /
+当前只能记为 `WAITING_FOR_CONVERGENCE`；初始 600.0 不作收敛或轮换判断。根 `main.py` / `actions.json` /
 `LICENSE.txt` 未改；seed `5336` 只用于额外 release smoke，不计入晋级样本。
 
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，

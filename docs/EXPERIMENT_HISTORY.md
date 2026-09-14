@@ -12,8 +12,9 @@
   `[0.739, 0.945]`，0 crash。Lynn Farming Score V4 只做 train 描述，不晋级。
 - 决策：`DECIDED_ACCEPT_UPLOADED_WAITING_FOR_CONVERGENCE`。不改根 production；
   隔离 V42 单文件包已上传为 `56235304`，上传时间
-  **2026-09-14T16:24:56.527000Z**；CLI **2026-09-14T16:25:06.2354997Z**
-  状态 `PENDING`，latest-two 为 `{56235304, 56227059}`。满 2h 最早
+  **2026-09-14T16:24:56.527000Z**；CLI **2026-09-14T16:29:10.6759826Z**
+  状态 COMPLETE，publicScore **600.0**，latest-two 为 `{56235304, 56227059}`。
+  初始 600.0 不作收敛或轮换判断。满 2h 最早
   **2026-09-14T18:24:56.527000Z**。
 - 证据：`src/agent/experiments/prereg/public_code_latest_v42_screen.json`；
   `src/agent/experiments/results/public_code_latest_v42_screen/`。
