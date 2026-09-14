@@ -183,7 +183,8 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 ### CARD-AURAX-V5-EXACT-CAPTURE-SCREEN
 
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；
-  **状态**：`PLAN_READY`；**Problem**：`POLICY-01`、`EVAL-01`。
+  **distance_to_upload**：`train_screen_first`；**状态**：`PLAN_READY`；
+  **Problem**：`POLICY-01`、`EVAL-01`。
 - **Observation → assumption → solution**：旧卡暴露了“执行臂路径”和“登记来源”
   可以脱离的问题。规范化源码相同只能说明换行差异，不能替代 exact provenance。
   新卡假设登记 capture 在精确来源锁定后才值得评价；先对路径和 SHA-256 做硬校验，
