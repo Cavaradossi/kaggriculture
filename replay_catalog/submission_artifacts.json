@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "hash_kind": "versioned-canonical-tar-members-sha256",
-  "current_incumbent_artifact_id": "ART-OSS-HERD-SAFE-2700-ISOLATED",
+  "current_incumbent_artifact_id": null,
   "artifacts": [
     {
       "artifact_id": "ART-SHIP-MAIN-PRODUCTION",
@@ -176,5 +176,11 @@
       "note": "Original upload package was not retained locally. Hash recomputed from the member set under src/agent/experiments/candidates/sale_depth_priority_e01 on exp/win/sale-depth-priority; treat as RECONSTRUCTED for duplicate detection only.",
       "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected."
     }
-  ]
+  ],
+  "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
+  "anchor_submission_ids": [
+    "56207479",
+    "56207467"
+  ],
+  "anchor_captured_at": "2026-09-14T00:12:36Z"
 }

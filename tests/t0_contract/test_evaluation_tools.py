@@ -138,6 +138,17 @@ def test_restore_blocked_when_incumbent_already_in_latest_two():
     assert result["allowed"] is False
 
 
+def test_restore_blocked_when_no_incumbent_is_designated():
+    """A null registry pointer freezes the restore channel on purpose."""
+    result = submission_plan(
+        {"numAllowedNow": 1}, "incumbent_restore", "INC", "inc-sha", None,
+        [], ["NEW"], incumbent_id="555", incumbent_sha256="inc-sha",
+        incumbent_sha256_version="v3",
+        confirm_restore=True, current_incumbent_artifact_id=None)
+    assert result["allowed"] is False
+    assert "current_incumbent_artifact_id" in result["reason"]
+
+
 def test_restore_allowed_only_for_exact_missing_incumbent():
     limits = {"numAllowedNow": 1}
     wrong = submission_plan(
@@ -232,7 +243,10 @@ def test_artifact_registry_contains_audited_full_hashes():
     with open(path, encoding="utf-8") as handle:
         registry = json.load(handle)
     assert registry["schema_version"] == 1
-    assert registry["current_incumbent_artifact_id"] == "ART-OSS-HERD-SAFE-2700-ISOLATED"
+    assert registry["current_incumbent_artifact_id"] is None
+    assert "no named incumbent" in registry["current_incumbent_policy"].lower()
+    assert registry["anchor_submission_ids"]
+    assert registry["anchor_captured_at"]
     assert registry["artifacts"]
     top1 = next(a for a in registry["artifacts"]
                 if a["artifact_id"] == "ART-TOP1-CAP2")
