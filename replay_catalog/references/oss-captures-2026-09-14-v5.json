@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "oss_notebook_capture_index",
+  "captured_at": "2026-09-14T11:42:56.822083+00:00",
+  "source": "python tools/open_source_lineage_ingest.py --source aurax7/kaggriculture-shop-router-reactive-v5",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "note": "Notebook cells were not executed. Hash/digest equivalence only removes wrappers from the experimental candidate set; it is not a ranking or promotion gate.",
+  "captures": [
+    {
+      "kernel_id": "aurax7/kaggriculture-shop-router-reactive-v5",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-14T11:42:50.008657+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull aurax7/kaggriculture-shop-router-reactive-v5 -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_v5_refresh\\aurax7__kaggriculture-shop-router-reactive-v5\\capture-knpuf98n -m",
+      "source_url": "https://www.kaggle.com/code/aurax7/kaggriculture-shop-router-reactive-v5",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260914_v5_refresh\\aurax7__kaggriculture-shop-router-reactive-v5\\capture-knpuf98n\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "aurax7/kaggriculture-shop-router-reactive-v5",
+        "id_no": 134288201,
+        "title": "Kaggriculture_shop_router_reactive_v5",
+        "code_file": "kaggriculture-shop-router-reactive-v5.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "95766a037a346c3905d417f26c927636e53e007666903c461e0fd2675332ece1",
+      "decoded_main_sha256": "7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea",
+      "extract_path": ".research/open_source/extracted_agents/aurax7__kaggriculture-shop-router-reactive-v5/capture-dhkm78hy/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260914_v5_refresh/aurax7__kaggriculture-shop-router-reactive-v5/capture-knpuf98n/kaggriculture-shop-router-reactive-v5.ipynb",
+          "sha256": "95766a037a346c3905d417f26c927636e53e007666903c461e0fd2675332ece1",
+          "bytes": 347992
+        },
+        {
+          "path": ".research/open_source/pulls_20260914_v5_refresh/aurax7__kaggriculture-shop-router-reactive-v5/capture-knpuf98n/kernel-metadata.json",
+          "sha256": "04714b4e330e2bc5a299830affab7f65234127582ce10d1099fc5c41634485dd",
+          "bytes": 653
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/aurax7__kaggriculture-shop-router-reactive-v5/capture-dhkm78hy/main.py",
+          "sha256": "7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea",
+          "bytes": 342452,
+          "extract_kind": "writefile"
+        }
+      ],
+      "identity_probe": {
+        "seed": 0,
+        "status": "DONE",
+        "error": null,
+        "digest": "08b57dc48e7aed2277e75c26d91344face2485e5a14611ab74f5145eac2de45c",
+        "steps": 720,
+        "reward": 204781.0
+      },
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    }
+  ],
+  "dedup": {
+    "main_sha256": {},
+    "g0_pass_digest": {}
+  }
+}

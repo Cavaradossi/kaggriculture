@@ -68,6 +68,29 @@ def summarize_games(games: list[dict]) -> dict:
     }
 
 
+def _opponent_panel_is_saturated(pair_summary: dict) -> bool:
+    """Return whether this opponent supplies no losing observation."""
+    seed_clusters = pair_summary["seed_clusters"]
+    return (
+        seed_clusters["losses"] == 0
+        or seed_clusters["paired_score"] >= 1.0
+        or seed_clusters["ci_low"] >= 1.0
+    )
+
+
+def classify_panel_resolution(
+    pair_summaries: dict[str, dict],
+    opponent_names: list[str],
+) -> str:
+    """Classify whether every opponent can still distinguish a candidate."""
+    if opponent_names and all(
+        _opponent_panel_is_saturated(pair_summaries[name])
+        for name in opponent_names
+    ):
+        return "SATURATED_NO_RESOLUTION"
+    return "RESOLVED"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", action="append", type=parse_named_path, required=True)
@@ -125,15 +148,27 @@ def main() -> int:
         name: summarize_games(candidate_rows)
         for name, candidate_rows in by_candidate.items()
     }
-    ranking = sorted(
-        candidate_summary,
-        key=lambda name: (
-            candidate_summary[name]["seed_clusters"]["paired_score"],
-            candidate_summary[name]["mean_margin"],
-            candidate_summary[name]["cvar10_reward"],
-        ),
-        reverse=True,
-    )
+    panel_resolution = {
+        candidate_name: classify_panel_resolution(
+            {
+                opponent_name: by_pair[f"{candidate_name}__vs__{opponent_name}"]
+                for opponent_name, _opponent_path in opponents
+            },
+            [opponent_name for opponent_name, _opponent_path in opponents],
+        )
+        for candidate_name, _candidate_path in candidates
+    }
+    ranking = []
+    if "SATURATED_NO_RESOLUTION" not in panel_resolution.values():
+        ranking = sorted(
+            candidate_summary,
+            key=lambda name: (
+                candidate_summary[name]["seed_clusters"]["paired_score"],
+                candidate_summary[name]["mean_margin"],
+                candidate_summary[name]["cvar10_reward"],
+            ),
+            reverse=True,
+        )
     summary = {
         "schema": "public_candidate_screen_v1",
         "seeds": seeds,
@@ -142,16 +177,28 @@ def main() -> int:
         "opponents": [name for name, _path in opponents],
         "pairs": by_pair,
         "candidates_summary": candidate_summary,
+        "panel_resolution": panel_resolution,
         "ranking": ranking,
         "notes": [
             "This is a train screen, not an upload gate.",
             "Wilson n is the number of seed clusters per candidate/opponent.",
             "Public notebook author scores are not used.",
+            "A candidate with no losing observation against every opponent is "
+            "SATURATED_NO_RESOLUTION; the panel cannot rank or accept it.",
         ],
     }
     args.out_summary.parent.mkdir(parents=True, exist_ok=True)
     args.out_summary.write_text(json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8")
-    print(json.dumps({"ranking": ranking, "games": len(rows)}, indent=2))
+    print(
+        json.dumps(
+            {
+                "ranking": ranking,
+                "panel_resolution": panel_resolution,
+                "games": len(rows),
+            },
+            indent=2,
+        )
+    )
     return 0
 
 

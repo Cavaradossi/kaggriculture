@@ -15,6 +15,22 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
+2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
+索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为
+`tape-shoprouter-first2shops144-plan648-13` 家族的 `repair` 后继，notebook SHA-256
+`95766a...2ece1`，提取 `main.py` SHA-256 `7c821b...1e3ea`，engine pin
+`kaggle-environments==1.32.7`，seed-0 PASS 探针 `DONE` / `204781.0`。相对 v4
+的静态差异包括资金化开局、care horizon、wheat reserve、输入保护和动物存活保护；
+这些是代码血缘事实，不是强度排序或晋级证据。Ahmed 当前列表没有 v42+；最新仍为
+v41（列表观测时间 **2026-09-14**，命令输出受 Windows 编码修复后确认）。v5
+尚未进入实验卡、production 或线上提交。
+
+2026-09-14 评估仪器修复：`tools/public_candidate_screen.py` 现对“对每个考官均无负局”的
+候选标记 `SATURATED_NO_RESOLUTION`，并在该面板存在饱和候选时清空 `ranking`；原始逐局、
+逐考官摘要仍保留。该变更只修复可分辨性契约，不改变 production、latest-two、策略代码或
+任何线上提交。契约测试 `tests/t0_contract/test_public_candidate_screen.py` 5 项通过；
+当前仍没有 `PLAN_READY` 卡，也未因此启动新实验。
+
 2026-09-14 收口审计更正：当前 **STOP_AND_REPORT，没有 PLAN_READY**。
 V41 整包筛查与 V39 模块移植是两个历史阶段/卡号，不将它们改名合并或补造预注册。
 `closeout_audit.json` 已逐项重算 240 局，唯一键、源码清单哈希及汇总均吻合。
