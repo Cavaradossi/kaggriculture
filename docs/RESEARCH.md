@@ -15,16 +15,15 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
-2026-09-14 V5 生产候选卡已预注册为唯一当前 `PLAN_READY`：
+2026-09-14 V5 生产候选卡已完成 train 并停止：
 `CARD-AURAX-V5-CANDIDATE-SCREEN`，分支 `exp/win/aurax-v5-candidate`，基线
-`origin/main` `5347e04`。本卡先测试完整 Aurax v5 源包，不拆模块、不改根
-`main.py`、不上传。观察：v5 是 aurax7 reactive 线的新捕获后继，v4 已有线上导入效率，
-V41 是当前已记录的 OnlyFarms 最高线上隔离包；旧三考官面板对强同族候选饱和。
-假设：如果 v5 的资金化开局、care horizon、wheat reserve、输入保护和动物存活保护
-真有价值，完整包应先在加入 `production_0909` 的非饱和闭环面板上不劣于 v4/V41/production，
-并至少对每个同列 peer 有一个严格优势。train seeds `5200-5215`；validation
-`5216-5231`、holdout `5232-5247` 封存到对应门打开。预注册见
-`src/agent/experiments/prereg/aurax_v5_candidate_screen.json`。
+`origin/main` `5347e04`。完整 Aurax v5 源包在 `5200-5215` 双座位、四考官共
+512 局全部 `DONE`，对 Tschinkel、Two Coins、Herd-Safe 2700 和 production_0909
+均为 `32W/0D/0L`；v4 与 V41 也在同一面板无负局。加入 production_0909 仍不足以
+区分同源候选，v5、v4、V41 均为 `SATURATED_NO_RESOLUTION`，因此不排序、不晋级，
+不读取 validation `5216-5231` 或 holdout `5232-5247`，当前没有 `PLAN_READY`。
+结论是“完整 v5 在该 train 面板运行稳定，但考官没有分辨力”，不是“v5 机制已被证伪”。
+决策与逐局证据见 `src/agent/experiments/results/aurax_v5_candidate_screen/`。
 
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
 索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为
@@ -33,8 +32,9 @@ V41 是当前已记录的 OnlyFarms 最高线上隔离包；旧三考官面板�
 `kaggle-environments==1.32.7`，seed-0 PASS 探针 `DONE` / `204781.0`。相对 v4
 的静态差异包括资金化开局、care horizon、wheat reserve、输入保护和动物存活保护；
 这些是代码血缘事实，不是强度排序或晋级证据。Ahmed 当前列表没有 v42+；最新仍为
-v41（列表观测时间 **2026-09-14**，命令输出受 Windows 编码修复后确认）。v5
-尚未进入实验卡、production 或线上提交。
+v41（列表观测时间 **2026-09-14**，命令输出受 Windows 编码修复后确认）。在该静态捕获时，
+v5 尚未进入实验卡、production 或线上提交；随后已进入
+`CARD-AURAX-V5-CANDIDATE-SCREEN`，仍未进入 production 或线上提交。
 
 2026-09-14 评估仪器修复：`tools/public_candidate_screen.py` 现对“对每个考官均无负局”的
 候选标记 `SATURATED_NO_RESOLUTION`，并在该面板存在饱和候选时清空 `ranking`；原始逐局、
@@ -150,7 +150,8 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 ### CARD-AURAX-V5-CANDIDATE-SCREEN
 
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；
-  **distance_to_upload**：`train_screen_first`；**状态**：`PLAN_READY`。
+  **distance_to_upload**：`train_screen_first`；**状态**：
+  `DECIDED_INCONCLUSIVE_SATURATED_TRAIN_PANEL`；**决策**：`STOP_AND_REPORT`。
 - **Problem**：`POLICY-01`、`EVAL-01`。
 - **Observation**：Aurax v5 是 v4 的最新同源后继；v4 已被隔离上传验证导入效率，
   V41 是当前已记录的本队最高线上隔离包。旧筛查面板对 v39/V41/v5 全胜饱和，
@@ -162,12 +163,15 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
   对 `tschinkel`、`two_coins`、`herd_safe_2700`、`production_0909`。不做模块抠取。
 - **划分**：train `5200-5215` 双座位；validation `5216-5231`、holdout `5232-5247`
   均在 train 决策前封存。
-- **门**：v5 需 0 non-DONE，且加入 production 考官后不为
-  `SATURATED_NO_RESOLUTION`；对每个 peer、每个考官 seed-cluster score 不劣，
-  并对每个 peer 至少存在一个严格优势，才进入 validation。否则 `STOP_AND_REPORT`。
+- **结果**：v5 512/512 局 `DONE`，但对四个考官均为 `32W/0D/0L`，seed-cluster
+  `paired_score=1.0`、Wilson 下界 `0.8064`；v4/V41 同样没有负局。
+  `production_0909` 对 Two Coins 和 Herd-Safe 2700 暴露负局，说明工具能分辨弱基线，
+  但不能分辨这三个同源强候选。
+- **门**：v5 的运行安全门通过；面板分辨力门失败，故不进入 validation。
 - **未授权**：上传、restore、改根包、改 `actions.json`、拆模块、读取 validation/holdout。
 - **证据入口**：预注册 `src/agent/experiments/prereg/aurax_v5_candidate_screen.json`；
-  结果将写入 `src/agent/experiments/results/aurax_v5_candidate_screen/`。
+  决策 `src/agent/experiments/results/aurax_v5_candidate_screen/decision.json`；
+  逐局结果 `train_screen.jsonl`；汇总 `train_summary.json`。
 
 ### CARD-OSS-V39-MODULE-COMPOSITION
 
@@ -318,11 +322,12 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 ## 5. 滚动目标与计划模式
 
-公开可执行父底盘上的 V39 模块级组合已在 train screen 失败收口；
-当前唯一 `PLAN_READY` 为 `CARD-AURAX-V5-CANDIDATE-SCREEN`，它从最新
-`origin/main` 测完整 Aurax v5 源包，不继承旧分支的模块抠取 lane。V39/V41 均不因此进入
-production；V41 已作为隔离包上传但未命名 incumbent，v5 尚未上传。工厂 FOUNDATION +
-败局 DIAGNOSTIC 的结果仍只作输入，不在旧分支续做。买 32 / 留 5 与开局买麦邻域关闭。
+公开可执行父底盘上的 V39 模块级组合与 V5 完整包筛查均已停止；
+当前没有 `PLAN_READY`。V39/V41/v5 均不因此进入 production；V41 已作为隔离包上传但未命名
+incumbent，v5 尚未上传。下一步若继续，必须寻找能击穿 13-tape 同源族的独立回放/考官，
+先完成观察与预注册，再开新的生产候选卡；不能继续扩大当前饱和面板，也不能读取本卡封存的
+validation/holdout。工厂 FOUNDATION + 败局 DIAGNOSTIC 的结果仍只作输入，不在旧分支续做。
+买 32 / 留 5 与开局买麦邻域关闭。
 两文件互打必须用 IsolatedFileAgent。seed 0 对 PASS 指纹等于 Tschinkel 或 King 的开源行
 不得拿来凑族外对照。
 
