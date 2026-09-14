@@ -6,8 +6,8 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
-| 2026-09-13 | `56207479` | `ART-AURAX7-REACTIVE-V4-ISOLATED` | challenger | `sub/2026-09-13-aurax7-reactive-v4-isolated-56207479`（指向 `a59bf7a`）；本机保留 `dist/sub-aurax7v4-isolated.tar.gz`，canonical v3 `070a9bd9…` | 隔离 `aurax7/kaggriculture-shop-router-reactive-v4`；license UNVERIFIED；不是 git 根生产 | 上传 `2026-09-13 13:03:33.923000` UTC。CLI `captured_at` **2026-09-14T00:12:36Z** publicScore **2559.5** COMPLETE。满 2h 最早 **15:03:33Z**。latest-two `{56207479, 56207467}`。额度同拍 `numTotal=47` `numAllowedNow=5`。分数仍可动，不轮换。 | `PARTIAL_REVIEW` / license UNVERIFIED / 缺 catalog |
-| 2026-09-13 | `56207467` | `ART-AHMED-V40-ISOLATED` | challenger | `sub/2026-09-13-ahmed-v40-isolated-56207467`（指向 `a59bf7a`）；本机保留 `dist/sub-v40-isolated.tar.gz`，canonical v3 `7d3dd3fa…` | 隔离 `ahmedberatozer/kaggriculture-v40`；license UNVERIFIED；不是 git 根生产 | 上传 `2026-09-13 13:03:07.310000` UTC。CLI `captured_at` **2026-09-14T00:12:36Z** publicScore **1770.0** COMPLETE。满 2h 最早 **15:03:07Z**。与 `56207479` 同为 latest-two。操作者预测最终会靠近 aurax7，**不是**已测收敛。首场公开败局不锁定 BT。 | `PARTIAL_REVIEW` / license UNVERIFIED / 缺 catalog |
+| 2026-09-13 | `56207479` | `ART-AURAX7-REACTIVE-V4-ISOLATED` | challenger | `sub/2026-09-13-aurax7-reactive-v4-isolated-56207479`（指向 `a59bf7a`）；本机保留 `dist/sub-aurax7v4-isolated.tar.gz`，canonical v3 `070a9bd9…` | 隔离 `aurax7/kaggriculture-shop-router-reactive-v4`；license UNVERIFIED；不是 git 根生产 | 上传 `2026-09-13 13:03:33.923000` UTC。CLI `captured_at` **2026-09-14T03:19:52Z** publicScore **2534.1** COMPLETE（00:12Z 曾为 2559.5）。满 2h 已过。latest-two `{56207479, 56207467}`。分数仍可动，不轮换。catalog snapshot **2026-09-14T03:40:34Z**：本地 135 局（1 自对弈）公开 **74W/7D/53L** | `PARTIAL_REVIEW` / license UNVERIFIED / 本地 catalog |
+| 2026-09-13 | `56207467` | `ART-AHMED-V40-ISOLATED` | challenger | `sub/2026-09-13-ahmed-v40-isolated-56207467`（指向 `a59bf7a`）；本机保留 `dist/sub-v40-isolated.tar.gz`，canonical v3 `7d3dd3fa…` | 隔离 `ahmedberatozer/kaggriculture-v40`；license UNVERIFIED；不是 git 根生产；公开 notebook 2026-09-14 pull `403` | 上传 `2026-09-13 13:03:07.310000` UTC。CLI `captured_at` **2026-09-14T03:19:52Z** publicScore **1814.8** COMPLETE（00:12Z 曾为 1770.0）。满 2h 已过。与 `56207479` 同为 latest-two。操作者预测最终会靠近 aurax7，**不是**已测收敛。catalog snapshot **2026-09-14T03:44:59Z**：API 窗口 93 局里最近 32 局 **29W/1D/2L**（`local_raw_only`） | `PARTIAL_REVIEW` / license UNVERIFIED / 局部 catalog |
 | 2026-09-13 | `56205001` | `ART-TOP1-CAP2` | incumbent restore（事故） | `sub/2026-09-13-top1-cap2-56205001`；源 `6ad08fe` | 与 `55475353` 同一 Hungarian lineage；canonical v3 `a6bc4d8b…`；包 SHA-256 `D4583D42DCDEB77C47B80A84AD709E1F721E36C86950F8C3C7A5FCC294E5312F` | 上传 `2026-09-13 10:32:12.077000` UTC。CLI `captured_at` **2026-09-14T00:12:36Z** publicScore **696.3**（已挤出 latest-two）。不是现行 restore 资格。 | `RESTORE_ONLY` / `RETIRED_LEGACY` |
 | 2026-09-13 | `56203590` | `ART-SALE-DEPTH-PRIORITY-E01` | challenger | 无 `sub/` tag（原包未留存；artifacts JSON 为 `RECONSTRUCTED`） | 2700 底盘 + 残缺 Gluzdov 深度排序；`sale_horizon=3` 对 OSS `5`；不是晋级 | 上传 `2026-09-13 09:04:47.443000` UTC。CLI `captured_at` **2026-09-14T00:12:36Z** publicScore **2187.5** COMPLETE，已出槽。 | `PARTIAL_REVIEW` / `RECONSTRUCTED` / 缺 catalog |
 | 2026-09-12 | `56178485` | `ART-OSS-HERD-SAFE-2700-ISOLATED` | active challenger; **not an incumbent** | `sub/2026-09-12-herd-safe-2700-isolated-56178485`（指向 `e49cfaa`）；冻结 fixture `tests/fixtures/submissions/herd-safe-2700/` | 五成员包 `main.py` / `policy.py` / `router.py` / `settings.json` / `actions.json`；tar SHA-256 `c39aaffa…a38aa1f`；canonical v3 `b98b6402…844b4e1`。归档和 fixture 均**不含 `LICENSE.txt`**，许可复核未完成。 | 上传 `2026-09-12 04:29:45.643000` UTC。observer CLI `captured_at` **2026-09-13T04:56:18.542275Z**：COMPLETE，动态分 **2325.3**；有界 8 局样本 `2W/0D/6L` 已审计于 `onlyfarms-56178485-bounded-2026-09-13.json`，不是 API 全量，仍 `WAITING_FOR_OBSERVATIONS`。 | `PARTIAL_REVIEW` / 包与源码 fixture、有界 raw manifest 已核验；`sub/` tag 已于 2026-09-14 补齐；仍缺许可审查与覆盖 API 窗口的 submission catalog，不能作 latest-two 安全锚。 |
@@ -84,8 +84,8 @@ Artifact ID / submission IDs / source commit
 - **Submissions/source**：`56207479`；上传文件 `sub-aurax7v4-isolated.tar.gz`。本机无原包，无 `sub/` tag。
 - **唯一策略变化**：隔离公开 notebook `aurax7/kaggriculture-shop-router-reactive-v4`。不是根 `main.py` 生产，未做许可证审查。
 - **本地证据**：无本仓闭环门。不得写入 `tests/fixtures`。
-- **线上证据与观察窗口**：上传 `2026-09-13 13:03:33.923000` UTC。CLI `captured_at` **2026-09-14T00:12:36Z** publicScore **2559.5** COMPLETE。满 2h 已过。latest-two 与 `56207467` 配对。禁止按分钟轮换。公开分不是机制证明。
-- **已知风险或反证**：license UNVERIFIED；缺 catalog。
+- **线上证据与观察窗口**：上传 `2026-09-13 13:03:33.923000` UTC。CLI `captured_at` **2026-09-14T03:19:52Z** publicScore **2534.1** COMPLETE（同日 00:12Z 为 2559.5）。满 2h 已过。latest-two 与 `56207467` 配对。禁止按分钟轮换。公开分不是机制证明。
+- **已知风险或反证**：license UNVERIFIED。catalog `replay_catalog/submissions/56207479.json` snapshot **2026-09-14T03:40:34Z**：本地 135 局（1 VALIDATION 自对弈），公开 **74W/7D/53L**，胜率 0.552；现金均值 99876 / 中位 96362 / 最小 45555。败局对手分散。不得写成已收敛。
 - **结论与适用边界**：`PARTIAL_REVIEW`。challenger 观察；不授权替换 git 根生产。
 
 ### ART-AHMED-V40-ISOLATED
@@ -93,9 +93,9 @@ Artifact ID / submission IDs / source commit
 - **Submissions/source**：`56207467`；上传文件 `sub-v40-isolated.tar.gz`。本机无原包，无 `sub/` tag。
 - **唯一策略变化**：隔离公开 notebook `ahmedberatozer/kaggriculture-v40`。不是根 `main.py` 生产，未做许可证审查。
 - **本地证据**：无本仓闭环门。不得写入 `tests/fixtures`。
-- **线上证据与观察窗口**：上传 `2026-09-13 13:03:07.310000` UTC。CLI `captured_at` **2026-09-14T00:12:36Z** publicScore **1770.0** COMPLETE。满 2h 已过。与 `56207479` 同为 latest-two。首场公开败局不锁定 publicScore（同 `56114304`）。
+- **线上证据与观察窗口**：上传 `2026-09-13 13:03:07.310000` UTC。CLI `captured_at` **2026-09-14T03:19:52Z** publicScore **1814.8** COMPLETE（同日 00:12Z 为 1770.0）。满 2h 已过。与 `56207479` 同为 latest-two。公开 notebook `ahmedberatozer/kaggriculture-v40` 于 2026-09-14 pull `403 Forbidden`。首场公开败局不锁定 publicScore（同 `56114304`）。
 - **操作者预测**（`captured_at` **2026-09-14T00:12:36Z**）：早期公开负局使 BT 上升变慢；操作者认为最终会靠近 `56207479`。这不是已测收敛，不能把两包写成同分，也不能用来轮换或缩短等待。
-- **已知风险或反证**：license UNVERIFIED；缺 catalog。
+- **已知风险或反证**：license UNVERIFIED。catalog `replay_catalog/submissions/56207467.json` snapshot **2026-09-14T03:44:59Z** 为 `local_raw_only`：API 窗口 93 局里最近 32 局 **29W/1D/2L**。不得用 0.91 去比 v4 的 0.55。两场负：`kimuraaa` 分差 25702、`Junliang Ye` 分差 1068。
 - **结论与适用边界**：`PARTIAL_REVIEW`。challenger 观察；不授权替换 git 根生产。
 
 ### ART-SALE-DEPTH-PRIORITY-E01
@@ -206,9 +206,9 @@ Artifact ID / submission IDs / source commit
   却把槽内两件 2268.3 / 2219.8 的锚换成了 **728.9**。
   真实锚自 2026-09-07 起一直是隔离 OSS 拷贝（King → 0909 → Guru → Two Coins → Herd-Safe 2700），
   **「隔离拷贝才是线上锚，Hungarian artifact 不是」这条此前未落进台账**。现予更正。
-- **现行 `incumbent` 指定**：见 §4 的 artifact 复盘——以**可复现且线上留存的隔离 OSS lineage** 为准；
-  当前指定 `ART-OSS-HERD-SAFE-2700-ISOLATED`（`56178485`，源码字节冻结在 `e49cfaa`）。
-  该指定已同步写入 `replay_catalog/submission_artifacts.json`。
+- **现行 `incumbent` 指定**：不存在。`replay_catalog/submission_artifacts.json`
+  的 `current_incumbent_artifact_id` 保持 `null`，restore 通道继续冻结；当前线上安全锚
+  仅指向 latest-two 的两个槽位，不把任何历史 artifact 重新命名为 incumbent。
 
 ### ART-TOP1-JOINT
 

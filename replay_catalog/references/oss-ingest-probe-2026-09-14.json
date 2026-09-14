@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "oss_ingest_identity_probe",
+  "captured_at": "2026-09-14T03:27:07.558000+00:00",
+  "source": "tools.isolated_file_agent.fingerprint_vs_pass seed 0 vs PASS; tools.winrate_gate.run_file_game seed 0 dual-seat among extracted main.py for v41 / aurax7-v4 / yhay81-0913. UNREGISTERED_POSTHOC. Notebook cells were not executed.",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "note": "Not a promotion gate and not STRICTLY_BETTER. Identity plus a 1-seed ranking sketch only. Author 128/128 claim was not reproduced here.",
+  "vs_pass_seed0": {
+    "ahmed_v41": {"reward": 204781.0, "digest": "08b57dc48e7aed2277e75c26d91344face2485e5a14611ab74f5145eac2de45c", "status": "DONE"},
+    "ahmed_v39": {"reward": 204784.0, "digest": "7bf2fcf26c086511a447e01b5a3c7899a0d442fac5304ac98febe99b2807dc38", "status": "DONE"},
+    "aurax7_v4": {"reward": 204431.0, "digest": "948c5bf8e8e1fe753c8155e7eba4ae64e5ea84013c508f3c0b977f6b32da3a9e", "status": "DONE"},
+    "yhay81_0913": {"reward": 162963.0, "digest": "03c2a7af2812a84b5859234e4d2e3f231bc812ee0ac3b51dc2315cfc3702cf42", "status": "DONE"},
+    "prod_0909": {"reward": 195736.0, "digest": "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9", "status": "DONE"}
+  },
+  "h2h_seed0_both_seats": [
+    {"a": "v41", "b": "aurax7_v4", "a_first": true, "a_reward": 107710.0, "b_reward": 88111.0, "winner": "v41"},
+    {"a": "v41", "b": "aurax7_v4", "a_first": false, "a_reward": 73287.0, "b_reward": 60854.0, "winner": "v41"},
+    {"a": "v41", "b": "yhay81_0913", "a_first": true, "a_reward": 66498.0, "b_reward": 65391.0, "winner": "v41"},
+    {"a": "v41", "b": "yhay81_0913", "a_first": false, "a_reward": 72401.0, "b_reward": 70546.0, "winner": "v41"},
+    {"a": "aurax7_v4", "b": "yhay81_0913", "a_first": true, "a_reward": 52573.0, "b_reward": 49010.0, "winner": "aurax7_v4"},
+    {"a": "aurax7_v4", "b": "yhay81_0913", "a_first": false, "a_reward": 72478.0, "b_reward": 66897.0, "winner": "aurax7_v4"}
+  ]
+}

@@ -1,22 +1,45 @@
 {
   "schema_version": 1,
   "kind": "oss_family_fingerprint",
-  "captured_at": "2026-09-10T17:30:00+00:00",
-  "source": "2026-09-09T07:17:36Z python tools/audit_open_source.py --local --source flexonafft/kaggriculture-farm-signal-engine --source aurax7/kaggriculture-reactive-router; static decode of writefile/actions.json (cells not executed). 2026-09-10T16:05:00Z append tape-shoprouter-first2shops144-plan648-13 from tests/fixtures/opponents/oss-shop-router-0909/actions.json canonical per-tape sha256 plus pulls_20260910T153000Z notebook bytes (cells not executed). 2026-09-10T17:30:00Z overlay reclass from static review of .research/notebook_review_20260911 (cells not executed): Guru economic; tetsutani terminal_search; named yarn-in-first-two pairs 15.",
+  "captured_at": "2026-09-14T03:20:47.902772+00:00",
+  "source": "2026-09-09T07:17:36Z python tools/audit_open_source.py --local --source flexonafft/kaggriculture-farm-signal-engine --source aurax7/kaggriculture-reactive-router; static decode of writefile/actions.json (cells not executed). 2026-09-10T16:05:00Z append tape-shoprouter-first2shops144-plan648-13 from tests/fixtures/opponents/oss-shop-router-0909/actions.json canonical per-tape sha256 plus pulls_20260910T153000Z notebook bytes (cells not executed). 2026-09-10T17:30:00Z overlay reclass from static review of .research/notebook_review_20260911 (cells not executed): Guru economic; tetsutani terminal_search; named yarn-in-first-two pairs 15. 2026-09-14T03:16:36Z kaggle kernels list --competition kaggriculture --sort-by dateRun/hotness --page-size 50 --csv; kaggle kernels pull into .research/open_source/pulls_20260914T031636Z (cells not executed). Static reconstruct of Ahmed/aurax7/tetsutani base+patches yields the 13 0909 tapes. yhay81/shop-router-0913 b85+zlib payload is a new 29-tape / 64-world library with zero hash overlap.",
   "engine_pin": "kaggle-environments==1.32.7",
   "note": "family_id is an executable fingerprint, not an author or notebook title. Same tapes plus overlay stay one family. Overlay is not a live-policy identity and does not authorize splice or upload. Do not merge the 13-tape first-two-shops family into tape-shopforge-yarn144-egg648: they share opening, BUY_LAND, and one tape hash, but n_tapes and switch features differ.",
   "families": [
     {
       "family_id": "tape-shopforge-yarn144-egg648",
       "switches": [
-        {"step": 144, "feature": "yarn_unlocked"},
-        {"step": 648, "feature": "egg_inventory_le_9888"}
+        {
+          "step": 144,
+          "feature": "yarn_unlocked"
+        },
+        {
+          "step": 648,
+          "feature": "egg_inventory_le_9888"
+        }
       ],
-      "land2": {"day": 6, "hour": 6, "step": 150},
-      "land3": {"day": 11, "hour": 1, "step": 265},
+      "land2": {
+        "day": 6,
+        "hour": 6,
+        "step": 150
+      },
+      "land3": {
+        "day": 11,
+        "hour": 1,
+        "step": 265
+      },
       "opening": {
         "step1_hires": 5,
-        "animals": [["COW", 2], ["SHEEP", 2]],
+        "animals": [
+          [
+            "COW",
+            2
+          ],
+          [
+            "SHEEP",
+            2
+          ]
+        ],
         "first_seed_sku": "MELON"
       },
       "n_tapes": 4,
@@ -50,14 +73,37 @@
     {
       "family_id": "tape-shoprouter-first2shops144-plan648-13",
       "switches": [
-        {"step": 144, "feature": "first_two_shops"},
-        {"step": 648, "feature": "terminal_plan_2"}
+        {
+          "step": 144,
+          "feature": "first_two_shops"
+        },
+        {
+          "step": 648,
+          "feature": "terminal_plan_2"
+        }
       ],
-      "land2": {"day": 6, "hour": 6, "step": 150},
-      "land3": {"day": 11, "hour": 1, "step": 265},
+      "land2": {
+        "day": 6,
+        "hour": 6,
+        "step": 150
+      },
+      "land3": {
+        "day": 11,
+        "hour": 1,
+        "step": 265
+      },
       "opening": {
         "step1_hires": 5,
-        "animals": [["COW", 2], ["SHEEP", 2]],
+        "animals": [
+          [
+            "COW",
+            2
+          ],
+          [
+            "SHEEP",
+            2
+          ]
+        ],
         "first_seed_sku": "MELON"
       },
       "n_tapes": 13,
@@ -157,16 +203,79 @@
           "overlay_detail": "shelf extra actions.json sha256 17d503f2; router_parent.py matched 0909 main.py; seven-turn terminal overlay",
           "captured_at": "2026-09-10T15:55:38+00:00",
           "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "ahmedberatozer/kaggriculture-v39-ready-before-the-rush",
+          "notebook_sha256": "ad7bc597161a0a7e3162b2f907bce441a6ebdfae58f5b36bb8ccc3035192333a",
+          "main_sha256": "ec8851db556ae9f406af3a9a7aec49f380c0cedbcbc245ad6ab2bed84363197e",
+          "overlay": "repair",
+          "overlay_detail": "Same 13 tapes via base+12 patches. SETTINGS hand_align/weed_repair/sell_lead. r42 mutates step-0 market on every tape to BUY 5+10 wheat / SELL 60. Identical main.py bytes to Guru v53 and Renji best-agent this pull.",
+          "captured_at": "2026-09-14T03:20:47.902772+00:00",
+          "license_status": "UNVERIFIED; header claims Apache-2.0 derivations; no PASS_FOR_ISOLATED_COPY"
+        },
+        {
+          "source": "ahmedberatozer/kaggriculture-v41-review-candidate",
+          "notebook_sha256": "a0f632f95e1817dd56af0897b22971d79fce6fe91160cfa42fc5927f5ee6eb26",
+          "main_sha256": "5f822797de60929bd88ba1f4719e782add81bff11ab5581fc8445a4d5f5655b6",
+          "overlay": "repair",
+          "overlay_detail": "V39 repair chassis plus funded atomic opening modules _r124/_r127/_r128 adapted from Rayk Kretzschmar Rank Your Agent. Same b85 payload as v39/v4. Author text claims 128/128 vs v39 and v40; that is not our IsolatedFileAgent gate.",
+          "captured_at": "2026-09-14T03:20:47.902772+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "aurax7/kaggriculture-shop-router-reactive-v4",
+          "notebook_sha256": "8aa9169941e1d3762317eb8a75dbb49e6afb4325ce0a52db91ad6c50deb32fe6",
+          "main_sha256": "30e1d2ccc741828d50873692882ac30641c8b70869b53abeaf4746266c9eecfb",
+          "overlay": "repair",
+          "overlay_detail": "Same 13-tape b85 payload as Ahmed v39/v41. Live isolated upload 56207479. Distinct main.py from v39.",
+          "captured_at": "2026-09-14T03:20:47.902772+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "guruprasaathas111/kaggriculture-master-engine-v53e01d74d8f",
+          "notebook_sha256": "0a81deda86ba2a191f985090a6fe2c586c74012bd83b74ac0c54fff43f717d26",
+          "main_sha256": "ec8851db556ae9f406af3a9a7aec49f380c0cedbcbc245ad6ab2bed84363197e",
+          "overlay": "clone",
+          "overlay_detail": "Byte-identical main.py to Ahmed v39 this pull. Title is not a new family.",
+          "captured_at": "2026-09-14T03:20:47.902772+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "renjistarfall/kaggriculture-best-agent",
+          "notebook_sha256": "4e2e0738563458f7e4caf3d4addc23c4771e3f8a5aa391184b54dfb5eebb7229",
+          "main_sha256": "ec8851db556ae9f406af3a9a7aec49f380c0cedbcbc245ad6ab2bed84363197e",
+          "overlay": "clone",
+          "overlay_detail": "Byte-identical main.py to Ahmed v39 this pull.",
+          "captured_at": "2026-09-14T03:20:47.902772+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
+        },
+        {
+          "source": "evgendvorkin/kaggriculture",
+          "notebook_sha256": "b972092a92e1f0f15b06c022391240dd91e7a3b2bd3a6dc5f5924c5c249bc02b",
+          "main_sha256": "f8d680d88e4421c6669a6cf8abe9f29be5e7a49b4982cb726fd2e075d56ca891",
+          "overlay": "clone",
+          "overlay_detail": "Near-clone of Ahmed v39 (314095 vs 314097 bytes).",
+          "captured_at": "2026-09-14T03:20:47.902772+00:00",
+          "license_status": "UNVERIFIED; no production copying authorized"
         }
       ],
-      "note": "Production 0909 chassis. Whole-file actions.json hashes may differ by serialization (978925b8 vs 17d503f2) while json.loads equality holds. Same tapes are not the same live policy: overlays include repair, economic, terminal_search, livestock, packaging, clone. SHOP_PLANS names 15 yarn-in-first-two ordered pairs; the other 49 share plan 0. leoprovorov Seven-Turn plus adaptive_lead_two and crop_guard is the same routing story but not a member until its written actions.json is hashed. destbreso x-ray independently defines a WORLD as the ordered first two shops at steps 72 and 144 (64 worlds). Do not copy overlays into production from this row."
+      "note": "Production 0909 chassis. Whole-file actions.json hashes may differ by serialization (978925b8 vs 17d503f2) while json.loads equality holds. Same tapes are not the same live policy: overlays include repair, economic, terminal_search, livestock, packaging, clone. SHOP_PLANS names 15 yarn-in-first-two ordered pairs; the other 49 share plan 0. leoprovorov Seven-Turn plus adaptive_lead_two and crop_guard is the same routing story but not a member until its written actions.json is hashed. destbreso x-ray independently defines a WORLD as the ordered first two shops at steps 72 and 144 (64 worlds). Do not copy overlays into production from this row. 2026-09-14: Ahmed v39/v41 and aurax7 reactive-v4 reconstruct the same 13 tapes (delta encoding). V41 adds funded-opening modules; Guru v53 / Renji best-agent are v39 byte clones. Same-slug reyhanksatria/kaggriculture-dynamic-route-agent re-pulled 2026-09-14 is a V41-header clone (notebook 461a60ba…), not the 2026-09-10 repair member e979309f…; keep both captures, do not merge identities."
     },
     {
       "family_id": "tape-tschinkel-226-360-433",
       "switches": [
-        {"step": 226, "feature": "shop_YARN_STORE"},
-        {"step": 360, "feature": "px_CARROT"},
-        {"step": 433, "feature": "inv_MILK"}
+        {
+          "step": 226,
+          "feature": "shop_YARN_STORE"
+        },
+        {
+          "step": 360,
+          "feature": "px_CARROT"
+        },
+        {
+          "step": 433,
+          "feature": "inv_MILK"
+        }
       ],
       "members": [],
       "note": "Public-state router fixture lineage; do not merge with yarn144/egg648."
@@ -174,8 +283,15 @@
     {
       "family_id": "tape-king-72block",
       "switches": [],
-      "land2": {"day": 6, "hour": 7, "step": 151},
-      "opening": {"wheat_buy": 30, "wheat_sell": 25},
+      "land2": {
+        "day": 6,
+        "hour": 7,
+        "step": 151
+      },
+      "opening": {
+        "wheat_buy": 30,
+        "wheat_sell": 25
+      },
       "overlay": "neighbor_market",
       "members": [],
       "note": "Production King 72-step walk blocks plus sparse market overlay; not a four-tape shop-state router."
@@ -183,7 +299,10 @@
     {
       "family_id": "tape-apex-cpp-360",
       "switches": [
-        {"step": 360, "feature": "bakery_fertilizer_or_pet_cafe_rival_plants"}
+        {
+          "step": 360,
+          "feature": "bakery_fertilizer_or_pet_cafe_rival_plants"
+        }
       ],
       "segment_turns": 72,
       "members": [],
@@ -192,11 +311,108 @@
     {
       "family_id": "tape-yamakawa-first3shops",
       "switches": [
-        {"step": null, "feature": "first_2_or_3_unlocked_shops"}
+        {
+          "step": null,
+          "feature": "first_2_or_3_unlocked_shops"
+        }
       ],
       "members": [],
       "note": "Named multi-route (moon/mutoy/munib) keyed by early unlocked shops, not the 144/648 binary tree."
+    },
+    {
+      "family_id": "tape-shoprouter-0913-first2shops144-plan648-29",
+      "switches": [
+        {
+          "step": 144,
+          "feature": "first_two_shops_64worlds"
+        },
+        {
+          "step": 648,
+          "feature": "terminal_plan_1"
+        }
+      ],
+      "n_tapes": 29,
+      "n_routes": 64,
+      "named_shop_pairs": 64,
+      "named_pair_feature": "first_two_unlocked_shops",
+      "route_plans_used": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "tape_len": 719,
+      "tape_sha256": [
+        "31a6d55d8120fe8c6e4cf363ac77e2e90f500ff0c33c33b92f5cb58ab56a7d75",
+        "fc4e7c68f9630d604896060de6c84d3821e045f7208368b4befcc70cb18411be",
+        "5d99d071b0e4fa228cdd9e8c34e7e98b2683f771a738e22cbdba070ac3ca0b7f",
+        "0b8adbd98d503e08184e3e967b46e44a84a681199d6f6b00a415f3b3c051c011",
+        "ced65a69b67f3109b3408653274b8c9694f2c08823f1657529441cc5fc7d17cb",
+        "a3189402167b2da7107805becf4cdf0ee01a214d5ba6ff9e1892898de1e2696c",
+        "feff0dde4a9bd97f16c735058406af759cc4b77e394961f2b2c0c59191aef068",
+        "3d11a8468aa405b32fb2aacfd8346c99105605fcca649bf18ab9386f724eb9a6",
+        "5695afe42c886ecb83f4359422ba97c49e5f80ea56d9b0ca0c68491ca7d58f46",
+        "b0a860aa968339c8025a4aca95b10de769b3547e801e4c55b18202f2f4d363f5",
+        "9f9a459996507ea38e4432d76b429a6fb60b56bdf48aeedd8037ca4278784400",
+        "5cab947703e431cf54f14278e3c8e7b49621ca9108032405e390da05cd469bd1",
+        "7dd4a9141ba3c8e1abce44b4bfde4ee698c9f9550c22b8b341b94d3962065e5b",
+        "ed31642888f972d4a8531ed6d290ee43c4b7e7e8b01aa4d97cd86191e8137d40",
+        "5377462d1066cbdaea4d93fe938cd23d07e63433ba816180118c30b05c2e11c2",
+        "505a009fb4ece70412491610d3e72bd6d629bb739be110ee62232dbcd94f2077",
+        "9d84c4f7c346caddc3cdc1d909dcab5c52545ac70ab74c5128ddc2e2b9be7333",
+        "59818adc4ba72d0965b450cca42be6cb38ad03ca30bbabe839f16ee59560d0f9",
+        "ebccb0a83b8ba9ddb9a9012dff4ab6e5087e1de87c6c0b7835aadfe36a7417c5",
+        "6338846efa42d0a9eeb8c1155b63fc8c43f0cb109dce3af29c69a8458d3df147",
+        "b0be17885c529e84b2e38f4c291697ed85246a147acd18de5d63c8c73ffee26b",
+        "f4f3474f66a1aca0abb8abeaf7c938b2e34e28d874e1f4056f6f6d1cd367e182",
+        "ed7fcde124185dd4f1f4c2afdb303fa0e1b0e2890fb2bd25471f8158fae6727f",
+        "fb0820c3d01bc23486d72ae21b3e135b090814c342c9c5492d20d8dcdc13fa58",
+        "944654a2561416afba0b4704c85ff851e462f998f438849a70d7be6b286b6444",
+        "40b059d3b1c9bb8f72c8b0f06de24727456223c21d14d56b1e383620b3af9106",
+        "4ea54e923ccda0c7b1300bf82d0367751e6d9d2ee6ade509d179abd42c568653",
+        "5822382b66bfc42c06f743ed330fa7a783f4a2fc10a3e880ec9804a4d6a4a663",
+        "b95a6322366a3dbcc9bff4347a2111b84ce96a0cfaf18fc60ca51d54bfe8a668"
+      ],
+      "shared_tape_sha256_with": {
+        "family_id": "tape-shoprouter-first2shops144-plan648-13",
+        "n_shared": 0,
+        "note": "Zero per-tape sha256 overlap. Do not merge with the 13-tape 0909 library."
+      },
+      "members": [
+        {
+          "source": "yhay81/shop-router-0913",
+          "notebook_sha256": "acc45547a4a3935989d77ee0b5213dccde8095e0002ae8a831031babdf758e11",
+          "main_sha256": "d503b40c3fba5ecc7df7215ccd692e9f4ebcd997179353a5b5799ef04b4d31f3",
+          "overlay": "none",
+          "overlay_detail": "Author: fixed tapes and observed-shop switching only; no repair, inventory correction, sale timing, or terminal collection. 23-line agent. Plan 0 before step 144; 64 first-two-shop worlds map to plans 2-28; step 648 forces plan 1.",
+          "captured_at": "2026-09-14T03:20:47.902772+00:00",
+          "license_status": "UNVERIFIED; yhay81/shop-router-0909 PASS_FOR_ISOLATED_COPY does not cover this notebook"
+        }
+      ],
+      "note": "New executable family from the 0909 author. Covering 64 x-ray worlds is not the 15 yarn-in-first-two named pairs. Overlay none is not a strength ranking."
     }
   ]
 }
-

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "oss_notebook_capture_index",
+  "captured_at": "2026-09-14T03:20:47.902772+00:00",
+  "source": "kaggle kernels list --competition kaggriculture --sort-by dateRun/hotness --page-size 50 --csv; kaggle kernels pull <owner>/<slug> -p .research/open_source/pulls_20260914T031636Z/<owner>__<slug> -m; static extract_notebook / b85+zlib decode (cells not executed)",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "note": "No notebook cells were executed. New slug is not a new family. Page votes and author H2H are not public BT. These records do not authorize copying into production.",
+  "captures": [
+    {
+      "kernel_id": "ahmedberatozer/kaggriculture-v41-review-candidate",
+      "captured_at": "2026-09-14T03:19:49.442755+00:00",
+      "source": "kaggle kernels pull ahmedberatozer/kaggriculture-v41-review-candidate -p .research/open_source/pulls_20260914T031636Z/ahmedberatozer__kaggriculture-v41-review-candidate -m",
+      "kind": "oss_notebook_capture",
+      "notebook_sha256": "a0f632f95e1817dd56af0897b22971d79fce6fe91160cfa42fc5927f5ee6eb26",
+      "decoded_main_sha256": "5f822797de60929bd88ba1f4719e782add81bff11ab5581fc8445a4d5f5655b6",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "overlay": "repair",
+      "lineage_status": "v39_repair_plus_funded_atomic_opening",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "ahmedberatozer/kaggriculture-v40",
+      "captured_at": "2026-09-14T03:19:53.273202+00:00",
+      "source": "kaggle kernels pull ahmedberatozer/kaggriculture-v40",
+      "kind": "oss_notebook_capture",
+      "notebook_sha256": null,
+      "lineage_status": "pull_403_forbidden; not on kernels list --user ahmedberatozer; remaining public copy is our isolated upload 56207467",
+      "family_id": null,
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "ahmedberatozer/kaggriculture-v39-ready-before-the-rush",
+      "captured_at": "2026-09-14T03:19:56.369292+00:00",
+      "source": "kaggle kernels pull ahmedberatozer/kaggriculture-v39-ready-before-the-rush -p .research/open_source/pulls_20260914T031636Z/ahmedberatozer__kaggriculture-v39-ready-before-the-rush -m",
+      "kind": "oss_notebook_capture",
+      "notebook_sha256": "ad7bc597161a0a7e3162b2f907bce441a6ebdfae58f5b36bb8ccc3035192333a",
+      "decoded_main_sha256": "ec8851db556ae9f406af3a9a7aec49f380c0cedbcbc245ad6ab2bed84363197e",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "overlay": "repair",
+      "lineage_status": "byte_identical_main_to_guru_v53_and_renji_best_agent",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "aurax7/kaggriculture-shop-router-reactive-v4",
+      "captured_at": "2026-09-14T03:20:00.297782+00:00",
+      "source": "kaggle kernels pull aurax7/kaggriculture-shop-router-reactive-v4 -p .research/open_source/pulls_20260914T031636Z/aurax7__kaggriculture-shop-router-reactive-v4 -m",
+      "kind": "oss_notebook_capture",
+      "notebook_sha256": "8aa9169941e1d3762317eb8a75dbb49e6afb4325ce0a52db91ad6c50deb32fe6",
+      "decoded_main_sha256": "30e1d2ccc741828d50873692882ac30641c8b70869b53abeaf4746266c9eecfb",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "overlay": "repair",
+      "lineage_status": "same_13_tape_payload_as_v39_v41; live_isolated_56207479",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "yhay81/shop-router-0913",
+      "captured_at": "2026-09-14T03:20:04+00:00",
+      "source": "kaggle kernels pull yhay81/shop-router-0913 -p .research/open_source/pulls_20260914T031636Z/yhay81__shop-router-0913 -m",
+      "kind": "oss_notebook_capture",
+      "notebook_sha256": "acc45547a4a3935989d77ee0b5213dccde8095e0002ae8a831031babdf758e11",
+      "decoded_main_sha256": "d503b40c3fba5ecc7df7215ccd692e9f4ebcd997179353a5b5799ef04b4d31f3",
+      "family_id": "tape-shoprouter-0913-first2shops144-plan648-29",
+      "overlay": "none",
+      "lineage_status": "new_29_tape_64_world_library_zero_overlap_with_0909_13",
+      "license_status": "UNVERIFIED"
+    }
+  ]
+}
