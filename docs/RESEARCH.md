@@ -15,8 +15,7 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
-2026-09-15 `CARD-PUBLIC-CODE-LATEST-V42-SCREEN` 已决为
-`DECIDED_ACCEPT_UPLOAD_READY`：
+2026-09-15 `CARD-PUBLIC-CODE-LATEST-V42-SCREEN` 已决并上传：
 分支 `exp/win/public-code-2026-09-15`，基线 `origin/main` `c70f869`。
 公开代码列表观测时间 **2026-09-14T16:00:24Z**，新批次已入库到
 `replay_catalog/references/oss-captures-2026-09-15-latest.json`。其中
@@ -28,7 +27,11 @@ Ahmed V42、Guru dynamic、Rohitt route replay 源码哈希不同但 seed-0-vs-P
 按 seed-cluster 为 `31W/8D/1L`，paired_score `0.875`，Wilson
 `[0.739, 0.945]`，0 crash。V42 单文件包
 `dist/sub-ahmed-v42-isolated.tar.gz` canonical v3 `61551ca6...9f09`，
-submission guard 返回 `allowed: true`。根 `main.py` / `actions.json` /
+submission guard 返回 `allowed: true`。Kaggle submission `56235304` 上传于
+**2026-09-14T16:24:56.527000Z**；CLI **2026-09-14T16:25:06.2354997Z**
+状态 `PENDING`，无 publicScore，latest-two 为 `{56235304, 56227059}`。
+满 2h 最早 **2026-09-14T18:24:56.527000Z**（北京 2026-09-15 02:24:56），
+当前只能记为 `WAITING_FOR_CONVERGENCE`。根 `main.py` / `actions.json` /
 `LICENSE.txt` 未改；seed `5336` 只用于额外 release smoke，不计入晋级样本。
 
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "card_id": "CARD-PUBLIC-CODE-LATEST-V42-SCREEN",
-  "status": "DECIDED_ACCEPT_UPLOAD_READY",
-  "decision": "UPLOAD_READY_CHALLENGER",
+  "status": "DECIDED_ACCEPT_UPLOADED_WAITING_FOR_CONVERGENCE",
+  "decision": "UPLOADED_CHALLENGER",
   "decided_at": "2026-09-14T16:33:00Z",
   "branch": "exp/win/public-code-2026-09-15",
   "base_ref": "origin/main",
@@ -100,5 +100,14 @@
     "print_build_id": "oss0909+c70f869-dirty.sha256:118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
     "run_episode_extra_seed_5336": "DONE/DONE; not counted in promotion gate"
   },
-  "next": "UPLOAD_IF_CURRENT_LIMITS_STILL_ALLOW"
+  "upload": {
+    "submission_id": "56235304",
+    "uploaded_at": "2026-09-14T16:24:56.527000Z",
+    "post_upload_cli_captured_at": "2026-09-14T16:25:06.2354997Z",
+    "status": "PENDING",
+    "latest_two": ["56235304", "56227059"],
+    "num_allowed_now": 3,
+    "wait_until_at_least": "2026-09-14T18:24:56.527000Z"
+  },
+  "next": "WAIT_FOR_CONVERGENCE"
 }

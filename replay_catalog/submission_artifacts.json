@@ -195,12 +195,34 @@
       "license_review": "SKIPPED_BY_OPERATOR",
       "evidence": "replay_catalog/references/onlyfarms-submission-closeout-2026-09-14.json",
       "note": "Local archive main.py equals local upstream extract. CLI upload description matches their hash prefixes. No server archive download or release gate is reconstructed; no promotion."
+    },
+    {
+      "artifact_id": "ART-AHMED-V42-ISOLATED",
+      "submission_ids": [
+        "56235304"
+      ],
+      "canonical_sha256": "61551ca6f4f728d58a08625ff18d5ae1b7ddd96b05d935dc7fdb8d991d9b9f09",
+      "canonical_sha256_v1": "721b49cbbc21f79a702e574c06e9ab4e6adc6c6e5e34b17d35ec23957351a8f5",
+      "canonical_sha256_v2": "ed742e2b46a30d3d9e9b45d665bd0b51276b25f20432f046d33d9f116e50c436",
+      "canonical_sha256_v3": "61551ca6f4f728d58a08625ff18d5ae1b7ddd96b05d935dc7fdb8d991d9b9f09",
+      "package_sha256": "d250c549b2d23a62b978829f978db8448c4807aff672e36600f263a511e8b207",
+      "source_sha256": "ffeb182b4dfcba9f8be87b45549a3259e6497898d37925dcfab061cb97aa81ae",
+      "behavior_fingerprint": "08b57dc48e7aed2277e75c26d91344face2485e5a14611ab74f5145eac2de45c",
+      "source": "dist/sub-ahmed-v42-isolated.tar.gz",
+      "package_commit": "53d1611",
+      "source_tag": "sub/2026-09-15-ahmed-v42-isolated-56235304",
+      "capture_index": "replay_catalog/references/oss-captures-2026-09-15-latest.json",
+      "source_kernel": "ahmedberatozer/kaggriculture-v42-production-that-fits-the-marke",
+      "status": "WAITING_FOR_CONVERGENCE",
+      "restore_eligible": false,
+      "license_review": "SKIPPED_BY_OPERATOR",
+      "note": "Isolated Ahmed V42 single-file challenger. Direct V41 H2H train/validation/holdout seed clusters 31W/8D/1L, paired_score 0.875, 0 crash. Uploaded from exp/win/public-code-2026-09-15; root production unchanged."
     }
   ],
   "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
   "anchor_submission_ids": [
-    "56227059",
-    "56207479"
+    "56235304",
+    "56227059"
   ],
-  "anchor_captured_at": "2026-09-14T11:08:53.897647+00:00"
+  "anchor_captured_at": "2026-09-14T16:25:06.2354997Z"
 }
