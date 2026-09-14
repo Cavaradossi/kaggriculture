@@ -1,5 +1,20 @@
 # Kaggriculture Experiment History
 
+## 2026-09-15 CARD-PUBLIC-CODE-LATEST-V42-SCREEN
+
+- 分支：`exp/win/public-code-2026-09-15`，基线 `origin/main` `c70f869`。
+- 观察：公开代码列表 **2026-09-14T16:00:24Z** 出现 Ahmed V42 及多份同日更新；
+  入库证据 `replay_catalog/references/oss-captures-2026-09-15-latest.json`。
+- 假设：若 Ahmed V42 是 V41 的有效后继，应先直接打赢 V41，再考虑上传。
+- 结果：V42 vs V41 train `5296-5303` 为 `14W/2D/0L`；validation
+  `5304-5319` 为 `24W/8D/0L`；holdout `5320-5335` 为 `24W/6D/2L`。
+  合并按 seed-cluster 为 `31W/8D/1L`，paired_score `0.875`，Wilson
+  `[0.739, 0.945]`，0 crash。Lynn Farming Score V4 只做 train 描述，不晋级。
+- 决策：`DECIDED_ACCEPT_UPLOAD_READY`。不改根 production；允许以隔离 V42
+  单文件包作为 challenger 上传，前提是上传前额度和 latest-two 查询仍通过。
+- 证据：`src/agent/experiments/prereg/public_code_latest_v42_screen.json`；
+  `src/agent/experiments/results/public_code_latest_v42_screen/`。
+
 ## 2026-09-12 CARD-0909-LOSS-MECHANISMS
 
 - 假设：0909 可恢复失败集中在少数命名公开状态机制，分层计数足以写出 ≤8 条 option 草稿。不搜盘、不占新 Wilson 种子。

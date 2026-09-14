@@ -15,6 +15,22 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
+2026-09-15 `CARD-PUBLIC-CODE-LATEST-V42-SCREEN` 已决为
+`DECIDED_ACCEPT_UPLOAD_READY`：
+分支 `exp/win/public-code-2026-09-15`，基线 `origin/main` `c70f869`。
+公开代码列表观测时间 **2026-09-14T16:00:24Z**，新批次已入库到
+`replay_catalog/references/oss-captures-2026-09-15-latest.json`。其中
+Ahmed V42、Guru dynamic、Rohitt route replay 源码哈希不同但 seed-0-vs-PASS
+身份指纹相同；Lynn Farming Score V4 是另一份可执行源码但 seed-0 现金更低。
+本卡 hash-locked 小 train 中，Ahmed V42 与 Lynn V4 直接对 V41 `56227059`
+跑 `5296-5303` 双座位；Lynn 只作描述。Ahmed V42 随后读取 validation
+`5304-5319` 与 holdout `5320-5335`：合并 `80` 局为 `62W/16D/2L`，
+按 seed-cluster 为 `31W/8D/1L`，paired_score `0.875`，Wilson
+`[0.739, 0.945]`，0 crash。V42 单文件包
+`dist/sub-ahmed-v42-isolated.tar.gz` canonical v3 `61551ca6...9f09`，
+submission guard 返回 `allowed: true`。根 `main.py` / `actions.json` /
+`LICENSE.txt` 未改；seed `5336` 只用于额外 release smoke，不计入晋级样本。
+
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
 索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为
 `tape-shoprouter-first2shops144-plan648-13` 家族的 `repair` 后继，notebook SHA-256

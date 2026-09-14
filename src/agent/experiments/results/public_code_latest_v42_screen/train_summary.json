@@ -1,0 +1,132 @@
+{
+  "candidate_sha256": {
+    "ahmed_v42": "ffeb182b4dfcba9f8be87b45549a3259e6497898d37925dcfab061cb97aa81ae",
+    "lynn_farming_score_v4": "82d87084a84d4249f93a663dbc706104177cefbec5c82b712958c5ce1623f3e8"
+  },
+  "candidates": [
+    "ahmed_v42",
+    "lynn_farming_score_v4"
+  ],
+  "candidates_summary": {
+    "ahmed_v42": {
+      "crashes": 0,
+      "cvar10_reward": 55560.0,
+      "game_wdl": {
+        "D": 2,
+        "L": 0,
+        "W": 14
+      },
+      "games": 16,
+      "mean_margin": 2443.5,
+      "mean_reward": 103350.125,
+      "min_reward": 55560.0,
+      "seed_clusters": {
+        "ci_high": 0.9934402793970893,
+        "ci_low": 0.5976960535308933,
+        "draws": 1,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.9375,
+        "wins": 7
+      }
+    },
+    "lynn_farming_score_v4": {
+      "crashes": 0,
+      "cvar10_reward": 54778.0,
+      "game_wdl": {
+        "D": 4,
+        "L": 0,
+        "W": 12
+      },
+      "games": 16,
+      "mean_margin": 504.25,
+      "mean_reward": 102748.125,
+      "min_reward": 54778.0,
+      "seed_clusters": {
+        "ci_high": 0.9775830911367038,
+        "ci_low": 0.5291051942301386,
+        "draws": 2,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.875,
+        "wins": 6
+      }
+    }
+  },
+  "notes": [
+    "This is a train screen, not an upload gate.",
+    "Wilson n is the number of seed clusters per candidate/opponent.",
+    "Public notebook author scores are not used.",
+    "A candidate with no losing observation against every opponent is SATURATED_NO_RESOLUTION; the panel cannot rank or accept it."
+  ],
+  "opponents": [
+    "v41"
+  ],
+  "pairs": {
+    "ahmed_v42__vs__v41": {
+      "crashes": 0,
+      "cvar10_reward": 55560.0,
+      "game_wdl": {
+        "D": 2,
+        "L": 0,
+        "W": 14
+      },
+      "games": 16,
+      "mean_margin": 2443.5,
+      "mean_reward": 103350.125,
+      "min_reward": 55560.0,
+      "seed_clusters": {
+        "ci_high": 0.9934402793970893,
+        "ci_low": 0.5976960535308933,
+        "draws": 1,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.9375,
+        "wins": 7
+      }
+    },
+    "lynn_farming_score_v4__vs__v41": {
+      "crashes": 0,
+      "cvar10_reward": 54778.0,
+      "game_wdl": {
+        "D": 4,
+        "L": 0,
+        "W": 12
+      },
+      "games": 16,
+      "mean_margin": 504.25,
+      "mean_reward": 102748.125,
+      "min_reward": 54778.0,
+      "seed_clusters": {
+        "ci_high": 0.9775830911367038,
+        "ci_low": 0.5291051942301386,
+        "draws": 2,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.875,
+        "wins": 6
+      }
+    }
+  },
+  "panel_resolution": {
+    "ahmed_v42": "SATURATED_NO_RESOLUTION",
+    "lynn_farming_score_v4": "SATURATED_NO_RESOLUTION"
+  },
+  "ranking": [],
+  "schema": "public_candidate_screen_v1",
+  "seats": [
+    "candidate_first",
+    "candidate_second"
+  ],
+  "seeds": [
+    5296,
+    5297,
+    5298,
+    5299,
+    5300,
+    5301,
+    5302,
+    5303
+  ],
+  "workers": 2
+}
