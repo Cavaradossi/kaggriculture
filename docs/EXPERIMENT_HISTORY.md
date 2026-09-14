@@ -2338,7 +2338,8 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
   Interrupted broad-screen rows remain separate and cannot fill that gate.
 - Module screen: 240 games on 5100–5107, both seats, Tschinkel/Two Coins/Herd-Safe.
   A/C/D each 48W/0D/0L; B/E each 18W/0D/30L. Raw unique keys and summary arithmetic
-  were checked exactly. The original rejection is retained as historical status.
+  were checked exactly. The original rejection is retained only in status history;
+  the current status is invalidated because assembly and telemetry were insufficient.
 - Closeout static audit found B omits r124, and B/E duplicate parent wrappers due
   to overbroad opening extraction. Correct-module effects are inconclusive. C/D
   equality is terminal reward/outcome equality, not action or trigger equality;

@@ -1,8 +1,15 @@
 {
   "schema": "oss_v39_module_composition_decision_v1",
   "card_id": "CARD-OSS-V39-MODULE-COMPOSITION",
-  "status": "DECIDED_REJECT_TRAIN_SCREEN",
-  "decision": "STOP_NO_MODULE_SURVIVOR",
+  "status": "INVALIDATED_INVALID_ASSEMBLY_AND_INCOMPLETE_MEASUREMENT",
+  "status_history": [
+    {
+      "status": "DECIDED_REJECT_TRAIN_SCREEN",
+      "decision": "STOP_NO_MODULE_SURVIVOR",
+      "reason": "Original label before closeout audit found malformed assembly and missing telemetry."
+    }
+  ],
+  "decision": "STOP_AND_REPORT",
   "captured_at": "2026-09-14T17:35:00+08:00",
   "source": "python tools/public_candidate_screen.py --candidate A_v39_parent=.research/oss_v39_module_composition/A_v39_parent/main.py --candidate B_funded_atomic_opening=.research/oss_v39_module_composition/B_funded_atomic_opening/main.py --candidate C_grain_priority=.research/oss_v39_module_composition/C_grain_priority/main.py --candidate D_service_credit=.research/oss_v39_module_composition/D_service_credit/main.py --candidate E_opening_grain_service_credit=.research/oss_v39_module_composition/E_opening_grain_service_credit/main.py --opponent tschinkel=tests/fixtures/submissions/tschinkel/main.py --opponent two_coins=tests/fixtures/opponents/oss-two-coins-lb-2650/main.py --opponent herd_safe_2700=tests/fixtures/submissions/herd-safe-2700/main.py --seeds 5100,5101,5102,5103,5104,5105,5106,5107 --out-jsonl src/agent/experiments/results/oss_v41_composition/v39_module_train_screen.jsonl --out-summary src/agent/experiments/results/oss_v41_composition/v39_module_train_summary.json",
   "engine": {

@@ -111,3 +111,5 @@ def test_oss_20260914_v5_capture_carries_provenance_and_identity_probe():
     assert row["decoded_main_sha256"] == "7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea"
     assert row["identity_probe"]["status"] == "DONE"
     assert row["identity_probe"]["reward"] == 204781.0
+    assert row["family_id"] == "tape-shoprouter-first2shops144-plan648-13"
+    assert row["lineage_status"] == "DEDUP_CONFIRMED_BY_OSS_FAMILIES"

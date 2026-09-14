@@ -40,7 +40,8 @@ V41 整包筛查与 V39 模块移植是两个历史阶段/卡号，不将它们�
 C/D 与 A 的 48 局终局奖励和胜负相同，未采动作轨迹、触发率和被吞合同错误，
 不能声称行为等价、未触发或机制无效；DONE/0 crash 不等于 0 illegal。
 
-原 `DECIDED_REJECT_TRAIN_SCREEN` 数值及记录保留；更正后机制结论为
+原 `DECIDED_REJECT_TRAIN_SCREEN` 只保留在 `status_history`；当前登记状态改为
+`INVALIDATED_INVALID_ASSEMBLY_AND_INCOMPLETE_MEASUREMENT`，机制结论为
 `INCONCLUSIVE_INVALID_ASSEMBLY_AND_INCOMPLETE_MEASUREMENT`。
 144 局 V41 整包筛查中 V39/V41/aurax_v5 均扫过三个考官，但完整面板缺少原注册
 的 production control，不能宣称通过其严格改善门；现金排序只是描述性筛选。
@@ -140,7 +141,8 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 - **class**：原登记 `PRODUCTION_CANDIDATE`；**submission_capable**：当前 `no`；
   **distance_to_upload**：`none`；**状态**：已停止，`STOP_AND_REPORT`。
 - **Problem**：`POLICY-01`、`EVAL-01`。历史原结论 `DECIDED_REJECT_TRAIN_SCREEN`
-  保留，收口更正为装配无效、测量不完整，不能据此关闭原版模块机制。
+  仅保留在 `status_history`；当前状态为
+  `INVALIDATED_INVALID_ASSEMBLY_AND_INCOMPLETE_MEASUREMENT`，不能据此关闭原版模块机制。
 - **身份**：前阶段 `CARD-OSS-V41-COMPOSITION` 是完整来源筛查；本阶段是 V39
   上的模块移植。两卡曾在同一分支执行，作为历史执行偏移记录，不再沿此分支开卡。
   找不到本阶段独立且事前可核验的注册文件，标为 `UNREGISTERED_POSTHOC`；不补写。
