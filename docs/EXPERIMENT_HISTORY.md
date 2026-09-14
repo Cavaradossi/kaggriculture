@@ -2324,3 +2324,31 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - 决策：`DECIDED_ACCEPT_DIAGNOSTIC`；交付固定样本结果和已有候选名单，停止。`UNVERIFIED` 只作对手，不进入生产或夹具；本卡未开展许可证审查。种子 `4400–4411` 已决且不重用，后续块从 `4412` 起，未新分配。
 - 后续：`STOP_AND_REPORT`，没有 `PLAN_READY`。自主离线生成动作表是值得讨论的方向，但公开动作表不公开其完整生成方法，更多表也不自动证明收益；C++ 是执行载体。磁带工厂和去重后夜间互打均待操作者点名，必须另从最新 fetched `origin/main` 新开分支，本卡不启动。
 - 证据：`src/agent/experiments/results/king_shelf_arena/{decision.json,survey.json,survey_games.jsonl,plan.json,cluster_identity.json,cluster_identity.py}`。归档标签 `archive/win/king-shelf-arena` 标识结项源码。
+
+
+## 2026-09-14 OSS source screen and V39 module closeout
+
+- Branch `exp/win/oss-v41-composition`, base `8a97e70`. Historical stages were named
+  `CARD-OSS-V41-COMPOSITION` (whole-source screen) and `CARD-OSS-V39-MODULE-COMPOSITION`
+  (module transplant). This two-card branch and missing independently frozen V39
+  preregistration are recorded as execution deviations, not retroactively repaired.
+- Source screen: 144 complete games on 5000–5007, V39/V41/aurax_v5 each 48W/0D/0L;
+  source cash statistics favour V39 descriptively. The production control required
+  by the preregistered strict-advantage gate is absent from the complete panel.
+  Interrupted broad-screen rows remain separate and cannot fill that gate.
+- Module screen: 240 games on 5100–5107, both seats, Tschinkel/Two Coins/Herd-Safe.
+  A/C/D each 48W/0D/0L; B/E each 18W/0D/30L. Raw unique keys and summary arithmetic
+  were checked exactly. The original rejection is retained as historical status.
+- Closeout static audit found B omits r124, and B/E duplicate parent wrappers due
+  to overbroad opening extraction. Correct-module effects are inconclusive. C/D
+  equality is terminal reward/outcome equality, not action or trigger equality;
+  swallowed error and illegal-action telemetry were not collected. No original
+  game or assembled artifact was overwritten. Original hashes and findings are
+  in `src/agent/experiments/results/oss_v41_composition/closeout_audit.json`.
+- Engineering fixes bound opening replacement, append the missing B module,
+  reject output overwrite, skip missing local OSS in default tests, and prevent
+  failed ingest refreshes from probing stale extracted code. Corrected candidates
+  were compiled in memory only; no new rollout or holdout access followed.
+- Stop: `STOP_AND_REPORT`, no PLAN_READY. The next bottleneck is trusted module
+  identity/telemetry, not a larger search. Current production bytes are unchanged.
+  Actual V41 upload 56227059 is separate historical ledger maintenance in SUBMISSIONS.

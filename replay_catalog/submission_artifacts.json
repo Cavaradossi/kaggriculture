@@ -175,12 +175,32 @@
       "source": "dist/sub-sale-depth-priority-e01-56203590.tar.gz",
       "note": "Original upload package was not retained locally. Hash recomputed from the member set under src/agent/experiments/candidates/sale_depth_priority_e01 on exp/win/sale-depth-priority; treat as RECONSTRUCTED for duplicate detection only.",
       "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected."
+    },
+    {
+      "artifact_id": "ART-AHMED-V41-ISOLATED",
+      "submission_ids": [
+        "56227059"
+      ],
+      "canonical_sha256": "1c7be08c00e5ac7b48bdf6ab5f19cf715d120bb14eda04a4a5f30fa99e3370aa",
+      "canonical_sha256_v3": "1c7be08c00e5ac7b48bdf6ab5f19cf715d120bb14eda04a4a5f30fa99e3370aa",
+      "package_sha256": "309f290856867f1fe5ae88dc7173d1d3305766197f5cdd511e54a10167bc8185",
+      "source_sha256": "8951ff93742015cba535b125223cf2e541bb7b602080fc4584f30c2613d210f3",
+      "source": "dist/sub-v41-isolated.tar.gz",
+      "package_commit": null,
+      "behavior_fingerprint": null,
+      "source_tag": "sub/2026-09-14-ahmed-v41-isolated-56227059",
+      "tag_scope": "Evidence milestone; upstream source is gitignored and is not recreated by checking out this tag.",
+      "status": "PARTIAL_REVIEW",
+      "restore_eligible": false,
+      "license_review": "SKIPPED_BY_OPERATOR",
+      "evidence": "replay_catalog/references/onlyfarms-submission-closeout-2026-09-14.json",
+      "note": "Local archive main.py equals local upstream extract. CLI upload description matches their hash prefixes. No server archive download or release gate is reconstructed; no promotion."
     }
   ],
   "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
   "anchor_submission_ids": [
-    "56207479",
-    "56207467"
+    "56227059",
+    "56207479"
   ],
-  "anchor_captured_at": "2026-09-14T00:12:36Z"
+  "anchor_captured_at": "2026-09-14T11:08:53.897647+00:00"
 }

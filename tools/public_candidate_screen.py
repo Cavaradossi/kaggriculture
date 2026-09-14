@@ -1,0 +1,159 @@
+"""Screen isolated public candidate files against frozen file opponents."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.winrate_gate import cvar10, run_file_games, seed_cluster_summary  # noqa: E402
+
+
+def parse_named_path(value: str) -> tuple[str, str]:
+    if "=" not in value:
+        raise argparse.ArgumentTypeError("expected NAME=PATH")
+    name, path = value.split("=", 1)
+    name = name.strip()
+    path = path.strip()
+    if not name or not path:
+        raise argparse.ArgumentTypeError("expected non-empty NAME=PATH")
+    return name, path
+
+
+def resolve_path(path: str) -> Path:
+    candidate = Path(path)
+    if not candidate.is_absolute():
+        candidate = ROOT / candidate
+    return candidate
+
+
+def _game_outcome(candidate_reward: float, opponent_reward: float) -> str:
+    if candidate_reward > opponent_reward:
+        return "W"
+    if candidate_reward < opponent_reward:
+        return "L"
+    return "D"
+
+
+def summarize_games(games: list[dict]) -> dict:
+    gate_games = [
+        (row["seed"], row["candidate_reward"], row["opponent_reward"], row["status"])
+        for row in games
+    ]
+    clusters = seed_cluster_summary(gate_games)
+    rewards = [row["candidate_reward"] for row in games]
+    margins = [row["candidate_reward"] - row["opponent_reward"] for row in games]
+    outcomes = [_game_outcome(row["candidate_reward"], row["opponent_reward"]) for row in games]
+    return {
+        "games": len(games),
+        "game_wdl": {
+            "W": outcomes.count("W"),
+            "D": outcomes.count("D"),
+            "L": outcomes.count("L"),
+        },
+        "seed_clusters": {
+            key: clusters[key]
+            for key in ("n", "wins", "draws", "losses", "paired_score", "ci_low", "ci_high")
+        },
+        "mean_reward": sum(rewards) / len(rewards) if rewards else 0.0,
+        "min_reward": min(rewards) if rewards else 0.0,
+        "cvar10_reward": cvar10(rewards),
+        "mean_margin": sum(margins) / len(margins) if margins else 0.0,
+        "crashes": sum(1 for row in games if row["status"] != "DONE"),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate", action="append", type=parse_named_path, required=True)
+    parser.add_argument("--opponent", action="append", type=parse_named_path, required=True)
+    parser.add_argument("--seeds", required=True)
+    parser.add_argument("--out-jsonl", type=Path, required=True)
+    parser.add_argument("--out-summary", type=Path, required=True)
+    args = parser.parse_args()
+
+    seeds = [int(item) for item in args.seeds.split(",") if item]
+    candidates = [(name, resolve_path(path)) for name, path in args.candidate]
+    opponents = [(name, resolve_path(path)) for name, path in args.opponent]
+
+    for label, items in (("candidate", candidates), ("opponent", opponents)):
+        for name, path in items:
+            if not path.is_file():
+                raise FileNotFoundError(f"{label} {name}: {path}")
+
+    args.out_jsonl.parent.mkdir(parents=True, exist_ok=True)
+    rows: list[dict] = []
+    with args.out_jsonl.open("w", encoding="utf-8", newline="\n") as handle:
+        for candidate_name, candidate_path in candidates:
+            for opponent_name, opponent_path in opponents:
+                raw_games = run_file_games(str(opponent_path), str(candidate_path), seeds, [True, False])
+                for index, (seed, candidate_reward, opponent_reward, status) in enumerate(raw_games):
+                    row = {
+                        "candidate": candidate_name,
+                        "candidate_path": str(candidate_path.relative_to(ROOT)),
+                        "opponent": opponent_name,
+                        "opponent_path": str(opponent_path.relative_to(ROOT)),
+                        "seed": seed,
+                        "candidate_first": index % 2 == 0,
+                        "candidate_reward": float(candidate_reward or 0.0),
+                        "opponent_reward": float(opponent_reward or 0.0),
+                        "status": status,
+                        "outcome": _game_outcome(float(candidate_reward or 0.0), float(opponent_reward or 0.0)),
+                    }
+                    rows.append(row)
+                    handle.write(json.dumps(row, sort_keys=True) + "\n")
+                    handle.flush()
+
+    by_pair: dict[str, dict] = {}
+    by_candidate: dict[str, list[dict]] = {}
+    for candidate_name, _candidate_path in candidates:
+        candidate_rows = [row for row in rows if row["candidate"] == candidate_name]
+        by_candidate[candidate_name] = candidate_rows
+        for opponent_name, _opponent_path in opponents:
+            pair_rows = [
+                row for row in candidate_rows
+                if row["opponent"] == opponent_name
+            ]
+            by_pair[f"{candidate_name}__vs__{opponent_name}"] = summarize_games(pair_rows)
+
+    candidate_summary = {
+        name: summarize_games(candidate_rows)
+        for name, candidate_rows in by_candidate.items()
+    }
+    ranking = sorted(
+        candidate_summary,
+        key=lambda name: (
+            candidate_summary[name]["seed_clusters"]["paired_score"],
+            candidate_summary[name]["mean_margin"],
+            candidate_summary[name]["cvar10_reward"],
+        ),
+        reverse=True,
+    )
+    summary = {
+        "schema": "public_candidate_screen_v1",
+        "seeds": seeds,
+        "seats": ["candidate_first", "candidate_second"],
+        "candidates": [name for name, _path in candidates],
+        "opponents": [name for name, _path in opponents],
+        "pairs": by_pair,
+        "candidates_summary": candidate_summary,
+        "ranking": ranking,
+        "notes": [
+            "This is a train screen, not an upload gate.",
+            "Wilson n is the number of seed clusters per candidate/opponent.",
+            "Public notebook author scores are not used.",
+        ],
+    }
+    args.out_summary.parent.mkdir(parents=True, exist_ok=True)
+    args.out_summary.write_text(json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8")
+    print(json.dumps({"ranking": ranking, "games": len(rows)}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

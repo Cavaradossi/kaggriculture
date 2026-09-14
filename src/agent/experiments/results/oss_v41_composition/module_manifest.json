@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "kind": "oss_v39_module_composition_candidates",
+  "captured_at": "2026-09-14T09:23:27.714433+00:00",
+  "source": "python tools/oss_v39_module_composition.py",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "parent": {
+    "name": "v39",
+    "path": ".research/open_source/extracted_agents/v39/main.py",
+    "sha256": "708c7485fa964853b193f175dcd83020602c005e159ce82e38dc350b22e970c8"
+  },
+  "module_source": {
+    "name": "v41",
+    "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v41-review-candidate/main.py",
+    "sha256": "8951ff93742015cba535b125223cf2e541bb7b602080fc4584f30c2613d210f3",
+    "blocks": [
+      "opening_v41",
+      "r124",
+      "r127",
+      "r128"
+    ]
+  },
+  "candidates": [
+    {
+      "name": "A_v39_parent",
+      "path": ".research/oss_v39_module_composition/A_v39_parent/main.py",
+      "sha256": "708c7485fa964853b193f175dcd83020602c005e159ce82e38dc350b22e970c8",
+      "bytes": 311246,
+      "modules": [],
+      "parent": "v39",
+      "source_boundary": "named V41 wrapper blocks only"
+    },
+    {
+      "name": "B_funded_atomic_opening",
+      "path": ".research/oss_v39_module_composition/B_funded_atomic_opening/main.py",
+      "sha256": "8ebce926b8a4d80a82110cf687170dbf8a9fb0dd80ae6c4cb9b988cc0cce5df7",
+      "bytes": 450161,
+      "modules": [
+        "opening_v41",
+        "r124"
+      ],
+      "parent": "v39",
+      "source_boundary": "named V41 wrapper blocks only"
+    },
+    {
+      "name": "C_grain_priority",
+      "path": ".research/oss_v39_module_composition/C_grain_priority/main.py",
+      "sha256": "bde9fe58d73d54621a2752c9bde0dfc62512ca3bd5cf02b45636e6dd79a68f6b",
+      "bytes": 317071,
+      "modules": [
+        "r127"
+      ],
+      "parent": "v39",
+      "source_boundary": "named V41 wrapper blocks only"
+    },
+    {
+      "name": "D_service_credit",
+      "path": ".research/oss_v39_module_composition/D_service_credit/main.py",
+      "sha256": "54fbadd59be92369b3c4ca00d2b76524813df0d8cfada05b26c8bc5e3cf45491",
+      "bytes": 326703,
+      "modules": [
+        "r127",
+        "r128"
+      ],
+      "parent": "v39",
+      "source_boundary": "named V41 wrapper blocks only"
+    },
+    {
+      "name": "E_opening_grain_service_credit",
+      "path": ".research/oss_v39_module_composition/E_opening_grain_service_credit/main.py",
+      "sha256": "e071341c6bd881d63bac13258440e4811591c93ba1b36a8c69885fe9185ba3f8",
+      "bytes": 470315,
+      "modules": [
+        "opening_v41",
+        "r124",
+        "r127",
+        "r128"
+      ],
+      "parent": "v39",
+      "source_boundary": "named V41 wrapper blocks only"
+    }
+  ],
+  "forbidden": [
+    "action tape concatenation",
+    "copying the complete V41 file",
+    "root production mutation"
+  ]
+}

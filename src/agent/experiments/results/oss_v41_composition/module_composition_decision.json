@@ -1,0 +1,102 @@
+{
+  "schema": "oss_v39_module_composition_decision_v1",
+  "card_id": "CARD-OSS-V39-MODULE-COMPOSITION",
+  "status": "DECIDED_REJECT_TRAIN_SCREEN",
+  "decision": "STOP_NO_MODULE_SURVIVOR",
+  "captured_at": "2026-09-14T17:35:00+08:00",
+  "source": "python tools/public_candidate_screen.py --candidate A_v39_parent=.research/oss_v39_module_composition/A_v39_parent/main.py --candidate B_funded_atomic_opening=.research/oss_v39_module_composition/B_funded_atomic_opening/main.py --candidate C_grain_priority=.research/oss_v39_module_composition/C_grain_priority/main.py --candidate D_service_credit=.research/oss_v39_module_composition/D_service_credit/main.py --candidate E_opening_grain_service_credit=.research/oss_v39_module_composition/E_opening_grain_service_credit/main.py --opponent tschinkel=tests/fixtures/submissions/tschinkel/main.py --opponent two_coins=tests/fixtures/opponents/oss-two-coins-lb-2650/main.py --opponent herd_safe_2700=tests/fixtures/submissions/herd-safe-2700/main.py --seeds 5100,5101,5102,5103,5104,5105,5106,5107 --out-jsonl src/agent/experiments/results/oss_v41_composition/v39_module_train_screen.jsonl --out-summary src/agent/experiments/results/oss_v41_composition/v39_module_train_summary.json",
+  "engine": {
+    "package": "kaggle-environments",
+    "version": "1.32.7"
+  },
+  "evidence": {
+    "candidate_manifest": "src/agent/experiments/results/oss_v41_composition/module_manifest.json",
+    "screen_jsonl": "src/agent/experiments/results/oss_v41_composition/v39_module_train_screen.jsonl",
+    "screen_summary": "src/agent/experiments/results/oss_v41_composition/v39_module_train_summary.json"
+  },
+  "train_screen": {
+    "seeds": [
+      5100,
+      5101,
+      5102,
+      5103,
+      5104,
+      5105,
+      5106,
+      5107
+    ],
+    "seats": "both",
+    "opponents": [
+      "tschinkel",
+      "two_coins",
+      "herd_safe_2700"
+    ],
+    "games": 240,
+    "crashes": 0
+  },
+  "results": {
+    "A_v39_parent": {
+      "game_wdl": "48/0/0",
+      "paired_score": 1.0,
+      "mean_reward": 115561.04166666667,
+      "mean_margin": 9417.291666666666,
+      "cvar10_reward": 83550.6,
+      "min_reward": 83193.0
+    },
+    "B_funded_atomic_opening": {
+      "game_wdl": "18/0/30",
+      "paired_score": 0.375,
+      "mean_reward": 83909.70833333333,
+      "mean_margin": -29818.625,
+      "cvar10_reward": 50201.6,
+      "min_reward": 49725.0
+    },
+    "C_grain_priority": {
+      "game_wdl": "48/0/0",
+      "paired_score": 1.0,
+      "mean_reward": 115561.04166666667,
+      "mean_margin": 9417.291666666666,
+      "cvar10_reward": 83550.6,
+      "min_reward": 83193.0,
+      "behavior_vs_A": "identical rewards and outcomes in all 48 games"
+    },
+    "D_service_credit": {
+      "game_wdl": "48/0/0",
+      "paired_score": 1.0,
+      "mean_reward": 115561.04166666667,
+      "mean_margin": 9417.291666666666,
+      "cvar10_reward": 83550.6,
+      "min_reward": 83193.0,
+      "behavior_vs_A": "identical rewards and outcomes in all 48 games"
+    },
+    "E_opening_grain_service_credit": {
+      "game_wdl": "18/0/30",
+      "paired_score": 0.375,
+      "mean_reward": 83909.70833333333,
+      "mean_margin": -29818.625,
+      "cvar10_reward": 50201.6,
+      "min_reward": 49725.0
+    }
+  },
+  "interpretation": [
+    "A won 48/48 games on this panel; the examiner scores are saturated and do not establish the strongest parent for the field.",
+    "B/E each won 18/48 with malformed assembly. B omitted r124; both duplicated parent wrapper layers. Correct funded opening remains unevaluated.",
+    "C/D match A in terminal rewards and outcomes only. Per-turn actions, trigger counts and swallowed error telemetry were not collected.",
+    "The tested malformed artifacts do not proceed. No architectural or source-module rejection follows.",
+    "Validation and holdout remain sealed; no new runs or upload are authorized by this closeout."
+  ],
+  "authorization": {
+    "production_changed": false,
+    "upload_authorized": false,
+    "validation_authorized": false,
+    "holdout_authorized": false,
+    "next_card": "none; correct instrumentation before a separately registered rerun"
+  },
+  "closeout_review": {
+    "captured_at": "2026-09-14T11:13:40.512071+00:00",
+    "evidence": "src/agent/experiments/results/oss_v41_composition/closeout_audit.json",
+    "current_decision": "STOP_AND_REPORT",
+    "mechanism_verdict": "INCONCLUSIVE_INVALID_ASSEMBLY_AND_INCOMPLETE_MEASUREMENT",
+    "note": "Original statuses and numerical results are preserved as historical records. They do not reject correctly assembled modules or authorize further seeds, holdout, upload or promotion."
+  }
+}

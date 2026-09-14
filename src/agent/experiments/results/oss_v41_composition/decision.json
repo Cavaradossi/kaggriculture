@@ -1,0 +1,97 @@
+{
+  "schema": "oss_v41_composition_decision_v1",
+  "card_id": "CARD-OSS-V41-COMPOSITION",
+  "status": "DECIDED_ACCEPT_TRAIN_SCREEN",
+  "decision": "CONTINUE_TO_REGISTERED_MODULE_COMPOSITION",
+  "captured_at": "2026-09-14T08:45:00+00:00",
+  "source": "python tools/public_candidate_screen.py --candidate production_0909=main.py --candidate v39=.research/open_source/extracted_agents/v39/main.py --candidate v41=.research/open_source/extracted_agents/v41/main.py --candidate aurax_v5=.research/open_source/extracted_agents/aurax_v5/main.py --opponent tschinkel=tests/fixtures/submissions/tschinkel/main.py --opponent two_coins=tests/fixtures/opponents/oss-two-coins-lb-2650/main.py --opponent herd_safe_2700=tests/fixtures/submissions/herd-safe-2700/main.py --seeds 5000,5001,5002,5003,5004,5005,5006,5007 --out-jsonl src/agent/experiments/results/oss_v41_composition/key_candidate_screen.jsonl --out-summary src/agent/experiments/results/oss_v41_composition/key_candidate_summary.json",
+  "engine": {
+    "package": "kaggle-environments",
+    "version": "1.32.7",
+    "source_hash": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"
+  },
+  "evidence": {
+    "g0_pass": "src/agent/experiments/results/oss_v41_composition/g0_pass_screen.json",
+    "screen_jsonl": "src/agent/experiments/results/oss_v41_composition/key_candidate_screen.jsonl",
+    "screen_summary": "src/agent/experiments/results/oss_v41_composition/key_candidate_summary.json",
+    "partial_broad_screen": "src/agent/experiments/results/oss_v41_composition/train_screen_partial_summary.json",
+    "partial_broad_screen_status": "INTERRUPTED_PARTIAL_NOT_A_DECISION"
+  },
+  "train_screen": {
+    "seeds": [
+      5000,
+      5001,
+      5002,
+      5003,
+      5004,
+      5005,
+      5006,
+      5007
+    ],
+    "seats": "both",
+    "opponents": [
+      "tschinkel",
+      "two_coins",
+      "herd_safe_2700"
+    ],
+    "games": 144,
+    "crashes": 0,
+    "all_candidates": {
+      "v39": {
+        "game_wdl": "48/0/0",
+        "seed_cluster_wdl": "8/0/0",
+        "paired_score": 1.0,
+        "mean_reward": 101297.54166666667,
+        "mean_margin": 9847.291666666666,
+        "cvar10_reward": 66841.8,
+        "min_reward": 66394.0
+      },
+      "aurax_v5": {
+        "game_wdl": "48/0/0",
+        "seed_cluster_wdl": "8/0/0",
+        "paired_score": 1.0,
+        "mean_reward": 101262.5,
+        "mean_margin": 9795.0,
+        "cvar10_reward": 66821.2,
+        "min_reward": 66372.0
+      },
+      "v41": {
+        "game_wdl": "48/0/0",
+        "seed_cluster_wdl": "8/0/0",
+        "paired_score": 1.0,
+        "mean_reward": 101268.75,
+        "mean_margin": 9794.375,
+        "cvar10_reward": 66822.6,
+        "min_reward": 66372.0
+      }
+    },
+    "ranking": [
+      "v39",
+      "aurax_v5",
+      "v41"
+    ]
+  },
+  "interpretation": [
+    "v39 is the best executable public candidate in this registered train screen by mean reward, mean margin, CVaR10, and minimum reward.",
+    "v39, v41, and aurax_v5 all clean-swept the three listed opponents on the eight seed clusters; this does not establish statistical separation between the candidates.",
+    "The screen does not prove a public notebook author score, final leaderboard strength, or promotion over the current latest-two anchor.",
+    "The interrupted broad screen is retained as an incomplete artifact and is excluded from the decision.",
+    "V41 and aurax_v5 share the same seed-0 behavior digest in the identity probe while their cash totals differ slightly; this is not module-level causal evidence.",
+    "The V41 delta contains an opening order change plus three wrapped mechanisms (_r124, _r127, _r128). No individual layer is credited with the full-package result."
+  ],
+  "authorization": {
+    "candidate_parent": "v39",
+    "next_step": "none; completed historical stage",
+    "production_changed": false,
+    "upload_authorized": false,
+    "restore_authorized": false,
+    "new_online_experiment_started": false
+  },
+  "closeout_review": {
+    "captured_at": "2026-09-14T11:13:40.512071+00:00",
+    "evidence": "src/agent/experiments/results/oss_v41_composition/closeout_audit.json",
+    "current_decision": "STOP_AND_REPORT",
+    "mechanism_verdict": "DESCRIPTIVE_SCREEN_ONLY_MISSING_REGISTERED_CONTROL",
+    "note": "The complete 144-game screen did not include production_0909; its registered strict-advantage gate was not evaluated. Original ACCEPT/CONTINUE labels are historical, not current authorization."
+  }
+}
