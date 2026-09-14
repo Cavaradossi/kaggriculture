@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -25,11 +26,57 @@ def parse_named_path(value: str) -> tuple[str, str]:
     return name, path
 
 
+def parse_named_sha256(value: str) -> tuple[str, str]:
+    if "=" not in value:
+        raise argparse.ArgumentTypeError("expected NAME=SHA256")
+    name, digest = value.split("=", 1)
+    name = name.strip()
+    digest = digest.strip().lower()
+    if not name or len(digest) != 64:
+        raise argparse.ArgumentTypeError("expected NAME=64-character SHA256")
+    try:
+        int(digest, 16)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("SHA256 must be hexadecimal") from exc
+    return name, digest
+
+
 def resolve_path(path: str) -> Path:
     candidate = Path(path)
     if not candidate.is_absolute():
         candidate = ROOT / candidate
     return candidate
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_candidate_sources(
+    candidates: list[tuple[str, Path]],
+    declared_hashes: list[tuple[str, str]],
+) -> dict[str, str]:
+    if not declared_hashes:
+        return {}
+    expected = dict(declared_hashes)
+    candidate_names = {name for name, _path in candidates}
+    if set(expected) != candidate_names:
+        missing = sorted(candidate_names - set(expected))
+        extra = sorted(set(expected) - candidate_names)
+        raise ValueError(
+            "candidate source hashes must cover exactly the candidates; "
+            f"missing={missing}, extra={extra}"
+        )
+    actual = {}
+    for name, path in candidates:
+        digest = sha256_file(path)
+        actual[name] = digest
+        if digest != expected[name]:
+            raise ValueError(
+                f"candidate {name} source SHA256 mismatch: "
+                f"expected {expected[name]}, got {digest}"
+            )
+    return actual
 
 
 def _game_outcome(candidate_reward: float, opponent_reward: float) -> str:
@@ -94,6 +141,7 @@ def classify_panel_resolution(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", action="append", type=parse_named_path, required=True)
+    parser.add_argument("--candidate-sha256", action="append", type=parse_named_sha256)
     parser.add_argument("--opponent", action="append", type=parse_named_path, required=True)
     parser.add_argument("--seeds", required=True)
     parser.add_argument("--out-jsonl", type=Path, required=True)
@@ -103,6 +151,7 @@ def main() -> int:
     seeds = [int(item) for item in args.seeds.split(",") if item]
     candidates = [(name, resolve_path(path)) for name, path in args.candidate]
     opponents = [(name, resolve_path(path)) for name, path in args.opponent]
+    candidate_hashes = verify_candidate_sources(candidates, args.candidate_sha256 or [])
 
     for label, items in (("candidate", candidates), ("opponent", opponents)):
         for name, path in items:
@@ -119,6 +168,7 @@ def main() -> int:
                     row = {
                         "candidate": candidate_name,
                         "candidate_path": str(candidate_path.relative_to(ROOT)),
+                        "candidate_sha256": candidate_hashes.get(candidate_name),
                         "opponent": opponent_name,
                         "opponent_path": str(opponent_path.relative_to(ROOT)),
                         "seed": seed,
@@ -174,6 +224,7 @@ def main() -> int:
         "seeds": seeds,
         "seats": ["candidate_first", "candidate_second"],
         "candidates": [name for name, _path in candidates],
+        "candidate_sha256": candidate_hashes,
         "opponents": [name for name, _path in opponents],
         "pairs": by_pair,
         "candidates_summary": candidate_summary,

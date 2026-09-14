@@ -1,12 +1,44 @@
 from tools.public_candidate_screen import (
     classify_panel_resolution,
     parse_named_path,
+    parse_named_sha256,
+    verify_candidate_sources,
     summarize_games,
 )
 
 
 def test_parse_named_path_requires_explicit_name():
     assert parse_named_path("v41=some/path.py") == ("v41", "some/path.py")
+
+
+def test_parse_named_sha256_requires_a_full_hex_digest():
+    digest = "a" * 64
+    assert parse_named_sha256(f"v41={digest}") == ("v41", digest)
+
+
+def test_candidate_source_hash_guard_accepts_exact_bytes(tmp_path):
+    path = tmp_path / "agent.py"
+    path.write_bytes(b"agent")
+    digest = "d4f0bc5a29de06b510f9aa428f1eedba926012b591fef7a518e776a7c9bd1824"
+    actual = verify_candidate_sources(
+        [("candidate", path)],
+        [("candidate", digest)],
+    )
+    assert actual["candidate"] == digest
+
+
+def test_candidate_source_hash_guard_rejects_wrong_bytes(tmp_path):
+    path = tmp_path / "agent.py"
+    path.write_bytes(b"agent")
+    try:
+        verify_candidate_sources(
+            [("candidate", path)],
+            [("candidate", "0" * 64)],
+        )
+    except ValueError as exc:
+        assert "SHA256 mismatch" in str(exc)
+    else:
+        raise AssertionError("source hash mismatch was not rejected")
 
 
 def test_summarize_games_uses_seed_clusters():
