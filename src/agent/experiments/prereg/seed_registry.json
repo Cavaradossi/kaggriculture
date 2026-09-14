@@ -25,7 +25,9 @@
     "4412-4603",
     "4964-4971",
     "5100-5107",
-    "5000-5007"
+    "5000-5007",
+    "5200-5247",
+    "5248-5295"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -400,7 +402,54 @@
       ],
       "note": "Train rows remain consumed, but the closeout audit invalidated the mechanism rejection: B omitted r124, B/E duplicated parent wrappers, and C/D lacked action, trigger, swallowed-error and illegal-action telemetry. Validation and holdout were not read."
     },
-    "reservation_status": "1800-2191 remain reserved but HELD. 2200-2271 reserved for CARD-PUBLIC-AGENT-CLOSED-LOOP. 2272-2471 consumed by CARD-STRAWBERRY-TAPE-TAIL. 2500-2507 do_not_reuse. 2472-2479 and 2510-2701 consumed by CARD-TERMINAL-SETTLEMENT. 2710-2909 consumed by CARD-EARLY-MARKET-SUFFIX (validation/holdout unread). 2910-2973 consumed by CARD-ROUTER-VS-KING-H2H; CARD-KING-H2H-DIFF only replays them. 2974-3165 were reserved for CARD-PUBLIC-PACKAGE-VS-KING then released unread after eligibility reject. CARD-PUBLIC-PACKAGE-FINGERPRINT-SCAN does not reserve or consume Wilson seeds; seed 0 vs PASS is identity. CARD-OPPONENT-SHELF and CARD-EVAL-GATE-PROD-CONTRACT use seed 0 vs PASS as identity only and must not reuse 3982-4205. Cleanup that does not change actions does not consume seeds. CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL is DECIDED_REJECT; 4206-4397 closed, validation and holdout unread. CARD-KING-SHELF-ARENA is DECIDED_ACCEPT_DIAGNOSTIC; 4400-4411 consumed and closed. CARD-OSS-0909-ISOLATED-ADOPT is DECIDED_ACCEPT; 4412-4603 consumed and closed. CARD-OFFLINE-TAPE-FACTORY is DECIDED_ACCEPT_FOUNDATION; 4964-4971 consumed and closed; 4604-4963 skipped pending seed scan; Wilson 4612-4803 unread and unused. CARD-0909-LOSS-MECHANISMS is DECIDED_ACCEPT_DIAGNOSTIC; it replayed 4412-4603 loss traces only and consumed no new Wilson seeds."
+    "aurax_v5_candidate_screen": {
+      "card": "CARD-AURAX-V5-CANDIDATE-SCREEN",
+      "branch": "exp/win/aurax-v5-candidate",
+      "train": {
+        "lo": 5200,
+        "hi": 5215
+      },
+      "validation": {
+        "lo": 5216,
+        "hi": 5231,
+        "sealed_unread_until_train_pass": true
+      },
+      "holdout": {
+        "lo": 5232,
+        "hi": 5247,
+        "sealed_unread_until_validation_pass": true
+      },
+      "status": "INVALIDATED_WRONG_SOURCE_ARTIFACT",
+      "decision": "STOP_AND_REPORT",
+      "status_history": [
+        {
+          "status": "DECIDED_INCONCLUSIVE_SATURATED_TRAIN_PANEL",
+          "reason": "Original train conclusion before exact source-path and hash audit."
+        }
+      ],
+      "note": "Train rows 5200-5215 remain consumed, but the candidate path used the LF-normalized convenience copy rather than the registered capture bytes. The files are newline-normalized equal, so the train result is invalid for exact provenance and does not prove a different strategy was tested. Validation and holdout remain sealed unread."
+    },
+    "aurax_v5_exact_capture_screen": {
+      "card": "CARD-AURAX-V5-EXACT-CAPTURE-SCREEN",
+      "branch": "exp/win/aurax-v5-exact-capture",
+      "train": {
+        "lo": 5248,
+        "hi": 5263
+      },
+      "validation": {
+        "lo": 5264,
+        "hi": 5279,
+        "sealed_unread": true
+      },
+      "holdout": {
+        "lo": 5280,
+        "hi": 5295,
+        "sealed_unread": true
+      },
+      "status": "PLAN_READY",
+      "note": "Fresh train block for the registered v5 capture only. Candidate SHA-256 must be checked before execution. Validation and holdout remain sealed until the train gate passes."
+    },
+    "reservation_status": "1800-2191 remain reserved but HELD. 2200-2271 reserved for CARD-PUBLIC-AGENT-CLOSED-LOOP. 2272-2471 consumed by CARD-STRAWBERRY-TAPE-TAIL. 2500-2507 do_not_reuse. 2472-2479 and 2510-2701 consumed by CARD-TERMINAL-SETTLEMENT. 2710-2909 consumed by CARD-EARLY-MARKET-SUFFIX (validation/holdout unread). 2910-2973 consumed by CARD-ROUTER-VS-KING-H2H; CARD-KING-H2H-DIFF only replays them. 2974-3165 were reserved for CARD-PUBLIC-PACKAGE-VS-KING then released unread after eligibility reject. CARD-PUBLIC-PACKAGE-FINGERPRINT-SCAN does not reserve or consume Wilson seeds; seed 0 vs PASS is identity. CARD-OPPONENT-SHELF and CARD-EVAL-GATE-PROD-CONTRACT use seed 0 vs PASS as identity only and must not reuse 3982-4205. Cleanup that does not change actions does not consume seeds. CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL is DECIDED_REJECT; 4206-4397 closed, validation and holdout unread. CARD-KING-SHELF-ARENA is DECIDED_ACCEPT_DIAGNOSTIC; 4400-4411 consumed and closed. CARD-OSS-0909-ISOLATED-ADOPT is DECIDED_ACCEPT; 4412-4603 consumed and closed. CARD-OFFLINE-TAPE-FACTORY is DECIDED_ACCEPT_FOUNDATION; 4964-4971 consumed and closed; 4604-4963 skipped pending seed scan; Wilson 4612-4803 unread and unused. CARD-0909-LOSS-MECHANISMS is DECIDED_ACCEPT_DIAGNOSTIC; it replayed 4412-4603 loss traces only and consumed no new Wilson seeds. CARD-OSS-V39-MODULE-COMPOSITION is INVALIDATED_INVALID_ASSEMBLY_AND_INCOMPLETE_MEASUREMENT; 5100-5107 consumed and 5108-5123 remain sealed unread. CARD-AURAX-V5-CANDIDATE-SCREEN is INVALIDATED_WRONG_SOURCE_ARTIFACT; 5200-5215 consumed but unusable for exact provenance, and 5216-5247 remain sealed unread. CARD-AURAX-V5-EXACT-CAPTURE-SCREEN reserves 5248-5295 as the sole PLAN_READY card."
   },
   "reserved_future_blocks": {
     "public_notebook_queue": {

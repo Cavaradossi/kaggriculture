@@ -15,6 +15,23 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
+2026-09-14 V5 旧生产候选卡已因来源身份错误作废：
+`CARD-AURAX-V5-CANDIDATE-SCREEN`，分支 `exp/win/aurax-v5-candidate`，基线
+`origin/main` `5347e04`。`5200-5215` 的 512 局全部 `DONE`，但执行路径的
+SHA-256 `ea4c28e...` 不等于登记 capture 的 `7c821bdf...`；两份源码仅在
+LF/CRLF 上不同，规范化后相同。因此这批结果不能作为登记 v5 的精确来源证据，
+也不能据此声称另一套策略被测过。validation `5216-5231` 和 holdout
+`5232-5247` 继续封存未读。旧状态保留在 `status_history`，正式状态为
+`INVALIDATED_WRONG_SOURCE_ARTIFACT`。证据见
+`src/agent/experiments/results/aurax_v5_candidate_screen/decision.json`。
+
+当前唯一 `PLAN_READY` 卡是 `CARD-AURAX-V5-EXACT-CAPTURE-SCREEN`，分支
+`exp/win/aurax-v5-exact-capture`，基线仍为 `origin/main` `5347e04`。它只使用
+登记 capture `7c821bdf...`，并在首局前由 `tools/public_candidate_screen.py`
+核对每个候选的精确 SHA-256。新 train 为 `5248-5263` 双座位；validation
+`5264-5279`、holdout `5280-5295` 封存。只有来源核对、运行安全和面板分辨率
+均通过，才允许进入下一 split；旧结果不会复用。
+
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
 索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为
 `tape-shoprouter-first2shops144-plan648-13` 家族的 `repair` 后继，notebook SHA-256
@@ -22,16 +39,17 @@ This smoke test does not measure strategy quality or create a replay research po
 `kaggle-environments==1.32.7`，seed-0 PASS 探针 `DONE` / `204781.0`。相对 v4
 的静态差异包括资金化开局、care horizon、wheat reserve、输入保护和动物存活保护；
 这些是代码血缘事实，不是强度排序或晋级证据。Ahmed 当前列表没有 v42+；最新仍为
-v41（列表观测时间 **2026-09-14**，命令输出受 Windows 编码修复后确认）。v5
-尚未进入实验卡、production 或线上提交。
+v41（列表观测时间 **2026-09-14**，命令输出受 Windows 编码修复后确认）。在该静态捕获时，
+v5 尚未进入实验卡、production 或线上提交；随后已进入
+`CARD-AURAX-V5-CANDIDATE-SCREEN`，仍未进入 production 或线上提交。
 
 2026-09-14 评估仪器修复：`tools/public_candidate_screen.py` 现对“对每个考官均无负局”的
 候选标记 `SATURATED_NO_RESOLUTION`，并在该面板存在饱和候选时清空 `ranking`；原始逐局、
 逐考官摘要仍保留。该变更只修复可分辨性契约，不改变 production、latest-two、策略代码或
-任何线上提交。契约测试 `tests/t0_contract/test_public_candidate_screen.py` 5 项通过；
-当前仍没有 `PLAN_READY` 卡，也未因此启动新实验。
+任何线上提交。契约测试 `tests/t0_contract/test_public_candidate_screen.py` 8 项通过；
+该次修复当时没有 `PLAN_READY` 卡，也未因此启动新实验。
 
-2026-09-14 收口审计更正：当前 **STOP_AND_REPORT，没有 PLAN_READY**。
+2026-09-14 收口审计更正：该阶段为 **STOP_AND_REPORT，没有 PLAN_READY**。
 V41 整包筛查与 V39 模块移植是两个历史阶段/卡号，不将它们改名合并或补造预注册。
 `closeout_audit.json` 已逐项重算 240 局，唯一键、源码清单哈希及汇总均吻合。
 但是原 B 组缺少声称装入的 `_r124`；开局替换范围过宽，B/E 重复插入了父包
@@ -135,6 +153,56 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 历史 `STRICTLY_BETTER` 仍按当时口径阅读。全量配对 `STRICTLY_BETTER` 用来**选最终包**；增量施工的门是「在针对的情境里改善，且不破坏其它已过的情境」。对已收敛磁带做边缘扰动不是加模块。开放环拼接动作序列（任意切点接上下游磁带）不是状态函数式模块组合。饱和考官（Tschinkel 12/12、同族 2700）没有分辨率，不能单独迭代。
 
 ## 4. 当前研究卡片
+
+### CARD-AURAX-V5-CANDIDATE-SCREEN
+
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；
+  **distance_to_upload**：`train_screen_first`；**状态**：
+  `DECIDED_INCONCLUSIVE_SATURATED_TRAIN_PANEL`；**决策**：`STOP_AND_REPORT`。
+- **Problem**：`POLICY-01`、`EVAL-01`。
+- **Observation**：Aurax v5 是 v4 的最新同源后继；v4 已被隔离上传验证导入效率，
+  V41 是当前已记录的本队最高线上隔离包。旧筛查面板对 v39/V41/v5 全胜饱和，
+  因此不能排序同族强候选。
+- **Assumption**：完整 v5 的资金化开局、care-credit horizon、grain reserve、
+  input protection 和 animal survival repair 可能修复现金、粮食、输入异常与动物损失问题；
+  若这些修补有实战价值，完整包会先在非饱和面板上表现出来。
+- **Solution**：用完整文件 agent 跑 `aurax_v5`、`v41`、`aurax_v4`、`production_0909`
+  对 `tschinkel`、`two_coins`、`herd_safe_2700`、`production_0909`。不做模块抠取。
+- **划分**：train `5200-5215` 双座位；validation `5216-5231`、holdout `5232-5247`
+  均在 train 决策前封存。
+- **结果**：v5 512/512 局 `DONE`，但对四个考官均为 `32W/0D/0L`，seed-cluster
+  `paired_score=1.0`、Wilson 下界 `0.8064`；v4/V41 同样没有负局。
+  `production_0909` 对 Two Coins 和 Herd-Safe 2700 暴露负局，说明工具能分辨弱基线，
+  但不能分辨这三个同源强候选。
+- **门**：v5 的运行安全门通过；面板分辨力门失败，故不进入 validation。
+- **未授权**：上传、restore、改根包、改 `actions.json`、拆模块、读取 validation/holdout。
+- **证据入口**：预注册 `src/agent/experiments/prereg/aurax_v5_candidate_screen.json`；
+  决策 `src/agent/experiments/results/aurax_v5_candidate_screen/decision.json`；
+  逐局结果 `train_screen.jsonl`；汇总 `train_summary.json`。
+
+### CARD-AURAX-V5-EXACT-CAPTURE-SCREEN
+
+- **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；
+  **状态**：`PLAN_READY`；**Problem**：`POLICY-01`、`EVAL-01`。
+- **Observation → assumption → solution**：旧卡暴露了“执行臂路径”和“登记来源”
+  可以脱离的问题。规范化源码相同只能说明换行差异，不能替代 exact provenance。
+  新卡假设登记 capture 在精确来源锁定后才值得评价；先对路径和 SHA-256 做硬校验，
+  再用同一考官集和新 train block 评价完整包，不先拆模块。
+- **候选来源**：Aurax v5 使用
+  `.research/open_source/extracted_agents/aurax7__kaggriculture-shop-router-reactive-v5/capture-dhkm78hy/main.py`
+  ，SHA-256 `7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea`，
+  来源清单 `replay_catalog/references/oss-captures-2026-09-14-v5.json`。其它候选
+  也登记精确 SHA-256；屏幕工具缺少完整 hash 覆盖或发现任一不匹配时直接拒绝。
+- **划分**：train `5248-5263`；validation `5264-5279`；holdout `5280-5295`，
+  均双座位，后两块在 train/validation 门前封存。
+- **门**：任一来源哈希不匹配、加载失败、非 `DONE`、v5 面板饱和或 v5 对任一
+  对手的 seed-cluster 配对得分低于登记 peer，立即 `STOP_AND_REPORT`；不读取后续 split。
+- **未授权**：上传、restore、改根包、改 `actions.json`、改 `LICENSE.txt`、模块
+  拆分或基于作者分数做 EVAL-01 结论。
+- **交付**：预注册
+  `src/agent/experiments/prereg/aurax_v5_exact_capture_screen.json`；结果目录
+  `src/agent/experiments/results/aurax_v5_exact_capture_screen/`；完成后更新本节
+  与 `docs/EXPERIMENT_HISTORY.md`。
 
 ### CARD-OSS-V39-MODULE-COMPOSITION
 
@@ -285,11 +353,12 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 ## 5. 滚动目标与计划模式
 
-公开可执行父底盘上的本轮**模块级组合**已在 train screen 失败收口；
-当前没有 `PLAN_READY` 卡。下一步须重新进行 portfolio review，不能自动
-继续 opening、grain 或 service 邻域。V39/V41 均不因此进入 production 或上传。
-工厂 FOUNDATION + 败局 DIAGNOSTIC 的结果仍只作输入，不在旧分支续做。买 32 /
-留 5 与开局买麦邻域关闭。
+公开可执行父底盘上的 V39 模块级组合与旧 V5 完整包筛查均已停止；
+当前唯一 `PLAN_READY` 是上面的 exact-capture 重跑卡。V39/V41/v5 均不因此进入 production；V41 已作为隔离包上传但未命名
+incumbent，v5 尚未上传。下一步若继续，必须寻找能击穿 13-tape 同源族的独立回放/考官，
+先完成观察与预注册，再开新的生产候选卡；不能继续扩大当前饱和面板，也不能读取旧卡封存的
+validation/holdout。工厂 FOUNDATION + 败局 DIAGNOSTIC 的结果仍只作输入，不在旧分支续做。
+买 32 / 留 5 与开局买麦邻域关闭。
 两文件互打必须用 IsolatedFileAgent。seed 0 对 PASS 指纹等于 Tschinkel 或 King 的开源行
 不得拿来凑族外对照。
 

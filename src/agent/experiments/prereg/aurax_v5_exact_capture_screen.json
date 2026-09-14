@@ -1,0 +1,115 @@
+{
+  "card_id": "CARD-AURAX-V5-EXACT-CAPTURE-SCREEN",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "train_screen_first",
+  "problem_ids": [
+    "POLICY-01",
+    "EVAL-01"
+  ],
+  "registered_at": "2026-09-14T14:20:00+00:00",
+  "branch": "exp/win/aurax-v5-exact-capture",
+  "starting_point": {
+    "base_ref": "origin/main",
+    "base_commit": "5347e04",
+    "production_entrypoint": "main.py",
+    "production_behavior": "shop-router-0909",
+    "root_behavior_changes_allowed": false
+  },
+  "observation_assumption_solution": {
+    "observation": "The previous train arm used a convenience copy whose exact SHA-256 did not match the registered v5 capture. The convenience copy is newline-normalized equal to the registered capture, but exact source identity was not enforced before execution.",
+    "assumption": "If the registered v5 capture has value, the exact bytes must first pass source identity and load checks, then show a reproducible advantage or non-regression against the same examiner panel before any module extraction.",
+    "solution": "Run only the registered capture path and pass candidate SHA-256 declarations to the screen tool. Compare exact v5, v4, V41 and production_0909 on the existing examiner panel with fresh train seeds; keep validation and holdout sealed until the train decision."
+  },
+  "candidate_files": {
+    "production_0909": {
+      "path": "main.py",
+      "sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5"
+    },
+    "aurax_v4": {
+      "path": ".research/open_source/extracted_agents/aurax_v4/main.py",
+      "sha256": "3dd123c5b484b533eb5b6d50a4d549433d715c92efb79a7dbe8e1e324c3c32e8"
+    },
+    "v41": {
+      "path": ".research/open_source/extracted_agents/v41/main.py",
+      "sha256": "8951ff93742015cba535b125223cf2e541bb7b602080fc4584f30c2613d210f3"
+    },
+    "aurax_v5": {
+      "path": ".research/open_source/extracted_agents/aurax7__kaggriculture-shop-router-reactive-v5/capture-dhkm78hy/main.py",
+      "sha256": "7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea",
+      "capture_manifest": "replay_catalog/references/oss-captures-2026-09-14-v5.json"
+    }
+  },
+  "opponents": {
+    "tschinkel": "tests/fixtures/submissions/tschinkel/main.py",
+    "two_coins": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py",
+    "herd_safe_2700": "tests/fixtures/submissions/herd-safe-2700/main.py",
+    "production_0909": "main.py"
+  },
+  "splits": {
+    "train": {
+      "lo": 5248,
+      "hi": 5263,
+      "seats": "both"
+    },
+    "validation": {
+      "lo": 5264,
+      "hi": 5279,
+      "seats": "both",
+      "sealed_unread_until_train_pass": true
+    },
+    "holdout": {
+      "lo": 5280,
+      "hi": 5295,
+      "seats": "both",
+      "sealed_unread_until_validation_pass": true
+    }
+  },
+  "metrics": [
+    "exact source SHA-256 match before any game",
+    "DONE/DONE and isolated-agent failures",
+    "per-game cash W/D/L",
+    "seed-clustered W/D/L and paired_score per candidate/opponent",
+    "panel_resolution from tools/public_candidate_screen.py",
+    "mean_reward, min_reward, cvar10_reward and mean_margin as descriptive diagnostics"
+  ],
+  "train_gate": {
+    "fail_closed": [
+      "any candidate source SHA-256 mismatch",
+      "any candidate load failure",
+      "any non-DONE game for aurax_v5",
+      "aurax_v5 panel resolution is SATURATED_NO_RESOLUTION",
+      "aurax_v5 is worse than a listed peer by seed-cluster paired_score against any opponent"
+    ],
+    "continue_to_validation": "All exact source checks pass, v5 has zero non-DONE games, the panel is resolved for v5, and the preregistered paired comparison is not worse than every listed peer.",
+    "stop_and_report": "If source identity, execution safety or panel resolution fails, do not read validation or holdout."
+  },
+  "upload_boundary": {
+    "allowed_by_this_card": false,
+    "requirements_after_holdout": [
+      "repository release suite",
+      "package audit",
+      "submission guard with canonical package hash",
+      "fresh latest-two check",
+      "explicit upload instruction"
+    ]
+  },
+  "forbidden": [
+    "Kaggle upload",
+    "restore",
+    "editing root main.py",
+    "editing actions.json",
+    "editing LICENSE.txt",
+    "module extraction before the exact-source intact package train result",
+    "reading validation or holdout before their gates open",
+    "using notebook author scores as EVAL-01 evidence"
+  ],
+  "deliverables": [
+    "src/agent/experiments/results/aurax_v5_exact_capture_screen/train_screen.jsonl",
+    "src/agent/experiments/results/aurax_v5_exact_capture_screen/train_summary.json",
+    "src/agent/experiments/results/aurax_v5_exact_capture_screen/decision.json",
+    "docs/RESEARCH.md",
+    "docs/EXPERIMENT_HISTORY.md"
+  ]
+}

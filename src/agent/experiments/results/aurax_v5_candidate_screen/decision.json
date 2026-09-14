@@ -1,0 +1,130 @@
+{
+  "schema": "aurax_v5_candidate_screen_decision_v1",
+  "card_id": "CARD-AURAX-V5-CANDIDATE-SCREEN",
+  "captured_at": "2026-09-14T13:40:48.416759+00:00",
+  "source": ".venv/Scripts/python.exe tools/public_candidate_screen.py --candidate production_0909=main.py --candidate aurax_v4=.research/open_source/extracted_agents/aurax_v4/main.py --candidate v41=.research/open_source/extracted_agents/v41/main.py --candidate aurax_v5=.research/open_source/extracted_agents/aurax_v5/main.py --opponent tschinkel=tests/fixtures/submissions/tschinkel/main.py --opponent two_coins=tests/fixtures/opponents/oss-two-coins-lb-2650/main.py --opponent herd_safe_2700=tests/fixtures/submissions/herd-safe-2700/main.py --opponent production_0909=main.py --seeds 5200,5201,5202,5203,5204,5205,5206,5207,5208,5209,5210,5211,5212,5213,5214,5215 --out-jsonl src/agent/experiments/results/aurax_v5_candidate_screen/train_screen.jsonl --out-summary src/agent/experiments/results/aurax_v5_candidate_screen/train_summary.json",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "train": {
+    "seeds": "5200-5215",
+    "seats": "both",
+    "games": 512,
+    "candidates": 4,
+    "opponents": 4,
+    "all_status_done": true,
+    "validation_read": false,
+    "holdout_read": false
+  },
+  "observation_assumption_solution": {
+    "observation": "The intact Aurax v5 package won every recorded train game against Tschinkel, Two Coins, Herd-Safe 2700 and production_0909. Aurax v4 and V41 also won every game against the same panel. Production_0909 exposed losses against Two Coins and Herd-Safe, but did not distinguish the three same-family candidates.",
+    "assumption_tested": "Adding production_0909 to the examiner set would provide enough non-saturated resolution to rank the intact v5 package against its same-family peers.",
+    "solution_tested": "Run the unmodified file agents on the same seeds and both seats, keep per-game cash outcomes, and classify panel resolution before ranking.",
+    "conclusion": "The intact v5 package is operationally sound on this train block, but the panel remains unable to distinguish v5 from v4 or V41. The assumption that adding production_0909 alone would resolve the same-family ranking is false."
+  },
+  "panel_resolution": {
+    "production_0909": "RESOLVED",
+    "aurax_v4": "SATURATED_NO_RESOLUTION",
+    "v41": "SATURATED_NO_RESOLUTION",
+    "aurax_v5": "SATURATED_NO_RESOLUTION"
+  },
+  "aurax_v5_pairs": {
+    "tschinkel": {
+      "game_wdl": {
+        "W": 32,
+        "D": 0,
+        "L": 0
+      },
+      "seed_clusters": {
+        "n": 16,
+        "wins": 16,
+        "draws": 0,
+        "losses": 0,
+        "paired_score": 1.0,
+        "ci_low": 0.8063865817272802,
+        "ci_high": 1.0
+      },
+      "mean_margin": 13065.96875,
+      "crashes": 0
+    },
+    "two_coins": {
+      "game_wdl": {
+        "W": 32,
+        "D": 0,
+        "L": 0
+      },
+      "seed_clusters": {
+        "n": 16,
+        "wins": 16,
+        "draws": 0,
+        "losses": 0,
+        "paired_score": 1.0,
+        "ci_low": 0.8063865817272802,
+        "ci_high": 1.0
+      },
+      "mean_margin": 6641.78125,
+      "crashes": 0
+    },
+    "herd_safe_2700": {
+      "game_wdl": {
+        "W": 32,
+        "D": 0,
+        "L": 0
+      },
+      "seed_clusters": {
+        "n": 16,
+        "wins": 16,
+        "draws": 0,
+        "losses": 0,
+        "paired_score": 1.0,
+        "ci_low": 0.8063865817272802,
+        "ci_high": 1.0
+      },
+      "mean_margin": 6637.15625,
+      "crashes": 0
+    },
+    "production_0909": {
+      "game_wdl": {
+        "W": 32,
+        "D": 0,
+        "L": 0
+      },
+      "seed_clusters": {
+        "n": 16,
+        "wins": 16,
+        "draws": 0,
+        "losses": 0,
+        "paired_score": 1.0,
+        "ci_low": 0.8063865817272802,
+        "ci_high": 1.0
+      },
+      "mean_margin": 6623.96875,
+      "crashes": 0
+    }
+  },
+  "decision": "INVALIDATED_WRONG_SOURCE_ARTIFACT",
+  "status": "INVALIDATED_WRONG_SOURCE_ARTIFACT",
+  "status_history": [
+    {
+      "status": "DECIDED_INCONCLUSIVE_SATURATED_TRAIN_PANEL",
+      "reason": "Original decision before candidate path and source hash audit."
+    }
+  ],
+  "source_audit": {
+    "registered_path": ".research/open_source/extracted_agents/aurax7__kaggriculture-shop-router-reactive-v5/capture-dhkm78hy/main.py",
+    "registered_sha256": "7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea",
+    "executed_path": ".research/open_source/extracted_agents/aurax_v5/main.py",
+    "executed_sha256": "ea4c28e64d77ddcdd5f08cb150b408de3c10f4bc9a18c6e681758b7da2e8f022",
+    "registered_bytes": 342452,
+    "executed_bytes": 339137,
+    "normalized_source_equal": true,
+    "difference_scope": "LF versus CRLF line endings only",
+    "formal_evidence_status": "not_citable_as_exact_registered_bytes"
+  },
+  "invalidated_reason": "The preregistered candidate path did not point to the exact byte artifact recorded by the OSS capture. The files are newline-normalized equal, so this invalidates exact provenance rather than proving a different strategy was tested.",
+  "promotion": {
+    "allowed": false,
+    "upload_allowed": false,
+    "module_extraction_allowed": false,
+    "validation_holdout_read_allowed": false
+  },
+  "next_question": "Find an independently captured replay/opponent whose public state trajectory causes losses or meaningful disagreement for the entire 13-tape family, then preregister that examiner before any further v5 ablation. Do not treat a larger collection of the current saturated family as added evidence."
+}

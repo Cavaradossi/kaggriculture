@@ -2353,3 +2353,40 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - Stop: `STOP_AND_REPORT`, no PLAN_READY. The next bottleneck is trusted module
   identity/telemetry, not a larger search. Current production bytes are unchanged.
   Actual V41 upload 56227059 is separate historical ledger maintenance in SUBMISSIONS.
+
+## 2026-09-14 Aurax v5 intact candidate screen
+
+- **Post-run provenance invalidation:** the preregistered `aurax_v5` convenience path
+  resolved to `.../extracted_agents/aurax_v5/main.py`, SHA-256
+  `ea4c28e64d77ddcdd5f08cb150b408de3c10f4bc9a18c6e681758b7da2e8f022`, while the
+  registered capture at `.../aurax7__kaggriculture-shop-router-reactive-v5/capture-dhkm78hy/main.py`
+  is `7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea`.
+  The files are equal after newline normalization, but exact provenance was not
+  enforced before execution. The train result is therefore
+  `INVALIDATED_WRONG_SOURCE_ARTIFACT`; it is retained as an observed run but cannot
+  be cited as evidence for the registered capture. Validation and holdout were not read.
+
+- Branch `exp/win/aurax-v5-candidate`, base `origin/main` `5347e04`.
+  The card was preregistered as `CARD-AURAX-V5-CANDIDATE-SCREEN` before outcome-bearing
+  runs. It tested intact file agents only; root production files were not changed.
+- Observation to assumption: v5 is the latest captured successor in the 13-tape
+  Aurax family. Its visible changes from v4 suggest repairs for funded opening,
+  care-credit timing, wheat reserve, input protection and animal survival. The
+  test assumed that a real package advantage would appear against at least one
+  independent examiner after adding production_0909 to the earlier saturated panel.
+- Train: seeds `5200-5215`, both seats, 4 candidates (`production_0909`, `aurax_v4`,
+  `v41`, `aurax_v5`) and 4 examiners (`tschinkel`, `two_coins`, `herd_safe_2700`,
+  `production_0909`), 512 games total. Every game was `DONE`.
+- Aurax v5 was `32W/0D/0L` against each examiner, with seed-cluster
+  `paired_score=1.0` and Wilson lower bound `0.8064`. Aurax v4 and V41 also had no
+  losses across this panel. Production exposed losses against Two Coins and Herd-Safe,
+  proving the harness could distinguish a weaker baseline but not the three same-family
+  candidates.
+- Conclusion: the intact v5 package is operationally sound on this train block, but
+  the examiner panel has no resolution for same-family ranking. This does not prove
+  v5's mechanisms ineffective. The assumption that adding production_0909 alone would
+  resolve the ranking is rejected.
+- Stop: `DECIDED_INCONCLUSIVE_SATURATED_TRAIN_PANEL` / `STOP_AND_REPORT`. Validation
+  `5216-5231` and holdout `5232-5247` remain sealed unread. No module extraction,
+  upload, restore or production change is authorized. Evidence:
+  `src/agent/experiments/results/aurax_v5_candidate_screen/`.
