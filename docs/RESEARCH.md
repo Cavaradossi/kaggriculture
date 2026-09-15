@@ -131,6 +131,14 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
+> **战略指针（2026-09-16 起）**：双线（开源线 / 自研线）战略全文见 **`docs/STRATEGY.md`**
+> （owner 与边界见 `docs/BLUEPRINT.md §18`）。任何新卡开工前先看它的两条硬约束：
+> ① **上传槽是稀缺资源**，最后一笔"来得及读分"的上传约在 **09-25**，研究可延续到截止但发布窗口在 09-25 前后关闭；
+> ② **自研采用"先复现，再超越"**：**Stage P（能力复现/POC）判据是「非劣」**，
+> **Stage S（增量超越）才要求「更优」**，两级不得混用。
+> 首阶段自研的具体形态：**只复现一个开源机制**，并把**该机制消融得到的效应量 Δ 当标尺**
+> （Δ 由消融免费给出，因此不必预设 MDE）；另须预注册**触发率普查**与**接回成功率**。
+
 2026-09-15：`CARD-OSS-MECHANISM-INVENTORY-AND-ANCHOR-TRIAGE` 已收为
 `DECIDED_ACCEPT_FOUNDATION`，`STOP_AND_REPORT`，没有 `PLAN_READY`。新增结构化机制账本
 `replay_catalog/references/oss-mechanism-inventory.json`，owner 见

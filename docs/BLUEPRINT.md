@@ -520,3 +520,23 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 线上走路/买地推测只写入带日期的 `replay_catalog/references/top-tape-census-<UTC-date>.json`（`kind=public_tape_census`），按 `submission_id` + `captured_at` 钉死，不写入 `RESEARCH.md` 现榜表，也不另建开源档案文档。匹配某 `family_id` 不等于打赢该族线上策略，不授权拼接或上传。时效窗口见 `docs/REPLAY_GOVERNANCE.md`（冲刺期榜单/top-tier/普查 **2 天**）。操作者身份见 `replay_catalog/references/operator-identity.json`。
 
 可执行对照走 `replay_catalog/opponent_shelf.json`：git 跟踪的 `kind=file` 行必须 fail-closed；`kind=research_untracked` 指向 gitignored `.research/open_source/extracted_agents/<id>/main.py`，CI 缺文件 skip。同一 `source_sha256` 只保留 canonical `agent_id`，马甲进 `aliases`。UNVERIFIED 源码不得复制进 `src/agent`、根 `main.py` 或 `tests/fixtures/opponents/`，除非该 notebook 已按与公开 King / Tschinkel 相同流程完成许可证审查且审查记录可复核。通过后只允许拷进夹具；根入口仍须闭环门才替换。两文件互打用 `tools/isolated_file_agent.py`。`tools/winrate_gate.py --mode file` 不再 import 根 King。
+
+## 18. 双线夺冠战略（`docs/STRATEGY.md`）
+
+`docs/STRATEGY.md` 是**唯一**的双线（开源线 / 自研线）战略文档：定义目标、能力阶梯、
+累积机制、发布纪律与交接方式。它**不授权**任何具体上传、生产参数改动或门禁放宽——
+一切仍需 `RESEARCH.md` 的研究卡与既有门禁。
+
+- **owner**：操作者（user `hoowoo`，队 `OnlyFarms`）。
+- **更新触发**：出现改变通道判断的新证据（导入天花板被实测、自研 Stage 通过或失败、
+  社区情报改变前提假设）。
+- **退役条件**：本届竞赛终评结束，或操作者明确废弃双线框架。
+- **边界**：正文保留 Codex GPT-6 初版全文；后续增补必须以显式标记（如 `【09-16 增补】`）标注，
+  便于追溯与回退。不得把动态状态（分支 / 分数 / 提交 ID / 当前卡）写进该文件——
+  那些一律查 `docs/RESEARCH.md`、`docs/SUBMISSIONS.md` 与 CLI 实查。
+
+**两条硬约束（任何研究卡都必须服从）**：
+1. **上传槽是稀缺资源**：最后一笔"来得及读分"的上传约在 09-25；研究可延续到截止，
+   但发布窗口在 09-25 前后关闭。
+2. **自研采用"先复现，再超越"**：Stage P（能力复现 / POC）判据是**非劣**，
+   Stage S（增量超越）才要求更优。两级判据不得混用。
