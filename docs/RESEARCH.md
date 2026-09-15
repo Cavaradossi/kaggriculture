@@ -1,5 +1,24 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-15）
+
+`CARD-V43-LATE-ECONOMY-CANDIDATE` 已完成 train screen，状态为
+`DECIDED_INCONCLUSIVE_TRAIN_GATE` / `STOP_AND_REPORT`，当前没有
+`PLAN_READY` 卡。预注册、完整 train 结果和决定记录分别见
+`src/agent/experiments/prereg/v43_late_economy_candidate.json` 与
+`src/agent/experiments/results/v43_late_economy_candidate/`。
+
+本卡的 240 局 train screen 全部 `DONE`、0 crash，但目标闸门要求至少一个
+消融在 day 18+ 改变动作路径；R51 没有观察到差异，R95 的差异只在
+steps 252/254/256/343，R97 只在 steps 343/362，均早于 step 432。
+因此没有读取 validation 或 holdout，也没有上传授权。R97 关闭在 V42
+对照上退化为 2W/6D/8L，而 source-locked V43 为 4W/12D/0L（16 局）；
+这只能说明该关闭方向有害，不能反推原 R97 的全局机制价值。
+
+`train_summary.json` 中 R51、R95 及 R95+R97 组合等面板含有无负局的
+`SATURATED_NO_RESOLUTION`，不据此排序。下一步须重新进行 portfolio review，
+不能在本分支继续相邻 guard 消融。
+
 ## User-requested observer maintenance (2026-09-13)
 
 Observer maintenance is integrated into main. The implementation originated at
@@ -448,7 +467,8 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 ## 5. 滚动目标与计划模式
 
 公开可执行父底盘上的本轮**模块级组合**已在 train screen 失败收口；
-当前没有 `PLAN_READY` 卡。下一步须重新进行 portfolio review，不能自动
+V43 late-economy 候选也因未发生注册的 day 18+ 动作变化而收口为
+`DECIDED_INCONCLUSIVE_TRAIN_GATE`；当前没有 `PLAN_READY` 卡。下一步须重新进行 portfolio review，不能自动
 继续 opening、grain 或 service 邻域。V39/V41 均不因此进入 production 或上传。
 工厂 FOUNDATION + 败局 DIAGNOSTIC 的结果仍只作输入，不在旧分支续做。买 32 /
 留 5 与开局买麦邻域关闭。

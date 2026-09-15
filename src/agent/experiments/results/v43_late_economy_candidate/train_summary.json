@@ -1,0 +1,495 @@
+{
+  "candidate_sha256": {
+    "v43_source_locked": "759ea84e19ef4f5008a503d53957c358708b6436be8d77c14b16761ca048d25d",
+    "v43_without_r51_warehouse": "2d73201a043034d431bd1da0f88f296632865bf39ae5d860dbe44b530da0cbe0",
+    "v43_without_r95_r97": "5340954fa75a221234bf8e5e56a0217e8a44a336acee1f30a8d898121d666811",
+    "v43_without_r95_replenishment": "55701febbb73814bb7e2c3a48705e959c7a864ea42aca0f18ee00fb75ad729d4",
+    "v43_without_r97_supply": "60337ea10b3a9a12ae824fc2bdcd6d7007ab2a00e12010a8742f6c6429863d6e"
+  },
+  "candidates": [
+    "v43_source_locked",
+    "v43_without_r51_warehouse",
+    "v43_without_r95_replenishment",
+    "v43_without_r97_supply",
+    "v43_without_r95_r97"
+  ],
+  "candidates_summary": {
+    "v43_source_locked": {
+      "crashes": 0,
+      "cvar10_reward": 80497.6,
+      "game_wdl": {
+        "D": 16,
+        "L": 0,
+        "W": 32
+      },
+      "games": 48,
+      "mean_margin": 6964.625,
+      "mean_reward": 101547.54166666667,
+      "min_reward": 80406.0,
+      "seed_clusters": {
+        "ci_high": 0.9634208809220295,
+        "ci_low": 0.4869687060707195,
+        "draws": 0,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.8333333333333334,
+        "wins": 2
+      }
+    },
+    "v43_without_r51_warehouse": {
+      "crashes": 0,
+      "cvar10_reward": 80497.6,
+      "game_wdl": {
+        "D": 16,
+        "L": 0,
+        "W": 32
+      },
+      "games": 48,
+      "mean_margin": 6964.625,
+      "mean_reward": 101547.54166666667,
+      "min_reward": 80406.0,
+      "seed_clusters": {
+        "ci_high": 0.9634208809220295,
+        "ci_low": 0.4869687060707195,
+        "draws": 0,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.8333333333333334,
+        "wins": 2
+      }
+    },
+    "v43_without_r95_r97": {
+      "crashes": 0,
+      "cvar10_reward": 80497.6,
+      "game_wdl": {
+        "D": 10,
+        "L": 0,
+        "W": 38
+      },
+      "games": 48,
+      "mean_margin": 6972.875,
+      "mean_reward": 101559.29166666667,
+      "min_reward": 80406.0,
+      "seed_clusters": {
+        "ci_high": 0.9836673938566034,
+        "ci_low": 0.5511702406972858,
+        "draws": 0,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.8958333333333334,
+        "wins": 5
+      }
+    },
+    "v43_without_r95_replenishment": {
+      "crashes": 0,
+      "cvar10_reward": 80497.6,
+      "game_wdl": {
+        "D": 10,
+        "L": 0,
+        "W": 38
+      },
+      "games": 48,
+      "mean_margin": 6972.875,
+      "mean_reward": 101559.29166666667,
+      "min_reward": 80406.0,
+      "seed_clusters": {
+        "ci_high": 0.9836673938566034,
+        "ci_low": 0.5511702406972858,
+        "draws": 0,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.8958333333333334,
+        "wins": 5
+      }
+    },
+    "v43_without_r97_supply": {
+      "crashes": 0,
+      "cvar10_reward": 80497.6,
+      "game_wdl": {
+        "D": 10,
+        "L": 8,
+        "W": 30
+      },
+      "games": 48,
+      "mean_margin": 6946.958333333333,
+      "mean_reward": 101535.95833333333,
+      "min_reward": 80406.0,
+      "seed_clusters": {
+        "ci_high": 0.918627539224075,
+        "ci_low": 0.39101530183343974,
+        "draws": 0,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.7291666666666666,
+        "wins": 1
+      }
+    }
+  },
+  "notes": [
+    "This is a train screen, not an upload gate.",
+    "Wilson n is the number of seed clusters per candidate/opponent.",
+    "Public notebook author scores are not used.",
+    "A candidate with no losing observation against every opponent is SATURATED_NO_RESOLUTION; the panel cannot rank or accept it."
+  ],
+  "opponents": [
+    "v42",
+    "tschinkel",
+    "lynn_v5"
+  ],
+  "pairs": {
+    "v43_source_locked__vs__lynn_v5": {
+      "crashes": 0,
+      "cvar10_reward": 80594.0,
+      "game_wdl": {
+        "D": 4,
+        "L": 0,
+        "W": 12
+      },
+      "games": 16,
+      "mean_margin": 1886.375,
+      "mean_reward": 99078.5,
+      "min_reward": 80594.0,
+      "seed_clusters": {
+        "ci_high": 0.9775830911367038,
+        "ci_low": 0.5291051942301386,
+        "draws": 2,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.875,
+        "wins": 6
+      }
+    },
+    "v43_source_locked__vs__tschinkel": {
+      "crashes": 0,
+      "cvar10_reward": 80406.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 16
+      },
+      "games": 16,
+      "mean_margin": 18971.5,
+      "mean_reward": 106673.25,
+      "min_reward": 80406.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.6755843804891231,
+        "draws": 0,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 1.0,
+        "wins": 8
+      }
+    },
+    "v43_source_locked__vs__v42": {
+      "crashes": 0,
+      "cvar10_reward": 80541.0,
+      "game_wdl": {
+        "D": 12,
+        "L": 0,
+        "W": 4
+      },
+      "games": 16,
+      "mean_margin": 36.0,
+      "mean_reward": 98890.875,
+      "min_reward": 80541.0,
+      "seed_clusters": {
+        "ci_high": 0.863158240538479,
+        "ci_low": 0.30573785458380187,
+        "draws": 6,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.625,
+        "wins": 2
+      }
+    },
+    "v43_without_r51_warehouse__vs__lynn_v5": {
+      "crashes": 0,
+      "cvar10_reward": 80594.0,
+      "game_wdl": {
+        "D": 4,
+        "L": 0,
+        "W": 12
+      },
+      "games": 16,
+      "mean_margin": 1886.375,
+      "mean_reward": 99078.5,
+      "min_reward": 80594.0,
+      "seed_clusters": {
+        "ci_high": 0.9775830911367038,
+        "ci_low": 0.5291051942301386,
+        "draws": 2,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.875,
+        "wins": 6
+      }
+    },
+    "v43_without_r51_warehouse__vs__tschinkel": {
+      "crashes": 0,
+      "cvar10_reward": 80406.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 16
+      },
+      "games": 16,
+      "mean_margin": 18971.5,
+      "mean_reward": 106673.25,
+      "min_reward": 80406.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.6755843804891231,
+        "draws": 0,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 1.0,
+        "wins": 8
+      }
+    },
+    "v43_without_r51_warehouse__vs__v42": {
+      "crashes": 0,
+      "cvar10_reward": 80541.0,
+      "game_wdl": {
+        "D": 12,
+        "L": 0,
+        "W": 4
+      },
+      "games": 16,
+      "mean_margin": 36.0,
+      "mean_reward": 98890.875,
+      "min_reward": 80541.0,
+      "seed_clusters": {
+        "ci_high": 0.863158240538479,
+        "ci_low": 0.30573785458380187,
+        "draws": 6,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.625,
+        "wins": 2
+      }
+    },
+    "v43_without_r95_r97__vs__lynn_v5": {
+      "crashes": 0,
+      "cvar10_reward": 80594.0,
+      "game_wdl": {
+        "D": 4,
+        "L": 0,
+        "W": 12
+      },
+      "games": 16,
+      "mean_margin": 1893.5,
+      "mean_reward": 99089.5,
+      "min_reward": 80594.0,
+      "seed_clusters": {
+        "ci_high": 0.9775830911367038,
+        "ci_low": 0.5291051942301386,
+        "draws": 2,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.875,
+        "wins": 6
+      }
+    },
+    "v43_without_r95_r97__vs__tschinkel": {
+      "crashes": 0,
+      "cvar10_reward": 80406.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 16
+      },
+      "games": 16,
+      "mean_margin": 18983.875,
+      "mean_reward": 106687.5,
+      "min_reward": 80406.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.6755843804891231,
+        "draws": 0,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 1.0,
+        "wins": 8
+      }
+    },
+    "v43_without_r95_r97__vs__v42": {
+      "crashes": 0,
+      "cvar10_reward": 80541.0,
+      "game_wdl": {
+        "D": 6,
+        "L": 0,
+        "W": 10
+      },
+      "games": 16,
+      "mean_margin": 41.25,
+      "mean_reward": 98900.875,
+      "min_reward": 80541.0,
+      "seed_clusters": {
+        "ci_high": 0.9554571245449195,
+        "ci_low": 0.4667831132607825,
+        "draws": 3,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.8125,
+        "wins": 5
+      }
+    },
+    "v43_without_r95_replenishment__vs__lynn_v5": {
+      "crashes": 0,
+      "cvar10_reward": 80594.0,
+      "game_wdl": {
+        "D": 4,
+        "L": 0,
+        "W": 12
+      },
+      "games": 16,
+      "mean_margin": 1893.5,
+      "mean_reward": 99089.5,
+      "min_reward": 80594.0,
+      "seed_clusters": {
+        "ci_high": 0.9775830911367038,
+        "ci_low": 0.5291051942301386,
+        "draws": 2,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.875,
+        "wins": 6
+      }
+    },
+    "v43_without_r95_replenishment__vs__tschinkel": {
+      "crashes": 0,
+      "cvar10_reward": 80406.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 16
+      },
+      "games": 16,
+      "mean_margin": 18983.875,
+      "mean_reward": 106687.5,
+      "min_reward": 80406.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.6755843804891231,
+        "draws": 0,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 1.0,
+        "wins": 8
+      }
+    },
+    "v43_without_r95_replenishment__vs__v42": {
+      "crashes": 0,
+      "cvar10_reward": 80541.0,
+      "game_wdl": {
+        "D": 6,
+        "L": 0,
+        "W": 10
+      },
+      "games": 16,
+      "mean_margin": 41.25,
+      "mean_reward": 98900.875,
+      "min_reward": 80541.0,
+      "seed_clusters": {
+        "ci_high": 0.9554571245449195,
+        "ci_low": 0.4667831132607825,
+        "draws": 3,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.8125,
+        "wins": 5
+      }
+    },
+    "v43_without_r97_supply__vs__lynn_v5": {
+      "crashes": 0,
+      "cvar10_reward": 80594.0,
+      "game_wdl": {
+        "D": 4,
+        "L": 0,
+        "W": 12
+      },
+      "games": 16,
+      "mean_margin": 1859.875,
+      "mean_reward": 99061.125,
+      "min_reward": 80594.0,
+      "seed_clusters": {
+        "ci_high": 0.9775830911367038,
+        "ci_low": 0.5291051942301386,
+        "draws": 2,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 0.875,
+        "wins": 6
+      }
+    },
+    "v43_without_r97_supply__vs__tschinkel": {
+      "crashes": 0,
+      "cvar10_reward": 80406.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 0,
+        "W": 16
+      },
+      "games": 16,
+      "mean_margin": 18971.5,
+      "mean_reward": 106673.25,
+      "min_reward": 80406.0,
+      "seed_clusters": {
+        "ci_high": 1.0,
+        "ci_low": 0.6755843804891231,
+        "draws": 0,
+        "losses": 0,
+        "n": 8,
+        "paired_score": 1.0,
+        "wins": 8
+      }
+    },
+    "v43_without_r97_supply__vs__v42": {
+      "crashes": 0,
+      "cvar10_reward": 80541.0,
+      "game_wdl": {
+        "D": 6,
+        "L": 8,
+        "W": 2
+      },
+      "games": 16,
+      "mean_margin": 9.5,
+      "mean_reward": 98873.5,
+      "min_reward": 80541.0,
+      "seed_clusters": {
+        "ci_high": 0.6442498826582337,
+        "ci_low": 0.10240597465834517,
+        "draws": 3,
+        "losses": 4,
+        "n": 8,
+        "paired_score": 0.3125,
+        "wins": 1
+      }
+    }
+  },
+  "panel_resolution": {
+    "v43_source_locked": "SATURATED_NO_RESOLUTION",
+    "v43_without_r51_warehouse": "SATURATED_NO_RESOLUTION",
+    "v43_without_r95_r97": "SATURATED_NO_RESOLUTION",
+    "v43_without_r95_replenishment": "SATURATED_NO_RESOLUTION",
+    "v43_without_r97_supply": "RESOLVED"
+  },
+  "ranking": [],
+  "schema": "public_candidate_screen_v1",
+  "seats": [
+    "candidate_first",
+    "candidate_second"
+  ],
+  "seeds": [
+    5332,
+    5333,
+    5334,
+    5335,
+    5336,
+    5337,
+    5338,
+    5339
+  ],
+  "workers": 2
+}
