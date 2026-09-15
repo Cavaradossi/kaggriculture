@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kind": "oss_mechanism_inventory",
-  "captured_at": "2026-09-15T11:59:41+00:00",
-  "source": "Derived from replay_catalog/references/oss-families.json, oss-captures-2026-09-14*.json, oss-kernel-list-2026-09-15-search.json, oss-captures-2026-09-15-search.json, and static source scans of ignored .research/open_source/extracted_agents. Notebook cells were not executed.; updated with oss-captures-2026-09-15-public-refresh-victory.json and public_refresh_victory anchor triage.; updated with oss-captures-2026-09-15-v43.json and oss_v43_reproduction package H2H.; updated with v43_late_economy_candidate R95 paired-shift train signal.",
+  "captured_at": "2026-09-15T14:17:15.309147+00:00",
+  "source": "Derived from replay_catalog/references/oss-families.json, oss-captures-2026-09-14*.json, oss-kernel-list-2026-09-15-search.json, oss-captures-2026-09-15-search.json, and static source scans of ignored .research/open_source/extracted_agents. Notebook cells were not executed.; updated with oss-captures-2026-09-15-public-refresh-victory.json and public_refresh_victory anchor triage.; updated with oss-captures-2026-09-15-v43.json and oss_v43_reproduction package H2H.; updated with v43_late_economy_candidate R95 paired-shift train signal.; updated with oss-captures-2026-09-15-late.json and oss_late_refresh anchor triage.",
   "owner": "docs/OPEN_SOURCE_COMPARISON.md explains human-readable conclusions; this JSON is the machine-readable mechanism ledger.",
   "evidence_policy": [
     "Author claims stay UNVERIFIED_CLAIM until reproduced locally.",
@@ -216,6 +216,66 @@
       "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-v43.json",
       "parent": "ahmed_v42",
       "edge_type": "DERIVED_FROM"
+    },
+    {
+      "node_id": "alperen_market_momentum_20260915",
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "alperen_market_farming",
+      "version": "2026-09-15",
+      "source": "alperen5252525/market-momentum-farming-kaggriculture",
+      "source_sha256": "931a5e47bb3c43ac8c1f738368a804e52c0b7d1d2317a7f779b439bf44a02b00",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-late.json",
+      "parent": null,
+      "edge_type": null
+    },
+    {
+      "node_id": "alperen_market_recovery_20260915",
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "alperen_market_farming",
+      "version": "2026-09-15",
+      "source": "alperen5252525/market-smart-recovery-kaggriculture",
+      "source_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-late.json",
+      "parent": null,
+      "edge_type": null
+    },
+    {
+      "node_id": "ayeshasummaiyya_fields_fortune_20260915",
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "fields_of_fortune",
+      "version": "2026-09-15",
+      "source": "ayeshasummaiyya/fields-of-fortune-strategic-farming-agent",
+      "source_sha256": "fe5412ed2ae1030c13579d8a602d548716d557755355ed1d2551a867e4fd4aa7",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-late.json",
+      "parent": null,
+      "edge_type": null
+    },
+    {
+      "node_id": "sunil_v6_20260915",
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "sunil_farming",
+      "version": "v6",
+      "source": "sunil123kumar/kaggriculture-v6",
+      "source_sha256": "5f822797de60929bd88ba1f4719e782add81bff11ab5581fc8445a4d5f5655b6",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-late.json",
+      "parent": null,
+      "edge_type": null
+    },
+    {
+      "node_id": "nathanjacob_pipe5_20260915",
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "nathan_pipe",
+      "version": "pipe-5",
+      "source": "nathanjacob/kaggriculture-pipe-5-terminal-boost",
+      "source_sha256": "3f39ebe19c22a023e040f9f0cf2dbf42ba6c0142ce0b3a102e95a9e044608908",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-late.json",
+      "parent": null,
+      "edge_type": null
     }
   ],
   "mechanisms": [
@@ -663,6 +723,7 @@
         "effect_size": {
           "candidate_vs_source_on_v42": {
             "cells": 16,
+            "seed_clusters": 8,
             "outcome_shifts": {
               "D->W": 6,
               "D->D": 6,
@@ -670,8 +731,21 @@
             },
             "outcome_better": 6,
             "outcome_worse": 0,
-            "sign_test_two_sided_p": 0.03125,
-            "mean_reward_delta": 10.0
+            "seed_improved": 3,
+            "seed_unchanged": 5,
+            "seed_regressed": 0,
+            "seed_sign_test_two_sided_p": 0.25,
+            "mean_reward_delta_per_seed": 9.0,
+            "own_reward_delta_by_seed": [
+              22,
+              8,
+              19
+            ],
+            "win_loss_delta_by_seed": [
+              13,
+              3,
+              11
+            ]
           }
         },
         "sample": "train seeds 5332-5339, both seats, v43_without_r95_replenishment vs source-locked V43 against V42",
@@ -694,6 +768,224 @@
         "same_family_local_signal",
         "prereg_late_gate_failed",
         "needs_out_of_family_confirmation"
+      ]
+    },
+    {
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "alperen_market_farming",
+      "version": "2026-09-15",
+      "node_id": "alperen_market_momentum_20260915",
+      "parent": null,
+      "edge_type": null,
+      "mechanism_id": "MARKET_MOMENTUM_ROUTE_LIBRARY",
+      "inherited_from": null,
+      "change_vs_parent": "added",
+      "observation": "The source is a compressed route library with a multi-depth shop-prefix router and a terminal sweep; it is not a small wrapper around the registered V42/V43 source.",
+      "assumption": "",
+      "solution": "Use the captured route library and shop-prefix routing as the submitted policy.",
+      "intuition_verdict": "",
+      "falsifiable_test": "Decode the route table and compare its route selection and terminal actions against the three-anchor closed-loop result on fresh seeds; require a preregistered closed-loop gate before any reuse or stitch.",
+      "composable": "action_sequence",
+      "ablatable": false,
+      "measured": {
+        "status": "ANCHOR_TRIAGE_CONFIRMED",
+        "trigger_rate": null,
+        "effect_size": {
+          "placement": "BELOW_WEAK_ANCHOR",
+          "high": "0W/16L",
+          "middle": "0W/16L",
+          "weak": "2W/14L"
+        },
+        "sample": "Three anchors, seeds 5356-5363, both seats",
+        "evidence_path": "src/agent/experiments/results/oss_late_refresh/anchor_triage_summary.json"
+      },
+      "attribution": {
+        "source": "alperen5252525/market-momentum-farming-kaggriculture",
+        "author": "Alperen Aydin"
+      },
+      "claim_source": "static_source_plus_anchor_triage",
+      "claim_status": "PROBE_CONFIRMED",
+      "confidence": "medium",
+      "negative_evidence": "The candidate lost every game against the high and middle anchors; the two weak-anchor wins do not justify confirmation or upload.",
+      "required_context": [
+        "compressed route library",
+        "shop-prefix router",
+        "terminal sweep"
+      ],
+      "risk": [
+        "below_current_high_anchor",
+        "action_sequence_not_composable"
+      ]
+    },
+    {
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "fields_of_fortune",
+      "version": "2026-09-15",
+      "node_id": "ayeshasummaiyya_fields_fortune_20260915",
+      "parent": null,
+      "edge_type": null,
+      "mechanism_id": "REACTIVE_TARGET_AND_LOGISTICS_POLICY",
+      "inherited_from": null,
+      "change_vs_parent": "added",
+      "observation": "The source recomputes crop, animal, hiring and logistics decisions from the observed farm and market state rather than replaying a fixed tape.",
+      "assumption": "",
+      "solution": "Use target-based macro allocation, daily route assignment and live market ordering with a terminal liquidation phase.",
+      "intuition_verdict": "",
+      "falsifiable_test": "Ablate target recomputation, route assignment and terminal liquidation separately on fresh engine states; require no-crash closed-loop improvement against independent anchors before considering reuse.",
+      "composable": "state_function",
+      "ablatable": false,
+      "measured": {
+        "status": "ANCHOR_TRIAGE_CONFIRMED",
+        "trigger_rate": null,
+        "effect_size": {
+          "placement": "BELOW_WEAK_ANCHOR",
+          "high": "0W/16L",
+          "middle": "0W/16L",
+          "weak": "0W/16L"
+        },
+        "sample": "Three anchors, seeds 5356-5363, both seats",
+        "evidence_path": "src/agent/experiments/results/oss_late_refresh/anchor_triage_summary.json"
+      },
+      "attribution": {
+        "source": "ayeshasummaiyya/fields-of-fortune-strategic-farming-agent",
+        "author": "Aisha"
+      },
+      "claim_source": "static_source_plus_anchor_triage",
+      "claim_status": "PROBE_CONFIRMED",
+      "confidence": "medium",
+      "negative_evidence": "The candidate lost all 48 games against the three anchors; it is not a current strength candidate.",
+      "required_context": [
+        "observed farm state",
+        "daily route assignment",
+        "market target recomputation"
+      ],
+      "risk": [
+        "below_current_high_anchor",
+        "unverified_component_value"
+      ]
+    },
+    {
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "alperen_market_farming",
+      "version": "2026-09-15",
+      "node_id": "alperen_market_recovery_20260915",
+      "parent": null,
+      "edge_type": null,
+      "mechanism_id": "BEHAVIOR_FINGERPRINT_SHARED_WITH_V43",
+      "inherited_from": null,
+      "change_vs_parent": "added",
+      "observation": "The seed-0 PASS behavior digest matches the separately captured sunil v6 source and the registered V43 digest.",
+      "assumption": "",
+      "solution": "Keep as a provenance and deduplication record; do not treat it as an independent candidate.",
+      "intuition_verdict": "",
+      "falsifiable_test": "Compare full source payload and additional fixed probes before adding any clone or derived edge.",
+      "composable": "unknown",
+      "ablatable": false,
+      "measured": {
+        "status": "PROBE_ONLY",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": "seed-0 PASS identity probe",
+        "evidence_path": "replay_catalog/references/oss-captures-2026-09-15-late.json"
+      },
+      "attribution": {
+        "source": "alperen5252525/market-smart-recovery-kaggriculture",
+        "author": "Alperen Aydin"
+      },
+      "claim_source": "our_measurement",
+      "claim_status": "PROBE_CONFIRMED",
+      "confidence": "low",
+      "negative_evidence": "A single behavior digest is not enough to establish CLONE_OF or full behavior equivalence.",
+      "required_context": [
+        "source payload comparison",
+        "fixed-probe behavior comparison"
+      ],
+      "risk": [
+        "identity_not_resolved",
+        "duplicate_candidate"
+      ]
+    },
+    {
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "sunil_farming",
+      "version": "v6",
+      "node_id": "sunil_v6_20260915",
+      "parent": null,
+      "edge_type": null,
+      "mechanism_id": "BEHAVIOR_FINGERPRINT_SHARED_WITH_V43",
+      "inherited_from": null,
+      "change_vs_parent": "added",
+      "observation": "The seed-0 PASS behavior digest matches the separately captured market-smart-recovery source and the registered V43 digest.",
+      "assumption": "",
+      "solution": "Keep as a provenance and deduplication record; do not treat it as an independent candidate.",
+      "intuition_verdict": "",
+      "falsifiable_test": "Compare full source payload and additional fixed probes before adding any clone or derived edge.",
+      "composable": "unknown",
+      "ablatable": false,
+      "measured": {
+        "status": "PROBE_ONLY",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": "seed-0 PASS identity probe",
+        "evidence_path": "replay_catalog/references/oss-captures-2026-09-15-late.json"
+      },
+      "attribution": {
+        "source": "sunil123kumar/kaggriculture-v6",
+        "author": "Sunil Kumar"
+      },
+      "claim_source": "our_measurement",
+      "claim_status": "PROBE_CONFIRMED",
+      "confidence": "low",
+      "negative_evidence": "A single behavior digest is not enough to establish CLONE_OF or full behavior equivalence.",
+      "required_context": [
+        "source payload comparison",
+        "fixed-probe behavior comparison"
+      ],
+      "risk": [
+        "identity_not_resolved",
+        "duplicate_candidate"
+      ]
+    },
+    {
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "nathan_pipe",
+      "version": "pipe-5",
+      "node_id": "nathanjacob_pipe5_20260915",
+      "parent": null,
+      "edge_type": null,
+      "mechanism_id": "PIPE5_TERMINAL_BOOST",
+      "inherited_from": null,
+      "change_vs_parent": "added",
+      "observation": "",
+      "assumption": "",
+      "solution": "Captured source retained for audit, but it was not executed because the extracted file has a syntax error at line 696.",
+      "intuition_verdict": "",
+      "falsifiable_test": "Repair is prohibited for this intake; only a fresh upstream capture with valid syntax may re-enter the intake flow.",
+      "composable": "unknown",
+      "ablatable": false,
+      "measured": {
+        "status": "INVALID_SOURCE",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": "Static parse/probe",
+        "evidence_path": "replay_catalog/references/oss-captures-2026-09-15-late.json"
+      },
+      "attribution": {
+        "source": "nathanjacob/kaggriculture-pipe-5-terminal-boost",
+        "author": "Nathan Jacob"
+      },
+      "claim_source": "our_measurement",
+      "claim_status": "STATIC_CONFIRMED",
+      "confidence": "high",
+      "negative_evidence": "Seed-0 probe failed with SyntaxError: expected ':' at extracted source line 696.",
+      "required_context": [],
+      "risk": [
+        "invalid_source"
       ]
     }
   ]

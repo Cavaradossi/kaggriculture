@@ -347,3 +347,33 @@ Aurax v5 的独立捕获、哈希与 family 去重记录见
 - 未对 V42 稀疏表示做逐路线还原；
 - 未做任何拼接、消融、闭环或上传。
 
+### 2026-09-15 late refresh：三锚增量定位
+
+本轮来源索引为
+`replay_catalog/references/oss-captures-2026-09-15-late.json`，
+捕获时间、精确 pull 命令、来源和源码哈希以该索引为准。检索使用了
+`--competition kaggriculture --search kaggriculture`；notebook 单元未执行。
+14 个来源中，静态提取后 5 个产生 agent 结果，但其中
+`market-smart-recovery` 与 `sunil v6` 只有与 V43 同组的 seed-0 行为指纹，
+不足以建立 `CLONE_OF`；`pipe-5-terminal-boost` 的提取源码在第 696 行
+语法错误，保留为 `INVALID_SOURCE`，没有人工修复或执行。
+
+| 来源 | 静态结构观察 | 机制账本归类 | 三锚结果 | 处理 |
+|---|---|---|---|---|
+| `alperen5252525/market-momentum-farming-kaggriculture` | 压缩路线库、多级商店前缀路由、terminal sweep | `action_sequence` | high `0W/16L`；middle `0W/16L`；weak `2W/14L`；`BELOW_WEAK_ANCHOR` | 不进入缝合队列 |
+| `ayeshasummaiyya/fields-of-fortune-strategic-farming-agent` | 状态驱动目标分配、每日物流规划、动态市场订单 | `state_function`；尚不可消融 | high/middle/weak 均 `0W/16L`；`BELOW_WEAK_ANCHOR` | 不进入缝合队列 |
+
+三锚使用 seeds `5356–5363`、双座位；每个候选 48 局，合计 96 局，
+0 crash，所有局 `DONE`。锚集是 high=`ahmed_v42`、
+middle=`lynn_v4`、weak=`shop0913`。每个候选均在面板中出现负局，
+所以结果是 `RESOLVED`，不是由于饱和闸门而无法分辨。这里的
+`BELOW_WEAK_ANCHOR` 是当前锚集中的定位，不是对公开排行榜的永久断言；
+也不等于对其方法机制的因果否定。
+
+本轮结论遵循 `Observation -> Assumption -> falsifiable prediction ->
+Solution -> controlled result -> Conclusion`：静态结构只生成待测候选，
+三锚结果没有显示它们值得进入确认段，因此本卡停止，不上传、不做完整
+天梯、不做机制拼接。机器可读机制行、血缘节点和证据路径见
+`replay_catalog/references/oss-mechanism-inventory.json`；人类可读的
+解释不替代该账本的 provenance 字段。
+

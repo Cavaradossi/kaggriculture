@@ -2367,3 +2367,40 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - Stop: `STOP_AND_REPORT`, no PLAN_READY. The next bottleneck is trusted module
   identity/telemetry, not a larger search. Current production bytes are unchanged.
   Actual V41 upload 56227059 is separate historical ledger maintenance in SUBMISSIONS.
+
+## 2026-09-15 CARD-OSS-LATE-REFRESH
+
+- **状态**：`DECIDED_NO_UPLOAD` / `STOP_AND_REPORT`。本卡是
+  `PRODUCTION_CANDIDATE`，但三锚只负责增量定位，不直接授权确认或上传。
+  本次未修改根 `main.py`、`actions.json` 或 `LICENSE.txt`，未读取
+  validation/holdout，未启动后续天梯或缝合实验。
+- **抓取与入库**：使用带竞赛过滤的
+  `kaggle kernels list --competition kaggriculture --search kaggriculture`
+  发现来源，并以 `oss-captures-2026-09-15-late.json` 登记 14 个来源。
+  静态提取后 5 个来源有 agent 结果；其中两个行为指纹与已登记 V43
+  同组，1 个源码在第 696 行语法错误，最终只有
+  `market_momentum` 与 `fields_of_fortune` 进入三锚。notebook 未执行；
+  原始来源、捕获时间、命令、源码哈希和 probe 状态均保留在 catalog。
+- **预注册与样本**：使用 seeds `5356–5363`，每个候选分别对
+  `ahmed_v42`（high）、`lynn_v4`（middle）和 `shop0913`（weak），
+  双座位共 48 局/候选、96 局合计；实际并发为 2。所有局均 `DONE`，
+  0 crash，面板存在负局，故为 `RESOLVED`，不是
+  `SATURATED_NO_RESOLUTION`。
+- **结果**：
+  `market_momentum` 对 high/middle/weak 分别为 `0W/16L`、
+  `0W/16L`、`2W/14L`；`fields_of_fortune` 对三个锚均为
+  `0W/16L`。两者均定位为 `BELOW_WEAK_ANCHOR`。弱锚的两场胜利
+  不足以抵消对高锚和中锚的全败，不能据此进入完整天梯、机制缝合或上传。
+- **机制账本**：`market_momentum` 记录为压缩路线库、多级商店前缀
+  路由和 terminal sweep，当前归类为 `action_sequence`；`fields_of_fortune`
+  记录为状态驱动目标分配、每日物流规划和动态市场订单，当前归类为
+  `state_function`，但尚不可消融。两个条目都保留作者归因与静态观察，
+  未把作者自述写成已证实机制。
+- **证据**：
+  `replay_catalog/references/oss-captures-2026-09-15-late.json`；
+  `src/agent/experiments/results/oss_late_refresh/anchor_triage.jsonl`；
+  `src/agent/experiments/results/oss_late_refresh/anchor_triage_summary.json`；
+  `replay_catalog/references/oss-mechanism-inventory.json`。
+- **后续边界**：本卡不产生可上传候选，也不产生可缝合机制。
+  新版本若再次出现，必须重新捕获并核对源码哈希；不得沿用本卡低位
+  结果作永久性机制否定。

@@ -1,10 +1,70 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-15，最新）
+
+`CARD-OSS-LATE-REFRESH` 已完成三锚定位，状态为
+`DECIDED_NO_UPLOAD` / `STOP_AND_REPORT`，class 为
+`PRODUCTION_CANDIDATE`，submission_capable 为 `true`。本卡承接最新
+`--search kaggriculture` 入库，但三锚定位未达到确认门，因此没有读取后续
+验证段、没有修改 production、没有上传。
+
+**Observation**：2026-09-15 的公开代码刷新出现 14 个新来源。静态提取后
+只有 5 个可运行 agent；其中 `market-smart-recovery` 与 `sunil v6` 的
+`g0_pass_digest` 相同，且与已登记 V43 行为指纹同组；`pipe-5-terminal-boost`
+在已提取源码第 696 行语法损坏。剩余两个非重复候选为
+`market-momentum-farming` 与 `fields-of-fortune`。
+
+**Assumption**：至少一个非重复候选在当前公开候选集合中位于 V42 高锚之上，
+或能提供值得进入闭环确认的不同强度区间。
+
+**Falsifiable prediction**：在同一批新种子和双座位下，候选若高于 V42，
+应在高锚配对中出现可复核的胜负差；若只高于中锚或弱锚，则只进入相应的
+定位区间；三锚全部无负局时标为 `SATURATED_NO_RESOLUTION`，不输出排序。
+
+**Solution / controlled result**：先对两个候选分别与
+`ahmed_v42`（high）、`lynn_v4`（middle）、`shop0913`（weak）做三锚定位，
+使用 seeds `5356–5363`、双座位、每候选 48 局。源码必须与本次捕获的
+SHA-256 完全一致；候选重复、探针失败或状态非 `DONE` 的来源不进入对局。
+
+**Continue gate**：零 crash、所有局 `DONE`，且至少一个候选在高锚配对中
+不低于预注册的确认门；否则本卡 `STOP_AND_REPORT`。三锚只决定是否值得
+进入确认或完整天梯，不直接授权上传。
+
+**Controlled result**：两个候选的 96 局均为 `DONE`、0 crash。
+`market_momentum` 对 high `ahmed_v42` 为 `0W/16L`，对 middle `lynn_v4`
+为 `0W/16L`，对 weak `shop0913` 为 `2W/14L`；其三锚定位为
+`BELOW_WEAK_ANCHOR`。`fields_of_fortune` 对 high、middle、weak 均为
+`0W/16L`，定位同为 `BELOW_WEAK_ANCHOR`。面板有负局，属于
+`RESOLVED`，不是饱和误判。
+
+**Conclusion**：本批新来源没有显示能打败 V42，也没有候选值得进入确认。
+`market_momentum` 的两个弱锚胜局不足以抵消对高锚和中锚的全败；不能因其
+源码非克隆就进入缝合或上传。后续若有更新版本，应重新捕获并核对源码哈希，
+不得沿用本卡结果。
+
+**Confirmation / upload gate**：只有定位通过后，才另取未使用种子建立
+闭环确认；必须同时满足 V42 高锚与至少两个独立族外考官的配对门、运行时和
+打包门，之后才允许进入上传流程。不得以 seed-0 reward、作者自述或公开分
+替代该门。
+
+**Source evidence**：
+
+- `replay_catalog/references/oss-captures-2026-09-15-late.json`
+- `nathanjacob/kaggriculture-pipe-5-terminal-boost`：可提取但 `PROBE_ERROR`
+  （源码语法错误）
+- `alperen5252525/market-momentum-farming-kaggriculture`：
+  `main.py` SHA-256 `931a5e47bb3c43ac8c1f738368a804e52c0b7d1d2317a7f779b439bf44a02b00`
+- `ayeshasummaiyya/fields-of-fortune-strategic-farming-agent`：
+  `main.py` SHA-256 `fe5412ed2ae1030c13579d8a602d548716d557755355ed1d2551a867e4fd4aa7`
+
+**Forbidden**：修改根 `main.py`、`actions.json` 或 `LICENSE.txt`；读取验证或
+holdout；使用作者 notebook 输出作为强度证据；在确认门前上传。
+
 ## 当前研究卡状态（2026-09-15）
 
-`CARD-V43-LATE-ECONOMY-CANDIDATE` 已完成 train screen，状态为
+此前的 `CARD-V43-LATE-ECONOMY-CANDIDATE` 已完成 train screen，状态为
 `DECIDED_INCONCLUSIVE_TRAIN_GATE` / `STOP_AND_REPORT`，当前没有
-`PLAN_READY` 卡。预注册、完整 train 结果和决定记录分别见
+新的 `PLAN_READY` 卡。预注册、完整 train 结果和决定记录分别见
 `src/agent/experiments/prereg/v43_late_economy_candidate.json` 与
 `src/agent/experiments/results/v43_late_economy_candidate/`。
 
@@ -17,10 +77,12 @@ steps 252/254/256/343，R97 只在 steps 343/362，均早于 step 432。
 
 同时，`v43_without_r95_replenishment` 在同一批 V42 cells 上是明确正向的
 候选发现信号：相对 source-locked V43，它把 6 格 `D->W`、0 格退化、
-10 格不变，双侧 sign test `p=0.03125`。该信号来自同族近亲 V42 对照，
-不构成上传或晋级授权；若后续重开生产候选卡，必须用族外考官和新 seed
-复核。`v43_without_r95_r97` 与 `v43_without_r95_replenishment` 的 train
-汇总完全相同，说明本 slice 中 R95 缺席时未观察到 R97 的额外效应。
+10 格不变；但独立统计单位是 seed 聚类（改善 3、不变 5、退化 0，
+双侧 sign test `p=0.25`），不是 6 个座位格。该信号来自同族近亲
+V42 对照，不构成上传或晋级授权；若后续重开生产候选卡，必须用族外考官
+和新 seed 复核。`v43_without_r95_r97` 与
+`v43_without_r95_replenishment` 的 train 汇总完全相同，说明本 slice
+中 R95 缺席时未观察到 R97 的额外效应。
 
 `train_summary.json` 中 R51、R95 及 R95+R97 组合等面板含有无负局的
 `SATURATED_NO_RESOLUTION`，不据此按 margin 排序；但 summary 已保留
