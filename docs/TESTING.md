@@ -75,13 +75,18 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 
 配对门禁（2026-09-10 起）：`seed_cluster_summary` 对每一局先比现金，同一 seed 取逐局 1/0.5/0 的均值；Wilson n = seed 数。`margin_sum` 不决定 `paired_score`。历史 `STRICTLY_BETTER` JSON 仍按当时口径阅读，本修复不授权否定旧实验。King 家族变体的上传前门是 `tools/out_of_family_panel.py`：候选与生产对照各打同一套族外货架行，再按 seed 比较配对得分。该工具的配对平局表示「候选与对照在该 seed 上对对手的得分相同」，不是两局现金打平。无 margin 阈值。生产 King 对货架摸底用 `tools/king_shelf_arena.py`：绝对 W/D/L，不跟另一份 King 配对，不授权上传。隔离采用 0909 用 `tools/oss_0909_isolated_adopt.py`：直接 H2H 加 Tschinkel 非 WORSE 与 aurax7 STRICTLY_BETTER；train/validation/holdout 均已过门后，默认 package 为根 `main.py` + `actions.json` + `LICENSE.txt`。
 
-公开候选筛查另有分辨力门：若一个候选对面板中的每个考官均无负局
-（等价于该对手的 `losses == 0`、`paired_score == 1.0` 或 `ci_low == 1.0`），
-该候选标为 `SATURATED_NO_RESOLUTION`。只要面板中出现此状态，工具保留原始
-逐局摘要但清空 `ranking`，不得从该面板输出接受或晋级结论。饱和状态下仍可报告
-`paired_shifts_vs_first_candidate`：它只比较同一 opponent/seed/seat cell
-上的离散 `W/D/L` 与 reward 位移，用于候选发现，不得替代族外门、validation、
-holdout 或上传闸门。契约测试见
+公开候选筛查另有分辨力门：若一个候选对面板中的每个考官均**无败局**（该对手逐局的
+`game_wdl.L == 0`），该候选标为 `SATURATED_NO_RESOLUTION`（`schema` v2 起）。
+判定**只看逐局负局，不看 seed 簇 `losses`**：同一 seed 一胜一负会聚成平局簇，
+旧口径因此把"已观测到负局"的面板误判成饱和，恰好掩盖了唯一能否决候选的证据；
+`paired_score` / `ci_low` 仍保留在摘要中供报告，其 `== 1.0` 已隐含零负局。
+只要面板中出现此状态，工具保留原始逐局摘要但清空 `ranking`，不得从该面板输出接受或晋级结论。
+饱和状态下仍可报告 `paired_shifts_vs_first_candidate`：比较同一 opponent/seed/seat cell
+上的离散 `W/D/L` 位移，用于候选发现，不得替代族外门、validation、holdout 或上传闸门。
+其统计口径：**符号检验与"无退化"标志以 seed 簇为单位**（`sign_test_two_sided_p`、
+`seed_outcome_better/same/worse`），格级视图另存为 `cell_sign_test_two_sided_p`；
+**效应量报"每 seed 的胜负差 Δ"**（`mean_margin_delta_per_seed`），
+而"自身现金 Δ"（`own_reward_delta_by_seed`）会高估位移，不得当效应量。契约测试见
 `tests/t0_contract/test_public_candidate_screen.py`。
 
 ## 2. 记录格式与状态

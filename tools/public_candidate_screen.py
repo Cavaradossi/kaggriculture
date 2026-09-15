@@ -136,8 +136,32 @@ def summarize_games(games: list[dict]) -> dict:
     }
 
 
+def _seed_label(seed: tuple) -> str:
+    return f"{seed[0]}:{seed[1]}"
+
+
+def _median(values: list[float]) -> float:
+    ordered = sorted(values)
+    if not ordered:
+        return 0.0
+    middle = len(ordered) // 2
+    if len(ordered) % 2:
+        return ordered[middle]
+    return (ordered[middle - 1] + ordered[middle]) / 2
+
+
 def summarize_paired_shift(control_rows: list[dict], candidate_rows: list[dict]) -> dict:
-    """Compare two candidates on the same opponent/seed/seat cells."""
+    """Compare two candidates on the same opponent/seed/seat cells.
+
+    Two units are reported because they answer different questions. A *cell* is
+    one aligned observation (opponent, seed, seat); a *seed cluster* is the unit
+    this repository scores with. Cells inside one seed are not independent, so
+    the sign test runs on seed clusters while cell counts stay as diagnostics.
+
+    The effect size is reported as a win-margin delta. Our own reward delta is
+    kept as well but must not be read as the shift size: the opponent's cash
+    moves too, so the own-reward delta overstates it.
+    """
     control_by_cell = {
         (row["opponent"], row["seed"], row["candidate_first"]): row
         for row in control_rows
@@ -152,6 +176,10 @@ def summarize_paired_shift(control_rows: list[dict], candidate_rows: list[dict])
     reward_better = reward_same = reward_worse = 0
     reward_delta_sum = 0.0
     changed_cells = []
+    seed_control: dict[tuple, list[float]] = {}
+    seed_candidate: dict[tuple, list[float]] = {}
+    seed_margin_delta: dict[tuple, float] = {}
+    seed_own_delta: dict[tuple, float] = {}
     for cell in cells:
         control = control_by_cell[cell]
         candidate = candidate_by_cell[cell]
@@ -174,6 +202,10 @@ def summarize_paired_shift(control_rows: list[dict], candidate_rows: list[dict])
             reward_worse += 1
         else:
             reward_same += 1
+        margin_delta = (
+            candidate["candidate_reward"] - candidate["opponent_reward"]
+            - (control["candidate_reward"] - control["opponent_reward"])
+        )
         if outcome_delta or reward_delta:
             opponent, seed, candidate_first = cell
             changed_cells.append({
@@ -185,22 +217,60 @@ def summarize_paired_shift(control_rows: list[dict], candidate_rows: list[dict])
                 "control_reward": control["candidate_reward"],
                 "candidate_reward": candidate["candidate_reward"],
                 "reward_delta": reward_delta,
+                "margin_delta": margin_delta,
             })
+
+        seed = (cell[0], cell[1])
+        seed_control.setdefault(seed, []).append(_outcome_score(control_outcome))
+        seed_candidate.setdefault(seed, []).append(_outcome_score(candidate_outcome))
+        seed_margin_delta[seed] = seed_margin_delta.get(seed, 0.0) + margin_delta
+        seed_own_delta[seed] = seed_own_delta.get(seed, 0.0) + reward_delta
+
+    seed_improved = seed_same = seed_regressed = 0
+    for seed, control_scores in seed_control.items():
+        candidate_scores = seed_candidate[seed]
+        control_mean = sum(control_scores) / len(control_scores)
+        candidate_mean = sum(candidate_scores) / len(candidate_scores)
+        if candidate_mean > control_mean:
+            seed_improved += 1
+        elif candidate_mean < control_mean:
+            seed_regressed += 1
+        else:
+            seed_same += 1
+    ordered_seeds = sorted(seed_control)
+    margin_deltas = [seed_margin_delta[seed] for seed in ordered_seeds]
     return {
         "cells": len(cells),
+        "seeds": len(ordered_seeds),
         "outcome_better": outcome_better,
         "outcome_same": outcome_same,
         "outcome_worse": outcome_worse,
         "outcome_shifts": {
             key: value for key, value in outcome_shifts.items() if value
         },
-        "strictly_non_regressing_outcome": outcome_better > 0 and outcome_worse == 0,
-        "sign_test_two_sided_p": _sign_test_two_sided(outcome_better, outcome_worse),
+        # Seed-cluster view: this is the unit the repository scores with, so the
+        # sign test and the non-regression flag are decided here.
+        "seed_outcome_better": seed_improved,
+        "seed_outcome_same": seed_same,
+        "seed_outcome_worse": seed_regressed,
+        "strictly_non_regressing_outcome": seed_improved > 0 and seed_regressed == 0,
+        "sign_test_two_sided_p": _sign_test_two_sided(seed_improved, seed_regressed),
+        "cell_sign_test_two_sided_p": _sign_test_two_sided(outcome_better, outcome_worse),
         "reward_better": reward_better,
         "reward_same": reward_same,
         "reward_worse": reward_worse,
         "reward_identical": reward_better == 0 and reward_worse == 0,
         "mean_reward_delta": reward_delta_sum / len(cells) if cells else 0.0,
+        "mean_margin_delta_per_seed": (
+            sum(margin_deltas) / len(margin_deltas) if margin_deltas else 0.0
+        ),
+        "median_abs_margin_delta_per_seed": _median([abs(value) for value in margin_deltas]),
+        "margin_delta_by_seed": {
+            _seed_label(seed): seed_margin_delta[seed] for seed in ordered_seeds
+        },
+        "own_reward_delta_by_seed": {
+            _seed_label(seed): seed_own_delta[seed] for seed in ordered_seeds
+        },
         "changed_cells": changed_cells,
     }
 
@@ -241,13 +311,17 @@ def paired_shifts_vs_control(
 
 
 def _opponent_panel_is_saturated(pair_summary: dict) -> bool:
-    """Return whether this opponent supplies no losing observation."""
-    seed_clusters = pair_summary["seed_clusters"]
-    return (
-        seed_clusters["losses"] == 0
-        or seed_clusters["paired_score"] >= 1.0
-        or seed_clusters["ci_low"] >= 1.0
-    )
+    """Return whether this opponent supplied no losing *game* for the candidate.
+
+    The decision keys on game losses, not on seed-cluster losses. They are not
+    the same thing: one win and one loss on the same seed cluster to a draw, so a
+    cluster-loss test marked the panel saturated even though losses had been
+    observed — and observed losses are exactly what lets a panel still rank or
+    reject a candidate. Cluster fields (`paired_score`, `ci_low`) stay in the
+    summary for reporting; `paired_score == 1.0` and `ci_low == 1.0` both imply
+    zero game losses, so the game-loss test subsumes them.
+    """
+    return pair_summary["game_wdl"]["L"] == 0
 
 
 def classify_panel_resolution(
@@ -407,7 +481,7 @@ def main() -> int:
             reverse=True,
         )
     summary = {
-        "schema": "public_candidate_screen_v1",
+        "schema": "public_candidate_screen_v2",
         "seeds": seeds,
         "seats": ["candidate_first", "candidate_second"],
         "candidates": [name for name, _path in candidates],
@@ -427,10 +501,16 @@ def main() -> int:
             "This is a train screen, not an upload gate.",
             "Wilson n is the number of seed clusters per candidate/opponent.",
             "Public notebook author scores are not used.",
-            "A candidate with no losing observation against every opponent is "
-            "SATURATED_NO_RESOLUTION; the panel cannot rank or accept it.",
+            "An opponent panel is SATURATED_NO_RESOLUTION when the candidate "
+            "recorded no losing game against it; the panel then cannot rank or "
+            "accept. The test keys on game losses, not seed-cluster losses.",
             "PAIRED_SHIFT diagnostics remain reportable under saturation when "
-            "aligned opponent/seed/seat cells move in one direction.",
+            "aligned cells move in one direction.",
+            "Paired-shift statistics use seed clusters as the independent unit "
+            "(`sign_test_two_sided_p`); the cell-level view is kept separately "
+            "as `cell_sign_test_two_sided_p`. Effect size is the win-margin "
+            "delta per seed cluster (`mean_margin_delta_per_seed`), not our own "
+            "reward delta.",
         ],
     }
     args.out_summary.parent.mkdir(parents=True, exist_ok=True)

@@ -116,17 +116,18 @@ def test_summarize_games_uses_seed_clusters():
     assert summary["seed_clusters"]["draws"] == 1
 
 
-def _pair_summary(losses, paired_score=1.0, ci_low=0.6756):
+def _pair_summary(game_losses, cluster_losses=0, paired_score=1.0, ci_low=0.6756):
     return {
+        "game_wdl": {"W": 0, "D": 0, "L": game_losses},
         "seed_clusters": {
-            "losses": losses,
+            "losses": cluster_losses,
             "paired_score": paired_score,
             "ci_low": ci_low,
-        }
+        },
     }
 
 
-def test_panel_is_saturated_when_every_opponent_has_no_loss():
+def test_panel_is_saturated_when_every_opponent_has_no_losing_game():
     pairs = {
         "tschinkel": _pair_summary(0),
         "herd_safe": _pair_summary(0),
@@ -137,19 +138,27 @@ def test_panel_is_saturated_when_every_opponent_has_no_loss():
     )
 
 
-def test_panel_remains_resolved_when_one_opponent_has_a_loss():
+def test_panel_remains_resolved_when_one_opponent_has_a_losing_game():
     pairs = {
         "tschinkel": _pair_summary(0),
-        "herd_safe": _pair_summary(1, paired_score=0.875, ci_low=0.5),
+        "herd_safe": _pair_summary(2, paired_score=0.875, ci_low=0.5),
     }
     assert classify_panel_resolution(pairs, ["tschinkel", "herd_safe"]) == "RESOLVED"
 
 
-def test_panel_saturation_accepts_explicit_ci_lower_bound():
+def test_panel_saturation_keys_on_game_losses_not_cluster_losses():
+    """One win and one loss on the same seed cluster to a draw.
+
+    The cluster-loss test used to call this panel saturated even though losses
+    had been observed, which hid the only evidence that could reject a
+    candidate. The corrected test keys on game losses.
+    """
     pairs = {
-        "tschinkel": _pair_summary(1, paired_score=0.8, ci_low=1.0),
+        "tschinkel": _pair_summary(
+            2, cluster_losses=0, paired_score=0.5, ci_low=0.315
+        ),
     }
-    assert classify_panel_resolution(pairs, ["tschinkel"]) == "SATURATED_NO_RESOLUTION"
+    assert classify_panel_resolution(pairs, ["tschinkel"]) == "RESOLVED"
 
 
 def test_paired_shift_reports_discrete_improvement_under_saturation():
@@ -198,3 +207,52 @@ def test_paired_shift_reports_discrete_improvement_under_saturation():
     assert overall["outcome_worse"] == 0
     assert overall["strictly_non_regressing_outcome"] is True
     assert shifts["candidates"]["without_r95"]["by_opponent"]["v42"]["reward_worse"] == 0
+
+
+def test_paired_shift_sign_test_uses_seed_clusters_as_the_unit():
+    """Three seeds x two seats all move D->W: six cells but three seed clusters.
+
+    Cells inside one seed are not independent observations, so the sign test
+    must run on seed clusters (p=0.25); the cell-level view stays available as a
+    diagnostic (p=0.03125). Effect size is the win-margin delta per seed, and our
+    own reward delta is reported separately because it overstates the shift.
+    """
+    control, candidate = [], []
+    for seed in (5335, 5336, 5338):
+        for candidate_first in (True, False):
+            control.append({
+                "candidate": "source",
+                "opponent": "v42",
+                "seed": seed,
+                "candidate_first": candidate_first,
+                "candidate_reward": 100.0,
+                "opponent_reward": 100.0,
+                "outcome": "D",
+            })
+            candidate.append({
+                "candidate": "without_r95",
+                "opponent": "v42",
+                "seed": seed,
+                "candidate_first": candidate_first,
+                "candidate_reward": 113.0,
+                "opponent_reward": 100.0,
+                "outcome": "W",
+            })
+    shifts = paired_shifts_vs_control(
+        control + candidate, ["source", "without_r95"], ["v42"]
+    )
+    overall = shifts["candidates"]["without_r95"]["overall"]
+    assert overall["cells"] == 6
+    assert overall["seeds"] == 3
+    assert overall["outcome_better"] == 6
+    assert overall["seed_outcome_better"] == 3
+    assert overall["seed_outcome_same"] == 0
+    assert overall["seed_outcome_worse"] == 0
+    assert overall["sign_test_two_sided_p"] == 0.25
+    assert overall["cell_sign_test_two_sided_p"] == 0.03125
+    assert overall["mean_margin_delta_per_seed"] == 26.0
+    assert overall["own_reward_delta_by_seed"] == {
+        "v42:5335": 26.0,
+        "v42:5336": 26.0,
+        "v42:5338": 26.0,
+    }
