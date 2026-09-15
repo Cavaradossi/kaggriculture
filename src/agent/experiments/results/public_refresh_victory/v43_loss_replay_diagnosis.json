@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "kind": "v43_loss_replay_diagnosis",
+  "captured_at": "2026-09-15T07:15:01.980898+00:00",
+  "source": "python one-shot derived from Kaggle raw replays 109199074 and 109190191 downloaded with kaggle competitions replay",
+  "submission_id": 56246289,
+  "interpretation": "Both selected V43 public losses are near-mirror, likely same-lineage or clone-like matchups. They are useful for mirror fragility diagnosis, not evidence that V43 has converged weakly online. Raw replay bytes remain gitignored; this file records derived evidence and hashes.",
+  "episodes": [
+    {
+      "episode_id": 109199074,
+      "seed": 1239785207,
+      "teams": [
+        "OnlyFarms",
+        "Handry Novianto"
+      ],
+      "raw_path": "replay/submissions/56246289/episodes/episode-109199074-replay.json",
+      "raw_sha256": "9e992bcfced22a7645fbf83d0f187a2fd713b2de5bb1195332a4a95c09c1e297",
+      "rewards": [
+        97555.0,
+        98023.0
+      ],
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "final_margin": -468.0,
+      "action_mismatch_steps": 7,
+      "first_action_mismatch_steps": [
+        178,
+        410,
+        458,
+        524,
+        530,
+        619,
+        696
+      ],
+      "daily_cash_lead": [
+        {
+          "step": 0,
+          "day": 0,
+          "own_cash": 3000.0,
+          "opponent_cash": 3000.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 24,
+          "day": 1,
+          "own_cash": 22.0,
+          "opponent_cash": 22.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 48,
+          "day": 2,
+          "own_cash": 81.0,
+          "opponent_cash": 81.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 72,
+          "day": 3,
+          "own_cash": 194.0,
+          "opponent_cash": 194.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 96,
+          "day": 4,
+          "own_cash": 275.0,
+          "opponent_cash": 275.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 120,
+          "day": 5,
+          "own_cash": 685.0,
+          "opponent_cash": 685.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 144,
+          "day": 6,
+          "own_cash": 798.0,
+          "opponent_cash": 798.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 168,
+          "day": 7,
+          "own_cash": 801.0,
+          "opponent_cash": 801.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 192,
+          "day": 8,
+          "own_cash": 341.0,
+          "opponent_cash": 347.0,
+          "cash_lead": -6.0
+        },
+        {
+          "step": 216,
+          "day": 9,
+          "own_cash": 1554.0,
+          "opponent_cash": 1560.0,
+          "cash_lead": -6.0
+        },
+        {
+          "step": 240,
+          "day": 10,
+          "own_cash": 2665.0,
+          "opponent_cash": 2671.0,
+          "cash_lead": -6.0
+        },
+        {
+          "step": 264,
+          "day": 11,
+          "own_cash": 16237.0,
+          "opponent_cash": 16243.0,
+          "cash_lead": -6.0
+        },
+        {
+          "step": 288,
+          "day": 12,
+          "own_cash": 14679.0,
+          "opponent_cash": 14685.0,
+          "cash_lead": -6.0
+        },
+        {
+          "step": 312,
+          "day": 13,
+          "own_cash": 17808.0,
+          "opponent_cash": 17814.0,
+          "cash_lead": -6.0
+        },
+        {
+          "step": 336,
+          "day": 14,
+          "own_cash": 21130.0,
+          "opponent_cash": 21136.0,
+          "cash_lead": -6.0
+        },
+        {
+          "step": 360,
+          "day": 15,
+          "own_cash": 25372.0,
+          "opponent_cash": 25378.0,
+          "cash_lead": -6.0
+        },
+        {
+          "step": 384,
+          "day": 16,
+          "own_cash": 34451.0,
+          "opponent_cash": 34457.0,
+          "cash_lead": -6.0
+        },
+        {
+          "step": 408,
+          "day": 17,
+          "own_cash": 41530.0,
+          "opponent_cash": 41536.0,
+          "cash_lead": -6.0
+        },
+        {
+          "step": 432,
+          "day": 18,
+          "own_cash": 49701.0,
+          "opponent_cash": 49736.0,
+          "cash_lead": -35.0
+        },
+        {
+          "step": 456,
+          "day": 19,
+          "own_cash": 55871.0,
+          "opponent_cash": 55906.0,
+          "cash_lead": -35.0
+        },
+        {
+          "step": 480,
+          "day": 20,
+          "own_cash": 60153.0,
+          "opponent_cash": 60507.0,
+          "cash_lead": -354.0
+        },
+        {
+          "step": 504,
+          "day": 21,
+          "own_cash": 66009.0,
+          "opponent_cash": 66363.0,
+          "cash_lead": -354.0
+        },
+        {
+          "step": 528,
+          "day": 22,
+          "own_cash": 72139.0,
+          "opponent_cash": 72334.0,
+          "cash_lead": -195.0
+        },
+        {
+          "step": 552,
+          "day": 23,
+          "own_cash": 75347.0,
+          "opponent_cash": 75618.0,
+          "cash_lead": -271.0
+        },
+        {
+          "step": 576,
+          "day": 24,
+          "own_cash": 79006.0,
+          "opponent_cash": 79277.0,
+          "cash_lead": -271.0
+        },
+        {
+          "step": 600,
+          "day": 25,
+          "own_cash": 81463.0,
+          "opponent_cash": 81734.0,
+          "cash_lead": -271.0
+        },
+        {
+          "step": 624,
+          "day": 26,
+          "own_cash": 83527.0,
+          "opponent_cash": 83789.0,
+          "cash_lead": -262.0
+        },
+        {
+          "step": 648,
+          "day": 27,
+          "own_cash": 85664.0,
+          "opponent_cash": 85926.0,
+          "cash_lead": -262.0
+        },
+        {
+          "step": 672,
+          "day": 28,
+          "own_cash": 87865.0,
+          "opponent_cash": 88127.0,
+          "cash_lead": -262.0
+        },
+        {
+          "step": 696,
+          "day": 29,
+          "own_cash": 92089.0,
+          "opponent_cash": 92557.0,
+          "cash_lead": -468.0
+        }
+      ]
+    },
+    {
+      "episode_id": 109190191,
+      "seed": 1977569107,
+      "teams": [
+        "OnlyFarms",
+        "Satoshi_SsSs"
+      ],
+      "raw_path": "replay/submissions/56246289/episodes/episode-109190191-replay.json",
+      "raw_sha256": "c2457c985a540b7372b1fd13c0366db0d21258e013beb853aac51201571eb897",
+      "rewards": [
+        92813.0,
+        94098.0
+      ],
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "final_margin": -1285.0,
+      "action_mismatch_steps": 34,
+      "first_action_mismatch_steps": [
+        315,
+        319,
+        368,
+        372,
+        418,
+        422,
+        423,
+        427,
+        446,
+        450,
+        488,
+        492,
+        551,
+        552,
+        554,
+        558,
+        564,
+        567,
+        571,
+        582,
+        586,
+        610,
+        614,
+        615,
+        619,
+        624,
+        634,
+        638,
+        640,
+        644,
+        648,
+        658,
+        662,
+        666
+      ],
+      "daily_cash_lead": [
+        {
+          "step": 0,
+          "day": 0,
+          "own_cash": 3000.0,
+          "opponent_cash": 3000.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 24,
+          "day": 1,
+          "own_cash": 22.0,
+          "opponent_cash": 22.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 48,
+          "day": 2,
+          "own_cash": 81.0,
+          "opponent_cash": 81.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 72,
+          "day": 3,
+          "own_cash": 194.0,
+          "opponent_cash": 194.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 96,
+          "day": 4,
+          "own_cash": 275.0,
+          "opponent_cash": 275.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 120,
+          "day": 5,
+          "own_cash": 685.0,
+          "opponent_cash": 685.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 144,
+          "day": 6,
+          "own_cash": 798.0,
+          "opponent_cash": 798.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 168,
+          "day": 7,
+          "own_cash": 1405.0,
+          "opponent_cash": 1405.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 192,
+          "day": 8,
+          "own_cash": 447.0,
+          "opponent_cash": 447.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 216,
+          "day": 9,
+          "own_cash": 1239.0,
+          "opponent_cash": 1239.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 240,
+          "day": 10,
+          "own_cash": 3824.0,
+          "opponent_cash": 3824.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 264,
+          "day": 11,
+          "own_cash": 15657.0,
+          "opponent_cash": 15657.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 288,
+          "day": 12,
+          "own_cash": 13654.0,
+          "opponent_cash": 13654.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 312,
+          "day": 13,
+          "own_cash": 13981.0,
+          "opponent_cash": 13981.0,
+          "cash_lead": 0.0
+        },
+        {
+          "step": 336,
+          "day": 14,
+          "own_cash": 19998.0,
+          "opponent_cash": 20012.0,
+          "cash_lead": -14.0
+        },
+        {
+          "step": 360,
+          "day": 15,
+          "own_cash": 20533.0,
+          "opponent_cash": 20547.0,
+          "cash_lead": -14.0
+        },
+        {
+          "step": 384,
+          "day": 16,
+          "own_cash": 28159.0,
+          "opponent_cash": 28182.0,
+          "cash_lead": -23.0
+        },
+        {
+          "step": 408,
+          "day": 17,
+          "own_cash": 34318.0,
+          "opponent_cash": 34341.0,
+          "cash_lead": -23.0
+        },
+        {
+          "step": 432,
+          "day": 18,
+          "own_cash": 43554.0,
+          "opponent_cash": 43625.0,
+          "cash_lead": -71.0
+        },
+        {
+          "step": 456,
+          "day": 19,
+          "own_cash": 50566.0,
+          "opponent_cash": 50709.0,
+          "cash_lead": -143.0
+        },
+        {
+          "step": 480,
+          "day": 20,
+          "own_cash": 55902.0,
+          "opponent_cash": 56045.0,
+          "cash_lead": -143.0
+        },
+        {
+          "step": 504,
+          "day": 21,
+          "own_cash": 62849.0,
+          "opponent_cash": 62991.0,
+          "cash_lead": -142.0
+        },
+        {
+          "step": 528,
+          "day": 22,
+          "own_cash": 66722.0,
+          "opponent_cash": 66864.0,
+          "cash_lead": -142.0
+        },
+        {
+          "step": 552,
+          "day": 23,
+          "own_cash": 69820.0,
+          "opponent_cash": 70373.0,
+          "cash_lead": -553.0
+        },
+        {
+          "step": 576,
+          "day": 24,
+          "own_cash": 70869.0,
+          "opponent_cash": 71413.0,
+          "cash_lead": -544.0
+        },
+        {
+          "step": 600,
+          "day": 25,
+          "own_cash": 72594.0,
+          "opponent_cash": 73162.0,
+          "cash_lead": -568.0
+        },
+        {
+          "step": 624,
+          "day": 26,
+          "own_cash": 74981.0,
+          "opponent_cash": 75536.0,
+          "cash_lead": -555.0
+        },
+        {
+          "step": 648,
+          "day": 27,
+          "own_cash": 76867.0,
+          "opponent_cash": 77994.0,
+          "cash_lead": -1127.0
+        },
+        {
+          "step": 672,
+          "day": 28,
+          "own_cash": 81364.0,
+          "opponent_cash": 82649.0,
+          "cash_lead": -1285.0
+        },
+        {
+          "step": 696,
+          "day": 29,
+          "own_cash": 86012.0,
+          "opponent_cash": 87297.0,
+          "cash_lead": -1285.0
+        }
+      ]
+    }
+  ]
+}

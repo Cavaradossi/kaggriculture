@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kind": "oss_mechanism_inventory",
-  "captured_at": "2026-09-15T03:38:24.185067+00:00",
-  "source": "Derived from replay_catalog/references/oss-families.json, oss-captures-2026-09-14*.json, oss-kernel-list-2026-09-15-search.json, oss-captures-2026-09-15-search.json, and static source scans of ignored .research/open_source/extracted_agents. Notebook cells were not executed.",
+  "captured_at": "2026-09-15T07:21:15.950388+00:00",
+  "source": "Derived from replay_catalog/references/oss-families.json, oss-captures-2026-09-14*.json, oss-kernel-list-2026-09-15-search.json, oss-captures-2026-09-15-search.json, and static source scans of ignored .research/open_source/extracted_agents. Notebook cells were not executed.; updated with oss-captures-2026-09-15-public-refresh-victory.json and public_refresh_victory anchor triage.; updated with oss-captures-2026-09-15-v43.json and oss_v43_reproduction package H2H.",
   "owner": "docs/OPEN_SOURCE_COMPARISON.md explains human-readable conclusions; this JSON is the machine-readable mechanism ledger.",
   "evidence_policy": [
     "Author claims stay UNVERIFIED_CLAIM until reproduced locally.",
@@ -64,18 +64,6 @@
       "source_sha256": "ffeb182b4dfcba9f8be87b45549a3259e6497898d37925dcfab061cb97aa81ae",
       "capture_ref": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
       "parent": "ahmed_v41",
-      "edge_type": "DERIVED_FROM"
-    },
-    {
-      "node_id": "ahmed_v43",
-      "family_id": "tape-shoprouter-first2shops144-plan648-13",
-      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
-      "lineage_id": "ahmed_shoprouter",
-      "version": "v43",
-      "source": "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests",
-      "source_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
-      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-v43.json",
-      "parent": "ahmed_v42",
       "edge_type": "DERIVED_FROM"
     },
     {
@@ -161,6 +149,73 @@
       "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-search.json",
       "parent": null,
       "edge_type": null
+    },
+    {
+      "node_id": "lynn_v4_timing",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "lynn_farming_score",
+      "version": "v4",
+      "source": "lynnsakurai/farming-score-v4-a-better-shop",
+      "source_sha256": "30e1d2ccc741828d50873692882ac30641c8b70869b53abeaf4746266c9eecfb",
+      "capture_ref": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py",
+      "parent": "ahmed_v42",
+      "edge_type": "FORK_OF",
+      "local_anchor_triage": null
+    },
+    {
+      "node_id": "lynn_v5_timing",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "lynn_farming_score",
+      "version": "v5",
+      "source": "lynnsakurai/farming-score-v5-timing-optimized",
+      "source_sha256": "a972f5a0249de264d5b109574d3217b63eaad6e2e9ecb233bf735da525006a20",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-public-refresh-victory.json",
+      "parent": "lynn_v4_timing",
+      "edge_type": "DERIVED_FROM",
+      "local_anchor_triage": {
+        "evidence_path": "src/agent/experiments/results/public_refresh_victory/anchor_triage_summary.json",
+        "placement": "BETWEEN_HIGH_AND_MIDDLE_ANCHORS",
+        "relations": {
+          "high": "BELOW",
+          "middle": "ABOVE",
+          "weak": "ABOVE"
+        }
+      }
+    },
+    {
+      "node_id": "kenan_2026_v1",
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "kenan_notebook",
+      "version": "2026-v1",
+      "source": "kenanzhang9/notebook6cc8bf1c92",
+      "source_sha256": "fc0bfaf8f27b8aab5f8f818ce1ce6c616fc9a4639ef19b7769b305dea1e772fd",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-public-refresh-victory.json",
+      "parent": null,
+      "edge_type": null,
+      "local_anchor_triage": {
+        "evidence_path": "src/agent/experiments/results/public_refresh_victory/anchor_triage_summary.json",
+        "placement": "BETWEEN_MIDDLE_AND_WEAK_ANCHORS",
+        "relations": {
+          "high": "BELOW",
+          "middle": "BELOW",
+          "weak": "ABOVE"
+        }
+      }
+    },
+    {
+      "node_id": "ahmed_v43",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v43",
+      "source": "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests",
+      "source_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-v43.json",
+      "parent": "ahmed_v42",
+      "edge_type": "DERIVED_FROM"
     }
   ],
   "mechanisms": [
@@ -375,56 +430,6 @@
       "family_id": "tape-shoprouter-first2shops144-plan648-13",
       "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
       "lineage_id": "ahmed_shoprouter",
-      "version": "v43",
-      "node_id": "ahmed_v43",
-      "parent": "ahmed_v42",
-      "edge_type": "DERIVED_FROM",
-      "mechanism_id": "_R51_WAREHOUSE_CLOSE",
-      "inherited_from": "ahmed_v42",
-      "change_vs_parent": "modified",
-      "observation": "The source comments and implementation target end-of-day shed overflow: cargo arriving after the planned market action can exceed the 100-unit shared shed, while future wheat pickups must remain possible.",
-      "assumption": "At the final hour of selected days, selling physically available non-obligation stock before automatic deposit can prevent discarded cargo without violating future wheat obligations.",
-      "solution": "Project unit actions and post-sale stock, append bounded SELL orders for excess non-wheat stock, then sell only wheat that remains above the projected future pickup reserve.",
-      "intuition_verdict": "SOUND",
-      "falsifiable_test": "Construct end-of-day states with projected shed usage above capacity and compare warehouse_changed_turns, warehouse_extra_sales, unresolved overflow, and future wheat pickup feasibility with the wrapper enabled and disabled.",
-      "composable": "state_function",
-      "ablatable": true,
-      "measured": {
-        "status": "PACKAGE_LEVEL_H2H_ONLY",
-        "trigger_rate": null,
-        "effect_size": {
-          "candidate_vs_parent": {
-            "seed_clusters": "36W/28D/0L",
-            "paired_score": 0.78125,
-            "wilson_ci_low": 0.665669836692222
-          }
-        },
-        "sample": "128 games, seeds 5212-5275, both seats, V43 vs source-locked V42",
-        "evidence_path": "src/agent/experiments/results/oss_v43_reproduction/v43_vs_v42_summary.json"
-      },
-      "attribution": {
-        "source": "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests",
-        "author": "Ahmed Berat Ozer"
-      },
-      "claim_source": "static_source_plus_package_h2h",
-      "claim_status": "PROBE_CONFIRMED",
-      "confidence": "medium",
-      "negative_evidence": "The H2H measures the complete V43 package and does not identify the causal contribution of this wrapper. The panel had no losing seed cluster and is therefore SATURATED_NO_RESOLUTION for ranking.",
-      "required_context": [
-        "V42 route chassis",
-        "private shed and inventory state",
-        "future wheat pickup schedule"
-      ],
-      "risk": [
-        "wrapper_order",
-        "capacity_projection",
-        "package_level_attribution"
-      ]
-    },
-    {
-      "family_id": "tape-shoprouter-first2shops144-plan648-13",
-      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
-      "lineage_id": "ahmed_shoprouter",
       "version": "v42",
       "node_id": "ahmed_v42",
       "parent": "ahmed_v41",
@@ -540,6 +545,98 @@
       "required_context": [],
       "risk": [
         "unclassified_family"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "lynn_farming_score",
+      "version": "v5",
+      "node_id": "lynn_v5_timing",
+      "parent": "lynn_v4_timing",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "_R37_HORIZON_5_STREAK",
+      "inherited_from": "lynn_v4_timing",
+      "change_vs_parent": "modified",
+      "observation": "Static diff shows the late sale horizon branch changes from a fixed four-turn horizon to a five-turn horizon when the local similarity streak is high.",
+      "assumption": "In stable late-game market states, looking one turn farther can improve sale reservation timing without increasing enough stale-plan risk to lose value.",
+      "solution": "Use horizon 5 when state streak >= 6, otherwise horizon 4, for steps 288..695.",
+      "intuition_verdict": "SPECULATIVE",
+      "falsifiable_test": "Replay matched late-game synthetic states with streak 0 and streak 6; verify _R37_HORIZONS differs, then ablate horizon 5 to horizon 4 and compare trigger rate plus per-seed cash against lynn_v4 and V42 anchors.",
+      "composable": "state_function",
+      "ablatable": false,
+      "measured": {
+        "status": "PROBE_CONFIRMED",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": "anchor triage seeds 5276-5279 show lynn_v5 above lynn_v4 but below ahmed_v42; not a causal ablation",
+        "evidence_path": "src/agent/experiments/results/public_refresh_victory/anchor_triage_summary.json"
+      },
+      "attribution": {
+        "source": "lynnsakurai/farming-score-v5-timing-optimized",
+        "author": "Arlene; source header retains upstream Ahmed/prvsiyan/Dmitrii credits"
+      },
+      "claim_source": "static_diff_plus_anchor_probe",
+      "claim_status": "PROBE_CONFIRMED",
+      "confidence": "low",
+      "negative_evidence": "No ablation isolates this horizon change; v5 package contains many inherited wrappers and other static differences.",
+      "required_context": [
+        "R37 sale reservation wrapper",
+        "stable late-game state streak"
+      ],
+      "risk": [
+        "not_yet_ablatable",
+        "same_family_local_signal"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v43",
+      "node_id": "ahmed_v43",
+      "parent": "ahmed_v42",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "_R51_WAREHOUSE_CLOSE",
+      "inherited_from": "ahmed_v42",
+      "change_vs_parent": "modified",
+      "observation": "The source comments and implementation target end-of-day shed overflow: cargo arriving after the planned market action can exceed the 100-unit shared shed, while future wheat pickups must remain possible.",
+      "assumption": "At the final hour of selected days, selling physically available non-obligation stock before automatic deposit can prevent discarded cargo without violating future wheat obligations.",
+      "solution": "Project unit actions and post-sale stock, append bounded SELL orders for excess non-wheat stock, then sell only wheat that remains above the projected future pickup reserve.",
+      "intuition_verdict": "SOUND",
+      "falsifiable_test": "Construct end-of-day states with projected shed usage above capacity and compare warehouse_changed_turns, warehouse_extra_sales, unresolved overflow, and future wheat pickup feasibility with the wrapper enabled and disabled.",
+      "composable": "state_function",
+      "ablatable": true,
+      "measured": {
+        "status": "PACKAGE_LEVEL_H2H_ONLY",
+        "trigger_rate": null,
+        "effect_size": {
+          "candidate_vs_parent": {
+            "seed_clusters": "36W/28D/0L",
+            "paired_score": 0.78125,
+            "wilson_ci_low": 0.665669836692222
+          }
+        },
+        "sample": "128 games, seeds 5212-5275, both seats, V43 vs source-locked V42",
+        "evidence_path": "src/agent/experiments/results/oss_v43_reproduction/v43_vs_v42_summary.json"
+      },
+      "attribution": {
+        "source": "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests",
+        "author": "Ahmed Berat Ozer"
+      },
+      "claim_source": "static_source_plus_package_h2h",
+      "claim_status": "PROBE_CONFIRMED",
+      "confidence": "medium",
+      "negative_evidence": "The H2H measures the complete V43 package and does not identify the causal contribution of this wrapper. The panel had no losing seed cluster and is therefore SATURATED_NO_RESOLUTION for ranking.",
+      "required_context": [
+        "V42 route chassis",
+        "private shed and inventory state",
+        "future wheat pickup schedule"
+      ],
+      "risk": [
+        "wrapper_order",
+        "capacity_projection",
+        "package_level_attribution"
       ]
     }
   ]

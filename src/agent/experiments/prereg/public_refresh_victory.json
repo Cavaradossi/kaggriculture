@@ -1,0 +1,112 @@
+{
+  "card_id": "CARD-PUBLIC-REFRESH-VICTORY",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "RUNNING",
+  "branch": "exp/win/public-refresh-victory",
+  "problem_refs": [
+    "POLICY-01",
+    "EVAL-01"
+  ],
+  "submission_capable": true,
+  "distance_to_upload": "gated",
+  "hypothesis": "A newly published, source-locked, non-duplicate public agent may be stronger than the current high online anchor. A cheap three-anchor locator can identify whether any candidate is worth a stricter upload gate without treating current V43 publicScore as converged.",
+  "inputs": {
+    "public_code_search": "kaggle kernels list --competition kaggriculture --search kaggriculture --sort-by dateRun --page-size 100 --csv",
+    "capture_tool": "tools/open_source_lineage_ingest.py",
+    "identity": "replay_catalog/references/operator-identity.json",
+    "current_online_context": "CLI submissions and submission episode listing captured during this card"
+  },
+  "candidate_rules": {
+    "include": [
+      "new or recently changed public Kaggriculture notebooks",
+      "static extraction produces a standalone main.py",
+      "source SHA-256 is recorded in the capture index",
+      "seed-0 PASS probe completes without error"
+    ],
+    "exclude": [
+      "same decoded main.py SHA-256 as an existing candidate",
+      "same obvious wrapper or payload clone with no new behavior evidence",
+      "analysis-only notebooks with no standalone agent",
+      "candidates whose source hash cannot be tied to the capture index"
+    ]
+  },
+  "anchors": {
+    "high": "source-locked Ahmed V42, because it is the current high online anchor and the next upload would displace it from latest-two",
+    "middle": "source-locked lynn_farming_v4, from the completed local public ladder",
+    "weak": "source-locked shop0913, from the completed local public ladder"
+  },
+  "splits": {
+    "triage": {
+      "seeds": [
+        5276,
+        5277,
+        5278,
+        5279
+      ],
+      "seats": [
+        "both"
+      ],
+      "purpose": "cheap positioning only; not an upload gate"
+    },
+    "confirmation": {
+      "seeds": [
+        5280,
+        5281,
+        5282,
+        5283,
+        5284,
+        5285,
+        5286,
+        5287,
+        5288,
+        5289,
+        5290,
+        5291,
+        5292,
+        5293,
+        5294,
+        5295
+      ],
+      "sealed_until": "a candidate beats the high anchor in triage without crashes and has distinct source identity",
+      "purpose": "stricter source-locked H2H before any release gate"
+    }
+  },
+  "metrics": {
+    "primary": "per-game cash W/D/L, mirrored seats, summarized by seed cluster",
+    "secondary": [
+      "crash count",
+      "mean and median margin for diagnosis only",
+      "same-family or saturated status"
+    ],
+    "public_score": "dynamic observation only; never a mechanism proof or convergence conclusion during the active window"
+  },
+  "gates": {
+    "triage_continue": "candidate has zero crashes and is not clearly below the middle anchor",
+    "confirmation_continue": "candidate beats the high anchor with Wilson lower bound above 0.5 on seed clusters and zero crashes",
+    "upload": "confirmation_continue plus release verification, package audit, fail-closed submission_guard, distinct package hash, and explicit preservation of current latest-two risk in SUBMISSIONS.md"
+  },
+  "compute_limits": {
+    "workers": "workers <= pair count; default 2 on this Windows host unless a deterministic equivalence check proves a higher value is safe",
+    "raw_replays": "download only selected loss/draw episodes for action-level diagnosis"
+  },
+  "stop_conditions": [
+    "no loadable non-duplicate candidate is found",
+    "all loadable non-duplicates are below or tied with the middle/weak anchors",
+    "a candidate reaches the upload gate and either uploads or fails release verification",
+    "Kaggle/API errors prevent provenance-qualified capture"
+  ],
+  "deliverables": [
+    "public code capture index with captured_at/source/kind",
+    "submission episode snapshot for V43/V42/V41",
+    "V43 selected-loss replay diagnosis",
+    "anchor triage results for new candidates",
+    "mechanism inventory updates for newly classified mechanisms when source evidence supports them",
+    "decision JSON and concise documentation update"
+  ],
+  "forbidden": [
+    "do not change root main.py or actions.json as part of intake",
+    "do not upload on saturated multi-candidate ranking",
+    "do not infer V43 convergence from current publicScore",
+    "do not cite external evidence missing captured_at/source/kind"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "card_id": "CARD-PUBLIC-REFRESH-VICTORY",
+  "status": "DECIDED_NO_UPLOAD",
+  "captured_at": "2026-09-15T07:21:15.950388+00:00",
+  "decision": "STOP_AND_REPORT",
+  "summary": {
+    "v43_public_window": {
+      "evidence": "replay_catalog/references/onlyfarms-submission-episodes-2026-09-15-public-refresh.json",
+      "submission_id": 56246289,
+      "public_games": 31,
+      "wins": 29,
+      "draws": 0,
+      "losses": 2,
+      "win_rate": 0.9354838709677419,
+      "public_score_observation": "V43 publicScore was still rising during this card; no convergence or weakness conclusion is drawn from current score."
+    },
+    "v43_loss_replay_diagnosis": {
+      "evidence": "src/agent/experiments/results/public_refresh_victory/v43_loss_replay_diagnosis.json",
+      "interpretation": "The two selected V43 public losses are near-mirror, clone-like matchups with small margins. They are useful for mirror fragility diagnosis but do not justify replacing V43 or declaring it converged weakly."
+    },
+    "public_code_refresh": {
+      "capture_index": "replay_catalog/references/oss-captures-2026-09-15-public-refresh-victory.json",
+      "captured_notebooks": 9,
+      "loadable_agents": 2,
+      "loadable_candidates": [
+        "lynnsakurai/farming-score-v5-timing-optimized",
+        "kenanzhang9/notebook6cc8bf1c92"
+      ]
+    },
+    "anchor_triage": {
+      "evidence": "src/agent/experiments/results/public_refresh_victory/anchor_triage_summary.json",
+      "seeds": [
+        5276,
+        5277,
+        5278,
+        5279
+      ],
+      "games": 48,
+      "placements": {
+        "lynn_v5": "BETWEEN_HIGH_AND_MIDDLE_ANCHORS",
+        "kenan_2026_v1": "BETWEEN_MIDDLE_AND_WEAK_ANCHORS"
+      },
+      "confirmation_seeds_read": false,
+      "upload_gate": "not reached"
+    },
+    "mechanism_inventory": {
+      "evidence": "replay_catalog/references/oss-mechanism-inventory.json",
+      "updates": [
+        "added lynn_v4_timing node",
+        "added lynn_v5_timing node and _R37_HORIZON_5_STREAK static/probe mechanism",
+        "added kenan_2026_v1 node"
+      ],
+      "stitch_queue": []
+    }
+  },
+  "verification": {
+    "json_parse": "passed",
+    "mechanism_inventory_validate": "passed",
+    "focused_tests": "23 passed",
+    "diff_check": "passed with CRLF warning on seed_registry.json only"
+  },
+  "forbidden_actions_observed": {
+    "changed_root_main_py": false,
+    "changed_actions_json": false,
+    "uploaded": false,
+    "read_confirmation_seeds_5280_5295": false,
+    "declared_v43_converged": false
+  },
+  "next_recommended_question": "Find or build a candidate that can beat the current high anchor V42 before spending an upload slot; otherwise keep observing V43 and mine its non-mirror losses if they appear."
+}
