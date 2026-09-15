@@ -137,3 +137,58 @@ def test_gitignored_ipynb_is_not_uncataloged_main():
     failures = shelf.audit(load_shelf(), include_untracked=False)
     assert not any(".ipynb" in item for item in failures)
     assert not any("open_source" in item and "uncataloged" in item for item in failures)
+
+
+def _write_notebook(path, source):
+    path.write_text(
+        json.dumps(
+            {
+                "nbformat": 4,
+                "nbformat_minor": 5,
+                "metadata": {},
+                "cells": [
+                    {
+                        "cell_type": "code",
+                        "metadata": {},
+                        "execution_count": None,
+                        "outputs": [],
+                        "source": source,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+
+def test_extract_notebook_supports_literal_source_bytes(tmp_path):
+    main = b"def agent(observation, configuration):\n    return {}\n"
+    digest = shelf.sha256_bytes(main)
+    source = (
+        f"EXPECTED_MAIN_SHA256 = '{digest}'\n"
+        "SOURCE_BYTES = b''.join((\n"
+        f"    {main[:20]!r},\n"
+        f"    {main[20:]!r},\n"
+        "))\n"
+        "Path('main.py').write_bytes(SOURCE_BYTES)\n"
+    )
+    notebook = tmp_path / "source-bytes.ipynb"
+    dest = tmp_path / "out"
+    _write_notebook(notebook, source)
+
+    written = shelf.extract_notebook(notebook, dest)
+
+    assert written["main.py"] == "source_bytes"
+    assert (dest / "main.py").read_bytes() == main
+
+
+def test_extract_notebook_rejects_source_bytes_hash_mismatch(tmp_path):
+    source = (
+        "EXPECTED_MAIN_SHA256 = '" + ("0" * 64) + "'\n"
+        "SOURCE_BYTES = b\"def agent(observation, configuration):\\n    return {}\\n\"\n"
+    )
+    notebook = tmp_path / "bad-source-bytes.ipynb"
+    _write_notebook(notebook, source)
+
+    with pytest.raises(ValueError, match="SOURCE_BYTES main.py SHA256 mismatch"):
+        shelf.extract_notebook(notebook, tmp_path / "out")

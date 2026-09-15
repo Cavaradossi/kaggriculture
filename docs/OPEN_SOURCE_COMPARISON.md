@@ -12,6 +12,26 @@
 
 外部页面会变化，因此每次复查都新建一条带时间的记录，不覆盖旧结论。页面分数只记录为当时快照；结构结论只有在源码再次拉取、哈希变化检查和本地复现实验后才能升级。每次新 notebook 出现、源码 hash 改变、赛事引擎 pin 改变或当前研究卡切换时更新本文；单纯分数波动不触发生产改动。
 
+### 机制账本（2026-09-15）
+
+结构化机制账本位于 `replay_catalog/references/oss-mechanism-inventory.json`
+（`kind=oss_mechanism_inventory`）。本文只解释读法；机器可验证的 DAG 节点、
+机制行、可证伪测试、可组合性和验证状态以 JSON 为准。账本把 `nodes`
+（chassis / lineage / version / parent / edge_type）与 `mechanisms`
+（作者层名、observation、assumption、solution、composable、ablatable、measured）
+分开，避免把 `CLONE_OF` 误记为 `DERIVED_FROM`，也避免把作者自述洗成我们的证据。
+
+机制行的 `observation` / `assumption` 可以留空；推断项若没有
+`falsifiable_test`，只能是 `SPECULATIVE` 或空。`claim_status` 从
+`UNVERIFIED_CLAIM` 到 `CLOSED_LOOP_CONFIRMED` 分层，版本分数上涨只提供高先验，
+不提供因果证明。进入缝合候选队列至少需要 `composable=state_function`、
+`ablatable=true`、可证伪测试和实测状态；`action_sequence` 行只作血缘/诊断，
+不得直接缝合。
+
+辅助工具：`python tools/oss_mechanism_inventory.py --validate` 校验账本，
+`--diff <from_node> <to_node>` 输出版本新增/删除/修改机制，
+`--stitch-queue` 只列出达到缝合最低门槛的机制。
+
 当前建议留存的首批来源是：`destbreso/97-predictable-extracting-decision-trees`、`paiky1995/inside-the-kaggriculture-market-machine`、`thomastschinkel/kaggriculture-public-state-router-74-5-win-rate`、`flexonafft/kaggriculture-adaptive-farm-intelligence` 和 `prvsiyan/where-the-wheat-remembers-tomorrow-kaggriculture`。Apex 已完成一次源码留存与结构审计；其余来源在网络可用时按同一规则拉取。
 
 2026-09-06 批量审计结果保存在 ignored manifest `.research/open_source/manifest.json`：Adaptive Farm、Apex、800 paired 成功并记录文件 SHA-256；Decision Trees、Market Machine、Public State Router、Wheat 拉取因 Kaggle API 连接重置失败，manifest 保留了错误和时间戳，不能视为已审计源码。

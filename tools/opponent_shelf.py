@@ -55,6 +55,9 @@ KING_PUBLIC_SHA = "26ffba5273e4432dbc4ec822d5a65b09d3e9f1473c3ce813c528812eeb457
 TAR_WRITE_RE = re.compile(
     r"""Path\(\s*['\"]([^'\"]+\.tar\.gz)['\"]\s*\)\.write_bytes\(\s*base64\.b64decode""",
 )
+EXPECTED_MAIN_SHA_RE = re.compile(
+    r"EXPECTED_MAIN_SHA256\s*=\s*['\"]([0-9a-fA-F]{64})['\"]"
+)
 
 
 def sha256_bytes(data):
@@ -269,6 +272,62 @@ def _looks_like_python(text):
     return "def agent" in text or "def king_" in text
 
 
+def _literal_source_bytes(node):
+    if isinstance(node, ast.Constant) and isinstance(node.value, bytes):
+        return node.value
+    if (
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "join"
+        and isinstance(node.func.value, ast.Constant)
+        and node.func.value.value == b""
+        and len(node.args) == 1
+        and isinstance(node.args[0], (ast.Tuple, ast.List))
+    ):
+        chunks = []
+        for item in node.args[0].elts:
+            chunk = _literal_source_bytes(item)
+            if chunk is None:
+                return None
+            chunks.append(chunk)
+        return b"".join(chunks)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        left = _literal_source_bytes(node.left)
+        right = _literal_source_bytes(node.right)
+        if left is not None and right is not None:
+            return left + right
+    return None
+
+
+def _extract_source_bytes_main(source, dest):
+    """Extract notebooks that write main.py from a literal SOURCE_BYTES object."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return False
+    payload = None
+    for node in tree.body:
+        if not isinstance(node, ast.Assign):
+            continue
+        names = [target.id for target in node.targets if isinstance(target, ast.Name)]
+        if "SOURCE_BYTES" in names:
+            payload = _literal_source_bytes(node.value)
+            break
+    if not payload:
+        return False
+    expected_match = EXPECTED_MAIN_SHA_RE.search(source)
+    if expected_match and sha256_bytes(payload) != expected_match.group(1).lower():
+        raise ValueError("SOURCE_BYTES main.py SHA256 mismatch")
+    try:
+        text = payload.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    if not _looks_like_python(text):
+        return False
+    (Path(dest) / "main.py").write_bytes(payload)
+    return True
+
+
 def extract_notebook(nb_path, dest):
     """Write standalone agent files from a notebook. Never uses concatenated cells."""
     dest = Path(dest)
@@ -277,6 +336,9 @@ def extract_notebook(nb_path, dest):
     cells = notebook_cells(nb_path)
     for kind, source in cells:
         if kind != "code":
+            continue
+        if _extract_source_bytes_main(source, dest):
+            written["main.py"] = "source_bytes"
             continue
         match = WRITEFILE_RE.match(source)
         if match:

@@ -15,6 +15,27 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
+2026-09-15 公开刷新卡（`CARD-PUBLIC-REFRESH-VICTORY`）在
+`exp/win/public-refresh-victory` 收为 `DECIDED_NO_UPLOAD` / `STOP_AND_REPORT`。
+本卡没有修改根 `main.py`、`actions.json` 或上传。CLI 快照显示 V43 `56246289`
+在本卡期间 publicScore 仍上升，不能按当前分数判定收敛弱；episode listing
+快照（`captured_at` **2026-09-15T07:11:20.766972+00:00**）显示 V43
+公开局 **29W/0D/2L**，中位 margin **+19900**。两场败局 raw replay
+已选择性下载并做派生诊断：均为近镜像/疑似同源小分差局（动作 JSON 差异分别为
+7 step 与 34 step），只支持 mirror fragility 观察，不支持“V43 已弱收敛”结论。
+
+同拍用 `--search kaggriculture` 拉取 9 个最新公开 notebook，2 个可提取并通过 seed-0
+PASS 探针：`lynnsakurai/farming-score-v5-timing-optimized` 与
+`kenanzhang9/notebook6cc8bf1c92`。三锚定位 seeds `5276–5279`、48 局、0 crash：
+`lynn_v5` 位于 high `ahmed_v42` 与 middle `lynn_v4` 之间；
+`kenan_2026_v1` 位于 middle 与 weak `shop0913` 之间。确认段 `5280–5295`
+未读，上传门未达成，下一次上传仍需先证明能超过当前高锚 V42。机制账本新增
+`lynn_v5_timing` / `kenan_2026_v1`，其中 `_R37_HORIZON_5_STREAK` 仅为
+静态+探针级线索，未消融，不进缝合队列。证据：
+`replay_catalog/references/oss-captures-2026-09-15-public-refresh-victory.json`、
+`src/agent/experiments/results/public_refresh_victory/anchor_triage_summary.json`、
+`src/agent/experiments/results/public_refresh_victory/v43_loss_replay_diagnosis.json`。
+
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
 索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为
 `tape-shoprouter-first2shops144-plan648-13` 家族的 `repair` 后继，notebook SHA-256

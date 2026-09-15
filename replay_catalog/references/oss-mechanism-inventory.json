@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "kind": "oss_mechanism_inventory",
+  "captured_at": "2026-09-15T07:21:15.950388+00:00",
+  "source": "Derived from replay_catalog/references/oss-families.json, oss-captures-2026-09-14*.json, oss-kernel-list-2026-09-15-search.json, oss-captures-2026-09-15-search.json, and static source scans of ignored .research/open_source/extracted_agents. Notebook cells were not executed.; updated with oss-captures-2026-09-15-public-refresh-victory.json and public_refresh_victory anchor triage.",
+  "owner": "docs/OPEN_SOURCE_COMPARISON.md explains human-readable conclusions; this JSON is the machine-readable mechanism ledger.",
+  "evidence_policy": [
+    "Author claims stay UNVERIFIED_CLAIM until reproduced locally.",
+    "Inferred observation or assumption must have a falsifiable_test or remain SPECULATIVE/blank.",
+    "Version score movement is a high-prior hint, not causal proof.",
+    "Only state_function, ablatable, measured mechanisms may enter a stitch queue."
+  ],
+  "claim_status_order": [
+    "UNVERIFIED_CLAIM",
+    "STATIC_CONFIRMED",
+    "PROBE_CONFIRMED",
+    "ABLATION_CONFIRMED",
+    "CLOSED_LOOP_CONFIRMED"
+  ],
+  "nodes": [
+    {
+      "node_id": "yhay_0909",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "yhay_shoprouter",
+      "version": "0909",
+      "source": "yhay81/shop-router-0909",
+      "source_sha256": null,
+      "capture_ref": "replay_catalog/references/oss-families.json",
+      "parent": null,
+      "edge_type": null
+    },
+    {
+      "node_id": "ahmed_v39",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v39",
+      "source": "ahmedberatozer/kaggriculture-v39-ready-before-the-rush",
+      "source_sha256": "ec8851db556ae9f406af3a9a7aec49f380c0cedbcbc245ad6ab2bed84363197e",
+      "capture_ref": "replay_catalog/references/oss-families.json",
+      "parent": "yhay_0909",
+      "edge_type": "FORK_OF"
+    },
+    {
+      "node_id": "ahmed_v41",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v41",
+      "source": "ahmedberatozer/kaggriculture-v41-review-candidate",
+      "source_sha256": "5f822797de60929bd88ba1f4719e782add81bff11ab5581fc8445a4d5f5655b6",
+      "capture_ref": "replay_catalog/references/oss-families.json",
+      "parent": "ahmed_v39",
+      "edge_type": "DERIVED_FROM"
+    },
+    {
+      "node_id": "ahmed_v42",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v42",
+      "source": "ahmedberatozer/kaggriculture-v42-production-that-fits-the-marke",
+      "source_sha256": "ffeb182b4dfcba9f8be87b45549a3259e6497898d37925dcfab061cb97aa81ae",
+      "capture_ref": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
+      "parent": "ahmed_v41",
+      "edge_type": "DERIVED_FROM"
+    },
+    {
+      "node_id": "aurax_v4",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "aurax_shoprouter_reactive",
+      "version": "v4",
+      "source": "aurax7/kaggriculture-shop-router-reactive-v4",
+      "source_sha256": "30e1d2ccc741828d50873692882ac30641c8b70869b53abeaf4746266c9eecfb",
+      "capture_ref": "replay_catalog/references/oss-families.json",
+      "parent": "ahmed_v39",
+      "edge_type": "FORK_OF"
+    },
+    {
+      "node_id": "aurax_v5",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "aurax_shoprouter_reactive",
+      "version": "v5",
+      "source": "aurax7/kaggriculture-shop-router-reactive-v5",
+      "source_sha256": "7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-14-v5.json",
+      "parent": "aurax_v4",
+      "edge_type": "DERIVED_FROM"
+    },
+    {
+      "node_id": "guru_v53_clone_of_ahmed_v39",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "guru_master_engine",
+      "version": "v53e01d74d8f",
+      "source": "guruprasaathas111/kaggriculture-master-engine-v53e01d74d8f",
+      "source_sha256": "ec8851db556ae9f406af3a9a7aec49f380c0cedbcbc245ad6ab2bed84363197e",
+      "capture_ref": "replay_catalog/references/oss-families.json",
+      "parent": "ahmed_v39",
+      "edge_type": "CLONE_OF"
+    },
+    {
+      "node_id": "guru_dynamic_20260915",
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "guru_dynamic",
+      "version": "2026-09-15",
+      "source": "guruprasaathas111/kaggriculture-fully-dynamic-autonomous-agent",
+      "source_sha256": "ec4f7128b564d5ca3a9ca316848ed0c2a98d7b2f8f176ab30287f13695755d2b",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-search.json",
+      "parent": null,
+      "edge_type": null
+    },
+    {
+      "node_id": "rohitt_route_replay_20260915",
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "rohitt_route_replay",
+      "version": "2026-09-15",
+      "source": "rohitt94/kaggriculture-route-replay-agent",
+      "source_sha256": "1b1da245d739ff6721e9137c6794a2cb7e3915f3ec04f23324338f97be5fd2bb",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-search.json",
+      "parent": "guru_dynamic_20260915",
+      "edge_type": "CLONE_OF"
+    },
+    {
+      "node_id": "alperen_adaptive_route_20260915",
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "alperen_route_portfolio",
+      "version": "2026-09-15",
+      "source": "alperen5252525/adaptive-route-portfolio-kaggriculture",
+      "source_sha256": "d503b40c3fba5ecc7df7215ccd692e9f4ebcd997179353a5b5799ef04b4d31f3",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-search.json",
+      "parent": null,
+      "edge_type": null
+    },
+    {
+      "node_id": "alperen_harvestforge_20260915",
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "alperen_harvestforge",
+      "version": "2026-09-15",
+      "source": "alperen5252525/harvestforge-x-high-throughput-farming",
+      "source_sha256": "554c71b45046a2ce26e41914d7e88cfd920c9b8d3f4b22a5a6370525aa51f823",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-search.json",
+      "parent": null,
+      "edge_type": null
+    },
+    {
+      "node_id": "lynn_v4_timing",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "lynn_farming_score",
+      "version": "v4",
+      "source": "lynnsakurai/farming-score-v4-a-better-shop",
+      "source_sha256": "30e1d2ccc741828d50873692882ac30641c8b70869b53abeaf4746266c9eecfb",
+      "capture_ref": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py",
+      "parent": "ahmed_v42",
+      "edge_type": "FORK_OF",
+      "local_anchor_triage": null
+    },
+    {
+      "node_id": "lynn_v5_timing",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "lynn_farming_score",
+      "version": "v5",
+      "source": "lynnsakurai/farming-score-v5-timing-optimized",
+      "source_sha256": "a972f5a0249de264d5b109574d3217b63eaad6e2e9ecb233bf735da525006a20",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-public-refresh-victory.json",
+      "parent": "lynn_v4_timing",
+      "edge_type": "DERIVED_FROM",
+      "local_anchor_triage": {
+        "evidence_path": "src/agent/experiments/results/public_refresh_victory/anchor_triage_summary.json",
+        "placement": "BETWEEN_HIGH_AND_MIDDLE_ANCHORS",
+        "relations": {
+          "high": "BELOW",
+          "middle": "ABOVE",
+          "weak": "ABOVE"
+        }
+      }
+    },
+    {
+      "node_id": "kenan_2026_v1",
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "kenan_notebook",
+      "version": "2026-v1",
+      "source": "kenanzhang9/notebook6cc8bf1c92",
+      "source_sha256": "fc0bfaf8f27b8aab5f8f818ce1ce6c616fc9a4639ef19b7769b305dea1e772fd",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-public-refresh-victory.json",
+      "parent": null,
+      "edge_type": null,
+      "local_anchor_triage": {
+        "evidence_path": "src/agent/experiments/results/public_refresh_victory/anchor_triage_summary.json",
+        "placement": "BETWEEN_MIDDLE_AND_WEAK_ANCHORS",
+        "relations": {
+          "high": "BELOW",
+          "middle": "BELOW",
+          "weak": "ABOVE"
+        }
+      }
+    }
+  ],
+  "mechanisms": [
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v39",
+      "node_id": "ahmed_v39",
+      "parent": "yhay_0909",
+      "edge_type": "FORK_OF",
+      "mechanism_id": "_R42_OPENING",
+      "inherited_from": "yhay_0909",
+      "change_vs_parent": "modified",
+      "observation": "",
+      "assumption": "",
+      "solution": "Static catalog says r42 mutates step-0 market on every tape to BUY 5+10 wheat and SELL 60.",
+      "intuition_verdict": "",
+      "falsifiable_test": "",
+      "composable": "action_sequence",
+      "ablatable": true,
+      "measured": {
+        "status": "STATIC_ONLY",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": null,
+        "evidence_path": "replay_catalog/references/oss-families.json"
+      },
+      "attribution": {
+        "source": "ahmedberatozer/kaggriculture-v39-ready-before-the-rush",
+        "author": "Ahmed Berat Ozer"
+      },
+      "claim_source": "static_diff",
+      "claim_status": "STATIC_CONFIRMED",
+      "confidence": "medium",
+      "negative_evidence": "Action-sequence opening changes are not stitchable without preserving the surrounding tape context.",
+      "required_context": [
+        "13-tape shoprouter chassis"
+      ],
+      "risk": [
+        "tape_dependent",
+        "opening_collision"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v41",
+      "node_id": "ahmed_v41",
+      "parent": "ahmed_v39",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "_R124_FUNDED_ATOMIC_OPENING",
+      "inherited_from": "ahmed_v39",
+      "change_vs_parent": "added",
+      "observation": "",
+      "assumption": "Opening crop orders can fail because planned seed purchases and labor hires compete for the same early cash.",
+      "solution": "Reserve labor cash, budget early seed buys, and rescue atomic opening plants that would otherwise be dropped.",
+      "intuition_verdict": "SPECULATIVE",
+      "falsifiable_test": "Run a synthetic day-0/day-1 state where original market orders overdraw cash; expect _R124 telemetry to record opening_atomic_rescued_requests and lower opening_contract_errors.",
+      "composable": "state_function",
+      "ablatable": true,
+      "measured": {
+        "status": "STATIC_CONFIRMED",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": null,
+        "evidence_path": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py"
+      },
+      "attribution": {
+        "source": "ahmedberatozer/kaggriculture-v41-review-candidate",
+        "author": "Ahmed Berat Ozer; header credits Rayk Kretzschmar Rank Your Agent"
+      },
+      "claim_source": "static_diff",
+      "claim_status": "STATIC_CONFIRMED",
+      "confidence": "medium",
+      "negative_evidence": "Prior V39 module composition card was invalidated because assembly missed layers and repeated parent wrappers.",
+      "required_context": [
+        "market action wrapper",
+        "day-0 opening action shape"
+      ],
+      "risk": [
+        "opening_collision"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v41",
+      "node_id": "ahmed_v41",
+      "parent": "ahmed_v39",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "_R127_PRIORITY_GRAIN",
+      "inherited_from": "ahmed_v39",
+      "change_vs_parent": "added",
+      "observation": "",
+      "assumption": "Late planting and animal service can be blocked by missing wheat at the wrong actor or hour.",
+      "solution": "Drop last-hour plants when needed and create priority grain buy orders with telemetry for confirmations and shortfalls.",
+      "intuition_verdict": "SPECULATIVE",
+      "falsifiable_test": "Run a state with a pending grain shortage and verify priority_grain_orders increments and later priority_grain_confirmed or shortfalls are recorded.",
+      "composable": "state_function",
+      "ablatable": true,
+      "measured": {
+        "status": "STATIC_CONFIRMED",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": null,
+        "evidence_path": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py"
+      },
+      "attribution": {
+        "source": "ahmedberatozer/kaggriculture-v41-review-candidate",
+        "author": "Ahmed Berat Ozer"
+      },
+      "claim_source": "static_diff",
+      "claim_status": "STATIC_CONFIRMED",
+      "confidence": "medium",
+      "negative_evidence": "The invalidated module card observed no terminal reward difference for a faulty extraction; it does not disprove this mechanism.",
+      "required_context": [
+        "_R124 or compatible parent wrapper",
+        "private shed and inventory visibility"
+      ],
+      "risk": [
+        "market_collision"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v41",
+      "node_id": "ahmed_v41",
+      "parent": "ahmed_v39",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "_R128_SERVICE_CREDIT",
+      "inherited_from": "ahmed_v39",
+      "change_vs_parent": "added",
+      "observation": "",
+      "assumption": "Observed input deliveries and first-sale funding can be made safer by preloading grain and crediting expected sale capacity.",
+      "solution": "Track service swaps, idle preloads, sale credit orders, and confirmation/error telemetry.",
+      "intuition_verdict": "SPECULATIVE",
+      "falsifiable_test": "Run a state with pending _R127 grain and serviceable idle workers; verify service_swaps_started and sale_credit_orders respond while contract errors stay zero.",
+      "composable": "state_function",
+      "ablatable": true,
+      "measured": {
+        "status": "STATIC_CONFIRMED",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": null,
+        "evidence_path": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py"
+      },
+      "attribution": {
+        "source": "ahmedberatozer/kaggriculture-v41-review-candidate",
+        "author": "Ahmed Berat Ozer"
+      },
+      "claim_source": "static_diff",
+      "claim_status": "STATIC_CONFIRMED",
+      "confidence": "medium",
+      "negative_evidence": "Depends on _R127 state; isolated transplantation must preserve wrapper order.",
+      "required_context": [
+        "_R127 state",
+        "worker inventory visibility"
+      ],
+      "risk": [
+        "wrapper_order"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v42",
+      "node_id": "ahmed_v42",
+      "parent": "ahmed_v41",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "_R132_REPLAY_GUARD",
+      "inherited_from": "ahmed_v41",
+      "change_vs_parent": "added",
+      "observation": "",
+      "assumption": "Replay repair can recover value when weeds or mirrored service ordering make the base tape locally inconsistent.",
+      "solution": "Add weed repair, market parameter copies, probe-aware mirror reorder, and replay guard telemetry.",
+      "intuition_verdict": "SPECULATIVE",
+      "falsifiable_test": "Run weed-blocked synthetic states and require weed_repair_started plus weed_repair_completed without replay_guard_errors.",
+      "composable": "state_function",
+      "ablatable": true,
+      "measured": {
+        "status": "STATIC_CONFIRMED",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": null,
+        "evidence_path": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py"
+      },
+      "attribution": {
+        "source": "ahmedberatozer/kaggriculture-v42-production-that-fits-the-marke",
+        "author": "Ahmed Berat Ozer"
+      },
+      "claim_source": "static_diff",
+      "claim_status": "STATIC_CONFIRMED",
+      "confidence": "medium",
+      "negative_evidence": "",
+      "required_context": [
+        "_R37_MARKET_PARAMS",
+        "_R44_PROBES",
+        "replay/tape wrapper"
+      ],
+      "risk": [
+        "tape_dependent",
+        "wrapper_order"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v42",
+      "node_id": "ahmed_v42",
+      "parent": "ahmed_v41",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "_R134_EGG_SUBSTITUTION",
+      "inherited_from": "ahmed_v41",
+      "change_vs_parent": "added",
+      "observation": "",
+      "assumption": "When the first two shops are egg-demand shops and not milk shops, converting capacity into egg production can be valuable.",
+      "solution": "Gate on bakery/brunch-shop worlds, buy/confirm chickens and coops, place production, and track substitution telemetry.",
+      "intuition_verdict": "SPECULATIVE",
+      "falsifiable_test": "Run first-two-shops egg-demand worlds and verify egg_substitution_requests and completed units; run milk-shop worlds and verify no trigger.",
+      "composable": "state_function",
+      "ablatable": true,
+      "measured": {
+        "status": "STATIC_CONFIRMED",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": null,
+        "evidence_path": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py"
+      },
+      "attribution": {
+        "source": "ahmedberatozer/kaggriculture-v42-production-that-fits-the-marke",
+        "author": "Ahmed Berat Ozer"
+      },
+      "claim_source": "static_diff",
+      "claim_status": "STATIC_CONFIRMED",
+      "confidence": "medium",
+      "negative_evidence": "",
+      "required_context": [
+        "shop world observation",
+        "animal purchase capacity"
+      ],
+      "risk": [
+        "market_collision",
+        "animal_survival"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "aurax_shoprouter_reactive",
+      "version": "v5",
+      "node_id": "aurax_v5",
+      "parent": "aurax_v4",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "FUNDED_OPENING_CARE_WHEAT_INPUT_SURVIVAL",
+      "inherited_from": "aurax_v4",
+      "change_vs_parent": "modified",
+      "observation": "",
+      "assumption": "",
+      "solution": "Static review records funded opening BUY 5+10 WHEAT and SELL 60, care-cost horizon logic, wheat reserve trimming, market input protection, and animal-survival rescue.",
+      "intuition_verdict": "",
+      "falsifiable_test": "",
+      "composable": "unknown",
+      "ablatable": false,
+      "measured": {
+        "status": "STATIC_ONLY",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": null,
+        "evidence_path": "replay_catalog/references/oss-captures-2026-09-14-v5.json"
+      },
+      "attribution": {
+        "source": "aurax7/kaggriculture-shop-router-reactive-v5",
+        "author": "aurax7"
+      },
+      "claim_source": "static_diff",
+      "claim_status": "STATIC_CONFIRMED",
+      "confidence": "low",
+      "negative_evidence": "The previous 512-game v5 run used a stale convenience path and did not measure the registered v5 file.",
+      "required_context": [
+        "aurax v4/v5 wrapper layout"
+      ],
+      "risk": [
+        "identity_mismatch",
+        "wrapper_order"
+      ]
+    },
+    {
+      "family_id": "unknown",
+      "chassis_id": "unknown",
+      "lineage_id": "guru_dynamic",
+      "version": "2026-09-15",
+      "node_id": "guru_dynamic_20260915",
+      "parent": null,
+      "edge_type": null,
+      "mechanism_id": "UNCLASSIFIED_DYNAMIC_AGENT",
+      "inherited_from": null,
+      "change_vs_parent": "added",
+      "observation": "",
+      "assumption": "",
+      "solution": "Current refresh extracted a loadable agent with seed-0 PASS reward 204781.0; mechanism not yet classified.",
+      "intuition_verdict": "",
+      "falsifiable_test": "",
+      "composable": "unknown",
+      "ablatable": false,
+      "measured": {
+        "status": "PROBE_ONLY",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": "seed 0 vs PASS identity probe",
+        "evidence_path": "replay_catalog/references/oss-captures-2026-09-15-search.json"
+      },
+      "attribution": {
+        "source": "guruprasaathas111/kaggriculture-fully-dynamic-autonomous-agent",
+        "author": "Guruprasaath AS"
+      },
+      "claim_source": "our_measurement",
+      "claim_status": "PROBE_CONFIRMED",
+      "confidence": "low",
+      "negative_evidence": "Seed-0 PASS digest matches rohitt94/kaggriculture-route-replay-agent in the same refresh; classify before treating as independent.",
+      "required_context": [],
+      "risk": [
+        "unclassified_family"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "lynn_farming_score",
+      "version": "v5",
+      "node_id": "lynn_v5_timing",
+      "parent": "lynn_v4_timing",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "_R37_HORIZON_5_STREAK",
+      "inherited_from": "lynn_v4_timing",
+      "change_vs_parent": "modified",
+      "observation": "Static diff shows the late sale horizon branch changes from a fixed four-turn horizon to a five-turn horizon when the local similarity streak is high.",
+      "assumption": "In stable late-game market states, looking one turn farther can improve sale reservation timing without increasing enough stale-plan risk to lose value.",
+      "solution": "Use horizon 5 when state streak >= 6, otherwise horizon 4, for steps 288..695.",
+      "intuition_verdict": "SPECULATIVE",
+      "falsifiable_test": "Replay matched late-game synthetic states with streak 0 and streak 6; verify _R37_HORIZONS differs, then ablate horizon 5 to horizon 4 and compare trigger rate plus per-seed cash against lynn_v4 and V42 anchors.",
+      "composable": "state_function",
+      "ablatable": false,
+      "measured": {
+        "status": "PROBE_CONFIRMED",
+        "trigger_rate": null,
+        "effect_size": null,
+        "sample": "anchor triage seeds 5276-5279 show lynn_v5 above lynn_v4 but below ahmed_v42; not a causal ablation",
+        "evidence_path": "src/agent/experiments/results/public_refresh_victory/anchor_triage_summary.json"
+      },
+      "attribution": {
+        "source": "lynnsakurai/farming-score-v5-timing-optimized",
+        "author": "Arlene; source header retains upstream Ahmed/prvsiyan/Dmitrii credits"
+      },
+      "claim_source": "static_diff_plus_anchor_probe",
+      "claim_status": "PROBE_CONFIRMED",
+      "confidence": "low",
+      "negative_evidence": "No ablation isolates this horizon change; v5 package contains many inherited wrappers and other static differences.",
+      "required_context": [
+        "R37 sale reservation wrapper",
+        "stable late-game state streak"
+      ],
+      "risk": [
+        "not_yet_ablatable",
+        "same_family_local_signal"
+      ]
+    }
+  ]
+}
