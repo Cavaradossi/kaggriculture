@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "community_intel_unverified",
+  "captured_at": "2026-09-15T06:05:00+00:00",
+  "source": "operator-provided Codex message on 2026-09-15; official discussion URL supplied as https://www.kaggle.com/competitions/kaggriculture/discussion?sort=recent-comments; Kaggle discussion page was not independently scraped because the page content was not available through the browser fetch.",
+  "status": "HYPOTHESIS_SOURCE_ONLY",
+  "evidence_policy": [
+    "This file records community claims as hypothesis generators, not as verified strategy facts.",
+    "Claims about named players, RL use, hidden submissions, or copied strategies require replay, source, or audited submission evidence before citation as facts.",
+    "Do not use this file to authorize upload, promotion, production changes, or mechanism acceptance."
+  ],
+  "items": [
+    {
+      "source_label": "xiaohongshu_user_zzxhee",
+      "claimed_identity": "农场主",
+      "summary": "Replays should be studied, but primarily through one's own games; training is described as staged RL iterations.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "Own-loss replay slicing may be more useful than generic top replay imitation; local training targets should be phase-specific rather than end-to-end.",
+      "falsifiable_test": "For a single phase such as market purchasing, train or fit a tiny local policy/value head on engine-generated counterfactual labels and compare against the current hand rule in a bounded paired gate."
+    },
+    {
+      "source_label": "xiaohongshu_user_keeplooking",
+      "claimed_identity": "keeplooking",
+      "summary": "Final-stage replay tapes are claimed to matter less; common approaches are open-loop plus branches, or open-loop plus RL. The user also described hiding strong submissions by replacing them with weak ones after reaching a target rank.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "The public meta may be dominated by open-loop chassis with lightweight state branches, so new value should be sought in state-function overlays and branch selection rather than action-sequence splicing.",
+      "falsifiable_test": "Classify top public agents by tape identity and branch overlays, then test whether state-function overlays transfer across out-of-family controls better than action-sequence edits."
+    },
+    {
+      "source_label": "xiaohongshu_thread_QQ_Farming_and_zijizhaochaju",
+      "claimed_identity": "QQ Farming / 自己找差距",
+      "summary": "Participants discussed sparse rewards and weak end-to-end RL. One participant suggested ML for special-node decisions; another described a rule-driven dynamic executor that must be checked for timeout risk.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "ML/RL is likelier to help at narrow decision nodes with dense counterfactual labels than as a full action-space policy.",
+      "falsifiable_test": "Choose one special node, such as day-end warehouse overflow or market buy quantity, generate paired counterfactual labels under the pinned engine, and compare a small tree/GBDT or tabular policy against the current rule with p95/p99 timing."
+    },
+    {
+      "source_label": "masked_silver_medal_comment",
+      "claimed_identity": "masked silver-medal player, instantaneous rank around 365 by operator description",
+      "summary": "The comment attributes difficulty to long trajectories, sparse rewards, and submission compute limits; it describes hard-coded gates, replay review, and a small RL component for buying/selling/procurement parameters.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "A hybrid of strong economic skeleton plus narrow learned gates is more plausible than full RL under the online budget.",
+      "falsifiable_test": "Benchmark a local learned gate only after the hand-coded skeleton passes a direct control gate; require a deterministic fallback and no p99 timeout regression."
+    },
+    {
+      "source_label": "operator_note_Beaten_67",
+      "claimed_identity": "Beaten_67",
+      "summary": "Reported as a Thomas Tschinkel derivative or improvement.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "Some visible competitors may be public-code derivatives rather than independent families; clone/derivative filtering should precede any ladder conclusion.",
+      "falsifiable_test": "If source or replay identity becomes available, compare source hash, payload hash, seed-0 behavior digest, and first-divergence traces against Thomas Tschinkel variants."
+    },
+    {
+      "source_label": "operator_note_Addison_Howard",
+      "claimed_identity": "Addison Howard",
+      "summary": "Reported as a Kaggle administrator who often enters competitions as a benchmark.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "Administrator benchmark teams should be treated as external benchmark context, not as player-meta evidence unless their current submission is identified and audited.",
+      "falsifiable_test": "When citing an Addison Howard replay or leaderboard row, require team_id/submission_id/episode_id provenance and classify it separately from competitor-derived strategy evidence."
+    }
+  ],
+  "derived_conclusions": [
+    {
+      "conclusion": "Community claims broadly align with this repository's current direction: open-loop chassis plus state-function overlays, replay-guided failure analysis, and narrow learned components rather than end-to-end RL.",
+      "status": "CONSISTENT_WITH_EXISTING_MODEL"
+    },
+    {
+      "conclusion": "The claims do not justify starting a broad RL program, copying unknown strategies, or treating hidden public-score behavior as proof.",
+      "status": "BOUNDARY"
+    }
+  ]
+}
