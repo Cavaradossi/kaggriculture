@@ -25,13 +25,22 @@ This smoke test does not measure strategy quality or create a replay research po
 
 同卡按规定用 `--search kaggriculture` 刷新当前公开代码（列表 `captured_at`
 **2026-09-15T03:37:03.623175+00:00**；pull/probe 索引 **2026-09-15T03:38:24.185067+00:00**）。
-`ahmedberatozer/kaggriculture-v43-recovering-lost-harvests` 当前未提取出独立 `main.py`，
-因此不进入三锚、也不作强弱结论。可执行去重后，三锚定位 seeds `5208–5211`、双座位、
-72 局、0 crash：`guru_dynamic` 位于 `ahmed_v42` 与 `lynn_farming_v4` 之间
-（对 high 0W/0D/4L seed clusters，对 middle 2W/1D/1L，对 weak 3W/0D/1L）；
-`alperen_adaptive` 约等于 weak `shop0913`；`alperen_harvestforge` 低于 weak。
-该结果只决定后续是否值得开更大天梯/机制分类卡，不授权上传、轮换或 production 改动。
-证据 `src/agent/experiments/results/oss_mechanism_inventory_and_anchor_triage/decision.json`。
+V43 初次提取器漏识别 `SOURCE_BYTES`，随后已修复并由独立捕获重新登记：
+`replay_catalog/references/oss-captures-2026-09-15-v43.json`，notebook SHA-256
+`8bd567ed…becd90`，解码 `main.py` SHA-256 `919fc1d6…a08ed`，seed-0 PASS
+探针 `DONE` / `204781.0`。三锚旧结果仍只作历史诊断，不能回填为 V43 的强弱结论。
+V43/V42 新卡 `CARD-OSS-V43-REPRODUCTION` 使用 seeds `5212–5275`、双座位、128 局：
+`73W/54D/1L`，seed clusters `36W/28D/0L`，0 crash，paired score `0.78125`，
+Wilson 下界 `0.6657`。该结果满足本卡直接发布门，但 seed-cluster 面板无负簇，
+按契约标为 `SATURATED_NO_RESOLUTION`，不输出总榜排序或因果归因。
+隔离包已于 **2026-09-15T05:21:59.153000+00:00** 上传为 challenger
+`56246289`，状态 `PENDING`；未改 root `main.py`，未命名 incumbent，未执行 restore。
+发布记录、包哈希和 latest-two 观察见 `docs/SUBMISSIONS.md`、
+`replay_catalog/submission_artifacts.json` 和
+`src/agent/experiments/results/oss_v43_reproduction/decision.json`。
+该卡当前状态为 `UPLOADED_WAITING_PUBLIC`；至少 **2026-09-15T07:21:59.153000+00:00**
+后再读线上状态，不按早期分数轮换。机制账本新增 `ahmed_v43` 与
+`_R51_WAREHOUSE_CLOSE`，但只记录为包级 H2H 伴随证据，尚未完成机制消融。
 
 2026-09-15：`CARD-OSS-ANCHOR-TRIAGE` 已收为 `DECIDED_ACCEPT_FOUNDATION`
 （不可上传）。本卡把新开源代码入库后的便宜定位流程落成工具：

@@ -1,0 +1,49 @@
+{
+  "card_id": "CARD-OSS-V43-REPRODUCTION",
+  "status": "DECIDED_ACCEPT_PROVISIONAL_UPLOAD",
+  "decision": "UPLOAD_CHALLENGER",
+  "decision_reason": "V43 reproduced from the registered source-bytes capture, beat the source-locked V42 control in the preregistered direct H2H gate, passed release verification and submission_guard, and was uploaded as a new isolated challenger.",
+  "evidence": {
+    "source_capture": "replay_catalog/references/oss-captures-2026-09-15-v43.json",
+    "candidate_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+    "control_sha256": "ffeb182b4dfcba9f8be87b45549a3259e6497898d37925dcfab061cb97aa81ae",
+    "h2h_summary": "src/agent/experiments/results/oss_v43_reproduction/v43_vs_v42_summary.json",
+    "h2h": {
+      "games": 128,
+      "seeds": "5212-5275",
+      "seats": "both",
+      "game_wdl": "73W/54D/1L",
+      "seed_clusters": "36W/28D/0L",
+      "paired_score": 0.78125,
+      "wilson_ci_low": 0.665669836692222,
+      "crashes": 0
+    },
+    "release_verification": {
+      "full_pytest": "748 passed, 93 deselected",
+      "release_pytest": "67 passed, 774 deselected",
+      "boundary_scan": "OK",
+      "smoke720": "OK",
+      "isolated_package_smoke": "OK",
+      "submission_guard": "allowed"
+    },
+    "upload": {
+      "submission_id": "56246289",
+      "uploaded_at": "2026-09-15T05:21:59.153000+00:00",
+      "status": "PENDING",
+      "archive_sha256": "3964a33cebdc9b991bc5d5f0c7b092ede0856b516a13e3f3e2ad4883d8902b87",
+      "canonical_sha256_v3": "5a420c1e3f48bbd1ab9b3f9af7b8bb32d61882785aea61ba248253b3e3d5ce85",
+      "behavior_fingerprint": "08b57dc48e7aed2277e75c26d91344face2485e5a14611ab74f5145eac2de45c"
+    }
+  },
+  "boundaries": [
+    "The H2H is package-level evidence, not causal attribution to _R51_WAREHOUSE_CLOSE.",
+    "The seed-cluster panel has no losing cluster and is SATURATED_NO_RESOLUTION for ranking; this record does not claim a total OSS ranking.",
+    "The upload is a challenger and does not replace root main.py or name an incumbent.",
+    "Public convergence is not yet observed; do not rotate latest-two on the PENDING upload."
+  ],
+  "next_observation": {
+    "required": true,
+    "minimum_wall_clock": "2026-09-15T07:21:59.153000+00:00",
+    "observe": "Query submission status and enough public matches after the two-hour window; retain the first snapshot separately."
+  }
+}

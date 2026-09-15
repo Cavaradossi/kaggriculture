@@ -67,6 +67,18 @@
       "edge_type": "DERIVED_FROM"
     },
     {
+      "node_id": "ahmed_v43",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v43",
+      "source": "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests",
+      "source_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-v43.json",
+      "parent": "ahmed_v42",
+      "edge_type": "DERIVED_FROM"
+    },
+    {
       "node_id": "aurax_v4",
       "family_id": "tape-shoprouter-first2shops144-plan648-13",
       "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
@@ -357,6 +369,56 @@
       "risk": [
         "tape_dependent",
         "wrapper_order"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v43",
+      "node_id": "ahmed_v43",
+      "parent": "ahmed_v42",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "_R51_WAREHOUSE_CLOSE",
+      "inherited_from": "ahmed_v42",
+      "change_vs_parent": "modified",
+      "observation": "The source comments and implementation target end-of-day shed overflow: cargo arriving after the planned market action can exceed the 100-unit shared shed, while future wheat pickups must remain possible.",
+      "assumption": "At the final hour of selected days, selling physically available non-obligation stock before automatic deposit can prevent discarded cargo without violating future wheat obligations.",
+      "solution": "Project unit actions and post-sale stock, append bounded SELL orders for excess non-wheat stock, then sell only wheat that remains above the projected future pickup reserve.",
+      "intuition_verdict": "SOUND",
+      "falsifiable_test": "Construct end-of-day states with projected shed usage above capacity and compare warehouse_changed_turns, warehouse_extra_sales, unresolved overflow, and future wheat pickup feasibility with the wrapper enabled and disabled.",
+      "composable": "state_function",
+      "ablatable": true,
+      "measured": {
+        "status": "PACKAGE_LEVEL_H2H_ONLY",
+        "trigger_rate": null,
+        "effect_size": {
+          "candidate_vs_parent": {
+            "seed_clusters": "36W/28D/0L",
+            "paired_score": 0.78125,
+            "wilson_ci_low": 0.665669836692222
+          }
+        },
+        "sample": "128 games, seeds 5212-5275, both seats, V43 vs source-locked V42",
+        "evidence_path": "src/agent/experiments/results/oss_v43_reproduction/v43_vs_v42_summary.json"
+      },
+      "attribution": {
+        "source": "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests",
+        "author": "Ahmed Berat Ozer"
+      },
+      "claim_source": "static_source_plus_package_h2h",
+      "claim_status": "PROBE_CONFIRMED",
+      "confidence": "medium",
+      "negative_evidence": "The H2H measures the complete V43 package and does not identify the causal contribution of this wrapper. The panel had no losing seed cluster and is therefore SATURATED_NO_RESOLUTION for ranking.",
+      "required_context": [
+        "V42 route chassis",
+        "private shed and inventory state",
+        "future wheat pickup schedule"
+      ],
+      "risk": [
+        "wrapper_order",
+        "capacity_projection",
+        "package_level_attribution"
       ]
     },
     {

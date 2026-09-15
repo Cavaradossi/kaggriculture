@@ -195,12 +195,33 @@
       "license_review": "SKIPPED_BY_OPERATOR",
       "evidence": "replay_catalog/references/onlyfarms-submission-closeout-2026-09-14.json",
       "note": "Local archive main.py equals local upstream extract. CLI upload description matches their hash prefixes. No server archive download or release gate is reconstructed; no promotion."
+    },
+    {
+      "artifact_id": "ART-AHMED-V43-ISOLATED",
+      "submission_ids": [
+        "56246289"
+      ],
+      "canonical_sha256": "5a420c1e3f48bbd1ab9b3f9af7b8bb32d61882785aea61ba248253b3e3d5ce85",
+      "canonical_sha256_v1": "031ad425a15f8303193f5fcfd8c22c3793869a155269e95d3e2f34be9459313e",
+      "canonical_sha256_v2": "0b5690cd4e842b894a8e10178b3e9963e83a9c338110e5c98b395647e7fddacf",
+      "canonical_sha256_v3": "5a420c1e3f48bbd1ab9b3f9af7b8bb32d61882785aea61ba248253b3e3d5ce85",
+      "package_sha256": "3964a33cebdc9b991bc5d5f0c7b092ede0856b516a13e3f3e2ad4883d8902b87",
+      "source_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+      "source": "dist/sub-v43-isolated.tar.gz",
+      "package_commit": null,
+      "behavior_fingerprint": "08b57dc48e7aed2277e75c26d91344face2485e5a14611ab74f5145eac2de45c",
+      "source_tag": "sub/2026-09-15-ahmed-v43-isolated-56246289",
+      "status": "WAITING_FOR_CONVERGENCE",
+      "restore_eligible": false,
+      "license_review": "SKIPPED_BY_OPERATOR",
+      "evidence": "src/agent/experiments/results/oss_v43_reproduction/decision.json",
+      "note": "Isolated source-bytes reproduction of Ahmed V43. Uploaded after release verification and a preregistered direct H2H gate against source-locked V42. The package-level panel is SATURATED_NO_RESOLUTION for ranking; no incumbent promotion or restore."
     }
   ],
   "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
   "anchor_submission_ids": [
-    "56227059",
-    "56207479"
+    "56246289",
+    "56235304"
   ],
-  "anchor_captured_at": "2026-09-14T11:08:53.897647+00:00"
+  "anchor_captured_at": "2026-09-15T05:21:59.153000+00:00"
 }
