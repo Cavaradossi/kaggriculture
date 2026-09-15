@@ -245,12 +245,22 @@ Coding agent 大幅加速的是"造"，不是"测"。两件无法加速的事：
 ### 【09-16 增补】5.1 多 agent 共用工作目录：必须有分支归属约定
 
 实测碰撞（09-15 23:4x）：**另一个 agent 在操作者清理时把 `D:/project/kaggriculture` 切到
-`exp/win/v44-reproduction`**，随后被切回 `main`。
-⇒ 建议二选一：
-   ① **每个 agent 一个独立 worktree**；
-   ② 约定"**谁建的 `exp/*` 分支谁负责 checkout，其他人只用 `git ls-remote` 读**"。
-⇒ 另：`git` 状态核验一律用 `git ls-remote`（本地远程跟踪 ref 会陈旧，
-   09-15 曾据此误报"远端落后 92 提交"的假警报）。
+`exp/win/v44-reproduction`**，随后被切回 `main`；
+09-16 07:1x 又出现一次——本地提交期间远端 main 被他人从 `43787f8` 推到 `c0efaa1`。
+
+⇒ **已定约定（四条，全体 agent 必须遵守）**：
+
+1. **`main` 是共享工作区的默认停靠态。** 任何 agent 结束自己那张卡的工作后，
+   必须把 `D:/project/kaggriculture` 切回 `main` 再结束回合；不得把共享目录停在自己的 `exp/*` 上。
+2. **谁建的 `exp/*` 分支，谁负责它的 checkout。** 其他人只读，不代为切换。
+   需要长期并行时优先用 `git worktree add` 另开目录，而不是抢共享目录。
+3. **提交前必查远端。** 任何 `git commit` 之前先 `git fetch`，并用 **`git ls-remote origin main`**
+   核对真实远端 SHA（本地 `origin/main` 跟踪 ref 会陈旧——09-15 曾据此误报"远端落后 92 提交"的假警报）。
+   若远端已前移，先 rebase，**禁止 `--force` 推送 `main`**。
+4. **切换前声明。** 若确需占用共享目录切到某 `exp/*`，应在当天 memory 或 `RESEARCH.md`
+   留一句当前占用者与分支名，便于他人识别碰撞。
+
+⇒ 本约定同时写入 `docs/BLUEPRINT.md §19`，作为实施契约而非散文。
 
 ### 【09-16 增补】5.2 交接包应额外包含的两项
 

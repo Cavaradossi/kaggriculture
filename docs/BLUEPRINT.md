@@ -540,3 +540,21 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
    但发布窗口在 09-25 前后关闭。
 2. **自研采用"先复现，再超越"**：Stage P（能力复现 / POC）判据是**非劣**，
    Stage S（增量超越）才要求更优。两级判据不得混用。
+
+## 19. 多 agent 共享工作区的分支与提交约定（实施契约）
+
+多个 coding agent（Codex / Cursor / WorkBuddy）共用 `D:/project/kaggriculture` 同一工作区。
+本约定为**实施契约**，违反会直接造成工作丢失或提交分叉。
+
+1. **`main` 是共享工作区的默认停靠态。** 任何 agent 结束自己那张卡的工作后，
+   必须把共享目录切回 `main` 再结束回合；不得停在自己的 `exp/*` 上。
+2. **谁建的 `exp/*` 分支，谁负责它的 checkout。** 其他人只读，不代为切换。
+   需要长期并行时优先 `git worktree add` 另开目录，而不是抢共享目录。
+3. **提交前必查远端。** `git commit` 之前先 `git fetch`，并用 `git ls-remote origin main`
+   核对真实远端 SHA。**本地 `origin/main` 跟踪 ref 会陈旧**（已据此误报过"远端落后 92 提交"）。
+   远端若已前移，先 rebase；**禁止对 `main` 使用 `--force` 推送**。
+4. **切换前声明。** 确需占用共享目录切到某 `exp/*` 时，应在当天
+   `.workbuddy/memory/YYYY-MM-DD.md` 留一句占用者与分支名。
+
+依据：09-15 与 09-16 各发生一次实测碰撞（共享目录被切到 `exp/win/v44-reproduction`；
+本地提交期间远端 main 被他人推进）。全文背景见 `docs/STRATEGY.md §5.1`。
