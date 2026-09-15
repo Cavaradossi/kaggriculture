@@ -61,6 +61,12 @@ Wilson 下界 `0.6657`。该结果满足本卡直接发布门，但 seed-cluster
 公开局 **29W/0D/2L**，中位 margin **+19900**。两场败局 raw replay
 已选择性下载并做派生诊断：均为近镜像/疑似同源小分差局（动作 JSON 差异分别为
 7 step 与 34 step），只支持 mirror fragility 观察，不支持“V43 已弱收敛”结论。
+后续 follow-up 快照（`captured_at` **2026-09-15T07:28:25.659098+00:00**）
+显示 V43 公开局 **32W/1D/5L**，mean margin **+20833.5**、median margin
+**+12935**；CLI submission list 近同窗口观测 publicScore **2567.8**，仍不得视作
+收敛。5 场败局派生诊断分为 **3** 场近镜像小分差、**1** 场发散小分差、
+**1** 场发散后段经济缺口；`c0nrad` 局是当前最有用的非镜像线索，表现为 V43
+早中期领先后在后段资产/经济结构上被反超。
 
 同拍用 `--search kaggriculture` 拉取 9 个最新公开 notebook，2 个可提取并通过 seed-0
 PASS 探针：`lynnsakurai/farming-score-v5-timing-optimized` 与
@@ -72,7 +78,8 @@ PASS 探针：`lynnsakurai/farming-score-v5-timing-optimized` 与
 静态+探针级线索，未消融，不进缝合队列。证据：
 `replay_catalog/references/oss-captures-2026-09-15-public-refresh-victory.json`、
 `src/agent/experiments/results/public_refresh_victory/anchor_triage_summary.json`、
-`src/agent/experiments/results/public_refresh_victory/v43_loss_replay_diagnosis.json`。
+`src/agent/experiments/results/public_refresh_victory/v43_loss_replay_diagnosis.json`、
+`src/agent/experiments/results/public_refresh_victory/v43_loss_replay_diagnosis_followup.json`。
 
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
 索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为

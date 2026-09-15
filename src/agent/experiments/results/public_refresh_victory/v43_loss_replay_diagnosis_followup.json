@@ -1,0 +1,1028 @@
+{
+  "schema_version": 1,
+  "kind": "v43_loss_replay_diagnosis_followup",
+  "captured_at": "2026-09-15T07:35:01.809088+00:00",
+  "source": "Derived from Kaggle raw replays downloaded with .venv\\Scripts\\python.exe -m kaggle competitions replay for V43 submission 56246289 losses listed in onlyfarms-submission-episodes-2026-09-15-v43-followup.json.",
+  "submission_id": 56246289,
+  "interpretation": "V43 is still in a dynamic public window. These losses diagnose observed failure modes only; they do not establish convergence or online weakness. Near-mirror losses suggest same-lineage fragility. The c0nrad loss is the most useful divergent case and shows a late economy gap after an earlier lead.",
+  "episode_count": 5,
+  "loss_class_counts": {
+    "DIVERGENT_LATE_ECONOMY_GAP": 1,
+    "DIVERGENT_SMALL_MARGIN": 1,
+    "NEAR_MIRROR_SMALL_MARGIN": 3
+  },
+  "episodes": [
+    {
+      "episode_id": 109190191,
+      "seed": 1977569107,
+      "teams": [
+        "OnlyFarms",
+        "Satoshi_SsSs"
+      ],
+      "our_seat": 0,
+      "opponent_team": "Satoshi_SsSs",
+      "raw_path": "replay/submissions/56246289/episodes/episode-109190191-replay.json",
+      "raw_sha256": "c2457c985a540b7372b1fd13c0366db0d21258e013beb853aac51201571eb897",
+      "module_version": "1.32.7",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "rewards": [
+        92813.0,
+        94098.0
+      ],
+      "final_margin": -1285.0,
+      "action_mismatch_steps": 34,
+      "first_action_mismatch_steps": [
+        315,
+        319,
+        368,
+        372,
+        418,
+        422,
+        423,
+        427,
+        446,
+        450,
+        488,
+        492,
+        551,
+        552,
+        554,
+        558,
+        564,
+        567,
+        571,
+        582
+      ],
+      "loss_class": "NEAR_MIRROR_SMALL_MARGIN",
+      "daily_cash_lead": [
+        {
+          "day": 0,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 1,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 2,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 3,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 4,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 5,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 6,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 7,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 8,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 9,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 10,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 11,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 12,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 13,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 14,
+          "cash_lead": -14.0
+        },
+        {
+          "day": 15,
+          "cash_lead": -14.0
+        },
+        {
+          "day": 16,
+          "cash_lead": -23.0
+        },
+        {
+          "day": 17,
+          "cash_lead": -23.0
+        },
+        {
+          "day": 18,
+          "cash_lead": -71.0
+        },
+        {
+          "day": 19,
+          "cash_lead": -143.0
+        },
+        {
+          "day": 20,
+          "cash_lead": -143.0
+        },
+        {
+          "day": 21,
+          "cash_lead": -142.0
+        },
+        {
+          "day": 22,
+          "cash_lead": -142.0
+        },
+        {
+          "day": 23,
+          "cash_lead": -553.0
+        },
+        {
+          "day": 24,
+          "cash_lead": -544.0
+        },
+        {
+          "day": 25,
+          "cash_lead": -568.0
+        },
+        {
+          "day": 26,
+          "cash_lead": -555.0
+        },
+        {
+          "day": 27,
+          "cash_lead": -1127.0
+        },
+        {
+          "day": 28,
+          "cash_lead": -1285.0
+        },
+        {
+          "day": 29,
+          "cash_lead": -1285.0
+        }
+      ],
+      "final_day": {
+        "day": 29,
+        "own_cash": 86012.0,
+        "opponent_cash": 87297.0,
+        "cash_lead": -1285.0,
+        "own_animals": {
+          "SHEEP": 11,
+          "COW": 6
+        },
+        "opponent_animals": {
+          "SHEEP": 11,
+          "COW": 6
+        },
+        "own_crops": {
+          "WHEAT": 8,
+          "CARROT": 13,
+          "TOMATO": 0,
+          "STRAWBERRY": 0,
+          "MELON": 0,
+          "PUMPKIN": 0,
+          "CORN": 0,
+          "SUGAR": 0
+        },
+        "opponent_crops": {
+          "WHEAT": 8,
+          "CARROT": 13,
+          "TOMATO": 0,
+          "STRAWBERRY": 0,
+          "MELON": 0,
+          "PUMPKIN": 0,
+          "CORN": 0,
+          "SUGAR": 0
+        },
+        "own_shed": 94,
+        "opponent_shed": 94
+      },
+      "notes": []
+    },
+    {
+      "episode_id": 109199074,
+      "seed": 1239785207,
+      "teams": [
+        "OnlyFarms",
+        "Handry Novianto"
+      ],
+      "our_seat": 0,
+      "opponent_team": "Handry Novianto",
+      "raw_path": "replay/submissions/56246289/episodes/episode-109199074-replay.json",
+      "raw_sha256": "9e992bcfced22a7645fbf83d0f187a2fd713b2de5bb1195332a4a95c09c1e297",
+      "module_version": "1.32.7",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "rewards": [
+        97555.0,
+        98023.0
+      ],
+      "final_margin": -468.0,
+      "action_mismatch_steps": 7,
+      "first_action_mismatch_steps": [
+        178,
+        410,
+        458,
+        524,
+        530,
+        619,
+        696
+      ],
+      "loss_class": "NEAR_MIRROR_SMALL_MARGIN",
+      "daily_cash_lead": [
+        {
+          "day": 0,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 1,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 2,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 3,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 4,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 5,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 6,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 7,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 8,
+          "cash_lead": -6.0
+        },
+        {
+          "day": 9,
+          "cash_lead": -6.0
+        },
+        {
+          "day": 10,
+          "cash_lead": -6.0
+        },
+        {
+          "day": 11,
+          "cash_lead": -6.0
+        },
+        {
+          "day": 12,
+          "cash_lead": -6.0
+        },
+        {
+          "day": 13,
+          "cash_lead": -6.0
+        },
+        {
+          "day": 14,
+          "cash_lead": -6.0
+        },
+        {
+          "day": 15,
+          "cash_lead": -6.0
+        },
+        {
+          "day": 16,
+          "cash_lead": -6.0
+        },
+        {
+          "day": 17,
+          "cash_lead": -6.0
+        },
+        {
+          "day": 18,
+          "cash_lead": -35.0
+        },
+        {
+          "day": 19,
+          "cash_lead": -35.0
+        },
+        {
+          "day": 20,
+          "cash_lead": -354.0
+        },
+        {
+          "day": 21,
+          "cash_lead": -354.0
+        },
+        {
+          "day": 22,
+          "cash_lead": -195.0
+        },
+        {
+          "day": 23,
+          "cash_lead": -271.0
+        },
+        {
+          "day": 24,
+          "cash_lead": -271.0
+        },
+        {
+          "day": 25,
+          "cash_lead": -271.0
+        },
+        {
+          "day": 26,
+          "cash_lead": -262.0
+        },
+        {
+          "day": 27,
+          "cash_lead": -262.0
+        },
+        {
+          "day": 28,
+          "cash_lead": -262.0
+        },
+        {
+          "day": 29,
+          "cash_lead": -468.0
+        }
+      ],
+      "final_day": {
+        "day": 29,
+        "own_cash": 92089.0,
+        "opponent_cash": 92557.0,
+        "cash_lead": -468.0,
+        "own_animals": {
+          "SHEEP": 11,
+          "COW": 6
+        },
+        "opponent_animals": {
+          "SHEEP": 11,
+          "COW": 6
+        },
+        "own_crops": {
+          "WHEAT": 9,
+          "CARROT": 12,
+          "TOMATO": 0,
+          "STRAWBERRY": 0,
+          "MELON": 0,
+          "PUMPKIN": 0,
+          "CORN": 0,
+          "SUGAR": 0
+        },
+        "opponent_crops": {
+          "WHEAT": 9,
+          "CARROT": 12,
+          "TOMATO": 0,
+          "STRAWBERRY": 0,
+          "MELON": 0,
+          "PUMPKIN": 0,
+          "CORN": 0,
+          "SUGAR": 0
+        },
+        "own_shed": 95,
+        "opponent_shed": 95
+      },
+      "notes": []
+    },
+    {
+      "episode_id": 109202471,
+      "seed": 267885765,
+      "teams": [
+        "TS",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "opponent_team": "TS",
+      "raw_path": "replay/submissions/56246289/episodes/episode-109202471-replay.json",
+      "raw_sha256": "06c55ca16f82316b88b1948eef6706c8da9bb975805f3db55cf923e33e9ce67a",
+      "module_version": "1.32.7",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "rewards": [
+        108653.0,
+        105220.0
+      ],
+      "final_margin": -3433.0,
+      "action_mismatch_steps": 106,
+      "first_action_mismatch_steps": [
+        1,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        150,
+        151,
+        155,
+        178,
+        299,
+        318,
+        326,
+        330,
+        366,
+        370,
+        384,
+        387,
+        390
+      ],
+      "loss_class": "DIVERGENT_SMALL_MARGIN",
+      "daily_cash_lead": [
+        {
+          "day": 0,
+          "cash_lead": 14.0
+        },
+        {
+          "day": 1,
+          "cash_lead": 14.0
+        },
+        {
+          "day": 2,
+          "cash_lead": -15.0
+        },
+        {
+          "day": 3,
+          "cash_lead": -15.0
+        },
+        {
+          "day": 4,
+          "cash_lead": 14.0
+        },
+        {
+          "day": 5,
+          "cash_lead": 14.0
+        },
+        {
+          "day": 6,
+          "cash_lead": 14.0
+        },
+        {
+          "day": 7,
+          "cash_lead": -425.0
+        },
+        {
+          "day": 8,
+          "cash_lead": 39.0
+        },
+        {
+          "day": 9,
+          "cash_lead": 39.0
+        },
+        {
+          "day": 10,
+          "cash_lead": 39.0
+        },
+        {
+          "day": 11,
+          "cash_lead": 39.0
+        },
+        {
+          "day": 12,
+          "cash_lead": 39.0
+        },
+        {
+          "day": 13,
+          "cash_lead": -1105.0
+        },
+        {
+          "day": 14,
+          "cash_lead": 70.0
+        },
+        {
+          "day": 15,
+          "cash_lead": 70.0
+        },
+        {
+          "day": 16,
+          "cash_lead": -92.0
+        },
+        {
+          "day": 17,
+          "cash_lead": -1026.0
+        },
+        {
+          "day": 18,
+          "cash_lead": -126.0
+        },
+        {
+          "day": 19,
+          "cash_lead": -1537.0
+        },
+        {
+          "day": 20,
+          "cash_lead": -563.0
+        },
+        {
+          "day": 21,
+          "cash_lead": -688.0
+        },
+        {
+          "day": 22,
+          "cash_lead": -1659.0
+        },
+        {
+          "day": 23,
+          "cash_lead": -1675.0
+        },
+        {
+          "day": 24,
+          "cash_lead": -2650.0
+        },
+        {
+          "day": 25,
+          "cash_lead": -2536.0
+        },
+        {
+          "day": 26,
+          "cash_lead": -2690.0
+        },
+        {
+          "day": 27,
+          "cash_lead": -2701.0
+        },
+        {
+          "day": 28,
+          "cash_lead": -2701.0
+        },
+        {
+          "day": 29,
+          "cash_lead": -3021.0
+        }
+      ],
+      "final_day": {
+        "day": 29,
+        "own_cash": 97662.0,
+        "opponent_cash": 100683.0,
+        "cash_lead": -3021.0,
+        "own_animals": {
+          "SHEEP": 11,
+          "COW": 6
+        },
+        "opponent_animals": {
+          "SHEEP": 11,
+          "COW": 6
+        },
+        "own_crops": {
+          "WHEAT": 9,
+          "CARROT": 12,
+          "TOMATO": 0,
+          "STRAWBERRY": 0,
+          "MELON": 0,
+          "PUMPKIN": 0,
+          "CORN": 0,
+          "SUGAR": 0
+        },
+        "opponent_crops": {
+          "WHEAT": 9,
+          "CARROT": 12,
+          "TOMATO": 0,
+          "STRAWBERRY": 0,
+          "MELON": 0,
+          "PUMPKIN": 0,
+          "CORN": 0,
+          "SUGAR": 0
+        },
+        "own_shed": 95,
+        "opponent_shed": 95
+      },
+      "notes": []
+    },
+    {
+      "episode_id": 109204306,
+      "seed": 73157299,
+      "teams": [
+        "ScotLee08",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "opponent_team": "ScotLee08",
+      "raw_path": "replay/submissions/56246289/episodes/episode-109204306-replay.json",
+      "raw_sha256": "730d9a24af75b2bc066aecd9f18287131254f951ed1b095c9b74d767cc5e5515",
+      "module_version": "1.32.7",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "rewards": [
+        79523.0,
+        78794.0
+      ],
+      "final_margin": -729.0,
+      "action_mismatch_steps": 38,
+      "first_action_mismatch_steps": [
+        167,
+        360,
+        384,
+        410,
+        431,
+        469,
+        477,
+        499,
+        503,
+        549,
+        550,
+        553,
+        554,
+        576,
+        582,
+        586,
+        588,
+        589,
+        590,
+        595
+      ],
+      "loss_class": "NEAR_MIRROR_SMALL_MARGIN",
+      "daily_cash_lead": [
+        {
+          "day": 0,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 1,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 2,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 3,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 4,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 5,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 6,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 7,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 8,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 9,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 10,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 11,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 12,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 13,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 14,
+          "cash_lead": 0.0
+        },
+        {
+          "day": 15,
+          "cash_lead": -342.0
+        },
+        {
+          "day": 16,
+          "cash_lead": -202.0
+        },
+        {
+          "day": 17,
+          "cash_lead": -202.0
+        },
+        {
+          "day": 18,
+          "cash_lead": -254.0
+        },
+        {
+          "day": 19,
+          "cash_lead": -254.0
+        },
+        {
+          "day": 20,
+          "cash_lead": -598.0
+        },
+        {
+          "day": 21,
+          "cash_lead": -263.0
+        },
+        {
+          "day": 22,
+          "cash_lead": -263.0
+        },
+        {
+          "day": 23,
+          "cash_lead": -101.0
+        },
+        {
+          "day": 24,
+          "cash_lead": -96.0
+        },
+        {
+          "day": 25,
+          "cash_lead": -146.0
+        },
+        {
+          "day": 26,
+          "cash_lead": -109.0
+        },
+        {
+          "day": 27,
+          "cash_lead": -729.0
+        },
+        {
+          "day": 28,
+          "cash_lead": -729.0
+        },
+        {
+          "day": 29,
+          "cash_lead": -729.0
+        }
+      ],
+      "final_day": {
+        "day": 29,
+        "own_cash": 71839.0,
+        "opponent_cash": 72568.0,
+        "cash_lead": -729.0,
+        "own_animals": {
+          "COW": 8,
+          "SHEEP": 6
+        },
+        "opponent_animals": {
+          "COW": 8,
+          "SHEEP": 6
+        },
+        "own_crops": {
+          "WHEAT": 9,
+          "CARROT": 12,
+          "TOMATO": 0,
+          "STRAWBERRY": 0,
+          "MELON": 0,
+          "PUMPKIN": 0,
+          "CORN": 0,
+          "SUGAR": 0
+        },
+        "opponent_crops": {
+          "WHEAT": 9,
+          "CARROT": 12,
+          "TOMATO": 0,
+          "STRAWBERRY": 0,
+          "MELON": 0,
+          "PUMPKIN": 0,
+          "CORN": 0,
+          "SUGAR": 0
+        },
+        "own_shed": 94,
+        "opponent_shed": 94
+      },
+      "notes": []
+    },
+    {
+      "episode_id": 109205382,
+      "seed": 334952512,
+      "teams": [
+        "c0nrad",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "opponent_team": "c0nrad",
+      "raw_path": "replay/submissions/56246289/episodes/episode-109205382-replay.json",
+      "raw_sha256": "4771e59f06da098bf9d9b2ec802b76b9d85d79f9aa81861915fd2a128e813cbd",
+      "module_version": "1.32.7",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "rewards": [
+        119496.0,
+        113152.0
+      ],
+      "final_margin": -6344.0,
+      "action_mismatch_steps": 719,
+      "first_action_mismatch_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "loss_class": "DIVERGENT_LATE_ECONOMY_GAP",
+      "daily_cash_lead": [
+        {
+          "day": 0,
+          "cash_lead": 2811.0
+        },
+        {
+          "day": 1,
+          "cash_lead": 2.0
+        },
+        {
+          "day": 2,
+          "cash_lead": 57.0
+        },
+        {
+          "day": 3,
+          "cash_lead": 171.0
+        },
+        {
+          "day": 4,
+          "cash_lead": 256.0
+        },
+        {
+          "day": 5,
+          "cash_lead": 662.0
+        },
+        {
+          "day": 6,
+          "cash_lead": 762.0
+        },
+        {
+          "day": 7,
+          "cash_lead": 791.0
+        },
+        {
+          "day": 8,
+          "cash_lead": -70.0
+        },
+        {
+          "day": 9,
+          "cash_lead": -740.0
+        },
+        {
+          "day": 10,
+          "cash_lead": 1398.0
+        },
+        {
+          "day": 11,
+          "cash_lead": 10441.0
+        },
+        {
+          "day": 12,
+          "cash_lead": 6276.0
+        },
+        {
+          "day": 13,
+          "cash_lead": 7704.0
+        },
+        {
+          "day": 14,
+          "cash_lead": 7951.0
+        },
+        {
+          "day": 15,
+          "cash_lead": 9297.0
+        },
+        {
+          "day": 16,
+          "cash_lead": 11280.0
+        },
+        {
+          "day": 17,
+          "cash_lead": 14867.0
+        },
+        {
+          "day": 18,
+          "cash_lead": 15417.0
+        },
+        {
+          "day": 19,
+          "cash_lead": 13382.0
+        },
+        {
+          "day": 20,
+          "cash_lead": 5002.0
+        },
+        {
+          "day": 21,
+          "cash_lead": -408.0
+        },
+        {
+          "day": 22,
+          "cash_lead": 400.0
+        },
+        {
+          "day": 23,
+          "cash_lead": -3279.0
+        },
+        {
+          "day": 24,
+          "cash_lead": -5212.0
+        },
+        {
+          "day": 25,
+          "cash_lead": -7588.0
+        },
+        {
+          "day": 26,
+          "cash_lead": -6909.0
+        },
+        {
+          "day": 27,
+          "cash_lead": -8062.0
+        },
+        {
+          "day": 28,
+          "cash_lead": -9243.0
+        },
+        {
+          "day": 29,
+          "cash_lead": -5548.0
+        }
+      ],
+      "final_day": {
+        "day": 29,
+        "own_cash": 105039.0,
+        "opponent_cash": 110587.0,
+        "cash_lead": -5548.0,
+        "own_animals": {
+          "COW": 8,
+          "SHEEP": 4
+        },
+        "opponent_animals": {
+          "SHEEP": 5,
+          "COW": 2
+        },
+        "own_crops": {
+          "WHEAT": 9,
+          "CARROT": 12,
+          "TOMATO": 0,
+          "STRAWBERRY": 0,
+          "MELON": 0,
+          "PUMPKIN": 0,
+          "CORN": 0,
+          "SUGAR": 0
+        },
+        "opponent_crops": {
+          "WHEAT": 13,
+          "CARROT": 8,
+          "TOMATO": 2,
+          "STRAWBERRY": 3,
+          "MELON": 1,
+          "PUMPKIN": 0,
+          "CORN": 0,
+          "SUGAR": 0
+        },
+        "own_shed": 96,
+        "opponent_shed": 78
+      },
+      "notes": []
+    }
+  ]
+}
