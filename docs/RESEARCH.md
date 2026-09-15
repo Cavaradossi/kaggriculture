@@ -15,6 +15,28 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
+2026-09-15 Thomas Tschinkel 当前公开回放诊断（分支
+`exp/win/tschinkel-live-lineage-probe`）：榜单页 `captured_at`
+**2026-09-15T08:00:33.745356+00:00** 观测到 `Thomas Tschinkel`
+teamId `16719123` 在 page rank 45、score **2895.8**；这是动态外部观察，
+不是收敛或机制证明。随后记录其当前两条提交与 6 局公开 raw replay
+（catalog `captured_at` **2026-09-15T08:02:55.801193+00:00**，
+episodes `109205566/109208220/109211714/109212761/109213819/109214376`）。
+对我方 frozen `56079695` fixture 以及 Thomas 公开 74.5 / 93.8 / 95.5
+三版源码，在这些 recorded states 下逐步调用并比较 action：四组均为
+6/6 行 `match_rate=0.0`，step `226/360/433` 三个旧路由切换观察点匹配数
+均为 0。结论只到这里：当前 Thomas 私有包不再是这些旧公开包的同一动作轨迹；
+不能据此否定共享思想或重建其源码。
+
+同一批 6 局画像（5W/0D/1L，margin mean **+3849.3**，min **-6219**，
+max **+9363**）显示一个可测但未消融的机制线索：6/6 在 step 2 前完成
+早期 WHEAT 买卖融资、5 次雇工、`2 COW + 2 SHEEP` 开局，6/6 于 step
+151 和 266 解锁第 2/3 象限，1/6 于 step 434 解锁第 4 象限；峰值组合覆盖
+WHEAT/CARROT/STRAWBERRY/MELON 与 COW/SHEEP/GOOSE。机制登记为
+`UNVERIFIED_REPLAY_OBSERVATION` 或 `SPECULATIVE`，不是上传授权。证据见
+`src/agent/experiments/results/tschinkel_live_lineage_probe/{decision.json,current_tschinkel_replay_profile.json,current_*_probe.json}`；
+新增工具 `tools/tschinkel_lineage_probe.py` 与 `tools/reference_replay_profile.py`。
+
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
 索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为
 `tape-shoprouter-first2shops144-plan648-13` 家族的 `repair` 后继，notebook SHA-256
