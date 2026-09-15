@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "kind": "raw_replay_open_loop_probe",
+  "captured_at": "2026-09-15T07:41:17.000469+00:00",
+  "source": "python tools/raw_replay_probe.py --agent <agent> --team-name <team> --out <out> <raw replay files>",
+  "agent_path": ".research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v43-recovering-lost-harvests\\capture-5tkoxbda\\main.py",
+  "team_name": "OnlyFarms",
+  "interpretation": "Open-loop replay pressure only. Results diagnose reproducibility and cash divergence against recorded opponent actions; they are not a paired win-rate claim.",
+  "rows": [
+    {
+      "episode_id": 109202471,
+      "seed": 267885765,
+      "teams": [
+        "TS",
+        "OnlyFarms"
+      ],
+      "raw_path": "replay/submissions/56246289/episodes/episode-109202471-replay.json",
+      "raw_sha256": "06c55ca16f82316b88b1948eef6706c8da9bb975805f3db55cf923e33e9ce67a",
+      "our_seat": 1,
+      "opponent_seat": 0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "replayed_rewards": [
+        76849.0,
+        149164.0
+      ],
+      "original_rewards": [
+        108653.0,
+        105220.0
+      ],
+      "replayed_margin": 72315.0,
+      "original_margin": -3433.0,
+      "margin_delta": 75748.0
+    },
+    {
+      "episode_id": 109204306,
+      "seed": 73157299,
+      "teams": [
+        "ScotLee08",
+        "OnlyFarms"
+      ],
+      "raw_path": "replay/submissions/56246289/episodes/episode-109204306-replay.json",
+      "raw_sha256": "730d9a24af75b2bc066aecd9f18287131254f951ed1b095c9b74d767cc5e5515",
+      "our_seat": 1,
+      "opponent_seat": 0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "replayed_rewards": [
+        55803.0,
+        152502.0
+      ],
+      "original_rewards": [
+        79523.0,
+        78794.0
+      ],
+      "replayed_margin": 96699.0,
+      "original_margin": -729.0,
+      "margin_delta": 97428.0
+    },
+    {
+      "episode_id": 109205382,
+      "seed": 334952512,
+      "teams": [
+        "c0nrad",
+        "OnlyFarms"
+      ],
+      "raw_path": "replay/submissions/56246289/episodes/episode-109205382-replay.json",
+      "raw_sha256": "4771e59f06da098bf9d9b2ec802b76b9d85d79f9aa81861915fd2a128e813cbd",
+      "our_seat": 1,
+      "opponent_seat": 0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "replayed_rewards": [
+        29593.0,
+        166252.0
+      ],
+      "original_rewards": [
+        119496.0,
+        113152.0
+      ],
+      "replayed_margin": 136659.0,
+      "original_margin": -6344.0,
+      "margin_delta": 143003.0
+    }
+  ]
+}

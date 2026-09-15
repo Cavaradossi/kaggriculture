@@ -1,0 +1,84 @@
+{
+  "card_id": "CARD-V43-LATE-ECONOMY-PROBE",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED_INCONCLUSIVE_OPEN_LOOP_NOT_REPRODUCIBLE",
+  "branch": "exp/win/v43-late-economy-probe",
+  "problem_refs": [
+    "POLICY-01",
+    "EVAL-01"
+  ],
+  "submission_capable": true,
+  "distance_to_upload": "far",
+  "hypothesis": "The most useful current V43 replay signal is not the publicScore, which is still dynamic, but the non-mirror c0nrad loss: V43 can hold an early/mid cash lead and still lose to a late economy or asset-structure gap. A small state-function adjustment to late warehouse, feed, fertilizer, grain reserve, or terminal sale handling may improve this failure mode without replacing the V43 opening sequence.",
+  "observations": [
+    {
+      "source": "V43 follow-up episode listing and selected raw replay diagnosis from the prior public refresh card",
+      "time_scope": "2026-09-15T07:28:25Z listing and 2026-09-15T07:35:01Z derived diagnosis",
+      "facts": [
+        "V43 56246289 remained in a dynamic public window; no convergence conclusion is allowed.",
+        "Five selected V43 public losses split into three near-mirror small-margin losses, one divergent small-margin loss, and one divergent late economy gap.",
+        "Episode 109205382 against c0nrad is the primary non-mirror clue: V43 led earlier and lost late by 6344."
+      ]
+    }
+  ],
+  "candidate_scope": {
+    "base_agent": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v43-recovering-lost-harvests/capture-5tkoxbda/main.py",
+    "base_agent_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+    "allowed_modules": [
+      "_R51_WAREHOUSE",
+      "_r85_feed",
+      "_r85_fertilizer",
+      "_r88_feed_bonus_cost",
+      "_r95_reserve",
+      "_r97_supply",
+      "_r148_atomic"
+    ],
+    "forbidden": [
+      "do not replace the V43 opening sequence",
+      "do not change root main.py or actions.json",
+      "do not upload from open-loop replay evidence",
+      "do not read validation or holdout seeds before the train gate passes"
+    ]
+  },
+  "splits": {
+    "diagnostic_replays": [
+      109202471,
+      109204306,
+      109205382
+    ],
+    "train": {
+      "lo": 5300,
+      "hi": 5315,
+      "seats": "both",
+      "purpose": "cheap V43 variant screen against source-locked V42 and one non-family public anchor"
+    },
+    "validation": {
+      "lo": 5316,
+      "hi": 5331,
+      "sealed_until_train_pass": true
+    }
+  },
+  "metrics": {
+    "diagnostic": [
+      "open-loop replay status",
+      "margin reproduction delta",
+      "late cash-lead trajectory"
+    ],
+    "train_gate": "zero crashes and seed-cluster paired score above V43 base against the same opponents; descriptive only until validation",
+    "validation_gate": "Wilson lower bound above 0.5 against V43 base and no regression against V42 high anchor"
+  },
+  "stop_conditions": [
+    "open-loop probe cannot reproduce the c0nrad pressure without invalid states",
+    "static read finds no state-function hook that can be ablated without replacing the action sequence",
+    "train gate fails",
+    "validation gate fails",
+    "release gate passes or fails after a candidate qualifies"
+  ],
+  "deliverables": [
+    "raw replay open-loop probe JSON",
+    "static mechanism note with observation-assumption-solution-conclusion",
+    "candidate diff if a simple state-function hook is found",
+    "train and validation result JSON only if gates are reached",
+    "decision JSON"
+  ]
+}
