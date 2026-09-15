@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-09-15 CARD-OSS-ANCHOR-TRIAGE
+
+- 假设：新开源代码入库时，三锚（高 / 中 / 弱）定位比单对手 H2H 更抗非传递性，又比完整循环赛便宜；但它只能筛出值得继续测的候选，不能授权上传或最终排序。
+- 实现：`exp/win/oss-anchor-triage`；`tools/oss_anchor_triage.py` 强制 Kaggle 检索带 `--search kaggriculture`，候选源码 SHA-256 guard，重复源码拒绝，恰好三锚角色，双座位 seed-cluster 摘要，`SATURATED_NO_RESOLUTION` 标记和 Bradley-Terry-ready 输出。
+- 结果：本卡只交付基础设施，未拉取新开源代码、未跑 outcome-bearing 对局、未占 Wilson seed、未改根 `main.py` / `actions.json` / latest-two。聚焦契约测试 `18 passed`，JSON 解析和 `git diff --check` 通过。
+- 决策：`DECIDED_ACCEPT_FOUNDATION`。`STOP_AND_REPORT`，没有 `PLAN_READY`。下一次实际入库/定位必须从最新 `origin/main` 新开卡，写明候选、三锚、未用 seed 和停止门。证据 `src/agent/experiments/results/oss_anchor_triage/decision.json`。
+
 ## 2026-09-12 CARD-0909-LOSS-MECHANISMS
 
 - 假设：0909 可恢复失败集中在少数命名公开状态机制，分层计数足以写出 ≤8 条 option 草稿。不搜盘、不占新 Wilson 种子。

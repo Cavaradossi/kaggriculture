@@ -15,6 +15,17 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
+2026-09-15：`CARD-OSS-ANCHOR-TRIAGE` 已收为 `DECIDED_ACCEPT_FOUNDATION`
+（不可上传）。本卡把新开源代码入库后的便宜定位流程落成工具：
+检索命令必须带 `--search kaggriculture`，先按源码哈希和身份探针去重，再用
+高 / 中 / 弱三锚双座位小样本定位。该卡承认非传递性：三锚定位只判断候选是否值得
+进入完整天梯或闭环生产候选门，不给最终线上排序、不授权上传。若候选对三锚均无负局
+或同族面板饱和，标 `SATURATED_NO_RESOLUTION`，保留原始摘要但不输出 accept/promotion。
+证据见 `src/agent/experiments/results/oss_anchor_triage/decision.json`；
+`tools/oss_anchor_triage.py` 与 T0 契约测试已交付。当前不改变根 `main.py`、`actions.json`
+或线上 latest-two；不消耗 Wilson seed；没有 `PLAN_READY`，下一次 outcome-bearing
+开源代码定位必须另起新卡并写明候选、三锚和未用 seed。
+
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
 索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为
 `tape-shoprouter-first2shops144-plan648-13` 家族的 `repair` 后继，notebook SHA-256
@@ -110,6 +121,7 @@ latest-two 夹具审计随后确认：Two Coins 与 Herd-Safe 2700 的 `main.py`
 | `CARD-OSS-LINEAGE-ARENA` | `DIAGNOSTIC` | `DECIDED_ACCEPT_DIAGNOSTIC`（证据在 `exp/win/oss-lineage-arena`，未合入本分支基线） |
 | `CARD-OFFLINE-TAPE-FACTORY` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
 | `CARD-0909-LOSS-MECHANISMS` | `DIAGNOSTIC` | `DECIDED_ACCEPT_DIAGNOSTIC` |
+| `CARD-OSS-ANCHOR-TRIAGE` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
 
 `STOP_AND_REPORT`（行为线）：买 32 / 留 5 相对买 30 未能在 Tschinkel + shop-router-0909 上过门。
 对照仍为源码买 30。不得把买 32 / 留 5 写入生产。开局买麦邻域关闭。
@@ -135,6 +147,31 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 历史 `STRICTLY_BETTER` 仍按当时口径阅读。全量配对 `STRICTLY_BETTER` 用来**选最终包**；增量施工的门是「在针对的情境里改善，且不破坏其它已过的情境」。对已收敛磁带做边缘扰动不是加模块。开放环拼接动作序列（任意切点接上下游磁带）不是状态函数式模块组合。饱和考官（Tschinkel 12/12、同族 2700）没有分辨率，不能单独迭代。
 
 ## 4. 当前研究卡片
+
+### CARD-OSS-ANCHOR-TRIAGE
+
+- **class**：`FOUNDATION`；**submission_capable**：`no`；**distance_to_upload**：`none`；
+  **状态**：`DECIDED_ACCEPT_FOUNDATION`。
+- **Problem**：`EVAL-01`。
+- **Observation**：标准考官面板已在 v4 / v5 / V41 层饱和；只打一个强锚又会被非传递性
+  和同族局部优势误导。
+- **Assumption**：高 / 中 / 弱三锚比单对手更能定位新开源代码所处区间，同时仍足够便宜，
+  可作为完整天梯或闭环生产候选门之前的 intake filter。
+- **Solution**：`tools/oss_anchor_triage.py` 强制 `kaggle kernels list --competition kaggriculture
+  --search kaggriculture` 检索口径、候选源码 SHA-256 guard、重复源码拒绝、恰好三锚角色、
+  双座位 seed-cluster 摘要、`SATURATED_NO_RESOLUTION` 标记和 Bradley-Terry-ready 记录。
+- **Conclusion boundary**：该卡只修仪器与流程，未跑新开源 outcome-bearing 实验，未分配
+  Wilson seed，不上传，不改 production。未来某个候选若通过定位，只能进入完整天梯或
+  另起 `PRODUCTION_CANDIDATE`；三锚定位本身不是最终裁判。
+- **预算**：未来运行时 `workers` 表示 candidate-anchor pair 并发，上限为 pair 数；
+  Windows 默认 1，内存观察稳定后再到 2。每个未来 outcome-bearing run 必须另行预注册
+  未用 seed。
+- **证据 / 交付**：`src/agent/experiments/prereg/oss_anchor_triage.json`、
+  `src/agent/experiments/results/oss_anchor_triage/decision.json`、
+  `tools/oss_anchor_triage.py`、`tests/t0_contract/test_oss_anchor_triage.py`。
+- **下一步**：`STOP_AND_REPORT`，没有 `PLAN_READY`。下一次实际入库/定位需从最新
+  `origin/main` 新开卡，使用当前 Kaggle `--search kaggriculture` 结果、完整 provenance、
+  去重后的候选和预注册未用 seed。
 
 ### CARD-OSS-V39-MODULE-COMPOSITION
 
