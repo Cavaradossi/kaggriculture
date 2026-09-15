@@ -1,0 +1,110 @@
+{
+  "card_id": "CARD-OSS-MECHANISM-INVENTORY-AND-ANCHOR-TRIAGE",
+  "class": "FOUNDATION",
+  "status": "DECIDED_ACCEPT_FOUNDATION",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "problem_ids": [
+    "EVAL-01",
+    "POLICY-01"
+  ],
+  "registered_at": "2026-09-15T03:40:00+00:00",
+  "hypothesis": "A mechanism ledger that separates lineage nodes from mechanism rows can turn public-code improvements into a falsifiable stitch queue, and the current public-code refresh can be cheaply positioned with the three-anchor triage tool.",
+  "observation_assumption_solution": {
+    "observation": "The round robin gives local strength, but it does not explain which state-function mechanisms might be worth stitching. Public code also changes quickly, as the 2026-09-15 search found V43 and other new notebooks.",
+    "assumption": "Versioned public-code diffs provide high-prior mechanism candidates only when clone edges, author claims, static diffs, and our measurements are kept separate.",
+    "solution": "Create replay_catalog/references/oss-mechanism-inventory.json with provenance, DAG nodes, mechanism rows, falsifiable tests, composability, ablatability, and measured status; then pull current --search kaggriculture sources, deduplicate, and run source-locked candidates against high/middle/weak anchors.",
+    "conclusion_boundary": "This card may produce an inventory and local placement buckets. It cannot upload, rotate slots, change production, or claim online ranking."
+  },
+  "inventory_deliverables": [
+    "replay_catalog/references/oss-mechanism-inventory.json",
+    "tools/oss_mechanism_inventory.py",
+    "tests/t0_contract/test_oss_mechanism_inventory.py",
+    "docs/OPEN_SOURCE_COMPARISON.md",
+    "docs/BLUEPRINT.md"
+  ],
+  "source_refresh": {
+    "kernel_list": "replay_catalog/references/oss-kernel-list-2026-09-15-search.json",
+    "captures": "replay_catalog/references/oss-captures-2026-09-15-search.json",
+    "required_search_filter": "--search kaggriculture",
+    "notebook_execution": false
+  },
+  "triage": {
+    "tool": "tools/oss_anchor_triage.py",
+    "seeds": [
+      5208,
+      5209,
+      5210,
+      5211
+    ],
+    "seats": "both",
+    "workers": 2,
+    "anchors": {
+      "high": {
+        "name": "ahmed_v42",
+        "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
+        "sha256": "ffeb182b4dfcba9f8be87b45549a3259e6497898d37925dcfab061cb97aa81ae"
+      },
+      "middle": {
+        "name": "lynn_farming_v4",
+        "path": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py",
+        "sha256": "82d87084a84d4249f93a663dbc706104177cefbec5c82b712958c5ce1623f3e8"
+      },
+      "weak": {
+        "name": "shop0913",
+        "path": ".research/open_source/extracted_agents/shop0913/main.py",
+        "sha256": "77cf67723a753be957cf70fdb8abbce7ef5c020299e8acd16ed8d2dc8b929dfa"
+      }
+    },
+    "candidates": {
+      "guru_dynamic": {
+        "source": "guruprasaathas111/kaggriculture-fully-dynamic-autonomous-agent",
+        "path": ".research/open_source/extracted_agents/guruprasaathas111__kaggriculture-fully-dynamic-autonomous-agent/capture-2sx7ekgj/main.py",
+        "sha256": "ec4f7128b564d5ca3a9ca316848ed0c2a98d7b2f8f176ab30287f13695755d2b"
+      },
+      "alperen_adaptive": {
+        "source": "alperen5252525/adaptive-route-portfolio-kaggriculture",
+        "path": ".research/open_source/extracted_agents/alperen5252525__adaptive-route-portfolio-kaggriculture/capture-dh_nvlbr/main.py",
+        "sha256": "d503b40c3fba5ecc7df7215ccd692e9f4ebcd997179353a5b5799ef04b4d31f3"
+      },
+      "alperen_harvestforge": {
+        "source": "alperen5252525/harvestforge-x-high-throughput-farming",
+        "path": ".research/open_source/extracted_agents/alperen5252525__harvestforge-x-high-throughput-farming/capture-m01vsviv/main.py",
+        "sha256": "554c71b45046a2ce26e41914d7e88cfd920c9b8d3f4b22a5a6370525aa51f823"
+      }
+    },
+    "excluded_before_triage": [
+      "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests: no_agent_extracted",
+      "rohitt94/kaggriculture-route-replay-agent: same seed-0 PASS digest as guru_dynamic in this refresh"
+    ],
+    "outputs": {
+      "jsonl": "src/agent/experiments/results/oss_mechanism_inventory_and_anchor_triage/anchor_triage.jsonl",
+      "summary": "src/agent/experiments/results/oss_mechanism_inventory_and_anchor_triage/anchor_triage_summary.json"
+    }
+  },
+  "metrics": [
+    "inventory schema validation",
+    "mechanism_diff output for version edges",
+    "stitch_queue excludes unmeasured or non-composable mechanisms",
+    "candidate-anchor DONE/crash count",
+    "seed-clustered W/D/L and placement buckets"
+  ],
+  "gates": {
+    "accept_foundation": "inventory validates, focused tests pass, and triage either completes or records a tool/environment failure separately from candidate strength",
+    "no_upload": "this card cannot upload even if a candidate places above the high anchor"
+  },
+  "forbidden": [
+    "Kaggle upload",
+    "restore",
+    "production main.py changes",
+    "using author claims as measured evidence",
+    "claiming triage placement as final online ranking",
+    "opening validation or holdout blocks"
+  ],
+  "decision": {
+    "decided_at": "2026-09-15T03:55:00+00:00",
+    "status": "DECIDED_ACCEPT_FOUNDATION",
+    "evidence": "src/agent/experiments/results/oss_mechanism_inventory_and_anchor_triage/decision.json",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
+}

@@ -15,6 +15,24 @@ This smoke test does not measure strategy quality or create a replay research po
 
 ## 1. 当前状态
 
+2026-09-15：`CARD-OSS-MECHANISM-INVENTORY-AND-ANCHOR-TRIAGE` 已收为
+`DECIDED_ACCEPT_FOUNDATION`，`STOP_AND_REPORT`，没有 `PLAN_READY`。新增结构化机制账本
+`replay_catalog/references/oss-mechanism-inventory.json`，owner 见
+`OPEN_SOURCE_COMPARISON.md` / `BLUEPRINT.md`：账本把 OSS 血缘节点与机制行分开，
+保留 `DERIVED_FROM` / `FORK_OF` / `CLONE_OF` / `BORROWS_MECHANISM` 边型、作者层名、
+可证伪测试、`composable`、`ablatable` 和 `measured` 状态；未测作者说法保持
+`UNVERIFIED_CLAIM` 或 `STATIC_CONFIRMED`，不当作缝合证据。
+
+同卡按规定用 `--search kaggriculture` 刷新当前公开代码（列表 `captured_at`
+**2026-09-15T03:37:03.623175+00:00**；pull/probe 索引 **2026-09-15T03:38:24.185067+00:00**）。
+`ahmedberatozer/kaggriculture-v43-recovering-lost-harvests` 当前未提取出独立 `main.py`，
+因此不进入三锚、也不作强弱结论。可执行去重后，三锚定位 seeds `5208–5211`、双座位、
+72 局、0 crash：`guru_dynamic` 位于 `ahmed_v42` 与 `lynn_farming_v4` 之间
+（对 high 0W/0D/4L seed clusters，对 middle 2W/1D/1L，对 weak 3W/0D/1L）；
+`alperen_adaptive` 约等于 weak `shop0913`；`alperen_harvestforge` 低于 weak。
+该结果只决定后续是否值得开更大天梯/机制分类卡，不授权上传、轮换或 production 改动。
+证据 `src/agent/experiments/results/oss_mechanism_inventory_and_anchor_triage/decision.json`。
+
 2026-09-15：`CARD-OSS-ANCHOR-TRIAGE` 已收为 `DECIDED_ACCEPT_FOUNDATION`
 （不可上传）。本卡把新开源代码入库后的便宜定位流程落成工具：
 检索命令必须带 `--search kaggriculture`，先按源码哈希和身份探针去重，再用
@@ -122,6 +140,7 @@ latest-two 夹具审计随后确认：Two Coins 与 Herd-Safe 2700 的 `main.py`
 | `CARD-OFFLINE-TAPE-FACTORY` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
 | `CARD-0909-LOSS-MECHANISMS` | `DIAGNOSTIC` | `DECIDED_ACCEPT_DIAGNOSTIC` |
 | `CARD-OSS-ANCHOR-TRIAGE` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
+| `CARD-OSS-MECHANISM-INVENTORY-AND-ANCHOR-TRIAGE` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
 
 `STOP_AND_REPORT`（行为线）：买 32 / 留 5 相对买 30 未能在 Tschinkel + shop-router-0909 上过门。
 对照仍为源码买 30。不得把买 32 / 留 5 写入生产。开局买麦邻域关闭。
@@ -147,6 +166,29 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 历史 `STRICTLY_BETTER` 仍按当时口径阅读。全量配对 `STRICTLY_BETTER` 用来**选最终包**；增量施工的门是「在针对的情境里改善，且不破坏其它已过的情境」。对已收敛磁带做边缘扰动不是加模块。开放环拼接动作序列（任意切点接上下游磁带）不是状态函数式模块组合。饱和考官（Tschinkel 12/12、同族 2700）没有分辨率，不能单独迭代。
 
 ## 4. 当前研究卡片
+
+### CARD-OSS-MECHANISM-INVENTORY-AND-ANCHOR-TRIAGE
+
+- **class**：`FOUNDATION`；**submission_capable**：`no`；**distance_to_upload**：`none`；
+  **状态**：`DECIDED_ACCEPT_FOUNDATION`。
+- **Problem**：`EVAL-01`、`POLICY-01`。
+- **Observation**：天梯只给横向强弱；缝合需要知道版本链新增了哪些状态函数机制，
+  以及哪些只是 clone、动作序列或作者自述。
+- **Assumption**：把 OSS 方案拆成 lineage DAG 节点和机制行，并为每个 inferred
+  assumption 绑定可证伪测试，可以把“看起来合理”的故事压成可验证候选队列。
+- **Solution**：新增 `oss-mechanism-inventory.json` 与 `tools/oss_mechanism_inventory.py`；
+  `mechanism_diff(ahmed_v39, ahmed_v41)` 可列出 `_R124/_R127/_R128` 等新增机制；
+  `stitch_queue` 只允许 `state_function`、`ablatable`、有测试且达到最低证据层的行。
+- **Refresh / triage**：`oss-kernel-list-2026-09-15-search.json` 与
+  `oss-captures-2026-09-15-search.json` 记录了当前 `--search kaggriculture` 刷新。
+  v43 未提取 agent；`guru_dynamic` 三锚定位在 high/middle 之间；两个 alperen
+  候选不进入下一层。
+- **Conclusion boundary**：本卡不上传、不改 `main.py` / `actions.json` / latest-two。
+  `guru_dynamic` 只获得“值得另开更大天梯或机制分类卡”的资格；v43 只获得“需要 extractor/static review”
+  的待办，不得据标题或作者声称评强弱。
+- **证据**：`src/agent/experiments/results/oss_mechanism_inventory_and_anchor_triage/decision.json`。
+- **下一步**：`STOP_AND_REPORT`，没有 `PLAN_READY`。后续若要提分，应另起新卡：
+  要么对高先验 `state_function` 做探针/消融，要么对 `guru_dynamic` 做更大天梯与机制分类。
 
 ### CARD-OSS-ANCHOR-TRIAGE
 

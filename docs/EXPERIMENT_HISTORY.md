@@ -1,5 +1,12 @@
 # Kaggriculture Experiment History
 
+## 2026-09-15 CARD-OSS-MECHANISM-INVENTORY-AND-ANCHOR-TRIAGE
+
+- 假设：把开源方案拆成 lineage DAG 节点和机制行，比单一强弱表更适合管理后续缝合；当前公开代码刷新可用三锚 intake 低成本定位。
+- 实现：`exp/win/oss-mechanism-inventory`；选择性带入 `tools/oss_anchor_triage.py`；新增 `replay_catalog/references/oss-mechanism-inventory.json`、`tools/oss_mechanism_inventory.py`、T0 契约测试、`OPEN_SOURCE_COMPARISON.md` / `BLUEPRINT.md` owner 说明。机制账本要求 provenance、边型、作者层名、可证伪测试、`composable`、`ablatable`、`measured`。
+- 结果：Kaggle list 使用 `--search kaggriculture`，`captured_at` **2026-09-15T03:37:03.623175+00:00**；8 个来源 pull/probe 索引 **2026-09-15T03:38:24.185067+00:00**。v43 未提取 `main.py`，未进三锚。三锚 seeds `5208–5211`、72 局、0 crash：`guru_dynamic` 在 high `ahmed_v42` 与 middle `lynn_farming_v4` 之间；`alperen_adaptive` 约等于 weak `shop0913`；`alperen_harvestforge` 低于 weak。
+- 决策：`DECIDED_ACCEPT_FOUNDATION`。不上传、不轮换、不改 production。`guru_dynamic` 只可作为后续更大天梯/机制分类候选；v43 需另做 extractor/static review。证据 `src/agent/experiments/results/oss_mechanism_inventory_and_anchor_triage/decision.json`。
+
 ## 2026-09-15 CARD-OSS-ANCHOR-TRIAGE
 
 - 假设：新开源代码入库时，三锚（高 / 中 / 弱）定位比单对手 H2H 更抗非传递性，又比完整循环赛便宜；但它只能筛出值得继续测的候选，不能授权上传或最终排序。
