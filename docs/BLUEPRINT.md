@@ -33,6 +33,24 @@ DAG or an automated replay causal review. CLI list rows lack reliable kernel
 version IDs: retain lastRunTime and downloaded hashes, leave version_id null.
 No downloaded notebook is executed or automatically unpacked into production.
 
+## OSS mechanism inventory
+
+`replay_catalog/references/oss-mechanism-inventory.json` owns the structured
+public-code mechanism ledger. It records external OSS lineage as a DAG of
+source nodes plus mechanism rows keyed by the authors' own layer names where
+available. Each committed revision must carry `captured_at`, `source`, and
+`kind`; static author claims, inferred assumptions, probes, ablations, and
+closed-loop measurements stay in separate fields.
+
+`docs/OPEN_SOURCE_COMPARISON.md` is the human-readable owner for interpretation
+and caveats. `tools/oss_mechanism_inventory.py` is the validation/query tool.
+The ledger updates when a new public source is captured, a source hash changes,
+a family edge is reclassified, or a mechanism advances along the static →
+probe → ablation → closed-loop evidence ladder. It retires when public-code
+mechanism mining stops or moves to a different catalog owner registered here.
+Rows with `composable=action_sequence` are lineage evidence only and must not
+enter stitch experiments.
+
 ## Production ownership
 
 The root `main.py` is the production shop-router-0909 policy after

@@ -1,0 +1,69 @@
+{
+  "card_id": "CARD-OSS-MECHANISM-INVENTORY-AND-ANCHOR-TRIAGE",
+  "class": "FOUNDATION",
+  "status": "DECIDED_ACCEPT_FOUNDATION",
+  "decided_at": "2026-09-15T03:55:00+00:00",
+  "summary": "Built the evidence-layered OSS mechanism ledger and ran a small three-anchor intake screen on the current --search kaggriculture refresh.",
+  "inventory": {
+    "path": "replay_catalog/references/oss-mechanism-inventory.json",
+    "tool": "tools/oss_mechanism_inventory.py",
+    "tests": "tests/t0_contract/test_oss_mechanism_inventory.py",
+    "result": "schema validates; mechanism_diff(ahmed_v39, ahmed_v41) reports _R124/_R127/_R128 as added mechanisms; stitch_queue excludes unmeasured or non-composable rows"
+  },
+  "source_refresh": {
+    "kernel_list": "replay_catalog/references/oss-kernel-list-2026-09-15-search.json",
+    "captures": "replay_catalog/references/oss-captures-2026-09-15-search.json",
+    "captured_at": "2026-09-15T03:38:24.185067+00:00",
+    "notebook_execution": false,
+    "v43_status": "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests was pulled but no standalone main.py agent was extracted, so it was not triaged"
+  },
+  "anchor_triage": {
+    "summary": "src/agent/experiments/results/oss_mechanism_inventory_and_anchor_triage/anchor_triage_summary.json",
+    "jsonl": "src/agent/experiments/results/oss_mechanism_inventory_and_anchor_triage/anchor_triage.jsonl",
+    "seeds": [
+      5208,
+      5209,
+      5210,
+      5211
+    ],
+    "games": 72,
+    "crashes": 0,
+    "workers": {
+      "requested": 2,
+      "effective": 2
+    },
+    "placements": {
+      "guru_dynamic": {
+        "placement": "BETWEEN_HIGH_AND_MIDDLE_ANCHORS",
+        "high_anchor": "BELOW ahmed_v42, 0W/0D/4L seed clusters, mean margin -2016.8",
+        "middle_anchor": "ABOVE lynn_farming_v4, 2W/1D/1L seed clusters, paired_score 0.625",
+        "weak_anchor": "ABOVE shop0913, 3W/0D/1L seed clusters, paired_score 0.75"
+      },
+      "alperen_adaptive": {
+        "placement": "AROUND_WEAK_ANCHOR",
+        "high_anchor": "BELOW ahmed_v42, 0W/0D/4L seed clusters",
+        "middle_anchor": "BELOW lynn_farming_v4, 1W/0D/3L seed clusters",
+        "weak_anchor": "TIED shop0913, 0W/4D/0L seed clusters"
+      },
+      "alperen_harvestforge": {
+        "placement": "BELOW_WEAK_ANCHOR",
+        "all_anchors": "0W/0D/4L seed clusters against each anchor"
+      }
+    }
+  },
+  "decision": [
+    "The mechanism inventory is accepted as foundation infrastructure.",
+    "guru_dynamic is the only refreshed executable candidate that deserves a later larger ladder or mechanism-classification card, but this triage does not beat high anchor ahmed_v42 and does not authorize upload.",
+    "v43 requires extractor/static review before it can be compared; no strength claim is made for it.",
+    "alperen_adaptive and alperen_harvestforge do not advance from this triage."
+  ],
+  "forbidden_followups": [
+    "No Kaggle upload",
+    "No restore",
+    "No production main.py/actions.json change",
+    "No final online ranking claim from this small triage",
+    "No stitching from rows that are not state_function, ablatable, and measured"
+  ],
+  "next_card": "STOP_AND_REPORT_NO_PLAN_READY",
+  "next_card_reason": "The next valuable work is a separate mechanism-classification or ablation card for the highest-prior state-function rows, or a larger ladder for guru_dynamic. This branch must not start a second outcome-bearing card."
+}
