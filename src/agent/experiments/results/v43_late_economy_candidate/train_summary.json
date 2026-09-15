@@ -129,13 +129,1939 @@
     "This is a train screen, not an upload gate.",
     "Wilson n is the number of seed clusters per candidate/opponent.",
     "Public notebook author scores are not used.",
-    "A candidate with no losing observation against every opponent is SATURATED_NO_RESOLUTION; the panel cannot rank or accept it."
+    "A candidate with no losing observation against every opponent is SATURATED_NO_RESOLUTION; the panel cannot rank or accept it.",
+    "PAIRED_SHIFT diagnostics remain reportable under saturation when aligned opponent/seed/seat cells move in one direction."
   ],
   "opponents": [
     "v42",
     "tschinkel",
     "lynn_v5"
   ],
+  "paired_shifts_vs_first_candidate": {
+    "candidates": {
+      "v43_without_r51_warehouse": {
+        "by_opponent": {
+          "lynn_v5": {
+            "cells": 16,
+            "changed_cells": [],
+            "mean_reward_delta": 0.0,
+            "outcome_better": 0,
+            "outcome_same": 16,
+            "outcome_shifts": {
+              "D->D": 4,
+              "W->W": 12
+            },
+            "outcome_worse": 0,
+            "reward_better": 0,
+            "reward_identical": true,
+            "reward_same": 16,
+            "reward_worse": 0,
+            "sign_test_two_sided_p": null,
+            "strictly_non_regressing_outcome": false
+          },
+          "tschinkel": {
+            "cells": 16,
+            "changed_cells": [],
+            "mean_reward_delta": 0.0,
+            "outcome_better": 0,
+            "outcome_same": 16,
+            "outcome_shifts": {
+              "W->W": 16
+            },
+            "outcome_worse": 0,
+            "reward_better": 0,
+            "reward_identical": true,
+            "reward_same": 16,
+            "reward_worse": 0,
+            "sign_test_two_sided_p": null,
+            "strictly_non_regressing_outcome": false
+          },
+          "v42": {
+            "cells": 16,
+            "changed_cells": [],
+            "mean_reward_delta": 0.0,
+            "outcome_better": 0,
+            "outcome_same": 16,
+            "outcome_shifts": {
+              "D->D": 12,
+              "W->W": 4
+            },
+            "outcome_worse": 0,
+            "reward_better": 0,
+            "reward_identical": true,
+            "reward_same": 16,
+            "reward_worse": 0,
+            "sign_test_two_sided_p": null,
+            "strictly_non_regressing_outcome": false
+          }
+        },
+        "overall": {
+          "cells": 48,
+          "changed_cells": [],
+          "mean_reward_delta": 0.0,
+          "outcome_better": 0,
+          "outcome_same": 48,
+          "outcome_shifts": {
+            "D->D": 16,
+            "W->W": 32
+          },
+          "outcome_worse": 0,
+          "reward_better": 0,
+          "reward_identical": true,
+          "reward_same": 48,
+          "reward_worse": 0,
+          "sign_test_two_sided_p": null,
+          "strictly_non_regressing_outcome": false
+        }
+      },
+      "v43_without_r95_r97": {
+        "by_opponent": {
+          "lynn_v5": {
+            "cells": 16,
+            "changed_cells": [
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 101048.0,
+                "control_outcome": "W",
+                "control_reward": 101032.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 16.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 101048.0,
+                "control_outcome": "W",
+                "control_reward": 101032.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 16.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 104723.0,
+                "control_outcome": "W",
+                "control_reward": 104695.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 28.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 104723.0,
+                "control_outcome": "W",
+                "control_reward": 104695.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 28.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 100310.0,
+                "control_outcome": "W",
+                "control_reward": 100297.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 13.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 100310.0,
+                "control_outcome": "W",
+                "control_reward": 100297.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 13.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 93135.0,
+                "control_outcome": "W",
+                "control_reward": 93118.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 17.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 93135.0,
+                "control_outcome": "W",
+                "control_reward": 93118.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 17.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 95522.0,
+                "control_outcome": "W",
+                "control_reward": 95508.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 14.0,
+                "seed": 5339
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 95522.0,
+                "control_outcome": "W",
+                "control_reward": 95508.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 14.0,
+                "seed": 5339
+              }
+            ],
+            "mean_reward_delta": 11.0,
+            "outcome_better": 0,
+            "outcome_same": 16,
+            "outcome_shifts": {
+              "D->D": 4,
+              "W->W": 12
+            },
+            "outcome_worse": 0,
+            "reward_better": 10,
+            "reward_identical": false,
+            "reward_same": 6,
+            "reward_worse": 0,
+            "sign_test_two_sided_p": null,
+            "strictly_non_regressing_outcome": false
+          },
+          "tschinkel": {
+            "cells": 16,
+            "changed_cells": [
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 102255.0,
+                "control_outcome": "W",
+                "control_reward": 102239.0,
+                "opponent": "tschinkel",
+                "reward_delta": 16.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 102255.0,
+                "control_outcome": "W",
+                "control_reward": 102239.0,
+                "opponent": "tschinkel",
+                "reward_delta": 16.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 121288.0,
+                "control_outcome": "W",
+                "control_reward": 121277.0,
+                "opponent": "tschinkel",
+                "reward_delta": 11.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 121288.0,
+                "control_outcome": "W",
+                "control_reward": 121277.0,
+                "opponent": "tschinkel",
+                "reward_delta": 11.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 103533.0,
+                "control_outcome": "W",
+                "control_reward": 103515.0,
+                "opponent": "tschinkel",
+                "reward_delta": 18.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 103533.0,
+                "control_outcome": "W",
+                "control_reward": 103515.0,
+                "opponent": "tschinkel",
+                "reward_delta": 18.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 95778.0,
+                "control_outcome": "W",
+                "control_reward": 95743.0,
+                "opponent": "tschinkel",
+                "reward_delta": 35.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 95778.0,
+                "control_outcome": "W",
+                "control_reward": 95743.0,
+                "opponent": "tschinkel",
+                "reward_delta": 35.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 95391.0,
+                "control_outcome": "W",
+                "control_reward": 95357.0,
+                "opponent": "tschinkel",
+                "reward_delta": 34.0,
+                "seed": 5339
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 95391.0,
+                "control_outcome": "W",
+                "control_reward": 95357.0,
+                "opponent": "tschinkel",
+                "reward_delta": 34.0,
+                "seed": 5339
+              }
+            ],
+            "mean_reward_delta": 14.25,
+            "outcome_better": 0,
+            "outcome_same": 16,
+            "outcome_shifts": {
+              "W->W": 16
+            },
+            "outcome_worse": 0,
+            "reward_better": 10,
+            "reward_identical": false,
+            "reward_same": 6,
+            "reward_worse": 0,
+            "sign_test_two_sided_p": null,
+            "strictly_non_regressing_outcome": false
+          },
+          "v42": {
+            "cells": 16,
+            "changed_cells": [
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 101215.0,
+                "control_outcome": "W",
+                "control_reward": 101200.0,
+                "opponent": "v42",
+                "reward_delta": 15.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 101215.0,
+                "control_outcome": "W",
+                "control_reward": 101200.0,
+                "opponent": "v42",
+                "reward_delta": 15.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 103864.0,
+                "control_outcome": "D",
+                "control_reward": 103842.0,
+                "opponent": "v42",
+                "reward_delta": 22.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 103864.0,
+                "control_outcome": "D",
+                "control_reward": 103842.0,
+                "opponent": "v42",
+                "reward_delta": 22.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 99257.0,
+                "control_outcome": "D",
+                "control_reward": 99249.0,
+                "opponent": "v42",
+                "reward_delta": 8.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 99257.0,
+                "control_outcome": "D",
+                "control_reward": 99249.0,
+                "opponent": "v42",
+                "reward_delta": 8.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 92852.0,
+                "control_outcome": "D",
+                "control_reward": 92833.0,
+                "opponent": "v42",
+                "reward_delta": 19.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 92852.0,
+                "control_outcome": "D",
+                "control_reward": 92833.0,
+                "opponent": "v42",
+                "reward_delta": 19.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 96094.0,
+                "control_outcome": "W",
+                "control_reward": 96078.0,
+                "opponent": "v42",
+                "reward_delta": 16.0,
+                "seed": 5339
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 96094.0,
+                "control_outcome": "W",
+                "control_reward": 96078.0,
+                "opponent": "v42",
+                "reward_delta": 16.0,
+                "seed": 5339
+              }
+            ],
+            "mean_reward_delta": 10.0,
+            "outcome_better": 6,
+            "outcome_same": 10,
+            "outcome_shifts": {
+              "D->D": 6,
+              "D->W": 6,
+              "W->W": 4
+            },
+            "outcome_worse": 0,
+            "reward_better": 10,
+            "reward_identical": false,
+            "reward_same": 6,
+            "reward_worse": 0,
+            "sign_test_two_sided_p": 0.03125,
+            "strictly_non_regressing_outcome": true
+          }
+        },
+        "overall": {
+          "cells": 48,
+          "changed_cells": [
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 101048.0,
+              "control_outcome": "W",
+              "control_reward": 101032.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 16.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 101048.0,
+              "control_outcome": "W",
+              "control_reward": 101032.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 16.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 104723.0,
+              "control_outcome": "W",
+              "control_reward": 104695.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 28.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 104723.0,
+              "control_outcome": "W",
+              "control_reward": 104695.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 28.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 100310.0,
+              "control_outcome": "W",
+              "control_reward": 100297.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 13.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 100310.0,
+              "control_outcome": "W",
+              "control_reward": 100297.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 13.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 93135.0,
+              "control_outcome": "W",
+              "control_reward": 93118.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 17.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 93135.0,
+              "control_outcome": "W",
+              "control_reward": 93118.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 17.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 95522.0,
+              "control_outcome": "W",
+              "control_reward": 95508.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 14.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 95522.0,
+              "control_outcome": "W",
+              "control_reward": 95508.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 14.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 102255.0,
+              "control_outcome": "W",
+              "control_reward": 102239.0,
+              "opponent": "tschinkel",
+              "reward_delta": 16.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 102255.0,
+              "control_outcome": "W",
+              "control_reward": 102239.0,
+              "opponent": "tschinkel",
+              "reward_delta": 16.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 121288.0,
+              "control_outcome": "W",
+              "control_reward": 121277.0,
+              "opponent": "tschinkel",
+              "reward_delta": 11.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 121288.0,
+              "control_outcome": "W",
+              "control_reward": 121277.0,
+              "opponent": "tschinkel",
+              "reward_delta": 11.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 103533.0,
+              "control_outcome": "W",
+              "control_reward": 103515.0,
+              "opponent": "tschinkel",
+              "reward_delta": 18.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 103533.0,
+              "control_outcome": "W",
+              "control_reward": 103515.0,
+              "opponent": "tschinkel",
+              "reward_delta": 18.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 95778.0,
+              "control_outcome": "W",
+              "control_reward": 95743.0,
+              "opponent": "tschinkel",
+              "reward_delta": 35.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 95778.0,
+              "control_outcome": "W",
+              "control_reward": 95743.0,
+              "opponent": "tschinkel",
+              "reward_delta": 35.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 95391.0,
+              "control_outcome": "W",
+              "control_reward": 95357.0,
+              "opponent": "tschinkel",
+              "reward_delta": 34.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 95391.0,
+              "control_outcome": "W",
+              "control_reward": 95357.0,
+              "opponent": "tschinkel",
+              "reward_delta": 34.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 101215.0,
+              "control_outcome": "W",
+              "control_reward": 101200.0,
+              "opponent": "v42",
+              "reward_delta": 15.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 101215.0,
+              "control_outcome": "W",
+              "control_reward": 101200.0,
+              "opponent": "v42",
+              "reward_delta": 15.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 103864.0,
+              "control_outcome": "D",
+              "control_reward": 103842.0,
+              "opponent": "v42",
+              "reward_delta": 22.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 103864.0,
+              "control_outcome": "D",
+              "control_reward": 103842.0,
+              "opponent": "v42",
+              "reward_delta": 22.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 99257.0,
+              "control_outcome": "D",
+              "control_reward": 99249.0,
+              "opponent": "v42",
+              "reward_delta": 8.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 99257.0,
+              "control_outcome": "D",
+              "control_reward": 99249.0,
+              "opponent": "v42",
+              "reward_delta": 8.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 92852.0,
+              "control_outcome": "D",
+              "control_reward": 92833.0,
+              "opponent": "v42",
+              "reward_delta": 19.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 92852.0,
+              "control_outcome": "D",
+              "control_reward": 92833.0,
+              "opponent": "v42",
+              "reward_delta": 19.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 96094.0,
+              "control_outcome": "W",
+              "control_reward": 96078.0,
+              "opponent": "v42",
+              "reward_delta": 16.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 96094.0,
+              "control_outcome": "W",
+              "control_reward": 96078.0,
+              "opponent": "v42",
+              "reward_delta": 16.0,
+              "seed": 5339
+            }
+          ],
+          "mean_reward_delta": 11.75,
+          "outcome_better": 6,
+          "outcome_same": 42,
+          "outcome_shifts": {
+            "D->D": 10,
+            "D->W": 6,
+            "W->W": 32
+          },
+          "outcome_worse": 0,
+          "reward_better": 30,
+          "reward_identical": false,
+          "reward_same": 18,
+          "reward_worse": 0,
+          "sign_test_two_sided_p": 0.03125,
+          "strictly_non_regressing_outcome": true
+        }
+      },
+      "v43_without_r95_replenishment": {
+        "by_opponent": {
+          "lynn_v5": {
+            "cells": 16,
+            "changed_cells": [
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 101048.0,
+                "control_outcome": "W",
+                "control_reward": 101032.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 16.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 101048.0,
+                "control_outcome": "W",
+                "control_reward": 101032.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 16.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 104723.0,
+                "control_outcome": "W",
+                "control_reward": 104695.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 28.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 104723.0,
+                "control_outcome": "W",
+                "control_reward": 104695.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 28.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 100310.0,
+                "control_outcome": "W",
+                "control_reward": 100297.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 13.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 100310.0,
+                "control_outcome": "W",
+                "control_reward": 100297.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 13.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 93135.0,
+                "control_outcome": "W",
+                "control_reward": 93118.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 17.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 93135.0,
+                "control_outcome": "W",
+                "control_reward": 93118.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 17.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 95522.0,
+                "control_outcome": "W",
+                "control_reward": 95508.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 14.0,
+                "seed": 5339
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 95522.0,
+                "control_outcome": "W",
+                "control_reward": 95508.0,
+                "opponent": "lynn_v5",
+                "reward_delta": 14.0,
+                "seed": 5339
+              }
+            ],
+            "mean_reward_delta": 11.0,
+            "outcome_better": 0,
+            "outcome_same": 16,
+            "outcome_shifts": {
+              "D->D": 4,
+              "W->W": 12
+            },
+            "outcome_worse": 0,
+            "reward_better": 10,
+            "reward_identical": false,
+            "reward_same": 6,
+            "reward_worse": 0,
+            "sign_test_two_sided_p": null,
+            "strictly_non_regressing_outcome": false
+          },
+          "tschinkel": {
+            "cells": 16,
+            "changed_cells": [
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 102255.0,
+                "control_outcome": "W",
+                "control_reward": 102239.0,
+                "opponent": "tschinkel",
+                "reward_delta": 16.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 102255.0,
+                "control_outcome": "W",
+                "control_reward": 102239.0,
+                "opponent": "tschinkel",
+                "reward_delta": 16.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 121288.0,
+                "control_outcome": "W",
+                "control_reward": 121277.0,
+                "opponent": "tschinkel",
+                "reward_delta": 11.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 121288.0,
+                "control_outcome": "W",
+                "control_reward": 121277.0,
+                "opponent": "tschinkel",
+                "reward_delta": 11.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 103533.0,
+                "control_outcome": "W",
+                "control_reward": 103515.0,
+                "opponent": "tschinkel",
+                "reward_delta": 18.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 103533.0,
+                "control_outcome": "W",
+                "control_reward": 103515.0,
+                "opponent": "tschinkel",
+                "reward_delta": 18.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 95778.0,
+                "control_outcome": "W",
+                "control_reward": 95743.0,
+                "opponent": "tschinkel",
+                "reward_delta": 35.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 95778.0,
+                "control_outcome": "W",
+                "control_reward": 95743.0,
+                "opponent": "tschinkel",
+                "reward_delta": 35.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 95391.0,
+                "control_outcome": "W",
+                "control_reward": 95357.0,
+                "opponent": "tschinkel",
+                "reward_delta": 34.0,
+                "seed": 5339
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 95391.0,
+                "control_outcome": "W",
+                "control_reward": 95357.0,
+                "opponent": "tschinkel",
+                "reward_delta": 34.0,
+                "seed": 5339
+              }
+            ],
+            "mean_reward_delta": 14.25,
+            "outcome_better": 0,
+            "outcome_same": 16,
+            "outcome_shifts": {
+              "W->W": 16
+            },
+            "outcome_worse": 0,
+            "reward_better": 10,
+            "reward_identical": false,
+            "reward_same": 6,
+            "reward_worse": 0,
+            "sign_test_two_sided_p": null,
+            "strictly_non_regressing_outcome": false
+          },
+          "v42": {
+            "cells": 16,
+            "changed_cells": [
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 101215.0,
+                "control_outcome": "W",
+                "control_reward": 101200.0,
+                "opponent": "v42",
+                "reward_delta": 15.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 101215.0,
+                "control_outcome": "W",
+                "control_reward": 101200.0,
+                "opponent": "v42",
+                "reward_delta": 15.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 103864.0,
+                "control_outcome": "D",
+                "control_reward": 103842.0,
+                "opponent": "v42",
+                "reward_delta": 22.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 103864.0,
+                "control_outcome": "D",
+                "control_reward": 103842.0,
+                "opponent": "v42",
+                "reward_delta": 22.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 99257.0,
+                "control_outcome": "D",
+                "control_reward": 99249.0,
+                "opponent": "v42",
+                "reward_delta": 8.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 99257.0,
+                "control_outcome": "D",
+                "control_reward": 99249.0,
+                "opponent": "v42",
+                "reward_delta": 8.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 92852.0,
+                "control_outcome": "D",
+                "control_reward": 92833.0,
+                "opponent": "v42",
+                "reward_delta": 19.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 92852.0,
+                "control_outcome": "D",
+                "control_reward": 92833.0,
+                "opponent": "v42",
+                "reward_delta": 19.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 96094.0,
+                "control_outcome": "W",
+                "control_reward": 96078.0,
+                "opponent": "v42",
+                "reward_delta": 16.0,
+                "seed": 5339
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 96094.0,
+                "control_outcome": "W",
+                "control_reward": 96078.0,
+                "opponent": "v42",
+                "reward_delta": 16.0,
+                "seed": 5339
+              }
+            ],
+            "mean_reward_delta": 10.0,
+            "outcome_better": 6,
+            "outcome_same": 10,
+            "outcome_shifts": {
+              "D->D": 6,
+              "D->W": 6,
+              "W->W": 4
+            },
+            "outcome_worse": 0,
+            "reward_better": 10,
+            "reward_identical": false,
+            "reward_same": 6,
+            "reward_worse": 0,
+            "sign_test_two_sided_p": 0.03125,
+            "strictly_non_regressing_outcome": true
+          }
+        },
+        "overall": {
+          "cells": 48,
+          "changed_cells": [
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 101048.0,
+              "control_outcome": "W",
+              "control_reward": 101032.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 16.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 101048.0,
+              "control_outcome": "W",
+              "control_reward": 101032.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 16.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 104723.0,
+              "control_outcome": "W",
+              "control_reward": 104695.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 28.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 104723.0,
+              "control_outcome": "W",
+              "control_reward": 104695.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 28.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 100310.0,
+              "control_outcome": "W",
+              "control_reward": 100297.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 13.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 100310.0,
+              "control_outcome": "W",
+              "control_reward": 100297.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 13.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 93135.0,
+              "control_outcome": "W",
+              "control_reward": 93118.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 17.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 93135.0,
+              "control_outcome": "W",
+              "control_reward": 93118.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 17.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 95522.0,
+              "control_outcome": "W",
+              "control_reward": 95508.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 14.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 95522.0,
+              "control_outcome": "W",
+              "control_reward": 95508.0,
+              "opponent": "lynn_v5",
+              "reward_delta": 14.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 102255.0,
+              "control_outcome": "W",
+              "control_reward": 102239.0,
+              "opponent": "tschinkel",
+              "reward_delta": 16.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 102255.0,
+              "control_outcome": "W",
+              "control_reward": 102239.0,
+              "opponent": "tschinkel",
+              "reward_delta": 16.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 121288.0,
+              "control_outcome": "W",
+              "control_reward": 121277.0,
+              "opponent": "tschinkel",
+              "reward_delta": 11.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 121288.0,
+              "control_outcome": "W",
+              "control_reward": 121277.0,
+              "opponent": "tschinkel",
+              "reward_delta": 11.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 103533.0,
+              "control_outcome": "W",
+              "control_reward": 103515.0,
+              "opponent": "tschinkel",
+              "reward_delta": 18.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 103533.0,
+              "control_outcome": "W",
+              "control_reward": 103515.0,
+              "opponent": "tschinkel",
+              "reward_delta": 18.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 95778.0,
+              "control_outcome": "W",
+              "control_reward": 95743.0,
+              "opponent": "tschinkel",
+              "reward_delta": 35.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 95778.0,
+              "control_outcome": "W",
+              "control_reward": 95743.0,
+              "opponent": "tschinkel",
+              "reward_delta": 35.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 95391.0,
+              "control_outcome": "W",
+              "control_reward": 95357.0,
+              "opponent": "tschinkel",
+              "reward_delta": 34.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 95391.0,
+              "control_outcome": "W",
+              "control_reward": 95357.0,
+              "opponent": "tschinkel",
+              "reward_delta": 34.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 101215.0,
+              "control_outcome": "W",
+              "control_reward": 101200.0,
+              "opponent": "v42",
+              "reward_delta": 15.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 101215.0,
+              "control_outcome": "W",
+              "control_reward": 101200.0,
+              "opponent": "v42",
+              "reward_delta": 15.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 103864.0,
+              "control_outcome": "D",
+              "control_reward": 103842.0,
+              "opponent": "v42",
+              "reward_delta": 22.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 103864.0,
+              "control_outcome": "D",
+              "control_reward": 103842.0,
+              "opponent": "v42",
+              "reward_delta": 22.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 99257.0,
+              "control_outcome": "D",
+              "control_reward": 99249.0,
+              "opponent": "v42",
+              "reward_delta": 8.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 99257.0,
+              "control_outcome": "D",
+              "control_reward": 99249.0,
+              "opponent": "v42",
+              "reward_delta": 8.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 92852.0,
+              "control_outcome": "D",
+              "control_reward": 92833.0,
+              "opponent": "v42",
+              "reward_delta": 19.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 92852.0,
+              "control_outcome": "D",
+              "control_reward": 92833.0,
+              "opponent": "v42",
+              "reward_delta": 19.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 96094.0,
+              "control_outcome": "W",
+              "control_reward": 96078.0,
+              "opponent": "v42",
+              "reward_delta": 16.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 96094.0,
+              "control_outcome": "W",
+              "control_reward": 96078.0,
+              "opponent": "v42",
+              "reward_delta": 16.0,
+              "seed": 5339
+            }
+          ],
+          "mean_reward_delta": 11.75,
+          "outcome_better": 6,
+          "outcome_same": 42,
+          "outcome_shifts": {
+            "D->D": 10,
+            "D->W": 6,
+            "W->W": 32
+          },
+          "outcome_worse": 0,
+          "reward_better": 30,
+          "reward_identical": false,
+          "reward_same": 18,
+          "reward_worse": 0,
+          "sign_test_two_sided_p": 0.03125,
+          "strictly_non_regressing_outcome": true
+        }
+      },
+      "v43_without_r97_supply": {
+        "by_opponent": {
+          "lynn_v5": {
+            "cells": 16,
+            "changed_cells": [
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 100994.0,
+                "control_outcome": "W",
+                "control_reward": 101032.0,
+                "opponent": "lynn_v5",
+                "reward_delta": -38.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 100994.0,
+                "control_outcome": "W",
+                "control_reward": 101032.0,
+                "opponent": "lynn_v5",
+                "reward_delta": -38.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 104690.0,
+                "control_outcome": "W",
+                "control_reward": 104695.0,
+                "opponent": "lynn_v5",
+                "reward_delta": -5.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 104690.0,
+                "control_outcome": "W",
+                "control_reward": 104695.0,
+                "opponent": "lynn_v5",
+                "reward_delta": -5.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 100277.0,
+                "control_outcome": "W",
+                "control_reward": 100297.0,
+                "opponent": "lynn_v5",
+                "reward_delta": -20.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 100277.0,
+                "control_outcome": "W",
+                "control_reward": 100297.0,
+                "opponent": "lynn_v5",
+                "reward_delta": -20.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 93080.0,
+                "control_outcome": "W",
+                "control_reward": 93118.0,
+                "opponent": "lynn_v5",
+                "reward_delta": -38.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 93080.0,
+                "control_outcome": "W",
+                "control_reward": 93118.0,
+                "opponent": "lynn_v5",
+                "reward_delta": -38.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 95470.0,
+                "control_outcome": "W",
+                "control_reward": 95508.0,
+                "opponent": "lynn_v5",
+                "reward_delta": -38.0,
+                "seed": 5339
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 95470.0,
+                "control_outcome": "W",
+                "control_reward": 95508.0,
+                "opponent": "lynn_v5",
+                "reward_delta": -38.0,
+                "seed": 5339
+              }
+            ],
+            "mean_reward_delta": -17.375,
+            "outcome_better": 0,
+            "outcome_same": 16,
+            "outcome_shifts": {
+              "D->D": 4,
+              "W->W": 12
+            },
+            "outcome_worse": 0,
+            "reward_better": 0,
+            "reward_identical": false,
+            "reward_same": 6,
+            "reward_worse": 10,
+            "sign_test_two_sided_p": null,
+            "strictly_non_regressing_outcome": false
+          },
+          "tschinkel": {
+            "cells": 16,
+            "changed_cells": [],
+            "mean_reward_delta": 0.0,
+            "outcome_better": 0,
+            "outcome_same": 16,
+            "outcome_shifts": {
+              "W->W": 16
+            },
+            "outcome_worse": 0,
+            "reward_better": 0,
+            "reward_identical": true,
+            "reward_same": 16,
+            "reward_worse": 0,
+            "sign_test_two_sided_p": null,
+            "strictly_non_regressing_outcome": false
+          },
+          "v42": {
+            "cells": 16,
+            "changed_cells": [
+              {
+                "candidate_first": false,
+                "candidate_outcome": "W",
+                "candidate_reward": 101162.0,
+                "control_outcome": "W",
+                "control_reward": 101200.0,
+                "opponent": "v42",
+                "reward_delta": -38.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "W",
+                "candidate_reward": 101162.0,
+                "control_outcome": "W",
+                "control_reward": 101200.0,
+                "opponent": "v42",
+                "reward_delta": -38.0,
+                "seed": 5332
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "L",
+                "candidate_reward": 103837.0,
+                "control_outcome": "D",
+                "control_reward": 103842.0,
+                "opponent": "v42",
+                "reward_delta": -5.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "L",
+                "candidate_reward": 103837.0,
+                "control_outcome": "D",
+                "control_reward": 103842.0,
+                "opponent": "v42",
+                "reward_delta": -5.0,
+                "seed": 5335
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "L",
+                "candidate_reward": 99229.0,
+                "control_outcome": "D",
+                "control_reward": 99249.0,
+                "opponent": "v42",
+                "reward_delta": -20.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "L",
+                "candidate_reward": 99229.0,
+                "control_outcome": "D",
+                "control_reward": 99249.0,
+                "opponent": "v42",
+                "reward_delta": -20.0,
+                "seed": 5336
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "L",
+                "candidate_reward": 92795.0,
+                "control_outcome": "D",
+                "control_reward": 92833.0,
+                "opponent": "v42",
+                "reward_delta": -38.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "L",
+                "candidate_reward": 92795.0,
+                "control_outcome": "D",
+                "control_reward": 92833.0,
+                "opponent": "v42",
+                "reward_delta": -38.0,
+                "seed": 5338
+              },
+              {
+                "candidate_first": false,
+                "candidate_outcome": "L",
+                "candidate_reward": 96040.0,
+                "control_outcome": "W",
+                "control_reward": 96078.0,
+                "opponent": "v42",
+                "reward_delta": -38.0,
+                "seed": 5339
+              },
+              {
+                "candidate_first": true,
+                "candidate_outcome": "L",
+                "candidate_reward": 96040.0,
+                "control_outcome": "W",
+                "control_reward": 96078.0,
+                "opponent": "v42",
+                "reward_delta": -38.0,
+                "seed": 5339
+              }
+            ],
+            "mean_reward_delta": -17.375,
+            "outcome_better": 0,
+            "outcome_same": 8,
+            "outcome_shifts": {
+              "D->D": 6,
+              "D->L": 6,
+              "W->L": 2,
+              "W->W": 2
+            },
+            "outcome_worse": 8,
+            "reward_better": 0,
+            "reward_identical": false,
+            "reward_same": 6,
+            "reward_worse": 10,
+            "sign_test_two_sided_p": 0.0078125,
+            "strictly_non_regressing_outcome": false
+          }
+        },
+        "overall": {
+          "cells": 48,
+          "changed_cells": [
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 100994.0,
+              "control_outcome": "W",
+              "control_reward": 101032.0,
+              "opponent": "lynn_v5",
+              "reward_delta": -38.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 100994.0,
+              "control_outcome": "W",
+              "control_reward": 101032.0,
+              "opponent": "lynn_v5",
+              "reward_delta": -38.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 104690.0,
+              "control_outcome": "W",
+              "control_reward": 104695.0,
+              "opponent": "lynn_v5",
+              "reward_delta": -5.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 104690.0,
+              "control_outcome": "W",
+              "control_reward": 104695.0,
+              "opponent": "lynn_v5",
+              "reward_delta": -5.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 100277.0,
+              "control_outcome": "W",
+              "control_reward": 100297.0,
+              "opponent": "lynn_v5",
+              "reward_delta": -20.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 100277.0,
+              "control_outcome": "W",
+              "control_reward": 100297.0,
+              "opponent": "lynn_v5",
+              "reward_delta": -20.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 93080.0,
+              "control_outcome": "W",
+              "control_reward": 93118.0,
+              "opponent": "lynn_v5",
+              "reward_delta": -38.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 93080.0,
+              "control_outcome": "W",
+              "control_reward": 93118.0,
+              "opponent": "lynn_v5",
+              "reward_delta": -38.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 95470.0,
+              "control_outcome": "W",
+              "control_reward": 95508.0,
+              "opponent": "lynn_v5",
+              "reward_delta": -38.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 95470.0,
+              "control_outcome": "W",
+              "control_reward": 95508.0,
+              "opponent": "lynn_v5",
+              "reward_delta": -38.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "W",
+              "candidate_reward": 101162.0,
+              "control_outcome": "W",
+              "control_reward": 101200.0,
+              "opponent": "v42",
+              "reward_delta": -38.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "W",
+              "candidate_reward": 101162.0,
+              "control_outcome": "W",
+              "control_reward": 101200.0,
+              "opponent": "v42",
+              "reward_delta": -38.0,
+              "seed": 5332
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "L",
+              "candidate_reward": 103837.0,
+              "control_outcome": "D",
+              "control_reward": 103842.0,
+              "opponent": "v42",
+              "reward_delta": -5.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "L",
+              "candidate_reward": 103837.0,
+              "control_outcome": "D",
+              "control_reward": 103842.0,
+              "opponent": "v42",
+              "reward_delta": -5.0,
+              "seed": 5335
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "L",
+              "candidate_reward": 99229.0,
+              "control_outcome": "D",
+              "control_reward": 99249.0,
+              "opponent": "v42",
+              "reward_delta": -20.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "L",
+              "candidate_reward": 99229.0,
+              "control_outcome": "D",
+              "control_reward": 99249.0,
+              "opponent": "v42",
+              "reward_delta": -20.0,
+              "seed": 5336
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "L",
+              "candidate_reward": 92795.0,
+              "control_outcome": "D",
+              "control_reward": 92833.0,
+              "opponent": "v42",
+              "reward_delta": -38.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "L",
+              "candidate_reward": 92795.0,
+              "control_outcome": "D",
+              "control_reward": 92833.0,
+              "opponent": "v42",
+              "reward_delta": -38.0,
+              "seed": 5338
+            },
+            {
+              "candidate_first": false,
+              "candidate_outcome": "L",
+              "candidate_reward": 96040.0,
+              "control_outcome": "W",
+              "control_reward": 96078.0,
+              "opponent": "v42",
+              "reward_delta": -38.0,
+              "seed": 5339
+            },
+            {
+              "candidate_first": true,
+              "candidate_outcome": "L",
+              "candidate_reward": 96040.0,
+              "control_outcome": "W",
+              "control_reward": 96078.0,
+              "opponent": "v42",
+              "reward_delta": -38.0,
+              "seed": 5339
+            }
+          ],
+          "mean_reward_delta": -11.583333333333334,
+          "outcome_better": 0,
+          "outcome_same": 40,
+          "outcome_shifts": {
+            "D->D": 10,
+            "D->L": 6,
+            "W->L": 2,
+            "W->W": 30
+          },
+          "outcome_worse": 8,
+          "reward_better": 0,
+          "reward_identical": false,
+          "reward_same": 28,
+          "reward_worse": 20,
+          "sign_test_two_sided_p": 0.0078125,
+          "strictly_non_regressing_outcome": false
+        }
+      }
+    },
+    "control": "v43_source_locked",
+    "note": "Paired shifts compare aligned opponent/seed/seat cells against the first candidate. They are diagnostic signals, not acceptance or promotion conclusions."
+  },
   "pairs": {
     "v43_source_locked__vs__lynn_v5": {
       "crashes": 0,

@@ -78,7 +78,10 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 公开候选筛查另有分辨力门：若一个候选对面板中的每个考官均无负局
 （等价于该对手的 `losses == 0`、`paired_score == 1.0` 或 `ci_low == 1.0`），
 该候选标为 `SATURATED_NO_RESOLUTION`。只要面板中出现此状态，工具保留原始
-逐局摘要但清空 `ranking`，不得从该面板输出接受或晋级结论。契约测试见
+逐局摘要但清空 `ranking`，不得从该面板输出接受或晋级结论。饱和状态下仍可报告
+`paired_shifts_vs_first_candidate`：它只比较同一 opponent/seed/seat cell
+上的离散 `W/D/L` 与 reward 位移，用于候选发现，不得替代族外门、validation、
+holdout 或上传闸门。契约测试见
 `tests/t0_contract/test_public_candidate_screen.py`。
 
 ## 2. 记录格式与状态

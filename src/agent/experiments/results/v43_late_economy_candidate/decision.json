@@ -43,12 +43,14 @@
   "observations": [
     "The source-locked V43, R51-disabled, R95-disabled, and R95+R97-disabled arms had no losing observation against the complete train panel, so those panel summaries are SATURATED_NO_RESOLUTION and cannot rank the arms.",
     "R51 produced no observed outcome or action difference in the train screen.",
+    "R95 disabled is a positive candidate-discovery signal on the same V42 cells: relative to source-locked V43, v43_without_r95_replenishment changes 6 cells from D to W, regresses 0 cells, leaves 10 cells unchanged, and has a two-sided sign-test p-value of 0.03125 over the six non-tied shifts.",
     "R95 changed actions at steps 252, 254, 256, and 343 in some V42 closed-loop games, all before step 432 (day 18), and never changed a day-18-or-later action in the eight train seeds and two seats.",
-    "R97 changed only steps 343 and 362 in the V42 path comparison, also before day 18; disabling it reduced the V42 comparison from the source arm's 4W/12D/0L to 2W/6D/8L over 16 games.",
+    "R97 changed only steps 343 and 362 in the V42 path comparison, also before day 18; disabling it reduced the V42 comparison from the source arm's 4W/12D/0L to 2W/6D/8L over 16 games. R95+R97 disabled exactly matches R95 disabled on the train summaries, so R97 has no observed effect when R95 is absent on this slice.",
     "All 240 train games completed with zero recorded crashes."
   ],
   "interpretation": [
     "The registered late-economy hypothesis was not tested by these guard locations on this train slice.",
+    "The R95-disabled paired shift is not hidden by the saturation rule: it is retained as a candidate-discovery signal, not an acceptance, promotion, or upload conclusion.",
     "The result does not prove R51, R95, or R97 are globally useless; it shows that this ablation construction did not produce the required day-18-plus intervention.",
     "No validation or holdout conclusion is permitted because the train continuation gate failed."
   ],

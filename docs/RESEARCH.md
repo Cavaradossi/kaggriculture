@@ -15,9 +15,17 @@ steps 252/254/256/343，R97 只在 steps 343/362，均早于 step 432。
 对照上退化为 2W/6D/8L，而 source-locked V43 为 4W/12D/0L（16 局）；
 这只能说明该关闭方向有害，不能反推原 R97 的全局机制价值。
 
+同时，`v43_without_r95_replenishment` 在同一批 V42 cells 上是明确正向的
+候选发现信号：相对 source-locked V43，它把 6 格 `D->W`、0 格退化、
+10 格不变，双侧 sign test `p=0.03125`。该信号来自同族近亲 V42 对照，
+不构成上传或晋级授权；若后续重开生产候选卡，必须用族外考官和新 seed
+复核。`v43_without_r95_r97` 与 `v43_without_r95_replenishment` 的 train
+汇总完全相同，说明本 slice 中 R95 缺席时未观察到 R97 的额外效应。
+
 `train_summary.json` 中 R51、R95 及 R95+R97 组合等面板含有无负局的
-`SATURATED_NO_RESOLUTION`，不据此排序。下一步须重新进行 portfolio review，
-不能在本分支继续相邻 guard 消融。
+`SATURATED_NO_RESOLUTION`，不据此按 margin 排序；但 summary 已保留
+`paired_shifts_vs_first_candidate`，用于报告同格离散位移。下一步须重新进行
+portfolio review，不能在本分支继续相邻 guard 消融。
 
 ## User-requested observer maintenance (2026-09-13)
 

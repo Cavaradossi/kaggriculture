@@ -95,6 +95,19 @@ def _game_outcome(candidate_reward: float, opponent_reward: float) -> str:
     return "D"
 
 
+def _outcome_score(outcome: str) -> float:
+    return {"W": 1.0, "D": 0.5, "L": 0.0}[outcome]
+
+
+def _sign_test_two_sided(improved: int, regressed: int) -> float | None:
+    trials = improved + regressed
+    if trials == 0:
+        return None
+    tail = min(improved, regressed)
+    probability = 2.0 * sum(math.comb(trials, i) for i in range(tail + 1)) / (2 ** trials)
+    return min(1.0, probability)
+
+
 def summarize_games(games: list[dict]) -> dict:
     gate_games = [
         (row["seed"], row["candidate_reward"], row["opponent_reward"], row["status"])
@@ -121,6 +134,110 @@ def summarize_games(games: list[dict]) -> dict:
         "mean_margin": sum(margins) / len(margins) if margins else 0.0,
         "crashes": sum(1 for row in games if row["status"] != "DONE"),
     }
+
+
+def summarize_paired_shift(control_rows: list[dict], candidate_rows: list[dict]) -> dict:
+    """Compare two candidates on the same opponent/seed/seat cells."""
+    control_by_cell = {
+        (row["opponent"], row["seed"], row["candidate_first"]): row
+        for row in control_rows
+    }
+    candidate_by_cell = {
+        (row["opponent"], row["seed"], row["candidate_first"]): row
+        for row in candidate_rows
+    }
+    cells = sorted(set(control_by_cell) & set(candidate_by_cell))
+    outcome_shifts = {f"{left}->{right}": 0 for left in "WDL" for right in "WDL"}
+    outcome_better = outcome_same = outcome_worse = 0
+    reward_better = reward_same = reward_worse = 0
+    reward_delta_sum = 0.0
+    changed_cells = []
+    for cell in cells:
+        control = control_by_cell[cell]
+        candidate = candidate_by_cell[cell]
+        control_outcome = control["outcome"]
+        candidate_outcome = candidate["outcome"]
+        outcome_shifts[f"{control_outcome}->{candidate_outcome}"] += 1
+        outcome_delta = _outcome_score(candidate_outcome) - _outcome_score(control_outcome)
+        if outcome_delta > 0:
+            outcome_better += 1
+        elif outcome_delta < 0:
+            outcome_worse += 1
+        else:
+            outcome_same += 1
+
+        reward_delta = candidate["candidate_reward"] - control["candidate_reward"]
+        reward_delta_sum += reward_delta
+        if reward_delta > 0:
+            reward_better += 1
+        elif reward_delta < 0:
+            reward_worse += 1
+        else:
+            reward_same += 1
+        if outcome_delta or reward_delta:
+            opponent, seed, candidate_first = cell
+            changed_cells.append({
+                "opponent": opponent,
+                "seed": seed,
+                "candidate_first": candidate_first,
+                "control_outcome": control_outcome,
+                "candidate_outcome": candidate_outcome,
+                "control_reward": control["candidate_reward"],
+                "candidate_reward": candidate["candidate_reward"],
+                "reward_delta": reward_delta,
+            })
+    return {
+        "cells": len(cells),
+        "outcome_better": outcome_better,
+        "outcome_same": outcome_same,
+        "outcome_worse": outcome_worse,
+        "outcome_shifts": {
+            key: value for key, value in outcome_shifts.items() if value
+        },
+        "strictly_non_regressing_outcome": outcome_better > 0 and outcome_worse == 0,
+        "sign_test_two_sided_p": _sign_test_two_sided(outcome_better, outcome_worse),
+        "reward_better": reward_better,
+        "reward_same": reward_same,
+        "reward_worse": reward_worse,
+        "reward_identical": reward_better == 0 and reward_worse == 0,
+        "mean_reward_delta": reward_delta_sum / len(cells) if cells else 0.0,
+        "changed_cells": changed_cells,
+    }
+
+
+def paired_shifts_vs_control(
+    rows: list[dict],
+    candidate_names: list[str],
+    opponent_names: list[str],
+) -> dict:
+    """Report aligned-cell shifts even when the panel cannot rank candidates."""
+    if not candidate_names:
+        return {}
+    control_name = candidate_names[0]
+    control_rows = [row for row in rows if row["candidate"] == control_name]
+    shifts = {
+        "control": control_name,
+        "note": (
+            "Paired shifts compare aligned opponent/seed/seat cells against the "
+            "first candidate. They are diagnostic signals, not acceptance or "
+            "promotion conclusions."
+        ),
+        "candidates": {},
+    }
+    for candidate_name in candidate_names[1:]:
+        candidate_rows = [row for row in rows if row["candidate"] == candidate_name]
+        by_opponent = {
+            opponent_name: summarize_paired_shift(
+                [row for row in control_rows if row["opponent"] == opponent_name],
+                [row for row in candidate_rows if row["opponent"] == opponent_name],
+            )
+            for opponent_name in opponent_names
+        }
+        shifts["candidates"][candidate_name] = {
+            "overall": summarize_paired_shift(control_rows, candidate_rows),
+            "by_opponent": by_opponent,
+        }
+    return shifts
 
 
 def _opponent_panel_is_saturated(pair_summary: dict) -> bool:
@@ -300,6 +417,11 @@ def main() -> int:
         "pairs": by_pair,
         "candidates_summary": candidate_summary,
         "panel_resolution": panel_resolution,
+        "paired_shifts_vs_first_candidate": paired_shifts_vs_control(
+            rows,
+            [name for name, _path in candidates],
+            [name for name, _path in opponents],
+        ),
         "ranking": ranking,
         "notes": [
             "This is a train screen, not an upload gate.",
@@ -307,6 +429,8 @@ def main() -> int:
             "Public notebook author scores are not used.",
             "A candidate with no losing observation against every opponent is "
             "SATURATED_NO_RESOLUTION; the panel cannot rank or accept it.",
+            "PAIRED_SHIFT diagnostics remain reportable under saturation when "
+            "aligned opponent/seed/seat cells move in one direction.",
         ],
     }
     args.out_summary.parent.mkdir(parents=True, exist_ok=True)
