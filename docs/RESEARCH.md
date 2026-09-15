@@ -117,6 +117,16 @@ validation/holdout。V42 与 V43 在所有采样行共享同一开局：step 1
 以后后段经济结构差距。证据见
 `src/agent/experiments/results/early_animal_opening_probe/{opening_profile.json,decision.json}`。
 
+2026-09-15 `CARD-V43-LATE-ECONOMY-PROBE` 已收为
+`DECIDED_INCONCLUSIVE_OPEN_LOOP_NOT_REPRODUCIBLE` / `STOP_AND_REPORT`。
+它从 V43 线上动态窗口的非镜像败局出发，而不是从未收敛 publicScore 出发：
+`109205382` 对 `c0nrad` 显示 V43 早中期曾领先，后段被资产/经济结构反超。
+开环 raw replay probe 对三个新增败局均 `DONE/DONE`，但原始 margin
+`-3433/-729/-6344` 被复跑为 `+72315/+96699/+136659`；说明 recorded opponent
+actions 脱离原局状态后不能复现该压力，不适合作为 V43 调参 oracle。本卡没有读取
+train seeds `5300–5315` 或 validation seeds `5316–5331`，没有改根 `main.py` /
+`actions.json`，没有上传。后续应改走真实闭环 H2H 与源码 diff 机制，而不是开环败局复跑。
+
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
 索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为
 `tape-shoprouter-first2shops144-plan648-13` 家族的 `repair` 后继，notebook SHA-256

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "card_id": "CARD-V43-LATE-ECONOMY-PROBE",
+  "status": "DECIDED_INCONCLUSIVE_OPEN_LOOP_NOT_REPRODUCIBLE",
+  "captured_at": "2026-09-15T07:45:00+00:00",
+  "decision": "STOP_AND_REPORT",
+  "summary": {
+    "raw_replay_probe": {
+      "evidence": "src/agent/experiments/results/v43_late_economy_probe/raw_replay_probe.json",
+      "episodes": [
+        109202471,
+        109204306,
+        109205382
+      ],
+      "statuses": "all DONE/DONE",
+      "finding": "The open-loop pressure did not reproduce the selected V43 losses. Original margins were -3433, -729, and -6344; replayed margins became +72315, +96699, and +136659.",
+      "interpretation": "Recorded opponent actions are too state-dependent for this failure mode. They are useful for descriptive replay analysis, but not a valid local pressure oracle for tuning V43."
+    },
+    "seed_usage": {
+      "train_seeds_5300_5315_read": false,
+      "validation_seeds_5316_5331_read": false
+    },
+    "next_recommended_question": "Use real public replay comparison and static source diffs instead of open-loop replay pressure: identify a state-function mechanism from V43 versus V42 or current new public code, then test it against source-locked agents with closed-loop H2H."
+  },
+  "forbidden_actions_observed": {
+    "changed_root_main_py": false,
+    "changed_actions_json": false,
+    "uploaded": false,
+    "read_validation_seeds": false,
+    "declared_v43_converged": false
+  }
+}
