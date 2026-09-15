@@ -1,0 +1,109 @@
+{
+  "candidate": {
+    "behavior_fingerprint": "92c58138b041182e37bc7c405be5db4370c1fbc205120e2ec69b2ee245fc6f15",
+    "canonical_sha256_v3": "b46d83d7b93d293bc9d3272956cc4eceff9c356f374d723fc698f71c7a32454e",
+    "kernel": "ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race",
+    "name": "v44",
+    "package": "dist/sub-v44-isolated.tar.gz",
+    "package_sha256": "562c175b6e5d6f033323ca879a88e8dbd0992111f322e768c2e72953bb070cf6",
+    "source_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f"
+  },
+  "card_id": "CARD-OSS-V44-REPRODUCTION",
+  "class": "PRODUCTION_CANDIDATE",
+  "confirmation": {
+    "v42": {
+      "ci_high": 1.0,
+      "ci_low": 0.8063865817272802,
+      "crashes": 0,
+      "draws": 0,
+      "game_count": 32,
+      "game_draws": 0,
+      "game_losses": 0,
+      "game_wins": 32,
+      "losses": 0,
+      "n": 16,
+      "paired_score": 1.0,
+      "verdict": "STRICTLY_BETTER",
+      "wins": 16
+    },
+    "v43": {
+      "ci_high": 1.0,
+      "ci_low": 0.8063865817272802,
+      "crashes": 0,
+      "draws": 0,
+      "game_count": 32,
+      "game_draws": 0,
+      "game_losses": 0,
+      "game_wins": 32,
+      "losses": 0,
+      "n": 16,
+      "paired_score": 1.0,
+      "verdict": "STRICTLY_BETTER",
+      "wins": 16
+    }
+  },
+  "decided_at": "2026-09-15T16:06:57.149302+00:00",
+  "decision": "READY_TO_UPLOAD_CHALLENGER",
+  "decision_reason": "V44 is source-locked, passed the three-anchor continuation screen, beat both source-locked V43 and V42 on the preregistered confirmation seeds, passed package smoke, and submission_guard allowed the artifact as a new challenger.",
+  "evidence": {
+    "capture": "replay_catalog/references/oss-captures-2026-09-15-v44.json",
+    "package_audit": "src/agent/experiments/results/oss_v44_reproduction/package_audit.json",
+    "submission_guard": "src/agent/experiments/results/oss_v44_reproduction/submission_guard.json",
+    "triage_summary": "src/agent/experiments/results/oss_v44_reproduction/anchor_triage_summary.json",
+    "v44_vs_v42_confirmation": "src/agent/experiments/results/oss_v44_reproduction/v44_vs_v42_confirmation.json",
+    "v44_vs_v43_confirmation": "src/agent/experiments/results/oss_v44_reproduction/v44_vs_v43_confirmation.json"
+  },
+  "notes": [
+    "The three-anchor panel is SATURATED_NO_RESOLUTION for ranking, but it was used only as a continuation screen.",
+    "The confirmation gate is a separate source-locked direct H2H gate against V43 and V42.",
+    "The package-level result does not prove EXP283 causal value; it authorizes the V44 package as a challenger."
+  ],
+  "release_verification": {
+    "boundary_scan": "BOUNDARY SCAN OK",
+    "json_parse": "552 files OK",
+    "oss_mechanism_inventory_validate": "OK",
+    "production_package_check": "PACKAGE OK",
+    "pytest": "753 passed, 93 deselected",
+    "run_episode_seed_5399": "DONE/DONE",
+    "smoke720": "SMOKE720 AGENT OK",
+    "submission_guard": {
+      "allowed": true,
+      "artifact_id": "ART-AHMED-V44-ISOLATED",
+      "canonical_sha256": "b46d83d7b93d293bc9d3272956cc4eceff9c356f374d723fc698f71c7a32454e",
+      "canonical_sha256_v1": "a1c8541946295c2825889adca28f1445dd5409ac2083178c65eb4de3e7a2f847",
+      "canonical_sha256_v2": "2176c8ed1190d0c23ce28490728e63d546fae9ff989ba348d2122101ac86e4d8",
+      "canonical_sha256_v3": "b46d83d7b93d293bc9d3272956cc4eceff9c356f374d723fc698f71c7a32454e",
+      "reason": "new challenger package and behavior fingerprint",
+      "role": "challenger"
+    },
+    "v44_package_smoke": "OK"
+  },
+  "triage": {
+    "panel_resolution": "SATURATED_NO_RESOLUTION",
+    "placement": "SATURATED_NO_RESOLUTION",
+    "relations": {
+      "high": "ABOVE",
+      "middle": "ABOVE",
+      "weak": "ABOVE"
+    }
+  },
+  "upload": {
+    "archive": "dist/sub-v44-isolated.tar.gz",
+    "behavior_fingerprint": "92c58138b041182e37bc7c405be5db4370c1fbc205120e2ec69b2ee245fc6f15",
+    "canonical_sha256_v3": "b46d83d7b93d293bc9d3272956cc4eceff9c356f374d723fc698f71c7a32454e",
+    "latest_two_after_upload_observation": [
+      "56258575",
+      "56246289"
+    ],
+    "package_sha256": "562c175b6e5d6f033323ca879a88e8dbd0992111f322e768c2e72953bb070cf6",
+    "status": "PENDING",
+    "submission_id": "56258575",
+    "submission_limits_after_upload": {
+      "numAllowedNow": 3,
+      "numToday": 2,
+      "numTotal": 51
+    },
+    "uploaded_at": "2026-09-15T16:07:13.717000+00:00"
+  },
+  "upload_status": "UPLOADED_WAITING_PUBLIC"
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "oss_notebook_capture_index",
+  "captured_at": "2026-09-15T15:38:24.714683+00:00",
+  "source": "python tools/open_source_lineage_ingest.py --source rohitt94/kaggriculture-route-replay-agent",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "note": "Notebook cells were not executed. Hash/digest equivalence only removes wrappers from the experimental candidate set; it is not a ranking or promotion gate.",
+  "captures": [
+    {
+      "kernel_id": "rohitt94/kaggriculture-route-replay-agent",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-15T15:38:16.537164+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull rohitt94/kaggriculture-route-replay-agent -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260915_latest\\rohitt94__kaggriculture-route-replay-agent\\capture-23g2_fts -m",
+      "source_url": "https://www.kaggle.com/code/rohitt94/kaggriculture-route-replay-agent",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260915_latest\\rohitt94__kaggriculture-route-replay-agent\\capture-23g2_fts\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "rohitt94/kaggriculture-route-replay-agent",
+        "id_no": 134322841,
+        "title": "Kaggriculture_Route_Replay_Agent",
+        "code_file": "kaggriculture-route-replay-agent.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": true,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+        "machine_shape": "NvidiaTeslaT4"
+      },
+      "notebook_sha256": "5ad4cdcccf76ea1356340eed6c651ed0f5a1cdeafe9137cf44a92f568c79becd",
+      "decoded_main_sha256": "1b1da245d739ff6721e9137c6794a2cb7e3915f3ec04f23324338f97be5fd2bb",
+      "extract_path": ".research/open_source/extracted_agents/rohitt94__kaggriculture-route-replay-agent/capture-mjk0euxp/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260915_latest/rohitt94__kaggriculture-route-replay-agent/capture-23g2_fts/kaggriculture-route-replay-agent.ipynb",
+          "sha256": "5ad4cdcccf76ea1356340eed6c651ed0f5a1cdeafe9137cf44a92f568c79becd",
+          "bytes": 285716
+        },
+        {
+          "path": ".research/open_source/pulls_20260915_latest/rohitt94__kaggriculture-route-replay-agent/capture-23g2_fts/kernel-metadata.json",
+          "sha256": "3727e35851c556d50f98f6b54b7d7c2b54ac45b7e675f764f3c3b90609d79b58",
+          "bytes": 654
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/rohitt94__kaggriculture-route-replay-agent/capture-mjk0euxp/main.py",
+          "sha256": "1b1da245d739ff6721e9137c6794a2cb7e3915f3ec04f23324338f97be5fd2bb",
+          "bytes": 274660,
+          "extract_kind": "writefile"
+        }
+      ],
+      "identity_probe": {
+        "seed": 0,
+        "status": "DONE",
+        "error": null,
+        "digest": "08b57dc48e7aed2277e75c26d91344face2485e5a14611ab74f5145eac2de45c",
+        "steps": 720,
+        "reward": 204781.0
+      },
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    }
+  ],
+  "dedup": {
+    "main_sha256": {},
+    "g0_pass_digest": {}
+  }
+}

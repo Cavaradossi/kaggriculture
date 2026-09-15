@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "oss_notebook_capture_index",
+  "captured_at": "2026-09-15T15:42:20.185405+00:00",
+  "source": "python tools/open_source_lineage_ingest.py --source ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "note": "Notebook cells were not executed. Hash/digest equivalence only removes wrappers from the experimental candidate set; it is not a ranking or promotion gate.",
+  "captures": [
+    {
+      "kernel_id": "ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-15T15:42:07.498248+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260915_v44\\ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race\\capture-wx5pteza -m",
+      "source_url": "https://www.kaggle.com/code/ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260915_v44\\ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race\\capture-wx5pteza\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race",
+        "id_no": 134503624,
+        "title": "Kaggriculture V44: Winning the Same-Turn Sale Race",
+        "code_file": "kaggriculture-v44-winning-the-same-turn-sale-race.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "56dcf3e7e39928c43a12ec3040c75008677275a2d169a9eb48852dd3932d0b53",
+      "decoded_main_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+      "extract_path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race/capture-0cy6fglh/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260915_v44/ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race/capture-wx5pteza/kaggriculture-v44-winning-the-same-turn-sale-race.ipynb",
+          "sha256": "56dcf3e7e39928c43a12ec3040c75008677275a2d169a9eb48852dd3932d0b53",
+          "bytes": 379296
+        },
+        {
+          "path": ".research/open_source/pulls_20260915_v44/ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race/capture-wx5pteza/kernel-metadata.json",
+          "sha256": "2499ce259107b442bd1322def21a819246d6423c4f471bf7210becbc7a200ca7",
+          "bytes": 698
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race/capture-0cy6fglh/main.py",
+          "sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+          "bytes": 327314,
+          "extract_kind": "source_bytes"
+        }
+      ],
+      "identity_probe": {
+        "seed": 0,
+        "status": "DONE",
+        "error": null,
+        "digest": "08b57dc48e7aed2277e75c26d91344face2485e5a14611ab74f5145eac2de45c",
+        "steps": 720,
+        "reward": 204781.0
+      },
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    }
+  ],
+  "dedup": {
+    "main_sha256": {},
+    "g0_pass_digest": {}
+  }
+}

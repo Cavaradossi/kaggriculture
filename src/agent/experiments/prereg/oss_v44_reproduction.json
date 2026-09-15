@@ -1,0 +1,93 @@
+{
+  "card_id": "CARD-OSS-V44-REPRODUCTION",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "UPLOADED_WAITING_PUBLIC",
+  "submission_capable": true,
+  "distance_to_upload": "three_anchor_triage -> direct_confirmation -> release_gate -> package_guard -> upload",
+  "problem_ids": [
+    "EVAL-01",
+    "POLICY-01"
+  ],
+  "registered_at": "2026-09-15T16:10:00+00:00",
+  "hypothesis": "Ahmed V44's same-turn sale-race state guard improves the V43/V42 family against the current high anchor without sacrificing performance against independent reference families.",
+  "observation": "The V44 source adds EXP283, which detects a same-turn sale race and extends the R37 sale-retention horizon from 8 to 24 when the observed route and sale prefix indicate direct competition. The fixed seed-0 probe is behavior-equivalent to several existing agents, so it is identity evidence only.",
+  "assumption": "The sale-race condition occurs often enough in closed-loop games for the longer retention horizon to change actions, and the change improves paired outcomes rather than merely terminal cash.",
+  "falsifiable_prediction": "Compared with V42 and V43 on fresh seeds, V44 should show at least one reproducible sale-race-triggered action difference and a positive seed-cluster paired result; against independent anchors, it must not show a material failure pattern or runtime/status defect.",
+  "solution": "Use the captured V44 source bytes as an isolated file agent. First run the existing three-anchor locator against V42, Lynn V4, and shop0913. If V44 is above the high anchor or otherwise meets the continuation condition, run the preregistered direct confirmation against V42 and two independent reference agents on a disjoint seed block.",
+  "candidate": {
+    "name": "v44",
+    "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race/capture-0cy6fglh/main.py",
+    "sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+    "capture": "replay_catalog/references/oss-captures-2026-09-15-v44.json"
+  },
+  "anchors": {
+    "high": {
+      "name": "ahmed_v42",
+      "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
+      "sha256": "ffeb182b4dfcba9f8be87b45549a3259e6497898d37925dcfab061cb97aa81ae"
+    },
+    "middle": {
+      "name": "lynn_v4",
+      "path": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py"
+    },
+    "weak": {
+      "name": "shop0913",
+      "path": ".research/open_source/extracted_agents/shop0913/main.py"
+    }
+  },
+  "splits": {
+    "triage": {
+      "lo": 5364,
+      "hi": 5371,
+      "games": 48,
+      "seats": "both"
+    },
+    "confirmation": {
+      "lo": 5372,
+      "hi": 5387,
+      "games_per_opponent": 32,
+      "seats": "both"
+    },
+    "validation": {
+      "lo": 5388,
+      "hi": 5403,
+      "sealed_unread": true
+    }
+  },
+  "metrics": [
+    "DONE/DONE and crash count",
+    "per-game cash W/D/L",
+    "seed-clustered W/D/L and Wilson interval",
+    "sale-race trigger and action-path difference evidence",
+    "runtime and package validity"
+  ],
+  "gates": {
+    "triage_continue": "zero crashes and a placement that justifies direct confirmation; triage never authorizes upload",
+    "confirmation": "V44 must have seed-cluster Wilson lower bound above 0.5 against V42, no crash or illegal action, and no material regression against both independent reference agents",
+    "upload": "release verification, canonical package hash, fixed-probe fingerprint, submission_guard allowed, current limits allow a challenger, and latest-two safety is preserved"
+  },
+  "compute": {
+    "triage_workers": 1,
+    "confirmation_workers": 2,
+    "note": "Workers are candidate-anchor pair concurrency. Keep them at or below pair count; Windows starts conservatively to avoid nested isolated-agent memory pressure."
+  },
+  "stop_conditions": [
+    "source SHA-256 drift",
+    "seed block collision",
+    "any crash, illegal action, or non-DONE result",
+    "V44 below the weak anchor in triage",
+    "confirmation fails the V42 or independent-reference gate"
+  ],
+  "forbidden": [
+    "root main.py, actions.json, or LICENSE.txt changes",
+    "using author scores or notebook claims as H2H evidence",
+    "upload before all gates pass",
+    "reading sealed validation or holdout before the confirmation gate passes",
+    "treating the V44 mechanism as causally confirmed from package-level H2H alone"
+  ],
+  "upload": {
+    "submission_id": "56258575",
+    "uploaded_at": "2026-09-15T16:07:13.717000+00:00",
+    "status_at_upload": "PENDING"
+  }
+}

@@ -216,12 +216,34 @@
       "license_review": "SKIPPED_BY_OPERATOR",
       "evidence": "src/agent/experiments/results/oss_v43_reproduction/decision.json",
       "note": "Isolated source-bytes reproduction of Ahmed V43. Uploaded after release verification and a preregistered direct H2H gate against source-locked V42. The package-level panel is SATURATED_NO_RESOLUTION for ranking; no incumbent promotion or restore."
+    },
+    {
+      "artifact_id": "ART-AHMED-V44-ISOLATED",
+      "submission_ids": [
+        "56258575"
+      ],
+      "canonical_sha256": "b46d83d7b93d293bc9d3272956cc4eceff9c356f374d723fc698f71c7a32454e",
+      "canonical_sha256_v1": "a1c8541946295c2825889adca28f1445dd5409ac2083178c65eb4de3e7a2f847",
+      "canonical_sha256_v2": "2176c8ed1190d0c23ce28490728e63d546fae9ff989ba348d2122101ac86e4d8",
+      "canonical_sha256_v3": "b46d83d7b93d293bc9d3272956cc4eceff9c356f374d723fc698f71c7a32454e",
+      "package_sha256": "562c175b6e5d6f033323ca879a88e8dbd0992111f322e768c2e72953bb070cf6",
+      "source_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+      "source": "dist/sub-v44-isolated.tar.gz",
+      "package_commit": null,
+      "behavior_fingerprint": "92c58138b041182e37bc7c405be5db4370c1fbc205120e2ec69b2ee245fc6f15",
+      "behavior_fingerprint_note": "Fixed closed-loop digest over V44 vs source-locked V43 and V42 confirmation cluster summaries on seeds 5372-5387; seed-0 PASS digest is shared with V43 and is too weak for this family.",
+      "source_tag": "sub/2026-09-15-ahmed-v44-isolated-56258575",
+      "status": "WAITING_FOR_CONVERGENCE",
+      "restore_eligible": false,
+      "license_review": "SKIPPED_BY_OPERATOR",
+      "evidence": "src/agent/experiments/results/oss_v44_reproduction/decision.json",
+      "note": "Isolated source-bytes reproduction of Ahmed V44. Uploaded after preregistered three-anchor continuation and direct H2H confirmation against V43 and V42. Package-level H2H does not prove EXP283 causal value."
     }
   ],
   "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
   "anchor_submission_ids": [
-    "56246289",
-    "56235304"
+    "56258575",
+    "56246289"
   ],
-  "anchor_captured_at": "2026-09-15T05:21:59.153000+00:00"
+  "anchor_captured_at": "2026-09-15T16:07:13.717000+00:00"
 }

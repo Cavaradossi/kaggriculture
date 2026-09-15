@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kind": "oss_mechanism_inventory",
-  "captured_at": "2026-09-15T14:17:15.309147+00:00",
-  "source": "Derived from replay_catalog/references/oss-families.json, oss-captures-2026-09-14*.json, oss-kernel-list-2026-09-15-search.json, oss-captures-2026-09-15-search.json, and static source scans of ignored .research/open_source/extracted_agents. Notebook cells were not executed.; updated with oss-captures-2026-09-15-public-refresh-victory.json and public_refresh_victory anchor triage.; updated with oss-captures-2026-09-15-v43.json and oss_v43_reproduction package H2H.; updated with v43_late_economy_candidate R95 paired-shift train signal.; updated with oss-captures-2026-09-15-late.json and oss_late_refresh anchor triage.",
+  "captured_at": "2026-09-15T16:07:13.717000+00:00",
+  "source": "Derived from replay_catalog/references/oss-families.json, oss-captures-2026-09-14*.json, oss-kernel-list-2026-09-15-search.json, oss-captures-2026-09-15-search.json, and static source scans of ignored .research/open_source/extracted_agents. Notebook cells were not executed.; updated with oss-captures-2026-09-15-public-refresh-victory.json and public_refresh_victory anchor triage.; updated with oss-captures-2026-09-15-v43.json and oss_v43_reproduction package H2H.; updated with v43_late_economy_candidate R95 paired-shift train signal.; updated with oss-captures-2026-09-15-late.json and oss_late_refresh anchor triage.; updated with oss-captures-2026-09-15-v44.json and CARD-OSS-V44-REPRODUCTION confirmation/upload.",
   "owner": "docs/OPEN_SOURCE_COMPARISON.md explains human-readable conclusions; this JSON is the machine-readable mechanism ledger.",
   "evidence_policy": [
     "Author claims stay UNVERIFIED_CLAIM until reproduced locally.",
@@ -276,6 +276,19 @@
       "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-late.json",
       "parent": null,
       "edge_type": null
+    },
+    {
+      "node_id": "ahmed_v44",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v44",
+      "source": "ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race",
+      "source_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-v44.json",
+      "parent": "ahmed_v43",
+      "edge_type": "DERIVED_FROM",
+      "claim_status": "CLOSED_LOOP_CONFIRMED"
     }
   ],
   "mechanisms": [
@@ -712,9 +725,9 @@
       "change_vs_parent": "modified",
       "observation": "In the V43 late-economy train screen, disabling the R95 wheat replenishment wrapper against V42 moved 6 aligned opponent/seed/seat cells from draw to win, regressed 0 cells, and left 10 unchanged.",
       "assumption": "The R95 replenishment wrapper can over-preserve or mistime wheat supply in some V42-family states, preventing small paired wins that are otherwise available.",
-      "solution": "Treat disabling or gating R95 as a candidate-discovery signal; do not remove it in production without an independent\u65cf\u5916 closed-loop card.",
+      "solution": "Treat disabling or gating R95 as a candidate-discovery signal; do not remove it in production without an independent族外 closed-loop card.",
       "intuition_verdict": "QUESTIONABLE",
-      "falsifiable_test": "On fresh seeds and\u65cf\u5916 anchors, compare source-locked V43 with an R95-disabled or gated variant on aligned opponent/seed/seat cells; require non-regressing paired shifts plus a preregistered closed-loop gate before promotion.",
+      "falsifiable_test": "On fresh seeds and族外 anchors, compare source-locked V43 with an R95-disabled or gated variant on aligned opponent/seed/seat cells; require non-regressing paired shifts plus a preregistered closed-loop gate before promotion.",
       "composable": "state_function",
       "ablatable": true,
       "measured": {
@@ -986,6 +999,51 @@
       "required_context": [],
       "risk": [
         "invalid_source"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v44",
+      "node_id": "ahmed_v44",
+      "parent": "ahmed_v43",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "_EXP283_SAME_TURN_SALE_RACE",
+      "inherited_from": "ahmed_v43",
+      "change_vs_parent": "added",
+      "observation": "Static diff shows V44 detects same-route same-turn sale races and extends the R37 sale-retention horizon from 8 to 24 when the opponent appears able to sell newly delivered goods first.",
+      "assumption": "Holding saleable inventory longer during direct same-turn competition can avoid losing the local sale race and improve paired W/D/L without creating larger stale-inventory failures.",
+      "solution": "Add a state-function guard that checks route similarity, recent shed delivery, and competing sale timing before expanding the sale horizon.",
+      "intuition_verdict": "SOUND",
+      "falsifiable_test": "Run source-locked V44 against V43 and V42 on fresh paired seeds; require zero crashes and seed-cluster Wilson lower bound above 0.5. A later causal test must ablate EXP283 inside V44 and preserve all other wrappers.",
+      "composable": "state_function",
+      "ablatable": "unknown",
+      "measured": {
+        "status": "PACKAGE_LEVEL_CLOSED_LOOP_CONFIRMED",
+        "trigger_rate": "not_measured",
+        "effect_size": {
+          "v44_vs_v43": "16W/0D/0L seed clusters; 32W/0D/0L games; Wilson95 lower 0.806 on seeds 5372-5387",
+          "v44_vs_v42": "16W/0D/0L seed clusters; 32W/0D/0L games; Wilson95 lower 0.806 on seeds 5372-5387"
+        },
+        "evidence_path": "src/agent/experiments/results/oss_v44_reproduction/decision.json"
+      },
+      "attribution": {
+        "source": "ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race",
+        "author": "ahmedberatozer",
+        "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-v44.json"
+      },
+      "claim_status": "CLOSED_LOOP_CONFIRMED",
+      "negative_evidence": "Package-level H2H does not prove EXP283 is the causal mechanism; seed-0 PASS digest is shared with V43 and cannot identify this late sale-race behavior.",
+      "required_context": [
+        "Ahmed V43/V42 route chassis",
+        "R37 sale horizon wrapper",
+        "same-turn sale-race state condition"
+      ],
+      "risk": [
+        "same_family_confirmation",
+        "mechanism_not_ablated",
+        "trigger_rate_unmeasured"
       ]
     }
   ]

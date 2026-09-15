@@ -1,5 +1,32 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-15，V44）
+
+`CARD-OSS-V44-REPRODUCTION` 已完成并上传，状态为
+`UPLOADED_WAITING_PUBLIC` / `WAITING_FOR_CONVERGENCE`，class 为
+`PRODUCTION_CANDIDATE`。它承接 Ahmed V44 的直接来源捕获：
+`ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race`。
+V44 的源码 SHA-256 为 `797d9bca...10264e2f`，seed-0 探针为
+`DONE` / `204781.0`，但探针只作身份检查，不能替代闭环比较。
+
+本卡的观察是 V44 新增 `EXP283` 同回合销售竞争保护：在检测到路线和
+销售前缀形成抢售时，将 `_R37` 销售保留窗口从 8 延长到 24。假设该
+状态条件在闭环中可触发且改善胜负，而非只改善终局现金。三锚定位使用
+新种子 `5364–5371`，对 V42、Lynn V4、shop0913 均为 `ABOVE`，但整体
+仍是 `SATURATED_NO_RESOLUTION`，只作继续门，不作排序或上传授权。
+确认段使用 `5372–5387`：V44 对 V43 为 `16W/0D/0L` seed clusters、
+`32W/0D/0L` games，Wilson lower `0.806`；对 V42 同为
+`16W/0D/0L` seed clusters、`32W/0D/0L` games，Wilson lower `0.806`；
+0 crash。`5388–5403` 保持封存未读。
+
+发布验证通过：`753 passed, 93 deselected`，JSON 解析 552 个文件 OK，
+机制账本校验 OK，`boundary_scan` OK，`smoke720` OK，`run_episode`
+seed `5399` 为 `DONE/DONE`，production package check OK，V44 隔离包
+smoke OK，`submission_guard` allowed。V44 上传为 `56258575`，上传时间
+**2026-09-15T16:07:13.717000+00:00**，同刻 `PENDING`。至少
+**2026-09-15T18:07:13.717000+00:00** 后再观察，不按早期分数轮换。
+包级结果不证明 `_EXP283` 的因果价值；机制账本中保留为可复核候选。
+
 ## 当前研究卡状态（2026-09-15，最新）
 
 `CARD-OSS-LATE-REFRESH` 已完成三锚定位，状态为

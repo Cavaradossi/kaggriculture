@@ -1,5 +1,13 @@
 # Kaggriculture Experiment History
 
+## 2026-09-15 CARD-OSS-V44-REPRODUCTION
+
+- **Class/status**: `PRODUCTION_CANDIDATE`; completed as `UPLOADED_WAITING_PUBLIC`.
+- **Source**: `ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race`; captured in `replay_catalog/references/oss-captures-2026-09-15-v44.json`; source SHA-256 `797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f`.
+- **Result**: three-anchor triage was `SATURATED_NO_RESOLUTION` for ranking but above all anchors. Direct confirmation on seeds `5372-5387` gave V44 vs V43 `16W/0D/0L` seed clusters and V44 vs V42 `16W/0D/0L`, zero crashes, Wilson lower `0.806`.
+- **Upload**: `56258575` at `2026-09-15T16:07:13.717000+00:00`; package `dist/sub-v44-isolated.tar.gz`, canonical v3 `b46d83d7b93d293bc9d3272956cc4eceff9c356f374d723fc698f71c7a32454e`.
+- **Boundary**: package-level H2H supports V44 as a challenger; it does not prove `_EXP283_SAME_TURN_SALE_RACE` causal value because no V44 ablation was run.
+
 ## 2026-09-15 CARD-OSS-MECHANISM-INVENTORY-AND-ANCHOR-TRIAGE
 
 - 假设：把开源方案拆成 lineage DAG 节点和机制行，比单一强弱表更适合管理后续缝合；当前公开代码刷新可用三锚 intake 低成本定位。
