@@ -19,6 +19,27 @@
       "evidence": "src/agent/experiments/results/public_refresh_victory/v43_loss_replay_diagnosis.json",
       "interpretation": "The two selected V43 public losses are near-mirror, clone-like matchups with small margins. They are useful for mirror fragility diagnosis but do not justify replacing V43 or declaring it converged weakly."
     },
+    "v43_followup_window": {
+      "evidence": "replay_catalog/references/onlyfarms-submission-episodes-2026-09-15-v43-followup.json",
+      "captured_at": "2026-09-15T07:28:25.659098+00:00",
+      "submission_id": 56246289,
+      "public_games": 38,
+      "wins": 32,
+      "draws": 1,
+      "losses": 5,
+      "mean_margin": 20833.5,
+      "median_margin": 12935.0,
+      "public_score_observation": "CLI submission list observed V43 publicScore at 2567.8 near this follow-up; the score was still in the active window and is not a convergence conclusion."
+    },
+    "v43_followup_loss_diagnosis": {
+      "evidence": "src/agent/experiments/results/public_refresh_victory/v43_loss_replay_diagnosis_followup.json",
+      "loss_class_counts": {
+        "NEAR_MIRROR_SMALL_MARGIN": 3,
+        "DIVERGENT_SMALL_MARGIN": 1,
+        "DIVERGENT_LATE_ECONOMY_GAP": 1
+      },
+      "interpretation": "The expanded loss set still mostly diagnoses mirror or same-lineage fragility. Episode 109205382 against c0nrad is the strongest non-mirror clue: V43 held an earlier cash lead, then lost a late economy gap. This is a mechanism-search lead, not a verdict on V43 convergence."
+    },
     "public_code_refresh": {
       "capture_index": "replay_catalog/references/oss-captures-2026-09-15-public-refresh-victory.json",
       "captured_notebooks": 9,
