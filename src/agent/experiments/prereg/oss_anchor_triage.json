@@ -1,0 +1,84 @@
+{
+  "card_id": "CARD-OSS-ANCHOR-TRIAGE",
+  "class": "FOUNDATION",
+  "status": "DECIDED_ACCEPT_FOUNDATION",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "problem_ids": [
+    "EVAL-01"
+  ],
+  "registered_at": "2026-09-15T00:00:00+00:00",
+  "hypothesis": "A three-anchor intake screen can cheaply place newly ingested public agents without pretending that a single head-to-head result or a saturated same-family panel is a total order.",
+  "observation_assumption_solution": {
+    "observation": "Recent public-code panels saturated against old examiners, while same-family head-to-heads and public scores were not transitive enough to authorize ranking or upload.",
+    "assumption": "A high, middle, and weak anchor set gives more information than only challenging the current local leader, yet remains cheap enough for frequent public-code refreshes.",
+    "solution": "Search with the kaggriculture filter, ingest with provenance, deduplicate by source bytes and identity probe, then run each surviving candidate against exactly three source-locked anchors in both seats over a preregistered seed block.",
+    "conclusion_boundary": "The screen only decides whether a candidate deserves a wider ladder or closed-loop production card. It never authorizes upload, restore, production changes, or final online ordering."
+  },
+  "inputs": {
+    "search_command": "kaggle kernels list --competition kaggriculture --search kaggriculture --sort-by dateRun --csv",
+    "ingest_tool": "tools/open_source_lineage_ingest.py",
+    "candidate_source": "public notebook captures with captured_at, source, kind, source SHA-256, capture ref, and family status when known",
+    "anchor_roles": [
+      "high",
+      "middle",
+      "weak"
+    ]
+  },
+  "method": {
+    "dedup": [
+      "reject duplicate candidate source bytes before execution",
+      "record seed-0 PASS digest when available as identity evidence only",
+      "do not treat notebook title, author claim, or single probe as ranking evidence"
+    ],
+    "smoke": "Use IsolatedFileAgent-compatible file execution. Do not use tools/smoke720.py for arbitrary public agents because it ignores --agent.",
+    "triage": "candidate versus each anchor, both seats, fixed preregistered seeds, seed-clustered W/D/L",
+    "placement": [
+      "ABOVE_HIGH_ANCHOR",
+      "BETWEEN_HIGH_AND_MIDDLE_ANCHORS",
+      "BETWEEN_MIDDLE_AND_WEAK_ANCHORS",
+      "AROUND_WEAK_ANCHOR",
+      "BELOW_WEAK_ANCHOR",
+      "SATURATED_NO_RESOLUTION"
+    ],
+    "ranking": "Emit Bradley-Terry-ready pair records for later fitting. Do not use raw win count as a total order."
+  },
+  "metrics": [
+    "DONE/DONE and crash count",
+    "per-game cash W/D/L",
+    "seed-clustered W/D/L and paired_score per candidate-anchor pair",
+    "placement bucket relative to high/middle/weak anchors",
+    "SATURATED_NO_RESOLUTION when every anchor supplies no losing observation"
+  ],
+  "compute_budget": {
+    "default_workers": 1,
+    "guidance": "workers means candidate-anchor pair concurrency; keep workers <= pair count, and use 1-2 on Windows until memory is observed",
+    "seed_policy": "This foundation card reserves no Wilson seeds. Each future outcome-bearing triage run must preregister its own unused seed block before execution."
+  },
+  "gates": {
+    "tool_acceptance": "contract tests pass and the tool rejects unfiltered search, duplicate candidates, incomplete anchors, and source hash drift",
+    "candidate_continue": "a future candidate may advance only to a wider ladder or production-candidate card, not directly to upload",
+    "saturation": "if placement is SATURATED_NO_RESOLUTION, keep raw data but emit no ranking or accept conclusion"
+  },
+  "forbidden": [
+    "Kaggle upload",
+    "restore",
+    "production main.py changes",
+    "claiming local anchor placement as online leaderboard order",
+    "using license status as strategy ranking input",
+    "running a second research card on this branch"
+  ],
+  "deliverables": [
+    "tools/oss_anchor_triage.py",
+    "tests/t0_contract/test_oss_anchor_triage.py",
+    "src/agent/experiments/prereg/oss_anchor_triage.json",
+    "src/agent/experiments/results/oss_anchor_triage/decision.json",
+    "docs/RESEARCH.md"
+  ],
+  "decision": {
+    "decided_at": "2026-09-15T00:00:00+00:00",
+    "status": "DECIDED_ACCEPT_FOUNDATION",
+    "evidence": "src/agent/experiments/results/oss_anchor_triage/decision.json",
+    "next": "STOP_AND_REPORT. No outcome-bearing triage run starts on this branch."
+  }
+}

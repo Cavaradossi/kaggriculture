@@ -1,0 +1,40 @@
+{
+  "card_id": "CARD-OSS-ANCHOR-TRIAGE",
+  "class": "FOUNDATION",
+  "status": "DECIDED_ACCEPT_FOUNDATION",
+  "decided_at": "2026-09-15T00:00:00+00:00",
+  "summary": "Implemented the three-anchor intake tool for newly ingested public agents. The tool is a cheap locator, not an upload gate.",
+  "implemented": [
+    "Required Kaggle public-code search command with --search kaggriculture",
+    "candidate source SHA-256 guard",
+    "duplicate candidate source-byte rejection before execution",
+    "exactly three anchor roles: high, middle, weak",
+    "both-seat candidate-anchor execution using IsolatedFileAgent through winrate_gate",
+    "seed-clustered pair summaries",
+    "SATURATED_NO_RESOLUTION classification when all anchors supply no losing observation",
+    "Bradley-Terry-ready pair records for later fitting",
+    "worker clamping to candidate-anchor pair count"
+  ],
+  "not_done": [
+    "No new public code was pulled in this card",
+    "No candidate was run against real anchors in this card",
+    "No Wilson seed block was reserved or consumed",
+    "No production file, latest-two slot, package, restore, or upload was changed"
+  ],
+  "validation": {
+    "focused_pytest": {
+      "command": ".venv\\Scripts\\python.exe -m pytest -q tests\\t0_contract\\test_oss_anchor_triage.py tests\\t0_contract\\test_public_candidate_screen.py",
+      "result": "18 passed"
+    },
+    "json_parse": "src/agent/experiments/prereg/oss_anchor_triage.json parsed successfully",
+    "diff_check": "git diff --check passed"
+  },
+  "decision_boundary": [
+    "Anchor triage can decide whether a newly ingested source-distinct public agent deserves a wider ladder or a separate closed-loop card.",
+    "Anchor triage does not create a final ranking under non-transitivity.",
+    "Anchor triage does not authorize upload, restore, production changes, or slot rotation.",
+    "A future outcome-bearing run must preregister concrete candidates, anchors, unused seeds, and stop rules on a fresh experiment card."
+  ],
+  "next_card": "STOP_AND_REPORT_NO_PLAN_READY",
+  "next_card_reason": "The instrument is ready. The next outcome-bearing action depends on the next source refresh and concrete deduplicated candidate set, so this branch must stop instead of starting a second card."
+}
