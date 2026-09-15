@@ -63,12 +63,10 @@ def compare_paths(
     candidate = run_arm(candidate_path)
     control = run_arm(control_path)
     count = min(len(candidate["actions"]), len(control["actions"]))
-    changed_steps = [
-        step
-        for step in range(count)
-        if candidate["actions"][step] != control["actions"][step]
-    ]
-    late_steps = [step for step in changed_steps if step >= 18 * 24]
+    changed_steps, late_steps = summarize_action_changes(
+        candidate["actions"],
+        control["actions"],
+    )
     return {
         "seed": seed,
         "candidate_first": candidate_first,
@@ -85,6 +83,21 @@ def compare_paths(
         "late_changed": bool(late_steps),
         "late_change_count": len(late_steps),
     }
+
+
+def summarize_action_changes(
+    candidate_actions: list,
+    control_actions: list,
+    late_start_step: int = 18 * 24,
+) -> tuple[list[int], list[int]]:
+    count = min(len(candidate_actions), len(control_actions))
+    changed_steps = [
+        step
+        for step in range(count)
+        if candidate_actions[step] != control_actions[step]
+    ]
+    late_steps = [step for step in changed_steps if step >= late_start_step]
+    return changed_steps, late_steps
 
 
 def main() -> int:

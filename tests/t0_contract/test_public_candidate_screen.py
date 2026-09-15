@@ -1,5 +1,6 @@
 from tools.public_candidate_screen import (
     classify_panel_resolution,
+    paired_shifts_vs_control,
     parse_named_path,
     parse_named_sha256,
     run_pair_jobs,
@@ -149,3 +150,51 @@ def test_panel_saturation_accepts_explicit_ci_lower_bound():
         "tschinkel": _pair_summary(1, paired_score=0.8, ci_low=1.0),
     }
     assert classify_panel_resolution(pairs, ["tschinkel"]) == "SATURATED_NO_RESOLUTION"
+
+
+def test_paired_shift_reports_discrete_improvement_under_saturation():
+    rows = [
+        {
+            "candidate": "source",
+            "opponent": "v42",
+            "seed": 1,
+            "candidate_first": True,
+            "candidate_reward": 100.0,
+            "opponent_reward": 100.0,
+            "outcome": "D",
+        },
+        {
+            "candidate": "source",
+            "opponent": "v42",
+            "seed": 2,
+            "candidate_first": True,
+            "candidate_reward": 90.0,
+            "opponent_reward": 80.0,
+            "outcome": "W",
+        },
+        {
+            "candidate": "without_r95",
+            "opponent": "v42",
+            "seed": 1,
+            "candidate_first": True,
+            "candidate_reward": 101.0,
+            "opponent_reward": 100.0,
+            "outcome": "W",
+        },
+        {
+            "candidate": "without_r95",
+            "opponent": "v42",
+            "seed": 2,
+            "candidate_first": True,
+            "candidate_reward": 90.0,
+            "opponent_reward": 80.0,
+            "outcome": "W",
+        },
+    ]
+    shifts = paired_shifts_vs_control(rows, ["source", "without_r95"], ["v42"])
+    overall = shifts["candidates"]["without_r95"]["overall"]
+    assert overall["outcome_shifts"] == {"D->W": 1, "W->W": 1}
+    assert overall["outcome_better"] == 1
+    assert overall["outcome_worse"] == 0
+    assert overall["strictly_non_regressing_outcome"] is True
+    assert shifts["candidates"]["without_r95"]["by_opponent"]["v42"]["reward_worse"] == 0
