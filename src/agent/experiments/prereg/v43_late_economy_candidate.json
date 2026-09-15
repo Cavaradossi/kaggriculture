@@ -1,0 +1,98 @@
+{
+  "card_id": "CARD-V43-LATE-ECONOMY-CANDIDATE",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "closed_loop_train_then_release",
+  "problem_ids": [
+    "POLICY-01",
+    "EVAL-01"
+  ],
+  "hypothesis": {
+    "observation": "In a captured public loss, V43 led through day 20 but fell behind after day 21 while its late farm converged toward WHEAT/CARROT plus the existing animal stack; the source contains late state-function guards R51 warehouse closure, R85 economic overlay, R95 wheat replenishment, and R97 supply protection.",
+    "assumption": "At least one late supply or warehouse guard is over-preserving a narrow physical inventory state in some closed-loop matchups, reducing the value of a more diverse terminal portfolio.",
+    "solution": "Run source-locked V43 ablations that disable one late guard at a time, plus one combined ablation, while preserving the V43 opening, tape, and all unrelated wrappers.",
+    "intuition_verdict": "QUESTIONABLE"
+  },
+  "falsifiable_test": "For each ablation, compare closed-loop cash W/D/L against source-locked V43 on disjoint seeds. The mechanism is not supported if it does not change late actions in at least one train game or if its candidate loses the preregistered paired gate.",
+  "source": {
+    "candidate": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v43-recovering-lost-harvests/capture-o62mymwp/main.py",
+    "candidate_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+    "engine": "kaggle-environments==1.32.7",
+    "captured_at": "2026-09-15T05:21:59.153000+00:00",
+    "source": "replay_catalog/references/oss-captures-2026-09-15-v43.json",
+    "kind": "oss_source_capture"
+  },
+  "data": {
+    "train_seeds": [
+      5332,
+      5333,
+      5334,
+      5335,
+      5336,
+      5337,
+      5338,
+      5339
+    ],
+    "validation_seeds": [
+      5340,
+      5341,
+      5342,
+      5343,
+      5344,
+      5345,
+      5346,
+      5347
+    ],
+    "holdout_seeds": [
+      5348,
+      5349,
+      5350,
+      5351,
+      5352,
+      5353,
+      5354,
+      5355
+    ],
+    "opponents": {
+      "v42": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
+      "tschinkel": "tests/fixtures/submissions/tschinkel/main.py",
+      "lynn_v5": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v5-timing-optimized/capture-pjwg_k9i/main.py"
+    },
+    "seats": "both"
+  },
+  "metrics": [
+    "DONE/DONE and isolated-agent failures",
+    "seed-clustered cash W/D/L and Wilson interval",
+    "late action-change rate by day 18+",
+    "terminal inventory composition",
+    "mean margin and CVaR10 as diagnostics only"
+  ],
+  "gates": {
+    "train_continue": "zero crash and at least one ablation changes a preregistered late action path without opening changes; retain at most the best two for validation",
+    "validation_pass": "candidate has Wilson lower bound above 0.5 against V43 on the validation split and is not worse than V43 against V42 and the non-family anchors by seed-cluster score",
+    "release": "validation pass, then holdout pass, full release suite, package audit, submission guard, and latest-two safety check",
+    "upload": "no upload unless one candidate passes every release gate and is explicitly classified as an upload-ready challenger"
+  },
+  "budgets": {
+    "train": "four variants x three opponents x eight seeds x two seats; workers <= pair count and start at 2",
+    "validation": "at most two variants x three opponents x eight seeds x two seats",
+    "holdout": "one frozen variant x three opponents x eight seeds x two seats",
+    "memory": "keep workers at 2 unless a measured safe increase is recorded"
+  },
+  "forbidden": [
+    "editing root main.py",
+    "changing actions.json or LICENSE.txt",
+    "using the c0nrad open-loop replay as a promotion oracle",
+    "reading validation or holdout before the preceding gate passes",
+    "Kaggle upload before release verification and submission guard"
+  ],
+  "deliverables": [
+    "tools/build_v43_late_variants.py",
+    "src/agent/experiments/results/v43_late_economy_candidate/train_screen.jsonl",
+    "src/agent/experiments/results/v43_late_economy_candidate/train_summary.json",
+    "src/agent/experiments/results/v43_late_economy_candidate/decision.json",
+    "docs/RESEARCH.md",
+    ".workbuddy/memory/2026-09-15.md"
+  ]
+}

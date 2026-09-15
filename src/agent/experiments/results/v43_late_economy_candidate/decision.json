@@ -1,0 +1,56 @@
+{
+  "card_id": "CARD-V43-LATE-ECONOMY-CANDIDATE",
+  "status": "DECIDED_INCONCLUSIVE_TRAIN_GATE",
+  "decision": "STOP_AND_REPORT",
+  "recorded_at": "2026-09-15T18:34:32+08:00",
+  "source": [
+    "src/agent/experiments/results/v43_late_economy_candidate/train_screen.jsonl",
+    "src/agent/experiments/results/v43_late_economy_candidate/train_summary.json",
+    "src/agent/experiments/results/v43_late_economy_candidate/r95_vs_source_late_actions.json",
+    "src/agent/experiments/results/v43_late_economy_candidate/r97_vs_source_late_actions.json"
+  ],
+  "source_note": "The experiment run completed on 2026-09-15; this record timestamp is the repository decision record time, not an external capture claim.",
+  "train": {
+    "games": 240,
+    "candidates": 5,
+    "opponents": [
+      "v42",
+      "tschinkel",
+      "lynn_v5"
+    ],
+    "seeds": [
+      5332,
+      5333,
+      5334,
+      5335,
+      5336,
+      5337,
+      5338,
+      5339
+    ],
+    "seats": "both",
+    "crashes": 0,
+    "status": "DONE"
+  },
+  "gate_checks": {
+    "zero_crash": true,
+    "late_action_change": false,
+    "train_continue": false,
+    "validation_read": false,
+    "holdout_read": false,
+    "upload_authorized": false
+  },
+  "observations": [
+    "The source-locked V43, R51-disabled, R95-disabled, and R95+R97-disabled arms had no losing observation against the complete train panel, so those panel summaries are SATURATED_NO_RESOLUTION and cannot rank the arms.",
+    "R51 produced no observed outcome or action difference in the train screen.",
+    "R95 changed actions at steps 252, 254, 256, and 343 in some V42 closed-loop games, all before step 432 (day 18), and never changed a day-18-or-later action in the eight train seeds and two seats.",
+    "R97 changed only steps 343 and 362 in the V42 path comparison, also before day 18; disabling it reduced the V42 comparison from the source arm's 4W/12D/0L to 2W/6D/8L over 16 games.",
+    "All 240 train games completed with zero recorded crashes."
+  ],
+  "interpretation": [
+    "The registered late-economy hypothesis was not tested by these guard locations on this train slice.",
+    "The result does not prove R51, R95, or R97 are globally useless; it shows that this ablation construction did not produce the required day-18-plus intervention.",
+    "No validation or holdout conclusion is permitted because the train continuation gate failed."
+  ],
+  "next_action": "Portfolio review is required before another research card. Do not continue this branch with adjacent guard toggles."
+}
