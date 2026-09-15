@@ -81,6 +81,12 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 逐局摘要但清空 `ranking`，不得从该面板输出接受或晋级结论。契约测试见
 `tests/t0_contract/test_public_candidate_screen.py`。
 
+公开源码天梯使用 `tools/oss_round_robin.py`。`--workers` 是并发 pair 上限，
+不是游戏级并发；每个 pair worker 还会常驻两个 `IsolatedFileAgent` 子进程。
+因此实际进程数约为 `1 + workers + 2*workers`，Windows 本机默认从 2 个 pair
+worker 起步，只有内存探针通过才上调。`workers > pair_count` 会被 clamp，
+但不会让单个 pair 内部更快。全量天梯结果只给本地座次，不授权上传。
+
 ## 2. 记录格式与状态
 
 每个测试记录：`id / layer / source_hash / seed / initial_state / actions / oracle / observed / status / regression_file`。

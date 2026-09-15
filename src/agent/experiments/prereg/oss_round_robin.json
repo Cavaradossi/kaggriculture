@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-OSS-ROUND-ROBIN",
   "class": "PRODUCTION_CANDIDATE",
-  "status": "PLAN_READY",
+  "status": "DECIDED_ACCEPT_PRODUCTION_CANDIDATE_DIAGNOSTIC",
   "submission_capable": true,
   "distance_to_upload": "local ladder -> source review -> separate closed-loop candidate gate",
   "problem_ids": [
@@ -154,7 +154,7 @@
   "budget": {
     "pair_count": 55,
     "games": 880,
-    "worker_rule": "effective_workers = min(requested_workers, pair_count); for a 4x4 ladder normally use 4-8"
+    "worker_rule": "effective_workers = min(requested_workers, pair_count); on this Windows host with IsolatedFileAgent children, start at 2 pair workers and increase only after a memory probe. Four to eight workers is a memory-dependent upper range, not a default."
   },
   "forbidden": [
     "Kaggle upload",
@@ -168,6 +168,12 @@
     "tools/oss_round_robin.py",
     "tests/t0_contract/test_oss_round_robin.py",
     "src/agent/experiments/results/oss_round_robin/ladder.jsonl",
-    "src/agent/experiments/results/oss_round_robin/summary.json"
-  ]
+    "src/agent/experiments/results/oss_round_robin/summary.json",
+    "src/agent/experiments/results/oss_round_robin/decision.json"
+  ],
+  "decision": {
+    "captured_at": "2026-09-15T08:10:46+08:00",
+    "status": "DECIDED_ACCEPT_PRODUCTION_CANDIDATE_DIAGNOSTIC",
+    "result": "Ahmed V42 led the local source-locked ladder with paired_score 0.94375 over 80 candidate/opponent/seed clusters, 0 crash, and 7W/1D/0L against V41 on the preregistered seeds. This is a local ordering only and does not authorize upload or online rotation."
+  }
 }

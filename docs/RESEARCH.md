@@ -289,7 +289,8 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 - **class**：`PRODUCTION_CANDIDATE`；**submission_capable**：`yes`；
   **distance_to_upload**：本地天梯 -> 来源复核 -> 独立闭环候选门。
-- **状态**：`PLAN_READY`。这是本分支唯一的当前研究卡。
+- **状态**：`DECIDED_ACCEPT_PRODUCTION_CANDIDATE_DIAGNOSTIC`。本分支已停止，
+  当前不留下新的 `PLAN_READY`。
 - **Problem**：`EVAL-01`、`POLICY-01`。
 - **观察 -> 假设 -> 方案 -> 结论边界**：标准考官对 V4/V5/V41 层出现
   `SATURATED_NO_RESOLUTION`，无法排序。假设强度相近的候选互打会恢复
@@ -303,16 +304,27 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
   family/behavior 注记随清单保存。55 个无向 pair，共 880 局。
 - **门禁**：manifest 哈希、无 self-play、双座位、逐局 `DONE`/失败不丢失、
   seed-cluster 汇总及输出可复现测试必须通过。`effective_workers =
-  min(requested_workers, pair_count)`；4x4 通常使用 4–8。新代码先与当前
+  min(requested_workers, pair_count)`；本机 IsolatedFileAgent 天梯先用 2 个
+  pair worker，内存探针通过后再升。4–8 是可能上限，不是默认值。新代码先与当前
   高位候选做定位是待测假设，不能自动替代完整天梯。
+- **结果**（完成 **2026-09-15T08:10:46+08:00**）：55 个无向 pair、双座位、
+  seeds `5200–5207`，共 880 局，全部 `DONE`，0 crash。局部座次前三：
+  `ahmed_v42` paired_score `0.94375`、Wilson `[0.870, 0.977]`；
+  `guru_dynamic` `0.775`、`[0.672, 0.853]`；
+  `lynn_farming_v4` `0.7125`、`[0.605, 0.800]`。V42 对 V41 为
+  `7W/1D/0L`、mean margin `+2559.5`。这说明 V42 在本地源码锁定天梯中
+  打赢 V41；不说明线上排序，也不授权本分支上传或轮换。
+- **工程结论**：8 pair worker 试跑触发 OpenBLAS 内存分配失败并已中止，
+  没有采用其结果。全量 11 候选天梯在 2 worker 下可跑但耗时较长；下一次
+  增量入库应先补 per-pair 追加写出/续跑，再做 top-candidate 快速定位。
 - **禁止**：上传、restore、改根 `main.py`、读取 holdout、把本地座次写成
   线上强弱或从天梯直接晋级。
 
 当前状态从上一轮 `STOP_AND_REPORT` 重新进入研究，仅因操作者明确指定本卡；
-V42 线上初始分数与最新-two 规则仍不因本卡改变。
+V42 线上初始分数与 latest-two 规则仍不因本卡改变。
 
 公开可执行父底盘上的本轮**模块级组合**已在 train screen 失败收口；
-当前没有其它 `PLAN_READY` 卡。下一步须重新进行 portfolio review，不能自动
+当前没有 `PLAN_READY` 卡。下一步须重新进行 portfolio review，不能自动
 继续 opening、grain 或 service 邻域。V39/V41 均不因此进入 production 或上传。
 工厂 FOUNDATION + 败局 DIAGNOSTIC 的结果仍只作输入，不在旧分支续做。买 32 /
 留 5 与开局买麦邻域关闭。

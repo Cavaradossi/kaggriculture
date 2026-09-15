@@ -315,7 +315,8 @@ def main() -> int:
         default=1,
         help=(
             "maximum concurrent candidate pairs; clamped to pair count. "
-            "For a 4x4 ladder, normally use 4-8 workers."
+            "Each pair worker owns two isolated agent children; on Windows "
+            "start at 2 and raise only after a memory probe."
         ),
     )
     args = parser.parse_args()
