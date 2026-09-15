@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "kind": "experiment_decision",
+  "card_id": "CARD-TSCHINKEL-LIVE-LINEAGE-PROBE",
+  "class": "DIAGNOSTIC",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+  "captured_at": "2026-09-15T08:11:55.746936Z",
+  "source": "Derived from tools/tschinkel_lineage_probe.py and tools/reference_replay_profile.py outputs in src/agent/experiments/results/tschinkel_live_lineage_probe.",
+  "decision": "Current Thomas Tschinkel public replay seats do not follow the frozen 56079695 fixture or the three available public Tschinkel source captures under their recorded states. The current private package should be treated as a changed behavior line, not as the old public fixture. This diagnostic does not authorize production changes or upload.",
+  "scope": {
+    "target_team_id": 16719123,
+    "target_team_name": "Thomas Tschinkel",
+    "leaderboard_snapshot": {
+      "path": "replay_catalog/references/leaderboard-2026-09-15-current-page.json",
+      "captured_at": "2026-09-15T08:00:33.745356+00:00",
+      "rank_in_page": 45,
+      "score": 2895.8,
+      "note": "Dynamic external observation; not a convergence claim."
+    },
+    "submission_snapshot": {
+      "path": "replay_catalog/references/tschinkel-current-submissions-2026-09-15.json",
+      "captured_at": "2026-09-15T08:06:24.425350+00:00"
+    },
+    "raw_replay_catalog": {
+      "path": "replay_catalog/references/tschinkel-current-replays-2026-09-15.json",
+      "captured_at": "2026-09-15T08:02:55.801193+00:00",
+      "episode_ids": [
+        109205566,
+        109208220,
+        109211714,
+        109212761,
+        109213819,
+        109214376
+      ]
+    }
+  },
+  "lineage_probe_results": [
+    {
+      "result_path": "src/agent/experiments/results/tschinkel_live_lineage_probe/current_tschinkel_lineage_probe.json",
+      "fixture": "tests/fixtures/submissions/tschinkel/main.py",
+      "fixture_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
+      "rows": 6,
+      "perfect_action_matches": 0,
+      "match_rate_at_least_0_99": 0,
+      "watch_step_match_counts": {
+        "226": 0,
+        "360": 0,
+        "433": 0
+      }
+    },
+    {
+      "result_path": "src/agent/experiments/results/tschinkel_live_lineage_probe/current_vs_public_74_5_probe.json",
+      "fixture": ".research/ts_ingest/agents/thomastschinkel__kaggriculture-public-state-router-74-5-win-rate/capture-_03sn_pw/main.py",
+      "fixture_sha256": "3d343a3e3f71398721cfb8a700286b634aa7cd10fdb496cf119abde62fcf36b7",
+      "rows": 6,
+      "perfect_action_matches": 0,
+      "match_rate_at_least_0_99": 0,
+      "watch_step_match_counts": {
+        "226": 0,
+        "360": 0,
+        "433": 0
+      }
+    },
+    {
+      "result_path": "src/agent/experiments/results/tschinkel_live_lineage_probe/current_vs_public_93_8_probe.json",
+      "fixture": ".research/ts_ingest/agents/thomastschinkel__kaggriculture-93-8-win-rate-public-state-router/capture-qv2w44hu/main.py",
+      "fixture_sha256": "91772fda544e2d5768afff819e2de75ecb7a12db8acb40a48ee9edcf76aca434",
+      "rows": 6,
+      "perfect_action_matches": 0,
+      "match_rate_at_least_0_99": 0,
+      "watch_step_match_counts": {
+        "226": 0,
+        "360": 0,
+        "433": 0
+      }
+    },
+    {
+      "result_path": "src/agent/experiments/results/tschinkel_live_lineage_probe/current_vs_public_95_5_probe.json",
+      "fixture": ".research/ts_ingest/agents/thomastschinkel__kaggriculture-95-5-win-rate-via-replay-routing/capture-68490ebl/main.py",
+      "fixture_sha256": "a47db032e599d8768cf05ee76229487a8362278d4db5a5a0ece2ab37406d1f96",
+      "rows": 6,
+      "perfect_action_matches": 0,
+      "match_rate_at_least_0_99": 0,
+      "watch_step_match_counts": {
+        "226": 0,
+        "360": 0,
+        "433": 0
+      }
+    }
+  ],
+  "profile_summary": {
+    "result_path": "src/agent/experiments/results/tschinkel_live_lineage_probe/current_tschinkel_replay_profile.json",
+    "rows": 6,
+    "public_replay_wdl": {
+      "wins": 5,
+      "draws": 0,
+      "losses": 1
+    },
+    "margin": {
+      "min": -6219.0,
+      "mean": 3849.3333333333335,
+      "max": 9363.0
+    },
+    "land_unlock_count_histogram": {
+      "2": 5,
+      "3": 1
+    },
+    "max_peak_crops": {
+      "CARROT": 29,
+      "MELON": 12,
+      "STRAWBERRY": 33,
+      "TOMATO": 10,
+      "WHEAT": 38
+    },
+    "max_peak_animals": {
+      "COW": 9,
+      "GOOSE": 5,
+      "SHEEP": 9
+    },
+    "opening_patterns": [
+      "Three rows start with step 1 BUY_PRODUCT WHEAT 15 plus SELL EGG 1 and SELL WHEAT 10.",
+      "Three rows start with step 1 or 2 BUY_PRODUCT WHEAT 20 plus SELL WHEAT 15 or 20.",
+      "All six rows hire five workers at step 2 and buy 2 COW plus 2 SHEEP at step 2.",
+      "All six rows buy MELON seed at step 7 or 8.",
+      "All six rows unlock quadrant 2 at step 151 and quadrant 3 at step 266; one row unlocks quadrant 4 at step 434."
+    ]
+  },
+  "mechanism_observations": [
+    {
+      "mechanism_id": "TS_CURRENT_OPENING_WHEAT_FINANCE_ANIMALS",
+      "family_id": "tape-tschinkel-private-current",
+      "chassis_id": "unknown_private_tschinkel",
+      "lineage_id": "thomas_tschinkel_private",
+      "version": "2026-09-15-current-public-replays",
+      "observation": "Current Thomas replays use early WHEAT buy/sell financing, hire five workers, and buy 2 COW plus 2 SHEEP by step 2.",
+      "assumption": "An aggressive early animal/labor commitment can be financed by temporary WHEAT inventory movement without starving the day-0 plan.",
+      "solution": "Treat early wheat financing plus cow/sheep start as a candidate opening state function, not as an action sequence splice.",
+      "intuition_verdict": "SOUND",
+      "falsifiable_test": "Run an isolated opening toggle on the current V42/V43 chassis with only the early financing and 2 cow + 2 sheep start changed, then compare cash, feed failures, and H2H paired score before day 7.",
+      "composable": "unknown",
+      "ablatable": true,
+      "measured": "Replay observation only: 6/6 current Thomas rows use the day-0 animal/labor opening; no local closed-loop ablation yet.",
+      "claim_status": "UNVERIFIED_REPLAY_OBSERVATION",
+      "attribution": "Thomas Tschinkel public replay seats from replay_catalog/references/tschinkel-current-replays-2026-09-15.json"
+    },
+    {
+      "mechanism_id": "TS_CURRENT_DAY6_DAY11_EXPANSION",
+      "family_id": "tape-tschinkel-private-current",
+      "chassis_id": "unknown_private_tschinkel",
+      "lineage_id": "thomas_tschinkel_private",
+      "version": "2026-09-15-current-public-replays",
+      "observation": "All six current Thomas rows unlock quadrant 2 at step 151 and quadrant 3 at step 266; one row also unlocks quadrant 4 at step 434.",
+      "assumption": "The early animal/labor opening can still support a day-6 and day-11 land curve without losing terminal liquidity.",
+      "solution": "Use the land timing as a target cash-flow checkpoint when evaluating any early-animal opening variant.",
+      "intuition_verdict": "SOUND",
+      "falsifiable_test": "For candidate openings, require no regression in the probability of reaching land unlock steps near 151 and 266 under closed-loop H2H seeds.",
+      "composable": "state_function",
+      "ablatable": true,
+      "measured": "Replay observation only: 6/6 rows reach quadrant 3; no local intervention yet.",
+      "claim_status": "UNVERIFIED_REPLAY_OBSERVATION",
+      "attribution": "Thomas Tschinkel public replay seats from replay_catalog/references/tschinkel-current-replays-2026-09-15.json"
+    },
+    {
+      "mechanism_id": "TS_CURRENT_MIXED_CROP_ANIMAL_TERMINAL",
+      "family_id": "tape-tschinkel-private-current",
+      "chassis_id": "unknown_private_tschinkel",
+      "lineage_id": "thomas_tschinkel_private",
+      "version": "2026-09-15-current-public-replays",
+      "observation": "Across six rows, peak holdings include WHEAT/CARROT/STRAWBERRY/MELON and COW/SHEEP/GOOSE, with terminal sales across all tracked products.",
+      "assumption": "",
+      "solution": "Use as a descriptive portfolio fingerprint only until a source diff or ablation identifies a separable rule.",
+      "intuition_verdict": "",
+      "falsifiable_test": "",
+      "composable": "unknown",
+      "ablatable": false,
+      "measured": "Replay profile only; aggregate operation and market totals are in current_tschinkel_replay_profile.json.",
+      "claim_status": "SPECULATIVE",
+      "attribution": "Thomas Tschinkel public replay seats from replay_catalog/references/tschinkel-current-replays-2026-09-15.json"
+    }
+  ],
+  "limitations": [
+    "Only six recent public replay seats were downloaded for the current Thomas team; this is enough to reject exact old-fixture behavior but not enough to reconstruct his private package.",
+    "Action mismatch does not prove no shared idea or no inherited helper. It proves the current seats do not submit the same actions under recorded states.",
+    "Thomas #2 is not confirmed to be the same operator; its two OnlyFarms encounters are kept separate in lineage_probe.json.",
+    "Replay observations are not counterfactual value. The mechanism observations are hypotheses for a later preregistered closed-loop card."
+  ],
+  "next_actions": [
+    "Do not spend upload slots on old Tschinkel fixture reproduction.",
+    "Compare the early-animal wheat-financing opening against Ahmed V42/V43 source openings as a static diff and small closed-loop toggle only if a clean state-function implementation exists.",
+    "Use current Thomas replays as descriptive opponent-mechanism evidence, not as an open-loop replay oracle."
+  ]
+}

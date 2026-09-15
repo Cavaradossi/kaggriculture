@@ -145,6 +145,33 @@ G0 与 Tschinkel 相同的行不得当独立族外对照。
 | `tetsutani/market-smart-farming-kaggriculture` | Apache 2.0（约 15:38Z）；Best Score **2698.4** V6 | 同一 13 盘库 **加上在线终局搜索**：步 712 规划剩余 7 步，候选模拟上限 256；基线模拟另计。上限不是已证明的 1s 预算 | 货架 `oss-tetsutani-market-smart` 已有 2026-09-09 提取物。磁带文件哈希 `17d503f2…` 与 Reyhan 解开后的 `actions.json` 相同 |
 | `reyhanksatria/kaggriculture-dynamic-route-agent` | Apache 2.0（约 15:46Z）；Public/Best **2501.3** V2 | Base85 解开后 13×719 磁带；`json.loads` 与生产 0909 `actions.json` 相等；`main.py` 另有除草顺延、提前卖、仓容阀 | 同盘库的薄修补。这是四份里最接近「查表加胶水」的 |
 
+### 2026-09-15 Thomas Tschinkel 当前私有包回放诊断
+
+本条记录当前线上行为边界，不把公开分数当机制证明。榜单页
+`replay_catalog/references/leaderboard-2026-09-15-current-page.json`
+在 `captured_at` **2026-09-15T08:00:33.745356+00:00** 观测到
+`Thomas Tschinkel` teamId `16719123` page rank 45、score **2895.8**。
+该队当前两条提交和 6 局公开 replay 的来源见
+`replay_catalog/references/tschinkel-current-submissions-2026-09-15.json`
+与 `replay_catalog/references/tschinkel-current-replays-2026-09-15.json`。
+raw replay 只保存在 ignored `replay/reference/tschinkel-current/episodes/`。
+
+`tools/tschinkel_lineage_probe.py` 对同一批 recorded states 逐步调用四个
+旧实现并比较 submitted action：我方 frozen `56079695` fixture
+`e83be8fa...b997e`、Thomas 74.5 版 `3d343a3e...36b7`、93.8 版
+`91772fda...a434`、95.5 版 `a47db032...1f96`。四组结果均为
+6/6 行 `match_rate=0.0`，旧 Tschinkel 三个路由观察点 step `226/360/433`
+匹配数均为 0。这个结果只说明当前私有包不再提交这些旧公开包的同一动作轨迹；
+它不证明没有共享思想，也不能重建其私有源码。
+
+`tools/reference_replay_profile.py` 生成的画像显示，当前 Thomas 6 局中
+6/6 采用 day-0 WHEAT 买卖融资、step 2 雇 5 人并买 `2 COW + 2 SHEEP`；
+6/6 于 step 151 / 266 解锁第 2 / 第 3 象限，1/6 于 step 434 解锁第 4 象限。
+峰值资产包含 WHEAT/CARROT/STRAWBERRY/MELON 与 COW/SHEEP/GOOSE。可借鉴的不是
+旧公开磁带本身，而是“早动物融资开局是否能接上 day-6/day-11 扩地曲线”这个
+可证伪问题；在消融前它只是 `UNVERIFIED_REPLAY_OBSERVATION`。结项见
+`src/agent/experiments/results/tschinkel_live_lineage_probe/decision.json`。
+
 `leoprovorov` 附图（Field Worlds，自称 2026-09-10 研究服务器截图，不是合成数）：日 6 前两家商店有 **64** 种有序对。生产 `SHOP_PLANS` 配置了 **15** 个含纱店的有序组合，其余 **49** 个无纱组合共用默认 plan 0。默认路线是刻意的经济安排，不等于缺失路线。「只覆盖 14 个世界」不准确。作者 98 局样本只覆盖 54/64 世界。该图的「平局率 0%」是跨许多无关队伍对局的波动描述，不是我们的 Wilson。Field Ledger 明写预计价值用收获时的**实际未来价格**，「自由现金」扣除完整回放里后来发生的支出：只适合事后找问题，不能当当时可用的预测特征。商店世界也不是与谁参赛无关，见下节引擎 RNG。
 
 同次 `dateRun` 前 50 里其余 46 份已于 `captured_at` **2026-09-10T15:55:14Z–15:59:38Z** 拉进 ignored `.research/open_source/pulls_20260910T160000Z/`（`kaggle kernels pull -m`，代理 `127.0.0.1:7897`）。45 份成功；`ahmedberatozer/notebook22beb6025a` 返回 API 403，未审。未执行第三方单元。静态提取在 `.research/open_source/extracted_hot_20260910_remaining/`。13 盘家族行已追加到 `replay_catalog/references/oss-families.json`，不改 `tape-shopforge-yarn144-egg648`。
