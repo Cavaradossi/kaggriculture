@@ -180,6 +180,7 @@ def summarize_paired_shift(control_rows: list[dict], candidate_rows: list[dict])
     seed_candidate: dict[tuple, list[float]] = {}
     seed_margin_delta: dict[tuple, float] = {}
     seed_own_delta: dict[tuple, float] = {}
+    seed_cells: dict[tuple, int] = {}
     for cell in cells:
         control = control_by_cell[cell]
         candidate = candidate_by_cell[cell]
@@ -225,6 +226,7 @@ def summarize_paired_shift(control_rows: list[dict], candidate_rows: list[dict])
         seed_candidate.setdefault(seed, []).append(_outcome_score(candidate_outcome))
         seed_margin_delta[seed] = seed_margin_delta.get(seed, 0.0) + margin_delta
         seed_own_delta[seed] = seed_own_delta.get(seed, 0.0) + reward_delta
+        seed_cells[seed] = seed_cells.get(seed, 0) + 1
 
     seed_improved = seed_same = seed_regressed = 0
     for seed, control_scores in seed_control.items():
@@ -238,7 +240,9 @@ def summarize_paired_shift(control_rows: list[dict], candidate_rows: list[dict])
         else:
             seed_same += 1
     ordered_seeds = sorted(seed_control)
-    margin_deltas = [seed_margin_delta[seed] for seed in ordered_seeds]
+    margin_deltas = [
+        seed_margin_delta[seed] / seed_cells[seed] for seed in ordered_seeds
+    ]
     return {
         "cells": len(cells),
         "seeds": len(ordered_seeds),
@@ -261,14 +265,26 @@ def summarize_paired_shift(control_rows: list[dict], candidate_rows: list[dict])
         "reward_worse": reward_worse,
         "reward_identical": reward_better == 0 and reward_worse == 0,
         "mean_reward_delta": reward_delta_sum / len(cells) if cells else 0.0,
+        # Effect sizes are per game (the mean over the seed's cells) so they are
+        # comparable with `mean_margin`; the raw per-seed sums stay under an
+        # explicit `..._sum_...` name, because summing the two seats doubles the
+        # number and previously made the unit ambiguous.
+        "margin_delta_per_seed": {
+            _seed_label(seed): seed_margin_delta[seed] / seed_cells[seed]
+            for seed in ordered_seeds
+        },
+        "margin_delta_sum_by_seed": {
+            _seed_label(seed): seed_margin_delta[seed] for seed in ordered_seeds
+        },
         "mean_margin_delta_per_seed": (
             sum(margin_deltas) / len(margin_deltas) if margin_deltas else 0.0
         ),
         "median_abs_margin_delta_per_seed": _median([abs(value) for value in margin_deltas]),
-        "margin_delta_by_seed": {
-            _seed_label(seed): seed_margin_delta[seed] for seed in ordered_seeds
+        "own_reward_delta_per_seed": {
+            _seed_label(seed): seed_own_delta[seed] / seed_cells[seed]
+            for seed in ordered_seeds
         },
-        "own_reward_delta_by_seed": {
+        "own_reward_delta_sum_by_seed": {
             _seed_label(seed): seed_own_delta[seed] for seed in ordered_seeds
         },
         "changed_cells": changed_cells,
@@ -508,9 +524,12 @@ def main() -> int:
             "aligned cells move in one direction.",
             "Paired-shift statistics use seed clusters as the independent unit "
             "(`sign_test_two_sided_p`); the cell-level view is kept separately "
-            "as `cell_sign_test_two_sided_p`. Effect size is the win-margin "
-            "delta per seed cluster (`mean_margin_delta_per_seed`), not our own "
-            "reward delta.",
+            "as `cell_sign_test_two_sided_p`. Effect sizes are per game: the "
+            "win-margin delta averaged over the seed's cells "
+            "(`margin_delta_per_seed`, `mean_margin_delta_per_seed`); per-seed "
+            "sums are `margin_delta_sum_by_seed` / `own_reward_delta_sum_by_seed`. "
+            "Our own reward delta overstates the shift, so it must not be quoted "
+            "as the effect size.",
         ],
     }
     args.out_summary.parent.mkdir(parents=True, exist_ok=True)

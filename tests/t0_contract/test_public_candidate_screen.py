@@ -250,9 +250,21 @@ def test_paired_shift_sign_test_uses_seed_clusters_as_the_unit():
     assert overall["seed_outcome_worse"] == 0
     assert overall["sign_test_two_sided_p"] == 0.25
     assert overall["cell_sign_test_two_sided_p"] == 0.03125
-    assert overall["mean_margin_delta_per_seed"] == 26.0
-    assert overall["own_reward_delta_by_seed"] == {
+    # Effect sizes are per game: one cell moves by +13, so the per-seed mean is
+    # +13 while the per-seed sum over both seats is +26.
+    assert overall["mean_margin_delta_per_seed"] == 13.0
+    assert overall["margin_delta_per_seed"] == {
+        "v42:5335": 13.0,
+        "v42:5336": 13.0,
+        "v42:5338": 13.0,
+    }
+    assert overall["margin_delta_sum_by_seed"] == {
         "v42:5335": 26.0,
         "v42:5336": 26.0,
         "v42:5338": 26.0,
+    }
+    assert overall["own_reward_delta_per_seed"] == {
+        "v42:5335": 13.0,
+        "v42:5336": 13.0,
+        "v42:5338": 13.0,
     }

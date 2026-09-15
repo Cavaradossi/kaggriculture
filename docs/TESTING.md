@@ -85,8 +85,9 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 上的离散 `W/D/L` 位移，用于候选发现，不得替代族外门、validation、holdout 或上传闸门。
 其统计口径：**符号检验与"无退化"标志以 seed 簇为单位**（`sign_test_two_sided_p`、
 `seed_outcome_better/same/worse`），格级视图另存为 `cell_sign_test_two_sided_p`；
-**效应量报"每 seed 的胜负差 Δ"**（`mean_margin_delta_per_seed`），
-而"自身现金 Δ"（`own_reward_delta_by_seed`）会高估位移，不得当效应量。契约测试见
+**效应量一律按"每局"报**——`margin_delta_per_seed` / `mean_margin_delta_per_seed` 是**在同一 seed 的
+cells 上取的均值**（该 seed 两个座位的和另存为 `margin_delta_sum_by_seed`，两倍的数不得当效应量）；
+"自身现金 Δ"（`own_reward_delta_per_seed`）会高估位移，同样不得当效应量。契约测试见
 `tests/t0_contract/test_public_candidate_screen.py`。
 
 ## 2. 记录格式与状态
