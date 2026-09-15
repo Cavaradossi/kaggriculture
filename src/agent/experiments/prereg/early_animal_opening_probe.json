@@ -1,0 +1,65 @@
+{
+  "card_id": "CARD-EARLY-ANIMAL-OPENING-PROBE",
+  "class": "DIAGNOSTIC",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "registered_at": "2026-09-15T08:20:00+00:00",
+  "problem_ids": [
+    "POLICY-01",
+    "EVAL-01"
+  ],
+  "hypothesis": "Current Thomas Tschinkel replays suggest an early WHEAT financing plus 2 COW + 2 SHEEP opening. Before modifying a candidate, compare this observation with the actual V42/V43 source-byte openings to decide whether it is a new mechanism gap or already covered by the Ahmed lineage.",
+  "inputs": {
+    "candidate_agents": [
+      {
+        "name": "ahmed_v42",
+        "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
+        "sha256": "ffeb182b4dfcba9f8be87b45549a3259e6497898d37925dcfab061cb97aa81ae"
+      },
+      {
+        "name": "ahmed_v43",
+        "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v43-recovering-lost-harvests/capture-o62mymwp/main.py",
+        "sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed"
+      }
+    ],
+    "reference_profile": "origin/exp/win/tschinkel-live-lineage-probe commit 22e6d5f: src/agent/experiments/results/tschinkel_live_lineage_probe/current_tschinkel_replay_profile.json",
+    "engine": "kaggle-environments==1.32.7"
+  },
+  "method": {
+    "tool": "tools/agent_opening_profile.py",
+    "seeds": [
+      0,
+      5212,
+      5213,
+      5214,
+      5215,
+      5216,
+      5217,
+      5218
+    ],
+    "opponent": "pass",
+    "measurements": [
+      "first 48-step market orders",
+      "step 0-2 financing and animal purchases",
+      "early land timing",
+      "day 0-11 cash path",
+      "peak crop and animal footprint"
+    ]
+  },
+  "gates": {
+    "diagnostic_accept": "JSON output is complete, all games DONE, source hashes match, and the report clearly states whether the Thomas opening is already present in V42/V43.",
+    "promotion": "Forbidden. Any implementation or upload requires a later PRODUCTION_CANDIDATE card with closed-loop H2H."
+  },
+  "forbidden": [
+    "change root main.py",
+    "change V42 or V43 source files",
+    "upload",
+    "use this PASS profile as a win-rate claim",
+    "read validation or holdout seeds"
+  ],
+  "deliverables": [
+    "src/agent/experiments/results/early_animal_opening_probe/opening_profile.json",
+    "src/agent/experiments/results/early_animal_opening_probe/decision.json"
+  ]
+}
