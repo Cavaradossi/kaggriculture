@@ -103,6 +103,20 @@ WHEAT/CARROT/STRAWBERRY/MELON 与 COW/SHEEP/GOOSE。机制登记为
 `src/agent/experiments/results/tschinkel_live_lineage_probe/{decision.json,current_tschinkel_replay_profile.json,current_*_probe.json}`；
 新增工具 `tools/tschinkel_lineage_probe.py` 与 `tools/reference_replay_profile.py`。
 
+2026-09-15 `CARD-EARLY-ANIMAL-OPENING-PROBE`（分支
+`exp/win/early-animal-opening-probe`）：基于已推送的 Thomas 当前回放诊断
+`origin/exp/win/tschinkel-live-lineage-probe` `22e6d5f`，只比较 V42/V43
+file agent 对 PASS 的 8 个固定 seed 开局画像（`captured_at`
+**2026-09-15T08:20:02.265592+00:00**），不改源码、不上传、不读
+validation/holdout。V42 与 V43 在所有采样行共享同一开局：step 1
+`BUY_PRODUCT WHEAT 5 + 10`、`SELL WHEAT 60`；step 2 `SELL WHEAT 13`、
+`BUY_PRODUCT WHEAT 5`、5 次 `HIRE`、`BUY_ANIMAL COW 2`、
+`BUY_ANIMAL SHEEP 2`；并同样接上 step 151 / 266 扩地曲线。结论：Thomas
+当前回放里的早动物融资开局是对 Ahmed 系已有机制的旁证，不是 V43 缺失模块；
+本方向停止，不实施缝合。下一步更有信息的是 V43 `c0nrad` 败局的 day 18
+以后后段经济结构差距。证据见
+`src/agent/experiments/results/early_animal_opening_probe/{opening_profile.json,decision.json}`。
+
 2026-09-14 v5 静态复扫（`captured_at` **2026-09-14T11:42:50.008657+00:00** pull，
 索引 **2026-09-14T11:42:56.822083+00:00**）：Aurax v5 已重新捕获并登记为
 `tape-shoprouter-first2shops144-plan648-13` 家族的 `repair` 后继，notebook SHA-256
