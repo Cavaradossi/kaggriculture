@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kind": "oss_mechanism_inventory",
-  "captured_at": "2026-09-15T07:21:15.950388+00:00",
-  "source": "Derived from replay_catalog/references/oss-families.json, oss-captures-2026-09-14*.json, oss-kernel-list-2026-09-15-search.json, oss-captures-2026-09-15-search.json, and static source scans of ignored .research/open_source/extracted_agents. Notebook cells were not executed.; updated with oss-captures-2026-09-15-public-refresh-victory.json and public_refresh_victory anchor triage.; updated with oss-captures-2026-09-15-v43.json and oss_v43_reproduction package H2H.",
+  "captured_at": "2026-09-15T11:59:41+00:00",
+  "source": "Derived from replay_catalog/references/oss-families.json, oss-captures-2026-09-14*.json, oss-kernel-list-2026-09-15-search.json, oss-captures-2026-09-15-search.json, and static source scans of ignored .research/open_source/extracted_agents. Notebook cells were not executed.; updated with oss-captures-2026-09-15-public-refresh-victory.json and public_refresh_victory anchor triage.; updated with oss-captures-2026-09-15-v43.json and oss_v43_reproduction package H2H.; updated with v43_late_economy_candidate R95 paired-shift train signal.",
   "owner": "docs/OPEN_SOURCE_COMPARISON.md explains human-readable conclusions; this JSON is the machine-readable mechanism ledger.",
   "evidence_policy": [
     "Author claims stay UNVERIFIED_CLAIM until reproduced locally.",
@@ -637,6 +637,63 @@
         "wrapper_order",
         "capacity_projection",
         "package_level_attribution"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v43",
+      "node_id": "ahmed_v43",
+      "parent": "ahmed_v42",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "_R95_REPLENISHMENT",
+      "inherited_from": "ahmed_v42",
+      "change_vs_parent": "modified",
+      "observation": "In the V43 late-economy train screen, disabling the R95 wheat replenishment wrapper against V42 moved 6 aligned opponent/seed/seat cells from draw to win, regressed 0 cells, and left 10 unchanged.",
+      "assumption": "The R95 replenishment wrapper can over-preserve or mistime wheat supply in some V42-family states, preventing small paired wins that are otherwise available.",
+      "solution": "Treat disabling or gating R95 as a candidate-discovery signal; do not remove it in production without an independent\u65cf\u5916 closed-loop card.",
+      "intuition_verdict": "QUESTIONABLE",
+      "falsifiable_test": "On fresh seeds and\u65cf\u5916 anchors, compare source-locked V43 with an R95-disabled or gated variant on aligned opponent/seed/seat cells; require non-regressing paired shifts plus a preregistered closed-loop gate before promotion.",
+      "composable": "state_function",
+      "ablatable": true,
+      "measured": {
+        "status": "TRAIN_PAIRED_SHIFT_SIGNAL",
+        "trigger_rate": null,
+        "effect_size": {
+          "candidate_vs_source_on_v42": {
+            "cells": 16,
+            "outcome_shifts": {
+              "D->W": 6,
+              "D->D": 6,
+              "W->W": 4
+            },
+            "outcome_better": 6,
+            "outcome_worse": 0,
+            "sign_test_two_sided_p": 0.03125,
+            "mean_reward_delta": 10.0
+          }
+        },
+        "sample": "train seeds 5332-5339, both seats, v43_without_r95_replenishment vs source-locked V43 against V42",
+        "evidence_path": "src/agent/experiments/results/v43_late_economy_candidate/train_summary.json"
+      },
+      "attribution": {
+        "source": "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests",
+        "author": "Ahmed Berat Ozer"
+      },
+      "claim_source": "our_measurement",
+      "claim_status": "PROBE_CONFIRMED",
+      "confidence": "medium",
+      "negative_evidence": "The registered day-18-plus late-economy gate failed: observed action changes were before step 432. The signal is same-family/near-family against V42 and cannot authorize upload.",
+      "required_context": [
+        "V43/V42 route chassis",
+        "R95 wrapper location",
+        "aligned-cell paired comparison"
+      ],
+      "risk": [
+        "same_family_local_signal",
+        "prereg_late_gate_failed",
+        "needs_out_of_family_confirmation"
       ]
     }
   ]
