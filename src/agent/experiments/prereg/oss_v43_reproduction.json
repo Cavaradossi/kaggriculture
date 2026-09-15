@@ -1,0 +1,80 @@
+{
+  "card_id": "CARD-OSS-V43-REPRODUCTION",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "UPLOADED_WAITING_PUBLIC",
+  "submission_capable": true,
+  "distance_to_upload": "direct_h2h_then_release_gate",
+  "problem_ids": [
+    "EVAL-01",
+    "POLICY-01"
+  ],
+  "registered_at": "2026-09-15T05:00:00+00:00",
+  "hypothesis": "Ahmed V43 is a reproducible source-byte release and can beat the source-locked Ahmed V42 anchor strongly enough to justify release verification and upload as a challenger.",
+  "source_refresh": {
+    "capture": "replay_catalog/references/oss-captures-2026-09-15-v43.json",
+    "kernel": "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests",
+    "notebook_sha256": "8bd567ed2aae2afa7e3bd1b77dac0de2a50055792965200c497b4fcc88becd90",
+    "main_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+    "extract_kind": "source_bytes",
+    "notebook_execution": false
+  },
+  "candidate": {
+    "name": "v43",
+    "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v43-recovering-lost-harvests/capture-o62mymwp/main.py",
+    "sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed"
+  },
+  "control": {
+    "name": "v42",
+    "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
+    "sha256": "ffeb182b4dfcba9f8be87b45549a3259e6497898d37925dcfab061cb97aa81ae"
+  },
+  "direct_h2h": {
+    "seeds": {
+      "lo": 5212,
+      "hi": 5275
+    },
+    "seats": "both",
+    "games": 128,
+    "tool": "tools/public_candidate_screen.py",
+    "outputs": {
+      "jsonl": "src/agent/experiments/results/oss_v43_reproduction/v43_vs_v42.jsonl",
+      "summary": "src/agent/experiments/results/oss_v43_reproduction/v43_vs_v42_summary.json"
+    }
+  },
+  "gates": {
+    "release_gate": "0 crashes and v43 vs v42 seed-cluster ci_low > 0.5 with paired_score > 0.5",
+    "upload_gate": "release set, package audit, fixed-probe behavior fingerprint, submission_guard allowed, current submission limits allow a challenger, and user instruction remains upload-if-better"
+  },
+  "release_verification": {
+    "full_pytest": "748 passed, 93 deselected",
+    "release_pytest": "67 passed, 774 deselected",
+    "boundary_scan": "BOUNDARY SCAN OK",
+    "production_smoke720": "AGENT OK; 720 steps; both seats DONE; non-empty candidate actions 719",
+    "isolated_candidate_smoke": "OK; root agent callable selected; no outside modules",
+    "submission_guard": "allowed",
+    "captured_at": "2026-09-15T05:21:59.153000+00:00"
+  },
+  "upload": {
+    "submission_id": "56246289",
+    "uploaded_at": "2026-09-15T05:21:59.153000+00:00",
+    "status": "PENDING",
+    "archive": "dist/sub-v43-isolated.tar.gz",
+    "archive_sha256": "3964a33cebdc9b991bc5d5f0c7b092ede0856b516a13e3f3e2ad4883d8902b87",
+    "canonical_sha256_v3": "5a420c1e3f48bbd1ab9b3f9af7b8bb32d61882785aea61ba248253b3e3d5ce85",
+    "behavior_fingerprint": "08b57dc48e7aed2277e75c26d91344face2485e5a14611ab74f5145eac2de45c",
+    "latest_two_at_upload_observation": [
+      "56246289",
+      "56235304"
+    ],
+    "submission_limits": {
+      "numAllowedNow": 4,
+      "numTotal": 50
+    }
+  },
+  "forbidden": [
+    "restore",
+    "production main.py changes",
+    "claiming author evaluation rows as our H2H result",
+    "upload before release verification and submission_guard"
+  ]
+}
