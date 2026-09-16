@@ -1,5 +1,23 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 step-1 signal predictability）
+
+`CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY` 是当前唯一 `PLAN_READY`，class 为 `FOUNDATION`、
+`submission_capable=false`。step-1 netting 卡证明 Pipe7 此时 own WHEAT 为 0，首个 `SELL 13`
+是失败订单，但该 dead prefix 会把真实 `BUY 5` 推迟到 lockstep index 1：对手 index 0 卖货时
+这个延迟可能降低买价，对手 index 0 买货时则可能提高买价。直接删前缀没有普适方向；真正的
+瓶颈是能否在提交 step-1 动作前，仅由公开 post-step0 状态预测对手首个有效 WHEAT 订单方向。
+
+本卡不改 agent、不看终局 reward。冻结 Pipe7 只生成前两回合状态；21 个 canonical-source
+去重的本地可执行对手按整个源码家族切为 train 11、validation 5、holdout 5，分别使用互斥
+seeds `5732–5735`、`5736–5739`、`5740–5743`，均双座位。只拟合一个固定 depth-2、
+min-leaf-4 的确定性树；source/name/hash/seed 和对手 private state 禁止进入特征。validation
+必须相对 train-majority baseline 提升 macro-F1 至少 0.15，且 BUY/SELL 支持各至少 4、召回
+各至少 0.5，才可读取 holdout；holdout 需重复同门。即使通过也只接受 predictability
+foundation，消费者必须另立 `PRODUCTION_CANDIDATE` 并重新走活对手闭环与 Pipe7 晋级门。
+完整合同见 `src/agent/experiments/prereg/pipe7_step1_signal_predictability.json`。
+
+
 ## 当前研究卡状态（2026-09-16，Pipe7 step-1 wheat netting）
 
 `CARD-PIPE7-STEP1-WHEAT-NETTING` 已决定为
