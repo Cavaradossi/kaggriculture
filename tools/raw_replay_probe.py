@@ -7,9 +7,7 @@ but it is not a paired win-rate gate.
 """
 
 import argparse
-import hashlib
 import json
-import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,12 +19,12 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.isolated_file_agent import IsolatedFileAgent  # noqa: E402
+from tools.operator_identity import team_name_aliases  # noqa: E402
+from tools.replay_io import load_episode, sha256_file  # noqa: E402
 
 
 def load_replay(path):
-    raw = Path(path).read_bytes()
-    replay = json.loads(raw.decode("utf-8"))
-    return replay, hashlib.sha256(raw).hexdigest()
+    return load_episode(str(path)), sha256_file(str(path))
 
 
 def replay_action_agent(replay, seat):
@@ -44,17 +42,29 @@ def replay_action_agent(replay, seat):
     return agent
 
 
-def find_team_seat(replay, team_name):
+def resolve_team_names(raw_team_names):
+    if raw_team_names is None:
+        return team_name_aliases()
+    names = tuple(part.strip() for part in raw_team_names.split(",") if part.strip())
+    if not names:
+        raise ValueError("--team-name must name at least one non-empty team alias")
+    return names
+
+
+def find_team_seat(replay, team_names):
     names = replay.get("info", {}).get("TeamNames") or []
-    matches = [index for index, name in enumerate(names) if name == team_name]
+    aliases = set(team_names)
+    matches = [index for index, name in enumerate(names) if name in aliases]
     if len(matches) != 1:
-        raise ValueError(f"team {team_name!r} must match exactly one seat; names={names!r}")
+        raise ValueError(
+            f"team aliases {tuple(team_names)!r} must match exactly one seat; names={names!r}"
+        )
     return matches[0]
 
 
-def run_probe(agent_path, replay_path, team_name):
+def run_probe(agent_path, replay_path, team_names):
     replay, raw_sha256 = load_replay(replay_path)
-    our_seat = find_team_seat(replay, team_name)
+    our_seat = find_team_seat(replay, team_names)
     opponent_seat = 1 - our_seat
     seed = int(replay.get("info", {}).get("seed"))
     candidate = IsolatedFileAgent(agent_path)
@@ -90,19 +100,24 @@ def run_probe(agent_path, replay_path, team_name):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--agent", required=True)
-    parser.add_argument("--team-name", default="OnlyFarms")
+    parser.add_argument(
+        "--team-name",
+        default=None,
+        help="comma-separated team aliases; default accepts every operator alias",
+    )
     parser.add_argument("--out", required=True)
     parser.add_argument("replays", nargs="+")
     args = parser.parse_args()
+    team_names = resolve_team_names(args.team_name)
 
-    rows = [run_probe(args.agent, replay, args.team_name) for replay in args.replays]
+    rows = [run_probe(args.agent, replay, team_names) for replay in args.replays]
     payload = {
         "schema_version": 1,
         "kind": "raw_replay_open_loop_probe",
         "captured_at": datetime.now(timezone.utc).isoformat(),
         "source": "python tools/raw_replay_probe.py --agent <agent> --team-name <team> --out <out> <raw replay files>",
         "agent_path": args.agent,
-        "team_name": args.team_name,
+        "team_names": team_names,
         "interpretation": (
             "Open-loop replay pressure only. Results diagnose reproducibility and "
             "cash divergence against recorded opponent actions; they are not a "

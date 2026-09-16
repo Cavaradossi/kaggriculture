@@ -604,7 +604,7 @@ def extract_all(document=None, captured_at=None):
             "used": used,
             "ok": False,
         }
-        if main_path.is_file():
+        if used and main_path.is_file() and "main.py" in written:
             text = main_path.read_text(encoding="utf-8", errors="replace")
             rec["ok"] = (
                 "def agent" in text or "def king_" in text or "class Agent" in text
@@ -639,7 +639,7 @@ def extract_all(document=None, captured_at=None):
                 rec["action"] = "already_present"
         else:
             rec["action"] = "not_loadable"
-            rec["reason"] = "no standalone main.py with def agent"
+            rec["reason"] = "no source file produced a standalone main.py with def agent"
         results.append(rec)
     return document, results
 

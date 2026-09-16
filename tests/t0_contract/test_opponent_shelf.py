@@ -192,3 +192,36 @@ def test_extract_notebook_rejects_source_bytes_hash_mismatch(tmp_path):
 
     with pytest.raises(ValueError, match="SOURCE_BYTES main.py SHA256 mismatch"):
         shelf.extract_notebook(notebook, tmp_path / "out")
+
+
+def test_extract_all_does_not_reuse_stale_output_when_source_is_missing(tmp_path, monkeypatch):
+    stale = tmp_path / "extracted" / "stale-agent"
+    stale.mkdir(parents=True)
+    (stale / "main.py").write_text(
+        "def agent(observation, configuration):\n    return {}\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(shelf, "EXTRACT_ROOT", tmp_path / "extracted")
+    monkeypatch.setattr(
+        shelf,
+        "EXTRACT_SOURCES",
+        [{
+            "agent_id": "stale-agent",
+            "notebook": tmp_path / "missing.ipynb",
+            "source": "unit test missing source",
+            "aliases": [],
+        }],
+    )
+    document = {"agents": []}
+
+    updated, results = shelf.extract_all(document=document, captured_at="2026-09-16T00:00:00+00:00")
+
+    assert updated["agents"] == []
+    assert results == [{
+        "agent_id": "stale-agent",
+        "written": {},
+        "used": None,
+        "ok": False,
+        "action": "not_loadable",
+        "reason": "no source file produced a standalone main.py with def agent",
+    }]

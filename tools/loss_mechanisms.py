@@ -388,6 +388,16 @@ def _guess_team(replay):
     return None
 
 
+def _default_team_alias():
+    for candidate in team_name_aliases():
+        if not is_our_display_name(candidate):
+            return candidate
+    aliases = team_name_aliases()
+    if aliases:
+        return aliases[0]
+    raise RuntimeError("operator identity has no team_name aliases")
+
+
 def _peek_team(episodes_dir):
     path = Path(episodes_dir)
     if not path.is_dir():
@@ -463,9 +473,9 @@ def _sync_one_submission(submission_id):
             if retry_team and retry_team not in teams:
                 teams.append(retry_team)
     if dest.is_dir() and any(dest.glob("episode-*-replay.json*")):
-        team = _peek_team(dest) or (teams[0] if teams else "OnlyFarms")
+        team = _peek_team(dest) or (teams[0] if teams else _default_team_alias())
         if is_our_display_name(team) or not is_our_team_name(team):
-            team = teams[0] if teams else "OnlyFarms"
+            team = teams[0] if teams else _default_team_alias()
         print("catalog failed for %s; diagnosing raw episodes as %s" % (
             submission_id, team), flush=True)
         return team

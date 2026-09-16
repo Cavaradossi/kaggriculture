@@ -3,6 +3,7 @@ import json
 
 from tools import opponent_shelf
 from tools.analyze_replay import detect_our_seat
+from tools.raw_replay_probe import find_team_seat, resolve_team_names
 from tools.replay_io import discover_episode_files
 
 
@@ -55,6 +56,12 @@ def test_analyze_replay_default_detects_all_operator_aliases():
     assert detect_our_seat(replay) == 0
     replay = _minimal_replay(team_names=("Hoo Woo", "Opponent"))
     assert detect_our_seat(replay) == 0
+
+
+def test_raw_replay_probe_default_detects_all_operator_aliases():
+    aliases = resolve_team_names(None)
+    assert find_team_seat(_minimal_replay(team_names=("OnlyFarms", "Opponent")), aliases) == 0
+    assert find_team_seat(_minimal_replay(team_names=("Opponent", "Hoo Woo")), aliases) == 1
 
 
 def test_replay_discovery_used_by_shop_causality_sees_json_and_gz(tmp_path):
