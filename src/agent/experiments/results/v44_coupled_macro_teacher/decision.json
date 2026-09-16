@@ -1,0 +1,56 @@
+{
+  "card_id": "CARD-V44-COUPLED-MACRO-TEACHER",
+  "decision": "DECIDED_REJECT_STAGE0_PROBE",
+  "status": "STOP_AND_REPORT",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "captured_at": "2026-09-16T04:35:00+00:00",
+  "evidence": {
+    "prereg": "src/agent/experiments/prereg/v44_coupled_macro_teacher.json",
+    "games": "src/agent/experiments/results/v44_coupled_macro_teacher/teacher_games.jsonl",
+    "summary": "src/agent/experiments/results/v44_coupled_macro_teacher/teacher_summary.json",
+    "parent": "src/agent/experiments/results/v44_finite_land_planner/agents/v44_source_locked.py",
+    "prior": "src/agent/experiments/results/continuation_aware_planner/planner_prior.json"
+  },
+  "controlled_result": {
+    "stage": "stage0_probe",
+    "seed": 5480,
+    "opponent": "ahmed_v42",
+    "offset": 6,
+    "rows": 6,
+    "non_done_or_failures": 0,
+    "arms": {
+      "land_only@6": {
+        "wdl": "0W/2D/0L",
+        "changed_games": 2,
+        "mean_delta": 0.0,
+        "min_delta": 0.0
+      },
+      "land_plus_tomato@6": {
+        "wdl": "0W/0D/2L",
+        "changed_games": 2,
+        "mean_delta": -200.0,
+        "min_delta": -200.0
+      },
+      "land_plus_wheat@6": {
+        "wdl": "0W/0D/2L",
+        "changed_games": 2,
+        "mean_delta": -40.0,
+        "min_delta": -40.0
+      }
+    }
+  },
+  "conclusion": "The stage0 continue gate failed. Naked early BUY_LAND at offset 6 again changed both seats without reward gain, while the two minimal coupled seed bundles were strictly worse on both seats. This rejects the tested land-plus-seed bundles for source-locked V44; it does not reject broader continuation-aware planning, crop scheduling, or offline teacher compilation.",
+  "next_question": "The next self-research card should stop manipulating single market orders around the first land purchase. It should first identify a repeated, observable parent-state window with a complete continuation option, then compare full short-horizon bundles that include planting, labor capacity, sale timing, and reserve constraints, with parent continuation as an explicit option.",
+  "forbidden_actions_observed": {
+    "root_main_changed": false,
+    "actions_json_changed": false,
+    "license_changed": false,
+    "upload": false,
+    "validation_or_holdout_read": false
+  },
+  "notes": [
+    "The full stage1 smoke was not run because stage0 failed the preregistered continue gate.",
+    "Kaggle environment printed pyspiel optional-loader warnings; game rows and summary completed with zero failures."
+  ]
+}

@@ -1,5 +1,18 @@
 # Kaggriculture Experiment History
 
+## 2026-09-16 CARD-V44-COUPLED-MACRO-TEACHER
+
+- **Branch**: `exp/win/coupled-macro-teacher`
+- **Class/status**: `DIAGNOSTIC`; completed as `DECIDED_REJECT_STAGE0_PROBE` / `STOP_AND_REPORT`.
+- **Problem IDs**: `TAPE-01`, `VALUE-01`, `EVAL-01`
+- **Evidence**:
+  - `src/agent/experiments/prereg/v44_coupled_macro_teacher.json`
+  - `src/agent/experiments/results/v44_coupled_macro_teacher/teacher_games.jsonl`
+  - `src/agent/experiments/results/v44_coupled_macro_teacher/teacher_summary.json`
+  - `src/agent/experiments/results/v44_coupled_macro_teacher/decision.json`
+- **Result**: Stage 0 used seed `5480`, `ahmed_v42`, both seats, offset `6`, and three arms. `land_only@6` changed both seats but tied parent (`0W/2D/0L`, mean delta `0.0`). `land_plus_tomato@6` lost both seats (mean delta `-200.0`), and `land_plus_wheat@6` lost both seats (mean delta `-40.0`). All rows were `DONE` with zero failures.
+- **Conclusion**: Do not expand this card to Stage 1. The tested minimal land-plus-seed bundles do not show teacher advantage on source-locked V44. This rejects the narrow bundle family, not offline planning or teacher compilation in general.
+
 ## 2026-09-16 CARD-OSS-V45-REPRODUCTION
 
 - **Class/status**: `PRODUCTION_CANDIDATE`; completed as `UPLOADED_WAITING_PUBLIC`.

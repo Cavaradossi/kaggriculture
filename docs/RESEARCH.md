@@ -1,5 +1,29 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，自研耦合宏动作）
+
+`CARD-V44-COUPLED-MACRO-TEACHER` 已收为
+`DECIDED_REJECT_STAGE0_PROBE`，`STOP_AND_REPORT`，不上传。本卡从最新
+`origin/main` 新开 `exp/win/coupled-macro-teacher`，只选择性带入
+source-locked V44 父包和 continuation-aware replay prior。它没有修改
+root `main.py`、`actions.json` 或 `LICENSE.txt`，没有读取 validation/holdout，
+没有打包或上传。
+
+本卡检验上一张 land teacher fork 后的最小二阶假设：如果裸提前 `BUY_LAND`
+只是缺少后续配套，那么 `BUY_LAND + 少量种子 reserve` 可能保留父包 continuation
+同时产生 teacher advantage。Stage 0 使用 seed `5480`、`ahmed_v42`、双座位、
+offset `6`、workers `1`。结果完整 6 行，0 failure，0 non-DONE：
+`land_only@6` 为 `0W/2D/0L`、mean delta `0.0`；`land_plus_tomato@6`
+为 `0W/0D/2L`、mean delta `-200.0`；`land_plus_wheat@6` 为
+`0W/0D/2L`、mean delta `-40.0`。Stage 0 继续门失败，因此没有扩大到
+Stage 1。
+
+结论：该结果否定的是“围绕父包首次扩地，追加 BUY_LAND + 少量种子”的三个最小
+bundle，不否定 continuation-aware planning、完整短视野调度或离线 teacher 编译。
+下一张自研卡不应继续操纵首次扩地附近的单个市场订单；应先找到一个重复、可观测、
+可完整接回 continuation 的状态窗口，再比较包含种植、劳动力、销售节奏和 reserve
+约束的完整短视野 bundle，并始终把 parent continuation 作为候选。
+
 ## 当前研究卡状态（2026-09-16，自研 cashflow）
 
 `CARD-LATE-PRODUCTION-CASHFLOW-DIAGNOSTIC` 已收为
