@@ -1,5 +1,26 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 overflow quote order）
+
+`CARD-PIPE7-OVERFLOW-QUOTE-ORDER` 是唯一 `PLAN_READY`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。近期三组 Pipe7 instrumentation 显示
+R148 dawn-overflow recovery 每 24 局触发 3–33 次，回收 11–89 units，当前价 quote exposure
+约 489–3695。R148 已用 pinned own-state 证明：新增 SELL 只能释放否则会被 dawn cargo 覆盖销毁
+的库存，且次日完整 warehouse vector 与原 funded parent 精确相同。
+
+结构缺口在订单顺序：多产品 release 的 appended SELL 顺序来自 worker inventory discarded-suffix
+插入顺序，且 R148 位于继承的 quote reorder 之后，所以新订单不会再排序。本卡只在 R148 已证明
+释放至少两个产品时，按当前 public inventory 下 pinned engine 的逐件即时收入降序排列新增订单；
+原 market prefix 不跨越，产品与数量、field commands、warehouse certificate、债务和完整 parent
+continuation 全不变。不预测 opponent hidden orders，不声称模拟 shared prices，也不扫产品子集、
+权重或阈值。
+
+Instrumentation `5844–5847` 用 same-observation shadow Pipe7 验证触发、行为差异、order multiset/
+quantity/original-prefix/warehouse parity；Stage P train `5848–5855`、validation `5856–5863`
+要求显式非劣；Stage S `5864–5871` 要求独立严格增益；Pipe7 direct promotion `5872–5887`
+必须严格通过。完整合同见
+`src/agent/experiments/prereg/pipe7_overflow_quote_order.json`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 product-scoped sale race）
 
 `CARD-PIPE7-PRODUCT-RACE-SCOPE` 已决定为

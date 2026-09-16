@@ -41,7 +41,8 @@
     "5732-5743",
     "5744-5755",
     "5756-5799",
-    "5800-5843"
+    "5800-5843",
+    "5844-5887"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -628,6 +629,17 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_overflow_quote_order": {
+      "card": "CARD-PIPE7-OVERFLOW-QUOTE-ORDER",
+      "branch": "exp/win/pipe7-overflow-quote-order",
+      "instrumentation": {"lo": 5844, "hi": 5847},
+      "stage_p_train": {"lo": 5848, "hi": 5855, "sealed_unread": true},
+      "stage_p_validation": {"lo": 5856, "hi": 5863, "sealed_unread": true},
+      "stage_s_holdout": {"lo": 5864, "hi": 5871, "sealed_unread": true},
+      "pipe7_promotion_h2h": {"lo": 5872, "hi": 5887, "sealed_unread": true},
+      "status": "PLAN_READY",
+      "note": "Reorder only R148-certified appended multi-product overflow SELL orders; quantities and own-state contract unchanged."
+    },
     "pipe7_product_race_scope": {
       "card": "CARD-PIPE7-PRODUCT-RACE-SCOPE",
       "branch": "exp/win/pipe7-product-race-scope",
