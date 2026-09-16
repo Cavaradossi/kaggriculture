@@ -1,5 +1,26 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 — Pipe7 R95 replenishment cycle rejected at instrumentation
+
+- **Card / branch**: `CARD-PIPE7-R95-REPLENISHMENT-CYCLE` /
+  `exp/win/pipe7-r95-replenishment-cycle`; `PRODUCTION_CANDIDATE`.
+- **Question**: can R95 reserve exact frozen-route WHEAT demand through the next
+  planned positive WHEAT buy, reducing later R97 emergency purchases without a
+  numeric horizon search?
+- **Attempt 1**: 24/24 DONE, but a fixed terminal bound exceeded Pipe7's
+  719-action route in 18 calls. The fail-closed result had zero extensions and is
+  preserved as `instrumentation_attempt1.json`.
+- **Corrected instrumentation**: 24/24 DONE, zero hard/runtime/attribution error;
+  18 reserve extensions across 3/4 seed clusters, but zero same-observation action
+  differences. Candidate and shadow Pipe7 R97 supply buys were both 84 units.
+- **Decision**: `DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE`. The
+  semantic reserve changed, but the parent BUY ceiling made it behaviorally inert
+  on the registered panel. No reward was read.
+- **Data boundary**: Stage P `5980–5995`, Stage S `5996–6003`, and direct Pipe7
+  promotion `6004–6019` stayed unread and are closed. Production, package, online
+  submissions, and latest-two were unchanged.
+- **Evidence**: `src/agent/experiments/results/pipe7_r95_replenishment_cycle/`.
+
 ## 2026-09-17 — Pipe7 R95-neutral round-trip rejected at strict Stage S
 
 - **Card / branch**: `CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP` /

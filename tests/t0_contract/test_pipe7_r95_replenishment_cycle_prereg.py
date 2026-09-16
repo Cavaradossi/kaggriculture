@@ -6,10 +6,10 @@ PREREG = ROOT / "src/agent/experiments/prereg/pipe7_r95_replenishment_cycle.json
 
 def card(): return json.loads(PREREG.read_text(encoding="utf-8"))
 
-def test_card_is_single_production_candidate():
+def test_card_is_decided_production_candidate():
     data = card()
     assert data["class"] == "PRODUCTION_CANDIDATE"
-    assert data["status"] == "PLAN_READY"
+    assert data["status"] == "DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE"
     assert data["submission_capable"] is True
     assert data["algorithm"]["candidate_count"] == 1
 
@@ -33,3 +33,12 @@ def test_release_requires_strict_stage_s_and_pipe7():
     assert "supply_buy_units does not exceed" in gates["instrumentation"]
     assert "Wilson95 lower bound >0.5" in gates["stage_s_holdout"]
     assert "Wilson95 lower bound >0.5" in gates["pipe7_promotion_h2h"]
+
+def test_failed_instrumentation_closes_every_outcome_block():
+    registry = json.loads((ROOT / "src/agent/experiments/prereg/seed_registry.json").read_text(encoding="utf-8"))
+    allocation = registry["reserved_future_blocks"]["pipe7_r95_replenishment_cycle"]
+    assert allocation["instrumentation"]["consumed"] is True
+    assert allocation["status"] == "DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE"
+    for name in ("stage_p_train", "stage_p_validation", "stage_s_holdout", "pipe7_promotion_h2h"):
+        assert allocation[name]["sealed_unread"] is True
+        assert allocation[name]["closed"] is True

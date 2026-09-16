@@ -2,22 +2,25 @@
 
 ## 当前研究卡状态（2026-09-17，Pipe7 R95 replenishment cycle）
 
-`CARD-PIPE7-R95-REPLENISHMENT-CYCLE` 是唯一 `PLAN_READY`，class 为
-`PRODUCTION_CANDIDATE`、`submission_capable=true`。完整 R95 消融的三块已消费结果中，candidate
-与 parent 的 feed、warehouse、overflow、sale reservation telemetry 全相同；唯一持续下游变化是
-R97 emergency supply BUY 分别减少 46、70、30 units。经 own-state 证书隔离的 market-only
-round-trip 只有约 `+0.6` 至 `+1.1` mean margin，因而当前瓶颈是物理采购时序。
+`CARD-PIPE7-R95-REPLENISHMENT-CYCLE` 已决定为
+`DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE`。本卡以 Pipe7 为机制与晋级对照，尝试把
+R95 的固定 48 小时 reserve 延伸到冻结路线的下一次正数 WHEAT BUY；账本仅计 own-state 冻结路线
+需求，不预测 shared price，也不择优。
 
-R95 当前只覆盖固定 48 小时；R97 则在更晚状态为下一步/两步 PICKUP 紧急买粮。本卡不扫描新
-horizon，而把 reserve 的语义边界延伸到冻结 parent route 的下一次正数 WHEAT BUY，取
-`max(parent 48h reserve, cycle reserve)`。需求项仍是原 R95 的 buffer、PICKUP、SELL 和已有
-YARN_STORE sheep feed；原 parent BUY `Q` 仍是实际保留上限。账本只做冻结路线精确计数，不预测
-shared price，也不择优。
+Instrumentation `5976–5979` 的 attempt 1 暴露 route 只有 719 个动作而工具固定扫描到 720 的实现
+错误：24/24 DONE，但 18 次 fail-closed error、0 extension。修复为实际 route 长度后原样重跑同一
+seeds/opponents，得到 24/24 DONE、0 hard/error，18 次 reserve extension、覆盖 3/4 seed clusters，
+但同观察动作差异仍为 0，R97 `supply_buy_units` 与 shadow Pipe7 完全相同（84 vs 84）。累计
+`rc_extended_units=335388` 还说明没有后续计划 BUY 时扫到 route 末端会形成极松的 reserve；虽受
+原 parent BUY `Q` 封顶，却没有提供窄而有效的触发。
 
-Instrumentation `5976–5979` 先验证 reserve extension、同观察行为差异及 R97 emergency BUY 不增；
-Stage P train `5980–5987`、validation `5988–5995` 要求非劣；Stage S `5996–6003` 要求严格
-增益；Pipe7 direct promotion `6004–6019` 必须严格通过。完整合同见
-`src/agent/experiments/prereg/pipe7_r95_replenishment_cycle.json`。
+因此 instrumentation gate 未通过；Stage P `5980–5995`、Stage S `5996–6003` 和 Pipe7 direct
+promotion `6004–6019` 全部保持未读并关闭。production、submission 与 latest-two 未改变。当前
+`STOP_AND_REPORT`，没有 `PLAN_READY`：下一张卡必须从最新 `origin/main` 重新做 portfolio
+synthesis，并先用事件级证据连接 R95 被删单位与后续 R97 紧急采购，不能继续扩大 horizon 或换
+seed 追认本候选。完整合同与证据见
+`src/agent/experiments/prereg/pipe7_r95_replenishment_cycle.json` 和
+`src/agent/experiments/results/pipe7_r95_replenishment_cycle/`。
 
 ## 当前研究卡状态（2026-09-17，Pipe7 R95-neutral round-trip）
 

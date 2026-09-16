@@ -6938,10 +6938,15 @@ def _rc_cycle_reserve(obs):
     route = int(native['route'])
     demand = 6
     covered_days = set()
-    boundary = 720
-    for t in range(step + 1, 720):
+    boundary = step + 1
+    t = step + 1
+    while True:
         selected_route = 2 if t >= 648 else route
-        action = _IMPL.chassis.routes[selected_route][t]
+        tape = _IMPL.chassis.routes[selected_route]
+        if t >= len(tape):
+            boundary = t
+            break
+        action = tape[t]
         if not isinstance(action, dict):
             raise ValueError('route action is not a mapping')
         orders = action.get('market') or []
@@ -6960,6 +6965,7 @@ def _rc_cycle_reserve(obs):
                 demand += max(0, int(order[2]))
         if t // 24 >= 12:
             covered_days.add(t // 24)
+        t += 1
     if obs['town']['unlocked_shops'].count('YARN_STORE') >= 2:
         demand += 6 * len(covered_days)
     return demand, boundary

@@ -29,7 +29,7 @@ class Impl:
 
 def empty_routes():
     action = lambda: {"farmer": ["PASS"], "hands": [], "market": []}
-    return [[action() for _ in range(720)] for _ in range(3)]
+    return [[action() for _ in range(719)] for _ in range(3)]
 
 
 def namespace(routes, parent_reserve=10):
@@ -84,10 +84,10 @@ def test_max_with_parent_never_reduces_reserve_when_buy_is_near():
 
 def test_no_future_buy_counts_through_terminal_step():
     routes = empty_routes()
-    routes[2][719]["hands"] = [["PICKUP", "WHEAT", 5]]
+    routes[2][718]["hands"] = [["PICKUP", "WHEAT", 5]]
     values = namespace(routes)
     assert values["_r95_reserve"](observation(step=700)) == 11
-    assert values["_RC_REPORT"]["rc_boundary_steps"] == [720]
+    assert values["_RC_REPORT"]["rc_boundary_steps"] == [719]
 
 
 def test_yarn_feed_uses_only_days_before_cycle_boundary():

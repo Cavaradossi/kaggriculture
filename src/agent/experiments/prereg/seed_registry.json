@@ -635,13 +635,13 @@
     "pipe7_r95_replenishment_cycle": {
       "card": "CARD-PIPE7-R95-REPLENISHMENT-CYCLE",
       "branch": "exp/win/pipe7-r95-replenishment-cycle",
-      "instrumentation": {"lo": 5976, "hi": 5979},
-      "stage_p_train": {"lo": 5980, "hi": 5987, "sealed_unread": true},
-      "stage_p_validation": {"lo": 5988, "hi": 5995, "sealed_unread": true},
-      "stage_s_holdout": {"lo": 5996, "hi": 6003, "sealed_unread": true},
-      "pipe7_promotion_h2h": {"lo": 6004, "hi": 6019, "sealed_unread": true},
-      "status": "PLAN_READY",
-      "note": "Extend R95 reserve to one semantic parent replenishment cycle; original BUY remains the cap and all other Pipe7 layers stay frozen."
+      "instrumentation": {"lo": 5976, "hi": 5979, "consumed": true},
+      "stage_p_train": {"lo": 5980, "hi": 5987, "sealed_unread": true, "closed": true},
+      "stage_p_validation": {"lo": 5988, "hi": 5995, "sealed_unread": true, "closed": true},
+      "stage_s_holdout": {"lo": 5996, "hi": 6003, "sealed_unread": true, "closed": true},
+      "pipe7_promotion_h2h": {"lo": 6004, "hi": 6019, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE",
+      "note": "Instrumentation 5976-5979 was consumed twice only to correct a route-end implementation error; both artifacts are preserved. The corrected run had 24/24 DONE, zero error, 18 reserve extensions across 3/4 seed clusters, but zero same-observation action differences and identical R97 supply buys (84 vs 84). All outcome-bearing blocks remain unread and are closed."
     },
     "pipe7_r95_neutral_roundtrip": {
       "card": "CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP",
