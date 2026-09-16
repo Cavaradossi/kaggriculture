@@ -1,8 +1,9 @@
 # Kaggriculture Research Portfolio
 
-## PLAN_READY（2026-09-16，V45 short-window teacher search）
+## 当前研究卡状态（2026-09-16，V45 short-window teacher search）
 
-`CARD-V45-SHORT-WINDOW-TEACHER-SEARCH` 是当前唯一 `PLAN_READY`，class 为
+`CARD-V45-SHORT-WINDOW-TEACHER-SEARCH` 已决定为
+`DECIDED_REJECT_TEACHER_GATE_WITH_IMPLEMENTATION_LIMIT`，class 为
 `DIAGNOSTIC`、`submission_capable=false`、`distance_to_upload` 至少还隔一张独立
 `PRODUCTION_CANDIDATE`。观察是：V45 已见败局上的简单 extra-sell 与 late-buy deletion
 固定对手反事实均回退，说明销售、采购、feed reserve 与 parent continuation 耦合；下一步
@@ -17,6 +18,17 @@ minimum delta `>=-2500`、至少 3 个窗口真实改动作、0 failure 且窗�
 固定 replay opponent 只给 teacher counterfactual label；即使通过，本卡也必须
 `STOP_AND_REPORT`，后续另开生产候选卡完成可观测编译、活对手闭环和在槽最强包直接晋级门。
 完整合同见 `src/agent/experiments/prereg/v45_short_window_teacher_search.json`。
+
+预注册后执行 5 个已见窗口 × 7 options = 35 局，0 failure。没有 option 过
+teacher gate：`high_value_first` 最接近 parent，但 mean delta `-1.2`、仅 2/5 为正且
+最大增益只有 `+3`；`feed_reserve_first`、`sell_advance_24h`、`sell_delay_24h`、
+`defer_discretionary_buy_24h` 均为 0/5 正，mean delta 分别 `-4699.6/-6708.0/
+-11287.2/-26239.2`。`coupled_advance_and_defer` 的实现审计发现只执行了 advance、
+遗漏 defer，因此该行不能证明预注册 coupled option 的价值；它也为 0/5 正。由于所有
+正确实现 option 已失败，本卡不事后修补 coupled 变体、不重跑同一 teacher inputs。
+结论只否定这些已测 day 23-27 market transforms，不否定更广的联合生产/路线/库存规划族。
+证据见 `src/agent/experiments/results/v45_short_window_teacher_search/`。本卡
+`STOP_AND_REPORT`，没有上传、production 改动、闭环或晋级结论；当前无 `PLAN_READY`。
 
 ## 当前研究卡状态（2026-09-16，自研 h5 release confirmation）
 

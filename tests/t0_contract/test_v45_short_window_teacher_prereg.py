@@ -10,7 +10,7 @@ CATALOG = ROOT / "replay_catalog/submissions/56266203.json"
 
 def test_v45_short_window_teacher_card_is_bounded_and_non_uploading():
     doc = json.loads(PREREG.read_text(encoding="utf-8"))
-    assert doc["status"] == "PLAN_READY"
+    assert doc["status"] == "DECIDED_REJECT_TEACHER_GATE_WITH_IMPLEMENTATION_LIMIT"
     assert doc["class"] == "DIAGNOSTIC"
     assert doc["submission_capable"] is False
     assert doc["scope"]["mechanism_control"]
@@ -19,6 +19,7 @@ def test_v45_short_window_teacher_card_is_bounded_and_non_uploading():
     assert doc["budget"]["maximum_games"] == 35
     assert len(doc["option_set"]) == 7
     assert doc["option_set"][0]["id"] == "source"
+    assert doc["outcome"]["passing_options"] == []
 
 
 def test_teacher_episode_raw_hashes_match_catalog():

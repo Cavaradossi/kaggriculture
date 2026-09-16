@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "v45_short_window_teacher_search_decision",
+  "captured_at": "2026-09-16T13:09:57.666259+00:00",
+  "source": "preregistered 5-episode x 7-option fixed-opponent teacher run plus implementation audit",
+  "card_id": "CARD-V45-SHORT-WINDOW-TEACHER-SEARCH",
+  "decision": "DECIDED_REJECT_TEACHER_GATE_WITH_IMPLEMENTATION_LIMIT",
+  "evidence": "src/agent/experiments/results/v45_short_window_teacher_search/teacher.json",
+  "evidence_sha256": "5b0a9b1d380d24e0af7a5f0d750548b2fb38ae433e100a2a494a98ba41366a67",
+  "result": {
+    "games": 35,
+    "failures": 0,
+    "passing_options": [],
+    "aggregate_game_seconds": 189.22654880007,
+    "mean_game_seconds": 5.40647282285915,
+    "closest_option": "high_value_first",
+    "closest_mean_delta": -1.2,
+    "closest_positive_windows": 2,
+    "closest_max_delta": 3.0
+  },
+  "implementation_limit": {
+    "option": "coupled_advance_and_defer",
+    "observed": "sell advance executed; deferred discretionary buy component omitted",
+    "treatment": "exclude from claims about the intended coupled option; do not repair or rerun post hoc"
+  },
+  "scope": "Reject only the correctly implemented bounded day-23-to-day-27 market transforms. Do not infer that broader coupled production, routing, inventory, or scheduling macros lack value.",
+  "upload": false,
+  "production_changed": false,
+  "next": "STOP_AND_REPORT and perform a fresh portfolio synthesis before any new card."
+}
