@@ -214,7 +214,7 @@ def run(prereg: dict, parent_instrumented: Path, ablation_instrumented: Path,
     jobs = []
     for opponent, meta in prereg["data"]["heterogeneous_opponents"].items():
         opponent_path = ROOT / meta["path"]
-        if common.file_sha256(opponent_path) != meta["source_sha256"]:
+        if common.sha256_bytes(common.canonical_bytes(opponent_path)) != meta["source_sha256"]:
             raise ValueError(f"opponent identity mismatch: {opponent}")
         for lineage, instrumented, frozen in (
             ("parent", parent_instrumented, parent_frozen),

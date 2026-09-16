@@ -55,6 +55,14 @@ def test_builder_pins_both_frozen_lineages_and_compiles(tmp_path):
         compile(source, str(output), "exec")
 
 
+def test_registered_opponent_hashes_use_canonical_source_bytes():
+    tool = load_tool()
+    prereg = json.loads(PREREG.read_text(encoding="utf-8"))
+    for meta in prereg["data"]["heterogeneous_opponents"].values():
+        path = ROOT / meta["path"]
+        assert tool.common.sha256_bytes(tool.common.canonical_bytes(path)) == meta["source_sha256"]
+
+
 def test_parent_wrapper_logs_actual_trim_and_returns_exact_result():
     values = suffix_namespace("parent")
     result = values["_r95_replenish"](observation(), action(5))

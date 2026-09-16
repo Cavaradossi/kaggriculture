@@ -1,5 +1,23 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 — Pipe7 R95→R97 event link accepted as diagnostic
+
+- **Card / branch**: `CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION` /
+  `exp/win/pipe7-r95-r97-event-attribution`; `DIAGNOSTIC`, not submission capable.
+- **Question**: are WHEAT units removed by day-10/11 R95 temporally associated
+  with later R97 emergency buys, rather than only an aggregate telemetry correlation?
+- **Protocol**: behavior-neutral wrappers replayed the already-consumed R95-ablation
+  identities `5888–5915`; each wrapper was checked step-by-step against its frozen
+  lineage. Rewards were neither read nor stored, and the data are not independent.
+- **Result**: 336/336 lineage games DONE, zero identity difference/error, 168/168
+  pairs complete. Parent R95 removed 1,638 units; parent/ablation R97 additions were
+  183/25. Block deltas were `+12/+46/+70/+30`; opponent deltas were `+50/+54/+54`.
+  All 118 positive-delta pairs had an earlier actual parent trim.
+- **Decision**: `DECIDED_ACCEPT_DIAGNOSTIC_EVENT_LINK`. The evidence supports one
+  fresh production candidate around the first later R97 physical demand, but does
+  not authorize a threshold, full R95 removal, promotion, or upload.
+- **Evidence**: `src/agent/experiments/results/pipe7_r95_r97_event_attribution/`.
+
 ## 2026-09-17 — Pipe7 R95 replenishment cycle rejected at instrumentation
 
 - **Card / branch**: `CARD-PIPE7-R95-REPLENISHMENT-CYCLE` /

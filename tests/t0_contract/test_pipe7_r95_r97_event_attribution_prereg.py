@@ -12,7 +12,7 @@ def card():
 def test_card_is_diagnostic_and_not_submission_capable():
     data = card()
     assert data["class"] == "DIAGNOSTIC"
-    assert data["status"] == "PLAN_READY"
+    assert data["status"] == "DECIDED_ACCEPT_DIAGNOSTIC_EVENT_LINK"
     assert data["submission_capable"] is False
     assert data["distance_to_upload"].startswith("diagnostic_then_fresh_production_candidate")
 
@@ -45,4 +45,21 @@ def test_registry_declares_reuse_without_new_reservation():
     item = registry["reserved_future_blocks"]["pipe7_r95_r97_event_attribution"]
     assert item["new_seed_reservation"] is False
     assert item["reward_retention"] is False
-    assert item["status"] == "PLAN_READY"
+    assert item["status"] == "DECIDED_ACCEPT_DIAGNOSTIC_EVENT_LINK"
+
+
+def test_recorded_result_is_behavior_neutral_and_supports_link():
+    result = json.loads((ROOT / "src/agent/experiments/results/pipe7_r95_r97_event_attribution/event_attribution.json").read_text(encoding="utf-8"))
+    summary = result["summary"]
+    assert result["reward_retained"] is False
+    assert result["independent_evidence"] is False
+    assert summary["lineage_games"] == 336
+    assert summary["hard_failures"] == 0
+    assert summary["identity_action_differences"] == 0
+    assert summary["block_r97_unit_deltas"] == {
+        "instrumentation": 12,
+        "stage_p_train": 46,
+        "stage_p_validation": 70,
+        "stage_s_holdout": 30,
+    }
+    assert summary["decision"] == "SUPPORTS_EVENT_LINK"
