@@ -2,7 +2,7 @@
 
 ## 当前研究卡状态（2026-09-17，Pipe7 R95 ablation）
 
-`CARD-PIPE7-R95-ABLATION` 是唯一 `PLAN_READY`，class 为 `PRODUCTION_CANDIDATE`、
+`CARD-PIPE7-R95-ABLATION` 已决定为 `DECIDED_REJECT_STAGE_S_WILSON`，class 为 `PRODUCTION_CANDIDATE`、
 `submission_capable=true`。正式 portfolio synthesis 没有沿上一卡的 R148/overflow 邻域继续：
 overflow quote order 在 24 局中虽有 32 次 R148 recovery，却没有 multi-product release，消费者
 不可达。相比之下，R95 replenishment 在最近三组异构 instrumentation 中每组 24 局都改动 36
@@ -17,6 +17,18 @@ Instrumentation `5888–5891` 先用 same-observation shadow Pipe7 证明身份�
 归因；Stage P train `5892–5899`、validation `5900–5907` 要求显式非劣；Stage S
 `5908–5915` 要求独立严格增益；Pipe7 direct promotion `5916–5931` 必须严格通过。完整合同见
 `src/agent/experiments/prereg/pipe7_r95_ablation.json`。
+
+Instrumentation `5888–5891` 为 24/24 `DONE/DONE`、0 hard/candidate/attribution failure；2/4
+seed clusters 有行为差异，共 72 个 same-observation action differences，首次差异全部只保留被 R95
+削去的 WHEAT BUY。Stage P train 为 8W/0D/0L，三个考官分别 7W/0D/1L、8W/0D/0L、
+8W/0D/0L，mean delta `+16.25`、CVaR10 `+1.0`；validation 为 5W/3D/0L，三个考官
+score 分别 `0.8125 / 0.5625 / 0.8125`，mean `+12.92`、CVaR10 `−6.4`。两层非劣门均通过。
+
+独立 Stage S `5908–5915` 为 6W/2D/0L、score `0.7917`、mean `+14.92`、CVaR10
+`−5.2`、0 hard failure，但 overall Wilson95 lower bound 只有 `0.4471`，低于预注册的严格
+`>0.5`。正向点估计不能替代置信门，因此 Pipe7 promotion `5916–5931` 未读并关闭；不得靠补样本、
+改 Wilson 口径或按 King 事后门控追认。当前 `STOP_AND_REPORT`，没有 `PLAN_READY`；production、
+package 与上传均未改变。证据见 `src/agent/experiments/results/pipe7_r95_ablation/`。
 
 ## 当前研究卡状态（2026-09-17，Pipe7 overflow quote order）
 

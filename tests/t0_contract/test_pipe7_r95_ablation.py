@@ -69,3 +69,21 @@ def test_candidate_verifier_reconstructs_frozen_parent(tmp_path):
     output = tmp_path / "candidate.py"
     tool.build_candidate(ROOT / parent["source"], output, parent["source_sha256"])
     tool.verify_candidate(output, parent["source_sha256"])
+
+
+def test_stage_s_strict_gate_failure_closes_promotion_block():
+    stage = json.loads((
+        ROOT / "src/agent/experiments/results/pipe7_r95_ablation/stage_s_holdout.json"
+    ).read_text(encoding="utf-8"))["summary"]
+    assert stage["overall"]["paired_score"] > 0.5
+    assert stage["mean_game_margin_delta"] > 0
+    assert stage["hard_failures"] == 0
+    assert stage["overall"]["wilson_low"] <= 0.5
+    registry = json.loads((
+        ROOT / "src/agent/experiments/prereg/seed_registry.json"
+    ).read_text(encoding="utf-8"))
+    promotion = registry["reserved_future_blocks"]["pipe7_r95_ablation"][
+        "pipe7_promotion_h2h"
+    ]
+    assert promotion["sealed_unread"] is True
+    assert promotion["closed"] is True
