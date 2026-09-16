@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION",
   "class": "PRODUCTION_CANDIDATE",
-  "status": "PLAN_READY",
+  "status": "DECIDED",
   "stage": "P",
   "submission_capable": true,
   "distance_to_upload": "stage_p_parity_then_stage_s_surpass_then_release",
@@ -79,5 +79,24 @@
     "src/agent/experiments/results/ledger_pruned_sale_race_continuation/",
     "docs/RESEARCH.md",
     "docs/EXPERIMENT_HISTORY.md"
-  ]
+  ],
+  "outcome": {
+    "decision": "DECIDED_ACCEPT_INTERNAL_NO_UPLOAD_AUTHORIZATION",
+    "selected_horizon": 5,
+    "candidate_source_sha256": "bb352cc94f6ea1966b5efd00b506d775dc937b875ae8f767042fd718d71585b3",
+    "canonical_package_sha256_v3": "8873d224ed6510435799b2cd63ae7cd3ec691ebee7bf40016823272f09357152",
+    "behavior_fingerprint": "656d078f6d6e92f568c461daa9dd6d8d78747d57daa948cfbe4cdb93941f54e3",
+    "stage_p_train_score": 0.7708333333333334,
+    "stage_p_validation_score": 0.6041666666666666,
+    "stage_s_score": 0.7291666666666666,
+    "stage_s_wilson_ci_low": 0.5294728384090956,
+    "stage_s_opponent_scores": {
+      "lynn_v5": 0.875,
+      "tschinkel_router": 0.5,
+      "two_coins": 0.8125
+    },
+    "failures": 0,
+    "upload_performed": false,
+    "next": "fresh release-confirmation card required because this preregistration explicitly did not authorize upload"
+  }
 }

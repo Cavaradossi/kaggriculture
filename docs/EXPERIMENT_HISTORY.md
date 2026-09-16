@@ -1,5 +1,37 @@
 # Kaggriculture Experiment History
 
+## 2026-09-16 CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION
+
+- **Class/status**: `PRODUCTION_CANDIDATE`;
+  `DECIDED_ACCEPT_INTERNAL_NO_UPLOAD_AUTHORIZATION`.
+- **Unique change**: source-locked V43 plus a public-observation clone gate that
+  raises the native sale-reservation horizon from 4 to one frozen value. The
+  offline LEDGER-FEAS filter is three-state/fail-open, never ranks plans, and
+  production imports no ledger code.
+- **Ledger calibration**: 20 pinned-engine micro scenarios / 140 options;
+  80 exact-equivalent options pruned (57.1429%), 0 false-prunes, engine-best
+  retention 1.0. Measured filtered pipeline `0.889750s` versus unfiltered
+  rollouts `2.039713s` on this micro-grid only.
+- **Stage P**: train seeds `5448–5455` selected horizon 5 from `{4,5,6,7,8}`;
+  paired score `0.770833`. Frozen validation seeds `5456–5463` scored
+  `0.604167`, with every opponent at least `0.5625`; 0 failures.
+- **Stage S**: holdout seeds `5464–5471`, both seats and three heterogeneous
+  examiners: `14W/7D/3L` seed clusters, paired score `0.729167`, Wilson95 lower
+  `0.529473`, opponent scores Lynn `0.875`, Tschinkel `0.5`, Two Coins
+  `0.8125`, mean paired margin `+144.792`, 0 failures. Tschinkel is exactly on
+  the protection threshold, so the result is accepted but not broad dominance.
+- **Identity/release**: selected source SHA-256
+  `bb352cc94f6ea1966b5efd00b506d775dc937b875ae8f767042fd718d71585b3`;
+  48-probe behavior fingerprint
+  `656d078f6d6e92f568c461daa9dd6d8d78747d57daa948cfbe4cdb93941f54e3`
+  differs from h4 parent and V44. Canonical package v3
+  `8873d224ed6510435799b2cd63ae7cd3ec691ebee7bf40016823272f09357152`;
+  empty-directory smoke passed; release tests `67 passed`.
+- **Boundary/decision**: this card explicitly set `upload: not authorized`.
+  No upload and no root production change occurred. A fresh card from current
+  `origin/main` must independently authorize any release confirmation.
+- **Evidence**: `src/agent/experiments/results/ledger_pruned_sale_race_continuation/`.
+
 ## 2026-09-16 CARD-OSS-V45-REPRODUCTION
 
 - **Class/status**: `PRODUCTION_CANDIDATE`; completed as `UPLOADED_WAITING_PUBLIC`.

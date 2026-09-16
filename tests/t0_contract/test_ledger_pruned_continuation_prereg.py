@@ -11,7 +11,7 @@ SEEDS = ROOT / "src" / "agent" / "experiments" / "prereg" / "seed_registry.json"
 def test_ledger_pruned_card_is_stage_p_and_fail_closed():
     doc = json.loads(PREREG.read_text(encoding="utf-8"))
     assert doc["class"] == "PRODUCTION_CANDIDATE"
-    assert doc["status"] == "PLAN_READY"
+    assert doc["status"] == "DECIDED"
     assert doc["stage"] == "P"
     assert doc["candidate_space"]["production_continuation_always_present"] is True
     assert doc["candidate_space"]["max_options_per_event"] == 16
@@ -25,12 +25,12 @@ def test_seed_registry_reserves_the_exact_card_splits():
     prereg = json.loads(PREREG.read_text(encoding="utf-8"))
     registry = json.loads(SEEDS.read_text(encoding="utf-8"))
     allocation = registry["consumed_allocations"]["ledger_pruned_sale_race_continuation"]
-    assert allocation["status"] == "PLAN_READY"
+    assert allocation["status"] == "DECIDED_ACCEPT_INTERNAL_NO_UPLOAD_AUTHORIZATION"
     assert prereg["data"]["instrumentation_seeds"] == list(range(5444, 5448))
     assert prereg["data"]["stage_p_train_seeds"] == list(range(5448, 5456))
     assert prereg["data"]["stage_p_validation_seeds"] == list(range(5456, 5464))
     assert prereg["data"]["stage_s_holdout_seeds"] == list(range(5464, 5472))
-    assert allocation["stage_s_holdout"]["sealed"] is True
+    assert allocation["stage_s_holdout"]["consumed"] is True
 
 
 def test_source_identities_match_registered_captures_when_present():

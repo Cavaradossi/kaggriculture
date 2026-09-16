@@ -508,19 +508,20 @@
       "stage_p_train": {
         "lo": 5448,
         "hi": 5455,
-        "unread_until_instrumentation_pass": true
+        "consumed": true
       },
       "stage_p_validation": {
         "lo": 5456,
         "hi": 5463,
-        "unread_until_train_pass": true
+        "consumed": true
       },
       "stage_s_holdout": {
         "lo": 5464,
         "hi": 5471,
-        "sealed": true
+        "consumed": true
       },
-      "status": "PLAN_READY"
+      "status": "DECIDED_ACCEPT_INTERNAL_NO_UPLOAD_AUTHORIZATION",
+      "note": "All registered blocks consumed in order. Horizon 5 passed Stage P train/validation and Stage S; this card explicitly did not authorize upload."
     }
   },
   "reserved_future_blocks": {
