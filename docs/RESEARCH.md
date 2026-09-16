@@ -1,5 +1,37 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 bounded carry）
+
+`CARD-PIPE7-R95-R97-CARRY` 是当前唯一 `PLAN_READY`，class 为 `PRODUCTION_CANDIDATE`、
+`submission_capable=true`。上一张行为中性诊断在已消费数据上确认：118 个 parent-minus-ablation R97
+正差 paired games 全部先有实际 R95 trim，四块差为 `+12/+46/+70/+30`，但 full ablation 为避免
+158 个后续 R97 units 共恢复了 1,638 units，范围过宽。
+
+本卡不加固定 buffer、天数或 `+1`。只有 Pipe7 R95 已实际 trim 后，才从原 48h 窗口末端开始，
+fail-closed 模拟冻结路线中仍可精确证明的己方单位位置。主 farmer 可依据 pinned engine 的移动和每日
+固定 shed spawn 跨日精确延续；hand 只有在同日、身份和位置均未变成 unknown 时才计入。首个至少
+含一名 certified actor、满足 R97 access 语义的 WHEAT pickup 形成一次性 commitment；未来计划 BUY
+不证明会执行或存续，因此不作为截断或加减项。candidate 在后续 R95 calls 中累计恢复的单位不得
+超过 certified demand，也不得超过原 parent BUY；R97 及所有后续 Pipe7 层冻结。账本只证明
+own-position/pickup demand，不模拟 shared price 或完整未来库存。
+
+全新 instrumentation `6020–6023` 必须先证明 certificate、行为差异、R95-only attribution、
+`restored<=commitment`，且 candidate R97 BUY 不高于 shadow Pipe7；Stage P train `6024–6031`、
+validation `6032–6039` 要求非劣，Stage S `6040–6047` 要求严格增益，Pipe7 direct promotion
+`6048–6063` 必须严格通过。完整合同见
+`src/agent/experiments/prereg/pipe7_r95_r97_carry.json`。
+
+Stage P train `6024–6031` 与 validation `6032–6039` 均满足非劣门：分别为 `6W/2D/0L`
+和 `6W/2D/0L` seed clusters，validation paired score `0.875`、Wilson 下界 `0.5291`、
+mean margin delta `+5.875`、CVaR10 `0`、零 hard failure。Stage S holdout `6040–6047`
+完成且零 hard failure，但结果为 `5W/2D/1L`，paired score `0.75`、Wilson95 下界
+`0.4093`、mean margin delta `+4.0`、CVaR10 `-3.0`。由于本卡要求 Wilson95 lower `>0.5`
+且每个异构考官均通过严格保护门，Stage S 决定为
+`DECIDED_REJECT_STAGE_S_WILSON`。Pipe7 promotion seeds `6048–6063` 保持未读，候选不具备
+上传资格；production、incumbent 与 latest-two 不变。结果证据为
+`src/agent/experiments/results/pipe7_r95_r97_carry/stage_p_train.json`、
+`stage_p_validation.json` 与 `stage_s_holdout.json`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 event attribution）
 
 `CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION` 已决定为

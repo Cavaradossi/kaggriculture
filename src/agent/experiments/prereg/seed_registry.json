@@ -646,6 +646,17 @@
       "status": "DECIDED_ACCEPT_DIAGNOSTIC_EVENT_LINK",
       "note": "Behavior-neutral replay of already-consumed identities completed: 336/336 lineage games DONE, zero identity differences/errors, and parent-minus-ablation R97 units were +12/+46/+70/+30 across instrumentation/train/validation/Stage-S. All 118 positive-delta pairs had an earlier actual parent R95 trim and support spanned all three opponents. This is diagnostic-only, not fresh promotion evidence."
     },
+    "pipe7_r95_r97_carry": {
+      "card": "CARD-PIPE7-R95-R97-CARRY",
+      "branch": "exp/win/pipe7-r95-r97-carry",
+      "instrumentation": {"lo": 6020, "hi": 6023},
+      "stage_p_train": {"lo": 6024, "hi": 6031, "sealed_unread": true},
+      "stage_p_validation": {"lo": 6032, "hi": 6039, "sealed_unread": true},
+      "stage_s_holdout": {"lo": 6040, "hi": 6047, "sealed_unread": true},
+      "pipe7_promotion_h2h": {"lo": 6048, "hi": 6063, "sealed_unread": true},
+      "status": "PLAN_READY",
+      "note": "Restore no more than one certified post-window R97 pickup commitment across actual R95 trims; all seeds are fresh and every later block remains unread."
+    },
     "pipe7_r95_replenishment_cycle": {
       "card": "CARD-PIPE7-R95-REPLENISHMENT-CYCLE",
       "branch": "exp/win/pipe7-r95-replenishment-cycle",
