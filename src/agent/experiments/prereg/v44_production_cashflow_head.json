@@ -1,0 +1,101 @@
+{
+  "card_id": "CARD-V44-PRODUCTION-CASHFLOW-HEAD",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "closed_loop_train_then_release",
+  "problem_ids": [
+    "MARKET-01",
+    "VALUE-01",
+    "POLICY-01",
+    "EVAL-01"
+  ],
+  "hypothesis": {
+    "observation": "V44 public losses are not explained by terminal liquidation volume alone. The diagnostic split points to weaker day-18-to-day-27 cash growth and lower production-phase sell activity than the seats that beat current top-10 teams.",
+    "assumption": "A bounded production-phase cashflow head can improve deployable closed-loop strength by converting visible inventory into cash earlier when doing so does not violate feed, seed, or inherited future-sale reserves.",
+    "solution": "Wrap source-locked V44 and add a deterministic day-12-to-day-27 market-order postprocessor. Candidate variants may fill unused market slots with current-shed SELL orders by immediate value, preserve WHEAT feed reserve, avoid products already planned by the parent in the same turn, and expose all trigger counts.",
+    "intuition_verdict": "SOUND"
+  },
+  "falsifiable_test": "The head is supported only if it triggers on a nontrivial fraction of train games, changes only preregistered production-phase market orders, preserves protection-state behavior, and improves seed-clustered W/D/L against frozen source-locked V44 on out-of-family opponents. It is rejected if changes are no-op, terminal-only, same-family-only, or protection regressions.",
+  "source": {
+    "parent": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race/capture-0cy6fglh/main.py",
+    "parent_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+    "capture": "replay_catalog/references/oss-captures-2026-09-15-v44.json",
+    "engine": "kaggle-environments==1.32.7"
+  },
+  "data": {
+    "train_seeds": [
+      5420,
+      5421,
+      5422,
+      5423,
+      5424,
+      5425,
+      5426,
+      5427
+    ],
+    "validation_seeds": [
+      5428,
+      5429,
+      5430,
+      5431,
+      5432,
+      5433,
+      5434,
+      5435
+    ],
+    "holdout_seeds": [
+      5436,
+      5437,
+      5438,
+      5439,
+      5440,
+      5441,
+      5442,
+      5443
+    ],
+    "control": "source-locked V44",
+    "opponents": {
+      "ahmed_v42": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
+      "tschinkel_public_fixture": "tests/fixtures/submissions/tschinkel/main.py",
+      "lynn_v5": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v5-timing-optimized/capture-pjwg_k9i/main.py"
+    },
+    "seats": "both"
+  },
+  "metrics": [
+    "DONE/DONE and isolated-agent failures",
+    "seed-clustered cash W/D/L and Wilson interval",
+    "triggered games and triggered turns by variant",
+    "protection-state action equivalence for day < 12 and no-sellable-inventory states",
+    "day-18/day-23/day-27 cash and inventory diagnostics",
+    "mean margin and CVaR10 as diagnostics only"
+  ],
+  "gates": {
+    "train_continue": "zero crash, at least 2 triggered seed clusters, no protection regression, and at least one variant has seed-clustered paired_score > control against two opponents; retain at most two variants for validation",
+    "validation_pass": "candidate Wilson lower bound above 0.5 against source-locked V44 across the frozen opponent panel, and no opponent-level seed-cluster score below 0.5",
+    "holdout_pass": "one frozen candidate repeats validation_pass on holdout without changing thresholds or variant code",
+    "release": "holdout pass, full release suite, package audit, submission_guard, behavior fingerprint, and latest-two safety check",
+    "upload": "allowed only after release gate passes; do not upload from train or validation"
+  },
+  "budgets": {
+    "train": "up to three deterministic variants x three opponents x eight seeds x two seats; workers 4 by default, 8 only if memory remains stable",
+    "validation": "at most two variants x three opponents x eight seeds x two seats",
+    "holdout": "one frozen variant x three opponents x eight seeds x two seats",
+    "runtime": "postprocessor must remain O(products + market_orders) per turn and must not execute search online"
+  },
+  "forbidden": [
+    "editing root main.py before release",
+    "changing actions.json or LICENSE.txt",
+    "using public replay reward as promotion evidence",
+    "reading validation or holdout before the preceding gate passes",
+    "using future shops, future opponent actions, final reward, or raw replay-only fields in the online head",
+    "Kaggle upload before release verification and submission guard"
+  ],
+  "deliverables": [
+    "tools/build_v44_cashflow_variants.py",
+    "src/agent/experiments/results/v44_production_cashflow_head/train_summary.json",
+    "src/agent/experiments/results/v44_production_cashflow_head/decision.json",
+    "docs/RESEARCH.md",
+    "docs/EXPERIMENT_HISTORY.md"
+  ]
+}

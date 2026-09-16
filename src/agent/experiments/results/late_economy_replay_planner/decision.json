@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "experiment_decision",
+  "card_id": "CARD-LATE-PRODUCTION-CASHFLOW-DIAGNOSTIC",
+  "class": "DIAGNOSTIC",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+  "captured_at": "2026-09-16T10:22:00+08:00",
+  "source": "python tools/replay_phase_compare.py --submission replay_catalog/submissions/56258575.json=replay/submissions/56258575/episodes=OnlyFarms --submission replay_catalog/submissions/56266203.json=replay/submissions/56266203/episodes=OnlyFarms --top-loss replay_catalog/references/top-loss-sample-2026-09-16.json=replay/reference/top-live/episodes --output src/agent/experiments/results/late_economy_replay_planner/phase_compare.json",
+  "decision": "Focus the next self-research production candidate on a bounded day-12-to-day-27 production cashflow and sell-planning head on top of source-locked V44. Do not prioritize another opening splice, pure terminal liquidation patch, or end-to-end RL card yet.",
+  "observations": [
+    "V45 has too few useful public losses in the current catalog; V44 has a richer public catalog and is the better diagnostic parent for now.",
+    "V44 public catalog 56258575 has 107 episodes in replay_catalog/submissions/56258575.json, with summary win_rate about 0.557 and our mean reward about 100498. This is much harsher than same-family local H2H.",
+    "V44 winning and losing public seats have similar terminal liquidation volume: liquidation SELL command means are about 150.2 for wins and 149.8 for losses in the diagnostic split.",
+    "The larger gap appears before liquidation: V44 losses lag V44 wins in day-18 to day-27 cash growth, while opening and terminal shape are broadly similar.",
+    "The top-10 loss sample captured at 2026-09-16T09:53:38.341465+08:00 shows the seats that beat top-10 teams averaging more production-phase SELL commands than the losing top seats, with broader crop portfolios including more TOMATO exposure.",
+    "This is descriptive replay evidence only. It is not counterfactual proof that more production selling or TOMATO planting causes wins."
+  ],
+  "oaspcc": {
+    "observation": "Against current public opponents, the strong V44 OSS parent often loses after the midgame despite comparable terminal cleanup; top-loss winners show stronger production-phase cashflow and broader product turnover before day 27.",
+    "assumption": "A bounded state-function planner that improves production-phase cash conversion and avoids stale inventory between days 12 and 27 can improve closed-loop W/D/L without damaging the inherited opening or terminal rescue layers.",
+    "falsifiable_prediction": "A source-locked V44 wrapper with a frozen production sell-planning head should change actions only in preregistered day-12-to-day-27 inventory/cashflow states, preserve parent behavior on protection states, and improve seed-clustered W/D/L against at least two out-of-family opponents. If it only changes terminal liquidation, only improves own cash in replay profiles, or regresses protection cells, reject it.",
+    "solution": "Build a minimal wrapper around source-locked V44 that postprocesses market orders in production-phase trigger states using only current observable private inventory, market prices, market queue capacity, and feed/seed reserves. Start with deterministic rule candidates, not learned runtime policy.",
+    "controlled_result": "No intervention has been run on this diagnostic card. The controlled-result requirement belongs to the next PRODUCTION_CANDIDATE.",
+    "conclusion": "The next self-research card should be a small deployable planning-head test, not a broad RL platform or another same-family OSS ablation."
+  },
+  "evidence": {
+    "phase_compare": "src/agent/experiments/results/late_economy_replay_planner/phase_compare.json",
+    "top_loss_catalog": "replay_catalog/references/top-loss-sample-2026-09-16.json",
+    "v44_catalog": "replay_catalog/submissions/56258575.json",
+    "v45_catalog": "replay_catalog/submissions/56266203.json"
+  },
+  "boundaries": [
+    "Replay correlation is not counterfactual value.",
+    "Do not cite the V45 public sample as a loss diagnosis; it is too small and currently all public non-selfplay seats are wins.",
+    "Do not modify root main.py, actions.json, or LICENSE.txt from this diagnostic.",
+    "Do not upload from this diagnostic.",
+    "Do not treat public leaderboard score as mechanism proof."
+  ],
+  "next_card": "CARD-V44-PRODUCTION-CASHFLOW-HEAD"
+}

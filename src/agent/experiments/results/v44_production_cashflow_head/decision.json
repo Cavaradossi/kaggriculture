@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "experiment_decision",
+  "card_id": "CARD-V44-PRODUCTION-CASHFLOW-HEAD",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED_REJECT_TRAIN_SCREEN",
+  "captured_at": "2026-09-16T10:58:48.0050605+08:00",
+  "source": "python tools/run_v44_cashflow_train.py --manifest .research/v44_cashflow_head/manifest.json --out-dir src/agent/experiments/results/v44_production_cashflow_head_chunk_5420_5423 --seeds 5420,5421,5422,5423 --workers 2 --variants v44_cashflow_value4,v44_cashflow_tomato_priority",
+  "decision": "Reject the naive production cashflow head. Do not continue to validation, holdout, release verification, packaging, or upload.",
+  "observations": [
+    "Both retained variants triggered in 100% of games and had 0 crashes or isolated-agent failures, so the rejection is behavioral rather than a plumbing failure.",
+    "v44_cashflow_tomato_priority scored 3W/0D/9L across 12 seed/opponent clusters, paired_score 0.25, mean_delta -934.08.",
+    "v44_cashflow_value4 scored 3W/0D/9L across 12 seed/opponent clusters, paired_score 0.25, mean_delta -1185.58.",
+    "Seed 5420 was positive for both variants against all three opponents, but seeds 5421-5423 were consistently negative. The smoke result was therefore a sample accident, not a stable direction.",
+    "The result falsifies the specific solution of filling unused production-phase market slots with extra current-shed SELL orders. It does not falsify continuation-aware cashflow planning or bounded offline planning heads."
+  ],
+  "oaspcc": {
+    "observation": "Replay profiles showed weaker V44 production-phase cash growth and lower production-phase selling than seats that beat top-tier teams.",
+    "assumption": "A simple current-inventory sell postprocessor would convert stale inventory to useful cash without damaging inherited future plans.",
+    "falsifiable_prediction": "The variants should trigger on production-phase states, preserve parent behavior outside the registered window, and improve seed-clustered W/D/L against source-locked V44 on out-of-family opponents.",
+    "solution": "Two deterministic wrappers appended extra production-phase SELL orders by immediate value or TOMATO priority while preserving parent orders and basic WHEAT/FERTILIZER reserves.",
+    "controlled_result": "The wrappers triggered and ran cleanly, but both lost 9 of 12 seed/opponent clusters on the first train chunk.",
+    "conclusion": "Immediate extra selling is too blunt. The next self-research attempt must model continuation value, planned future sales, harvest/drop coupling, and reserves before changing market orders."
+  },
+  "evidence": {
+    "prereg": "src/agent/experiments/prereg/v44_production_cashflow_head.json",
+    "train_summary": "src/agent/experiments/results/v44_production_cashflow_head/train_summary.json",
+    "chunk_summary": "src/agent/experiments/results/v44_production_cashflow_head_chunk_5420_5423/train_summary.json",
+    "chunk_games": "src/agent/experiments/results/v44_production_cashflow_head_chunk_5420_5423/train_games.jsonl",
+    "variant_builder": "tools/build_v44_cashflow_variants.py",
+    "train_runner": "tools/run_v44_cashflow_train.py"
+  },
+  "boundaries": [
+    "No validation seeds were read.",
+    "No holdout seeds were read.",
+    "No root production file was modified.",
+    "No package or upload was authorized.",
+    "Replay correlation remains descriptive evidence; this train rejection is only about the tested wrappers."
+  ],
+  "next_question": "Can a continuation-aware, bounded planning head improve a specific production window while preserving the inherited plan on protection states?"
+}

@@ -1,5 +1,39 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，自研 cashflow）
+
+`CARD-LATE-PRODUCTION-CASHFLOW-DIAGNOSTIC` 已收为
+`DECIDED_ACCEPT_DIAGNOSTIC`。V45 当前公开样本过小，不适合作败局诊断；
+V44 的 `56258575` catalog 有 107 局，更适合观察强 OSS 底盘在公开池里的
+失分形态。诊断显示：V44 胜负局的 terminal liquidation SELL 量接近，差异更像
+day 12-27 生产期现金流、销售节奏和产品周转，而不是单纯开局或终局清仓。
+Top-tier loss sample 中击败 top 席位的赢家也表现出更强的生产期 SELL 活动和更广
+产品组合；该结论只是描述性 replay evidence，不是因果证明。
+
+基于该诊断开启的 `CARD-V44-PRODUCTION-CASHFLOW-HEAD` 已在 train screen
+提前停止，状态为 `DECIDED_REJECT_TRAIN_SCREEN`。本卡没有读取 validation 或
+holdout，没有修改 root `main.py`、`actions.json`、`LICENSE.txt`，没有打包或上传。
+证据见 `src/agent/experiments/prereg/v44_production_cashflow_head.json` 与
+`src/agent/experiments/results/v44_production_cashflow_head/`。
+
+训练块使用 seeds `5420-5423`、三名族外/半族外对手、双座位。两个保留变体均为
+0 crash 且 100% 触发，但结果明显为负：`v44_cashflow_tomato_priority`
+为 `3W/0D/9L` seed/opponent clusters，mean_delta `-934.08`；
+`v44_cashflow_value4` 为 `3W/0D/9L`，mean_delta `-1185.58`。seed 5420
+的正信号没有跨 seed 稳定复现，因此不能继续 validation。该结果只否定“在生产期
+把未用市场槽填上当前 shed 额外 SELL”的具体做法；它不否定 continuation-aware
+规划头或离线生成后烧录的路线。
+
+下一步自研方向应收窄为：先建一个能解释父包未来销售/库存约束的有限规划头，
+只在明确窗口中输出可部署宏动作或条件分支；若不能证明 teacher advantage 能保留到
+编译版本，就停止。不要再跑盲目的 sell-more wrapper，也不要把 replay 中的
+“卖得更多”当作可直接移植机制。
+
+当前自研线没有新的 `PLAN_READY`。下一张卡必须从最新 `origin/main` 新开
+`exp/win/...` 分支，并先预注册 continuation-aware planner 的状态边界、
+保护集、teacher advantage 判据、编译保真判据和未用 seed；不得在本分支继续追加
+第二个改动型生产候选。
+
 ## 当前研究卡状态（2026-09-16，V45）
 
 `CARD-OSS-V45-REPRODUCTION` 已完成预注册验证并上传，状态为

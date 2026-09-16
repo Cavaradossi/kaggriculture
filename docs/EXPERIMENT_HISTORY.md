@@ -2438,3 +2438,30 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **后续边界**：本卡不产生可上传候选，也不产生可缝合机制。
   新版本若再次出现，必须重新捕获并核对源码哈希；不得沿用本卡低位
   结果作永久性机制否定。
+
+## 2026-09-16 CARD-LATE-PRODUCTION-CASHFLOW-DIAGNOSTIC and CARD-V44-PRODUCTION-CASHFLOW-HEAD
+
+- **状态**：diagnostic 为 `DECIDED_ACCEPT_DIAGNOSTIC`；follow-up production
+  candidate 为 `DECIDED_REJECT_TRAIN_SCREEN`。未修改 root `main.py`、
+  `actions.json`、`LICENSE.txt`，未读取 validation/holdout，未打包或上传。
+- **诊断观察**：V45 公开 replay 样本太少，不足以分析败局；V44 `56258575`
+  catalog 有 107 局，适合作为当前强 OSS 底盘诊断父包。V44 胜负局的 terminal
+  liquidation SELL 量接近，差异更可能在 day 12-27 生产期现金流、销售节奏和
+  产品周转。top-tier loss sample 中赢家也显示更高生产期 SELL 活动和更广产品组合，
+  但这只是描述性 replay evidence，不是因果证明。
+- **预注册假设**：在 source-locked V44 上追加一个生产期 cashflow head，
+  使用当前可观测库存、市场价格、市场槽和基本 reserve，将未用市场槽转成额外 SELL，
+  可能改善生产期现金转化且不破坏继承计划。
+- **训练结果**：在 seeds `5420-5423`、三对手、双座位的首个 train chunk 中，
+  `v44_cashflow_tomato_priority` 与 `v44_cashflow_value4` 均 0 crash、
+  100% 触发，但均为 `3W/0D/9L` seed/opponent clusters。对应 mean_delta
+  分别为 `-934.08` 与 `-1185.58`。seed 5420 的正向 smoke 信号未跨 seed
+  稳定复现。
+- **结论**：拒绝 naive sell-more production head。该结果只否定“填充未用市场槽
+  额外卖当前 shed 库存”的具体解法，不否定 continuation-aware 的有限规划头、
+  离线生成后烧录，或能显式保留未来销售/库存约束的自研路线。
+- **证据**：`src/agent/experiments/results/late_economy_replay_planner/decision.json`；
+  `src/agent/experiments/prereg/v44_production_cashflow_head.json`；
+  `src/agent/experiments/results/v44_production_cashflow_head/decision.json`；
+  `src/agent/experiments/results/v44_production_cashflow_head/train_summary.json`；
+  `src/agent/experiments/results/v44_production_cashflow_head_chunk_5420_5423/`。

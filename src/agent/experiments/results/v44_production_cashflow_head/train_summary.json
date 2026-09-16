@@ -1,0 +1,63 @@
+{
+  "kind": "v44_production_cashflow_head_train_summary",
+  "schema_version": 1,
+  "status": "EARLY_STOP_TRAIN_REJECT",
+  "captured_at": "2026-09-16T10:58:48.0050605+08:00",
+  "source": "python tools/run_v44_cashflow_train.py --manifest .research/v44_cashflow_head/manifest.json --out-dir src/agent/experiments/results/v44_production_cashflow_head_chunk_5420_5423 --seeds 5420,5421,5422,5423 --workers 2 --variants v44_cashflow_value4,v44_cashflow_tomato_priority",
+  "chunk_summary": "src/agent/experiments/results/v44_production_cashflow_head_chunk_5420_5423/train_summary.json",
+  "reason": "The first four preregistered train seeds already reject both retained variants: each is 3W/0D/9L by seed/opponent clusters, triggers in every game, and has zero crashes. Continuing to validation or holdout would violate the train gate and waste compute.",
+  "evaluated_variants": {
+    "v44_cashflow_tomato_priority": {
+      "clusters": 12,
+      "wins": 3,
+      "draws": 0,
+      "losses": 9,
+      "paired_score": 0.25,
+      "ci_low": 0.08894003962896138,
+      "ci_high": 0.53231033912066,
+      "mean_delta": -934.0833333333334,
+      "triggered_game_rate": 1.0,
+      "crashes_or_failures": 0
+    },
+    "v44_cashflow_value4": {
+      "clusters": 12,
+      "wins": 3,
+      "draws": 0,
+      "losses": 9,
+      "paired_score": 0.25,
+      "ci_low": 0.08894003962896138,
+      "ci_high": 0.53231033912066,
+      "mean_delta": -1185.5833333333333,
+      "triggered_game_rate": 1.0,
+      "crashes_or_failures": 0
+    }
+  },
+  "held_back": {
+    "unused_train_seeds": [
+      5424,
+      5425,
+      5426,
+      5427
+    ],
+    "validation_seeds": [
+      5428,
+      5429,
+      5430,
+      5431,
+      5432,
+      5433,
+      5434,
+      5435
+    ],
+    "holdout_seeds": [
+      5436,
+      5437,
+      5438,
+      5439,
+      5440,
+      5441,
+      5442,
+      5443
+    ]
+  }
+}
