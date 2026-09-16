@@ -60,6 +60,35 @@ def test_submission_catalog_selects_named_team(tmp_path):
     assert seats[0]["opponent"] == "Rival"
 
 
+def test_submission_catalog_skips_validation_self_play(tmp_path):
+    raw_root = tmp_path / "raw"
+    raw_root.mkdir()
+    _episode(raw_root / "episode-1-replay.json", teams=("OnlyFarms", "OnlyFarms"), rewards=(10, 10))
+    _episode(raw_root / "episode-2-replay.json", teams=("OnlyFarms", "Rival"), rewards=(10, 8))
+    catalog = tmp_path / "submission.json"
+    catalog.write_text(json.dumps({
+        "episodes": [
+            {
+                "episode_id": 1,
+                "raw_path": "episode-1-replay.json",
+                "self_play": True,
+                "seats": [{"seat": 0, "team": "OnlyFarms"}, {"seat": 1, "team": "OnlyFarms"}],
+            },
+            {
+                "episode_id": 2,
+                "raw_path": "episode-2-replay.json",
+                "seats": [{"seat": 0, "team": "OnlyFarms"}, {"seat": 1, "team": "Rival"}],
+            },
+        ],
+    }), encoding="utf-8")
+
+    parsed, seats = seats_from_submission(catalog, raw_root, "OnlyFarms")
+
+    assert parsed["_phase_compare_skipped_self_play"] == 1
+    assert len(seats) == 1
+    assert seats[0]["episode_id"] == 2
+
+
 def test_top_loss_catalog_adds_loser_and_winner_seats(tmp_path):
     raw_root = tmp_path / "raw"
     raw_root.mkdir()

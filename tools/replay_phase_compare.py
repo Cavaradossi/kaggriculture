@@ -99,7 +99,11 @@ def _load(path):
 def seats_from_submission(catalog_path, raw_root, team):
     catalog = _load(catalog_path)
     result = []
+    skipped_self_play = 0
     for episode in catalog.get("episodes") or []:
+        if episode.get("self_play"):
+            skipped_self_play += 1
+            continue
         replay = load_episode(str(_raw_path(raw_root, episode["raw_path"])))
         teams = replay.get("info", {}).get("TeamNames") or episode.get("teams") or []
         for seat in episode.get("seats") or []:
@@ -117,6 +121,7 @@ def seats_from_submission(catalog_path, raw_root, team):
                 "raw_path": episode["raw_path"],
                 "replay": replay,
             })
+    catalog["_phase_compare_skipped_self_play"] = skipped_self_play
     return catalog, result
 
 
@@ -280,6 +285,7 @@ def build(args):
             "team": team,
             "captured_at": (catalog.get("submission_snapshot") or {}).get("captured_at") or catalog.get("captured_at"),
             "source": catalog.get("source") or (catalog.get("submission_snapshot") or {}).get("description"),
+            "skipped_self_play": catalog.get("_phase_compare_skipped_self_play", 0),
         })
         all_rows.extend(_profile_row(row) for row in seats)
     for spec in args.top_loss or []:
