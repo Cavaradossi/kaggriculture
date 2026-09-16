@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-PIPE7-CRITICAL-PATH-RESCUE",
   "class": "PRODUCTION_CANDIDATE",
-  "status": "PLAN_READY",
+  "status": "DECIDED_REJECT_INVALID_PARENT_SHADOW_AND_STAGE_P_WORSE",
   "submission_capable": true,
   "distance_to_upload": "instrumentation_then_stage_p_train_validation_then_stage_s_holdout_then_pipe7_and_current_strongest_promotion_h2h_then_release",
   "problem_ids": ["MECH-01", "SCHED-01", "VALUE-01", "EVAL-01", "POLICY-01"],
@@ -137,5 +137,11 @@
     "src/agent/experiments/results/pipe7_critical_path_rescue instrumentation/stage/decision artifacts",
     "docs/RESEARCH.md and docs/EXPERIMENT_HISTORY.md",
     "release evidence and docs/SUBMISSIONS.md only after an actual upload"
-  ]
+  ],
+  "decision": {
+    "decided_at": "2026-09-16T15:12:00+00:00",
+    "status": "DECIDED_REJECT_INVALID_PARENT_SHADOW_AND_STAGE_P_WORSE",
+    "evidence": "src/agent/experiments/results/pipe7_critical_path_rescue/decision.json",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
 }

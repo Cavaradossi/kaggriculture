@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "pipe7_critical_path_rescue_decision",
+  "card_id": "CARD-PIPE7-CRITICAL-PATH-RESCUE",
+  "decided_at": "2026-09-16T15:12:00+00:00",
+  "source": "preregistered instrumentation seeds 5600-5603 and Stage P train seeds 5604-5611 via tools/pipe7_critical_path_rescue.py in kaggle-environments==1.32.7",
+  "candidate": {
+    "path": "src/agent/experiments/results/pipe7_critical_path_rescue/generated/main.py",
+    "sha256": "d3f684cd1791a69b761a896552781d3076c7a747c3a2598bd869a95caa374028",
+    "parent_source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+    "unique_change": "certificate-gated zero-slack final-day own-resource rescue before Pipe7's existing step-712 terminal planner"
+  },
+  "instrumentation": {
+    "captured_at": "2026-09-16T14:58:54.379331+00:00",
+    "path": "src/agent/experiments/results/pipe7_critical_path_rescue/instrumentation.json",
+    "games": 24,
+    "failures": 0,
+    "eligible_seed_clusters": 4,
+    "accepted_seed_clusters": 4,
+    "trigger_steps": {"701": 10, "702": 4, "711": 10},
+    "reported_shadow_valid": 176,
+    "reported_errors": 0,
+    "caveat": "This gate was provisionally read as passed, but Stage P diagnosis proved the shadow represented the underlying chassis continuation and did not include the actual Pipe7 step-712 terminal planner. It therefore did not satisfy the registered full-parent-shadow claim."
+  },
+  "stage_p_train": {
+    "captured_at": "2026-09-16T15:11:04.603007+00:00",
+    "path": "src/agent/experiments/results/pipe7_critical_path_rescue/stage_p_train.json",
+    "seeds": "5604-5611",
+    "seats": "both",
+    "opponents": ["tschinkel_router", "king_buy30", "two_coins"],
+    "candidate_games": 48,
+    "parent_games": 48,
+    "seed_clusters": "2W/0D/6L",
+    "paired_score": 0.20833333333333331,
+    "wilson95": [0.053036120841968876, 0.552872990539376],
+    "opponent_scores": {"king_buy30": 0.125, "tschinkel_router": 0.25, "two_coins": 0.25},
+    "mean_game_margin_delta": -756.7083333333334,
+    "cvar10_game_margin_delta": -4808.6,
+    "hard_failures": 0,
+    "gate": "FAIL"
+  },
+  "diagnosis": {
+    "primary": "The candidate certificate dominated a chassis-only baseline, not the full frozen Pipe7 continuation. By committing before step 712 it displaced Pipe7's existing reactive terminal planner, which can be materially better than the underlying route tape.",
+    "evidence": "Worst losses were primarily own-cash regressions: mean own deltas were -1377.81 versus King, -582.25 versus Tschinkel and -278.12 versus Two Coins; opponent response was secondary. CARROT rescues at step 701 produced losses down to -5377 game-margin delta.",
+    "mechanism_boundary": "A correct own-state dominance certificate is only as useful as its baseline. Dominating a lower-level chassis continuation does not prove non-regression against a stronger wrapper-composed parent. Shared market and opponent response remain additional uncovered channels.",
+    "not_authorized": [
+      "Do not repair the shadow after reading train and rerun this card.",
+      "Do not tune trigger steps, resource types, horizon or certificate thresholds on seeds 5600-5611.",
+      "Do not read validation 5612-5619, holdout 5620-5627 or promotion 5628-5643.",
+      "Do not package, upload or modify production."
+    ]
+  },
+  "decision": "DECIDED_REJECT_INVALID_PARENT_SHADOW_AND_STAGE_P_WORSE",
+  "next": "STOP_AND_REPORT_NO_PLAN_READY; a future card must compare against the fully composed parent's actual continuation or choose an intervention after all stronger parent planners have run, and must be separately preregistered from latest origin/main"
+}

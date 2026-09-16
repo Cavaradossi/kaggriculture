@@ -18,10 +18,10 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def test_card_is_complete_plan_ready_production_candidate():
+def test_card_is_complete_decided_production_candidate():
     card = _load(PREREG)
     assert card["card_id"] == "CARD-PIPE7-CRITICAL-PATH-RESCUE"
-    assert card["status"] == "PLAN_READY"
+    assert card["status"] == "DECIDED_REJECT_INVALID_PARENT_SHADOW_AND_STAGE_P_WORSE"
     assert card["class"] == "PRODUCTION_CANDIDATE"
     assert card["submission_capable"] is True
     for field in (
@@ -69,7 +69,7 @@ def test_candidate_is_one_structural_rule_not_a_parameter_grid():
 def test_registered_blocks_are_disjoint_and_match_card():
     card = _load(PREREG)
     registry_doc = _load(REGISTRY)
-    registry = registry_doc["reserved_future_blocks"]["pipe7_critical_path_rescue"]
+    registry = registry_doc["consumed_allocations"]["pipe7_critical_path_rescue"]
     names = (
         "instrumentation_seeds",
         "stage_p_train_seeds",
@@ -85,10 +85,11 @@ def test_registered_blocks_are_disjoint_and_match_card():
         seen.update(values)
     assert min(seen) == 5600
     assert max(seen) == 5643
-    assert registry["instrumentation"] == {"lo": 5600, "hi": 5603, "unread": True}
+    assert registry["instrumentation"] == {"lo": 5600, "hi": 5603, "consumed": True}
     assert registry["pipe7_promotion_h2h"]["lo"] == 5628
     assert registry["pipe7_promotion_h2h"]["hi"] == 5643
     assert "5600-5643" in registry_doc["do_not_reuse"]
+    assert "pipe7_critical_path_rescue" not in registry_doc["reserved_future_blocks"]
 
 
 def test_heterogeneous_fixture_hashes_match():

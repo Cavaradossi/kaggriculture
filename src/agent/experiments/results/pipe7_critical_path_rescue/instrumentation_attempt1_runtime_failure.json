@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "kind": "pipe7_critical_path_rescue_instrumentation",
+  "captured_at": "2026-09-16T14:54:46.761073+00:00",
+  "source": "python tools/pipe7_critical_path_rescue.py instrument --prereg src/agent/experiments/prereg/pipe7_critical_path_rescue.json --candidate <sha256:f4cb5e9a660057a981eecca1b36a4eed09520ffae032141759fc30773b9f181a> --output src/agent/experiments/results/pipe7_critical_path_rescue/instrumentation.json",
+  "candidate_sha256": "f4cb5e9a660057a981eecca1b36a4eed09520ffae032141759fc30773b9f181a",
+  "parent_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+  "seeds": [
+    5600,
+    5601,
+    5602,
+    5603
+  ],
+  "opponents": {
+    "tschinkel_router": {
+      "path": "tests/fixtures/submissions/tschinkel/main.py",
+      "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+    },
+    "king_buy30": {
+      "path": "tests/fixtures/submissions/king/main.py",
+      "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def"
+    },
+    "two_coins": {
+      "path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py",
+      "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc",
+      "upstream_source_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977"
+    }
+  },
+  "summary": {
+    "cp_shadow_calls": 0,
+    "cp_shadow_valid": 0,
+    "cp_shadow_mismatch": 0,
+    "cp_zero_slack_options": 0,
+    "cp_certified_options": 0,
+    "cp_commits": 0,
+    "cp_changed_steps": 0,
+    "cp_abandoned": 0,
+    "cp_recovery_steps": 0,
+    "cp_errors": 0,
+    "cp_certificate_errors": 0,
+    "rows": 24,
+    "failures": 24,
+    "eligible_seed_clusters": 0,
+    "accepted_seed_clusters": 0
+  },
+  "wall_seconds": 108.83257889997913,
+  "rows": [
+    {
+      "opponent": "tschinkel_router",
+      "seed": 5600,
+      "seat": 0,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 178836.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 3.8788406000239775
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 5600,
+      "seat": 1,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 178836.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 3.98096469999291
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 5601,
+      "seat": 0,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 183869.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 3.960463499999605
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 5601,
+      "seat": 1,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 183869.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.095964299980551
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 5602,
+      "seat": 0,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 136686.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 3.8672125000157394
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 5602,
+      "seat": 1,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 136686.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 3.9016539999865927
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 5603,
+      "seat": 0,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 119138.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.0826080000260845
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 5603,
+      "seat": 1,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 119138.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 3.878148899995722
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 5600,
+      "seat": 0,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 114488.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.221537399978843
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 5600,
+      "seat": 1,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 114488.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 3.882132200000342
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 5601,
+      "seat": 0,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 152141.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.217181899992283
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 5601,
+      "seat": 1,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 139763.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.114268300007097
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 5602,
+      "seat": 0,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 150612.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.029024299990851
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 5602,
+      "seat": 1,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 150612.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.051746100012679
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 5603,
+      "seat": 0,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 127651.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.088928700017277
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 5603,
+      "seat": 1,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 127651.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.365432999969926
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 5600,
+      "seat": 0,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 177661.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.156113400007598
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 5600,
+      "seat": 1,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 177661.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.125536200008355
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 5601,
+      "seat": 0,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 180514.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.186210600018967
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 5601,
+      "seat": 1,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 180514.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.104710699990392
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 5602,
+      "seat": 0,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 146270.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 3.9780434999847785
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 5602,
+      "seat": 1,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 146270.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.090297499962617
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 5603,
+      "seat": 0,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 127121.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 3.9896366000175476
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 5603,
+      "seat": 1,
+      "candidate_reward": 3000.0,
+      "opponent_reward": 127121.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": "RuntimeError('isolated agent pipe failed')",
+      "telemetry": {},
+      "telemetry_error": "RuntimeError('isolated agent telemetry pipe failed')",
+      "action_digest": "461c0db3823cd164f5749f6d5e75f3fc56c76916d334bc76395a0f66ab475071",
+      "wall_seconds": 4.09402359998785
+    }
+  ]
+}
