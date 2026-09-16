@@ -1,0 +1,57 @@
+{
+  "card_id": "CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "engine_microcertificate_plus_instrumentation_plus_stage_p_train_validation_plus_stage_s_holdout_plus_pipe7_promotion_plus_release_gates",
+  "problem_ids": ["LEDGER-FEAS", "MARKET-01", "VALUE-01", "EVAL-01"],
+  "hypothesis": {
+    "observation": "The exact Pipe7 R95 ablation was positive in train, validation and Stage S point estimates, but failed the strict Stage S Wilson gate. R95 reduces a pre-existing day-10/11 parent WHEAT BUY from Q to q. The pinned engine quotes BUY at post-buy inventory and a same-inventory BUY/SELL round-trip nets zero absent opponent interleaving.",
+    "assumption": "Some benefit attributed to retaining Q-q extra WHEAT is instead caused by the temporary shared-market quote path. Executing the parent BUY Q and then SELLing exactly Q-q can preserve R95's own terminal cash/shed/market state while exposing that path.",
+    "falsifiable_prediction": "Pinned micro-simulation proves exact no-opponent equivalence for every transformed action; instrumentation finds certified behavior differences with next-step own-state parity; the frozen candidate is non-inferior through Stage P, strictly better on Stage S, and directly defeats Pipe7.",
+    "solution": "At an eligible R95 trim only, replace Pipe7's trimmed BUY with the original parent BUY and append one SELL WHEAT for the removed quantity. Apply only when an exact pinned own-state market simulator proves equality to Pipe7 after the whole queue and an order slot is available."
+  },
+  "controls": {
+    "mechanism_control": {"artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED", "source": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py", "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"},
+    "promotion_control": {"artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED", "submission_id": 56280528, "canonical_v3_sha256": "37fed1c1b83d1f9351fb0b7ff0202276f678d96696bfbf35d6631ecb4fcdb23a", "fingerprint_sha256": "ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf"},
+    "engine": {"version": "kaggle-environments==1.32.7", "source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"}
+  },
+  "unique_behavioral_change": "Only when R95 would trim Q to q and exact no-opponent execution proves equivalence, execute the original BUY Q and append SELL WHEAT Q-q. All fields, prior orders, later Pipe7 wrappers, net own WHEAT and certified own cash remain the Pipe7 continuation.",
+  "algorithm": {
+    "candidate_count": 1,
+    "eligibility": "R95 changes exactly one positive BUY_PRODUCT WHEAT quantity Q to q<Q, no WHEAT SELL exists, len(trimmed market)<10, and candidate is trimmed action with that BUY restored to Q plus one final SELL WHEAT Q-q.",
+    "certificate": "Replay both complete queues in a pinned per-unit own-state market simulator from current public inventory, own cash and shed. Require every order to execute and exact equality of final own cash, complete shed vector and market inventory. Store the expected next-step own cash/shed for observation parity. No claim to simulate shared prices once an opponent order interleaves.",
+    "fallback": "Any schema, price, cash, shed, slot, execution, equality or next-step parity ambiguity returns exact Pipe7.",
+    "ledger_role": "Exact own-state feasibility/certificate only; unknown is not accepted. It cannot rank candidates or predict opponent-coupled value and makes No claim to simulate shared prices.",
+    "not_a_grid": "No quantity, timing, product, threshold, opponent identity, score weight or subset search. Q-q is fixed by the frozen parent/R95 difference."
+  },
+  "data": {
+    "instrumentation_seeds": [5932, 5933, 5934, 5935],
+    "stage_p_train_seeds": [5936, 5937, 5938, 5939, 5940, 5941, 5942, 5943],
+    "stage_p_validation_seeds": [5944, 5945, 5946, 5947, 5948, 5949, 5950, 5951],
+    "stage_s_holdout_seeds": [5952, 5953, 5954, 5955, 5956, 5957, 5958, 5959],
+    "pipe7_promotion_seeds": [5960, 5961, 5962, 5963, 5964, 5965, 5966, 5967, 5968, 5969, 5970, 5971, 5972, 5973, 5974, 5975],
+    "seats": "both",
+    "heterogeneous_opponents": {
+      "tschinkel_router": {"path": "tests/fixtures/submissions/tschinkel/main.py", "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"},
+      "king_buy30": {"path": "tests/fixtures/submissions/king/main.py", "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def"},
+      "two_coins": {"path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py", "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc"}
+    },
+    "split_rules": "Engine microtests contain no game outcomes. Instrumentation may inspect trigger, certificate, behavior and next-step parity but not rewards. Train is first outcome-bearing; later blocks stay unread until preceding gates pass. Prior R95 blocks motivate the mechanism but are not reused."
+  },
+  "metrics": ["microcertificate exact parity", "eligible/accepted seed clusters", "same-protocol behavior differences", "next-step cash/shed parity", "seed-cluster W/D/L and Wilson", "opponent score", "paired margin mean/CVaR10", "direct Pipe7 H2H", "crash/illegal/error/runtime"],
+  "gates": {
+    "microcertificate": "Focused pinned-engine tests cover price-path round-trip, insufficient cash, full shed, intervening non-WHEAT orders and equality rejection; all pass before any seed.",
+    "instrumentation": "24/24 DONE/DONE, zero crash/illegal/certificate/parity error, at least one accepted behavior-different seed cluster, and every accepted event passes next-step expected own cash and complete shed parity. Otherwise stop before train.",
+    "stage_p_train": "Zero hard/parity failures; overall seed-cluster paired score >=0.5, every opponent >=0.5, mean paired game-margin delta >=0, CVaR10 >=-2500.",
+    "stage_p_validation": "Frozen candidate repeats all Stage P gates on unread validation.",
+    "stage_s_holdout": "Unread heterogeneous holdout Wilson95 lower bound >0.5, every opponent >=0.5, mean paired game-margin delta >0, CVaR10 >=-2500, zero hard failures.",
+    "pipe7_promotion_h2h": "Same-protocol identities re-hashed; 16 mirrored seeds, Wilson95 lower bound >0.5, mean margin >0, candidate-minus-Pipe7 CVaR10 >=-2500, zero hard failures. Saturated/inconclusive fails.",
+    "additional_current_control": "If promotion-time latest-two has a stronger or behavior-distinct recoverable artifact, preregister fresh seeds and pass the same direct strict gate.",
+    "release": "Full TESTING.md/SUBMIT_CHECKLIST.md, package audit, quota/latest-two/ejection/recoverability, same-protocol identity and submission_guard.",
+    "upload": "Authorized only for the exact frozen self-developed certified candidate after every gate passes."
+  },
+  "budgets": {"instrumentation": "24 candidate games with same-observation shadow parent", "stage_p_train": "96 candidate/parent games", "stage_p_validation": "96 games", "stage_s_holdout": "96 games", "pipe7_promotion_h2h": "32 games", "wall_clock": "<=80 minutes before release, workers<=4, stop on first failed gate", "online": "no network, writes, fitting, credentials or replay access"},
+  "stop_conditions": ["microcertificate failure", "identity mismatch", "no certified behavior difference", "any next-step own-state parity failure", "Stage P failure", "Stage S failure", "promotion failure or saturation", "release or safety-slot failure"],
+  "deliverables": ["self-contained candidate", "tools/pipe7_r95_neutral_roundtrip.py", "contract/mechanism tests", "staged result artifacts", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence only after gates"]
+}

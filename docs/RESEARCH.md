@@ -1,5 +1,23 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 R95-neutral round-trip）
+
+`CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP` 是唯一 `PLAN_READY`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。上一张完整 R95 消融在 train、validation、
+Stage S 均有正向 point estimate，但 Stage S Wilson 门失败，不能补样本追认。新的瓶颈是区分收益
+来自额外 WHEAT 物理持有，还是 R95 删除的共享 market quote path。
+
+本卡只在 R95 把 parent WHEAT BUY 从 `Q` 削到 `q` 时，恢复 `BUY Q` 并追加
+`SELL WHEAT (Q−q)`。pinned engine 明确按逐件 post-buy inventory 报价，因此无 opponent interleave
+时同库存 BUY/SELL round-trip 净现金为零。候选必须先由完整订单队列 own-state simulator 证明：
+相对 Pipe7 最终 cash、完整 shed vector 和 market inventory 全相等，且下个 observation 再做 cash/shed
+parity；否则返回 Pipe7。该证书明确不模拟 opponent shared prices，账本不参与价值排序。
+
+先过不读 seed 的 engine microcertificate，再用 instrumentation `5932–5935` 证明触发、行为差异和
+next-step parity；Stage P train `5936–5943`、validation `5944–5951` 要求非劣；Stage S
+`5952–5959` 要求严格增益；Pipe7 direct promotion `5960–5975` 必须严格通过。完整合同见
+`src/agent/experiments/prereg/pipe7_r95_neutral_roundtrip.json`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 R95 ablation）
 
 `CARD-PIPE7-R95-ABLATION` 已决定为 `DECIDED_REJECT_STAGE_S_WILSON`，class 为 `PRODUCTION_CANDIDATE`、

@@ -43,7 +43,8 @@
     "5756-5799",
     "5800-5843",
     "5844-5887",
-    "5888-5931"
+    "5888-5931",
+    "5932-5975"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -630,6 +631,17 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_r95_neutral_roundtrip": {
+      "card": "CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP",
+      "branch": "exp/win/pipe7-r95-neutral-roundtrip",
+      "instrumentation": {"lo": 5932, "hi": 5935},
+      "stage_p_train": {"lo": 5936, "hi": 5943, "sealed_unread": true},
+      "stage_p_validation": {"lo": 5944, "hi": 5951, "sealed_unread": true},
+      "stage_s_holdout": {"lo": 5952, "hi": 5959, "sealed_unread": true},
+      "pipe7_promotion_h2h": {"lo": 5960, "hi": 5975, "sealed_unread": true},
+      "status": "PLAN_READY",
+      "note": "Certified R95-neutral WHEAT BUY/SELL round-trip; preserve Pipe7 own-state continuation while exposing only the shared quote path."
+    },
     "pipe7_r95_ablation": {
       "card": "CARD-PIPE7-R95-ABLATION",
       "branch": "exp/win/pipe7-r95-ablation",
