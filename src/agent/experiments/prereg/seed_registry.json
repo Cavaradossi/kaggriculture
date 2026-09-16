@@ -35,7 +35,8 @@
     "5500-5507",
     "5510-5553",
     "5554-5599",
-    "5600-5643"
+    "5600-5643",
+    "5644-5687"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -622,6 +623,17 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_joint_terminal_assignment": {
+      "card": "CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT",
+      "branch": "exp/win/pipe7-joint-terminal-assignment",
+      "instrumentation": {"lo": 5644, "hi": 5647, "unread": true},
+      "stage_p_train": {"lo": 5648, "hi": 5655, "sealed_unread": true},
+      "stage_p_validation": {"lo": 5656, "hi": 5663, "sealed_unread": true},
+      "stage_s_holdout": {"lo": 5664, "hi": 5671, "sealed_unread": true},
+      "pipe7_promotion_h2h": {"lo": 5672, "hi": 5687, "sealed_unread": true},
+      "status": "PLAN_READY",
+      "note": "Fresh disjoint block for one structural joint-terminal-assignment candidate over the complete Pipe7 wrapper-composed baseline. No outcome-bearing run has started."
+    },
     "public_notebook_queue": {
       "ignored_action_weed_dig": {
         "branch": "exp/win/ignored-action-weed-dig",

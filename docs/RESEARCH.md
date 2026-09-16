@@ -1,5 +1,29 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，Pipe7 joint terminal assignment）
+
+`CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT` 是当前唯一 `PLAN_READY`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。上一卡已经证明：相对 chassis shadow
+的支配证书不能替代完整 Pipe7 continuation。本次 portfolio 因而不修早触发、不筛资源类型，
+也不搜索 `_OPEN_UNITS`、固定 horizon 或相邻阈值；它选择 Pipe7 terminal planner 内一个结构
+缺口：现有规划逐 worker 改进，并保护其他 worker 已取得的资源，因此无法评估两名 worker 的
+联合任务交换。
+
+候选只在 step 712、且 Pipe7 已先生成完整 wrapper-composed 终局计划后运行。完整 Pipe7
+schedule 是 candidate zero；新算法只联合重分配两名 worker 的可观察成熟资源/随身货物任务，
+保留非参与 worker 和 712..717 market orders。只有 pinned-engine exact own-state 模拟证明
+逐产品售出量全不降、至少一项严格增加、无额外 overflow 且非参与 worker acquisition 不变时
+才接管；任何 unknown、超时或偏差均回到 live Pipe7/recovery。共享价格不在证书内，最终价值
+仍由活对手闭环判断。
+
+冻结父包与机制对照均为 Pipe7 repaired source SHA-256 `5f558cd3...8b95d0`；上传硬门仍须
+直接击败 Pipe7，若届时另有更强或不同的可恢复在槽包则追加直接 H2H。互斥 seeds 为
+instrumentation `5644–5647`、Stage P train `5648–5655`、validation `5656–5663`、
+Stage S holdout `5664–5671`、Pipe7 promotion `5672–5687`，均双座位；后块在前门通过前
+保持未读。完整预注册见
+`src/agent/experiments/prereg/pipe7_joint_terminal_assignment.json`。尚未实现候选或运行任何
+结果对局。
+
 ## 当前研究卡状态（2026-09-16，Pipe7 critical-path rescue）
 
 `CARD-PIPE7-CRITICAL-PATH-RESCUE` 已决定为
