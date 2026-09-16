@@ -21,6 +21,17 @@ validation `6032–6039` 要求非劣，Stage S `6040–6047` 要求严格增益
 `6048–6063` 必须严格通过。完整合同见
 `src/agent/experiments/prereg/pipe7_r95_r97_carry.json`。
 
+Stage P train `6024–6031` 与 validation `6032–6039` 均满足非劣门：分别为 `6W/2D/0L`
+和 `6W/2D/0L` seed clusters，validation paired score `0.875`、Wilson 下界 `0.5291`、
+mean margin delta `+5.875`、CVaR10 `0`、零 hard failure。Stage S holdout `6040–6047`
+完成且零 hard failure，但结果为 `5W/2D/1L`，paired score `0.75`、Wilson95 下界
+`0.4093`、mean margin delta `+4.0`、CVaR10 `-3.0`。由于本卡要求 Wilson95 lower `>0.5`
+且每个异构考官均通过严格保护门，Stage S 决定为
+`DECIDED_REJECT_STAGE_S_WILSON`。Pipe7 promotion seeds `6048–6063` 保持未读，候选不具备
+上传资格；production、incumbent 与 latest-two 不变。结果证据为
+`src/agent/experiments/results/pipe7_r95_r97_carry/stage_p_train.json`、
+`stage_p_validation.json` 与 `stage_s_holdout.json`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 event attribution）
 
 `CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION` 已决定为
