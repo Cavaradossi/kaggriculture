@@ -539,7 +539,13 @@
     "v45_short_window_teacher_search": {
       "card": "CARD-V45-SHORT-WINDOW-TEACHER-SEARCH",
       "branch": "exp/win/v45-short-window-teacher",
-      "teacher_episode_ids": [109517592, 109516485, 109541973, 109526467, 109516779],
+      "teacher_episode_ids": [
+        109517592,
+        109516485,
+        109541973,
+        109526467,
+        109516779
+      ],
       "wilson_seeds": [],
       "status": "DECIDED_REJECT_TEACHER_GATE_WITH_IMPLEMENTATION_LIMIT",
       "note": "Reused five already-seen V45 loss episodes only as fixed-opponent teacher-train inputs. No independent seed allocation, validation, holdout, or win-rate claim. No correctly implemented option passed; coupled option had an implementation mismatch and was not repaired post hoc."
@@ -572,7 +578,23 @@
         "sealed_unread": true
       },
       "status": "DECIDED_REJECT_STAGE_P_NO_TRIGGER",
-      "note": "Instrumentation 5510-5513 and Stage P train 5514-5521 were consumed. Every non-parent option changed 0/8 train seed clusters, so the card stopped at its trigger gate. Validation 5522-5529, holdout 5530-5537, and promotion H2H 5538-5553 remain sealed unread and are closed for this card."
+      "note": "Instrumentation 5510-5513 and Stage P train 5514-5521 were consumed. Every non-parent option changed 0/8 train seed clusters, so the card stopped at its trigger gate. Validation 5522-5529 and holdout 5530-5537 were intended sealed unread, but 5522-5532 were accidentally read later by CARD-OSS-PIPE7-REPAIRED-ISOLATED and must be treated as contaminated for future use; promotion H2H 5538-5553 remains sealed unread and closed for this card."
+    },
+    "oss_pipe7_repaired_isolated": {
+      "card": "CARD-OSS-PIPE7-REPAIRED-ISOLATED",
+      "branch": "main",
+      "contaminated_diagnostic_do_not_use": {
+        "lo": 5522,
+        "hi": 5532,
+        "reason": "Accidentally read during OSS intake before registry check; overlaps V45 commitment-finance sealed validation/holdout. Excluded from authorization."
+      },
+      "fresh_promotion_h2h": {
+        "lo": 5554,
+        "hi": 5569,
+        "consumed": true
+      },
+      "status": "UPLOAD_CHALLENGER_ALLOWED",
+      "note": "Pipe7 repaired-source reproduction beat in-slot strongest V45 on fresh seeds 5554-5569: 15W/1D/0L seed clusters, 31W/0D/1L games, Wilson95 lower 0.759, 0 crash. Original extracted source is not byte-exact runnable due a backslash-continuation blank line; repaired source is tracked in results."
     }
   },
   "reserved_future_blocks": {
@@ -850,5 +872,8 @@
       "5116-5123"
     ],
     "note": "5000-5007 added retrospectively to prevent accidental reuse, not as a preregistration. 5100-5107 remain consumed despite invalid assembly."
-  }
+  },
+  "closed_blocks": [
+    "5554-5569"
+  ]
 }

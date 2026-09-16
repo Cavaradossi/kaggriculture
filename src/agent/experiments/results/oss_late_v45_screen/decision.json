@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "oss_late_v45_screen_decision",
+  "card_id": "CARD-OSS-PIPE7-REPAIRED-ISOLATED",
+  "captured_at": "2026-09-16T14:12:17.265833+00:00",
+  "source": "Kaggle kernels list/pull for xuanzhang001/kaggriculture-pipe7-public-top1 and nathanjacob/kaggriculture-pipe-7-wheat-microstructure; original extracted main.py repaired by removing one blank line after a backslash continuation",
+  "candidate": {
+    "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+    "upstream_sources": [
+      "xuanzhang001/kaggriculture-pipe7-public-top1",
+      "nathanjacob/kaggriculture-pipe-7-wheat-microstructure"
+    ],
+    "original_extracted_sha256": "3ee672a404fb097a3d1e79596e2c14dce3813e06e6e215ad4aff9c88ec0d64a3",
+    "original_status": "extracted main.py has SyntaxError at line 696 because a blank line follows a backslash continuation",
+    "repair": "Removed exactly one blank line immediately after a backslash continuation. Repaired file py_compile passes. Treat as repaired-source reproduction, not byte-exact upstream capture.",
+    "repaired_source_path": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py",
+    "repaired_source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+    "package": "dist/sub-pipe7-repaired-isolated.tar.gz",
+    "package_summary": "src/agent/experiments/results/oss_late_v45_screen/pipe7_package_summary.json",
+    "behavior_fingerprint": "ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf"
+  },
+  "dedup": {
+    "v45_clone_sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94",
+    "v45_clones_seen": [
+      "flexonafft/kaggriculture-multi-route-farming-agent",
+      "ayodejiibrahimlateef/kaggriculture-cloning-v45-open-78-experiment",
+      "kunaldesale2408/kaggriculture-2026-v1",
+      "ahmedberatozer/kaggriculture-v45-first-turn-wheat-round-trip"
+    ],
+    "evgendvorkin": "distinct source bytes but 2-seed smoke was 0W/2D/0L seed clusters vs V45",
+    "pure_rl": "single-seed smoke exceeded intake time budget and was interrupted"
+  },
+  "evidence": {
+    "contaminated_diagnostic": {
+      "status": "CONTAMINATED_DO_NOT_USE_FOR_AUTHORIZATION",
+      "reason": "Used seeds overlapping V45 commitment-finance sealed validation/holdout block before registry check.",
+      "paths": [
+        "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_vs_v45_smoke.json",
+        "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_vs_v45_confirmation.json"
+      ]
+    },
+    "fresh_promotion_h2h": {
+      "control": "source-locked V45 / in-slot strongest recoverable package 56266203",
+      "seeds": "5554-5569",
+      "games": "31W/0D/1L",
+      "seed_clusters": "15W/1D/0L",
+      "wilson95_lower": 0.759,
+      "crashes": 0,
+      "path": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_vs_v45_fresh_promotion.json"
+    },
+    "release": {
+      "package_smoke": "ok; selected agent/2; no outside modules; non-empty step-0 action",
+      "boundary_scan": "OK",
+      "smoke720": "OK for root production smoke; file-agent package smoke separately OK",
+      "run_episode_seed_5532": "DONE/DONE; 120279 vs 120043 against V45",
+      "pytest": "794 passed, 93 deselected",
+      "submission_guard": "allowed: new challenger package and behavior fingerprint"
+    },
+    "kaggle_status_before_upload": {
+      "captured_at": "2026-09-16T14:12:37.8106750Z",
+      "latest_two": [
+        "56277621",
+        "56266203"
+      ],
+      "numToday": 2,
+      "numAllowedNow": 3
+    }
+  },
+  "decision": "UPLOAD_CHALLENGER_ALLOWED",
+  "decision_reason": "Fresh direct H2H against in-slot strongest V45 passed with Wilson lower > 0.5, zero crashes, package smoke/release checks passed, and submission_guard allowed. Caveat: candidate is a repaired-source reproduction, not byte-exact extracted upstream source."
+}
