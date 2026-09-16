@@ -1,7 +1,7 @@
 """Serialize kaggle observations so IsolatedFileAgent keeps player/private."""
 
 
-def encode_observation(obs):
+def encode_observation(obs, configuration=None):
     """Return a pickle-safe dict with `player` preserved.
 
     Struct.toDict() has dropped `player` in some harnesses, which made P1
@@ -25,6 +25,23 @@ def encode_observation(obs):
             ):
                 if hasattr(obs, key):
                     data[key] = getattr(obs, key)
+    # Struct.toDict() is not reliable for per-player overlay fields. In the
+    # pinned engine it can omit ``step`` from player 1's initial observation,
+    # even though ``obs.step`` exists. Fill every known public/private field
+    # from attributes when the converted mapping omitted it.
+    if not isinstance(obs, dict):
+        for key in (
+            "player", "day", "hour", "step", "farms", "market", "town",
+            "private", "remainingOverageTime",
+        ):
+            if key not in data and hasattr(obs, key):
+                data[key] = getattr(obs, key)
+    if "step" not in data and "day" in data and "hour" in data:
+        try:
+            turns_per_day = int((configuration or {}).get("turnsPerDay", 24))
+            data["step"] = int(data["day"]) * turns_per_day + int(data["hour"])
+        except (AttributeError, TypeError, ValueError):
+            pass
     if player is None:
         player = data.get("player", 0)
     try:

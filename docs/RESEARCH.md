@@ -45,6 +45,48 @@ Kaggle CLI 上传后状态 `PENDING`，latest-two 为 `{56280528, 56277621}`，
 今日剩余 2 次提交。V45 `56266203` 已被挤出 latest-two；这正是本卡最大的线上风险，
 因此至少等到 **2026-09-16T16:13:57.300000+00:00** 且有足够 public episodes 后再
 判断，不按 PENDING 或早期 publicScore 轮换。
+## 当前研究卡状态（2026-09-16，V45 robust opening transaction）
+
+`CARD-V45-ROBUST-OPENING-TRANSACTION` 已决定为
+`DECIDED_REJECT_TEACHER_GATE`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。上一张 commitment-finance 卡在 train
+无触发后，portfolio 没有扩大那个 trigger，而是比较了宽泛 planner、继续 late-market 旋钮、
+整局 RL 与开局事务四条路线。开局事务优先，因为 V45 的 `EXP284` 每局必触发、尚未因果拆分，
+且父包前两回合之后可完整接回；它允许用精确引擎处理共享报价与资金义务，不依赖不完整 P&L。
+
+本卡不手调 WHEAT `Q`。它冻结 V45 catalog SHA-256 `c3038ac0…81632` 中前 40 个已见、
+非自对弈、raw hash 可核的 episode 作为 teacher-train 情景；portfolio 检查已看到 17 种对手
+首回合市场家族。数量字母表只从这些动作与 V45 自身义务推导，枚举 single-neutral、
+split-neutral、carry-feed 和 legacy-obligation 四种结构语法；精确官方引擎两回合后，候选必须在
+每个情景上与 V45 own physical state 完全相同且 worst own-cash delta `>0`，最多编译 4 个。
+Replay 只生成 stress teacher，不作胜率或晋级证据。
+
+teacher 对 40/40 hash-verified raw、17 个对手首回合家族和由其导出的 17 个数量枚举了
+63 个结构候选。所有 single/split neutral 候选在第一个情景均为 physical/reconnect 等价且
+逐单位成功，但 cash delta 恰为 `0`；全部 carry-feed 候选 cash delta `+145`，却破坏 physical
+equivalence；legacy obligation 又存在订单未完全执行。因此没有候选满足 worst-scenario cash
+delta `>0` 与完整接回的联合硬门，卡在 teacher gate 停止。本卡没有读取任何闭环 seed；但并行
+Pipe7 卡随后消费了 `5554–5569`，与原预留 Stage P/validation 的 `5560–5569` 重叠，因此该段
+对本卡标为外部消费/污染，不能再称 sealed unread。`5570–5599` 仍未读但对本卡关闭；没有上传或
+production 变化。证据见
+`src/agent/experiments/results/v45_robust_opening_transaction/teacher.json`。
+
+执行前的父包/replay 身份检查另发现 `tools/obs_codec.py` 的 player-1 初始 observation 会因
+`Struct.toDict()` 漏 `step` 而退化为 PASS；修复为从 `day/hour/turnsPerDay` 恢复缺失 step，
+并用两座位 replay 精确身份门和固定引擎回归覆盖。h5 vs V45 随后用相同源码哈希、seeds
+`5500–5507` 和双座位重跑影响审计，16/16 行的双方现金与 W/D/L 均与旧结果一致，故原
+`0W/0D/16L` 否决不受影响；证据见
+`src/agent/experiments/results/h5_vs_v45_promotion_control/codec_impact_audit.json`。其它依赖旧
+codec 且会手动读取 player-1 初始 state 的证据仍需按用途审计，不能泛化本次无影响结论。
+晋级对照在预注册时为 V45
+`56266203`；上传前必须重新现查并直接击败当时在槽最强可恢复包。现查证据
+`replay_catalog/references/own-submission-state-2026-09-16T1400Z.json` 同时记录额度 3 和
+latest-two `{h5,V45}`；h5 仍是 `UPLOADED_FAILED_PROMOTION_CONTROL`。完整合同见
+`src/agent/experiments/prereg/v45_robust_opening_transaction.json`。
+
+本卡已经决定且没有后继 `PLAN_READY`；不得在本分支放宽 `>0` 门或继续搜索开局数量。仓库当前
+优先状态由上方 Pipe7 上传观察窗管理；自研线恢复时须从 codec 影响审计和当前负证据重新做
+portfolio synthesis。
 
 ## 当前研究卡状态（2026-09-16，V45 commitment-finance macro）
 
@@ -76,8 +118,8 @@ instrumentation `5510–5513` 通过最低支持门：24 局中累计 24 个潜�
 `5514–5521` 给 parent 与四个非父 option 各跑 48 局；四个 option 均为
 `changed_seed_clusters=0/8`、paired score `0.5`、hard errors `0`。这些 0.5 全由逐局完全相同
 产生，不是活动候选的非劣证据，且违反预注册的“至少改变两个 seed cluster”门，因此本卡在
-Stage P 立即停止。validation `5522–5529`、holdout `5530–5537` 和 promotion H2H
-`5538–5553` 未读；不得事后放宽触发器或复用封存块。证据见
+Stage P 立即停止。后来并行 Pipe7 卡误读 `5522–5532`，故 commitment-finance 的 validation
+及 holdout 前缀已污染；`5533–5553` 仍未读但对本卡关闭。不得事后放宽触发器或复用任何原封存块。证据见
 `src/agent/experiments/results/v45_commitment_finance_macro/`。没有上传、production 改动或
 晋级结论；当前 `STOP_AND_REPORT`，没有 `PLAN_READY`。
 
@@ -147,7 +189,8 @@ latest-two `{56277621, 56266203}`，但 episode listing 只有 1 局 validation�
 mean margin `-2497.2`、0 crash。该比较是 `UNREGISTERED_POSTHOC`，不能追认上传前授权，
 但足以否定 h5 继续占槽的竞争力。当前决定更新为
 `UPLOADED_FAILED_PROMOTION_CONTROL`；不再等待 publicScore 来推翻闭环结果。证据见
-`src/agent/experiments/results/h5_vs_v45_promotion_control/`。
+`src/agent/experiments/results/h5_vs_v45_promotion_control/`。codec 修复后用同一 16 个 cell
+重跑，双方现金与 outcome 逐行 `16/16` 一致，确认该否决不受 player-1 初始 `step` 修复影响。
 
 ## 当前研究卡状态（2026-09-16，自研 ledger-pruned continuation）
 

@@ -1,0 +1,122 @@
+{
+  "card_id": "CARD-V45-ROBUST-OPENING-TRANSACTION",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED_REJECT_TEACHER_GATE",
+  "submission_capable": true,
+  "distance_to_upload": "exact_two_turn_teacher_compile_then_stage_p_train_validation_then_stage_s_holdout_then_direct_current_promotion_control_h2h_then_release",
+  "problem_ids": ["MECH-01", "ECON-01", "MARKET-01", "VALUE-01", "EVAL-01", "POLICY-01"],
+  "hypothesis": {
+    "observation": "V45's always-triggered EXP284 replaces V44's exposed three-order opening with a single WHEAT 70/70 round trip. In the first 40 already-seen non-self-play V45 public episodes, opponents expose 17 distinct first-turn market sequences, including split WHEAT purchases, direct production commitments, no market action, and a V45 70/70 mirror. EXP284 has not been causally isolated, and a single hand-tuned quantity would only repeat the rejected knob-search pattern.",
+    "assumption": "The exact two-turn engine transition contains a small structural opening transaction that preserves V45's own post-step-1 physical commitments across the observed opponent-action family while improving worst-case immediate cash exposure. Compiling that transaction into V45 can retain full continuation and create closed-loop value beyond the public parent.",
+    "falsifiable_prediction": "The exact teacher produces at least one non-parent structural transaction that is physically equivalent to V45 after two turns on every frozen teacher scenario and has strictly positive worst-scenario own-cash delta. One frozen compiled transaction is then non-inferior to V45 on Stage P train and validation, strictly better on independent heterogeneous Stage S, and strictly better in a direct contemporaneous promotion-control H2H with zero execution, reconnect, crash, illegal, timeout, or tail-risk failures.",
+    "solution": "Extract the first two submitted opponent actions from a frozen, already-seen V45 replay prefix. Derive a finite WHEAT quantity alphabet from those actions and V45's own obligations. Enumerate four structural transaction grammars, execute both turns in the pinned engine, retain only candidates whose own non-money physical state exactly matches V45 in every scenario, select at most four non-parent Pareto representatives by preregistered worst/mean cash and simplicity ordering, then compare those compiled candidates plus parent continuation in full live-opponent games."
+  },
+  "controls": {
+    "mechanism_control": {
+      "artifact_id": "ART-AHMED-V45-ISOLATED",
+      "source": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v45-first-turn-wheat-round-trip/capture-005md3jm/main.py",
+      "source_sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94"
+    },
+    "promotion_control": {
+      "artifact_id_at_preregistration": "ART-AHMED-V45-ISOLATED",
+      "submission_id_at_preregistration": 56266203,
+      "canonical_sha256_v3": "c6cd3dd6fcd4736847caa3792e648ae04414c72ffb3ada4a201dfa0d56a7c1a1",
+      "source_sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94",
+      "state_evidence": "replay_catalog/references/own-submission-state-2026-09-16T1400Z.json",
+      "rule": "Re-query latest-two immediately before promotion H2H and upload. Directly test the strongest recoverable in-slot artifact; if it is no longer V45, the V45 gate remains necessary but is not sufficient."
+    },
+    "engine": "kaggle-environments==1.32.7"
+  },
+  "unique_behavioral_change": "Replace only V45's step-0 EXP284 market transaction and, for the carry-feed grammar only, remove the exactly offset step-1 WHEAT BUY. Every unit command and every other market order remains V45; from step 2 onward the untouched V45 parent runs normally.",
+  "teacher_inputs": {
+    "catalog": "replay_catalog/submissions/56266203.json",
+    "catalog_sha256": "c3038ac0413fa209dbdbe56dae884863d46aceb2f8e4a318a04e1bea73781632",
+    "selection": "the first 40 non-self-play episodes in catalog order whose raw payload exists and matches its catalog SHA-256; these episodes were already seen and inspected during portfolio synthesis and are teacher-train inputs, never validation or win-rate evidence",
+    "raw_root": "replay/submissions/56266203/episodes",
+    "submitted_action_rows": [1, 2],
+    "expected_first_turn_families_from_portfolio_inspection": 17,
+    "boundary": "Replay actions define exact two-turn stress scenarios only. They do not represent a closed-loop opponent after the prefix and cannot support a promotion or win-rate claim."
+  },
+  "transaction_grammar": {
+    "quantity_alphabet": "positive WHEAT quantities and per-action total WHEAT buys observed in the frozen teacher inputs, union {5, 70}, restricted to 1..100",
+    "forms": [
+      "parent_v45: step0 BUY_PRODUCT WHEAT 70; SELL WHEAT 70",
+      "single_neutral(q): step0 BUY_PRODUCT WHEAT q; SELL WHEAT q",
+      "split_neutral(a,b): step0 BUY_PRODUCT WHEAT a; BUY_PRODUCT WHEAT b; SELL WHEAT a+b, with a,b and a+b in the frozen alphabet",
+      "carry_feed(q): step0 BUY_PRODUCT WHEAT q; SELL WHEAT q-5; step1 delete only V45's BUY_PRODUCT WHEAT 5",
+      "legacy_obligation: V44 step0 BUY 5; BUY 10; SELL 60, retained only if it passes the same physical-equivalence contract"
+    ],
+    "max_compiled_non_parent_candidates": 4,
+    "production_continuation_always_present": true,
+    "no_posthoc_expansion": true
+  },
+  "teacher_oracle": {
+    "execution": "pinned official engine for exactly two submitted turns with each frozen opponent prefix; no analytic P&L ranking",
+    "hard_filter": "Both exact env.step calls complete without exception and both players remain ACTIVE after submitted turn 2; every unit of every inserted BUY_PRODUCT/SELL order is confirmed successful by instrumenting the pinned engine _commit_unit return value for our farm; after submitted turn 2, own tiles, farmer/hands positions and count, inventories, shed, seeds, unlocked land, hires_today, and all non-money farm fields exactly equal V45 parent for every scenario; the next unexecuted parent action is identical to control; no parent obligation is dropped",
+    "ranking": "retain candidates with worst-scenario own-money delta > 0; collapse behavior-identical candidates; choose at most one representative per grammar by lexicographic worst cash delta, mean cash delta, fewer orders, then canonical action JSON; from those choose at most four non-parent candidates by the same ordering",
+    "stop": "If no non-parent candidate survives the hard filter with positive worst-scenario cash delta, DECIDED_REJECT_TEACHER_GATE and do not consume Stage P seeds."
+  },
+  "data": {
+    "stage_p_train_seeds": [5560, 5561, 5562, 5563, 5564, 5565, 5566, 5567],
+    "stage_p_validation_seeds": [5568, 5569, 5570, 5571, 5572, 5573, 5574, 5575],
+    "stage_s_holdout_seeds": [5576, 5577, 5578, 5579, 5580, 5581, 5582, 5583],
+    "promotion_h2h_seeds": [5584, 5585, 5586, 5587, 5588, 5589, 5590, 5591, 5592, 5593, 5594, 5595, 5596, 5597, 5598, 5599],
+    "seats": "both",
+    "opponents": {
+      "tschinkel_router": "tests/fixtures/submissions/tschinkel/main.py",
+      "lynn_v5": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v5-timing-optimized/capture-pjwg_k9i/main.py",
+      "two_coins": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py"
+    },
+    "split_rules": "Teacher replay scenarios are already seen and cannot enter closed-loop claims. Stage P train may freeze exactly one compiled candidate. Validation stays unread until train passes and freezes the candidate. Holdout stays unread until validation passes. Promotion H2H stays unread until Stage S passes."
+  },
+  "selection": "Among teacher-surviving non-parent candidates that pass Stage P train, freeze exactly one by highest overall seed-cluster paired score versus V45, then highest worst-opponent score, then higher mean margin, then fewer changed market orders, then canonical action JSON. No grammar, quantity, threshold, or candidate may be added after train is read.",
+  "metrics": [
+    "teacher raw hash coverage, opponent action families, enumerated and physically equivalent candidates",
+    "teacher worst/mean own-money delta and physical-state mismatch count",
+    "exact changed actions, step-2 reconnect equality, order success, crash, illegal and timeout counts",
+    "seed-cluster paired W/D/L score and Wilson interval",
+    "opponent-stratified paired score",
+    "mean margin and CVaR10 as diagnostics only",
+    "direct candidate-versus-current-promotion-control H2H",
+    "runtime p50/p95/p99/max and fixed-probe behavior fingerprint"
+  ],
+  "gates": {
+    "teacher": "All 40 selected raw payloads hash-match; at least 8 distinct opponent first-turn families remain; at least one and at most four non-parent candidates pass exact physical equivalence on every scenario and worst-scenario own-money delta > 0. Otherwise STOP_AND_REPORT before Stage P.",
+    "stage_p_train": "Zero execution/reconnect/crash/illegal/timeout failures; exact behavior differs from V45; overall seed-cluster paired score versus V45 >= 0.5, no opponent below 0.5, mean margin >= 0, and CVaR10 no worse than -2500. This is explicit non-inferiority, not absence of significance.",
+    "stage_p_validation": "Frozen candidate repeats every Stage P train gate on unread validation without retuning. Any failure stops before holdout.",
+    "stage_s_holdout": "On unread heterogeneous holdout, Wilson 95% lower bound for seed-cluster paired score > 0.5, every opponent score >= 0.5, mean margin > 0, CVaR10 no worse than -2500, and zero execution/reconnect/crash/illegal/timeout failures.",
+    "promotion_h2h": "Hash-verify the current strongest recoverable latest-two artifact. Over all 16 registered mirrored seeds, candidate seed-cluster Wilson 95% lower bound > 0.5, mean paired margin > 0, CVaR10 no worse than -2500, and zero crashes, illegal actions, timeouts, or identity mismatch. Saturated or inconclusive is not a pass.",
+    "release": "Only after all prior gates pass: same-protocol fixed-probe behavior differs from every intended control; full TESTING.md and SUBMIT_CHECKLIST.md release suite, package audit, current quota/latest-two/ejection/recoverability audit, and submission_guard all pass.",
+    "upload": "Authorized only for the exact frozen self-developed candidate after the contemporaneous direct promotion-control gate and release gate pass."
+  },
+  "budgets": {
+    "teacher": "at most 40 replay scenarios x the finite derived grammar; two engine turns only; at most 4 compiled non-parent candidates",
+    "stage_p_train": "parent plus at most 4 candidates x 8 seeds x 2 seats x 3 opponents; parent results may be shared",
+    "stage_p_validation": "one frozen candidate plus V45 x 8 seeds x 2 seats x 3 opponents = 48 pairs / 96 games",
+    "stage_s_holdout": "one frozen candidate plus V45 x 8 seeds x 2 seats x 3 opponents = 48 pairs / 96 games",
+    "promotion_h2h": "16 seeds x 2 seats = 32 direct games",
+    "wall_clock": "Using 5.6 s/game, keep full-game engine time below 50 minutes and elapsed time below 100 minutes; stop immediately on a hard gate failure",
+    "workers": "4 maximum after deterministic workers=1 versus workers=4 equivalence; otherwise 1",
+    "online": "constant two-turn action rewrite only; no engine, replay, fitting, ledger, network, file IO, or environment variables"
+  },
+  "stop_conditions": [
+    "source, catalog, or raw replay hash mismatch",
+    "teacher family diversity or exact physical-equivalence gate fails",
+    "no candidate has positive worst-scenario teacher cash delta",
+    "any future-information, seed-ID, episode-ID, or opponent-name runtime branch",
+    "Stage P train or validation non-inferiority failure",
+    "Stage S strict improvement failure",
+    "direct current promotion-control H2H failure, saturation, or identity mismatch",
+    "release, quota, latest-two, recoverability, package, or submission_guard failure"
+  ],
+  "deliverables": [
+    "tools/v45_robust_opening_transaction.py",
+    "tests/t0_contract/test_v45_robust_opening_transaction_prereg.py",
+    "tests/t0_contract/test_v45_robust_opening_transaction.py",
+    "src/agent/experiments/results/v45_robust_opening_transaction/teacher.json",
+    "compiled candidate sources and hashes",
+    "closed-loop stage evidence and decision",
+    "docs/RESEARCH.md and docs/EXPERIMENT_HISTORY.md",
+    "release evidence and docs/SUBMISSIONS.md only after an actual upload"
+  ]
+}

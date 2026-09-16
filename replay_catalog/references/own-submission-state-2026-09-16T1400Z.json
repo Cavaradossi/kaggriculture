@@ -1,0 +1,36 @@
+{
+  "captured_at": "2026-09-16T14:00:05.5535671+00:00",
+  "source": "tools.kaggle_cli kaggle_executable/kaggle_env -> kaggle competitions submissions -c kaggriculture --csv; kaggle competitions submission-limits kaggriculture --json",
+  "kind": "own_submission_state_observation",
+  "team": {
+    "username": "hoowoo",
+    "team_id": 16658365,
+    "team_name": "OnlyFarms",
+    "identity_source": "replay_catalog/references/operator-identity.json"
+  },
+  "limits": {
+    "numToday": 2,
+    "numTotal": 53,
+    "numAllowedNow": 3
+  },
+  "latest_two": [
+    {
+      "submission_id": 56277621,
+      "artifact_id": "ART-SELF-H5-SALE-RACE",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": 2212.1,
+      "uploaded_at": "2026-09-16T11:37:48.727000+00:00",
+      "repository_decision": "UPLOADED_FAILED_PROMOTION_CONTROL"
+    },
+    {
+      "submission_id": 56266203,
+      "artifact_id": "ART-AHMED-V45-ISOLATED",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": 2706.7,
+      "uploaded_at": "2026-09-16T01:27:43.820000+00:00",
+      "repository_decision": "COMPLETE_OBSERVED_CONTINUING"
+    }
+  ],
+  "promotion_control_at_capture": "ART-AHMED-V45-ISOLATED",
+  "note": "Scores are dynamic observations at captured_at. V45 is selected because it is the stronger recoverable latest-two package; h5 remains failed by direct promotion-control H2H regardless of its dynamic public score."
+}

@@ -1,0 +1,39 @@
+{
+  "captured_at": "2026-09-16T14:27:57.3255228+00:00",
+  "source": "python tools/public_candidate_screen.py --candidate h5=<sha256:bb352cc94f6ea1966b5efd00b506d775dc937b875ae8f767042fd718d71585b3> --candidate-sha256 h5=bb352cc94f6ea1966b5efd00b506d775dc937b875ae8f767042fd718d71585b3 --opponent v45=<sha256:2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94> --seeds 5500,5501,5502,5503,5504,5505,5506,5507 --workers 2; compare old/new rows by seed, candidate_first, candidate_reward, opponent_reward and outcome",
+  "kind": "isolated_observation_codec_impact_audit",
+  "scope": "Re-run the exact historical h5 versus V45 diagnostic after repairing player-1 initial-step preservation in tools/obs_codec.py. This is a harness impact audit on already-consumed seeds, not a new promotion gate.",
+  "identity": {
+    "h5_source_sha256": "bb352cc94f6ea1966b5efd00b506d775dc937b875ae8f767042fd718d71585b3",
+    "v45_source_sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94"
+  },
+  "old_evidence": {
+    "rows": "h2h.jsonl",
+    "rows_sha256": "d9eafce654cf172c1038457cb642ae6f2053b16aebacafff35ae63e23137899e"
+  },
+  "recheck_evidence": {
+    "rows": "codec_fix_recheck.jsonl",
+    "rows_sha256": "e504dfb5ef1142cb1252a2269c05f9a320803e46c3129296ed867f8fd10fd157",
+    "summary": "codec_fix_recheck_summary.json",
+    "summary_sha256": "8121c30051b8523b14d8d436ca7f4c928bdf8ed7e0bebdeec2070f964610901b"
+  },
+  "comparison": {
+    "rows": 16,
+    "identical_rows": 16,
+    "different_rows": 0,
+    "fields": [
+      "seed",
+      "candidate_first",
+      "candidate_reward",
+      "opponent_reward",
+      "outcome"
+    ]
+  },
+  "confirmed_result": {
+    "game_wdl": {"W": 0, "D": 0, "L": 16},
+    "seed_clusters": {"wins": 0, "draws": 0, "losses": 8, "paired_score": 0.0},
+    "mean_margin": -2497.1875,
+    "crashes": 0
+  },
+  "decision": "NO_IMPACT_ON_H5_REJECTION"
+}

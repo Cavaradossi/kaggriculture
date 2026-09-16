@@ -1,5 +1,23 @@
 # Kaggriculture Experiment History
 
+## 2026-09-16 CARD-V45-ROBUST-OPENING-TRANSACTION
+
+- **分支 / 父包**：`exp/win/v45-robust-opening-transaction`，source-locked V45
+  `2536d41e…f210d94`；机制对照和预注册时 promotion control 均为 V45。
+- **预注册**：`a4a2c93`，执行语义澄清 `10539af`，均先于实现和 outcome run。唯一变化限定为
+  step-0 结构事务；数量只从 40 个已见、hash-verified replay teacher 前缀导出。
+- **工具身份修复**：父包/replay 动作门发现旧 `obs_codec` 在 player 1 初始 observation 遗失
+  `step`，会使手动读取初始 state 的隔离代理安全 PASS。修复后要求两个座位的 V45 前两步精确
+  复现 replay；h5 vs V45 用相同 16 个 cell 重跑后双方现金和 outcome `16/16` 逐行一致，故其
+  `0W/0D/16L` 否决不受影响。其它旧证据不从这一次审计泛化。
+- **teacher**：40/40 raw hash 通过，17 个对手首回合 market 家族，17 个冻结数量，63 个候选。
+  single/split neutral 在首个反事实 cash delta 为 `0`；carry-feed 为 `+145` 但 physical state
+  不等价；legacy obligation 未完全执行订单。0 个候选通过联合硬门。
+- **决定**：`DECIDED_REJECT_TEACHER_GATE`。本卡未读闭环 seed；并行 Pipe7 卡后来消费
+  `5554–5569`，使本卡预留的 `5560–5569` 外部污染；`5570–5599` 仍未读但关闭。不上传、
+  不改 production、不在本分支放宽门槛。证据：
+  `src/agent/experiments/results/v45_robust_opening_transaction/teacher.json`。
+
 ## 2026-09-16 CARD-V45-COMMITMENT-FINANCE-MACRO
 
 - **分支 / 父包**：`exp/win/commitment-finance-macro`，source-locked V45
@@ -11,8 +29,8 @@
   0 failure，允许进入 Stage P。
 - **Stage P train**：`5514–5521`；parent 与每个非父 option 各 48 局。四个非父 option 全部
   `changed_seed_clusters=0/8`，paired score `0.5` 全由 ties 产生，hard errors 0。
-- **决定**：`DECIDED_REJECT_STAGE_P_NO_TRIGGER`。未读 validation `5522–5529`、holdout
-  `5530–5537`、promotion H2H `5538–5553`；不上传，不放宽 trigger，不在本分支开下一卡。
+- **决定**：`DECIDED_REJECT_STAGE_P_NO_TRIGGER`。并行 Pipe7 卡后来误读 `5522–5532`，污染原
+  validation/holdout 前缀；`5533–5553` 仍未读但关闭。不上传，不放宽 trigger，不在本分支开下一卡。
   证据：`src/agent/experiments/results/v45_commitment_finance_macro/decision.json`。
 
 ## 2026-09-16 CARD-V45-SHORT-WINDOW-TEACHER-SEARCH

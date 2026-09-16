@@ -33,7 +33,8 @@
     "5404-5419",
     "5420-5443",
     "5500-5507",
-    "5510-5553"
+    "5510-5553",
+    "5554-5599"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -595,6 +596,17 @@
       },
       "status": "UPLOAD_CHALLENGER_ALLOWED",
       "note": "Pipe7 repaired-source reproduction beat in-slot strongest V45 on fresh seeds 5554-5569: 15W/1D/0L seed clusters, 31W/0D/1L games, Wilson95 lower 0.759, 0 crash. Original extracted source is not byte-exact runnable due a backslash-continuation blank line; repaired source is tracked in results."
+    },
+    "v45_robust_opening_transaction": {
+      "card": "CARD-V45-ROBUST-OPENING-TRANSACTION",
+      "branch": "exp/win/v45-robust-opening-transaction",
+      "teacher_replays": "first 40 hash-verified non-self-play rows of frozen V45 catalog; already seen, no Wilson allocation",
+      "stage_p_train": {"lo": 5560, "hi": 5567, "consumed_by_other_card": "CARD-OSS-PIPE7-REPAIRED-ISOLATED"},
+      "stage_p_validation": {"lo": 5568, "hi": 5575, "consumed_prefix_by_other_card": {"lo": 5568, "hi": 5569}, "sealed_unread_suffix": {"lo": 5570, "hi": 5575}},
+      "stage_s_holdout": {"lo": 5576, "hi": 5583, "sealed_unread": true},
+      "promotion_h2h": {"lo": 5584, "hi": 5599, "sealed_unread": true},
+      "status": "DECIDED_REJECT_TEACHER_GATE",
+      "note": "Teacher generation consumed only already-seen replay prefixes and produced no qualifying non-parent candidate, so this card read no closed-loop seeds. A parallel Pipe7 card later consumed 5554-5569, overlapping this card's reserved 5560-5569; those values are externally consumed/contaminated for this card. Seeds 5570-5599 remain unread but are closed for this card."
     }
   },
   "reserved_future_blocks": {
