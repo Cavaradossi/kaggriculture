@@ -28,6 +28,7 @@ results, submission IDs, scores, hashes, and limits do not satisfy a current run
 ## Online And Duplicate Safety
 
 - [ ] Query current Kaggle submission limits and latest-two state; do not infer either from repository prose.
+- [ ] For every `PRODUCTION_CANDIDATE`, record separate `mechanism_control` and `promotion_control`. The promotion control is the strongest recoverable package currently in latest-two, its source/package identity is hash-verified, and a preregistered direct paired H2H gate against it has passed. A gate against an older mechanism control or heterogeneous examiners cannot substitute. If this evidence is absent, saturated, identity-mismatched, or losing, stop before upload.
 - [ ] Update or audit `replay_catalog/submission_artifacts.json` against `docs/SUBMISSIONS.md` and locally retained packages.
 - [ ] Run `tools/submission_guard.py` with the package, role, behavior fingerprint, current latest-two, and frozen incumbent identity; it returns `allowed: true`. That is not `kaggle submit`.
 - [ ] For `challenger`, neither canonical package hash nor behavior fingerprint matches a prior artifact.

@@ -23,6 +23,14 @@
   `2026-09-16T13:37:48.727000+00:00`; no early rotation is authorized.
 - **Evidence**:
   `src/agent/experiments/results/h5_sale_race_release_confirmation/`.
+- **Post-upload correction**: the release card used V44/heterogeneous examiners
+  for mechanism confirmation but omitted the strongest in-slot V45 promotion
+  control. A separately recorded `UNREGISTERED_POSTHOC` direct H2H on seeds
+  `5500–5507`, both seats, was `0W/0D/16L`, 8/8 seed clusters lost, mean margin
+  `-2497.2`, 0 crashes. Current status is
+  `UPLOADED_FAILED_PROMOTION_CONTROL`; the original upload remains historical,
+  but h5 is not eligible to retain or regain a latest-two slot. Evidence:
+  `src/agent/experiments/results/h5_vs_v45_promotion_control/`.
 
 ## 2026-09-16 CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION
 

@@ -27,7 +27,7 @@ def test_frozen_candidate_bytes_and_seed_registry_match_preregistration():
     assert hashlib.sha256(candidate.read_bytes()).hexdigest() == doc["sources"]["candidate_sha256"]
     registry = json.loads(SEEDS.read_text(encoding="utf-8"))
     allocation = registry["consumed_allocations"]["h5_sale_race_release_confirmation"]
-    assert allocation["status"] == "DECIDED_UPLOADED_WAITING_PUBLIC"
+    assert allocation["status"] == "DECIDED_UPLOADED_FAILED_PROMOTION_CONTROL"
     assert allocation["confirmation"] == {"lo": 5472, "hi": 5479, "consumed": True}
 
 

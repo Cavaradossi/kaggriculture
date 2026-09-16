@@ -2,7 +2,7 @@
 
 ## 当前研究卡状态（2026-09-16，自研 h5 release confirmation）
 
-`CARD-H5-SALE-RACE-RELEASE-CONFIRMATION` 是当前唯一 `PLAN_READY` 卡，class
+`CARD-H5-SALE-RACE-RELEASE-CONFIRMATION` 已决定，class
 为 `PRODUCTION_CANDIDATE`、`submission_capable=true`。它不再搜索策略：候选固定为
 h5 source SHA-256
 `bb352cc94f6ea1966b5efd00b506d775dc937b875ae8f767042fd718d71585b3`，
@@ -31,8 +31,12 @@ allowed。h5 随后仅上传一次为 challenger `56277621`，Kaggle 时间
 **2026-09-16T11:37:48.727000+00:00**。CLI 在
 **2026-09-16T11:46:09.299720+00:00** 观测到 `COMPLETE`、publicScore `600.0`、
 latest-two `{56277621, 56266203}`，但 episode listing 只有 1 局 validation、
-**0 局 public**，该分数不能作为强度证据。当前决定为 `UPLOADED_WAITING_PUBLIC`；至少到
-**2026-09-16T13:37:48.727000+00:00** 且有足够公开局后再判断，不按早期波动轮换。
+**0 局 public**，该分数不能作为强度证据。上传后独立诊断用登记 tar 的逐字节校验源码，
+在 seeds `5500–5507` 双座位直测在槽最强 V45，结果为 `0W/0D/16L`、8/8 seed 全负、
+mean margin `-2497.2`、0 crash。该比较是 `UNREGISTERED_POSTHOC`，不能追认上传前授权，
+但足以否定 h5 继续占槽的竞争力。当前决定更新为
+`UPLOADED_FAILED_PROMOTION_CONTROL`；不再等待 publicScore 来推翻闭环结果。证据见
+`src/agent/experiments/results/h5_vs_v45_promotion_control/`。
 
 ## 当前研究卡状态（2026-09-16，自研 ledger-pruned continuation）
 

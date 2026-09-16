@@ -15,11 +15,11 @@
       "source": "src/agent/experiments/results/ledger_pruned_sale_race_continuation/candidate_h5.tar.gz",
       "behavior_fingerprint": "656d078f6d6e92f568c461daa9dd6d8d78747d57daa948cfbe4cdb93941f54e3",
       "source_tag": "sub/2026-09-16-self-h5-sale-race-56277621",
-      "status": "UPLOADED_WAITING_PUBLIC",
+      "status": "UPLOADED_FAILED_PROMOTION_CONTROL",
       "restore_eligible": false,
       "license_review": "SKIPPED_BY_OPERATOR",
       "evidence": "src/agent/experiments/results/h5_sale_race_release_confirmation/decision.json",
-      "note": "Self-developed V43-derived clone-gated sale reservation horizon 5. Fresh confirmation 13W/10D/1L clusters versus V44; Wilson95 lower 0.551002.",
+      "note": "Self-developed V43-derived clone-gated sale reservation horizon 5. Fresh confirmation was 13W/10D/1L clusters versus mechanism control V44, but a post-upload direct H2H against in-slot promotion control V45 was 0W/0D/16L. Do not restore or keep for promotion.",
       "latest_public_observation": {
         "captured_at": "2026-09-16T11:46:09.299720+00:00",
         "source": "kaggle competitions submissions kaggriculture --csv via tools/kaggle_cli.py",
@@ -33,7 +33,7 @@
         "episode_snapshot": "replay_catalog/references/submission-56277621-episode-snapshot-2026-09-16T1145Z.json",
         "interpretation": "NO_PUBLIC_GAMES_NOT_STRENGTH_EVIDENCE"
       },
-      "catalog_evidence": null
+      "catalog_evidence": "src/agent/experiments/results/h5_vs_v45_promotion_control/decision.json"
     },
     {
       "artifact_id": "ART-AHMED-V45-ISOLATED",

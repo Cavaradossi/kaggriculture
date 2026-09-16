@@ -818,6 +818,20 @@ E4/E5/E6 的日期型结果表已迁入 `EXPERIMENT_HISTORY.md §18.2`。B.3 只
 
 上线顺序不由方法名称固定。通常先建立 engine-aligned oracle 与反事实数据，再比较解析规则、CART/GBDT、小型 MLP、滚动 DP 或搜索 residual；只有离线 ranking/regret 与闭环增量均成立，才导出最小在线 consumer。任何在线方法都必须保留确定性超时、cached plan 和 safety；蚁群、整局 MCTS、在线拟合和端到端 RL 不进入当前 submission 热路径。
 
+**本机预算边界（2026-09-16）**：同类闭环 file-agent 对局实测约 `5.6 s/game`；按
+720 step/局折算为约 `7.8 ms/step` 单核，`1e8` steps 约 `9.0` 天，`1e9` 约 `90` 天。
+在约 9 天剩余赛期和当前单机资源下，端到端整局 RL 连训练本身都接近或超过窗口，更无
+held-out league 与 release 余量，因此当前不可行。该结论是资源/时间预算，不是对 RL
+方法族的永久否定；依据和公式见
+`src/agent/experiments/results/local_rl_throughput_budget_20260916.json`。
+
+**Ledger/P&L 联合边界**：解析账本可以证明局部可行性、价格前缀和部分上界，但不能把
+wheat feed 机会成本、动物存量/产出价值、劳动力与路线吞吐、shed overflow/starvation、
+融资链和 market timing 压成可靠的单一择优分数。Replay P&L 若遗漏任一关键耦合项，也
+只能作诊断，不能作为 option ranking、promotion 或胜率代理。这正是 `PROBLEM_MAP.md`
+`LEDGER-FEAS` 禁止 `score_candidate` 择优的机制理由；最终排序仍由 pinned-engine parent
+continuation 和独立闭环门给出。
+
 ### D.1 Mechanistic Imitation 与离线计划编译
 
 公开 replay 可以揭示队内长前缀和跨队策略簇，但不能证明存在公共最优脚本。研究对象因此是

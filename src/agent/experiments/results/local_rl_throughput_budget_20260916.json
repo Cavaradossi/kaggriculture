@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "local_throughput_budget_derivation",
+  "captured_at": "2026-09-16T12:49:10.233773+00:00",
+  "source": "operator wall-clock observation for the local 16-game h5-vs-V45 file-agent H2H; arithmetic derivation recorded after the run",
+  "workload_reference": "src/agent/experiments/results/h5_vs_v45_promotion_control/decision.json",
+  "scope": {
+    "machine": "current Windows research host",
+    "execution": "single-core-equivalent local pinned-engine file-agent closed loop",
+    "steps_per_game": 720,
+    "games": 16,
+    "seconds_per_game_approx": 5.6
+  },
+  "derived": {
+    "milliseconds_per_step_approx": 7.777777777777778,
+    "seconds_for_1e8_steps_approx": 777777.7777777778,
+    "days_for_1e8_steps_approx": 9.002057613168724,
+    "days_for_1e9_steps_approx": 90.02057613168725
+  },
+  "decision_boundary": "With roughly nine competition days remaining on the current single-machine budget, end-to-end full-game RL cannot fit training plus held-out league validation and release verification. Recompute if simulator throughput, parallel resources, or remaining time changes.",
+  "caveat": "The wall-clock input is an approximate operator observation, not a profiler trace. It is sufficient for order-of-magnitude portfolio budgeting, not performance regression testing."
+}

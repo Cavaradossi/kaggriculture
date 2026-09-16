@@ -3,7 +3,7 @@
   "captured_at": "2026-09-16T11:35:53.7655047Z",
   "source": "fresh confirmation plus current release and online-safety gates",
   "card_id": "CARD-H5-SALE-RACE-RELEASE-CONFIRMATION",
-  "decision": "UPLOADED_WAITING_PUBLIC",
+  "decision": "UPLOADED_FAILED_PROMOTION_CONTROL",
   "confirmation": {
     "wins": 13,
     "draws": 10,
@@ -37,5 +37,15 @@
     "initial_public_score": null,
     "latest_two": [56277621, 56266203],
     "earliest_two_hour_review": "2026-09-16T13:37:48.727000+00:00"
+  },
+  "post_upload_correction": {
+    "kind": "unregistered_posthoc_promotion_control_diagnostic",
+    "evidence": "src/agent/experiments/results/h5_vs_v45_promotion_control/decision.json",
+    "promotion_control": "ART-AHMED-V45-ISOLATED",
+    "game_wdl": {"W": 0, "D": 0, "L": 16},
+    "seed_clusters_lost": 8,
+    "seed_clusters_total": 8,
+    "mean_margin": -2497.2,
+    "conclusion": "The V44 mechanism-control gate did not establish competitiveness against the in-slot strongest V45. H5 is not promotion-capable and public convergence must not be used to override this result."
   }
 }

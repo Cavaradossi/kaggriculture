@@ -70,3 +70,6 @@ def test_submission_contract_is_timeless_and_fail_closed():
     assert re.search(r"\b20\d{2}-\d{2}-\d{2}\b", checklist) is None
     assert re.search(r"\b5{2}\d{6}\b", checklist) is None
     assert "tools/submission_guard.py" in checklist
+    assert "mechanism_control" in checklist
+    assert "promotion_control" in checklist
+    assert "strongest recoverable package currently in latest-two" in checklist

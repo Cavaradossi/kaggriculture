@@ -103,8 +103,9 @@ Artifact ID / submission IDs / source commit
   ⇒ 该候选对控制 V44 是 `13W/10D/1L`，但对在槽 V45 一局未胜 ⇒ **本 artifact 不应继续占用 latest-two 槽位**；
   后续任何上传必须先在与 V45 的直接 H2H 中取胜。（seeds `5500–5507` 已消耗并登记进
   `seed_registry.do_not_reuse`。）
-- **结论**：`UPLOADED_WAITING_PUBLIC`。这是自研行为增量，不是 V44 重包装；
-  仍不得把本地 Wilson 门写成公开榜或最终排名保证。
+- **结论**：`UPLOADED_FAILED_PROMOTION_CONTROL`。这是自研行为增量，不是 V44 重包装，
+  但上传后补做的在槽最强包门明确失败；不得继续等待 publicScore 来推翻该闭环否定证据，
+  也不得把对 V44 的机制门写成晋级、公开榜或最终排名保证。
 
 ### ART-AHMED-V41-ISOLATED
 
