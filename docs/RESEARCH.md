@@ -2,7 +2,8 @@
 
 ## 当前研究卡状态（2026-09-16，Pipe7 joint terminal assignment）
 
-`CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT` 是当前唯一 `PLAN_READY`，class 为
+`CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT` 已决定为
+`DECIDED_REJECT_INSTRUMENTATION_NO_CERTIFICATE_AND_RUNTIME`，class 为
 `PRODUCTION_CANDIDATE`、`submission_capable=true`。上一卡已经证明：相对 chassis shadow
 的支配证书不能替代完整 Pipe7 continuation。本次 portfolio 因而不修早触发、不筛资源类型，
 也不搜索 `_OPEN_UNITS`、固定 horizon 或相邻阈值；它选择 Pipe7 terminal planner 内一个结构
@@ -21,8 +22,18 @@ schedule 是 candidate zero；新算法只联合重分配两名 worker 的可观
 instrumentation `5644–5647`、Stage P train `5648–5655`、validation `5656–5663`、
 Stage S holdout `5664–5671`、Pipe7 promotion `5672–5687`，均双座位；后块在前门通过前
 保持未读。完整预注册见
-`src/agent/experiments/prereg/pipe7_joint_terminal_assignment.json`。尚未实现候选或运行任何
-结果对局。
+`src/agent/experiments/prereg/pipe7_joint_terminal_assignment.json`。
+
+Instrumentation `5644–5647` 对三个考官双座位共 24 局，24/24 `DONE/DONE`、0 hard
+failure；22 次 step-712 调用都捕获到 Pipe7 已接受的完整 parent plan，4/4 seed clusters
+存在联合候选。但朴素二 worker × 二 target 交叉积生成 86,420 个 legal schedules，构造与排序
+已越过预注册 80 ms cap，22/22 调用均在首次 exact simulation 前 timeout；因此 0 simulation、
+0 certificate、0 acceptance，最大 planning 约 665.0 ms。Instrumentation 硬门未过，卡在
+train 前停止；`5648–5687` 全部保持未读并关闭。这只否定本卡的无界交叉积候选表示，不证明
+联合终局指派没有价值；但剪枝、任务压缩或调高 cap 都是新算法，禁止在本分支 post-hoc 修补。
+完整证据见 `src/agent/experiments/results/pipe7_joint_terminal_assignment/decision.json`。当前
+`STOP_AND_REPORT`，没有新的 `PLAN_READY`；下一步须从最新 `origin/main` 重新 portfolio
+synthesis，不沿 terminal planner 惯性继续。
 
 ## 当前研究卡状态（2026-09-16，Pipe7 critical-path rescue）
 

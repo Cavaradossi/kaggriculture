@@ -16,10 +16,10 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def test_card_is_complete_plan_ready_production_candidate():
+def test_card_is_complete_decided_production_candidate():
     card = _load(PREREG)
     assert card["card_id"] == "CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT"
-    assert card["status"] == "PLAN_READY"
+    assert card["status"] == "DECIDED_REJECT_INSTRUMENTATION_NO_CERTIFICATE_AND_RUNTIME"
     assert card["class"] == "PRODUCTION_CANDIDATE"
     assert card["submission_capable"] is True
     for field in (
@@ -67,8 +67,9 @@ def test_registered_blocks_are_fresh_disjoint_and_match_card():
         seen.update(values)
     assert min(seen) == 5644
     assert max(seen) == 5687
-    assert registry["instrumentation"] == {"lo": 5644, "hi": 5647, "unread": True}
-    assert registry["pipe7_promotion_h2h"] == {"lo": 5672, "hi": 5687, "sealed_unread": True}
+    assert registry["instrumentation"] == {"lo": 5644, "hi": 5647, "consumed": True}
+    assert registry["pipe7_promotion_h2h"] == {
+        "lo": 5672, "hi": 5687, "sealed_unread": True, "closed": True}
     assert "5644-5687" in registry_doc["do_not_reuse"]
 
 
