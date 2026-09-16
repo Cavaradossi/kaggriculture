@@ -23,6 +23,17 @@ Stage P 判据是对 V44 **非劣**，不是 `STRICTLY_BETTER`；只有 parity �
 仪器化、账本微场景和已冻结 split 的阶段门；不授权上传，不修改根
 `main.py` / `actions.json` / `LICENSE.txt`。
 
+仪器化块 `5444–5447` 已完成（4 seeds × 3 异构考官 × 双座位，24 个游戏）。
+Lynn V5 和 Two Coins 各 4/4 seed clusters 触发 clone-gated horizon 8 并产生动作差异；
+Tschinkel 0/4 触发且与 V43 动作等价。合计 8 个触发 cluster、`5038`
+clone turns、`778` 个后续动作差异，0 crash，0 telemetry error。本块没有观察到
+lost-race escalation；step 696 之后的 8 个差异是早期 reserve 改变后的状态传播，
+不是 wrapper 在窗口外直接触发。已看 instrumentation 中 V44 相对 V43 的描述性
+reward delta 为负，因此不得把 V44 option 预设为 teacher 最优；后续候选必须保留
+parent continuation，且本块不作 Stage S 价值证据。决定为
+`CONTINUE_STAGE_P_LEDGER_CALIBRATION`，下一门是账本微场景与 zero false-prune；
+Stage P train/validation 和 Stage S holdout 均未读。
+
 ## 当前研究卡状态（2026-09-16，自研 cashflow）
 
 `CARD-LATE-PRODUCTION-CASHFLOW-DIAGNOSTIC` 已收为
