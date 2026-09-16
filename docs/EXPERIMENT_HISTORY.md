@@ -1,5 +1,27 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 — Pipe7 R95 ablation rejected at strict Stage S
+
+- **Card / branch**: `CARD-PIPE7-R95-ABLATION` / `exp/win/pipe7-r95-ablation`;
+  `PRODUCTION_CANDIDATE`.
+- **Question**: does preserving the complete pre-R95 parent action outperform
+  Pipe7's day-10/11 WHEAT replenishment trim without adding another parameter?
+- **Implementation**: one reversible source transform disabled exactly the R95
+  wrapper. Every preceding and following Pipe7 layer remained frozen.
+- **Instrumentation**: `5888–5891`; 24/24 `DONE/DONE`, zero hard/candidate/
+  attribution failure, 72 action differences in 2/4 seed clusters. Every first
+  difference only preserved a larger parent WHEAT BUY.
+- **Stage P**: train `5892–5899` was 8W/0D/0L, mean `+16.25`, CVaR10 `+1.0`;
+  validation `5900–5907` was 5W/3D/0L, mean `+12.92`, CVaR10 `-6.4`. All
+  opponent scores were at least 0.5 and both non-inferiority gates passed.
+- **Stage S / decision**: `5908–5915` was 6W/2D/0L, score `0.7917`, mean
+  `+14.92`, CVaR10 `-5.2`, zero hard failure. Overall Wilson95 lower bound was
+  only `0.4471`, failing the preregistered strict `>0.5` gate:
+  `DECIDED_REJECT_STAGE_S_WILSON`.
+- **Data boundary**: direct Pipe7 promotion `5916–5931` stayed unread and is
+  closed. Production, package and upload were unchanged.
+- **Evidence**: `src/agent/experiments/results/pipe7_r95_ablation/`.
+
 ## 2026-09-17 — Pipe7 overflow quote order rejected at instrumentation
 
 - **Card / branch**: `CARD-PIPE7-OVERFLOW-QUOTE-ORDER` /

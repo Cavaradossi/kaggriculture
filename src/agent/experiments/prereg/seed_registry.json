@@ -42,7 +42,8 @@
     "5744-5755",
     "5756-5799",
     "5800-5843",
-    "5844-5887"
+    "5844-5887",
+    "5888-5931"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -629,6 +630,17 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_r95_ablation": {
+      "card": "CARD-PIPE7-R95-ABLATION",
+      "branch": "exp/win/pipe7-r95-ablation",
+      "instrumentation": {"lo": 5888, "hi": 5891, "consumed": true},
+      "stage_p_train": {"lo": 5892, "hi": 5899, "consumed": true},
+      "stage_p_validation": {"lo": 5900, "hi": 5907, "consumed": true},
+      "stage_s_holdout": {"lo": 5908, "hi": 5915, "consumed": true},
+      "pipe7_promotion_h2h": {"lo": 5916, "hi": 5931, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_STAGE_S_WILSON",
+      "note": "Instrumentation and both Stage P blocks passed. Stage S was 6W/2D/0L with positive mean and no hard failures, but overall Wilson95 low 0.4471 failed the preregistered >0.5 strict gate. Promotion stayed unread and is closed."
+    },
     "pipe7_overflow_quote_order": {
       "card": "CARD-PIPE7-OVERFLOW-QUOTE-ORDER",
       "branch": "exp/win/pipe7-overflow-quote-order",

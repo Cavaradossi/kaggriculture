@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "pipe7_r95_ablation_decision",
+  "card_id": "CARD-PIPE7-R95-ABLATION",
+  "decision": "DECIDED_REJECT_STAGE_S_WILSON",
+  "instrumentation": {"games": 24, "done_done": 24, "hard_failures": 0, "behavior_different_seed_clusters": 2, "same_protocol_action_differences": 72, "attribution_failures": 0},
+  "stage_p_train": {"seed_clusters": "8W/0D/0L", "paired_score": 0.9583333333333334, "mean_game_margin_delta": 16.25, "cvar10_game_margin_delta": 1.0, "hard_failures": 0},
+  "stage_p_validation": {"seed_clusters": "5W/3D/0L", "paired_score": 0.7291666666666666, "mean_game_margin_delta": 12.916666666666666, "cvar10_game_margin_delta": -6.4, "hard_failures": 0},
+  "stage_s_holdout": {"seed_clusters": "6W/2D/0L", "paired_score": 0.7916666666666666, "wilson_low": 0.4471270094606239, "mean_game_margin_delta": 14.916666666666666, "cvar10_game_margin_delta": -5.2, "hard_failures": 0, "gate": "FAIL_WILSON_LOW_NOT_ABOVE_0_5"},
+  "unread_closed_blocks": {"pipe7_promotion_h2h": [5916, 5931]},
+  "production_changed": false,
+  "uploaded": false,
+  "next": "STOP_AND_REPORT_PORTFOLIO_SYNTHESIS_REQUIRED"
+}
