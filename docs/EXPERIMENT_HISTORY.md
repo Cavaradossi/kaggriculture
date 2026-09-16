@@ -1,5 +1,27 @@
 # Kaggriculture Experiment History
 
+## 2026-09-16 CARD-V45-SHORT-WINDOW-TEACHER-SEARCH
+
+- **Class/status**: `DIAGNOSTIC`;
+  `DECIDED_REJECT_TEACHER_GATE_WITH_IMPLEMENTATION_LIMIT`.
+- **Question**: can one of seven frozen day-23-to-day-27 market macros produce
+  a positive fixed-opponent V45 teacher oracle gap while retaining the source
+  continuation? Five already-seen, high-action-similarity loss episodes were
+  explicitly teacher-train inputs; no validation, holdout, or win-rate claim.
+- **Result**: 35 games, 0 failures, no passing option. Reordering existing
+  sells by current value was effectively neutral (`mean=-1.2`, `max=+3`);
+  feed reserve, one-day sell advance/delay, and discretionary-buy deferral all
+  regressed every window, with mean deltas from `-4699.6` to `-26239.2`.
+- **Implementation limit**: `coupled_advance_and_defer` omitted its defer-buy
+  component and therefore cannot support a conclusion about that intended
+  coupled macro. It was not repaired and rerun post hoc because every correctly
+  implemented option already failed the preregistered teacher gate.
+- **Decision**: reject the tested market-window transforms and stop. This does
+  not close broader coupled production/routing/inventory planning. No package,
+  production change, closed-loop claim, or upload.
+- **Evidence**:
+  `src/agent/experiments/results/v45_short_window_teacher_search/`.
+
 ## 2026-09-16 CARD-H5-SALE-RACE-RELEASE-CONFIRMATION
 
 - **Class/status**: `PRODUCTION_CANDIDATE`; `UPLOADED_WAITING_PUBLIC`.

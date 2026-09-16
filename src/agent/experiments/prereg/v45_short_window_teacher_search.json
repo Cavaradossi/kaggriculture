@@ -1,0 +1,88 @@
+{
+  "card_id": "CARD-V45-SHORT-WINDOW-TEACHER-SEARCH",
+  "status": "DECIDED_REJECT_TEACHER_GATE_WITH_IMPLEMENTATION_LIMIT",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "at_least_one_separate_production_candidate_card_after_teacher_and_compilation_proof",
+  "problem_ids": ["VALUE-01", "TAPE-01", "LEDGER-FEAS"],
+  "observation": "Audited post-hoc V45 inputs show that simple production extra-selling and late-purchase deletion regress fixed-opponent counterfactual reward. The missing capability is a bounded coupled short-window teacher that preserves parent continuation.",
+  "hypothesis": "On five already-observed high-action-similarity V45 loss windows, at least one finite day-23-to-day-27 coupled market macro will improve pinned-engine fixed-opponent terminal reward relative to source V45 while returning control to the unchanged V45 parent without runtime failure or a severe negative tail.",
+  "falsifiable_prediction": "At least one preregistered macro has mean delta >= 500, positive delta in at least 4 of 5 windows, minimum delta >= -2500, changed actions in at least 3 windows, and zero failure. Otherwise the bounded market-window teacher is rejected.",
+  "scope": {
+    "branch": "exp/win/v45-short-window-teacher",
+    "base_commit": "6d1e169b66f723a517ccf46d95a868baec63a382",
+    "frozen_parent_artifact": "ART-AHMED-V45-ISOLATED",
+    "parent_source_sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94",
+    "mechanism_control": "source-locked V45 continuation in the same replay world",
+    "promotion_control": null,
+    "promotion_control_note": "This DIAGNOSTIC card cannot upload. Any later PRODUCTION_CANDIDATE must freshly name and beat the strongest recoverable in-slot package.",
+    "unique_change": "Offline only: compare a frozen seven-option market-window macro set on steps 552-671 (days 23-27), then return to the unchanged V45 parent continuation. Root production and the V45 source bytes remain unchanged."
+  },
+  "inputs": {
+    "source_diagnostic_commit": "7708445",
+    "source_diagnostic_status": "UNREGISTERED_POSTHOC_DIAGNOSTIC_INPUT_ONLY",
+    "catalog": "replay_catalog/submissions/56266203.json",
+    "catalog_scope": "local_raw_only; never estimate full public win rate",
+    "raw_root": "replay/submissions/56266203/episodes",
+    "teacher_episode_ids": [109517592, 109516485, 109541973, 109526467, 109516779],
+    "teacher_raw_sha256": {
+      "109517592": "996d2ed22277f2825026bc01d4d6fb083647f95fa5f3de3d0c4f68a609e0bd92",
+      "109516485": "6fba0007173dd2c33e143d07126c247b752b950a89684f1df7475ef0d832386f",
+      "109541973": "87d6b5efb266a95ae6f77e1291f3e04c04b5eb3fd7a563e660482e6a9389cd12",
+      "109526467": "cd863360c1dc146b5917cab6080d597be07b05aabd38350a0c40d1442cd3260d",
+      "109516779": "85f482bd8be1c9761f2f85e69213afcbc3c52b6feec147b0a4eebd622e65c811"
+    },
+    "data_boundary": "All five episodes and the negative-control outcomes are already seen and are teacher-train inputs. There is no validation or holdout in this diagnostic card. Fixed replay opponents are open-loop counterfactual instruments, not live opponents."
+  },
+  "option_set": [
+    {"id": "source", "description": "Unchanged V45 parent continuation."},
+    {"id": "sell_advance_24h", "description": "Move the next eligible SELL batch one day earlier within days 23-27; preserve item quantities and all non-market actions."},
+    {"id": "sell_delay_24h", "description": "Move the next eligible SELL batch one day later within days 23-27; preserve item quantities and all non-market actions."},
+    {"id": "high_value_first", "description": "Within each existing SELL batch in days 23-27, order products by current realized marginal price; do not add quantity."},
+    {"id": "feed_reserve_first", "description": "Within existing SELL batches, retain enough WHEAT for observed animal feed obligations through the next day, then sell the unchanged residual quantities."},
+    {"id": "defer_discretionary_buy_24h", "description": "Defer non-feed BUY/HIRE market orders by one day within days 23-27 while preserving the original order for later replay."},
+    {"id": "coupled_advance_and_defer", "description": "Combine sell_advance_24h with defer_discretionary_buy_24h in the same bounded window."}
+  ],
+  "execution_contract": {
+    "engine": "repository-pinned kaggle_environments",
+    "opponent": "fixed recorded opponent actions from the same audited episode",
+    "continuation": "The candidate wrapper may alter only market orders in the bounded window; V45 remains live on every step and resumes unmodified output after step 671.",
+    "parent_always_retained": true,
+    "ledger_use": "LEDGER-FEAS may reject impossible/reserve-breaking transforms and return unknown fail-open; it may not rank options.",
+    "online_code_change": false
+  },
+  "metrics": {
+    "primary": "terminal own-reward delta versus source V45 in the same fixed-opponent world",
+    "secondary": ["positive-window count", "minimum delta", "changed-window count", "DONE/DONE", "runtime failures", "continuation recovery"],
+    "not_claimed": ["paired win rate", "promotion value", "public leaderboard value", "closed-loop opponent response"]
+  },
+  "gates": {
+    "identity": "Parent source SHA-256 and every raw replay SHA-256 must match this preregistration before outcome runs.",
+    "negative_controls": "Imported simple extra-sell and late-buy deletion results remain post-hoc context only and are not counted toward acceptance.",
+    "teacher_accept": "One option meets every falsifiable-prediction threshold with zero errors; source is retained and no other option may be selected post hoc.",
+    "stop": "Stop on identity mismatch, parent/source delta != 0, invalid action, non-DONE status, failure to resume parent after step 671, or if no option passes teacher_accept.",
+    "next": "Even on accept, stop and report because class=DIAGNOSTIC. A new PRODUCTION_CANDIDATE must preregister compilation, live heterogeneous closed-loop evaluation, and a direct promotion-control H2H."
+  },
+  "budget": {
+    "options": 7,
+    "episodes": 5,
+    "maximum_games": 35,
+    "workers": 2,
+    "expected_wall_clock": "about 3-5 minutes from measured local 5.6 s/game throughput",
+    "hard_stop": "15 minutes or first systemic failure",
+    "wilson_seed_allocation": "none; this card replays five already-seen episode seeds and makes no independent win-rate claim"
+  },
+  "deliverables": [
+    "audited imported input manifest for the five frozen episodes",
+    "bounded option compiler and focused deterministic tests",
+    "per-option per-episode counterfactual rows with hashes and runtime status",
+    "decision.json and current-state/archive documentation update"
+  ],
+  "outcome": {
+    "decision": "DECIDED_REJECT_TEACHER_GATE_WITH_IMPLEMENTATION_LIMIT",
+    "teacher_artifact": "src/agent/experiments/results/v45_short_window_teacher_search/teacher.json",
+    "passing_options": [],
+    "failures": 0,
+    "implementation_limit": "coupled_advance_and_defer executed the sell-advance component but omitted the deferred-buy component; its row cannot support a claim about the intended coupled option. No correctly implemented option passed, so the card stops without a post-hoc repair run."
+  }
+}
