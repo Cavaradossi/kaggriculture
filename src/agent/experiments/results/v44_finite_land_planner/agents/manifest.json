@@ -1,0 +1,69 @@
+{
+  "kind": "generated_v44_finite_land_planner_sources",
+  "source": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race/capture-0cy6fglh/main.py",
+  "source_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+  "variants": {
+    "v44_advance_land_balanced": {
+      "config": {
+        "allow_inventory_funding": false,
+        "cash_reserve": 1500,
+        "end_day": 14,
+        "last_hour": 2,
+        "max_funding_sell_orders": 2,
+        "max_funding_units_per_order": 8,
+        "min_funding_price": 2,
+        "required_quadrants": 2,
+        "reserves": {
+          "FERTILIZER": 4,
+          "WHEAT": 18
+        },
+        "start_day": 8
+      },
+      "path": "src/agent/experiments/results/v44_finite_land_planner/agents/v44_advance_land_balanced.py",
+      "sha256": "6c96af1940034becb818f41a5428f295e58bc636d74688dc65b6c4f92908ced7"
+    },
+    "v44_advance_land_conservative": {
+      "config": {
+        "allow_inventory_funding": false,
+        "cash_reserve": 3000,
+        "end_day": 14,
+        "last_hour": 0,
+        "max_funding_sell_orders": 2,
+        "max_funding_units_per_order": 8,
+        "min_funding_price": 2,
+        "required_quadrants": 2,
+        "reserves": {
+          "FERTILIZER": 4,
+          "WHEAT": 18
+        },
+        "start_day": 8
+      },
+      "path": "src/agent/experiments/results/v44_finite_land_planner/agents/v44_advance_land_conservative.py",
+      "sha256": "f04b4cc6c9d763be01ce247c58611729346ff14969eecc5d121fd21ce9695270"
+    },
+    "v44_advance_land_funded": {
+      "config": {
+        "allow_inventory_funding": true,
+        "cash_reserve": 1200,
+        "end_day": 14,
+        "last_hour": 2,
+        "max_funding_sell_orders": 2,
+        "max_funding_units_per_order": 8,
+        "min_funding_price": 2,
+        "required_quadrants": 2,
+        "reserves": {
+          "FERTILIZER": 4,
+          "WHEAT": 18
+        },
+        "start_day": 8
+      },
+      "path": "src/agent/experiments/results/v44_finite_land_planner/agents/v44_advance_land_funded.py",
+      "sha256": "b2083e8059a4ee862a61bd8155fabac2079194ab8f98b901dfd4c6e05599c7ff"
+    },
+    "v44_source_locked": {
+      "config": null,
+      "path": "src/agent/experiments/results/v44_finite_land_planner/agents/v44_source_locked.py",
+      "sha256": "fe370bd8a9d0f3770e61cff4d9e60e19198e058a0fa1fb0adeb873a9d89c6640"
+    }
+  }
+}

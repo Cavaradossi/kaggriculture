@@ -1,0 +1,103 @@
+{
+  "card_id": "CARD-V44-FINITE-LAND-PLANNER",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "train_then_validation_then_release",
+  "problem_ids": [
+    "TAPE-01",
+    "VALUE-01",
+    "POLICY-01",
+    "EVAL-01"
+  ],
+  "hypothesis": {
+    "observation": "Filtered top-loss winners reach the third visible quadrant about two days earlier than source-locked V44 and later build a larger day-18-to-day-29 cash lead. A previous naive cashflow head failed, so the missing piece is not simply selling more current inventory.",
+    "assumption": "A bounded, continuation-aware land macro can improve V44 by advancing the third quadrant only when parent orders, current cash, reserve, and optional visible shed funding can still keep the inherited plan viable.",
+    "falsifiable_prediction": "A useful land macro should trigger before the parent first BUY_LAND in some train cells, move the first land-buy step earlier, avoid crashes, and improve seed-clustered W/D/L against source-locked V44 on at least two non-identical opponents. If it merely spends cash earlier and regresses W/D/L, the top-loss land timing signal was correlation rather than a deployable mechanism.",
+    "solution": "Generate source-locked V44 variants that append at most one BUY_LAND in day 8-14 when the farm has exactly two visible quadrants. Three arms test conservative cash reserve, balanced reserve, and bounded visible-inventory funding. Parent continuation remains the fallback.",
+    "intuition_verdict": "SOUND"
+  },
+  "source": {
+    "parent": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race/capture-0cy6fglh/main.py",
+    "parent_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+    "prior": "src/agent/experiments/results/continuation_aware_planner/planner_prior.json",
+    "engine": "kaggle-environments==1.32.7"
+  },
+  "data": {
+    "train_seeds": [
+      5452,
+      5453,
+      5454,
+      5455
+    ],
+    "validation_seeds": [
+      5456,
+      5457,
+      5458,
+      5459,
+      5460,
+      5461,
+      5462,
+      5463
+    ],
+    "holdout_seeds": [
+      5464,
+      5465,
+      5466,
+      5467,
+      5468,
+      5469,
+      5470,
+      5471
+    ],
+    "control": "source-locked V44",
+    "opponents": {
+      "ahmed_v42": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
+      "tschinkel_public_fixture": "tests/fixtures/submissions/tschinkel/main.py",
+      "lynn_v5": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v5-timing-optimized/capture-pjwg_k9i/main.py"
+    },
+    "seats": "both"
+  },
+  "arms": {
+    "v44_advance_land_conservative": "day 8-14, hour 0 only, cash reserve 3000, no inventory funding",
+    "v44_advance_land_balanced": "day 8-14, hour <=2, cash reserve 1500, no inventory funding",
+    "v44_advance_land_funded": "day 8-14, hour <=2, cash reserve 1200, at most two visible shed SELL funding orders with WHEAT/FERTILIZER reserves"
+  },
+  "metrics": [
+    "DONE/DONE and isolated-agent failures",
+    "seed-opponent clustered W/D/L against source-locked V44",
+    "triggered games and first action change",
+    "first BUY_LAND step delta",
+    "mean/min reward delta as diagnostics only"
+  ],
+  "gates": {
+    "train_continue": "zero crash, at least 2 triggered seed-opponent clusters, no arm with negative mean delta may continue, and at least one arm must have paired_score > 0.5 with losses == 0",
+    "validation_pass": "one frozen arm must have Wilson lower bound above 0.5 against source-locked V44 across the frozen opponent panel, zero crashes, and no opponent-level seed-cluster score below 0.5",
+    "holdout_pass": "the same frozen arm repeats validation_pass on holdout without threshold edits",
+    "release": "holdout pass, full release suite, package audit, submission_guard, behavior fingerprint, and latest-two safety check",
+    "upload": "allowed only after release gate passes; never upload from train-only evidence"
+  },
+  "budgets": {
+    "train": "three arms x three opponents x four seeds x two seats; workers 8 allowed if memory remains stable",
+    "validation": "at most one arm x three opponents x eight seeds x two seats",
+    "holdout": "one frozen arm x three opponents x eight seeds x two seats",
+    "runtime": "online wrapper must stay O(current_market_orders + products) per turn; no runtime search"
+  },
+  "forbidden": [
+    "editing root main.py before release",
+    "changing actions.json or LICENSE.txt",
+    "reading validation or holdout before train_continue passes",
+    "using public replay reward as promotion evidence",
+    "using future shops, future opponent actions, final reward, or raw replay-only fields in the online head",
+    "Kaggle upload before release verification and submission guard"
+  ],
+  "deliverables": [
+    "tools/build_v44_finite_land_planner.py",
+    "tools/run_v44_finite_land_planner_train.py",
+    "src/agent/experiments/results/v44_finite_land_planner/manifest.json",
+    "src/agent/experiments/results/v44_finite_land_planner/train_summary.json",
+    "src/agent/experiments/results/v44_finite_land_planner/decision.json",
+    "docs/RESEARCH.md",
+    "docs/EXPERIMENT_HISTORY.md"
+  ]
+}
