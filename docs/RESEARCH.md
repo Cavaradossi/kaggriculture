@@ -1,5 +1,23 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 R95 ablation）
+
+`CARD-PIPE7-R95-ABLATION` 是唯一 `PLAN_READY`，class 为 `PRODUCTION_CANDIDATE`、
+`submission_capable=true`。正式 portfolio synthesis 没有沿上一卡的 R148/overflow 邻域继续：
+overflow quote order 在 24 局中虽有 32 次 R148 recovery，却没有 multi-product release，消费者
+不可达。相比之下，R95 replenishment 在最近三组异构 instrumentation 中每组 24 局都改动 36
+turns，并削去约 154–156 WHEAT units；历史 V43 aligned-cell 消融曾有 6 个 draw→win、0 regression，
+但当时因预注册的 day-18-plus 条件不成立而停止，且没有族外独立闭环或 Pipe7 direct gate。
+
+本卡冻结 Pipe7，只把 R95 wrapper 改为 identity pass-through：完整 pre-R95 parent action 与之后所有
+Pipe7 wrappers 不变，不添加 buffer、阈值、数量、产品、日期或 opponent gate。账本只诊断被削去的
+BUY 数量与 own-state reserve context，不用于择优、不作 live reward，也不声称模拟 shared prices。
+
+Instrumentation `5888–5891` 先用 same-observation shadow Pipe7 证明身份、可达行为差异与 R95-only
+归因；Stage P train `5892–5899`、validation `5900–5907` 要求显式非劣；Stage S
+`5908–5915` 要求独立严格增益；Pipe7 direct promotion `5916–5931` 必须严格通过。完整合同见
+`src/agent/experiments/prereg/pipe7_r95_ablation.json`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 overflow quote order）
 
 `CARD-PIPE7-OVERFLOW-QUOTE-ORDER` 已决定为

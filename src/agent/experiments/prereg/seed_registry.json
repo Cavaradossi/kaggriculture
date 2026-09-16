@@ -42,7 +42,8 @@
     "5744-5755",
     "5756-5799",
     "5800-5843",
-    "5844-5887"
+    "5844-5887",
+    "5888-5931"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -629,6 +630,17 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_r95_ablation": {
+      "card": "CARD-PIPE7-R95-ABLATION",
+      "branch": "exp/win/pipe7-r95-ablation",
+      "instrumentation": {"lo": 5888, "hi": 5891},
+      "stage_p_train": {"lo": 5892, "hi": 5899, "sealed_unread": true},
+      "stage_p_validation": {"lo": 5900, "hi": 5907, "sealed_unread": true},
+      "stage_s_holdout": {"lo": 5908, "hi": 5915, "sealed_unread": true},
+      "pipe7_promotion_h2h": {"lo": 5916, "hi": 5931, "sealed_unread": true},
+      "status": "PLAN_READY",
+      "note": "Remove exactly the R95 replenishment wrapper from frozen Pipe7; no replacement threshold or quantity rule."
+    },
     "pipe7_overflow_quote_order": {
       "card": "CARD-PIPE7-OVERFLOW-QUOTE-ORDER",
       "branch": "exp/win/pipe7-overflow-quote-order",
