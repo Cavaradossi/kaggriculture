@@ -1,5 +1,29 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，V45 离线 teacher 输入层）
+
+`CARD-V45-OFFLINE-TEACHER-INPUTS` 作为 `UNREGISTERED_POSTHOC_DIAGNOSTIC`
+收口，不能授权上线或生产变更。它回答建模方向而不是提交强度：局部学习/RL/DP 线应建成
+`公开可观测状态 -> 有限 option 集 -> pinned engine 反事实 rollout label -> 小表/规则树`
+的离线 teacher / student 管线；replay imitation 只能作行为描述，不能作价值标签。
+
+本轮将 V45 `56266203` 的本地 replay catalog 更新到 `local_raw_only` 74 局：
+局部窗口 summary 为 win rate `0.7397`，14 败，其中只有 2 场输分超过 2500。
+`loss_windows_all_losses.json` 显示 V45 败局中位输分约 501，平均输分约 1065.6；
+平均现金差到 day 23 后才转负。多场败局动作相似度很高，最高接近镜像
+`0.999`，说明很多失败更像同谱系后段分支/清算差，而不是开局或路线被完全打穿。
+
+两个固定 replay 对手的反事实负控已生成：`no_late_buys` 与
+`sell_only_late_market` 在 5 个高相似败局窗口中 `0W/0D/5L`，mean delta
+`-22909.2`；`production_extra_sell2` 同样 `0W/0D/5L`，mean delta
+`-1243.6`。结论：V45 的 terminal buy/hire 和生产期销售节奏不是显然泄漏，
+简单删 late buy 或额外 sell 都会破坏 continuation。
+
+下一张真正预注册的自研卡应是 `CARD-V45-SHORT-WINDOW-TEACHER-SEARCH`：
+选定 3-5 个高相似败局窗口，定义有限短窗口 option set，source continuation 必须是候选；
+先跑固定对手反事实 teacher labels，只有出现正 mean delta、0 failure 且无严重负尾，
+才考虑蒸馏成规则表或进入闭环评估。
+
 ## 当前研究卡状态（2026-09-16，自研 cashflow）
 
 `CARD-LATE-PRODUCTION-CASHFLOW-DIAGNOSTIC` 已收为

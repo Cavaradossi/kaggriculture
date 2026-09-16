@@ -1,5 +1,19 @@
 # Kaggriculture Experiment History
 
+## 2026-09-16 CARD-V45-OFFLINE-TEACHER-INPUTS
+
+- **Branch**: `exp/win/v45-offline-teacher`
+- **Class/status**: `DIAGNOSTIC`; completed as `UNREGISTERED_POSTHOC_DIAGNOSTIC` / `DECIDED_ACCEPT_INPUTS_REJECT_SIMPLE_VARIANTS`.
+- **Evidence**:
+  - `replay_catalog/submissions/56266203.json`
+  - `src/agent/experiments/results/v45_offline_teacher/loss_windows.json`
+  - `src/agent/experiments/results/v45_offline_teacher/loss_windows_all_losses.json`
+  - `src/agent/experiments/results/v45_offline_teacher/terminal_teacher_counterfactuals.json`
+  - `src/agent/experiments/results/v45_offline_teacher/production_teacher_counterfactuals.json`
+  - `src/agent/experiments/results/v45_offline_teacher/decision.json`
+- **Result**: The local V45 public replay catalog now covers 74 episodes under local scope, with 14 losses and only 2 losses worse than 2500 reward. High-similarity losses dominate the useful sample. Fixed-opponent counterfactuals rejected two shallow option families: removing terminal late buys/hire regressed 5/5 windows with mean delta `-22909.2`, and adding production extra sells regressed 5/5 windows with mean delta `-1243.6`.
+- **Conclusion**: Treat this as input-layer modeling evidence only. The next registered card should search complete short-window continuations, not hand-written single market-order wrappers.
+
 ## 2026-09-16 CARD-OSS-V45-REPRODUCTION
 
 - **Class/status**: `PRODUCTION_CANDIDATE`; completed as `UPLOADED_WAITING_PUBLIC`.

@@ -1,0 +1,53 @@
+{
+  "card_id": "CARD-V45-OFFLINE-TEACHER-INPUTS",
+  "status": "UNREGISTERED_POSTHOC_DIAGNOSTIC",
+  "decision": "DECIDED_ACCEPT_INPUTS_REJECT_SIMPLE_VARIANTS",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "captured_at": "2026-09-16T06:55:00+00:00",
+  "modeling_direction": {
+    "state": "publicly observable V45 replay state around repeated loss windows",
+    "options": "finite macro or continuation options evaluated in the pinned engine",
+    "label": "counterfactual rollout delta versus source V45 under the same seed and a fixed replay opponent action stream",
+    "student": "small rule table or CART/GBDT only after a teacher option has positive regret improvement",
+    "boundary": "This is not end-to-end RL and not online search. Replay imitation is not a value label."
+  },
+  "evidence": {
+    "catalog": "replay_catalog/submissions/56266203.json",
+    "loss_windows_large": "src/agent/experiments/results/v45_offline_teacher/loss_windows.json",
+    "loss_windows_all": "src/agent/experiments/results/v45_offline_teacher/loss_windows_all_losses.json",
+    "terminal_counterfactuals": "src/agent/experiments/results/v45_offline_teacher/terminal_teacher_counterfactuals.json",
+    "production_counterfactuals": "src/agent/experiments/results/v45_offline_teacher/production_teacher_counterfactuals.json"
+  },
+  "observations": [
+    "The local V45 catalog now covers 74 public episodes under local_raw_only scope; summary win_rate is 0.7397 with 14 losses and only 2 losses worse than 2500 reward.",
+    "Large V45 losses are sparse. All-loss sampling shows median loss 501 and mean loss 1065.6, with average money gap only turning negative after day 23.",
+    "Many losses are high-action-similarity games against closely related behavior: several losses have action_match_rate above 0.85 and one is effectively mirrored at 0.999.",
+    "Simple terminal deletion is a strong negative control: no_late_buys and sell_only_late_market both regress 5/5 high-similarity loss windows, mean delta -22909.2.",
+    "Simple production extra selling is also negative: production_extra_sell2 regresses 5/5 high-similarity loss windows, mean delta -1243.6."
+  ],
+  "conclusion": "The useful offline-training path is not to hand-write shallow sell or terminal-purchase wrappers. V45's terminal buy/hire actions and production-phase sale timing appear integrated into the continuation. The next registered card should generate a bounded short-window option set and search complete continuations, with source continuation always retained.",
+  "next_card": {
+    "suggested_id": "CARD-V45-SHORT-WINDOW-TEACHER-SEARCH",
+    "class": "DIAGNOSTIC",
+    "problem_ids": [
+      "VALUE-01",
+      "TAPE-01",
+      "DISTILL-01"
+    ],
+    "hypothesis": "In high-similarity V45 losses, a complete short-window continuation between day 18 and day 27 may improve fixed-opponent counterfactual reward even though single sell/delete rules regress.",
+    "required_preregistration": [
+      "choose 3-5 loss windows before outcome runs",
+      "define a finite option set with source continuation included",
+      "run fixed-opponent rollout labels first",
+      "continue to closed-loop only if at least one option has positive mean delta, zero failures, and no severe negative tail"
+    ]
+  },
+  "forbidden_actions_observed": {
+    "root_main_changed": false,
+    "actions_json_changed": false,
+    "license_changed": false,
+    "upload": false,
+    "validation_or_holdout_read": false
+  }
+}

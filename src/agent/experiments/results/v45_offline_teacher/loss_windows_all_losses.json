@@ -1,0 +1,4324 @@
+{
+  "captured_at": "2026-09-16T06:34:23.885758+00:00",
+  "catalog": "replay_catalog/submissions/56266203.json",
+  "catalog_snapshot": {},
+  "kind": "v45_loss_window_sampler",
+  "losses": [
+    {
+      "action_match_rate": 0.8291666666666667,
+      "episode_id": 109517592,
+      "first_action_divergence_day": 0,
+      "first_action_divergence_step": 1,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -4831.0,
+      "opponent": "musya lyusya team",
+      "opponent_reward": 114858.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 4,
+          "buy_animal:GOOSE": 3,
+          "buy_animal:SHEEP": 4,
+          "buy_product:FERTILIZER": 14,
+          "buy_product:WHEAT": 92,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 32,
+          "sell:FERTILIZER": 73,
+          "sell:MELON": 72,
+          "sell:MILK": 45,
+          "sell:WHEAT": 27,
+          "sell:WOOL": 22,
+          "verb:BUILD_COOP": 4,
+          "verb:BUILD_PASTURE": 8,
+          "verb:BUY_ANIMAL": 8,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 38,
+          "verb:BUY_SEED": 50,
+          "verb:CARE": 88,
+          "verb:COLLECT_FERTILIZER": 70,
+          "verb:DIG": 1,
+          "verb:DROP": 18,
+          "verb:EAST": 130,
+          "verb:FEED": 74,
+          "verb:HARVEST": 40,
+          "verb:HIRE": 55,
+          "verb:NORTH": 227,
+          "verb:PASS": 111,
+          "verb:PICKUP": 53,
+          "verb:PLACE": 39,
+          "verb:PLANT": 65,
+          "verb:SELL": 60,
+          "verb:SOUTH": 91,
+          "verb:WATER": 228,
+          "verb:WEST": 171
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 10,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17048,
+          "sell:EGG": 8018,
+          "sell:FERTILIZER": 10045,
+          "sell:MELON": 6000,
+          "sell:MILK": 8043,
+          "sell:STRAWBERRY": 6062,
+          "sell:TOMATO": 6000,
+          "sell:WHEAT": 17091,
+          "sell:WOOL": 6045,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 3,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 36,
+          "verb:COLLECT_FERTILIZER": 28,
+          "verb:DIG": 13,
+          "verb:DROP": 17,
+          "verb:EAST": 99,
+          "verb:FEED": 21,
+          "verb:FERTILIZE": 6,
+          "verb:HARVEST": 94,
+          "verb:HIRE": 33,
+          "verb:NORTH": 110,
+          "verb:PASS": 55,
+          "verb:PICKUP": 14,
+          "verb:PLACE": 14,
+          "verb:PLANT": 10,
+          "verb:SELL": 146,
+          "verb:SOUTH": 79,
+          "verb:WATER": 118,
+          "verb:WEST": 110
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 12,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 5,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DIG": 1,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 156,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 29,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_product:FERTILIZER": 67,
+          "buy_seed:CARROT": 29,
+          "buy_seed:WHEAT": 106,
+          "sell:EGG": 72,
+          "sell:FERTILIZER": 215,
+          "sell:MILK": 189,
+          "sell:STRAWBERRY": 263,
+          "sell:WHEAT": 226,
+          "sell:WOOL": 137,
+          "verb:BUY_PRODUCT": 18,
+          "verb:BUY_SEED": 107,
+          "verb:CARE": 257,
+          "verb:COLLECT_FERTILIZER": 257,
+          "verb:DIG": 24,
+          "verb:DROP": 15,
+          "verb:EAST": 333,
+          "verb:FEED": 214,
+          "verb:FERTILIZE": 110,
+          "verb:HARVEST": 332,
+          "verb:HIRE": 158,
+          "verb:NORTH": 504,
+          "verb:PASS": 144,
+          "verb:PICKUP": 126,
+          "verb:PLACE": 31,
+          "verb:PLANT": 134,
+          "verb:SELL": 226,
+          "verb:SOUTH": 288,
+          "verb:WATER": 672,
+          "verb:WEST": 510
+        }
+      },
+      "raw_path": "episode-109517592-replay.json",
+      "reward": 110027.0,
+      "seat": 0,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 7,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 9,
+          "money": 17671.0,
+          "money_gap": -468.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "opponent_hands": 9,
+          "opponent_money": 18139.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 27
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 7,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "hands": 11,
+          "money": 46683.0,
+          "money_gap": -2025.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "opponent_hands": 11,
+          "opponent_money": 48708.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "EGG": 5,
+            "FERTILIZER": 2,
+            "WHEAT": 16
+          },
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 7,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "hands": 12,
+          "money": 75988.0,
+          "money_gap": -4104.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "opponent_hands": 12,
+          "opponent_money": 80092.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 24
+          },
+          "weeds": 0
+        },
+        "27": {
+          "animals": {
+            "COW": 7,
+            "SHEEP": 6
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "hands": 11,
+          "money": 94591.0,
+          "money_gap": -3969.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "opponent_crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "opponent_hands": 11,
+          "opponent_money": 98560.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 26
+          },
+          "weeds": 0
+        },
+        "29": {
+          "animals": {
+            "COW": 7,
+            "SHEEP": 6
+          },
+          "crops": {},
+          "hands": 11,
+          "money": 110027.0,
+          "money_gap": -4831.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "opponent_crops": {},
+          "opponent_hands": 11,
+          "opponent_money": 114858.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 0
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.4375,
+      "episode_id": 109551681,
+      "first_action_divergence_day": 0,
+      "first_action_divergence_step": 1,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11,
+        "4": 18
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -2674.0,
+      "opponent": "Kaggriculture Agent",
+      "opponent_reward": 118617.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 4,
+          "buy_animal:GOOSE": 3,
+          "buy_animal:SHEEP": 4,
+          "buy_product:FERTILIZER": 14,
+          "buy_product:WHEAT": 97,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 32,
+          "sell:FERTILIZER": 73,
+          "sell:MELON": 72,
+          "sell:MILK": 45,
+          "sell:WHEAT": 27,
+          "sell:WOOL": 20,
+          "verb:BUILD_COOP": 4,
+          "verb:BUILD_PASTURE": 8,
+          "verb:BUY_ANIMAL": 8,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 40,
+          "verb:BUY_SEED": 50,
+          "verb:CARE": 88,
+          "verb:COLLECT_FERTILIZER": 70,
+          "verb:DROP": 18,
+          "verb:EAST": 130,
+          "verb:FEED": 74,
+          "verb:HARVEST": 40,
+          "verb:HIRE": 55,
+          "verb:NORTH": 227,
+          "verb:PASS": 111,
+          "verb:PICKUP": 53,
+          "verb:PLACE": 39,
+          "verb:PLANT": 65,
+          "verb:SELL": 59,
+          "verb:SOUTH": 91,
+          "verb:WATER": 229,
+          "verb:WEST": 171
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 14,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17048,
+          "sell:EGG": 8018,
+          "sell:FERTILIZER": 10045,
+          "sell:MELON": 6000,
+          "sell:MILK": 8043,
+          "sell:STRAWBERRY": 6064,
+          "sell:TOMATO": 6058,
+          "sell:WHEAT": 17102,
+          "sell:WOOL": 6043,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 3,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 36,
+          "verb:COLLECT_FERTILIZER": 23,
+          "verb:DIG": 13,
+          "verb:DROP": 14,
+          "verb:EAST": 120,
+          "verb:FEED": 21,
+          "verb:FERTILIZE": 10,
+          "verb:HARVEST": 124,
+          "verb:HIRE": 39,
+          "verb:NORTH": 109,
+          "verb:PASS": 88,
+          "verb:PICKUP": 16,
+          "verb:PLACE": 21,
+          "verb:PLANT": 10,
+          "verb:SELL": 152,
+          "verb:SOUTH": 83,
+          "verb:WATER": 138,
+          "verb:WEST": 129
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 12,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 156,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 29,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_product:FERTILIZER": 72,
+          "buy_product:WHEAT": 1,
+          "buy_seed:CARROT": 29,
+          "buy_seed:TOMATO": 10,
+          "buy_seed:WHEAT": 106,
+          "sell:EGG": 69,
+          "sell:FERTILIZER": 215,
+          "sell:MILK": 189,
+          "sell:STRAWBERRY": 264,
+          "sell:TOMATO": 12,
+          "sell:WHEAT": 219,
+          "sell:WOOL": 137,
+          "verb:BUY_LAND": 1,
+          "verb:BUY_PRODUCT": 20,
+          "verb:BUY_SEED": 108,
+          "verb:CARE": 257,
+          "verb:COLLECT_FERTILIZER": 257,
+          "verb:DIG": 24,
+          "verb:DROP": 15,
+          "verb:EAST": 392,
+          "verb:FEED": 202,
+          "verb:FERTILIZE": 115,
+          "verb:HARVEST": 342,
+          "verb:HIRE": 171,
+          "verb:NORTH": 499,
+          "verb:PASS": 218,
+          "verb:PICKUP": 127,
+          "verb:PLACE": 33,
+          "verb:PLANT": 144,
+          "verb:SELL": 230,
+          "verb:SOUTH": 303,
+          "verb:WATER": 762,
+          "verb:WEST": 531
+        }
+      },
+      "raw_path": "episode-109551681-replay.json",
+      "reward": 115943.0,
+      "seat": 1,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 9,
+          "money": 18780.0,
+          "money_gap": 2529.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 5
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "opponent_hands": 9,
+          "opponent_money": 16251.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 25
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "TOMATO": 10,
+            "WHEAT": 25
+          },
+          "hands": 13,
+          "money": 40275.0,
+          "money_gap": 1615.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 5
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "TOMATO": 10,
+            "WHEAT": 25
+          },
+          "opponent_hands": 13,
+          "opponent_money": 38660.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 0,
+          "quadrants": 4,
+          "shed": {
+            "EGG": 5,
+            "FERTILIZER": 3,
+            "WHEAT": 13
+          },
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "TOMATO": 10,
+            "WHEAT": 38
+          },
+          "hands": 12,
+          "money": 69113.0,
+          "money_gap": 1350.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 5
+          },
+          "opponent_crops": {
+            "CARROT": 5,
+            "STRAWBERRY": 20,
+            "TOMATO": 10,
+            "WHEAT": 33
+          },
+          "opponent_hands": 12,
+          "opponent_money": 67763.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 0,
+          "quadrants": 4,
+          "shed": {
+            "WHEAT": 21
+          },
+          "weeds": 1
+        },
+        "27": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "TOMATO": 10,
+            "WHEAT": 18
+          },
+          "hands": 13,
+          "money": 92361.0,
+          "money_gap": -2841.0,
+          "opponent_animals": {
+            "COW": 8,
+            "UNKNOWN": 5
+          },
+          "opponent_crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "TOMATO": 10,
+            "WHEAT": 18
+          },
+          "opponent_hands": 13,
+          "opponent_money": 95202.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 0,
+          "quadrants": 4,
+          "shed": {
+            "WHEAT": 20
+          },
+          "weeds": 1
+        },
+        "29": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "TOMATO": 10
+          },
+          "hands": 13,
+          "money": 115943.0,
+          "money_gap": -2674.0,
+          "opponent_animals": {
+            "COW": 8,
+            "UNKNOWN": 5
+          },
+          "opponent_crops": {
+            "TOMATO": 10
+          },
+          "opponent_hands": 10,
+          "opponent_money": 118617.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 1,
+          "quadrants": 4,
+          "shed": {},
+          "weeds": 1
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.6333333333333333,
+      "episode_id": 109545066,
+      "first_action_divergence_day": 0,
+      "first_action_divergence_step": 1,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -2416.0,
+      "opponent": "TheEvilpiggie",
+      "opponent_reward": 85492.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 2,
+          "buy_animal:SHEEP": 9,
+          "buy_product:FERTILIZER": 4,
+          "buy_product:WHEAT": 69,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 36,
+          "sell:FERTILIZER": 60,
+          "sell:MELON": 72,
+          "sell:MILK": 30,
+          "sell:WHEAT": 15,
+          "sell:WOOL": 20,
+          "verb:BUILD_COOP": 1,
+          "verb:BUILD_PASTURE": 11,
+          "verb:BUY_ANIMAL": 9,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 28,
+          "verb:BUY_SEED": 50,
+          "verb:CARE": 83,
+          "verb:COLLECT_FERTILIZER": 73,
+          "verb:DROP": 5,
+          "verb:EAST": 172,
+          "verb:FEED": 74,
+          "verb:HARVEST": 41,
+          "verb:HIRE": 59,
+          "verb:NORTH": 229,
+          "verb:PASS": 161,
+          "verb:PICKUP": 44,
+          "verb:PLACE": 44,
+          "verb:PLANT": 65,
+          "verb:SELL": 48,
+          "verb:SOUTH": 87,
+          "verb:WATER": 229,
+          "verb:WEST": 181
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 21,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17049,
+          "sell:EGG": 8018,
+          "sell:FERTILIZER": 10045,
+          "sell:MELON": 6000,
+          "sell:MILK": 8040,
+          "sell:STRAWBERRY": 6065,
+          "sell:TOMATO": 6000,
+          "sell:WHEAT": 17107,
+          "sell:WOOL": 6159,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 4,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 37,
+          "verb:COLLECT_FERTILIZER": 29,
+          "verb:DIG": 13,
+          "verb:DROP": 17,
+          "verb:EAST": 105,
+          "verb:FEED": 20,
+          "verb:FERTILIZE": 17,
+          "verb:HARVEST": 95,
+          "verb:HIRE": 35,
+          "verb:NORTH": 116,
+          "verb:PASS": 63,
+          "verb:PICKUP": 16,
+          "verb:PLACE": 14,
+          "verb:PLANT": 10,
+          "verb:SELL": 147,
+          "verb:SOUTH": 84,
+          "verb:WATER": 113,
+          "verb:WEST": 118
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 11,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 157,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 28,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_product:FERTILIZER": 54,
+          "buy_product:WHEAT": 16,
+          "buy_seed:CARROT": 29,
+          "buy_seed:WHEAT": 106,
+          "sell:CARROT": 1000,
+          "sell:EGG": 1052,
+          "sell:FERTILIZER": 8226,
+          "sell:MELON": 1000,
+          "sell:MILK": 1254,
+          "sell:STRAWBERRY": 7237,
+          "sell:TOMATO": 1000,
+          "sell:WHEAT": 7169,
+          "sell:WOOL": 5433,
+          "verb:BUY_PRODUCT": 16,
+          "verb:BUY_SEED": 107,
+          "verb:CARE": 253,
+          "verb:COLLECT_FERTILIZER": 259,
+          "verb:DIG": 22,
+          "verb:DROP": 9,
+          "verb:EAST": 360,
+          "verb:FEED": 205,
+          "verb:FERTILIZE": 87,
+          "verb:HARVEST": 329,
+          "verb:HIRE": 168,
+          "verb:NORTH": 545,
+          "verb:PASS": 260,
+          "verb:PICKUP": 83,
+          "verb:PLACE": 36,
+          "verb:PLANT": 134,
+          "verb:SELL": 262,
+          "verb:SOUTH": 372,
+          "verb:WATER": 679,
+          "verb:WEST": 543
+        }
+      },
+      "raw_path": "episode-109545066-replay.json",
+      "reward": 83076.0,
+      "seat": 1,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 9,
+          "money": 16253.0,
+          "money_gap": -1360.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "opponent_hands": 9,
+          "opponent_money": 17613.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "FERTILIZER": 2,
+            "MILK": 6,
+            "WHEAT": 24
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "hands": 12,
+          "money": 52768.0,
+          "money_gap": -377.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "opponent_hands": 12,
+          "opponent_money": 53145.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "hands": 12,
+          "money": 69364.0,
+          "money_gap": -2040.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "opponent_hands": 12,
+          "opponent_money": 71404.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 13
+          },
+          "weeds": 0
+        },
+        "27": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "hands": 12,
+          "money": 72236.0,
+          "money_gap": -2375.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "opponent_hands": 12,
+          "opponent_money": 74611.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 39
+          },
+          "weeds": 0
+        },
+        "29": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "crops": {},
+          "hands": 11,
+          "money": 83076.0,
+          "money_gap": -2416.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {},
+          "opponent_hands": 11,
+          "opponent_money": 85492.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 0
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.25972222222222224,
+      "episode_id": 109534638,
+      "first_action_divergence_day": 0,
+      "first_action_divergence_step": 1,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -2084.0,
+      "opponent": "yuto083",
+      "opponent_reward": 71699.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 4,
+          "buy_animal:GOOSE": 3,
+          "buy_animal:SHEEP": 4,
+          "buy_product:FERTILIZER": 14,
+          "buy_product:WHEAT": 97,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 32,
+          "sell:FERTILIZER": 73,
+          "sell:MELON": 72,
+          "sell:MILK": 45,
+          "sell:WHEAT": 27,
+          "sell:WOOL": 22,
+          "verb:BUILD_COOP": 4,
+          "verb:BUILD_PASTURE": 8,
+          "verb:BUY_ANIMAL": 8,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 38,
+          "verb:BUY_SEED": 50,
+          "verb:CARE": 88,
+          "verb:COLLECT_FERTILIZER": 70,
+          "verb:DIG": 1,
+          "verb:DROP": 18,
+          "verb:EAST": 130,
+          "verb:FEED": 74,
+          "verb:HARVEST": 40,
+          "verb:HIRE": 55,
+          "verb:NORTH": 227,
+          "verb:PASS": 111,
+          "verb:PICKUP": 53,
+          "verb:PLACE": 39,
+          "verb:PLANT": 65,
+          "verb:SELL": 60,
+          "verb:SOUTH": 91,
+          "verb:WATER": 228,
+          "verb:WEST": 171
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 10,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17048,
+          "sell:EGG": 8018,
+          "sell:FERTILIZER": 10045,
+          "sell:MELON": 6000,
+          "sell:MILK": 8043,
+          "sell:STRAWBERRY": 6058,
+          "sell:TOMATO": 6000,
+          "sell:WHEAT": 17092,
+          "sell:WOOL": 6045,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 3,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 36,
+          "verb:COLLECT_FERTILIZER": 28,
+          "verb:DIG": 13,
+          "verb:DROP": 17,
+          "verb:EAST": 99,
+          "verb:FEED": 21,
+          "verb:FERTILIZE": 6,
+          "verb:HARVEST": 94,
+          "verb:HIRE": 33,
+          "verb:NORTH": 110,
+          "verb:PASS": 55,
+          "verb:PICKUP": 14,
+          "verb:PLACE": 14,
+          "verb:PLANT": 10,
+          "verb:SELL": 145,
+          "verb:SOUTH": 79,
+          "verb:WATER": 118,
+          "verb:WEST": 110
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 11,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 157,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 28,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_product:FERTILIZER": 67,
+          "buy_product:WHEAT": 1,
+          "buy_seed:CARROT": 29,
+          "buy_seed:WHEAT": 106,
+          "sell:EGG": 74,
+          "sell:FERTILIZER": 215,
+          "sell:MILK": 189,
+          "sell:STRAWBERRY": 264,
+          "sell:WHEAT": 242,
+          "sell:WOOL": 137,
+          "verb:BUY_PRODUCT": 19,
+          "verb:BUY_SEED": 107,
+          "verb:CARE": 257,
+          "verb:COLLECT_FERTILIZER": 257,
+          "verb:DIG": 24,
+          "verb:DROP": 15,
+          "verb:EAST": 333,
+          "verb:FEED": 188,
+          "verb:FERTILIZE": 110,
+          "verb:HARVEST": 332,
+          "verb:HIRE": 158,
+          "verb:NORTH": 504,
+          "verb:PASS": 170,
+          "verb:PICKUP": 126,
+          "verb:PLACE": 31,
+          "verb:PLANT": 134,
+          "verb:SELL": 225,
+          "verb:SOUTH": 288,
+          "verb:WATER": 672,
+          "verb:WEST": 510
+        }
+      },
+      "raw_path": "episode-109534638-replay.json",
+      "reward": 69615.0,
+      "seat": 1,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 9,
+          "money": 17625.0,
+          "money_gap": -2048.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "opponent_hands": 9,
+          "opponent_money": 19673.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 25
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "hands": 11,
+          "money": 39001.0,
+          "money_gap": -2050.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "opponent_hands": 11,
+          "opponent_money": 41051.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "EGG": 5,
+            "FERTILIZER": 3,
+            "WHEAT": 17
+          },
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "hands": 12,
+          "money": 49737.0,
+          "money_gap": -1731.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "opponent_hands": 12,
+          "opponent_money": 51468.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 24
+          },
+          "weeds": 0
+        },
+        "27": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "hands": 11,
+          "money": 58174.0,
+          "money_gap": -1886.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "opponent_hands": 11,
+          "opponent_money": 60060.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 20
+          },
+          "weeds": 0
+        },
+        "29": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {},
+          "hands": 11,
+          "money": 69615.0,
+          "money_gap": -2084.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {},
+          "opponent_hands": 11,
+          "opponent_money": 71699.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 0
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.7805555555555556,
+      "episode_id": 109529242,
+      "first_action_divergence_day": 0,
+      "first_action_divergence_step": 1,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11,
+        "4": 12
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -776.0,
+      "opponent": "Harshini Reddy",
+      "opponent_reward": 102509.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:SHEEP": 12,
+          "buy_product:FERTILIZER": 12,
+          "buy_product:WHEAT": 114,
+          "buy_seed:CARROT": 1,
+          "buy_seed:MELON": 1,
+          "buy_seed:STRAWBERRY": 44,
+          "buy_seed:WHEAT": 27,
+          "sell:FERTILIZER": 66,
+          "sell:MELON": 72,
+          "sell:MILK": 30,
+          "sell:WHEAT": 27,
+          "sell:WOOL": 20,
+          "verb:BUILD_COOP": 1,
+          "verb:BUILD_PASTURE": 11,
+          "verb:BUY_ANIMAL": 8,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 40,
+          "verb:BUY_SEED": 29,
+          "verb:CARE": 87,
+          "verb:COLLECT_FERTILIZER": 70,
+          "verb:DROP": 2,
+          "verb:EAST": 188,
+          "verb:FEED": 77,
+          "verb:HARVEST": 41,
+          "verb:HIRE": 61,
+          "verb:NORTH": 235,
+          "verb:PASS": 134,
+          "verb:PICKUP": 45,
+          "verb:PLACE": 46,
+          "verb:PLANT": 65,
+          "verb:SELL": 49,
+          "verb:SOUTH": 88,
+          "verb:WATER": 239,
+          "verb:WEST": 216
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 11,
+          "buy_product:WHEAT": 18,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17048,
+          "sell:EGG": 8018,
+          "sell:FERTILIZER": 10056,
+          "sell:MELON": 6000,
+          "sell:MILK": 8040,
+          "sell:STRAWBERRY": 6030,
+          "sell:TOMATO": 6000,
+          "sell:WHEAT": 17067,
+          "sell:WOOL": 6081,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 6,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 56,
+          "verb:COLLECT_FERTILIZER": 40,
+          "verb:DIG": 13,
+          "verb:DROP": 14,
+          "verb:EAST": 110,
+          "verb:FEED": 39,
+          "verb:FERTILIZE": 7,
+          "verb:HARVEST": 101,
+          "verb:HIRE": 39,
+          "verb:NORTH": 111,
+          "verb:PASS": 93,
+          "verb:PICKUP": 20,
+          "verb:PLACE": 22,
+          "verb:PLANT": 10,
+          "verb:SELL": 148,
+          "verb:SOUTH": 84,
+          "verb:WATER": 113,
+          "verb:WEST": 118
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 12,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 156,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 29,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_animal:SHEEP": 6,
+          "buy_product:WHEAT": 99,
+          "buy_seed:CARROT": 21,
+          "buy_seed:WHEAT": 117,
+          "sell:FERTILIZER": 335,
+          "sell:MILK": 155,
+          "sell:STRAWBERRY": 233,
+          "sell:WHEAT": 277,
+          "sell:WOOL": 391,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 1,
+          "verb:BUY_LAND": 1,
+          "verb:BUY_PRODUCT": 19,
+          "verb:BUY_SEED": 17,
+          "verb:CARE": 343,
+          "verb:COLLECT_FERTILIZER": 352,
+          "verb:DIG": 22,
+          "verb:DROP": 13,
+          "verb:EAST": 427,
+          "verb:FEED": 324,
+          "verb:FERTILIZE": 61,
+          "verb:HARVEST": 341,
+          "verb:HIRE": 193,
+          "verb:NORTH": 553,
+          "verb:PASS": 266,
+          "verb:PICKUP": 112,
+          "verb:PLACE": 79,
+          "verb:PLANT": 134,
+          "verb:SELL": 238,
+          "verb:SOUTH": 404,
+          "verb:WATER": 685,
+          "verb:WEST": 602
+        }
+      },
+      "raw_path": "episode-109529242-replay.json",
+      "reward": 101733.0,
+      "seat": 1,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 4,
+            "SHEEP": 18,
+            "UNKNOWN": 1
+          },
+          "crops": {
+            "STRAWBERRY": 32,
+            "WHEAT": 20
+          },
+          "hands": 11,
+          "money": 9229.0,
+          "money_gap": 1025.0,
+          "opponent_animals": {
+            "COW": 4,
+            "SHEEP": 18,
+            "UNKNOWN": 1
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 32,
+            "WHEAT": 20
+          },
+          "opponent_hands": 11,
+          "opponent_money": 8204.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 0,
+          "quadrants": 4,
+          "shed": {
+            "WHEAT": 39
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 4,
+            "SHEEP": 18,
+            "UNKNOWN": 1
+          },
+          "crops": {
+            "STRAWBERRY": 32,
+            "WHEAT": 25
+          },
+          "hands": 14,
+          "money": 51184.0,
+          "money_gap": 1314.0,
+          "opponent_animals": {
+            "COW": 4,
+            "SHEEP": 18,
+            "UNKNOWN": 1
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 32,
+            "WHEAT": 25
+          },
+          "opponent_hands": 14,
+          "opponent_money": 49870.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 0,
+          "quadrants": 4,
+          "shed": {},
+          "weeds": 1
+        },
+        "23": {
+          "animals": {
+            "COW": 4,
+            "SHEEP": 18,
+            "UNKNOWN": 1
+          },
+          "crops": {
+            "STRAWBERRY": 19,
+            "WHEAT": 38
+          },
+          "hands": 13,
+          "money": 76379.0,
+          "money_gap": 1180.0,
+          "opponent_animals": {
+            "COW": 4,
+            "SHEEP": 18,
+            "UNKNOWN": 1
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 19,
+            "WHEAT": 38
+          },
+          "opponent_hands": 13,
+          "opponent_money": 75199.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 1,
+          "quadrants": 4,
+          "shed": {
+            "STRAWBERRY": 10
+          },
+          "weeds": 3
+        },
+        "27": {
+          "animals": {
+            "COW": 4,
+            "SHEEP": 18,
+            "UNKNOWN": 1
+          },
+          "crops": {
+            "CARROT": 23,
+            "STRAWBERRY": 4,
+            "WHEAT": 17
+          },
+          "hands": 13,
+          "money": 88593.0,
+          "money_gap": -696.0,
+          "opponent_animals": {
+            "COW": 4,
+            "SHEEP": 18,
+            "UNKNOWN": 1
+          },
+          "opponent_crops": {
+            "CARROT": 23,
+            "STRAWBERRY": 4,
+            "WHEAT": 17
+          },
+          "opponent_hands": 12,
+          "opponent_money": 89289.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 1,
+          "quadrants": 4,
+          "shed": {
+            "WHEAT": 12,
+            "WOOL": 3
+          },
+          "weeds": 3
+        },
+        "29": {
+          "animals": {
+            "COW": 4,
+            "SHEEP": 18,
+            "UNKNOWN": 1
+          },
+          "crops": {},
+          "hands": 13,
+          "money": 101733.0,
+          "money_gap": -776.0,
+          "opponent_animals": {
+            "COW": 4,
+            "SHEEP": 18,
+            "UNKNOWN": 1
+          },
+          "opponent_crops": {},
+          "opponent_hands": 11,
+          "opponent_money": 102509.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 1,
+          "quadrants": 4,
+          "shed": {},
+          "weeds": 3
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.6361111111111111,
+      "episode_id": 109520920,
+      "first_action_divergence_day": 0,
+      "first_action_divergence_step": 1,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11,
+        "4": 12
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -563.0,
+      "opponent": "dpquoc",
+      "opponent_reward": 100131.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 2,
+          "buy_animal:GOOSE": 5,
+          "buy_animal:SHEEP": 4,
+          "buy_product:FERTILIZER": 12,
+          "buy_product:WHEAT": 97,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 32,
+          "sell:EGG": 4,
+          "sell:FERTILIZER": 68,
+          "sell:MELON": 72,
+          "sell:MILK": 36,
+          "sell:WHEAT": 27,
+          "sell:WOOL": 20,
+          "verb:BUILD_COOP": 6,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 8,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 36,
+          "verb:BUY_SEED": 52,
+          "verb:CARE": 89,
+          "verb:COLLECT_FERTILIZER": 70,
+          "verb:DROP": 18,
+          "verb:EAST": 133,
+          "verb:FEED": 74,
+          "verb:HARVEST": 42,
+          "verb:HIRE": 55,
+          "verb:NORTH": 227,
+          "verb:PASS": 106,
+          "verb:PICKUP": 53,
+          "verb:PLACE": 37,
+          "verb:PLANT": 65,
+          "verb:SELL": 55,
+          "verb:SOUTH": 91,
+          "verb:WATER": 229,
+          "verb:WEST": 172
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 4,
+          "buy_product:WHEAT": 18,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17048,
+          "sell:EGG": 8029,
+          "sell:FERTILIZER": 10060,
+          "sell:MELON": 6000,
+          "sell:MILK": 8035,
+          "sell:STRAWBERRY": 6060,
+          "sell:TOMATO": 6000,
+          "sell:WHEAT": 17098,
+          "sell:WOOL": 6072,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 5,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 54,
+          "verb:COLLECT_FERTILIZER": 41,
+          "verb:DIG": 13,
+          "verb:DROP": 15,
+          "verb:EAST": 106,
+          "verb:FEED": 40,
+          "verb:HARVEST": 100,
+          "verb:HIRE": 38,
+          "verb:NORTH": 107,
+          "verb:PASS": 88,
+          "verb:PICKUP": 19,
+          "verb:PLACE": 23,
+          "verb:PLANT": 10,
+          "verb:SELL": 159,
+          "verb:SOUTH": 83,
+          "verb:WATER": 118,
+          "verb:WEST": 116
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 12,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 156,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 29,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_animal:SHEEP": 6,
+          "buy_product:FERTILIZER": 53,
+          "buy_product:WHEAT": 489,
+          "buy_seed:CARROT": 29,
+          "buy_seed:WHEAT": 106,
+          "sell:EGG": 127,
+          "sell:FERTILIZER": 294,
+          "sell:MILK": 245,
+          "sell:STRAWBERRY": 265,
+          "sell:WHEAT": 599,
+          "sell:WOOL": 272,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 1,
+          "verb:BUY_LAND": 1,
+          "verb:BUY_PRODUCT": 29,
+          "verb:BUY_SEED": 107,
+          "verb:CARE": 358,
+          "verb:COLLECT_FERTILIZER": 335,
+          "verb:DIG": 23,
+          "verb:DROP": 15,
+          "verb:EAST": 405,
+          "verb:FEED": 297,
+          "verb:FERTILIZE": 102,
+          "verb:HARVEST": 355,
+          "verb:HIRE": 188,
+          "verb:NORTH": 524,
+          "verb:PASS": 224,
+          "verb:PICKUP": 158,
+          "verb:PLACE": 69,
+          "verb:PLANT": 134,
+          "verb:SELL": 288,
+          "verb:SOUTH": 324,
+          "verb:WATER": 682,
+          "verb:WEST": 561
+        }
+      },
+      "raw_path": "episode-109520920-replay.json",
+      "reward": 99568.0,
+      "seat": 0,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 11,
+          "money": 9143.0,
+          "money_gap": 912.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 23
+          },
+          "opponent_hands": 11,
+          "opponent_money": 8231.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 0,
+          "quadrants": 4,
+          "shed": {
+            "WHEAT": 25
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "hands": 13,
+          "money": 44207.0,
+          "money_gap": 2234.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "opponent_hands": 13,
+          "opponent_money": 41973.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 0,
+          "quadrants": 4,
+          "shed": {
+            "FERTILIZER": 3,
+            "WHEAT": 8
+          },
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "hands": 13,
+          "money": 69725.0,
+          "money_gap": 431.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "opponent_hands": 13,
+          "opponent_money": 69294.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 0,
+          "quadrants": 4,
+          "shed": {
+            "WHEAT": 19
+          },
+          "weeds": 0
+        },
+        "27": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "hands": 12,
+          "money": 87483.0,
+          "money_gap": -207.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "opponent_crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "opponent_hands": 12,
+          "opponent_money": 87690.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 0,
+          "quadrants": 4,
+          "shed": {
+            "EGG": 4,
+            "WHEAT": 15
+          },
+          "weeds": 2
+        },
+        "29": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "crops": {},
+          "hands": 13,
+          "money": 99568.0,
+          "money_gap": -563.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 12
+          },
+          "opponent_crops": {},
+          "opponent_hands": 13,
+          "opponent_money": 100131.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 1,
+          "quadrants": 4,
+          "shed": {},
+          "weeds": 2
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.8763888888888889,
+      "episode_id": 109516485,
+      "first_action_divergence_day": 0,
+      "first_action_divergence_step": 1,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11
+      },
+      "loss_tags": [
+        "low_production_sell_count"
+      ],
+      "margin": -507.0,
+      "opponent": "ujimaa",
+      "opponent_reward": 109546.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 4,
+          "buy_animal:GOOSE": 5,
+          "buy_animal:SHEEP": 2,
+          "buy_product:FERTILIZER": 14,
+          "buy_product:WHEAT": 96,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 32,
+          "sell:FERTILIZER": 71,
+          "sell:MELON": 72,
+          "sell:MILK": 30,
+          "sell:WHEAT": 27,
+          "sell:WOOL": 20,
+          "verb:BUILD_COOP": 6,
+          "verb:BUILD_PASTURE": 7,
+          "verb:BUY_ANIMAL": 8,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 38,
+          "verb:BUY_SEED": 52,
+          "verb:CARE": 87,
+          "verb:COLLECT_FERTILIZER": 73,
+          "verb:DIG": 1,
+          "verb:DROP": 19,
+          "verb:EAST": 136,
+          "verb:FEED": 73,
+          "verb:HARVEST": 43,
+          "verb:HIRE": 56,
+          "verb:NORTH": 232,
+          "verb:PASS": 105,
+          "verb:PICKUP": 53,
+          "verb:PLACE": 38,
+          "verb:PLANT": 65,
+          "verb:SELL": 55,
+          "verb:SOUTH": 95,
+          "verb:WATER": 231,
+          "verb:WEST": 176
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 4,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17048,
+          "sell:EGG": 8022,
+          "sell:FERTILIZER": 10045,
+          "sell:MELON": 6000,
+          "sell:MILK": 8041,
+          "sell:STRAWBERRY": 6047,
+          "sell:TOMATO": 6000,
+          "sell:WHEAT": 17095,
+          "sell:WOOL": 6045,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 2,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 36,
+          "verb:COLLECT_FERTILIZER": 28,
+          "verb:DIG": 13,
+          "verb:DROP": 17,
+          "verb:EAST": 94,
+          "verb:FEED": 23,
+          "verb:HARVEST": 94,
+          "verb:HIRE": 32,
+          "verb:NORTH": 105,
+          "verb:PASS": 52,
+          "verb:PICKUP": 13,
+          "verb:PLACE": 14,
+          "verb:PLANT": 10,
+          "verb:SELL": 149,
+          "verb:SOUTH": 78,
+          "verb:WATER": 118,
+          "verb:WEST": 108
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 12,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 156,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 29,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_product:FERTILIZER": 90,
+          "buy_product:WHEAT": 8,
+          "buy_seed:CARROT": 29,
+          "buy_seed:WHEAT": 106,
+          "sell:EGG": 124,
+          "sell:FERTILIZER": 206,
+          "sell:MILK": 161,
+          "sell:STRAWBERRY": 228,
+          "sell:WHEAT": 244,
+          "sell:WOOL": 76,
+          "verb:BUY_PRODUCT": 22,
+          "verb:BUY_SEED": 107,
+          "verb:CARE": 255,
+          "verb:COLLECT_FERTILIZER": 263,
+          "verb:DIG": 23,
+          "verb:DROP": 15,
+          "verb:EAST": 336,
+          "verb:FEED": 197,
+          "verb:FERTILIZE": 123,
+          "verb:HARVEST": 354,
+          "verb:HIRE": 164,
+          "verb:NORTH": 543,
+          "verb:PASS": 135,
+          "verb:PICKUP": 132,
+          "verb:PLACE": 34,
+          "verb:PLANT": 134,
+          "verb:SELL": 151,
+          "verb:SOUTH": 328,
+          "verb:WATER": 682,
+          "verb:WEST": 525
+        }
+      },
+      "raw_path": "episode-109516485-replay.json",
+      "reward": 109039.0,
+      "seat": 1,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 4
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 9,
+          "money": 16215.0,
+          "money_gap": 2338.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 4
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "opponent_hands": 9,
+          "opponent_money": 13877.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 25
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 4
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "hands": 11,
+          "money": 42256.0,
+          "money_gap": 1016.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 4
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "opponent_hands": 11,
+          "opponent_money": 41240.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 18
+          },
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 4
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "hands": 12,
+          "money": 73795.0,
+          "money_gap": -61.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 4
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "opponent_hands": 11,
+          "opponent_money": 73856.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 10
+          },
+          "weeds": 0
+        },
+        "27": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 4
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "hands": 10,
+          "money": 92851.0,
+          "money_gap": -265.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 4
+          },
+          "opponent_crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "opponent_hands": 10,
+          "opponent_money": 93116.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "EGG": 4,
+            "WHEAT": 24
+          },
+          "weeds": 0
+        },
+        "29": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 4
+          },
+          "crops": {},
+          "hands": 11,
+          "money": 109039.0,
+          "money_gap": -507.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 4
+          },
+          "opponent_crops": {},
+          "opponent_hands": 11,
+          "opponent_money": 109546.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 1
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.8555555555555555,
+      "episode_id": 109541973,
+      "first_action_divergence_day": 11,
+      "first_action_divergence_step": 266,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -495.0,
+      "opponent": "goosehaaan",
+      "opponent_reward": 107062.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 4,
+          "buy_animal:GOOSE": 3,
+          "buy_animal:SHEEP": 4,
+          "buy_product:FERTILIZER": 14,
+          "buy_product:WHEAT": 97,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 32,
+          "sell:FERTILIZER": 73,
+          "sell:MELON": 72,
+          "sell:MILK": 45,
+          "sell:WHEAT": 27,
+          "sell:WOOL": 22,
+          "verb:BUILD_COOP": 4,
+          "verb:BUILD_PASTURE": 8,
+          "verb:BUY_ANIMAL": 8,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 38,
+          "verb:BUY_SEED": 50,
+          "verb:CARE": 88,
+          "verb:COLLECT_FERTILIZER": 70,
+          "verb:DIG": 1,
+          "verb:DROP": 18,
+          "verb:EAST": 130,
+          "verb:FEED": 74,
+          "verb:HARVEST": 40,
+          "verb:HIRE": 55,
+          "verb:NORTH": 227,
+          "verb:PASS": 111,
+          "verb:PICKUP": 53,
+          "verb:PLACE": 39,
+          "verb:PLANT": 65,
+          "verb:SELL": 60,
+          "verb:SOUTH": 91,
+          "verb:WATER": 228,
+          "verb:WEST": 171
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 16,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17049,
+          "sell:EGG": 8018,
+          "sell:FERTILIZER": 10045,
+          "sell:MELON": 6000,
+          "sell:MILK": 8039,
+          "sell:STRAWBERRY": 6064,
+          "sell:TOMATO": 6000,
+          "sell:WHEAT": 17100,
+          "sell:WOOL": 6048,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 4,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 36,
+          "verb:COLLECT_FERTILIZER": 28,
+          "verb:DIG": 13,
+          "verb:DROP": 17,
+          "verb:EAST": 100,
+          "verb:FEED": 20,
+          "verb:FERTILIZE": 12,
+          "verb:HARVEST": 94,
+          "verb:HIRE": 34,
+          "verb:NORTH": 111,
+          "verb:PASS": 60,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 14,
+          "verb:PLANT": 10,
+          "verb:SELL": 149,
+          "verb:SOUTH": 84,
+          "verb:WATER": 118,
+          "verb:WEST": 113
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 12,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 156,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 29,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_product:FERTILIZER": 61,
+          "buy_product:WHEAT": 1,
+          "buy_seed:CARROT": 29,
+          "buy_seed:WHEAT": 106,
+          "sell:EGG": 67,
+          "sell:FERTILIZER": 215,
+          "sell:MILK": 189,
+          "sell:STRAWBERRY": 264,
+          "sell:WHEAT": 214,
+          "sell:WOOL": 137,
+          "verb:BUY_PRODUCT": 19,
+          "verb:BUY_SEED": 107,
+          "verb:CARE": 257,
+          "verb:COLLECT_FERTILIZER": 257,
+          "verb:DIG": 24,
+          "verb:DROP": 15,
+          "verb:EAST": 332,
+          "verb:FEED": 207,
+          "verb:FERTILIZE": 104,
+          "verb:HARVEST": 332,
+          "verb:HIRE": 157,
+          "verb:NORTH": 499,
+          "verb:PASS": 150,
+          "verb:PICKUP": 125,
+          "verb:PLACE": 31,
+          "verb:PLANT": 134,
+          "verb:SELL": 227,
+          "verb:SOUTH": 287,
+          "verb:WATER": 672,
+          "verb:WEST": 504
+        }
+      },
+      "raw_path": "episode-109541973-replay.json",
+      "reward": 106567.0,
+      "seat": 0,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 9,
+          "money": 19267.0,
+          "money_gap": 100.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "opponent_hands": 9,
+          "opponent_money": 19167.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 25
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "hands": 11,
+          "money": 50533.0,
+          "money_gap": 230.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "opponent_hands": 11,
+          "opponent_money": 50303.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "EGG": 5,
+            "FERTILIZER": 3,
+            "WHEAT": 10
+          },
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "hands": 11,
+          "money": 78473.0,
+          "money_gap": 478.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "opponent_hands": 11,
+          "opponent_money": 77995.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "EGG": 1,
+            "WHEAT": 22
+          },
+          "weeds": 0
+        },
+        "27": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "hands": 11,
+          "money": 91016.0,
+          "money_gap": 62.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "CARROT": 34,
+            "STRAWBERRY": 4,
+            "WHEAT": 10
+          },
+          "opponent_hands": 11,
+          "opponent_money": 90954.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 28
+          },
+          "weeds": 0
+        },
+        "29": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {},
+          "hands": 11,
+          "money": 106567.0,
+          "money_gap": -495.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 6
+          },
+          "opponent_crops": {},
+          "opponent_hands": 11,
+          "opponent_money": 107062.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 0
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.8569444444444444,
+      "episode_id": 109526467,
+      "first_action_divergence_day": 0,
+      "first_action_divergence_step": 1,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -163.0,
+      "opponent": "abozten",
+      "opponent_reward": 91396.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 2,
+          "buy_animal:SHEEP": 8,
+          "buy_product:FERTILIZER": 4,
+          "buy_product:WHEAT": 54,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 32,
+          "sell:FERTILIZER": 61,
+          "sell:MELON": 72,
+          "sell:MILK": 30,
+          "sell:WHEAT": 25,
+          "sell:WOOL": 122,
+          "verb:BUILD_COOP": 1,
+          "verb:BUILD_PASTURE": 11,
+          "verb:BUY_ANIMAL": 8,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 22,
+          "verb:BUY_SEED": 52,
+          "verb:CARE": 83,
+          "verb:COLLECT_FERTILIZER": 72,
+          "verb:DROP": 5,
+          "verb:EAST": 176,
+          "verb:FEED": 74,
+          "verb:HARVEST": 41,
+          "verb:HIRE": 59,
+          "verb:NORTH": 228,
+          "verb:PASS": 165,
+          "verb:PICKUP": 42,
+          "verb:PLACE": 43,
+          "verb:PLANT": 65,
+          "verb:SELL": 46,
+          "verb:SOUTH": 86,
+          "verb:WATER": 229,
+          "verb:WEST": 181
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 17,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17049,
+          "sell:EGG": 8018,
+          "sell:FERTILIZER": 10045,
+          "sell:MELON": 6000,
+          "sell:MILK": 8038,
+          "sell:STRAWBERRY": 6039,
+          "sell:TOMATO": 6000,
+          "sell:WHEAT": 17104,
+          "sell:WOOL": 6159,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 3,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 37,
+          "verb:COLLECT_FERTILIZER": 29,
+          "verb:DIG": 13,
+          "verb:DROP": 17,
+          "verb:EAST": 101,
+          "verb:FEED": 20,
+          "verb:FERTILIZE": 13,
+          "verb:HARVEST": 95,
+          "verb:HIRE": 34,
+          "verb:NORTH": 110,
+          "verb:PASS": 62,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 14,
+          "verb:PLANT": 10,
+          "verb:SELL": 147,
+          "verb:SOUTH": 84,
+          "verb:WATER": 113,
+          "verb:WEST": 113
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 12,
+          "buy_seed:WHEAT": 16,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 157,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 28,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_product:FERTILIZER": 47,
+          "buy_product:WHEAT": 24,
+          "buy_seed:CARROT": 29,
+          "buy_seed:WHEAT": 106,
+          "sell:CARROT": 1000,
+          "sell:EGG": 1052,
+          "sell:FERTILIZER": 8225,
+          "sell:MELON": 1000,
+          "sell:MILK": 1274,
+          "sell:STRAWBERRY": 7269,
+          "sell:TOMATO": 1000,
+          "sell:WHEAT": 7166,
+          "sell:WOOL": 5470,
+          "verb:BUY_PRODUCT": 15,
+          "verb:BUY_SEED": 107,
+          "verb:CARE": 253,
+          "verb:COLLECT_FERTILIZER": 259,
+          "verb:DIG": 22,
+          "verb:DROP": 9,
+          "verb:EAST": 358,
+          "verb:FEED": 208,
+          "verb:FERTILIZE": 80,
+          "verb:HARVEST": 329,
+          "verb:HIRE": 167,
+          "verb:NORTH": 546,
+          "verb:PASS": 256,
+          "verb:PICKUP": 82,
+          "verb:PLACE": 36,
+          "verb:PLANT": 134,
+          "verb:SELL": 269,
+          "verb:SOUTH": 366,
+          "verb:WATER": 679,
+          "verb:WEST": 537
+        }
+      },
+      "raw_path": "episode-109526467-replay.json",
+      "reward": 91233.0,
+      "seat": 1,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 9,
+          "money": 16835.0,
+          "money_gap": -467.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "opponent_hands": 9,
+          "opponent_money": 17302.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "MILK": 6
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "hands": 12,
+          "money": 42421.0,
+          "money_gap": -198.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "opponent_hands": 12,
+          "opponent_money": 42619.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "hands": 12,
+          "money": 57029.0,
+          "money_gap": -198.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "opponent_hands": 12,
+          "opponent_money": 57227.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 18
+          },
+          "weeds": 0
+        },
+        "27": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "hands": 12,
+          "money": 71733.0,
+          "money_gap": 220.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "opponent_crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "opponent_hands": 12,
+          "opponent_money": 71513.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 24
+          },
+          "weeds": 0
+        },
+        "29": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "crops": {},
+          "hands": 11,
+          "money": 91233.0,
+          "money_gap": -163.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "opponent_crops": {},
+          "opponent_hands": 11,
+          "opponent_money": 91396.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 2
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.7875,
+      "episode_id": 109531035,
+      "first_action_divergence_day": 0,
+      "first_action_divergence_step": 1,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -152.0,
+      "opponent": "Harshini Reddy",
+      "opponent_reward": 94333.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 2,
+          "buy_animal:SHEEP": 9,
+          "buy_product:FERTILIZER": 5,
+          "buy_product:WHEAT": 69,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 32,
+          "sell:FERTILIZER": 61,
+          "sell:MELON": 72,
+          "sell:MILK": 30,
+          "sell:WHEAT": 15,
+          "sell:WOOL": 120,
+          "verb:BUILD_COOP": 1,
+          "verb:BUILD_PASTURE": 11,
+          "verb:BUY_ANIMAL": 9,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 28,
+          "verb:BUY_SEED": 52,
+          "verb:CARE": 83,
+          "verb:COLLECT_FERTILIZER": 72,
+          "verb:DROP": 5,
+          "verb:EAST": 176,
+          "verb:FEED": 74,
+          "verb:HARVEST": 41,
+          "verb:HIRE": 59,
+          "verb:NORTH": 228,
+          "verb:PASS": 165,
+          "verb:PICKUP": 42,
+          "verb:PLACE": 43,
+          "verb:PLANT": 65,
+          "verb:SELL": 46,
+          "verb:SOUTH": 86,
+          "verb:WATER": 229,
+          "verb:WEST": 181
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 16,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17048,
+          "sell:EGG": 8018,
+          "sell:FERTILIZER": 10045,
+          "sell:MELON": 6000,
+          "sell:MILK": 8046,
+          "sell:STRAWBERRY": 6061,
+          "sell:TOMATO": 6000,
+          "sell:WHEAT": 17101,
+          "sell:WOOL": 6160,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 3,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 37,
+          "verb:COLLECT_FERTILIZER": 29,
+          "verb:DIG": 13,
+          "verb:DROP": 17,
+          "verb:EAST": 103,
+          "verb:FEED": 21,
+          "verb:FERTILIZE": 12,
+          "verb:HARVEST": 95,
+          "verb:HIRE": 34,
+          "verb:NORTH": 115,
+          "verb:PASS": 59,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 14,
+          "verb:PLANT": 10,
+          "verb:SELL": 149,
+          "verb:SOUTH": 80,
+          "verb:WATER": 113,
+          "verb:WEST": 113
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 12,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 156,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 29,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_product:FERTILIZER": 61,
+          "buy_product:WHEAT": 16,
+          "buy_seed:CARROT": 29,
+          "buy_seed:WHEAT": 106,
+          "sell:CARROT": 1000,
+          "sell:EGG": 1052,
+          "sell:FERTILIZER": 8226,
+          "sell:MELON": 1000,
+          "sell:MILK": 1256,
+          "sell:STRAWBERRY": 7237,
+          "sell:TOMATO": 1000,
+          "sell:WHEAT": 7163,
+          "sell:WOOL": 5433,
+          "verb:BUY_PRODUCT": 17,
+          "verb:BUY_SEED": 107,
+          "verb:CARE": 253,
+          "verb:COLLECT_FERTILIZER": 259,
+          "verb:DIG": 22,
+          "verb:DROP": 9,
+          "verb:EAST": 361,
+          "verb:FEED": 237,
+          "verb:FERTILIZE": 94,
+          "verb:HARVEST": 329,
+          "verb:HIRE": 169,
+          "verb:NORTH": 550,
+          "verb:PASS": 229,
+          "verb:PICKUP": 84,
+          "verb:PLACE": 36,
+          "verb:PLANT": 134,
+          "verb:SELL": 270,
+          "verb:SOUTH": 372,
+          "verb:WATER": 679,
+          "verb:WEST": 548
+        }
+      },
+      "raw_path": "episode-109531035-replay.json",
+      "reward": 94181.0,
+      "seat": 1,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 9,
+          "money": 17331.0,
+          "money_gap": -939.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "opponent_hands": 9,
+          "opponent_money": 18270.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "FERTILIZER": 1,
+            "MILK": 6,
+            "WHEAT": 24
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "hands": 12,
+          "money": 54514.0,
+          "money_gap": -47.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "opponent_hands": 12,
+          "opponent_money": 54561.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "STRAWBERRY": 8
+          },
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "hands": 12,
+          "money": 75800.0,
+          "money_gap": -464.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "opponent_hands": 12,
+          "opponent_money": 76264.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 0
+        },
+        "27": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "hands": 12,
+          "money": 81718.0,
+          "money_gap": -1366.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "opponent_hands": 11,
+          "opponent_money": 83084.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 36
+          },
+          "weeds": 0
+        },
+        "29": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "crops": {},
+          "hands": 11,
+          "money": 94181.0,
+          "money_gap": -152.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {},
+          "opponent_hands": 11,
+          "opponent_money": 94333.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 2
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.6958333333333333,
+      "episode_id": 109515378,
+      "first_action_divergence_day": 0,
+      "first_action_divergence_step": 1,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -135.0,
+      "opponent": "\u4e00\u8def\u5411\u5317",
+      "opponent_reward": 97463.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 2,
+          "buy_animal:SHEEP": 8,
+          "buy_product:FERTILIZER": 4,
+          "buy_product:WHEAT": 51,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 32,
+          "sell:FERTILIZER": 61,
+          "sell:MELON": 72,
+          "sell:MILK": 30,
+          "sell:WHEAT": 25,
+          "sell:WOOL": 120,
+          "verb:BUILD_COOP": 1,
+          "verb:BUILD_PASTURE": 11,
+          "verb:BUY_ANIMAL": 8,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 21,
+          "verb:BUY_SEED": 52,
+          "verb:CARE": 83,
+          "verb:COLLECT_FERTILIZER": 72,
+          "verb:DROP": 5,
+          "verb:EAST": 176,
+          "verb:FEED": 74,
+          "verb:HARVEST": 41,
+          "verb:HIRE": 59,
+          "verb:NORTH": 228,
+          "verb:PASS": 165,
+          "verb:PICKUP": 42,
+          "verb:PLACE": 43,
+          "verb:PLANT": 65,
+          "verb:SELL": 45,
+          "verb:SOUTH": 86,
+          "verb:WATER": 229,
+          "verb:WEST": 181
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 17,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17048,
+          "sell:EGG": 8018,
+          "sell:FERTILIZER": 10045,
+          "sell:MELON": 6000,
+          "sell:MILK": 8045,
+          "sell:STRAWBERRY": 6042,
+          "sell:TOMATO": 6000,
+          "sell:WHEAT": 17111,
+          "sell:WOOL": 6159,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 3,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 37,
+          "verb:COLLECT_FERTILIZER": 29,
+          "verb:DIG": 13,
+          "verb:DROP": 17,
+          "verb:EAST": 98,
+          "verb:FEED": 21,
+          "verb:FERTILIZE": 13,
+          "verb:HARVEST": 95,
+          "verb:HIRE": 34,
+          "verb:NORTH": 111,
+          "verb:PASS": 62,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 14,
+          "verb:PLANT": 10,
+          "verb:SELL": 152,
+          "verb:SOUTH": 83,
+          "verb:WATER": 113,
+          "verb:WEST": 115
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 12,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 156,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 29,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_product:FERTILIZER": 60,
+          "buy_product:WHEAT": 24,
+          "buy_seed:CARROT": 29,
+          "buy_seed:WHEAT": 106,
+          "sell:CARROT": 1000,
+          "sell:EGG": 1052,
+          "sell:FERTILIZER": 8224,
+          "sell:MELON": 1000,
+          "sell:MILK": 1254,
+          "sell:STRAWBERRY": 7237,
+          "sell:TOMATO": 1000,
+          "sell:WHEAT": 7173,
+          "sell:WOOL": 5433,
+          "verb:BUY_PRODUCT": 17,
+          "verb:BUY_SEED": 107,
+          "verb:CARE": 253,
+          "verb:COLLECT_FERTILIZER": 259,
+          "verb:DIG": 22,
+          "verb:DROP": 9,
+          "verb:EAST": 363,
+          "verb:FEED": 222,
+          "verb:FERTILIZE": 93,
+          "verb:HARVEST": 329,
+          "verb:HIRE": 169,
+          "verb:NORTH": 551,
+          "verb:PASS": 246,
+          "verb:PICKUP": 84,
+          "verb:PLACE": 36,
+          "verb:PLANT": 134,
+          "verb:SELL": 271,
+          "verb:SOUTH": 369,
+          "verb:WATER": 679,
+          "verb:WEST": 548
+        }
+      },
+      "raw_path": "episode-109515378-replay.json",
+      "reward": 97328.0,
+      "seat": 0,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 9,
+          "money": 18129.0,
+          "money_gap": 3446.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11,
+            "UNKNOWN": 1
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "opponent_hands": 9,
+          "opponent_money": 14683.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "MILK": 6
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "hands": 12,
+          "money": 50587.0,
+          "money_gap": 800.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "opponent_hands": 12,
+          "opponent_money": 49787.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "STRAWBERRY": 8
+          },
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "hands": 12,
+          "money": 72171.0,
+          "money_gap": -73.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "opponent_hands": 12,
+          "opponent_money": 72244.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 12
+          },
+          "weeds": 0
+        },
+        "27": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "hands": 12,
+          "money": 83651.0,
+          "money_gap": -109.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "opponent_hands": 12,
+          "opponent_money": 83760.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 24
+          },
+          "weeds": 0
+        },
+        "29": {
+          "animals": {
+            "COW": 6,
+            "SHEEP": 10,
+            "UNKNOWN": 1
+          },
+          "crops": {},
+          "hands": 11,
+          "money": 97328.0,
+          "money_gap": -135.0,
+          "opponent_animals": {
+            "COW": 6,
+            "SHEEP": 11
+          },
+          "opponent_crops": {},
+          "opponent_hands": 11,
+          "opponent_money": 97463.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 0
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.9305555555555556,
+      "episode_id": 109516779,
+      "first_action_divergence_day": 0,
+      "first_action_divergence_step": 1,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -79.0,
+      "opponent": "eliasruntime",
+      "opponent_reward": 77832.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 4,
+          "buy_animal:GOOSE": 3,
+          "buy_animal:SHEEP": 4,
+          "buy_product:FERTILIZER": 14,
+          "buy_product:WHEAT": 97,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 32,
+          "sell:FERTILIZER": 73,
+          "sell:MELON": 72,
+          "sell:MILK": 45,
+          "sell:WHEAT": 27,
+          "sell:WOOL": 22,
+          "verb:BUILD_COOP": 4,
+          "verb:BUILD_PASTURE": 8,
+          "verb:BUY_ANIMAL": 8,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 38,
+          "verb:BUY_SEED": 50,
+          "verb:CARE": 88,
+          "verb:COLLECT_FERTILIZER": 70,
+          "verb:DIG": 1,
+          "verb:DROP": 18,
+          "verb:EAST": 130,
+          "verb:FEED": 74,
+          "verb:HARVEST": 40,
+          "verb:HIRE": 55,
+          "verb:NORTH": 227,
+          "verb:PASS": 111,
+          "verb:PICKUP": 53,
+          "verb:PLACE": 39,
+          "verb:PLANT": 65,
+          "verb:SELL": 60,
+          "verb:SOUTH": 91,
+          "verb:WATER": 228,
+          "verb:WEST": 171
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 16,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17049,
+          "sell:EGG": 8018,
+          "sell:FERTILIZER": 10045,
+          "sell:MELON": 6000,
+          "sell:MILK": 8041,
+          "sell:STRAWBERRY": 6064,
+          "sell:TOMATO": 6000,
+          "sell:WHEAT": 17102,
+          "sell:WOOL": 6048,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 3,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 36,
+          "verb:COLLECT_FERTILIZER": 28,
+          "verb:DIG": 13,
+          "verb:DROP": 17,
+          "verb:EAST": 101,
+          "verb:FEED": 20,
+          "verb:FERTILIZE": 12,
+          "verb:HARVEST": 94,
+          "verb:HIRE": 34,
+          "verb:NORTH": 111,
+          "verb:PASS": 58,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 14,
+          "verb:PLANT": 10,
+          "verb:SELL": 149,
+          "verb:SOUTH": 83,
+          "verb:WATER": 118,
+          "verb:WEST": 115
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 12,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 156,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 29,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_product:FERTILIZER": 68,
+          "buy_product:WHEAT": 1,
+          "buy_seed:CARROT": 29,
+          "buy_seed:WHEAT": 106,
+          "sell:EGG": 73,
+          "sell:FERTILIZER": 215,
+          "sell:MILK": 189,
+          "sell:STRAWBERRY": 266,
+          "sell:WHEAT": 238,
+          "sell:WOOL": 137,
+          "verb:BUY_PRODUCT": 20,
+          "verb:BUY_SEED": 107,
+          "verb:CARE": 257,
+          "verb:COLLECT_FERTILIZER": 257,
+          "verb:DIG": 24,
+          "verb:DROP": 15,
+          "verb:EAST": 334,
+          "verb:FEED": 195,
+          "verb:FERTILIZE": 111,
+          "verb:HARVEST": 332,
+          "verb:HIRE": 158,
+          "verb:NORTH": 500,
+          "verb:PASS": 163,
+          "verb:PICKUP": 126,
+          "verb:PLACE": 31,
+          "verb:PLANT": 134,
+          "verb:SELL": 228,
+          "verb:SOUTH": 292,
+          "verb:WATER": 672,
+          "verb:WEST": 508
+        }
+      },
+      "raw_path": "episode-109516779-replay.json",
+      "reward": 77753.0,
+      "seat": 0,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 9,
+          "money": 18513.0,
+          "money_gap": 0.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "opponent_hands": 9,
+          "opponent_money": 18513.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 25
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "hands": 11,
+          "money": 42431.0,
+          "money_gap": -10.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "opponent_hands": 11,
+          "opponent_money": 42441.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "EGG": 5,
+            "FERTILIZER": 3,
+            "WHEAT": 13
+          },
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "hands": 11,
+          "money": 55520.0,
+          "money_gap": -57.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "opponent_hands": 11,
+          "opponent_money": 55577.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 26
+          },
+          "weeds": 0
+        },
+        "27": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "hands": 12,
+          "money": 64157.0,
+          "money_gap": -79.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "opponent_hands": 12,
+          "opponent_money": 64236.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 27
+          },
+          "weeds": 0
+        },
+        "29": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {},
+          "hands": 11,
+          "money": 77753.0,
+          "money_gap": -79.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {},
+          "opponent_hands": 11,
+          "opponent_money": 77832.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 0
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.9986111111111111,
+      "episode_id": 109540909,
+      "first_action_divergence_day": 14,
+      "first_action_divergence_step": 337,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -43.0,
+      "opponent": "Kosuke.T",
+      "opponent_reward": 67392.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 4,
+          "buy_animal:GOOSE": 3,
+          "buy_animal:SHEEP": 4,
+          "buy_product:FERTILIZER": 14,
+          "buy_product:WHEAT": 97,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 32,
+          "sell:FERTILIZER": 73,
+          "sell:MELON": 72,
+          "sell:MILK": 45,
+          "sell:WHEAT": 27,
+          "sell:WOOL": 20,
+          "verb:BUILD_COOP": 4,
+          "verb:BUILD_PASTURE": 8,
+          "verb:BUY_ANIMAL": 8,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 40,
+          "verb:BUY_SEED": 50,
+          "verb:CARE": 88,
+          "verb:COLLECT_FERTILIZER": 70,
+          "verb:DROP": 18,
+          "verb:EAST": 130,
+          "verb:FEED": 74,
+          "verb:HARVEST": 40,
+          "verb:HIRE": 55,
+          "verb:NORTH": 227,
+          "verb:PASS": 111,
+          "verb:PICKUP": 53,
+          "verb:PLACE": 39,
+          "verb:PLANT": 65,
+          "verb:SELL": 59,
+          "verb:SOUTH": 91,
+          "verb:WATER": 229,
+          "verb:WEST": 171
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 26,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17049,
+          "sell:EGG": 8018,
+          "sell:FERTILIZER": 10045,
+          "sell:MELON": 6000,
+          "sell:MILK": 8043,
+          "sell:STRAWBERRY": 6058,
+          "sell:TOMATO": 6000,
+          "sell:WHEAT": 17089,
+          "sell:WOOL": 6045,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 4,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 36,
+          "verb:COLLECT_FERTILIZER": 28,
+          "verb:DIG": 13,
+          "verb:DROP": 17,
+          "verb:EAST": 107,
+          "verb:FEED": 21,
+          "verb:FERTILIZE": 22,
+          "verb:HARVEST": 94,
+          "verb:HIRE": 36,
+          "verb:NORTH": 116,
+          "verb:PASS": 62,
+          "verb:PICKUP": 17,
+          "verb:PLACE": 14,
+          "verb:PLANT": 10,
+          "verb:SELL": 148,
+          "verb:SOUTH": 91,
+          "verb:WATER": 118,
+          "verb:WEST": 121
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 12,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 156,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 29,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_product:FERTILIZER": 61,
+          "buy_product:WHEAT": 1,
+          "buy_seed:CARROT": 29,
+          "buy_seed:WHEAT": 106,
+          "sell:EGG": 75,
+          "sell:FERTILIZER": 215,
+          "sell:MILK": 189,
+          "sell:STRAWBERRY": 266,
+          "sell:WHEAT": 233,
+          "sell:WOOL": 137,
+          "verb:BUY_PRODUCT": 19,
+          "verb:BUY_SEED": 107,
+          "verb:CARE": 257,
+          "verb:COLLECT_FERTILIZER": 257,
+          "verb:DIG": 24,
+          "verb:DROP": 15,
+          "verb:EAST": 332,
+          "verb:FEED": 189,
+          "verb:FERTILIZE": 104,
+          "verb:HARVEST": 332,
+          "verb:HIRE": 157,
+          "verb:NORTH": 499,
+          "verb:PASS": 168,
+          "verb:PICKUP": 125,
+          "verb:PLACE": 31,
+          "verb:PLANT": 134,
+          "verb:SELL": 229,
+          "verb:SOUTH": 287,
+          "verb:WATER": 672,
+          "verb:WEST": 504
+        }
+      },
+      "raw_path": "episode-109540909-replay.json",
+      "reward": 67349.0,
+      "seat": 0,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 9,
+          "money": 17452.0,
+          "money_gap": 0.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "opponent_hands": 9,
+          "opponent_money": 17452.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 25
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "hands": 11,
+          "money": 32198.0,
+          "money_gap": -43.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 25
+          },
+          "opponent_hands": 11,
+          "opponent_money": 32241.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "EGG": 5,
+            "FERTILIZER": 3,
+            "WHEAT": 24
+          },
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "hands": 11,
+          "money": 37195.0,
+          "money_gap": -43.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 20,
+            "WHEAT": 38
+          },
+          "opponent_hands": 11,
+          "opponent_money": 37238.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 23
+          },
+          "weeds": 0
+        },
+        "27": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "hands": 12,
+          "money": 43282.0,
+          "money_gap": -43.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "WHEAT": 18
+          },
+          "opponent_hands": 12,
+          "opponent_money": 43325.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 20
+          },
+          "weeds": 0
+        },
+        "29": {
+          "animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "crops": {},
+          "hands": 11,
+          "money": 67349.0,
+          "money_gap": -43.0,
+          "opponent_animals": {
+            "COW": 8,
+            "SHEEP": 6
+          },
+          "opponent_crops": {},
+          "opponent_hands": 11,
+          "opponent_money": 67392.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {},
+          "weeds": 0
+        }
+      },
+      "team": "OnlyFarms"
+    },
+    {
+      "action_match_rate": 0.9972222222222222,
+      "episode_id": 109549527,
+      "first_action_divergence_day": 0,
+      "first_action_divergence_step": 1,
+      "land_unlock_days": {
+        "2": 6,
+        "3": 11,
+        "4": 18
+      },
+      "loss_tags": [
+        "unclassified_loss"
+      ],
+      "margin": -1.0,
+      "opponent": "God Se7en",
+      "opponent_reward": 133538.0,
+      "phase_counts": {
+        "expansion": {
+          "buy_animal:COW": 5,
+          "buy_animal:GOOSE": 3,
+          "buy_animal:SHEEP": 3,
+          "buy_product:FERTILIZER": 14,
+          "buy_product:WHEAT": 97,
+          "buy_seed:STRAWBERRY": 33,
+          "buy_seed:WHEAT": 32,
+          "sell:FERTILIZER": 73,
+          "sell:MELON": 72,
+          "sell:MILK": 45,
+          "sell:WHEAT": 27,
+          "sell:WOOL": 22,
+          "verb:BUILD_COOP": 4,
+          "verb:BUILD_PASTURE": 8,
+          "verb:BUY_ANIMAL": 8,
+          "verb:BUY_LAND": 2,
+          "verb:BUY_PRODUCT": 38,
+          "verb:BUY_SEED": 50,
+          "verb:CARE": 88,
+          "verb:COLLECT_FERTILIZER": 70,
+          "verb:DIG": 1,
+          "verb:DROP": 18,
+          "verb:EAST": 130,
+          "verb:FEED": 74,
+          "verb:HARVEST": 40,
+          "verb:HIRE": 55,
+          "verb:NORTH": 227,
+          "verb:PASS": 111,
+          "verb:PICKUP": 53,
+          "verb:PLACE": 39,
+          "verb:PLANT": 65,
+          "verb:SELL": 60,
+          "verb:SOUTH": 91,
+          "verb:WATER": 228,
+          "verb:WEST": 171
+        },
+        "liquidation": {
+          "buy_product:FERTILIZER": 14,
+          "buy_seed:CARROT": 2,
+          "buy_seed:WHEAT": 8,
+          "sell:CARROT": 17048,
+          "sell:EGG": 8018,
+          "sell:FERTILIZER": 10045,
+          "sell:MELON": 6000,
+          "sell:MILK": 8052,
+          "sell:STRAWBERRY": 6066,
+          "sell:TOMATO": 6058,
+          "sell:WHEAT": 17100,
+          "sell:WOOL": 6043,
+          "verb:BUILD_COOP": 1,
+          "verb:BUY_PRODUCT": 3,
+          "verb:BUY_SEED": 8,
+          "verb:CARE": 36,
+          "verb:COLLECT_FERTILIZER": 23,
+          "verb:DIG": 13,
+          "verb:DROP": 14,
+          "verb:EAST": 120,
+          "verb:FEED": 21,
+          "verb:FERTILIZE": 10,
+          "verb:HARVEST": 124,
+          "verb:HIRE": 39,
+          "verb:NORTH": 109,
+          "verb:PASS": 88,
+          "verb:PICKUP": 16,
+          "verb:PLACE": 21,
+          "verb:PLANT": 10,
+          "verb:SELL": 153,
+          "verb:SOUTH": 83,
+          "verb:WATER": 138,
+          "verb:WEST": 129
+        },
+        "opening": {
+          "buy_animal:COW": 4,
+          "buy_animal:SHEEP": 2,
+          "buy_product:WHEAT": 89,
+          "buy_seed:MELON": 12,
+          "buy_seed:WHEAT": 17,
+          "sell:FERTILIZER": 18,
+          "sell:WHEAT": 92,
+          "verb:BUILD_PASTURE": 6,
+          "verb:BUY_ANIMAL": 4,
+          "verb:BUY_PRODUCT": 14,
+          "verb:BUY_SEED": 22,
+          "verb:CARE": 24,
+          "verb:COLLECT_FERTILIZER": 22,
+          "verb:DROP": 1,
+          "verb:EAST": 21,
+          "verb:FEED": 18,
+          "verb:HARVEST": 10,
+          "verb:HIRE": 21,
+          "verb:NORTH": 81,
+          "verb:PASS": 156,
+          "verb:PICKUP": 15,
+          "verb:PLACE": 15,
+          "verb:PLANT": 29,
+          "verb:SELL": 16,
+          "verb:SOUTH": 36,
+          "verb:WATER": 81,
+          "verb:WEST": 79
+        },
+        "production": {
+          "buy_product:FERTILIZER": 72,
+          "buy_product:WHEAT": 1,
+          "buy_seed:CARROT": 29,
+          "buy_seed:TOMATO": 10,
+          "buy_seed:WHEAT": 106,
+          "sell:EGG": 67,
+          "sell:FERTILIZER": 215,
+          "sell:MILK": 199,
+          "sell:STRAWBERRY": 264,
+          "sell:TOMATO": 12,
+          "sell:WHEAT": 209,
+          "sell:WOOL": 137,
+          "verb:BUY_LAND": 1,
+          "verb:BUY_PRODUCT": 20,
+          "verb:BUY_SEED": 108,
+          "verb:CARE": 257,
+          "verb:COLLECT_FERTILIZER": 257,
+          "verb:DIG": 24,
+          "verb:DROP": 15,
+          "verb:EAST": 392,
+          "verb:FEED": 220,
+          "verb:FERTILIZE": 115,
+          "verb:HARVEST": 342,
+          "verb:HIRE": 171,
+          "verb:NORTH": 499,
+          "verb:PASS": 200,
+          "verb:PICKUP": 127,
+          "verb:PLACE": 33,
+          "verb:PLANT": 144,
+          "verb:SELL": 226,
+          "verb:SOUTH": 303,
+          "verb:WATER": 762,
+          "verb:WEST": 531
+        }
+      },
+      "raw_path": "episode-109549527-replay.json",
+      "reward": 133537.0,
+      "seat": 0,
+      "selected_daily": {
+        "12": {
+          "animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "hands": 9,
+          "money": 19430.0,
+          "money_gap": -1.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "WHEAT": 24
+          },
+          "opponent_hands": 9,
+          "opponent_money": 19431.0,
+          "opponent_quadrants": 3,
+          "opponent_weeds": 0,
+          "quadrants": 3,
+          "shed": {
+            "WHEAT": 25
+          },
+          "weeds": 0
+        },
+        "18": {
+          "animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "crops": {
+            "STRAWBERRY": 33,
+            "TOMATO": 10,
+            "WHEAT": 25
+          },
+          "hands": 13,
+          "money": 47827.0,
+          "money_gap": -1.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 33,
+            "TOMATO": 10,
+            "WHEAT": 25
+          },
+          "opponent_hands": 13,
+          "opponent_money": 47828.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 0,
+          "quadrants": 4,
+          "shed": {
+            "EGG": 5,
+            "FERTILIZER": 3,
+            "WHEAT": 11
+          },
+          "weeds": 0
+        },
+        "23": {
+          "animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "crops": {
+            "STRAWBERRY": 20,
+            "TOMATO": 10,
+            "WHEAT": 38
+          },
+          "hands": 12,
+          "money": 83302.0,
+          "money_gap": -1.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "opponent_crops": {
+            "STRAWBERRY": 20,
+            "TOMATO": 10,
+            "WHEAT": 38
+          },
+          "opponent_hands": 12,
+          "opponent_money": 83303.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 0,
+          "quadrants": 4,
+          "shed": {
+            "EGG": 1,
+            "WHEAT": 17
+          },
+          "weeds": 1
+        },
+        "27": {
+          "animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "TOMATO": 10,
+            "WHEAT": 18
+          },
+          "hands": 13,
+          "money": 108033.0,
+          "money_gap": -1.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "opponent_crops": {
+            "CARROT": 26,
+            "STRAWBERRY": 4,
+            "TOMATO": 10,
+            "WHEAT": 18
+          },
+          "opponent_hands": 13,
+          "opponent_money": 108034.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 0,
+          "quadrants": 4,
+          "shed": {
+            "WHEAT": 20
+          },
+          "weeds": 1
+        },
+        "29": {
+          "animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "crops": {
+            "TOMATO": 10
+          },
+          "hands": 13,
+          "money": 133537.0,
+          "money_gap": -1.0,
+          "opponent_animals": {
+            "COW": 9,
+            "SHEEP": 5
+          },
+          "opponent_crops": {
+            "TOMATO": 10
+          },
+          "opponent_hands": 13,
+          "opponent_money": 133538.0,
+          "opponent_quadrants": 4,
+          "opponent_weeds": 1,
+          "quadrants": 4,
+          "shed": {},
+          "weeds": 2
+        }
+      },
+      "team": "OnlyFarms"
+    }
+  ],
+  "min_margin": 0.0,
+  "raw_root": "replay/submissions/56266203/episodes",
+  "source": "python tools/v45_loss_window_sampler.py --catalog replay_catalog/submissions/56266203.json --raw-root replay/submissions/56266203/episodes --min-margin 0.0 --output src\\agent\\experiments\\results\\v45_offline_teacher/loss_windows_all_losses.json",
+  "summary": {
+    "losses": 14,
+    "margin_mean": -1065.642857142857,
+    "margin_median": -501.0,
+    "margin_min": -4831.0,
+    "money_gap_mean_by_day": {
+      "12": 361.92857142857144,
+      "18": 175.57142857142858,
+      "23": -380.92857142857144,
+      "27": -968.2142857142857,
+      "29": -1065.642857142857
+    },
+    "production_sell_count_mean": 238.57142857142858,
+    "tag_counts": {
+      "low_production_sell_count": 1,
+      "unclassified_loss": 13
+    }
+  },
+  "warning": "Descriptive replay evidence only; not counterfactual value or promotion evidence."
+}
