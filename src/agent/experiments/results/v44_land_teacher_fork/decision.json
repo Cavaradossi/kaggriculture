@@ -1,0 +1,53 @@
+{
+  "card_id": "CARD-V44-LAND-TEACHER-FORK",
+  "class": "DIAGNOSTIC",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+  "submission_capable": false,
+  "captured_at": "2026-09-16T04:15:59.090237+00:00",
+  "source": "python tools/run_v44_land_teacher_fork.py --workers 4",
+  "result": {
+    "rows": 24,
+    "errors": 0,
+    "failures_or_non_done": 0,
+    "offsets": {
+      "6": {
+        "games": 8,
+        "wins": 0,
+        "draws": 8,
+        "losses": 0,
+        "changed_games": 8,
+        "paired_score": 0.5,
+        "mean_delta": 0.0,
+        "min_delta": 0.0
+      },
+      "3": {
+        "games": 8,
+        "wins": 0,
+        "draws": 8,
+        "losses": 0,
+        "changed_games": 8,
+        "paired_score": 0.5,
+        "mean_delta": 0.0,
+        "min_delta": 0.0
+      },
+      "1": {
+        "games": 8,
+        "wins": 0,
+        "draws": 4,
+        "losses": 4,
+        "changed_games": 8,
+        "paired_score": 0.25,
+        "mean_delta": -11147.75,
+        "min_delta": -23181.0
+      }
+    }
+  },
+  "decision": "Accept the diagnostic and stop. Replaying stateful agents to the parent pre-land decision point works and separates timing from the failed append-order implementation, but simple early BUY_LAND has no positive teacher advantage on this smoke.",
+  "interpretation": [
+    "Offsets 6 and 3 prove the fork can advance the first BUY_LAND step without crashing, but all tested cells tie the parent terminal reward.",
+    "Offset 1 is harmful in half the cells, so near-parent timing perturbation is unsafe.",
+    "The next planner attempt should not search naked land timing. It should test coupled macro bundles: land plus crop/crew/portfolio continuation, with parent continuation retained as a candidate."
+  ],
+  "tooling_note": "The runner again returned non-zero after writing complete JSONL and summary because kaggle_environments emitted a closed-stderr teardown warning. Persisted rows contain no error rows and no non-DONE games.",
+  "next": "STOP_AND_REPORT; any production candidate must couple land timing with downstream crop/crew/portfolio actions."
+}

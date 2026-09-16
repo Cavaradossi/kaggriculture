@@ -1,5 +1,46 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，自研有限规划头）
+
+`CARD-V44-LAND-TEACHER-FORK` 已收为 `DECIDED_ACCEPT_DIAGNOSTIC`，
+`STOP_AND_REPORT`，不上传。它从最新 `origin/main` 新开
+`exp/win/land-teacher-fork`，选择性带入上一张卡的先验与 source-locked V44
+证据，不 merge 整个实验分支。工具从 seed 起点重放 stateful 父包和对手，在
+`parent_first_buy_land_step - offset` 处只替换候选座位动作，以区分“买地时点”
+和失败的 append-order 实现。
+
+smoke 使用 seeds `5472-5473`、`ahmed_v42` 与 `tschinkel_public_fixture`、双座位、
+offsets `6/3/1`、`--workers 4`。完整 24 行，0 error，0 non-DONE。offset `6`
+与 `3` 都能改变动作并把首次 `BUY_LAND` 提前，但 `8/8` 全部与父包打平，
+mean delta `0.0`；offset `1` 为 `0W/4D/4L`、mean delta `-11147.75`。结论：
+裸提前买地没有 teacher advantage，临近父包买地点还会退化。下一次自研不能再搜
+单独 land timing，应测试“land + crop/crew/portfolio continuation”的耦合宏动作，
+且 parent continuation 必须保留为候选。
+
+`CARD-V44-FINITE-LAND-PLANNER` 已收为 `DECIDED_REJECT_TRAIN_SCREEN`。
+本卡从 `top-loss-wide-2026-09-16` 的多败局、大比分、非镜像样本生成
+continuation-aware planner prior：top-loss 胜方相对 V44 约早 2 天到第三可见地，
+并在 day 18 后拉开现金差；这只是描述性先验，不是反事实价值证明。证据见
+`src/agent/experiments/results/continuation_aware_planner/planner_prior.json`。
+
+第一张 POC 没有改 root `main.py`、`actions.json` 或 `LICENSE.txt`，也没有打包、
+上传、读取 validation/holdout。它在 source-locked V44 上生成三条有限 land macro
+臂：conservative / balanced / funded。train 使用 seeds `5452-5455`、三名对手、
+双座位、`--workers 8`，完整写出 72 行，0 error，0 non-DONE；runner 进程在写完
+summary 后因 kaggle 环境 teardown 的 closed-stderr 噪声返回非零，记录为工具收尾
+问题，不作为对局失败。
+
+结果三臂完全相同，均为 `0W/3D/9L` seed-opponent clusters，paired score `0.125`，
+mean delta `-9062.96`，min delta `-23166`，triggered game rate `0.75`，
+`mean_land_step_delta=0.0`。这说明当前“在 day 8-14 追加 BUY_LAND / 可见库存融资”
+实现没有提前父包首次买地，只是在后续窗口扰乱了父包计划。该结果否定本实现，
+不否定“真实状态 fork teacher → 编译成可部署条件分支”的自研路线。
+
+下一步：`STOP_AND_REPORT`。若继续自研，应另起卡做状态 fork / teacher compile
+检查：围绕父包买地前的真实状态，把 parent continuation 与少量宏动作都作为候选，
+先证明 teacher advantage 与编译保真，再考虑写在线 wrapper。不要继续追加订单式
+tail patch，也不要把 replay 相关性直接当成机制价值。
+
 ## 当前研究卡状态（2026-09-16，自研 cashflow）
 
 `CARD-LATE-PRODUCTION-CASHFLOW-DIAGNOSTIC` 已收为

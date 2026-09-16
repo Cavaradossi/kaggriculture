@@ -1,0 +1,54 @@
+{
+  "card_id": "CARD-V44-FINITE-LAND-PLANNER",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED_REJECT_TRAIN_SCREEN",
+  "submission_capable": false,
+  "captured_at": "2026-09-16T04:06:43.141443+00:00",
+  "source": "python tools/run_v44_finite_land_planner_train.py --manifest src\\agent\\experiments\\results\\v44_finite_land_planner\\agents\\manifest.json --out-dir src\\agent\\experiments\\results\\v44_finite_land_planner --workers 8",
+  "parent": "source-locked V44",
+  "result": {
+    "rows": 72,
+    "errors": 0,
+    "not_done": 0,
+    "variants": {
+      "v44_advance_land_conservative": {
+        "clusters": "0W/3D/9L",
+        "paired_score": 0.125,
+        "ci_low": 0.029408427333507237,
+        "ci_high": 0.40246714079092466,
+        "triggered_game_rate": 0.75,
+        "mean_delta": -9062.958333333334,
+        "min_delta": -23166.0,
+        "mean_land_step_delta": 0.0
+      },
+      "v44_advance_land_balanced": {
+        "clusters": "0W/3D/9L",
+        "paired_score": 0.125,
+        "ci_low": 0.029408427333507237,
+        "ci_high": 0.40246714079092466,
+        "triggered_game_rate": 0.75,
+        "mean_delta": -9062.958333333334,
+        "min_delta": -23166.0,
+        "mean_land_step_delta": 0.0
+      },
+      "v44_advance_land_funded": {
+        "clusters": "0W/3D/9L",
+        "paired_score": 0.125,
+        "ci_low": 0.029408427333507237,
+        "ci_high": 0.40246714079092466,
+        "triggered_game_rate": 0.75,
+        "mean_delta": -9062.958333333334,
+        "min_delta": -23166.0,
+        "mean_land_step_delta": 0.0
+      }
+    }
+  },
+  "decision": "Reject this train implementation. The arms were stable and triggered, but none advanced the parent first BUY_LAND step; all three produced the same large negative W/D/L screen. Do not read validation or holdout, do not package, and do not upload.",
+  "interpretation": [
+    "This rejects the tested append-order macro on source-locked V44, not the broader continuation-aware planner direction.",
+    "The top-loss prior still suggests land timing and production turnover are useful observations, but this implementation did not create the intended state transition.",
+    "The next self-research attempt should use a true state fork or teacher compile check around the pre-land decision point, with parent continuation as an explicit candidate, instead of appending market orders after the parent plan is already committed."
+  ],
+  "tooling_note": "The runner process exited non-zero after writing the complete 72-row JSONL and train_summary.json because kaggle_environments emitted a closed-stderr warning during teardown. The persisted rows contain zero error rows and zero non-DONE games; this is recorded as a tooling teardown issue, not a game failure.",
+  "next": "STOP_AND_REPORT; a follow-up card may target state-fork teacher evaluation before implementation."
+}

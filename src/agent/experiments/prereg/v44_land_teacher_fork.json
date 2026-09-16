@@ -1,0 +1,61 @@
+{
+  "card_id": "CARD-V44-LAND-TEACHER-FORK",
+  "class": "DIAGNOSTIC",
+  "status": "PLAN_READY",
+  "submission_capable": false,
+  "distance_to_upload": "not_uploadable_diagnostic",
+  "problem_ids": [
+    "TAPE-01",
+    "VALUE-01",
+    "EVAL-01"
+  ],
+  "hypothesis": {
+    "observation": "The append-order finite land planner triggered but did not advance the parent first BUY_LAND step, while top-loss winners still show earlier land3 and stronger post-day-18 cash growth.",
+    "assumption": "A state-replayed teacher fork at the actual pre-land decision point can separate the land-timing hypothesis from the failed append-order implementation.",
+    "falsifiable_prediction": "If early land timing is a viable teacher option, replacing the parent action with BUY_LAND a few turns before the parent first BUY_LAND should produce at least one non-regressing offset with changed games and no crash. If every offset regresses, the simple early-land macro is not a useful teacher action for this parent.",
+    "solution": "Run source-locked V44 from seed start for every branch, let stateful agents build their own prefix state, and modify only the candidate seat at fork_step = parent_first_buy_land_step - offset.",
+    "intuition_verdict": "SOUND"
+  },
+  "source": {
+    "parent": "src/agent/experiments/results/v44_finite_land_planner/agents/v44_source_locked.py",
+    "parent_source_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+    "previous_decision": "src/agent/experiments/results/v44_finite_land_planner/decision.json"
+  },
+  "data": {
+    "smoke_seeds": [
+      5472,
+      5473
+    ],
+    "offsets": [
+      6,
+      3,
+      1
+    ],
+    "opponents": {
+      "ahmed_v42": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
+      "tschinkel_public_fixture": "tests/fixtures/submissions/tschinkel/main.py"
+    },
+    "seats": "both"
+  },
+  "gates": {
+    "diagnostic_accept": "0 error rows, 0 non-DONE candidate games, and a readable offset summary showing whether any fork offset has non-negative mean_delta with changed_games > 0",
+    "stop": "This card stops after diagnostic smoke. Any production wrapper or upload requires a new PRODUCTION_CANDIDATE card."
+  },
+  "budgets": {
+    "smoke": "2 seeds x 2 opponents x 2 seats x 3 offsets; workers 4",
+    "runtime": "offline only; no online search or production code changes"
+  },
+  "forbidden": [
+    "editing root main.py",
+    "changing actions.json or LICENSE.txt",
+    "reading validation or holdout",
+    "Kaggle upload",
+    "using public replay reward as promotion evidence"
+  ],
+  "deliverables": [
+    "tools/run_v44_land_teacher_fork.py",
+    "tests/t0_contract/test_v44_land_teacher_fork.py",
+    "src/agent/experiments/results/v44_land_teacher_fork/teacher_summary.json",
+    "src/agent/experiments/results/v44_land_teacher_fork/decision.json"
+  ]
+}
