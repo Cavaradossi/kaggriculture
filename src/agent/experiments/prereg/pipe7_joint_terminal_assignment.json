@@ -1,0 +1,127 @@
+{
+  "card_id": "CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED_REJECT_INSTRUMENTATION_NO_CERTIFICATE_AND_RUNTIME",
+  "submission_capable": true,
+  "distance_to_upload": "instrumentation_then_stage_p_train_validation_then_stage_s_holdout_then_pipe7_and_current_strongest_promotion_h2h_then_release",
+  "problem_ids": ["MECH-01", "ASSIGN-01", "SCHED-01", "VALUE-01", "EVAL-01", "POLICY-01"],
+  "hypothesis": {
+    "observation": "Pipe7's step-712 terminal planner improves workers one at a time and preserves every resource acquisition owned by another worker. This makes a full two-worker task swap unreachable even when the exact simulator could prove that the joint reassignment strictly dominates Pipe7's already-composed terminal continuation.",
+    "assumption": "Some step-712 states contain two workers whose parent-owned terminal resource bundles are cross-assigned relative to their positions. Reassigning only those already-observable mature-resource bundles jointly can increase delivered and sold units without changing any pre-712 behavior or guessing shared prices.",
+    "falsifiable_prediction": "On fresh instrumentation, at least one seed cluster exposes a legal joint reassignment whose exact simulation dominates the complete Pipe7 terminal plan; the frozen candidate is non-inferior on Stage P train and validation, strictly better on heterogeneous Stage S, and directly defeats Pipe7 plus any stronger contemporaneous recoverable in-slot artifact before release.",
+    "solution": "Call frozen Pipe7 first at step 712, recover its complete accepted terminal schedule from the wrapper-composed plan, and retain that schedule as candidate zero. Enumerate one canonical joint reassignment of two workers over resource bundles already present in that plan plus currently observable mature bundles, simulate each full 712..718 schedule, and accept only a per-product sold-unit dominance certificate over the complete Pipe7 plan. All unknown and no-dominance paths execute Pipe7 unchanged."
+  },
+  "controls": {
+    "mechanism_control": {
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "source": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py",
+      "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+      "role": "frozen open-source parent and complete wrapper-composed continuation; not a self-developed result"
+    },
+    "promotion_controls": {
+      "mandatory_pipe7": {
+        "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+        "submission_id": 56280528,
+        "canonical_sha256_v3": "37fed1c1b83d1f9351fb0b7ff0202276f678d96696bfbf35d6631ecb4fcdb23a",
+        "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+        "behavior_fingerprint": "ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf"
+      },
+      "contemporaneous_rule": "Immediately before promotion H2H and upload, query latest-two. Pipe7 is always a mandatory direct control. Any stronger or distinct recoverable in-slot artifact is an additional mandatory direct control."
+    },
+    "engine": {
+      "version": "kaggle-environments==1.32.7",
+      "source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"
+    }
+  },
+  "unique_behavioral_change": "At step 712 only, after Pipe7 has produced and frozen its complete wrapper-composed terminal schedule, permit one exact-simulator-certified joint reassignment of two workers' terminal resource bundles. Candidate zero is the complete Pipe7 schedule. No opening quantity, reservation horizon, trigger threshold, pre-712 action, or market-price model changes.",
+  "algorithm": {
+    "window": "planning occurs only at pinned-engine step 712 and produces actions through step 718",
+    "observable_inputs": [
+      "own farm tiles, unit positions, unit inventories, shed and seeds at step 712",
+      "current public market prices for deterministic proposal ordering only",
+      "the complete wrapper-composed Pipe7 terminal baseline schedule and exact own-state simulator"
+    ],
+    "forbidden_inputs": [
+      "opponent identity or hidden inventory/orders",
+      "seed, episode or submission ID",
+      "future prices, future shops or replay outcomes"
+    ],
+    "candidate_generation": "Candidate zero is the complete Pipe7 terminal schedule. Build a finite canonical set of currently mature HARVEST/COLLECT_FERTILIZER bundles and carried-cargo return bundles. For each unordered worker pair, enumerate only assignments in which both workers receive at most one bundle and can return to a shed access tile by step 718. Replace both workers' 712..718 unit commands jointly while leaving every market order unchanged until the inherited final liquidation.",
+    "certificate": "Pinned-engine exact own-state simulation of the full 712..718 candidate and complete Pipe7 baseline must show zero additional overflow, identical non-participating-worker acquisition vectors, per-product sold units componentwise >= baseline, and at least one product strictly greater. Shared-price value is not part of the certificate.",
+    "selection": "Among certified schedules, maximize lexicographically: total additional sold units, current-price diagnostic value, fewer changed worker-steps, worker-pair indices, canonical action JSON. This ordering is frozen before instrumentation and is not tuned.",
+    "fallback": "Missing or unaccepted Pipe7 plan, unsupported state/configuration, simulator exception, certificate failure, runtime cap, or later observed-state divergence returns the live Pipe7 action. After a candidate command has executed, use Pipe7's bounded observed cargo-recovery semantics rather than stale commands.",
+    "candidate_count": 1,
+    "production_continuation_always_present": true,
+    "not_a_grid": "No fixed Q, horizon, threshold or proposal-count comparison is performed. The sole structural intervention is joint versus sequential assignment."
+  },
+  "data": {
+    "instrumentation_seeds": [5644, 5645, 5646, 5647],
+    "stage_p_train_seeds": [5648, 5649, 5650, 5651, 5652, 5653, 5654, 5655],
+    "stage_p_validation_seeds": [5656, 5657, 5658, 5659, 5660, 5661, 5662, 5663],
+    "stage_s_holdout_seeds": [5664, 5665, 5666, 5667, 5668, 5669, 5670, 5671],
+    "pipe7_promotion_h2h_seeds": [5672, 5673, 5674, 5675, 5676, 5677, 5678, 5679, 5680, 5681, 5682, 5683, 5684, 5685, 5686, 5687],
+    "seats": "both",
+    "heterogeneous_opponents": {
+      "tschinkel_router": {"path": "tests/fixtures/submissions/tschinkel/main.py", "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"},
+      "king_buy30": {"path": "tests/fixtures/submissions/king/main.py", "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def"},
+      "two_coins": {"path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py", "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc", "upstream_source_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977"}
+    },
+    "split_rules": "Instrumentation may inspect trigger, candidate-count, certificate and runtime telemetry but no rewards for selection. Train is the first outcome-bearing screen. Validation remains unread until train passes; holdout remains unread until validation passes; promotion remains unread until Stage S passes."
+  },
+  "metrics": [
+    "parent source hash and complete-baseline identity",
+    "eligible joint assignments, exact simulations, accepted certificates and changed worker-steps",
+    "per-product sold-unit delta, overflow delta and non-participant acquisition parity",
+    "seed-cluster paired W/D/L score and Wilson interval",
+    "opponent-stratified score, paired game-margin delta and CVaR10",
+    "runtime p50/p95/p99/max and hard failures",
+    "direct candidate-versus-Pipe7 and additional-current-control H2H"
+  ],
+  "gates": {
+    "instrumentation": "All 4 seeds x both seats x 3 opponents finish DONE/DONE with zero crash/illegal/timeout; the captured baseline is the complete Pipe7 terminal plan; at least one seed cluster has a legal joint assignment and at least one accepted exact certificate. Otherwise reject before outcome-bearing train.",
+    "stage_p_train": "Exact same-protocol behavior differs from Pipe7; zero baseline/certificate/recovery/crash/illegal/timeout failures; overall seed-cluster paired score >= 0.5, every opponent >= 0.5, mean paired game-margin delta >= 0, and candidate-minus-parent CVaR10 margin delta >= -2500. This is explicit non-inferiority.",
+    "stage_p_validation": "The frozen candidate repeats every Stage P train gate on unread validation. Any failure stops before holdout.",
+    "stage_s_holdout": "On unread heterogeneous holdout, seed-cluster Wilson 95% lower bound > 0.5, every opponent score >= 0.5, mean paired game-margin delta > 0, candidate-minus-parent CVaR10 margin delta >= -2500, and zero hard failures.",
+    "pipe7_promotion_h2h": "After re-hashing both artifacts, over 16 mirrored seeds the candidate's seed-cluster Wilson 95% lower bound > 0.5, mean game margin > 0, candidate-minus-Pipe7 CVaR10 margin delta >= -2500, and zero crash/illegal/timeout/identity failures. Saturated or inconclusive does not pass.",
+    "additional_current_control": "If latest-two contains a stronger or distinct recoverable artifact at promotion time, allocate a fresh non-overlapping preregistered block before reading it and pass the same strict direct-H2H rule.",
+    "release": "Only after all prior gates pass: full TESTING.md and SUBMIT_CHECKLIST.md suite, package audit, current quota/latest-two/ejection/recoverability audit, same-protocol behavior fingerprint and submission_guard pass.",
+    "upload": "Authorized only for the exact frozen candidate containing this self-developed joint-assignment increment; unmodified Pipe7 is never the candidate."
+  },
+  "budgets": {
+    "instrumentation": "4 seeds x 2 seats x 3 opponents x candidate = 24 games",
+    "stage_p_train": "8 seeds x 2 seats x 3 opponents x {candidate,parent} = 96 games",
+    "stage_p_validation": "96 games",
+    "stage_s_holdout": "96 games",
+    "pipe7_promotion_h2h": "16 seeds x 2 seats = 32 games",
+    "search": "At most 96 exact joint schedules at step 712; stop enumeration at 80 ms and execute Pipe7 unchanged",
+    "wall_clock": "Under 33 minutes of nominal engine work before any additional-control block and under 70 minutes elapsed with deterministic workers <=4; stop immediately on a failed gate",
+    "workers": "4 maximum only after workers=1 versus workers=4 deterministic equivalence; otherwise 1",
+    "online": "No network, file writes, credentials, replay access, fitting or dev-only environment variables"
+  },
+  "stop_conditions": [
+    "any source, fixture, engine or seed-registry identity mismatch",
+    "candidate baseline is not the complete Pipe7 wrapper-composed terminal plan",
+    "instrumentation has no legal joint assignment or no accepted certificate",
+    "any shared-price, opponent-hidden-state, seed-ID, episode-ID or replay-outcome branch",
+    "any certificate false-positive against pinned-engine execution",
+    "Stage P train or validation non-inferiority failure",
+    "Stage S strict-improvement failure",
+    "Pipe7 or additional-control promotion failure, saturation or identity mismatch",
+    "runtime, release, quota, latest-two, recoverability, package or submission_guard failure"
+  ],
+  "deliverables": [
+    "self-contained candidate source derived from frozen Pipe7 with explicit self-developed markers",
+    "tools/pipe7_joint_terminal_assignment.py",
+    "tests/t0_contract/test_pipe7_joint_terminal_assignment_prereg.py",
+    "focused exact-model and official-engine differential tests",
+    "src/agent/experiments/results/pipe7_joint_terminal_assignment artifacts",
+    "docs/RESEARCH.md and docs/EXPERIMENT_HISTORY.md",
+    "release evidence and docs/SUBMISSIONS.md only after an actual upload"
+  ],
+  "decision": {
+    "decided_at": "2026-09-16T15:39:07.350600+00:00",
+    "status": "DECIDED_REJECT_INSTRUMENTATION_NO_CERTIFICATE_AND_RUNTIME",
+    "evidence": "src/agent/experiments/results/pipe7_joint_terminal_assignment/decision.json",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
+}

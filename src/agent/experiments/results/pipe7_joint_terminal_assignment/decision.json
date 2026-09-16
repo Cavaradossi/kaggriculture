@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "card_id": "CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT",
+  "status": "DECIDED_REJECT_INSTRUMENTATION_NO_CERTIFICATE_AND_RUNTIME",
+  "decided_at": "2026-09-16T15:39:07.350600+00:00",
+  "source": "preregistered instrumentation seeds 5644-5647 via tools/pipe7_joint_terminal_assignment.py in kaggle-environments==1.32.7",
+  "kind": "pipe7_joint_terminal_assignment_decision",
+  "candidate_sha256": "098f74e248d508744666e7cbadff7915211e3db5ebaa5cae82bc5cecbe10bd72",
+  "parent_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+  "evidence": "src/agent/experiments/results/pipe7_joint_terminal_assignment/instrumentation.json",
+  "instrumentation": {
+    "games": 24,
+    "seed_clusters": 4,
+    "done_done": 24,
+    "hard_failures": 0,
+    "planner_calls": 22,
+    "parent_plan_accepted": 22,
+    "legal_schedules": 86420,
+    "exact_simulations": 0,
+    "certified": 0,
+    "accepted": 0,
+    "timeout_declines": 22,
+    "max_planning_ms": 665.0326999952085,
+    "wall_seconds": 161.86627739999676
+  },
+  "decision_basis": [
+    "The preregistered instrumentation gate required at least one accepted exact certificate; none occurred.",
+    "The structural cross-product produced 86,420 legal schedules and exceeded the 80 ms cap before the first exact simulation in every planner call.",
+    "This is an algorithmic candidate-generation failure, not evidence that joint terminal reassignment has negative game value.",
+    "Changing enumeration, pre-pruning, task representation or the runtime cap after reading instrumentation would be a new card."
+  ],
+  "unread_closed": {
+    "stage_p_train": [5648, 5649, 5650, 5651, 5652, 5653, 5654, 5655],
+    "stage_p_validation": [5656, 5657, 5658, 5659, 5660, 5661, 5662, 5663],
+    "stage_s_holdout": [5664, 5665, 5666, 5667, 5668, 5669, 5670, 5671],
+    "pipe7_promotion_h2h": [5672, 5673, 5674, 5675, 5676, 5677, 5678, 5679, 5680, 5681, 5682, 5683, 5684, 5685, 5686, 5687]
+  },
+  "production_changed": false,
+  "package_built": false,
+  "upload_performed": false,
+  "next": "STOP_AND_REPORT_NO_PLAN_READY; perform fresh portfolio synthesis from latest origin/main and do not optimize this enumerator on the same card"
+}

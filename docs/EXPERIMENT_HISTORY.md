@@ -1,5 +1,23 @@
 # Kaggriculture Experiment History
 
+## 2026-09-16 CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT rejected
+
+- **Branch / prereg**: `exp/win/pipe7-joint-terminal-assignment`; prereg commit `c2735ae`;
+  `PRODUCTION_CANDIDATE`, frozen repaired Pipe7 parent SHA-256 `5f558cd3...8b95d0`.
+- **Question**: can a two-worker joint task reassignment strictly dominate the complete
+  wrapper-composed Pipe7 step-712 plan, which optimizes workers sequentially?
+- **Instrumentation**: seeds `5644–5647`, both seats, Tschinkel/King/Two Coins. All 24 games were
+  `DONE/DONE`, with zero hard failures, 22 complete accepted parent plans, and eligible schedules in
+  4/4 seed clusters.
+- **Result**: the naive two-worker/two-target cross-product produced 86,420 schedules. Candidate
+  construction and sorting crossed the preregistered 80 ms cap before the first exact simulation in
+  every call: zero certificates, zero accepts, maximum planning about 665.0 ms.
+- **Decision**: `DECIDED_REJECT_INSTRUMENTATION_NO_CERTIFICATE_AND_RUNTIME`. Seeds `5648–5687`
+  remain unread and closed. This rejects the tested candidate representation, not all joint assignment;
+  pruning or task compression requires a fresh card and portfolio selection.
+- **Evidence**: `src/agent/experiments/results/pipe7_joint_terminal_assignment/{instrumentation,decision}.json`.
+  No production, package, upload, validation, holdout, or promotion change occurred.
+
 ## 2026-09-16 CARD-PIPE7-CRITICAL-PATH-RESCUE rejected
 
 - **Branch / prereg**: `exp/win/pipe7-critical-path-rescue`; prereg commit `d8a79cb`;

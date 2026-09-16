@@ -35,7 +35,8 @@
     "5500-5507",
     "5510-5553",
     "5554-5599",
-    "5600-5643"
+    "5600-5643",
+    "5644-5687"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -622,6 +623,17 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_joint_terminal_assignment": {
+      "card": "CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT",
+      "branch": "exp/win/pipe7-joint-terminal-assignment",
+      "instrumentation": {"lo": 5644, "hi": 5647, "consumed": true},
+      "stage_p_train": {"lo": 5648, "hi": 5655, "sealed_unread": true, "closed": true},
+      "stage_p_validation": {"lo": 5656, "hi": 5663, "sealed_unread": true, "closed": true},
+      "stage_s_holdout": {"lo": 5664, "hi": 5671, "sealed_unread": true, "closed": true},
+      "pipe7_promotion_h2h": {"lo": 5672, "hi": 5687, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_INSTRUMENTATION_NO_CERTIFICATE_AND_RUNTIME",
+      "note": "Instrumentation consumed 5644-5647: 24/24 DONE/DONE and 4/4 clusters eligible, but the 86,420-schedule cross-product exceeded the 80 ms cap before any exact simulation, so no certificate was accepted. All later blocks remain unread and are closed."
+    },
     "public_notebook_queue": {
       "ignored_action_weed_dig": {
         "branch": "exp/win/ignored-action-weed-dig",
