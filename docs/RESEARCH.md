@@ -1,5 +1,69 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，自研 ledger-pruned continuation）
+
+`CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION` 已决定为
+`DECIDED_ACCEPT_INTERNAL_NO_UPLOAD_AUTHORIZATION`，
+class 为 `PRODUCTION_CANDIDATE`，`submission_capable=true`，当前位于
+**Stage P（parity）**。它不复活 legacy Hungarian 策略，而是把
+`src/agent/ledger/` 限定为离线 rollout 前的可行性剪枝、逐件价格前缀和
+binding-constraint 诊断。引擎完整 continuation 是唯一 teacher；
+`score_candidate` 不作 plan 择优、胜率代理或 production consumer。稳定合同见
+`PROBLEM_MAP.md` 的 `LEDGER-FEAS`。
+
+本卡只处理已登记的 `_EXP283_SAME_TURN_SALE_RACE`：以 source-locked
+V43 为父包、V44 为 parity target，先量触发率并验证可消融性，再在
+该可观测窗口枚举最多 16 个 hold/sell 时序与数量前缀。账本只能删除
+已证明不可行的 option；若它剪掉任一 engine-best option，立即停卡。
+Stage P 判据是对 V44 **非劣**，不是 `STRICTLY_BETTER`；只有 parity 通过后
+才允许 Stage S 在封闭 holdout 上要求更优。非触发状态必须与 V43 逐步等价，
+任何接回失败、静默 no-op、crash/illegal 均停止。
+
+预注册见
+`src/agent/experiments/prereg/ledger_pruned_sale_race_continuation.json`。本里程碑只授权
+仪器化、账本微场景和已冻结 split 的阶段门；不授权上传，不修改根
+`main.py` / `actions.json` / `LICENSE.txt`。
+
+仪器化块 `5444–5447` 已完成（4 seeds × 3 异构考官 × 双座位，24 个游戏）。
+Lynn V5 和 Two Coins 各 4/4 seed clusters 触发 clone-gated horizon 8 并产生动作差异；
+Tschinkel 0/4 触发且与 V43 动作等价。合计 8 个触发 cluster、`5038`
+clone turns、`778` 个后续动作差异，0 crash，0 telemetry error。本块没有观察到
+lost-race escalation；step 696 之后的 8 个差异是早期 reserve 改变后的状态传播，
+不是 wrapper 在窗口外直接触发。已看 instrumentation 中 V44 相对 V43 的描述性
+reward delta 为负，因此不得把 V44 option 预设为 teacher 最优；后续候选必须保留
+parent continuation，且本块不作 Stage S 价值证据。决定为
+`CONTINUE_STAGE_P_LEDGER_CALIBRATION`。
+
+账本微场景随后通过：`ledger_calibration.json` 在固定
+`kaggle-environments==1.32.7` / source hash
+`bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e`
+上覆盖 `held=0..4 × 双座位 × 对手 hold/sell-1` 的 20 个场景、140 个
+option。三态 fail-open 过滤器只删除与已保留 option 具有相同成功 trace 和
+下一状态的候选，保留 parent；共剪去 80 个（57.1429%），官方解释器复核
+`false_prunes=0`、engine-best cash retention `=1.0`。同一机器实测未剪枝
+rollout `2.039713s`，账本加保留项 rollout `0.889750s`，节省 `1.149963s`
+（56.3787%；微基准仅说明本候选网格，不外推完整局墙钟）。决定为
+`CONTINUE_STAGE_P_IMPLEMENTATION`。
+
+随后按冻结顺序完成全部阶段。Stage P train（`5448–5455`）在五个
+clone-gated horizon `{4,5,6,7,8}` 中保留 h4 parent，并按预注册的配对分、
+margin、较小干预次序冻结 h5：h5 相对 V44 总分 `0.770833`，Lynn/Tschinkel/
+Two Coins 分别 `1.0/0.5625/0.75`，0 failure。冻结 validation
+（`5456–5463`）总分 `0.604167`，分层 `0.625/0.5625/0.625`，mean paired
+margin `+34`，通过非劣门。Stage S holdout（`5464–5471`）为
+`14W/7D/3L` seed clusters，总分 `0.729167`，Wilson95 下界 `0.529473`，
+分层 `0.875/0.5/0.8125`，mean paired margin `+144.792`，0 failure；按卡内
+门槛通过，但 Tschinkel 仅压线，不得扩大解释。
+
+同一 48-probe submitted-action 协议下，h5 fingerprint
+`656d078f6d6e92f568c461daa9dd6d8d78747d57daa948cfbe4cdb93941f54e3`
+同时不同于 h4 parent 和 V44。所有 `lp_horizon_turns=0` 行 action mismatch
+均为 0。隔离包只含根 `main.py`，canonical v3
+`8873d224ed6510435799b2cd63ae7cd3ec691ebee7bf40016823272f09357152`，
+空目录 `-S` smoke 通过；release tests `67 passed`。本卡预注册明确
+`upload: not authorized`，因此没有上传、没有修改根 production。下一步必须
+从最新 `origin/main` 新开 release-confirmation 卡，不能在本分支追加授权。
+
 ## 当前研究卡状态（2026-09-16，自研 cashflow）
 
 `CARD-LATE-PRODUCTION-CASHFLOW-DIAGNOSTIC` 已收为

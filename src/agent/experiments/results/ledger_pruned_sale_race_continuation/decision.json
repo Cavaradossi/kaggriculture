@@ -1,0 +1,25 @@
+{
+  "card_id": "CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION",
+  "stage": "instrumentation",
+  "status": "CONTINUE_STAGE_P_LEDGER_CALIBRATION",
+  "captured_at": "2026-09-16T10:32:25.630553+00:00",
+  "evidence": "src/agent/experiments/results/ledger_pruned_sale_race_continuation/instrumentation.json",
+  "gate": {
+    "passed": true,
+    "triggered_seed_clusters": 8,
+    "action_changed_seed_clusters": 8,
+    "failures": 0
+  },
+  "interpretation": [
+    "EXP283 is measurable: clone-gated horizon 8 triggered against Lynn V5 and Two Coins and changed actions.",
+    "Tschinkel remained a non-trigger protection context with action equivalence.",
+    "No lost-race escalation to horizon 24 occurred in this instrumentation block.",
+    "Negative descriptive reward deltas on the seen instrumentation block do not reject Stage P parity and cannot support Stage S value. Parent continuation must remain an option."
+  ],
+  "next": "Implement LEDGER-FEAS micro-oracles and candidate filtering, then verify zero false-prunes before reading Stage P train seeds.",
+  "production_changed": false,
+  "upload": false,
+  "train_read": false,
+  "validation_read": false,
+  "holdout_read": false
+}

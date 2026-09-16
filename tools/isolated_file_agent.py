@@ -58,6 +58,10 @@ def _isolated_agent_worker(path, connection):
                 reset_target_state()
                 connection.send(("reset", None))
                 continue
+            if message == ("telemetry",):
+                payload = getattr(agent, "telemetry", {})
+                connection.send(("telemetry", deepcopy(payload)))
+                continue
             observation, configuration = message
             try:
                 result = agent(observation, configuration)
@@ -125,6 +129,22 @@ class IsolatedFileAgent:
             raise RuntimeError(payload)
         if kind != "reset":
             raise RuntimeError("unexpected isolated agent response %r" % kind)
+
+    def telemetry(self):
+        """Return a copy of optional agent telemetry from the isolated worker."""
+        try:
+            self._connection.send(("telemetry",))
+        except (BrokenPipeError, EOFError, OSError) as exc:
+            raise RuntimeError("isolated agent telemetry pipe failed") from exc
+        if not self._connection.poll(self._reset_timeout):
+            self.close()
+            raise TimeoutError("isolated agent telemetry timed out")
+        kind, payload = self._connection.recv()
+        if kind == "error":
+            raise RuntimeError(payload)
+        if kind != "telemetry":
+            raise RuntimeError("unexpected isolated agent response %r" % kind)
+        return payload
 
     def close(self):
         if getattr(self, "_connection", None) is not None:
