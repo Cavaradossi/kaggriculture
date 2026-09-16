@@ -186,6 +186,7 @@ Kaggle discussion recent-comments 通过 CLI 抓取，登记为
 | 策略蒸馏 | imitation + policy evaluation | 教师有 oracle gap，学生闭环复现 |
 | Terminal/option value | CART/GBDT/小型 MLP | 独立生成器上的排序、regret、校准与 OOD fallback |
 | 对手 archetype/phase | EM mixture / HMM | 初始化稳定性、BIC/时序验证、posterior 覆盖与闭环 consumer 增益 |
+| 局部计划替换 | 精确自子模型 + **支配证书**（见 `MODELING 附录 D.3`） | 证书在微型场景与 engine 逐步一致；**共享市场不在证书范围内**，故只保证"不退化"不保证"更强" |
 
 本表与稳定合同的主要对应关系为：单位到任务 -> `ROUTE-01`/`ASSIGN-01`，跨回合任务 -> `SCHED-01`，资本承诺 -> `ECON-01`，分批销售 -> `MARKET-01`，对手供给 -> `OPP-01`，terminal/option value -> `VALUE-01`，策略压缩 -> `DISTILL-01`。本文可以提出新方向，但不得复制合同或维护当前状态。
 

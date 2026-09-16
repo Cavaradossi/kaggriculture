@@ -30,6 +30,20 @@
         "status": "PENDING",
         "public_score": null,
         "latest_two": true
+      },
+      "repair": {
+        "kind": "newline_normalization_plus_one_stray_blank_line",
+        "published_source_sha256": "3ee672a404fb097a3d1e79596e2c14dce3813e06e6e215ad4aff9c88ec0d64a3",
+        "published_bytes": 332607,
+        "published_crlf_count": 3496,
+        "repaired_source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+        "repaired_bytes": 329110,
+        "repaired_crlf_count": 0,
+        "byte_delta_explained": "3496 CRLF->LF conversions + 1 stray blank line = 3497 bytes; no other line differs",
+        "syntax_defect": "the published payload fails py_compile at line 696: a blank line inside a backslash line-continuation breaks the continuation",
+        "semantics": "unchanged; unified diff is 8 lines containing exactly one removed blank line",
+        "verification": "py_compile passes after repair; 6926 of 6927 lines are byte-identical to the published bytes",
+        "boundary": "The author's intended behavior cannot be observed directly because the published bytes do not parse; this repair is inferred to be semantics-preserving, not proven. Note pipe-5 failed at the same line 696, so the defect travels with this author's lineage."
       }
     },
     {

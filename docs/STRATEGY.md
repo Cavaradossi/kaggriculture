@@ -254,6 +254,14 @@ RL 没有训练、held-out league 验证和发布复核的时间余量，当前�
   `sha256(main.py)` 与登记捕获一致（h5 教训：身份不核就会得出反向结论）。
 ⇒ 适用范围：13 盘 shoprouter 底座、seed `5500–5507`、单候选单对照；换底座或换在槽包时须重跑。
 
+【09-16 Pipe7 更新】操作者指定：在下一次上传前，`promotion_control` 必须至少包含冻结、
+可恢复的 Pipe7 repaired artifact `ART-OSS-PIPE7-REPAIRED-ISOLATED`（submission
+`56280528`）。候选必须在身份哈希核验后直接通过对 Pipe7 的严格配对晋级门；即使当时动态
+publicScore、latest-two 排序或机制对照不同，也不得省略 Pipe7。若届时出现更强的可恢复在槽包，
+则 Pipe7 是额外硬门而不是替代项，候选还必须满足当时最强包的既有规则。Pipe7 是开源
+repaired-source reproduction，只能作为冻结父包、机制参考、消融对象或晋级考官，不能记为
+OnlyFarms 自研成果。
+
 ---
 
 ## 五、执行与交接

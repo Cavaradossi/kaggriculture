@@ -40,6 +40,21 @@ OK；root `smoke720` OK；`run_episode` seed `5532` 对 V45 为 `DONE/DONE`
 `submission_guard` allowed，fresh behavior fingerprint
 `ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf`。
 
+对后续自研的可迁移结论必须保持边界：忽略空白和行尾空格后，Pipe7 与 V45 的已定位行为
+差分只有开局往返量 `_OPEN_UNITS: 70 → 5`。因此 fresh H2H 证明的是该近镜像比较中固定
+`Q=5` 显著优于 `Q=70`，说明开局市场事务是高杠杆脆弱点；它不证明 `Q=5` 对异构 field
+普遍最优，也不证明 Pipe7 有新架构。后续不得把固定 Q 网格当作自研主线。更有价值的可证伪
+问题是：以 Pipe7 为冻结父包，是否能只使用当时可观察状态，在明确的市场情境选择结构动作，
+同时用精确自子模型/支配证书保护库存、shed、worker 入库前缀和 parent continuation，再在
+族外活对手上取得独立严格增益。共享价格、对手隐藏订单及整局耦合不在证书覆盖范围内，仍须
+闭环验证。
+
+操作者已把 Pipe7 指定为下一次上传的硬晋级考官。每张后续 `PRODUCTION_CANDIDATE` 仍须分列
+`mechanism_control` 与 `promotion_control`；上传前必须核验 Pipe7 repaired source SHA-256
+`5f558cd3...8b95d0`、canonical-v3 package SHA-256 `37fed1c1...db23a` 和行为指纹
+`ac809203...86cbf`，并直接通过对 Pipe7 的严格配对门。若届时最强可恢复在槽包强于或不同于
+Pipe7，则两者都要过，不能用 Pipe7 替代动态最强包。该要求不把 Pipe7 转化为自研成果。
+
 上传：`56280528`，上传时间 **2026-09-16T14:13:57.300000+00:00**，
 Kaggle CLI 上传后状态 `PENDING`，latest-two 为 `{56280528, 56277621}`，
 今日剩余 2 次提交。V45 `56266203` 已被挤出 latest-two；这正是本卡最大的线上风险，
