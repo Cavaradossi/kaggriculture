@@ -632,6 +632,20 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_r95_r97_event_attribution": {
+      "card": "CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION",
+      "branch": "exp/win/pipe7-r95-r97-event-attribution",
+      "reused_seen_blocks": {
+        "instrumentation": {"lo": 5888, "hi": 5891, "source_card": "CARD-PIPE7-R95-ABLATION"},
+        "stage_p_train": {"lo": 5892, "hi": 5899, "source_card": "CARD-PIPE7-R95-ABLATION"},
+        "stage_p_validation": {"lo": 5900, "hi": 5907, "source_card": "CARD-PIPE7-R95-ABLATION"},
+        "stage_s_holdout": {"lo": 5908, "hi": 5915, "source_card": "CARD-PIPE7-R95-ABLATION"}
+      },
+      "new_seed_reservation": false,
+      "reward_retention": false,
+      "status": "PLAN_READY",
+      "note": "Behavior-neutral event attribution on already-consumed R95-ablation identities only; not fresh evidence and cannot authorize promotion."
+    },
     "pipe7_r95_replenishment_cycle": {
       "card": "CARD-PIPE7-R95-REPLENISHMENT-CYCLE",
       "branch": "exp/win/pipe7-r95-replenishment-cycle",

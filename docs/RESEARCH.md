@@ -1,5 +1,20 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 event attribution）
+
+`CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION` 是唯一 `PLAN_READY`，class 为 `DIAGNOSTIC`、
+`submission_capable=false`。连续三张 R95 生产候选已经把不确定性收窄：完整 R95 消融的正向效应
+远大于 market-only round-trip，但 replenishment-cycle 在新 instrumentation 上虽扩大 reserve 却没有
+动作差异。现有 train/validation/Stage-S artifact 又只有每局累计 telemetry：R95 消融让 R97
+`supply_buy_units` 分别减少 46、70、30，却无法证明更早被删的粮就是更晚补买的粮。
+
+本卡重放 `CARD-PIPE7-R95-ABLATION` 已消费的 `5888–5915`，不把它们重命名为新鲜数据，也不保存
+reward。Pipe7 与完整 R95-ablation 两条冻结 lineage 都加行为中性的事件 wrapper，并分别在同观察上
+与未插桩源逐动作核对；只记录 R95 trim、R97 supply、时间顺序和单位差。只有 train、validation、
+Stage S 三块都出现 parent-minus-ablation R97 正差、正差局都有更早 parent R95 trim、且覆盖至少两个
+考官家族，才记为 `SUPPORTS_EVENT_LINK`；这也只允许设计一张使用新 seed 的生产候选，不授权采用或
+上传。完整合同见 `src/agent/experiments/prereg/pipe7_r95_r97_event_attribution.json`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 R95 replenishment cycle）
 
 `CARD-PIPE7-R95-REPLENISHMENT-CYCLE` 已决定为
