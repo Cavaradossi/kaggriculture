@@ -4,8 +4,39 @@
   "current_incumbent_artifact_id": null,
   "artifacts": [
     {
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "submission_ids": [
+        "56280528"
+      ],
+      "canonical_sha256": "37fed1c1b83d1f9351fb0b7ff0202276f678d96696bfbf35d6631ecb4fcdb23a",
+      "canonical_sha256_v1": "b551b28346f8a2c40107cdd723b23586fa0a593de662f438b7aeb5c9923f6732",
+      "canonical_sha256_v2": "34f8e07cbb07e183e6930b91c0b6f169c68767a4423bf3c0a05217ddb737f80c",
+      "canonical_sha256_v3": "37fed1c1b83d1f9351fb0b7ff0202276f678d96696bfbf35d6631ecb4fcdb23a",
+      "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+      "package_sha256": "44738db04f9cc7a6d3012c7aea1ec9f3804969488cecbcf65dd527b7ea7040bf",
+      "source": "dist/sub-pipe7-repaired-isolated.tar.gz",
+      "behavior_fingerprint": "ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf",
+      "source_tag": "sub/2026-09-16-pipe7-repaired-isolated-56280528",
+      "status": "UPLOADED_WAITING_PUBLIC",
+      "restore_eligible": false,
+      "license_review": "UNVERIFIED_REPAIRED_SOURCE",
+      "evidence": "src/agent/experiments/results/oss_late_v45_screen/decision.json",
+      "note": "Repaired-source reproduction of public Pipe7 successor. Original extracted main.py sha 3ee672a4 is not runnable due a backslash-continuation blank line; tracked repaired source sha 5f558cd3 removes exactly one blank line. Fresh H2H vs in-slot strongest V45 on seeds 5554-5569 was 15W/1D/0L clusters, 31W/0D/1L games, Wilson lower 0.759, 0 crash. Uploaded as challenger 56280528.",
+      "latest_public_observation": {
+        "captured_at": "2026-09-16T14:13:57.300000+00:00",
+        "source": "kaggle competitions submissions kaggriculture --csv via CLI immediately after upload",
+        "kind": "submission_status_observation",
+        "submission_id": "56280528",
+        "status": "PENDING",
+        "public_score": null,
+        "latest_two": true
+      }
+    },
+    {
       "artifact_id": "ART-SELF-H5-SALE-RACE",
-      "submission_ids": ["56277621"],
+      "submission_ids": [
+        "56277621"
+      ],
       "canonical_sha256": "8873d224ed6510435799b2cd63ae7cd3ec691ebee7bf40016823272f09357152",
       "canonical_sha256_v1": "75433c49d476a878cc6a6d97457e6bd90250b1dd3b80eb0e745acd0fd9287e3f",
       "canonical_sha256_v2": "0763504af8797ab342cdda85ad40e44e129539471be96dca43370ed836e2d02f",
@@ -314,8 +345,8 @@
   ],
   "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
   "anchor_submission_ids": [
-    "56266203",
-    "56258575"
+    "56280528",
+    "56277621"
   ],
-  "anchor_captured_at": "2026-09-16T08:36:33+00:00"
+  "anchor_captured_at": "2026-09-16T14:13:57.300000+00:00"
 }

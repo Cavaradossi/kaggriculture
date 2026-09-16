@@ -1,5 +1,51 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，OSS Pipe7 repaired challenger）
+
+`CARD-OSS-PIPE7-REPAIRED-ISOLATED` 已完成最新公开代码刷新、去重、V45 直接
+H2H、发布检查并上传，状态为 `UPLOADED_WAITING_PUBLIC`，class 事后登记为
+`PRODUCTION_CANDIDATE`。本卡由操作者明确要求“线上有新开源代码则入库去重，能打赢
+V45 就上线”触发；执行时无独立 `PLAN_READY`，因此所有 seed 与结论必须按本节和
+`src/agent/experiments/results/oss_late_v45_screen/decision.json` 的 caveat 阅读。
+
+Kaggle code 列表使用 `--search kaggriculture` / `dateRun`。V45 后的新来源中，
+`flexonafft/kaggriculture-multi-route-farming-agent`、
+`ayodejiibrahimlateef/kaggriculture-cloning-v45-open-78-experiment`、
+`kunaldesale2408/kaggriculture-2026-v1` 与 Ahmed V45 的 decoded `main.py`
+SHA-256 同为 `2536d41e...f210d94`，判为 V45 克隆；`evgendvorkin/kaggriculture`
+源码不同，但 2 个 seed 双座位对 V45 为 `0W/2D/0L` clusters；
+`hesoponyo/pure-rl-agent-bc-ppo-self-play` 单 seed smoke 超出 intake 时间预算后中断。
+
+唯一显示增益的新增包来自
+`xuanzhang001/kaggriculture-pipe7-public-top1` 与
+`nathanjacob/kaggriculture-pipe-7-wheat-microstructure`，二者 decoded `main.py`
+SHA-256 相同：`3ee672a4...0d64a3`。原始提取文件不可运行：第 696 行因反斜杠续行后
+空行触发 `SyntaxError: expected ':'`。本卡只做一处机械修复：删除该续行空行，
+得到 tracked repaired source
+`src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py`，
+SHA-256 `5f558cd3...8b95d0`。因此该候选是 **repaired-source reproduction**，
+不是 byte-exact upstream capture；license 仍 `UNVERIFIED`。
+
+注意一次执行偏差：初始 smoke/confirmation 误用了 V45 commitment-finance 已封存的
+`5522–5532` 区间，已标为 `CONTAMINATED_DO_NOT_USE_FOR_AUTHORIZATION`，不得作为上传门。
+真正授权来自 fresh promotion H2H：seeds `5554–5569`、双座位、控制为在槽最强 V45
+`56266203`，结果为 `15W/1D/0L` seed clusters、`31W/0D/1L` games、
+Wilson95 下界 `0.759`、0 crash。seed `5566` 双座位一胜一负，因此按 seed 聚类为平。
+
+发布检查：package `dist/sub-pipe7-repaired-isolated.tar.gz`，canonical v3
+`37fed1c1b83d1f9351fb0b7ff0202276f678d96696bfbf35d6631ecb4fcdb23a`；
+empty-dir package smoke 选择 `agent/2`、无外部模块、step-0 非空；`boundary_scan`
+OK；root `smoke720` OK；`run_episode` seed `5532` 对 V45 为 `DONE/DONE`
+且 `120279` vs `120043`；全量 pytest `794 passed, 93 deselected`；
+`submission_guard` allowed，fresh behavior fingerprint
+`ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf`。
+
+上传：`56280528`，上传时间 **2026-09-16T14:13:57.300000+00:00**，
+Kaggle CLI 上传后状态 `PENDING`，latest-two 为 `{56280528, 56277621}`，
+今日剩余 2 次提交。V45 `56266203` 已被挤出 latest-two；这正是本卡最大的线上风险，
+因此至少等到 **2026-09-16T16:13:57.300000+00:00** 且有足够 public episodes 后再
+判断，不按 PENDING 或早期 publicScore 轮换。
+
 ## 当前研究卡状态（2026-09-16，V45 commitment-finance macro）
 
 `CARD-V45-COMMITMENT-FINANCE-MACRO` 已决定为
