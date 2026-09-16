@@ -115,3 +115,13 @@ def test_instrumentation_summary_clusters_by_seed():
     assert summary["accepted_seed_clusters"] == 1
     assert summary["behavior_different_seed_clusters"] == 1
     assert summary["roundtrip_units"] == 2
+
+def test_stage_s_failure_closes_direct_pipe7_promotion():
+    stage = json.loads((ROOT / "src/agent/experiments/results/pipe7_r95_neutral_roundtrip/stage_s_holdout.json").read_text(encoding="utf-8"))["summary"]
+    assert stage["mean_game_margin_delta"] > 0
+    assert stage["hard_failures"] == 0
+    assert stage["overall"]["wilson_low"] <= 0.5
+    registry = json.loads((ROOT / "src/agent/experiments/prereg/seed_registry.json").read_text(encoding="utf-8"))
+    promotion = registry["reserved_future_blocks"]["pipe7_r95_neutral_roundtrip"]["pipe7_promotion_h2h"]
+    assert promotion["sealed_unread"] is True
+    assert promotion["closed"] is True

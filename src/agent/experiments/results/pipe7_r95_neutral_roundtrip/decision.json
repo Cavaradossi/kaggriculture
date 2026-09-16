@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "pipe7_r95_neutral_roundtrip_decision",
+  "card_id": "CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP",
+  "decision": "DECIDED_REJECT_STAGE_S_WILSON",
+  "instrumentation": {"games": 24, "done_done": 24, "accepted": 24, "roundtrip_units": 120, "accepted_seed_clusters": 4, "behavior_different_seed_clusters": 4, "parity_checks": 24, "hard_failures": 0, "certificate_errors": 0, "parity_errors": 0, "errors": 0},
+  "stage_p_train": {"seed_clusters": "4W/4D/0L", "paired_score": 0.6041666666666666, "mean_game_margin_delta": 0.7083333333333334, "cvar10_game_margin_delta": 0.0, "hard_failures": 0},
+  "stage_p_validation": {"seed_clusters": "3W/5D/0L", "paired_score": 0.6875, "mean_game_margin_delta": 1.0833333333333333, "cvar10_game_margin_delta": 0.0, "hard_failures": 0},
+  "stage_s_holdout": {"seed_clusters": "3W/5D/0L", "paired_score": 0.6041666666666666, "wilson_low": 0.28979226737347363, "mean_game_margin_delta": 0.625, "cvar10_game_margin_delta": 0.0, "hard_failures": 0, "gate": "FAIL_WILSON_LOW_NOT_ABOVE_0_5"},
+  "unread_closed_blocks": {"pipe7_promotion_h2h": [5960, 5975]},
+  "production_changed": false,
+  "uploaded": false,
+  "next": "STOP_AND_REPORT_PORTFOLIO_SYNTHESIS_REQUIRED"
+}

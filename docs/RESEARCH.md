@@ -2,7 +2,7 @@
 
 ## 当前研究卡状态（2026-09-17，Pipe7 R95-neutral round-trip）
 
-`CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP` 是唯一 `PLAN_READY`，class 为
+`CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP` 已决定为 `DECIDED_REJECT_STAGE_S_WILSON`，class 为
 `PRODUCTION_CANDIDATE`、`submission_capable=true`。上一张完整 R95 消融在 train、validation、
 Stage S 均有正向 point estimate，但 Stage S Wilson 门失败，不能补样本追认。新的瓶颈是区分收益
 来自额外 WHEAT 物理持有，还是 R95 删除的共享 market quote path。
@@ -18,6 +18,24 @@ observation 再做完整 shed parity；否则返回 Pipe7。真实 cash 会受 o
 next-step parity；Stage P train `5936–5943`、validation `5944–5951` 要求非劣；Stage S
 `5952–5959` 要求严格增益；Pipe7 direct promotion `5960–5975` 必须严格通过。完整合同见
 `src/agent/experiments/prereg/pipe7_r95_neutral_roundtrip.json`。
+
+第一次 instrumentation 因 suffix 误用未导入的 `deepcopy` 而 72 次 fail-closed；第二次已产生正确
+行为，但把 48 次正常证书拒绝误标为 errors。两次原始产物均保留。冻结修复版最终为 24/24
+`DONE/DONE`，72 次 eligible、24 次 accepted、120 round-trip units，4/4 seed clusters 行为不同，
+24/24 next-step complete-shed parity，0 hard/certificate/parity/runtime error；48 次不适用状态正常
+返回 Pipe7。
+
+Stage P train `5936–5943` 为 4W/4D/0L、mean `+0.708`、CVaR10 `0`；validation
+`5944–5951` 为 3W/5D/0L，三个考官均 score `0.6875`，mean `+1.083`、CVaR10 `0`。
+独立 Stage S `5952–5959` 为 3W/5D/0L、score `0.6042`、mean `+0.625`、CVaR10 `0`、
+0 hard failure，但 Wilson95 lower bound 仅 `0.2898`，严格 `>0.5` 门失败；Tschinkel 为
+0W/8D。Pipe7 promotion `5960–5975` 未读并关闭。
+
+可迁移结论是：经 own-state 等价证书隔离出的共享 quote-path effect 在三层均非负，但量级只有
+约 `+0.6` 至 `+1.1` mean margin，证据不足以晋级；完整 R95 消融的 `+12.9` 至 `+16.3`
+量级主要不能由该 market-only effect 解释，更可能来自额外 WHEAT 的后续物理 continuation。
+不得扩大 round-trip 数量或补样本追认。当前 `STOP_AND_REPORT`，没有 `PLAN_READY`；production、
+package 与上传均未改变。
 
 ## 当前研究卡状态（2026-09-17，Pipe7 R95 ablation）
 

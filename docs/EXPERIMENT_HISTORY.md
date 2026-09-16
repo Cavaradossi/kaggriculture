@@ -1,5 +1,31 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 — Pipe7 R95-neutral round-trip rejected at strict Stage S
+
+- **Card / branch**: `CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP` /
+  `exp/win/pipe7-r95-neutral-roundtrip`; `PRODUCTION_CANDIDATE`.
+- **Question**: can the benefit of full R95 removal be isolated to its temporary
+  shared-market quote path while retaining Pipe7's own physical continuation?
+- **Implementation**: when R95 reduced BUY WHEAT `Q` to `q`, a pinned no-opponent
+  simulator required exact cash/shed/market equality before restoring BUY `Q`
+  and appending SELL `Q-q`. Unknown or unequal states returned exact Pipe7.
+- **Instrumentation**: two failed measurement attempts are preserved: attempt 1
+  was a missing-name runtime fail-closed; attempt 2 misclassified expected
+  certificate rejection as error. The frozen repair produced 24/24 DONE, 24
+  accepted events / 120 units across 4/4 clusters, 24/24 next-step shed parity,
+  and zero hard/certificate/parity/runtime error.
+- **Stage P**: train was 4W/4D/0L, mean `+0.708`, CVaR10 `0`; validation was
+  3W/5D/0L, all three opponent scores `0.6875`, mean `+1.083`, CVaR10 `0`.
+- **Stage S / decision**: 3W/5D/0L, score `0.6042`, mean `+0.625`, CVaR10
+  `0`, zero hard failure, but Wilson95 low `0.2898`: `DECIDED_REJECT_STAGE_S_WILSON`.
+  Tschinkel was saturated at 0W/8D.
+- **Interpretation**: the certified market-only effect is consistently nonnegative
+  but tiny. It does not explain most of the full R95-ablation gain, which more
+  likely comes from the physical continuation of extra WHEAT.
+- **Data boundary**: direct Pipe7 promotion `5960–5975` stayed unread and is
+  closed. Production, package and upload were unchanged.
+- **Evidence**: `src/agent/experiments/results/pipe7_r95_neutral_roundtrip/`.
+
 ## 2026-09-17 — Pipe7 R95 ablation rejected at strict Stage S
 
 - **Card / branch**: `CARD-PIPE7-R95-ABLATION` / `exp/win/pipe7-r95-ablation`;

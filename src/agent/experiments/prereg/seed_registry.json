@@ -634,13 +634,13 @@
     "pipe7_r95_neutral_roundtrip": {
       "card": "CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP",
       "branch": "exp/win/pipe7-r95-neutral-roundtrip",
-      "instrumentation": {"lo": 5932, "hi": 5935},
-      "stage_p_train": {"lo": 5936, "hi": 5943, "sealed_unread": true},
-      "stage_p_validation": {"lo": 5944, "hi": 5951, "sealed_unread": true},
-      "stage_s_holdout": {"lo": 5952, "hi": 5959, "sealed_unread": true},
-      "pipe7_promotion_h2h": {"lo": 5960, "hi": 5975, "sealed_unread": true},
-      "status": "PLAN_READY",
-      "note": "Certified R95-neutral WHEAT BUY/SELL round-trip; preserve Pipe7 own-state continuation while exposing only the shared quote path."
+      "instrumentation": {"lo": 5932, "hi": 5935, "consumed": true},
+      "stage_p_train": {"lo": 5936, "hi": 5943, "consumed": true},
+      "stage_p_validation": {"lo": 5944, "hi": 5951, "consumed": true},
+      "stage_s_holdout": {"lo": 5952, "hi": 5959, "consumed": true},
+      "pipe7_promotion_h2h": {"lo": 5960, "hi": 5975, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_STAGE_S_WILSON",
+      "note": "Instrumentation passed after preserving two failed measurement attempts. Train and validation passed non-inferiority. Stage S was 3W/5D/0L with positive mean but Wilson95 low 0.2898, so direct promotion stayed unread and is closed."
     },
     "pipe7_r95_ablation": {
       "card": "CARD-PIPE7-R95-ABLATION",
