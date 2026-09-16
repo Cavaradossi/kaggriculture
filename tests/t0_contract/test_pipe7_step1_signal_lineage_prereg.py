@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PREREG = ROOT / "src/agent/experiments/prereg/pipe7_step1_signal_lineage.json"
+RESULT = ROOT / "src/agent/experiments/results/pipe7_step1_signal_lineage/decision.json"
 
 
 def load_card():
@@ -13,11 +14,12 @@ def load_card():
 def test_card_is_complete_second_foundation_slot():
     card = load_card()
     assert card["class"] == "FOUNDATION"
-    assert card["status"] == "PLAN_READY"
+    assert card["status"] == "DECIDED_REJECT_VALIDATION_NO_CLASS_SUPPORT"
     assert card["submission_capable"] is False
     assert card["model"]["candidate_count"] == 1
     assert card["model"]["no_hyperparameter_search"] is True
     assert "second consecutive" in card["portfolio_constraint"]
+    assert card["decision"]["next"] == "STOP_AND_REPORT_FORMAL_PORTFOLIO_SYNTHESIS_REQUIRED"
 
 
 def test_sources_are_hash_unique_and_lineages_do_not_cross_splits():
@@ -46,3 +48,14 @@ def test_features_exclude_identity_hidden_state_and_reward():
     for forbidden in ("seed", "source", "hash", "lineage", "private", "reward", "terminal"):
         assert forbidden not in features
     assert "Pipe7" in card["gates"]["consumer_boundary"]
+
+
+def test_validation_rejection_keeps_holdout_unread():
+    result = json.loads(RESULT.read_text(encoding="utf-8"))
+    assert result["decision"] == "DECIDED_REJECT_VALIDATION"
+    assert {row["label"] for row in result["train_rows"]} == {"SELL"}
+    assert {row["label"] for row in result["validation_rows"]} == {"SELL"}
+    assert result["validation_metrics"]["per_class"]["BUY"]["support"] == 0
+    assert result["validation_pass"] is False
+    assert result["holdout_rows"] == []
+    assert result["holdout_metrics"] is None

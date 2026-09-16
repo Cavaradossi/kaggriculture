@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-PIPE7-STEP1-SIGNAL-LINEAGE",
   "class": "FOUNDATION",
-  "status": "PLAN_READY",
+  "status": "DECIDED_REJECT_VALIDATION_NO_CLASS_SUPPORT",
   "submission_capable": false,
   "distance_to_upload": "one_separate_production_consumer_card_plus_full_release_gates",
   "problem_ids": ["OPP-01", "MARKET-01", "DISTILL-01"],
@@ -67,5 +67,12 @@
   "budgets": {"traces": "19 sources x 4 split-specific seeds x 2 seats = 152 two-turn traces maximum", "wall_clock": "<=15 minutes, one isolated pair at a time; stop immediately on source or validation failure", "memory": "single-process orchestration, two isolated children; no full-game replay retention", "online": "none"},
   "stop_conditions": ["source/engine identity mismatch", "known lineage crosses splits", "source load/two-turn failure", "private feature leakage", "validation support or metric failure", "holdout support or metric failure"],
   "deliverables": ["src/agent/experiments/prereg/pipe7_step1_signal_lineage.json", "derived split rows without raw replay", "frozen tree and decision JSON", "contract tests", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md"],
-  "portfolio_constraint": "This is the second consecutive FOUNDATION/DIAGNOSTIC decision slot. After it is decided, do not mark another non-production card PLAN_READY automatically; choose a PRODUCTION_CANDIDATE, STOP_AND_REPORT, or request explicit portfolio approval."
+  "portfolio_constraint": "This is the second consecutive FOUNDATION/DIAGNOSTIC decision slot. After it is decided, do not mark another non-production card PLAN_READY automatically; choose a PRODUCTION_CANDIDATE, STOP_AND_REPORT, or request explicit portfolio approval.",
+  "decision": {
+    "decided_at": "2026-09-16T16:41:01.746230+00:00",
+    "status": "DECIDED_REJECT_VALIDATION_NO_CLASS_SUPPORT",
+    "evidence": "src/agent/experiments/results/pipe7_step1_signal_lineage/decision.json",
+    "summary": "All 88 train and all 32 validation rows were SELL; BUY and OTHER support were zero. The fixed tree equaled the SELL majority baseline at macro-F1 0.333333. Validation failed the preregistered BUY/SELL support and improvement gates, so holdout remained unread.",
+    "next": "STOP_AND_REPORT_FORMAL_PORTFOLIO_SYNTHESIS_REQUIRED"
+  }
 }

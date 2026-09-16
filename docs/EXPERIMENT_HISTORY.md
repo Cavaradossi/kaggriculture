@@ -1,5 +1,29 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 — Pipe7 step-1 signal lineage validation rejection
+
+- **Card / branch**: `CARD-PIPE7-STEP1-SIGNAL-LINEAGE` /
+  `exp/win/pipe7-step1-signal-lineage`; `FOUNDATION`.
+- **Question**: does frozen Pipe7-Q5 post-step0 public state predict an unseen
+  source lineage's first effective step-1 WHEAT order direction?
+- **Identity boundary**: two raw line-696 failures were excluded before
+  preregistration. All 19 frozen sources in the card passed canonical hash and
+  raw load checks. Known derived/fork/clone lineage components stayed wholly in
+  one split.
+- **Result**: train seeds `5744–5747` yielded 88/88 `SELL` labels. Validation
+  seeds `5748–5751` yielded 32/32 `SELL` labels. The fixed depth-2 tree reduced
+  to constant `SELL`; its validation macro-F1 `0.333333` equaled the train
+  majority baseline, with BUY support and recall both zero.
+- **Decision**: `DECIDED_REJECT_VALIDATION_NO_CLASS_SUPPORT`. The observed
+  public-source panel contains no BUY/SELL classification branch at this node;
+  this does not establish universality outside the panel. Holdout `5752–5755`
+  stayed unread and is closed. No consumer, production, package, or upload
+  change was made.
+- **Portfolio boundary**: this was the second consecutive non-production card.
+  A third FOUNDATION/DIAGNOSTIC card cannot be marked ready automatically.
+- **Evidence**:
+  `src/agent/experiments/results/pipe7_step1_signal_lineage/decision.json`.
+
 ## 2026-09-17 — Pipe7 step-1 signal predictability source-gate rejection
 
 - **Card**: `CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY`, `FOUNDATION`.
