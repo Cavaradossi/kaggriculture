@@ -1,5 +1,28 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 — Pipe7 step-1 WHEAT netting
+
+- **Card / branch**: `CARD-PIPE7-STEP1-WHEAT-NETTING` /
+  `exp/win/pipe7-step1-wheat-netting`.
+- **Question**: can Pipe7's exact step-1 `SELL WHEAT 13` then
+  `BUY_PRODUCT WHEAT 5` prefix be replaced by algebraic `SELL WHEAT 8` while
+  proving the full parent continuation reconnects from online-observable state?
+- **Preregistered change**: one candidate, no quantity grid; transform only when
+  a pinned-engine completion bound proves both parent orders complete for the
+  declared opponent-order envelope. Otherwise execute Pipe7 unchanged.
+- **Instrumentation**: seeds `5688–5691`, both seats, Tschinkel / King / Two
+  Coins; 24 games, all `DONE/DONE`, zero hard failures. All 24 live parent
+  actions matched the eligible prefix, but the proof returned `unknown` in
+  24/24, yielding zero transforms and zero behavior-different seed clusters.
+  Rewards were neither stored nor used for selection.
+- **Decision**: `DECIDED_REJECT_INSTRUMENTATION_NO_PROVABLE_TRANSFORM`.
+  Requested quantities are not assumed to be completed quantities. Stage P and
+  every later block stayed unread and were closed. No production, package or
+  upload change.
+- **Evidence**:
+  `src/agent/experiments/results/pipe7_step1_wheat_netting/instrumentation.json`.
+
+
 ## 2026-09-16 CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT rejected
 
 - **Branch / prereg**: `exp/win/pipe7-joint-terminal-assignment`; prereg commit `c2735ae`;

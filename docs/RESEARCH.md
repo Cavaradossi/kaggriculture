@@ -2,7 +2,8 @@
 
 ## 当前研究卡状态（2026-09-16，Pipe7 step-1 wheat netting）
 
-`CARD-PIPE7-STEP1-WHEAT-NETTING` 是当前唯一 `PLAN_READY`，class 为
+`CARD-PIPE7-STEP1-WHEAT-NETTING` 已决定为
+`DECIDED_REJECT_INSTRUMENTATION_NO_PROVABLE_TRANSFORM`，class 为
 `PRODUCTION_CANDIDATE`、`submission_capable=true`。上一张 joint-terminal 卡失败在候选表示
 爆炸；portfolio 因而退出终局邻域，比较了继续压缩终局任务、固定开局 Q、宽泛 market learner
 和一个高触发的结构事务。固定 Q 已关闭；宽泛 learner 尚无 teacher gap；终局压缩会沿失败惯性。
@@ -20,8 +21,16 @@ shared intraturn 报价变化是待闭环验证的因果通道，而非证书结
 instrumentation `5688–5691`、Stage P train `5692–5699`、validation `5700–5707`、
 Stage S holdout `5708–5715`、Pipe7 promotion `5716–5731`，均双座位；后块在前门通过前
 保持未读。Instrumentation 只看触发、行为差异、官方引擎 own-state parity 和运行时，不看奖励
-择优。完整合同见
-`src/agent/experiments/prereg/pipe7_step1_wheat_netting.json`。
+择优。结果为 24/24 `DONE/DONE`、0 hard failure；24/24 父动作形状 eligible，但 fail-closed
+parent-completion proof 全部返回 `unknown`，因此 0 transform、0 behavior-different seed cluster。
+请求的 `SELL 13` 不能在没有完成性证明时当作实际成交 13，再与 `BUY 5` 代数相消；放宽证明或
+直接净成 8 都会破坏本卡的唯一安全前提。Instrumentation 硬门失败，Stage P train
+`5692–5699`、validation `5700–5707`、Stage S `5708–5715` 和 Pipe7 promotion
+`5716–5731` 全部保持未读并关闭；没有 production、package 或上传变化。完整合同和证据见
+`src/agent/experiments/prereg/pipe7_step1_wheat_netting.json` 与
+`src/agent/experiments/results/pipe7_step1_wheat_netting/instrumentation.json`。当前重新进入
+`STOP_AND_REPORT`，没有 `PLAN_READY`；不得在本分支改成数量搜索或按已见 opponent action
+补齐证明。
 
 ## 当前研究卡状态（2026-09-16，Pipe7 joint terminal assignment）
 

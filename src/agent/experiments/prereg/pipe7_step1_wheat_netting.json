@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-PIPE7-STEP1-WHEAT-NETTING",
   "class": "PRODUCTION_CANDIDATE",
-  "status": "PLAN_READY",
+  "status": "DECIDED_REJECT_INSTRUMENTATION_NO_PROVABLE_TRANSFORM",
   "submission_capable": true,
   "distance_to_upload": "instrumentation_then_stage_p_train_validation_then_stage_s_holdout_then_pipe7_and_current_strongest_promotion_h2h_then_release",
   "problem_ids": ["MECH-01", "MARKET-01", "VALUE-01", "EVAL-01", "POLICY-01"],
@@ -117,5 +117,11 @@
     "src/agent/experiments/results/pipe7_step1_wheat_netting artifacts",
     "docs/RESEARCH.md and docs/EXPERIMENT_HISTORY.md",
     "release evidence and docs/SUBMISSIONS.md only after an actual upload"
-  ]
+  ],
+  "decision": {
+    "decided_at": "2026-09-16T16:49:00+00:00",
+    "status": "DECIDED_REJECT_INSTRUMENTATION_NO_PROVABLE_TRANSFORM",
+    "evidence": "src/agent/experiments/results/pipe7_step1_wheat_netting/instrumentation.json",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
 }
