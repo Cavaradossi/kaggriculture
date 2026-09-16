@@ -52,7 +52,7 @@
   },
   "teacher_oracle": {
     "execution": "pinned official engine for exactly two submitted turns with each frozen opponent prefix; no analytic P&L ranking",
-    "hard_filter": "DONE execution; every inserted market order succeeds; after submitted turn 2, own tiles, farmer/hands positions and count, inventories, shed, seeds, unlocked land, hires_today, and all non-money farm fields exactly equal V45 parent for every scenario; no parent obligation is dropped",
+    "hard_filter": "Both exact env.step calls complete without exception and both players remain ACTIVE after submitted turn 2; every unit of every inserted BUY_PRODUCT/SELL order is confirmed successful by instrumenting the pinned engine _commit_unit return value for our farm; after submitted turn 2, own tiles, farmer/hands positions and count, inventories, shed, seeds, unlocked land, hires_today, and all non-money farm fields exactly equal V45 parent for every scenario; the next unexecuted parent action is identical to control; no parent obligation is dropped",
     "ranking": "retain candidates with worst-scenario own-money delta > 0; collapse behavior-identical candidates; choose at most one representative per grammar by lexicographic worst cash delta, mean cash delta, fewer orders, then canonical action JSON; from those choose at most four non-parent candidates by the same ordering",
     "stop": "If no non-parent candidate survives the hard filter with positive worst-scenario cash delta, DECIDED_REJECT_TEACHER_GATE and do not consume Stage P seeds."
   },

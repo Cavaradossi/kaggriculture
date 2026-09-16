@@ -30,6 +30,10 @@ def test_teacher_is_hash_locked_seen_replay_stress_only():
     assert "already seen" in teacher["selection"]
     assert "cannot support a promotion or win-rate claim" in teacher["boundary"]
     assert card["teacher_oracle"]["ranking"].startswith("retain candidates with worst-scenario own-money delta > 0")
+    hard_filter = card["teacher_oracle"]["hard_filter"]
+    assert "both players remain ACTIVE" in hard_filter
+    assert "_commit_unit return value" in hard_filter
+    assert "next unexecuted parent action is identical" in hard_filter
 
 
 def test_splits_are_disjoint_sequential_and_registered():
