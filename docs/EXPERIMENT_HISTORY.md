@@ -1,5 +1,23 @@
 # Kaggriculture Experiment History
 
+## 2026-09-16 CARD-V45-ROBUST-OPENING-TRANSACTION
+
+- **分支 / 父包**：`exp/win/v45-robust-opening-transaction`，source-locked V45
+  `2536d41e…f210d94`；机制对照和预注册时 promotion control 均为 V45。
+- **预注册**：`a4a2c93`，执行语义澄清 `10539af`，均先于实现和 outcome run。唯一变化限定为
+  step-0 结构事务；数量只从 40 个已见、hash-verified replay teacher 前缀导出。
+- **工具身份修复**：父包/replay 动作门发现旧 `obs_codec` 在 player 1 初始 observation 遗失
+  `step`，会使手动读取初始 state 的隔离代理安全 PASS。修复后要求两个座位的 V45 前两步精确
+  复现 replay；h5 vs V45 用相同 16 个 cell 重跑后双方现金和 outcome `16/16` 逐行一致，故其
+  `0W/0D/16L` 否决不受影响。其它旧证据不从这一次审计泛化。
+- **teacher**：40/40 raw hash 通过，17 个对手首回合 market 家族，17 个冻结数量，63 个候选。
+  single/split neutral 在首个反事实 cash delta 为 `0`；carry-feed 为 `+145` 但 physical state
+  不等价；legacy obligation 未完全执行订单。0 个候选通过联合硬门。
+- **决定**：`DECIDED_REJECT_TEACHER_GATE`。Stage P `5560–5567`、validation `5568–5575`、
+  Stage S `5576–5583`、promotion H2H `5584–5599` 均未读并关闭；不上传、不改 production、
+  不在本分支放宽门槛。证据：
+  `src/agent/experiments/results/v45_robust_opening_transaction/teacher.json`。
+
 ## 2026-09-16 CARD-V45-COMMITMENT-FINANCE-MACRO
 
 - **分支 / 父包**：`exp/win/commitment-finance-macro`，source-locked V45

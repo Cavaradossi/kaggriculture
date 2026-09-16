@@ -13,7 +13,7 @@ def load(path):
 
 def test_card_is_bounded_production_candidate_with_current_direct_control():
     card = load(PREREG)
-    assert card["status"] == "PLAN_READY"
+    assert card["status"] == "DECIDED_REJECT_TEACHER_GATE"
     assert card["class"] == "PRODUCTION_CANDIDATE"
     assert card["submission_capable"] is True
     assert card["controls"]["mechanism_control"]["artifact_id"] == "ART-AHMED-V45-ISOLATED"
@@ -49,7 +49,7 @@ def test_splits_are_disjoint_sequential_and_registered():
     assert len(flat) == len(set(flat))
     registry = load(SEEDS)
     allocation = registry["consumed_allocations"]["v45_robust_opening_transaction"]
-    assert allocation["status"] == "PLAN_READY"
+    assert allocation["status"] == "DECIDED_REJECT_TEACHER_GATE"
     assert allocation["promotion_h2h"] == {"lo": 5584, "hi": 5599, "sealed_unread": True}
     assert "5560-5599" in registry["do_not_reuse"]
 

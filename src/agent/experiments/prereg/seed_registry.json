@@ -583,8 +583,8 @@
       "stage_p_validation": {"lo": 5568, "hi": 5575, "sealed_unread": true},
       "stage_s_holdout": {"lo": 5576, "hi": 5583, "sealed_unread": true},
       "promotion_h2h": {"lo": 5584, "hi": 5599, "sealed_unread": true},
-      "status": "PLAN_READY",
-      "note": "Teacher generation consumes only already-seen replay prefixes. Do not read Stage P seeds unless the exact two-turn teacher gate passes; later blocks remain sequentially sealed."
+      "status": "DECIDED_REJECT_TEACHER_GATE",
+      "note": "Teacher generation consumed only already-seen replay prefixes and produced no qualifying non-parent candidate. Stage P 5560-5567, validation 5568-5575, holdout 5576-5583, and promotion H2H 5584-5599 remain sealed unread and are closed for this card."
     }
   },
   "reserved_future_blocks": {

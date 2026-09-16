@@ -12,7 +12,7 @@ from copy import deepcopy
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def _isolated_agent_worker(path, connection):
+def _isolated_agent_worker(path, connection, reload_on_reset=False):
     try:
         for key, value in (
             ("OPENBLAS_NUM_THREADS", "1"),
@@ -22,27 +22,33 @@ def _isolated_agent_worker(path, connection):
         ):
             os.environ.setdefault(key, value)
         root = os.path.dirname(os.path.abspath(path))
-        os.chdir(root)
-        for name in list(sys.modules):
-            if name == "main" or name == "src" or name.startswith("src."):
-                del sys.modules[name]
-        sys.path[:] = [
-            entry for entry in sys.path
-            if os.path.abspath(entry or os.curdir) != ROOT
-        ]
-        sys.path.insert(0, root)
-        namespace = {"__file__": path, "__name__": "__isolated_agent__"}
-        with open(path, encoding="utf-8") as source:
-            exec(compile(source.read(), path, "exec"), namespace)
-        if "agent" in namespace and callable(namespace["agent"]):
-            agent = namespace["agent"]
-        elif "king_v4e_rc4" in namespace and callable(namespace["king_v4e_rc4"]):
-            agent = namespace["king_v4e_rc4"]
-        else:
-            callables = [value for value in namespace.values() if callable(value)]
-            if not callables:
-                raise RuntimeError("no callable found in %s" % path)
-            agent = callables[-1]
+
+        def load_target():
+            os.chdir(root)
+            for name in list(sys.modules):
+                if name == "main" or name == "src" or name.startswith("src."):
+                    del sys.modules[name]
+            sys.path[:] = [
+                entry for entry in sys.path
+                if os.path.abspath(entry or os.curdir) != ROOT
+            ]
+            if root not in sys.path:
+                sys.path.insert(0, root)
+            loaded = {"__file__": path, "__name__": "__isolated_agent__"}
+            with open(path, encoding="utf-8") as source:
+                exec(compile(source.read(), path, "exec"), loaded)
+            if "agent" in loaded and callable(loaded["agent"]):
+                target = loaded["agent"]
+            elif "king_v4e_rc4" in loaded and callable(loaded["king_v4e_rc4"]):
+                target = loaded["king_v4e_rc4"]
+            else:
+                callables = [value for value in loaded.values() if callable(value)]
+                if not callables:
+                    raise RuntimeError("no callable found in %s" % path)
+                target = callables[-1]
+            return loaded, target
+
+        namespace, agent = load_target()
 
         def reset_target_state():
             hook = namespace.get("reset_sessions")
@@ -55,7 +61,10 @@ def _isolated_agent_worker(path, connection):
             if message is None:
                 break
             if message == ("reset",):
-                reset_target_state()
+                if reload_on_reset:
+                    namespace, agent = load_target()
+                else:
+                    reset_target_state()
                 connection.send(("reset", None))
                 continue
             if message == ("telemetry",):
@@ -78,13 +87,13 @@ class IsolatedFileAgent:
     """Callable proxy whose imports cannot leak across competing worktrees."""
 
     def __init__(self, path, startup_timeout=60.0, action_timeout=30.0,
-                 reset_timeout=10.0):
+                 reset_timeout=10.0, reload_on_reset=False):
         context = mp.get_context("spawn")
         parent, child = context.Pipe()
         self._connection = parent
         self._process = context.Process(
             target=_isolated_agent_worker,
-            args=(os.path.abspath(path), child),
+            args=(os.path.abspath(path), child, bool(reload_on_reset)),
             daemon=False,
         )
         self._process.start()
@@ -101,7 +110,7 @@ class IsolatedFileAgent:
     def __call__(self, observation, configuration):
         from tools.obs_codec import encode_observation
         try:
-            self._connection.send((encode_observation(observation),
+            self._connection.send((encode_observation(observation, configuration),
                                    configuration))
         except (BrokenPipeError, EOFError, OSError) as exc:
             raise RuntimeError("isolated agent pipe failed") from exc
