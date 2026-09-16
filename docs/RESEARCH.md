@@ -1,5 +1,27 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，V45 robust opening transaction）
+
+`CARD-V45-ROBUST-OPENING-TRANSACTION` 是当前唯一 `PLAN_READY`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。上一张 commitment-finance 卡在 train
+无触发后，portfolio 没有扩大那个 trigger，而是比较了宽泛 planner、继续 late-market 旋钮、
+整局 RL 与开局事务四条路线。开局事务优先，因为 V45 的 `EXP284` 每局必触发、尚未因果拆分，
+且父包前两回合之后可完整接回；它允许用精确引擎处理共享报价与资金义务，不依赖不完整 P&L。
+
+本卡不手调 WHEAT `Q`。它冻结 V45 catalog SHA-256 `c3038ac0…81632` 中前 40 个已见、
+非自对弈、raw hash 可核的 episode 作为 teacher-train 情景；portfolio 检查已看到 17 种对手
+首回合市场家族。数量字母表只从这些动作与 V45 自身义务推导，枚举 single-neutral、
+split-neutral、carry-feed 和 legacy-obligation 四种结构语法；精确官方引擎两回合后，候选必须在
+每个情景上与 V45 own physical state 完全相同且 worst own-cash delta `>0`，最多编译 4 个。
+Replay 只生成 stress teacher，不作胜率或晋级证据。
+
+若 teacher 过门，Stage P train `5560–5567` 只能冻结一个候选；validation `5568–5575`、
+Stage S `5576–5583`、promotion H2H `5584–5599` 依次封存。晋级对照在预注册时为 V45
+`56266203`；上传前必须重新现查并直接击败当时在槽最强可恢复包。现查证据
+`replay_catalog/references/own-submission-state-2026-09-16T1400Z.json` 同时记录额度 3 和
+latest-two `{h5,V45}`；h5 仍是 `UPLOADED_FAILED_PROMOTION_CONTROL`。完整合同见
+`src/agent/experiments/prereg/v45_robust_opening_transaction.json`。
+
 ## 当前研究卡状态（2026-09-16，V45 commitment-finance macro）
 
 `CARD-V45-COMMITMENT-FINANCE-MACRO` 已决定为
