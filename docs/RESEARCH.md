@@ -1,5 +1,24 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 bounded carry）
+
+`CARD-PIPE7-R95-R97-CARRY` 是当前唯一 `PLAN_READY`，class 为 `PRODUCTION_CANDIDATE`、
+`submission_capable=true`。上一张行为中性诊断在已消费数据上确认：118 个 parent-minus-ablation R97
+正差 paired games 全部先有实际 R95 trim，四块差为 `+12/+46/+70/+30`，但 full ablation 为避免
+158 个后续 R97 units 共恢复了 1,638 units，范围过宽。
+
+本卡不加固定 buffer、天数或 `+1`。只有 Pipe7 R95 已实际 trim 后，才从原 48h 窗口末端开始，
+fail-closed 模拟冻结路线的己方单位位置；若在下一次计划正数 WHEAT BUY 之前找到首个满足 R97
+access/actor 语义的 WHEAT pickup，则建立其精确需求量的一次性 commitment。candidate 在后续 R95
+calls 中累计恢复的单位不得超过该 commitment，也不得超过原 parent BUY；R97 及所有后续 Pipe7
+层冻结。账本只证明 own-position/pickup demand，不模拟 shared price 或完整未来库存。
+
+全新 instrumentation `6020–6023` 必须先证明 certificate、行为差异、R95-only attribution、
+`restored<=commitment`，且 candidate R97 BUY 不高于 shadow Pipe7；Stage P train `6024–6031`、
+validation `6032–6039` 要求非劣，Stage S `6040–6047` 要求严格增益，Pipe7 direct promotion
+`6048–6063` 必须严格通过。完整合同见
+`src/agent/experiments/prereg/pipe7_r95_r97_carry.json`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 event attribution）
 
 `CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION` 已决定为
