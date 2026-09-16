@@ -14,7 +14,7 @@ def _load(path: Path):
 def test_card_is_a_bounded_production_candidate_with_separate_controls():
     card = _load(PREREG)
 
-    assert card["status"] == "PLAN_READY"
+    assert card["status"] == "DECIDED"
     assert card["class"] == "PRODUCTION_CANDIDATE"
     assert card["submission_capable"] is True
     assert card["controls"]["mechanism_control"]["artifact_id"] == "ART-AHMED-V45-ISOLATED"
@@ -41,7 +41,7 @@ def test_splits_are_disjoint_ordered_and_registered():
 
     registry = _load(SEEDS)
     allocation = registry["consumed_allocations"]["v45_commitment_finance_macro"]
-    assert allocation["status"] == "PLAN_READY"
+    assert allocation["status"] == "DECIDED_REJECT_STAGE_P_NO_TRIGGER"
     assert allocation["instrumentation"] == {"lo": 5510, "hi": 5513}
     assert allocation["promotion_h2h"] == {
         "lo": 5538,

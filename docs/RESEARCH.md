@@ -2,7 +2,8 @@
 
 ## 当前研究卡状态（2026-09-16，V45 commitment-finance macro）
 
-`CARD-V45-COMMITMENT-FINANCE-MACRO` 是当前唯一活动的 `PLAN_READY` 卡，class 为
+`CARD-V45-COMMITMENT-FINANCE-MACRO` 已决定为
+`DECIDED_REJECT_STAGE_P_NO_TRIGGER`，class 为
 `PRODUCTION_CANDIDATE`、`submission_capable=true`。正式 portfolio synthesis 比较了继续
 day 23-27 SELL/HIRE 旋钮、端到端整局 RL、宽泛 coupled planner 与承诺驱动事务四条路线：
 前三者分别被已决负证据、本机约 9 单核日/`1e8` steps 的预算、以及缺少单一可证伪变化所阻断；
@@ -23,6 +24,16 @@ Stage P 必须证明非劣与接回安全；Stage S 必须在异构活对手上�
 在 16 个新 seed、双座位的直接 H2H 中以 Wilson95 下界 `>0.5` 击败当时 promotion control，
 然后通过完整 release 与 submission guard。任一门失败即 `STOP_AND_REPORT`，不上传。
 完整合同见 `src/agent/experiments/prereg/v45_commitment_finance_macro.json`。
+
+instrumentation `5510–5513` 通过最低支持门：24 局中累计 24 个潜在缺种事件、6 个需融资事件，
+覆盖 2/4 trigger seed clusters 与 1/4 financing seed clusters，0 failure。随后 Stage P train
+`5514–5521` 给 parent 与四个非父 option 各跑 48 局；四个 option 均为
+`changed_seed_clusters=0/8`、paired score `0.5`、hard errors `0`。这些 0.5 全由逐局完全相同
+产生，不是活动候选的非劣证据，且违反预注册的“至少改变两个 seed cluster”门，因此本卡在
+Stage P 立即停止。validation `5522–5529`、holdout `5530–5537` 和 promotion H2H
+`5538–5553` 未读；不得事后放宽触发器或复用封存块。证据见
+`src/agent/experiments/results/v45_commitment_finance_macro/`。没有上传、production 改动或
+晋级结论；当前 `STOP_AND_REPORT`，没有 `PLAN_READY`。
 
 ## 当前研究卡状态（2026-09-16，V45 short-window teacher search）
 

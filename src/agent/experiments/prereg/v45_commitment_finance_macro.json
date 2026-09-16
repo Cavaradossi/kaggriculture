@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-V45-COMMITMENT-FINANCE-MACRO",
   "class": "PRODUCTION_CANDIDATE",
-  "status": "PLAN_READY",
+  "status": "DECIDED",
   "submission_capable": true,
   "distance_to_upload": "instrumentation_then_stage_p_train_validation_then_stage_s_holdout_then_direct_v45_promotion_gate_then_release",
   "problem_ids": ["MECH-01", "ECON-01", "MARKET-01", "SCHED-01", "VALUE-01", "EVAL-01", "POLICY-01"],
@@ -127,5 +127,15 @@
     "frozen candidate source and package identity",
     "docs/RESEARCH.md and docs/EXPERIMENT_HISTORY.md decision records",
     "release evidence and docs/SUBMISSIONS.md row only if an upload actually occurs"
-  ]
+  ],
+  "outcome": {
+    "decision": "DECIDED_REJECT_STAGE_P_NO_TRIGGER",
+    "instrumentation": "PASS: 2/4 triggered seed clusters, 1/4 financing seed clusters, 0 failures",
+    "stage_p_train": "FAIL: all four non-parent options changed 0/8 seed clusters; every paired result was an exact tie with V45 because the trigger did not occur",
+    "validation_read": false,
+    "holdout_read": false,
+    "promotion_h2h_read": false,
+    "upload_performed": false,
+    "next": "STOP_AND_REPORT and perform a fresh portfolio synthesis; do not widen the trigger or reuse sealed splits post hoc"
+  }
 }
