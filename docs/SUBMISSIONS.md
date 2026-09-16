@@ -94,6 +94,15 @@ Artifact ID / submission IDs / source commit
   与 latest-two 身份，但当时只有 1 局 validation、**0 局 public**；见
   `replay_catalog/references/submission-56277621-episode-snapshot-2026-09-16T1145Z.json`。
   未到 2h 窗口且没有公开对局，不作强度判断。
+- **独立复核（2026-09-16 20:4x，第三方执行；只补证据，不改上方不可变台账行）**：对**在槽最强 V45**
+  的直接 H2H —— seeds `5500–5507` × 双座位 = 16 局，**`0W/0D/16L`**（一局未胜），mean margin
+  `−2497.2`，**8/8 seed 全负**（逐 seed `−4990/−1543/−1919/−2582/−4192/−1451.5/−1559/−1741`），
+  Wilson95 `[0.0, 0.324]`，0 crash，`panel_resolution = RESOLVED`。两侧 main.py 均从登记 tar 解出并
+  **逐字节校验身份**（h5 `bb352cc9…85b3` / 324,001 B；V45 `2536d41e…0d94` / 329,112 B）。
+  证据：`src/agent/experiments/results/h5_vs_v45_promotion_control/{decision.json,h2h.jsonl,h2h_summary.json}`。
+  ⇒ 该候选对控制 V44 是 `13W/10D/1L`，但对在槽 V45 一局未胜 ⇒ **本 artifact 不应继续占用 latest-two 槽位**；
+  后续任何上传必须先在与 V45 的直接 H2H 中取胜。（seeds `5500–5507` 已消耗并登记进
+  `seed_registry.do_not_reuse`。）
 - **结论**：`UPLOADED_WAITING_PUBLIC`。这是自研行为增量，不是 V44 重包装；
   仍不得把本地 Wilson 门写成公开榜或最终排名保证。
 
