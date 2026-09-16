@@ -1,5 +1,32 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 — Pipe7 critical-bundle swap rejected at instrumentation
+
+- **Card / branch**: `CARD-PIPE7-CRITICAL-BUNDLE-SWAP` /
+  `exp/win/pipe7-critical-bundle-swap`; `PRODUCTION_CANDIDATE`.
+- **Question**: can one state-defined critical mature bundle per worker expose a
+  useful pairwise assignment inversion without the prior bundle cross-product?
+- **Implementation**: complete Pipe7 step-712 schedule remained candidate zero.
+  Each worker selected one minimum-slack/high-value reachable bundle; each
+  unordered worker pair proposed at most one cross-assignment. Exact own-state
+  simulation retained the prior full-parent sold-unit dominance certificate.
+- **Instrumentation**: seeds `5756–5759`, both seats, Tschinkel / King / Two
+  Coins. All 24 games were `DONE/DONE` with zero hard failures. Fourteen parent
+  planner calls all captured accepted complete Pipe7 plans. The generator built
+  114 schedules, at most 9 per call, with zero `C(n,2)` violations; all 114
+  reached exact simulation, zero timed out, and max planning was `63.84 ms`.
+- **Result / decision**: zero exact simulation produced a sold-unit dominance
+  certificate, so acceptance was zero and the instrumentation gate failed:
+  `DECIDED_REJECT_INSTRUMENTATION_NO_DOMINANCE`. This resolves the prior
+  representation/runtime defect but rejects this single-critical-bundle swap.
+  It does not authorize a second bundle, alternate ranking, or weaker
+  certificate post hoc.
+- **Data boundary**: Stage P `5760–5775`, Stage S `5776–5783`, and Pipe7
+  promotion `5784–5799` stayed unread and are closed. Production, package, and
+  upload were unchanged.
+- **Evidence**:
+  `src/agent/experiments/results/pipe7_critical_bundle_swap/instrumentation.json`.
+
 ## 2026-09-17 — Pipe7 step-1 signal lineage validation rejection
 
 - **Card / branch**: `CARD-PIPE7-STEP1-SIGNAL-LINEAGE` /

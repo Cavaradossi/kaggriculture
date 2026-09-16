@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "pipe7_critical_bundle_swap_decision",
+  "captured_at": "2026-09-16T16:54:15.8514336+00:00",
+  "source": "Derived from preregistered instrumentation artifact src/agent/experiments/results/pipe7_critical_bundle_swap/instrumentation.json",
+  "card_id": "CARD-PIPE7-CRITICAL-BUNDLE-SWAP",
+  "status": "DECIDED_REJECT_INSTRUMENTATION_NO_DOMINANCE",
+  "candidate_sha256": "7932950c5d7a72fdb834fc01f6d084e30a54f30dedc8b404550b396608551ee2",
+  "parent_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+  "instrumentation": {
+    "seeds": [5756, 5757, 5758, 5759],
+    "games": 24,
+    "done_done": 24,
+    "hard_failures": 0,
+    "parent_plan_calls": 14,
+    "parent_plan_accepted": 14,
+    "schedules_constructed": 114,
+    "max_schedules_per_call": 9,
+    "bound_violations": 0,
+    "exact_simulations": 114,
+    "certificates": 0,
+    "accepted": 0,
+    "timeouts": 0,
+    "max_planning_ms": 63.83890000870451
+  },
+  "later_blocks": {
+    "stage_p_train": "UNREAD_CLOSED",
+    "stage_p_validation": "UNREAD_CLOSED",
+    "stage_s_holdout": "UNREAD_CLOSED",
+    "pipe7_promotion": "UNREAD_CLOSED"
+  },
+  "production_changed": false,
+  "uploaded": false,
+  "next": "STOP_AND_REPORT_NO_PLAN_READY"
+}

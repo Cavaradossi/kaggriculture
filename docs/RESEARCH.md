@@ -2,7 +2,8 @@
 
 ## 当前研究卡状态（2026-09-17，Pipe7 critical-bundle swap）
 
-`CARD-PIPE7-CRITICAL-BUNDLE-SWAP` 是唯一 `PLAN_READY`，class 为
+`CARD-PIPE7-CRITICAL-BUNDLE-SWAP` 已决定为
+`DECIDED_REJECT_INSTRUMENTATION_NO_DOMINANCE`，class 为
 `PRODUCTION_CANDIDATE`、`submission_capable=true`。正式 portfolio synthesis 比较了三条路：
 step-1 signal 已因 train/validation 全部 `SELL` 而没有分类分支；继续扫 opening Q 或 terminal
 horizon 是已关闭旋钮；重新做宽泛 planner 又会重复候选爆炸。当前最高价值缺口来自已测的
@@ -22,8 +23,21 @@ overflow 不增、非参与者 acquisition 不变时才接管；明确 **No clai
 `5768–5775`、Stage S holdout `5776–5783`、Pipe7 direct promotion `5784–5799`，均双座位。
 Stage P 要求显式非劣，Stage S 要求独立严格增益，promotion 必须直接严格击败 submission
 `56280528` 对应的冻结 Pipe7；若晋级时 latest-two 另有更强或行为不同的可恢复包，再预注册新块
-追加同等直接门。完整合同见
-`src/agent/experiments/prereg/pipe7_critical_bundle_swap.json`。
+追加同等直接门。
+
+Instrumentation `5756–5759` 对三个异构考官双座位共 24 局，全部 `DONE/DONE`，0 hard
+failure。14 次 step-712 parent-plan 调用均接受完整 Pipe7 plan；bounded generator 共构造
+114 个 swap，单次最多 9，0 次越过 `C(n,2)`，114/114 均进入 exact simulation，0 timeout，
+最大规划 `63.84 ms`。但 114 次模拟均未得到逐产品 sold-unit dominance certificate，0
+acceptance。由此可分离两层结论：候选爆炸和 runtime 瓶颈已解决，但“每 worker 唯一 critical
+bundle 的互换”没有支配完整 Pipe7 continuation。Instrumentation 硬门失败，Stage P train
+`5760–5767`、validation `5768–5775`、Stage S `5776–5783`、Pipe7 promotion
+`5784–5799` 均未读并关闭；不得在本卡放宽证书、加入第二个 bundle 或改 slack/value 排序。
+
+当前 `STOP_AND_REPORT`，没有 `PLAN_READY`；下一张卡必须重新 portfolio synthesis，不能沿
+terminal pair-swap 惯性扩大候选。完整合同与证据见
+`src/agent/experiments/prereg/pipe7_critical_bundle_swap.json`、
+`src/agent/experiments/results/pipe7_critical_bundle_swap/instrumentation.json`。
 
 ## 当前研究卡状态（2026-09-17，Pipe7 step-1 signal lineage）
 

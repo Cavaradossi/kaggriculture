@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-PIPE7-CRITICAL-BUNDLE-SWAP",
   "class": "PRODUCTION_CANDIDATE",
-  "status": "PLAN_READY",
+  "status": "DECIDED_REJECT_INSTRUMENTATION_NO_DOMINANCE",
   "submission_capable": true,
   "distance_to_upload": "instrumentation_plus_stage_p_train_validation_plus_stage_s_holdout_plus_pipe7_promotion_plus_release_gates",
   "problem_ids": ["ASSIGN-01", "SCHED-01", "LEDGER-FEAS", "VALUE-01", "EVAL-01"],
@@ -55,5 +55,12 @@
   },
   "budgets": {"instrumentation": "24 candidate games", "stage_p_train": "96 candidate/parent games", "stage_p_validation": "96 games", "stage_s_holdout": "96 games", "pipe7_promotion_h2h": "32 games", "search": "at most C(n,2) schedules, no bundle cross-product, 80 ms hard cap", "wall_clock": "<=70 minutes elapsed before release with workers<=4; stop on first failed gate", "online": "no network, file writes, fitting, credentials, or dev-only environment variables"},
   "stop_conditions": ["identity mismatch", "parent is not complete wrapper-composed Pipe7 plan", "proposal count exceeds C(n,2)", "instrumentation lacks simulation or accepted certificate", "certificate false positive", "runtime cap failure", "Stage P non-inferiority failure", "Stage S improvement failure", "Pipe7/additional-control promotion failure or saturation", "release/quota/latest-two/recoverability/package/submission_guard failure"],
-  "deliverables": ["self-contained candidate source with self-developed markers", "tools/pipe7_critical_bundle_swap.py", "focused exact-model and engine differential tests", "result artifacts", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence and SUBMISSIONS update only after upload"]
+  "deliverables": ["self-contained candidate source with self-developed markers", "tools/pipe7_critical_bundle_swap.py", "focused exact-model and engine differential tests", "result artifacts", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence and SUBMISSIONS update only after upload"],
+  "decision": {
+    "decided_at": "2026-09-16T16:54:15.8514336+00:00",
+    "status": "DECIDED_REJECT_INSTRUMENTATION_NO_DOMINANCE",
+    "evidence": "src/agent/experiments/results/pipe7_critical_bundle_swap/instrumentation.json",
+    "summary": "All 24 games completed with zero hard failures. The bounded generator built 114 schedules, at most 9 per call with zero C(n,2) violations; all 114 reached exact simulation under the 80 ms cap, but none satisfied the full-parent sold-unit dominance certificate and none was accepted.",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
 }
