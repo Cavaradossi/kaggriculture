@@ -39,7 +39,8 @@
     "5644-5687",
     "5688-5731",
     "5732-5743",
-    "5744-5755"
+    "5744-5755",
+    "5756-5799"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -626,6 +627,17 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_critical_bundle_swap": {
+      "card": "CARD-PIPE7-CRITICAL-BUNDLE-SWAP",
+      "branch": "exp/win/pipe7-critical-bundle-swap",
+      "instrumentation": {"lo": 5756, "hi": 5759},
+      "stage_p_train": {"lo": 5760, "hi": 5767, "sealed_unread": true},
+      "stage_p_validation": {"lo": 5768, "hi": 5775, "sealed_unread": true},
+      "stage_s_holdout": {"lo": 5776, "hi": 5783, "sealed_unread": true},
+      "pipe7_promotion_h2h": {"lo": 5784, "hi": 5799, "sealed_unread": true},
+      "status": "PLAN_READY",
+      "note": "First card after the two-card non-production limit; bounded one-critical-bundle-per-worker exchange over the complete Pipe7 parent."
+    },
     "pipe7_step1_signal_lineage": {
       "card": "CARD-PIPE7-STEP1-SIGNAL-LINEAGE",
       "branch": "exp/win/pipe7-step1-signal-lineage",
