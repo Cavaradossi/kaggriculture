@@ -41,6 +41,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from tools.replay_io import discover_episode_files, load_episode  # noqa: E402
+
 SHOPS = {
     "BAKERY": ["EGG", "WHEAT"],
     "PIZZA_SHOP": ["MILK", "TOMATO", "WHEAT"],
@@ -116,8 +118,7 @@ def spearman(xs, ys):
 
 
 def analyse(path):
-    with open(path) as fh:
-        rep = json.load(fh)
+    rep = load_episode(path)
     steps = rep.get("steps") or []
     if not steps:
         return None
@@ -195,12 +196,7 @@ def analyse(path):
 
 def main():
     root = os.path.join(ROOT, "replay", "reference", "top-live")
-    targets = []
-    for dirpath, _dirs, files in os.walk(root):
-        for name in files:
-            if name.endswith(".json"):
-                targets.append(os.path.join(dirpath, name))
-    targets.sort()
+    targets = discover_episode_files(root)
     limit = int(os.environ.get("LIMIT", "0"))
     if limit:
         targets = targets[:limit]

@@ -3,6 +3,11 @@
 Python on Windows reads the WinINET proxy even when HTTP_PROXY is unset.
 A stale local proxy (commonly 127.0.0.1:7897) resets TLS to api.kaggle.com.
 Child processes inherit that unless NO_PROXY=* is set.
+
+This module is the single allowed place that sets NO_PROXY for Kaggle CLI child
+processes.  Shell commands should not sprinkle ad-hoc NO_PROXY assignments:
+call ``run_kaggle`` or pass ``kaggle_env()`` to subprocesses instead, so the
+proxy workaround remains explicit and auditable.
 """
 from __future__ import annotations
 

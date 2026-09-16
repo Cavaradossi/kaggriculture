@@ -240,7 +240,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("replay")
     ap.add_argument("--seat", type=int, default=None)
-    ap.add_argument("--ours", default="Hoo Woo", help="our team name")
+    ap.add_argument(
+        "--ours",
+        default=None,
+        help="team name to mark as ours; default accepts every operator alias",
+    )
     ap.add_argument("--winner", action="store_true", help="analyze winner seat")
     args = ap.parse_args()
     replay = load(args.replay)
@@ -251,9 +255,10 @@ def main():
     else:
         our_seat = detect_our_seat(replay, args.ours)
         if our_seat is None:
-            # top-player / no Hoo Woo present -> analyze the winner as template
+            # top-player / no operator alias present -> analyze the winner as template
             our_seat = winner_seat(replay)
-            print(f"(no '{args.ours}' seat; analyzing WINNER seat {our_seat})")
+            label = args.ours if args.ours is not None else "operator alias"
+            print(f"(no {label!r} seat; analyzing WINNER seat {our_seat})")
     rep = analyze(replay, our_seat)
     print_report(args.replay, rep)
 

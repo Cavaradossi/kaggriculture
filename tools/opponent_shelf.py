@@ -24,8 +24,13 @@ if str(ROOT) not in sys.path:
 DEFAULT_CATALOG = ROOT / "replay_catalog" / "opponent_shelf.json"
 DEFAULT_OPPONENTS = ROOT / "tests" / "fixtures" / "opponents"
 EXTRACT_ROOT = ROOT / ".research" / "open_source" / "extracted_agents"
-WHEAT_PULLS = Path(r"D:\project\kaggriculture-salemali7-opp-wheat\.research\open_source\pulls_20260909")
-MAIN_OSS = Path(r"D:\project\kaggriculture\.research\open_source")
+PULLS_20260909 = Path(
+    os.environ.get(
+        "KAGGRICULTURE_OSS_PULLS_20260909",
+        str(ROOT / ".research" / "open_source" / "pulls_20260909"),
+    )
+)
+MAIN_OSS = ROOT / ".research" / "open_source"
 
 REQUIRED = ("agent_id", "kind", "path", "source_sha256", "captured_at",
             "source", "license_status")
@@ -431,8 +436,8 @@ def _copy_file(src, dest):
 EXTRACT_SOURCES = [
     {
         "agent_id": "oss-shop-router-0909",
-        "notebook": WHEAT_PULLS / "yhay81__shop-router-0909" / "shop-router-0909.ipynb",
-        "source": "kaggle kernels pull yhay81/shop-router-0909 into wheat worktree pulls_20260909 (2026-09-09)",
+        "notebook": PULLS_20260909 / "yhay81__shop-router-0909" / "shop-router-0909.ipynb",
+        "source": "kaggle kernels pull yhay81/shop-router-0909 into pulls_20260909 (2026-09-09)",
         "aliases": [
             "aurax7/kaggriculture-shop-router-reactive-v2",
             "guruprasaathas111/kaggriculture-structured-economic-policy-v2",
@@ -440,8 +445,8 @@ EXTRACT_SOURCES = [
     },
     {
         "agent_id": "oss-shop-router-0908",
-        "notebook": WHEAT_PULLS / "yhay81__shop-router-0908" / "shop-router-0908.ipynb",
-        "source": "kaggle kernels pull yhay81/shop-router-0908 into wheat worktree pulls_20260909 (2026-09-09)",
+        "notebook": PULLS_20260909 / "yhay81__shop-router-0908" / "shop-router-0908.ipynb",
+        "source": "kaggle kernels pull yhay81/shop-router-0908 into pulls_20260909 (2026-09-09)",
         "aliases": [
             "navazshfathi/shop-router-0908",
             "nusrati/2715-6",
@@ -450,32 +455,32 @@ EXTRACT_SOURCES = [
     },
     {
         "agent_id": "oss-king-v4e-rc4-public",
-        "notebook": WHEAT_PULLS / "yamakawanin__king-v4e-rc4" / "king-v4e-rc4.ipynb",
-        "fallback": WHEAT_PULLS / "extracted" / "yamakawanin_main.py",
+        "notebook": PULLS_20260909 / "yamakawanin__king-v4e-rc4" / "king-v4e-rc4.ipynb",
+        "fallback": PULLS_20260909 / "extracted" / "yamakawanin_main.py",
         "source": "decoded King-v4e RC4 notebook main.py SHA 26ffba52; not the packaged fixture",
         "aliases": [],
     },
     {
         "agent_id": "oss-seven-turn-rescue",
-        "notebook": WHEAT_PULLS / "dmitriigluzdov__kaggriculture-seven-turn-rescue-best-lb-2800" / "kaggriculture-seven-turn-rescue-best-lb-2800.ipynb",
+        "notebook": PULLS_20260909 / "dmitriigluzdov__kaggriculture-seven-turn-rescue-best-lb-2800" / "kaggriculture-seven-turn-rescue-best-lb-2800.ipynb",
         "source": "kaggle kernels pull dmitriigluzdov/kaggriculture-seven-turn-rescue-best-lb-2800 (2026-09-09)",
         "aliases": ["flexonafft/kaggriculture-most-powerfull-route"],
     },
     {
         "agent_id": "oss-tschinkel-93-8",
-        "notebook": WHEAT_PULLS / "thomastschinkel__kaggriculture-93-8-win-rate-public-state-router" / "kaggriculture-93-8-win-rate-public-state-router.ipynb",
+        "notebook": PULLS_20260909 / "thomastschinkel__kaggriculture-93-8-win-rate-public-state-router" / "kaggriculture-93-8-win-rate-public-state-router.ipynb",
         "source": "kaggle kernels pull thomastschinkel/kaggriculture-93-8-win-rate-public-state-router (2026-09-09)",
         "aliases": [],
     },
     {
         "agent_id": "oss-tschinkel-95-5",
-        "notebook": WHEAT_PULLS / "thomastschinkel__kaggriculture-95-5-win-rate-via-replay-routing" / "kaggriculture-95-5-win-rate-via-replay-routing.ipynb",
+        "notebook": PULLS_20260909 / "thomastschinkel__kaggriculture-95-5-win-rate-via-replay-routing" / "kaggriculture-95-5-win-rate-via-replay-routing.ipynb",
         "source": "kaggle kernels pull thomastschinkel/kaggriculture-95-5-win-rate-via-replay-routing (2026-09-09)",
         "aliases": [],
     },
     {
         "agent_id": "oss-farming-score",
-        "notebook": WHEAT_PULLS / "lynnsakurai__farming-score-a-mathematical-approach" / "farming-score-a-mathematical-approach.ipynb",
+        "notebook": PULLS_20260909 / "lynnsakurai__farming-score-a-mathematical-approach" / "farming-score-a-mathematical-approach.ipynb",
         "source": "kaggle kernels pull lynnsakurai/farming-score-a-mathematical-approach payload 1dc166ae (2026-09-09)",
         "aliases": [
             "tokenjunkielabs/titan-arlene-v14-source",
@@ -484,14 +489,14 @@ EXTRACT_SOURCES = [
     },
     {
         "agent_id": "oss-ahmed-v27",
-        "notebook": WHEAT_PULLS / "ahmedberatozer__notebookfea7d71a35" / "notebookfea7d71a35.ipynb",
+        "notebook": PULLS_20260909 / "ahmedberatozer__notebookfea7d71a35" / "notebookfea7d71a35.ipynb",
         "source": "kaggle kernels pull ahmedberatozer/notebookfea7d71a35 (2026-09-09)",
         "aliases": ["evgendvorkin/kaggriculture (near clone of v27)"],
     },
     {
         "agent_id": "oss-aurax7-reactive-router",
         "notebook": MAIN_OSS / "Yaxon_Kaggriculture_reactive_router" / "kaggriculture-reactive-router.ipynb",
-        "fallback_nb": WHEAT_PULLS / "aurax7__kaggriculture-reactive-router" / "kaggriculture-reactive-router.ipynb",
+        "fallback_nb": PULLS_20260909 / "aurax7__kaggriculture-reactive-router" / "kaggriculture-reactive-router.ipynb",
         "source": "MAIN Yaxon_Kaggriculture_reactive_router local copy; live aurax7 pull may differ in notebook envelope",
         "aliases": ["aurax7/kaggriculture-reactive-router"],
     },
@@ -503,49 +508,49 @@ EXTRACT_SOURCES = [
     },
     {
         "agent_id": "oss-prvsiyan-soil-remembers",
-        "notebook": WHEAT_PULLS / "prvsiyan__kaggriculture-frontier-the-soil-remembers-rain" / "kaggriculture-frontier-the-soil-remembers-rain.ipynb",
+        "notebook": PULLS_20260909 / "prvsiyan__kaggriculture-frontier-the-soil-remembers-rain" / "kaggriculture-frontier-the-soil-remembers-rain.ipynb",
         "source": "kaggle kernels pull prvsiyan/kaggriculture-frontier-the-soil-remembers-rain (2026-09-09)",
         "aliases": [],
         "extra": True,
     },
     {
         "agent_id": "oss-prvsiyan-moon-counts",
-        "notebook": WHEAT_PULLS / "prvsiyan__kaggriculture-frontier-the-moon-counts-melons" / "kaggriculture-frontier-the-moon-counts-melons.ipynb",
+        "notebook": PULLS_20260909 / "prvsiyan__kaggriculture-frontier-the-moon-counts-melons" / "kaggriculture-frontier-the-moon-counts-melons.ipynb",
         "source": "kaggle kernels pull prvsiyan/kaggriculture-frontier-the-moon-counts-melons (2026-09-09)",
         "aliases": [],
         "extra": True,
     },
     {
         "agent_id": "oss-gluzdov-cow-placement",
-        "notebook": WHEAT_PULLS / "dmitriigluzdov__kaggriculture-cow-placement-historical-lb-2531" / "kaggriculture-cow-placement-historical-lb-2531.ipynb",
+        "notebook": PULLS_20260909 / "dmitriigluzdov__kaggriculture-cow-placement-historical-lb-2531" / "kaggriculture-cow-placement-historical-lb-2531.ipynb",
         "source": "kaggle kernels pull dmitriigluzdov/kaggriculture-cow-placement-historical-lb-2531 (2026-09-09)",
         "aliases": [],
         "extra": True,
     },
     {
         "agent_id": "oss-mzcao7-forkable",
-        "notebook": WHEAT_PULLS / "mzcao7__kaggriculture-forkable-baseline-paired-tests" / "kaggriculture-forkable-baseline-paired-tests.ipynb",
+        "notebook": PULLS_20260909 / "mzcao7__kaggriculture-forkable-baseline-paired-tests" / "kaggriculture-forkable-baseline-paired-tests.ipynb",
         "source": "kaggle kernels pull mzcao7/kaggriculture-forkable-baseline-paired-tests (2026-09-09)",
         "aliases": [],
         "extra": True,
     },
     {
         "agent_id": "oss-tetsutani-market-smart",
-        "notebook": WHEAT_PULLS / "tetsutani__market-smart-farming-kaggriculture" / "market-smart-farming-kaggriculture.ipynb",
+        "notebook": PULLS_20260909 / "tetsutani__market-smart-farming-kaggriculture" / "market-smart-farming-kaggriculture.ipynb",
         "source": "kaggle kernels pull tetsutani/market-smart-farming-kaggriculture (2026-09-09)",
         "aliases": [],
         "extra": True,
     },
     {
         "agent_id": "oss-tetsutani-shape-the-shop",
-        "notebook": WHEAT_PULLS / "tetsutani__shape-the-shop-work-the-pasture-kaggriculture" / "shape-the-shop-work-the-pasture-kaggriculture.ipynb",
+        "notebook": PULLS_20260909 / "tetsutani__shape-the-shop-work-the-pasture-kaggriculture" / "shape-the-shop-work-the-pasture-kaggriculture.ipynb",
         "source": "kaggle kernels pull tetsutani/shape-the-shop-work-the-pasture-kaggriculture (2026-09-09)",
         "aliases": [],
         "extra": True,
     },
     {
         "agent_id": "oss-farming-score-v4",
-        "notebook": WHEAT_PULLS / "lynnsakurai__farming-score-v4-a-better-shop" / "farming-score-v4-a-better-shop.ipynb",
+        "notebook": PULLS_20260909 / "lynnsakurai__farming-score-v4-a-better-shop" / "farming-score-v4-a-better-shop.ipynb",
         "source": "kaggle kernels pull lynnsakurai/farming-score-v4-a-better-shop (2026-09-09)",
         "aliases": [],
         "extra": True,
@@ -559,7 +564,7 @@ EXTRACT_SOURCES = [
     },
     {
         "agent_id": "oss-ahmed-v25",
-        "notebook": WHEAT_PULLS / "ahmedberatozer__notebook07b5f4563e" / "notebook07b5f4563e.ipynb",
+        "notebook": PULLS_20260909 / "ahmedberatozer__notebook07b5f4563e" / "notebook07b5f4563e.ipynb",
         "source": "kaggle kernels pull ahmedberatozer/notebook07b5f4563e (2026-09-09)",
         "aliases": [],
         "extra": True,
