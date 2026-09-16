@@ -13,10 +13,11 @@ def card():
 def test_card_is_single_production_candidate():
     data = card()
     assert data["class"] == "PRODUCTION_CANDIDATE"
-    assert data["status"] == "PLAN_READY"
+    assert data["status"] == "DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE"
     assert data["submission_capable"] is True
     assert data["algorithm"]["candidate_count"] == 1
     assert data["algorithm"]["production_continuation_always_present"] is True
+    assert data["decision"]["next"] == "STOP_AND_REPORT_NO_PLAN_READY"
 
 
 def test_only_product_scope_changes_not_horizon_values():

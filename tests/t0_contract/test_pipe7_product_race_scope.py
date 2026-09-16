@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TOOL = ROOT / "tools/pipe7_product_race_scope.py"
 PREREG = ROOT / "src/agent/experiments/prereg/pipe7_product_race_scope.json"
+RESULT = ROOT / "src/agent/experiments/results/pipe7_product_race_scope/instrumentation.json"
 
 
 def load_tool():
@@ -53,3 +54,14 @@ def test_market_filter_keeps_order_shape():
     action = {"market": [["SELL", "MILK", 2], ["BUY_PRODUCT", "WHEAT", 5],
                          ["SELL", "MILK", 1]]}
     assert tool.market_for(action, "MILK") == [["SELL", "MILK", 2], ["SELL", "MILK", 1]]
+
+
+def test_instrumentation_rejects_before_outcome_blocks():
+    result = json.loads(RESULT.read_text(encoding="utf-8"))
+    summary = result["summary"]
+    assert summary["games"] == 24
+    assert summary["done_done"] == 24
+    assert summary["hard_failures"] == 0
+    assert summary["candidate_lost_events"] > 0
+    assert summary["same_protocol_action_differences"] == 0
+    assert summary["behavior_different_seed_clusters"] == 0

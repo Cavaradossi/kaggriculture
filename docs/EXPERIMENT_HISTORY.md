@@ -1,5 +1,28 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 — Pipe7 product-scoped sale race rejected at instrumentation
+
+- **Card / branch**: `CARD-PIPE7-PRODUCT-RACE-SCOPE` /
+  `exp/win/pipe7-product-race-scope`; `PRODUCTION_CANDIDATE`.
+- **Question**: can EXP283's global post-race horizon latch be restricted to the
+  actually evidenced product while preserving inherited 8/24 values and the
+  parent continuation?
+- **Implementation**: the public inventory, town-consumption and own-drop/no-own-sale
+  evidence became a product set. Only evidenced products received horizon 24;
+  other race products retained horizon 8. Candidate and shadow Pipe7 consumed
+  the exact same observation each step; only candidate actions entered the game.
+- **Instrumentation**: seeds `5800–5803`, both seats, Tschinkel / King / Two
+  Coins. All 24 games were `DONE/DONE`, with zero hard failure and zero scope
+  error. Product-local detection recorded 65 evidence events across 4/4 seed
+  clusters; two events occurred under the clone-gated scope.
+- **Decision**: candidate and same-observation shadow Pipe7 produced zero action
+  differences across all games and steps. The deployable behavior-difference
+  gate failed: `DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE`.
+- **Data boundary**: `5804–5843` stayed unread and is closed. Production,
+  package and upload were unchanged.
+- **Evidence**:
+  `src/agent/experiments/results/pipe7_product_race_scope/instrumentation.json`.
+
 ## 2026-09-17 — Pipe7 critical-bundle swap rejected at instrumentation
 
 - **Card / branch**: `CARD-PIPE7-CRITICAL-BUNDLE-SWAP` /

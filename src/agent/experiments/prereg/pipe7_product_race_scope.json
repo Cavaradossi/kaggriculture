@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-PIPE7-PRODUCT-RACE-SCOPE",
   "class": "PRODUCTION_CANDIDATE",
-  "status": "PLAN_READY",
+  "status": "DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE",
   "submission_capable": true,
   "distance_to_upload": "instrumentation_plus_stage_p_train_validation_plus_stage_s_holdout_plus_pipe7_promotion_plus_release_gates",
   "problem_ids": ["MARKET-01", "OPP-01", "VALUE-01", "EVAL-01"],
@@ -53,5 +53,12 @@
   },
   "budgets": {"instrumentation": "24 candidate plus 24 parent games for same-protocol action attribution", "stage_p_train": "96 candidate/parent games", "stage_p_validation": "96 games", "stage_s_holdout": "96 games", "pipe7_promotion_h2h": "32 games", "wall_clock": "<=75 minutes before release, workers<=4, stop on first failed gate", "online": "no network, file writes, credentials, fitting, replay access, or dev-only environment variables"},
   "stop_conditions": ["identity mismatch", "instrumentation has no parent lost race or no behavior difference", "evidenced-product order differs", "state/debt inconsistency", "Stage P non-inferiority failure", "Stage S strict-improvement failure", "Pipe7/additional-control promotion failure or saturation", "release/quota/latest-two/recoverability/package/submission_guard failure"],
-  "deliverables": ["self-contained candidate source", "tools/pipe7_product_race_scope.py", "contract and focused mechanism tests", "instrumentation and staged results", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence and SUBMISSIONS update only after upload"]
+  "deliverables": ["self-contained candidate source", "tools/pipe7_product_race_scope.py", "contract and focused mechanism tests", "instrumentation and staged results", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence and SUBMISSIONS update only after upload"],
+  "decision": {
+    "decided_at": "2026-09-16T17:06:02.1749314+00:00",
+    "status": "DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE",
+    "evidence": "src/agent/experiments/results/pipe7_product_race_scope/instrumentation.json",
+    "summary": "All 24 games completed with zero hard failure/error. Product-local detection recorded 65 evidence events across all four seed clusters and two clone-gated scope events, but candidate and same-observation shadow Pipe7 produced zero action differences over every step. The required deployable behavior increment was absent.",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
 }
