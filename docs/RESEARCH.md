@@ -2,7 +2,7 @@
 
 ## 当前研究卡状态（2026-09-17，Pipe7 step-1 signal predictability）
 
-`CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY` 是当前唯一 `PLAN_READY`，class 为 `FOUNDATION`、
+`CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY` 已决定为 `DECIDED_REJECT_SOURCE_GATE`，class 为 `FOUNDATION`、
 `submission_capable=false`。step-1 netting 卡证明 Pipe7 此时 own WHEAT 为 0，首个 `SELL 13`
 是失败订单，但该 dead prefix 会把真实 `BUY 5` 推迟到 lockstep index 1：对手 index 0 卖货时
 这个延迟可能降低买价，对手 index 0 买货时则可能提高买价。直接删前缀没有普适方向；真正的
@@ -16,6 +16,15 @@ min-leaf-4 的确定性树；source/name/hash/seed 和对手 private state 禁�
 各至少 0.5，才可读取 holdout；holdout 需重复同门。即使通过也只接受 predictability
 foundation，消费者必须另立 `PRODUCTION_CANDIDATE` 并重新走活对手闭环与 Pipe7 晋级门。
 完整合同见 `src/agent/experiments/prereg/pipe7_step1_signal_predictability.json`。
+
+Source gate 在任何 seed/reset/action 前停止：manifest 第一项的 canonical SHA-256
+`6150b7f9...a200` 匹配，但按原始 CRLF 文本加载时在第 696 行报
+`SyntaxError: expected ':'`。这与 Pipe7 intake 已知的反斜杠续行空行缺陷一致；canonical hash
+核验不能替代原始执行可加载性。不得在本卡把来源悄悄换成 repaired Pipe7，因为那会改变已冻结
+的 source-family split。`5732–5743` 全部未读并关闭；没有拟合模型、没有 production 或上传
+变化。证据见
+`src/agent/experiments/results/pipe7_step1_signal_predictability/source_audit.json`。当前
+`STOP_AND_REPORT`，没有 `PLAN_READY`。
 
 
 ## 当前研究卡状态（2026-09-16，Pipe7 step-1 wheat netting）

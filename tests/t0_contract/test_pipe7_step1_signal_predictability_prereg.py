@@ -6,10 +6,10 @@ ROOT = Path(__file__).resolve().parents[2]
 PREREG = ROOT / "src/agent/experiments/prereg/pipe7_step1_signal_predictability.json"
 
 
-def test_signal_card_is_bounded_foundation():
+def test_signal_card_records_source_gate_rejection():
     card = json.loads(PREREG.read_text(encoding="utf-8"))
     assert card["class"] == "FOUNDATION"
-    assert card["status"] == "PLAN_READY"
+    assert card["status"] == "DECIDED_REJECT_SOURCE_GATE"
     assert card["submission_capable"] is False
     assert card["model"]["candidate_count"] == 1
     assert card["model"]["max_depth"] == 2
@@ -35,4 +35,3 @@ def test_features_exclude_identity_and_hidden_state():
     for forbidden in ("seed", "source", "hash", "identity", "private", "opponent inventory"):
         assert forbidden not in features
     assert "new PRODUCTION_CANDIDATE" in card["gates"]["consumer_boundary"]
-

@@ -628,11 +628,11 @@
     "pipe7_step1_signal_predictability": {
       "card": "CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY",
       "branch": "exp/win/pipe7-step1-signal-predictability",
-      "train": {"lo": 5732, "hi": 5735, "sealed_unread": true},
-      "validation": {"lo": 5736, "hi": 5739, "sealed_unread": true},
-      "holdout": {"lo": 5740, "hi": 5743, "sealed_unread": true},
-      "status": "PLAN_READY",
-      "note": "Two-turn FOUNDATION only. Source families are disjoint across train/validation/holdout. Validation remains unread until train fit is frozen; holdout remains unread until validation passes."
+      "train": {"lo": 5732, "hi": 5735, "sealed_unread": true, "closed": true},
+      "validation": {"lo": 5736, "hi": 5739, "sealed_unread": true, "closed": true},
+      "holdout": {"lo": 5740, "hi": 5743, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_SOURCE_GATE",
+      "note": "The first preregistered source matched its canonical hash but failed raw-text compilation at line 696. The card stopped before any seed or action was read. All blocks remain unread and are closed."
     },
     "pipe7_step1_wheat_netting": {
       "card": "CARD-PIPE7-STEP1-WHEAT-NETTING",

@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY",
   "class": "FOUNDATION",
-  "status": "PLAN_READY",
+  "status": "DECIDED_REJECT_SOURCE_GATE",
   "submission_capable": false,
   "distance_to_upload": "one_separate_production_consumer_card_plus_full_release_gates",
   "problem_ids": ["OPP-01", "MARKET-01", "DISTILL-01"],
@@ -80,5 +80,11 @@
     "online": "not applicable; this card produces no runtime consumer"
   },
   "stop_conditions": ["source or engine identity mismatch", "any source load/two-turn failure", "opponent-private feature leakage", "validation support or metric failure", "holdout support or metric failure"],
-  "deliverables": ["tools/pipe7_step1_signal_predictability.py", "tests/t0_contract/test_pipe7_step1_signal_predictability_prereg.py", "derived train/validation/holdout rows without raw replay", "frozen tree and decision JSON", "docs/RESEARCH.md and docs/EXPERIMENT_HISTORY.md"]
+  "deliverables": ["tools/pipe7_step1_signal_predictability.py", "tests/t0_contract/test_pipe7_step1_signal_predictability_prereg.py", "derived train/validation/holdout rows without raw replay", "frozen tree and decision JSON", "docs/RESEARCH.md and docs/EXPERIMENT_HISTORY.md"],
+  "decision": {
+    "decided_at": "2026-09-16T16:32:28.975945+00:00",
+    "status": "DECIDED_REJECT_SOURCE_GATE",
+    "evidence": "src/agent/experiments/results/pipe7_step1_signal_predictability/source_audit.json",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
 }

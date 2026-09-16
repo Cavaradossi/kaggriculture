@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "pipe7_step1_signal_source_audit",
+  "captured_at": "2026-09-16T16:32:28.975945+00:00",
+  "source": "python tools/pipe7_step1_signal_predictability.py audit --source-root <local-source-root>",
+  "card_id": "CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY",
+  "rows": [
+    {
+      "path": ".research/open_source/extracted_agents/xuanzhang001__kaggriculture-pipe7-public-top1/capture-te4isir6/main.py",
+      "split": "train",
+      "expected_sha256": "6150b7f9a953fc54d17a0f762a4c6ba5d2afe25a1851876eeb7681719d34a200",
+      "actual_sha256": "6150b7f9a953fc54d17a0f762a4c6ba5d2afe25a1851876eeb7681719d34a200",
+      "hash_match": true,
+      "compile_ok": false,
+      "error": "SyntaxError: expected ':' (main.py, line 696)"
+    }
+  ],
+  "all_sources_ready": false,
+  "seeds_read": []
+}
