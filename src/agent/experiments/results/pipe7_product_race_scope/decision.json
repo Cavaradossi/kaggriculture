@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "pipe7_product_race_scope_decision",
+  "captured_at": "2026-09-16T17:06:02.1749314+00:00",
+  "source": "Derived from preregistered instrumentation src/agent/experiments/results/pipe7_product_race_scope/instrumentation.json",
+  "card_id": "CARD-PIPE7-PRODUCT-RACE-SCOPE",
+  "status": "DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE",
+  "candidate_sha256": "f5c8dd2347b1b2b56f1d284b7d6832deeba2c2a98a951ba8f71184b789a95f5e",
+  "parent_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+  "instrumentation": {
+    "seeds": [5800, 5801, 5802, 5803],
+    "games": 24,
+    "done_done": 24,
+    "hard_failures": 0,
+    "product_evidence_events": 65,
+    "lost_race_seed_clusters": 4,
+    "clone_gated_scope_events": 2,
+    "same_protocol_action_differences": 0,
+    "behavior_different_seed_clusters": 0,
+    "evidenced_product_parity_failures": 0,
+    "errors": 0
+  },
+  "later_blocks": {
+    "stage_p_train": "UNREAD_CLOSED",
+    "stage_p_validation": "UNREAD_CLOSED",
+    "stage_s_holdout": "UNREAD_CLOSED",
+    "pipe7_promotion": "UNREAD_CLOSED"
+  },
+  "production_changed": false,
+  "uploaded": false,
+  "next": "STOP_AND_REPORT_NO_PLAN_READY"
+}

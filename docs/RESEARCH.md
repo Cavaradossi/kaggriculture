@@ -1,5 +1,39 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 product-scoped sale race）
+
+`CARD-PIPE7-PRODUCT-RACE-SCOPE` 已决定为
+`DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。上一张 bounded terminal swap 已解决
+表示与 runtime 问题，却在 114 次 exact simulation 中得到 0 dominance，因而不继续扩大终局
+候选。Portfolio 转向 Pipe7 已有、且历史包级证据显示高杠杆的 EXP283 sale-race 机制。
+
+静态实现显示：EXP283 用公开 market inventory、town consumption、own shed 与 own previous
+orders 检测某一个产品的 lost race，但一旦命中，就把单一全局 horizon 从 8 永久 latch 到 24；
+随后 `_r36_reserve` 对 CARROT/TOMATO/STRAWBERRY/MELON/EGG/MILK/WOOL 全部使用 24。
+本卡唯一变化是把已有证据按产品归属：命中产品 P 仍继承 horizon 24，其他产品保持 clone
+horizon 8。clone gate、lost-race 条件、8/24 数值、债务抑制、block boundary、order slots、
+opening、route 与 terminal planner 全部不变；这不是 horizon 搜索。
+
+Instrumentation `5800–5803` 同协议运行 candidate 与 Pipe7，必须看到 parent lost-race、行为差异，
+且所有差异只能出现在无证据产品，证据产品订单必须与 parent 相同。Stage P train `5804–5811`、
+validation `5812–5819` 要求显式非劣；Stage S `5820–5827` 要求独立严格增益；Pipe7 direct
+promotion `5828–5843` 必须严格通过。若晋级时 latest-two 存在更强或行为不同的可恢复包，再
+预注册 fresh block。
+
+Instrumentation `5800–5803` 同协议运行 candidate 与 same-observation shadow Pipe7；三个考官
+双座位共 24 局全部 `DONE/DONE`，0 hard failure、0 candidate error。产品级 detector 共记录
+65 次 evidence，4/4 seed clusters 有信号；进入 clone-gated product scope 的事件只有 2 次。
+关键结果是 candidate 与 shadow Pipe7 在全部局、全部步骤上 **0 action differences**，证据产品
+parity 虽无失败，但没有任何可部署行为增量。内部状态表示更细不等于策略变强，instrumentation
+的“必须行为不同”硬门失败。
+
+Stage P train `5804–5811`、validation `5812–5819`、Stage S `5820–5827`、Pipe7 promotion
+`5828–5843` 均未读并关闭；不得在本卡扩大 clone gate、改 evidence 条件或调整 horizon 来制造
+差异。当前 `STOP_AND_REPORT`，没有 `PLAN_READY`。完整合同与证据见
+`src/agent/experiments/prereg/pipe7_product_race_scope.json`、
+`src/agent/experiments/results/pipe7_product_race_scope/instrumentation.json`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 critical-bundle swap）
 
 `CARD-PIPE7-CRITICAL-BUNDLE-SWAP` 已决定为

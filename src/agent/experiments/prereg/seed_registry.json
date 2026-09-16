@@ -40,7 +40,8 @@
     "5688-5731",
     "5732-5743",
     "5744-5755",
-    "5756-5799"
+    "5756-5799",
+    "5800-5843"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -627,6 +628,17 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_product_race_scope": {
+      "card": "CARD-PIPE7-PRODUCT-RACE-SCOPE",
+      "branch": "exp/win/pipe7-product-race-scope",
+      "instrumentation": {"lo": 5800, "hi": 5803, "consumed": true},
+      "stage_p_train": {"lo": 5804, "hi": 5811, "sealed_unread": true, "closed": true},
+      "stage_p_validation": {"lo": 5812, "hi": 5819, "sealed_unread": true, "closed": true},
+      "stage_s_holdout": {"lo": 5820, "hi": 5827, "sealed_unread": true, "closed": true},
+      "pipe7_promotion_h2h": {"lo": 5828, "hi": 5843, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE",
+      "note": "Instrumentation consumed 5800-5803. Product evidence was observed, but candidate and same-observation shadow Pipe7 had zero action differences. Later blocks stayed unread and are closed."
+    },
     "pipe7_critical_bundle_swap": {
       "card": "CARD-PIPE7-CRITICAL-BUNDLE-SWAP",
       "branch": "exp/win/pipe7-critical-bundle-swap",
