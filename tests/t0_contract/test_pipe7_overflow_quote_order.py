@@ -132,3 +132,22 @@ def test_noneligible_parent_result_is_exact_noop():
     original = {"farmer": ["PASS"], "hands": [], "market": [["HIRE"]]}
     assert namespace["_r148_overflow"](obs, original) is parent_result
     assert namespace["_OQ_REPORT"]["oq_multi_product_triggers"] == 0
+
+
+def test_instrumentation_failure_closes_all_outcome_blocks():
+    result = json.loads((
+        ROOT / "src/agent/experiments/results/pipe7_overflow_quote_order/instrumentation.json"
+    ).read_text(encoding="utf-8"))
+    summary = result["summary"]
+    assert summary["games"] == summary["done_done"] == 24
+    assert summary["hard_failures"] == summary["oq_errors"] == 0
+    assert summary["multi_product_triggers"] == 0
+    assert summary["same_protocol_action_differences"] == 0
+    registry = json.loads((
+        ROOT / "src/agent/experiments/prereg/seed_registry.json"
+    ).read_text(encoding="utf-8"))
+    allocation = registry["reserved_future_blocks"]["pipe7_overflow_quote_order"]
+    for block in ("stage_p_train", "stage_p_validation", "stage_s_holdout",
+                  "pipe7_promotion_h2h"):
+        assert allocation[block]["sealed_unread"] is True
+        assert allocation[block]["closed"] is True

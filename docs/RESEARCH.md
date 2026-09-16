@@ -2,7 +2,8 @@
 
 ## 当前研究卡状态（2026-09-17，Pipe7 overflow quote order）
 
-`CARD-PIPE7-OVERFLOW-QUOTE-ORDER` 是唯一 `PLAN_READY`，class 为
+`CARD-PIPE7-OVERFLOW-QUOTE-ORDER` 已决定为
+`DECIDED_REJECT_INSTRUMENTATION_NO_MULTI_PRODUCT_TRIGGER`，class 为
 `PRODUCTION_CANDIDATE`、`submission_capable=true`。近期三组 Pipe7 instrumentation 显示
 R148 dawn-overflow recovery 每 24 局触发 3–33 次，回收 11–89 units，当前价 quote exposure
 约 489–3695。R148 已用 pinned own-state 证明：新增 SELL 只能释放否则会被 dawn cargo 覆盖销毁
@@ -18,8 +19,18 @@ continuation 全不变。不预测 opponent hidden orders，不声称模拟 shar
 Instrumentation `5844–5847` 用 same-observation shadow Pipe7 验证触发、行为差异、order multiset/
 quantity/original-prefix/warehouse parity；Stage P train `5848–5855`、validation `5856–5863`
 要求显式非劣；Stage S `5864–5871` 要求独立严格增益；Pipe7 direct promotion `5872–5887`
-必须严格通过。完整合同见
-`src/agent/experiments/prereg/pipe7_overflow_quote_order.json`。
+必须严格通过。
+
+Instrumentation `5844–5847` 对三个考官双座位共 24 局，24/24 `DONE/DONE`，0 hard failure、
+0 candidate error、0 parity failure、0 warehouse-contract error。R148 在这组状态中没有一次释放
+至少两个产品，因此 multi-product trigger、reorder 和 same-observation action difference 均为 0。
+这否定的是当前窄排序消费者在该分布上的可达性，不否定 R148 的单产品 overflow recovery；扩大
+eligibility、改数量或跨越原 prefix 都是另一机制，不能在本卡追认。
+
+Stage P train `5848–5855`、validation `5856–5863`、Stage S `5864–5871`、Pipe7 promotion
+`5872–5887` 均未读并关闭。当前 `STOP_AND_REPORT`，没有 `PLAN_READY`。完整合同与证据见
+`src/agent/experiments/prereg/pipe7_overflow_quote_order.json`、
+`src/agent/experiments/results/pipe7_overflow_quote_order/instrumentation.json`。
 
 ## 当前研究卡状态（2026-09-17，Pipe7 product-scoped sale race）
 

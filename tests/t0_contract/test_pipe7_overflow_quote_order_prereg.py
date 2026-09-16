@@ -10,10 +10,10 @@ def card():
     return json.loads(PREREG.read_text(encoding="utf-8"))
 
 
-def test_card_is_single_production_candidate():
+def test_card_is_decided_single_production_candidate():
     data = card()
     assert data["class"] == "PRODUCTION_CANDIDATE"
-    assert data["status"] == "PLAN_READY"
+    assert data["status"] == "DECIDED_REJECT_INSTRUMENTATION_NO_MULTI_PRODUCT_TRIGGER"
     assert data["submission_capable"] is True
     assert data["algorithm"]["candidate_count"] == 1
     assert data["algorithm"]["production_continuation_always_present"] is True
