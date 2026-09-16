@@ -138,6 +138,27 @@ RL 不是原则上错误，但在模拟吞吐、动作空间和剩余赛期不�
 若配不出几分钟内可跑的反事实标签或聚焦确定性测试，该方向保持 `SPECULATIVE`，
 不得进入缝合或上传流程。
 
+### 12.2 Kaggle discussion refresh（2026-09-16）
+
+Kaggle discussion recent-comments 通过 CLI 抓取，登记为
+`replay_catalog/references/community-intel-2026-09-16-kaggle-discussion.json`
+（`kind=community_intel_unverified`）。新增信息没有推翻 §12.1，反而加强了几个
+边界：
+
+- 社区 RL 信号已经出现，但公开说法中的规模是数亿 environment steps，且仍主要是
+  静态对手、低于强 tape 经济或缺少 held-out league 验证。它支持“局部/宏动作
+  学习值得探索”，不支持当前直接开端到端整局 RL。
+- 有人把 RL 改写成“每天选计划，交给确定性执行器”，这与本仓的 bounded
+  macro-action / parent continuation 方向一致。可检验形式应是固定宏动作菜单、
+  engine counterfactual label、未见对手族验证。
+- 数学优化/搜索的主要失败点仍是耦合：种植、喂养、路径、现金、库存、劳动力和共享
+  市场互相影响。只调一组加权系数或局部目标，容易变成不可归因的炼金术。
+- P&L/replay 工具必须 ledger-aligned：wheat 作为饲料的机会成本、动物价值、雇工
+  成本、shed overflow、starvation 和 market timing 不能拆成独立 crop revenue。
+- opponent copying 的有用形态不是逐动作复制，而是延迟 market-supply signal、近镜像
+  fingerprint 和 sale-timing counterplay；任何这类 overlay 都必须保留 financing-chain
+  safety，并做族外保护集。
+
 ## 13. Codex 综合视角：把问题编译成可审计决策
 
 各专家视角最有价值的共同点不是某一条策略，而是一条研究编译链：

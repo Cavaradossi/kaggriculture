@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "kind": "community_intel_unverified",
+  "captured_at": "2026-09-16T19:03:15.7358856+08:00",
+  "source": "Kaggle CLI via .venv\\Scripts\\kaggle.exe: competitions topics list kaggriculture --sort-by recent --format json; topic-messages for topics 741596, 741414, 741258, 741003, 740022, 740588, 739273 with --sort-by old --page-size -1 --format json",
+  "status": "HYPOTHESIS_SOURCE_ONLY",
+  "evidence_policy": [
+    "This file records Kaggle discussion claims as hypothesis generators, not as verified strategy facts.",
+    "Do not infer that a named team, current submission, or public score uses a claimed method without source, replay, or submission evidence.",
+    "Do not use this file to authorize upload, promotion, production changes, or mechanism acceptance.",
+    "Quoted tool links and community notebooks require separate source capture, license review, hash identity, and closed-loop validation before repository adoption."
+  ],
+  "topics": [
+    {
+      "topic_id": 741258,
+      "title": "RL finally starts learning something!",
+      "post_dates": [
+        "2026-09-14T08:00:51.127000",
+        "2026-09-15T01:06:28.803000",
+        "2026-09-16T09:45:22.600000"
+      ],
+      "summary": "A participant reported an RL training pipeline that learned against a static opponent, later describing the policy as still dumb and saturated around 80,000 final money after roughly 300M environment steps.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "End-to-end or broad RL can show learning signal but may plateau below strong public tape economies when trained against a narrow static opponent.",
+      "falsifiable_test": "Before allocating a large RL run, require a cheap baseline: the learned policy or value head must beat a same-budget rollout/search or hand-rule baseline on unseen static opponents and at least one non-training family."
+    },
+    {
+      "topic_id": 740022,
+      "title": "My experimentation with RL",
+      "post_dates": [
+        "2026-09-07T20:37:00.237000",
+        "2026-09-08T04:02:37.133000",
+        "2026-09-16T04:57:19.287000"
+      ],
+      "summary": "A participant reported end-to-end RL from scratch on an RTX 3090 against one public static replay: about 350M environment steps, model around 90K terminal money versus static around 122K, not near convergence, no behavioral cloning, and no self-play or test-time benchmark yet. The stated next step was a league of other static tapes.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "Static-opponent RL progress is not enough; league diversity and out-of-family tests are first-class requirements. Replay-fragment or multi-tape opponents may reduce representation bias.",
+      "falsifiable_test": "Train/evaluate any learned consumer on disjoint opponent families. Report terminal money, paired W/D/L, and failure modes against both the training tape and at least two held-out tape families."
+    },
+    {
+      "topic_id": 741258,
+      "title": "RL finally starts learning something!",
+      "message_id": 3524252,
+      "post_date": "2026-09-14T13:17:54.927000",
+      "summary": "A commenter described an alternative RL framing where the model chooses the day's plan and passes execution to a deterministic process, reducing the decision problem to roughly 30 turns.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "Daily macro-action selection is a more plausible RL/ML interface than 720-step atomic control.",
+      "falsifiable_test": "Define a fixed menu of day-level macro plans with deterministic executors; train or fit a selector from engine counterfactual labels, then compare to exhaustive day-plan rollout and the parent continuation."
+    },
+    {
+      "topic_id": 741003,
+      "title": "Has anyone had success with optimization-based planning?",
+      "post_dates": [
+        "2026-09-12T17:33:09.007000",
+        "2026-09-15T14:45:57.540000",
+        "2026-09-15T20:27:16.600000"
+      ],
+      "summary": "Several participants described mathematical optimization as struggling because planting, feeding, routing, cash flow, storage, and shared-market prices are tightly coupled; coefficient-weight tuning was characterized as low-efficiency or alchemy, while math-heavy approaches remain under exploration.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "Single-component optimization and scalar weighted objectives are unlikely to transfer unless the continuation state captures coupled cash, inventory, routing, labor, feeding, and market effects.",
+      "falsifiable_test": "For a bounded planner, require parent-continuation replay after the candidate macro action; reject objectives that improve a local weighted score but lose paired W/D/L or break continuation."
+    },
+    {
+      "topic_id": 741596,
+      "title": "Fast Local H2H Arena & P&L Curve Analyzer (Squeeze Points Before the Deadline)",
+      "post_date": "2026-09-16T03:02:44.947000",
+      "summary": "A shared tool emphasizes local multi-seed symmetrical H2H, P0/P1 seat swapping, cash-trajectory visualization, revenue decomposition, and bottleneck diagnosis such as starvation and shed overflow.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "Community tooling is converging on the same measurement primitives used in this repository: mirrored H2H, P&L curves, phase diagnostics, and bottleneck decomposition.",
+      "falsifiable_test": "No new card is needed for the claim itself; use it as a checklist against our tools. Any imported analyzer must first prove accounting equivalence to the pinned engine ledger."
+    },
+    {
+      "topic_id": 741414,
+      "title": "Final week tool: replay analyzer to squeeze points before the deadline",
+      "post_dates": [
+        "2026-09-15T04:16:25.230000",
+        "2026-09-16T03:52:48.540000"
+      ],
+      "summary": "A community replay analyzer claims crop/animal P&L, cash flow, batch replay comparison, and leaderboard tracking. A later comment warned that wheat used as animal feed, animal value, and labor costs must be included for accurate calculations.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "Replay P&L tools are useful only if they account for coupled inventory consumption and labor, not just product revenue.",
+      "falsifiable_test": "For any P&L analyzer or model feature, include wheat feed opportunity cost, animal inventory/value, and hired labor cost in T0 ledger-equivalence tests."
+    },
+    {
+      "topic_id": 740588,
+      "title": "does copying opponent help?",
+      "post_dates": [
+        "2026-09-10T08:38:10.400000",
+        "2026-09-10T09:22:34.647000",
+        "2026-09-11T14:34:36.953000",
+        "2026-09-15T11:37:52.903000"
+      ],
+      "summary": "Discussion distinguished copying observed opponent actions from using them as delayed market signals. Claims include: same-turn counter-moves are not available, weeds and hidden state break literal copying, market timing is the real edge, and near-clone matchups can be exploited by advancing sales while preserving financing chains.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "Opponent modeling should focus on delayed market-supply inference and clone-specific sale timing, not literal action mirroring.",
+      "falsifiable_test": "Detect near-mirror behavior from early action fingerprints, then test a one-turn sale-advance or market-timing overlay only when financing-chain safety remains true; require out-of-family protection checks."
+    },
+    {
+      "topic_id": 739273,
+      "title": "I came here to build a farming agent. I ended up building a replay-measurement pipeline",
+      "post_dates": [
+        "2026-09-03T13:00:21.560000",
+        "2026-09-13T12:25:22.927000",
+        "2026-09-14T01:25:00.007000"
+      ],
+      "summary": "Participants described replay/tape pipelines, public implementation round robins, and the difficulty of runtime agents matching tape economics. A later comment claimed a runtime agent around 1640 score lost final money to strong tape agents even versus PASS, while a tape-router line around rank 400 could be refreshed every few days. Another comment described a V40 cow-death failure mode fixed by local deterministic arena testing.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "Runtime agents must first close the opponent-independent economic-base gap before reactive sophistication matters; deterministic failure-mode repair remains high ROI when it targets repeated large losses.",
+      "falsifiable_test": "Require any runtime/planner POC to beat or approach strong tape baselines versus PASS or static controls before spending effort on opponent-reactive layers. For replay-derived patches, require repeated large-loss trigger detection and paired closed-loop repair validation."
+    }
+  ],
+  "derived_conclusions": [
+    {
+      "conclusion": "This discussion refresh strengthens, but does not prove, the current self-research direction: bounded macro-action planning, parent continuation, local learned selectors, and deterministic failure-mode repair are more plausible than full atomic RL or scalar-weight optimization.",
+      "status": "CONSISTENT_WITH_EXISTING_MODEL"
+    },
+    {
+      "conclusion": "The strongest new caution is scale: community RL signals cite hundreds of millions of environment steps and still report policies below strong tape economies or without held-out league validation.",
+      "status": "BOUNDARY"
+    },
+    {
+      "conclusion": "Replay and P&L analysis should remain ledger-aligned: wheat feed use, animal value, labor cost, shed overflow, starvation, and market timing are coupled and cannot be summarized as independent crop revenue.",
+      "status": "MEASUREMENT_REQUIREMENT"
+    }
+  ]
+}
