@@ -17,11 +17,21 @@
       "source": "dist/sub-v45-isolated.tar.gz",
       "behavior_fingerprint": "73f9d929a786a414daa962c2f5d95cbc35f751ccbcf38c3799913b2d6bf47770",
       "source_tag": "sub/2026-09-16-ahmed-v45-isolated-56266203",
-      "status": "WAITING_FOR_CONVERGENCE",
+      "status": "COMPLETE_OBSERVED_CONTINUING",
       "restore_eligible": false,
       "license_review": "SKIPPED_BY_OPERATOR",
       "evidence": "src/agent/experiments/results/oss_v45_reproduction/decision.json",
-      "note": "Isolated source-bytes reproduction of Ahmed V45. Uploaded after 16-seed direct confirmation against V44. Package-level H2H does not prove EXP284 causal value."
+      "note": "Isolated source-bytes reproduction of Ahmed V45. Uploaded after 16-seed direct confirmation against V44. Package-level H2H does not prove EXP284 causal value.",
+      "latest_public_observation": {
+        "captured_at": "2026-09-16T08:36:33+00:00",
+        "source": "kaggle competitions submissions kaggriculture --csv via tools/kaggle_cli.py",
+        "kind": "submission_status_observation",
+        "submission_id": "56266203",
+        "status": "COMPLETE",
+        "public_score": 2720.5,
+        "latest_two": true
+      },
+      "catalog_evidence": "replay_catalog/submissions/56266203.json"
     },
     {
       "artifact_id": "ART-SHIP-MAIN-PRODUCTION",
@@ -253,11 +263,21 @@
       "behavior_fingerprint": "92c58138b041182e37bc7c405be5db4370c1fbc205120e2ec69b2ee245fc6f15",
       "behavior_fingerprint_note": "Fixed closed-loop digest over V44 vs source-locked V43 and V42 confirmation cluster summaries on seeds 5372-5387; seed-0 PASS digest is shared with V43 and is too weak for this family.",
       "source_tag": "sub/2026-09-15-ahmed-v44-isolated-56258575",
-      "status": "WAITING_FOR_CONVERGENCE",
+      "status": "COMPLETE_OBSERVED_CONTINUING",
       "restore_eligible": false,
       "license_review": "SKIPPED_BY_OPERATOR",
       "evidence": "src/agent/experiments/results/oss_v44_reproduction/decision.json",
-      "note": "Isolated source-bytes reproduction of Ahmed V44. Uploaded after preregistered three-anchor continuation and direct H2H confirmation against V43 and V42. Package-level H2H does not prove EXP283 causal value."
+      "note": "Isolated source-bytes reproduction of Ahmed V44. Uploaded after preregistered three-anchor continuation and direct H2H confirmation against V43 and V42. Package-level H2H does not prove EXP283 causal value.",
+      "latest_public_observation": {
+        "captured_at": "2026-09-16T08:36:33+00:00",
+        "source": "kaggle competitions submissions kaggriculture --csv via tools/kaggle_cli.py",
+        "kind": "submission_status_observation",
+        "submission_id": "56258575",
+        "status": "COMPLETE",
+        "public_score": 2680.7,
+        "latest_two": true
+      },
+      "catalog_evidence": "replay_catalog/submissions/56258575.json"
     }
   ],
   "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
@@ -265,5 +285,5 @@
     "56266203",
     "56258575"
   ],
-  "anchor_captured_at": "2026-09-16T01:27:43.820000+00:00"
+  "anchor_captured_at": "2026-09-16T08:36:33+00:00"
 }

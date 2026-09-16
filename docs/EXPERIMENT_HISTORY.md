@@ -22,7 +22,10 @@
   `2026-09-16T01:46:58.6976309Z` showed `COMPLETE`, publicScore `873.8`.
   This early online observation was less than 20 minutes after upload; it is not
   a convergence result, not a final-strength claim, and not evidence that V45 is
-  weaker than V44.
+  weaker than V44. Later CLI observation at **2026-09-16T08:36:33+00:00**
+  showed publicScore **2720.5** with latest-two `{56266203, 56258575}`.
+  Catalog `replay_catalog/submissions/56266203.json` contains 107 episodes:
+  106 public plus 1 validation self-play.
 - **Boundary**: V45 package-level H2H supports a challenger upload. The
   author-marked `EXP284` first-turn WHEAT round trip is recorded in the
   mechanism ledger, but has not been causally isolated by ablation.
@@ -33,7 +36,11 @@
 - **Source**: `ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race`; captured in `replay_catalog/references/oss-captures-2026-09-15-v44.json`; source SHA-256 `797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f`.
 - **Result**: three-anchor triage was `SATURATED_NO_RESOLUTION` for ranking but above all anchors. Direct confirmation on seeds `5372-5387` gave V44 vs V43 `16W/0D/0L` seed clusters and V44 vs V42 `16W/0D/0L`, zero crashes, Wilson lower `0.806`.
 - **Upload**: `56258575` at `2026-09-15T16:07:13.717000+00:00`; package `dist/sub-v44-isolated.tar.gz`, canonical v3 `b46d83d7b93d293bc9d3272956cc4eceff9c356f374d723fc698f71c7a32454e`.
-- **Boundary**: package-level H2H supports V44 as a challenger; it does not prove `_EXP283_SAME_TURN_SALE_RACE` causal value because no V44 ablation was run.
+- **Online/catalog observation**: CLI observation at **2026-09-16T08:36:33+00:00**
+  showed `COMPLETE`, publicScore **2680.7**, latest-two `{56266203, 56258575}`.
+  Catalog `replay_catalog/submissions/56258575.json` contains 140 episodes:
+  139 public plus 1 validation self-play.
+- **Boundary**: package-level H2H supports V44 as a challenger; it does not prove `_EXP283_SAME_TURN_SALE_RACE` causal value because no V44 ablation was run. The preregistration timestamp is after the decision/upload timestamp, and the recorded confirmation used V43+V42 rather than the written V42+two independent references contract; treat those as evidence caveats.
 
 ## 2026-09-15 CARD-OSS-MECHANISM-INVENTORY-AND-ANCHOR-TRIAGE
 
@@ -2445,8 +2452,11 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - **状态**：diagnostic 为 `DECIDED_ACCEPT_DIAGNOSTIC`；follow-up production
   candidate 为 `DECIDED_REJECT_TRAIN_SCREEN`。未修改 root `main.py`、
   `actions.json`、`LICENSE.txt`，未读取 validation/holdout，未打包或上传。
-- **诊断观察**：V45 公开 replay 样本太少，不足以分析败局；V44 `56258575`
-  catalog 有 107 局，适合作为当前强 OSS 底盘诊断父包。V44 胜负局的 terminal
+- **诊断观察**：本诊断启动时 V45 公开 replay 样本太少，不足以分析败局；
+  V44 `56258575` catalog 有 107 局，适合作为当前强 OSS 底盘诊断父包。
+  后续 catalog 同步后，V44 为 140 局（139 public + 1 validation self-play），
+  V45 为 107 局（106 public + 1 validation self-play），并已用跳过 self-play
+  的 `replay_phase_compare.py` 重算 phase compare。V44 胜负局的 terminal
   liquidation SELL 量接近，差异更可能在 day 12-27 生产期现金流、销售节奏和
   产品周转。top-tier loss sample 中赢家也显示更高生产期 SELL 活动和更广产品组合，
   但该样本每队最多 1 场近期败局，可能混入同族磁带对打、坏种子或小分差偶然性。

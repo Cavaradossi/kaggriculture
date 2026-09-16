@@ -105,5 +105,10 @@
     },
     "uploaded_at": "2026-09-15T16:07:13.717000+00:00"
   },
-  "upload_status": "UPLOADED_WAITING_PUBLIC"
+  "upload_status": "UPLOADED_WAITING_PUBLIC",
+  "evidence_caveats": [
+    "The preregistration file has registered_at=2026-09-15T16:10:00+00:00, which is after decided_at=2026-09-15T16:06:57.149302+00:00 and uploaded_at=2026-09-15T16:07:13.717000+00:00. Treat the timestamp as a registration-integrity defect; do not use it as proof that the card was preregistered before outcome-bearing work.",
+    "The preregistered confirmation text required V42 plus two independent reference agents; the recorded confirmation actually used source-locked V43 and V42. Independent references appeared only in the three-anchor continuation screen. The upload decision therefore rests on a same-family direct H2H package gate plus release verification, not on the written independent-reference confirmation contract.",
+    "The package-level H2H does not establish EXP283 as the causal mechanism; EXP283 remains unablated and trigger-rate-unmeasured."
+  ]
 }

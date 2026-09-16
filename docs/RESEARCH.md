@@ -3,10 +3,15 @@
 ## 当前研究卡状态（2026-09-16，自研 cashflow）
 
 `CARD-LATE-PRODUCTION-CASHFLOW-DIAGNOSTIC` 已收为
-`DECIDED_ACCEPT_DIAGNOSTIC`。V45 当前公开样本过小，不适合作败局诊断；
-V44 的 `56258575` catalog 有 107 局，更适合观察强 OSS 底盘在公开池里的
-失分形态。诊断显示：V44 胜负局的 terminal liquidation SELL 量接近，差异更像
-day 12-27 生产期现金流、销售节奏和产品周转，而不是单纯开局或终局清仓。
+`DECIDED_ACCEPT_DIAGNOSTIC`。该诊断最初基于 V44 `56258575` 的 107 局
+catalog，因为当时 V45 公开样本过小，不适合作败局诊断。2026-09-16 后续
+catalog 同步后，V44 为 140 局（139 public + 1 validation self-play），V45
+为 107 局（106 public + 1 validation self-play）。`replay_phase_compare.py`
+已修正为跳过 validation self-play，并重算
+`src/agent/experiments/results/late_economy_replay_planner/phase_compare.json`：
+V44 public rows 139，V45 public rows 106。诊断显示：V44 胜负局的
+terminal liquidation SELL 量接近，差异更像 day 12-27 生产期现金流、销售
+节奏和产品周转，而不是单纯开局或终局清仓。
 Top-tier loss sample 中击败 top 席位的赢家也表现出更强的生产期 SELL 活动和更广
 产品组合；但该样本是每队最多 1 场近期败局，可能混入同族磁带对打、坏种子或小分差
 偶然性，只能生成假设。真正要刻画 top 弱点，需重采多场败局，并优先选择大比分、
@@ -54,16 +59,19 @@ train `5404–5411` 为 `8W/0D/0L` seed clusters，confirmation `5412–5419`
 
 V45 于 **2026-09-16T01:27:43.820000+00:00** 上传为 `56266203`。CLI 在
 **2026-09-16T01:46:58.6976309Z** 观测其状态为 `COMPLETE`、publicScore
-`873.8`。该观察距离上传不足 20 分钟，只能说明早期线上读数与本地同族 H2H
-存在张力；不得称为收敛分数、最终强弱或停止 V45 观察的依据。包 canonical v3 为
+`873.8`；后续 CLI 在 **2026-09-16T08:36:33+00:00** 观测 publicScore
+`2720.5`，latest-two 为 `{56266203, 56258575}`。这些都是动态公开榜观察，
+必须带时间戳引用；早期低分不得称为 V45 收敛分数、最终强弱或停止观察依据。
+包 canonical v3 为
 `c6cd3dd6fcd4736847caa3792e648ae04414c72ffb3ada4a201dfa0d56a7c1a1`，
 行为指纹为 `73f9d929a786a414daa962c2f5d95cbc35f751ccbcf38c3799913b2d6bf47770`。
-上传后实时 latest-two 为 `{56266203, 56258575}`；当前只记录线上观察，
-不据早期分数轮换，也不命名 incumbent。
+当前只记录线上观察，不据动态分数轮换，也不命名 incumbent。
 
 静态差异中作者明确标注新增 `EXP284` first-turn WHEAT round trip。
 机制账本已将其登记为 `action_sequence`，但 V45 整包的闭环胜负不能证明
-`EXP284` 的单独因果价值；尚未进行该机制消融。
+`EXP284` 的单独因果价值；尚未进行该机制消融。V45 confirmation 是
+8 个 seed clusters / 16 mirrored games；16 seed clusters / 32 games 是
+train+confirmation 合并口径。
 
 ## 当前研究卡状态（2026-09-15，V44）
 
@@ -84,12 +92,23 @@ V44 的源码 SHA-256 为 `797d9bca...10264e2f`，seed-0 探针为
 `16W/0D/0L` seed clusters、`32W/0D/0L` games，Wilson lower `0.806`；
 0 crash。`5388–5403` 保持封存未读。
 
+证据 caveat：预注册文件的 `registered_at` 为
+**2026-09-15T16:10:00+00:00**，晚于 `decided_at`
+**2026-09-15T16:06:57.149302+00:00** 与上传时间
+**2026-09-15T16:07:13.717000+00:00**；因此不能用该时间戳证明“先预注册
+后运行”。此外，预注册确认文字写的是 V42 加两个独立参考对手，实际确认记录为
+V43 与 V42；独立参考只出现在三锚 continuation screen。该上传决策因此应表述为：
+同族直接 H2H package gate + 发布验证支持 challenger 上传，但不证明 `_EXP283`
+的独立因果价值。
+
 发布验证通过：`753 passed, 93 deselected`，JSON 解析 552 个文件 OK，
 机制账本校验 OK，`boundary_scan` OK，`smoke720` OK，`run_episode`
 seed `5399` 为 `DONE/DONE`，production package check OK，V44 隔离包
 smoke OK，`submission_guard` allowed。V44 上传为 `56258575`，上传时间
 **2026-09-15T16:07:13.717000+00:00**，同刻 `PENDING`。至少
 **2026-09-15T18:07:13.717000+00:00** 后再观察，不按早期分数轮换。
+CLI 在 **2026-09-16T08:36:33+00:00** 观测其状态为 `COMPLETE`、
+publicScore `2680.7`，latest-two 为 `{56266203, 56258575}`。
 包级结果不证明 `_EXP283` 的因果价值；机制账本中保留为可复核候选。
 
 ## 当前研究卡状态（2026-09-15，最新）

@@ -157,7 +157,7 @@
       "lineage_id": "lynn_farming_score",
       "version": "v4",
       "source": "lynnsakurai/farming-score-v4-a-better-shop",
-      "source_sha256": "30e1d2ccc741828d50873692882ac30641c8b70869b53abeaf4746266c9eecfb",
+      "source_sha256": "82d87084a84d4249f93a663dbc706104177cefbec5c82b712958c5ce1623f3e8",
       "capture_ref": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py",
       "parent": "ahmed_v42",
       "edge_type": "FORK_OF",
@@ -1033,7 +1033,7 @@
       "composable": "state_function",
       "ablatable": "unknown",
       "measured": {
-        "status": "PACKAGE_LEVEL_CLOSED_LOOP_CONFIRMED",
+        "status": "PACKAGE_LEVEL_CLOSED_LOOP_ASSOCIATED",
         "trigger_rate": "not_measured",
         "effect_size": {
           "v44_vs_v43": "16W/0D/0L seed clusters; 32W/0D/0L games; Wilson95 lower 0.806 on seeds 5372-5387",
@@ -1046,7 +1046,7 @@
         "author": "ahmedberatozer",
         "capture_ref": "replay_catalog/references/oss-captures-2026-09-15-v44.json"
       },
-      "claim_status": "CLOSED_LOOP_CONFIRMED",
+      "claim_status": "STATIC_CONFIRMED",
       "negative_evidence": "Package-level H2H does not prove EXP283 is the causal mechanism; seed-0 PASS digest is shared with V43 and cannot identify this late sale-race behavior.",
       "required_context": [
         "Ahmed V43/V42 route chassis",
@@ -1078,10 +1078,11 @@
       "composable": "action_sequence",
       "ablatable": true,
       "measured": {
-        "status": "PACKAGE_LEVEL_CLOSED_LOOP_CONFIRMED",
+        "status": "PACKAGE_LEVEL_CLOSED_LOOP_ASSOCIATED",
         "trigger_rate": "not_measured",
         "effect_size": {
-          "v45_vs_v44": "16W/0D/0L seed clusters; 32W/0D/0L games; Wilson95 lower 0.806 on seeds 5412-5419"
+          "v45_vs_v44_confirmation": "8W/0D/0L seed clusters; 16W/0D/0L games; Wilson95 lower 0.676 on seeds 5412-5419",
+          "v45_vs_v44_combined_train_confirmation": "16W/0D/0L seed clusters; 32W/0D/0L games; Wilson95 lower 0.806 on seeds 5404-5419"
         },
         "evidence_path": "src/agent/experiments/results/oss_v45_reproduction/confirmation_summary.json"
       },
@@ -1090,7 +1091,7 @@
         "author": "ahmedberatozer",
         "capture_ref": "replay_catalog/references/oss-captures-2026-09-16-v45.json"
       },
-      "claim_status": "CLOSED_LOOP_CONFIRMED",
+      "claim_status": "STATIC_CONFIRMED",
       "negative_evidence": "The package-level H2H does not prove EXP284 causal value; the mechanism has not been ablated.",
       "required_context": [
         "Ahmed V44 inherited chassis",
