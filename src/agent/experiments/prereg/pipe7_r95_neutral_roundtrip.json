@@ -8,7 +8,7 @@
   "hypothesis": {
     "observation": "The exact Pipe7 R95 ablation was positive in train, validation and Stage S point estimates, but failed the strict Stage S Wilson gate. R95 reduces a pre-existing day-10/11 parent WHEAT BUY from Q to q. The pinned engine quotes BUY at post-buy inventory and a same-inventory BUY/SELL round-trip nets zero absent opponent interleaving.",
     "assumption": "Some benefit attributed to retaining Q-q extra WHEAT is instead caused by the temporary shared-market quote path. Executing the parent BUY Q and then SELLing exactly Q-q can preserve R95's own terminal cash/shed/market state while exposing that path.",
-    "falsifiable_prediction": "Pinned micro-simulation proves exact no-opponent equivalence for every transformed action; instrumentation finds certified behavior differences with next-step own-state parity; the frozen candidate is non-inferior through Stage P, strictly better on Stage S, and directly defeats Pipe7.",
+    "falsifiable_prediction": "Pinned micro-simulation proves exact no-opponent equivalence for every transformed action; instrumentation finds certified behavior differences with next-step complete-shed parity and zero execution error; the frozen candidate is non-inferior through Stage P, strictly better on Stage S, and directly defeats Pipe7.",
     "solution": "At an eligible R95 trim only, replace Pipe7's trimmed BUY with the original parent BUY and append one SELL WHEAT for the removed quantity. Apply only when an exact pinned own-state market simulator proves equality to Pipe7 after the whole queue and an order slot is available."
   },
   "controls": {
@@ -20,7 +20,7 @@
   "algorithm": {
     "candidate_count": 1,
     "eligibility": "R95 changes exactly one positive BUY_PRODUCT WHEAT quantity Q to q<Q, no WHEAT SELL exists, len(trimmed market)<10, and candidate is trimmed action with that BUY restored to Q plus one final SELL WHEAT Q-q.",
-    "certificate": "Replay both complete queues in a pinned per-unit own-state market simulator from current public inventory, own cash and shed. Require every order to execute and exact equality of final own cash, complete shed vector and market inventory. Store the expected next-step own cash/shed for observation parity. No claim to simulate shared prices once an opponent order interleaves.",
+    "certificate": "Replay both complete queues in a pinned per-unit no-opponent market simulator from current public inventory, own cash and shed. Require every order to execute and exact equality of final own cash, complete shed vector and market inventory. In live instrumentation require the candidate's expected complete shed vector at the next observation; cash is diagnostic because opponent interleaving changes quotes. No claim to simulate shared prices once an opponent order interleaves.",
     "fallback": "Any schema, price, cash, shed, slot, execution, equality or next-step parity ambiguity returns exact Pipe7.",
     "ledger_role": "Exact own-state feasibility/certificate only; unknown is not accepted. It cannot rank candidates or predict opponent-coupled value and makes No claim to simulate shared prices.",
     "not_a_grid": "No quantity, timing, product, threshold, opponent identity, score weight or subset search. Q-q is fixed by the frozen parent/R95 difference."
@@ -39,10 +39,10 @@
     },
     "split_rules": "Engine microtests contain no game outcomes. Instrumentation may inspect trigger, certificate, behavior and next-step parity but not rewards. Train is first outcome-bearing; later blocks stay unread until preceding gates pass. Prior R95 blocks motivate the mechanism but are not reused."
   },
-  "metrics": ["microcertificate exact parity", "eligible/accepted seed clusters", "same-protocol behavior differences", "next-step cash/shed parity", "seed-cluster W/D/L and Wilson", "opponent score", "paired margin mean/CVaR10", "direct Pipe7 H2H", "crash/illegal/error/runtime"],
+  "metrics": ["microcertificate exact no-opponent parity", "eligible/accepted seed clusters", "same-protocol behavior differences", "next-step complete-shed parity", "observed cash delta diagnostic", "seed-cluster W/D/L and Wilson", "opponent score", "paired margin mean/CVaR10", "direct Pipe7 H2H", "crash/illegal/error/runtime"],
   "gates": {
     "microcertificate": "Focused pinned-engine tests cover price-path round-trip, insufficient cash, full shed, intervening non-WHEAT orders and equality rejection; all pass before any seed.",
-    "instrumentation": "24/24 DONE/DONE, zero crash/illegal/certificate/parity error, at least one accepted behavior-different seed cluster, and every accepted event passes next-step expected own cash and complete shed parity. Otherwise stop before train.",
+    "instrumentation": "24/24 DONE/DONE, zero crash/illegal/certificate/parity error, at least one accepted behavior-different seed cluster, and every accepted event passes next-step expected complete-shed parity. Observed cash is diagnostic and is not compared to the no-opponent certificate. Otherwise stop before train.",
     "stage_p_train": "Zero hard/parity failures; overall seed-cluster paired score >=0.5, every opponent >=0.5, mean paired game-margin delta >=0, CVaR10 >=-2500.",
     "stage_p_validation": "Frozen candidate repeats all Stage P gates on unread validation.",
     "stage_s_holdout": "Unread heterogeneous holdout Wilson95 lower bound >0.5, every opponent >=0.5, mean paired game-margin delta >0, CVaR10 >=-2500, zero hard failures.",

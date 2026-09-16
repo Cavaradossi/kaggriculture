@@ -18,6 +18,7 @@ def test_certificate_is_own_state_only_and_not_a_grid():
     algorithm = card()["algorithm"]
     assert "exact equality" in algorithm["certificate"]
     assert "No claim to simulate shared prices" in algorithm["certificate"]
+    assert "cash is diagnostic" in algorithm["certificate"]
     assert algorithm["not_a_grid"].startswith("No quantity")
 
 def test_seed_blocks_are_fresh_and_progressive():
