@@ -302,6 +302,21 @@
       "parent": "ahmed_v44",
       "edge_type": "DERIVED_FROM",
       "claim_status": "CLOSED_LOOP_CONFIRMED"
+    },
+    {
+      "node_id": "pipe7_repaired_20260916",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "pipe7",
+      "version": "pipe-7-repaired",
+      "source": "nathanjacob/kaggriculture-pipe-7-wheat-microstructure",
+      "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+      "published_source_sha256": "3ee672a404fb097a3d1e79596e2c14dce3813e06e6e215ad4aff9c88ec0d64a3",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-16-late.json",
+      "parent": "ahmed_v45",
+      "edge_type": "DERIVED_FROM",
+      "claim_status": "PROBE_CONFIRMED",
+      "repair_boundary": "Published bytes do not parse because one blank line follows a backslash continuation. The tracked repaired source removes exactly that blank line after CRLF-to-LF normalization; intended upstream behavior is inferred, not byte-exact observed."
     }
   ],
   "mechanisms": [
@@ -1135,7 +1150,7 @@
         "capture_ref": "replay_catalog/references/oss-captures-2026-09-16-late.json"
       },
       "claim_source": "our_measurement",
-      "claim_status": "PACKAGE_ASSOCIATED_UNABLATED",
+      "claim_status": "PROBE_CONFIRMED",
       "confidence": "medium",
       "negative_evidence": "The upstream extraction was not byte-exact runnable and required a one-line syntax repair; the H2H proves the repaired package beat V45 in this paired screen, but does not prove Q=5 is universally optimal or independently causal.",
       "required_context": [

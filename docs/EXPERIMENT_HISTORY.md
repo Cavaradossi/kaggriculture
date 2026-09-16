@@ -1,5 +1,26 @@
 # Kaggriculture Experiment History
 
+## 2026-09-16 CARD-PIPE7-CRITICAL-PATH-RESCUE rejected
+
+- **Branch / prereg**: `exp/win/pipe7-critical-path-rescue`; prereg commit `d8a79cb`;
+  `PRODUCTION_CANDIDATE`, frozen repaired Pipe7 parent SHA-256 `5f558cd3...8b95d0`.
+- **Question**: can an observable zero-slack final-day resource route, accepted only by an exact
+  own-state dominance certificate, improve Pipe7 without searching an opening quantity or fixed horizon?
+- **Instrumentation**: seeds `5600–5603`, both seats, Tschinkel/King/Two Coins, 24 games. All
+  `DONE/DONE`, 0 reported model/certificate errors, 4/4 seed clusters accepted a route at step
+  701/702/711. The first runtime attempt is retained separately; it failed because the wrapper referenced
+  `perf_counter` outside its namespace and consumed no later block.
+- **Stage P train**: seeds `5604–5611`; 48 candidate + 48 parent games. Correct paired game-margin
+  comparison was `2W/0D/6L`, score `0.2083`, Wilson95 `[0.0530,0.5529]`, mean `−756.7`, CVaR10
+  `−4808.6`, 0 hard failure. Opponent scores were King `0.125`, Tschinkel `0.25`, Two Coins `0.25`.
+- **Diagnosis**: the new certificate compared against the route chassis shadow, not the fully composed
+  Pipe7 parent that runs its own stronger terminal planner at step 712. Pre-712 commitment could therefore
+  dominate the chassis baseline while displacing a better parent plan. This is a baseline-identity failure,
+  not evidence against exact certificates in general.
+- **Decision**: `DECIDED_REJECT_INVALID_PARENT_SHADOW_AND_STAGE_P_WORSE`. Validation `5612–5619`,
+  holdout `5620–5627` and promotion `5628–5643` remain unread and closed. No package, upload or production
+  change. Evidence: `src/agent/experiments/results/pipe7_critical_path_rescue/decision.json`.
+
 ## 2026-09-16 CARD-V45-ROBUST-OPENING-TRANSACTION
 
 - **分支 / 父包**：`exp/win/v45-robust-opening-transaction`，source-locked V45

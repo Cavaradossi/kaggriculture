@@ -1,5 +1,43 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，Pipe7 critical-path rescue）
+
+`CARD-PIPE7-CRITICAL-PATH-RESCUE` 已决定为
+`DECIDED_REJECT_INVALID_PARENT_SHADOW_AND_STAGE_P_WORSE`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。Portfolio synthesis 排除了两个近邻：
+Pipe7 对 V45 的现有强证据只隔离 `_OPEN_UNITS: 70 → 5`，继续扫开局数量仍是旋钮；把固定
+终局 horizon 从 7 改为相邻整数则重复 h5 的失败形态，且没有状态含义。
+
+本卡改问结构问题：Pipe7 的固定 step-712 planner 之前，是否存在“再等一步就无法完成”的
+可观察自有资源交付。候选只在最终日 `696..711` 首次出现零松弛路径、精确父影子确认 Pipe7
+不会交付同一资源、且 pinned-engine 支配证书通过时，替换一次 unit schedule；否则完整返回
+Pipe7。共享价格和对手隐藏订单不在证书范围内，仍由活对手闭环判断价值。机制对照和冻结父包
+都是 Pipe7 repaired source SHA-256 `5f558cd3...8b95d0`；上传硬门必须直接击败 Pipe7，若届时
+另有更强或不同的可恢复在槽包还要追加新鲜直接 H2H。
+
+预注册位于
+`src/agent/experiments/prereg/pipe7_critical_path_rescue.json`。数据依次为 instrumentation
+`5600–5603`、Stage P train `5604–5611`、validation `5612–5619`、Stage S holdout
+`5620–5627`、Pipe7 promotion H2H `5628–5643`，均双座位；后块在前门通过前保持未读。
+instrumentation `5600–5603` 共 24 局，0 failure，4/4 seed clusters 有证书接受，触发在
+step 701/702/711；但这个“shadow valid”后来被 Stage P 反证为不满足卡的完整父包语义：实现
+只预测了 chassis continuation，没有包含 Pipe7 自身会在 step 712 运行的更强 terminal planner。
+
+Stage P train `5604–5611` 对三个考官分别运行 candidate 和 Pipe7，各 48 局。按正确的
+paired game-margin delta 聚类后为 `2W/0D/6L`、paired score `0.2083`、Wilson95
+`[0.0530,0.5529]`；King/Tschinkel/Two Coins 分层 score 为 `0.125/0.25/0.25`，mean
+game-margin delta `−756.7`、CVaR10 `−4808.6`，0 hard failure。主要损失来自己方现金回退，
+不是对手现金单独上升；step-701 CARROT rescue 最差达到 `−5377`。证书支配了较弱 chassis
+baseline，却覆盖并替代了原 Pipe7 在 712 才会生成的更好计划，因此“证书正确”仍不能推出
+“相对完整父包不退化”。
+
+本卡在 train 硬停；validation `5612–5619`、holdout `5620–5627`、Pipe7 promotion
+`5628–5643` 均保持未读并关闭。不得在本分支修 shadow、删资源类型、调触发步或重跑邻域；
+没有 production、package 或上传变化。完整证据见
+`src/agent/experiments/results/pipe7_critical_path_rescue/decision.json`。当前
+`STOP_AND_REPORT`，没有新的 `PLAN_READY`；下一张卡必须重新 portfolio synthesis，并把
+“完整 wrapper-composed parent continuation”作为任何支配证书的基线，而不是底层 chassis。
+
 ## 当前研究卡状态（2026-09-16，OSS Pipe7 repaired challenger）
 
 `CARD-OSS-PIPE7-REPAIRED-ISOLATED` 已完成最新公开代码刷新、去重、V45 直接

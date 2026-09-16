@@ -1,0 +1,147 @@
+{
+  "card_id": "CARD-PIPE7-CRITICAL-PATH-RESCUE",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED_REJECT_INVALID_PARENT_SHADOW_AND_STAGE_P_WORSE",
+  "submission_capable": true,
+  "distance_to_upload": "instrumentation_then_stage_p_train_validation_then_stage_s_holdout_then_pipe7_and_current_strongest_promotion_h2h_then_release",
+  "problem_ids": ["MECH-01", "SCHED-01", "VALUE-01", "EVAL-01", "POLICY-01"],
+  "hypothesis": {
+    "observation": "Pipe7 contains an exact own-state terminal simulator and a dominance certificate, but it considers schedule replacement only at fixed step 712. Its large direct gain over V45 is isolated to the unrelated step-0 WHEAT quantity change, so neither that H2H nor the public terminal planner proves that a longer fixed terminal horizon is useful.",
+    "assumption": "On some live games, a carried or mature own resource becomes deliverable only on a zero-slack final-day route before step 712 while Pipe7's frozen parent continuation will not deliver it. Triggering exactly at that observable last-chance boundary and accepting only a zero-overflow, prefix-dominating replacement can recover physical value without searching a horizon knob or guessing hidden opponent orders.",
+    "falsifiable_prediction": "The frozen algorithm triggers on at least one instrumentation seed cluster, its exact parent shadow matches submitted Pipe7 actions until intervention, every accepted replacement has positive engine-verified physical delivery and a valid dominance witness, the compiled candidate is non-inferior to Pipe7 on Stage P train and validation, strictly better on independent heterogeneous Stage S, and directly defeats Pipe7 plus any stronger contemporaneous recoverable in-slot artifact before release.",
+    "solution": "During the final day only, maintain the unmodified Pipe7 parent and an exact private shadow through step 718. At each step 696..711, enumerate only direct carried-cargo return and one-resource mature HARVEST/COLLECT_FERTILIZER then return routes. Trigger once when a positive-value route has zero remaining slack, the parent shadow does not deliver the same units, and the candidate schedule passes the exact own-state dominance certificate. Commit that schedule through step 718 with observed-state deviation recovery; otherwise return the parent action unchanged."
+  },
+  "controls": {
+    "mechanism_control": {
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "source": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py",
+      "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+      "role": "frozen open-source parent; not a self-developed result"
+    },
+    "promotion_controls": {
+      "mandatory_pipe7": {
+        "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+        "submission_id": 56280528,
+        "canonical_sha256_v3": "37fed1c1b83d1f9351fb0b7ff0202276f678d96696bfbf35d6631ecb4fcdb23a",
+        "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+        "behavior_fingerprint": "ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf"
+      },
+      "contemporaneous_rule": "Immediately before promotion H2H and upload, query latest-two. Pipe7 is always a mandatory direct control. If another recoverable in-slot artifact is stronger or distinct, it is an additional mandatory direct control; neither gate substitutes for the other."
+    },
+    "engine": {
+      "version": "kaggle-environments==1.32.7",
+      "source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"
+    }
+  },
+  "unique_behavioral_change": "Before Pipe7's existing step-712 terminal planner, and only during steps 696..711, allow one certificate-gated zero-slack own-resource delivery schedule to replace parent unit commands through step 718. All step-0 opening behavior, all earlier actions, every market order before final liquidation, and every no-trigger/unknown path remain byte-for-byte parent behavior. The existing Pipe7 step-712 planner remains untouched when the new mechanism does not commit.",
+  "algorithm": {
+    "window": "steps 696..711 inclusive; this is the pinned engine's final day before the existing step-712 planner, not a searched horizon",
+    "observable_inputs": [
+      "own farm tiles and unit positions",
+      "own unit inventories, shed and seeds",
+      "current market prices only for deterministic tie-breaking and diagnostic value",
+      "frozen parent actions and exact own-state shadow through step 718"
+    ],
+    "forbidden_inputs": [
+      "opponent identity",
+      "seed, episode or submission ID",
+      "future shops, future prices or opponent hidden orders",
+      "replay labels or final outcomes"
+    ],
+    "options": [
+      "parent continuation",
+      "for one actor: shortest route carrying current positive inventory to the deterministic nearest shed access then DROP",
+      "for one actor: shortest route to one currently mature positive-yield crop/animal or available fertilizer, HARVEST/COLLECT_FERTILIZER, then deterministic nearest shed access and DROP"
+    ],
+    "zero_slack": "The canonical option has exactly 719-step actions including the current action. Longer routes are infeasible; shorter routes are not last-chance and cannot trigger this card.",
+    "parent_miss": "The exact parent shadow through step 718 does not deposit at least the same item quantities for that actor. Unknown or shadow mismatch returns parent.",
+    "certificate": "Pinned-engine own-state simulation must show zero overflow, every parent's per-step pre-market shed vector non-decreasing componentwise, every parent's cumulative sold vector non-decreasing, every worker's cumulative deposited vector non-decreasing, and at least one strictly positive physical deposited-unit gain. Market prices and opponent actions are explicitly outside the certificate.",
+    "selection": "If multiple certified zero-slack options exist at the same first trigger step, choose lexicographically by greater added physical value at current prices, greater added unit count, lower actor index, canonical route JSON. This ordering is frozen before instrumentation and is not tuned.",
+    "fallback": "Any unsupported configuration, malformed state, shadow mismatch, exception, certificate failure or observation deviation before the first changed command returns the live parent action. After a changed command, deviation invokes only bounded observed cargo recovery and never resumes stale position commands.",
+    "candidate_count": 1,
+    "production_continuation_always_present": true
+  },
+  "data": {
+    "instrumentation_seeds": [5600, 5601, 5602, 5603],
+    "stage_p_train_seeds": [5604, 5605, 5606, 5607, 5608, 5609, 5610, 5611],
+    "stage_p_validation_seeds": [5612, 5613, 5614, 5615, 5616, 5617, 5618, 5619],
+    "stage_s_holdout_seeds": [5620, 5621, 5622, 5623, 5624, 5625, 5626, 5627],
+    "pipe7_promotion_h2h_seeds": [5628, 5629, 5630, 5631, 5632, 5633, 5634, 5635, 5636, 5637, 5638, 5639, 5640, 5641, 5642, 5643],
+    "seats": "both",
+    "heterogeneous_opponents": {
+      "tschinkel_router": {
+        "path": "tests/fixtures/submissions/tschinkel/main.py",
+        "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+      },
+      "king_buy30": {
+        "path": "tests/fixtures/submissions/king/main.py",
+        "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def"
+      },
+      "two_coins": {
+        "path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py",
+        "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc",
+        "upstream_source_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977"
+      }
+    },
+    "split_rules": "Instrumentation may inspect trigger/certificate telemetry but cannot change the algorithm, window, ordering or thresholds. Train is the first outcome-bearing screen. Validation stays unread until train passes; holdout stays unread until validation passes; promotion seeds stay unread until Stage S passes. No viewed seed may be relabelled as unseen."
+  },
+  "metrics": [
+    "parent source hash and same-protocol fixed-probe identity",
+    "parent-shadow submitted-action match before intervention",
+    "eligible, certified, committed, changed, abandoned and recovery counts",
+    "trigger-step distribution and zero-slack witness",
+    "engine certificate fields, positive delivered units and current-price diagnostic value",
+    "seed-cluster paired W/D/L score and Wilson interval",
+    "opponent-stratified paired score",
+    "mean paired margin and CVaR10 as diagnostics",
+    "runtime p50/p95/p99/max and overage count",
+    "direct candidate-versus-Pipe7 and candidate-versus-additional-current-control H2H"
+  ],
+  "gates": {
+    "instrumentation": "All 4 seeds x both seats x 3 opponents finish DONE/DONE with zero crash/illegal/timeout; parent shadow matches submitted Pipe7 actions until intervention; at least one seed cluster produces an eligible zero-slack parent miss and at least one accepted certificate. Otherwise DECIDED_REJECT_NO_TRIGGER_OR_INVALID_SHADOW before outcome-bearing train.",
+    "stage_p_train": "Exact same-protocol behavior differs from Pipe7; zero shadow/certificate/reconnect/crash/illegal/timeout failures; overall seed-cluster paired score versus Pipe7 >= 0.5, every opponent >= 0.5, mean paired margin >= 0, and CVaR10 no worse than -2500. This is explicit non-inferiority, not failure to reject inferiority.",
+    "stage_p_validation": "The frozen candidate repeats every Stage P train gate on unread validation without any change. Any failure stops before holdout.",
+    "stage_s_holdout": "On unread heterogeneous holdout, seed-cluster Wilson 95% lower bound > 0.5, every opponent score >= 0.5, mean paired margin > 0, CVaR10 no worse than -2500, and zero shadow/certificate/reconnect/crash/illegal/timeout failures.",
+    "pipe7_promotion_h2h": "After re-hashing both artifacts, over all 16 mirrored seeds the candidate's seed-cluster Wilson 95% lower bound > 0.5, mean game margin > 0, CVaR10 no worse than -2500, and zero crash/illegal/timeout/identity failures. Saturated or inconclusive does not pass.",
+    "additional_current_control": "If latest-two contains a stronger or distinct recoverable artifact at promotion time, allocate a fresh non-overlapping preregistered block before reading it and pass the same strict direct-H2H rule. Do not improvise seeds or reuse the Pipe7 block.",
+    "release": "Only after all prior gates pass: full TESTING.md and SUBMIT_CHECKLIST.md suite, package audit, online timing, same-protocol behavior fingerprint, current quota/latest-two/ejection/recoverability audit and submission_guard pass.",
+    "upload": "Authorized only for the exact frozen candidate containing this self-developed behavior increment. Pipe7 itself or any other unmodified open-source package is not an upload candidate under this card."
+  },
+  "budgets": {
+    "instrumentation": "4 seeds x 2 seats x 3 opponents x candidate only = 24 games",
+    "stage_p_train": "8 seeds x 2 seats x 3 opponents x {candidate,parent} = 96 games",
+    "stage_p_validation": "same as train = 96 games",
+    "stage_s_holdout": "same as train = 96 games",
+    "pipe7_promotion_h2h": "16 seeds x 2 seats = 32 direct games",
+    "search": "At most one commit and 64 exact own-state simulations per game; no online engine import or opponent model",
+    "wall_clock": "At measured 5.6 s/game, planned full-game engine work is under 33 minutes before any additional current-control block and under 70 minutes elapsed at deterministic workers <=4; stop immediately on a hard gate failure",
+    "workers": "4 maximum only after workers=1 versus workers=4 deterministic equivalence; otherwise 1",
+    "online": "Under the per-turn budget with p99 and max recorded; no network, file writes, credentials, replay access, fitting or dev environment variables"
+  },
+  "stop_conditions": [
+    "any source, fixture, engine or seed-registry identity mismatch",
+    "parent shadow cannot reproduce submitted Pipe7 actions before intervention",
+    "instrumentation has no eligible trigger or no accepted certificate",
+    "any future-information, seed-ID, episode-ID or opponent-identity branch",
+    "any certificate false-positive against pinned-engine execution",
+    "Stage P train or validation non-inferiority failure",
+    "Stage S strict-improvement failure",
+    "Pipe7 or additional current-control promotion H2H failure, saturation or identity mismatch",
+    "runtime, release, quota, latest-two, recoverability, package or submission_guard failure"
+  ],
+  "deliverables": [
+    "self-contained candidate source derived from frozen Pipe7 with explicit self-developed change markers",
+    "tools/pipe7_critical_path_rescue.py",
+    "tests/t0_contract/test_pipe7_critical_path_rescue_prereg.py",
+    "focused exact-model and official-engine differential tests",
+    "src/agent/experiments/results/pipe7_critical_path_rescue instrumentation/stage/decision artifacts",
+    "docs/RESEARCH.md and docs/EXPERIMENT_HISTORY.md",
+    "release evidence and docs/SUBMISSIONS.md only after an actual upload"
+  ],
+  "decision": {
+    "decided_at": "2026-09-16T15:12:00+00:00",
+    "status": "DECIDED_REJECT_INVALID_PARENT_SHADOW_AND_STAGE_P_WORSE",
+    "evidence": "src/agent/experiments/results/pipe7_critical_path_rescue/decision.json",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
+}
