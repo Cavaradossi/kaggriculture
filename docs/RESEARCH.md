@@ -2,8 +2,10 @@
 
 ## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 bounded carry）
 
-`CARD-PIPE7-R95-R97-CARRY` 是当前唯一 `PLAN_READY`，class 为 `PRODUCTION_CANDIDATE`、
-`submission_capable=true`。上一张行为中性诊断在已消费数据上确认：118 个 parent-minus-ablation R97
+`CARD-PIPE7-R95-R97-CARRY` 已决定为 `DECIDED_REJECT_STAGE_S_WILSON`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。当前 `STOP_AND_REPORT`，没有 `PLAN_READY`；
+下一张卡必须从最新 `origin/main` 重新做 portfolio synthesis，不得追加同类样本追认本候选。
+上一张行为中性诊断在已消费数据上确认：118 个 parent-minus-ablation R97
 正差 paired games 全部先有实际 R95 trim，四块差为 `+12/+46/+70/+30`，但 full ablation 为避免
 158 个后续 R97 units 共恢复了 1,638 units，范围过宽。
 

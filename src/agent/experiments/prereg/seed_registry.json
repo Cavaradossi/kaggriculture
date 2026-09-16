@@ -649,13 +649,13 @@
     "pipe7_r95_r97_carry": {
       "card": "CARD-PIPE7-R95-R97-CARRY",
       "branch": "exp/win/pipe7-r95-r97-carry",
-      "instrumentation": {"lo": 6020, "hi": 6023},
-      "stage_p_train": {"lo": 6024, "hi": 6031, "sealed_unread": true},
-      "stage_p_validation": {"lo": 6032, "hi": 6039, "sealed_unread": true},
-      "stage_s_holdout": {"lo": 6040, "hi": 6047, "sealed_unread": true},
-      "pipe7_promotion_h2h": {"lo": 6048, "hi": 6063, "sealed_unread": true},
-      "status": "PLAN_READY",
-      "note": "Restore no more than one certified post-window R97 pickup commitment across actual R95 trims; all seeds are fresh and every later block remains unread."
+      "instrumentation": {"lo": 6020, "hi": 6023, "consumed": true},
+      "stage_p_train": {"lo": 6024, "hi": 6031, "consumed": true},
+      "stage_p_validation": {"lo": 6032, "hi": 6039, "consumed": true},
+      "stage_s_holdout": {"lo": 6040, "hi": 6047, "consumed": true},
+      "pipe7_promotion_h2h": {"lo": 6048, "hi": 6063, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_STAGE_S_WILSON",
+      "note": "Instrumentation and both Stage P blocks passed. Stage S 6040-6047 finished 5W/2D/1L with Wilson95 lower 0.4093, below the preregistered >0.5 gate; promotion seeds remain unread and are closed."
     },
     "pipe7_r95_replenishment_cycle": {
       "card": "CARD-PIPE7-R95-REPLENISHMENT-CYCLE",
