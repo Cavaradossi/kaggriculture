@@ -1,5 +1,23 @@
 # Kaggriculture Research Portfolio
 
+## PLAN_READY（2026-09-16，V45 short-window teacher search）
+
+`CARD-V45-SHORT-WINDOW-TEACHER-SEARCH` 是当前唯一 `PLAN_READY`，class 为
+`DIAGNOSTIC`、`submission_capable=false`、`distance_to_upload` 至少还隔一张独立
+`PRODUCTION_CANDIDATE`。观察是：V45 已见败局上的简单 extra-sell 与 late-buy deletion
+固定对手反事实均回退，说明销售、采购、feed reserve 与 parent continuation 耦合；下一步
+不是再调单旋钮，而是先证伪一个七选项、day 23-27 的联合 market macro teacher 是否存在
+正 oracle gap。
+
+五个 episode `109517592/109516485/109541973/109526467/109516779` 及其负控结果均已看过，
+明确作为 teacher-train inputs；本卡没有 validation/holdout，也不作胜率结论。source V45
+永远保留，LEDGER-FEAS 只允许 fail-open 剪除不可行或破坏 feed reserve 的 option，不参与
+择优。预注册接受门为同一 option 在 5 个窗口 mean delta `>=500`、至少 `4/5` 为正、
+minimum delta `>=-2500`、至少 3 个窗口真实改动作、0 failure 且窗口后成功接回 V45。
+固定 replay opponent 只给 teacher counterfactual label；即使通过，本卡也必须
+`STOP_AND_REPORT`，后续另开生产候选卡完成可观测编译、活对手闭环和在槽最强包直接晋级门。
+完整合同见 `src/agent/experiments/prereg/v45_short_window_teacher_search.json`。
+
 ## 当前研究卡状态（2026-09-16，自研 h5 release confirmation）
 
 `CARD-H5-SALE-RACE-RELEASE-CONFIRMATION` 已决定，class

@@ -534,6 +534,14 @@
       },
       "status": "DECIDED_UPLOADED_FAILED_PROMOTION_CONTROL",
       "note": "Frozen h5 confirmation consumed in order and passed 13W/10D/1L against its registered V44/heterogeneous panel. Uploaded once as challenger submission 56277621, then lost the unregistered post-hoc in-slot V45 diagnostic 0W/0D/16L."
+    },
+    "v45_short_window_teacher_search": {
+      "card": "CARD-V45-SHORT-WINDOW-TEACHER-SEARCH",
+      "branch": "exp/win/v45-short-window-teacher",
+      "teacher_episode_ids": [109517592, 109516485, 109541973, 109526467, 109516779],
+      "wilson_seeds": [],
+      "status": "PLAN_READY",
+      "note": "Reuses five already-seen V45 loss episodes only as fixed-opponent teacher-train inputs. No independent seed allocation, validation, holdout, or win-rate claim."
     }
   },
   "reserved_future_blocks": {
