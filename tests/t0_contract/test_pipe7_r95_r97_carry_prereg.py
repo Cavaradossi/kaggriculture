@@ -20,8 +20,10 @@ def test_card_is_single_production_candidate():
 def test_change_is_semantic_bounded_carry_not_grid():
     algorithm = card()["algorithm"]
     assert algorithm["search_start"].startswith("step+49")
-    assert "first certifiable pickup demand" in algorithm["commitment"]
+    assert "first future pickup with positive certified actor demand" in algorithm["commitment"]
     assert "never exceed" in algorithm["commitment"]
+    assert "main farmer remains exact" in algorithm["own_position_continuation"]
+    assert "not treated as proof" in algorithm["planned_buy_boundary"]
     assert algorithm["not_a_grid"].startswith("No fixed extra unit")
     assert "No claim to simulate shared prices" in algorithm["ledger_role"]
 

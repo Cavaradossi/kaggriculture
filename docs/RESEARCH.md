@@ -8,10 +8,12 @@
 158 个后续 R97 units 共恢复了 1,638 units，范围过宽。
 
 本卡不加固定 buffer、天数或 `+1`。只有 Pipe7 R95 已实际 trim 后，才从原 48h 窗口末端开始，
-fail-closed 模拟冻结路线的己方单位位置；若在下一次计划正数 WHEAT BUY 之前找到首个满足 R97
-access/actor 语义的 WHEAT pickup，则建立其精确需求量的一次性 commitment。candidate 在后续 R95
-calls 中累计恢复的单位不得超过该 commitment，也不得超过原 parent BUY；R97 及所有后续 Pipe7
-层冻结。账本只证明 own-position/pickup demand，不模拟 shared price 或完整未来库存。
+fail-closed 模拟冻结路线中仍可精确证明的己方单位位置。主 farmer 可依据 pinned engine 的移动和每日
+固定 shed spawn 跨日精确延续；hand 只有在同日、身份和位置均未变成 unknown 时才计入。首个至少
+含一名 certified actor、满足 R97 access 语义的 WHEAT pickup 形成一次性 commitment；未来计划 BUY
+不证明会执行或存续，因此不作为截断或加减项。candidate 在后续 R95 calls 中累计恢复的单位不得
+超过 certified demand，也不得超过原 parent BUY；R97 及所有后续 Pipe7 层冻结。账本只证明
+own-position/pickup demand，不模拟 shared price 或完整未来库存。
 
 全新 instrumentation `6020–6023` 必须先证明 certificate、行为差异、R95-only attribution、
 `restored<=commitment`，且 candidate R97 BUY 不高于 shadow Pipe7；Stage P train `6024–6031`、
