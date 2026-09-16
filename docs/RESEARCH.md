@@ -1,5 +1,26 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，Pipe7 critical-path rescue）
+
+`CARD-PIPE7-CRITICAL-PATH-RESCUE` 是当前唯一 `PLAN_READY`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。Portfolio synthesis 排除了两个近邻：
+Pipe7 对 V45 的现有强证据只隔离 `_OPEN_UNITS: 70 → 5`，继续扫开局数量仍是旋钮；把固定
+终局 horizon 从 7 改为相邻整数则重复 h5 的失败形态，且没有状态含义。
+
+本卡改问结构问题：Pipe7 的固定 step-712 planner 之前，是否存在“再等一步就无法完成”的
+可观察自有资源交付。候选只在最终日 `696..711` 首次出现零松弛路径、精确父影子确认 Pipe7
+不会交付同一资源、且 pinned-engine 支配证书通过时，替换一次 unit schedule；否则完整返回
+Pipe7。共享价格和对手隐藏订单不在证书范围内，仍由活对手闭环判断价值。机制对照和冻结父包
+都是 Pipe7 repaired source SHA-256 `5f558cd3...8b95d0`；上传硬门必须直接击败 Pipe7，若届时
+另有更强或不同的可恢复在槽包还要追加新鲜直接 H2H。
+
+预注册位于
+`src/agent/experiments/prereg/pipe7_critical_path_rescue.json`。数据依次为 instrumentation
+`5600–5603`、Stage P train `5604–5611`、validation `5612–5619`、Stage S holdout
+`5620–5627`、Pipe7 promotion H2H `5628–5643`，均双座位；后块在前门通过前保持未读。
+第一停止点是 instrumentation：若精确父影子不匹配、没有零松弛触发或没有证书接受，直接
+`DECIDED_REJECT_NO_TRIGGER_OR_INVALID_SHADOW`，不得扩大窗口、搜索 horizon 或读取 train。
+
 ## 当前研究卡状态（2026-09-16，OSS Pipe7 repaired challenger）
 
 `CARD-OSS-PIPE7-REPAIRED-ISOLATED` 已完成最新公开代码刷新、去重、V45 直接

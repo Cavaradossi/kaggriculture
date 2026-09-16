@@ -34,7 +34,8 @@
     "5420-5443",
     "5500-5507",
     "5510-5553",
-    "5554-5599"
+    "5554-5599",
+    "5600-5643"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -610,6 +611,17 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_critical_path_rescue": {
+      "card": "CARD-PIPE7-CRITICAL-PATH-RESCUE",
+      "branch": "exp/win/pipe7-critical-path-rescue",
+      "instrumentation": {"lo": 5600, "hi": 5603, "unread": true},
+      "stage_p_train": {"lo": 5604, "hi": 5611, "unread_until_instrumentation_pass": true},
+      "stage_p_validation": {"lo": 5612, "hi": 5619, "sealed_unread": true},
+      "stage_s_holdout": {"lo": 5620, "hi": 5627, "sealed_unread": true},
+      "pipe7_promotion_h2h": {"lo": 5628, "hi": 5643, "sealed_unread": true},
+      "status": "PLAN_READY",
+      "note": "Single structural candidate: observable zero-slack final-day own-resource rescue over frozen Pipe7. No horizon or opening-quantity grid. Any additional contemporaneous promotion control requires a separately preregistered fresh block."
+    },
     "public_notebook_queue": {
       "ignored_action_weed_dig": {
         "branch": "exp/win/ignored-action-weed-dig",
