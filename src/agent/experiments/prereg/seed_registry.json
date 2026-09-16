@@ -32,7 +32,8 @@
     "5364-5403",
     "5404-5419",
     "5420-5443",
-    "5500-5507"
+    "5500-5507",
+    "5510-5553"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -542,6 +543,36 @@
       "wilson_seeds": [],
       "status": "DECIDED_REJECT_TEACHER_GATE_WITH_IMPLEMENTATION_LIMIT",
       "note": "Reused five already-seen V45 loss episodes only as fixed-opponent teacher-train inputs. No independent seed allocation, validation, holdout, or win-rate claim. No correctly implemented option passed; coupled option had an implementation mismatch and was not repaired post hoc."
+    },
+    "v45_commitment_finance_macro": {
+      "card": "CARD-V45-COMMITMENT-FINANCE-MACRO",
+      "branch": "exp/win/commitment-finance-macro",
+      "instrumentation": {
+        "lo": 5510,
+        "hi": 5513
+      },
+      "stage_p_train": {
+        "lo": 5514,
+        "hi": 5521,
+        "unread": true
+      },
+      "stage_p_validation": {
+        "lo": 5522,
+        "hi": 5529,
+        "sealed_unread": true
+      },
+      "stage_s_holdout": {
+        "lo": 5530,
+        "hi": 5537,
+        "sealed_unread": true
+      },
+      "promotion_h2h": {
+        "lo": 5538,
+        "hi": 5553,
+        "sealed_unread": true
+      },
+      "status": "DECIDED_REJECT_STAGE_P_NO_TRIGGER",
+      "note": "Instrumentation 5510-5513 and Stage P train 5514-5521 were consumed. Every non-parent option changed 0/8 train seed clusters, so the card stopped at its trigger gate. Validation 5522-5529, holdout 5530-5537, and promotion H2H 5538-5553 remain sealed unread and are closed for this card."
     }
   },
   "reserved_future_blocks": {

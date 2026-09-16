@@ -1,0 +1,42 @@
+{
+  "kind": "v45_commitment_finance_decision",
+  "captured_at": "2026-09-16T13:49:38.4877641+00:00",
+  "source": "CARD-V45-COMMITMENT-FINANCE-MACRO preregistered instrumentation and Stage P train outputs produced by tools/v45_commitment_finance.py",
+  "card_id": "CARD-V45-COMMITMENT-FINANCE-MACRO",
+  "decision": "DECIDED_REJECT_STAGE_P_NO_TRIGGER",
+  "parent": {
+    "artifact_id": "ART-AHMED-V45-ISOLATED",
+    "source_sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94"
+  },
+  "instrumentation": {
+    "seeds": [5510, 5511, 5512, 5513],
+    "games": 24,
+    "potential_shortages": 24,
+    "financing_required": 6,
+    "cash_only_available": 18,
+    "triggered_seed_clusters": 2,
+    "financing_seed_clusters": 1,
+    "failures": 0,
+    "gate": "PASS"
+  },
+  "stage_p_train": {
+    "seeds": [5514, 5515, 5516, 5517, 5518, 5519, 5520, 5521],
+    "games_per_option": 48,
+    "options": {
+      "cash_only_exact_seed_prefund": {"changed_seed_clusters": 0, "paired_score": 0.5, "hard_errors": 0},
+      "financed_prefund_parent_sale_due_order": {"changed_seed_clusters": 0, "paired_score": 0.5, "hard_errors": 0},
+      "financed_prefund_current_marginal_quote_order": {"changed_seed_clusters": 0, "paired_score": 0.5, "hard_errors": 0},
+      "financed_prefund_overflow_then_parent_due_order": {"changed_seed_clusters": 0, "paired_score": 0.5, "hard_errors": 0}
+    },
+    "gate": "FAIL",
+    "reason": "The preregistered gate required a non-parent policy to change at least two seed clusters. All four candidates were exact behavioral no-ops throughout train. A 0.5 paired score produced entirely by ties is not non-inferiority evidence for an active candidate."
+  },
+  "sealed_unread": {
+    "stage_p_validation": [5522, 5529],
+    "stage_s_holdout": [5530, 5537],
+    "promotion_h2h": [5538, 5553]
+  },
+  "scope": "Rejects this exact next-turn seed-shortage trigger and bounded 24-turn parent-sale financing transaction on the frozen V45 distribution. It does not prove that all commitment-aware production financing is useless.",
+  "upload_performed": false,
+  "next": "STOP_AND_REPORT_NO_PLAN_READY"
+}

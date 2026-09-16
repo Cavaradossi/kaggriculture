@@ -1,5 +1,20 @@
 # Kaggriculture Experiment History
 
+## 2026-09-16 CARD-V45-COMMITMENT-FINANCE-MACRO
+
+- **分支 / 父包**：`exp/win/commitment-finance-macro`，source-locked V45
+  `2536d41e…f210d94`。唯一变化是为下一回合已验证 PLANT 缺种，联合提前父包 24 回合内
+  已计划销售并购买精确种子缺口；parent continuation 永远保留。
+- **预注册**：`a9cfaff` 先于实现和 outcome run。五个冻结 option；instrumentation、train、
+  validation、holdout、V45 promotion H2H 依次封存。
+- **instrumentation**：`5510–5513`，24 局；2/4 seed clusters 有潜在缺种，1/4 需融资，
+  0 failure，允许进入 Stage P。
+- **Stage P train**：`5514–5521`；parent 与每个非父 option 各 48 局。四个非父 option 全部
+  `changed_seed_clusters=0/8`，paired score `0.5` 全由 ties 产生，hard errors 0。
+- **决定**：`DECIDED_REJECT_STAGE_P_NO_TRIGGER`。未读 validation `5522–5529`、holdout
+  `5530–5537`、promotion H2H `5538–5553`；不上传，不放宽 trigger，不在本分支开下一卡。
+  证据：`src/agent/experiments/results/v45_commitment_finance_macro/decision.json`。
+
 ## 2026-09-16 CARD-V45-SHORT-WINDOW-TEACHER-SEARCH
 
 - **Class/status**: `DIAGNOSTIC`;
