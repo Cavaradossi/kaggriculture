@@ -29,8 +29,9 @@ boundary/package smoke 通过。Kaggle CLI 在 **2026-09-16T11:35:53.7655047Z**
 两包本地 canonical hash 均与 registry 匹配且可恢复；h5 submission guard
 allowed。h5 随后仅上传一次为 challenger `56277621`，Kaggle 时间
 **2026-09-16T11:37:48.727000+00:00**。CLI 在
-**2026-09-16T11:38:22.4534953Z** 仅观测到 `PENDING`、无 publicScore，latest-two
-`{56277621, 56266203}`。当前决定为 `UPLOADED_WAITING_PUBLIC`；至少到
+**2026-09-16T11:46:09.299720+00:00** 观测到 `COMPLETE`、publicScore `600.0`、
+latest-two `{56277621, 56266203}`，但 episode listing 只有 1 局 validation、
+**0 局 public**，该分数不能作为强度证据。当前决定为 `UPLOADED_WAITING_PUBLIC`；至少到
 **2026-09-16T13:37:48.727000+00:00** 且有足够公开局后再判断，不按早期波动轮换。
 
 ## 当前研究卡状态（2026-09-16，自研 ledger-pruned continuation）

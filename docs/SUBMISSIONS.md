@@ -7,7 +7,7 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
-| 2026-09-16 | `56277621` | `ART-SELF-H5-SALE-RACE` | challenger | `sub/2026-09-16-self-h5-sale-race-56277621`；source commit `1aa21c9` | 自研 h5 clone-gated sale-reservation；source SHA-256 `bb352cc9...1585b3`；tar SHA-256 `319e34e6...18a41d`；canonical v3 `8873d224...57152`；48-probe fingerprint `656d078f...1f54e3` | 上传 **2026-09-16T11:37:48.727000+00:00**；CLI **2026-09-16T11:38:22.4534953Z** 观测 `PENDING`、无 publicScore、latest-two `{56277621, 56266203}`。上传前 fresh confirmation `13W/10D/1L` seed clusters，paired score `0.75`，Wilson lower `0.551002`，0 failure | `UPLOADED_WAITING_PUBLIC`；至少等到 **2026-09-16T13:37:48.727000+00:00** 且有足够公开局再判断；不按 PENDING/早期分数轮换 |
+| 2026-09-16 | `56277621` | `ART-SELF-H5-SALE-RACE` | challenger | `sub/2026-09-16-self-h5-sale-race-56277621`；source commit `1aa21c9` | 自研 h5 clone-gated sale-reservation；source SHA-256 `bb352cc9...1585b3`；tar SHA-256 `319e34e6...18a41d`；canonical v3 `8873d224...57152`；48-probe fingerprint `656d078f...1f54e3` | 上传 **2026-09-16T11:37:48.727000+00:00**；CLI/episode listing **2026-09-16T11:46:09.299720+00:00** 观测 `COMPLETE`、publicScore `600.0`、latest-two `{56277621, 56266203}`，但只有 1 局 validation、**0 局 public**，因此该分数不是强度证据。上传前 fresh confirmation `13W/10D/1L` seed clusters，paired score `0.75`，Wilson lower `0.551002`，0 failure | `UPLOADED_WAITING_PUBLIC`；至少等到 **2026-09-16T13:37:48.727000+00:00** 且有足够公开局再判断；不按零公开局的早期分数轮换 |
 | 2026-09-16 | `56266203` | `ART-AHMED-V45-ISOLATED` | challenger | `sub/2026-09-16-ahmed-v45-isolated-56266203`；本地 `dist/sub-v45-isolated.tar.gz` | 隔离 Ahmed V45；源码 SHA-256 `2536d41e...f210d94`；tar SHA-256 `8225b202...96cb146`；canonical v3 `c6cd3dd6...a7c1a1`；固定闭环 fingerprint `73f9d929...47770` | 上传 **2026-09-16T01:27:43.820000+00:00**；CLI **2026-09-16T01:46:58.6976309Z** 观测 `COMPLETE`、publicScore `873.8`；CLI **2026-09-16T08:36:33+00:00** 观测 publicScore **2720.5**、latest-two `{56266203, 56258575}`。上传前 V45/V44 为 train `8W/0D/0L` 与 confirmation `8W/0D/0L` seed clusters，confirmation Wilson lower `0.676`，0 crash。catalog `replay_catalog/submissions/56266203.json` 为 107 局，其中 106 public + 1 validation self-play | `COMPLETE_OBSERVED_CONTINUING`；发布验证完整通过；`EXP284` 机制未单独消融，包级结果不作机制因果证明；源码/归档主要在 gitignored 本地路径，新 clone 不能仅靠 tag 重建上传包 |
 | 2026-09-15 | `56258575` | `ART-AHMED-V44-ISOLATED` | challenger | `sub/2026-09-15-ahmed-v44-isolated-56258575`；本地 `dist/sub-v44-isolated.tar.gz` | 隔离 Ahmed V44；源码 SHA-256 `797d9bca...10264e2f`；tar SHA-256 `562c175b...070cf6`；canonical v3 `b46d83d7...32454e`；固定闭环 fingerprint `92c58138...fc6f15` | 上传 **2026-09-15T16:07:13.717000+00:00**；CLI 同刻状态 `PENDING`，无 publicScore；CLI **2026-09-16T08:36:33+00:00** 观测 `COMPLETE`、publicScore **2680.7**、latest-two `{56266203, 56258575}`。上传前 V44/V43 和 V44/V42 均为 `16W/0D/0L` seed clusters、`32W/0D/0L` games，Wilson lower `0.806`，0 crash。catalog `replay_catalog/submissions/56258575.json` 为 140 局，其中 139 public + 1 validation self-play | `COMPLETE_OBSERVED_CONTINUING`；发布验证完整通过；`_EXP283` 机制未单独消融，包级结果不作机制因果证明；V44 prereg 时间戳晚于 decision/upload，确认合同实际为 V43+V42 而非 V42+两个独立参考；源码/归档主要在 gitignored 本地路径，新 clone 不能仅靠 tag 重建上传包 |
 | 2026-09-15 | `56246289` | `ART-AHMED-V43-ISOLATED` | challenger | `sub/2026-09-15-ahmed-v43-isolated-56246289`；本地 `dist/sub-v43-isolated.tar.gz` | 隔离 Ahmed V43；源码 SHA-256 `919fc1d6…a08ed`；tar SHA-256 `3964a33c…902b87`；canonical v3 `5a420c1e…d5ce85`；固定 probe `08b57dc4…de45c` | 上传 **2026-09-15T05:21:59.153000+00:00**；CLI 同刻状态 `PENDING`，无 publicScore。上传前 V43/V42 双座位 128 局为 `73W/54D/1L`，seed clusters `36W/28D/0L`，0 crash。当前 latest-two 观测 `{56246289, 56235304}`；至少 **2026-09-15T07:21:59.153000+00:00** 后再观察，不按早期分数轮换 | `WAITING_FOR_CONVERGENCE`；发布验证完整通过；机制因果尚未拆分；该 H2H 面板 `SATURATED_NO_RESOLUTION` |
@@ -89,8 +89,11 @@ Artifact ID / submission IDs / source commit
   score `0.75`，Wilson95 lower `0.551002`，分层 Lynn `1.0`、Tschinkel
   `0.5625`、Two Coins `0.6875`，0 failure。default/release/boundary/package
   gates 与 submission guard 均通过。
-- **线上证据**：CLI `captured_at` **2026-09-16T11:38:22.4534953Z** 仅确认
-  `PENDING` 与 latest-two 身份；没有 publicScore，未到 2h 窗口，不作强度判断。
+- **线上证据**：CLI/episode listing `captured_at`
+  **2026-09-16T11:46:09.299720+00:00** 确认 `COMPLETE`、publicScore `600.0`
+  与 latest-two 身份，但当时只有 1 局 validation、**0 局 public**；见
+  `replay_catalog/references/submission-56277621-episode-snapshot-2026-09-16T1145Z.json`。
+  未到 2h 窗口且没有公开对局，不作强度判断。
 - **结论**：`UPLOADED_WAITING_PUBLIC`。这是自研行为增量，不是 V44 重包装；
   仍不得把本地 Wilson 门写成公开榜或最终排名保证。
 
