@@ -1,5 +1,28 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，自研 ledger-pruned continuation）
+
+`CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION` 是当前唯一 `PLAN_READY`，
+class 为 `PRODUCTION_CANDIDATE`，`submission_capable=true`，当前位于
+**Stage P（parity）**。它不复活 legacy Hungarian 策略，而是把
+`src/agent/ledger/` 限定为离线 rollout 前的可行性剪枝、逐件价格前缀和
+binding-constraint 诊断。引擎完整 continuation 是唯一 teacher；
+`score_candidate` 不作 plan 择优、胜率代理或 production consumer。稳定合同见
+`PROBLEM_MAP.md` 的 `LEDGER-FEAS`。
+
+本卡只处理已登记的 `_EXP283_SAME_TURN_SALE_RACE`：以 source-locked
+V43 为父包、V44 为 parity target，先量触发率并验证可消融性，再在
+该可观测窗口枚举最多 16 个 hold/sell 时序与数量前缀。账本只能删除
+已证明不可行的 option；若它剪掉任一 engine-best option，立即停卡。
+Stage P 判据是对 V44 **非劣**，不是 `STRICTLY_BETTER`；只有 parity 通过后
+才允许 Stage S 在封闭 holdout 上要求更优。非触发状态必须与 V43 逐步等价，
+任何接回失败、静默 no-op、crash/illegal 均停止。
+
+预注册见
+`src/agent/experiments/prereg/ledger_pruned_sale_race_continuation.json`。本里程碑只授权
+仪器化、账本微场景和已冻结 split 的阶段门；不授权上传，不修改根
+`main.py` / `actions.json` / `LICENSE.txt`。
+
 ## 当前研究卡状态（2026-09-16，自研 cashflow）
 
 `CARD-LATE-PRODUCTION-CASHFLOW-DIAGNOSTIC` 已收为

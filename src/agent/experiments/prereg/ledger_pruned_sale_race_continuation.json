@@ -1,0 +1,83 @@
+{
+  "card_id": "CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "stage": "P",
+  "submission_capable": true,
+  "distance_to_upload": "stage_p_parity_then_stage_s_surpass_then_release",
+  "problem_ids": ["LEDGER-FEAS", "TAPE-01", "MARKET-01", "VALUE-01", "DISTILL-01", "EVAL-01", "POLICY-01"],
+  "hypothesis": {
+    "observation": "Ahmed V44 adds EXP283 same-turn sale-race protection over V43, while the failed cashflow head showed that blindly adding production-phase sells is harmful.",
+    "assumption": "A planner restricted to the observable EXP283 sale-race window can reproduce the useful decision with fewer engine rollouts when ledger invariants reject only infeasible sale prefixes.",
+    "prediction": "The ledger filter retains every engine-best option, the compiled Stage P rule is non-inferior to source-locked V44, and non-trigger states remain action-equivalent to source-locked V43.",
+    "solution": "Use source-locked V43 as the parent, source-locked V44 as the parity target, enumerate only hold-versus-sell timing and bounded quantity prefixes at the EXP283 state condition, prune by LEDGER-FEAS, score survivors by full pinned-engine continuation, then compile the selected observable rule with fail-closed parent fallback."
+  },
+  "sources": {
+    "parent": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v43-recovering-lost-harvests/capture-o62mymwp/main.py",
+    "parent_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+    "parity_target": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race/capture-0cy6fglh/main.py",
+    "parity_target_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+    "mechanism_id": "_EXP283_SAME_TURN_SALE_RACE",
+    "engine": "kaggle-environments==1.32.7"
+  },
+  "data": {
+    "instrumentation_seeds": [5444, 5445, 5446, 5447],
+    "stage_p_train_seeds": [5448, 5449, 5450, 5451, 5452, 5453, 5454, 5455],
+    "stage_p_validation_seeds": [5456, 5457, 5458, 5459, 5460, 5461, 5462, 5463],
+    "stage_s_holdout_seeds": [5464, 5465, 5466, 5467, 5468, 5469, 5470, 5471],
+    "seats": "both",
+    "opponents": {
+      "tschinkel_router": "tests/fixtures/submissions/tschinkel/main.py",
+      "lynn_v5": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v5-timing-optimized/capture-pjwg_k9i/main.py",
+      "two_coins": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py"
+    }
+  },
+  "candidate_space": {
+    "trigger": "the statically identified EXP283 observable state condition only",
+    "actions": "parent continuation plus hold/sell timing and bounded quantity prefixes for products already eligible in the parent sale path",
+    "max_options_per_event": 16,
+    "future_information": "forbidden",
+    "production_continuation_always_present": true
+  },
+  "gates": {
+    "instrumentation": "source hashes match capture records; EXP283 trigger and ablation are measurable; at least two triggered seed clusters; otherwise STOP_AND_REPORT",
+    "ledger_filter": "zero false-prunes of the engine-best option and zero disagreement with pinned price/shed micro-oracles; report candidate reduction and wall-clock saving",
+    "stage_p_train": "zero crash/illegal, non-trigger action equivalence, compiled rule triggers, and seed-cluster paired score versus V44 is at least 0.5 overall with no opponent below 0.5",
+    "stage_p_validation": "repeat Stage P train gate on frozen validation without changing rule or thresholds; this is non-inferiority, not STRICTLY_BETTER",
+    "stage_s": "only after Stage P passes; one frozen alternative must have Wilson lower bound above 0.5 overall, no opponent below 0.5, and preserve all Stage P protection gates",
+    "release": "Stage S pass plus EVAL-01, full release suite, package audit, behavior fingerprint, submission_guard and current latest-two safety check",
+    "upload": "not authorized by this preregistration"
+  },
+  "metrics": [
+    "triggered games and events",
+    "engine-best option retention and false-prune count",
+    "candidate reduction and wall-clock seconds",
+    "continuation reconnect success",
+    "compile fidelity and non-trigger action equivalence",
+    "seed-cluster W/D/L and Wilson interval",
+    "opponent-stratified paired score",
+    "mean margin and CVaR10 as diagnostics only"
+  ],
+  "budgets": {
+    "instrumentation": "4 seeds x 2 seats x 3 opponents",
+    "engine_options": "at most 16 options at each triggered event; stop on first ledger false-prune or reconnect failure",
+    "workers": "4 by default; increase only after measured RAM and deterministic workers=1 versus workers=N equivalence",
+    "online": "compiled lookup/rule only; no ledger import, engine rollout, fitting or file IO"
+  },
+  "stop_conditions": [
+    "EXP283 cannot be isolated without changing another mechanism",
+    "fewer than two triggered seed clusters in instrumentation",
+    "any ledger false-prune of an engine-best option",
+    "parent continuation cannot reconnect after intervention",
+    "Stage P train or validation non-inferiority fails",
+    "any holdout access before Stage P validation passes"
+  ],
+  "deliverables": [
+    "tools/ledger_feasibility.py",
+    "tools/sale_race_continuation.py",
+    "targeted contract and micro-oracle tests",
+    "src/agent/experiments/results/ledger_pruned_sale_race_continuation/",
+    "docs/RESEARCH.md",
+    "docs/EXPERIMENT_HISTORY.md"
+  ]
+}

@@ -29,7 +29,9 @@
     "5200-5295",
     "5300-5331",
     "5356-5363",
-    "5364-5403"
+    "5364-5403",
+    "5404-5419",
+    "5420-5443"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -463,6 +465,62 @@
       },
       "status": "UPLOADED_WAITING_PUBLIC",
       "note": "V44 triage 5364-5371 and confirmation 5372-5387 consumed. Validation 5388-5403 remains sealed unread. Uploaded as challenger 56258575."
+    },
+    "oss_v45_reproduction": {
+      "card": "CARD-OSS-V45-REPRODUCTION",
+      "train": {
+        "lo": 5404,
+        "hi": 5411
+      },
+      "confirmation": {
+        "lo": 5412,
+        "hi": 5419
+      },
+      "status": "UPLOADED_WAITING_PUBLIC",
+      "note": "V45 direct V44 train and confirmation blocks are consumed. Uploaded as challenger 56266203."
+    },
+    "v44_production_cashflow_head": {
+      "card": "CARD-V44-PRODUCTION-CASHFLOW-HEAD",
+      "train": {
+        "lo": 5420,
+        "hi": 5427
+      },
+      "validation": {
+        "lo": 5428,
+        "hi": 5435,
+        "sealed_unread": true
+      },
+      "holdout": {
+        "lo": 5436,
+        "hi": 5443,
+        "sealed_unread": true
+      },
+      "status": "DECIDED_REJECT_TRAIN_SCREEN",
+      "note": "Only train seeds 5420-5423 were executed, but the preregistered 5420-5443 allocation is closed and must not be reused."
+    },
+    "ledger_pruned_sale_race_continuation": {
+      "card": "CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION",
+      "branch": "exp/win/ledger-pruned-continuation",
+      "instrumentation": {
+        "lo": 5444,
+        "hi": 5447
+      },
+      "stage_p_train": {
+        "lo": 5448,
+        "hi": 5455,
+        "unread_until_instrumentation_pass": true
+      },
+      "stage_p_validation": {
+        "lo": 5456,
+        "hi": 5463,
+        "unread_until_train_pass": true
+      },
+      "stage_s_holdout": {
+        "lo": 5464,
+        "hi": 5471,
+        "sealed": true
+      },
+      "status": "PLAN_READY"
     }
   },
   "reserved_future_blocks": {

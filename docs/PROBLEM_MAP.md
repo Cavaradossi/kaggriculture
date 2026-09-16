@@ -72,6 +72,16 @@ EVAL-01 ────────────────────────
 - **接口**：分层已落地 `tools/tape_ood.py`。录回放入口已落地 `tools/tape_factory.py`（经 `IsolatedFileAgent` 加载生产 0909，禁止 import 根 `main.py`）。两文件互打用 `IsolatedFileAgent`。搜索 beam 不在本接口授权。
 - **依赖**：`MECH-01`。衔接语言借用 `SCHED-01`，不把 Hungarian 日级调度当成播放器。`VALUE-01` 的 production-continuation 规则适用于搜索阶段。采用卡才消费 `EVAL-01`。
 
+### LEDGER-FEAS 解析账本剪枝与上界
+
+- **问题**：在调用完整引擎反事实前，用 pin 后机制快速拒绝明显不可行的产销 option，并记录约束与价格灵敏度。
+- **方法**：复用 `src/agent/ledger/` 的 shed 不等式、route bound、实际商店吸收上界、BUY/SELL 逐件价格路径和 binding constraint；所有候选的最终排序仍由 pinned engine continuation rollout 给出。
+- **输入/输出**：可观测状态、父策略后续计划与有限 macro option -> `feasible | pruned | unknown`、逐件价格前缀、binding constraint 和可审计 reason code。`unknown` 不得被剪枝。
+- **正确性**：先用引擎微场景验证价格、现金、shed、吸收和路线约束；再在预注册候选集上比较剪枝前后的引擎最优 option。若剪掉任一引擎最优 option，当前剪枝器失败并停止扩大搜索。
+- **指标**：引擎最优 option 保留率、候选减少率、墙钟节省、false-prune 计数、Spearman/Kendall（仅诊断）。
+- **边界**：`score_candidate` 不是 live reward，不得作 plan 择优、promotion 或胜率代理；账本不表达空地轨迹造成的 RNG/商店耦合，不得跨世界外推。根 production 不得 import 账本。
+- **依赖**：`MECH-01`；为 `TAPE-01`、`ECON-01`、`MARKET-01` 的离线 teacher 提供可选前置过滤，不替代 `VALUE-01` 或 `EVAL-01`。
+
 ### ECON-01 资本与生产承诺
 
 - **问题**：联合选择土地、雇工、动物、作物 cohort、现金 reserve 和最晚承诺日。
