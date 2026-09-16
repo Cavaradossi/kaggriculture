@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import copy
 from copy import deepcopy
 from pathlib import Path
 
@@ -27,6 +28,7 @@ def suffix_namespace(trimmed_action):
             "_apply_unit_action": lambda *args: None,
         },
         "deepcopy": deepcopy,
+        "copy": copy,
     }
     exec(load_tool()._SUFFIX, namespace)
     return namespace

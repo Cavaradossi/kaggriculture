@@ -265,7 +265,7 @@ def _r95_replenish(obs, action):
                for order in original_market):
             return trimmed
         _RT_REPORT['rt_eligible'] += 1
-        candidate = deepcopy(trimmed)
+        candidate = copy.deepcopy(trimmed)
         candidate['market'][index][2] = original_quantity
         candidate['market'].append(['SELL', 'WHEAT', removed])
         parent_final = _rt_simulate(obs, trimmed)
@@ -277,8 +277,8 @@ def _r95_replenish(obs, action):
         _RT_REPORT['rt_units'] += removed
         _RT_REPORT['rt_events'].append({
             'step': int(obs['step']), 'removed': removed,
-            'parent_market': deepcopy(trimmed_market),
-            'candidate_market': deepcopy(candidate['market'])})
+            'parent_market': copy.deepcopy(trimmed_market),
+            'candidate_market': copy.deepcopy(candidate['market'])})
         _RT_PENDING[int(obs['player'])] = (int(obs['step']) + 1, dict(candidate_final[1]))
         return candidate
     except Exception:
