@@ -1,5 +1,36 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 event attribution）
+
+`CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION` 已决定为
+`DECIDED_ACCEPT_DIAGNOSTIC_EVENT_LINK`，class 为 `DIAGNOSTIC`、`submission_capable=false`。连续三张
+R95 生产候选已经把不确定性收窄：完整 R95 消融的正向效应
+远大于 market-only round-trip，但 replenishment-cycle 在新 instrumentation 上虽扩大 reserve 却没有
+动作差异。现有 train/validation/Stage-S artifact 又只有每局累计 telemetry：R95 消融让 R97
+`supply_buy_units` 分别减少 46、70、30，却无法证明更早被删的粮就是更晚补买的粮。
+
+本卡重放 `CARD-PIPE7-R95-ABLATION` 已消费的 `5888–5915`，不把它们重命名为新鲜数据，也不保存
+reward。Pipe7 与完整 R95-ablation 两条冻结 lineage 都加行为中性的事件 wrapper，并分别在同观察上
+与未插桩源逐动作核对；只记录 R95 trim、R97 supply、时间顺序和单位差。只有 train、validation、
+Stage S 三块都出现 parent-minus-ablation R97 正差、正差局都有更早 parent R95 trim、且覆盖至少两个
+考官家族，才记为 `SUPPORTS_EVENT_LINK`；这也只允许设计一张使用新 seed 的生产候选，不授权采用或
+上传。
+
+运行结果为 336/336 lineage games DONE、0 crash/error、0 instrumented-vs-frozen action difference、
+168/168 pair 完整。Pipe7 parent 实际 R95 共删 1,638 units，之后 R97 增购 183；ablation R97 只增购
+25。四块 parent-minus-ablation R97 差为 `+12/+46/+70/+30`，三个考官为 `+50/+54/+54`，20 个
+seed clusters 支持；118 个正差 paired games 全部有更早的实际 parent R95 trim，且早期删量均覆盖
+后续差额。112 局的最后 trim→首次额外 R97 BUY 为 step `256→343`、差额 1；另 6 局为
+`256→314`，随后还有 step 318 需求，差额 7/8。结论是 R95→R97 物理补购链成立于这批已见轨迹，
+但数据不独立、没有 reward，不能给阈值或晋级结论。
+
+Portfolio 选择下一问题为：能否只为冻结路线中首个超出 R95 48h 窗口、且会触发 R97 的物理
+WHEAT pickup 保留最小可执行 carry，而不是恢复完整 BUY 或扫描 horizon。该问题必须在最新
+`origin/main` 的新分支注册为 `PRODUCTION_CANDIDATE`，使用全新 seeds 并最终直接过 Pipe7；本诊断
+分支到此停止，当前暂不留下跨分支 `PLAN_READY`。完整合同与证据见
+`src/agent/experiments/prereg/pipe7_r95_r97_event_attribution.json` 和
+`src/agent/experiments/results/pipe7_r95_r97_event_attribution/event_attribution.json`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 R95 replenishment cycle）
 
 `CARD-PIPE7-R95-REPLENISHMENT-CYCLE` 已决定为
