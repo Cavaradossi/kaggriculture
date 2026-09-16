@@ -1,5 +1,24 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，自研 h5 release confirmation）
+
+`CARD-H5-SALE-RACE-RELEASE-CONFIRMATION` 是当前唯一 `PLAN_READY` 卡，class
+为 `PRODUCTION_CANDIDATE`、`submission_capable=true`。它不再搜索策略：候选固定为
+h5 source SHA-256
+`bb352cc94f6ea1966b5efd00b506d775dc937b875ae8f767042fd718d71585b3`，
+控制固定为 V44 SHA-256
+`797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f`。
+唯一问题是：前卡没有上传授权且 Tschinkel 保护仅为 0.5，fresh confirmation
+能否独立复现总体严格优势并保持逐考官保护。
+
+确认块为未读 seeds `5472–5479` × 双座位 × Lynn V5 / Tschinkel / Two Coins；
+按 opponent×seed 聚类。必须总体 Wilson95 下界 `>0.5`、每考官 paired score
+`>=0.5`、0 runtime failure、非触发轨迹 action-equivalent，且候选 bytes 不变。
+只有该门、完整 release、实时 Kaggle limits/latest-two、新颖性和
+`submission_guard` 全通过才授权一次 challenger 上传；不命名、不恢复 incumbent。
+任一门失败即 `STOP_AND_REPORT`。完整预注册见
+`src/agent/experiments/prereg/h5_sale_race_release_confirmation.json`。
+
 ## 当前研究卡状态（2026-09-16，自研 ledger-pruned continuation）
 
 `CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION` 已决定为
