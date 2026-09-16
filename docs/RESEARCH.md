@@ -1,5 +1,41 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，Stage P 自研）
+
+`CARD-STAGE-P-SALE-RACE` 已收为 `DECIDED_ACCEPT_FOUNDATION` /
+`STOP_AND_REPORT`，class 为 `FOUNDATION`，submission_capable 为 `false`，
+distance_to_upload 为 `none`。它落实 `docs/STRATEGY.md` 的 Stage P：
+不从零造整包，也不直接扰动线上 production，而是在 source-locked V43 父包上
+复现一个可审计机制窗口。
+
+**Observation**：V44 的 `_EXP283_SAME_TURN_SALE_RACE` 在机制账本中记录为
+状态函数候选：检测 clone-like 对手、识别同回合销售竞争丢失事件，并把 R37
+reserve horizon 临时从 8 提高到 24。V44 整包 H2H 已强于 V43/V42，但包级
+结果不证明该机制因果成立。
+
+**Assumption**：同回合销售竞争保护是可组合的 state function；若能在 V43 父包
+上用清晰 `_SALE_RACE_*` 机制复现触发、horizon 注入和接回，就证明“离线理解机制
+→ 编译为线上状态门控”的最小管线可行。
+
+**Falsifiable prediction / result**：生成候选必须编译、DONE/DONE、0 crash；
+train probe `5404–5407` 双座位 vs source-locked V43 过门，8/8 有 late action
+difference，2 次 sale-race escalation，0 crash，终局为 4W/0D/4L。随后解封
+confirmation `5408–5415`，16/16 有 late action difference，0 次 escalation，
+0 crash，终局为 14W/0D/2L。合计 24 局 18W/0D/6L、24/24 后段动作变化、
+2 次 escalation、0 crash。
+
+**Conclusion**：Stage P 管线成立：可以从公开机制读码，改写为小型
+state-function wrapper，编译到 source-locked 父包，并在真实引擎里触发和接回。
+但稳定复现的是 clone-like reserve-horizon 注入；confirmation 未观察到 lost-race
+后升到 24 的分支，因此不得声称解释 V44 整包收益，也不得上传。下一问是：能否在当前强父包上
+把该 reserve-horizon head 做成 no-op protected 的 `PRODUCTION_CANDIDATE`，并过族外闭环面板。
+
+**Scope / evidence**：新增离线工具 `tools/stage_p_sale_race.py`、T0
+`tests/t0_contract/test_stage_p_sale_race.py`、预注册
+`src/agent/experiments/prereg/stage_p_sale_race.json`，结果见
+`src/agent/experiments/results/stage_p_sale_race/`。生成物只写入 gitignored
+`.research/` 和结果目录；根 `main.py`、`actions.json`、`LICENSE.txt` 不变。
+
 ## 当前研究卡状态（2026-09-15，V44）
 
 `CARD-OSS-V44-REPRODUCTION` 已完成并上传，状态为
@@ -348,6 +384,7 @@ latest-two 夹具审计随后确认：Two Coins 与 Herd-Safe 2700 的 `main.py`
 | `CARD-0909-LOSS-MECHANISMS` | `DIAGNOSTIC` | `DECIDED_ACCEPT_DIAGNOSTIC` |
 | `CARD-OSS-ANCHOR-TRIAGE` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
 | `CARD-OSS-MECHANISM-INVENTORY-AND-ANCHOR-TRIAGE` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
+| `CARD-STAGE-P-SALE-RACE` | `FOUNDATION` | `DECIDED_ACCEPT_FOUNDATION` |
 
 `STOP_AND_REPORT`（行为线）：买 32 / 留 5 相对买 30 未能在 Tschinkel + shop-router-0909 上过门。
 对照仍为源码买 30。不得把买 32 / 留 5 写入生产。开局买麦邻域关闭。
@@ -571,7 +608,10 @@ seed 0 对 PASS 的动作指纹（字段 `g0_pass_digest`）。配对门禁为�
 
 ## 5. 滚动目标与计划模式
 
-公开可执行父底盘上的本轮**模块级组合**已在 train screen 失败收口；
+当前没有 `PLAN_READY`。`CARD-STAGE-P-SALE-RACE` 已证明 Stage P 自研机制复现
+管线可行，但不授权上传或 production 改动；下一张若继续自研，应从最新 `origin/main`
+新开 `PRODUCTION_CANDIDATE`，选择当前强父包、族外面板、no-op 保护集和运行时预算，
+验证 reserve-horizon head 是否能部署成真实候选。公开可执行父底盘上的本轮**模块级组合**已在 train screen 失败收口；
 V43 late-economy 候选也因未发生注册的 day 18+ 动作变化而收口为
 `DECIDED_INCONCLUSIVE_TRAIN_GATE`；当前没有 `PLAN_READY` 卡。下一步须重新进行 portfolio review，不能自动
 继续 opening、grain 或 service 邻域。V39/V41 均不因此进入 production 或上传。

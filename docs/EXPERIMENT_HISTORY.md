@@ -1,5 +1,13 @@
 # Kaggriculture Experiment History
 
+## 2026-09-16 CARD-STAGE-P-SALE-RACE
+
+- **Class/status**: `FOUNDATION`; completed as `DECIDED_ACCEPT_FOUNDATION` / `STOP_AND_REPORT`; submission_capable `false`.
+- **Hypothesis**: an offline-read public mechanism can be rewritten as a small state-function wrapper, compiled onto source-locked V43, and verified in the real engine without copying a full package or changing production.
+- **Implementation**: `tools/stage_p_sale_race.py` generates source-locked V43 plus `stage_p_sale_race.py` under `.research/stage_p_sale_race/`. Parent source SHA-256 is `919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed`; generated candidate SHA-256 is `528f41f3ba990a7159a8c6da9772ccc3ae15c877b91aa8d3d01dd13495f1ab74`. T0 contract tests cover source hash, wrapper compile/name boundary, duplicate rejection, town consumption, and lost-race predicate.
+- **Result**: train seeds `5404-5407` gave 8/8 late action changes, 2 sale-race escalations, 0 crashes, and 4W/0D/4L versus source-locked V43. Confirmation seeds `5408-5415` gave 16/16 late action changes, 0 escalations, 0 crashes, and 14W/0D/2L. Aggregate: 24 games, 18W/0D/6L, 24/24 late action changes, 2 escalations, 0 crashes.
+- **Boundary**: this proves the Stage P mechanism-reproduction loop can connect to the parent and alter real-engine behavior. It does not prove V44 package causality or authorize upload, because confirmation did not observe the lost-race escalation branch and no production-capable out-of-family panel was run. Evidence: `src/agent/experiments/results/stage_p_sale_race/decision.json`.
+
 ## 2026-09-15 CARD-OSS-V44-REPRODUCTION
 
 - **Class/status**: `PRODUCTION_CANDIDATE`; completed as `UPLOADED_WAITING_PUBLIC`.
