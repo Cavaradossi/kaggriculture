@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "kind": "oss_v45_reproduction_confirmation",
+  "card_id": "CARD-OSS-V45-REPRODUCTION",
+  "candidate_source_sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94",
+  "control_source_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+  "train": {
+    "seeds": [
+      5404,
+      5405,
+      5406,
+      5407,
+      5408,
+      5409,
+      5410,
+      5411
+    ],
+    "files": [
+      ".research/oss_v45_reproduction/train_01.json",
+      ".research/oss_v45_reproduction/train_02.json",
+      ".research/oss_v45_reproduction/train_03.json",
+      ".research/oss_v45_reproduction/train_04.json"
+    ],
+    "wins": 8,
+    "draws": 0,
+    "losses": 0,
+    "clusters": [
+      {
+        "cluster": 5404,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5405,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5406,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5407,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5408,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5409,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5410,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5411,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      }
+    ]
+  },
+  "confirmation": {
+    "seeds": [
+      5412,
+      5413,
+      5414,
+      5415,
+      5416,
+      5417,
+      5418,
+      5419
+    ],
+    "files": [
+      ".research/oss_v45_reproduction/confirmation_01.json",
+      ".research/oss_v45_reproduction/confirmation_02.json",
+      ".research/oss_v45_reproduction/confirmation_03.json",
+      ".research/oss_v45_reproduction/confirmation_04.json"
+    ],
+    "wins": 8,
+    "draws": 0,
+    "losses": 0,
+    "n": 8,
+    "clusters": [
+      {
+        "cluster": 5412,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5413,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5414,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5415,
+        "games": 2,
+        "margin_sum": 14129.0,
+        "mean_margin": 7064.5,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5416,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5417,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5418,
+        "games": 2,
+        "margin_sum": 2766.0,
+        "mean_margin": 1383.0,
+        "outcome": 1.0
+      },
+      {
+        "cluster": 5419,
+        "games": 2,
+        "margin_sum": 2600.0,
+        "mean_margin": 1300.0,
+        "outcome": 1.0
+      }
+    ]
+  },
+  "combined": {
+    "seeds": [
+      5404,
+      5405,
+      5406,
+      5407,
+      5408,
+      5409,
+      5410,
+      5411,
+      5412,
+      5413,
+      5414,
+      5415,
+      5416,
+      5417,
+      5418,
+      5419
+    ],
+    "wins": 16,
+    "draws": 0,
+    "losses": 0,
+    "n": 16,
+    "paired_score": 1.0,
+    "wilson_low": 0.8063865817272802,
+    "wilson_high": 1.0,
+    "crashes": 0
+  },
+  "source_commands": "tools/winrate_gate.py --mode file; four 2-seed jobs per split, both seats; workers=4 at orchestration level"
+}

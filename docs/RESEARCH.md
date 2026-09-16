@@ -1,5 +1,32 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，V45）
+
+`CARD-OSS-V45-REPRODUCTION` 已完成预注册验证并上传，状态为
+`UPLOADED_WAITING_PUBLIC` / `WAITING_FOR_CONVERGENCE`，class 为
+`PRODUCTION_CANDIDATE`。捕获来源为
+`ahmedberatozer/kaggriculture-v45-first-turn-wheat-round-trip`，解码源码
+SHA-256 为 `2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94`，
+固定 seed-0 探针为 `DONE` / `204781.0`。该探针只用于身份和可运行性检查。
+
+V45 相对 V44 的直接闭环验证使用双座位、16 个独立 seed：
+train `5404–5411` 为 `8W/0D/0L` seed clusters，confirmation `5412–5419`
+为 `8W/0D/0L` seed clusters、`16W/0D/0L` games，Wilson 95% 下界
+`0.676`，0 crash。V45 的隔离包通过空目录 smoke、包结构审计、
+`boundary_scan`、`smoke720`、`run_episode` 和全量测试
+`753 passed, 93 deselected`；`submission_guard` 允许其作为新 challenger。
+
+V45 于 **2026-09-16T01:27:43.820000+00:00** 上传为 `56266203`，上传时
+状态为 `PENDING`。包 canonical v3 为
+`c6cd3dd6fcd4736847caa3792e648ae04414c72ffb3ada4a201dfa0d56a7c1a1`，
+行为指纹为 `73f9d929a786a414daa962c2f5d95cbc35f751ccbcf38c3799913b2d6bf47770`。
+上传后实时 latest-two 为 `{56266203, 56258575}`；当前只记录线上观察，
+不据早期分数轮换，也不命名 incumbent。
+
+静态差异中作者明确标注新增 `EXP284` first-turn WHEAT round trip。
+机制账本已将其登记为 `action_sequence`，但 V45 整包的闭环胜负不能证明
+`EXP284` 的单独因果价值；尚未进行该机制消融。
+
 ## 当前研究卡状态（2026-09-15，V44）
 
 `CARD-OSS-V44-REPRODUCTION` 已完成并上传，状态为

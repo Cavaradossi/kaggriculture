@@ -1,0 +1,81 @@
+{
+  "card_id": "CARD-OSS-V45-REPRODUCTION",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "UPLOADED_WAITING_PUBLIC",
+  "submission_capable": true,
+  "distance_to_upload": "source capture -> train H2H -> confirmation H2H -> release gate -> package guard -> upload",
+  "registered_at": "2026-09-16T01:20:00+00:00",
+  "problem_ids": [
+    "EVAL-01",
+    "POLICY-01"
+  ],
+  "hypothesis": "Ahmed V45, the direct successor to the captured V44 source, improves paired outcomes against the source-locked V44 package without introducing runtime or legality failures.",
+  "observation": "The public V45 notebook is a fresh source capture with a distinct decoded main.py SHA-256 and a successful fixed seed-0 720-step probe. The version title and lineage are prior information, not outcome evidence.",
+  "assumption": "The V45 changes affect closed-loop actions on states encountered by the V44 strategy and improve wins rather than only terminal cash or a narrow seed.",
+  "falsifiable_prediction": "On fresh seeds with both seats, V45 will have a positive seed-cluster result against V44, with no crash or illegal action. If it does not, the V45 source is not promoted.",
+  "solution": "Run the captured V45 main.py as an isolated file agent against the captured V44 main.py. Use train seeds 5404-5411 and, only if the train gate passes, confirmation seeds 5412-5419. Keep the source hashes fixed throughout.",
+  "candidate": {
+    "name": "v45",
+    "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v45-first-turn-wheat-round-trip/capture-005md3jm/main.py",
+    "sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94",
+    "capture": "replay_catalog/references/oss-captures-2026-09-16-v45.json"
+  },
+  "control": {
+    "name": "v44",
+    "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race/capture-0cy6fglh/main.py",
+    "sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+    "capture": "replay_catalog/references/oss-captures-2026-09-15-v44.json"
+  },
+  "splits": {
+    "train": {
+      "lo": 5404,
+      "hi": 5411,
+      "games": 16,
+      "seats": "both"
+    },
+    "confirmation": {
+      "lo": 5412,
+      "hi": 5419,
+      "games": 16,
+      "seats": "both",
+      "condition": "train gate passes"
+    },
+    "validation": {
+      "status": "sealed_unread"
+    },
+    "holdout": {
+      "status": "sealed_unread"
+    }
+  },
+  "metrics": [
+    "DONE/DONE and crash count",
+    "per-game reward W/D/L",
+    "seed-cluster W/D/L and Wilson interval",
+    "fixed-source behavior difference",
+    "runtime and package validity"
+  ],
+  "gates": {
+    "train": "all games DONE, zero crashes or illegal actions, and V45 seed-cluster paired score above 0.5 against V44",
+    "confirmation": "all games DONE, zero crashes or illegal actions, V45 seed-cluster Wilson lower bound above 0.5 against V44, and no preregistered material regression",
+    "upload": "release verification, canonical package hash, fixed-probe fingerprint, submission_guard allowed, current limits allow a challenger, and latest-two safety is preserved"
+  },
+  "compute": {
+    "workers": 4,
+    "note": "The existing direct file runner is serial. The worker value records the intended bounded pair parallelism; it must not be treated as evidence unless a runner explicitly reports effective workers."
+  },
+  "stop_conditions": [
+    "source SHA-256 drift",
+    "seed block collision",
+    "any crash, illegal action, or non-DONE result",
+    "train seed-cluster paired score at or below 0.5",
+    "confirmation Wilson lower bound at or below 0.5",
+    "behavior-equivalent or exact duplicate artifact"
+  ],
+  "forbidden": [
+    "root main.py, actions.json, or LICENSE.txt changes",
+    "using author score or notebook title as H2H evidence",
+    "reading validation or holdout before the confirmation gate",
+    "upload before all gates pass",
+    "treating V45 package-level H2H as proof of any single mechanism's causal value"
+  ]
+}

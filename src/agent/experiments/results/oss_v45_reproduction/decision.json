@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "card_id": "CARD-OSS-V45-REPRODUCTION",
+  "class": "PRODUCTION_CANDIDATE",
+  "decision": "READY_TO_UPLOAD_CHALLENGER",
+  "candidate": {
+    "name": "v45",
+    "kernel": "ahmedberatozer/kaggriculture-v45-first-turn-wheat-round-trip",
+    "source_sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94",
+    "package": "dist/sub-v45-isolated.tar.gz",
+    "package_sha256": "8225b2021d7d501791849c8a4cf2df8d47a1eb6ada7d326fa22f6e5e496cb146",
+    "canonical_sha256_v3": "c6cd3dd6fcd4736847caa3792e648ae04414c72ffb3ada4a201dfa0d56a7c1a1",
+    "behavior_fingerprint": "73f9d929a786a414daa962c2f5d95cbc35f751ccbcf38c3799913b2d6bf47770"
+  },
+  "control": {
+    "name": "v44",
+    "source_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+    "capture": "replay_catalog/references/oss-captures-2026-09-15-v44.json"
+  },
+  "train": {
+    "seeds": "5404-5411",
+    "games": 16,
+    "wins": 8,
+    "draws": 0,
+    "losses": 0,
+    "crashes": 0
+  },
+  "confirmation": {
+    "seeds": "5412-5419",
+    "games": 16,
+    "seed_clusters": 8,
+    "wins": 8,
+    "draws": 0,
+    "losses": 0,
+    "wilson95_lower": 0.676,
+    "crashes": 0
+  },
+  "decision_reason": "The source-locked V45 candidate beat the source-locked V44 control in every confirmation seed cluster and every mirrored game. The candidate passed package and runtime checks. This is package-level evidence only; EXP284 has not been causally isolated.",
+  "evidence": {
+    "capture": "replay_catalog/references/oss-captures-2026-09-16-v45.json",
+    "train": "src/agent/experiments/results/oss_v45_reproduction/train_split.json",
+    "confirmation": "src/agent/experiments/results/oss_v45_reproduction/confirmation_summary.json",
+    "behavior_fingerprint": "src/agent/experiments/results/oss_v45_reproduction/behavior_fingerprint.json",
+    "submission_guard": "src/agent/experiments/results/oss_v45_reproduction/submission_guard.json"
+  },
+  "release_verification": {
+    "pytest": "753 passed, 93 deselected",
+    "boundary_scan": "BOUNDARY SCAN OK",
+    "smoke720": "SMOKE720 AGENT OK",
+    "run_episode": "seed 5419 DONE/DONE",
+    "isolated_package_smoke": "OK",
+    "submission_guard": "allowed"
+  },
+  "upload": {
+    "submission_id": "56266203",
+    "uploaded_at": "2026-09-16T01:27:43.820000+00:00",
+    "status": "PENDING",
+    "latest_two": ["56266203", "56258575"],
+    "num_allowed_now_after_upload": 4,
+    "tag": "sub/2026-09-16-ahmed-v45-isolated-56266203"
+  }
+}

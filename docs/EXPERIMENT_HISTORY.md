@@ -1,5 +1,29 @@
 # Kaggriculture Experiment History
 
+## 2026-09-16 CARD-OSS-V45-REPRODUCTION
+
+- **Class/status**: `PRODUCTION_CANDIDATE`; completed as `UPLOADED_WAITING_PUBLIC`.
+- **Source**: `ahmedberatozer/kaggriculture-v45-first-turn-wheat-round-trip`;
+  capture `replay_catalog/references/oss-captures-2026-09-16-v45.json`;
+  decoded source SHA-256 `2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94`.
+- **Controlled result**: source-locked V45 versus source-locked V44, both seats,
+  train seeds `5404–5411` and confirmation seeds `5412–5419`; train
+  `8W/0D/0L` seed clusters; confirmation `8W/0D/0L` seed clusters and
+  `16W/0D/0L` games, Wilson lower `0.676`, zero crashes.
+- **Release**: `753 passed, 93 deselected`; `boundary_scan`, `smoke720`,
+  `run_episode`, isolated package smoke and `submission_guard` passed.
+  Package canonical v3 is
+  `c6cd3dd6fcd4736847caa3792e648ae04414c72ffb3ada4a201dfa0d56a7c1a1`;
+  behavior fingerprint is
+  `73f9d929a786a414daa962c2f5d95cbc35f751ccbcf38c3799913b2d6bf47770`.
+- **Upload**: `56266203` at `2026-09-16T01:27:43.820000+00:00`;
+  tag `sub/2026-09-16-ahmed-v45-isolated-56266203`; latest-two immediately
+  after upload were `{56266203, 56258575}`. Current public status is
+  `PENDING`; wait for the required convergence window.
+- **Boundary**: V45 package-level H2H supports a challenger upload. The
+  author-marked `EXP284` first-turn WHEAT round trip is recorded in the
+  mechanism ledger, but has not been causally isolated by ablation.
+
 ## 2026-09-15 CARD-OSS-V44-REPRODUCTION
 
 - **Class/status**: `PRODUCTION_CANDIDATE`; completed as `UPLOADED_WAITING_PUBLIC`.

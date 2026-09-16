@@ -4,6 +4,26 @@
   "current_incumbent_artifact_id": null,
   "artifacts": [
     {
+      "artifact_id": "ART-AHMED-V45-ISOLATED",
+      "submission_ids": [
+        "56266203"
+      ],
+      "canonical_sha256": "c6cd3dd6fcd4736847caa3792e648ae04414c72ffb3ada4a201dfa0d56a7c1a1",
+      "canonical_sha256_v1": "1b2be5cfe091a382e316ae1410c79ff1355166b953bf4cce218da72d1baa4cab",
+      "canonical_sha256_v2": "3e07460ae08b221daa96abd60c5a9a40943e5d6667a0e3a761a0e4a4c4fa1725",
+      "canonical_sha256_v3": "c6cd3dd6fcd4736847caa3792e648ae04414c72ffb3ada4a201dfa0d56a7c1a1",
+      "package_sha256": "8225b2021d7d501791849c8a4cf2df8d47a1eb6ada7d326fa22f6e5e496cb146",
+      "source_sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94",
+      "source": "dist/sub-v45-isolated.tar.gz",
+      "behavior_fingerprint": "73f9d929a786a414daa962c2f5d95cbc35f751ccbcf38c3799913b2d6bf47770",
+      "source_tag": "sub/2026-09-16-ahmed-v45-isolated-56266203",
+      "status": "WAITING_FOR_CONVERGENCE",
+      "restore_eligible": false,
+      "license_review": "SKIPPED_BY_OPERATOR",
+      "evidence": "src/agent/experiments/results/oss_v45_reproduction/decision.json",
+      "note": "Isolated source-bytes reproduction of Ahmed V45. Uploaded after 16-seed direct confirmation against V44. Package-level H2H does not prove EXP284 causal value."
+    },
+    {
       "artifact_id": "ART-SHIP-MAIN-PRODUCTION",
       "submission_ids": [
         "55931105"
@@ -242,8 +262,8 @@
   ],
   "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
   "anchor_submission_ids": [
-    "56258575",
-    "56246289"
+    "56266203",
+    "56258575"
   ],
-  "anchor_captured_at": "2026-09-15T16:07:13.717000+00:00"
+  "anchor_captured_at": "2026-09-16T01:27:43.820000+00:00"
 }
