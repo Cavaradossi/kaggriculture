@@ -13,7 +13,8 @@
     "V44 winning and losing public seats have similar terminal liquidation volume: liquidation SELL command means are about 150.2 for wins and 149.8 for losses in the diagnostic split.",
     "The larger gap appears before liquidation: V44 losses lag V44 wins in day-18 to day-27 cash growth, while opening and terminal shape are broadly similar.",
     "The top-10 loss sample captured at 2026-09-16T09:53:38.341465+08:00 shows the seats that beat top-10 teams averaging more production-phase SELL commands than the losing top seats, with broader crop portfolios including more TOMATO exposure.",
-    "This is descriptive replay evidence only. It is not counterfactual proof that more production selling or TOMATO planting causes wins."
+    "This sample has at most one recent loss per team. It may include same-family tape collisions, unfavorable seeds, or small-margin accidents. It is useful for hypothesis generation only.",
+    "Top-player weakness claims require a larger filtered sample, preferably large-margin, non-mirror, non-clone losses that repeat across seeds. The current sample is not counterfactual proof that more production selling or TOMATO planting causes wins."
   ],
   "oaspcc": {
     "observation": "Against current public opponents, the strong V44 OSS parent often loses after the midgame despite comparable terminal cleanup; top-loss winners show stronger production-phase cashflow and broader product turnover before day 27.",
@@ -21,7 +22,7 @@
     "falsifiable_prediction": "A source-locked V44 wrapper with a frozen production sell-planning head should change actions only in preregistered day-12-to-day-27 inventory/cashflow states, preserve parent behavior on protection states, and improve seed-clustered W/D/L against at least two out-of-family opponents. If it only changes terminal liquidation, only improves own cash in replay profiles, or regresses protection cells, reject it.",
     "solution": "Build a minimal wrapper around source-locked V44 that postprocesses market orders in production-phase trigger states using only current observable private inventory, market prices, market queue capacity, and feed/seed reserves. Start with deterministic rule candidates, not learned runtime policy.",
     "controlled_result": "No intervention has been run on this diagnostic card. The controlled-result requirement belongs to the next PRODUCTION_CANDIDATE.",
-    "conclusion": "The next self-research card should be a small deployable planning-head test, not a broad RL platform or another same-family OSS ablation."
+    "conclusion": "The next self-research card should be a small deployable planning-head test, not a broad RL platform or another same-family OSS ablation. The top-loss sample is only a weak prior until re-sampled with stricter filters."
   },
   "evidence": {
     "phase_compare": "src/agent/experiments/results/late_economy_replay_planner/phase_compare.json",

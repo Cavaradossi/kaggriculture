@@ -8,7 +8,9 @@ V44 的 `56258575` catalog 有 107 局，更适合观察强 OSS 底盘在公开�
 失分形态。诊断显示：V44 胜负局的 terminal liquidation SELL 量接近，差异更像
 day 12-27 生产期现金流、销售节奏和产品周转，而不是单纯开局或终局清仓。
 Top-tier loss sample 中击败 top 席位的赢家也表现出更强的生产期 SELL 活动和更广
-产品组合；该结论只是描述性 replay evidence，不是因果证明。
+产品组合；但该样本是每队最多 1 场近期败局，可能混入同族磁带对打、坏种子或小分差
+偶然性，只能生成假设。真正要刻画 top 弱点，需重采多场败局，并优先选择大比分、
+非镜像、非同源、跨 seed 重复出现的失分形态。
 
 基于该诊断开启的 `CARD-V44-PRODUCTION-CASHFLOW-HEAD` 已在 train screen
 提前停止，状态为 `DECIDED_REJECT_TRAIN_SCREEN`。本卡没有读取 validation 或
@@ -52,8 +54,8 @@ train `5404–5411` 为 `8W/0D/0L` seed clusters，confirmation `5412–5419`
 
 V45 于 **2026-09-16T01:27:43.820000+00:00** 上传为 `56266203`。CLI 在
 **2026-09-16T01:46:58.6976309Z** 观测其状态为 `COMPLETE`、publicScore
-`873.8`。该早期线上观察不能代表最终收敛，但与本地同族 H2H 不一致，因此
-不支持继续围绕 V45 加码。包 canonical v3 为
+`873.8`。该观察距离上传不足 20 分钟，只能说明早期线上读数与本地同族 H2H
+存在张力；不得称为收敛分数、最终强弱或停止 V45 观察的依据。包 canonical v3 为
 `c6cd3dd6fcd4736847caa3792e648ae04414c72ffb3ada4a201dfa0d56a7c1a1`，
 行为指纹为 `73f9d929a786a414daa962c2f5d95cbc35f751ccbcf38c3799913b2d6bf47770`。
 上传后实时 latest-two 为 `{56266203, 56258575}`；当前只记录线上观察，

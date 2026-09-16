@@ -20,8 +20,9 @@
   tag `sub/2026-09-16-ahmed-v45-isolated-56266203`; latest-two immediately
   after upload were `{56266203, 56258575}`. CLI observation at
   `2026-09-16T01:46:58.6976309Z` showed `COMPLETE`, publicScore `873.8`.
-  This early online observation is not a convergence claim, but it does not
-  support further investment in V45.
+  This early online observation was less than 20 minutes after upload; it is not
+  a convergence result, not a final-strength claim, and not evidence that V45 is
+  weaker than V44.
 - **Boundary**: V45 package-level H2H supports a challenger upload. The
   author-marked `EXP284` first-turn WHEAT round trip is recorded in the
   mechanism ledger, but has not been causally isolated by ablation.
@@ -2448,7 +2449,9 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
   catalog 有 107 局，适合作为当前强 OSS 底盘诊断父包。V44 胜负局的 terminal
   liquidation SELL 量接近，差异更可能在 day 12-27 生产期现金流、销售节奏和
   产品周转。top-tier loss sample 中赢家也显示更高生产期 SELL 活动和更广产品组合，
-  但这只是描述性 replay evidence，不是因果证明。
+  但该样本每队最多 1 场近期败局，可能混入同族磁带对打、坏种子或小分差偶然性。
+  它只能生成假设；要刻画 top 弱点，应重采多场败局，并优先选择大比分、非镜像、
+  非同源、跨 seed 重复出现的失分形态。
 - **预注册假设**：在 source-locked V44 上追加一个生产期 cashflow head，
   使用当前可观测库存、市场价格、市场槽和基本 reserve，将未用市场槽转成额外 SELL，
   可能改善生产期现金转化且不破坏继承计划。
