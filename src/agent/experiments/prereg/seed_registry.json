@@ -44,7 +44,8 @@
     "5800-5843",
     "5844-5887",
     "5888-5931",
-    "5932-5975"
+    "5932-5975",
+    "5976-6019"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -631,6 +632,17 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_r95_replenishment_cycle": {
+      "card": "CARD-PIPE7-R95-REPLENISHMENT-CYCLE",
+      "branch": "exp/win/pipe7-r95-replenishment-cycle",
+      "instrumentation": {"lo": 5976, "hi": 5979},
+      "stage_p_train": {"lo": 5980, "hi": 5987, "sealed_unread": true},
+      "stage_p_validation": {"lo": 5988, "hi": 5995, "sealed_unread": true},
+      "stage_s_holdout": {"lo": 5996, "hi": 6003, "sealed_unread": true},
+      "pipe7_promotion_h2h": {"lo": 6004, "hi": 6019, "sealed_unread": true},
+      "status": "PLAN_READY",
+      "note": "Extend R95 reserve to one semantic parent replenishment cycle; original BUY remains the cap and all other Pipe7 layers stay frozen."
+    },
     "pipe7_r95_neutral_roundtrip": {
       "card": "CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP",
       "branch": "exp/win/pipe7-r95-neutral-roundtrip",
