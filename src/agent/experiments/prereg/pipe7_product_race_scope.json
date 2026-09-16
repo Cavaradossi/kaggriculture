@@ -1,0 +1,57 @@
+{
+  "card_id": "CARD-PIPE7-PRODUCT-RACE-SCOPE",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "instrumentation_plus_stage_p_train_validation_plus_stage_s_holdout_plus_pipe7_promotion_plus_release_gates",
+  "problem_ids": ["MARKET-01", "OPP-01", "VALUE-01", "EVAL-01"],
+  "hypothesis": {
+    "observation": "Pipe7 EXP283 detects a lost sale race for one observed product but latches a single global horizon from 8 to 24. Its later _r36_reserve loop applies that 24-turn window to all seven race products, coupling unrelated inventories to one product's evidence.",
+    "assumption": "The observed lost-race evidence is product-local. Retaining Pipe7's horizon 24 only for products that individually satisfy the existing public-state lost-race test preserves the intended pre-emption while avoiding collateral early sale/reservation changes for unrelated products.",
+    "falsifiable_prediction": "Instrumentation observes at least one parent lost-race escalation and the candidate changes only non-evidenced products' reservation actions while preserving evidenced-product orders. The frozen candidate is non-inferior on Stage P train and validation, strictly better on heterogeneous Stage S, and directly defeats Pipe7 under the strict promotion gate.",
+    "solution": "Reuse EXP283's clone gate, public inventory/town-consumption accounting, price floor, horizons 8/24, and parent continuation. Replace only the global post-race horizon application with a per-product evidence set."
+  },
+  "controls": {
+    "mechanism_control": {"artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED", "source": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py", "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"},
+    "promotion_control": {"artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED", "submission_id": 56280528, "canonical_v3_sha256": "37fed1c1b83d1f9351fb0b7ff0202276f678d96696bfbf35d6631ecb4fcdb23a", "fingerprint_sha256": "ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf"},
+    "engine": {"version": "kaggle-environments==1.32.7", "source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"}
+  },
+  "unique_behavioral_change": "When EXP283's existing public-state test detects that the rival sold product P at our drop turn while we held P, horizon 24 applies only to P. Other race products keep the inherited clone horizon 8. No detection threshold, clone gate, horizon value, opening, route, terminal plan, market price model, or pre-existing product order is otherwise changed.",
+  "algorithm": {
+    "inputs": ["public market inventory and prices", "public unlocked shops", "own current/previous shed", "own previous submitted market orders", "existing EXP283 clone state"],
+    "lost_product_evidence": "Use EXP283's exact town-consumption adjustment and price>1/drop-without-own-sale/rival-positive-net-supply conditions, but return the set of products satisfying them rather than one boolean.",
+    "state": "Latch only the names of evidenced products for the remainder of the game, matching the parent's persistent escalation duration. Empty evidence leaves all products at clone horizon 8; a false/unsupported path executes Pipe7 unchanged.",
+    "reservation": "Clone and preserve the parent _r36_reserve logic, debts, blocked products, tape, block boundary, product iteration and order positions. Compute end separately: step+24 for evidenced products, step+8 for other race products while the clone gate is active; outside the gate call the parent reserve unchanged.",
+    "candidate_count": 1,
+    "production_continuation_always_present": true,
+    "not_a_grid": "The inherited 8 and 24 horizons are not searched or compared. The only intervention is product scope of already-observed evidence."
+  },
+  "data": {
+    "instrumentation_seeds": [5800, 5801, 5802, 5803],
+    "stage_p_train_seeds": [5804, 5805, 5806, 5807, 5808, 5809, 5810, 5811],
+    "stage_p_validation_seeds": [5812, 5813, 5814, 5815, 5816, 5817, 5818, 5819],
+    "stage_s_holdout_seeds": [5820, 5821, 5822, 5823, 5824, 5825, 5826, 5827],
+    "pipe7_promotion_seeds": [5828, 5829, 5830, 5831, 5832, 5833, 5834, 5835, 5836, 5837, 5838, 5839, 5840, 5841, 5842, 5843],
+    "seats": "both",
+    "heterogeneous_opponents": {
+      "tschinkel_router": {"path": "tests/fixtures/submissions/tschinkel/main.py", "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"},
+      "king_buy30": {"path": "tests/fixtures/submissions/king/main.py", "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def"},
+      "two_coins": {"path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py", "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc"}
+    },
+    "split_rules": "Instrumentation may inspect clone/lost-product/changed-order telemetry and same-protocol action diffs, not rewards for selection. Train is first outcome-bearing. Validation, holdout and promotion remain unread until the preceding gate passes."
+  },
+  "metrics": ["parent/candidate identity", "clone turns", "parent lost-race escalations", "evidenced product sets", "product-scoped reservation turns/units", "same-protocol changed action clusters", "evidenced-product order parity", "seed-cluster paired W/D/L and Wilson", "opponent-stratified score", "paired margin mean/CVaR10", "direct Pipe7 H2H", "crash/illegal/error/runtime"],
+  "gates": {
+    "instrumentation": "All 24 games finish DONE/DONE with zero crash/illegal/error; at least one seed cluster observes the parent's lost-race escalation; candidate and parent differ under the same seeds/opponents; every changed reservation is on a non-evidenced product and every evidenced-product market order equals parent. Otherwise stop before train.",
+    "stage_p_train": "Zero identity/state/debt/crash/illegal/error failures; overall seed-cluster paired score >=0.5, every opponent >=0.5, mean paired margin delta >=0, CVaR10 delta >=-2500. This is explicit non-inferiority.",
+    "stage_p_validation": "Frozen candidate repeats every Stage P gate on unread validation; otherwise stop.",
+    "stage_s_holdout": "Unread heterogeneous holdout Wilson95 lower bound >0.5, every opponent >=0.5, mean paired margin delta >0, CVaR10 delta >=-2500, zero hard failures.",
+    "pipe7_promotion_h2h": "Same-protocol identities re-hashed; over 16 mirrored seeds candidate Wilson95 lower bound >0.5, mean margin >0, candidate-minus-Pipe7 CVaR10 >=-2500, zero crash/illegal/error. Saturated or inconclusive does not pass.",
+    "additional_current_control": "If promotion-time latest-two contains a stronger or behavior-distinct recoverable artifact, preregister a fresh block and pass the same direct strict gate.",
+    "release": "Full TESTING.md/SUBMIT_CHECKLIST.md, package audit, quota/latest-two/ejection/recoverability, same-protocol behavior identity, and submission_guard.",
+    "upload": "Authorized only for the exact frozen candidate containing this self-developed product-scope increment."
+  },
+  "budgets": {"instrumentation": "24 candidate plus 24 parent games for same-protocol action attribution", "stage_p_train": "96 candidate/parent games", "stage_p_validation": "96 games", "stage_s_holdout": "96 games", "pipe7_promotion_h2h": "32 games", "wall_clock": "<=75 minutes before release, workers<=4, stop on first failed gate", "online": "no network, file writes, credentials, fitting, replay access, or dev-only environment variables"},
+  "stop_conditions": ["identity mismatch", "instrumentation has no parent lost race or no behavior difference", "evidenced-product order differs", "state/debt inconsistency", "Stage P non-inferiority failure", "Stage S strict-improvement failure", "Pipe7/additional-control promotion failure or saturation", "release/quota/latest-two/recoverability/package/submission_guard failure"],
+  "deliverables": ["self-contained candidate source", "tools/pipe7_product_race_scope.py", "contract and focused mechanism tests", "instrumentation and staged results", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence and SUBMISSIONS update only after upload"]
+}
