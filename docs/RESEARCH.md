@@ -27,8 +27,11 @@ Lynn/Tschinkel/Two Coins 分别 `1.0/0.5625/0.6875`，mean margin
 boundary/package smoke 通过。Kaggle CLI 在 **2026-09-16T11:35:53.7655047Z**
 现查 `numAllowedNow=4`，latest-two 为 V45 `56266203` 与 V44 `56258575`，
 两包本地 canonical hash 均与 registry 匹配且可恢复；h5 submission guard
-allowed。当前决定为 `RELEASE_READY_AUTHORIZED_CHALLENGER`，实际 upload 行为与
-submission ID 尚待写入 immutable ledger，不能提前声称已上传。
+allowed。h5 随后仅上传一次为 challenger `56277621`，Kaggle 时间
+**2026-09-16T11:37:48.727000+00:00**。CLI 在
+**2026-09-16T11:38:22.4534953Z** 仅观测到 `PENDING`、无 publicScore，latest-two
+`{56277621, 56266203}`。当前决定为 `UPLOADED_WAITING_PUBLIC`；至少到
+**2026-09-16T13:37:48.727000+00:00** 且有足够公开局后再判断，不按早期波动轮换。
 
 ## 当前研究卡状态（2026-09-16，自研 ledger-pruned continuation）
 

@@ -1,5 +1,29 @@
 # Kaggriculture Experiment History
 
+## 2026-09-16 CARD-H5-SALE-RACE-RELEASE-CONFIRMATION
+
+- **Class/status**: `PRODUCTION_CANDIDATE`; `UPLOADED_WAITING_PUBLIC`.
+- **Frozen candidate**: self-developed h5 source SHA-256
+  `bb352cc94f6ea1966b5efd00b506d775dc937b875ae8f767042fd718d71585b3`;
+  no behavior or threshold changed after preregistration.
+- **Fresh confirmation**: seeds `5472–5479`, both seats, three heterogeneous
+  examiners; `13W/10D/1L` opponent×seed clusters, paired score `0.75`, Wilson95
+  lower `0.551002`, opponent scores `1.0/0.5625/0.6875`, mean margin
+  `+237.583`, CVaR10 `-2`, 0 failures and 0 non-trigger action mismatches.
+- **Release**: default `777 passed`; release `67 passed`; boundary and isolated
+  package smoke passed. Canonical package v3
+  `8873d224ed6510435799b2cd63ae7cd3ec691ebee7bf40016823272f09357152`;
+  behavior fingerprint
+  `656d078f6d6e92f568c461daa9dd6d8d78747d57daa948cfbe4cdb93941f54e3`;
+  submission guard allowed a novel challenger.
+- **Upload**: submission `56277621` at
+  `2026-09-16T11:37:48.727000+00:00`; initial CLI observation
+  `2026-09-16T11:38:22.4534953Z` was `PENDING` with no score, latest-two
+  `{56277621, 56266203}`. Earliest 2h review is
+  `2026-09-16T13:37:48.727000+00:00`; no early rotation is authorized.
+- **Evidence**:
+  `src/agent/experiments/results/h5_sale_race_release_confirmation/`.
+
 ## 2026-09-16 CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION
 
 - **Class/status**: `PRODUCTION_CANDIDATE`;
