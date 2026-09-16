@@ -1,5 +1,29 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，V45 commitment-finance macro）
+
+`CARD-V45-COMMITMENT-FINANCE-MACRO` 是当前唯一活动的 `PLAN_READY` 卡，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。正式 portfolio synthesis 比较了继续
+day 23-27 SELL/HIRE 旋钮、端到端整局 RL、宽泛 coupled planner 与承诺驱动事务四条路线：
+前三者分别被已决负证据、本机约 9 单核日/`1e8` steps 的预算、以及缺少单一可证伪变化所阻断；
+本卡优先，因为 V45 已有可观测的下一回合 PLANT 缺种事件、精确父包 continuation 和有限交易面，
+能直接回答“联合处理生产承诺、库存、feed、融资和 market timing 是否超过 V45”。
+
+冻结父包、机制对照和预注册时晋级对照均为 source-locked V45，源码 SHA-256
+`2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94`；晋级时仍须重新现查
+latest-two，若在槽最强可恢复包发生变化，还必须补测新对照。唯一行为变化是：仅当当前状态可证明
+下一回合父包 PLANT 因种子不足而失败时，才允许提前父包未来 24 回合本来就会执行的销售，融资
+精确的 BUY_SEED 缺口；未来 5 回合 wheat/PICKUP/FEED、当前购买、订单槽、shed 和所有单位命令
+均受保护，任何 unknown 返回未改 V45。账本只可 fail-open 检查可行性，不得择优。
+
+候选在预注册时固定为 parent、cash-only prefund 和三种 financed-prefund 排序，共最多 5 个。
+instrumentation `5510-5513` 只看触发；train `5514-5521` 只能冻结一个策略；validation
+`5522-5529`、Stage S holdout `5530-5537`、V45 直接 H2H `5538-5553` 依次封存。
+Stage P 必须证明非劣与接回安全；Stage S 必须在异构活对手上取得独立严格增益；上传前还必须
+在 16 个新 seed、双座位的直接 H2H 中以 Wilson95 下界 `>0.5` 击败当时 promotion control，
+然后通过完整 release 与 submission guard。任一门失败即 `STOP_AND_REPORT`，不上传。
+完整合同见 `src/agent/experiments/prereg/v45_commitment_finance_macro.json`。
+
 ## 当前研究卡状态（2026-09-16，V45 short-window teacher search）
 
 `CARD-V45-SHORT-WINDOW-TEACHER-SEARCH` 已决定为

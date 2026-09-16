@@ -1,0 +1,131 @@
+{
+  "card_id": "CARD-V45-COMMITMENT-FINANCE-MACRO",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "instrumentation_then_stage_p_train_validation_then_stage_s_holdout_then_direct_v45_promotion_gate_then_release",
+  "problem_ids": ["MECH-01", "ECON-01", "MARKET-01", "SCHED-01", "VALUE-01", "EVAL-01", "POLICY-01"],
+  "hypothesis": {
+    "observation": "Source-locked V45 can identify a physically valid next-turn PLANT seed shortage, but its dormant _r148_seed_prefund path only buys seeds from already available cash and is disabled. Previous extra-SELL and late-buy-deletion candidates failed because they separated market timing from production commitments, feed, routing, and financing.",
+    "assumption": "When V45 is about to miss a physically valid parent PLANT solely for lack of seeds, advancing only sales already present in the parent's next 24 turns can finance the exact seed shortage without inventing production, consuming protected wheat, or abandoning the parent route.",
+    "falsifiable_prediction": "At least two instrumentation seed clusters expose an actionable next-turn seed shortage; one frozen commitment-finance policy is non-inferior to V45 on Stage P train and validation, then strictly improves the independent heterogeneous Stage S panel and a direct paired H2H against source-locked V45, with zero reconnect, feed, purchase, overflow, crash, or illegal-action failures.",
+    "solution": "Add one bounded V45 wrapper that treats seed prefunding as an atomic commitment transaction: simulate current parent unit effects, verify next-turn parent PLANT geometry, compute only the exact seed shortage, reserve wheat and all current funded obligations, advance a bounded prefix of parent sales due within 24 turns when cash is short, place those SELLs before the exact BUY_SEED orders, and otherwise return the unmodified parent action. Full pinned-engine closed-loop outcomes select and validate the policy; no analytic ledger score ranks candidates."
+  },
+  "controls": {
+    "mechanism_control": {
+      "artifact_id": "ART-AHMED-V45-ISOLATED",
+      "source": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v45-first-turn-wheat-round-trip/capture-005md3jm/main.py",
+      "source_sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94"
+    },
+    "promotion_control": {
+      "artifact_id": "ART-AHMED-V45-ISOLATED",
+      "submission_id_at_preregistration": "56266203",
+      "canonical_sha256_v3": "c6cd3dd6fcd4736847caa3792e648ae04414c72ffb3ada4a201dfa0d56a7c1a1",
+      "source_sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94",
+      "rule": "Re-resolve latest-two immediately before the promotion gate and again before upload. If another recoverable artifact is then stronger than V45, freeze and directly test that artifact too; this preregistration does not authorize substituting an older control or heterogeneous examiner."
+    },
+    "engine": "kaggle-environments==1.32.7"
+  },
+  "unique_behavioral_change": "Only at a verified next-turn parent PLANT seed shortage, advance an already-planned parent sale due within 24 turns to finance the exact missing seed purchase while preserving protected wheat, current obligations, unit commands, and subsequent V45 continuation. Outside this trigger, submitted actions must be byte-for-byte JSON-equivalent to V45.",
+  "information_boundary": {
+    "allowed": [
+      "current observation and private own state",
+      "current V45 parent action",
+      "V45 own frozen route actions for the next 24 turns",
+      "pinned deterministic engine semantics for current-step feasibility"
+    ],
+    "forbidden": [
+      "future observations or opponent private state",
+      "replay episode identity or seed identity at runtime",
+      "online engine rollout, fitting, network, file IO, or ledger import",
+      "selling stock not already scheduled for sale by the parent within 24 turns",
+      "changing unit commands, hires, land purchases, animal purchases, or route selection"
+    ]
+  },
+  "candidate_space": {
+    "options": [
+      "parent_continuation",
+      "cash_only_exact_seed_prefund",
+      "financed_prefund_parent_sale_due_order",
+      "financed_prefund_current_marginal_quote_order",
+      "financed_prefund_overflow_then_parent_due_order"
+    ],
+    "max_options": 5,
+    "fixed_sale_lookahead_turns": 24,
+    "fixed_feed_protection_turns": 5,
+    "production_continuation_always_present": true,
+    "selection": "Stage P train may freeze exactly one non-parent option using the preregistered lexicographic rule: pass every safety/reconnect condition, highest seed-cluster paired score versus V45, then highest worst-opponent score, then smaller changed-action count. No option, horizon, threshold, ordering, or trigger may be added after train is read."
+  },
+  "transaction_invariants": [
+    "next-turn PLANT requests are physically valid after exact current parent unit effects",
+    "purchase quantity equals the verified seed shortage and creates no speculative seed surplus",
+    "financing SELL quantity is a prefix of stock the parent already schedules to sell within 24 turns",
+    "WHEAT needed by known PICKUP or FEED service in the next five parent turns is never sold",
+    "all original current-step market orders remain executable in order after inserted financing SELLs",
+    "market order count stays at or below 10 and projected shed stays at or below capacity",
+    "the next-turn plant executes and the wrapper then returns to ordinary V45 continuation",
+    "unknown or unverifiable state returns the unmodified parent action"
+  ],
+  "data": {
+    "instrumentation_seeds": [5510, 5511, 5512, 5513],
+    "stage_p_train_seeds": [5514, 5515, 5516, 5517, 5518, 5519, 5520, 5521],
+    "stage_p_validation_seeds": [5522, 5523, 5524, 5525, 5526, 5527, 5528, 5529],
+    "stage_s_holdout_seeds": [5530, 5531, 5532, 5533, 5534, 5535, 5536, 5537],
+    "promotion_h2h_seeds": [5538, 5539, 5540, 5541, 5542, 5543, 5544, 5545, 5546, 5547, 5548, 5549, 5550, 5551, 5552, 5553],
+    "seats": "both",
+    "opponents": {
+      "tschinkel_router": "tests/fixtures/submissions/tschinkel/main.py",
+      "lynn_v5": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v5-timing-optimized/capture-pjwg_k9i/main.py",
+      "two_coins": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py"
+    },
+    "split_rules": "Instrumentation may expose trigger counts only. Stage P train selects one policy. Validation remains unread until train passes and freezes the policy. Holdout remains unread until validation passes. Promotion H2H remains unread until Stage S passes. Validation self-play and replay-fixed opponents are excluded."
+  },
+  "metrics": [
+    "triggered seed clusters, actionable shortages, financed transactions, and changed actions",
+    "next-turn plant confirmation and continuation reconnect rate",
+    "protected-feed, original-purchase, order-cap, shed-overflow, crash, timeout, and illegal-action failures",
+    "seed-cluster paired W/D/L score and Wilson interval",
+    "opponent-stratified paired score",
+    "direct candidate-versus-promotion-control H2H W/D/L",
+    "mean margin and CVaR10 as diagnostics only",
+    "runtime p50/p95/p99/max and behavior fingerprint"
+  ],
+  "gates": {
+    "instrumentation": "Hashes and engine pin match; at least two of four seed clusters have an actionable verified seed shortage and at least one requires financing. Otherwise STOP_AND_REPORT without reading later splits.",
+    "stage_p_train": "Zero invariant, reconnect, crash, timeout, or illegal-action failures; non-trigger action equivalence is exact; the frozen non-parent policy changes at least two seed clusters; overall seed-cluster paired score versus V45 is >= 0.5 and no opponent stratum is below 0.5. This is non-inferiority, not significance-by-absence.",
+    "stage_p_validation": "The frozen policy, trigger, horizons, and ordering repeat the Stage P train safety and non-inferiority gates on unread validation. Any failure stops before holdout.",
+    "stage_s_holdout": "On unread heterogeneous holdout, Wilson 95% lower bound for seed-cluster paired score is > 0.5, every opponent score is >= 0.5, at least two seed clusters contain a confirmed financed transaction, and all safety/reconnect gates remain zero-failure.",
+    "promotion_h2h": "After Stage S, hash-verify the current in-slot strongest recoverable promotion control. In direct mirrored H2H over all 16 registered seeds, candidate seed-cluster Wilson 95% lower bound is > 0.5, mean paired margin is > 0, CVaR10 is no worse than -2500, and there are zero crashes, illegal actions, or timeouts. If latest-two changed, also test the newly strongest recoverable control before release.",
+    "release": "Only after every prior gate passes: fixed-probe behavior differs from V45 under the same probe protocol; full TESTING.md and SUBMIT_CHECKLIST.md release suite passes; package is recoverable and audited; current quota/latest-two/ejection risk is queried; submission_guard returns allowed.",
+    "upload": "Authorized only for the exact frozen self-developed candidate after all gates, including the contemporaneous direct promotion-control H2H, pass. Any missing, saturated, identity-mismatched, or losing gate stops upload."
+  },
+  "budgets": {
+    "instrumentation": "4 seeds x 2 seats x 3 opponents = 24 games",
+    "stage_p_train": "at most 5 options x 8 seeds x 2 seats x 3 opponents = 240 games",
+    "stage_p_validation": "1 frozen candidate plus V45 control x 8 seeds x 2 seats x 3 opponents = 48 pairs / 96 games",
+    "stage_s_holdout": "1 frozen candidate plus V45 control x 8 seeds x 2 seats x 3 opponents = 48 pairs / 96 games",
+    "promotion_h2h": "16 seeds x 2 seats = 32 direct games",
+    "wall_clock": "Using the measured 5.6 s/game baseline, the maximum 488 games imply about 45.6 engine-minutes; keep engine-game time below 50 minutes and total elapsed time below 100 minutes, stopping a batch immediately on a hard gate failure.",
+    "workers": "4 maximum after a workers=1 versus workers=4 deterministic equivalence probe; otherwise 1",
+    "online": "No search or fitting; wrapper overhead p99 <= 50 ms and total agent action time remains within the pinned overage budget."
+  },
+  "stop_conditions": [
+    "parent or artifact hash mismatch",
+    "instrumentation trigger or financing support is below its gate",
+    "any future-information leakage or seed/opponent-conditioned runtime branch",
+    "any transaction invariant or continuation reconnect failure",
+    "Stage P train or validation non-inferiority failure",
+    "Stage S strict improvement failure",
+    "direct promotion-control H2H failure or saturation",
+    "release, package, quota, latest-two, recoverability, or submission_guard failure"
+  ],
+  "deliverables": [
+    "tools/v45_commitment_finance.py",
+    "tests/t0_contract/test_v45_commitment_finance_prereg.py",
+    "tests/t0_contract/test_v45_commitment_finance.py",
+    "src/agent/experiments/results/v45_commitment_finance_macro/",
+    "frozen candidate source and package identity",
+    "docs/RESEARCH.md and docs/EXPERIMENT_HISTORY.md decision records",
+    "release evidence and docs/SUBMISSIONS.md row only if an upload actually occurs"
+  ]
+}
