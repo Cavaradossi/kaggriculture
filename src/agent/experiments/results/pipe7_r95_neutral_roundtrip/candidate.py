@@ -6930,7 +6930,7 @@ _RT_PARENT_AGENT = agent
 _RT_PARENT_R95 = _r95_replenish
 _RT_PENDING = {}
 _RT_REPORT = dict(rt_eligible=0, rt_accepted=0, rt_units=0,
-                  rt_certificate_errors=0, rt_parity_checks=0,
+                  rt_certificate_rejects=0, rt_certificate_errors=0, rt_parity_checks=0,
                   rt_parity_errors=0, rt_errors=0, rt_events=[])
 
 
@@ -7004,7 +7004,7 @@ def _r95_replenish(obs, action):
         parent_final = _rt_simulate(obs, trimmed)
         candidate_final = _rt_simulate(obs, candidate)
         if parent_final is None or candidate_final is None or parent_final != candidate_final:
-            _RT_REPORT['rt_certificate_errors'] += 1
+            _RT_REPORT['rt_certificate_rejects'] += 1
             return trimmed
         _RT_REPORT['rt_accepted'] += 1
         _RT_REPORT['rt_units'] += removed
@@ -7024,7 +7024,7 @@ def agent(observation, configuration=None):
     if step == 0:
         _RT_PENDING.clear()
         _RT_REPORT.update(rt_eligible=0, rt_accepted=0, rt_units=0,
-                          rt_certificate_errors=0, rt_parity_checks=0,
+                          rt_certificate_rejects=0, rt_certificate_errors=0, rt_parity_checks=0,
                           rt_parity_errors=0, rt_errors=0, rt_events=[])
     pending = _RT_PENDING.pop(player, None)
     if pending is not None:

@@ -88,7 +88,8 @@ def test_microcertificate_rejects_unknown_non_wheat_order():
                 "market": [["BUY_PRODUCT", "WHEAT", 5], ["HIRE"]]}
     result = namespace["_r95_replenish"](observation(), original)
     assert result == trimmed
-    assert namespace["_RT_REPORT"]["rt_certificate_errors"] == 1
+    assert namespace["_RT_REPORT"]["rt_certificate_rejects"] == 1
+    assert namespace["_RT_REPORT"]["rt_certificate_errors"] == 0
 
 def test_microcertificate_rejects_insufficient_cash_and_full_shed():
     trimmed = {"farmer": ["PASS"], "hands": [],
