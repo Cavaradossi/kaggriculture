@@ -522,6 +522,17 @@
       },
       "status": "DECIDED_ACCEPT_INTERNAL_NO_UPLOAD_AUTHORIZATION",
       "note": "All registered blocks consumed in order. Horizon 5 passed Stage P train/validation and Stage S; this card explicitly did not authorize upload."
+    },
+    "h5_sale_race_release_confirmation": {
+      "card": "CARD-H5-SALE-RACE-RELEASE-CONFIRMATION",
+      "branch": "exp/win/h5-release-confirmation",
+      "confirmation": {
+        "lo": 5472,
+        "hi": 5479,
+        "consumed": true
+      },
+      "status": "RUNNING",
+      "note": "Frozen h5 confirmation consumed in order and passed 13W/10D/1L with Wilson95 lower 0.551002. Release and preupload safety gates passed; upload record pending."
     }
   },
   "reserved_future_blocks": {

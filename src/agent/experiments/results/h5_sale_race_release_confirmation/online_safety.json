@@ -1,0 +1,40 @@
+{
+  "kind": "preupload_online_safety_observation",
+  "captured_at": "2026-09-16T11:35:53.7655047Z",
+  "source": "tools/kaggle_cli.py run_kaggle competitions submissions kaggriculture --csv; tools/kaggle_cli.py run_kaggle competitions submission-limits kaggriculture --json; local canonical package hash verification; tools/submission_guard.py",
+  "team_id": 16658365,
+  "team_name": "OnlyFarms",
+  "username": "hoowoo",
+  "limits": {
+    "numToday": 1,
+    "numTotal": 52,
+    "numAllowedNow": 4
+  },
+  "latest_two": [
+    {
+      "submission_id": 56266203,
+      "status": "COMPLETE",
+      "public_score": 2727.6,
+      "artifact_id": "ART-AHMED-V45-ISOLATED",
+      "local_package": "D:/project/Kaggriculture/dist/sub-v45-isolated.tar.gz",
+      "canonical_sha256_v3": "c6cd3dd6fcd4736847caa3792e648ae04414c72ffb3ada4a201dfa0d56a7c1a1",
+      "recoverable": true
+    },
+    {
+      "submission_id": 56258575,
+      "status": "COMPLETE",
+      "public_score": 2619.5,
+      "artifact_id": "ART-AHMED-V44-ISOLATED",
+      "local_package": "D:/project/Kaggriculture/dist/sub-v44-isolated.tar.gz",
+      "canonical_sha256_v3": "b46d83d7b93d293bc9d3272956cc4eceff9c356f374d723fc698f71c7a32454e",
+      "recoverable": true
+    }
+  ],
+  "candidate": {
+    "artifact_id": "ART-SELF-H5-SALE-RACE",
+    "canonical_sha256_v3": "8873d224ed6510435799b2cd63ae7cd3ec691ebee7bf40016823272f09357152",
+    "behavior_fingerprint": "656d078f6d6e92f568c461daa9dd6d8d78747d57daa948cfbe4cdb93941f54e3",
+    "submission_guard_allowed": true,
+    "submission_guard_reason": "new challenger package and behavior fingerprint"
+  }
+}

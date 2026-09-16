@@ -1,0 +1,32 @@
+{
+  "kind": "h5_sale_race_release_confirmation_decision",
+  "captured_at": "2026-09-16T11:35:53.7655047Z",
+  "source": "fresh confirmation plus current release and online-safety gates",
+  "card_id": "CARD-H5-SALE-RACE-RELEASE-CONFIRMATION",
+  "decision": "RELEASE_READY_AUTHORIZED_CHALLENGER",
+  "confirmation": {
+    "wins": 13,
+    "draws": 10,
+    "losses": 1,
+    "paired_score": 0.75,
+    "wilson_ci_low": 0.5510017468789357,
+    "opponent_scores": {
+      "lynn_v5": 1.0,
+      "tschinkel_router": 0.5625,
+      "two_coins": 0.6875
+    },
+    "mean_seed_cluster_margin": 237.58333333333334,
+    "cvar10_seed_cluster_margin": -2.0,
+    "failures": 0,
+    "nontrigger_action_mismatches": 0
+  },
+  "release": {
+    "default_tests": "777 passed, 3 skipped, 93 deselected",
+    "release_tests": "67 passed, 806 deselected",
+    "boundary_scan": "OK",
+    "package_smoke": "OK",
+    "canonical_package_sha256_v3": "8873d224ed6510435799b2cd63ae7cd3ec691ebee7bf40016823272f09357152",
+    "submission_guard": "allowed"
+  },
+  "upload_performed": false
+}

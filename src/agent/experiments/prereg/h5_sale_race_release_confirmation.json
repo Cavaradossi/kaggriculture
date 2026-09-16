@@ -1,0 +1,71 @@
+{
+  "card_id": "CARD-H5-SALE-RACE-RELEASE-CONFIRMATION",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "RUNNING",
+  "submission_capable": true,
+  "distance_to_upload": "one_fresh_confirmation_plus_release_and_live_safety_checks",
+  "problem_ids": ["MARKET-01", "VALUE-01", "EVAL-01", "POLICY-01"],
+  "hypothesis": {
+    "observation": "The frozen self-developed h5 sale-reservation candidate passed independent Stage P validation and Stage S holdout against source-locked V44, but its originating card explicitly did not authorize upload and Tschinkel protection was exactly 0.5.",
+    "assumption": "The h5 advantage is a stable consequence of a smaller clone-gated reservation horizon, not selection noise from the prior train/validation/holdout blocks.",
+    "prediction": "On fresh seeds 5472-5479, the frozen h5 artifact remains strictly better than V44 overall with Wilson95 lower bound above 0.5, no examiner below paired score 0.5, zero runtime failures, and exact action equivalence whenever the h5 clone gate does not trigger.",
+    "solution": "Run one immutable direct confirmation of the already-built h5 artifact against the source-locked V44 control over the same frozen heterogeneous examiner shelf. Do not regenerate, tune, or choose among horizons. If and only if the confirmation and all release/live safety gates pass, this card authorizes one challenger upload."
+  },
+  "unique_change": "No strategy change: independently confirm the frozen h5 artifact from CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION. Candidate bytes and thresholds are immutable.",
+  "sources": {
+    "candidate": "src/agent/experiments/results/ledger_pruned_sale_race_continuation/generated/stage_p_h5.py",
+    "candidate_sha256": "bb352cc94f6ea1966b5efd00b506d775dc937b875ae8f767042fd718d71585b3",
+    "candidate_package": "src/agent/experiments/results/ledger_pruned_sale_race_continuation/candidate_h5.tar.gz",
+    "candidate_package_canonical_sha256_v3": "8873d224ed6510435799b2cd63ae7cd3ec691ebee7bf40016823272f09357152",
+    "candidate_behavior_fingerprint": "656d078f6d6e92f568c461daa9dd6d8d78747d57daa948cfbe4cdb93941f54e3",
+    "control": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race/capture-0cy6fglh/main.py",
+    "control_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+    "engine": "kaggle-environments==1.32.7",
+    "engine_source_hash": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"
+  },
+  "data": {
+    "confirmation_seeds": [5472, 5473, 5474, 5475, 5476, 5477, 5478, 5479],
+    "seats": "both",
+    "cluster_key": "opponent x seed; both seats summed before W/D/L",
+    "opponents": {
+      "tschinkel_router": "tests/fixtures/submissions/tschinkel/main.py",
+      "lynn_v5": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v5-timing-optimized/capture-pjwg_k9i/main.py",
+      "two_coins": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py"
+    },
+    "prior_blocks": "5444-5471 are consumed and forbidden for confirmation"
+  },
+  "metrics": [
+    "seed-cluster W/D/L and paired score",
+    "Wilson95 interval over wins plus half draws",
+    "opponent-stratified paired score",
+    "mean margin and CVaR10 as diagnostics",
+    "clone-trigger count and non-trigger action mismatches",
+    "crash, illegal, timeout and DONE/DONE counts"
+  ],
+  "gates": {
+    "identity": "candidate/control/engine hashes must match exactly before any game",
+    "confirmation": "overall Wilson95 lower bound > 0.5; every opponent paired score >= 0.5; zero crash/illegal/timeout; compiled rule changes at least one action; every non-trigger trajectory is action-equivalent to the V43 parent behavior represented by frozen h4",
+    "release": "default and release pytest sets, boundary_scan, candidate 720-turn smoke, isolated package audit, fixed-probe behavior identity, canonical package hash and submission_guard all pass",
+    "online_safety": "query current limits and latest-two via tools/kaggle_cli.py immediately before upload; challenger must be novel; do not name or restore an incumbent; preserve recoverability of both current latest-two artifacts",
+    "upload": "one challenger upload is authorized only after every prior gate passes; otherwise STOP_AND_REPORT without upload"
+  },
+  "budgets": {
+    "games": "8 seeds x 2 seats x 3 examiners x candidate/control = 96",
+    "workers": 4,
+    "wall_clock": "approximately 3 minutes from the measured frozen-validation batch; stop at 15 minutes or first systemic runtime failure",
+    "online": "frozen compiled h5 only; no engine, ledger, fitting, file IO or network"
+  },
+  "stop_conditions": [
+    "any source or package identity mismatch",
+    "any confirmation gate failure",
+    "candidate behavior or threshold is changed after preregistration",
+    "release or submission_guard failure",
+    "no current upload slot or latest-two safety cannot be established"
+  ],
+  "deliverables": [
+    "fresh confirmation result and decision under src/agent/experiments/results/h5_sale_race_release_confirmation/",
+    "release and online-safety evidence",
+    "docs/RESEARCH.md and docs/EXPERIMENT_HISTORY.md",
+    "docs/SUBMISSIONS.md plus submission tag only if an upload actually occurs"
+  ]
+}
