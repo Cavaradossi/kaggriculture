@@ -38,7 +38,8 @@
     "5600-5643",
     "5644-5687",
     "5688-5731",
-    "5732-5743"
+    "5732-5743",
+    "5744-5755"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -625,6 +626,15 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_step1_signal_lineage": {
+      "card": "CARD-PIPE7-STEP1-SIGNAL-LINEAGE",
+      "branch": "exp/win/pipe7-step1-signal-lineage",
+      "train": {"lo": 5744, "hi": 5747, "consumed": true},
+      "validation": {"lo": 5748, "hi": 5751, "consumed": true},
+      "holdout": {"lo": 5752, "hi": 5755, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_VALIDATION_NO_CLASS_SUPPORT",
+      "note": "Train and validation were consumed. Every observed label was SELL, so BUY support was zero and the preregistered validation gate failed. Holdout stayed unread and is closed. This was the second consecutive FOUNDATION/DIAGNOSTIC slot."
+    },
     "pipe7_step1_signal_predictability": {
       "card": "CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY",
       "branch": "exp/win/pipe7-step1-signal-predictability",

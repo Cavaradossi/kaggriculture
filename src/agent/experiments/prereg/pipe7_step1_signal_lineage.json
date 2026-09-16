@@ -1,0 +1,78 @@
+{
+  "card_id": "CARD-PIPE7-STEP1-SIGNAL-LINEAGE",
+  "class": "FOUNDATION",
+  "status": "DECIDED_REJECT_VALIDATION_NO_CLASS_SUPPORT",
+  "submission_capable": false,
+  "distance_to_upload": "one_separate_production_consumer_card_plus_full_release_gates",
+  "problem_ids": ["OPP-01", "MARKET-01", "DISTILL-01"],
+  "hypothesis": {
+    "observation": "Pipe7 step 1 has zero own WHEAT, so its SELL 13 is a failed timing prefix and its effective BUY 5 executes at lockstep index 1. The prior signal card stopped before outcomes because two raw public sources were not executable; it supplied no Pipe7-Q5 predictability evidence.",
+    "assumption": "Across previously unseen executable source lineages, the public post-step0 state generated against frozen Pipe7 Q5 contains enough information to predict whether the opponent's first effective step-1 WHEAT product order is BUY, SELL, or OTHER.",
+    "falsifiable_prediction": "One fixed depth-2 tree fitted on train lineages beats the train-majority baseline by at least 0.15 macro-F1 on both unseen validation and unseen holdout lineages, while BUY and SELL each have support >=4 and recall >=0.5. Otherwise no production consumer is authorized.",
+    "solution": "Reuse the audited two-turn evaluator with a raw-load-qualified manifest, keep every known derived/fork/clone lineage wholly inside one split, fit exactly one deterministic tree on train, and evaluate it unchanged on validation then holdout."
+  },
+  "controls": {
+    "state_generator": {
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "source": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py",
+      "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+    },
+    "baseline": "majority class learned from train only and applied unchanged",
+    "engine": {"version": "kaggle-environments==1.32.7", "source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"}
+  },
+  "unique_change": "No agent behavior changes. Reuse the existing offline two-turn evaluator with a new source manifest whose raw files were qualified before preregistration, group complete known lineages into one split, and fit exactly one preregistered depth-2 classifier. No reward, terminal cash, seed, source identity, lineage identity, source hash, or private opponent state is a feature.",
+  "inputs_outputs": {
+    "features": ["seat", "public WHEAT market inventory", "public WHEAT price", "own money", "opponent money", "own visible hand count", "opponent visible hand count", "own unlocked-quadrant count", "opponent unlocked-quadrant count"],
+    "label": "first syntactically valid step-1 market order whose op is BUY_PRODUCT or SELL and item is WHEAT; BUY_PRODUCT=BUY, SELL with positive quantity=SELL, otherwise OTHER",
+    "output": "frozen tree, per-split confusion matrix, macro-F1, per-class precision/recall/support, majority baseline comparison, compact thresholds, and lineage membership"
+  },
+  "data": {
+    "qualification": "Before preregistration, each candidate raw file was executed in a fresh Python process without an environment reset/action/seed. Two line-696 continuation failures (Pipe7 raw and Pipe5 raw) were excluded; the remaining 19 matched their registered canonical hashes and exposed agent callables.",
+    "train_seeds": [5744, 5745, 5746, 5747],
+    "validation_seeds": [5748, 5749, 5750, 5751],
+    "holdout_seeds": [5752, 5753, 5754, 5755],
+    "seats": "both",
+    "split_unit": "known lineage graph component; every version, fork, or clone in a component stays in one split",
+    "source_manifest": [
+      {"path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v43-recovering-lost-harvests/capture-o62mymwp/main.py", "source_sha256": "3abe0ca715ba18647c138d0c28f59f34371e1ea28d4378e290ab33760d2c12dc", "lineage": "ahmed_shoprouter", "split": "train"},
+      {"path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v44-winning-the-same-turn-sale-race/capture-0cy6fglh/main.py", "source_sha256": "fe370bd8a9d0f3770e61cff4d9e60e19198e058a0fa1fb0adeb873a9d89c6640", "lineage": "ahmed_shoprouter", "split": "train"},
+      {"path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v41-review-candidate/main.py", "source_sha256": "8951ff93742015cba535b125223cf2e541bb7b602080fc4584f30c2613d210f3", "lineage": "ahmed_shoprouter", "split": "train"},
+      {"path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v45-first-turn-wheat-round-trip/capture-005md3jm/main.py", "source_sha256": "2b39ca79aa809fe7a44f2eea412f37b9eac261760cabad9da8b5f9528bd48f06", "lineage": "ahmed_shoprouter", "split": "train"},
+      {"path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py", "source_sha256": "728fdfb4405ba313f8b14ffb3e0f8eceaddcaa0de49e4835928d89aaf71467e9", "lineage": "ahmed_shoprouter", "split": "train"},
+      {"path": ".research/open_source/extracted_agents/arsgorynich__kaggriculture-v40-challenger/main.py", "source_sha256": "546c42248996ea4bf9d13bbe713440f7428770b85fba92a886a20af4f3ce25d5", "lineage": "ahmed_shoprouter", "split": "train"},
+      {"path": ".research/open_source/extracted_agents/v39/main.py", "source_sha256": "708c7485fa964853b193f175dcd83020602c005e159ce82e38dc350b22e970c8", "lineage": "ahmed_shoprouter", "split": "train"},
+      {"path": ".research/open_source/extracted_agents/guruprasaathas111__kaggriculture-fully-dynamic-autonomous-agent/capture-tfqqryu8/main.py", "source_sha256": "f4e3935ca2c60a80f1c225d5e845f824d8eab4ce1edc739923df9eae1b43c03c", "lineage": "guru_dynamic", "split": "train"},
+      {"path": ".research/open_source/extracted_agents/rohitt94__kaggriculture-route-replay-agent/capture-rip2kyp0/main.py", "source_sha256": "ce5ea20e8067a0491893981154db9a6cfc342d936c9bb9baad9f69e8cfbb01be", "lineage": "guru_dynamic", "split": "train"},
+      {"path": ".research/open_source/extracted_agents/alperen5252525__market-momentum-farming-kaggriculture/capture-zjk7lxxp/main.py", "source_sha256": "5fd73afd3c5337e391958a0621e40c84d6c47e4050ff82f42c78b4a1c239193e", "lineage": "alperen_market_farming", "split": "train"},
+      {"path": ".research/open_source/extracted_agents/kenanzhang9__notebook6cc8bf1c92/capture-3c7g6dhk/main.py", "source_sha256": "602ae8be5b1e0d0c7483837c2e305dbf5d3aa41b6fe02c4efb3d1ca753820388", "lineage": "kenan_notebook", "split": "train"},
+      {"path": ".research/open_source/extracted_agents/aurax_v4/main.py", "source_sha256": "3dd123c5b484b533eb5b6d50a4d549433d715c92efb79a7dbe8e1e324c3c32e8", "lineage": "aurax_shoprouter_reactive", "split": "validation"},
+      {"path": ".research/open_source/extracted_agents/aurax_v5/main.py", "source_sha256": "ea4c28e64d77ddcdd5f08cb150b408de3c10f4bc9a18c6e681758b7da2e8f022", "lineage": "aurax_shoprouter_reactive", "split": "validation"},
+      {"path": ".research/open_source/extracted_agents/alperen5252525__adaptive-route-portfolio-kaggriculture/capture-dh_nvlbr/main.py", "source_sha256": "77cf67723a753be957cf70fdb8abbce7ef5c020299e8acd16ed8d2dc8b929dfa", "lineage": "alperen_route_portfolio", "split": "validation"},
+      {"path": ".research/open_source/extracted_agents/evgendvorkin__kaggriculture/capture-d2_yk8if/main.py", "source_sha256": "cd54eaf112410c36d702e40d9b5aaf94bf5a8ce63da4bee3d5393f10bc11b9e7", "lineage": "evgen_dynamic", "split": "validation"},
+      {"path": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py", "source_sha256": "03e263f1a20db29d6aa3404e978b97549bdac7f81d2b7f8dea5b36a3d6e91edc", "lineage": "lynn_farming_score", "split": "holdout"},
+      {"path": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v5-timing-optimized/capture-pjwg_k9i/main.py", "source_sha256": "6e29435651cf3e39da3cd2fb9c14cae0c6e34333556728ab029881a042b6448b", "lineage": "lynn_farming_score", "split": "holdout"},
+      {"path": ".research/open_source/extracted_agents/alperen5252525__harvestforge-x-high-throughput-farming/capture-m01vsviv/main.py", "source_sha256": "3b1cb91feb451b44d075d853f9211be216aea7f85df09d91fa232e4e9dff8fe9", "lineage": "alperen_harvestforge", "split": "holdout"},
+      {"path": ".research/open_source/extracted_agents/ayeshasummaiyya__fields-of-fortune-strategic-farming-agent/capture-f5k65d76/main.py", "source_sha256": "0b8fac4adef1d695122ede2e7e720fd545ff25a40da87032cc4ba3afe2e95c34", "lineage": "fields_of_fortune", "split": "holdout"}
+    ],
+    "split_rules": "Fit thresholds and leaves on train only. Validation is read once to decide whether holdout may be read; no refit, feature, threshold, class-priority, source, or split change after validation. Holdout is read only if validation passes."
+  },
+  "model": {"family": "deterministic CART-like binary tree", "max_depth": 2, "min_leaf_rows": 4, "split_objective": "weighted Gini decrease; ties by feature order then lower threshold", "leaf_prediction": "majority class; ties BUY then SELL then OTHER", "candidate_count": 1, "no_hyperparameter_search": true},
+  "metrics": ["source identity/load success", "lineage disjointness", "class support", "confusion matrix", "macro-F1", "per-class precision and recall", "majority baseline macro-F1", "tree thresholds and leaf support"],
+  "gates": {
+    "source": "All 19 raw source hashes match, compile, expose an agent callable, and known lineage labels are disjoint across splits. Any mismatch stops before reading seeds.",
+    "validation": "BUY and SELL support are each >=4 rows; frozen tree macro-F1 >= majority baseline + 0.15; BUY recall >=0.5 and SELL recall >=0.5. Otherwise reject without reading holdout.",
+    "holdout": "BUY and SELL support are each >=4 rows; unchanged tree macro-F1 > majority baseline + 0.15; BUY recall >=0.5 and SELL recall >=0.5. Passing accepts only predictability FOUNDATION.",
+    "consumer_boundary": "Any consumer requires a new PRODUCTION_CANDIDATE card with a value-aware Pipe7 parent option, full continuation, fresh closed-loop seeds, heterogeneous live opponents, direct Pipe7 promotion H2H, and all release gates."
+  },
+  "budgets": {"traces": "19 sources x 4 split-specific seeds x 2 seats = 152 two-turn traces maximum", "wall_clock": "<=15 minutes, one isolated pair at a time; stop immediately on source or validation failure", "memory": "single-process orchestration, two isolated children; no full-game replay retention", "online": "none"},
+  "stop_conditions": ["source/engine identity mismatch", "known lineage crosses splits", "source load/two-turn failure", "private feature leakage", "validation support or metric failure", "holdout support or metric failure"],
+  "deliverables": ["src/agent/experiments/prereg/pipe7_step1_signal_lineage.json", "derived split rows without raw replay", "frozen tree and decision JSON", "contract tests", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md"],
+  "portfolio_constraint": "This is the second consecutive FOUNDATION/DIAGNOSTIC decision slot. After it is decided, do not mark another non-production card PLAN_READY automatically; choose a PRODUCTION_CANDIDATE, STOP_AND_REPORT, or request explicit portfolio approval.",
+  "decision": {
+    "decided_at": "2026-09-16T16:41:01.746230+00:00",
+    "status": "DECIDED_REJECT_VALIDATION_NO_CLASS_SUPPORT",
+    "evidence": "src/agent/experiments/results/pipe7_step1_signal_lineage/decision.json",
+    "summary": "All 88 train and all 32 validation rows were SELL; BUY and OTHER support were zero. The fixed tree equaled the SELL majority baseline at macro-F1 0.333333. Validation failed the preregistered BUY/SELL support and improvement gates, so holdout remained unread.",
+    "next": "STOP_AND_REPORT_FORMAL_PORTFOLIO_SYNTHESIS_REQUIRED"
+  }
+}

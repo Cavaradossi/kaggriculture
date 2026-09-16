@@ -1,5 +1,39 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 step-1 signal lineage）
+
+`CARD-PIPE7-STEP1-SIGNAL-LINEAGE` 已决定为
+`DECIDED_REJECT_VALIDATION_NO_CLASS_SUPPORT`，class 为 `FOUNDATION`、
+`submission_capable=false`、`distance_to_upload=one_separate_production_consumer_card_plus_full_release_gates`。
+上一张 signal 卡在任何 seed/action 前因 raw source 不可加载而关闭，不能回答 Pipe7 Q5 下公开
+post-step0 状态能否预测对手 step-1 首个有效 WHEAT 订单方向。预注册前的非 outcome 资格检查又
+识别出第二个同类 line-696 失败源；其余 19 个 raw 文件 canonical hash 匹配、可在独立进程执行并
+暴露 agent callable。失败源不修补、不进入新卡。
+
+本卡复用既有两回合 evaluator，不改 agent，只拟合一个 depth-2、min-leaf-4 确定性树。
+Ahmed V39–V45、Aurax V4/V5、Lynn V4/V5、Guru/Rohitt clone 等完整已知血缘组件不得跨
+train/validation/holdout；source/hash/lineage/seed、终局 reward 与对手 private state 均不得作为
+特征。新鲜互斥 seeds 为 train `5744–5747`、validation `5748–5751`、holdout `5752–5755`，
+均双座位；validation 未通过不得读取 holdout。validation 与 holdout 都必须相对 train-majority
+baseline 提升 macro-F1 至少 0.15，且 BUY/SELL 支持各至少 4、召回各至少 0.5。
+
+通过只接受 predictability foundation，不授权修改 production。消费者必须另立
+`PRODUCTION_CANDIDATE`，保留完整 Pipe7 continuation，用新鲜闭环 seed、异构活对手和直接
+Pipe7 promotion H2H 证明价值。
+
+身份门 19/19 通过。Train `5744–5747` 产生 88 行，全部为 `SELL`；validation
+`5748–5751` 产生 32 行，也全部为 `SELL`。因此固定树只能输出 `SELL`，validation macro-F1
+与 train-majority baseline 均为 `0.333333`，且 BUY support/recall 均为 0；预注册的类支持与
+提升门同时失败。这不是高准确率信号，而是已测开源族里没有分类分支。Holdout `5752–5755`
+保持未读并关闭；不得通过改标签、换 split 或加入别的 step 来追认。step-1 classifier 路线关闭，
+Pipe7 的 failed SELL timing prefix 保持父行为。
+
+本卡是连续第二个 FOUNDATION/DIAGNOSTIC 槽，当前 `STOP_AND_REPORT`，没有 `PLAN_READY`；
+下一步必须正式 portfolio synthesis，并只能选择 `PRODUCTION_CANDIDATE`、继续停报或请求明确
+portfolio 批准，不能自动登记第三张非生产卡。完整合同与证据见
+`src/agent/experiments/prereg/pipe7_step1_signal_lineage.json`、
+`src/agent/experiments/results/pipe7_step1_signal_lineage/decision.json`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 step-1 signal predictability）
 
 `CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY` 已决定为 `DECIDED_REJECT_SOURCE_GATE`，class 为 `FOUNDATION`、
