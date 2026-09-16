@@ -19,6 +19,17 @@ h5 source SHA-256
 任一门失败即 `STOP_AND_REPORT`。完整预注册见
 `src/agent/experiments/prereg/h5_sale_race_release_confirmation.json`。
 
+Fresh confirmation 已按冻结协议完成：`5472–5479` 的 24 个 opponent×seed
+clusters 为 `13W/10D/1L`，paired score `0.75`，Wilson95 下界 `0.551002`；
+Lynn/Tschinkel/Two Coins 分别 `1.0/0.5625/0.6875`，mean margin
+`+237.583`，CVaR10 `-2`，38 条触发 trajectory，非触发 mismatch `0`，
+0 failure。当前 release 复核为 default `777 passed`、release `67 passed`、
+boundary/package smoke 通过。Kaggle CLI 在 **2026-09-16T11:35:53.7655047Z**
+现查 `numAllowedNow=4`，latest-two 为 V45 `56266203` 与 V44 `56258575`，
+两包本地 canonical hash 均与 registry 匹配且可恢复；h5 submission guard
+allowed。当前决定为 `RELEASE_READY_AUTHORIZED_CHALLENGER`，实际 upload 行为与
+submission ID 尚待写入 immutable ledger，不能提前声称已上传。
+
 ## 当前研究卡状态（2026-09-16，自研 ledger-pruned continuation）
 
 `CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION` 已决定为
