@@ -1,5 +1,37 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-16，Pipe7 step-1 wheat netting）
+
+`CARD-PIPE7-STEP1-WHEAT-NETTING` 已决定为
+`DECIDED_REJECT_INSTRUMENTATION_NO_PROVABLE_TRANSFORM`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。上一张 joint-terminal 卡失败在候选表示
+爆炸；portfolio 因而退出终局邻域，比较了继续压缩终局任务、固定开局 Q、宽泛 market learner
+和一个高触发的结构事务。固定 Q 已关闭；宽泛 learner 尚无 teacher gap；终局压缩会沿失败惯性。
+当前优先问题来自 Pipe7 每局执行的 step-1 父动作：`SELL WHEAT 13` 后再
+`BUY_PRODUCT WHEAT 5`，净库存效果是卖 8，却把第二笔反向单暴露给对手第二个 lockstep order。
+
+本卡只有一个代数推导候选：在标准 step 1、父动作精确匹配、己方可观察库存满足且 pinned-engine
+完成性上界证明两笔父单都会完成时，把该前缀规范化为单笔 `SELL WHEAT 8`，保留后续 `HIRE`
+及全部 Pipe7 continuation。任何 unknown、异常、身份漂移或不能证明完成都返回 live Pipe7。
+它不扫描数量，不改变 step-0 `_OPEN_UNITS=5`，不预测 shared prices，也不以账本收益择优；
+shared intraturn 报价变化是待闭环验证的因果通道，而非证书结论。
+
+冻结父包、机制对照和硬晋级考官均为 Pipe7 repaired source SHA-256
+`5f558cd3...8b95d0`；若晋级时存在更强或不同的可恢复在槽包，还必须追加直接 H2H。互斥 seeds：
+instrumentation `5688–5691`、Stage P train `5692–5699`、validation `5700–5707`、
+Stage S holdout `5708–5715`、Pipe7 promotion `5716–5731`，均双座位；后块在前门通过前
+保持未读。Instrumentation 只看触发、行为差异、官方引擎 own-state parity 和运行时，不看奖励
+择优。结果为 24/24 `DONE/DONE`、0 hard failure；24/24 父动作形状 eligible，但 fail-closed
+parent-completion proof 全部返回 `unknown`，因此 0 transform、0 behavior-different seed cluster。
+请求的 `SELL 13` 不能在没有完成性证明时当作实际成交 13，再与 `BUY 5` 代数相消；放宽证明或
+直接净成 8 都会破坏本卡的唯一安全前提。Instrumentation 硬门失败，Stage P train
+`5692–5699`、validation `5700–5707`、Stage S `5708–5715` 和 Pipe7 promotion
+`5716–5731` 全部保持未读并关闭；没有 production、package 或上传变化。完整合同和证据见
+`src/agent/experiments/prereg/pipe7_step1_wheat_netting.json` 与
+`src/agent/experiments/results/pipe7_step1_wheat_netting/instrumentation.json`。当前重新进入
+`STOP_AND_REPORT`，没有 `PLAN_READY`；不得在本分支改成数量搜索或按已见 opponent action
+补齐证明。
+
 ## 当前研究卡状态（2026-09-16，Pipe7 joint terminal assignment）
 
 `CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT` 已决定为

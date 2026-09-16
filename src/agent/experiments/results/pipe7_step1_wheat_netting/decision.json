@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "pipe7_step1_wheat_netting_decision",
+  "captured_at": "2026-09-16T16:49:00+00:00",
+  "source": "instrumentation summary from python tools/pipe7_step1_wheat_netting.py instrument --candidate <sha256:4eddbded3a3d18665fe3f5ec44279768667b0bc6ded9b5e94f1a61f7447698a2>",
+  "card_id": "CARD-PIPE7-STEP1-WHEAT-NETTING",
+  "candidate_sha256": "4eddbded3a3d18665fe3f5ec44279768667b0bc6ded9b5e94f1a61f7447698a2",
+  "parent_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+  "instrumentation": {
+    "seeds": [5688, 5689, 5690, 5691],
+    "games": 24,
+    "done_done": 24,
+    "hard_failures": 0,
+    "eligible": 24,
+    "transformed": 0,
+    "unknown": 24,
+    "errors": 0,
+    "behavior_different_seed_clusters": 0,
+    "rewards_stored_or_used": false
+  },
+  "decision": "DECIDED_REJECT_INSTRUMENTATION_NO_PROVABLE_TRANSFORM",
+  "reason": "The preregistered fail-closed completion proof could not establish in any instrumentation game that both requested parent WHEAT orders would complete. Without that proof, SELL 13 and BUY 5 cannot safely be replaced by algebraic SELL 8 while claiming own-state reconnection.",
+  "closed_unread": {
+    "stage_p_train": "5692-5699",
+    "stage_p_validation": "5700-5707",
+    "stage_s_holdout": "5708-5715",
+    "pipe7_promotion_h2h": "5716-5731"
+  },
+  "prohibited_followup_on_branch": "Do not relax the completion proof, inspect rewards, use observed opponent actions to complete the proof, or convert this branch into a quantity search.",
+  "production_changed": false,
+  "package_built": false,
+  "uploaded": false,
+  "next": "STOP_AND_REPORT_NO_PLAN_READY"
+}
