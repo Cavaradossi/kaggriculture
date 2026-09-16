@@ -1,5 +1,26 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 — Pipe7 overflow quote order rejected at instrumentation
+
+- **Card / branch**: `CARD-PIPE7-OVERFLOW-QUOTE-ORDER` /
+  `exp/win/pipe7-overflow-quote-order`; `PRODUCTION_CANDIDATE`.
+- **Question**: after R148 certifies fixed overflow-release quantities, can only
+  its appended multi-product SELL block be ordered by pinned immediate unit-path
+  revenue while preserving the original prefix and complete parent continuation?
+- **Implementation**: a suffix wrapper retained field commands, original market
+  prefix, products and quantities. Candidate and shadow Pipe7 consumed the same
+  observation; only candidate actions entered the game.
+- **Instrumentation**: seeds `5844–5847`, both seats, Tschinkel / King / Two
+  Coins. All 24 games were `DONE/DONE`, with zero hard, candidate, parity or
+  warehouse-contract error.
+- **Decision**: R148 produced no multi-product release in this panel, hence zero
+  eligible reorder and zero same-observation action difference. The preregistered
+  reachability gate failed: `DECIDED_REJECT_INSTRUMENTATION_NO_MULTI_PRODUCT_TRIGGER`.
+- **Data boundary**: `5848–5887` stayed unread and is closed. Production,
+  package and upload were unchanged.
+- **Evidence**:
+  `src/agent/experiments/results/pipe7_overflow_quote_order/instrumentation.json`.
+
 ## 2026-09-17 — Pipe7 product-scoped sale race rejected at instrumentation
 
 - **Card / branch**: `CARD-PIPE7-PRODUCT-RACE-SCOPE` /

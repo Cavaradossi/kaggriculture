@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "pipe7_overflow_quote_order_decision",
+  "card_id": "CARD-PIPE7-OVERFLOW-QUOTE-ORDER",
+  "decision": "DECIDED_REJECT_INSTRUMENTATION_NO_MULTI_PRODUCT_TRIGGER",
+  "instrumentation": {
+    "seeds": [5844, 5845, 5846, 5847],
+    "games": 24,
+    "done_done": 24,
+    "hard_failures": 0,
+    "multi_product_triggers": 0,
+    "same_protocol_action_differences": 0,
+    "parity_failures": 0,
+    "warehouse_contract_errors": 0,
+    "oq_errors": 0
+  },
+  "unread_closed_blocks": {
+    "stage_p_train": [5848, 5855],
+    "stage_p_validation": [5856, 5863],
+    "stage_s_holdout": [5864, 5871],
+    "pipe7_promotion_h2h": [5872, 5887]
+  },
+  "production_changed": false,
+  "uploaded": false,
+  "next": "STOP_AND_REPORT_PORTFOLIO_SYNTHESIS_REQUIRED"
+}
