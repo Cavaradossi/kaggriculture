@@ -18,8 +18,10 @@
   `73f9d929a786a414daa962c2f5d95cbc35f751ccbcf38c3799913b2d6bf47770`.
 - **Upload**: `56266203` at `2026-09-16T01:27:43.820000+00:00`;
   tag `sub/2026-09-16-ahmed-v45-isolated-56266203`; latest-two immediately
-  after upload were `{56266203, 56258575}`. Current public status is
-  `PENDING`; wait for the required convergence window.
+  after upload were `{56266203, 56258575}`. CLI observation at
+  `2026-09-16T01:46:58.6976309Z` showed `COMPLETE`, publicScore `873.8`.
+  This early online observation is not a convergence claim, but it does not
+  support further investment in V45.
 - **Boundary**: V45 package-level H2H supports a challenger upload. The
   author-marked `EXP284` first-turn WHEAT round trip is recorded in the
   mechanism ledger, but has not been causally isolated by ablation.

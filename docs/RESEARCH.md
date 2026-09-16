@@ -16,8 +16,10 @@ train `5404–5411` 为 `8W/0D/0L` seed clusters，confirmation `5412–5419`
 `boundary_scan`、`smoke720`、`run_episode` 和全量测试
 `753 passed, 93 deselected`；`submission_guard` 允许其作为新 challenger。
 
-V45 于 **2026-09-16T01:27:43.820000+00:00** 上传为 `56266203`，上传时
-状态为 `PENDING`。包 canonical v3 为
+V45 于 **2026-09-16T01:27:43.820000+00:00** 上传为 `56266203`。CLI 在
+**2026-09-16T01:46:58.6976309Z** 观测其状态为 `COMPLETE`、publicScore
+`873.8`。该早期线上观察不能代表最终收敛，但与本地同族 H2H 不一致，因此
+不支持继续围绕 V45 加码。包 canonical v3 为
 `c6cd3dd6fcd4736847caa3792e648ae04414c72ffb3ada4a201dfa0d56a7c1a1`，
 行为指纹为 `73f9d929a786a414daa962c2f5d95cbc35f751ccbcf38c3799913b2d6bf47770`。
 上传后实时 latest-two 为 `{56266203, 56258575}`；当前只记录线上观察，
