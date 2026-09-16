@@ -1,0 +1,66 @@
+{
+  "card_id": "CARD-PIPE7-CRITICAL-BUNDLE-SWAP",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED_REJECT_INSTRUMENTATION_NO_DOMINANCE",
+  "submission_capable": true,
+  "distance_to_upload": "instrumentation_plus_stage_p_train_validation_plus_stage_s_holdout_plus_pipe7_promotion_plus_release_gates",
+  "problem_ids": ["ASSIGN-01", "SCHED-01", "LEDGER-FEAS", "VALUE-01", "EVAL-01"],
+  "hypothesis": {
+    "observation": "The prior joint-terminal card saw complete Pipe7 parent plans and legal joint alternatives in all four instrumentation seed clusters, but materialized 86,420 worker-pair x bundle-pair schedules before truncation and timed out before the first exact simulation. It rejected that unbounded representation, not bounded joint exchange value.",
+    "assumption": "A worker's minimum-slack, highest-current-value reachable mature bundle is the only joint-exchange proposal needed to expose a useful assignment inversion while keeping candidate construction bounded before simulation.",
+    "falsifiable_prediction": "A deterministic one-bundle-per-worker exchange generates at most C(n,2) schedules inside 80 ms, obtains at least one exact full-parent dominance certificate during instrumentation, is non-inferior to Pipe7 on independent Stage P train and validation, then strictly improves on heterogeneous Stage S and directly defeats Pipe7 under the strict promotion gate.",
+    "solution": "After Pipe7 has built its complete step-712 schedule, derive exactly one critical reachable bundle per worker from observable own state, test only pairwise swaps of those two bundles, simulate each full 712..718 schedule, and accept only a sold-unit dominance certificate over the complete Pipe7 parent schedule."
+  },
+  "controls": {
+    "mechanism_control": {"artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED", "source": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py", "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"},
+    "promotion_control": {"artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED", "submission_id": 56280528, "canonical_v3_sha256": "37fed1c1b83d1f9351fb0b7ff0202276f678d96696bfbf35d6631ecb4fcdb23a", "fingerprint_sha256": "ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf"},
+    "engine": {"version": "kaggle-environments==1.32.7", "source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"}
+  },
+  "unique_behavioral_change": "At step 712 only, after the complete wrapper-composed Pipe7 schedule exists, permit one exact-simulator-certified pairwise exchange of each participant's single state-defined critical mature bundle. Candidate zero is the complete Pipe7 schedule. No opening quantity, fixed K, horizon, trigger threshold, market order, pre-712 action, shared-price model, or runtime cap changes.",
+  "algorithm": {
+    "window": "step 712 planning; actions 712..718",
+    "critical_bundle": "For each worker independently, enumerate currently mature HARVEST/COLLECT_FERTILIZER bundles whose route from current position through all bundle operations and back to shed access fits seven actions. Select exactly one by lexicographic key: least unused action slack, greater current-price diagnostic value, target coordinate, canonical operations. Current price orders proposals only and is not a value certificate.",
+    "pair_exchange": "For each unordered worker pair with distinct selected targets, route worker A to worker B's selected target and worker B to worker A's selected target. Keep the exchange only if both cross-routes fit seven actions. This creates at most C(n,2) schedules and never materializes a bundle cross-product.",
+    "certificate": "Exact pinned-engine own-state simulation of the full candidate and full wrapper-composed Pipe7 parent must show no additional overflow, identical non-participant acquisition vectors, per-product sold units componentwise >= parent, and at least one product strictly greater. No claim to simulate shared prices.",
+    "selection": "Among certified exchanges choose lexicographically: greatest added sold units, greater current-price diagnostic value, fewer changed worker-steps, worker indices, targets, canonical action JSON.",
+    "fallback": "Any missing parent plan, no critical bundle, illegal cross-route, timeout, simulator error, failed certificate, or later observed-state deviation executes live Pipe7/recovery.",
+    "candidate_count": 1,
+    "production_continuation_always_present": true,
+    "not_a_grid": "There is no K, quantity, horizon, threshold, cap, or proposal-count sweep; exactly one critical bundle per worker is defined before outcomes."
+  },
+  "data": {
+    "instrumentation_seeds": [5756, 5757, 5758, 5759],
+    "stage_p_train_seeds": [5760, 5761, 5762, 5763, 5764, 5765, 5766, 5767],
+    "stage_p_validation_seeds": [5768, 5769, 5770, 5771, 5772, 5773, 5774, 5775],
+    "stage_s_holdout_seeds": [5776, 5777, 5778, 5779, 5780, 5781, 5782, 5783],
+    "pipe7_promotion_seeds": [5784, 5785, 5786, 5787, 5788, 5789, 5790, 5791, 5792, 5793, 5794, 5795, 5796, 5797, 5798, 5799],
+    "seats": "both",
+    "heterogeneous_opponents": {
+      "tschinkel_router": {"path": "tests/fixtures/submissions/tschinkel/main.py", "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"},
+      "king_buy30": {"path": "tests/fixtures/submissions/king/main.py", "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def"},
+      "two_coins": {"path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py", "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc"}
+    },
+    "split_rules": "Instrumentation may inspect parent identity, proposal count, simulation/certificate/acceptance counts and runtime, but not rewards for selection. Train is the first outcome-bearing block. Validation, holdout and promotion remain unread until each preceding gate passes."
+  },
+  "metrics": ["complete-parent identity", "critical bundles and pair proposals", "candidate construction and simulation runtime", "exact simulations/certificates/acceptances", "per-product sold-unit and overflow deltas", "non-participant acquisition parity", "seed-cluster paired W/D/L and Wilson interval", "opponent-stratified score", "paired game-margin delta and CVaR10", "direct Pipe7 H2H", "crash/illegal/timeout"],
+  "gates": {
+    "instrumentation": "All 4 seeds x 2 seats x 3 opponents finish DONE/DONE with zero crash/illegal/error; every planning call has proposal_count <= n*(n-1)/2 and max planning <=80 ms; at least one seed cluster reaches exact simulation and at least one obtains an accepted exact certificate over the complete Pipe7 parent. Otherwise stop before train.",
+    "stage_p_train": "Same-protocol behavior differs from Pipe7; zero identity/certificate/recovery/crash/illegal/timeout failures; overall seed-cluster paired score >=0.5, every opponent score >=0.5, mean paired game-margin delta >=0, and CVaR10 delta >=-2500. This is explicit non-inferiority, not failure to reject significance.",
+    "stage_p_validation": "The frozen candidate repeats every Stage P train gate on unread validation. Any failure stops before holdout.",
+    "stage_s_holdout": "On unread heterogeneous holdout, seed-cluster Wilson95 lower bound >0.5, every opponent score >=0.5, mean paired game-margin delta >0, CVaR10 delta >=-2500, and zero hard failures.",
+    "pipe7_promotion_h2h": "After re-hashing both artifacts under the same probe protocol, over 16 mirrored seeds the candidate seed-cluster Wilson95 lower bound >0.5, mean game margin >0, candidate-minus-Pipe7 CVaR10 >=-2500, and zero crash/illegal/timeout/identity failures. Saturated or inconclusive does not pass.",
+    "additional_current_control": "At promotion time, if latest-two contains a stronger or behavior-distinct recoverable artifact, preregister a fresh non-overlapping block before reading it and pass the same direct strict gate.",
+    "release": "Only after all prior gates pass: full TESTING.md and SUBMIT_CHECKLIST.md, package audit, current quota/latest-two/ejection/recoverability audit, same-protocol behavior identity, and submission_guard.",
+    "upload": "Authorized only for the exact frozen candidate containing this self-developed increment; unmodified Pipe7 is never the candidate."
+  },
+  "budgets": {"instrumentation": "24 candidate games", "stage_p_train": "96 candidate/parent games", "stage_p_validation": "96 games", "stage_s_holdout": "96 games", "pipe7_promotion_h2h": "32 games", "search": "at most C(n,2) schedules, no bundle cross-product, 80 ms hard cap", "wall_clock": "<=70 minutes elapsed before release with workers<=4; stop on first failed gate", "online": "no network, file writes, fitting, credentials, or dev-only environment variables"},
+  "stop_conditions": ["identity mismatch", "parent is not complete wrapper-composed Pipe7 plan", "proposal count exceeds C(n,2)", "instrumentation lacks simulation or accepted certificate", "certificate false positive", "runtime cap failure", "Stage P non-inferiority failure", "Stage S improvement failure", "Pipe7/additional-control promotion failure or saturation", "release/quota/latest-two/recoverability/package/submission_guard failure"],
+  "deliverables": ["self-contained candidate source with self-developed markers", "tools/pipe7_critical_bundle_swap.py", "focused exact-model and engine differential tests", "result artifacts", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence and SUBMISSIONS update only after upload"],
+  "decision": {
+    "decided_at": "2026-09-16T16:54:15.8514336+00:00",
+    "status": "DECIDED_REJECT_INSTRUMENTATION_NO_DOMINANCE",
+    "evidence": "src/agent/experiments/results/pipe7_critical_bundle_swap/instrumentation.json",
+    "summary": "All 24 games completed with zero hard failures. The bounded generator built 114 schedules, at most 9 per call with zero C(n,2) violations; all 114 reached exact simulation under the 80 ms cap, but none satisfied the full-parent sold-unit dominance certificate and none was accepted.",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
+}
