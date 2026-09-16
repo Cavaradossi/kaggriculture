@@ -79,7 +79,7 @@ EVAL-01 ────────────────────────
 - **输入/输出**：可观测状态、父策略后续计划与有限 macro option -> `feasible | pruned | unknown`、逐件价格前缀、binding constraint 和可审计 reason code。`unknown` 不得被剪枝。
 - **正确性**：先用引擎微场景验证价格、现金、shed、吸收和路线约束；再在预注册候选集上比较剪枝前后的引擎最优 option。若剪掉任一引擎最优 option，当前剪枝器失败并停止扩大搜索。
 - **指标**：引擎最优 option 保留率、候选减少率、墙钟节省、false-prune 计数、Spearman/Kendall（仅诊断）。
-- **边界**：`score_candidate` 不是 live reward，不得作 plan 择优、promotion 或胜率代理；账本不表达空地轨迹造成的 RNG/商店耦合，也没有完整计入 wheat feed 机会成本、动物存量/产出价值、劳动力与路径吞吐、shed overflow/starvation、融资链和 market timing 的联合反事实，不得跨世界外推。任何 replay/P&L 工具若缺这些耦合项，同样只能作诊断，不能反过来为账本择优授权；完整要求见 `MODELING.md` 附录 D 的 ledger/P&L 边界。根 production 不得 import 账本。
+- **边界**：`score_candidate` 不是 live reward，不得作 plan 择优、promotion 或胜率代理；账本可以像 Pipe7 终局规划那样声明并验证“精确 own unit/decay/shed/SELL-stock 子模型”，但必须同时显式声明 **No claim to simulate shared prices**，除非共享市场价格路径已由引擎微场景等价证明覆盖。账本不表达空地轨迹造成的 RNG/商店耦合，也没有完整计入 wheat feed 机会成本、动物存量/产出价值、劳动力与路径吞吐、shed overflow/starvation、融资链和 market timing 的联合反事实，不得跨世界外推。任何 replay/P&L 工具若缺这些耦合项，同样只能作诊断，不能反过来为账本择优授权；完整要求见 `MODELING.md` 附录 D 的 ledger/P&L 边界。根 production 不得 import 账本。
 - **依赖**：`MECH-01`；为 `TAPE-01`、`ECON-01`、`MARKET-01` 的离线 teacher 提供可选前置过滤，不替代 `VALUE-01` 或 `EVAL-01`。
 
 ### ECON-01 资本与生产承诺

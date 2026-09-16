@@ -1102,6 +1102,97 @@
         "mechanism_not_ablated",
         "trigger_rate_unmeasured"
       ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "pipe7",
+      "version": "pipe-7",
+      "node_id": "pipe7_repaired_20260916",
+      "parent": "ahmed_v45",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "PIPE7_OPEN_UNITS_Q5_WHEAT_MICROSTRUCTURE",
+      "inherited_from": "ahmed_v45",
+      "change_vs_parent": "modified",
+      "observation": "Repaired-source Pipe7 differs from V45 at the located opening WHEAT round-trip quantity, changing _OPEN_UNITS from 70 to 5 while preserving the inherited shop-router chassis.",
+      "assumption": "The same-turn WHEAT buy/sell microstructure is a high-trigger, high-leverage opening knob; reducing the round-trip quantity avoids an early market/finance liability in the current V45-like field without losing the inherited continuation.",
+      "solution": "Use the Pipe7 repaired-source opening parameter while retaining the surrounding V45/Pipe7 wrapper stack and plan library.",
+      "intuition_verdict": "SOUND",
+      "falsifiable_test": "Compare repaired-source Pipe7 against source-locked V45 on fresh paired seeds and both seats; require zero crashes and seed-cluster Wilson lower bound above 0.5. A later causal test should isolate only _OPEN_UNITS with all other Pipe7 code held fixed.",
+      "composable": "action_sequence",
+      "ablatable": true,
+      "measured": {
+        "status": "PACKAGE_LEVEL_CLOSED_LOOP_ASSOCIATED",
+        "trigger_rate": "opening_always_triggered_in_this_lineage",
+        "effect_size": {
+          "pipe7_repaired_vs_v45_fresh_promotion": "15W/1D/0L seed clusters; 31W/0D/1L games; Wilson95 lower 0.759 on seeds 5554-5569"
+        },
+        "evidence_path": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_vs_v45_fresh_promotion.json"
+      },
+      "attribution": {
+        "source": "nathanjacob/kaggriculture-pipe-7-wheat-microstructure",
+        "author": "Nathan Jacob",
+        "capture_ref": "replay_catalog/references/oss-captures-2026-09-16-late.json"
+      },
+      "claim_source": "our_measurement",
+      "claim_status": "PACKAGE_ASSOCIATED_UNABLATED",
+      "confidence": "medium",
+      "negative_evidence": "The upstream extraction was not byte-exact runnable and required a one-line syntax repair; the H2H proves the repaired package beat V45 in this paired screen, but does not prove Q=5 is universally optimal or independently causal.",
+      "required_context": [
+        "V45 inherited chassis",
+        "EXP284 first-turn WHEAT buy/sell sequence",
+        "same-turn market microstructure"
+      ],
+      "risk": [
+        "repaired_source_not_byte_exact",
+        "same_family_confirmation",
+        "mechanism_not_ablated",
+        "fixed_parameter_may_overfit_current_field"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "pipe7",
+      "version": "pipe-7",
+      "node_id": "pipe7_repaired_20260916",
+      "parent": "ahmed_v45",
+      "edge_type": "BORROWS_MECHANISM",
+      "mechanism_id": "PIPE7_TERMINAL_DOMINANCE_CERTIFICATE",
+      "inherited_from": null,
+      "change_vs_parent": "added",
+      "observation": "Static source contains a bounded step 712-718 terminal planner with an explicit own-state simulator and dominates(candidate, baseline) certificate.",
+      "assumption": "Within a narrow exact own-state model, accepting only zero-overflow, non-regressing deposit-prefix and non-regressing sold-unit continuations can make local terminal rewrites safer than unguarded wrapper patches.",
+      "solution": "Use simulate() for own unit/decay/shed/SELL-stock transitions only, reject candidates failing dominates(), cap simulations, and recover by bounded cargo salvage after observation divergence.",
+      "intuition_verdict": "SOUND",
+      "falsifiable_test": "Instrument terminal trigger states, verify the simulator against pinned-engine microstates for own inventory/shed/sold transitions, then compare parent versus certificate-enabled terminal rewrites on fresh closed-loop seeds.",
+      "composable": "state_function",
+      "ablatable": true,
+      "measured": {
+        "status": "STATIC_METHOD_CONFIRMED",
+        "trigger_rate": "not_measured",
+        "effect_size": null,
+        "evidence_path": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py"
+      },
+      "attribution": {
+        "source": "nathanjacob/kaggriculture-pipe-7-wheat-microstructure",
+        "author": "Nathan Jacob",
+        "capture_ref": "replay_catalog/references/oss-captures-2026-09-16-late.json"
+      },
+      "claim_source": "static_reading",
+      "claim_status": "STATIC_CONFIRMED",
+      "confidence": "medium",
+      "negative_evidence": "The certificate explicitly does not model shared prices, and package-level Pipe7 H2H does not prove this terminal planner caused the gain.",
+      "required_context": [
+        "step 712-718 terminal window",
+        "own unit and shed state",
+        "parent continuation fallback"
+      ],
+      "risk": [
+        "shared_market_not_modeled",
+        "trigger_rate_unmeasured",
+        "package_association_not_causality"
+      ]
     }
   ]
 }
