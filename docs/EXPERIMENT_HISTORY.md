@@ -1,5 +1,23 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 — Pipe7 step-1 signal predictability source-gate rejection
+
+- **Card**: `CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY`, `FOUNDATION`.
+- **Question**: can public post-step0 Pipe7 state predict an unseen source
+  family's first effective step-1 WHEAT order direction?
+- **Result**: stopped at the preregistered source gate. The first source matched
+  canonical SHA-256 `6150b7f9...a200` but raw-text compilation failed at line
+  696 with `SyntaxError: expected ':'`. Canonical line-ending normalization had
+  hidden the execution failure in an initial audit implementation; a regression
+  test now requires raw-text compilation separately from canonical hashing.
+- **Data boundary**: no seed, action, feature or label was read. `5732–5743`
+  remain unread and are closed. No model was fit and no consumer was built.
+- **Decision**: `DECIDED_REJECT_SOURCE_GATE`; source manifest cannot be changed
+  post-preregistration on this branch.
+- **Evidence**:
+  `src/agent/experiments/results/pipe7_step1_signal_predictability/source_audit.json`.
+
+
 ## 2026-09-17 — Pipe7 step-1 WHEAT netting
 
 - **Card / branch**: `CARD-PIPE7-STEP1-WHEAT-NETTING` /

@@ -37,7 +37,8 @@
     "5554-5599",
     "5600-5643",
     "5644-5687",
-    "5688-5731"
+    "5688-5731",
+    "5732-5743"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -624,6 +625,15 @@
     }
   },
   "reserved_future_blocks": {
+    "pipe7_step1_signal_predictability": {
+      "card": "CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY",
+      "branch": "exp/win/pipe7-step1-signal-predictability",
+      "train": {"lo": 5732, "hi": 5735, "sealed_unread": true, "closed": true},
+      "validation": {"lo": 5736, "hi": 5739, "sealed_unread": true, "closed": true},
+      "holdout": {"lo": 5740, "hi": 5743, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_SOURCE_GATE",
+      "note": "The first preregistered source matched its canonical hash but failed raw-text compilation at line 696. The card stopped before any seed or action was read. All blocks remain unread and are closed."
+    },
     "pipe7_step1_wheat_netting": {
       "card": "CARD-PIPE7-STEP1-WHEAT-NETTING",
       "branch": "exp/win/pipe7-step1-wheat-netting",
