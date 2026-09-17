@@ -83,10 +83,11 @@ hard failures 0、`mirror_errors=0`，但 `mirror_positive_seed_clusters=0`、�
 ## 当前研究卡状态（2026-09-17，V46 module attribution）
 
 `CARD-V46-MODULE-ATTRIBUTION` 已决定为 `DECIDED_ACCEPT_DIAGNOSTIC_RACE_FAMILY_SIGNAL`，class 为 `DIAGNOSTIC`、
-`submission_capable=false`。Portfolio 判断：最大瓶颈是 V46 的证据分裂——本地 direct H2H
-对 Pipe7 为 `16W/0D/0L`，但 2026-09-17T01:12:16Z 的公开观察显示 V46 `1675.5`、
-Pipe7 `2690.1`。这不是机制证明，却足以说明整包 H2H 不能作为下一张自研 production card
-的机制授权。可复用资产是冻结 V46 source `735c3703...acedb6`、Pipe7 repaired 控制、
+`submission_capable=false`。Portfolio 判断：最大瓶颈是 V46 的证据边界——本地 direct H2H
+对 Pipe7 为 `16W/0D/0L`，但 2026-09-17T01:12:16Z 的公开观察仍是未收敛动态窗口，
+不能据当时 V46 `1675.5`、Pipe7 `2690.1` 提前判断 V46 线上弱于 Pipe7。
+这也不能把整包 H2H 直接升级为下一张自研 production card 的机制授权；后续仍需单变量、
+可复现、直接过当前发布硬门的自研候选。可复用资产是冻结 V46 source `735c3703...acedb6`、Pipe7 repaired 控制、
 V46/Pipe7 public completion 观察和现有 file-agent paired 工具。
 
 本卡只做模块归因，不上传、不改 production。冻结 V46 后构造四个同源 variant：`v46_full`、
@@ -147,9 +148,15 @@ tracked source 和 canonical SHA 一致；对应契约测试 `7 passed`。
 上传：`56289850`，上传时间 **2026-09-17T00:23:26.957000+00:00**。Kaggle CLI
 `submissions --csv` 于 **2026-09-17T01:12:16.1088270Z** 显示 latest-two 为
 `{56289850, 56280528}`、今日剩余 4 次提交，V46 已 `COMPLETE` 且 publicScore `1675.5`；
-同拍 Pipe7 `56280528` 为 `2690.1`。这是动态公开榜观察，不是机制证明；但它足以阻止把
-V46-vs-Pipe7 本地 H2H 解读成“V46 是当前更强控制”。后续自研候选仍必须直接过 Pipe7，
-若涉及 V46 机制还应显式说明 V46 整包低分 caveat。
+同拍 Pipe7 `56280528` 为 `2690.1`。这是未收敛动态公开榜观察，不是机制证明，
+也不是 V46 线上强弱结论；不得用它提前判定 V46 弱于 Pipe7，或停止 V46 观察。
+同时，V46-vs-Pipe7 本地 H2H 也不能替代当前发布硬门或证明单个 V46 机制的因果价值。
+后续自研候选仍必须直接过当前有效 promotion control，并按新的预注册重新验证。
+复查：Kaggle CLI 于 **2026-09-17T02:29:45.328586+00:00** 显示 V46 `56289850`
+publicScore 已变为 `2687.9`、Pipe7 `56280528` 为 `2696.7`，latest-two 不变、今日剩余 4。
+这直接说明 01:12Z 的 V46 低分不能作为收敛、失败或停止观察依据；02:29Z 仍只是动态公开观察，
+不能替代最终收敛判断或发布门禁。证据见
+`replay_catalog/references/submissions-2026-09-17T0229Z.json`。
 
 ## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 bounded carry）
 

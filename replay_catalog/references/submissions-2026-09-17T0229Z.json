@@ -1,0 +1,50 @@
+{
+  "captured_at": "2026-09-17T02:29:45.328586+00:00",
+  "source": "tools.kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv') and run_kaggle('competitions','submission-limits','kaggriculture','--json')",
+  "kind": "submission_status_observation",
+  "competition": "kaggriculture",
+  "limits": {
+    "numToday": 1,
+    "numTotal": 55,
+    "numAllowedNow": 4
+  },
+  "latest_two": [
+    {
+      "submission_id": "56289850",
+      "fileName": "sub-v46-isolated.tar.gz",
+      "uploaded_at": "2026-09-17 00:23:26.957000",
+      "description": "CARD-OSS-V46-ISOLATED Ahmed V46; vs Pipe7 16W0D0L seeds 6068-6083; canonical 4ea7b773",
+      "status": "COMPLETE",
+      "publicScore": 2687.9
+    },
+    {
+      "submission_id": "56280528",
+      "fileName": "sub-pipe7-repaired-isolated.tar.gz",
+      "uploaded_at": "2026-09-16 14:13:57.300000",
+      "description": "CARD-OSS-PIPE7-REPAIRED-ISOLATED repaired pipe7; vs V45 15W1D0L seeds 5554-5569; canonical 37fed1c1",
+      "status": "COMPLETE",
+      "publicScore": 2696.7
+    }
+  ],
+  "nearby_reference_submissions": [
+    {
+      "submission_id": "56277621",
+      "description": "CARD-H5-SALE-RACE-RELEASE-CONFIRMATION self h5; confirm 13W/10D/1L; canonical 8873d224",
+      "status": "COMPLETE",
+      "publicScore": 2398.4
+    },
+    {
+      "submission_id": "56266203",
+      "description": "CARD-OSS-V45-REPRODUCTION isolated Ahmed V45; source 2536d41e; vs V44 16W/0D/0L seed clusters; canonical c6cd3dd6",
+      "status": "COMPLETE",
+      "publicScore": 2703.5
+    },
+    {
+      "submission_id": "56258575",
+      "description": "CARD-OSS-V44-REPRODUCTION isolated Ahmed V44; source 797d9bca; vs V43 16W/0D/0L and vs V42 16W/0D/0L seed clusters; canonical b46d83d7",
+      "status": "COMPLETE",
+      "publicScore": 2618.3
+    }
+  ],
+  "interpretation": "V46's publicScore changed from 1675.5 at 2026-09-17T01:12:16.1088270Z to 2687.9 at this capture, confirming that the earlier low score was not convergence evidence. This remains a dynamic public observation, not a final V46-vs-Pipe7 strength conclusion or a substitute for preregistered promotion gates."
+}
