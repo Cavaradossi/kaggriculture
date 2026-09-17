@@ -635,13 +635,13 @@
     "v46_advance_debt_netting": {
       "card": "CARD-V46-ADVANCE-DEBT-NETTING",
       "branch": "exp/win/v46-advance-debt-netting",
-      "instrumentation": {"lo": 6108, "hi": 6111, "status": "PLAN_READY"},
-      "stage_p_train": {"lo": 6112, "hi": 6119, "unread_until_instrumentation_pass": true},
-      "stage_p_validation": {"lo": 6120, "hi": 6127, "sealed_unread": true},
-      "stage_s_holdout": {"lo": 6128, "hi": 6135, "sealed_unread": true},
-      "promotion_h2h": {"lo": 6136, "hi": 6151, "sealed_unread": true},
-      "status": "PLAN_READY",
-      "note": "Fresh V46 parent self-developed one-switch debt-netting candidate. Blocks 6064-6107 are intentionally skipped because they were consumed or contaminated by the rejected commitment-finance and OSS V46/Pipe7 screens."
+      "instrumentation": {"lo": 6108, "hi": 6111, "consumed": true},
+      "stage_p_train": {"lo": 6112, "hi": 6119, "consumed": true},
+      "stage_p_validation": {"lo": 6120, "hi": 6127, "consumed": true},
+      "stage_s_holdout": {"lo": 6128, "hi": 6135, "consumed": true},
+      "promotion_h2h": {"lo": 6136, "hi": 6151, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_STAGE_S_WILSON",
+      "note": "Fresh V46 parent self-developed one-switch debt-netting candidate. Blocks 6064-6107 were intentionally skipped because they were consumed or contaminated by the rejected commitment-finance and OSS V46/Pipe7 screens. Instrumentation and Stage P train/validation passed in order, but Stage S 6128-6135 had Wilson95 lower 0.4471 against V46, below the preregistered >0.5 strict gate; promotion H2H stayed unread and is closed."
     },
     "pipe7_r95_r97_event_attribution": {
       "card": "CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION",

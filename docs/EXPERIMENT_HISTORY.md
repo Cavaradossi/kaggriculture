@@ -1,5 +1,25 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 - V46 advance debt netting rejected at Stage S
+
+- **Card / branch**: `CARD-V46-ADVANCE-DEBT-NETTING` /
+  `exp/win/v46-advance-debt-netting`; `PRODUCTION_CANDIDATE`.
+- **Question**: with V46 frozen, does enabling `_ADV_SUBTRACT_DEBTS` in EXP293 sale
+  advance improve outcomes by netting already-booked sale-reservation debt?
+- **Protocol**: unique change was `_ADV_SUBTRACT_DEBTS=False` to `True` only.
+  Fresh seeds `6108–6151` were reserved, with instrumentation first and later
+  blocks read only after the preceding gate passed.
+- **Result**: instrumentation passed with 24/24 DONE, 4/4 behavior-different seed
+  clusters, and 0 telemetry errors. Stage P train and validation passed
+  non-inferiority against V46. Stage S on seeds `6128–6135` had positive point
+  estimate, but Wilson95 lower bound was `0.4471270094606239`, below the
+  preregistered `>0.5` strict gate.
+- **Decision**: `DECIDED_REJECT_STAGE_S_WILSON`. Promotion seeds `6136–6151`
+  stayed unread and are closed. No package, upload, production change, or
+  promotion conclusion.
+- **Evidence**:
+  `src/agent/experiments/results/v46_advance_debt_netting/decision.json`.
+
 ## 2026-09-17 — Pipe7 R95→R97 event link accepted as diagnostic
 
 - **Card / branch**: `CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION` /

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "card_id": "CARD-V46-ADVANCE-DEBT-NETTING",
+  "status": "DECIDED_REJECT_STAGE_S_WILSON",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "candidate": {
+    "path": "src/agent/experiments/candidates/v46_advance_debt_netting/candidate.py",
+    "source_sha256": "ff24a9440d6a0e29d1a337e82ffd766c450ac5d51b08359a981644804b757086",
+    "unique_change": "_ADV_SUBTRACT_DEBTS false -> true only"
+  },
+  "parent_control": {
+    "artifact_id": "ART-AHMED-V46-ISOLATED",
+    "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+    "submission_id": 56289850
+  },
+  "evidence": {
+    "instrumentation": "src/agent/experiments/results/v46_advance_debt_netting/instrumentation.json",
+    "stage_p_train": "src/agent/experiments/results/v46_advance_debt_netting/stage_p_train.json",
+    "stage_p_validation": "src/agent/experiments/results/v46_advance_debt_netting/stage_p_validation.json",
+    "stage_s_holdout": "src/agent/experiments/results/v46_advance_debt_netting/stage_s_holdout.json"
+  },
+  "summary": {
+    "instrumentation": {
+      "games": 24,
+      "done_done": 24,
+      "hard_failures": 0,
+      "behavior_different_seed_clusters": 4,
+      "same_observation_action_differences": 521,
+      "candidate_adv_errors": 0,
+      "parent_adv_errors": 0
+    },
+    "stage_p_train": {
+      "seeds": "6112-6119",
+      "overall": "6W/0D/2L",
+      "paired_score": 0.75,
+      "opponents": {"tschinkel_router": 0.875, "king_buy30": 0.875, "two_coins": 0.5},
+      "mean_game_margin_delta": 96.0,
+      "cvar10_game_margin_delta": -65.2,
+      "hard_failures": 0
+    },
+    "stage_p_validation": {
+      "seeds": "6120-6127",
+      "overall_paired_score": 0.7291666666666666,
+      "opponents": {"tschinkel_router": 0.875, "king_buy30": 0.75, "two_coins": 0.5625},
+      "mean_game_margin_delta": 91.4375,
+      "cvar10_game_margin_delta": -128.0,
+      "hard_failures": 0
+    },
+    "stage_s_holdout": {
+      "seeds": "6128-6135",
+      "overall": "7W/0D/1L",
+      "paired_score": 0.7916666666666666,
+      "wilson_low": 0.4471270094606239,
+      "wilson_gate": "FAILED",
+      "opponents": {"tschinkel_router": 1.0, "king_buy30": 0.875, "two_coins": 0.5},
+      "mean_game_margin_delta": 133.75,
+      "cvar10_game_margin_delta": -63.0,
+      "hard_failures": 0
+    }
+  },
+  "decision": "Stage S failed the preregistered strict improvement gate because Wilson95 lower bound 0.4471270094606239 is not greater than 0.5. Promotion seeds 6136-6151 remain unread and closed. No package, upload, production change, or promotion conclusion.",
+  "next": "STOP_AND_REPORT; no PLAN_READY. Re-run portfolio synthesis from current evidence before selecting another card."
+}

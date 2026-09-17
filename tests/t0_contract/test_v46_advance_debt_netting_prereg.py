@@ -16,7 +16,7 @@ def card():
 def test_card_is_single_self_developed_candidate():
     data = card()
     assert data["class"] == "PRODUCTION_CANDIDATE"
-    assert data["status"] == "PLAN_READY"
+    assert data["status"] == "DECIDED_REJECT_STAGE_S_WILSON"
     assert data["submission_capable"] is True
     assert "_ADV_SUBTRACT_DEBTS" in data["unique_behavioral_change"]
     assert "uploaded as ART-AHMED-V46-ISOLATED" in data["hypothesis"]["observation"]

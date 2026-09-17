@@ -2,7 +2,7 @@
 
 ## 当前研究卡状态（2026-09-17，V46 advance debt netting）
 
-`CARD-V46-ADVANCE-DEBT-NETTING` 登记为 `PLAN_READY`，class 为
+`CARD-V46-ADVANCE-DEBT-NETTING` 已决定为 `DECIDED_REJECT_STAGE_S_WILSON`，class 为
 `PRODUCTION_CANDIDATE`、`submission_capable=true`。Portfolio 判断：最大瓶颈已从
 Pipe7 局部补丁转为 V46 在 latest-two 中形成的新强控制；可复用资产是冻结 V46
 source hash `735c3703...acedb6`、V46 vs Pipe7 包级直接筛查、Pipe7 repaired 控制和现有
@@ -20,11 +20,18 @@ seeds `6108–6111`，只看 action/telemetry 不读 reward；Stage P train `611
 `6120–6127` 要求相对 V46 非劣；Stage S `6128–6135` 要求严格增益；promotion `6136–6151`
 必须分别直接过 V46 与 Pipe7，且若上传时 latest-two 有更强或行为不同可恢复包，再预注册新门。
 
-停止条件：candidate diff 不是唯一开关、instrumentation 无行为差异、telemetry error 增加、
-Stage P 非劣失败、Stage S 或任一 promotion 严格门失败、release/latest-two/recoverability
-不成立。完整合同见 `src/agent/experiments/prereg/v46_advance_debt_netting.json`；候选源码见
-`src/agent/experiments/candidates/v46_advance_debt_netting/`；执行工具见
-`tools/v46_advance_debt_netting.py`。
+结果：Instrumentation `6108–6111` 为 24/24 DONE、0 hard failure、4/4 seed clusters 行为有差异、
+521 个同观察动作差异且 telemetry error 没增加。Stage P train `6112–6119` 对 V46 overall
+6W/0D/2L、paired 0.75，三个考官 0.875/0.875/0.5，mean delta +96.0，CVaR10 -65.2；
+validation `6120–6127` overall paired 0.729，三个考官 0.75/0.875/0.5625，mean delta
++91.4，CVaR10 -128.0。Stage S `6128–6135` 点估计为 7W/0D/1L、paired 0.792、mean delta
++133.8、CVaR10 -63.0、0 hard failure，但 Wilson95 lower bound 只有 0.4471，低于预注册
+`>0.5` 严格门，且 two_coins 分层只有 0.5。因此停止；promotion seeds `6136–6151` 未读并关闭，
+不打包、不上传、不以 train/validation 或正向点估计追认。完整证据见
+`src/agent/experiments/results/v46_advance_debt_netting/decision.json`。
+
+当前 `STOP_AND_REPORT`，没有 `PLAN_READY`。下一卡必须重新 portfolio synthesis；不得把本卡改成
+补样本、调 Wilson、只删 two_coins 或继续 debt-netting 邻域搜索。
 
 ## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 bounded carry）
 
