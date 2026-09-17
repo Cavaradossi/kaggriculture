@@ -23,23 +23,23 @@
       "evidence": "src/agent/experiments/results/oss_20260917_pipe7_screen/decision.json",
       "note": "Isolated source-bytes reproduction of Ahmed V46. Fresh direct H2H vs Pipe7 repaired on seeds 6068-6083 was 16W/0D/0L clusters, 32W/0D/0L games, Wilson lower 0.806, 0 crash. Uploaded as challenger 56289850. Package-level result does not prove any individual V46 mechanism causal value.",
       "latest_public_observation": {
-        "captured_at": "2026-09-17T03:49:24.942936+00:00",
+        "captured_at": "2026-09-17T03:55:07.777362+00:00",
         "source": "tools.kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv')",
         "kind": "submission_status_observation",
         "submission_id": "56289850",
         "status": "COMPLETE",
-        "public_score": 2748.7,
+        "public_score": 2750.3,
         "latest_two": true
       },
       "latest_replay_catalog": {
         "path": "replay_catalog/submissions/56289850.json",
-        "audit": "REPLAY CATALOG OK: 58 episodes",
+        "audit": "REPLAY CATALOG OK: 60 episodes",
         "episode_listing_scope": "latest_api_window",
-        "public_episodes": 57,
+        "public_episodes": 59,
         "validation_self_play_episodes": 1,
-        "public_wdl": "46W/1D/10L",
+        "public_wdl": "47W/1D/11L",
         "worst_public_margin": -710.0,
-        "interpretation": "WAIT_FOR_CONVERGENCE_NOT_FAILURE; newly synced public episodes were one small loss (-53) and one win (+449). The new loss remains in the prior small-margin family and does not by itself create a repeated deployable mechanism."
+        "interpretation": "WAIT_FOR_CONVERGENCE_NOT_FAILURE; newly synced public episodes were one tiny loss (-11) and one win (+429). Consecutive tiny losses reinforce the open small-margin observation but still do not establish a repeated deployable mechanism."
       }
     },
     {
