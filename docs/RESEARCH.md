@@ -41,6 +41,18 @@ V46 `109935614=-1023`、`109938194=+1031`、`109938804=-240`；两场新增 loss
 Pipe7 同窗新增 `109937024=-535`、`109940268=-504`。本次复核不满足开新 V46
 loss-attribution 卡或上传条件，状态保持 `STOP_AND_REPORT_NO_PLAN_READY`。
 
+Top-live 刷新：`replay_catalog/references/top-live-refresh-2026-09-17T0600Z.json`
+（captured_at **2026-09-17T05:59:40.672116+00:00**）同步 top 5、每队最近 1 条
+public replay，catalog audit 通过：`REPLAY CATALOG OK: 160 episodes`。阶段侧写见
+`replay_catalog/references/top-live-phase-profile-2026-09-17T0600Z.json`，派生 synthesis
+见 `src/agent/experiments/results/top_live_20260917_refresh_synthesis/summary.json`。
+相对 05:17 小样本，稳定信号仍是 top-live seat 全部在 median day 6 达到
+`CREW_8`/`LAND_2`/`HERD_10`，并在 day 8-9 左右达到 `LAND_3`/`CREW_10`/`CROPS_40`；
+06:00 样本中 `CROPS_20` 与部分 `CROPS_60` 更早，但这仍是描述性小样本。结论：
+该线索是早扩张 trajectory bundle，不是单一 continuation-preserving 变量；下一步若要推进，
+必须先隔离一个具体 trigger/action/reconnect 合同（资金、库存、位置、雇工、任务、后续市场订单），
+否则不登记 `PLAN_READY`，不上传。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 opening microstructure）
 
 `CARD-PIPE7-OPENING-MICROSTRUCTURE` 已决定为
