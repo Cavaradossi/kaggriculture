@@ -1,5 +1,25 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 - V46 public loss attribution rejected as production entry
+
+- **Card / branch**: `CARD-V46-PUBLIC-LOSS-ATTRIBUTION` /
+  `exp/win/v46-public-loss-attribution`; `DIAGNOSTIC`, not submission capable.
+- **Question**: whether the five audited small-margin public losses for V46
+  contain a repeated, local, self-developable mechanism family that should seed a
+  future production candidate.
+- **Protocol**: audited V46 catalog `replay_catalog/submissions/56289850.json`
+  plus raw public loss episodes `109879815`, `109881854`, `109885085`,
+  `109886164`, and `109887244`. No fresh seeds, production changes, package
+  build, upload, or convergence claim.
+- **Result**: all five losses were tiny margins (`-166/-57/-112/-710/-83`).
+  Repeated sell/buy quantity deltas exist, but final market orders match within
+  each episode, there is no pre-final shed/inventory leftover delta, and the
+  visible-price cash signs are mixed rather than a local repair.
+- **Decision**: `DECIDED_REJECT_NO_LOCAL_REPEATED_FAMILY`. Do not open a
+  production card from these five losses; the result is replay correlation, not
+  counterfactual value. No production, package, upload, or latest-two change.
+- **Evidence**: `src/agent/experiments/results/v46_public_loss_attribution/`.
+
 ## 2026-09-17 - Tape fork trigger census accepted without Stage 1 entry
 
 - **Card / branch**: `CARD-TAPE-FORK-TRIGGER-CENSUS` /

@@ -2,7 +2,8 @@
 
 ## 当前研究卡状态（2026-09-17，V46 public loss attribution）
 
-`CARD-V46-PUBLIC-LOSS-ATTRIBUTION` 为 `PLAN_READY`，class 为 `DIAGNOSTIC`、
+`CARD-V46-PUBLIC-LOSS-ATTRIBUTION` 已决定为
+`DECIDED_REJECT_NO_LOCAL_REPEATED_FAMILY`，class 为 `DIAGNOSTIC`、
 `submission_capable=false`。正式 portfolio synthesis：最大瓶颈已从“V46 是否低分失败”
 转为“V46/Pipe7 级别近镜像小分差能否被自研单变量拿回”。可复用资产是审计通过的
 `replay_catalog/submissions/56289850.json`、V46 五场公开小负局 raw、V46/Pipe7 包身份、
@@ -18,6 +19,14 @@ public loss episodes `109879815/109881854/109885085/109886164/109887244`。可�
 PRODUCTION_CANDIDATE 问题；若只得到 one-off replay 相关或非局部整包差异，则
 `STOP_AND_REPORT` 且不留 `PLAN_READY`。完整合同见
 `src/agent/experiments/prereg/v46_public_loss_attribution.json`。
+
+结果：catalog audit 通过；工具见 `tools/v46_public_loss_attribution.py`，summary 见
+`src/agent/experiments/results/v46_public_loss_attribution/summary.json`。五场 public loss
+均为小分差（`-166/-57/-112/-710/-83`），但没有满足 gate 的局部重复机制家族：
+每场本方与对手的 final market order list 相同，终局前 shed/inventory 无 leftover delta；
+MILK/STRAWBERRY/WHEAT/WOOL 的 sell/buy 数量差异虽有重复，但方向和按可见价格估算的现金含义
+混杂，且多场出现“我方估算卖得更多但仍输”的情形。结论是这些差异只支持 replay 相关诊断，
+不支持反事实价值或未来 production candidate。当前 `STOP_AND_REPORT`，没有新的 `PLAN_READY`。
 
 ## 当前研究卡状态（2026-09-17，Tape fork trigger census）
 

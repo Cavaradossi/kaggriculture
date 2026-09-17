@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-V46-PUBLIC-LOSS-ATTRIBUTION",
   "class": "DIAGNOSTIC",
-  "status": "PLAN_READY",
+  "status": "DECIDED_REJECT_NO_LOCAL_REPEATED_FAMILY",
   "submission_capable": false,
   "distance_to_upload": "none; this card may only nominate one future PRODUCTION_CANDIDATE and cannot authorize upload",
   "problem_ids": ["MARKET-01", "SCHED-01", "VALUE-01", "EVAL-01"],
@@ -67,5 +67,12 @@
     "src/agent/experiments/results/v46_public_loss_attribution/decision.json",
     "docs/RESEARCH.md",
     "docs/EXPERIMENT_HISTORY.md"
-  ]
+  ],
+  "decision": {
+    "decided_at": "2026-09-17T03:08:00+00:00",
+    "status": "DECIDED_REJECT_NO_LOCAL_REPEATED_FAMILY",
+    "evidence": "src/agent/experiments/results/v46_public_loss_attribution/decision.json",
+    "summary": "The five audited public V46 losses are all tiny margins, but the replay attribution found no eligible local repeated family. Final market orders match the opponent within each loss, no pre-final shed/inventory leftovers explain the margins, and repeated quantity deltas are correlations with mixed cash implications rather than counterfactual value.",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
 }

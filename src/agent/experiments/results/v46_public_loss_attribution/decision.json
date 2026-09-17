@@ -1,0 +1,26 @@
+{
+  "card_id": "CARD-V46-PUBLIC-LOSS-ATTRIBUTION",
+  "status": "DECIDED_REJECT_NO_LOCAL_REPEATED_FAMILY",
+  "decided_at": "2026-09-17T03:08:00+00:00",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "evidence": {
+    "catalog": "replay_catalog/submissions/56289850.json",
+    "catalog_audit": "REPLAY CATALOG OK: 38 episodes",
+    "summary": "src/agent/experiments/results/v46_public_loss_attribution/summary.json",
+    "included_public_losses": [109879815, 109881854, 109885085, 109886164, 109887244]
+  },
+  "result": {
+    "loss_margins": [-166.0, -57.0, -112.0, -710.0, -83.0],
+    "candidate_family_count": 8,
+    "eligible_family_count": 0,
+    "shared_observations": [
+      "All five losses have tiny final margins and no pre-final shed or inventory leftover delta.",
+      "Within each episode, our final market order list matches the opponent final market order list.",
+      "Repeated quantity deltas exist for MILK, STRAWBERRY, WHEAT, and WOOL, but directions and visible-price cash implications do not isolate a local repair. In several losses our estimated sell cash is higher while final reward is lower.",
+      "The loss often materializes between steps 648 and 712, but this diagnostic does not identify a single local action family with consistent sign and sufficient causal support."
+    ]
+  },
+  "decision": "Reject as a production entry. The preregistered attribution gate required a repeated local family in at least two losses, same directional sign, plausible cash scale, and enough locality to implement without replacing the parent package. The observed recurrences are replay correlations, not counterfactual value or a safe single-variable candidate.",
+  "next": "STOP_AND_REPORT_NO_PLAN_READY. Continue V46 public observation separately; do not open a production card from these five losses without stronger causal evidence."
+}

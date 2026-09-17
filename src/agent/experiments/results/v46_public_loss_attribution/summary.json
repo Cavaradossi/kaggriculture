@@ -1,0 +1,1329 @@
+{
+  "card_id": "CARD-V46-PUBLIC-LOSS-ATTRIBUTION",
+  "source_catalog": "D:\\project\\Kaggriculture.v46-public-loss-attribution\\replay_catalog\\submissions\\56289850.json",
+  "raw_root": "D:\\project\\Kaggriculture\\replay\\submissions\\56289850\\episodes",
+  "included_episodes": [
+    109879815,
+    109881854,
+    109885085,
+    109886164,
+    109887244
+  ],
+  "episodes": [
+    {
+      "episode_id": 109879815,
+      "seed": 1872588810,
+      "teams": [
+        "Alperen Söylen",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "opponent_seat": 0,
+      "our_reward": 109786.0,
+      "opponent_reward": 109952.0,
+      "margin": -166.0,
+      "money_trace": {
+        "checkpoints": [
+          {
+            "step": 0,
+            "our_money": 3000.0,
+            "opponent_money": 3000.0,
+            "delta": 0.0
+          },
+          {
+            "step": 144,
+            "our_money": 817.0,
+            "opponent_money": 787.0,
+            "delta": 30.0
+          },
+          {
+            "step": 288,
+            "our_money": 15743.0,
+            "opponent_money": 15630.0,
+            "delta": 113.0
+          },
+          {
+            "step": 432,
+            "our_money": 44028.0,
+            "opponent_money": 43931.0,
+            "delta": 97.0
+          },
+          {
+            "step": 576,
+            "our_money": 79363.0,
+            "opponent_money": 79187.0,
+            "delta": 176.0
+          },
+          {
+            "step": 648,
+            "our_money": 90549.0,
+            "opponent_money": 90838.0,
+            "delta": -289.0
+          },
+          {
+            "step": 672,
+            "our_money": 94170.0,
+            "opponent_money": 94346.0,
+            "delta": -176.0
+          },
+          {
+            "step": 696,
+            "our_money": 100957.0,
+            "opponent_money": 101082.0,
+            "delta": -125.0
+          },
+          {
+            "step": 712,
+            "our_money": 105771.0,
+            "opponent_money": 105937.0,
+            "delta": -166.0
+          },
+          {
+            "step": 718,
+            "our_money": 109049.0,
+            "opponent_money": 109215.0,
+            "delta": -166.0
+          },
+          {
+            "step": 719,
+            "our_money": 109786.0,
+            "opponent_money": 109952.0,
+            "delta": -166.0
+          }
+        ]
+      },
+      "all_game": {
+        "operation_delta_ours_minus_opp": {
+          "BUY_PRODUCT": -2,
+          "PASS": -1,
+          "PLANT": 1,
+          "SELL": -10
+        },
+        "sell_qty_delta_ours_minus_opp": {
+          "CARROT": -7,
+          "MILK": -2,
+          "WHEAT": -6,
+          "WOOL": -7
+        },
+        "sell_cash_delta_ours_minus_opp_at_visible_price": {
+          "CARROT": -414.0,
+          "EGG": -6.0,
+          "MILK": -276.0,
+          "STRAWBERRY": -571.0,
+          "WHEAT": -184.0,
+          "WOOL": -37.0
+        },
+        "buy_product_qty_delta_ours_minus_opp": {
+          "WHEAT": 4
+        },
+        "buy_product_cash_delta_ours_minus_opp_at_visible_price": {
+          "WHEAT": 191.0
+        },
+        "our_market_first": {
+          "BUY_PRODUCT:FERTILIZER": 151,
+          "BUY_PRODUCT:WHEAT": 1,
+          "SELL:CARROT": 671,
+          "SELL:EGG": 361,
+          "SELL:FERTILIZER": 31,
+          "SELL:MELON": 250,
+          "SELL:MILK": 197,
+          "SELL:STRAWBERRY": 383,
+          "SELL:TOMATO": 713,
+          "SELL:WHEAT": 1,
+          "SELL:WOOL": 150
+        },
+        "opponent_market_first": {
+          "BUY_PRODUCT:FERTILIZER": 151,
+          "BUY_PRODUCT:WHEAT": 1,
+          "SELL:CARROT": 671,
+          "SELL:EGG": 361,
+          "SELL:FERTILIZER": 31,
+          "SELL:MELON": 250,
+          "SELL:MILK": 197,
+          "SELL:STRAWBERRY": 383,
+          "SELL:TOMATO": 713,
+          "SELL:WHEAT": 1,
+          "SELL:WOOL": 150
+        },
+        "our_market_last": {
+          "BUY_PRODUCT:FERTILIZER": 698,
+          "BUY_PRODUCT:WHEAT": 344,
+          "SELL:CARROT": 719,
+          "SELL:EGG": 718,
+          "SELL:FERTILIZER": 718,
+          "SELL:MELON": 718,
+          "SELL:MILK": 718,
+          "SELL:STRAWBERRY": 718,
+          "SELL:TOMATO": 718,
+          "SELL:WHEAT": 719,
+          "SELL:WOOL": 719
+        },
+        "opponent_market_last": {
+          "BUY_PRODUCT:FERTILIZER": 698,
+          "BUY_PRODUCT:WHEAT": 344,
+          "SELL:CARROT": 719,
+          "SELL:EGG": 718,
+          "SELL:FERTILIZER": 718,
+          "SELL:MELON": 718,
+          "SELL:MILK": 718,
+          "SELL:STRAWBERRY": 718,
+          "SELL:TOMATO": 718,
+          "SELL:WHEAT": 719,
+          "SELL:WOOL": 719
+        }
+      },
+      "late_from_648": {
+        "operation_delta_ours_minus_opp": {
+          "SELL": -5
+        },
+        "sell_qty_delta_ours_minus_opp": {
+          "CARROT": -7,
+          "STRAWBERRY": 10
+        },
+        "sell_cash_delta_ours_minus_opp_at_visible_price": {
+          "CARROT": -414.0,
+          "MILK": -95.0,
+          "STRAWBERRY": 720.0,
+          "WOOL": -12.0
+        },
+        "buy_product_qty_delta_ours_minus_opp": {},
+        "buy_product_cash_delta_ours_minus_opp_at_visible_price": {}
+      },
+      "pre_final": {
+        "shed_delta_ours_minus_opp": {},
+        "inventory_delta_ours_minus_opp": {},
+        "our_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109881854,
+      "seed": 909533414,
+      "teams": [
+        "automatylicza",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "opponent_seat": 0,
+      "our_reward": 82635.0,
+      "opponent_reward": 82692.0,
+      "margin": -57.0,
+      "money_trace": {
+        "checkpoints": [
+          {
+            "step": 0,
+            "our_money": 3000.0,
+            "opponent_money": 3000.0,
+            "delta": 0.0
+          },
+          {
+            "step": 144,
+            "our_money": 824.0,
+            "opponent_money": 780.0,
+            "delta": 44.0
+          },
+          {
+            "step": 288,
+            "our_money": 13514.0,
+            "opponent_money": 13360.0,
+            "delta": 154.0
+          },
+          {
+            "step": 432,
+            "our_money": 33184.0,
+            "opponent_money": 33027.0,
+            "delta": 157.0
+          },
+          {
+            "step": 576,
+            "our_money": 60128.0,
+            "opponent_money": 59973.0,
+            "delta": 155.0
+          },
+          {
+            "step": 648,
+            "our_money": 68460.0,
+            "opponent_money": 67832.0,
+            "delta": 628.0
+          },
+          {
+            "step": 672,
+            "our_money": 70860.0,
+            "opponent_money": 70279.0,
+            "delta": 581.0
+          },
+          {
+            "step": 696,
+            "our_money": 75686.0,
+            "opponent_money": 75747.0,
+            "delta": -61.0
+          },
+          {
+            "step": 712,
+            "our_money": 79465.0,
+            "opponent_money": 79837.0,
+            "delta": -372.0
+          },
+          {
+            "step": 718,
+            "our_money": 81943.0,
+            "opponent_money": 82000.0,
+            "delta": -57.0
+          },
+          {
+            "step": 719,
+            "our_money": 82635.0,
+            "opponent_money": 82692.0,
+            "delta": -57.0
+          }
+        ]
+      },
+      "all_game": {
+        "operation_delta_ours_minus_opp": {
+          "BUY_PRODUCT": -2,
+          "PASS": -1,
+          "PLANT": 1,
+          "SELL": 4
+        },
+        "sell_qty_delta_ours_minus_opp": {
+          "CARROT": -1,
+          "MILK": 4,
+          "STRAWBERRY": 2,
+          "WHEAT": -62
+        },
+        "sell_cash_delta_ours_minus_opp_at_visible_price": {
+          "CARROT": -47.0,
+          "MILK": 50.0,
+          "STRAWBERRY": 211.0,
+          "WHEAT": -1784.0,
+          "WOOL": 372.0
+        },
+        "buy_product_qty_delta_ours_minus_opp": {
+          "WHEAT": -41
+        },
+        "buy_product_cash_delta_ours_minus_opp_at_visible_price": {
+          "WHEAT": -1027.0
+        },
+        "our_market_first": {
+          "BUY_PRODUCT:FERTILIZER": 151,
+          "BUY_PRODUCT:WHEAT": 1,
+          "SELL:CARROT": 671,
+          "SELL:EGG": 265,
+          "SELL:FERTILIZER": 31,
+          "SELL:MELON": 250,
+          "SELL:MILK": 197,
+          "SELL:STRAWBERRY": 383,
+          "SELL:TOMATO": 713,
+          "SELL:WHEAT": 1,
+          "SELL:WOOL": 150
+        },
+        "opponent_market_first": {
+          "BUY_PRODUCT:FERTILIZER": 151,
+          "BUY_PRODUCT:WHEAT": 1,
+          "SELL:CARROT": 671,
+          "SELL:EGG": 265,
+          "SELL:FERTILIZER": 31,
+          "SELL:MELON": 250,
+          "SELL:MILK": 197,
+          "SELL:STRAWBERRY": 383,
+          "SELL:TOMATO": 713,
+          "SELL:WHEAT": 1,
+          "SELL:WOOL": 150
+        },
+        "our_market_last": {
+          "BUY_PRODUCT:FERTILIZER": 698,
+          "BUY_PRODUCT:WHEAT": 488,
+          "SELL:CARROT": 719,
+          "SELL:EGG": 719,
+          "SELL:FERTILIZER": 719,
+          "SELL:MELON": 718,
+          "SELL:MILK": 718,
+          "SELL:STRAWBERRY": 718,
+          "SELL:TOMATO": 718,
+          "SELL:WHEAT": 719,
+          "SELL:WOOL": 719
+        },
+        "opponent_market_last": {
+          "BUY_PRODUCT:FERTILIZER": 698,
+          "BUY_PRODUCT:WHEAT": 488,
+          "SELL:CARROT": 719,
+          "SELL:EGG": 719,
+          "SELL:FERTILIZER": 719,
+          "SELL:MELON": 718,
+          "SELL:MILK": 718,
+          "SELL:STRAWBERRY": 718,
+          "SELL:TOMATO": 718,
+          "SELL:WHEAT": 719,
+          "SELL:WOOL": 719
+        }
+      },
+      "late_from_648": {
+        "operation_delta_ours_minus_opp": {
+          "SELL": -1
+        },
+        "sell_qty_delta_ours_minus_opp": {
+          "CARROT": -1,
+          "STRAWBERRY": -15,
+          "WHEAT": -11,
+          "WOOL": -2
+        },
+        "sell_cash_delta_ours_minus_opp_at_visible_price": {
+          "CARROT": -47.0,
+          "MILK": -50.0,
+          "STRAWBERRY": -1176.0,
+          "WHEAT": -385.0,
+          "WOOL": -2.0
+        },
+        "buy_product_qty_delta_ours_minus_opp": {},
+        "buy_product_cash_delta_ours_minus_opp_at_visible_price": {}
+      },
+      "pre_final": {
+        "shed_delta_ours_minus_opp": {},
+        "inventory_delta_ours_minus_opp": {},
+        "our_final_market": [
+          [
+            "SELL",
+            "CARROT",
+            4
+          ],
+          [
+            "SELL",
+            "EGG",
+            8
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "CARROT",
+            4
+          ],
+          [
+            "SELL",
+            "EGG",
+            8
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109885085,
+      "seed": 1078623597,
+      "teams": [
+        "OnlyFarms",
+        "Peng Wang"
+      ],
+      "our_seat": 0,
+      "opponent_seat": 1,
+      "our_reward": 160053.0,
+      "opponent_reward": 160165.0,
+      "margin": -112.0,
+      "money_trace": {
+        "checkpoints": [
+          {
+            "step": 0,
+            "our_money": 3000.0,
+            "opponent_money": 3000.0,
+            "delta": 0.0
+          },
+          {
+            "step": 144,
+            "our_money": 816.0,
+            "opponent_money": 779.0,
+            "delta": 37.0
+          },
+          {
+            "step": 288,
+            "our_money": 15816.0,
+            "opponent_money": 15773.0,
+            "delta": 43.0
+          },
+          {
+            "step": 432,
+            "our_money": 47901.0,
+            "opponent_money": 47742.0,
+            "delta": 159.0
+          },
+          {
+            "step": 576,
+            "our_money": 103479.0,
+            "opponent_money": 103437.0,
+            "delta": 42.0
+          },
+          {
+            "step": 648,
+            "our_money": 130042.0,
+            "opponent_money": 130085.0,
+            "delta": -43.0
+          },
+          {
+            "step": 672,
+            "our_money": 137283.0,
+            "opponent_money": 137410.0,
+            "delta": -127.0
+          },
+          {
+            "step": 696,
+            "our_money": 150018.0,
+            "opponent_money": 150127.0,
+            "delta": -109.0
+          },
+          {
+            "step": 712,
+            "our_money": 153137.0,
+            "opponent_money": 153249.0,
+            "delta": -112.0
+          },
+          {
+            "step": 718,
+            "our_money": 159926.0,
+            "opponent_money": 160038.0,
+            "delta": -112.0
+          },
+          {
+            "step": 719,
+            "our_money": 160053.0,
+            "opponent_money": 160165.0,
+            "delta": -112.0
+          }
+        ]
+      },
+      "all_game": {
+        "operation_delta_ours_minus_opp": {
+          "FEED": 2,
+          "PASS": -2,
+          "SELL": 11
+        },
+        "sell_qty_delta_ours_minus_opp": {
+          "EGG": 5,
+          "MILK": 18,
+          "STRAWBERRY": 37,
+          "WHEAT": 1,
+          "WOOL": 2
+        },
+        "sell_cash_delta_ours_minus_opp_at_visible_price": {
+          "CARROT": -4.0,
+          "EGG": 247.0,
+          "MILK": 5052.0,
+          "STRAWBERRY": 9113.0,
+          "WHEAT": -32.0,
+          "WOOL": 374.0
+        },
+        "buy_product_qty_delta_ours_minus_opp": {
+          "WHEAT": 12
+        },
+        "buy_product_cash_delta_ours_minus_opp_at_visible_price": {
+          "WHEAT": 411.0
+        },
+        "our_market_first": {
+          "BUY_PRODUCT:FERTILIZER": 151,
+          "BUY_PRODUCT:WHEAT": 1,
+          "SELL:CARROT": 671,
+          "SELL:EGG": 361,
+          "SELL:FERTILIZER": 31,
+          "SELL:MELON": 250,
+          "SELL:MILK": 197,
+          "SELL:STRAWBERRY": 383,
+          "SELL:TOMATO": 713,
+          "SELL:WHEAT": 1,
+          "SELL:WOOL": 150
+        },
+        "opponent_market_first": {
+          "BUY_PRODUCT:FERTILIZER": 151,
+          "BUY_PRODUCT:WHEAT": 1,
+          "SELL:CARROT": 671,
+          "SELL:EGG": 361,
+          "SELL:FERTILIZER": 31,
+          "SELL:MELON": 250,
+          "SELL:MILK": 197,
+          "SELL:STRAWBERRY": 383,
+          "SELL:TOMATO": 713,
+          "SELL:WHEAT": 1,
+          "SELL:WOOL": 150
+        },
+        "our_market_last": {
+          "BUY_PRODUCT:FERTILIZER": 698,
+          "BUY_PRODUCT:WHEAT": 344,
+          "SELL:CARROT": 719,
+          "SELL:EGG": 718,
+          "SELL:FERTILIZER": 718,
+          "SELL:MELON": 718,
+          "SELL:MILK": 718,
+          "SELL:STRAWBERRY": 718,
+          "SELL:TOMATO": 718,
+          "SELL:WHEAT": 719,
+          "SELL:WOOL": 719
+        },
+        "opponent_market_last": {
+          "BUY_PRODUCT:FERTILIZER": 698,
+          "BUY_PRODUCT:WHEAT": 344,
+          "SELL:CARROT": 719,
+          "SELL:EGG": 718,
+          "SELL:FERTILIZER": 718,
+          "SELL:MELON": 718,
+          "SELL:MILK": 718,
+          "SELL:STRAWBERRY": 718,
+          "SELL:TOMATO": 718,
+          "SELL:WHEAT": 719,
+          "SELL:WOOL": 719
+        }
+      },
+      "late_from_648": {
+        "operation_delta_ours_minus_opp": {
+          "FEED": 1,
+          "PASS": -1,
+          "SELL": 4
+        },
+        "sell_qty_delta_ours_minus_opp": {
+          "MILK": 12,
+          "STRAWBERRY": 51,
+          "WHEAT": -2
+        },
+        "sell_cash_delta_ours_minus_opp_at_visible_price": {
+          "CARROT": -4.0,
+          "MILK": 3582.0,
+          "STRAWBERRY": 12496.0,
+          "WHEAT": -76.0
+        },
+        "buy_product_qty_delta_ours_minus_opp": {},
+        "buy_product_cash_delta_ours_minus_opp_at_visible_price": {}
+      },
+      "pre_final": {
+        "shed_delta_ours_minus_opp": {},
+        "inventory_delta_ours_minus_opp": {},
+        "our_final_market": [
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109886164,
+      "seed": 992751844,
+      "teams": [
+        "OnlyFarms",
+        "我小栗帽要娶藤正进行曲！！！💍"
+      ],
+      "our_seat": 0,
+      "opponent_seat": 1,
+      "our_reward": 106661.0,
+      "opponent_reward": 107371.0,
+      "margin": -710.0,
+      "money_trace": {
+        "checkpoints": [
+          {
+            "step": 0,
+            "our_money": 3000.0,
+            "opponent_money": 3000.0,
+            "delta": 0.0
+          },
+          {
+            "step": 144,
+            "our_money": 814.0,
+            "opponent_money": 783.0,
+            "delta": 31.0
+          },
+          {
+            "step": 288,
+            "our_money": 14922.0,
+            "opponent_money": 14878.0,
+            "delta": 44.0
+          },
+          {
+            "step": 432,
+            "our_money": 45119.0,
+            "opponent_money": 45065.0,
+            "delta": 54.0
+          },
+          {
+            "step": 576,
+            "our_money": 81245.0,
+            "opponent_money": 81175.0,
+            "delta": 70.0
+          },
+          {
+            "step": 648,
+            "our_money": 88105.0,
+            "opponent_money": 88639.0,
+            "delta": -534.0
+          },
+          {
+            "step": 672,
+            "our_money": 92867.0,
+            "opponent_money": 94180.0,
+            "delta": -1313.0
+          },
+          {
+            "step": 696,
+            "our_money": 96767.0,
+            "opponent_money": 98000.0,
+            "delta": -1233.0
+          },
+          {
+            "step": 712,
+            "our_money": 102065.0,
+            "opponent_money": 102442.0,
+            "delta": -377.0
+          },
+          {
+            "step": 718,
+            "our_money": 105212.0,
+            "opponent_money": 105922.0,
+            "delta": -710.0
+          },
+          {
+            "step": 719,
+            "our_money": 106661.0,
+            "opponent_money": 107371.0,
+            "delta": -710.0
+          }
+        ]
+      },
+      "all_game": {
+        "operation_delta_ours_minus_opp": {
+          "SELL": 12
+        },
+        "sell_qty_delta_ours_minus_opp": {
+          "MILK": 2,
+          "STRAWBERRY": 19,
+          "WHEAT": 14,
+          "WOOL": 34
+        },
+        "sell_cash_delta_ours_minus_opp_at_visible_price": {
+          "MILK": 450.0,
+          "STRAWBERRY": 135.0,
+          "WHEAT": 356.0,
+          "WOOL": 2682.0
+        },
+        "buy_product_qty_delta_ours_minus_opp": {
+          "WHEAT": 27
+        },
+        "buy_product_cash_delta_ours_minus_opp_at_visible_price": {
+          "WHEAT": 829.0
+        },
+        "our_market_first": {
+          "BUY_PRODUCT:FERTILIZER": 151,
+          "BUY_PRODUCT:WHEAT": 1,
+          "SELL:CARROT": 431,
+          "SELL:EGG": 361,
+          "SELL:FERTILIZER": 31,
+          "SELL:MELON": 250,
+          "SELL:MILK": 197,
+          "SELL:STRAWBERRY": 382,
+          "SELL:TOMATO": 431,
+          "SELL:WHEAT": 1,
+          "SELL:WOOL": 150
+        },
+        "opponent_market_first": {
+          "BUY_PRODUCT:FERTILIZER": 151,
+          "BUY_PRODUCT:WHEAT": 1,
+          "SELL:CARROT": 431,
+          "SELL:EGG": 361,
+          "SELL:FERTILIZER": 31,
+          "SELL:MELON": 250,
+          "SELL:MILK": 197,
+          "SELL:STRAWBERRY": 382,
+          "SELL:TOMATO": 431,
+          "SELL:WHEAT": 1,
+          "SELL:WOOL": 150
+        },
+        "our_market_last": {
+          "BUY_PRODUCT:FERTILIZER": 698,
+          "BUY_PRODUCT:WHEAT": 699,
+          "SELL:CARROT": 719,
+          "SELL:EGG": 718,
+          "SELL:FERTILIZER": 718,
+          "SELL:MELON": 718,
+          "SELL:MILK": 718,
+          "SELL:STRAWBERRY": 718,
+          "SELL:TOMATO": 718,
+          "SELL:WHEAT": 719,
+          "SELL:WOOL": 719
+        },
+        "opponent_market_last": {
+          "BUY_PRODUCT:FERTILIZER": 698,
+          "BUY_PRODUCT:WHEAT": 699,
+          "SELL:CARROT": 719,
+          "SELL:EGG": 718,
+          "SELL:FERTILIZER": 718,
+          "SELL:MELON": 718,
+          "SELL:MILK": 718,
+          "SELL:STRAWBERRY": 718,
+          "SELL:TOMATO": 718,
+          "SELL:WHEAT": 719,
+          "SELL:WOOL": 719
+        }
+      },
+      "late_from_648": {
+        "operation_delta_ours_minus_opp": {
+          "SELL": 5
+        },
+        "sell_qty_delta_ours_minus_opp": {
+          "STRAWBERRY": 17,
+          "WOOL": 4
+        },
+        "sell_cash_delta_ours_minus_opp_at_visible_price": {
+          "MILK": 40.0,
+          "STRAWBERRY": 127.0,
+          "WOOL": 616.0
+        },
+        "buy_product_qty_delta_ours_minus_opp": {},
+        "buy_product_cash_delta_ours_minus_opp_at_visible_price": {}
+      },
+      "pre_final": {
+        "shed_delta_ours_minus_opp": {},
+        "inventory_delta_ours_minus_opp": {},
+        "our_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            12
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            12
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109887244,
+      "seed": 2125903605,
+      "teams": [
+        "qhapaq49",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "opponent_seat": 0,
+      "our_reward": 97530.0,
+      "opponent_reward": 97613.0,
+      "margin": -83.0,
+      "money_trace": {
+        "checkpoints": [
+          {
+            "step": 0,
+            "our_money": 3000.0,
+            "opponent_money": 3000.0,
+            "delta": 0.0
+          },
+          {
+            "step": 144,
+            "our_money": 824.0,
+            "opponent_money": 780.0,
+            "delta": 44.0
+          },
+          {
+            "step": 288,
+            "our_money": 13091.0,
+            "opponent_money": 12940.0,
+            "delta": 151.0
+          },
+          {
+            "step": 432,
+            "our_money": 31211.0,
+            "opponent_money": 30112.0,
+            "delta": 1099.0
+          },
+          {
+            "step": 576,
+            "our_money": 57178.0,
+            "opponent_money": 57156.0,
+            "delta": 22.0
+          },
+          {
+            "step": 648,
+            "our_money": 70526.0,
+            "opponent_money": 70328.0,
+            "delta": 198.0
+          },
+          {
+            "step": 672,
+            "our_money": 77444.0,
+            "opponent_money": 77218.0,
+            "delta": 226.0
+          },
+          {
+            "step": 696,
+            "our_money": 86500.0,
+            "opponent_money": 86758.0,
+            "delta": -258.0
+          },
+          {
+            "step": 712,
+            "our_money": 93038.0,
+            "opponent_money": 93121.0,
+            "delta": -83.0
+          },
+          {
+            "step": 718,
+            "our_money": 96533.0,
+            "opponent_money": 96616.0,
+            "delta": -83.0
+          },
+          {
+            "step": 719,
+            "our_money": 97530.0,
+            "opponent_money": 97613.0,
+            "delta": -83.0
+          }
+        ]
+      },
+      "all_game": {
+        "operation_delta_ours_minus_opp": {
+          "BUY_PRODUCT": -2,
+          "PASS": -1,
+          "PLANT": 1,
+          "SELL": 9
+        },
+        "sell_qty_delta_ours_minus_opp": {
+          "FERTILIZER": -1,
+          "MILK": 10,
+          "STRAWBERRY": -1,
+          "WHEAT": -55,
+          "WOOL": 3
+        },
+        "sell_cash_delta_ours_minus_opp_at_visible_price": {
+          "EGG": 132.0,
+          "FERTILIZER": -19.0,
+          "MILK": 330.0,
+          "STRAWBERRY": 169.0,
+          "WHEAT": -1576.0,
+          "WOOL": 439.0
+        },
+        "buy_product_qty_delta_ours_minus_opp": {
+          "WHEAT": -41
+        },
+        "buy_product_cash_delta_ours_minus_opp_at_visible_price": {
+          "WHEAT": -1024.0
+        },
+        "our_market_first": {
+          "BUY_PRODUCT:FERTILIZER": 151,
+          "BUY_PRODUCT:WHEAT": 1,
+          "SELL:CARROT": 671,
+          "SELL:EGG": 265,
+          "SELL:FERTILIZER": 31,
+          "SELL:MELON": 250,
+          "SELL:MILK": 197,
+          "SELL:STRAWBERRY": 383,
+          "SELL:TOMATO": 639,
+          "SELL:WHEAT": 1,
+          "SELL:WOOL": 150
+        },
+        "opponent_market_first": {
+          "BUY_PRODUCT:FERTILIZER": 151,
+          "BUY_PRODUCT:WHEAT": 1,
+          "SELL:CARROT": 671,
+          "SELL:EGG": 265,
+          "SELL:FERTILIZER": 31,
+          "SELL:MELON": 250,
+          "SELL:MILK": 197,
+          "SELL:STRAWBERRY": 383,
+          "SELL:TOMATO": 639,
+          "SELL:WHEAT": 1,
+          "SELL:WOOL": 150
+        },
+        "our_market_last": {
+          "BUY_PRODUCT:FERTILIZER": 698,
+          "BUY_PRODUCT:WHEAT": 279,
+          "SELL:CARROT": 719,
+          "SELL:EGG": 719,
+          "SELL:FERTILIZER": 718,
+          "SELL:MELON": 718,
+          "SELL:MILK": 718,
+          "SELL:STRAWBERRY": 718,
+          "SELL:TOMATO": 718,
+          "SELL:WHEAT": 719,
+          "SELL:WOOL": 719
+        },
+        "opponent_market_last": {
+          "BUY_PRODUCT:FERTILIZER": 698,
+          "BUY_PRODUCT:WHEAT": 279,
+          "SELL:CARROT": 719,
+          "SELL:EGG": 719,
+          "SELL:FERTILIZER": 718,
+          "SELL:MELON": 718,
+          "SELL:MILK": 718,
+          "SELL:STRAWBERRY": 718,
+          "SELL:TOMATO": 718,
+          "SELL:WHEAT": 719,
+          "SELL:WOOL": 719
+        }
+      },
+      "late_from_648": {
+        "operation_delta_ours_minus_opp": {
+          "SELL": 2
+        },
+        "sell_qty_delta_ours_minus_opp": {
+          "EGG": -4,
+          "MILK": 7,
+          "STRAWBERRY": -6,
+          "WHEAT": 2
+        },
+        "sell_cash_delta_ours_minus_opp_at_visible_price": {
+          "EGG": -172.0,
+          "MILK": 198.0,
+          "STRAWBERRY": -640.0,
+          "WHEAT": 80.0,
+          "WOOL": 42.0
+        },
+        "buy_product_qty_delta_ours_minus_opp": {},
+        "buy_product_cash_delta_ours_minus_opp_at_visible_price": {}
+      },
+      "pre_final": {
+        "shed_delta_ours_minus_opp": {},
+        "inventory_delta_ours_minus_opp": {},
+        "our_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "EGG",
+            8
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "EGG",
+            8
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ]
+      }
+    }
+  ],
+  "candidate_families": [
+    {
+      "family": "all_game_sell_quantity",
+      "product": "MILK",
+      "direction": "ours_more",
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": 4,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 18,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 2,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 10,
+          "margin": -83.0
+        }
+      ],
+      "recurrence": 4,
+      "eligible_for_future_card": false,
+      "reason": "quantity recurrence only; requires manual/next-tool cash timing attribution before production use"
+    },
+    {
+      "family": "all_game_buy_product_quantity",
+      "product": "WHEAT",
+      "direction": "ours_more",
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": 4,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 12,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 27,
+          "margin": -710.0
+        }
+      ],
+      "recurrence": 3,
+      "eligible_for_future_card": false,
+      "reason": "quantity recurrence only; requires manual/next-tool cash timing attribution before production use"
+    },
+    {
+      "family": "all_game_sell_quantity",
+      "product": "STRAWBERRY",
+      "direction": "ours_more",
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": 2,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 37,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 19,
+          "margin": -710.0
+        }
+      ],
+      "recurrence": 3,
+      "eligible_for_future_card": false,
+      "reason": "quantity recurrence only; requires manual/next-tool cash timing attribution before production use"
+    },
+    {
+      "family": "all_game_sell_quantity",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -6,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109881854,
+          "delta": -62,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": -55,
+          "margin": -83.0
+        }
+      ],
+      "recurrence": 3,
+      "eligible_for_future_card": false,
+      "reason": "quantity recurrence only; requires manual/next-tool cash timing attribution before production use"
+    },
+    {
+      "family": "all_game_sell_quantity",
+      "product": "WOOL",
+      "direction": "ours_more",
+      "episodes": [
+        {
+          "episode_id": 109885085,
+          "delta": 2,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 34,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 3,
+          "margin": -83.0
+        }
+      ],
+      "recurrence": 3,
+      "eligible_for_future_card": false,
+      "reason": "quantity recurrence only; requires manual/next-tool cash timing attribution before production use"
+    },
+    {
+      "family": "all_game_buy_product_quantity",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": -41,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": -41,
+          "margin": -83.0
+        }
+      ],
+      "recurrence": 2,
+      "eligible_for_future_card": false,
+      "reason": "quantity recurrence only; requires manual/next-tool cash timing attribution before production use"
+    },
+    {
+      "family": "all_game_sell_quantity",
+      "product": "CARROT",
+      "direction": "ours_less",
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -7,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109881854,
+          "delta": -1,
+          "margin": -57.0
+        }
+      ],
+      "recurrence": 2,
+      "eligible_for_future_card": false,
+      "reason": "quantity recurrence only; requires manual/next-tool cash timing attribution before production use"
+    },
+    {
+      "family": "all_game_sell_quantity",
+      "product": "WHEAT",
+      "direction": "ours_more",
+      "episodes": [
+        {
+          "episode_id": 109885085,
+          "delta": 1,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 14,
+          "margin": -710.0
+        }
+      ],
+      "recurrence": 2,
+      "eligible_for_future_card": false,
+      "reason": "quantity recurrence only; requires manual/next-tool cash timing attribution before production use"
+    }
+  ]
+}
