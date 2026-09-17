@@ -1,0 +1,28 @@
+{
+  "card_id": "CARD-V46-LOSS-REFRESH-ATTRIBUTION",
+  "status": "DECIDED_CONFIRM_PREVIOUS_REJECT",
+  "decided_at": "2026-09-17T03:18:00+00:00",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "evidence": {
+    "catalog": "replay_catalog/submissions/56289850.json",
+    "catalog_audit": "REPLAY CATALOG OK: 45 episodes",
+    "summary": "src/agent/experiments/results/v46_loss_refresh_attribution/summary.json",
+    "old_seen_losses": [109879815, 109881854, 109885085, 109886164, 109887244],
+    "new_refresh_losses": [109888341, 109889419, 109890106]
+  },
+  "result": {
+    "new_loss_margins": [-68.0, -615.0, -482.0],
+    "families_new_only": 13,
+    "families_combined": 24,
+    "eligible_family_count": 0,
+    "shared_observations": [
+      "All three new losses have no pre-final shed or inventory leftover delta.",
+      "Within each new loss, our final market order list matches the opponent final market order list.",
+      "Repeated new-loss sell/buy deltas are request/visible-price correlations, not realized counterfactual value. Episode 109888341 is the clearest warning: the tool reports very large positive sell deltas while final reward is still slightly lower.",
+      "The new losses therefore reinforce the prior diagnosis: these are near-mirror small margins without a local repeated repair family."
+    ]
+  },
+  "decision": "CONFIRM_PREVIOUS_REJECT. The three new public losses do not overturn CARD-V46-PUBLIC-LOSS-ATTRIBUTION. No future production candidate is nominated from this refresh.",
+  "next": "STOP_AND_REPORT_NO_PLAN_READY. Continue observation or seek a different evidence source; do not keep expanding V46 loss-attribution diagnostics unless a qualitatively new failure appears."
+}

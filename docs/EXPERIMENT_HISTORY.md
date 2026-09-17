@@ -1,5 +1,25 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 - V46 loss refresh attribution confirms previous reject
+
+- **Card / branch**: `CARD-V46-LOSS-REFRESH-ATTRIBUTION` /
+  `exp/win/v46-loss-refresh-attribution`; `DIAGNOSTIC`, not submission capable.
+- **Question**: after V46's audited public window added three new small losses,
+  do those new losses overturn the prior no-local-family attribution decision?
+- **Protocol**: replay catalog `replay_catalog/submissions/56289850.json`
+  audited against raw. The first five losses were treated as already-consumed
+  diagnostic data; only the new losses `109888341`, `109889419`, and
+  `109890106` could change the decision.
+- **Result**: new margins were `-68/-615/-482`. New-only recurring sell/buy
+  deltas exist, but all three new losses have matching final market orders
+  between our seat and the opponent, no pre-final shed/inventory leftover delta,
+  and visible-price/request deltas that are not realized counterfactual value.
+- **Decision**: `DECIDED_CONFIRM_PREVIOUS_REJECT`. No production candidate is
+  nominated from V46 public loss attribution; do not keep expanding this
+  diagnostic unless a qualitatively new failure appears. No production, package,
+  upload, or latest-two change.
+- **Evidence**: `src/agent/experiments/results/v46_loss_refresh_attribution/`.
+
 ## 2026-09-17 - V46 public loss attribution rejected as production entry
 
 - **Card / branch**: `CARD-V46-PUBLIC-LOSS-ATTRIBUTION` /

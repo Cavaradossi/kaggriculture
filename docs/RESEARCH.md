@@ -2,7 +2,8 @@
 
 ## 当前研究卡状态（2026-09-17，V46 loss refresh attribution）
 
-`CARD-V46-LOSS-REFRESH-ATTRIBUTION` 为 `PLAN_READY`，class 为 `DIAGNOSTIC`、
+`CARD-V46-LOSS-REFRESH-ATTRIBUTION` 已决定为
+`DECIDED_CONFIRM_PREVIOUS_REJECT`，class 为 `DIAGNOSTIC`、
 `submission_capable=false`。Portfolio 判断：V46 public 窗口新增 7 场公开局，其中 3 场新小负
 （`109888341=-68`、`109889419=-615`、`109890106=-482`）。这是真正新增证据，但旧五场
 败局已经被 `CARD-V46-PUBLIC-LOSS-ATTRIBUTION` 消费，不能重命名为 fresh。可复用资产是审计通过的
@@ -14,6 +15,15 @@
 局部、现金尺度足够的机制家族，并在合并旧五场后形成比旧结论更干净的 production-candidate
 入口。若没有，记录 `CONFIRM_PREVIOUS_REJECT`，`STOP_AND_REPORT`，不登记新的 `PLAN_READY`。
 完整合同见 `src/agent/experiments/prereg/v46_loss_refresh_attribution.json`。
+
+结果：catalog audit 通过；工具见 `tools/v46_loss_refresh_attribution.py`，summary 见
+`src/agent/experiments/results/v46_loss_refresh_attribution/summary.json`。新增三场败局确实产生
+若干重复 sell/buy request 与可见价格 delta，但不满足 refresh gate：三场均无终局前
+shed/inventory leftover delta，且每场本方 final market order list 与对手相同。尤其
+`109888341` 显示大量正向 sell delta 却最终仍输 `68`，说明该工具层指标是 replay 相关、
+不是可实现现金机会。结论：旧卡 `DECIDED_REJECT_NO_LOCAL_REPEATED_FAMILY` 被新增样本确认，
+当前 `STOP_AND_REPORT`，没有新的 `PLAN_READY`；除非后续出现定性不同的败局，不再扩大
+V46 loss-attribution 诊断。
 
 ## 当前组合判断（2026-09-17，no PLAN_READY）
 
