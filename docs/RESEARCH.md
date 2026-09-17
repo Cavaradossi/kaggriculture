@@ -87,17 +87,17 @@ V46 loss-attribution 诊断。
 ## 当前组合判断（2026-09-17，no PLAN_READY）
 
 当前 `STOP_AND_REPORT`，没有合格 `PLAN_READY`。最新线上只读观察：
-Kaggle CLI 于 **2026-09-17T04:19:49.232369+00:00** 显示 latest-two 仍为
-V46 `56289850` 与 Pipe7 `56280528`，publicScore 分别为 `2793.0` / `2682.0`，
+Kaggle CLI 于 **2026-09-17T05:03:18.897539+00:00** 显示 latest-two 仍为
+V46 `56289850` 与 Pipe7 `56280528`，publicScore 分别为 `2809.8` / `2675.5`，
 今日剩余 4 次提交；证据见
-`replay_catalog/references/submissions-2026-09-17T0419Z.json`。这是动态观察，不是收敛、
+`replay_catalog/references/submissions-2026-09-17T0503Z.json`。这是动态观察，不是收敛、
 失败或 promotion gate；早期 V46 低分属于未收敛、对局不足的 publicScore 观察，不得提前
 用作 V46 弱于 Pipe7 或路线失败的结论。V46 replay catalog 已增量同步并审计通过，当前覆盖
-71 局（70 public + 1 validation self-play），公开窗口为 `56W/1D/13L`，win rate `0.8000`。
-本轮新增 4 场 public：`109914182=+274`、`109915259=+282`、`109915262=-178`、
-`109915729=-1208`。`-1208` 已超过此前最差 `-710`，属于定性更强的新失败证据；
-下一步可以从最新 `origin/main` 开一张严格预注册的有界 refresh-attribution 诊断卡，只问
-新增 `-178/-1208` 是否推翻旧的“无局部重复机制家族”结论。该分析未预注册前不得运行。
+80 局（79 public + 1 validation self-play），公开窗口为 `62W/2D/15L`，win rate
+`0.7975`。本轮新增 API 窗口缺失 raw 9 局并已下载，新增 public 败局为
+`109918367=-123`、`109920675=-588`；它们没有超过已分析的 `109915729=-1208`
+尾部败局，也没有单独构成比旧 tail refresh 更强的新证据。继续等待更多公开局或新的定性失败；
+不得因当前 V46 publicScore 高于 Pipe7 就宣称收敛、最终强弱或自研成果。
 
 Portfolio synthesis：最大瓶颈仍是没有可部署的自研单变量入口。已审计线索中，race mirror
 与 race lost-window 两个 PRODUCTION_CANDIDATE 在 instrumentation 零触发；tape F1-F4 census
@@ -106,11 +106,12 @@ bounded carry 过 Stage P 非劣但 Stage S Wilson 失败；V46/V46-family 整�
 本目标自研成果。可复用资产是当前 latest-two 包身份、V46 public catalog、Pipe7 repaired
 控制、Tschinkel/King/Two Coins 异构面板、tape/replay/file-agent 工具和已关闭的负结果。
 
-最有价值的下一问题必须来自新的证据来源，而不是继续微调已关闭 lane：V46 公开窗已经
-新增 3 场可审计小负局，若继续研究，只能新开一张明确区分“旧 5 局已见”与“新增 3 局”的
-有界复核卡，检验旧的“无局部重复家族”结论是否被新增样本推翻；否则应继续等待或重新采样当前
-top/live 或新公开源码，只把其中可隔离机制作为参考/考官，再另起一张自研
-PRODUCTION_CANDIDATE。当前不登记新的诊断卡，不上传，不因 V46 publicScore 波动轮换。
+最有价值的下一问题必须来自新的证据来源，而不是继续微调已关闭 lane：V46 公开窗新增
+`-123/-588` 两场小负，但旧卡已用更强的 `-1208` 败局确认“无局部重复家族”。因此当前
+不登记新的 loss-attribution 诊断卡；除非后续出现更差尾部、同一对手/同一状态族重复、
+或新公开源码给出可隔离机制，应继续等待或重新采样当前 top/live，只把其中可隔离机制作为
+参考/考官，再另起一张自研 PRODUCTION_CANDIDATE。当前不上传，不因 V46 publicScore
+波动轮换。
 
 ## 当前研究卡状态（2026-09-17，V46 public loss attribution）
 
