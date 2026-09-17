@@ -1006,12 +1006,12 @@
     "pipe7_race_lost_plan": {
       "card": "CARD-PIPE7-RACE-LOST-PLAN",
       "branch": "exp/win/pipe7-race-lost-plan",
-      "instrumentation": {"lo": 6204, "hi": 6207, "reserved": true},
-      "stage_p_train": {"lo": 6208, "hi": 6215, "reserved": true},
-      "stage_p_validation": {"lo": 6216, "hi": 6223, "unread_until_train_pass": true},
-      "stage_s_holdout": {"lo": 6224, "hi": 6231, "sealed_unread": true},
-      "pipe7_promotion_h2h": {"lo": 6232, "hi": 6247, "sealed_unread": true},
-      "status": "PLAN_READY"
+      "instrumentation": {"lo": 6204, "hi": 6207, "consumed": true},
+      "stage_p_train": {"lo": 6208, "hi": 6215, "sealed_unread": true, "closed": true},
+      "stage_p_validation": {"lo": 6216, "hi": 6223, "sealed_unread": true, "closed": true},
+      "stage_s_holdout": {"lo": 6224, "hi": 6231, "sealed_unread": true, "closed": true},
+      "pipe7_promotion_h2h": {"lo": 6232, "hi": 6247, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_INSTRUMENTATION_NO_LOST_RACE_OR_BEHAVIOR"
     }
   },
   "e0_calibrate": [

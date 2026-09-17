@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TOOL = ROOT / "tools/pipe7_race_lost_plan.py"
 PREREG = ROOT / "src/agent/experiments/prereg/pipe7_race_lost_plan.json"
+RESULT = ROOT / "src/agent/experiments/results/pipe7_race_lost_plan/instrumentation.json"
 
 
 def load_tool():
@@ -46,3 +47,15 @@ def test_shadow_protocol_calls_candidate_and_parent_on_same_observation():
     parent_call = source.index("parent_action = self.parent(observation, configuration)")
     assert candidate_call < parent_call
     assert "return candidate_action" in source
+
+
+def test_instrumentation_rejects_before_outcome_blocks():
+    result = json.loads(RESULT.read_text(encoding="utf-8"))
+    summary = result["summary"]
+    assert summary["games"] == 24
+    assert summary["done_done"] == 24
+    assert summary["hard_failures"] == 0
+    assert summary["rlp_errors"] == 0
+    assert summary["broad_evidence_seed_clusters"] == 0
+    assert summary["strict_planned_seed_clusters"] == 0
+    assert summary["behavior_different_seed_clusters"] == 0

@@ -1,5 +1,25 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 - Pipe7 race lost planned-window rejected at instrumentation
+
+- **Card / branch**: `CARD-PIPE7-RACE-LOST-PLAN` /
+  `exp/win/pipe7-race-lost-plan`; `PRODUCTION_CANDIDATE`, submission capable only
+  if all gates passed.
+- **Question**: whether replacing Pipe7's broad lost-race trigger with a
+  planned-window preemption trigger could avoid false horizon escalation while
+  preserving true sale-race response.
+- **Protocol**: fresh instrumentation seeds `6204–6207`, both seats, opponents
+  Tschinkel, King, and Two Coins. Rewards were not used for selection; later
+  Stage P, validation, Stage S, and Pipe7 promotion blocks were unread pending
+  instrumentation.
+- **Result**: 24/24 games completed DONE/DONE with zero hard failure and zero
+  `rlp_errors`, but no broad lost-race evidence, no strict planned-window event,
+  and zero same-protocol action differences.
+- **Decision**: `DECIDED_REJECT_INSTRUMENTATION_NO_LOST_RACE_OR_BEHAVIOR`. Stop
+  before Stage P; seeds `6208–6247` remain unread and closed. No production,
+  package, upload, or latest-two change.
+- **Evidence**: `src/agent/experiments/results/pipe7_race_lost_plan/instrumentation.json`.
+
 ## 2026-09-17 - Pipe7 race mirror rejected at instrumentation
 
 - **Card / branch**: `CARD-PIPE7-RACE-MIRROR` /

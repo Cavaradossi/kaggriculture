@@ -10,11 +10,11 @@ def card():
     return json.loads(PREREG.read_text(encoding="utf-8"))
 
 
-def test_card_is_plan_ready_single_production_candidate():
+def test_card_is_decided_single_production_candidate():
     data = card()
     assert data["card_id"] == "CARD-PIPE7-RACE-LOST-PLAN"
     assert data["class"] == "PRODUCTION_CANDIDATE"
-    assert data["status"] == "PLAN_READY"
+    assert data["status"] == "DECIDED_REJECT_INSTRUMENTATION_NO_LOST_RACE_OR_BEHAVIOR"
     assert data["submission_capable"] is True
     assert data["algorithm"]["candidate_count"] == 1
 
@@ -57,3 +57,10 @@ def test_portfolio_uses_mirror_negative_evidence():
     portfolio = card()["portfolio_judgment"]
     assert "mirror-gate candidate never triggered" in portfolio["maximum_bottleneck"]
     assert "smallest remaining single-variable" in portfolio["priority_over_alternatives"]
+
+
+def test_decision_stops_before_outcome_blocks():
+    decision = card()["decision"]
+    assert decision["status"] == "DECIDED_REJECT_INSTRUMENTATION_NO_LOST_RACE_OR_BEHAVIOR"
+    assert "zero same-protocol action differences" in decision["summary"]
+    assert decision["next"] == "STOP_AND_REPORT_NO_PLAN_READY"

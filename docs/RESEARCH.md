@@ -2,7 +2,7 @@
 
 ## 当前研究卡状态（2026-09-17，Pipe7 race lost planned-window）
 
-`CARD-PIPE7-RACE-LOST-PLAN` 现为 `PLAN_READY`，class 为 `PRODUCTION_CANDIDATE`、
+`CARD-PIPE7-RACE-LOST-PLAN` 已决定为 `DECIDED_REJECT_INSTRUMENTATION_NO_LOST_RACE_OR_BEHAVIOR`，class 为 `PRODUCTION_CANDIDATE`、
 `submission_capable=true`。Portfolio 判断：最大瓶颈是 V46 race-family 诊断只定位到整段 race layer，
 而 `CARD-PIPE7-RACE-MIRROR` 的 step-1 mirror 单变量候选在 instrumentation 完全不触发；剩余最小可审计变量
 是 Pipe7 与 V46 的 `_race_lost` 语义差异。可复用资产是 Pipe7 repaired 冻结父包、
@@ -19,6 +19,14 @@ clone predicate、horizon 值、race state、reserve 实现、route、terminal p
 双座位；validation/holdout/promotion 在前序门通过前保持未读。Instrumentation 必须看到 lost-race evidence
 和同协议行为差异；Stage P 是显式非劣，Stage S 和 Pipe7 promotion 是严格 Wilson 门。完整合同见
 `src/agent/experiments/prereg/pipe7_race_lost_plan.json`。
+
+结果：instrumentation `6204–6207` 对 Tschinkel/King/Two Coins 双座位共 24 局全部 DONE/DONE，
+hard failures 0、`rlp_errors=0`，但 `broad_evidence_seed_clusters=0`、
+`strict_planned_seed_clusters=0`、同协议行为差异 0。门禁失败，未读取 Stage P、validation、
+Stage S 或 Pipe7 promotion seeds；production、package、上传均未改变。证据见
+`src/agent/experiments/results/pipe7_race_lost_plan/instrumentation.json`。当前 `STOP_AND_REPORT`，
+没有新的 `PLAN_READY`；race-family 的两个最小可见变量在异构 instrumentation 面板均不触发，下一步应重新做
+portfolio synthesis，而不是继续在相同面板上微调 race 触发。
 
 ## 当前研究卡状态（2026-09-17，Pipe7 race mirror）
 
