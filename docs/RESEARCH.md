@@ -16,11 +16,18 @@
 **gen1 首代（对 V45，4 seeds，未确认）**：`hire_d6_n1`（day6 多雇 1 人）= **+349.25
 （4W/0D/0L）**、`hire_d7_n1`=+223.5；`hire_d6_n2`=−417.5、`hire_d8_n1`=−1757.75。
 land 维度全崩（买地"现金一够就买"，无免费空间；`land_shift` 变异语义待改成"按原
-step 平移"）。⇒ **候选方向：V46 在 day6 少雇了 1 人**（4 seeds，未确认）。
+step 平移"）。⇒ 当时记为候选方向，但**已被 32-seed 确认否决**（见下）。
 
-**Next**：扩 seed（32）确认 hire_d6_n1；修 land_shift 语义；补作物密度/动物配比维度；
-稳健后对 promotion control（V46 在槽最强）16 局 H2H 走发布门。本方向尚未正式预注册，
-无合格 `PLAN_READY`。
+**gen1 确认（对 V45，32 seeds，含 noop 基线 + 配对位移）——+349 是假信号**：
+`noop`（base V46）vs V45 = +670.47；`hire_d6_n1` vs V45 = +646.59；**配对位移
+hire_d6_n1 − base = −23.875（0W/0D/32L，32/32 seed 全负）**。`hire_d6_n2`=−747、
+`hire_d7_n1`=−29.125。⇒ **V46 的 day6 雇工日程已是最优，单参数雇工/买地扰动 0/N
+（符合历史 0/N 模式）**。教训：任何"vs 异构考官"的绝对 delta 都不能当增益，必须与
+base 同 seed 配对取位移。harness 本身正确（配对位移揪出了假信号）。
+
+**Next**：单参数 hire/land 方向关闭。要累积搜索出增益必须往**联合扰动 / 新动作类别 /
+新维度（作物配比、动物配比）**走；或回到吸收 OSS。本方向尚未正式预注册，无合格
+`PLAN_READY`。
 
 ## 当前研究卡状态（2026-09-17，Expansion option extraction DIAGNOSTIC）
 

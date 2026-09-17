@@ -122,7 +122,7 @@ def evaluate_variant(variant: str, opponent: str, seeds: list[int], workers: int
 def _evaluate_named(job: tuple) -> tuple:
     name, vpath, opponent, seeds = job
     rows = _evaluate_pair(vpath, opponent, seeds)
-    return name, summarize(rows)
+    return name, rows
 
 
 def summarize(rows: list[dict]) -> dict:
@@ -138,10 +138,27 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
+def paired_shift(base_rows: list[dict], cand_rows: list[dict]) -> dict:
+    """Aligned per-seed shift of candidate delta vs base delta."""
+    base = {r["seed"]: r["delta"] for r in base_rows}
+    cand = {r["seed"]: r["delta"] for r in cand_rows}
+    seeds = sorted(set(base) & set(cand))
+    shifts = [cand[s] - base[s] for s in seeds]
+    w = sum(1 for s in shifts if s > 0.5)
+    l = sum(1 for s in shifts if s < -0.5)
+    d = len(shifts) - w - l
+    return {
+        "seeds": len(seeds),
+        "W": w, "D": d, "L": l,
+        "mean_shift": sum(shifts) / len(shifts) if shifts else 0.0,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--smoke", action="store_true", help="no-op / negative correctness smoke")
     parser.add_argument("--gen1", action="store_true", help="first search generation")
+    parser.add_argument("--confirm", action="store_true", help="confirm hire_d6_n1 vs base on wide seeds")
     parser.add_argument("--opponent", default="V45", help="NAME=PATH or a known name")
     parser.add_argument("--seeds", default="6296-6303")
     parser.add_argument("--workers", type=int, default=1)
@@ -178,9 +195,16 @@ def main() -> int:
         for hire_day in (6, 7, 8):
             for hire_n in (1, 2):
                 configs[f"hire_d{hire_day}_n{hire_n}"] = {"mode": "hire_extra", "hire_day": hire_day, "hire_n": hire_n}
+    elif args.confirm:
+        configs = {
+            "noop": {"mode": "noop"},
+            "hire_d6_n1": {"mode": "hire_extra", "hire_day": 6, "hire_n": 1},
+            "hire_d6_n2": {"mode": "hire_extra", "hire_day": 6, "hire_n": 2},
+            "hire_d7_n1": {"mode": "hire_extra", "hire_day": 7, "hire_n": 1},
+        }
 
     if not configs:
-        print(json.dumps({"error": "no mode selected; pass --smoke or --gen1"}))
+        print(json.dumps({"error": "no mode selected; pass --smoke, --gen1, or --confirm"}))
         return 1
 
     manifest = {"source_sha256": actual, "seeds": seeds, "opponent": opponent_path,
@@ -190,17 +214,24 @@ def main() -> int:
         path.write_text(build_variant(source, config), encoding="utf-8", newline="\n")
         manifest["variants"][name] = {"path": str(path), "config": config, "sha256": sha256(path)}
 
-    results = {}
+    raw = {}
     jobs = [(name, manifest["variants"][name]["path"], opponent_path, seeds)
             for name in configs]
     if args.workers > 1:
         with concurrent.futures.ProcessPoolExecutor(
                 max_workers=min(args.workers, len(jobs))) as ex:
-            for name, summary in ex.map(_evaluate_named, jobs):
-                results[name] = summary
+            for name, rows in ex.map(_evaluate_named, jobs):
+                raw[name] = rows
     else:
         for name, _path, _opp, _seeds in jobs:
-            results[name] = summarize(_evaluate_pair(_path, _opp, _seeds))
+            raw[name] = _evaluate_pair(_path, _opp, _seeds)
+
+    results = {name: summarize(rows) for name, rows in raw.items()}
+    if "noop" in raw:
+        results["paired_shift_vs_base"] = {
+            name: paired_shift(raw["noop"], rows)
+            for name, rows in raw.items() if name != "noop"
+        }
     manifest["results"] = results
     (out_dir / "manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
