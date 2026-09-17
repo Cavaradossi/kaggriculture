@@ -1,0 +1,54 @@
+{
+  "card_id": "CARD-OSS-V46-ISOLATED",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "UPLOADED_WAITING_PUBLIC",
+  "submission_capable": true,
+  "kind": "oss_intake_direct_successor",
+  "created_at": "2026-09-17T00:23:26.957000+00:00",
+  "candidate": {
+    "kernel": "ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s",
+    "source_path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py",
+    "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+    "capture_ref": "replay_catalog/references/oss-captures-2026-09-17.json",
+    "license_status": "UNVERIFIED"
+  },
+  "control": {
+    "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+    "source": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py",
+    "submission_id": "56280528"
+  },
+  "screening": {
+    "dedup": "V46 has a unique decoded main.py SHA in this intake. sunil123kumar/kaggriculture-wheat-microstructure and uninhibitedscholar/kaggriculture-pipe-7-market-microstructure match the Pipe7 raw SHA 3ee672a4. aasim2003 was 0W/0D/4L vs Pipe7 in smoke. Nathan Pipe-8 raw extraction failed to load with SyntaxError at line 696. jaxa623, seyitkaangunes, and uninhibitedscholar beyond-48 produced no loadable agent.",
+    "v46_smoke_vs_pipe7": "4W/0D/0L seed clusters on seeds 6064-6067; 8W/0D/0L games; 0 crash"
+  },
+  "promotion_h2h": {
+    "path": "src/agent/experiments/results/oss_20260917_pipe7_screen/v46_vs_pipe7_promotion.json",
+    "seeds": "6068-6083",
+    "seed_clusters": "16W/0D/0L",
+    "games": "32W/0D/0L",
+    "wilson95_lower": 0.8063865817272802,
+    "crashes": 0,
+    "verdict": "STRICTLY_BETTER"
+  },
+  "release": {
+    "package_summary": "src/agent/experiments/results/oss_20260917_pipe7_screen/v46_package_summary.json",
+    "archive": "dist/sub-v46-isolated.tar.gz",
+    "package_sha256": "51ebf80cdc8038d06ab92f8a219e4b419722fd43cab70b3bf5909a58b66f2d17",
+    "canonical_v3": "4ea7b77354b051462534fd488d952b86e93502645a6341e272024d84c0915275",
+    "behavior_fingerprint": "2d397e9a531bf95f7be6aa084561c3c0ade20d4ce0bab0592f7666cc3065c72d",
+    "boundary_scan": "OK",
+    "smoke720": "OK for root production",
+    "run_episode": "seed 6068 V46 vs Pipe7 DONE/DONE, 101461 vs 101037",
+    "pytest": "926 passed, 93 deselected",
+    "submission_guard": "src/agent/experiments/results/oss_20260917_pipe7_screen/v46_submission_guard.json"
+  },
+  "upload": {
+    "submission_id": "56289850",
+    "uploaded_at": "2026-09-17T00:23:26.957000+00:00",
+    "status_after_upload": "PENDING",
+    "latest_two_after_upload": ["56289850", "56280528"],
+    "remaining_today_after_upload": 4
+  },
+  "decision": "UPLOAD_CHALLENGER",
+  "decision_reason": "V46 is a unique loadable OSS successor in the 2026-09-17 intake and beat Pipe7 repaired directly on 16 fresh seed clusters with zero losses and zero crashes. Release checks and submission_guard passed. Public score remains pending and must not be interpreted before the observation window."
+}

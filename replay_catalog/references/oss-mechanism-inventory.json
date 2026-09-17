@@ -1208,6 +1208,55 @@
         "trigger_rate_unmeasured",
         "package_association_not_causality"
       ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v46",
+      "node_id": "ahmed_v46",
+      "parent": "pipe7_repaired_20260916",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "EXP293_SALE_ADVANCE_AND_OPENING_ATTACK",
+      "inherited_from": "pipe7_repaired_20260916",
+      "change_vs_parent": "added",
+      "observation": "Static V46 source adds EXP293 sale-advance logic and a first-turn/step-1 WHEAT microstructure adjustment; comments credit sdy623/jaxa623 Beyond 48-0 for sale advance. Package-level H2H vs Pipe7 is strongly positive.",
+      "assumption": "When the inherited tape will sell pure cash products within a short horizon and stock is already in shed, advancing those sells can beat clone-like rivals to shared market demand without breaking the parent continuation; first-turn WHEAT order position can also be attacked/protected by moving small WHEAT orders earlier.",
+      "solution": "Add state-function sale advance over selected products with projected shed checks, no dawn-turn action, sale-first market ordering, and opening WHEAT step-0/step-1 adjustment on top of the inherited Pipe7/V45 chassis.",
+      "intuition_verdict": "SOUND",
+      "falsifiable_test": "Ablate EXP293 sale advance and opening attack separately inside source-locked V46 while preserving all other code, then compare fresh paired W/D/L against Pipe7 and at least one non-clone reference family.",
+      "composable": "state_function",
+      "ablatable": "unknown",
+      "measured": {
+        "status": "PACKAGE_LEVEL_CLOSED_LOOP_ASSOCIATED",
+        "trigger_rate": "not_measured",
+        "effect_size": {
+          "v46_vs_pipe7_promotion": "16W/0D/0L seed clusters; 32W/0D/0L games; Wilson95 lower 0.806 on seeds 6068-6083"
+        },
+        "evidence_path": "src/agent/experiments/results/oss_20260917_pipe7_screen/decision.json"
+      },
+      "attribution": {
+        "source": "ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s",
+        "author": "ahmedberatozer",
+        "capture_ref": "replay_catalog/references/oss-captures-2026-09-17.json",
+        "credited_source": "sdy623/jaxa623 Beyond 48-0 public Kaggle notebook"
+      },
+      "claim_source": "our_measurement",
+      "claim_status": "PACKAGE_ASSOCIATED_UNABLATED",
+      "confidence": "medium",
+      "negative_evidence": "Package-level H2H does not prove EXP293 or the opening attack is independently causal; no V46 ablation or trigger-rate measurement has been run.",
+      "required_context": [
+        "Pipe7/V45 inherited chassis",
+        "projected shed",
+        "shared market race against clone-like rivals",
+        "first-turn WHEAT microstructure"
+      ],
+      "risk": [
+        "same_family_confirmation",
+        "mechanism_not_ablated",
+        "trigger_rate_unmeasured",
+        "license_unverified"
+      ]
     }
   ]
 }

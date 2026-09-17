@@ -1,5 +1,43 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Ahmed V46 isolated OSS challenger）
+
+`CARD-OSS-V46-ISOLATED` 已完成 2026-09-17 最新公开代码刷新、入库去重、对 Pipe7
+repaired 的直接闭环筛选、发布检查并上传，状态为 `UPLOADED_WAITING_PUBLIC`，class 事后登记为
+`PRODUCTION_CANDIDATE`。本卡由操作者明确要求“线上有新代码则入库去重，能打赢 pipe-7 就上线”
+触发；执行时无独立 `PLAN_READY`，因此 seed 与结论必须按本节和
+`src/agent/experiments/results/oss_20260917_pipe7_screen/decision.json` 的 caveat 阅读。
+
+Kaggle code 列表使用 `--search kaggriculture` / `dateRun` 抓取到 2026-09-17 最新批次。
+`sunil123kumar/kaggriculture-wheat-microstructure` 与
+`uninhibitedscholar/kaggriculture-pipe-7-market-microstructure` decoded `main.py` SHA-256
+同为 Pipe7 原始不可运行 payload `3ee672a4...0d64a3`，判为 Pipe7 clone；`aasim2003`
+可加载但 smoke 对 Pipe7 为 `0W/0D/4L` seed clusters；Nathan Pipe-8 原始提取仍在 line 696
+`SyntaxError`；`jaxa623`、`seyitkaangunes` 和 beyond-48 notebook 未提取到 loadable agent。
+
+唯一过门候选为
+`ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s`，decoded `main.py`
+SHA-256 `735c3703...acedb6`，capture 见
+`replay_catalog/references/oss-captures-2026-09-17.json`，license 仍 `UNVERIFIED`。
+快速 smoke `6064–6067` 对 Pipe7 为 `4W/0D/0L` seed clusters；fresh promotion H2H
+`6068–6083`、双座位、控制为 Pipe7 repaired `56280528`，结果为 `16W/0D/0L`
+seed clusters、`32W/0D/0L` games、Wilson95 下界 `0.806`、0 crash。
+
+发布检查：package `dist/sub-v46-isolated.tar.gz`，canonical v3
+`4ea7b77354b051462534fd488d952b86e93502645a6341e272024d84c0915275`；
+empty-dir seed-0 PASS fingerprint `2d397e9a531bf95f7be6aa084561c3c0ade20d4ce0bab0592f7666cc3065c72d`；
+`boundary_scan` OK；root `smoke720` OK；`run_episode` seed `6068` 对 Pipe7 为
+`DONE/DONE` 且 `101461` vs `101037`；全量 pytest `926 passed, 93 deselected`；
+`submission_guard` allowed。过程中修正了
+`pipe7_r95_r97_event_attribution.json` 中 Pipe7 parent `raw_sha256` 的记录错误，使其与当前
+tracked source 和 canonical SHA 一致；对应契约测试 `7 passed`。
+
+上传：`56289850`，上传时间 **2026-09-17T00:23:26.957000+00:00**，
+Kaggle CLI 上传后状态 `PENDING`，latest-two 为 `{56289850, 56280528}`，今日剩余 4 次提交。
+Pipe7 `56280528` 仍在 latest-two，h5 `56277621` 被挤出。至少等到
+**2026-09-17T02:23:26.957000+00:00** 且有足够 public episodes 后再判断，不按 PENDING
+或早期 publicScore 轮换。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 bounded carry）
 
 `CARD-PIPE7-R95-R97-CARRY` 已决定为 `DECIDED_REJECT_STAGE_S_WILSON`，class 为

@@ -4,6 +4,35 @@
   "current_incumbent_artifact_id": null,
   "artifacts": [
     {
+      "artifact_id": "ART-AHMED-V46-ISOLATED",
+      "submission_ids": [
+        "56289850"
+      ],
+      "canonical_sha256": "4ea7b77354b051462534fd488d952b86e93502645a6341e272024d84c0915275",
+      "canonical_sha256_v1": "d37d16fd5720862eb7ac9617cd0327ca1e0963ce105aabd26913f0e522956dde",
+      "canonical_sha256_v2": "ed4c45af84d15db8ec9acc26c7f503fa040d738f12808cbe7e6d7e4329641679",
+      "canonical_sha256_v3": "4ea7b77354b051462534fd488d952b86e93502645a6341e272024d84c0915275",
+      "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+      "package_sha256": "51ebf80cdc8038d06ab92f8a219e4b419722fd43cab70b3bf5909a58b66f2d17",
+      "source": "dist/sub-v46-isolated.tar.gz",
+      "behavior_fingerprint": "2d397e9a531bf95f7be6aa084561c3c0ade20d4ce0bab0592f7666cc3065c72d",
+      "source_tag": "sub/2026-09-17-ahmed-v46-isolated-56289850",
+      "status": "UPLOADED_WAITING_PUBLIC",
+      "restore_eligible": false,
+      "license_review": "UNVERIFIED",
+      "evidence": "src/agent/experiments/results/oss_20260917_pipe7_screen/decision.json",
+      "note": "Isolated source-bytes reproduction of Ahmed V46. Fresh direct H2H vs Pipe7 repaired on seeds 6068-6083 was 16W/0D/0L clusters, 32W/0D/0L games, Wilson lower 0.806, 0 crash. Uploaded as challenger 56289850. Package-level result does not prove any individual V46 mechanism causal value.",
+      "latest_public_observation": {
+        "captured_at": "2026-09-17T00:23:26.957000+00:00",
+        "source": "kaggle competitions submissions kaggriculture --csv via CLI immediately after upload",
+        "kind": "submission_status_observation",
+        "submission_id": "56289850",
+        "status": "PENDING",
+        "public_score": null,
+        "latest_two": true
+      }
+    },
+    {
       "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
       "submission_ids": [
         "56280528"

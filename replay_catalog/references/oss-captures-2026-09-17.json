@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "kind": "oss_notebook_capture_index",
+  "captured_at": "2026-09-17T00:07:38.266669+00:00",
+  "source": "batch: python tools/open_source_lineage_ingest.py --source <kernel> for 2026-09-17 latest Kaggriculture code candidates; source commands preserved per capture",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "note": "Notebook cells were not executed. Static capture and decoded main.py hashes only; promotion evidence is in src/agent/experiments/results/oss_20260917_pipe7_screen/.",
+  "captures": [
+    {
+      "kernel_id": "aasim2003/notebookb3a3ef21c3",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-17T00:07:59.692215+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull aasim2003/notebookb3a3ef21c3 -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\aasim2003__notebookb3a3ef21c3\\capture-2ynglhud -m",
+      "source_url": "https://www.kaggle.com/code/aasim2003/notebookb3a3ef21c3",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\aasim2003__notebookb3a3ef21c3\\capture-2ynglhud\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "aasim2003/notebookb3a3ef21c3",
+        "id_no": 134651175,
+        "title": "notebookb3a3ef21c3",
+        "code_file": "notebookb3a3ef21c3.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "99e9c4f9bdc846d6a41fa6b4eb646878f1ff94184ee95a3c4f6f005efa665952",
+      "decoded_main_sha256": "c263c0460f8a264f44839bbea2bda5ffff5d20e88ce3dd19606304de3b757e8e",
+      "extract_path": ".research/open_source/extracted_agents/aasim2003__notebookb3a3ef21c3/capture-l_a68b1c/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260917/aasim2003__notebookb3a3ef21c3/capture-2ynglhud/kernel-metadata.json",
+          "sha256": "61e5c2161b6bb853c7fac6920de3b3e013dd9c186d5cac3724e3c8f8127054d2",
+          "bytes": 599
+        },
+        {
+          "path": ".research/open_source/pulls_20260917/aasim2003__notebookb3a3ef21c3/capture-2ynglhud/notebookb3a3ef21c3.ipynb",
+          "sha256": "99e9c4f9bdc846d6a41fa6b4eb646878f1ff94184ee95a3c4f6f005efa665952",
+          "bytes": 50246
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/aasim2003__notebookb3a3ef21c3/capture-l_a68b1c/main.py",
+          "sha256": "c263c0460f8a264f44839bbea2bda5ffff5d20e88ce3dd19606304de3b757e8e",
+          "bytes": 39520,
+          "extract_kind": "writefile"
+        }
+      ],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-17T00:07:34.225423+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s\\capture-wr2oj254 -m",
+      "source_url": "https://www.kaggle.com/code/ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s\\capture-wr2oj254\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s",
+        "id_no": 134654263,
+        "title": "Kaggriculture V46: First-Turn Microstructure and S",
+        "code_file": "kaggriculture-v46-first-turn-microstructure-and-s.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "ccf23bb3e2f9c81b285de9294c6a3095bb28be8ba4c60e6bdacea9dbfa7ffc91",
+      "decoded_main_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+      "extract_path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260917/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-wr2oj254/kaggriculture-v46-first-turn-microstructure-and-s.ipynb",
+          "sha256": "ccf23bb3e2f9c81b285de9294c6a3095bb28be8ba4c60e6bdacea9dbfa7ffc91",
+          "bytes": 384272
+        },
+        {
+          "path": ".research/open_source/pulls_20260917/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-wr2oj254/kernel-metadata.json",
+          "sha256": "7e57eb0d493b84e4a69b4833b71224e2db5bd4b900ff63b726641636581aaf93",
+          "bytes": 698
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py",
+          "sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+          "bytes": 333658,
+          "extract_kind": "source_bytes"
+        }
+      ],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "jaxa623/2780-beyond-48-0-128-128-worlds-with-95-cis",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-17T00:07:29.436579+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull jaxa623/2780-beyond-48-0-128-128-worlds-with-95-cis -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\jaxa623__2780-beyond-48-0-128-128-worlds-with-95-cis\\capture-dcx72n3_ -m",
+      "source_url": "https://www.kaggle.com/code/jaxa623/2780-beyond-48-0-128-128-worlds-with-95-cis",
+      "status": "no_agent_extracted",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\jaxa623__2780-beyond-48-0-128-128-worlds-with-95-cis\\capture-dcx72n3_\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "jaxa623/2780-beyond-48-0-128-128-worlds-with-95-cis",
+        "id_no": 134592211,
+        "title": "[2780] Beyond 48-0: 128/128 Worlds with 95% CIs ",
+        "code_file": "2780-beyond-48-0-128-128-worlds-with-95-cis.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "c35398a6bbef4754dda57b1018a5fe05ceeb060418bebf16e517dd29a983d53e",
+      "decoded_main_sha256": null,
+      "extract_path": null,
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260917/jaxa623__2780-beyond-48-0-128-128-worlds-with-95-cis/capture-dcx72n3_/2780-beyond-48-0-128-128-worlds-with-95-cis.ipynb",
+          "sha256": "c35398a6bbef4754dda57b1018a5fe05ceeb060418bebf16e517dd29a983d53e",
+          "bytes": 220366
+        },
+        {
+          "path": ".research/open_source/pulls_20260917/jaxa623__2780-beyond-48-0-128-128-worlds-with-95-cis/capture-dcx72n3_/kernel-metadata.json",
+          "sha256": "fcc75b11352d2794e2aeba84e6940b015146f56bb4b602cc89f0cd4eaec39226",
+          "bytes": 677
+        }
+      ],
+      "extracted_files": [],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "nathanjacob/kaggriculture-pipe-8-clean-opening",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-17T00:07:42.012261+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull nathanjacob/kaggriculture-pipe-8-clean-opening -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\nathanjacob__kaggriculture-pipe-8-clean-opening\\capture-ida5xlpv -m",
+      "source_url": "https://www.kaggle.com/code/nathanjacob/kaggriculture-pipe-8-clean-opening",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\nathanjacob__kaggriculture-pipe-8-clean-opening\\capture-ida5xlpv\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "nathanjacob/kaggriculture-pipe-8-clean-opening",
+        "id_no": 134631013,
+        "title": "Kaggriculture: Pipe-8 Clean Opening",
+        "code_file": "kaggriculture-pipe-8-clean-opening.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "469aa3a42d024efe9dacdd3eecb44f8780871768facdf571e36530210ef735c1",
+      "decoded_main_sha256": "ab4155205fc558cd78450f97d4b01b0058bb20572970e75e5ce912051d5853d5",
+      "extract_path": ".research/open_source/extracted_agents/nathanjacob__kaggriculture-pipe-8-clean-opening/capture-vhp6at64/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260917/nathanjacob__kaggriculture-pipe-8-clean-opening/capture-ida5xlpv/kaggriculture-pipe-8-clean-opening.ipynb",
+          "sha256": "469aa3a42d024efe9dacdd3eecb44f8780871768facdf571e36530210ef735c1",
+          "bytes": 193278
+        },
+        {
+          "path": ".research/open_source/pulls_20260917/nathanjacob__kaggriculture-pipe-8-clean-opening/capture-ida5xlpv/kernel-metadata.json",
+          "sha256": "863d9dd049eff7ad354a65c2f7201a26c0651e585179f77e3f003f95f05cf29c",
+          "bytes": 651
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/nathanjacob__kaggriculture-pipe-8-clean-opening/capture-vhp6at64/main.py",
+          "sha256": "ab4155205fc558cd78450f97d4b01b0058bb20572970e75e5ce912051d5853d5",
+          "bytes": 332541,
+          "extract_kind": "b64_python"
+        }
+      ],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "seyitkaangunes/kaggriculture-2820-score",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-17T00:07:38.410833+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull seyitkaangunes/kaggriculture-2820-score -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\seyitkaangunes__kaggriculture-2820-score\\capture-90e7ek7y -m",
+      "source_url": "https://www.kaggle.com/code/seyitkaangunes/kaggriculture-2820-score",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\seyitkaangunes__kaggriculture-2820-score\\capture-90e7ek7y\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "seyitkaangunes/kaggriculture-2820-score",
+        "id_no": 134650461,
+        "title": "Kaggriculture: 2820 score",
+        "code_file": "kaggriculture-2820-score.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "09d9833a860b521db3083abd24a9abcd9a74404be81adf2b0ae096a01b6a3be4",
+      "decoded_main_sha256": null,
+      "extract_path": null,
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260917/seyitkaangunes__kaggriculture-2820-score/capture-90e7ek7y/kaggriculture-2820-score.ipynb",
+          "sha256": "09d9833a860b521db3083abd24a9abcd9a74404be81adf2b0ae096a01b6a3be4",
+          "bytes": 261109
+        },
+        {
+          "path": ".research/open_source/pulls_20260917/seyitkaangunes__kaggriculture-2820-score/capture-90e7ek7y/kernel-metadata.json",
+          "sha256": "7628d9ff0dd8097f0649638803e77681485399e94cd36e4b0b74aed6de5b56f8",
+          "bytes": 624
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/seyitkaangunes__kaggriculture-2820-score/capture-j44k498e/layer1_preguard.py",
+          "sha256": "a0e23533e7d28be7e570f6b56f1c13109548f2e9ce69854b943b637b6d067931",
+          "bytes": 2120,
+          "extract_kind": "writefile"
+        },
+        {
+          "path": ".research/open_source/extracted_agents/seyitkaangunes__kaggriculture-2820-score/capture-j44k498e/layer2_lockstep.py",
+          "sha256": "c61bd29af61f8f83046388554792a8f600a186fe4a99542bce36e9fafa08f8db",
+          "bytes": 5265,
+          "extract_kind": "writefile"
+        },
+        {
+          "path": ".research/open_source/extracted_agents/seyitkaangunes__kaggriculture-2820-score/capture-j44k498e/layer3_cadence.py",
+          "sha256": "eae8d72216d28d7cf0c8cb97a49ca67faca7b00c6805ec474f3ce779d32cdd46",
+          "bytes": 10591,
+          "extract_kind": "writefile"
+        },
+        {
+          "path": ".research/open_source/extracted_agents/seyitkaangunes__kaggriculture-2820-score/capture-j44k498e/layer4_yarnherd.py",
+          "sha256": "20e94640b7b0d8bfddad01b8e8ae704f90e30c7453da5cd4e7175aad94c42037",
+          "bytes": 7574,
+          "extract_kind": "writefile"
+        }
+      ],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "sunil123kumar/kaggriculture-wheat-microstructure",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-17T00:07:46.052891+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull sunil123kumar/kaggriculture-wheat-microstructure -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\sunil123kumar__kaggriculture-wheat-microstructure\\capture-fnnozbst -m",
+      "source_url": "https://www.kaggle.com/code/sunil123kumar/kaggriculture-wheat-microstructure",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\sunil123kumar__kaggriculture-wheat-microstructure\\capture-fnnozbst\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "sunil123kumar/kaggriculture-wheat-microstructure",
+        "id_no": 134627356,
+        "title": "Kaggriculture - Wheat Microstructure",
+        "code_file": "kaggriculture-wheat-microstructure.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "727dd89202beab5d2569cf0be9ec807f29f94db1a473b56ca2a24d19141742b0",
+      "decoded_main_sha256": "3ee672a404fb097a3d1e79596e2c14dce3813e06e6e215ad4aff9c88ec0d64a3",
+      "extract_path": ".research/open_source/extracted_agents/sunil123kumar__kaggriculture-wheat-microstructure/capture-t4rxpj3i/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260917/sunil123kumar__kaggriculture-wheat-microstructure/capture-fnnozbst/kaggriculture-wheat-microstructure.ipynb",
+          "sha256": "727dd89202beab5d2569cf0be9ec807f29f94db1a473b56ca2a24d19141742b0",
+          "bytes": 197741
+        },
+        {
+          "path": ".research/open_source/pulls_20260917/sunil123kumar__kaggriculture-wheat-microstructure/capture-fnnozbst/kernel-metadata.json",
+          "sha256": "ab4fe6051867fcc2399e788bdacfa4dd6c43b8d43ee8cebe813007fb985835cd",
+          "bytes": 653
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/sunil123kumar__kaggriculture-wheat-microstructure/capture-t4rxpj3i/main.py",
+          "sha256": "3ee672a404fb097a3d1e79596e2c14dce3813e06e6e215ad4aff9c88ec0d64a3",
+          "bytes": 332607,
+          "extract_kind": "b64_python"
+        }
+      ],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "uninhibitedscholar/kaggriculture-beyond-48-order-sequencing",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-17T00:07:50.236694+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull uninhibitedscholar/kaggriculture-beyond-48-order-sequencing -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\uninhibitedscholar__kaggriculture-beyond-48-order-sequencing\\capture-q7i5e09g -m",
+      "source_url": "https://www.kaggle.com/code/uninhibitedscholar/kaggriculture-beyond-48-order-sequencing",
+      "status": "no_agent_extracted",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\uninhibitedscholar__kaggriculture-beyond-48-order-sequencing\\capture-q7i5e09g\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "uninhibitedscholar/kaggriculture-beyond-48-order-sequencing",
+        "id_no": 134626213,
+        "title": "Kaggriculture Beyond-48: Order Sequencing",
+        "code_file": "kaggriculture-beyond-48-order-sequencing.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "6a4d7c27a650ae8da4c53d4b86126d8fb3746695e5102e0b28dcb2294b624234",
+      "decoded_main_sha256": null,
+      "extract_path": null,
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260917/uninhibitedscholar__kaggriculture-beyond-48-order-sequencing/capture-q7i5e09g/kaggriculture-beyond-48-order-sequencing.ipynb",
+          "sha256": "6a4d7c27a650ae8da4c53d4b86126d8fb3746695e5102e0b28dcb2294b624234",
+          "bytes": 211312
+        },
+        {
+          "path": ".research/open_source/pulls_20260917/uninhibitedscholar__kaggriculture-beyond-48-order-sequencing/capture-q7i5e09g/kernel-metadata.json",
+          "sha256": "d88fb0b34c36afbfb6ff9697a24af342946ce769db6445c04d0716d2f4b067a1",
+          "bytes": 676
+        }
+      ],
+      "extracted_files": [],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "uninhibitedscholar/kaggriculture-pipe-7-market-microstructure",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-17T00:07:55.577941+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull uninhibitedscholar/kaggriculture-pipe-7-market-microstructure -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\uninhibitedscholar__kaggriculture-pipe-7-market-microstructure\\capture-86_kb9gt -m",
+      "source_url": "https://www.kaggle.com/code/uninhibitedscholar/kaggriculture-pipe-7-market-microstructure",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260917\\uninhibitedscholar__kaggriculture-pipe-7-market-microstructure\\capture-86_kb9gt\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "uninhibitedscholar/kaggriculture-pipe-7-market-microstructure",
+        "id_no": 134626202,
+        "title": "Kaggriculture Pipe-7: Market Microstructure",
+        "code_file": "kaggriculture-pipe-7-market-microstructure.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "57e4b268c979b3fe9f2a9e3fd63c4f190ac4b90f07d3d4077926e94cf5ed02f8",
+      "decoded_main_sha256": "3ee672a404fb097a3d1e79596e2c14dce3813e06e6e215ad4aff9c88ec0d64a3",
+      "extract_path": ".research/open_source/extracted_agents/uninhibitedscholar__kaggriculture-pipe-7-market-microstructure/capture-g9udio_h/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260917/uninhibitedscholar__kaggriculture-pipe-7-market-microstructure/capture-86_kb9gt/kaggriculture-pipe-7-market-microstructure.ipynb",
+          "sha256": "57e4b268c979b3fe9f2a9e3fd63c4f190ac4b90f07d3d4077926e94cf5ed02f8",
+          "bytes": 193495
+        },
+        {
+          "path": ".research/open_source/pulls_20260917/uninhibitedscholar__kaggriculture-pipe-7-market-microstructure/capture-86_kb9gt/kernel-metadata.json",
+          "sha256": "f83c9e159f001fbfafa41d5befd3244d835553f5e1bb8d8ea25e7a22fbc4a3e5",
+          "bytes": 682
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/uninhibitedscholar__kaggriculture-pipe-7-market-microstructure/capture-g9udio_h/main.py",
+          "sha256": "3ee672a404fb097a3d1e79596e2c14dce3813e06e6e215ad4aff9c88ec0d64a3",
+          "bytes": 332607,
+          "extract_kind": "b64_python"
+        }
+      ],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    }
+  ],
+  "batch_inputs": [
+    {
+      "file": "replay_catalog/references\\tmp-oss-20260917-aasim2003__notebookb3a3ef21c3.json",
+      "captured_at": "2026-09-17T00:08:03.358721+00:00",
+      "source": "python tools/open_source_lineage_ingest.py --source aasim2003/notebookb3a3ef21c3",
+      "kind": "oss_notebook_capture_index"
+    },
+    {
+      "file": "replay_catalog/references\\tmp-oss-20260917-ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s.json",
+      "captured_at": "2026-09-17T00:07:38.266669+00:00",
+      "source": "python tools/open_source_lineage_ingest.py --source ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s",
+      "kind": "oss_notebook_capture_index"
+    },
+    {
+      "file": "replay_catalog/references\\tmp-oss-20260917-jaxa623__2780-beyond-48-0-128-128-worlds-with-95-cis.json",
+      "captured_at": "2026-09-17T00:07:34.081873+00:00",
+      "source": "python tools/open_source_lineage_ingest.py --source jaxa623/2780-beyond-48-0-128-128-worlds-with-95-cis",
+      "kind": "oss_notebook_capture_index"
+    },
+    {
+      "file": "replay_catalog/references\\tmp-oss-20260917-nathanjacob__kaggriculture-pipe-8-clean-opening.json",
+      "captured_at": "2026-09-17T00:07:45.903913+00:00",
+      "source": "python tools/open_source_lineage_ingest.py --source nathanjacob/kaggriculture-pipe-8-clean-opening",
+      "kind": "oss_notebook_capture_index"
+    },
+    {
+      "file": "replay_catalog/references\\tmp-oss-20260917-seyitkaangunes__kaggriculture-2820-score.json",
+      "captured_at": "2026-09-17T00:07:41.865225+00:00",
+      "source": "python tools/open_source_lineage_ingest.py --source seyitkaangunes/kaggriculture-2820-score",
+      "kind": "oss_notebook_capture_index"
+    },
+    {
+      "file": "replay_catalog/references\\tmp-oss-20260917-sunil123kumar__kaggriculture-wheat-microstructure.json",
+      "captured_at": "2026-09-17T00:07:50.086753+00:00",
+      "source": "python tools/open_source_lineage_ingest.py --source sunil123kumar/kaggriculture-wheat-microstructure",
+      "kind": "oss_notebook_capture_index"
+    },
+    {
+      "file": "replay_catalog/references\\tmp-oss-20260917-uninhibitedscholar__kaggriculture-beyond-48-order-sequencing.json",
+      "captured_at": "2026-09-17T00:07:55.433926+00:00",
+      "source": "python tools/open_source_lineage_ingest.py --source uninhibitedscholar/kaggriculture-beyond-48-order-sequencing",
+      "kind": "oss_notebook_capture_index"
+    },
+    {
+      "file": "replay_catalog/references\\tmp-oss-20260917-uninhibitedscholar__kaggriculture-pipe-7-market-microstructure.json",
+      "captured_at": "2026-09-17T00:07:59.550067+00:00",
+      "source": "python tools/open_source_lineage_ingest.py --source uninhibitedscholar/kaggriculture-pipe-7-market-microstructure",
+      "kind": "oss_notebook_capture_index"
+    }
+  ],
+  "dedup": {
+    "main_sha256": {
+      "3ee672a404fb097a3d1e79596e2c14dce3813e06e6e215ad4aff9c88ec0d64a3": [
+        "sunil123kumar/kaggriculture-wheat-microstructure",
+        "uninhibitedscholar/kaggriculture-pipe-7-market-microstructure"
+      ]
+    },
+    "g0_pass_digest": {}
+  }
+}
