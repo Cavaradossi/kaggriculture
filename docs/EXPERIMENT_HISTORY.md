@@ -1,5 +1,29 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 — Pipe7 commitment finance scan rejected at instrumentation
+
+- **Card / branch**: `CARD-PIPE7-COMMITMENT-FINANCE-SCAN` /
+  `exp/win/pipe7-commitment-finance`; `PRODUCTION_CANDIDATE`.
+- **Question**: can a fail-closed wrapper around Pipe7 finance a concrete parent
+  commitment by advancing only already-planned parent SELL quantities due within
+  the next 24 turns, without changing route, R95/R97, opening or terminal logic?
+- **Protocol**: preregistered fresh instrumentation seeds `6064–6067`, both seats,
+  three heterogeneous file-agent opponents. Instrumentation read trigger,
+  invariant, runtime and same-observation action-difference telemetry only; it
+  did not retain reward or enter Stage P.
+- **Result**: official `parent_due_order` instrumentation completed 24/24
+  `DONE/DONE`, zero hard failure and zero invariant/reconnect/wrapper error.
+  It observed 24 potential cash-short parent commitments, but 0 actionable
+  financed commitments, 0 transactions and 0 same-protocol action differences.
+  A parent-continuation smoke is preserved separately and was behavior-neutral.
+- **Decision**: `DECIDED_REJECT_INSTRUMENTATION_NO_ACTIONABLE_TRANSACTION`.
+  The exact Pipe7 parent-commitment financing grammar is behaviorally inert on
+  the registered panel. Do not widen the grammar or swap options post hoc.
+- **Data boundary**: Stage P `6068–6075`, validation `6076–6083`, Stage S
+  `6084–6091`, and direct Pipe7 promotion `6092–6107` stayed unread and are
+  closed. No upload, production change or latest-two action occurred.
+- **Evidence**: `src/agent/experiments/results/pipe7_commitment_finance_scan/`.
+
 ## 2026-09-17 — Pipe7 R95→R97 event link accepted as diagnostic
 
 - **Card / branch**: `CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION` /

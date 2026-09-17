@@ -93,5 +93,17 @@
     "online": "No search or fitting; wrapper overhead p99 <=50 ms and total action time remains within online overage budget."
   },
   "stop_conditions": ["artifact hash mismatch", "instrumentation trigger support below gate", "future-information leakage", "transaction invariant or reconnect failure", "Stage P non-inferiority failure", "Stage S strict-improvement failure", "Pipe7/additional-control promotion failure or saturation", "release/quota/latest-two/recoverability/package/submission_guard failure"],
-  "deliverables": ["tools/pipe7_commitment_finance_scan.py", "focused contract tests", "instrumentation and staged result JSON", "frozen candidate source/package identity if gates pass", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence and SUBMISSIONS update only after upload"]
+  "deliverables": ["tools/pipe7_commitment_finance_scan.py", "focused contract tests", "instrumentation and staged result JSON", "frozen candidate source/package identity if gates pass", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence and SUBMISSIONS update only after upload"],
+  "outcome": {
+    "decision": "DECIDED_REJECT_INSTRUMENTATION_NO_ACTIONABLE_TRANSACTION",
+    "instrumentation": "24/24 DONE/DONE, zero hard failure/error; 24 potential cash-short parent commitments observed, but 0 actionable financed commitments, 0 transactions, and 0 same-protocol action differences.",
+    "instrumentation_evidence": "src/agent/experiments/results/pipe7_commitment_finance_scan/instrumentation.json",
+    "smoke_evidence": "src/agent/experiments/results/pipe7_commitment_finance_scan/instrumentation_parent_continuation_smoke.json",
+    "stage_p_train_read": false,
+    "stage_p_validation_read": false,
+    "stage_s_holdout_read": false,
+    "pipe7_promotion_read": false,
+    "upload_performed": false,
+    "next": "STOP_AND_REPORT_NO_PLAN_READY; do not widen the financing grammar or reuse sealed splits post hoc."
+  }
 }

@@ -2,7 +2,8 @@
 
 ## 当前研究卡状态（2026-09-17，Pipe7 commitment finance scan）
 
-`CARD-PIPE7-COMMITMENT-FINANCE-SCAN` 当前为 `PLAN_READY`，class 为
+`CARD-PIPE7-COMMITMENT-FINANCE-SCAN` 已决定为
+`DECIDED_REJECT_INSTRUMENTATION_NO_ACTIONABLE_TRANSACTION`，class 为
 `PRODUCTION_CANDIDATE`、`submission_capable=true`。本卡是上一轮 `STOP_AND_REPORT`
 后的正式 portfolio synthesis：最近 Pipe7 系列已把 R95 carry、market-only round-trip、
 product-scoped sale race、terminal assignment、critical-bundle swap 与 step-1 netting
@@ -16,12 +17,15 @@ turns 内 already-planned parent SELL 前缀融资时，候选只提前最小融
 commitment；未知状态、非触发状态或任一 invariant 失败均返回 byte-equivalent Pipe7。
 本卡不改 R95/R97、opening、terminal planner、route、单位命令或 horizon grid。
 
-预注册 seed 为全新 `6064–6107`：instrumentation `6064–6067` 只读触发、行为差异、
-invariant 与 runtime，不读 reward；Stage P train `6068–6075` 先按非劣门冻结一个
-非 parent option；validation `6076–6083`、Stage S `6084–6091`、Pipe7 direct promotion
-`6092–6107` 逐门禁保持未读。完整合同见
-`src/agent/experiments/prereg/pipe7_commitment_finance_scan.json`；seed registry 已登记
-`reserved_future_blocks.pipe7_commitment_finance_scan`。
+Instrumentation `6064–6067` 完成 24/24 `DONE/DONE`、0 hard failure、0 invariant/
+reconnect/wrapper error；同观察 parent smoke 也保持行为等价。正式 `parent_due_order`
+候选观察到 24 个 potential cash-short parent commitments，但 0 actionable financed
+commitment、0 transaction、0 same-protocol action difference。按预注册 instrumentation
+门，候选在读 reward 前停止；Stage P train `6068–6075`、validation `6076–6083`、
+Stage S `6084–6091` 与 Pipe7 direct promotion `6092–6107` 全部未读并关闭。
+完整证据见 `src/agent/experiments/results/pipe7_commitment_finance_scan/`。
+当前 `STOP_AND_REPORT`，没有 `PLAN_READY`；下一卡必须重新 synthesis，不得通过放宽
+financing grammar 或换 option 追认本卡。
 
 ## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 bounded carry）
 

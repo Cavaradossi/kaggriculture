@@ -662,13 +662,13 @@
     "pipe7_commitment_finance_scan": {
       "card": "CARD-PIPE7-COMMITMENT-FINANCE-SCAN",
       "branch": "exp/win/pipe7-commitment-finance",
-      "instrumentation": {"lo": 6064, "hi": 6067, "sealed_unread": true},
-      "stage_p_train": {"lo": 6068, "hi": 6075, "sealed_unread": true},
-      "stage_p_validation": {"lo": 6076, "hi": 6083, "sealed_unread": true},
-      "stage_s_holdout": {"lo": 6084, "hi": 6091, "sealed_unread": true},
-      "pipe7_promotion_h2h": {"lo": 6092, "hi": 6107, "sealed_unread": true},
-      "status": "PLAN_READY",
-      "note": "Fresh Pipe7 parent-commitment finance card. This is not a continuation of rejected V45 next-turn seed-shortage financing and does not reuse sealed V45 splits. Later blocks stay unread until the preceding preregistered gate passes."
+      "instrumentation": {"lo": 6064, "hi": 6067, "consumed": true},
+      "stage_p_train": {"lo": 6068, "hi": 6075, "sealed_unread": true, "closed": true},
+      "stage_p_validation": {"lo": 6076, "hi": 6083, "sealed_unread": true, "closed": true},
+      "stage_s_holdout": {"lo": 6084, "hi": 6091, "sealed_unread": true, "closed": true},
+      "pipe7_promotion_h2h": {"lo": 6092, "hi": 6107, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_INSTRUMENTATION_NO_ACTIONABLE_TRANSACTION",
+      "note": "Instrumentation 6064-6067 completed 24/24 DONE with zero hard failures and 24 potential parent cash-short commitments, but no actionable financed transaction and no same-protocol action difference. Later outcome-bearing blocks stayed unread and are closed."
     },
     "pipe7_r95_replenishment_cycle": {
       "card": "CARD-PIPE7-R95-REPLENISHMENT-CYCLE",
