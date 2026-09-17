@@ -1,0 +1,70 @@
+{
+  "card_id": "CARD-V46-LOSS-REFRESH-ATTRIBUTION",
+  "class": "DIAGNOSTIC",
+  "status": "PLAN_READY",
+  "submission_capable": false,
+  "distance_to_upload": "none; diagnostic refresh only",
+  "problem_ids": ["MARKET-01", "SCHED-01", "VALUE-01", "EVAL-01"],
+  "hypothesis": {
+    "observation": "After CARD-V46-PUBLIC-LOSS-ATTRIBUTION rejected the first five V46 public losses as replay correlations, the audited V46 API window grew from 37 to 44 public games and added three new small losses: -68, -615, and -482.",
+    "assumption": "The three new losses may either confirm the previous no-local-family decision or reveal a repeated local family that was invisible in the first five losses.",
+    "falsifiable_prediction": "If the new losses contain a local repeated family, it must recur in at least two of the three new losses with the same sign, and when combined with the old five it must produce a cleaner family than CARD-V46-PUBLIC-LOSS-ATTRIBUTION found. If the new losses only add the same mixed sell/buy quantity correlations, the previous reject decision stands.",
+    "solution": "Run a refresh attribution over all eight audited public losses, but report new-loss-only recurrence separately from old-loss recurrence. A future production card can be nominated only if the new-loss-only gate passes and the combined evidence is local enough to implement as a self-developed variable."
+  },
+  "controls": {
+    "submission": {
+      "artifact_id": "ART-AHMED-V46-ISOLATED",
+      "submission_id": 56289850,
+      "catalog": "replay_catalog/submissions/56289850.json",
+      "catalog_audit": "REPLAY CATALOG OK: 45 episodes",
+      "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6"
+    },
+    "previous_card": {
+      "card_id": "CARD-V46-PUBLIC-LOSS-ATTRIBUTION",
+      "status": "DECIDED_REJECT_NO_LOCAL_REPEATED_FAMILY",
+      "decision": "src/agent/experiments/results/v46_public_loss_attribution/decision.json"
+    }
+  },
+  "unique_behavioral_change": "None. This card is read-only replay attribution; no production behavior, package, or upload changes.",
+  "data": {
+    "source_catalog": "replay_catalog/submissions/56289850.json",
+    "raw_root": "replay/submissions/56289850/episodes",
+    "old_loss_episodes_seen": [109879815, 109881854, 109885085, 109886164, 109887244],
+    "new_loss_episodes": [109888341, 109889419, 109890106],
+    "split_rules": "The first five losses are previously seen diagnostic data and cannot be reclassified as fresh. The three new losses are the only refresh evidence for changing the portfolio decision."
+  },
+  "metrics": [
+    "old-vs-new loss margin table",
+    "new-loss-only recurring product/action families",
+    "combined recurring families",
+    "final market order equality",
+    "pre-final shed/inventory leftover deltas",
+    "visible-price sell/buy cash deltas",
+    "decision whether old reject is confirmed or overturned"
+  ],
+  "gates": {
+    "input_audit": "The source catalog must audit cleanly against raw_root before analysis.",
+    "refresh_entry": "A candidate family can overturn the previous reject only if it appears in at least two of the three new losses, has same directional sign, has plausible cash scale >= the affected margins, and remains local enough to implement without replacing the parent package.",
+    "decision": "If no family passes the refresh_entry gate, record CONFIRM_PREVIOUS_REJECT and STOP_AND_REPORT_NO_PLAN_READY. If exactly one family passes, record it only as a future PRODUCTION_CANDIDATE question, not as upload authority.",
+    "forbidden": "Do not tune thresholds on the old five losses, do not claim public convergence, do not upload, do not modify production, and do not treat replay correlation as counterfactual value."
+  },
+  "budgets": {
+    "episodes": "8 public losses total, with only 3 new-loss episodes allowed to change the decision",
+    "wall_clock": "<=20 minutes",
+    "memory": "<=4 GiB",
+    "online": "no Kaggle writes, no model fitting"
+  },
+  "stop_conditions": [
+    "catalog audit failure",
+    "missing raw episode",
+    "loss episode set mismatch",
+    "parser cannot extract actions/rewards"
+  ],
+  "deliverables": [
+    "tools/v46_loss_refresh_attribution.py",
+    "src/agent/experiments/results/v46_loss_refresh_attribution/summary.json",
+    "src/agent/experiments/results/v46_loss_refresh_attribution/decision.json",
+    "docs/RESEARCH.md",
+    "docs/EXPERIMENT_HISTORY.md"
+  ]
+}

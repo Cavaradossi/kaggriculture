@@ -1,5 +1,20 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，V46 loss refresh attribution）
+
+`CARD-V46-LOSS-REFRESH-ATTRIBUTION` 为 `PLAN_READY`，class 为 `DIAGNOSTIC`、
+`submission_capable=false`。Portfolio 判断：V46 public 窗口新增 7 场公开局，其中 3 场新小负
+（`109888341=-68`、`109889419=-615`、`109890106=-482`）。这是真正新增证据，但旧五场
+败局已经被 `CARD-V46-PUBLIC-LOSS-ATTRIBUTION` 消费，不能重命名为 fresh。可复用资产是审计通过的
+45 局 V46 catalog、旧归因工具/结论和当前 raw replay。备选方向是继续等待或采样 top/live；
+由于新增败局已经存在，优先做一次严格的 refresh attribution 来判断旧的“无局部重复家族”
+结论是否被推翻。
+
+本卡不改 production、不上传、不消耗新 seed。唯一问题：新增三场败局里是否至少两场共享同方向、
+局部、现金尺度足够的机制家族，并在合并旧五场后形成比旧结论更干净的 production-candidate
+入口。若没有，记录 `CONFIRM_PREVIOUS_REJECT`，`STOP_AND_REPORT`，不登记新的 `PLAN_READY`。
+完整合同见 `src/agent/experiments/prereg/v46_loss_refresh_attribution.json`。
+
 ## 当前组合判断（2026-09-17，no PLAN_READY）
 
 当前 `STOP_AND_REPORT`，没有合格 `PLAN_READY`。最新线上只读观察：
