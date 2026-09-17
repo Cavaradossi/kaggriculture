@@ -2,7 +2,8 @@
 
 ## 当前研究卡状态（2026-09-17，Pipe7 opening microstructure）
 
-`CARD-PIPE7-OPENING-MICROSTRUCTURE` 预注册为 `PLAN_READY`，class 为
+`CARD-PIPE7-OPENING-MICROSTRUCTURE` 已决定为
+`DECIDED_REJECT_INSTRUMENTATION_NO_STEP0_TRANSFORM`，class 为
 `PRODUCTION_CANDIDATE`、`submission_capable=true`。正式 portfolio synthesis：最近 V46 loss
 refresh / tail refresh 连续确认“无局部重复可部署机制家族”，继续扩大该诊断 lane 只会消费已看过
 公开败局；Pipe7 race mirror 与 race-lost 两张自研生产候选均在 instrumentation 面板无行为差异；
@@ -16,12 +17,22 @@ step 1 仅在父包 market 前缀正好为 `SELL WHEAT 13 / BUY WHEAT 5` 时删�
 现金 `>=2860` 时 prepend `BUY WHEAT 30`；step 2 仅在本 wrapper 自己于 step 1 安排 pressure buy
 后 prepend `SELL WHEAT 30`。除此之外不改 race、sale advance、route、terminal planner、
 product scope、horizon、parent fallback 或后续 market rule。完整合同见
-`src/agent/experiments/prereg/pipe7_opening_microstructure.json`；未完成本预注册前不得运行结果实验。
+`src/agent/experiments/prereg/pipe7_opening_microstructure.json`。
 
 预注册 splits：instrumentation `6252–6255`，Stage P train `6256–6263`，Stage P validation
 `6264–6271`，Stage S holdout `6272–6279`，Pipe7 promotion `6280–6295`，双座位。Stage P
 判据为显式非劣；Stage S 和 Pipe7 promotion 才要求严格增益。任何门失败即
 `STOP_AND_REPORT`，不上传；全部门和 release checklist 通过后才允许自主上传。
+
+结果：候选构建通过，父包 SHA-256 匹配 `5f558cd3...8b95d0`；instrumentation
+`6252–6255` 对 Tschinkel、King、Two Coins 双座位共 24 局全部 `DONE/DONE`，hard failures
+0，`opening_errors=0`。候选在 step 1/2 有行为差异（4/4 seed clusters，48 个同协议动作差异），
+但预注册硬门要求的 step 0 exact opening transform 为 0/4 seed clusters；说明当前 Pipe7 父包到达
+本 wrapper 时已经是 post-transform action shape，本卡没有实现声明的单一三步 opening microstructure。
+因此停止在 instrumentation，Stage P/validation/Stage S/Pipe7 promotion 全部未读并关闭；不改 production，
+不打包，不上传。证据见
+`src/agent/experiments/results/pipe7_opening_microstructure/decision.json`。
+当前 `STOP_AND_REPORT`，没有新的 `PLAN_READY`。
 
 ## 当前研究卡状态（2026-09-17，V46 tail loss attribution）
 

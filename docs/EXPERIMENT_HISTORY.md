@@ -1,5 +1,29 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 - Pipe7 opening microstructure rejected at instrumentation
+
+- **Card / branch**: `CARD-PIPE7-OPENING-MICROSTRUCTURE` /
+  `exp/win/pipe7-opening-microstructure`.
+- **Question**: whether a self-developed, Pipe7-native WHEAT opening
+  microstructure could turn the V46/Pipe7 opening source diff into a
+  deployable production candidate without adopting V46 as a package.
+- **Protocol**: frozen Pipe7 repaired parent
+  `src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py`
+  with parent SHA-256 `5f558cd3...8b95d0`; instrumentation seeds
+  `6252-6255`, both seats, opponents Tschinkel, King, and Two Coins. Later
+  Stage P, validation, Stage S, and Pipe7 promotion blocks were gated behind
+  instrumentation.
+- **Result**: candidate build and parent identity passed. Instrumentation was
+  24/24 `DONE/DONE`, hard failures 0, `opening_errors=0`. Step 1/2 behavior
+  differed in every seed cluster (`48` same-protocol action differences), but
+  the preregistered hard gate required a step-0 exact opening transform and it
+  occurred in `0/4` seed clusters.
+- **Decision**: `DECIDED_REJECT_INSTRUMENTATION_NO_STEP0_TRANSFORM`. Stage P
+  `6256-6263`, validation `6264-6271`, Stage S `6272-6279`, and Pipe7
+  promotion `6280-6295` stayed unread and are closed. No production, package,
+  upload, or latest-two change. The observed step1/2 difference is diagnostic
+  only and cannot be used to drop the failed step0 gate post hoc.
+
 ## 2026-09-17 - V46 loss refresh attribution confirms previous reject
 
 - **Card / branch**: `CARD-V46-LOSS-REFRESH-ATTRIBUTION` /

@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-PIPE7-OPENING-MICROSTRUCTURE",
   "class": "PRODUCTION_CANDIDATE",
-  "status": "PLAN_READY",
+  "status": "DECIDED_REJECT_INSTRUMENTATION_NO_STEP0_TRANSFORM",
   "submission_capable": true,
   "distance_to_upload": "instrumentation plus Stage P train/validation plus Stage S holdout plus direct Pipe7 promotion plus release gates",
   "problem_ids": ["MARKET-01", "VALUE-01", "EVAL-01", "POLICY-01"],
@@ -130,5 +130,12 @@
     "docs/RESEARCH.md",
     "docs/EXPERIMENT_HISTORY.md",
     "release evidence and SUBMISSIONS update only after upload"
-  ]
+  ],
+  "decision": {
+    "decided_at": "2026-09-17T04:56:00+00:00",
+    "status": "DECIDED_REJECT_INSTRUMENTATION_NO_STEP0_TRANSFORM",
+    "evidence": "src/agent/experiments/results/pipe7_opening_microstructure/decision.json",
+    "summary": "Instrumentation finished 24/24 DONE/DONE with zero hard failures and behavior differences on every seed cluster, but the preregistered step-0 exact opening transform occurred in 0 seed clusters. The card stops before Stage P.",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
 }

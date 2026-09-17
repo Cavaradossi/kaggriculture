@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "card_id": "CARD-PIPE7-OPENING-MICROSTRUCTURE",
+  "status": "DECIDED_REJECT_INSTRUMENTATION_NO_STEP0_TRANSFORM",
+  "decided_at": "2026-09-17T04:56:00+00:00",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "closed; instrumentation gate failed before outcome-bearing stages",
+  "evidence": {
+    "preregistration": "src/agent/experiments/prereg/pipe7_opening_microstructure.json",
+    "candidate": "src/agent/experiments/results/pipe7_opening_microstructure/candidate.py",
+    "instrumentation": "src/agent/experiments/results/pipe7_opening_microstructure/instrumentation.json"
+  },
+  "instrumentation_summary": {
+    "games": 24,
+    "done_done": 24,
+    "hard_failures": 0,
+    "opening_transform_seed_clusters": 0,
+    "pressure_buy_seed_clusters": 4,
+    "behavior_different_seed_clusters": 4,
+    "same_protocol_action_differences": 48,
+    "opening_step0_transforms": 0,
+    "opening_step1_prefix_removed": 24,
+    "opening_pressure_buys": 24,
+    "opening_pressure_sells": 24,
+    "opening_errors": 0
+  },
+  "decision": "Reject at instrumentation. The candidate was stable and changed behavior at steps 1 and 2, but the preregistered step-0 exact opening transform did not occur in any seed cluster. The parent Pipe7 layer reaching this wrapper was already post-transformed, so the candidate did not implement the single declared three-step opening microstructure.",
+  "data_boundary": {
+    "consumed": "instrumentation seeds 6252-6255 only",
+    "unread_and_closed": ["stage_p_train 6256-6263", "stage_p_validation 6264-6271", "stage_s_holdout 6272-6279", "pipe7_promotion_h2h 6280-6295"],
+    "no_upload": true,
+    "no_production_change": true
+  },
+  "next": "STOP_AND_REPORT_NO_PLAN_READY. The step1/2 action difference may inform a future portfolio synthesis, but this card cannot be repaired or advanced by dropping the failed step0 gate post hoc."
+}
