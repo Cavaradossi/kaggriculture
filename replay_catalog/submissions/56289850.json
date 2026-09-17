@@ -8168,19 +8168,176 @@
         "OnlyFarms",
         "aaaaLiu123"
       ]
+    },
+    {
+      "bytes": 32553196,
+      "episode_id": 109901279,
+      "module_version": "1.32.7",
+      "our_seat": 0,
+      "our_seats": [
+        0
+      ],
+      "raw_path": "episode-109901279-replay.json",
+      "rewards": [
+        106292.0,
+        105893.0
+      ],
+      "seats": [
+        {
+          "crops": [
+            "CARROT",
+            "MELON",
+            "STRAWBERRY",
+            "WHEAT"
+          ],
+          "final_money": 106292.0,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ],
+          "max_quadrants": 3,
+          "operation_counts": {
+            "BUILD_COOP": 7,
+            "BUILD_PASTURE": 12,
+            "BUY_ANIMAL": 12,
+            "BUY_LAND": 2,
+            "BUY_PRODUCT": 72,
+            "BUY_SEED": 189,
+            "CARE": 398,
+            "COLLECT_FERTILIZER": 372,
+            "DIG": 35,
+            "DROP": 51,
+            "EAST": 578,
+            "FEED": 326,
+            "FERTILIZE": 113,
+            "HARVEST": 474,
+            "HIRE": 268,
+            "NORTH": 924,
+            "PASS": 501,
+            "PICKUP": 209,
+            "PLACE": 94,
+            "PLANT": 238,
+            "SELL": 449,
+            "SOUTH": 510,
+            "WATER": 1099,
+            "WEST": 871
+          },
+          "peak_animals": 17,
+          "peak_plants": 58,
+          "peak_structures": 18,
+          "reward": 106292.0,
+          "seat": 0,
+          "team": "OnlyFarms"
+        },
+        {
+          "crops": [
+            "CARROT",
+            "MELON",
+            "STRAWBERRY",
+            "WHEAT"
+          ],
+          "final_money": 105893.0,
+          "land_unlocks": [
+            {
+              "day": 0,
+              "extra_land_count": 0,
+              "hour": 0,
+              "step_index": 0,
+              "total_quadrants": 1
+            },
+            {
+              "day": 6,
+              "extra_land_count": 1,
+              "hour": 7,
+              "step_index": 151,
+              "total_quadrants": 2
+            },
+            {
+              "day": 11,
+              "extra_land_count": 2,
+              "hour": 2,
+              "step_index": 266,
+              "total_quadrants": 3
+            }
+          ],
+          "max_quadrants": 3,
+          "operation_counts": {
+            "BUILD_COOP": 7,
+            "BUILD_PASTURE": 12,
+            "BUY_ANIMAL": 12,
+            "BUY_LAND": 2,
+            "BUY_PRODUCT": 73,
+            "BUY_SEED": 189,
+            "CARE": 398,
+            "COLLECT_FERTILIZER": 372,
+            "DIG": 35,
+            "DROP": 51,
+            "EAST": 578,
+            "FEED": 326,
+            "FERTILIZE": 113,
+            "HARVEST": 474,
+            "HIRE": 268,
+            "NORTH": 924,
+            "PASS": 502,
+            "PICKUP": 209,
+            "PLACE": 94,
+            "PLANT": 237,
+            "SELL": 438,
+            "SOUTH": 510,
+            "WATER": 1099,
+            "WEST": 871
+          },
+          "peak_animals": 17,
+          "peak_plants": 58,
+          "peak_structures": 18,
+          "reward": 105893.0,
+          "seat": 1,
+          "team": "Yuta Yamazaki"
+        }
+      ],
+      "seed": 1172515426,
+      "self_play": false,
+      "sha256": "805998bc5ea4d362cdf0890cc2e101bb6375c6575a64cce7a7aee5a7c7351414",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "teams": [
+        "OnlyFarms",
+        "Yuta Yamazaki"
+      ]
     }
   ],
   "kind": "submission",
   "lineage": {
-    "git_commit": "a0a518123803e31fab95c259bc5311570ea3ab51",
+    "git_commit": "2ba3036f71cc5fa5bdd1674d696401c03ff63135",
     "package_sha256": "51ebf80cdc8038d06ab92f8a219e4b419722fd43cab70b3bf5909a58b66f2d17",
     "tag": "sub/2026-09-17-ahmed-v46-isolated-56289850"
   },
   "schema_version": 1,
   "submission_snapshot": {
-    "captured_at": "2026-09-17T03:24:26.533045+00:00",
+    "captured_at": "2026-09-17T03:29:03.697467+00:00",
     "description": "CARD-OSS-V46-ISOLATED Ahmed V46; vs Pipe7 16W0D0L seeds 6068-6083; canonical 4ea7b773",
-    "episode_listing_count": 51,
+    "episode_listing_count": 52,
     "episode_listing_scope": "latest_api_window",
     "episode_listing_window": [
       {
@@ -8539,28 +8696,35 @@
         "id": "109900203",
         "state": "EpisodeState.COMPLETED",
         "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+      },
+      {
+        "createTime": "2026-09-17 03:22:21.509000",
+        "endTime": "2026-09-17 03:24:29.199000",
+        "id": "109901279",
+        "state": "EpisodeState.COMPLETED",
+        "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
       }
     ],
     "listing_complete": false,
-    "public_score": 2712.5,
+    "public_score": 2721.1,
     "status": "SubmissionStatus.COMPLETE",
     "submitted_at": "2026-09-17 00:23:26.957000"
   },
   "summary": {
-    "bytes": 1656517336,
-    "episodes": 51,
-    "opponent_reward_mean": 95606.24,
+    "bytes": 1689070532,
+    "episodes": 52,
+    "opponent_reward_mean": 95807.94117647059,
     "our_max_quadrants_histogram": {
-      "3": 34,
+      "3": 35,
       "4": 16
     },
     "our_reward_max": 162591.0,
-    "our_reward_mean": 106863.06,
-    "our_reward_median": 105054.0,
+    "our_reward_mean": 106851.86274509804,
+    "our_reward_median": 106292.0,
     "our_reward_min": 59885.0,
     "self_play_episodes": 1,
-    "win_rate": 0.8,
-    "wins": 40
+    "win_rate": 0.803921568627451,
+    "wins": 41
   },
   "team": "OnlyFarms",
   "team_aliases": [
