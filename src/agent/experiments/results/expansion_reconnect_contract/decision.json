@@ -1,0 +1,37 @@
+{
+  "card_id": "CARD-EXPANSION-RECONNECT-CONTRACT",
+  "decided_at": "2026-09-17T06:32:00+00:00",
+  "status": "DECIDED_ACCEPT_FOUNDATION_CONTRACT_ONLY",
+  "class": "FOUNDATION",
+  "submission_capable": false,
+  "distance_to_upload": "none; diagnostic interface only",
+  "evidence": {
+    "prereg": "src/agent/experiments/prereg/expansion_reconnect_contract.json",
+    "summary": "src/agent/experiments/results/expansion_reconnect_contract/summary.json",
+    "catalog_audit": "REPLAY CATALOG OK: 86 episodes",
+    "selection": "replay_catalog/references/v46-recent5-phase-selection-2026-09-17T0608Z.json"
+  },
+  "result": {
+    "episodes": 5,
+    "missing_fields": 0,
+    "interface_accept": true,
+    "accepted_boundary": {
+      "start_step": 144,
+      "candidate_end_step": 216,
+      "reconnect_check_step": 216,
+      "parent_continuation": "steps 216..719 remain the parent tape/wrapper unless a future card explicitly defines a later reconnect point"
+    }
+  },
+  "interpretation": [
+    "The repository can now extract a deterministic day6/day9 reconnect vector for V46 recent5 using audited raw replays.",
+    "The interface covers funds, shed, carried inventory, seeds, unit positions, workers, land, crops, animals, structures, market orders, and parent action digests.",
+    "This reduces the expansion question from an informal trajectory bundle to a measurable future diagnostic boundary, but it does not implement an option, estimate value, or authorize a production candidate."
+  ],
+  "next": "STOP_AND_REPORT_NO_PLAN_READY",
+  "forbidden_conclusions": [
+    "Do not upload.",
+    "Do not modify production from this foundation card.",
+    "Do not infer that a day6-to-day9 rewrite is valuable.",
+    "Do not use rewards from these already-seen rows to choose a strategy."
+  ]
+}

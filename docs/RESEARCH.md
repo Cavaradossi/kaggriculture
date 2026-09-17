@@ -1,5 +1,33 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Expansion reconnect contract）
+
+`CARD-EXPANSION-RECONNECT-CONTRACT` 已决定为
+`DECIDED_ACCEPT_FOUNDATION_CONTRACT_ONLY`，class 为 `FOUNDATION`、
+`submission_capable=false`。本卡承接 top-live/V46 formal reconnect synthesis：
+V46 recent-5 和 top-live 都在 day 6 达到 `LAND_2`/`HERD_10`，差异集中于
+day6→day9 的 `CREW_8`/`LAND_3`/`CROPS_40` 转换；源码静态复核确认没有显式
+day6→day9 expansion policy hook，行为主要在 `_ROUTES` 磁带 continuation 里。
+
+本卡唯一问题：能否先定义一个 fail-closed reconnect contract，使未来 option extraction
+能检查资金、库存、位置、雇工、任务、土地/作物/动物状态和后续 market orders 是否能接回父包。
+完整合同见 `src/agent/experiments/prereg/expansion_reconnect_contract.json`。输入只使用已审计
+V46 recent-5 selection，不读取新 seed、不跑闭环、不改 production、不上传。
+
+结果：V46 catalog audit 通过：`REPLAY CATALOG OK: 86 episodes`。工具
+`tools/expansion_reconnect_contract.py` 对 5 条 selected rows 全部提取 day6/day9
+reconnect vector，`missing_fields=0`、`interface_accept=true`；summary/decision 见
+`src/agent/experiments/results/expansion_reconnect_contract/summary.json` 与
+`src/agent/experiments/results/expansion_reconnect_contract/decision.json`。接受的未来边界是
+`start_step=144`、`candidate_end_step=216`、`reconnect_check_step=216`，且 parent
+continuation 保持 `216..719`，除非未来卡显式定义更晚 reconnect point。
+
+结论：该卡只接受基础接口，把早扩张问题从非结构化 trajectory bundle 降为可测的 reconnect
+边界；它没有实现 option、没有估计价值、没有生产候选、没有上传权限。当前仍为
+`STOP_AND_REPORT_NO_PLAN_READY`。下一步若继续，只能另起一张有完整预注册的 DIAGNOSTIC
+option-extraction 卡，先问是否存在一个具体 day6→day9 prefix 能通过 reconnect contract；
+不得直接改 `_ROUTES` 或调阈值当作生产候选。
+
 ## 当前研究卡状态（2026-09-17，V46 deep tail refresh）
 
 `CARD-V46-DEEP-TAIL-REFRESH` 已决定为

@@ -1,0 +1,1159 @@
+{
+  "card_id": "CARD-EXPANSION-RECONNECT-CONTRACT",
+  "selection": "replay_catalog\\references\\v46-recent5-phase-selection-2026-09-17T0608Z.json",
+  "raw_root": "D:\\project\\Kaggriculture\\replay\\submissions\\56289850\\episodes",
+  "episodes": [
+    {
+      "episode_id": 109930087,
+      "seat": 1,
+      "reward": 67461.0,
+      "states": {
+        "day6": {
+          "step": 144,
+          "day": 6,
+          "hour": 0,
+          "money": 797.0,
+          "quadrants": 1,
+          "hands": 0,
+          "hires_today": 0,
+          "positions": {
+            "farmer": [
+              4,
+              4
+            ],
+            "hands": []
+          },
+          "shed": {
+            "FERTILIZER": 2,
+            "WHEAT": 16
+          },
+          "carried_inventory": {},
+          "seeds": {},
+          "crops": {
+            "MELON": 12,
+            "STRAWBERRY": 4,
+            "WHEAT": 3
+          },
+          "animals": {
+            "COW": 4,
+            "SHEEP": 2
+          },
+          "structures": {
+            "PASTURE": 6
+          },
+          "weeds": 0,
+          "market_order_count": 0,
+          "market_orders": [],
+          "unit_actions": [
+            [
+              "farmer",
+              "PASS"
+            ],
+            [
+              "hand0",
+              "PASS"
+            ],
+            [
+              "hand1",
+              "WATER"
+            ],
+            [
+              "hand2",
+              "WATER"
+            ],
+            [
+              "hand3",
+              "WATER"
+            ]
+          ]
+        },
+        "day9": {
+          "step": 216,
+          "day": 9,
+          "hour": 0,
+          "money": 1175.0,
+          "quadrants": 2,
+          "hands": 0,
+          "hires_today": 0,
+          "positions": {
+            "farmer": [
+              4,
+              4
+            ],
+            "hands": []
+          },
+          "shed": {
+            "FERTILIZER": 2,
+            "WHEAT": 26
+          },
+          "carried_inventory": {},
+          "seeds": {},
+          "crops": {
+            "MELON": 12,
+            "STRAWBERRY": 20,
+            "WHEAT": 5
+          },
+          "animals": {
+            "COW": 7,
+            "GOOSE": 1,
+            "SHEEP": 4
+          },
+          "structures": {
+            "COOP": 1,
+            "PASTURE": 12
+          },
+          "weeds": 0,
+          "market_order_count": 1,
+          "market_orders": [
+            [
+              "SELL",
+              "FERTILIZER",
+              1
+            ]
+          ],
+          "unit_actions": [
+            [
+              "farmer",
+              "DROP"
+            ],
+            [
+              "hand0",
+              "PASS"
+            ],
+            [
+              "hand1",
+              "WATER"
+            ],
+            [
+              "hand2",
+              "WATER"
+            ],
+            [
+              "hand3",
+              "WATER"
+            ],
+            [
+              "hand4",
+              "FEED"
+            ],
+            [
+              "hand5",
+              "WATER"
+            ],
+            [
+              "hand6",
+              "WATER"
+            ],
+            [
+              "hand7",
+              "PASS"
+            ]
+          ]
+        }
+      },
+      "action_windows": {
+        "day6_to_day9": {
+          "start": 144,
+          "end": 216,
+          "digest": "616f7fee13a73e48a3d6aeedbbd6b9e36ba9297d1ec53decc58dbd6fc3fa4cbf",
+          "verb_counts": {
+            "BUILD_COOP": 1,
+            "BUILD_PASTURE": 6,
+            "BUY_ANIMAL": 5,
+            "BUY_LAND": 1,
+            "BUY_PRODUCT": 14,
+            "BUY_SEED": 21,
+            "CARE": 32,
+            "COLLECT_FERTILIZER": 24,
+            "DROP": 10,
+            "EAST": 63,
+            "FEED": 25,
+            "HARVEST": 12,
+            "HIRE": 22,
+            "NORTH": 101,
+            "PASS": 49,
+            "PICKUP": 25,
+            "PLACE": 16,
+            "PLANT": 26,
+            "SELL": 23,
+            "SOUTH": 29,
+            "WATER": 96,
+            "WEST": 58
+          },
+          "expansion_relevant_counts": {
+            "BUY_LAND": 1,
+            "BUY_SEED": 21,
+            "HIRE": 22,
+            "PLANT": 26
+          }
+        },
+        "day9_to_day10": {
+          "start": 216,
+          "end": 240,
+          "digest": "db4f2eac65ecaf6b6376bda56a44d66276f67a39124afbf17d9442a0200c0807",
+          "verb_counts": {
+            "BUY_ANIMAL": 2,
+            "BUY_PRODUCT": 7,
+            "BUY_SEED": 4,
+            "CARE": 15,
+            "COLLECT_FERTILIZER": 12,
+            "DROP": 5,
+            "EAST": 24,
+            "FEED": 14,
+            "HARVEST": 6,
+            "HIRE": 8,
+            "NORTH": 36,
+            "PASS": 5,
+            "PICKUP": 8,
+            "PLACE": 6,
+            "PLANT": 4,
+            "SELL": 11,
+            "SOUTH": 9,
+            "WATER": 39,
+            "WEST": 25
+          },
+          "expansion_relevant_counts": {
+            "BUY_SEED": 4,
+            "HIRE": 8,
+            "PLANT": 4
+          }
+        }
+      },
+      "reconnect_dimensions_present": {
+        "funds": true,
+        "inventory": true,
+        "positions": true,
+        "workers": true,
+        "land_crops_animals": true,
+        "market_orders": true,
+        "parent_actions": true
+      }
+    },
+    {
+      "episode_id": 109935614,
+      "seat": 0,
+      "reward": 87675.0,
+      "states": {
+        "day6": {
+          "step": 144,
+          "day": 6,
+          "hour": 0,
+          "money": 818.0,
+          "quadrants": 1,
+          "hands": 0,
+          "hires_today": 0,
+          "positions": {
+            "farmer": [
+              4,
+              4
+            ],
+            "hands": []
+          },
+          "shed": {
+            "FERTILIZER": 2,
+            "WHEAT": 16
+          },
+          "carried_inventory": {},
+          "seeds": {},
+          "crops": {
+            "MELON": 12,
+            "STRAWBERRY": 4,
+            "WHEAT": 3
+          },
+          "animals": {
+            "COW": 4,
+            "SHEEP": 2
+          },
+          "structures": {
+            "PASTURE": 6
+          },
+          "weeds": 0,
+          "market_order_count": 0,
+          "market_orders": [],
+          "unit_actions": [
+            [
+              "farmer",
+              "PASS"
+            ],
+            [
+              "hand0",
+              "PASS"
+            ],
+            [
+              "hand1",
+              "WATER"
+            ],
+            [
+              "hand2",
+              "WATER"
+            ],
+            [
+              "hand3",
+              "WATER"
+            ]
+          ]
+        },
+        "day9": {
+          "step": 216,
+          "day": 9,
+          "hour": 0,
+          "money": 1703.0,
+          "quadrants": 2,
+          "hands": 0,
+          "hires_today": 0,
+          "positions": {
+            "farmer": [
+              4,
+              4
+            ],
+            "hands": []
+          },
+          "shed": {
+            "FERTILIZER": 2,
+            "WHEAT": 26
+          },
+          "carried_inventory": {},
+          "seeds": {},
+          "crops": {
+            "MELON": 12,
+            "STRAWBERRY": 20,
+            "WHEAT": 5
+          },
+          "animals": {
+            "COW": 8,
+            "SHEEP": 4
+          },
+          "structures": {
+            "PASTURE": 13
+          },
+          "weeds": 0,
+          "market_order_count": 1,
+          "market_orders": [
+            [
+              "SELL",
+              "FERTILIZER",
+              1
+            ]
+          ],
+          "unit_actions": [
+            [
+              "farmer",
+              "DROP"
+            ],
+            [
+              "hand0",
+              "PASS"
+            ],
+            [
+              "hand1",
+              "WATER"
+            ],
+            [
+              "hand2",
+              "WATER"
+            ],
+            [
+              "hand3",
+              "WATER"
+            ],
+            [
+              "hand4",
+              "FEED"
+            ],
+            [
+              "hand5",
+              "WATER"
+            ],
+            [
+              "hand6",
+              "WATER"
+            ],
+            [
+              "hand7",
+              "PASS"
+            ]
+          ]
+        }
+      },
+      "action_windows": {
+        "day6_to_day9": {
+          "start": 144,
+          "end": 216,
+          "digest": "3253e2bfe06cd9af3c2c342d8444665e340a028f3e9066f92848631f52450617",
+          "verb_counts": {
+            "BUILD_PASTURE": 7,
+            "BUY_ANIMAL": 4,
+            "BUY_LAND": 1,
+            "BUY_PRODUCT": 14,
+            "BUY_SEED": 21,
+            "CARE": 32,
+            "COLLECT_FERTILIZER": 24,
+            "DIG": 1,
+            "DROP": 10,
+            "EAST": 63,
+            "FEED": 25,
+            "HARVEST": 12,
+            "HIRE": 22,
+            "NORTH": 101,
+            "PASS": 49,
+            "PICKUP": 25,
+            "PLACE": 16,
+            "PLANT": 26,
+            "SELL": 24,
+            "SOUTH": 29,
+            "WATER": 95,
+            "WEST": 58
+          },
+          "expansion_relevant_counts": {
+            "BUY_LAND": 1,
+            "BUY_SEED": 21,
+            "HIRE": 22,
+            "PLANT": 26
+          }
+        },
+        "day9_to_day10": {
+          "start": 216,
+          "end": 240,
+          "digest": "b8b03196a5a345d4f1a37a519de0f6984a73a76b6e0322670be2022ce9b637a9",
+          "verb_counts": {
+            "BUY_ANIMAL": 2,
+            "BUY_PRODUCT": 7,
+            "BUY_SEED": 2,
+            "CARE": 15,
+            "COLLECT_FERTILIZER": 12,
+            "DROP": 5,
+            "EAST": 22,
+            "FEED": 14,
+            "HARVEST": 6,
+            "HIRE": 8,
+            "NORTH": 36,
+            "PASS": 8,
+            "PICKUP": 8,
+            "PLACE": 6,
+            "PLANT": 4,
+            "SELL": 12,
+            "SOUTH": 9,
+            "WATER": 39,
+            "WEST": 24
+          },
+          "expansion_relevant_counts": {
+            "BUY_SEED": 2,
+            "HIRE": 8,
+            "PLANT": 4
+          }
+        }
+      },
+      "reconnect_dimensions_present": {
+        "funds": true,
+        "inventory": true,
+        "positions": true,
+        "workers": true,
+        "land_crops_animals": true,
+        "market_orders": true,
+        "parent_actions": true
+      }
+    },
+    {
+      "episode_id": 109935956,
+      "seat": 1,
+      "reward": 100104.0,
+      "states": {
+        "day6": {
+          "step": 144,
+          "day": 6,
+          "hour": 0,
+          "money": 797.0,
+          "quadrants": 1,
+          "hands": 0,
+          "hires_today": 0,
+          "positions": {
+            "farmer": [
+              4,
+              4
+            ],
+            "hands": []
+          },
+          "shed": {
+            "FERTILIZER": 2,
+            "WHEAT": 16
+          },
+          "carried_inventory": {},
+          "seeds": {},
+          "crops": {
+            "MELON": 12,
+            "STRAWBERRY": 4,
+            "WHEAT": 3
+          },
+          "animals": {
+            "COW": 4,
+            "SHEEP": 2
+          },
+          "structures": {
+            "PASTURE": 6
+          },
+          "weeds": 0,
+          "market_order_count": 0,
+          "market_orders": [],
+          "unit_actions": [
+            [
+              "farmer",
+              "PASS"
+            ],
+            [
+              "hand0",
+              "PASS"
+            ],
+            [
+              "hand1",
+              "WATER"
+            ],
+            [
+              "hand2",
+              "WATER"
+            ],
+            [
+              "hand3",
+              "WATER"
+            ]
+          ]
+        },
+        "day9": {
+          "step": 216,
+          "day": 9,
+          "hour": 0,
+          "money": 1268.0,
+          "quadrants": 2,
+          "hands": 0,
+          "hires_today": 0,
+          "positions": {
+            "farmer": [
+              4,
+              4
+            ],
+            "hands": []
+          },
+          "shed": {
+            "FERTILIZER": 2,
+            "WHEAT": 26
+          },
+          "carried_inventory": {},
+          "seeds": {},
+          "crops": {
+            "MELON": 12,
+            "STRAWBERRY": 20,
+            "WHEAT": 5
+          },
+          "animals": {
+            "COW": 6,
+            "GOOSE": 2,
+            "SHEEP": 4
+          },
+          "structures": {
+            "COOP": 2,
+            "PASTURE": 11
+          },
+          "weeds": 0,
+          "market_order_count": 1,
+          "market_orders": [
+            [
+              "SELL",
+              "FERTILIZER",
+              1
+            ]
+          ],
+          "unit_actions": [
+            [
+              "farmer",
+              "DROP"
+            ],
+            [
+              "hand0",
+              "PASS"
+            ],
+            [
+              "hand1",
+              "WATER"
+            ],
+            [
+              "hand2",
+              "WATER"
+            ],
+            [
+              "hand3",
+              "WATER"
+            ],
+            [
+              "hand4",
+              "FEED"
+            ],
+            [
+              "hand5",
+              "WATER"
+            ],
+            [
+              "hand6",
+              "WATER"
+            ],
+            [
+              "hand7",
+              "PASS"
+            ]
+          ]
+        }
+      },
+      "action_windows": {
+        "day6_to_day9": {
+          "start": 144,
+          "end": 216,
+          "digest": "abae1bb53553a28c1845154977834b05467aad6941b3aa1e2961b68bcac3b417",
+          "verb_counts": {
+            "BUILD_COOP": 2,
+            "BUILD_PASTURE": 5,
+            "BUY_ANIMAL": 4,
+            "BUY_LAND": 1,
+            "BUY_PRODUCT": 12,
+            "BUY_SEED": 21,
+            "CARE": 32,
+            "COLLECT_FERTILIZER": 24,
+            "DROP": 10,
+            "EAST": 63,
+            "FEED": 25,
+            "HARVEST": 12,
+            "HIRE": 22,
+            "NORTH": 101,
+            "PASS": 49,
+            "PICKUP": 25,
+            "PLACE": 16,
+            "PLANT": 26,
+            "SELL": 21,
+            "SOUTH": 29,
+            "WATER": 96,
+            "WEST": 58
+          },
+          "expansion_relevant_counts": {
+            "BUY_LAND": 1,
+            "BUY_SEED": 21,
+            "HIRE": 22,
+            "PLANT": 26
+          }
+        },
+        "day9_to_day10": {
+          "start": 216,
+          "end": 240,
+          "digest": "db4f2eac65ecaf6b6376bda56a44d66276f67a39124afbf17d9442a0200c0807",
+          "verb_counts": {
+            "BUY_ANIMAL": 2,
+            "BUY_PRODUCT": 7,
+            "BUY_SEED": 4,
+            "CARE": 15,
+            "COLLECT_FERTILIZER": 12,
+            "DROP": 5,
+            "EAST": 24,
+            "FEED": 14,
+            "HARVEST": 6,
+            "HIRE": 8,
+            "NORTH": 36,
+            "PASS": 5,
+            "PICKUP": 8,
+            "PLACE": 6,
+            "PLANT": 4,
+            "SELL": 11,
+            "SOUTH": 9,
+            "WATER": 39,
+            "WEST": 25
+          },
+          "expansion_relevant_counts": {
+            "BUY_SEED": 4,
+            "HIRE": 8,
+            "PLANT": 4
+          }
+        }
+      },
+      "reconnect_dimensions_present": {
+        "funds": true,
+        "inventory": true,
+        "positions": true,
+        "workers": true,
+        "land_crops_animals": true,
+        "market_orders": true,
+        "parent_actions": true
+      }
+    },
+    {
+      "episode_id": 109938194,
+      "seat": 0,
+      "reward": 73614.0,
+      "states": {
+        "day6": {
+          "step": 144,
+          "day": 6,
+          "hour": 0,
+          "money": 798.0,
+          "quadrants": 1,
+          "hands": 0,
+          "hires_today": 0,
+          "positions": {
+            "farmer": [
+              4,
+              4
+            ],
+            "hands": []
+          },
+          "shed": {
+            "FERTILIZER": 2,
+            "WHEAT": 16
+          },
+          "carried_inventory": {},
+          "seeds": {},
+          "crops": {
+            "MELON": 12,
+            "STRAWBERRY": 4,
+            "WHEAT": 3
+          },
+          "animals": {
+            "COW": 4,
+            "SHEEP": 2
+          },
+          "structures": {
+            "PASTURE": 6
+          },
+          "weeds": 0,
+          "market_order_count": 0,
+          "market_orders": [],
+          "unit_actions": [
+            [
+              "farmer",
+              "PASS"
+            ],
+            [
+              "hand0",
+              "PASS"
+            ],
+            [
+              "hand1",
+              "WATER"
+            ],
+            [
+              "hand2",
+              "WATER"
+            ],
+            [
+              "hand3",
+              "WATER"
+            ]
+          ]
+        },
+        "day9": {
+          "step": 216,
+          "day": 9,
+          "hour": 0,
+          "money": 1340.0,
+          "quadrants": 2,
+          "hands": 0,
+          "hires_today": 0,
+          "positions": {
+            "farmer": [
+              4,
+              4
+            ],
+            "hands": []
+          },
+          "shed": {
+            "FERTILIZER": 2,
+            "WHEAT": 26
+          },
+          "carried_inventory": {},
+          "seeds": {},
+          "crops": {
+            "MELON": 12,
+            "STRAWBERRY": 20,
+            "WHEAT": 5
+          },
+          "animals": {
+            "COW": 6,
+            "GOOSE": 2,
+            "SHEEP": 4
+          },
+          "structures": {
+            "COOP": 2,
+            "PASTURE": 11
+          },
+          "weeds": 0,
+          "market_order_count": 1,
+          "market_orders": [
+            [
+              "SELL",
+              "FERTILIZER",
+              1
+            ]
+          ],
+          "unit_actions": [
+            [
+              "farmer",
+              "DROP"
+            ],
+            [
+              "hand0",
+              "PASS"
+            ],
+            [
+              "hand1",
+              "WATER"
+            ],
+            [
+              "hand2",
+              "WATER"
+            ],
+            [
+              "hand3",
+              "WATER"
+            ],
+            [
+              "hand4",
+              "FEED"
+            ],
+            [
+              "hand5",
+              "WATER"
+            ],
+            [
+              "hand6",
+              "WATER"
+            ],
+            [
+              "hand7",
+              "PASS"
+            ]
+          ]
+        }
+      },
+      "action_windows": {
+        "day6_to_day9": {
+          "start": 144,
+          "end": 216,
+          "digest": "abae1bb53553a28c1845154977834b05467aad6941b3aa1e2961b68bcac3b417",
+          "verb_counts": {
+            "BUILD_COOP": 2,
+            "BUILD_PASTURE": 5,
+            "BUY_ANIMAL": 4,
+            "BUY_LAND": 1,
+            "BUY_PRODUCT": 12,
+            "BUY_SEED": 21,
+            "CARE": 32,
+            "COLLECT_FERTILIZER": 24,
+            "DROP": 10,
+            "EAST": 63,
+            "FEED": 25,
+            "HARVEST": 12,
+            "HIRE": 22,
+            "NORTH": 101,
+            "PASS": 49,
+            "PICKUP": 25,
+            "PLACE": 16,
+            "PLANT": 26,
+            "SELL": 21,
+            "SOUTH": 29,
+            "WATER": 96,
+            "WEST": 58
+          },
+          "expansion_relevant_counts": {
+            "BUY_LAND": 1,
+            "BUY_SEED": 21,
+            "HIRE": 22,
+            "PLANT": 26
+          }
+        },
+        "day9_to_day10": {
+          "start": 216,
+          "end": 240,
+          "digest": "b8b03196a5a345d4f1a37a519de0f6984a73a76b6e0322670be2022ce9b637a9",
+          "verb_counts": {
+            "BUY_ANIMAL": 2,
+            "BUY_PRODUCT": 7,
+            "BUY_SEED": 2,
+            "CARE": 15,
+            "COLLECT_FERTILIZER": 12,
+            "DROP": 5,
+            "EAST": 22,
+            "FEED": 14,
+            "HARVEST": 6,
+            "HIRE": 8,
+            "NORTH": 36,
+            "PASS": 8,
+            "PICKUP": 8,
+            "PLACE": 6,
+            "PLANT": 4,
+            "SELL": 12,
+            "SOUTH": 9,
+            "WATER": 39,
+            "WEST": 24
+          },
+          "expansion_relevant_counts": {
+            "BUY_SEED": 2,
+            "HIRE": 8,
+            "PLANT": 4
+          }
+        }
+      },
+      "reconnect_dimensions_present": {
+        "funds": true,
+        "inventory": true,
+        "positions": true,
+        "workers": true,
+        "land_crops_animals": true,
+        "market_orders": true,
+        "parent_actions": true
+      }
+    },
+    {
+      "episode_id": 109938804,
+      "seat": 1,
+      "reward": 70644.0,
+      "states": {
+        "day6": {
+          "step": 144,
+          "day": 6,
+          "hour": 0,
+          "money": 819.0,
+          "quadrants": 1,
+          "hands": 0,
+          "hires_today": 0,
+          "positions": {
+            "farmer": [
+              4,
+              4
+            ],
+            "hands": []
+          },
+          "shed": {
+            "FERTILIZER": 2,
+            "WHEAT": 16
+          },
+          "carried_inventory": {},
+          "seeds": {},
+          "crops": {
+            "MELON": 12,
+            "STRAWBERRY": 4,
+            "WHEAT": 3
+          },
+          "animals": {
+            "COW": 4,
+            "SHEEP": 2
+          },
+          "structures": {
+            "PASTURE": 6
+          },
+          "weeds": 0,
+          "market_order_count": 0,
+          "market_orders": [],
+          "unit_actions": [
+            [
+              "farmer",
+              "PASS"
+            ],
+            [
+              "hand0",
+              "PASS"
+            ],
+            [
+              "hand1",
+              "WATER"
+            ],
+            [
+              "hand2",
+              "WATER"
+            ],
+            [
+              "hand3",
+              "WATER"
+            ]
+          ]
+        },
+        "day9": {
+          "step": 216,
+          "day": 9,
+          "hour": 0,
+          "money": 1299.0,
+          "quadrants": 2,
+          "hands": 0,
+          "hires_today": 0,
+          "positions": {
+            "farmer": [
+              4,
+              4
+            ],
+            "hands": []
+          },
+          "shed": {
+            "FERTILIZER": 2,
+            "WHEAT": 26
+          },
+          "carried_inventory": {},
+          "seeds": {},
+          "crops": {
+            "MELON": 12,
+            "STRAWBERRY": 20,
+            "WHEAT": 5
+          },
+          "animals": {
+            "COW": 6,
+            "GOOSE": 2,
+            "SHEEP": 4
+          },
+          "structures": {
+            "COOP": 2,
+            "PASTURE": 11
+          },
+          "weeds": 0,
+          "market_order_count": 1,
+          "market_orders": [
+            [
+              "SELL",
+              "FERTILIZER",
+              1
+            ]
+          ],
+          "unit_actions": [
+            [
+              "farmer",
+              "DROP"
+            ],
+            [
+              "hand0",
+              "PASS"
+            ],
+            [
+              "hand1",
+              "WATER"
+            ],
+            [
+              "hand2",
+              "WATER"
+            ],
+            [
+              "hand3",
+              "WATER"
+            ],
+            [
+              "hand4",
+              "FEED"
+            ],
+            [
+              "hand5",
+              "WATER"
+            ],
+            [
+              "hand6",
+              "WATER"
+            ],
+            [
+              "hand7",
+              "PASS"
+            ]
+          ]
+        }
+      },
+      "action_windows": {
+        "day6_to_day9": {
+          "start": 144,
+          "end": 216,
+          "digest": "abae1bb53553a28c1845154977834b05467aad6941b3aa1e2961b68bcac3b417",
+          "verb_counts": {
+            "BUILD_COOP": 2,
+            "BUILD_PASTURE": 5,
+            "BUY_ANIMAL": 4,
+            "BUY_LAND": 1,
+            "BUY_PRODUCT": 12,
+            "BUY_SEED": 21,
+            "CARE": 32,
+            "COLLECT_FERTILIZER": 24,
+            "DROP": 10,
+            "EAST": 63,
+            "FEED": 25,
+            "HARVEST": 12,
+            "HIRE": 22,
+            "NORTH": 101,
+            "PASS": 49,
+            "PICKUP": 25,
+            "PLACE": 16,
+            "PLANT": 26,
+            "SELL": 21,
+            "SOUTH": 29,
+            "WATER": 96,
+            "WEST": 58
+          },
+          "expansion_relevant_counts": {
+            "BUY_LAND": 1,
+            "BUY_SEED": 21,
+            "HIRE": 22,
+            "PLANT": 26
+          }
+        },
+        "day9_to_day10": {
+          "start": 216,
+          "end": 240,
+          "digest": "b8b03196a5a345d4f1a37a519de0f6984a73a76b6e0322670be2022ce9b637a9",
+          "verb_counts": {
+            "BUY_ANIMAL": 2,
+            "BUY_PRODUCT": 7,
+            "BUY_SEED": 2,
+            "CARE": 15,
+            "COLLECT_FERTILIZER": 12,
+            "DROP": 5,
+            "EAST": 22,
+            "FEED": 14,
+            "HARVEST": 6,
+            "HIRE": 8,
+            "NORTH": 36,
+            "PASS": 8,
+            "PICKUP": 8,
+            "PLACE": 6,
+            "PLANT": 4,
+            "SELL": 12,
+            "SOUTH": 9,
+            "WATER": 39,
+            "WEST": 24
+          },
+          "expansion_relevant_counts": {
+            "BUY_SEED": 2,
+            "HIRE": 8,
+            "PLANT": 4
+          }
+        }
+      },
+      "reconnect_dimensions_present": {
+        "funds": true,
+        "inventory": true,
+        "positions": true,
+        "workers": true,
+        "land_crops_animals": true,
+        "market_orders": true,
+        "parent_actions": true
+      }
+    }
+  ],
+  "missing_fields": [],
+  "exact_future_boundary": {
+    "start_step": 144,
+    "candidate_end_step": 216,
+    "reconnect_check_step": 216,
+    "parent_continuation": "steps 216..719 remain the parent tape/wrapper unless a future card explicitly defines a later reconnect point",
+    "required_state_fields": [
+      "money",
+      "shed",
+      "carried_inventory",
+      "seeds",
+      "positions",
+      "hands",
+      "quadrants",
+      "crops",
+      "animals",
+      "structures",
+      "market_orders",
+      "day6_to_day9 parent action digest"
+    ]
+  },
+  "interface_accept": true,
+  "decision": "DECIDED_ACCEPT_FOUNDATION_CONTRACT_ONLY",
+  "next": "STOP_AND_REPORT_NO_PLAN_READY"
+}

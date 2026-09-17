@@ -1,5 +1,27 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 - Expansion reconnect contract accepted as foundation
+
+- **Card / branch**: `CARD-EXPANSION-RECONNECT-CONTRACT` /
+  `exp/win/expansion-reconnect-contract`; `FOUNDATION`, not submission capable.
+- **Question**: whether the day6-to-day9 expansion gap can be expressed as a
+  fail-closed reconnect interface before any option extraction or production
+  candidate is attempted.
+- **Protocol**: preregistered a read-only extractor over the audited V46 recent5
+  selection. No production code, closed-loop games, new seeds, package, upload,
+  or reward-based strategy choice. The V46 submission catalog audited as
+  `REPLAY CATALOG OK: 86 episodes`.
+- **Result**: `tools/expansion_reconnect_contract.py` extracted day6/day9 state
+  vectors for all five selected rows, with `missing_fields=0` and
+  `interface_accept=true`. The accepted future boundary is
+  `start_step=144`, `candidate_end_step=216`, `reconnect_check_step=216`, with
+  parent continuation from `216..719` unless a future card defines a later
+  reconnect point.
+- **Decision**: `DECIDED_ACCEPT_FOUNDATION_CONTRACT_ONLY`. This creates a
+  measurable interface for future option extraction, but it does not implement
+  an option, estimate value, authorize a production candidate, or permit upload.
+- **Evidence**: `src/agent/experiments/results/expansion_reconnect_contract/`.
+
 ## 2026-09-17 - V46 deep tail refresh confirms coarse-only reject
 
 - **Card / branch**: `CARD-V46-DEEP-TAIL-REFRESH` /

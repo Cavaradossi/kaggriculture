@@ -1,0 +1,74 @@
+{
+  "card_id": "CARD-EXPANSION-RECONNECT-CONTRACT",
+  "class": "FOUNDATION",
+  "status": "DECIDED_ACCEPT_FOUNDATION_CONTRACT_ONLY",
+  "submission_capable": false,
+  "distance_to_upload": "none; defines and tests a diagnostic interface only",
+  "problem_ids": ["TAPE-01", "SCHED-01", "ECON-01", "VALUE-01", "EVAL-01"],
+  "hypothesis": {
+    "observation": "Two top-live samples and a formal V46 recent5 comparison show the durable gap is not LAND_2/HERD_10, which V46 already reaches on day 6, but the coupled day6-to-day9 transition to CREW_8, LAND_3, and CROPS_40. Static source probing found no named expansion policy hook; the behavior lives mainly in _ROUTES tape continuation.",
+    "assumption": "Before any production candidate can safely alter this trajectory, we need a compact reconnect contract that can describe whether a proposed prefix still reconnects to parent funds, inventory, unit positions, worker count, pending tasks, land/crop/animal state, and downstream market orders.",
+    "falsifiable_prediction": "If the current evidence is usable, a read-only profiler over audited V46 replays should produce a deterministic day6/day9 reconnect vector with stable fields and explicit fail-closed gaps. If the profiler cannot extract these fields, produces unstable/missing vectors, or cannot distinguish V46's day6-to-day9 transition from top-live milestones without using future rewards, the reconnect idea remains DRAFT and no implementation card is allowed.",
+    "solution": "Build a bounded diagnostic tool that reads existing audited replay JSON only, extracts day6/day9 state vectors for the selected V46 recent5 rows, summarizes required reconnect dimensions, and emits a contract gap report. The tool must not modify production, run games, consume new seeds, upload, or use terminal reward as a selection metric."
+  },
+  "controls": {
+    "source_submission": {
+      "artifact_id": "ART-AHMED-V46-ISOLATED",
+      "submission_id": 56289850,
+      "catalog": "replay_catalog/submissions/56289850.json",
+      "raw_root": "replay/submissions/56289850/episodes",
+      "catalog_audit_required": true
+    },
+    "reference_evidence": [
+      "src/agent/experiments/results/top_live_v46_reconnect_synthesis_20260917/summary.json",
+      "src/agent/experiments/results/top_live_v46_reconnect_synthesis_20260917/source_static_probe.json",
+      "replay_catalog/references/v46-recent5-phase-selection-2026-09-17T0608Z.json",
+      "replay_catalog/references/v46-recent5-phase-profile-2026-09-17T0608Z.json"
+    ]
+  },
+  "unique_behavioral_change": "None. This card is a read-only diagnostic interface and evidence contract; production behavior, package contents, and submissions are unchanged.",
+  "data": {
+    "input_selection": "replay_catalog/references/v46-recent5-phase-selection-2026-09-17T0608Z.json",
+    "decision_rows": [109930087, 109935614, 109935956, 109938194, 109938804],
+    "split_rules": "All five rows are already-seen diagnostic data. This card may define extraction fields and report interface coverage only; it cannot tune or evaluate a candidate, and it cannot use rewards to choose a strategy."
+  },
+  "metrics": [
+    "day6 and day9 state vector extraction success",
+    "funds, shed, carried inventory, seeds, land count, hands, planted crop counts, animal counts, unit positions, and market order prefix availability",
+    "parent continuation action digest for steps 144-216 and 216-240",
+    "missing-field and non-reconnectable-dimension counts",
+    "whether a future option-extraction card can be preregistered from exact state/action interfaces"
+  ],
+  "gates": {
+    "input_audit": "The V46 submission catalog must audit cleanly against raw_root before extraction.",
+    "interface_accept": "All five selected rows must produce day6/day9 vectors with the required fields, and the report must name at least one exact future intervention boundary without using rewards or post-hoc thresholds.",
+    "decision": "If interface_accept passes, record DECIDED_ACCEPT_FOUNDATION_CONTRACT_ONLY and leave at most a DRAFT future diagnostic design note, not PLAN_READY. If it fails, record DECIDED_REJECT_NO_RECONNECT_INTERFACE and STOP_AND_REPORT_NO_PLAN_READY.",
+    "forbidden": "Do not modify production, do not run closed-loop games, do not upload, do not infer V46 convergence or top-live win rate, and do not promote a production candidate from this foundation card."
+  },
+  "budgets": {
+    "episodes": "5 existing V46 public rows only",
+    "wall_clock": "<=20 minutes",
+    "memory": "<=4 GiB",
+    "online": "none"
+  },
+  "stop_conditions": [
+    "catalog audit failure",
+    "missing raw episode",
+    "selected episode set mismatch",
+    "parser cannot extract day6/day9 observations or parent action windows"
+  ],
+  "deliverables": [
+    "tools/expansion_reconnect_contract.py",
+    "src/agent/experiments/results/expansion_reconnect_contract/summary.json",
+    "src/agent/experiments/results/expansion_reconnect_contract/decision.json",
+    "docs/RESEARCH.md",
+    "docs/EXPERIMENT_HISTORY.md"
+  ],
+  "decision": {
+    "decided_at": "2026-09-17T06:32:00+00:00",
+    "status": "DECIDED_ACCEPT_FOUNDATION_CONTRACT_ONLY",
+    "evidence": "src/agent/experiments/results/expansion_reconnect_contract/decision.json",
+    "summary": "The read-only extractor produced complete day6/day9 reconnect vectors for all five selected V46 rows with zero missing fields. This accepts the interface contract only; it does not implement or value an option.",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
+}
