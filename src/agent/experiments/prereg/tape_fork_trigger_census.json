@@ -1,0 +1,39 @@
+{
+  "card_id": "CARD-TAPE-FORK-TRIGGER-CENSUS",
+  "class": "DIAGNOSTIC",
+  "status": "PLAN_READY",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "problem_ids": ["TAPE-01", "VALUE-01", "EVAL-01"],
+  "hypothesis": {
+    "observation": "Race-family production candidates now fail at instrumentation because their proposed mechanisms do not trigger on the heterogeneous panel. STRATEGY.md requires Stage 1 tape work to measure trigger_rate x single-event value before choosing F1-F4 fork points.",
+    "assumption": "A small live-opponent census of production submitted-action tapes can identify which named fork family has enough coverage and margin dispersion to justify a later production-candidate Stage 1 search card.",
+    "falsifiable_prediction": "Fresh live-opponent records over Tschinkel, King, and Two Coins will produce auditable F1-F4 fork metadata, valid tape identities, and at least one fork family with non-trivial coverage and outcome dispersion; if all forks are saturated or nearly constant, Stage 1 should not be opened yet.",
+    "solution": "Record production tapes via IsolatedFileAgent against frozen heterogeneous opponents, extract F1 first-two shops, F2 yarn flag, F3 final plan presence, F4 later shop unlock counts, route/OOD labels, rewards and margins, then summarize coverage and margin dispersion by fork family."
+  },
+  "controls": {
+    "production_source": {"path": "main.py", "entrypoint": "agent"},
+    "engine": {"version": "kaggle-environments==1.32.7", "source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"},
+    "foundation_basis": {"card": "CARD-OFFLINE-TAPE-FACTORY", "status": "DECIDED_ACCEPT_FOUNDATION", "evidence": "src/agent/experiments/results/offline_tape_factory/decision.json"}
+  },
+  "unique_behavioral_change": "None. This card records production behavior only; it does not create a candidate, alter root main.py/actions.json, run Stage 1 beam, or upload.",
+  "data": {
+    "survey_seeds": [6248, 6249, 6250, 6251],
+    "seats": "both",
+    "opponents": {
+      "tschinkel_router": {"path": "tests/fixtures/submissions/tschinkel/main.py", "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"},
+      "king_buy30": {"path": "tests/fixtures/submissions/king/main.py", "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def"},
+      "two_coins": {"path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py", "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc"}
+    },
+    "split_rules": "This is a diagnostic census only. It consumes seeds 6248-6251 for fork metadata and reward/margin dispersion. No validation, holdout, promotion, upload, or candidate selection occurs on this card."
+  },
+  "metrics": ["DONE/DONE and crash/error rate", "action count and digest", "F1 pair coverage", "F2 yarn flag coverage", "F3 final-plan presence", "F4 later unlock count", "route kind and OOD labels", "reward and game margin dispersion by fork family"],
+  "gates": {
+    "survey": "All 24 games finish DONE/DONE with zero agent failure; every row has 719 submitted actions and fork metadata; opponent source hashes match prereg; route labels are not unknown for plan 0. Otherwise stop with diagnostic failure.",
+    "decision": "If one fork family has coverage >=4 seed clusters and non-zero margin dispersion, record it as the preferred next production-candidate entry point. If not, STOP_AND_REPORT with no PLAN_READY.",
+    "forbidden": "No Stage 1 search, no candidate implementation, no production change, no upload."
+  },
+  "budgets": {"survey_games": "4 seeds x 3 opponents x 2 seats = 24 production recordings", "wall_clock": "<=10 minutes, workers=1", "memory": "<=4 GiB", "online": "no network, credentials, fitting, or package build"},
+  "stop_conditions": ["opponent hash mismatch", "recording failure", "not DONE/DONE", "missing fork metadata", "plan 0 marked unknown", "runtime over budget"],
+  "deliverables": ["tools/tape_fork_trigger_census.py", "src/agent/experiments/results/tape_fork_trigger_census/survey.json", "contract tests", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md"]
+}

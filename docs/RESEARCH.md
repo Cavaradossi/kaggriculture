@@ -1,5 +1,21 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Tape fork trigger census）
+
+`CARD-TAPE-FORK-TRIGGER-CENSUS` 现为 `PLAN_READY`，class 为 `DIAGNOSTIC`、
+`submission_capable=false`。Portfolio 判断：最大瓶颈已经从 race-family 单点机制转为自研分叉选择本身。
+两个 race 生产候选均在异构 instrumentation 面板零触发，继续调同类 trigger 不会降低不确定性；`STRATEGY.md`
+要求 Stage 1 tape 搜索前先测 F1–F4 的触发率与价值代理。可复用资产是
+`CARD-OFFLINE-TAPE-FACTORY` 录回放、`tools/tape_factory.py`、`tape_ood.py`、IsolatedFileAgent
+和 Tschinkel/King/Two Coins 异构面板。
+
+本卡不实现候选、不跑 Stage 1 beam、不改 production、不上传。唯一工作是用 root `main.py` 生产行为，
+fresh seeds `6248–6251`、三异构对手、双座位共 24 局，记录 submitted-action tape 的 F1 首两店、
+F2 yarn flag、F3 终局 plan、F4 后续 shop unlock 次数、route/OOD 标签、reward 和 margin dispersion。
+若某个 fork family 覆盖至少 4 个 seed cluster 且 margin dispersion 非零，则只登记为下一张
+PRODUCTION_CANDIDATE 的优先入口；否则 `STOP_AND_REPORT`。完整合同见
+`src/agent/experiments/prereg/tape_fork_trigger_census.json`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 race lost planned-window）
 
 `CARD-PIPE7-RACE-LOST-PLAN` 已决定为 `DECIDED_REJECT_INSTRUMENTATION_NO_LOST_RACE_OR_BEHAVIOR`，class 为 `PRODUCTION_CANDIDATE`、

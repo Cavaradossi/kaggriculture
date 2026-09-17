@@ -48,7 +48,8 @@
     "5976-6019",
     "6064-6159",
     "6160-6203",
-    "6204-6247"
+    "6204-6247",
+    "6248-6251"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -1012,6 +1013,12 @@
       "stage_s_holdout": {"lo": 6224, "hi": 6231, "sealed_unread": true, "closed": true},
       "pipe7_promotion_h2h": {"lo": 6232, "hi": 6247, "sealed_unread": true, "closed": true},
       "status": "DECIDED_REJECT_INSTRUMENTATION_NO_LOST_RACE_OR_BEHAVIOR"
+    },
+    "tape_fork_trigger_census": {
+      "card": "CARD-TAPE-FORK-TRIGGER-CENSUS",
+      "branch": "exp/win/tape-fork-trigger-census",
+      "survey": {"lo": 6248, "hi": 6251, "reserved": true},
+      "status": "PLAN_READY"
     }
   },
   "e0_calibrate": [
