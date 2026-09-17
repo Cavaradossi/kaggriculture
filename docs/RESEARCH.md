@@ -99,6 +99,16 @@ V46 `56289850` 与 Pipe7 `56280528`，publicScore 分别为 `2809.8` / `2675.5`�
 尾部败局，也没有单独构成比旧 tail refresh 更强的新证据。继续等待更多公开局或新的定性失败；
 不得因当前 V46 publicScore 高于 Pipe7 就宣称收敛、最终强弱或自研成果。
 
+新鲜外部参照：完整 leaderboard 快照 **2026-09-17T05:16:44.236388+00:00**
+显示榜首 Majkel1337 `3180.9`，OnlyFarms rank `167`、score `2800.7`；证据见
+`replay_catalog/references/leaderboard-2026-09-17.json`。随后同步当前 top 5 每队最近 1 场
+public replay，`top-live` 捕获 **2026-09-17T05:17:41.541433+00:00**，当前选择集为
+Majkel1337/DSM/SpaTaro/Unknown Mother-Goose/Sida Zuo，证据见
+`replay_catalog/references/top-live-2026-09-17.json`；catalog audit 通过，累计 raw catalog
+156 局，当前 phase profile sequences=5，见
+`replay_catalog/references/top-live-phase-profile-2026-09-17.json`。该 top-live 小样本只生成
+机制假设和异构参照，不是胜率 oracle、不是 leaderboard leader 闭环，也不授权上传。
+
 Portfolio synthesis：最大瓶颈仍是没有可部署的自研单变量入口。已审计线索中，race mirror
 与 race lost-window 两个 PRODUCTION_CANDIDATE 在 instrumentation 零触发；tape F1-F4 census
 没有可部署分叉；V46 五场公开小负局归因没有重复、局部、现金尺度足够的机制家族；R95/R97
@@ -109,9 +119,10 @@ bounded carry 过 Stage P 非劣但 Stage S Wilson 失败；V46/V46-family 整�
 最有价值的下一问题必须来自新的证据来源，而不是继续微调已关闭 lane：V46 公开窗新增
 `-123/-588` 两场小负，但旧卡已用更强的 `-1208` 败局确认“无局部重复家族”。因此当前
 不登记新的 loss-attribution 诊断卡；除非后续出现更差尾部、同一对手/同一状态族重复、
-或新公开源码给出可隔离机制，应继续等待或重新采样当前 top/live，只把其中可隔离机制作为
-参考/考官，再另起一张自研 PRODUCTION_CANDIDATE。当前不上传，不因 V46 publicScore
-波动轮换。
+或新公开源码给出可隔离机制，不再扩展 V46 loss lane。下一步优先从
+`top-live-2026-09-17` 的可解释差异里做有界 portfolio synthesis：只在能提出单一、可回接、
+可闭环测试的自研行为增量时，才从最新 `origin/main` 新建一张 PRODUCTION_CANDIDATE；
+否则继续等待。当前不上传，不因 V46 publicScore 波动轮换。
 
 ## 当前研究卡状态（2026-09-17，V46 public loss attribution）
 
