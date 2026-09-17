@@ -1,5 +1,25 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 race lost planned-window）
+
+`CARD-PIPE7-RACE-LOST-PLAN` 现为 `PLAN_READY`，class 为 `PRODUCTION_CANDIDATE`、
+`submission_capable=true`。Portfolio 判断：最大瓶颈是 V46 race-family 诊断只定位到整段 race layer，
+而 `CARD-PIPE7-RACE-MIRROR` 的 step-1 mirror 单变量候选在 instrumentation 完全不触发；剩余最小可审计变量
+是 Pipe7 与 V46 的 `_race_lost` 语义差异。可复用资产是 Pipe7 repaired 冻结父包、
+V46/Pipe7 race diff、race-mirror 负结果、同观察 file-agent paired 工具和异构 Tschinkel/King/Two Coins 面板。
+
+本卡只问一个问题：把 Pipe7 broad lost-race trigger 换成 planned-window preemption trigger，是否能避免
+误触发 horizon 24，同时保留真正被对手抢在计划销售前的 sale race 反应。唯一变化是覆盖 `_race_lost`：
+候选仍先计算 Pipe7 原有 public-state broad evidence，但只有当 same/near-window `step-1..step+4`
+没有计划销售、且 `step+5..step+23` 有计划销售时才返回 true。不改变 mirror、opening、sale advance、
+clone predicate、horizon 值、race state、reserve 实现、route、terminal planner、product set 或 parent fallback。
+
+预注册使用 fresh seeds `6204–6247`：instrumentation `6204–6207`、Stage P train
+`6208–6215`、validation `6216–6223`、Stage S `6224–6231`、Pipe7 promotion `6232–6247`，
+双座位；validation/holdout/promotion 在前序门通过前保持未读。Instrumentation 必须看到 lost-race evidence
+和同协议行为差异；Stage P 是显式非劣，Stage S 和 Pipe7 promotion 是严格 Wilson 门。完整合同见
+`src/agent/experiments/prereg/pipe7_race_lost_plan.json`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 race mirror）
 
 `CARD-PIPE7-RACE-MIRROR` 已决定为 `DECIDED_REJECT_INSTRUMENTATION_NO_MIRROR_OR_BEHAVIOR`，

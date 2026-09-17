@@ -47,7 +47,8 @@
     "5932-5975",
     "5976-6019",
     "6064-6159",
-    "6160-6203"
+    "6160-6203",
+    "6204-6247"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -1001,6 +1002,16 @@
       "stage_s_holdout": {"lo": 6180, "hi": 6187, "sealed_unread": true, "closed": true},
       "pipe7_promotion_h2h": {"lo": 6188, "hi": 6203, "sealed_unread": true, "closed": true},
       "status": "DECIDED_REJECT_INSTRUMENTATION_NO_MIRROR_OR_BEHAVIOR"
+    },
+    "pipe7_race_lost_plan": {
+      "card": "CARD-PIPE7-RACE-LOST-PLAN",
+      "branch": "exp/win/pipe7-race-lost-plan",
+      "instrumentation": {"lo": 6204, "hi": 6207, "reserved": true},
+      "stage_p_train": {"lo": 6208, "hi": 6215, "reserved": true},
+      "stage_p_validation": {"lo": 6216, "hi": 6223, "unread_until_train_pass": true},
+      "stage_s_holdout": {"lo": 6224, "hi": 6231, "sealed_unread": true},
+      "pipe7_promotion_h2h": {"lo": 6232, "hi": 6247, "sealed_unread": true},
+      "status": "PLAN_READY"
     }
   },
   "e0_calibrate": [
