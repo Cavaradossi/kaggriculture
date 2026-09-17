@@ -24,7 +24,8 @@
 
 - **Card / branch**: `CARD-V46-MODULE-ATTRIBUTION` /
   `exp/win/v46-module-attribution`; `DIAGNOSTIC`, not submission capable.
-- **Question**: after V46's public completion contradicted its local Pipe7 H2H,
+- **Question**: after V46's unsettled public window made its local Pipe7 H2H
+  insufficient as a release or control-ranking conclusion,
   which visible V46 module carries the local direct advantage and which direction
   should seed the next self-developed production card?
 - **Protocol**: frozen V46 source was used to build `v46_full`, `v46_no_open`,

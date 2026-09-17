@@ -3,9 +3,9 @@
 ## 当前研究卡状态（2026-09-17，Pipe7 race mirror）
 
 `CARD-PIPE7-RACE-MIRROR` 已决定为 `DECIDED_REJECT_INSTRUMENTATION_NO_MIRROR_OR_BEHAVIOR`，
-class 为 `PRODUCTION_CANDIDATE`、`submission_capable=true`。Portfolio 判断：最大瓶颈是 Pipe7 仍为当前发布硬门，而 V46 的证据分裂
-（本地 direct H2H 强、2026-09-17T01:12:16.1088270Z 公开分弱于 Pipe7）禁止直接把 V46 当控制或
-候选。可复用资产是 Pipe7 repaired 冻结父包、`CARD-V46-MODULE-ATTRIBUTION` 的 race-family 诊断、
+class 为 `PRODUCTION_CANDIDATE`、`submission_capable=true`。Portfolio 判断：最大瓶颈是 Pipe7 仍为当前发布硬门，而 V46 尚未产生已收敛的公开窗结论：
+本地 direct H2H 强，但 2026-09-17T01:12:16.1088270Z 公开分只是未收敛动态快照，不能据此判定 V46 弱于 Pipe7，
+也不能替代 Pipe7 发布硬门或把 V46 整包当候选。可复用资产是 Pipe7 repaired 冻结父包、`CARD-V46-MODULE-ATTRIBUTION` 的 race-family 诊断、
 同观察 file-agent paired 工具和异构 Tschinkel/King/Two Coins 面板。
 
 本卡只问一个问题：在 Pipe7 repaired 上加入自研、fail-closed 的 step-1 money-mirror gate，是否能在
