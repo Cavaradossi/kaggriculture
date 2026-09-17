@@ -23,23 +23,23 @@
       "evidence": "src/agent/experiments/results/oss_20260917_pipe7_screen/decision.json",
       "note": "Isolated source-bytes reproduction of Ahmed V46. Fresh direct H2H vs Pipe7 repaired on seeds 6068-6083 was 16W/0D/0L clusters, 32W/0D/0L games, Wilson lower 0.806, 0 crash. Uploaded as challenger 56289850. Package-level result does not prove any individual V46 mechanism causal value.",
       "latest_public_observation": {
-        "captured_at": "2026-09-17T02:56:48.248086+00:00",
+        "captured_at": "2026-09-17T03:14:23.873477+00:00",
         "source": "tools.kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv')",
         "kind": "submission_status_observation",
         "submission_id": "56289850",
         "status": "COMPLETE",
-        "public_score": 2675.2,
+        "public_score": 2714.5,
         "latest_two": true
       },
       "latest_replay_catalog": {
         "path": "replay_catalog/submissions/56289850.json",
-        "audit": "REPLAY CATALOG OK: 45 episodes",
+        "audit": "REPLAY CATALOG OK: 49 episodes",
         "episode_listing_scope": "latest_api_window",
-        "public_episodes": 44,
+        "public_episodes": 48,
         "validation_self_play_episodes": 1,
-        "public_wdl": "35W/1D/8L",
+        "public_wdl": "39W/1D/8L",
         "worst_public_margin": -710.0,
-        "interpretation": "READY_FOR_REVIEW_NOT_CONVERGENCE; all observed losses remain small-margin and publicScore is still moving."
+        "interpretation": "WAIT_FOR_CONVERGENCE_NOT_FAILURE; four newly synced public episodes were wins, all observed losses remain small-margin, and publicScore is still a dynamic observation."
       }
     },
     {

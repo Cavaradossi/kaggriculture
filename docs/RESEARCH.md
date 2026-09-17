@@ -28,13 +28,14 @@ V46 loss-attribution 诊断。
 ## 当前组合判断（2026-09-17，no PLAN_READY）
 
 当前 `STOP_AND_REPORT`，没有合格 `PLAN_READY`。最新线上只读观察：
-Kaggle CLI 于 **2026-09-17T02:56:48.248086+00:00** 显示 latest-two 仍为
-V46 `56289850` 与 Pipe7 `56280528`，publicScore 分别为 `2675.2` / `2695.0`，
+Kaggle CLI 于 **2026-09-17T03:14:23.873477+00:00** 显示 latest-two 仍为
+V46 `56289850` 与 Pipe7 `56280528`，publicScore 分别为 `2714.5` / `2696.4`，
 今日剩余 4 次提交；证据见
-`replay_catalog/references/submissions-2026-09-17T0256Z.json`。这是动态观察，不是收敛、
-失败或 promotion gate。V46 replay catalog 已增量同步并审计通过，当前覆盖 45 局
-（44 public + 1 validation self-play），公开窗口为 `35W/1D/8L`，win rate `0.795`，
-新增 7 场 public 中 3 场为小负（`-68/-615/-482`），全窗口最差 margin 仍为 `-710`。
+`replay_catalog/references/submissions-2026-09-17T0314Z.json`。这是动态观察，不是收敛、
+失败或 promotion gate；早期 V46 低分属于未收敛、对局不足的 publicScore 观察，不得提前
+用作 V46 弱于 Pipe7 或路线失败的结论。V46 replay catalog 已增量同步并审计通过，当前覆盖
+49 局（48 public + 1 validation self-play），公开窗口为 `39W/1D/8L`，win rate `0.8125`。
+本轮新增 4 场 public 全为胜局，未产生新的公开败局；全窗口最差 margin 仍为 `-710`。
 
 Portfolio synthesis：最大瓶颈仍是没有可部署的自研单变量入口。已审计线索中，race mirror
 与 race lost-window 两个 PRODUCTION_CANDIDATE 在 instrumentation 零触发；tape F1-F4 census
