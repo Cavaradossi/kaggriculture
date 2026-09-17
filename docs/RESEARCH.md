@@ -1,5 +1,31 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，V46 advance debt netting）
+
+`CARD-V46-ADVANCE-DEBT-NETTING` 登记为 `PLAN_READY`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。Portfolio 判断：最大瓶颈已从
+Pipe7 局部补丁转为 V46 在 latest-two 中形成的新强控制；可复用资产是冻结 V46
+source hash `735c3703...acedb6`、V46 vs Pipe7 包级直接筛查、Pipe7 repaired 控制和现有
+paired file-agent 工具。优先问题不是重包装 V46，而是检验 V46 新 sale-advance 层与已有
+sale-reservation debt 之间是否存在一个可观察、可回接、单变量的自研修补点。备选方向
+（继续 Pipe7 R95/R97、开局数量邻域、扩大 sale-advance horizon）分别受近期负证据、开源整包
+身份边界或旋钮风险限制，因此本卡优先。
+
+本卡唯一变化：冻结 V46，仅将 `_ADV_SUBTRACT_DEBTS` 从 `False` 改为 `True`。假设是：当
+sale advance 与 sale-reservation 都瞄准同一个未来 `(turn,item)` 销售时，扣除已预留 debt
+可以避免提前卖出已被后续层记账的库存；所有非重叠轨迹应保持 V46 父行为。机制控制和首要
+promotion control 是 `ART-AHMED-V46-ISOLATED`（submission `56289850`，当前仍属于开源整包
+复现，不是本目标成果）；Pipe7 repaired `56280528` 仍是额外硬门。Instrumentation 使用 fresh
+seeds `6108–6111`，只看 action/telemetry 不读 reward；Stage P train `6112–6119`、validation
+`6120–6127` 要求相对 V46 非劣；Stage S `6128–6135` 要求严格增益；promotion `6136–6151`
+必须分别直接过 V46 与 Pipe7，且若上传时 latest-two 有更强或行为不同可恢复包，再预注册新门。
+
+停止条件：candidate diff 不是唯一开关、instrumentation 无行为差异、telemetry error 增加、
+Stage P 非劣失败、Stage S 或任一 promotion 严格门失败、release/latest-two/recoverability
+不成立。完整合同见 `src/agent/experiments/prereg/v46_advance_debt_netting.json`；候选源码见
+`src/agent/experiments/candidates/v46_advance_debt_netting/`；执行工具见
+`tools/v46_advance_debt_netting.py`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 bounded carry）
 
 `CARD-PIPE7-R95-R97-CARRY` 已决定为 `DECIDED_REJECT_STAGE_S_WILSON`，class 为

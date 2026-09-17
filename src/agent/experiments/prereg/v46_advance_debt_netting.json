@@ -1,0 +1,72 @@
+{
+  "card_id": "CARD-V46-ADVANCE-DEBT-NETTING",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "instrumentation_plus_stage_p_train_validation_plus_stage_s_holdout_plus_v46_and_pipe7_promotion_plus_release_gates",
+  "problem_ids": ["MARKET-01", "VALUE-01", "EVAL-01"],
+  "hypothesis": {
+    "observation": "Ahmed V46, now uploaded as ART-AHMED-V46-ISOLATED, adds EXP293 sale advance over Pipe7 and beats Pipe7 in a package-level direct H2H. Its sale-advance implementation contains a dormant _ADV_SUBTRACT_DEBTS hook that can avoid advancing units already booked by the sale-reservation layer, but the uploaded source leaves that hook disabled.",
+    "assumption": "When sale advance and sale-reservation both target the same future product sale, subtracting booked debts prevents over-advancing stock while leaving all non-overlap V46 behavior unchanged.",
+    "falsifiable_prediction": "On fresh seeds, enabling debt subtraction produces at least one same-observation market action difference with zero errors; if reachable, it is non-inferior to V46 on Stage P, strictly better on Stage S, and directly passes both V46 and Pipe7 promotion controls.",
+    "solution": "Freeze V46 source bytes and change exactly _ADV_SUBTRACT_DEBTS from false to true. No products, lookahead horizon, price threshold, order sorting, opening, race layer, planner, or continuation behavior is otherwise changed."
+  },
+  "controls": {
+    "mechanism_control": {
+      "artifact_id": "ART-AHMED-V46-ISOLATED",
+      "source": "src/agent/experiments/candidates/v46_advance_debt_netting/parent_v46.py",
+      "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+      "submission_id": 56289850,
+      "canonical_v3_sha256": "4ea7b77354b051462534fd488d952b86e93502645a6341e272024d84c0915275",
+      "license_review": "UNVERIFIED"
+    },
+    "mandatory_pipe7_control": {
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "source": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py",
+      "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+      "submission_id": 56280528
+    },
+    "candidate": {
+      "path": "src/agent/experiments/candidates/v46_advance_debt_netting/candidate.py",
+      "source_sha256": "ff24a9440d6a0e29d1a337e82ffd766c450ac5d51b08359a981644804b757086"
+    }
+  },
+  "unique_behavioral_change": "Only _ADV_SUBTRACT_DEBTS is changed from false to true in the frozen V46 source. This subtracts r36_debts already booked for the same future (turn, item) before sale advance chooses how many units to pull forward.",
+  "data": {
+    "instrumentation_seeds": [6108, 6109, 6110, 6111],
+    "stage_p_train_seeds": [6112, 6113, 6114, 6115, 6116, 6117, 6118, 6119],
+    "stage_p_validation_seeds": [6120, 6121, 6122, 6123, 6124, 6125, 6126, 6127],
+    "stage_s_holdout_seeds": [6128, 6129, 6130, 6131, 6132, 6133, 6134, 6135],
+    "promotion_control_seeds": [6136, 6137, 6138, 6139, 6140, 6141, 6142, 6143, 6144, 6145, 6146, 6147, 6148, 6149, 6150, 6151],
+    "seats": "both",
+    "heterogeneous_opponents": {
+      "tschinkel_router": {"path": "tests/fixtures/submissions/tschinkel/main.py"},
+      "king_buy30": {"path": "tests/fixtures/submissions/king/main.py"},
+      "two_coins": {"path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py"}
+    },
+    "split_rules": "Instrumentation may inspect actions and telemetry but not reward. Train is first outcome-bearing. Validation, Stage S, V46 promotion, and Pipe7 promotion stay unread until every preceding gate passes."
+  },
+  "metrics": ["same-observation action differences", "adv_units delta", "adv_errors/errors", "seed-cluster W/D/L and Wilson", "opponent-stratified paired score", "mean paired margin", "CVaR10 paired margin", "crash/illegal/error/runtime"],
+  "gates": {
+    "instrumentation": "24/24 DONE/DONE against the heterogeneous panel, zero crash/illegal/wrapper failure, zero V46 telemetry error increase, candidate source differs from parent only by _ADV_SUBTRACT_DEBTS, and at least one seed cluster has a same-observation action difference. Otherwise stop before train.",
+    "stage_p_train": "Zero hard failures; overall seed-cluster paired score >=0.5 versus V46 parent, every opponent >=0.5, mean paired game-margin delta >=0, CVaR10 >=-2500.",
+    "stage_p_validation": "Repeat every Stage P non-inferiority gate on unread validation.",
+    "stage_s_holdout": "Unread heterogeneous holdout Wilson95 lower bound >0.5 versus V46 parent, every opponent >=0.5, mean paired game-margin delta >0, CVaR10 >=-2500, zero hard failures.",
+    "v46_promotion_h2h": "Direct same-protocol H2H versus frozen V46 on promotion_control_seeds: Wilson95 lower bound >0.5, mean margin >0, CVaR10 >=-2500, zero hard failures. Saturated or inconclusive fails.",
+    "pipe7_promotion_h2h": "Direct same-protocol H2H versus frozen Pipe7 repaired on the same promotion_control_seeds also passes the strict gate; Pipe7 remains mandatory even though V46 is stronger in current evidence.",
+    "additional_current_control": "If upload-time latest-two contains a stronger or behavior-distinct recoverable artifact, preregister fresh seeds and pass the same direct strict gate.",
+    "release": "Full TESTING.md/SUBMIT_CHECKLIST.md, package audit, quota/latest-two/ejection/recoverability, behavior identity, and submission_guard.",
+    "upload": "Authorized only for this exact self-developed one-switch candidate after all gates pass."
+  },
+  "budgets": {
+    "instrumentation": "24 candidate/parent shadow games",
+    "stage_p_train": "96 candidate/parent games",
+    "stage_p_validation": "96 games",
+    "stage_s_holdout": "96 games",
+    "promotion_h2h": "64 games total for V46 and Pipe7 controls",
+    "wall_clock": "<=90 minutes before release checks, workers<=4, stop on first failed gate",
+    "online": "no network, writes, fitting, credentials, replay access, or reward-shaped adaptation"
+  },
+  "stop_conditions": ["source identity mismatch", "candidate diff is not exactly one switch", "no action difference", "telemetry errors increase", "Stage P failure", "Stage S failure", "promotion failure or saturation", "release or safety-slot failure"],
+  "deliverables": ["candidate source", "tools/v46_advance_debt_netting.py", "contract tests", "staged result artifacts", "docs/RESEARCH.md decision", "docs/EXPERIMENT_HISTORY.md archive if completed"]
+}

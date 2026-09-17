@@ -632,6 +632,17 @@
     }
   },
   "reserved_future_blocks": {
+    "v46_advance_debt_netting": {
+      "card": "CARD-V46-ADVANCE-DEBT-NETTING",
+      "branch": "exp/win/v46-advance-debt-netting",
+      "instrumentation": {"lo": 6108, "hi": 6111, "status": "PLAN_READY"},
+      "stage_p_train": {"lo": 6112, "hi": 6119, "unread_until_instrumentation_pass": true},
+      "stage_p_validation": {"lo": 6120, "hi": 6127, "sealed_unread": true},
+      "stage_s_holdout": {"lo": 6128, "hi": 6135, "sealed_unread": true},
+      "promotion_h2h": {"lo": 6136, "hi": 6151, "sealed_unread": true},
+      "status": "PLAN_READY",
+      "note": "Fresh V46 parent self-developed one-switch debt-netting candidate. Blocks 6064-6107 are intentionally skipped because they were consumed or contaminated by the rejected commitment-finance and OSS V46/Pipe7 screens."
+    },
     "pipe7_r95_r97_event_attribution": {
       "card": "CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION",
       "branch": "exp/win/pipe7-r95-r97-event-attribution",
