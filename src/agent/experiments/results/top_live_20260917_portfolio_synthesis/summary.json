@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "kind": "derived_diagnostic",
+  "card_id": "PORTFOLIO-TOP-LIVE-20260917-SYNTHESIS",
+  "captured_at": "2026-09-17T05:17:41.541433+00:00",
+  "sources": [
+    "replay_catalog/references/leaderboard-2026-09-17.json",
+    "replay_catalog/references/top-live-2026-09-17.json",
+    "replay_catalog/references/top-live-phase-profile-2026-09-17.json",
+    "replay_catalog/submissions/56289850.json",
+    ".research/tmp/v46_recent5_phase_profile.json (local scratch, not cited as durable source)"
+  ],
+  "comparison": {
+    "top_live_5_milestones": {
+      "CREW_8": {
+        "count": 5,
+        "median": 6,
+        "values": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "CREW_10": {
+        "count": 5,
+        "median": 9,
+        "values": [
+          9,
+          9,
+          9,
+          8,
+          9
+        ]
+      },
+      "CREW_12": {
+        "count": 1,
+        "median": 18,
+        "values": [
+          18
+        ]
+      },
+      "CROPS_20": {
+        "count": 5,
+        "median": 4,
+        "values": [
+          1,
+          4,
+          0,
+          6,
+          6
+        ]
+      },
+      "CROPS_40": {
+        "count": 5,
+        "median": 9,
+        "values": [
+          9,
+          9,
+          8,
+          11,
+          8
+        ]
+      },
+      "CROPS_60": {
+        "count": 2,
+        "median": 14.5,
+        "values": [
+          11,
+          18
+        ]
+      },
+      "HERD_5": {
+        "count": 5,
+        "median": 0,
+        "values": [
+          0,
+          0,
+          3,
+          1,
+          0
+        ]
+      },
+      "HERD_10": {
+        "count": 5,
+        "median": 6,
+        "values": [
+          8,
+          15,
+          6,
+          6,
+          6
+        ]
+      },
+      "LAND_2": {
+        "count": 5,
+        "median": 6,
+        "values": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "LAND_3": {
+        "count": 5,
+        "median": 9,
+        "values": [
+          9,
+          9,
+          8,
+          11,
+          8
+        ]
+      },
+      "LAND_4": {
+        "count": 0,
+        "median": null,
+        "values": []
+      },
+      "LIQUIDATE": {
+        "count": 5,
+        "median": 27,
+        "values": [
+          27,
+          27,
+          27,
+          27,
+          27
+        ]
+      }
+    },
+    "v46_recent5_milestones": {
+      "CREW_8": {
+        "count": 5,
+        "median": 8,
+        "values": [
+          8,
+          8,
+          6,
+          8,
+          8
+        ]
+      },
+      "CREW_10": {
+        "count": 5,
+        "median": 10,
+        "values": [
+          10,
+          10,
+          8,
+          10,
+          10
+        ]
+      },
+      "CREW_12": {
+        "count": 5,
+        "median": 24,
+        "values": [
+          24,
+          24,
+          13,
+          24,
+          27
+        ]
+      },
+      "CROPS_20": {
+        "count": 5,
+        "median": 6,
+        "values": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "CROPS_40": {
+        "count": 5,
+        "median": 11,
+        "values": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ]
+      },
+      "CROPS_60": {
+        "count": 0,
+        "median": null,
+        "values": []
+      },
+      "HERD_5": {
+        "count": 5,
+        "median": 1,
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "HERD_10": {
+        "count": 5,
+        "median": 6,
+        "values": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "LAND_2": {
+        "count": 5,
+        "median": 6,
+        "values": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "LAND_3": {
+        "count": 5,
+        "median": 11,
+        "values": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ]
+      },
+      "LAND_4": {
+        "count": 1,
+        "median": 12,
+        "values": [
+          12
+        ]
+      },
+      "LIQUIDATE": {
+        "count": 5,
+        "median": 27,
+        "values": [
+          27,
+          27,
+          27,
+          27,
+          27
+        ]
+      }
+    },
+    "selected_phase_metrics": {
+      "top_opening_idle_share": 0.21906258340971405,
+      "v46_opening_idle_share": 0.26956521739130435,
+      "top_expansion_hands_mean": 9.028571428571428,
+      "v46_expansion_hands_mean": 8.028571428571428,
+      "top_expansion_quadrants_mean": 2.2857142857142856,
+      "v46_expansion_quadrants_mean": 2.0,
+      "top_production_cash_mean": 56726.98666666667,
+      "v46_production_cash_mean": 43929.92
+    }
+  },
+  "interpretation": [
+    "Top-live selected seats reach LAND_3 around day 8-11 with median 9; V46 recent public rows reach LAND_3 at day 11 median.",
+    "Top-live reaches CREW_8 on day 6 in all five selected seats; V46 recent rows reach CREW_8 on day 8 median.",
+    "The gap is a coupled expansion schedule difference, not a proven local market loss or a single same-state intervention.",
+    "Changing land/hire timing inside a fixed tape must prove parent continuation can reconnect funds, inventory, locations, worker count, task queues, and later market orders."
+  ],
+  "decision": "STOP_AND_REPORT_NO_PLAN_READY",
+  "reason": "No single, preregisterable, self-developed behavior increment is isolated yet. Early expansion is valuable as a hypothesis source, but forcing land/hire earlier without a continuation proof would violate the parent-continuation and single-change contracts.",
+  "next_conditions": [
+    "Open a PRODUCTION_CANDIDATE only if a follow-up synthesis isolates one exact trigger and action rewrite with expected behavior differences and reconnect checks.",
+    "Otherwise continue observing V46/latest-two and current top-live for new qualitative mechanisms or public source changes."
+  ]
+}

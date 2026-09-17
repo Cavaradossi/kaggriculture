@@ -108,6 +108,11 @@ Majkel1337/DSM/SpaTaro/Unknown Mother-Goose/Sida Zuo，证据见
 156 局，当前 phase profile sequences=5，见
 `replay_catalog/references/top-live-phase-profile-2026-09-17.json`。该 top-live 小样本只生成
 机制假设和异构参照，不是胜率 oracle、不是 leaderboard leader 闭环，也不授权上传。
+派生 synthesis 见
+`src/agent/experiments/results/top_live_20260917_portfolio_synthesis/summary.json`：
+top-live 5 条在 `CREW_8` 上均为 day 6、`LAND_3` median day 9；V46 recent-5 对照为
+`CREW_8` median day 8、`LAND_3` median day 11。这是有价值的早扩地/早雇工假设，但它是
+整段 expansion tape schedule 差异，尚未隔离成单一、可回接、可闭环测试的行为增量。
 
 Portfolio synthesis：最大瓶颈仍是没有可部署的自研单变量入口。已审计线索中，race mirror
 与 race lost-window 两个 PRODUCTION_CANDIDATE 在 instrumentation 零触发；tape F1-F4 census
@@ -122,7 +127,10 @@ bounded carry 过 Stage P 非劣但 Stage S Wilson 失败；V46/V46-family 整�
 或新公开源码给出可隔离机制，不再扩展 V46 loss lane。下一步优先从
 `top-live-2026-09-17` 的可解释差异里做有界 portfolio synthesis：只在能提出单一、可回接、
 可闭环测试的自研行为增量时，才从最新 `origin/main` 新建一张 PRODUCTION_CANDIDATE；
-否则继续等待。当前不上传，不因 V46 publicScore 波动轮换。
+否则继续等待。当前 synthesis 结论为 `STOP_AND_REPORT_NO_PLAN_READY`：早扩地/早雇工不能
+直接登记为 PLAN_READY，因为强行提前 `BUY_LAND`/`HIRE` 会同时改变资金、库存、位置、雇工、
+任务队列和后续市场订单，未满足父包 continuation 接回合同。当前不上传，不因 V46
+publicScore 波动轮换。
 
 ## 当前研究卡状态（2026-09-17，V46 public loss attribution）
 
