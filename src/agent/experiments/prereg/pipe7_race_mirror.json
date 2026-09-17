@@ -1,0 +1,64 @@
+{
+  "card_id": "CARD-PIPE7-RACE-MIRROR",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "instrumentation_plus_stage_p_train_validation_plus_stage_s_holdout_plus_pipe7_promotion_plus_release_gates",
+  "problem_ids": ["MARKET-01", "OPP-01", "VALUE-01", "EVAL-01"],
+  "portfolio_judgment": {
+    "maximum_bottleneck": "Pipe7 remains the mandatory current hard gate while V46 shows conflicting evidence: strong local V46-vs-Pipe7 direct H2H but weak 2026-09-17T01:12:16.1088270Z public score relative to Pipe7. The bottleneck is extracting a small self-developed behavior increment from the V46/Pipe7 race-family difference without adopting V46 as a package or mixing unrelated mechanisms.",
+    "reusable_assets": ["ART-OSS-PIPE7-REPAIRED-ISOLATED parent", "CARD-V46-MODULE-ATTRIBUTION race-family diagnostic", "same-observation file-agent paired tooling", "heterogeneous Tschinkel/King/Two Coins panel"],
+    "next_question": "Does a fail-closed Pipe7-native first-turn cash-mirror detector that widens only clone-race reservation horizon improve or preserve deployable value against heterogeneous opponents and then directly beat Pipe7?",
+    "priority_over_alternatives": "The V46/Pipe7 race diff has two visible variables: a step-1 money mirror horizon gate and a stricter lost-race trigger. The mirror gate is smaller, earlier, deterministic, and independently falsifiable; the stricter lost-race trigger changes later evidence semantics and should be a separate card only if this one stops."
+  },
+  "hypothesis": {
+    "observation": "CARD-V46-MODULE-ATTRIBUTION found that removing V46's whole race wrapper collapsed V46-vs-Pipe7 direct performance from 7W/0D/1L to 1W/0D/7L on seeds 6152-6159, while removing sale advance did not hurt that panel. A focused diff shows V46's race wrapper adds a step-1 equal-money mirror gate that Pipe7 lacks; it also changes _race_lost, which this card does not change.",
+    "assumption": "After step 1, equal own/rival money under the standard configuration is a low-cost signal that the opponent followed the same first-turn cash path or a close mirror. When later clone detection is active, using horizon 24 immediately against that mirror should pre-empt same-lineage sale races better than Pipe7's inherited horizon 8 without changing non-mirror games.",
+    "falsifiable_prediction": "Fresh instrumentation observes at least one mirror-positive seed cluster and same-protocol behavior difference with zero error. The frozen candidate is non-inferior on Stage P train and validation, strictly better on heterogeneous Stage S, and directly defeats Pipe7 under the strict promotion gate.",
+    "solution": "Append a self-developed fail-closed wrapper to Pipe7 repaired. It preserves the parent race wrapper, parent _race_lost, all route/opening/terminal/market logic, and all horizon constants except that a verified step-1 equal-money mirror latches the existing race level from 8 to 24 before clone-gated _r36_reserve calls."
+  },
+  "controls": {
+    "mechanism_control": {"artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED", "source": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py", "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"},
+    "promotion_control": {"artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED", "submission_id": 56280528, "canonical_v3_sha256": "37fed1c1b83d1f9351fb0b7ff0202276f678d96696bfbf35d6631ecb4fcdb23a", "fingerprint_sha256": "ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf"},
+    "engine": {"version": "kaggle-environments==1.32.7", "source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"},
+    "diagnostic_basis": {"card": "CARD-V46-MODULE-ATTRIBUTION", "evidence": "src/agent/experiments/results/v46_module_attribution/decision.json", "independent_evidence": false}
+  },
+  "unique_behavioral_change": "At standard-config step 1 only, if abs(own_money-rival_money)<0.5, latch the existing race level to _RACE_HORIZON_ESCALATED (24) for that player. No opening, route, sale-advance, _race_lost, product scope, horizon value, clone predicate, reserve implementation, or parent fallback is changed.",
+  "algorithm": {
+    "inputs": ["public farms money", "player id", "step", "standard configuration check", "existing Pipe7 _RACE_STATE"],
+    "mirror_predicate": "step==1, standard configuration, both farm money values parse as numbers, and abs(own_money-rival_money)<0.5",
+    "state_update": "If the predicate is true and the player's race state exists, set state['level']=max(state['level'], _RACE_HORIZON_ESCALATED) and record telemetry. If the predicate is false or any parse/state error occurs, execute exact Pipe7 behavior.",
+    "reservation_boundary": "The parent Pipe7 clone gate remains responsible for enabling _r36_reserve. The mirror gate only changes the level later read by the existing race horizon when clone detection is active.",
+    "candidate_count": 1,
+    "production_continuation_always_present": true,
+    "not_a_grid": "No searched horizon, threshold, opponent subset, product subset, timing window, or learned parameter. The equality tolerance and 24 horizon are inherited deterministic constants from the compared race-family mechanism."
+  },
+  "data": {
+    "instrumentation_seeds": [6160, 6161, 6162, 6163],
+    "stage_p_train_seeds": [6164, 6165, 6166, 6167, 6168, 6169, 6170, 6171],
+    "stage_p_validation_seeds": [6172, 6173, 6174, 6175, 6176, 6177, 6178, 6179],
+    "stage_s_holdout_seeds": [6180, 6181, 6182, 6183, 6184, 6185, 6186, 6187],
+    "pipe7_promotion_seeds": [6188, 6189, 6190, 6191, 6192, 6193, 6194, 6195, 6196, 6197, 6198, 6199, 6200, 6201, 6202, 6203],
+    "seats": "both",
+    "heterogeneous_opponents": {
+      "tschinkel_router": {"path": "tests/fixtures/submissions/tschinkel/main.py", "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"},
+      "king_buy30": {"path": "tests/fixtures/submissions/king/main.py", "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def"},
+      "two_coins": {"path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py", "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc"}
+    },
+    "split_rules": "Instrumentation may inspect mirror telemetry, clone/horizon telemetry, and same-protocol action diffs, but not reward for selection. Train is first outcome-bearing. Validation, holdout, and promotion remain unread until each preceding gate passes. Seeds 6064-6159 are excluded by prior V46 isolated/debt-netting/module-attribution work."
+  },
+  "metrics": ["parent/candidate identity", "mirror-positive seed clusters", "mirror-latched turns", "clone horizon turns", "same-protocol changed action clusters", "seed-cluster paired W/D/L and Wilson", "opponent-stratified score", "paired margin mean/CVaR10", "direct Pipe7 H2H", "crash/illegal/error/runtime"],
+  "gates": {
+    "instrumentation": "All 24 games finish DONE/DONE with zero crash/illegal/error; at least one mirror-positive seed cluster; at least one same-protocol behavior-different seed cluster; candidate parent prefix hash matches Pipe7. Otherwise stop before train.",
+    "stage_p_train": "Zero hard failures; overall seed-cluster paired score >=0.5, every opponent >=0.5, mean paired game-margin delta >=0, CVaR10 >=-2500. This is explicit non-inferiority.",
+    "stage_p_validation": "Frozen candidate repeats every Stage P gate on unread validation; otherwise stop.",
+    "stage_s_holdout": "Unread heterogeneous holdout Wilson95 lower bound >0.5, every opponent >=0.5, mean paired game-margin delta >0, CVaR10 >=-2500, zero hard failures.",
+    "pipe7_promotion_h2h": "Same-protocol identities re-hashed; 16 mirrored seeds, Wilson95 lower bound >0.5, mean margin >0, candidate-minus-Pipe7 CVaR10 >=-2500, zero hard failures. Saturated or inconclusive fails.",
+    "additional_current_control": "If promotion-time latest-two contains a stronger or behavior-distinct recoverable artifact, preregister a fresh block and pass the same direct strict gate.",
+    "release": "Full TESTING.md/SUBMIT_CHECKLIST.md, package audit, quota/latest-two/ejection/recoverability, same-protocol behavior identity, and submission_guard.",
+    "upload": "Authorized only for the exact frozen self-developed race-mirror candidate after every gate passes."
+  },
+  "budgets": {"instrumentation": "24 candidate plus same-observation shadow Pipe7 games", "stage_p_train": "96 candidate/parent games", "stage_p_validation": "96 games", "stage_s_holdout": "96 games", "pipe7_promotion_h2h": "32 games", "wall_clock": "<=75 minutes before release, workers<=4, stop on first failed gate", "memory": "<=4 GiB", "online": "no network, writes, credentials, fitting, replay access, or reward-shaped adaptation"},
+  "stop_conditions": ["identity mismatch", "no mirror-positive seed cluster", "no behavior difference", "candidate error", "Stage P non-inferiority failure", "Stage S strict-improvement failure", "Pipe7/additional-control promotion failure or saturation", "release/quota/latest-two/recoverability/package/submission_guard failure"],
+  "deliverables": ["self-contained candidate source", "tools/pipe7_race_mirror.py", "contract and focused mechanism tests", "instrumentation and staged results", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence and SUBMISSIONS update only after upload"]
+}

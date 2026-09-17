@@ -1,5 +1,27 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 race mirror）
+
+`CARD-PIPE7-RACE-MIRROR` 现为 `PLAN_READY`，class 为 `PRODUCTION_CANDIDATE`、
+`submission_capable=true`。Portfolio 判断：最大瓶颈是 Pipe7 仍为当前发布硬门，而 V46 的证据分裂
+（本地 direct H2H 强、2026-09-17T01:12:16.1088270Z 公开分弱于 Pipe7）禁止直接把 V46 当控制或
+候选。可复用资产是 Pipe7 repaired 冻结父包、`CARD-V46-MODULE-ATTRIBUTION` 的 race-family 诊断、
+同观察 file-agent paired 工具和异构 Tschinkel/King/Two Coins 面板。
+
+本卡只问一个问题：在 Pipe7 repaired 上加入自研、fail-closed 的 step-1 money-mirror gate，是否能在
+clone-race 场景中把既有 horizon 从 8 提前 latch 到 24，并形成可部署收益。唯一变化是：
+standard config 下 `step==1` 且 `abs(own_money-rival_money)<0.5` 时，把该 player 的
+`_RACE_STATE['level']` 提到既有 `_RACE_HORIZON_ESCALATED`；不改变 opening、route、sale advance、
+`_race_lost`、product scope、clone predicate、reserve 实现或 horizon 数值。精确 diff 显示 V46 还改变
+了 `_race_lost`，但这是另一变量，本卡不触碰。
+
+预注册使用 fresh seeds `6160–6203`：instrumentation `6160–6163`、Stage P train
+`6164–6171`、validation `6172–6179`、Stage S `6180–6187`、Pipe7 promotion
+`6188–6203`，双座位；validation/holdout/promotion 在前序门通过前保持未读。Instrumentation 必须
+看到至少一个 mirror-positive seed cluster 和至少一个同协议行为差异；Stage P 是显式非劣，Stage S 和
+Pipe7 promotion 是严格 Wilson 门。完整合同见
+`src/agent/experiments/prereg/pipe7_race_mirror.json`。
+
 ## 当前研究卡状态（2026-09-17，V46 module attribution）
 
 `CARD-V46-MODULE-ATTRIBUTION` 已决定为 `DECIDED_ACCEPT_DIAGNOSTIC_RACE_FAMILY_SIGNAL`，class 为 `DIAGNOSTIC`、

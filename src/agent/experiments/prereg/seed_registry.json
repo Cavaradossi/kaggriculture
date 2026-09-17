@@ -45,7 +45,9 @@
     "5844-5887",
     "5888-5931",
     "5932-5975",
-    "5976-6019"
+    "5976-6019",
+    "6064-6159",
+    "6160-6203"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -980,6 +982,25 @@
       },
       "status": "UPLOADED_WAITING_PUBLIC",
       "note": "V44 triage 5364-5371 and confirmation 5372-5387 consumed. Validation 5388-5403 remains sealed unread. Uploaded as challenger 56258575."
+    },
+    "v46_isolated_and_module_followups": {
+      "card": "CARD-OSS-V46-ISOLATED / CARD-V46-ADVANCE-DEBT-NETTING / CARD-V46-MODULE-ATTRIBUTION",
+      "branch": "exp/win/v46-module-attribution and exp/win/v46-advance-debt-netting",
+      "v46_direct_h2h": {"lo": 6068, "hi": 6083, "consumed": true},
+      "v46_debt_netting": {"lo": 6108, "hi": 6151, "consumed": true},
+      "v46_module_attribution": {"lo": 6152, "hi": 6159, "consumed": true},
+      "status": "CLOSED",
+      "note": "Recorded from 2026-09-17 research closeout to prevent reuse. Any gap inside 6064-6159 is closed conservatively because these V46 family blocks are no longer fresh."
+    },
+    "pipe7_race_mirror": {
+      "card": "CARD-PIPE7-RACE-MIRROR",
+      "branch": "exp/win/pipe7-race-mirror",
+      "instrumentation": {"lo": 6160, "hi": 6163, "reserved": true},
+      "stage_p_train": {"lo": 6164, "hi": 6171, "reserved": true},
+      "stage_p_validation": {"lo": 6172, "hi": 6179, "unread_until_train_pass": true},
+      "stage_s_holdout": {"lo": 6180, "hi": 6187, "sealed_unread": true},
+      "pipe7_promotion_h2h": {"lo": 6188, "hi": 6203, "sealed_unread": true},
+      "status": "PLAN_READY"
     }
   },
   "e0_calibrate": [
