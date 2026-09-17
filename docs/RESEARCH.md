@@ -1,5 +1,27 @@
 # Kaggriculture Research Portfolio
 
+## 自研搜索重启：累积式群体搜索（2026-09-17 夜，脚手架 + gen1）
+
+**正确性修复（跨所有 H2H 评测，已固化进 `tools/pop_search.py`）**：实测 V46 是
+**非确定**的——逻辑用 set/dict 迭代序、字符串 hash 每进程随机，同 seed 自对弈跨进程
+结果翻转（seed 6299 三种结果）。修复＝评估前 `os.environ['PYTHONHASHSEED']='0'`
+（子进程启动前）+ `IsolatedFileAgent(reload_on_reset=True)`（V46 无 `reset_sessions`，
+复用解释器会跨局泄漏 `_RACE_STATE` 等）。历史 H2H 都没钉 hash ⇒ 支配级结论稳健、
+**边际结论（~0.2% 效应）存疑**。
+
+**方向（对治"变量空间错 / 信号稀疏 / 不累积"三条病灶）**：以 V46 为源锁定底盘，
+变异器在 day6-9 扩张窗口改宏决策，对冻结考官取逐局 reward delta，保留最优载体迭代。
+正确性已验证：no-op≡base（delta 0.0）、负控 drop_market −168501、多进程 4 workers 跑通。
+
+**gen1 首代（对 V45，4 seeds，未确认）**：`hire_d6_n1`（day6 多雇 1 人）= **+349.25
+（4W/0D/0L）**、`hire_d7_n1`=+223.5；`hire_d6_n2`=−417.5、`hire_d8_n1`=−1757.75。
+land 维度全崩（买地"现金一够就买"，无免费空间；`land_shift` 变异语义待改成"按原
+step 平移"）。⇒ **候选方向：V46 在 day6 少雇了 1 人**（4 seeds，未确认）。
+
+**Next**：扩 seed（32）确认 hire_d6_n1；修 land_shift 语义；补作物密度/动物配比维度；
+稳健后对 promotion control（V46 在槽最强）16 局 H2H 走发布门。本方向尚未正式预注册，
+无合格 `PLAN_READY`。
+
 ## 当前研究卡状态（2026-09-17，Expansion option extraction DIAGNOSTIC）
 
 `CARD-EXPANSION-OPTION-EXTRACTION` 已决定为 `DIAGNOSTIC_REJECT`，class=`DIAGNOSTIC`，`submission_capable=false`。
