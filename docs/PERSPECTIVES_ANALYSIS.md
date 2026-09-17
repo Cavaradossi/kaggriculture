@@ -203,14 +203,14 @@ Kaggle discussion recent-comments 通过 CLI 抓取，登记为
 
 | # | 杠杆（引擎事实，行号） | 价值 | 成本 | V46 是否已用 | 判定 |
 |---|---|---|---|---|---|
-| 1 | **动物免费产化肥**：`_daily_refresh_animals` 每天给每只动物 `fertilizer_available=True`（L831），`COLLECT_FERTILIZER`（L515）免费取 1 个 FERTILIZER | 每只动物每天白送 1 化肥（市价 100） | 每次 1 单位动作 | 部分（COLLECT 仅 7 处、FERTILIZE 62 处） | **高价值待核**：畜群规模 × 30 天免费化肥 vs 是否缺单位去收 |
+| 1 | **动物免费产化肥**：`_daily_refresh_animals` 每天给每只动物 `fertilizer_available=True`（L831），`COLLECT_FERTILIZER`（L515）免费取 1 个 FERTILIZER | 每只动物每天白送 1 化肥（市价 100） | 每次 1 单位动作 | **已证伪（2026-09-17 只读核查）**：V46 有刻意化肥经济——羊模块（day12+）免费收肥+卖余肥（L2024/L2094），番茄模块 day24/27 买肥施番茄（L1302/L1313/L1369），且 `_V219_FERTILIZE` 是显式消融开关（L1227） | **已吃满，非杠杆**；剩余只是收运率二阶微调（0.2% 类，勿投） |
 | 2 | **BUILD_COOP / BUILD_PASTURE 免费**（L493–503，仅需空地 + 1 动作，无钱） | 提前铺结构、零资金 | 1 动作 | 有（12 处） | 已吃，非杠杆 |
 | 3 | **DIG 免费除草**（L484–491，weed/空结构可挖，不挖已放动物） | 保持可种地 | 1 动作 | 有 | 已吃 |
 | 4 | **WATER 增产窗口**：非持续作物只在 `[(max_yield_day+1)//2, max_yield_day]` 天浇水 +1/+2（L440–443） | 浇水时机决定产量 | 1 动作 | 隐含在磁带 | 已吃 |
 | 5 | **FERTILIZE 三日月窗**：`fertilized_until_day=day+2`，且**只在已浇水日**生效 +2（L475–482、L799） | 化肥必须对齐"浇水+产收日" | 化肥+动作 | 62 处 | 已吃，但"对齐精度"可能是微隙 |
 | 6 | **CARE 红利银行**：fed+cared 每天 `pending_care_bonus+1`，下次 fed 产收日兑现（L826–831，`max_held` 封顶） | 满饲养多产 1 单位 | 每天 2 动作 | 有 | 已吃 |
 | 7 | **持续作物**（TOMATO interval 1 / STRAWBERRY interval 2，L12–16）连续产至 `max_yield=4` 再衰亡 | STRAWBERRY 高价（120） | 种子 100/50 | 有（顶分回放全种） | 已吃 |
-| 8 | **共享镇店需求**：`unlocked_shops` 每 3 天抽 1 家（可重复，上限 8），单品类店（YARN=WOOL、PET_CAFE=CARROT）消耗 ×2（L736–743、L886–891） | 店解锁日对 WOOL/CARROT 需求脉冲 | — | 部分 | **中价值待核**：店解锁时序是否被主动利用 |
+| 8 | **共享镇店需求**：`unlocked_shops` 每 3 天抽 1 家（可重复，上限 8），单品类店（YARN=WOOL、PET_CAFE=CARROT）消耗 ×2（L736–743、L886–891） | 店解锁日对 WOOL/CARROT 需求脉冲 | — | **已证伪（2026-09-17 只读核查）**：V46 大量条件化在 `unlocked_shops` 上（`YARN_STORE` 计数门 L954/L1946/L2698、`PIZZA_SHOP`/`FARMERS_MARKET` 计数 L1253、`_RACE_SHOPS` 全店产品映射 L3382） | **已吃满，非杠杆** |
 | 9 | **价格形状的不对称**：MELON `above_func=sq`(3.6)、WOOL `sq`(3.2)、STRAWBERRY `linear`(1.6)（L45–49） | 超卖 MELON/WOOL 价格雪崩 ⇒ 别一次性砸盘 | — | 隐含 | 已吃（sell horizon 即为此） |
 | 10 | **HIRE 斐波那契成本**：当日第 n 次雇佣成本 1,1,2,3,5,8,13…（L690–708，日末重置） | 雇工边际成本陡增 ⇒ 一天内别连雇 | — | 隐含 | 已吃 |
 
