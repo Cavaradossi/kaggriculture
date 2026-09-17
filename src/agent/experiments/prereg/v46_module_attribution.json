@@ -1,0 +1,63 @@
+{
+  "card_id": "CARD-V46-MODULE-ATTRIBUTION",
+  "class": "DIAGNOSTIC",
+  "status": "PLAN_READY",
+  "submission_capable": false,
+  "distance_to_upload": "none; diagnostic only, a future production candidate must be separately preregistered from latest origin/main",
+  "problem_ids": ["MARKET-01", "VALUE-01", "EVAL-01"],
+  "hypothesis": {
+    "observation": "V46 source-bytes reproduction beat Pipe7 repaired 16W/0D/0L on fresh direct H2H seeds 6068-6083, yet the current public observation at 2026-09-17T01:12:16.1088270Z shows V46 COMPLETE with publicScore 1675.5 while Pipe7 is 2690.1. This contradiction is not mechanism proof, but it means package-level V46 H2H is not a safe guide for self-developed production work.",
+    "assumption": "One of V46's three visible late wrappers (opening microstructure, race horizon/mirror escalation, or sale advance/frontload) is responsible for most of the local Pipe7 H2H shift and/or the heterogeneous fragility. Module ablation can identify which mechanism family is worth converting into a future self-developed Pipe7-based candidate.",
+    "falsifiable_prediction": "On fresh diagnostic seeds, disabling exactly one V46 module changes paired shifts versus full V46 in a module-specific way. A useful next production direction must preserve or improve the Pipe7 direct shift while not increasing losses against the heterogeneous panel.",
+    "solution": "Build four frozen variants from the same V46 source: full V46, no_open by bypassing the opening wrapper while preserving race and sale advance, no_race by bypassing the race wrapper while preserving opening and sale advance, and no_advance by disabling sale advance/frontload while preserving opening and race. Evaluate them against Pipe7 plus the heterogeneous panel on fresh seeds."
+  },
+  "controls": {
+    "v46_full": {
+      "path": "src/agent/experiments/candidates/v46_module_attribution/v46_full.py",
+      "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+      "artifact_id": "ART-AHMED-V46-ISOLATED",
+      "submission_id": 56289850
+    },
+    "pipe7_repaired": {
+      "path": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py",
+      "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "submission_id": 56280528
+    }
+  },
+  "variants": {
+    "v46_full": "unchanged frozen V46 source",
+    "v46_no_open": "replace _ADV_PARENT=agent with _ADV_PARENT=_OPEN_PARENT, so sale advance wraps the pre-opening parent and the opening wrapper is bypassed",
+    "v46_no_race": "replace _OPEN_PARENT=agent with _OPEN_PARENT=_RACE_PARENT, so opening and sale advance wrap the pre-race parent and race horizon escalation is bypassed",
+    "v46_no_advance": "set _ADV_FROM=9999 and _ADV_FRONT=False, so opening and race remain but sale advance/frontload cannot alter actions",
+    "pipe7": "frozen Pipe7 repaired control; included only as diagnostic anchor"
+  },
+  "data": {
+    "diagnostic_seeds": [6152, 6153, 6154, 6155, 6156, 6157, 6158, 6159],
+    "seats": "both",
+    "opponents": {
+      "pipe7_direct": {"path": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py"},
+      "tschinkel_router": {"path": "tests/fixtures/submissions/tschinkel/main.py"},
+      "king_buy30": {"path": "tests/fixtures/submissions/king/main.py"},
+      "two_coins": {"path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py"}
+    },
+    "split_rules": "This diagnostic consumes only 6152-6159. It has no train/validation/holdout promotion split and cannot authorize upload. Prior V46-vs-Pipe7 seeds 6068-6083 and debt-netting seeds 6108-6151 are excluded."
+  },
+  "metrics": ["per-variant W/D/L by opponent", "paired shifts versus v46_full on aligned opponent/seed/seat cells", "changed/lost seed clusters", "mean margin and CVaR10", "crash/illegal/error count"],
+  "gates": {
+    "source_identity": "v46_full and Pipe7 source hashes match preregistered controls; each generated variant compiles and the patch inventory matches exactly one declared module bypass.",
+    "diagnostic_run": "All candidate/opponent/seed/seat cells complete with zero crash/illegal/wrapper failure, or else the card stops with the failed cells preserved.",
+    "interpretation": "Report module-specific shifts only. Do not rank for upload, do not claim V46 package superiority, do not tune thresholds, and do not reuse these seeds as fresh promotion evidence.",
+    "next_card": "If a module looks promising, create a new PRODUCTION_CANDIDATE from latest origin/main with a self-developed Pipe7-based implementation, fresh seeds, direct Pipe7 gate, and current-control release rules."
+  },
+  "budgets": {
+    "candidate_count": 5,
+    "opponent_count": 4,
+    "games": "5 candidates x 4 opponents x 8 seeds x 2 seats = 320 games",
+    "workers": "<=4",
+    "wall_clock": "<=45 minutes",
+    "online": "no network, upload, fitting, credentials, or replay access"
+  },
+  "stop_conditions": ["source hash mismatch", "variant patch mismatch", "compile failure", "any systemic wrapper failure", "runtime exceeds budget"],
+  "deliverables": ["generated variant hashes", "raw JSONL rows", "summary JSON", "decision JSON", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md"]
+}

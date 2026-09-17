@@ -1,5 +1,28 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，V46 module attribution）
+
+`CARD-V46-MODULE-ATTRIBUTION` 登记为 `PLAN_READY`，class 为 `DIAGNOSTIC`、
+`submission_capable=false`。Portfolio 判断：最大瓶颈是 V46 的证据分裂——本地 direct H2H
+对 Pipe7 为 `16W/0D/0L`，但 2026-09-17T01:12:16Z 的公开观察显示 V46 `1675.5`、
+Pipe7 `2690.1`。这不是机制证明，却足以说明整包 H2H 不能作为下一张自研 production card
+的机制授权。可复用资产是冻结 V46 source `735c3703...acedb6`、Pipe7 repaired 控制、
+V46/Pipe7 public completion 观察和现有 file-agent paired 工具。
+
+本卡只做模块归因，不上传、不改 production。冻结 V46 后构造四个同源 variant：`v46_full`、
+`v46_no_open`（`_ADV_PARENT=agent -> _ADV_PARENT=_OPEN_PARENT`，绕过 opening wrapper）、
+`v46_no_race`（`_OPEN_PARENT=agent -> _OPEN_PARENT=_RACE_PARENT`，绕过 race wrapper）、
+`v46_no_advance`（`_ADV_FROM=9999` 且 `_ADV_FRONT=False`，关闭 sale advance/frontload），
+并加入 Pipe7 repaired 作为诊断锚。Fresh diagnostic seeds 为 `6152–6159`，对手为
+Pipe7 direct、Tschinkel、King、Two Coins，双座位。完整合同见
+`src/agent/experiments/prereg/v46_module_attribution.json`；执行工具见
+`tools/v46_module_attribution.py`。
+
+解释边界：本卡只报告 aligned-cell / seed-cluster module shifts，不能排名上传、不能证明 V46
+整包强于 Pipe7、不能调阈值。若某模块值得继续，必须从最新 `origin/main` 另开
+`PRODUCTION_CANDIDATE`，用自研 Pipe7-based 实现、fresh seeds、直接 Pipe7 gate 和当前
+release 规则重新预注册。
+
 ## 当前研究卡状态（2026-09-17，Ahmed V46 isolated OSS challenger）
 
 `CARD-OSS-V46-ISOLATED` 已完成 2026-09-17 最新公开代码刷新、入库去重、对 Pipe7
