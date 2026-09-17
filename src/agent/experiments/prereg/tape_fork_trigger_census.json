@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-TAPE-FORK-TRIGGER-CENSUS",
   "class": "DIAGNOSTIC",
-  "status": "PLAN_READY",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC_NO_STAGE1_ENTRY",
   "submission_capable": false,
   "distance_to_upload": "none",
   "problem_ids": ["TAPE-01", "VALUE-01", "EVAL-01"],
@@ -35,5 +35,12 @@
   },
   "budgets": {"survey_games": "4 seeds x 3 opponents x 2 seats = 24 production recordings", "wall_clock": "<=10 minutes, workers=1", "memory": "<=4 GiB", "online": "no network, credentials, fitting, or package build"},
   "stop_conditions": ["opponent hash mismatch", "recording failure", "not DONE/DONE", "missing fork metadata", "plan 0 marked unknown", "runtime over budget"],
-  "deliverables": ["tools/tape_fork_trigger_census.py", "src/agent/experiments/results/tape_fork_trigger_census/survey.json", "contract tests", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md"]
+  "deliverables": ["tools/tape_fork_trigger_census.py", "src/agent/experiments/results/tape_fork_trigger_census/survey.json", "contract tests", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md"],
+  "decision": {
+    "decided_at": "2026-09-17T02:23:13.540571+00:00",
+    "status": "DECIDED_ACCEPT_DIAGNOSTIC_NO_STAGE1_ENTRY",
+    "evidence": "src/agent/experiments/results/tape_fork_trigger_census/survey.json",
+    "summary": "All 24 preregistered survey games completed DONE/DONE with zero hard failure and zero unknown plan-0 labels. Exact F1 shop-pair families each covered only one seed cluster. F2, F3, and F4 summary groups covered all four seed clusters and had margin dispersion, but they were constant in this block (yarn=False, final=True, F4 count=6) and therefore do not identify a deployable fork choice.",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
 }

@@ -2,7 +2,7 @@
 
 ## 当前研究卡状态（2026-09-17，Tape fork trigger census）
 
-`CARD-TAPE-FORK-TRIGGER-CENSUS` 现为 `PLAN_READY`，class 为 `DIAGNOSTIC`、
+`CARD-TAPE-FORK-TRIGGER-CENSUS` 已决定为 `DECIDED_ACCEPT_DIAGNOSTIC_NO_STAGE1_ENTRY`，class 为 `DIAGNOSTIC`、
 `submission_capable=false`。Portfolio 判断：最大瓶颈已经从 race-family 单点机制转为自研分叉选择本身。
 两个 race 生产候选均在异构 instrumentation 面板零触发，继续调同类 trigger 不会降低不确定性；`STRATEGY.md`
 要求 Stage 1 tape 搜索前先测 F1–F4 的触发率与价值代理。可复用资产是
@@ -15,6 +15,13 @@ F2 yarn flag、F3 终局 plan、F4 后续 shop unlock 次数、route/OOD 标签�
 若某个 fork family 覆盖至少 4 个 seed cluster 且 margin dispersion 非零，则只登记为下一张
 PRODUCTION_CANDIDATE 的优先入口；否则 `STOP_AND_REPORT`。完整合同见
 `src/agent/experiments/prereg/tape_fork_trigger_census.json`。
+
+结果：survey `6248–6251` 对 Tschinkel/King/Two Coins 双座位共 24 局全部 DONE/DONE，
+hard failures 0、`unknown_plan0=0`。Exact F1 shop-pair family 每个只覆盖 1 个 seed cluster；
+F2/F3/F4 聚合虽然覆盖 4 个 seed cluster 且 margin dispersion 非零，但本批分别是常量
+`yarn=False`、`final=True`、`F4 count=6`，不能作为可部署分叉选择。诊断接受为有效普查，
+但不打开 Stage 1，不登记新的 `PLAN_READY`。证据见
+`src/agent/experiments/results/tape_fork_trigger_census/survey.json`。
 
 ## 当前研究卡状态（2026-09-17，Pipe7 race lost planned-window）
 

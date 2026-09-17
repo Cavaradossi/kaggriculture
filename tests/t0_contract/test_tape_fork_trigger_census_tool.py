@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TOOL = ROOT / "tools/tape_fork_trigger_census.py"
 PREREG = ROOT / "src/agent/experiments/prereg/tape_fork_trigger_census.json"
+RESULT = ROOT / "src/agent/experiments/results/tape_fork_trigger_census/survey.json"
 
 
 def load_tool():
@@ -39,3 +40,15 @@ def test_summarize_rows_groups_forks():
     assert summary["done_done"] == 2
     assert summary["forks"]["F1:A|B"]["n"] == 2
     assert summary["forks"]["F1:A|B"]["margin_min"] == -3
+
+
+def test_survey_result_is_clean_but_no_exact_f1_family_ready():
+    result = json.loads(RESULT.read_text(encoding="utf-8"))
+    summary = result["summary"]
+    assert summary["games"] == 24
+    assert summary["done_done"] == 24
+    assert summary["hard_failures"] == 0
+    assert summary["unknown_plan0"] == 0
+    exact_f1 = [value for key, value in summary["forks"].items() if key.startswith("F1:")]
+    assert exact_f1
+    assert max(item["seed_clusters"] for item in exact_f1) == 1

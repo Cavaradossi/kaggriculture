@@ -1,5 +1,26 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 - Tape fork trigger census accepted without Stage 1 entry
+
+- **Card / branch**: `CARD-TAPE-FORK-TRIGGER-CENSUS` /
+  `exp/win/tape-fork-trigger-census`; `DIAGNOSTIC`, not submission capable.
+- **Question**: after two race-family production candidates failed to trigger,
+  which named tape fork family, if any, has enough coverage and margin dispersion
+  to justify a later Stage 1 production-candidate search?
+- **Protocol**: root production `main.py` was recorded through `IsolatedFileAgent`
+  on fresh seeds `6248–6251`, both seats, opponents Tschinkel, King, and Two
+  Coins; 24 games total. The card recorded F1 first-two shops, F2 yarn flag, F3
+  final-plan presence, F4 later unlock count, route labels, rewards, and margins.
+- **Result**: 24/24 games completed DONE/DONE with zero hard failure and zero
+  unknown plan-0 labels. Exact F1 shop-pair families each covered only one seed
+  cluster. F2/F3/F4 covered all four seed clusters but were constants in this
+  block: `yarn=False`, `final=True`, `F4 count=6`.
+- **Decision**: `DECIDED_ACCEPT_DIAGNOSTIC_NO_STAGE1_ENTRY`. The census is valid,
+  but it does not identify a deployable fork choice, so no Stage 1 search or
+  production card is opened from this panel. No production, package, upload, or
+  latest-two change.
+- **Evidence**: `src/agent/experiments/results/tape_fork_trigger_census/survey.json`.
+
 ## 2026-09-17 - Pipe7 race lost planned-window rejected at instrumentation
 
 - **Card / branch**: `CARD-PIPE7-RACE-LOST-PLAN` /

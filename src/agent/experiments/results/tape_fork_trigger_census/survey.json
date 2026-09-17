@@ -1,0 +1,1295 @@
+{
+  "schema_version": 1,
+  "kind": "tape_fork_trigger_census",
+  "captured_at": "2026-09-17T02:23:13.540571+00:00",
+  "source": "python tools/tape_fork_trigger_census.py",
+  "seeds": [
+    6248,
+    6249,
+    6250,
+    6251
+  ],
+  "opponents": {
+    "tschinkel_router": {
+      "path": "tests/fixtures/submissions/tschinkel/main.py",
+      "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+    },
+    "king_buy30": {
+      "path": "tests/fixtures/submissions/king/main.py",
+      "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def"
+    },
+    "two_coins": {
+      "path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py",
+      "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc"
+    }
+  },
+  "wall_seconds": 129.86944779999976,
+  "summary": {
+    "games": 24,
+    "done_done": 24,
+    "hard_failures": 0,
+    "unknown_plan0": 0,
+    "forks": {
+      "F1:BAKERY|PET_CAFE": {
+        "n": 2,
+        "seed_clusters": 1,
+        "margin_mean": 9794.0,
+        "margin_min": 9794.0,
+        "margin_max": 9794.0,
+        "margin_stdev": 0.0,
+        "seeds": [
+          6250
+        ]
+      },
+      "F1:BAKERY|PIZZA_SHOP": {
+        "n": 4,
+        "seed_clusters": 1,
+        "margin_mean": 1750.0,
+        "margin_min": -4285.0,
+        "margin_max": 7785.0,
+        "margin_stdev": 6035.0,
+        "seeds": [
+          6250
+        ]
+      },
+      "F1:FARMERS_MARKET|BRUNCH_SPOT": {
+        "n": 2,
+        "seed_clusters": 1,
+        "margin_mean": -4436.0,
+        "margin_min": -4436.0,
+        "margin_max": -4436.0,
+        "margin_stdev": 0.0,
+        "seeds": [
+          6248
+        ]
+      },
+      "F1:FARMERS_MARKET|ICE_CREAM_SHOP": {
+        "n": 2,
+        "seed_clusters": 1,
+        "margin_mean": 8797.0,
+        "margin_min": 8729.0,
+        "margin_max": 8865.0,
+        "margin_stdev": 68.0,
+        "seeds": [
+          6249
+        ]
+      },
+      "F1:ICE_CREAM_SHOP|BAKERY": {
+        "n": 2,
+        "seed_clusters": 1,
+        "margin_mean": 14346.0,
+        "margin_min": 14346.0,
+        "margin_max": 14346.0,
+        "margin_stdev": 0.0,
+        "seeds": [
+          6251
+        ]
+      },
+      "F1:ICE_CREAM_SHOP|PET_CAFE": {
+        "n": 4,
+        "seed_clusters": 1,
+        "margin_mean": 2289.0,
+        "margin_min": -5117.0,
+        "margin_max": 9695.0,
+        "margin_stdev": 7406.0,
+        "seeds": [
+          6251
+        ]
+      },
+      "F1:SMOOTHIE_SHOP|BRUNCH_SPOT": {
+        "n": 4,
+        "seed_clusters": 1,
+        "margin_mean": 3546.0,
+        "margin_min": -4546.0,
+        "margin_max": 11638.0,
+        "margin_stdev": 8092.0,
+        "seeds": [
+          6248
+        ]
+      },
+      "F1:SMOOTHIE_SHOP|ICE_CREAM_SHOP": {
+        "n": 4,
+        "seed_clusters": 1,
+        "margin_mean": 3863.25,
+        "margin_min": -881.0,
+        "margin_max": 8944.0,
+        "margin_stdev": 4750.213067589705,
+        "seeds": [
+          6249
+        ]
+      },
+      "F2:yarn=False": {
+        "n": 24,
+        "seed_clusters": 4,
+        "margin_mean": 4283.125,
+        "margin_min": -5117.0,
+        "margin_max": 14346.0,
+        "margin_stdev": 7123.259654777088,
+        "seeds": [
+          6248,
+          6249,
+          6250,
+          6251
+        ]
+      },
+      "F3:final=True": {
+        "n": 24,
+        "seed_clusters": 4,
+        "margin_mean": 4283.125,
+        "margin_min": -5117.0,
+        "margin_max": 14346.0,
+        "margin_stdev": 7123.259654777088,
+        "seeds": [
+          6248,
+          6249,
+          6250,
+          6251
+        ]
+      },
+      "F4:count=6": {
+        "n": 24,
+        "seed_clusters": 4,
+        "margin_mean": 4283.125,
+        "margin_min": -5117.0,
+        "margin_max": 14346.0,
+        "margin_stdev": 7123.259654777088,
+        "seeds": [
+          6248,
+          6249,
+          6250,
+          6251
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "opponent": "tschinkel_router",
+      "seed": 6248,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "b5642902b12c890bea04059c8770f45d0cd151a5da853156224276ae32be1a04",
+      "reward": 143863.0,
+      "opponent_reward": 132225.0,
+      "margin": 11638.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "SMOOTHIE_SHOP",
+          "BRUNCH_SPOT"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "SMOOTHIE_SHOP",
+          "BRUNCH_SPOT"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 6248,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "b5642902b12c890bea04059c8770f45d0cd151a5da853156224276ae32be1a04",
+      "reward": 143863.0,
+      "opponent_reward": 132225.0,
+      "margin": 11638.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "SMOOTHIE_SHOP",
+          "BRUNCH_SPOT"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "SMOOTHIE_SHOP",
+          "BRUNCH_SPOT"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 6249,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "527b65c83a792621dd09cfe48c30529810f8570955d3927f14adf746017d7a5d",
+      "reward": 150999.0,
+      "opponent_reward": 142728.0,
+      "margin": 8271.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "SMOOTHIE_SHOP",
+          "ICE_CREAM_SHOP"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "SMOOTHIE_SHOP",
+          "ICE_CREAM_SHOP"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 6249,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "5e63162f851de85a3e55589c2907d4155fa8c956e81558fa67c5869120e749b3",
+      "reward": 151097.0,
+      "opponent_reward": 142153.0,
+      "margin": 8944.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "SMOOTHIE_SHOP",
+          "ICE_CREAM_SHOP"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "SMOOTHIE_SHOP",
+          "ICE_CREAM_SHOP"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 6250,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "9670e462cb3b449a41fcf27715c7ad471f48247a98455979109f5eca2ae12dd3",
+      "reward": 67781.0,
+      "opponent_reward": 59996.0,
+      "margin": 7785.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "BAKERY",
+          "PIZZA_SHOP"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "BAKERY",
+          "PIZZA_SHOP"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 6250,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "9670e462cb3b449a41fcf27715c7ad471f48247a98455979109f5eca2ae12dd3",
+      "reward": 67781.0,
+      "opponent_reward": 59996.0,
+      "margin": 7785.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "BAKERY",
+          "PIZZA_SHOP"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "BAKERY",
+          "PIZZA_SHOP"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 6251,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "bb8bedb3a7451d0335d4d04d75397da0596432c353f91da373fd771f5502a4e5",
+      "reward": 87898.0,
+      "opponent_reward": 78203.0,
+      "margin": 9695.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "ICE_CREAM_SHOP",
+          "PET_CAFE"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "ICE_CREAM_SHOP",
+          "PET_CAFE"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "tschinkel_router",
+      "seed": 6251,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "bb8bedb3a7451d0335d4d04d75397da0596432c353f91da373fd771f5502a4e5",
+      "reward": 87898.0,
+      "opponent_reward": 78203.0,
+      "margin": 9695.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "ICE_CREAM_SHOP",
+          "PET_CAFE"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "ICE_CREAM_SHOP",
+          "PET_CAFE"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 6248,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "a42f1a25adc2a5472316c0a84f32e45c10cbdc21d6cd68cd9a41b3896c8b810d",
+      "reward": 100223.0,
+      "opponent_reward": 104659.0,
+      "margin": -4436.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "FARMERS_MARKET",
+          "BRUNCH_SPOT"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "FARMERS_MARKET",
+          "BRUNCH_SPOT"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 6248,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "a42f1a25adc2a5472316c0a84f32e45c10cbdc21d6cd68cd9a41b3896c8b810d",
+      "reward": 100223.0,
+      "opponent_reward": 104659.0,
+      "margin": -4436.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "FARMERS_MARKET",
+          "BRUNCH_SPOT"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "FARMERS_MARKET",
+          "BRUNCH_SPOT"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 6249,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "5c55979db64a0b48aa551d85be25390caea093cb010702ba6a75af8f350dee9b",
+      "reward": 101269.0,
+      "opponent_reward": 92540.0,
+      "margin": 8729.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "FARMERS_MARKET",
+          "ICE_CREAM_SHOP"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "FARMERS_MARKET",
+          "ICE_CREAM_SHOP"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 6249,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "5c55979db64a0b48aa551d85be25390caea093cb010702ba6a75af8f350dee9b",
+      "reward": 104894.0,
+      "opponent_reward": 96029.0,
+      "margin": 8865.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "FARMERS_MARKET",
+          "ICE_CREAM_SHOP"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "FARMERS_MARKET",
+          "ICE_CREAM_SHOP"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 6250,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "d67f14471d0dd01c7ba372599d917a68f0aaa9cb0b133f19407ac5f6b79d30df",
+      "reward": 67435.0,
+      "opponent_reward": 57641.0,
+      "margin": 9794.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "BAKERY",
+          "PET_CAFE"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "BAKERY",
+          "PET_CAFE"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 6250,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "d67f14471d0dd01c7ba372599d917a68f0aaa9cb0b133f19407ac5f6b79d30df",
+      "reward": 67435.0,
+      "opponent_reward": 57641.0,
+      "margin": 9794.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "BAKERY",
+          "PET_CAFE"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "BAKERY",
+          "PET_CAFE"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 6251,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "a6c974fe5e5b132d43055ec31ab101dd1c564f098f63d6ae4a787faea65cb6b4",
+      "reward": 83200.0,
+      "opponent_reward": 68854.0,
+      "margin": 14346.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "ICE_CREAM_SHOP",
+          "BAKERY"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "ICE_CREAM_SHOP",
+          "BAKERY"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "king_buy30",
+      "seed": 6251,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "a6c974fe5e5b132d43055ec31ab101dd1c564f098f63d6ae4a787faea65cb6b4",
+      "reward": 83200.0,
+      "opponent_reward": 68854.0,
+      "margin": 14346.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "ICE_CREAM_SHOP",
+          "BAKERY"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "ICE_CREAM_SHOP",
+          "BAKERY"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 6248,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "9a696e932caa82e1e7065d0892d8b58e7e56e10ca309c49fcc4d7cb01a8f7ece",
+      "reward": 138523.0,
+      "opponent_reward": 143069.0,
+      "margin": -4546.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "SMOOTHIE_SHOP",
+          "BRUNCH_SPOT"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "SMOOTHIE_SHOP",
+          "BRUNCH_SPOT"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 6248,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "9a696e932caa82e1e7065d0892d8b58e7e56e10ca309c49fcc4d7cb01a8f7ece",
+      "reward": 138523.0,
+      "opponent_reward": 143069.0,
+      "margin": -4546.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "SMOOTHIE_SHOP",
+          "BRUNCH_SPOT"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "SMOOTHIE_SHOP",
+          "BRUNCH_SPOT"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 6249,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "c66af07f780b67b825c0195ba260b45022ddca438681ba0e7e8f8b0145fbf677",
+      "reward": 149353.0,
+      "opponent_reward": 150234.0,
+      "margin": -881.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "SMOOTHIE_SHOP",
+          "ICE_CREAM_SHOP"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "SMOOTHIE_SHOP",
+          "ICE_CREAM_SHOP"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 6249,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "c984bb3a4e0d2a6fd5adf85e0f11c16c40f4d2a5f9e46e74f716009d76b6269b",
+      "reward": 149353.0,
+      "opponent_reward": 150234.0,
+      "margin": -881.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "SMOOTHIE_SHOP",
+          "ICE_CREAM_SHOP"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "SMOOTHIE_SHOP",
+          "ICE_CREAM_SHOP"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 6250,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "5bac2e3528a57feee06ed35779b69a8c3a0012a7e3f39b9682d17236bdb80dce",
+      "reward": 70041.0,
+      "opponent_reward": 74326.0,
+      "margin": -4285.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "BAKERY",
+          "PIZZA_SHOP"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "BAKERY",
+          "PIZZA_SHOP"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 6250,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "5bac2e3528a57feee06ed35779b69a8c3a0012a7e3f39b9682d17236bdb80dce",
+      "reward": 70041.0,
+      "opponent_reward": 74326.0,
+      "margin": -4285.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "BAKERY",
+          "PIZZA_SHOP"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "BAKERY",
+          "PIZZA_SHOP"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 6251,
+      "seat": 0,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "c5e6363274f75331330935807a181fbb27d08f672c491469770676c4c5b849bf",
+      "reward": 88293.0,
+      "opponent_reward": 93410.0,
+      "margin": -5117.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "ICE_CREAM_SHOP",
+          "PET_CAFE"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "ICE_CREAM_SHOP",
+          "PET_CAFE"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    },
+    {
+      "opponent": "two_coins",
+      "seed": 6251,
+      "seat": 1,
+      "status": [
+        "DONE",
+        "DONE"
+      ],
+      "failure": null,
+      "illegal": false,
+      "n_actions": 719,
+      "action_sha256": "c5e6363274f75331330935807a181fbb27d08f672c491469770676c4c5b849bf",
+      "reward": 88293.0,
+      "opponent_reward": 93410.0,
+      "margin": -5117.0,
+      "forks": {
+        "f1_step": 144,
+        "f1_pair": [
+          "ICE_CREAM_SHOP",
+          "PET_CAFE"
+        ],
+        "f2_yarn": false,
+        "f2_plan_id": 0,
+        "f2_route_kind": "default_plan_0",
+        "f3_final_plan": true,
+        "f4_count": 6,
+        "f4_steps": [
+          216,
+          288,
+          360,
+          432,
+          504,
+          576
+        ]
+      },
+      "route": {
+        "pair": [
+          "ICE_CREAM_SHOP",
+          "PET_CAFE"
+        ],
+        "plan_id": 0,
+        "route_kind": "default_plan_0",
+        "in_support": true,
+        "shop_key_ood": false,
+        "yarn_in_first_two": false
+      }
+    }
+  ]
+}
