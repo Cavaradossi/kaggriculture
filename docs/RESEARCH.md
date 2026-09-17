@@ -34,6 +34,13 @@ no-local-family reject，不登记生产候选、不改 production、不上传�
 当前仍为 `STOP_AND_REPORT_NO_PLAN_READY`。继续等待更多公开局或新的定性失败；
 不得因 V46 publicScore 波动提前宣称收敛、最终强弱或自研成果。
 
+等待复核：`replay_catalog/references/v46-pipe7-episode-snapshot-2026-09-17T0556Z.json`
+（captured_at **2026-09-17T05:56:29.667035+00:00**）相对 05:35 快照只新增
+V46 `109935614=-1023`、`109938194=+1031`、`109938804=-240`；两场新增 loss
+均未超过 `109935956=-1880`，且正是上一段已标记的 post-prereg non-decision extras。
+Pipe7 同窗新增 `109937024=-535`、`109940268=-504`。本次复核不满足开新 V46
+loss-attribution 卡或上传条件，状态保持 `STOP_AND_REPORT_NO_PLAN_READY`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 opening microstructure）
 
 `CARD-PIPE7-OPENING-MICROSTRUCTURE` 已决定为
