@@ -1,5 +1,28 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 - V46 module attribution accepted as diagnostic
+
+- **Card / branch**: `CARD-V46-MODULE-ATTRIBUTION` /
+  `exp/win/v46-module-attribution`; `DIAGNOSTIC`, not submission capable.
+- **Question**: after V46's public completion contradicted its local Pipe7 H2H,
+  which visible V46 module carries the local direct advantage and which direction
+  should seed the next self-developed production card?
+- **Protocol**: frozen V46 source was used to build `v46_full`, `v46_no_open`,
+  `v46_no_race`, and `v46_no_advance`; Pipe7 repaired was included as diagnostic
+  anchor. Fresh seeds `6152–6159`, both seats, opponents Pipe7 direct,
+  Tschinkel, King, and Two Coins; no validation/holdout/upload split.
+- **Result**: 320/320 cells completed with zero crash. Against Pipe7 direct:
+  full V46 `7W/0D/1L`, no-open `7W/0D/1L`, no-race `1W/0D/7L`,
+  no-advance `8W/0D/0L`. Heterogeneous opponents were saturated wins for all
+  variants and cannot rank or promote. Aligned shifts show race-family removal
+  caused 6 seed-cluster regressions versus full V46; sale-advance removal caused
+  no regressions and one improvement.
+- **Decision**: `DECIDED_ACCEPT_DIAGNOSTIC_RACE_FAMILY_SIGNAL`. Next production
+  work should inspect Pipe7-vs-V46 race/mirror semantics and preregister a
+  self-developed Pipe7-based candidate from a fresh branch. No upload, package
+  promotion, V46 superiority claim, or seed reuse is authorized.
+- **Evidence**: `src/agent/experiments/results/v46_module_attribution/`.
+
 ## 2026-09-17 — Pipe7 R95→R97 event link accepted as diagnostic
 
 - **Card / branch**: `CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION` /

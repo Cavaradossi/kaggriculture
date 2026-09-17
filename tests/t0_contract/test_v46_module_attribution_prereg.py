@@ -13,7 +13,7 @@ def card():
 def test_card_is_diagnostic_not_upload_authorization():
     data = card()
     assert data["class"] == "DIAGNOSTIC"
-    assert data["status"] == "PLAN_READY"
+    assert data["status"] == "DECIDED_ACCEPT_DIAGNOSTIC_RACE_FAMILY_SIGNAL"
     assert data["submission_capable"] is False
     assert data["distance_to_upload"].startswith("none")
     assert "cannot authorize upload" in data["data"]["split_rules"]

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "card_id": "CARD-V46-MODULE-ATTRIBUTION",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC_RACE_FAMILY_SIGNAL",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "evidence": {
+    "variant_inventory": "src/agent/experiments/results/v46_module_attribution/variant_inventory.json",
+    "rows": "src/agent/experiments/results/v46_module_attribution/rows.jsonl",
+    "summary": "src/agent/experiments/results/v46_module_attribution/summary.json"
+  },
+  "run": {
+    "seeds": "6152-6159",
+    "cells": 320,
+    "crashes": 0,
+    "opponents": ["pipe7_direct", "tschinkel_router", "king_buy30", "two_coins"]
+  },
+  "pipe7_direct": {
+    "v46_full": {"wdl": "7W/0D/1L", "paired_score": 0.875},
+    "v46_no_open": {"wdl": "7W/0D/1L", "paired_score": 0.875},
+    "v46_no_race": {"wdl": "1W/0D/7L", "paired_score": 0.125},
+    "v46_no_advance": {"wdl": "8W/0D/0L", "paired_score": 1.0},
+    "pipe7": {"wdl": "0W/8D/0L", "paired_score": 0.5}
+  },
+  "heterogeneous_panel": {
+    "summary": "Tschinkel, King, and Two Coins were saturated wins for every V46 variant and Pipe7 in this small diagnostic panel, so they cannot rank candidates or authorize promotion.",
+    "boundary": "Saturated wins are retained as safety smoke only."
+  },
+  "aligned_shifts_vs_v46_full": {
+    "v46_no_open": {"seed_better_same_worse": "0/32/0", "mean_margin_delta_per_seed": -2927.125, "interpretation": "opening contributes large margin but not WDL on this panel"},
+    "v46_no_race": {"seed_better_same_worse": "0/26/6", "mean_margin_delta_per_seed": -206.9375, "interpretation": "race family carries the Pipe7 direct WDL advantage"},
+    "v46_no_advance": {"seed_better_same_worse": "1/31/0", "mean_margin_delta_per_seed": -81.671875, "interpretation": "sale advance/frontload is not the next production direction from this evidence"},
+    "pipe7": {"seed_better_same_worse": "1/24/7", "mean_margin_delta_per_seed": -2995.671875}
+  },
+  "decision": "Accept diagnostic signal: the next useful production question should focus on the race/mirror family, not sale advance. This does not authorize upload, V46 package promotion, copying V46 race, or seed reuse.",
+  "next": "STOP_AND_REPORT. No PLAN_READY is left because a production candidate requires a fresh branch from latest origin/main and a precise Pipe7-vs-V46 race/mirror semantic diff before preregistration."
+}

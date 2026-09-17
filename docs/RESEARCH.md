@@ -2,7 +2,7 @@
 
 ## 当前研究卡状态（2026-09-17，V46 module attribution）
 
-`CARD-V46-MODULE-ATTRIBUTION` 登记为 `PLAN_READY`，class 为 `DIAGNOSTIC`、
+`CARD-V46-MODULE-ATTRIBUTION` 已决定为 `DECIDED_ACCEPT_DIAGNOSTIC_RACE_FAMILY_SIGNAL`，class 为 `DIAGNOSTIC`、
 `submission_capable=false`。Portfolio 判断：最大瓶颈是 V46 的证据分裂——本地 direct H2H
 对 Pipe7 为 `16W/0D/0L`，但 2026-09-17T01:12:16Z 的公开观察显示 V46 `1675.5`、
 Pipe7 `2690.1`。这不是机制证明，却足以说明整包 H2H 不能作为下一张自研 production card
@@ -18,10 +18,19 @@ Pipe7 direct、Tschinkel、King、Two Coins，双座位。完整合同见
 `src/agent/experiments/prereg/v46_module_attribution.json`；执行工具见
 `tools/v46_module_attribution.py`。
 
-解释边界：本卡只报告 aligned-cell / seed-cluster module shifts，不能排名上传、不能证明 V46
-整包强于 Pipe7、不能调阈值。若某模块值得继续，必须从最新 `origin/main` 另开
-`PRODUCTION_CANDIDATE`，用自研 Pipe7-based 实现、fresh seeds、直接 Pipe7 gate 和当前
-release 规则重新预注册。
+结果：320/320 diagnostic cells 完成，零 crash。对 Pipe7 direct，`v46_full` 为 `7W/0D/1L`，
+`v46_no_open` 仍为 `7W/0D/1L` 但 mean margin 下降约 2.9k，`v46_no_race` 降为
+`1W/0D/7L`，`v46_no_advance` 为 `8W/0D/0L`。对 Tschinkel、King、Two Coins，本小面板
+均为饱和胜场，不能排名。aligned shift 相对 full V46：`no_race` 有 6 个 seed-cluster
+regression；`no_advance` 没有 regression 且有 1 个 improvement；`no_open` WDL 不变但 margin
+显著下降。诊断结论：承载 V46-vs-Pipe7 direct advantage 的主要是 race 家族，而不是 sale advance；
+opening 对 margin 有贡献但不是当前 WDL 分辨力来源。完整证据见
+`src/agent/experiments/results/v46_module_attribution/decision.json`。
+
+解释边界：`no_race` 关闭的是整段 race layer，不是只关闭 V46 的 mirror gate，因此本卡不能授权
+复制 V46 race 或上传。当前 `STOP_AND_REPORT`，没有 `PLAN_READY`：下一步若继续，应从最新
+`origin/main` 开 `PRODUCTION_CANDIDATE`，先精确 diff Pipe7/V46 race/mirror 语义，再写一个
+self-developed Pipe7-based 单变量候选，用 fresh seeds、直接 Pipe7 gate 和当前 release 规则重新预注册。
 
 ## 当前研究卡状态（2026-09-17，Ahmed V46 isolated OSS challenger）
 

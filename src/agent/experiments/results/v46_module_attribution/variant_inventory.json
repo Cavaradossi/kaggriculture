@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "v46_module_attribution_variant_inventory",
+  "captured_at": "2026-09-17T01:23:13.854072+00:00",
+  "source": "python tools/v46_module_attribution.py build",
+  "variants": {
+    "v46_full": {
+      "path": "src\\agent\\experiments\\results\\v46_module_attribution\\generated_candidates\\v46_full.py",
+      "sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6"
+    },
+    "v46_no_open": {
+      "path": "src\\agent\\experiments\\results\\v46_module_attribution\\generated_candidates\\v46_no_open.py",
+      "sha256": "e6c8e487ba523ac3355b3e5e69942a1f88306e402d701b78510e01f4a2446302"
+    },
+    "v46_no_race": {
+      "path": "src\\agent\\experiments\\results\\v46_module_attribution\\generated_candidates\\v46_no_race.py",
+      "sha256": "a130d9c5ce0b76cc12f698a2eee31e578ade8c011ca9cac4ee3262f81583c641"
+    },
+    "v46_no_advance": {
+      "path": "src\\agent\\experiments\\results\\v46_module_attribution\\generated_candidates\\v46_no_advance.py",
+      "sha256": "2985734460c81d26ed5269ed7ecdd38e71256690e2efc4631ee29890994f92f4"
+    },
+    "pipe7": {
+      "path": "D:\\project\\Kaggriculture.v46-module-attribution\\src\\agent\\experiments\\results\\oss_late_v45_screen\\pipe7_repaired_main.py",
+      "sha256": "81468289f0b21ec70d0ca788a210b0b13ec7856af9003f31624fe05c3ee6d9eb"
+    }
+  },
+  "patches": {
+    "v46_no_open": "_ADV_PARENT=agent -> _ADV_PARENT=_OPEN_PARENT",
+    "v46_no_race": "_OPEN_PARENT=agent -> _OPEN_PARENT=_RACE_PARENT",
+    "v46_no_advance": "_ADV_FROM=144 -> _ADV_FROM=9999; _ADV_FRONT=True -> _ADV_FRONT=False"
+  }
+}
