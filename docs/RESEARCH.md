@@ -2,8 +2,8 @@
 
 ## 当前研究卡状态（2026-09-17，Pipe7 race mirror）
 
-`CARD-PIPE7-RACE-MIRROR` 现为 `PLAN_READY`，class 为 `PRODUCTION_CANDIDATE`、
-`submission_capable=true`。Portfolio 判断：最大瓶颈是 Pipe7 仍为当前发布硬门，而 V46 的证据分裂
+`CARD-PIPE7-RACE-MIRROR` 已决定为 `DECIDED_REJECT_INSTRUMENTATION_NO_MIRROR_OR_BEHAVIOR`，
+class 为 `PRODUCTION_CANDIDATE`、`submission_capable=true`。Portfolio 判断：最大瓶颈是 Pipe7 仍为当前发布硬门，而 V46 的证据分裂
 （本地 direct H2H 强、2026-09-17T01:12:16.1088270Z 公开分弱于 Pipe7）禁止直接把 V46 当控制或
 候选。可复用资产是 Pipe7 repaired 冻结父包、`CARD-V46-MODULE-ATTRIBUTION` 的 race-family 诊断、
 同观察 file-agent paired 工具和异构 Tschinkel/King/Two Coins 面板。
@@ -21,6 +21,13 @@ standard config 下 `step==1` 且 `abs(own_money-rival_money)<0.5` 时，把该 
 看到至少一个 mirror-positive seed cluster 和至少一个同协议行为差异；Stage P 是显式非劣，Stage S 和
 Pipe7 promotion 是严格 Wilson 门。完整合同见
 `src/agent/experiments/prereg/pipe7_race_mirror.json`。
+
+结果：instrumentation `6160–6163` 对 Tschinkel/King/Two Coins 双座位共 24 局全部 DONE/DONE，
+hard failures 0、`mirror_errors=0`，但 `mirror_positive_seed_clusters=0`、同协议行为差异 0。
+门禁失败，未读取 Stage P、validation、Stage S 或 Pipe7 promotion seeds；production、package、上传均未改变。
+证据见 `src/agent/experiments/results/pipe7_race_mirror/instrumentation.json`。当前 `STOP_AND_REPORT`，
+没有新的 `PLAN_READY`；下一步若继续 race-family，应优先把 V46/Pipe7 `_race_lost` 语义差异作为单独卡，
+或先找能触发 step-1 mirror 的已审计 opponent/source panel，而不能用本卡追认。
 
 ## 当前研究卡状态（2026-09-17，V46 module attribution）
 

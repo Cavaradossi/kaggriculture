@@ -995,12 +995,12 @@
     "pipe7_race_mirror": {
       "card": "CARD-PIPE7-RACE-MIRROR",
       "branch": "exp/win/pipe7-race-mirror",
-      "instrumentation": {"lo": 6160, "hi": 6163, "reserved": true},
-      "stage_p_train": {"lo": 6164, "hi": 6171, "reserved": true},
-      "stage_p_validation": {"lo": 6172, "hi": 6179, "unread_until_train_pass": true},
-      "stage_s_holdout": {"lo": 6180, "hi": 6187, "sealed_unread": true},
-      "pipe7_promotion_h2h": {"lo": 6188, "hi": 6203, "sealed_unread": true},
-      "status": "PLAN_READY"
+      "instrumentation": {"lo": 6160, "hi": 6163, "consumed": true},
+      "stage_p_train": {"lo": 6164, "hi": 6171, "sealed_unread": true, "closed": true},
+      "stage_p_validation": {"lo": 6172, "hi": 6179, "sealed_unread": true, "closed": true},
+      "stage_s_holdout": {"lo": 6180, "hi": 6187, "sealed_unread": true, "closed": true},
+      "pipe7_promotion_h2h": {"lo": 6188, "hi": 6203, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_INSTRUMENTATION_NO_MIRROR_OR_BEHAVIOR"
     }
   },
   "e0_calibrate": [

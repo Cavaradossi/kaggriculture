@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-PIPE7-RACE-MIRROR",
   "class": "PRODUCTION_CANDIDATE",
-  "status": "PLAN_READY",
+  "status": "DECIDED_REJECT_INSTRUMENTATION_NO_MIRROR_OR_BEHAVIOR",
   "submission_capable": true,
   "distance_to_upload": "instrumentation_plus_stage_p_train_validation_plus_stage_s_holdout_plus_pipe7_promotion_plus_release_gates",
   "problem_ids": ["MARKET-01", "OPP-01", "VALUE-01", "EVAL-01"],
@@ -60,5 +60,12 @@
   },
   "budgets": {"instrumentation": "24 candidate plus same-observation shadow Pipe7 games", "stage_p_train": "96 candidate/parent games", "stage_p_validation": "96 games", "stage_s_holdout": "96 games", "pipe7_promotion_h2h": "32 games", "wall_clock": "<=75 minutes before release, workers<=4, stop on first failed gate", "memory": "<=4 GiB", "online": "no network, writes, credentials, fitting, replay access, or reward-shaped adaptation"},
   "stop_conditions": ["identity mismatch", "no mirror-positive seed cluster", "no behavior difference", "candidate error", "Stage P non-inferiority failure", "Stage S strict-improvement failure", "Pipe7/additional-control promotion failure or saturation", "release/quota/latest-two/recoverability/package/submission_guard failure"],
-  "deliverables": ["self-contained candidate source", "tools/pipe7_race_mirror.py", "contract and focused mechanism tests", "instrumentation and staged results", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence and SUBMISSIONS update only after upload"]
+  "deliverables": ["self-contained candidate source", "tools/pipe7_race_mirror.py", "contract and focused mechanism tests", "instrumentation and staged results", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence and SUBMISSIONS update only after upload"],
+  "decision": {
+    "decided_at": "2026-09-17T01:53:56.410879+00:00",
+    "status": "DECIDED_REJECT_INSTRUMENTATION_NO_MIRROR_OR_BEHAVIOR",
+    "evidence": "src/agent/experiments/results/pipe7_race_mirror/instrumentation.json",
+    "summary": "All 24 preregistered instrumentation games completed DONE/DONE with zero hard failure and zero mirror_errors, but no mirror-positive seed cluster was observed and the candidate produced zero same-protocol action differences against Pipe7. The mechanism was inactive on the instrumentation panel.",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
 }

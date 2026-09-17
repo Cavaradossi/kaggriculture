@@ -1,5 +1,25 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 - Pipe7 race mirror rejected at instrumentation
+
+- **Card / branch**: `CARD-PIPE7-RACE-MIRROR` /
+  `exp/win/pipe7-race-mirror`; `PRODUCTION_CANDIDATE`, submission capable only
+  if all gates passed.
+- **Question**: whether a self-developed Pipe7-native step-1 equal-money mirror
+  gate could latch the existing race horizon to 24 without changing opening,
+  routes, `_race_lost`, product scope, or reserve logic.
+- **Protocol**: fresh instrumentation seeds `6160–6163`, both seats, opponents
+  Tschinkel, King, and Two Coins. Rewards were not used for selection; later
+  Stage P, validation, Stage S, and Pipe7 promotion blocks were unread pending
+  instrumentation.
+- **Result**: 24/24 games completed DONE/DONE with zero hard failure and zero
+  `mirror_errors`, but `mirror_positive_seed_clusters=0` and
+  `same_protocol_action_differences=0`.
+- **Decision**: `DECIDED_REJECT_INSTRUMENTATION_NO_MIRROR_OR_BEHAVIOR`. Stop
+  before Stage P; seeds `6164–6203` remain unread and closed. No production,
+  package, upload, or latest-two change.
+- **Evidence**: `src/agent/experiments/results/pipe7_race_mirror/instrumentation.json`.
+
 ## 2026-09-17 - V46 module attribution accepted as diagnostic
 
 - **Card / branch**: `CARD-V46-MODULE-ATTRIBUTION` /
