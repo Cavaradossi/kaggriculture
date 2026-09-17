@@ -53,6 +53,19 @@ public replay，catalog audit 通过：`REPLAY CATALOG OK: 160 episodes`。阶�
 必须先隔离一个具体 trigger/action/reconnect 合同（资金、库存、位置、雇工、任务、后续市场订单），
 否则不登记 `PLAN_READY`，不上传。
 
+同口径 V46 对照已正式化，替代早先本地 scratch：selection 见
+`replay_catalog/references/v46-recent5-phase-selection-2026-09-17T0608Z.json`，profile 见
+`replay_catalog/references/v46-recent5-phase-profile-2026-09-17T0608Z.json`，synthesis 见
+`src/agent/experiments/results/top_live_v46_reconnect_synthesis_20260917/summary.json`。
+这份对照显示：V46 recent-5 和 top-live 都在 day 6 达到 `LAND_2`/`HERD_10`，因此缺口不是
+“更早第二块地/初始畜群”单点；稳定差异集中在 day 6 到 day 9 的
+`CREW_8`/`LAND_3`/`CROPS_40` 转换，V46 recent-5 median 为 `CREW_8` day 8、
+`LAND_3`/`CROPS_40` day 11，而 top-live refresh 为 `CREW_8` day 6、
+`LAND_3`/`CROPS_40` day 8-9。该转换同时改变 hire、种植密度、第三块地时机、
+路径、现金 reserve 与后续市场订单，仍未隔离成单一可回接变量。当前最窄的未来问题只能是
+“day6→day9 expansion reconnect checker / option extraction”诊断设计；尚无合格
+`PLAN_READY`，更无上传权限。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 opening microstructure）
 
 `CARD-PIPE7-OPENING-MICROSTRUCTURE` 已决定为
