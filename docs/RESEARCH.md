@@ -157,6 +157,13 @@ publicScore 已变为 `2687.9`、Pipe7 `56280528` 为 `2696.7`，latest-two 不�
 这直接说明 01:12Z 的 V46 低分不能作为收敛、失败或停止观察依据；02:29Z 仍只是动态公开观察，
 不能替代最终收敛判断或发布门禁。证据见
 `replay_catalog/references/submissions-2026-09-17T0229Z.json`。
+Replay 复核：`tools/sync_submission_replays.py 56289850` 于本轮同步当前 API 窗口，
+`tools/replay_catalog.py audit replay_catalog/submissions/56289850.json --raw-root replay/submissions/56289850/episodes`
+通过，catalog 覆盖 38 局（37 public + 1 validation self-play）。公开窗口为 `31W/1D/5L`、
+win rate `0.838`、我方 mean/median reward `107035/103447`、margin mean/median `14938/3092`、
+最差 margin `-710`；5 场败局 margin 分别为 `-166/-57/-112/-710/-83`。这支持
+`READY_FOR_REVIEW_NOT_CONVERGENCE`：足以推翻“01:12Z 低分失败”的解释，但仍不是最终收敛、
+官方排名或自研机制因果证明。
 
 ## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 bounded carry）
 

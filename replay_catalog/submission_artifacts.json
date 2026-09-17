@@ -23,13 +23,23 @@
       "evidence": "src/agent/experiments/results/oss_20260917_pipe7_screen/decision.json",
       "note": "Isolated source-bytes reproduction of Ahmed V46. Fresh direct H2H vs Pipe7 repaired on seeds 6068-6083 was 16W/0D/0L clusters, 32W/0D/0L games, Wilson lower 0.806, 0 crash. Uploaded as challenger 56289850. Package-level result does not prove any individual V46 mechanism causal value.",
       "latest_public_observation": {
-        "captured_at": "2026-09-17T01:12:16.1088270Z",
+        "captured_at": "2026-09-17T02:29:45.328586+00:00",
         "source": "tools.kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv')",
         "kind": "submission_status_observation",
         "submission_id": "56289850",
         "status": "COMPLETE",
-        "public_score": 1675.5,
+        "public_score": 2687.9,
         "latest_two": true
+      },
+      "latest_replay_catalog": {
+        "path": "replay_catalog/submissions/56289850.json",
+        "audit": "REPLAY CATALOG OK: 38 episodes",
+        "episode_listing_scope": "latest_api_window",
+        "public_episodes": 37,
+        "validation_self_play_episodes": 1,
+        "public_wdl": "31W/1D/5L",
+        "worst_public_margin": -710.0,
+        "interpretation": "READY_FOR_REVIEW_NOT_CONVERGENCE; the early 1675.5 publicScore was not convergence or failure evidence."
       }
     },
     {
