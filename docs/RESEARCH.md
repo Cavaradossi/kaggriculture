@@ -1,5 +1,28 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 opening microstructure）
+
+`CARD-PIPE7-OPENING-MICROSTRUCTURE` 预注册为 `PLAN_READY`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。正式 portfolio synthesis：最近 V46 loss
+refresh / tail refresh 连续确认“无局部重复可部署机制家族”，继续扩大该诊断 lane 只会消费已看过
+公开败局；Pipe7 race mirror 与 race-lost 两张自研生产候选均在 instrumentation 面板无行为差异；
+sale advance 在 V46 module attribution 中不是下一条强信号。当前最有价值的问题转为 V46/Pipe7
+opening wrapper 的最小可审计差异：能否在冻结 Pipe7 repaired 父包上，用自研、fail-closed 的
+三步 WHEAT opening microstructure 取得可部署增量。
+
+本卡唯一变化：标准配置下，若父包 step 0 正好输出
+`BUY WHEAT 5 / BUY WHEAT 10 / SELL WHEAT 60`，候选改为 `BUY WHEAT 7 / SELL WHEAT 2`；
+step 1 仅在父包 market 前缀正好为 `SELL WHEAT 13 / BUY WHEAT 5` 时删除此前缀，并在
+现金 `>=2860` 时 prepend `BUY WHEAT 30`；step 2 仅在本 wrapper 自己于 step 1 安排 pressure buy
+后 prepend `SELL WHEAT 30`。除此之外不改 race、sale advance、route、terminal planner、
+product scope、horizon、parent fallback 或后续 market rule。完整合同见
+`src/agent/experiments/prereg/pipe7_opening_microstructure.json`；未完成本预注册前不得运行结果实验。
+
+预注册 splits：instrumentation `6252–6255`，Stage P train `6256–6263`，Stage P validation
+`6264–6271`，Stage S holdout `6272–6279`，Pipe7 promotion `6280–6295`，双座位。Stage P
+判据为显式非劣；Stage S 和 Pipe7 promotion 才要求严格增益。任何门失败即
+`STOP_AND_REPORT`，不上传；全部门和 release checklist 通过后才允许自主上传。
+
 ## 当前研究卡状态（2026-09-17，V46 tail loss attribution）
 
 `CARD-V46-TAIL-LOSS-ATTRIBUTION` 已决定为 `DECIDED_CONFIRM_PREVIOUS_REJECT`，class 为 `DIAGNOSTIC`、

@@ -49,7 +49,8 @@
     "6064-6159",
     "6160-6203",
     "6204-6247",
-    "6248-6251"
+    "6248-6251",
+    "6252-6295"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -1019,6 +1020,17 @@
       "branch": "exp/win/tape-fork-trigger-census",
       "survey": {"lo": 6248, "hi": 6251, "consumed": true},
       "status": "DECIDED_ACCEPT_DIAGNOSTIC_NO_STAGE1_ENTRY"
+    },
+    "pipe7_opening_microstructure": {
+      "card": "CARD-PIPE7-OPENING-MICROSTRUCTURE",
+      "branch": "exp/win/pipe7-opening-microstructure",
+      "instrumentation": {"lo": 6252, "hi": 6255, "unread_until_plan_ready": true},
+      "stage_p_train": {"lo": 6256, "hi": 6263, "unread_until_instrumentation_pass": true},
+      "stage_p_validation": {"lo": 6264, "hi": 6271, "sealed_unread": true},
+      "stage_s_holdout": {"lo": 6272, "hi": 6279, "sealed_unread": true},
+      "pipe7_promotion_h2h": {"lo": 6280, "hi": 6295, "sealed_unread": true},
+      "status": "PLAN_READY",
+      "note": "Reserved by preregistration only. No game may be run before the candidate implementation commit on this branch."
     }
   },
   "e0_calibrate": [

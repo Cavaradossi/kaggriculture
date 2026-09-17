@@ -1,0 +1,134 @@
+{
+  "card_id": "CARD-PIPE7-OPENING-MICROSTRUCTURE",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "instrumentation plus Stage P train/validation plus Stage S holdout plus direct Pipe7 promotion plus release gates",
+  "problem_ids": ["MARKET-01", "VALUE-01", "EVAL-01", "POLICY-01"],
+  "portfolio_judgment": {
+    "maximum_bottleneck": "The portfolio has no current deployable self-developed entry. V46 public-score observations remain unsettled and cannot rank V46 against Pipe7; V46 loss-attribution refreshes found no local repeated deployable mechanism. Race-family self-developed probes on Pipe7 failed at instrumentation. The remaining high-signal, low-scope difference is the V46/Pipe7 opening WHEAT microstructure, which is deterministic, early, and directly behavior-changing.",
+    "reusable_assets": [
+      "ART-OSS-PIPE7-REPAIRED-ISOLATED as frozen parent and promotion control",
+      "CARD-V46-MODULE-ATTRIBUTION showing opening affects margin but not WDL on its small diagnostic panel",
+      "actual Pipe7 and V46 source diff around the opening wrapper",
+      "same-observation IsolatedFileAgent paired tooling",
+      "Tschinkel/King/Two Coins heterogeneous panel"
+    ],
+    "next_question": "Can a Pipe7-native, self-developed opening WHEAT microstructure wrapper create a robust deployable increment over Pipe7 without copying V46 as a package or relying on publicScore convergence?",
+    "priority_over_alternatives": "Continuing V46 loss attribution would expand a closed diagnostic lane. Race mirror and race-lost probes already showed no behavior difference in their preregistered panels. Sale advance is deprioritized by module attribution. The opening wrapper is smaller, guaranteed to trigger under the parent action shape, and can fail quickly if its early cash path harms continuation."
+  },
+  "hypothesis": {
+    "observation": "Pipe7 repaired converts the parent step-0 market action [['BUY_PRODUCT','WHEAT',5],['BUY_PRODUCT','WHEAT',10],['SELL','WHEAT',60]] into a neutral [['BUY_PRODUCT','WHEAT',5],['SELL','WHEAT',5]] round trip. V46 instead uses a smaller net-carry opening [['BUY_PRODUCT','WHEAT',7],['SELL','WHEAT',2]], then removes the parent step-1 [['SELL','WHEAT',13],['BUY_PRODUCT','WHEAT',5]] prefix, and optionally adds a WHEAT round trip at step 1 with resale at step 2. V46 module attribution showed that bypassing opening preserved WDL but cost about 2927 mean margin per aligned seed, so the family is worth one production-candidate test even though it is not yet causal promotion evidence.",
+    "assumption": "Keeping five WHEAT units from the first market turn and suppressing the redundant step-1 sell/buy churn reduces same-lineage quote exposure and preserves early feed capacity without damaging the Pipe7 continuation. A bounded step-1 WHEAT pressure round trip may further protect against mirrored first-turn opponents when cash slack is sufficient.",
+    "falsifiable_prediction": "Instrumentation will observe the opening transform and same-protocol action differences on every seed cluster with zero errors. Stage P train and validation will be non-inferior to Pipe7 on heterogeneous opponents. Stage S and direct Pipe7 promotion must show strict improvement before release is allowed. If the candidate only changes actions but loses early cash/continuation value, Stage P or Stage S rejects it.",
+    "solution": "Append a self-developed, fail-closed wrapper to Pipe7 repaired. It changes only standard-configuration steps 0, 1, and 2 when the exact parent opening action shape is observed. Step 0 replaces Pipe7's neutral BUY/SELL 5 with BUY 7 / SELL 2. Step 1 removes the exact parent SELL 13 then BUY 5 prefix; if own money is at least 2860, prepends BUY WHEAT 30. Step 2, only if the step-1 pressure buy was actually scheduled by this wrapper, prepends SELL WHEAT 30. All other observations return exact Pipe7 output."
+  },
+  "controls": {
+    "mechanism_control": {
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "submission_id": 56280528,
+      "source": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py",
+      "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+    },
+    "promotion_control": {
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "submission_id": 56280528,
+      "canonical_v3_sha256": "37fed1c1b83d1f9351fb0b7ff0202276f678d96696bfbf35d6631ecb4fcdb23a",
+      "fingerprint_sha256": "ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf"
+    },
+    "reference_not_parent": {
+      "artifact_id": "ART-AHMED-V46-ISOLATED",
+      "submission_id": 56289850,
+      "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+      "boundary": "V46 is used only to locate a mechanism family and source diff. This card does not submit, package, or adopt V46."
+    },
+    "engine": {
+      "version": "kaggle-environments==1.32.7"
+    }
+  },
+  "unique_behavioral_change": "Only the Pipe7 opening wrapper is replaced by a deterministic three-step WHEAT microstructure: step 0 BUY 7 / SELL 2, step 1 exact-prefix removal plus optional BUY 30 under cash guard, and step 2 matching SELL 30 only after the wrapper's own pressure buy. No race, sale advance, route, terminal planner, product scope, horizon, parent fallback, or later market rule changes.",
+  "algorithm": {
+    "inputs": ["observation step", "configuration", "parent action market list", "player farm money", "per-player local wrapper state"],
+    "standard_config": "configuration is None or boardSize=10, turnsPerDay=24, shedCapacity=100, maxMarketOrdersPerTurn=10, startingMoney=3000",
+    "step0_rule": "If standard step 0 and parent market exactly equals [[BUY_PRODUCT,WHEAT,5],[BUY_PRODUCT,WHEAT,10],[SELL,WHEAT,60]], replace it with [[BUY_PRODUCT,WHEAT,7],[SELL,WHEAT,2]] and mark opening_active for that player.",
+    "step1_rule": "If standard step 1 and parent market begins [[SELL,WHEAT,13],[BUY_PRODUCT,WHEAT,5]], remove those two orders. If own money >=2860, prepend [[BUY_PRODUCT,WHEAT,30]] and mark pressure_active for that player.",
+    "step2_rule": "If standard step 2 and pressure_active is true for that player, prepend [[SELL,WHEAT,30]] while preserving at most 10 market orders.",
+    "fail_closed": "Any shape mismatch, parse error, non-standard config, or state ambiguity returns exact parent action and increments telemetry only; no assertions control online flow.",
+    "candidate_count": 1,
+    "production_continuation_always_present": true
+  },
+  "data": {
+    "instrumentation_seeds": [6252, 6253, 6254, 6255],
+    "stage_p_train_seeds": [6256, 6257, 6258, 6259, 6260, 6261, 6262, 6263],
+    "stage_p_validation_seeds": [6264, 6265, 6266, 6267, 6268, 6269, 6270, 6271],
+    "stage_s_holdout_seeds": [6272, 6273, 6274, 6275, 6276, 6277, 6278, 6279],
+    "pipe7_promotion_seeds": [6280, 6281, 6282, 6283, 6284, 6285, 6286, 6287, 6288, 6289, 6290, 6291, 6292, 6293, 6294, 6295],
+    "seats": "both",
+    "heterogeneous_opponents": {
+      "tschinkel_router": {
+        "path": "tests/fixtures/submissions/tschinkel/main.py",
+        "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+      },
+      "king_buy30": {
+        "path": "tests/fixtures/submissions/king/main.py",
+        "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def"
+      },
+      "two_coins": {
+        "path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py",
+        "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc"
+      }
+    },
+    "split_rules": "Instrumentation may inspect telemetry and same-protocol action differences, but not use reward to choose a variant. Train is the first outcome-bearing split. Validation, Stage S holdout, and Pipe7 promotion stay unread until each preceding gate passes. Seeds 6064-6251 are closed by prior V46/Pipe7/tape work."
+  },
+  "metrics": [
+    "source identity and parent-prefix hash",
+    "opening-transform seed clusters",
+    "pressure-buy seed clusters",
+    "same-protocol behavior-different seed clusters",
+    "seed-cluster paired W/D/L and Wilson interval",
+    "opponent-stratified paired score",
+    "paired game-margin mean and CVaR10",
+    "direct Pipe7 H2H",
+    "crash/illegal/error/runtime"
+  ],
+  "gates": {
+    "instrumentation": "All 24 heterogeneous instrumentation games finish DONE/DONE with zero crash/illegal/error; opening transform occurs in every seed cluster; at least one pressure-buy seed cluster is observed; same-protocol behavior differs in every seed cluster; candidate parent prefix hash matches Pipe7. Otherwise stop before train.",
+    "stage_p_train": "Zero hard failures; overall seed-cluster paired score >=0.5, every opponent paired score >=0.5, mean paired game-margin delta >=0, CVaR10 >=-2500. This is explicit non-inferiority.",
+    "stage_p_validation": "Frozen candidate repeats every Stage P gate on unread validation; otherwise stop.",
+    "stage_s_holdout": "Unread heterogeneous holdout Wilson95 lower bound >0.5, every opponent paired score >=0.5, mean paired game-margin delta >0, CVaR10 >=-2500, zero hard failures.",
+    "pipe7_promotion_h2h": "Same-protocol identities re-hashed; 16 fresh seeds both seats, Wilson95 lower bound >0.5, mean margin >0, candidate-minus-Pipe7 CVaR10 >=-2500, zero hard failures. Saturated or inconclusive fails.",
+    "additional_current_control": "Before upload, re-query current latest-two. If a stronger or behavior-distinct recoverable artifact is present, preregister and pass a fresh direct strict gate against it in addition to Pipe7.",
+    "release": "Full TESTING.md/SUBMIT_CHECKLIST.md, package audit, quota/latest-two/ejection/recoverability, same-protocol behavior identity, and submission_guard.",
+    "upload": "Authorized only for the exact frozen self-developed opening candidate after every gate passes."
+  },
+  "budgets": {
+    "instrumentation": "24 candidate plus same-observation shadow Pipe7 games",
+    "stage_p_train": "96 candidate/parent games",
+    "stage_p_validation": "96 games",
+    "stage_s_holdout": "96 games",
+    "pipe7_promotion_h2h": "32 games",
+    "wall_clock": "<=75 minutes before release, workers<=4, stop on first failed gate",
+    "memory": "<=4 GiB",
+    "online": "no network, writes, credentials, fitting, replay access, or reward-shaped adaptation"
+  },
+  "stop_conditions": [
+    "identity mismatch",
+    "no exact opening transform",
+    "no pressure-buy seed cluster",
+    "no behavior difference",
+    "candidate error",
+    "Stage P non-inferiority failure",
+    "Stage S strict-improvement failure",
+    "Pipe7/additional-control promotion failure or saturation",
+    "release/quota/latest-two/recoverability/package/submission_guard failure"
+  ],
+  "deliverables": [
+    "self-contained candidate source",
+    "tools/pipe7_opening_microstructure.py",
+    "focused mechanism tests or source identity checks",
+    "instrumentation and staged result JSON",
+    "docs/RESEARCH.md",
+    "docs/EXPERIMENT_HISTORY.md",
+    "release evidence and SUBMISSIONS update only after upload"
+  ]
+}
