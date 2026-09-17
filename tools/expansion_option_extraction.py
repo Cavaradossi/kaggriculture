@@ -3,9 +3,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 from collections import Counter
 from copy import deepcopy
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,16 +105,59 @@ def _select_v46_5() -> list[dict]:
     return rows
 
 
-def _audit_catalog(name: str, manifest_path: Path) -> tuple[bool, str]:
-    """Call tools.replay_catalog audit; if not available do a lightweight manifest-only pass."""
-    try:
-        from tools.replay_catalog import audit_catalog
-        ok, report = audit_catalog(manifest_path, max_rows=400)
-        return bool(ok), report
-    except Exception as exc:  # fail-closed: if audit tool missing, we still do a best-effort check
-        manifest = _read_json(manifest_path)
-        total = len(manifest.get("episodes") or [])
-        return total > 20, f"LIGHTWEIGHT: {total} episodes in manifest (exc={exc!r:.120})"
+def _audit_catalog(name: str, manifest_path: Path, raw_root: Path) -> tuple[bool, str]:
+    """Run the repository replay catalog audit against the resolved raw root."""
+    cmd = [
+        sys.executable,
+        str(ROOT / "tools" / "replay_catalog.py"),
+        "audit",
+        str(manifest_path),
+        "--raw-root",
+        str(raw_root),
+    ]
+    completed = subprocess.run(
+        cmd,
+        cwd=str(ROOT),
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        check=False,
+    )
+    report = (completed.stdout or "").strip()
+    ok = completed.returncode == 0 and report.startswith("REPLAY CATALOG OK:")
+    if not ok:
+        return False, f"{name} audit failed rc={completed.returncode}: {report[:450]}"
+    return True, report
+
+
+def _resolve_v46_raw_root(explicit: Path | None = None) -> Path:
+    candidates = [
+        explicit,
+        ROOT / "replay" / "submissions" / "56289850" / "episodes",
+        Path(r"D:\project\Kaggriculture") / "replay" / "submissions" / "56289850" / "episodes",
+        Path(r"D:\project\kaggriculture") / "replay" / "submissions" / "56289850" / "episodes",
+        Path(r"D:\project\Kaggriculture") / "replay" / "reference" / "submissions" / "56289850" / "episodes",
+    ]
+    for candidate in candidates:
+        if candidate and candidate.exists():
+            return candidate
+    return candidates[1]
+
+
+def _resolve_top_live_raw_root(explicit: Path | None = None) -> Path:
+    candidates = [
+        explicit,
+        ROOT / "replay" / "top-live-2026-09-17" / "episodes",
+        ROOT / "replay" / "reference" / "top-live" / "episodes",
+        Path(r"D:\project\Kaggriculture") / "replay" / "top-live-2026-09-17" / "episodes",
+        Path(r"D:\project\kaggriculture") / "replay" / "top-live-2026-09-17" / "episodes",
+        Path(r"D:\project\Kaggriculture") / "replay" / "reference" / "top-live" / "episodes",
+        Path(r"D:\project\kaggriculture") / "replay" / "reference" / "top-live" / "episodes",
+    ]
+    for candidate in candidates:
+        if candidate and candidate.exists():
+            return candidate
+    return candidates[1]
 
 
 def _extract_action_window(replay: dict, seat: int, start: int, end: int) -> dict:
@@ -431,33 +476,17 @@ def _value_proxy(state: dict) -> float:
 def run(output: Path, v46_raw_root: Path | None = None, tl_raw_root: Path | None = None) -> dict:
     v46_manifest_path = ROOT / "replay_catalog" / "submissions" / "56289850.json"
     tl_manifest_path = ROOT / "replay_catalog" / "references" / "top-live-refresh-2026-09-17T0600Z.json"
-    catalog_v46_ok, catalog_v46_report = _audit_catalog("v46", v46_manifest_path)
-    catalog_tl_ok, catalog_tl_report = _audit_catalog("top-live", tl_manifest_path)
-    v46_audit_pass = bool(catalog_v46_ok) and ("OK:" in catalog_v46_report or "LIGHTWEIGHT:" in catalog_v46_report)
-    tl_audit_pass = bool(catalog_tl_ok) and ("OK:" in catalog_tl_report or "LIGHTWEIGHT:" in catalog_tl_report)
+    v46_root = _resolve_v46_raw_root(v46_raw_root)
+    tl_root = _resolve_top_live_raw_root(tl_raw_root)
+    catalog_v46_ok, catalog_v46_report = _audit_catalog("v46", v46_manifest_path, v46_root)
+    catalog_tl_ok, catalog_tl_report = _audit_catalog("top-live", tl_manifest_path, tl_root)
+    v46_audit_pass = bool(catalog_v46_ok)
+    tl_audit_pass = bool(catalog_tl_ok)
 
     tl_manifest = _read_json(TOP_LIVE_MANIFEST)
     top_rows = _select_top_live_5(tl_manifest)
     v46_rows = _select_v46_5()
 
-    v46_root = v46_raw_root or (ROOT / "replay" / "submissions" / "56289850" / "episodes")
-    if not v46_root.exists():
-        alt = Path(r"D:\project\Kaggriculture") / "replay" / "reference" / "submissions" / "56289850" / "episodes"
-        if alt.exists():
-            v46_root = alt
-        else:
-            alt2 = Path(r"D:\project\Kaggriculture") / "replay" / "submissions" / "56289850" / "episodes"
-            if alt2.exists():
-                v46_root = alt2
-    tl_root = tl_raw_root or (ROOT / "replay" / "top-live-2026-09-17" / "episodes")
-    if not tl_root.exists():
-        alt = Path(r"D:\project\Kaggriculture") / "replay" / "reference" / "top-live" / "episodes"
-        if alt.exists():
-            tl_root = alt
-        else:
-            alt2 = Path(r"D:\project\Kaggriculture") / "replay" / "top-live-2026-09-17" / "episodes"
-            if alt2.exists():
-                tl_root = alt2
     v46_starts, ext_v46_errs = _extract_v46_starts(v46_rows, v46_root)
     tl_prefixes, ext_tl_errs = _extract_top_live_windows(top_rows, tl_root)
 
@@ -514,12 +543,14 @@ def run(output: Path, v46_raw_root: Path | None = None, tl_raw_root: Path | None
     summary = {
         "card_id": "CARD-EXPANSION-OPTION-EXTRACTION",
         "base_main_commit": "4c73e097c5e79ce80d273297dcfefb45fe4271c2",
-        "captured_at": None,
+        "captured_at": datetime.now(timezone.utc).isoformat(),
         "input_audit": {
             "v46_audit_pass": bool(v46_audit_pass),
             "top_live_audit_pass": bool(tl_audit_pass),
             "v46_report": catalog_v46_report[:500],
             "top_live_report": catalog_tl_report[:500],
+            "v46_raw_root": str(v46_root),
+            "top_live_raw_root": str(tl_root),
             "input_audit_gate_pass": bool(input_audit_pass),
         },
         "extraction": {

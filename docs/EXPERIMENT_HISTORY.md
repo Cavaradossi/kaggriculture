@@ -1,5 +1,28 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 - Expansion option extraction rejected as local prefix
+
+- **Card / branch**: `CARD-EXPANSION-OPTION-EXTRACTION` /
+  `exp/win/expansion-option-extraction`; `DIAGNOSTIC`, not submission capable.
+- **Question**: whether a verbatim top-live day6-to-day9 (`144..216`) action
+  prefix can be transplanted onto one of the five audited V46 day6 start states
+  while preserving the accepted reconnect contract and improving the preregistered
+  lower-bound value proxy by at least 1000 coins over the same V46 row.
+- **Protocol**: preregistered a read-only 5 x 5 enumeration over audited raw
+  replays. The V46 submission catalog audited as
+  `REPLAY CATALOG OK: 86 episodes`; the top-live reference catalog audited as
+  `REPLAY CATALOG OK: 160 episodes`. No production code, closed-loop games,
+  fresh seeds, package, upload, or terminal-reward selection.
+- **Result**: extraction succeeded for all 5 V46 day6 starts and all 5 top-live
+  prefixes, but all 25 candidates failed before any delta gate could pass:
+  20 rejected on conservative negative-money checks and 5 on short SELL
+  inventory checks.
+- **Decision**: `DIAGNOSTIC_REJECT`. A whole-window verbatim top-live expansion
+  prefix is not a reconnect-preserving local option on these V46 starts. Do not
+  register a `144..216` whole-window rewrite as the next production candidate;
+  portfolio should shift to another phase-gap family before any new card.
+- **Evidence**: `src/agent/experiments/results/expansion_option_extraction/`.
+
 ## 2026-09-17 - Expansion reconnect contract accepted as foundation
 
 - **Card / branch**: `CARD-EXPANSION-RECONNECT-CONTRACT` /

@@ -2,8 +2,8 @@
 
 ## 当前研究卡状态（2026-09-17，Expansion option extraction DIAGNOSTIC）
 
-`CARD-EXPANSION-OPTION-EXTRACTION` 已预注册，class=`DIAGNOSTIC`，`submission_capable=false`，
-`status=PLAN_READY`，distance_to_upload：至少两张卡，本卡只设计 option 空间，下一张卡若接受则
+`CARD-EXPANSION-OPTION-EXTRACTION` 已决定为 `DIAGNOSTIC_REJECT`，class=`DIAGNOSTIC`，`submission_capable=false`。
+预注册时 `status=PLAN_READY`，distance_to_upload：至少两张卡，本卡只设计 option 空间，下一张卡若接受则
 需先过 Stage P 非劣才考虑上传。
 
 承接 `CARD-EXPANSION-RECONNECT-CONTRACT`（class=`FOUNDATION`，
@@ -50,7 +50,8 @@ Stage P→Stage S，promotion_control 至少为 ART-OSS-PIPE7-REPAIRED-ISOLATED=
 ### 诊断执行结果（2026-09-17）
 
 `tools/expansion_option_extraction.py` 执行完毕。输入审计：
-`input_audit_gate_pass=True`；
+`input_audit_gate_pass=True`（完整 replay catalog 审计通过：V46 `REPLAY CATALOG OK: 86 episodes`，
+top-live `REPLAY CATALOG OK: 160 episodes`；raw root 见 summary.json）；
 抽取门 `extraction_gate_pass=True`（V46 day6 start 5/5，top-live 前缀 5/5 抽取成功，
 episode 列表见 summary.json）。候选枚举 `25=5×5` 组合。
 
