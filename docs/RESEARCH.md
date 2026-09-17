@@ -2,7 +2,7 @@
 
 ## 当前研究卡状态（2026-09-17，V46 tail loss attribution）
 
-`CARD-V46-TAIL-LOSS-ATTRIBUTION` 预注册为 `PLAN_READY`，class 为 `DIAGNOSTIC`、
+`CARD-V46-TAIL-LOSS-ATTRIBUTION` 已决定为 `DECIDED_CONFIRM_PREVIOUS_REJECT`，class 为 `DIAGNOSTIC`、
 `submission_capable=false`。Portfolio 判断：V46 public 窗口新增两个定性更强的尾部败局
 （`109915262=-178`、`109915729=-1208`），其中 `-1208` 已超过此前最差 `-710`；
 这是真正新证据，足以打开一次有界复核，但仍不能用 publicScore 当收敛或强弱证明。可复用资产是
@@ -14,7 +14,16 @@ raw replay、现有 replay action 归因工具，以及 Problem Map 的 `MARKET-
 现金尺度足够且可接回父包 continuation 的机制家族，并因此推翻旧的
 `DECIDED_REJECT_NO_LOCAL_REPEATED_FAMILY` / `DECIDED_CONFIRM_PREVIOUS_REJECT`。若没有，记录
 `CONFIRM_PREVIOUS_REJECT`，`STOP_AND_REPORT`，不登记新的 `PLAN_READY`。完整合同见
-`src/agent/experiments/prereg/v46_tail_loss_attribution.json`；未完成本预注册前不得运行归因分析。
+`src/agent/experiments/prereg/v46_tail_loss_attribution.json`。
+
+结果：catalog audit 通过；工具见 `tools/v46_tail_loss_attribution.py`，summary 见
+`src/agent/experiments/results/v46_tail_loss_attribution/summary.json`，decision 见
+`src/agent/experiments/results/v46_tail_loss_attribution/decision.json`。tail-only 有 3 个重复信号；
+唯一粗门命中是 WHEAT visible sell cash `ours_less`，在 `109915262` 为 `-859`、在
+`109915729` 为 `-257`。该信号能覆盖 `-178`，但不能覆盖真正打开本卡的 `-1208` 尾部 margin；
+两场 final market order list 均与对手完全相同，且没有 pre-final shed/inventory leftover delta。
+结论：新增尾部败局没有推翻旧的无局部重复机制家族结论，当前 `STOP_AND_REPORT`，
+没有新的 `PLAN_READY`。
 
 ## 当前研究卡状态（2026-09-17，V46 loss refresh attribution）
 

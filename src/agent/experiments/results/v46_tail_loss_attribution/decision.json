@@ -1,0 +1,49 @@
+{
+  "card_id": "CARD-V46-TAIL-LOSS-ATTRIBUTION",
+  "status": "DECIDED_CONFIRM_PREVIOUS_REJECT",
+  "decided_at": "2026-09-17T04:25:00+00:00",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "none; diagnostic attribution only",
+  "evidence": {
+    "preregistration": "src/agent/experiments/prereg/v46_tail_loss_attribution.json",
+    "summary": "src/agent/experiments/results/v46_tail_loss_attribution/summary.json",
+    "catalog": "replay_catalog/submissions/56289850.json",
+    "catalog_audit": "REPLAY CATALOG OK: 71 episodes"
+  },
+  "inputs": {
+    "previously_seen_loss_episodes": [
+      109879815,
+      109881854,
+      109885085,
+      109886164,
+      109887244,
+      109888341,
+      109889419,
+      109890106,
+      109899127,
+      109906664,
+      109907740
+    ],
+    "new_tail_loss_episodes": [109915262, 109915729],
+    "new_tail_margins": {
+      "109915262": -178.0,
+      "109915729": -1208.0
+    }
+  },
+  "result": {
+    "tail_only_recurring_families": 3,
+    "coarse_tail_gate_passed_families": 1,
+    "final_market_equal_all_tail_losses": true,
+    "pre_final_shed_or_inventory_delta_all_tail_losses": false,
+    "accepted_future_candidate_question": false
+  },
+  "reasoning": [
+    "The only coarse gate hit was WHEAT all-game visible sell cash with ours_less in both new tail losses: -859 on episode 109915262 and -257 on episode 109915729.",
+    "That signal covers the -178 margin in episode 109915262 but not the -1208 margin in episode 109915729, so it fails the preregistered cash-scale requirement for the actual tail loss that made this card worth opening.",
+    "Both new tail losses have identical final market order lists between our seat and the opponent, and neither has pre-final shed or inventory leftover deltas.",
+    "The remaining repeated tail-only signals, WOOL ours_more and WHEAT quantity ours_less, are weaker visible-price or quantity correlations and do not establish counterfactual value or a local continuation-safe intervention."
+  ],
+  "decision": "The new tail losses are valid new failure evidence, but they do not overturn CARD-V46-PUBLIC-LOSS-ATTRIBUTION or CARD-V46-LOSS-REFRESH-ATTRIBUTION. No local repeated deployable mechanism family was established.",
+  "next": "STOP_AND_REPORT_NO_PLAN_READY"
+}

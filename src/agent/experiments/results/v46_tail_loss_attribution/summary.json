@@ -1,0 +1,3848 @@
+{
+  "card_id": "CARD-V46-TAIL-LOSS-ATTRIBUTION",
+  "source_catalog": "D:\\project\\Kaggriculture.v46-tail-loss-attribution\\replay_catalog\\submissions\\56289850.json",
+  "raw_root": "D:\\project\\Kaggriculture\\replay\\submissions\\56289850\\episodes",
+  "previously_seen_loss_episodes": [
+    109879815,
+    109881854,
+    109885085,
+    109886164,
+    109887244,
+    109888341,
+    109889419,
+    109890106,
+    109899127,
+    109906664,
+    109907740
+  ],
+  "new_tail_loss_episodes": [
+    109915262,
+    109915729
+  ],
+  "episodes": [
+    {
+      "episode_id": 109879815,
+      "cohort": "prior_seen",
+      "teams": [
+        "Alperen Söylen",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "our_reward": 109786.0,
+      "opponent_reward": 109952.0,
+      "margin": -166.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": 30.0
+        },
+        {
+          "step": 288,
+          "delta": 113.0
+        },
+        {
+          "step": 432,
+          "delta": 97.0
+        },
+        {
+          "step": 576,
+          "delta": 176.0
+        },
+        {
+          "step": 648,
+          "delta": -289.0
+        },
+        {
+          "step": 672,
+          "delta": -176.0
+        },
+        {
+          "step": 696,
+          "delta": -125.0
+        },
+        {
+          "step": 712,
+          "delta": -166.0
+        },
+        {
+          "step": 718,
+          "delta": -166.0
+        },
+        {
+          "step": 719,
+          "delta": -166.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "CARROT": -7,
+          "MILK": -2,
+          "WHEAT": -6,
+          "WOOL": -7
+        },
+        "sell_cash_delta": {
+          "CARROT": -414.0,
+          "EGG": -6.0,
+          "MILK": -276.0,
+          "STRAWBERRY": -571.0,
+          "WHEAT": -184.0,
+          "WOOL": -37.0
+        },
+        "buy_qty_delta": {
+          "WHEAT": 4
+        },
+        "buy_cash_delta": {
+          "WHEAT": 191.0
+        }
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "CARROT": -414.0,
+          "MILK": -95.0,
+          "STRAWBERRY": 720.0,
+          "WOOL": -12.0
+        },
+        "buy_cash_delta": {}
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109881854,
+      "cohort": "prior_seen",
+      "teams": [
+        "automatylicza",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "our_reward": 82635.0,
+      "opponent_reward": 82692.0,
+      "margin": -57.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": 44.0
+        },
+        {
+          "step": 288,
+          "delta": 154.0
+        },
+        {
+          "step": 432,
+          "delta": 157.0
+        },
+        {
+          "step": 576,
+          "delta": 155.0
+        },
+        {
+          "step": 648,
+          "delta": 628.0
+        },
+        {
+          "step": 672,
+          "delta": 581.0
+        },
+        {
+          "step": 696,
+          "delta": -61.0
+        },
+        {
+          "step": 712,
+          "delta": -372.0
+        },
+        {
+          "step": 718,
+          "delta": -57.0
+        },
+        {
+          "step": 719,
+          "delta": -57.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "CARROT": -1,
+          "MILK": 4,
+          "STRAWBERRY": 2,
+          "WHEAT": -62
+        },
+        "sell_cash_delta": {
+          "CARROT": -47.0,
+          "MILK": 50.0,
+          "STRAWBERRY": 211.0,
+          "WHEAT": -1784.0,
+          "WOOL": 372.0
+        },
+        "buy_qty_delta": {
+          "WHEAT": -41
+        },
+        "buy_cash_delta": {
+          "WHEAT": -1027.0
+        }
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "CARROT": -47.0,
+          "MILK": -50.0,
+          "STRAWBERRY": -1176.0,
+          "WHEAT": -385.0,
+          "WOOL": -2.0
+        },
+        "buy_cash_delta": {}
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "CARROT",
+            4
+          ],
+          [
+            "SELL",
+            "EGG",
+            8
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "CARROT",
+            4
+          ],
+          [
+            "SELL",
+            "EGG",
+            8
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109885085,
+      "cohort": "prior_seen",
+      "teams": [
+        "OnlyFarms",
+        "Peng Wang"
+      ],
+      "our_seat": 0,
+      "our_reward": 160053.0,
+      "opponent_reward": 160165.0,
+      "margin": -112.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": 37.0
+        },
+        {
+          "step": 288,
+          "delta": 43.0
+        },
+        {
+          "step": 432,
+          "delta": 159.0
+        },
+        {
+          "step": 576,
+          "delta": 42.0
+        },
+        {
+          "step": 648,
+          "delta": -43.0
+        },
+        {
+          "step": 672,
+          "delta": -127.0
+        },
+        {
+          "step": 696,
+          "delta": -109.0
+        },
+        {
+          "step": 712,
+          "delta": -112.0
+        },
+        {
+          "step": 718,
+          "delta": -112.0
+        },
+        {
+          "step": 719,
+          "delta": -112.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "EGG": 5,
+          "MILK": 18,
+          "STRAWBERRY": 37,
+          "WHEAT": 1,
+          "WOOL": 2
+        },
+        "sell_cash_delta": {
+          "CARROT": -4.0,
+          "EGG": 247.0,
+          "MILK": 5052.0,
+          "STRAWBERRY": 9113.0,
+          "WHEAT": -32.0,
+          "WOOL": 374.0
+        },
+        "buy_qty_delta": {
+          "WHEAT": 12
+        },
+        "buy_cash_delta": {
+          "WHEAT": 411.0
+        }
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "CARROT": -4.0,
+          "MILK": 3582.0,
+          "STRAWBERRY": 12496.0,
+          "WHEAT": -76.0
+        },
+        "buy_cash_delta": {}
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109886164,
+      "cohort": "prior_seen",
+      "teams": [
+        "OnlyFarms",
+        "我小栗帽要娶藤正进行曲！！！💍"
+      ],
+      "our_seat": 0,
+      "our_reward": 106661.0,
+      "opponent_reward": 107371.0,
+      "margin": -710.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": 31.0
+        },
+        {
+          "step": 288,
+          "delta": 44.0
+        },
+        {
+          "step": 432,
+          "delta": 54.0
+        },
+        {
+          "step": 576,
+          "delta": 70.0
+        },
+        {
+          "step": 648,
+          "delta": -534.0
+        },
+        {
+          "step": 672,
+          "delta": -1313.0
+        },
+        {
+          "step": 696,
+          "delta": -1233.0
+        },
+        {
+          "step": 712,
+          "delta": -377.0
+        },
+        {
+          "step": 718,
+          "delta": -710.0
+        },
+        {
+          "step": 719,
+          "delta": -710.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "MILK": 2,
+          "STRAWBERRY": 19,
+          "WHEAT": 14,
+          "WOOL": 34
+        },
+        "sell_cash_delta": {
+          "MILK": 450.0,
+          "STRAWBERRY": 135.0,
+          "WHEAT": 356.0,
+          "WOOL": 2682.0
+        },
+        "buy_qty_delta": {
+          "WHEAT": 27
+        },
+        "buy_cash_delta": {
+          "WHEAT": 829.0
+        }
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "MILK": 40.0,
+          "STRAWBERRY": 127.0,
+          "WOOL": 616.0
+        },
+        "buy_cash_delta": {}
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            12
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            12
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109887244,
+      "cohort": "prior_seen",
+      "teams": [
+        "qhapaq49",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "our_reward": 97530.0,
+      "opponent_reward": 97613.0,
+      "margin": -83.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": 44.0
+        },
+        {
+          "step": 288,
+          "delta": 151.0
+        },
+        {
+          "step": 432,
+          "delta": 1099.0
+        },
+        {
+          "step": 576,
+          "delta": 22.0
+        },
+        {
+          "step": 648,
+          "delta": 198.0
+        },
+        {
+          "step": 672,
+          "delta": 226.0
+        },
+        {
+          "step": 696,
+          "delta": -258.0
+        },
+        {
+          "step": 712,
+          "delta": -83.0
+        },
+        {
+          "step": 718,
+          "delta": -83.0
+        },
+        {
+          "step": 719,
+          "delta": -83.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "FERTILIZER": -1,
+          "MILK": 10,
+          "STRAWBERRY": -1,
+          "WHEAT": -55,
+          "WOOL": 3
+        },
+        "sell_cash_delta": {
+          "EGG": 132.0,
+          "FERTILIZER": -19.0,
+          "MILK": 330.0,
+          "STRAWBERRY": 169.0,
+          "WHEAT": -1576.0,
+          "WOOL": 439.0
+        },
+        "buy_qty_delta": {
+          "WHEAT": -41
+        },
+        "buy_cash_delta": {
+          "WHEAT": -1024.0
+        }
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "EGG": -172.0,
+          "MILK": 198.0,
+          "STRAWBERRY": -640.0,
+          "WHEAT": 80.0,
+          "WOOL": 42.0
+        },
+        "buy_cash_delta": {}
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "EGG",
+            8
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "EGG",
+            8
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109888341,
+      "cohort": "prior_seen",
+      "teams": [
+        "OnlyFarms",
+        "skw1990"
+      ],
+      "our_seat": 0,
+      "our_reward": 130401.0,
+      "opponent_reward": 130469.0,
+      "margin": -68.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": 13.0
+        },
+        {
+          "step": 288,
+          "delta": -13.0
+        },
+        {
+          "step": 432,
+          "delta": -54.0
+        },
+        {
+          "step": 576,
+          "delta": -199.0
+        },
+        {
+          "step": 648,
+          "delta": 578.0
+        },
+        {
+          "step": 672,
+          "delta": 755.0
+        },
+        {
+          "step": 696,
+          "delta": -49.0
+        },
+        {
+          "step": 712,
+          "delta": -68.0
+        },
+        {
+          "step": 718,
+          "delta": -68.0
+        },
+        {
+          "step": 719,
+          "delta": -68.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "CARROT": 2984,
+          "EGG": 1019,
+          "FERTILIZER": 2002,
+          "MILK": 1010,
+          "STRAWBERRY": 16,
+          "WHEAT": 3025,
+          "WOOL": 17
+        },
+        "sell_cash_delta": {
+          "CARROT": 136290.0,
+          "EGG": 43863.0,
+          "FERTILIZER": 18038.0,
+          "MILK": 189354.0,
+          "STRAWBERRY": 298.0,
+          "WHEAT": 123660.0,
+          "WOOL": 3082.0
+        },
+        "buy_qty_delta": {
+          "FERTILIZER": 2,
+          "WHEAT": 30
+        },
+        "buy_cash_delta": {
+          "FERTILIZER": 30.0,
+          "WHEAT": 925.0
+        }
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "CARROT": 136290.0,
+          "EGG": 43344.0,
+          "FERTILIZER": 18038.0,
+          "MILK": 187759.0,
+          "STRAWBERRY": -17.0,
+          "WHEAT": 122590.0,
+          "WOOL": 1845.0
+        },
+        "buy_cash_delta": {}
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109889419,
+      "cohort": "prior_seen",
+      "teams": [
+        "Chiranjieev",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "our_reward": 81018.0,
+      "opponent_reward": 81633.0,
+      "margin": -615.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": -130.0
+        },
+        {
+          "step": 288,
+          "delta": -857.0
+        },
+        {
+          "step": 432,
+          "delta": -259.0
+        },
+        {
+          "step": 576,
+          "delta": -978.0
+        },
+        {
+          "step": 648,
+          "delta": -795.0
+        },
+        {
+          "step": 672,
+          "delta": -604.0
+        },
+        {
+          "step": 696,
+          "delta": -562.0
+        },
+        {
+          "step": 712,
+          "delta": -600.0
+        },
+        {
+          "step": 718,
+          "delta": -615.0
+        },
+        {
+          "step": 719,
+          "delta": -615.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "EGG": -4,
+          "MILK": 1,
+          "STRAWBERRY": -3,
+          "WHEAT": 21,
+          "WOOL": 7
+        },
+        "sell_cash_delta": {
+          "CARROT": -16.0,
+          "EGG": -187.0,
+          "FERTILIZER": 75.0,
+          "MILK": 282.0,
+          "STRAWBERRY": 197.0,
+          "WHEAT": 1137.0,
+          "WOOL": 1258.0
+        },
+        "buy_qty_delta": {
+          "FERTILIZER": 8,
+          "WHEAT": -31
+        },
+        "buy_cash_delta": {
+          "FERTILIZER": 166.0,
+          "WHEAT": -900.0
+        }
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "CARROT": -16.0,
+          "EGG": -171.0,
+          "MILK": 144.0,
+          "STRAWBERRY": -64.0,
+          "WHEAT": 558.0,
+          "WOOL": 36.0
+        },
+        "buy_cash_delta": {
+          "FERTILIZER": 12.0
+        }
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "EGG",
+            8
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "EGG",
+            8
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109890106,
+      "cohort": "prior_seen",
+      "teams": [
+        "福原 大知",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "our_reward": 100852.0,
+      "opponent_reward": 101334.0,
+      "margin": -482.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": -153.0
+        },
+        {
+          "step": 288,
+          "delta": -1124.0
+        },
+        {
+          "step": 432,
+          "delta": -1757.0
+        },
+        {
+          "step": 576,
+          "delta": -1520.0
+        },
+        {
+          "step": 648,
+          "delta": 112.0
+        },
+        {
+          "step": 672,
+          "delta": -1161.0
+        },
+        {
+          "step": 696,
+          "delta": -866.0
+        },
+        {
+          "step": 712,
+          "delta": -479.0
+        },
+        {
+          "step": 718,
+          "delta": -482.0
+        },
+        {
+          "step": 719,
+          "delta": -482.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "MILK": 11,
+          "STRAWBERRY": 17,
+          "WHEAT": 30,
+          "WOOL": 17
+        },
+        "sell_cash_delta": {
+          "FERTILIZER": -28.0,
+          "MILK": 608.0,
+          "STRAWBERRY": 125.0,
+          "WHEAT": 1067.0,
+          "WOOL": 4265.0
+        },
+        "buy_qty_delta": {
+          "WHEAT": 26
+        },
+        "buy_cash_delta": {
+          "WHEAT": 800.0
+        }
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "MILK": 273.0,
+          "STRAWBERRY": 126.0,
+          "WHEAT": 356.0,
+          "WOOL": -915.0
+        },
+        "buy_cash_delta": {}
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109899127,
+      "cohort": "prior_seen",
+      "teams": [
+        "Ray Roberts",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "our_reward": 134297.0,
+      "opponent_reward": 134383.0,
+      "margin": -86.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": 0.0
+        },
+        {
+          "step": 288,
+          "delta": 0.0
+        },
+        {
+          "step": 432,
+          "delta": -8.0
+        },
+        {
+          "step": 576,
+          "delta": -72.0
+        },
+        {
+          "step": 648,
+          "delta": -85.0
+        },
+        {
+          "step": 672,
+          "delta": -85.0
+        },
+        {
+          "step": 696,
+          "delta": -87.0
+        },
+        {
+          "step": 712,
+          "delta": -86.0
+        },
+        {
+          "step": 718,
+          "delta": -86.0
+        },
+        {
+          "step": 719,
+          "delta": -86.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "CARROT": 16957,
+          "EGG": 8012,
+          "FERTILIZER": 10013,
+          "MELON": 6000,
+          "MILK": 8035,
+          "STRAWBERRY": 6080,
+          "TOMATO": 5990,
+          "WHEAT": 16976,
+          "WOOL": 6117
+        },
+        "sell_cash_delta": {
+          "CARROT": 844987.0,
+          "EGG": 336514.0,
+          "FERTILIZER": 71545.0,
+          "MELON": 720000.0,
+          "MILK": 2079952.0,
+          "STRAWBERRY": 892586.0,
+          "TOMATO": 532150.0,
+          "WHEAT": 612226.0,
+          "WOOL": 6881.0
+        },
+        "buy_qty_delta": {},
+        "buy_cash_delta": {}
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "CARROT": 844987.0,
+          "EGG": 336000.0,
+          "FERTILIZER": 70996.0,
+          "MELON": 720000.0,
+          "MILK": 2071581.0,
+          "STRAWBERRY": 884069.0,
+          "TOMATO": 532150.0,
+          "WHEAT": 611513.0,
+          "WOOL": 6032.0
+        },
+        "buy_cash_delta": {}
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109906664,
+      "cohort": "prior_seen",
+      "teams": [
+        "OnlyFarms",
+        "yy"
+      ],
+      "our_seat": 0,
+      "our_reward": 76575.0,
+      "opponent_reward": 76628.0,
+      "margin": -53.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": 44.0
+        },
+        {
+          "step": 288,
+          "delta": 162.0
+        },
+        {
+          "step": 432,
+          "delta": -53.0
+        },
+        {
+          "step": 576,
+          "delta": -235.0
+        },
+        {
+          "step": 648,
+          "delta": -247.0
+        },
+        {
+          "step": 672,
+          "delta": -310.0
+        },
+        {
+          "step": 696,
+          "delta": -67.0
+        },
+        {
+          "step": 712,
+          "delta": -52.0
+        },
+        {
+          "step": 718,
+          "delta": -53.0
+        },
+        {
+          "step": 719,
+          "delta": -53.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "STRAWBERRY": 4,
+          "WHEAT": -51,
+          "WOOL": 14
+        },
+        "sell_cash_delta": {
+          "MILK": 129.0,
+          "STRAWBERRY": 44.0,
+          "WHEAT": -1399.0,
+          "WOOL": 2306.0
+        },
+        "buy_qty_delta": {
+          "WHEAT": -41
+        },
+        "buy_cash_delta": {
+          "WHEAT": -1025.0
+        }
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "MILK": 31.0,
+          "STRAWBERRY": 20.0,
+          "WOOL": 180.0
+        },
+        "buy_cash_delta": {}
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            9
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            9
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109907740,
+      "cohort": "prior_seen",
+      "teams": [
+        "OnlyFarms",
+        "OceanMix"
+      ],
+      "our_seat": 0,
+      "our_reward": 99770.0,
+      "opponent_reward": 99781.0,
+      "margin": -11.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": 32.0
+        },
+        {
+          "step": 288,
+          "delta": 115.0
+        },
+        {
+          "step": 432,
+          "delta": 122.0
+        },
+        {
+          "step": 576,
+          "delta": 115.0
+        },
+        {
+          "step": 648,
+          "delta": -10.0
+        },
+        {
+          "step": 672,
+          "delta": 22.0
+        },
+        {
+          "step": 696,
+          "delta": -9.0
+        },
+        {
+          "step": 712,
+          "delta": 142.0
+        },
+        {
+          "step": 718,
+          "delta": -11.0
+        },
+        {
+          "step": 719,
+          "delta": -11.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "WHEAT": -11,
+          "WOOL": -10
+        },
+        "sell_cash_delta": {
+          "CARROT": -16.0,
+          "EGG": 10.0,
+          "MILK": 24.0,
+          "STRAWBERRY": -116.0,
+          "WHEAT": -315.0,
+          "WOOL": -18.0
+        },
+        "buy_qty_delta": {
+          "WHEAT": -1
+        },
+        "buy_cash_delta": {
+          "WHEAT": 56.0
+        }
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "CARROT": -16.0,
+          "MILK": -31.0,
+          "STRAWBERRY": 28.0
+        },
+        "buy_cash_delta": {}
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "CARROT",
+            4
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "CARROT",
+            4
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109915262,
+      "cohort": "new_tail",
+      "teams": [
+        "cm391",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "our_reward": 111355.0,
+      "opponent_reward": 111533.0,
+      "margin": -178.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": 37.0
+        },
+        {
+          "step": 288,
+          "delta": 148.0
+        },
+        {
+          "step": 432,
+          "delta": 166.0
+        },
+        {
+          "step": 576,
+          "delta": 166.0
+        },
+        {
+          "step": 648,
+          "delta": -384.0
+        },
+        {
+          "step": 672,
+          "delta": -344.0
+        },
+        {
+          "step": 696,
+          "delta": -719.0
+        },
+        {
+          "step": 712,
+          "delta": -178.0
+        },
+        {
+          "step": 718,
+          "delta": -178.0
+        },
+        {
+          "step": 719,
+          "delta": -178.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "MILK": 1,
+          "WHEAT": -31
+        },
+        "sell_cash_delta": {
+          "MILK": 243.0,
+          "STRAWBERRY": 357.0,
+          "WHEAT": -859.0,
+          "WOOL": 67.0
+        },
+        "buy_qty_delta": {
+          "WHEAT": -21
+        },
+        "buy_cash_delta": {
+          "WHEAT": -485.0
+        }
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "MILK": 7.0,
+          "STRAWBERRY": 357.0,
+          "WOOL": 67.0
+        },
+        "buy_cash_delta": {}
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            11
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "WOOL",
+            11
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "episode_id": 109915729,
+      "cohort": "new_tail",
+      "teams": [
+        "MINGXI LIU",
+        "OnlyFarms"
+      ],
+      "our_seat": 1,
+      "our_reward": 108921.0,
+      "opponent_reward": 110129.0,
+      "margin": -1208.0,
+      "money_delta_trace": [
+        {
+          "step": 0,
+          "delta": 0.0
+        },
+        {
+          "step": 144,
+          "delta": 27.0
+        },
+        {
+          "step": 288,
+          "delta": 124.0
+        },
+        {
+          "step": 432,
+          "delta": -74.0
+        },
+        {
+          "step": 576,
+          "delta": -329.0
+        },
+        {
+          "step": 648,
+          "delta": -910.0
+        },
+        {
+          "step": 672,
+          "delta": -1052.0
+        },
+        {
+          "step": 696,
+          "delta": -1203.0
+        },
+        {
+          "step": 712,
+          "delta": -1208.0
+        },
+        {
+          "step": 718,
+          "delta": -1208.0
+        },
+        {
+          "step": 719,
+          "delta": -1208.0
+        }
+      ],
+      "all_game": {
+        "sell_qty_delta": {
+          "EGG": 15,
+          "MILK": -9,
+          "STRAWBERRY": -12,
+          "WHEAT": -6,
+          "WOOL": 50
+        },
+        "sell_cash_delta": {
+          "CARROT": 13.0,
+          "EGG": 779.0,
+          "FERTILIZER": -15.0,
+          "MILK": -722.0,
+          "STRAWBERRY": -2143.0,
+          "WHEAT": -257.0,
+          "WOOL": 494.0
+        },
+        "buy_qty_delta": {
+          "WHEAT": 9
+        },
+        "buy_cash_delta": {
+          "WHEAT": 329.0
+        }
+      },
+      "late_from_648": {
+        "sell_cash_delta": {
+          "CARROT": 13.0,
+          "FERTILIZER": 6.0,
+          "MILK": -2.0,
+          "STRAWBERRY": -8.0,
+          "WHEAT": -38.0,
+          "WOOL": 18.0
+        },
+        "buy_cash_delta": {}
+      },
+      "pre_final": {
+        "shed_delta": {},
+        "inventory_delta": {},
+        "final_market_equal": true,
+        "our_final_market": [
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ]
+        ],
+        "opponent_final_market": [
+          [
+            "SELL",
+            "WHEAT",
+            2
+          ],
+          [
+            "SELL",
+            "CARROT",
+            3
+          ],
+          [
+            "SELL",
+            "WOOL",
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "families_tail_only": [
+    {
+      "cohort": "new_tail",
+      "family": "all_game_sell_cash_visible",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109915262,
+          "delta": -859.0,
+          "margin": -178.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": -257.0,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "new_tail",
+      "family": "all_game_sell_cash_visible",
+      "product": "WOOL",
+      "direction": "ours_more",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109915262,
+          "delta": 67.0,
+          "margin": -178.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": 494.0,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "new_tail",
+      "family": "all_game_sell_qty",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109915262,
+          "delta": -31,
+          "margin": -178.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": -6,
+          "margin": -1208.0
+        }
+      ]
+    }
+  ],
+  "families_prior_seen": [
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "MILK",
+      "direction": "ours_more",
+      "recurrence": 10,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": 50.0,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 5052.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 450.0,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 330.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 189354.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 282.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 608.0,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 2079952.0,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": 129.0,
+          "margin": -53.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": 24.0,
+          "margin": -11.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "STRAWBERRY",
+      "direction": "ours_more",
+      "recurrence": 9,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": 211.0,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 9113.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 135.0,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 169.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 298.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 197.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 125.0,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 892586.0,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": 44.0,
+          "margin": -53.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "WOOL",
+      "direction": "ours_more",
+      "recurrence": 9,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": 372.0,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 374.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 2682.0,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 439.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 3082.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 1258.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 4265.0,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 6881.0,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": 2306.0,
+          "margin": -53.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_qty",
+      "product": "MILK",
+      "direction": "ours_more",
+      "recurrence": 8,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": 4,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 18,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 2,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 10,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 1010,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 1,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 11,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 8035,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_qty",
+      "product": "WOOL",
+      "direction": "ours_more",
+      "recurrence": 8,
+      "episodes": [
+        {
+          "episode_id": 109885085,
+          "delta": 2,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 34,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 3,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 17,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 7,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 17,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 6117,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": 14,
+          "margin": -53.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_qty",
+      "product": "STRAWBERRY",
+      "direction": "ours_more",
+      "recurrence": 7,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": 2,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 37,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 19,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 16,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 17,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 6080,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": 4,
+          "margin": -53.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_buy_cash_visible",
+      "product": "WHEAT",
+      "direction": "ours_more",
+      "recurrence": 6,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": 191.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 411.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 829.0,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 925.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 800.0,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": 56.0,
+          "margin": -11.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "recurrence": 6,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -184.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109881854,
+          "delta": -1784.0,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": -32.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": -1576.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": -1399.0,
+          "margin": -53.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -315.0,
+          "margin": -11.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_qty",
+      "product": "WHEAT",
+      "direction": "ours_more",
+      "recurrence": 6,
+      "episodes": [
+        {
+          "episode_id": 109885085,
+          "delta": 1,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 14,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 3025,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 21,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 30,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 16976,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_buy_qty",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "recurrence": 5,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": -41,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": -41,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": -31,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": -41,
+          "margin": -53.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -1,
+          "margin": -11.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_buy_qty",
+      "product": "WHEAT",
+      "direction": "ours_more",
+      "recurrence": 5,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": 4,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 12,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 27,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 30,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 26,
+          "margin": -482.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "CARROT",
+      "direction": "ours_less",
+      "recurrence": 5,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -414.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109881854,
+          "delta": -47.0,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": -4.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": -16.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -16.0,
+          "margin": -11.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "EGG",
+      "direction": "ours_more",
+      "recurrence": 5,
+      "episodes": [
+        {
+          "episode_id": 109885085,
+          "delta": 247.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 132.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 43863.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 336514.0,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": 10.0,
+          "margin": -11.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "WHEAT",
+      "direction": "ours_more",
+      "recurrence": 5,
+      "episodes": [
+        {
+          "episode_id": 109886164,
+          "delta": 356.0,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 123660.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 1137.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 1067.0,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 612226.0,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_qty",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "recurrence": 5,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -6,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109881854,
+          "delta": -62,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": -55,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": -51,
+          "margin": -53.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -11,
+          "margin": -11.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_buy_cash_visible",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "recurrence": 4,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": -1027.0,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": -1024.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": -900.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": -1025.0,
+          "margin": -53.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "FERTILIZER",
+      "direction": "ours_more",
+      "recurrence": 3,
+      "episodes": [
+        {
+          "episode_id": 109888341,
+          "delta": 18038.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 75.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 71545.0,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_qty",
+      "product": "EGG",
+      "direction": "ours_more",
+      "recurrence": 3,
+      "episodes": [
+        {
+          "episode_id": 109885085,
+          "delta": 5,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 1019,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 8012,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_buy_cash_visible",
+      "product": "FERTILIZER",
+      "direction": "ours_more",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109888341,
+          "delta": 30.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 166.0,
+          "margin": -615.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_buy_qty",
+      "product": "FERTILIZER",
+      "direction": "ours_more",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109888341,
+          "delta": 2,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 8,
+          "margin": -615.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "CARROT",
+      "direction": "ours_more",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109888341,
+          "delta": 136290.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 844987.0,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "EGG",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -6.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": -187.0,
+          "margin": -615.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "FERTILIZER",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109887244,
+          "delta": -19.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": -28.0,
+          "margin": -482.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "STRAWBERRY",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -571.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -116.0,
+          "margin": -11.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_cash_visible",
+      "product": "WOOL",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -37.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -18.0,
+          "margin": -11.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_qty",
+      "product": "CARROT",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -7,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109881854,
+          "delta": -1,
+          "margin": -57.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_qty",
+      "product": "CARROT",
+      "direction": "ours_more",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109888341,
+          "delta": 2984,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 16957,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_qty",
+      "product": "FERTILIZER",
+      "direction": "ours_more",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109888341,
+          "delta": 2002,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 10013,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_qty",
+      "product": "STRAWBERRY",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109887244,
+          "delta": -1,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": -3,
+          "margin": -615.0
+        }
+      ]
+    },
+    {
+      "cohort": "prior_seen",
+      "family": "all_game_sell_qty",
+      "product": "WOOL",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -7,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -10,
+          "margin": -11.0
+        }
+      ]
+    }
+  ],
+  "families_combined": [
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "MILK",
+      "direction": "ours_more",
+      "recurrence": 11,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": 50.0,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 5052.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 450.0,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 330.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 189354.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 282.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 608.0,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 2079952.0,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": 129.0,
+          "margin": -53.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": 24.0,
+          "margin": -11.0
+        },
+        {
+          "episode_id": 109915262,
+          "delta": 243.0,
+          "margin": -178.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "WOOL",
+      "direction": "ours_more",
+      "recurrence": 11,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": 372.0,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 374.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 2682.0,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 439.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 3082.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 1258.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 4265.0,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 6881.0,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": 2306.0,
+          "margin": -53.0
+        },
+        {
+          "episode_id": 109915262,
+          "delta": 67.0,
+          "margin": -178.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": 494.0,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "STRAWBERRY",
+      "direction": "ours_more",
+      "recurrence": 10,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": 211.0,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 9113.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 135.0,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 169.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 298.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 197.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 125.0,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 892586.0,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": 44.0,
+          "margin": -53.0
+        },
+        {
+          "episode_id": 109915262,
+          "delta": 357.0,
+          "margin": -178.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_qty",
+      "product": "MILK",
+      "direction": "ours_more",
+      "recurrence": 9,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": 4,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 18,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 2,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 10,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 1010,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 1,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 11,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 8035,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109915262,
+          "delta": 1,
+          "margin": -178.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_qty",
+      "product": "WOOL",
+      "direction": "ours_more",
+      "recurrence": 9,
+      "episodes": [
+        {
+          "episode_id": 109885085,
+          "delta": 2,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 34,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 3,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 17,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 7,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 17,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 6117,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": 14,
+          "margin": -53.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": 50,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "recurrence": 8,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -184.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109881854,
+          "delta": -1784.0,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": -32.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": -1576.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": -1399.0,
+          "margin": -53.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -315.0,
+          "margin": -11.0
+        },
+        {
+          "episode_id": 109915262,
+          "delta": -859.0,
+          "margin": -178.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": -257.0,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_buy_cash_visible",
+      "product": "WHEAT",
+      "direction": "ours_more",
+      "recurrence": 7,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": 191.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 411.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 829.0,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 925.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 800.0,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": 56.0,
+          "margin": -11.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": 329.0,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_qty",
+      "product": "STRAWBERRY",
+      "direction": "ours_more",
+      "recurrence": 7,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": 2,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 37,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 19,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 16,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 17,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 6080,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": 4,
+          "margin": -53.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_qty",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "recurrence": 7,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -6,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109881854,
+          "delta": -62,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": -55,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": -51,
+          "margin": -53.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -11,
+          "margin": -11.0
+        },
+        {
+          "episode_id": 109915262,
+          "delta": -31,
+          "margin": -178.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": -6,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_buy_qty",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "recurrence": 6,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": -41,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": -41,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": -31,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": -41,
+          "margin": -53.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -1,
+          "margin": -11.0
+        },
+        {
+          "episode_id": 109915262,
+          "delta": -21,
+          "margin": -178.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_buy_qty",
+      "product": "WHEAT",
+      "direction": "ours_more",
+      "recurrence": 6,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": 4,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": 12,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 27,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 30,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 26,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": 9,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "EGG",
+      "direction": "ours_more",
+      "recurrence": 6,
+      "episodes": [
+        {
+          "episode_id": 109885085,
+          "delta": 247.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": 132.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 43863.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 336514.0,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": 10.0,
+          "margin": -11.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": 779.0,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_qty",
+      "product": "WHEAT",
+      "direction": "ours_more",
+      "recurrence": 6,
+      "episodes": [
+        {
+          "episode_id": 109885085,
+          "delta": 1,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109886164,
+          "delta": 14,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 3025,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 21,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 30,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 16976,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_buy_cash_visible",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "recurrence": 5,
+      "episodes": [
+        {
+          "episode_id": 109881854,
+          "delta": -1027.0,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109887244,
+          "delta": -1024.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": -900.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109906664,
+          "delta": -1025.0,
+          "margin": -53.0
+        },
+        {
+          "episode_id": 109915262,
+          "delta": -485.0,
+          "margin": -178.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "CARROT",
+      "direction": "ours_less",
+      "recurrence": 5,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -414.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109881854,
+          "delta": -47.0,
+          "margin": -57.0
+        },
+        {
+          "episode_id": 109885085,
+          "delta": -4.0,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": -16.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -16.0,
+          "margin": -11.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "WHEAT",
+      "direction": "ours_more",
+      "recurrence": 5,
+      "episodes": [
+        {
+          "episode_id": 109886164,
+          "delta": 356.0,
+          "margin": -710.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 123660.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 1137.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": 1067.0,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 612226.0,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_qty",
+      "product": "EGG",
+      "direction": "ours_more",
+      "recurrence": 4,
+      "episodes": [
+        {
+          "episode_id": 109885085,
+          "delta": 5,
+          "margin": -112.0
+        },
+        {
+          "episode_id": 109888341,
+          "delta": 1019,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 8012,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": 15,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "CARROT",
+      "direction": "ours_more",
+      "recurrence": 3,
+      "episodes": [
+        {
+          "episode_id": 109888341,
+          "delta": 136290.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 844987.0,
+          "margin": -86.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": 13.0,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "FERTILIZER",
+      "direction": "ours_less",
+      "recurrence": 3,
+      "episodes": [
+        {
+          "episode_id": 109887244,
+          "delta": -19.0,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109890106,
+          "delta": -28.0,
+          "margin": -482.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": -15.0,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "FERTILIZER",
+      "direction": "ours_more",
+      "recurrence": 3,
+      "episodes": [
+        {
+          "episode_id": 109888341,
+          "delta": 18038.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 75.0,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 71545.0,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "STRAWBERRY",
+      "direction": "ours_less",
+      "recurrence": 3,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -571.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -116.0,
+          "margin": -11.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": -2143.0,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_qty",
+      "product": "STRAWBERRY",
+      "direction": "ours_less",
+      "recurrence": 3,
+      "episodes": [
+        {
+          "episode_id": 109887244,
+          "delta": -1,
+          "margin": -83.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": -3,
+          "margin": -615.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": -12,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_buy_cash_visible",
+      "product": "FERTILIZER",
+      "direction": "ours_more",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109888341,
+          "delta": 30.0,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 166.0,
+          "margin": -615.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_buy_qty",
+      "product": "FERTILIZER",
+      "direction": "ours_more",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109888341,
+          "delta": 2,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": 8,
+          "margin": -615.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "EGG",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -6.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109889419,
+          "delta": -187.0,
+          "margin": -615.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "MILK",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -276.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": -722.0,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_cash_visible",
+      "product": "WOOL",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -37.0,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -18.0,
+          "margin": -11.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_qty",
+      "product": "CARROT",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -7,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109881854,
+          "delta": -1,
+          "margin": -57.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_qty",
+      "product": "CARROT",
+      "direction": "ours_more",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109888341,
+          "delta": 2984,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 16957,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_qty",
+      "product": "FERTILIZER",
+      "direction": "ours_more",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109888341,
+          "delta": 2002,
+          "margin": -68.0
+        },
+        {
+          "episode_id": 109899127,
+          "delta": 10013,
+          "margin": -86.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_qty",
+      "product": "MILK",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -2,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": -9,
+          "margin": -1208.0
+        }
+      ]
+    },
+    {
+      "cohort": "combined",
+      "family": "all_game_sell_qty",
+      "product": "WOOL",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109879815,
+          "delta": -7,
+          "margin": -166.0
+        },
+        {
+          "episode_id": 109907740,
+          "delta": -10,
+          "margin": -11.0
+        }
+      ]
+    }
+  ],
+  "tail_gate_passed_families": [
+    {
+      "cohort": "new_tail",
+      "family": "all_game_sell_cash_visible",
+      "product": "WHEAT",
+      "direction": "ours_less",
+      "recurrence": 2,
+      "episodes": [
+        {
+          "episode_id": 109915262,
+          "delta": -859.0,
+          "margin": -178.0
+        },
+        {
+          "episode_id": 109915729,
+          "delta": -257.0,
+          "margin": -1208.0
+        }
+      ],
+      "scale_check": "at_least_one_visible_delta_covers_margin"
+    }
+  ]
+}

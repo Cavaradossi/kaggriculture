@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-V46-TAIL-LOSS-ATTRIBUTION",
   "class": "DIAGNOSTIC",
-  "status": "PLAN_READY",
+  "status": "DECIDED_CONFIRM_PREVIOUS_REJECT",
   "submission_capable": false,
   "distance_to_upload": "none; diagnostic attribution only",
   "problem_ids": ["MARKET-01", "SCHED-01", "VALUE-01", "EVAL-01"],
@@ -86,5 +86,12 @@
     "src/agent/experiments/results/v46_tail_loss_attribution/decision.json",
     "docs/RESEARCH.md",
     "docs/EXPERIMENT_HISTORY.md"
-  ]
+  ],
+  "decision": {
+    "decided_at": "2026-09-17T04:25:00+00:00",
+    "status": "DECIDED_CONFIRM_PREVIOUS_REJECT",
+    "evidence": "src/agent/experiments/results/v46_tail_loss_attribution/decision.json",
+    "summary": "The new -178/-1208 tail losses were valid fresh evidence, but the only coarse repeated family, WHEAT visible sell cash ours_less, did not cover the -1208 margin and remained a replay correlation with equal final market orders and no shed/inventory leftover deltas.",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
 }
