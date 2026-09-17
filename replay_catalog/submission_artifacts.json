@@ -17,18 +17,18 @@
       "source": "dist/sub-v46-isolated.tar.gz",
       "behavior_fingerprint": "2d397e9a531bf95f7be6aa084561c3c0ade20d4ce0bab0592f7666cc3065c72d",
       "source_tag": "sub/2026-09-17-ahmed-v46-isolated-56289850",
-      "status": "UPLOADED_WAITING_PUBLIC",
+      "status": "COMPLETE_OBSERVED_CONTINUING",
       "restore_eligible": false,
       "license_review": "UNVERIFIED",
       "evidence": "src/agent/experiments/results/oss_20260917_pipe7_screen/decision.json",
       "note": "Isolated source-bytes reproduction of Ahmed V46. Fresh direct H2H vs Pipe7 repaired on seeds 6068-6083 was 16W/0D/0L clusters, 32W/0D/0L games, Wilson lower 0.806, 0 crash. Uploaded as challenger 56289850. Package-level result does not prove any individual V46 mechanism causal value.",
       "latest_public_observation": {
-        "captured_at": "2026-09-17T00:23:26.957000+00:00",
-        "source": "kaggle competitions submissions kaggriculture --csv via CLI immediately after upload",
+        "captured_at": "2026-09-17T01:12:16.1088270Z",
+        "source": "tools.kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv')",
         "kind": "submission_status_observation",
         "submission_id": "56289850",
-        "status": "PENDING",
-        "public_score": null,
+        "status": "COMPLETE",
+        "public_score": 1675.5,
         "latest_two": true
       }
     },
@@ -46,18 +46,18 @@
       "source": "dist/sub-pipe7-repaired-isolated.tar.gz",
       "behavior_fingerprint": "ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf",
       "source_tag": "sub/2026-09-16-pipe7-repaired-isolated-56280528",
-      "status": "UPLOADED_WAITING_PUBLIC",
+      "status": "COMPLETE_OBSERVED_CONTINUING",
       "restore_eligible": false,
       "license_review": "UNVERIFIED_REPAIRED_SOURCE",
       "evidence": "src/agent/experiments/results/oss_late_v45_screen/decision.json",
       "note": "Repaired-source reproduction of public Pipe7 successor. Original extracted main.py sha 3ee672a4 is not runnable due a backslash-continuation blank line; tracked repaired source sha 5f558cd3 removes exactly one blank line. Fresh H2H vs in-slot strongest V45 on seeds 5554-5569 was 15W/1D/0L clusters, 31W/0D/1L games, Wilson lower 0.759, 0 crash. Uploaded as challenger 56280528.",
       "latest_public_observation": {
-        "captured_at": "2026-09-16T14:13:57.300000+00:00",
-        "source": "kaggle competitions submissions kaggriculture --csv via CLI immediately after upload",
+        "captured_at": "2026-09-17T01:12:16.1088270Z",
+        "source": "tools.kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv')",
         "kind": "submission_status_observation",
         "submission_id": "56280528",
-        "status": "PENDING",
-        "public_score": null,
+        "status": "COMPLETE",
+        "public_score": 2690.1,
         "latest_two": true
       },
       "repair": {
@@ -388,8 +388,8 @@
   ],
   "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
   "anchor_submission_ids": [
-    "56280528",
-    "56277621"
+    "56289850",
+    "56280528"
   ],
-  "anchor_captured_at": "2026-09-16T14:13:57.300000+00:00"
+  "anchor_captured_at": "2026-09-17T01:12:16.1088270Z"
 }

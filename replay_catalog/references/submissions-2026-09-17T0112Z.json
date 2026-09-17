@@ -1,0 +1,35 @@
+{
+  "captured_at": "2026-09-17T01:12:16.1088270Z",
+  "source": "tools.kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv') and run_kaggle('competitions','submission-limits','kaggriculture','--json')",
+  "kind": "submission_status_observation",
+  "competition": "kaggriculture",
+  "limits": {
+    "numToday": 1,
+    "numTotal": 55,
+    "numAllowedNow": 4
+  },
+  "latest_two": [
+    {
+      "submission_id": "56289850",
+      "fileName": "sub-v46-isolated.tar.gz",
+      "uploaded_at": "2026-09-17 00:23:26.957000",
+      "description": "CARD-OSS-V46-ISOLATED Ahmed V46; vs Pipe7 16W0D0L seeds 6068-6083; canonical 4ea7b773",
+      "status": "COMPLETE",
+      "publicScore": 1675.5
+    },
+    {
+      "submission_id": "56280528",
+      "fileName": "sub-pipe7-repaired-isolated.tar.gz",
+      "uploaded_at": "2026-09-16 14:13:57.300000",
+      "description": "CARD-OSS-PIPE7-REPAIRED-ISOLATED repaired pipe7; vs V45 15W1D0L seeds 5554-5569; canonical 37fed1c1",
+      "status": "COMPLETE",
+      "publicScore": 2690.1
+    }
+  ],
+  "nearby_reference_submissions": [
+    {"submission_id": "56277621", "description": "CARD-H5-SALE-RACE-RELEASE-CONFIRMATION self h5", "status": "COMPLETE", "publicScore": 2398.4},
+    {"submission_id": "56266203", "description": "CARD-OSS-V45-REPRODUCTION isolated Ahmed V45", "status": "COMPLETE", "publicScore": 2703.5},
+    {"submission_id": "56258575", "description": "CARD-OSS-V44-REPRODUCTION isolated Ahmed V44", "status": "COMPLETE", "publicScore": 2618.3}
+  ],
+  "interpretation": "Dynamic public scores are observations, not mechanism proof. V46 is now COMPLETE and in latest-two, but its publicScore is far below Pipe7 at this capture time; do not use the earlier V46-vs-Pipe7 local H2H as proof that V46 is the stronger current control."
+}

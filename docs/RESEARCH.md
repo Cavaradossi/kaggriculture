@@ -32,11 +32,12 @@ empty-dir seed-0 PASS fingerprint `2d397e9a531bf95f7be6aa084561c3c0ade20d4ce0bab
 `pipe7_r95_r97_event_attribution.json` 中 Pipe7 parent `raw_sha256` 的记录错误，使其与当前
 tracked source 和 canonical SHA 一致；对应契约测试 `7 passed`。
 
-上传：`56289850`，上传时间 **2026-09-17T00:23:26.957000+00:00**，
-Kaggle CLI 上传后状态 `PENDING`，latest-two 为 `{56289850, 56280528}`，今日剩余 4 次提交。
-Pipe7 `56280528` 仍在 latest-two，h5 `56277621` 被挤出。至少等到
-**2026-09-17T02:23:26.957000+00:00** 且有足够 public episodes 后再判断，不按 PENDING
-或早期 publicScore 轮换。
+上传：`56289850`，上传时间 **2026-09-17T00:23:26.957000+00:00**。Kaggle CLI
+`submissions --csv` 于 **2026-09-17T01:12:16.1088270Z** 显示 latest-two 为
+`{56289850, 56280528}`、今日剩余 4 次提交，V46 已 `COMPLETE` 且 publicScore `1675.5`；
+同拍 Pipe7 `56280528` 为 `2690.1`。这是动态公开榜观察，不是机制证明；但它足以阻止把
+V46-vs-Pipe7 本地 H2H 解读成“V46 是当前更强控制”。后续自研候选仍必须直接过 Pipe7，
+若涉及 V46 机制还应显式说明 V46 整包低分 caveat。
 
 ## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 bounded carry）
 
