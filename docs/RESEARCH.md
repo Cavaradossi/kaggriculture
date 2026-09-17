@@ -1,32 +1,89 @@
 # Kaggriculture Research Portfolio
 
-## 当前研究卡状态（2026-09-17，Expansion reconnect contract）
+## 当前研究卡状态（2026-09-17，Expansion option extraction DIAGNOSTIC）
 
-`CARD-EXPANSION-RECONNECT-CONTRACT` 已决定为
-`DECIDED_ACCEPT_FOUNDATION_CONTRACT_ONLY`，class 为 `FOUNDATION`、
-`submission_capable=false`。本卡承接 top-live/V46 formal reconnect synthesis：
-V46 recent-5 和 top-live 都在 day 6 达到 `LAND_2`/`HERD_10`，差异集中于
-day6→day9 的 `CREW_8`/`LAND_3`/`CROPS_40` 转换；源码静态复核确认没有显式
-day6→day9 expansion policy hook，行为主要在 `_ROUTES` 磁带 continuation 里。
+`CARD-EXPANSION-OPTION-EXTRACTION` 已预注册，class=`DIAGNOSTIC`，`submission_capable=false`，
+`status=PLAN_READY`，distance_to_upload：至少两张卡，本卡只设计 option 空间，下一张卡若接受则
+需先过 Stage P 非劣才考虑上传。
 
-本卡唯一问题：能否先定义一个 fail-closed reconnect contract，使未来 option extraction
-能检查资金、库存、位置、雇工、任务、土地/作物/动物状态和后续 market orders 是否能接回父包。
-完整合同见 `src/agent/experiments/prereg/expansion_reconnect_contract.json`。输入只使用已审计
-V46 recent-5 selection，不读取新 seed、不跑闭环、不改 production、不上传。
+承接 `CARD-EXPANSION-RECONNECT-CONTRACT`（class=`FOUNDATION`，
+`DECIDED_ACCEPT_FOUNDATION_CONTRACT_ONLY`，fail-closed 接口 `start_step=144` day6、
+`candidate_end_step=216` day9、`reconnect_check_step=216`，父包 continuation 默认
+`216..719`）。当前合成已确认：V46 recent-5 / top-live refresh 在 day 6 都到达
+`LAND_2`/`HERD_10`，缺口只在 day6→day9 的 `CREW_8`/`LAND_3`/`CROPS_40` 转换。
+`base_main_commit=4c73e097`，在独立 worktree `D:/project/Kaggriculture.opt-ext` 的
+`exp/win/expansion-option-extraction` 分支执行，不抢占共享 main 目录。
 
-结果：V46 catalog audit 通过：`REPLAY CATALOG OK: 86 episodes`。工具
-`tools/expansion_reconnect_contract.py` 对 5 条 selected rows 全部提取 day6/day9
-reconnect vector，`missing_fields=0`、`interface_accept=true`；summary/decision 见
-`src/agent/experiments/results/expansion_reconnect_contract/summary.json` 与
-`src/agent/experiments/results/expansion_reconnect_contract/decision.json`。接受的未来边界是
-`start_step=144`、`candidate_end_step=216`、`reconnect_check_step=216`，且 parent
-continuation 保持 `216..719`，除非未来卡显式定义更晚 reconnect point。
+本卡唯一问题：是否存在至少一个 day6 start_state（从已审计 V46 recent-5 5 条，id
+[109930087, 109935614, 109935956, 109938194, 109938804] 提取）映射到一个
+top-live-compatible 144..216 前缀（从已审计 top-live refresh 5 条提取，共 5×5=25 组合），
+使得该 prefix 替换后在 day9 216 步同时通过：
+(a) reconnect_gate_per_candidate（missing_fields=0，required_fields_present，
+parent_continuation_compatible：无负 shed/seed、无未知位置工人、作物 planted_day 不超过 step、
+畜群喂食断档不超过 1 day、市场订单前缀不破坏 V46 原生 step216 连续性）；
+(b) delta_proxy_gate_per_candidate：在 ENGINE-1.32.7 冻结 BASE 价格表（WHEAT 25、CARROT 35、
+TOMATO 60、STRAWBERRY 120、MELON 250、EGG 50、MILK 160、WOOL 200、FERTILIZER 100）
+下的 lower-bound proxy（projected_delta - v46_control_delta >= +1000 coins）。
+proxy = money + shed*BASE + carried*BASE + seeds*BASE；刻意不含市价、作物肥效、畜群喂养红利、
+后续镇店解锁等动态，不构成胜率或公开榜收益。
 
-结论：该卡只接受基础接口，把早扩张问题从非结构化 trajectory bundle 降为可测的 reconnect
-边界；它没有实现 option、没有估计价值、没有生产候选、没有上传权限。当前仍为
-`STOP_AND_REPORT_NO_PLAN_READY`。下一步若继续，只能另起一张有完整预注册的 DIAGNOSTIC
-option-extraction 卡，先问是否存在一个具体 day6→day9 prefix 能通过 reconnect contract；
-不得直接改 `_ROUTES` 或调阈值当作生产候选。
+卡级决策规则：input_audit_gate AND extraction_gate AND candidate_count_both_gates_pass>=1
+才接受为 `DIAGNOSTIC ACCEPT`，否则 `DIAGNOSTIC REJECT`。
+接受=下一步可以预注册 PRODUCTION_CANDIDATE（冻结该具体 prefix 为唯一变化，过新鲜 seeds 的
+Stage P→Stage S，promotion_control 至少为 ART-OSS-PIPE7-REPAIRED-ISOLATED=56280528 加当时槽内最强）。
+拒绝=早扩张相位差证明不能局部化，必须改 portfolio 去其他相位差（终清算、镇店解锁、
+羊/毛持有时序、肥一次性投入），不能把 144..216 整段 rewrite 直接登记为 PRODUCTION_CANDIDATE。
+
+**硬禁：** 不准上传；不准改 production/main.py/actions.json/strategy 参数；
+不准跑闭环新对局/消耗 fresh seeds；不准用终局 final_money 选候选项；
+不准把 delta_proxy_gate_pass 声称成胜率/公开榜收益；不准断言相位差被"解释"或"填平"。
+
+完整预注册见 `src/agent/experiments/prereg/expansion_option_extraction.json`。
+实验目录 worktree：`D:/project/Kaggriculture.opt-ext`（分支 `exp/win/expansion-option-extraction`）。
+预算：0 新 episodes、25 组合诊断枚举、单进程、≤30 分钟、≤4 GiB。
+交付：`tools/expansion_option_extraction.py` +
+`src/agent/experiments/results/expansion_option_extraction/summary.json` + `decision.json`。
+
+---
+
+
+### 诊断执行结果（2026-09-17）
+
+`tools/expansion_option_extraction.py` 执行完毕。输入审计：
+`input_audit_gate_pass=True`；
+抽取门 `extraction_gate_pass=True`（V46 day6 start 5/5，top-live 前缀 5/5 抽取成功，
+episode 列表见 summary.json）。候选枚举 `25=5×5` 组合。
+
+候选门统计：
+reconnect_accept_n=0,
+delta_gate_pass_n=0,
+both_gates_pass_n=0.
+Fail-closed 主要拒因：negative_money=20, SELL=5。
+
+**卡级决策：`DIAGNOSTIC_REJECT`。**
+DIAGNOSTIC_REJECT = `input_audit_extraction_gates` 与 `both_gates_pass>=1` 的合取不成立：top-live 144..216 verbatim 前缀套到 V46 day6 start state
+在 fail-closed 规则下全部违反：
+- 20/25 `negative_money`：top-live 前缀现金成本画像显著高于 V46 day6 start reserve，保守核算（BUY 上限价/SELL 基价地板）中途现金 < 0。
+- 5/25 `SELL short`：top-live 前缀假设的 shed 商品在 V46 start shed+carried 总量中不足以覆盖卖出量。
+
+这明确证明：**不存在一条整段 verbatim top-live 144..216 action-window 能以 fail-closed 方式替换到 V46 最近 5 条 day6 start state 上同时满足 reconnect 合同和 ≥+1000 coins 的 lower-bound 代理增益。**
+
+硬禁继续有效：不准上传；不准改 production/strategy；不准跑闭环新对局/消耗 fresh seeds；不准声称早扩张相位差已被“解释”。
+
+**Next：`STOP_AND_REPORT_PORTFOLIO_SHIFT_NO_LOCAL_EXPANSION_OPTION`。**
+早扩张相位差不可局部化为“整段 top-live 前缀 verbatim 替换”。下一张 PRODUCTION_CANDIDATE 不能登记为 144..216 整段 rewrite。
+Portfolio 必须转去其他相位差候选方向：
+1. 终局清算 liquidation（endgame shed/未熟作物/肥 one-shot delta）
+2. 镇店 unlock 调度（3 号/4 号 town 解锁与高价值商品价差时间窗）
+3. 羊/毛持有时序（WOOL/MUTTON 路径 vs 早购畜群与饲料压力）
+4. 化肥一次性投入 delta（FERTILIZER 集中投入 vs 分段投入的净收益代理）
+先做 portfolio synthesis，不急于登记下一张 PLAN_READY。
+
+随后把 `src/agent/experiments/results/expansion_option_extraction/` 全部内容、
+`tools/expansion_option_extraction.py`、本 RESEARCH.md 更新、
+`src/agent/experiments/prereg/expansion_option_extraction.json` 一并
+提交为 `experiment(...)` 提交；不推送到 main，不改动共享主目录。
+
 
 ## 当前研究卡状态（2026-09-17，V46 deep tail refresh）
 

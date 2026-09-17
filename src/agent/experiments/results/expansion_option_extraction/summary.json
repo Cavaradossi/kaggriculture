@@ -1,0 +1,439 @@
+{
+  "card_id": "CARD-EXPANSION-OPTION-EXTRACTION",
+  "base_main_commit": "4c73e097c5e79ce80d273297dcfefb45fe4271c2",
+  "captured_at": null,
+  "input_audit": {
+    "v46_audit_pass": true,
+    "top_live_audit_pass": true,
+    "v46_report": "LIGHTWEIGHT: 86 episodes in manifest (exc=ImportError(\"cannot import name 'audit_catalog' from 'tools.replay_catalog' (D:\\\\project\\\\Kaggriculture.opt-ext\\\\tools\\\\)",
+    "top_live_report": "LIGHTWEIGHT: 160 episodes in manifest (exc=ImportError(\"cannot import name 'audit_catalog' from 'tools.replay_catalog' (D:\\\\project\\\\Kaggriculture.opt-ext\\\\tools\\\\)",
+    "input_audit_gate_pass": true
+  },
+  "extraction": {
+    "v46_day6_starts_n": 5,
+    "top_live_prefixes_n": 5,
+    "v46_extraction_errors": [],
+    "top_live_extraction_errors": [],
+    "extraction_gate_pass": true,
+    "v46_episodes": [
+      {
+        "episode_id": 109930087,
+        "seat": 1
+      },
+      {
+        "episode_id": 109935614,
+        "seat": 0
+      },
+      {
+        "episode_id": 109935956,
+        "seat": 1
+      },
+      {
+        "episode_id": 109938194,
+        "seat": 0
+      },
+      {
+        "episode_id": 109938804,
+        "seat": 1
+      }
+    ],
+    "top_live_episodes": [
+      {
+        "episode_id": 108081303,
+        "seat": 0,
+        "team": "ymg_aq"
+      },
+      {
+        "episode_id": 108081303,
+        "seat": 1,
+        "team": "Majkel1337"
+      },
+      {
+        "episode_id": 108087066,
+        "seat": 0,
+        "team": "Artem The Farmer 🍅"
+      },
+      {
+        "episode_id": 108098091,
+        "seat": 0,
+        "team": "Mengfei Li"
+      },
+      {
+        "episode_id": 108104083,
+        "seat": 0,
+        "team": "Otter Vibe"
+      }
+    ]
+  },
+  "candidates": {
+    "total": 25,
+    "reconnect_accept_n": 0,
+    "delta_gate_pass_n": 0,
+    "both_gates_pass_n": 0,
+    "rows": [
+      {
+        "v46_episode_id": 109930087,
+        "top_episode_id": 108081303,
+        "top_team": "ymg_aq",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "SELL short FERTILIZER qty=3 available=2"
+        ],
+        "v46_control_delta": 628.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109930087,
+        "top_episode_id": 108081303,
+        "top_team": "Majkel1337",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after HIRE aux={} => money=-3.0"
+        ],
+        "v46_control_delta": 628.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109930087,
+        "top_episode_id": 108087066,
+        "top_team": "Artem The Farmer 🍅",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_SEED aux={'prod': 'WHEAT', 'qty': 2} => money=-3.0"
+        ],
+        "v46_control_delta": 628.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109930087,
+        "top_episode_id": 108098091,
+        "top_team": "Mengfei Li",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_SEED aux={'prod': 'WHEAT', 'qty': 2} => money=-3.0"
+        ],
+        "v46_control_delta": 628.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109930087,
+        "top_episode_id": 108104083,
+        "top_team": "Otter Vibe",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_PRODUCT aux={'prod': 'WHEAT', 'qty': 8} => money=-203.0"
+        ],
+        "v46_control_delta": 628.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109935614,
+        "top_episode_id": 108081303,
+        "top_team": "ymg_aq",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "SELL short FERTILIZER qty=3 available=2"
+        ],
+        "v46_control_delta": 1135.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109935614,
+        "top_episode_id": 108081303,
+        "top_team": "Majkel1337",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_PRODUCT aux={'prod': 'WHEAT', 'qty': 2} => money=-132.0"
+        ],
+        "v46_control_delta": 1135.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109935614,
+        "top_episode_id": 108087066,
+        "top_team": "Artem The Farmer 🍅",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after HIRE aux={} => money=-82.0"
+        ],
+        "v46_control_delta": 1135.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109935614,
+        "top_episode_id": 108098091,
+        "top_team": "Mengfei Li",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_SEED aux={'prod': 'CARROT', 'qty': 1} => money=-52.0"
+        ],
+        "v46_control_delta": 1135.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109935614,
+        "top_episode_id": 108104083,
+        "top_team": "Otter Vibe",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_PRODUCT aux={'prod': 'WHEAT', 'qty': 8} => money=-182.0"
+        ],
+        "v46_control_delta": 1135.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109935956,
+        "top_episode_id": 108081303,
+        "top_team": "ymg_aq",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "SELL short FERTILIZER qty=3 available=2"
+        ],
+        "v46_control_delta": 721.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109935956,
+        "top_episode_id": 108081303,
+        "top_team": "Majkel1337",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after HIRE aux={} => money=-3.0"
+        ],
+        "v46_control_delta": 721.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109935956,
+        "top_episode_id": 108087066,
+        "top_team": "Artem The Farmer 🍅",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_SEED aux={'prod': 'WHEAT', 'qty': 2} => money=-3.0"
+        ],
+        "v46_control_delta": 721.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109935956,
+        "top_episode_id": 108098091,
+        "top_team": "Mengfei Li",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_SEED aux={'prod': 'WHEAT', 'qty': 2} => money=-3.0"
+        ],
+        "v46_control_delta": 721.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109935956,
+        "top_episode_id": 108104083,
+        "top_team": "Otter Vibe",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_PRODUCT aux={'prod': 'WHEAT', 'qty': 8} => money=-203.0"
+        ],
+        "v46_control_delta": 721.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109938194,
+        "top_episode_id": 108081303,
+        "top_team": "ymg_aq",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "SELL short FERTILIZER qty=3 available=2"
+        ],
+        "v46_control_delta": 792.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109938194,
+        "top_episode_id": 108081303,
+        "top_team": "Majkel1337",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after HIRE aux={} => money=-2.0"
+        ],
+        "v46_control_delta": 792.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109938194,
+        "top_episode_id": 108087066,
+        "top_team": "Artem The Farmer 🍅",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_SEED aux={'prod': 'WHEAT', 'qty': 2} => money=-2.0"
+        ],
+        "v46_control_delta": 792.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109938194,
+        "top_episode_id": 108098091,
+        "top_team": "Mengfei Li",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_SEED aux={'prod': 'WHEAT', 'qty': 2} => money=-2.0"
+        ],
+        "v46_control_delta": 792.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109938194,
+        "top_episode_id": 108104083,
+        "top_team": "Otter Vibe",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_PRODUCT aux={'prod': 'WHEAT', 'qty': 8} => money=-202.0"
+        ],
+        "v46_control_delta": 792.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109938804,
+        "top_episode_id": 108081303,
+        "top_team": "ymg_aq",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "SELL short FERTILIZER qty=3 available=2"
+        ],
+        "v46_control_delta": 730.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109938804,
+        "top_episode_id": 108081303,
+        "top_team": "Majkel1337",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_PRODUCT aux={'prod': 'WHEAT', 'qty': 2} => money=-131.0"
+        ],
+        "v46_control_delta": 730.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109938804,
+        "top_episode_id": 108087066,
+        "top_team": "Artem The Farmer 🍅",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after HIRE aux={} => money=-81.0"
+        ],
+        "v46_control_delta": 730.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109938804,
+        "top_episode_id": 108098091,
+        "top_team": "Mengfei Li",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_SEED aux={'prod': 'CARROT', 'qty': 1} => money=-51.0"
+        ],
+        "v46_control_delta": 730.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      },
+      {
+        "v46_episode_id": 109938804,
+        "top_episode_id": 108104083,
+        "top_team": "Otter Vibe",
+        "reconnect_accept": false,
+        "reconnect_errors": [
+          "negative_money after BUY_PRODUCT aux={'prod': 'WHEAT', 'qty': 8} => money=-181.0"
+        ],
+        "v46_control_delta": 730.0,
+        "projected_delta": null,
+        "delta_over_control": null,
+        "delta_gate_pass": false,
+        "both_gates_pass": false
+      }
+    ]
+  },
+  "decision": {
+    "card_level_decision_rule_pass": false,
+    "label": "DIAGNOSTIC_REJECT",
+    "next": "STOP_AND_REPORT_PORTFOLIO_SHIFT_NO_LOCAL_EXPANSION_OPTION",
+    "forbidden_conclusions": [
+      "Do not upload.",
+      "Do not modify production, main.py, actions.json, or strategy parameters.",
+      "Do not run closed-loop games, do not consume fresh seeds, do not touch promotion control splits.",
+      "Do not interpret delta_proxy_gate_pass as win rate gain, public score gain, or leaderboard movement.",
+      "Do not use terminal rewards (final_money) to sort or gate candidates; rewards are context only.",
+      "Do not claim the day6-to-day9 gap is 'explained' or 'closed' by this diagnostic; it only extracts a candidate option shape."
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "card_id": "CARD-EXPANSION-OPTION-EXTRACTION",
+  "class": "DIAGNOSTIC",
+  "status": "PLAN_READY",
+  "submission_capable": false,
+  "distance_to_upload": "two cards away at minimum; this diagnostic designs the option space, and the next card must prove Stage P non-inferiority before any upload consideration",
+  "base_main_commit": "4c73e097c5e79ce80d273297dcfefb45fe4271c2",
+  "problem_ids": [
+    "TAPE-01",
+    "SCHED-01",
+    "ECON-01",
+    "VALUE-01",
+    "EVAL-01"
+  ],
+  "hypothesis": {
+    "observation": "Top-live 2026-09-17 median reaches CREW_8 / LAND_3 / CROPS_40 at day 8-9, while V46 recent-5 median reaches them at day 8 / day 11 / day 11. V46 and top-live both reach LAND_2/HERD_10 at day 6. The CARD-EXPANSION-RECONNECT-CONTRACT foundation accepted a fail-closed reconnect interface with start_step=144 (day6), candidate_end_step=216 (day9), reconnect_check_step=216, and parent continuation locked to steps 216..719 unless explicitly overridden.",
+    "assumption": "The day6-to-day9 gap is not a monolithic tape schedule rewrite. There exists at least one concrete, reconnect-preserving option defined on the accepted boundary: a specific V46 day6 state (money, shed, positions, workers, land/crops/animals, seeds, market orders) mapped to a specific top-live-compatible day6-to-day9 action prefix (144..216) that, when executed from the matched V46 day6 state, (a) produces a day9 state that passes the already-accepted reconnect contract, and (b) the delta between top-live median day6-to-day9 net-economic-movement and V46 same-window movement has the same sign as the option projected delta.",
+    "falsifiable_prediction": "If the assumption holds, a bounded search over (i) the 5 audited V46 day6 start states, (ii) the 5 audited top-live day6-to-day9 action prefixes, run as 25 candidate prefix-replacements in a fail-closed reconnect checker (which re-validates money, inventory, positions, workers, land/crops/animals, seeds, and downstream market-order continuity at step 216), should produce at least 1 candidate that: passes reconnect_check_step=216 with zero missing fields, and whose projected day6-to-day9 delta (money + shed-value + carried-value at step 216, minus those at step 144) is at least +1000 coins above the same-V46-row original day6-to-day9 delta.",
+    "solution": "Build tool tools/expansion_option_extraction.py that reads the already-audited raw replays only, reuses the existing reconnect vector extractor from tools/expansion_reconnect_contract.py, enumerates 5 (V46 day6 starts) x 5 (top-live 144..216 action windows) candidate prefixes, evaluates each with the fail-closed reconnect checker at step 216, computes projected day6-to-day9 deltas on engine-consistent value proxies, and records which candidates (if any) satisfy both reconnect_accept AND delta_gate. The tool must not modify production, run closed-loop games, consume fresh random seeds, upload, or use terminal rewards to select candidates."
+  },
+  "controls": {
+    "frozen_parent_packages": {
+      "v46_parent": {
+        "artifact_id": "ART-AHMED-V46-ISOLATED",
+        "submission_id": 56289850,
+        "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+        "catalog": "replay_catalog/submissions/56289850.json",
+        "catalog_audit_required": true
+      },
+      "top_live_reference_panel": {
+        "manifest": "replay_catalog/references/top-live-refresh-2026-09-17T0600Z.json",
+        "phase_profile": "replay_catalog/references/top-live-phase-profile-2026-09-17T0600Z.json",
+        "raw_root": "replay/top-live-2026-09-17/episodes",
+        "note": "Top-live is a heterogeneous external panel used for option-shape calibration and reconnect-compatible prefix extraction only. It is not a closed-loop opponent, not a win-rate oracle, and cannot alone authorize a production candidate."
+      }
+    },
+    "already_audited_replay_catalogs_required": [
+      "REPLAY CATALOG OK: >=70 episodes for 56289850",
+      "REPLAY CATALOG OK: >=150 episodes for top-live-2026-09-17"
+    ],
+    "promotion_control": "None. This card is DIAGNOSTIC, submission_capable=false. The next production candidate (if any) must explicitly declare a promotion_control of at minimum ART-OSS-PIPE7-REPAIRED-ISOLATED submission 56280528 plus the then-current in-slot strongest, and must run entirely fresh seeds."
+  },
+  "unique_behavioral_change": "None. This is a read-only diagnostic tool over audited replays. Production code, package contents, main.py, actions.json, strategy parameters, and submissions are all unchanged.",
+  "data": {
+    "v46_start_selection": {
+      "manifest": "replay_catalog/references/v46-recent5-phase-selection-2026-09-17T0608Z.json",
+      "episode_ids": [
+        109930087,
+        109935614,
+        109935956,
+        109938194,
+        109938804
+      ],
+      "source_submission_id": 56289850,
+      "raw_root": "replay/submissions/56289850/episodes",
+      "use": "Day6 state vectors at step 144 form the 5 candidate start contexts. Original day6-to-day9 (step 144..216) windows form the CONTROL baseline for delta projection."
+    },
+    "top_live_prefix_extraction": {
+      "manifest": "replay_catalog/references/top-live-refresh-2026-09-17T0600Z.json",
+      "source_note": "captured_at 2026-09-17T05:59:40Z, kind top_live_refresh, sequences=5",
+      "use": "Step 144..216 (day6-to-day9) action windows from each of the 5 top-live rows. These are prefix-shapes only; they do not encode opponent identity or strategy lineage, and no top-live agent is executed as an opponent."
+    },
+    "split_rules": "All 5 + 5 rows are already-seen diagnostic data. This card may enumerate prefix candidates and score them against the reconnect-check + delta-proxy gate only. Terminal rewards are allowed for descriptive context (final_money) ONLY; they are not used for candidate selection or gate passing. Candidate selection uses only reconnect_check_accept AND day6_to_day9_projected_delta >= v46_control_delta + 1000 on a per-row basis.",
+    "forbidden_data": "No fresh random seeds, no validation self-play splits, no held-out seeds, no new closed-loop game runs. The 25 combinations are treated as diagnostic rows; double-counting or relabelling the same episode row as new data is forbidden."
+  },
+  "metrics_and_gates": {
+    "metrics": [
+      "catalog_audit_pass_v46",
+      "catalog_audit_pass_top_live",
+      "day6_state_extraction_success (5/5 V46 rows)",
+      "top_live_prefix_extraction_success (5/5 top-live rows)",
+      "candidate_count_total",
+      "candidate_count_reconnect_accept",
+      "candidate_count_delta_gate_pass",
+      "candidate_count_both_gates_pass",
+      "per_candidate: reconnect_missing_fields, reconnect_required_fields_present, projected_delta, v46_control_delta, delta_over_control"
+    ],
+    "input_audit_gate": "Both catalogs must pass the repository fail-closed replay audit (tools/replay_catalog.py audit) with zero missing / zero hash-mismatch before any candidate enumeration.",
+    "extraction_gate": "All 5 V46 day6 start vectors must produce reconnect_required_fields as defined in CARD-EXPANSION-RECONNECT-CONTRACT (money, shed, carried_inventory, seeds, positions, hands, quadrants, crops, animals, structures, market_orders at step 144). All 5 top-live 144..216 windows must produce non-empty action-window verb-count digests. If either extraction fails >0 rows, the card stops at extraction_gate failure, no further conclusions.",
+    "reconnect_gate_per_candidate": "Applying a top-live 144..216 action window to a V46 day6 start state must, at step 216, yield a state vector with zero missing_fields and reconnect_required_fields_present == true, AND parent_continuation_compatible == true. parent_continuation_compatible requires that all state at step 216 is self-consistent under frozen engine semantics: no negative shed, no negative seeds, no workers with unknown positions, no crop tile with plant day after step, no animal un-fed for >1 day, and the market-order prefix does not leave a half-processed sequence that contradicts V46 original step-216 market-order continuity expectations. The reconnect checker is fail-closed; any unresolved ambiguity marks the candidate as reconnect_reject.",
+    "delta_proxy_gate_per_candidate": "For a candidate that passes reconnect_gate, projected_delta = value_proxy(step 216 state) - value_proxy(step 144 start_state). value_proxy = money + base-price(shed) + base-price(carried_inventory) + base-price(seeds). base-price uses the engine 1.32.7 frozen BASE values from docs/COMPETITION_OVERVIEW.md table (WHEAT 25, CARROT 35, TOMATO 60, STRAWBERRY 120, MELON 250, EGG 50, MILK 160, WOOL 200, FERTILIZER 100). The same-V46-row v46_control_delta is computed from the V46 own day6 own day9 step 216 state. delta_over_control = projected_delta - v46_control_delta. Candidate must satisfy delta_over_control >= +1000 COINS on that specific V46 row. Base-price proxy intentionally excludes shared-market price dynamics, animal-care pending bonus, crop-fertilized windows, and future town unlocks; it is a LOWER BOUND proxy for day6-to-day9 economic movement, not a win-rate estimate. Therefore passing delta_proxy_gate does NOT by itself prove closed-loop value.",
+    "card_level_decision_rule": "DIAGNOSTIC ACCEPT if and only if (a) input_audit_gate AND extraction_gate both pass, AND (b) candidate_count_both_gates_pass >= 1. Otherwise DIAGNOSTIC REJECT.",
+    "interpretation_if_accept": "At least one concrete prefix-shape exists that satisfies reconnect contract AND has a positive day6-to-day9 lower-bound proxy delta against the same V46 start state. This is a SUFFICIENT condition to register a follow-up PRODUCTION_CANDIDATE card that freezes this exact prefix as the unique intervention, runs fresh seeds, and proves Stage-P non-inferiority then Stage-S strict gain against the current promotion control. ACCEPT does NOT prove this prefix has closed-loop win rate value; it only unlocks the next preregistration.",
+    "interpretation_if_reject": "Either catalogs are unusable, extraction fails, or no (V46_start X top_live_prefix) combination simultaneously satisfies reconnect + delta lower bound. The day6-to-day9 phase gap then remains a non-decomposable trajectory bundle, and a PRODUCTION_CANDIDATE that rewrites the entire 144..216 tape is NOT AUTHORIZED. Next portfolio synthesis must re-examine alternative phase gaps (endgame liquidation, town-shop unlock scheduling, sheep/wool carry timing, fertilizer one-shot delta) rather than forcing expansion-phase rewrite.",
+    "forbidden_conclusions": [
+      "Do not upload.",
+      "Do not modify production, main.py, actions.json, or strategy parameters.",
+      "Do not run closed-loop games, do not consume fresh seeds, do not touch promotion control splits.",
+      "Do not interpret delta_proxy_gate_pass as win rate gain, public score gain, or leaderboard movement.",
+      "Do not use terminal rewards (final_money) to sort or gate candidates; rewards are context only.",
+      "Do not claim the day6-to-day9 gap is explained or closed by this diagnostic; it only extracts a candidate option shape."
+    ]
+  },
+  "budgets": {
+    "episodes": "0 new runs. Enumeration is 5 x 5 = 25 diagnostic combinations. All reads come from already-audited raw replay manifests.",
+    "wall_clock": "<= 30 minutes. If the checker takes longer it indicates implementation overreach; reduce to the 25 offline-enumerated candidates without replay simulation.",
+    "memory": "<= 4 GiB",
+    "compute": "1 process only. No parallelism.",
+    "online": "none"
+  },
+  "stop_conditions": [
+    "Replay catalog audit failure for either submission set",
+    "Missing raw episode for any of the 5 V46 or 5 top-live selected IDs",
+    "Day6 state extraction returns missing_fields on any V46 row",
+    "Prefix extraction returns empty digest on any top-live row",
+    "Reconnect checker implementation deviates from CARD-EXPANSION-RECONNECT-CONTRACT field contract",
+    "delta_proxy computation uses any price source other than the frozen 1.32.7 COMPETITION_OVERVIEW base prices"
+  ],
+  "deliverables": [
+    "tools/expansion_option_extraction.py",
+    "src/agent/experiments/results/expansion_option_extraction/summary.json",
+    "src/agent/experiments/results/expansion_option_extraction/decision.json",
+    "docs/RESEARCH.md: add current card state with prereg link and decision result"
+  ],
+  "note_about_legacy_cards_and_data_reuse": "CARD-V46-MODULE-ATTRIBUTION, CARD-V46-PUBLIC-LOSS-ATTRIBUTION, CARD-V46-TAIL-LOSS-ATTRIBUTION, CARD-V46-LOSS-REFRESH, CARD-V46-DEEP-TAIL-REFRESH all produced DECIDED_CONFIRM_PREVIOUS_REJECT on no local repeatable mechanism family grounds. This card does not overturn those conclusions; it only moves upward in granularity, from V46-versus-opponent endgame deltas to the day6-to-day9 phase transition prefix shape. It is therefore a DIFFERENT diagnostic question and an eligible new card even though it reuses the same V46 catalog for start-state extraction."
+}
