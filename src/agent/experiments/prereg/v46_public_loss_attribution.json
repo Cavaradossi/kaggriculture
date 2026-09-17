@@ -1,0 +1,71 @@
+{
+  "card_id": "CARD-V46-PUBLIC-LOSS-ATTRIBUTION",
+  "class": "DIAGNOSTIC",
+  "status": "PLAN_READY",
+  "submission_capable": false,
+  "distance_to_upload": "none; this card may only nominate one future PRODUCTION_CANDIDATE and cannot authorize upload",
+  "problem_ids": ["MARKET-01", "SCHED-01", "VALUE-01", "EVAL-01"],
+  "hypothesis": {
+    "observation": "The audited V46 public replay window contains 37 public games with 31W/1D/5L and all five losses are small margins (-166, -57, -112, -710, -83). The early 1675.5 publicScore was not convergence evidence; the actionable bottleneck is now near-mirror small-margin losses rather than broad V46 failure.",
+    "assumption": "At least one small-loss episode contains an observable, repeated, mechanism-local difference between OnlyFarms and the opponent that can be expressed as a future self-developed production-candidate variable without copying an external whole package.",
+    "falsifiable_prediction": "A replay-derived attribution over the five losing public episodes will identify either (a) a repeated local family such as terminal market ordering, late fourth-land timing, sale count/price realization, or worker/animal maintenance divergence in at least two losses with aligned signs and plausible cash scale >=100, or (b) no repeated single-variable family, in which case no production card should be opened from these losses.",
+    "solution": "Parse the audited V46 raw replays for the five public losses, compare our seat against the winning opponent by day/step, operation counts, land timeline, product sell quantities, final shed/inventory, final market orders, and late-window money deltas. Summarize candidate mechanism families with evidence and explicitly reject non-local or one-off differences."
+  },
+  "controls": {
+    "submission": {
+      "artifact_id": "ART-AHMED-V46-ISOLATED",
+      "submission_id": 56289850,
+      "catalog": "replay_catalog/submissions/56289850.json",
+      "catalog_audit": "REPLAY CATALOG OK: 38 episodes",
+      "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+      "package_sha256": "51ebf80cdc8038d06ab92f8a219e4b419722fd43cab70b3bf5909a58b66f2d17"
+    },
+    "promotion_control_context": {
+      "latest_two_observation": "replay_catalog/references/submissions-2026-09-17T0229Z.json",
+      "note": "This diagnostic does not set a promotion control. Any later PRODUCTION_CANDIDATE must re-query current latest-two and pass a preregistered direct H2H against the then-current promotion control."
+    }
+  },
+  "unique_behavioral_change": "None. This card is read-only replay attribution; it does not change root main.py, any package payload, production behavior, or upload state.",
+  "data": {
+    "source_catalog": "replay_catalog/submissions/56289850.json",
+    "raw_root": "replay/submissions/56289850/episodes",
+    "included_episodes": [109879815, 109881854, 109885085, 109886164, 109887244],
+    "excluded_data": "No local H2H seeds, validation self-play, or non-loss public wins are used for mechanism selection. Wins may be summarized only as sanity context after the loss attribution is complete.",
+    "split_rules": "This card consumes no fresh random seeds and cannot make win-rate claims. It uses already-audited public raw only for diagnostic hypothesis generation."
+  },
+  "metrics": [
+    "per-loss margin and opponent identity",
+    "land unlock timeline difference",
+    "operation-count deltas",
+    "per-product sold quantity and estimated cash deltas",
+    "final shed/inventory leftover deltas",
+    "late-window market order and money-delta traces",
+    "candidate family recurrence count and estimated cash scale"
+  ],
+  "gates": {
+    "input_audit": "The source catalog must audit cleanly against raw_root before analysis. If audit fails, stop without interpretation.",
+    "attribution_quality": "A mechanism family is eligible for a future production card only if it appears in at least two of the five losses, has the same directional sign, is local enough to implement without replacing the parent package, and has a plausible cash scale at least as large as the observed losing margins in those episodes.",
+    "decision": "If exactly one eligible family dominates, leave one future PRODUCTION_CANDIDATE draft/next-question entry. If multiple families tie or no family passes, STOP_AND_REPORT with no PLAN_READY.",
+    "forbidden": "Do not tune on wins, do not claim public convergence, do not upload, do not modify production, do not use replay correlation as counterfactual value, and do not copy V46/Pipe7 wholesale."
+  },
+  "budgets": {
+    "episodes": "5 public losses",
+    "wall_clock": "<=20 minutes",
+    "memory": "<=4 GiB",
+    "online": "no Kaggle writes, no network required after raw is present, no model fitting"
+  },
+  "stop_conditions": [
+    "catalog audit failure",
+    "missing raw episode",
+    "unable to identify our seat or opponent seat",
+    "parser cannot extract actions/rewards for any included loss",
+    "no repeated local family"
+  ],
+  "deliverables": [
+    "tools/v46_public_loss_attribution.py",
+    "src/agent/experiments/results/v46_public_loss_attribution/summary.json",
+    "src/agent/experiments/results/v46_public_loss_attribution/decision.json",
+    "docs/RESEARCH.md",
+    "docs/EXPERIMENT_HISTORY.md"
+  ]
+}

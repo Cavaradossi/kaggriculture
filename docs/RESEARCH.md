@@ -1,5 +1,24 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，V46 public loss attribution）
+
+`CARD-V46-PUBLIC-LOSS-ATTRIBUTION` 为 `PLAN_READY`，class 为 `DIAGNOSTIC`、
+`submission_capable=false`。正式 portfolio synthesis：最大瓶颈已从“V46 是否低分失败”
+转为“V46/Pipe7 级别近镜像小分差能否被自研单变量拿回”。可复用资产是审计通过的
+`replay_catalog/submissions/56289850.json`、V46 五场公开小负局 raw、V46/Pipe7 包身份、
+此前 race/tape 负结果和 Problem Map 的 `MARKET-01` / `SCHED-01` / `VALUE-01` / `EVAL-01`。
+备选方向中，继续 race trigger 已在两个 production-candidate instrumentation 面板零触发；
+tape F1-F4 census 没有可部署分叉；直接上传或复制 V46 不属于自研成果。因此优先做这张有界
+public-loss attribution：只问五场小分差败局里是否存在重复、局部、可实现为未来自研
+PRODUCTION_CANDIDATE 的机制家族。
+
+本卡不改 production、不上传、不读取新的随机 seed。输入固定为 V46 `56289850` 当前已审计
+public loss episodes `109879815/109881854/109885085/109886164/109887244`。可证伪预测是：
+若至少两场败局共享同方向的局部差异，且估计现金尺度能覆盖对应小负 margin，则登记一个未来
+PRODUCTION_CANDIDATE 问题；若只得到 one-off replay 相关或非局部整包差异，则
+`STOP_AND_REPORT` 且不留 `PLAN_READY`。完整合同见
+`src/agent/experiments/prereg/v46_public_loss_attribution.json`。
+
 ## 当前研究卡状态（2026-09-17，Tape fork trigger census）
 
 `CARD-TAPE-FORK-TRIGGER-CENSUS` 已决定为 `DECIDED_ACCEPT_DIAGNOSTIC_NO_STAGE1_ENTRY`，class 为 `DIAGNOSTIC`、
