@@ -1,0 +1,50 @@
+{
+  "card_id": "CARD-V46-DEEP-TAIL-REFRESH",
+  "decided_at": "2026-09-17T05:52:00+00:00",
+  "status": "DECIDED_CONFIRM_PREVIOUS_REJECT_COARSE_ONLY",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "none; diagnostic replay attribution only",
+  "evidence": {
+    "prereg": "src/agent/experiments/prereg/v46_deep_tail_refresh.json",
+    "snapshot": "replay_catalog/references/v46-pipe7-episode-snapshot-2026-09-17T0535Z.json",
+    "catalog": "replay_catalog/submissions/56289850.json",
+    "catalog_audit": "REPLAY CATALOG OK: 86 episodes",
+    "summary": "src/agent/experiments/results/v46_deep_tail_refresh/summary.json"
+  },
+  "fresh_loss_episodes": [
+    {"episode_id": 109928242, "margin": -482.0, "opponent": "Hai Dang"},
+    {"episode_id": 109930087, "margin": -939.0, "opponent": "chocolat"},
+    {"episode_id": 109935956, "margin": -1880.0, "opponent": "Kirderf"}
+  ],
+  "result": {
+    "families_fresh_only": 13,
+    "fresh_gate_passed_families": [
+      "all_game_buy_cash_visible WHEAT ours_more",
+      "all_game_sell_cash_visible WOOL ours_more",
+      "all_game_sell_cash_visible STRAWBERRY ours_more",
+      "all_game_sell_cash_visible WHEAT ours_more"
+    ],
+    "why_not_candidate": [
+      "The passing families are all-game visible-price/request aggregates, not a local continuation-preserving intervention.",
+      "The main repeated signs are ours_more buy/sell cash while the same episodes are losses, so the signal is not an immediate missed-sale or under-sale repair.",
+      "All three fresh losses have no pre-final shed or inventory leftover delta.",
+      "Two losses have exactly equal final market order lists; the third has the same final order multiset in a different order.",
+      "The largest loss, 109935956=-1880, was already behind by -1732 at step 288, pointing to nonlocal trajectory divergence rather than a late local market patch."
+    ],
+    "decision": "The deeper tail window is valid fresh evidence, but it confirms the prior no-local-family result instead of opening a production-candidate entry."
+  },
+  "non_decision_extra_loss_episodes": [
+    {"episode_id": 109935614, "margin": -1023.0},
+    {"episode_id": 109938804, "margin": -240.0}
+  ],
+  "next": {
+    "portfolio_state": "STOP_AND_REPORT_NO_PLAN_READY",
+    "notes": "The non-decision extra losses were downloaded during catalog sync after preregistration. They are not used for this decision. They may trigger a future card only if a later snapshot shows a qualitatively new repeated state family, but their margins do not currently exceed the preregistered -1880 deep-tail loss."
+  },
+  "forbidden_conclusions": [
+    "Do not infer V46 convergence or final strength from publicScore movement.",
+    "Do not use this replay attribution as counterfactual value.",
+    "Do not upload or modify production from this diagnostic."
+  ]
+}

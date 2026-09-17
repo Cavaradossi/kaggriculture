@@ -1,5 +1,32 @@
 # Kaggriculture Experiment History
 
+## 2026-09-17 - V46 deep tail refresh confirms coarse-only reject
+
+- **Card / branch**: `CARD-V46-DEEP-TAIL-REFRESH` /
+  `exp/win/v46-deep-tail-refresh`; `DIAGNOSTIC`, not submission capable.
+- **Question**: after the 2026-09-17T05:35:17.513231+00:00 episode snapshot
+  added V46 public losses `109928242=-482`, `109930087=-939`, and
+  `109935956=-1880`, do those fresh deeper losses overturn the prior
+  no-local-family attribution decision?
+- **Protocol**: preregistered the three fresh losses before raw replay analysis.
+  The current V46 API window was synced and audited as
+  `REPLAY CATALOG OK: 86 episodes`; previously analyzed losses were allowed only
+  as context and guardrails. Two later losses downloaded during sync
+  (`109935614=-1023`, `109938804=-240`) were recorded as non-decision extras.
+- **Result**: fresh-only attribution produced 13 recurring coarse families and
+  4 visible-price/request gate hits: WHEAT buy cash `ours_more`, WOOL sell cash
+  `ours_more`, STRAWBERRY sell cash `ours_more`, and WHEAT sell cash
+  `ours_more`. All are all-game aggregates, mostly "we bought/sold more but
+  still lost"; all three fresh losses have no pre-final shed/inventory leftover
+  delta. Two final market order lists are identical and the third has the same
+  final order multiset in a different order. The deepest loss was already down
+  `-1732` by step 288.
+- **Decision**: `DECIDED_CONFIRM_PREVIOUS_REJECT_COARSE_ONLY`. The deeper tail
+  replay window is valid fresh evidence but does not nominate a local,
+  continuation-preserving production-candidate mechanism. No production,
+  package, upload, or latest-two change.
+- **Evidence**: `src/agent/experiments/results/v46_deep_tail_refresh/`.
+
 ## 2026-09-17 - Pipe7 opening microstructure rejected at instrumentation
 
 - **Card / branch**: `CARD-PIPE7-OPENING-MICROSTRUCTURE` /

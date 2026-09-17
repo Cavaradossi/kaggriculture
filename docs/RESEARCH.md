@@ -1,5 +1,39 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，V46 deep tail refresh）
+
+`CARD-V46-DEEP-TAIL-REFRESH` 已决定为
+`DECIDED_CONFIRM_PREVIOUS_REJECT_COARSE_ONLY`，class 为 `DIAGNOSTIC`、
+`submission_capable=false`。触发证据是 episode listing 快照
+`replay_catalog/references/v46-pipe7-episode-snapshot-2026-09-17T0535Z.json`
+（captured_at **2026-09-17T05:35:17.513231+00:00**）相对 05:03 快照新增三场
+V46 public loss：`109928242=-482`、`109930087=-939`、`109935956=-1880`。
+其中 `-1880` 比此前已分析的 `109915729=-1208` 更深，足以打开一次预注册复核；
+这仍只是 replay-window 证据，不是 publicScore 收敛、V46 强弱或路线成败结论。
+
+本卡唯一问题：这三场 fresh loss 是否共享同方向、局部、现金尺度足够且可接回 V46
+父包 continuation 的机制家族，从而推翻旧的无局部重复家族结论。完整合同见
+`src/agent/experiments/prereg/v46_deep_tail_refresh.json`。同步当前 API 窗口后，
+`replay_catalog/submissions/56289850.json` audit 通过：`REPLAY CATALOG OK: 86 episodes`。
+分析工具见 `tools/v46_deep_tail_refresh.py`，summary/decision 分别见
+`src/agent/experiments/results/v46_deep_tail_refresh/summary.json` 与
+`src/agent/experiments/results/v46_deep_tail_refresh/decision.json`。
+
+结果：fresh-only 有 13 个重复粗信号，其中 4 个可见价格/request 粗门命中：
+WHEAT buy cash `ours_more`、WOOL sell cash `ours_more`、STRAWBERRY sell cash
+`ours_more`、WHEAT sell cash `ours_more`。但它们都是整局聚合相关，不是局部
+continuation-preserving intervention；主要方向是“我方买/卖得更多但仍输”，三场均无
+pre-final shed/inventory leftover delta，两个 final market order list 完全相同，第三个
+只是同一批 final orders 顺序不同。最大败局 `109935956=-1880` 在 step 288 已经落后
+`-1732`，更像非局部轨迹分歧而不是终局市场小补丁。结论：深尾部窗口确认旧的
+no-local-family reject，不登记生产候选、不改 production、不上传。
+
+同步过程中 API 又出现两个额外 loss：`109935614=-1023`、`109938804=-240`；它们在
+预注册之后才进入当前 catalog，已在 decision 中标为 `non_decision_extra_loss_episodes`，
+不得用于追认本卡阈值。由于它们没有超过本卡的 `-1880` 深尾部，也未形成已知同状态族重复，
+当前仍为 `STOP_AND_REPORT_NO_PLAN_READY`。继续等待更多公开局或新的定性失败；
+不得因 V46 publicScore 波动提前宣称收敛、最终强弱或自研成果。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 opening microstructure）
 
 `CARD-PIPE7-OPENING-MICROSTRUCTURE` 已决定为

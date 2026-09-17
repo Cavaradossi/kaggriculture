@@ -1,0 +1,111 @@
+{
+  "card_id": "CARD-V46-DEEP-TAIL-REFRESH",
+  "class": "DIAGNOSTIC",
+  "status": "DECIDED_CONFIRM_PREVIOUS_REJECT_COARSE_ONLY",
+  "submission_capable": false,
+  "distance_to_upload": "none; diagnostic replay attribution only",
+  "problem_ids": ["MARKET-01", "SCHED-01", "VALUE-01", "EVAL-01"],
+  "hypothesis": {
+    "observation": "The episode listing snapshot captured at 2026-09-17T05:35:17.513231+00:00 added three V46 public losses after the prior 05:03 snapshot: 109928242=-482, 109930087=-939, and 109935956=-1880. The -1880 loss is deeper than the previously analyzed V46 tail loss 109915729=-1208. This is a new replay-window observation only; it is not a publicScore convergence or package-strength conclusion.",
+    "assumption": "A deeper tail loss may expose a repeated local failure family that was not visible in the earlier V46 loss refreshes, but the default expectation remains that replay correlations do not prove counterfactual value.",
+    "falsifiable_prediction": "If these new losses reveal a deployable family, at least two of the three fresh losses must share a same-direction local mechanism signature with plausible cash scale for the affected margins, and the candidate repair must be expressible as a future self-developed variable that preserves parent continuation. If the losses show only one-off replay correlations, mixed signs, equal final market orders, or nonlocal whole-package differences, the previous no-local-family conclusion remains in force.",
+    "solution": "Sync and audit the V46 submission catalog for the current API window, then run a bounded attribution focused on only the three fresh losses. Previously analyzed losses may be summarized as context and guardrails, but cannot tune thresholds or change the decision."
+  },
+  "controls": {
+    "submission": {
+      "artifact_id": "ART-AHMED-V46-ISOLATED",
+      "submission_id": 56289850,
+      "catalog": "replay_catalog/submissions/56289850.json",
+      "raw_root": "replay/submissions/56289850/episodes",
+      "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6"
+    },
+    "input_snapshot": {
+      "path": "replay_catalog/references/v46-pipe7-episode-snapshot-2026-09-17T0535Z.json",
+      "captured_at": "2026-09-17T05:35:17.513231+00:00",
+      "previous_snapshot": "replay_catalog/references/v46-pipe7-episode-snapshot-2026-09-17T0503Z.json"
+    },
+    "previous_cards": [
+      {
+        "card_id": "CARD-V46-PUBLIC-LOSS-ATTRIBUTION",
+        "status": "DECIDED_REJECT_NO_LOCAL_REPEATED_FAMILY",
+        "decision": "src/agent/experiments/results/v46_public_loss_attribution/decision.json"
+      },
+      {
+        "card_id": "CARD-V46-LOSS-REFRESH-ATTRIBUTION",
+        "status": "DECIDED_CONFIRM_PREVIOUS_REJECT",
+        "decision": "src/agent/experiments/results/v46_loss_refresh_attribution/decision.json"
+      },
+      {
+        "card_id": "CARD-V46-TAIL-LOSS-ATTRIBUTION",
+        "status": "DECIDED_CONFIRM_PREVIOUS_REJECT",
+        "decision": "src/agent/experiments/results/v46_tail_loss_attribution/decision.json"
+      }
+    ]
+  },
+  "unique_behavioral_change": "None. This is read-only replay attribution; production code, package contents, and submissions are unchanged.",
+  "data": {
+    "source_catalog": "replay_catalog/submissions/56289850.json",
+    "raw_root": "replay/submissions/56289850/episodes",
+    "previously_seen_loss_episodes": [
+      109879815,
+      109881854,
+      109885085,
+      109886164,
+      109887244,
+      109888341,
+      109889419,
+      109890106,
+      109899127,
+      109906664,
+      109907740,
+      109915262,
+      109915729,
+      109918367,
+      109920675
+    ],
+    "fresh_loss_episodes": [109928242, 109930087, 109935956],
+    "split_rules": "Only the three fresh loss episodes can change the decision. Previously seen losses can provide context, contrast, and guardrails, but they cannot be relabeled as new evidence or used to tune thresholds."
+  },
+  "metrics": [
+    "fresh-loss margin table",
+    "fresh-loss-only recurring product/action families",
+    "prior-loss contrast table",
+    "final market order equality",
+    "pre-final shed/inventory leftover deltas",
+    "visible-price sell/buy cash deltas",
+    "locality and continuation feasibility notes",
+    "decision whether the previous reject is overturned or remains in force"
+  ],
+  "gates": {
+    "input_audit": "The source catalog must audit cleanly against raw_root before any attribution analysis.",
+    "fresh_entry": "A family can overturn the previous reject only if it appears in at least two of the three fresh losses, has the same directional sign, has plausible cash scale at least comparable to the affected margins, and is local enough to implement as a self-developed variable while preserving parent continuation.",
+    "decision": "If no family passes fresh_entry, record CONFIRM_PREVIOUS_REJECT and STOP_AND_REPORT_NO_PLAN_READY. If exactly one family passes, record only a future PRODUCTION_CANDIDATE question; this card itself cannot authorize upload or production changes.",
+    "forbidden": "Do not tune thresholds on previously seen losses, do not use publicScore as a convergence or strength conclusion, do not upload, do not modify production, and do not treat replay correlation as counterfactual value."
+  },
+  "budgets": {
+    "episodes": "18 public losses total may be summarized, but only 3 fresh loss episodes can change the decision",
+    "wall_clock": "<=30 minutes",
+    "memory": "<=4 GiB",
+    "online": "read-only Kaggle replay download only; no Kaggle writes, no model fitting"
+  },
+  "stop_conditions": [
+    "catalog audit failure",
+    "missing raw episode",
+    "fresh loss episode set mismatch",
+    "parser cannot extract actions/rewards"
+  ],
+  "deliverables": [
+    "tools/v46_deep_tail_refresh.py",
+    "src/agent/experiments/results/v46_deep_tail_refresh/summary.json",
+    "src/agent/experiments/results/v46_deep_tail_refresh/decision.json",
+    "docs/RESEARCH.md",
+    "docs/EXPERIMENT_HISTORY.md"
+  ],
+  "decision": {
+    "decided_at": "2026-09-17T05:52:00+00:00",
+    "status": "DECIDED_CONFIRM_PREVIOUS_REJECT_COARSE_ONLY",
+    "evidence": "src/agent/experiments/results/v46_deep_tail_refresh/decision.json",
+    "summary": "The three preregistered fresh losses produced four coarse visible-price/request families, but all were all-game aggregates, mostly ours_more buy/sell cash while losing, with no pre-final shed/inventory leftover delta and no local continuation-preserving patch. The deeper -1880 tail loss therefore confirms the prior no-local-family conclusion instead of opening a production candidate.",
+    "next": "STOP_AND_REPORT_NO_PLAN_READY"
+  }
+}
