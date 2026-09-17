@@ -66,6 +66,15 @@ public replay，catalog audit 通过：`REPLAY CATALOG OK: 160 episodes`。阶�
 “day6→day9 expansion reconnect checker / option extraction”诊断设计；尚无合格
 `PLAN_READY`，更无上传权限。
 
+源码静态复核见
+`src/agent/experiments/results/top_live_v46_reconnect_synthesis_20260917/source_static_probe.json`：
+V46/Pipe7 isolated package 都以 `_ROUTES` 磁带为扩张行为主体，`_router` 只在
+day6/day27 边界选择 route；显式 wrapper 覆盖 budget、opening、race、sale advance、
+terminal、grain/feed/planting 和局部 route repair，但没有命名的
+`CREW_8`/`LAND_3`/`CROPS_40` 或 day6→day9 expansion policy hook。因此不能把当前差异
+简化成改一个阈值或常量；若继续，必须先做 reconnect checker/option extraction 的基础诊断，
+而不是直接实现生产候选。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 opening microstructure）
 
 `CARD-PIPE7-OPENING-MICROSTRUCTURE` 已决定为

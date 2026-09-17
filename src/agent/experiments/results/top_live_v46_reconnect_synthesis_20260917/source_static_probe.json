@@ -1,0 +1,109 @@
+{
+  "kind": "derived_static_diagnostic",
+  "created_at": "2026-09-17T06:20:00+00:00",
+  "question": "Does V46/Pipe7 source expose a single named day6-to-day9 expansion hook for CREW_8/LAND_3/CROPS_40 reconnect work?",
+  "sources": {
+    "v46": {
+      "path": ".research\\tmp\\expansion_src\\v46\\main.py",
+      "sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+      "lines": 3628,
+      "matching_functions": [
+        {
+          "name": "_router",
+          "line": 952
+        }
+      ],
+      "matching_assignments": [
+        {
+          "names": [
+            "LAND_PRICES"
+          ],
+          "line": 257,
+          "value_type": "Tuple"
+        },
+        {
+          "names": [
+            "_ROUTES"
+          ],
+          "line": 945,
+          "value_type": "DictComp"
+        },
+        {
+          "names": [
+            "_R108_SHOP_ROUTES"
+          ],
+          "line": 946,
+          "value_type": "DictComp"
+        },
+        {
+          "names": [
+            "CROP_MIN_PRICE"
+          ],
+          "line": 1222,
+          "value_type": "Constant"
+        },
+        {
+          "names": [
+            "_R51_INPUT_CROPS"
+          ],
+          "line": 2128,
+          "value_type": "Dict"
+        }
+      ]
+    },
+    "pipe7": {
+      "path": ".research\\tmp\\expansion_src\\pipe7\\main.py",
+      "sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+      "lines": 6927,
+      "matching_functions": [
+        {
+          "name": "_router",
+          "line": 1902
+        }
+      ],
+      "matching_assignments": [
+        {
+          "names": [
+            "LAND_PRICES"
+          ],
+          "line": 513,
+          "value_type": "Tuple"
+        },
+        {
+          "names": [
+            "_ROUTES"
+          ],
+          "line": 1888,
+          "value_type": "DictComp"
+        },
+        {
+          "names": [
+            "_R108_SHOP_ROUTES"
+          ],
+          "line": 1890,
+          "value_type": "DictComp"
+        },
+        {
+          "names": [
+            "CROP_MIN_PRICE"
+          ],
+          "line": 2442,
+          "value_type": "Constant"
+        },
+        {
+          "names": [
+            "_R51_INPUT_CROPS"
+          ],
+          "line": 4254,
+          "value_type": "Dict"
+        }
+      ]
+    }
+  },
+  "findings": [
+    "Both isolated packages expose _ROUTES as the route/tape source and use _router only for route selection at day6/day27 boundaries; no explicit CREW_8, LAND_3, CROPS_40, or day6-to-day9 expansion policy function is present.",
+    "Named wrappers around the tape cover budget guards, opening wheat microstructure, race, sale advance, terminal liquidation, grain/feed/planting fixes, and local route repair, but not an isolated expansion schedule knob.",
+    "Therefore the current top-live/V46 gap still appears to be a coupled tape/continuation trajectory. A future card must first build a reconnect checker or option extraction diagnostic rather than directly changing one constant."
+  ],
+  "decision": "STOP_AND_REPORT_NO_PLAN_READY"
+}
