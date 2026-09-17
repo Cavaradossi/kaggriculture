@@ -1,5 +1,21 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，V46 tail loss attribution）
+
+`CARD-V46-TAIL-LOSS-ATTRIBUTION` 预注册为 `PLAN_READY`，class 为 `DIAGNOSTIC`、
+`submission_capable=false`。Portfolio 判断：V46 public 窗口新增两个定性更强的尾部败局
+（`109915262=-178`、`109915729=-1208`），其中 `-1208` 已超过此前最差 `-710`；
+这是真正新证据，足以打开一次有界复核，但仍不能用 publicScore 当收敛或强弱证明。可复用资产是
+审计通过的 `replay_catalog/submissions/56289850.json`、旧两张 V46 loss attribution 负结论、
+raw replay、现有 replay action 归因工具，以及 Problem Map 的 `MARKET-01` / `SCHED-01` /
+`VALUE-01` / `EVAL-01` 合同。
+
+本卡不改 production、不上传、不消耗新 seed。唯一问题：新增两个尾部败局是否共享同方向、局部、
+现金尺度足够且可接回父包 continuation 的机制家族，并因此推翻旧的
+`DECIDED_REJECT_NO_LOCAL_REPEATED_FAMILY` / `DECIDED_CONFIRM_PREVIOUS_REJECT`。若没有，记录
+`CONFIRM_PREVIOUS_REJECT`，`STOP_AND_REPORT`，不登记新的 `PLAN_READY`。完整合同见
+`src/agent/experiments/prereg/v46_tail_loss_attribution.json`；未完成本预注册前不得运行归因分析。
+
 ## 当前研究卡状态（2026-09-17，V46 loss refresh attribution）
 
 `CARD-V46-LOSS-REFRESH-ATTRIBUTION` 已决定为

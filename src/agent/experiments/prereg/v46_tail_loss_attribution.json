@@ -1,0 +1,90 @@
+{
+  "card_id": "CARD-V46-TAIL-LOSS-ATTRIBUTION",
+  "class": "DIAGNOSTIC",
+  "status": "PLAN_READY",
+  "submission_capable": false,
+  "distance_to_upload": "none; diagnostic attribution only",
+  "problem_ids": ["MARKET-01", "SCHED-01", "VALUE-01", "EVAL-01"],
+  "hypothesis": {
+    "observation": "After CARD-V46-LOSS-REFRESH-ATTRIBUTION confirmed the previous no-local-family reject, the audited V46 public window grew to 70 public games and added two qualitatively important tail losses: 109915262=-178 and 109915729=-1208. The -1208 loss is worse than the previous worst observed V46 public loss of -710.",
+    "assumption": "The new tail losses may reveal a repeated local failure family that was not visible in the earlier small-loss refresh, but publicScore movement alone is not convergence or failure evidence.",
+    "falsifiable_prediction": "If the new tail losses reveal a deployable family, at least one local mechanism signature must recur across the two new tail losses with the same direction, must plausibly cover the affected margin scale, and must not depend on whole-package replacement or post-hoc threshold changes. If the new losses show only one-off replay correlations or the same nonlocal final-market symmetry as previous losses, the portfolio remains STOP_AND_REPORT_NO_PLAN_READY.",
+    "solution": "Run a bounded refresh attribution focused on the two new tail losses, with prior eleven losses used only as labeled context. Report tail-loss-only signatures separately from prior-loss signatures and require the tail-loss-only gate before nominating any future production-candidate question."
+  },
+  "controls": {
+    "submission": {
+      "artifact_id": "ART-AHMED-V46-ISOLATED",
+      "submission_id": 56289850,
+      "catalog": "replay_catalog/submissions/56289850.json",
+      "catalog_audit": "REPLAY CATALOG OK: 71 episodes",
+      "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6"
+    },
+    "previous_cards": [
+      {
+        "card_id": "CARD-V46-PUBLIC-LOSS-ATTRIBUTION",
+        "status": "DECIDED_REJECT_NO_LOCAL_REPEATED_FAMILY",
+        "decision": "src/agent/experiments/results/v46_public_loss_attribution/decision.json"
+      },
+      {
+        "card_id": "CARD-V46-LOSS-REFRESH-ATTRIBUTION",
+        "status": "DECIDED_CONFIRM_PREVIOUS_REJECT",
+        "decision": "src/agent/experiments/results/v46_loss_refresh_attribution/decision.json"
+      }
+    ]
+  },
+  "unique_behavioral_change": "None. This is read-only replay attribution; production code, package contents, and submissions are unchanged.",
+  "data": {
+    "source_catalog": "replay_catalog/submissions/56289850.json",
+    "raw_root": "replay/submissions/56289850/episodes",
+    "previously_seen_loss_episodes": [
+      109879815,
+      109881854,
+      109885085,
+      109886164,
+      109887244,
+      109888341,
+      109889419,
+      109890106,
+      109899127,
+      109906664,
+      109907740
+    ],
+    "new_tail_loss_episodes": [109915262, 109915729],
+    "split_rules": "Only the two new tail losses can change the decision. Previously seen losses can be used for context, contrast, and guardrails, but cannot be relabeled as fresh evidence or used to tune thresholds."
+  },
+  "metrics": [
+    "tail-loss margin table",
+    "tail-loss-only recurring product/action families",
+    "prior-loss contrast table",
+    "final market order equality",
+    "pre-final shed/inventory leftover deltas",
+    "visible-price sell/buy cash deltas",
+    "locality and continuation feasibility notes",
+    "decision whether the previous reject is overturned or remains in force"
+  ],
+  "gates": {
+    "input_audit": "The source catalog must audit cleanly against raw_root before any attribution analysis.",
+    "tail_entry": "A family can overturn the previous reject only if it appears in both new tail losses, has the same directional sign, has plausible cash scale at least comparable to the margins, and is local enough to implement as a self-developed variable while preserving parent continuation.",
+    "decision": "If no family passes tail_entry, record CONFIRM_PREVIOUS_REJECT and STOP_AND_REPORT_NO_PLAN_READY. If exactly one family passes, record only a future PRODUCTION_CANDIDATE question; this card itself cannot authorize upload or production changes.",
+    "forbidden": "Do not tune thresholds on previously seen losses, do not use publicScore as a convergence or strength conclusion, do not upload, do not modify production, and do not treat replay correlation as counterfactual value."
+  },
+  "budgets": {
+    "episodes": "13 public losses total may be summarized, but only 2 new tail-loss episodes can change the decision",
+    "wall_clock": "<=30 minutes",
+    "memory": "<=4 GiB",
+    "online": "no Kaggle writes, no model fitting"
+  },
+  "stop_conditions": [
+    "catalog audit failure",
+    "missing raw episode",
+    "loss episode set mismatch",
+    "parser cannot extract actions/rewards"
+  ],
+  "deliverables": [
+    "tools/v46_tail_loss_attribution.py",
+    "src/agent/experiments/results/v46_tail_loss_attribution/summary.json",
+    "src/agent/experiments/results/v46_tail_loss_attribution/decision.json",
+    "docs/RESEARCH.md",
+    "docs/EXPERIMENT_HISTORY.md"
+  ]
+}
