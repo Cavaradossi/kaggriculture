@@ -1,5 +1,28 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-17，Pipe7 commitment finance scan）
+
+`CARD-PIPE7-COMMITMENT-FINANCE-SCAN` 当前为 `PLAN_READY`，class 为
+`PRODUCTION_CANDIDATE`、`submission_capable=true`。本卡是上一轮 `STOP_AND_REPORT`
+后的正式 portfolio synthesis：最近 Pipe7 系列已把 R95 carry、market-only round-trip、
+product-scoped sale race、terminal assignment、critical-bundle swap 与 step-1 netting
+逐一收口；失败点集中在行为不可达、证书不成立、Stage S Wilson 不足或触发/分类支持不足。
+因此下一问题不沿 R95、terminal 或 step-1 惯性继续，也不补样本追认旧卡。
+
+本卡选择 Pipe7 repaired artifact `ART-OSS-PIPE7-REPAIRED-ISOLATED` / submission
+`56280528` 为冻结父包、机制对照和强制 promotion control。唯一变化是：当 Pipe7 自身
+冻结 continuation 能证明一个当前 parent commitment 因现金短缺不可执行、但可由未来 24
+turns 内 already-planned parent SELL 前缀融资时，候选只提前最小融资 SELL 并执行 exact
+commitment；未知状态、非触发状态或任一 invariant 失败均返回 byte-equivalent Pipe7。
+本卡不改 R95/R97、opening、terminal planner、route、单位命令或 horizon grid。
+
+预注册 seed 为全新 `6064–6107`：instrumentation `6064–6067` 只读触发、行为差异、
+invariant 与 runtime，不读 reward；Stage P train `6068–6075` 先按非劣门冻结一个
+非 parent option；validation `6076–6083`、Stage S `6084–6091`、Pipe7 direct promotion
+`6092–6107` 逐门禁保持未读。完整合同见
+`src/agent/experiments/prereg/pipe7_commitment_finance_scan.json`；seed registry 已登记
+`reserved_future_blocks.pipe7_commitment_finance_scan`。
+
 ## 当前研究卡状态（2026-09-17，Pipe7 R95→R97 bounded carry）
 
 `CARD-PIPE7-R95-R97-CARRY` 已决定为 `DECIDED_REJECT_STAGE_S_WILSON`，class 为

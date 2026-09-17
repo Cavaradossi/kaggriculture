@@ -1,0 +1,97 @@
+{
+  "card_id": "CARD-PIPE7-COMMITMENT-FINANCE-SCAN",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "instrumentation_plus_stage_p_train_validation_plus_stage_s_holdout_plus_pipe7_promotion_plus_release_gates",
+  "problem_ids": ["ECON-01", "MARKET-01", "SCHED-01", "VALUE-01", "EVAL-01", "POLICY-01"],
+  "portfolio_synthesis": {
+    "max_bottleneck": "Recent Pipe7 cards found real local effects but failed either behavior reachability, certificate dominance, or independent Stage S confidence. The next bottleneck is not another R95 or terminal micro-adjustment; it is finding a high-leverage trigger that changes deployed behavior often enough to survive strict promotion against Pipe7.",
+    "reusable_assets": ["ART-OSS-PIPE7-REPAIRED-ISOLATED as frozen parent and hard promotion control", "V45 commitment-finance implementation and failure boundary", "Pipe7 isolated H2H harness and seed-cluster metrics", "same-protocol behavior fingerprint and artifact registry"],
+    "why_this_question": "Commitment finance keeps the parent continuation intact and attacks a different failure mode from R95 carry, terminal assignment, sale-race scope, and step-1 netting. The old V45 card rejected only a narrow next-turn seed-shortage trigger on V45; it did not test Pipe7 or a broader parent-commitment financing grammar.",
+    "rejected_alternatives": ["Do not add samples to rejected R95 cards", "Do not continue terminal bundle swaps after certificate failure", "Do not upload or repackage an unmodified open-source parent", "Do not start end-to-end RL under the current throughput and observation-window budget"]
+  },
+  "hypothesis": {
+    "observation": "Pipe7 repaired is the current hard parent/control, but it is still a static public-source reproduction. The rejected V45 commitment-finance card showed the engineering path is implementable and safe, while its next-turn seed-shortage trigger was too rare on Stage P. Pipe7 may expose broader parent commitments where cash arrives after the needed BUY/HIRE/seed action even though an already-planned sale within 24 turns could finance it without changing the route.",
+    "assumption": "A fail-closed wrapper can detect a parent commitment shortfall using only current observation, current Pipe7 action, and the next 24 turns of frozen parent market intent. Advancing only a bounded prefix of already-planned parent sales to fund the exact shortfall preserves production continuation better than deleting future purchases or inventing new production.",
+    "falsifiable_prediction": "Fresh instrumentation finds at least two seed clusters with an actionable financed parent-commitment transaction and same-protocol behavior differences. One frozen transaction ordering is non-inferior on Stage P train and validation, strictly improves on heterogeneous Stage S, and directly defeats Pipe7 under the promotion gate.",
+    "solution": "Add a default-off Pipe7 wrapper that keeps parent continuation as candidate zero. At eligible commitment steps, it verifies the current parent action would be cash-short for a concrete parent BUY_SEED, BUY_PRODUCT for feed/supply, HIRE, or LAND action needed by the frozen route, advances only already-planned parent SELL orders due within 24 turns, inserts the exact financing SELL prefix before the exact parent purchase, and otherwise emits Pipe7 unchanged."
+  },
+  "controls": {
+    "mechanism_control": {
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "submission_id": 56280528,
+      "source": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py",
+      "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+    },
+    "promotion_control": {
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "submission_id_at_preregistration": 56280528,
+      "canonical_sha256_v3": "37fed1c1b83d1f9351fb0b7ff0202276f678d96696bfbf35d6631ecb4fcdb23a",
+      "behavior_fingerprint": "ac809203026a28eb6ee1e2ab9aae33c94ee4c8ff9fa3fae6e9f2c81dd2886cbf",
+      "rule": "Before promotion and upload, re-resolve latest-two. Pipe7 remains a mandatory hard gate; any stronger recoverable latest-two artifact requires a fresh preregistered direct H2H block."
+    },
+    "engine": {
+      "version": "kaggle-environments==1.32.7",
+      "source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"
+    }
+  },
+  "unique_behavioral_change": "Only when Pipe7's own frozen continuation proves a concrete parent commitment is cash-short now but fundable by already-planned parent SELL orders due within the next 24 turns, advance the minimum SELL prefix and execute the exact parent commitment in the current market queue. Every unit command, route, non-financing market order, R95/R97 logic, terminal planner, opening transaction, and later parent continuation remains Pipe7. Unknown states return byte-equivalent Pipe7.",
+  "information_boundary": {
+    "allowed": ["current public observation", "own private inventory and shed", "current Pipe7 parent action", "next 24 turns of frozen Pipe7 submitted market intent", "pinned current-step price/cash/order semantics"],
+    "forbidden": ["future observations", "opponent private state", "seed or episode identity at runtime", "online rollout/search/fitting", "network or file IO", "selling stock not already scheduled for parent sale within 24 turns", "changing unit commands, route selection, terminal schedule, opening quantities, or horizon values"]
+  },
+  "candidate_space": {
+    "options": ["parent_continuation", "parent_due_order", "current_marginal_quote_order", "overflow_then_parent_due_order"],
+    "max_options": 4,
+    "fixed_sale_lookahead_turns": 24,
+    "fixed_feed_protection_turns": 5,
+    "production_continuation_always_present": true,
+    "selection": "Stage P train may freeze exactly one non-parent option using the preregistered lexicographic rule: zero safety/reconnect failures, changed seed clusters >=2, highest seed-cluster paired score, highest worst-opponent score, then smaller changed-action count. No trigger, horizon, protected product, option, or ordering may be added after train is read."
+  },
+  "transaction_invariants": [
+    "The commitment is a parent market order or directly parent-implied purchase/hire that would be cash-short under pinned current-step order execution.",
+    "The financing SELL quantity is a prefix of quantities the parent already schedules to sell within 24 turns.",
+    "Known WHEAT feed or PICKUP service over the next five parent turns is protected.",
+    "Inserted SELLs plus the exact commitment keep market order count <=10 and cash prefixes >=0.",
+    "Projected shed after current unit effects and market orders stays <= capacity.",
+    "The next observation confirms the funded commitment or the wrapper immediately returns to Pipe7 without carrying a stale plan.",
+    "Unsupported, ambiguous, or hash-mismatched state returns unmodified Pipe7."
+  ],
+  "data": {
+    "instrumentation_seeds": [6064, 6065, 6066, 6067],
+    "stage_p_train_seeds": [6068, 6069, 6070, 6071, 6072, 6073, 6074, 6075],
+    "stage_p_validation_seeds": [6076, 6077, 6078, 6079, 6080, 6081, 6082, 6083],
+    "stage_s_holdout_seeds": [6084, 6085, 6086, 6087, 6088, 6089, 6090, 6091],
+    "pipe7_promotion_seeds": [6092, 6093, 6094, 6095, 6096, 6097, 6098, 6099, 6100, 6101, 6102, 6103, 6104, 6105, 6106, 6107],
+    "seats": "both",
+    "heterogeneous_opponents": {
+      "tschinkel_router": {"path": "tests/fixtures/submissions/tschinkel/main.py", "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"},
+      "king_buy30": {"path": "tests/fixtures/submissions/king/main.py", "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def"},
+      "two_coins": {"path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py", "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc"}
+    },
+    "split_rules": "Instrumentation may inspect trigger counts, invariant failures, behavior differences, and runtime but not reward for selection. Stage P train is the first outcome-bearing block and freezes one option. Validation, Stage S, and promotion remain unread until the previous gate passes. Validation self-play and fixed replay opponents are excluded."
+  },
+  "metrics": ["triggered seed clusters", "financed transactions", "changed action clusters", "commitment confirmation and reconnect rate", "protected-feed/order-cap/shed/cash failures", "seed-cluster paired W/D/L and Wilson", "opponent-stratified score", "mean margin and CVaR10 diagnostics", "direct Pipe7 H2H", "runtime p50/p95/p99/max", "behavior fingerprint", "crash/illegal/timeout"],
+  "gates": {
+    "instrumentation": "24/24 DONE/DONE, zero crash/illegal/error/hash/invariant failures, at least two seed clusters with actionable financed transactions, at least two seed clusters with same-protocol action differences, and wrapper p99 <=50 ms. Otherwise stop before train.",
+    "stage_p_train": "Zero invariant/reconnect/crash/illegal/timeout failures; non-trigger actions are JSON-equivalent to Pipe7; frozen non-parent option changes >=2 seed clusters; overall seed-cluster paired score >=0.5, every opponent score >=0.5, mean paired margin >=0, and CVaR10 >=-2500. This is explicit non-inferiority.",
+    "stage_p_validation": "Frozen option repeats every Stage P train gate on unread validation. Any failure stops before holdout.",
+    "stage_s_holdout": "Unread heterogeneous holdout Wilson95 lower bound >0.5, every opponent score >=0.5, mean paired margin >0, CVaR10 >=-2500, >=2 confirmed financed seed clusters, and zero hard failures.",
+    "pipe7_promotion_h2h": "After same-protocol re-hash of candidate and Pipe7, 16 mirrored seeds must have Wilson95 lower bound >0.5, mean margin >0, CVaR10 >=-2500, and zero crash/illegal/timeout/identity failures. Saturated or inconclusive does not pass.",
+    "additional_current_control": "If promotion-time latest-two contains a stronger or behavior-distinct recoverable artifact, preregister a fresh non-overlapping direct H2H block and pass the same strict gate before release.",
+    "release": "Full TESTING.md and SUBMIT_CHECKLIST.md, package audit, current quota/latest-two/ejection/recoverability audit, same-protocol behavior identity, and submission_guard.",
+    "upload": "Authorized only for the exact frozen self-developed candidate after all gates pass. Unmodified Pipe7 is never the candidate."
+  },
+  "budgets": {
+    "instrumentation": "4 seeds x 2 seats x 3 opponents = 24 games",
+    "stage_p_train": "at most 4 options x 8 seeds x 2 seats x 3 opponents = 192 games",
+    "stage_p_validation": "96 games",
+    "stage_s_holdout": "96 games",
+    "pipe7_promotion_h2h": "32 games",
+    "wall_clock": "Measured 5.6 s/game implies <=41 engine-minutes before release; stop a batch immediately on failed gate and keep elapsed <=90 minutes with workers<=4",
+    "online": "No search or fitting; wrapper overhead p99 <=50 ms and total action time remains within online overage budget."
+  },
+  "stop_conditions": ["artifact hash mismatch", "instrumentation trigger support below gate", "future-information leakage", "transaction invariant or reconnect failure", "Stage P non-inferiority failure", "Stage S strict-improvement failure", "Pipe7/additional-control promotion failure or saturation", "release/quota/latest-two/recoverability/package/submission_guard failure"],
+  "deliverables": ["tools/pipe7_commitment_finance_scan.py", "focused contract tests", "instrumentation and staged result JSON", "frozen candidate source/package identity if gates pass", "docs/RESEARCH.md", "docs/EXPERIMENT_HISTORY.md", "release evidence and SUBMISSIONS update only after upload"]
+}

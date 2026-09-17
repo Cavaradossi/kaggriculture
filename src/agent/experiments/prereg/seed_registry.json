@@ -45,7 +45,9 @@
     "5844-5887",
     "5888-5931",
     "5932-5975",
-    "5976-6019"
+    "5976-6019",
+    "6020-6063",
+    "6064-6107"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -656,6 +658,17 @@
       "pipe7_promotion_h2h": {"lo": 6048, "hi": 6063, "sealed_unread": true, "closed": true},
       "status": "DECIDED_REJECT_STAGE_S_WILSON",
       "note": "Instrumentation and both Stage P blocks passed. Stage S 6040-6047 finished 5W/2D/1L with Wilson95 lower 0.4093, below the preregistered >0.5 gate; promotion seeds remain unread and are closed."
+    },
+    "pipe7_commitment_finance_scan": {
+      "card": "CARD-PIPE7-COMMITMENT-FINANCE-SCAN",
+      "branch": "exp/win/pipe7-commitment-finance",
+      "instrumentation": {"lo": 6064, "hi": 6067, "sealed_unread": true},
+      "stage_p_train": {"lo": 6068, "hi": 6075, "sealed_unread": true},
+      "stage_p_validation": {"lo": 6076, "hi": 6083, "sealed_unread": true},
+      "stage_s_holdout": {"lo": 6084, "hi": 6091, "sealed_unread": true},
+      "pipe7_promotion_h2h": {"lo": 6092, "hi": 6107, "sealed_unread": true},
+      "status": "PLAN_READY",
+      "note": "Fresh Pipe7 parent-commitment finance card. This is not a continuation of rejected V45 next-turn seed-shortage financing and does not reuse sealed V45 splits. Later blocks stay unread until the preceding preregistered gate passes."
     },
     "pipe7_r95_replenishment_cycle": {
       "card": "CARD-PIPE7-R95-REPLENISHMENT-CYCLE",
