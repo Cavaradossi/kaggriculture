@@ -1,5 +1,26 @@
 # Kaggriculture Research Portfolio
 
+## 当前组合判断（2026-09-17，no PLAN_READY）
+
+当前 `STOP_AND_REPORT`，没有合格 `PLAN_READY`。最新线上只读观察：
+Kaggle CLI 于 **2026-09-17T02:52:49.399308+00:00** 显示 latest-two 仍为
+V46 `56289850` 与 Pipe7 `56280528`，publicScore 分别为 `2654.1` / `2696.1`，
+今日剩余 4 次提交；证据见
+`replay_catalog/references/submissions-2026-09-17T0252Z.json`。这是动态观察，不是收敛、
+失败或 promotion gate。
+
+Portfolio synthesis：最大瓶颈仍是没有可部署的自研单变量入口。已审计线索中，race mirror
+与 race lost-window 两个 PRODUCTION_CANDIDATE 在 instrumentation 零触发；tape F1-F4 census
+没有可部署分叉；V46 五场公开小负局归因没有重复、局部、现金尺度足够的机制家族；R95/R97
+bounded carry 过 Stage P 非劣但 Stage S Wilson 失败；V46/V46-family 整包或公开包导入不属于
+本目标自研成果。可复用资产是当前 latest-two 包身份、V46 public catalog、Pipe7 repaired
+控制、Tschinkel/King/Two Coins 异构面板、tape/replay/file-agent 工具和已关闭的负结果。
+
+最有价值的下一问题必须来自新的证据来源，而不是继续微调已关闭 lane：要么等待 V46 公开窗
+继续产生足够且可审计的新败局/异常，使其支持一个新的局部可证伪机制；要么重新采样当前
+top/live 或新公开源码，只把其中可隔离机制作为参考/考官，再另起一张自研
+PRODUCTION_CANDIDATE。当前不登记新的诊断卡，不上传，不因 V46 publicScore 波动轮换。
+
 ## 当前研究卡状态（2026-09-17，V46 public loss attribution）
 
 `CARD-V46-PUBLIC-LOSS-ATTRIBUTION` 已决定为
