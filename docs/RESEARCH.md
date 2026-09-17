@@ -3,11 +3,13 @@
 ## 当前组合判断（2026-09-17，no PLAN_READY）
 
 当前 `STOP_AND_REPORT`，没有合格 `PLAN_READY`。最新线上只读观察：
-Kaggle CLI 于 **2026-09-17T02:52:49.399308+00:00** 显示 latest-two 仍为
-V46 `56289850` 与 Pipe7 `56280528`，publicScore 分别为 `2654.1` / `2696.1`，
+Kaggle CLI 于 **2026-09-17T02:56:48.248086+00:00** 显示 latest-two 仍为
+V46 `56289850` 与 Pipe7 `56280528`，publicScore 分别为 `2675.2` / `2695.0`，
 今日剩余 4 次提交；证据见
-`replay_catalog/references/submissions-2026-09-17T0252Z.json`。这是动态观察，不是收敛、
-失败或 promotion gate。
+`replay_catalog/references/submissions-2026-09-17T0256Z.json`。这是动态观察，不是收敛、
+失败或 promotion gate。V46 replay catalog 已增量同步并审计通过，当前覆盖 45 局
+（44 public + 1 validation self-play），公开窗口为 `35W/1D/8L`，win rate `0.795`，
+新增 7 场 public 中 3 场为小负（`-68/-615/-482`），全窗口最差 margin 仍为 `-710`。
 
 Portfolio synthesis：最大瓶颈仍是没有可部署的自研单变量入口。已审计线索中，race mirror
 与 race lost-window 两个 PRODUCTION_CANDIDATE 在 instrumentation 零触发；tape F1-F4 census
@@ -16,8 +18,9 @@ bounded carry 过 Stage P 非劣但 Stage S Wilson 失败；V46/V46-family 整�
 本目标自研成果。可复用资产是当前 latest-two 包身份、V46 public catalog、Pipe7 repaired
 控制、Tschinkel/King/Two Coins 异构面板、tape/replay/file-agent 工具和已关闭的负结果。
 
-最有价值的下一问题必须来自新的证据来源，而不是继续微调已关闭 lane：要么等待 V46 公开窗
-继续产生足够且可审计的新败局/异常，使其支持一个新的局部可证伪机制；要么重新采样当前
+最有价值的下一问题必须来自新的证据来源，而不是继续微调已关闭 lane：V46 公开窗已经
+新增 3 场可审计小负局，若继续研究，只能新开一张明确区分“旧 5 局已见”与“新增 3 局”的
+有界复核卡，检验旧的“无局部重复家族”结论是否被新增样本推翻；否则应继续等待或重新采样当前
 top/live 或新公开源码，只把其中可隔离机制作为参考/考官，再另起一张自研
 PRODUCTION_CANDIDATE。当前不登记新的诊断卡，不上传，不因 V46 publicScore 波动轮换。
 
@@ -208,9 +211,11 @@ publicScore 已变为 `2687.9`、Pipe7 `56280528` 为 `2696.7`，latest-two 不�
 `replay_catalog/references/submissions-2026-09-17T0229Z.json`。
 Replay 复核：`tools/sync_submission_replays.py 56289850` 于本轮同步当前 API 窗口，
 `tools/replay_catalog.py audit replay_catalog/submissions/56289850.json --raw-root replay/submissions/56289850/episodes`
-通过，catalog 覆盖 38 局（37 public + 1 validation self-play）。公开窗口为 `31W/1D/5L`、
+通过，catalog 最初覆盖 38 局（37 public + 1 validation self-play）。公开窗口为 `31W/1D/5L`、
 win rate `0.838`、我方 mean/median reward `107035/103447`、margin mean/median `14938/3092`、
-最差 margin `-710`；5 场败局 margin 分别为 `-166/-57/-112/-710/-83`。这支持
+最差 margin `-710`；5 场败局 margin 分别为 `-166/-57/-112/-710/-83`。后续增量同步于
+**2026-09-17T02:56Z** 将 catalog 扩为 45 局（44 public + 1 validation），公开窗口
+`35W/1D/8L`，新增三场败局 `-68/-615/-482`，最差 margin 仍为 `-710`。这支持
 `READY_FOR_REVIEW_NOT_CONVERGENCE`：足以推翻“01:12Z 低分失败”的解释，但仍不是最终收敛、
 官方排名或自研机制因果证明。
 
