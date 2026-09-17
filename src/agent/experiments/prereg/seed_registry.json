@@ -50,7 +50,9 @@
     "6160-6203",
     "6204-6247",
     "6248-6251",
-    "6252-6295"
+    "6252-6295",
+    "6296-6327",
+    "6340-6343"
   ],
   "historical_reuse_audit": {
     "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -75,6 +77,25 @@
     "interpretation": "These historical cards are not independent statistical evidence because they reused the same train/validation/holdout seeds. Preserve their artifacts, but do not treat repeated outcomes as independent confirmations."
   },
   "consumed_allocations": {
+    "v46_opponent_mix_differentiation": {
+      "card": "CARD-V46-OPPONENT-MIX-DIFFERENTIATION",
+      "branch": "exp/win/v46-opponent-mix-differentiation",
+      "instrumentation": {"lo": 6340, "hi": 6343, "consumed": true},
+      "stage_p_train": {"lo": 6344, "hi": 6359, "sealed_unread": true, "closed": true},
+      "stage_p_validation": {"lo": 6360, "hi": 6375, "sealed_unread": true, "closed": true},
+      "stage_s_holdout": {"lo": 6376, "hi": 6391, "sealed_unread": true, "closed": true},
+      "promotion_h2h": {"lo": 6392, "hi": 6407, "sealed_unread": true, "closed": true},
+      "status": "DECIDED_REJECT_INSTRUMENTATION_NO_MIX_VARIATION",
+      "note": "Instrumentation only: 24 games (4 seeds x both seats x V45/PIPE7/KING). Failed because the V46 crop layout is a tape constant at every decision point, so there is no observable opponent-mix variation to condition on. All later blocks remain unread and closed with the card."
+    },
+    "v46_pop_search_gen1_backfill": {
+      "card": "cumulative population search scaffold gen1 (unregistered)",
+      "branch": "main",
+      "gen1_screen": {"lo": 6296, "hi": 6303, "consumed": true},
+      "gen1_confirm": {"lo": 6296, "hi": 6327, "consumed": true},
+      "status": "DECIDED_REJECT_FALSE_SIGNAL_PAIRED_SHIFT_NEGATIVE",
+      "note": "Backfilled: these seeds were consumed by the gen1 hire/land screen and its 32-seed confirmation but were never entered into do_not_reuse. The +349 apparent gain was a false signal; paired shift versus the no-op base was -23.875 (0W/0D/32L)."
+    },
     "pipe7_critical_path_rescue": {
       "card": "CARD-PIPE7-CRITICAL-PATH-RESCUE",
       "branch": "exp/win/pipe7-critical-path-rescue",

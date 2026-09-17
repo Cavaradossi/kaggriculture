@@ -29,6 +29,55 @@ base 同 seed 配对取位移。harness 本身正确（配对位移揪出了假�
 新维度（作物配比、动物配比）**走；或回到吸收 OSS。本方向尚未正式预注册，无合格
 `PLAN_READY`。
 
+## 当前研究卡状态（2026-09-17，V46 opponent mix differentiation）
+
+`CARD-V46-OPPONENT-MIX-DIFFERENTIATION` 已决定为
+`DECIDED_REJECT_INSTRUMENTATION_NO_MIX_VARIATION`，class 为 `PRODUCTION_CANDIDATE`、
+`submission_capable=true`。承接"累积式群体搜索"段的 portfolio 判断：单参数 hire/land
+已关闭，RESEARCH 指明的未探索维度是**作物配比 / 动物配比**。本卡选其中可观测性最好的一项：
+对手 `farms[].tiles` 是公开的（`COMPETITION_OVERVIEW` §9），共享市场下双方销售共同改变价格，
+因此"对手重仓某高价值作物 ⇒ 我方同种作物实现价更差"是可检验的假设。若成立，则在一个预注册
+决策点把作物选择换成与对手互补的组合，即可在不改早期承诺的前提下提高单位实现价。
+
+唯一变化：在一个预注册决策点，把父包的作物选择替换为对手条件化的互补选择；其余全部走父包
+continuation；守卫不触发时动作与父包逐字节相同。冻结父包＝V46 源锁定
+`735c3703…acedb6`。promotion control＝在槽最强包，且按 `STRATEGY.md` 必须另过冻结 Pipe7
+`56280528`。instrumentation seeds `6340–6343`，双座位，对 V45 / Pipe7 / King 三个异构考官，
+共 24 局、96 个决策点快照、0 crash、115.7 秒。完整合同见
+`src/agent/experiments/prereg/v46_opponent_mix_differentiation.json`。
+
+**结果（三问合取，任一不成立即拒绝）：**
+
+- **(a) 对手布局非常量 —— 不成立。** 在 step 144/216/288/432（day 6/9/12/18）四个决策点，
+  **V46 自己的作物布局在全部 24 局里是常量**：MELON 12、STRAWBERRY 4→20→33、WHEAT 3→5→20→25、
+  CARROT 0、TOMATO 0，每个作物在每个点的 `own_distinct=1`。对手侧同样几乎恒定（step 144/216
+  的 `opp_distinct=1`；step 288/432 只有 STRAWBERRY 与 WHEAT 取 2 个值，且**这两个值来自对手
+  底盘身份，不是同一对手内部的变异**）。⇒ **V46 的作物布局是固定磁带，不是 seed 或对手的
+  决策函数。**
+- **(b) 价格—布局关联符号一致 —— 度量本身不可用，结论不得引用。** 记录的每局 CARROT 卖出量
+  达约 17,000，而 V46 在每个决策点种植 0 个 CARROT ⇒ 记录的 market 订单里含有大量**未成交**
+  订单，名义均价被污染。STRAWBERRY 名义均价在 47.9–213.8 之间的大跨度是同一缺陷的产物，
+  在按实际成交重测之前不是证据。已记录的相关性（overall STRAWBERRY −0.222、WHEAT −0.460）
+  只建立在 2 个不同的重仓度取值上，且逐考官符号不一致（King STRAWBERRY −0.760，V45 与 Pipe7
+  为 n/a）⇒ 不得引用。
+- **(c) 决策点存在可回接的替换 —— 不成立。** 父包在这些点的作物选择是磁带常量，没有可替换的
+  "选择"。构造"换成互补组合"等于重写磁带内容，本卡明确禁止，且 expansion-option 卡已经证明
+  verbatim 窗口替换不可行。
+
+**因此 instrumentation 门失败，Stage P 不启动**，全部后续 seed 块（`6344–6407`）保持未读并随卡
+关闭。production、latest-two、上传均未改变。
+
+**可迁移负知识（重要）：四个被测顶级底盘（V46 / V45 / Pipe7 / King）的作物布局在 day 6/9/12/18
+决策点对 seed 与对手都是固定的。** ⇒ 在磁带式底盘上，"对手条件化的混合差异化"**结构性不通**：
+没有可观测的对手内部变异可供条件化。任何未来的差异化必须**改变磁带内容本身**，而不是在父包
+既有选择之间做条件选择。
+
+**Portfolio 转向**：作物配比这个未探索维度仍然有效，但攻击方式必须改成**无条件的磁带内容变异**
+（改变种什么），而不是条件选择。这是另一张卡，且接回合同必须加宽：改 PLANT 会连带改变下游
+HARVEST、浇水、施肥与销售节奏，而这些同样编码在父包磁带里 ⇒ 守卫必须 fail-closed 回父包动作。
+当前 `STOP_AND_REPORT`，没有 `PLAN_READY`；不得在本卡内换决策点或改写成条件选择重试。证据见
+`src/agent/experiments/results/v46_opponent_mix_differentiation/{instrumentation.json,decision.json}`。
+
 ## 当前研究卡状态（2026-09-17，Expansion option extraction DIAGNOSTIC）
 
 `CARD-EXPANSION-OPTION-EXTRACTION` 已决定为 `DIAGNOSTIC_REJECT`，class=`DIAGNOSTIC`，`submission_capable=false`。
@@ -308,8 +357,13 @@ Portfolio synthesis：最大瓶颈仍是没有可部署的自研单变量入口�
 与 race lost-window 两个 PRODUCTION_CANDIDATE 在 instrumentation 零触发；tape F1-F4 census
 没有可部署分叉；V46 五场公开小负局归因没有重复、局部、现金尺度足够的机制家族；R95/R97
 bounded carry 过 Stage P 非劣但 Stage S Wilson 失败；V46/V46-family 整包或公开包导入不属于
-本目标自研成果。可复用资产是当前 latest-two 包身份、V46 public catalog、Pipe7 repaired
-控制、Tschinkel/King/Two Coins 异构面板、tape/replay/file-agent 工具和已关闭的负结果。
+本目标自研成果。**2026-09-17 夜新增两条结构性负证据**：① **V46 终局泄漏为 0**——3 个 seed
+自对弈实测终局 shed、carried、未收获作物全为 0，终局清算这条备选相位差已关闭；
+② **V46/V45/Pipe7/King 的作物布局在 day 6/9/12/18 决策点对 seed 与对手都是常量**
+（`own_distinct=1`）⇒ 对手条件化的混合差异化结构性不通（详见本文件 V46 opponent mix
+differentiation 卡）。可复用资产是当前 latest-two 包身份、V46 public catalog、Pipe7 repaired
+控制、Tschinkel/King 异构面板、`tools/pop_search.py` 群体搜索脚手架、
+tape/replay/file-agent 工具和已关闭的负结果。
 
 最有价值的下一问题必须来自新的证据来源，而不是继续微调已关闭 lane：V46 公开窗新增
 `-123/-588` 两场小负，但旧卡已用更强的 `-1208` 败局确认“无局部重复家族”。因此当前

@@ -1,0 +1,79 @@
+{
+  "card_id": "CARD-V46-OPPONENT-MIX-DIFFERENTIATION",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "instrumentation_census_plus_stage_p_train_validation_plus_stage_s_holdout_plus_promotion_h2h_vs_in_slot_strongest_plus_release_gates",
+  "problem_ids": ["MARKET-01", "ECON-01", "OPP-01", "EVAL-01"],
+  "hypothesis": {
+    "observation": "Opponent tiles are public (COMPETITION_OVERVIEW section 9: farms[].tiles, money, hands, unlocked_quadrants are public; only shed/seeds/inventories are private). Both farms sell into one shared market whose prices move per unit sold and whose inventory is drained by shared town demand; MELON and WOOL use above_func=sq so oversupply collapses the realised price superlinearly. The source-locked V46 chassis conditions heavily on unlocked_shops and on its own state; whether it conditions at all on the opponent's revealed crop mix is unverified. Terminal liquidation is already saturated: direct measurement on 3 self-play seeds showed final shed, carried inventory and unharvested yield all exactly zero, so no endgame leakage remains to recover.",
+    "assumption": "Under a shared market the two farms play a sequential quantity game. If the opponent has already committed land to a high-value crop, our own marginal units of that same crop face a worse realised price than units of a crop the opponent is not supplying. A single decision point that swaps our crop choice toward the complement of the opponent's revealed mix can therefore raise realised unit price without changing any earlier commitment.",
+    "falsifiable_prediction": "Across >=2 heterogeneous opponents and >=4 seed clusters, (a) the opponent's revealed crop mix is non-constant and observable at the candidate decision points, (b) realised price of a crop is measurably lower when the opponent is heavy in that same crop, with consistent sign, and (c) at least one decision point admits a substitution that still satisfies the parent-continuation reconnect contract. If any of (a)(b)(c) fails, the card is rejected and no Stage P is run.",
+    "solution": "Freeze the V46 chassis. At exactly one preregistered decision point, replace the parent's crop choice with an opponent-conditioned complementary choice, guarded so that when the opponent signal is absent or the guard fails the parent action passes through unchanged. Everything after the decision point runs the untouched parent continuation."
+  },
+  "controls": {
+    "mechanism_control": "V46 no-op wrapper (identical source plus a passthrough transform). Paired per-seed shift against this base is the only admissible effect measurement.",
+    "promotion_control": "In-slot strongest recoverable package at upload time; per docs/STRATEGY.md the frozen Pipe7 repaired artifact (56280528) is an additional hard gate, not a substitute. Both must be passed.",
+    "engine": "kaggle-environments 1.32.7; caps.json source_hash bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"
+  },
+  "unique_behavioral_change": "At one preregistered decision point only, the crop choice is switched to the complement of the opponent's publicly revealed crop mix. No other decision, constant, threshold, product set, budget or schedule changes. When the guard does not fire the emitted action is byte-identical to the parent's.",
+  "algorithm": {
+    "candidate_count": "One candidate plus the no-op base. No grid over thresholds or constants.",
+    "transform": "Appended wrapper over the frozen V46 agent; reads only public observation fields (opponent farm tiles, market prices/inventory, town unlocked_shops) and never reads seed, opponent identity or future information.",
+    "parent_continuation": "Preserved. Actions before the decision point are the parent's; after it the parent's own planner continues from whatever state results, and the reconnect contract (no negative shed/seed, no unknown worker positions, no broken task queue, no illegal market prefix) must hold.",
+    "ledger_role": "none. The accounting ledger is not imported and is not used to rank plans. Feasibility guards are fail-open to the parent action.",
+    "not_a_grid": "This is a single conditional action-category substitution, not a constant sweep. Constant-only perturbations are already 0/N on V46 (gen1, 32 seeds)."
+  },
+  "data": {
+    "instrumentation_seeds": "6340-6343",
+    "stage_p_train_seeds": "6344-6359",
+    "stage_p_validation_seeds": "6360-6375",
+    "stage_s_holdout_seeds": "6376-6391",
+    "promotion_seeds": "6392-6407",
+    "seats": "both seats per seed; the two seats are NOT two independent samples. The independent unit is the seed cluster.",
+    "heterogeneous_opponents": "V45, Tschinkel, Two Coins for instrumentation and Stage P; in-slot strongest (V46 56289850) and Pipe7 (56280528) for promotion.",
+    "split_rules": "Blocks are disjoint and preregistered. Validation and holdout stay unread until the previous gate passes. Validation self-play is excluded. Already-consumed seeds up to 6295 plus the unregistered gen1 block 6296-6327 are never reused; the new blocks start at 6340.",
+    "determinism": "PYTHONHASHSEED=0 set before any child interpreter starts and IsolatedFileAgent(reload_on_reset=True) for both sides, because V46 is non-deterministic across processes."
+  },
+  "metrics": [
+    "paired_shift_mean_per_seed_cluster",
+    "seed_cluster_W_D_L",
+    "wilson95_lower_bound_on_paired_score_with_n_equal_seed_count",
+    "trigger_rate_of_the_guard",
+    "reconnect_success_rate",
+    "realised_unit_price_delta_for_the_substituted_crop",
+    "crash_count",
+    "illegal_action_count"
+  ],
+  "gates": {
+    "instrumentation": "Opponent mix non-constant across seeds; price/mix association sign consistent across >=2 opponents; at least one decision point passes the reconnect contract. No outcome-bearing episodes are run in this stage.",
+    "stage_p_train": "Non-inferiority against the V46 no-op base on paired per-seed shift. 'Not significant' does not satisfy non-inferiority; the paired shift must not be worse beyond the preregistered margin.",
+    "stage_p_validation": "Non-inferiority on the disjoint validation block.",
+    "stage_s_holdout": "Independent strict gain: Wilson95 lower bound on the paired score greater than 0.5 with n equal to the seed count (16).",
+    "promotion_h2h": "Strict paired win against the in-slot strongest package AND against frozen Pipe7, with source hashes verified byte-for-byte before the run.",
+    "release": "Full SUBMIT_CHECKLIST.md and TESTING.md release set; behaviour identity checked under one probe protocol (differences produced by different seeds, opponents or source hashes are not evidence of behavioural difference).",
+    "upload": "Only after every gate above. Current quota, latest-two membership, the version that will be evicted and the recoverable safety lineage are re-checked immediately before upload."
+  },
+  "budgets": {
+    "instrumentation": "4 seeds x 2 seats x 3 opponents = 24 episodes, single process first to measure cost, then at most 4 workers.",
+    "stage_p_train": "16 seeds x 2 seats per opponent, wall clock capped; if measured cost exceeds the cap the seed count is NOT reduced below 16 and the card stops and reports instead.",
+    "wall_clock": "Instrumentation must finish inside one working session. Stage P/S budgets are set from the measured per-episode cost and recorded before those stages start.",
+    "online": "actTimeout 1s per turn, 60s overage; the wrapper adds only constant-time observation reads and no search."
+  },
+  "stop_conditions": [
+    "Instrumentation gate fails: record DECIDED_REJECT and STOP_AND_REPORT; do not enter Stage P and do not search another decision point on this card.",
+    "Stage P non-inferiority fails on either block: stop, no Stage S.",
+    "Stage S Wilson95 lower bound not greater than 0.5: reject; do not add same-kind episodes, do not retune thresholds, do not reinterpret the Wilson convention.",
+    "Promotion H2H not strictly won against the in-slot strongest: keep the research result, do not upload.",
+    "Any crash, illegal action or reconnect failure attributable to the candidate: stop immediately.",
+    "If at any point the remaining calendar time cannot fit run plus observation before the readable-score upload window closes, stop and report rather than upload unobserved.",
+    "Production root main.py, actions.json and legacy params are not modified by this card."
+  ],
+  "deliverables": [
+    "tools/v46_opponent_mix_probe.py",
+    "src/agent/experiments/results/v46_opponent_mix_differentiation/instrumentation.json",
+    "src/agent/experiments/results/v46_opponent_mix_differentiation/decision.json",
+    "updated docs/RESEARCH.md card section",
+    "seed_registry entry for every consumed block"
+  ]
+}
