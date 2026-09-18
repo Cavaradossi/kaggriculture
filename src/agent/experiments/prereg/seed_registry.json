@@ -640,9 +640,9 @@
     "oracle_ceiling_probe_20260919": {
       "card": "CARD-ORACLE-CEILING-PROBE-20260919",
       "branch": "exp/win/oracle-ceiling-probe",
-      "probe": {"lo": 6340, "hi": 6355, "sealed_unread": true},
-      "status": "PLAN_READY",
-      "note": "Fresh disjoint block reserved before any outcome-bearing run. Blocks through 6263 are consumed and 6296-6339 are reserved by CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918, so 6340-6355 is the first free block. No seed in this range has been read."
+      "probe": {"lo": 6340, "hi": 6355, "consumed": true},
+      "status": "DECIDED_CEILING_LIMITED_NOT_FUNDABLE",
+      "note": "Fresh disjoint block reserved before any outcome-bearing run. Blocks through 6263 are consumed and 6296-6339 are reserved by CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918, so 6340-6355 is the first free block. Seeds 6340-6355 consumed by the terminal-window ceiling measurement; 6340-6345 additionally reused by the same card for the window sweep. 6346-6355 remain unread by any other card."
     },
     "v46_module_attribution": {
       "card": "CARD-V46-MODULE-ATTRIBUTION",

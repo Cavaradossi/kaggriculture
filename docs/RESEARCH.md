@@ -1,5 +1,53 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-19，自研收益天花板普查：终局重排类不可判定）
+
+`CARD-ORACLE-CEILING-PROBE-20260919` 决定为 `DECIDED_CEILING_LIMITED_NOT_FUNDABLE`，class=`FOUNDATION`，
+`submission_capable=false`。它不检验某个策略好坏，只回答一个前置问题：**一类改动在现有测量能力下能不能被判出来**。
+
+仪器：读一个冻结父包对活考官的整局，把窗口内每一笔实际成交量按"窗口内出现过的最高价"重算，得到该类改动的
+**宽松收益上界**。它故意偏大（不算自己砸盘造成的价格下行、不限订单槽、假设对手不反应、成交量固定），
+所以是上界而不是估计。父包 `ART-OSS-PIPE7-REPAIRED-ISOLATED`（submission `56280528`，
+source sha256 `5f558cd3…`），考官 tschinkel router、Ahmed V46（sha `735c3703…`，与 artifact registry 一致）、
+q32-buy32-hold5，均逐一按登记哈希核验；seeds `6340..6355`，双座位，96 局全部 `DONE/DONE`、0 失败。
+
+结果（终局窗口 step 648-718）：窗口收入占父包终局现金 **14.6%**；宽松上界中位数 **1.39%**（约 1148 现金），
+96 局最大值仅 **2.92%**；达到 2% 可测地板的格子 **16/96 = 16.7%**，低于预注册门限 25%。
+
+按季节分区扫描（seeds 6340-6345，每格 12 cell）：
+
+| 窗口 | 窗口收入占比 | 宽松上界中位数 | 最大值 | 达到 2% 的格子 |
+|---|---|---|---|---|
+| day6-12 | 8.9% | 3.06% | 4.31% | 12/12 |
+| day12-18 | 14.9% | 6.02% | 8.31% | 12/12 |
+| day18-24 | 24.7% | 5.46% | 15.59% | 12/12 |
+| day24-27 | 12.1% | 3.13% | 3.50% | 8/12 |
+| day27-终局 | 15.1% | 1.71% | 2.20% | 4/12 |
+
+**结论与对现有卡的影响**：终局是全部窗口里可捕获空间最小的一个。`CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918`
+的收益通道正是 day27+ 内的卖出时点，而单工人一次交换的真实可得只是这个 1.39% 宽松上界的一个零头；
+要判出这个量级需要约 296 个以上 seed 簇，该卡预注册的是 8/8/8/16。因此建议把它从 `PLAN_READY` 撤下。
+本卡**不**声称终局行为不重要，只声称它在现有仪器下不可判定。
+
+未被本卡关闭的两件事：① 仓容轴仍然开放——实测 shed 峰值确实顶到 100，而本仪器只对成交量定价，
+因避开容量截断而重排的收益不在覆盖范围内；② 其他干预类完全未测。
+
+可复用的方法结论（带底座与样本量，按 `docs/STRATEGY.md` §4.1 口径书写）：
+**在 Pipe7 repaired 底座、活异构考官、96 cell 下，"窗口内卖出时点"的宽松上界为 day12-24 中位数 5.5-6.0%、
+day27+ 为 1.71%。⇒ 立项前先算上界；上界低于 2% 地板的类不进入 outcome-bearing 实验。**
+适用范围：磁带/固定日程类底座；换底座或换分段须重算（本卡仪器 `tools/sell_timing_ceiling.py` 可直接复跑）。
+
+过程留痕（避免后人重复踩）：原设计"录带后交换相邻 bundle 再重放"被实测否证——一次交换会改变该工人之后的位置，
+导致 62% 的后续步骤处于动作与状态不匹配，该测法测的是"重排后失效"而不是类的上界。
+已在预注册 `amendment_1` 中记录，置换版仪器已删除，**且改仪器时未读任何封存 seed**（只用身份 seed 0）。
+
+证据：`src/agent/experiments/results/sell_timing_ceiling_20260919/`（`timing_ceiling.json`、
+`window_ceiling_map.json`、`decision.json`、五份 sweep 原件）、
+预注册 `src/agent/experiments/prereg/oracle_ceiling_probe_20260919.json`。
+
+本轮未上传、未改 production、未指定或恢复 incumbent。下一张必须是 `PRODUCTION_CANDIDATE`：
+按本卡证据指向 day12-24 的出售时点窗口。
+
 ## 当前研究卡状态（2026-09-18，OSS method-preserving rescan）
 
 `CARD-OSS-METHOD-RESCAN-20260918` 已完成当前公开代码的 promotion screen 与 method

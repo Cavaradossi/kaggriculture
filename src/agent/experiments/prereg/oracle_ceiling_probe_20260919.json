@@ -4,7 +4,7 @@
   "branch": "exp/win/oracle-ceiling-probe",
   "preregistered_at_utc": "2026-09-18T16:12:08Z",
   "class": "FOUNDATION",
-  "status": "PLAN_READY",
+  "status": "DECIDED_CEILING_LIMITED_NOT_FUNDABLE",
   "submission_capable": false,
   "distance_to_upload": "not an upload path; this card only decides whether CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918 may enter Stage P at all",
   "problem_ids": [
@@ -201,5 +201,11 @@
       "G3_eligibility": "at least one cell sells a positive volume inside the window",
       "decision_rule": "if the timing bound is below the 2% measurable floor on the large majority of cells, the terminal reorder class cannot be adjudicated by any available closed-loop gate and CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918 is reported as not fundable; if the bound is above the floor, the class stays open and the terminal card keeps its PLAN_READY status"
     }
+  },
+  "decision": {
+    "status": "DECIDED_CEILING_LIMITED_NOT_FUNDABLE",
+    "measured": "terminal window generous timing bound median 1.39 percent of parent cash, max 2.92 percent, 16/96 cells at or above the 2 percent floor versus a 25 percent threshold",
+    "recommendation": "withdraw CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918 from PLAN_READY; fund the next production candidate in the day12-24 sell-timing band instead",
+    "evidence": "src/agent/experiments/results/sell_timing_ceiling_20260919/decision.json"
   }
 }
