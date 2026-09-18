@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import multiprocessing as mp
 import os
@@ -34,9 +35,21 @@ def _isolated_agent_worker(path, connection, reload_on_reset=False):
             ]
             if root not in sys.path:
                 sys.path.insert(0, root)
-            loaded = {"__file__": path, "__name__": "__isolated_agent__"}
-            with open(path, encoding="utf-8") as source:
-                exec(compile(source.read(), path, "exec"), loaded)
+            module_name = "__isolated_agent_%s__" % hashlib.sha256(
+                os.path.abspath(path).encode("utf-8")
+            ).hexdigest()[:16]
+            sys.modules.pop(module_name, None)
+            spec = importlib.util.spec_from_file_location(module_name, path)
+            if spec is None or spec.loader is None:
+                raise RuntimeError("cannot load module from %s" % path)
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[module_name] = module
+            try:
+                spec.loader.exec_module(module)
+            except BaseException:
+                sys.modules.pop(module_name, None)
+                raise
+            loaded = vars(module)
             if "agent" in loaded and callable(loaded["agent"]):
                 target = loaded["agent"]
             elif "king_v4e_rc4" in loaded and callable(loaded["king_v4e_rc4"]):

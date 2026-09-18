@@ -33,3 +33,24 @@ def test_isolated_agent_exposes_copy_of_optional_telemetry(tmp_path):
         first = agent.telemetry()
         first["calls"] = 99
         assert agent.telemetry() == {"calls": 1}
+
+
+def test_isolated_agent_loads_dataclass_slots_module(tmp_path):
+    source = tmp_path / "main.py"
+    source.write_text(
+        "from dataclasses import dataclass\n"
+        "@dataclass(slots=True)\n"
+        "class Memory:\n"
+        "    calls: int = 0\n"
+        "memory = Memory()\n"
+        "def agent(obs, config=None):\n"
+        "    memory.calls += 1\n"
+        "    return {'farmer':['PASS'],'hands':[],'market':[]}\n",
+        encoding="utf-8",
+    )
+    with IsolatedFileAgent(Path(source)) as agent:
+        assert agent({"step": 0}, {}) == {
+            "farmer": ["PASS"],
+            "hands": [],
+            "market": [],
+        }

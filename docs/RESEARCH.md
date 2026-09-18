@@ -1,5 +1,17 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-18，OSS dependency false-negative audit）
+
+`CARD-OSS-DEPENDENCY-AUDIT-20260918` 已完成对既往 `no_agent_extracted` / `CRASH`
+开源捕获的依赖复查，状态为 `DECIDED_ACCEPT_DIAGNOSTIC_NO_UPLOAD`。本轮没有上传。
+
+结论：此前确实还有一条类似 mzcao7 的误判：`premaananda108/rule-agent-ecobot-v7-arena-analytics`
+notebook 本身未提取到 agent，但其 attached Dataset `premaananda108/kaggricult-eco7lite`
+包含多文件 agent `bots/eco7Lite/main.py`。修复 `tools/isolated_file_agent.py` 的真实模块加载后，
+EcoBot v7 可运行；seed 0 双座位对 V46 为 0W/0D/2L，0 crash，因此不进入 release gate。
+其他带 Dataset 的 `no_agent_extracted` 条目经复查更像分析/遥测/可视化资产，不是漏掉的提交包。
+证据见 `src/agent/experiments/results/oss_dependency_audit_20260918/decision.json`。
+
 ## 当前研究卡状态（2026-09-18，latest OSS refresh vs V46）
 
 `CARD-OSS-20260918-LATEST-V46-SCREEN` 已完成最新公开代码刷新、入库去重和 V46

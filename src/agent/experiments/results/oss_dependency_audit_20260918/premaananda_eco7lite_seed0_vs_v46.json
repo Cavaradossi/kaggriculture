@@ -1,0 +1,64 @@
+{
+  "kind": "oss_dependency_asset_seed0_h2h_probe",
+  "captured_at": "2026-09-18T17:24:48.0354565+08:00",
+  "source": ".venv\\Scripts\\kaggle.exe datasets download premaananda108/kaggricult-eco7lite -p .research\\open_source\\datasets\\premaananda108__kaggricult-eco7lite --unzip; .venv\\Scripts\\python.exe tools\\oss_reload_h2h.py --candidate .research\\open_source\\datasets\\premaananda108__kaggricult-eco7lite\\bots\\eco7Lite\\main.py --control .research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s\\capture-b1kpxtll\\main.py --seeds 0 --out src\\agent\\experiments\\results\\oss_dependency_audit_20260918\\premaananda_eco7lite_seed0_vs_v46.json",
+  "dataset": {
+    "slug": "premaananda108/kaggricult-eco7lite",
+    "license": "apache-2.0",
+    "asset_entrypoint": "bots/eco7Lite/main.py",
+    "audit_note": "Earlier notebook-only capture was marked no_agent_extracted, but the attached Kaggle Dataset contains a multi-file runnable agent."
+  },
+  "candidate": ".research\\open_source\\datasets\\premaananda108__kaggricult-eco7lite\\bots\\eco7Lite\\main.py",
+  "control": ".research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s\\capture-b1kpxtll\\main.py",
+  "seeds": [
+    0
+  ],
+  "hashseed": "0",
+  "reload_on_reset": true,
+  "rows": [
+    {
+      "seed": 0,
+      "candidate_seat": 0,
+      "candidate_reward": 117938.0,
+      "control_reward": 131662.0,
+      "margin": -13724.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "seed": 0,
+      "candidate_seat": 1,
+      "candidate_reward": 91136.0,
+      "control_reward": 115247.0,
+      "margin": -24111.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ]
+    }
+  ],
+  "n": 1,
+  "wins": 0,
+  "draws": 0,
+  "losses": 1,
+  "paired_score": 0.0,
+  "ci_low": 0.0,
+  "ci_high": 0.7934506856227626,
+  "game_count": 2,
+  "game_wins": 0,
+  "game_draws": 0,
+  "game_losses": 2,
+  "crashes": 0,
+  "clusters": [
+    {
+      "seed": 0,
+      "games": 2,
+      "margin_sum": -37835.0,
+      "mean_margin": -18917.5,
+      "outcome": 0.0
+    }
+  ],
+  "verdict": "WORSE"
+}

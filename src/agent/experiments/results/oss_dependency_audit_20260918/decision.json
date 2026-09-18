@@ -1,0 +1,50 @@
+{
+  "card_id": "CARD-OSS-DEPENDENCY-AUDIT-20260918",
+  "class": "DIAGNOSTIC",
+  "status": "DECIDED_ACCEPT_DIAGNOSTIC_NO_UPLOAD",
+  "submission_capable": false,
+  "kind": "oss_dependency_asset_audit",
+  "captured_at": "2026-09-18T17:24:48.0354565+08:00",
+  "source": "Local audit of prior no_agent_extracted/CRASH OSS captures crossed with kernel-metadata dataset_sources; targeted dataset download and seed-0 probe for the only agent-like missed asset.",
+  "trigger": "mzcao7 notebook-only extraction missed public Kaggle Dataset assets, raising the question of whether older open-source captures had similar false negatives.",
+  "findings": [
+    {
+      "kernel": "mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost",
+      "prior_status": "CRASH from notebook-only extracted main.py",
+      "corrected_status": "FULL_DATASET_RUNNABLE_BUT_WORSE_THAN_V46_ON_SEED0",
+      "evidence": "src/agent/experiments/results/oss_20260918_latest_v46_screen/mzcao7_full_dataset_seed0_vs_v46.json"
+    },
+    {
+      "kernel": "premaananda108/rule-agent-ecobot-v7-arena-analytics",
+      "prior_status": "no_agent_extracted from notebook capture",
+      "corrected_status": "ATTACHED_DATASET_CONTAINS_RUNNABLE_AGENT_BUT_WORSE_THAN_V46_ON_SEED0",
+      "evidence": "src/agent/experiments/results/oss_dependency_audit_20260918/premaananda_eco7lite_seed0_vs_v46.json"
+    },
+    {
+      "kernel": "georgymamarin/kaggriculture-what-2600-farms-do-differently",
+      "prior_status": "no_agent_extracted",
+      "corrected_status": "ANALYSIS_NOTEBOOK_DATASET_IS_EPISODE_CORPUS_NOT_SUBMISSION_AGENT",
+      "evidence": "kernel metadata dataset_sources=georgymamarin/kaggriculture-episodes and notebook text describes replay analytics."
+    },
+    {
+      "kernel": "leoprovorov/god-s-mode-hacked-stores",
+      "prior_status": "no_agent_extracted",
+      "corrected_status": "ANALYSIS_NOTEBOOK_DATASETS_ARE_SHOP_DASHBOARD_ASSETS_NOT_SUBMISSION_AGENT",
+      "evidence": "dataset files are field-shops.html and field-worlds.html."
+    },
+    {
+      "kernel": "chaimaamatrag/kaggriculture-competition",
+      "prior_status": "no_agent_extracted",
+      "corrected_status": "NON_AGENT_DESCRIPTION_ASSET",
+      "evidence": "dataset file is description.png."
+    },
+    {
+      "kernel": "destbreso/agent-telemetry-catch-what-you-lose",
+      "prior_status": "no_agent_extracted",
+      "corrected_status": "ANALYSIS_TELEMETRY_NOTEBOOK_WITH_DONOR_AGENT_CORPUS_NOT_SINGLE_PROMOTION_CANDIDATE",
+      "evidence": "notebook is a telemetry/reporting tool; attached dataset is a donor-agent corpus, not the notebook's own submission asset."
+    }
+  ],
+  "decision": "NO_UPLOAD",
+  "decision_reason": "The audit found one additional false negative, EcoBot v7, caused by notebook-only extraction missing an attached multi-file Dataset agent. The corrected full asset ran without crashes but lost both seed-0 seats against V46. Other dataset-backed no_agent captures are analysis/report/dashboard notebooks rather than missed submission packages."
+}
