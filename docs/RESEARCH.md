@@ -1,5 +1,26 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-18，OSS method-preserving rescan）
+
+`CARD-OSS-METHOD-RESCAN-20260918` 已完成当前公开代码的 promotion screen 与 method
+harvest 双轨扫描，结论为 `DECIDED_NO_UPLOAD_METHODS_RECORDED`。本轮没有上传。
+
+新增扫描项包括 `lynnsakurai/farming-score-v2-a-better-approach`、
+`anhadmahajan06/kaggriculture-autonomous-ai-farming-agent`、
+`alperen5252525/kaggriculture-before-dawn-stock-cash-sales` 和
+`sunil123kumar/kaggriculture-v8`。Lynn 在 seed-0 双座位对 V46 为 1W/1L、0 crash，
+只能判定为 `INCONCLUSIVE`；Anhad 为 0W/2L、0 crash，关闭上传路径。Sunil 的解码载荷
+与已筛过的 Ahmed V48 相同，关闭上传路径但保留“死订单槽清理/重复 SELL 合并”的方法信号。
+
+Alperen 的 notebook 未被现有静态提取器识别出 `main.py`，但 notebook 文本包含一份自解码
+包和作者的本地确认叙述：资金化开局、六回合提前卖出、完整底盘集成，报告 78W/2L/0T。
+该数字属于 `UNVERIFIED_CLAIM`，不能当作运行结果或上传依据；它是本轮最值得修复提取器后
+继续筛选的漏网候选。Lynn 的市场微观结构、终局规划与恢复层，以及 Anhad 的自主策略，
+均作为方法假设记录，不把整包弱结果外推为方法必然无效。
+
+完整证据见 `replay_catalog/references/oss-captures-2026-09-18-method-rescan.json` 和
+`src/agent/experiments/results/oss_method_rescan_20260918/decision.json`。
+
 ## 当前研究卡状态（2026-09-18，OSS dependency false-negative audit）
 
 `CARD-OSS-DEPENDENCY-AUDIT-20260918` 已完成对既往 `no_agent_extracted` / `CRASH`

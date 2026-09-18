@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "oss_notebook_capture_index",
+  "captured_at": "2026-09-18T14:24:43.066328+00:00",
+  "source": "python tools/open_source_lineage_ingest.py --source sunil123kumar/kaggriculture-v8",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "note": "Notebook cells were not executed. Hash/digest equivalence only removes wrappers from the experimental candidate set; it is not a ranking or promotion gate.",
+  "captures": [
+    {
+      "kernel_id": "sunil123kumar/kaggriculture-v8",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-18T14:24:29.755277+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull sunil123kumar/kaggriculture-v8 -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260918_method_rescan\\sunil123kumar__kaggriculture-v8\\capture-0v8o9tlr -m",
+      "source_url": "https://www.kaggle.com/code/sunil123kumar/kaggriculture-v8",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260918_method_rescan\\sunil123kumar__kaggriculture-v8\\capture-0v8o9tlr\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "sunil123kumar/kaggriculture-v8",
+        "id_no": 134809939,
+        "title": "Kaggriculture - V8",
+        "code_file": "kaggriculture-v8.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "ff73dae747ecf2e8f16df0c7641fbd2644b69156719d4619faa546cef6ea80f9",
+      "decoded_main_sha256": "4b5402888feeb4170dce38f34bebe56788b62ca287139fce7db72df8eb89bb96",
+      "extract_path": ".research/open_source/extracted_agents/sunil123kumar__kaggriculture-v8/capture-dwqqydfx/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260918_method_rescan/sunil123kumar__kaggriculture-v8/capture-0v8o9tlr/kaggriculture-v8.ipynb",
+          "sha256": "ff73dae747ecf2e8f16df0c7641fbd2644b69156719d4619faa546cef6ea80f9",
+          "bytes": 387576
+        },
+        {
+          "path": ".research/open_source/pulls_20260918_method_rescan/sunil123kumar__kaggriculture-v8/capture-0v8o9tlr/kernel-metadata.json",
+          "sha256": "c28a91ccf8852c54d0e4127c390e781baad3be6c00fab770f0dab26c012d6399",
+          "bytes": 599
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/sunil123kumar__kaggriculture-v8/capture-dwqqydfx/main.py",
+          "sha256": "4b5402888feeb4170dce38f34bebe56788b62ca287139fce7db72df8eb89bb96",
+          "bytes": 357742,
+          "extract_kind": "source_bytes"
+        }
+      ],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    }
+  ],
+  "dedup": {
+    "main_sha256": {},
+    "g0_pass_digest": {}
+  }
+}

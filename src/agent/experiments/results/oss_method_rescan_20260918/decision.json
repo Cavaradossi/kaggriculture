@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "kind": "oss_intake_promotion_and_method_harvest",
+  "card": "CARD-OSS-METHOD-RESCAN-20260918",
+  "captured_at": "2026-09-18T18:00:00+08:00",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "capture_index": "replay_catalog/references/oss-captures-2026-09-18-method-rescan.json",
+  "control": {
+    "name": "Ahmed V46",
+    "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py",
+    "screen": "seed-0, both seats, reload_on_reset=true, PYTHONHASHSEED=0"
+  },
+  "promotion_screen": [
+    {
+      "source": "lynnsakurai/farming-score-v2-a-better-approach",
+      "decoded_main_sha256": "99604be9332db3e6cc2167e7425587c2a77a69825ca5ca116de9a48f37f08364",
+      "result_ref": "src/agent/experiments/results/oss_method_rescan_20260918/lynn_v2_seed0_vs_v46.json",
+      "verdict": "INCONCLUSIVE",
+      "summary": "1 seed cluster: 1 game win, 1 game loss, 0 crash; paired score 0.5. Not a promotion candidate and not evidence that the package is weaker."
+    },
+    {
+      "source": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "decoded_main_sha256": "985630e5a01568f6da562ffb16470d07c8b713914b23be40461fc41a9e4cdbfd",
+      "result_ref": "src/agent/experiments/results/oss_method_rescan_20260918/anhad_seed0_vs_v46.json",
+      "verdict": "WORSE",
+      "summary": "1 seed cluster: 0 wins, 2 losses, 0 crash; mean reward margin -1970.5. No upload."
+    },
+    {
+      "source": "sunil123kumar/kaggriculture-v8",
+      "decoded_main_sha256": "4b5402888feeb4170dce38f34bebe56788b62ca287139fce7db72df8eb89bb96",
+      "verdict": "DUPLICATE_PAYLOAD",
+      "summary": "Decoded payload matches the already screened Ahmed V48 payload. No new promotion candidate."
+    },
+    {
+      "source": "alperen5252525/kaggriculture-before-dawn-stock-cash-sales",
+      "decoded_main_sha256": null,
+      "verdict": "NO_AGENT_EXTRACTED",
+      "summary": "Notebook embeds a self-decoding single-file package, but the static extractor did not recover main.py. No runtime result was accepted."
+    }
+  ],
+  "method_harvest": [
+    {
+      "source": "lynnsakurai/farming-score-v2-a-better-approach",
+      "status": "STATIC_CONFIRMED",
+      "observation": "A large route-replay chassis accumulates many credited experiments; visible additions include conservative market microstructure, front-loading executable sales, reserve-sale tracking, mirror-revenue probing, insertion-ledger recovery, bounded livestock substitution, and terminal planning.",
+      "assumption": "Small market-timing and terminal-recovery guards can preserve the parent tape while improving cash realization in recurring late or same-turn states.",
+      "falsifiable_prediction": "On states where the parent has executable inventory and a next-turn sale or market-race conflict, the guarded action changes and never reduces parent delivery on the protected prefix.",
+      "solution": "State-gated wrappers around a frozen multi-route tape, including bounded terminal planning and recovery.",
+      "intuition_verdict": "QUESTIONABLE",
+      "composable": "state_function",
+      "ablatable": "partially",
+      "measured": "Seed-0 paired screen is symmetric 1W/1L; no net evidence of package gain.",
+      "attribution": "lynnsakurai/farming-score-v2-a-better-approach",
+      "promotion": "NO_UPLOAD"
+    },
+    {
+      "source": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "status": "STATIC_CONFIRMED",
+      "observation": "The notebook provides a large loadable autonomous-agent implementation, but its full package loses both seed-0 seats to V46.",
+      "assumption": "A more autonomous policy can replace or improve a fixed route without first matching its economic and market timing invariants.",
+      "falsifiable_prediction": "Against the fixed-route control on unseen seeds, the autonomous policy should improve paired win rate without increasing illegal actions or runtime failures.",
+      "solution": "A standalone autonomous agent implementation.",
+      "intuition_verdict": "SPECULATIVE",
+      "composable": "unknown",
+      "ablatable": "unknown",
+      "measured": "Seed-0: 0W/2L, 0 crash; not evidence for the direction.",
+      "attribution": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "promotion": "NO_UPLOAD"
+    },
+    {
+      "source": "alperen5252525/kaggriculture-before-dawn-stock-cash-sales",
+      "status": "UNVERIFIED_CLAIM",
+      "observation": "Notebook text describes a funded opening plus six-turn sale advance integrated with a four-layer farming base and reports 78W/2L/0T on 80 local confirmation games; both losses were against its stated live release.",
+      "assumption": "Funding the opening and advancing sales can win the market race while preserving stock, pickup, and continuation safety.",
+      "falsifiable_prediction": "A recovered package should beat V46 on fresh seeds while retaining zero crash/illegal-action behavior; gains should concentrate in opening cash and early sale-race states.",
+      "solution": "Offline integration of funded opening and six-turn sale advance with a frozen public base.",
+      "intuition_verdict": "SOUND",
+      "composable": "state_function",
+      "ablatable": "claimed, not independently verified",
+      "measured": "Author claim only; 78W/2L/0T is UNVERIFIED_CLAIM and cannot authorize upload.",
+      "attribution": "alperen5252525/kaggriculture-before-dawn-stock-cash-sales",
+      "promotion": "NO_UPLOAD_UNTIL_EXTRACTION"
+    },
+    {
+      "source": "sunil123kumar/kaggriculture-v8",
+      "status": "STATIC_CONFIRMED",
+      "observation": "The payload is a duplicate of Ahmed V48, while the notebook describes dead sale-order slots and duplicate-order consolidation.",
+      "assumption": "Removing non-executable sale slots and consolidating duplicate orders can free capacity for executable cash-product sales without disturbing route semantics.",
+      "falsifiable_prediction": "On states with dead or duplicate sale slots, the normalized order list should have fewer occupied slots and no lower executable sale quantity than the parent.",
+      "solution": "Dead-order-slot cleanup and sale-order consolidation.",
+      "intuition_verdict": "SOUND",
+      "composable": "state_function",
+      "ablatable": "yes in principle",
+      "measured": "No new payload effect; author held-out-game claim remains UNVERIFIED_CLAIM.",
+      "attribution": "sunil123kumar/kaggriculture-v8",
+      "promotion": "NO_UPLOAD_DUPLICATE_PAYLOAD"
+    }
+  ],
+  "decision": "NO_UPLOAD",
+  "reason": "No newly scanned package has a promotion result that beats V46. The rescan did find method signals, including one notebook whose static extraction likely missed a self-decoding package; that item requires extraction repair before runtime screening.",
+  "next_action": "Repair the extractor for self-decoding notebook packages, recover Alperen's main.py, then run the standard seed-0 screen before considering any broader confirmation."
+}
