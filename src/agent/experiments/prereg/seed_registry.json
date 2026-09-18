@@ -640,14 +640,14 @@
     "mid_season_sell_release_20260919": {
       "card": "CARD-MID-SEASON-SELL-RELEASE-20260919",
       "branch": "exp/win/mid-season-sell-release",
-      "stage_0_executable": {"lo": 6372, "hi": 6379, "sealed_unread": true},
+      "stage_0_executable": {"lo": 6372, "hi": 6375, "consumed": true, "unused": {"lo": 6376, "hi": 6379}},
       "stage_p_train": {"lo": 6380, "hi": 6387, "sealed_unread": true},
       "stage_p_validation": {"lo": 6388, "hi": 6395, "sealed_unread": true},
       "stage_s_holdout": {"lo": 6396, "hi": 6403, "sealed_unread": true},
       "promotion_h2h": {"lo": 6404, "hi": 6419, "sealed_unread": true},
       "held_unused": {"lo": 6360, "hi": 6371},
-      "status": "PLAN_READY",
-      "note": "Fresh disjoint blocks reserved before implementation. 6340-6355 were consumed by CARD-ORACLE-CEILING-PROBE-20260919 and 6356-6359 by design-time parent economics on the probe branch, so neither may serve as a gate sample here. No seed in 6360-6419 has been read."
+      "status": "DECIDED_REJECT_STAGE0_NO_MEASURABLE_GAIN",
+      "note": "6372-6375 consumed by Stage 0. 6376-6383, 6388-6395, 6396-6403 and 6404-6419 were never read and stay reserved for any future card that re-enters this axis. Blocks 6340-6355 consumed by CARD-ORACLE-CEILING-PROBE-20260919, 6356-6359 by design-time parent economics. 6340-6355 were consumed by CARD-ORACLE-CEILING-PROBE-20260919 and 6356-6359 by design-time parent economics on the probe branch, so neither may serve as a gate sample here. No seed in 6360-6419 has been read."
     },
     "v46_module_attribution": {
       "card": "CARD-V46-MODULE-ATTRIBUTION",

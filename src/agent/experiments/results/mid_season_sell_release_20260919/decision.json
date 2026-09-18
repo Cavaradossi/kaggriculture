@@ -1,0 +1,59 @@
+{
+ "schema_version": 1,
+ "kind": "mid_season_sell_release_decision",
+ "card": "CARD-MID-SEASON-SELL-RELEASE-20260919",
+ "captured_at": "2026-09-18T17:20:09.651902+00:00",
+ "source": "python tools/mid_season_sell_release_stage0.py --seeds 6372-6375 (see stage0.json source field)",
+ "status": "DECIDED_REJECT_STAGE0_NO_MEASURABLE_GAIN",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "gate_result": {
+  "cells": 24,
+  "all_done_no_crash": true,
+  "zero_terminal_leak": true,
+  "every_cell_triggered": true,
+  "mean_gain_pct": -0.096,
+  "required_floor_pct": 2.0,
+  "pass": false
+ },
+ "by_examiner": {
+  "tschinkel-router": {
+   "cells": 8,
+   "mean_gain_pct": -0.121,
+   "median_gain_pct": -0.058,
+   "cells_with_gain_at_or_above_floor": 0,
+   "max_leak_total": 0,
+   "min_triggered_steps": 11,
+   "shop_world_changed": 0
+  },
+  "ahmed-v46": {
+   "cells": 8,
+   "mean_gain_pct": -0.114,
+   "median_gain_pct": 0.5,
+   "cells_with_gain_at_or_above_floor": 0,
+   "max_leak_total": 0,
+   "min_triggered_steps": 11,
+   "shop_world_changed": 0
+  },
+  "king-buy30": {
+   "cells": 8,
+   "mean_gain_pct": -0.054,
+   "median_gain_pct": 0.026,
+   "cells_with_gain_at_or_above_floor": 0,
+   "max_leak_total": 0,
+   "min_triggered_steps": 11,
+   "shop_world_changed": 0
+  }
+ },
+ "seeds_read": "6372-6375 only. Blocks 6380-6387, 6388-6395, 6396-6403, 6404-6419 remain sealed and unread, as the preregistered stop rule requires.",
+ "why_this_matters": [
+  "the stop gate did its job: a falsifiable prediction about a production candidate was answered in 112 seconds and 48 games, before any promotion seed was spent and without touching production",
+  "shop world never changed across 24 cells, so for interventions that only edit market orders the same-seed pairing is genuinely clean; the known shop-randomness coupling does not confound this class",
+  "together with the two earlier closures, this says the oracle timing bound is largely unreachable without future information: within a window, price conditional on our own recent history carries almost no exploitable signal"
+ ],
+ "consequence": "do not proceed to Stage P. The window-internal sell-timing family is closed on this chassis by executable measurement. Volume and mix remain the only large axis not yet tested, because measurement so far held physical output fixed.",
+ "artifacts": [
+  "src/agent/experiments/results/mid_season_sell_release_20260919/stage0.json"
+ ],
+ "no_upload": "no package was produced, no submission was made, production and incumbent state unchanged"
+}

@@ -1,0 +1,640 @@
+{
+ "schema_version": 1,
+ "kind": "mid_season_sell_release_stage0",
+ "card": "CARD-MID-SEASON-SELL-RELEASE-20260919",
+ "captured_at": "2026-09-18T17:19:32.774424+00:00",
+ "source": "tools/mid_season_sell_release_stage0.py --parent .research/frozen_parents/pipe7_repaired_main.py --parent-sha 5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0 --examiner tschinkel-router=tests/fixtures/submissions/tschinkel/main.py=e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e --examiner ahmed-v46=D:/project/kaggriculture/.research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py=735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6 --examiner king-buy30=tests/fixtures/submissions/king/main.py=f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def --seeds 6372-6375 --workers 4 --out src/agent/experiments/results/mid_season_sell_release_20260919",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "parent": {
+  "path": "D:\\project\\Kaggriculture.mid-season-sell-release\\.research\\frozen_parents\\pipe7_repaired_main.py",
+  "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+ },
+ "examiners": [
+  {
+   "label": "tschinkel-router",
+   "path": "D:\\project\\Kaggriculture.mid-season-sell-release\\tests\\fixtures\\submissions\\tschinkel\\main.py",
+   "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+  },
+  {
+   "label": "ahmed-v46",
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s\\capture-b1kpxtll\\main.py",
+   "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6"
+  },
+  {
+   "label": "king-buy30",
+   "path": "D:\\project\\Kaggriculture.mid-season-sell-release\\tests\\fixtures\\submissions\\king\\main.py",
+   "source_sha256": "f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def"
+  }
+ ],
+ "frozen_rule_constants": {
+  "window_steps": [
+   432,
+   576
+  ],
+  "eligible_products": [
+   "WOOL",
+   "STRAWBERRY",
+   "MILK"
+  ],
+  "withheld_fraction": 0.5,
+  "release_ratio_of_window_best": 0.95,
+  "max_held_steps": 24,
+  "shed_release_pressure": 90,
+  "force_release_near_window_end": 24
+ },
+ "wall_seconds": 112.28677289999905,
+ "episodes": 48,
+ "gate": {
+  "cells_expected": 24,
+  "cells_done": 24,
+  "all_done_no_crash": true,
+  "zero_terminal_leak": true,
+  "every_cell_triggered": true,
+  "mean_gain_pct": -0.096,
+  "measurable_floor_pct": 2.0,
+  "pass": false
+ },
+ "by_examiner": {
+  "tschinkel-router": {
+   "cells": 8,
+   "mean_gain_pct": -0.121,
+   "median_gain_pct": -0.058,
+   "cells_with_gain_at_or_above_floor": 0,
+   "max_leak_total": 0,
+   "min_triggered_steps": 11,
+   "shop_world_changed": 0
+  },
+  "ahmed-v46": {
+   "cells": 8,
+   "mean_gain_pct": -0.114,
+   "median_gain_pct": 0.5,
+   "cells_with_gain_at_or_above_floor": 0,
+   "max_leak_total": 0,
+   "min_triggered_steps": 11,
+   "shop_world_changed": 0
+  },
+  "king-buy30": {
+   "cells": 8,
+   "mean_gain_pct": -0.054,
+   "median_gain_pct": 0.026,
+   "cells_with_gain_at_or_above_floor": 0,
+   "max_leak_total": 0,
+   "min_triggered_steps": 11,
+   "shop_world_changed": 0
+  }
+ },
+ "cells": [
+  {
+   "seed": 6372,
+   "seat": 0,
+   "examiner": "tschinkel-router",
+   "status": "done",
+   "parent_cash": 85984.0,
+   "candidate_cash": 85856.0,
+   "gain": -128.0,
+   "gain_pct_of_parent": -0.148864905098623,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 14,
+   "withheld_units": 39,
+   "released_units": 39,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6372,
+   "seat": 0,
+   "examiner": "ahmed-v46",
+   "status": "done",
+   "parent_cash": 85311.0,
+   "candidate_cash": 85191.0,
+   "gain": -120.0,
+   "gain_pct_of_parent": -0.14066181383408938,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 13,
+   "withheld_units": 33,
+   "released_units": 33,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6372,
+   "seat": 0,
+   "examiner": "king-buy30",
+   "status": "done",
+   "parent_cash": 74685.0,
+   "candidate_cash": 74477.0,
+   "gain": -208.0,
+   "gain_pct_of_parent": -0.278503046127067,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 11,
+   "withheld_units": 33,
+   "released_units": 33,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6372,
+   "seat": 1,
+   "examiner": "tschinkel-router",
+   "status": "done",
+   "parent_cash": 85984.0,
+   "candidate_cash": 85856.0,
+   "gain": -128.0,
+   "gain_pct_of_parent": -0.148864905098623,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 14,
+   "withheld_units": 39,
+   "released_units": 39,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6372,
+   "seat": 1,
+   "examiner": "ahmed-v46",
+   "status": "done",
+   "parent_cash": 85311.0,
+   "candidate_cash": 85191.0,
+   "gain": -120.0,
+   "gain_pct_of_parent": -0.14066181383408938,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 13,
+   "withheld_units": 33,
+   "released_units": 33,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6372,
+   "seat": 1,
+   "examiner": "king-buy30",
+   "status": "done",
+   "parent_cash": 74685.0,
+   "candidate_cash": 74477.0,
+   "gain": -208.0,
+   "gain_pct_of_parent": -0.278503046127067,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 11,
+   "withheld_units": 33,
+   "released_units": 33,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6373,
+   "seat": 0,
+   "examiner": "tschinkel-router",
+   "status": "done",
+   "parent_cash": 117987.0,
+   "candidate_cash": 117919.0,
+   "gain": -68.0,
+   "gain_pct_of_parent": -0.057633468093942555,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 14,
+   "withheld_units": 45,
+   "released_units": 45,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6373,
+   "seat": 0,
+   "examiner": "ahmed-v46",
+   "status": "done",
+   "parent_cash": 117822.0,
+   "candidate_cash": 115816.0,
+   "gain": -2006.0,
+   "gain_pct_of_parent": -1.7025682809662033,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 14,
+   "withheld_units": 48,
+   "released_units": 48,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6373,
+   "seat": 0,
+   "examiner": "king-buy30",
+   "status": "done",
+   "parent_cash": 127817.0,
+   "candidate_cash": 127873.0,
+   "gain": 56.0,
+   "gain_pct_of_parent": 0.04381263838143596,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 18,
+   "withheld_units": 60,
+   "released_units": 60,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6373,
+   "seat": 1,
+   "examiner": "tschinkel-router",
+   "status": "done",
+   "parent_cash": 117987.0,
+   "candidate_cash": 117919.0,
+   "gain": -68.0,
+   "gain_pct_of_parent": -0.057633468093942555,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 14,
+   "withheld_units": 45,
+   "released_units": 45,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6373,
+   "seat": 1,
+   "examiner": "ahmed-v46",
+   "status": "done",
+   "parent_cash": 117822.0,
+   "candidate_cash": 115816.0,
+   "gain": -2006.0,
+   "gain_pct_of_parent": -1.7025682809662033,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 14,
+   "withheld_units": 48,
+   "released_units": 48,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6373,
+   "seat": 1,
+   "examiner": "king-buy30",
+   "status": "done",
+   "parent_cash": 127817.0,
+   "candidate_cash": 127873.0,
+   "gain": 56.0,
+   "gain_pct_of_parent": 0.04381263838143596,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 18,
+   "withheld_units": 60,
+   "released_units": 60,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6374,
+   "seat": 0,
+   "examiner": "tschinkel-router",
+   "status": "done",
+   "parent_cash": 95721.0,
+   "candidate_cash": 95689.0,
+   "gain": -32.0,
+   "gain_pct_of_parent": -0.033430490696921264,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 16,
+   "withheld_units": 49,
+   "released_units": 49,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6374,
+   "seat": 0,
+   "examiner": "ahmed-v46",
+   "status": "done",
+   "parent_cash": 90374.0,
+   "candidate_cash": 91176.0,
+   "gain": 802.0,
+   "gain_pct_of_parent": 0.8874233739792419,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 16,
+   "withheld_units": 49,
+   "released_units": 49,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6374,
+   "seat": 0,
+   "examiner": "king-buy30",
+   "status": "done",
+   "parent_cash": 92867.0,
+   "candidate_cash": 92860.0,
+   "gain": -7.0,
+   "gain_pct_of_parent": -0.0075376613867143335,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 14,
+   "withheld_units": 38,
+   "released_units": 38,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6374,
+   "seat": 1,
+   "examiner": "tschinkel-router",
+   "status": "done",
+   "parent_cash": 95721.0,
+   "candidate_cash": 95689.0,
+   "gain": -32.0,
+   "gain_pct_of_parent": -0.033430490696921264,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 16,
+   "withheld_units": 49,
+   "released_units": 49,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6374,
+   "seat": 1,
+   "examiner": "ahmed-v46",
+   "status": "done",
+   "parent_cash": 90374.0,
+   "candidate_cash": 91176.0,
+   "gain": 802.0,
+   "gain_pct_of_parent": 0.8874233739792419,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 16,
+   "withheld_units": 49,
+   "released_units": 49,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6374,
+   "seat": 1,
+   "examiner": "king-buy30",
+   "status": "done",
+   "parent_cash": 92867.0,
+   "candidate_cash": 92860.0,
+   "gain": -7.0,
+   "gain_pct_of_parent": -0.0075376613867143335,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 14,
+   "withheld_units": 38,
+   "released_units": 38,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6375,
+   "seat": 0,
+   "examiner": "tschinkel-router",
+   "status": "done",
+   "parent_cash": 83327.0,
+   "candidate_cash": 83124.0,
+   "gain": -203.0,
+   "gain_pct_of_parent": -0.24361851500714055,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 11,
+   "withheld_units": 37,
+   "released_units": 37,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6375,
+   "seat": 0,
+   "examiner": "ahmed-v46",
+   "status": "done",
+   "parent_cash": 82141.0,
+   "candidate_cash": 82552.0,
+   "gain": 411.0,
+   "gain_pct_of_parent": 0.5003591385544369,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 11,
+   "withheld_units": 37,
+   "released_units": 37,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6375,
+   "seat": 0,
+   "examiner": "king-buy30",
+   "status": "done",
+   "parent_cash": 77402.0,
+   "candidate_cash": 77422.0,
+   "gain": 20.0,
+   "gain_pct_of_parent": 0.02583912560398956,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 11,
+   "withheld_units": 26,
+   "released_units": 26,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6375,
+   "seat": 1,
+   "examiner": "tschinkel-router",
+   "status": "done",
+   "parent_cash": 83327.0,
+   "candidate_cash": 83124.0,
+   "gain": -203.0,
+   "gain_pct_of_parent": -0.24361851500714055,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 11,
+   "withheld_units": 37,
+   "released_units": 37,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6375,
+   "seat": 1,
+   "examiner": "ahmed-v46",
+   "status": "done",
+   "parent_cash": 82141.0,
+   "candidate_cash": 82552.0,
+   "gain": 411.0,
+   "gain_pct_of_parent": 0.5003591385544369,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 11,
+   "withheld_units": 37,
+   "released_units": 37,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  },
+  {
+   "seed": 6375,
+   "seat": 1,
+   "examiner": "king-buy30",
+   "status": "done",
+   "parent_cash": 77402.0,
+   "candidate_cash": 77422.0,
+   "gain": 20.0,
+   "gain_pct_of_parent": 0.02583912560398956,
+   "all_done": true,
+   "candidate_leak_total": 0,
+   "candidate_leak": {
+    "shed": 0,
+    "carried": 0,
+    "unharvested": 0,
+    "total": 0
+   },
+   "triggered_steps": 11,
+   "withheld_units": 26,
+   "released_units": 26,
+   "still_held_at_end": {},
+   "shop_world_changed": false
+  }
+ ]
+}
