@@ -192,6 +192,19 @@ student，配 schema、fallback 和 OOD 回退。真正推迟到 Stage 4 的，�
 4. 两种收益分别处理：完整包值得采用，就验证完整包；某个方法值得移植，就记录其前置条件、依赖和实际修改，再与完整来源、父包及候选比较。
 5. 新强包出现时，先作为考官和下一次底盘选择的候选。当前自研实验保持父版本冻结，不因开源更新中途重置。
 
+【09-18 增补】开源 intake 必须同时产出两张表，不能只做上传筛选：
+
+- **Promotion screen**：完整包是否可运行、是否打赢当前 promotion control、是否进入 release gate。
+- **Method harvest**：无论完整包强弱，记录它是否证明了一种可复用方法形态，例如离线训练后导出
+  route/option selector、终局有界规划、支配证书、动态执行器、遥测/回放诊断、反事实 runner、
+  多路线计划库或市场微观结构实验。
+
+`WORSE`、`INCONCLUSIVE`、`no_agent_extracted`、`CRASH`、`DUPLICATE_PAYLOAD` 只关闭完整包上传路径，
+**不自动关闭方法价值**。若 notebook 本身是分析/方法本，或 attached Dataset 才包含真实资产，
+仍要记录其方法信号、输入输出、证据状态和可证伪下一步。mzcao7 的 LightGBM/XGBoost route selector
+和 EcoBot v7 Dataset 复查是本规则的触发案例：前者不强于 V46，但证明了轻量 selector 提交形态；
+后者不强于 V46，但暴露了 notebook-only 提取会漏掉 Dataset agent。
+
 同族强包提供区分细小收益的能力；族外考官检验泛化。弱考官饱和时保留作基本检查，不继续靠增加同类对局制造"验证充分"的印象。
 
 ### 【09-16 增补】3.1 开源线的当前定位

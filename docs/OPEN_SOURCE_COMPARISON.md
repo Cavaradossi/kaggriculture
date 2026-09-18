@@ -28,6 +28,20 @@
 `ablatable=true`、可证伪测试和实测状态；`action_sequence` 行只作血缘/诊断，
 不得直接缝合。
 
+完整包强度和方法价值分开登记。一个来源即使在 H2H 中 `WORSE`、只与已知 payload 重复、
+notebook 本体 `no_agent_extracted`、或缺少可上传入口，仍可能证明某种研究方向值得投入。
+这类条目应登记为 `method_signal`，至少写明：
+
+- 它声称或实现的方法形态（例如 offline teacher、GBDT/RL/selector、动态规划、终局搜索、
+  支配证书、遥测工具、回放特征工程、市场微观结构实验）；
+- 可见输入和输出是否符合 ONLINE 信息边界；
+- 作者自述、静态代码、Dataset 资产、运行探针和闭环结果分别处于哪一层证据；
+- 能把它升级或证伪的最小实验。
+
+因此 `NO_UPLOAD` 不是 `NO_INSIGHT`。对分析 notebook，要记录可迁移方法而不是把它们混入天梯；
+对 Dataset-backed notebook，要先拉取附属资产再判断是否真无 agent。mzcao7 和 EcoBot v7
+复查后形成的规则是：notebook-only 提取失败只能关闭本次直接上传，不能关闭方法账本登记。
+
 辅助工具：`python tools/oss_mechanism_inventory.py --validate` 校验账本，
 `--diff <from_node> <to_node>` 输出版本新增/删除/修改机制，
 `--stitch-queue` 只列出达到缝合最低门槛的机制。
