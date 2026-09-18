@@ -1,0 +1,46 @@
+Loading environment open_spiel_env failed: No module named 'pyspiel'
+Loading environment open_spiel_env failed: No module named 'pyspiel'
+Loading environment open_spiel_env failed: No module named 'pyspiel'
+rewards: [85311.0, 85579.0]
+
+product      inv inv@d3 inv@d12 inv@d18 inv@d24 inv@d29 | price p@d3  p@d12  p@d18  p@d24  p@d29
+TOMATO              9997    9988    9982    9976    9971  |      60     61     62     63     63
+STRAWBERRY          9997    9934    9918   10008    9979  |     135    188    196    105    158
+CARROT              9997    9988    9982    9976   10013  |      35     36     36     37     31
+WHEAT               9976    9720    9666    9666    9839  |      30     42     43     43     38
+MELON               9997   10132   10126   10120   10115  |     262     76     91    106    118
+WOOL                9997   10028   10058   10060   10060  |     212    154      5      1      1
+MILK                9997   10012   10064   10066   10076  |     175    135     26     22      1
+FERTILIZER         10016   10148   10302   10384   10466  |      97     70     40     23      7
+
+TOMATO: inventory at day18 = 9982, price 62, base 60, I0 10000, T 200, side scarce (below I0)
+    adding     0 units -> price   62, gross        0, marginal on last block       0
+    adding   100 units -> price   37, gross     3700, marginal on last block    3700
+    adding   300 units -> price   17, gross     5100, marginal on last block    5100
+    adding   600 units -> price    1, gross      600, marginal on last block     600
+    adding  1200 units -> price    1, gross     1200, marginal on last block    1200
+    adding  2400 units -> price    1, gross     2400, marginal on last block    2400
+
+STRAWBERRY: inventory at day18 = 9918, price 196, base 120, I0 10000, T 100, side scarce (below I0)
+    adding     0 units -> price  196, gross        0, marginal on last block       0
+    adding   100 units -> price   85, gross     8500, marginal on last block    8500
+    adding   300 units -> price    1, gross      300, marginal on last block     300
+    adding   600 units -> price    1, gross      600, marginal on last block     600
+    adding  1200 units -> price    1, gross     1200, marginal on last block    1200
+    adding  2400 units -> price    1, gross     2400, marginal on last block    2400
+
+CARROT: inventory at day18 = 9982, price 36, base 35, I0 10000, T 450, side scarce (below I0)
+    adding     0 units -> price   36, gross        0, marginal on last block       0
+    adding   100 units -> price   25, gross     2500, marginal on last block    2500
+    adding   300 units -> price   16, gross     4800, marginal on last block    4800
+    adding   600 units -> price    7, gross     4200, marginal on last block    4200
+    adding  1200 units -> price    1, gross     1200, marginal on last block    1200
+    adding  2400 units -> price    1, gross     2400, marginal on last block    2400
+
+MELON: inventory at day18 = 10126, price 91, base 250, I0 10000, T 300, side glut
+    adding     0 units -> price   91, gross        0, marginal on last block       0
+    adding   100 units -> price    1, gross      100, marginal on last block     100
+    adding   300 units -> price    1, gross      300, marginal on last block     300
+    adding   600 units -> price    1, gross      600, marginal on last block     600
+    adding  1200 units -> price    1, gross     1200, marginal on last block    1200
+    adding  2400 units -> price    1, gross     2400, marginal on last block    2400

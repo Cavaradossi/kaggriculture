@@ -1,0 +1,149 @@
+{
+  "card_id": "CARD-FRONT-LOADED-SALE-RELEASE-20260919",
+  "title": "Sell produce while its price is still near its seasonal high",
+  "branch": "exp/win/front-loaded-sale-release",
+  "preregistered_at_utc": "2026-09-18T17:24:47Z",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "Stage 0 executable gate, Stage P train and validation non-inferiority, Stage S holdout improvement, direct promotion-control head to head, release verification, fresh latest-two audit",
+  "problem_ids": ["MARKET-01", "EVAL-01", "POLICY-01", "MECH-01", "VALUE-01"],
+
+  "what_changed_since_the_last_card": {
+    "rejected_direction": "CARD-MID-SEASON-SELL-RELEASE-20260919 withheld stock to sell later and averaged -0.096 percent. That rule only ever moved sales to a LATER step.",
+    "measurement_that_flips_the_sign": "A design-time probe on the frozen parent (tools/crop_mix_room_probe.py, seed 6372, live V46 opponent) shows prices fall almost monotonically across the season and the market is razor thin around the shared reference inventory: WOOL quoted 212 at day 3, 154 at day 12, 5 at day 18, 1 by day 24. MILK 175, 135, 26, 22, 1. FERTILIZER 97, 70, 40, 23, 7.",
+    "why_scaling_up_the_priciest_crop_is_not_the_opportunity": "TOMATO realised 3.2x its base only because its market inventory sits a few dozen units below the reference point. The engine's own curve says adding 100 tomato units takes 62 to 37, 300 units to 17, 600 units to the 1 floor. The same holds for strawberry: 196 to 85 at plus 100 units, to 1 at plus 300. So the high prices are an equilibrium of a near-balanced market, not a niche to pour volume into.",
+    "the surviving hypothesis": "the exploitable margin is when the same volume is released, not how much. Moving sales earlier, while price is still near its own seasonal high, is the direction the data supports."
+  },
+
+  "observation": [
+    "market inventory for every product stays within roughly 150 units of the shared reference level, and the price curve scale is only 100 to 450 units, so a single farm's output can move its own price by an order of magnitude",
+    "the parent's realised average prices are far above the end-of-season floor for animal products, meaning most of its value is captured early and the late-season stock sells near nothing",
+    "the parent's own terminal liquidation already exists, so nothing is left unsold; the question is only the price at which each unit leaves",
+    "withholding sales does not reduce the shed pressure problem, but front-loading it also frees shed capacity earlier, which is a second effect to watch rather than assume"
+  ],
+
+  "assumption": "for the non-feed products, releasing currently-held shed stock at the earliest step whose quote is close to that product's best quote observed so far in the season raises final cash, because the price path is downward and the parent's own schedule sells too late.",
+
+  "falsifiable_prediction": "compared with the frozen parent, front-loading eligible sales raises final cash by at least 2.0 percent of parent cash on average across 24 cells of four seeds, both seats, three live examiners, with zero non-DONE result, zero terminal leak and at least one trigger per cell. If it does not, releasing earlier is no better than releasing later and the entire sell-schedule axis is closed on this chassis, in both directions.",
+
+  "amendment_1_design_time_correction_before_any_gate_seed": {
+    "recorded_at_utc": "2026-09-18T17:38:30Z",
+    "what_was_wrong": "The observation above said market prices 'fall almost monotonically across the season'. The probe was re-run on this branch and committed to src/agent/experiments/results/front_loaded_sale_release_20260919/design_time_price_path_parent.txt, and that statement is only true for the animal products and the input good. Quoted price by day 3/12/18/24/29: WOOL 212,154,5,1,1; MILK 175,135,26,22,1; FERTILIZER 97,70,40,23,7, but TOMATO 60,61,62,63,63; CARROT 35,36,36,37,31; WHEAT 30,42,43,43,38; STRAWBERRY 135,188,196,105,158; MELON 262,76,91,106,118.",
+    "what_this_changes": "The timing benefit this card hopes for is carried by WOOL, MILK and STRAWBERRY, whose quoted path falls well below its own seasonal best and, for the two animal products, ends at the one dollar floor. The flat crops have no timing benefit to collect.",
+    "what_this_does_not_change": "The rule, its constants, the eligible product list, the window, the gate and the seed blocks are unchanged. Narrowing the product list to the three declining products after seeing the probe would be tuning on the observation that motivated the card, so the list stays as first written.",
+    "second_justification_for_the_flat_crops": "The engine quotes each sold unit at the market inventory before that unit is added, so a single large bundle walks its own price down inside one step. Releasing a holding as soon as it lands produces many small lots instead of a few large ones. That is a real, separate mechanism, and the gate is what decides whether it pays.",
+    "status": "This is a correction of a mis-stated design-time observation, recorded before any candidate outcome was measured. It is not a result-driven amendment."
+  },
+
+  "unique_change": "the quantity and step of SELL orders for a named set of products may be increased at an early step using stock already in the shed. Nothing else changes: production, watering, harvest, building, feeding, care, hiring, land, movement, the two feed and input products WHEAT and FERTILIZER, all behaviour outside the rule, and the parent's terminal liquidation stay exactly as in the frozen parent. The parent's own schedule remains candidate zero and the fallback.",
+
+  "algorithm": {
+    "active_window_steps": [144, 576],
+    "eligible_products": ["CARROT", "TOMATO", "STRAWBERRY", "MELON", "EGG", "MILK", "WOOL"],
+    "excluded_products_and_why": ["WHEAT is animal feed and selling it early can starve the herd within two days", "FERTILIZER is a production input and is left to the parent"],
+    "observable_inputs": [
+      "own shed quantity per product",
+      "current quoted public price per product",
+      "the running maximum quoted price for each product since step 0, computed from the same public price series",
+      "remaining market order slots this turn",
+      "step index only to open and close the window"
+    ],
+    "forbidden_inputs": [
+      "hidden episode seed or episode identifier",
+      "opponent private inventory or any hidden state",
+      "any future price, shop unlock or reward",
+      "outcomes of any episode used to select the constants",
+      "any online search, fitting, file or network access"
+    ],
+    "release_rule": "at each step inside the window, for each eligible product whose current quote is at least FRONT_LOAD_RATIO of its own running seasonal maximum, and whose current quote is above the one dollar floor plus a two unit margin, sell the entire current shed holding of that product. This is added to the parent's own order for that product when one exists, otherwise appended while fewer than ten orders are present, and otherwise skipped without dropping any parent order.",
+    "frozen_constants": {
+      "FRONT_LOAD_RATIO": 0.9,
+      "MINIMUM_PRICE_ABOVE_FLOOR": 3,
+      "MAX_MARKET_ORDERS_PER_TURN": 10
+    },
+    "no_op_guarantee": "if the rule never fires the candidate must be bit-identical to the parent, and this is asserted by a direct comparison before any paired statistic is taken"
+  },
+
+  "controls_and_examiners": {
+    "frozen_parent": {
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "submission_id": 56280528,
+      "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+      "role": "frozen parent, mechanism control, operator-designated hard promotion control"
+    },
+    "promotion_control": "re-query latest-two before the promotion head to head. The repaired parent is mandatory. Any stronger recoverable in-slot package found then is an additional mandatory control; by recorded head to head the isolated V46 lineage is stronger than the parent, submission 56289850, source sha256 735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6.",
+    "heterogeneous_examiners": [
+      "tschinkel router, tests/fixtures/submissions/tschinkel/main.py, sha256 e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
+      "isolated V46 capture, sha256 735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+      "king buy30, tests/fixtures/submissions/king/main.py, sha256 f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def, reported separately and never alone, because King-family mirrors carry no ranking information"
+    ],
+    "identity_rules": [
+      "every file is hash-checked against these values at run time after newline normalisation",
+      "three rows in the opponent shelf currently register hashes that do not match their own paths, so shelf rows are not trusted as identity; only verified paths are used",
+      "both seats are run but count as one cluster per seed, not two samples",
+      "PYTHONHASHSEED is pinned before any child starts and isolated agents are reloaded on reset"
+    ]
+  },
+
+  "data": {
+    "seeds_read_elsewhere": "6340-6355 consumed by the ceiling card, 6356-6359 design-time parent economics, 6372-6375 consumed by the rejected withhold rule, and up to 6435 used by earlier OSS screen work on main. None of these may be reused here.",
+    "stage_0_executable": {"lo": 6500, "hi": 6507, "sealed_unread": true, "planned_use": "6500-6503"},
+    "stage_p_train": {"lo": 6508, "hi": 6515, "sealed_unread": true},
+    "stage_p_validation": {"lo": 6516, "hi": 6523, "sealed_unread": true},
+    "stage_s_holdout": {"lo": 6524, "hi": 6531, "sealed_unread": true},
+    "promotion_h2h": {"lo": 6532, "hi": 6547, "sealed_unread": true},
+    "split_rules": "Stage 0 may inspect trigger count, realised cash delta, slot exhaustion and runtime only. No seed read at any earlier stage may reappear later. The ratio and floor constants are frozen above and are not re-tuned after seeing a gate result; if Stage 0 fails the card stops."
+  },
+
+  "metrics": [
+    "trigger count and the first trigger step per cell, plus a check that the no-op path reproduces the parent exactly",
+    "paired final-cash difference per seed cluster against the frozen parent",
+    "paired win-draw-loss per seed cluster with Wilson lower bound, reported per examiner and never pooled alone",
+    "mean paired margin and worst-decile margin, as risk rather than gate",
+    "realised mean price per eligible product against the parent's, taken from engine-recorded fills rather than inferred from state differences",
+    "market order slots consumed per turn, and the count of parent orders that were dropped or left unsatisfied",
+    "terminal leak, which must stay zero, plus a herd check: animals lost to under-feeding must not increase",
+    "zero crash, zero illegal action, zero timeout, zero non-DONE result"
+  ],
+
+  "gates": {
+    "stage_0_executable": "four seeds, both seats, three examiners. All DONE and DONE, zero terminal leak, no increase in lost animals, at least one trigger per cell, and mean paired cash gain at least 2.0 percent. Failure closes the sell-schedule axis in both directions and the card stops without reading any promotion seed.",
+    "stage_p_train": "candidate must differ from the parent under the fixed probe and must be non-inferior, which is not the same as not-significantly-worse. Requires paired score at least 0.5 overall and for every individual examiner, mean paired margin not negative, zero hard failures.",
+    "stage_p_validation": "identical frozen gate on eight unread seeds. Any failure stops the card.",
+    "stage_s_holdout": "eight unread seeds must show strict improvement with no examiner stratum collapsing and no protected situation degrading.",
+    "promotion_h2h": "sixteen seeds, both seats, direct head to head against the frozen parent and every other mandatory in-slot control from a fresh query. Anything short of a strict paired win pattern stops the upload.",
+    "release": "full repository release contract, fail-closed submission guard on the canonical hash and a fixed-probe behaviour fingerprint under one identical protocol, plus fresh quota, latest-two and recoverability checks immediately before any upload."
+  },
+
+  "budgets": {
+    "stage_0": "24 cells, two packages each, 48 games, measured at about 4 to 6 seconds per game, so about 2 minutes at four workers",
+    "stage_p_train": "8 seeds x 2 seats x 3 examiners x 2 packages, 96 games",
+    "stage_p_validation": "96 games",
+    "stage_s_holdout": "96 games",
+    "promotion_h2h": "16 seeds x 2 seats per mandatory control",
+    "stop_if": "a batch exceeds its priced wall-clock estimate by half, or any identity or non-DONE failure appears"
+  },
+
+  "stop_conditions": [
+    "Stage 0 mean gain below the measurable floor, in either sign",
+    "any trigger that raises a feed or input hazard, shown by an increase in animals lost or a terminal leak",
+    "any dependence on hidden or future information",
+    "Stage P, Stage S or promotion gate failure",
+    "any source hash mismatch for the parent, a control or an examiner"
+  ],
+
+  "deliverables": [
+    "a candidate wrapper over the frozen parent with explicit parent fallback and a verified no-op path",
+    "Stage 0 result artefact with per-cell triggers, prices and slot usage",
+    "a decision recorded on this card and, if it passes, the later stage artefacts",
+    "a reusable negative or positive result on the sell-schedule axis, written with base, scope, sample size and effect size"
+  ],
+
+  "known_limitations": [
+    "the seasonal price path is produced jointly by both farms and by town demand, so against a different field the slope can be flatter and front-loading can be neutral rather than helpful",
+    "selling a whole holding at one step walks the price within that step, which is exactly what defeated the earlier generous bound; this rule does not model that beyond what the engine enforces",
+    "front-loading empties the shed earlier, which is a real side effect on capacity and on any later parent order that assumed stock was present; those become silent no-ops and are counted rather than assumed harmless",
+    "the direction of this card was chosen after measuring a price trajectory, which is an environment fact, not after measuring any candidate outcome"
+  ]
+}
