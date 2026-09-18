@@ -1,0 +1,148 @@
+{
+  "card_id": "CARD-STABLE-TOP50-HQ-REPLAY-CENSUS",
+  "base_main_commit": "a2d99d935035408e333ec9386d027cba056a6323",
+  "captured_at": "2026-09-18T11:09:33.846221+00:00",
+  "inputs": {
+    "leaderboard_snapshots": [
+      {
+        "path": "replay_catalog/references/leaderboard-2026-09-12.json",
+        "captured_at": "2026-09-12T13:57:40Z"
+      },
+      {
+        "path": "replay_catalog/references/leaderboard-2026-09-17.json",
+        "captured_at": "2026-09-17T13:16:44Z"
+      }
+    ],
+    "stable_cohort_manifest": "replay_catalog/references/stable-top50-hq-cohort-2026-09-18.json",
+    "selection_manifest": "replay_catalog/references/stable-top50-hq-selection-2026-09-18.json",
+    "analysis_input": "replay_catalog/references/stable-top50-hq-analysis-input-2026-09-18.json",
+    "reference_catalog": "replay_catalog/references/stable-top50-hq-2026-09-18.json",
+    "catalog_audit": "REPLAY CATALOG OK: 35 episodes",
+    "raw_episode_count": 35
+  },
+  "cohort": {
+    "stable_top50_count": 7,
+    "stable_window_days": 4.64,
+    "stable_team_ids": [
+      "16718819",
+      "16732403",
+      "16730612",
+      "16640510",
+      "16760569",
+      "16805699",
+      "16730524"
+    ],
+    "current_scan_boundary": "top-21, because all seven frozen cohort members had worst frozen rank <=21; only six remained in the current query result",
+    "current_scanned_stable_teams": 6,
+    "not_currently_in_scan_boundary": [
+      {
+        "team_id": "16730524",
+        "team_name": "THIRD FARM CLUB",
+        "reason": "not present in the current top-21 result; no broadened scan performed"
+      }
+    ]
+  },
+  "loss_scan": {
+    "command_policy": {
+      "losses_per_team": 2,
+      "scan_limit": 20,
+      "minimum_loss_margin": 500.0,
+      "require_winner_top": true
+    },
+    "selected_teams": 6,
+    "qualifying_losses": 12,
+    "scanned_public_total": 37,
+    "winner_top_filter": "pass",
+    "loss_margin_min": 1580.0,
+    "loss_margin_max": 14372.0,
+    "selection_manifest_source": "python tools/sync_top_replays.py --top 21 --losses-per-team 2 --loss-scan-limit 20 --min-loss-margin 500.0 --require-winner-top with the seven frozen team IDs"
+  },
+  "profiles": {
+    "phase_profile": "replay_catalog/references/stable-top50-hq-phase-profile-2026-09-18.json",
+    "branch_profile": "replay_catalog/references/stable-top50-hq-branch-profile-2026-09-18.json",
+    "sequences": 12,
+    "teams": 6,
+    "milestones": {
+      "CREW_8": {
+        "count": 12,
+        "median_day": 6.0
+      },
+      "HERD_10": {
+        "count": 12,
+        "median_day": 6.0
+      },
+      "LAND_2": {
+        "count": 12,
+        "median_day": 6.0
+      },
+      "CREW_10": {
+        "count": 12,
+        "median_day": 8.5
+      },
+      "CROPS_40": {
+        "count": 12,
+        "median_day": 9.0
+      },
+      "LAND_3": {
+        "count": 12,
+        "median_day": 9.0
+      },
+      "LIQUIDATE": {
+        "count": 12,
+        "median_day": 27.0
+      }
+    },
+    "phase_means": {
+      "opening": {
+        "work_share": 0.3581,
+        "move_share": 0.4225,
+        "idle_share": 0.2193,
+        "hands": 4.82,
+        "animals": 5.13,
+        "quadrants": 1.0
+      },
+      "expansion": {
+        "work_share": 0.4300,
+        "move_share": 0.4690,
+        "idle_share": 0.1010,
+        "hands": 8.89,
+        "animals": 11.5,
+        "quadrants": 2.24
+      },
+      "production": {
+        "work_share": 0.5242,
+        "move_share": 0.4010,
+        "idle_share": 0.0748,
+        "hands": 11.11,
+        "animals": 15.27,
+        "quadrants": 3.0
+      },
+      "liquidation": {
+        "work_share": 0.4310,
+        "move_share": 0.4780,
+        "idle_share": 0.0911,
+        "hands": 10.44,
+        "animals": 13.83,
+        "quadrants": 3.0
+      }
+    },
+    "branch_variation": {
+      "common_exact_prefix_steps": 1,
+      "common_macro_prefix_steps": 1,
+      "repeated_states": 423,
+      "exact_max_branches": 2,
+      "macro_max_branches": 2,
+      "macro_pairwise_median_similarity_96_160": 0.0,
+      "macro_pairwise_median_similarity_161_212": 0.0,
+      "macro_pairwise_median_similarity_213_239": 0.0
+    }
+  },
+  "observations": [
+    "The frozen stable top-50 cohort contains seven teams over a 4.64-day window; six remained within the current top-21 query boundary at capture time.",
+    "The quality-filtered reference panel contains 12 losses with margins from 1580 to 14372 coins, and all retained winners passed the current top-boundary filter.",
+    "Across the 12 selected losing seats, CREW_8, HERD_10, and LAND_2 have median day 6; CREW_10 is median day 8.5; CROPS_40 and LAND_3 are median day 9; liquidation is median day 27.",
+    "Macro action similarity has median zero in the 96-160, 161-212, and 213-239 segments, while repeated state signatures have at most two observed branches. This is descriptive variation, not evidence that any branch causes a win."
+  ],
+  "falsifiable_next_question": "Among the observed day6-to-day9 and day27 liquidation divergences, can one single observable option family be defined before seeing terminal reward, preserve parent continuation, and show non-inferiority or gain in a preregistered live-opponent H2H?",
+  "decision_boundary": "This card supplies a quality reference panel and one next-question candidate. It does not rank teams, prove a mechanism, estimate full-field win rate, authorize production, or authorize upload."
+}

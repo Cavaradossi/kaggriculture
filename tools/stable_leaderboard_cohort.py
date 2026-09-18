@@ -24,7 +24,7 @@ def load_snapshot(path: Path, top: int):
                 "team_name": row.get("team_name"),
                 "rank": rank,
                 "score": row.get("score"),
-                "captured_at": captured_at,
+                "captured_at": captured_at.isoformat(),
                 "snapshot": str(path),
             })
     return captured_at, rows
@@ -41,15 +41,16 @@ def stable_cohort(snapshot_paths, top=50, min_days=2.0):
     cohort = []
     min_span = dt.timedelta(days=float(min_days))
     for team_id, rows in teams.items():
-        rows.sort(key=lambda row: row["captured_at"])
-        span = rows[-1]["captured_at"] - rows[0]["captured_at"]
+        rows.sort(key=lambda row: parse_time(row["captured_at"]))
+        span = (parse_time(rows[-1]["captured_at"])
+                - parse_time(rows[0]["captured_at"]))
         if span < min_span:
             continue
         cohort.append({
             "team_id": team_id,
             "team_name_latest": rows[-1]["team_name"],
-            "first_seen": rows[0]["captured_at"].isoformat(),
-            "last_seen": rows[-1]["captured_at"].isoformat(),
+            "first_seen": rows[0]["captured_at"],
+            "last_seen": rows[-1]["captured_at"],
             "span_days": span.total_seconds() / 86400.0,
             "best_rank": min(row["rank"] for row in rows),
             "worst_rank": max(row["rank"] for row in rows),

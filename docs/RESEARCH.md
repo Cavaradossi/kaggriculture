@@ -32,7 +32,7 @@ EcoBot v7 可运行；seed 0 双座位对 V46 为 0W/0D/2L，0 crash，因此不
 
 ## 当前研究卡状态（2026-09-18，Stable top-50 high-quality replay census）
 
-`CARD-STABLE-TOP50-HQ-REPLAY-CENSUS` 已完成 preregistration，class=`DIAGNOSTIC`，
+`CARD-STABLE-TOP50-HQ-REPLAY-CENSUS` 已决定为 `DIAGNOSTIC_ACCEPT_DATA`，class=`DIAGNOSTIC`，
 `submission_capable=false`。观察：`Majkel1337` 已在榜首停留多日，且不像短时藏分包；
 这启发我们不要只看某个榜首名字，而应重点关注 **top-50 且持续在榜至少 2 天** 的稳定高位队列。
 这些队伍长期暴露在 public pool 中，回放更丰富、对局分布更接近真实强者生态，比一次性高分截图或
@@ -63,6 +63,28 @@ EcoBot v7 可运行；seed 0 双座位对 V46 为 0W/0D/2L，0 crash，因此不
 若扫描预算内 stable cohort 大分差败局或 cohort/top-10 互打败局不足，卡仍可
 `DIAGNOSTIC_ACCEPT_DATA_GAP`：这本身说明需要扩大 scan_limit、放宽 winner-in-cohort 过滤，
 或改用稳定高位队伍的胜局/近败局做优势画像，而不是编造弱点。
+
+### 诊断执行结果（2026-09-18）
+
+两份冻结榜单生成 7 个 stable top-50 队伍，时间跨度 4.64 天；当前只读查询中 6 个仍在
+top-21，`THIRD FARM CLUB` 已离开该边界，按预注册没有扩大扫描。6 队共扫描 37 场 public
+episode，保留 12 场分差至少 500 且赢家也在当前查询边界内的 top-seat 败局，分差范围
+`1580..14372`。原始 35 局已生成 reference catalog，并通过
+`REPLAY CATALOG OK: 35 episodes`。
+
+profile 的描述性结果是：12 条败局座位均在 day 6 到达 `CREW_8/HERD_10/LAND_2`，
+`CREW_10` 中位 day 8.5，`CROPS_40/LAND_3` 中位 day 9，清算中位 day 27；
+day4→day10 的宏动作两两中位相似度为 0。它只证明样本有可分析的阶段/动作差异，
+不证明任何分支的因果价值，也不是活对手闭环。
+
+证据：`replay_catalog/references/stable-top50-hq-2026-09-18.json`、
+`stable-top50-hq-selection-2026-09-18.json`、两个 profile 和
+`src/agent/experiments/results/stable_top50_hq_replay_census/`。
+
+卡级决定为 `DIAGNOSTIC_ACCEPT_DATA`。这张卡建立了可审计 reference panel，但连续诊断卡
+之后不自动登记下一张非生产 `PLAN_READY`；下一步必须先做 portfolio synthesis，唯一候选问题是：
+能否在 day6→day9 或 day27 liquidation 的可观测分歧中定义一个单一 option family，
+保留父包 continuation，并用新鲜活对手 H2H 证明非劣/增益。当前不授权 production、上传或 restore。
 
 ## 当前研究卡状态（2026-09-18，OSS V46 successor screen）
 

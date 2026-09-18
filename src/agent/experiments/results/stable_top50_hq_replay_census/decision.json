@@ -1,0 +1,20 @@
+{
+  "card_id": "CARD-STABLE-TOP50-HQ-REPLAY-CENSUS",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "input_gate_pass": true,
+  "catalog_gate_pass": true,
+  "profile_gate_pass": true,
+  "stable_cohort_team_count": 7,
+  "selected_current_team_count": 6,
+  "qualifying_loss_count": 12,
+  "decision": "DIAGNOSTIC_ACCEPT_DATA",
+  "interpretation": "The card produced a dated, audited, non-saturated reference panel with repeated phase/action variation. The panel is suitable for generating one narrowly preregistered self-research question, not for causal attribution or promotion.",
+  "next": "PORTFOLIO_SYNTHESIS_BEFORE_NEW_PLAN_READY",
+  "forbidden_conclusions": [
+    "No team is declared competition winner or mechanism leader.",
+    "No replay correlation is treated as counterfactual value.",
+    "No fixed replay panel is treated as a closed-loop opponent gate.",
+    "No production change, submission, incumbent restore, or upload is authorized."
+  ]
+}

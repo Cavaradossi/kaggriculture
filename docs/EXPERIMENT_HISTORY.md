@@ -1,5 +1,35 @@
 # Kaggriculture Experiment History
 
+## 2026-09-18 - Stable top-50 high-quality replay census accepted as data
+
+- **Card / branch**: `CARD-STABLE-TOP50-HQ-REPLAY-CENSUS` /
+  `exp/win/stable-top50-hq-replay-census`; `DIAGNOSTIC`, not submission capable.
+- **Question**: whether a stable top-50 cohort can provide a dated, audited,
+  non-saturated reference panel for the next self-research question.
+- **Protocol**: preregistered from `a2d99d9` using the
+  `2026-09-12` and `2026-09-17` leaderboard snapshots, top=50, minimum span
+  two days. The resulting seven team IDs were used for a bounded current
+  read-only scan; up to two losses per team, scan limit 20, loss margin at
+  least 500, winner required in the current query boundary. No production,
+  training, closed-loop H2H, package, or upload.
+- **Result**: the frozen cohort spans 4.64 days. Six members remained in the
+  current top-21 query boundary; one was not broadened. The scan retained 12
+  qualifying top-seat losses from 35 audited raw replays. Phase medians were
+  `CREW_8/HERD_10/LAND_2` at day 6, `CREW_10` at day 8.5,
+  `CROPS_40/LAND_3` at day 9, and liquidation at day 27. Macro pairwise
+  similarity was zero in the day4-to-day10 segments, which is descriptive
+  variation only.
+- **Decision**: `DIAGNOSTIC_ACCEPT_DATA`. The panel is suitable for one
+  narrowly preregistered next question, not for mechanism attribution,
+  opponent-gate claims, production, or upload. After consecutive diagnostic
+  cards, the next move is portfolio synthesis before any new non-production
+  `PLAN_READY`.
+- **Evidence**: `replay_catalog/references/stable-top50-hq-2026-09-18.json`,
+  `stable-top50-hq-selection-2026-09-18.json`,
+  `stable-top50-hq-phase-profile-2026-09-18.json`,
+  `stable-top50-hq-branch-profile-2026-09-18.json`, and
+  `src/agent/experiments/results/stable_top50_hq_replay_census/`.
+
 ## 2026-09-17 - Expansion option extraction rejected as local prefix
 
 - **Card / branch**: `CARD-EXPANSION-OPTION-EXTRACTION` /
