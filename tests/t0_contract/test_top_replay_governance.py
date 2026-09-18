@@ -53,3 +53,31 @@ def test_is_loss_for_team_uses_strict_cash():
     lost_b, seat_b, _ = is_loss_for_team(replay, "Beta")
     assert lost_b is False
     assert seat_b == 1
+
+
+def test_loss_record_quality_filters_margin_and_top_winner():
+    from tools.sync_top_replays import loss_record_if_selected
+    replay = {
+        "info": {"TeamNames": ["Majkel1337", "DSM"], "EpisodeId": 7},
+        "rewards": [1000.0, 1800.0],
+        "steps": [[], []],
+        "statuses": ["DONE", "DONE"],
+    }
+
+    rejected_margin = loss_record_if_selected(
+        replay, "Majkel1337", 7, "2026-09-18T00:00:00Z",
+        "episode-7-replay.json", min_loss_margin=1000.0)
+    assert rejected_margin is None
+
+    rejected_winner = loss_record_if_selected(
+        replay, "Majkel1337", 7, "2026-09-18T00:00:00Z",
+        "episode-7-replay.json", top_team_names={"Majkel1337"},
+        require_winner_top=True)
+    assert rejected_winner is None
+
+    kept = loss_record_if_selected(
+        replay, "Majkel1337", 7, "2026-09-18T00:00:00Z",
+        "episode-7-replay.json", top_team_names={"Majkel1337", "DSM"},
+        min_loss_margin=500.0, require_winner_top=True)
+    assert kept["winner_name"] == "DSM"
+    assert kept["loss_margin"] == 800.0

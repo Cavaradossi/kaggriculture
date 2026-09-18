@@ -1,5 +1,29 @@
 # Kaggriculture Research Portfolio
 
+## PLAN_READY（2026-09-18，Majkel / top-10 high-quality replay census）
+
+`CARD-MAJKEL-TOP10-HQ-REPLAY-CENSUS` 设为 `PLAN_READY`，class=`DIAGNOSTIC`，
+`submission_capable=false`。观察：`Majkel1337` 已在榜首停留多日，且不像短时藏分包；
+这种长期暴露的 reference-top 比一次性高分截图更适合作为可审计对手模型。假设：
+Majkel 的优势不是单一开局旋钮，而是稳定经济骨架、市场时序和失败尾部控制；其弱点更可能出现在
+top-10 互打或大分差败局，而不是随机小分差、同族镜像或坏种子。
+
+本卡只做数据与诊断，不改 production、不上传、不训练模型。目标是建立两份高质量 replay 样本：
+1. `Majkel1337` 聚焦样本：扫描其当前 leaderboard-active submission 的最近 public episodes，
+   保留多场败局，优先大分差；若败局稀少，记录 wins/draws/losses-in-scan 和未满足原因。
+2. top-10 互打/高质量败局样本：当前 top-10 中 top 席位大分差落败，且赢家也在当前 top-10 时优先保留；
+   如果 top-vs-top 败局不足，降级为“top seat 大分差败局”，但必须在 catalog 里标明降级。
+
+采样规则必须带 `captured_at/source/kind`，并使用
+`tools/sync_top_replays.py --losses-per-team ... --min-loss-margin ... --require-winner-top`
+或同等命令。新增工具过滤条件已支持 `loss_margin`、winner-in-top 和 `--focus-team Majkel1337`。
+所有 replay raw 必须通过 `tools/replay_catalog.py audit` 或等价 manifest/hash 检查后才能分析。
+
+验收指标：至少输出一个冻结 reference manifest、一个 phase/action profile、一个 weakness/opportunity
+摘要；摘要只能写 observation 和 falsifiable prediction，不能写成“打赢 Majkel”或上传授权。
+若扫描预算内 Majkel 败局或 top-10 互打败局不足，卡仍可 `DIAGNOSTIC_ACCEPT_DATA_GAP`：
+这本身说明需要扩大 scan_limit 或改用 Majkel 胜局/近败局做优势画像，而不是编造弱点。
+
 ## 当前研究卡状态（2026-09-18，OSS V46 successor screen）
 
 `CARD-OSS-20260918-V46-SCREEN` 已完成最新公开代码刷新、入库去重和 source-locked V46

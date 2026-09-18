@@ -66,6 +66,33 @@ def is_loss_for_team(replay, team_name):
     return rewards[seat] < rewards[1 - seat], seat, rewards
 
 
+def loss_record_if_selected(replay, team_name, episode_id, ended_at, raw_path,
+                            *, top_team_names=None, min_loss_margin=0.0,
+                            require_winner_top=False):
+    """Return a retained loss record, or None when quality filters reject it."""
+    lost, seat, rewards = is_loss_for_team(replay, team_name)
+    if not lost:
+        return None
+    names = (replay.get("info") or {}).get("TeamNames") or [None, None]
+    winner_name = names[1 - seat] if len(names) > 1 - seat else None
+    margin = rewards[1 - seat] - rewards[seat]
+    if margin < float(min_loss_margin):
+        return None
+    if require_winner_top and winner_name not in (top_team_names or set()):
+        return None
+    return {
+        "episode_id": int(episode_id),
+        "seat": seat,
+        "winner_seat": 1 - seat,
+        "winner_name": winner_name,
+        "team_reward": rewards[seat],
+        "winner_reward": rewards[1 - seat],
+        "loss_margin": margin,
+        "ended_at": ended_at,
+        "raw_path": os.path.basename(raw_path),
+    }
+
+
 def sync(top_n, episodes_per_team, replay_root, output):
     leaderboard = csv_rows(run_cli(
         "competitions", "leaderboard", "kaggriculture", "-s", "--csv",
@@ -143,7 +170,9 @@ def sync(top_n, episodes_per_team, replay_root, output):
     return document
 
 
-def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output):
+def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output,
+                       *, min_loss_margin=0.0, require_winner_top=False,
+                       focus_team=None):
     """Download recent public games until each top team has up to N cash losses.
 
     Episode listings have no scores; win/loss is known only after the replay
@@ -153,12 +182,15 @@ def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output):
     leaderboard = csv_rows(run_cli(
         "competitions", "leaderboard", "kaggriculture", "-s", "--csv",
         "--page-size", max(20, top_n)), "teamId")[:top_n]
+    top_team_names = {row["teamName"] for row in leaderboard}
     captured_at = dt.datetime.now(dt.timezone.utc).isoformat()
     os.makedirs(replay_root, exist_ok=True)
     teams = []
     for rank, team in enumerate(leaderboard, 1):
         team_id = int(team["teamId"])
         team_name = team["teamName"]
+        if focus_team and focus_team.lower() not in team_name.lower():
+            continue
         leaderboard_score = score(team.get("score"))
         submissions = csv_rows(run_cli(
             "competitions", "team-submissions", team_id, "--csv"), "id")
@@ -189,17 +221,15 @@ def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output):
                 draws += 1
             if not lost:
                 continue
-            names = (replay.get("info") or {}).get("TeamNames") or [None, None]
-            found.append({
-                "episode_id": episode_id,
-                "seat": seat,
-                "winner_seat": 1 - seat,
-                "winner_name": names[1 - seat] if len(names) > 1 - seat else None,
-                "team_reward": rewards[seat],
-                "winner_reward": rewards[1 - seat],
-                "ended_at": episode.get("endTime"),
-                "raw_path": os.path.basename(path),
-            })
+            record = loss_record_if_selected(
+                replay, team_name, episode_id, episode.get("endTime"), path,
+                top_team_names=top_team_names,
+                min_loss_margin=min_loss_margin,
+                require_winner_top=require_winner_top,
+            )
+            if record is None:
+                continue
+            found.append(record)
             print("loss rank=%s team=%r episode=%s have=%s/%s" % (
                 rank, team_name, episode_id, len(found), losses_per_team),
                 flush=True)
@@ -211,6 +241,8 @@ def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output):
             "submission_id": submission_id,
             "scanned_public": scanned,
             "scan_limit": scan_limit,
+            "min_loss_margin": float(min_loss_margin),
+            "require_winner_top": bool(require_winner_top),
             "wins_in_scan": wins,
             "draws_in_scan": draws,
             "n_losses": len(found),
@@ -222,16 +254,23 @@ def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output):
         "captured_at": captured_at,
         "source": (
             "python tools/sync_top_replays.py --top %s --losses-per-team %s "
-            "--loss-scan-limit %s" % (top_n, losses_per_team, scan_limit)
+            "--loss-scan-limit %s --min-loss-margin %s%s%s" % (
+                top_n, losses_per_team, scan_limit, min_loss_margin,
+                " --require-winner-top" if require_winner_top else "",
+                (" --focus-team " + focus_team) if focus_team else "")
         ),
         "competition": "kaggriculture",
         "selection_policy": {
             "top_n": top_n,
             "losses_per_team": losses_per_team,
             "scan_limit": scan_limit,
+            "min_loss_margin": float(min_loss_margin),
+            "require_winner_top": bool(require_winner_top),
+            "focus_team": focus_team,
             "episodes": (
                 "most recent completed public episodes, kept only when the "
-                "top-10 seat cash is strictly behind; not an imitation set"
+                "top seat cash is strictly behind and all requested quality "
+                "filters pass; not an imitation set"
             ),
         },
         "leaderboard": teams,
@@ -254,6 +293,12 @@ def main():
                         help="If >0, collect cash losses instead of the recent-N snapshot.")
     parser.add_argument("--loss-scan-limit", type=int, default=20,
                         help="Max recent public episodes to open per team while hunting losses.")
+    parser.add_argument("--min-loss-margin", type=float, default=0.0,
+                        help="When collecting losses, keep only losses by at least this cash margin.")
+    parser.add_argument("--require-winner-top", action="store_true",
+                        help="When collecting losses, keep only games where the winner is also in the captured top-N names.")
+    parser.add_argument("--focus-team",
+                        help="When collecting losses, only scan leaderboard teams whose current name contains this text.")
     parser.add_argument("--replay-root", default="replay/reference/top-live/episodes")
     parser.add_argument("--output", default="replay_catalog/references/top-live.json")
     parser.add_argument("--budget-gb", type=float, default=8.0,
@@ -283,7 +328,10 @@ def main():
             raise SystemExit(2)
     if args.losses_per_team:
         collect_top_losses(args.top, args.losses_per_team, args.loss_scan_limit,
-                           args.replay_root, args.output)
+                           args.replay_root, args.output,
+                           min_loss_margin=args.min_loss_margin,
+                           require_winner_top=args.require_winner_top,
+                           focus_team=args.focus_team)
         return
     sync(args.top, args.episodes_per_team, args.replay_root, args.output)
 
