@@ -811,18 +811,21 @@ E4/E5/E6 的日期型结果表已迁入 `EXPERIMENT_HISTORY.md §18.2`。B.3 只
 - **蚁群算法**：原则上可用于多单位巡回路线，但本题地图很小、任务持续变化、且最短路加最小费用匹配有更强的可解释性和确定性；除非基准显示经典图算法成为瓶颈，否则不采用。
 - **监督式表格学习**：CART、梯度提升树和小型 MLP 适合从结构化状态预测 terminal value、option value/ranking、未来供给区间或搜索 residual。训练标签优先来自 pinned engine 的反事实 rollout 或已证明 oracle gap 的教师；replay 动作相似度和高 fidelity 本身不构成价值标签。线上优先消费可审计的纯 Python 小树、规则表或定点参数，并保留分布外回退。
 - **潜变量学习**：混合模型 EM 可离线估计对手 archetype，HMM/Baum-Welch 可估计局内阶段或供给 regime；潜变量只表示对公开轨迹的一种压缩，不自动等同真实策略类型。必须报告可辨识性、BIC/稳定性、walk-forward 覆盖和 posterior 校准，再由独立闭环 consumer 实验检验是否有决策价值。
-- **RL**：学习 terminal value、OR baseline residual 或 opponent supply prediction；不从原始动作空间端到端起步。
+- **RL / 离线强化学习**：适合学习 terminal value、OR baseline residual、opponent supply prediction、
+  route/option selector 或宏动作策略；首版不从原始 720 步动作空间端到端起步。若动作空间已压缩为
+  少量可执行余程，且标签来自 pinned engine 反事实 rollout 或搜索 teacher，则它与 GBDT/CART 一样
+  是结构化学习候选，而不是被排除的方法族。
 - **PSRO**：仅在稳定策略池和充足算力下用于离线鲁棒性，不声称求得完整 POSG Nash equilibrium。
 - **对偶**：LP relaxation 的影子价值可用于动作、土地、shed、wheat 和 deadline 排序；整数、非凸市场和非平稳对手使 KKT 只适用于凸化子问题。
 - **Stackelberg/MPEC**：仅用于离线小规模分析。
 
-上线顺序不由方法名称固定。通常先建立 engine-aligned oracle 与反事实数据，再比较解析规则、CART/GBDT、小型 MLP、滚动 DP 或搜索 residual；只有离线 ranking/regret 与闭环增量均成立，才导出最小在线 consumer。任何在线方法都必须保留确定性超时、cached plan 和 safety；蚁群、整局 MCTS、在线拟合和端到端 RL 不进入当前 submission 热路径。
+上线顺序不由方法名称固定。通常先建立 engine-aligned oracle 与反事实数据，再比较解析规则、CART/GBDT、小型 MLP、滚动 DP、RL/value residual 或搜索 residual；只有离线 ranking/regret 与闭环增量均成立，才导出最小在线 consumer。任何在线方法都必须保留确定性超时、cached plan 和 safety；蚁群、整局 MCTS、在线拟合和端到端原子动作 RL 不进入当前 submission 热路径。
 
 **本机预算边界（2026-09-16）**：同类闭环 file-agent 对局实测约 `5.6 s/game`；按
 720 step/局折算为约 `7.8 ms/step` 单核，`1e8` steps 约 `9.0` 天，`1e9` 约 `90` 天。
-在约 9 天剩余赛期和当前单机资源下，端到端整局 RL 连训练本身都接近或超过窗口，更无
-held-out league 与 release 余量，因此当前不可行。该结论是资源/时间预算，不是对 RL
-方法族的永久否定；依据和公式见
+在约 9 天剩余赛期和当前单机资源下，端到端整局原子动作 RL 连训练本身都接近或超过窗口，更无
+held-out league 与 release 余量，因此当前不作为首发实现形态。该结论是资源/时间预算，不是对 RL
+方法族的永久否定，也不排除局部 RL、离线 value、宏动作/route selector 或 teacher-student 蒸馏；依据和公式见
 `src/agent/experiments/results/local_rl_throughput_budget_20260916.json`。
 
 **Ledger/P&L 联合边界**：解析账本可以证明局部可行性、价格前缀和部分上界，但不能把
@@ -884,13 +887,13 @@ posterior 覆盖与预测区间宽度。即使潜变量稳定，也只能先作�
 来源：公开包 **Kaggriculture | 2476.8 Peak | LightGBM + XGBoost**
 （`mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost`，notebook 抓取 2026-09-18；
 完整资产来自公开 Dataset `mzcao7/kaggriculture-lightgbm-xgboost-agent`，Apache-2.0）。
-该包不是端到端 RL，也不是逐步生成动作。其在线结构是：复用 yhay81 0908 的完整 tape/router
+该包不是端到端原子动作 RL，也不是逐步生成动作。其在线结构是：复用 yhay81 0908 的完整 tape/router
 资产，先用固定路由跑到后段，再在 step 648 从 ONLINE 可观测状态提取 99 个特征，用导出的
 LightGBM + XGBoost 树集成给 4 条后段 route 打分；只有预测增益超过 `minimum_gain` 才切换路线。
 提交热路径不依赖 `lightgbm` 或 `xgboost` Python 包，而是把每棵树导出为 JSON，用几十行解释器
 确定性推理。
 
-这条公开证据支持的不是“现在应做端到端 RL”，而是更窄、更可部署的路线：
+这条公开证据支持的不是“现在应做端到端原子动作 RL”，而是更窄、更可部署的路线：
 
 1. **学习对象是 option/routing ranking**，不是 720 回合原子动作。候选动作先由可执行 tape
    library 或宏计划库给出，模型只决定“哪个已验证余程更适合当前状态”。
