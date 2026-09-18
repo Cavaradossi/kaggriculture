@@ -1046,7 +1046,10 @@
     "chassis_gap_attribution": {
       "card": "CARD-CHASSIS-GAP-ATTRIBUTION-20260919",
       "branch": "exp/win/chassis-gap-attribution",
-      "design_time_seals": {"lo": 6640, "hi": 6655, "sealed_unread": true, "planned_use": "6640-6643"},
+      "design_time_seals": {"lo": 6640, "hi": 6643, "consumed": true, "planned_use": "6640-6643",
+        "unused_reservation": {"lo": 6644, "hi": 6655, "sealed_unread": true}},
+      "status": "DECIDED_H3_NEITHER_NAMED_MECHANISM_ACCOUNTS_FOR_HALF_THE_GAP",
+      "outcome_note": "Census used 6640-6643 across 64 episodes and rejected both named mechanisms. Our shipped chassis trails the isolated V46 capture and the frozen repaired Pipe7 capture by 7.5 percent each in direct play while those two tie, and the shortfall is largest in the three seed clusters where the day 18 land, crew, crop and herd profile equals theirs. 6644-6655 stay sealed and unused.",
       "note": "Registered 2026-09-19 before the recorder was written. Foundation card observing existing chassis only; no gate or promotion block. Seeds stay sealed so a later card cannot treat them as unseen."
     },
     "tape_order_repair": {

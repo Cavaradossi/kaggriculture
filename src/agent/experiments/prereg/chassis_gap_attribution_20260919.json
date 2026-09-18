@@ -4,11 +4,15 @@
   "branch": "exp/win/chassis-gap-attribution",
   "preregistered_at_utc": "2026-09-18T18:36:00Z",
   "class": "FOUNDATION",
-  "status": "PLAN_READY",
+  "status": "DECIDED_H3_NEITHER_NAMED_MECHANISM_ACCOUNTS_FOR_HALF_THE_GAP",
   "submission_capable": false,
   "distance_to_upload": "none. This card measures and names the next target; it may not authorise an upload, a threshold or a promotion, and it stops after reporting.",
-  "problem_ids": ["ECON-01", "SCHED-01", "TAPE-01", "EVAL-01"],
-
+  "problem_ids": [
+    "ECON-01",
+    "SCHED-01",
+    "TAPE-01",
+    "EVAL-01"
+  ],
   "why_this_is_the_bottleneck": {
     "closed_by_measurement": [
       "sell schedule, both directions: whole-window monotone reschedule produced 112 executable schedules with zero gains, a withhold-and-release-later rule averaged -0.096 percent, and a front-load-and-release-earlier rule averaged -0.345 percent with a standard error of 179 cash, so the axis is out of measurable room rather than out of measurement",
@@ -17,34 +21,31 @@
     "the_open_fact": "on four seeds, both seats and two live examiners, mean final cash was 108332 for our production chassis, 109076 for the frozen repaired Pipe7 capture and 125768 for the isolated V46 capture. V46 earns 16.1 percent more than us while being worse on both hygiene measures, so the gap is not micro-hygiene and it is not the sell schedule.",
     "what_is_already_known_but_stale": "the 2026-09-17 portfolio synthesis attributed a top-tier gap to a coupled day six to day nine CREW_8 and LAND_3 and CROPS_40 opening schedule, measured against a V46 public-replay snapshot and not against the current shipped chassis. That attribution is a hypothesis for this card, not evidence for it."
   },
-
   "question": "does the gap to V46 live in which shop worlds our router falls back on, or in the commitment trajectory we build once inside a world, and how large is each part?",
-
   "observation": "our shipped package routes on the ordered pair of shops visible at step 144 across fifteen named worlds and uses one fallback plan for the rest, while its production, crew and herd growth after that point comes from a fixed tape",
-
   "hypotheses_named_before_running": {
     "H1_world_coverage": "the gap concentrates in episodes whose step 144 world is not one of the fifteen named pairs, where the router uses its fallback plan, and is close to zero inside named worlds",
     "H2_commitment_trajectory": "the gap is roughly uniform across world classes and tracks a commitment delta that is already visible early, in unlocked quadrants, hired hands, planted crop tiles or herd size",
     "H3_neither": "neither part reaches half of the measured gap, which would mean the difference is in something this card did not name"
   },
-
   "falsifiable_prediction": "either H1 or H2 accounts for at least half of the measured mean cash difference on this panel. If neither does, the card reports H3 and no candidate is proposed from it.",
-
   "unique_change": "none. This card changes no policy, no parameter and no production file. It adds one read-only recording wrapper and one result artefact.",
-
   "method": {
     "instrument": "tools/chassis_commitment_probe.py, a wrapper around a loaded chassis that records, for its own seat only, the step 144 town unlocked_shops list and, at each day boundary, unlocked quadrant count, hired hand count, planted crop tile count, animal tile count and money, all read from the observation the agent is already given",
     "matchups": "our production chassis against the isolated V46 capture directly, both chassis against the tschinkel router, and the frozen repaired Pipe7 capture against V46 as a same-family control, so a chassis-intrinsic commitment profile can be separated from a matchup-specific result",
     "sampling": "four seeds, both seats, four episodes per seed across the three matchup groups, 48 episodes total, on the same seeds so world differences are visible as pairs where the shop draw allows it",
     "read_out": "per chassis per day: mean quadrants, hands, crop tiles, animals and money, with the production-to-V46 difference and its spread over seed clusters; and the same cash gap split by world class, named pair versus fallback"
   },
-
   "data": {
     "seeds_read_elsewhere": "everything up to 6631 is registered as consumed or closed by the two 2026-09-19 cards and earlier work; nothing here reuses it",
-    "design_time_seals": {"lo": 6640, "hi": 6655, "sealed_unread": true, "planned_use": "6640-6643"},
+    "design_time_seals": {
+      "lo": 6640,
+      "hi": 6655,
+      "sealed_unread": true,
+      "planned_use": "6640-6643"
+    },
     "note": "This is design-time evidence about existing chassis. The seeds are still registered so a later card cannot silently treat them as unseen."
   },
-
   "metrics": [
     "mean final cash per chassis per matchup group, with the paired difference per seed cluster",
     "the split of that difference between named-world and fallback-world episodes",
@@ -52,24 +53,45 @@
     "counts of DONE and non-DONE results, crashes and timeouts, which must all be clean for the numbers to be used",
     "the actual unlocked_shops list per episode, because same seed does not mean same world"
   ],
-
   "budgets": {
     "wall_clock": "48 episodes at the measured about 5.6 seconds per game, so about 4.5 minutes of game time and about 10 minutes at four workers including process startup",
     "stop_if": "any non-DONE result, any identity hash mismatch, or the batch exceeding its priced wall clock by half"
   },
-
   "decision_rule_frozen_now": "compute the fallback-world share of the total cash gap. If it is at least half, the next card targets world coverage and this card says so. Otherwise, if the earliest commitment delta whose magnitude is at least half of the final cash ratio exists in quadrants, hands, crop tiles or herd, the next card targets that resource. Otherwise report H3 with the numbers and propose no card.",
-
   "deliverables": [
     "a reusable daily commitment recorder for any file agent",
     "src/agent/experiments/results/chassis_gap_attribution_20260919/attribution.json",
     "a decision on this card naming which of H1, H2 or H3 survives, with the effect sizes, and one next action"
   ],
-
   "known_limitations": [
     "four seeds is enough to size a 16 percent gap but not to resolve a 2 percent component, so a split by world class will be coarse and is reported with its episode counts",
     "commitment counts are descriptions, not valuations: a larger herd can be a liability, and this card does not claim otherwise",
     "the reference chassis are frozen public captures, not live teams; a win over the capture is not a win over that author's current submission",
     "money at a day boundary mixes produced value and sold value, so the cash curve is read as a symptom, and the commitment curve is the mechanism being compared"
-  ]
+  ],
+  "amendment_1_sampling_clock": {
+    "recorded_at_utc": "2026-09-18T18:45:00Z",
+    "defect": "the first sampler read the profile only at step 24 times n, that is hour zero of each day, and the engine dismisses every hand at the day boundary, so the crew count was zero by construction for all three chassis and carried no information",
+    "change": "each asked day now reports the largest quadrant count, hand count, crop tile count and animal tile count seen anywhere inside that day, plus the money at the last step of that day",
+    "why_this_is_not_result_tuning": "the fix is justified by engine mechanics alone, and the resource curves it replaces were identical between chassis, which is itself the reason the defect was visible. No candidate outcome of any kind has been measured on this card, because this card creates no candidate.",
+    "unchanged": "the two named hypotheses, the decision rule, the matchups, the seeds and the episode counts are unchanged"
+  },
+  "decided_at_utc": "2026-09-18T18:57:00Z",
+  "result": {
+    "h1_world_coverage": "rejected, the fallback share of the gap repeats the fallback share of episodes",
+    "h2_commitment_trajectory": "rejected as the cause, identical day 18 resource profiles still lose 9.44 to 9.52 percent while the one expanded cluster loses only 5.59 to 5.95 percent",
+    "h3": "the deficit is in shared-market conversion against an equally committed sibling, varying 2.3 to 13.1 percent by world",
+    "head_to_head_ratios": {
+      "production vs v46": 0.0755,
+      "pipe7 vs v46": 0.007,
+      "production vs pipe7": 0.075
+    },
+    "episodes": 64,
+    "hard_failures": 0,
+    "evidence": [
+      "src/agent/experiments/results/chassis_gap_attribution_20260919/attribution.json",
+      "src/agent/experiments/results/chassis_gap_attribution_20260919/matched_pairs_day18.json"
+    ]
+  },
+  "next_action": "STOP_AND_REPORT. The bottleneck is now measurement width on a fixed panel plus the operator choice of how to spend the remaining window, not another mechanism guess."
 }
