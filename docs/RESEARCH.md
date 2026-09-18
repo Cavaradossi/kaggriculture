@@ -1,18 +1,24 @@
 # Kaggriculture Research Portfolio
 
-## PLAN_READY（2026-09-18，Majkel / top-10 high-quality replay census）
+## PLAN_READY（2026-09-18，Stable top-50 high-quality replay census）
 
-`CARD-MAJKEL-TOP10-HQ-REPLAY-CENSUS` 设为 `PLAN_READY`，class=`DIAGNOSTIC`，
+`CARD-STABLE-TOP50-HQ-REPLAY-CENSUS` 设为 `PLAN_READY`，class=`DIAGNOSTIC`，
 `submission_capable=false`。观察：`Majkel1337` 已在榜首停留多日，且不像短时藏分包；
-这种长期暴露的 reference-top 比一次性高分截图更适合作为可审计对手模型。假设：
-Majkel 的优势不是单一开局旋钮，而是稳定经济骨架、市场时序和失败尾部控制；其弱点更可能出现在
-top-10 互打或大分差败局，而不是随机小分差、同族镜像或坏种子。
+这启发我们不要只看某个榜首名字，而应重点关注 **top-50 且持续在榜至少 2 天** 的稳定高位队列。
+这些队伍长期暴露在 public pool 中，回放更丰富、对局分布更接近真实强者生态，比一次性高分截图或
+刚公开的 clone 包更适合作 reference cohort。假设：稳定高位队列的优势不是单一开局旋钮，而是
+经济骨架、市场时序、尾部风险控制和对复制人 field 的适应；其弱点更可能出现在 top cohort 互打、
+大分差败局或重复尾部状态，而不是随机小分差、同族镜像或坏种子。
 
 本卡只做数据与诊断，不改 production、不上传、不训练模型。目标是建立两份高质量 replay 样本：
-1. `Majkel1337` 聚焦样本：扫描其当前 leaderboard-active submission 的最近 public episodes，
+1. 稳定 top-50 cohort：用至少两个相隔 ≥2 天的 `leaderboard-*.json` 快照，经
+   `tools/stable_leaderboard_cohort.py --top 50 --min-days 2` 生成候选队列；Majkel1337
+   只是该 cohort 的一个高优先级成员。
+2. cohort 聚焦样本：扫描稳定队伍当前 leaderboard-active submission 的最近 public episodes，
    保留多场败局，优先大分差；若败局稀少，记录 wins/draws/losses-in-scan 和未满足原因。
-2. top-10 互打/高质量败局样本：当前 top-10 中 top 席位大分差落败，且赢家也在当前 top-10 时优先保留；
-   如果 top-vs-top 败局不足，降级为“top seat 大分差败局”，但必须在 catalog 里标明降级。
+3. cohort 互打/高质量败局样本：稳定 cohort 或当前 top-10 中 top 席位大分差落败，且赢家也属于
+   stable/top cohort 时优先保留；如果 cohort-vs-cohort 败局不足，降级为“top seat 大分差败局”，
+   但必须在 catalog 里标明降级。
 
 采样规则必须带 `captured_at/source/kind`，并使用
 `tools/sync_top_replays.py --losses-per-team ... --min-loss-margin ... --require-winner-top`
