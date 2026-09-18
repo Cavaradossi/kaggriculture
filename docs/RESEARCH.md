@@ -29,8 +29,9 @@
 
 验收指标：至少输出一个冻结 reference manifest、一个 phase/action profile、一个 weakness/opportunity
 摘要；摘要只能写 observation 和 falsifiable prediction，不能写成“打赢 Majkel”或上传授权。
-若扫描预算内 Majkel 败局或 top-10 互打败局不足，卡仍可 `DIAGNOSTIC_ACCEPT_DATA_GAP`：
-这本身说明需要扩大 scan_limit 或改用 Majkel 胜局/近败局做优势画像，而不是编造弱点。
+若扫描预算内 stable cohort 大分差败局或 cohort/top-10 互打败局不足，卡仍可
+`DIAGNOSTIC_ACCEPT_DATA_GAP`：这本身说明需要扩大 scan_limit、放宽 winner-in-cohort 过滤，
+或改用稳定高位队伍的胜局/近败局做优势画像，而不是编造弱点。
 
 ## 当前研究卡状态（2026-09-18，OSS V46 successor screen）
 
