@@ -304,6 +304,19 @@
       "claim_status": "CLOSED_LOOP_CONFIRMED"
     },
     {
+      "node_id": "ahmed_v46",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v46",
+      "source": "ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s",
+      "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-17.json",
+      "parent": "ahmed_v45",
+      "edge_type": "DERIVED_FROM",
+      "claim_status": "CLOSED_LOOP_CONFIRMED"
+    },
+    {
       "node_id": "pipe7_repaired_20260916",
       "family_id": "tape-shoprouter-first2shops144-plan648-13",
       "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
@@ -1242,7 +1255,8 @@
         "credited_source": "sdy623/jaxa623 Beyond 48-0 public Kaggle notebook"
       },
       "claim_source": "our_measurement",
-      "claim_status": "PACKAGE_ASSOCIATED_UNABLATED",
+      "claim_status": "STATIC_CONFIRMED",
+      "claim_status_note": "Recorded 2026-09-17 as PACKAGE_ASSOCIATED_UNABLATED, a label outside the five-rung claim ladder this file validates against. STATIC_CONFIRMED is the rung this row supports: the mechanism exists because the captured V46 source reads that way, while the package-level head to head in measured.evidence_path stays a package fact and not proof of this mechanism. negative_evidence already says no V46 ablation or trigger-rate run exists. Nothing here upgrades a claim; the missing DAG node ahmed_v46 was added from the same 2026-09-17 capture record in this pass.",
       "confidence": "medium",
       "negative_evidence": "Package-level H2H does not prove EXP293 or the opening attack is independently causal; no V46 ablation or trigger-rate measurement has been run.",
       "required_context": [
