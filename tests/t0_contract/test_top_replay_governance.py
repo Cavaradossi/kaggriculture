@@ -1,4 +1,9 @@
-from tools.sync_top_replays import csv_rows, select_episodes, select_submission
+from tools.sync_top_replays import (
+    csv_rows,
+    select_episodes,
+    select_submission,
+    team_matches_filters,
+)
 
 
 def test_csv_rows_ignores_cli_pagination_notice():
@@ -81,3 +86,14 @@ def test_loss_record_quality_filters_margin_and_top_winner():
         min_loss_margin=500.0, require_winner_top=True)
     assert kept["winner_name"] == "DSM"
     assert kept["loss_margin"] == 800.0
+
+
+def test_team_filters_are_generic_and_repeatable():
+    team = {"teamId": "16718819", "teamName": "Majkel1337"}
+
+    assert team_matches_filters(team, team_ids=["16718819"])
+    assert team_matches_filters(team, name_contains=["majkel"])
+    assert team_matches_filters(
+        team, team_ids=["16718819"], name_contains=["1337"])
+    assert not team_matches_filters(team, team_ids=["other"])
+    assert not team_matches_filters(team, name_contains=["DSM"])

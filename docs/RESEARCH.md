@@ -22,7 +22,9 @@
 
 采样规则必须带 `captured_at/source/kind`，并使用
 `tools/sync_top_replays.py --losses-per-team ... --min-loss-margin ... --require-winner-top`
-或同等命令。新增工具过滤条件已支持 `loss_margin`、winner-in-top 和 `--focus-team Majkel1337`。
+或同等命令。新增工具过滤条件已支持 `loss_margin`、winner-in-top、repeatable
+`--team-id` 与 repeatable `--team-name-contains`；旧 `--focus-team` 仅作后向兼容别名，
+新命令不得依赖它。
 所有 replay raw 必须通过 `tools/replay_catalog.py audit` 或等价 manifest/hash 检查后才能分析。
 
 验收指标：至少输出一个冻结 reference manifest、一个 phase/action profile、一个 weakness/opportunity

@@ -93,6 +93,19 @@ def loss_record_if_selected(replay, team_name, episode_id, ended_at, raw_path,
     }
 
 
+def team_matches_filters(team, *, team_ids=None, name_contains=None):
+    """Return True when a leaderboard row passes optional team selectors."""
+    ids = {str(value) for value in (team_ids or [])}
+    needles = [str(value).lower() for value in (name_contains or [])]
+    if ids and str(team.get("teamId")) not in ids:
+        return False
+    if needles:
+        name = str(team.get("teamName", "")).lower()
+        if not any(needle in name for needle in needles):
+            return False
+    return True
+
+
 def sync(top_n, episodes_per_team, replay_root, output):
     leaderboard = csv_rows(run_cli(
         "competitions", "leaderboard", "kaggriculture", "-s", "--csv",
@@ -172,7 +185,8 @@ def sync(top_n, episodes_per_team, replay_root, output):
 
 def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output,
                        *, min_loss_margin=0.0, require_winner_top=False,
-                       focus_team=None):
+                       team_ids=None, name_contains=None,
+                       deprecated_focus_team=None):
     """Download recent public games until each top team has up to N cash losses.
 
     Episode listings have no scores; win/loss is known only after the replay
@@ -189,7 +203,8 @@ def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output,
     for rank, team in enumerate(leaderboard, 1):
         team_id = int(team["teamId"])
         team_name = team["teamName"]
-        if focus_team and focus_team.lower() not in team_name.lower():
+        if not team_matches_filters(
+                team, team_ids=team_ids, name_contains=name_contains):
             continue
         leaderboard_score = score(team.get("score"))
         submissions = csv_rows(run_cli(
@@ -254,10 +269,12 @@ def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output,
         "captured_at": captured_at,
         "source": (
             "python tools/sync_top_replays.py --top %s --losses-per-team %s "
-            "--loss-scan-limit %s --min-loss-margin %s%s%s" % (
+            "--loss-scan-limit %s --min-loss-margin %s%s%s%s" % (
                 top_n, losses_per_team, scan_limit, min_loss_margin,
                 " --require-winner-top" if require_winner_top else "",
-                (" --focus-team " + focus_team) if focus_team else "")
+                "".join(" --team-id " + str(v) for v in (team_ids or [])),
+                "".join(" --team-name-contains " + str(v)
+                        for v in (name_contains or [])))
         ),
         "competition": "kaggriculture",
         "selection_policy": {
@@ -266,7 +283,9 @@ def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output,
             "scan_limit": scan_limit,
             "min_loss_margin": float(min_loss_margin),
             "require_winner_top": bool(require_winner_top),
-            "focus_team": focus_team,
+            "team_ids": [str(value) for value in (team_ids or [])],
+            "team_name_contains": list(name_contains or []),
+            "deprecated_focus_team": deprecated_focus_team,
             "episodes": (
                 "most recent completed public episodes, kept only when the "
                 "top seat cash is strictly behind and all requested quality "
@@ -297,8 +316,12 @@ def main():
                         help="When collecting losses, keep only losses by at least this cash margin.")
     parser.add_argument("--require-winner-top", action="store_true",
                         help="When collecting losses, keep only games where the winner is also in the captured top-N names.")
+    parser.add_argument("--team-id", action="append", default=[],
+                        help="When collecting losses, only scan this leaderboard team id. Repeatable.")
+    parser.add_argument("--team-name-contains", action="append", default=[],
+                        help="When collecting losses, only scan teams whose current name contains this text. Repeatable.")
     parser.add_argument("--focus-team",
-                        help="When collecting losses, only scan leaderboard teams whose current name contains this text.")
+                        help="Deprecated alias for --team-name-contains; kept for old commands.")
     parser.add_argument("--replay-root", default="replay/reference/top-live/episodes")
     parser.add_argument("--output", default="replay_catalog/references/top-live.json")
     parser.add_argument("--budget-gb", type=float, default=8.0,
@@ -327,11 +350,16 @@ def main():
                   file=sys.stderr)
             raise SystemExit(2)
     if args.losses_per_team:
+        name_contains = list(args.team_name_contains or [])
+        if args.focus_team:
+            name_contains.append(args.focus_team)
         collect_top_losses(args.top, args.losses_per_team, args.loss_scan_limit,
                            args.replay_root, args.output,
                            min_loss_margin=args.min_loss_margin,
                            require_winner_top=args.require_winner_top,
-                           focus_team=args.focus_team)
+                           team_ids=args.team_id,
+                           name_contains=name_contains,
+                           deprecated_focus_team=args.focus_team)
         return
     sync(args.top, args.episodes_per_team, args.replay_root, args.output)
 
