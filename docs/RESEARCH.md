@@ -1,5 +1,41 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-19，front-loaded sale release Stage 0）
+
+`CARD-FRONT-LOADED-SALE-RELEASE-20260919`（PRODUCTION_CANDIDATE，父包 Pipe7 repaired
+`ART-OSS-PIPE7-REPAIRED-ISOLATED`）在 Stage 0 判为
+`DECIDED_REJECT_STAGE0_NO_MEASURABLE_GAIN`，本轮没有上传。
+
+预注册预测是「把在售库存提前到报价仍处本季高位时释放，平均己方现金 ≥ +2.0%」。实测 24 格
+（seeds 6500-6503、双座位、三个活考官）为 **−0.345%**，三个考官全为负（tschinkel −0.197、
+v46 −0.799、king −0.038）；己方现金差均值 −417.7、sd 878.7、标准误 179.4，即本轴的分辨力足以
+检出 ≥0.35% 的均值效应，失败不是测不出，而是没有可拿的钱。硬失败 0、非 DONE 0、终局泄漏 0、
+动物损失不增加、商店世界 0 改变。配对保证金变化 −53.1（sd 157.8），同样无信息。
+
+**仪表发现（这条轴的关闭理由）**：规则每局只触发 3–13 步（窗口有 432 步）、平均只提前释放
+34.8 件，且 24 格里累计 108 次因十条订单槽上限而放弃。冻结父包在自己卖出的那些步里已经基本
+清空仓内现货，所以「报价还在高位却没有卖出的库存」只剩几十件量级。这与前面三个 null 同因：
+整窗单调重排 112 个可执行计划零增益、延迟释放规则 −0.096%、本卡提前释放 −0.345%。
+⇒ **在本底盘上，卖出时间轴两个方向都关闭**；引用时必须带底座（Pipe7 repaired）、范围（市场单
+仅改 SELL 数量/步）、样本（24 格）与效应量（−0.345%，se 0.176%）。
+
+**设计时观测更正**：卡片初稿写「价格近似单调下滑」。探针在本分支重跑并入库
+（`src/agent/experiments/results/front_loaded_sale_release_20260919/design_time_price_path_parent.txt`），
+实测只有 WOOL（212→1）、MILK（175→1）、FERTILIZER（97→7）如此；TOMATO 60→63、CARROT 35→31、
+WHEAT 30→38 平稳或上行，MELON 第 3 天 262 之后回到 76–118。规则、常量、合格品列表、窗口、门禁
+与 seed 段均未改（见卡内 `amendment_1_design_time_correction_before_any_gate_seed`）：在看过探针后
+删减品类等于用观察结果调参，因此保留原列表。
+
+**组合判断（本卡收口时重估）**：市场卖出侧的三条可编辑通道（终局重排、窗内重排、提前/延迟释放）
+已由测量关闭，继续在 MARKET-01 上做局部扰动不会再产出可部署收益。剩余能承载 ≥1% 效应的只有
+产出与执行本身：SCHED-01 的空闲劳力与吞吐（每步是否在做有效工作、仓容 100 与拾取/掉落是否阻塞）、
+ECON-01 的产能承诺（土地、畜、作物 cohort 与最晚承诺日）。下一张卡先做**设计时上界普查**：
+量化父包每局浪费的劳力步与被阻塞的拾取/产出，并按父包己方实现均价折算成现金上界；上界不足 1%
+的类别直接关闭，不再投入实现。理由与纪律相同：先量钱有多大，再决定要不要花钱做规则。
+
+证据：`src/agent/experiments/results/front_loaded_sale_release_20260919/stage0.json` 与
+`decision.json`。seeds 6508-6547 保持未读并已登记为 closed，不视为已消费。
+
 ## 当前研究卡状态（2026-09-18，OSS method-preserving rescan）
 
 `CARD-OSS-METHOD-RESCAN-20260918` 已完成当前公开代码的 promotion screen 与 method
