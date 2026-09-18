@@ -116,5 +116,72 @@
  "artifacts": {
   "terminal": "src/agent/experiments/results/sell_timing_ceiling_20260919/timing_ceiling.json",
   "sweep": "src/agent/experiments/results/sell_timing_ceiling_20260919/window_ceiling_map.json"
+ },
+ "followup_realisable_reschedule": {
+  "captured_at": "2026-09-18T16:52:00.002719+00:00",
+  "instrument": "tools/sell_reschedule_ceiling.py",
+  "question": "the generous bound priced every unit at the window maximum. What is a concrete, engine-executed reschedule actually worth?",
+  "families_tested": [
+   "collapse all window SELL volume onto one of 6 target steps",
+   "shift the whole window pattern by +/-6,12,24,48 steps"
+  ],
+  "validity_gate": "both-frozen replay reproduced the live episode cash exactly on 8/8 cells",
+  "cells": {
+   "288-432": {
+    "cells": 4,
+    "cells_done": 4,
+    "failed": 0,
+    "frozen_replay_exact": 4,
+    "median_best_gain_pct": 0.0,
+    "max_best_gain_pct": 0.0,
+    "median_worst_gain_pct": -33.89756295521049,
+    "cells_best_gain_at_or_above_measurable_floor": 0,
+    "share_at_or_above_measurable_floor": 0.0,
+    "median_schedules_tested": 14
+   },
+   "648-718": {
+    "cells": 4,
+    "cells_done": 4,
+    "failed": 0,
+    "frozen_replay_exact": 4,
+    "median_best_gain_pct": 0.0,
+    "max_best_gain_pct": 0.0,
+    "median_worst_gain_pct": -15.911850470863808,
+    "cells_best_gain_at_or_above_measurable_floor": 0,
+    "share_at_or_above_measurable_floor": 0.0,
+    "median_schedules_tested": 14
+   }
+  },
+  "result_by_window": {
+   "288-432": {
+    "cells": 4,
+    "cells_done": 4,
+    "failed": 0,
+    "frozen_replay_exact": 4,
+    "median_best_gain_pct": 0.0,
+    "max_best_gain_pct": 0.0,
+    "median_worst_gain_pct": -33.89756295521049,
+    "cells_best_gain_at_or_above_measurable_floor": 0,
+    "share_at_or_above_measurable_floor": 0.0,
+    "median_schedules_tested": 14
+   },
+   "648-718": {
+    "cells": 4,
+    "cells_done": 4,
+    "failed": 0,
+    "frozen_replay_exact": 4,
+    "median_best_gain_pct": 0.0,
+    "max_best_gain_pct": 0.0,
+    "median_worst_gain_pct": -15.911850470863808,
+    "cells_best_gain_at_or_above_measurable_floor": 0,
+    "share_at_or_above_measurable_floor": 0.0,
+    "median_schedules_tested": 14
+   }
+  },
+  "episodes_replayed": 120,
+  "finding": "not one of the 112 realisable schedules improved on the parent in any of the 8 cells; the coarse collapses cost up to -34 percent of cash. The parent's distributed drip pattern is therefore already a local optimum against monotone whole-window reschedules, and most of the generous 5.5-6.0 percent mid-window bound is our own price impact rather than available headroom.",
+  "consequence": "do not fund a sell-timing production candidate either. Both cheap axes probed here (terminal reorder, sell timing) are now closed by measurement, not by argument.",
+  "stated_generosity": "the opponent's recorded actions are frozen, so it cannot react; every other mechanic is enforced by the engine",
+  "what_remains_open": "the volume and mix axis, which this instrument holds fixed by construction. Reaching it needs generated alternatives to the parent schedule, i.e. the plan-generation capability that tape_factory Stage 0 does not provide."
  }
 }
