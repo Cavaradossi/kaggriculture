@@ -1,0 +1,112 @@
+{
+  "card_id": "CARD-STABLE-TOP50-HQ-REPLAY-CENSUS",
+  "class": "DIAGNOSTIC",
+  "status": "PLAN_READY",
+  "submission_capable": false,
+  "distance_to_upload": "not upload-capable; at least one later production-candidate card plus full EVAL-01 gates would be required",
+  "base_main_commit": "a2d99d935035408e333ec9386d027cba056a6323",
+  "problem_ids": [
+    "TAPE-01",
+    "OPP-01",
+    "VALUE-01",
+    "EVAL-01"
+  ],
+  "hypothesis": {
+    "observation": "Single-team snapshots and short-lived top-tier samples do not provide a stable high-quality reference cohort. The 2026-09-12 and 2026-09-17 leaderboard snapshots are separated by more than two days and can identify teams that remain in the top 50 across the window.",
+    "assumption": "A stable top-50 cohort yields more reusable diagnostic signal than a single leaderboard leader: its public losses and phase/action profiles will expose repeated opportunity surfaces or data gaps that can support one falsifiable self-research question.",
+    "falsifiable_prediction": "Using the frozen 2026-09-12 and 2026-09-17 snapshots, at least one of the following will be observed without treating it as a causal mechanism: (a) at least one stable-cohort or cohort-vs-cohort top-seat loss meeting the preregistered quality filters, or (b) a measurable phase/action profile with repeated, non-saturated variation across at least 3 stable cohort teams. If neither occurs within budget, the card must conclude DATA_GAP and stop rather than manufacture an opportunity."
+  },
+  "controls": {
+    "operator_identity": "replay_catalog/references/operator-identity.json",
+    "leaderboard_snapshots": [
+      {
+        "path": "replay_catalog/references/leaderboard-2026-09-12.json",
+        "captured_at": "2026-09-12T13:57:40Z",
+        "use": "stable-cohort membership"
+      },
+      {
+        "path": "replay_catalog/references/leaderboard-2026-09-17.json",
+        "captured_at": "2026-09-17T13:16:44Z",
+        "use": "stable-cohort membership and latest frozen reference ranking"
+      }
+    ],
+    "stable_cohort_rule": {
+      "top_n": 50,
+      "minimum_span_days": 2.0,
+      "snapshots_required": 2
+    },
+    "external_evidence_boundary": "Leaderboard rank and replay outcomes are dated observations. They do not prove mechanism value, leaderboard leadership, convergence, or production authorization."
+  },
+  "data": {
+    "cohort_input": "Only the two frozen leaderboard snapshots named above; do not add a newer snapshot after preregistration.",
+    "replay_selection": {
+      "source": "current read-only Kaggle CLI listings after preregistration",
+      "stable_team_ids": "the team_id values emitted by stable_leaderboard_cohort.py; no name-only identity matching",
+      "top_n_scan": 50,
+      "losses_per_team": 2,
+      "loss_scan_limit": 20,
+      "minimum_loss_margin": 500.0,
+      "require_winner_top": true,
+      "fallback": "If fewer than 2 qualifying losses exist across the stable cohort, rerun no broader scan in this card; retain the shortfall and use the already downloaded recent public episodes for a descriptive phase/action profile only.",
+      "operator_exclusion": "Exclude OnlyFarms using identity aliases from operator-identity.json when selecting external reference teams."
+    },
+    "replay_raw_root": "replay/reference/stable-top50-2026-09-18/episodes",
+    "manifest": "replay_catalog/references/stable-top50-hq-2026-09-18.json",
+    "profile_outputs": [
+      "replay_catalog/references/stable-top50-hq-phase-profile-2026-09-18.json",
+      "replay_catalog/references/stable-top50-hq-branch-profile-2026-09-18.json"
+    ],
+    "summary_output": "src/agent/experiments/results/stable_top50_hq_replay_census/summary.json"
+  },
+  "unique_behavioral_change": "None. Read-only snapshot and replay catalog collection; no production code, package, strategy parameter, or submission changes.",
+  "metrics_and_gates": {
+    "input_gate": "Both leaderboard snapshots parse, have captured_at/source/kind, and produce a non-empty stable cohort at top=50 and min_days=2.0.",
+    "catalog_gate": "Every downloaded raw replay is represented in the frozen manifest and tools/replay_catalog.py audit passes with zero missing, drift, duplicate, or uncataloged files.",
+    "quality_observations": [
+      "stable_cohort_team_count",
+      "selected_team_count",
+      "scanned_public_episode_count",
+      "qualifying_loss_count",
+      "cohort_winner_loss_count",
+      "loss_margin_distribution",
+      "phase/action variation by team and segment"
+    ],
+    "profile_gate": "The profile must state its episode count, team count, captured_at, and whether the panel is saturated or has losing observations; no ranking or acceptance conclusion may be emitted from a saturated panel.",
+    "decision_rule": "DIAGNOSTIC_ACCEPT_DATA if the catalog and profile gates pass and at least one qualifying loss or a non-saturated repeated phase/action variation signal is present. DIAGNOSTIC_ACCEPT_DATA_GAP if the gates pass but neither signal is present. Any audit failure is BLOCKED/STOP and cannot be converted into a positive conclusion."
+  },
+  "budgets": {
+    "leaderboard_snapshots": 2,
+    "stable_cohort_top_n": 50,
+    "max_teams_scanned": 50,
+    "max_public_episodes_scanned_per_team": 20,
+    "max_downloaded_replays": 1000,
+    "new_episodes_target": "up to 1000, bounded by the existing replay budget guard and actual early-stop after 2 qualifying losses per team",
+    "processes": 1,
+    "online_inference": "none",
+    "wall_clock": "up to 120 minutes including read-only Kaggle listing/download and catalog audit"
+  },
+  "stop_conditions": [
+    "Either frozen leaderboard snapshot fails provenance or parsing checks",
+    "Stable cohort is empty or cannot be represented by stable team_id values",
+    "Replay budget guard refuses the bounded collection",
+    "Any raw replay or catalog audit failure",
+    "Any attempt to use OnlyFarms identity or a leaderboard score as a mechanism label",
+    "Any saturated panel with no losing observation is not rankable and must stop as DATA_GAP"
+  ],
+  "deliverables": [
+    "src/agent/experiments/prereg/stable_top50_hq_replay_census.json",
+    "replay_catalog/references/stable-top50-hq-2026-09-18.json",
+    "replay_catalog/references/stable-top50-hq-phase-profile-2026-09-18.json",
+    "replay_catalog/references/stable-top50-hq-branch-profile-2026-09-18.json",
+    "src/agent/experiments/results/stable_top50_hq_replay_census/summary.json",
+    "src/agent/experiments/results/stable_top50_hq_replay_census/decision.json",
+    "docs/RESEARCH.md update and docs/EXPERIMENT_HISTORY.md archive entry"
+  ],
+  "forbidden_conclusions": [
+    "Do not call any stable cohort team the competition winner or current leaderboard leader without a dated observation.",
+    "Do not infer strategy mechanism from rank, score, or replay correlation alone.",
+    "Do not use this card to authorize production, promotion, upload, or incumbent restore.",
+    "Do not treat fixed replay losses as closed-loop opponent evidence.",
+    "Do not relabel already-seen episodes as held-out or independent."
+  ]
+}

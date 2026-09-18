@@ -30,9 +30,9 @@ EcoBot v7 可运行；seed 0 双座位对 V46 为 0W/0D/2L，0 crash，因此不
 证据见 `replay_catalog/references/oss-captures-2026-09-18-latest.json` 和
 `src/agent/experiments/results/oss_20260918_latest_v46_screen/decision.json`。
 
-## PLAN_READY（2026-09-18，Stable top-50 high-quality replay census）
+## 当前研究卡状态（2026-09-18，Stable top-50 high-quality replay census）
 
-`CARD-STABLE-TOP50-HQ-REPLAY-CENSUS` 设为 `PLAN_READY`，class=`DIAGNOSTIC`，
+`CARD-STABLE-TOP50-HQ-REPLAY-CENSUS` 已完成 preregistration，class=`DIAGNOSTIC`，
 `submission_capable=false`。观察：`Majkel1337` 已在榜首停留多日，且不像短时藏分包；
 这启发我们不要只看某个榜首名字，而应重点关注 **top-50 且持续在榜至少 2 天** 的稳定高位队列。
 这些队伍长期暴露在 public pool 中，回放更丰富、对局分布更接近真实强者生态，比一次性高分截图或
@@ -50,6 +50,7 @@ EcoBot v7 可运行；seed 0 双座位对 V46 为 0W/0D/2L，0 crash，因此不
    stable/top cohort 时优先保留；如果 cohort-vs-cohort 败局不足，降级为“top seat 大分差败局”，
    但必须在 catalog 里标明降级。
 
+完整 preregistration 见 `src/agent/experiments/prereg/stable_top50_hq_replay_census.json`。
 采样规则必须带 `captured_at/source/kind`，并使用
 `tools/sync_top_replays.py --losses-per-team ... --min-loss-margin ... --require-winner-top`
 或同等命令。新增工具过滤条件已支持 `loss_margin`、winner-in-top、repeatable
