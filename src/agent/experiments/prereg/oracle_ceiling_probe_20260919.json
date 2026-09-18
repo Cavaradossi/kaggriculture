@@ -7,8 +7,13 @@
   "status": "PLAN_READY",
   "submission_capable": false,
   "distance_to_upload": "not an upload path; this card only decides whether CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918 may enter Stage P at all",
-  "problem_ids": ["VALUE-01", "EVAL-01", "TAPE-01", "SCHED-01", "MECH-01"],
-
+  "problem_ids": [
+    "VALUE-01",
+    "EVAL-01",
+    "TAPE-01",
+    "SCHED-01",
+    "MECH-01"
+  ],
   "purpose": [
     "This card is a prerequisite measurement for the already-registered PRODUCTION_CANDIDATE",
     "CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918. It is not a new research lane.",
@@ -16,7 +21,6 @@
     "intervention class: the best cash gain that ANY member of that class could obtain on the",
     "frozen parent when chosen with full future knowledge."
   ],
-
   "observation": {
     "measurement_floor_derived_this_session": {
       "method": "single-action mutation (block the first PLANT after step 50) against unmutated parent, same env seed, opponent builtin PASS, n=16 seeds",
@@ -40,22 +44,18 @@
       "docs/MODELING.md and docs/COMPETITION_OVERVIEW.md: the town shop draw shares one RNG stream with end-of-day weed spawning over empty tiles, so a policy that changes empty-tile count changes the realised shop world. This makes same-seed pairing an inexact block, and it is why the probe reports realised unlocked_shops per episode."
     ]
   },
-
   "assumption": "If the best achievable gain inside an intervention class is smaller than the minimum detectable effect of the available closed-loop instrument, then no outcome-bearing experiment in that class can adjudicate, regardless of how many gates it declares. Ceiling therefore has to be measured before the class is funded with a full card.",
-
   "falsifiable_prediction": "On the frozen parent, the oracle-best single-worker adjacent-bundle reorder inside the day 27+ terminal window yields a per-game cash gain of at least 2% of parent reward in at least 25% of episodes that contain an eligible reorder. If this fails, the terminal bundle reorder class is ceiling-limited, is not measurable at available sample sizes, and must not be funded into Stage P.",
-
   "question_this_card_answers": "What is the oracle cash ceiling of the terminal single-worker bundle-reorder class on the frozen parent, and is the probe itself trustworthy enough to be reused as a design-time filter for future cards?",
-
   "unique_change_introduced_by_the_probe": "No production or parent behaviour is changed. The probe records the parent's submitted action stream, then re-executes a copy of that stream with exactly one adjacent pair of bundles swapped for one worker inside the pre-pinned terminal window. The multiset of that worker's work actions is unchanged by construction, so the intervention is a pure reorder.",
-
   "intervention_classes_probed": {
     "terminal_bundle_reorder": {
       "role": "primary, decision-relevant",
       "window": "steps 648..718 inclusive",
       "bundle_definition": "for one worker: a maximal run of movement or PASS actions followed by exactly one terminating work action",
       "eligible_swap": "two adjacent bundles in that window for the same worker, where swapping preserves the worker's action multiset and the swapped stream is legal at execution time",
-      "variant_cap_per_episode": 8
+      "variant_cap_per_episode": 8,
+      "status": "withdrawn_by_amendment_1"
     },
     "market_order_stream_ablation": {
       "role": "harness validity control, expected to be large",
@@ -68,7 +68,6 @@
       "expectation": "final cash must equal the parent episode exactly; any mismatch invalidates the run"
     }
   },
-
   "frozen_parent": {
     "primary": {
       "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
@@ -84,14 +83,28 @@
     },
     "identity_rule": "before any run, sha256 of the file actually loaded must equal the registered source hash after CRLF/LF normalisation; a mismatch stops the card"
   },
-
   "examiners": {
     "source_of_truth": "replay_catalog/opponent_shelf.json IsolatedFileAgent rows only",
     "workspace_constraint_discovered_at_preregistration": "17 of 23 shelf rows are kind=research_untracked and point into gitignored .research/, which does not exist in a worktree. The probe therefore reads the frozen parent and the V46 examiner by absolute path from the primary working directory and verifies their sha256 before use; tracked fixture rows resolve normally inside the worktree. A self-contained copy of the hash-verified parent is placed under the worktree's own gitignored .research/ so a run is reproducible without the primary directory.",
     "registered_panel": [
-      {"id": "tschinkel-router", "path": "tests/fixtures/submissions/tschinkel/main.py", "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e", "family_note": "distinct lineage from the parent"},
-      {"id": "oss-two-coins-lb-2650", "path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py", "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc", "family_note": "same family as herd-safe-2700, different family from the parent"},
-      {"id": "oss-ahmed-v46", "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py", "source_sha256": "must equal the value registered in replay_catalog/references/oss-captures-2026-09-18.json before use", "family_note": "strongest current in-slot lineage; market-active"}
+      {
+        "id": "tschinkel-router",
+        "path": "tests/fixtures/submissions/tschinkel/main.py",
+        "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
+        "family_note": "distinct lineage from the parent"
+      },
+      {
+        "id": "oss-two-coins-lb-2650",
+        "path": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py",
+        "source_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc",
+        "family_note": "same family as herd-safe-2700, different family from the parent"
+      },
+      {
+        "id": "oss-ahmed-v46",
+        "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py",
+        "source_sha256": "must equal the value registered in replay_catalog/references/oss-captures-2026-09-18.json before use",
+        "family_note": "strongest current in-slot lineage; market-active"
+      }
     ],
     "requirements": [
       "no examiner may come from the parent's own payload family",
@@ -102,10 +115,12 @@
     ],
     "heterogeneity_caveat": "this panel is heterogeneous enough to measure a ceiling; it is not an authorisation panel, and no promotion statistic is taken from this card"
   },
-
   "data": {
     "seeds": {
-      "probe_block": {"lo": 6340, "hi": 6355},
+      "probe_block": {
+        "lo": 6340,
+        "hi": 6355
+      },
       "count": 16,
       "state_at_preregistration": "sealed, unread, never used by any card",
       "reservation_note": "blocks up to 6263 are consumed and 6296..6339 are reserved by CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918; 6340..6355 is the first free block"
@@ -115,7 +130,6 @@
     "variant_budget": "up to 8 reorder variants per parent episode, plus 1 no-op replay and 1 market ablation per parent episode",
     "split_rule": "the oracle is selected within a cell using future information, so no cell is reused for any confirmation claim; this card authorises no promotion statistic"
   },
-
   "metrics": [
     "trigger_rate: share of parent episodes containing at least one eligible adjacent-bundle swap",
     "eligible_swap_count distribution per episode",
@@ -127,7 +141,6 @@
     "market_order_stream_ablation delta, as the harness validity number",
     "identity_noop_replay cash equality, required to be exact"
   ],
-
   "gates": {
     "G1_harness_validity": "identity_noop_replay reproduces parent final cash exactly on every cell, and market_order_stream_ablation produces a large negative delta. Any failure means the probe is invalid: report instrument failure and read no ceiling conclusion.",
     "G2_divergence_acceptable": "median noop_divergence_rate across reorder variants stays below 5%. Above that the permuted stream has stopped representing the class and the ceiling estimate is unusable.",
@@ -136,7 +149,6 @@
     "direction_of_estimation_bias": "the permuted stream keeps the parent's remaining recorded actions open-loop, so actions after the swap can go stale against the new state and be silently dropped by the engine. A real re-planner would repair them. The measured ceiling is therefore an UNDER-estimate of the class ceiling.",
     "inconclusive_band": "because the bias runs toward under-estimation, a kill verdict requires the oracle share to be below 25% while median divergence stays under 2%. If the oracle share is below 25% but divergence is at or above 2%, the result is reported INCONCLUSIVE_CEILING_UNDERESTIMATED and the class is not closed by this card."
   },
-
   "budgets": {
     "games_upper_bound": "96 parent + 768 reorder + 96 no-op + 96 ablation = 1056 games",
     "measured_throughput": "2.6-4.8 s per game single core for this engine and these agents",
@@ -146,7 +158,6 @@
     "online_budget_note": "agent CPU measured at 0.029 ms p50 and 0.101 ms p99 with one 43 ms actions.json load, against roughly 83 ms per step available from actTimeout 1 s plus remainingOverageTime 60 s. Recorded because a later card may need it; this card changes no online behaviour.",
     "stop_if": "wall clock passes 90 minutes"
   },
-
   "stop_conditions": [
     "parent or examiner source hash mismatch against the registry",
     "G1 harness validity failure",
@@ -154,7 +165,6 @@
     "any crash, non DONE/DONE cell, or timeout",
     "any seed in 6340..6355 found already read by another card"
   ],
-
   "deliverables": [
     "tools/oracle_ceiling_probe.py, a reusable design-time instrument that takes a frozen parent, a pinned window, a bundle-swap class definition and an examiner set, and emits the ceiling readout",
     "src/agent/experiments/results/oracle_ceiling_probe_20260919/ceiling.json with per-cell records including realised shops and hashes",
@@ -162,7 +172,6 @@
     "a falsifiable-rule entry with底盘, scope, sample size and effect size in docs/MODELING.md or docs/PERSPECTIVES_ANALYSIS.md section 15, per docs/STRATEGY.md section 4.1",
     "seed registry update closing block 6340..6355"
   ],
-
   "explicit_non_goals": [
     "no production change",
     "no upload, no restore, no slot rotation",
@@ -170,11 +179,27 @@
     "no claim that the reorder class is bad as a strategy; the claim under test is only whether it is measurable at available sample sizes",
     "no new tape generation; TAPE-01 Stage 1 remains unauthorised by this card"
   ],
-
   "known_limitations_stated_up_front": [
     "the recorded-stream probe is open-loop, so it under-represents the parent's own state-dependent repairs; this biases the ceiling estimate and is measured by the divergence gate rather than assumed away",
     "same-seed pairing does not fix the realised shop world, because the shop draw is coupled to both players' empty-tile trajectories; realised shops are therefore reported per cell",
     "the power floor was derived against builtin PASS, a market-inert opponent, so it is an optimistic lower bound on the true noise",
     "ceiling is estimated from at most 8 sampled swaps per episode, not from an exhaustive permutation search, so it is a lower bound on the class oracle"
-  ]
+  ],
+  "amendment_1_instrument_change": {
+    "amended_at_utc": "2026-09-18T16:21:30Z",
+    "amended_before_any_sealed_seed_was_read": true,
+    "seeds_used_by_the_smoke": "identity seed 0 only, outside the sealed block 6340..6355",
+    "what_was_measured": {
+      "harness_validity": "record then replay the unchanged stream reproduced parent final cash exactly on 2/2 cells, and dropping all market orders moved cash by about -191529, so the recorder, the replayer and the sensitivity control all work",
+      "fatal_defect": "a single adjacent bundle swap changes that worker's position from the swap step onward, so 62% of all later recorded actions execute against a state they were not chosen in. The preregistered 5% divergence gate is unreachable for any state-dependent chassis, because divergence is structural rather than a symptom of a bad variant."
+    },
+    "consequence": "a permuted recorded stream measures 'reorder and then degrade', not the ceiling of a planner that re-decides the remainder. The permutation probe is withdrawn as the ceiling instrument.",
+    "replacement_instrument": "analytic sell-timing bound, requiring no re-execution: in one parent episode per cell, record per-step market prices across the pinned window and the per-product units actually sold at each step. The oracle bound is the sum over products of sold units times the difference between the highest price observed anywhere in the window and the price actually obtained. That bound is valid for this class because the physical delivery quantities are already saturated, so a reorder inside the window can only change realised timing, never delivered volume.",
+    "what_this_does_not_measure": "any gain from re-planning earlier work, from changing volumes, or from responses the parent would have made after the swap. The bound is therefore an upper bound on the timing component only, and the card reports it as such.",
+    "gates_after_amendment": {
+      "G1_validity": "parent episode reaches DONE/DONE and prices are read from the same observation the agent saw",
+      "G3_eligibility": "at least one cell sells a positive volume inside the window",
+      "decision_rule": "if the timing bound is below the 2% measurable floor on the large majority of cells, the terminal reorder class cannot be adjudicated by any available closed-loop gate and CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918 is reported as not fundable; if the bound is above the floor, the class stays open and the terminal card keeps its PLAN_READY status"
+    }
+  }
 }
