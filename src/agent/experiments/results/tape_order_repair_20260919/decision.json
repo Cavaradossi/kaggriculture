@@ -1,0 +1,169 @@
+{
+ "schema_version": 1,
+ "kind": "tape_order_repair_decision",
+ "card": "CARD-TAPE-ORDER-REPAIR-20260919",
+ "branch": "exp/win/tape-order-repair",
+ "decided_at_utc": "2026-09-18T18:15:00Z",
+ "decision": "DECIDED_STOP_AT_STAGE_D_PREMISE_FALSIFIED",
+ "card_class": "PRODUCTION_CANDIDATE",
+ "upload": false,
+ "stage_D": {
+  "episodes": 48,
+  "episodes_expected": 48,
+  "failed_episodes": [],
+  "seeds": [
+   6560,
+   6563
+  ],
+  "wall_seconds": 109.8377485999954,
+  "chassis": {
+   "production": {
+    "final_cash_mean": 108332.4,
+    "unit_orders_per_episode": 4385.8,
+    "noop_per_episode": 29.0,
+    "noop_rate_of_orders": 0.0066,
+    "noop_by_op": {
+     "CARE": 12.75,
+     "WATER": 5.38,
+     "COLLECT_FERTILIZER": 4.75,
+     "HARVEST": 3.88,
+     "FEED": 1.62,
+     "PLACE": 0.38,
+     "FERTILIZE": 0.12,
+     "DROP": 0.12
+    },
+    "noop_by_op_and_cause_per_episode": {
+     "CARE:already_done_today": 10.75,
+     "WATER:already_done_today": 5.38,
+     "COLLECT_FERTILIZER:unknown_op": 4.75,
+     "HARVEST:no_yield_ready": 2.88,
+     "CARE:tile_refused_care": 2.0,
+     "FEED:no_wheat_in_knapsack": 1.62,
+     "HARVEST:target_not_harvestable": 1.0,
+     "PLACE:shed_side_refused": 0.38,
+     "FERTILIZE:unknown_op": 0.12,
+     "DROP:shed_side_refused": 0.12
+    },
+    "within_day_drop_clamp_events_per_episode": 0.0,
+    "end_of_day_clamp_steps_per_episode": 1.88,
+    "end_of_day_destroyed_units_per_episode": 7.25,
+    "end_of_day_destroyed_by_product_sum_over_episodes": {
+     "WHEAT": 14
+    }
+   },
+   "v46": {
+    "final_cash_mean": 125767.9,
+    "unit_orders_per_episode": 4595.4,
+    "noop_per_episode": 34.62,
+    "noop_rate_of_orders": 0.0075,
+    "noop_by_op": {
+     "COLLECT_FERTILIZER": 9.5,
+     "CARE": 7.0,
+     "WATER": 6.88,
+     "HARVEST": 5.38,
+     "FEED": 1.88,
+     "DIG": 1.62,
+     "PLACE": 1.62,
+     "FERTILIZE": 0.5,
+     "DROP": 0.25
+    },
+    "noop_by_op_and_cause_per_episode": {
+     "COLLECT_FERTILIZER:unknown_op": 9.5,
+     "CARE:already_done_today": 5.25,
+     "WATER:already_done_today": 5.12,
+     "HARVEST:no_yield_ready": 3.75,
+     "WATER:target_not_a_crop_or_animal": 1.75,
+     "FEED:no_wheat_in_knapsack": 1.75,
+     "CARE:tile_refused_care": 1.75,
+     "DIG:tile_already_clear": 1.62,
+     "PLACE:shed_side_refused": 1.62,
+     "HARVEST:target_not_harvestable": 1.62,
+     "FERTILIZE:unknown_op": 0.5,
+     "DROP:shed_side_refused": 0.25,
+     "FEED:already_done_today": 0.12
+    },
+    "within_day_drop_clamp_events_per_episode": 0.0,
+    "end_of_day_clamp_steps_per_episode": 5.12,
+    "end_of_day_destroyed_units_per_episode": 72.75,
+    "end_of_day_destroyed_by_product_sum_over_episodes": {
+     "WHEAT": 290,
+     "STRAWBERRY": 64,
+     "EGG": 24,
+     "FERTILIZER": 18,
+     "WOOL": 12,
+     "TOMATO": 28,
+     "CARROT": 58,
+     "MILK": 4
+    }
+   },
+   "pipe7": {
+    "final_cash_mean": 109075.6,
+    "unit_orders_per_episode": 4663.6,
+    "noop_per_episode": 40.5,
+    "noop_rate_of_orders": 0.0087,
+    "noop_by_op": {
+     "COLLECT_FERTILIZER": 13.5,
+     "CARE": 7.62,
+     "HARVEST": 6.25,
+     "WATER": 5.62,
+     "FEED": 3.62,
+     "DIG": 1.75,
+     "PLACE": 1.75,
+     "FERTILIZE": 0.25,
+     "DROP": 0.12
+    },
+    "noop_by_op_and_cause_per_episode": {
+     "COLLECT_FERTILIZER:unknown_op": 13.5,
+     "WATER:already_done_today": 5.12,
+     "HARVEST:no_yield_ready": 5.0,
+     "CARE:already_done_today": 4.25,
+     "FEED:no_wheat_in_knapsack": 3.38,
+     "CARE:tile_refused_care": 3.38,
+     "DIG:tile_already_clear": 1.75,
+     "PLACE:shed_side_refused": 1.75,
+     "HARVEST:target_not_harvestable": 1.25,
+     "WATER:target_not_a_crop_or_animal": 0.5,
+     "FERTILIZE:unknown_op": 0.25,
+     "FEED:already_done_today": 0.25,
+     "DROP:shed_side_refused": 0.12
+    },
+    "within_day_drop_clamp_events_per_episode": 0.0,
+    "end_of_day_clamp_steps_per_episode": 5.62,
+    "end_of_day_destroyed_units_per_episode": 83.62,
+    "end_of_day_destroyed_by_product_sum_over_episodes": {
+     "WHEAT": 380,
+     "STRAWBERRY": 64,
+     "EGG": 26,
+     "FERTILIZER": 34,
+     "WOOL": 20,
+     "TOMATO": 30,
+     "CARROT": 80
+    }
+   }
+  },
+  "selection_rule_candidates": []
+ },
+ "falsification": {
+  "preregistered_expectation": "one class of silently ignored unit orders is at least five times more frequent in our production chassis than in both OSS reference chassis, and thinly repairable",
+  "observed": "our chassis emits the FEWEST no-ops of the three: 29.0 per episode at 0.66 percent of its 4341 unit orders, against 34.6 at 0.75 percent for the isolated V46 capture and 40.5 at 0.87 percent for the frozen repaired Pipe7 capture. The frozen selection rule returns no class, so the card stops without writing a candidate.",
+  "second_channel": "the shed-side gap the previous instrument skips was also measured and runs the same way. Within-day DROP never hits a full shed in any of the 48 episodes. At the day boundary our chassis destroys 7.25 carried units per episode, against 72.75 for V46 and 83.62 for Pipe7.",
+  "consequence_for_a_recorded_conclusion": "CARD-0909-LOSS-MECHANISMS reported the unit-order no-op flag on 82 of 82 of our public losses against 9 of 69 top-tier winner seats. All three tape lineages produce 29 to 41 no-ops per episode in a local closed loop, so the unit_noops_ge_10 threshold is met by every chassis of this family and that flag may not be read as our chassis wasting labour relative to the top tier. The old card decision stands as recorded; only the interpretation of that one flag changes."
+ },
+ "instrument_findings": {
+  "confound_caught_before_reporting": "the first destruction measure inferred loss from knapsack shrinkage minus shed growth and reported 410 to 481 destroyed units per episode worth 40 to 59 thousand at the current quote, which is a third to a half of final cash for every chassis and cannot be true. FEED legitimately removes wheat from a knapsack and the day-boundary transition does the same, so the inference was invalid. It was replaced by an exact pre-step computation that reports zero within-day clamps.",
+  "known_approximation": "the per-product split of end-of-day loss uses integer division, so the item breakdown under-reports relative to the unit total. The unit totals and step counts are exact.",
+  "self_test": "nine fabricated-state invariants pass, covering exact clamp arithmetic, the unhired-unit order, the day-boundary exclusion and per-unit cause codes."
+ },
+ "cash_fact_used_for_the_next_choice": {
+  "numbers": "on the same four seeds, both seats and two examiners, mean final cash is 108332 for our production chassis, 109076 for the frozen repaired Pipe7 capture and 125768 for the isolated V46 capture.",
+  "reading": "V46 out-earns our chassis by 16.1 percent while being worse on both execution hygiene measures and destroying about ten times more carried output at the day boundary. The gap is not micro-hygiene; it is in what the two chassis commit production to.",
+  "status": "a realised difference between two live chassis on one small panel, which says V46 earns more here, not that any single V46 choice transfers."
+ },
+ "next_question": "attribute the 16 percent realised cash difference between our chassis and the isolated V46 capture to a named, observable commitment difference in land, crew, crop tiles and animals, measured day by day from public state, before writing any candidate that changes a commitment.",
+ "stop_reason": "preregistered Stage D stop condition: no class is both five times more frequent than in the reference chassis and thinly repairable.",
+ "seeds_disposition": "6560-6563 consumed by the design-time census; 6576-6631 never read and registered closed.",
+ "evidence_paths": [
+  "src/agent/experiments/results/tape_order_repair_20260919/stage_D_census.json",
+  "src/agent/experiments/results/tape_order_repair_20260919/decision.json"
+ ]
+}

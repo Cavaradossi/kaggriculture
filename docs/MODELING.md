@@ -630,6 +630,7 @@ step 0 单独做冷启动 profiling，计入 import、模块初始化、静态�
 - 修补是磁带与当步观测错位的胶水，不是第二套规划器。Market-Smart 在步 712 做最多 256 次候选模拟，不是已证明的 1 秒预算，不授权抄进生产。
 - 同 seed 不保证同商店：日终杂草与商店抽取共用随机流。磁带身份看实际 `unlocked_shops` 和 submitted action 哈希，不看 seed 号。
 - 搜索目标可以是己方终局现金；采用仍是逐局现金 W/D/L。空闲劳动、损耗、shed 峰值、execution no-op 只诊断。
+- execution no-op 计数另有一条解释边界：磁带族底盘（在槽 production、isolated V46、repaired Pipe7）在同一面板上的静默无效单位订单率为每局 29–41 次、占其订单 0.66%–0.87%，即任何「每局 ≥10 次」阈值对三方同时成立。因此该计数只能诊断单局执行错位，不得用作「我方比头部更浪费劳力」的跨底盘质量判据；普查见 `src/agent/experiments/results/tape_order_repair_20260919/decision.json`。同一次普查另测得日内 `DROP` 从未撞满仓，日末自动入仓截断损失我方每局约 7 件、两个开源参照约 73–84 件。
 - production continuation 永远是搜索候选（`VALUE-01`）。
 
 禁止当作分叉旋钮或生成前提的量：`first_land_day`（与终局现金近零相关是方法结论，不是可拧旋钮）、用结果定义的 `elbow_day`、把 49 个 plan 0 世界补成 64 张表、假定磁带骨架从不买第四块地。

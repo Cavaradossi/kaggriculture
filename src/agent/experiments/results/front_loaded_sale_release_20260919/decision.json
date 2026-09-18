@@ -1,0 +1,51 @@
+{
+ "schema_version": 1,
+ "kind": "front_loaded_sale_release_decision",
+ "card": "CARD-FRONT-LOADED-SALE-RELEASE-20260919",
+ "branch": "exp/win/front-loaded-sale-release",
+ "parent": "ART-OSS-PIPE7-REPAIRED-ISOLATED submission 56280528",
+ "decided_at_utc": "2026-09-18T17:42:30Z",
+ "decision": "DECIDED_REJECT_STAGE0_NO_MEASURABLE_GAIN",
+ "gate": "stage_0_executable",
+ "preregistered_prediction": "own final cash at least +2.0 percent of parent cash, mean over 24 cells",
+ "observed": {
+  "cells": 24,
+  "own_cash_delta_mean": -417.7,
+  "own_cash_delta_sd": 878.7,
+  "own_cash_delta_standard_error": 179.4,
+  "own_gain_pct_mean": -0.345,
+  "cells_with_positive_own_gain": 6,
+  "paired_margin_delta_mean": -53.1,
+  "paired_margin_delta_sd": 157.8,
+  "cells_with_positive_margin_delta": 9,
+  "per_examiner_own_gain_pct": {
+   "tschinkel": -0.197,
+   "v46": -0.799,
+   "king": -0.038
+  },
+  "per_examiner_paired_margin_delta": {
+   "king": 25.5,
+   "tschinkel": -27.0,
+   "v46": -157.8
+  },
+  "hard_failures": 0,
+  "non_done": 0,
+  "terminal_leak": 0,
+  "animals_lost": 0,
+  "shop_world_changed": 0,
+  "wall_seconds": 111.07653069999651
+ },
+ "instrument_finding": {
+  "triggered_steps_per_game": "3 to 13 out of 432 in-window steps",
+  "front_loaded_units_per_game": "7 to 117, mean 34.8 of a season that sells thousands of units",
+  "slot_cap_skips_total": 108,
+  "reading": "the frozen parent already releases almost the whole holding on the steps where it sells, so at a near-peak quote there is hardly any un-scheduled stock left to pull forward. The schedulable residual is tens of units per game, which is why a 2 percent effect is not reachable by retiming at all.",
+  "why_this_matters": "this is the mechanism behind three separate nulls on the same axis: the whole-window monotone reschedule census (112 executable schedules, zero gains), the withhold-and-release-later rule at -0.096 percent, and this front-load-and-release-earlier rule at -0.345 percent."
+ },
+ "closure": "Sell-schedule axis closed on this chassis in both directions. Seeds 6508-6547 stay sealed and are marked closed, not consumed; no promotion head to head was run and nothing is uploaded.",
+ "next_question": "value must come from producing and moving more, not from rescheduling what little the parent leaves un-sold. The next card must be chosen by portfolio synthesis over the remaining axes (execution throughput and idle labour, production commitment, opponent-conditioned routing), not by continuing the market lane.",
+ "evidence_paths": [
+  "src/agent/experiments/results/front_loaded_sale_release_20260919\\stage0.json",
+  "src/agent/experiments/results/front_loaded_sale_release_20260919\\design_time_price_path_parent.txt"
+ ]
+}

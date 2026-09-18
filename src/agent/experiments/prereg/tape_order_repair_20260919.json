@@ -1,0 +1,207 @@
+{
+  "card_id": "CARD-TAPE-ORDER-REPAIR-20260919",
+  "title": "Does converting one named class of silently ignored unit orders into its intended effect pay?",
+  "branch": "exp/win/tape-order-repair",
+  "preregistered_at_utc": "2026-09-18T17:58:30Z",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED_STOP_AT_STAGE_D_PREMISE_FALSIFIED",
+  "submission_capable": true,
+  "distance_to_upload": "Stage D census picks the class, Stage 0 executable repair gate, Stage P train and validation non-inferiority, Stage S holdout improvement, direct promotion-control head to head, release verification, fresh latest-two audit",
+  "problem_ids": [
+    "SCHED-01",
+    "MECH-01",
+    "POLICY-01",
+    "EVAL-01"
+  ],
+  "portfolio_position": {
+    "why_this_is_the_next_bottleneck": "The sell-schedule axis is closed on this chassis in both directions by measurement, and the reason is mechanical rather than statistical: the parent leaves only tens of schedulable units per game, so no re-timing rule reaches the measurable floor. The remaining recorded discriminator between our chassis and the top tier is execution, not market timing.",
+    "recorded_evidence": [
+      "CARD-0909-LOSS-MECHANISMS, src/agent/experiments/results/0909_loss_mechanisms/decision.json, captured 2026-09-12T15:20:05Z: the unit-order no-op flag fires on 82 of 82 recorded public losses of the 0909-lineage chassis, against 9 of 69 top-tier winner seats. Every other named mechanism on that card fires on both sides at similar rates, so this is the only mechanism in that set that separates our chassis from the top tier.",
+      "idle labour is already ruled out as the discriminator: the same card reports idle_labor in 0 of 82 losses, and the 2026-09-17 stable top-50 census puts top-tier idle share at 0.22 opening and 0.07 to 0.10 later, which our chassis is inside.",
+      "the shed-side gap is the known hole in the existing instrument: tools/tape_ood.py classify_unit_outcome deliberately returns not_tile_move_signal for DROP, PICKUP and PLACE, so no recorded measurement says how many shed-side orders our tape loses or what they are worth."
+    ],
+    "rejected_alternatives_and_why": [
+      "another market or sell-timing card: three measured nulls on the same axis, with a mechanism explanation",
+      "a crop-mix expansion card: the design-time probe shows the market absorbs only a few hundred units before the quote collapses to the one dollar floor, so extra volume destroys its own price",
+      "a pure idle-labour census: already measured twice, and already ruled non-discriminating"
+    ]
+  },
+  "observation": "the shipped package replays thirteen 719-step tapes that were recorded against a different actual state, so an order whose target no longer matches is silently discarded by the engine and that labour step is lost; the repair layers our package already ships cover only weed-blocked digging, one-turn sale advancement and final liquidation",
+  "assumption": "for at least one verb-and-cause class of silently discarded unit orders, the intended effect can be recovered at the same step by a rule that reads only agent-visible state and uses at most one order slot, and recovering it is worth more than the measurement noise of this chassis",
+  "staged_gates_one_card": {
+    "stage_D_design_time_census": {
+      "purpose": "measure the size of the prize and name the class before any repair code exists",
+      "runs": "the production chassis, the isolated V46 capture and the frozen repaired Pipe7 capture, each against the same three live examiners, four seeds and both seats, so 24 episodes per chassis and 72 in total",
+      "instrument": "a recording wrapper that holds the submitted unit order list for step t and classifies it from the observation at step t plus one, using only hand positions, the public tile dictionaries, private shed and private carried inventories, and the day boundary",
+      "classification": "every submitted unit order is labelled applied, or no_op with exactly one cause code from the pinned engine source: WATER on a tile that is not a plant or already watered today, CARE or FEED already done today, FEED without wheat in that unit's own knapsack, HARVEST with no yield or below first yield age, DIG on an already clear tile or a tile holding an animal, PICKUP with none of that item in the shed, DROP or PLACE clamped or destroyed by the shed capacity, MOVE out of bounds or into a blocked tile, order index past the hired hand count, and PLANT rewritten to pass because requested plants exceed seeds",
+      "cash_bound": "for each class, lost output units multiplied by the chassis own realised average price for that product, reported as a size-of-prize screen only. This bound assumes fixed absorption. The engine quotes each sold unit at pre-commit inventory and the recorded mid-game overflow delivery experiment regressed in every variant because delivered units add shared supply and lower the price both farms sell into, so this bound is an over-estimate by construction and is not a gate.",
+      "class_selection_rule_frozen_now": "the repair class is the class with the highest count per episode among those that are at least five times more frequent in the production chassis than in both reference chassis and that have a declared thin repair using only agent-visible state and at most one order slot per step. Ties break in the order the causes are listed above. If no class satisfies both conditions the card stops at Stage D, reports the census, and no candidate is written.",
+      "seed_consumption": "Stage D observes only existing chassis and creates no candidate, so its seeds are design-time. They are still registered and may not reappear in any later stage."
+    },
+    "stage_0_executable_repair": {
+      "unique_change": "exactly one repair rule for the single class named by the rule above is applied to the submitted action list. Production, market orders, movement beyond the repaired step, hiring, land, building, feeding and the parent tape itself are untouched. If the rule never fires the action stream must be bit-identical to the parent, asserted by direct comparison before any paired statistic is taken.",
+      "mechanism_check": "the counted no-ops of the selected class must fall by at least half against the parent in the same matchup. A pass on cash without that drop means something else moved and the result does not authorise the mechanism.",
+      "gate": "four seeds, both seats, three live examiners, 24 cells. Mean paired own-cash gain at least 2.0 percent of parent cash, all cells DONE and DONE, zero terminal leak, no increase in animals lost, at least one repair per cell, and the mechanism check satisfied."
+    },
+    "stage_p_train_and_validation": "eight training seeds then eight unseen validation seeds, same frozen gate, non-inferiority with paired score at least 0.5 overall and for every examiner and mean paired margin not negative. Not-significantly-worse is not non-inferior.",
+    "stage_s_holdout": "eight unseen seeds must show strict improvement with no examiner stratum collapsing.",
+    "promotion_h2h": "sixteen seeds, both seats, direct head to head against the frozen repaired Pipe7 capture, which the operator made a hard gate, and against every stronger recoverable in-slot package found by a fresh query."
+  },
+  "why_the_effect_may_be_large_and_why_that_changes_the_measurement": "the last two cards edited market orders only, which cannot change tile state, and indeed reported shop world changed zero in all 48 cells. A unit-order repair does change tile state, so it can change the empty-tile count that the end-of-day weed draw consumes, and that draw shares one random stream with the shop draw. The repaired trajectory is therefore a different world, not the same world with one order fixed. Two consequences are accepted in advance: the paired noise will be larger than the market-order case, and the effect is not bounded by the tiny schedulable residual that killed the sell-timing axis. A repair that cannot beat its own added variance is a failure, not an inconclusive result.",
+  "controls_and_examiners": {
+    "frozen_parent": {
+      "definition": "the shipped production chassis at this branch base commit 634ffc4d11e74bfa97626c67cb4ac9d358ccf3ae, consisting of root main.py plus actions.json, loaded through IsolatedFileAgent so it reads its own tape",
+      "main_py_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+      "actions_json_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "role": "production control and the artifact a candidate would replace"
+    },
+    "reference_chassis_for_the_census": [
+      "isolated V46 capture, source sha256 735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+      "frozen repaired Pipe7, submission 56280528, source sha256 5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+    ],
+    "heterogeneous_examiners": [
+      "tschinkel router, tests/fixtures/submissions/tschinkel/main.py, sha256 e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
+      "isolated V46 capture, sha256 735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+      "king buy30, tests/fixtures/submissions/king/main.py, sha256 f915eaaa35e15bcc194238ac15dd9d85a234f255caeca63bd170ff5e98bc3def, reported separately and never alone"
+    ],
+    "promotion_control": "the repaired Pipe7 capture is mandatory per the operator instruction, and a fresh latest-two query immediately before any upload adds any stronger recoverable in-slot package as an additional mandatory control",
+    "identity_rules": [
+      "the production package is hash-checked on both files at run time after newline normalisation, and the tape file is checked too because the parent is a tape and not only code",
+      "every examiner file is hash-checked before the first game",
+      "three rows in replay_catalog/opponent_shelf.json register hashes that do not match their own paths, so shelf rows are not used as identity, only verified paths",
+      "both seats run but count as one cluster per seed",
+      "PYTHONHASHSEED is pinned before any child starts and isolated agents reload on reset"
+    ]
+  },
+  "data": {
+    "seeds_read_elsewhere": "6340-6355 ceiling probe, 6356-6359 parent economics, 6372-6375 and 6380-6419 rejected withhold card, 6500-6507 rejected front-load card, and up to 6435 earlier work on main. None may reappear here.",
+    "stage_D_census": {
+      "lo": 6560,
+      "hi": 6575,
+      "sealed_unread": true,
+      "planned_use": "6560-6563"
+    },
+    "stage_0_executable": {
+      "lo": 6576,
+      "hi": 6591,
+      "sealed_unread": true,
+      "planned_use": "6576-6579"
+    },
+    "stage_p_train": {
+      "lo": 6592,
+      "hi": 6599,
+      "sealed_unread": true
+    },
+    "stage_p_validation": {
+      "lo": 6600,
+      "hi": 6607,
+      "sealed_unread": true
+    },
+    "stage_s_holdout": {
+      "lo": 6608,
+      "hi": 6615,
+      "sealed_unread": true
+    },
+    "promotion_h2h": {
+      "lo": 6616,
+      "hi": 6631,
+      "sealed_unread": true
+    },
+    "split_rules": "the class and the repair rule are fixed by Stage D and the selection rule above before Stage 0 starts. No constant of the repair is re-tuned after a gate result. If Stage D finds no qualifying class the later blocks are closed unread."
+  },
+  "metrics": [
+    "no-op count per episode by verb and cause code, per chassis, with the production to reference ratio that the class selection rule consumes",
+    "lost output units per episode by class and the over-generous cash bound, screen only",
+    "paired own-cash difference per seed cluster against the parent in the same matchup",
+    "paired win-draw-loss per seed cluster with Wilson lower bound, per examiner and never pooled alone",
+    "mean paired cash margin and worst decile, as risk rather than gate",
+    "repair count per episode and the post-repair no-op count of the selected class, which is the mechanism check",
+    "terminal leak, which must stay zero, animals lost versus parent, and shed peak",
+    "steps per episode and wall clock per episode, because an online repair that reads the whole board each step must stay inside the one second budget",
+    "zero crash, zero illegal action, zero timeout, zero non-DONE result"
+  ],
+  "budgets": {
+    "stage_D": "72 episodes at about 5.6 seconds each, roughly 2 minutes of game time plus process startup, about 10 minutes at four workers, priced once against the measured throughput of this machine",
+    "stage_0": "24 cells, two packages each, 48 episodes, about 5 minutes at four workers",
+    "stage_p_and_s": "8 seeds by 2 seats by 3 examiners by 2 packages, 96 episodes per stage",
+    "promotion_h2h": "16 seeds by 2 seats per mandatory control",
+    "online_budget": "the repair must be a constant-time lookup per step against the already-visible observation. Production p99 step time is measured before any gate is read, and a repair that raises it beyond the recorded release limit fails the card regardless of cash.",
+    "stop_if": "a batch exceeds its priced wall-clock estimate by half, or any identity or non-DONE failure appears, or Stage D produces no qualifying class"
+  },
+  "information_boundary": {
+    "observable_inputs_allowed": [
+      "own hand positions and count",
+      "public tile dictionaries for both farms",
+      "own private shed and carried inventories",
+      "public market prices and inventory",
+      "town unlocked shops as revealed",
+      "step, day and hour",
+      "own money"
+    ],
+    "forbidden_inputs": [
+      "the hidden episode seed or episode identifier",
+      "opponent private state",
+      "any future tile state, price or shop unlock",
+      "any outcome of an episode used to choose the class or a constant",
+      "online search, fitting, file or network access"
+    ],
+    "note": "the census wrapper is an offline instrument. Any rule that survives Stage D must be implementable from the observation alone, and the Stage 0 candidate is the implementation, not the instrument."
+  },
+  "stop_conditions": [
+    "Stage D finds no class that is both five times more frequent than in the reference chassis and thinly repairable",
+    "the only qualifying class is one whose repair cannot be expressed within the online budget",
+    "Stage 0 mean gain below the floor in either sign, or mechanism check failure",
+    "any dependence on hidden or future information",
+    "Stage P, Stage S or promotion gate failure",
+    "any source hash mismatch for the parent package, a reference chassis or an examiner"
+  ],
+  "deliverables": [
+    "a reusable offline no-op census instrument that covers the shed-side orders the current instrument skips",
+    "a Stage D result artefact with the per-class counts for three chassis and the class the frozen rule selected",
+    "a candidate repair layer over the shipped production package with a verified bit-identical no-op path",
+    "Stage 0 artefact with per-cell repair counts, residual no-ops, cash and step latency",
+    "a decision recorded on this card, and a portfolio judgement that either names the next uploadable candidate or reports what evidence is missing"
+  ],
+  "known_limitations": [
+    "classification is inferred from state deltas, not from engine internals, so an order that produced a partial effect can be mislabelled; the day boundary is excluded from delta comparison for that reason",
+    "the engine rewrites a whole surplus PLANT group to pass before any unit acts, which is visible only as tiles that stayed empty, so that class may be under-counted",
+    "the shed capacity constant is not in the observation and must come from the configuration",
+    "a repaired step changes tile state and therefore can change the shop world, so a pass is evidence about this chassis family and this examiner panel, not a claim that the same repair transfers to a different tape",
+    "the reference chassis are frozen public captures, not live teams, and the top-tier no-op rate quoted from the 0909 card came from public replay seats of a snapshot dated 2026-09-12, which is a short-window external observation",
+    "the direction of this card was chosen after reading a recorded mechanism contrast that already exists in the repository, not after measuring any candidate outcome"
+  ],
+  "decided_at_utc": "2026-09-18T18:15:00Z",
+  "stage_D_result": {
+    "selection_rule_candidates": [],
+    "noop_per_episode": {
+      "production": 29.0,
+      "v46": 34.62,
+      "pipe7": 40.5
+    },
+    "noop_rate": {
+      "production": 0.0066,
+      "v46": 0.0075,
+      "pipe7": 0.0087
+    },
+    "end_of_day_destroyed_units_per_episode": {
+      "production": 7.25,
+      "v46": 72.75,
+      "pipe7": 83.62
+    },
+    "within_day_drop_clamp_events": {
+      "production": 0.0,
+      "v46": 0.0,
+      "pipe7": 0.0
+    },
+    "final_cash_mean": {
+      "production": 108332.4,
+      "v46": 125767.9,
+      "pipe7": 109075.6
+    },
+    "episodes": 48,
+    "failed_episodes": 0,
+    "wall_seconds": 109.8377485999954,
+    "evidence": "src/agent/experiments/results/tape_order_repair_20260919/stage_D_census.json"
+  },
+  "final_disposition": "Stopped at Stage D by its own preregistered stop condition. The repairable class the card hypothesised does not exist: our shipped chassis has the lowest silent unit-order no-op rate of the three, and it destroys far less carried output at the day boundary than either OSS reference. No candidate was written, no gate seed was read, nothing was uploaded. The reusable products are the census instrument, which now covers the shed-side channel the previous instrument skipped, and the correction this forces on how the recorded 82/82 against 9/69 no-op flag may be used."
+}
