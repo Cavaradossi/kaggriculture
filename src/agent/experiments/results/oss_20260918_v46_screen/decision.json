@@ -1,0 +1,62 @@
+{
+  "card_id": "CARD-OSS-20260918-V46-SCREEN",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED_NO_UPLOAD_NO_CANDIDATE_BEATS_V46",
+  "submission_capable": true,
+  "kind": "oss_intake_direct_screen",
+  "created_at": "2026-09-18T00:00:00+08:00",
+  "control": {
+    "artifact_id": "ART-AHMED-V46-ISOLATED",
+    "submission_id": "56289850",
+    "source": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py",
+    "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6"
+  },
+  "capture_ref": "replay_catalog/references/oss-captures-2026-09-18.json",
+  "screening": {
+    "loadable_candidates": [
+      "ahmedberatozer/kaggriculture-v48-clear-the-queue",
+      "ahmedberatozer/kaggriculture-v47-reactive-market-coordination",
+      "salemali7/kaggriculture-2900",
+      "aurax7/kaggriculture-shop-router-reactive-v7",
+      "evgendvorkin/kaggriculture",
+      "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "lynnsakurai/farming-score-v2-a-better-approach"
+    ],
+    "non_loadable_or_analysis_only": [
+      "xuanzhang001/kaggriculture-auto-top1",
+      "tetsutani/shop-aware-farming-kaggriculture",
+      "alperen5252525/kaggriculture-ready-stock-earlier-sales",
+      "chaimaamatrag/kaggriculture-competition",
+      "haodou092/notebookdb6965aa8e"
+    ],
+    "h2h_runner": "tools/oss_reload_h2h.py",
+    "h2h_runner_reason": "V46-family code is hash/order and module-state sensitive; runner pins PYTHONHASHSEED=0 and reloads isolated agents between games."
+  },
+  "smoke_results_vs_v46": {
+    "v48": "0W/4D/0L seed clusters on 6400-6403",
+    "v47": "0W/4D/0L seed clusters on 6400-6403",
+    "salem2900": "0W/0D/4L seed clusters on 6400-6403",
+    "aurax7v7": "1W/0D/3L seed clusters on 6400-6403",
+    "evgen": "0W/4D/0L seed clusters on 6400-6403",
+    "anhad": "1W/0D/3L seed clusters on 6400-6403",
+    "lynnv2": "1W/0D/3L seed clusters on 6400-6403"
+  },
+  "expanded_successor_checks": {
+    "v48_vs_v46": {
+      "path": "src/agent/experiments/results/oss_20260918_v46_screen/v48_vs_v46_confirmation.json",
+      "seeds": "6404-6419",
+      "seed_clusters": "0W/16D/0L",
+      "games": "3W/26D/3L",
+      "verdict": "INCONCLUSIVE"
+    },
+    "v47_vs_v46": {
+      "path": "src/agent/experiments/results/oss_20260918_v46_screen/v47_vs_v46_confirmation.json",
+      "seeds": "6420-6435",
+      "seed_clusters": "0W/16D/0L",
+      "games": "3W/26D/3L",
+      "verdict": "INCONCLUSIVE"
+    }
+  },
+  "decision": "NO_UPLOAD",
+  "decision_reason": "No loadable 2026-09-18 OSS candidate beat source-locked V46. V47 and V48 were expanded because they are same-author successors, but both remained seed-cluster ties against V46. Other loadable candidates were either worse or only tied in smoke. Upload gate was not reached."
+}

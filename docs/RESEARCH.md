@@ -1,5 +1,26 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-18，OSS V46 successor screen）
+
+`CARD-OSS-20260918-V46-SCREEN` 已完成最新公开代码刷新、入库去重和 source-locked V46
+直接筛选，状态为 `DECIDED_NO_UPLOAD_NO_CANDIDATE_BEATS_V46`。本轮没有上传。
+
+Kaggle code 列表使用 `--search kaggriculture` / `dateRun`。本轮 12 个来源写入
+`replay_catalog/references/oss-captures-2026-09-18.json`，其中 7 个提取到 loadable
+agent：Ahmed V48、Ahmed V47、Salem 2900、Aurax7 v7、Evgen、Anhad、Lynn v2。
+Xman auto top1、tetsutani shop-aware、Alperen earlier-sales、Chaimaa competition 和 haodou
+notebook 未提取到 loadable agent 或更像分析/方法 notebook。
+
+由于 V46-family 代码已证实受 Python hash/order 和模块级状态影响，本轮 H2H 使用
+`tools/oss_reload_h2h.py`：固定 `PYTHONHASHSEED=0`，并对 `IsolatedFileAgent` 使用
+`reload_on_reset=True`。4-seed smoke 对 V46：V48/V47/Evgen 均 `0W/4D/0L` seed clusters；
+Salem 2900 为 `0W/0D/4L`；Aurax7 v7、Anhad、Lynn v2 均为 `1W/0D/3L`。考虑 V47/V48
+是同作者后继，又各自扩到 16 个新 seed：V48 vs V46 `6404–6419` 为 `0W/16D/0L`
+seed clusters，game 层 `3W/26D/3L`；V47 vs V46 `6420–6435` 同为 `0W/16D/0L`
+seed clusters，game 层 `3W/26D/3L`。两者都没有严格优于 V46，上传门未触发。
+
+完整结果见 `src/agent/experiments/results/oss_20260918_v46_screen/decision.json`。
+
 ## 自研搜索重启：累积式群体搜索（2026-09-17 夜，脚手架 + gen1）
 
 **正确性修复（跨所有 H2H 评测，已固化进 `tools/pop_search.py`）**：实测 V46 是
