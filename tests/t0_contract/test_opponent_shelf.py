@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import json
+import base64
+import gzip
+import hashlib
 from copy import deepcopy
 from pathlib import Path
 
@@ -191,6 +194,39 @@ def test_extract_notebook_rejects_source_bytes_hash_mismatch(tmp_path):
     _write_notebook(notebook, source)
 
     with pytest.raises(ValueError, match="SOURCE_BYTES main.py SHA256 mismatch"):
+        shelf.extract_notebook(notebook, tmp_path / "out")
+
+
+def test_extract_notebook_supports_b85_gzip_source(tmp_path):
+    main = b"def agent(observation, configuration):\n    return {}\n"
+    encoded = base64.b85encode(gzip.compress(main, mtime=0)).decode("ascii")
+    source = (
+        f"SOURCE_SHA256 = '{hashlib.sha256(main).hexdigest()}'\n"
+        f"SOURCE_B85 = '{encoded}'\n"
+        "source = gzip.decompress(base64.b85decode(SOURCE_B85))\n"
+        "Path('main.py').write_bytes(source)\n"
+    )
+    notebook = tmp_path / "b85-source.ipynb"
+    dest = tmp_path / "out"
+    _write_notebook(notebook, source)
+
+    written = shelf.extract_notebook(notebook, dest)
+
+    assert written["main.py"] == "encoded_source"
+    assert (dest / "main.py").read_bytes() == main
+
+
+def test_extract_notebook_rejects_encoded_source_hash_mismatch(tmp_path):
+    main = b"def agent(observation, configuration):\n    return {}\n"
+    encoded = base64.b85encode(gzip.compress(main, mtime=0)).decode("ascii")
+    source = (
+        "SOURCE_SHA256 = '" + ("0" * 64) + "'\n"
+        f"SOURCE_B85 = '{encoded}'\n"
+    )
+    notebook = tmp_path / "bad-b85-source.ipynb"
+    _write_notebook(notebook, source)
+
+    with pytest.raises(ValueError, match="encoded source main.py SHA256 mismatch"):
         shelf.extract_notebook(notebook, tmp_path / "out")
 
 

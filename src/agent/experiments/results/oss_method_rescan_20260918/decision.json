@@ -33,9 +33,10 @@
     },
     {
       "source": "alperen5252525/kaggriculture-before-dawn-stock-cash-sales",
-      "decoded_main_sha256": null,
-      "verdict": "NO_AGENT_EXTRACTED",
-      "summary": "Notebook embeds a self-decoding single-file package, but the static extractor did not recover main.py. No runtime result was accepted."
+      "decoded_main_sha256": "87142c0e6576d5ca40935a6e51d28818766e424f7173da2f50b558dbe4843b39",
+      "result_ref": "src/agent/experiments/results/oss_method_rescan_20260918/alperen_before_dawn_seed0_vs_v46.json",
+      "verdict": "INCONCLUSIVE",
+      "summary": "Extractor repaired for SOURCE_B85 -> gzip -> main.py. Seed-0 both seats: 2W/0L, 0 crash; this is a cheap positive screen, not a confirmation or upload gate."
     }
   ],
   "method_harvest": [
@@ -77,9 +78,9 @@
       "intuition_verdict": "SOUND",
       "composable": "state_function",
       "ablatable": "claimed, not independently verified",
-      "measured": "Author claim only; 78W/2L/0T is UNVERIFIED_CLAIM and cannot authorize upload.",
+      "measured": "Recovered package seed-0: 2W/0L, 0 crash against V46; author 78W/2L/0T remains UNVERIFIED_CLAIM. Confirmation still required.",
       "attribution": "alperen5252525/kaggriculture-before-dawn-stock-cash-sales",
-      "promotion": "NO_UPLOAD_UNTIL_EXTRACTION"
+      "promotion": "NO_UPLOAD_UNTIL_CONFIRMATION"
     },
     {
       "source": "sunil123kumar/kaggriculture-v8",
@@ -97,6 +98,6 @@
     }
   ],
   "decision": "NO_UPLOAD",
-  "reason": "No newly scanned package has a promotion result that beats V46. The rescan did find method signals, including one notebook whose static extraction likely missed a self-decoding package; that item requires extraction repair before runtime screening.",
-  "next_action": "Repair the extractor for self-decoding notebook packages, recover Alperen's main.py, then run the standard seed-0 screen before considering any broader confirmation."
+  "reason": "No newly scanned package has completed a promotion gate against V46. Alperen now passes the cheap seed-0 screen after extractor repair, but remains an unconfirmed challenger; no upload.",
+  "next_action": "Run a preregistered confirmation split for the recovered Alperen package against V46 and required independent reference opponents, preserving the package hash and zero-crash/runtime gates."
 }
