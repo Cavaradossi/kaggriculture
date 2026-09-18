@@ -183,5 +183,51 @@
   "consequence": "do not fund a sell-timing production candidate either. Both cheap axes probed here (terminal reorder, sell timing) are now closed by measurement, not by argument.",
   "stated_generosity": "the opponent's recorded actions are frozen, so it cannot react; every other mechanic is enforced by the engine",
   "what_remains_open": "the volume and mix axis, which this instrument holds fixed by construction. Reaching it needs generated alternatives to the parent schedule, i.e. the plan-generation capability that tape_factory Stage 0 does not provide."
+ },
+ "correction_1_attribution_defect": {
+  "recorded_at": "2026-09-18T17:11:39.127065+00:00",
+  "what_was_wrong": "the generous bound instruments attributed sales by differencing the shed between steps. The end-of-day inventory drop refills the shed in the same transition as a sale empties it, so most volume was invisible. The parent's realised revenue attributed this way totalled 5,224 against final cash 116,944, which is arithmetically impossible and is the check that caught it.",
+  "what_was_affected": "the window-by-window generous bound table and the terminal-window share of cells above the measurable floor. Both are superseded.",
+  "what_was_not_affected": "the executable reschedule result. It replays action streams through the engine and compares final cash, so it never depended on attribution: 112 schedules, zero improvements, collapses down to -34%.",
+  "replacement_instrument": "tools/realised_market_fills.py wraps the installed engine's own commit function and records every unit actually accepted, with its product and price. Product shares now sum to realised revenue, and the residual of about -10,000 is the money spent on land and hires, which the commit hook does not cover.",
+  "corrected_timing_headroom_pct_of_cash": {
+   "144-288": {
+    "mean_units": 204.0,
+    "mean_headroom": 7467.0,
+    "median_headroom_pct_of_cash": 6.834053874293316,
+    "max_headroom_pct_of_cash": 11.918986091171522
+   },
+   "288-432": {
+    "mean_units": 295.2,
+    "mean_headroom": 6164.5,
+    "median_headroom_pct_of_cash": 5.593845449664193,
+    "max_headroom_pct_of_cash": 13.536794331496319
+   },
+   "432-576": {
+    "mean_units": 382.8,
+    "mean_headroom": 9450.0,
+    "median_headroom_pct_of_cash": 12.12893067197703,
+    "max_headroom_pct_of_cash": 16.26396260793789
+   },
+   "576-648": {
+    "mean_units": 245.0,
+    "mean_headroom": 3579.2,
+    "median_headroom_pct_of_cash": 4.243659210546628,
+    "max_headroom_pct_of_cash": 6.346857332889924
+   },
+   "648-718": {
+    "mean_units": 397.8,
+    "mean_headroom": 2910.5,
+    "median_headroom_pct_of_cash": 3.3774327286170744,
+    "max_headroom_pct_of_cash": 3.7126229179209314
+   }
+  },
+  "revised_reading": {
+   "terminal_window": "generous headroom 3.38% median, above the 2% measurable floor. The earlier 1.39% figure was an artefact of the attribution defect, so the ceiling argument alone no longer closes the terminal reorder class.",
+   "mid_season_window_432_576": "12.13% median, 16.26% max. Largest pool found anywhere in the season.",
+   "combined_with_the_executable_result": "headroom exists but coarse whole-window reschedules capture none of it. That is a statement about the rule, not the opportunity: a schedule has to condition on price relative to current market inventory, which is a selector, not a knob."
+  },
+  "consequence_for_the_terminal_card": "the ceiling verdict is withdrawn as an artefact. What still stands against it is independent: its own certificate covers only quantities that measurement shows are already saturated, and its preregistered gates of 8, 8, 8 and 16 seed clusters cannot resolve anything below roughly 2%. It is not closed by this correction and must not be run on the strength of the old bound either.",
+  "next": "fund one production candidate aimed at the largest measured pool, day18-24 sell timing, and make its first gate an executable schedule that must clear the measurable floor before any promotion seed is read."
  }
 }

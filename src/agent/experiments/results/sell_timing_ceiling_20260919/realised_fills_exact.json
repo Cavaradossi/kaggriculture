@@ -1,0 +1,1131 @@
+{
+ "schema_version": 1,
+ "kind": "realised_market_fills",
+ "timing_bound_by_window": {
+  "144-288": {
+   "mean_units": 204.0,
+   "mean_headroom": 7467.0,
+   "median_headroom_pct_of_cash": 6.834053874293316,
+   "max_headroom_pct_of_cash": 11.918986091171522
+  },
+  "288-432": {
+   "mean_units": 295.2,
+   "mean_headroom": 6164.5,
+   "median_headroom_pct_of_cash": 5.593845449664193,
+   "max_headroom_pct_of_cash": 13.536794331496319
+  },
+  "432-576": {
+   "mean_units": 382.8,
+   "mean_headroom": 9450.0,
+   "median_headroom_pct_of_cash": 12.12893067197703,
+   "max_headroom_pct_of_cash": 16.26396260793789
+  },
+  "576-648": {
+   "mean_units": 245.0,
+   "mean_headroom": 3579.2,
+   "median_headroom_pct_of_cash": 4.243659210546628,
+   "max_headroom_pct_of_cash": 6.346857332889924
+  },
+  "648-718": {
+   "mean_units": 397.8,
+   "mean_headroom": 2910.5,
+   "median_headroom_pct_of_cash": 3.3774327286170744,
+   "max_headroom_pct_of_cash": 3.7126229179209314
+  }
+ },
+ "captured_at": "2026-09-18T17:11:14.778821+00:00",
+ "source": "tools/realised_market_fills.py --parent .research/frozen_parents/pipe7_repaired_main.py --examiner tests/fixtures/submissions/tschinkel/main.py --seeds 6356-6359 --out .research/exact_fills",
+ "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+ "parent": {
+  "path": "D:\\project\\Kaggriculture.oracle-ceiling-probe\\.research\\frozen_parents\\pipe7_repaired_main.py",
+  "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+ },
+ "examiner": {
+  "path": "D:\\project\\Kaggriculture.oracle-ceiling-probe\\tests\\fixtures\\submissions\\tschinkel\\main.py",
+  "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+ },
+ "runs": [
+  {
+   "seed": 6356,
+   "seat": 0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "rewards": [
+    120280.0,
+    102900.0
+   ],
+   "our_cash": 120280.0,
+   "sell_cash_accounted": 152194,
+   "buy_spend_accounted": 19171,
+   "unexplained_cash_movement": -15743.0,
+   "fills_recorded": 1964,
+   "per_product": {
+    "WHEAT": {
+     "units": 331,
+     "cash": 12998,
+     "mean_price": 39.27,
+     "min_price": 29,
+     "max_price": 43,
+     "window_648_units": 141,
+     "window_648_cash": 5449
+    },
+    "FERTILIZER": {
+     "units": 326,
+     "cash": 13986,
+     "mean_price": 42.9,
+     "min_price": 1,
+     "max_price": 100,
+     "window_648_units": 42,
+     "window_648_cash": 83
+    },
+    "WOOL": {
+     "units": 248,
+     "cash": 42188,
+     "mean_price": 170.11,
+     "min_price": 1,
+     "max_price": 239,
+     "window_648_units": 34,
+     "window_648_cash": 777
+    },
+    "MILK": {
+     "units": 149,
+     "cash": 4469,
+     "mean_price": 29.99,
+     "min_price": 1,
+     "max_price": 154,
+     "window_648_units": 24,
+     "window_648_cash": 256
+    },
+    "MELON": {
+     "units": 72,
+     "cash": 14267,
+     "mean_price": 198.15,
+     "min_price": 78,
+     "max_price": 272,
+     "window_648_units": 0,
+     "window_648_cash": 0
+    },
+    "STRAWBERRY": {
+     "units": 247,
+     "cash": 43055,
+     "mean_price": 174.31,
+     "min_price": 85,
+     "max_price": 222,
+     "window_648_units": 29,
+     "window_648_cash": 4599
+    },
+    "TOMATO": {
+     "units": 80,
+     "cash": 15443,
+     "mean_price": 193.04,
+     "min_price": 175,
+     "max_price": 212,
+     "window_648_units": 60,
+     "window_648_cash": 11499
+    },
+    "CARROT": {
+     "units": 84,
+     "cash": 5788,
+     "mean_price": 68.9,
+     "min_price": 64,
+     "max_price": 71,
+     "window_648_units": 84,
+     "window_648_cash": 5788
+    }
+   },
+   "buys_by_item": {
+    "WHEAT": 5023,
+    "COW": 2400,
+    "SHEEP": 5000,
+    "MELON": 960,
+    "STRAWBERRY": 3300,
+    "FERTILIZER": 1368,
+    "TOMATO": 500,
+    "CARROT": 620
+   },
+   "timing_bound_by_window": {
+    "144-288": {
+     "window_units": 200,
+     "window_actual_cash": 27629,
+     "window_oracle_cash": 35849,
+     "window_timing_headroom": 8220
+    },
+    "288-432": {
+     "window_units": 279,
+     "window_actual_cash": 31219,
+     "window_oracle_cash": 35147,
+     "window_timing_headroom": 3928
+    },
+    "432-576": {
+     "window_units": 369,
+     "window_actual_cash": 44074,
+     "window_oracle_cash": 50724,
+     "window_timing_headroom": 6650
+    },
+    "576-648": {
+     "window_units": 239,
+     "window_actual_cash": 18362,
+     "window_oracle_cash": 25996,
+     "window_timing_headroom": 7634
+    },
+    "648-718": {
+     "window_units": 414,
+     "window_actual_cash": 28451,
+     "window_oracle_cash": 32036,
+     "window_timing_headroom": 3585
+    }
+   }
+  },
+  {
+   "seed": 6356,
+   "seat": 1,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "rewards": [
+    102900.0,
+    120280.0
+   ],
+   "our_cash": 120280.0,
+   "sell_cash_accounted": 152194,
+   "buy_spend_accounted": 19171,
+   "unexplained_cash_movement": -15743.0,
+   "fills_recorded": 1964,
+   "per_product": {
+    "WHEAT": {
+     "units": 331,
+     "cash": 12998,
+     "mean_price": 39.27,
+     "min_price": 29,
+     "max_price": 43,
+     "window_648_units": 141,
+     "window_648_cash": 5449
+    },
+    "FERTILIZER": {
+     "units": 326,
+     "cash": 13986,
+     "mean_price": 42.9,
+     "min_price": 1,
+     "max_price": 100,
+     "window_648_units": 42,
+     "window_648_cash": 83
+    },
+    "WOOL": {
+     "units": 248,
+     "cash": 42188,
+     "mean_price": 170.11,
+     "min_price": 1,
+     "max_price": 239,
+     "window_648_units": 34,
+     "window_648_cash": 777
+    },
+    "MILK": {
+     "units": 149,
+     "cash": 4469,
+     "mean_price": 29.99,
+     "min_price": 1,
+     "max_price": 154,
+     "window_648_units": 24,
+     "window_648_cash": 256
+    },
+    "MELON": {
+     "units": 72,
+     "cash": 14267,
+     "mean_price": 198.15,
+     "min_price": 78,
+     "max_price": 272,
+     "window_648_units": 0,
+     "window_648_cash": 0
+    },
+    "STRAWBERRY": {
+     "units": 247,
+     "cash": 43055,
+     "mean_price": 174.31,
+     "min_price": 85,
+     "max_price": 222,
+     "window_648_units": 29,
+     "window_648_cash": 4599
+    },
+    "TOMATO": {
+     "units": 80,
+     "cash": 15443,
+     "mean_price": 193.04,
+     "min_price": 175,
+     "max_price": 212,
+     "window_648_units": 60,
+     "window_648_cash": 11499
+    },
+    "CARROT": {
+     "units": 84,
+     "cash": 5788,
+     "mean_price": 68.9,
+     "min_price": 64,
+     "max_price": 71,
+     "window_648_units": 84,
+     "window_648_cash": 5788
+    }
+   },
+   "buys_by_item": {
+    "WHEAT": 5023,
+    "COW": 2400,
+    "SHEEP": 5000,
+    "MELON": 960,
+    "STRAWBERRY": 3300,
+    "FERTILIZER": 1368,
+    "TOMATO": 500,
+    "CARROT": 620
+   },
+   "timing_bound_by_window": {
+    "144-288": {
+     "window_units": 200,
+     "window_actual_cash": 27629,
+     "window_oracle_cash": 35849,
+     "window_timing_headroom": 8220
+    },
+    "288-432": {
+     "window_units": 279,
+     "window_actual_cash": 31219,
+     "window_oracle_cash": 35147,
+     "window_timing_headroom": 3928
+    },
+    "432-576": {
+     "window_units": 369,
+     "window_actual_cash": 44074,
+     "window_oracle_cash": 50724,
+     "window_timing_headroom": 6650
+    },
+    "576-648": {
+     "window_units": 239,
+     "window_actual_cash": 18362,
+     "window_oracle_cash": 25996,
+     "window_timing_headroom": 7634
+    },
+    "648-718": {
+     "window_units": 414,
+     "window_actual_cash": 28451,
+     "window_oracle_cash": 32036,
+     "window_timing_headroom": 3585
+    }
+   }
+  },
+  {
+   "seed": 6357,
+   "seat": 0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "rewards": [
+    113607.0,
+    93097.0
+   ],
+   "our_cash": 113607.0,
+   "sell_cash_accounted": 139424,
+   "buy_spend_accounted": 19891,
+   "unexplained_cash_movement": -8926.0,
+   "fills_recorded": 1989,
+   "per_product": {
+    "WHEAT": {
+     "units": 353,
+     "cash": 13066,
+     "mean_price": 37.01,
+     "min_price": 23,
+     "max_price": 42,
+     "window_648_units": 147,
+     "window_648_cash": 4896
+    },
+    "FERTILIZER": {
+     "units": 349,
+     "cash": 14417,
+     "mean_price": 41.31,
+     "min_price": 1,
+     "max_price": 100,
+     "window_648_units": 51,
+     "window_648_cash": 115
+    },
+    "WOOL": {
+     "units": 273,
+     "cash": 58414,
+     "mean_price": 213.97,
+     "min_price": 185,
+     "max_price": 235,
+     "window_648_units": 41,
+     "window_648_cash": 8461
+    },
+    "MILK": {
+     "units": 151,
+     "cash": 15550,
+     "mean_price": 102.98,
+     "min_price": 5,
+     "max_price": 211,
+     "window_648_units": 23,
+     "window_648_cash": 2291
+    },
+    "MELON": {
+     "units": 72,
+     "cash": 14267,
+     "mean_price": 198.15,
+     "min_price": 78,
+     "max_price": 272,
+     "window_648_units": 0,
+     "window_648_cash": 0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "cash": 18099,
+     "mean_price": 72.69,
+     "min_price": 1,
+     "max_price": 204,
+     "window_648_units": 43,
+     "window_648_cash": 1086
+    },
+    "CARROT": {
+     "units": 95,
+     "cash": 5611,
+     "mean_price": 59.06,
+     "min_price": 54,
+     "max_price": 62,
+     "window_648_units": 95,
+     "window_648_cash": 5611
+    }
+   },
+   "buys_by_item": {
+    "WHEAT": 5433,
+    "COW": 2400,
+    "SHEEP": 5500,
+    "MELON": 960,
+    "STRAWBERRY": 3300,
+    "FERTILIZER": 1678,
+    "CARROT": 620
+   },
+   "timing_bound_by_window": {
+    "144-288": {
+     "window_units": 190,
+     "window_actual_cash": 29508,
+     "window_oracle_cash": 36232,
+     "window_timing_headroom": 6724
+    },
+    "288-432": {
+     "window_units": 300,
+     "window_actual_cash": 36987,
+     "window_oracle_cash": 43342,
+     "window_timing_headroom": 6355
+    },
+    "432-576": {
+     "window_units": 379,
+     "window_actual_cash": 31017,
+     "window_oracle_cash": 49494,
+     "window_timing_headroom": 18477
+    },
+    "576-648": {
+     "window_units": 238,
+     "window_actual_cash": 17208,
+     "window_oracle_cash": 19640,
+     "window_timing_headroom": 2432
+    },
+    "648-718": {
+     "window_units": 400,
+     "window_actual_cash": 22460,
+     "window_oracle_cash": 26297,
+     "window_timing_headroom": 3837
+    }
+   }
+  },
+  {
+   "seed": 6357,
+   "seat": 1,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "rewards": [
+    93097.0,
+    113607.0
+   ],
+   "our_cash": 113607.0,
+   "sell_cash_accounted": 139424,
+   "buy_spend_accounted": 19891,
+   "unexplained_cash_movement": -8926.0,
+   "fills_recorded": 1989,
+   "per_product": {
+    "WHEAT": {
+     "units": 353,
+     "cash": 13066,
+     "mean_price": 37.01,
+     "min_price": 23,
+     "max_price": 42,
+     "window_648_units": 147,
+     "window_648_cash": 4896
+    },
+    "FERTILIZER": {
+     "units": 349,
+     "cash": 14417,
+     "mean_price": 41.31,
+     "min_price": 1,
+     "max_price": 100,
+     "window_648_units": 51,
+     "window_648_cash": 115
+    },
+    "WOOL": {
+     "units": 273,
+     "cash": 58414,
+     "mean_price": 213.97,
+     "min_price": 185,
+     "max_price": 235,
+     "window_648_units": 41,
+     "window_648_cash": 8461
+    },
+    "MILK": {
+     "units": 151,
+     "cash": 15550,
+     "mean_price": 102.98,
+     "min_price": 5,
+     "max_price": 211,
+     "window_648_units": 23,
+     "window_648_cash": 2291
+    },
+    "MELON": {
+     "units": 72,
+     "cash": 14267,
+     "mean_price": 198.15,
+     "min_price": 78,
+     "max_price": 272,
+     "window_648_units": 0,
+     "window_648_cash": 0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "cash": 18099,
+     "mean_price": 72.69,
+     "min_price": 1,
+     "max_price": 204,
+     "window_648_units": 43,
+     "window_648_cash": 1086
+    },
+    "CARROT": {
+     "units": 95,
+     "cash": 5611,
+     "mean_price": 59.06,
+     "min_price": 54,
+     "max_price": 62,
+     "window_648_units": 95,
+     "window_648_cash": 5611
+    }
+   },
+   "buys_by_item": {
+    "WHEAT": 5433,
+    "COW": 2400,
+    "SHEEP": 5500,
+    "MELON": 960,
+    "STRAWBERRY": 3300,
+    "FERTILIZER": 1678,
+    "CARROT": 620
+   },
+   "timing_bound_by_window": {
+    "144-288": {
+     "window_units": 190,
+     "window_actual_cash": 29508,
+     "window_oracle_cash": 36232,
+     "window_timing_headroom": 6724
+    },
+    "288-432": {
+     "window_units": 300,
+     "window_actual_cash": 36987,
+     "window_oracle_cash": 43342,
+     "window_timing_headroom": 6355
+    },
+    "432-576": {
+     "window_units": 379,
+     "window_actual_cash": 31017,
+     "window_oracle_cash": 49494,
+     "window_timing_headroom": 18477
+    },
+    "576-648": {
+     "window_units": 238,
+     "window_actual_cash": 17208,
+     "window_oracle_cash": 19640,
+     "window_timing_headroom": 2432
+    },
+    "648-718": {
+     "window_units": 400,
+     "window_actual_cash": 22460,
+     "window_oracle_cash": 26297,
+     "window_timing_headroom": 3837
+    }
+   }
+  },
+  {
+   "seed": 6358,
+   "seat": 0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "rewards": [
+    151313.0,
+    134903.0
+   ],
+   "our_cash": 151313.0,
+   "sell_cash_accounted": 176302,
+   "buy_spend_accounted": 20681,
+   "unexplained_cash_movement": -7308.0,
+   "fills_recorded": 2047,
+   "per_product": {
+    "WHEAT": {
+     "units": 385,
+     "cash": 15008,
+     "mean_price": 38.98,
+     "min_price": 29,
+     "max_price": 43,
+     "window_648_units": 141,
+     "window_648_cash": 5053
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "cash": 15483,
+     "mean_price": 45.27,
+     "min_price": 1,
+     "max_price": 100,
+     "window_648_units": 48,
+     "window_648_cash": 247
+    },
+    "WOOL": {
+     "units": 90,
+     "cash": 5636,
+     "mean_price": 62.62,
+     "min_price": 1,
+     "max_price": 218,
+     "window_648_units": 12,
+     "window_648_cash": 24
+    },
+    "MILK": {
+     "units": 266,
+     "cash": 63498,
+     "mean_price": 238.71,
+     "min_price": 208,
+     "max_price": 279,
+     "window_648_units": 53,
+     "window_648_cash": 14336
+    },
+    "MELON": {
+     "units": 72,
+     "cash": 14267,
+     "mean_price": 198.15,
+     "min_price": 78,
+     "max_price": 272,
+     "window_648_units": 0,
+     "window_648_cash": 0
+    },
+    "EGG": {
+     "units": 78,
+     "cash": 3443,
+     "mean_price": 44.14,
+     "min_price": 42,
+     "max_price": 51,
+     "window_648_units": 18,
+     "window_648_cash": 756
+    },
+    "STRAWBERRY": {
+     "units": 251,
+     "cash": 53654,
+     "mean_price": 213.76,
+     "min_price": 185,
+     "max_price": 234,
+     "window_648_units": 26,
+     "window_648_cash": 5601
+    },
+    "CARROT": {
+     "units": 94,
+     "cash": 5313,
+     "mean_price": 56.52,
+     "min_price": 52,
+     "max_price": 59,
+     "window_648_units": 94,
+     "window_648_cash": 5313
+    }
+   },
+   "buys_by_item": {
+    "WHEAT": 6011,
+    "COW": 3600,
+    "SHEEP": 2500,
+    "MELON": 960,
+    "STRAWBERRY": 3300,
+    "FERTILIZER": 2790,
+    "GOOSE": 900,
+    "CARROT": 620
+   },
+   "timing_bound_by_window": {
+    "144-288": {
+     "window_units": 228,
+     "window_actual_cash": 32032,
+     "window_oracle_cash": 39235,
+     "window_timing_headroom": 7203
+    },
+    "288-432": {
+     "window_units": 295,
+     "window_actual_cash": 34337,
+     "window_oracle_cash": 39943,
+     "window_timing_headroom": 5606
+    },
+    "432-576": {
+     "window_units": 398,
+     "window_actual_cash": 53170,
+     "window_oracle_cash": 57986,
+     "window_timing_headroom": 4816
+    },
+    "576-648": {
+     "window_units": 252,
+     "window_actual_cash": 25896,
+     "window_oracle_cash": 27398,
+     "window_timing_headroom": 1502
+    },
+    "648-718": {
+     "window_units": 392,
+     "window_actual_cash": 31330,
+     "window_oracle_cash": 33145,
+     "window_timing_headroom": 1815
+    }
+   }
+  },
+  {
+   "seed": 6358,
+   "seat": 1,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "rewards": [
+    134903.0,
+    151313.0
+   ],
+   "our_cash": 151313.0,
+   "sell_cash_accounted": 176302,
+   "buy_spend_accounted": 20681,
+   "unexplained_cash_movement": -7308.0,
+   "fills_recorded": 2047,
+   "per_product": {
+    "WHEAT": {
+     "units": 385,
+     "cash": 15008,
+     "mean_price": 38.98,
+     "min_price": 29,
+     "max_price": 43,
+     "window_648_units": 141,
+     "window_648_cash": 5053
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "cash": 15483,
+     "mean_price": 45.27,
+     "min_price": 1,
+     "max_price": 100,
+     "window_648_units": 48,
+     "window_648_cash": 247
+    },
+    "WOOL": {
+     "units": 90,
+     "cash": 5636,
+     "mean_price": 62.62,
+     "min_price": 1,
+     "max_price": 218,
+     "window_648_units": 12,
+     "window_648_cash": 24
+    },
+    "MILK": {
+     "units": 266,
+     "cash": 63498,
+     "mean_price": 238.71,
+     "min_price": 208,
+     "max_price": 279,
+     "window_648_units": 53,
+     "window_648_cash": 14336
+    },
+    "MELON": {
+     "units": 72,
+     "cash": 14267,
+     "mean_price": 198.15,
+     "min_price": 78,
+     "max_price": 272,
+     "window_648_units": 0,
+     "window_648_cash": 0
+    },
+    "EGG": {
+     "units": 78,
+     "cash": 3443,
+     "mean_price": 44.14,
+     "min_price": 42,
+     "max_price": 51,
+     "window_648_units": 18,
+     "window_648_cash": 756
+    },
+    "STRAWBERRY": {
+     "units": 251,
+     "cash": 53654,
+     "mean_price": 213.76,
+     "min_price": 185,
+     "max_price": 234,
+     "window_648_units": 26,
+     "window_648_cash": 5601
+    },
+    "CARROT": {
+     "units": 94,
+     "cash": 5313,
+     "mean_price": 56.52,
+     "min_price": 52,
+     "max_price": 59,
+     "window_648_units": 94,
+     "window_648_cash": 5313
+    }
+   },
+   "buys_by_item": {
+    "WHEAT": 6011,
+    "COW": 3600,
+    "SHEEP": 2500,
+    "MELON": 960,
+    "STRAWBERRY": 3300,
+    "FERTILIZER": 2790,
+    "GOOSE": 900,
+    "CARROT": 620
+   },
+   "timing_bound_by_window": {
+    "144-288": {
+     "window_units": 228,
+     "window_actual_cash": 32032,
+     "window_oracle_cash": 39235,
+     "window_timing_headroom": 7203
+    },
+    "288-432": {
+     "window_units": 295,
+     "window_actual_cash": 34337,
+     "window_oracle_cash": 39943,
+     "window_timing_headroom": 5606
+    },
+    "432-576": {
+     "window_units": 398,
+     "window_actual_cash": 53170,
+     "window_oracle_cash": 57986,
+     "window_timing_headroom": 4816
+    },
+    "576-648": {
+     "window_units": 252,
+     "window_actual_cash": 25896,
+     "window_oracle_cash": 27398,
+     "window_timing_headroom": 1502
+    },
+    "648-718": {
+     "window_units": 392,
+     "window_actual_cash": 31330,
+     "window_oracle_cash": 33145,
+     "window_timing_headroom": 1815
+    }
+   }
+  },
+  {
+   "seed": 6359,
+   "seat": 0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "rewards": [
+    64779.0,
+    51986.0
+   ],
+   "our_cash": 64779.0,
+   "sell_cash_accounted": 91284,
+   "buy_spend_accounted": 20579,
+   "unexplained_cash_movement": -8926.0,
+   "fills_recorded": 2019,
+   "per_product": {
+    "WHEAT": {
+     "units": 387,
+     "cash": 15258,
+     "mean_price": 39.43,
+     "min_price": 29,
+     "max_price": 43,
+     "window_648_units": 153,
+     "window_648_cash": 5720
+    },
+    "FERTILIZER": {
+     "units": 357,
+     "cash": 15023,
+     "mean_price": 42.08,
+     "min_price": 1,
+     "max_price": 100,
+     "window_648_units": 50,
+     "window_648_cash": 77
+    },
+    "WOOL": {
+     "units": 249,
+     "cash": 31275,
+     "mean_price": 125.6,
+     "min_price": 1,
+     "max_price": 235,
+     "window_648_units": 26,
+     "window_648_cash": 619
+    },
+    "MILK": {
+     "units": 153,
+     "cash": 6236,
+     "mean_price": 40.76,
+     "min_price": 1,
+     "max_price": 156,
+     "window_648_units": 24,
+     "window_648_cash": 138
+    },
+    "MELON": {
+     "units": 72,
+     "cash": 14267,
+     "mean_price": 198.15,
+     "min_price": 78,
+     "max_price": 272,
+     "window_648_units": 0,
+     "window_648_cash": 0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "cash": 3612,
+     "mean_price": 14.51,
+     "min_price": 1,
+     "max_price": 154,
+     "window_648_units": 37,
+     "window_648_cash": 39
+    },
+    "CARROT": {
+     "units": 95,
+     "cash": 5613,
+     "mean_price": 59.08,
+     "min_price": 57,
+     "max_price": 61,
+     "window_648_units": 95,
+     "window_648_cash": 5613
+    }
+   },
+   "buys_by_item": {
+    "WHEAT": 5493,
+    "COW": 2400,
+    "SHEEP": 5500,
+    "MELON": 960,
+    "STRAWBERRY": 3300,
+    "FERTILIZER": 2306,
+    "CARROT": 620
+   },
+   "timing_bound_by_window": {
+    "144-288": {
+     "window_units": 198,
+     "window_actual_cash": 27934,
+     "window_oracle_cash": 35655,
+     "window_timing_headroom": 7721
+    },
+    "288-432": {
+     "window_units": 307,
+     "window_actual_cash": 28862,
+     "window_oracle_cash": 37631,
+     "window_timing_headroom": 8769
+    },
+    "432-576": {
+     "window_units": 385,
+     "window_actual_cash": 14620,
+     "window_oracle_cash": 22477,
+     "window_timing_headroom": 7857
+    },
+    "576-648": {
+     "window_units": 251,
+     "window_actual_cash": 5032,
+     "window_oracle_cash": 7781,
+     "window_timing_headroom": 2749
+    },
+    "648-718": {
+     "window_units": 385,
+     "window_actual_cash": 12206,
+     "window_oracle_cash": 14611,
+     "window_timing_headroom": 2405
+    }
+   }
+  },
+  {
+   "seed": 6359,
+   "seat": 1,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "rewards": [
+    51986.0,
+    64779.0
+   ],
+   "our_cash": 64779.0,
+   "sell_cash_accounted": 91284,
+   "buy_spend_accounted": 20579,
+   "unexplained_cash_movement": -8926.0,
+   "fills_recorded": 2019,
+   "per_product": {
+    "WHEAT": {
+     "units": 387,
+     "cash": 15258,
+     "mean_price": 39.43,
+     "min_price": 29,
+     "max_price": 43,
+     "window_648_units": 153,
+     "window_648_cash": 5720
+    },
+    "FERTILIZER": {
+     "units": 357,
+     "cash": 15023,
+     "mean_price": 42.08,
+     "min_price": 1,
+     "max_price": 100,
+     "window_648_units": 50,
+     "window_648_cash": 77
+    },
+    "WOOL": {
+     "units": 249,
+     "cash": 31275,
+     "mean_price": 125.6,
+     "min_price": 1,
+     "max_price": 235,
+     "window_648_units": 26,
+     "window_648_cash": 619
+    },
+    "MILK": {
+     "units": 153,
+     "cash": 6236,
+     "mean_price": 40.76,
+     "min_price": 1,
+     "max_price": 156,
+     "window_648_units": 24,
+     "window_648_cash": 138
+    },
+    "MELON": {
+     "units": 72,
+     "cash": 14267,
+     "mean_price": 198.15,
+     "min_price": 78,
+     "max_price": 272,
+     "window_648_units": 0,
+     "window_648_cash": 0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "cash": 3612,
+     "mean_price": 14.51,
+     "min_price": 1,
+     "max_price": 154,
+     "window_648_units": 37,
+     "window_648_cash": 39
+    },
+    "CARROT": {
+     "units": 95,
+     "cash": 5613,
+     "mean_price": 59.08,
+     "min_price": 57,
+     "max_price": 61,
+     "window_648_units": 95,
+     "window_648_cash": 5613
+    }
+   },
+   "buys_by_item": {
+    "WHEAT": 5493,
+    "COW": 2400,
+    "SHEEP": 5500,
+    "MELON": 960,
+    "STRAWBERRY": 3300,
+    "FERTILIZER": 2306,
+    "CARROT": 620
+   },
+   "timing_bound_by_window": {
+    "144-288": {
+     "window_units": 198,
+     "window_actual_cash": 27934,
+     "window_oracle_cash": 35655,
+     "window_timing_headroom": 7721
+    },
+    "288-432": {
+     "window_units": 307,
+     "window_actual_cash": 28862,
+     "window_oracle_cash": 37631,
+     "window_timing_headroom": 8769
+    },
+    "432-576": {
+     "window_units": 385,
+     "window_actual_cash": 14620,
+     "window_oracle_cash": 22477,
+     "window_timing_headroom": 7857
+    },
+    "576-648": {
+     "window_units": 251,
+     "window_actual_cash": 5032,
+     "window_oracle_cash": 7781,
+     "window_timing_headroom": 2749
+    },
+    "648-718": {
+     "window_units": 385,
+     "window_actual_cash": 12206,
+     "window_oracle_cash": 14611,
+     "window_timing_headroom": 2405
+    }
+   }
+  }
+ ],
+ "mean_cash": 112494.8,
+ "mean_unexplained_cash_movement": -10225.8,
+ "aggregate": {
+  "CARROT": {
+   "mean_units": 92.0,
+   "mean_cash": 5581.2,
+   "mean_price": 60.9,
+   "share_of_all_sell_cash": 0.04
+  },
+  "EGG": {
+   "mean_units": 19.5,
+   "mean_cash": 860.8,
+   "mean_price": 44.1,
+   "share_of_all_sell_cash": 0.006
+  },
+  "FERTILIZER": {
+   "mean_units": 343.5,
+   "mean_cash": 14727.2,
+   "mean_price": 42.9,
+   "share_of_all_sell_cash": 0.105
+  },
+  "MELON": {
+   "mean_units": 72.0,
+   "mean_cash": 14267.0,
+   "mean_price": 198.2,
+   "share_of_all_sell_cash": 0.102
+  },
+  "MILK": {
+   "mean_units": 179.8,
+   "mean_cash": 22438.2,
+   "mean_price": 103.1,
+   "share_of_all_sell_cash": 0.161
+  },
+  "STRAWBERRY": {
+   "mean_units": 249.0,
+   "mean_cash": 29605.0,
+   "mean_price": 118.8,
+   "share_of_all_sell_cash": 0.212
+  },
+  "TOMATO": {
+   "mean_units": 20.0,
+   "mean_cash": 3860.8,
+   "mean_price": 193.0,
+   "share_of_all_sell_cash": 0.028
+  },
+  "WHEAT": {
+   "mean_units": 364.0,
+   "mean_cash": 14082.5,
+   "mean_price": 38.7,
+   "share_of_all_sell_cash": 0.101
+  },
+  "WOOL": {
+   "mean_units": 215.0,
+   "mean_cash": 34378.2,
+   "mean_price": 143.1,
+   "share_of_all_sell_cash": 0.246
+  }
+ }
+}
