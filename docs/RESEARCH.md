@@ -9,8 +9,12 @@
 `yeshawang/kaggriculture-agent-evolution-public-notebook`、`degnonguidi/best-agent-ranking`
 和 `georgymamarin/kaggriculture-what-2600-farms-do-differently`。`degnonguidi` decoded
 `main.py` SHA 与上一轮已筛的 Ahmed V48 相同；`yeshawang` 与上一轮 Evgen 相同；`georgymamarin`
-未提取到 loadable agent。唯一新源码 `mzcao7` 在 isolated seed-0 fingerprint 中 CRASH
-（`RuntimeError isolated agent pipe failed`），因此不能进入 V46 H2H 或 release gate。
+未提取到 loadable agent。`mzcao7` 的 notebook-only 提取缺少 Kaggle Dataset 资产
+（`router_base.py` / `ensemble.json` / `actions.json` 等），因此 isolated seed-0 fingerprint
+出现 `RuntimeError isolated agent pipe failed`。随后抓取公开 Dataset
+`mzcao7/kaggriculture-lightgbm-xgboost-agent` 后，完整资产版可运行，但 seed 0 双座位对 V46
+为 0W/0D/2L，不进入 release gate。它没有上传价值，但其 late-game route selector 结构已记录为
+`MODELING.md §D.3` 的方法线索。
 证据见 `replay_catalog/references/oss-captures-2026-09-18-latest.json` 和
 `src/agent/experiments/results/oss_20260918_latest_v46_screen/decision.json`。
 

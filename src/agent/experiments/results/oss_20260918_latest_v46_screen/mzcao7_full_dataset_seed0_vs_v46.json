@@ -1,0 +1,66 @@
+{
+  "kind": "oss_full_dataset_seed0_h2h_probe",
+  "captured_at": "2026-09-18T16:51:51.1756598+08:00",
+  "source": ".venv\\Scripts\\kaggle.exe datasets download mzcao7/kaggriculture-lightgbm-xgboost-agent -p .research\\open_source\\datasets\\mzcao7__kaggriculture-lightgbm-xgboost-agent --unzip; .venv\\Scripts\\python.exe tools\\oss_reload_h2h.py --candidate .research\\open_source\\datasets\\mzcao7__kaggriculture-lightgbm-xgboost-agent\\main.py --control .research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s\\capture-b1kpxtll\\main.py --seeds 0 --out src\\agent\\experiments\\results\\oss_20260918_latest_v46_screen\\mzcao7_full_dataset_seed0_vs_v46.json",
+  "dataset": {
+    "slug": "mzcao7/kaggriculture-lightgbm-xgboost-agent",
+    "license": "apache-2.0",
+    "submission_id": 56115248,
+    "peak_public_rating": 2476.8,
+    "peak_observed_utc": "2026-09-09T13:04:59.853987+00:00",
+    "archive_sha256": "feca903b358cea1f2aa0e9faff7873ecfbfa0cf121616c43749432082ef9549d"
+  },
+  "candidate": ".research\\open_source\\datasets\\mzcao7__kaggriculture-lightgbm-xgboost-agent\\main.py",
+  "control": ".research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s\\capture-b1kpxtll\\main.py",
+  "seeds": [
+    0
+  ],
+  "hashseed": "0",
+  "reload_on_reset": true,
+  "rows": [
+    {
+      "seed": 0,
+      "candidate_seat": 0,
+      "candidate_reward": 66938.0,
+      "control_reward": 75540.0,
+      "margin": -8602.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "seed": 0,
+      "candidate_seat": 1,
+      "candidate_reward": 61409.0,
+      "control_reward": 69617.0,
+      "margin": -8208.0,
+      "status": [
+        "DONE",
+        "DONE"
+      ]
+    }
+  ],
+  "n": 1,
+  "wins": 0,
+  "draws": 0,
+  "losses": 1,
+  "paired_score": 0.0,
+  "ci_low": 0.0,
+  "ci_high": 0.7934506856227626,
+  "game_count": 2,
+  "game_wins": 0,
+  "game_draws": 0,
+  "game_losses": 2,
+  "crashes": 0,
+  "clusters": [
+    {
+      "seed": 0,
+      "games": 2,
+      "margin_sum": -16810.0,
+      "mean_margin": -8405.0,
+      "outcome": 0.0
+    }
+  ],
+  "verdict": "WORSE"
+}

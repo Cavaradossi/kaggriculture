@@ -29,8 +29,10 @@
   "tests": {
     "mzcao7_seed0": "src/agent/experiments/results/oss_20260918_latest_v46_screen/mzcao7_seed0_crash.json",
     "mzcao7_status": "CRASH",
-    "mzcao7_promotion_eligible": false
+    "mzcao7_promotion_eligible": false,
+    "mzcao7_full_dataset_seed0": "src/agent/experiments/results/oss_20260918_latest_v46_screen/mzcao7_full_dataset_seed0_vs_v46.json",
+    "mzcao7_full_dataset_status": "RUNNABLE_BUT_WORSE_THAN_V46_ON_SEED0"
   },
   "decision": "NO_UPLOAD",
-  "decision_reason": "No new loadable candidate beat source-locked V46. The only unique new source, mzcao7 LightGBM/XGBoost, crashed under isolated seed-0 fingerprint and therefore could not enter V46 H2H or release gates. The other loadable updates are duplicate payloads of already-screened V48/Evgen identities."
+  "decision_reason": "No new loadable candidate beat source-locked V46. The notebook-only extraction of the unique new source, mzcao7 LightGBM/XGBoost, missed the public Kaggle Dataset assets and crashed under isolated seed-0 fingerprint. After downloading mzcao7/kaggriculture-lightgbm-xgboost-agent, the full asset package was runnable but lost both seed-0 seats against V46, so it still did not enter release gates. The other loadable updates are duplicate payloads of already-screened V48/Evgen identities."
 }

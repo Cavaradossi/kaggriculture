@@ -879,7 +879,36 @@ posterior 覆盖与预测区间宽度。即使潜变量稳定，也只能先作�
 验证误差显示明确容量瓶颈时，才升级到更深网络；GPU 空闲或模型更复杂不是采用依据。所有 student
 必须支持固定版本、内容哈希、输入 schema、确定性推理、超时/异常回退和无需在线依赖的提交导出。
 
-### D.3 支配证书（dominance certificate）：把"敢改"建立在校验上
+### D.3 公开 ML route selector：把学习问题压到少量 option ranking
+
+来源：公开包 **Kaggriculture | 2476.8 Peak | LightGBM + XGBoost**
+（`mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost`，notebook 抓取 2026-09-18；
+完整资产来自公开 Dataset `mzcao7/kaggriculture-lightgbm-xgboost-agent`，Apache-2.0）。
+该包不是端到端 RL，也不是逐步生成动作。其在线结构是：复用 yhay81 0908 的完整 tape/router
+资产，先用固定路由跑到后段，再在 step 648 从 ONLINE 可观测状态提取 99 个特征，用导出的
+LightGBM + XGBoost 树集成给 4 条后段 route 打分；只有预测增益超过 `minimum_gain` 才切换路线。
+提交热路径不依赖 `lightgbm` 或 `xgboost` Python 包，而是把每棵树导出为 JSON，用几十行解释器
+确定性推理。
+
+这条公开证据支持的不是“现在应做端到端 RL”，而是更窄、更可部署的路线：
+
+1. **学习对象是 option/routing ranking**，不是 720 回合原子动作。候选动作先由可执行 tape
+   library 或宏计划库给出，模型只决定“哪个已验证余程更适合当前状态”。
+2. **标签应来自反事实 rollout**。作者 header 写明 `paired counterfactual training` 与
+   `grouped CV`；我们不能直接复原训练集，但这与本仓要求的 `counterfactual_label` 一致，
+   优于 replay imitation。
+3. **在线特征必须只用可观测状态**。该包特征覆盖商店、双方公开农场、己方私有库存、市场价格/库存
+   和当前 early route，不使用隐藏 seed、对手私有库存或未来信息。
+4. **发布形态是轻量 student**。训练可以用 LightGBM/XGBoost；提交只携带 JSON 树、schema 和
+   fallback，不在线拟合、不导入重型训练库。
+
+边界也要写清：该包完整资产版 seed 0 双座位对 V46 为 0W/0D/2L（2026-09-18 本仓探针），
+因此它不是当前可上传候选；其 2476.8 peak 是 2026-09-09 的动态线上观察，也不能外推到当前
+对手池。它的价值在于证明“离线训练 -> 导出轻量 route selector -> 烧录上线”是可行提交形态。
+下一张自研 ML 卡应从同一形态出发：父包 continuation 永远作为候选，先离线生成少量完整余程，
+用官方引擎反事实 rollout 训练 ranking/student，再用未见 seed 和族外考官验证闭环 W/D/L。
+
+### D.4 支配证书（dominance certificate）：把"敢改"建立在校验上
 
 来源：公开包 **Pipe-7 Wheat Microstructure**（`nathanjacob/kaggriculture-pipe-7-wheat-microstructure`，
 抓取 2026-09-16）在 step 712–718 的终局规划里，用**精确的自身状态子模型 + 支配证书**决定是否接受一次计划替换。
