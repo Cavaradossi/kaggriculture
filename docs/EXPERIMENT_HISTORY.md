@@ -1,5 +1,25 @@
 # Kaggriculture Experiment History
 
+## 2026-09-18 - Portfolio synthesis selects one terminal option card
+
+- **Decision**: After the rejected 25-way Day6→Day9 prefix extraction and the accepted
+  stable top-50 replay census, the portfolio shifts to one narrowly scoped
+  `PRODUCTION_CANDIDATE`: `CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918`.
+- **Why this route**: the expansion prefix failed the reconnect contract for every
+  combination, while the stable cohort supplied only descriptive phase evidence.
+  The terminal boundary already has deadline-aware safety tests and a complete parent
+  continuation, making a single-worker bundle reorder the smallest currently testable
+  self-developed intervention. OSS package adoption remains reference/control material.
+- **Contract**: only one canonical reorder of bundles already present in the frozen
+  parent terminal schedule may be proposed; unknown, non-improving, or uncertified
+  states execute the parent unchanged. No opening, land, production, animal, market
+  price, or pre-terminal behavior changes.
+- **Status**: `PLAN_READY`, no implementation or outcome-bearing run started. Fresh
+  disjoint seed blocks `6296..6339` are reserved and unread. Instrumentation must
+  produce a behavior difference and an exact completion certificate before Stage P.
+- **Evidence / prereg**:
+  `src/agent/experiments/prereg/terminal_bundle_order_option_20260918.json`.
+
 ## 2026-09-18 - Stable top-50 high-quality replay census accepted as data
 
 - **Card / branch**: `CARD-STABLE-TOP50-HQ-REPLAY-CENSUS` /

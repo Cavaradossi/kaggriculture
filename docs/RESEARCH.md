@@ -1,5 +1,32 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-18，portfolio synthesis after stable replay census）
+
+`CARD-EXPANSION-OPTION-EXTRACTION` 的 Day6→Day9 整段 prefix transplantation 已以
+`DIAGNOSTIC_REJECT` 收口：25/25 组合均未通过 reconnect，不能把 `144..216` 整段重写
+登记为候选。`CARD-STABLE-TOP50-HQ-REPLAY-CENSUS` 随后提供了可审计的 reference panel，
+但其 day27 清算时点和 day6→day9 差异仍是描述性观察，不能直接转成价值或胜率结论。
+
+Portfolio 判断：
+
+- 最大瓶颈：尚无经过独立验证、能保留父 continuation 的自研行为增量；V46 的 publicScore
+  仍是动态、未收敛外部观察，不能作为路线成败证据。
+- 可复用资产：稳定 top-tier replay catalog、terminal deadline/safety tests、Pipe7 repaired
+  source-locked parent、异构 IsolatedFileAgent shelf、seed-cluster gate 和发布安全检查。
+- 路线比较：继续做 expansion 整段拼接会重复已拒绝的资金/库存/位置/任务/订单断裂；
+  继续 OSS 导入不满足自研成果边界；day27+ terminal 是唯一同时已有安全合同、可观测状态
+  和可收窄为单一 intervention 的当前入口。
+- 下一问题：一个单工人 terminal bundle ordering option 是否能在父包已生成的完整计划上，
+  通过 pinned-engine completion certificate，并在活对手闭环中先非劣、再取得独立增益。
+
+因此登记唯一下一张 `PLAN_READY` 卡：
+`CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918`，class=`PRODUCTION_CANDIDATE`，
+`submission_capable=true`。它只允许一个单工人、一次 bundle reorder；父 terminal plan
+始终是 candidate zero 和 fallback。先运行 instrumentation，不满足行为差异/证书门就停止，
+不读取 Stage P。预注册见
+`src/agent/experiments/prereg/terminal_bundle_order_option_20260918.json`，新鲜 seeds
+`6296..6339` 已在 `seed_registry.json` 封存未读。当前不改 production、不上传、不恢复旧包。
+
 ## 当前研究卡状态（2026-09-18，OSS dependency false-negative audit）
 
 `CARD-OSS-DEPENDENCY-AUDIT-20260918` 已完成对既往 `no_agent_extracted` / `CRASH`
