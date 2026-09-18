@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "kind": "oss_notebook_capture_index",
+  "captured_at": "2026-09-18T00:00:00+08:00",
+  "source": "batch: python tools/open_source_lineage_ingest.py --source <kernel> for latest 2026-09-18 Kaggriculture code refresh after prior V46 screen; source commands preserved per capture",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "note": "Notebook cells were not executed. Static capture and decoded main.py hashes only; promotion evidence is in src/agent/experiments/results/oss_20260918_latest_v46_screen/.",
+  "captures": [
+    {
+      "kernel_id": "degnonguidi/best-agent-ranking",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-18T07:12:39.443743+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull degnonguidi/best-agent-ranking -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260918_latest\\degnonguidi__best-agent-ranking\\capture-fj14mxsy -m",
+      "source_url": "https://www.kaggle.com/code/degnonguidi/best-agent-ranking",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260918_latest\\degnonguidi__best-agent-ranking\\capture-fj14mxsy\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "degnonguidi/best-agent-ranking",
+        "id_no": 134618884,
+        "title": "best_agent_ranking",
+        "code_file": "best-agent-ranking.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "18ef699fe28bccc6e59263b6c60880081c391a302e842466a3ed290dbda11ba2",
+      "decoded_main_sha256": "4b5402888feeb4170dce38f34bebe56788b62ca287139fce7db72df8eb89bb96",
+      "extract_path": ".research/open_source/extracted_agents/degnonguidi__best-agent-ranking/capture-ye9obbwi/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260918_latest/degnonguidi__best-agent-ranking/capture-fj14mxsy/best-agent-ranking.ipynb",
+          "sha256": "18ef699fe28bccc6e59263b6c60880081c391a302e842466a3ed290dbda11ba2",
+          "bytes": 385874
+        },
+        {
+          "path": ".research/open_source/pulls_20260918_latest/degnonguidi__best-agent-ranking/capture-fj14mxsy/kernel-metadata.json",
+          "sha256": "472ea39e8bcdcae1b2284ba607d9b3ddb33c11a35ca80c5335b6b054e54c733b",
+          "bytes": 601
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/degnonguidi__best-agent-ranking/capture-ye9obbwi/main.py",
+          "sha256": "4b5402888feeb4170dce38f34bebe56788b62ca287139fce7db72df8eb89bb96",
+          "bytes": 357742,
+          "extract_kind": "source_bytes"
+        }
+      ],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "georgymamarin/kaggriculture-what-2600-farms-do-differently",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-18T07:12:42.816396+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull georgymamarin/kaggriculture-what-2600-farms-do-differently -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260918_latest\\georgymamarin__kaggriculture-what-2600-farms-do-differently\\capture-uyg_fly0 -m",
+      "source_url": "https://www.kaggle.com/code/georgymamarin/kaggriculture-what-2600-farms-do-differently",
+      "status": "no_agent_extracted",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260918_latest\\georgymamarin__kaggriculture-what-2600-farms-do-differently\\capture-uyg_fly0\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "georgymamarin/kaggriculture-what-2600-farms-do-differently",
+        "id_no": 129213318,
+        "title": "Kaggriculture | What 2600+ Farms Do Differently",
+        "code_file": "kaggriculture-what-2600-farms-do-differently.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [
+          "games",
+          "simulations",
+          "data visualization",
+          "data analytics",
+          "intermediate",
+          "scheduled"
+        ],
+        "dataset_sources": [
+          "georgymamarin/kaggriculture-episodes"
+        ],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "7f15418eeac390417219f9e061b1ad28acb5c54c53eecbfe551624724782991d",
+      "decoded_main_sha256": null,
+      "extract_path": null,
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260918_latest/georgymamarin__kaggriculture-what-2600-farms-do-differently/capture-uyg_fly0/kaggriculture-what-2600-farms-do-differently.ipynb",
+          "sha256": "7f15418eeac390417219f9e061b1ad28acb5c54c53eecbfe551624724782991d",
+          "bytes": 87158
+        },
+        {
+          "path": ".research/open_source/pulls_20260918_latest/georgymamarin__kaggriculture-what-2600-farms-do-differently/capture-uyg_fly0/kernel-metadata.json",
+          "sha256": "378674fce36fee9ef64d82a95db9a94f0339903bd5c84458513523932d9175f3",
+          "bytes": 859
+        }
+      ],
+      "extracted_files": [],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-18T07:12:32.966907+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260918_latest\\mzcao7__kaggriculture-2476-8-peak-lightgbm-xgboost\\capture-3ylahxnr -m",
+      "source_url": "https://www.kaggle.com/code/mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260918_latest\\mzcao7__kaggriculture-2476-8-peak-lightgbm-xgboost\\capture-3ylahxnr\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost",
+        "id_no": 133639819,
+        "title": "Kaggriculture | 2476.8 Peak | LightGBM + XGBoost",
+        "code_file": "kaggriculture-2476-8-peak-lightgbm-xgboost.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [
+          "python",
+          "lightgbm",
+          "xgboost",
+          "ensembling"
+        ],
+        "dataset_sources": [
+          "mzcao7/kaggriculture-lightgbm-xgboost-agent"
+        ],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "74bd0e7d328dc96635427b58a8828beb05a639f158a77a24009047f8f69f033b",
+      "decoded_main_sha256": "383d7503c896581bed759a948907c371684784ffddefc4cfb7103680f5440a33",
+      "extract_path": ".research/open_source/extracted_agents/mzcao7__kaggriculture-2476-8-peak-lightgbm-xgboost/capture-6f9r6ego/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260918_latest/mzcao7__kaggriculture-2476-8-peak-lightgbm-xgboost/capture-3ylahxnr/kaggriculture-2476-8-peak-lightgbm-xgboost.ipynb",
+          "sha256": "74bd0e7d328dc96635427b58a8828beb05a639f158a77a24009047f8f69f033b",
+          "bytes": 7779
+        },
+        {
+          "path": ".research/open_source/pulls_20260918_latest/mzcao7__kaggriculture-2476-8-peak-lightgbm-xgboost/capture-3ylahxnr/kernel-metadata.json",
+          "sha256": "afcfcec35c3613e8e4d1aaf0a4eb93cdd1b433f94555bf22992910da18574b3a",
+          "bytes": 800
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/mzcao7__kaggriculture-2476-8-peak-lightgbm-xgboost/capture-6f9r6ego/main.py",
+          "sha256": "383d7503c896581bed759a948907c371684784ffddefc4cfb7103680f5440a33",
+          "bytes": 5737,
+          "extract_kind": "writefile"
+        }
+      ],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    },
+    {
+      "kernel_id": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "kind": "oss_notebook_capture",
+      "captured_at": "2026-09-18T07:12:35.804449+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull yeshawang/kaggriculture-agent-evolution-public-notebook -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260918_latest\\yeshawang__kaggriculture-agent-evolution-public-notebook\\capture-8rxx4_uj -m",
+      "source_url": "https://www.kaggle.com/code/yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "status": "pulled",
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260918_latest\\yeshawang__kaggriculture-agent-evolution-public-notebook\\capture-8rxx4_uj\n",
+      "stderr_tail": "",
+      "metadata": {
+        "id": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+        "id_no": 134793907,
+        "title": "Kaggriculture Agent Evolution — Public Notebook",
+        "code_file": "kaggriculture-agent-evolution-public-notebook.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": false,
+        "enable_tpu": false,
+        "enable_internet": true,
+        "keywords": [],
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [
+          "kaggriculture"
+        ],
+        "model_sources": [],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "machine_shape": "None"
+      },
+      "notebook_sha256": "c55c89721dbbaf34eed968f4bee76372dd9507e1b6010babf63661296742b006",
+      "decoded_main_sha256": "995944e324047c39bbf9e272f029d67d20f249422d73779b0ac683da6f2ac87e",
+      "extract_path": ".research/open_source/extracted_agents/yeshawang__kaggriculture-agent-evolution-public-notebook/capture-27orrq3z/main.py",
+      "files": [
+        {
+          "path": ".research/open_source/pulls_20260918_latest/yeshawang__kaggriculture-agent-evolution-public-notebook/capture-8rxx4_uj/kaggriculture-agent-evolution-public-notebook.ipynb",
+          "sha256": "c55c89721dbbaf34eed968f4bee76372dd9507e1b6010babf63661296742b006",
+          "bytes": 374550
+        },
+        {
+          "path": ".research/open_source/pulls_20260918_latest/yeshawang__kaggriculture-agent-evolution-public-notebook/capture-8rxx4_uj/kernel-metadata.json",
+          "sha256": "f76b34c1743cb941aa5756084f50f74d29df7b769c202f0eaef5c780a4de1116",
+          "bytes": 687
+        }
+      ],
+      "extracted_files": [
+        {
+          "path": ".research/open_source/extracted_agents/yeshawang__kaggriculture-agent-evolution-public-notebook/capture-27orrq3z/main.py",
+          "sha256": "995944e324047c39bbf9e272f029d67d20f249422d73779b0ac683da6f2ac87e",
+          "bytes": 358255,
+          "extract_kind": "writefile"
+        }
+      ],
+      "identity_probe": null,
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "license_status": "UNVERIFIED"
+    }
+  ],
+  "batch_inputs": [
+    {
+      "file": "replay_catalog/references\\tmp-oss-20260918-latest-degnonguidi__best-agent-ranking.json",
+      "captured_at": "2026-09-18T07:12:42.651771+00:00",
+      "source": "python tools/open_source_lineage_ingest.py --source degnonguidi/best-agent-ranking",
+      "kind": "oss_notebook_capture_index"
+    },
+    {
+      "file": "replay_catalog/references\\tmp-oss-20260918-latest-georgymamarin__kaggriculture-what-2600-farms-do-differently.json",
+      "captured_at": "2026-09-18T07:12:46.384117+00:00",
+      "source": "python tools/open_source_lineage_ingest.py --source georgymamarin/kaggriculture-what-2600-farms-do-differently",
+      "kind": "oss_notebook_capture_index"
+    },
+    {
+      "file": "replay_catalog/references\\tmp-oss-20260918-latest-mzcao7__kaggriculture-2476-8-peak-lightgbm-xgboost.json",
+      "captured_at": "2026-09-18T07:12:35.645689+00:00",
+      "source": "python tools/open_source_lineage_ingest.py --source mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost",
+      "kind": "oss_notebook_capture_index"
+    },
+    {
+      "file": "replay_catalog/references\\tmp-oss-20260918-latest-yeshawang__kaggriculture-agent-evolution-public-notebook.json",
+      "captured_at": "2026-09-18T07:12:39.285976+00:00",
+      "source": "python tools/open_source_lineage_ingest.py --source yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "kind": "oss_notebook_capture_index"
+    }
+  ],
+  "dedup": {
+    "main_sha256": {},
+    "g0_pass_digest": {}
+  }
+}

@@ -1,5 +1,19 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-18，latest OSS refresh vs V46）
+
+`CARD-OSS-20260918-LATEST-V46-SCREEN` 已完成最新公开代码刷新、入库去重和 V46
+准入筛选，状态为 `DECIDED_NO_UPLOAD_NO_CANDIDATE_BEATS_V46`。本轮没有上传。
+
+新增/更新来源：`mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost`、
+`yeshawang/kaggriculture-agent-evolution-public-notebook`、`degnonguidi/best-agent-ranking`
+和 `georgymamarin/kaggriculture-what-2600-farms-do-differently`。`degnonguidi` decoded
+`main.py` SHA 与上一轮已筛的 Ahmed V48 相同；`yeshawang` 与上一轮 Evgen 相同；`georgymamarin`
+未提取到 loadable agent。唯一新源码 `mzcao7` 在 isolated seed-0 fingerprint 中 CRASH
+（`RuntimeError isolated agent pipe failed`），因此不能进入 V46 H2H 或 release gate。
+证据见 `replay_catalog/references/oss-captures-2026-09-18-latest.json` 和
+`src/agent/experiments/results/oss_20260918_latest_v46_screen/decision.json`。
+
 ## PLAN_READY（2026-09-18，Stable top-50 high-quality replay census）
 
 `CARD-STABLE-TOP50-HQ-REPLAY-CENSUS` 设为 `PLAN_READY`，class=`DIAGNOSTIC`，
