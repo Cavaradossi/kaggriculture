@@ -1,0 +1,101 @@
+{
+  "card_id": "CARD-TAPE-SEQUENCE-EXECUTOR-20260919",
+  "registered_at_utc": "2026-09-19T14:10:00+00:00",
+  "title": "Keep the recording's task order, choose the tile live: is the plan really in the sequence?",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "Four stages remain after this commit: the P0 walking census (one offline pass, hours), the executor build with its P1 reproduction gate (one to two days), the paired P2/P3 evaluation on two registered bands (about 25 minutes of episodes plus analysis), then the release checklist. The competition closes 2026-09-30 23:59 UTC and a readable public score needs the upload decided by about 09-25, so this card is funded only if P0 passes on its first pass.",
+  "branch": "exp/win/tape-sequence-executor",
+  "worktree": "D:/project/Kaggriculture.tape-sequence-executor",
+  "problem_map_contract": "docs/PROBLEM_MAP.md sections SCHED-01 (cross-turn resource and deadline scheduling), ASSIGN-01 (single-turn unit-to-task assignment) and TAPE-01 (offline tape record, splice and replay). This card is a TAPE-01 production continuation with a SCHED-01 executor: the tape stays the source of what to do, live state decides where and when within the day.",
+  "parent_base_ruling": "Operator ruling 2026-09-19 13:03Z, still in force: the Git entry point (root main.py plus actions.json, sha256 978925b8f2e1..., 224 of 257 lines inherited from yhay81/shop-router-0909, Apache-2.0) is the only parent package and the only promotion control. The live V49 archive in gitignored dist/ is neither parent nor control. This card touches no submission slot.",
+  "inherited_assets_used": [
+    "src/agent/experiments/worker_task_queue/dispatch.py from branch exp/win/worker-task-queue-assignment (commit 7e979b4, audited in that card's decision file): the claim/reserve/refund pattern, cost_of, live_needs, step_toward and the verb-class work counter. Ported forward selectively; the daily-count budget representation is dropped, which is the point of this card.",
+    "tools/worker_queue_paired_eval.py and the paired-run harness from the same branch, for P2/P3 only after P1 passes.",
+    "tools/tape_panel.py from CARD-TAPE-COMPILER-LAYER-20260919: it is what catches the silent-PASS failure mode that an otherwise green run hides."
+  ],
+  "why_this_is_the_next_step": "Two cards hit the same wall from opposite sides. CARD-PRIOR-COMPILED-POLICY-20260919 fitted per-turn visible state and got 33.85 percent exact accuracy with a 3.72 plus or minus 0.39 point lift, and its mechanism finding was that the visible state carries no task queue and no intent, which is why walking is predicted at 12.4 percent. CARD-WORKER-TASK-QUEUE-20260919 then supplied the plan as per-day verb counts with nearest-target dispatch and reproduced one fifth of the recording's work, ending with identical final cash on two different seeds, which is the signature of paying for capacity and earning nothing. Both readings say the same thing: the plan is in the order and the timing of steps, not in the totals and not in the per-turn snapshot. The untested construction is therefore the one that keeps the order and hands only the tile choice to live state, and it fixes the coupling that killed the previous card without adding a second behavioural change, because the work volume the recording's purchases were sized for is preserved by construction rather than re-derived.",
+  "research_question": "If a worker is told the same ordered list of jobs the recording has it do, and the executor picks the tile from live state instead of replaying the recorded walk, does the season reproduce? And is there enough wasted walking in the recording for that to be worth anything?",
+  "hypothesis": "The recorded per-worker job order is the load-bearing part of the tape, so preserving it and re-deciding targets reproduces the recording's work volume. The gain, if any, comes from one measurable source: recorded movement that makes no progress toward the tile where that worker's next job lands. If that slack is large, an executor converts it into work; if it is small, the sequence route closes and the answer to the question is that nothing outside the exact sequence is reproducible.",
+  "falsifiable_predictions": {
+    "P0_walking_slack_census": "Offline census over the twelve non-terminal shipped plans plus plan 0, from actions.json alone plus one reference replay per plan of the parent agent against builtin PASS on a registered seed. For every worker-turn that is a walk, classify it as slack when the Manhattan distance from that worker to the tile where its next work verb lands does not strictly decrease. Definition of the landing tile: the worker's own position at the step of its next non-walk, non-PASS action in that plan. Fund the build only if pooled slack is at least 8.0 percent of all worker-turns and at least 8.0 percent within each of the two plans the router actually selects most often. Report the number and the per-plan split either way. Below the bar the card is DECIDED_NOT_FUNDED, no executor is written, and no candidate exists.",
+    "P1_reproduction_correctness": "In the control's own situation (same seed, same seat, same opponent as the reference replay), the executor must issue at least 90 percent of the work verbs the control issues in each verb class (water, plant, harvest, feed, care, collect fertiliser, fertilise, pick up, drop, build, place, dig), with zero illegal verbs, zero crashes, terminal cash within 5 percent of the control's on the same seed, and p95 at most 0.25 seconds a turn. This is a build gate, not a statistical claim. P1 is the exact gate CARD-WORKER-TASK-QUEUE-20260919 died at, and the difference being tested is that the order now comes from the recording instead of being re-derived from its daily totals.",
+    "P2_cash_non_inferiority": "Against the promotion control on the same seeds, two examiners with hash-verified sources, two disjoint bands of 12 seed clusters each: the mean paired final-cash difference must not be negative by more than 1,000, i.e. the one-sided 95 percent cluster-level lower bound above minus 1,000 on both bands, with zero illegal actions and zero crashes. A standard error so large that 1,000 is unresolvable is reported as INSUFFICIENT_POWER, which is not a pass.",
+    "P3_increment_not_rebuild": "The behaviour must differ in the direction the census predicts: slack walking measured by the same instrument must fall by at least half on both bands, and the paired final-cash difference must have a cluster-level one-sided 95 percent lower bound above zero on at least one band. P1 and P2 passing with P3 failing means we rebuilt the same policy in a different shape, which is not a self-developed increment: stop, report, no upload.",
+    "what_would_falsify_the_whole_direction": "P1 failing while P0 passes. That would mean the order is not sufficient either, so neither the totals, nor the per-turn state, nor the job order carries the plan, and the sequence route closes on measurement. The report would then state which verb classes vanished, because that is what tells the next reader where the missing information actually is."
+  },
+  "candidate_set": {
+    "arm_order_only": "The worker's next job comes from its own recorded verb order; the tile is the nearest live tile whose state satisfies that verb's engine precondition. No coordinates are ever shipped. This arm alone answers the research question.",
+    "arm_order_plus_recorded_target": "Same order, but the executor first tries the tile the recording actually stood on for that job, and only falls back to the nearest satisfying live tile when that recorded tile no longer satisfies the precondition. Requires a compiled coordinate asset, which the online-lookup-table authorisation of 2026-09-19 08:40Z covers.",
+    "why_two_arms": "They separate the two things the previous card conflated: whether the order is enough, and whether the geometry adds anything over the order. Choosing the better arm is a within-card selection on the registered bands, and the selection is reported, not hidden."
+  },
+  "single_behavioural_change": "Relative to the parent, exactly one thing changes: where a worker's per-turn verb and heading come from. The shop-pair route, the tape's market orders, its hiring, its buying, the five inherited repairs (weed substitution, shed projection, sale advance, order cap, terminal liquidation) and the exception fallback stay byte-identical. That is deliberate: the failure of the previous card was that the recording's spending was sized to the recording's work, so an arm that re-derives work from totals goes broke. An arm that keeps the order keeps the spending honest without changing it.",
+  "code_layer_built_or_changed": {
+    "tools/tape_walking_census.py_new": "P0. Reads actions.json, replays each plan through the pinned engine against builtin PASS on a registered seed to get per-step positions, classifies every walking turn as progress or slack against that worker's next landing tile, writes the per-plan split. Standard library only, no network, offline-only tool.",
+    "src/agent/experiments/tape_sequence_executor/sequence.py_new": "Compile one plan of actions.json into per-worker ordered job lists (verb, args, recorded landing coordinate, day), with the provenance of the source file hash and the counts. Deterministic, no search.",
+    "src/agent/experiments/tape_sequence_executor/executor.py_new": "Live execution of one job: the nearest-tile predicate per verb from live own-farm state, path heading, arrival check, claim and refund ported from the previous card, dig-as-prerequisite under a cap, and the keep-or-repick rule (a job whose target vanished is dropped, not retried). p95 budget 0.25 seconds a turn, deterministic tie-breaks, no randomness.",
+    "src/agent/experiments/tape_sequence_executor/candidate_entry.py_new": "Submission-shaped entry that imports the parent module by path and swaps only the worker verb source, same 719-step tape file, no absolute paths, no file writes, no network, exception fallback returning the parent's own safe pass shape.",
+    "tools/sequence_paired_eval.py_new": "Paired candidate-versus-control run on the registered bands reporting per-cluster final cash, verb-class work counts, slack walking share, illegal and crash counts and turn latency, with cluster-level means and standard errors.",
+    "tests_new": "A discriminating test per claim: the census must count an inserted detour as slack and must count a direct approach as progress; the compiler must reproduce the tape's per-worker verb multiset exactly; the executor must drop a job whose tile is gone rather than retry it forever; the entry must fail closed to the pass shape on a truncated observation."
+  },
+  "frozen_parent_and_examiners": {
+    "parent_and_promotion_control": "root main.py plus actions.json at this commit, hash recorded in the result file.",
+    "examiners": "Two examiners per band from replay_catalog/opponent_shelf.json whose row hashes verify at run time, chosen to be behaviourally unlike the parent so a shared-market mirroring cannot carry the result, plus builtin PASS only as an identity probe. The recording's own opponent class is not an examiner: reproducing it is P1's job, not the claim.",
+    "heterogeneous_examiner_note": "Examiner count is not independence. Each examiner's source lineage is recorded next to its result."
+  },
+  "inputs_outputs": {
+    "inputs": "actions.json (13 plans x 719 steps), live own-farm observation, private inventory and shed, public prices, the plan index already chosen by the inherited router.",
+    "outputs": "One schema-valid action dict per turn (farmer, hands, market), identical in shape to the parent's, plus offline artifacts: the census file, the compiled per-worker sequences, and the paired evaluation record."
+  },
+  "data_split": {
+    "unit": "Seed cluster. Two seats of one episode are not two samples.",
+    "band_a": "12 seed clusters, the same cluster ids as CARD-WORKER-TASK-QUEUE-20260919 and CARD-TAPE-COMPILER-LAYER-20260919 where legal, for paired comparison with numbers already on record. Reuse is stated in the result file and a reused seed is never counted as independent.",
+    "band_b": "12 disjoint seed clusters never opened before, opened once per stage.",
+    "p0_seeds": "The reference replays use band_a cluster ids only, since P0 measures the recording rather than a candidate.",
+    "exclusions": "No validation self-play. Candidate-versus-candidate pairs are dropped. actions.json is content here, not a fitted model, and nothing is tuned on band_b."
+  },
+  "metrics": {
+    "primary": "Paired final cash per seed cluster against the promotion control, cluster-level mean and its standard error.",
+    "mechanism": "Slack walking share of worker-turns (P0's quantity, re-measured on both arms), work verbs issued by class, share of turns that are PASS, illegal and crash counts.",
+    "safety": "The five parent repairs must still fire under the candidate, each shown by a test rather than by inspection; the exception fallback must produce the pass shape.",
+    "budget": "p95 and max wall time per turn, total episode seconds."
+  },
+  "budgets": {
+    "p0": "13 reference replays, about 15 seconds an episode, wall cap 20 minutes, single process. Memory: one episode at a time, streamed classification, no 300 megabyte row files.",
+    "build": "Sequence, executor and entry within two working days. If the nearest-tile predicates plus the keep-or-repick rule need more than about 600 lines to express, stop and report the shape of the problem instead of growing it.",
+    "evaluation": "Only after P1 passes. 2 bands x 12 clusters x 2 arms x 2 examiners = 96 episodes, about 25 minutes per pass at the measured rate, wall cap 60 minutes, concurrency 4 via ProcessPoolExecutor with the spawn start method, because IsolatedFileAgent cannot be constructed inside a multiprocessing.Pool child.",
+    "abort": "Any stage exceeding its stated wall clock stops and reports where it stopped."
+  },
+  "continue_conditions": [
+    "P0 at or above the bar with the per-plan split reported -> build the executor and run P1.",
+    "P1 passing on at least one arm -> open the registered bands for P2, then P3.",
+    "P2 and P3 passing on the same arm -> the release checklist, behaviour identity under one probe protocol, quota and latest-two inspection, then the upload decision stated on the card."
+  ],
+  "stop_conditions": [
+    "P0 below the bar: DECIDED_NOT_FUNDED. No build, no candidate, no evaluation, and the card reports the slack share per plan as the closing measurement.",
+    "P1 fails: the executor is wrong, not the hypothesis. Fix attempts are capped at three; after that stop and report and measure nothing downstream.",
+    "P2 fails by more than the margin on either band: stop, ship nothing, report which verb class lost the cash.",
+    "P2 passes but P3 fails: an equivalent rebuild is not an increment. Stop and report, no upload.",
+    "Any illegal action or crash anywhere: stop that stage immediately.",
+    "Wall time outside budget: stop; a slower policy is a different, disqualifying object.",
+    "A panel saturated with no resolution is reported as a diagnosis, never as candidate ranking or acceptance."
+  ],
+  "deliverables": [
+    "This preregistration, committed before any census, implementation or outcome-bearing run.",
+    "The P0 census artifact with its definition, per-plan split and the funding decision it forces.",
+    "If funded: the sequence compiler, executor and candidate entry with a discriminating test per claim, and the P1 record.",
+    "If P1 passes: the paired band record with cluster statistics for both arms and the stated arm selection.",
+    "A decision file naming which condition fired with its numbers, integrated into docs/RESEARCH.md, and docs/MODELING.md only if the mechanism conclusion about where the plan lives changes.",
+    "Only if every gate passes: a package candidate under the release checklist and the upload entry in docs/SUBMISSIONS.md."
+  ],
+  "known_blockers_and_risks": [
+    "P0 may find essentially no slack, since the recording is a hand-tuned sequence whose walks are plausibly direct. That is the designed outcome of this card's cheap first stage and would close the sequence route in under an hour of compute instead of after a build.",
+    "The gain ceiling is bounded by slack walking, which is at most a fraction of the 42 percent of turns that are walking; a large census number is therefore still not a promise of dominant-level cash. P3 exists to keep that from being talked over.",
+    "Tapes compiled by tools/tape_compile.py under CARD-PRIOR-COMPILED-POLICY-20260919 are one step late because of that tool's indexing defect, which is documented and unfixed. Only the shipped actions.json, verified decision-indexed by the HIRE pattern, may be used as a sequence source on this card.",
+    "CARD-WORKER-TASK-QUEUE-20260919 showed that a dispatcher can be internally correct and still starve the season, and its identical cash across seeds is the warning: any P1 result must be read together with the income and outflow split, not just the cash level.",
+    "The 8,835-line legacy planner in src/agent is not the parent and does not enter the archive of either arm; importing its routing helpers would drag that lineage in, so pathing is written locally.",
+    "The inherited entry point still carries no Apache attribution or change notice for the 224 inherited lines. That is a release-blocking item for any upload from this line, independent of this card's result, and is stated here so it cannot be discovered late."
+  ],
+  "status": "DECIDED_NOT_FUNDED_AT_P0_2026-09-19T14:20Z_no_build_no_candidate_p0_slack_1.26pct_vs_8.0pct_bar",
+  "decision_file": "src/agent/experiments/results/tape_sequence_executor_20260919/decision.json"
+}
