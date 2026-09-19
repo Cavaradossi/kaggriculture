@@ -1,0 +1,137 @@
+{
+ "schema_version": 1,
+ "kind": "beam_search_verdict",
+ "card": "special-action-method-suite",
+ "captured_at": "2026-09-19T16:38:41.729376+00:00",
+ "source": "tools/method_suite_run.py screen (24 dev seeds) + summarize, arms from tools/method_suite_arms.py",
+ "question": "do generated macro perturbations of the base tape's day6-9 window beat the base tape?",
+ "design": {
+  "paired_same_cell_shift": true,
+  "live_cells": 37,
+  "training_samples_from_both_seats": 74,
+  "plan0_live_share": 0.385
+ },
+ "verdict": "ALL_22_ARMS_NON_POSITIVE_no_confirm_batch_warranted",
+ "top_arms": [
+  {
+   "arm": "wheat-down",
+   "mean_shift_vs_control": -61.4,
+   "cells": 37,
+   "positive_share": 0.0
+  },
+  {
+   "arm": "wheat-up",
+   "mean_shift_vs_control": -986.8,
+   "cells": 37,
+   "positive_share": 0.0
+  },
+  {
+   "arm": "wheat-hold",
+   "mean_shift_vs_control": -1438.6,
+   "cells": 37,
+   "positive_share": 0.0
+  },
+  {
+   "arm": "herd-minus1",
+   "mean_shift_vs_control": -2174.0,
+   "cells": 37,
+   "positive_share": 0.027
+  },
+  {
+   "arm": "mix-to-straw",
+   "mean_shift_vs_control": -2418.4,
+   "cells": 37,
+   "positive_share": 0.135
+  },
+  {
+   "arm": "mix-split",
+   "mean_shift_vs_control": -2586.1,
+   "cells": 37,
+   "positive_share": 0.135
+  },
+  {
+   "arm": "mix-to-wheat",
+   "mean_shift_vs_control": -4174.2,
+   "cells": 37,
+   "positive_share": 0.0
+  },
+  {
+   "arm": "crew-minus1-d8",
+   "mean_shift_vs_control": -5239.0,
+   "cells": 37,
+   "positive_share": 0.0
+  }
+ ],
+ "dominant_negative_findings": [
+  {
+   "axis": "land-unlock timing",
+   "arms": [
+    "land+1d",
+    "land+2d",
+    "land+3d",
+    "land-out"
+   ],
+   "mean_shift_range": [
+    -50716,
+    -68772
+   ],
+   "reading": "the base tape's 0909-lineage purchase of the NE quadrant at step 150 is worth roughly 50k-70k cash per quarter; delaying or skipping it is the single largest causal effect measured in this repository, and it closes land-timing as a perturbation axis"
+  },
+  {
+   "axis": "wheat round-trip volume",
+   "arms": [
+    "wheat-down",
+    "wheat-up",
+    "wheat-sell-out",
+    "wheat-hold"
+   ],
+   "mean_shift_range": [
+    -61,
+    -9396
+   ],
+   "reading": "cutting round-trip purchases by eight units costs only ~61 (0/74 cells positive): near-optimal already; selling out or holding swings cost thousands"
+  },
+  {
+   "axis": "crew timing",
+   "arms": [
+    "crew-minus1-d6",
+    "crew-minus1-d8"
+   ],
+   "mean_shift": [
+    -9575,
+    -5239
+   ],
+   "reading": "removing one worker on day 6 or day 8 is a clear loss; earlier single-parameter hire perturbations were cost-only, these quantity cuts are causal losses"
+  },
+  {
+   "axis": "herd composition",
+   "arms": [
+    "herd-all-cow",
+    "herd-all-sheep",
+    "herd-minus1"
+   ],
+   "mean_shift": [
+    -17464,
+    -26982,
+    -2174
+   ],
+   "reading": "the mixed cow/sheep build is strongly preferred; count-neutral full renames are large losses"
+  },
+  {
+   "axis": "planting mix",
+   "arms": [
+    "mix-to-wheat",
+    "mix-to-straw",
+    "mix-split"
+   ],
+   "mean_shift": [
+    -4174,
+    -2418,
+    -2587
+   ],
+   "reading": "even the count-preserving swap probe (mix-split) loses ~2.6k, so the crop mix is locally sharp, not merely directionally right"
+  }
+ ],
+ "implication_for_the_generation_lane": "generation must produce options that are not window edits of the inherited schedule: a schedule with no local improving move in five macro axes needs a different plan content, which is what the worker task queue lane is building",
+ "confirmation_batch": "skipped: no arm has a positive point estimate to confirm (pre-registered rule: confirmation requires positive screening shift)"
+}
