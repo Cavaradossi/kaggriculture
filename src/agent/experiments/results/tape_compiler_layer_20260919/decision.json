@@ -31,7 +31,7 @@
   }
  },
  "S2_compiled_tapes_from_public_replays": {
-  "verdict": "DECIDED_PUBLIC_REPLAY_TRANSCRIPT_ISOLATED_WORSE_no_candidate",
+  "verdict": "RECONFIRMED_KNOWN_TRANSCRIPT_BOUNDARY_not_a_new_result",
   "distinct_tapes_mined_before_selection": 248,
   "kept_for_sweep": 13,
   "best_upstream_plan_mean_shared_seeds": 89772.7,
@@ -42,7 +42,8 @@
    "compiled": "0/78"
   },
   "reading": "A top-tier episode's action sequence played blind from our opening is much worse, not marginally worse: -19731.0 cash and zero wins in 78 games against an examiner the inherited tapes beat 10 times in 104. This is the whole-tape version of the splicing boundary already recorded in docs/MODELING.md, and it is the first time that boundary has been measured rather than asserted.",
-  "what_the_compiler_is_still_for": "It emits tapes with per-tape provenance and crew profile, which is the artifact any generated-from-our-own-opening strategy has to be written into. The mining route is closed; the generation route is not tested."
+  "what_the_compiler_is_still_for": "It emits tapes with per-tape provenance and crew profile, which is the artifact any generated-from-our-own-opening strategy has to be written into. The mining route is closed; the generation route is not tested.",
+  "correction_after_operator_review": "Two defects in how this stage was run and read. First, the initial sample of 140 files came from a single corpus folder because of filename ordering, so it was never the current top tier; the corpus-wide retry was stopped on purpose. Second, and more important, playing a whole recorded game in our own opening is a transplant, not a use of replays: the repository already records that tapes cannot be spliced, so the measurement re-confirms a known boundary and does not close the replay-mining route. What remains untested is the second step others take - extract state to action regularities as a prior, train a policy, then compile the trained policy into an online lookup or ship a very small online policy."
  },
  "S3_own_price_impact": {
   "verdict": "MECHANISM_PRESENT_AND_NOT_EXPLOITABLE_BY_HOLDING_BACK",
