@@ -1,0 +1,6631 @@
+{
+ "schema_version": 1,
+ "kind": "cash_conversion_attribution",
+ "card": "CARD-CASH-CONVERSION-ATTRIBUTION-20260919",
+ "captured_at": "2026-09-19T01:09:08.332210+00:00",
+ "source": "tools/cash_conversion_attribution.py --chassis production=D:/project/Kaggriculture.cash-conversion-attribution/main.py=8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138 --chassis pipe7=D:/project/Kaggriculture.cash-conversion-attribution/.research/frozen_parents/pipe7_repaired_main.py=5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0 --chassis v46=D:/project/kaggriculture/.research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py=735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6 --examiner tschinkel=D:/project/Kaggriculture.cash-conversion-attribution/tests/fixtures/submissions/tschinkel/main.py=e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e --reference production --clusters 6880-6903 --out src/agent/experiments/results/cash_conversion_attribution_20260919",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+ "examiner": {
+  "label": "tschinkel",
+  "path": "D:\\project\\Kaggriculture.cash-conversion-attribution\\tests\\fixtures\\submissions\\tschinkel\\main.py",
+  "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+ },
+ "chassis": {
+  "production": {
+   "path": "D:\\project\\Kaggriculture.cash-conversion-attribution\\main.py",
+   "source_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138"
+  },
+  "pipe7": {
+   "path": "D:\\project\\Kaggriculture.cash-conversion-attribution\\.research\\frozen_parents\\pipe7_repaired_main.py",
+   "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+  },
+  "v46": {
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s\\capture-b1kpxtll\\main.py",
+   "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6"
+  }
+ },
+ "clusters": [
+  6880,
+  6881,
+  6882,
+  6883,
+  6884,
+  6885,
+  6886,
+  6887,
+  6888,
+  6889,
+  6890,
+  6891,
+  6892,
+  6893,
+  6894,
+  6895,
+  6896,
+  6897,
+  6898,
+  6899,
+  6900,
+  6901,
+  6902,
+  6903
+ ],
+ "protocol_seat": 0,
+ "wall_seconds": 636.6144239999994,
+ "episodes": 72,
+ "identity": {
+  "episodes": 72,
+  "episodes_that_do_not_close": 0,
+  "closes": true,
+  "non_done": 0,
+  "examples": []
+ },
+ "per_chassis_means": {
+  "production": {
+   "final_cash": 102504.2,
+   "market_revenue": 126987.4,
+   "purchases": 20685.4,
+   "hire_spend": 3797.9,
+   "land_spend": 3000.0,
+   "sell_units": 1526.0,
+   "buy_units": 451.0,
+   "hires": 262.0,
+   "land_purchases": 2.0,
+   "revenue_by_product_mean_cash": {
+    "CARROT": 4593.1,
+    "EGG": 3820.8,
+    "FERTILIZER": 15002.5,
+    "MELON": 14275.4,
+    "MILK": 22190.0,
+    "STRAWBERRY": 36453.4,
+    "WHEAT": 12104.7,
+    "WOOL": 18547.6
+   },
+   "purchase_by_item_mean_cash": {
+    "CARROT": 620.0,
+    "COW": 3100.0,
+    "FERTILIZER": 1798.2,
+    "GOOSE": 787.5,
+    "MELON": 960.0,
+    "SHEEP": 3270.8,
+    "STRAWBERRY": 3300.0,
+    "WHEAT": 6848.8
+   }
+  },
+  "pipe7": {
+   "final_cash": 106269.9,
+   "market_revenue": 145015.6,
+   "purchases": 32783.4,
+   "hire_spend": 5295.7,
+   "land_spend": 3666.7,
+   "sell_units": 1859.5,
+   "buy_units": 739.0,
+   "hires": 273.3,
+   "land_purchases": 2.17,
+   "revenue_by_product_mean_cash": {
+    "CARROT": 5227.4,
+    "EGG": 4734.7,
+    "FERTILIZER": 15414.5,
+    "MELON": 14273.6,
+    "MILK": 22220.9,
+    "STRAWBERRY": 33854.2,
+    "TOMATO": 2649.0,
+    "WHEAT": 27616.6,
+    "WOOL": 19024.7
+   },
+   "purchase_by_item_mean_cash": {
+    "CARROT": 620.0,
+    "COW": 3066.7,
+    "FERTILIZER": 2666.6,
+    "GOOSE": 925.0,
+    "MELON": 960.0,
+    "SHEEP": 3208.3,
+    "STRAWBERRY": 3300.0,
+    "TOMATO": 62.5,
+    "WHEAT": 17974.3
+   }
+  },
+  "v46": {
+   "final_cash": 106205.8,
+   "market_revenue": 145812.0,
+   "purchases": 33637.9,
+   "hire_spend": 5301.7,
+   "land_spend": 3666.7,
+   "sell_units": 1886.2,
+   "buy_units": 766.8,
+   "hires": 273.3,
+   "land_purchases": 2.17,
+   "revenue_by_product_mean_cash": {
+    "CARROT": 5229.3,
+    "EGG": 4707.8,
+    "FERTILIZER": 15396.8,
+    "MELON": 14282.0,
+    "MILK": 22654.8,
+    "STRAWBERRY": 34124.1,
+    "TOMATO": 2649.0,
+    "WHEAT": 28530.4,
+    "WOOL": 18237.9
+   },
+   "purchase_by_item_mean_cash": {
+    "CARROT": 620.0,
+    "COW": 3066.7,
+    "FERTILIZER": 2671.5,
+    "GOOSE": 925.0,
+    "MELON": 960.0,
+    "SHEEP": 3208.3,
+    "STRAWBERRY": 3300.0,
+    "TOMATO": 62.5,
+    "WHEAT": 18824.0
+   }
+  }
+ },
+ "pairings": [
+  {
+   "pairing": "pipe7_minus_production",
+   "clusters": 24,
+   "mean_cash_reference": 102504.2,
+   "mean_category_gap_cash": {
+    "market_revenue": 18028.2,
+    "purchases": -12098.0,
+    "hire_spend": -1497.8,
+    "land_spend": -666.7,
+    "total": 3765.8,
+    "cash_difference": 3765.8,
+    "unaccounted": 0.0
+   },
+   "gap_as_pct_of_reference_cash": {
+    "market_revenue": 17.588,
+    "purchases": -11.802,
+    "hire_spend": -1.461,
+    "land_spend": -0.65,
+    "cash_difference": 3.674
+   },
+   "share_of_total_gap": {
+    "market_revenue": 4.787,
+    "purchases": -3.213,
+    "hire_spend": -0.398,
+    "land_spend": -0.177
+   },
+   "price_and_quantity_split_mean": {
+    "revenue": {
+     "quantity_term": 15362.0,
+     "price_term": 2666.2
+    },
+    "purchases": {
+     "quantity_term": 7244.5,
+     "price_term": 4853.5
+    }
+   }
+  },
+  {
+   "pairing": "v46_minus_production",
+   "clusters": 24,
+   "mean_cash_reference": 102504.2,
+   "mean_category_gap_cash": {
+    "market_revenue": 18824.6,
+    "purchases": -12952.5,
+    "hire_spend": -1503.8,
+    "land_spend": -666.7,
+    "total": 3701.6,
+    "cash_difference": 3701.6,
+    "unaccounted": 0.0
+   },
+   "gap_as_pct_of_reference_cash": {
+    "market_revenue": 18.365,
+    "purchases": -12.636,
+    "hire_spend": -1.467,
+    "land_spend": -0.65,
+    "cash_difference": 3.611
+   },
+   "share_of_total_gap": {
+    "market_revenue": 5.086,
+    "purchases": -3.499,
+    "hire_spend": -0.406,
+    "land_spend": -0.18
+   },
+   "price_and_quantity_split_mean": {
+    "revenue": {
+     "quantity_term": 16421.8,
+     "price_term": 2402.9
+    },
+    "purchases": {
+     "quantity_term": 7857.2,
+     "price_term": 5095.3
+    }
+   }
+  }
+ ],
+ "episodes_detail": {
+  "production": [
+   {
+    "market_revenue": 74539,
+    "purchases": 20898,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 12547
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15139
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 5700
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 4135
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4991
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 11430
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 6330
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7023
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1895
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6880,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 50011.0,
+    "opponent_cash": 47723.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 129165,
+    "purchases": 20913,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 12873
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15100
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 5708
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 40888
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4137
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 32086
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 4106
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7054
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1879
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6881,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 104622.0,
+    "opponent_cash": 93423.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 118368,
+    "purchases": 20989,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 12949
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15139
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 5700
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 6182
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4844
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 55288
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 3999
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7114
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1895
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6882,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 93749.0,
+    "opponent_cash": 91806.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 117541,
+    "purchases": 20863,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 11077
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15138
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 35754
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 4565
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4485
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 26577
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 5678
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 6997
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1886
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6883,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 93048.0,
+    "opponent_cash": 91828.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 132312,
+    "purchases": 18677,
+    "hire_spend": 4973,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 287,
+      "cash": 10985
+     },
+     "FERTILIZER": {
+      "units": 325,
+      "cash": 13866
+     },
+     "WOOL": {
+      "units": 247,
+      "cash": 52722
+     },
+     "MILK": {
+      "units": 181,
+      "cash": 6393
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 28374
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 5705
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 274,
+      "cash": 5269
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 10,
+      "cash": 5000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 36,
+      "cash": 1128
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 276,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6884,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 108662.0,
+    "opponent_cash": 94525.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1845,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 119316,
+    "purchases": 21006,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 12860
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15137
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 5700
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 18940
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4923
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 44649
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 2840
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7133
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1893
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6885,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 94680.0,
+    "opponent_cash": 82641.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 106577,
+    "purchases": 20834,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 12123
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15133
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 5708
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 26950
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4278
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 22681
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 5437
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 6965
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1889
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6886,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 82113.0,
+    "opponent_cash": 73024.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 148764,
+    "purchases": 20913,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 301,
+      "cash": 12170
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15134
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 23290
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 20502
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4598
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 56265
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 2538
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7043
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1890
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6887,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 124221.0,
+    "opponent_cash": 112489.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1989,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 124008,
+    "purchases": 20913,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 12847
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15134
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 5708
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 16467
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4995
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 52051
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 2539
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7043
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1890
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6888,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 99465.0,
+    "opponent_cash": 91970.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 124408,
+    "purchases": 19899,
+    "hire_spend": 4973,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 280,
+      "cash": 10428
+     },
+     "FERTILIZER": {
+      "units": 337,
+      "cash": 14131
+     },
+     "WOOL": {
+      "units": 272,
+      "cash": 67129
+     },
+     "MILK": {
+      "units": 191,
+      "cash": 10338
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 4556
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 3559
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 292,
+      "cash": 5948
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 11,
+      "cash": 5500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 37,
+      "cash": 1171
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 276,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6889,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 99536.0,
+    "opponent_cash": 78122.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1907,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 156809,
+    "purchases": 20834,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 12318
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15133
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 5708
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 52140
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4454
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 50250
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 2539
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 6965
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1889
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6890,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 132345.0,
+    "opponent_cash": 123125.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 93697,
+    "purchases": 20989,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 13351
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15139
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 5700
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 4471
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 5302
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 31261
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 4206
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7114
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1895
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6891,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 69078.0,
+    "opponent_cash": 64845.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 105961,
+    "purchases": 20802,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 10659
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15139
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 33079
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 4471
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4039
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 11769
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 12538
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 6927
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1895
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6892,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 81529.0,
+    "opponent_cash": 69847.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 108049,
+    "purchases": 18689,
+    "hire_spend": 4973,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 287,
+      "cash": 11134
+     },
+     "FERTILIZER": {
+      "units": 325,
+      "cash": 13866
+     },
+     "WOOL": {
+      "units": 247,
+      "cash": 42471
+     },
+     "MILK": {
+      "units": 181,
+      "cash": 4493
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 16382
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 5436
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 274,
+      "cash": 5281
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 10,
+      "cash": 5000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 36,
+      "cash": 1128
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 276,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6893,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 84387.0,
+    "opponent_cash": 75464.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1845,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 148639,
+    "purchases": 20834,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 11992
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15133
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 31087
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 27862
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 3536
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 40630
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 4132
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 6965
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1889
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6894,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 124175.0,
+    "opponent_cash": 107984.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 176286,
+    "purchases": 20807,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 9984
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15182
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 23988
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 56104
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 3623
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 49203
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 3935
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 6940
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1887
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6895,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 151849.0,
+    "opponent_cash": 142301.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 140568,
+    "purchases": 20975,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 12874
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15138
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 23993
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 10734
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4296
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 54712
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 4554
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7109
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1886
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6896,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 115963.0,
+    "opponent_cash": 111313.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 139939,
+    "purchases": 20923,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 12398
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15133
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 5708
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 55558
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4090
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 28885
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 3900
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7054
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1889
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6897,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 115386.0,
+    "opponent_cash": 103353.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 173533,
+    "purchases": 21073,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 12828
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15421
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 5708
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 56197
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14468
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 3516
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 61376
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 4019
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7162
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1931
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6898,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 148830.0,
+    "opponent_cash": 137083.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 133456,
+    "purchases": 20956,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 12456
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15182
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 23988
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 5831
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4822
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 53179
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 3731
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7089
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1887
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6899,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 108870.0,
+    "opponent_cash": 105402.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 114212,
+    "purchases": 20989,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 13129
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15139
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 7712
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 8311
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4357
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 46719
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 4578
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7114
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1895
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6900,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 89593.0,
+    "opponent_cash": 83934.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 128823,
+    "purchases": 20838,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 11992
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15137
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 11465
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 16005
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4839
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 52107
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 3011
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 6965
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1893
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6901,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 104355.0,
+    "opponent_cash": 94558.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 125352,
+    "purchases": 20822,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 11252
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15133
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 5708
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 49173
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 3445
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 20353
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 6021
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 6953
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1889
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6902,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 100900.0,
+    "opponent_cash": 88927.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 107376,
+    "purchases": 21013,
+    "hire_spend": 3630,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 305,
+      "cash": 13287
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15133
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 5708
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 25849
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4130
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 24098
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 4904
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 318,
+      "cash": 7144
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 46,
+      "cash": 1889
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6903,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 82733.0,
+    "opponent_cash": 72914.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1993,
+    "identity_closes": true
+   }
+  ],
+  "pipe7": [
+   {
+    "market_revenue": 80416,
+    "purchases": 20735,
+    "hire_spend": 4596,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 450,
+      "cash": 18075
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15607
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5648
+     },
+     "MILK": {
+      "units": 188,
+      "cash": 4209
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4925
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 10079
+     },
+     "CARROT": {
+      "units": 103,
+      "cash": 7606
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 284,
+      "cash": 5880
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 102,
+      "cash": 2875
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 269,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6880,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 55085.0,
+    "opponent_cash": 46801.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2061,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 182410,
+    "purchases": 61552,
+    "hire_spend": 8078,
+    "land_spend": 7000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 1279,
+      "cash": 56329
+     },
+     "FERTILIZER": {
+      "units": 329,
+      "cash": 15369
+     },
+     "WOOL": {
+      "units": 90,
+      "cash": 5644
+     },
+     "MILK": {
+      "units": 266,
+      "cash": 38255
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 87,
+      "cash": 4469
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 28824
+     },
+     "TOMATO": {
+      "units": 80,
+      "cash": 14402
+     },
+     "CARROT": {
+      "units": 86,
+      "cash": 4851
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 1185,
+      "cash": 46322
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 92,
+      "cash": 2850
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "TOMATO": {
+      "units": 10,
+      "cash": 500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 287,
+    "land_purchases": 3,
+    "identity_residual": 0,
+    "seed": 6881,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 108780.0,
+    "opponent_cash": 90351.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 3920,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 185655,
+    "purchases": 79601,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 1787,
+      "cash": 77439
+     },
+     "FERTILIZER": {
+      "units": 344,
+      "cash": 15354
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5652
+     },
+     "MILK": {
+      "units": 151,
+      "cash": 6199
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 143,
+      "cash": 8456
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 53984
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 4304
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 1648,
+      "cash": 65313
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "GOOSE": {
+      "units": 5,
+      "cash": 1500
+     },
+     "FERTILIZER": {
+      "units": 85,
+      "cash": 2508
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6882,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 101746.0,
+    "opponent_cash": 91609.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 4763,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 122610,
+    "purchases": 20143,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 386,
+      "cash": 13074
+     },
+     "FERTILIZER": {
+      "units": 341,
+      "cash": 15308
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 35518
+     },
+     "MILK": {
+      "units": 148,
+      "cash": 4535
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 143,
+      "cash": 7960
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 25333
+     },
+     "CARROT": {
+      "units": 99,
+      "cash": 6615
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 284,
+      "cash": 5855
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "GOOSE": {
+      "units": 5,
+      "cash": 1500
+     },
+     "FERTILIZER": {
+      "units": 89,
+      "cash": 2508
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6883,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 98159.0,
+    "opponent_cash": 90995.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2065,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 134842,
+    "purchases": 18775,
+    "hire_spend": 5926,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 364,
+      "cash": 13883
+     },
+     "FERTILIZER": {
+      "units": 333,
+      "cash": 14071
+     },
+     "WOOL": {
+      "units": 251,
+      "cash": 52363
+     },
+     "MILK": {
+      "units": 152,
+      "cash": 6216
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 27323
+     },
+     "CARROT": {
+      "units": 100,
+      "cash": 6719
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 262,
+      "cash": 5002
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 10,
+      "cash": 5000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 79,
+      "cash": 1493
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 283,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6884,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 110141.0,
+    "opponent_cash": 93588.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1952,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 122892,
+    "purchases": 20835,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 421,
+      "cash": 17646
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15551
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5645
+     },
+     "MILK": {
+      "units": 215,
+      "cash": 20024
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 82,
+      "cash": 5134
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 41583
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 3042
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 285,
+      "cash": 6005
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 89,
+      "cash": 2850
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6885,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 97749.0,
+    "opponent_cash": 83379.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2039,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 109061,
+    "purchases": 20425,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 399,
+      "cash": 15596
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15433
+     },
+     "WOOL": {
+      "units": 90,
+      "cash": 5636
+     },
+     "MILK": {
+      "units": 236,
+      "cash": 26262
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 79,
+      "cash": 4308
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 21216
+     },
+     "CARROT": {
+      "units": 99,
+      "cash": 6343
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 285,
+      "cash": 5868
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 91,
+      "cash": 2677
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6886,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 84328.0,
+    "opponent_cash": 72418.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2035,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 123706,
+    "purchases": 20743,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 421,
+      "cash": 17532
+     },
+     "FERTILIZER": {
+      "units": 344,
+      "cash": 15553
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5644
+     },
+     "MILK": {
+      "units": 215,
+      "cash": 22561
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 82,
+      "cash": 4819
+     },
+     "STRAWBERRY": {
+      "units": 239,
+      "cash": 39636
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 3694
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 285,
+      "cash": 5940
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 89,
+      "cash": 2823
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6887,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 98655.0,
+    "opponent_cash": 84244.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2033,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 128193,
+    "purchases": 20688,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 421,
+      "cash": 17749
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15480
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5648
+     },
+     "MILK": {
+      "units": 215,
+      "cash": 16617
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 79,
+      "cash": 4997
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 50715
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 2720
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 285,
+      "cash": 5940
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 88,
+      "cash": 2768
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6888,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 103197.0,
+    "opponent_cash": 93751.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2035,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 159135,
+    "purchases": 26578,
+    "hire_spend": 11793,
+    "land_spend": 7000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 275,
+      "cash": 11096
+     },
+     "FERTILIZER": {
+      "units": 444,
+      "cash": 14974
+     },
+     "WOOL": {
+      "units": 381,
+      "cash": 93548
+     },
+     "MILK": {
+      "units": 168,
+      "cash": 18815
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 3847
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 2588
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 380,
+      "cash": 9803
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 17,
+      "cash": 8500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 37,
+      "cash": 995
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 312,
+    "land_purchases": 3,
+    "identity_residual": 0,
+    "seed": 6889,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 116764.0,
+    "opponent_cash": 89632.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2189,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 161506,
+    "purchases": 20539,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 385,
+      "cash": 15462
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15483
+     },
+     "WOOL": {
+      "units": 90,
+      "cash": 5636
+     },
+     "MILK": {
+      "units": 266,
+      "cash": 54265
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4419
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 49179
+     },
+     "CARROT": {
+      "units": 94,
+      "cash": 2795
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 285,
+      "cash": 5869
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 91,
+      "cash": 2790
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6890,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 136659.0,
+    "opponent_cash": 121637.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2047,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 248836,
+    "purchases": 167732,
+    "hire_spend": 4452,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 3678,
+      "cash": 166784
+     },
+     "FERTILIZER": {
+      "units": 334,
+      "cash": 15229
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5664
+     },
+     "MILK": {
+      "units": 148,
+      "cash": 4471
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 155,
+      "cash": 9724
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 28078
+     },
+     "CARROT": {
+      "units": 93,
+      "cash": 4619
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 3535,
+      "cash": 153512
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "GOOSE": {
+      "units": 5,
+      "cash": 1500
+     },
+     "FERTILIZER": {
+      "units": 84,
+      "cash": 2440
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 268,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6891,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 76652.0,
+    "opponent_cash": 64344.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 8543,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 106654,
+    "purchases": 20986,
+    "hire_spend": 4973,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 411,
+      "cash": 13371
+     },
+     "FERTILIZER": {
+      "units": 349,
+      "cash": 15768
+     },
+     "WOOL": {
+      "units": 123,
+      "cash": 25779
+     },
+     "MILK": {
+      "units": 147,
+      "cash": 4397
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 133,
+      "cash": 6414
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 11065
+     },
+     "CARROT": {
+      "units": 110,
+      "cash": 15593
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 296,
+      "cash": 6258
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 115,
+      "cash": 2948
+     },
+     "GOOSE": {
+      "units": 5,
+      "cash": 1500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 271,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6892,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 80695.0,
+    "opponent_cash": 68445.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2098,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 111030,
+    "purchases": 18796,
+    "hire_spend": 5926,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 370,
+      "cash": 14283
+     },
+     "FERTILIZER": {
+      "units": 333,
+      "cash": 14071
+     },
+     "WOOL": {
+      "units": 248,
+      "cash": 42089
+     },
+     "MILK": {
+      "units": 149,
+      "cash": 4459
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 15452
+     },
+     "CARROT": {
+      "units": 100,
+      "cash": 6409
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 262,
+      "cash": 5023
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 10,
+      "cash": 5000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 79,
+      "cash": 1493
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 283,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6893,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 86308.0,
+    "opponent_cash": 74290.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 1952,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 161216,
+    "purchases": 21204,
+    "hire_spend": 7845,
+    "land_spend": 7000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 353,
+      "cash": 14315
+     },
+     "FERTILIZER": {
+      "units": 338,
+      "cash": 15544
+     },
+     "WOOL": {
+      "units": 139,
+      "cash": 23618
+     },
+     "MILK": {
+      "units": 256,
+      "cash": 29880
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 82,
+      "cash": 3697
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 36817
+     },
+     "TOMATO": {
+      "units": 79,
+      "cash": 18630
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 4448
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 285,
+      "cash": 5868
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 100,
+      "cash": 2956
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "TOMATO": {
+      "units": 10,
+      "cash": 500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 286,
+    "land_purchases": 3,
+    "identity_residual": 0,
+    "seed": 6894,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 128167.0,
+    "opponent_cash": 107142.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2149,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 175267,
+    "purchases": 20460,
+    "hire_spend": 4164,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 349,
+      "cash": 10718
+     },
+     "FERTILIZER": {
+      "units": 343,
+      "cash": 15410
+     },
+     "WOOL": {
+      "units": 159,
+      "cash": 23177
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 55475
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 82,
+      "cash": 3788
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 48065
+     },
+     "CARROT": {
+      "units": 94,
+      "cash": 4367
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 285,
+      "cash": 5839
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 85,
+      "cash": 2641
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 266,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6895,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 150643.0,
+    "opponent_cash": 141565.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2058,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 143923,
+    "purchases": 20816,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 405,
+      "cash": 17203
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15553
+     },
+     "WOOL": {
+      "units": 157,
+      "cash": 23007
+     },
+     "MILK": {
+      "units": 183,
+      "cash": 11041
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 83,
+      "cash": 4541
+     },
+     "STRAWBERRY": {
+      "units": 248,
+      "cash": 53402
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 4909
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 285,
+      "cash": 5985
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 89,
+      "cash": 2851
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6896,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 118799.0,
+    "opponent_cash": 110752.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2048,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 183323,
+    "purchases": 59695,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 1293,
+      "cash": 54970
+     },
+     "FERTILIZER": {
+      "units": 334,
+      "cash": 15412
+     },
+     "WOOL": {
+      "units": 90,
+      "cash": 5644
+     },
+     "MILK": {
+      "units": 266,
+      "cash": 58734
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 83,
+      "cash": 4324
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 25735
+     },
+     "CARROT": {
+      "units": 92,
+      "cash": 4237
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 1185,
+      "cash": 45049
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 86,
+      "cash": 2766
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6897,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 119320.0,
+    "opponent_cash": 102119.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 3845,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 176305,
+    "purchases": 20791,
+    "hire_spend": 4164,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 347,
+      "cash": 14770
+     },
+     "FERTILIZER": {
+      "units": 343,
+      "cash": 16226
+     },
+     "WOOL": {
+      "units": 139,
+      "cash": 23618
+     },
+     "MILK": {
+      "units": 266,
+      "cash": 46967
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 82,
+      "cash": 3740
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 52523
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 4194
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 285,
+      "cash": 6042
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 82,
+      "cash": 2869
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 266,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6898,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 151350.0,
+    "opponent_cash": 132737.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2051,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 141168,
+    "purchases": 21553,
+    "hire_spend": 5172,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 438,
+      "cash": 17537
+     },
+     "FERTILIZER": {
+      "units": 341,
+      "cash": 15924
+     },
+     "WOOL": {
+      "units": 118,
+      "cash": 22996
+     },
+     "MILK": {
+      "units": 176,
+      "cash": 5216
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14425
+     },
+     "EGG": {
+      "units": 150,
+      "cash": 8728
+     },
+     "STRAWBERRY": {
+      "units": 252,
+      "cash": 52453
+     },
+     "CARROT": {
+      "units": 88,
+      "cash": 3889
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 293,
+      "cash": 6309
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 4,
+      "cash": 2000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 108,
+      "cash": 3664
+     },
+     "GOOSE": {
+      "units": 5,
+      "cash": 1500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 273,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6899,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 114443.0,
+    "opponent_cash": 114395.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2129,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 124117,
+    "purchases": 21805,
+    "hire_spend": 4918,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 471,
+      "cash": 20016
+     },
+     "FERTILIZER": {
+      "units": 346,
+      "cash": 16218
+     },
+     "WOOL": {
+      "units": 116,
+      "cash": 8599
+     },
+     "MILK": {
+      "units": 176,
+      "cash": 8545
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 114,
+      "cash": 6193
+     },
+     "STRAWBERRY": {
+      "units": 248,
+      "cash": 45088
+     },
+     "CARROT": {
+      "units": 96,
+      "cash": 5191
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 284,
+      "cash": 5963
+     },
+     "COW": {
+      "units": 7,
+      "cash": 2800
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 115,
+      "cash": 3962
+     },
+     "GOOSE": {
+      "units": 4,
+      "cash": 1200
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 273,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6900,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 97394.0,
+    "opponent_cash": 84815.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2131,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 131539,
+    "purchases": 20473,
+    "hire_spend": 4164,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 390,
+      "cash": 15033
+     },
+     "FERTILIZER": {
+      "units": 343,
+      "cash": 15412
+     },
+     "WOOL": {
+      "units": 147,
+      "cash": 11166
+     },
+     "MILK": {
+      "units": 208,
+      "cash": 16297
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 83,
+      "cash": 5116
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 50932
+     },
+     "CARROT": {
+      "units": 94,
+      "cash": 3316
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 285,
+      "cash": 5869
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 84,
+      "cash": 2624
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 266,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6901,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 106902.0,
+    "opponent_cash": 94969.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2048,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 125836,
+    "purchases": 20506,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 374,
+      "cash": 13005
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15435
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5645
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 48033
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 82,
+      "cash": 3611
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 18557
+     },
+     "CARROT": {
+      "units": 103,
+      "cash": 7283
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 285,
+      "cash": 5840
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 92,
+      "cash": 2686
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6902,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 101022.0,
+    "opponent_cash": 88793.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2039,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 140735,
+    "purchases": 21370,
+    "hire_spend": 7845,
+    "land_spend": 7000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 391,
+      "cash": 16912
+     },
+     "FERTILIZER": {
+      "units": 337,
+      "cash": 15563
+     },
+     "WOOL": {
+      "units": 104,
+      "cash": 9009
+     },
+     "MILK": {
+      "units": 237,
+      "cash": 21828
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 81,
+      "cash": 4270
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 22615
+     },
+     "TOMATO": {
+      "units": 80,
+      "cash": 30545
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 5726
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 285,
+      "cash": 6029
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 100,
+      "cash": 2961
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "TOMATO": {
+      "units": 10,
+      "cash": 500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 286,
+    "land_purchases": 3,
+    "identity_residual": 0,
+    "seed": 6903,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 107520.0,
+    "opponent_cash": 74231.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2132,
+    "identity_closes": true
+   }
+  ],
+  "v46": [
+   {
+    "market_revenue": 81145,
+    "purchases": 21566,
+    "hire_spend": 4596,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 477,
+      "cash": 18901
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15615
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5652
+     },
+     "MILK": {
+      "units": 188,
+      "cash": 4209
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4907
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 9996
+     },
+     "CARROT": {
+      "units": 103,
+      "cash": 7598
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 311,
+      "cash": 6701
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 102,
+      "cash": 2885
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 269,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6880,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 54983.0,
+    "opponent_cash": 46818.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2115,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 183192,
+    "purchases": 62679,
+    "hire_spend": 8078,
+    "land_spend": 7000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 1311,
+      "cash": 57450
+     },
+     "FERTILIZER": {
+      "units": 329,
+      "cash": 15375
+     },
+     "WOOL": {
+      "units": 90,
+      "cash": 5644
+     },
+     "MILK": {
+      "units": 266,
+      "cash": 37983
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 87,
+      "cash": 4460
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 28760
+     },
+     "TOMATO": {
+      "units": 80,
+      "cash": 14402
+     },
+     "CARROT": {
+      "units": 86,
+      "cash": 4851
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 1217,
+      "cash": 47444
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 92,
+      "cash": 2855
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "TOMATO": {
+      "units": 10,
+      "cash": 500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 287,
+    "land_purchases": 3,
+    "identity_residual": 0,
+    "seed": 6881,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 108435.0,
+    "opponent_cash": 90423.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 3984,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 186506,
+    "purchases": 80537,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 1816,
+      "cash": 78377
+     },
+     "FERTILIZER": {
+      "units": 344,
+      "cash": 15365
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5652
+     },
+     "MILK": {
+      "units": 151,
+      "cash": 6187
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 143,
+      "cash": 8440
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 53916
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 4302
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 1677,
+      "cash": 66250
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 85,
+      "cash": 2507
+     },
+     "GOOSE": {
+      "units": 5,
+      "cash": 1500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6882,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 101661.0,
+    "opponent_cash": 91611.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 4821,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 123151,
+    "purchases": 20969,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 413,
+      "cash": 13887
+     },
+     "FERTILIZER": {
+      "units": 341,
+      "cash": 15295
+     },
+     "WOOL": {
+      "units": 161,
+      "cash": 35408
+     },
+     "MILK": {
+      "units": 148,
+      "cash": 4533
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 143,
+      "cash": 7912
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 25237
+     },
+     "CARROT": {
+      "units": 99,
+      "cash": 6612
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 311,
+      "cash": 6676
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 89,
+      "cash": 2513
+     },
+     "GOOSE": {
+      "units": 5,
+      "cash": 1500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6883,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 97874.0,
+    "opponent_cash": 91067.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2119,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 135371,
+    "purchases": 19605,
+    "hire_spend": 5926,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 392,
+      "cash": 14728
+     },
+     "FERTILIZER": {
+      "units": 333,
+      "cash": 14077
+     },
+     "WOOL": {
+      "units": 251,
+      "cash": 52354
+     },
+     "MILK": {
+      "units": 151,
+      "cash": 6032
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 27194
+     },
+     "CARROT": {
+      "units": 100,
+      "cash": 6719
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 289,
+      "cash": 5821
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 10,
+      "cash": 5000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 79,
+      "cash": 1504
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 283,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6884,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 109840.0,
+    "opponent_cash": 93593.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2006,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 123410,
+    "purchases": 21662,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 448,
+      "cash": 18458
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15560
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5648
+     },
+     "MILK": {
+      "units": 215,
+      "cash": 19957
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 82,
+      "cash": 5117
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 41362
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 3041
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 312,
+      "cash": 6823
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 89,
+      "cash": 2859
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6885,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 97440.0,
+    "opponent_cash": 83374.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2093,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 109641,
+    "purchases": 21255,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 426,
+      "cash": 16415
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15430
+     },
+     "WOOL": {
+      "units": 90,
+      "cash": 5640
+     },
+     "MILK": {
+      "units": 236,
+      "cash": 26256
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 79,
+      "cash": 4292
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 21001
+     },
+     "CARROT": {
+      "units": 99,
+      "cash": 6340
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 312,
+      "cash": 6690
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 91,
+      "cash": 2685
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6886,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 84078.0,
+    "opponent_cash": 72381.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2089,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 124355,
+    "purchases": 21570,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 448,
+      "cash": 18340
+     },
+     "FERTILIZER": {
+      "units": 344,
+      "cash": 15569
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5648
+     },
+     "MILK": {
+      "units": 215,
+      "cash": 22481
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 82,
+      "cash": 4814
+     },
+     "STRAWBERRY": {
+      "units": 239,
+      "cash": 39542
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 3694
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 312,
+      "cash": 6759
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 89,
+      "cash": 2831
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6887,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 98477.0,
+    "opponent_cash": 84247.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2087,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 128843,
+    "purchases": 21514,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 448,
+      "cash": 18557
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15479
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5652
+     },
+     "MILK": {
+      "units": 215,
+      "cash": 16558
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 79,
+      "cash": 4971
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 50639
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 2720
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 312,
+      "cash": 6759
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 88,
+      "cash": 2775
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6888,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 103021.0,
+    "opponent_cash": 93789.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2089,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 159758,
+    "purchases": 27404,
+    "hire_spend": 11793,
+    "land_spend": 7000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 302,
+      "cash": 11916
+     },
+     "FERTILIZER": {
+      "units": 444,
+      "cash": 14970
+     },
+     "WOOL": {
+      "units": 381,
+      "cash": 93538
+     },
+     "MILK": {
+      "units": 168,
+      "cash": 18651
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 3828
+     },
+     "CARROT": {
+      "units": 84,
+      "cash": 2588
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 407,
+      "cash": 10625
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 17,
+      "cash": 8500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 37,
+      "cash": 999
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 312,
+    "land_purchases": 3,
+    "identity_residual": 0,
+    "seed": 6889,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 116561.0,
+    "opponent_cash": 89633.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2243,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 162047,
+    "purchases": 21368,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 412,
+      "cash": 16278
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15482
+     },
+     "WOOL": {
+      "units": 90,
+      "cash": 5636
+     },
+     "MILK": {
+      "units": 266,
+      "cash": 54021
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 4394
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 49174
+     },
+     "CARROT": {
+      "units": 94,
+      "cash": 2795
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 312,
+      "cash": 6691
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 91,
+      "cash": 2797
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6890,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 136371.0,
+    "opponent_cash": 121466.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2101,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 249806,
+    "purchases": 168549,
+    "hire_spend": 4452,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 3705,
+      "cash": 167596
+     },
+     "FERTILIZER": {
+      "units": 334,
+      "cash": 15235
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5668
+     },
+     "MILK": {
+      "units": 148,
+      "cash": 4468
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 155,
+      "cash": 9723
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 28233
+     },
+     "CARROT": {
+      "units": 93,
+      "cash": 4616
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 3562,
+      "cash": 154330
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 84,
+      "cash": 2439
+     },
+     "GOOSE": {
+      "units": 5,
+      "cash": 1500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 268,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6891,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 76805.0,
+    "opponent_cash": 64531.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 8597,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 107383,
+    "purchases": 21814,
+    "hire_spend": 4973,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 438,
+      "cash": 14183
+     },
+     "FERTILIZER": {
+      "units": 349,
+      "cash": 15773
+     },
+     "WOOL": {
+      "units": 123,
+      "cash": 25783
+     },
+     "MILK": {
+      "units": 147,
+      "cash": 4394
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 133,
+      "cash": 6414
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 11029
+     },
+     "CARROT": {
+      "units": 110,
+      "cash": 15540
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 323,
+      "cash": 7078
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 115,
+      "cash": 2956
+     },
+     "GOOSE": {
+      "units": 5,
+      "cash": 1500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 271,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6892,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 80596.0,
+    "opponent_cash": 68452.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2152,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 111703,
+    "purchases": 19626,
+    "hire_spend": 5926,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 397,
+      "cash": 15094
+     },
+     "FERTILIZER": {
+      "units": 333,
+      "cash": 14077
+     },
+     "WOOL": {
+      "units": 248,
+      "cash": 42009
+     },
+     "MILK": {
+      "units": 149,
+      "cash": 4421
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "cash": 15431
+     },
+     "CARROT": {
+      "units": 100,
+      "cash": 6404
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 289,
+      "cash": 5842
+     },
+     "COW": {
+      "units": 6,
+      "cash": 2400
+     },
+     "SHEEP": {
+      "units": 10,
+      "cash": 5000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 79,
+      "cash": 1504
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 283,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6893,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 86151.0,
+    "opponent_cash": 74258.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2006,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 161713,
+    "purchases": 22033,
+    "hire_spend": 7845,
+    "land_spend": 7000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 381,
+      "cash": 15170
+     },
+     "FERTILIZER": {
+      "units": 338,
+      "cash": 15545
+     },
+     "WOOL": {
+      "units": 139,
+      "cash": 23557
+     },
+     "MILK": {
+      "units": 255,
+      "cash": 29561
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 81,
+      "cash": 3643
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 36892
+     },
+     "TOMATO": {
+      "units": 79,
+      "cash": 18630
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 4448
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 312,
+      "cash": 6690
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 100,
+      "cash": 2963
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "TOMATO": {
+      "units": 10,
+      "cash": 500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 286,
+    "land_purchases": 3,
+    "identity_residual": 0,
+    "seed": 6894,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 127835.0,
+    "opponent_cash": 106953.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2202,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 175720,
+    "purchases": 21284,
+    "hire_spend": 4164,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 377,
+      "cash": 11566
+     },
+     "FERTILIZER": {
+      "units": 343,
+      "cash": 15397
+     },
+     "WOOL": {
+      "units": 158,
+      "cash": 23002
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 55407
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 81,
+      "cash": 3737
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 47977
+     },
+     "CARROT": {
+      "units": 94,
+      "cash": 4367
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 312,
+      "cash": 6663
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 85,
+      "cash": 2641
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 266,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6895,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 150272.0,
+    "opponent_cash": 140997.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2111,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 144257,
+    "purchases": 21636,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 433,
+      "cash": 18054
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15559
+     },
+     "WOOL": {
+      "units": 156,
+      "cash": 22767
+     },
+     "MILK": {
+      "units": 183,
+      "cash": 10895
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 82,
+      "cash": 4467
+     },
+     "STRAWBERRY": {
+      "units": 248,
+      "cash": 53340
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 4908
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 312,
+      "cash": 6803
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 89,
+      "cash": 2853
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6896,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 118313.0,
+    "opponent_cash": 110572.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2101,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 184231,
+    "purchases": 60813,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 1325,
+      "cash": 56083
+     },
+     "FERTILIZER": {
+      "units": 334,
+      "cash": 15419
+     },
+     "WOOL": {
+      "units": 90,
+      "cash": 5644
+     },
+     "MILK": {
+      "units": 266,
+      "cash": 58586
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 83,
+      "cash": 4315
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 25680
+     },
+     "CARROT": {
+      "units": 92,
+      "cash": 4237
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 1217,
+      "cash": 46164
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 86,
+      "cash": 2769
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6897,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 119110.0,
+    "opponent_cash": 102315.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 3909,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 181049,
+    "purchases": 21583,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 412,
+      "cash": 17075
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15780
+     },
+     "WOOL": {
+      "units": 90,
+      "cash": 5640
+     },
+     "MILK": {
+      "units": 266,
+      "cash": 59383
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14468
+     },
+     "EGG": {
+      "units": 78,
+      "cash": 3495
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 60882
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 4326
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 312,
+      "cash": 6860
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 88,
+      "cash": 2843
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6898,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 155158.0,
+    "opponent_cash": 136125.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2095,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 141944,
+    "purchases": 22368,
+    "hire_spend": 5172,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 465,
+      "cash": 18349
+     },
+     "FERTILIZER": {
+      "units": 341,
+      "cash": 15880
+     },
+     "WOOL": {
+      "units": 118,
+      "cash": 23009
+     },
+     "MILK": {
+      "units": 176,
+      "cash": 5211
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14425
+     },
+     "EGG": {
+      "units": 150,
+      "cash": 8728
+     },
+     "STRAWBERRY": {
+      "units": 252,
+      "cash": 52453
+     },
+     "CARROT": {
+      "units": 88,
+      "cash": 3889
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 320,
+      "cash": 7127
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 4,
+      "cash": 2000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 108,
+      "cash": 3661
+     },
+     "GOOSE": {
+      "units": 5,
+      "cash": 1500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 273,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6899,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 114404.0,
+    "opponent_cash": 114423.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2183,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 124862,
+    "purchases": 22631,
+    "hire_spend": 4918,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 498,
+      "cash": 20828
+     },
+     "FERTILIZER": {
+      "units": 346,
+      "cash": 16233
+     },
+     "WOOL": {
+      "units": 116,
+      "cash": 8631
+     },
+     "MILK": {
+      "units": 176,
+      "cash": 8545
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 114,
+      "cash": 6193
+     },
+     "STRAWBERRY": {
+      "units": 248,
+      "cash": 44976
+     },
+     "CARROT": {
+      "units": 96,
+      "cash": 5189
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 311,
+      "cash": 6781
+     },
+     "COW": {
+      "units": 7,
+      "cash": 2800
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 115,
+      "cash": 3970
+     },
+     "GOOSE": {
+      "units": 4,
+      "cash": 1200
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 273,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6900,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 97313.0,
+    "opponent_cash": 84781.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2185,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 131818,
+    "purchases": 21315,
+    "hire_spend": 4164,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 418,
+      "cash": 15886
+     },
+     "FERTILIZER": {
+      "units": 344,
+      "cash": 15412
+     },
+     "WOOL": {
+      "units": 146,
+      "cash": 10950
+     },
+     "MILK": {
+      "units": 208,
+      "cash": 16273
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 83,
+      "cash": 5086
+     },
+     "STRAWBERRY": {
+      "units": 248,
+      "cash": 50628
+     },
+     "CARROT": {
+      "units": 94,
+      "cash": 3316
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 312,
+      "cash": 6691
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 85,
+      "cash": 2644
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 266,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6901,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 106339.0,
+    "opponent_cash": 94816.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2103,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 126286,
+    "purchases": 21334,
+    "hire_spend": 4308,
+    "land_spend": 3000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 401,
+      "cash": 13817
+     },
+     "FERTILIZER": {
+      "units": 342,
+      "cash": 15432
+     },
+     "WOOL": {
+      "units": 102,
+      "cash": 5648
+     },
+     "MILK": {
+      "units": 245,
+      "cash": 47888
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 82,
+      "cash": 3613
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "cash": 18343
+     },
+     "CARROT": {
+      "units": 103,
+      "cash": 7278
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 312,
+      "cash": 6660
+     },
+     "COW": {
+      "units": 8,
+      "cash": 3200
+     },
+     "SHEEP": {
+      "units": 6,
+      "cash": 3000
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 92,
+      "cash": 2694
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "identity_residual": 0,
+    "seed": 6902,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 100644.0,
+    "opponent_cash": 88758.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2093,
+    "identity_closes": true
+   },
+   {
+    "market_revenue": 141298,
+    "purchases": 22195,
+    "hire_spend": 7845,
+    "land_spend": 7000,
+    "revenue_by_product": {
+     "WHEAT": {
+      "units": 418,
+      "cash": 17722
+     },
+     "FERTILIZER": {
+      "units": 337,
+      "cash": 15564
+     },
+     "WOOL": {
+      "units": 104,
+      "cash": 8929
+     },
+     "MILK": {
+      "units": 237,
+      "cash": 21815
+     },
+     "MELON": {
+      "units": 72,
+      "cash": 14267
+     },
+     "EGG": {
+      "units": 81,
+      "cash": 4265
+     },
+     "STRAWBERRY": {
+      "units": 251,
+      "cash": 22466
+     },
+     "TOMATO": {
+      "units": 80,
+      "cash": 30545
+     },
+     "CARROT": {
+      "units": 91,
+      "cash": 5725
+     }
+    },
+    "purchase_by_item": {
+     "WHEAT": {
+      "units": 312,
+      "cash": 6847
+     },
+     "COW": {
+      "units": 9,
+      "cash": 3600
+     },
+     "SHEEP": {
+      "units": 5,
+      "cash": 2500
+     },
+     "MELON": {
+      "units": 12,
+      "cash": 960
+     },
+     "STRAWBERRY": {
+      "units": 33,
+      "cash": 3300
+     },
+     "FERTILIZER": {
+      "units": 100,
+      "cash": 2968
+     },
+     "GOOSE": {
+      "units": 3,
+      "cash": 900
+     },
+     "TOMATO": {
+      "units": 10,
+      "cash": 500
+     },
+     "CARROT": {
+      "units": 31,
+      "cash": 620
+     }
+    },
+    "hires": 286,
+    "land_purchases": 3,
+    "identity_residual": 0,
+    "seed": 6903,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 107258.0,
+    "opponent_cash": 74208.0,
+    "opening_money": 3000,
+    "hire_multiplier": 1,
+    "fills_recorded": 2186,
+    "identity_closes": true
+   }
+  ]
+ }
+}

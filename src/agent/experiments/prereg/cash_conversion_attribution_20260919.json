@@ -4,38 +4,38 @@
   "branch": "exp/win/cash-conversion-attribution",
   "preregistered_at_utc": "2026-09-19T00:52:00Z",
   "class": "PRODUCTION_CANDIDATE",
-  "status": "PLAN_READY",
+  "status": "DECIDED_STOP_AT_STAGE_D_THE_GAP_IS_THROUGHPUT_SCALE_AND_NOT_INSIDE_ANY_FROZEN_CANDIDATE_FAMILY",
   "submission_capable": true,
   "distance_to_upload": "Stage D exact cash attribution on unread design-time seeds, then one candidate implementation inside the chosen family, Stage 0 executable gate, Stage P train and validation non-inferiority with a cash floor, Stage S holdout improvement, 132-cluster direct head to head against the promotion control and the isolated V46 capture, release verification, fresh quota and latest-two and recoverability checks",
-  "problem_ids": ["LEDGER-FEAS", "ECON-01", "MARKET-01", "EVAL-01", "MECH-01", "POLICY-01"],
-
+  "problem_ids": [
+    "LEDGER-FEAS",
+    "ECON-01",
+    "MARKET-01",
+    "EVAL-01",
+    "MECH-01",
+    "POLICY-01"
+  ],
   "portfolio_synthesis_that_selected_this": {
     "why_not_another_guessed_mechanism": "Six axes have now been closed by measurement rather than argument, and the striking part is their size. Sell-schedule retiming in both directions averaged -0.345 percent and -0.096 percent. An exact engine ceiling said 432-576 window holds 12.13 percent of cash as a generous bound, and the 112 engine-executed reschedules that tried to take it produced zero improvements and a worst case of -34 percent. Overflow quote reordering fired on zero of 24 games. Terminal joint reassignment died on runtime, not value. Execution no-op repair was falsified because our tape is the cleanest of the three chassis. And the best buy-side candidate so far, the bounded R95 carry, moved the paired game margin by 13 cash units on a margin of about 25,600 with terminal cash near 100,000, i.e. about 0.013 percent.",
     "the_measurement_that_must_come_first": "CARD-FIXED-PANEL-CALIBRATION-20260919 measured the intrinsic gap at 5.57 percent of cash with a standard error of 1.30 on 48 seed clusters, which is roughly 5,400 cash units per game. Every mechanism we have probed so far is worth tens of units. The gap is therefore not in any channel we have guessed; it is in a channel nobody has decomposed, and a fourth guess costs gate seeds and days that a single exhaustive accounting does not.",
     "why_this_is_a_production_card_and_not_a_seventh_diagnostic": "Cash in this engine moves at exactly six code sites, so an episode can be decomposed completely and exactly. This card preregisters a four-way choice of candidate family and commits to building exactly one candidate if and only if the attribution names a channel worth at least 1.0 percent of cash. The attribution is that card's design-time gate, not a separate card.",
     "time_and_budget_context": "About ten days remain at preregistration. The attribution costs about two minutes of play. A properly powered promotion head to head costs about ten minutes per control. Neither competes with the remaining budget; guessing again does."
   },
-
   "observation": [
     "final cash equals its opening value plus every accepted SELL price minus every accepted BUY_PRODUCT, BUY_SEED and BUY_ANIMAL price, minus each hire cost and each land price, and the pinned engine changes money nowhere else, so the decomposition is exhaustive rather than a sample of mechanisms",
     "the fill instrument tools/realised_market_fills.py already records every accepted unit with its step, seat, op, item and engine price by wrapping the engine's own commit call, and it was validated on the ceiling card after shed-differencing was shown to be wrong",
     "that instrument does not yet capture hire and land spend, because _do_hire and _do_buy_land are applied outside the commit function, so both must be recorded before any category share can be quoted",
     "our shipped package and the repaired Pipe7 parent differ by 5.57 percent of cash when each plays the same examiner on the same seeds, so the four categories can be compared cluster by cluster with a paired difference"
   ],
-
   "assumption": "the intrinsic cash gap is concentrated in one of four exhaustive categories, namely market revenue, input and animal purchases, labour hiring, and land purchases, and the category that holds it is a channel a bounded rule on the parent tape can move by at least 1.0 percent of cash.",
-
   "falsifiable_prediction": "Stage D, on 24 unread design-time seed clusters: the per-episode accounting identity closes with exactly zero residual for every episode, and one of the four categories accounts for at least half of the mean paired gap and at least 1.0 percent of production cash. If instead no single category reaches half, or the largest category is worth less than 1.0 percent, or the residual is not zero, the card stops at Stage D and reports that no bounded candidate is fundable on this evidence. After a candidate is built, it must beat its own frozen parent by at least 1.0 percent of parent cash on 16 clusters and by at least 1.5 percent on 132 clusters head to head, or it is rejected.",
-
   "unique_change": "exactly one behavioural family is implemented, chosen by the Stage D attribution and never by a later look at outcomes, and inside that family the change is confined to the parent's own market and hire orders at chosen steps, with every other parent behaviour byte-identical and the parent's own order always the fallback. If Stage D names market revenue the change is confined to order composition and quantity per step for named products; if it names purchases, to the step at which a named input is bought at fixed total units; if it names labour, to hire timing at a fixed crew ceiling; if it names land, to the step of a land purchase at a fixed count. A category that turns out to be one already closed by measurement does not get re-opened: the card stops and says so.",
-
   "algorithm": {
     "attribution_method": "run each chassis alone against the same examiner on the same seeds with the engine commit call wrapped, then sum per chassis and per episode: market revenue by product, purchase spend by item and count, hire spend by count, land spend; the gap between two chassis on a seed cluster is the paired difference of those sums, and the four gaps must add to the cash difference exactly",
     "exactness_requirement": "the identity residual is required to be zero, not small. A nonzero residual means an unwrapped money site exists and every share in the table is then untrustworthy, so the run is discarded and the instrument is fixed first",
     "price_and_quantity_split": "for each category also report the same-quantity-at-the-other-chassis-mean-price figure, which separates paying a different price for the same units from buying a different number of units. This is an accounting split, not an achievable counterfactual, and is never used as a prize estimate",
     "protected_quantities": "harvested units, watered steps, planted tiles, herd size, animals lost to under-feeding, shed peak and terminal leak are recorded per episode so that any later candidate is checked against them rather than assumed harmless"
   },
-
   "controls_and_examiners": {
     "frozen_parent_and_promotion_control": {
       "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
@@ -45,11 +45,23 @@
       "role": "frozen parent, mechanism control, operator-designated hard promotion gate"
     },
     "reference_chassis": {
-      "production_continuation": {"path": "main.py", "source_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138", "role": "the package currently in slot. It is the chassis whose deficit is being attributed, never a parent"},
-      "isolated_v46_capture": {"path": "D:/project/kaggriculture/.research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py", "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6", "role": "strongest recoverable in-slot lineage and a second mandatory promotion control"}
+      "production_continuation": {
+        "path": "main.py",
+        "source_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+        "role": "the package currently in slot. It is the chassis whose deficit is being attributed, never a parent"
+      },
+      "isolated_v46_capture": {
+        "path": "D:/project/kaggriculture/.research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py",
+        "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+        "role": "strongest recoverable in-slot lineage and a second mandatory promotion control"
+      }
     },
     "examiner": {
-      "tschinkel_router": {"path": "tests/fixtures/submissions/tschinkel/main.py", "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e", "limit": "all three chassis beat it on 48 of 48 clusters, so it is a floor and a shared yardstick only and can never serve as a promotion control"}
+      "tschinkel_router": {
+        "path": "tests/fixtures/submissions/tschinkel/main.py",
+        "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
+        "limit": "all three chassis beat it on 48 of 48 clusters, so it is a floor and a shared yardstick only and can never serve as a promotion control"
+      }
     },
     "panel_rules_inherited_from_the_calibration": [
       "unit of analysis is the seed cluster. Both seats may be run for crash coverage but never counted twice in a mean, a standard error or a Wilson interval",
@@ -63,20 +75,44 @@
       "PYTHONHASHSEED is pinned before any child starts and isolated agents are reloaded on reset"
     ]
   },
-
   "data": {
     "seeds_read_elsewhere": "6340-6355, 6356-6359, 6372-6375 and 6380-6419 from the ceiling and probe work; 6500-6547 from the rejected front-loaded card; 6560-6575 from the tape order census; 6640-6643 from the chassis gap card; 6736-6811 from the panel calibration. None of them may be reused here.",
-    "stage_d_design_time": {"lo": 6880, "hi": 6911, "sealed_unread": true, "planned_use": "6880-6903, 24 clusters"},
-    "candidate_gates": {
-      "stage_0_executable": {"lo": 6816, "hi": 6831, "sealed_unread": true},
-      "stage_p_train": {"lo": 6832, "hi": 6847, "sealed_unread": true},
-      "stage_p_validation": {"lo": 6848, "hi": 6863, "sealed_unread": true},
-      "stage_s_holdout": {"lo": 6864, "hi": 6879, "sealed_unread": true}
+    "stage_d_design_time": {
+      "lo": 6880,
+      "hi": 6911,
+      "sealed_unread": true,
+      "planned_use": "6880-6903, 24 clusters"
     },
-    "promotion_h2h": {"lo": 6912, "hi": 7043, "sealed_unread": true, "note": "132 clusters, the count the calibration says a 2 percent effect needs"},
+    "candidate_gates": {
+      "stage_0_executable": {
+        "lo": 6816,
+        "hi": 6831,
+        "sealed_unread": true
+      },
+      "stage_p_train": {
+        "lo": 6832,
+        "hi": 6847,
+        "sealed_unread": true
+      },
+      "stage_p_validation": {
+        "lo": 6848,
+        "hi": 6863,
+        "sealed_unread": true
+      },
+      "stage_s_holdout": {
+        "lo": 6864,
+        "hi": 6879,
+        "sealed_unread": true
+      }
+    },
+    "promotion_h2h": {
+      "lo": 6912,
+      "hi": 7043,
+      "sealed_unread": true,
+      "note": "132 clusters, the count the calibration says a 2 percent effect needs"
+    },
     "split_rules": "Stage D may inspect cash, quantities, prices and identity residuals only, because the categories it measures are themselves outcomes of the parent, not of a candidate. It reads no candidate result, and no candidate exists while it runs. The candidate's constants are frozen in its own prereg amendment before its Stage 0 seed is read. A seed read at an earlier stage never reappears at a later one."
   },
-
   "metrics": [
     "per chassis and per category: cash, count and mean realised price, plus the paired per-cluster gap by category",
     "identity residual per episode, required to be zero",
@@ -85,7 +121,6 @@
     "protected checks that must not degrade: animals lost to under-feeding, terminal leak, shed peak, harvested units, planted tiles, watered steps, market slots consumed, parent orders dropped or left unsatisfied",
     "zero crash, zero illegal action, zero timeout, zero non-DONE result"
   ],
-
   "gates": {
     "stage_d_attribution": "zero non-DONE and zero failed episodes, identity residual exactly zero on every episode, and one named category holding at least half of the mean paired gap and at least 1.0 percent of production cash. Otherwise the card stops at Stage D with the table published, which is a real result: it would mean no bounded rule on this chassis can close the deficit and the remaining days belong to a different question.",
     "stage_0_executable": "16 clusters against the parent on both the field-score and head to head panels: all DONE, zero terminal leak, no increase in animals lost, at least one trigger per cell, mean paired own-cash gain at least 1.0 percent of parent cash, and a verified no-op path that reproduces the parent exactly when the rule is disabled.",
@@ -95,7 +130,6 @@
     "promotion_h2h": "132 clusters, seat zero, direct head to head against the frozen parent and separately against the isolated V46 capture. Requires a Wilson lower bound above 0.5 against each and a mean paired own-cash gain of at least 1.5 percent against each, because beating the parent by less than that does not overtake the in-slot pair that the parent already ties.",
     "release": "the repository release contract, the fail-closed submission guard on the canonical hash and a fixed-probe behaviour fingerprint under one identical protocol, plus fresh quota, latest-two and recoverability checks immediately before any upload. The registry's current_incumbent_artifact_id is null today and the restore channel is frozen by operator decision, so an upload is only reachable if the release premises hold at that moment; otherwise the research stands and no upload happens."
   },
-
   "budgets": {
     "stage_d": "24 clusters times 3 chassis, 72 games, about 2 minutes at 4 workers, plus parsing",
     "stage_0": "16 clusters times 2 packages on two panels, 64 games",
@@ -107,7 +141,6 @@
     "memory": "at most 4 GiB",
     "online": "no network, no file writes, no fitting, no credentials, no replay access, no reward-shaped adaptation"
   },
-
   "stop_conditions": [
     "Stage D finds no category at half the gap or below the 1.0 percent floor",
     "the accounting identity does not close exactly, which invalidates the instrument rather than the hypothesis",
@@ -115,18 +148,187 @@
     "any gate failure, any source hash mismatch, any non-DONE result, any increase in animals lost or terminal leak",
     "any dependence on hidden or future information in the candidate"
   ],
-
   "deliverables": [
     "the hire and land recording added to the existing fill instrument, with a self-test that proves the identity closes on synthetic and real episodes",
     "Stage D attribution artefact with the per-category table, per-cluster gaps and residuals, and a decision recorded on this card",
     "if and only if Stage D passes, one candidate wrapper over the frozen parent with an explicit parent fallback and a verified no-op path, plus its Stage 0, P and S artefacts",
     "a reusable statement of where cash actually comes from on this chassis, written with base, panel type, sample size and effect size"
   ],
-
   "known_limitations": [
     "the attribution is measured on the field-score panel, so it decomposes the 5.57 percent intrinsic component only. The other half of the head to head deficit comes from sharing one market with a sibling tape and is not attributable this way",
     "the same-quantity-at-the-other-price figures are accounting splits, not achievable counterfactuals. The ceiling card already showed that a generous bound overstates reachable value by an order of magnitude, so no prize claim is made from them",
     "categories are measured against a weak fixed examiner. Against a stronger opponent that competes for the same market the price paths differ, so a category's share is a statement about this panel and must be re-checked if a candidate's behaviour depends on the opponent",
     "the direction of this card was chosen after measuring the size of the gap, which is an environment fact about our own two packages, and after an audit of which mechanisms were already closed. No candidate outcome was seen first"
-  ]
+  ],
+  "decided_at_utc": "2026-09-19T01:17:25Z",
+  "stage_D_result": {
+    "measurement": {
+      "clusters": 24,
+      "episodes": 72,
+      "identity_closed_on_every_episode": true,
+      "episodes_that_do_not_close": 0,
+      "non_done": 0,
+      "wall_seconds": 636.6,
+      "seeds": [
+        6880,
+        6881,
+        6882,
+        6883,
+        6884,
+        6885,
+        6886,
+        6887,
+        6888,
+        6889,
+        6890,
+        6891,
+        6892,
+        6893,
+        6894,
+        6895,
+        6896,
+        6897,
+        6898,
+        6899,
+        6900,
+        6901,
+        6902,
+        6903
+      ],
+      "panel": "field score, each chassis separately against the tschinkel router, seat zero"
+    },
+    "mean_cash_per_game": {
+      "production": 102504.2,
+      "pipe7": 106269.9,
+      "v46": 106205.8
+    },
+    "gap_on_this_block_pct_of_production_cash": {
+      "pipe7": 3.674,
+      "v46": 3.611
+    },
+    "relation_to_the_panel_calibration": "the same quantity measured on 48 clusters of the 6736 block came to 5.57 percent with a standard error of 1.30. This fresh 24-cluster block gives 3.67 and 3.61, inside that interval, so the two blocks agree and the intrinsic deficit is somewhere near four to five and a half percent",
+    "exhaustive_decomposition_of_the_gap": {
+      "market_revenue": 18028.2,
+      "purchases": -12098.0,
+      "hire_spend": -1497.8,
+      "land_spend": -666.7,
+      "total": 3765.8,
+      "cash_difference": 3765.8,
+      "unaccounted": 0.0
+    },
+    "shares_of_the_net_gap": {
+      "market_revenue": 4.787,
+      "purchases": -3.213,
+      "hire_spend": -0.398,
+      "land_spend": -0.177
+    },
+    "gate_read_honestly": "Market revenue is +18,028 and purchases -12,098 against a net gap of +3,766, so the categories are 4.8 and -3.2 times the net and nearly cancel. The preregistered gate asked for one category holding at least half the gap: read literally, revenue passes at 479 percent; read as intended, no single flow owns the gap. A gate that can be satisfied either way is not a gate, so the card stops here and publishes the table instead of choosing the convenient reading.",
+    "what_the_flows_actually_are": {
+      "revenue_split_into_quantity_and_price": {
+        "quantity_term": 15362.0,
+        "price_term": 2666.2
+      },
+      "purchases_split_into_quantity_and_price": {
+        "quantity_term": 7244.5,
+        "price_term": 4853.5
+      },
+      "wheat": {
+        "revenue_cash_gap": 15512,
+        "units_sold_gap": 358,
+        "purchase_cash_gap": 11125,
+        "units_bought_gap": 242,
+        "mean_purchase_price_production": 21.9,
+        "mean_purchase_price_pipe7": 32.4,
+        "mean_sale_price_production": 40.0,
+        "mean_sale_price_pipe7": 41.8,
+        "reading": "the parent carries a far larger wheat book in both directions and pays more per unit for it, so this is a volume decision, not a cheaper farm"
+      },
+      "fertilizer": {
+        "purchase_cash_gap": 869,
+        "units_bought_gap": 44.8,
+        "mean_purchase_price_production": 40.1,
+        "mean_purchase_price_pipe7": 29.8,
+        "reading": "the parent buys twice our fertiliser units and pays 26 percent less per unit, worth about 0.5 percent of cash, below this card's fundable floor"
+      },
+      "products_we_never_sell": {
+        "TOMATO": 2649,
+        "CARROT": 634,
+        "EGG": 914
+      },
+      "product_where_we_are_ahead": {
+        "STRAWBERRY": -2599
+      }
+    },
+    "concentration": {
+      "clusters_where_pipe7_is_ahead_on_cash": 21,
+      "clusters_where_pipe7_sells_more": 22,
+      "clusters_where_pipe7_spends_less_on_purchases": 12,
+      "four_largest_revenue_churn_clusters": [
+        {
+          "seed": 6891,
+          "cash_gap": 7574.0,
+          "revenue_gap": 155139,
+          "purchase_gap": 146743,
+          "hire_gap": 822,
+          "land_gap": 0,
+          "units_sold_gap": 3295,
+          "units_bought_gap": 3255
+        },
+        {
+          "seed": 6882,
+          "cash_gap": 7997.0,
+          "revenue_gap": 67287,
+          "purchase_gap": 58612,
+          "hire_gap": 678,
+          "land_gap": 0,
+          "units_sold_gap": 1401,
+          "units_bought_gap": 1369
+        },
+        {
+          "seed": 6881,
+          "cash_gap": 4158.0,
+          "revenue_gap": 53245,
+          "purchase_gap": 40639,
+          "hire_gap": 4448,
+          "land_gap": 4000,
+          "units_sold_gap": 1004,
+          "units_bought_gap": 923
+        },
+        {
+          "seed": 6897,
+          "cash_gap": 3934.0,
+          "revenue_gap": 43384,
+          "purchase_gap": 38772,
+          "hire_gap": 678,
+          "land_gap": 0,
+          "units_sold_gap": 945,
+          "units_bought_gap": 907
+        }
+      ],
+      "our_largest_win": {
+        "seed": 6887,
+        "cash_gap": -25566.0,
+        "revenue_gap": -25058,
+        "purchase_gap": -170,
+        "hire_gap": 678,
+        "land_gap": 0,
+        "units_sold_gap": 34,
+        "units_bought_gap": 10
+      },
+      "reading": "four of 24 clusters carry revenue and purchase churn between 43,000 and 155,000 against each other. Those are the worlds where the parent builds a very large wheat book, and three of the four are also the worlds where it buys the fourth land quadrant for 4,000. Our tape never takes that position. Seed 6887 is the same variance the other way, with us ahead by 25,566."
+    },
+    "why_no_candidate_was_built": "the frozen candidate families in this card are the step at which named products are sold, the step at which a named input is bought at fixed total units, hire timing at a fixed crew ceiling, and the step of a land purchase at a fixed count. All four are schedule changes at fixed volume. The measurement says the opposite: 85 percent of the revenue difference is quantity and the offsetting purchase difference is also mostly quantity. A volume commitment is outside this card's unique change, so implementing it here would break the preregistration.",
+    "closed_by_this_card": [
+      "the gap is not cheaper operation: the parent spends more on hires and on land than we do",
+      "the gap is not realised price on the units both chassis sell: the price term is 2,666 of 18,028, and we sell the same strawberry units at a better price",
+      "the gap is not a product we forgot: the items we never sell are worth 4,197 gross and are small-volume positions inside the same wheat-centred book"
+    ],
+    "next_question": "the remaining advantage is one decision repeated across a few worlds: how large a wheat position to carry. That is a volume commitment and needs its own card. It should open by ablating the parent's own book, because before writing a rule that trades that position better there is no evidence the parent's size is not already near a local optimum, and an ablation is the only cheap way to learn which."
+  },
+  "result": {
+    "evidence": "src/agent/experiments/results/cash_conversion_attribution_20260919/attribution.json",
+    "decision": "src/agent/experiments/results/cash_conversion_attribution_20260919/decision.json"
+  },
+  "next_action": "No candidate and no upload. A volume commitment is a different unique change, so the wheat book question needs its own card, opened by ablating the parent's own book.",
+  "deliverables_note": "The planned deliverable was to extend the existing fill instrument with hire and land recording. In practice the six money sites are all reachable from one engine function, so the new tool records fills and hire and land spend in one pass and closes the identity itself; extending the older instrument would have needed the same code and left two partially-correct ledgers. The older instrument stays on its own branch unchanged and nothing was deleted from main."
 }
