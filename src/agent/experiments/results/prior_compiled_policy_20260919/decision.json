@@ -1,0 +1,41 @@
+{
+ "schema_version": 1,
+ "kind": "card_decision",
+ "card": "CARD-PRIOR-COMPILED-POLICY-20260919",
+ "class": "PRODUCTION_CANDIDATE",
+ "decided_at_utc": "2026-09-19T12:25:00+00:00",
+ "decision": "STOP_AND_SHIP_NOTHING",
+ "verdict_from_fit": "NOT_PREDICTIVE_FROM_VISIBLE_STATE_stop_and_report_missing_features",
+ "preregistered_bars": {"exact_action_accuracy": 0.35, "lift_over_coarse_baseline": 0.1,
+                        "measured_on": "validation and sealed holdout, never on the fitted band"},
+ "measured": {
+  "validation": {"rows": 171414, "accuracy": 0.3363, "baseline": 0.3046, "lift": 0.0317},
+  "holdout": {"rows": 132063, "episodes": 17, "accuracy": 0.3385, "baseline": 0.3013, "lift": 0.0372,
+              "accuracy_clustered_mean": 0.3387, "accuracy_clustered_standard_error": 0.0067,
+              "lift_clustered_mean": 0.0372, "lift_clustered_standard_error": 0.0039,
+              "per_episode_accuracy_range": [0.2875, 0.3873], "coverage_of_rows": 0.9971},
+  "holdout_by_action_family": {
+   "working_on_the_tile": {"share": 0.4598, "table": 0.5015, "baseline": 0.4868},
+   "waiting": {"share": 0.1201, "table": 0.4653, "baseline": 0.4508},
+   "walking_toward_something": {"share": 0.4201, "table": 0.1239, "baseline": 0.0554}}
+ },
+ "which_stop_condition_fired": "predictability below either bar: stop, report the missing feature families, ship nothing",
+ "correction_to_this_cards_own_premise": "The first version of tools/prior_extract_actions.py paired a record's own observation with that record's action. kaggle_environments/core.py:275-301 appends the interpreter's POST-action state, so a record's observation is the world after its action landed and the decision itself was made from the previous record. The unfixed pairing puts every PLANT row on a tile that already has a plant in it and every WATER row on soil already watered, which inflates accuracy into meaninglessness. After the fix, 99.88% of PLANT rows stand on bare or weedy ground, and a run-time guard in the extractor fails the run if that ever flips back.",
+ "data_split_rule_added_while_building": "A recording may serve exactly one band. Two admitted submissions can share an episode, and when their bands differ the recording goes to the rarer band so the sealed holdout really has not been fitted on. Two of ninety recordings were affected.",
+ "not_built_because_the_gate_closed": ["src/agent/experiments/prior_compiled_policy/candidate_entry.py",
+                                       "tools/prior_paired_eval.py",
+                                       "the closed-loop paired evaluation and every release check"],
+ "missing_feature_families_reported": [
+  "the destination a walk is heading to, which is not in the tile under the worker",
+  "the worker's own queued task list, which lives inside the recorded agent and never in the observation",
+  "bearing and distance to the shed and to the nearest pending need",
+  "the worker's own previous action, which is observable online but was not in the key",
+  "finer time bands and inventory composition instead of empty-or-loaded"],
+ "why_this_is_not_a_measurement_problem": "The lift bar is missed by 6.3 percentage points against a clustered standard error of 0.39, about sixteen standard errors. The accuracy bar is missed by 1.1 points against 0.67, so more recordings could close that one, but the lift cannot be closed with the same information: the missing family is intent, not sample size.",
+ "portfolio_decision": "No new card is registered automatically. The next step that points the other way is a self-generated assignment layer (which worker completes which pending task), which is a multi-day build rather than a knob and whose promotion control depends on the operator's still-open parent-package choice. Recorded as STOP_AND_REPORT awaiting that decision.",
+ "evidence_paths": ["src/agent/experiments/results/prior_compiled_policy_20260919/collection_manifest.json",
+                    "src/agent/experiments/results/prior_compiled_policy_20260919/worker_rows.jsonl.summary.json",
+                    "src/agent/experiments/results/prior_compiled_policy_20260919/fit_report.json",
+                    "src/agent/experiments/results/prior_compiled_policy_20260919/compiled_action_table.json"],
+ "narrative": "docs/RESEARCH.md section '先验查表卡', docs/MODELING.md section 8.5 bullets on record pairing, imitation ceiling and per-recording split hygiene"
+}

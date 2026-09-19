@@ -1,0 +1,155 @@
+{
+ "schema_version": 1,
+ "kind": "prior_fit_summary",
+ "card": "CARD-PRIOR-COMPILED-POLICY-20260919",
+ "captured_at": "2026-09-19T12:22:05.622416+00:00",
+ "source": "tools/prior_fit_table.py --rows src/agent/experiments/results/prior_compiled_policy_20260919/worker_rows.jsonl --out-dir src/agent/experiments/results/prior_compiled_policy_20260919",
+ "rows_sha256": "aaa3e36c468ba2e5e99504483361574fc5bc4356b74d4bb150502c3718f949fc",
+ "rows_per_split": {
+  "train": 334488,
+  "validation": 171414,
+  "holdout": 132063
+ },
+ "teams_per_split": {
+  "train": [
+   "Ebi",
+   "HowardLeeTW",
+   "Majkel1337",
+   "Orbital Terraformer",
+   "THUNDER THUNDER",
+   "feel the agi",
+   "lingxiaojun"
+  ],
+  "validation": [
+   "Xiangyu Liu",
+   "lumen",
+   "yjshyfy"
+  ],
+  "holdout": [
+   "Sida Zuo",
+   "Xiangyu Liu",
+   "lingxiaojun"
+  ]
+ },
+ "cells_per_level": [
+  815,
+  725,
+  661,
+  391,
+  93
+ ],
+ "decision": {
+  "verdict": "NOT_PREDICTIVE_FROM_VISIBLE_STATE_stop_and_report_missing_features",
+  "bars": {
+   "accuracy": 0.35,
+   "lift": 0.1,
+   "min_rows_in_cell": 40
+  },
+  "validation": {
+   "rows": 171414,
+   "episodes": 24,
+   "accuracy_clustered_by_recording": {
+    "episodes": 24,
+    "mean": 0.3359,
+    "standard_error": 0.005
+   },
+   "lift_clustered_by_recording": {
+    "episodes": 24,
+    "mean": 0.0312,
+    "standard_error": 0.0064
+   },
+   "accuracy_worst_episode": 0.3142,
+   "accuracy_median_episode": 0.3264,
+   "accuracy_best_episode": 0.3979,
+   "table_accuracy_on_fired_rows": 0.3377,
+   "table_coverage_of_rows": 0.996,
+   "table_accuracy_over_all_rows": 0.3363,
+   "baseline_accuracy_over_all_rows": 0.3046,
+   "lift_over_baseline": 0.0317,
+   "accuracy_on_did_something_rows": 0.5161,
+   "share_of_rows_that_did_something": 0.4792,
+   "by_action_group": {
+    "waiting": {
+     "rows": 15621,
+     "share_of_rows": 0.0911,
+     "table_accuracy": 0.464,
+     "baseline_accuracy": 0.3878
+    },
+    "walking_toward_something": {
+     "rows": 73657,
+     "share_of_rows": 0.4297,
+     "table_accuracy": 0.1088,
+     "baseline_accuracy": 0.0657
+    },
+    "working_on_the_tile": {
+     "rows": 82136,
+     "share_of_rows": 0.4792,
+     "table_accuracy": 0.5161,
+     "baseline_accuracy": 0.5031
+    }
+   },
+   "top_labels": {
+    "WATER": 26740,
+    "NORTH": 22662,
+    "WEST": 21543,
+    "PASS": 15621,
+    "EAST": 15595,
+    "SOUTH": 13857
+   }
+  },
+  "holdout": {
+   "rows": 132063,
+   "episodes": 17,
+   "accuracy_clustered_by_recording": {
+    "episodes": 17,
+    "mean": 0.3387,
+    "standard_error": 0.0067
+   },
+   "lift_clustered_by_recording": {
+    "episodes": 17,
+    "mean": 0.0372,
+    "standard_error": 0.0039
+   },
+   "accuracy_worst_episode": 0.2875,
+   "accuracy_median_episode": 0.3376,
+   "accuracy_best_episode": 0.3873,
+   "table_accuracy_on_fired_rows": 0.3395,
+   "table_coverage_of_rows": 0.9971,
+   "table_accuracy_over_all_rows": 0.3385,
+   "baseline_accuracy_over_all_rows": 0.3013,
+   "lift_over_baseline": 0.0372,
+   "accuracy_on_did_something_rows": 0.5015,
+   "share_of_rows_that_did_something": 0.4598,
+   "by_action_group": {
+    "waiting": {
+     "rows": 15859,
+     "share_of_rows": 0.1201,
+     "table_accuracy": 0.4653,
+     "baseline_accuracy": 0.4508
+    },
+    "walking_toward_something": {
+     "rows": 55475,
+     "share_of_rows": 0.4201,
+     "table_accuracy": 0.1239,
+     "baseline_accuracy": 0.0554
+    },
+    "working_on_the_tile": {
+     "rows": 60729,
+     "share_of_rows": 0.4598,
+     "table_accuracy": 0.5015,
+     "baseline_accuracy": 0.4868
+    }
+   },
+   "top_labels": {
+    "WATER": 17877,
+    "NORTH": 16854,
+    "WEST": 16417,
+    "PASS": 15859,
+    "EAST": 11818,
+    "SOUTH": 10386
+   }
+  }
+ },
+ "artifact": "src/agent/experiments/results/prior_compiled_policy_20260919\\compiled_action_table.json",
+ "wall_seconds": 3.4
+}

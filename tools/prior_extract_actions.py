@@ -6,6 +6,14 @@ player actually took. Nothing beyond what the acting agent was shown is allowed 
 no opponent private state, no later steps, no final cash - because that is what the compiled table has
 to reproduce online. Anything richer belongs to a label, not to a feature.
 
+Pairing rule, checked against the pinned engine rather than assumed: `kaggle_environments/core.py` builds
+`action_state` from the previous state, hands it to the interpreter, and appends the returned post-action
+state to `steps`. So record i holds the world as it looks after record i's action landed, and the
+observation the player was actually reasoning about is record i-1's. Reading features and label from the
+same record would hand the fit the consequence of the action as its own input, which is the one mistake
+that makes a behavioural prior look predictive. A recording-level guard at the bottom of this file fails
+the run if that pairing ever flips.
+
 Rows carry the submission id, split and file hash so a fit can be re-run from the manifest alone, and so
 a leaked or mis-split row is visible instead of silently improving a number.
 
@@ -139,12 +147,11 @@ def extract_replay(path, submission):
     rows = []
     steps = replay.get("steps") or []
     for index in range(1, len(steps)):
-        record = steps[index]
-        if seat_of_interest >= len(record):
+        seen, chosen = steps[index - 1], steps[index]
+        if seat_of_interest >= len(seen) or seat_of_interest >= len(chosen):
             continue
-        state = record[seat_of_interest]
-        observation = state.get("observation") or {}
-        action = state.get("action") or {}
+        observation = (seen[seat_of_interest] or {}).get("observation") or {}
+        action = (chosen[seat_of_interest] or {}).get("action") or {}
         farms = observation.get("farms") or []
         if len(farms) <= seat_of_interest:
             continue
@@ -207,18 +214,33 @@ def self_test():
                [name for _, name in DAY_BANDS], list(range(4)),
                ["farmer", "hand"], [], [], [], [], [], []], [])) or True)
 
+    shared = {"submissions": [
+        {"split": "train", "files": [{"episode_id": 1, "path": "one.json"},
+                                      {"episode_id": 2, "path": "two.json"}]},
+        {"split": "holdout", "files": [{"episode_id": 2, "path": "two.json"}]}]}
+    bands, conflicts = episode_band(shared)
+    record("a recording two bands claim belongs to the sealed one, never to the training one",
+           bands == {"1": "train", "2": "holdout"} and conflicts == 1)
+
     synthetic = {"info": {"EpisodeId": 1, "Agents": [{"Name": "Alpha"}, {"Name": "Beta"}]},
-                 "steps": [[{"observation": {"day": 0, "farms": []}, "action": {}},
-                             {"observation": {"day": 0, "farms": []}, "action": {}}]]}
-    for day, hour, taken in ((0, 0, ["NORTH"]), (6, 4, ["WATER"])):
-        synthetic["steps"].append([
-            {"observation": {"day": day, "hour": hour,
-                             "farms": [{"farmer": [1, 0], "hands": [], "unlocked_quadrants": ["NW"],
-                                        "tiles": [[None, _plant_tile(), None]]}],
-                             "private": {"shed": {"WHEAT": 2}, "inventories": [{"WHEAT": 1}]},
-                             "market": {"prices": {"WHEAT": 120}}},
-             "action": {"farmer": taken, "hands": [], "market": []}},
-            {"observation": {}, "action": {}}])
+                 "steps": []}
+
+    def record_view(step, taken):
+        """One replay record: the world AFTER this record's action landed, plus that action."""
+        return [{"observation": {"day": 6, "hour": 8, "step": step,
+                                 "farms": [{"farmer": [1, 0], "hands": [],
+                                            "unlocked_quadrants": ["NW"],
+                                            "tiles": [[None, _plant_tile(), None]]}],
+                                 "private": {"shed": {"WHEAT": 2},
+                                             "inventories": [{"WHEAT": 1}]},
+                                 "market": {"prices": {"WHEAT": 120}}},
+                 "action": taken},
+                {"observation": {}, "action": {}}]
+
+    bare_ground = record_view(0, None)
+    bare_ground[0]["observation"]["farms"][0]["tiles"][0][1] = None
+    synthetic["steps"] = [bare_ground, record_view(1, {"farmer": ["PLANT", "WHEAT"]}),
+                          record_view(2, {"farmer": ["WATER"]})]
     with tempfile.TemporaryDirectory() as folder:
         written = os.path.join(folder, "episode.json")
         with open(written, "w", encoding="utf-8") as handle:
@@ -226,9 +248,11 @@ def self_test():
         rows = extract_replay(written, {"submission_id": 5, "split": "train",
                                         "team_name": "Alpha", "sha256": "x"})
         record("one row per worker per turn, labelled with the action that worker took",
-               len(rows) == 2 and rows[-1]["label_op"] == "WATER" and rows[0]["label_op"] == "NORTH"
-               and rows[-1]["under"] == "plant_young" and rows[-1]["split"] == "train"
-               and rows[-1]["submission_id"] == 5 and rows[-1]["label_team"] == "Alpha")
+               len(rows) == 2 and rows[0]["label_op"] == "PLANT" and rows[1]["label_op"] == "WATER"
+               and rows[0]["split"] == "train" and rows[0]["submission_id"] == 5
+               and rows[0]["label_team"] == "Alpha")
+        record("a PLANT row is a worker standing on bare ground, not the plant that action just made",
+               rows[0]["under"] == "empty" and rows[1]["under"] == "plant_young")
         record("the seat is taken from the recording's own team names, never assumed",
                extract_replay(written, {"submission_id": 5, "split": "train",
                                         "team_name": "Nobody", "sha256": "x"}) is None)
@@ -240,6 +264,34 @@ def self_test():
 
 def _plant_tile():
     return {"kind": "PLANT", "crop": "WHEAT", "planted_day": 5}
+
+
+BAND_RARITY = {"holdout": 0, "validation": 1, "train": 2}
+
+
+def episode_band(collection):
+    """Give every recording exactly one split, so a game cannot be training data and sealed test data.
+
+    Two admitted submissions can sit in the same episode, and they are not guaranteed to land in the
+    same band. The shared recording then belongs to the rarer band and the other band loses those rows:
+    losing train rows costs a little fit, while gaining holdout rows would silently unseal the test set.
+    """
+    bands = {}
+    conflicts = 0
+    for submission in collection.get("submissions", []):
+        band = submission.get("split")
+        if band not in BAND_RARITY:
+            continue
+        for entry in submission.get("files") or []:
+            key = str(entry.get("episode_id") or entry.get("path"))
+            previous = bands.get(key)
+            if previous is None:
+                bands[key] = band
+            elif previous != band:
+                conflicts += 1
+                if BAND_RARITY[band] < BAND_RARITY[previous]:
+                    bands[key] = band
+    return bands, conflicts
 
 
 def main():
@@ -256,16 +308,21 @@ def main():
     wanted = {name.strip() for name in arguments.splits.split(",") if name.strip()}
     with open(arguments.manifest, encoding="utf-8") as handle:
         collection = json.load(handle)
+    bands, conflicts = episode_band(collection)
     started = datetime.now(timezone.utc)
     out_dir = os.path.dirname(os.path.abspath(arguments.out))
     os.makedirs(out_dir, exist_ok=True)
     counts = Counter()
+    counts["recordings_claimed_by_two_bands"] = conflicts
     rows_written = 0
     with open(arguments.out, "w", encoding="utf-8") as sink:
         for submission in collection.get("submissions", []):
             if submission.get("split") not in wanted:
                 continue
             for entry in submission.get("files") or []:
+                if bands.get(str(entry.get("episode_id") or entry.get("path"))) != submission.get("split"):
+                    counts["dropped_shared_with_rarer_band"] += 1
+                    continue
                 path = entry.get("path")
                 if not path or not os.path.isfile(path):
                     counts["missing_file"] += 1
@@ -280,6 +337,10 @@ def main():
                     counts["team_not_found_in_replay"] += 1
                     continue
                 for row in rows:
+                    if row["label_op"] == "PLANT":
+                        counts["plant_rows"] += 1
+                        if row["under"] in ("empty", "weed"):
+                            counts["plant_rows_where_ground_was_bare"] += 1
                     sink.write(json.dumps(row, ensure_ascii=False) + "\n")
                 rows_written += len(rows)
                 counts[submission["split"]] += len(rows)
@@ -287,9 +348,18 @@ def main():
                 print("%s %s episode rows %d" % (submission["split"], os.path.basename(path), len(rows)),
                       flush=True)
                 del rows
+    plant_rows = counts["plant_rows"]
+    paired_with_bare_ground = (round(counts["plant_rows_where_ground_was_bare"] / plant_rows, 4)
+                               if plant_rows else None)
+    if plant_rows >= 200 and (paired_with_bare_ground or 0) < 0.5:
+        raise SystemExit("the action/observation pairing has flipped: most PLANT rows are attached to "
+                         "ground that already has a plant in it, so the fit would be learning the "
+                         "consequence of an action as its own input")
     summary = {"schema_version": 1, "kind": "admitted_worker_turn_rows", "card": CARD,
                "captured_at": started.isoformat(), "source": " ".join(sys.argv),
                "rows": rows_written, "per_split": dict(counts),
+               "plant_rows": plant_rows,
+               "plant_rows_paired_with_bare_ground": paired_with_bare_ground,
                "output": arguments.out,
                "wall_seconds": round((datetime.now(timezone.utc) - started).total_seconds(), 1)}
     with open(arguments.out + ".summary.json", "w", encoding="utf-8") as handle:

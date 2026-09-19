@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "kind": "admitted_worker_turn_rows",
+ "card": "CARD-PRIOR-COMPILED-POLICY-20260919",
+ "captured_at": "2026-09-19T12:14:43.402818+00:00",
+ "source": "tools/prior_extract_actions.py --manifest src/agent/experiments/results/prior_compiled_policy_20260919/collection_manifest.json --out src/agent/experiments/results/prior_compiled_policy_20260919/worker_rows.jsonl",
+ "rows": 637965,
+ "per_split": {
+  "recordings_claimed_by_two_bands": 2,
+  "plant_rows": 20680,
+  "plant_rows_where_ground_was_bare": 20656,
+  "train": 334488,
+  "episodes": 88,
+  "dropped_shared_with_rarer_band": 2,
+  "validation": 171414,
+  "holdout": 132063
+ },
+ "plant_rows": 20680,
+ "plant_rows_paired_with_bare_ground": 0.9988,
+ "output": "src/agent/experiments/results/prior_compiled_policy_20260919/worker_rows.jsonl",
+ "wall_seconds": 27.5
+}

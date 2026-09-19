@@ -1,0 +1,955 @@
+{
+ "schema_version": 1,
+ "kind": "admitted_recording_collection",
+ "card": "CARD-PRIOR-COMPILED-POLICY-20260919",
+ "captured_at": "2026-09-19T11:48:32.894962+00:00",
+ "source": "tools/prior_collect_admitted.py --ledger D:/project/kaggriculture/replay_catalog/references/top-submission-ledger-2026-09-19.json --dest D:/project/kaggriculture/replay/admitted --corpus D:/project/kaggriculture/replay --out src/agent/experiments/results/prior_compiled_policy_20260919/collection_manifest.json",
+ "ledger": "D:/project/kaggriculture/replay_catalog/references/top-submission-ledger-2026-09-19.json",
+ "ledger_captured_at": null,
+ "admission_rule": {
+  "top": 50,
+  "min_age_days": 2.0,
+  "min_completed_episodes": 20,
+  "self_play_excluded": true,
+  "our_teams_excluded": [
+   16658365
+  ]
+ },
+ "split_assignment": {
+  "train_submissions": 8,
+  "validation_submissions": 4,
+  "holdout_submissions": 3,
+  "ordered_by": "completed episodes, then leaderboard rank"
+ },
+ "bytes_recorded": 2952970110,
+ "episodes_held_before_this_run": 1817,
+ "submissions": [
+  {
+   "submission_id": 56191497,
+   "team_id": 16622198,
+   "team_name": "THUNDER THUNDER",
+   "leaderboard_rank": 13,
+   "public_score": 2793.2,
+   "age_days": 6.68,
+   "episodes_completed": 867,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "train",
+   "files": [
+    {
+     "episode_id": 110808492,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110808492-replay.json",
+     "bytes": 33041081,
+     "sha256": "793d6c68ab56155f4948f12a0c503ce8165a539e09459ece57a55f99a8b77a56",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110805145,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110805145-replay.json",
+     "bytes": 33063641,
+     "sha256": "c3a60112d3a6710f15a633431848a06c8995b843beb6d7ffc376736ec825389c",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110802622,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110802622-replay.json",
+     "bytes": 33043966,
+     "sha256": "c093578ab316fad49ac34f220399804a0f1f744fd85de88cf741c99ea9d845fc",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110798415,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110798415-replay.json",
+     "bytes": 32716928,
+     "sha256": "a2a3f57e035a126804d26b49ef5e53fc72d2f50a0e293520bc48e95314b9d98a",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110797173,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110797173-replay.json",
+     "bytes": 33887688,
+     "sha256": "0caf9487ef80cb886e87d42649311bc5544ba436d13ddda71ebd49a44e52f122",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110797681,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110797681-replay.json",
+     "bytes": 33924294,
+     "sha256": "3bb7fe3597241c2897929ef5d7cd4056b64c632c911f2b3e5fef3e95fdbabbce",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56197331,
+   "team_id": 16690867,
+   "team_name": "HowardLeeTW",
+   "leaderboard_rank": 36,
+   "public_score": 2594.2,
+   "age_days": 6.37,
+   "episodes_completed": 766,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "train",
+   "files": [
+    {
+     "episode_id": 110813357,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110813357-replay.json",
+     "bytes": 32616876,
+     "sha256": "05a26255bfa5e536963152bccce3d3d95f13ea6097fa53d6bc529fa9a8102e60",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110806956,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110806956-replay.json",
+     "bytes": 33908743,
+     "sha256": "8e0476006551deefae885a6bce422c4ee1c6cf36a495bc0e0a6f296143c738b5",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110805105,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110805105-replay.json",
+     "bytes": 33912164,
+     "sha256": "f8a495c23ecefd81c2fe7133805c8ead52de0e1340717f63c8173f0938dfbdef",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110805283,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110805283-replay.json",
+     "bytes": 33054974,
+     "sha256": "de6cdbda7f8d47d89ef2214ce43dc0c3f8a4f6fc3272fa46d145a152b778825c",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110801262,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110801262-replay.json",
+     "bytes": 32747828,
+     "sha256": "326c9c98a96fbee840e97ddb5be5dd9c84346527e4d1903fef54e4c7cbab3053",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110799703,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110799703-replay.json",
+     "bytes": 33029043,
+     "sha256": "4dc04afbc72c9188fa21f4c7c4003db9a4da7cbeee9587f6150a35b61eeb4c1d",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56208558,
+   "team_id": 16805699,
+   "team_name": "feel the agi",
+   "leaderboard_rank": 22,
+   "public_score": 2937.7,
+   "age_days": 5.89,
+   "episodes_completed": 692,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "train",
+   "files": [
+    {
+     "episode_id": 110811681,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110811681-replay.json",
+     "bytes": 32551737,
+     "sha256": "62183189c3349413b95000b7717a8ca0ba2aac2e906eabaf19011a3d399aa5e4",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110808755,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110808755-replay.json",
+     "bytes": 32296067,
+     "sha256": "7105a0ea52fe20f2b99176710be32b9d575e0850a446ffe8c5b940c32eb9ba5b",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110802006,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110802006-replay.json",
+     "bytes": 32482934,
+     "sha256": "2e75f809f149d557752e5103884d03c7b66bb6d6630b6ecf5563d1afd15697a5",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110795496,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110795496-replay.json",
+     "bytes": 32891123,
+     "sha256": "b8ab672585cf4459455d6ed88b4d60935dfa18128df1c4d0df9c24026d723859",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110788531,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110788531-replay.json",
+     "bytes": 32479211,
+     "sha256": "93fff7a0292308fbca12d51f43ed99163f0b9f0d43b319c83686413e8611e76f",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110789001,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110789001-replay.json",
+     "bytes": 32501092,
+     "sha256": "a5dd157ac37404a1b623e66bde272cf4c667258068f5d4cb19141824dfb25c61",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56202668,
+   "team_id": 16690867,
+   "team_name": "HowardLeeTW",
+   "leaderboard_rank": 36,
+   "public_score": 2899.6,
+   "age_days": 6.14,
+   "episodes_completed": 678,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "train",
+   "files": [
+    {
+     "episode_id": 110808772,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110808772-replay.json",
+     "bytes": 33092490,
+     "sha256": "58361b1b0c0069ab5ab458cef5e3ea87729972abff5322c37428c68d941cf105",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110802025,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110802025-replay.json",
+     "bytes": 32704008,
+     "sha256": "1270e938631bd41902a63fe47760fd751ce515ea27d02d7fc4344b1469f5c317",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110801845,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110801845-replay.json",
+     "bytes": 34025779,
+     "sha256": "8745cfa5d3e3a7c71d3d78f7401d33c324d7b16ac4f95c3a2939b50440ebcead",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110795517,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110795517-replay.json",
+     "bytes": 32697259,
+     "sha256": "18891504ac726e921ba189e8e96237ddbd06415a0eb17b5ddc50870304aca755",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110789019,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110789019-replay.json",
+     "bytes": 32842747,
+     "sha256": "a471ce2ad9bebed574066f124f63dd77e6ef41a17fef3669878d5ce9178ce708",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110782409,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110782409-replay.json",
+     "bytes": 33487358,
+     "sha256": "ea924d4fb28729f3ff4dbadfa7204ffbdce1abe01f70436bb6b4b40df987b539",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56223239,
+   "team_id": 16658349,
+   "team_name": "lingxiaojun",
+   "leaderboard_rank": 28,
+   "public_score": 2924.6,
+   "age_days": 5.22,
+   "episodes_completed": 662,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "train",
+   "files": [
+    {
+     "episode_id": 110810940,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110810940-replay.json",
+     "bytes": 32687156,
+     "sha256": "5b6a663ee8c4fb152c507a89738d7718717ce1876aee0d004f9779ff47887759",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110804132,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110804132-replay.json",
+     "bytes": 33718211,
+     "sha256": "afc7d1d24fdf123a284780fefc2c144d08377616b3190b7d6e3f265d767423ee",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110797620,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110797620-replay.json",
+     "bytes": 32642845,
+     "sha256": "ce9ecad328da7cd89f8622629d4786917dd6399a3ea3239c51b002e23e696afc",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110791074,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110791074-replay.json",
+     "bytes": 32476711,
+     "sha256": "f34ec4e3e684b5bb5d9d1a45b472ffadc6f6d96f04ae9d1cc9e4387ba02c47fa",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110788971,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110788971-replay.json",
+     "bytes": 32966620,
+     "sha256": "c458b8831d66ec9b0ac6bdf0bdf76c7245cf17b90292acad24726b754a281768",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110782345,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110782345-replay.json",
+     "bytes": 32281461,
+     "sha256": "c33fca60e2ee337efa1d9a908b760d0d0e1e586130b3b054f5c73fc1d29a99e9",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56212726,
+   "team_id": 16675778,
+   "team_name": "Orbital Terraformer",
+   "leaderboard_rank": 9,
+   "public_score": 3017.1,
+   "age_days": 5.72,
+   "episodes_completed": 654,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "train",
+   "files": [
+    {
+     "episode_id": 110808765,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110808765-replay.json",
+     "bytes": 32715425,
+     "sha256": "8c371154a710180d2640f834172e145415d9a2089de311fb0a038e4b922bd746",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110807614,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110807614-replay.json",
+     "bytes": 32415326,
+     "sha256": "452c3107ebb863f84345e919c9b943fe653663ac1cacf1194a011ca978db92cf",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110802031,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110802031-replay.json",
+     "bytes": 32676101,
+     "sha256": "cbe62824e21bcedba2e82ae9b3f4ae6ea3bb448182a054387c0789199b03d4ee",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110795528,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110795528-replay.json",
+     "bytes": 32492802,
+     "sha256": "2a418479d4e000e41d8dfc7d3215d5840bd23df70cf95f00e71faafcb4106490",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110788995,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110788995-replay.json",
+     "bytes": 32845017,
+     "sha256": "8ee8a2f895751b2ff29bfc3d272f4e21061a2d99e1ab0d97a5cef293bf258250",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110789016,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110789016-replay.json",
+     "bytes": 32903313,
+     "sha256": "a53a27b15b3ac4daeef5060a58c21580f56f56efa493a9e15d8277947329f8e8",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56215426,
+   "team_id": 16882725,
+   "team_name": "Ebi",
+   "leaderboard_rank": 15,
+   "public_score": 2943.4,
+   "age_days": 5.56,
+   "episodes_completed": 637,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "train",
+   "files": [
+    {
+     "episode_id": 110814105,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110814105-replay.json",
+     "bytes": 33520779,
+     "sha256": "b023306cc6bc3630bfcdc7dd1ce1cad99a0b12fdb1e7601117fe26ed97d0b531",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110808755,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110808755-replay.json",
+     "bytes": 32296067,
+     "source": "already_here"
+    },
+    {
+     "episode_id": 110804067,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110804067-replay.json",
+     "bytes": 31786379,
+     "sha256": "3a5c056377965dbfd6c5ca4fccfe23cb22523b2cab86c02d12b62526d6220d26",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110797500,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110797500-replay.json",
+     "bytes": 33083116,
+     "sha256": "2feb66a05a9a9fc184a7f76c1cc3744a320e4ac4826baee5515eac9d8b228b76",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110795566,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110795566-replay.json",
+     "bytes": 32847934,
+     "sha256": "1f18c31c1a143749cf35b7b7409c35de076846f8558fc9bf22237db8cd30e38d",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110789017,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110789017-replay.json",
+     "bytes": 33159249,
+     "sha256": "444b2b8f50ee225990b531002f6d2768d43746aad5d00777753889c9f8ea13f7",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56216119,
+   "team_id": 16718819,
+   "team_name": "Majkel1337",
+   "leaderboard_rank": 1,
+   "public_score": 3278.5,
+   "age_days": 5.51,
+   "episodes_completed": 533,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "train",
+   "files": [
+    {
+     "episode_id": 110814279,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110814279-replay.json",
+     "bytes": 32808270,
+     "sha256": "f40cef837efcf64bb45f88143aecf4b047a876522b089a5c89f5d6ea8a251d41",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110807592,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110807592-replay.json",
+     "bytes": 32914220,
+     "sha256": "45c9c6c925ae39fcd797cf07594fba04b9989b473c46c20c064ed5e80270fdac",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110800960,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110800960-replay.json",
+     "bytes": 32409048,
+     "sha256": "adaac7bd6c14d33be50ddfa08aaa88c06117dc2deddebc7c44d8d799504c6592",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110794443,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110794443-replay.json",
+     "bytes": 32625390,
+     "sha256": "0fc315ffc8658abbc1476ba14fef6bd42e20035dc7fa324ff655447f06373ff5",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110787897,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110787897-replay.json",
+     "bytes": 32606950,
+     "sha256": "246745a67cb391faf37aef9d54b0b86de638b4d90d6c57c17f83af85ecb1141b",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110781289,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110781289-replay.json",
+     "bytes": 32531521,
+     "sha256": "d9d3c474389987b72f9473fc2455e6a59f7c4880f2018d02b38dcc39ae5c2b7f",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56241997,
+   "team_id": 16706321,
+   "team_name": "lumen",
+   "leaderboard_rank": 45,
+   "public_score": 2895.0,
+   "age_days": 4.44,
+   "episodes_completed": 529,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "validation",
+   "files": [
+    {
+     "episode_id": 110812013,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110812013-replay.json",
+     "bytes": 33844824,
+     "sha256": "71a8de14b3d3eb7cb12ac794b41e6cc329928d7378c2e2a23de453994acad161",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110805155,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110805155-replay.json",
+     "bytes": 34867783,
+     "sha256": "ab5c03009517522beb906e94018fb5433de6ca42218d70b6ae3748096f3218e8",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110798565,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110798565-replay.json",
+     "bytes": 32372862,
+     "sha256": "c4a7e0db490754ddfb676effc10b522af9d36b50ec28bac468481063750668be",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110791720,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110791720-replay.json",
+     "bytes": 34532199,
+     "sha256": "14d3b2792f8587f036fbeca3044c7416866af59be6d7513f1d6b412eaeacbc8c",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110789014,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110789014-replay.json",
+     "bytes": 32748739,
+     "sha256": "c7e5b7debd4e5d031b23662f56b4bc9b19f066ec228d2eae67e0476feeb946c0",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110787860,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110787860-replay.json",
+     "bytes": 32415283,
+     "sha256": "aeae7e439dbe02bb17dfb9a89c85f1a3f89ed413f141ca275a17b558f0966a9f",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56242933,
+   "team_id": 16641710,
+   "team_name": "yjshyfy",
+   "leaderboard_rank": 30,
+   "public_score": 2825.0,
+   "age_days": 4.39,
+   "episodes_completed": 512,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "validation",
+   "files": [
+    {
+     "episode_id": 110809762,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110809762-replay.json",
+     "bytes": 35238347,
+     "sha256": "d56d624671ff9040bfbaed73a312424ff3bd90cf93544a39b5df7c3df6d9d0ab",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110804897,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110804897-replay.json",
+     "bytes": 32581358,
+     "sha256": "96a1bb1a50d1f43f41e4f3496cc75ef126c58d525ab4c8f14299afa912e9a424",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110804015,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110804015-replay.json",
+     "bytes": 32551387,
+     "sha256": "01767e7567ed0a5d0fed9f8568c5efb6a2a985cff49a9fd4e7daa01de7c2a2e1",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110802727,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110802727-replay.json",
+     "bytes": 32495195,
+     "sha256": "831ef1b5a7cbd27ded76236f5af0d63a3dcd2ca8d0f9c7ff77592c0a0eddec9b",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110802035,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110802035-replay.json",
+     "bytes": 32603727,
+     "sha256": "308606fa86b94329401130b59f4a382a6c92adca174cf246f0ab38b62d72a9d2",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110795537,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110795537-replay.json",
+     "bytes": 32606661,
+     "sha256": "15361628a5805fcea13124dfa6736ac05fd8dca73161dc3a274665ac837d14c0",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56246972,
+   "team_id": 16706321,
+   "team_name": "lumen",
+   "leaderboard_rank": 45,
+   "public_score": 2866.5,
+   "age_days": 4.23,
+   "episodes_completed": 502,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "validation",
+   "files": [
+    {
+     "episode_id": 110814454,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110814454-replay.json",
+     "bytes": 32613810,
+     "sha256": "72902d49bb3476ab6b797e76f385d684566b545d3764930e5db0fb648c8832e3",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110808379,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110808379-replay.json",
+     "bytes": 34872511,
+     "sha256": "4ef392ddd11f3d9d975242df7690f6c8c1bfef9198026f1e1a442745a8488f0c",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110804061,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110804061-replay.json",
+     "bytes": 34880117,
+     "sha256": "fa71c70ab1b0213b9e52d344522a187d6ac76da42ba15c1d1dc089a7313ea3b4",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110802938,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110802938-replay.json",
+     "bytes": 32628761,
+     "sha256": "68f98ce9513e06491745178510522352ed38a8436a671e64b0ade1024e6265c8",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110802728,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110802728-replay.json",
+     "bytes": 32555852,
+     "sha256": "c284948ee4bf9be1ff36fa0f54fd1e3aa8a5aadca04d52a176ef87fe529c78d2",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110796362,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110796362-replay.json",
+     "bytes": 32689058,
+     "sha256": "d1eeab092b1a016b6dbd89432582a7df085cba3fa74a9a0e7c6bd2fbbc1b44bf",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56251102,
+   "team_id": 16706222,
+   "team_name": "Xiangyu Liu",
+   "leaderboard_rank": 18,
+   "public_score": 2913.4,
+   "age_days": 4.08,
+   "episodes_completed": 499,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "validation",
+   "files": [
+    {
+     "episode_id": 110810939,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110810939-replay.json",
+     "bytes": 31951091,
+     "sha256": "c753c1ceeea85bdc63311ffeac0a79605d60778f35882e0492da1b92835ea858",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110810975,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110810975-replay.json",
+     "bytes": 31214090,
+     "sha256": "8e5752cba575b30ac119e67ba60f78e9e90e313f3fcfcf51b0a668f9dbb6a578",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110804234,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110804234-replay.json",
+     "bytes": 32762228,
+     "sha256": "07830bf498baa7bf6d82b2d1cdec31ac1fcf93ff55571dd35e79dc6ef1819e03",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110800976,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110800976-replay.json",
+     "bytes": 31984470,
+     "sha256": "4fe4f97a4a56c33f073152056e6a1f971ef44fc7ae4b9c8559c2cfed985978a6",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110799713,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110799713-replay.json",
+     "bytes": 31830757,
+     "sha256": "2a861835b72260608176d3b54e40ff2731a4ef56f17704126438d67626717a55",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110793074,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110793074-replay.json",
+     "bytes": 30709215,
+     "sha256": "678520ea9315a20892a310fd41db6c07f1f43b2ead5e47a4a06e37612c16f828",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56251106,
+   "team_id": 16706222,
+   "team_name": "Xiangyu Liu",
+   "leaderboard_rank": 18,
+   "public_score": 2956.9,
+   "age_days": 4.08,
+   "episodes_completed": 495,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "holdout",
+   "files": [
+    {
+     "episode_id": 110814292,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110814292-replay.json",
+     "bytes": 32457784,
+     "sha256": "c54c33312eec0d9fe1c944c395f3928a34762ba4617f8d8bc0ef6508816cec09",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110807610,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110807610-replay.json",
+     "bytes": 31858049,
+     "sha256": "1e368f4cfed71e6d9fd9452067bd6fd9aefafd44d2c2064341ca7d837a69aa6c",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110807162,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110807162-replay.json",
+     "bytes": 31684468,
+     "sha256": "a1825b5125dafa9054cb6cc6186da29ed3504f83152593325935b2ca89fcb34e",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110800985,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110800985-replay.json",
+     "bytes": 31549628,
+     "sha256": "3d629ced22c259b450cc54b55a20200bcd2204ff02f9214eac67090a3094396f",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110799712,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110799712-replay.json",
+     "bytes": 32886591,
+     "sha256": "8ed6c33ccf518df1341e7f8e0e5c7ccfbecf18956c596b1ac989d966c88f869e",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110793073,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110793073-replay.json",
+     "bytes": 31442254,
+     "sha256": "3ed426725567b77c043f03a3e345ea8b7397f680cbe756847864c5f65893a0ad",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56217874,
+   "team_id": 16658349,
+   "team_name": "lingxiaojun",
+   "leaderboard_rank": 28,
+   "public_score": 2152.1,
+   "age_days": 5.44,
+   "episodes_completed": 493,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "holdout",
+   "files": [
+    {
+     "episode_id": 110811049,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110811049-replay.json",
+     "bytes": 32755420,
+     "sha256": "3405f3499da892eb6fdad6b7845f996a9df8dae21575a742a569587060d3310b",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110810496,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110810496-replay.json",
+     "bytes": 32613187,
+     "sha256": "80fd40ac198da4de7fab66533d8cd672de138ee2bbfc0c9d470f13f366909ef1",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110804376,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110804376-replay.json",
+     "bytes": 32880954,
+     "sha256": "ce621d42c70e238a88d6e001419c7a16ce48d3c5b39edfc95bf2af5142f71d04",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110804174,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110804174-replay.json",
+     "bytes": 32653899,
+     "sha256": "f3e160017bdb9a96721303be5230d460eab5ff77e593454c7364b04895d103ad",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110800865,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110800865-replay.json",
+     "bytes": 31738831,
+     "sha256": "825fd2f4f9ffb2acfeac11f8b31f785ff5b2a6ecc13ded074472fafaf5ac0f43",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110794321,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110794321-replay.json",
+     "bytes": 33843286,
+     "sha256": "bd359156445ba66fcb3a4eb689523be63fdf0bd08b5074687912ec258d6aedcd",
+     "source": "downloaded"
+    }
+   ],
+   "failures": []
+  },
+  {
+   "submission_id": 56257389,
+   "team_id": 16664246,
+   "team_name": "Sida Zuo",
+   "leaderboard_rank": 6,
+   "public_score": 3031.1,
+   "age_days": 3.84,
+   "episodes_completed": 470,
+   "admission_reason": "live_two_days_with_enough_games",
+   "split": "holdout",
+   "files": [
+    {
+     "episode_id": 110815369,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110815369-replay.json",
+     "bytes": 33833314,
+     "sha256": "ead3ea83e62895d7fd4216bb7c094160e6409556328fb1908a0119c4939a3a9a",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110808775,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110808775-replay.json",
+     "bytes": 33083900,
+     "sha256": "744813f223ac9ea53def43c436795f97d4cb2d32e64504f2bef124e6944e0753",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110807609,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110807609-replay.json",
+     "bytes": 32709243,
+     "sha256": "c47e9d58f30183a29b1b5791d9f74bcdcbf9bf126fd4204429217666086c2487",
+     "source": "downloaded"
+    },
+    {
+     "episode_id": 110800985,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110800985-replay.json",
+     "bytes": 31549628,
+     "source": "already_here"
+    },
+    {
+     "episode_id": 110794443,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110794443-replay.json",
+     "bytes": 32625390,
+     "source": "already_here"
+    },
+    {
+     "episode_id": 110788995,
+     "created_at": "",
+     "path": "D:/project/kaggriculture/replay/admitted\\episode-110788995-replay.json",
+     "bytes": 32845017,
+     "source": "already_here"
+    }
+   ],
+   "failures": []
+  }
+ ],
+ "wall_seconds": 365.2
+}
