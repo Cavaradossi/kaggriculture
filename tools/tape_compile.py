@@ -99,7 +99,9 @@ def mine(corpus, limit=200, teams=None):
     files = sorted(glob.glob(os.path.join(corpus, "*", "episodes", "*")))
     tapes = []
     refusals = Counter()
+    folders = Counter()
     for path in files[:limit]:
+        folders[path.split(os.sep)[-3]] += 1
         try:
             replay = open_replay(path)
         except Exception as error:
@@ -128,7 +130,13 @@ def mine(corpus, limit=200, teams=None):
                           "crew_by_step": crew, "farmer_action_histogram": dict(actions),
                           "tape": tape})
         del replay
-    return tapes, refusals
+    stats = {"files_total_in_corpus": len(files), "files_read": min(limit, len(files)),
+             "folders_touched": dict(folders),
+             "sampling_warning": ("the file limit read episodes from only one folder of %d present; "
+                                  "results describe that pool, not the corpus"
+                                  % len({path.split(os.sep)[-3] for path in files}))
+             if len(folders) == 1 and len(files) > limit else None}
+    return tapes, refusals, stats
 
 
 def dedupe(tapes):
@@ -141,7 +149,7 @@ def dedupe(tapes):
     return list(best.values())
 
 
-def write_artifacts(tapes, out_dir, corpus, refusals):
+def write_artifacts(tapes, out_dir, corpus, refusals, stats=None):
     os.makedirs(out_dir, exist_ok=True)
     tape_path = os.path.join(out_dir, "tapes_compiled.json")
     manifest_path = os.path.join(out_dir, "tapes_compiled_manifest.json")
@@ -151,6 +159,8 @@ def write_artifacts(tapes, out_dir, corpus, refusals):
                 "captured_at": datetime.now(timezone.utc).isoformat(), "corpus": corpus,
                 "tape_count": len(tapes), "source": " ".join(sys.argv),
                 "refusals": dict(refusals),
+                "distinct_tapes_before_selection": stats.get("distinct_tapes") if stats else None,
+                "sampling": stats,
                 "tapes": [{key: value for key, value in item.items() if key != "tape"}
                           for item in tapes]}
     with open(manifest_path, "w", encoding="utf-8") as handle:
@@ -224,12 +234,16 @@ def main():
         return self_test()
     teams = {name.strip() for name in arguments.teams.split(",") if name.strip()} or None
     started = datetime.now(timezone.utc)
-    tapes, refusals = mine(arguments.corpus, limit=arguments.limit, teams=teams)
+    tapes, refusals, stats = mine(arguments.corpus, limit=arguments.limit, teams=teams)
     tapes = dedupe(tapes)
+    stats["distinct_tapes"] = len(tapes)
     tapes.sort(key=lambda item: (item["summary"].get("final_money") or 0), reverse=True)
     kept = tapes[:arguments.top]
-    tape_path, manifest_path = write_artifacts(kept, arguments.out_dir, arguments.corpus, refusals)
+    tape_path, manifest_path = write_artifacts(kept, arguments.out_dir, arguments.corpus, refusals, stats)
+    if stats.get("sampling_warning"):
+        print("WARNING: " + stats["sampling_warning"], file=sys.stderr)
     print(json.dumps({"mined": len(tapes), "kept": len(kept), "refusals": dict(refusals),
+                      "folders_touched": stats["folders_touched"],
                       "tape_file": tape_path, "manifest": manifest_path,
                       "crew_range_of_kept": [min(item["crew_min"] for item in kept) if kept else None,
                                              max(item["crew_max"] for item in kept) if kept else None],
