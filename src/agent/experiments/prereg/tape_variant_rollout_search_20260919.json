@@ -1,0 +1,97 @@
+{
+  "card_id": "CARD-TAPE-VARIANT-ROLLOUT-SEARCH-20260919",
+  "registered_at_utc": "2026-09-19T14:55:00+00:00",
+  "title": "Search structural edits to the base tape by full-season rollout: does the tape buy too much or too little capacity?",
+  "method_family": "operations research and search, second card of the round the operator ruled in at 2026-09-19 14:20Z",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "Stage 0 is two determinism probes and one variance measurement, about ten minutes. Stage 1 screens the fixed variant list on sixteen clusters, about twenty-five minutes of wall clock at four workers. Stage 2 confirms at most three variants on thirty-two fresh clusters with a second examiner, about ten minutes. A winner then needs the package and release gates, one day. The competition closes 2026-09-30 23:59 UTC and a readable public score wants the upload decided by about 09-25.",
+  "branch": "exp/win/tape-variant-rollout-search",
+  "worktree": "D:/project/Kaggriculture.tape-variant-rollout",
+  "problem_map_contract": "docs/PROBLEM_MAP.md ECON-01 (capital commitment) and TAPE-01 (offline record, splice and replay). The search runs offline with no online budget consequence: the product is a static tape file and an untouched entry point. SCHED-01's standing worker-turn census is reported for the winner, not used as its gate.",
+  "parent_base_ruling": "Operator ruling 2026-09-19 13:03Z: the Git entry point (root main.py plus actions.json, thirteen tapes of 719 steps, sha256 978925b8f2e1...) is the only parent and the only promotion control. The live V49 archive in gitignored dist/ is neither. No submission slot is touched by this registration.",
+  "why_this_channel_and_not_another_instrument": "The negative ledger records that local perturbations and constant knobs were usually undetectable at the budgets used, and explicitly warns that an undetected small effect is not a refutation. That is a power failure, not a closed channel, and power here is nearly free: the engine is deterministic given the seed, the configuration and a pinned PYTHONHASHSEED, so a base-versus-variant pair on one seed has a difference attributable entirely to the change, and one episode costs about two and a half seconds. The two preceding cards established that nothing is recoverable from how the tape walks, so the untouched question is what the tape buys: it issues forty-seven HIRE orders in its first eight days, forty-one BUY_SEED and one BUY_LAND, and CARD-CASH-CONVERSION-ATTRIBUTION already said the deficit is throughput scale rather than ordering.",
+  "research_question": "Over the enumerated structural edits to the base tape's purchases and hiring, is there any edit whose full-season final cash improves on the base with a cluster-level lower bound above zero, replicated on fresh clusters and a second examiner?",
+  "hypothesis": "The inherited tape's capacity plan was tuned by its author for its own authoring conditions, not for ours, so at least one edit class - how many hands it hires per day, how many seeds it buys, when it buys land - has a positive full-season effect that a low-power eight-seed screen would have missed.",
+  "search_space_fixed_at_registration": {
+    "base": "plan 0 of the shipped actions.json, the tape the inherited router selects on seven of the eight sampled seeds",
+    "edit_classes": [
+      "E1 hires per day, days 1 to 12: drop the last hire of each day, add one, add two, or hold hiring after day 6",
+      "E2 seed purchases: scale the BUY_SEED quantity of each crop in days 1 to 4 by half or double, one crop at a time",
+      "E3 land: move the single BUY_LAND three days earlier, three days later, or remove it",
+      "E4 animals: drop the day-1 BUY_ANIMAL orders, or double them",
+      "E5 fertiliser: drop the recurring SELL FERTILIZER orders so collected fertiliser is kept for use"
+    ],
+    "rule_for_every_variant": "the tape keeps thirteen entries of exactly 719 steps and the market block keeps its shape; nothing is added that the pinned engine's action vocabulary rejects; the production base tape is retained as a candidate arm in every comparison",
+    "size": "at most sixty-four variants, enumerated in the tool and written out before any evaluation runs"
+  },
+  "falsifiable_predictions": {
+    "stage_0_determinism_and_power": "First, the same base episode against the same examiner and seed must produce byte-identical final cash in two separate worker processes; a single mismatch stops the card, because everything downstream is built on paired exactness. Second, on sixteen clusters the standard deviation of the paired cash difference is measured against two reference edits with effects of very different size, and the cluster count needed to resolve a one-thousand-cash improvement at a one-sided ninety-five percent bound is computed and reported before screening. If that count exceeds the budget of this card, the card reports INSUFFICIENT_POWER as its result rather than screening.",
+    "stage_1_screen": "All enumerated variants are evaluated paired against the base on sixteen clusters. A variant survives only if its cluster-level mean difference is positive with a one-sided ninety-five percent lower bound above zero, and it issued no illegal action or crash.",
+    "stage_2_replication": "At most three survivors, chosen by lower bound, are re-run on thirty-two clusters never used before and against a second examiner with a different source lineage. The claim is that the paired improvement replicates: a positive cluster-level lower bound above zero on the fresh band. Screening sixty-four variants and then reporting the winner's screen estimate is known to be optimistic, so the screen number is reported next to the replication number and only the replication number counts.",
+    "stage_3_is_not_a_statistic": "A replicating winner still has to pass the repository's release verification, behaviour identity under one probe protocol against the parent, package audit and the slot checks before anything is uploaded. The inherited tape remains a candidate at every stage: if an edit does not beat it, the shipped behaviour does not change.",
+    "what_would_falsify_the_whole_direction": "Determinism confirmed, power adequate, sixty-four variants screened, and no survivor replicates. That closes the structural-edit channel with the resolution it needed rather than the resolution it previously had, and it means the tape's capacity plan is already at a local optimum for our conditions - which would be the third independent sign that the remaining distance to the leader is not inside this chassis."
+  },
+  "single_behavioural_change": "For each variant, exactly one edit class setting differs from the base tape; the entry point, the router, the five repairs, the labour sequence and the rest of the market block are byte-identical. The card as a whole changes one thing relative to production: the tape file.",
+  "code_layer_built_or_changed": {
+    "tools/tape_variant_enumerator.py_new": "Builds the at most sixty-four variant tapes from the explicit edit classes, writes each with its identifier and a diff summary against the base, and refuses to emit a tape whose shape guard would fail. Offline only.",
+    "tools/tape_variant_rollout.py_new": "Paired full-season evaluation of a variant against the base on registered clusters with a chosen examiner: per-cluster final cash for both arms, cluster mean difference with its standard error, illegal and crash counts, and the worker-turn census for the winner. Concurrency four with the spawn start method, because IsolatedFileAgent cannot be built inside a multiprocessing.Pool child, and each worker process pins PYTHONHASHSEED at startup and reports the value it actually ran with.",
+    "tools/tape_variant_power_probe.py_new": "Stage 0: the two-process determinism check and the paired-difference variance measurement that sets the cluster count.",
+    "candidate_artifact_if_a_winner_survives": "a replacement entry in a copy of actions.json plus the unchanged entry point; nothing else. The current file is preserved so the base remains selectable."
+  },
+  "frozen_parent_and_examiners": {
+    "parent_and_promotion_control": "root main.py plus actions.json at this commit, hash recorded in every result file.",
+    "examiners": "Stage 1 uses one hash-verified examiner from replay_catalog/opponent_shelf.json; stage 2 adds a second with a different source lineage so a shared-market mirroring effect cannot carry the result alone. Builtin PASS is used only for the determinism probe, never for a claim."
+  },
+  "inputs_outputs": {
+    "inputs": "actions.json plan 0, the pinned engine, registered seed clusters, two examiners.",
+    "outputs": "The variant list with diffs, the stage 0 determinism and variance record, the screen table, the replication table, and a decision file naming which condition fired."
+  },
+  "data_split": {
+    "unit": "Seed cluster. Two seats of one episode are not two samples.",
+    "screen_band": "Sixteen clusters, ids reused from CARD-TAPE-COMPILER-LAYER-20260919 where legal, declared as reused in the result file.",
+    "confirm_band": "Thirty-two clusters never opened in any earlier card, opened once, used only for stage 2.",
+    "exclusions": "No validation self-play, so the determinism probe pairs the base against builtin PASS rather than against itself for a claim. Candidate-versus-candidate pairs are dropped. Nothing is tuned on the confirm band, and a variant chosen on the screen band may not be re-tuned there.",
+    "seed_registry": "Cross-experiment cluster reuse is checked against the seed registry before the run and the reuse is stated in the artifact."
+  },
+  "metrics": {
+    "primary": "Paired final cash per seed cluster, variant minus base, cluster-level mean and one-sided ninety-five percent lower bound.",
+    "mechanism": "Per variant: number of hires actually paid for, seeds bought versus seeds planted, work verbs issued versus the base's, void and idle worker-turn shares from the standing census.",
+    "safety": "Zero illegal actions and zero crashes over every episode, the silent-PASS panel check on any winner, and the entry point's own shape guard."
+  },
+  "budgets": {
+    "stage_0": "About 100 episodes, wall cap 10 minutes.",
+    "stage_1": "At most 64 variants x 16 clusters x 2 arms = 2,048 episodes, about 85 minutes single core, wall cap 40 minutes at concurrency four.",
+    "stage_2": "At most 3 variants x 32 clusters x 2 arms x 2 examiners = 768 episodes, wall cap 25 minutes.",
+    "abort": "Any stage exceeding its stated wall clock stops and reports where it stopped. No stage may be re-run with a different cluster set to chase a result."
+  },
+  "continue_conditions": [
+    "Stage 0 deterministic and the required cluster count within budget -> screen.",
+    "Survivors -> replicate the top three on the fresh band and second examiner.",
+    "Replicated winner -> release verification, then the upload decision stated on this card."
+  ],
+  "stop_conditions": [
+    "Determinism probe fails: stop the card immediately; nothing paired is interpretable without it, and the mismatch is reported rather than patched away.",
+    "Stage 0 says the needed clusters exceed the budget: report INSUFFICIENT_POWER with the number and stop.",
+    "No variant survives the screen: stop, no replication, report the screen table.",
+    "A survivor fails to replicate: stop and report the screen-versus-replication gap as the finding about selection optimism.",
+    "Any illegal action or crash in a candidate episode: that variant is out; any crash in the harness stops the stage.",
+    "Winner found but a release gate fails: keep the research, do not upload."
+  ],
+  "deliverables": [
+    "This preregistration, committed before any rollout.",
+    "The enumerator with its variant list and diffs written out before evaluation.",
+    "The stage 0 determinism and variance record.",
+    "The screen and replication tables with cluster statistics.",
+    "A decision file naming which condition fired with its numbers, integrated into docs/RESEARCH.md, and docs/MODELING.md only if the conclusion about where the tape's capacity plan sits changes.",
+    "Only if a winner replicates and passes release verification: a package candidate and the docs/SUBMISSIONS.md entry."
+  ],
+  "known_blockers_and_risks": [
+    "Optimising final cash against a fixed examiner pair can find an edit that exploits that pair's market behaviour rather than one that is better generally; stage 2's second examiner is the guard, and the public paired gate remains the deciding test.",
+    "Sixty-four screened variants make the screen winner's estimate optimistic by construction; the card reports the screen and replication numbers side by side and counts only the replication.",
+    "Editing purchases desynchronises the labour sequence from what was bought, which shows up as void work and lost money rather than as a crash; the census is reported per variant so the mechanism is visible and a winner is not just a lucky route through a mismatch.",
+    "The entry point ships exactly thirteen tapes; a winner replaces an entry rather than adding one, which is a packaging decision this card states in advance so it is not improvised later.",
+    "The inherited entry point still carries no Apache attribution or change notice for its 224 inherited lines. A tape edit makes the shipped payload differ further from the parent's; the attribution and change notice must be settled before any upload from this line."
+  ],
+  "status": "REGISTERED_PREREG_COMMITTED_AWAITING_STAGE_0"
+}
