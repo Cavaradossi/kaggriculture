@@ -1,5 +1,24 @@
 # Kaggriculture Research Portfolio
 
+## 组合评审的修订（2026-09-19，登记 `CARD-CONDITIONAL-FERTILISER-TRIGGER-20260919`）
+
+上一节把组合状态写成 `STOP_AND_REPORT`，同时点名了唯一未测的变体。本节日**修订该结论**：
+既然 `src/agent/constants.py` 已把重开条件写死成"知道粮仓与劳力来源的触发器"，那它就不是"没有合格方向"，
+而是一个**可先量后建**的问题，应按纪律登记成卡，而不是停在这里。
+
+登记的是 `CARD-CONDITIONAL-FERTILISER-TRIGGER-20260919`（class PRODUCTION_CANDIDATE，
+branch `exp/win/conditional-fertiliser-trigger`，`prereg` 先于任何测量），只回答一个问题：
+**同时满足三项零成本的麦田覆盖有多少格？** 判据写成可证伪计数：
+按 constants 已推得的每格 +2 单位 × 已实现价 46.2 = 92.4 现金，
+要补上 72 局配对实测的 3,766 现金差额需要 **≥41 格/局**；两条互不相交的 seed 带都要过，
+任一条不过就判 `DECIDED_BELOW_BREAK_EVEN_FREE_COVER`、不写候选。
+三项零成本分别是：不顶掉有效浇水（只取本来就要浪费的那次动作）、不牺牲肥料卖出
+（我们自己就是移动该报价的唯一卖方，边际单位远低于 71.7 均价）、不制造粮仓争用（当日总仓未满 100）。
+
+这仍然是**天花板计数而不是胜局**：格数不等于走得完的腿数，Stage A 会按"每工人每格"分别报三条各自淘汰掉多少，
+真正的价值判断留在 Stage C 对现役在槽控制的预注册配对门。若 Stage A 就不过，上传线回到观察，
+且这条被点名的路就此关闭。
+
 ## 正式组合评审与下一张卡（2026-09-19，施肥产量预算：把我们已经在浪费的工时换成小麦）
 
 连续四张非生产卡收口后做的正式评审。结论：**登记 `CARD-FERTILISER-YIELD-BUDGET-20260919`
