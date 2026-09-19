@@ -1,0 +1,7954 @@
+{
+ "schema_version": 1,
+ "kind": "fixed_panel_calibration",
+ "card": "CARD-FIXED-PANEL-CALIBRATION-20260919",
+ "captured_at": "2026-09-19T00:21:42.452804+00:00",
+ "source": "tools/fixed_panel_calibration.py --chassis production=D:/project/Kaggriculture.fixed-panel-calibration/main.py=8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138 --chassis v46=D:/project/kaggriculture/.research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py=735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6 --chassis pipe7=D:/project/Kaggriculture.fixed-panel-calibration/.research/frozen_parents/pipe7_repaired_main.py=5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0 --examiner tschinkel=D:/project/Kaggriculture.fixed-panel-calibration/tests/fixtures/submissions/tschinkel/main.py=e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e --pair production vs pipe7 --pair production vs v46 --pair pipe7 vs v46 --clusters 6736-6783 --mirror-seeds 6800-6811 --mirror-pair production vs pipe7 --workers 4 --out src/agent/experiments/results/fixed_panel_calibration_20260919",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "chassis": {
+  "production": {
+   "path": "D:\\project\\Kaggriculture.fixed-panel-calibration\\main.py",
+   "source_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138"
+  },
+  "v46": {
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s\\capture-b1kpxtll\\main.py",
+   "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6"
+  },
+  "pipe7": {
+   "path": "D:\\project\\Kaggriculture.fixed-panel-calibration\\.research\\frozen_parents\\pipe7_repaired_main.py",
+   "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+  },
+  "tschinkel": {
+   "path": "D:\\project\\Kaggriculture.fixed-panel-calibration\\tests\\fixtures\\submissions\\tschinkel\\main.py",
+   "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+  }
+ },
+ "protocol_seat": 0,
+ "cluster_seeds": [
+  6736,
+  6783
+ ],
+ "mirror_seeds": "6800-6811",
+ "episodes_expected": 312,
+ "episodes_done": 312,
+ "failed": [],
+ "non_done_status_rows": [],
+ "wall_seconds": 607.1665758000163,
+ "pairings": [
+  {
+   "pairing": "production vs pipe7",
+   "reference": "production",
+   "compared": "pipe7",
+   "clusters": 48,
+   "mean_cash": {
+    "production": 93403.9,
+    "pipe7": 102058.5
+   },
+   "mean_gap_pct_of_reference": 10.111,
+   "standard_deviation_pct": 8.146,
+   "standard_error_pct": 1.176,
+   "bootstrap_95_interval_pct": [
+    7.996,
+    12.561
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 3.292,
+   "sign_agreement_share": 1.0,
+   "win_draw_loss_for_compared": "48W/0D/0L",
+   "per_cluster_gap_pct": {
+    "6736": 4.83,
+    "6737": 10.7,
+    "6738": 3.49,
+    "6739": 1.89,
+    "6740": 15.07,
+    "6741": 8.87,
+    "6742": 3.41,
+    "6743": 8.69,
+    "6744": 8.0,
+    "6745": 2.87,
+    "6746": 0.76,
+    "6747": 3.44,
+    "6748": 8.12,
+    "6749": 5.64,
+    "6750": 10.84,
+    "6751": 27.69,
+    "6752": 17.96,
+    "6753": 20.8,
+    "6754": 10.87,
+    "6755": 9.8,
+    "6756": 8.29,
+    "6757": 16.11,
+    "6758": 7.85,
+    "6759": 5.91,
+    "6760": 15.46,
+    "6761": 6.5,
+    "6762": 3.23,
+    "6763": 6.57,
+    "6764": 19.26,
+    "6765": 9.28,
+    "6766": 18.37,
+    "6767": 8.26,
+    "6768": 9.53,
+    "6769": 3.07,
+    "6770": 38.31,
+    "6771": 2.61,
+    "6772": 9.77,
+    "6773": 11.5,
+    "6774": 5.0,
+    "6775": 8.18,
+    "6776": 4.48,
+    "6777": 16.69,
+    "6778": 6.61,
+    "6779": 37.89,
+    "6780": 2.96,
+    "6781": 8.86,
+    "6782": 5.67,
+    "6783": 5.37
+   }
+  },
+  {
+   "pairing": "production vs v46",
+   "reference": "production",
+   "compared": "v46",
+   "clusters": 48,
+   "mean_cash": {
+    "production": 93302.6,
+    "v46": 101760.6
+   },
+   "mean_gap_pct_of_reference": 9.9,
+   "standard_deviation_pct": 8.2,
+   "standard_error_pct": 1.184,
+   "bootstrap_95_interval_pct": [
+    7.772,
+    12.367
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 3.314,
+   "sign_agreement_share": 1.0,
+   "win_draw_loss_for_compared": "48W/0D/0L",
+   "per_cluster_gap_pct": {
+    "6736": 4.41,
+    "6737": 9.97,
+    "6738": 3.2,
+    "6739": 1.65,
+    "6740": 15.02,
+    "6741": 8.34,
+    "6742": 3.2,
+    "6743": 8.4,
+    "6744": 7.98,
+    "6745": 2.66,
+    "6746": 0.36,
+    "6747": 3.08,
+    "6748": 7.92,
+    "6749": 5.56,
+    "6750": 10.53,
+    "6751": 27.48,
+    "6752": 17.91,
+    "6753": 20.87,
+    "6754": 10.56,
+    "6755": 10.08,
+    "6756": 8.04,
+    "6757": 16.38,
+    "6758": 8.04,
+    "6759": 5.72,
+    "6760": 15.38,
+    "6761": 6.04,
+    "6762": 3.17,
+    "6763": 6.72,
+    "6764": 18.91,
+    "6765": 9.28,
+    "6766": 18.31,
+    "6767": 8.05,
+    "6768": 9.07,
+    "6769": 2.81,
+    "6770": 38.26,
+    "6771": 2.09,
+    "6772": 9.65,
+    "6773": 11.34,
+    "6774": 4.77,
+    "6775": 7.54,
+    "6776": 3.8,
+    "6777": 16.26,
+    "6778": 6.45,
+    "6779": 37.72,
+    "6780": 2.5,
+    "6781": 8.75,
+    "6782": 5.79,
+    "6783": 5.21
+   }
+  },
+  {
+   "pairing": "pipe7 vs v46",
+   "reference": "pipe7",
+   "compared": "v46",
+   "clusters": 48,
+   "mean_cash": {
+    "pipe7": 98789.6,
+    "v46": 99448.8
+   },
+   "mean_gap_pct_of_reference": 0.758,
+   "standard_deviation_pct": 1.096,
+   "standard_error_pct": 0.158,
+   "bootstrap_95_interval_pct": [
+    0.491,
+    1.099
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 0.443,
+   "sign_agreement_share": 0.958,
+   "win_draw_loss_for_compared": "46W/0D/2L",
+   "per_cluster_gap_pct": {
+    "6736": 0.28,
+    "6737": 0.59,
+    "6738": 0.58,
+    "6739": 0.34,
+    "6740": 1.41,
+    "6741": 0.37,
+    "6742": 1.05,
+    "6743": 0.66,
+    "6744": 0.24,
+    "6745": 0.25,
+    "6746": 0.3,
+    "6747": 0.22,
+    "6748": 0.57,
+    "6749": 2.75,
+    "6750": 0.62,
+    "6751": 6.25,
+    "6752": 1.1,
+    "6753": 0.16,
+    "6754": 0.2,
+    "6755": 0.42,
+    "6756": 1.45,
+    "6757": 0.63,
+    "6758": 0.55,
+    "6759": 0.77,
+    "6760": 4.35,
+    "6761": 0.91,
+    "6762": 0.39,
+    "6763": 0.42,
+    "6764": 0.71,
+    "6765": 0.07,
+    "6766": 1.04,
+    "6767": 0.13,
+    "6768": 0.59,
+    "6769": 0.31,
+    "6770": -0.49,
+    "6771": 0.37,
+    "6772": 0.27,
+    "6773": 0.16,
+    "6774": 0.22,
+    "6775": 0.57,
+    "6776": 0.54,
+    "6777": 0.43,
+    "6778": 0.66,
+    "6779": -0.27,
+    "6780": 1.02,
+    "6781": 0.43,
+    "6782": 1.29,
+    "6783": 0.49
+   }
+  },
+  {
+   "pairing": "pipe7 field vs tschinkel",
+   "reference": "pipe7",
+   "compared": "tschinkel",
+   "clusters": 48,
+   "mean_cash": {
+    "pipe7": 102141.1,
+    "tschinkel": 88598.7
+   },
+   "mean_gap_pct_of_reference": -13.62,
+   "standard_deviation_pct": 6.437,
+   "standard_error_pct": 0.929,
+   "bootstrap_95_interval_pct": [
+    -15.485,
+    -11.868
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 2.601,
+   "sign_agreement_share": 1.0,
+   "win_draw_loss_for_compared": "0W/0D/48L",
+   "per_cluster_gap_pct": {
+    "6736": -11.04,
+    "6737": -24.86,
+    "6738": -1.9,
+    "6739": -13.15,
+    "6740": -10.54,
+    "6741": -15.74,
+    "6742": -5.95,
+    "6743": -20.82,
+    "6744": -18.39,
+    "6745": -12.11,
+    "6746": -10.62,
+    "6747": -8.0,
+    "6748": -10.97,
+    "6749": -5.82,
+    "6750": -12.37,
+    "6751": -22.03,
+    "6752": -18.73,
+    "6753": -20.08,
+    "6754": -15.71,
+    "6755": -20.54,
+    "6756": -13.39,
+    "6757": -19.79,
+    "6758": -11.6,
+    "6759": -10.0,
+    "6760": -17.91,
+    "6761": -13.98,
+    "6762": -7.62,
+    "6763": -10.95,
+    "6764": -17.6,
+    "6765": -17.47,
+    "6766": -16.16,
+    "6767": -14.1,
+    "6768": -17.45,
+    "6769": -3.47,
+    "6770": -29.39,
+    "6771": -4.35,
+    "6772": -11.52,
+    "6773": -15.34,
+    "6774": -8.16,
+    "6775": -13.9,
+    "6776": -9.38,
+    "6777": -19.96,
+    "6778": -11.18,
+    "6779": -31.02,
+    "6780": -8.79,
+    "6781": -1.2,
+    "6782": -8.52,
+    "6783": -10.16
+   }
+  },
+  {
+   "pairing": "production field vs tschinkel",
+   "reference": "production",
+   "compared": "tschinkel",
+   "clusters": 48,
+   "mean_cash": {
+    "production": 97488.2,
+    "tschinkel": 88040.4
+   },
+   "mean_gap_pct_of_reference": -9.948,
+   "standard_deviation_pct": 4.151,
+   "standard_error_pct": 0.599,
+   "bootstrap_95_interval_pct": [
+    -11.11,
+    -8.793
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 1.678,
+   "sign_agreement_share": 1.0,
+   "win_draw_loss_for_compared": "0W/0D/48L",
+   "per_cluster_gap_pct": {
+    "6736": -10.09,
+    "6737": -20.44,
+    "6738": -2.71,
+    "6739": -14.57,
+    "6740": -6.91,
+    "6741": -13.62,
+    "6742": -8.58,
+    "6743": -14.54,
+    "6744": -15.33,
+    "6745": -12.09,
+    "6746": -13.7,
+    "6747": -7.23,
+    "6748": -6.85,
+    "6749": -1.91,
+    "6750": -9.17,
+    "6751": -8.0,
+    "6752": -9.24,
+    "6753": -6.82,
+    "6754": -9.76,
+    "6755": -17.3,
+    "6756": -14.51,
+    "6757": -11.31,
+    "6758": -11.37,
+    "6759": -10.24,
+    "6760": -8.51,
+    "6761": -13.94,
+    "6762": -9.16,
+    "6763": -11.82,
+    "6764": -6.14,
+    "6765": -15.55,
+    "6766": -3.11,
+    "6767": -10.43,
+    "6768": -14.79,
+    "6769": -3.58,
+    "6770": -4.82,
+    "6771": -4.22,
+    "6772": -10.12,
+    "6773": -13.24,
+    "6774": -6.51,
+    "6775": -14.17,
+    "6776": -8.81,
+    "6777": -9.98,
+    "6778": -10.04,
+    "6779": -9.36,
+    "6780": -10.53,
+    "6781": -1.25,
+    "6782": -11.05,
+    "6783": -10.11
+   }
+  },
+  {
+   "pairing": "v46 field vs tschinkel",
+   "reference": "v46",
+   "compared": "tschinkel",
+   "clusters": 48,
+   "mean_cash": {
+    "v46": 101931.2,
+    "tschinkel": 88576.8
+   },
+   "mean_gap_pct_of_reference": -13.457,
+   "standard_deviation_pct": 6.408,
+   "standard_error_pct": 0.925,
+   "bootstrap_95_interval_pct": [
+    -15.322,
+    -11.71
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 2.59,
+   "sign_agreement_share": 1.0,
+   "win_draw_loss_for_compared": "0W/0D/48L",
+   "per_cluster_gap_pct": {
+    "6736": -10.88,
+    "6737": -24.52,
+    "6738": -1.85,
+    "6739": -12.79,
+    "6740": -10.42,
+    "6741": -15.41,
+    "6742": -5.81,
+    "6743": -20.78,
+    "6744": -18.26,
+    "6745": -12.02,
+    "6746": -10.32,
+    "6747": -7.79,
+    "6748": -10.8,
+    "6749": -5.87,
+    "6750": -12.4,
+    "6751": -22.04,
+    "6752": -18.79,
+    "6753": -19.92,
+    "6754": -15.59,
+    "6755": -20.32,
+    "6756": -13.22,
+    "6757": -19.58,
+    "6758": -11.25,
+    "6759": -10.24,
+    "6760": -18.02,
+    "6761": -13.53,
+    "6762": -7.93,
+    "6763": -10.78,
+    "6764": -17.28,
+    "6765": -17.22,
+    "6766": -15.98,
+    "6767": -13.82,
+    "6768": -16.96,
+    "6769": -3.23,
+    "6770": -29.3,
+    "6771": -4.13,
+    "6772": -11.41,
+    "6773": -15.19,
+    "6774": -8.37,
+    "6775": -13.45,
+    "6776": -9.2,
+    "6777": -19.39,
+    "6778": -10.77,
+    "6779": -30.9,
+    "6780": -8.54,
+    "6781": -1.08,
+    "6782": -8.63,
+    "6783": -9.97
+   }
+  }
+ ],
+ "seat_duplication_check": {
+  "seeds_tested": 12,
+  "exact_duplicates": 12,
+  "mismatched_seeds": []
+ },
+ "episodes": [
+  {
+   "kind": "panel",
+   "seed": 6736,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 95149.0,
+   "right_cash": 99747.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6737,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 63489.0,
+   "right_cash": 70283.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6738,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 137425.0,
+   "right_cash": 142217.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6739,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 86769.0,
+   "right_cash": 88408.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "BAKERY",
+    "YARN_STORE",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6740,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 62140.0,
+   "right_cash": 71503.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6741,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 67795.0,
+   "right_cash": 73807.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6742,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 107783.0,
+   "right_cash": 111458.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6743,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 67092.0,
+   "right_cash": 72923.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6744,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 83715.0,
+   "right_cash": 90416.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6745,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 106451.0,
+   "right_cash": 109501.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "YARN_STORE",
+    "BAKERY",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6746,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 130795.0,
+   "right_cash": 131792.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6747,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 122522.0,
+   "right_cash": 126733.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6748,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 129478.0,
+   "right_cash": 139992.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6749,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 118743.0,
+   "right_cash": 125441.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6750,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 66789.0,
+   "right_cash": 74026.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6751,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 43761.0,
+   "right_cash": 55880.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "BAKERY",
+    "BAKERY",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6752,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 53665.0,
+   "right_cash": 63302.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6753,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 132388.0,
+   "right_cash": 159921.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6754,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 100324.0,
+   "right_cash": 111230.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6755,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 134446.0,
+   "right_cash": 147617.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6756,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 76587.0,
+   "right_cash": 82935.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6757,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 75192.0,
+   "right_cash": 87306.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "PET_CAFE",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6758,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 94422.0,
+   "right_cash": 101835.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6759,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 99081.0,
+   "right_cash": 104932.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6760,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 64690.0,
+   "right_cash": 74694.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6761,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 82968.0,
+   "right_cash": 88361.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6762,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 109704.0,
+   "right_cash": 113245.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6763,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 114897.0,
+   "right_cash": 122440.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6764,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 56825.0,
+   "right_cash": 67768.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6765,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 84228.0,
+   "right_cash": 92045.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6766,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 86338.0,
+   "right_cash": 102194.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "PET_CAFE",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6767,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 111329.0,
+   "right_cash": 120524.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6768,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 73328.0,
+   "right_cash": 80319.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6769,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 121844.0,
+   "right_cash": 125585.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "BAKERY",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6770,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 88499.0,
+   "right_cash": 122404.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6771,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 134912.0,
+   "right_cash": 138432.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6772,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 82232.0,
+   "right_cash": 90264.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "BAKERY",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6773,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 79926.0,
+   "right_cash": 89117.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6774,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 109350.0,
+   "right_cash": 114820.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6775,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 73614.0,
+   "right_cash": 79638.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6776,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 102235.0,
+   "right_cash": 106811.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6777,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 43094.0,
+   "right_cash": 50288.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "PET_CAFE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "BAKERY",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6778,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 95627.0,
+   "right_cash": 101952.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6779,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 106352.0,
+   "right_cash": 146653.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6780,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 108065.0,
+   "right_cash": 111263.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6781,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 91616.0,
+   "right_cash": 99732.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6782,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 96926.0,
+   "right_cash": 102421.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6783,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 108785.0,
+   "right_cash": 114632.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6736,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 95099.0,
+   "right_cash": 99290.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6737,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 63581.0,
+   "right_cash": 69922.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6738,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 137329.0,
+   "right_cash": 141719.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6739,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 86646.0,
+   "right_cash": 88074.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "BAKERY",
+    "YARN_STORE",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6740,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 62112.0,
+   "right_cash": 71443.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6741,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 68018.0,
+   "right_cash": 73691.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6742,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 107764.0,
+   "right_cash": 111214.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6743,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 67127.0,
+   "right_cash": 72763.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6744,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 83673.0,
+   "right_cash": 90354.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6745,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 106150.0,
+   "right_cash": 108978.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "YARN_STORE",
+    "BAKERY",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6746,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 130501.0,
+   "right_cash": 130965.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6747,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 122431.0,
+   "right_cash": 126201.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6748,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 129406.0,
+   "right_cash": 139661.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6749,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 118738.0,
+   "right_cash": 125336.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6750,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 66514.0,
+   "right_cash": 73516.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6751,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 43789.0,
+   "right_cash": 55821.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "BAKERY",
+    "BAKERY",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6752,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 53643.0,
+   "right_cash": 63250.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6753,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 132212.0,
+   "right_cash": 159808.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6754,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 100258.0,
+   "right_cash": 110843.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6755,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 133945.0,
+   "right_cash": 147446.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6756,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 75985.0,
+   "right_cash": 82093.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6757,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 74735.0,
+   "right_cash": 86978.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "PET_CAFE",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6758,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 94241.0,
+   "right_cash": 101817.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6759,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 98823.0,
+   "right_cash": 104472.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6760,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 64698.0,
+   "right_cash": 74646.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6761,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 82891.0,
+   "right_cash": 87898.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6762,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 110073.0,
+   "right_cash": 113565.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6763,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 114667.0,
+   "right_cash": 122368.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6764,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 56888.0,
+   "right_cash": 67643.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6765,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 84115.0,
+   "right_cash": 91917.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6766,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 86293.0,
+   "right_cash": 102093.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "PET_CAFE",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6767,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 111294.0,
+   "right_cash": 120255.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6768,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 73103.0,
+   "right_cash": 79737.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6769,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 121758.0,
+   "right_cash": 125183.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "BAKERY",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6770,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 88479.0,
+   "right_cash": 122330.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6771,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 135007.0,
+   "right_cash": 137827.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6772,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 82194.0,
+   "right_cash": 90127.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "BAKERY",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6773,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 79906.0,
+   "right_cash": 88964.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6774,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 109350.0,
+   "right_cash": 114566.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6775,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 73498.0,
+   "right_cash": 79038.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6776,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 102343.0,
+   "right_cash": 106236.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6777,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 43131.0,
+   "right_cash": 50143.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "PET_CAFE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "BAKERY",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6778,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 95208.0,
+   "right_cash": 101352.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6779,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 106299.0,
+   "right_cash": 146390.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6780,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 107798.0,
+   "right_cash": 110496.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6781,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 91555.0,
+   "right_cash": 99570.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6782,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 96828.0,
+   "right_cash": 102431.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6783,
+   "seat": 0,
+   "left": "production",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 108428.0,
+   "right_cash": 114080.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6736,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 96693.0,
+   "right_cash": 96961.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6737,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 70663.0,
+   "right_cash": 71081.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6738,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 137788.0,
+   "right_cash": 138582.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6739,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 87895.0,
+   "right_cash": 88196.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "BAKERY",
+    "YARN_STORE",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6740,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 85885.0,
+   "right_cash": 87099.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6741,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 72649.0,
+   "right_cash": 72917.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6742,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 114095.0,
+   "right_cash": 115292.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6743,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 75640.0,
+   "right_cash": 76138.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6744,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 87170.0,
+   "right_cash": 87383.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6745,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 103141.0,
+   "right_cash": 103402.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "YARN_STORE",
+    "BAKERY",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6746,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 124264.0,
+   "right_cash": 124636.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6747,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 123610.0,
+   "right_cash": 123876.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6748,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 135063.0,
+   "right_cash": 135837.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6749,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 124681.0,
+   "right_cash": 128108.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6750,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 73409.0,
+   "right_cash": 73862.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6751,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 52661.0,
+   "right_cash": 55951.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "BAKERY",
+    "BAKERY",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6752,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 62398.0,
+   "right_cash": 63085.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6753,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 142007.0,
+   "right_cash": 142228.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "YARN_STORE",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6754,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 111978.0,
+   "right_cash": 112207.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6755,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 113339.0,
+   "right_cash": 113820.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "YARN_STORE",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6756,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 78113.0,
+   "right_cash": 79247.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6757,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 83294.0,
+   "right_cash": 83821.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "PET_CAFE",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6758,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 97450.0,
+   "right_cash": 97990.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6759,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 102791.0,
+   "right_cash": 103586.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6760,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 74934.0,
+   "right_cash": 78192.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6761,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 85831.0,
+   "right_cash": 86615.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6762,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 115735.0,
+   "right_cash": 116188.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6763,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 117517.0,
+   "right_cash": 118006.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6764,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 66697.0,
+   "right_cash": 67173.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6765,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 87693.0,
+   "right_cash": 87756.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6766,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 92514.0,
+   "right_cash": 93476.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "PET_CAFE",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6767,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 118715.0,
+   "right_cash": 118869.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6768,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 82764.0,
+   "right_cash": 83251.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6769,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 122846.0,
+   "right_cash": 123228.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "BAKERY",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6770,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 113847.0,
+   "right_cash": 113289.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6771,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 136228.0,
+   "right_cash": 136729.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6772,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 87557.0,
+   "right_cash": 87796.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "BAKERY",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6773,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 86717.0,
+   "right_cash": 86854.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6774,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 113925.0,
+   "right_cash": 114171.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6775,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 77432.0,
+   "right_cash": 77871.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6776,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 104184.0,
+   "right_cash": 104751.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6777,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 49169.0,
+   "right_cash": 49381.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "PET_CAFE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "BAKERY",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6778,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 98154.0,
+   "right_cash": 98806.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6779,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 129089.0,
+   "right_cash": 128735.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6780,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 109406.0,
+   "right_cash": 110521.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6781,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 97421.0,
+   "right_cash": 97844.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6782,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 103778.0,
+   "right_cash": 105114.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "panel",
+   "seed": 6783,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "v46",
+   "status": "done",
+   "left_cash": 113073.0,
+   "right_cash": 113622.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6736,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 99786.0,
+   "right_cash": 88771.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6737,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 73108.0,
+   "right_cash": 54933.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6738,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 139205.0,
+   "right_cash": 136558.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6739,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 89857.0,
+   "right_cash": 78038.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "BAKERY",
+    "YARN_STORE",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6740,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 84731.0,
+   "right_cash": 75797.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6741,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 76643.0,
+   "right_cash": 64581.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6742,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 109636.0,
+   "right_cash": 103118.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6743,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 74198.0,
+   "right_cash": 58753.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6744,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 96345.0,
+   "right_cash": 78624.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6745,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 109429.0,
+   "right_cash": 96180.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "YARN_STORE",
+    "BAKERY",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6746,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 118212.0,
+   "right_cash": 105653.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6747,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 126976.0,
+   "right_cash": 116817.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6748,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 136632.0,
+   "right_cash": 121638.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6749,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 123435.0,
+   "right_cash": 116252.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6750,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 74430.0,
+   "right_cash": 65225.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6751,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 56052.0,
+   "right_cash": 43703.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "BAKERY",
+    "BAKERY",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6752,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 64641.0,
+   "right_cash": 52531.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6753,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 159787.0,
+   "right_cash": 127705.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6754,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 111815.0,
+   "right_cash": 94245.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6755,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 137229.0,
+   "right_cash": 109048.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6756,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 87412.0,
+   "right_cash": 75710.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6757,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 94209.0,
+   "right_cash": 75566.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "PET_CAFE",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6758,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 93299.0,
+   "right_cash": 82478.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6759,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 97388.0,
+   "right_cash": 87652.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6760,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 76476.0,
+   "right_cash": 62780.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6761,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 89443.0,
+   "right_cash": 76939.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6762,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 114384.0,
+   "right_cash": 105665.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6763,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 113329.0,
+   "right_cash": 100921.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6764,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 68095.0,
+   "right_cash": 56113.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6765,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 93255.0,
+   "right_cash": 76959.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6766,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 101724.0,
+   "right_cash": 85287.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "PET_CAFE",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6767,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 121339.0,
+   "right_cash": 104226.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6768,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 83897.0,
+   "right_cash": 69257.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6769,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 125621.0,
+   "right_cash": 121262.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "BAKERY",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6770,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 123048.0,
+   "right_cash": 86880.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6771,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 138268.0,
+   "right_cash": 132252.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6772,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 89211.0,
+   "right_cash": 78933.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "BAKERY",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6773,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 94330.0,
+   "right_cash": 79863.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6774,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 115425.0,
+   "right_cash": 106004.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6775,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 81051.0,
+   "right_cash": 69785.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6776,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 107836.0,
+   "right_cash": 97721.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6777,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 52445.0,
+   "right_cash": 41977.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "PET_CAFE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "BAKERY",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6778,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 104164.0,
+   "right_cash": 92514.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6779,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 146462.0,
+   "right_cash": 101030.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6780,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 111375.0,
+   "right_cash": 101587.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6781,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 96097.0,
+   "right_cash": 94946.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6782,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 102160.0,
+   "right_cash": 93452.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6783,
+   "seat": 0,
+   "left": "pipe7",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 118885.0,
+   "right_cash": 106807.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6736,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 100685.0,
+   "right_cash": 90530.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6737,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 68787.0,
+   "right_cash": 54726.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6738,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 140012.0,
+   "right_cash": 136223.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6739,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 90843.0,
+   "right_cash": 77609.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "BAKERY",
+    "YARN_STORE",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6740,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 66535.0,
+   "right_cash": 61936.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6741,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 75261.0,
+   "right_cash": 65008.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6742,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 104879.0,
+   "right_cash": 95877.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6743,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 68119.0,
+   "right_cash": 58214.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6744,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 94128.0,
+   "right_cash": 79699.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6745,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 111495.0,
+   "right_cash": 98020.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "YARN_STORE",
+    "BAKERY",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6746,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 124913.0,
+   "right_cash": 107806.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6747,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 126310.0,
+   "right_cash": 117172.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6748,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 132006.0,
+   "right_cash": 122966.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6749,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 118512.0,
+   "right_cash": 116252.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6750,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 71113.0,
+   "right_cash": 64595.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6751,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 47712.0,
+   "right_cash": 43895.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "BAKERY",
+    "BAKERY",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6752,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 57799.0,
+   "right_cash": 52460.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6753,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 142405.0,
+   "right_cash": 132691.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6754,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 98762.0,
+   "right_cash": 89126.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6755,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 126096.0,
+   "right_cash": 104287.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6756,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 89190.0,
+   "right_cash": 76251.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6757,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 87814.0,
+   "right_cash": 77884.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "PET_CAFE",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6758,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 94315.0,
+   "right_cash": 83587.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6759,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 97752.0,
+   "right_cash": 87738.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6760,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 68076.0,
+   "right_cash": 62284.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6761,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 89016.0,
+   "right_cash": 76610.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6762,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 113767.0,
+   "right_cash": 103342.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6763,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 114335.0,
+   "right_cash": 100817.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6764,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 60351.0,
+   "right_cash": 56646.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6765,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 92575.0,
+   "right_cash": 78180.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6766,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 81564.0,
+   "right_cash": 79031.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "PET_CAFE",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6767,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 117763.0,
+   "right_cash": 105479.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6768,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 77643.0,
+   "right_cash": 66160.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6769,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 126174.0,
+   "right_cash": 121653.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "BAKERY",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6770,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 89138.0,
+   "right_cash": 84845.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6771,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 138963.0,
+   "right_cash": 133102.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6772,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 88032.0,
+   "right_cash": 79121.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "BAKERY",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6773,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 92588.0,
+   "right_cash": 80332.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6774,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 113157.0,
+   "right_cash": 105787.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6775,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 81048.0,
+   "right_cash": 69567.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6776,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 107611.0,
+   "right_cash": 98130.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6777,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 47387.0,
+   "right_cash": 42657.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "PET_CAFE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "BAKERY",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6778,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 104083.0,
+   "right_cash": 93628.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6779,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 113718.0,
+   "right_cash": 103069.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6780,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 112577.0,
+   "right_cash": 100728.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6781,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 96127.0,
+   "right_cash": 94930.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6782,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 99783.0,
+   "right_cash": 88755.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6783,
+   "seat": 0,
+   "left": "production",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 118517.0,
+   "right_cash": 106535.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6736,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 99700.0,
+   "right_cash": 88853.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6737,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 72796.0,
+   "right_cash": 54950.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6738,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 139089.0,
+   "right_cash": 136520.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6739,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 89489.0,
+   "right_cash": 78040.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "BAKERY",
+    "YARN_STORE",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6740,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 84594.0,
+   "right_cash": 75777.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6741,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 76428.0,
+   "right_cash": 64649.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6742,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 109472.0,
+   "right_cash": 103113.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6743,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 74384.0,
+   "right_cash": 58924.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6744,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 96159.0,
+   "right_cash": 78605.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6745,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 108975.0,
+   "right_cash": 95881.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "YARN_STORE",
+    "BAKERY",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6746,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 117676.0,
+   "right_cash": 105535.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6747,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 126609.0,
+   "right_cash": 116744.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6748,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 136345.0,
+   "right_cash": 121621.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6749,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 123394.0,
+   "right_cash": 116151.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6750,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 74386.0,
+   "right_cash": 65163.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6751,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 56237.0,
+   "right_cash": 43844.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "BAKERY",
+    "BAKERY",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6752,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 64639.0,
+   "right_cash": 52491.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6753,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 159471.0,
+   "right_cash": 127697.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6754,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 111352.0,
+   "right_cash": 93994.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6755,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 136837.0,
+   "right_cash": 109034.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6756,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 86816.0,
+   "right_cash": 75343.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6757,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 93740.0,
+   "right_cash": 75386.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "PET_CAFE",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6758,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 92952.0,
+   "right_cash": 82498.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6759,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 97141.0,
+   "right_cash": 87196.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6760,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 76568.0,
+   "right_cash": 62768.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6761,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 89109.0,
+   "right_cash": 77051.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6762,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 114996.0,
+   "right_cash": 105876.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6763,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 113068.0,
+   "right_cash": 100875.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6764,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 68191.0,
+   "right_cash": 56407.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6765,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 92951.0,
+   "right_cash": 76945.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6766,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 101477.0,
+   "right_cash": 85259.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "PET_CAFE",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6767,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 121403.0,
+   "right_cash": 104628.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6768,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 83294.0,
+   "right_cash": 69165.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6769,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 125306.0,
+   "right_cash": 121256.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "BAKERY",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6770,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 122835.0,
+   "right_cash": 86845.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6771,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 138124.0,
+   "right_cash": 132419.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6772,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 89141.0,
+   "right_cash": 78970.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "BAKERY",
+    "BAKERY",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6773,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 94191.0,
+   "right_cash": 79884.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6774,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 115656.0,
+   "right_cash": 105972.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6775,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 80621.0,
+   "right_cash": 69776.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6776,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 107950.0,
+   "right_cash": 98022.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "PET_CAFE",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6777,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 52109.0,
+   "right_cash": 42003.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BAKERY",
+    "PET_CAFE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "BAKERY",
+    "BAKERY",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6778,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 103417.0,
+   "right_cash": 92274.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BAKERY"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6779,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 146290.0,
+   "right_cash": 101089.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6780,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 110885.0,
+   "right_cash": 101410.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6781,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 95923.0,
+   "right_cash": 94883.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6782,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 102124.0,
+   "right_cash": 93312.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "field",
+   "seed": 6783,
+   "seat": 0,
+   "left": "v46",
+   "right": "tschinkel",
+   "status": "done",
+   "left_cash": 118387.0,
+   "right_cash": 106588.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6800,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 84407.0,
+   "right_cash": 89669.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "YARN_STORE",
+    "PET_CAFE",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6800,
+   "seat": 1,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 84407.0,
+   "right_cash": 89669.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "FARMERS_MARKET",
+    "YARN_STORE",
+    "PET_CAFE",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "YARN_STORE"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6801,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 98098.0,
+   "right_cash": 109734.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "YARN_STORE",
+    "PET_CAFE",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6801,
+   "seat": 1,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 98098.0,
+   "right_cash": 109734.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "YARN_STORE",
+    "PET_CAFE",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6802,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 62822.0,
+   "right_cash": 69308.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "BAKERY",
+    "PET_CAFE",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6802,
+   "seat": 1,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 62822.0,
+   "right_cash": 69308.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "BAKERY",
+    "PET_CAFE",
+    "PET_CAFE"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6803,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 158030.0,
+   "right_cash": 161338.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6803,
+   "seat": 1,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 158030.0,
+   "right_cash": 161338.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6804,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 106728.0,
+   "right_cash": 109853.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6804,
+   "seat": 1,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 106728.0,
+   "right_cash": 109853.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6805,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 95551.0,
+   "right_cash": 105075.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "PET_CAFE",
+    "BAKERY",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6805,
+   "seat": 1,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 95551.0,
+   "right_cash": 105075.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "YARN_STORE",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT",
+    "PET_CAFE",
+    "BAKERY",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6806,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 75803.0,
+   "right_cash": 86943.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6806,
+   "seat": 1,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 75803.0,
+   "right_cash": 86943.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "PIZZA_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6807,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 69894.0,
+   "right_cash": 75057.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6807,
+   "seat": 1,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 69894.0,
+   "right_cash": 75057.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "PIZZA_SHOP",
+    "BAKERY",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET",
+    "YARN_STORE",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6808,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 158651.0,
+   "right_cash": 161986.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6808,
+   "seat": 1,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 158651.0,
+   "right_cash": 161986.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "SMOOTHIE_SHOP",
+    "SMOOTHIE_SHOP",
+    "PET_CAFE",
+    "FARMERS_MARKET",
+    "BRUNCH_SPOT"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6809,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 118988.0,
+   "right_cash": 127378.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6809,
+   "seat": 1,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 118988.0,
+   "right_cash": 127378.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "PIZZA_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6810,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 102703.0,
+   "right_cash": 107413.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6810,
+   "seat": 1,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 102703.0,
+   "right_cash": 107413.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6811,
+   "seat": 0,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 70683.0,
+   "right_cash": 78681.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "PET_CAFE",
+    "BAKERY",
+    "PET_CAFE",
+    "PIZZA_SHOP"
+   ]
+  },
+  {
+   "kind": "mirror",
+   "seed": 6811,
+   "seat": 1,
+   "left": "production",
+   "right": "pipe7",
+   "status": "done",
+   "left_cash": 70683.0,
+   "right_cash": 78681.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "shops": [
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "BAKERY",
+    "PET_CAFE",
+    "PET_CAFE",
+    "BAKERY",
+    "PET_CAFE",
+    "PIZZA_SHOP"
+   ]
+  }
+ ]
+}
