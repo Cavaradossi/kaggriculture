@@ -1,0 +1,229 @@
+{
+ "schema_version": 1,
+ "kind": "fixed_panel_calibration_decision",
+ "card": "CARD-FIXED-PANEL-CALIBRATION-20260919",
+ "card_class": "FOUNDATION",
+ "branch": "exp/win/fixed-panel-calibration",
+ "prereg_commits": [
+  "7b20ae6",
+  "a87c464"
+ ],
+ "decided_at_utc": "2026-09-19T00:29:50Z",
+ "decision": "DECIDED_PANEL_CALIBRATED_HEAD_TO_HEAD_DEFICIT_CONFIRMED_PREDICTION_MISSED_NARROWLY",
+ "submission_capable": false,
+ "upload": false,
+ "measurement": {
+  "episodes": 312,
+  "episodes_expected": 312,
+  "failed": 0,
+  "non_done": 0,
+  "clusters_per_pairing": 48,
+  "cluster_seeds": [
+   6736,
+   6783
+  ],
+  "mirror_seeds": "6800-6811",
+  "protocol_seat": 0,
+  "wall_seconds": 607.1665758000163,
+  "seconds_per_episode_per_worker": 7.78
+ },
+ "seat_duplication": {
+  "result": {
+   "seeds_tested": 12,
+   "exact_duplicates": 12,
+   "mismatched_seeds": []
+  },
+  "ruling": "12 of 12 mirror seeds gave identical cash for both chassis. The opposite seat of the same seed is a duplicate, not a second observation. Standard errors computed over seat-doubled cells in earlier cards were optimistic by a factor of about 1.41, and the seed cluster is the only valid unit of analysis."
+ },
+ "head_to_head_panel": {
+  "production vs pipe7": {
+   "clusters": 48,
+   "reference": "production",
+   "compared": "pipe7",
+   "mean_gap_pct_of_reference": 10.111,
+   "standard_deviation_pct": 8.146,
+   "standard_error_pct": 1.176,
+   "bootstrap_95_interval_pct": [
+    7.996,
+    12.561
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 3.292,
+   "sign_agreement_share": 1.0,
+   "win_draw_loss_for_compared": "48W/0D/0L",
+   "mean_cash": {
+    "production": 93403.9,
+    "pipe7": 102058.5
+   }
+  },
+  "production vs v46": {
+   "clusters": 48,
+   "reference": "production",
+   "compared": "v46",
+   "mean_gap_pct_of_reference": 9.9,
+   "standard_deviation_pct": 8.2,
+   "standard_error_pct": 1.184,
+   "bootstrap_95_interval_pct": [
+    7.772,
+    12.367
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 3.314,
+   "sign_agreement_share": 1.0,
+   "win_draw_loss_for_compared": "48W/0D/0L",
+   "mean_cash": {
+    "production": 93302.6,
+    "v46": 101760.6
+   }
+  },
+  "pipe7 vs v46": {
+   "clusters": 48,
+   "reference": "pipe7",
+   "compared": "v46",
+   "mean_gap_pct_of_reference": 0.758,
+   "standard_deviation_pct": 1.096,
+   "standard_error_pct": 0.158,
+   "bootstrap_95_interval_pct": [
+    0.491,
+    1.099
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 0.443,
+   "sign_agreement_share": 0.958,
+   "win_draw_loss_for_compared": "46W/0D/2L",
+   "mean_cash": {
+    "pipe7": 98789.6,
+    "v46": 99448.8
+   }
+  }
+ },
+ "field_score_panel": {
+  "pipe7 field vs tschinkel": {
+   "clusters": 48,
+   "reference": "pipe7",
+   "compared": "tschinkel",
+   "mean_gap_pct_of_reference": -13.62,
+   "standard_deviation_pct": 6.437,
+   "standard_error_pct": 0.929,
+   "bootstrap_95_interval_pct": [
+    -15.485,
+    -11.868
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 2.601,
+   "sign_agreement_share": 1.0,
+   "win_draw_loss_for_compared": "0W/0D/48L",
+   "mean_cash": {
+    "pipe7": 102141.1,
+    "tschinkel": 88598.7
+   }
+  },
+  "production field vs tschinkel": {
+   "clusters": 48,
+   "reference": "production",
+   "compared": "tschinkel",
+   "mean_gap_pct_of_reference": -9.948,
+   "standard_deviation_pct": 4.151,
+   "standard_error_pct": 0.599,
+   "bootstrap_95_interval_pct": [
+    -11.11,
+    -8.793
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 1.678,
+   "sign_agreement_share": 1.0,
+   "win_draw_loss_for_compared": "0W/0D/48L",
+   "mean_cash": {
+    "production": 97488.2,
+    "tschinkel": 88040.4
+   }
+  },
+  "v46 field vs tschinkel": {
+   "clusters": 48,
+   "reference": "v46",
+   "compared": "tschinkel",
+   "mean_gap_pct_of_reference": -13.457,
+   "standard_deviation_pct": 6.408,
+   "standard_error_pct": 0.925,
+   "bootstrap_95_interval_pct": [
+    -15.322,
+    -11.71
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 2.59,
+   "sign_agreement_share": 1.0,
+   "win_draw_loss_for_compared": "0W/0D/48L",
+   "mean_cash": {
+    "v46": 101931.2,
+    "tschinkel": 88576.8
+   }
+  }
+ },
+ "intrinsic_field_score_gap_paired_per_seed": {
+  "pipe7_over_production": {
+   "clusters": 48,
+   "mean_pct": 5.569,
+   "standard_deviation_pct": 9.004,
+   "standard_error_pct": 1.3,
+   "bootstrap_95_interval_pct": [
+    3.115,
+    8.33
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 3.639,
+   "clusters_ahead": 35,
+   "clusters_behind": 13
+  },
+  "v46_over_production": {
+   "clusters": 48,
+   "mean_pct": 5.354,
+   "standard_deviation_pct": 9.042,
+   "standard_error_pct": 1.305,
+   "bootstrap_95_interval_pct": [
+    2.861,
+    8.135
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 3.654,
+   "clusters_ahead": 32,
+   "clusters_behind": 16
+  },
+  "pipe7_over_v46": {
+   "clusters": 48,
+   "mean_pct": 0.208,
+   "standard_deviation_pct": 0.268,
+   "standard_error_pct": 0.039,
+   "bootstrap_95_interval_pct": [
+    0.125,
+    0.283
+   ],
+   "minimum_detectable_difference_80pct_power_pct": 0.108,
+   "clusters_ahead": 40,
+   "clusters_behind": 8
+  }
+ },
+ "findings": [
+  "Our shipped package loses every head to head cluster to both OSS references: 0W/48L against the frozen repaired Pipe7 capture and 0W/48L against the isolated V46 capture, with mean deficits of 10.11 and 9.90 percent and a standard error of 1.18. That is about eight standard errors, so the earlier four-cluster reading of 7.5 percent was an understatement, not a fluke in either direction.",
+  "The two references are separated by only 0.76 percent with a 46W/0D/2L sign pattern, so Pipe7 and V46 are effectively one strength class and our package sits a full class below them.",
+  "The head to head margin splits roughly in half between two different losses. Paired against the same third examiner on the same seeds, Pipe7 earns 5.57 percent more than production and V46 5.35 percent more, each with a standard error near 1.30, so about half of the head to head deficit is intrinsic conversion of the same farm into cash. The remaining 4.54 points are what we lose by occupying one market with the opponent; that figure is a difference between two panel types, not a paired measurement of its own, so it is a bound to be argued from rather than a gate to be passed.",
+  "All three chassis beat the tschinkel router on all 48 field clusters, so that examiner orders below this family and is usable only as a floor and a shared yardstick, never as a promotion control."
+ ],
+ "achieved_width": {
+  "head_to_head_standard_error_pct": 1.176,
+  "head_to_head_minimum_detectable_difference_pct": 3.292,
+  "field_score_paired_standard_error_pct": 1.3,
+  "field_score_paired_minimum_detectable_difference_pct": 3.639,
+  "prereg_prediction": "head to head standard error at most 1.0 percent on 48 clusters",
+  "prediction_result": "missed narrowly at 1.18 percent, so it is recorded as not met rather than rounded up",
+  "cost_of_more_width": "the head to head spread is 8.15 percent of cash, so reaching a 0.71 percent standard error, which makes a 2 percent difference detectable, needs about 132 clusters, and at the measured 7.8 seconds per episode per worker that is roughly five more minutes of play per pairing. Width is affordable; it is not the limiting factor."
+ },
+ "panel_definition_handed_to_the_next_candidate": {
+  "pairings": [
+   "candidate versus frozen repaired Pipe7, head to head",
+   "candidate versus isolated V46 capture, head to head",
+   "candidate versus tschinkel router, field score",
+   "unchanged production, same three pairings, same seeds as the paired control"
+  ],
+  "clusters": "at least 132 seed clusters for a head to head gate if the expected effect is near 2 percent, or 48 clusters if the expected effect is 3.3 percent or larger. Seat zero only.",
+  "unit_of_analysis": "seed cluster. Both seats may be run for crash coverage but never counted twice in a mean, a standard error or a Wilson interval",
+  "reserved_seeds_for_the_candidate_gate": "6816-6879, untouched by this calibration",
+  "reporting": "every percentage must name its panel type, head to head or field score, because the two differ by a factor of more than two on the same chassis"
+ },
+ "next_question": "the deficit that has to be closed is now bounded and split: about 5.6 percent is intrinsic conversion of an identical farm into cash, and about 4.5 percent is losing the shared market race to a sibling tape. Any candidate must be judged on the field-score panel for the first and on the head to head panel for the second, with the cluster counts above.",
+ "evidence_paths": [
+  "src/agent/experiments/results/fixed_panel_calibration_20260919/calibration.json",
+  "src/agent/experiments/results/fixed_panel_calibration_20260919/decision.json"
+ ]
+}
