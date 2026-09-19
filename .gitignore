@@ -60,3 +60,6 @@ src/agent/experiments/results/**/traces/
 src/agent/experiments/results/**/smoke_report.json
 src/agent/experiments/results/**/worker_rows.jsonl
 src/agent/experiments/results/**/*.log
+
+# derived per-variant tape libraries, regenerable with tools/tape_variant_enumerator.py --write-tapes
+src/agent/experiments/results/*/variants/

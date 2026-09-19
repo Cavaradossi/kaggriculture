@@ -1,0 +1,227 @@
+{
+ "schema_version": 1,
+ "kind": "variant_list",
+ "card": "CARD-TAPE-VARIANT-ROLLOUT-SEARCH-20260919",
+ "prereg": "src/agent/experiments/prereg/tape_variant_rollout_search_20260919.json",
+ "base_actions_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+ "base_plan": 0,
+ "variant_count": 24,
+ "variants": [
+  {
+   "identifier": "E1_hire_one_less_per_day",
+   "edit": "",
+   "changed_orders": 30,
+   "description": "hiring: {\"per_day\": -1}",
+   "shape_failures": [],
+   "edit_class": "E1",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E1_hire_two_less_per_day",
+   "edit": "",
+   "changed_orders": 60,
+   "description": "hiring: {\"per_day\": -2}",
+   "shape_failures": [],
+   "edit_class": "E1",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E1_hire_one_more_per_day",
+   "edit": "",
+   "changed_orders": 30,
+   "description": "hiring: {\"per_day\": 1}",
+   "shape_failures": [],
+   "edit_class": "E1",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E1_hire_two_more_per_day",
+   "edit": "",
+   "changed_orders": 60,
+   "description": "hiring: {\"per_day\": 2}",
+   "shape_failures": [],
+   "edit_class": "E1",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E1_hire_stop_after_day_3",
+   "edit": "",
+   "changed_orders": 243,
+   "description": "hiring: {\"keep_after_day\": 3}",
+   "shape_failures": [],
+   "edit_class": "E1",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E1_hire_stop_after_day_6",
+   "edit": "",
+   "changed_orders": 228,
+   "description": "hiring: {\"keep_after_day\": 6}",
+   "shape_failures": [],
+   "edit_class": "E1",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E1_hire_stop_after_day_9",
+   "edit": "",
+   "changed_orders": 205,
+   "description": "hiring: {\"keep_after_day\": 9}",
+   "shape_failures": [],
+   "edit_class": "E1",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E1_hire_day_12_onwards",
+   "edit": "",
+   "changed_orders": 175,
+   "description": "hiring: {\"keep_after_day\": 12}",
+   "shape_failures": [],
+   "edit_class": "E1",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E2_seed_wheat_half_days_1_4",
+   "edit": "",
+   "changed_orders": 12,
+   "description": "scale BUY_SEED WHEAT in days 1 to 4 by 0.5",
+   "shape_failures": [],
+   "edit_class": "E2",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E2_seed_wheat_double_days_1_4",
+   "edit": "",
+   "changed_orders": 12,
+   "description": "scale BUY_SEED WHEAT in days 1 to 4 by 2.0",
+   "shape_failures": [],
+   "edit_class": "E2",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E2_seed_carrot_half_days_1_4",
+   "edit": "",
+   "changed_orders": 0,
+   "description": "scale BUY_SEED CARROT in days 1 to 4 by 0.5",
+   "shape_failures": [],
+   "edit_class": "E2",
+   "is_identity_control": true
+  },
+  {
+   "identifier": "E2_seed_carrot_double_days_1_4",
+   "edit": "",
+   "changed_orders": 0,
+   "description": "scale BUY_SEED CARROT in days 1 to 4 by 2.0",
+   "shape_failures": [],
+   "edit_class": "E2",
+   "is_identity_control": true
+  },
+  {
+   "identifier": "E2_seed_tomato_half_days_1_4",
+   "edit": "",
+   "changed_orders": 0,
+   "description": "scale BUY_SEED TOMATO in days 1 to 4 by 0.5",
+   "shape_failures": [],
+   "edit_class": "E2",
+   "is_identity_control": true
+  },
+  {
+   "identifier": "E2_seed_tomato_double_days_1_4",
+   "edit": "",
+   "changed_orders": 0,
+   "description": "scale BUY_SEED TOMATO in days 1 to 4 by 2.0",
+   "shape_failures": [],
+   "edit_class": "E2",
+   "is_identity_control": true
+  },
+  {
+   "identifier": "E2_seed_strawberry_half_days_1_4",
+   "edit": "",
+   "changed_orders": 0,
+   "description": "scale BUY_SEED STRAWBERRY in days 1 to 4 by 0.5",
+   "shape_failures": [],
+   "edit_class": "E2",
+   "is_identity_control": true
+  },
+  {
+   "identifier": "E2_seed_strawberry_double_days_1_4",
+   "edit": "",
+   "changed_orders": 0,
+   "description": "scale BUY_SEED STRAWBERRY in days 1 to 4 by 2.0",
+   "shape_failures": [],
+   "edit_class": "E2",
+   "is_identity_control": true
+  },
+  {
+   "identifier": "E2_seed_melon_half_days_1_4",
+   "edit": "",
+   "changed_orders": 7,
+   "description": "scale BUY_SEED MELON in days 1 to 4 by 0.5",
+   "shape_failures": [],
+   "edit_class": "E2",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E2_seed_melon_double_days_1_4",
+   "edit": "",
+   "changed_orders": 7,
+   "description": "scale BUY_SEED MELON in days 1 to 4 by 2.0",
+   "shape_failures": [],
+   "edit_class": "E2",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E3_land_three_days_earlier",
+   "edit": "",
+   "changed_orders": 2,
+   "description": "land purchase: {\"shift_days\": -3}",
+   "shape_failures": [],
+   "edit_class": "E3",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E3_land_three_days_later",
+   "edit": "",
+   "changed_orders": 2,
+   "description": "land purchase: {\"shift_days\": 3}",
+   "shape_failures": [],
+   "edit_class": "E3",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E3_land_not_bought",
+   "edit": "",
+   "changed_orders": 2,
+   "description": "land purchase: {\"remove\": true}",
+   "shape_failures": [],
+   "edit_class": "E3",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E4_animals_day1_removed",
+   "edit": "",
+   "changed_orders": 2,
+   "description": "drop the day-1 BUY_ANIMAL orders",
+   "shape_failures": [],
+   "edit_class": "E4",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E4_animals_day1_doubled",
+   "edit": "",
+   "changed_orders": 2,
+   "description": "double the day-1 BUY_ANIMAL orders",
+   "shape_failures": [],
+   "edit_class": "E4",
+   "is_identity_control": false
+  },
+  {
+   "identifier": "E5_fertiliser_kept",
+   "edit": "",
+   "changed_orders": 108,
+   "description": "remove the recurring SELL FERTILIZER orders",
+   "shape_failures": [],
+   "edit_class": "E5",
+   "is_identity_control": false
+  }
+ ]
+}
