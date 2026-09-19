@@ -1,0 +1,162 @@
+{
+ "schema_version": 1,
+ "kind": "own_price_impact_probe",
+ "card": "CARD-TAPE-COMPILER-LAYER-20260919",
+ "captured_at": "2026-09-19T09:09:28.401850+00:00",
+ "source": "tools/tape_impact_probe.py --opponent D:/project/Kaggriculture.chassis-gap-attribution/.research/frozen_parents/pipe7_repaired_main.py --seeds 34000,34001,34002,34003,34004,34005,34006,34007 --keep 9/10 --out src/agent/experiments/results/tape_compiler_layer_20260919/s3_keep_9_10.json",
+ "entry_point_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+ "item": "FERTILIZER",
+ "window": [
+  168,
+  336
+ ],
+ "keep_fraction": "9/10",
+ "fills_are_not_observable": "revenue per unit sold cannot be separated from purchases in a trace, so the price path is the measured quantity",
+ "per_game": [
+  {
+   "seed": 34000,
+   "control": {
+    "seed": 34000,
+    "our_seat": 0,
+    "cash": 67470.0,
+    "mean_price_in_window": 73.887,
+    "price_samples": 168
+   },
+   "held": {
+    "seed": 34000,
+    "our_seat": 0,
+    "cash": 67210.0,
+    "mean_price_in_window": 76.685,
+    "price_samples": 168
+   }
+  },
+  {
+   "seed": 34001,
+   "control": {
+    "seed": 34001,
+    "our_seat": 1,
+    "cash": 79860.0,
+    "mean_price_in_window": 73.887,
+    "price_samples": 168
+   },
+   "held": {
+    "seed": 34001,
+    "our_seat": 1,
+    "cash": 85022.0,
+    "mean_price_in_window": 76.685,
+    "price_samples": 168
+   }
+  },
+  {
+   "seed": 34002,
+   "control": {
+    "seed": 34002,
+    "our_seat": 0,
+    "cash": 118124.0,
+    "mean_price_in_window": 73.887,
+    "price_samples": 168
+   },
+   "held": {
+    "seed": 34002,
+    "our_seat": 0,
+    "cash": 106646.0,
+    "mean_price_in_window": 77.089,
+    "price_samples": 168
+   }
+  },
+  {
+   "seed": 34003,
+   "control": {
+    "seed": 34003,
+    "our_seat": 1,
+    "cash": 67774.0,
+    "mean_price_in_window": 73.887,
+    "price_samples": 168
+   },
+   "held": {
+    "seed": 34003,
+    "our_seat": 1,
+    "cash": 67167.0,
+    "mean_price_in_window": 76.958,
+    "price_samples": 168
+   }
+  },
+  {
+   "seed": 34004,
+   "control": {
+    "seed": 34004,
+    "our_seat": 0,
+    "cash": 96507.0,
+    "mean_price_in_window": 73.887,
+    "price_samples": 168
+   },
+   "held": {
+    "seed": 34004,
+    "our_seat": 0,
+    "cash": 85387.0,
+    "mean_price_in_window": 76.958,
+    "price_samples": 168
+   }
+  },
+  {
+   "seed": 34005,
+   "control": {
+    "seed": 34005,
+    "our_seat": 1,
+    "cash": 107969.0,
+    "mean_price_in_window": 73.887,
+    "price_samples": 168
+   },
+   "held": {
+    "seed": 34005,
+    "our_seat": 1,
+    "cash": 100546.0,
+    "mean_price_in_window": 77.089,
+    "price_samples": 168
+   }
+  },
+  {
+   "seed": 34006,
+   "control": {
+    "seed": 34006,
+    "our_seat": 0,
+    "cash": 97128.0,
+    "mean_price_in_window": 73.887,
+    "price_samples": 168
+   },
+   "held": {
+    "seed": 34006,
+    "our_seat": 0,
+    "cash": 90378.0,
+    "mean_price_in_window": 76.952,
+    "price_samples": 168
+   }
+  },
+  {
+   "seed": 34007,
+   "control": {
+    "seed": 34007,
+    "our_seat": 1,
+    "cash": 144989.0,
+    "mean_price_in_window": 73.887,
+    "price_samples": 168
+   },
+   "held": {
+    "seed": 34007,
+    "our_seat": 1,
+    "cash": 128385.0,
+    "mean_price_in_window": 76.958,
+    "price_samples": 168
+   }
+  }
+ ],
+ "decision": {
+  "verdict": "OWN_FLOW_MOVES_THE_QUOTE",
+  "clusters": 8,
+  "mean_price_shift_when_we_hold_back": 0.04107,
+  "sd": 0.00213,
+  "standard_error": 0.00075,
+  "threshold": 0.01,
+  "mean_cash_change_when_we_hold_back": -6135.0
+ }
+}

@@ -1244,6 +1244,32 @@
   }
  ],
  "decision": {
+  "verdict": "FOREIGN_TAPES_PARTIALLY_COMPATIBLE_entry_restricted_to_matching_steps",
+  "routed_tape_self_consistency": 1.0,
+  "foreign_tape_crew_match_by_tape": {
+   "1": 0.484,
+   "10": 0.5076,
+   "11": 0.5118,
+   "12": 0.5063,
+   "3": 0.5146,
+   "4": 0.5146,
+   "5": 0.5146,
+   "6": 0.5146,
+   "7": 0.5452,
+   "8": 0.5452,
+   "9": 0.5063
+  },
+  "typical_foreign_tape_crew_match": 0.515,
+  "best_foreign_tape_crew_match": 0.5452,
+  "clusters": 16,
+  "noise_band": {
+   "final_cash_mean": 90176.1,
+   "final_cash_sd": 26621.8,
+   "s1_effect_must_beat_this": 6655.5
+  },
+  "correction": "The verdict first filed for this stage averaged per-tape matches and took the maximum, so tape 2 -- a twin of the routed tape 0 with an identical crew profile, scored 1.0 by construction -- declared switching cheap. Twelve tapes that differ agree with our observed crew about half the time."
+ },
+ "original_decision_flawed_max_over_tapes": {
   "verdict": "FOREIGN_TAPES_CREW_COMPATIBLE_switching_is_cheap",
   "routed_tape_self_consistency": 1.0,
   "foreign_tape_crew_match_by_tape": {

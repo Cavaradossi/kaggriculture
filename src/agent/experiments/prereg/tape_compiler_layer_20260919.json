@@ -1,132 +1,133 @@
 {
-  "card_id": "CARD-TAPE-COMPILER-LAYER-20260919",
-  "title": "Make the entry point's decision source ours: a tape validity census, a state-conditioned tape selector, a tape compiler that mines public replays, and an impact-aware sell overlay",
-  "class": "PRODUCTION_CANDIDATE",
-  "submission_capable": true,
-  "distance_to_upload": "staged: S0 census -> S1 selector -> S2 compiler -> S3 overlay -> Stage R release engineering -> direct H2H against the live control artifact -> package audit. NOT zero; upload requires Stage R and the release gate, and is separately blocked by the provenance gap named in known_blockers.",
-  "registered_at_utc": "2026-09-19T07:55:00+00:00",
-  "branch": "exp/win/tape-compiler-layer",
-  "worktree": "D:/project/Kaggriculture.tape-compiler-layer",
-  "parent_base": {
-    "entry_point": "main.py (root), 257 lines, plays actions.json",
-    "provenance": "224 of 257 lines are byte-identical to tests/fixtures/opponents/oss-shop-router-0909/main.py (upstream yhay81/shop-router-0909, Apache-2.0, author Yusuke Hayashi). This repository owns 22 lines: _online_pass_fallback (main.py:227-245) and three wrapper lines in agent(). The docstring credit to aurax7's Reactive Router is inherited from the upstream file, not authored here.",
-    "tape": "actions.json, 5,485,443 bytes, 13 tapes x 719 steps, step schema {farmer:[op], hands:[[op]...], market:[[...]]}; the tape file is upstream's as well.",
-    "is_not_the_live_submission": "The highest-scoring live line (V49, ref 56344682, publicScore 2597.3 at 07:21Z) is a different artifact: a single 4,137-line main.py with an embedded base64+zlib payload and no actions.json, stored only in gitignored dist/. Root main.py is therefore NOT what is currently scoring; this card builds the self-developed layer on the Git-visible base."
-  },
-  "research_question": "Can a self-developed decision layer, compiled offline and consumed as an online lookup plus reactive overlay, beat the fixed single-route tape playback it replaces, under the engine's one-second budget?",
-  "motivation_not_causal": "The operator authorised building on the public base and authorised mining published replays for trajectories, and authorised online lookup-table consumption by a self-developed method. Prior art for mining rather than learning is recorded in docs/RESEARCH.md: 'Plans 3..12 are the ten distinct continuations selected in the latest search' (main.py:31) already puts searched public-record continuations behind a shop-pair route.",
-  "single_behavioural_change": "The source of the per-turn action at the entry point changes from 'replay tape chosen by the ordered pair of first two unlocked shops' to 'a self-developed offline compilation (tape set + state-conditioned selector + impact-aware overlay)'. Everything else in the entry point, including the four inherited reactive repairs, stays as found.",
-  "code_layer_added": {
-    "requirement_satisfied": "This card names, at registration, the code it adds or changes; it is not a measuring-only card.",
-    "new": [
-      "tools/tape_validity_census.py (S0): measures, per tape, how often the tape's implied crew size and worker positions disagree with the live observation.",
-      "tools/tape_compile.py (S2): mines per-step {farmer,hands,market} segments from raw public episodes under replay/reference, checks them against the engine by open-loop replay, and emits a tape set plus a provenance manifest.",
-      "tools/tape_panel.py (Stage R): a standing pre-package behaviour check that fails closed when the package would degrade to all-PASS. This is the instrument-becomes-a-layer item.",
-      "src/agent/experiments/results/tape_compiler_layer_20260919/: artefacts."
-    ],
-    "changed": [
-      "main.py: Policy.act -- route selection generalised from shops[:2] to a state vector, behind an explicit feasibility guard; the tape set it reads becomes a compiled artifact.",
-      "main.py: advance_sales/liquidate -- sell sizing gains a self-impact term so our own dumping is priced against later sales instead of the current quote.",
-      "main.py:197 shape guard -- must be edited in lockstep with the tape count, and the package audit must reject a package whose agent emits PASS for more than a stated fraction of steps."
-    ],
-    "consumer_of_existing_off_flag_code": "planner_day.py's L_DAY_CASH_DP / L_SUPPLY_CONDITIONED_EXPANSION / market_impact inventory_throttle_frac are offline consumers only: src/agent is not imported by main.py and is not in the shipped archive. This card may reuse their arithmetic as the offline compiler, which is the first time those layers get a live consumer.",
-    "amended_at_utc": "2026-09-19T08:05:00+00:00",
-    "amendments_from_provenance_research": [
-      "S2 must reuse the existing writer rather than invent one: tools/tape_factory.py:155 record_episode already writes engine-recorded submitted actions in the tape format (16/16 stage-0 identical, root main.py unchanged). The compiler becomes a reader/selector of recorded trajectories plus a segment miner from replay/reference.",
-      "Changing the tape count is a contract change, not just a shape-guard change: tests/t0_contract/test_oss_lineage_catalog.py:26-58 asserts tape counts. Stage R must update that test in the same commit that emits a compiled set.",
-      "The live best lineage corroborates the shape, not the content: decoded V49 is a 3,982-record action pool with per-route index lists, i.e. its own compiled plan library, with zero hash overlap with our 13x719 tapes. Offline-compiled online lookup is therefore how the strongest public lines are already built; what we must add is our own compiler and our own selector.",
-      "The 13 tapes have no recorded generator in this repository. docs/REPLAY evidence says a static reconstruct of Ahmed/aurax7/tetsutani base plus patches yields them, and independent kernels ship byte-identical copies. Their objective and episode identity are unrecovered facts this card does not rely on.",
-      "actions.json is an external blob adopted on 2026-09-10 (commit ccd1dbf as a fixture, add829c to root), sha256 978925b8f2e1..., identical in all three copies. No tool in this repository generated it."
-    ]
-  },
-  "stages": {
-    "S0_tape_validity_census": {
-      "question": "How badly does a recorded 719-turn tape depend on the crew trajectory it was recorded under?",
-      "method": "For each of the 13 tapes, replay its own steps against the engine's legality rules and against a live observation from our episodes; count steps where len(tape[step].hands) != observed hands count, and steps where a directed move would land a worker somewhere other than where the tape assumes.",
-      "falsifiable_prediction": "If fewer than 2 percent of steps in any tape disagree on crew size, the tapes are near-state-free and S1 is cheap. If the disagreement exceeds 10 percent on the median tape, a state-conditioned selector must only switch at day boundaries with a crew-match guard, and S1's design changes accordingly.",
-      "output": "results/tape_compiler_layer_20260919/s0_validity.json"
-    },
-    "S1_state_conditioned_selector": {
-      "hypothesis": "Choosing which recorded continuation to run from observable state (shed fill, price relative to I0, crew count, day, cash) rather than from the two unlocked shop names alone yields higher final cash.",
-      "falsifiable_prediction": "On a fixed heterogeneous examiner panel, the guarded selector's mean final cash exceeds the fixed route's by at least 1500 per game on both disjoint seed bands, with no examiner showing a negative paired mean.",
-      "guard": "A tape may only be entered at a step where its implied crew matches the observed crew; otherwise the selector keeps the current tape. Illegal-action count must stay exactly zero.",
-      "output": "results/.../s1_selector.json"
-    },
-    "S2_tape_compiler": {
-      "hypothesis": "Trajectory segments mined from current top-tier public episodes can be compiled into tapes that outperform the 2026-09 upstream set, without any online search.",
-      "data_source": "replay/reference/top-live-2026-09-19, replay/reference/tschinkel-current, replay/reference/v49-live-2026-09-19 (7.0 GB corpus of raw public episodes; gitignored, present only in the primary directory).",
-      "label_rule": "A mined segment is accepted only if open-loop replay through the engine reproduces the source episode's legality (no rejected action) and its end-state cash is within a stated tolerance of the recorded episode. Segments are never accepted on author reputation or on public score alone.",
-      "falsifiable_prediction": "The compiled set contains at least one tape whose standalone final cash, replayed open-loop from the standard opening, exceeds the best of the 13 upstream tapes by more than the S0-measured noise band, on both disjoint bands.",
-      "provenance_requirement": "Every emitted tape carries source episode id, seat, author team, capture time, and the hash of the raw file it came from.",
-      "output": "results/.../s2_compiled_tapes.json plus tapes_compiled.json and a manifest"
-    },
-    "S3_impact_aware_overlay": {
-      "hypothesis": "Because FERTILIZER has no town sink, our own selling is the only thing moving its quote; sizing a sell against the price it will cost our later sells beats selling at the current quote.",
-      "scope_note": "The unconditional sell re-timings already failed (-0.345 percent, -0.096 percent) and the sell-order reordering produced 112 executions with 0 improvements. Those tested timing and order, not sizing under self-impact, and the repo has never separated the mixed buy/sell revenue bucket, so this is the first test of the impact term itself.",
-      "falsifiable_prediction": "Enabling the impact term changes realised revenue per unit sold on both bands, by more than the measured per-cluster standard deviation; if it changes nothing, the mechanism is not present and the overlay stays off.",
-      "output": "results/.../s3_impact_overlay.json"
-    },
-    "R_release_engineering": {
-      "items": [
-        "tools/tape_panel.py: pre-package fail-closed check for the all-PASS degradation mode and for a tape-count/shape-guard mismatch.",
-        "behaviour fingerprint under ONE identical probe protocol, compared against both the inherited upstream entry point and the live control artifact.",
-        "Apache-2.0 change notice: the shipped main.py must state which lines differ from yhay81/shop-router-0909, and must not carry an inherited credit sentence that misattributes our changes.",
-        "no-opaque-payload rule: a self-developed package may not contain a base64 or zlib blob whose decoded behaviour is not audited in-repo."
-      ]
-    }
-  },
-  "evaluation_and_what_a_gate_can_prove": {
-    "known_limitation_stated_up_front": "This repository holds 18 uploads that record both a local gate result and a public observation. A passed local STRICTLY_BETTER gate did not reliably produce a public gain (ART-MELON12-PREREG: holdout 16/16 and 14/16 versus two controls, then 37 public games at 19W/18L; ART-P3-LOOKUP: 96 games STRICTLY_BETTER, 940.9 then 902.9; ART-DISTILLED-V1: 17W/7L Wilson low 0.508, then no stable gain). Therefore local paired gates in this card are treated as anti-regression filters plus in-situation effect measurements, and are NOT evidence about candidate ranking at the top of the ladder.",
-    "consequence": "No stage of this card may claim it has produced a stronger agent on the basis of local panels alone. Promotion to upload additionally requires the public-feedback schedule, which is a separate decision the operator owns.",
-    "cluster_unit": "seed; the two seats of one game are not two samples",
-    "panels": "examiners limited to rows of replay_catalog/opponent_shelf.json whose hash verifies at its own recorded path; in a worktree that currently means the tests/fixtures/opponents set plus the frozen pipe7 parent referenced by absolute path",
-    "saturated_panel_rule": "a panel where no candidate is ever behind is recorded as SATURATED_NO_RESOLUTION and used for diagnosis only"
-  },
-  "data_splits": {
-    "reserved_seed_block": "34000-34099, verified against every prereg and results JSON in the repository before reserving: 4,785 seeds are already used somewhere and none of 34000-34099 appears in any recorded range or seed field",
-    "instrument_seeds": "34000-34015 (S0 census and compiler development only)",
-    "validation_seeds": "band A 34020-34035, band B 34040-34055; disjoint from each other and from the instrument block; used once per stage and never to tune a threshold",
-    "holdout_seeds": "34060-34091, sealed until a stage clears and read once",
-    "seed_registry_check": "the scan above is the registry check; it is recorded here rather than in a separate file, and any later re-use of these blocks must cite this card",
-    "excluded": "validation self-play; local_raw_only material may not be extrapolated into a public win-rate claim"
-  },
-  "metrics": {
-    "primary": "final cash per game (the engine reward), paired against the inherited upstream entry point on the same seed",
-    "secondary": "illegal action count (must be zero), crash count (must be zero), fraction of steps that are PASS, realised revenue per unit sold, wall time per turn p95 and p99 against the 1 second budget",
-    "safety_set": "behaviours that were previously accepted must not break: the weed repair, the shed projection, the final liquidation, and the fallback"
-  },
-  "budget": {
-    "episodes_total_cap": 640,
-    "wall_clock_cap_minutes": 150,
-    "per_band_episodes": 16,
-    "note": "one raw episode is about 32 MB, so S2 mining streams files and never loads the corpus"
-  },
-  "continue_conditions": [
-    "S0 shows a usable entry guard (crew-match) even if tapes are state-dependent",
-    "S1 or S2 produces a positive in-situation effect that survives the no-regression filter",
-    "S3 changes realised revenue, i.e. the impact term is measurable at all"
+ "card_id": "CARD-TAPE-COMPILER-LAYER-20260919",
+ "title": "Make the entry point's decision source ours: a tape validity census, a state-conditioned tape selector, a tape compiler that mines public replays, and an impact-aware sell overlay",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "staged: S0 census -> S1 selector -> S2 compiler -> S3 overlay -> Stage R release engineering -> direct H2H against the live control artifact -> package audit. NOT zero; upload requires Stage R and the release gate, and is separately blocked by the provenance gap named in known_blockers.",
+ "registered_at_utc": "2026-09-19T07:55:00+00:00",
+ "branch": "exp/win/tape-compiler-layer",
+ "worktree": "D:/project/Kaggriculture.tape-compiler-layer",
+ "parent_base": {
+  "entry_point": "main.py (root), 257 lines, plays actions.json",
+  "provenance": "224 of 257 lines are byte-identical to tests/fixtures/opponents/oss-shop-router-0909/main.py (upstream yhay81/shop-router-0909, Apache-2.0, author Yusuke Hayashi). This repository owns 22 lines: _online_pass_fallback (main.py:227-245) and three wrapper lines in agent(). The docstring credit to aurax7's Reactive Router is inherited from the upstream file, not authored here.",
+  "tape": "actions.json, 5,485,443 bytes, 13 tapes x 719 steps, step schema {farmer:[op], hands:[[op]...], market:[[...]]}; the tape file is upstream's as well.",
+  "is_not_the_live_submission": "The highest-scoring live line (V49, ref 56344682, publicScore 2597.3 at 07:21Z) is a different artifact: a single 4,137-line main.py with an embedded base64+zlib payload and no actions.json, stored only in gitignored dist/. Root main.py is therefore NOT what is currently scoring; this card builds the self-developed layer on the Git-visible base."
+ },
+ "research_question": "Can a self-developed decision layer, compiled offline and consumed as an online lookup plus reactive overlay, beat the fixed single-route tape playback it replaces, under the engine's one-second budget?",
+ "motivation_not_causal": "The operator authorised building on the public base and authorised mining published replays for trajectories, and authorised online lookup-table consumption by a self-developed method. Prior art for mining rather than learning is recorded in docs/RESEARCH.md: 'Plans 3..12 are the ten distinct continuations selected in the latest search' (main.py:31) already puts searched public-record continuations behind a shop-pair route.",
+ "single_behavioural_change": "The source of the per-turn action at the entry point changes from 'replay tape chosen by the ordered pair of first two unlocked shops' to 'a self-developed offline compilation (tape set + state-conditioned selector + impact-aware overlay)'. Everything else in the entry point, including the four inherited reactive repairs, stays as found.",
+ "code_layer_added": {
+  "requirement_satisfied": "This card names, at registration, the code it adds or changes; it is not a measuring-only card.",
+  "new": [
+   "tools/tape_validity_census.py (S0): measures, per tape, how often the tape's implied crew size and worker positions disagree with the live observation.",
+   "tools/tape_compile.py (S2): mines per-step {farmer,hands,market} segments from raw public episodes under replay/reference, checks them against the engine by open-loop replay, and emits a tape set plus a provenance manifest.",
+   "tools/tape_panel.py (Stage R): a standing pre-package behaviour check that fails closed when the package would degrade to all-PASS. This is the instrument-becomes-a-layer item.",
+   "src/agent/experiments/results/tape_compiler_layer_20260919/: artefacts."
   ],
-  "stop_conditions": [
-    "S0: if tapes cannot be entered anywhere without a crew mismatch that the guard rejects on more than 90 percent of steps, S1 stops and reports; the compiler (S2) may still proceed because it can emit crew-matched tapes",
-    "S1: below 1500 per game on either band, stop that stage, no selector ships",
-    "S2: if no compiled tape beats the best upstream tape beyond the measured noise band on both bands, the compiler stays as tooling and reports; do not widen the mining corpus post hoc",
-    "S3: if the impact term does not move realised revenue, remove the overlay rather than leaving a dead flag",
-    "any stage: an illegal action or a crash on any panel episode stops that stage immediately"
+  "changed": [
+   "main.py: Policy.act -- route selection generalised from shops[:2] to a state vector, behind an explicit feasibility guard; the tape set it reads becomes a compiled artifact.",
+   "main.py: advance_sales/liquidate -- sell sizing gains a self-impact term so our own dumping is priced against later sales instead of the current quote.",
+   "main.py:197 shape guard -- must be edited in lockstep with the tape count, and the package audit must reject a package whose agent emits PASS for more than a stated fraction of steps."
   ],
-  "known_blockers": [
-    "promotion control: the live V49 artifact cannot be rebuilt from Git (source lives only in gitignored dist/, source_tag is null, license_review is UNVERIFIED). A direct H2H against it is possible using the on-disk archive, but a release that must be reproducible from the repository is not possible for that lineage today.",
-    "the inherited entry point ships an Apache-2.0 derivative whose license appendix names no copyright holder and which carries no statement of our changes.",
-    "if this card's product is ever to replace the live line, that is a change of published base and is the operator's decision, not this card's."
-  ],
-  "deliverables": [
-    "preregistration (this file)",
-    "S0 census with a measured noise band that later stages must beat",
-    "S1 selector with its crew-match guard, or a stop report",
-    "S2 compiler plus a compiled tape set with per-tape provenance manifest, or a stop report",
-    "S3 impact-aware sizing overlay or its removal",
-    "Stage R: tools/tape_panel.py fail-closed release check",
-    "test additions: tape shape guard, all-PASS degradation, selector legality, compiler determinism",
-    "docs follow-up: RESEARCH.md card section, MODELING.md durable boundaries, BLUEPRINT.md entry-point contract, SUBMISSIONS.md unchanged unless an upload happens"
-  ],
-  "status": "PREREGISTERED_NOT_STARTED"
+  "consumer_of_existing_off_flag_code": "planner_day.py's L_DAY_CASH_DP / L_SUPPLY_CONDITIONED_EXPANSION / market_impact inventory_throttle_frac are offline consumers only: src/agent is not imported by main.py and is not in the shipped archive. This card may reuse their arithmetic as the offline compiler, which is the first time those layers get a live consumer.",
+  "amended_at_utc": "2026-09-19T08:05:00+00:00",
+  "amendments_from_provenance_research": [
+   "S2 must reuse the existing writer rather than invent one: tools/tape_factory.py:155 record_episode already writes engine-recorded submitted actions in the tape format (16/16 stage-0 identical, root main.py unchanged). The compiler becomes a reader/selector of recorded trajectories plus a segment miner from replay/reference.",
+   "Changing the tape count is a contract change, not just a shape-guard change: tests/t0_contract/test_oss_lineage_catalog.py:26-58 asserts tape counts. Stage R must update that test in the same commit that emits a compiled set.",
+   "The live best lineage corroborates the shape, not the content: decoded V49 is a 3,982-record action pool with per-route index lists, i.e. its own compiled plan library, with zero hash overlap with our 13x719 tapes. Offline-compiled online lookup is therefore how the strongest public lines are already built; what we must add is our own compiler and our own selector.",
+   "The 13 tapes have no recorded generator in this repository. docs/REPLAY evidence says a static reconstruct of Ahmed/aurax7/tetsutani base plus patches yields them, and independent kernels ship byte-identical copies. Their objective and episode identity are unrecovered facts this card does not rely on.",
+   "actions.json is an external blob adopted on 2026-09-10 (commit ccd1dbf as a fixture, add829c to root), sha256 978925b8f2e1..., identical in all three copies. No tool in this repository generated it."
+  ]
+ },
+ "stages": {
+  "S0_tape_validity_census": {
+   "question": "How badly does a recorded 719-turn tape depend on the crew trajectory it was recorded under?",
+   "method": "For each of the 13 tapes, replay its own steps against the engine's legality rules and against a live observation from our episodes; count steps where len(tape[step].hands) != observed hands count, and steps where a directed move would land a worker somewhere other than where the tape assumes.",
+   "falsifiable_prediction": "If fewer than 2 percent of steps in any tape disagree on crew size, the tapes are near-state-free and S1 is cheap. If the disagreement exceeds 10 percent on the median tape, a state-conditioned selector must only switch at day boundaries with a crew-match guard, and S1's design changes accordingly.",
+   "output": "results/tape_compiler_layer_20260919/s0_validity.json"
+  },
+  "S1_state_conditioned_selector": {
+   "hypothesis": "Choosing which recorded continuation to run from observable state (shed fill, price relative to I0, crew count, day, cash) rather than from the two unlocked shop names alone yields higher final cash.",
+   "falsifiable_prediction": "On a fixed heterogeneous examiner panel, the guarded selector's mean final cash exceeds the fixed route's by at least 1500 per game on both disjoint seed bands, with no examiner showing a negative paired mean.",
+   "guard": "A tape may only be entered at a step where its implied crew matches the observed crew; otherwise the selector keeps the current tape. Illegal-action count must stay exactly zero.",
+   "output": "results/.../s1_selector.json"
+  },
+  "S2_tape_compiler": {
+   "hypothesis": "Trajectory segments mined from current top-tier public episodes can be compiled into tapes that outperform the 2026-09 upstream set, without any online search.",
+   "data_source": "replay/reference/top-live-2026-09-19, replay/reference/tschinkel-current, replay/reference/v49-live-2026-09-19 (7.0 GB corpus of raw public episodes; gitignored, present only in the primary directory).",
+   "label_rule": "A mined segment is accepted only if open-loop replay through the engine reproduces the source episode's legality (no rejected action) and its end-state cash is within a stated tolerance of the recorded episode. Segments are never accepted on author reputation or on public score alone.",
+   "falsifiable_prediction": "The compiled set contains at least one tape whose standalone final cash, replayed open-loop from the standard opening, exceeds the best of the 13 upstream tapes by more than the S0-measured noise band, on both disjoint bands.",
+   "provenance_requirement": "Every emitted tape carries source episode id, seat, author team, capture time, and the hash of the raw file it came from.",
+   "output": "results/.../s2_compiled_tapes.json plus tapes_compiled.json and a manifest"
+  },
+  "S3_impact_aware_overlay": {
+   "hypothesis": "Because FERTILIZER has no town sink, our own selling is the only thing moving its quote; sizing a sell against the price it will cost our later sells beats selling at the current quote.",
+   "scope_note": "The unconditional sell re-timings already failed (-0.345 percent, -0.096 percent) and the sell-order reordering produced 112 executions with 0 improvements. Those tested timing and order, not sizing under self-impact, and the repo has never separated the mixed buy/sell revenue bucket, so this is the first test of the impact term itself.",
+   "falsifiable_prediction": "Enabling the impact term changes realised revenue per unit sold on both bands, by more than the measured per-cluster standard deviation; if it changes nothing, the mechanism is not present and the overlay stays off.",
+   "output": "results/.../s3_impact_overlay.json"
+  },
+  "R_release_engineering": {
+   "items": [
+    "tools/tape_panel.py: pre-package fail-closed check for the all-PASS degradation mode and for a tape-count/shape-guard mismatch.",
+    "behaviour fingerprint under ONE identical probe protocol, compared against both the inherited upstream entry point and the live control artifact.",
+    "Apache-2.0 change notice: the shipped main.py must state which lines differ from yhay81/shop-router-0909, and must not carry an inherited credit sentence that misattributes our changes.",
+    "no-opaque-payload rule: a self-developed package may not contain a base64 or zlib blob whose decoded behaviour is not audited in-repo."
+   ]
+  }
+ },
+ "evaluation_and_what_a_gate_can_prove": {
+  "known_limitation_stated_up_front": "This repository holds 18 uploads that record both a local gate result and a public observation. A passed local STRICTLY_BETTER gate did not reliably produce a public gain (ART-MELON12-PREREG: holdout 16/16 and 14/16 versus two controls, then 37 public games at 19W/18L; ART-P3-LOOKUP: 96 games STRICTLY_BETTER, 940.9 then 902.9; ART-DISTILLED-V1: 17W/7L Wilson low 0.508, then no stable gain). Therefore local paired gates in this card are treated as anti-regression filters plus in-situation effect measurements, and are NOT evidence about candidate ranking at the top of the ladder.",
+  "consequence": "No stage of this card may claim it has produced a stronger agent on the basis of local panels alone. Promotion to upload additionally requires the public-feedback schedule, which is a separate decision the operator owns.",
+  "cluster_unit": "seed; the two seats of one game are not two samples",
+  "panels": "examiners limited to rows of replay_catalog/opponent_shelf.json whose hash verifies at its own recorded path; in a worktree that currently means the tests/fixtures/opponents set plus the frozen pipe7 parent referenced by absolute path",
+  "saturated_panel_rule": "a panel where no candidate is ever behind is recorded as SATURATED_NO_RESOLUTION and used for diagnosis only"
+ },
+ "data_splits": {
+  "reserved_seed_block": "34000-34099, verified against every prereg and results JSON in the repository before reserving: 4,785 seeds are already used somewhere and none of 34000-34099 appears in any recorded range or seed field",
+  "instrument_seeds": "34000-34015 (S0 census and compiler development only)",
+  "validation_seeds": "band A 34020-34035, band B 34040-34055; disjoint from each other and from the instrument block; used once per stage and never to tune a threshold",
+  "holdout_seeds": "34060-34091, sealed until a stage clears and read once",
+  "seed_registry_check": "the scan above is the registry check; it is recorded here rather than in a separate file, and any later re-use of these blocks must cite this card",
+  "excluded": "validation self-play; local_raw_only material may not be extrapolated into a public win-rate claim"
+ },
+ "metrics": {
+  "primary": "final cash per game (the engine reward), paired against the inherited upstream entry point on the same seed",
+  "secondary": "illegal action count (must be zero), crash count (must be zero), fraction of steps that are PASS, realised revenue per unit sold, wall time per turn p95 and p99 against the 1 second budget",
+  "safety_set": "behaviours that were previously accepted must not break: the weed repair, the shed projection, the final liquidation, and the fallback"
+ },
+ "budget": {
+  "episodes_total_cap": 640,
+  "wall_clock_cap_minutes": 150,
+  "per_band_episodes": 16,
+  "note": "one raw episode is about 32 MB, so S2 mining streams files and never loads the corpus"
+ },
+ "continue_conditions": [
+  "S0 shows a usable entry guard (crew-match) even if tapes are state-dependent",
+  "S1 or S2 produces a positive in-situation effect that survives the no-regression filter",
+  "S3 changes realised revenue, i.e. the impact term is measurable at all"
+ ],
+ "stop_conditions": [
+  "S0: if tapes cannot be entered anywhere without a crew mismatch that the guard rejects on more than 90 percent of steps, S1 stops and reports; the compiler (S2) may still proceed because it can emit crew-matched tapes",
+  "S1: below 1500 per game on either band, stop that stage, no selector ships",
+  "S2: if no compiled tape beats the best upstream tape beyond the measured noise band on both bands, the compiler stays as tooling and reports; do not widen the mining corpus post hoc",
+  "S3: if the impact term does not move realised revenue, remove the overlay rather than leaving a dead flag",
+  "any stage: an illegal action or a crash on any panel episode stops that stage immediately"
+ ],
+ "known_blockers": [
+  "promotion control: the live V49 artifact cannot be rebuilt from Git (source lives only in gitignored dist/, source_tag is null, license_review is UNVERIFIED). A direct H2H against it is possible using the on-disk archive, but a release that must be reproducible from the repository is not possible for that lineage today.",
+  "the inherited entry point ships an Apache-2.0 derivative whose license appendix names no copyright holder and which carries no statement of our changes.",
+  "if this card's product is ever to replace the live line, that is a change of published base and is the operator's decision, not this card's."
+ ],
+ "deliverables": [
+  "preregistration (this file)",
+  "S0 census with a measured noise band that later stages must beat",
+  "S1 selector with its crew-match guard, or a stop report",
+  "S2 compiler plus a compiled tape set with per-tape provenance manifest, or a stop report",
+  "S3 impact-aware sizing overlay or its removal",
+  "Stage R: tools/tape_panel.py fail-closed release check",
+  "test additions: tape shape guard, all-PASS degradation, selector legality, compiler determinism",
+  "docs follow-up: RESEARCH.md card section, MODELING.md durable boundaries, BLUEPRINT.md entry-point contract, SUBMISSIONS.md unchanged unless an upload happens"
+ ],
+ "status": "DECIDED_ENTRY_POINT_CEILING_AND_OWN_IMPACT_MEASURED_NO_PROMOTABLE_OVERLAY",
+ "decision_summary": "S1 stopped at the instrument stage: the hindsight ceiling over the 13 inherited tapes is 3701 cash (se 1944, 8 seeds) and the default route already wins 5 of them, so no selector ships. S2: 248 tapes mined from public top-tier episodes; the best compiled tape is 19731 cash worse than the best inherited one and wins 0/78 games against the examiner the inherited set beats 10/104, so the mining route is closed while the generation route is untested. S3: our own selling does move the quote (+8.0 percent price at a half cut) but every tested hold-back loses cash (-6135 at a tenth cut, -19317 at a half cut, same single cluster paying each time), so no impact overlay ships. Stage R shipped and is verified by a control run: a 12-tape package degrades into 719 turns of silent PASS that the existing crash and illegal-action checks cannot see."
 }

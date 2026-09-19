@@ -1,0 +1,114 @@
+{
+ "card_id": "CARD-TAPE-COMPILER-LAYER-20260919",
+ "class": "PRODUCTION_CANDIDATE",
+ "decided_at_utc": "2026-09-19T09:28:11.464296+00:00",
+ "verdict": "DECIDED_ENTRY_POINT_CEILING_AND_OWN_IMPACT_MEASURED_NO_PROMOTABLE_OVERLAY",
+ "question_answered": "Is the compiled lookup at the entry point the place a self-developed layer can add value, and does our own selling move the quote enough to price?",
+ "structural_findings_first_time_measured": {
+  "what_the_entry_point_is": "224 of its 257 lines are byte-identical to yhay81/shop-router-0909; this repository owns 22 lines. actions.json is an external blob adopted on 2026-09-10 with no generator recorded here.",
+  "what_is_actually_live": "The best-scoring live line is not this entry point: V49 is a separate 4,137-line single file with an embedded encoded payload and no tape file, kept only in gitignored dist/.",
+  "own_share_of_the_two_lineages": "Git entry point 22/257 lines; live V49 22/4137 lines."
+ },
+ "S0_tape_validity": {
+  "verdict": "FOREIGN_TAPES_PARTIALLY_COMPATIBLE_entry_restricted_to_matching_steps",
+  "typical_foreign_tape_crew_match": 0.515,
+  "routed_tape_self_consistency": 1.0,
+  "noise_band": {
+   "final_cash_mean": 90176.1,
+   "final_cash_sd": 26621.8,
+   "s1_effect_must_beat_this": 6655.5
+  },
+  "correction_recorded": "The first verdict for this stage used a maximum over tapes and was flipped by a tape that is a twin of the routed one; see the correction field inside s0_validity.json. The claim that all tapes share a crew profile is false: tapes 0 and 2 do, the other eleven diverge from step 170 onward.",
+  "open_instrument_question": "The census reconstructs the routed plan from the recorded observation and sees the forced late plan on every seat-0 episode and on no seat-1 episode; whether that is the entry point or the reconstruction is unresolved and does not affect any verdict here, because the cash figures are measured directly per seed."
+ },
+ "S1_state_conditioned_selector": {
+  "verdict": "STOPPED_AT_INSTRUMENT_STAGE_no_selector_ships",
+  "reason": "The ceiling of any selector restricted to these tapes is the hindsight gain, which measures 3700.9 cash with a standard error of 1944.3 over 8 seeds, and the default route is already the hindsight winner on 5 of them. The pre-registered bar was 1500 on two disjoint bands; a fitted selector captures only a fraction of an oracle that is itself this uncertain, so the bands were not spent.",
+  "tape_choice_still_matters_in_the_absolute": {
+   "mean_spread_between_plans": 17468.7,
+   "paired_detection_threshold": 3012.5,
+   "reading": "Choosing the wrong tape costs a fifth of the season's cash, so the tape is the policy. What does not exist is room to gain by choosing among THIS set, because its best member is already the default."
+  }
+ },
+ "S2_compiled_tapes_from_public_replays": {
+  "verdict": "DECIDED_PUBLIC_REPLAY_TRANSCRIPT_ISOLATED_WORSE_no_candidate",
+  "distinct_tapes_mined_before_selection": 248,
+  "kept_for_sweep": 13,
+  "best_upstream_plan_mean_shared_seeds": 89772.7,
+  "best_compiled_tape_mean_shared_seeds": 70041.7,
+  "best_minus_best": -19731.0,
+  "wins_against_the_examiner": {
+   "upstream": "10/104",
+   "compiled": "0/78"
+  },
+  "reading": "A top-tier episode's action sequence played blind from our opening is much worse, not marginally worse: -19731.0 cash and zero wins in 78 games against an examiner the inherited tapes beat 10 times in 104. This is the whole-tape version of the splicing boundary already recorded in docs/MODELING.md, and it is the first time that boundary has been measured rather than asserted.",
+  "what_the_compiler_is_still_for": "It emits tapes with per-tape provenance and crew profile, which is the artifact any generated-from-our-own-opening strategy has to be written into. The mining route is closed; the generation route is not tested."
+ },
+ "S3_own_price_impact": {
+  "verdict": "MECHANISM_PRESENT_AND_NOT_EXPLOITABLE_BY_HOLDING_BACK",
+  "sweep_of_keep_fractions": {
+   "1/2": {
+    "mean_price_shift": 0.08039,
+    "mean_cash_change": -19317.5,
+    "standard_error": 5880.4,
+    "clusters_where_holding_back_paid": 1,
+    "clusters": 8
+   },
+   "9/10": {
+    "mean_price_shift": 0.04107,
+    "mean_cash_change": -6135.0,
+    "standard_error": 2527.5,
+    "clusters_where_holding_back_paid": 1,
+    "clusters": 8
+   },
+   "4/5": {
+    "mean_price_shift": 0.04717,
+    "mean_cash_change": -7181.4,
+    "standard_error": 2574.6,
+    "clusters_where_holding_back_paid": 1,
+    "clusters": 8
+   },
+   "3/4": {
+    "mean_price_shift": 0.04914,
+    "mean_cash_change": -7617.2,
+    "standard_error": 2619.8,
+    "clusters_where_holding_back_paid": 1,
+    "clusters": 8
+   }
+  },
+  "elasticity_reading": "Halving our fertilizer sell orders raises our own quote by 8.0 percent, so the quote is not exogenous to us. But every tested hold-back loses cash, from -6135.0 at a tenth cut to -19317.5 at a half cut, and the same single cluster pays in every fraction tested. The revenue cost of unsold volume, which ends in the final-liquidation dump, dominates the price it recovers.",
+  "consequence": "No impact-aware overlay ships. The measured direction of the residual is that in-game selling pays at the margin, which brackets the channel together with the two previously failed front-loaded sale timings: sell-side re-timing and sell-side throttling are both closed at the size tested.",
+  "measurement_substitution": "Realised revenue per unit sold cannot be separated from purchases in a trace, so the price path is measured instead; stated in the tool's docstring and here."
+ },
+ "Stage_R_release_engineering": {
+  "delivered": "tools/tape_panel.py",
+  "verified_by_control_run": "A package holding 12 tapes instead of 13 raises inside the entry point, agent() swallows it, and the package then plays 719 turns of PASS for 3000 money and finishes DONE with no error -- invisible to the crash and illegal-action checks. The panel names it: tape count against the entry point's own guard, op vocabulary read from the engine dispatcher rather than the specification text (the text omits DROP), and a probe episode that must not be degenerate PASS. Control FAILs, correct package PASSes, and the behaviour fingerprints differ.",
+  "why_it_is_a_layer_not_a_ruler": "It is invoked per package from now on and guards a failure mode that this card's own deliverable (a different tape file) would otherwise have shipped."
+ },
+ "instrument_quality_record": {
+  "self_tests": {
+   "tape_validity_census": "11 checks",
+   "tape_compile": "6",
+   "tape_route_sweep": "7",
+   "tape_impact_probe": "7",
+   "tape_panel": "9"
+  },
+  "defects_found_in_our_own_instruments_this_card": [
+   "S0 verdict flipped by a same-profile twin because the statistic used a maximum",
+   "the behaviour fingerprint hashed no actions at all until the control run exposed it",
+   "the op vocabulary parsed only the specification text and so flagged a legal op"
+  ]
+ },
+ "next_action_this_is_not_a_portfolio_closure": "The one route left open by these measurements is the one CARD-OFFLINE-TAPE-FACTORY preregistered and forbade itself from running: generate tapes from our own opening by engine rollout at named fork events, keeping the production continuation as a candidate. That is a generation experiment, not a mining one, and it needs its own card.",
+ "artefacts": [
+  "s0_validity.json",
+  "s1_route_ceiling.json",
+  "compiled/tapes_compiled.json",
+  "compiled/tapes_compiled_manifest.json",
+  "s2_compiled_sweep.json",
+  "s3_price_impact.json",
+  "s3_keep_9_10.json",
+  "s3_keep_4_5.json",
+  "s3_keep_3_4.json"
+ ]
+}

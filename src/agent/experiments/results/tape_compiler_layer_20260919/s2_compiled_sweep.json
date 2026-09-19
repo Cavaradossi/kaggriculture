@@ -1,0 +1,976 @@
+{
+ "schema_version": 1,
+ "kind": "tape_route_sweep",
+ "card": "CARD-TAPE-COMPILER-LAYER-20260919",
+ "captured_at": "2026-09-19T08:45:31.875473+00:00",
+ "source": "tools/tape_route_sweep.py --tapes src/agent/experiments/results/tape_compiler_layer_20260919/compiled/tapes_compiled.json --opponent D:/project/Kaggriculture.chassis-gap-attribution/.research/frozen_parents/pipe7_repaired_main.py --seeds 34000,34001,34002,34003,34004,34005 --out src/agent/experiments/results/tape_compiler_layer_20260919/s2_compiled_sweep.json",
+ "entry_point_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+ "tapes_file": "src/agent/experiments/results/tape_compiler_layer_20260919/compiled/tapes_compiled.json",
+ "tapes_sha256": "ad590a44d55eaf37c66bcb65dc1a97d8108195b88fd5916acc14931eee64c3f8",
+ "opponent": "D:/project/Kaggriculture.chassis-gap-attribution/.research/frozen_parents/pipe7_repaired_main.py",
+ "seeds": [
+  34000,
+  34001,
+  34002,
+  34003,
+  34004,
+  34005
+ ],
+ "plans": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "per_game": [
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 46571.0,
+   "reward": 46571.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 0
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 64035.0,
+   "reward": 64035.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 0
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 97206.0,
+   "reward": 97206.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 0
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 49066.0,
+   "reward": 49066.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 0
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 78908.0,
+   "reward": 78908.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 0
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 84464.0,
+   "reward": 84464.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 0
+  },
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 47654.0,
+   "reward": 47654.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 1
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 58192.0,
+   "reward": 58192.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 1
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 52935.0,
+   "reward": 52935.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 1
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 49672.0,
+   "reward": 49672.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 1
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 80031.0,
+   "reward": 80031.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 1
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 71416.0,
+   "reward": 71416.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 1
+  },
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 49483.0,
+   "reward": 49483.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 2
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 56220.0,
+   "reward": 56220.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 2
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 87344.0,
+   "reward": 87344.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 2
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 50292.0,
+   "reward": 50292.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 2
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 65143.0,
+   "reward": 65143.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 2
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 90113.0,
+   "reward": 90113.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 2
+  },
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 49553.0,
+   "reward": 49553.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 3
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 56263.0,
+   "reward": 56263.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 3
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 87626.0,
+   "reward": 87626.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 3
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 50419.0,
+   "reward": 50419.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 3
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 64921.0,
+   "reward": 64921.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 3
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 90578.0,
+   "reward": 90578.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 3
+  },
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 47824.0,
+   "reward": 47824.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 4
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 58360.0,
+   "reward": 58360.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 4
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 52950.0,
+   "reward": 52950.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 4
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 49512.0,
+   "reward": 49512.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 4
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 79892.0,
+   "reward": 79892.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 4
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 71046.0,
+   "reward": 71046.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 4
+  },
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 47658.0,
+   "reward": 47658.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 5
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 58196.0,
+   "reward": 58196.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 5
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 52919.0,
+   "reward": 52919.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 5
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 49834.0,
+   "reward": 49834.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 5
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 80035.0,
+   "reward": 80035.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 5
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 71437.0,
+   "reward": 71437.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 5
+  },
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 48290.0,
+   "reward": 48290.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 6
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 58388.0,
+   "reward": 58388.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 6
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 53061.0,
+   "reward": 53061.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 6
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 50199.0,
+   "reward": 50199.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 6
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 80104.0,
+   "reward": 80104.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 6
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 71212.0,
+   "reward": 71212.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 6
+  },
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 47674.0,
+   "reward": 47674.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 7
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 58211.0,
+   "reward": 58211.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 7
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 53747.0,
+   "reward": 53747.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 7
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 49809.0,
+   "reward": 49809.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 7
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 80069.0,
+   "reward": 80069.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 7
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 71145.0,
+   "reward": 71145.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 7
+  },
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 49052.0,
+   "reward": 49052.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 8
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 57844.0,
+   "reward": 57844.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 8
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 52991.0,
+   "reward": 52991.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 8
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 51080.0,
+   "reward": 51080.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 8
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 79909.0,
+   "reward": 79909.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 8
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 71037.0,
+   "reward": 71037.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 8
+  },
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 43727.0,
+   "reward": 43727.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 9
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 54064.0,
+   "reward": 54064.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 9
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 56177.0,
+   "reward": 56177.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 9
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 46032.0,
+   "reward": 46032.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 9
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 78518.0,
+   "reward": 78518.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 9
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 71683.0,
+   "reward": 71683.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 9
+  },
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 43731.0,
+   "reward": 43731.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 10
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 54068.0,
+   "reward": 54068.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 10
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 56177.0,
+   "reward": 56177.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 10
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 46116.0,
+   "reward": 46116.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 10
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 78574.0,
+   "reward": 78574.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 10
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 71697.0,
+   "reward": 71697.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 10
+  },
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 44704.0,
+   "reward": 44704.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 11
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 55191.0,
+   "reward": 55191.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 11
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 58317.0,
+   "reward": 58317.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 11
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 47150.0,
+   "reward": 47150.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 11
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 79652.0,
+   "reward": 79652.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 11
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 72918.0,
+   "reward": 72918.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 11
+  },
+  {
+   "seed": 34000,
+   "our_seat": 0,
+   "cash": 15225.0,
+   "reward": 15225.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 12
+  },
+  {
+   "seed": 34001,
+   "our_seat": 1,
+   "cash": 17920.0,
+   "reward": 17920.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 12
+  },
+  {
+   "seed": 34002,
+   "our_seat": 0,
+   "cash": 18245.0,
+   "reward": 18245.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 12
+  },
+  {
+   "seed": 34003,
+   "our_seat": 1,
+   "cash": 20612.0,
+   "reward": 20612.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 12
+  },
+  {
+   "seed": 34004,
+   "our_seat": 0,
+   "cash": 20198.0,
+   "reward": 20198.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 12
+  },
+  {
+   "seed": 34005,
+   "our_seat": 1,
+   "cash": 30624.0,
+   "reward": 30624.0,
+   "statuses": [
+    "DONE"
+   ],
+   "won": false,
+   "plan": 12
+  }
+ ],
+ "decision": {
+  "verdict": "TAPE_CHOICE_HAS_ROOM",
+  "tape_count": 13,
+  "best_plan": "0",
+  "worst_plan": "12",
+  "mean_spread": 49571.0,
+  "paired_detection_threshold": 7443.9,
+  "per_plan": {
+   "0": {
+    "clusters": 6,
+    "mean_cash": 70041.7,
+    "sd": 20255.6
+   },
+   "1": {
+    "clusters": 6,
+    "mean_cash": 59983.3,
+    "sd": 12991.1
+   },
+   "2": {
+    "clusters": 6,
+    "mean_cash": 66432.5,
+    "sd": 18175.9
+   },
+   "3": {
+    "clusters": 6,
+    "mean_cash": 66560.0,
+    "sd": 18325.5
+   },
+   "4": {
+    "clusters": 6,
+    "mean_cash": 59930.7,
+    "sd": 12871.1
+   },
+   "5": {
+    "clusters": 6,
+    "mean_cash": 60013.2,
+    "sd": 12971.3
+   },
+   "6": {
+    "clusters": 6,
+    "mean_cash": 60209.0,
+    "sd": 12755.8
+   },
+   "7": {
+    "clusters": 6,
+    "mean_cash": 60109.2,
+    "sd": 12845.2
+   },
+   "8": {
+    "clusters": 6,
+    "mean_cash": 60318.8,
+    "sd": 12415.9
+   },
+   "9": {
+    "clusters": 6,
+    "mean_cash": 58366.8,
+    "sd": 13951.1
+   },
+   "10": {
+    "clusters": 6,
+    "mean_cash": 58393.8,
+    "sd": 13954.1
+   },
+   "11": {
+    "clusters": 6,
+    "mean_cash": 59655.3,
+    "sd": 13981.5
+   },
+   "12": {
+    "clusters": 6,
+    "mean_cash": 20470.7,
+    "sd": 5332.2
+   }
+  },
+  "paired_by_seed": {
+   "seeds_compared": 6,
+   "mean_within_seed_best_minus_worst": 51622.0,
+   "sd": 18233.9,
+   "minimum_detectable_difference": 7443.9
+  }
+ },
+ "wall_seconds": 437.1
+}

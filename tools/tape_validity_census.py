@@ -128,19 +128,25 @@ def final_cash(steps, our_seat):
 
 
 def cross_tape_crew_match(rows, crew_by_tape):
-    """Could each tape have been entered at all, given the crew this episode actually had?
+    """Could each genuinely different tape have been entered at all, given the crew this episode had?
 
-    The routed tape always matches by construction -- our own agent hires the crew that tape asks for,
-    so its agreement says nothing. A selector's real question is the other twelve: at how many steps
-    does a foreign tape address exactly the workers that exist.
+    Two exclusions matter. The tape the episode actually routed to is self-consistent by construction
+    (our agent hires the crew that tape asks for), so it proves nothing. And a tape that shares the
+    routed tape's whole crew profile is a twin, not an alternative: counting it as a compatible foreign
+    tape is what once made this statistic report 1.0 and name switching cheap when the twelve tapes
+    that differ actually agree with our crew only about half the time.
     """
     if not rows:
         return {}
     routed = {row["plan"] for row in rows}
+    profiles = {}
+    for index, crew in enumerate(crew_by_tape):
+        profiles.setdefault(tuple(crew), []).append(index)
     measured = {}
     for tape_index, crew in enumerate(crew_by_tape):
-        if tape_index in routed:
-            continue  # the tape we actually played cannot tell us anything about switching
+        if any(tape_index in profiles[profile] for profile in
+               [tuple(crew_by_tape[index]) for index in routed]):
+            continue
         agree = sum(1 for row in rows if crew[row["step"]] == row["observed_crew"])
         measured[str(tape_index)] = round(agree / len(rows), 4)
     return measured
@@ -180,18 +186,22 @@ def decide(runs):
             per_tape[tape_index].append(fraction)
     foreign = {index: round(sum(values) / len(values), 4) for index, values in sorted(per_tape.items())}
     routed = round(sum(run["census"]["crew_match_fraction"] for run in runs) / len(runs), 4)
+    # The mean over genuinely different tapes decides, not the maximum: one twin with a compatible
+    # profile must not be able to declare the whole switching idea cheap.
+    typical = round(sum(foreign.values()) / len(foreign), 4) if foreign else None
     best_foreign = max(foreign.values()) if foreign else None
-    if best_foreign is None:
+    if typical is None:
         finding = "NO_FOREIGN_TAPE_DATA"
-    elif best_foreign >= 0.98:
+    elif typical >= 0.98:
         finding = "FOREIGN_TAPES_CREW_COMPATIBLE_switching_is_cheap"
-    elif best_foreign <= 0.50:
+    elif typical <= 0.50:
         finding = "FOREIGN_TAPES_CREW_INCOMPATIBLE_selector_must_guard_hard"
     else:
         finding = "FOREIGN_TAPES_PARTIALLY_COMPATIBLE_entry_restricted_to_matching_steps"
     return {"verdict": finding,
             "routed_tape_self_consistency": routed,
             "foreign_tape_crew_match_by_tape": foreign,
+            "typical_foreign_tape_crew_match": typical,
             "best_foreign_tape_crew_match": best_foreign,
             "clusters": len(runs),
             "noise_band": {"final_cash_mean": None if mean is None else round(mean, 1),
@@ -231,24 +241,29 @@ def self_test():
                           {"plan": None}) == 3
            and route_plan({"step": FINAL_PLAN_STEP, "town": {"unlocked_shops": []}},
                           {"plan": None}) == 2)
-    record("the tape an episode actually routed to is excluded from the switching statistic",
+    record("a tape an episode routed to, and any twin sharing its whole crew profile, are both excluded",
            cross_tape_crew_match([{"step": 0, "plan": 0, "observed_crew": 3},
                                   {"step": 1, "plan": 0, "observed_crew": 3}],
-                                 [[3, 3], [1, 1]]) == {"1": 0.0})
+                                 [[3, 3], [3, 3], [4, 4]]) == {"2": 0.0})
     routed_only = decide([{"census": {"crew_match_fraction": 1.0}, "final_cash": cash,
-                           "foreign_tape_crew_match": {"1": 0.12, "2": 0.6}}
+                           "foreign_tape_crew_match": {"1": 0.6, "2": 0.7}}
                           for cash in (100000.0, 101000.0, 99000.0)])
-    record("a perfect self-match on the routed tape does not clear the selector: the foreign tapes decide",
+    record("a perfect self-match on the routed tape does not clear the selector: different tapes decide",
            routed_only["routed_tape_self_consistency"] == 1.0
            and routed_only["verdict"] == "FOREIGN_TAPES_PARTIALLY_COMPATIBLE_entry_restricted_to_matching_steps"
-           and routed_only["best_foreign_tape_crew_match"] == 0.6)
+           and routed_only["typical_foreign_tape_crew_match"] == 0.65)
+    one_compatible_twin = decide([{"census": {"crew_match_fraction": 1.0}, "final_cash": 100000.0,
+                                   "foreign_tape_crew_match": {"1": 1.0, "2": 0.1, "3": 0.1}}])
+    record("one compatible tape cannot outvote the incompatible ones into calling switching cheap",
+           one_compatible_twin["verdict"] != "FOREIGN_TAPES_CREW_COMPATIBLE_switching_is_cheap"
+           and one_compatible_twin["best_foreign_tape_crew_match"] == 1.0)
     incompatible = decide([{"census": {"crew_match_fraction": 1.0}, "final_cash": 100000.0,
                             "foreign_tape_crew_match": {"1": 0.2, "2": 0.4}}])
-    record("an incompatible foreign crew profile stops free switching by name",
+    record("an incompatible crew profile stops free switching by name",
            incompatible["verdict"] == "FOREIGN_TAPES_CREW_INCOMPATIBLE_selector_must_guard_hard")
     compatible = decide([{"census": {"crew_match_fraction": 1.0}, "final_cash": 100000.0,
                           "foreign_tape_crew_match": {"1": 0.99, "2": 1.0}}])
-    record("a compatible foreign crew profile is what would make S1 cheap",
+    record("a compatible crew profile is what would make S1 cheap",
            compatible["verdict"] == "FOREIGN_TAPES_CREW_COMPATIBLE_switching_is_cheap")
     failed = [label for label, ok in checks if not ok]
     print({"checks": len(checks), "failed": failed})
