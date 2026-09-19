@@ -1,0 +1,41 @@
+{
+  "card_id": "CARD-CONDITIONAL-FERTILISER-TRIGGER-20260919",
+  "class": "PRODUCTION_CANDIDATE",
+  "decided_at_utc": "2026-09-19T06:57:00+00:00",
+  "stage": "Stage A complete, proceeding to Stage B as the card's own gates allow",
+  "verdict": "STAGE_A_CLEARED_FOR_CANDIDATE",
+  "question_answered": "How many wheat tiles per game could be covered with fertiliser without paying any of the three costs that sank the unconditional flip?",
+
+  "result": {
+    "preregistered_gate": "at least 41 free covered wheat tiles per game on both disjoint bands",
+    "measured": {"band_a_clusters": 16, "band_a_mean_free_cover_tiles": 162.0,
+                 "band_b_clusters": 16, "band_b_mean_free_cover_tiles": 162.19,
+                 "cash_ceiling_at_92_4_per_tile": 14968.8,
+                 "paired_deficit_it_would_have_to_cover": 3766.0},
+    "binding_condition": {"rejected_candidate_tiles": 980, "condition": "no fertiliser in hand at that step",
+      "reading": "supply and logistics bind before labour or the shed do, which is actionable and is not the cost that killed the previous attempt"},
+    "reported_separately": "Per game the count is stable across both bands, so the ceiling is not a single lucky seed band."
+  },
+
+  "fragility_reported_as_the_card_required": [
+    "The no-displaced-watering condition is nearly always satisfiable, because our own scheduler wastes about 638 waterings a game (measured by CARD-FERTILISER-YIELD-BUDGET-20260919 on the same pin). In aggregate the wasted labour still exceeds the need by roughly four times, so the gate is not vacuous, but a high count on this axis is not evidence of efficiency: it is a property of a watering-everything-you-pass policy that both chassis show.",
+    "Travel is not modelled. The counter asks whether some worker wasted a watering in the same step, not whether that worker could reach the wheat tile and still do their other work. The 162 is therefore an upper bound on tiles, not on achievable actions, and the card's own known limitations said this is where a count overstates a win.",
+    "The prices are carried from earlier measurements on specific seeds (46.2 per realised wheat unit, 92.4 per covered tile), and both wheat and fertiliser prices move with our own flow, so the ceiling ratio is order-of-magnitude, not a promise."
+  ],
+
+  "next_stage_as_preregistered": {
+    "stage_b": "Add one conditional trigger to the pipeline that root main.py loads: cover a wheat tile only when a fertiliser unit is in hand, the plant has an in-window watering still ahead, the shed has room for the units that would arrive, and the acting worker's alternative for that step is a watering that adds nothing. With the trigger off the action stream must be identical to production under one probe protocol.",
+    "stage_c": "Preregistered paired gate against the promotion control read live from the CLI, plus the heterogeneous examiners, then the release checklist. `current_incumbent_artifact_id` is null, so no restore may accompany an upload.",
+    "what_would_stop_it": "If the conditional trigger does not win the paired gate against the in-slot lineage, the card reports and does not upload, and this axis closes on measurement rather than on assumption."
+  },
+
+  "instrument_checks": {
+    "self_test": {"checks": 12, "failed": []},
+    "defects_found_by_fixtures_before_measurement": [
+      "a planted_day of zero was read as missing, which made day-zero plants look permanently inside their window",
+      "a fixture whose second worker watered bare ground was counting that accidental wasted action as free labour"
+    ],
+    "wall_seconds": 196.54,
+    "seeds_consumed": "7108-7123 and 7124-7139, one seed per cluster, seats swapped; 7076-7091 remains the unused reservation of the wheat output card"
+  }
+}

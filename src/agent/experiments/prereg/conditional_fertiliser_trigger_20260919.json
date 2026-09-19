@@ -1,95 +1,87 @@
 {
-  "card_id": "CARD-CONDITIONAL-FERTILISER-TRIGGER-20260919",
-  "title": "How many wheat tiles can be covered for free, counting the three costs that sank the unconditional flip?",
-  "branch": "exp/win/conditional-fertiliser-trigger",
-  "preregistered_at_utc": "2026-09-19T06:47:00+00:00",
-  "class": "PRODUCTION_CANDIDATE",
-  "status": "PLAN_READY",
-  "submission_capable": true,
-  "distance_to_upload": "Stage A counts the free applications and stops if they cannot close the measured deficit; Stage B implements the conditional trigger; Stage C is the preregistered paired gate against the current in-slot promotion control plus the heterogeneous examiners, then the release checklist. A failed Stage C means no upload.",
-  "problem_ids": ["ECON-01", "SCHED-01", "MARKET-01", "EVAL-01", "VALUE-01"],
-
-  "why_this_is_not_the_previous_card_again": {
-    "what_closed_the_last_one": "CARD-FERTILISER-YIELD-BUDGET-20260919 stopped at Stage A because the mechanism was already implemented and rejected: the unconditional crop-set flip {STRAWBERRY} -> {STRAWBERRY, WHEAT} lost the paired ablation on five seeds with mean -2278 and worst -12520 (replay_catalog/references/fertilizer-oneshot-ablation.json), and src/agent/constants.py names three system costs as the reason.",
-    "what_is_different_here": "This card does not re-run that flip. It asks only the question the rejection leaves open, which the same source file states as the standing condition for any retry: whether there are wheat tiles where all three costs are simultaneously zero, namely no watering lost, no fertiliser sale forgone, and no shed pressure created. That is a count over recorded traces, not an effect size, and it is measured before any candidate exists.",
-    "why_this_is_the_bottleneck": "Our production sits about 3,766 cash per game behind the pipe7 lineage on this pin (chassis gap card, 72 paired episodes). The cover arithmetic is +2 wheat units per covered tile, worth 92.4 cash at the realised 46.2 per unit, so roughly 41 free covered tiles per game is the amount that would close the deficit without touching any of the three costs. If the free count is far below that, no conditional trigger can pay and the lane genuinely has nothing left; if it is far above, there is a candidate worth gating."
-  },
-
-  "observation": [
-    "Engine behaviour, pinned by kaggle-environments 1.32.7 (envs/kaggriculture/kaggriculture.py): a one-shot crop is paid by the watering itself, bonus 2 when the tile's fertiliser cover reaches today and 1 otherwise, once per day inside the age window, clamped by max_yield; FERTILIZE consumes one unit and sets cover to day + 2; COLLECT_FERTILIZER takes one unit from a tile holding an animal; end of day resets hands and drops farmer inventory beyond shedCapacity 100.",
-    "The arithmetic already derived in src/agent/constants.py: wheat planted with a four-day window reaches 4 units watered plainly and 6 with cover, so one application on a wheat tile is worth +2 units, at the realised 46.2 per unit, about +92 cash, and wheat is 93 of our 125 planted tiles.",
-    "The same file records our fertiliser economy per season: 269 units collected free from animals, 27 spent, 242 sold, and it notes that because fertiliser has no town sink our own selling is the only thing moving its quote, so the marginal unit we forgo is worth far less than the 71.7 season average.",
-    "CARD-FERTILISER-YIELD-BUDGET-20260919 measured on 16 fresh clusters that our own seat produces 467.6 waterings worth one unit and none worth two per game, applies fertiliser 60.9 times, and that the paired opponent produces 79.9 two-unit waterings. It also showed both sides void about 640 waterings a game, so that waste pool is not evidence about us.",
-    "The three costs that made the unconditional flip lose, from the ablation record: the fertilise turns displace waterings, the diverted units were being sold, and extra wheat crowds the 100-slot shed whose overflow is discarded."
-  ],
-
-  "hypothesis": "A large share of wheat tiles can be covered at zero cost on all three axes at once, because the covering action can be taken by a worker whose next action would have been a void watering, out of a fertiliser unit that would otherwise have been sold at the depressed margin, on days when the shed is not binding, and the count of those tiles is enough to matter.",
-
-  "assumption": "The three conditions can be evaluated from what the agent legitimately sees at decision time: its own tiles, their planted day, watered_today and fertilized_until_day, its own inventory and shed contents, and the market quote it is shown.",
-
-  "falsifiable_prediction": "Counted from recorded traces before any candidate exists, the number of wheat tiles per game that satisfy all three zero-cost conditions at once must be at least 41, the arithmetic amount needed to cover the measured 3,766 cash deficit at 92.4 per covered tile. Below 41 the mechanism cannot close the gap and the card stops with DECIDED_BELOW_BREAK_EVEN_FREE_COVER. A second, independent prediction: the count must also hold on a disjoint seed band, because a single band's tile schedule is one draw of the weather and market path.",
-
-  "unique_change": "Stage A adds one offline instrument that replays our own recorded decisions and tests each wheat tile against the three conditions. Stage B, only if Stage A passes, adds one conditional trigger to the worker assignment in the pipeline loaded by root main.py: fertilise this wheat tile only when a free cover exists on all three axes. No other behaviour, no land plan change, no hiring change, no market schedule change.",
-
-  "algorithm": {
-    "free_cover_test": "For each wheat tile at each decision step in our own seat: condition one, the tile still has at least one in-window day ahead in which it will be watered and the cover would raise that watering from one unit to two; condition two, the shed total that day is below capacity so the extra wheat has somewhere to live; condition three, a fertiliser unit was in the acting worker's reach at that step and its realised alternative was a sale at a price below the 92.4 tile gain. The action cost is charged whenever the worker's alternative action for that step was a watering that would have added zero units.",
-    "counting_rule": "One covered tile may be counted once. Report the count per game, the cluster spread, and how many candidates each condition removes separately, so the binding cost is identified rather than assumed.",
-    "counterfactual_honesty": "This is a ceiling, not a win. It counts what could be covered without paying any of the three costs; it does not prove the scheduler can order the walks to realise them, and Stage C is where that is tested."
-  },
-
-  "data": {
-    "stage_a_sources": "Engine pairings of production against the frozen pipe7 parent, 16 fresh seed clusters per band, two bands: one for the count, one disjoint band for the confirmation prediction. Seeds are allocated from the registry after checking every range already consumed, including 7044-7059, 7060-7075 and 7092-7107.",
-    "seen_data": "The wheat and fertiliser cards' clusters stay labelled seen and are used only to reproduce the instrument's classifications, never as confirmation.",
-    "splits": "Train, validation and holdout language is not used here: Stage A is a measurement on allocated fresh clusters, and any Stage C gate uses its own disjoint clusters."
-  },
-
-  "metrics": [
-    "Free covered wheat tiles per game, with cluster spread and the minimum detectable difference at 80 percent power printed on the line.",
-    "Attrition per condition: how many candidates each of the three conditions removes on its own.",
-    "The cash ceiling implied at 92.4 per tile, against the measured 3,766 deficit, stated as a ratio and not as a win claim.",
-    "For Stage C only: paired win, loss and draw per seed cluster against the current in-slot promotion control, zero crash and zero illegal actions, and the protected-set risk."
-  ],
-
-  "gates": {
-    "stage_a_gate": "At least 41 free covered wheat tiles per game on both disjoint bands. Below that on either band: DECIDED_BELOW_BREAK_EVEN_FREE_COVER, stop, report, no candidate code.",
-    "stage_b_identity_gate": "With the trigger switched off the candidate must be action-identical to production under one identical probe protocol, and with it on must be shown to differ under that same protocol. Different seeds, opponents or source hashes are not behavioural evidence.",
-    "stage_c_promotion_gate": "The repository strict paired gate against the promotion control read live from the CLI at run time, plus the heterogeneous examiners, with non-inferiority at Stage P judged as non-inferior and not as not-significant, and an independent gain with protected-set risk at Stage S.",
-    "release": "Time and memory budgets, the fail-closed submission guard with the canonical package hash and a fixed-probe fingerprint, current quota and latest-two squeeze-out check, and a recoverable lineage before any upload. `current_incumbent_artifact_id` is null, so an upload must not be paired with any restore.",
-    "provenance": "src/agent/params/*.json configures the legacy policy only; the change is made in the pipeline root main.py loads, and the packaging path is verified from the built archive."
-  },
-
-  "budgets": {
-    "stage_a": "Two bands of 16 seed clusters, production against one frozen parent, seats swapped, sequential in one process, capped at 20 minutes; a comparable 16-episode pass took 92 seconds.",
-    "stage_b": "One implementation milestone, the t0 to t6 layers, boundary_scan, smoke720, print_build_id and package.",
-    "stage_c": "Run count fixed before it starts from the paired-gate requirement; an unresolved batch is reported unresolved and not extended.",
-    "online": "One upload at most, only after every gate above passes."
-  },
-
-  "controls_and_examiners": {
-    "behavioural_control": "Production with the trigger switched off, same source, same probe protocol.",
-    "promotion_control": "The package occupying the effective slot at run time, read from the CLI; the 06:44Z reading still shows latest-two as 56344682 and 56289850, which is a timestamped observation and not a fixed part of this card.",
-    "frozen_parent": "pipe7 repaired, source sha256 5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0, verified on disk before use.",
-    "panel_rules": "Fixed replay opponents support conditional and stress statements only; value must come from the closed-loop gate; examiner count is not independence."
-  },
-
-  "stop_conditions": [
-    "Stage A below 41 free covered tiles on either band: stop, report the attrition by condition, no candidate code.",
-    "Stage A passes but the count rests almost entirely on one condition being trivially true: report which, and treat the ceiling as fragile.",
-    "Stage C fails: research stands, no upload, and the lane stops and observes.",
-    "Wall clock or seed budget reached: truncate and report what was measured."
-  ],
-
-  "deliverables": [
-    "tools/conditional_fertiliser_cover.py plus its synthetic-rule fixtures",
-    "src/agent/experiments/results/conditional_fertiliser_trigger_20260919/{stage_a,decision}.json",
-    "if and only if Stage A passes: the trigger in the loaded pipeline, its tests, and stage_c.json",
-    "a dated section in docs/RESEARCH.md carrying the count, the ceiling ratio, and the verdict"
-  ],
-
-  "known_limitations": [
-    "The ceiling counts tiles, not walks. A worker that is free to fertilise one tile may not be free to fertilise forty, because the same legs pay for both; Stage A reports the candidates per worker-day so this is visible instead of assumed.",
-    "Realised prices come from earlier measurements on specific seeds, and wheat and fertiliser prices both move with our own flow, so both the 46.2 gain and the depressed marginal fertiliser price are approximations.",
-    "A candidate built on production must beat the in-slot open-source lineage to be uploadable. That lineage is what currently holds our leaderboard position, so a pass on the paired gate is a real claim and a fail is not promotable no matter how good the arithmetic looks.",
-    "This card cannot authorise a second mechanism attempt if Stage A fails; the portfolio has no other open axis measured on this evidence."
-  ]
+ "card_id": "CARD-CONDITIONAL-FERTILISER-TRIGGER-20260919",
+ "title": "How many wheat tiles can be covered for free, counting the three costs that sank the unconditional flip?",
+ "branch": "exp/win/conditional-fertiliser-trigger",
+ "preregistered_at_utc": "2026-09-19T06:47:00+00:00",
+ "class": "PRODUCTION_CANDIDATE",
+ "status": "STAGE_A_CLEARED_PROCEEDING_TO_STAGE_B",
+ "submission_capable": true,
+ "distance_to_upload": "Stage A counts the free applications and stops if they cannot close the measured deficit; Stage B implements the conditional trigger; Stage C is the preregistered paired gate against the current in-slot promotion control plus the heterogeneous examiners, then the release checklist. A failed Stage C means no upload.",
+ "problem_ids": [
+  "ECON-01",
+  "SCHED-01",
+  "MARKET-01",
+  "EVAL-01",
+  "VALUE-01"
+ ],
+ "why_this_is_not_the_previous_card_again": {
+  "what_closed_the_last_one": "CARD-FERTILISER-YIELD-BUDGET-20260919 stopped at Stage A because the mechanism was already implemented and rejected: the unconditional crop-set flip {STRAWBERRY} -> {STRAWBERRY, WHEAT} lost the paired ablation on five seeds with mean -2278 and worst -12520 (replay_catalog/references/fertilizer-oneshot-ablation.json), and src/agent/constants.py names three system costs as the reason.",
+  "what_is_different_here": "This card does not re-run that flip. It asks only the question the rejection leaves open, which the same source file states as the standing condition for any retry: whether there are wheat tiles where all three costs are simultaneously zero, namely no watering lost, no fertiliser sale forgone, and no shed pressure created. That is a count over recorded traces, not an effect size, and it is measured before any candidate exists.",
+  "why_this_is_the_bottleneck": "Our production sits about 3,766 cash per game behind the pipe7 lineage on this pin (chassis gap card, 72 paired episodes). The cover arithmetic is +2 wheat units per covered tile, worth 92.4 cash at the realised 46.2 per unit, so roughly 41 free covered tiles per game is the amount that would close the deficit without touching any of the three costs. If the free count is far below that, no conditional trigger can pay and the lane genuinely has nothing left; if it is far above, there is a candidate worth gating."
+ },
+ "observation": [
+  "Engine behaviour, pinned by kaggle-environments 1.32.7 (envs/kaggriculture/kaggriculture.py): a one-shot crop is paid by the watering itself, bonus 2 when the tile's fertiliser cover reaches today and 1 otherwise, once per day inside the age window, clamped by max_yield; FERTILIZE consumes one unit and sets cover to day + 2; COLLECT_FERTILIZER takes one unit from a tile holding an animal; end of day resets hands and drops farmer inventory beyond shedCapacity 100.",
+  "The arithmetic already derived in src/agent/constants.py: wheat planted with a four-day window reaches 4 units watered plainly and 6 with cover, so one application on a wheat tile is worth +2 units, at the realised 46.2 per unit, about +92 cash, and wheat is 93 of our 125 planted tiles.",
+  "The same file records our fertiliser economy per season: 269 units collected free from animals, 27 spent, 242 sold, and it notes that because fertiliser has no town sink our own selling is the only thing moving its quote, so the marginal unit we forgo is worth far less than the 71.7 season average.",
+  "CARD-FERTILISER-YIELD-BUDGET-20260919 measured on 16 fresh clusters that our own seat produces 467.6 waterings worth one unit and none worth two per game, applies fertiliser 60.9 times, and that the paired opponent produces 79.9 two-unit waterings. It also showed both sides void about 640 waterings a game, so that waste pool is not evidence about us.",
+  "The three costs that made the unconditional flip lose, from the ablation record: the fertilise turns displace waterings, the diverted units were being sold, and extra wheat crowds the 100-slot shed whose overflow is discarded."
+ ],
+ "hypothesis": "A large share of wheat tiles can be covered at zero cost on all three axes at once, because the covering action can be taken by a worker whose next action would have been a void watering, out of a fertiliser unit that would otherwise have been sold at the depressed margin, on days when the shed is not binding, and the count of those tiles is enough to matter.",
+ "assumption": "The three conditions can be evaluated from what the agent legitimately sees at decision time: its own tiles, their planted day, watered_today and fertilized_until_day, its own inventory and shed contents, and the market quote it is shown.",
+ "falsifiable_prediction": "Counted from recorded traces before any candidate exists, the number of wheat tiles per game that satisfy all three zero-cost conditions at once must be at least 41, the arithmetic amount needed to cover the measured 3,766 cash deficit at 92.4 per covered tile. Below 41 the mechanism cannot close the gap and the card stops with DECIDED_BELOW_BREAK_EVEN_FREE_COVER. A second, independent prediction: the count must also hold on a disjoint seed band, because a single band's tile schedule is one draw of the weather and market path.",
+ "unique_change": "Stage A adds one offline instrument that replays our own recorded decisions and tests each wheat tile against the three conditions. Stage B, only if Stage A passes, adds one conditional trigger to the worker assignment in the pipeline loaded by root main.py: fertilise this wheat tile only when a free cover exists on all three axes. No other behaviour, no land plan change, no hiring change, no market schedule change.",
+ "algorithm": {
+  "free_cover_test": "For each wheat tile at each decision step in our own seat: condition one, the tile still has at least one in-window day ahead in which it will be watered and the cover would raise that watering from one unit to two; condition two, the shed total that day is below capacity so the extra wheat has somewhere to live; condition three, a fertiliser unit was in the acting worker's reach at that step and its realised alternative was a sale at a price below the 92.4 tile gain. The action cost is charged whenever the worker's alternative action for that step was a watering that would have added zero units.",
+  "counting_rule": "One covered tile may be counted once. Report the count per game, the cluster spread, and how many candidates each condition removes separately, so the binding cost is identified rather than assumed.",
+  "counterfactual_honesty": "This is a ceiling, not a win. It counts what could be covered without paying any of the three costs; it does not prove the scheduler can order the walks to realise them, and Stage C is where that is tested."
+ },
+ "data": {
+  "stage_a_sources": "Engine pairings of production against the frozen pipe7 parent, 16 fresh seed clusters per band, two bands: one for the count, one disjoint band for the confirmation prediction. Seeds are allocated from the registry after checking every range already consumed, including 7044-7059, 7060-7075 and 7092-7107.",
+  "seen_data": "The wheat and fertiliser cards' clusters stay labelled seen and are used only to reproduce the instrument's classifications, never as confirmation.",
+  "splits": "Train, validation and holdout language is not used here: Stage A is a measurement on allocated fresh clusters, and any Stage C gate uses its own disjoint clusters."
+ },
+ "metrics": [
+  "Free covered wheat tiles per game, with cluster spread and the minimum detectable difference at 80 percent power printed on the line.",
+  "Attrition per condition: how many candidates each of the three conditions removes on its own.",
+  "The cash ceiling implied at 92.4 per tile, against the measured 3,766 deficit, stated as a ratio and not as a win claim.",
+  "For Stage C only: paired win, loss and draw per seed cluster against the current in-slot promotion control, zero crash and zero illegal actions, and the protected-set risk."
+ ],
+ "gates": {
+  "stage_a_gate": "At least 41 free covered wheat tiles per game on both disjoint bands. Below that on either band: DECIDED_BELOW_BREAK_EVEN_FREE_COVER, stop, report, no candidate code.",
+  "stage_b_identity_gate": "With the trigger switched off the candidate must be action-identical to production under one identical probe protocol, and with it on must be shown to differ under that same protocol. Different seeds, opponents or source hashes are not behavioural evidence.",
+  "stage_c_promotion_gate": "The repository strict paired gate against the promotion control read live from the CLI at run time, plus the heterogeneous examiners, with non-inferiority at Stage P judged as non-inferior and not as not-significant, and an independent gain with protected-set risk at Stage S.",
+  "release": "Time and memory budgets, the fail-closed submission guard with the canonical package hash and a fixed-probe fingerprint, current quota and latest-two squeeze-out check, and a recoverable lineage before any upload. `current_incumbent_artifact_id` is null, so an upload must not be paired with any restore.",
+  "provenance": "src/agent/params/*.json configures the legacy policy only; the change is made in the pipeline root main.py loads, and the packaging path is verified from the built archive."
+ },
+ "budgets": {
+  "stage_a": "Two bands of 16 seed clusters, production against one frozen parent, seats swapped, sequential in one process, capped at 20 minutes; a comparable 16-episode pass took 92 seconds.",
+  "stage_b": "One implementation milestone, the t0 to t6 layers, boundary_scan, smoke720, print_build_id and package.",
+  "stage_c": "Run count fixed before it starts from the paired-gate requirement; an unresolved batch is reported unresolved and not extended.",
+  "online": "One upload at most, only after every gate above passes."
+ },
+ "controls_and_examiners": {
+  "behavioural_control": "Production with the trigger switched off, same source, same probe protocol.",
+  "promotion_control": "The package occupying the effective slot at run time, read from the CLI; the 06:44Z reading still shows latest-two as 56344682 and 56289850, which is a timestamped observation and not a fixed part of this card.",
+  "frozen_parent": "pipe7 repaired, source sha256 5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0, verified on disk before use.",
+  "panel_rules": "Fixed replay opponents support conditional and stress statements only; value must come from the closed-loop gate; examiner count is not independence."
+ },
+ "stop_conditions": [
+  "Stage A below 41 free covered tiles on either band: stop, report the attrition by condition, no candidate code.",
+  "Stage A passes but the count rests almost entirely on one condition being trivially true: report which, and treat the ceiling as fragile.",
+  "Stage C fails: research stands, no upload, and the lane stops and observes.",
+  "Wall clock or seed budget reached: truncate and report what was measured."
+ ],
+ "deliverables": [
+  "tools/conditional_fertiliser_cover.py plus its synthetic-rule fixtures",
+  "src/agent/experiments/results/conditional_fertiliser_trigger_20260919/{stage_a,decision}.json",
+  "if and only if Stage A passes: the trigger in the loaded pipeline, its tests, and stage_c.json",
+  "a dated section in docs/RESEARCH.md carrying the count, the ceiling ratio, and the verdict"
+ ],
+ "known_limitations": [
+  "The ceiling counts tiles, not walks. A worker that is free to fertilise one tile may not be free to fertilise forty, because the same legs pay for both; Stage A reports the candidates per worker-day so this is visible instead of assumed.",
+  "Realised prices come from earlier measurements on specific seeds, and wheat and fertiliser prices both move with our own flow, so both the 46.2 gain and the depressed marginal fertiliser price are approximations.",
+  "A candidate built on production must beat the in-slot open-source lineage to be uploadable. That lineage is what currently holds our leaderboard position, so a pass on the paired gate is a real claim and a fail is not promotable no matter how good the arithmetic looks.",
+  "This card cannot authorise a second mechanism attempt if Stage A fails; the portfolio has no other open axis measured on this evidence."
+ ],
+ "stage_a_summary": "162.0 and 162.19 free covered wheat tiles per game on two disjoint 16-cluster bands against a break-even of 41, so the ceiling clears. Two fragilities are recorded rather than smoothed: the no-displaced-watering test is nearly always satisfiable because our scheduler wastes about 638 waterings a game, and travel is not modelled, so 162 bounds tiles and not achievable actions. The binding rejection is having no fertiliser in hand at the step (980 candidates), which is a logistics question and not the cost that killed the unconditional flip."
 }
