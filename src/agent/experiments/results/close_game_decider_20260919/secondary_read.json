@@ -1,0 +1,1827 @@
+{
+ "card": "CARD-CLOSE-GAME-DECIDER-20260919",
+ "primary_reading": {
+  "close_games": 65,
+  "coverage_gate_met": true,
+  "distinct_teams": 55,
+  "pattern_gate_met": false,
+  "reading": "NEITHER",
+  "share_ahead_by_day_20": 0.323,
+  "share_losers_growing_faster": 0.062
+ },
+ "corpus": {
+  "close_games": 65,
+  "distinct_teams": 55,
+  "games_involving_us": 31,
+  "games_between_other_teams": 34
+ },
+ "margin_timeline_by_day": {
+  "5": {
+   "n": 65,
+   "min": -0.0093,
+   "p25": -0.0004,
+   "median": 0.0,
+   "p75": 0.0011,
+   "max": 0.0115
+  },
+  "10": {
+   "n": 65,
+   "min": -0.0239,
+   "p25": -0.0017,
+   "median": 0.0002,
+   "p75": 0.0013,
+   "max": 0.0288
+  },
+  "15": {
+   "n": 65,
+   "min": -0.1743,
+   "p25": -0.0029,
+   "median": 0.0006,
+   "p75": 0.0098,
+   "max": 0.1654
+  },
+  "20": {
+   "n": 65,
+   "min": -0.2197,
+   "p25": 0.0001,
+   "median": 0.003,
+   "p75": 0.0122,
+   "max": 0.185
+  },
+  "25": {
+   "n": 65,
+   "min": -0.1958,
+   "p25": -0.0022,
+   "median": 0.0032,
+   "p75": 0.0129,
+   "max": 0.116
+  },
+  "29": {
+   "n": 65,
+   "min": -0.1224,
+   "p25": 0.0024,
+   "median": 0.0131,
+   "p75": 0.0262,
+   "max": 0.105
+  }
+ },
+ "at_day_20": {
+  "eventual_winner_ahead_by_any_amount": 50,
+  "eventual_winner_behind_by_any_amount": 14,
+  "inside_one_percent": 33
+ },
+ "strongest_contrasts_pooled": [
+  {
+   "quantity": "action:PASS",
+   "winner_mean": 76.385,
+   "loser_mean": 88.538,
+   "winner_minus_loser_mean": -12.154,
+   "games": 65,
+   "winner_higher": 13,
+   "loser_higher": 30,
+   "direction_consistency": 0.698,
+   "distinct_winners_on_that_side": 11,
+   "sign_test_p": 0.0137
+  },
+  {
+   "quantity": "order:SELL",
+   "winner_mean": 127.662,
+   "loser_mean": 135.877,
+   "winner_minus_loser_mean": -8.215,
+   "games": 65,
+   "winner_higher": 26,
+   "loser_higher": 38,
+   "direction_consistency": 0.594,
+   "distinct_winners_on_that_side": 14,
+   "sign_test_p": 0.1686
+  },
+  {
+   "quantity": "action:CARE",
+   "winner_mean": 53.231,
+   "loser_mean": 51.692,
+   "winner_minus_loser_mean": 1.538,
+   "games": 65,
+   "winner_higher": 22,
+   "loser_higher": 13,
+   "direction_consistency": 0.629,
+   "distinct_winners_on_that_side": 15,
+   "sign_test_p": 0.1755
+  },
+  {
+   "quantity": "endstate:seeds_held",
+   "winner_mean": 0.262,
+   "loser_mean": 0.569,
+   "winner_minus_loser_mean": -0.308,
+   "games": 65,
+   "winner_higher": 6,
+   "loser_higher": 12,
+   "direction_consistency": 0.667,
+   "distinct_winners_on_that_side": 5,
+   "sign_test_p": 0.2379
+  },
+  {
+   "quantity": "action:WATER",
+   "winner_mean": 227.938,
+   "loser_mean": 220.2,
+   "winner_minus_loser_mean": 7.738,
+   "games": 65,
+   "winner_higher": 24,
+   "loser_higher": 16,
+   "direction_consistency": 0.6,
+   "distinct_winners_on_that_side": 13,
+   "sign_test_p": 0.2682
+  },
+  {
+   "quantity": "action:FERTILIZE",
+   "winner_mean": 33.892,
+   "loser_mean": 35.138,
+   "winner_minus_loser_mean": -1.246,
+   "games": 65,
+   "winner_higher": 16,
+   "loser_higher": 23,
+   "direction_consistency": 0.59,
+   "distinct_winners_on_that_side": 10,
+   "sign_test_p": 0.3368
+  },
+  {
+   "quantity": "action:HARVEST",
+   "winner_mean": 148.631,
+   "loser_mean": 146.554,
+   "winner_minus_loser_mean": 2.077,
+   "games": 65,
+   "winner_higher": 20,
+   "loser_higher": 15,
+   "direction_consistency": 0.571,
+   "distinct_winners_on_that_side": 10,
+   "sign_test_p": 0.4996
+  },
+  {
+   "quantity": "action:PICKUP",
+   "winner_mean": 29.877,
+   "loser_mean": 33.123,
+   "winner_minus_loser_mean": -3.246,
+   "games": 65,
+   "winner_higher": 16,
+   "loser_higher": 21,
+   "direction_consistency": 0.568,
+   "distinct_winners_on_that_side": 11,
+   "sign_test_p": 0.5114
+  }
+ ],
+ "strongest_contrasts_excluding_our_own_games": [
+  {
+   "quantity": "action:PASS",
+   "winner_mean": 59.676,
+   "loser_mean": 80.647,
+   "winner_minus_loser_mean": -20.971,
+   "games": 34,
+   "winner_higher": 11,
+   "loser_higher": 22,
+   "direction_consistency": 0.667,
+   "distinct_winners_on_that_side": 9,
+   "sign_test_p": 0.0801
+  },
+  {
+   "quantity": "action:WATER",
+   "winner_mean": 230.382,
+   "loser_mean": 216.147,
+   "winner_minus_loser_mean": 14.235,
+   "games": 34,
+   "winner_higher": 22,
+   "loser_higher": 12,
+   "direction_consistency": 0.647,
+   "distinct_winners_on_that_side": 12,
+   "sign_test_p": 0.1214
+  },
+  {
+   "quantity": "endstate:seeds_held",
+   "winner_mean": 0.5,
+   "loser_mean": 1.088,
+   "winner_minus_loser_mean": -0.588,
+   "games": 34,
+   "winner_higher": 6,
+   "loser_higher": 12,
+   "direction_consistency": 0.667,
+   "distinct_winners_on_that_side": 5,
+   "sign_test_p": 0.2379
+  },
+  {
+   "quantity": "action:CARE",
+   "winner_mean": 33.382,
+   "loser_mean": 31.235,
+   "winner_minus_loser_mean": 2.147,
+   "games": 34,
+   "winner_higher": 19,
+   "loser_higher": 12,
+   "direction_consistency": 0.613,
+   "distinct_winners_on_that_side": 14,
+   "sign_test_p": 0.281
+  },
+  {
+   "quantity": "action:FERTILIZE",
+   "winner_mean": 45.382,
+   "loser_mean": 47.118,
+   "winner_minus_loser_mean": -1.735,
+   "games": 34,
+   "winner_higher": 14,
+   "loser_higher": 20,
+   "direction_consistency": 0.588,
+   "distinct_winners_on_that_side": 9,
+   "sign_test_p": 0.3915
+  },
+  {
+   "quantity": "order:HIRE",
+   "winner_mean": 52.676,
+   "loser_mean": 53.147,
+   "winner_minus_loser_mean": -0.471,
+   "games": 34,
+   "winner_higher": 13,
+   "loser_higher": 18,
+   "direction_consistency": 0.581,
+   "distinct_winners_on_that_side": 8,
+   "sign_test_p": 0.4731
+  },
+  {
+   "quantity": "action:PICKUP",
+   "winner_mean": 28.559,
+   "loser_mean": 34.794,
+   "winner_minus_loser_mean": -6.235,
+   "games": 34,
+   "winner_higher": 14,
+   "loser_higher": 19,
+   "direction_consistency": 0.576,
+   "distinct_winners_on_that_side": 10,
+   "sign_test_p": 0.4869
+  },
+  {
+   "quantity": "action:DROP",
+   "winner_mean": 21.324,
+   "loser_mean": 23.706,
+   "winner_minus_loser_mean": -2.382,
+   "games": 34,
+   "winner_higher": 14,
+   "loser_higher": 19,
+   "direction_consistency": 0.576,
+   "distinct_winners_on_that_side": 8,
+   "sign_test_p": 0.4869
+  }
+ ],
+ "multiplicity_note": "25 quantities compared per stratum; one survivor near p=0.05 is expected by chance and cannot carry a lever",
+ "our_close_games": [
+  {
+   "episode_id": 110652395,
+   "seed": 1891806047,
+   "we_won": false,
+   "opponent": "Sergey Nefedov",
+   "margin_share": 0.00556,
+   "gap_day_20": 0.0029,
+   "gap_day_25": 0.0097,
+   "gap_day_29": 0.0046,
+   "our_late_daily_growth": 0.0504,
+   "their_late_daily_growth": 0.04908,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 12,
+    "HIRE": 65,
+    "SELL": 104
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 12,
+    "HIRE": 65,
+    "SELL": 186
+   }
+  },
+  {
+   "episode_id": 110655721,
+   "seed": 623838925,
+   "we_won": true,
+   "opponent": "HayatoFujihara",
+   "margin_share": 0.02207,
+   "gap_day_20": 0.0122,
+   "gap_day_25": 0.0154,
+   "gap_day_29": 0.0262,
+   "our_late_daily_growth": 0.07826,
+   "their_late_daily_growth": 0.07833,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 120
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 6,
+    "BUY_SEED": 28,
+    "HIRE": 54,
+    "SELL": 189
+   }
+  },
+  {
+   "episode_id": 110656840,
+   "seed": 1142824910,
+   "we_won": true,
+   "opponent": "peppersaltman",
+   "margin_share": 0.02164,
+   "gap_day_20": 0.0071,
+   "gap_day_25": 0.013,
+   "gap_day_29": 0.0209,
+   "our_late_daily_growth": 0.05928,
+   "their_late_daily_growth": 0.05838,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 5,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 119
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 6,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 191
+   }
+  },
+  {
+   "episode_id": 110657941,
+   "seed": 1547921794,
+   "we_won": true,
+   "opponent": "Mehrdad_LU",
+   "margin_share": 0.02131,
+   "gap_day_20": 0.0109,
+   "gap_day_25": 0.0137,
+   "gap_day_29": 0.0206,
+   "our_late_daily_growth": 0.06148,
+   "their_late_daily_growth": 0.06086,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 56,
+    "SELL": 115
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 7,
+    "BUY_SEED": 28,
+    "HIRE": 57,
+    "SELL": 195
+   }
+  },
+  {
+   "episode_id": 110659056,
+   "seed": 1675057927,
+   "we_won": true,
+   "opponent": "Scomics",
+   "margin_share": 0.01762,
+   "gap_day_20": 0.003,
+   "gap_day_25": 0.0087,
+   "gap_day_29": 0.0214,
+   "our_late_daily_growth": 0.09823,
+   "their_late_daily_growth": 0.09772,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 66,
+    "SELL": 121
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 66,
+    "SELL": 201
+   }
+  },
+  {
+   "episode_id": 110660187,
+   "seed": 622770646,
+   "we_won": true,
+   "opponent": "Kurokawa",
+   "margin_share": 0.01793,
+   "gap_day_20": 0.0008,
+   "gap_day_25": 0.0055,
+   "gap_day_29": 0.0177,
+   "our_late_daily_growth": 0.06181,
+   "their_late_daily_growth": 0.05977,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 117
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 100
+   }
+  },
+  {
+   "episode_id": 110661281,
+   "seed": 438683908,
+   "we_won": true,
+   "opponent": "Deniz",
+   "margin_share": 0.01635,
+   "gap_day_20": 0.0079,
+   "gap_day_25": 0.0039,
+   "gap_day_29": 0.0175,
+   "our_late_daily_growth": 0.13006,
+   "their_late_daily_growth": 0.12905,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 9,
+    "BUY_SEED": 28,
+    "HIRE": 58,
+    "SELL": 119
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 9,
+    "BUY_SEED": 28,
+    "HIRE": 58,
+    "SELL": 191
+   }
+  },
+  {
+   "episode_id": 110662389,
+   "seed": 884215246,
+   "we_won": true,
+   "opponent": "zeel vavliya",
+   "margin_share": 0.02334,
+   "gap_day_20": 0.0054,
+   "gap_day_25": 0.0053,
+   "gap_day_29": 0.0234,
+   "our_late_daily_growth": 0.06052,
+   "their_late_daily_growth": 0.05735,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 104
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 199
+   }
+  },
+  {
+   "episode_id": 110664148,
+   "seed": 1834278119,
+   "we_won": true,
+   "opponent": "islet",
+   "margin_share": 0.00408,
+   "gap_day_20": 0.0005,
+   "gap_day_25": -0.001,
+   "gap_day_29": 0.0051,
+   "our_late_daily_growth": 0.07245,
+   "their_late_daily_growth": 0.07146,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 10,
+    "BUY_SEED": 28,
+    "HIRE": 54,
+    "SELL": 121
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 6,
+    "BUY_SEED": 28,
+    "HIRE": 54,
+    "SELL": 184
+   }
+  },
+  {
+   "episode_id": 110664298,
+   "seed": 563543464,
+   "we_won": true,
+   "opponent": "juliencst",
+   "margin_share": 0.0148,
+   "gap_day_20": 0.0024,
+   "gap_day_25": 0.0054,
+   "gap_day_29": 0.0219,
+   "our_late_daily_growth": 0.06556,
+   "their_late_daily_growth": 0.06417,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 9,
+    "BUY_SEED": 28,
+    "HIRE": 64,
+    "SELL": 114
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 9,
+    "BUY_SEED": 28,
+    "HIRE": 64,
+    "SELL": 206
+   }
+  },
+  {
+   "episode_id": 110664620,
+   "seed": 548655297,
+   "we_won": true,
+   "opponent": "Danil Bashkirov",
+   "margin_share": 0.00622,
+   "gap_day_20": 0.0033,
+   "gap_day_25": 0.0012,
+   "gap_day_29": 0.006,
+   "our_late_daily_growth": 0.07334,
+   "their_late_daily_growth": 0.07255,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 6
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 18,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 106
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 190
+   }
+  },
+  {
+   "episode_id": 110665715,
+   "seed": 197790095,
+   "we_won": true,
+   "opponent": "iheng88",
+   "margin_share": 0.02288,
+   "gap_day_20": 0.0013,
+   "gap_day_25": 0.0022,
+   "gap_day_29": 0.0236,
+   "our_late_daily_growth": 0.11762,
+   "their_late_daily_growth": 0.11509,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 66,
+    "SELL": 123
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 66,
+    "SELL": 197
+   }
+  },
+  {
+   "episode_id": 110666802,
+   "seed": 2006262609,
+   "we_won": true,
+   "opponent": "Crop It Like It's Hot",
+   "margin_share": 0.01765,
+   "gap_day_20": 0.0027,
+   "gap_day_25": 0.0048,
+   "gap_day_29": 0.0197,
+   "our_late_daily_growth": 0.07306,
+   "their_late_daily_growth": 0.07112,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 118
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 187
+   }
+  },
+  {
+   "episode_id": 110667899,
+   "seed": 1916082819,
+   "we_won": false,
+   "opponent": "BraydenPikachu",
+   "margin_share": 0.01111,
+   "gap_day_20": 0.0111,
+   "gap_day_25": 0.022,
+   "gap_day_29": 0.0205,
+   "our_late_daily_growth": 0.08634,
+   "their_late_daily_growth": 0.08265,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 6
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 18,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 56,
+    "SELL": 113
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 56,
+    "SELL": 195
+   }
+  },
+  {
+   "episode_id": 110668992,
+   "seed": 1591549983,
+   "we_won": true,
+   "opponent": "istinetz",
+   "margin_share": 0.0285,
+   "gap_day_20": 0.0921,
+   "gap_day_25": 0.0436,
+   "gap_day_29": 0.026,
+   "our_late_daily_growth": 0.06013,
+   "their_late_daily_growth": 0.06578,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 6,
+     "WHEAT": 9
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 15,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 3,
+    "workers": 5
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 114
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 13,
+    "BUY_SEED": 4,
+    "HIRE": 55,
+    "SELL": 128
+   }
+  },
+  {
+   "episode_id": 110670079,
+   "seed": 1433455011,
+   "we_won": true,
+   "opponent": "Kerem çelik",
+   "margin_share": 0.01156,
+   "gap_day_20": 0.0002,
+   "gap_day_25": 0.0033,
+   "gap_day_29": 0.0116,
+   "our_late_daily_growth": 0.05559,
+   "their_late_daily_growth": 0.05415,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 56,
+    "SELL": 112
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 56,
+    "SELL": 187
+   }
+  },
+  {
+   "episode_id": 110671165,
+   "seed": 1661399330,
+   "we_won": true,
+   "opponent": "Harris Bashir",
+   "margin_share": 0.00514,
+   "gap_day_20": -0.0,
+   "gap_day_25": 0.0031,
+   "gap_day_29": 0.0051,
+   "our_late_daily_growth": 0.0463,
+   "their_late_daily_growth": 0.04602,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 113
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 99
+   }
+  },
+  {
+   "episode_id": 110672259,
+   "seed": 1718628640,
+   "we_won": true,
+   "opponent": "azamat1ch",
+   "margin_share": 0.00763,
+   "gap_day_20": 0.001,
+   "gap_day_25": 0.0029,
+   "gap_day_29": 0.0076,
+   "our_late_daily_growth": 0.06948,
+   "their_late_daily_growth": 0.06881,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 119
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 198
+   }
+  },
+  {
+   "episode_id": 110674436,
+   "seed": 1143493654,
+   "we_won": true,
+   "opponent": "Maman Salto",
+   "margin_share": 0.00332,
+   "gap_day_20": 0.0034,
+   "gap_day_25": 0.0056,
+   "gap_day_29": 0.003,
+   "our_late_daily_growth": 0.06134,
+   "their_late_daily_growth": 0.06212,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 116
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 187
+   }
+  },
+  {
+   "episode_id": 110677715,
+   "seed": 1483351053,
+   "we_won": true,
+   "opponent": "kirito83",
+   "margin_share": 0.00476,
+   "gap_day_20": 0.0035,
+   "gap_day_25": 0.0031,
+   "gap_day_29": 0.0047,
+   "our_late_daily_growth": 0.07477,
+   "their_late_daily_growth": 0.07472,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 7,
+    "BUY_SEED": 28,
+    "HIRE": 58,
+    "SELL": 105
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 7,
+    "BUY_SEED": 28,
+    "HIRE": 58,
+    "SELL": 103
+   }
+  },
+  {
+   "episode_id": 110678893,
+   "seed": 397283987,
+   "we_won": true,
+   "opponent": "szlachetny snieg",
+   "margin_share": 0.01013,
+   "gap_day_20": 0.0009,
+   "gap_day_25": 0.0032,
+   "gap_day_29": 0.0101,
+   "our_late_daily_growth": 0.07289,
+   "their_late_daily_growth": 0.07188,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 56,
+    "SELL": 115
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 56,
+    "SELL": 190
+   }
+  },
+  {
+   "episode_id": 110681200,
+   "seed": 1324592065,
+   "we_won": true,
+   "opponent": "Chaos",
+   "margin_share": 0.00759,
+   "gap_day_20": 0.0001,
+   "gap_day_25": 0.0004,
+   "gap_day_29": 0.0076,
+   "our_late_daily_growth": 0.07403,
+   "their_late_daily_growth": 0.07278,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 4,
+    "BUY_SEED": 28,
+    "HIRE": 54,
+    "SELL": 114
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 4,
+    "BUY_SEED": 28,
+    "HIRE": 54,
+    "SELL": 109
+   }
+  },
+  {
+   "episode_id": 110681586,
+   "seed": 1740836805,
+   "we_won": true,
+   "opponent": "Xiangsong Tian",
+   "margin_share": 0.00134,
+   "gap_day_20": 0.0001,
+   "gap_day_25": 0.0008,
+   "gap_day_29": 0.0013,
+   "our_late_daily_growth": 0.09798,
+   "their_late_daily_growth": 0.09798,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 66,
+    "SELL": 128
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 66,
+    "SELL": 202
+   }
+  },
+  {
+   "episode_id": 110682375,
+   "seed": 389322556,
+   "we_won": true,
+   "opponent": "WinRAR",
+   "margin_share": 0.00355,
+   "gap_day_20": 0.0034,
+   "gap_day_25": -0.0049,
+   "gap_day_29": 0.0027,
+   "our_late_daily_growth": 0.05045,
+   "their_late_daily_growth": 0.04851,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 7,
+    "BUY_SEED": 28,
+    "HIRE": 57,
+    "SELL": 101
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 202
+   }
+  },
+  {
+   "episode_id": 110683484,
+   "seed": 783409253,
+   "we_won": true,
+   "opponent": "Max Podd",
+   "margin_share": 0.00073,
+   "gap_day_20": 0.0001,
+   "gap_day_25": 0.0007,
+   "gap_day_29": 0.0007,
+   "our_late_daily_growth": 0.12206,
+   "their_late_daily_growth": 0.12215,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 66,
+    "SELL": 111
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 66,
+    "SELL": 111
+   }
+  },
+  {
+   "episode_id": 110685718,
+   "seed": 2138666031,
+   "we_won": true,
+   "opponent": "Vsevolod Rakita",
+   "margin_share": 0.01158,
+   "gap_day_20": 0.0044,
+   "gap_day_25": 0.0049,
+   "gap_day_29": 0.0097,
+   "our_late_daily_growth": 0.07355,
+   "their_late_daily_growth": 0.07271,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 9,
+    "BUY_SEED": 28,
+    "HIRE": 64,
+    "SELL": 113
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 9,
+    "BUY_SEED": 28,
+    "HIRE": 64,
+    "SELL": 205
+   }
+  },
+  {
+   "episode_id": 110686810,
+   "seed": 419370218,
+   "we_won": false,
+   "opponent": "MAGGR",
+   "margin_share": 0.0001,
+   "gap_day_20": -0.0001,
+   "gap_day_25": -0.0001,
+   "gap_day_29": 0.0001,
+   "our_late_daily_growth": 0.06991,
+   "their_late_daily_growth": 0.06997,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 116
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 55,
+    "SELL": 104
+   }
+  },
+  {
+   "episode_id": 110687978,
+   "seed": 1407788042,
+   "we_won": true,
+   "opponent": "ansheng jhang",
+   "margin_share": 0.00073,
+   "gap_day_20": 0.0023,
+   "gap_day_25": 0.0036,
+   "gap_day_29": -0.0021,
+   "our_late_daily_growth": 0.04534,
+   "their_late_daily_growth": 0.04611,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 9,
+    "BUY_SEED": 28,
+    "HIRE": 64,
+    "SELL": 109
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 9,
+    "BUY_SEED": 28,
+    "HIRE": 64,
+    "SELL": 104
+   }
+  },
+  {
+   "episode_id": 110688622,
+   "seed": 1061664300,
+   "we_won": true,
+   "opponent": "Lukas",
+   "margin_share": 0.01827,
+   "gap_day_20": 0.0007,
+   "gap_day_25": 0.0007,
+   "gap_day_29": 0.0175,
+   "our_late_daily_growth": 0.04932,
+   "their_late_daily_growth": 0.04575,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 10,
+    "BUY_SEED": 28,
+    "HIRE": 65,
+    "SELL": 94
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 10,
+    "BUY_SEED": 28,
+    "HIRE": 65,
+    "SELL": 185
+   }
+  },
+  {
+   "episode_id": 110689045,
+   "seed": 263267313,
+   "we_won": true,
+   "opponent": "yang zhang",
+   "margin_share": 0.00251,
+   "gap_day_20": 0.0009,
+   "gap_day_25": -0.0039,
+   "gap_day_29": 0.0024,
+   "our_late_daily_growth": 0.05582,
+   "their_late_daily_growth": 0.05434,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 7,
+    "BUY_SEED": 28,
+    "HIRE": 58,
+    "SELL": 96
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 7,
+    "BUY_SEED": 28,
+    "HIRE": 58,
+    "SELL": 212
+   }
+  },
+  {
+   "episode_id": 110689470,
+   "seed": 816557364,
+   "we_won": true,
+   "opponent": "Under遊具",
+   "margin_share": 0.01147,
+   "gap_day_20": 0.0012,
+   "gap_day_25": 0.0012,
+   "gap_day_29": 0.0118,
+   "our_late_daily_growth": 0.07678,
+   "their_late_daily_growth": 0.07507,
+   "our_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "their_end_state": {
+    "animals": 0,
+    "crops": {
+     "MELON": 12,
+     "WHEAT": 7
+    },
+    "fertilised_tiles": 0,
+    "planted_tiles": 19,
+    "quadrants": 1,
+    "seeds_held": 0,
+    "shed_product_units": 0,
+    "workers": 4
+   },
+   "our_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 60,
+    "SELL": 103
+   },
+   "their_late_orders": {
+    "BUY_PRODUCT": 8,
+    "BUY_SEED": 28,
+    "HIRE": 60,
+    "SELL": 99
+   }
+  }
+ ],
+ "reproduction_against_provenance_card": {
+  "quantities_compared": 1829,
+  "mismatch_count": 0,
+  "mismatches": []
+ }
+}

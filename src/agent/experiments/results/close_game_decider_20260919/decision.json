@@ -1,0 +1,88 @@
+{
+  "card_id": "CARD-CLOSE-GAME-DECIDER-20260919",
+  "class": "FOUNDATION",
+  "decided_at_utc": "2026-09-19T05:47:00+00:00",
+  "decision": "DECIDED_NO_CLOSE_GAME_LEVER",
+  "submission_capable": false,
+  "authorises": "nothing: no lever named, no candidate, no holdout, no upload",
+
+  "question": "What separates the winner from the loser inside a game that ends within three percent of the winner's cash?",
+
+  "gates": {
+    "coverage_gate": {"met": true, "close_games": 65, "distinct_teams": 55,
+      "threshold": "at least 25 games from at least 12 teams",
+      "rejected": {"not_close": 111, "self_play": 1}, "episodes_read": 177,
+      "included_margin_range": {"closest_share": 0.0001, "median_share": 0.01628, "widest_share": 0.0285}},
+    "pattern_gate": {"met": false,
+      "reading_a_early_strength_late_narrowing": {"threshold": "winner at least one percent ahead at day 20 in 70 percent of games",
+        "measured_share_of_games_ahead_by_that_definition": 0.323, "games": 21},
+      "reading_b_late_conversion_catch_up": {"threshold": "loser's last-five-day growth at least twenty percent higher in 50 percent of games",
+        "measured_share": 0.062, "games": 4},
+      "verdict": "NEITHER"},
+    "lever_gate": {"met": false, "reason": "no quantity separated the two seats at the preregistered consistency level, so there is nothing to test against the own-chassis condition"}
+  },
+
+  "result": {
+    "reading": "Neither preregistered story describes the corpus. Close games are not decided early and the loser does not catch up late; the eventual winner is nominally in front for most of the season but the gap stays inside one percent of its own cash almost to the end. Median gap measured against the winner's final cash: +0.06 percent at day 15, +0.30 percent at day 20, +0.32 percent at day 25, +1.31 percent at day 29, and +1.63 percent at the final step.",
+    "where_the_margin_appears": {"median_gap_day_20": 0.003, "median_gap_day_25": 0.0032,
+      "median_gap_day_29": 0.0131, "median_final_margin_share": 0.01628,
+      "comment": "about two thirds of a close game's final margin is still unearned at the start of the last day, and it arrives without the loser speeding up"},
+    "narrower_than_predicted_divergence": {"games_diverged_to_one_percent_by_day_20": 21,
+      "by_day_25": 30, "distribution_peak_day": 11,
+      "comment": "the first day a close game reaches a one-percent gap is spread over the whole season rather than concentrated at the start"},
+    "exploratory_contrasts_not_evidence": {
+      "note": "25 quantities were compared per stratum after the primary reading failed. Recorded so a later card can preregister one of them honestly; none clears the 70 percent consistency plus 8 distinct winners condition on its own.",
+      "strongest_pooled": [
+        {"quantity": "winner passes fewer times in the last five days", "winner_mean": 76.4, "loser_mean": 88.5,
+         "direction_consistency": 0.698, "games_that_way": 30, "distinct_winners_that_way": 11, "sign_test_p": 0.0137,
+         "why_it_is_not_a_lever": "PASS is what a worker loop emits when it has nothing queued, so the count is a residue of having run out of work, not a decision either side made"},
+        {"quantity": "loser places more sell orders in the last five days", "winner_mean": 127.7, "loser_mean": 135.9,
+         "direction_consistency": 0.594, "games_that_way": 38, "distinct_winners_that_way": 14, "sign_test_p": 0.1686,
+         "why_it_is_not_a_lever": "order count is not volume and the direction is the opposite of the one in our own losses"}],
+      "multiplicity": "with 25 tests per stratum one p=0.014 survivor is expected roughly twice by chance"},
+    "our_own_record_reported_separately": {
+      "sample": "3 of our 4 recorded losses qualified as close; our 28 wins in the same corpus are pooled in the numbers above and are why the other-team-only stratum is reported next",
+      "games": [
+        {"episode_id": 110652395, "opponent": "Sergey Nefedov", "margin_share": 0.00556,
+         "gap_day_20": 0.0029, "gap_day_25": 0.0097, "gap_day_29": 0.0046,
+         "our_last_five_day_growth": 0.0504, "their_last_five_day_growth": 0.04908,
+         "our_sell_orders": 104, "their_sell_orders": 186,
+         "end_state_differences_vs_opponent": "none"},
+        {"episode_id": 110667899, "opponent": "BraydenPikachu", "margin_share": 0.01111,
+         "gap_day_20": 0.0111, "gap_day_25": 0.022, "gap_day_29": 0.0205,
+         "our_last_five_day_growth": 0.08634, "their_last_five_day_growth": 0.08265,
+         "our_sell_orders": 113, "their_sell_orders": 195,
+         "end_state_differences_vs_opponent": "we held one extra planted wheat tile (19 tiles against 18)"},
+        {"episode_id": 110686810, "opponent": "MAGGR", "margin_share": 0.0001,
+         "gap_day_20": -0.0001, "gap_day_25": -0.0001, "gap_day_29": 0.0001,
+         "our_last_five_day_growth": 0.06991, "their_last_five_day_growth": 0.06997,
+         "our_sell_orders": 116, "their_sell_orders": 104,
+         "end_state_differences_vs_opponent": "none"}],
+      "what_that_means": "All three finished with the same unlocked quadrants, the same crew count, an empty shed and the same leftover seed, and two of the three were asset-identical down to the standing crops; in the third we kept one extra wheat tile. The only last-five-day order difference in every one of the three is the number of sell orders (104 against 186, 113 against 195, 116 against 104), and in two of them we grew faster over those five days and still finished behind. So what was lost is not capacity and not unsold stock.",
+      "what_this_cannot_say": "Which trade produced the cash gap. Cross-checked against the retained whole-game provenance rows for the same three episodes, a seat that sells and buys inside one step lands in one shared ambiguous bucket, so the sell column and the buy column cannot be separated at that resolution here either; the losing amounts are recorded as issued orders, not as filled trades.",
+      "other_team_only_stratum": "Recomputed on the 34 games that do not involve us, the same reading holds and the strongest contrast is the same pass-count difference at p=0.080 with 9 contributing winners, which is description only."
+    }
+  },
+
+  "instrument_checks": {
+    "self_test": {"checks": 13, "failed": []},
+    "reproduction_against_the_provenance_card": {"quantities_compared": 1829, "mismatches": 0,
+      "method": "the two instruments count whole-game market units independently on the same 54 V49 episodes; this card's seat_actions recount was compared against the retained units_issued rows of CARD-TOP-TIER-CASH-PROVENANCE-20260919",
+      "required_by": "controls_and_examiners.external_reference"},
+    "seat_collapse_probe": "the near-identical end states in our own losses were checked directly against one raw replay file; both seats really do finish with three quadrants, eleven crew, an empty shed and eight wheat seeds",
+    "wall_clock": "corpus pass plus both analyses finished inside the preregistered 25 minutes; no engine episode was run and no seed was consumed"
+  },
+
+  "discipline_notes": [
+    "Reading A's threshold asked for a one-percent lead at day 20. If the same games are scored on any lead at all, the winner is ahead in 76.9 percent of them, which would clear the numeric bar. That is not a reason to accept the reading: the threshold was fixed before looking, and loosening it after the result is the failure this card was written to prevent. What is legitimate to say is that the two preregistered stories were not exhaustive, and the observed one is a persistent sub-one-percent lead.",
+    "A test on a looser definition would need episodes that have not been looked at. Every episode here is now seen, so a following card must capture a fresh window rather than re-cut these files.",
+    "Our own games were pooled into the headline contrasts, which the card's own reporting rule warned against. They are therefore separated and reported again on the other-team-only stratum; the separation changes no verdict."
+  ],
+
+  "consequences": {
+    "for_the_research_lane": "Stop and observe, as the card's second stop condition directs. Three cards in a row (purchase feasibility, wheat book, this one) now say the same thing from different directions: our chassis reaches the same physical end state as the teams ahead of us and converts it into slightly less cash, and the difference sits inside the noise band of the close games we can actually inspect.",
+    "for_the_goal": "The remaining measurable route to the official first place is not a new mechanism found in other people's replays. It is either a self-developed change that shows up as a win-rate gain in live closed-loop play, which needs a candidate card and the closed-loop gates, or the observation window that is already open on the submission in the slot.",
+    "what_is_not_claimed": "No claim that close games are decided by chance, that the field is homogeneous, or that a late-conversion rule would not help. Those would need a counterfactual this card cannot run."
+  },
+  "next_card_status": "none registered: the two consecutive non-production cards before this one and this one itself make a formal portfolio judgement the next action, not another FOUNDATION card"
+}
