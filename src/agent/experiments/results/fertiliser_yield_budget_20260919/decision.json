@@ -1,0 +1,54 @@
+{
+  "card_id": "CARD-FERTILISER-YIELD-BUDGET-20260919",
+  "class": "PRODUCTION_CANDIDATE",
+  "decided_at_utc": "2026-09-19T06:26:00+00:00",
+  "decision": "DECIDED_MECHANISM_ALREADY_TESTED_AND_REJECTED_IN_THIS_REPO",
+  "stage_reached": "Stage A only. No candidate code was written and nothing was uploaded.",
+  "submission_capable": true,
+  "distance_to_upload": "not travelled: the card stopped at its own Stage A because the mechanism it was registered to build already exists in this repository, was wired, and was rejected by a paired ablation that is recorded in the source comments and in replay_catalog/references/fertilizer-oneshot-ablation.json",
+
+  "correction_to_this_cards_own_premise": {
+    "what_the_preregistration_asserted": "The observation section cited root main.py, where FERTILIZER appears only as a sellable product at lines 25 and 170, and concluded that our production never collects, buys or applies fertiliser.",
+    "what_is_true": "root main.py is a 257 line entry point; the work verbs live in the pipeline it loads. src/agent/constants.py line 158 sets FERTILIZE_CROPS = {STRAWBERRY}, and Stage A of this card measured our own seat applying fertiliser 60.9 times a game and buying 39.6 units more. The earlier CARD-WHEAT-OUTPUT-SOURCE-20260919 number of zero fertilisations is also correct, but it was filtered to the wheat crop only. Both readings were true of different crops, and the review that selected this card merged them into one wrong sentence.",
+    "how_it_is_recorded": "The preregistration file keeps its original wording and carries this correction as an added field. Nothing is rewritten after the result was known."
+  },
+
+  "stage_a_result": {
+    "preregistered_prediction": "void waterings at least 1.5 times the 66.8 unit watering gap, i.e. at least 100.2",
+    "measured": {"water_issued_per_game": 1107.25, "void_water_per_game": 638.69,
+                 "void_spread": {"clusters": 16, "standard_deviation": 5.10, "standard_error": 1.27,
+                                  "minimum": 631.0, "maximum": 642.0},
+                 "waterings_that_added_one": 467.56, "waterings_that_added_two": 0.0,
+                 "opponent_waterings_that_added_two": 79.9, "opponent_void_water_per_game": 645.8,
+                 "our_fertiliser_applications": 60.94, "our_fertiliser_bought_and_filled": 39.63,
+                 "reward_margin_against_pipe7": -10030.88},
+    "gate_outcome": "passes numerically, and the pass is the least interesting thing here",
+    "why_the_pass_is_vacuous": "The prediction was that we throw away enough watering labour to fund the mechanism. We do throw away 638 waterings a game, and the opponent throws away 646. Both chassis water roughly everything they pass, so the void pool is a property of the engine's one-watering-per-tile-per-day rule and of any tour that visits tiles, not a defect unique to us. A gate that both sides clear is not evidence about us, and this is the same mistake class the power-floor note already warns about: a metric the comparison cannot fail.",
+    "the_real_difference": "The only clean asymmetry in the census is the covered watering: the opponent recorded 79.9 waterings that paid two units and we recorded none, because our cover is spent on strawberries and never on wheat. That is exactly the lever the previous ablation tested."
+  },
+
+  "prior_art_found_during_stage_a": {
+    "where": "src/agent/constants.py lines 67 to 158, tools/fertilizer_roi.py, tools/fertilizer_ablation.py, replay_catalog/references/fertilizer-oneshot-ablation.json",
+    "what_it_already_established": [
+      "The engine path was derived, not copied: for one-shot crops the yield is paid by the WATER handler itself, bonus 2 when fertilised, so water alone and fertiliser alone are each worth nothing and only the pair on a watered day pays.",
+      "The per-tile arithmetic was computed with realised prices: wheat gains 2 units per covered plant at a realised 46.2 per unit, wheat is 93 of our 125 planted tiles, and the earlier claim that all one-shot crops lose was corrected as wrong for wheat and carrot and right only for melon, which is clamped by max yield.",
+      "The change was wired and measured: with CONTROL={STRAWBERRY} against CANDIDATE={STRAWBERRY,WHEAT} five seeds gave -938, +5242, +7428, -10601, -12520, so 2 of 5 improved, mean -2278, worst -12520, verdict REJECT.",
+      "Three system costs were named as the reason a per-tile margin does not survive: the 72 fertilise turns come out of watering labour, fertiliser is 13.8 percent of revenue so diverting 72 units forgoes about 5162, and the shed holds 100 units with end-of-day overflow discarded, so 144 extra wheat units crowd out strawberry, milk and wool at 185 to 273 each."
+    ],
+    "what_the_source_still_leaves_open": "The comment states the standing condition directly: wheat is not rejected as a mechanism, it is rejected on per-tile arithmetic alone, and a retry would need a shed-aware and labour-aware trigger, described there as a separate change with its own gate. That is the only untested variant this review found, and it is a scheduler change, not a crop-set flip."
+  },
+
+  "consequences": {
+    "for_this_branch": "Stop. Stage B and Stage C are not authorised: writing a wheat fertiliser flip would repeat a measured experiment whose result is already negative, and the card's own value was to test whether the lever was untried.",
+    "for_the_portfolio": "This is the fifth card in a row that ends without a candidate, and it is the first where the reason is not that the evidence ran out but that the work was already done and recorded in our own source. The portfolio judgement that follows is STOP_AND_REPORT for the upload lane.",
+    "for_the_goal": "The gap to the leaderboard leader measured at 05:57Z is about 660 rating points with no ladder overlap against that pool, our best self-developed increment lost 0 wins in 16 games against the in-slot lineage when it was tested as a promotion control, and every mechanism axis probed since then has come back either shared with the top tier or already measured and rejected. Nothing in this repository currently supports a claim that a self-developed candidate can reach official first place inside the remaining window, and no gate may be relaxed to make it look otherwise.",
+    "what_would_reopen_it": "Two specific things, in priority order. First, a scheduler-level trigger that costs fertiliser labour only when the shed is not binding and the wheat price is high, which is the untested variant the constants comment names, and which needs its own preregistration and paired gate against the current in-slot control. Second, live evidence that our submission is being matched against the upper pool at all, since as of the 04:03Z and 05:57Z readings our recorded games against the current top 15 were zero."
+  },
+
+  "instrument_notes": {
+    "self_test": {"checks": 14, "failed": []},
+    "label_change_after_the_first_run": "One watering class was renamed from an unexplained bucket to watered_tile_gone_same_step_unreadable after the first pass showed exactly one per game; it stays out of the waste pool on purpose, and the gate numbers are unchanged across the two runs of the same 16 seeds, which is a determinism check rather than a result.",
+    "seeds": "7092-7107 consumed by this card, one per cluster, seats swapped across the set. The band 7076-7091 stays reserved as the wheat output card's unused Stage C allocation and was not touched.",
+    "wall_clock": "93 seconds of engine time for 16 paired episodes, inside the 20 minutes the card budgeted."
+  }
+}

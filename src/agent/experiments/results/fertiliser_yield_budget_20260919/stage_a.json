@@ -1,0 +1,551 @@
+{
+ "schema_version": 1,
+ "kind": "fertiliser_yield_budget_stage_a",
+ "card": "CARD-FERTILISER-YIELD-BUDGET-20260919",
+ "captured_at": "2026-09-19T06:30:50.558001+00:00",
+ "source": "tools/fertiliser_yield_budget.py --opponent D:/project/Kaggriculture.chassis-gap-attribution/.research/frozen_parents/pipe7_repaired_main.py --seeds 7092,7093,7094,7095,7096,7097,7098,7099,7100,7101,7102,7103,7104,7105,7106,7107 --out src/agent/experiments/results/fertiliser_yield_budget_20260919/stage_a.json",
+ "engine_pin": "kaggle-environments 1.32.7",
+ "seeds": [
+  7092,
+  7093,
+  7094,
+  7095,
+  7096,
+  7097,
+  7098,
+  7099,
+  7100,
+  7101,
+  7102,
+  7103,
+  7104,
+  7105,
+  7106,
+  7107
+ ],
+ "clusters": 16,
+ "opponent": "D:/project/Kaggriculture.chassis-gap-attribution/.research/frozen_parents/pipe7_repaired_main.py",
+ "production_source": "D:\\project\\Kaggriculture.fertiliser-yield-budget\\main.py",
+ "void_outcomes": [
+  "void_no_plant",
+  "void_already_watered_today",
+  "void_ongoing_crop",
+  "void_before_window",
+  "void_after_window",
+  "void_at_max_yield"
+ ],
+ "per_game": [
+  {
+   "seed": 7092,
+   "water_issued": 1101,
+   "void_water": 631,
+   "plus_one": 469,
+   "plus_two": 0,
+   "units_added": 469,
+   "units_recoverable_by_cover": 469,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 23,
+   "reward_margin": -6610.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 469,
+    "void_already_watered_today": 2,
+    "void_ongoing_crop": 302,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 386,
+    "void_already_watered_today": 2,
+    "void_ongoing_crop": 302,
+    "plus_two_already_fertilised": 83,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7093,
+   "water_issued": 1110,
+   "void_water": 642,
+   "plus_one": 467,
+   "plus_two": 0,
+   "units_added": 467,
+   "units_recoverable_by_cover": 467,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 46,
+   "reward_margin": -6131.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 467,
+    "void_already_watered_today": 11,
+    "void_ongoing_crop": 304,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 317,
+    "plus_one_unfertilised": 362,
+    "void_already_watered_today": 10,
+    "void_ongoing_crop": 303,
+    "void_no_plant": 1,
+    "plus_two_already_fertilised": 105,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7094,
+   "water_issued": 1110,
+   "void_water": 642,
+   "plus_one": 467,
+   "plus_two": 0,
+   "units_added": 467,
+   "units_recoverable_by_cover": 467,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 46,
+   "reward_margin": -4581.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 467,
+    "void_already_watered_today": 11,
+    "void_ongoing_crop": 304,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 317,
+    "plus_one_unfertilised": 381,
+    "void_already_watered_today": 10,
+    "void_ongoing_crop": 303,
+    "void_no_plant": 1,
+    "plus_two_already_fertilised": 86,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7095,
+   "water_issued": 1101,
+   "void_water": 631,
+   "plus_one": 469,
+   "plus_two": 0,
+   "units_added": 469,
+   "units_recoverable_by_cover": 469,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 23,
+   "reward_margin": -8500.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 469,
+    "void_already_watered_today": 2,
+    "void_ongoing_crop": 302,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 401,
+    "void_already_watered_today": 2,
+    "void_ongoing_crop": 302,
+    "plus_two_already_fertilised": 68,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7096,
+   "water_issued": 1110,
+   "void_water": 642,
+   "plus_one": 467,
+   "plus_two": 0,
+   "units_added": 467,
+   "units_recoverable_by_cover": 467,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 46,
+   "reward_margin": -6419.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 467,
+    "void_already_watered_today": 11,
+    "void_ongoing_crop": 304,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 319,
+    "plus_one_unfertilised": 362,
+    "void_already_watered_today": 10,
+    "void_ongoing_crop": 303,
+    "plus_two_already_fertilised": 105,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7097,
+   "water_issued": 1110,
+   "void_water": 642,
+   "plus_one": 467,
+   "plus_two": 0,
+   "units_added": 467,
+   "units_recoverable_by_cover": 467,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 46,
+   "reward_margin": -4406.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 467,
+    "void_already_watered_today": 11,
+    "void_ongoing_crop": 304,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 317,
+    "plus_one_unfertilised": 362,
+    "void_already_watered_today": 10,
+    "void_ongoing_crop": 303,
+    "void_no_plant": 1,
+    "plus_two_already_fertilised": 105,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7098,
+   "water_issued": 1102,
+   "void_water": 633,
+   "plus_one": 468,
+   "plus_two": 0,
+   "units_added": 468,
+   "units_recoverable_by_cover": 468,
+   "fertiliser_applications": 60,
+   "fertiliser_available_peak": 16,
+   "fertiliser_buys_filled": 36,
+   "reward_margin": -6161.0,
+   "our_causes": {
+    "void_before_window": 326,
+    "plus_one_unfertilised": 468,
+    "void_already_watered_today": 4,
+    "void_ongoing_crop": 303,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 326,
+    "plus_one_unfertilised": 411,
+    "void_already_watered_today": 4,
+    "void_ongoing_crop": 303,
+    "plus_two_already_fertilised": 57,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7099,
+   "water_issued": 1110,
+   "void_water": 642,
+   "plus_one": 467,
+   "plus_two": 0,
+   "units_added": 467,
+   "units_recoverable_by_cover": 467,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 46,
+   "reward_margin": -5760.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 467,
+    "void_already_watered_today": 11,
+    "void_ongoing_crop": 304,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 317,
+    "plus_one_unfertilised": 362,
+    "void_already_watered_today": 10,
+    "void_ongoing_crop": 303,
+    "void_no_plant": 1,
+    "plus_two_already_fertilised": 105,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7100,
+   "water_issued": 1101,
+   "void_water": 631,
+   "plus_one": 469,
+   "plus_two": 0,
+   "units_added": 469,
+   "units_recoverable_by_cover": 469,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 23,
+   "reward_margin": -13641.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 469,
+    "void_already_watered_today": 2,
+    "void_ongoing_crop": 302,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 469,
+    "void_already_watered_today": 2,
+    "void_ongoing_crop": 302,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7101,
+   "water_issued": 1110,
+   "void_water": 642,
+   "plus_one": 467,
+   "plus_two": 0,
+   "units_added": 467,
+   "units_recoverable_by_cover": 467,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 46,
+   "reward_margin": -12279.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 467,
+    "void_already_watered_today": 11,
+    "void_ongoing_crop": 304,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 319,
+    "plus_one_unfertilised": 362,
+    "void_already_watered_today": 10,
+    "void_ongoing_crop": 303,
+    "plus_two_already_fertilised": 105,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7102,
+   "water_issued": 1110,
+   "void_water": 642,
+   "plus_one": 467,
+   "plus_two": 0,
+   "units_added": 467,
+   "units_recoverable_by_cover": 467,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 46,
+   "reward_margin": -725.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 467,
+    "void_already_watered_today": 11,
+    "void_ongoing_crop": 304,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 319,
+    "plus_one_unfertilised": 356,
+    "void_already_watered_today": 10,
+    "void_ongoing_crop": 303,
+    "plus_two_already_fertilised": 111,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7103,
+   "water_issued": 1101,
+   "void_water": 631,
+   "plus_one": 469,
+   "plus_two": 0,
+   "units_added": 469,
+   "units_recoverable_by_cover": 469,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 23,
+   "reward_margin": -12672.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 469,
+    "void_already_watered_today": 2,
+    "void_ongoing_crop": 302,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 469,
+    "void_already_watered_today": 2,
+    "void_ongoing_crop": 302,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7104,
+   "water_issued": 1110,
+   "void_water": 642,
+   "plus_one": 467,
+   "plus_two": 0,
+   "units_added": 467,
+   "units_recoverable_by_cover": 467,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 46,
+   "reward_margin": -21212.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 467,
+    "void_already_watered_today": 11,
+    "void_ongoing_crop": 304,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 322,
+    "plus_one_unfertilised": 391,
+    "void_already_watered_today": 10,
+    "void_ongoing_crop": 413,
+    "void_no_plant": 1,
+    "plus_two_already_fertilised": 76,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7105,
+   "water_issued": 1110,
+   "void_water": 642,
+   "plus_one": 467,
+   "plus_two": 0,
+   "units_added": 467,
+   "units_recoverable_by_cover": 467,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 46,
+   "reward_margin": -4079.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 467,
+    "void_already_watered_today": 11,
+    "void_ongoing_crop": 304,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 317,
+    "plus_one_unfertilised": 376,
+    "void_already_watered_today": 10,
+    "void_ongoing_crop": 303,
+    "void_no_plant": 1,
+    "plus_two_already_fertilised": 91,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7106,
+   "water_issued": 1110,
+   "void_water": 642,
+   "plus_one": 467,
+   "plus_two": 0,
+   "units_added": 467,
+   "units_recoverable_by_cover": 467,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 46,
+   "reward_margin": -42847.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 467,
+    "void_already_watered_today": 11,
+    "void_ongoing_crop": 304,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 389,
+    "void_already_watered_today": 11,
+    "void_ongoing_crop": 414,
+    "plus_two_already_fertilised": 78,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  },
+  {
+   "seed": 7107,
+   "water_issued": 1110,
+   "void_water": 642,
+   "plus_one": 467,
+   "plus_two": 0,
+   "units_added": 467,
+   "units_recoverable_by_cover": 467,
+   "fertiliser_applications": 61,
+   "fertiliser_available_peak": 17,
+   "fertiliser_buys_filled": 46,
+   "reward_margin": -4471.0,
+   "our_causes": {
+    "void_before_window": 327,
+    "plus_one_unfertilised": 467,
+    "void_already_watered_today": 11,
+    "void_ongoing_crop": 304,
+    "watered_tile_gone_same_step_unreadable": 1
+   },
+   "their_causes": {
+    "void_before_window": 319,
+    "plus_one_unfertilised": 363,
+    "void_already_watered_today": 10,
+    "void_ongoing_crop": 303,
+    "void_no_plant": 1,
+    "plus_two_already_fertilised": 104,
+    "watered_tile_gone_same_step_unreadable": 1
+   }
+  }
+ ],
+ "decision": {
+  "verdict": "STAGE_A_FUNDED",
+  "clusters": 16,
+  "games": 16,
+  "preregistered_prediction": "void waterings >= 100.2 (1.5 x 66.8)",
+  "preregistered_stop": "void waterings < 66.8",
+  "means": {
+   "water_issued": 1107.25,
+   "void_water": 638.688,
+   "plus_one": 467.562,
+   "plus_two": 0.0,
+   "units_added": 467.562,
+   "units_recoverable_by_cover": 467.562,
+   "fertiliser_applications": 60.938,
+   "fertiliser_available_peak": 16.938,
+   "fertiliser_buys_filled": 39.625,
+   "reward_margin": -10030.875
+  },
+  "spread": {
+   "void_water": {
+    "clusters": 16,
+    "mean": 638.6875,
+    "standard_deviation": 5.0953,
+    "standard_error": 1.2738,
+    "minimum": 631.0,
+    "maximum": 642.0,
+    "minimum_detectable_difference_80pct_power": 3.5667
+   },
+   "plus_one": {
+    "clusters": 16,
+    "mean": 467.5625,
+    "standard_deviation": 0.8921,
+    "standard_error": 0.223,
+    "minimum": 467.0,
+    "maximum": 469.0,
+    "minimum_detectable_difference_80pct_power": 0.6245
+   },
+   "units_recoverable_by_cover": {
+    "clusters": 16,
+    "mean": 467.5625,
+    "standard_deviation": 0.8921,
+    "standard_error": 0.223,
+    "minimum": 467.0,
+    "maximum": 469.0,
+    "minimum_detectable_difference_80pct_power": 0.6245
+   },
+   "reward_margin": {
+    "clusters": 16,
+    "mean": -10030.875,
+    "standard_deviation": 10055.7508,
+    "standard_error": 2513.9377,
+    "minimum": -42847.0,
+    "maximum": -725.0,
+    "minimum_detectable_difference_80pct_power": 7039.0255
+   }
+  }
+ },
+ "unexplained_water_outcomes": 0,
+ "wall_seconds": 91.65
+}
