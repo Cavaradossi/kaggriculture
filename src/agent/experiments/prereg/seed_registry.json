@@ -1067,13 +1067,15 @@
     "purchase_feasibility_census": {
       "card": "CARD-PURCHASE-FEASIBILITY-CENSUS-20260919",
       "branch": "exp/win/purchase-feasibility-census",
-      "stage_d_design_time": {"lo": 6904, "hi": 6911, "sealed_unread": true, "planned_use": "8 clusters, inherited as the previous card unused reservation"},
+      "stage_d_design_time": {"lo": 6904, "hi": 6911, "consumed": true, "planned_use": "8 clusters, 32 episodes"},
       "design_time_extension": {"lo": 7044, "hi": 7075, "sealed_unread": true},
       "stage_0_executable": {"lo": 6816, "hi": 6831, "sealed_unread": true},
       "stage_p_train": {"lo": 6832, "hi": 6847, "sealed_unread": true},
       "stage_p_validation": {"lo": 6848, "hi": 6863, "sealed_unread": true},
       "stage_s_holdout": {"lo": 6864, "hi": 6879, "sealed_unread": true},
       "promotion_h2h": {"lo": 6912, "hi": 7043, "sealed_unread": true, "planned_use": "132 clusters against Pipe7 and against isolated V46"},
+      "status": "DECIDED_STOP_AT_STAGE_D_NO_CASH_BLOCKED_PURCHASE_EXISTS_ON_THIS_PANEL",
+      "outcome_note": "32 episodes, zero failures, cash identity closed on every one, 228 seconds. Cash-refused purchases are zero units and zero value on all four chassis, including the strongest public lineage, so the card stopped at its design-time gate and wrote no candidate. Gate seeds 6816-6879 and 6912-7043 are untouched.",
       "note": "Registered 2026-09-19 before the census tool existed. 6816-6879 and 6912-7043 were left unread by the panel calibration specifically for the next candidate gate, and this card is that candidate gate. Seeds 6880-6903 belong to the cash attribution card and are not reused here."
     },
     "cash_conversion_attribution": {

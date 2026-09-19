@@ -1,0 +1,85 @@
+{
+ "schema_version": 1,
+ "kind": "purchase_feasibility_census_decision",
+ "card": "CARD-PURCHASE-FEASIBILITY-CENSUS-20260919",
+ "card_class": "PRODUCTION_CANDIDATE",
+ "branch": "exp/win/purchase-feasibility-census",
+ "prereg_commit": "bbd7908",
+ "decided_at_utc": "2026-09-19T02:13:30Z",
+ "decision": "DECIDED_STOP_AT_STAGE_D_NO_CASH_BLOCKED_PURCHASE_EXISTS_ON_THIS_PANEL",
+ "submission_capable": true,
+ "upload": false,
+ "candidate_built": false,
+ "measurement": {
+  "clusters": 8,
+  "episodes": 32,
+  "identity_closed_on_every_episode": true,
+  "non_done": 0,
+  "wall_seconds": 227.6,
+  "seeds": [
+   6904,
+   6905,
+   6906,
+   6907,
+   6908,
+   6909,
+   6910,
+   6911
+  ],
+  "protocol_seat": 0,
+  "panel": "field score against the tschinkel router, seat zero",
+  "instrument": "tools/purchase_feasibility_census.py, 9 refusal classification checks pass"
+ },
+ "cash_blocked_purchase_value_per_game": {
+  "production": 0.0,
+  "pipe7": 0.0,
+  "v46": 0.0,
+  "v49": 0.0
+ },
+ "cash_blocked_pct_of_own_cash": {
+  "production": 0.0,
+  "pipe7": 0.0,
+  "v46": 0.0,
+  "v49": 0.0
+ },
+ "clusters_with_any_cash_block": {
+  "production": 0,
+  "pipe7": 0,
+  "v46": 0,
+  "v49": 0
+ },
+ "gate": {
+  "required": "frozen parent cash-refused purchase value at least 1.0 percent of its own final cash",
+  "observed": 0.0,
+  "passed": false
+ },
+ "other_refusals_observed": {
+  "shed_capacity_blocked_wheat_units_per_game": {
+   "production": 0.0,
+   "pipe7": 0.25,
+   "v46": 0.25,
+   "v49": 0.25
+  },
+  "sell_attempts_against_an_empty_shed_per_game": {
+   "production": 150.2,
+   "pipe7": 195.1,
+   "v46": 201.2,
+   "v49": 56.1
+  },
+  "note": "empty-shed sell attempts are an execution-hygiene measure already shown not to rank this family, reported here only because the census happens to count them"
+ },
+ "mean_cash_per_game": {
+  "production": 89155.6,
+  "pipe7": 93269.9,
+  "v46": 93089.6,
+  "v49": 92542.2
+ },
+ "finding": "nobody in this family loses a purchase to a silent cash refusal. Across four chassis including the strongest public lineage and 32 episodes, the engine refused zero buys for lack of money and refused two wheat buys for shed capacity on the OSS chassis only. The candidate this card was built to write could therefore have nothing to unblock, so it was never written and no gate seed was touched.",
+ "what_this_does_not_prove": "an agent that screens affordability before it emits an order never produces a visible refusal, so a zero census rules out silent cash refusal as a source of value. It does not measure a pre-screening guard of the kind the Ahmed V49 record describes, and it must not be cited as evidence that the V49 mechanism does nothing. Testing that needs an ablation of the V49 guard itself, on a fresh panel, which is a different card and a different unique change.",
+ "identity_convention_gap_found": "the capture record for Ahmed V49 registers the raw byte hash 7d5777978465a2dd18b85fbef9d354d3cc9e008c279630e7655e5a517058b960, while this repository pins identities after newline normalisation, which gives c5a4f28ce014aac0eb064605f0385d31889c38dda5dea3588c6e32812f63b59a for the same file because it carries 4,103 CRLF line endings. The two hashes identify the same bytes. The census run pinned the canonical value and this record states the difference rather than editing the operator capture reference.",
+ "next_question": "purchase feasibility is closed as a visible loss. The remaining named components of the deficit are the size of the wheat book and the fertiliser purchase price. Both are volume or price-of-input questions on the market side, so the next card has to say whether a wheat position of the parents size is a deliberate rule with headroom or merely variance across four worlds, and the only clean way to do that is an ablation on the parents own side rather than a new rule on ours.",
+ "evidence_paths": [
+  "src/agent/experiments/results/purchase_feasibility_census_20260919/census.json",
+  "src/agent/experiments/results/purchase_feasibility_census_20260919/decision.json"
+ ]
+}
