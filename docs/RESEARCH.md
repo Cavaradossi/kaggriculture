@@ -35,5 +35,46 @@ production 坐 1 号位同局对打，96 个座位-局现金恒等式残差全�
 证据：`src/agent/experiments/results/wheat_output_source_20260919/stage_a.json`、
 `tools/wheat_output_source.py`（28 条合成不变量全过）、本卡预注册文件。
 
-## 当前研究卡状态（2026-09-19，cash conversion attribution：缺口是「做多大仓」而不是「怎么排单」）
+## 当前研究卡状态（2026-09-19，top tier cash provenance：榜首那一档并没有比我们多做什么）
+
+`CARD-TOP-TIER-CASH-PROVENANCE-20260919`（class `FOUNDATION`、`submission_capable=false`）判为
+`DECIDED_STOP_AND_REPORT_NO_MECHANISM_DIFFERENCE_AND_NO_LADDER_OVERLAP`。预注册 `26acf7f`
+（`preregistered_at_utc` 2026-09-19T04:05Z）先于任何工具与任何一次解析；本卡不实现候选、不读门禁
+seed、不上传。
+
+立项理由是把参照类换掉：前四张卡（cash conversion attribution、purchase feasibility census、
+wheat book profitability、wheat output source）全部量在同一支开源家族内部（Pipe7/V46/V49 血缘重叠，
+V46 与 Pipe7 给出的小麦差额四位小数相同，等于一次测量不是三次）。而 2026-09-19T04:03Z 榜单快照
+（`replay_catalog/references/leaderboard-2026-09-19.json`，9484 行）显示 OnlyFarms 排名 658、
+score **2555.9**，榜首 Majkel1337 **3252.7**，第 13 名 3015.1——要追的是约 **697** 分，
+比此前任何一张卡量到的差额大一到两个数量级。
+
+测量口径：现役 top-15 全部队伍各自最近公开局（48 局）加我们 V49 `56344682` 自己的 53 局公开局，
+排除 1 局自对弈，共 202 个座位-局；工具 `tools/replay_seat_provenance.py` 与
+`tools/top_tier_census_report.py` 只读 `steps` 里记录下来的观测与动作。结果：
+
+- **同一档位**：末局象数 3–4、当日雇工 9–15、施肥动作 61–210、播种 137–315、浇水 752–1470、
+  收割 276–530、HIRE 订单 259–320、BUY_LAND 订单 2–10。我们 V49 的均值落在中段
+  （象数 3.28、雇工 12.57、施肥 106.2、HIRE 279.4）。
+- **没有缺类别**：top-15 里出现的每一个动作动词、作物、采购类别和市场订单类型，我们的 trace 里都有。
+- **没有规模领先**：末局现金合并均值 98,981（中位 98,651），我们 101,770；被采样的 top-15 均值区间
+  93,030–109,205。预注册里「缺口主要来自资源规模」那一半**被否证**。
+- **阶梯看不见**：我们这 53 局里对上现役 top-15 的次数是 **0**。他们的代码不公开，本地也没法配对。
+  因此本卡既不能给 top tier 的反事实估值，也不能说我们比他们弱多少——只能说当前窗口内没有证据。
+
+仪器自身的缺陷按原样记录，不做追认：预注册写的「六处花钱恒等式闭合」门在回放侧**无法作为门禁**，
+因为每一步的交易桶就是由那一步自己的现金差定义的，残差恒为 0、不可能失败——该门记为
+`DESIGN_INVALID`，排序只使用直接记录的量（现金、订单、动作、末局状态）。另外，象数增长通常
+不与同一步的 BUY_LAND 订单同时出现（每局 2 次增长中仅 0–1 次同步），手口增长约半数不同步，
+且动作流里出现 `INVALID` 动词，所以雇工/买地/卖出/采购的分桶只能作参考，且单局最多 290 步现金
+变动无法与订单对齐。
+
+一次不对称交叉表记下来但不要误读：6 局里一方 3 象限、另一方 4 象限，3 象限一方赢 5 局、平均
++10,114；而 V49 自己 4 场败局中恰有一场对手是 4 象限并以 4,479 取胜。方向不一致且 n=6，
+**不足以**立项「第四象限」候选，只能作为待观察信号。
+
+由此本卡的下一问不是再找机制，而是：剩下 697 分是否只能在被排进 top 池之后才有可测量的证据。
+仓库内可观测的搜索到此结束；此后依赖公开配对，那是观察不是实验。完整数字见
+`src/agent/experiments/results/top_tier_cash_provenance_20260919/{top_tier_census,v49_census,report,decision}.json`。
+当前没有 `PLAN_READY` 卡；自研路线状态为 `STOP_AND_REPORT`。
 

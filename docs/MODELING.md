@@ -754,3 +754,245 @@ n=16 的配对现金标准差约为 18,837，而终局现金约为 180,000。按
 - 观测到的行为差异必须区分「订单下了」与「引擎真成交」。磁带的 SELL 数量常超过现有库存，引擎静默拒单，按订单行求和会在某一局报出「卖出 24,277 单位、割下 517 单位」这种荒谬值。卖出/买入单位一律来自 `_commit_unit` 的逐件成交，不来自动作列表。
 - 读 `env.steps` 就能拿到引擎真状态：每格记录里 `observation.farms[i].tiles` 是原始地块字典（含 kind/crop/planted_day/yield_units/watered_today/fertilized_until_day），而 `steps[i]` 的动作其效果落在 `steps[i]` 的观测里（不是 i+1）。因此作物决策可完全事后归因，不必给引擎打补丁；但仍要单独统计「位置读不到」的次数并 fail-closed，读不到就是仪器坏了而不是引擎拒了。
 
+早期 `16 WHEAT + 4 CARROT + 3 hands` 方案只用于验证 720 回合连通性，已经完成历史使命，也不描述当前 production。其具体配方、E4 hand 网格和逐轮调整只从 Git 历史或 `EXPERIMENT_HISTORY.md` 检索，不再作为建模附录维护。
+
+仍然有效的抽象约束是：生产候选必须同时满足动作、路线、shed、订单槽、维护、成熟和清算可行性；hand 与土地的边际价值必须使用可执行、可清算的净价值，不能使用理想产量或 base 毛收入。这些要求分别由 `PROBLEM_MAP.md` 的 `ECON-01`、`SCHED-01` 和 `EVAL-01` 验收。
+
+## 附录 B：Capability 校准
+
+模型只消费与环境版本和源码哈希绑定的 capability profile。
+
+### B.1 P0 Gates
+
+1. `CAP_ANIMAL_ECONOMY`：验证正式 wheel 与 upstream 固定语义一致：`per_event_base=1`、fed+cared 日 bank `+1`、下一次 fed 产出整笔兑现、`max_held` 截断、存活动物日终刷新一个不累积的 fertilizer，且 fertilizer 可收集/出售。不再搜索旧 2×2×2 假设矩阵。
+2. `CAP_ACTION_SCHEMA`：默认输出 `farmer/hands/market` 三键；测试省略 `hands`、长度不匹配、索引映射和非法子动作的错误范围。
+3. `CAP_SELL_SOURCE`：验证 `SELL` 只从 shed 逐单位取货，背包不可直接出售；shed 不足时该订单停止。
+4. `CAP_UNIT_INVENTORY_CAP`：确认当前 wheel 的单位背包无容量检查；版本变化时重新核验。运输成本仍由搬运距离、shed 入口与日终溢出决定。
+5. `CAP_HIRE_TIMING`：`HIRE` 生效回合和跨回合动作数。
+6. `CAP_SHED_ACCESS_CONCURRENCY`：shed 坐标及同格多单位并发仓储动作的冲突定序。
+7. `CAP_PLANT_ATOMICITY`：并发 `PLANT` 种子不足时的失败范围。
+8. `CAP_ONGOING_FERT_CAP`：验证 ongoing 生命周期按计划事件计数，fertilizer 只改变当次 `yield_units`，不增加计划事件数。
+9. `CAP_BUY_USE_ORDER`：同回合买入结果能否被单位动作使用；默认按结算顺序视为不可用。
+10. `CAP_FEED_COST`：验证 `FEED` 从执行单位背包消耗 1 wheat；shed 中的 wheat 必须先 `PICKUP`。
+11. `CAP_HARVEST_GRANULARITY`：验证一次 `HARVEST` 取走当前全部 `yield_units`，覆盖一次性作物、ongoing 作物及动物。
+
+`CAP_ACTION_SCHEMA`、`CAP_SELL_SOURCE`、`CAP_HIRE_TIMING`、`CAP_SHED_ACCESS_CONCURRENCY`、`CAP_PLANT_ATOMICITY`、`CAP_BUY_USE_ORDER` 和 `CAP_UNIT_INVENTORY_CAP` 阻塞完整纯作物 L1；`CAP_ONGOING_FERT_CAP` 阻塞 ongoing-fertilizer；`CAP_ANIMAL_ECONOMY`、`CAP_FEED_COST` 和 `CAP_HARVEST_GRANULARITY` 共同阻塞动物核心。
+
+若 `CAP_ONGOING_FERT_CAP` 证明 `max_yield=4` 按计划事件计数，则按 base price、忽略市场冲击和额外动作：
+
+| 作物 | 计划产出日 | Fertilizer | 增量 | 单周期 base 净收入 |
+|---|---|---:|---:|---:|
+| Tomato | 8/9/10/11 | 1 | +3 | 190 → 270 |
+| Strawberry | 10/12/14/16 | 2 | +4 | 380 → 660 |
+
+若按累计单位计数，上表失效。
+
+### B.2 P1/P2 Gates
+
+P1（每条须**显式指派到测试层**，否则等同未覆盖）：
+
+| # | Gate | 内容 | 指派层 | 守护测试 |
+|---|---|---|---|---|
+| 1 | `CAP_TOWN_BOUNDARY` | Market/Town 顺序、订单交错；**1.32.6 起 town center 为恒定速率，1.32.4 的 day10/day20 阶跃已随 `TOWN_CENTER_DEMAND_SCHEDULE` 删除**，改验「有放回解锁 → `unlocked_shops` 多重集」与 `center_interval=24` | T1 + T2 | `tests/t1_capability/test_cap_town_boundary.py`；`tests/t2_ledger/test_absorption.py` |
+| 2 | `CAP_OPP_FLOW_IDENTIFIABILITY` | 己方连续零市场交易，用公开生产、town 消费、市场库存与余额变化测对手净流量残差；价格触底改以余额方程为主。只标定区间宽度，不要求唯一买卖分解 | T2 | `tests/t2_ledger/test_opponent_flow.py`；`tools/calibrate_opp.py`（B.4 实测） |
+| 3 | 作物生产次数、未 harvest 衰减、fertilizer 生效边界 | 一次性作物的 WATER 窗口 `[⌈max_yield_day/2⌉, max_yield_day]` 与 max_yield 截断；ongoing 作物的计划事件耗尽；fertilizer 三日窗口且**须当日浇水**方生效；连续 2 日未浇水成 WEED；过 `max_lifespan_step` 后每 2 步掉 1 单位直至 WEED | T1 | `tests/t1_capability/test_crop_lifecycle.py`（10 项，含引擎哈希门；5 个引擎变异全部被捕获） |
+| 4 | 价格为 1 时的库存更新、Top-10 截断、异构订单交错 | `price<=1` 的 SELL 不回吐市场库存；`INV-002` 按 `MAX_MARKET_ORDERS=10` 截断且**丢尾不丢头**；异构订单按 `_process_market` 逐 index 交错 | T0 + T2 | `tests/t0_contract/test_schema.py`（`INV-002` 4 项）；`tests/t2_ledger/test_opponent_flow.py`（价格触底致盲卖方） |
+
+第 3 条为本轮新增（此前无任何测试触及作物衰减/施肥边界，属真实缺口而非登记遗漏）。第 4 条的 Top-10 截断此前只有一条 `len(market) <= 10` 的**空断言**（输入仅 2 单，恒真），已替换为真实截断/优先级/计数断言。
+
+P2：
+
+- Notebook artifact 与 CLI submission 的一致性；
+- 页面文档、PyPI wheel、仓库 master 和线上 replay 的版本差异。
+
+### B.3 结果表
+
+历史 PyPI wheel 1.32.6 / `fb9215c5...2bcf` 保留用于旧提交复现。当前仓库合同绑定线上 replay 已观察的 1.32.7：wheel SHA-256 `2a1bb862...c4c8f`，源码 SHA-256 `bc8a5487...e653e`。两版源码逐字节差分只包含三种产品的稀缺侧 hinge 参数、`HINGE_GAIN=8`、以及 `_shape` 接收 `T`；升级后的 seed 26000 双 PASS 微测跑满 719 step 并 DONE。`version_specific` 结论必须绑定具体版本/hash，不能跨版本继承。
+
+**1.32.4 → 1.32.6 的引擎增量**（`compare fa8a021e...1fa13d78`，仅 2 个 commit 触及 `kaggriculture.py`，共 +56/−46 行）：
+
+1. `0528e46c`（#1392，2026-08-06）**允许从 LOCKED 的 shed 访问格执行 shed 动作** —— DROP/PLACE 的 shed 分支被移到 `tile == "LOCKED"` 卫语句（行 401）之前。
+2. `1fa13d78`（#1394，2026-08-07）**town 再平衡** —— ①删除 `TOWN_CENTER_DEMAND_SCHEDULE` 爬坡，town center 改为**恒定** 1/product/event；②`kaggriculture.json` 的 `townCenterSellInterval` 默认值 **12 → 24**（配合 `turnsPerDay=24`，即由每日 2 次降为每日 1 次）；③shops 改为**有放回抽取**（`unlocked_shops` 是多重集，重复解锁正常，上限 `MAX_SHOP_INSTANCES=8`），单品类店铺仍 ×2。
+
+②是本轮唯一的**经济量级**变化：town center 日吸收减半且不再随天数爬坡。实测健康局 seed0 reward 由 5241.0 降为 5135.0（−106，−2.0%，纯引擎侧差异，见 `tests/t6_stress/test_degrade.py`）。`constants.py:TOWN_CENTER_SELL_INTERVAL` 与 `ledger/absorption.py` 已按此重建（§3.4）。
+
+下表 13 行已于 2026-08-10 逐条对新哈希重新核对源码位置（1.32.4 时代的行号已全部失效并修正；`caps.json` 中原有的 `SELL-handler?` / `hire-handler?` / `blueprint §5 L132` 三个占位符已替换为实测行号）。
+
+| 环境版本 | 源码哈希 | Capability | 源码位置/结论 | 最小动作序列/seed | 实测 | 状态 | 日期 |
+|---|---|---|---|---|---|---|---|
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_ACTION_SCHEMA` | `kaggriculture.py:901–905`：非 dict action → `{}`（PASS）；非 list hands → `[]`；三键 schema 缺省可安全退化；hands 长度不匹配仍须单独负例测试 | 环境创建 + 720 回合冒烟 | 合法 schema 可用，整局 DONE；非法边界未宣称已验证 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_SELL_SOURCE` | `kaggriculture.py:640–647`：`_commit_unit` 的 SELL 分支只扣 `private["shed"]`，不读单位背包；shed 不足返回 False 并终止该订单剩余量；`price<=1` 的卖出不回吐市场库存 | 源码分支 + 环境冒烟 | 与文档一致 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_HIRE_TIMING` | `kaggriculture.py:559–564,689–698,520–528`：HIRE 是市场阶段的原子单，在本回合单位阶段之后执行，故新 hand 下一回合才可行动；`cost = farmHandCostMult * _fib(hires_today)`；`hands`/`hires_today` 于 `_end_of_day` 清除 | 源码执行顺序 | 与文档一致 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_SHED_ACCESS_CONCURRENCY` | `kaggriculture.py:119–127,330–344,364–396,401,520–528`：四个访问点共享无互斥，`_spawn_hand` 仅按占用数与 NWSE 次序破平；单位动作按 farmer→hands 顺序执行。**1.32.6 变更**：DROP/PLACE 的 shed 路径已移到 `tile == "LOCKED"` 卫语句之前，故 LOCKED 访问格亦可存取 shed；PLACE 仍按 `shedCapacity` 余量截断 | 源码执行顺序 + 差分（`0528e46c`） | 同格不构成互斥锁；LOCKED 访问格可用 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_PLANT_ATOMICITY` | `kaggriculture.py:907–925`：先跨 farmer+hands 汇总同作物 PLANT 需求，超过现有 seeds 时该作物本回合全部 PLANT 转 PASS | 源码执行顺序 | 全组原子失败 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_BUY_USE_ORDER` | `kaggriculture.py:922–928`：单位动作（922–926）先于 `_process_market`（928）；同回合买入 seed/product/animal 不能被该回合单位动作使用 | 源码执行顺序 | 不可同回合买后即用 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_UNIT_INVENTORY_CAP` | `kaggriculture.py:279–297,649–673`：`_farmer_inventory`/`_inv_add` 为无容量检查的普通 dict；仅 shed 在 `_commit_unit` 受 100 限制 | 源码分支 | 当前版本无单位背包上限 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_ONGOING_FERT_CAP` | `kaggriculture.py:773–789`：按计划事件计数（`production_count > max_yield` 即跳过）；施肥且当日浇水时该次 +2，否则 +1；总 `yield_units` 截至 max_yield | 源码日终刷新 | 与正文模型一致 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_ANIMAL_ECONOMY` | `kaggriculture.py:808–820`：base=1；fed+cared 日 bank +1；fed 的计划产出兑现 bank；max_held 截断；fertilizer 每日刷新不累积 | 源码日终刷新 | 与 §3.5 固定语义一致 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_FEED_COST` | `kaggriculture.py:492–499`：经 `_inv_take` 从执行单位背包扣 1 wheat；shed wheat 需先 PICKUP；当日已喂则 no-op | 源码分支 | 每次有效 FEED 消耗 1 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_HARVEST_GRANULARITY` | `kaggriculture.py:433–460`：一次转移当前全部 yield_units 并清零；一次性作物随后移除；动物分支同构 | 源码分支 | 作物/动物均全收 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_TOWN_BOUNDARY` | `kaggriculture.py:715–736,847–878`：town consume 读 `town.unlocked_shops`（**多重集**）；center 每 `townCenterSellInterval`(**24**) 回合**恒定**移除 1/product（1.32.4 的 `TOWN_CENTER_DEMAND_SCHEDULE` 爬坡已删除）；shops 每 `townShopSellInterval`(4) 回合消费、单品类 ×2；每 `townShopUnlockInterval`(3) 天**有放回**解锁 1 个实例、上限 `MAX_SHOP_INSTANCES`(8)，故重复正常、不保证品类齐全；`TOWN_CENTER_PRODUCTS` 排除 FERTILIZER | 源码分支 + 差分（`1fa13d78`）+ E4 网格搜索 | 与重建后的 §3.4 一致；吸收行已按 `center_interval=24` 重建 | `version_specific` | 2026-08-10 |
+| 1.32.6 | `fb9215c5...2bcf` | `CAP_OPP_FLOW_IDENTIFIABILITY` | `kaggriculture.py:observation-schema + tools/calibrate_opp.py`：公开 obs（money/tiles/market）界定对手净流量；宽度在冻结 replay 上标定；价格触底时余额方程为主；同回合 BUY+SELL 公开信息下可证不可辨识 | `tools/calibrate_opp.py` 标定（4 seeds × 719 transitions × 2 products） | 上界可行、非唯一分解；实测见 B.4（E6） | `version_specific` | 2026-08-10 |
+
+### B.4 实验结果的证据边界
+
+E4/E5/E6 的日期型结果表已迁入 `EXPERIMENT_HISTORY.md §18.2`。B.3 只登记 capability 的源码级结论；当前实验状态、预注册、指标与决策由 `RESEARCH.md` 和对应 JSON 证据负责。历史结果不得因为仍出现在附录或旧提交中而获得生产授权。
+
+## 附录 C：评测与实施边界
+
+评测统计、测试层、性能门、release gate、latest-2 和提交操作分别由 `TESTING.md`、`SUBMIT_CHECKLIST.md`、`BLUEPRINT.md` 与 `AGENTS.md` 维护，本附录不再复制动态流程。
+
+建模层只保留三个统计原则：
+
+1. 候选与 control 必须使用同 seed、双座位的配对 cluster；己方余额不等于 W/D/L。
+2. 样本量与门槛应由预注册效应尺度、方差和风险容忍度决定；不得把固定局数或裸 min 当作通用真理。
+3. 子问题通过自己的 oracle/指标后，生产消费者仍须通过 `PROBLEM_MAP.md` 的 `EVAL-01` 闭环门禁。
+## 附录 D：可选研究方向
+
+本附录只比较方法的适用范围，不记录当前 production 落地状态或研究优先级；两者分别见代码/`BLUEPRINT.md` 和 `RESEARCH.md`。
+
+- **动态规划 / 滚动时域**：适合日级 cohort、现金和 `latest_commitment_day`，状态压缩为余额区间、各品库存桶、土地/动物数和剩余日；精确 DP 只做离线 oracle，线上使用截断 beam 或缓存的 2–5 天滚动修正。原始地图与两方私有库存直接入状态会爆炸，不可行。
+- **图论**：单位到任务的路径是带障碍最短路；多单位到浇水/收获/喂养任务可表示为二分匹配或最小费用流。它能处理重复目标和局部 deadline，但单回合匹配不自动解决跨回合任务连续性。
+- **网络流 / 时间扩展网络**：可把 hand-hour、shed 入库、市场订单槽和任务 deadline 表为容量边，离线检验一个生产计划是否真的可执行；完整 720 层网络不进热路径，可按日滚动或只在事件触发时解小窗口。
+- **整数规划 / CP-SAT**：适合离线生成 5–10 个 archetype、联立土地/动物/cohort/hand；非线性价格先离散为分段边际收益。它用于生产候选和反例，不在线求整局。
+- **模拟退火 / 禁忌搜索**：适合离线调整布局、cohort 和参数组合，尤其当离散价格、weed 和路线让目标非凸时；必须用冻结 seed 与 incumbent/challenger 评测防止过拟合。模拟退火可作为网格搜索之后的局部邻域优化。
+- **蚁群算法**：原则上可用于多单位巡回路线，但本题地图很小、任务持续变化、且最短路加最小费用匹配有更强的可解释性和确定性；除非基准显示经典图算法成为瓶颈，否则不采用。
+- **监督式表格学习**：CART、梯度提升树和小型 MLP 适合从结构化状态预测 terminal value、option value/ranking、未来供给区间或搜索 residual。训练标签优先来自 pinned engine 的反事实 rollout 或已证明 oracle gap 的教师；replay 动作相似度和高 fidelity 本身不构成价值标签。线上优先消费可审计的纯 Python 小树、规则表或定点参数，并保留分布外回退。
+- **潜变量学习**：混合模型 EM 可离线估计对手 archetype，HMM/Baum-Welch 可估计局内阶段或供给 regime；潜变量只表示对公开轨迹的一种压缩，不自动等同真实策略类型。必须报告可辨识性、BIC/稳定性、walk-forward 覆盖和 posterior 校准，再由独立闭环 consumer 实验检验是否有决策价值。
+- **RL / 离线强化学习**：适合学习 terminal value、OR baseline residual、opponent supply prediction、
+  route/option selector 或宏动作策略；首版不从原始 720 步动作空间端到端起步。若动作空间已压缩为
+  少量可执行余程，且标签来自 pinned engine 反事实 rollout 或搜索 teacher，则它与 GBDT/CART 一样
+  是结构化学习候选，而不是被排除的方法族。
+- **PSRO**：仅在稳定策略池和充足算力下用于离线鲁棒性，不声称求得完整 POSG Nash equilibrium。
+- **对偶**：LP relaxation 的影子价值可用于动作、土地、shed、wheat 和 deadline 排序；整数、非凸市场和非平稳对手使 KKT 只适用于凸化子问题。
+- **Stackelberg/MPEC**：仅用于离线小规模分析。
+
+上线顺序不由方法名称固定。通常先建立 engine-aligned oracle 与反事实数据，再比较解析规则、CART/GBDT、小型 MLP、滚动 DP、RL/value residual 或搜索 residual；只有离线 ranking/regret 与闭环增量均成立，才导出最小在线 consumer。任何在线方法都必须保留确定性超时、cached plan 和 safety；蚁群、整局 MCTS、在线拟合和端到端原子动作 RL 不进入当前 submission 热路径。
+
+**本机预算边界（2026-09-16）**：同类闭环 file-agent 对局实测约 `5.6 s/game`；按
+720 step/局折算为约 `7.8 ms/step` 单核，`1e8` steps 约 `9.0` 天，`1e9` 约 `90` 天。
+在约 9 天剩余赛期和当前单机资源下，端到端整局原子动作 RL 连训练本身都接近或超过窗口，更无
+held-out league 与 release 余量，因此当前不作为首发实现形态。该结论是资源/时间预算，不是对 RL
+方法族的永久否定，也不排除局部 RL、离线 value、宏动作/route selector 或 teacher-student 蒸馏；依据和公式见
+`src/agent/experiments/results/local_rl_throughput_budget_20260916.json`。
+
+**Ledger/P&L 联合边界**：解析账本可以证明局部可行性、价格前缀和部分上界，但不能把
+wheat feed 机会成本、动物存量/产出价值、劳动力与路线吞吐、shed overflow/starvation、
+融资链和 market timing 压成可靠的单一择优分数。Replay P&L 若遗漏任一关键耦合项，也
+只能作诊断，不能作为 option ranking、promotion 或胜率代理。这正是 `PROBLEM_MAP.md`
+`LEDGER-FEAS` 禁止 `score_candidate` 择优的机制理由；最终排序仍由 pinned-engine parent
+continuation 和独立闭环门给出。
+
+### D.1 Mechanistic Imitation 与离线计划编译
+
+公开 replay 可以揭示队内长前缀和跨队策略簇，但不能证明存在公共最优脚本。研究对象因此是
+“恢复生成动作的 option 与阶段状态”，而不是复制动作。Top-down 只负责提出
+`precondition/target/reserve/task bundle/termination/fallback` 候选；Bottom-up
+账本、官方环境差分和 paired A/B 负责证伪。固定 opening book 不扩展到 96/161/213，
+这些边界仅作为聚类与变点观察点。
+
+OR 求解器作为**离线计划编译器**（预算等级 `unbounded-offline`）：CP-SAT/MILP/DP/时间扩展网络联合搜索土地时点、动物与作物目标、hand、现金储备、销售窗口和任务容量，用官方引擎反事实而不是启发式 terminal 打分，输出少量带来源与适用条件的 archetype。首问是「在不施加线上时限/内存的前提下，如何打赢当前公开高分层的可执行对照」；模型内收益、900 带旋钮和 imitation fidelity 都排在其后。ONLINE 只执行阶段识别、宏任务查表、Hungarian 分配和局部恢复（`online-budget`）；禁止每回合全局 MILP、整局 MCTS、网络或跨 episode 写盘。冻结 incumbent/yarn14 近亲对照只能证明离开 900 带启发式，不能代替对高分层的证伪。
+
+此前提出的“融资、填充、第一次扩地、第二轮扩张、第二次扩地、中期维护、终局清算”
+七段仅是 replay 宏事件的研究分解，不是真实隐状态或固定 schema。option 候选统一记录
+`precondition/target/resource_reserve/task_bundle/termination/fallback/provenance`，
+阶段数由事件检测、变点和反事实验证决定。Top-down 负责发现候选，Bottom-up 负责证伪。
+
+排行榜可视为多个启发式搜索器共享信息后的群体搜索，但复制和同质化可能使全体停在局部
+最优。保留独立 exploration lane，至少搜索少动物高作物、不同扩地时点、四象限和不同
+市场品类；主流 replay 共识只能生成假设，不能证明全局最优。
+
+### D.2 结构化机器学习与潜变量估计
+
+本题适合机器学习的原因不是动作像自然语言，而是 observation、经济状态和候选宏动作高度
+结构化。可在线消费的输入包括 day/hour、现金、土地、crew、动物、作物 cohort、shed、市场
+库存/价格、对手公开成熟供给和剩余清算期限；输出应优先压缩为 option value/ranking、风险区间
+或少量 macro，而非直接生成原始逐单位动作。
+
+离线监督数据统一区分三类标签：
+
+1. `behavior_label`：replay 或 agent 实际采取的动作，只能学习行为分布；
+2. `counterfactual_label`：同一 engine state 下不同 option 的 rollout value、ranking 与 regret；
+3. `outcome_label`：完整闭环的终局 margin、W/D/L 与风险统计。
+
+策略学习的主要证据必须来自后两类。推荐先比较多数表、CART、GBDT 与小型 MLP；评价指标至少
+包含独立 split 上的 rank correlation、top-option regret、校准误差、分布外 fallback 率和闭环
+paired improvement。分类准确率、teacher fidelity 或训练损失不能单独授权上线。训练/验证/holdout
+按 seed、状态生成器、对手类型和时间来源分组，避免同一 episode 的相邻状态跨 split 泄漏。
+
+EM/HMM 的研究对象是不可直接观测但可能影响决策的对手 archetype、供给 regime 或局内阶段。
+输入仅使用 ONLINE 可观测特征；完整环境、对手私有库存和搜索 value 必须标为
+`PRIVILEGED_TEACHER_ONLY`。离线模型需验证不同初始化的一致性、cluster collapse、时间批次混淆、
+posterior 覆盖与预测区间宽度。即使潜变量稳定，也只能先作为 forecast/market/commitment consumer
+的输入；必须通过默认 OFF 的闭环消融，不能把聚类可视化直接解释成因果策略类型。
+
+深度模型不被原则排除，但需与结构化基线同场比较。只有当数据量、状态交互和表格模型的独立
+验证误差显示明确容量瓶颈时，才升级到更深网络；GPU 空闲或模型更复杂不是采用依据。所有 student
+必须支持固定版本、内容哈希、输入 schema、确定性推理、超时/异常回退和无需在线依赖的提交导出。
+
+### D.3 公开 ML route selector：把学习问题压到少量 option ranking
+
+来源：公开包 **Kaggriculture | 2476.8 Peak | LightGBM + XGBoost**
+（`mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost`，notebook 抓取 2026-09-18；
+完整资产来自公开 Dataset `mzcao7/kaggriculture-lightgbm-xgboost-agent`，Apache-2.0）。
+该包不是端到端原子动作 RL，也不是逐步生成动作。其在线结构是：复用 yhay81 0908 的完整 tape/router
+资产，先用固定路由跑到后段，再在 step 648 从 ONLINE 可观测状态提取 99 个特征，用导出的
+LightGBM + XGBoost 树集成给 4 条后段 route 打分；只有预测增益超过 `minimum_gain` 才切换路线。
+提交热路径不依赖 `lightgbm` 或 `xgboost` Python 包，而是把每棵树导出为 JSON，用几十行解释器
+确定性推理。
+
+这条公开证据支持的不是“现在应做端到端原子动作 RL”，而是更窄、更可部署的路线：
+
+1. **学习对象是 option/routing ranking**，不是 720 回合原子动作。候选动作先由可执行 tape
+   library 或宏计划库给出，模型只决定“哪个已验证余程更适合当前状态”。
+2. **标签应来自反事实 rollout**。作者 header 写明 `paired counterfactual training` 与
+   `grouped CV`；我们不能直接复原训练集，但这与本仓要求的 `counterfactual_label` 一致，
+   优于 replay imitation。
+3. **在线特征必须只用可观测状态**。该包特征覆盖商店、双方公开农场、己方私有库存、市场价格/库存
+   和当前 early route，不使用隐藏 seed、对手私有库存或未来信息。
+4. **发布形态是轻量 student**。训练可以用 LightGBM/XGBoost；提交只携带 JSON 树、schema 和
+   fallback，不在线拟合、不导入重型训练库。
+
+边界也要写清：该包完整资产版 seed 0 双座位对 V46 为 0W/0D/2L（2026-09-18 本仓探针），
+因此它不是当前可上传候选；其 2476.8 peak 是 2026-09-09 的动态线上观察，也不能外推到当前
+对手池。它的价值在于证明“离线训练 -> 导出轻量 route selector -> 烧录上线”是可行提交形态。
+下一张自研 ML 卡应从同一形态出发：父包 continuation 永远作为候选，先离线生成少量完整余程，
+用官方引擎反事实 rollout 训练 ranking/student，再用未见 seed 和族外考官验证闭环 W/D/L。
+
+### D.4 支配证书（dominance certificate）：把"敢改"建立在校验上
+
+来源：公开包 **Pipe-7 Wheat Microstructure**（`nathanjacob/kaggriculture-pipe-7-wheat-microstructure`，
+抓取 2026-09-16）在 step 712–718 的终局规划里，用**精确的自身状态子模型 + 支配证书**决定是否接受一次计划替换。
+该包作者自述的 `7 generations, 4,600+ games, 1 parameter change that mattered` 应读作
+**离线代际经验爬坡 + 稀疏高杠杆旋钮筛选**，而不是在线 RL 或运行时搜索：捕获源码内没有训练循环、
+价值函数或游戏树搜索，只有大量代际 `EXP###` 注释、冻结计划库、状态门控和少量有界规划。
+这与本仓观察一致：公开强包更像把离线选择出的计划/参数烧录上线，再在失效局部用状态函数补丁保护。
+其写法可直接复用为三件套：
+
+1. **窄而精确的自子模型**：只模拟**自己的**单位/衰变/售出库存，并**显式声明不建模共享价格**
+   （该包原文：`Exact own unit/decay and SELL-stock transitions. No claim to simulate shared prices.`）。
+2. **支配证书**：候选相对基线必须同时满足 ① 零 shed overflow ② **每个 worker 的实际入库前缀不退化**
+   ③ 已售量不退化，且要求物理交付有正增益；任一不成立即拒绝并回退基线。
+3. **偏差恢复**：一旦观测状态或基线动作偏离预测，立即放弃计划，只做**有界搬运回收**，不沿用旧位置指令。
+
+为什么值得采用：我们现有的局部分支用「保护集 + 不触发时逐局等价」，**跑完对局才知道是否等价**；
+证书能在**精确子模型**上**提前**否决危险改动，代价毫秒级，并留下可复核的见证（witness）。
+
+**边界（必须继承原作者的克制）**：证书只覆盖**自子模型内的守恒量**，**不覆盖共享市场**；
+因此它只能保证"不退化"，**不能证明"更强"**——强弱判断仍须闭环族外面板（`EVAL-01`）。
+
+对自研的直接启发不是“堆更多 wrapper”，而是先找**高触发率、强机制杠杆、可证不退化**的窄旋钮。
+Pipe7/V45 已定位的整包行为差分主要是开局 WHEAT 往返量 `_OPEN_UNITS: 70 -> 5`；它说明
+市场微观结构是高杠杆位置，但不证明固定 `5` 对异构对手池普遍最优。后续卡若复用这一思想，
+应先普查触发率与单次价值，再用支配证书或官方引擎 continuation 保护 parent 行为，最后用闭环
+paired W/D/L 判断是否真正变强。
+
+- 公开回放能观测到的**类别与规模**已经见底，剩下的差额住在**分配时机**里，而时机无法从对手池外部定价。
+  2026-09-19T04:22Z 的 top-tier 普查（现役 top-15 全部队伍的 48 局加我们 V49 的 53 局，202 个座位-局）
+  显示：象数 3–4、当日雇工 9–15、施肥 61–210、播种 137–315、浇水 752–1470、HIRE 订单 259–320 对
+  所有人都一样，我们落在同一档位的中段，且他们没有任何我们没有的动作类别。结论的边界要说清楚：
+  这**不**说明我们与他们等价，只说明公开 trace 里可数的量已经不能再区分两者。
+- 阶梯没有重叠时，横截面对比不可得。同一窗口里我们 53 局对上现役 top-15 的次数为 **0**，而他们的
+  源码不公开，本地也无法配对。因此任何「与榜首差多少」的量化都必须标注为**榜单分数差**（外部动态观察），
+  不得写成机制估值；能改变这一点的只有公开配对，属于观察不属于实验。
+
