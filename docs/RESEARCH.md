@@ -76,7 +76,6 @@ Tetsutani `demand-preserving-turn-sale-timing` 也是独立源码，在 seeds
 “SELL 全部前置严格支配”只能作为带固定可行订单多重集、库存、价格和槽位约束的
 窄合同假设，不能当全局定理。账本已登记可证伪预测：在该窄合同内用引擎微状态
 验证 SELL-before-BUY_PRODUCT 不降低终局现金，合同外主动寻找反例。
->>>>>>> exp/win/cash-conversion-attribution
 
 ## 当前研究卡状态（2026-09-19，固定面板校准：把量尺本身先校准）
 
