@@ -1,0 +1,101 @@
+{
+  "card_id": "CARD-FERTILISER-YIELD-BUDGET-20260919",
+  "title": "Can our own chassis buy its missing wheat units with labour it already wastes, by covering plants with fertiliser?",
+  "branch": "exp/win/fertiliser-yield-budget",
+  "preregistered_at_utc": "2026-09-19T06:09:00+00:00",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "three stages inside this card: Stage A measures the wasted watering labour and the fertiliser supply; Stage B implements one fertiliser pass in production; Stage C runs the preregistered closed-loop head-to-head against the current in-slot promotion control. Any stage may stop the card, and a failed Stage C means no upload.",
+
+  "problem_map_contracts": ["ECON-01 production and conversion", "SCHED-01 worker action assignment", "MARKET-01 fertiliser supply and price", "EVAL-01 closed-loop promotion gate", "VALUE-01 what a unit is worth"],
+
+  "portfolio_synthesis_that_selected_this": {
+    "review_at_utc": "2026-09-19T06:05:00+00:00",
+    "what_closed": "Four cards in a row ended without a candidate. CARD-PURCHASE-FEASIBILITY-CENSUS found zero purchases blocked by cash. CARD-WHEAT-BOOK-PROFITABILITY found the reference chassis turns the wheat book 2.5 times as often for the same money, so copying order volume is worth about 22 cash. CARD-TOP-TIER-CASH-PROVENANCE found no action the current top tier takes that ours does not, and no scale lead. CARD-CLOSE-GAME-DECIDER-20260919 found no event inside a close game that decides it.",
+    "the_contradiction_the_review_had_to_resolve": "CARD-TOP-TIER-CASH-PROVENANCE reported that fertilising is at the same level for everybody, while CARD-WHEAT-OUTPUT-SOURCE measured our production applying fertiliser zero times per game against 41.2 for the references. Both are correct because they measured different software: the census profiled the open-source V49 package that currently holds our leaderboard slot, which fertilises 106.6 times a game, while the wheat card ran our own root main.py, which never does. Our self-developed chassis has therefore never been measured on the axis the references spend their labour on.",
+    "why_this_is_the_bottleneck_now": "The wheat output card decomposed the physical gap and closed it algebraically: identical plantings, identical harvests, identical mean age at harvest, and 100 percent of the 81.6 unit difference sitting in units per planting, 3.189 against 3.699. That is one named, engine-explained quantity, and the only surviving mechanism in the portfolio.",
+    "why_the_previous_card_did_not_already_take_it": "It stopped on its own preregistered resource bound: the references ran 15 workers on 4 quadrants against our 13 on 3, and fertilising costs a worker action, so more output could simply have been more resources. This card does not assume it can add labour; it asks whether the labour is already being spent and thrown away.",
+    "time_context": "Official close 2026-09-30 23:59 UTC and the final evaluation uses games played after the close over the latest two submissions, so the binding date is the close itself, not a five-day reading window. That leaves about eleven days, which is enough for one measured stage and one implementation stage, and not enough for more than one mechanism attempt."
+  },
+
+  "observation": [
+    "Engine behaviour, pinned by kaggle-environments 1.32.7 in .venv/Lib/site-packages/kaggle_environments/envs/kaggriculture/kaggriculture.py: a WATER on a plant whose tile was already watered today returns without doing anything (line 434); a WATER inside the yield window adds 1 unit, or 2 if fertilized_until_day has reached today (line 442); FERTILIZE takes one FERTILIZER from the worker carrying it (line 478) and sets fertilized_until_day to day + 2 (line 481), so one application covers that day and the next two; fertiliser enters a worker's inventory through COLLECT_FERTILIZER (line 515) or a market BUY_PRODUCT of FERTILIZER (line 598, base price 100).",
+    "Measured in CARD-WHEAT-OUTPUT-SOURCE-20260919 over 16 fresh seed clusters, same-market pairings: our production issued 500.0 water events and gained 315.1 units from watering; pipe7 issued 494.4 and gained 381.9. Our watering therefore produced 0.630 units per water event against their 0.772.",
+    "The same run gives the size of what is being wasted: 500.0 water events against 160.4 plantings harvested at a mean age of 3.213 days, so a plant can only be watered usefully about twice inside its window, and the third and later waterings of a day, or waterings outside the window, add nothing.",
+    "Our production's own source (root main.py, 257 lines) mentions FERTILIZER only as a sellable product at lines 25 and 170. It never collects, buys or applies it."
+  ],
+
+  "hypothesis": "The missing wheat units can be bought with labour we are already paying for and discarding. Re-directing waterings that add nothing into fertiliser applications, and fertilising plants that will actually be watered inside their window, raises units per planting toward the reference level without adding a single worker or quadrant.",
+
+  "assumption": "Watering and fertilising compete for the same worker action budget, so a fertilise action must displace some other action; the displaced action's value is whatever it would have produced, and for a watering that produces nothing that value is zero.",
+
+  "falsifiable_prediction": "Computed from the pinned rules and the recorded production trace, before any candidate code exists: our own per-game watering waste must be at least large enough to fund the gap. Specifically, if W is the number of water events per game that add zero units and G is the units missing against the reference (66.8 on the watering term, 81.6 on total harvested), then the card predicts W is at least 1.5 times G, because after re-assignment each fertilised plant still needs its one in-window watering that does the work, and the fertilise action has to come out of the waste pool. If W is below G, the wasted labour does not exist in sufficient quantity, the mechanism cannot be funded from inside our current budget, and the card stops and reports.",
+
+  "unique_change": "Production gains one fertiliser pass: a worker that would otherwise water a tile which cannot gain from it instead collects or buys fertiliser and covers a plant whose yield window is open or about to open. Nothing else changes: same land plan, same hiring plan, same planting plan, same market schedule, same 13 workers and 3 quadrants.",
+
+  "algorithm": {
+    "stage_a_measurement": "Read the recorded per-tile state transitions of the same 16 clusters this card preregisters fresh, and classify every WATER action of our seat as productive-plus-one, productive-plus-two, or void with a named cause: tile already watered today, plant outside its age window, plant already at max yield, or no plant. Report the counts per game with the cluster spread. Compute the fundable ceiling as the number of in-window plant-days still unwatered and unfertilised, capped by max_yield, and compare it against the 66.8 unit watering gap.",
+    "stage_a_supply": "Report where the fertiliser can come from: the COLLECT_FERTILIZER opportunities actually present per game, their distance cost in worker actions, and the market purchase price at the moment we would buy. A mechanism with no supply is dead on arrival and must be reported as such.",
+    "stage_b_implementation": "One pass inside the existing worker assignment in root main.py, reading only information the engine already gives that agent: its own tiles, their planted day, their watered_today and fertilized_until_day fields, and its own inventory. No online search, no file access, no network, no assertions as control flow, and a schema-valid safe action if any expected field is missing.",
+    "stage_c_closed_loop": "Direct head-to-head against the current promotion control, which is the in-slot package this card names at run time from the CLI, on preregistered fresh seed clusters read from the seed registry, both seats swapped, plus the existing heterogeneous examiner panel. The gate is the repository's strict paired gate with non-inferiority at Stage P and an independent gain with protected-set risk at Stage S; the goal's stricter reading also requires that 'not significant' is not accepted as non-inferior."
+  },
+
+  "data": {
+    "splits": "Stage A and Stage B use freshly allocated engine seed clusters registered before the runs; the wheat-output card's clusters 7060-7075 are already seen and may be used only to reproduce the instrument, never as confirmation. Stage C clusters are allocated at run time from the registry and kept disjoint from A and B.",
+    "seed_registry": "No seed is reused across cards without a registry check; the register is read before allocation and written after.",
+    "external_data": "None. Nothing here downloads or reads another team's private source.",
+    "seen_data_labels": "The public replay corpora from earlier cards stay labelled seen and are not used to support any claim in this card."
+  },
+
+  "metrics": [
+    "Water events per game by class: productive +1, productive +2, void by cause. The headline Stage A number is the void fraction.",
+    "Fundable ceiling in wheat units per game, and the same number after paying for the fertiliser supply.",
+    "Units per planting and total wheat units harvested, ours against the reference, with the cluster spread and the minimum detectable difference at 80 percent power printed on the line.",
+    "Cash at the final step and the reward, ours against the paired control, clustered by seed.",
+    "Every action the engine refused, and every position the instrument could not read, reported rather than dropped."
+  ],
+
+  "gates": {
+    "stage_a_funding_gate": "The void water events must be at least 1.5 times the watering-term gap of 66.8 units, and the fertiliser supply must cover the applications needed. Failing either one gives DECIDED_NO_LABOUR_BUDGET_FOR_FERTILISER and the card stops with no code written.",
+    "stage_b_identity_gate": "The candidate must differ from production on exactly one axis: with fertiliser handling disabled by the experiment flag the action stream must be identical to production under one identical probe protocol, and the enabled behaviour must be shown to differ under that same protocol.",
+    "stage_c_promotion_gate": "The repository strict paired gate against the current in-slot promotion control plus the heterogeneous examiners, with the protected-set risk reported. Passing authorises an upload; failing forbids one.",
+    "resource_and_compliance": "Per-turn and total time budgets measured on the pinned engine, zero illegal or crashed actions, the fail-closed submission guard with the canonical package hash and a fixed-probe behaviour fingerprint, and the current quota, latest-two, squeeze-out and recoverability check at the moment of upload."
+  },
+
+  "budgets": {
+    "stage_a": "Engine pairings only, one candidate (production against itself with the pass off), 16 seed clusters, two seats per cluster, sequential in one process, capped at 20 minutes wall clock, about 110 seconds per similar run in this family.",
+    "stage_b": "One implementation milestone plus the existing t0 to t6 layers and smoke720; no new dependency, no online search.",
+    "stage_c": "Capped before it starts at the run count needed for the paired gate, not more; a batch that cannot resolve is reported as unresolved rather than extended.",
+    "storage": "Derived JSON only into the experiment results directory. Raw replays stay in the gitignored cache.",
+    "online": "One upload at most, and only after every gate above; nothing is uploaded to buy information."
+  },
+
+  "controls_and_examiners": {
+    "behavioural_control": "Production with the fertiliser pass switched off, same source, same probe protocol.",
+    "promotion_control": "The package that occupies the current effective slot, read from the CLI at run time rather than assumed; as of this preregistration the slot holds 56344682 and 56289850, and that is an observation with a timestamp, not a fixed part of this card.",
+    "heterogeneous_examiners": "The existing frozen panel, used for resolution and not for acceptance, and labelled with how many genuinely independent sources it contains.",
+    "parent_continuation": "Production without this change stays a candidate outcome of the card: if the pass is harmful the card must show the parent is not damaged by the branch."
+  },
+
+  "stop_conditions": [
+    "Stage A funding gate fails: DECIDED_NO_LABOUR_BUDGET_FOR_FERTILISER, no candidate code, report the void-watering census because it is itself a measurement of our scheduler.",
+    "Fertiliser supply does not exist in the games our own policy actually generates: same verdict, and the mechanism is recorded as unreachable for our land and crew shape rather than unprofitable.",
+    "Stage C fails the paired gate against the promotion control: the research stands, no upload happens, and the lane stops and observes.",
+    "Wall clock or seed budget reached: truncate, report what was measured, do not extend and do not re-use a cluster."
+  ],
+
+  "deliverables": [
+    "tools/fertiliser_yield_budget.py with its own synthetic-rule fixtures built from the pinned engine lines quoted above",
+    "src/agent/experiments/results/fertiliser_yield_budget_20260919/{stage_a,decision}.json",
+    "if and only if Stage A passes: the one-pass change in root main.py, its tests, and src/agent/experiments/results/fertiliser_yield_budget_20260919/stage_c.json",
+    "a dated section in docs/RESEARCH.md carrying this card's verdict and the portfolio review that selected it"
+  ],
+
+  "known_limitations": [
+    "Reproducing a mechanism the open-source references already use is permitted by the goal as calibration of our own pipeline, but the resulting package is only a self-developed candidate if the pass is our implementation and it beats the in-slot control in closed-loop play; a re-packaged reference would not count.",
+    "The reference numbers quoted here come from paired engine runs against a specific set of frozen parents, not from the current top of the ladder, and the ladder's top tier fertilises between 66 and 210 times a game, which is a wide band this card does not explain.",
+    "A yield improvement is not automatically a score improvement: cash conversion was shown by three earlier cards to be the weaker half of our chain, and if fertiliser raises output without raising cash the card must report that rather than convert units into a win claim.",
+    "Our chassis has 13 workers on 3 quadrants while the paired reference ran 15 on 4; measuring waste inside our own budget answers whether fertiliser is affordable for us, not whether it would help if we also expanded."
+  ]
+}
