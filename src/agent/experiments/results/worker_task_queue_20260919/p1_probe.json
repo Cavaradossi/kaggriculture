@@ -1,0 +1,31 @@
+{
+ "schema_version": 1,
+ "kind": "p1_correctness_probe",
+ "card": "CARD-WORKER-TASK-QUEUE-20260919",
+ "captured_at": "2026-09-19T13:28:00+00:00",
+ "source": "in-process run of candidate_entry.agent against the inherited entry point, engine pin kaggle-environments 1.32.7, configuration episodeSteps=720, seeds 26000 and 26002, candidate in seat 0",
+ "purpose": "Gate P1 of the preregistration: does the dispatch layer do the plan's work at all. This is a build check, not a claim about value, and it is the first outcome-bearing run of the card.",
+ "result": "P1 FAILS as built. The layer finishes every game, crashes in no turn and runs at about four milliseconds a turn, but it performs roughly one fifth of the work the same recording performs, and its season end money is the starting bank rather than a farm's.",
+ "games": [
+  {"seed": 26000, "candidate_money": 2687.0, "control_money": 171898.0, "candidate_worker_turns": 4230, "candidate_work_verbs": 700, "control_worker_turns": 6631, "control_work_verbs": 3400},
+  {"seed": 26002, "candidate_money": 3865.0, "control_money": 157587.0, "candidate_worker_turns": 5321, "candidate_work_verbs": 842, "control_worker_turns": 6980, "control_work_verbs": 3320}
+ ],
+ "candidate_verb_mix_seed_26000": {"PASS": 1703, "DIG": 1369, "HARVEST": 346, "NORTH": 263, "WATER": 182, "PLANT": 161, "WEST": 110, "EAST": 63},
+ "control_verb_mix_seed_26000": {"WATER": 1110, "NORTH": 896, "WEST": 837, "EAST": 559, "SOUTH": 490, "HARVEST": 476, "CARE": 417, "PASS": 414},
+ "named_causes_found_in_the_mix": [
+  "The whole animal economy is missing: FEED, CARE and COLLECT_FERTILIZER are absent from the candidate's stream and present in the control's at 367, 417 and 367 verbs. live_needs only asks for those verbs on a structure tile that already has an animal, and nothing in the layer ever builds a pasture or coop or places an animal on one, so the state that would make those needs exist is never produced. The recording's money is substantially in that branch, which is why the season ends near the starting bank.",
+  "DIG is unbudgeted and costs a fifth of the crew: 1,369 of 4,230 worker-turns. The rule was written to clear a weed standing between a worker and its target, and with a crew of up to eleven all walking across the same weeded board it fires constantly. The control digs almost never.",
+  "1,703 PASS turns are the residual: once a day's counted work is finished the crew has nothing to do, while the same crew in the control keeps working, because the recording's work counts are what its choreography made possible and greedy shortest-walk dispatch does not fit the same amount of work into the same number of turns."
+ ],
+ "defects_fixed_while_building": [
+  "The day's plan budget was checked when a worker claimed a task but consumed when it arrived, so up to eleven workers could each reserve a single planned watering; the counter ran to minus seventeen and, being negative and therefore truthy, stopped blocking anything. Budgets are now reserved at claim, refunded when the target disappears, and every check is strictly greater than zero. A regression test holds the one-watering-one-worker property.",
+  "Wheat carried to feed an animal counted as stock to store, so a worker standing on an unfed cow walked to the shed to drop the very feed it was carrying. Reserved feed is now excluded from the load, and a worker standing on something it can do does it before considering a walk."
+ ],
+ "self_test": "11 of 11 checks pass, including the two regression tests for the defects above",
+ "state_of_the_card": "Open, not decided. P2 and P3 have not been run and no cash claim is made. Nothing from this branch is merged while P1 fails.",
+ "next_named_fixes": [
+  "Build and stock the animal branch: BUILD_PASTURE and BUILD_COOP from the day's budget, PLACE the animal the market already bought onto the structure, only then the feed and care needs the layer already knows how to serve.",
+  "Put DIG under a per-day budget and fire it only for a weed on the tile this worker intends to stand on, not on any tile in front of it.",
+  "Then re-measure the work share before touching anything about hiring or markets, because the layer currently inherits an eleven-worker crew it cannot fill with work."
+ ]
+}
