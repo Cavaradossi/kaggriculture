@@ -1,0 +1,65 @@
+{
+ "card_id": "CARD-CONDITIONAL-FERTILISER-TRIGGER-20260919",
+ "class": "PRODUCTION_CANDIDATE",
+ "decided_at_utc": "2026-09-19T07:26:00+00:00",
+ "stage": "Stage A only. The card's own stop condition fired, so no candidate code was written.",
+ "verdict": "DECIDED_BELOW_BREAK_EVEN_FREE_COVER",
+ "question_answered": "How many wheat tiles per game could be covered with fertiliser without paying any of the three costs that sank the unconditional flip?",
+ "preregistered_prediction": "W >= 41 free covered wheat tiles per game on both disjoint bands",
+ "measured": {
+  "break_even_tiles_per_game": 41,
+  "band_a_clusters": 16,
+  "band_a_mean_free_cover_tiles": 8.25,
+  "band_b_clusters": 16,
+  "band_b_mean_free_cover_tiles": 7.81,
+  "per_game_minimum_across_32_clusters": 2,
+  "per_game_maximum_across_32_clusters": 9,
+  "cash_ceiling_at_92_4_per_tile": 762.3,
+  "paired_deficit_it_would_have_had_to_cover": 3766.0
+ },
+ "why_the_number_is_a_hard_ceiling_not_a_search_artefact": "A free cover needs a worker whose turn adds nothing, and the only turns like that are same-day repeats on an already-watered tile: the engine turns a plant that ends two day ticks unwatered into WEED, so the 638 out-of-window 'void' waterings a game are survival labour, not slack. The whole re-spendable pool measures 9.59 turns a game across both bands, so 41 covers is arithmetically out of reach before any question of walk ordering, fertiliser supply or shed contention.",
+ "attrition_by_condition": {
+  "band_a": {
+   "no_free_labour_in_step": 103288,
+   "no_idle_worker_in_step": 88612,
+   "no_fertiliser_held": 26
+  },
+  "band_b": {
+   "no_free_labour_in_step": 104281,
+   "no_idle_worker_in_step": 88175,
+   "no_fertiliser_held": 24
+  }
+ },
+ "binding_condition": {
+  "condition": "no_free_labour_in_step / no_idle_worker_in_step",
+  "reading": "Labour binds, and by a factor of five. The supply reading that the first two runs printed -- 'no fertiliser in hand' being the binding cost -- was an artefact of the same off-by-one: it compared a pool 20 times too large against real holdings."
+ },
+ "independent_cross_check": {
+  "instrument": "tools/fertiliser_yield_budget.py, card CARD-FERTILISER-YIELD-BUDGET-20260919",
+  "our_seed_7108": {
+   "waterings_issued": 1110,
+   "plus_one_unfertilised": 467,
+   "same_day_repeats": 11
+  },
+  "fertiliser_card_mean_over_the_same_opponent": {
+   "water_issued": 1107.25,
+   "plus_one_unfertilised": 467.562,
+   "duplicate_waterings_per_game": 8.3
+  },
+  "reading": "Two instruments written differently now agree on the same episode: 1111 waterings against a 1107.25 mean and 467 plus-one waterings against 467.562. The earlier disagreement (162 free covers against 8.3 duplicates) was this file's fault, and its disappearance is what makes the negative result trustworthy."
+ },
+ "correction_trail": [
+  "stage_a.json: first run, VOID_OUTCOMES as the labour pool, off-by-one present, 162.0 tiles",
+  "stage_a_corrected.json: duplicates-only pool plus a consumable per-step budget, off-by-one still present, 162.0 tiles -- tightening a definition cannot fix a mis-attributed action",
+  "stage_a_pairing_fixed.json: acting step read from steps[index] as the audited helpers do, 14/14 self-tests including a new check that fails alone when the pairing is reverted"
+ ],
+ "next_action": "Stop. The card authorises no candidate, no Stage B implementation and no upload. Reopening the wheat-cover lever requires paying for labour rather than finding it free, which is the trade src/agent/constants.py already records as rejected by replay_catalog/references/fertilizer-oneshot-ablation.json; a retry would need a new card built around a shed-aware and labour-aware trigger, not this one.",
+ "artefacts": {
+  "authoritative_run": "stage_a_pairing_fixed.json",
+  "preserved_as_filed": [
+   "stage_a.json",
+   "stage_a_corrected.json",
+   "decision_superseded_stage_a_cleared.json"
+  ]
+ }
+}
