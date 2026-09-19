@@ -1,0 +1,421 @@
+{
+ "schema_version": 1,
+ "kind": "cash_conversion_attribution_decision",
+ "card": "CARD-CASH-CONVERSION-ATTRIBUTION-20260919",
+ "card_class": "PRODUCTION_CANDIDATE",
+ "branch": "exp/win/cash-conversion-attribution",
+ "prereg_commit": "0ea4663",
+ "decided_at_utc": "2026-09-19T01:17:25Z",
+ "decision": "DECIDED_STOP_AT_STAGE_D_THE_GAP_IS_THROUGHPUT_SCALE_AND_NOT_INSIDE_ANY_FROZEN_CANDIDATE_FAMILY",
+ "submission_capable": true,
+ "upload": false,
+ "candidate_built": false,
+ "measurement": {
+  "clusters": 24,
+  "episodes": 72,
+  "identity_closed_on_every_episode": true,
+  "episodes_that_do_not_close": 0,
+  "non_done": 0,
+  "wall_seconds": 636.6,
+  "seeds": [
+   6880,
+   6881,
+   6882,
+   6883,
+   6884,
+   6885,
+   6886,
+   6887,
+   6888,
+   6889,
+   6890,
+   6891,
+   6892,
+   6893,
+   6894,
+   6895,
+   6896,
+   6897,
+   6898,
+   6899,
+   6900,
+   6901,
+   6902,
+   6903
+  ],
+  "panel": "field score, each chassis separately against the tschinkel router, seat zero"
+ },
+ "mean_cash_per_game": {
+  "production": 102504.2,
+  "pipe7": 106269.9,
+  "v46": 106205.8
+ },
+ "gap_on_this_block_pct_of_production_cash": {
+  "pipe7": 3.674,
+  "v46": 3.611
+ },
+ "relation_to_the_panel_calibration": "the same quantity measured on 48 clusters of the 6736 block came to 5.57 percent with a standard error of 1.30. This fresh 24-cluster block gives 3.67 and 3.61, inside that interval, so the two blocks agree and the intrinsic deficit is somewhere near four to five and a half percent",
+ "exhaustive_decomposition_of_the_gap": {
+  "market_revenue": 18028.2,
+  "purchases": -12098.0,
+  "hire_spend": -1497.8,
+  "land_spend": -666.7,
+  "total": 3765.8,
+  "cash_difference": 3765.8,
+  "unaccounted": 0.0
+ },
+ "shares_of_the_net_gap": {
+  "market_revenue": 4.787,
+  "purchases": -3.213,
+  "hire_spend": -0.398,
+  "land_spend": -0.177
+ },
+ "gate_read_honestly": "Market revenue is +18,028 and purchases -12,098 against a net gap of +3,766, so the categories are 4.8 and -3.2 times the net and nearly cancel. The preregistered gate asked for one category holding at least half the gap: read literally, revenue passes at 479 percent; read as intended, no single flow owns the gap. A gate that can be satisfied either way is not a gate, so the card stops here and publishes the table instead of choosing the convenient reading.",
+ "what_the_flows_actually_are": {
+  "revenue_split_into_quantity_and_price": {
+   "quantity_term": 15362.0,
+   "price_term": 2666.2
+  },
+  "purchases_split_into_quantity_and_price": {
+   "quantity_term": 7244.5,
+   "price_term": 4853.5
+  },
+  "wheat": {
+   "revenue_cash_gap": 15512,
+   "units_sold_gap": 358,
+   "purchase_cash_gap": 11125,
+   "units_bought_gap": 242,
+   "mean_purchase_price_production": 21.9,
+   "mean_purchase_price_pipe7": 32.4,
+   "mean_sale_price_production": 40.0,
+   "mean_sale_price_pipe7": 41.8,
+   "reading": "the parent carries a far larger wheat book in both directions and pays more per unit for it, so this is a volume decision, not a cheaper farm"
+  },
+  "fertilizer": {
+   "purchase_cash_gap": 869,
+   "units_bought_gap": 44.8,
+   "mean_purchase_price_production": 40.1,
+   "mean_purchase_price_pipe7": 29.8,
+   "reading": "the parent buys twice our fertiliser units and pays 26 percent less per unit, worth about 0.5 percent of cash, below this card's fundable floor"
+  },
+  "products_we_never_sell": {
+   "TOMATO": 2649,
+   "CARROT": 634,
+   "EGG": 914
+  },
+  "product_where_we_are_ahead": {
+   "STRAWBERRY": -2599
+  }
+ },
+ "concentration": {
+  "clusters_where_pipe7_is_ahead_on_cash": 21,
+  "clusters_where_pipe7_sells_more": 22,
+  "clusters_where_pipe7_spends_less_on_purchases": 12,
+  "four_largest_revenue_churn_clusters": [
+   {
+    "seed": 6891,
+    "cash_gap": 7574.0,
+    "revenue_gap": 155139,
+    "purchase_gap": 146743,
+    "hire_gap": 822,
+    "land_gap": 0,
+    "units_sold_gap": 3295,
+    "units_bought_gap": 3255
+   },
+   {
+    "seed": 6882,
+    "cash_gap": 7997.0,
+    "revenue_gap": 67287,
+    "purchase_gap": 58612,
+    "hire_gap": 678,
+    "land_gap": 0,
+    "units_sold_gap": 1401,
+    "units_bought_gap": 1369
+   },
+   {
+    "seed": 6881,
+    "cash_gap": 4158.0,
+    "revenue_gap": 53245,
+    "purchase_gap": 40639,
+    "hire_gap": 4448,
+    "land_gap": 4000,
+    "units_sold_gap": 1004,
+    "units_bought_gap": 923
+   },
+   {
+    "seed": 6897,
+    "cash_gap": 3934.0,
+    "revenue_gap": 43384,
+    "purchase_gap": 38772,
+    "hire_gap": 678,
+    "land_gap": 0,
+    "units_sold_gap": 945,
+    "units_bought_gap": 907
+   }
+  ],
+  "our_largest_win": {
+   "seed": 6887,
+   "cash_gap": -25566.0,
+   "revenue_gap": -25058,
+   "purchase_gap": -170,
+   "hire_gap": 678,
+   "land_gap": 0,
+   "units_sold_gap": 34,
+   "units_bought_gap": 10
+  },
+  "reading": "four of 24 clusters carry revenue and purchase churn between 43,000 and 155,000 against each other. Those are the worlds where the parent builds a very large wheat book, and three of the four are also the worlds where it buys the fourth land quadrant for 4,000. Our tape never takes that position. Seed 6887 is the same variance the other way, with us ahead by 25,566."
+ },
+ "why_no_candidate_was_built": "the frozen candidate families in this card are the step at which named products are sold, the step at which a named input is bought at fixed total units, hire timing at a fixed crew ceiling, and the step of a land purchase at a fixed count. All four are schedule changes at fixed volume. The measurement says the opposite: 85 percent of the revenue difference is quantity and the offsetting purchase difference is also mostly quantity. A volume commitment is outside this card's unique change, so implementing it here would break the preregistration.",
+ "closed_by_this_card": [
+  "the gap is not cheaper operation: the parent spends more on hires and on land than we do",
+  "the gap is not realised price on the units both chassis sell: the price term is 2,666 of 18,028, and we sell the same strawberry units at a better price",
+  "the gap is not a product we forgot: the items we never sell are worth 4,197 gross and are small-volume positions inside the same wheat-centred book"
+ ],
+ "next_question": "the remaining advantage is one decision repeated across a few worlds: how large a wheat position to carry. That is a volume commitment and needs its own card. It should open by ablating the parent's own book, because before writing a rule that trades that position better there is no evidence the parent's size is not already near a local optimum, and an ablation is the only cheap way to learn which.",
+ "per_cluster": [
+  {
+   "seed": 6880,
+   "cash_gap": 5074.0,
+   "revenue_gap": 5877,
+   "purchase_gap": -163,
+   "hire_gap": 966,
+   "land_gap": 0,
+   "units_sold_gap": 46,
+   "units_bought_gap": 22
+  },
+  {
+   "seed": 6881,
+   "cash_gap": 4158.0,
+   "revenue_gap": 53245,
+   "purchase_gap": 40639,
+   "hire_gap": 4448,
+   "land_gap": 4000,
+   "units_sold_gap": 1004,
+   "units_bought_gap": 923
+  },
+  {
+   "seed": 6882,
+   "cash_gap": 7997.0,
+   "revenue_gap": 67287,
+   "purchase_gap": 58612,
+   "hire_gap": 678,
+   "land_gap": 0,
+   "units_sold_gap": 1401,
+   "units_bought_gap": 1369
+  },
+  {
+   "seed": 6883,
+   "cash_gap": 5111.0,
+   "revenue_gap": 5069,
+   "purchase_gap": -720,
+   "hire_gap": 678,
+   "land_gap": 0,
+   "units_sold_gap": 63,
+   "units_bought_gap": 9
+  },
+  {
+   "seed": 6884,
+   "cash_gap": 1479.0,
+   "revenue_gap": 2530,
+   "purchase_gap": 98,
+   "hire_gap": 953,
+   "land_gap": 0,
+   "units_sold_gap": 76,
+   "units_bought_gap": 31
+  },
+  {
+   "seed": 6885,
+   "cash_gap": 3069.0,
+   "revenue_gap": 3576,
+   "purchase_gap": -171,
+   "hire_gap": 678,
+   "land_gap": 0,
+   "units_sold_gap": 36,
+   "units_bought_gap": 10
+  },
+  {
+   "seed": 6886,
+   "cash_gap": 2215.0,
+   "revenue_gap": 2484,
+   "purchase_gap": -409,
+   "hire_gap": 678,
+   "land_gap": 0,
+   "units_sold_gap": 30,
+   "units_bought_gap": 12
+  },
+  {
+   "seed": 6887,
+   "cash_gap": -25566.0,
+   "revenue_gap": -25058,
+   "purchase_gap": -170,
+   "hire_gap": 678,
+   "land_gap": 0,
+   "units_sold_gap": 34,
+   "units_bought_gap": 10
+  },
+  {
+   "seed": 6888,
+   "cash_gap": 3732.0,
+   "revenue_gap": 4185,
+   "purchase_gap": -225,
+   "hire_gap": 678,
+   "land_gap": 0,
+   "units_sold_gap": 33,
+   "units_bought_gap": 9
+  },
+  {
+   "seed": 6889,
+   "cash_gap": 17228.0,
+   "revenue_gap": 34727,
+   "purchase_gap": 6679,
+   "hire_gap": 6820,
+   "land_gap": 4000,
+   "units_sold_gap": 188,
+   "units_bought_gap": 94
+  },
+  {
+   "seed": 6890,
+   "cash_gap": 4314.0,
+   "revenue_gap": 4697,
+   "purchase_gap": -295,
+   "hire_gap": 678,
+   "land_gap": 0,
+   "units_sold_gap": 42,
+   "units_bought_gap": 12
+  },
+  {
+   "seed": 6891,
+   "cash_gap": 7574.0,
+   "revenue_gap": 155139,
+   "purchase_gap": 146743,
+   "hire_gap": 822,
+   "land_gap": 0,
+   "units_sold_gap": 3295,
+   "units_bought_gap": 3255
+  },
+  {
+   "seed": 6892,
+   "cash_gap": -834.0,
+   "revenue_gap": 693,
+   "purchase_gap": 184,
+   "hire_gap": 1343,
+   "land_gap": 0,
+   "units_sold_gap": 58,
+   "units_bought_gap": 47
+  },
+  {
+   "seed": 6893,
+   "cash_gap": 1921.0,
+   "revenue_gap": 2981,
+   "purchase_gap": 107,
+   "hire_gap": 953,
+   "land_gap": 0,
+   "units_sold_gap": 76,
+   "units_bought_gap": 31
+  },
+  {
+   "seed": 6894,
+   "cash_gap": 3992.0,
+   "revenue_gap": 12577,
+   "purchase_gap": 370,
+   "hire_gap": 4215,
+   "land_gap": 4000,
+   "units_sold_gap": 125,
+   "units_bought_gap": 31
+  },
+  {
+   "seed": 6895,
+   "cash_gap": -1206.0,
+   "revenue_gap": -1019,
+   "purchase_gap": -347,
+   "hire_gap": 534,
+   "land_gap": 0,
+   "units_sold_gap": 59,
+   "units_bought_gap": 6
+  },
+  {
+   "seed": 6896,
+   "cash_gap": 2836.0,
+   "revenue_gap": 3355,
+   "purchase_gap": -159,
+   "hire_gap": 678,
+   "land_gap": 0,
+   "units_sold_gap": 45,
+   "units_bought_gap": 10
+  },
+  {
+   "seed": 6897,
+   "cash_gap": 3934.0,
+   "revenue_gap": 43384,
+   "purchase_gap": 38772,
+   "hire_gap": 678,
+   "land_gap": 0,
+   "units_sold_gap": 945,
+   "units_bought_gap": 907
+  },
+  {
+   "seed": 6898,
+   "cash_gap": 2520.0,
+   "revenue_gap": 2772,
+   "purchase_gap": -282,
+   "hire_gap": 534,
+   "land_gap": 0,
+   "units_sold_gap": 55,
+   "units_bought_gap": 3
+  },
+  {
+   "seed": 6899,
+   "cash_gap": 5573.0,
+   "revenue_gap": 7712,
+   "purchase_gap": 597,
+   "hire_gap": 1542,
+   "land_gap": 0,
+   "units_sold_gap": 99,
+   "units_bought_gap": 37
+  },
+  {
+   "seed": 6900,
+   "cash_gap": 7801.0,
+   "revenue_gap": 9905,
+   "purchase_gap": 816,
+   "hire_gap": 1288,
+   "land_gap": 0,
+   "units_sold_gap": 103,
+   "units_bought_gap": 35
+  },
+  {
+   "seed": 6901,
+   "cash_gap": 2547.0,
+   "revenue_gap": 2716,
+   "purchase_gap": -365,
+   "hire_gap": 534,
+   "land_gap": 0,
+   "units_sold_gap": 50,
+   "units_bought_gap": 5
+  },
+  {
+   "seed": 6902,
+   "cash_gap": 122.0,
+   "revenue_gap": 484,
+   "purchase_gap": -316,
+   "hire_gap": 678,
+   "land_gap": 0,
+   "units_sold_gap": 33,
+   "units_bought_gap": 13
+  },
+  {
+   "seed": 6903,
+   "cash_gap": 24787.0,
+   "revenue_gap": 33359,
+   "purchase_gap": 357,
+   "hire_gap": 4215,
+   "land_gap": 4000,
+   "units_sold_gap": 108,
+   "units_bought_gap": 31
+  }
+ ],
+ "evidence_paths": [
+  "src/agent/experiments/results/cash_conversion_attribution_20260919/attribution.json",
+  "src/agent/experiments/results/cash_conversion_attribution_20260919/decision.json"
+ ]
+}
