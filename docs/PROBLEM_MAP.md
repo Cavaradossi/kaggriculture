@@ -58,6 +58,7 @@ EVAL-01 ────────────────────────
 - **判定**：微型任务图与 exact oracle 一致；每一步经真实引擎执行；无资源穿越、无不可达目标。
 - **指标**：任务价值、deadline miss、work/move share、optimality gap、p99；闭环再看 paired margin。
 - **预算**：线上必须有确定性截止与 production fallback。
+- **常驻前置量尺**：任何改劳力分配的建造卡，注册时必须附 `tools/tape_walking_census.py` 对目标层所要回收的那类回合的计数（干活/有用走路/白走/空等），用来给通道定价；它**不得替代效应量门禁**，停止条件仍须是情境内的配对效应量。
 
 ### TAPE-01 离线磁带录制、衔接与回放
 
