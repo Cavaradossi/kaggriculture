@@ -310,7 +310,8 @@ Artifact ID / submission IDs / source commit
   它在台账里的作用是**当前占住 latest-two 的安全锚**与异构考官。上方不可变台账行不因本复盘改写。
 - **线上读数**（publicScore 是随局数漂移的外部观察，不是机制证明；快照见
   `replay_catalog/references/leaderboard-view-2026-09-19T0557Z-ours-and-top.json`）：
-  上传后首次读数 1187.1（时刻见 `docs/RESEARCH.md` 2026-09-19 段）→ **04:03Z 2555.9** → **05:57Z 2608.5**，榜位 rank 522 / 9491 队。
+  上传后首次读数 1187.1（时刻见 `docs/RESEARCH.md` 2026-09-19 段）→ **04:03Z 2555.9** → **05:57Z 2608.5** → **07:21Z 2597.3**（`kaggle competitions submissions` JSON，`captured_at` 2026-09-19T07:21Z UTC；较上一次读数回落 11.2），榜位 rank 522 / 9491 队。2 小时观察窗早已满（上传于 01:07Z），但回落本身不构成轮换理由：latest-two 仍是 `{56344682, 56289850}`，`current_incumbent_artifact_id` 仍为 `null` ⇒ restore 通道冻结，且本卡无候选过门。
+- **包内容复核（2026-09-19，`CARD-TAPE-COMPILER-LAYER-20260919` 顺带做）**：`dist/sub-v49-isolated.tar.gz` 内只有一个 `main.py`，sha256 `7d5777978465…` 与登记 `source_sha256` 一致；共 4,137 行、352 个函数、无 `actions.json`，import 含 `base64`/`zlib`（内嵌编码载荷）。**它不是仓库根 `main.py` 打出来的包**（后者是 `yhay81/shop-router-0909` 的 224/257 逐字节派生 + 我们 22 行），因此这条血统不能从 clone 重建，本行 `license_review=UNVERIFIED` 的 caveat 不因分数提高而消失。
   同期 latest-two = `{56344682 V49, 56289850 V46 2360.0}`；登记表 `current_incumbent_artifact_id`
   仍为 `null` ⇒ restore 通道保持冻结。
 - **与榜首的距离**：05:57Z 榜一 `Majkel1337` 3269.0、`DSM` 3146.4、`SpaTaro` 3122.0，我们落后约 660 分。
