@@ -302,6 +302,25 @@ Artifact ID / submission IDs / source commit
 - **事故**：入口绑定错误导致 720 回合空动作，三局余额均保持初始 3000。
 - **结论**：作废；该分数不评价策略。事故促成真实入口 smoke 和 package audit。
 
+### ART-AHMED-V49-ISOLATED
+
+- **Submissions/source**：`56344682`（`sub-v49-isolated.tar.gz`，上传
+  **2026-09-19T01:07:14.877000+00:00**，由操作员本人提交）。
+- **身份边界**：这是隔离 Ahmed V49 整包，按当前目标口径**不算自研成果**、不得作为自研上传候选；
+  它在台账里的作用是**当前占住 latest-two 的安全锚**与异构考官。上方不可变台账行不因本复盘改写。
+- **线上读数**（publicScore 是随局数漂移的外部观察，不是机制证明；快照见
+  `replay_catalog/references/leaderboard-view-2026-09-19T0557Z-ours-and-top.json`）：
+  上传后首次读数 1187.1（时刻见 `docs/RESEARCH.md` 2026-09-19 段）→ **04:03Z 2555.9** → **05:57Z 2608.5**，榜位 rank 522 / 9491 队。
+  同期 latest-two = `{56344682 V49, 56289850 V46 2360.0}`；登记表 `current_incumbent_artifact_id`
+  仍为 `null` ⇒ restore 通道保持冻结。
+- **与榜首的距离**：05:57Z 榜一 `Majkel1337` 3269.0、`DSM` 3146.4、`SpaTaro` 3122.0，我们落后约 660 分。
+  按 `CARD-RATING-SCHEDULE-FIT-20260919` 拟合的 161.4 分/natlogit 标度约合 4.1 natlogit，
+  且该档队伍与我们采样的结果图之间零重叠，所以这个分数差不可兑换成"赢多少局"的承诺。
+- **收敛状态**：增量从 +1368.8／约 2.4h 衰减到 +52.6／约 1.9h。按衰减外推它会在 26xx 附近进入平台，
+  但这是外推不是测量；下一次观察必须实测再判，不据早期冲高轮转槽位，也不据单次读数判优。
+- **仍未满足的观察条件**：公开对局数是否足够未实测（04:20Z 抓到的目录为 54 局，含 1 局自我对弈）；
+  恢复观察时先现查局数与是否出现非自我对弈败局，不得四舍五入当作满足。
+
 ### 其余历史 artifacts
 
 `ART-TERMINAL-SWEEP`、`ART-HYBRID-CROP`、`ART-INCUMBENT-LOCK`、`ART-HERD13`、`ART-LIVE-RECOVERY` 仅保留台账和 `EXPERIMENT_HISTORY.md` 中已有证据，不在缺少统一复盘口径时重写结论。`ART-DIAGNOSTIC` 标为 `LEGACY_NO_REVIEW`。
