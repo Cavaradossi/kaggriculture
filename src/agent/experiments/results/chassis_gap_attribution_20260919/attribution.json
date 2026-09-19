@@ -1,0 +1,7299 @@
+{
+ "schema_version": 1,
+ "kind": "chassis_gap_attribution",
+ "card": "CARD-CHASSIS-GAP-ATTRIBUTION-20260919",
+ "captured_at": "2026-09-18T18:49:36.792455+00:00",
+ "source": "tools/chassis_commitment_probe.py --chassis production=D:/project/Kaggriculture.chassis-gap-attribution/main.py=8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138 --chassis v46=D:/project/kaggriculture/.research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py=735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6 --chassis pipe7=D:/project/Kaggriculture.chassis-gap-attribution/.research/frozen_parents/pipe7_repaired_main.py=5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0 --opponent tschinkel=D:/project/Kaggriculture.chassis-gap-attribution/tests/fixtures/submissions/tschinkel/main.py=e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e --plan-table-host main.py --pair production vs v46 --pair pipe7 vs v46 --pair production vs pipe7 --seeds 6640-6643 --workers 4 --out src/agent/experiments/results/chassis_gap_attribution_20260919",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "chassis": {
+  "production": "D:\\project\\Kaggriculture.chassis-gap-attribution\\main.py",
+  "v46": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s\\capture-b1kpxtll\\main.py",
+  "pipe7": "D:\\project\\Kaggriculture.chassis-gap-attribution\\.research\\frozen_parents\\pipe7_repaired_main.py",
+  "tschinkel": "D:\\project\\Kaggriculture.chassis-gap-attribution\\tests\\fixtures\\submissions\\tschinkel\\main.py"
+ },
+ "named_world_pair_count": 15,
+ "seeds": [
+  6640,
+  6643
+ ],
+ "episodes_expected": 64,
+ "episodes_done": 64,
+ "failed": [],
+ "non_done_status_rows": [],
+ "wall_seconds": 145.19132199999876,
+ "groups": {
+  "production vs v46": {
+   "ours": "production",
+   "theirs": "v46",
+   "episodes": 16,
+   "mean_cash": {
+    "production": 89935.5,
+    "v46": 96723.5
+   },
+   "cash_ratio_theirs_over_ours": 0.0755,
+   "gap_by_world_class": {
+    "episodes_pairable": 8,
+    "overall_gap_mean": 6788.0,
+    "by_world_class": {
+     "named": {
+      "episodes": 2,
+      "mean_gap": 7797.0,
+      "weight_of_episodes": 0.25,
+      "cash_contribution_to_overall_gap": 1949.2,
+      "share_of_overall_gap": 0.287
+     },
+     "fallback": {
+      "episodes": 6,
+      "mean_gap": 6451.7,
+      "weight_of_episodes": 0.75,
+      "cash_contribution_to_overall_gap": 4838.8,
+      "share_of_overall_gap": 0.713
+     }
+    }
+   },
+   "commitment_days": {
+    "production": {
+     "3": {
+      "quadrants": 1.0,
+      "hands": 5.0,
+      "crop_tiles": 19.0,
+      "animal_tiles": 5.0,
+      "money": 267.25,
+      "episodes": 8
+     },
+     "6": {
+      "quadrants": 2.0,
+      "hands": 7.0,
+      "crop_tiles": 30.0,
+      "animal_tiles": 8.0,
+      "money": 786.5,
+      "episodes": 8
+     },
+     "9": {
+      "quadrants": 2.0,
+      "hands": 8.25,
+      "crop_tiles": 37.0,
+      "animal_tiles": 13.0,
+      "money": 2184.75,
+      "episodes": 8
+     },
+     "12": {
+      "quadrants": 3.0,
+      "hands": 9.0,
+      "crop_tiles": 57.0,
+      "animal_tiles": 17.0,
+      "money": 16115.75,
+      "episodes": 8
+     },
+     "15": {
+      "quadrants": 3.0,
+      "hands": 10.25,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 27932.5,
+      "episodes": 8
+     },
+     "18": {
+      "quadrants": 3.0,
+      "hands": 11.25,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 43171.25,
+      "episodes": 8
+     },
+     "21": {
+      "quadrants": 3.0,
+      "hands": 11.0,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 56060.0,
+      "episodes": 8
+     },
+     "24": {
+      "quadrants": 3.0,
+      "hands": 10.25,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 65234.75,
+      "episodes": 8
+     },
+     "27": {
+      "quadrants": 3.0,
+      "hands": 10.0,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 75225.75,
+      "episodes": 8
+     },
+     "29": {
+      "quadrants": 3.0,
+      "hands": 11.0,
+      "crop_tiles": 21.0,
+      "animal_tiles": 17.0,
+      "money": 88817.0,
+      "episodes": 8
+     }
+    },
+    "v46": {
+     "3": {
+      "quadrants": 1.0,
+      "hands": 5.0,
+      "crop_tiles": 19.0,
+      "animal_tiles": 5.0,
+      "money": 286.5,
+      "episodes": 8
+     },
+     "6": {
+      "quadrants": 2.0,
+      "hands": 7.0,
+      "crop_tiles": 30.0,
+      "animal_tiles": 8.0,
+      "money": 1191.75,
+      "episodes": 8
+     },
+     "9": {
+      "quadrants": 2.0,
+      "hands": 8.25,
+      "crop_tiles": 37.0,
+      "animal_tiles": 13.0,
+      "money": 2390.0,
+      "episodes": 8
+     },
+     "12": {
+      "quadrants": 3.0,
+      "hands": 9.0,
+      "crop_tiles": 57.0,
+      "animal_tiles": 17.0,
+      "money": 17451.0,
+      "episodes": 8
+     },
+     "15": {
+      "quadrants": 3.0,
+      "hands": 10.25,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 28698.5,
+      "episodes": 8
+     },
+     "18": {
+      "quadrants": 3.25,
+      "hands": 11.75,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 43478.25,
+      "episodes": 8
+     },
+     "21": {
+      "quadrants": 3.25,
+      "hands": 11.5,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 56020.75,
+      "episodes": 8
+     },
+     "24": {
+      "quadrants": 3.25,
+      "hands": 11.5,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 66162.5,
+      "episodes": 8
+     },
+     "27": {
+      "quadrants": 3.25,
+      "hands": 11.75,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 77744.75,
+      "episodes": 8
+     },
+     "29": {
+      "quadrants": 3.25,
+      "hands": 11.5,
+      "crop_tiles": 23.5,
+      "animal_tiles": 17.0,
+      "money": 95403.0,
+      "episodes": 8
+     }
+    }
+   },
+   "commitment_delta": {
+    "cash_gap_ratio": 0.0754763135802881,
+    "resources": {
+     "quadrants": {
+      "trace": [
+       {
+        "day": 3,
+        "ours": 1.0,
+        "theirs": 1.0,
+        "relative": 0.0
+       },
+       {
+        "day": 6,
+        "ours": 2.0,
+        "theirs": 2.0,
+        "relative": 0.0
+       },
+       {
+        "day": 9,
+        "ours": 2.0,
+        "theirs": 2.0,
+        "relative": 0.0
+       },
+       {
+        "day": 12,
+        "ours": 3.0,
+        "theirs": 3.0,
+        "relative": 0.0
+       },
+       {
+        "day": 15,
+        "ours": 3.0,
+        "theirs": 3.0,
+        "relative": 0.0
+       },
+       {
+        "day": 18,
+        "ours": 3.0,
+        "theirs": 3.25,
+        "relative": -0.077
+       },
+       {
+        "day": 21,
+        "ours": 3.0,
+        "theirs": 3.25,
+        "relative": -0.077
+       },
+       {
+        "day": 24,
+        "ours": 3.0,
+        "theirs": 3.25,
+        "relative": -0.077
+       },
+       {
+        "day": 27,
+        "ours": 3.0,
+        "theirs": 3.25,
+        "relative": -0.077
+       },
+       {
+        "day": 29,
+        "ours": 3.0,
+        "theirs": 3.25,
+        "relative": -0.077
+       }
+      ],
+      "first_day_at_or_below_half_the_cash_gap": 18
+     },
+     "hands": {
+      "trace": [
+       {
+        "day": 3,
+        "ours": 5.0,
+        "theirs": 5.0,
+        "relative": 0.0
+       },
+       {
+        "day": 6,
+        "ours": 7.0,
+        "theirs": 7.0,
+        "relative": 0.0
+       },
+       {
+        "day": 9,
+        "ours": 8.25,
+        "theirs": 8.25,
+        "relative": 0.0
+       },
+       {
+        "day": 12,
+        "ours": 9.0,
+        "theirs": 9.0,
+        "relative": 0.0
+       },
+       {
+        "day": 15,
+        "ours": 10.25,
+        "theirs": 10.25,
+        "relative": 0.0
+       },
+       {
+        "day": 18,
+        "ours": 11.25,
+        "theirs": 11.75,
+        "relative": -0.043
+       },
+       {
+        "day": 21,
+        "ours": 11.0,
+        "theirs": 11.5,
+        "relative": -0.043
+       },
+       {
+        "day": 24,
+        "ours": 10.25,
+        "theirs": 11.5,
+        "relative": -0.109
+       },
+       {
+        "day": 27,
+        "ours": 10.0,
+        "theirs": 11.75,
+        "relative": -0.149
+       },
+       {
+        "day": 29,
+        "ours": 11.0,
+        "theirs": 11.5,
+        "relative": -0.043
+       }
+      ],
+      "first_day_at_or_below_half_the_cash_gap": 18
+     },
+     "crop_tiles": {
+      "trace": [
+       {
+        "day": 3,
+        "ours": 19.0,
+        "theirs": 19.0,
+        "relative": 0.0
+       },
+       {
+        "day": 6,
+        "ours": 30.0,
+        "theirs": 30.0,
+        "relative": 0.0
+       },
+       {
+        "day": 9,
+        "ours": 37.0,
+        "theirs": 37.0,
+        "relative": 0.0
+       },
+       {
+        "day": 12,
+        "ours": 57.0,
+        "theirs": 57.0,
+        "relative": 0.0
+       },
+       {
+        "day": 15,
+        "ours": 58.0,
+        "theirs": 58.0,
+        "relative": 0.0
+       },
+       {
+        "day": 18,
+        "ours": 58.0,
+        "theirs": 60.5,
+        "relative": -0.041
+       },
+       {
+        "day": 21,
+        "ours": 58.0,
+        "theirs": 60.5,
+        "relative": -0.041
+       },
+       {
+        "day": 24,
+        "ours": 58.0,
+        "theirs": 60.5,
+        "relative": -0.041
+       },
+       {
+        "day": 27,
+        "ours": 58.0,
+        "theirs": 60.5,
+        "relative": -0.041
+       },
+       {
+        "day": 29,
+        "ours": 21.0,
+        "theirs": 23.5,
+        "relative": -0.106
+       }
+      ],
+      "first_day_at_or_below_half_the_cash_gap": 18
+     },
+     "animal_tiles": {
+      "trace": [
+       {
+        "day": 3,
+        "ours": 5.0,
+        "theirs": 5.0,
+        "relative": 0.0
+       },
+       {
+        "day": 6,
+        "ours": 8.0,
+        "theirs": 8.0,
+        "relative": 0.0
+       },
+       {
+        "day": 9,
+        "ours": 13.0,
+        "theirs": 13.0,
+        "relative": 0.0
+       },
+       {
+        "day": 12,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 15,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 18,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 21,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 24,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 27,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 29,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       }
+      ],
+      "first_day_at_or_below_half_the_cash_gap": null
+     }
+    }
+   }
+  },
+  "pipe7 vs v46": {
+   "ours": "pipe7",
+   "theirs": "v46",
+   "episodes": 16,
+   "mean_cash": {
+    "pipe7": 95810.0,
+    "v46": 96483.0
+   },
+   "cash_ratio_theirs_over_ours": 0.007,
+   "gap_by_world_class": {
+    "episodes_pairable": 8,
+    "overall_gap_mean": 673.0,
+    "by_world_class": {
+     "named": {
+      "episodes": 2,
+      "mean_gap": 289.0,
+      "weight_of_episodes": 0.25,
+      "cash_contribution_to_overall_gap": 72.2,
+      "share_of_overall_gap": 0.107
+     },
+     "fallback": {
+      "episodes": 6,
+      "mean_gap": 801.0,
+      "weight_of_episodes": 0.75,
+      "cash_contribution_to_overall_gap": 600.8,
+      "share_of_overall_gap": 0.893
+     }
+    }
+   },
+   "commitment_days": {
+    "pipe7": {
+     "3": {
+      "quadrants": 1.0,
+      "hands": 5.0,
+      "crop_tiles": 19.0,
+      "animal_tiles": 5.0,
+      "money": 260.25,
+      "episodes": 8
+     },
+     "6": {
+      "quadrants": 2.0,
+      "hands": 7.0,
+      "crop_tiles": 30.0,
+      "animal_tiles": 8.0,
+      "money": 1160.0,
+      "episodes": 8
+     },
+     "9": {
+      "quadrants": 2.0,
+      "hands": 8.25,
+      "crop_tiles": 37.0,
+      "animal_tiles": 13.0,
+      "money": 2321.75,
+      "episodes": 8
+     },
+     "12": {
+      "quadrants": 3.0,
+      "hands": 9.0,
+      "crop_tiles": 57.0,
+      "animal_tiles": 17.0,
+      "money": 17248.25,
+      "episodes": 8
+     },
+     "15": {
+      "quadrants": 3.0,
+      "hands": 10.25,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 28269.75,
+      "episodes": 8
+     },
+     "18": {
+      "quadrants": 3.25,
+      "hands": 11.75,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 42336.75,
+      "episodes": 8
+     },
+     "21": {
+      "quadrants": 3.25,
+      "hands": 11.5,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 55313.0,
+      "episodes": 8
+     },
+     "24": {
+      "quadrants": 3.25,
+      "hands": 11.5,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 65884.0,
+      "episodes": 8
+     },
+     "27": {
+      "quadrants": 3.25,
+      "hands": 11.75,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 77431.75,
+      "episodes": 8
+     },
+     "29": {
+      "quadrants": 3.25,
+      "hands": 11.5,
+      "crop_tiles": 23.5,
+      "animal_tiles": 17.0,
+      "money": 94465.0,
+      "episodes": 8
+     }
+    },
+    "v46": {
+     "3": {
+      "quadrants": 1.0,
+      "hands": 5.0,
+      "crop_tiles": 19.0,
+      "animal_tiles": 5.0,
+      "money": 291.5,
+      "episodes": 8
+     },
+     "6": {
+      "quadrants": 2.0,
+      "hands": 7.0,
+      "crop_tiles": 30.0,
+      "animal_tiles": 8.0,
+      "money": 1195.75,
+      "episodes": 8
+     },
+     "9": {
+      "quadrants": 2.0,
+      "hands": 8.25,
+      "crop_tiles": 37.0,
+      "animal_tiles": 13.0,
+      "money": 2357.25,
+      "episodes": 8
+     },
+     "12": {
+      "quadrants": 3.0,
+      "hands": 9.0,
+      "crop_tiles": 57.0,
+      "animal_tiles": 17.0,
+      "money": 17285.25,
+      "episodes": 8
+     },
+     "15": {
+      "quadrants": 3.0,
+      "hands": 10.25,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 28628.0,
+      "episodes": 8
+     },
+     "18": {
+      "quadrants": 3.25,
+      "hands": 11.75,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 43086.5,
+      "episodes": 8
+     },
+     "21": {
+      "quadrants": 3.25,
+      "hands": 11.5,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 55772.0,
+      "episodes": 8
+     },
+     "24": {
+      "quadrants": 3.25,
+      "hands": 11.5,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 66097.25,
+      "episodes": 8
+     },
+     "27": {
+      "quadrants": 3.25,
+      "hands": 11.75,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 77966.75,
+      "episodes": 8
+     },
+     "29": {
+      "quadrants": 3.25,
+      "hands": 11.5,
+      "crop_tiles": 23.5,
+      "animal_tiles": 17.0,
+      "money": 95138.0,
+      "episodes": 8
+     }
+    }
+   },
+   "commitment_delta": {
+    "cash_gap_ratio": 0.007024318964617472,
+    "resources": {
+     "quadrants": {
+      "trace": [
+       {
+        "day": 3,
+        "ours": 1.0,
+        "theirs": 1.0,
+        "relative": 0.0
+       },
+       {
+        "day": 6,
+        "ours": 2.0,
+        "theirs": 2.0,
+        "relative": 0.0
+       },
+       {
+        "day": 9,
+        "ours": 2.0,
+        "theirs": 2.0,
+        "relative": 0.0
+       },
+       {
+        "day": 12,
+        "ours": 3.0,
+        "theirs": 3.0,
+        "relative": 0.0
+       },
+       {
+        "day": 15,
+        "ours": 3.0,
+        "theirs": 3.0,
+        "relative": 0.0
+       },
+       {
+        "day": 18,
+        "ours": 3.25,
+        "theirs": 3.25,
+        "relative": 0.0
+       },
+       {
+        "day": 21,
+        "ours": 3.25,
+        "theirs": 3.25,
+        "relative": 0.0
+       },
+       {
+        "day": 24,
+        "ours": 3.25,
+        "theirs": 3.25,
+        "relative": 0.0
+       },
+       {
+        "day": 27,
+        "ours": 3.25,
+        "theirs": 3.25,
+        "relative": 0.0
+       },
+       {
+        "day": 29,
+        "ours": 3.25,
+        "theirs": 3.25,
+        "relative": 0.0
+       }
+      ],
+      "first_day_at_or_below_half_the_cash_gap": null
+     },
+     "hands": {
+      "trace": [
+       {
+        "day": 3,
+        "ours": 5.0,
+        "theirs": 5.0,
+        "relative": 0.0
+       },
+       {
+        "day": 6,
+        "ours": 7.0,
+        "theirs": 7.0,
+        "relative": 0.0
+       },
+       {
+        "day": 9,
+        "ours": 8.25,
+        "theirs": 8.25,
+        "relative": 0.0
+       },
+       {
+        "day": 12,
+        "ours": 9.0,
+        "theirs": 9.0,
+        "relative": 0.0
+       },
+       {
+        "day": 15,
+        "ours": 10.25,
+        "theirs": 10.25,
+        "relative": 0.0
+       },
+       {
+        "day": 18,
+        "ours": 11.75,
+        "theirs": 11.75,
+        "relative": 0.0
+       },
+       {
+        "day": 21,
+        "ours": 11.5,
+        "theirs": 11.5,
+        "relative": 0.0
+       },
+       {
+        "day": 24,
+        "ours": 11.5,
+        "theirs": 11.5,
+        "relative": 0.0
+       },
+       {
+        "day": 27,
+        "ours": 11.75,
+        "theirs": 11.75,
+        "relative": 0.0
+       },
+       {
+        "day": 29,
+        "ours": 11.5,
+        "theirs": 11.5,
+        "relative": 0.0
+       }
+      ],
+      "first_day_at_or_below_half_the_cash_gap": null
+     },
+     "crop_tiles": {
+      "trace": [
+       {
+        "day": 3,
+        "ours": 19.0,
+        "theirs": 19.0,
+        "relative": 0.0
+       },
+       {
+        "day": 6,
+        "ours": 30.0,
+        "theirs": 30.0,
+        "relative": 0.0
+       },
+       {
+        "day": 9,
+        "ours": 37.0,
+        "theirs": 37.0,
+        "relative": 0.0
+       },
+       {
+        "day": 12,
+        "ours": 57.0,
+        "theirs": 57.0,
+        "relative": 0.0
+       },
+       {
+        "day": 15,
+        "ours": 58.0,
+        "theirs": 58.0,
+        "relative": 0.0
+       },
+       {
+        "day": 18,
+        "ours": 60.5,
+        "theirs": 60.5,
+        "relative": 0.0
+       },
+       {
+        "day": 21,
+        "ours": 60.5,
+        "theirs": 60.5,
+        "relative": 0.0
+       },
+       {
+        "day": 24,
+        "ours": 60.5,
+        "theirs": 60.5,
+        "relative": 0.0
+       },
+       {
+        "day": 27,
+        "ours": 60.5,
+        "theirs": 60.5,
+        "relative": 0.0
+       },
+       {
+        "day": 29,
+        "ours": 23.5,
+        "theirs": 23.5,
+        "relative": 0.0
+       }
+      ],
+      "first_day_at_or_below_half_the_cash_gap": null
+     },
+     "animal_tiles": {
+      "trace": [
+       {
+        "day": 3,
+        "ours": 5.0,
+        "theirs": 5.0,
+        "relative": 0.0
+       },
+       {
+        "day": 6,
+        "ours": 8.0,
+        "theirs": 8.0,
+        "relative": 0.0
+       },
+       {
+        "day": 9,
+        "ours": 13.0,
+        "theirs": 13.0,
+        "relative": 0.0
+       },
+       {
+        "day": 12,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 15,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 18,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 21,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 24,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 27,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 29,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       }
+      ],
+      "first_day_at_or_below_half_the_cash_gap": null
+     }
+    }
+   }
+  },
+  "production vs pipe7": {
+   "ours": "production",
+   "theirs": "pipe7",
+   "episodes": 16,
+   "mean_cash": {
+    "production": 90213.8,
+    "pipe7": 96976.2
+   },
+   "cash_ratio_theirs_over_ours": 0.075,
+   "gap_by_world_class": {
+    "episodes_pairable": 8,
+    "overall_gap_mean": 6762.5,
+    "by_world_class": {
+     "named": {
+      "episodes": 2,
+      "mean_gap": 7342.0,
+      "weight_of_episodes": 0.25,
+      "cash_contribution_to_overall_gap": 1835.5,
+      "share_of_overall_gap": 0.271
+     },
+     "fallback": {
+      "episodes": 6,
+      "mean_gap": 6569.3,
+      "weight_of_episodes": 0.75,
+      "cash_contribution_to_overall_gap": 4927.0,
+      "share_of_overall_gap": 0.729
+     }
+    }
+   },
+   "commitment_days": {
+    "production": {
+     "3": {
+      "quadrants": 1.0,
+      "hands": 5.0,
+      "crop_tiles": 19.0,
+      "animal_tiles": 5.0,
+      "money": 272.25,
+      "episodes": 8
+     },
+     "6": {
+      "quadrants": 2.0,
+      "hands": 7.0,
+      "crop_tiles": 30.0,
+      "animal_tiles": 8.0,
+      "money": 791.25,
+      "episodes": 8
+     },
+     "9": {
+      "quadrants": 2.0,
+      "hands": 8.25,
+      "crop_tiles": 37.0,
+      "animal_tiles": 13.0,
+      "money": 2189.5,
+      "episodes": 8
+     },
+     "12": {
+      "quadrants": 3.0,
+      "hands": 9.0,
+      "crop_tiles": 57.0,
+      "animal_tiles": 17.0,
+      "money": 16121.25,
+      "episodes": 8
+     },
+     "15": {
+      "quadrants": 3.0,
+      "hands": 10.25,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 27941.0,
+      "episodes": 8
+     },
+     "18": {
+      "quadrants": 3.0,
+      "hands": 11.25,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 43187.75,
+      "episodes": 8
+     },
+     "21": {
+      "quadrants": 3.0,
+      "hands": 11.0,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 56127.75,
+      "episodes": 8
+     },
+     "24": {
+      "quadrants": 3.0,
+      "hands": 10.25,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 65454.0,
+      "episodes": 8
+     },
+     "27": {
+      "quadrants": 3.0,
+      "hands": 10.0,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 75422.0,
+      "episodes": 8
+     },
+     "29": {
+      "quadrants": 3.0,
+      "hands": 11.0,
+      "crop_tiles": 21.0,
+      "animal_tiles": 17.0,
+      "money": 89095.25,
+      "episodes": 8
+     }
+    },
+    "pipe7": {
+     "3": {
+      "quadrants": 1.0,
+      "hands": 5.0,
+      "crop_tiles": 19.0,
+      "animal_tiles": 5.0,
+      "money": 283.5,
+      "episodes": 8
+     },
+     "6": {
+      "quadrants": 2.0,
+      "hands": 7.0,
+      "crop_tiles": 30.0,
+      "animal_tiles": 8.0,
+      "money": 1189.25,
+      "episodes": 8
+     },
+     "9": {
+      "quadrants": 2.0,
+      "hands": 8.25,
+      "crop_tiles": 37.0,
+      "animal_tiles": 13.0,
+      "money": 2387.75,
+      "episodes": 8
+     },
+     "12": {
+      "quadrants": 3.0,
+      "hands": 9.0,
+      "crop_tiles": 57.0,
+      "animal_tiles": 17.0,
+      "money": 17448.0,
+      "episodes": 8
+     },
+     "15": {
+      "quadrants": 3.0,
+      "hands": 10.25,
+      "crop_tiles": 58.0,
+      "animal_tiles": 17.0,
+      "money": 28394.75,
+      "episodes": 8
+     },
+     "18": {
+      "quadrants": 3.25,
+      "hands": 11.75,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 42790.0,
+      "episodes": 8
+     },
+     "21": {
+      "quadrants": 3.25,
+      "hands": 11.5,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 55904.25,
+      "episodes": 8
+     },
+     "24": {
+      "quadrants": 3.25,
+      "hands": 11.5,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 66369.0,
+      "episodes": 8
+     },
+     "27": {
+      "quadrants": 3.25,
+      "hands": 11.75,
+      "crop_tiles": 60.5,
+      "animal_tiles": 17.0,
+      "money": 78003.0,
+      "episodes": 8
+     },
+     "29": {
+      "quadrants": 3.25,
+      "hands": 11.5,
+      "crop_tiles": 23.5,
+      "animal_tiles": 17.0,
+      "money": 95655.5,
+      "episodes": 8
+     }
+    }
+   },
+   "commitment_delta": {
+    "cash_gap_ratio": 0.07496085685386097,
+    "resources": {
+     "quadrants": {
+      "trace": [
+       {
+        "day": 3,
+        "ours": 1.0,
+        "theirs": 1.0,
+        "relative": 0.0
+       },
+       {
+        "day": 6,
+        "ours": 2.0,
+        "theirs": 2.0,
+        "relative": 0.0
+       },
+       {
+        "day": 9,
+        "ours": 2.0,
+        "theirs": 2.0,
+        "relative": 0.0
+       },
+       {
+        "day": 12,
+        "ours": 3.0,
+        "theirs": 3.0,
+        "relative": 0.0
+       },
+       {
+        "day": 15,
+        "ours": 3.0,
+        "theirs": 3.0,
+        "relative": 0.0
+       },
+       {
+        "day": 18,
+        "ours": 3.0,
+        "theirs": 3.25,
+        "relative": -0.077
+       },
+       {
+        "day": 21,
+        "ours": 3.0,
+        "theirs": 3.25,
+        "relative": -0.077
+       },
+       {
+        "day": 24,
+        "ours": 3.0,
+        "theirs": 3.25,
+        "relative": -0.077
+       },
+       {
+        "day": 27,
+        "ours": 3.0,
+        "theirs": 3.25,
+        "relative": -0.077
+       },
+       {
+        "day": 29,
+        "ours": 3.0,
+        "theirs": 3.25,
+        "relative": -0.077
+       }
+      ],
+      "first_day_at_or_below_half_the_cash_gap": 18
+     },
+     "hands": {
+      "trace": [
+       {
+        "day": 3,
+        "ours": 5.0,
+        "theirs": 5.0,
+        "relative": 0.0
+       },
+       {
+        "day": 6,
+        "ours": 7.0,
+        "theirs": 7.0,
+        "relative": 0.0
+       },
+       {
+        "day": 9,
+        "ours": 8.25,
+        "theirs": 8.25,
+        "relative": 0.0
+       },
+       {
+        "day": 12,
+        "ours": 9.0,
+        "theirs": 9.0,
+        "relative": 0.0
+       },
+       {
+        "day": 15,
+        "ours": 10.25,
+        "theirs": 10.25,
+        "relative": 0.0
+       },
+       {
+        "day": 18,
+        "ours": 11.25,
+        "theirs": 11.75,
+        "relative": -0.043
+       },
+       {
+        "day": 21,
+        "ours": 11.0,
+        "theirs": 11.5,
+        "relative": -0.043
+       },
+       {
+        "day": 24,
+        "ours": 10.25,
+        "theirs": 11.5,
+        "relative": -0.109
+       },
+       {
+        "day": 27,
+        "ours": 10.0,
+        "theirs": 11.75,
+        "relative": -0.149
+       },
+       {
+        "day": 29,
+        "ours": 11.0,
+        "theirs": 11.5,
+        "relative": -0.043
+       }
+      ],
+      "first_day_at_or_below_half_the_cash_gap": 18
+     },
+     "crop_tiles": {
+      "trace": [
+       {
+        "day": 3,
+        "ours": 19.0,
+        "theirs": 19.0,
+        "relative": 0.0
+       },
+       {
+        "day": 6,
+        "ours": 30.0,
+        "theirs": 30.0,
+        "relative": 0.0
+       },
+       {
+        "day": 9,
+        "ours": 37.0,
+        "theirs": 37.0,
+        "relative": 0.0
+       },
+       {
+        "day": 12,
+        "ours": 57.0,
+        "theirs": 57.0,
+        "relative": 0.0
+       },
+       {
+        "day": 15,
+        "ours": 58.0,
+        "theirs": 58.0,
+        "relative": 0.0
+       },
+       {
+        "day": 18,
+        "ours": 58.0,
+        "theirs": 60.5,
+        "relative": -0.041
+       },
+       {
+        "day": 21,
+        "ours": 58.0,
+        "theirs": 60.5,
+        "relative": -0.041
+       },
+       {
+        "day": 24,
+        "ours": 58.0,
+        "theirs": 60.5,
+        "relative": -0.041
+       },
+       {
+        "day": 27,
+        "ours": 58.0,
+        "theirs": 60.5,
+        "relative": -0.041
+       },
+       {
+        "day": 29,
+        "ours": 21.0,
+        "theirs": 23.5,
+        "relative": -0.106
+       }
+      ],
+      "first_day_at_or_below_half_the_cash_gap": 18
+     },
+     "animal_tiles": {
+      "trace": [
+       {
+        "day": 3,
+        "ours": 5.0,
+        "theirs": 5.0,
+        "relative": 0.0
+       },
+       {
+        "day": 6,
+        "ours": 8.0,
+        "theirs": 8.0,
+        "relative": 0.0
+       },
+       {
+        "day": 9,
+        "ours": 13.0,
+        "theirs": 13.0,
+        "relative": 0.0
+       },
+       {
+        "day": 12,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 15,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 18,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 21,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 24,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 27,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       },
+       {
+        "day": 29,
+        "ours": 17.0,
+        "theirs": 17.0,
+        "relative": 0.0
+       }
+      ],
+      "first_day_at_or_below_half_the_cash_gap": null
+     }
+    }
+   }
+  }
+ },
+ "episodes": [
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "v46",
+   "seed": 6640,
+   "seat": 0,
+   "status": "done",
+   "cash": 131029.0,
+   "opponent_cash": 138826.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 267
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 932
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2761
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17763
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36437
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 57885
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 76605
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 92065
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 110219
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 128095
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "v46",
+   "seed": 6640,
+   "seat": 1,
+   "status": "done",
+   "cash": 131029.0,
+   "opponent_cash": 138826.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 267
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 932
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2761
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17763
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36437
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 57885
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 76605
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 92065
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 110219
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 128095
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "v46",
+   "seed": 6641,
+   "seat": 0,
+   "status": "done",
+   "cash": 97180.0,
+   "opponent_cash": 99404.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 267
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 739
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 1880
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 15107
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23691
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 41154
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 54065
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 64303
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 78897
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 96444
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "v46",
+   "seed": 6641,
+   "seat": 1,
+   "status": "done",
+   "cash": 97180.0,
+   "opponent_cash": 99404.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 267
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 739
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 1880
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 15107
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23691
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 41154
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 54065
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 64303
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 78897
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 96444
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "v46",
+   "seed": 6642,
+   "seat": 0,
+   "status": "done",
+   "cash": 71780.0,
+   "opponent_cash": 81177.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 267
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 739
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 1796
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 14818
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 22874
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 35290
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 50940
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 57484
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60769
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 71349
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "v46",
+   "seed": 6642,
+   "seat": 1,
+   "status": "done",
+   "cash": 71780.0,
+   "opponent_cash": 81177.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 267
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 739
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 1796
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 14818
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 22874
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 35290
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 50940
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 57484
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60769
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 71349
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "v46",
+   "seed": 6643,
+   "seat": 0,
+   "status": "done",
+   "cash": 59753.0,
+   "opponent_cash": 67487.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 268
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 736
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2302
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16775
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 28728
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 38356
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 42630
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 47087
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 51018
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 59380
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "v46",
+   "seed": 6643,
+   "seat": 1,
+   "status": "done",
+   "cash": 59753.0,
+   "opponent_cash": 67487.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 268
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 736
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2302
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16775
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 28728
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 38356
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 42630
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 47087
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 51018
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 59380
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "production",
+   "seed": 6640,
+   "seat": 0,
+   "status": "done",
+   "cash": 138826.0,
+   "opponent_cash": 131029.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 286
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 951
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2777
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17779
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36474
+    },
+    "18": {
+     "quadrants": 4,
+     "hands": 14,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 53281
+    },
+    "21": {
+     "quadrants": 4,
+     "hands": 12,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 71882
+    },
+    "24": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 87570
+    },
+    "27": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 109361
+    },
+    "29": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 31,
+     "animal_tiles": 17,
+     "money": 135892
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "production",
+   "seed": 6640,
+   "seat": 1,
+   "status": "done",
+   "cash": 138826.0,
+   "opponent_cash": 131029.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 286
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 951
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2777
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17779
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36474
+    },
+    "18": {
+     "quadrants": 4,
+     "hands": 14,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 53281
+    },
+    "21": {
+     "quadrants": 4,
+     "hands": 12,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 71882
+    },
+    "24": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 87570
+    },
+    "27": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 109361
+    },
+    "29": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 31,
+     "animal_tiles": 17,
+     "money": 135892
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "production",
+   "seed": 6641,
+   "seat": 0,
+   "status": "done",
+   "cash": 99404.0,
+   "opponent_cash": 97180.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 286
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1340
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2201
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16669
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 24952
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 43253
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 56032
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 66526
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 79436
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 98315
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "production",
+   "seed": 6641,
+   "seat": 1,
+   "status": "done",
+   "cash": 99404.0,
+   "opponent_cash": 97180.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 286
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1340
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2201
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16669
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 24952
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 43253
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 56032
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 66526
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 79436
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 98315
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "production",
+   "seed": 6642,
+   "seat": 0,
+   "status": "done",
+   "cash": 81177.0,
+   "opponent_cash": 71780.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 286
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1340
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2138
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16619
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23786
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36933
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 52229
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60254
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 65964
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 80267
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "production",
+   "seed": 6642,
+   "seat": 1,
+   "status": "done",
+   "cash": 81177.0,
+   "opponent_cash": 71780.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 286
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1340
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2138
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16619
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23786
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36933
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 52229
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60254
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 65964
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 80267
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "production",
+   "seed": 6643,
+   "seat": 0,
+   "status": "done",
+   "cash": 67487.0,
+   "opponent_cash": 59753.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 288
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1136
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2444
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 18737
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 29582
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 40446
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 43940
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 50300
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 56218
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 67138
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "production",
+   "seed": 6643,
+   "seat": 1,
+   "status": "done",
+   "cash": 67487.0,
+   "opponent_cash": 59753.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 288
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1136
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2444
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 18737
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 29582
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 40446
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 43940
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 50300
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 56218
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 67138
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "v46",
+   "seed": 6640,
+   "seat": 0,
+   "status": "done",
+   "cash": 134349.0,
+   "opponent_cash": 134638.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 260
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 925
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2753
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17755
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36369
+    },
+    "18": {
+     "quadrants": 4,
+     "hands": 14,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 53001
+    },
+    "21": {
+     "quadrants": 4,
+     "hands": 12,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 71145
+    },
+    "24": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 86493
+    },
+    "27": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 107666
+    },
+    "29": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 31,
+     "animal_tiles": 17,
+     "money": 131350
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "v46",
+   "seed": 6640,
+   "seat": 1,
+   "status": "done",
+   "cash": 134349.0,
+   "opponent_cash": 134638.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 260
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 925
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2753
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17755
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36369
+    },
+    "18": {
+     "quadrants": 4,
+     "hands": 14,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 53001
+    },
+    "21": {
+     "quadrants": 4,
+     "hands": 12,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 71145
+    },
+    "24": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 86493
+    },
+    "27": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 107666
+    },
+    "29": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 31,
+     "animal_tiles": 17,
+     "money": 131350
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "v46",
+   "seed": 6641,
+   "seat": 0,
+   "status": "done",
+   "cash": 100534.0,
+   "opponent_cash": 101350.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 260
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1306
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2125
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16392
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 24274
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 41674
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 54948
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 66629
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 80291
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 99474
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "v46",
+   "seed": 6641,
+   "seat": 1,
+   "status": "done",
+   "cash": 100534.0,
+   "opponent_cash": 101350.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 260
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1306
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2125
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16392
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 24274
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 41674
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 54948
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 66629
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 80291
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 99474
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "v46",
+   "seed": 6642,
+   "seat": 0,
+   "status": "done",
+   "cash": 81803.0,
+   "opponent_cash": 82791.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 260
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1306
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2051
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16327
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23359
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 35730
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 52619
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 61891
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 67124
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 80933
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "v46",
+   "seed": 6642,
+   "seat": 1,
+   "status": "done",
+   "cash": 81803.0,
+   "opponent_cash": 82791.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 260
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1306
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2051
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16327
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23359
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 35730
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 52619
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 61891
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 67124
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 80933
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "v46",
+   "seed": 6643,
+   "seat": 0,
+   "status": "done",
+   "cash": 66554.0,
+   "opponent_cash": 67153.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 261
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1103
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2358
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 18519
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 29077
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 38942
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 42540
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 48523
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 54646
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 66103
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "v46",
+   "seed": 6643,
+   "seat": 1,
+   "status": "done",
+   "cash": 66554.0,
+   "opponent_cash": 67153.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 261
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1103
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2358
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 18519
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 29077
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 38942
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 42540
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 48523
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 54646
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 66103
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "pipe7",
+   "seed": 6640,
+   "seat": 0,
+   "status": "done",
+   "cash": 134638.0,
+   "opponent_cash": 134349.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 291
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 956
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2783
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17785
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36403
+    },
+    "18": {
+     "quadrants": 4,
+     "hands": 14,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 53035
+    },
+    "21": {
+     "quadrants": 4,
+     "hands": 12,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 71232
+    },
+    "24": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 86626
+    },
+    "27": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 107618
+    },
+    "29": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 31,
+     "animal_tiles": 17,
+     "money": 131639
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "pipe7",
+   "seed": 6640,
+   "seat": 1,
+   "status": "done",
+   "cash": 134638.0,
+   "opponent_cash": 134349.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 291
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 956
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2783
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17785
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36403
+    },
+    "18": {
+     "quadrants": 4,
+     "hands": 14,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 53035
+    },
+    "21": {
+     "quadrants": 4,
+     "hands": 12,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 71232
+    },
+    "24": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 86626
+    },
+    "27": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 107618
+    },
+    "29": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 31,
+     "animal_tiles": 17,
+     "money": 131639
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "pipe7",
+   "seed": 6641,
+   "seat": 0,
+   "status": "done",
+   "cash": 101350.0,
+   "opponent_cash": 100534.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 291
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1344
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2163
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16432
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 24847
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 42929
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 55945
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 66673
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 81048
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 100290
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "pipe7",
+   "seed": 6641,
+   "seat": 1,
+   "status": "done",
+   "cash": 101350.0,
+   "opponent_cash": 100534.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 291
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1344
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2163
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16432
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 24847
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 42929
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 55945
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 66673
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 81048
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 100290
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "pipe7",
+   "seed": 6642,
+   "seat": 0,
+   "status": "done",
+   "cash": 82791.0,
+   "opponent_cash": 81803.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 291
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1344
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2089
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16367
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23944
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 37028
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 53041
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 62265
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 68038
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 81921
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "pipe7",
+   "seed": 6642,
+   "seat": 1,
+   "status": "done",
+   "cash": 82791.0,
+   "opponent_cash": 81803.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 291
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1344
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2089
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16367
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23944
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 37028
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 53041
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 62265
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 68038
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 81921
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "pipe7",
+   "seed": 6643,
+   "seat": 0,
+   "status": "done",
+   "cash": 67153.0,
+   "opponent_cash": 66554.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 293
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1139
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2394
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 18557
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 29318
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 39354
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 42870
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 48825
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 55163
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 66702
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "pipe7",
+   "seed": 6643,
+   "seat": 1,
+   "status": "done",
+   "cash": 67153.0,
+   "opponent_cash": 66554.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 293
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1139
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2394
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 18557
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 29318
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 39354
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 42870
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 48825
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 55163
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 66702
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "pipe7",
+   "seed": 6640,
+   "seat": 0,
+   "status": "done",
+   "cash": 131374.0,
+   "opponent_cash": 138716.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 272
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 937
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2766
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17768
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36444
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 57899
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 76640
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 92145
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 110269
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 128440
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "pipe7",
+   "seed": 6640,
+   "seat": 1,
+   "status": "done",
+   "cash": 131374.0,
+   "opponent_cash": 138716.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 272
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 937
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2766
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17768
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36444
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 57899
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 76640
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 92145
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 110269
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 128440
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "pipe7",
+   "seed": 6641,
+   "seat": 0,
+   "status": "done",
+   "cash": 97400.0,
+   "opponent_cash": 100043.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 272
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 744
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 1885
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 15113
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23701
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 41178
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 54122
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 64471
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 79103
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 96664
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "pipe7",
+   "seed": 6641,
+   "seat": 1,
+   "status": "done",
+   "cash": 97400.0,
+   "opponent_cash": 100043.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 272
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 744
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 1885
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 15113
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23701
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 41178
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 54122
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 64471
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 79103
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 96664
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "pipe7",
+   "seed": 6642,
+   "seat": 0,
+   "status": "done",
+   "cash": 71971.0,
+   "opponent_cash": 81222.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 272
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 744
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 1801
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 14824
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 22883
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 35309
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 50968
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 57702
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60946
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 71540
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "pipe7",
+   "seed": 6642,
+   "seat": 1,
+   "status": "done",
+   "cash": 71971.0,
+   "opponent_cash": 81222.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 272
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 744
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 1801
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 14824
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 22883
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 35309
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 50968
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 57702
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60946
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 71540
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "pipe7",
+   "seed": 6643,
+   "seat": 0,
+   "status": "done",
+   "cash": 60110.0,
+   "opponent_cash": 67924.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 273
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 740
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2306
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16780
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 28736
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 38365
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 42781
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 47498
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 51370
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 59737
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "pipe7",
+   "seed": 6643,
+   "seat": 1,
+   "status": "done",
+   "cash": 60110.0,
+   "opponent_cash": 67924.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 273
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 740
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2306
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16780
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 28736
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 38365
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 42781
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 47498
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 51370
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 59737
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "production",
+   "seed": 6640,
+   "seat": 0,
+   "status": "done",
+   "cash": 138716.0,
+   "opponent_cash": 131374.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 283
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 948
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2775
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17777
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36470
+    },
+    "18": {
+     "quadrants": 4,
+     "hands": 14,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 53285
+    },
+    "21": {
+     "quadrants": 4,
+     "hands": 12,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 71874
+    },
+    "24": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 87538
+    },
+    "27": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 109544
+    },
+    "29": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 31,
+     "animal_tiles": 17,
+     "money": 135782
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "production",
+   "seed": 6640,
+   "seat": 1,
+   "status": "done",
+   "cash": 138716.0,
+   "opponent_cash": 131374.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 283
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 948
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2775
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17777
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36470
+    },
+    "18": {
+     "quadrants": 4,
+     "hands": 14,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 53285
+    },
+    "21": {
+     "quadrants": 4,
+     "hands": 12,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 71874
+    },
+    "24": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 87538
+    },
+    "27": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 109544
+    },
+    "29": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 31,
+     "animal_tiles": 17,
+     "money": 135782
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "production",
+   "seed": 6641,
+   "seat": 0,
+   "status": "done",
+   "cash": 100043.0,
+   "opponent_cash": 97400.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 283
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1337
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2198
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16665
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 24413
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 42040
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 55497
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 66880
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 80051
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 98954
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "production",
+   "seed": 6641,
+   "seat": 1,
+   "status": "done",
+   "cash": 100043.0,
+   "opponent_cash": 97400.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 283
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1337
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2198
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16665
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 24413
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 42040
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 55497
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 66880
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 80051
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 98954
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "production",
+   "seed": 6642,
+   "seat": 0,
+   "status": "done",
+   "cash": 81222.0,
+   "opponent_cash": 71971.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 283
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1337
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2135
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16615
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23232
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 35678
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 52203
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60396
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 65775
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 80311
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "production",
+   "seed": 6642,
+   "seat": 1,
+   "status": "done",
+   "cash": 81222.0,
+   "opponent_cash": 71971.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 283
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1337
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2135
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16615
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23232
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 35678
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 52203
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60396
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 65775
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 80311
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "production",
+   "seed": 6643,
+   "seat": 0,
+   "status": "done",
+   "cash": 67924.0,
+   "opponent_cash": 60110.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 285
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1135
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2443
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 18735
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 29464
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 40157
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 44043
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 50662
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 56642
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 67575
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "pipe7",
+   "chassis_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "opponent": "production",
+   "seed": 6643,
+   "seat": 1,
+   "status": "done",
+   "cash": 67924.0,
+   "opponent_cash": 60110.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 285
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1135
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2443
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 18735
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 29464
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 40157
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 44043
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 50662
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 56642
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 67575
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "tschinkel",
+   "seed": 6640,
+   "seat": 0,
+   "status": "done",
+   "cash": 127529.0,
+   "opponent_cash": 115502.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 278
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 949
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2640
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17620
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36337
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 57466
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 75354
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 90353
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 107473
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 124556
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "tschinkel",
+   "seed": 6640,
+   "seat": 1,
+   "status": "done",
+   "cash": 127529.0,
+   "opponent_cash": 115502.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 278
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 949
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2640
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17620
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36337
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 57466
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 75354
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 90353
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 107473
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 124556
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "tschinkel",
+   "seed": 6641,
+   "seat": 0,
+   "status": "done",
+   "cash": 89378.0,
+   "opponent_cash": 73179.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 278
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 805
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 1866
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 15285
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23893
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 41405
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 53646
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 61636
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 72396
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 88975
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "tschinkel",
+   "seed": 6641,
+   "seat": 1,
+   "status": "done",
+   "cash": 89378.0,
+   "opponent_cash": 73179.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 278
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 805
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 1866
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 15285
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23893
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 41405
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 53646
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 61636
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 72396
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 88975
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "tschinkel",
+   "seed": 6642,
+   "seat": 0,
+   "status": "done",
+   "cash": 76606.0,
+   "opponent_cash": 70304.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 278
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 805
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 1807
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 15023
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23029
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 35469
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 51445
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 58309
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 62943
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 75982
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "tschinkel",
+   "seed": 6642,
+   "seat": 1,
+   "status": "done",
+   "cash": 76606.0,
+   "opponent_cash": 70304.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 278
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 805
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 1807
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 15023
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 23029
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 35469
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 51445
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 58309
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 62943
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 75982
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "tschinkel",
+   "seed": 6643,
+   "seat": 0,
+   "status": "done",
+   "cash": 72816.0,
+   "opponent_cash": 60301.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 278
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 802
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2443
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17023
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 29795
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 41245
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 46459
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 53260
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60234
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 72084
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "production",
+   "chassis_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+   "opponent": "tschinkel",
+   "seed": 6643,
+   "seat": 1,
+   "status": "done",
+   "cash": 72816.0,
+   "opponent_cash": 60301.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 278
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 802
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2443
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17023
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 29795
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 41245
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 46459
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 53260
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60234
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 72084
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "tschinkel",
+   "seed": 6640,
+   "seat": 0,
+   "status": "done",
+   "cash": 133873.0,
+   "opponent_cash": 119304.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 275
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 946
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2635
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17615
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36147
+    },
+    "18": {
+     "quadrants": 4,
+     "hands": 14,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 52481
+    },
+    "21": {
+     "quadrants": 4,
+     "hands": 12,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 69778
+    },
+    "24": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 84497
+    },
+    "27": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 104979
+    },
+    "29": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 31,
+     "animal_tiles": 17,
+     "money": 130805
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "tschinkel",
+   "seed": 6640,
+   "seat": 1,
+   "status": "done",
+   "cash": 133873.0,
+   "opponent_cash": 119304.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "named",
+   "shops_at_router_step": [
+    "YARN_STORE",
+    "PIZZA_SHOP"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 275
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 946
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 9,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2635
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 17615
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 36147
+    },
+    "18": {
+     "quadrants": 4,
+     "hands": 14,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 52481
+    },
+    "21": {
+     "quadrants": 4,
+     "hands": 12,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 69778
+    },
+    "24": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 84497
+    },
+    "27": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 68,
+     "animal_tiles": 17,
+     "money": 104979
+    },
+    "29": {
+     "quadrants": 4,
+     "hands": 13,
+     "crop_tiles": 31,
+     "animal_tiles": 17,
+     "money": 130805
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "tschinkel",
+   "seed": 6641,
+   "seat": 0,
+   "status": "done",
+   "cash": 91352.0,
+   "opponent_cash": 75270.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 275
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1381
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2066
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16449
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 24916
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 43026
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 55090
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 62149
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 72532
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 90498
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "tschinkel",
+   "seed": 6641,
+   "seat": 1,
+   "status": "done",
+   "cash": 91352.0,
+   "opponent_cash": 75270.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 275
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1381
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2066
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16449
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 24916
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 43026
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 55090
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 62149
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 72532
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 90498
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "tschinkel",
+   "seed": 6642,
+   "seat": 0,
+   "status": "done",
+   "cash": 83997.0,
+   "opponent_cash": 71849.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 275
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1381
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2007
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16407
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 24011
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 37130
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 52908
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60776
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 66520
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 82780
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "tschinkel",
+   "seed": 6642,
+   "seat": 1,
+   "status": "done",
+   "cash": 83997.0,
+   "opponent_cash": 71849.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 275
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1381
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2007
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 16407
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 24011
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 37130
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 52908
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60776
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 66520
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 82780
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "tschinkel",
+   "seed": 6643,
+   "seat": 0,
+   "status": "done",
+   "cash": 74516.0,
+   "opponent_cash": 59314.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 275
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1176
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2440
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 18640
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 30059
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 41426
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 46157
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 53500
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60157
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 73794
+    }
+   },
+   "profile_curve": []
+  },
+  {
+   "chassis": "v46",
+   "chassis_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "opponent": "tschinkel",
+   "seed": 6643,
+   "seat": 1,
+   "status": "done",
+   "cash": 74516.0,
+   "opponent_cash": 59314.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "world_class": "fallback",
+   "shops_at_router_step": [
+    "PIZZA_SHOP",
+    "BAKERY"
+   ],
+   "profile": {
+    "3": {
+     "quadrants": 1,
+     "hands": 5,
+     "crop_tiles": 19,
+     "animal_tiles": 5,
+     "money": 275
+    },
+    "6": {
+     "quadrants": 2,
+     "hands": 7,
+     "crop_tiles": 30,
+     "animal_tiles": 8,
+     "money": 1176
+    },
+    "9": {
+     "quadrants": 2,
+     "hands": 8,
+     "crop_tiles": 37,
+     "animal_tiles": 13,
+     "money": 2440
+    },
+    "12": {
+     "quadrants": 3,
+     "hands": 9,
+     "crop_tiles": 57,
+     "animal_tiles": 17,
+     "money": 18640
+    },
+    "15": {
+     "quadrants": 3,
+     "hands": 10,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 30059
+    },
+    "18": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 41426
+    },
+    "21": {
+     "quadrants": 3,
+     "hands": 12,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 46157
+    },
+    "24": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 53500
+    },
+    "27": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 58,
+     "animal_tiles": 17,
+     "money": 60157
+    },
+    "29": {
+     "quadrants": 3,
+     "hands": 11,
+     "crop_tiles": 21,
+     "animal_tiles": 17,
+     "money": 73794
+    }
+   },
+   "profile_curve": []
+  }
+ ]
+}

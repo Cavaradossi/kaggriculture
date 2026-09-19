@@ -1,0 +1,235 @@
+{
+ "schema_version": 1,
+ "kind": "chassis_gap_attribution_decision",
+ "card": "CARD-CHASSIS-GAP-ATTRIBUTION-20260919",
+ "card_class": "FOUNDATION",
+ "branch": "exp/win/chassis-gap-attribution",
+ "prereg_commit": "56f759c",
+ "decided_at_utc": "2026-09-18T18:57:00Z",
+ "decision": "DECIDED_H3_NEITHER_NAMED_MECHANISM_ACCOUNTS_FOR_HALF_THE_GAP",
+ "submission_capable": false,
+ "upload": false,
+ "measurement": {
+  "episodes": 64,
+  "episodes_expected": 64,
+  "failed_episodes": 0,
+  "non_done_rows": 0,
+  "seeds": [
+   6640,
+   6643
+  ],
+  "seed_clusters": 4,
+  "wall_seconds": 145.19132199999876,
+  "named_world_pairs_in_router": 15,
+  "matched_pair_rule": "a pair counts only when both rows come from the same episode, that is the same seed with the two chassis in opposite seats, and money is never part of a profile",
+  "amendment_applied": "amendment_1_sampling_clock, intra-day maxima instead of hour zero, because the engine dismisses every hand at the day boundary"
+ },
+ "head_to_head": {
+  "production_vs_v46": {
+   "mean_cash": {
+    "production": 89935.5,
+    "v46": 96723.5
+   },
+   "ratio": 0.0755
+  },
+  "production_vs_pipe7": {
+   "mean_cash": {
+    "production": 90213.8,
+    "pipe7": 96976.2
+   },
+   "ratio": 0.075
+  },
+  "pipe7_vs_v46": {
+   "mean_cash": {
+    "pipe7": 95810.0,
+    "v46": 96483.0
+   },
+   "ratio": 0.007
+  },
+  "reading": "the two OSS siblings of this tape family tie each other at 0.7 percent, while our shipped chassis trails both by about 7.5 percent in direct play."
+ },
+ "h1_world_coverage": {
+  "verdict": "rejected",
+  "evidence": "fallback worlds carry 75 percent of the pairable episodes and 71.3 percent of the gap against v46 and 72.9 percent against pipe7, so the share only repeats the weight. The per episode mean gap is 7342 in named worlds against 6569 in fallback worlds, and the single named world in this panel is where our chassis loses least."
+ },
+ "h2_commitment_trajectory": {
+  "verdict": "rejected as the cause, though a real late delta exists in one cluster",
+  "evidence": "day by day maxima are identical across the three chassis through day 15, at quadrants 1,2,2,3,3, hands 5,7,8.25,9,10.25, crop tiles 19,30,37,57,58 and animals 5,8,13,17,17. From day 18 the references expand in one seed cluster only, to 4 quadrants, 14 hands and 68 crop tiles while we stay at 3, 12 and 58.",
+  "decisive_comparison": {
+   "production vs pipe7": {
+    "seed_clusters": {
+     "6640": {
+      "world_class": "named",
+      "resources_identical_at_day_18": false,
+      "ours_day_18": {
+       "quadrants": 3,
+       "hands": 12,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "theirs_day_18": {
+       "quadrants": 4,
+       "hands": 14,
+       "crop_tiles": 68,
+       "animal_tiles": 17
+      },
+      "gap_pct_of_ours": 5.59,
+      "seats_reported": 2
+     },
+     "6641": {
+      "world_class": "fallback",
+      "resources_identical_at_day_18": true,
+      "ours_day_18": {
+       "quadrants": 3,
+       "hands": 11,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "theirs_day_18": {
+       "quadrants": 3,
+       "hands": 11,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "gap_pct_of_ours": 2.71,
+      "seats_reported": 2
+     },
+     "6642": {
+      "world_class": "fallback",
+      "resources_identical_at_day_18": true,
+      "ours_day_18": {
+       "quadrants": 3,
+       "hands": 11,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "theirs_day_18": {
+       "quadrants": 3,
+       "hands": 11,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "gap_pct_of_ours": 12.85,
+      "seats_reported": 2
+     },
+     "6643": {
+      "world_class": "fallback",
+      "resources_identical_at_day_18": true,
+      "ours_day_18": {
+       "quadrants": 3,
+       "hands": 11,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "theirs_day_18": {
+       "quadrants": 3,
+       "hands": 11,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "gap_pct_of_ours": 13.0,
+      "seats_reported": 2
+     }
+    },
+    "clusters_with_identical_resources": 3,
+    "clusters_where_reference_expanded": 1,
+    "mean_gap_where_identical_pct": 9.52,
+    "mean_gap_where_reference_expanded_pct": 5.59
+   },
+   "production vs v46": {
+    "seed_clusters": {
+     "6640": {
+      "world_class": "named",
+      "resources_identical_at_day_18": false,
+      "ours_day_18": {
+       "quadrants": 3,
+       "hands": 12,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "theirs_day_18": {
+       "quadrants": 4,
+       "hands": 14,
+       "crop_tiles": 68,
+       "animal_tiles": 17
+      },
+      "gap_pct_of_ours": 5.95,
+      "seats_reported": 2
+     },
+     "6641": {
+      "world_class": "fallback",
+      "resources_identical_at_day_18": true,
+      "ours_day_18": {
+       "quadrants": 3,
+       "hands": 11,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "theirs_day_18": {
+       "quadrants": 3,
+       "hands": 11,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "gap_pct_of_ours": 2.29,
+      "seats_reported": 2
+     },
+     "6642": {
+      "world_class": "fallback",
+      "resources_identical_at_day_18": true,
+      "ours_day_18": {
+       "quadrants": 3,
+       "hands": 11,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "theirs_day_18": {
+       "quadrants": 3,
+       "hands": 11,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "gap_pct_of_ours": 13.09,
+      "seats_reported": 2
+     },
+     "6643": {
+      "world_class": "fallback",
+      "resources_identical_at_day_18": true,
+      "ours_day_18": {
+       "quadrants": 3,
+       "hands": 11,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "theirs_day_18": {
+       "quadrants": 3,
+       "hands": 11,
+       "crop_tiles": 58,
+       "animal_tiles": 17
+      },
+      "gap_pct_of_ours": 12.94,
+      "seats_reported": 2
+     }
+    },
+    "clusters_with_identical_resources": 3,
+    "clusters_where_reference_expanded": 1,
+    "mean_gap_where_identical_pct": 9.44,
+    "mean_gap_where_reference_expanded_pct": 5.95
+   }
+  },
+  "conclusion": "across the three seed clusters where the day 18 resource profile is identical, our chassis still loses 9.44 to 9.52 percent, and in the one cluster where the references do expand it loses only 5.59 to 5.95 percent. The proposed cause is weakest exactly where the effect is smallest, so the expansion is not the gap."
+ },
+ "h3_statement": "the loss is in turning an identical farm into cash while sharing one market with a sibling that made the same commitments, and its size varies by world from 2.3 to 13.1 percent. This card creates no candidate and authorises none.",
+ "panel_instability_warning": {
+  "numbers": "against the tschinkel and king examiners the same three chassis gave 108332, 109076 and 125768, about 14 to 16 percent apart, while head to head they are 7.5 percent apart and the two references are 0.7 percent apart.",
+  "consequence": "pipe7 and our chassis are indistinguishable against a third party and seven and a half percent apart when they meet. Any percentage quoted for this family must name its panel, and four seed clusters cannot separate a matchup effect from an efficiency effect."
+ },
+ "next_question_for_the_portfolio": "the only unexplained deficit left on this chassis is in shared-market conversion against an equally committed sibling. Measuring it needs more seed clusters on one fixed panel rather than another mechanism guess, and the last two weeks have to cover a promotion head to head against the operator designated control. Whether to spend the remaining window widening this panel or to accept the current chassis and protect the live slots is an operator decision, not a card.",
+ "stop_reason": "FOUNDATION card. Both named mechanisms were tested against matched episodes and neither reached half the gap, so the card reports and stops.",
+ "correction_note": "an earlier draft of this decision compared pairs taken across different matchups and treated money as part of a resource profile, which produced a wrong claim about how many profiles matched. matched_pairs_day18.json supersedes it and every number here comes from that file.",
+ "evidence_paths": [
+  "src/agent/experiments/results/chassis_gap_attribution_20260919/attribution.json",
+  "src/agent/experiments/results/chassis_gap_attribution_20260919/matched_pairs_day18.json",
+  "src/agent/experiments/results/chassis_gap_attribution_20260919/decision.json"
+ ]
+}
