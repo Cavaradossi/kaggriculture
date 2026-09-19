@@ -1,0 +1,515 @@
+{
+ "schema_version": 1,
+ "kind": "p0_walking_census",
+ "card": "CARD-TAPE-SEQUENCE-EXECUTOR-20260919",
+ "prereg": "src/agent/experiments/prereg/tape_sequence_executor_20260919.json",
+ "run_at_utc": "2026-09-19T14:16:59+00:00",
+ "engine_source": "D:\\project\\kaggriculture\\.venv\\Lib\\site-packages\\kaggle_environments\\envs\\kaggriculture\\kaggriculture.py",
+ "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+ "tape_file_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+ "reference_seed": 34000,
+ "reference_seed_provenance": "reused cluster id from CARD-TAPE-COMPILER-LAYER-20260919; stated because a reused seed is not an independent sample",
+ "routing_sample_seeds": [
+  34000,
+  34001,
+  34002,
+  34003,
+  34004,
+  34005,
+  34006,
+  34007
+ ],
+ "definitions": {
+  "worker_turn": "one slot (farmer or hand) at one decision step of one episode",
+  "job_tile": "the tile that worker stands on when it issues its next non-walking, non-PASS verb, read from the observation before that verb",
+  "slack": "a walking turn whose crow-flies distance to that tile does not strictly fall; a turn that does not move at all, and a turn whose tile is not standable, count too"
+ },
+ "per_plan": {
+  "0": {
+   "worker_turns": 6394,
+   "counts": {
+    "progress": 2692,
+    "away_from_job": 89,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 325,
+    "work": 3252,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "route_counts": {
+    "progress": 2520,
+    "away_from_job": 83,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 178,
+    "idle_with_pending_job": 325,
+    "work": 3252,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0139,
+     "walking_share_of_worker_turns": 0.4349,
+     "slack_share_of_walking_turns": 0.032
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.0408,
+     "walking_share_of_worker_turns": 0.4349,
+     "slack_share_of_walking_turns": 0.0939
+    }
+   },
+   "final_money": 186247.0
+  },
+  "1": {
+   "worker_turns": 6748,
+   "counts": {
+    "progress": 2980,
+    "away_from_job": 78,
+    "blocked_no_move": 2,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 408,
+    "work": 3256,
+    "walk_no_job_left": 7,
+    "idle_no_job_left": 17
+   },
+   "route_counts": {
+    "progress": 2804,
+    "away_from_job": 77,
+    "blocked_no_move": 2,
+    "job_tile_unreachable": 177,
+    "idle_with_pending_job": 408,
+    "work": 3256,
+    "walk_no_job_left": 7,
+    "idle_no_job_left": 17
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0119,
+     "walking_share_of_worker_turns": 0.4535,
+     "slack_share_of_walking_turns": 0.0261
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.0379,
+     "walking_share_of_worker_turns": 0.4535,
+     "slack_share_of_walking_turns": 0.0837
+    }
+   },
+   "final_money": 171386.0
+  },
+  "2": {
+   "worker_turns": 6394,
+   "counts": {
+    "progress": 2693,
+    "away_from_job": 88,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 305,
+    "work": 3272,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "route_counts": {
+    "progress": 2521,
+    "away_from_job": 82,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 178,
+    "idle_with_pending_job": 305,
+    "work": 3272,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0138,
+     "walking_share_of_worker_turns": 0.4349,
+     "slack_share_of_walking_turns": 0.0316
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.0407,
+     "walking_share_of_worker_turns": 0.4349,
+     "slack_share_of_walking_turns": 0.0935
+    }
+   },
+   "final_money": 186014.0
+  },
+  "3": {
+   "worker_turns": 6727,
+   "counts": {
+    "progress": 2959,
+    "away_from_job": 78,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 408,
+    "work": 3246,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "route_counts": {
+    "progress": 2795,
+    "away_from_job": 77,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 165,
+    "idle_with_pending_job": 408,
+    "work": 3246,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0116,
+     "walking_share_of_worker_turns": 0.4515,
+     "slack_share_of_walking_turns": 0.0257
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.036,
+     "walking_share_of_worker_turns": 0.4515,
+     "slack_share_of_walking_turns": 0.0797
+    }
+   },
+   "final_money": 180227.0
+  },
+  "4": {
+   "worker_turns": 6727,
+   "counts": {
+    "progress": 2964,
+    "away_from_job": 77,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 397,
+    "work": 3253,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "route_counts": {
+    "progress": 2792,
+    "away_from_job": 75,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 174,
+    "idle_with_pending_job": 397,
+    "work": 3253,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0114,
+     "walking_share_of_worker_turns": 0.4521,
+     "slack_share_of_walking_turns": 0.0253
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.037,
+     "walking_share_of_worker_turns": 0.4521,
+     "slack_share_of_walking_turns": 0.0819
+    }
+   },
+   "final_money": 181096.0
+  },
+  "5": {
+   "worker_turns": 6727,
+   "counts": {
+    "progress": 2959,
+    "away_from_job": 78,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 409,
+    "work": 3245,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "route_counts": {
+    "progress": 2779,
+    "away_from_job": 77,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 181,
+    "idle_with_pending_job": 409,
+    "work": 3245,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0116,
+     "walking_share_of_worker_turns": 0.4515,
+     "slack_share_of_walking_turns": 0.0257
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.0384,
+     "walking_share_of_worker_turns": 0.4515,
+     "slack_share_of_walking_turns": 0.085
+    }
+   },
+   "final_money": 180840.0
+  },
+  "6": {
+   "worker_turns": 6727,
+   "counts": {
+    "progress": 2959,
+    "away_from_job": 78,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 409,
+    "work": 3245,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "route_counts": {
+    "progress": 2791,
+    "away_from_job": 77,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 169,
+    "idle_with_pending_job": 409,
+    "work": 3245,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0116,
+     "walking_share_of_worker_turns": 0.4515,
+     "slack_share_of_walking_turns": 0.0257
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.0366,
+     "walking_share_of_worker_turns": 0.4515,
+     "slack_share_of_walking_turns": 0.081
+    }
+   },
+   "final_money": 180409.0
+  },
+  "7": {
+   "worker_turns": 6706,
+   "counts": {
+    "progress": 2950,
+    "away_from_job": 75,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 394,
+    "work": 3251,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "route_counts": {
+    "progress": 2781,
+    "away_from_job": 74,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 170,
+    "idle_with_pending_job": 394,
+    "work": 3251,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0112,
+     "walking_share_of_worker_turns": 0.4511,
+     "slack_share_of_walking_turns": 0.0248
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.0364,
+     "walking_share_of_worker_turns": 0.4511,
+     "slack_share_of_walking_turns": 0.0807
+    }
+   },
+   "final_money": 180443.0
+  },
+  "8": {
+   "worker_turns": 6706,
+   "counts": {
+    "progress": 2950,
+    "away_from_job": 75,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 393,
+    "work": 3252,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "route_counts": {
+    "progress": 2781,
+    "away_from_job": 74,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 170,
+    "idle_with_pending_job": 393,
+    "work": 3252,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0112,
+     "walking_share_of_worker_turns": 0.4511,
+     "slack_share_of_walking_turns": 0.0248
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.0364,
+     "walking_share_of_worker_turns": 0.4511,
+     "slack_share_of_walking_turns": 0.0807
+    }
+   },
+   "final_money": 180443.0
+  },
+  "9": {
+   "worker_turns": 6726,
+   "counts": {
+    "progress": 2866,
+    "away_from_job": 76,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 510,
+    "work": 3234,
+    "walk_no_job_left": 2,
+    "idle_no_job_left": 38
+   },
+   "route_counts": {
+    "progress": 1846,
+    "away_from_job": 42,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 1054,
+    "idle_with_pending_job": 510,
+    "work": 3234,
+    "walk_no_job_left": 2,
+    "idle_no_job_left": 38
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0113,
+     "walking_share_of_worker_turns": 0.4374,
+     "slack_share_of_walking_turns": 0.0258
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.1629,
+     "walking_share_of_worker_turns": 0.4374,
+     "slack_share_of_walking_turns": 0.3725
+    }
+   },
+   "final_money": 77328.0
+  },
+  "10": {
+   "worker_turns": 6753,
+   "counts": {
+    "progress": 2998,
+    "away_from_job": 93,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 372,
+    "work": 3254,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "route_counts": {
+    "progress": 2816,
+    "away_from_job": 82,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 193,
+    "idle_with_pending_job": 372,
+    "work": 3254,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0138,
+     "walking_share_of_worker_turns": 0.4577,
+     "slack_share_of_walking_turns": 0.0301
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.0407,
+     "walking_share_of_worker_turns": 0.4577,
+     "slack_share_of_walking_turns": 0.089
+    }
+   },
+   "final_money": 172114.0
+  },
+  "11": {
+   "worker_turns": 6725,
+   "counts": {
+    "progress": 2957,
+    "away_from_job": 77,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 407,
+    "work": 3248,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "route_counts": {
+    "progress": 2789,
+    "away_from_job": 75,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 170,
+    "idle_with_pending_job": 407,
+    "work": 3248,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0114,
+     "walking_share_of_worker_turns": 0.4512,
+     "slack_share_of_walking_turns": 0.0254
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.0364,
+     "walking_share_of_worker_turns": 0.4512,
+     "slack_share_of_walking_turns": 0.0808
+    }
+   },
+   "final_money": 180263.0
+  },
+  "12": {
+   "worker_turns": 6748,
+   "counts": {
+    "progress": 3007,
+    "away_from_job": 132,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 0,
+    "idle_with_pending_job": 319,
+    "work": 3254,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "route_counts": {
+    "progress": 2800,
+    "away_from_job": 110,
+    "blocked_no_move": 0,
+    "job_tile_unreachable": 229,
+    "idle_with_pending_job": 319,
+    "work": 3254,
+    "walk_no_job_left": 0,
+    "idle_no_job_left": 36
+   },
+   "shares": {
+    "crow_flies": {
+     "slack_share_of_worker_turns": 0.0196,
+     "walking_share_of_worker_turns": 0.4652,
+     "slack_share_of_walking_turns": 0.0421
+    },
+    "route": {
+     "slack_share_of_worker_turns": 0.0502,
+     "walking_share_of_worker_turns": 0.4652,
+     "slack_share_of_walking_turns": 0.108
+    }
+   },
+   "final_money": 116809.0
+  }
+ },
+ "routing_selection_counts": {
+  "0": 7,
+  "5": 1
+ },
+ "verdict": {
+  "pooled_slack_share": 0.0126,
+  "funding_bar": 0.08,
+  "most_selected_plans": [
+   "0",
+   "5"
+  ],
+  "slack_share_in_most_selected": {
+   "0": 0.0139,
+   "5": 0.0116
+  },
+  "funded": false
+ },
+ "wall_seconds": 52.3
+}
