@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kind": "oss_mechanism_inventory",
-  "captured_at": "2026-09-16T01:27:43.820000+00:00",
-  "source": "Derived from replay_catalog/references/oss-families.json, oss-captures-2026-09-14*.json, oss-kernel-list-2026-09-15-search.json, oss-captures-2026-09-15-search.json, and static source scans of ignored .research/open_source/extracted_agents. Notebook cells were not executed.; updated with oss-captures-2026-09-15-public-refresh-victory.json and public_refresh_victory anchor triage.; updated with oss-captures-2026-09-15-v43.json and oss_v43_reproduction package H2H.; updated with v43_late_economy_candidate R95 paired-shift train signal.; updated with oss-captures-2026-09-15-late.json and oss_late_refresh anchor triage.; updated with oss-captures-2026-09-15-v44.json and CARD-OSS-V44-REPRODUCTION confirmation/upload; updated with oss-captures-2026-09-16-v45.json and CARD-OSS-V45-REPRODUCTION confirmation/upload.",
+  "captured_at": "2026-09-19T01:07:14.877000+00:00",
+  "source": "Derived from prior OSS captures and static source scans; updated with oss-captures-2026-09-19-v49-screen.json, oss_v49_screen_20260919 results, and the V49 upload record. Notebook cells were not executed.",
   "owner": "docs/OPEN_SOURCE_COMPARISON.md explains human-readable conclusions; this JSON is the machine-readable mechanism ledger.",
   "evidence_policy": [
     "Author claims stay UNVERIFIED_CLAIM until reproduced locally.",
@@ -330,6 +330,34 @@
       "edge_type": "DERIVED_FROM",
       "claim_status": "PROBE_CONFIRMED",
       "repair_boundary": "Published bytes do not parse because one blank line follows a backslash continuation. The tracked repaired source removes exactly that blank line after CRLF-to-LF normalization; intended upstream behavior is inferred, not byte-exact observed."
+    },
+    {
+      "node_id": "ahmed_v49",
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v49",
+      "source": "ahmedberatozer/kaggriculture-v49-funded-sale-timing-and-worker",
+      "source_sha256": "7d5777978465a2dd18b85fbef9d354d3cc9e008c279630e7655e5a517058b960",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-19-v49-screen.json",
+      "parent": "ahmed_v46",
+      "edge_type": "DERIVED_FROM",
+      "claim_status": "CLOSED_LOOP_CONFIRMED",
+      "submission_id": "56344682",
+      "artifact_id": "ART-AHMED-V49-ISOLATED"
+    },
+    {
+      "node_id": "guru_game_theoretic_20260919",
+      "family_id": "game-theoretic-discrete-optimization",
+      "chassis_id": "game-theoretic-discrete-optimization",
+      "lineage_id": "guru_game_theoretic",
+      "version": "2026-09-18",
+      "source": "guruprasaathas111/game-theoretic-master-discrete-optimization",
+      "source_sha256": "b71572a51fa29243b39a199283f3cfa545d5face6c5c29b694e5648479d79a88",
+      "capture_ref": "replay_catalog/references/oss-captures-2026-09-19-v49-screen.json",
+      "parent": null,
+      "edge_type": null,
+      "claim_status": "STATIC_CONFIRMED"
     }
   ],
   "mechanisms": [
@@ -1270,6 +1298,99 @@
         "mechanism_not_ablated",
         "trigger_rate_unmeasured",
         "license_unverified"
+      ]
+    },
+    {
+      "family_id": "tape-shoprouter-first2shops144-plan648-13",
+      "chassis_id": "tape-shoprouter-first2shops144-plan648-13",
+      "lineage_id": "ahmed_shoprouter",
+      "version": "v49",
+      "node_id": "ahmed_v49",
+      "parent": "ahmed_v46",
+      "edge_type": "DERIVED_FROM",
+      "mechanism_id": "_V49_FUNDED_SALE_TIMING_AND_WORKER",
+      "inherited_from": "ahmed_v46",
+      "change_vs_parent": "added",
+      "observation": "Static V49 source retains demand-preserving sale timing and worker safeguards, then releases part of a future sale only when current cash covers a conservative purchase budget.",
+      "assumption": "A bounded release of future sale proceeds can improve current purchase feasibility without relying on unverified future income or breaking the inherited route continuation.",
+      "solution": "Add a conservative funded-sale timing guard and worker-aware purchase path on top of the V46-family chassis.",
+      "intuition_verdict": "SOUND",
+      "falsifiable_test": "Ablate the V49 funded-sale timing guard while holding the inherited V46-family code fixed; require non-regression on a fresh seed-cluster panel and record trigger rate.",
+      "composable": "state_function",
+      "ablatable": true,
+      "measured": {
+        "status": "PACKAGE_LEVEL_CLOSED_LOOP_CONFIRMED",
+        "trigger_rate": "not_measured",
+        "effect_size": {
+          "v49_vs_v46": "16W/0D/0L seed clusters; 32W/0D/0L games; Wilson95 lower 0.806 on seeds 5-20"
+        },
+        "evidence_path": "src/agent/experiments/results/oss_v49_screen_20260919/decision.json"
+      },
+      "attribution": {
+        "source": "ahmedberatozer/kaggriculture-v49-funded-sale-timing-and-worker",
+        "author": "ahmedberatozer",
+        "capture_ref": "replay_catalog/references/oss-captures-2026-09-19-v49-screen.json"
+      },
+      "claim_source": "our_measurement_plus_static_diff",
+      "claim_status": "CLOSED_LOOP_CONFIRMED",
+      "negative_evidence": "The package-level H2H does not prove the V49 mechanism is independently causal; no ablation or trigger-rate measurement has been run.",
+      "required_context": [
+        "Ahmed V46 inherited chassis",
+        "current cash",
+        "conservative purchase budget",
+        "future sale schedule"
+      ],
+      "risk": [
+        "same_family_confirmation",
+        "mechanism_not_ablated",
+        "trigger_rate_unmeasured",
+        "license_unverified",
+        "online_score_pending"
+      ]
+    },
+    {
+      "family_id": "game-theoretic-discrete-optimization",
+      "chassis_id": "game-theoretic-discrete-optimization",
+      "lineage_id": "guru_game_theoretic",
+      "version": "2026-09-18",
+      "node_id": "guru_game_theoretic_20260919",
+      "parent": null,
+      "edge_type": null,
+      "mechanism_id": "GAME_THEORETIC_SELL_FRONTLOAD_AND_FINITE_ROLLOUT",
+      "inherited_from": null,
+      "change_vs_parent": "added",
+      "observation": "The notebook formalizes shared-market interleaving, liquidity, shed overflow, shop-conditioned demand, and finite-horizon planning.",
+      "assumption": "Front-loading eligible SELL orders preserves liquidity and may improve solvency, but only under a fixed feasible order multiset and compatible inventory, price, and slot constraints.",
+      "solution": "Use a bounded offline order-ranking or counterfactual rollout selector with parent continuation fallback, not a full online Nash or POSG solver.",
+      "intuition_verdict": "SOUND_FOR_NARROW_CONTRACT_SPECULATIVE_AS_GLOBAL_THEOREM",
+      "falsifiable_test": "On pinned-engine microstates with identical feasible order multisets, compare SELL-before-BUY_PRODUCT against the parent order; require no terminal-cash regression inside the contract and expose counterexamples outside it.",
+      "composable": "state_function",
+      "ablatable": true,
+      "measured": {
+        "status": "STATIC_METHOD_CONFIRMED",
+        "trigger_rate": null,
+        "effect_size": null,
+        "evidence_path": "src/agent/experiments/results/oss_v49_screen_20260919/decision.json"
+      },
+      "attribution": {
+        "source": "guruprasaathas111/game-theoretic-master-discrete-optimization",
+        "author": "Guru Prasaath S",
+        "capture_ref": "replay_catalog/references/oss-captures-2026-09-19-v49-screen.json"
+      },
+      "claim_source": "static_reading",
+      "claim_status": "STATIC_CONFIRMED",
+      "negative_evidence": "The package was inconclusive against V46 in the seed-0 screen; the notebook's global dominance theorem was not engine-validated.",
+      "required_context": [
+        "shared sequential market",
+        "SELL/BUY_PRODUCT order sequence",
+        "shed capacity",
+        "parent continuation"
+      ],
+      "risk": [
+        "global_theorem_unverified",
+        "shared_market_state",
+        "inventory_and_cash_constraints",
+        "no_controlled_result"
       ]
     }
   ]

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "kind": "oss_v49_screen_decision",
+  "captured_at": "2026-09-19T01:07:14.877000+00:00",
+  "source": "Kaggle code refresh plus tools/oss_reload_h2h.py",
+  "control": {
+    "name": "Ahmed V46 isolated",
+    "source_path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py",
+    "submission_id": "56289850"
+  },
+  "candidates": [
+    {
+      "source": "ahmedberatozer/kaggriculture-v49-funded-sale-timing-and-worker",
+      "source_sha256": "7d5777978465a2dd18b85fbef9d354d3cc9e008c279630e7655e5a517058b960",
+      "confirmation": {
+        "seeds": "5-20",
+        "seed_clusters": "16W/0D/0L",
+        "games": "32W/0D/0L",
+        "wilson95_low": 0.8063923194655636,
+        "crashes": 0
+      },
+      "decision": "UPLOAD_CHALLENGER",
+      "submission_id": "56344682",
+      "artifact_id": "ART-AHMED-V49-ISOLATED",
+      "canonical_sha256_v3": "4f26d8acbe66e1c85ed96706db31e23b7ada324da25f2e464e6d62430f5984fa",
+      "package_sha256": "e9e1cf5cf913842ac096ae0d3e12f15825329bd8557726d2d3dccfd24cafaecb",
+      "behavior_fingerprint": "5fabb9a231578f00e8c3fef2960675829932e8b1eb011f7454a5bf7d2e0c16dc",
+      "status_at_upload": "PENDING"
+    },
+    {
+      "source": "tetsutani/demand-preserving-turn-sale-timing",
+      "source_sha256": "95b02b9b7ca124c92844b7c2907b4ceacf2cce7773890cdf32aba84f20eababe",
+      "confirmation": {
+        "seeds": "1-16",
+        "seed_clusters": "16W/0D/0L",
+        "games": "32W/0D/0L",
+        "wilson95_low": 0.8063923194655636,
+        "crashes": 0
+      },
+      "decision": "NO_UPLOAD_SECONDARY",
+      "reason": "V49 is the explicit later Ahmed lineage and already passed the same V46 promotion screen."
+    },
+    {
+      "source": "thomastschinkel/the-2945-farm-96-vs-the-top-10-public-bots",
+      "decision": "NO_UPLOAD_INCONCLUSIVE",
+      "evidence": "4W/0D/1L seed clusters on seeds 0-4; 0 crash"
+    },
+    {
+      "source": "guruprasaathas111/game-theoretic-master-discrete-optimization",
+      "decision": "NO_UPLOAD_METHOD_HARVEST",
+      "evidence": "seed-0 was 1W/1D against V46; method claims recorded separately"
+    },
+    {
+      "source": "alperen5252525/kaggriculture-first-in-line-stock-into-income",
+      "decision": "NO_AGENT_EXTRACTED",
+      "reason": "Notebook capture exists, but no runnable agent payload was extracted; this is not evidence of a weak strategy."
+    }
+  ],
+  "game_theoretic_method_harvest": {
+    "claim_status": "STATIC_CONFIRMED_WITH_UNVERIFIED_THEOREM",
+    "observation": "The notebook models shared-market order interleaving, liquidity, shed overflow, shop-conditioned demand, and finite-horizon planning.",
+    "assumption": "Selling earlier can preserve solvency and may improve access to shared market liquidity, but only under fixed feasible order multisets and compatible inventory, price, and slot constraints.",
+    "falsifiable_prediction": "On pinned-engine microstates with identical feasible order multisets, moving eligible SELL orders before BUY_PRODUCT orders should never lower terminal cash; outside that contract, regressions remain possible.",
+    "solution": "Use a bounded offline order-ranking or counterfactual rollout selector with a parent continuation fallback, rather than an online full Nash/POSG solver.",
+    "controlled_result": null,
+    "intuition_verdict": "SOUND_FOR_NARROW_CONTRACT_SPECULATIVE_AS_GLOBAL_THEOREM",
+    "composable": "state_function",
+    "ablatable": true,
+    "measured": "The package itself was not stronger than V46 in the seed-0 screen; the method remains diagnostic until the prediction is tested.",
+    "attribution": "guruprasaathas111/game-theoretic-master-discrete-optimization",
+    "evidence_path": ".research/open_source/pulls_20260919_v49_screen/guruprasaathas111__game-theoretic-master-discrete-optimization/capture-foyicsn1/game-theoretic-master-discrete-optimization.ipynb"
+  }
+}

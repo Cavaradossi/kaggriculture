@@ -1,5 +1,29 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-19，OSS V49 refresh and method harvest）
+
+`CARD-OSS-20260919-V49-SCREEN` 已完成公开代码刷新、入库去重、V46
+快速筛选与确认。Ahmed V49 的解码源码 SHA-256 为
+`7d5777978465a2dd18b85fbef9d354d3cc9e008c279630e7655e5a517058b960`，
+不是 V46/V47/V48 的同一源码或 seed-0 行为摘要。对 source-locked V46
+（线上 latest-two 强对照 `56289850`）在 seeds `5–20`、双座位共 32 局为
+`16W/0D/0L`，Wilson seed-cluster 下界 `0.8064`，0 crash；V49 已于
+**2026-09-19T01:07:14.877000+00:00 UTC** 作为 challenger 上传为
+`56344682`，当前状态 `PENDING`。这证明候选通过本地 promotion gate，
+不证明线上 publicScore 已收敛或 V49 机制的独立因果价值。
+
+Tetsutani `demand-preserving-turn-sale-timing` 也是独立源码，在 seeds
+`1–16` 对 V46 为 `16W/0D/0L`、Wilson 下界 `0.8064`，本轮不重复上传；
+保留为独立方法候选。Thomas 方案为 `4W/0D/1L`，不晋级。Alperen
+`first-in-line-stock-into-income` 已抓取但没有可运行 agent 提取，登记为
+`NO_AGENT_EXTRACTED`，不能当作弱方案结论。
+
+博弈论 notebook 整包在 seed-0 对 V46 为 `1W/1D`，不构成晋级，但方法信号
+保留：它正确抓住了共享市场、订单交错、shed overflow 和有限规划的研究对象；
+“SELL 全部前置严格支配”只能作为带固定可行订单多重集、库存、价格和槽位约束的
+窄合同假设，不能当全局定理。账本已登记可证伪预测：在该窄合同内用引擎微状态
+验证 SELL-before-BUY_PRODUCT 不降低终局现金，合同外主动寻找反例。
+
 ## 当前研究卡状态（2026-09-19，固定面板校准：把量尺本身先校准）
 
 `CARD-FIXED-PANEL-CALIBRATION-20260919`（FOUNDATION）判为

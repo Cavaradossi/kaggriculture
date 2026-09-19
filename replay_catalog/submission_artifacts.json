@@ -394,6 +394,27 @@
         "latest_two": true
       },
       "catalog_evidence": "replay_catalog/submissions/56258575.json"
+    },
+    {
+      "artifact_id": "ART-AHMED-V49-ISOLATED",
+      "submission_ids": [
+        "56344682"
+      ],
+      "canonical_sha256": "4f26d8acbe66e1c85ed96706db31e23b7ada324da25f2e464e6d62430f5984fa",
+      "canonical_sha256_v1": "ab5b87bd4d33ed913199c1a45344c69a558f27ceeed528d14b6fe8ba4456ee1a",
+      "canonical_sha256_v2": "67a76ce3758f7408e72bf2a95ade0ecc3f05280e5b1bcc05cb06ed9181fd7874",
+      "canonical_sha256_v3": "4f26d8acbe66e1c85ed96706db31e23b7ada324da25f2e464e6d62430f5984fa",
+      "package_sha256": "e9e1cf5cf913842ac096ae0d3e12f15825329bd8557726d2d3dccfd24cafaecb",
+      "source_sha256": "7d5777978465a2dd18b85fbef9d354d3cc9e008c279630e7655e5a517058b960",
+      "source": "dist/sub-v49-isolated.tar.gz",
+      "package_commit": null,
+      "behavior_fingerprint": "5fabb9a231578f00e8c3fef2960675829932e8b1eb011f7454a5bf7d2e0c16dc",
+      "source_tag": null,
+      "status": "PENDING",
+      "restore_eligible": false,
+      "license_review": "UNVERIFIED",
+      "evidence": "src/agent/experiments/results/oss_v49_screen_20260919/decision.json",
+      "note": "Isolated Ahmed V49 source reproduction. Local promotion screen against in-slot V46 passed 16W/0D/0L seed clusters with Wilson lower 0.806; package-level result does not prove the funded-sale mechanism causal value or online convergence."
     }
   ],
   "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
