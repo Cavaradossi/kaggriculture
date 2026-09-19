@@ -4,7 +4,19 @@
  "branch": "exp/win/wheat-output-source",
  "preregistered_at_utc": "2026-09-19T03:16:00Z",
  "class": "PRODUCTION_CANDIDATE",
- "status": "PREREGISTERED_NOT_IMPLEMENTED",
+ "status": "DECIDED_STOP_AT_STAGE_A_WHOLE_GAP_IS_YIELD_PER_PLANTING_AND_THEY_RUN_MORE_CREW",
+ "stage_A_result": {
+  "measured_at_utc": "2026-09-19T03:43:57Z",
+  "episodes": 48, "failed": 0, "identity_residual_max": 0, "wall_seconds": 104.3,
+  "panel": "16 fresh clusters, 7060-7075, each reference at seat 0 against our production at seat 1",
+  "attribution": "The planting term is -0.2 units and the output term is 81.9 of an 81.6 unit gap, so 100 percent of the wheat difference is yield per planting, not more plantings. Both chassis plant 160 crops a game, harvest 160 times, and water about 500 times; the references cut 593.1 units to our 511.4, which is 3.70 against 3.19 units per planting.",
+  "driver_seen": "Fertiliser applications: 41.2 per game for the references against 0.0 for us in all 16 clusters and all three references. In this engine a watering inside the maturity window adds one unit to a plant and two if the plant is fertilised, so the whole yield difference has a named cause rather than being an unexplained residual.",
+  "feasibility_bound_failed": "The references reach 15 workers and 4 unlocked quadrants against our 13 and 3. The preregistration says that if their output rides on more crew the lever is resource scale and this card stops, so it stops. That is the pre-declared rule being honoured, not an escape: a fertiliser rule costs labour, and we are the side with less of it.",
+  "separate_channel_observed_not_pursued": "Wheat flow that never reaches a sale is larger for us in 16 clusters of 16: harvested plus bought minus sold is 361 units a game against their 320. Some of that is the references reselling, which the previous card showed is cash-neutral, and some is end-of-day shed overflow, which this instrument cannot separate. It is recorded so the next question can be framed, and it is explicitly not evidence for anything in this card.",
+  "instrument_notes": "Plantings equal harvests for both chassis, which is what one expects of a non-recurring crop where every planting is eventually cut. About 4,700 watched actions per seat ended in an engine no-op, mostly waterings of already-watered tiles; the count of tile positions the instrument could not read was zero, and the cash identity closed at exactly zero on all 96 seat-episodes."
+ },
+ "decision": "Stop at Stage A. The unique change this card was scoped to, choosing which crop goes on tiles the tape already reaches, would have to buy the labour it needs, and buying labour is the resource-scale lever other cards closed. No candidate code was written and nothing was uploaded.",
+ "next_question": "Fertiliser is the named cause of the entire yield difference and we apply none, so the question for a new card is whether the two labour units of a fertilise action can be paid for out of work our tape already spends elsewhere, measured rather than assumed: what does a FERTILIZE action displace on a worker that currently waters or passes, and does the resulting +1 unit per plant survive that displacement? That is a different unique change from this card's, on a different part of the plan, so it needs its own registration and its own seeds.",
  "submission_capable": true,
  "distance_to_upload": "Stage A attributes the output difference and may stop the card with no code. Stage B writes one planting-allocation rule in root main.py. Stage C is a pinned-world discovery gate against our own parent. Stage D is the preregistered direct head to head against the frozen repaired Pipe7 promotion control, then the release checklist. Nothing in this file authorises an upload.",
 

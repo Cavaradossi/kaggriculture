@@ -1081,12 +1081,14 @@
     "wheat_output_source": {
       "card": "CARD-WHEAT-OUTPUT-SOURCE-20260919",
       "branch": "exp/win/wheat-output-source",
-      "stage_A_measurement": {"lo": 7060, "hi": 7075, "sealed_unread": true,
-        "planned_use": "16 clusters, three references against our production in one market"},
-      "stage_C_discovery": {"lo": 7076, "hi": 7091, "sealed_unread": true,
-        "planned_use": "16 clusters, candidate against its own parent"},
-      "stage_D_promotion": {"lo": 6816, "hi": 6879, "sealed_unread": true,
-        "planned_use": "64 clusters, direct head to head against the frozen repaired Pipe7 control"},
+      "stage_A_measurement": {"lo": 7060, "hi": 7075, "consumed": true,
+        "planned_use": "16 clusters by 3 references, 48 episodes, 104.3 seconds"},
+      "stage_C_discovery": {"lo": 7076, "hi": 7091, "sealed_unread": true, "released_unused": true,
+        "planned_use": "none. The card stopped at Stage A, so these clusters stay unseen"},
+      "stage_D_promotion": {"lo": 6816, "hi": 6879, "sealed_unread": true, "released_unused": true,
+        "planned_use": "none. Still the reserved candidate gate for the next PRODUCTION_CANDIDATE"},
+      "status": "DECIDED_STOP_AT_STAGE_A_WHOLE_GAP_IS_YIELD_PER_PLANTING_AND_THEY_RUN_MORE_CREW",
+      "outcome_note": "48 episodes, zero failures, cash identity closed on all 96 seat-episodes, 104.3 seconds. Plantings, harvests and waterings are equal between our tape and the references; the whole 81.6 unit wheat gap is yield per planting and the visible driver is 41.2 fertilise applications a game against our zero. They also reach two more workers and one more quadrant, which is the resource-scale case this card pre-declared as a stop, so no candidate was written.",
       "note": "Registered 2026-09-19 before any measurement code was written. 7060-7075 was released unread by CARD-WHEAT-BOOK-PROFITABILITY-20260919, which stopped at its Stage A and never played it; that release is recorded on the unmerged branch exp/win/wheat-book-profitability, so the two branches both touch this file and must be merged in order. 6816-6879 stays the single reserved candidate gate."
     },
     "tape_order_repair": {
