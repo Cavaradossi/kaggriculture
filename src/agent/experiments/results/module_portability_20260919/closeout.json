@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "module_portability_closeout",
+  "card_id": "CARD-MODULE-PORTABILITY-TRIAGE-20260919",
+  "status": "DECIDED_STOP_NO_CROSS_CHASSIS_SURVIVOR",
+  "scope": "compatibility matrix -> migration gate -> composition gate",
+  "module": "PIPE7_TERMINAL_DOMINANCE_CERTIFICATE",
+  "parents": {
+    "pipe7_repaired": {
+      "path": "src/agent/experiments/results/oss_late_v45_screen/pipe7_repaired_main.py",
+      "terminal_module_markers": {
+        "START, FINAL = (712, 718)": true,
+        "def dominates(": true,
+        "def plan_terminal(": true,
+        "def terminal_action(": true
+      },
+      "module_present": true,
+      "independent_migration": false
+    },
+    "ahmed_v46": {
+      "path": "src/agent/experiments/candidates/v46_module_attribution/v46_full.py",
+      "terminal_module_markers": {
+        "START, FINAL = (712, 718)": true,
+        "def dominates(": true,
+        "def plan_terminal(": true,
+        "def terminal_action(": true
+      },
+      "module_present": true,
+      "independent_migration": false
+    }
+  },
+  "migration": {
+    "status": "NOT_PROVEN",
+    "distinct_parent_count": 2,
+    "independent_migrations": 0,
+    "decision": "Shared parent presence is not a portability proof."
+  },
+  "composition": {
+    "status": "NOT_AUTHORIZED",
+    "pairs_tested": [],
+    "reason": "No module passed the preregistered cross-chassis migration gate."
+  },
+  "production": {
+    "changed": false,
+    "upload_authorized": false,
+    "next_card": "STOP_AND_REPORT"
+  }
+}

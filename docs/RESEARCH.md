@@ -1,5 +1,24 @@
 # Kaggriculture Research Portfolio
 
+## 模块可移植性三步法收口（2026-09-19）
+
+`CARD-MODULE-PORTABILITY-TRIAGE-20260919` 已完成收口。兼容矩阵、迁移闸门和
+组合闸门的机器可读证据分别见：
+
+- `src/agent/experiments/results/module_portability_20260919/compatibility_matrix.json`
+- `src/agent/experiments/results/module_portability_20260919/closeout.json`
+- `tools/module_portability.py`
+- `tools/module_portability_closeout.py`
+
+结果为 `DECIDED_STOP_NO_CROSS_CHASSIS_SURVIVOR`。审计的 Pipe7 与 V46 都已经包含
+同一类 `START=712..FINAL=718` 终局规划器、`dominates()`、`plan_terminal()` 和
+`terminal_action()`；这证明共同存在或血缘重叠，**不**证明把该模块独立迁移到两个
+父包后仍无退化。没有候选完成两次独立的 parent-continuation migration pass。
+
+因此第三步组合消融按预注册闸门记为 `NOT_AUTHORIZED`，实际组合数为 0。不能把
+“模块已在两个包里”改写成跨底盘成功，也不能把历史 V39/V41 无效组合实验重新包装
+为本轮组合证据。生产、production、incumbent 和上传状态均未改变。
+
 ## 当前研究卡状态（2026-09-19，模块可移植性三步法）
 
 本轮按“兼容矩阵 → 单模块迁移 → 组合消融”执行了第一步，并复核了现有单模块
