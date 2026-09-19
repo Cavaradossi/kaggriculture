@@ -1,0 +1,95 @@
+{
+  "card_id": "CARD-JOB-ORDER-RESEQUENCING-20260919",
+  "registered_at_utc": "2026-09-19T14:40:00+00:00",
+  "title": "Re-sequence each worker's day over the same jobs: is the walking cost in the order rather than the route?",
+  "method_family": "operations research and search, first card of the round the operator ruled in at 2026-09-19 14:20Z",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "P0 is an offline distance measurement and costs minutes. If it passes, one to two days of build for the re-sequencer plus its P1 gate, then about 25 minutes of paired episodes for P2 and P3, then the release checklist. The competition closes 2026-09-30 23:59 UTC and a readable public score needs the upload decided by about 09-25.",
+  "branch": "exp/win/job-order-resequencing",
+  "worktree": "D:/project/Kaggriculture.job-order-resequencing",
+  "problem_map_contract": "docs/PROBLEM_MAP.md SCHED-01 (cross-turn resource and deadline scheduling) with ASSIGN-01 (unit to task) untouched; TAPE-01 supplies the job set and its tiles. SCHED-01's standing pre-build measure, the worker-turn census added to PROBLEM_MAP by CARD-TAPE-SEQUENCE-EXECUTOR-20260919, is consumed here as an input, not as the stop gate.",
+  "parent_base_ruling": "Operator ruling 2026-09-19 13:03Z, in force: the Git entry point (root main.py plus actions.json, 13 tapes x 719 steps, sha256 978925b8f2e1...) is the only parent package and the only promotion control. The live V49 archive is neither parent nor control. No submission slot is touched by this registration.",
+  "inherited_assets_used": [
+    "tools/tape_walking_census.py from main (CARD-TAPE-SEQUENCE-EXECUTOR-20260919): the forced-plan episode harness, the post-action record pairing, and the per-worker job-tile extraction. This card imports it rather than rewriting the skeleton, which is the recorded repetition hazard.",
+    "the claim, reserve and refund pattern and the verb preconditions from src/agent/experiments/worker_task_queue/dispatch.py on branch exp/win/worker-task-queue-assignment, ported selectively.",
+    "tools/tape_panel.py as the standing silent-PASS guard on any built candidate."
+  ],
+  "observation_that_motivates_it": "The census measured 86,808 worker-turns of the inherited tapes: 48.7 percent work, 43.7 percent walking, 5.8 percent idle with a job still pending, and only 1.3 percent walking that moves away from the next job. So the routes are already shortest paths to whatever the recording decided to do next. The remaining question about the walking share is not the route but the sequence: recorded jobs are done in the order the recording did them, and an order was chosen by a human or a search whose objective is unknown to us.",
+  "research_question": "If each worker keeps exactly its own recorded set of jobs for a day but is allowed to do them in a different order, how much walking does the better order save, and does the freed time turn into money?",
+  "hypothesis": "Part of the 43.7 percent walking share is an artefact of the recorded order rather than of the geometry. Re-ordering the same jobs spatially should cut intra-day travel; the cut is what the card prices first, because walking turns are the only resource a re-sequencer can free.",
+  "falsifiable_predictions": {
+    "P0_routing_ceiling_offline": "Offline, per worker-day of the thirteen plans: take the day's job tiles in recorded order and measure the walked distance, then measure the distance of the best route over the same multiset of tiles from the same start position. Best route means an exact Held-Karp optimum whenever the day holds at most twelve jobs, and nearest-neighbour plus two-opt when it holds more. No time windows, no other workers, no engine: this is deliberately an upper bound, because it is the most a feasible re-sequencer could ever save. Fund the build only if pooled saved distance is at least 25 percent of intra-day job walking and at least 20 percent within each of the two plans the router selects most often. Below the bar: DECIDED_NOT_FUNDED, nothing is built, and the re-sequencing sub-channel of the operations-research family closes on measurement. Report the number, the per-plan split, and how many worker-days were solved exactly either way.",
+    "P1_feasible_resequencing_quality": "Only if P0 passes. In the control's own situation (same seed, same seat, same opponent), the built re-sequencer must complete at least 95 percent of the day's recorded jobs per worker-day, emit zero illegal verbs and zero crashes, keep final cash within 5 percent of the control, and reduce the measured turns-per-completed-job. A re-sequencer that saves walking by not doing the jobs is caught by the first clause, which is the failure mode the previous two cards made expensive.",
+    "P2_cash_non_inferiority": "Against the promotion control on the same seeds, two examiners with hash-verified sources, two disjoint bands of twelve seed clusters each: mean paired final-cash difference not negative by more than 1,000, i.e. the one-sided 95 percent cluster-level lower bound above minus 1,000 on both bands, with zero illegal actions and zero crashes. A standard error so large that 1,000 is unresolvable is reported as INSUFFICIENT_POWER, which is not a pass.",
+    "P3_paired_improvement": "The round's success criterion, stated as an effect size: the cluster-level one-sided 95 percent lower bound of the paired final-cash difference must be above zero on at least one band, and the walking share of worker-turns must fall by at least half of what P0 predicted. Passing P1 and P2 without P3 is a rebuild of the same behaviour in a different order, which is not an increment and does not authorise an upload.",
+    "what_would_falsify_the_whole_channel": "P0 passing while P1 cannot keep the jobs, or P1 passing while P2 fails. Either means the recorded order is load-bearing for a reason the distance view cannot see, which is the deadline structure: watering windows, feeding days and growth timing are what the sequence actually encodes. That result closes re-sequencing and says so in those terms."
+  },
+  "single_behavioural_change": "The order in which a worker performs its own recorded jobs within a day. The job set, the job tiles, the purchases, the hiring, the market block, the shop routing, the five inherited repairs and the terminal liquidation stay byte-identical to the parent, which is what keeps this card clear of the coupling that bankrupted CARD-WORKER-TASK-QUEUE-20260919: the same work volume is still on the books, so the same spending is still justified.",
+  "code_layer_built_or_changed": {
+    "tools/tape_resequencing_ceiling.py_new": "P0. Imports the census harness to get per-worker-day job tiles, computes recorded distance and optimal or two-opt distance over the same tiles, reports pooled and per-plan saving, and writes the funding verdict. Standard library only, offline only.",
+    "src/agent/experiments/job_order_resequencing/jobs.py_new": "Compile one plan into per-worker, per-day job lists with their recorded tiles, verb, args and the deadlines each verb depends on, so a re-ordered plan can be checked against the engine's own preconditions rather than against a guess.",
+    "src/agent/experiments/job_order_resequencing/resequencer.py_new": "Choose the next job for a worker from its own pending day list by feasible nearest target, with the claim, reserve and refund pattern ported forward, deterministic tie-breaks, a deadline guard that keeps a job whose window is closing ahead of nearer work, and no search over futures.",
+    "src/agent/experiments/job_order_resequencing/candidate_entry.py_new": "Submission-shaped entry that imports the parent module by path and replaces only the worker verb source, same tape file, no absolute paths, no file writes, no network, exception fallback to the parent's pass shape.",
+    "tools/resequence_paired_eval.py_new": "Paired candidate-versus-control run on the registered bands reporting per-cluster final cash, completed jobs against the day's job set, walking share, turns per completed job, illegal and crash counts and turn latency, with cluster-level means and standard errors.",
+    "tests_new": "A discriminating test per claim: the router must return the known optimum on a hand-solvable day; a job whose window closes must jump ahead of nearer work; dropping a job must be counted as a missed job, not as saved walking; the entry must fail closed to the pass shape on a truncated observation."
+  },
+  "frozen_parent_and_examiners": {
+    "parent_and_promotion_control": "root main.py plus actions.json at this commit, hash recorded in every result file.",
+    "examiners": "Two examiners per band from replay_catalog/opponent_shelf.json whose row hashes verify at run time, behaviourally unlike the parent so shared-market mirroring cannot carry the result. Builtin PASS is an identity probe only. Examiner count is not independence, so each examiner's source lineage is recorded beside its result."
+  },
+  "inputs_outputs": {
+    "inputs": "actions.json, live own-farm observation, private inventory and shed, public prices, the plan index the inherited router already chose.",
+    "outputs": "P0: a distance-saving report and a funding verdict. If funded: per-turn schema-valid actions of the same shape as the parent's, plus the compiled job lists with source hashes and counts."
+  },
+  "data_split": {
+    "unit": "Seed cluster. Two seats of one episode are not two samples.",
+    "band_a": "Twelve seed clusters, the same ids used by CARD-TAPE-COMPILER-LAYER-20260919 and CARD-WORKER-TASK-QUEUE-20260919 where legal, so paired numbers stay comparable with what is already on record. Reuse is stated in the result file and a reused seed is never counted as independent.",
+    "band_b": "Twelve disjoint seed clusters never opened before, opened once per stage.",
+    "p0_seeds": "Seed 34000 only, a cluster id reused from CARD-TAPE-COMPILER-LAYER-20260919, declared as not independent. P0 measures the recording, not a candidate.",
+    "exclusions": "No validation self-play. Candidate-versus-candidate pairs are dropped. Nothing is tuned on band_b. actions.json is content, not a fitted model."
+  },
+  "metrics": {
+    "primary": "Paired final cash per seed cluster against the promotion control, cluster-level mean and standard error.",
+    "mechanism": "Intra-day job walking distance saved, walking share of worker-turns, completed jobs against the day's job set, turns per completed job, missed or expired jobs, illegal and crash counts.",
+    "safety": "The five parent repairs must still fire under the candidate, each shown by a test; the silent-PASS guard in tools/tape_panel.py must pass on the built package.",
+    "budget": "p95 and maximum wall time per turn, total episode seconds."
+  },
+  "budgets": {
+    "p0": "Thirteen reference replays plus the routing computation, wall cap 15 minutes, single process, streamed per worker-day so memory stays flat.",
+    "build": "Jobs, re-sequencer and entry within two working days. If the deadline guard needs more than about 600 lines to express, stop and report the shape of the problem instead of growing it.",
+    "evaluation": "Only after P1 passes. Two bands x twelve clusters x two arms x two examiners = 96 episodes, about 25 minutes per pass at the measured rate, wall cap 60 minutes, concurrency four via ProcessPoolExecutor with the spawn start method, because IsolatedFileAgent cannot be built inside a multiprocessing.Pool child.",
+    "abort": "Any stage exceeding its stated wall clock stops and reports where it stopped."
+  },
+  "continue_conditions": [
+    "P0 at or above the bar with the per-plan split and the exact-solve share reported -> build and run P1.",
+    "P1 passing -> open the registered bands for P2, then P3.",
+    "P2 and P3 passing -> release checklist, behaviour identity under one probe protocol, quota and latest-two inspection, then the upload decision stated on this card."
+  ],
+  "stop_conditions": [
+    "P0 below the bar: DECIDED_NOT_FUNDED. No build, no candidate, no evaluation, and the card reports the saving per plan as the closing measurement.",
+    "P1 fails: the re-sequencer is wrong, not the hypothesis. Fix attempts capped at three; after that stop and report and measure nothing downstream.",
+    "P2 fails by more than the margin on either band: stop, ship nothing, report which deadline class cost the cash.",
+    "P3 fails: a different order that earns the same is not an increment. Stop and report, no upload.",
+    "Any illegal action or crash anywhere: stop that stage immediately.",
+    "Wall time outside budget: stop; a slower policy is a different, disqualifying object.",
+    "A panel saturated with no resolution is reported as a diagnosis, never as candidate ranking or acceptance."
+  ],
+  "deliverables": [
+    "This preregistration, committed before the ceiling measurement and before any implementation.",
+    "The P0 artifact: recorded versus optimal intra-day distance per plan, the exact-solve share, and the funding verdict it forces.",
+    "If funded: jobs compiler, re-sequencer and candidate entry with a discriminating test per claim, and the P1 record.",
+    "If P1 passes: the paired band record with cluster statistics for P2 and P3.",
+    "A decision file naming which condition fired with its numbers, integrated into docs/RESEARCH.md, and docs/MODELING.md only if the conclusion about what the recorded sequence encodes changes.",
+    "Only if every gate passes: a package candidate under the release checklist and the upload entry in docs/SUBMISSIONS.md."
+  ],
+  "known_blockers_and_risks": [
+    "P0 ignores deadlines on purpose, so it is an upper bound. A generous upper bound that still fails is decisive; a passing upper bound proves nothing except that the build is worth two days.",
+    "The likely reason a better-looking order loses money: the recording's order is a schedule, not a route. Watering windows, feeding days, growth timing and the shed's one-item-per-day behaviour all depend on when a job happens, not on how far the walk was.",
+    "CARD-WORKER-TASK-QUEUE-20260919 established that a layer which delivers less work than the recording bought for goes broke; this card keeps the job set fixed so that failure mode is structural rather than incidental, and P1's first clause measures it directly.",
+    "The recorded tiles must still satisfy their verb's precondition at the new arrival time. Where they no longer do, the re-sequencer must report a missed job, and a card that hides misses as savings is the failure this test exists to catch.",
+    "Tapes compiled by tools/tape_compile.py are one step late because of that tool's unfixed indexing defect; only the shipped actions.json, verified decision-indexed by the HIRE pattern, may be a job source here.",
+    "The inherited entry point still carries no Apache attribution or change notice for its 224 inherited lines. That blocks any upload from this line independently of this card's result and is stated so it cannot be discovered late."
+  ],
+  "status": "REGISTERED_PREREG_COMMITTED_AWAITING_P0"
+}
