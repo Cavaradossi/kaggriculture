@@ -1,0 +1,415 @@
+{
+  "card": "CARD-TOP-TIER-CASH-PROVENANCE-20260919",
+  "class": "FOUNDATION",
+  "coverage": {
+    "our_games_against_current_top_15": 0,
+    "our_own_episodes": 53,
+    "seat_games_total": 202,
+    "top_tier_episodes": 48,
+    "top_tier_teams_profiled": 15,
+    "worst_ambiguous_money_steps_per_seat_game": 290
+  },
+  "decided_at_utc": "2026-09-19T04:27:21.091576+00:00",
+  "decision": "DECIDED_STOP_AND_REPORT_NO_MECHANISM_DIFFERENCE_AND_NO_LADDER_OVERLAP",
+  "field_band_all_profiled_seats": {
+    "fertilize": {
+      "max": 222,
+      "mean": 131.35,
+      "median": 123,
+      "min": 42,
+      "p25": 106,
+      "p75": 166
+    },
+    "final_cash": {
+      "max": 152246.0,
+      "mean": 98981.21,
+      "median": 98651.0,
+      "min": 34543.0,
+      "p25": 84937.0,
+      "p75": 111655.0
+    },
+    "harvest": {
+      "max": 582,
+      "mean": 482.74,
+      "median": 477,
+      "min": 276,
+      "p25": 475,
+      "p75": 499
+    },
+    "hire_orders": {
+      "max": 321,
+      "mean": 284.0,
+      "median": 285,
+      "min": 206,
+      "p25": 268,
+      "p75": 291
+    },
+    "land_orders": {
+      "max": 10,
+      "mean": 2.48,
+      "median": 2,
+      "min": 2,
+      "p25": 2,
+      "p75": 3
+    },
+    "plant": {
+      "max": 359,
+      "mean": 245.26,
+      "median": 238,
+      "min": 137,
+      "p25": 238,
+      "p75": 248
+    },
+    "quadrants": {
+      "max": 4,
+      "mean": 3.16,
+      "median": 3,
+      "min": 3,
+      "p25": 3,
+      "p75": 3
+    },
+    "sell_orders": {
+      "max": 3172,
+      "mean": 412.61,
+      "median": 360,
+      "min": 117,
+      "p25": 308,
+      "p75": 442
+    },
+    "water": {
+      "max": 1544,
+      "mean": 1137.33,
+      "median": 1102,
+      "min": 752,
+      "p25": 1099,
+      "p75": 1169
+    },
+    "workers": {
+      "max": 15,
+      "mean": 12.0,
+      "median": 12,
+      "min": 9,
+      "p25": 11,
+      "p75": 13
+    }
+  },
+  "instrument_defects_recorded": [
+    "The preregistered exhaustive money-identity closure cannot be evaluated on recorded replays the way it is on engine runs: the residual is zero by construction because each step's trade bucket is defined from that step's own money delta, so it cannot fail and is not a gate. Reported as DESIGN_INVALID for that gate; ranking used only directly recorded quantities.",
+    "Atomic spend cannot be attributed step-wise: 2 of 2 quadrant growths per game usually carry no BUY_LAND order in the same recorded action, and roughly half the hand growths carry no same-step HIRE order, so the hire and land buckets and the sell/purchase split are indicative only.",
+    "Some recorded actions contain an INVALID verb, which is consistent with the recorded action not always being the executed one."
+  ],
+  "kind": "top_tier_cash_provenance_decision",
+  "next_question": "Whether the remaining 696.8 ladder points are reachable at all without being paired into the top pool. The observable search that could answer it from inside the repository is finished; the answer now depends on live pairings, which is an observation, not an experiment we can run.",
+  "our_profile": {
+    "ambiguous_money_steps_mean": 238.9,
+    "episodes": 53,
+    "final_animals": 0.0,
+    "final_fertilised_tiles": 0.0,
+    "final_planted_tiles": 1.13,
+    "final_quadrants": 3.28,
+    "final_shed_units": 0.0,
+    "final_workers": 12.57,
+    "margin_mean": 7729.9,
+    "order_BUY_ANIMAL": 12.3,
+    "order_BUY_LAND": 2.3,
+    "order_BUY_PRODUCT": 75.1,
+    "order_BUY_SEED": 185.7,
+    "order_HIRE": 279.4,
+    "order_SELL": 347.8,
+    "provenance_reference": {
+      "hire_spend": 3930.6,
+      "land_spend": 0.0,
+      "mixed_trade_net": 43582.5,
+      "purchase_cost": -21182.1,
+      "sell_credit": 37936.3
+    },
+    "rank": null,
+    "reward_mean": 101770.3,
+    "sell_units_by_product": {
+      "CARROT": 100.2,
+      "EGG": 78.7,
+      "FERTILIZER": 1224.2,
+      "MELON": 72.0,
+      "MILK": 239.6,
+      "STRAWBERRY": 1135.1,
+      "TOMATO": 80.0,
+      "WHEAT": 1609.1,
+      "WOOL": 363.5
+    },
+    "team": "OnlyFarms",
+    "wins": 49,
+    "work_COLLECT_FERTILIZER": 393.5,
+    "work_DROP": 44.3,
+    "work_FERTILIZE": 106.2,
+    "work_HARVEST": 485.6,
+    "work_PASS": 550.6,
+    "work_PICKUP": 197.5,
+    "work_PLACE": 110.8,
+    "work_PLANT": 239.1,
+    "work_WATER": 1115.2
+  },
+  "preregistered_prediction_verdict": {
+    "prediction": "the top tier's cash difference is carried mostly by resource scale and per-tile output, and every action category they use also appears in our family's traces",
+    "scale_part_of_prediction": "FALSIFIED: the current top 15 and our live submission sit inside the same band on every observable resource and action variable, and our own mean final cash of 101770 sits mid-band against sampled top-15 means from 93030 to 109205",
+    "shared_category_part_of_prediction": "HOLDS: no action verb, crop, purchase class or market order appears in a top-tier trace and is absent from ours; nothing new to absorb",
+    "single_factor_share_rule_met": false
+  },
+  "quadrant_asymmetry": {
+    "our_3_versus_3_quadrants": {
+      "games": 164,
+      "mean_margin": 0.0,
+      "wins": 82
+    },
+    "our_3_versus_4_quadrants": {
+      "games": 6,
+      "mean_margin": 10113.5,
+      "wins": 5
+    },
+    "our_4_versus_3_quadrants": {
+      "games": 6,
+      "mean_margin": -10113.5,
+      "wins": 1
+    },
+    "our_4_versus_4_quadrants": {
+      "games": 26,
+      "mean_margin": 0.0,
+      "wins": 13
+    }
+  },
+  "schema_version": 1,
+  "stop_conditions_triggered": [
+    "No single factor carries 0.6 of any measured difference because no measured difference survives the band overlap.",
+    "The card found neither an absent mechanism nor a scale lead, so its own stop rule applies: report, do not build a candidate here."
+  ],
+  "top_tier_means": {
+    "Arda Ceylan": {
+      "episodes": 5,
+      "final_quadrants": 3.0,
+      "final_workers": 10.8,
+      "margin_mean": 1502.4,
+      "order_HIRE": 289.0,
+      "order_SELL": 463.8,
+      "rank": 10,
+      "reward_mean": 102409.0,
+      "wins": 3,
+      "work_FERTILIZE": 151.6,
+      "work_HARVEST": 522.0,
+      "work_PLANT": 303.4,
+      "work_WATER": 1469.8
+    },
+    "DSM": {
+      "episodes": 7,
+      "final_quadrants": 3.0,
+      "final_workers": 11.0,
+      "margin_mean": -633.0,
+      "order_HIRE": 291.7,
+      "order_SELL": 1600.9,
+      "rank": 2,
+      "reward_mean": 94869.4,
+      "wins": 3,
+      "work_FERTILIZE": 160.6,
+      "work_HARVEST": 529.0,
+      "work_PLANT": 315.3,
+      "work_WATER": 1419.1
+    },
+    "Excluding": {
+      "episodes": 5,
+      "final_quadrants": 3.0,
+      "final_workers": 11.2,
+      "margin_mean": -1047.4,
+      "order_HIRE": 293.8,
+      "order_SELL": 316.2,
+      "rank": 14,
+      "reward_mean": 97560.6,
+      "wins": 2,
+      "work_FERTILIZE": 201.2,
+      "work_HARVEST": 493.0,
+      "work_PLANT": 253.2,
+      "work_WATER": 1111.2
+    },
+    "Majkel1337": {
+      "episodes": 7,
+      "final_quadrants": 3.0,
+      "final_workers": 11.0,
+      "margin_mean": 5449.6,
+      "order_HIRE": 292.9,
+      "order_SELL": 362.3,
+      "rank": 1,
+      "reward_mean": 99553.3,
+      "wins": 6,
+      "work_FERTILIZE": 163.1,
+      "work_HARVEST": 489.7,
+      "work_PLANT": 294.1,
+      "work_WATER": 1347.1
+    },
+    "Orbital Terraformer": {
+      "episodes": 6,
+      "final_quadrants": 3.0,
+      "final_workers": 11.0,
+      "margin_mean": 7624.7,
+      "order_HIRE": 288.5,
+      "order_SELL": 553.8,
+      "rank": 7,
+      "reward_mean": 108261.7,
+      "wins": 5,
+      "work_FERTILIZE": 168.3,
+      "work_HARVEST": 489.0,
+      "work_PLANT": 292.3,
+      "work_WATER": 1377.7
+    },
+    "Otter Vibe": {
+      "episodes": 7,
+      "final_quadrants": 3.0,
+      "final_workers": 12.0,
+      "margin_mean": 3790.3,
+      "order_HIRE": 305.3,
+      "order_SELL": 255.4,
+      "rank": 12,
+      "reward_mean": 102253.1,
+      "wins": 4,
+      "work_FERTILIZE": 206.0,
+      "work_HARVEST": 525.9,
+      "work_PLANT": 222.3,
+      "work_WATER": 1073.7
+    },
+    "Planned Economy": {
+      "episodes": 5,
+      "final_quadrants": 3.0,
+      "final_workers": 12.6,
+      "margin_mean": 1192.0,
+      "order_HIRE": 272.6,
+      "order_SELL": 221.4,
+      "rank": 9,
+      "reward_mean": 101084.0,
+      "wins": 4,
+      "work_FERTILIZE": 149.8,
+      "work_HARVEST": 451.2,
+      "work_PLANT": 179.0,
+      "work_WATER": 964.6
+    },
+    "QQ": {
+      "episodes": 4,
+      "final_quadrants": 3.0,
+      "final_workers": 13.0,
+      "margin_mean": 4051.2,
+      "order_HIRE": 318.0,
+      "order_SELL": 314.8,
+      "rank": 13,
+      "reward_mean": 107840.2,
+      "wins": 2,
+      "work_FERTILIZE": 186.8,
+      "work_HARVEST": 499.0,
+      "work_PLANT": 223.5,
+      "work_WATER": 1060.0
+    },
+    "Sida Zuo": {
+      "episodes": 6,
+      "final_quadrants": 3.0,
+      "final_workers": 11.0,
+      "margin_mean": -2656.0,
+      "order_HIRE": 287.0,
+      "order_SELL": 278.5,
+      "rank": 8,
+      "reward_mean": 107295.3,
+      "wins": 1,
+      "work_FERTILIZE": 151.5,
+      "work_HARVEST": 476.0,
+      "work_PLANT": 227.3,
+      "work_WATER": 1087.2
+    },
+    "SpaTaro": {
+      "episodes": 4,
+      "final_quadrants": 3.0,
+      "final_workers": 9.75,
+      "margin_mean": 6138.2,
+      "order_HIRE": 281.0,
+      "order_SELL": 348.8,
+      "rank": 3,
+      "reward_mean": 102737.5,
+      "wins": 3,
+      "work_FERTILIZE": 118.2,
+      "work_HARVEST": 445.8,
+      "work_PLANT": 271.0,
+      "work_WATER": 1249.8
+    },
+    "THIRD FARM CLUB": {
+      "episodes": 5,
+      "final_quadrants": 3.0,
+      "final_workers": 12.4,
+      "margin_mean": -4992.4,
+      "order_HIRE": 287.0,
+      "order_SELL": 239.0,
+      "rank": 4,
+      "reward_mean": 109205.0,
+      "wins": 3,
+      "work_FERTILIZE": 178.8,
+      "work_HARVEST": 453.6,
+      "work_PLANT": 248.2,
+      "work_WATER": 1124.8
+    },
+    "THUNDER THUNDER": {
+      "episodes": 5,
+      "final_quadrants": 3.0,
+      "final_workers": 11.2,
+      "margin_mean": -1232.8,
+      "order_HIRE": 271.2,
+      "order_SELL": 395.4,
+      "rank": 11,
+      "reward_mean": 93376.4,
+      "wins": 3,
+      "work_FERTILIZE": 118.4,
+      "work_HARVEST": 477.0,
+      "work_PLANT": 247.2,
+      "work_WATER": 1036.2
+    },
+    "Unknown Mother-Goose": {
+      "episodes": 6,
+      "final_quadrants": 3.0,
+      "final_workers": 11.33,
+      "margin_mean": 2318.7,
+      "order_HIRE": 286.7,
+      "order_SELL": 421.7,
+      "rank": 6,
+      "reward_mean": 93030.2,
+      "wins": 4,
+      "work_FERTILIZE": 172.2,
+      "work_HARVEST": 469.8,
+      "work_PLANT": 262.8,
+      "work_WATER": 1226.5
+    },
+    "binghua": {
+      "episodes": 4,
+      "final_quadrants": 3.0,
+      "final_workers": 13.0,
+      "margin_mean": 3905.2,
+      "order_HIRE": 319.2,
+      "order_SELL": 312.0,
+      "rank": 15,
+      "reward_mean": 98418.8,
+      "wins": 3,
+      "work_FERTILIZE": 190.5,
+      "work_HARVEST": 515.0,
+      "work_PLANT": 239.2,
+      "work_WATER": 1050.2
+    },
+    "ymg_aq": {
+      "episodes": 6,
+      "final_quadrants": 3.0,
+      "final_workers": 11.0,
+      "margin_mean": -571.0,
+      "order_HIRE": 286.7,
+      "order_SELL": 464.2,
+      "rank": 5,
+      "reward_mean": 103257.0,
+      "wins": 1,
+      "work_FERTILIZE": 210.3,
+      "work_HARVEST": 449.5,
+      "work_PLANT": 244.0,
+      "work_WATER": 1007.5
+    }
+  },
+  "what_this_cannot_see": [
+    "Allocation quality: within the shared band, the field differs in when it plants, waters, sells and hires. That is the only unexplained remainder, and this census cannot price it.",
+    "Any closed-loop evidence against the current top 15, because our submission has not been paired with a single one of them in the sampled window. Their code is not public to us, so local pairing is also impossible."
+  ]
+}

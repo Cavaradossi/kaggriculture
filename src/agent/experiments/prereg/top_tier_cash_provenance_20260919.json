@@ -1,71 +1,68 @@
 {
-  "card_id": "CARD-TOP-TIER-CASH-PROVENANCE-20260919",
-  "title": "Where today's top tier gets its money: six-site cash provenance and resource scale measured on their own public episodes",
-  "branch": "exp/win/top-tier-live-census",
-  "preregistered_at_utc": "2026-09-19T04:05:00+00:00",
-  "class": "FOUNDATION",
-  "status": "PLAN_READY",
-  "submission_capable": false,
-  "distance_to_upload": "two cards away: this census selects one mechanism, a following PRODUCTION_CANDIDATE card must build it and pass the closed-loop gates",
-  "problem_ids": ["MECH-01", "ECON-01", "MARKET-01", "OPP-01", "EVAL-01"],
-
-  "portfolio_synthesis_that_selected_this": {
-    "decision_moment_utc": "2026-09-19T03:58:00+00:00",
-    "what_the_last_three_cards_established": "Cash-conversion attribution, purchase-feasibility census, wheat-book profitability and wheat-output source all decided inside one reference family: our production tape against Pipe7, V46 and V49, which share lineage and show near-identical wheat figures (V46 and Pipe7 gave the same units gap to four decimals). The gap inside that family is throughput scale: harvest units per planting, bought with fertiliser applications, on one extra quadrant and two extra workers.",
-    "why_that_family_is_no_longer_the_right_reference": "Leaderboard snapshot captured 2026-09-19T03:53Z: our live V49 sits at 2531.6 while the leader Majkel1337 is at 3250.7 and every team in the visible top 13 is at or above 3015. The measured intra-family differences we have been closing are worth tens of BT points; the standing gap to the tier we must actually beat is about 700 points. No mechanism attributed so far has been measured against that tier.",
-    "why_not_another_guessed_mechanism": "Guessing a mechanism from the intra-family evidence would extrapolate from a reference class we are already a member of. The cheapest way to stop guessing is to look at the tier in question, whose episodes are public and whose behaviour is directly observable.",
-    "the_measurement_that_must_come_first": "Whether the top tier's cash arrives through the same six engine sites on a larger resource base, or through an action category absent from everything we hold. Those two answers lead to different next cards, and only one of them is reachable inside the remaining time.",
-    "why_this_is_a_foundation_card_and_not_a_sixth_diagnostic": "It is bounded, parse-only, consumes no gate seeds, produces no candidate and cannot authorise an upload. Its deliverable is a ranked list of measured differences with effect sizes, from which the next PRODUCTION_CANDIDATE is chosen by evidence rather than by habit.",
-    "time_and_budget_context": "Official close is 2026-09-25; a readable-score upload needs roughly five days of public convergence, so the last useful self-developed candidate must be gated by about 2026-09-21. This card is capped at one working session of wall clock and about 2 GB of replay downloads so that it cannot eat that window."
-  },
-
-  "observation": [
-    "Leaderboard snapshot captured 2026-09-19T03:53Z (tools.kaggle_cli.run_kaggle competitions leaderboard --show): rank 1 Majkel1337 3250.7, rank 2 DSM 3148.7, rank 3 THIRD FARM CLUB 3110.9, rank 4 SpaTaro 3106.2, and every team in the returned top 13 at or above 3015.1.",
-    "Submission list captured 2026-09-19T03:52Z: our live V49 (56344682) is 2531.6 and still moving; V46 (56289850) 2378.0; Pipe7 (56280528) 2244.6 is out of the latest-two slot.",
-    "The engine pinned at kaggle-environments 1.32.7 changes a farm's money at exactly six sites, all reached only from market processing: SELL credit, BUY_PRODUCT, BUY_SEED, BUY_ANIMAL cost, hire cost, and buy-land cost. Any final cash difference must therefore be one of those four classes plus starting capital."
-  ],
-
-  "assumption": "Public replay files record, for every step, both seats' observations and the actions the engine accepted, so a seat's per-step money change and its visible resource state (unlocked quadrants, workers, animals, planted and fertilised tiles, shed contents) can be reconstructed without running that seat's code.",
-
-  "falsifiable_prediction": "If the top tier beats our frozen-parent family through the same mechanism the intra-family cards found, then across the profiled top-tier seats the cash difference against our own V49 seat will be carried mostly by resource scale and per-tile output (at least a 0.6 single-factor share of the explained part), and every measurable action category they use will also appear in our family's traces. If instead a category that never appears in our family's traces carries a comparable share, or the top tier reaches similar cash on a *smaller* resource base, the prediction is falsified and the census points at a mechanism outside everything we currently hold.",
-
-  "unique_change": "One new offline instrument that derives per-seat cash provenance and resource-state checkpoints from recorded replay steps, plus the dated snapshot and episode set it reads. No online code, no production entrypoint change, no gate seed touched.",
-
   "algorithm": {
-    "step_one_evidence": "Commit the fresh leaderboard snapshot as a dated reference file carrying captured_at, source and kind; select the teams inside the current top-15 window and our own team row.",
-    "step_two_collection": "Reuse already retained raw episodes by episode identity and download only the missing recent public completed episodes for the selected teams through the existing sync tool, four per team, after the storage budget check passes.",
-    "step_three_profile": "For each seat in each episode record, at fixed day checkpoints and at the final step: money, unlocked quadrants, actor and farm-hand count, animal counts, planted tiles by crop, fertilised tiles, shed contents, and the count of each market order type the seat issued.",
-    "step_four_provenance": "Bucket every per-step money change by that seat's own orders in that step into sell credit, product/seed/animal purchase cost, hire cost and land cost, and require the four buckets plus starting capital to reproduce the final money within a declared tolerance.",
-    "step_five_compare": "Report our V49 seat's profile from the same episodes and the intra-family reference profiles already measured, then rank the differences by share of the cash gap and by how consistently they appear across episodes and across teams.",
     "exactness_requirement": "The tolerance is declared before reading results: an episode counts as closed when the unexplained share is at most 1.0% of that seat's final money. Episodes above that are reported with their unexplained share and are excluded from factor attribution, never silently smoothed.",
-    "independence_rule": "Teams are the unit of consistency, not episodes, because two top teams that played each other contribute the same episode twice; an episode is counted once per team pair and a difference must appear for at least eight distinct teams to be called consistent."
+    "independence_rule": "Teams are the unit of consistency, not episodes, because two top teams that played each other contribute the same episode twice; an episode is counted once per team pair and a difference must appear for at least eight distinct teams to be called consistent.",
+    "step_five_compare": "Report our V49 seat's profile from the same episodes and the intra-family reference profiles already measured, then rank the differences by share of the cash gap and by how consistently they appear across episodes and across teams.",
+    "step_four_provenance": "Bucket every per-step money change by that seat's own orders in that step into sell credit, product/seed/animal purchase cost, hire cost and land cost, and require the four buckets plus starting capital to reproduce the final money within a declared tolerance.",
+    "step_one_evidence": "Commit the fresh leaderboard snapshot as a dated reference file carrying captured_at, source and kind; select the teams inside the current top-15 window and our own team row.",
+    "step_three_profile": "For each seat in each episode record, at fixed day checkpoints and at the final step: money, unlocked quadrants, actor and farm-hand count, animal counts, planted tiles by crop, fertilised tiles, shed contents, and the count of each market order type the seat issued.",
+    "step_two_collection": "Reuse already retained raw episodes by episode identity and download only the missing recent public completed episodes for the selected teams through the existing sync tool, four per team, after the storage budget check passes."
   },
-
+  "assumption": "Public replay files record, for every step, both seats' observations and the actions the engine accepted, so a seat's per-step money change and its visible resource state (unlocked quadrants, workers, animals, planted and fertilised tiles, shed contents) can be reconstructed without running that seat's code.",
+  "branch": "exp/win/top-tier-live-census",
+  "budgets": {
+    "collection": "15 teams x 4 episodes = at most 60 downloads, deduplicated, gated by the existing storage budget check at 2.0 GB.",
+    "compute": "Parse only, single process, no engine episodes, no subprocess pools.",
+    "memory": "Streaming per-episode parse; peak resident under 1.5 GB.",
+    "online": "None. No submission, no quota use, no candidate upload.",
+    "wall_clock": "Instrument development and one full census pass inside 90 minutes of machine time; the census is truncated and reported at that limit rather than extended."
+  },
+  "card_id": "CARD-TOP-TIER-CASH-PROVENANCE-20260919",
+  "class": "FOUNDATION",
   "controls_and_examiners": {
     "frozen_parent": "V49 as uploaded (submission 56344682) is the lineage our increments sit on; this card measures against it, it does not modify it.",
+    "identity_rules": [
+      "Every committed evidence file carries captured_at, source and kind.",
+      "Raw replay stays out of Git; only manifests, derived compact profiles and this card's JSON are committed.",
+      "Our team is matched by team id 16658365 and the names OnlyFarms or the former Hoo Woo, never by display name."
+    ],
     "our_own_seat_control": "Our V49 seats inside the same episodes serve as the in-window control for every profiled difference.",
-    "reference_family": "Pipe7, V46 and V49 intra-family profiles already recorded by the wheat-output-source card are the comparison for 'is this category present in what we hold'.",
     "panel_rules_inherited": [
       "Public episodes are open-loop evidence: they support conditional and stress statements, never a paired win-rate claim.",
       "A leaderboard row is a dynamic external observation with a capture time, not a mechanism proof.",
       "Opponent turnover is real: any conclusion must state which part survives if the snapshot goes stale beyond its two-day window."
     ],
-    "identity_rules": [
-      "Every committed evidence file carries captured_at, source and kind.",
-      "Raw replay stays out of Git; only manifests, derived compact profiles and this card's JSON are committed.",
-      "Our team is matched by team id 16658365 and the names OnlyFarms or the former Hoo Woo, never by display name."
-    ]
+    "reference_family": "Pipe7, V46 and V49 intra-family profiles already recorded by the wheat-output-source card are the comparison for 'is this category present in what we hold'."
   },
-
   "data": {
-    "window": "Episodes completed within three days before the collection time, public and COMPLETED state only.",
-    "teams": "The current top 15 by rank plus our own team; teams with fewer than two qualifying episodes are reported as coverage gaps, not as evidence of weakness.",
     "episodes": "At most four per team, newest first, deduplicated by episode id.",
     "seeds_read_elsewhere": "None. This card reads no engine-run seeds and no gate block; the seed registry is untouched and the next card must still allocate fresh clusters.",
     "seen_data_rule": "Anything already profiled by earlier cards is labelled seen; it may be reused as a reference but is never presented as a fresh confirmation.",
-    "split_rules": "No train/validation/holdout split is claimed: this is a census of external behaviour, and the holdout discipline applies to candidate gates, which this card does not run."
+    "split_rules": "No train/validation/holdout split is claimed: this is a census of external behaviour, and the holdout discipline applies to candidate gates, which this card does not run.",
+    "teams": "The current top 15 by rank plus our own team; teams with fewer than two qualifying episodes are reported as coverage gaps, not as evidence of weakness.",
+    "window": "Episodes completed within three days before the collection time, public and COMPLETED state only."
   },
-
+  "decided_at_utc": "2026-09-19T04:29:19.988325+00:00",
+  "deliverables": [
+    "replay_catalog/references/leaderboard-2026-09-19.json with captured_at, source and kind",
+    "tools/replay_cash_provenance.py plus its synthetic invariant tests",
+    "src/agent/experiments/results/top_tier_cash_provenance_20260919/census.json",
+    "A dated decision section in docs/RESEARCH.md naming either the selected next-card mechanism or the reason for STOP_AND_REPORT"
+  ],
+  "distance_to_upload": "two cards away: this census selects one mechanism, a following PRODUCTION_CANDIDATE card must build it and pass the closed-loop gates",
+  "falsifiable_prediction": "If the top tier beats our frozen-parent family through the same mechanism the intra-family cards found, then across the profiled top-tier seats the cash difference against our own V49 seat will be carried mostly by resource scale and per-tile output (at least a 0.6 single-factor share of the explained part), and every measurable action category they use will also appear in our family's traces. If instead a category that never appears in our family's traces carries a comparable share, or the top tier reaches similar cash on a *smaller* resource base, the prediction is falsified and the census points at a mechanism outside everything we currently hold.",
+  "gates": {
+    "attribution": "A single factor may be declared only when it carries at least 0.6 of the explained share and appears for at least eight teams; otherwise the census reports the top three differences without naming a winner.",
+    "coverage": "At least eight distinct top-tier teams profiled with at least two episodes each; otherwise the decision is UNMEASURED_COVERAGE.",
+    "promotion": "None. This card has no promotion gate by construction and cannot produce PLAN_READY for itself.",
+    "stage_0_instrument": "The provenance instrument must close (within tolerance) on at least 90% of episodes where *our own* seat is profiled, because our own seat can be cross-checked against engine knowledge; below that the decomposition is reported as DESIGN_INVALID and only the observable resource profile stands."
+  },
+  "known_limitations": [
+    "Replay-side provenance is derived from observations and issued orders, not from the engine's internal accept/reject records, so partial fills can move money between buckets; the tolerance and the unexplained share are how this card reports its own imprecision.",
+    "Top-tier teams are selected by current rank inside a two-day valid window, and this competition turns over quickly; the census is a snapshot of a cohort, not a property of the field.",
+    "Opponent hidden state and the shared price path mean per-episode cash differences are partly positional; only consistency across teams and episodes is treated as a mechanism signal.",
+    "This card cannot say whether a discovered mechanism is affordable for us; that requires a candidate implementation and the closed-loop gates of a following card."
+  ],
   "metrics": [
     "Per-seat final money and the four provenance bucket totals, with the unexplained share.",
     "Resource state at checkpoints: unlocked quadrants, workers, animals, planted tiles by crop, fertilised tiles, peak and final shed contents.",
@@ -73,22 +70,41 @@
     "Difference ranking: each candidate difference's share of the cash gap, the number of distinct teams showing it, and the spread across episodes.",
     "Coverage counters: teams selected, episodes retained, episodes failing to parse, episodes over the tolerance."
   ],
-
-  "gates": {
-    "stage_0_instrument": "The provenance instrument must close (within tolerance) on at least 90% of episodes where *our own* seat is profiled, because our own seat can be cross-checked against engine knowledge; below that the decomposition is reported as DESIGN_INVALID and only the observable resource profile stands.",
-    "coverage": "At least eight distinct top-tier teams profiled with at least two episodes each; otherwise the decision is UNMEASURED_COVERAGE.",
-    "attribution": "A single factor may be declared only when it carries at least 0.6 of the explained share and appears for at least eight teams; otherwise the census reports the top three differences without naming a winner.",
-    "promotion": "None. This card has no promotion gate by construction and cannot produce PLAN_READY for itself."
+  "next_action": "STOP_AND_REPORT. No PLAN_READY card is registered from this evidence: the remaining ladder gap cannot be measured against the current top 15 because our submission has not been paired with any of them in the sampled window and their source is not public. The standing action becomes observation of V49's live pairings.",
+  "observation": [
+    "Leaderboard snapshot captured 2026-09-19T03:53Z (tools.kaggle_cli.run_kaggle competitions leaderboard --show): rank 1 Majkel1337 3250.7, rank 2 DSM 3148.7, rank 3 THIRD FARM CLUB 3110.9, rank 4 SpaTaro 3106.2, and every team in the returned top 13 at or above 3015.1.",
+    "Submission list captured 2026-09-19T03:52Z: our live V49 (56344682) is 2531.6 and still moving; V46 (56289850) 2378.0; Pipe7 (56280528) 2244.6 is out of the latest-two slot.",
+    "The engine pinned at kaggle-environments 1.32.7 changes a farm's money at exactly six sites, all reached only from market processing: SELL credit, BUY_PRODUCT, BUY_SEED, BUY_ANIMAL cost, hire cost, and buy-land cost. Any final cash difference must therefore be one of those four classes plus starting capital."
+  ],
+  "portfolio_synthesis_that_selected_this": {
+    "decision_moment_utc": "2026-09-19T03:58:00+00:00",
+    "the_measurement_that_must_come_first": "Whether the top tier's cash arrives through the same six engine sites on a larger resource base, or through an action category absent from everything we hold. Those two answers lead to different next cards, and only one of them is reachable inside the remaining time.",
+    "time_and_budget_context": "Official close is 2026-09-25; a readable-score upload needs roughly five days of public convergence, so the last useful self-developed candidate must be gated by about 2026-09-21. This card is capped at one working session of wall clock and about 2 GB of replay downloads so that it cannot eat that window.",
+    "what_the_last_three_cards_established": "Cash-conversion attribution, purchase-feasibility census, wheat-book profitability and wheat-output source all decided inside one reference family: our production tape against Pipe7, V46 and V49, which share lineage and show near-identical wheat figures (V46 and Pipe7 gave the same units gap to four decimals). The gap inside that family is throughput scale: harvest units per planting, bought with fertiliser applications, on one extra quadrant and two extra workers.",
+    "why_not_another_guessed_mechanism": "Guessing a mechanism from the intra-family evidence would extrapolate from a reference class we are already a member of. The cheapest way to stop guessing is to look at the tier in question, whose episodes are public and whose behaviour is directly observable.",
+    "why_that_family_is_no_longer_the_right_reference": "Leaderboard snapshot captured 2026-09-19T03:53Z: our live V49 sits at 2531.6 while the leader Majkel1337 is at 3250.7 and every team in the visible top 13 is at or above 3015. The measured intra-family differences we have been closing are worth tens of BT points; the standing gap to the tier we must actually beat is about 700 points. No mechanism attributed so far has been measured against that tier.",
+    "why_this_is_a_foundation_card_and_not_a_sixth_diagnostic": "It is bounded, parse-only, consumes no gate seeds, produces no candidate and cannot authorise an upload. Its deliverable is a ranked list of measured differences with effect sizes, from which the next PRODUCTION_CANDIDATE is chosen by evidence rather than by habit."
   },
-
-  "budgets": {
-    "collection": "15 teams x 4 episodes = at most 60 downloads, deduplicated, gated by the existing storage budget check at 2.0 GB.",
-    "compute": "Parse only, single process, no engine episodes, no subprocess pools.",
-    "wall_clock": "Instrument development and one full census pass inside 90 minutes of machine time; the census is truncated and reported at that limit rather than extended.",
-    "memory": "Streaming per-episode parse; peak resident under 1.5 GB.",
-    "online": "None. No submission, no quota use, no candidate upload."
+  "preregistered_at_utc": "2026-09-19T04:05:00+00:00",
+  "problem_ids": [
+    "MECH-01",
+    "ECON-01",
+    "MARKET-01",
+    "OPP-01",
+    "EVAL-01"
+  ],
+  "result": {
+    "coverage": "15 top-tier teams, 48 of their recent public episodes, 53 of our own V49 episodes, 202 seat-games after excluding one self-play game",
+    "decision": "DECIDED_STOP_AND_REPORT_NO_MECHANISM_DIFFERENCE_AND_NO_LADDER_OVERLAP",
+    "evidence": "src/agent/experiments/results/top_tier_cash_provenance_20260919/{top_tier_census,v49_census,report,decision}.json",
+    "gate_deviations": [
+      "the preregistered exhaustive money-identity closure cannot fail on replay data and is reported as DESIGN_INVALID rather than passed; ranking used only directly recorded quantities",
+      "atomic hire and land spend cannot be attributed step-wise because recorded actions do not always coincide with the observed growth"
+    ],
+    "prediction_outcome": "the shared-category half holds, the resource-scale half is falsified: everyone including us sits in one band on quadrants, daily crew, fertilise, plant, water, harvest and hire volumes, and our mean final cash is mid-band",
+    "stop_conditions_triggered": "no factor carries 0.6 of a difference that survives the band overlap, and no absent mechanism was found, so the card's own stop rule applies"
   },
-
+  "status": "DECIDED_STOP_AND_REPORT_NO_MECHANISM_DIFFERENCE_AND_NO_LADDER_OVERLAP",
   "stop_conditions": [
     "Storage budget check fails or fewer than eight teams can be profiled: record UNMEASURED_COVERAGE and stop.",
     "Our own-seat closure gate fails: label the decomposition DESIGN_INVALID, keep only the observable resource profile, and stop.",
@@ -96,18 +112,7 @@
     "The census finds only resource-scale differences that our frozen parent already performs on a larger base: stop and report that no self-developed increment inside the remaining window can plausibly buy 700 points.",
     "Wall-clock or download budget reached: truncate, report what was measured, and do not extend the card."
   ],
-
-  "deliverables": [
-    "replay_catalog/references/leaderboard-2026-09-19.json with captured_at, source and kind",
-    "tools/replay_cash_provenance.py plus its synthetic invariant tests",
-    "src/agent/experiments/results/top_tier_cash_provenance_20260919/census.json",
-    "A dated decision section in docs/RESEARCH.md naming either the selected next-card mechanism or the reason for STOP_AND_REPORT"
-  ],
-
-  "known_limitations": [
-    "Replay-side provenance is derived from observations and issued orders, not from the engine's internal accept/reject records, so partial fills can move money between buckets; the tolerance and the unexplained share are how this card reports its own imprecision.",
-    "Top-tier teams are selected by current rank inside a two-day valid window, and this competition turns over quickly; the census is a snapshot of a cohort, not a property of the field.",
-    "Opponent hidden state and the shared price path mean per-episode cash differences are partly positional; only consistency across teams and episodes is treated as a mechanism signal.",
-    "This card cannot say whether a discovered mechanism is affordable for us; that requires a candidate implementation and the closed-loop gates of a following card."
-  ]
+  "submission_capable": false,
+  "title": "Where today's top tier gets its money: six-site cash provenance and resource scale measured on their own public episodes",
+  "unique_change": "One new offline instrument that derives per-seat cash provenance and resource-state checkpoints from recorded replay steps, plus the dated snapshot and episode set it reads. No online code, no production entrypoint change, no gate seed touched."
 }
