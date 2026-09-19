@@ -43,6 +43,6 @@ def kaggle_env(base=None):
 def run_kaggle(*args, timeout=120, check=True):
     cmd = [kaggle_executable(), *map(str, args)]
     return subprocess.run(
-        cmd, cwd=ROOT, text=True, capture_output=True,
+        cmd, cwd=ROOT, text=True, capture_output=True, encoding="utf-8", errors="replace",
         env=kaggle_env(), timeout=timeout, check=check,
     )
