@@ -1,0 +1,6223 @@
+{
+ "schema_version": 1,
+ "kind": "purchase_feasibility_census",
+ "card": "CARD-PURCHASE-FEASIBILITY-CENSUS-20260919",
+ "reuses_identity_instrument_from": "CARD-CASH-CONVERSION-ATTRIBUTION-20260919",
+ "captured_at": "2026-09-19T02:11:24.273344+00:00",
+ "source": "tools/purchase_feasibility_census.py --chassis production=D:/project/Kaggriculture.purchase-feasibility-census/main.py=8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138 --chassis pipe7=D:/project/Kaggriculture.purchase-feasibility-census/.research/frozen_parents/pipe7_repaired_main.py=5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0 --chassis v46=D:/project/kaggriculture/.research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py=735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6 --chassis v49=D:/project/kaggriculture/.research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v49-funded-sale-timing-and-worker/capture-apkko_0_/main.py=c5a4f28ce014aac0eb064605f0385d31889c38dda5dea3588c6e32812f63b59a --examiner tschinkel=D:/project/Kaggriculture.purchase-feasibility-census/tests/fixtures/submissions/tschinkel/main.py=e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e --clusters 6904-6911 --out src/agent/experiments/results/purchase_feasibility_census_20260919",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+ "examiner": {
+  "label": "tschinkel",
+  "path": "D:\\project\\Kaggriculture.purchase-feasibility-census\\tests\\fixtures\\submissions\\tschinkel\\main.py",
+  "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+ },
+ "chassis": {
+  "production": {
+   "path": "D:\\project\\Kaggriculture.purchase-feasibility-census\\main.py",
+   "source_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138"
+  },
+  "pipe7": {
+   "path": "D:\\project\\Kaggriculture.purchase-feasibility-census\\.research\\frozen_parents\\pipe7_repaired_main.py",
+   "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+  },
+  "v46": {
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s\\capture-b1kpxtll\\main.py",
+   "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6"
+  },
+  "v49": {
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v49-funded-sale-timing-and-worker\\capture-apkko_0_\\main.py",
+   "source_sha256": "c5a4f28ce014aac0eb064605f0385d31889c38dda5dea3588c6e32812f63b59a"
+  }
+ },
+ "clusters": [
+  6904,
+  6905,
+  6906,
+  6907,
+  6908,
+  6909,
+  6910,
+  6911
+ ],
+ "protocol_seat": 0,
+ "wall_seconds": 227.641250900022,
+ "episodes": 32,
+ "identity": {
+  "episodes_that_do_not_close": 0,
+  "closes": true,
+  "non_done": 0,
+  "examples": []
+ },
+ "summary": {
+  "production": {
+   "clusters": 8,
+   "mean_cash": 89155.6,
+   "mean_cash_blocked_purchase_value": 0.0,
+   "mean_cash_blocked_pct_of_own_cash": 0.0,
+   "mean_capacity_blocked_value": 0.0,
+   "clusters_with_any_cash_block": 0,
+   "refusal_units_by_op_and_reason": {
+    "BUY_PRODUCT": {
+     "accepted": 1538
+    },
+    "SELL": {
+     "accepted": 12186,
+     "nothing_left_in_shed": 1202
+    },
+    "HIRE": {
+     "accepted": 2111
+    },
+    "BUY_ANIMAL": {
+     "accepted": 136
+    },
+    "BUY_SEED": {
+     "accepted": 1912
+    },
+    "BUY_LAND": {
+     "accepted": 16
+    }
+   },
+   "cash_blocked_items_per_game": {},
+   "capacity_blocked_items_per_game": {}
+  },
+  "pipe7": {
+   "clusters": 8,
+   "mean_cash": 93269.9,
+   "mean_cash_blocked_purchase_value": 0.0,
+   "mean_cash_blocked_pct_of_own_cash": 0.0,
+   "mean_capacity_blocked_value": 11.2,
+   "clusters_with_any_cash_block": 0,
+   "refusal_units_by_op_and_reason": {
+    "BUY_PRODUCT": {
+     "accepted": 2072,
+     "shed_capacity": 2
+    },
+    "SELL": {
+     "accepted": 13022,
+     "nothing_left_in_shed": 1561
+    },
+    "HIRE": {
+     "accepted": 2193
+    },
+    "BUY_ANIMAL": {
+     "accepted": 136
+    },
+    "BUY_SEED": {
+     "accepted": 1929
+    },
+    "BUY_LAND": {
+     "accepted": 17
+    }
+   },
+   "cash_blocked_items_per_game": {},
+   "capacity_blocked_items_per_game": {
+    "WHEAT": {
+     "units": 2,
+     "value_per_game": 11.2
+    }
+   }
+  },
+  "v46": {
+   "clusters": 8,
+   "mean_cash": 93089.6,
+   "mean_cash_blocked_purchase_value": 0.0,
+   "mean_cash_blocked_pct_of_own_cash": 0.0,
+   "mean_capacity_blocked_value": 11.2,
+   "clusters_with_any_cash_block": 0,
+   "refusal_units_by_op_and_reason": {
+    "BUY_PRODUCT": {
+     "accepted": 2288,
+     "shed_capacity": 2
+    },
+    "SELL": {
+     "accepted": 13238,
+     "nothing_left_in_shed": 1610
+    },
+    "HIRE": {
+     "accepted": 2193
+    },
+    "BUY_ANIMAL": {
+     "accepted": 136
+    },
+    "BUY_SEED": {
+     "accepted": 1929
+    },
+    "BUY_LAND": {
+     "accepted": 17
+    }
+   },
+   "cash_blocked_items_per_game": {},
+   "capacity_blocked_items_per_game": {
+    "WHEAT": {
+     "units": 2,
+     "value_per_game": 11.2
+    }
+   }
+  },
+  "v49": {
+   "clusters": 8,
+   "mean_cash": 92542.2,
+   "mean_cash_blocked_purchase_value": 0.0,
+   "mean_cash_blocked_pct_of_own_cash": 0.0,
+   "mean_capacity_blocked_value": 11.2,
+   "clusters_with_any_cash_block": 0,
+   "refusal_units_by_op_and_reason": {
+    "BUY_PRODUCT": {
+     "accepted": 2284,
+     "shed_capacity": 2
+    },
+    "SELL": {
+     "accepted": 13228,
+     "nothing_left_in_shed": 449
+    },
+    "HIRE": {
+     "accepted": 2192
+    },
+    "BUY_ANIMAL": {
+     "accepted": 136
+    },
+    "BUY_SEED": {
+     "accepted": 1929
+    },
+    "BUY_LAND": {
+     "accepted": 17
+    }
+   },
+   "cash_blocked_items_per_game": {},
+   "capacity_blocked_items_per_game": {
+    "WHEAT": {
+     "units": 2,
+     "value_per_game": 11.2
+    }
+   }
+  }
+ },
+ "episodes_detail": {
+  "production": [
+   {
+    "seed": 6904,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 130850.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 201,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 155,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 46,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1536,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 305,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 342,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 161,
+         "value": 0
+        },
+        "MILK": {
+         "units": 245,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 78,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 84,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 120,
+       "value": 10819,
+       "items": {
+        "FERTILIZER": {
+         "units": 22,
+         "value": 204
+        },
+        "MILK": {
+         "units": 14,
+         "value": 3735
+        },
+        "WOOL": {
+         "units": 13,
+         "value": 2468
+        },
+        "STRAWBERRY": {
+         "units": 10,
+         "value": 807
+        },
+        "EGG": {
+         "units": 11,
+         "value": 466
+        },
+        "CARROT": {
+         "units": 19,
+         "value": 611
+        },
+        "WHEAT": {
+         "units": 19,
+         "value": 831
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 977
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 260,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 260,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 8,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "market_revenue": 155493,
+    "purchases": 21013,
+    "hire_spend": 3630,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6905,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 108671.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 166,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 129,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 37,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1485,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 280,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 337,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 272,
+         "value": 0
+        },
+        "MILK": {
+         "units": 191,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 84,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 241,
+       "value": 18786,
+       "items": {
+        "FERTILIZER": {
+         "units": 25,
+         "value": 464
+        },
+        "WOOL": {
+         "units": 59,
+         "value": 9219
+        },
+        "WHEAT": {
+         "units": 31,
+         "value": 1201
+        },
+        "EGG": {
+         "units": 24,
+         "value": 1375
+        },
+        "MILK": {
+         "units": 42,
+         "value": 1084
+        },
+        "STRAWBERRY": {
+         "units": 26,
+         "value": 3040
+        },
+        "CARROT": {
+         "units": 20,
+         "value": 1084
+        },
+        "TOMATO": {
+         "units": 7,
+         "value": 508
+        },
+        "MELON": {
+         "units": 7,
+         "value": 811
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 276,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 276,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 11,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 276,
+    "land_purchases": 2,
+    "market_revenue": 133633,
+    "purchases": 19989,
+    "hire_spend": 4973,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6906,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 96802.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 201,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 155,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 46,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1536,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 305,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 342,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 161,
+         "value": 0
+        },
+        "MILK": {
+         "units": 245,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 78,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 84,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 120,
+       "value": 7241,
+       "items": {
+        "FERTILIZER": {
+         "units": 22,
+         "value": 204
+        },
+        "MILK": {
+         "units": 14,
+         "value": 1819
+        },
+        "WOOL": {
+         "units": 13,
+         "value": 21
+        },
+        "STRAWBERRY": {
+         "units": 10,
+         "value": 905
+        },
+        "EGG": {
+         "units": 11,
+         "value": 517
+        },
+        "CARROT": {
+         "units": 19,
+         "value": 1216
+        },
+        "WHEAT": {
+         "units": 19,
+         "value": 862
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 977
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 260,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 260,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 8,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "market_revenue": 121445,
+    "purchases": 21013,
+    "hire_spend": 3630,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6907,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 66589.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 201,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 155,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 46,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1536,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 305,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 342,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 161,
+         "value": 0
+        },
+        "MILK": {
+         "units": 245,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 78,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 84,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 120,
+       "value": 5718,
+       "items": {
+        "FERTILIZER": {
+         "units": 22,
+         "value": 223
+        },
+        "MILK": {
+         "units": 14,
+         "value": 734
+        },
+        "WOOL": {
+         "units": 13,
+         "value": 21
+        },
+        "STRAWBERRY": {
+         "units": 10,
+         "value": 532
+        },
+        "EGG": {
+         "units": 11,
+         "value": 614
+        },
+        "CARROT": {
+         "units": 19,
+         "value": 1638
+        },
+        "WHEAT": {
+         "units": 19,
+         "value": 767
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 469
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 260,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 260,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 8,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "market_revenue": 91146,
+    "purchases": 20927,
+    "hire_spend": 3630,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6908,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 68752.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 201,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 155,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 46,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1536,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 305,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 342,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 161,
+         "value": 0
+        },
+        "MILK": {
+         "units": 245,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 78,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 84,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 120,
+       "value": 7616,
+       "items": {
+        "FERTILIZER": {
+         "units": 22,
+         "value": 232
+        },
+        "MILK": {
+         "units": 14,
+         "value": 632
+        },
+        "WOOL": {
+         "units": 13,
+         "value": 1636
+        },
+        "STRAWBERRY": {
+         "units": 10,
+         "value": 299
+        },
+        "EGG": {
+         "units": 11,
+         "value": 554
+        },
+        "CARROT": {
+         "units": 19,
+         "value": 2559
+        },
+        "WHEAT": {
+         "units": 19,
+         "value": 515
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 469
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 260,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 260,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 8,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "market_revenue": 93079,
+    "purchases": 20697,
+    "hire_spend": 3630,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6909,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 87487.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 201,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 155,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 46,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1536,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 305,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 342,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 161,
+         "value": 0
+        },
+        "MILK": {
+         "units": 245,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 78,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 84,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 120,
+       "value": 10221,
+       "items": {
+        "FERTILIZER": {
+         "units": 22,
+         "value": 232
+        },
+        "MILK": {
+         "units": 14,
+         "value": 1319
+        },
+        "WOOL": {
+         "units": 13,
+         "value": 21
+        },
+        "STRAWBERRY": {
+         "units": 10,
+         "value": 1214
+        },
+        "EGG": {
+         "units": 11,
+         "value": 464
+        },
+        "CARROT": {
+         "units": 19,
+         "value": 2305
+        },
+        "WHEAT": {
+         "units": 19,
+         "value": 742
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 3204
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 260,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 260,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 8,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "market_revenue": 112106,
+    "purchases": 20989,
+    "hire_spend": 3630,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6910,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 76939.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 201,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 155,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 46,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1536,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 305,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 342,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 161,
+         "value": 0
+        },
+        "MILK": {
+         "units": 245,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 78,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 84,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 120,
+       "value": 7880,
+       "items": {
+        "FERTILIZER": {
+         "units": 22,
+         "value": 232
+        },
+        "MILK": {
+         "units": 14,
+         "value": 154
+        },
+        "WOOL": {
+         "units": 13,
+         "value": 2483
+        },
+        "STRAWBERRY": {
+         "units": 10,
+         "value": 584
+        },
+        "EGG": {
+         "units": 11,
+         "value": 621
+        },
+        "CARROT": {
+         "units": 19,
+         "value": 1874
+        },
+        "WHEAT": {
+         "units": 19,
+         "value": 701
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 511
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 260,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 260,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 8,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 260,
+    "land_purchases": 2,
+    "market_revenue": 101371,
+    "purchases": 20802,
+    "hire_spend": 3630,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6911,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 77155.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 166,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 129,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 37,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1485,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 280,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 337,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 272,
+         "value": 0
+        },
+        "MILK": {
+         "units": 191,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 84,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 241,
+       "value": 14578,
+       "items": {
+        "FERTILIZER": {
+         "units": 25,
+         "value": 489
+        },
+        "WOOL": {
+         "units": 59,
+         "value": 5506
+        },
+        "WHEAT": {
+         "units": 31,
+         "value": 1241
+        },
+        "EGG": {
+         "units": 24,
+         "value": 1418
+        },
+        "MILK": {
+         "units": 42,
+         "value": 2526
+        },
+        "STRAWBERRY": {
+         "units": 26,
+         "value": 934
+        },
+        "CARROT": {
+         "units": 20,
+         "value": 1039
+        },
+        "TOMATO": {
+         "units": 7,
+         "value": 614
+        },
+        "MELON": {
+         "units": 7,
+         "value": 811
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 275,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 275,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 11,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 275,
+    "land_purchases": 2,
+    "market_revenue": 102054,
+    "purchases": 19960,
+    "hire_spend": 4939,
+    "land_spend": 3000
+   }
+  ],
+  "pipe7": [
+   {
+    "seed": 6904,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 132555.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 203,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 122,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 81,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1592,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 366,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 338,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 134,
+         "value": 0
+        },
+        "MILK": {
+         "units": 266,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 81,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 86,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 171,
+       "value": 17438,
+       "items": {
+        "WHEAT": {
+         "units": 23,
+         "value": 953
+        },
+        "FERTILIZER": {
+         "units": 26,
+         "value": 441
+        },
+        "WOOL": {
+         "units": 28,
+         "value": 4671
+        },
+        "MILK": {
+         "units": 27,
+         "value": 6935
+        },
+        "STRAWBERRY": {
+         "units": 20,
+         "value": 1454
+        },
+        "EGG": {
+         "units": 16,
+         "value": 676
+        },
+        "CARROT": {
+         "units": 19,
+         "value": 611
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 977
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 266,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 266,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 9,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 5,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 266,
+    "land_purchases": 2,
+    "market_revenue": 157403,
+    "purchases": 20629,
+    "hire_spend": 4219,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6905,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 107460.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 191,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 109,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 82,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1559,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 351,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 349,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 273,
+         "value": 0
+        },
+        "MILK": {
+         "units": 171,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 248,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 95,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 251,
+       "value": 19064,
+       "items": {
+        "WHEAT": {
+         "units": 29,
+         "value": 1040
+        },
+        "FERTILIZER": {
+         "units": 26,
+         "value": 475
+        },
+        "WOOL": {
+         "units": 61,
+         "value": 9283
+        },
+        "EGG": {
+         "units": 24,
+         "value": 1375
+        },
+        "MILK": {
+         "units": 50,
+         "value": 1473
+        },
+        "STRAWBERRY": {
+         "units": 29,
+         "value": 3125
+        },
+        "CARROT": {
+         "units": 18,
+         "value": 974
+        },
+        "TOMATO": {
+         "units": 7,
+         "value": 508
+        },
+        "MELON": {
+         "units": 7,
+         "value": 811
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 283,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 283,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 11,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 283,
+    "land_purchases": 2,
+    "market_revenue": 133320,
+    "purchases": 19934,
+    "hire_spend": 5926,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6906,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 95508.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 222,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 122,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 100,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1575,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 388,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 336,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 90,
+         "value": 0
+        },
+        "MILK": {
+         "units": 263,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 81,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 96,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 180,
+       "value": 9812,
+       "items": {
+        "WHEAT": {
+         "units": 21,
+         "value": 886
+        },
+        "FERTILIZER": {
+         "units": 28,
+         "value": 518
+        },
+        "WOOL": {
+         "units": 37,
+         "value": 233
+        },
+        "MILK": {
+         "units": 28,
+         "value": 2999
+        },
+        "STRAWBERRY": {
+         "units": 20,
+         "value": 1591
+        },
+        "EGG": {
+         "units": 16,
+         "value": 740
+        },
+        "CARROT": {
+         "units": 18,
+         "value": 1148
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 977
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 269,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 269,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 9,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 5,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 269,
+    "land_purchases": 2,
+    "market_revenue": 121095,
+    "purchases": 20991,
+    "hire_spend": 4596,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6907,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 71105.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 219,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 122,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 97,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1572,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 415,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 342,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 102,
+         "value": 0
+        },
+        "MILK": {
+         "units": 206,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 82,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 247,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 106,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 176,
+       "value": 8094,
+       "items": {
+        "WHEAT": {
+         "units": 21,
+         "value": 750
+        },
+        "FERTILIZER": {
+         "units": 25,
+         "value": 471
+        },
+        "WOOL": {
+         "units": 30,
+         "value": 226
+        },
+        "MILK": {
+         "units": 32,
+         "value": 2252
+        },
+        "STRAWBERRY": {
+         "units": 25,
+         "value": 991
+        },
+        "EGG": {
+         "units": 14,
+         "value": 770
+        },
+        "CARROT": {
+         "units": 17,
+         "value": 1445
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 469
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 268,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 268,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 8,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 268,
+    "land_purchases": 2,
+    "market_revenue": 96193,
+    "purchases": 20636,
+    "hire_spend": 4452,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6908,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 74883.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 208,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 121,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 87,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1571,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 325,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 345,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 154,
+         "value": 0
+        },
+        "MILK": {
+         "units": 154,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 141,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 131,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 164,
+       "value": 9755,
+       "items": {
+        "WHEAT": {
+         "units": 23,
+         "value": 619
+        },
+        "FERTILIZER": {
+         "units": 25,
+         "value": 447
+        },
+        "MILK": {
+         "units": 44,
+         "value": 2074
+        },
+        "WOOL": {
+         "units": 18,
+         "value": 2638
+        },
+        "STRAWBERRY": {
+         "units": 15,
+         "value": 351
+        },
+        "CARROT": {
+         "units": 17,
+         "value": 2005
+        },
+        "EGG": {
+         "units": 10,
+         "value": 432
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 469
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 267,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 267,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 5,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 246,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 38,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "market_revenue": 99089,
+    "purchases": 19843,
+    "hire_spend": 4363,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6909,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 105459.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 90,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {
+     "WHEAT": {
+      "units": 2,
+      "value": 90
+     }
+    },
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 595,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 506,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 89,
+         "value": 0
+        }
+       }
+      },
+      "shed_capacity": {
+       "units": 2,
+       "value": 90,
+       "items": {
+        "WHEAT": {
+         "units": 2,
+         "value": 90
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 2024,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 801,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 329,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 99,
+         "value": 0
+        },
+        "MILK": {
+         "units": 161,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 147,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "TOMATO": {
+         "units": 80,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 86,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 198,
+       "value": 12128,
+       "items": {
+        "WHEAT": {
+         "units": 19,
+         "value": 675
+        },
+        "FERTILIZER": {
+         "units": 23,
+         "value": 318
+        },
+        "MILK": {
+         "units": 51,
+         "value": 2720
+        },
+        "WOOL": {
+         "units": 40,
+         "value": 48
+        },
+        "STRAWBERRY": {
+         "units": 21,
+         "value": 3198
+        },
+        "EGG": {
+         "units": 13,
+         "value": 546
+        },
+        "CARROT": {
+         "units": 19,
+         "value": 2292
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 1611
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 288,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 288,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 5,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 249,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "TOMATO": {
+         "units": 10,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 3,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 288,
+    "land_purchases": 3,
+    "market_revenue": 155137,
+    "purchases": 37456,
+    "hire_spend": 8222,
+    "land_spend": 7000
+   },
+   {
+    "seed": 6910,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 80565.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 243,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 133,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 110,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1593,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 416,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 348,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 123,
+         "value": 0
+        },
+        "MILK": {
+         "units": 147,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 133,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 105,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 170,
+       "value": 10106,
+       "items": {
+        "WHEAT": {
+         "units": 18,
+         "value": 532
+        },
+        "FERTILIZER": {
+         "units": 24,
+         "value": 361
+        },
+        "MILK": {
+         "units": 41,
+         "value": 347
+        },
+        "WOOL": {
+         "units": 25,
+         "value": 4499
+        },
+        "STRAWBERRY": {
+         "units": 19,
+         "value": 735
+        },
+        "EGG": {
+         "units": 14,
+         "value": 753
+        },
+        "CARROT": {
+         "units": 17,
+         "value": 1648
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 511
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 270,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 270,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 5,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 270,
+    "land_purchases": 2,
+    "market_revenue": 106277,
+    "purchases": 20972,
+    "hire_spend": 4740,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6911,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 78624.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 191,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 109,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 82,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1536,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 361,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 349,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 249,
+         "value": 0
+        },
+        "MILK": {
+         "units": 162,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 248,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 95,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 251,
+       "value": 16338,
+       "items": {
+        "WHEAT": {
+         "units": 29,
+         "value": 1090
+        },
+        "FERTILIZER": {
+         "units": 26,
+         "value": 498
+        },
+        "WOOL": {
+         "units": 61,
+         "value": 5727
+        },
+        "EGG": {
+         "units": 24,
+         "value": 1418
+        },
+        "MILK": {
+         "units": 50,
+         "value": 4222
+        },
+        "STRAWBERRY": {
+         "units": 29,
+         "value": 1023
+        },
+        "CARROT": {
+         "units": 18,
+         "value": 935
+        },
+        "TOMATO": {
+         "units": 7,
+         "value": 614
+        },
+        "MELON": {
+         "units": 7,
+         "value": 811
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 282,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 282,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 11,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 282,
+    "land_purchases": 2,
+    "market_revenue": 104407,
+    "purchases": 19891,
+    "hire_spend": 5892,
+    "land_spend": 3000
+   }
+  ],
+  "v46": [
+   {
+    "seed": 6904,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 132436.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 230,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 149,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 81,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1619,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 394,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 338,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 133,
+         "value": 0
+        },
+        "MILK": {
+         "units": 266,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 81,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 86,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 182,
+       "value": 18676,
+       "items": {
+        "FERTILIZER": {
+         "units": 26,
+         "value": 441
+        },
+        "WOOL": {
+         "units": 30,
+         "value": 4910
+        },
+        "MILK": {
+         "units": 30,
+         "value": 7679
+        },
+        "WHEAT": {
+         "units": 22,
+         "value": 924
+        },
+        "STRAWBERRY": {
+         "units": 24,
+         "value": 1609
+        },
+        "EGG": {
+         "units": 19,
+         "value": 805
+        },
+        "CARROT": {
+         "units": 19,
+         "value": 611
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 977
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 266,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 266,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 9,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 5,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 266,
+    "land_purchases": 2,
+    "market_revenue": 158108,
+    "purchases": 21453,
+    "hire_spend": 4219,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6905,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 107321.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 218,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 136,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 82,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1586,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 378,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 349,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 273,
+         "value": 0
+        },
+        "MILK": {
+         "units": 171,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 248,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 95,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 251,
+       "value": 19241,
+       "items": {
+        "FERTILIZER": {
+         "units": 26,
+         "value": 474
+        },
+        "WOOL": {
+         "units": 62,
+         "value": 9492
+        },
+        "WHEAT": {
+         "units": 28,
+         "value": 1011
+        },
+        "EGG": {
+         "units": 24,
+         "value": 1375
+        },
+        "MILK": {
+         "units": 50,
+         "value": 1473
+        },
+        "STRAWBERRY": {
+         "units": 29,
+         "value": 3123
+        },
+        "CARROT": {
+         "units": 18,
+         "value": 974
+        },
+        "TOMATO": {
+         "units": 7,
+         "value": 508
+        },
+        "MELON": {
+         "units": 7,
+         "value": 811
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 283,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 283,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 11,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 283,
+    "land_purchases": 2,
+    "market_revenue": 134005,
+    "purchases": 20758,
+    "hire_spend": 5926,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6906,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 95559.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 249,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 149,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 100,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1602,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 415,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 336,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 90,
+         "value": 0
+        },
+        "MILK": {
+         "units": 263,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 81,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 96,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 190,
+       "value": 10672,
+       "items": {
+        "FERTILIZER": {
+         "units": 28,
+         "value": 518
+        },
+        "WOOL": {
+         "units": 38,
+         "value": 420
+        },
+        "MILK": {
+         "units": 31,
+         "value": 3362
+        },
+        "WHEAT": {
+         "units": 20,
+         "value": 857
+        },
+        "STRAWBERRY": {
+         "units": 24,
+         "value": 1780
+        },
+        "EGG": {
+         "units": 19,
+         "value": 890
+        },
+        "CARROT": {
+         "units": 18,
+         "value": 1148
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 977
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 269,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 269,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 9,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 5,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 269,
+    "land_purchases": 2,
+    "market_revenue": 121970,
+    "purchases": 21815,
+    "hire_spend": 4596,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6907,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 70616.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 246,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 149,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 97,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1599,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 442,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 342,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 102,
+         "value": 0
+        },
+        "MILK": {
+         "units": 206,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 82,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 247,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 106,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 181,
+       "value": 8323,
+       "items": {
+        "FERTILIZER": {
+         "units": 25,
+         "value": 472
+        },
+        "WOOL": {
+         "units": 31,
+         "value": 413
+        },
+        "MILK": {
+         "units": 35,
+         "value": 2308
+        },
+        "WHEAT": {
+         "units": 20,
+         "value": 721
+        },
+        "STRAWBERRY": {
+         "units": 27,
+         "value": 1005
+        },
+        "EGG": {
+         "units": 14,
+         "value": 770
+        },
+        "CARROT": {
+         "units": 17,
+         "value": 1445
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 469
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 268,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 268,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 8,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 268,
+    "land_purchases": 2,
+    "market_revenue": 96533,
+    "purchases": 21465,
+    "hire_spend": 4452,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6908,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 74462.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 235,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 148,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 87,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1598,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 353,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 345,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 154,
+         "value": 0
+        },
+        "MILK": {
+         "units": 153,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 141,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 131,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 175,
+       "value": 10739,
+       "items": {
+        "FERTILIZER": {
+         "units": 25,
+         "value": 448
+        },
+        "WOOL": {
+         "units": 24,
+         "value": 3448
+        },
+        "MILK": {
+         "units": 46,
+         "value": 2221
+        },
+        "WHEAT": {
+         "units": 22,
+         "value": 585
+        },
+        "STRAWBERRY": {
+         "units": 19,
+         "value": 411
+        },
+        "CARROT": {
+         "units": 17,
+         "value": 2005
+        },
+        "EGG": {
+         "units": 10,
+         "value": 432
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 469
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 267,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 267,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 5,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 246,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 38,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 267,
+    "land_purchases": 2,
+    "market_revenue": 99497,
+    "purchases": 20672,
+    "hire_spend": 4363,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6909,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 105284.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 90,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {
+     "WHEAT": {
+      "units": 2,
+      "value": 90
+     }
+    },
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 622,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 533,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 89,
+         "value": 0
+        }
+       }
+      },
+      "shed_capacity": {
+       "units": 2,
+       "value": 90,
+       "items": {
+        "WHEAT": {
+         "units": 2,
+         "value": 90
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 2051,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 828,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 329,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 99,
+         "value": 0
+        },
+        "MILK": {
+         "units": 161,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 147,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "TOMATO": {
+         "units": 80,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 86,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 201,
+       "value": 12439,
+       "items": {
+        "FERTILIZER": {
+         "units": 23,
+         "value": 318
+        },
+        "WOOL": {
+         "units": 41,
+         "value": 235
+        },
+        "MILK": {
+         "units": 51,
+         "value": 2720
+        },
+        "WHEAT": {
+         "units": 18,
+         "value": 646
+        },
+        "STRAWBERRY": {
+         "units": 24,
+         "value": 3351
+        },
+        "EGG": {
+         "units": 13,
+         "value": 546
+        },
+        "CARROT": {
+         "units": 19,
+         "value": 2292
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 1611
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 288,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 288,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 5,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 249,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "TOMATO": {
+         "units": 10,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 3,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 288,
+    "land_purchases": 3,
+    "market_revenue": 155784,
+    "purchases": 38278,
+    "hire_spend": 8222,
+    "land_spend": 7000
+   },
+   {
+    "seed": 6910,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 80534.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 270,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 160,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 110,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1620,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 443,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 348,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 123,
+         "value": 0
+        },
+        "MILK": {
+         "units": 147,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 133,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 105,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 178,
+       "value": 11224,
+       "items": {
+        "FERTILIZER": {
+         "units": 24,
+         "value": 361
+        },
+        "WOOL": {
+         "units": 29,
+         "value": 5313
+        },
+        "MILK": {
+         "units": 41,
+         "value": 347
+        },
+        "STRAWBERRY": {
+         "units": 24,
+         "value": 1068
+        },
+        "EGG": {
+         "units": 14,
+         "value": 753
+        },
+        "CARROT": {
+         "units": 17,
+         "value": 1648
+        },
+        "WHEAT": {
+         "units": 17,
+         "value": 503
+        },
+        "TOMATO": {
+         "units": 6,
+         "value": 511
+        },
+        "MELON": {
+         "units": 6,
+         "value": 720
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 270,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 270,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 5,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 270,
+    "land_purchases": 2,
+    "market_revenue": 107075,
+    "purchases": 21801,
+    "hire_spend": 4740,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6911,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 78505.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 218,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 136,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 82,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1563,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 388,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 349,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 249,
+         "value": 0
+        },
+        "MILK": {
+         "units": 162,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 248,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 95,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 252,
+       "value": 16646,
+       "items": {
+        "FERTILIZER": {
+         "units": 26,
+         "value": 497
+        },
+        "WOOL": {
+         "units": 62,
+         "value": 5936
+        },
+        "WHEAT": {
+         "units": 28,
+         "value": 1061
+        },
+        "EGG": {
+         "units": 24,
+         "value": 1418
+        },
+        "MILK": {
+         "units": 51,
+         "value": 4353
+        },
+        "STRAWBERRY": {
+         "units": 29,
+         "value": 1021
+        },
+        "CARROT": {
+         "units": 18,
+         "value": 935
+        },
+        "TOMATO": {
+         "units": 7,
+         "value": 614
+        },
+        "MELON": {
+         "units": 7,
+         "value": 811
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 282,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 282,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 11,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 282,
+    "land_purchases": 2,
+    "market_revenue": 105110,
+    "purchases": 20713,
+    "hire_spend": 5892,
+    "land_spend": 3000
+   }
+  ],
+  "v49": [
+   {
+    "seed": 6904,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 133005.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 230,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 149,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 81,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1616,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 392,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 338,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 132,
+         "value": 0
+        },
+        "MILK": {
+         "units": 266,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 81,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 86,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 63,
+       "value": 7017,
+       "items": {
+        "FERTILIZER": {
+         "units": 12,
+         "value": 388
+        },
+        "WOOL": {
+         "units": 8,
+         "value": 852
+        },
+        "MILK": {
+         "units": 17,
+         "value": 4226
+        },
+        "WHEAT": {
+         "units": 4,
+         "value": 173
+        },
+        "EGG": {
+         "units": 5,
+         "value": 215
+        },
+        "STRAWBERRY": {
+         "units": 15,
+         "value": 1099
+        },
+        "CARROT": {
+         "units": 2,
+         "value": 64
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 266,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 266,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 9,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 5,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 266,
+    "land_purchases": 2,
+    "market_revenue": 158677,
+    "purchases": 21453,
+    "hire_spend": 4219,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6905,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 106288.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 218,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 136,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 82,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1586,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 379,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 349,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 273,
+         "value": 0
+        },
+        "MILK": {
+         "units": 170,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 248,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 95,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 51,
+       "value": 4470,
+       "items": {
+        "FERTILIZER": {
+         "units": 8,
+         "value": 249
+        },
+        "WOOL": {
+         "units": 10,
+         "value": 1745
+        },
+        "WHEAT": {
+         "units": 7,
+         "value": 288
+        },
+        "EGG": {
+         "units": 8,
+         "value": 447
+        },
+        "STRAWBERRY": {
+         "units": 13,
+         "value": 1569
+        },
+        "MILK": {
+         "units": 3,
+         "value": 63
+        },
+        "CARROT": {
+         "units": 2,
+         "value": 109
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 283,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 283,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 11,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 283,
+    "land_purchases": 2,
+    "market_revenue": 132972,
+    "purchases": 20758,
+    "hire_spend": 5926,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6906,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 95023.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 249,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 149,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 100,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1601,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 417,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 336,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 87,
+         "value": 0
+        },
+        "MILK": {
+         "units": 263,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 81,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 96,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 63,
+       "value": 4466,
+       "items": {
+        "FERTILIZER": {
+         "units": 13,
+         "value": 439
+        },
+        "WOOL": {
+         "units": 10,
+         "value": 388
+        },
+        "MILK": {
+         "units": 17,
+         "value": 2085
+        },
+        "WHEAT": {
+         "units": 3,
+         "value": 128
+        },
+        "EGG": {
+         "units": 5,
+         "value": 239
+        },
+        "STRAWBERRY": {
+         "units": 13,
+         "value": 1059
+        },
+        "CARROT": {
+         "units": 2,
+         "value": 128
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 269,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 269,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 9,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 5,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 269,
+    "land_purchases": 2,
+    "market_revenue": 121434,
+    "purchases": 21815,
+    "hire_spend": 4596,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6907,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 70693.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 246,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 149,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 97,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1598,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 443,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 342,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 99,
+         "value": 0
+        },
+        "MILK": {
+         "units": 206,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 83,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 247,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 106,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 51,
+       "value": 2355,
+       "items": {
+        "FERTILIZER": {
+         "units": 12,
+         "value": 402
+        },
+        "WOOL": {
+         "units": 11,
+         "value": 389
+        },
+        "MILK": {
+         "units": 10,
+         "value": 822
+        },
+        "WHEAT": {
+         "units": 3,
+         "value": 123
+        },
+        "STRAWBERRY": {
+         "units": 13,
+         "value": 483
+        },
+        "EGG": {
+         "units": 1,
+         "value": 55
+        },
+        "CARROT": {
+         "units": 1,
+         "value": 81
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 268,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 268,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 8,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 268,
+    "land_purchases": 2,
+    "market_revenue": 96610,
+    "purchases": 21465,
+    "hire_spend": 4452,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6908,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 73738.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 231,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 148,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 83,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1594,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 349,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 345,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 154,
+         "value": 0
+        },
+        "MILK": {
+         "units": 155,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 141,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 129,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 60,
+       "value": 2701,
+       "items": {
+        "FERTILIZER": {
+         "units": 11,
+         "value": 366
+        },
+        "WOOL": {
+         "units": 7,
+         "value": 1062
+        },
+        "MILK": {
+         "units": 23,
+         "value": 536
+        },
+        "WHEAT": {
+         "units": 5,
+         "value": 175
+        },
+        "EGG": {
+         "units": 2,
+         "value": 95
+        },
+        "STRAWBERRY": {
+         "units": 10,
+         "value": 230
+        },
+        "CARROT": {
+         "units": 2,
+         "value": 237
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 266,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 266,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 5,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 246,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 38,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 266,
+    "land_purchases": 2,
+    "market_revenue": 98603,
+    "purchases": 20646,
+    "hire_spend": 4219,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6909,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 103848.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 90,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {
+     "WHEAT": {
+      "units": 2,
+      "value": 90
+     }
+    },
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 622,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 533,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 89,
+         "value": 0
+        }
+       }
+      },
+      "shed_capacity": {
+       "units": 2,
+       "value": 90,
+       "items": {
+        "WHEAT": {
+         "units": 2,
+         "value": 90
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 2051,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 828,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 329,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 99,
+         "value": 0
+        },
+        "MILK": {
+         "units": 161,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 147,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "TOMATO": {
+         "units": 80,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 86,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 62,
+       "value": 3203,
+       "items": {
+        "FERTILIZER": {
+         "units": 9,
+         "value": 217
+        },
+        "WOOL": {
+         "units": 15,
+         "value": 205
+        },
+        "MILK": {
+         "units": 20,
+         "value": 708
+        },
+        "WHEAT": {
+         "units": 1,
+         "value": 42
+        },
+        "EGG": {
+         "units": 2,
+         "value": 87
+        },
+        "STRAWBERRY": {
+         "units": 13,
+         "value": 1701
+        },
+        "CARROT": {
+         "units": 2,
+         "value": 243
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 288,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 288,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 5,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 249,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "TOMATO": {
+         "units": 10,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 3,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 3,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 288,
+    "land_purchases": 3,
+    "market_revenue": 154348,
+    "purchases": 38278,
+    "hire_spend": 8222,
+    "land_spend": 7000
+   },
+   {
+    "seed": 6910,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 80362.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 270,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 160,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 110,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1620,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 443,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 348,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 123,
+         "value": 0
+        },
+        "MILK": {
+         "units": 147,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "EGG": {
+         "units": 133,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 105,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 49,
+       "value": 2861,
+       "items": {
+        "FERTILIZER": {
+         "units": 9,
+         "value": 238
+        },
+        "WOOL": {
+         "units": 8,
+         "value": 1352
+        },
+        "MILK": {
+         "units": 17,
+         "value": 51
+        },
+        "STRAWBERRY": {
+         "units": 10,
+         "value": 867
+        },
+        "EGG": {
+         "units": 3,
+         "value": 160
+        },
+        "CARROT": {
+         "units": 2,
+         "value": 193
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 270,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 270,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 6,
+         "value": 0
+        },
+        "GOOSE": {
+         "units": 5,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 270,
+    "land_purchases": 2,
+    "market_revenue": 106903,
+    "purchases": 21801,
+    "hire_spend": 4740,
+    "land_spend": 3000
+   },
+   {
+    "seed": 6911,
+    "seat": 0,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "final_cash": 77381.0,
+    "identity_closes": true,
+    "identity_residual": 0,
+    "cash_blocked_value": 0,
+    "capacity_blocked_value": 0,
+    "cash_blocked_by_item": {},
+    "capacity_blocked_by_item": {},
+    "cash_blocked_value_pct_of_cash": 0.0,
+    "refusals": {
+     "BUY_PRODUCT": {
+      "accepted": {
+       "units": 218,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 136,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 82,
+         "value": 0
+        }
+       }
+      }
+     },
+     "SELL": {
+      "accepted": {
+       "units": 1562,
+       "value": 0,
+       "items": {
+        "WHEAT": {
+         "units": 388,
+         "value": 0
+        },
+        "FERTILIZER": {
+         "units": 349,
+         "value": 0
+        },
+        "WOOL": {
+         "units": 249,
+         "value": 0
+        },
+        "MILK": {
+         "units": 160,
+         "value": 0
+        },
+        "MELON": {
+         "units": 72,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 249,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 95,
+         "value": 0
+        }
+       }
+      },
+      "nothing_left_in_shed": {
+       "units": 50,
+       "value": 3139,
+       "items": {
+        "FERTILIZER": {
+         "units": 8,
+         "value": 249
+        },
+        "WOOL": {
+         "units": 9,
+         "value": 1213
+        },
+        "WHEAT": {
+         "units": 7,
+         "value": 286
+        },
+        "EGG": {
+         "units": 8,
+         "value": 450
+        },
+        "STRAWBERRY": {
+         "units": 13,
+         "value": 496
+        },
+        "MILK": {
+         "units": 3,
+         "value": 340
+        },
+        "CARROT": {
+         "units": 2,
+         "value": 105
+        }
+       }
+      }
+     },
+     "HIRE": {
+      "accepted": {
+       "units": 282,
+       "value": 0,
+       "items": {
+        "HAND": {
+         "units": 282,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_ANIMAL": {
+      "accepted": {
+       "units": 17,
+       "value": 0,
+       "items": {
+        "COW": {
+         "units": 6,
+         "value": 0
+        },
+        "SHEEP": {
+         "units": 11,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_SEED": {
+      "accepted": {
+       "units": 239,
+       "value": 0,
+       "items": {
+        "MELON": {
+         "units": 12,
+         "value": 0
+        },
+        "WHEAT": {
+         "units": 163,
+         "value": 0
+        },
+        "STRAWBERRY": {
+         "units": 33,
+         "value": 0
+        },
+        "CARROT": {
+         "units": 31,
+         "value": 0
+        }
+       }
+      }
+     },
+     "BUY_LAND": {
+      "accepted": {
+       "units": 2,
+       "value": 0,
+       "items": {
+        "QUADRANT": {
+         "units": 2,
+         "value": 0
+        }
+       }
+      }
+     }
+    },
+    "hires": 282,
+    "land_purchases": 2,
+    "market_revenue": 103986,
+    "purchases": 20713,
+    "hire_spend": 5892,
+    "land_spend": 3000
+   }
+  ]
+ }
+}

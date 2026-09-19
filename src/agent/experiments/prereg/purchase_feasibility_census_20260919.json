@@ -1,0 +1,247 @@
+{
+  "card_id": "CARD-PURCHASE-FEASIBILITY-CENSUS-20260919",
+  "title": "Are purchases being refused for lack of cash, and does intra-turn slot order fix it",
+  "branch": "exp/win/purchase-feasibility-census",
+  "preregistered_at_utc": "2026-09-19T02:02:00Z",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED_STOP_AT_STAGE_D_NO_CASH_BLOCKED_PURCHASE_EXISTS_ON_THIS_PANEL",
+  "submission_capable": true,
+  "distance_to_upload": "Stage D refusal census on unread design-time clusters, then one candidate wrapper, Stage 0 executable gate, Stage P train and validation non-inferiority with a cash floor, Stage S holdout improvement, 132-cluster direct head to head against the frozen parent and against the isolated V46 capture, release verification, fresh quota and latest-two and recoverability checks",
+  "problem_ids": [
+    "MARKET-01",
+    "ECON-01",
+    "LEDGER-FEAS",
+    "MECH-01",
+    "EVAL-01",
+    "POLICY-01"
+  ],
+  "what_changed_since_the_last_card": {
+    "attribution_that_points_here": "CARD-CASH-CONVERSION-ATTRIBUTION-20260919 decomposed final cash exhaustively against a common examiner on 24 unread clusters. The deficit against the frozen parent is market revenue +18,028 offset by purchases -12,098, hires -1,498 and land -667, and 85 percent of the revenue difference is quantity rather than price. The parent therefore buys roughly 242 more input units a game and sells roughly 358 more output units, and it pays MORE per wheat unit, so the difference is what each chassis can afford to commit, not how it queues its sales.",
+    "frontier_moved_under_us": "The operator refreshed the public code and screened Ahmed V49 the same night: source sha256 7d577797...7058b960, 16W/0D/0L seed clusters against the isolated V46 on seeds 5-20, uploaded as 56344682 at 2026-09-19T01:07Z. Its recorded change over the V46 family is a funded-sale timing guard that releases part of a future sale only when current cash covers a conservative purchase budget, plus a worker-aware purchase path. Tetsutani demand-preserving-turn-sale-timing is a separate source with the same 16W/0D/0L result against V46 and is held back as a method candidate.",
+    "why_this_does_not_reopen_a_closed_axis": "Our closed axes are schedule retiming of sales at fixed volume on our own tape, ordering inside an appended overflow sell block, terminal reassignment, execution hygiene and world coverage. None of them touched the relative slot order of a SELL against a BUY_PRODUCT in the same turn, and the game-theoretic notebook harvest explicitly registers that claim as a narrow contract still awaiting a micro-state test. This card tests exactly that."
+  },
+  "observation": [
+    "the engine quotes and commits a turn's market orders by slot index across both players, so within one turn an order in an earlier slot moves cash before a later slot is quoted, and a purchase that sits in an earlier slot than the sale that funds it can be refused purely for lack of cash",
+    "a refusal is silent: the commit returns false when money is below the quote, the step is still consumed and the order is dropped, so no observable error ever reports it",
+    "the same commit path also refuses a purchase when the shed is full, so a census has to separate the two reasons at the engine's own branch rather than inferring them from state",
+    "the parent, the isolated V46 capture and our own tape all put buys and sells in one market order list, so the question is comparable across all three"
+  ],
+  "assumption": "a measurable part of the purchase volume that distinguishes the stronger chassis from ours is blocked by cash availability inside the turn rather than by intent, and resequencing an already-planned sale to precede an already-planned purchase recovers part of it without changing any quantity.",
+  "falsifiable_prediction": "Stage D, on eight unread design-time clusters with each chassis against the same examiner: counted at the engine's own refusal branch, the frozen parent leaves purchase units refused for insufficient cash whose quoted value is at least 1.0 percent of its own final cash per game, and the same count is reported for our tape and for the isolated V46 capture. If cash-refused purchase value is below 1.0 percent on the parent, purchase feasibility is not a binding constraint on this family and the card stops with the census published, which also closes the funded-sale mechanism as an explanation for the gap. If it is above 1.0 percent, the candidate must raise the parent's own cash-refused count to zero on at least 80 percent of clusters while keeping purchased units, animals lost, terminal leak and harvested units unchanged, and must then beat the parent by at least 1.0 percent of parent cash on 16 clusters and 1.5 percent on 132 clusters head to head.",
+  "unique_change": "the relative slot order of one already-planned SELL against one already-planned BUY_PRODUCT inside the same turn may change, so that the sale is quoted and committed first and its proceeds cover the purchase. Items, quantities, steps, the set of orders, the number of orders, all farmer and hand commands, watering, harvest, planting, building, feeding, care, hiring, land, movement and every other market order stay exactly as the frozen parent wrote them, and the parent's own order list remains candidate zero and the fallback whenever the rule cannot be applied without changing one of those.",
+  "algorithm": {
+    "census_method": "wrap the engine commit call and record every attempt with its op, item, quoted price, the money available at that instant, the shed occupancy and whether the commit accepted it, then classify each refused buy as cash or capacity using the engine's own two conditions. The existing exhaustive identity from the previous card is recomputed on the same run and must still close exactly, so a refusal cannot be invented by the wrapper",
+    "candidate_rule_shape": "at a turn where the parent emits at least one BUY_PRODUCT and at least one SELL, if that buy is cash-refused at its slot, move the smallest single SELL that would cover it from its current slot to the first slot, leaving every other order in the parent's own relative order. Emit the parent's list unchanged if no single sale covers it, if moving it would change the number of orders, or if the buy is capacity-refused rather than cash-refused",
+    "observable_inputs": "own market order list for this turn as the parent produced it, current quoted prices, own money before the turn, own shed contents",
+    "forbidden_inputs": "the episode seed or identifier, any opponent's private state, any future price, shop unlock or reward, any outcome of an episode used to pick the constants, any online search or fitting",
+    "frozen_constants": {
+      "max_orders_per_turn": 10,
+      "moves_per_turn": 1,
+      "covers_full_price_only": true,
+      "no_quantity_change": true
+    },
+    "no_op_guarantee": "if no turn ever qualifies the candidate must be bit-identical to the parent, verified by a direct action comparison before any paired statistic is taken"
+  },
+  "controls_and_examiners": {
+    "frozen_parent_and_promotion_control": {
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "submission_id": 56280528,
+      "path": ".research/frozen_parents/pipe7_repaired_main.py",
+      "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+    },
+    "other_chassis_measured_in_the_same_census": {
+      "isolated_v46": {
+        "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py",
+        "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6"
+      },
+      "isolated_v49_strongest_public_lineage": {
+        "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v49-funded-sale-timing-and-worker/capture-apkko_0_/main.py",
+        "source_sha256": "7d5777978465a2dd18b85fbef9d354d3cc9e008c279630e7655e5a517058b960",
+        "role": "mechanism reference and examiner only. Repackaging or uploading it is out of scope for this objective"
+      },
+      "our_production_tape": {
+        "path": "main.py",
+        "source_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138"
+      }
+    },
+    "examiner": {
+      "tschinkel_router": {
+        "path": "tests/fixtures/submissions/tschinkel/main.py",
+        "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
+        "limit": "a floor and shared yardstick only, never a promotion control"
+      }
+    },
+    "panel_rules_inherited_from_the_calibration": [
+      "unit of analysis is the seed cluster, seat zero, and both seats never count twice in a mean, a standard error or a Wilson interval",
+      "48 clusters resolve a 3.3 percent head to head effect and 132 clusters resolve about 2 percent, at roughly 3.9 seconds per episode per worker",
+      "every percentage names its panel type, head to head or field score",
+      "every promotion gate carries a cash floor as well as a sign bound, because a 13-unit margin can produce a 6W/2D/0L pattern"
+    ]
+  },
+  "data": {
+    "seeds_read_elsewhere": "6340-6355, 6356-6359, 6372-6375, 6380-6419 from ceiling and probe work; 6500-6547 front-loaded; 6560-6575 tape census; 6640-6643 chassis gap; 6736-6811 panel calibration; 6880-6903 cash attribution. None may be reused.",
+    "stage_d_design_time": {
+      "lo": 6904,
+      "hi": 6911,
+      "sealed_unread": true,
+      "planned_use": "8 clusters, the unused reservation of the previous card",
+      "extension_if_needed": {
+        "lo": 7044,
+        "hi": 7075,
+        "sealed_unread": true
+      }
+    },
+    "candidate_gates": {
+      "stage_0_executable": {
+        "lo": 6816,
+        "hi": 6831,
+        "sealed_unread": true
+      },
+      "stage_p_train": {
+        "lo": 6832,
+        "hi": 6847,
+        "sealed_unread": true
+      },
+      "stage_p_validation": {
+        "lo": 6848,
+        "hi": 6863,
+        "sealed_unread": true
+      },
+      "stage_s_holdout": {
+        "lo": 6864,
+        "hi": 6879,
+        "sealed_unread": true
+      }
+    },
+    "promotion_h2h": {
+      "lo": 6912,
+      "hi": 7043,
+      "sealed_unread": true,
+      "planned_use": "132 clusters against each mandatory control"
+    },
+    "split_rules": "Stage D reads refusals, quantities, prices and cash only, on chassis that exist today, so it is a design-time measurement and not a candidate result. The candidate's constants are frozen in its own prereg amendment before its Stage 0 seed is read. A seed consumed at one stage never reappears at a later one."
+  },
+  "metrics": [
+    "per chassis per game: buy attempts, accepted buys, units refused for cash, units refused for shed capacity, the quoted value of each refusal class, and the same for sells",
+    "cash-refused purchase value as a share of that chassis own final cash, which is the fundable or not decision",
+    "exhaustive identity residual per episode, which must stay exactly zero",
+    "for a candidate: turns eligible, turns moved, units unblocked, the parent orders left unchanged, slots consumed, and a verified no-op path",
+    "paired own-cash difference against the parent per seed cluster, paired win-draw-loss with a Wilson lower bound per examiner and never pooled alone, mean and worst-decile margin",
+    "protected quantities that must not degrade: animals lost to under-feeding, terminal leak, shed peak, harvested units, planted tiles, watered steps, purchases actually completed"
+  ],
+  "gates": {
+    "stage_d_census": "all DONE, identity residual exactly zero on every episode, and the frozen parent's mean cash-refused purchase value at least 1.0 percent of its own final cash per game. Otherwise stop, publish the census, and record that purchase feasibility does not explain the gap on this family.",
+    "stage_0_executable": "16 clusters against the parent: all DONE, zero terminal leak, no increase in animals lost, unblocked units at least 80 percent of the parent's cash-refused units on the qualifying clusters, mean own-cash gain at least 1.0 percent of parent cash, and a byte-identical no-op path when the rule is disabled.",
+    "stage_p_train": "non-inferiority, not absence of significance: paired score at least 0.5 overall and per examiner, mean own-cash gain at least 0.5 percent of parent cash, worst-decile margin not worse than minus 1.0 percent, zero hard failures.",
+    "stage_p_validation": "the identical frozen gate on the next unread 16 clusters.",
+    "stage_s_holdout": "16 unread clusters must show a strict improvement of at least 1.0 percent with no examiner stratum collapsing and no protected quantity degrading.",
+    "promotion_h2h": "132 clusters, seat zero, head to head against the frozen parent and separately against the isolated V46 capture, requiring a Wilson lower bound above 0.5 and a mean own-cash gain of at least 1.5 percent against each.",
+    "release": "the repository release contract plus the fail-closed submission guard on the canonical hash and a fixed-probe behaviour fingerprint under one identical protocol, then a fresh read of quota, latest-two and recoverability immediately before any upload. Today the operator-designated control Pipe7 has been squeezed out of latest-two by the V49 upload and registry current_incumbent_artifact_id is null, so if the safety-lineage premise does not hold at that moment the research stands and no upload happens."
+  },
+  "budgets": {
+    "stage_d": "4 chassis times 8 clusters, 32 games, about 3 minutes at 4 workers plus parsing",
+    "stage_0": "16 clusters times 2 packages on two panels, 64 games",
+    "stage_p_train": "16 clusters times 2 packages times 3 examiners, 96 games",
+    "stage_p_validation": "96 games",
+    "stage_s_holdout": "96 games",
+    "promotion_h2h": "132 clusters against two controls, 264 games, about 4.5 minutes at 4 workers",
+    "wall_clock": "under 45 minutes of compute for the whole card, workers at most 4, stop on the first failed gate",
+    "memory": "at most 4 GiB",
+    "online": "the candidate runs inside the parent's own per-turn budget with no simulation, no search, no network, no file write and no fitting"
+  },
+  "stop_conditions": [
+    "cash-refused purchase value on the parent below 1.0 percent of its own cash",
+    "the identity residual nonzero on any episode, which invalidates the instrument",
+    "any unblocking that changes quantities, drops a parent order, or raises animals lost or terminal leak",
+    "a gate failure at Stage 0, P or S, or a hash mismatch on any chassis",
+    "any dependence on hidden or future information"
+  ],
+  "deliverables": [
+    "a refusal census tool that records the engine's own accept or refuse branch with the cash and shed state at that instant, with a synthetic self-test that proves both refusal classes are separated correctly",
+    "Stage D census artefact across four chassis with per-cluster refusal values and the identity check",
+    "a decision on this card either way, and if the gate passes, one candidate wrapper with a verified no-op path and its stage artefacts",
+    "a reusable statement about whether cash availability inside a turn binds this family, written with base, panel type, sample size and effect size"
+  ],
+  "known_limitations": [
+    "unblocking a purchase changes what the farm then produces, so the candidate is not volume-neutral over a whole episode even though it changes no order quantities. That is the point of the protected-quantity checks rather than an assumption away",
+    "feeding the herd competes for the same cash, so an unblocked input purchase can be the wheat a barn needed. The census reports cash-refused wheat buys separately from seed and fertiliser for that reason",
+    "measured against one weak examiner, refusal counts may differ against a stronger field that competes for the same market, so the head to head panel is what decides promotion",
+    "the direction of this card was chosen after measuring where the cash difference lives and after reading the operator's refreshed public evidence. No candidate outcome was seen first"
+  ],
+  "decided_at_utc": "2026-09-19T02:13:30Z",
+  "stage_D_result": {
+    "measurement": {
+      "clusters": 8,
+      "episodes": 32,
+      "identity_closed_on_every_episode": true,
+      "non_done": 0,
+      "wall_seconds": 227.6,
+      "seeds": [
+        6904,
+        6905,
+        6906,
+        6907,
+        6908,
+        6909,
+        6910,
+        6911
+      ],
+      "protocol_seat": 0,
+      "panel": "field score against the tschinkel router, seat zero",
+      "instrument": "tools/purchase_feasibility_census.py, 9 refusal classification checks pass"
+    },
+    "cash_blocked_purchase_value_per_game": {
+      "production": 0.0,
+      "pipe7": 0.0,
+      "v46": 0.0,
+      "v49": 0.0
+    },
+    "cash_blocked_pct_of_own_cash": {
+      "production": 0.0,
+      "pipe7": 0.0,
+      "v46": 0.0,
+      "v49": 0.0
+    },
+    "clusters_with_any_cash_block": {
+      "production": 0,
+      "pipe7": 0,
+      "v46": 0,
+      "v49": 0
+    },
+    "gate": {
+      "required": "frozen parent cash-refused purchase value at least 1.0 percent of its own final cash",
+      "observed": 0.0,
+      "passed": false
+    },
+    "other_refusals_observed": {
+      "shed_capacity_blocked_wheat_units_per_game": {
+        "production": 0.0,
+        "pipe7": 0.25,
+        "v46": 0.25,
+        "v49": 0.25
+      },
+      "sell_attempts_against_an_empty_shed_per_game": {
+        "production": 150.2,
+        "pipe7": 195.1,
+        "v46": 201.2,
+        "v49": 56.1
+      },
+      "note": "empty-shed sell attempts are an execution-hygiene measure already shown not to rank this family, reported here only because the census happens to count them"
+    },
+    "mean_cash_per_game": {
+      "production": 89155.6,
+      "pipe7": 93269.9,
+      "v46": 93089.6,
+      "v49": 92542.2
+    },
+    "finding": "nobody in this family loses a purchase to a silent cash refusal. Across four chassis including the strongest public lineage and 32 episodes, the engine refused zero buys for lack of money and refused two wheat buys for shed capacity on the OSS chassis only. The candidate this card was built to write could therefore have nothing to unblock, so it was never written and no gate seed was touched.",
+    "what_this_does_not_prove": "an agent that screens affordability before it emits an order never produces a visible refusal, so a zero census rules out silent cash refusal as a source of value. It does not measure a pre-screening guard of the kind the Ahmed V49 record describes, and it must not be cited as evidence that the V49 mechanism does nothing. Testing that needs an ablation of the V49 guard itself, on a fresh panel, which is a different card and a different unique change.",
+    "identity_convention_gap_found": "the capture record for Ahmed V49 registers the raw byte hash 7d5777978465a2dd18b85fbef9d354d3cc9e008c279630e7655e5a517058b960, while this repository pins identities after newline normalisation, which gives c5a4f28ce014aac0eb064605f0385d31889c38dda5dea3588c6e32812f63b59a for the same file because it carries 4,103 CRLF line endings. The two hashes identify the same bytes. The census run pinned the canonical value and this record states the difference rather than editing the operator capture reference.",
+    "next_question": "purchase feasibility is closed as a visible loss. The remaining named components of the deficit are the size of the wheat book and the fertiliser purchase price. Both are volume or price-of-input questions on the market side, so the next card has to say whether a wheat position of the parents size is a deliberate rule with headroom or merely variance across four worlds, and the only clean way to do that is an ablation on the parents own side rather than a new rule on ours."
+  },
+  "result": {
+    "evidence": "src/agent/experiments/results/purchase_feasibility_census_20260919/census.json",
+    "decision": "src/agent/experiments/results/purchase_feasibility_census_20260919/decision.json"
+  },
+  "next_action": "No candidate and no upload. The visible-loss version of purchase feasibility is closed. Anything further on the funded-sale idea has to ablate the V49 guard itself, which is a different unique change and therefore a different card."
+}
