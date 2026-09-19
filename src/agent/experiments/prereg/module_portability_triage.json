@@ -1,0 +1,49 @@
+{
+  "card_id": "CARD-MODULE-PORTABILITY-TRIAGE-20260919",
+  "class": "FOUNDATION",
+  "status": "DRAFT",
+  "submission_capable": false,
+  "distance_to_upload": "not applicable",
+  "problem_ids": [
+    "POLICY-01",
+    "EVAL-01"
+  ],
+  "hypothesis": {
+    "observation": "The mechanism ledger contains state_function candidates, but existing evidence is mostly package-level or same-family and does not establish cross-version portability.",
+    "assumption": "A module can be made portable only when its public state interface, parent continuation fallback, action ownership, and safety contract are explicit and survive migration to a second parent chassis.",
+    "falsifiable_prediction": "At least one ledger mechanism will pass an isolated migration probe on two distinct parent chassis without changing actions outside its declared window and without hard failure.",
+    "solution": "Build a compatibility matrix, run single-module migration probes on selected parent chassis, and only then authorize pairwise composition ablations.",
+    "controlled_result": "Not run in this triage artifact. The existing V46 module attribution is retained as same-family diagnostic evidence only.",
+    "conclusion": "The matrix is a selection and governance artifact, not evidence that any module is portable."
+  },
+  "controls": {
+    "parent_chassis": [
+      "pipe7_repaired",
+      "ahmed_v46",
+      "ahmed_v49"
+    ],
+    "production_0909": "reference only; not a target for modern module injection"
+  },
+  "gates": {
+    "migration": "same module interface and parent fallback; zero crash/illegal/timeout; declared-window action difference; window-outside equivalence",
+    "portability": "two distinct parent chassis pass migration and non-regression diagnostics",
+    "composition": "only pair modules that individually pass; record resource/window conflicts; no upload authorization",
+    "stop": [
+      "missing state field",
+      "parent continuation mismatch",
+      "zero trigger on both targets",
+      "hard failure",
+      "undeclared action change",
+      "fallback mismatch"
+    ]
+  },
+  "seed_policy": {
+    "no_new_outcome_seeds_consumed": true,
+    "existing_v46_module_attribution": "6152-6159; same-family diagnostic only; do not reuse as portability evidence"
+  },
+  "deliverables": [
+    "tools/module_portability.py",
+    "tests/t0_contract/test_module_portability.py",
+    "src/agent/experiments/results/module_portability_20260919/compatibility_matrix.json"
+  ]
+}
