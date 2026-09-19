@@ -29,15 +29,24 @@ WALKING = ("NORTH", "SOUTH", "EAST", "WEST")
 # Verbs whose count is taken from the recording, so the layer cannot quietly do more or less of the
 # plan's real work than the plan contains. Movement, carrying and digging are not planned quantities.
 BUDGETED_VERBS = ("WATER", "PLANT", "HARVEST", "FEED", "CARE", "COLLECT_FERTILIZER", "FERTILIZE",
-                  "PICKUP", "BUILD_PASTURE", "BUILD_COOP")
+                  "PICKUP", "BUILD_PASTURE", "BUILD_COOP", "PLACE")
 # Priority: an unfed animal escapes and an unwatered plant dies, so those come first; harvested stock
 # decays but slower; planting is only worth it while the crop can still mature.
-PRIORITY = {"HARVEST": 0, "FEED": 0, "WATER": 1, "CARE": 1, "FERTILIZE": 1, "PLANT": 2,
+PRIORITY = {"HARVEST": 0, "FEED": 0, "WATER": 1, "CARE": 1, "FERTILIZE": 1,
+            "PLANT": 2, "PLACE": 2,
             "COLLECT_FERTILIZER": 2, "PICKUP": 2, "BUILD_PASTURE": 3, "BUILD_COOP": 3}
 CROP_ORDER = ("WHEAT", "CARROT", "TOMATO", "STRAWBERRY", "MELON")
 ANIMAL_PRODUCT = {"GOOSE": "EGG", "COW": "MILK", "SHEEP": "WOOL"}
+# Mirrors the pinned engine's ANIMALS[...]["structure"]: cow and sheep need a pasture, goose a coop.
+ANIMAL_STRUCTURE = {"COW": "PASTURE", "SHEEP": "PASTURE", "GOOSE": "COOP"}
+BUILD_FOR_STRUCTURE = {"PASTURE": "BUILD_PASTURE", "COOP": "BUILD_COOP"}
 SHED_CENTRE = ((4, 4), (5, 4), (4, 5), (5, 5))
 CARRY_BEFORE_UNLOADING = 8
+
+
+def cost_of(need):
+    """Which day budget a need draws on: its own verb, unless it is a prerequisite step."""
+    return need.get("spends") or need["verb"]
 
 
 def day_of(step):
@@ -89,6 +98,13 @@ def live_needs(view, day, budget_left, seeds, configuration):
     change something, which is precisely what the recording cannot know.
     """
     crops = configuration.get("crops") or {}
+    shed = view.get("shed") or {}
+    # Structures still waiting for an animal we already own. Building is only worth a turn while an
+    # animal is actually waiting for a slot, so the layer cannot fill the farm with empty coops.
+    unstocked = sum(1 for row in view["tiles"] for tile in (row or [])
+                    if isinstance(tile, dict) and tile.get("kind") in ("PASTURE", "COOP")
+                    and not tile.get("animal"))
+    want_build = any(int(shed.get(name) or 0) > unstocked for name in ANIMAL_STRUCTURE)
     needs = []
     for y, row in enumerate(view["tiles"]):
         if row is None:
@@ -96,11 +112,18 @@ def live_needs(view, day, budget_left, seeds, configuration):
         for x, tile in enumerate(row):
             position = (x, y)
             if tile is None:
-                if budget_left.get("PLANT", 0) > 0 and seeds:
-                    crop = next((name for name in CROP_ORDER if seeds.get(name, 0) > 0), None)
-                    if crop:
-                        needs.append({"verb": "PLANT", "args": [crop], "at": position,
-                                      "priority": PRIORITY["PLANT"]})
+                crop = next((name for name in CROP_ORDER if seeds.get(name, 0) > 0), None)
+                if budget_left.get("PLANT", 0) > 0 and crop:
+                    needs.append({"verb": "PLANT", "args": [crop], "at": position,
+                                  "priority": PRIORITY["PLANT"]})
+                elif want_build:
+                    build = next((BUILD_FOR_STRUCTURE[ANIMAL_STRUCTURE[name]] for name in ANIMAL_STRUCTURE
+                                  if int(shed.get(name) or 0) > unstocked
+                                  and budget_left.get(BUILD_FOR_STRUCTURE[ANIMAL_STRUCTURE[name]], 0) > 0),
+                                 None)
+                    if build:
+                        needs.append({"verb": build, "args": [], "at": position,
+                                      "priority": PRIORITY[build]})
             elif tile == "LOCKED" or not isinstance(tile, dict):
                 continue
             elif tile.get("kind") == "PLANT":
@@ -129,10 +152,17 @@ def live_needs(view, day, budget_left, seeds, configuration):
                 elif int(tile.get("yield_units") or 0) > 0 and budget_left.get("HARVEST", 0) > 0:
                     needs.append({"verb": "HARVEST", "args": [], "at": position,
                                   "priority": PRIORITY["HARVEST"]})
-            elif tile.get("kind") == "PASTURE" and not tile.get("animal") \
-                    and budget_left.get("BUILD_PASTURE", 0) > 0:
-                needs.append({"verb": "BUILD_PASTURE", "args": [], "at": position,
-                              "priority": PRIORITY["BUILD_PASTURE"]})
+            elif tile.get("kind") in ("PASTURE", "COOP") and not tile.get("animal"):
+                animal = next((name for name, structure in ANIMAL_STRUCTURE.items()
+                               if structure == tile["kind"] and int(shed.get(name) or 0) > 0), None)
+                if animal:
+                    needs.append({"verb": "PLACE", "args": [animal], "at": position,
+                                  "priority": PRIORITY["PLACE"], "fetch": ["PICKUP", animal, 1]})
+            elif tile.get("kind") == "WEED" and budget_left.get("PLANT", 0) > 0 and seeds:
+                # A weed on ground the plan wants planted is dug as the first step of that planting, so
+                # digging is charged to the planting budget instead of being free and endless.
+                needs.append({"verb": "DIG", "args": [], "at": position,
+                              "priority": PRIORITY["PLANT"], "spends": "PLANT"})
     needs.sort(key=lambda need: (need["priority"], need["at"][1], need["at"][0], need["verb"]))
     return needs
 
@@ -164,7 +194,8 @@ def choose_action(view, worker, state, needs, budget_left, configuration):
     # Wheat kept to feed an animal is a tool, not stock to store: dropping it would empty the shed
     # into a worker's bag and then back again while the cow goes unfed.
     feed_needs = sum(1 for need in needs if need["verb"] == "FEED")
-    load = sum(held.values()) - min(int(held.get("WHEAT") or 0), feed_needs)
+    errand = sum(int(held.get(name) or 0) for name in ANIMAL_PRODUCT)
+    load = sum(held.values()) - min(int(held.get("WHEAT") or 0), feed_needs) - errand
     task = state.get(worker)
 
     if task and task.get("kind") == "unloading" and is_shed_adjacent(position):
@@ -177,19 +208,20 @@ def choose_action(view, worker, state, needs, budget_left, configuration):
             # work this worker was promised and never got to do.
             state.pop(worker)
             if task.get("kind") == "work":
-                budget_left[task["verb"]] = budget_left.get(task["verb"], 0) + 1
+                cost = task.get("cost", task["verb"])
+                budget_left[cost] = budget_left.get(cost, 0) + 1
             task = None
 
     if task is None:
         # Standing on something that still wants doing beats walking anything else: a worker with a
         # bag full of wool who happens to be on a thirsty plant waters it on the way past.
         for index, need in enumerate(needs):
-            if need["at"] != position or budget_left.get(need["verb"], 0) <= 0:
+            if need["at"] != position or budget_left.get(cost_of(need), 0) <= 0:
                 continue
             if not _can_perform(view, worker, need, held):
                 continue
             needs.pop(index)
-            budget_left[need["verb"]] = budget_left[need["verb"]] - 1  # immediate: reserve and spend
+            budget_left[cost_of(need)] = budget_left[cost_of(need)] - 1  # reserve and spend at once
             return [need["verb"], *need["args"]]
         if load and not is_shed_adjacent(position):
             task = state[worker] = {"kind": "unloading", "at": _nearest_shed(position)}
@@ -203,6 +235,10 @@ def choose_action(view, worker, state, needs, budget_left, configuration):
     if task is None:
         return ["PASS"]
 
+    if task["kind"] == "fetching" and is_shed_adjacent(position):
+        state[worker] = task["then"]  # the bag now holds the animal, the placement is still reserved
+        return list(task["pickup"])
+
     if is_shed_adjacent(position) and task["at"] in SHED_CENTRE:
         if task["kind"] == "refill":
             item = _refill_item(view, budget_left)
@@ -213,19 +249,27 @@ def choose_action(view, worker, state, needs, budget_left, configuration):
 
     if tuple(position) == tuple(task["at"]):
         state.pop(worker)  # the budget was reserved when the task was claimed, so it is only spent here
+        if task["verb"] in ("PLANT", "BUILD_PASTURE", "BUILD_COOP") and not held:
+            # Ground the plan wants planted can be covered by a weed: dig first, keep the reservation.
+            tile = tile_at(view, task["at"])
+            if isinstance(tile, dict) and tile.get("kind") == "WEED":
+                state[worker] = task
+                return ["DIG"]
         return [task["verb"], *task.get("args", [])]
 
-    for name, delta in step_toward(position, task["at"]):
-        ahead = tile_at(view, (position[0] + delta[0], position[1] + delta[1]))
-        if isinstance(ahead, dict) and ahead.get("kind") == "WEED":
-            return ["DIG"]  # Digging the tile in the way is progress; walking into it is not allowed.
-        if name:
-            return [name]
-    return ["PASS"]
+    # Movement over a weed is legal, so walking never digs. Digging is only ever the first step of a
+    # planting the plan already paid for, which is the difference between a task and a reflex.
+    return [step_toward(position, task["at"])[0][0]]
 
 
 def _can_perform(view, worker, need, held):
     """Whether this worker could actually do this need right now, given what it carries."""
+    if need["verb"] == "PLACE":
+        # The animal is either already in the bag or waiting in the shed, and the second case is the
+        # errand the claim step turns into a fetch; refusing it here would mean never stocking animals.
+        return int(held.get(need["args"][0]) or 0) > 0 or int((view.get("shed") or {}).get(need["args"][0]) or 0) > 0
+    if need["verb"] in ("BUILD_PASTURE", "BUILD_COOP"):
+        return True
     if need["verb"] == "FEED":
         return int(held.get("WHEAT") or 0) > 0
     if need["verb"] == "FERTILIZE":
@@ -237,7 +281,7 @@ def _can_perform(view, worker, need, held):
 
 
 def _still_live(task, tile, view, worker):
-    if task["kind"] in ("unloading", "refill"):
+    if task["kind"] in ("unloading", "refill", "fetching"):
         return True
     if not isinstance(tile, dict):
         return task["verb"] == "PLANT" and tile is None
@@ -245,6 +289,8 @@ def _still_live(task, tile, view, worker):
         return tile.get("kind") == "PLANT" and not tile.get("watered_today")
     if task["verb"] == "HARVEST":
         return int(tile.get("yield_units") or 0) > 0
+    if task["verb"] == "PLACE":
+        return isinstance(tile, dict) and not tile.get("animal")
     if task["verb"] == "FEED":
         return bool(tile.get("animal")) and not tile.get("fed_today") \
             and carrying(view["inventories"][worker] if worker < len(view["inventories"]) else {}) \
@@ -262,7 +308,7 @@ def _claim(view, needs, worker, position, budget_left, state, held):
     """The closest highest-priority need this worker is actually able to satisfy, or none."""
     best = None
     for index, need in enumerate(needs):
-        if budget_left.get(need["verb"], 0) <= 0 or not _can_perform(view, worker, need, held):
+        if budget_left.get(cost_of(need), 0) <= 0 or not _can_perform(view, worker, need, held):
             continue
         distance = abs(need["at"][0] - position[0]) + abs(need["at"][1] - position[1])
         rank = (need["priority"], distance, index)
@@ -271,8 +317,16 @@ def _claim(view, needs, worker, position, budget_left, state, held):
     if best is None:
         return None
     needs.pop(best[1])
-    budget_left[best[2]["verb"]] = budget_left[best[2]["verb"]] - 1  # reserve now, spend on arrival
-    return {"kind": "work", "verb": best[2]["verb"], "args": best[2]["args"], "at": best[2]["at"]}
+    need = best[2]
+    budget_left[cost_of(need)] = budget_left[cost_of(need)] - 1  # reserve now, spend on arrival
+    task = {"kind": "work", "verb": need["verb"], "args": need["args"], "at": need["at"],
+            "cost": cost_of(need)}
+    if need.get("fetch") and not int(held.get(need["args"][0]) or 0):
+        # The engine takes the animal from the worker's own bag, so fetch it from the shed first and
+        # keep the placement reserved: a reservation is not refunded in the middle of an errand.
+        task = {"kind": "fetching", "at": _nearest_shed(need["at"]), "pickup": need["fetch"],
+                "then": task}
+    return task
 
 
 def _nearest_shed(position):
@@ -351,6 +405,23 @@ def self_test():
     _still_live({"kind": "work", "verb": "WATER", "at": (0, 1)}, {"kind": "WEED"}, view, 1)
     record("a task whose target has gone away gives its reserved budget back",
            first["verb"] == "WATER")
+    stocked = {"tiles": [[None, None, None, None, None], [None, None, None, None, None],
+                         [None, None, None, None, None], [None, None, None, {"kind": "PASTURE"}, None],
+                         [None, None, None, None, None]],
+               "positions": [(0, 0)], "inventories": [{}], "shed": {"COW": 1, "WHEAT": 4}, "seeds": {}}
+    stocking = live_needs(stocked, day=5, budget_left={"PLACE": 1, "BUILD_PASTURE": 1},
+                          seeds={}, configuration={})
+    errand_state = {}
+    errand_budget = {"PLACE": 1, "BUILD_PASTURE": 1}
+    listed = [need["verb"] for need in stocking]
+    errand = choose_action(stocked, 0, errand_state, stocking, errand_budget, {})
+    record("a cow in the shed and an empty pasture become an errand, not a refusal",
+           listed == ["PLACE"] and errand[0] in WALKING and errand_state[0]["kind"] == "fetching")
+    stocked["positions"] = [(4, 4)]
+    picked = choose_action(stocked, 0, errand_state, stocking, errand_budget, {})
+    record("at the shed the errand picks the animal up and keeps the placement it already reserved",
+           picked == ["PICKUP", "COW", 1] and errand_state[0]["kind"] == "work"
+           and errand_state[0]["verb"] == "PLACE" and errand_budget["PLACE"] == 0)
     record("the shed is one of the four centre tiles, exactly as the engine defines adjacency",
            is_shed_adjacent((4, 4)) and not is_shed_adjacent((3, 3)) and _nearest_shed((9, 9)) == (5, 5))
     failed = [label for label, ok in checks if not ok]
