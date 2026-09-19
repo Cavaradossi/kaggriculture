@@ -1,0 +1,69 @@
+{
+ "schema_version": 1,
+ "kind": "stage0_determinism_and_power",
+ "card": "CARD-TAPE-VARIANT-ROLLOUT-SEARCH-20260919",
+ "prereg": "src/agent/experiments/prereg/tape_variant_rollout_search_20260919.json",
+ "written_at_utc": "2026-09-19T15:38:18+00:00",
+ "recorded_before_the_screen_is_read_as_a_result": true,
+ "determinism": {
+  "identity_controls": [
+   "E2_seed_carrot_double_days_1_4",
+   "E2_seed_carrot_half_days_1_4",
+   "E2_seed_strawberry_double_days_1_4",
+   "E2_seed_strawberry_half_days_1_4",
+   "E2_seed_tomato_double_days_1_4",
+   "E2_seed_tomato_half_days_1_4"
+  ],
+  "identity_controls_result": "exactly zero paired difference on all 16 clusters for every zero-edit variant",
+  "cross_process_check": "the same three clusters played in the main process and in a four-worker spawn pool give identical differences for E1_hire_one_less_per_day: [-99825.0, -67410.0, -60449.0]",
+  "pythonhashseed_in_workers": [
+   "0"
+  ],
+  "crash_count": 0
+ },
+ "power": {
+  "clusters": 16,
+  "band": "34000 to 34015, declared reused from earlier cards",
+  "paired_cluster_sd_sorted": [
+   597.2,
+   14055.8,
+   14096.6,
+   17242.0,
+   17611.0,
+   18509.4,
+   19271.7,
+   20570.2,
+   21179.4,
+   23816.9,
+   24617.6,
+   25572.0,
+   25923.1,
+   31218.6,
+   34545.6,
+   35132.7,
+   40063.0,
+   41440.7
+  ],
+  "smallest_paired_cluster_sd": 597.2,
+  "largest_paired_cluster_sd": 41440.7,
+  "resolution_statement": "with 16 clusters the screen resolves a mean effect of about 246 cash at a one-sided 95 percent bound for the tightest edit family",
+  "episodes": 400,
+  "episode_seconds_about": 5,
+  "wall_minutes_screen": 9.5
+ },
+ "screen_outcome_preview": {
+  "distinct_real_edits": 18,
+  "identity_controls": 6,
+  "any_positive_mean": false,
+  "best_edit": {
+   "identifier": "E2_seed_wheat_double_days_1_4",
+   "mean": -259.3,
+   "lower_bound": -504.9,
+   "positive_clusters": 0
+  },
+  "worst_edit": {
+   "identifier": "E1_hire_stop_after_day_3",
+   "mean": -102666.2
+  }
+ }
+}

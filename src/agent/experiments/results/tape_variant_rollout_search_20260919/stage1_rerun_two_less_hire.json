@@ -1,0 +1,74 @@
+{
+ "schema_version": 1,
+ "kind": "paired_rollout",
+ "card": "CARD-TAPE-VARIANT-ROLLOUT-SEARCH-20260919",
+ "prereg": "src/agent/experiments/prereg/tape_variant_rollout_search_20260919.json",
+ "run_at_utc": "2026-09-19T15:37:44+00:00",
+ "band": "screen",
+ "seeds": [
+  34000,
+  34001,
+  34002,
+  34003,
+  34004,
+  34005,
+  34006,
+  34007,
+  34008,
+  34009,
+  34010,
+  34011,
+  34012,
+  34013,
+  34014,
+  34015
+ ],
+ "seeds_reused_from_earlier_cards": true,
+ "examiner": {
+  "path": "D:\\project\\kaggriculture.tape-variant-rollout\\tests\\fixtures\\opponents\\king-buy30-sell25\\main.py",
+  "sha256": "708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48"
+ },
+ "base_package_actions_sha256": "e5d39340ff8b57eb26f1d447ac5064c3a3c9e9b86ac6b8a6f63a22933c573784",
+ "our_side": "in-process Policy rebuilt per episode, no state crosses episodes",
+ "examiner_side": "IsolatedFileAgent per episode, no module-level state crosses episodes",
+ "statistics": "cluster is one seed; two seats of one episode are not two samples; one-sided bound uses the normal quantile 1.6449",
+ "crash_count": 0,
+ "crashes": [],
+ "pythonhashseed_observed_in_workers": [
+  "0"
+ ],
+ "reference": {
+  "largest_cluster_standard_deviation": 19271.7,
+  "clusters_needed_to_resolve_1000_cash_at_that_spread": 1005
+ },
+ "per_variant": {
+  "E1_hire_two_less_per_day": {
+   "clusters": 16,
+   "mean_paired_cash_difference": -91364.9,
+   "cluster_standard_deviation": 19271.7,
+   "standard_error": 4817.9,
+   "one_sided_95_lower_bound": -99290.0,
+   "positive_on_clusters": 0,
+   "negative_on_clusters": 16,
+   "exactly_zero_on_clusters": 0,
+   "differences": [
+    -122565.0,
+    -84901.0,
+    -90544.0,
+    -77121.0,
+    -99903.0,
+    -84820.0,
+    -116767.0,
+    -87545.0,
+    -88384.0,
+    -91003.0,
+    -124729.0,
+    -109445.0,
+    -63858.0,
+    -73639.0,
+    -87530.0,
+    -59085.0
+   ]
+  }
+ }
+}

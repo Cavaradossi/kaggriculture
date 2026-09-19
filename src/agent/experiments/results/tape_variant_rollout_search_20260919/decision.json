@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "card_decision",
+  "card": "CARD-TAPE-VARIANT-ROLLOUT-SEARCH-20260919",
+  "class": "PRODUCTION_CANDIDATE",
+  "method_family": "operations research and search, second card of the operator's 2026-09-19 14:20Z method-family round",
+  "decided_at_utc": "2026-09-19T15:20:00+00:00",
+  "decision": "DECIDED_NO_VARIANT_SURVIVES_THE_SCREEN",
+  "preregistered_rule_that_fired": "stop_conditions[4]: no variant survives the screen, so stop, run no replication, and report the screen table.",
+  "question_again": "Is there a structural edit to the base tape - hiring, seed buys, land timing, day-one animals, keeping instead of selling fertiliser - whose full-season final cash improves on the base at a cluster-level lower bound above zero?",
+  "answer": "No. Eighteen distinct real edits, sixteen reused clusters, 400 episodes, zero crashes. Every mean paired difference is negative. The best is doubling the wheat seed purchases in days 1 to 4 at -259 cash with a one-sided lower bound of -505 and zero of sixteen clusters positive; the worst is stopping all hiring after day 3 at -102,666. Reducing capacity costs enormously (one hire less per day -55,567, two less -91,365), increasing it also costs (one more -14,042, two more -57,942), and moving the single land purchase either way costs -37,098 to -39,029.",
+  "what_makes_this_a_different_result_than_the_old_knob_experiments": "Power, stated rather than assumed. The engine is deterministic for a fixed seed, configuration and interpreter hash seed, so a base-versus-variant pair on one seed differs only by the edit; the six zero-edit identity controls returned exactly zero on all sixteen clusters, and the same differences came back identical from a single process and from a four-worker spawn pool. With that pairing the tightest edit family has a per-cluster standard deviation of 597 cash, so sixteen clusters resolve a mean effect of about 246 cash at a one-sided ninety-five percent bound. The negative ledger's standing caveat on local perturbations was that they were undetectable at the budgets used; this channel is now closed at a resolution roughly four times finer than the smallest effect anyone claimed to be unable to see, not by more hope but by pairing.",
+  "mechanism_read": "The base tape is at a sharp local optimum in this space: every direction that changes capacity, land timing or input stock loses, in both signs. That is what a tuned plan looks like under single-factor edits, and it is the reason the next card of this round has to move the plan as a whole rather than one purchase at a time.",
+  "defects_caught_by_the_registered_identity_controls": [
+    "the first package builder dropped empty market placeholders while normalising a tape; that shifted outcomes by a few cash on edits that changed nothing else, which is exactly what the identity controls exist to catch; the builder now copies the tape untouched",
+    "the per-day hiring decrement removed one hire and then stopped, so the two-less-per-day variant was a duplicate of the one-less variant; fixed, re-enumerated at sixty changed orders, and re-run separately (-91,365)",
+    "both fixes were made before any number from this card was used for a claim, and both are recorded in the preregistration's amendment block rather than quietly applied"
+  ],
+  "not_run": ["stage 2 replication, because nothing survived the screen", "any release check", "any package build", "any upload"],
+  "reusable_assets": [
+    "tools/tape_variant_enumerator.py and tools/tape_variant_rollout.py: a deterministic paired rollout harness that plays any thirteen-tape library against a hash-recorded examiner at about five seconds an episode with four workers, and reports cluster means with one-sided bounds",
+    "the identity-control pattern: register zero-edit variants so the determinism assumption is tested inside every run instead of asserted",
+    "the seed-band procedure: a structured walk of every seed field in prior result files, which is how the fresh band 900000 onward was established and how an unsupported claim about 812000 was withdrawn"
+  ],
+  "next_card_this_round": "The remaining shape that neither this card nor the two labour cards rules out is a plan generated as a whole: a parameterised season (crop mix by week, hiring schedule, land timing, sell thresholds) searched with this rollout harness as the evaluator, jumping several purchases at once instead of one edit at a time. Single-factor edits are now measured to move cash by hundreds to tens of thousands against a base that is locally optimal, so the search must move factors together.",
+  "live_slots_unchanged": "No slot, quota, latest-two or restore action. Nothing from this card is uploadable.",
+  "narrative": "docs/RESEARCH.md section '登记搜索卡二'"
+}

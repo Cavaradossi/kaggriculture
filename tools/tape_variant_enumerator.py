@@ -75,15 +75,19 @@ def drop_hires(tape, keep_after_day=None, per_day=0):
         if not wanted_delta:
             continue
         if wanted_delta < 0:
+            still_to_remove = -wanted_delta
             for index in reversed(indices):
-                orders = market(tape[index])
-                positions = [i for i, order in enumerate(orders) if order and order[0] == "HIRE"]
-                if not positions:
-                    continue
-                del orders[positions[-1]]
-                set_market(tape[index], orders)
-                changed += 1
-                break
+                while still_to_remove:
+                    orders = market(tape[index])
+                    positions = [i for i, order in enumerate(orders) if order and order[0] == "HIRE"]
+                    if not positions:
+                        break
+                    del orders[positions[-1]]
+                    set_market(tape[index], orders)
+                    changed += 1
+                    still_to_remove -= 1
+                if not still_to_remove:
+                    break
             continue
         first = indices[0]
         orders = market(tape[first])
@@ -201,13 +205,13 @@ def build(base_tapes, identifier, edit):
 
 
 def _normalise(tape):
-    """Keep the shape the entry point guards for, and drop empty market orders."""
-    fixed = []
-    for step in tape:
-        step = dict(step)
-        step["market"] = [order for order in (step.get("market") or []) if order]
-        fixed.append(step)
-    return fixed
+    """Copy the tape without touching anything the edit did not change.
+
+    The first version dropped empty market placeholders here. That is not cosmetic: the shipped tapes
+    carry `[[]]` slots, and removing them changed outcomes by a few cash on edits that changed nothing
+    else, which broke the identity controls this card's determinism gate depends on.
+    """
+    return [dict(step, market=list(step.get("market") or [])) for step in tape]
 
 
 def shape_failures(tapes):
@@ -222,6 +226,9 @@ def shape_failures(tapes):
                 if not isinstance(order, list):
                     problems.append("non-list market order in tape %d" % index)
                     break
+            for key in ("farmer", "hands", "market"):
+                if key not in step:
+                    problems.append("tape %d step missing %s" % (index, key))
     return problems
 
 
