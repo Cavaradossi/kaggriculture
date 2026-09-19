@@ -1,5 +1,34 @@
 # Kaggriculture Research Portfolio
 
+## 当前研究卡状态（2026-09-19，模块可移植性三步法）
+
+本轮按“兼容矩阵 → 单模块迁移 → 组合消融”执行了第一步，并复核了现有单模块
+诊断证据。机器可读结果为
+`src/agent/experiments/results/module_portability_20260919/compatibility_matrix.json`，
+生成器为 `tools/module_portability.py`。
+
+矩阵规则明确区分：
+
+- `STATIC_ONLY`：只有源码/作者描述，没有受控运行迁移证据；
+- `SAME_FAMILY_ONLY`：有单一家族或同族诊断证据，但没有跨父底盘证明；
+- `CROSS_CHASSIS_NONREGRESSION`：同一状态接口、父包 continuation fallback、安全合同在
+  至少两个不同父底盘上通过迁移门。
+
+当前账本中没有任何模块达到 `CROSS_CHASSIS_NONREGRESSION`。最接近的 `_R51_WAREHOUSE_CLOSE`
+与 `_R95_REPLENISHMENT` 仍受 V42/V43 wrapper 位置和同族局部信号约束；V49 funded-sale
+只有 V46→V49 后继链中的包级闭环证据；Pipe7 terminal certificate 只有 Pipe7 单父包
+静态证据。既有 `CARD-V46-MODULE-ATTRIBUTION` 的 320 局结果也只能标为
+`same_family_diagnostic`：opening/race/sale-advance 变体共享 V46 源，不能充当跨版本迁移证据。
+
+因此第二步尚未授权消耗新的 outcome seed，也没有宣称任何“即插即用模块”。当前停止点是：
+先为一个候选模块建立两个不同父底盘的独立迁移卡；只有至少一个模块通过该门，第三步才可以
+进入 pairwise 组合消融。组合矩阵的冲突键已经固定为 opening market order、sale horizon、
+sale advance、terminal window、shed capacity 和 parent continuation。组合实验不得把单模块
+结果相加，也不得授权上传。
+
+预注册草案见 `src/agent/experiments/prereg/module_portability_triage.json`；
+本轮矩阵是基础设施/证据整理，不是生产候选。
+
 ## 当前研究卡状态（2026-09-19，cash conversion attribution：缺口是「做多大仓」而不是「怎么排单」）
 
 `CARD-CASH-CONVERSION-ATTRIBUTION-20260919`（PRODUCTION_CANDIDATE）判为

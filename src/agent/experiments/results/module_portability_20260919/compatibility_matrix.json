@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "kind": "module_portability_matrix",
+  "matrix_rule": "A module is CROSS_CHASSIS_NONREGRESSION only after the same state interface, parent fallback, and safety contract pass on two distinct parent chassis. Package H2H is not migration evidence.",
+  "targets": [
+    "production_0909",
+    "pipe7_repaired",
+    "ahmed_v46",
+    "ahmed_v49"
+  ],
+  "portability_statuses": {
+    "NOT_TESTED": "No cross-chassis migration run with a frozen parent fallback.",
+    "SAME_FAMILY_ONLY": "Evidence is limited to one lineage or same-family diagnostics.",
+    "STATIC_ONLY": "The mechanism is readable, but no controlled runtime migration evidence exists.",
+    "CROSS_CHASSIS_NONREGRESSION": "At least two distinct parent chassis passed the registered migration contract."
+  },
+  "existing_migration_evidence": [
+    {
+      "available": true,
+      "kind": "same_family_diagnostic",
+      "card_id": "CARD-V46-MODULE-ATTRIBUTION",
+      "cells": 320,
+      "crashes": 0,
+      "variants": {
+        "opening": "v46_no_open",
+        "race": "v46_no_race",
+        "sale_advance": "v46_no_advance"
+      },
+      "boundary": "All variants share the V46 source and the test is diagnostic. It does not establish cross-version portability."
+    }
+  ],
+  "modules": [
+    {
+      "mechanism_id": "_R124_FUNDED_ATOMIC_OPENING",
+      "node_id": "ahmed_v41",
+      "version": "v41",
+      "claim_status": "STATIC_CONFIRMED",
+      "portability_status": "STATIC_ONLY",
+      "targets": {
+        "declared_parent_context": [
+          "market action wrapper",
+          "day-0 opening action shape"
+        ],
+        "eligible_targets_by_static_context": [],
+        "portable_state_interface": true,
+        "fallback_required": true,
+        "static_context_text": "market action wrapper day-0 opening action shape"
+      },
+      "risks": [
+        "opening_collision"
+      ],
+      "evidence": []
+    },
+    {
+      "mechanism_id": "_R127_PRIORITY_GRAIN",
+      "node_id": "ahmed_v41",
+      "version": "v41",
+      "claim_status": "STATIC_CONFIRMED",
+      "portability_status": "STATIC_ONLY",
+      "targets": {
+        "declared_parent_context": [
+          "_R124 or compatible parent wrapper",
+          "private shed and inventory visibility"
+        ],
+        "eligible_targets_by_static_context": [],
+        "portable_state_interface": true,
+        "fallback_required": true,
+        "static_context_text": "_r124 or compatible parent wrapper private shed and inventory visibility"
+      },
+      "risks": [
+        "market_collision"
+      ],
+      "evidence": []
+    },
+    {
+      "mechanism_id": "_R128_SERVICE_CREDIT",
+      "node_id": "ahmed_v41",
+      "version": "v41",
+      "claim_status": "STATIC_CONFIRMED",
+      "portability_status": "STATIC_ONLY",
+      "targets": {
+        "declared_parent_context": [
+          "_R127 state",
+          "worker inventory visibility"
+        ],
+        "eligible_targets_by_static_context": [],
+        "portable_state_interface": true,
+        "fallback_required": true,
+        "static_context_text": "_r127 state worker inventory visibility"
+      },
+      "risks": [
+        "wrapper_order"
+      ],
+      "evidence": []
+    },
+    {
+      "mechanism_id": "_R132_REPLAY_GUARD",
+      "node_id": "ahmed_v42",
+      "version": "v42",
+      "claim_status": "STATIC_CONFIRMED",
+      "portability_status": "STATIC_ONLY",
+      "targets": {
+        "declared_parent_context": [
+          "_R37_MARKET_PARAMS",
+          "_R44_PROBES",
+          "replay/tape wrapper"
+        ],
+        "eligible_targets_by_static_context": [],
+        "portable_state_interface": false,
+        "fallback_required": true,
+        "static_context_text": "_r37_market_params _r44_probes replay/tape wrapper"
+      },
+      "risks": [
+        "tape_dependent",
+        "wrapper_order"
+      ],
+      "evidence": []
+    },
+    {
+      "mechanism_id": "_R134_EGG_SUBSTITUTION",
+      "node_id": "ahmed_v42",
+      "version": "v42",
+      "claim_status": "STATIC_CONFIRMED",
+      "portability_status": "STATIC_ONLY",
+      "targets": {
+        "declared_parent_context": [
+          "shop world observation",
+          "animal purchase capacity"
+        ],
+        "eligible_targets_by_static_context": [],
+        "portable_state_interface": true,
+        "fallback_required": true,
+        "static_context_text": "shop world observation animal purchase capacity"
+      },
+      "risks": [
+        "market_collision",
+        "animal_survival"
+      ],
+      "evidence": []
+    },
+    {
+      "mechanism_id": "_R51_WAREHOUSE_CLOSE",
+      "node_id": "ahmed_v43",
+      "version": "v43",
+      "claim_status": "PROBE_CONFIRMED",
+      "portability_status": "SAME_FAMILY_ONLY",
+      "targets": {
+        "declared_parent_context": [
+          "V42 route chassis",
+          "private shed and inventory state",
+          "future wheat pickup schedule"
+        ],
+        "eligible_targets_by_static_context": [
+          "ahmed_v46",
+          "ahmed_v49"
+        ],
+        "portable_state_interface": true,
+        "fallback_required": true,
+        "static_context_text": "v42 route chassis private shed and inventory state future wheat pickup schedule"
+      },
+      "risks": [
+        "wrapper_order",
+        "capacity_projection",
+        "package_level_attribution"
+      ],
+      "evidence": []
+    },
+    {
+      "mechanism_id": "_R95_REPLENISHMENT",
+      "node_id": "ahmed_v43",
+      "version": "v43",
+      "claim_status": "PROBE_CONFIRMED",
+      "portability_status": "SAME_FAMILY_ONLY",
+      "targets": {
+        "declared_parent_context": [
+          "V43/V42 route chassis",
+          "R95 wrapper location",
+          "aligned-cell paired comparison"
+        ],
+        "eligible_targets_by_static_context": [
+          "ahmed_v46",
+          "ahmed_v49"
+        ],
+        "portable_state_interface": true,
+        "fallback_required": true,
+        "static_context_text": "v43/v42 route chassis r95 wrapper location aligned-cell paired comparison"
+      },
+      "risks": [
+        "same_family_local_signal",
+        "prereg_late_gate_failed",
+        "needs_out_of_family_confirmation"
+      ],
+      "evidence": []
+    },
+    {
+      "mechanism_id": "PIPE7_TERMINAL_DOMINANCE_CERTIFICATE",
+      "node_id": "pipe7_repaired_20260916",
+      "version": "pipe-7",
+      "claim_status": "STATIC_CONFIRMED",
+      "portability_status": "SAME_FAMILY_ONLY",
+      "targets": {
+        "declared_parent_context": [
+          "step 712-718 terminal window",
+          "own unit and shed state",
+          "parent continuation fallback"
+        ],
+        "eligible_targets_by_static_context": [
+          "pipe7_repaired"
+        ],
+        "portable_state_interface": true,
+        "fallback_required": true,
+        "static_context_text": "step 712-718 terminal window own unit and shed state parent continuation fallback"
+      },
+      "risks": [
+        "shared_market_not_modeled",
+        "trigger_rate_unmeasured",
+        "package_association_not_causality"
+      ],
+      "evidence": []
+    },
+    {
+      "mechanism_id": "_V49_FUNDED_SALE_TIMING_AND_WORKER",
+      "node_id": "ahmed_v49",
+      "version": "v49",
+      "claim_status": "CLOSED_LOOP_CONFIRMED",
+      "portability_status": "SAME_FAMILY_ONLY",
+      "targets": {
+        "declared_parent_context": [
+          "Ahmed V46 inherited chassis",
+          "current cash",
+          "conservative purchase budget",
+          "future sale schedule"
+        ],
+        "eligible_targets_by_static_context": [
+          "ahmed_v49"
+        ],
+        "portable_state_interface": true,
+        "fallback_required": true,
+        "static_context_text": "ahmed v46 inherited chassis current cash conservative purchase budget future sale schedule"
+      },
+      "risks": [
+        "same_family_confirmation",
+        "mechanism_not_ablated",
+        "trigger_rate_unmeasured",
+        "license_unverified",
+        "online_score_pending"
+      ],
+      "evidence": []
+    },
+    {
+      "mechanism_id": "GAME_THEORETIC_SELL_FRONTLOAD_AND_FINITE_ROLLOUT",
+      "node_id": "guru_game_theoretic_20260919",
+      "version": "2026-09-18",
+      "claim_status": "STATIC_CONFIRMED",
+      "portability_status": "STATIC_ONLY",
+      "targets": {
+        "declared_parent_context": [
+          "shared sequential market",
+          "SELL/BUY_PRODUCT order sequence",
+          "shed capacity",
+          "parent continuation"
+        ],
+        "eligible_targets_by_static_context": [],
+        "portable_state_interface": true,
+        "fallback_required": true,
+        "static_context_text": "shared sequential market sell/buy_product order sequence shed capacity parent continuation"
+      },
+      "risks": [
+        "global_theorem_unverified",
+        "shared_market_state",
+        "inventory_and_cash_constraints",
+        "no_controlled_result"
+      ],
+      "evidence": []
+    }
+  ],
+  "composition_policy": {
+    "single_module_first": true,
+    "pairwise_only_after_single_module_pass": true,
+    "conflict_keys": [
+      "opening_market_order",
+      "sale_horizon",
+      "sale_advance",
+      "terminal_window",
+      "shed_capacity",
+      "parent_continuation"
+    ],
+    "eligible_pairs": [],
+    "eligible_pairs_reason": "No module currently has CROSS_CHASSIS_NONREGRESSION evidence; composition is therefore not authorized.",
+    "not_upload_authorizing": true
+  }
+}
