@@ -1,0 +1,102 @@
+{
+  "card_id": "CARD-WORKER-TASK-QUEUE-20260919",
+  "registered_at_utc": "2026-09-19T13:05:30+00:00",
+  "title": "Build an online worker dispatch layer: turn the inherited recording into a task list and decide each worker's next job from live state",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "staged: build the dispatch layer -> reproduce the plan with zero divergence (correctness gate) -> paired non-inferiority against the promotion control -> the void-work claim that motivates the build -> release checks and upload only if all pass. Not zero: four gates stand between this and a package, and the paired gate has never been passed by anything we wrote.",
+  "branch": "exp/win/worker-task-queue-assignment",
+  "worktree": "D:/project/Kaggriculture.worker-task-queue",
+  "parent_base_ruling": "Operator ruling 2026-09-19 13:03Z: the Git entry point (root main.py plus actions.json, 224 of 257 lines inherited from yhay81/shop-router-0909, Apache-2.0) is the only parent package for this and subsequent candidates. The live V49 archive in gitignored dist/ with license_review=UNVERIFIED is explicitly NOT a parent and NOT a control. Slots are not touched by this card's registration.",
+
+  "why_this_is_the_next_step": "Four channels are now closed by measurement and all four failed for the same reason: they tried to take an increment out of somebody else's finished action sequence. Patch-level knobs (eleven of them, see the negative-knowledge ledger in docs/RESEARCH.md), re-ranking the entry point's own 13 tapes (perfect hindsight is worth 3,701 cash with a 1,944 standard error), transplanting a strong recording whole (minus 19,731, 0 wins in 78), and fitting per-turn state-to-action behaviour from 90 admitted recordings (33.85 percent exact accuracy, plus 3.72 points over a coarse prior, against bars of 35 and plus 10). The last of those is the one that says why: on the sealed band the fitted table gets work actions right 50.2 percent of the time and walks right 12.4 percent, and walks are 42 percent of all turns. The missing information is not an engine secret and not more data - it is the plan the recorded player was carrying, which never appears in the observation. So the direction that points the other way is to stop imitating sequences and generate the object that was missing: a per-worker task queue that is re-decided from live state each turn. This is the operator's explicit instruction after the ninth card (build the layer, do not register another measuring stick), with the parent base named above.",
+
+  "research_question": "Can a dispatch layer that recomputes each worker's next job from the live state reproduce the plan the inherited recording encodes when nothing has diverged, spend less of the crew on work that does nothing when things have diverged, and hold its cash against the entry point it replaces?",
+
+  "hypothesis": "The inherited recording's value is a plan (which tile gets watered, harvested, delivered, when), and its weakness is that a recording expresses that plan as a fixed sequence indexed by step, so every divergence between the source world and ours turns into a wasted or blocked action. Expressing the same content as tasks with targets and deadlines, and choosing per worker per turn from live state, keeps the plan and drops the waste.",
+
+  "falsifiable_predictions": {
+    "P1_plan_reproduction_correctness": "In the source game's own situation (same seed, same seat, same opponent as the recording the tape came from), the dispatch layer must issue a work verb where the tape issues a work verb on at least 95 percent of turns, must never emit an action the engine marks illegal, and must land within 2 percent of the tape's final cash. This is a build-correctness gate, not a statistical one: if the layer cannot reproduce the plan when the world is identical, the layer is wrong and nothing else on this card may be measured.",
+    "P2_cash_non_inferiority": "Against the promotion control (the Git entry point, same seeds, two examiners with hash-verified sources, two disjoint bands of 12 seed clusters each): mean paired final-cash difference not negative by more than 1,000 cash, i.e. one-sided 95 percent clustered lower bound above minus 1,000, on both bands, with zero illegal actions and zero crashes. A cluster standard error so large that 1,000 is unresolvable is reported as INSUFFICIENT_POWER, which is not a pass.",
+    "P3_wasted_labour_is_what_the_layer_buys": "On the same paired seeds, the share of worker-turns spent on work that changes nothing (a watering on ground that is already watered, a harvest with nothing ready, a dig on non-weed) must be at most half the control's. The control's measured level on this pin is about 638.7 void waterings a game from CARD-FERTILISER-YIELD-BUDGET-20260919, re-measured here for both arms with one instrument. If P2 passes while P3 fails, the layer is equivalent and not better, which is a stop: equivalence to a 224-inherited-line tape is not a self-developed increment.",
+    "what_would_falsify_the_whole_direction": "P1 passing while P2 fails by more than the margin. That would mean the plan is reproducible but the re-decisions cost cash, i.e. the tape's step-indexed timing was itself load-bearing, and the direction closes on measurement rather than on taste."
+  },
+
+  "single_behavioural_change": "At the worker-decision point only. The inherited entry point plays tape[step] per worker. The candidate keeps that tape's content but reads it as tasks (target tile, verb, due day) and per turn keeps or re-picks each worker's task from live state, emitting the single verb that advances it: walk one step toward the target if not adjacent, otherwise the work verb. Everything else is unchanged in the first candidate: same route choice from unlocked shops, same forced final plan, same weed-dig substitution, shed projection, sale advance, order cap of 10, end-of-season liquidation, exception fallback, same market orders at the same steps, same hiring and land buying.",
+
+  "code_layer_built_or_changed": {
+    "new_module_src/agent/experiments/worker_task_queue/dispatch.py": "pure functions, standard library only: compile_tape_to_tasks(tape) -> tasks with target/verb/due-day and the worker that recorded it; live_task_needs_reassignment(state, task) -> bool; pick_task(state, worker, live_tasks) -> task or None; action_for_task(state, worker, task) -> schema-valid verb. Deterministic tie-breaks, no randomness, no search over futures.",
+    "new_entry_src/agent/experiments/worker_task_queue/candidate_entry.py": "a submission-shaped entry point that reuses the parent's overlays and route logic by importing the parent module, and swaps only the worker-decision point to dispatch. Provenance-stamped, same 719-step tape file, no absolute paths, no file writes, no network.",
+    "new_tool_tools/worker_queue_paired_eval.py": "paired run of candidate and promotion control on the same seeds and examiners, reporting per-cluster final cash, void-work share by verb, illegal and crash counts, wall time p95 per turn, and the clustered mean with its standard error. Streams, does not hold both arms in memory.",
+    "new_tests": "t0-level tests for tape-to-task compilation (task count, target legality), for the keep-or-repick rule (a task whose target tile is gone must be dropped, not retried), and for the online budget cap. A discriminating test is required for every gate this card claims to pass: it must fail if the rule is removed."
+  },
+
+  "frozen_parent_and_examiners": {
+    "parent": "The Git entry point in this checkout at the branch's merge-base e59e2ed: root main.py plus actions.json (sha256 978925b8f2e1...), engine pin kaggle-environments 1.32.7.",
+    "promotion_control": "The same entry point, run from this checkout, on the same seeds. Nothing else may serve as the control for a PRODUCTION_CANDIDATE.",
+    "examiners": "Two hash-verified sources only, from tests/fixtures/opponents in this worktree plus the frozen pipe7 parent by absolute path, chosen because they have shown resolution against the entry point (they beat or hold against it) rather than because they are convenient. A panel where the candidate is never behind is recorded SATURATED_NO_RESOLUTION and used for diagnosis only, never for a ranking.",
+    "live_note": "Local paired results can only reject a regression and measure an effect inside the situation the change targets. Final value still requires live opponents; nothing on this card authorises an upload by itself."
+  },
+
+  "inputs_outputs": {
+    "input": "The parent's own 13 x 719-step tape file, the live observation each turn (own tiles, own worker positions, own inventories and shed, public prices, day and hour, unlocked quadrants and shops), and nothing else. No opponent state, no future steps, no source-episode outcome.",
+    "output": "A per-turn action object with one verb per worker plus the unchanged market block, a task-list artifact compiled offline, a paired evaluation record, and a decision.",
+    "online_shape_constraint": "Standard library only, one pass over live tasks per worker per turn with a hard cap of 400 candidate comparisons per turn, deterministic, no engine rollout, no search, no model file. p95 wall time per turn must stay at or below 0.25 seconds against a one-second budget, measured and reported, not assumed."
+  },
+
+  "data_split": {
+    "unit": "Seed cluster. Two seats of one episode are not two samples.",
+    "band_a": "12 seed clusters, the same cluster ids used by CARD-TAPE-COMPILER-LAYER-20260919 where legal, for paired comparison with the numbers already on record.",
+    "band_b": "12 disjoint seed clusters, never used before, opened once per stage.",
+    "cross_experiment_seed_use": "Cluster ids reused from earlier cards must be checked against the seed registry before use, and the reuse is stated in the result file; a reused seed is not an independent sample.",
+    "exclusions": "No validation self-play. Candidate-versus-candidate pairs are dropped. Raw replays are never the training set here, and the tape file is used as content, not as a fitted model."
+  },
+
+  "metrics": {
+    "primary": "Paired final cash per seed cluster against the promotion control; clustered mean difference and its standard error.",
+    "mechanism": "Void-work share by verb (work issued that changes nothing), blocked-action count, illegal-action count, crash count, share of turns that are PASS, work-versus-walk split.",
+    "safety": "The parent's repairs must keep working under the candidate: weed substitution, shed projection, sale advance, order cap, liquidation, exception fallback. Each is asserted by an existing test or a new one, not by inspection.",
+    "budget": "p95 and max wall time per turn, and total episode seconds."
+  },
+
+  "budgets": {
+    "build": "Dispatch module and candidate entry within one working day; if the keep-or-repick rule needs more than ~300 lines to express, stop and report the shape of the problem instead of growing it.",
+    "evaluation": "2 bands x 12 clusters x 2 arms x 2 examiners = 96 episodes, at the measured ~15 seconds an episode about 25 minutes per full pass, wall cap 60 minutes, concurrency 4 workers via ProcessPoolExecutor(spawn) because IsolatedFileAgent cannot be built inside a multiprocessing.Pool.",
+    "abort": "Any stage exceeding its stated wall clock stops and reports where it stopped."
+  },
+
+  "continue_conditions": [
+    "P1 passes: the layer reproduces the plan in the source situation with zero illegal actions.",
+    "P2 passes on both bands: not inferior within the 1,000 cash margin, zero illegal, budget inside.",
+    "P3 passes: wasted labour at most half the control's, which is the named reason this layer exists.",
+    "Only then does the card open the release path: package audit, behaviour identity under one probe protocol against the control, quota and latest-two check, and a preregistered direct head-to-head against the promotion control read live from the CLI."
+  ],
+
+  "stop_conditions": [
+    "P1 fails: the layer is wrong, not the hypothesis. Fix attempts are capped at three; if it still fails, stop and report, and nothing downstream may be measured.",
+    "P2 fails by more than the margin on either band: stop, ship nothing, report which divergence class cost the cash. This is the result that closes the direction.",
+    "P2 passes but P3 fails: equivalent behaviour is not an increment; stop and report, no upload.",
+    "Any illegal action or crash anywhere: stop that stage immediately.",
+    "Wall time outside budget: stop; a slower policy is a different, disqualifying object.",
+    "Panel saturated with no resolution: report as diagnosis, do not rank candidates or claim acceptance from it."
+  ],
+
+  "deliverables": [
+    "This preregistration, before any implementation or outcome-bearing run.",
+    "The dispatch module and candidate entry point with tests, including a discriminating test per gate.",
+    "The compiled task-list artifact with its provenance (which tape, which sha256, task counts).",
+    "The paired evaluation record for both bands with clustered statistics and void-work taxonomy.",
+    "A decision file naming which condition fired, with the numbers, integrated into docs/RESEARCH.md and docs/MODELING.md, and docs/BLUEPRINT.md only if a contract or readiness state changes.",
+    "Only if all gates pass: a package candidate under the release checklist, and the upload decision stated in docs/SUBMISSIONS.md."
+  ],
+
+  "known_blockers_and_risks": [
+    "The tape's timing may itself be load-bearing: a task list thrown away too early or picked too greedily can lose the interleavings that made the source plan work. P1 exists to catch the weak form of this and P2 the strong form.",
+    "Compiling tasks from a recording inherits the pairing convention documented in docs/MODELING.md 8.5: a record shows the world after its own action, so the decision a task encodes belongs to the previous record. Getting this backwards silently produces tasks whose targets are already finished.",
+    "The candidate keeps the parent's market behaviour unchanged in the first version, so any cash gain must come from labour dispatch alone. That narrows the claim on purpose; it also means a candidate that only matches the parent on markets cannot beat a live field by itself.",
+    "Apache-2.0 attribution and a change notice are still missing on the inherited entry point, and any shipped self-developed package must state what changed. That is a release-checklist item, not a reason to delay the build.",
+    "current_incumbent_artifact_id is null and restore is frozen: this card may not accompany an upload with any restore, and slots stay as they are until a candidate actually wins."
+  ],
+
+  "status": "PREREGISTERED_NOT_STARTED"
+}
