@@ -1,10 +1,28 @@
 {
  "card_id": "CARD-WHEAT-BOOK-PROFITABILITY-20260919",
  "title": "Is the reference class's larger wheat book realised profit per round trip, or a by-product of something else?",
- "branch": "exp/win/wheat-book-ceiling",
+ "branch": "exp/win/wheat-book-profitability",
  "preregistered_at_utc": "2026-09-19T02:40:00Z",
  "class": "PRODUCTION_CANDIDATE",
- "status": "PREREGISTERED_NOT_IMPLEMENTED",
+ "status": "DECIDED_STOP_AT_STAGE_A_THE_CHURN_CHANNEL_IS_ALREADY_EQUAL_IN_CASH",
+ "stage_A_result": {
+  "measured_at_utc": "2026-09-19T02:58:45Z",
+  "episodes": 42, "failed": 0, "identity_residuals_nonzero": 0, "wall_seconds": 100.5,
+  "panel": "14 fresh clusters, 7046-7059, each reference chassis at seat 0 against our production at seat 1, so both books are measured inside the same realised market",
+  "literal_rule_reading": "The pre-declared rule was met for all three references: mean realised margin per churned wheat unit plus 3.31 for pipe7, plus 2.73 for v46 and v49, every cluster bootstrap interval excluding zero, and room present on about 71 percent of turns.",
+  "why_the_rule_is_not_the_answer": "Meeting the rule is not the question the card cared about. Per game the references earn 502, 504 and 505 cash from wheat churn while we earn 480, 476 and 475, on 382 to 409 churned units against our 154. They turn the book two and a half times as often for about the same money, so the churn channel is already saturated on our side and copying their volume is worth roughly 22 cash, which is 0.02 percent of a game.",
+  "where_the_wheat_actually_is": "Home-grown wheat sold per game: the references 277.5, 277.6 and 278.0 units against our 150.0. That is about 128 extra units at roughly 40 cash each, which is the wheat difference the attribution card measured. It is a production difference, not a market-participation difference.",
+  "statistic_convention_caught": "The per-unit figure is a mean of per-episode ratios. Dividing pooled margin by pooled units gives plus 1.32 for pipe7 against our plus 3.12, because their churn is spread over more units at a thinner spread each. Both are in the artifact; the ratio of means is the one that matters for a cash question and it is the one that closes the route.",
+  "non_binding_metrics": "Room and the earlier generous profit ceiling cannot fail on this engine configuration: market wheat inventory is around 10,000 units and the ten order slots are rarely all used, so 71 percent of turns show room. Recorded so nobody cites it as evidence that capacity was the constraint."
+ },
+ "decision": "Stop at Stage A. No Stage B candidate is written, because the only mechanism Stage B was scoped to change, appending wheat round trips into unused slots and idle cash, addresses a channel worth 22 cash per game. The measurement stands as the card's product.",
+ "next_question": "The deficit's wheat component is about 128 units of physical output per game that we do not grow or do not harvest, not market participation. Where does it come from: the crop mix on the same land, the fertiliser that raises yield, the crew hours spent on harvest versus other work, or the later-season quadrants? The chassis gap card already showed the day 18 land, crew, crop and herd profile equals the references in the worst clusters, so the answer is in what those resources are made to do after that point, not in how much of them exists.",
+ "instrument_smoke_test": {
+  "when": "2026-09-19T02:52Z to 02:56Z, after this file was committed and before the panel was run",
+  "seeds_consumed_by_smoke": "7044 and 7045, excluded from the Stage A panel, which therefore runs 7046-7059 (14 clusters) and says so",
+  "what_it_found": "The first draft computed a generous profit ceiling and returned 33 percent of cash for both chassis, which is vacuous because the same cash is reusable at every turn and the extra selling never moves prices. A room statistic that counts possible extra units also saturates, because market wheat inventory is around 10,000 and ten order slots are rarely all used. Neither statistic can fail, so the only binding part of the Stage A prediction is the realised margin. This is recorded rather than hidden: the card's Stage A reading must be judged on the margin rule alone, and the room figures are descriptive context.",
+  "what_it_did_not_decide": "No margin figure from these two seeds is used as evidence. The prediction about the reference's realised per-unit margin is still untested at the declared panel size."
+ },
  "submission_capable": true,
  "distance_to_upload": "Three stages away. Stage A decides whether the mechanism exists at all and may stop the card with no code. Stage B writes the single online rule. Stage C is a pinned-world discovery gate. Stage D is the preregistered direct head-to-head against the frozen repaired Pipe7 promotion control, then the release checklist. No upload is authorised by this file alone.",
  "problem_ids": ["PROBLEM_MAP market participation and cash conversion", "PROBLEM_MAP end-of-season cash conversion"],
@@ -62,7 +80,7 @@
 
  "data": {
   "engine_pin": "kaggle-environments 1.32.7, kaggriculture.py sha256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e, PYTHONHASHSEED 0",
-  "seeds_stage_A": "7044-7059, 16 clusters, never read before this card",
+  "seeds_stage_A": "7046-7059, 14 clusters for the decision, after 7044 and 7045 were spent on the instrument smoke test below",
   "seeds_stage_C": "7060-7075, 16 clusters, never read before this card",
   "seeds_stage_D": "6816-6879, the 64 clusters the fixed-panel calibration deliberately left untouched for a candidate gate",
   "seat": "Seat 0 only for every mean, standard deviation and interval. The opposite seat of the same seed is a duplicate observation, confirmed three times independently.",
