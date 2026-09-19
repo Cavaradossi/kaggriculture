@@ -1,0 +1,109 @@
+{
+  "card_id": "CARD-CLOSE-GAME-DECIDER-20260919",
+  "title": "What actually decides a close game: the cash curve of winners against losers across every near-margin public episode we hold",
+  "branch": "exp/win/close-game-decider",
+  "preregistered_at_utc": "2026-09-19T05:25:00+00:00",
+  "class": "FOUNDATION",
+  "status": "DECIDED_NO_CLOSE_GAME_LEVER",
+  "decided_at_utc": "2026-09-19T05:47:00+00:00",
+  "decision_evidence": "src/agent/experiments/results/close_game_decider_20260919/{close_games,secondary_read,decision}.json",
+  "decision_summary": "Coverage cleared (65 close games, 55 teams) and the pattern gate did not. Neither early separation nor late catch-up describes the corpus: the eventual winner leads by a sub-one-percent amount through most of the season and the margin only crosses one percent near the end. No controllable lever is named. Our own three qualifying losses end with both seats holding identical land, crew, tiles and shed, so the money lost is conversion of the same physical output, and in two of the three we grew faster over the last five days and still finished behind.",
+  "submission_capable": false,
+  "distance_to_upload": "one card away: this card may name one controllable lever, and a following PRODUCTION_CANDIDATE card must implement it and pass the closed-loop gates",
+  "problem_ids": ["ECON-01", "MARKET-01", "SCHED-01", "EVAL-01", "VALUE-01"],
+
+  "portfolio_synthesis_that_selected_this": {
+    "what_the_previous_two_cards_left": "CARD-TOP-TIER-CASH-PROVENANCE-20260919 found no action category the current top tier uses that our live submission does not, and no scale lead. CARD-RATING-SCHEDULE-FIT-20260919 then showed why the deficit cannot be priced against that tier at all: the sampled result graph splits into two blocks with zero games between them. The same card did produce one identified and unusually large number: at 49 wins of 53, the next converted game is worth about 58 rating points, and our four losses were all near-margins (-15, -491, -932, -4479).",
+    "why_this_is_the_bottleneck_now": "The cheap, reachable points are not in a new mechanism and not in the top pool; they are in games that were already close. Nothing in the repository has ever described what separates the winner from the loser inside a near-margin game, because every earlier card compared whole chassis on average cash instead of comparing the two seats of the same game against each other.",
+    "why_not_a_candidate_card_instead": "A candidate needs a named lever. Naming one without this measurement would be a guess, and four of our own games is not a sample. This card builds the sample from every close public episode we already hold, including other teams' close games, which is a much larger contrast class than our own record.",
+    "time_and_budget_context": "Official close 2026-09-30; a readable-score upload needs roughly five days of public convergence, so the last useful self-developed candidate must clear its gates by about 2026-09-21. This card is parse-only on files already on disk, capped at one 25-minute pass, precisely so it cannot eat that window."
+  },
+
+  "observation": [
+    "Our live submission V49 (56344682) holds 49 wins and 4 losses in 53 non-self-play public episodes captured 2026-09-19T04:20Z, with all four losses inside 4,479 cash and three inside 1,000.",
+    "Retained public episodes available for this card, all already on disk: 48 recent episodes of the current top 15 (capture 2026-09-19T04:07Z), 54 of our own V49 episodes (capture 2026-09-19T04:20Z), and 75 episodes collected as top-team cash losses on 2026-09-16. The last corpus was used by earlier loss-attribution work and is therefore labelled seen, not unseen.",
+    "Recorded episodes expose, per seat and per step, that seat's money, unlocked quadrants, hands, tiles, private shed and seeds, the town's unlocked shops, and the market orders issued, so a cash curve and an end-state asset table can be read without simulating anything."
+  ],
+
+  "assumption": "A game that ends within a few percent was decided by something visible in its own trace, and comparing the winner's trace against the loser's trace of the same game controls for the seed, the weather, the shared price path and the opponent, which no average-over-games comparison does.",
+
+  "falsifiable_prediction": "Exactly one of these two readings should describe most close games, and the card decides between them before looking. Reading A, early strength with late narrowing: the eventual winner is already at least one percent of final cash ahead at day 20 in at least seven of every ten close games, and the loser's mean cash growth over the last five days is not higher than the winner's. Reading B, late conversion: the loser's mean cash growth over the last five days is at least twenty percent higher than the winner's in at least half of close games, meaning the winner is caught near the line and the lever is end-of-season conversion timing. A third possibility, that neither threshold is met, is the honest negative: the last five days differ mostly by which day the prices moved, and there is no close-game lever to build.",
+
+  "unique_change": "One offline instrument that turns a recorded episode into a per-day cash curve plus a last-five-day action, order and asset table for both seats, and a corpus report over every close episode we hold. No online code, no production change, no gate seed, no upload.",
+
+  "algorithm": {
+    "corpus_rule": "A close game is one where both seats reached the final step, the final margin divided by the winner's final cash is at most 0.03, and the two seats are different teams. Self-play is excluded. Each episode contributes exactly one comparison.",
+    "curve": "For each seat, take that seat's money at the first step of each day and normalise the difference between the two seats by the winner's final cash, producing one gap path per game in units of the winner's final cash.",
+    "divergence": "Record the first day whose gap magnitude reaches one percent and keeps that sign through the next two recorded days, plus the gap value at days 10, 15, 20, 25 and 29.",
+    "late_growth": "Mean daily cash gain over the last five days for each seat, divided by that seat's own final cash, so the comparison is scale-free.",
+    "end_state": "For each seat at the final recorded step: unlocked quadrants, workers including the farmer, planted tiles by crop, fertilised tiles, shed product units, animals, seeds still held, and the town's unlocked shop count.",
+    "late_activity": "Counts over the last five days for each seat of the work verbs PLANT, WATER, HARVEST, FERTILIZE, COLLECT_FERTILIZER, PICKUP, DROP, PLACE, PASS and of the market orders SELL, HIRE, BUY_LAND, BUY_SEED, BUY_PRODUCT, BUY_ANIMAL, plus the units sold by product.",
+    "contrast": "Report winner-minus-loser means for every quantity above, the share of close games in which the sign goes one way, and the number of distinct teams contributing, which is the unit that decides whether a pattern is a pattern.",
+    "our_own_record": "Our four losses and our wins are reported as their own rows and are never pooled with other teams' close games as confirmation."
+  },
+
+  "controls_and_examiners": {
+    "within_game_control": "The two seats of the same game are each other's control: same seed, same weather, same shared price path, same day count.",
+    "external_reference": "The current top-15 profiles from CARD-TOP-TIER-CASH-PROVENANCE-20260919 are used only to check that this instrument reproduces numbers already measured there for the same episodes.",
+    "panel_rules_inherited": [
+      "Open-loop replay evidence supports conditional and stress statements only, never a paired win-rate claim about our own strength.",
+      "Any pattern must be reported with the number of distinct contributing teams, because two teams that played each other contribute one episode, not two samples.",
+      "Seen corpora stay labelled seen; nothing here may be described as a holdout."
+    ]
+  },
+
+  "data": {
+    "sources": [
+      "replay/reference/top-live-2026-09-19/episodes (48 episodes, capture 2026-09-19T04:07Z)",
+      "replay/reference/v49-live-2026-09-19/submissions/56344682/episodes (54 episodes, capture 2026-09-19T04:20Z)",
+      "replay/reference/top-loss-wide-2026-09-16 (75 episodes, capture 2026-09-16, previously used by loss-attribution work and therefore seen)"
+    ],
+    "seeds_read_elsewhere": "None. No engine seed is allocated or consumed; this card reads no gate block and the seed registry is untouched.",
+    "split_rules": "No train/validation/holdout split is claimed. If a lever survives, the following candidate card must preregister its own disjoint clusters from the registry.",
+    "exclusions": "Self-play episodes, episodes where either seat did not reach the final step, and games whose margin exceeds three percent of the winner's final cash."
+  },
+
+  "metrics": [
+    "Coverage: episodes read, close games found, distinct contributing teams, and the closest and widest included margins.",
+    "Gap path at days 10, 15, 20, 25, 29 in units of the winner's final cash, plus the divergence-day distribution.",
+    "Last-five-day scale-free growth for winners and losers, and the share of games where the loser grows faster by more than twenty percent.",
+    "End-state and last-five-day action and order contrasts, winner minus loser, with the sign-consistency share.",
+    "The same four numbers computed for our own four losses, reported separately with their sample size stated on the line."
+  ],
+
+  "gates": {
+    "coverage_gate": "At least 25 qualifying close games drawn from at least 12 distinct teams. Below that the verdict is UNMEASURED_COVERAGE and no lever may be named.",
+    "pattern_gate": "A reading is accepted only if its sign holds in at least 70 percent of the qualifying games and across at least eight distinct teams; otherwise the verdict is DECIDED_NO_CLOSE_GAME_LEVER.",
+    "lever_gate": "A controllable lever is named only if the quantity that separates winners from losers is one our own chassis decides, such as our own orders or work verbs, and not an opponent-side or price-side quantity. Opponent-side differences are recorded as description only.",
+    "promotion": "None. This card cannot authorise an upload and cannot open a holdout."
+  },
+
+  "budgets": {
+    "compute": "Parse only, one process, no engine episodes, no subprocess pools.",
+    "wall_clock": "Twenty-five minutes for the full corpus including the instrument's own fixture tests; truncated and reported at the limit rather than extended.",
+    "memory": "Episodes are parsed one at a time and reduced to per-day scalars; peak resident under 1.5 GB.",
+    "storage": "No downloads. Reads 177 already-retained files totalling about 4 GB from a cache that is gitignored; only the derived report is committed.",
+    "online": "None: no submission, no quota use, no candidate upload."
+  },
+
+  "stop_conditions": [
+    "Coverage gate fails: report UNMEASURED_COVERAGE with the counts and stop.",
+    "Neither reading clears the pattern gate: report DECIDED_NO_CLOSE_GAME_LEVER and recommend that the research lane stop and observe, since no reachable close-game lever exists in the evidence.",
+    "A lever is named: stop anyway; implementing it is a separate PRODUCTION_CANDIDATE card on a separate branch with its own preregistration and fresh clusters.",
+    "Wall clock reached: truncate, report what was measured, do not extend."
+  ],
+
+  "deliverables": [
+    "tools/close_game_curve.py plus its self-test fixtures",
+    "src/agent/experiments/results/close_game_decider_20260919/close_games.json",
+    "src/agent/experiments/results/close_game_decider_20260919/decision.json",
+    "A dated decision section in docs/RESEARCH.md naming either one controllable lever for the next card or the reason the lane stops"
+  ],
+
+  "known_limitations": [
+    "A close game is a selected sample: conditioning on a small final margin selects games where the two chassis were matched, which is exactly the comparison wanted but also means the result says nothing about lopsided games.",
+    "Recorded actions are what the submission returned, not always what the engine executed, and per-unit prices move inside a step, so money is read directly while order volumes are treated as issued rather than filled.",
+    "The winner of a close game also earned the shared-price consequences of its own sales; a winner that sold late faced a price it had itself pushed down, so timing contrasts are partly self-inflicted and are reported as description unless they clear the lever gate.",
+    "Episodes come from whatever pool the ladder assigned each team in the capture window, so contributing teams are not a random sample of the field."
+  ]
+}
