@@ -1,0 +1,158 @@
+{
+ "schema_version": 1,
+ "kind": "p0_resequencing_ceiling",
+ "card": "CARD-JOB-ORDER-RESEQUENCING-20260919",
+ "prereg": "src/agent/experiments/prereg/job_order_resequencing_20260919.json",
+ "run_at_utc": "2026-09-19T14:40:19+00:00",
+ "tape_file_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+ "reference_seed": 34000,
+ "reference_seed_provenance": "reused cluster id from CARD-TAPE-COMPILER-LAYER-20260919; stated because a reused seed is not an independent sample",
+ "definitions": {
+  "worker_day": "one worker's own recorded jobs inside one in-game day, needs at least two stops",
+  "start": "where that worker stood at the first turn of that day",
+  "recorded_distance": "walking distance between successive job tiles in the recorded order",
+  "best_distance": "shortest open path over the same distinct tiles from the same start, exact Held-Karp up to twelve stops and nearest-neighbour with two opt beyond that",
+  "upper_bound": "no time windows, no other workers, no engine legality, so this can only overstate what a real re-sequencer could realise"
+ },
+ "per_plan": {
+  "0": {
+   "worker_days": 288,
+   "exact_solved_worker_days": 288,
+   "mean_unique_stops_per_worker_day": 6.35,
+   "recorded_intra_day_job_distance": 3509,
+   "best_intra_day_job_distance": 2921,
+   "saving_share": 0.1676,
+   "final_money": 186247.0
+  },
+  "1": {
+   "worker_days": 305,
+   "exact_solved_worker_days": 305,
+   "mean_unique_stops_per_worker_day": 5.81,
+   "recorded_intra_day_job_distance": 3673,
+   "best_intra_day_job_distance": 3085,
+   "saving_share": 0.1601,
+   "final_money": 171386.0
+  },
+  "2": {
+   "worker_days": 288,
+   "exact_solved_worker_days": 288,
+   "mean_unique_stops_per_worker_day": 6.36,
+   "recorded_intra_day_job_distance": 3510,
+   "best_intra_day_job_distance": 2922,
+   "saving_share": 0.1675,
+   "final_money": 186014.0
+  },
+  "3": {
+   "worker_days": 304,
+   "exact_solved_worker_days": 304,
+   "mean_unique_stops_per_worker_day": 5.82,
+   "recorded_intra_day_job_distance": 3633,
+   "best_intra_day_job_distance": 3039,
+   "saving_share": 0.1635,
+   "final_money": 180227.0
+  },
+  "4": {
+   "worker_days": 304,
+   "exact_solved_worker_days": 304,
+   "mean_unique_stops_per_worker_day": 5.83,
+   "recorded_intra_day_job_distance": 3646,
+   "best_intra_day_job_distance": 3060,
+   "saving_share": 0.1607,
+   "final_money": 181096.0
+  },
+  "5": {
+   "worker_days": 304,
+   "exact_solved_worker_days": 304,
+   "mean_unique_stops_per_worker_day": 5.82,
+   "recorded_intra_day_job_distance": 3633,
+   "best_intra_day_job_distance": 3039,
+   "saving_share": 0.1635,
+   "final_money": 180840.0
+  },
+  "6": {
+   "worker_days": 304,
+   "exact_solved_worker_days": 304,
+   "mean_unique_stops_per_worker_day": 5.82,
+   "recorded_intra_day_job_distance": 3633,
+   "best_intra_day_job_distance": 3039,
+   "saving_share": 0.1635,
+   "final_money": 180409.0
+  },
+  "7": {
+   "worker_days": 303,
+   "exact_solved_worker_days": 303,
+   "mean_unique_stops_per_worker_day": 5.87,
+   "recorded_intra_day_job_distance": 3634,
+   "best_intra_day_job_distance": 3045,
+   "saving_share": 0.1621,
+   "final_money": 180443.0
+  },
+  "8": {
+   "worker_days": 303,
+   "exact_solved_worker_days": 303,
+   "mean_unique_stops_per_worker_day": 5.87,
+   "recorded_intra_day_job_distance": 3634,
+   "best_intra_day_job_distance": 3045,
+   "saving_share": 0.1621,
+   "final_money": 180443.0
+  },
+  "9": {
+   "worker_days": 304,
+   "exact_solved_worker_days": 304,
+   "mean_unique_stops_per_worker_day": 5.8,
+   "recorded_intra_day_job_distance": 3536,
+   "best_intra_day_job_distance": 3014,
+   "saving_share": 0.1476,
+   "final_money": 77328.0
+  },
+  "10": {
+   "worker_days": 305,
+   "exact_solved_worker_days": 305,
+   "mean_unique_stops_per_worker_day": 5.86,
+   "recorded_intra_day_job_distance": 3659,
+   "best_intra_day_job_distance": 3064,
+   "saving_share": 0.1626,
+   "final_money": 172114.0
+  },
+  "11": {
+   "worker_days": 304,
+   "exact_solved_worker_days": 304,
+   "mean_unique_stops_per_worker_day": 5.85,
+   "recorded_intra_day_job_distance": 3642,
+   "best_intra_day_job_distance": 3046,
+   "saving_share": 0.1636,
+   "final_money": 180263.0
+  },
+  "12": {
+   "worker_days": 305,
+   "exact_solved_worker_days": 305,
+   "mean_unique_stops_per_worker_day": 5.89,
+   "recorded_intra_day_job_distance": 3616,
+   "best_intra_day_job_distance": 3063,
+   "saving_share": 0.1529,
+   "final_money": 116809.0
+  }
+ },
+ "routing_selection_counts": {
+  "0": 7,
+  "5": 1
+ },
+ "verdict": {
+  "pooled_saving_share": 0.1613,
+  "funding_bars": {
+   "pooled": 0.25,
+   "per_most_selected_plan": 0.2
+  },
+  "most_selected_plans": [
+   "0",
+   "5"
+  ],
+  "saving_in_most_selected": {
+   "0": 0.1676,
+   "5": 0.1635
+  },
+  "lowest_saving_any_plan": 0.1476,
+  "funded": false
+ },
+ "wall_seconds": 53.5
+}

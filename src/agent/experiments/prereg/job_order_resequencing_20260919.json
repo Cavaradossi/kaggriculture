@@ -91,5 +91,13 @@
     "Tapes compiled by tools/tape_compile.py are one step late because of that tool's unfixed indexing defect; only the shipped actions.json, verified decision-indexed by the HIRE pattern, may be a job source here.",
     "The inherited entry point still carries no Apache attribution or change notice for its 224 inherited lines. That blocks any upload from this line independently of this card's result and is stated so it cannot be discovered late."
   ],
-  "status": "REGISTERED_PREREG_COMMITTED_AWAITING_P0"
+  "status": "DECIDED_NOT_FUNDED_AT_P0_2026-09-19T14:45Z_no_build_no_candidate_pooled_saving_10.89pct_vs_25pct_bar",
+  "decision_file": "src/agent/experiments/results/job_order_resequencing_20260919/decision.json",
+  "instrument_correction_after_first_run": {
+    "corrected_at_utc": "2026-09-19T14:44:00+00:00",
+    "what": "the first run reported 16.13 percent pooled saving and is retained unedited as p0_invalid_first_run_stale_positions.json",
+    "defect": "frames at a day boundary carry the previous day's unit positions while their hand verbs act on a crew the engine already dismissed, so their job tiles invented unwalked distance; exposed by recorded intra-day distance (3,509) exceeding total walking turns (2,781)",
+    "fix": "a frame counts only when action slots, before-observation units and after-observation units hold the same number of units",
+    "bars": "the 25 percent pooled and 20 percent per-plan bars were registered before either run and were not changed"
+  }
 }
