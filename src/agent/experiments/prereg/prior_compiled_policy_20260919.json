@@ -1,0 +1,103 @@
+{
+  "card_id": "CARD-PRIOR-COMPILED-POLICY-20260919",
+  "registered_at_utc": "2026-09-19T11:50:00+00:00",
+  "title": "Learn a small policy from admitted public recordings, compile it into an online lookup, and test whether it beats the inherited tape base",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "staged: collect admitted episodes -> measure predictability -> fit lookup -> closed-loop paired evaluation -> release checks. Not zero. Upload also requires the operator's parent-package decision named in known_blockers, so this card builds and verifies a candidate but does not by itself move the live slots.",
+  "branch": "exp/win/prior-compiled-policy",
+  "worktree": "D:/project/Kaggriculture.prior-compiled-policy",
+
+  "why_this_is_the_next_step": "Two measured facts point here. The inherited entry point is a fixed lookup with a one-feature route, and its own ceiling is tiny: choosing perfectly among its 13 tapes is worth 3701 cash with a 1944 standard error, so re-ranking existing options cannot help (CARD-TAPE-COMPILER-LAYER-20260919). Transplanting a strong recording whole is also dead, which is a boundary this repository already knew. What has never been tried here is the second step everyone else uses: turn recordings into state-to-action regularities, fit something small, and ship the fit as a lookup. A submission ledger now exists (replay_catalog/references/top-submission-ledger-2026-09-19.json) so the material can be chosen by the rule the operator set: top 50, live at least two days, hundreds of accumulated games, our own play excluded.",
+
+  "research_question": "How much of a strong public player's per-turn worker action is predictable from information our own agent can see, and does compiling that prediction into a lookup beat the base it replaces?",
+
+  "hypothesis": "A large share of the difference is per-turn reaction to visible state, not long-horizon planning, so a bucketed lookup over observable features captures most of it.",
+
+  "falsifiable_predictions": {
+    "predictability": "On episodes never used for fitting, a table fitted only on observable features predicts the exact worker action better than a per-bucket majority baseline by at least 10 percentage points absolute, and above 35 percent exact-action accuracy overall. Both numbers are fixed now, before any fitting run.",
+    "compiled_gain": "A candidate entry point that consults the compiled table where it fires and falls back to the inherited tape elsewhere beats the inherited entry point on mean final cash by at least its own measured paired standard error on both disjoint validation bands, with zero illegal actions and zero crashes.",
+    "negative_branch": "If exact-action accuracy does not clear both bars, the card stops and reports which feature families are missing from the observation. That is a real result, not a failure to try hard enough."
+  },
+
+  "inputs_outputs": {
+    "input": "Public episode replays of admitted submissions only, plus the submission ledger rows that justified each file.",
+    "output": "An extracted state-to-action data set with provenance, a compiled lookup artifact, a candidate entry point that reads it, and a paired evaluation record.",
+    "online_shape_constraint": "Inference is one dictionary lookup plus a fallback. No search, no model file, no third-party library, standard library only, matching how the current entry point is shipped."
+  },
+
+  "single_behavioural_change": "The action source at the worker-decision point changes from 'whatever the recorded tape says at this step' to 'the compiled table's action for the observable state, with the tape as fallback'. Nothing else changes in the first candidate: same overlays, same shape guard, same fallback.",
+
+  "code_layer_built_or_changed": {
+    "new_tools": [
+      "tools/prior_collect_admitted.py - downloads the episode list for admitted submissions, skips episode ids already held, records every admission reason and byte size.",
+      "tools/prior_extract_actions.py - streams each replay and emits one row per worker-turn: observable features, the action that worker took, plus episode and seat identity and the file hash.",
+      "tools/prior_fit_table.py - fits the bucketed lookup on the training split only, reports held-out accuracy against the baselines, and emits the compiled artifact with a hash.",
+      "tools/prior_paired_eval.py - runs the candidate and the inherited base paired on the same seeds and examiners and applies the gate."
+    ],
+    "candidate_artifact": "src/agent/experiments/prior_compiled_policy/candidate_entry.py plus its lookup file. This is a candidate, not the shipped entry point; it never touches root main.py or actions.json on this branch.",
+    "no_online_change_without_a_gate": "Root main.py, actions.json and src/agent are untouched here, so production behaviour is byte-identical by construction."
+  },
+
+  "frozen_parent_and_examiners": {
+    "parent": "The inherited entry point in this checkout (root main.py plus actions.json), used unchanged as the fallback and as the promotion control.",
+    "examiners": "Only rows of replay_catalog/opponent_shelf.json whose hash verifies at their own path. In a worktree that means the tests/fixtures/opponents set, plus the frozen pipe7 parent by absolute path. A panel where the candidate is never behind is recorded as SATURATED_NO_RESOLUTION and used for diagnosis only.",
+    "live_note": "Local paired results can only reject regressions and measure an effect inside the situation the change targets. Ranking a candidate at the top of the ladder needs the public channel, and 18 ledger rows already show a passed local gate not producing a public gain."
+  },
+
+  "data_split": {
+    "unit": "Episode. Two seats of one episode are not two samples, and a team is the grouping used to keep the split honest.",
+    "training": "Teams ranked 1 to 50 in the ledger, sorted by accumulated completed episodes; the first 8 admitted submissions by that order are training.",
+    "validation": "The next 4 admitted submissions in the same ordering, disjoint teams where possible, used once per stage and never to move a threshold.",
+    "holdout": "The following 3 admitted submissions, sealed until the predictability gate is cleared, read once.",
+    "exclusions": "Our own submissions and any episode marked self-play; episodes where the other seat is not an admitted submission are kept for predictability but excluded from any claim about strength, and that is stated in the row flags rather than dropped silently.",
+    "seen_data_rule": "Nothing inspected while developing counts as unseen later. Every file read before the split is frozen is written into the inspected list in the same commit that reads it.",
+    "seed_registry_check": "Evaluation seeds are reserved by scanning every prereg and results file, as the previous card did, and the block is recorded before use."
+  },
+
+  "leakage_rules": "Feature side is only what the agent is shown: own tiles, own worker positions, own inventories and shed, public prices, day, hour, crew count, unlocked quadrants and shops. Opponent private state, the opponent's future, the final cash of the source episode, and any engine-internal value are label-side only and never inference features. The fitted table stores bucket keys and an action, nothing else.",
+
+  "metrics": {
+    "predictability": "Exact worker-action accuracy and action-family accuracy on validation and sealed holdout, compared with the bucket-majority baseline and with the inherited base's own action distribution.",
+    "closed_loop": "Mean final cash paired per seed against the inherited entry point, plus illegal actions, crashes, share of turns that are PASS, and p95 wall time per turn against the one-second budget.",
+    "safety_set": "The inherited repairs must keep working: weed dig substitution, shed projection, sale advance, order cap, final liquidation, and the exception fallback."
+  },
+
+  "budgets": {
+    "collection": "At most 80 episodes and at most 3.5 GB. Files already on disk are reused, not re-downloaded.",
+    "extraction": "Streaming, one file at a time; a 32 MB episode must not be held together with the next.",
+    "training": "Table fit under 5 minutes on this machine.",
+    "evaluation": "Two validation bands of 16 seeds, paired, two examiners, plus the release probe. About 130 episodes, under 35 minutes.",
+    "abort": "Stop any stage that exceeds its stated wall clock and report where it stopped."
+  },
+
+  "continue_conditions": [
+    "Predictability clears both bars on validation, then again on the sealed holdout.",
+    "The compiled candidate shows a positive paired effect on both validation bands with zero illegal actions.",
+    "Wall time per turn stays inside the budget with margin."
+  ],
+  "stop_conditions": [
+    "Predictability below either bar: stop, report the missing feature families, ship nothing.",
+    "Lookup fires on less than half of worker-turns: the artifact is a fallback in disguise; stop and report coverage.",
+    "Any illegal action or crash on any panel episode: stop that stage immediately.",
+    "Paired effect not positive on both bands: stop, no candidate, no upload."
+  ],
+
+  "deliverables": [
+    "This preregistration.",
+    "The collection, extraction, fit and evaluation tools with self-tests.",
+    "A compiled lookup artifact with its feature dictionary, coverage table, held-out accuracy and hashes.",
+    "A candidate entry point directory that plays the table with the inherited fallback, provenance-stamped.",
+    "A paired evaluation record on two disjoint bands against the inherited base and the examiners.",
+    "Tests for extraction determinism, feature leakage guards and the shape of the compiled artifact.",
+    "Documentation follow-up in RESEARCH, MODELING and BLUEPRINT, with this card's decision recorded either way."
+  ],
+
+  "known_blockers": [
+    "Parent-package choice: the shipped entry point in Git is a 224-of-257-line derivative of yhay81/shop-router-0909 and is not the live scoring line, while the live V49 archive lives only in gitignored dist/ with an unverified license review. A candidate built here is verifiable and rebuildable, but replacing the live line is a change of published base and is the operator's decision.",
+    "Apache-2.0 attribution and change notice are still missing on the inherited entry point; a shipped self-developed package must state what changed.",
+    "Recordings used as a fitting source are public, but the compiled artifact must record the admitted submission ids it came from, and must not embed raw replay data."
+  ],
+
+  "status": "PREREGISTERED_NOT_STARTED"
+}
