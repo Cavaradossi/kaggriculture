@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kind": "community_intel_unverified",
-  "captured_at": "2026-09-15T06:05:00+00:00",
-  "source": "operator-provided Codex message on 2026-09-15; official discussion URL supplied as https://www.kaggle.com/competitions/kaggriculture/discussion?sort=recent-comments; Kaggle discussion page was not independently scraped because the page content was not available through the browser fetch.",
+  "captured_at": "2026-09-19T00:00:00+00:00",
+  "source": "operator-provided Codex messages on 2026-09-15 and 2026-09-19; official discussion URL supplied as https://www.kaggle.com/competitions/kaggriculture/discussion?sort=recent-comments; the RL silver-medal claim remains unverified and the discussion page was not independently archived.",
   "status": "HYPOTHESIS_SOURCE_ONLY",
   "evidence_policy": [
     "This file records community claims as hypothesis generators, not as verified strategy facts.",
@@ -43,6 +43,16 @@
       "falsifiable_test": "Benchmark a local learned gate only after the hand-coded skeleton passes a direct control gate; require a deterministic fallback and no p99 timeout regression."
     },
     {
+      "source_label": "recent_rl_silver_medal_discussion",
+      "claimed_identity": "discussion author; identity and exact submission not independently verified",
+      "summary": "The author reportedly reached a silver-medal result with RL but did not publish the implementation. The surrounding discussion suggests that most actions were preset and learning was applied only in concrete situations or to a small set of decisions, rather than controlling the full 720-step action stream.",
+      "claim_status": "UNVERIFIED_COMMUNITY_CLAIM",
+      "hypothesis": "The useful unit of RL may be a gated local consumer: a fixed economic/tape skeleton supplies most actions, while a learned component chooses a branch, parameter, or special-node action when a registered state predicate fires.",
+      "falsifiable_test": "Freeze a deterministic parent skeleton and define one observable trigger plus a finite action/parameter menu. Train or fit the local consumer from pinned-engine counterfactual rollouts, compare it with the parent rule on disjoint seed clusters, and report trigger rate, action-change rate, teacher advantage, fallback rate, p95/p99 latency, and W/D/L.",
+      "deployment_shape": "offline learned component compiled to a deterministic rule/table/selector with parent continuation fallback",
+      "evidence_boundary": "The medal claim, algorithm details, training budget, opponent pool, and exact deployment artifact are unknown; this item is a hypothesis source only."
+    },
+    {
       "source_label": "operator_note_Beaten_67",
       "claimed_identity": "Beaten_67",
       "summary": "Reported as a Thomas Tschinkel derivative or improvement.",
@@ -67,6 +77,10 @@
     {
       "conclusion": "The claims do not justify starting a broad RL program, copying unknown strategies, or treating hidden public-score behavior as proof.",
       "status": "BOUNDARY"
+    },
+    {
+      "conclusion": "The new silver-medal report strengthens the case for testing narrow gated RL on top of a fixed skeleton, but does not establish that RL itself caused the result.",
+      "status": "STATIC_COMMUNITY_SIGNAL"
     }
   ]
 }
