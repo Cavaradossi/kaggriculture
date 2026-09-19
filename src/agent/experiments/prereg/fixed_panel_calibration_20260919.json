@@ -1,0 +1,96 @@
+{
+  "card_id": "CARD-FIXED-PANEL-CALIBRATION-20260919",
+  "title": "How wide must the panel be before a percentage from this family means anything?",
+  "branch": "exp/win/fixed-panel-calibration",
+  "preregistered_at_utc": "2026-09-19T00:10:00Z",
+  "class": "FOUNDATION",
+  "status": "PLAN_READY",
+  "submission_capable": false,
+  "distance_to_upload": "none directly. This card produces the instrument and the panel that a later PRODUCTION_CANDIDATE gate must use, and it decides whether the remaining window can support a candidate attempt at all.",
+  "operator_direction": "Chosen by the operator on 2026-09-19: widen and fix the panel before any further mechanism candidate, and publish the 7.5 percent head to head deficit with its panel and its limits named.",
+
+  "problem_ids": ["EVAL-01", "MECH-01"],
+
+  "observation": [
+    "CARD-CHASSIS-GAP-ATTRIBUTION-20260919 measured, on four seed clusters, that our shipped package trails the frozen repaired Pipe7 capture by 7.50 percent and the isolated V46 capture by 7.55 percent in direct play, while those two tie at 0.70 percent. Against third-party examiners on a different panel the same three chassis read 14 to 16 percent apart with Pipe7 and our package equal, so the size of a percentage in this family depends on the panel that produced it.",
+    "in that same artefact every seed gave byte-identical results for the two seats: the same seed produced the same trajectory with the seats swapped, because the engine draws randomness from seed and day only and the two farms start symmetric. Both seats are therefore not two observations, and a standard error computed over seat-doubled cells is too small by a factor of about 1.41.",
+    "the paired per cluster cash differences in that sample ranged from 2.7 to 13.0 percent, so four clusters were never going to separate a matchup effect from an efficiency effect."
+  ],
+
+  "assumption": "with one fixed pairing protocol and enough independent seed clusters, the paired difference between two chassis has a standard error small enough to resolve the differences this family actually produces, and then a candidate can be judged on a number that means something.",
+
+  "falsifiable_prediction": "on a panel of 48 seed clusters per pairing, the paired standard error of the cash difference between our package and the frozen Pipe7 capture is at most 1.0 percent of mean cash, so a 2.5 percent or larger difference is separable from zero. If the standard error is larger than that, this card reports the achievable width instead, and no candidate gate in the remaining window may claim to resolve differences below it.",
+
+  "unique_change": "nothing is changed in any chassis. This card only runs existing packages against each other under a stated protocol and reports measurement properties.",
+
+  "method": {
+    "pairings_head_to_head": [
+      "production against pipe7",
+      "production against v46",
+      "pipe7 against v46"
+    ],
+    "field_scores": "each of the three chassis against the tschinkel router on the same seeds, which is the panel independent reading that the head to head numbers must be compared against",
+    "unit_of_observation": "one seed cluster, seat zero only. The mirror check below tests the claim that the second seat is a duplicate rather than a sample.",
+    "mirror_check": "twelve seeds run at both seats for production against pipe7. The prediction inherited from the earlier artefact is that all twelve pairs match exactly on both cash values. Any mismatch means the seat duplication claim is withdrawn and every earlier seat-doubled count must be re-read.",
+    "statistics_reported_per_pairing": [
+      "per cluster paired cash difference and its ratio to the reference chassis cash",
+      "mean, standard deviation, standard error over clusters, and a seed-cluster bootstrap 95 percent interval",
+      "minimum detectable difference at 80 percent power one sided, computed as 2.8 times the standard error",
+      "the share of clusters where the sign agrees with the mean, which is how a 2 percent effect will actually look",
+      "win-draw-loss per cluster on the same seeds, since the promotion gate uses signs rather than cash"
+    ],
+    "panel_handed_to_future_candidates": "the same three pairings and the same field-score examiner, with seeds drawn from a block that this card does not touch. The panel is defined by protocol plus cluster count, not by seed numbers, so a later candidate inherits it with fresh seeds."
+  },
+
+  "controls_and_examiners": {
+    "chassis": [
+      "production, root main.py at commit 9fa18b5, source sha256 8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138, with actions.json sha256 17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef checked alongside it because the parent is a tape",
+      "isolated V46 capture, sha256 735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+      "frozen repaired Pipe7, submission 56280528, sha256 5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+    ],
+    "field_examiner": "tschinkel router, tests/fixtures/submissions/tschinkel/main.py, sha256 e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
+    "identity_rules": [
+      "every file is hash checked after newline normalisation before the first game, and a mismatch aborts the batch",
+      "PYTHONHASHSEED is pinned before any child starts and isolated agents reload on reset",
+      "the town unlocked_shops list is recorded per episode, because the same seed does not guarantee the same shop world once a policy changes empty tiles, and none of these chassis should change tiles but the record is kept anyway"
+    ]
+  },
+
+  "data": {
+    "seeds_read_elsewhere": "6340-6355 and 6356-6359 ceiling probe, 6372-6375 and 6380-6419 withhold card, 6500-6547 front-load card, 6560-6631 order repair census, 6640-6655 gap attribution. None may be reused.",
+    "calibration_panel": {"lo": 6736, "hi": 6799, "sealed_unread": true, "planned_use": "6736-6783 for 48 clusters, 6784-6799 kept spare so a crashed cell can be replaced without reaching into a later block"},
+    "mirror_check": {"lo": 6800, "hi": 6815, "sealed_unread": true, "planned_use": "6800-6811"},
+    "reserved_for_the_next_candidate_gate": {"lo": 6816, "hi": 6879, "sealed_unread": true, "note": "registered now so this calibration cannot quietly spend the seeds a later candidate needs"},
+    "split_rules": "no seed may be dropped after seeing its result. If a cell fails to complete, it is replaced from the spare block and the replacement is recorded."
+  },
+
+  "budgets": {
+    "episodes": "48 clusters times three head to head pairings, 48 clusters times three field scores, plus 12 mirror seeds at both seats, so 312 episodes",
+    "wall_clock": "measured on this machine at about 4.7 seconds per episode at four workers for this class of pairing, so about 7 minutes of game time and about 12 minutes with process startup. The run is launched in the background and its result is read after completion.",
+    "stop_if": "identity mismatch, any non DONE result that cannot be replaced from the spare block, or a wall clock more than half again the priced estimate"
+  },
+
+  "metrics": [
+    "standard error and minimum detectable difference per pairing, which is the point of the card",
+    "the head to head gap for each of the three pairings with its interval, so transitivity can be checked rather than assumed",
+    "field score per chassis against the same examiner with its interval, so an intrinsic strength ordering can be compared with the head to head ordering",
+    "mirror exactness rate, which decides whether both seats count",
+    "sign agreement share per pairing, because a gate built on win-draw-loss sees signs, not means"
+  ],
+
+  "decision_rule_frozen_now": "if the standard error for the production against pipe7 pairing is at most 1.0 percent of mean cash, publish the panel as the gate a candidate must pass, and state the minimum detectable difference that a future candidate must clear. If it is larger, report the width actually achieved, and state plainly which differences can no longer be settled locally in the remaining window.",
+
+  "deliverables": [
+    "tools/fixed_panel_calibration.py, a paired runner with the statistics above",
+    "src/agent/experiments/results/fixed_panel_calibration_20260919/calibration.json",
+    "a published panel definition and minimum detectable difference, written into docs/RESEARCH.md and the measurement boundary in docs/MODELING.md",
+    "the seat duplication ruling, with the correction it forces on earlier seat-doubled standard errors"
+  ],
+
+  "known_limitations": [
+    "48 clusters resolves means and signs for differences of a few percent. It does not make a 0.3 percent effect visible, and this card must not be cited as if it did",
+    "the tschinkel router is a frozen capture, so a field score is a statement about this panel, not about the live field",
+    "paired differences between two tape chassis share one world per seed, which removes world noise from the difference but also means a cluster is one world, so world heterogeneity still sets the spread",
+    "head to head cash differences are partly zero sum inside the shared market, which is exactly why a field score on the same seeds is reported next to them"
+  ]
+}
