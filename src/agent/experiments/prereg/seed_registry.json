@@ -78,11 +78,34 @@
     "pipe7_critical_path_rescue": {
       "card": "CARD-PIPE7-CRITICAL-PATH-RESCUE",
       "branch": "exp/win/pipe7-critical-path-rescue",
-      "instrumentation": {"lo": 5600, "hi": 5603, "consumed": true},
-      "stage_p_train": {"lo": 5604, "hi": 5611, "consumed": true},
-      "stage_p_validation": {"lo": 5612, "hi": 5619, "sealed_unread": true, "closed": true},
-      "stage_s_holdout": {"lo": 5620, "hi": 5627, "sealed_unread": true, "closed": true},
-      "pipe7_promotion_h2h": {"lo": 5628, "hi": 5643, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 5600,
+        "hi": 5603,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 5604,
+        "hi": 5611,
+        "consumed": true
+      },
+      "stage_p_validation": {
+        "lo": 5612,
+        "hi": 5619,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_s_holdout": {
+        "lo": 5620,
+        "hi": 5627,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 5628,
+        "hi": 5643,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_INVALID_PARENT_SHADOW_AND_STAGE_P_WORSE",
       "note": "Instrumentation and train consumed in order. The chassis-only shadow omitted Pipe7's stronger step-712 planner; Stage P was 2W/0D/6L clusters with mean game-margin delta -756.7. All later blocks remain unread and are closed."
     },
@@ -628,10 +651,33 @@
       "card": "CARD-V45-ROBUST-OPENING-TRANSACTION",
       "branch": "exp/win/v45-robust-opening-transaction",
       "teacher_replays": "first 40 hash-verified non-self-play rows of frozen V45 catalog; already seen, no Wilson allocation",
-      "stage_p_train": {"lo": 5560, "hi": 5567, "consumed_by_other_card": "CARD-OSS-PIPE7-REPAIRED-ISOLATED"},
-      "stage_p_validation": {"lo": 5568, "hi": 5575, "consumed_prefix_by_other_card": {"lo": 5568, "hi": 5569}, "sealed_unread_suffix": {"lo": 5570, "hi": 5575}},
-      "stage_s_holdout": {"lo": 5576, "hi": 5583, "sealed_unread": true},
-      "promotion_h2h": {"lo": 5584, "hi": 5599, "sealed_unread": true},
+      "stage_p_train": {
+        "lo": 5560,
+        "hi": 5567,
+        "consumed_by_other_card": "CARD-OSS-PIPE7-REPAIRED-ISOLATED"
+      },
+      "stage_p_validation": {
+        "lo": 5568,
+        "hi": 5575,
+        "consumed_prefix_by_other_card": {
+          "lo": 5568,
+          "hi": 5569
+        },
+        "sealed_unread_suffix": {
+          "lo": 5570,
+          "hi": 5575
+        }
+      },
+      "stage_s_holdout": {
+        "lo": 5576,
+        "hi": 5583,
+        "sealed_unread": true
+      },
+      "promotion_h2h": {
+        "lo": 5584,
+        "hi": 5599,
+        "sealed_unread": true
+      },
       "status": "DECIDED_REJECT_TEACHER_GATE",
       "note": "Teacher generation consumed only already-seen replay prefixes and produced no qualifying non-parent candidate, so this card read no closed-loop seeds. A parallel Pipe7 card later consumed 5554-5569, overlapping this card's reserved 5560-5569; those values are externally consumed/contaminated for this card. Seeds 5570-5599 remain unread but are closed for this card."
     }
@@ -640,7 +686,11 @@
     "v46_module_attribution": {
       "card": "CARD-V46-MODULE-ATTRIBUTION",
       "branch": "exp/win/v46-module-attribution",
-      "diagnostic": {"lo": 6152, "hi": 6159, "consumed": true},
+      "diagnostic": {
+        "lo": 6152,
+        "hi": 6159,
+        "consumed": true
+      },
       "status": "DECIDED_ACCEPT_DIAGNOSTIC_RACE_FAMILY_SIGNAL",
       "note": "Diagnostic-only V46 module ablation after V46 public completion contradicted local package H2H. Seeds 6068-6083 and 6108-6151 are excluded by prior V46/Pipe7 and debt-netting work. The panel consumed 6152-6159 and found full V46 vs Pipe7 direct 7W/0D/1L; no_race fell to 1W/0D/7L; no_advance rose to 8W/0D/0L. This is module attribution only; no upload or promotion evidence may be drawn from this block."
     },
@@ -648,10 +698,26 @@
       "card": "CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION",
       "branch": "exp/win/pipe7-r95-r97-event-attribution",
       "reused_seen_blocks": {
-        "instrumentation": {"lo": 5888, "hi": 5891, "source_card": "CARD-PIPE7-R95-ABLATION"},
-        "stage_p_train": {"lo": 5892, "hi": 5899, "source_card": "CARD-PIPE7-R95-ABLATION"},
-        "stage_p_validation": {"lo": 5900, "hi": 5907, "source_card": "CARD-PIPE7-R95-ABLATION"},
-        "stage_s_holdout": {"lo": 5908, "hi": 5915, "source_card": "CARD-PIPE7-R95-ABLATION"}
+        "instrumentation": {
+          "lo": 5888,
+          "hi": 5891,
+          "source_card": "CARD-PIPE7-R95-ABLATION"
+        },
+        "stage_p_train": {
+          "lo": 5892,
+          "hi": 5899,
+          "source_card": "CARD-PIPE7-R95-ABLATION"
+        },
+        "stage_p_validation": {
+          "lo": 5900,
+          "hi": 5907,
+          "source_card": "CARD-PIPE7-R95-ABLATION"
+        },
+        "stage_s_holdout": {
+          "lo": 5908,
+          "hi": 5915,
+          "source_card": "CARD-PIPE7-R95-ABLATION"
+        }
       },
       "new_seed_reservation": false,
       "reward_retention": false,
@@ -661,117 +727,352 @@
     "pipe7_r95_r97_carry": {
       "card": "CARD-PIPE7-R95-R97-CARRY",
       "branch": "exp/win/pipe7-r95-r97-carry",
-      "instrumentation": {"lo": 6020, "hi": 6023, "consumed": true},
-      "stage_p_train": {"lo": 6024, "hi": 6031, "consumed": true},
-      "stage_p_validation": {"lo": 6032, "hi": 6039, "consumed": true},
-      "stage_s_holdout": {"lo": 6040, "hi": 6047, "consumed": true},
-      "pipe7_promotion_h2h": {"lo": 6048, "hi": 6063, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 6020,
+        "hi": 6023,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 6024,
+        "hi": 6031,
+        "consumed": true
+      },
+      "stage_p_validation": {
+        "lo": 6032,
+        "hi": 6039,
+        "consumed": true
+      },
+      "stage_s_holdout": {
+        "lo": 6040,
+        "hi": 6047,
+        "consumed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 6048,
+        "hi": 6063,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_STAGE_S_WILSON",
       "note": "Instrumentation and both Stage P blocks passed. Stage S 6040-6047 finished 5W/2D/1L with Wilson95 lower 0.4093, below the preregistered >0.5 gate; promotion seeds remain unread and are closed."
     },
     "pipe7_r95_replenishment_cycle": {
       "card": "CARD-PIPE7-R95-REPLENISHMENT-CYCLE",
       "branch": "exp/win/pipe7-r95-replenishment-cycle",
-      "instrumentation": {"lo": 5976, "hi": 5979, "consumed": true},
-      "stage_p_train": {"lo": 5980, "hi": 5987, "sealed_unread": true, "closed": true},
-      "stage_p_validation": {"lo": 5988, "hi": 5995, "sealed_unread": true, "closed": true},
-      "stage_s_holdout": {"lo": 5996, "hi": 6003, "sealed_unread": true, "closed": true},
-      "pipe7_promotion_h2h": {"lo": 6004, "hi": 6019, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 5976,
+        "hi": 5979,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 5980,
+        "hi": 5987,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_p_validation": {
+        "lo": 5988,
+        "hi": 5995,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_s_holdout": {
+        "lo": 5996,
+        "hi": 6003,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 6004,
+        "hi": 6019,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE",
       "note": "Instrumentation 5976-5979 was consumed twice only to correct a route-end implementation error; both artifacts are preserved. The corrected run had 24/24 DONE, zero error, 18 reserve extensions across 3/4 seed clusters, but zero same-observation action differences and identical R97 supply buys (84 vs 84). All outcome-bearing blocks remain unread and are closed."
     },
     "pipe7_r95_neutral_roundtrip": {
       "card": "CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP",
       "branch": "exp/win/pipe7-r95-neutral-roundtrip",
-      "instrumentation": {"lo": 5932, "hi": 5935, "consumed": true},
-      "stage_p_train": {"lo": 5936, "hi": 5943, "consumed": true},
-      "stage_p_validation": {"lo": 5944, "hi": 5951, "consumed": true},
-      "stage_s_holdout": {"lo": 5952, "hi": 5959, "consumed": true},
-      "pipe7_promotion_h2h": {"lo": 5960, "hi": 5975, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 5932,
+        "hi": 5935,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 5936,
+        "hi": 5943,
+        "consumed": true
+      },
+      "stage_p_validation": {
+        "lo": 5944,
+        "hi": 5951,
+        "consumed": true
+      },
+      "stage_s_holdout": {
+        "lo": 5952,
+        "hi": 5959,
+        "consumed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 5960,
+        "hi": 5975,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_STAGE_S_WILSON",
       "note": "Instrumentation passed after preserving two failed measurement attempts. Train and validation passed non-inferiority. Stage S was 3W/5D/0L with positive mean but Wilson95 low 0.2898, so direct promotion stayed unread and is closed."
     },
     "pipe7_r95_ablation": {
       "card": "CARD-PIPE7-R95-ABLATION",
       "branch": "exp/win/pipe7-r95-ablation",
-      "instrumentation": {"lo": 5888, "hi": 5891, "consumed": true},
-      "stage_p_train": {"lo": 5892, "hi": 5899, "consumed": true},
-      "stage_p_validation": {"lo": 5900, "hi": 5907, "consumed": true},
-      "stage_s_holdout": {"lo": 5908, "hi": 5915, "consumed": true},
-      "pipe7_promotion_h2h": {"lo": 5916, "hi": 5931, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 5888,
+        "hi": 5891,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 5892,
+        "hi": 5899,
+        "consumed": true
+      },
+      "stage_p_validation": {
+        "lo": 5900,
+        "hi": 5907,
+        "consumed": true
+      },
+      "stage_s_holdout": {
+        "lo": 5908,
+        "hi": 5915,
+        "consumed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 5916,
+        "hi": 5931,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_STAGE_S_WILSON",
       "note": "Instrumentation and both Stage P blocks passed. Stage S was 6W/2D/0L with positive mean and no hard failures, but overall Wilson95 low 0.4471 failed the preregistered >0.5 strict gate. Promotion stayed unread and is closed."
     },
     "pipe7_overflow_quote_order": {
       "card": "CARD-PIPE7-OVERFLOW-QUOTE-ORDER",
       "branch": "exp/win/pipe7-overflow-quote-order",
-      "instrumentation": {"lo": 5844, "hi": 5847, "consumed": true},
-      "stage_p_train": {"lo": 5848, "hi": 5855, "sealed_unread": true, "closed": true},
-      "stage_p_validation": {"lo": 5856, "hi": 5863, "sealed_unread": true, "closed": true},
-      "stage_s_holdout": {"lo": 5864, "hi": 5871, "sealed_unread": true, "closed": true},
-      "pipe7_promotion_h2h": {"lo": 5872, "hi": 5887, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 5844,
+        "hi": 5847,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 5848,
+        "hi": 5855,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_p_validation": {
+        "lo": 5856,
+        "hi": 5863,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_s_holdout": {
+        "lo": 5864,
+        "hi": 5871,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 5872,
+        "hi": 5887,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_INSTRUMENTATION_NO_MULTI_PRODUCT_TRIGGER",
       "note": "Instrumentation consumed 5844-5847. R148 never released multiple products, so the candidate had zero same-observation action differences. Later blocks stayed unread and are closed."
     },
     "pipe7_product_race_scope": {
       "card": "CARD-PIPE7-PRODUCT-RACE-SCOPE",
       "branch": "exp/win/pipe7-product-race-scope",
-      "instrumentation": {"lo": 5800, "hi": 5803, "consumed": true},
-      "stage_p_train": {"lo": 5804, "hi": 5811, "sealed_unread": true, "closed": true},
-      "stage_p_validation": {"lo": 5812, "hi": 5819, "sealed_unread": true, "closed": true},
-      "stage_s_holdout": {"lo": 5820, "hi": 5827, "sealed_unread": true, "closed": true},
-      "pipe7_promotion_h2h": {"lo": 5828, "hi": 5843, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 5800,
+        "hi": 5803,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 5804,
+        "hi": 5811,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_p_validation": {
+        "lo": 5812,
+        "hi": 5819,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_s_holdout": {
+        "lo": 5820,
+        "hi": 5827,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 5828,
+        "hi": 5843,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE",
       "note": "Instrumentation consumed 5800-5803. Product evidence was observed, but candidate and same-observation shadow Pipe7 had zero action differences. Later blocks stayed unread and are closed."
     },
     "pipe7_critical_bundle_swap": {
       "card": "CARD-PIPE7-CRITICAL-BUNDLE-SWAP",
       "branch": "exp/win/pipe7-critical-bundle-swap",
-      "instrumentation": {"lo": 5756, "hi": 5759, "consumed": true},
-      "stage_p_train": {"lo": 5760, "hi": 5767, "sealed_unread": true, "closed": true},
-      "stage_p_validation": {"lo": 5768, "hi": 5775, "sealed_unread": true, "closed": true},
-      "stage_s_holdout": {"lo": 5776, "hi": 5783, "sealed_unread": true, "closed": true},
-      "pipe7_promotion_h2h": {"lo": 5784, "hi": 5799, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 5756,
+        "hi": 5759,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 5760,
+        "hi": 5767,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_p_validation": {
+        "lo": 5768,
+        "hi": 5775,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_s_holdout": {
+        "lo": 5776,
+        "hi": 5783,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 5784,
+        "hi": 5799,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_INSTRUMENTATION_NO_DOMINANCE",
       "note": "Instrumentation consumed 5756-5759. Bounded construction and runtime passed, but 114 exact simulations produced zero full-parent dominance certificates. Every later block stayed unread and is closed."
     },
     "pipe7_step1_signal_lineage": {
       "card": "CARD-PIPE7-STEP1-SIGNAL-LINEAGE",
       "branch": "exp/win/pipe7-step1-signal-lineage",
-      "train": {"lo": 5744, "hi": 5747, "consumed": true},
-      "validation": {"lo": 5748, "hi": 5751, "consumed": true},
-      "holdout": {"lo": 5752, "hi": 5755, "sealed_unread": true, "closed": true},
+      "train": {
+        "lo": 5744,
+        "hi": 5747,
+        "consumed": true
+      },
+      "validation": {
+        "lo": 5748,
+        "hi": 5751,
+        "consumed": true
+      },
+      "holdout": {
+        "lo": 5752,
+        "hi": 5755,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_VALIDATION_NO_CLASS_SUPPORT",
       "note": "Train and validation were consumed. Every observed label was SELL, so BUY support was zero and the preregistered validation gate failed. Holdout stayed unread and is closed. This was the second consecutive FOUNDATION/DIAGNOSTIC slot."
     },
     "pipe7_step1_signal_predictability": {
       "card": "CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY",
       "branch": "exp/win/pipe7-step1-signal-predictability",
-      "train": {"lo": 5732, "hi": 5735, "sealed_unread": true, "closed": true},
-      "validation": {"lo": 5736, "hi": 5739, "sealed_unread": true, "closed": true},
-      "holdout": {"lo": 5740, "hi": 5743, "sealed_unread": true, "closed": true},
+      "train": {
+        "lo": 5732,
+        "hi": 5735,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "validation": {
+        "lo": 5736,
+        "hi": 5739,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "holdout": {
+        "lo": 5740,
+        "hi": 5743,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_SOURCE_GATE",
       "note": "The first preregistered source matched its canonical hash but failed raw-text compilation at line 696. The card stopped before any seed or action was read. All blocks remain unread and are closed."
     },
     "pipe7_step1_wheat_netting": {
       "card": "CARD-PIPE7-STEP1-WHEAT-NETTING",
       "branch": "exp/win/pipe7-step1-wheat-netting",
-      "instrumentation": {"lo": 5688, "hi": 5691, "consumed": true},
-      "stage_p_train": {"lo": 5692, "hi": 5699, "sealed_unread": true, "closed": true},
-      "stage_p_validation": {"lo": 5700, "hi": 5707, "sealed_unread": true, "closed": true},
-      "stage_s_holdout": {"lo": 5708, "hi": 5715, "sealed_unread": true, "closed": true},
-      "pipe7_promotion_h2h": {"lo": 5716, "hi": 5731, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 5688,
+        "hi": 5691,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 5692,
+        "hi": 5699,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_p_validation": {
+        "lo": 5700,
+        "hi": 5707,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_s_holdout": {
+        "lo": 5708,
+        "hi": 5715,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 5716,
+        "hi": 5731,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_INSTRUMENTATION_NO_PROVABLE_TRANSFORM",
       "note": "Instrumentation consumed 5688-5691: all 24 games were eligible by parent action shape, but the fail-closed completion proof returned unknown in 24/24, so there were zero transforms and zero behavior-different clusters. No reward was stored or used. Later blocks remain unread and are closed."
     },
     "pipe7_joint_terminal_assignment": {
       "card": "CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT",
       "branch": "exp/win/pipe7-joint-terminal-assignment",
-      "instrumentation": {"lo": 5644, "hi": 5647, "consumed": true},
-      "stage_p_train": {"lo": 5648, "hi": 5655, "sealed_unread": true, "closed": true},
-      "stage_p_validation": {"lo": 5656, "hi": 5663, "sealed_unread": true, "closed": true},
-      "stage_s_holdout": {"lo": 5664, "hi": 5671, "sealed_unread": true, "closed": true},
-      "pipe7_promotion_h2h": {"lo": 5672, "hi": 5687, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 5644,
+        "hi": 5647,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 5648,
+        "hi": 5655,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_p_validation": {
+        "lo": 5656,
+        "hi": 5663,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_s_holdout": {
+        "lo": 5664,
+        "hi": 5671,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 5672,
+        "hi": 5687,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_INSTRUMENTATION_NO_CERTIFICATE_AND_RUNTIME",
       "note": "Instrumentation consumed 5644-5647: 24/24 DONE/DONE and 4/4 clusters eligible, but the 86,420-schedule cross-product exceeded the 80 ms cap before any exact simulation, so no certificate was accepted. All later blocks remain unread and are closed."
     },
@@ -989,65 +1290,187 @@
     "v46_isolated_and_module_followups": {
       "card": "CARD-OSS-V46-ISOLATED / CARD-V46-ADVANCE-DEBT-NETTING / CARD-V46-MODULE-ATTRIBUTION",
       "branch": "exp/win/v46-module-attribution and exp/win/v46-advance-debt-netting",
-      "v46_direct_h2h": {"lo": 6068, "hi": 6083, "consumed": true},
-      "v46_debt_netting": {"lo": 6108, "hi": 6151, "consumed": true},
-      "v46_module_attribution": {"lo": 6152, "hi": 6159, "consumed": true},
+      "v46_direct_h2h": {
+        "lo": 6068,
+        "hi": 6083,
+        "consumed": true
+      },
+      "v46_debt_netting": {
+        "lo": 6108,
+        "hi": 6151,
+        "consumed": true
+      },
+      "v46_module_attribution": {
+        "lo": 6152,
+        "hi": 6159,
+        "consumed": true
+      },
       "status": "CLOSED",
       "note": "Recorded from 2026-09-17 research closeout to prevent reuse. Any gap inside 6064-6159 is closed conservatively because these V46 family blocks are no longer fresh."
     },
     "pipe7_race_mirror": {
       "card": "CARD-PIPE7-RACE-MIRROR",
       "branch": "exp/win/pipe7-race-mirror",
-      "instrumentation": {"lo": 6160, "hi": 6163, "consumed": true},
-      "stage_p_train": {"lo": 6164, "hi": 6171, "sealed_unread": true, "closed": true},
-      "stage_p_validation": {"lo": 6172, "hi": 6179, "sealed_unread": true, "closed": true},
-      "stage_s_holdout": {"lo": 6180, "hi": 6187, "sealed_unread": true, "closed": true},
-      "pipe7_promotion_h2h": {"lo": 6188, "hi": 6203, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 6160,
+        "hi": 6163,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 6164,
+        "hi": 6171,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_p_validation": {
+        "lo": 6172,
+        "hi": 6179,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_s_holdout": {
+        "lo": 6180,
+        "hi": 6187,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 6188,
+        "hi": 6203,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_INSTRUMENTATION_NO_MIRROR_OR_BEHAVIOR"
     },
     "pipe7_race_lost_plan": {
       "card": "CARD-PIPE7-RACE-LOST-PLAN",
       "branch": "exp/win/pipe7-race-lost-plan",
-      "instrumentation": {"lo": 6204, "hi": 6207, "consumed": true},
-      "stage_p_train": {"lo": 6208, "hi": 6215, "sealed_unread": true, "closed": true},
-      "stage_p_validation": {"lo": 6216, "hi": 6223, "sealed_unread": true, "closed": true},
-      "stage_s_holdout": {"lo": 6224, "hi": 6231, "sealed_unread": true, "closed": true},
-      "pipe7_promotion_h2h": {"lo": 6232, "hi": 6247, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 6204,
+        "hi": 6207,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 6208,
+        "hi": 6215,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_p_validation": {
+        "lo": 6216,
+        "hi": 6223,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_s_holdout": {
+        "lo": 6224,
+        "hi": 6231,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 6232,
+        "hi": 6247,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_INSTRUMENTATION_NO_LOST_RACE_OR_BEHAVIOR"
     },
     "tape_fork_trigger_census": {
       "card": "CARD-TAPE-FORK-TRIGGER-CENSUS",
       "branch": "exp/win/tape-fork-trigger-census",
-      "survey": {"lo": 6248, "hi": 6251, "consumed": true},
+      "survey": {
+        "lo": 6248,
+        "hi": 6251,
+        "consumed": true
+      },
       "status": "DECIDED_ACCEPT_DIAGNOSTIC_NO_STAGE1_ENTRY"
     },
     "pipe7_opening_microstructure": {
       "card": "CARD-PIPE7-OPENING-MICROSTRUCTURE",
       "branch": "exp/win/pipe7-opening-microstructure",
-      "instrumentation": {"lo": 6252, "hi": 6255, "consumed": true},
-      "stage_p_train": {"lo": 6256, "hi": 6263, "sealed_unread": true, "closed": true},
-      "stage_p_validation": {"lo": 6264, "hi": 6271, "sealed_unread": true, "closed": true},
-      "stage_s_holdout": {"lo": 6272, "hi": 6279, "sealed_unread": true, "closed": true},
-      "pipe7_promotion_h2h": {"lo": 6280, "hi": 6295, "sealed_unread": true, "closed": true},
+      "instrumentation": {
+        "lo": 6252,
+        "hi": 6255,
+        "consumed": true
+      },
+      "stage_p_train": {
+        "lo": 6256,
+        "hi": 6263,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_p_validation": {
+        "lo": 6264,
+        "hi": 6271,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_s_holdout": {
+        "lo": 6272,
+        "hi": 6279,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "pipe7_promotion_h2h": {
+        "lo": 6280,
+        "hi": 6295,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_INSTRUMENTATION_NO_STEP0_TRANSFORM",
       "note": "Instrumentation completed 24/24 DONE/DONE with zero hard failure, but the preregistered step0 opening transform occurred in 0 seed clusters. Later splits remain unread and are closed."
     },
     "front_loaded_sale_release": {
       "card": "CARD-FRONT-LOADED-SALE-RELEASE-20260919",
       "branch": "exp/win/front-loaded-sale-release",
-      "stage_0_executable": {"lo": 6500, "hi": 6507, "consumed": true, "planned_use": "6500-6503"},
-      "stage_p_train": {"lo": 6508, "hi": 6515, "sealed_unread": true, "closed": true},
-      "stage_p_validation": {"lo": 6516, "hi": 6523, "sealed_unread": true, "closed": true},
-      "stage_s_holdout": {"lo": 6524, "hi": 6531, "sealed_unread": true, "closed": true},
-      "promotion_h2h": {"lo": 6532, "hi": 6547, "sealed_unread": true, "closed": true},
+      "stage_0_executable": {
+        "lo": 6500,
+        "hi": 6507,
+        "consumed": true,
+        "planned_use": "6500-6503"
+      },
+      "stage_p_train": {
+        "lo": 6508,
+        "hi": 6515,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_p_validation": {
+        "lo": 6516,
+        "hi": 6523,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "stage_s_holdout": {
+        "lo": 6524,
+        "hi": 6531,
+        "sealed_unread": true,
+        "closed": true
+      },
+      "promotion_h2h": {
+        "lo": 6532,
+        "hi": 6547,
+        "sealed_unread": true,
+        "closed": true
+      },
       "status": "DECIDED_REJECT_STAGE0_NO_MEASURABLE_GAIN",
       "note": "Registered 2026-09-19 before any implementation or outcome-bearing run. Stage 0 used 6500-6503 both seats against three examiners and rejected the rule at -0.345 percent mean own-cash gain; later blocks were closed unread. Seeds 6340-6355, 6356-6359, 6372-6375 and 6380-6419 were used by the ceiling probe and the rejected withhold card on their own branches; 6500+ is above every block registered anywhere."
     },
     "chassis_gap_attribution": {
       "card": "CARD-CHASSIS-GAP-ATTRIBUTION-20260919",
       "branch": "exp/win/chassis-gap-attribution",
-      "design_time_seals": {"lo": 6640, "hi": 6643, "consumed": true, "planned_use": "6640-6643",
-        "unused_reservation": {"lo": 6644, "hi": 6655, "sealed_unread": true}},
+      "design_time_seals": {
+        "lo": 6640,
+        "hi": 6643,
+        "consumed": true,
+        "planned_use": "6640-6643",
+        "unused_reservation": {
+          "lo": 6644,
+          "hi": 6655,
+          "sealed_unread": true
+        }
+      },
       "status": "DECIDED_H3_NEITHER_NAMED_MECHANISM_ACCOUNTS_FOR_HALF_THE_GAP",
       "outcome_note": "Census used 6640-6643 across 64 episodes and rejected both named mechanisms. Our shipped chassis trails the isolated V46 capture and the frozen repaired Pipe7 capture by 7.5 percent each in direct play while those two tie, and the shortfall is largest in the three seed clusters where the day 18 land, crew, crop and herd profile equals theirs. 6644-6655 stay sealed and unused.",
       "superseded_reading": "The 7.5 percent figure came from four seed clusters. CARD-FIXED-PANEL-CALIBRATION-20260919 widened the same direct-play pairing to 48 clusters and measured 10.11 and 9.90 percent with a standard error of 1.18, so cite that card for the size of the deficit; the two rejected mechanisms in this note are unchanged by the wider panel.",
@@ -1056,10 +1479,28 @@
     "fixed_panel_calibration": {
       "card": "CARD-FIXED-PANEL-CALIBRATION-20260919",
       "branch": "exp/win/fixed-panel-calibration",
-      "calibration_panel": {"lo": 6736, "hi": 6783, "consumed": true, "planned_use": "48 clusters"},
-      "spares": {"lo": 6784, "hi": 6799, "sealed_unread": true},
-      "mirror_check": {"lo": 6800, "hi": 6811, "consumed": true, "planned_use": "6800-6811, 12 of 12 exact duplicates"},
-      "reserved_for_next_candidate_gate": {"lo": 6816, "hi": 6879, "sealed_unread": true},
+      "calibration_panel": {
+        "lo": 6736,
+        "hi": 6783,
+        "consumed": true,
+        "planned_use": "48 clusters"
+      },
+      "spares": {
+        "lo": 6784,
+        "hi": 6799,
+        "sealed_unread": true
+      },
+      "mirror_check": {
+        "lo": 6800,
+        "hi": 6811,
+        "consumed": true,
+        "planned_use": "6800-6811, 12 of 12 exact duplicates"
+      },
+      "reserved_for_next_candidate_gate": {
+        "lo": 6816,
+        "hi": 6879,
+        "sealed_unread": true
+      },
       "status": "DECIDED_PANEL_CALIBRATED_HEAD_TO_HEAD_DEFICIT_CONFIRMED_PREDICTION_MISSED_NARROWLY",
       "outcome_note": "312 episodes, zero failures, 607 seconds. Production loses 48 of 48 head to head clusters to Pipe7 and 48 of 48 to V46, mean deficits 10.11 and 9.90 percent with a standard error of 1.18, while Pipe7 and V46 differ by only 0.76 percent. Paired against a common third examiner on the same seeds the same chassis are 5.57 percent apart, so the head to head margin splits about half intrinsic and half shared market race. Seat duplication settled at 12 of 12 exact mirrors.",
       "note": "Registered 2026-09-19 before the runner was written. Operator direction of the same day: widen and fix the panel before any further mechanism candidate. 6816-6879 is deliberately left untouched so this calibration cannot spend the seeds the next candidate gate needs."
@@ -1067,13 +1508,43 @@
     "purchase_feasibility_census": {
       "card": "CARD-PURCHASE-FEASIBILITY-CENSUS-20260919",
       "branch": "exp/win/purchase-feasibility-census",
-      "stage_d_design_time": {"lo": 6904, "hi": 6911, "consumed": true, "planned_use": "8 clusters, 32 episodes"},
-      "design_time_extension": {"lo": 7044, "hi": 7075, "sealed_unread": true},
-      "stage_0_executable": {"lo": 6816, "hi": 6831, "sealed_unread": true},
-      "stage_p_train": {"lo": 6832, "hi": 6847, "sealed_unread": true},
-      "stage_p_validation": {"lo": 6848, "hi": 6863, "sealed_unread": true},
-      "stage_s_holdout": {"lo": 6864, "hi": 6879, "sealed_unread": true},
-      "promotion_h2h": {"lo": 6912, "hi": 7043, "sealed_unread": true, "planned_use": "132 clusters against Pipe7 and against isolated V46"},
+      "stage_d_design_time": {
+        "lo": 6904,
+        "hi": 6911,
+        "consumed": true,
+        "planned_use": "8 clusters, 32 episodes"
+      },
+      "design_time_extension": {
+        "lo": 7044,
+        "hi": 7075,
+        "sealed_unread": true
+      },
+      "stage_0_executable": {
+        "lo": 6816,
+        "hi": 6831,
+        "sealed_unread": true
+      },
+      "stage_p_train": {
+        "lo": 6832,
+        "hi": 6847,
+        "sealed_unread": true
+      },
+      "stage_p_validation": {
+        "lo": 6848,
+        "hi": 6863,
+        "sealed_unread": true
+      },
+      "stage_s_holdout": {
+        "lo": 6864,
+        "hi": 6879,
+        "sealed_unread": true
+      },
+      "promotion_h2h": {
+        "lo": 6912,
+        "hi": 7043,
+        "sealed_unread": true,
+        "planned_use": "132 clusters against Pipe7 and against isolated V46"
+      },
       "status": "DECIDED_STOP_AT_STAGE_D_NO_CASH_BLOCKED_PURCHASE_EXISTS_ON_THIS_PANEL",
       "outcome_note": "32 episodes, zero failures, cash identity closed on every one, 228 seconds. Cash-refused purchases are zero units and zero value on all four chassis, including the strongest public lineage, so the card stopped at its design-time gate and wrote no candidate. Gate seeds 6816-6879 and 6912-7043 are untouched.",
       "note": "Registered 2026-09-19 before the census tool existed. 6816-6879 and 6912-7043 were left unread by the panel calibration specifically for the next candidate gate, and this card is that candidate gate. Seeds 6880-6903 belong to the cash attribution card and are not reused here."
@@ -1081,13 +1552,43 @@
     "cash_conversion_attribution": {
       "card": "CARD-CASH-CONVERSION-ATTRIBUTION-20260919",
       "branch": "exp/win/cash-conversion-attribution",
-      "stage_d_design_time": {"lo": 6880, "hi": 6903, "consumed": true, "planned_use": "24 clusters"},
-      "unused_reservation": {"lo": 6904, "hi": 6911, "sealed_unread": true},
-      "stage_0_executable": {"lo": 6816, "hi": 6831, "sealed_unread": true},
-      "stage_p_train": {"lo": 6832, "hi": 6847, "sealed_unread": true},
-      "stage_p_validation": {"lo": 6848, "hi": 6863, "sealed_unread": true},
-      "stage_s_holdout": {"lo": 6864, "hi": 6879, "sealed_unread": true},
-      "promotion_h2h": {"lo": 6912, "hi": 7043, "sealed_unread": true, "planned_use": "132 clusters, both mandatory controls"},
+      "stage_d_design_time": {
+        "lo": 6880,
+        "hi": 6903,
+        "consumed": true,
+        "planned_use": "24 clusters"
+      },
+      "unused_reservation": {
+        "lo": 6904,
+        "hi": 6911,
+        "sealed_unread": true
+      },
+      "stage_0_executable": {
+        "lo": 6816,
+        "hi": 6831,
+        "sealed_unread": true
+      },
+      "stage_p_train": {
+        "lo": 6832,
+        "hi": 6847,
+        "sealed_unread": true
+      },
+      "stage_p_validation": {
+        "lo": 6848,
+        "hi": 6863,
+        "sealed_unread": true
+      },
+      "stage_s_holdout": {
+        "lo": 6864,
+        "hi": 6879,
+        "sealed_unread": true
+      },
+      "promotion_h2h": {
+        "lo": 6912,
+        "hi": 7043,
+        "sealed_unread": true,
+        "planned_use": "132 clusters, both mandatory controls"
+      },
       "status": "DECIDED_STOP_AT_STAGE_D_THE_GAP_IS_THROUGHPUT_SCALE_AND_NOT_INSIDE_ANY_FROZEN_CANDIDATE_FAMILY",
       "outcome_note": "72 episodes, zero failures, the cash identity closed on every one, 637 seconds. Production averages 102,504 cash against Pipe7 106,270 and V46 106,206 on the same seeds and examiner. The gap decomposes to market revenue +18,028 offset by purchases -12,098, hires -1,498 and land -667, so it is throughput scale rather than any schedule axis, and the card stopped at its design-time gate without building a candidate. Seeds 6816-6879 and 6912-7043 stay unread.",
       "note": "Registered 2026-09-19 before any tool existed. 6816-6879 was left unread by the panel calibration precisely so this card could spend it. 6912-7043 is new and sized from the measured cluster spread. Earlier seeds 6340-6359, 6372-6375, 6380-6419, 6500-6547, 6560-6575, 6640-6643, 6736-6811 stay consumed by their own cards."
@@ -1095,15 +1596,73 @@
     "tape_order_repair": {
       "card": "CARD-TAPE-ORDER-REPAIR-20260919",
       "branch": "exp/win/tape-order-repair",
-      "stage_D_census": {"lo": 6560, "hi": 6575, "consumed": true, "planned_use": "6560-6563"},
-      "stage_0_executable": {"lo": 6576, "hi": 6591, "sealed_unread": true, "closed": true, "planned_use": "6576-6579"},
-      "stage_p_train": {"closed": true, "lo": 6592, "hi": 6599, "sealed_unread": true},
-      "stage_p_validation": {"closed": true, "lo": 6600, "hi": 6607, "sealed_unread": true},
-      "stage_s_holdout": {"closed": true, "lo": 6608, "hi": 6615, "sealed_unread": true},
-      "promotion_h2h": {"closed": true, "lo": 6616, "hi": 6631, "sealed_unread": true},
+      "stage_D_census": {
+        "lo": 6560,
+        "hi": 6575,
+        "consumed": true,
+        "planned_use": "6560-6563"
+      },
+      "stage_0_executable": {
+        "lo": 6576,
+        "hi": 6591,
+        "sealed_unread": true,
+        "closed": true,
+        "planned_use": "6576-6579"
+      },
+      "stage_p_train": {
+        "closed": true,
+        "lo": 6592,
+        "hi": 6599,
+        "sealed_unread": true
+      },
+      "stage_p_validation": {
+        "closed": true,
+        "lo": 6600,
+        "hi": 6607,
+        "sealed_unread": true
+      },
+      "stage_s_holdout": {
+        "closed": true,
+        "lo": 6608,
+        "hi": 6615,
+        "sealed_unread": true
+      },
+      "promotion_h2h": {
+        "closed": true,
+        "lo": 6616,
+        "hi": 6631,
+        "sealed_unread": true
+      },
       "status": "DECIDED_STOP_AT_STAGE_D_PREMISE_FALSIFIED",
       "outcome_note": "Census used 6560-6563 across three chassis and stopped the card: our chassis has the LOWEST no-op rate of the three and destroys the least carried output at the day boundary, so no repairable class exists. Later blocks closed unread. This also retires the reading that the 0909 no-op flag showed us wasting labour versus the top tier.",
       "note": "Registered 2026-09-19 before the census instrument was written. Stage D observes existing chassis only and creates no candidate, so its seeds are design-time, but they stay sealed against later reuse. Reservations made on unmerged sibling branches are invisible from this file at main: 6340-6355 and 6356-6359 belong to the ceiling probe branch, 6372-6375 and 6380-6419 to the rejected withhold card, and 6500-6547 to the rejected front-load card. This block starts above all of them."
+    },
+    "wheat_book_profitability": {
+      "card": "CARD-WHEAT-BOOK-PROFITABILITY-20260919",
+      "branch": "exp/win/wheat-book-profitability",
+      "stage_A_measurement": {
+        "lo": 7044,
+        "hi": 7059,
+        "consumed": true,
+        "planned_use": "7044-7045 instrument smoke test, 7046-7059 the 14-cluster decision panel"
+      },
+      "stage_C_discovery": {
+        "lo": 7060,
+        "hi": 7075,
+        "sealed_unread": true,
+        "released_unused": true,
+        "planned_use": "none. The card stopped at Stage A, so these clusters stay unseen for the next card"
+      },
+      "stage_D_promotion": {
+        "lo": 6816,
+        "hi": 6879,
+        "sealed_unread": true,
+        "released_unused": true,
+        "planned_use": "none. Still the reserved candidate gate for the next PRODUCTION_CANDIDATE"
+      },
+      "status": "DECIDED_STOP_AT_STAGE_A_THE_CHURN_CHANNEL_IS_ALREADY_EQUAL_IN_CASH",
+      "outcome_note": "42 episodes, zero failures, identity closed on all 84 seat-episodes, 100.5 seconds. The references turn the wheat book 2.5 times as often as we do for about the same cash, so the deficit is physical output, not market participation, and no candidate was written.",
+      "note": "Registered 2026-09-19 before the instrument was written. stage_D_promotion is the block the fixed-panel calibration deliberately left for the next candidate gate. The decided cash-conversion card also listed unconsumed stage blocks inside 6816-6879; that card stopped at its Stage D and its artifacts show played seeds only in 6880-6903, so the block stayed unread and is still available to the next candidate."
     }
   },
   "e0_calibrate": [

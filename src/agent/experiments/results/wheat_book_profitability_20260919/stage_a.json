@@ -1,0 +1,3836 @@
+{
+ "schema_version": 1,
+ "kind": "wheat_book_profitability_stage_a",
+ "card": "CARD-WHEAT-BOOK-PROFITABILITY-20260919",
+ "captured_at": "2026-09-19T02:57:04.926334+00:00",
+ "source": "tools/wheat_book_profitability.py --reference pipe7=.research/frozen_parents/pipe7_repaired_main.py --reference v46=D:/project/kaggriculture/.research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s/capture-b1kpxtll/main.py --reference v49=D:/project/kaggriculture/.research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v49-funded-sale-timing-and-worker/capture-apkko_0_/main.py --seeds 7046-7059 --out src/agent/experiments/results/wheat_book_profitability_20260919 --sha production=8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138 --sha pipe7=5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0 --sha v46=735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6 --sha v49=c5a4f28ce014aac0eb064605f0385d31889c38dda5dea3588c6e32812f63b59a",
+ "seeds": [
+  7046,
+  7047,
+  7048,
+  7049,
+  7050,
+  7051,
+  7052,
+  7053,
+  7054,
+  7055,
+  7056,
+  7057,
+  7058,
+  7059
+ ],
+ "wall_seconds": 100.49,
+ "max_market_orders_per_turn": 10,
+ "production_path": "D:\\project\\Kaggriculture.order-slot-throughput\\main.py",
+ "production_source_sha256": "8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+ "reference_paths": {
+  "pipe7": "D:\\project\\Kaggriculture.order-slot-throughput\\.research\\frozen_parents\\pipe7_repaired_main.py",
+  "v46": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v46-first-turn-microstructure-and-s\\capture-b1kpxtll\\main.py",
+  "v49": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v49-funded-sale-timing-and-worker\\capture-apkko_0_\\main.py"
+ },
+ "reference_source_sha256": {
+  "pipe7": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+  "v46": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+  "v49": "c5a4f28ce014aac0eb064605f0385d31889c38dda5dea3588c6e32812f63b59a"
+ },
+ "engine_pin": "kaggle-environments 1.32.7",
+ "failed_episodes": [],
+ "identity_residuals_nonzero": 0,
+ "summary": {
+  "pipe7": {
+   "episodes": 14,
+   "reference_units_bought": {
+    "clusters": 14,
+    "mean": 381.5,
+    "standard_deviation": 866.1257,
+    "standard_error": 231.4818,
+    "minimum": 112,
+    "maximum": 3368,
+    "minimum_detectable_difference_80pct_power": 648.1491
+   },
+   "reference_units_sold": {
+    "clusters": 14,
+    "mean": 659.0,
+    "standard_deviation": 875.3373,
+    "standard_error": 233.9437,
+    "minimum": 342,
+    "maximum": 3676,
+    "minimum_detectable_difference_80pct_power": 655.0425
+   },
+   "reference_margin_per_unit_first_in_first_out": {
+    "clusters": 14,
+    "mean": 3.3057,
+    "standard_deviation": 1.3493,
+    "standard_error": 0.3606,
+    "minimum": 0.3159,
+    "maximum": 4.6803,
+    "minimum_detectable_difference_80pct_power": 1.0098
+   },
+   "reference_margin_bootstrap_95": [
+    2.5969,
+    3.9274
+   ],
+   "reference_margin_per_unit_last_in_first_out": {
+    "clusters": 14,
+    "mean": 3.3057,
+    "standard_deviation": 1.3493,
+    "standard_error": 0.3606,
+    "minimum": 0.3159,
+    "maximum": 4.6803,
+    "minimum_detectable_difference_80pct_power": 1.0098
+   },
+   "reference_room_share_of_turns": {
+    "clusters": 14,
+    "mean": 0.7102,
+    "standard_deviation": 0.0146,
+    "standard_error": 0.0039,
+    "minimum": 0.662,
+    "maximum": 0.7177,
+    "minimum_detectable_difference_80pct_power": 0.011
+   },
+   "reference_possible_extra_units": {
+    "clusters": 14,
+    "mean": 5835.0,
+    "standard_deviation": 33.6841,
+    "standard_error": 9.0024,
+    "minimum": 5757,
+    "maximum": 5860,
+    "minimum_detectable_difference_80pct_power": 25.2068
+   },
+   "reference_mean_free_slots": {
+    "clusters": 14,
+    "mean": 8.5961,
+    "standard_deviation": 0.0369,
+    "standard_error": 0.0099,
+    "minimum": 8.487,
+    "maximum": 8.626,
+    "minimum_detectable_difference_80pct_power": 0.0276
+   },
+   "reference_turns_at_the_cap": {
+    "clusters": 14,
+    "mean": 16.7857,
+    "standard_deviation": 1.4239,
+    "standard_error": 0.3806,
+    "minimum": 12,
+    "maximum": 18,
+    "minimum_detectable_difference_80pct_power": 1.0655
+   },
+   "our_margin_per_unit_first_in_first_out": {
+    "clusters": 14,
+    "mean": 3.1173,
+    "standard_deviation": 0.8058,
+    "standard_error": 0.2154,
+    "minimum": 1.0195,
+    "maximum": 4.1818,
+    "minimum_detectable_difference_80pct_power": 0.603
+   },
+   "our_room_share_of_turns": {
+    "clusters": 14,
+    "mean": 0.7031,
+    "standard_deviation": 0.0192,
+    "standard_error": 0.0051,
+    "minimum": 0.6634,
+    "maximum": 0.7163,
+    "minimum_detectable_difference_80pct_power": 0.0143
+   },
+   "our_possible_extra_units": {
+    "clusters": 14,
+    "mean": 5865.6429,
+    "standard_deviation": 23.3192,
+    "standard_error": 6.2323,
+    "minimum": 5785,
+    "maximum": 5875,
+    "minimum_detectable_difference_80pct_power": 17.4505
+   },
+   "our_units_bought": {
+    "clusters": 14,
+    "mean": 153.9286,
+    "standard_deviation": 0.2673,
+    "standard_error": 0.0714,
+    "minimum": 153,
+    "maximum": 154,
+    "minimum_detectable_difference_80pct_power": 0.2
+   },
+   "our_units_sold": {
+    "clusters": 14,
+    "mean": 303.9286,
+    "standard_deviation": 0.2673,
+    "standard_error": 0.0714,
+    "minimum": 303,
+    "maximum": 304,
+    "minimum_detectable_difference_80pct_power": 0.2
+   },
+   "identity_residuals_nonzero": 0,
+   "margin_rule_met": true,
+   "room_rule_met": true,
+   "stage_A_prediction_met": true
+  },
+  "v46": {
+   "episodes": 14,
+   "reference_units_bought": {
+    "clusters": 14,
+    "mean": 408.5,
+    "standard_deviation": 866.1257,
+    "standard_error": 231.4818,
+    "minimum": 139,
+    "maximum": 3395,
+    "minimum_detectable_difference_80pct_power": 648.1491
+   },
+   "reference_units_sold": {
+    "clusters": 14,
+    "mean": 686.0714,
+    "standard_deviation": 875.3156,
+    "standard_error": 233.9379,
+    "minimum": 369,
+    "maximum": 3703,
+    "minimum_detectable_difference_80pct_power": 655.0262
+   },
+   "reference_margin_per_unit_first_in_first_out": {
+    "clusters": 14,
+    "mean": 2.7252,
+    "standard_deviation": 1.0804,
+    "standard_error": 0.2888,
+    "minimum": 0.3143,
+    "maximum": 3.8523,
+    "minimum_detectable_difference_80pct_power": 0.8085
+   },
+   "reference_margin_bootstrap_95": [
+    2.1637,
+    3.2251
+   ],
+   "reference_margin_per_unit_last_in_first_out": {
+    "clusters": 14,
+    "mean": 2.7252,
+    "standard_deviation": 1.0804,
+    "standard_error": 0.2888,
+    "minimum": 0.3143,
+    "maximum": 3.8523,
+    "minimum_detectable_difference_80pct_power": 0.8085
+   },
+   "reference_room_share_of_turns": {
+    "clusters": 14,
+    "mean": 0.7128,
+    "standard_deviation": 0.0152,
+    "standard_error": 0.0041,
+    "minimum": 0.662,
+    "maximum": 0.7204,
+    "minimum_detectable_difference_80pct_power": 0.0114
+   },
+   "reference_possible_extra_units": {
+    "clusters": 14,
+    "mean": 5836.7143,
+    "standard_deviation": 30.2742,
+    "standard_error": 8.0911,
+    "minimum": 5768,
+    "maximum": 5860,
+    "minimum_detectable_difference_80pct_power": 22.6551
+   },
+   "reference_mean_free_slots": {
+    "clusters": 14,
+    "mean": 8.5746,
+    "standard_deviation": 0.0333,
+    "standard_error": 0.0089,
+    "minimum": 8.477,
+    "maximum": 8.602,
+    "minimum_detectable_difference_80pct_power": 0.0249
+   },
+   "reference_turns_at_the_cap": {
+    "clusters": 14,
+    "mean": 16.9286,
+    "standard_deviation": 1.2067,
+    "standard_error": 0.3225,
+    "minimum": 13,
+    "maximum": 18,
+    "minimum_detectable_difference_80pct_power": 0.903
+   },
+   "our_margin_per_unit_first_in_first_out": {
+    "clusters": 14,
+    "mean": 3.0922,
+    "standard_deviation": 0.8035,
+    "standard_error": 0.2148,
+    "minimum": 0.9935,
+    "maximum": 4.1494,
+    "minimum_detectable_difference_80pct_power": 0.6013
+   },
+   "our_room_share_of_turns": {
+    "clusters": 14,
+    "mean": 0.703,
+    "standard_deviation": 0.0194,
+    "standard_error": 0.0052,
+    "minimum": 0.662,
+    "maximum": 0.7163,
+    "minimum_detectable_difference_80pct_power": 0.0145
+   },
+   "our_possible_extra_units": {
+    "clusters": 14,
+    "mean": 5860.5,
+    "standard_deviation": 24.5506,
+    "standard_error": 6.5614,
+    "minimum": 5776,
+    "maximum": 5872,
+    "minimum_detectable_difference_80pct_power": 18.372
+   },
+   "our_units_bought": {
+    "clusters": 14,
+    "mean": 153.9286,
+    "standard_deviation": 0.2673,
+    "standard_error": 0.0714,
+    "minimum": 153,
+    "maximum": 154,
+    "minimum_detectable_difference_80pct_power": 0.2
+   },
+   "our_units_sold": {
+    "clusters": 14,
+    "mean": 303.9286,
+    "standard_deviation": 0.2673,
+    "standard_error": 0.0714,
+    "minimum": 303,
+    "maximum": 304,
+    "minimum_detectable_difference_80pct_power": 0.2
+   },
+   "identity_residuals_nonzero": 0,
+   "margin_rule_met": true,
+   "room_rule_met": true,
+   "stage_A_prediction_met": true
+  },
+  "v49": {
+   "episodes": 14,
+   "reference_units_bought": {
+    "clusters": 14,
+    "mean": 408.5,
+    "standard_deviation": 866.1257,
+    "standard_error": 231.4818,
+    "minimum": 139,
+    "maximum": 3395,
+    "minimum_detectable_difference_80pct_power": 648.1491
+   },
+   "reference_units_sold": {
+    "clusters": 14,
+    "mean": 686.5,
+    "standard_deviation": 875.1554,
+    "standard_error": 233.8951,
+    "minimum": 375,
+    "maximum": 3703,
+    "minimum_detectable_difference_80pct_power": 654.9064
+   },
+   "reference_margin_per_unit_first_in_first_out": {
+    "clusters": 14,
+    "mean": 2.7343,
+    "standard_deviation": 1.0834,
+    "standard_error": 0.2896,
+    "minimum": 0.3143,
+    "maximum": 3.8523,
+    "minimum_detectable_difference_80pct_power": 0.8108
+   },
+   "reference_margin_bootstrap_95": [
+    2.1704,
+    3.2339
+   ],
+   "reference_margin_per_unit_last_in_first_out": {
+    "clusters": 14,
+    "mean": 2.7343,
+    "standard_deviation": 1.0834,
+    "standard_error": 0.2896,
+    "minimum": 0.3143,
+    "maximum": 3.8523,
+    "minimum_detectable_difference_80pct_power": 0.8108
+   },
+   "reference_room_share_of_turns": {
+    "clusters": 14,
+    "mean": 0.7179,
+    "standard_deviation": 0.0167,
+    "standard_error": 0.0045,
+    "minimum": 0.662,
+    "maximum": 0.7274,
+    "minimum_detectable_difference_80pct_power": 0.0125
+   },
+   "reference_possible_extra_units": {
+    "clusters": 14,
+    "mean": 5826.7857,
+    "standard_deviation": 27.8131,
+    "standard_error": 7.4334,
+    "minimum": 5762,
+    "maximum": 5849,
+    "minimum_detectable_difference_80pct_power": 20.8134
+   },
+   "reference_mean_free_slots": {
+    "clusters": 14,
+    "mean": 8.5609,
+    "standard_deviation": 0.0298,
+    "standard_error": 0.008,
+    "minimum": 8.477,
+    "maximum": 8.587,
+    "minimum_detectable_difference_80pct_power": 0.0223
+   },
+   "reference_turns_at_the_cap": {
+    "clusters": 14,
+    "mean": 17.4286,
+    "standard_deviation": 1.0894,
+    "standard_error": 0.2912,
+    "minimum": 14,
+    "maximum": 18,
+    "minimum_detectable_difference_80pct_power": 0.8152
+   },
+   "our_margin_per_unit_first_in_first_out": {
+    "clusters": 14,
+    "mean": 3.0843,
+    "standard_deviation": 0.8044,
+    "standard_error": 0.215,
+    "minimum": 0.9935,
+    "maximum": 4.1494,
+    "minimum_detectable_difference_80pct_power": 0.602
+   },
+   "our_room_share_of_turns": {
+    "clusters": 14,
+    "mean": 0.703,
+    "standard_deviation": 0.0194,
+    "standard_error": 0.0052,
+    "minimum": 0.662,
+    "maximum": 0.7163,
+    "minimum_detectable_difference_80pct_power": 0.0145
+   },
+   "our_possible_extra_units": {
+    "clusters": 14,
+    "mean": 5860.5714,
+    "standard_deviation": 24.5755,
+    "standard_error": 6.5681,
+    "minimum": 5776,
+    "maximum": 5872,
+    "minimum_detectable_difference_80pct_power": 18.3906
+   },
+   "our_units_bought": {
+    "clusters": 14,
+    "mean": 153.9286,
+    "standard_deviation": 0.2673,
+    "standard_error": 0.0714,
+    "minimum": 153,
+    "maximum": 154,
+    "minimum_detectable_difference_80pct_power": 0.2
+   },
+   "our_units_sold": {
+    "clusters": 14,
+    "mean": 303.9286,
+    "standard_deviation": 0.2673,
+    "standard_error": 0.0714,
+    "minimum": 303,
+    "maximum": 304,
+    "minimum_detectable_difference_80pct_power": 0.2
+   },
+   "identity_residuals_nonzero": 0,
+   "margin_rule_met": true,
+   "room_rule_met": true,
+   "stage_A_prediction_met": true
+  }
+ },
+ "runs": {
+  "pipe7": [
+   {
+    "seed": 7046,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     132085.0,
+     125323.0
+    ],
+    "reference": {
+     "cash": 132085.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 122,
+      "units_sold": 387,
+      "first_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 408,
+       "margin_per_churned_unit": 3.3443,
+       "own_production_sells": 265,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 408,
+       "margin_per_churned_unit": 3.3443,
+       "own_production_sells": 265,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5857,
+      "possible_extra_cost": 215233,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.622,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 125323.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 407,
+       "margin_per_churned_unit": 2.6429,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 407,
+       "margin_per_churned_unit": 2.6429,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5875,
+      "possible_extra_cost": 215902,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7047,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     68225.0,
+     60588.0
+    ],
+    "reference": {
+     "cash": 68225.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 122,
+      "units_sold": 433,
+      "first_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 416,
+       "margin_per_churned_unit": 3.4098,
+       "own_production_sells": 311,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 416,
+       "margin_per_churned_unit": 3.4098,
+       "own_production_sells": 311,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5836,
+      "possible_extra_cost": 218120,
+      "turns_with_room": 510,
+      "room_share_of_turns": 0.7093,
+      "mean_free_slots": 8.592,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 60588.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 412,
+       "margin_per_churned_unit": 2.6753,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 412,
+       "margin_per_churned_unit": 2.6753,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5870,
+      "possible_extra_cost": 219444,
+      "turns_with_room": 508,
+      "room_share_of_turns": 0.7065,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7048,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     127083.0,
+     122937.0
+    ],
+    "reference": {
+     "cash": 127083.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 122,
+      "units_sold": 342,
+      "first_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 223,
+       "margin_per_churned_unit": 1.8279,
+       "own_production_sells": 220,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 223,
+       "margin_per_churned_unit": 1.8279,
+       "own_production_sells": 220,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5860,
+      "possible_extra_cost": 195659,
+      "turns_with_room": 512,
+      "room_share_of_turns": 0.7121,
+      "mean_free_slots": 8.626,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 122937.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 157,
+       "margin_per_churned_unit": 1.0195,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 157,
+       "margin_per_churned_unit": 1.0195,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5872,
+      "possible_extra_cost": 196003,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.626,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7049,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     89568.0,
+     81832.0
+    ],
+    "reference": {
+     "cash": 89568.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 122,
+      "units_sold": 412,
+      "first_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 545,
+       "margin_per_churned_unit": 4.4672,
+       "own_production_sells": 290,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 545,
+       "margin_per_churned_unit": 4.4672,
+       "own_production_sells": 290,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5852,
+      "possible_extra_cost": 232483,
+      "turns_with_room": 516,
+      "room_share_of_turns": 0.7177,
+      "mean_free_slots": 8.615,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 81832.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 577,
+       "margin_per_churned_unit": 3.7468,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 577,
+       "margin_per_churned_unit": 3.7468,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5871,
+      "possible_extra_cost": 233289,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.631,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7050,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     70653.0,
+     62194.0
+    ],
+    "reference": {
+     "cash": 70653.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 3368,
+      "units_sold": 3676,
+      "first_in_first_out": {
+       "churned_units": 3368,
+       "round_trip_margin": 1064,
+       "margin_per_churned_unit": 0.3159,
+       "own_production_sells": 308,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 3368,
+       "round_trip_margin": 1064,
+       "margin_per_churned_unit": 0.3159,
+       "own_production_sells": 308,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5760,
+      "possible_extra_cost": 233945,
+      "turns_with_room": 513,
+      "room_share_of_turns": 0.7135,
+      "mean_free_slots": 8.487,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 62194.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 644,
+       "margin_per_churned_unit": 4.1818,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 644,
+       "margin_per_churned_unit": 4.1818,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5874,
+      "possible_extra_cost": 239147,
+      "turns_with_room": 488,
+      "room_share_of_turns": 0.6787,
+      "mean_free_slots": 8.636,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7051,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     82434.0,
+     72415.0
+    ],
+    "reference": {
+     "cash": 82434.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 121,
+      "units_sold": 411,
+      "first_in_first_out": {
+       "churned_units": 121,
+       "round_trip_margin": 507,
+       "margin_per_churned_unit": 4.1901,
+       "own_production_sells": 290,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 121,
+       "round_trip_margin": 507,
+       "margin_per_churned_unit": 4.1901,
+       "own_production_sells": 290,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5849,
+      "possible_extra_cost": 231276,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.611,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 72415.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 546,
+       "margin_per_churned_unit": 3.5455,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 546,
+       "margin_per_churned_unit": 3.5455,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5869,
+      "possible_extra_cost": 232192,
+      "turns_with_room": 488,
+      "room_share_of_turns": 0.6787,
+      "mean_free_slots": 8.629,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7052,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     59832.0,
+     51499.0
+    ],
+    "reference": {
+     "cash": 59832.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 122,
+      "units_sold": 453,
+      "first_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 528,
+       "margin_per_churned_unit": 4.3279,
+       "own_production_sells": 331,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 528,
+       "margin_per_churned_unit": 4.3279,
+       "own_production_sells": 331,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5839,
+      "possible_extra_cost": 230710,
+      "turns_with_room": 504,
+      "room_share_of_turns": 0.701,
+      "mean_free_slots": 8.597,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 51499.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 531,
+       "margin_per_churned_unit": 3.4481,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 531,
+       "margin_per_churned_unit": 3.4481,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5872,
+      "possible_extra_cost": 232129,
+      "turns_with_room": 508,
+      "room_share_of_turns": 0.7065,
+      "mean_free_slots": 8.633,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7053,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     78023.0,
+     69828.0
+    ],
+    "reference": {
+     "cash": 78023.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 112,
+      "units_sold": 371,
+      "first_in_first_out": {
+       "churned_units": 112,
+       "round_trip_margin": 395,
+       "margin_per_churned_unit": 3.5268,
+       "own_production_sells": 259,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 112,
+       "round_trip_margin": 395,
+       "margin_per_churned_unit": 3.5268,
+       "own_production_sells": 259,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5757,
+      "possible_extra_cost": 218254,
+      "turns_with_room": 476,
+      "room_share_of_turns": 0.662,
+      "mean_free_slots": 8.554,
+      "turns_at_the_cap": 12
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 12,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 69828.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 153,
+      "units_sold": 303,
+      "first_in_first_out": {
+       "churned_units": 153,
+       "round_trip_margin": 430,
+       "margin_per_churned_unit": 2.8105,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 153,
+       "round_trip_margin": 430,
+       "margin_per_churned_unit": 2.8105,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5785,
+      "possible_extra_cost": 219392,
+      "turns_with_room": 477,
+      "room_share_of_turns": 0.6634,
+      "mean_free_slots": 8.583,
+      "turns_at_the_cap": 12
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 12,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7054,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     108653.0,
+     100368.0
+    ],
+    "reference": {
+     "cash": 108653.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 520,
+      "units_sold": 796,
+      "first_in_first_out": {
+       "churned_units": 520,
+       "round_trip_margin": 525,
+       "margin_per_churned_unit": 1.0096,
+       "own_production_sells": 276,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 520,
+       "round_trip_margin": 525,
+       "margin_per_churned_unit": 1.0096,
+       "own_production_sells": 276,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5846,
+      "possible_extra_cost": 227849,
+      "turns_with_room": 513,
+      "room_share_of_turns": 0.7135,
+      "mean_free_slots": 8.606,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 100368.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 507,
+       "margin_per_churned_unit": 3.2922,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 507,
+       "margin_per_churned_unit": 3.2922,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5868,
+      "possible_extra_cost": 228778,
+      "turns_with_room": 488,
+      "room_share_of_turns": 0.6787,
+      "mean_free_slots": 8.627,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7055,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     142634.0,
+     133208.0
+    ],
+    "reference": {
+     "cash": 142634.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 122,
+      "units_sold": 404,
+      "first_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 522,
+       "margin_per_churned_unit": 4.2787,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 522,
+       "margin_per_churned_unit": 4.2787,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5851,
+      "possible_extra_cost": 224935,
+      "turns_with_room": 516,
+      "room_share_of_turns": 0.7177,
+      "mean_free_slots": 8.613,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 133208.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 558,
+       "margin_per_churned_unit": 3.6234,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 558,
+       "margin_per_churned_unit": 3.6234,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5875,
+      "possible_extra_cost": 225891,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7056,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     132701.0,
+     104357.0
+    ],
+    "reference": {
+     "cash": 132701.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 122,
+      "units_sold": 374,
+      "first_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 571,
+       "margin_per_churned_unit": 4.6803,
+       "own_production_sells": 252,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 571,
+       "margin_per_churned_unit": 4.6803,
+       "own_production_sells": 252,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5825,
+      "possible_extra_cost": 233677,
+      "turns_with_room": 511,
+      "room_share_of_turns": 0.7107,
+      "mean_free_slots": 8.577,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 104357.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 589,
+       "margin_per_churned_unit": 3.8247,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 589,
+       "margin_per_churned_unit": 3.8247,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5872,
+      "possible_extra_cost": 235755,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.633,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7057,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     157627.0,
+     152356.0
+    ],
+    "reference": {
+     "cash": 157627.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 122,
+      "units_sold": 359,
+      "first_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 350,
+       "margin_per_churned_unit": 2.8689,
+       "own_production_sells": 237,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 350,
+       "margin_per_churned_unit": 2.8689,
+       "own_production_sells": 237,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5856,
+      "possible_extra_cost": 212409,
+      "turns_with_room": 516,
+      "room_share_of_turns": 0.7177,
+      "mean_free_slots": 8.62,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 152356.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 339,
+       "margin_per_churned_unit": 2.2013,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 339,
+       "margin_per_churned_unit": 2.2013,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5871,
+      "possible_extra_cost": 212938,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.624,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7058,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     137005.0,
+     128790.0
+    ],
+    "reference": {
+     "cash": 137005.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 122,
+      "units_sold": 404,
+      "first_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 490,
+       "margin_per_churned_unit": 4.0164,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 490,
+       "margin_per_churned_unit": 4.0164,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5851,
+      "possible_extra_cost": 219825,
+      "turns_with_room": 516,
+      "room_share_of_turns": 0.7177,
+      "mean_free_slots": 8.613,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 128790.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 509,
+       "margin_per_churned_unit": 3.3052,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 509,
+       "margin_per_churned_unit": 3.3052,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5875,
+      "possible_extra_cost": 220755,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7059,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     139642.0,
+     131213.0
+    ],
+    "reference": {
+     "cash": 139642.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 122,
+      "units_sold": 404,
+      "first_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 490,
+       "margin_per_churned_unit": 4.0164,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 122,
+       "round_trip_margin": 490,
+       "margin_per_churned_unit": 4.0164,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5851,
+      "possible_extra_cost": 228506,
+      "turns_with_room": 516,
+      "room_share_of_turns": 0.7177,
+      "mean_free_slots": 8.613,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 131213.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 512,
+       "margin_per_churned_unit": 3.3247,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 512,
+       "margin_per_churned_unit": 3.3247,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5870,
+      "possible_extra_cost": 229304,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   }
+  ],
+  "v46": [
+   {
+    "seed": 7046,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     131398.0,
+     125105.0
+    ],
+    "reference": {
+     "cash": 131398.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 414,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 408,
+       "margin_per_churned_unit": 2.7383,
+       "own_production_sells": 265,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 408,
+       "margin_per_churned_unit": 2.7383,
+       "own_production_sells": 265,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5856,
+      "possible_extra_cost": 215048,
+      "turns_with_room": 517,
+      "room_share_of_turns": 0.7191,
+      "mean_free_slots": 8.597,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 125105.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 405,
+       "margin_per_churned_unit": 2.6299,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 405,
+       "margin_per_churned_unit": 2.6299,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5872,
+      "possible_extra_cost": 215846,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7047,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     68039.0,
+     60406.0
+    ],
+    "reference": {
+     "cash": 68039.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 460,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 417,
+       "margin_per_churned_unit": 2.7987,
+       "own_production_sells": 311,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 417,
+       "margin_per_churned_unit": 2.7987,
+       "own_production_sells": 311,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5835,
+      "possible_extra_cost": 217906,
+      "turns_with_room": 511,
+      "room_share_of_turns": 0.7107,
+      "mean_free_slots": 8.567,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 60406.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 408,
+       "margin_per_churned_unit": 2.6494,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 408,
+       "margin_per_churned_unit": 2.6494,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5864,
+      "possible_extra_cost": 219237,
+      "turns_with_room": 508,
+      "room_share_of_turns": 0.7065,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7048,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     126265.0,
+     122645.0
+    ],
+    "reference": {
+     "cash": 126265.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 369,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 225,
+       "margin_per_churned_unit": 1.5101,
+       "own_production_sells": 220,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 225,
+       "margin_per_churned_unit": 1.5101,
+       "own_production_sells": 220,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5858,
+      "possible_extra_cost": 195580,
+      "turns_with_room": 518,
+      "room_share_of_turns": 0.7204,
+      "mean_free_slots": 8.599,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 122645.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 153,
+       "margin_per_churned_unit": 0.9935,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 153,
+       "margin_per_churned_unit": 0.9935,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5869,
+      "possible_extra_cost": 195980,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.626,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7049,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     89331.0,
+     81730.0
+    ],
+    "reference": {
+     "cash": 89331.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 440,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 546,
+       "margin_per_churned_unit": 3.6644,
+       "own_production_sells": 291,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 546,
+       "margin_per_churned_unit": 3.6644,
+       "own_production_sells": 291,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5849,
+      "possible_extra_cost": 232138,
+      "turns_with_room": 518,
+      "room_share_of_turns": 0.7204,
+      "mean_free_slots": 8.587,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 81730.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 573,
+       "margin_per_churned_unit": 3.7208,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 573,
+       "margin_per_churned_unit": 3.7208,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5865,
+      "possible_extra_cost": 233141,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.631,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7050,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     70554.0,
+     62199.0
+    ],
+    "reference": {
+     "cash": 70554.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 3395,
+      "units_sold": 3703,
+      "first_in_first_out": {
+       "churned_units": 3395,
+       "round_trip_margin": 1067,
+       "margin_per_churned_unit": 0.3143,
+       "own_production_sells": 308,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 3395,
+       "round_trip_margin": 1067,
+       "margin_per_churned_unit": 0.3143,
+       "own_production_sells": 308,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5770,
+      "possible_extra_cost": 234151,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.477,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 62199.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 639,
+       "margin_per_churned_unit": 4.1494,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 639,
+       "margin_per_churned_unit": 4.1494,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5868,
+      "possible_extra_cost": 238999,
+      "turns_with_room": 488,
+      "room_share_of_turns": 0.6787,
+      "mean_free_slots": 8.636,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7051,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     81850.0,
+     72262.0
+    ],
+    "reference": {
+     "cash": 81850.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 148,
+      "units_sold": 438,
+      "first_in_first_out": {
+       "churned_units": 148,
+       "round_trip_margin": 510,
+       "margin_per_churned_unit": 3.4459,
+       "own_production_sells": 290,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 148,
+       "round_trip_margin": 510,
+       "margin_per_churned_unit": 3.4459,
+       "own_production_sells": 290,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5850,
+      "possible_extra_cost": 231117,
+      "turns_with_room": 517,
+      "room_share_of_turns": 0.7191,
+      "mean_free_slots": 8.588,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 72262.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 541,
+       "margin_per_churned_unit": 3.513,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 541,
+       "margin_per_churned_unit": 3.513,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5863,
+      "possible_extra_cost": 232044,
+      "turns_with_room": 488,
+      "room_share_of_turns": 0.6787,
+      "mean_free_slots": 8.629,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7052,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     59692.0,
+     51461.0
+    ],
+    "reference": {
+     "cash": 59692.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 480,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 531,
+       "margin_per_churned_unit": 3.5638,
+       "own_production_sells": 331,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 531,
+       "margin_per_churned_unit": 3.5638,
+       "own_production_sells": 331,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5840,
+      "possible_extra_cost": 230554,
+      "turns_with_room": 507,
+      "room_share_of_turns": 0.7051,
+      "mean_free_slots": 8.574,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 51461.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 526,
+       "margin_per_churned_unit": 3.4156,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 526,
+       "margin_per_churned_unit": 3.4156,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5866,
+      "possible_extra_cost": 231981,
+      "turns_with_room": 508,
+      "room_share_of_turns": 0.7065,
+      "mean_free_slots": 8.633,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7053,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     77904.0,
+     69667.0
+    ],
+    "reference": {
+     "cash": 77904.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 139,
+      "units_sold": 398,
+      "first_in_first_out": {
+       "churned_units": 139,
+       "round_trip_margin": 398,
+       "margin_per_churned_unit": 2.8633,
+       "own_production_sells": 259,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 139,
+       "round_trip_margin": 398,
+       "margin_per_churned_unit": 2.8633,
+       "own_production_sells": 259,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5768,
+      "possible_extra_cost": 218510,
+      "turns_with_room": 476,
+      "room_share_of_turns": 0.662,
+      "mean_free_slots": 8.541,
+      "turns_at_the_cap": 13
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 13,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 69667.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 153,
+      "units_sold": 303,
+      "first_in_first_out": {
+       "churned_units": 153,
+       "round_trip_margin": 425,
+       "margin_per_churned_unit": 2.7778,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 153,
+       "round_trip_margin": 425,
+       "margin_per_churned_unit": 2.7778,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5776,
+      "possible_extra_cost": 219144,
+      "turns_with_room": 476,
+      "room_share_of_turns": 0.662,
+      "mean_free_slots": 8.583,
+      "turns_at_the_cap": 12
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 12,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7054,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     108565.0,
+     100340.0
+    ],
+    "reference": {
+     "cash": 108565.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 547,
+      "units_sold": 823,
+      "first_in_first_out": {
+       "churned_units": 547,
+       "round_trip_margin": 528,
+       "margin_per_churned_unit": 0.9653,
+       "own_production_sells": 276,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 547,
+       "round_trip_margin": 528,
+       "margin_per_churned_unit": 0.9653,
+       "own_production_sells": 276,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5852,
+      "possible_extra_cost": 227935,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.591,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 100340.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 502,
+       "margin_per_churned_unit": 3.2597,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 502,
+       "margin_per_churned_unit": 3.2597,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5862,
+      "possible_extra_cost": 228630,
+      "turns_with_room": 488,
+      "room_share_of_turns": 0.6787,
+      "mean_free_slots": 8.627,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7055,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     142370.0,
+     133167.0
+    ],
+    "reference": {
+     "cash": 142370.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 431,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 522,
+       "margin_per_churned_unit": 3.5034,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 522,
+       "margin_per_churned_unit": 3.5034,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5851,
+      "possible_extra_cost": 224739,
+      "turns_with_room": 517,
+      "room_share_of_turns": 0.7191,
+      "mean_free_slots": 8.59,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 133167.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 556,
+       "margin_per_churned_unit": 3.6104,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 556,
+       "margin_per_churned_unit": 3.6104,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5872,
+      "possible_extra_cost": 225835,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7056,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     131985.0,
+     104139.0
+    ],
+    "reference": {
+     "cash": 131985.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 401,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 574,
+       "margin_per_churned_unit": 3.8523,
+       "own_production_sells": 252,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 574,
+       "margin_per_churned_unit": 3.8523,
+       "own_production_sells": 252,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5823,
+      "possible_extra_cost": 233362,
+      "turns_with_room": 513,
+      "room_share_of_turns": 0.7135,
+      "mean_free_slots": 8.551,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 104139.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 584,
+       "margin_per_churned_unit": 3.7922,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 584,
+       "margin_per_churned_unit": 3.7922,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5866,
+      "possible_extra_cost": 235607,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.633,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7057,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     157193.0,
+     151963.0
+    ],
+    "reference": {
+     "cash": 157193.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 386,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 350,
+       "margin_per_churned_unit": 2.349,
+       "own_production_sells": 237,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 350,
+       "margin_per_churned_unit": 2.349,
+       "own_production_sells": 237,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5860,
+      "possible_extra_cost": 212434,
+      "turns_with_room": 517,
+      "room_share_of_turns": 0.7191,
+      "mean_free_slots": 8.602,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 151963.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 337,
+       "margin_per_churned_unit": 2.1883,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 337,
+       "margin_per_churned_unit": 2.1883,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5868,
+      "possible_extra_cost": 212882,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.624,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7058,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     136616.0,
+     128668.0
+    ],
+    "reference": {
+     "cash": 136616.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 431,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 490,
+       "margin_per_churned_unit": 3.2886,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 490,
+       "margin_per_churned_unit": 3.2886,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5851,
+      "possible_extra_cost": 219661,
+      "turns_with_room": 517,
+      "room_share_of_turns": 0.7191,
+      "mean_free_slots": 8.59,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 128668.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 507,
+       "margin_per_churned_unit": 3.2922,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 507,
+       "margin_per_churned_unit": 3.2922,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5872,
+      "possible_extra_cost": 220699,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7059,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     139245.0,
+     131110.0
+    ],
+    "reference": {
+     "cash": 139245.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 431,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 491,
+       "margin_per_churned_unit": 3.2953,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 491,
+       "margin_per_churned_unit": 3.2953,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5851,
+      "possible_extra_cost": 228308,
+      "turns_with_room": 517,
+      "room_share_of_turns": 0.7191,
+      "mean_free_slots": 8.59,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 131110.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 508,
+       "margin_per_churned_unit": 3.2987,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 508,
+       "margin_per_churned_unit": 3.2987,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5864,
+      "possible_extra_cost": 229156,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   }
+  ],
+  "v49": [
+   {
+    "seed": 7046,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     129971.0,
+     125021.0
+    ],
+    "reference": {
+     "cash": 129971.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 414,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 411,
+       "margin_per_churned_unit": 2.7584,
+       "own_production_sells": 265,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 411,
+       "margin_per_churned_unit": 2.7584,
+       "own_production_sells": 265,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5840,
+      "possible_extra_cost": 214456,
+      "turns_with_room": 522,
+      "room_share_of_turns": 0.726,
+      "mean_free_slots": 8.574,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 125021.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 402,
+       "margin_per_churned_unit": 2.6104,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 402,
+       "margin_per_churned_unit": 2.6104,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5872,
+      "possible_extra_cost": 215846,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7047,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     67458.0,
+     60458.0
+    ],
+    "reference": {
+     "cash": 67458.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 461,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 420,
+       "margin_per_churned_unit": 2.8188,
+       "own_production_sells": 312,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 420,
+       "margin_per_churned_unit": 2.8188,
+       "own_production_sells": 312,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5830,
+      "possible_extra_cost": 217772,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.561,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 60458.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 406,
+       "margin_per_churned_unit": 2.6364,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 406,
+       "margin_per_churned_unit": 2.6364,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5864,
+      "possible_extra_cost": 219289,
+      "turns_with_room": 508,
+      "room_share_of_turns": 0.7065,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7048,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     118248.0,
+     113085.0
+    ],
+    "reference": {
+     "cash": 118248.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 375,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 225,
+       "margin_per_churned_unit": 1.5101,
+       "own_production_sells": 226,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 225,
+       "margin_per_churned_unit": 1.5101,
+       "own_production_sells": 226,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5842,
+      "possible_extra_cost": 194871,
+      "turns_with_room": 522,
+      "room_share_of_turns": 0.726,
+      "mean_free_slots": 8.577,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 113085.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 153,
+       "margin_per_churned_unit": 0.9935,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 153,
+       "margin_per_churned_unit": 0.9935,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5869,
+      "possible_extra_cost": 195688,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.626,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7049,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     89264.0,
+     81708.0
+    ],
+    "reference": {
+     "cash": 89264.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 440,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 548,
+       "margin_per_churned_unit": 3.6779,
+       "own_production_sells": 291,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 548,
+       "margin_per_churned_unit": 3.6779,
+       "own_production_sells": 291,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5846,
+      "possible_extra_cost": 232008,
+      "turns_with_room": 523,
+      "room_share_of_turns": 0.7274,
+      "mean_free_slots": 8.583,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 81708.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 572,
+       "margin_per_churned_unit": 3.7143,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 572,
+       "margin_per_churned_unit": 3.7143,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5865,
+      "possible_extra_cost": 233141,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.631,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7050,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     70629.0,
+     62336.0
+    ],
+    "reference": {
+     "cash": 70629.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 3395,
+      "units_sold": 3703,
+      "first_in_first_out": {
+       "churned_units": 3395,
+       "round_trip_margin": 1067,
+       "margin_per_churned_unit": 0.3143,
+       "own_production_sells": 308,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 3395,
+       "round_trip_margin": 1067,
+       "margin_per_churned_unit": 0.3143,
+       "own_production_sells": 308,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5770,
+      "possible_extra_cost": 234153,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.477,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 62336.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 639,
+       "margin_per_churned_unit": 4.1494,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 639,
+       "margin_per_churned_unit": 4.1494,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5869,
+      "possible_extra_cost": 239046,
+      "turns_with_room": 488,
+      "room_share_of_turns": 0.6787,
+      "mean_free_slots": 8.637,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7051,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     81732.0,
+     72297.0
+    ],
+    "reference": {
+     "cash": 81732.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 148,
+      "units_sold": 438,
+      "first_in_first_out": {
+       "churned_units": 148,
+       "round_trip_margin": 510,
+       "margin_per_churned_unit": 3.4459,
+       "own_production_sells": 290,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 148,
+       "round_trip_margin": 510,
+       "margin_per_churned_unit": 3.4459,
+       "own_production_sells": 290,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5848,
+      "possible_extra_cost": 231024,
+      "turns_with_room": 517,
+      "room_share_of_turns": 0.7191,
+      "mean_free_slots": 8.586,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 72297.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 541,
+       "margin_per_churned_unit": 3.513,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 541,
+       "margin_per_churned_unit": 3.513,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5863,
+      "possible_extra_cost": 232044,
+      "turns_with_room": 488,
+      "room_share_of_turns": 0.6787,
+      "mean_free_slots": 8.629,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7052,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     59677.0,
+     51481.0
+    ],
+    "reference": {
+     "cash": 59677.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 480,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 531,
+       "margin_per_churned_unit": 3.5638,
+       "own_production_sells": 331,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 531,
+       "margin_per_churned_unit": 3.5638,
+       "own_production_sells": 331,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5835,
+      "possible_extra_cost": 230353,
+      "turns_with_room": 514,
+      "room_share_of_turns": 0.7149,
+      "mean_free_slots": 8.567,
+      "turns_at_the_cap": 17
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 17,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 51481.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 526,
+       "margin_per_churned_unit": 3.4156,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 526,
+       "margin_per_churned_unit": 3.4156,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5866,
+      "possible_extra_cost": 231999,
+      "turns_with_room": 508,
+      "room_share_of_turns": 0.7065,
+      "mean_free_slots": 8.633,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7053,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     77574.0,
+     69221.0
+    ],
+    "reference": {
+     "cash": 77574.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 139,
+      "units_sold": 397,
+      "first_in_first_out": {
+       "churned_units": 139,
+       "round_trip_margin": 398,
+       "margin_per_churned_unit": 2.8633,
+       "own_production_sells": 258,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 139,
+       "round_trip_margin": 398,
+       "margin_per_churned_unit": 2.8633,
+       "own_production_sells": 258,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5762,
+      "possible_extra_cost": 218247,
+      "turns_with_room": 476,
+      "room_share_of_turns": 0.662,
+      "mean_free_slots": 8.533,
+      "turns_at_the_cap": 14
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 14,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 69221.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 153,
+      "units_sold": 303,
+      "first_in_first_out": {
+       "churned_units": 153,
+       "round_trip_margin": 425,
+       "margin_per_churned_unit": 2.7778,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 153,
+       "round_trip_margin": 425,
+       "margin_per_churned_unit": 2.7778,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5776,
+      "possible_extra_cost": 219143,
+      "turns_with_room": 476,
+      "room_share_of_turns": 0.662,
+      "mean_free_slots": 8.583,
+      "turns_at_the_cap": 12
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 12,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7054,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     107718.0,
+     100278.0
+    ],
+    "reference": {
+     "cash": 107718.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 547,
+      "units_sold": 823,
+      "first_in_first_out": {
+       "churned_units": 547,
+       "round_trip_margin": 528,
+       "margin_per_churned_unit": 0.9653,
+       "own_production_sells": 276,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 547,
+       "round_trip_margin": 528,
+       "margin_per_churned_unit": 0.9653,
+       "own_production_sells": 276,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5849,
+      "possible_extra_cost": 227808,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.587,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 100278.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 502,
+       "margin_per_churned_unit": 3.2597,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 502,
+       "margin_per_churned_unit": 3.2597,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5862,
+      "possible_extra_cost": 228630,
+      "turns_with_room": 488,
+      "room_share_of_turns": 0.6787,
+      "mean_free_slots": 8.627,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7055,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     141705.0,
+     133111.0
+    ],
+    "reference": {
+     "cash": 141705.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 431,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 525,
+       "margin_per_churned_unit": 3.5235,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 525,
+       "margin_per_churned_unit": 3.5235,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5833,
+      "possible_extra_cost": 223975,
+      "turns_with_room": 522,
+      "room_share_of_turns": 0.726,
+      "mean_free_slots": 8.565,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 133111.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 553,
+       "margin_per_churned_unit": 3.5909,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 553,
+       "margin_per_churned_unit": 3.5909,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5872,
+      "possible_extra_cost": 225835,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7056,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     130593.0,
+     104450.0
+    ],
+    "reference": {
+     "cash": 130593.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 401,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 574,
+       "margin_per_churned_unit": 3.8523,
+       "own_production_sells": 252,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 574,
+       "margin_per_churned_unit": 3.8523,
+       "own_production_sells": 252,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5808,
+      "possible_extra_cost": 232695,
+      "turns_with_room": 519,
+      "room_share_of_turns": 0.7218,
+      "mean_free_slots": 8.53,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 104450.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 583,
+       "margin_per_churned_unit": 3.7857,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 583,
+       "margin_per_churned_unit": 3.7857,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5866,
+      "possible_extra_cost": 235607,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.633,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7057,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     156605.0,
+     151939.0
+    ],
+    "reference": {
+     "cash": 156605.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 386,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 353,
+       "margin_per_churned_unit": 2.3691,
+       "own_production_sells": 237,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 353,
+       "margin_per_churned_unit": 2.3691,
+       "own_production_sells": 237,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5846,
+      "possible_extra_cost": 211915,
+      "turns_with_room": 522,
+      "room_share_of_turns": 0.726,
+      "mean_free_slots": 8.583,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 151939.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 334,
+       "margin_per_churned_unit": 2.1688,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 334,
+       "margin_per_churned_unit": 2.1688,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5868,
+      "possible_extra_cost": 212882,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.624,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7058,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     135649.0,
+     128604.0
+    ],
+    "reference": {
+     "cash": 135649.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 431,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 493,
+       "margin_per_churned_unit": 3.3087,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 493,
+       "margin_per_churned_unit": 3.3087,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5833,
+      "possible_extra_cost": 218956,
+      "turns_with_room": 522,
+      "room_share_of_turns": 0.726,
+      "mean_free_slots": 8.565,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 128604.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 504,
+       "margin_per_churned_unit": 3.2727,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 504,
+       "margin_per_churned_unit": 3.2727,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5872,
+      "possible_extra_cost": 220699,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   },
+   {
+    "seed": 7059,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     138313.0,
+     131060.0
+    ],
+    "reference": {
+     "cash": 138313.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 149,
+      "units_sold": 431,
+      "first_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 493,
+       "margin_per_churned_unit": 3.3087,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 149,
+       "round_trip_margin": 493,
+       "margin_per_churned_unit": 3.3087,
+       "own_production_sells": 282,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5833,
+      "possible_extra_cost": 227559,
+      "turns_with_room": 522,
+      "room_share_of_turns": 0.726,
+      "mean_free_slots": 8.565,
+      "turns_at_the_cap": 18
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 18,
+      "turns_truncated": 0
+     }
+    },
+    "production": {
+     "cash": 131060.0,
+     "identity_residual": 0,
+     "wheat": {
+      "units_bought": 154,
+      "units_sold": 304,
+      "first_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 507,
+       "margin_per_churned_unit": 3.2922,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      },
+      "last_in_first_out": {
+       "churned_units": 154,
+       "round_trip_margin": 507,
+       "margin_per_churned_unit": 3.2922,
+       "own_production_sells": 150,
+       "buys_never_resold": 0
+      }
+     },
+     "room": {
+      "possible_extra_units": 5864,
+      "possible_extra_cost": 229156,
+      "turns_with_room": 515,
+      "room_share_of_turns": 0.7163,
+      "mean_free_slots": 8.63,
+      "turns_at_the_cap": 15
+     },
+     "orders": {
+      "turns_recorded": 719,
+      "turns_at_the_cap": 15,
+      "turns_truncated": 0
+     }
+    }
+   }
+  ]
+ }
+}
