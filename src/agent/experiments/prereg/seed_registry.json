@@ -1078,6 +1078,17 @@
       "outcome_note": "72 episodes, zero failures, the cash identity closed on every one, 637 seconds. Production averages 102,504 cash against Pipe7 106,270 and V46 106,206 on the same seeds and examiner. The gap decomposes to market revenue +18,028 offset by purchases -12,098, hires -1,498 and land -667, so it is throughput scale rather than any schedule axis, and the card stopped at its design-time gate without building a candidate. Seeds 6816-6879 and 6912-7043 stay unread.",
       "note": "Registered 2026-09-19 before any tool existed. 6816-6879 was left unread by the panel calibration precisely so this card could spend it. 6912-7043 is new and sized from the measured cluster spread. Earlier seeds 6340-6359, 6372-6375, 6380-6419, 6500-6547, 6560-6575, 6640-6643, 6736-6811 stay consumed by their own cards."
     },
+    "wheat_output_source": {
+      "card": "CARD-WHEAT-OUTPUT-SOURCE-20260919",
+      "branch": "exp/win/wheat-output-source",
+      "stage_A_measurement": {"lo": 7060, "hi": 7075, "sealed_unread": true,
+        "planned_use": "16 clusters, three references against our production in one market"},
+      "stage_C_discovery": {"lo": 7076, "hi": 7091, "sealed_unread": true,
+        "planned_use": "16 clusters, candidate against its own parent"},
+      "stage_D_promotion": {"lo": 6816, "hi": 6879, "sealed_unread": true,
+        "planned_use": "64 clusters, direct head to head against the frozen repaired Pipe7 control"},
+      "note": "Registered 2026-09-19 before any measurement code was written. 7060-7075 was released unread by CARD-WHEAT-BOOK-PROFITABILITY-20260919, which stopped at its Stage A and never played it; that release is recorded on the unmerged branch exp/win/wheat-book-profitability, so the two branches both touch this file and must be merged in order. 6816-6879 stays the single reserved candidate gate."
+    },
     "tape_order_repair": {
       "card": "CARD-TAPE-ORDER-REPAIR-20260919",
       "branch": "exp/win/tape-order-repair",

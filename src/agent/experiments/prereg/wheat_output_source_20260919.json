@@ -1,0 +1,103 @@
+{
+ "card_id": "CARD-WHEAT-OUTPUT-SOURCE-20260919",
+ "title": "Where do the references' extra 128 home-grown wheat units per game physically come from?",
+ "branch": "exp/win/wheat-output-source",
+ "preregistered_at_utc": "2026-09-19T03:16:00Z",
+ "class": "PRODUCTION_CANDIDATE",
+ "status": "PREREGISTERED_NOT_IMPLEMENTED",
+ "submission_capable": true,
+ "distance_to_upload": "Stage A attributes the output difference and may stop the card with no code. Stage B writes one planting-allocation rule in root main.py. Stage C is a pinned-world discovery gate against our own parent. Stage D is the preregistered direct head to head against the frozen repaired Pipe7 promotion control, then the release checklist. Nothing in this file authorises an upload.",
+
+ "portfolio_synthesis_that_selected_this": [
+  "CARD-CASH-CONVERSION-ATTRIBUTION-20260919 located the net deficit in the wheat book and called it throughput scale.",
+  "CARD-PURCHASE-FEASIBILITY-CENSUS-20260919 showed no purchase on this panel is ever refused for lack of cash, so the missing volume is not being blocked.",
+  "CARD-WHEAT-BOOK-PROFITABILITY-20260919 then separated the book into two channels and closed one of them: the references turn wheat over two and a half times as often as we do for about the same cash, so market churn is not the deficit. What is left is home-grown wheat sold per game, 277.5 to 278.0 units against our 150.0.",
+  "CARD-MODULE-PORTABILITY-TRIAGE-20260919, run in parallel by the operator, found no module that migrates across chassis, so porting a named routine is not an available route either.",
+  "The only named lever left that is both self-developed and measured to be worth thousands of cash is what our own chassis makes its land, crew and season do. That is what this card asks about, and it asks before writing any rule."
+ ],
+
+ "engine_facts_this_card_rests_on": {
+  "source": "kaggle_environments 1.32.7, kaggriculture.py sha256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e, read from the installed package rather than from prose",
+  "wheat": "seed cost 10, first_yield_day 2, max_yield_day 4, interval 0, max_yield 6, ongoing false. One planting returns at most six units, so 128 extra units is about 21.3 plantings at full maturity, costing about 213 cash in seed, or more plantings at lower maturity.",
+  "consequence": "The candidate lever is cheap in cash and expensive in labour and land: about 21 extra plantings plus 21 extra harvests plus the walking in between. Stage A must therefore report land and crew alongside plantings, or the card would be sizing a rule that has nowhere to run."
+ },
+
+ "observation": "Per game on 14 fresh clusters, inside the same realised market: the references sell about 278 units of wheat they grew themselves against our 150, and about 480 to 505 cash of their wheat margin comes from market churn which we already match. Their cash lead in those games was about 9,000.",
+ "assumption": "The wheat output difference is mostly one factor: either the references plant more wheat, or they get more units out of each planting by harvesting later or feeding better, or they hold more land and crew that makes either possible.",
+
+ "falsifiable_prediction": {
+  "stage_A": "Decompose the 128-unit difference into a planting-count term and a yield-per-harvest term, exactly as the attribution card decomposed cash. The card proceeds to Stage B only if one of those two terms carries at least 60 percent of the difference on the same cluster, and the two together carry at least 80 percent. If the leftover exceeds 20 percent the difference is not attributable at this resolution and the card reports UNMEASURED rather than picking the bigger column.",
+  "feasibility_bound": "In addition, whatever factor wins must be reachable with our own tape's resources: the references' unlocked-quadrant count and worker count must not exceed ours by more than one each. If their output rides on more land or more crew, the honest conclusion is resource scale, which the front-loaded and mid-season cards already closed, and this card stops.",
+  "stage_C": "Only if both hold: a rule that reallocates plantings on tiles the tape already reaches, at the same land and crew budget, must beat its own unmodified parent on the same seeds by at least plus 1.0 percent of parent cash, against the standard deviation this design measures for itself in its first 8 clusters."
+ },
+
+ "unique_change": {
+  "stage_A": "None. No candidate exists and no agent code changes. Stage A reads actions and tile states the engine already records during ordinary episodes.",
+  "stage_B": "One planting decision rule in root main.py, evaluated on the online state the existing FarmView already reads, allowed to change only which crop goes on a tile the tape already intends to plant or an already-unlocked tile the tape reaches with a worker it already has. Market orders, quantities, hire decisions, land purchases and the tape's walking path stay byte-identical.",
+  "explicitly_not_allowed": "Buying more land, hiring more crew, spending more cash, or sweeping the rule's thresholds after seeing outcomes."
+ },
+
+ "controls_and_examiners": {
+  "production_parent": "root main.py of this branch, canonical sha256 8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138",
+  "references_measured": {
+   "pipe7_repaired": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "v46": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "v49": "c5a4f28ce014aac0eb064605f0385d31889c38dda5dea3588c6e32812f63b59a"
+  },
+  "promotion_control": "frozen repaired Pipe7, submission 56280528 lineage, direct head to head at Stage D",
+  "independence_note": "The three references are one author's lineage. Stage A reports each separately; agreement among them is repetition, not confirmation."
+ },
+
+ "data": {
+  "seeds_stage_A": "7060-7075, 16 clusters, released unread by the previous card and never played",
+  "seeds_stage_C": "7076-7091, 16 clusters, never played",
+  "seeds_stage_D": "6816-6879, the 64 clusters the fixed-panel calibration left for a candidate gate",
+  "seat": "Seat 0 for the measured chassis in every mean and interval. Both seats of one seed are one observation, confirmed three times independently.",
+  "protocol": "One episode per cluster per reference, that reference at seat 0 against our production at seat 1, so land, crew and harvest counts are read inside the same market the cash gap was measured in."
+ },
+
+ "metrics": {
+  "primary": "Per game per chassis: PLANT events by crop, HARVEST events by the crop on the tile at the worker's position just before the action, units of that crop reaching the shed per harvest, WATER and FERTILIZE events on wheat tiles, unlocked quadrants, and live workers.",
+  "decomposition": "Planting term equals the difference in planting count times the reference's mean yield per harvest. Yield term equals the difference in yield per harvest times our planting count. Both reported as a share of the 128-unit difference, never as a share of a signed residual.",
+  "mandatory_alongside_every_average": "Cluster count, between-cluster standard deviation, standard error, the minimum detectable difference this card measures for itself, leading and dragging cluster counts, and the largest single-cluster value.",
+  "hard_failures": "crash, illegal action, timeout, any episode whose cash identity does not close at exactly zero, any turn submitting more than ten market orders."
+ },
+
+ "gates": {
+  "stage_A_attribution": "Both the 60 percent single-factor rule and the 80 percent pair rule, plus the feasibility bound on land and crew. Reported per reference before any pooling.",
+  "stage_B_instrumentation": "Same-observation shadow against the parent on 4 clusters: every action difference must be a plant or harvest decision on a tile the parent already reached, and the tape's market leg must be unchanged.",
+  "stage_C_discovery": "Non-inferiority first, then the declared improvement, with the cash floor of 1.0 percent of parent cash.",
+  "stage_D_promotion": "Direct head to head against frozen Pipe7 on all 64 reserved clusters with a strictly positive paired mean, cluster bootstrap excluding zero, and the 1.5 percent cash floor.",
+  "no_retroactive_threshold": "A stage's measured effect size may not be used to restate that stage's own gate."
+ },
+
+ "budgets": {
+  "stage_A": "48 episodes (3 references by 16 clusters), 4 workers, about 3.9 seconds per episode per worker, expected under 120 seconds wall clock, ceiling 400 seconds.",
+  "stage_B_instrumentation": "8 clusters by 2 chassis, 16 episodes, ceiling 120 seconds.",
+  "stage_C": "16 clusters by candidate and parent against one examiner, 32 episodes, ceiling 150 seconds.",
+  "stage_D": "64 clusters at seat 0 plus the same 64 at seat 1 for crash coverage only, 128 episodes, ceiling 300 seconds.",
+  "turn_budget": "This card should not take more than 3 goal turns beyond this preregistration."
+ },
+
+ "stop_conditions": [
+  "Stage A attributes less than 60 percent to any single factor or the pair leaves more than 20 percent: report UNMEASURED and stop.",
+  "Stage A finds the references simply hold more land or crew: report that the lever is resource scale, which this project has already closed, and stop.",
+  "Stage B cannot be written inside the unique-change boundary: stop, do not run Stage C.",
+  "Stage C inconclusive: report the measured standard deviation and the width that would resolve it, and do not add seeds to rescue a point estimate.",
+  "Any release premise unmet at Stage D, including the current null incumbent artifact id and the live latest-two slots: keep the research, push the branch, do not upload."
+ ],
+
+ "deliverables": [
+  "tools/wheat_output_source.py with a self-test that pins harvest attribution on hand-built tile and action sequences, including one where a worker harvests the same tile twice and one where the tile is empty",
+  "src/agent/experiments/results/wheat_output_source_20260919/stage_a.json with per-cluster counts, the two decomposition terms and the identity residual per episode",
+  "a decision in this card naming which factor carried the difference or why none did",
+  "docs/RESEARCH.md section, and one line in docs/MODELING.md only if a durable boundary changes"
+ ],
+
+ "known_limitations": [
+  "Yield per harvest mixes two things this card cannot separate from action counts alone: how many days the crop grew before cutting, and whether fertiliser or water raised the yield. Both are reported, and the attribution must not lean on the difference between them.",
+  "Counting a harvest's crop requires the tile state just before the action. Where the worker's position and the tile disagree, the episode is reported as unattributed rather than guessed.",
+  "Our chassis is a tape, so its labour is spent along a fixed path. A rule that adds plantings must find the walking time somewhere, and Stage A cannot prove it exists, only that the land and crew budget does not obviously forbid it.",
+  "The three references share a lineage, so this is three readings of one design rather than three independent designs."
+ ]
+}
