@@ -1,0 +1,100 @@
+{
+  "algorithm": {
+    "identifiability_gate": "The graph must contain at least 40 resolvable edges, must leave our team in the same connected component as at least five of the sampled top-15 teams, and must give every reported team at least 3 edges. If any condition fails, the verdict is UNMEASURED_IDENTIFIABILITY and no strategic conclusion may be drawn from the residuals.",
+    "step_four_residual": "Report fitted minus leaderboard for our team and for each sampled top-tier team, with a non-parametric bootstrap over episodes for the interval, and the implied win probability of our team against a 3100-rated opponent under both the leaderboard reading and the fitted reading.",
+    "step_one_graph": "For each retained episode read both seats' team names and final rewards, resolve each name to a team id and leaderboard score using the dated snapshot (matching our own team by id 16658365 and by the names OnlyFarms or the former Hoo Woo), and emit one directed edge per seat-game. Drop self-play.",
+    "step_three_fit": "Fit Bradley-Terry strengths on the sampled graph by iterative update, normalised so that the mean fitted strength equals the mean leaderboard score of the teams in the graph. Report fitted strength per team.",
+    "step_two_scale": "Estimate the rating scale of the leaderboard's logistic by maximum likelihood on the win indicator regressed against the difference of the two seats' snapshot scores, using only edges where both endpoints are resolvable. Report the fitted points-per-decisive-outcome scale and its bootstrap interval, because every later number is expressed in those units."
+  },
+  "assumption": "A win/loss record against rated opponents, over a graph that is connected enough, identifies relative strength independently of the leaderboard's own rolling window; where the graph is not connected, the fit cannot separate schedule from strength and must say so.",
+  "branch": "exp/win/rating-schedule-fit",
+  "budgets": {
+    "compute": "Parse only; about 102 episode files already on disk, one process.",
+    "memory": "Peak under 1.5 GB; episodes are parsed one at a time and only seat-level summaries are kept.",
+    "online": "None: no submission, no quota, no download beyond what is already retained.",
+    "wall_clock": "Twenty minutes of machine time including the bootstrap."
+  },
+  "card_id": "CARD-RATING-SCHEDULE-FIT-20260919",
+  "class": "FOUNDATION",
+  "controls_and_examiners": {
+    "control_reading": "The leaderboard itself is the control: it already ranks the same teams from the same kind of evidence, and the question is whether the fit reproduces that ordering or contradicts it.",
+    "frozen_parent": "V49 submission 56344682 is the lineage whose deficit is being priced; this card does not modify it.",
+    "independence_limits_stated_up_front": "Two teams that played each other contribute the same episode, so edges are not independent samples; bootstrapping is therefore done over episodes, not over edges."
+  },
+  "data": {
+    "exclusions": "Self-play episodes are dropped, as are edges whose opponent cannot be resolved to a snapshot row.",
+    "seeds_read_elsewhere": "None. No engine seed is allocated or consumed by this card.",
+    "seen_data_rule": "These episodes were already profiled by CARD-TOP-TIER-CASH-PROVENANCE-20260919 for a different question. Reusing them here is a re-analysis of seen data and is labelled as such; it is not an independent confirmation, and no holdout or gate seed is involved.",
+    "sources": [
+      "replay/reference/top-live-2026-09-19/episodes (48 episodes, capture 2026-09-19T04:07Z)",
+      "replay/reference/v49-live-2026-09-19/submissions/56344682/episodes (54 episodes, capture 2026-09-19T04:20Z)",
+      "replay_catalog/references/leaderboard-2026-09-19.json (capture 2026-09-19T04:03Z)"
+    ]
+  },
+  "decided_at_utc": "2026-09-19T05:22:05.603786+00:00",
+  "deliverables": [
+    "tools/rating_schedule_fit.py plus its self-test mode",
+    "src/agent/experiments/results/rating_schedule_fit_20260919/fit.json",
+    "A dated decision section in docs/RESEARCH.md that states the priced gap and which of the two readings survived"
+  ],
+  "deliverables_note": "tools/rating_schedule_fit.py with 14 synthetic assertions, fit.json and decision.json, plus the dated section in docs/RESEARCH.md",
+  "distance_to_upload": "this card produces no candidate; its output decides whether a next PRODUCTION_CANDIDATE card is fundable at all",
+  "falsifiable_prediction": "If the leaderboard gap between our submission and the current top tier is mostly schedule and lag rather than strength, then in a Bradley-Terry fit over the sampled episodes our team's fitted strength will sit within about 200 rating points of the top-15 cluster after aligning the fit to the snapshot scores, and our residual (fitted minus leaderboard) will be positive. If instead the fit places us 600 or more points below the top cluster with a near-zero or negative residual, the strength reading is supported and no reachable increment is fundable.",
+  "gates": {
+    "identifiability": "As the identifiability gate in the algorithm section; failing it yields UNMEASURED_IDENTIFIABILITY with no further conclusion.",
+    "promotion": "None. This card cannot authorise an upload and does not open a holdout.",
+    "reporting": "Every number carries the snapshot capture time and the episode capture time, because both the pool and the scores are dynamic."
+  },
+  "known_limitations": [
+    "The leaderboard score is a rolling dynamic quantity and the snapshot is a single instant; a team that recently improved or regressed will show as a residual for reasons that have nothing to do with the strength of its code.",
+    "Sampled games per team are between 1 and 54, so residuals carry wide intervals; the bootstrap is reported precisely so a small sample cannot be read as a finding.",
+    "Episodes are chosen as each team's most recent public games, which biases the sample toward whatever pool the ladder put them in during that window.",
+    "Bradley-Terry assumes transitivity and no draw structure beyond reward comparison; this competition records a winner by final cash, so ties are treated as the smaller side winning nothing and are counted separately."
+  ],
+  "metrics": [
+    "Fitted leaderboard logistic scale, in rating points, with bootstrap interval.",
+    "Resolvable edges, teams, and connected-component membership of our team.",
+    "Fitted strength per team, aligned to snapshot units, and the residual against the snapshot score.",
+    "Implied win probability of our team against opponents rated 3015, 3110 and 3253, under the snapshot reading and under the fitted reading.",
+    "How much rating the fitted model says a one-win-per-ten-games improvement in our record is worth."
+  ],
+  "next_action": "STOP at FOUNDATION. The close-game content question (where our cash path separates from the opponent in the four near-tie losses) is a separate card on a separate branch with its own preregistration; no candidate and no promotion gate may be opened from this evidence.",
+  "observation": [
+    "Leaderboard snapshot captured 2026-09-19T04:03Z (replay_catalog/references/leaderboard-2026-09-19.json, 9484 rows): OnlyFarms team_id 16658365 rank 658 score 2555.9; rank 1 Majkel1337 3252.7; rank 13 at or above 3015.",
+    "Game results already retained on disk: 48 recent public episodes of the current top 15 plus 53 public episodes of our own V49 submission, with both seats' team names and both seats' final rewards recorded per episode.",
+    "Our sampled record is 49 wins and 4 losses in 53 non-self-play games, with all four losses inside 1,000 cash of a tie except one at 4,479."
+  ],
+  "portfolio_synthesis_that_selected_this": {
+    "the_assumption_that_card_left_untested": "The stop report treated the 696.8-point leaderboard deficit as unmeasurable. It is not fully unmeasurable: the leaderboard score is a function of who a team played and who won, and both are recorded. Schedule and strength can be separated to the extent the sampled game graph is connected.",
+    "what_the_last_card_concluded": "CARD-TOP-TIER-CASH-PROVENANCE-20260919 found no action category the current top tier uses that our live submission does not, and no resource-scale lead: quadrants, daily-rented crew, fertilise, planting, watering and harvest counts all fall in one band that contains us, and our mean final cash sits mid-band. It stopped because in the sampled window our submission was never paired against a current top-15 team.",
+    "why_not_another_mechanism_card": "Four mechanism cards in a row stopped at their own bounds. Adding a fifth guess without first pricing the gap would repeat the same mistake of searching inside a reference class we already belong to.",
+    "why_this_matters_before_any_candidate_is_funded": "If the deficit is mostly a lagging ladder position, then converting our own near-tie losses raises win probability against the pool we actually face and the score should keep climbing, which makes a small increment worth building and gating. If the deficit is strength, then no increment reachable in the remaining window closes it and the honest portfolio state is to stop and observe."
+  },
+  "preregistered_at_utc": "2026-09-19T04:36:00+00:00",
+  "problem_ids": [
+    "EVAL-01",
+    "OPP-01"
+  ],
+  "result": {
+    "coverage": "101 resolvable edges over 79 teams from 48 top-tier and 54 of our own episodes; the graph splits into two blocks and our block contains none of the current top 15",
+    "decision": "DECIDED_LAG_SIDE_SUPPORTED_WITHIN_OWN_POOL_CROSS_TIER_STILL_UNIDENTIFIED",
+    "evidence": "src/agent/experiments/results/rating_schedule_fit_20260919/{fit,decision}.json",
+    "identified_finding": "board scale 161.4 points per natural logit; the board predicts 38.9 wins for our 53 games and we took 49, a result-implied rating of 2875.8 (bootstrap p10-p90 2773.0-3014.2) against a displayed 2555.9",
+    "instrument_defects": [
+      "opponent board ratings are held fixed, so pool inflation passes into the estimate",
+      "block-centred residuals are degenerate for our own block because only our team has three or more games inside it"
+    ],
+    "preregistered_test_outcome": "not evaluable as written: cross-block placement is arbitrary, so the residual against the top cluster is unidentified and is reported as such",
+    "priced_ladder": "from 49 wins of 53, the next converted game is worth about +58 points, the next about +78, the next about +124; an unbeaten record has no finite implied rating"
+  },
+  "status": "DECIDED_LAG_SIDE_SUPPORTED_WITHIN_OWN_POOL_CROSS_TIER_STILL_UNIDENTIFIED",
+  "stop_conditions": [
+    "Identifiability gate fails: report UNMEASURED_IDENTIFIABILITY, name what the sample cannot separate, and stop.",
+    "The fit contradicts the prediction and places us 600 or more points below the top cluster with a non-positive residual: report that no reachable increment is fundable inside the remaining window and recommend STOP_AND_REPORT for the research lane.",
+    "The fit supports the prediction: report the priced gap and the specific win-rate deficit to attack, and register the follow-up as a separate PRODUCTION_CANDIDATE card on a separate branch.",
+    "Either way this card stops after the fit; it does not build a candidate."
+  ],
+  "submission_capable": false,
+  "title": "Is the 697-point gap schedule lag or real strength: a Bradley-Terry fit over the games actually played",
+  "unique_change": "One offline tool that turns recorded episodes plus a dated leaderboard snapshot into a rated game graph, fits Bradley-Terry on it, and reports residuals with a bootstrap interval. No engine runs, no candidate code, no gate seed, no online action."
+}

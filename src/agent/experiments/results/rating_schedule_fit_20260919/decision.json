@@ -1,0 +1,75 @@
+{
+  "board_logistic_scale_points_per_natlogit": 161.4,
+  "card": "CARD-RATING-SCHEDULE-FIT-20260919",
+  "class": "FOUNDATION",
+  "consequence_for_the_portfolio": {
+    "ladder_is_steep_here": "at 49 wins of 53 the next converted game is worth about +58 rating points and the one after that about +78, so the remaining close losses are the most valuable points available without any pairing against the top pool",
+    "next_question": "what the four close games actually contain: where our cash path and the opponent's separate, and whether the loss is a late conversion or an earlier shortfall. That is a new card on a new branch.",
+    "what_that_does_not_license": "it does not license a knob search. A candidate still needs a named mechanism with a stated effect size, and this card found none; it only prices how much a converted close game is worth."
+  },
+  "coverage": {
+    "component_count": 2,
+    "episode_files": 102,
+    "games_read": 102,
+    "our_team_edges": 53,
+    "resolvable_edges": 101,
+    "teams": 79,
+    "teams_in_our_component": 54,
+    "unresolved_team_names": {}
+  },
+  "decided_at_utc": "2026-09-19T05:10:23.005524+00:00",
+  "decision": "DECIDED_LAG_SIDE_SUPPORTED_WITHIN_OWN_POOL_CROSS_TIER_STILL_UNIDENTIFIED",
+  "identifiability": {
+    "checks": {
+      "our_team_games_at_least_3": true,
+      "resolvable_edges_at_least_40": true,
+      "top_cluster_link_at_least_5": false,
+      "top_cluster_teams_in_our_component": 0
+    },
+    "passed": false
+  },
+  "instrument_defects_recorded": [
+    "the result-implied rating holds the opponents' board ratings fixed, so any inflation in the displayed ratings of the pool we beat passes straight into the estimate; this is stated rather than corrected because there is no independent anchor for those ratings in this sample",
+    "the block-centred residual is degenerate for our own block because only our team has three or more games inside it"
+  ],
+  "kind": "rating_schedule_fit_decision",
+  "next_action": "STOP at FOUNDATION. Register the close-game content question as its own card on a new branch; do not open a promotion gate from this evidence.",
+  "our_record": {
+    "games": 53,
+    "observed_minus_predicted": 10.1,
+    "observed_wins": 49.0,
+    "wins_predicted_by_board_ratings": 38.9
+  },
+  "prediction_verdict": {
+    "could_be_evaluated_as_written": false,
+    "direction": "lag rather than weakness, but only inside our own pool; it says nothing measurable about the top tier",
+    "identified_substitute": "our own record against the pool we actually faced, priced in the board's own units",
+    "preregistered_test": "our fitted strength within about 200 points of the top-15 cluster, with a positive residual",
+    "reason": "the sampled episode graph splits into two blocks with no result between them, so any cross-block placement is arbitrary and the residual against the top cluster is not identified",
+    "substitute_outcome": "the board's ratings of our opponents predict 38.9 wins and we took 49, an implied rating of 2875.8 against a displayed 2555.9, bootstrap range 2773.0-3014.2"
+  },
+  "rating_value_of_converting_close_losses": {
+    "49_wins_of_53": 2875.9,
+    "50_wins_of_53": 2934.2,
+    "51_wins_of_53": 3011.7,
+    "52_wins_of_53": 3136.1
+  },
+  "result_implied_rating_of_our_record": {
+    "bootstrap": {
+      "median": 2883.4,
+      "n": 300,
+      "p10": 2773.0,
+      "p90": 3014.2
+    },
+    "difference": 319.9,
+    "displayed_score": 2555.9,
+    "opponent_board_ratings_held_fixed": true,
+    "value": 2875.8
+  },
+  "saturated_case_note": "53 wins out of 53 has no finite implied rating in this model; the ladder stops at 52 wins of 53.",
+  "schema_version": 1,
+  "stop_conditions_triggered": [
+    "the identifiability gate failed on the cross-block comparison, so no top-tier strength claim is made",
+    "the card reports a price, not a mechanism, so it cannot itself fund a candidate"
+  ]
+}
