@@ -43,6 +43,17 @@ BREAK_EVEN_CASH = 3766.0              # paired deficit of production against pip
 BREAK_EVEN_TILES = 41                 # BREAK_EVEN_CASH / GAIN_PER_COVERED_TILE, rounded up
 RULE_CROP = "WHEAT"
 PRODUCTION_PATH = os.path.join(ROOT, "main.py")
+# Only a watering that repeats on an already-watered tile is free labour: the engine turns a plant
+# that ends two day ticks unwatered into WEED (kaggriculture.py:777-785), so a watering outside the
+# yield window is still survival work and cannot be spent on a cover.
+# The environment appends, at step i, the action the seat issued against step i-1's view AND the
+# observation after that action landed. So the decision to classify is steps[i].action, read against
+# the tile pair (steps[i-1], steps[i]). tools/fertiliser_yield_budget.trace() and
+# tools/wheat_output_source.events_from_two_steps() both follow that convention; this file
+# originally used steps[i-1].action instead, which marks every watering that WORKED as a repeat on an
+# already-watered tile, because its own effect is visible in the before-tile. That off-by-one, not the
+# labour definition, is what made the first two Stage A runs report 162 free covers per game.
+FREE_LABOUR_OUTCOMES = {"void_already_watered_today"}
 
 
 def planted_on(tile, day=0):
@@ -70,8 +81,12 @@ def future_waterings_in_window(tile, day):
     return max(0, min(len(list(usable_days)), room))
 
 
-def count_free_covers(steps, our_seat):
-    """One pass over a recorded episode: qualifying wheat tiles plus what stopped the rest."""
+def count_free_covers(steps, our_seat, labour_tally=None):
+    """One pass over a recorded episode: qualifying wheat tiles plus what stopped the rest.
+
+    `labour_tally`, if given, accumulates every watering this seat issued by outcome, so the free
+    pool can be checked against an independent instrument instead of trusting this one.
+    """
     qualifying = {}
     stopped = Counter()
     seen_tile_days = set()
@@ -93,11 +108,14 @@ def count_free_covers(steps, our_seat):
             int((inv or {}).get("FERTILIZER") or 0) for inv in inventories)
         shed_used = sum(int(value or 0) for key, value in shed.items() if key != "FERTILIZER")
 
-        # (a) a wasted watering in this same step is where the fertilise turn could come from.
-        void_watering_now = False
+        # (a) the labour budget for this step. Each worker issues one action per step, so one
+        # duplicate watering means exactly one worker whose turn can be re-spent, and it can only be
+        # re-spent by that same worker. Waterings that keep a plant alive are NOT in this pool.
+        free_labour = 0
+        survival_watering_seen = 0
         earlier_tiles = our_tiles
         later_tiles = field(later_farms[our_seat], "tiles") or []
-        for action, position in zip(actions_of(steps[index - 1][our_seat]), positions_of(our_farm)):
+        for action, position in zip(actions_of(steps[index][our_seat]), positions_of(our_farm)):
             operation = action[0] if isinstance(action, list) and action else "PASS"
             if operation != "WATER":
                 continue
@@ -105,9 +123,12 @@ def count_free_covers(steps, our_seat):
             before_tile = earlier_tiles[y][x] if y < len(earlier_tiles) and x < len(earlier_tiles[y]) else None
             after_tile = later_tiles[y][x] if y < len(later_tiles) and x < len(later_tiles[y]) else None
             outcome, _crop = classify_watering(before_tile, after_tile, day)
-            if outcome in VOID_OUTCOMES:
-                void_watering_now = True
-                break
+            if labour_tally is not None:
+                labour_tally[outcome] += 1
+            if outcome in FREE_LABOUR_OUTCOMES:
+                free_labour += 1
+            elif outcome in VOID_OUTCOMES:
+                survival_watering_seen += 1
 
         for y, row in enumerate(our_tiles):
             for x, tile in enumerate(row):
@@ -121,9 +142,11 @@ def count_free_covers(steps, our_seat):
                     stopped["no_in_window_watering_ahead"] += 1
                     seen_tile_days.add(key)
                     continue
-                if not void_watering_now:
-                    stopped["no_wasted_watering_in_step"] += 1
+                if free_labour <= 0:
+                    stopped["no_free_labour_in_step" if survival_watering_seen
+                             else "no_idle_worker_in_step"] += 1
                     continue
+                free_labour -= 1
                 if shed_used + ahead > SHED_CAPACITY:
                     stopped["shed_would_bind"] += 1
                     seen_tile_days.add(key)
@@ -154,10 +177,14 @@ def run_episode(opponent_path, our_seat, seed):
         seats = [ours, opponent] if our_seat == 0 else [opponent, ours]
         environment.run(seats)
         rewards = [float(field(state, "reward")) for state in environment.steps[-1]]
-    qualifying, stopped = count_free_covers(environment.steps, our_seat)
+    labour = Counter()
+    qualifying, stopped = count_free_covers(environment.steps, our_seat, labour)
     return {"seed": int(seed), "our_seat": our_seat,
             "free_cover_tiles": len(qualifying),
             "cover_units_gain": sum(row["waterings_ahead"] for row in qualifying.values()),
+            "our_waterings_by_outcome": dict(labour),
+            "free_labour_pool": sum(count for outcome, count in labour.items()
+                                    if outcome in FREE_LABOUR_OUTCOMES),
             "stopped_by_condition": dict(stopped),
             "reward_margin": rewards[our_seat] - rewards[1 - our_seat],
             "earliest_free_day": min([row["day"] for row in qualifying.values()], default=None)}
@@ -170,8 +197,10 @@ def decide(bands):
         stopped = Counter()
         for row in rows:
             stopped.update(row["stopped_by_condition"])
+        pools = [row.get("free_labour_pool", 0) for row in rows]
         per_band[name] = {"clusters": len(rows), "free_cover_tiles_mean": round(sum(tiles) / len(tiles), 2),
                           "free_cover_tiles_minimum": min(tiles), "free_cover_tiles_maximum": max(tiles),
+                          "free_labour_pool_mean": round(sum(pools) / len(pools), 2),
                           "spread": summarise(tiles),
                           "candidate_tiles_rejected_by_condition": dict(stopped),
                           "reward_margin_mean": round(sum(row["reward_margin"] for row in rows) / len(rows), 1)}
@@ -246,7 +275,28 @@ def self_test():
         scenario(open_tile, {}, 1, False, hand=("PASS",)), 0)
     record("a cover is not free when the only available turn was doing useful work",
            len(blocked_by_useful_watering) == 0
-           and stopped_useful.get("no_wasted_watering_in_step", 0) >= 1)
+           and stopped_useful.get("no_idle_worker_in_step", 0) >= 1)
+    survival = scenario(plant(day_planted=4), {}, 1, False, day=5, hand=("PASS",))
+    for step in survival:
+        tile_view = step[0]["observation"]["farms"][0]["tiles"][0][0]
+        tile_view["yield_units"] = 0
+        tile_view["watered_today"] = False
+        tile_view["consecutive_unwatered"] = 1
+    survival_tile, stopped_survival = count_free_covers(survival, 0)
+    record("a watering that keeps the plant from dying is not free labour",
+           len(survival_tile) == 0 and stopped_survival.get("no_free_labour_in_step", 0) >= 1)
+
+    already_watered = plant(day_planted=2, units=1)
+    already_watered["watered_today"] = True
+    watered_at_zero = state(4, [[dict(already_watered), None], [None, None]], {}, [{"FERTILIZER": 1}],
+                            [["WATER"], ["PASS"]])
+    idle_at_one = state(4, [[dict(already_watered), None], [None, None]], {}, [{"FERTILIZER": 1}],
+                        [["PASS"], ["PASS"]])
+    credited_to_the_step_that_actually_watered, stopped_pairing = count_free_covers(
+        pair(watered_at_zero, idle_at_one), 0)
+    record("a turn that only repeats the previous step's watering is not credited to this step",
+           len(credited_to_the_step_that_actually_watered) == 0
+           and stopped_pairing.get("no_idle_worker_in_step", 0) >= 1)
     tight_shed, stopped_shed = count_free_covers(scenario(open_tile, shed_full(), 1, True, hand=("WATER",)), 0)
     record("a full shed blocks the tile and says so",
            len(tight_shed) == 0 and stopped_shed.get("shed_would_bind", 0) >= 1)

@@ -1,0 +1,484 @@
+{
+ "schema_version": 1,
+ "kind": "conditional_fertiliser_cover_stage_a",
+ "card": "CARD-CONDITIONAL-FERTILISER-TRIGGER-20260919",
+ "captured_at": "2026-09-19T07:12:40.814220+00:00",
+ "source": "tools/conditional_fertiliser_cover.py --opponent D:/project/Kaggriculture.chassis-gap-attribution/.research/frozen_parents/pipe7_repaired_main.py --seeds band_a=7108,7109,7110,7111,7112,7113,7114,7115,7116,7117,7118,7119,7120,7121,7122,7123;band_b=7124,7125,7126,7127,7128,7129,7130,7131,7132,7133,7134,7135,7136,7137,7138,7139 --out src/agent/experiments/results/conditional_fertiliser_trigger_20260919/stage_a_corrected.json",
+ "engine_pin": "kaggle-environments 1.32.7",
+ "opponent": "D:/project/Kaggriculture.chassis-gap-attribution/.research/frozen_parents/pipe7_repaired_main.py",
+ "production_source": "D:\\project\\Kaggriculture.conditional-fertiliser-trigger\\main.py",
+ "free_cover_definition": {
+  "no_watering_displaced": "a watering by our seat in the same step added zero units",
+  "no_shed_contention": "shed items plus the units still available to this plant stay under 100",
+  "no_sale_forgone": "we held at least one fertiliser unit at that step"
+ },
+ "per_game": {
+  "band_a": [
+   {
+    "seed": 7108,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -1062.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7109,
+    "our_seat": 1,
+    "free_cover_tiles": 165,
+    "cover_units_gain": 495,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 20,
+     "no_idle_worker_in_step": 260
+    },
+    "reward_margin": -8281.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7110,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -7303.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7111,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -4281.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7112,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -84967.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7113,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 476,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": 3929.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7114,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -3164.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7115,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 20,
+     "no_idle_worker_in_step": 231
+    },
+    "reward_margin": -5482.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7116,
+    "our_seat": 0,
+    "free_cover_tiles": 159,
+    "cover_units_gain": 477,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 20,
+     "no_idle_worker_in_step": 233
+    },
+    "reward_margin": -17901.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7117,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -11564.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7118,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -4718.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7119,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -4745.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7120,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -3991.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7121,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -3490.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7122,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -6663.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7123,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -10620.0,
+    "earliest_free_day": 1
+   }
+  ],
+  "band_b": [
+   {
+    "seed": 7124,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -7795.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7125,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -4643.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7126,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -2125.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7127,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -40294.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7128,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -9103.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7129,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 20,
+     "no_idle_worker_in_step": 231
+    },
+    "reward_margin": -13272.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7130,
+    "our_seat": 0,
+    "free_cover_tiles": 165,
+    "cover_units_gain": 495,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 20,
+     "no_idle_worker_in_step": 260
+    },
+    "reward_margin": -10812.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7131,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -3643.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7132,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -6973.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7133,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -11861.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7134,
+    "our_seat": 0,
+    "free_cover_tiles": 159,
+    "cover_units_gain": 477,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 20,
+     "no_idle_worker_in_step": 233
+    },
+    "reward_margin": -18298.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7135,
+    "our_seat": 1,
+    "free_cover_tiles": 165,
+    "cover_units_gain": 495,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 20,
+     "no_idle_worker_in_step": 260
+    },
+    "reward_margin": -7941.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7136,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -6332.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7137,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -7046.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7138,
+    "our_seat": 0,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 477,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -9861.0,
+    "earliest_free_day": 1
+   },
+   {
+    "seed": 7139,
+    "our_seat": 1,
+    "free_cover_tiles": 162,
+    "cover_units_gain": 486,
+    "stopped_by_condition": {
+     "no_fertiliser_held": 28,
+     "no_idle_worker_in_step": 476,
+     "no_free_labour_in_step": 28
+    },
+    "reward_margin": -36310.0,
+    "earliest_free_day": 1
+   }
+  ]
+ },
+ "decision": {
+  "verdict": "STAGE_A_CLEARED_FOR_CANDIDATE",
+  "break_even_tiles_per_game": 41,
+  "break_even_arithmetic": "3766.0 paired deficit / 92.4 per covered tile",
+  "bands": {
+   "band_a": {
+    "clusters": 16,
+    "free_cover_tiles_mean": 162.0,
+    "free_cover_tiles_minimum": 159,
+    "free_cover_tiles_maximum": 165,
+    "spread": {
+     "clusters": 16,
+     "mean": 162.0,
+     "standard_deviation": 1.0954,
+     "standard_error": 0.2739,
+     "minimum": 159.0,
+     "maximum": 165.0,
+     "minimum_detectable_difference_80pct_power": 0.7668
+    },
+    "candidate_tiles_rejected_by_condition": {
+     "no_fertiliser_held": 424,
+     "no_idle_worker_in_step": 6924,
+     "no_free_labour_in_step": 364
+    },
+    "reward_margin_mean": -10893.9
+   },
+   "band_b": {
+    "clusters": 16,
+    "free_cover_tiles_mean": 162.19,
+    "free_cover_tiles_minimum": 159,
+    "free_cover_tiles_maximum": 165,
+    "spread": {
+     "clusters": 16,
+     "mean": 162.1875,
+     "standard_deviation": 1.3276,
+     "standard_error": 0.3319,
+     "minimum": 159.0,
+     "maximum": 165.0,
+     "minimum_detectable_difference_80pct_power": 0.9293
+    },
+    "candidate_tiles_rejected_by_condition": {
+     "no_fertiliser_held": 416,
+     "no_idle_worker_in_step": 6707,
+     "no_free_labour_in_step": 336
+    },
+    "reward_margin_mean": -12269.3
+   }
+  },
+  "most_binding_condition": {
+   "rejected": 336,
+   "condition": "no_free_labour_in_step"
+  }
+ },
+ "wall_seconds": 183.8
+}

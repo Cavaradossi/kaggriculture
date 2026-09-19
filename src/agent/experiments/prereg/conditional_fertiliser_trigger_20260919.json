@@ -4,7 +4,7 @@
  "branch": "exp/win/conditional-fertiliser-trigger",
  "preregistered_at_utc": "2026-09-19T06:47:00+00:00",
  "class": "PRODUCTION_CANDIDATE",
- "status": "STAGE_A_CLEARED_PROCEEDING_TO_STAGE_B",
+ "status": "DECIDED_BELOW_BREAK_EVEN_FREE_COVER",
  "submission_capable": true,
  "distance_to_upload": "Stage A counts the free applications and stops if they cannot close the measured deficit; Stage B implements the conditional trigger; Stage C is the preregistered paired gate against the current in-slot promotion control plus the heterogeneous examiners, then the release checklist. A failed Stage C means no upload.",
  "problem_ids": [
@@ -83,5 +83,6 @@
   "A candidate built on production must beat the in-slot open-source lineage to be uploadable. That lineage is what currently holds our leaderboard position, so a pass on the paired gate is a real claim and a fail is not promotable no matter how good the arithmetic looks.",
   "This card cannot authorise a second mechanism attempt if Stage A fails; the portfolio has no other open axis measured on this evidence."
  ],
- "stage_a_summary": "162.0 and 162.19 free covered wheat tiles per game on two disjoint 16-cluster bands against a break-even of 41, so the ceiling clears. Two fragilities are recorded rather than smoothed: the no-displaced-watering test is nearly always satisfiable because our scheduler wastes about 638 waterings a game, and travel is not modelled, so 162 bounds tiles and not achievable actions. The binding rejection is having no fertiliser in hand at the step (980 candidates), which is a logistics question and not the cost that killed the unconditional flip."
+ "stage_a_summary": "162.0 and 162.19 free covered wheat tiles per game on two disjoint 16-cluster bands against a break-even of 41, so the ceiling clears. Two fragilities are recorded rather than smoothed: the no-displaced-watering test is nearly always satisfiable because our scheduler wastes about 638 waterings a game, and travel is not modelled, so 162 bounds tiles and not achievable actions. The binding rejection is having no fertiliser in hand at the step (980 candidates), which is a logistics question and not the cost that killed the unconditional flip.",
+ "decision_summary": "Stage A refuted the prediction: 8.25 (band A) and 7.81 (band B) free covered wheat tiles per game against a bar of 41, with a per-game maximum of 9 over 32 clusters. The hard ceiling is the re-spendable labour pool itself -- about 9.6 same-day repeat waterings a game -- because every out-of-window watering keeps a plant alive. No candidate code, no Stage B, no upload. See results/conditional_fertiliser_trigger_20260919/decision.json, whose correction_trail records that the earlier 162-tile clearance came from reading the acting step one index early."
 }

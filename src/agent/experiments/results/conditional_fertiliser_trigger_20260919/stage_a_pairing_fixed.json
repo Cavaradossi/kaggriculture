@@ -1,0 +1,744 @@
+{
+ "schema_version": 1,
+ "kind": "conditional_fertiliser_cover_stage_a",
+ "card": "CARD-CONDITIONAL-FERTILISER-TRIGGER-20260919",
+ "captured_at": "2026-09-19T07:24:45.078211+00:00",
+ "source": "tools/conditional_fertiliser_cover.py --opponent D:/project/Kaggriculture.chassis-gap-attribution/.research/frozen_parents/pipe7_repaired_main.py --seeds band_a=7108,7109,7110,7111,7112,7113,7114,7115,7116,7117,7118,7119,7120,7121,7122,7123;band_b=7124,7125,7126,7127,7128,7129,7130,7131,7132,7133,7134,7135,7136,7137,7138,7139 --out src/agent/experiments/results/conditional_fertiliser_trigger_20260919/stage_a_pairing_fixed.json",
+ "engine_pin": "kaggle-environments 1.32.7",
+ "opponent": "D:/project/Kaggriculture.chassis-gap-attribution/.research/frozen_parents/pipe7_repaired_main.py",
+ "production_source": "D:\\project\\Kaggriculture.conditional-fertiliser-trigger\\main.py",
+ "free_cover_definition": {
+  "no_watering_displaced": "a watering by our seat in the same step added zero units",
+  "no_shed_contention": "shed items plus the units still available to this plant stay under 100",
+  "no_sale_forgone": "we held at least one fertiliser unit at that step"
+ },
+ "per_game": {
+  "band_a": [
+   {
+    "seed": 7108,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -1062.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7109,
+    "our_seat": 1,
+    "free_cover_tiles": 2,
+    "cover_units_gain": 5,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 469,
+     "void_already_watered_today": 2,
+     "void_ongoing_crop": 302,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 2,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 7287,
+     "no_idle_worker_in_step": 5225
+    },
+    "reward_margin": -8281.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7110,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -7303.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7111,
+    "our_seat": 1,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -4281.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7112,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -84967.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7113,
+    "our_seat": 1,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6312,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": 3929.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7114,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -3164.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7115,
+    "our_seat": 1,
+    "free_cover_tiles": 4,
+    "cover_units_gain": 11,
+    "our_waterings_by_outcome": {
+     "void_before_window": 326,
+     "plus_one_unfertilised": 468,
+     "void_already_watered_today": 4,
+     "void_ongoing_crop": 303,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 4,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 7094,
+     "no_idle_worker_in_step": 5105
+    },
+    "reward_margin": -5482.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7116,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 26,
+    "our_waterings_by_outcome": {
+     "void_before_window": 320,
+     "plus_one_unfertilised": 464,
+     "void_already_watered_today": 9,
+     "void_ongoing_crop": 303,
+     "void_no_plant": 12,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 9,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6839,
+     "no_idle_worker_in_step": 4936
+    },
+    "reward_margin": -17901.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7117,
+    "our_seat": 1,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -11564.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7118,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -4718.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7119,
+    "our_seat": 1,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -4745.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7120,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -3991.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7121,
+    "our_seat": 1,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -3490.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7122,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -6663.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7123,
+    "our_seat": 1,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -10620.0,
+    "earliest_free_day": 5
+   }
+  ],
+  "band_b": [
+   {
+    "seed": 7124,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -7795.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7125,
+    "our_seat": 1,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -4643.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7126,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -2125.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7127,
+    "our_seat": 1,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -40294.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7128,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -9103.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7129,
+    "our_seat": 1,
+    "free_cover_tiles": 4,
+    "cover_units_gain": 11,
+    "our_waterings_by_outcome": {
+     "void_before_window": 326,
+     "plus_one_unfertilised": 468,
+     "void_already_watered_today": 4,
+     "void_ongoing_crop": 303,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 4,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 7089,
+     "no_idle_worker_in_step": 5109
+    },
+    "reward_margin": -13272.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7130,
+    "our_seat": 0,
+    "free_cover_tiles": 2,
+    "cover_units_gain": 5,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 469,
+     "void_already_watered_today": 2,
+     "void_ongoing_crop": 302,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 2,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 7287,
+     "no_idle_worker_in_step": 5225
+    },
+    "reward_margin": -10812.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7131,
+    "our_seat": 1,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -3643.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7132,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -6973.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7133,
+    "our_seat": 1,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -11861.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7134,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 26,
+    "our_waterings_by_outcome": {
+     "void_before_window": 320,
+     "plus_one_unfertilised": 464,
+     "void_already_watered_today": 9,
+     "void_ongoing_crop": 303,
+     "void_no_plant": 12,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 9,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6839,
+     "no_idle_worker_in_step": 4936
+    },
+    "reward_margin": -18298.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7135,
+    "our_seat": 1,
+    "free_cover_tiles": 2,
+    "cover_units_gain": 5,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 469,
+     "void_already_watered_today": 2,
+     "void_ongoing_crop": 302,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 2,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 7287,
+     "no_idle_worker_in_step": 5225
+    },
+    "reward_margin": -7941.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7136,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -6332.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7137,
+    "our_seat": 1,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -7046.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7138,
+    "our_seat": 0,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6313,
+     "no_idle_worker_in_step": 5642,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -9861.0,
+    "earliest_free_day": 5
+   },
+   {
+    "seed": 7139,
+    "our_seat": 1,
+    "free_cover_tiles": 9,
+    "cover_units_gain": 24,
+    "our_waterings_by_outcome": {
+     "void_before_window": 327,
+     "plus_one_unfertilised": 467,
+     "void_already_watered_today": 11,
+     "void_ongoing_crop": 304,
+     "watered_tile_gone_same_step_unreadable": 1
+    },
+    "free_labour_pool": 11,
+    "stopped_by_condition": {
+     "no_free_labour_in_step": 6336,
+     "no_idle_worker_in_step": 5618,
+     "no_fertiliser_held": 2
+    },
+    "reward_margin": -36310.0,
+    "earliest_free_day": 5
+   }
+  ]
+ },
+ "decision": {
+  "verdict": "DECIDED_BELOW_BREAK_EVEN_FREE_COVER",
+  "break_even_tiles_per_game": 41,
+  "break_even_arithmetic": "3766.0 paired deficit / 92.4 per covered tile",
+  "bands": {
+   "band_a": {
+    "clusters": 16,
+    "free_cover_tiles_mean": 8.25,
+    "free_cover_tiles_minimum": 2,
+    "free_cover_tiles_maximum": 9,
+    "free_labour_pool_mean": 9.88,
+    "spread": {
+     "clusters": 16,
+     "mean": 8.25,
+     "standard_deviation": 2.0817,
+     "standard_error": 0.5204,
+     "minimum": 2.0,
+     "maximum": 9.0,
+     "minimum_detectable_difference_80pct_power": 1.4572
+    },
+    "candidate_tiles_rejected_by_condition": {
+     "no_free_labour_in_step": 103288,
+     "no_idle_worker_in_step": 88612,
+     "no_fertiliser_held": 26
+    },
+    "reward_margin_mean": -10893.9
+   },
+   "band_b": {
+    "clusters": 16,
+    "free_cover_tiles_mean": 7.81,
+    "free_cover_tiles_minimum": 2,
+    "free_cover_tiles_maximum": 9,
+    "free_labour_pool_mean": 9.31,
+    "spread": {
+     "clusters": 16,
+     "mean": 7.8125,
+     "standard_deviation": 2.5876,
+     "standard_error": 0.6469,
+     "minimum": 2.0,
+     "maximum": 9.0,
+     "minimum_detectable_difference_80pct_power": 1.8113
+    },
+    "candidate_tiles_rejected_by_condition": {
+     "no_free_labour_in_step": 104281,
+     "no_idle_worker_in_step": 88175,
+     "no_fertiliser_held": 24
+    },
+    "reward_margin_mean": -12269.3
+   }
+  },
+  "most_binding_condition": {
+   "rejected": 24,
+   "condition": "no_fertiliser_held"
+  }
+ },
+ "wall_seconds": 205.02
+}
