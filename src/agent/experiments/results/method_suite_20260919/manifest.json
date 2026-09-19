@@ -1,0 +1,78 @@
+{
+ "schema_version": 1,
+ "kind": "special_action_manifest",
+ "captured_at": "2026-09-19T15:42:18.919033+00:00",
+ "source": "special action requested by operator 2026-09-19 (method families on the base tape), executed outside the research-card mechanism",
+ "purpose": "Try operations-research search, machine learning, reinforcement learning on the base tape with game-theory win-rate scoring; success is ANY improvement versus the base tape.",
+ "baseline": {
+  "main_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+  "actions_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+  "examiners": {
+   "king-buy30-sell25": "708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48",
+   "tschinkel": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
+   "herd-safe-2700": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977"
+  }
+ },
+ "editable_rows": {
+  "base": "steps 144..239 of tape 0 only",
+  "depend_followthrough": "species argument of PLACE:COW/PLACE:SHEEP rows in steps 240..264 for herd-rename arms"
+ },
+ "seed_bands": {
+  "dev_noise_and_screen": "35000-35047",
+  "confirm_band_a": "7109-7140",
+  "confirm_band_b": "7141-7172",
+  "learning_holdout": "7301-7332"
+ },
+ "reserved_bands_not_touched": [
+  "6816-6879",
+  "6912-7043",
+  "7076-7091"
+ ],
+ "verdict_rules": {
+  "improved": "same-seed paired shift positive point estimate AND zero illegal zero crash AND sign agreement across both disjoint bands; recorded as a positive low-power signal, never an upload authorization",
+  "inconclusive": "power below the measured resolution of this design; reported with the measured numbers, never rewritten as invalid",
+  "regressed": "negative direction with adequate power; that arm family closes"
+ },
+ "design_time_rejections": [
+  {
+   "arm_class": "crew front-load beyond the day-start rule",
+   "reason": "hiring an extra worker earlier cannot gain labor without authoring new worker actions, and authoring unknown-spawn movement is forbidden by the spawn ledger; a pure extra-cost idle arm tests nothing"
+  },
+  {
+   "arm_class": "buy-land earlier",
+   "reason": "parent cash at step 126 is about 873 below the 1000 price, early-land arms would measure a silent cash rejection, not a land decision"
+  }
+ ],
+ "arm_list": [
+  "land+1d",
+  "land+2d",
+  "land+3d",
+  "land-out",
+  "herd-all-cow",
+  "herd-all-sheep",
+  "herd-minus1",
+  "wheat-up",
+  "wheat-down",
+  "wheat-sell-out",
+  "wheat-hold",
+  "mix-to-wheat",
+  "mix-to-straw",
+  "mix-split",
+  "crew-minus1-d6",
+  "crew-minus1-d8",
+  "joint-land2d-herdcow",
+  "joint-land1d-whetdown",
+  "joint-herdcow-wheatup",
+  "joint-crewminus-mixwheat",
+  "joint-landout-crewminus8",
+  "joint-sellout-mixwheat"
+ ],
+ "budget": {
+  "max_games": 12000,
+  "max_wall_hours": 8,
+  "workers_cap": 16,
+  "workers_probe_start": 8
+ },
+ "report_only": true,
+ "upload_authorization": "none"
+}
