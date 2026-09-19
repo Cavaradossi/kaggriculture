@@ -1,0 +1,119 @@
+{
+ "card_id": "CARD-WHEAT-BOOK-PROFITABILITY-20260919",
+ "title": "Is the reference class's larger wheat book realised profit per round trip, or a by-product of something else?",
+ "branch": "exp/win/wheat-book-ceiling",
+ "preregistered_at_utc": "2026-09-19T02:40:00Z",
+ "class": "PRODUCTION_CANDIDATE",
+ "status": "PREREGISTERED_NOT_IMPLEMENTED",
+ "submission_capable": true,
+ "distance_to_upload": "Three stages away. Stage A decides whether the mechanism exists at all and may stop the card with no code. Stage B writes the single online rule. Stage C is a pinned-world discovery gate. Stage D is the preregistered direct head-to-head against the frozen repaired Pipe7 promotion control, then the release checklist. No upload is authorised by this file alone.",
+ "problem_ids": ["PROBLEM_MAP market participation and cash conversion", "PROBLEM_MAP end-of-season cash conversion"],
+
+ "portfolio_synthesis_that_selected_this": [
+  "CARD-CASH-CONVERSION-ATTRIBUTION-20260919 closed with the gap being throughput scale, not order sequencing, not realised price, and not a forgotten product. Its item detail says the whole net difference sits in one book: WHEAT sells plus 15,512 cash on 358 extra units against purchases plus 11,125 cash on 242 extra units, which is plus 4,387 net wheat and a total net gap of plus 3,766.",
+  "CARD-PURCHASE-FEASIBILITY-CENSUS-20260919 closed with zero cash-blocked purchases on this panel for every chassis, so the extra wheat units are not being refused. Something chooses not to place them.",
+  "Reading the shipped chassis confirms that the choice is structural rather than economic: root main.py is a tape replay. Wheat buy quantities are literal integers in actions.json, FarmView never reads farm money, and the one state-responsive sale path in the file deliberately excludes WHEAT at main.py:170.",
+  "Therefore the open question is no longer whether the wheat book is where the money is. It is whether that book is actually profitable per unit for the owner of it, which is the precondition for building any wheat module of our own.",
+  "Route note: this card follows the self-developed route. It uses the open-source captures only as an object of measurement and, later, as the promotion control. It does not copy a package."
+ ],
+
+ "observation": {
+  "reference_wheat_book": "Across 24 seed clusters the reference buys about 242 more wheat units per game than we do and sells about 358 more, paying a higher mean buy price (32.4 against our 21.9) and receiving a similar mean sell price (41.8 against our 40.0). Its gross spread per churned unit is therefore about 9.4 while ours is about 18.1 on far fewer units.",
+  "why_that_is_not_yet_a_proof": "A positive gross spread computed from mean prices is not a realised margin. Mean buy price and mean sell price can both be positive-separated while every individual round trip loses, if the buys and the sells are not the same units in time. Only pairing the recorded fills in order can say which case holds.",
+  "chassis_fact": "main.py:22 sets MAX_ORDERS to 10, main.py:220 slices the market list to it, and main.py:175 stops appending once it is reached. subtract_advanced_sales at main.py:141 keeps the slots of orders it has zeroed, and the docstring at main.py:142 states that this is intentional.",
+  "prior_art_that_closes_neighbourhoods": [
+   "CARD-PIPE7-R95-ABLATION on the open-source parent: making the wheat-trimming wrapper inert retained about 155 wheat units and scored 6 wins, 2 draws, 0 losses over 8 clusters with mean plus 14.92, but failed the preregistered Wilson lower bound at 0.4471 and was rejected. That is an observation that more wheat helped on that base, not an authorisation, and its effect size may not be retrofitted as a threshold here.",
+   "CARD-PIPE7-OVERFLOW-QUOTE-ORDER: ordering of orders appended beyond the cap found no multi-product trigger and is closed.",
+   "The opening wheat-buy neighbourhood on the production King (buy 30 sell 25, plus or minus 2, and the Hooke-Jeeves walk over that grid) is closed in docs/MODELING.md and is not reopened here. This card does not search a buy constant.",
+   "Sell-timing cards and the measured window ceilings (at most 6.02 percent of cash in the best window) close later-sale timing. This card is not about timing either."
+  ]
+ },
+
+ "assumption": "The reference's larger wheat book is a deliberate, per-unit-profitable churn position, and the amount of wheat it turns over is the part of our deficit we could reproduce with an online rule.",
+
+ "falsifiable_prediction": {
+  "stage_A": "If we pair each reference game's own recorded wheat fills first-in first-out and price each sell against the buy that supplied it, then at least two of pipe7, v46 and v49 must show a mean realised margin per round-tripped wheat unit of at least plus 2.0 with a cluster bootstrap interval that excludes zero, and the co-existence count of an unused order slot and unspent cash in the same turn must be material rather than negligible (at least 5 percent of turns on average). If instead the realised per-unit margin is at or below zero for a chassis, or the co-existence count is near zero, then volume cannot be copied profitably and this card stops and reports.",
+  "stage_C": "Only if Stage A passes: a candidate that appends wheat round trips using online state alone must beat its own unmodified parent on the same seeds and the same examiner with a mean cash gain of at least plus 1.0 percent of parent cash, which is at least twice the standard deviation this design measures for itself in its first 8 clusters.",
+  "what_would_be_wrong_with_the_alternative": "Calling an inconclusive Stage A a closed mechanism, or calling a positive Stage A a proven candidate. Stage A measures the reference, not us, so it can only fund or defund the design; it cannot promote anything."
+ },
+
+ "unique_change": {
+  "stage_A": "None. No agent code changes and no candidate exists. Stage A is a measurement over already-pinned chassis in recorded, replayed games.",
+  "stage_B": "One appended order stream in root main.py. On each turn, after the tape action and the existing post-processors are untouched, append at most the number of BUY_PRODUCT WHEAT or SELL WHEAT orders that fit in the remaining order slots, sized by cash above the tape's own next-day land and hire commitments and by remaining shed space, with the sell leg limited to wheat already held. No tape order is edited, reordered, deleted or quantity-changed. No opponent state, no future price, no fitted constant, no date gate, no product other than WHEAT.",
+  "explicitly_not_allowed": "Sweeping the size of the stream, the price threshold, or the day it starts after seeing outcomes. If the first pre-declared shape fails, the card stops."
+ },
+
+ "algorithm": {
+  "stage_A_recording": "Reuse the fills recorder from tools/cash_conversion_attribution.py, which wraps engine._commit_unit and engine._process_market and already closes the cash identity to exactly zero on 104 episodes. Pair buys and sells per chassis per item in first-in first-out order using the recorded step and price, and count per turn the number of unused order slots together with cash above the same floor the candidate would keep.",
+  "stage_B_implementation": "A single function in main.py that reads the same FarmView the existing post-processors read, so it inherits the online information boundary rather than widening it."
+ },
+
+ "controls_and_examiners": {
+  "production_parent": "root main.py of this branch, sha256 recorded at run time and required to equal 8f4442c6c9bb2949f059915ca2ec606102089c793b04a094afa5ff1f3977c138 unless the operator says otherwise",
+  "reference_chassis_measured_in_stage_A": {
+   "pipe7_repaired": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "v46": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "v49": "c5a4f28ce014aac0eb064605f0385d31889c38dda5dea3588c6e32812f63b59a"
+  },
+  "promotion_control": "frozen repaired Pipe7, submission 56280528 lineage, direct head to head in Stage D as the goal requires",
+  "discovery_examiners": "tschinkel router and v46, plus the unmodified parent of the candidate as the paired control",
+  "independence_note": "pipe7, v46 and v49 are three versions of one author's lineage, so agreement between them is not independent confirmation. They are used here as separate measured objects, and Stage A's conclusion must be reported per chassis rather than pooled."
+ },
+
+ "data": {
+  "engine_pin": "kaggle-environments 1.32.7, kaggriculture.py sha256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e, PYTHONHASHSEED 0",
+  "seeds_stage_A": "7044-7059, 16 clusters, never read before this card",
+  "seeds_stage_C": "7060-7075, 16 clusters, never read before this card",
+  "seeds_stage_D": "6816-6879, the 64 clusters the fixed-panel calibration deliberately left untouched for a candidate gate",
+  "seat": "Seat 0 only for every mean, standard deviation and interval. The opposite seat of the same seed is a duplicate observation, confirmed three times independently.",
+  "seen_data_may_not_be_reshelled": "Seeds 6560-6575, 6640-6643, 6736-6783, 6800-6811 and 6880-6903 are already consumed by decided cards and may not be re-labelled as fresh evidence here."
+ },
+
+ "metrics": {
+  "primary_stage_A": "Mean realised margin per round-tripped wheat unit, in cash, per chassis; the share of wheat sells that had a preceding buy to pair with; the mean share of turns with a free order slot and cash above the floor.",
+  "primary_stage_C_and_D": "Cash as a percentage of the paired control's cash on the same seeds, per seed cluster.",
+  "mandatory_alongside_every_average": "The number of clusters, the between-cluster standard deviation, the standard error, the minimum detectable difference at 80 percent power computed from this card's own measured standard deviation, the count of leading clusters, the count of dragging clusters, and the largest single-cluster churn.",
+  "hard_failures": "crash, illegal action, timeout, any turn with more than 10 market orders, and any deviation from the identity residual of exactly zero."
+ },
+
+ "gates": {
+  "stage_A_fundability": "Both parts of the Stage A prediction must hold for at least two of the three reference chassis. Report per chassis regardless.",
+  "stage_B_instrumentation": "Same-observation shadow against the parent on 4 clusters: every action difference must be a wheat market order appended in a slot the parent left unused, the tape leg must be byte-identical, and the identity must close on every episode.",
+  "stage_C_discovery": "Non-inferiority first, then improvement: mean paired cash gain at least plus 1.0 percent of parent cash with the standard error computed from this design's own measured standard deviation, zero hard failures, and no cluster worse than minus 5 percent without an explanation in the churn report.",
+  "stage_D_promotion": "Direct head to head against the frozen repaired Pipe7 on all 64 reserved clusters, seat 0, requiring a strictly positive paired mean with the cluster bootstrap excluding zero, a cash floor of at least 1.5 percent of parent cash, and no negative cluster against the control beyond the preregistered tail allowance.",
+  "no_retroactive_threshold": "Effect sizes measured in a stage may not be used to restate that stage's own gate."
+ },
+
+ "budgets": {
+  "measured_throughput": "3.9 seconds per episode per worker on this pin, 4 workers",
+  "stage_A": "48 episodes (3 chassis by 16 clusters), seat 0, one recorded run, about 47 seconds of play plus overhead. Ceiling self-imposed at 200 seconds wall clock.",
+  "stage_B": "instrumentation only, 8 clusters by 2 chassis by 1 examiner, 16 episodes, under 60 seconds.",
+  "stage_C": "16 clusters by the candidate and the parent against 2 examiners, 64 episodes, about 63 seconds.",
+  "stage_D": "64 clusters by 1 pairing, 64 episodes at seat 0 plus 64 at seat 1 for crash coverage only, about 125 seconds.",
+  "concurrency": "ProcessPoolExecutor with the spawn context, 4 workers, no shared file writes between workers.",
+  "turn_budget": "This card should not consume more than 4 goal turns beyond the preregistration: one for Stage A, one for the candidate plus instrumentation, one for the gates, one for the decision and documents."
+ },
+
+ "stop_conditions": [
+  "Stage A fails the prediction: report the per-chassis realised margins and stop. A negative or nil margin closes the copy-the-volume hypothesis on this evidence and the card produces no candidate.",
+  "Stage A passes but the only chassis showing a margin is v49, whose funded-sale guard is the mechanism being screened: treat as insufficient, because two of three was pre-declared.",
+  "Stage B cannot be written inside the unique-change boundary: label the work UNREGISTERED_POSTHOC if it proceeds in another form, and do not run Stage C.",
+  "Stage C is inconclusive rather than negative: stop and report the measured standard deviation and what panel width would be needed. Do not add seeds to rescue a point estimate.",
+  "Any production safety premise for an upload is unmet at Stage D (latest-two slots, a recoverable lineage, quota, or a null current_incumbent_artifact_id): keep the research, push the branch, and do not upload."
+ ],
+
+ "deliverables": [
+  "tools/wheat_book_profitability.py with a self-test that pins the first-in first-out pairing on hand-built fill sequences, including one where mean prices separate but every round trip loses",
+  "src/agent/experiments/results/wheat_book_profitability_20260919/stage_a.json with the per-chassis realised margins, the slot-and-cash coexistence counts, and the identity residual per episode",
+  "a decision recorded in this card file naming which prediction part held or failed",
+  "docs/RESEARCH.md section and, only if a durable boundary changes, one line in docs/MODELING.md and docs/PROBLEM_MAP.md"
+ ],
+
+ "known_limitations": [
+  "First-in first-out pairing is an accounting convention, not the reference agent's intent. A last-in first-out pairing is reported alongside it, and a conclusion must survive both.",
+  "The fills are recorded while the reference chassis play each other and our examiners, so the realised spread depends on who shared the market. Both the same-opponent and the pooled figures are reported.",
+  "The unused-slot count is computed from the order list the agent submits, which is what the engine truncates; it is not a claim about what the agent intended.",
+  "A positive realised margin in the reference proves the position was profitable for it in these worlds. It does not prove our appended stream earns the same, because our presence changes prices. Stage C is the only place that question is tested.",
+  "Seed clusters remain the unit of analysis, so 16 clusters is a wide interval. This card's budgets are stated in terms of what those 16 clusters can resolve, measured on the card itself, and not in terms of any generic power floor."
+ ]
+}
