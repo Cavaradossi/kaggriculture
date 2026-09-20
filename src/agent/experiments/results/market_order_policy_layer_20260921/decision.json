@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "card": "CARD-MARKET-ORDER-POLICY-LAYER-20260921",
+  "prereg": "src/agent/experiments/prereg/market_order_policy_layer_20260921.json",
+  "decided_at_utc": "2026-09-20T17:58:30Z",
+  "verdict": "DECIDED_MARKET_ORDER_EMISSION_LAYER_REAL_BUT_TWO_ORDERS_BELOW_FUNDING_LINE",
+
+  "gate_results": {
+    "G0_parity": "PASS - empty-table patched package byte-identical to shipped on 2 clusters x both seats (action digests and cash equal); determinism probe rerun in a second process over the same 8 episodes gave zero differences (episodes_g0_parity.jsonl vs episodes_g0_parity_probe.jsonl).",
+    "G1_train": "RAN on 1050000-1050007 vs king-buy30-sell25. Sequence arms (value_desc -10.4, quantity_asc -191.6, in_stock_first -0.4) all at or below zero: the shipped emission order is already commit-safe; the apparent zero-stock census counts (1,822 in 16 episodes) are mostly mid-turn restock false positives, since the engine settles market after same-turn DROP/PICKUP. Robust coordinate ascent (accept only when mean rises AND no training cluster loses; estimator tightening inside the registered sweep, gate lines untouched) accepted exactly one block: STRAWBERRY|d1 -> hold, 16 context keys, train mean +44.4, cluster sd 28, 8/8 positive. A 2-cluster smoke had shown MILK|d1 half at +12,935; it failed all-clusters-nonnegative at 8 clusters and was rejected - recorded here so the variance story survives.",
+    "G2_screen": "FAIL the funding line on fresh band 1050016-1050031, dual seat, king examiner, 128 episodes, zero crashes: mean +21.2, one-sided 95% lower bound +5.0 (> 0, so the learned strawberry-hold gain is real and reproduces out of band), positive clusters 9/16. The registered line is mean >= +2,000 with lower bound > 0; the effect clears the significance half of the bar and misses the size half by ~100x.",
+    "G3_confirm": "NOT RUN per registered stop condition 2. Band 1050032-1050063 untouched, all 32 clusters remain fresh."
+  },
+
+  "what_was_learned": "The full RL problem specification executed as registered: BC warm start = shipped emission; finite-horizon undiscounted paired-cash return; full-feedback exhaustive arm evaluation on the deterministic engine (no sampled exploration needed); coordinate-ascent policy improvement over a 4-arm quantity surface per product x day-quartile crossed with price and market-inventory buckets, plus 4 sequence rules; compiled artifact = 16-key literal table inside a patched entry with abstention-to-shipped fallback. The learner, the overlay compiler and the paired-replay gates all worked; the surface they searched does not contain funding-scale value.",
+
+  "mechanism_conclusion": "Third independent pricing of the same wall from a new direction: optimizing HOW the shipped tape transacts (cards 8, 20, 21 for plan and option reselection; this card for market-order emission) yields at most tens of cash on a ~100,000 base, while WHAT the tape produces (cards 13-19 content edits and plan generation) is the only place with four-, five-, six-digit swings - and that place failed closed-loop realisation, not the search. A thin-market product (STRAWBERRY T=100) does leak value to a dump schedule, and an RL layer can find and plug that leak (+44/train, +21/screen); it cannot manufacture the missing production scale.",
+
+  "negative_knowledge_added": [
+    "SELL-order sequencing inside the shipped chassis is not a lever (in_stock_first delta -0.4 across 8 clusters): single-sell-per-step tape shape plus post-action settlement makes abandon-at-zero essentially never bind for our own emission; card 18's abort probe applied to generated-probe tapes, not to the shipped one.",
+    "Market-inventory-conditioned quantity arms found exactly one robust block (STRAWBERRY|d1 hold); wheat/carrot/fertilizer shed_capped and half arms were negative or noise-level on all 8 clusters.",
+    "The 2-cluster MILK|d1 +12,935 spike was cluster variance, not signal - the all-clusters-nonnegative estimator rule is retained in the tool as the cheap guard against exactly this failure."
+  ],
+
+  "upload_and_slots": "No candidate crosses any gate; no packaging, no submission, no slot change. V53 (56401279) uploaded by the parallel session at 16:33Z stays sub-2-hour observation until at least 18:33Z and its score is not judgment evidence before convergence. current_incumbent_artifact_id remains null.",
+
+  "budget_accounting_disclosure": "Registered hard cap 3,000 engine episodes / 2.5 h wall. Consumed: g0 parity 8 + probe 8 + g1 smoke 616 + g1 full 1,728 + g2 128 = 2,488 unique episodes - inside the cap. Wall clock g1 full ~29 min at 8 workers.",
+
+  "reusable_assets": [
+    "tools/market_order_overlay.py - compiled market-order compositor with never-raise shipped fallback and 8/8 unit tests",
+    "tools/market_order_policy_learn.py - resumable per-episode jsonl ledger keyed by (table, seed, seat, examiner), package compiler with fail-closed anchor check, G0-G3 stage machine, coordinate-ascent learner with all-clusters-nonnegative acceptance",
+    "learned_table.json - the honest 16-key strawberry-hold table (safe +21/cluster to adopt any time; it is not adopted because it is below the funding line, not because it is wrong)"
+  ],
+
+  "next_question": "Every surface named by the operator's priority routes is now engine-priced: plan selector (20/21), worker utilisation (9-12), tape content (13-19), market emission (23), end-to-end atomic RL infeasible this season by the 22 latency/throughput arithmetic. Land is private per farm, so deny/front-run has no contested resource to deny on; market front-run has no first-mover by engine quote order. The remaining RL-shaped space is not a decision surface inside this chassis - it is a different chassis. That selection is portfolio-level and operator-owned."
+}

@@ -1,0 +1,244 @@
+{
+ "stage": "g2_screen",
+ "card": "CARD-MARKET-ORDER-POLICY-LAYER-20260921",
+ "prereg": "src/agent/experiments/prereg/market_order_policy_layer_20260921.json",
+ "run_at_utc": "2026-09-20T17:58:18+00:00",
+ "examiner_sha256": "708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48",
+ "seeds": [
+  1050016,
+  1050017,
+  1050018,
+  1050019,
+  1050020,
+  1050021,
+  1050022,
+  1050023,
+  1050024,
+  1050025,
+  1050026,
+  1050027,
+  1050028,
+  1050029,
+  1050030,
+  1050031
+ ],
+ "table_sha": "tc21cc0f348",
+ "table": {
+  "sequence_rule": "shipped",
+  "quantity_arms": {
+   "STRAWBERRY|d1|low|thirsty": "hold",
+   "STRAWBERRY|d1|low|normal": "hold",
+   "STRAWBERRY|d1|low|saturated": "hold",
+   "STRAWBERRY|d1|low|unknown": "hold",
+   "STRAWBERRY|d1|mid|thirsty": "hold",
+   "STRAWBERRY|d1|mid|normal": "hold",
+   "STRAWBERRY|d1|mid|saturated": "hold",
+   "STRAWBERRY|d1|mid|unknown": "hold",
+   "STRAWBERRY|d1|high|thirsty": "hold",
+   "STRAWBERRY|d1|high|normal": "hold",
+   "STRAWBERRY|d1|high|saturated": "hold",
+   "STRAWBERRY|d1|high|unknown": "hold",
+   "STRAWBERRY|d1|unknown|thirsty": "hold",
+   "STRAWBERRY|d1|unknown|normal": "hold",
+   "STRAWBERRY|d1|unknown|saturated": "hold",
+   "STRAWBERRY|d1|unknown|unknown": "hold"
+  }
+ },
+ "stats": {
+  "clusters": 16,
+  "mean_paired_cash_difference": 21.2,
+  "cluster_standard_deviation": 39.5,
+  "standard_error": 9.9,
+  "one_sided_95_lower_bound": 5.0,
+  "positive_on_clusters": 9,
+  "exactly_zero_on_clusters": 1,
+  "negative_on_clusters": 6,
+  "differences": [
+   33.0,
+   0.0,
+   62.0,
+   50.0,
+   47.0,
+   34.0,
+   78.0,
+   -21.0,
+   -53.0,
+   -4.0,
+   28.0,
+   -5.0,
+   -25.0,
+   28.0,
+   91.0,
+   -3.0
+  ]
+ },
+ "census_candidate": [
+  {
+   "zero_stock_sell_emitted": 103,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 103,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 104,
+   "sequence_rule_seen": "shipped"
+  },
+  {
+   "zero_stock_sell_emitted": 104,
+   "sequence_rule_seen": "shipped"
+  },
+  {
+   "zero_stock_sell_emitted": 103,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 103,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 103,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 103,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 102,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 102,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 104,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 104,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 102,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 102,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 191,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 2
+  },
+  {
+   "zero_stock_sell_emitted": 191,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 2
+  },
+  {
+   "zero_stock_sell_emitted": 184,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 2
+  },
+  {
+   "zero_stock_sell_emitted": 184,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 2
+  },
+  {
+   "zero_stock_sell_emitted": 187,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 2
+  },
+  {
+   "zero_stock_sell_emitted": 187,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 2
+  },
+  {
+   "zero_stock_sell_emitted": 103,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 103,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 204,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 2
+  },
+  {
+   "zero_stock_sell_emitted": 204,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 2
+  },
+  {
+   "zero_stock_sell_emitted": 104,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 104,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 104,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 104,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 103,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 103,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 1
+  },
+  {
+   "zero_stock_sell_emitted": 188,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 2
+  },
+  {
+   "zero_stock_sell_emitted": 188,
+   "sequence_rule_seen": "shipped",
+   "orders_held": 2
+  }
+ ],
+ "crash_rows": [],
+ "funding_lines": {
+  "mean_at_least": 2000.0,
+  "lower_bound_greater_than": 0,
+  "positive_clusters_at_least": 11
+ },
+ "act_p99_ms_candidate_max": 0.211,
+ "episodes_run": 64,
+ "verdict": "FAIL"
+}
