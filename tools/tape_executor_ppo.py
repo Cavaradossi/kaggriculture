@@ -27,6 +27,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import multiprocessing
 import os
 import random
 import sys
@@ -452,11 +453,37 @@ def run_update(pool, mirror, update_index, episodes, log):
     return curve
 
 
-def evaluate_checkpoints(pool, params_path, tag, examiner_path, band):
+def fresh_pool(workers):
+    return ProcessPoolExecutor(max_workers=workers,
+                               mp_context=multiprocessing.get_context("spawn"))
+
+
+def map_episodes(jobs, eval_workers=6):
+    """Dedicated short-lived pool for gate/checkpoint playthroughs: the collection pool
+    stays closed while examiner children run (the 2026-09-20T19:50Z ckpt_015 incident:
+    twelve resident collection workers plus twelve examiner children exhausted commit
+    memory and produced MemoryError crashes on a perfectly good checkpoint). Episodes
+    that crashed on a harness resource error are retried once at half width; any crash
+    that survives the retry is candidate behaviour and stays counted."""
+    with fresh_pool(eval_workers) as pool:
+        results = list(pool.map(play_student, jobs, chunksize=1))
+    retry = [index for index, row in enumerate(results)
+             if row["crash"] and ("MemoryError" in row["crash"] or "TimeoutError" in row["crash"]
+                                  or "EOFError" in row["crash"])]
+    if retry:
+        with fresh_pool(max(2, eval_workers // 2)) as pool:
+            retried = list(pool.map(play_student, [jobs[index] for index in retry],
+                                    chunksize=1))
+        for index, row in zip(retry, retried):
+            results[index] = row
+    return results
+
+
+def evaluate_checkpoints(params_path, tag, examiner_path, band, eval_workers=6):
     exported = json.load(open(params_path, encoding="utf-8"))
     folder = student_package("ppo25_" + tag, exported)
     jobs = [(folder, seed, seat, examiner_path, True) for seed in band for seat in (0, 1)]
-    played = list(pool.map(play_student, jobs))
+    played = map_episodes(jobs, eval_workers)
     per_seed = {}
     for row in played:
         per_seed.setdefault(row["seed"], []).append(row)
@@ -495,12 +522,12 @@ def paired_stats(candidate_rows, control_rows):
                             for seed in sorted(candidate) if seed in control}}
 
 
-def play_paired_band(pool, params_path, band, examiner_path, tag):
+def play_paired_band(params_path, band, examiner_path, tag, eval_workers=6):
     exported = json.load(open(params_path, encoding="utf-8"))
     folder = student_package("ppo25_gate_" + tag, exported)
     jobs = [(folder, seed, seat, examiner_path, True) for seed in band for seat in (0, 1)]
     jobs += [(ROOT, seed, seat, examiner_path, False) for seed in band for seat in (0, 1)]
-    played = list(pool.map(play_student, jobs))
+    played = map_episodes(jobs, eval_workers)
     candidate = [row for row in played if row["folder"] == folder]
     control = [row for row in played if row["folder"] == ROOT]
     stats = paired_stats(candidate, control)
@@ -523,7 +550,7 @@ def play_paired_band(pool, params_path, band, examiner_path, tag):
     return stats
 
 
-def gate_p0(pool, log):
+def gate_p0(log):
     """Sampler/exporter parity: the BC snapshot replayed through this runner's greedy
     package must reproduce the card-24 T0 recorded cash within 2 percent, same seeds."""
     reference_path = os.path.join(RESULTS, "t0_reference_from_card24.json")
@@ -531,7 +558,7 @@ def gate_p0(pool, log):
         raise SystemExit("P0 needs the card-24 T0 reference (t0_reference_from_card24.json)")
     reference = json.load(open(reference_path, encoding="utf-8"))["entries"]
     band = sorted({int(row["seed"]) for row in reference})
-    stats = play_paired_band(pool, os.path.join(RESULTS, "bc_warm_start_parameters.json"),
+    stats = play_paired_band(os.path.join(RESULTS, "bc_warm_start_parameters.json"),
                              band, KING_EXAMINER, "p0")
     checks = []
     for entry in reference:
@@ -552,7 +579,8 @@ def gate_p0(pool, log):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", required=True, choices=("smoke", "train", "gate"))
+    parser.add_argument("--mode", required=True, choices=("smoke", "train", "gate",
+                                                          "reevaluate"))
     parser.add_argument("--updates", type=int, default=None)
     parser.add_argument("--episodes", type=int, default=EPISODES_PER_UPDATE)
     parser.add_argument("--workers", type=int, default=12)
@@ -568,60 +596,83 @@ def main():
     def log(message):
         print(message, flush=True)
 
-    multiprocessing_note = ("spawn pool; workers sized to free RAM by the driver command")
-    pool = ProcessPoolExecutor(max_workers=args.workers)
-    try:
-        if args.mode == "gate":
-            if args.level == "p0":
-                report = gate_p0(pool, log)
-            else:
-                bands = {"p1": (TRAIN_IMPROVEMENT_BAND, KING_EXAMINER),
-                         "p2": (SCREEN_BAND, KING_EXAMINER),
-                         "p3": (CONFIRM_BAND, TSCHINKEL_EXAMINER)}
-                band, examiner = bands[args.level]
-                params_path = args.params
-                if not os.path.isfile(params_path):
-                    raise SystemExit("gate needs the best checkpoint parameters file")
-                log("gate %s on band %d-%d examiner %s params %s"
-                    % (args.level, band[0], band[-1], os.path.basename(examiner), params_path))
-                report = play_paired_band(pool, params_path, band, examiner, args.level)
-                if "error" in report:
-                    report["funding_lines_passed"] = False
-                else:
-                    lines = {"p1": report["mean_paired_cash_difference"] > 0,
-                             "p2": (report["mean_paired_cash_difference"] >= 2000
-                                    and report["one_sided_95_lower_bound"] > 0
-                                    and report["positive_clusters"] >= 11
-                                    and not report["candidate_crashes"]
-                                    and report["turn_p99_ms"] < 10.0),
-                             "p3": (report["mean_paired_cash_difference"] > 0
-                                    and report["one_sided_95_lower_bound"] > 0)}
-                    report["funding_lines_passed"] = bool(lines[args.level])
-            out_path = os.path.join(RESULTS, "gate_%s.json" % args.level)
-            with open(out_path, "w", encoding="utf-8") as handle:
-                json.dump({"card": CARD, "prereg": PREREG, "at": stamp(),
-                           "level": args.level, "report": report,
-                           "multiprocessing_note": multiprocessing_note}, handle, indent=2)
-            log("wrote " + out_path)
-            return 0
-
-        updates = args.updates if args.updates is not None else (2 if args.mode == "smoke"
-                                                                 else UPDATES)
-        checkpoint_every = 1 if args.mode == "smoke" else args.checkpoint_every
-        smoke = args.mode == "smoke"
-        suffix = "_smoke" if smoke else ""
-        state_path = os.path.join(RESULTS, "train_state%s.json" % suffix)
-        evals_path = os.path.join(RESULTS, "checkpoint_evals%s.jsonl" % suffix)
-        best_path = os.path.join(RESULTS, "best_checkpoint%s.json" % suffix)
-        curve_path = os.path.join(RESULTS, "update_curve%s.jsonl" % suffix)
-        if args.mode == "train" and os.path.isfile(state_path):
-            mirror = Mirror(json.load(open(state_path, encoding="utf-8")))
-            start = sum(1 for line in open(curve_path, encoding="utf-8") if line.strip())
-            log("resuming at update %d from train_state.json" % start)
+    multiprocessing_note = ("spawn pool; workers sized to free RAM by the driver command;"
+                            " gate and checkpoint playthroughs use map_episodes (dedicated"
+                            " 6-worker pool plus one harness-error retry)")
+    if args.mode == "gate":
+        if args.level == "p0":
+            report = gate_p0(log)
         else:
-            mirror = Mirror(json.load(open(args.params, encoding="utf-8")))
-            start = args.start_update
-        episodes_spent = start * args.episodes
+            bands = {"p1": (TRAIN_IMPROVEMENT_BAND, KING_EXAMINER),
+                     "p2": (SCREEN_BAND, KING_EXAMINER),
+                     "p3": (CONFIRM_BAND, TSCHINKEL_EXAMINER)}
+            band, examiner = bands[args.level]
+            params_path = args.params
+            if not os.path.isfile(params_path):
+                raise SystemExit("gate needs the best checkpoint parameters file")
+            log("gate %s on band %d-%d examiner %s params %s"
+                % (args.level, band[0], band[-1], os.path.basename(examiner), params_path))
+            report = play_paired_band(params_path, band, examiner, args.level)
+            if "error" in report:
+                report["funding_lines_passed"] = False
+            else:
+                lines = {"p1": report["mean_paired_cash_difference"] > 0,
+                         "p2": (report["mean_paired_cash_difference"] >= 2000
+                                and report["one_sided_95_lower_bound"] > 0
+                                and report["positive_clusters"] >= 11
+                                and not report["candidate_crashes"]
+                                and report["turn_p99_ms"] < 10.0),
+                         "p3": (report["mean_paired_cash_difference"] > 0
+                                and report["one_sided_95_lower_bound"] > 0)}
+                report["funding_lines_passed"] = bool(lines[args.level])
+        out_path = os.path.join(RESULTS, "gate_%s.json" % args.level)
+        with open(out_path, "w", encoding="utf-8") as handle:
+            json.dump({"card": CARD, "prereg": PREREG, "at": stamp(),
+                       "level": args.level, "report": report,
+                       "multiprocessing_note": multiprocessing_note}, handle, indent=2)
+        log("wrote " + out_path)
+        return 0
+
+    if args.mode == "reevaluate":
+        evals_path = os.path.join(RESULTS, "checkpoint_evals.jsonl")
+        rows = [json.loads(line) for line in open(evals_path, encoding="utf-8") if line.strip()]
+        for position, row in enumerate(rows):
+            if not row["crashes"]:
+                continue
+            params_path = os.path.join(RESULTS, "checkpoints", row["tag"] + "_params.json")
+            fresh = evaluate_checkpoints(params_path, row["tag"] + "_rerun", KING_EXAMINER,
+                                         CHECKPOINT_BAND[:8])
+            fresh["tag"] = row["tag"]
+            fresh["rerun_note"] = ("re-evaluated 2026-09-20 after the map_episodes harness "
+                                   "fix; original row had %d MemoryError crashes"
+                                   % len(row["crashes"]))
+            rows[position] = fresh
+        with open(evals_path, "w", encoding="utf-8") as handle:
+            for row in rows:
+                handle.write(json.dumps(row) + "\n")
+        log("reevaluated: " + json.dumps({r["tag"]: (r["mean_cash"], len(r["crashes"]))
+                                          for r in rows}))
+        return 0
+
+    updates = args.updates if args.updates is not None else (2 if args.mode == "smoke"
+                                                             else UPDATES)
+    checkpoint_every = 1 if args.mode == "smoke" else args.checkpoint_every
+    smoke = args.mode == "smoke"
+    suffix = "_smoke" if smoke else ""
+    state_path = os.path.join(RESULTS, "train_state%s.json" % suffix)
+    evals_path = os.path.join(RESULTS, "checkpoint_evals%s.jsonl" % suffix)
+    best_path = os.path.join(RESULTS, "best_checkpoint%s.json" % suffix)
+    curve_path = os.path.join(RESULTS, "update_curve%s.jsonl" % suffix)
+    if args.mode == "train" and os.path.isfile(state_path):
+        mirror = Mirror(json.load(open(state_path, encoding="utf-8")))
+        start = sum(1 for line in open(curve_path, encoding="utf-8") if line.strip())
+        log("resuming at update %d from train_state.json" % start)
+    else:
+        mirror = Mirror(json.load(open(args.params, encoding="utf-8")))
+        start = args.start_update
+    episodes_spent = start * args.episodes
+    pool = fresh_pool(args.workers)
+    try:
         for update_index in range(start, updates):
             if episodes_spent + args.episodes > EPISODE_CAP and args.mode == "train":
                 log("episode cap %d reached at update %d; stopping honestly per stop condition 5"
@@ -643,28 +694,30 @@ def main():
                 tag = "ckpt_%03d" % (update_index + 1)
                 ckpt_params = os.path.join(RESULTS, "checkpoints", tag + "_params.json")
                 mirror.save(ckpt_params)
-                evaluation = evaluate_checkpoints(pool, ckpt_params, tag, KING_EXAMINER,
+                pool.shutdown()                       # free resident worker RAM for examiners
+                evaluation = evaluate_checkpoints(ckpt_params, tag, KING_EXAMINER,
                                                   CHECKPOINT_BAND[:8])
+                pool = fresh_pool(args.workers)
                 with open(evals_path, "a", encoding="utf-8") as handle:
                     handle.write(json.dumps(evaluation) + "\n")
                 log("checkpoint %s mean cash %.1f p99 %.2fms crashes %d"
                     % (tag, evaluation["mean_cash"], evaluation["turn_p99_ms"],
                        len(evaluation["crashes"])))
-        eval_rows = [json.loads(line) for line in open(evals_path, encoding="utf-8")
-                     if line.strip()] if os.path.isfile(evals_path) else []
-        if eval_rows:
-            best = max(eval_rows, key=lambda row: (row["mean_cash"], -int(row["tag"].split("_")[1])))
-            with open(best_path, "w", encoding="utf-8") as handle:
-                json.dump({"tag": best["tag"], "params": os.path.join(
-                    RESULTS, "checkpoints", best["tag"] + "_params.json"),
-                    "checkpoint_band_mean_cash": best["mean_cash"],
-                    "selection_rule": "highest greedy mean cash; ties keep earlier",
-                    "at": stamp()}, handle, indent=2)
-            log("best checkpoint: " + best["tag"])
-        log("train loop finished: %d episodes spent" % episodes_spent)
-        return 0
     finally:
         pool.shutdown()
+    eval_rows = [json.loads(line) for line in open(evals_path, encoding="utf-8")
+                 if line.strip()] if os.path.isfile(evals_path) else []
+    if eval_rows:
+        best = max(eval_rows, key=lambda row: (row["mean_cash"], -int(row["tag"].split("_")[1])))
+        with open(best_path, "w", encoding="utf-8") as handle:
+            json.dump({"tag": best["tag"], "params": os.path.join(
+                RESULTS, "checkpoints", best["tag"] + "_params.json"),
+                "checkpoint_band_mean_cash": best["mean_cash"],
+                "selection_rule": "highest greedy mean cash; ties keep earlier",
+                "at": stamp()}, handle, indent=2)
+        log("best checkpoint: " + best["tag"])
+    log("train loop finished: %d episodes spent" % episodes_spent)
+    return 0
 
 
 if __name__ == "__main__":
