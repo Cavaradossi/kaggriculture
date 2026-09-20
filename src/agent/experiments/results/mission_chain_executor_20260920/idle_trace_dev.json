@@ -1,0 +1,487 @@
+{
+ "kind": "idle_attribution_trace",
+ "card": "CARD-MISSION-CHAIN-EXECUTOR-20260920",
+ "plan": "B4_control_day_zero_herd",
+ "seeds": {
+  "3": 159.0,
+  "7": 302.0
+ },
+ "worker_turns": 12114,
+ "shares": {
+  "idle_blocked": 0.0003,
+  "idle_claim_failure": 0.0309,
+  "idle_needless": 0.0002,
+  "idle_verb_budget_spent": 0.7087,
+  "walking": 0.137,
+  "work": 0.1229
+ },
+ "counts": {
+  "work": 1489,
+  "walking": 1660,
+  "idle_claim_failure": 374,
+  "idle_needless": 2,
+  "idle_blocked": 4,
+  "idle_verb_budget_spent": 8585
+ },
+ "budget_left_by_day_sample": {
+  "3": {
+   "0": {
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 30
+   },
+   "1": {
+    "PLANT": 4,
+    "WATER": 7,
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 35
+   },
+   "2": {
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 45
+   },
+   "3": {
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 56
+   },
+   "4": {
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 61
+   },
+   "5": {
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 72
+   },
+   "6": {
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 68
+   },
+   "7": {
+    "WATER": 2,
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 72
+   }
+  },
+  "7": {
+   "0": {
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 30
+   },
+   "1": {
+    "PLANT": 4,
+    "WATER": 7,
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 35
+   },
+   "2": {
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 45
+   },
+   "3": {
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 56
+   },
+   "4": {
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 61
+   },
+   "5": {
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 72
+   },
+   "6": {
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 68
+   },
+   "7": {
+    "WATER": 2,
+    "FEED": 4,
+    "CARE": 4,
+    "COLLECT_FERTILIZER": 4,
+    "PICKUP": 72
+   }
+  }
+ },
+ "examples": {
+  "idle_claim_failure": [
+   [
+    6,
+    2,
+    [
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 2,
+     "BUILD_COOP": 0,
+     "PLACE": 4,
+     "PICKUP": 32
+    }
+   ],
+   [
+    6,
+    3,
+    [
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 2,
+     "BUILD_COOP": 0,
+     "PLACE": 4,
+     "PICKUP": 32
+    }
+   ],
+   [
+    8,
+    2,
+    [
+     "PLACE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 1,
+     "BUILD_COOP": 0,
+     "PLACE": 3,
+     "PICKUP": 32
+    }
+   ],
+   [
+    6,
+    2,
+    [
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 2,
+     "BUILD_COOP": 0,
+     "PLACE": 4,
+     "PICKUP": 32
+    }
+   ],
+   [
+    6,
+    3,
+    [
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 2,
+     "BUILD_COOP": 0,
+     "PLACE": 4,
+     "PICKUP": 32
+    }
+   ],
+   [
+    8,
+    2,
+    [
+     "PLACE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE",
+     "BUILD_PASTURE"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 1,
+     "BUILD_COOP": 0,
+     "PLACE": 3,
+     "PICKUP": 32
+    }
+   ]
+  ],
+  "idle_blocked": [
+   [
+    17,
+    0,
+    [
+     "FEED"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 2,
+     "PICKUP": 30
+    }
+   ],
+   [
+    17,
+    3,
+    [
+     "FEED"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 2,
+     "PICKUP": 30
+    }
+   ],
+   [
+    17,
+    0,
+    [
+     "FEED"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 2,
+     "PICKUP": 30
+    }
+   ],
+   [
+    17,
+    3,
+    [
+     "FEED"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 2,
+     "PICKUP": 30
+    }
+   ]
+  ],
+  "idle_verb_budget_spent": [
+   [
+    19,
+    0,
+    [
+     "PLACE"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 30
+    }
+   ],
+   [
+    19,
+    3,
+    [
+     "PLACE"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 30
+    }
+   ],
+   [
+    20,
+    0,
+    [
+     "PLACE"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 30
+    }
+   ],
+   [
+    19,
+    0,
+    [
+     "PLACE"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 30
+    }
+   ],
+   [
+    19,
+    3,
+    [
+     "PLACE"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 30
+    }
+   ],
+   [
+    20,
+    0,
+    [
+     "PLACE"
+    ],
+    {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 30
+    }
+   ]
+  ]
+ },
+ "reading_hint": "idle_needless dominates => the crop base died or was never big enough, chains cannot fix it; idle_claim_failure dominates => dispatch lost work that was there and funded, the dispatcher is the wall; idle_verb_budget_spent dominates => the plan under-budgeted the live verbs while other budget lines idled, the budget table is the wall"
+}
