@@ -107,7 +107,7 @@ def choose_action(view, worker, state, needs, budget_left, configuration):
                 return ["DIG"]
         return [task["verb"], *task.get("args", [])]
 
-    return frozen.step_toward(position, task["at"])[0][0]
+    return [frozen.step_toward(position, task["at"])[0][0]]
 
 
 def _wants_feed_replenishment(view, worker, needs, budget_left, load):
