@@ -1,0 +1,33 @@
+{
+ "schema_version": 1,
+ "kind": "card_decision",
+ "card": "CARD-MISSION-CHAIN-EXECUTOR-20260920",
+ "prereg": "src/agent/experiments/prereg/mission_chain_executor_20260920.json",
+ "decided_at_utc": "2026-09-20T12:12:00Z",
+ "verdict": "DECIDED_DISPATCH_DELIVERS_WORK_THE_PLANS_INCOME_LINE_DOES_NOT_SURVIVE_THE_MARKET",
+ "question_answered": "Can the frozen dispatch layer deliver the economics a plan already contains, once upkeep budgets and stock unloading are corrected? (P1c: engine seat-mean cash >= 50 percent of the plan model cash)",
+ "pre_run_amendments": "three, all before any candidate episode: idle trace moved the wall from order-carrier (claim failures only 3.1 percent) to the budget table; work-scale comparison showed the families hold a tenth of the base workload; the absolute cash gate was replaced by a model-relative one",
+ "fix_iteration_1": {
+  "change": "chain_dispatch: every carried item becomes unload-bound (wheat exempt only up to unfed animals at the carrying workers own tile); stock outranks a fresh claim",
+  "result_passes": "(a) work share 46.1 percent on B4 versus 12.3 percent frozen, matching the 48.7 percent base ceiling; budget-exhausted idle class eliminated (idle_needless 40 percent means obligations were completed, not starved); end-of-day carried stock 10-18 fell to 0-2 with shed 14-16 early season - the day-end-despawn stock death is fixed",
+  "result_fails": "(c) engine final cash 0.0 for B4 (gate >= 3,166), 0.0 for B1, 0.0 for B5 on dev seeds; income events arrive as 43-76 cash per pop from about day 8 onward, roughly one-twentieth of the modelled income lines"
+ },
+ "fix_iteration_2": "not applicable to the dispatch layer: with work share at ceiling and stock flowing to the shed, the remaining order-of-magnitude gap sits in the price/quantity the plan model books, not in claiming or ordering verbs",
+ "mechanism_conclusion": "Executor lane cleared on labour: the dispatch layer CAN deliver a plans work (46 percent at base ceiling) and, with the unload fix, its stock reaches the shed. What fails is the money line: the walk books harvest income at base price x 0.6 discount, and the shared-market engine pays about a twentieth of that at our sale timings and sizes. MODELING already declared the ledger makes no claim to simulate shared prices; this card measures the consequence. Every generation-channel card therefore died of the same compile-layer fantasy: an income line that the market does not pay.",
+ "correction_to_card_16_reading": "card 16 said the binding constraint is the executor realized throughput. Two-thirds of that attribution is superseded: the dominant turn-level cause was the plan under-budgeting its own upkeep (70.9 percent of turns), and the income shortfall is the market line, not walking or claiming. The decision (no family survived the screen) stands; the sentence about why is corrected.",
+ "bands_state": "800000-800015 and 800016-800047 untouched (P1 failed before any registered-band episode); sealed 500016-500047 and 600000-600047 remain closed",
+ "channel_status": "the offline-compiled whole-season programme is now fully attributed: budget mismatch (fixed), bag stock death (fixed), uncalibrated income line (open, belongs to ECON-01/MARKET-01 price-path calibration, not to a fourth generation card). Upload line stays STOP_AND_REPORT; nothing on this branch is uploadable",
+ "reusable_assets": [
+  "src/agent/experiments/mission_chain_executor/chain_dispatch.py + chain_entry.py (forced-unload executor, tests to run in follow-up)",
+  "tools/mission_chain_trace.py (per-turn idle attribution + end-of-day carry snapshots)",
+  "tools/mission_chain_income_probe.py (money delta beside SELL blocks)",
+  "tools/mission_chain_seed_walk.py (structured band walk, no data-value false positives)"
+ ],
+ "evidence": [
+  "src/agent/experiments/results/mission_chain_executor_20260920/idle_trace_dev.json",
+  "p1_chains_iter1.json",
+  "income_probe_b4.txt",
+  "income_probe_b1.txt"
+ ],
+ "portfolio_state": "STOP_AND_REPORT maintained on the upload line. Reopening generation requires an income line calibrated against realized engine price paths (a MARKET-01 measurement with its own preregistration), or operator direction"
+}
