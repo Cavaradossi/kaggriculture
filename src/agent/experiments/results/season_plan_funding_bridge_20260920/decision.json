@@ -1,0 +1,39 @@
+{
+ "schema_version": 1,
+ "kind": "card_decision",
+ "card": "CARD-SEASON-PLAN-FUNDING-BRIDGE-20260920",
+ "prereg": "src/agent/experiments/prereg/season_plan_funding_bridge_20260920.json",
+ "decided_at_utc": "2026-09-20T11:21:00Z",
+ "verdict": "DECIDED_NO_BRIDGE_PLAN_SURVIVES_THE_SCREEN",
+ "question_answered": "Does deferring the herd/land commitments behind wheat income (the funding bridge the joint-scale card named) let a generated whole-season plan reach base-scale economics?",
+ "g0_soundness": {
+  "plans_recorded": 5,
+  "episodes": 46,
+  "replay_equal": "all episodes byte-equal, cash equal",
+  "exception_fallback_turns": 0,
+  "notable_observation": "B2_scale_up finished 8/8 dev episodes at cash 0 although the registered conservative cash walk declared it feasible (worst point 995 at day 29); the walk model does not predict executor-realized cash"
+ },
+ "determinism_probe": "two separate single-worker processes over seeds 700000-700001 returned a byte-identical per_arm table",
+ "echo_arm": {"row": "ECHO_base_plan0", "clusters": 16, "mean_paired_cash_difference": 0.0, "positive_zero_negative": "0/16/0", "reading": "instrument exact-zero condition met; all arm numbers below are harness-trustworthy"},
+ "g1_screen": {
+  "band": "700000-700015 (registered fresh, screen half; confirm half 700016-700047 left untouched)",
+  "examiner": "tschinkel-router shelf row sha e83be8fa5291",
+  "seats": "dual-seat per cluster, PYTHONHASHSEED=0, 224 episodes, 0 crashes",
+  "per_arm_mean_paired_cash": {
+   "B3_service_tail": -97063.8,
+   "B5_small_herd": -97396.0,
+   "B1_wheat_first_late_herd": -97718.9,
+   "B4_control_day_zero_herd": -98913.3,
+   "B2_scale_up": -99029.6
+  },
+  "positive_clusters_any_arm": "0/16 on every arm",
+  "one_sided_95_lower_bounds": "-107.7k to -109.7k per arm",
+  "cluster_sd_range": "25.3k-25.9k"
+ },
+ "control_arm_reading": "B4 (day-zero herd, i.e. the base timing) is statistically indistinguishable from the bridge families (all around -98k); under this executor the commitment-timing axis is irrelevant - the deficit is the whole base economics, matching card 14's 7.5-11.2% work-share finding",
+ "mechanism_conclusion": "Third and final pricing of the generation channel: (1) fourteen card - four independent generated plans all ~-93k; (2) fifteen card - six joint-scale families all rejected at the compile gate; (3) this card - five families that PASS the registered compile gate still lose ~-98k in the engine, and the timing control shows passing the gate bought nothing. The binding constraint is not when commitments arrive in the manifest but the executor's realized throughput; manifest-level plan variation cannot move terminal cash while work share stays near two-tenths of the recording.",
+ "stop_condition_consumed": "prereg stop condition 2: no G1 survivor closes the generation channel on engine evidence; upload line records STOP_AND_REPORT",
+ "g2_not_opened": "confirm band 700016-700047 untouched, no candidate earned it",
+ "reusable_assets": ["tools/season_plan_bridge.py (dated-commitment compile-gate compiler)", "--band-base/--results-dir wiring on tools/season_plan_eval.py (next card can register its own band without touching statistics)"],
+ "portfolio_state": "STOP_AND_REPORT on the upload line: no self-research candidate passes preregistered gates; slots left exactly as found (latest-two = V50 56383801, Countering 56380573; current_incumbent_artifact_id remains null; no restore, no rotation)"
+}

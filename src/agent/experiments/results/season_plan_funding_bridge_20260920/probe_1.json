@@ -1,0 +1,103 @@
+{
+ "schema_version": 1,
+ "kind": "paired_rollout_season_plan",
+ "card": "CARD-SEASON-PLAN-GENERATION-20260920",
+ "prereg": "src/agent/experiments/prereg/season_plan_generation_20260920.json",
+ "run_at_utc": "2026-09-20T11:14:30+00:00",
+ "band": "screen",
+ "band_base": 700000,
+ "seeds": [
+  700000,
+  700001
+ ],
+ "seats": "one cluster per seed, cluster cash is the mean of seat-0 and swapped-seat episodes",
+ "examiner": {
+  "row": "tschinkel-router",
+  "path": "tests/fixtures/submissions/tschinkel/main.py",
+  "sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+ },
+ "base_package_actions_sha256": "e5d39340ff8b57eb26f1d447ac5064c3a3c9e9b86ac6b8a6f63a22933c573784",
+ "statistics": "cluster is one seed; two seats of one season enter one cluster as a mean, not as two samples; one-sided bound at quantile 1.6449",
+ "crash_count": 0,
+ "crashes": [],
+ "pythonhashseed_observed_in_workers": [
+  "0"
+ ],
+ "reference": {
+  "largest_cluster_standard_deviation": 27336.7,
+  "clusters_needed_to_resolve_1000_cash_at_that_spread": 2022
+ },
+ "per_arm": {
+  "B1_wheat_first_late_herd": {
+   "clusters": 2,
+   "mean_paired_cash_difference": -94934.5,
+   "cluster_standard_deviation": 27220.1,
+   "standard_error": 19247.5,
+   "one_sided_95_lower_bound": -126594.7,
+   "positive_on_clusters": 0,
+   "exactly_zero_on_clusters": 0,
+   "negative_on_clusters": 2,
+   "differences": [
+    -75687.0,
+    -114182.0
+   ]
+  },
+  "B2_scale_up": {
+   "clusters": 2,
+   "mean_paired_cash_difference": -95241.0,
+   "cluster_standard_deviation": 26919.6,
+   "standard_error": 19035.0,
+   "one_sided_95_lower_bound": -126551.7,
+   "positive_on_clusters": 0,
+   "exactly_zero_on_clusters": 0,
+   "negative_on_clusters": 2,
+   "differences": [
+    -76206.0,
+    -114276.0
+   ]
+  },
+  "B3_service_tail": {
+   "clusters": 2,
+   "mean_paired_cash_difference": -94401.0,
+   "cluster_standard_deviation": 27336.7,
+   "standard_error": 19330.0,
+   "one_sided_95_lower_bound": -126196.9,
+   "positive_on_clusters": 0,
+   "exactly_zero_on_clusters": 0,
+   "negative_on_clusters": 2,
+   "differences": [
+    -75071.0,
+    -113731.0
+   ]
+  },
+  "B4_control_day_zero_herd": {
+   "clusters": 2,
+   "mean_paired_cash_difference": -95104.5,
+   "cluster_standard_deviation": 27143.7,
+   "standard_error": 19193.5,
+   "one_sided_95_lower_bound": -126675.9,
+   "positive_on_clusters": 0,
+   "exactly_zero_on_clusters": 0,
+   "negative_on_clusters": 2,
+   "differences": [
+    -75911.0,
+    -114298.0
+   ]
+  },
+  "B5_small_herd": {
+   "clusters": 2,
+   "mean_paired_cash_difference": -94034.5,
+   "cluster_standard_deviation": 27220.1,
+   "standard_error": 19247.5,
+   "one_sided_95_lower_bound": -125694.7,
+   "positive_on_clusters": 0,
+   "exactly_zero_on_clusters": 0,
+   "negative_on_clusters": 2,
+   "differences": [
+    -74787.0,
+    -113282.0
+   ]
+  }
+ },
+ "duplicate_payloads_held_out": {}
+}
