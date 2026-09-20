@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "card": "CARD-PPO-FROM-BC-TAPE-EXECUTOR-20260921",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "train improvement, fresh screen band, fresh confirm band with heterogeneous examiner, then standard release verification",
+  "registered_at_utc": "2026-09-20T19:10:00Z",
+  "branch": "exp/win/ppo-executor-paired-gain",
+  "problem_map_contracts": ["POLICY-01", "EVAL-01", "TAPE-01", "SCHED-01", "ECON-01"],
+
+  "question": "Starting from the card-24 behaviour-cloned weights, does PPO with pure terminal-money reward turn the burned executor into a closed-loop policy that BEATS the shipped tape control by a funding-scale paired cash margin on fresh seeds?",
+
+  "why_this_is_the_unfinished_half": "Priority route 2 of the operator goal is BC pretrain THEN PPO fine-tune. Card 24 executed and priced the BC half: work decisions are learnable (0.897 work-verb agreement), pure imitation is closed-loop falsified with mechanism (covariate-shift PLANT spam 988 vs 239, cash 669 vs 81,762), and the registered stop condition correctly ended that card before PPO. The falsified thing is BC-alone equivalence, NOT PPO improvement: terminal-cash reward is exactly the signal that punishes the shift pathology. No gate of this card re-prices anything cards 20-24 decided: those priced plan choice, emission content, and imitation; this prices reward-driven closed-loop policy change over worker decisions on the shipped content.",
+
+  "transplanted_assets_audited_where": "tools/tape_executor_{actions,policy,trainer,teacher,diagnose}.py and the warm start bc_warm_start_parameters.json (sha256 6d1d1579e6b1e473, realised state width 80, vocabulary 41) come from branch exp/win/bc-ppo-tape-executor (cards coverage-pinned: 99.4 percent teacher-action coverage; T0 ledgers with zero crashes over 32 episodes). Selectively transplanted per repository rule because that branch is unmerged pending operator push.",
+
+  "rl_problem_specification": {
+    "agent": "same StudentNetwork as card 24 (pure-Python forward, mission memory, greedy argmax at evaluation and export), initialised from the BC warm start; PPO modifies only the parameter arrays",
+    "environment": "pinned kaggle-environments 1.32.7 kaggriculture; training opponents per batch declared mix: 50 percent frozen king-buy30-sell25 shelf row (seat-mixed), 25 percent shipped tape mirror, 25 percent current-BC-snapshot mirror (self-play component of route 2); market orders and the shipped repairs stay active exactly as in the entry (single change stays: worker decisions)",
+    "observation": "online-legal only, identical feature layout as the warm start (80 dims, candidate keys from engine-mirrored legality)",
+    "action": "per worker per step: one candidate from the enumerated legal set (moves, PASS, position-relative work verbs, PLANT crop, PICKUP/PLACE item, DROP); market emission untouched (declared scope; card 23 priced the market surface separately)",
+    "reward": "terminal own money per episode, gamma 1, no shaping, no intermediate bonuses (any shaping would confound the terminal-cash lesson about seed waste)",
+    "return_and_discount": "finite-horizon undiscounted terminal return; GAE(lambda 0.95) against the learned value head for variance reduction only",
+    "policy_value_model": "policy softmax over candidate scores (same arithmetic as export); value head linear on the 32-wide body; advantage normalised per update batch",
+    "transition_termination": "engine steps to DONE 718",
+    "exploration_exploitation": "on-policy sampling from the softmax during collection (temperature 1.0); greedy at checkpoint evaluation, screen, confirm, and in the exported package",
+    "learning_algorithm": "PPO clipped surrogate, numpy implementation reusing card 24 forward/backward machinery, adam lr 2.5e-4, clip 0.2, value coefficient 0.5, entropy bonus 0.01, 4 passes over each update batch, gradient subsample 20,000 worker-steps per update",
+    "hyperparameters": {
+      "updates": 150,
+      "episodes_per_update": 64,
+      "checkpoint_every_updates": 15,
+      "checkpoint_eval_clusters": 8,
+      "checkpoint_selection": "highest greedy mean cash on the checkpoint band; ties keep earlier",
+      "random_seed": 20260921,
+      "export": "best checkpoint weights exported through the same list-of-lists literal path, pure-Python inference, shipped-tape playback as exception fallback"
+    },
+    "evaluation_metrics_and_deployment_constraints": "paired cash difference per seed cluster versus the shipped control, dual seat averaged within cluster; crash/illegal count; verb and daily-cash census (tape_executor_diagnose instrument) on the best checkpoint; turn p99 under 10 ms measured in the run; behaviour fingerprint must differ from the control under the same probe protocol"
+  },
+
+  "fixed_parent_and_controls": {
+    "parent": "Git shipped entry at main ancestor 39e6268 (tapes as market layer, repairs, and fallback)",
+    "promotion_control": "the shipped entry unchanged",
+    "examiners": {
+      "training_and_screen": "king-buy30-sell25 shelf row",
+      "confirm": "tschinkel tests/fixtures/submissions/tschinkel/main.py"
+    }
+  },
+
+  "single_behaviour_change": "worker decisions come from the trained net; market emission, repairs, routing, and liquidation unchanged",
+
+  "data_splits_and_seed_bands": {
+    "checkpoint_eval_band": "1070048-1070055 (label consumption for checkpoint choice)",
+    "collection_band": "1070056-1070255 (collection consumption; episodes drawn across updates; determinism means repeats are new seeds not reuse)",
+    "train_improvement_band": "1070056-1070071 (evaluation consumption inside the training band; reporting gate)",
+    "screen_band": "1070256-1070271 (fresh, never played by any card)",
+    "confirm_band": "1070272-1070303 (fresh)",
+    "reserved_fresh": "1070304-1070511",
+    "already_consumed_here_not_reused": "1070000-1070015 and 1070032-1070047 by card 24; 1070016-1070031 reserved to card 24 lineage",
+    "walk_evidence": "card 24 walk covered 1070000-1070999 clean (2026-09-20T18:14Z); band_clean true"
+  },
+
+  "gates": {
+    "P0_pipeline_sanity": "BC snapshot replayed through the PPO runner on 2 checkpoint-band clusters lands within 2 percent of the card-24 T0 recorded cash for the same seeds (proves sampler/exporter parity; not an outcome gate)",
+    "P1_train_improvement": "best checkpoint vs shipped control, 16 clusters dual seat: mean paired cash difference strictly positive. Zero does not pass; this is a reporting gate before spending the fresh bands",
+    "P2_screen": "fresh 16 clusters dual seat king examiner: mean >= +2,000 AND one-sided 95 percent lower bound > 0 AND >= 11/16 clusters positive AND zero crashes AND turn p99 < 10 ms",
+    "P3_confirm": "fresh 32 clusters dual seat tschinkel: mean > 0 AND one-sided 95 percent lower bound > 0; only confirmation authorises packaging",
+    "release": "SUBMIT_CHECKLIST plus the four extra upload rules (prereg first; strict closed-loop gates; same-probe behaviour identity check; live latest-two and quota read). Upload date is a future day: quota on 2026-09-20 was consumed by the parallel session's V53"
+  },
+
+  "budget": "episode wall cost: student forward ~1.5 s plus engine ~3.8 s single-core, examiners in-process for collection: 9,600 collection episodes (150 x 64) ~ 1.4 wall hours at 12 workers; gradient work ~ 30 min; checkpoint and gate playthroughs ~ 500 episodes. Hard caps: 12,000 collection episodes, 5 wall hours, lowered worker count if the pool shows memory pressure (spawn pool sized to free RAM). Overruns disclosed in the decision file.",
+
+  "stop_conditions": [
+    "1. P1 after the full 150-update run is not strictly positive: DECIDED_PPO_NO_GAIN_OVER_SHIPPED_WORKER_DECISIONS - closes route 2 with a number; no fresh bands are spent.",
+    "2. P2 fails mean or lower-bound or positive-cluster line: DECIDED, no P3, no packaging; the screen band becomes consumed and declared.",
+    "3. P2 passes and P3 fails: DECIDED_NO_CONFIRMED_GAIN with the divergence reported.",
+    "4. Any crash or illegal action appearing in screen/confirm playthroughs: candidate dead (repair attempts on the exporter capped at three, gate lines untouched).",
+    "5. Collection budget exhaustion before P1 positive: stop at 12,000 episodes and report the best checkpoint honestly; no budget extension without recording."
+  ],
+
+  "known_risks_disclosed_before_running": [
+    "Ceilings measured for labour re-optimisation on the same activity set (card 11 walking waste 1.26 percent; card 12 exact resequencing 10.89 percent) say gains must come from changed ARRIVAL and shed state ordering, not from shorter paths; PPO may discover none - the honest prior is that the ceiling for pure re-scheduling is small and this card bets on reward fixing covariate shift, not on beating those ceilings by routing.",
+    "The tape's economics dominate outcomes: a worker-policy that merely stops wasting time may land far below 80,000 cash; the +2,000 funding line already excludes cosmetic wins.",
+    "Sparse terminal reward over 748 steps with 24 agents is a hard credit-assignment problem at 9,600 episodes; if PPO fails here, the failure mode is credit assignment, not the architecture's deployability (already proven)."
+  ],
+
+  "deliverables": [
+    "tools/tape_executor_ppo.py (collection sampler with declared opponent mix, GAE+clip updates on the numpy mirror, resumable collection ledger, checkpoint exporter)",
+    "src/agent/experiments/results/ppo_from_bc_executor_20260921/ (p0..p3 jsons, collection and evaluation ledgers excluding raw matrices and packages, decision.json)",
+    "candidate package folder (kept out of Git like card 24) with parameter sha and behaviour fingerprint recorded in the report",
+    "RESEARCH closing section whatever the outcome"
+  ]
+}
