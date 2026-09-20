@@ -39,7 +39,8 @@
    "source_bytes": 775828,
    "training_framework_imports": [],
    "corrupt_observation_returns_schema_valid": true,
-   "caveat_recorded": "module-level 'import kagg_native' seen in the template; not a training framework so the registered criterion passes, but its resolution outside Kaggle notebooks is unverified here"
+   "caveat_recorded": "module-level 'import kagg_native' seen in the template; not a training framework so the registered criterion passes, but its resolution outside Kaggle notebooks is unverified here",
+   "caveat_resolved_20260920T1627Z": "'import kagg_native' sits inside a try/except optional-import block at template line 122 and the module is not installed in the pinned venv, so the template ran its pure-Python fallback path throughout gate 1; no development-only dependency claim survives - the gate 4 pass stands with the caveat closed by verification."
   }
  },
  "mechanism_reading": [
