@@ -415,12 +415,52 @@
       "license_review": "UNVERIFIED",
       "evidence": "src/agent/experiments/results/oss_v49_screen_20260919/decision.json",
       "note": "Isolated Ahmed V49 source reproduction. Local promotion screen against in-slot V46 passed 16W/0D/0L seed clusters with Wilson lower 0.806; package-level result does not prove the funded-sale mechanism causal value or online convergence."
+    },
+    {
+      "artifact_id": "ART-OSS-PEAK-FARM-20260920",
+      "submission_ids": [
+        "56380562"
+      ],
+      "canonical_sha256": "7d45ce3547c1264b8c54b4f17c58e7634cbd5d02104c11aab380722f67b47b3b",
+      "canonical_sha256_v1": "21b28c835349e3b56fd18a212e2612da824558d8f7c8f229abd6fec2b5c3c9c3",
+      "canonical_sha256_v2": "3bdffa9dbdf006049c3611450979c374b1bdc221b31b7f52707b44c695e3af64",
+      "canonical_sha256_v3": "7d45ce3547c1264b8c54b4f17c58e7634cbd5d02104c11aab380722f67b47b3b",
+      "source_sha256": "125c113fe74dc4dc4954d7c4b548b8fa9ad99bcb812167725ee5ee1ec28fc8c3",
+      "source": "dist/oss-peak-farm-20260920.tar.gz",
+      "package_commit": null,
+      "behavior_fingerprint": "744cab3a190af12a9094cd2dfe82d35230297367b70542220c7f52a637ae87a5",
+      "source_tag": null,
+      "status": "PENDING",
+      "restore_eligible": false,
+      "license_review": "UNVERIFIED",
+      "evidence": "src/agent/experiments/results/oss_20260920_v49_screen/decision.json",
+      "note": "Observation challenger uploaded by explicit operator override because the local 8-seed gate is low-power for small effects. Local screen vs V49 was 6W/0D/2L seed clusters, 12W/0D/4L games, 0 crash; this is not a strict promotion-gate pass. Uploaded as 56380562 on 2026-09-20T04:38:43.027000+00:00."
+    },
+    {
+      "artifact_id": "ART-OSS-COUNTERING-BIG3-20260920",
+      "submission_ids": [
+        "56380573"
+      ],
+      "canonical_sha256": "15ffe6357d77e1eebbc65077ee5f282f493139fbd8622bac55edd0658b1889a6",
+      "canonical_sha256_v1": "2d32fb0c8a733d70e37b7169ff0951be11b1e0cc811f77e7c1bd0e722c4fe61f",
+      "canonical_sha256_v2": "8dc68817d395e72e0efd8303b3429fe528d0ec77c009b5379be73992d2a84b95",
+      "canonical_sha256_v3": "15ffe6357d77e1eebbc65077ee5f282f493139fbd8622bac55edd0658b1889a6",
+      "source_sha256": "bd5edbf3974b6c703239c85f3dcd4067cfe19ddb6610886edb5a11446161da0e",
+      "source": "dist/oss-countering-big3-20260920.tar.gz",
+      "package_commit": null,
+      "behavior_fingerprint": "826d85f3b6b81b04baf6f43f948e2bd74e4a57420af3bf9b3d58deb347f60fab",
+      "source_tag": null,
+      "status": "PENDING",
+      "restore_eligible": false,
+      "license_review": "UNVERIFIED",
+      "evidence": "src/agent/experiments/results/oss_20260920_v49_screen/decision.json",
+      "note": "Observation challenger uploaded by explicit operator override because the local 8-seed gate is low-power for small effects. Local screen vs V49 was 5W/0D/3L seed clusters, 10W/0D/6L games, 0 crash; this is not a strict promotion-gate pass. Decoded source and seed-0 behavior digest duplicate laveshjadon/kagriculture-winning-notebook. Uploaded as 56380573 on 2026-09-20T04:39:17.517000+00:00."
     }
   ],
   "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
   "anchor_submission_ids": [
-    "56289850",
-    "56280528"
+    "56380573",
+    "56380562"
   ],
-  "anchor_captured_at": "2026-09-17T01:12:16.1088270Z"
+  "anchor_captured_at": "2026-09-20T04:39:17.517000+00:00"
 }
