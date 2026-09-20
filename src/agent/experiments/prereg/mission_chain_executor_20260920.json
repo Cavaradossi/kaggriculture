@@ -1,0 +1,36 @@
+{
+ "schema_version": 1,
+ "kind": "preregistration",
+ "card": "CARD-MISSION-CHAIN-EXECUTOR-20260920",
+ "registered_at_utc": "2026-09-20T11:35:30Z",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "P1 work-share gate -> G0 self-record + replay equivalence -> G1 16-cluster screen -> G2 32-cluster confirm on the heterogeneous examiner -> G3 release verification; every stage gate as registered, none skippable",
+ "portfolio_rule_invoked": "after the three negative generation-channel cards the upload line stands at STOP_AND_REPORT (kept); research continues under the three-choice rule with a PRODUCTION_CANDIDATE on the one axis the third card isolated causally, not a fourth plan-content card",
+ "problem_map_contracts": ["SCHED-01", "ASSIGN-01", "TAPE-01", "EVAL-01"],
+ "observation": "CARD-SEASON-PLAN-FUNDING-BRIDGE closed the plan-content channel on engine evidence. Its control arm B4 ran the base-timing commitments through our pipeline and lost -98,913 like every bridge family: with schedule content held at base timing the deficit survives, so what is missing is not what the plan says but how worker time is realized. Card 11 priced the inherited tape's own slack at 1.26% (48.7% work share is near the physical ceiling for that work set); card 14 recorded our quota-dispatched executor at 7.5-11.2% work share; card 10 concluded the plan lives in the sequence, not the totals.",
+ "hypothesis": "The deficit is carried by per-worker mission order. A compiler that precomputes, offline, each worker's dated chain of verb+tile waypoints (consecutive-step route distances checked with the pinned BFS, water/fertilize/harvest deadlines placed at legal ticks, daily crew capacity and fib hire cost respected), consumed by a dispatcher that only pops the next chain item and walks toward it, recovers realized work share toward the ceiling and with it base-scale economics.",
+ "falsifiable_prediction_P1": {
+  "statement": "On dev recording worlds, the chain executor realizes work-verb share >= 35 percent of worker turns (classifier: tools/tape_walking_census.py categories), zero illegal actions, zero exception-fallback turns, and seat-mean terminal cash >= 45,000 on 4 paired dev seeds (half of the pinned 90,176 noise-band mean).",
+  "dissociation_reported": "if work share reaches 35 percent but cash stays below 45,000, that is still a finding: the recorded correlation between work share and catastrophe (card 14 census) does not extend causally through chains, and the card reports it without rerouting the threshold",
+  "fix_budget": "two registered repair iterations as in card 10; after the second failed P1 the lane closes, thresholds are never retuned post hoc"
+ },
+ "unique_change": "dispatch consumes precomputed per-worker chains; the macro commitment family is held FIXED at the B4 base-timing schedule from the closed card-16 manifest so plan content cannot co-vary; market blocks, cash-walk constants, evaluator, tape splice path, clustering and echo protocol are frozen from cards 14/16",
+ "inputs_outputs": {
+  "in": "B4 commitment schedule (card 16 manifest), engine pin kaggle-environments 1.32.7, base actions.json for the inherited shop router, BFS route bounds",
+  "out": "tools/mission_chain_compiler.py emitting per-worker dated chains; chain-executing PlanPolicy (fork of season_plan_generation/plan_entry.py reusing dispatch.py unchanged); recorded 719-step tapes under the established pre-shell tape contract"
+ },
+ "data_split": "dev seeds 1-12 for P1/G0 only; registered screen band 800000-800015 and confirm band 800016-800047 (structured registry walk clean, file: src/agent/experiments/results/mission_chain_executor_20260920/seed_band_registry_walk.json); the sealed 500016-500047 and 600000-600047 bands and the untouched card-16 confirm half stay closed",
+ "metrics": "P1: work share, illegal count, exception-fallback count, seat-mean cash; G1/G2: paired cash difference per seed cluster (both seats enter one cluster as a mean), one-sided 95 percent lower bound at z=1.6449, echo arm exact zero required before any arm number is read",
+ "examiners": "screen: tschinkel-router shelf row (tests/fixtures/submissions/tschinkel/main.py, sha e83be8fa...); confirm: king-buy30-sell25 shelf row (tests/fixtures/opponents/king-buy30-sell25/main.py, sha 708a5f03...); promotion control at G3: the Git-entry base package, preregistered direct H2H, no substitute",
+ "budget": "build under one day of this session's wall clock; evaluation at most 640 episodes total (screen 16 clusters x <=4 arms x 2 seats + confirm 32 clusters x survivors x 2 seats + probes), about 5 s per episode with 4 spawn workers; deterministic PYTHONHASHSEED=0, IsolatedFileAgent per episode for the examiner",
+ "continue_conditions": "P1 pass -> G0; G0 sound (byte-equal replay, supported worlds, echo tape present) -> determinism probe -> G1; a positive G1 arm with lower bound above zero -> G2; G2 confirmation -> G3 release verification including the license-attribution precondition",
+ "stop_conditions": [
+  "echo arm nonzero on any run: instrument fault, fix before any number is used",
+  "P1 fails after the two registered fix iterations: verdict DECIDED_CHAIN_EXECUTOR_DOES_NOT_RECOVER, the realization lane closes and with it the last self-research build lane this portfolio can fund; report STOP_AND_REPORT naming what evidence would reopen (a demonstrated work-share recovery on any instrument other than chains)",
+  "G1 screen without survivor: engine evidence closes the lane, same verdict family; no G2 episodes opened",
+  "any threshold change after results are seen voids the card; label UNREGISTERED_POSTHOC and restrict conclusions"
+ ],
+ "deliverables": ["prereg (this file)", "tools/mission_chain_compiler.py + chain-executing PlanPolicy + t0 tests", "g0 record + probes + g1/g2 evaluation json", "decision.json", "docs/RESEARCH.md registration and decision sections"],
+ "known_limits_declared_up_front": "the base tape's economics partly run through its exact market timing, which chains do not re-derive; if cash recovers only partially this card does not conclude the whole executor theory, only that dated chains carry the sequence deficit as far as they go; the inherited Apache attribution debt still fail-closes any upload on this line until cleared, and G3 cannot be declared passed while it stands"
+}
