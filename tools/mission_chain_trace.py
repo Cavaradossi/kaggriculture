@@ -26,14 +26,20 @@ if ROOT not in sys.path:
 from src.agent.experiments.season_plan_generation import dispatch  # noqa: E402
 
 
-def trace_episode(plan, seed, examiner_path, max_steps=None):
+def trace_episode(plan, seed, examiner_path, chain_entry_flag=True):
+    global CHAIN_ENTRY
+    CHAIN_ENTRY = chain_entry_flag
     """Play one season with an instrumented act() and return per-cause turn counts."""
     from kaggle_environments import make
     from tools.isolated_file_agent import IsolatedFileAgent
     from src.agent.experiments.season_plan_generation import plan_entry
+    from src.agent.experiments.mission_chain_executor import chain_entry
 
-    policy = plan_entry.PlanPolicy(plan)
+    policy = (chain_entry.ChainPlanPolicy(plan) if CHAIN_ENTRY
+                                             else plan_entry.PlanPolicy(plan))
     stats = collections.Counter()
+    realized_verbs = collections.Counter()
+    end_of_day = {}
     samples = collections.defaultdict(list)
     budget_end_of_day = {}
 
@@ -87,6 +93,15 @@ def trace_episode(plan, seed, examiner_path, max_steps=None):
                                 [step, worker, [n["verb"] for n in needs[:5]], dict(memory["budget"])])
         if step % 24 == 23:
             budget_end_of_day[day] = {k: int(v) for k, v in memory["budget"].items() if v}
+            # End-of-day carried stock is destroyed when the crew disbands, so anything still in a
+            # bag at this tick is income the model counted and the engine will never see.
+            carried = sum(sum(dispatch.carrying(bag).values()) for bag in view["inventories"])
+            shed_total = sum(view["shed"].values())
+            end_of_day[str(day)] = {"carried": carried, "shed": shed_total,
+                                    "money": float(observation["farms"][observation["player"]]["money"])}
+        verb_seen = sum(stream[0] == "HARVEST" for stream in
+                        [action["farmer"], *action.get("hands", [])])
+        realized_verbs["HARVEST"] += verb_seen
         return action
 
     policy.act = instrumented
@@ -99,7 +114,8 @@ def trace_episode(plan, seed, examiner_path, max_steps=None):
         environment.run([ours, examiner])
     final = environment.steps[-1][0]
     observation = final.get("observation") if isinstance(final, dict) else final.observation
-    return stats, dict(budget_end_of_day), samples, float(observation["farms"][0]["money"])
+    return stats, dict(budget_end_of_day), samples, float(observation["farms"][0]["money"]), \
+        dict(end_of_day), dict(realized_verbs)
 
 
 def main():
@@ -122,13 +138,16 @@ def main():
     total = collections.Counter()
     all_samples = {}
     days_seen = {}
+    carry_seen = {}
     cashes = {}
     for seed in [int(s) for s in args.seeds.split(",") if s.strip()]:
-        stats, budget_end, samples, cash = trace_episode(plan, seed, args.examiner)
+        stats, budget_end, samples, cash, end_of_day, realized = trace_episode(
+            plan, seed, args.examiner)
         total.update(stats)
         for key, rows in samples.items():
             all_samples.setdefault(key, []).extend(rows[:3])
         days_seen[str(seed)] = {d: remaining for d, remaining in budget_end.items() if remaining}
+        carry_seen[str(seed)] = {d: snap for d, snap in sorted(end_of_day.items(), key=lambda kv: int(kv[0]))[:14]}
         cashes[str(seed)] = cash
         print("seed %d: %s cash %.0f" % (seed, dict(stats), cash), flush=True)
 
@@ -141,6 +160,7 @@ def main():
         "budget_left_by_day_sample": {seed: {str(day): budget for day, budget in
                                              list(days_seen[seed].items())[:8]}
                                       for seed in days_seen},
+        "end_of_day_snapshots": carry_seen,
         "examples": all_samples,
         "reading_hint": "idle_needless dominates => the crop base died or was never big enough, "
                         "chains cannot fix it; idle_claim_failure dominates => dispatch lost work "
