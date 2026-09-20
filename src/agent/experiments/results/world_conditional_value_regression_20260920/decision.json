@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "card_decision",
+  "card": "CARD-WORLD-CONDITIONAL-VALUE-REGRESSION-20260920",
+  "prereg": "src/agent/experiments/prereg/world_conditional_value_regression_20260920.json",
+  "decided_at_utc": "2026-09-20T16:05:00Z",
+  "verdict": "DECIDED_REJECT_NO_EXPLOITABLE_WORLD_CONDITIONAL_SIGNAL",
+  "stop_condition_fired": "stage 1 out-of-band gate fails on both preregistered feature sets; no Stage P, no promotion, no upload",
+  "question_answered": "does a ridge value regression on the pre-fork observable state capture part of the +5.7k hindsight oracle that the pair-keyed selector could not?",
+  "answer": "No. It improves substantially on the pair selector but remains below base, and the shortfall is not a resolution artefact.",
+
+  "structural_facts_measured_first": {
+    "tape_fork_point": "from actions.json: the 13 tapes are byte-identical for steps 0..69, first_divergent_step=70, still share 12 of 13 prefixes at step 143, and only fan out from step 145. Steps 0..69 are therefore strictly shared across all arms; step 143 is shared for 12 of 13 arms (plan1 diverges at step 70).",
+    "consequence": "features captured on the base arm's trajectory are legitimate selector input for the other arms, which is what makes reusing the stored labels valid"
+  },
+
+  "stage0_identity": {
+    "episodes_replayed": 96,
+    "seeds": "960000-960047 both seats",
+    "base_cash_matches_stored_label_exactly": "96 of 96",
+    "gate": "PASS",
+    "note": "the replayed base rewards reproduce the ceiling card's stored base labels to the cent, so feature rows and labels refer to the same worlds"
+  },
+
+  "instrument_self_check": {
+    "oracle_confirm_mean_cluster_averaged": 6047.9,
+    "ceiling_card_reported": 5694.6,
+    "oracle_agreement": "same order and sign; the residual difference is an aggregation convention (this card averages the per-seat hindsight maxima within a seed), not a data disagreement",
+    "pair_selector_confirm_mean_this_instrument": -6165.8,
+    "ceiling_card_reported_pair_selector": -963.4,
+    "pair_selector_disagreement_is_a_limit": true,
+    "pair_selector_disagreement_note": "this card's re-implementation picks the single highest train gain per ordered pair, which is not identical to the ceiling card's fitted selector. The two numbers are therefore not comparable, and this card's pair figure must not be cited as a re-measurement of the ceiling card's -963."
+  },
+
+  "stage1_results": {
+    "funding_line": "out-of-band confirm mean gain >= +1000 cash AND positive cluster share >= 0.25",
+    "step_69_features": {
+      "clusters": 48,
+      "mean_gain_vs_base": -534.8,
+      "one_sided_95_lower": -1379.3,
+      "positive_cluster_share": 0.0,
+      "gate": "FAIL"
+    },
+    "step_143_features": {
+      "clusters": 48,
+      "mean_gain_vs_base": -5666.1,
+      "one_sided_95_lower": -8924.2,
+      "positive_cluster_share": 0.219,
+      "gate": "FAIL"
+    },
+    "reading": "the richer step-143 snapshot is markedly WORSE out of band (-5,666 vs -535) while having a higher in-cluster positive share, which is the signature of fitting 68 features on 32 training cells. Regularisation strength was chosen by preregistered inner cross-validation on the train band only, so this is not a tunable knob on this card."
+  },
+
+  "power_analysis": {
+    "step_69_standard_error": 512,
+    "clusters": 48,
+    "resolution_achieved": "a 95% one-sided lower bound detects about +842 cash, so the design CAN resolve the +1000 funding line",
+    "conclusion": "the failure is therefore NOT insufficient power. The out-of-band mean is genuinely negative; more seeds on this design would only tighten the interval around a negative number."
+  },
+
+  "useful_finding_that_survives": {
+    "statement": "the ridge selector on rich pre-fork features is far better than the pair-keyed selector under the SAME instrument and the SAME labels: -535 versus -6,166, an improvement of about +5,631 cash.",
+    "why_it_matters": "the ceiling card closed the pair-conditional route and named a variance-reduced value regression as the alternative. This card executed that alternative and shows the direction was right in kind but insufficient in magnitude: pair keys carry almost no world information, and general observable state carries more, yet still not enough to beat the shipped router.",
+    "boundary": "measured with one preregistered model family (ridge), one frozen 68-field feature set, and one examiner (Tschinkel). It does not measure a nonlinear model, a much larger label set, or a different examiner."
+  },
+
+  "hard_prohibitions_honoured": [
+    "did not add features after seeing results",
+    "did not refit on the confirm band",
+    "did not try other model families on this card",
+    "did not reuse the label bands as a fresh evaluation band",
+    "no upload, no slot rotation, no change to production"
+  ],
+
+  "portfolio_state": "STOP_AND_REPORT maintained on the upload line. Two independent routes are now priced closed with different instruments: generating new season plans (six generations, 90-100k below base, generations did not improve on each other) and selecting among the shipped tapes with pre-fork public state (this card). The hindsight oracle of about +6k remains uncollected and is the only measured headroom left on the chassis.",
+
+  "next_question_for_portfolio": "the remaining untried variant is not another feature set but a different estimator and a much larger label set: a variance-reduced or nonlinear value model fitted on a freshly registered band (hundreds of clusters, cheap at about 5 seconds per episode) and evaluated on a disjoint fresh band. That is a new preregistration with its own funding line; it must not be run as more seeds on this card.",
+
+  "reusable_assets": [
+    "tools/world_conditional_feature_capture.py (monkey-patch capture; writes no source copy into the tree)",
+    "tools/world_conditional_stage1.py (identity gate, oracle and pair reference statistics, ridge selection, power analysis)",
+    "src/agent/experiments/results/world_conditional_value_regression_20260920/features.json (48 clusters x 2 seats x 2 shared-prefix cut points)"
+  ],
+  "evidence": [
+    "src/agent/experiments/results/world_conditional_value_regression_20260920/{features.json,stage1_step69.json,stage1_step143.json,decision.json}"
+  ]
+}
