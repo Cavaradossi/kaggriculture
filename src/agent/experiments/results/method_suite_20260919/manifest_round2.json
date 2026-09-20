@@ -1,0 +1,32 @@
+{
+ "schema_version": 1,
+ "kind": "special_action_round2_manifest",
+ "captured_at": "2026-09-20T00:43:03.944005+00:00",
+ "source": "operator approval 2026-09-20: retrain the selection lane with coarser contexts and more own-paired cells; downloads of public replays are explicitly not the training data",
+ "question": "in some coarse opening scenario, does one of the four least-bad arms beat the base tape when measured on unseen seeds",
+ "arms": [
+  "control",
+  "wheat-down",
+  "mix-to-straw",
+  "mix-split",
+  "herd-minus1"
+ ],
+ "arm_selection_rule": "arms with any positive paired cell in round one, plus the near-flat wheat-down; frozen before any round-two game",
+ "contexts": {
+  "definition": "whether YARN_STORE is among the first two shops x money tercile at step 144",
+  "bucket_count": 6,
+  "tercile_bounds": "computed from round-one live cells only, then frozen into the compiled table"
+ },
+ "training_seeds": "35024-35071 (new 48 dev seeds), both examiners, both seats, all five arms = 960 paired games",
+ "holdout_seeds": "7401-7432 (never touched), policy package versus control = 256 games",
+ "decision_rule": {
+  "scenario_gain": "a bucket-arm pair with >= 8 training cells, mean paired shift > 2 standard errors, positive in both holdout halves, zero crash and zero illegal; only such pairs may enter the compiled policy",
+  "lane_result_positive": "at least one scenario_gain survives holdout",
+  "lane_result_closed": "none survives: the window-edit x selection-learning channel closes at demonstrated power, and learning resumes only on plan content supplied by the queue lane",
+  "no_inconclusive_rewrite": "reported standard errors bound what remains undetectable"
+ },
+ "budget": {
+  "new_games": "<= 1300",
+  "running_total_after": "under 4300 of the 12000 cap"
+ }
+}

@@ -219,18 +219,17 @@ def command_packages():
     return 1 if bad or not report["determinism"]["stable"] else 0
 
 
-def command_screen(workers, seeds=None):
+def command_screen(workers, seeds=None, arms=None, split="screen"):
     examiner_hashes = {name: sha256(path) for name, path in EXAMINERS.items()}
     job_list = []
-    arms = list(ARMS)
     for seed in (seeds or DEV_SEEDS):
         for examiner in EXAMINERS:
             for seat in (0, 1):
-                for arm in arms:
+                for arm in (arms or list(ARMS)):
                     job_list.append((arm, examiner, seed, seat))
-    ran = run_jobs("screen", job_list, workers)
-    print("screen: %d new games, %d total logged; examiner hashes %s"
-          % (ran, total_games_logged(), json.dumps(examiner_hashes)[:80]))
+    ran = run_jobs(split, job_list, workers)
+    print("%s: %d new games, %d total logged; examiner hashes %s"
+          % (split, ran, total_games_logged(), json.dumps(examiner_hashes)[:80]))
     return 0
 
 
@@ -369,6 +368,8 @@ def main():
     parser.add_argument("command", choices=("packages", "screen", "summarize", "confirm"))
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--seeds", default="", help="override dev seeds for screen, e.g. 35008-35023")
+    parser.add_argument("--arms", default="", help="comma list; default every arm")
+    parser.add_argument("--split", default="screen", help="jsonl split name for screen runs")
     arguments = parser.parse_args()
     workers = max(1, min(arguments.workers, 16))
     if arguments.command == "packages":
@@ -378,7 +379,8 @@ def main():
         if arguments.seeds:
             lo, hi = arguments.seeds.split("-")
             seeds = list(range(int(lo), int(hi) + 1))
-        return command_screen(workers, seeds)
+        arms = [a.strip() for a in arguments.arms.split(",") if a.strip()] or None
+        return command_screen(workers, seeds, arms, arguments.split)
     if arguments.command == "summarize":
         return command_summarize()
     return command_confirm(workers)
