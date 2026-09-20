@@ -443,9 +443,20 @@ RNG_NEUTRAL = {name for name, (_apply, rng) in ARMS.items() if rng == "neutral"}
 # fail-closed validator
 
 
-def validate_variant(name, parent, variant):
-    """Every check is independent and adds a problem string on failure; empty list means accept."""
+def validate_variant(name, parent, variant, window=None):
+    """Every check is independent and adds a problem string on failure; empty list means accept.
+
+    window=None is the named-beam contract (tape-0 rows 144..239 plus the declared placement
+    follow-through). A pair (lo, hi) opens a plain editable band with no follow-through scope,
+    used by the second-window jitter probe.
+    """
     problems = []
+    if window is not None:
+        allowed_steps = set(range(window[0], window[1] + 1))
+        follow_through = None
+    else:
+        allowed_steps = set(range(WINDOW_START, WINDOW_END + 1)) | set(range(FOLLOW_START, FOLLOW_END + 1))
+        follow_through = (FOLLOW_START, FOLLOW_END)
     if len(variant) != len(parent) or any(len(a) != len(b) or len(a) != 719 for a, b in zip(variant, parent)):
         return ["shape: not 13 tapes of 719 steps"]
     for index, (tape_p, tape_v) in enumerate(zip(parent, variant)):
@@ -454,11 +465,11 @@ def validate_variant(name, parent, variant):
         if tape_p != tape_v:
             problems.append("tape %d changed but only tape 0 may change" % index)
     changed_steps = [step for step in range(719) if variant[0][step] != parent[0][step]]
-    allowed = set(range(WINDOW_START, WINDOW_END + 1)) | set(range(FOLLOW_START, FOLLOW_END + 1))
+    allowed = allowed_steps
     stray = [step for step in changed_steps if step not in allowed]
     if stray:
         problems.append("rows outside the declared window changed: %s" % stray[:6])
-    for step in range(FOLLOW_START, FOLLOW_END + 1):
+    for step in range(*(follow_through or (0, 0))):
         row_p, row_v = parent[0][step], variant[0][step]
         if row_p == row_v:
             continue
@@ -496,9 +507,14 @@ def validate_variant(name, parent, variant):
             step_v = int(prefix_v.argmin())
             problems.append("step %d: %s seed ledger goes negative (%d)" % (step_v, crop, low))
     # market order slots, after the entry point's early-sale append (next step's non-wheat/fert SELL kinds)
+    # The shipped tape already runs 11-12 orders on many day10-27 rows and lets the entry truncate
+    # them, so an absolute cap would be wrong: only flag a row the arm made longer than the parent's.
     products = ("WHEAT", "CARROT", "TOMATO", "STRAWBERRY", "MELON", "EGG", "MILK", "WOOL", "FERTILIZER")
-    for step in range(144, 240):
+    for step in range((window or (144, 239))[0], (window or (144, 239))[1]):
         orders = variant[0][step].get("market") or []
+        parent_orders = parent[0][step].get("market") or []
+        if len(orders) <= len(parent_orders):
+            continue
         kinds = {order[1] for order in orders if order and order[0] == "SELL" and len(order) > 1}
         extra = 0
         if step + 1 < 719:
@@ -511,11 +527,11 @@ def validate_variant(name, parent, variant):
             problems.append("step %d: %d orders would exceed the ten-slot cap after the early-sale append"
                             % (step, len(orders) + extra))
     # land: never earlier than the parent, never doubled
-    buys = [step for step in range(144, 240)
+    buys = [step for step in range((window or (144, 239))[0], (window or (144, 239))[1] + 1)
             for order in variant[0][step].get("market") or [] if order and order[0] == "BUY_LAND"]
     if len(buys) > 1:
         problems.append("more than one BUY_LAND inside the window: %s" % buys)
-    if buys and buys[0] < 150:
+    if buys and window is None and buys[0] < 150:
         problems.append("BUY_LAND moved earlier than the parent, where cash cannot cover it")
     return problems
 
@@ -524,10 +540,10 @@ def arm_rng_class(name):
     return ARMS[name][1]
 
 
-def write_package(name, folder):
+def write_package(name, folder, window=None):
     """One candidate package: mutated actions.json + verbatim entry point and license."""
     tapes, changed, applied = build_variant_tapes(name)
-    problems = validate_variant(name, base_tapes(), tapes)
+    problems = validate_variant(name, base_tapes(), tapes, window=window)
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, "actions.json"), "w", encoding="utf-8") as handle:
         json.dump(tapes, handle, separators=(",", ":"))
