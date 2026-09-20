@@ -38,7 +38,8 @@ def test_v50_queue_excludes_modules_already_present_in_parent():
     assert by_id["weedlag"]["queueable"] is False
     assert by_id["terminal_dominance_certificate"]["status"] == "PRESENT_IN_PARENT"
     assert by_id["terminal_dominance_certificate"]["queueable"] is False
-    assert by_id["anti_wheat_shock"]["queueable"] is True
+    assert by_id["anti_wheat_shock"]["queueable"] is False
+    assert by_id["anti_wheat_shock"]["status"] == "BLOCKED_INTERFACE"
 
 
 def test_matrix_uses_extensible_statuses_without_rewriting_old_tools():
@@ -48,7 +49,7 @@ def test_matrix_uses_extensible_statuses_without_rewriting_old_tools():
     assert "INCONCLUSIVE_LOW_POWER" in matrix["statuses"]
     v50_cells = {row["module_id"]: row["cells"]["V50"] for row in matrix["rows"]}
     assert v50_cells["h5_sale_race"] == "PRESENT_IN_PARENT"
-    assert v50_cells["anti_wheat_shock"] == "NOT_TESTED"
+    assert v50_cells["anti_wheat_shock"] == "BLOCKED_INTERFACE"
     assert v50_cells["lightgbm_xgboost_selector"] == "BLOCKED_INTERFACE"
 
 

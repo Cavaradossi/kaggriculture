@@ -1,27 +1,13 @@
 {
   "schema_version": 1,
   "kind": "strategy_module_compose_plan",
-  "captured_at": "2026-09-20T07:45:54.685300+00:00",
+  "captured_at": "2026-09-20T08:58:44.577854+00:00",
   "source": "python tools/strategy_module_assembly.py compose-plan",
   "parent_id": "V50",
   "selection_mode": "queue",
   "not_upload_authorizing": true,
   "control": "parent_continuation",
   "ordered_steps": [
-    {
-      "module_id": "anti_wheat_shock",
-      "display_name": "anti 22-wheat shock",
-      "layer": "market_ordering",
-      "status": "NOT_TESTED",
-      "fallback": "parent_continuation",
-      "trigger": "opening wheat shock / shared wheat inventory meta state",
-      "risk": [
-        "meta_specific",
-        "cash_reserve_interaction"
-      ],
-      "low_power": false,
-      "decision": "single_module_screen_before_runtime_composition"
-    },
     {
       "module_id": "zero_idle_wheat_microcycle",
       "display_name": "zero-idle opening wheat micro-cycle",

@@ -181,13 +181,18 @@
       "action_surface": ["BUY_PRODUCT", "SELL"],
       "fallback": "parent_continuation",
       "risk": ["meta_specific", "cash_reserve_interaction"],
-      "evidence": ["Countering package uploaded as observation challenger; independent module value unproven"],
+      "evidence": [
+        "Countering package uploaded as observation challenger; independent module value unproven",
+        "AST-normalized comparison at 2026-09-20 found _r95_reserve, _r95_replenish, _r97_market_stock, _r97_delivery, _r97_budget, _r97_supply, and _v9_carrot identical to V50, including the V9 carrot thresholds",
+        "The anti-shock label therefore describes a package-level interaction of existing supply, carrot, and commitment layers; no narrow V50 insertion interface was identified"
+      ],
       "low_power": false,
       "present_in_parent": [],
       "compatibility": {
-        "V50": "NOT_TESTED",
+        "V50": "BLOCKED_INTERFACE",
         "Counter": "PRESENT_IN_PARENT"
-      }
+      },
+      "interface_boundary": "Do not transplant as a standalone wrapper. Re-open only with a preregistered decomposition of a genuinely different Countering layer and an explicit V50 fallback."
     },
     {
       "module_id": "funded_opening",

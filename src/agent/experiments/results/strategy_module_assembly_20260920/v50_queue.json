@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "strategy_module_queue",
-  "captured_at": "2026-09-20T07:45:54.691642+00:00",
+  "captured_at": "2026-09-20T08:58:44.472363+00:00",
   "source": "python tools/strategy_module_assembly.py queue",
   "parent_id": "V50",
   "modules": [
@@ -99,11 +99,11 @@
       "module_id": "anti_wheat_shock",
       "display_name": "anti 22-wheat shock",
       "layer": "market_ordering",
-      "status": "NOT_TESTED",
-      "queueable": true,
+      "status": "BLOCKED_INTERFACE",
+      "queueable": false,
       "combo_pool_eligible": false,
       "low_power": false,
-      "reason": "candidate_for_single_module_screen",
+      "reason": "blocked_or_regressed",
       "sort_key": [
         1,
         12,

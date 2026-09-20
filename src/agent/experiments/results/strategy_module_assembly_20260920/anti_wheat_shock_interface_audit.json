@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "strategy_module_interface_audit",
+  "captured_at": "2026-09-20T08:00:00+00:00",
+  "source": "AST-normalized comparison with .venv\\Scripts\\python.exe; source paths recorded below",
+  "parent_id": "V50",
+  "module_id": "anti_wheat_shock",
+  "boundary": "This is an interface/attribution result, not a reward or promotion result.",
+  "sources": {
+    "countering": ".research/open_source/extracted_agents/haideptry__countering-the-big-3-meta/capture-udrg49u1/main.py",
+    "v50": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v50-early-yarn-commit/capture-refresh/main.py"
+  },
+  "comparison": {
+    "functions": [
+      "_r95_reserve",
+      "_r95_replenish",
+      "_r97_market_stock",
+      "_r97_delivery",
+      "_r97_budget",
+      "_r97_supply",
+      "_v9_carrot"
+    ],
+    "normalized_ast_sha256_prefixes": {
+      "_r95_reserve": "2a5538ff2067",
+      "_r95_replenish": "8b19325f57b4",
+      "_r97_market_stock": "e73e69936ff5",
+      "_r97_delivery": "e4c4f1446a25",
+      "_r97_budget": "ecfcdd1113fa",
+      "_r97_supply": "5bce9c75288b",
+      "_v9_carrot": "519a68b56501"
+    },
+    "constants": {
+      "V9_CARROT_RATIO": 1.8,
+      "V9_CARROT_FIRST_DAY": 10,
+      "V9_CARROT_LAST_DAY": 23,
+      "V9_CARROT_WHEAT_RESERVE": 40,
+      "V9_CARROT_BOOM_RATIO": 3.5,
+      "V9_CARROT_BOOM_RESERVE": 10
+    },
+    "result": "All listed normalized function and constant AST digests match between Countering and V50."
+  },
+  "decision": {
+    "status": "BLOCKED_INTERFACE",
+    "reason": "No independent anti-shock delta can be isolated from the compared layers. Countering whole-package evidence cannot authorize a standalone V50 patch.",
+    "method_insight": "The package may still encode a useful interaction hypothesis about wheat reserve, carrot substitution, and commitment timing; retain it as a method asset.",
+    "next_research_condition": "Only reopen after identifying a materially different layer, its state contract, trigger, action surface, and parent-continuation fallback in a preregistered card."
+  }
+}
