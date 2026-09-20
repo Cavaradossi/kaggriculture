@@ -51,6 +51,37 @@ mechanism mining stops or moves to a different catalog owner registered here.
 Rows with `composable=action_sequence` are lineage evidence only and must not
 enter stitch experiments.
 
+## Strategy module assembly pipeline
+
+`replay_catalog/references/strategy-module-registry.json` owns the machine-readable
+strategy module registry.  This is the durable intake point for OSS mechanisms,
+self-developed low-power candidates, and ML/RL/search-derived selectors.  It is
+called the **策略模块装配管线** in research prose.  The pipeline is not V39-specific:
+V39 is an attribution baseline, while the current productization parent is read
+from the registry's `current_local_strongest` row.
+
+`tools/strategy_module_assembly.py` validates the registry and derives three
+fail-closed artifacts: a parent/module compatibility matrix, a per-parent
+single-module screen queue, and an explicit ordered compose plan.  It never
+copies UNVERIFIED public source into production, never mutates root `main.py`,
+and never authorizes upload.  Existing mechanism inventory and module
+portability JSON remain valid; the assembly registry is an adapter layer over
+those older records, not a replacement schema.
+
+Registry statuses are intentionally extensible.  `NOT_TESTED`,
+`STATIC_COMPATIBLE`, `RUNTIME_SAFE`, `NONREGRESSION`, `REGRESSED`,
+`INCONCLUSIVE_LOW_POWER`, `BLOCKED_LICENSE`, `BLOCKED_INTERFACE`, and
+`PRESENT_IN_PARENT` are the initial vocabulary.  Small-n screens may reject
+obvious regressions, but an `INCONCLUSIVE_LOW_POWER` row must not be rewritten as
+`REGRESSED` or `NONREGRESSION` without the matching evidence.  A module already
+present in the selected parent is a parent capability and must not be re-applied
+by the composer.
+
+The pipeline updates when a new OSS method is harvested, a self-developed
+module reaches a stable interface, a compatibility/safety screen changes a
+status, or the current productization parent changes.  It retires only if module
+assembly is replaced by a different current owner registered here.
+
 ## Production ownership
 
 The root `main.py` is the production shop-router-0909 policy after

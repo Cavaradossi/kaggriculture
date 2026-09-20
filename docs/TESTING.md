@@ -317,6 +317,23 @@ cells 上取的均值**（该 seed 两个座位的和另存为 `margin_delta_sum
 
 > **`SUB-001` 为何单列**：它不检验 agent 的任何行为，只检验**入口绑定顺序**。`main.py` 曾先绑 `agent` 后绑 `print_build_id`，Kaggle 于是选中后者、以零参调用、拿到 `None`，引擎替换为缺省 PASS——全程无异常、无 stderr，ONLINE 兜底从未触发。任何"按名字取 agent"的测试都测不到它。
 
+### 8.1 策略模块装配管线检查
+
+策略模块装配管线是离线研究与治理层，不授权上传，也不替代 `EVAL-01`。
+
+```bash
+python tools/strategy_module_assembly.py validate
+python tools/strategy_module_assembly.py matrix
+python tools/strategy_module_assembly.py queue --parent V50
+python tools/strategy_module_assembly.py compose-plan --parent V50
+pytest -q tests/t0_contract/test_strategy_module_assembly.py
+```
+
+- `validate` 只校验 `replay_catalog/references/strategy-module-registry.json` 的 schema、来源和状态枚举。
+- `matrix` / `queue` 只分类兼容性；`INCONCLUSIVE_LOW_POWER` 不是拒绝结论。
+- `compose-plan` 必须输出 `not_upload_authorizing=true`，且已在父包中的模块不得重复装配。
+- 真正 release candidate 仍需单模块安全筛选、组合反向消融、严格 paired gate、package audit 和 submission guard。
+
 ## 9. 属性测试与有状态 Fuzz
 
 ### 9.1 生成域

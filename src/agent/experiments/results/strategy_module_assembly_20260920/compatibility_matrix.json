@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "kind": "strategy_module_compatibility_matrix",
+  "captured_at": "2026-09-20T07:13:27.965284+00:00",
+  "source": "python tools/strategy_module_assembly.py matrix",
+  "parents": [
+    "V39",
+    "V46",
+    "V49",
+    "V50",
+    "Peak",
+    "Counter",
+    "Pipe7"
+  ],
+  "statuses": [
+    "NOT_TESTED",
+    "STATIC_COMPATIBLE",
+    "RUNTIME_SAFE",
+    "NONREGRESSION",
+    "REGRESSED",
+    "INCONCLUSIVE_LOW_POWER",
+    "BLOCKED_LICENSE",
+    "BLOCKED_INTERFACE",
+    "PRESENT_IN_PARENT"
+  ],
+  "rows": [
+    {
+      "module_id": "terminal_dominance_certificate",
+      "display_name": "terminal rescue / dominance certificate",
+      "layer": "safety_recovery",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "STATIC_COMPATIBLE",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "PRESENT_IN_PARENT"
+      }
+    },
+    {
+      "module_id": "overflow_shedroom",
+      "display_name": "OVERFLOW / SHEDROOM safety layer",
+      "layer": "safety_recovery",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "NOT_TESTED",
+        "Peak": "PRESENT_IN_PARENT",
+        "Counter": "PRESENT_IN_PARENT",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "h5_sale_race",
+      "display_name": "h5 sale race",
+      "layer": "safety_recovery",
+      "low_power": true,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "INCONCLUSIVE_LOW_POWER",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "orderpri2",
+      "display_name": "ORDERPRI2 sale order priority",
+      "layer": "market_ordering",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "NOT_TESTED",
+        "Peak": "PRESENT_IN_PARENT",
+        "Counter": "PRESENT_IN_PARENT",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "front_run_bundle",
+      "display_name": "RACE / RACEPX / RACEGATE and wool front-run",
+      "layer": "market_ordering",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "NOT_TESTED",
+        "Peak": "PRESENT_IN_PARENT",
+        "Counter": "PRESENT_IN_PARENT",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "anti_wheat_shock",
+      "display_name": "anti 22-wheat shock",
+      "layer": "market_ordering",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "NOT_TESTED",
+        "Peak": "NOT_TESTED",
+        "Counter": "PRESENT_IN_PARENT",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "funded_opening",
+      "display_name": "funded atomic opening",
+      "layer": "opening_funding",
+      "low_power": false,
+      "cells": {
+        "V39": "STATIC_COMPATIBLE",
+        "V46": "PRESENT_IN_PARENT",
+        "V49": "PRESENT_IN_PARENT",
+        "V50": "PRESENT_IN_PARENT",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "zero_idle_wheat_microcycle",
+      "display_name": "zero-idle opening wheat micro-cycle",
+      "layer": "opening_funding",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "NOT_TESTED",
+        "Peak": "PRESENT_IN_PARENT",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "day11_sheep_v233x",
+      "display_name": "day-11 sheep / v233x yarn commitment",
+      "layer": "production_commitment",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "PRESENT_IN_PARENT",
+        "Peak": "PRESENT_IN_PARENT",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "weedlag",
+      "display_name": "weed-blocked replay lag recovery",
+      "layer": "safety_recovery",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "PRESENT_IN_PARENT",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "carrot2_herd2_cowswap",
+      "display_name": "CARROT2 / HERD2 / COWSWAP production commitment bundle",
+      "layer": "production_commitment",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "NOT_TESTED",
+        "Peak": "PRESENT_IN_PARENT",
+        "Counter": "PRESENT_IN_PARENT",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "macro_mix",
+      "display_name": "macro_mix",
+      "layer": "self_research_selector",
+      "low_power": true,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "INCONCLUSIVE_LOW_POWER",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "market_priority",
+      "display_name": "market_priority",
+      "layer": "self_research_selector",
+      "low_power": true,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "INCONCLUSIVE_LOW_POWER",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "third_land_option",
+      "display_name": "third_land_option",
+      "layer": "production_commitment",
+      "low_power": true,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "INCONCLUSIVE_LOW_POWER",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "yarn_selector",
+      "display_name": "yarn selector",
+      "layer": "self_research_selector",
+      "low_power": true,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "INCONCLUSIVE_LOW_POWER",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "jitter_residual",
+      "display_name": "jitter residual",
+      "layer": "self_research_selector",
+      "low_power": true,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "INCONCLUSIVE_LOW_POWER",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "method_suite_validator_selector",
+      "display_name": "method-suite validator / selector form",
+      "layer": "method_asset",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "BLOCKED_INTERFACE",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "lightgbm_xgboost_selector",
+      "display_name": "LightGBM/XGBoost branch selector",
+      "layer": "method_asset",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "BLOCKED_INTERFACE",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "game_theory_order_selector",
+      "display_name": "game-theory order selector",
+      "layer": "method_asset",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "BLOCKED_INTERFACE",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    },
+    {
+      "module_id": "local_rl_parameter_ranker",
+      "display_name": "local RL / learner parameter ranker",
+      "layer": "method_asset",
+      "low_power": false,
+      "cells": {
+        "V39": "NOT_TESTED",
+        "V46": "NOT_TESTED",
+        "V49": "NOT_TESTED",
+        "V50": "BLOCKED_INTERFACE",
+        "Peak": "NOT_TESTED",
+        "Counter": "NOT_TESTED",
+        "Pipe7": "NOT_TESTED"
+      }
+    }
+  ]
+}

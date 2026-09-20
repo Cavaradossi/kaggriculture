@@ -3105,3 +3105,18 @@ V43 late-economy 候选也因未发生注册的 day 18+ 动作变化而收口为
 另有若干来源只登记方法或静态信号：`haideptry/demystifying-2900-meta-reflex-engine-and-bot` 可运行但 seed-0 与 Master Engine 类似，未优先扩筛；`alperen5252525/kaggriculture-market-rhythm-sale-policy`、`djamilabenchikh/graph-reinforcement-learning`、`haideptry/v46-vs-pipe-8-vs-jaxa-turn-1-microstructure-war`、`shiiin9/beat-v48-100-0-your-herd-is-decided-on-day-6` 等不是本轮直接上传候选，但保留方法收割入口。
 
 V50 上传包 `dist/oss-v50-early-yarn-20260920.tar.gz`：源码 SHA-256 `044a2660...ac1e8a5`，tar SHA-256 `af7492a2...402a08e0`，canonical v3 `773795bf...1efb26a2`，fixed probe fingerprint `57d16ec0...02c1d908`。`tools/submission_guard.py` 判定 `allowed=true`，理由为 new challenger package and behavior fingerprint。已于 **2026-09-20T06:46:54.087000+00:00** 上传为 `56383801`，状态 `PENDING`，latest-two `{56383801, 56380573}`，剩余 2 次提交。至少等到 **2026-09-20T08:46:54.087000+00:00** 且有足够公开局后再判断；V50 整包胜利不证明 `v233x` 或 `weedlag` 的独立因果价值。
+
+### 2026-09-20 策略模块装配管线
+
+操作者要求把此前分散的 OSS 模块、自研低功效模块和方法类资产纳入一个可复用装配流程，而不是继续一次性硬缝。已新增机器可读注册表
+`replay_catalog/references/strategy-module-registry.json` 和治理工具
+`tools/strategy_module_assembly.py`。这条线的正式名称为**策略模块装配管线**；它不是 V39 专属，也不预设模块跨所有家族通用。V39 仅作为归因基准；当前默认产品化父包为 V50，因为它是现有本地证据中相对 V49 最强的整包父包。
+
+初始注册表纳入的候选包括：terminal dominance certificate、OVERFLOW/SHEDROOM、h5 sale race、ORDERPRI2、front-run/race gate、anti wheat shock、funded opening、zero-idle wheat micro-cycle、day11 sheep/v233x、weedlag、CARROT2/HERD2/COWSWAP、macro_mix、market_priority、third_land_option、yarn selector、jitter residual，以及 method-suite、LightGBM/XGBoost、博弈论 order selector、局部 RL/learner ranker 等方法资产。已在 V50 中存在的 `funded_opening`、`day11_sheep_v233x`、`weedlag` 只登记为 parent capability，不重复装配。
+
+当前可审计结论：
+
+- **本地最强父包**：V50（artifact `ART-OSS-V50-EARLY-YARN-20260920`）。这是本地父包选择，不是公开分数收敛判断。
+- **组合池**：尚无模块达到 `RUNTIME_SAFE` 或 `NONREGRESSION`，因此还没有比 V50 更强的装配包。
+- **下一步**：按 `python tools/strategy_module_assembly.py queue --parent V50` 输出的顺序做单模块安全筛选；小样本只淘汰明显坏模块，低功效未分辨保留为 `INCONCLUSIVE_LOW_POWER`。
+- **上传边界**：`compose-plan` 产物必须保持 `not_upload_authorizing=true`。只有后续候选通过单模块安全、组合消融、严格 paired gate、release 套件和 submission guard，才可能进入上线流程。

@@ -142,10 +142,11 @@ EVAL-01 ────────────────────────
 ### POLICY-01 模块组合与线上控制
 
 - **问题**：在一秒推理预算内组合生产、市场、对手、调度和 fallback。
-- **方法**：分层控制、事件触发、contextual policy selection、有限 PSRO。
+- **方法**：分层控制、事件触发、contextual policy selection、有限 PSRO。策略模块装配必须先经过 `strategy-module-registry`：登记模块来源、触发条件、动作表面、fallback、风险、证据等级和父包兼容状态，再由显式 compose plan 排序；不得靠复制粘贴顺序临时缝合。
 - **输入/输出**：在线 observation 和已晋级模块输出 -> schema-valid action。
 - **判定**：每个 consumer 独立消融；组合必须证明非冲突；degrade 后仍合法。
-- **指标**：闭环 paired gate、风险、p99/overage、fallback rate、package equivalence。
+- **指标**：闭环 paired gate、风险、p99/overage、fallback rate、package equivalence。小样本安全筛选只负责淘汰 crash、illegal、非触发不等价、明显退化或运行时超限；低功效未分辨的模块标记为 `INCONCLUSIVE_LOW_POWER`，不能写成无效。
+- **装配门槛**：同一父包上先做单模块迁移测试，父包 continuation 永远作为 fallback。只有 `RUNTIME_SAFE` 或 `NONREGRESSION` 的模块进入组合池；组合完成后必须做反向消融，移除无贡献、负贡献或冲突层。已在父包中存在的模块只登记为 parent capability，不重复装配。
 - **磁带 OOD（离线分层，不是线上 unknown）**：三类分开记录——（1）提交动作被引擎静默 no-op 的执行错位；（2）实际 `unlocked_shops`（前两家是闭集 64 对；未点名的 49 对共用 plan 0，仍在支持集内）；（3）考官标签。族谱指纹只做身份。生产不得把 plan 0 改成 PASS。实现：`tools/tape_ood.py`。查表输入若来自自研盘，必须先满足 `TAPE-01` 的录回放判定。
 
 ## 4. 研究卡片引用规则

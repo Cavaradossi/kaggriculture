@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "kind": "strategy_module_registry",
+  "captured_at": "2026-09-20T00:00:00+00:00",
+  "source": "Initial hand-curated registry compiled from oss-mechanism-inventory, module_portability_20260919, V46/V49/V50 OSS screens, Peak/Counter method harvest, and local method-suite conclusions. Update captured_at/source when refreshing this file.",
+  "owner": "docs/BLUEPRINT.md strategy module assembly pipeline; tools/strategy_module_assembly.py validates and derives compatibility/compose plans.",
+  "policy": [
+    "This registry is an assembly queue, not promotion evidence.",
+    "Whole-package H2H evidence does not prove a module's independent causal value.",
+    "Small-n screens may reject obvious regressions but must not close low-power positive-effect hypotheses.",
+    "A module already present in a parent package must not be re-applied; it is recorded as a parent capability.",
+    "UNVERIFIED public code may be analyzed offline but must not be copied into production fixtures or root submission code without license review."
+  ],
+  "statuses": [
+    "NOT_TESTED",
+    "STATIC_COMPATIBLE",
+    "RUNTIME_SAFE",
+    "NONREGRESSION",
+    "REGRESSED",
+    "INCONCLUSIVE_LOW_POWER",
+    "BLOCKED_LICENSE",
+    "BLOCKED_INTERFACE",
+    "PRESENT_IN_PARENT"
+  ],
+  "layers": [
+    "safety_recovery",
+    "market_ordering",
+    "opening_funding",
+    "production_commitment",
+    "self_research_selector",
+    "method_asset"
+  ],
+  "parents": [
+    {
+      "parent_id": "V39",
+      "role": "attribution_baseline",
+      "source": "ahmedberatozer/kaggriculture-v39-ready-before-the-rush",
+      "node_id": "ahmed_v39"
+    },
+    {
+      "parent_id": "V46",
+      "role": "historical_strong_parent",
+      "source": "local isolated Ahmed V46 artifact",
+      "node_id": "ahmed_v46"
+    },
+    {
+      "parent_id": "V49",
+      "role": "previous_product_parent",
+      "source": "local isolated Ahmed V49 artifact",
+      "node_id": "ahmed_v49"
+    },
+    {
+      "parent_id": "V50",
+      "role": "default_product_parent",
+      "source": "ahmedberatozer/kaggriculture-v50-early-yarn-commit",
+      "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v50-early-yarn-commit/capture-refresh/main.py",
+      "artifact_id": "ART-OSS-V50-EARLY-YARN-20260920"
+    },
+    {
+      "parent_id": "Peak",
+      "role": "observation_challenger",
+      "source": "haideptry/the-2950-peak-farm"
+    },
+    {
+      "parent_id": "Counter",
+      "role": "observation_challenger",
+      "source": "haideptry/countering-the-big-3-meta"
+    },
+    {
+      "parent_id": "Pipe7",
+      "role": "method_donor",
+      "source": "nathanjacob/kaggriculture-pipe-7-wheat-microstructure"
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "terminal_dominance_certificate",
+      "display_name": "terminal rescue / dominance certificate",
+      "source_type": "oss",
+      "source_ref": "PIPE7_TERMINAL_DOMINANCE_CERTIFICATE",
+      "layer": "safety_recovery",
+      "lineage": ["Pipe7"],
+      "trigger": "terminal step window with own shed/unit state recoverable by the narrow submodel",
+      "action_surface": ["SELL", "PICKUP", "DROP"],
+      "fallback": "parent_continuation",
+      "risk": ["shared_market_not_modeled", "trigger_rate_unmeasured"],
+      "evidence": ["STATIC_CONFIRMED in oss-mechanism-inventory; same-family only in module_portability"],
+      "low_power": false,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "STATIC_COMPATIBLE",
+        "Pipe7": "PRESENT_IN_PARENT"
+      }
+    },
+    {
+      "module_id": "overflow_shedroom",
+      "display_name": "OVERFLOW / SHEDROOM safety layer",
+      "source_type": "oss",
+      "source_ref": "Peak/Counter/Pipe-family overflow wrappers",
+      "layer": "safety_recovery",
+      "lineage": ["Peak", "Counter", "Pipe7"],
+      "trigger": "shed capacity or blocked transfer risk before parent action executes",
+      "action_surface": ["SELL", "DROP", "PICKUP"],
+      "fallback": "parent_continuation",
+      "risk": ["early_sale_can_break_future_plan", "wrapper_order"],
+      "evidence": ["method harvest only; no independent V50 migration proof"],
+      "low_power": false,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "NOT_TESTED",
+        "Peak": "PRESENT_IN_PARENT",
+        "Counter": "PRESENT_IN_PARENT"
+      }
+    },
+    {
+      "module_id": "h5_sale_race",
+      "display_name": "h5 sale race",
+      "source_type": "self_research",
+      "source_ref": "src/agent/experiments/results/h5_sale_race_release_confirmation",
+      "layer": "safety_recovery",
+      "lineage": ["local"],
+      "trigger": "rare clone-gated same-turn sale race state",
+      "action_surface": ["SELL"],
+      "fallback": "parent_continuation",
+      "risk": ["rare_trigger", "small_effect", "same_family_signal"],
+      "evidence": ["previously useful before later OSS replacement; not proven on V50"],
+      "low_power": true,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "INCONCLUSIVE_LOW_POWER"
+      }
+    },
+    {
+      "module_id": "orderpri2",
+      "display_name": "ORDERPRI2 sale order priority",
+      "source_type": "oss",
+      "source_ref": "Peak/Counter ORDERPRI2",
+      "layer": "market_ordering",
+      "lineage": ["Peak", "Counter"],
+      "trigger": "same-turn product sale list where order changes shared market fill or price path",
+      "action_surface": ["SELL"],
+      "fallback": "parent_continuation",
+      "risk": ["market_slot_collision", "shared_market_overfit"],
+      "evidence": ["method harvest only; no independent V50 migration proof"],
+      "low_power": false,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "NOT_TESTED",
+        "Peak": "PRESENT_IN_PARENT",
+        "Counter": "PRESENT_IN_PARENT"
+      }
+    },
+    {
+      "module_id": "front_run_bundle",
+      "display_name": "RACE / RACEPX / RACEGATE and wool front-run",
+      "source_type": "oss",
+      "source_ref": "Peak/Counter race wrappers",
+      "layer": "market_ordering",
+      "lineage": ["Peak", "Counter"],
+      "trigger": "visible or predicted opponent market pressure on target products",
+      "action_surface": ["SELL"],
+      "fallback": "parent_continuation",
+      "risk": ["opponent_meta_overfit", "false_front_run"],
+      "evidence": ["method harvest only; no independent V50 migration proof"],
+      "low_power": false,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "NOT_TESTED",
+        "Peak": "PRESENT_IN_PARENT",
+        "Counter": "PRESENT_IN_PARENT"
+      }
+    },
+    {
+      "module_id": "anti_wheat_shock",
+      "display_name": "anti 22-wheat shock",
+      "source_type": "oss",
+      "source_ref": "Countering the Big 3 Meta",
+      "layer": "market_ordering",
+      "lineage": ["Counter"],
+      "trigger": "opening wheat shock / shared wheat inventory meta state",
+      "action_surface": ["BUY_PRODUCT", "SELL"],
+      "fallback": "parent_continuation",
+      "risk": ["meta_specific", "cash_reserve_interaction"],
+      "evidence": ["Countering package uploaded as observation challenger; independent module value unproven"],
+      "low_power": false,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "NOT_TESTED",
+        "Counter": "PRESENT_IN_PARENT"
+      }
+    },
+    {
+      "module_id": "funded_opening",
+      "display_name": "funded atomic opening",
+      "source_type": "oss",
+      "source_ref": "_R124_FUNDED_ATOMIC_OPENING",
+      "layer": "opening_funding",
+      "lineage": ["V41", "V46", "V49", "V50"],
+      "trigger": "step-0 opening action shape",
+      "action_surface": ["BUY_PRODUCT", "SELL", "PLANT"],
+      "fallback": "parent_continuation",
+      "risk": ["opening_collision", "cash_path_interaction"],
+      "evidence": ["STATIC_CONFIRMED in oss-mechanism-inventory; package lineage includes later descendants"],
+      "low_power": false,
+      "present_in_parent": ["V46", "V49", "V50"],
+      "compatibility": {
+        "V39": "STATIC_COMPATIBLE",
+        "V50": "PRESENT_IN_PARENT"
+      }
+    },
+    {
+      "module_id": "zero_idle_wheat_microcycle",
+      "display_name": "zero-idle opening wheat micro-cycle",
+      "source_type": "oss",
+      "source_ref": "Peak Farm opening micro-cycle",
+      "layer": "opening_funding",
+      "lineage": ["Peak"],
+      "trigger": "early idle worker at wheat-capable tile with safe buy/sell cycle",
+      "action_surface": ["BUY_PRODUCT", "SELL", "MOVE"],
+      "fallback": "parent_continuation",
+      "risk": ["opening_tile_collision", "funded_opening_interaction"],
+      "evidence": ["Peak package observation challenger; independent migration unproven"],
+      "low_power": false,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "NOT_TESTED",
+        "Peak": "PRESENT_IN_PARENT"
+      }
+    },
+    {
+      "module_id": "day11_sheep_v233x",
+      "display_name": "day-11 sheep / v233x yarn commitment",
+      "source_type": "oss",
+      "source_ref": "V50 v233x / Peak day11 sheep",
+      "layer": "production_commitment",
+      "lineage": ["V50", "Peak"],
+      "trigger": "day-11 yarn/sheep production commitment state",
+      "action_surface": ["BUY_ANIMAL", "CARE", "HARVEST", "SELL"],
+      "fallback": "parent_continuation",
+      "risk": ["production_commitment", "cash_labor_reserve"],
+      "evidence": ["V50 whole-package win over V49; independent v233x value not proven"],
+      "low_power": false,
+      "present_in_parent": ["V50"],
+      "compatibility": {
+        "V50": "PRESENT_IN_PARENT",
+        "Peak": "PRESENT_IN_PARENT"
+      }
+    },
+    {
+      "module_id": "weedlag",
+      "display_name": "weed-blocked replay lag recovery",
+      "source_type": "oss",
+      "source_ref": "V50 weedlag",
+      "layer": "safety_recovery",
+      "lineage": ["V50"],
+      "trigger": "parent replay step blocked by weed/no-op risk",
+      "action_surface": ["MOVE", "DIG", "PICKUP", "DROP"],
+      "fallback": "parent_continuation",
+      "risk": ["package_level_attribution"],
+      "evidence": ["V50 whole-package win over V49; independent weedlag value not proven"],
+      "low_power": false,
+      "present_in_parent": ["V50"],
+      "compatibility": {
+        "V50": "PRESENT_IN_PARENT"
+      }
+    },
+    {
+      "module_id": "carrot2_herd2_cowswap",
+      "display_name": "CARROT2 / HERD2 / COWSWAP production commitment bundle",
+      "source_type": "oss",
+      "source_ref": "Peak/Counter production commitment wrappers",
+      "layer": "production_commitment",
+      "lineage": ["Peak", "Counter"],
+      "trigger": "midgame animal/crop commitment posture",
+      "action_surface": ["BUY_PRODUCT", "BUY_ANIMAL", "PLANT", "CARE", "HARVEST"],
+      "fallback": "parent_continuation",
+      "risk": ["heavy_interaction", "long_horizon_commitment"],
+      "evidence": ["method harvest only; no independent V50 migration proof"],
+      "low_power": false,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "NOT_TESTED",
+        "Peak": "PRESENT_IN_PARENT",
+        "Counter": "PRESENT_IN_PARENT"
+      }
+    },
+    {
+      "module_id": "macro_mix",
+      "display_name": "macro_mix",
+      "source_type": "self_research",
+      "source_ref": "legacy strategy parameter experiments",
+      "layer": "self_research_selector",
+      "lineage": ["local"],
+      "trigger": "registered macro posture selection states",
+      "action_surface": ["selector"],
+      "fallback": "parent_continuation",
+      "risk": ["low_power", "legacy_parent_mismatch"],
+      "evidence": ["not clearly regressed; prior n too small to close"],
+      "low_power": true,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "INCONCLUSIVE_LOW_POWER"
+      }
+    },
+    {
+      "module_id": "market_priority",
+      "display_name": "market_priority",
+      "source_type": "self_research",
+      "source_ref": "legacy strategy parameter experiments",
+      "layer": "self_research_selector",
+      "lineage": ["local"],
+      "trigger": "market priority posture selection states",
+      "action_surface": ["selector", "SELL"],
+      "fallback": "parent_continuation",
+      "risk": ["low_power", "market_collision"],
+      "evidence": ["not clearly regressed; prior n too small to close"],
+      "low_power": true,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "INCONCLUSIVE_LOW_POWER"
+      }
+    },
+    {
+      "module_id": "third_land_option",
+      "display_name": "third_land_option",
+      "source_type": "self_research",
+      "source_ref": "legacy strategy parameter experiments",
+      "layer": "production_commitment",
+      "lineage": ["local"],
+      "trigger": "third-land timing option state",
+      "action_surface": ["BUY_LAND", "MOVE", "PLANT"],
+      "fallback": "parent_continuation",
+      "risk": ["shop_rng_coupling", "low_power"],
+      "evidence": ["not clearly regressed; prior n too small to close"],
+      "low_power": true,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "INCONCLUSIVE_LOW_POWER"
+      }
+    },
+    {
+      "module_id": "yarn_selector",
+      "display_name": "yarn selector",
+      "source_type": "self_research",
+      "source_ref": "legacy yarn experiments / V50 yarn context",
+      "layer": "self_research_selector",
+      "lineage": ["local"],
+      "trigger": "yarn-shop or yarn-production decision states",
+      "action_surface": ["selector", "BUY_ANIMAL", "SELL"],
+      "fallback": "parent_continuation",
+      "risk": ["parent_already_has_v233x", "low_power"],
+      "evidence": ["prior local signal inconclusive; V50 has package-level yarn improvement"],
+      "low_power": true,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "INCONCLUSIVE_LOW_POWER"
+      }
+    },
+    {
+      "module_id": "jitter_residual",
+      "display_name": "jitter residual",
+      "source_type": "self_research",
+      "source_ref": "method-suite jitter arms",
+      "layer": "self_research_selector",
+      "lineage": ["local"],
+      "trigger": "registered residual selector states",
+      "action_surface": ["selector"],
+      "fallback": "parent_continuation",
+      "risk": ["noise_mining", "low_power"],
+      "evidence": ["method-suite result not promotion-capable"],
+      "low_power": true,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "INCONCLUSIVE_LOW_POWER"
+      }
+    },
+    {
+      "module_id": "method_suite_validator_selector",
+      "display_name": "method-suite validator / selector form",
+      "source_type": "self_research",
+      "source_ref": "special/win/method-suite merged conclusions",
+      "layer": "method_asset",
+      "lineage": ["local"],
+      "trigger": "offline validation or selector training workflow",
+      "action_surface": ["offline_selector"],
+      "fallback": "not_a_runtime_module",
+      "risk": ["method_asset_not_agent_patch"],
+      "evidence": ["useful as process asset, not direct strategy module"],
+      "low_power": false,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "BLOCKED_INTERFACE"
+      }
+    },
+    {
+      "module_id": "lightgbm_xgboost_selector",
+      "display_name": "LightGBM/XGBoost branch selector",
+      "source_type": "method_asset",
+      "source_ref": "mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost",
+      "layer": "method_asset",
+      "lineage": ["mzcao7"],
+      "trigger": "offline branch ranking dataset",
+      "action_surface": ["offline_selector"],
+      "fallback": "not_a_runtime_module",
+      "risk": ["dataset_dependency", "not_direct_patch"],
+      "evidence": ["full package weak vs V46 seed-0, but method signal retained"],
+      "low_power": false,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "BLOCKED_INTERFACE"
+      }
+    },
+    {
+      "module_id": "game_theory_order_selector",
+      "display_name": "game-theory order selector",
+      "source_type": "method_asset",
+      "source_ref": "recent public game-theory order code",
+      "layer": "method_asset",
+      "lineage": ["oss_method"],
+      "trigger": "finite market order selection subgame",
+      "action_surface": ["offline_selector", "SELL"],
+      "fallback": "parent_continuation",
+      "risk": ["requires_contract_narrowing"],
+      "evidence": ["method signal only; not direct V50 patch"],
+      "low_power": false,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "BLOCKED_INTERFACE"
+      }
+    },
+    {
+      "module_id": "local_rl_parameter_ranker",
+      "display_name": "local RL / learner parameter ranker",
+      "source_type": "method_asset",
+      "source_ref": "community RL silver discussion and docs/MODELING optional research",
+      "layer": "method_asset",
+      "lineage": ["community_signal", "local"],
+      "trigger": "specific decision node with pre-set parent plan and finite macro choices",
+      "action_surface": ["offline_selector", "parameter_ranker"],
+      "fallback": "parent_continuation",
+      "risk": ["requires_teacher_data", "not_end_to_end_strategy"],
+      "evidence": ["community signal supports local learner, not end-to-end 720-step RL"],
+      "low_power": false,
+      "present_in_parent": [],
+      "compatibility": {
+        "V50": "BLOCKED_INTERFACE"
+      }
+    }
+  ],
+  "current_local_strongest": {
+    "parent_id": "V50",
+    "artifact_id": "ART-OSS-V50-EARLY-YARN-20260920",
+    "basis": "V50 beat V49 in local screen 8W/0D/0L seed clusters, 16W/0D/0L games, 0 crash. No assembled module stack has yet passed the pipeline.",
+    "next_action": "Run single-module safety screens against V50; if none pass, retain V50 as local strongest."
+  }
+}

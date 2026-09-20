@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "kind": "strategy_module_current_local_strongest",
+  "captured_at": "2026-09-20T07:13:28.512170+00:00",
+  "source": "python tools/strategy_module_assembly.py strongest",
+  "current_local_strongest": {
+    "parent_id": "V50",
+    "artifact_id": "ART-OSS-V50-EARLY-YARN-20260920",
+    "basis": "V50 beat V49 in local screen 8W/0D/0L seed clusters, 16W/0D/0L games, 0 crash. No assembled module stack has yet passed the pipeline.",
+    "next_action": "Run single-module safety screens against V50; if none pass, retain V50 as local strongest."
+  },
+  "boundary": "This is the strongest recorded local parent before strategy-module assembly screens. It is not a convergence claim about public score."
+}

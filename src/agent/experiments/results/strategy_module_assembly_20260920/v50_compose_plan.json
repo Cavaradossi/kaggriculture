@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "kind": "strategy_module_compose_plan",
+  "captured_at": "2026-09-20T07:14:21.832959+00:00",
+  "source": "python tools/strategy_module_assembly.py compose-plan",
+  "parent_id": "V50",
+  "selection_mode": "queue",
+  "not_upload_authorizing": true,
+  "control": "parent_continuation",
+  "ordered_steps": [
+    {
+      "module_id": "terminal_dominance_certificate",
+      "display_name": "terminal rescue / dominance certificate",
+      "layer": "safety_recovery",
+      "status": "STATIC_COMPATIBLE",
+      "fallback": "parent_continuation",
+      "trigger": "terminal step window with own shed/unit state recoverable by the narrow submodel",
+      "risk": [
+        "shared_market_not_modeled",
+        "trigger_rate_unmeasured"
+      ],
+      "low_power": false,
+      "decision": "single_module_screen_before_runtime_composition"
+    },
+    {
+      "module_id": "overflow_shedroom",
+      "display_name": "OVERFLOW / SHEDROOM safety layer",
+      "layer": "safety_recovery",
+      "status": "NOT_TESTED",
+      "fallback": "parent_continuation",
+      "trigger": "shed capacity or blocked transfer risk before parent action executes",
+      "risk": [
+        "early_sale_can_break_future_plan",
+        "wrapper_order"
+      ],
+      "low_power": false,
+      "decision": "single_module_screen_before_runtime_composition"
+    },
+    {
+      "module_id": "h5_sale_race",
+      "display_name": "h5 sale race",
+      "layer": "safety_recovery",
+      "status": "INCONCLUSIVE_LOW_POWER",
+      "fallback": "parent_continuation",
+      "trigger": "rare clone-gated same-turn sale race state",
+      "risk": [
+        "rare_trigger",
+        "small_effect",
+        "same_family_signal"
+      ],
+      "low_power": true,
+      "decision": "single_module_screen_before_runtime_composition"
+    },
+    {
+      "module_id": "orderpri2",
+      "display_name": "ORDERPRI2 sale order priority",
+      "layer": "market_ordering",
+      "status": "NOT_TESTED",
+      "fallback": "parent_continuation",
+      "trigger": "same-turn product sale list where order changes shared market fill or price path",
+      "risk": [
+        "market_slot_collision",
+        "shared_market_overfit"
+      ],
+      "low_power": false,
+      "decision": "single_module_screen_before_runtime_composition"
+    },
+    {
+      "module_id": "front_run_bundle",
+      "display_name": "RACE / RACEPX / RACEGATE and wool front-run",
+      "layer": "market_ordering",
+      "status": "NOT_TESTED",
+      "fallback": "parent_continuation",
+      "trigger": "visible or predicted opponent market pressure on target products",
+      "risk": [
+        "opponent_meta_overfit",
+        "false_front_run"
+      ],
+      "low_power": false,
+      "decision": "single_module_screen_before_runtime_composition"
+    },
+    {
+      "module_id": "anti_wheat_shock",
+      "display_name": "anti 22-wheat shock",
+      "layer": "market_ordering",
+      "status": "NOT_TESTED",
+      "fallback": "parent_continuation",
+      "trigger": "opening wheat shock / shared wheat inventory meta state",
+      "risk": [
+        "meta_specific",
+        "cash_reserve_interaction"
+      ],
+      "low_power": false,
+      "decision": "single_module_screen_before_runtime_composition"
+    },
+    {
+      "module_id": "zero_idle_wheat_microcycle",
+      "display_name": "zero-idle opening wheat micro-cycle",
+      "layer": "opening_funding",
+      "status": "NOT_TESTED",
+      "fallback": "parent_continuation",
+      "trigger": "early idle worker at wheat-capable tile with safe buy/sell cycle",
+      "risk": [
+        "opening_tile_collision",
+        "funded_opening_interaction"
+      ],
+      "low_power": false,
+      "decision": "single_module_screen_before_runtime_composition"
+    },
+    {
+      "module_id": "carrot2_herd2_cowswap",
+      "display_name": "CARROT2 / HERD2 / COWSWAP production commitment bundle",
+      "layer": "production_commitment",
+      "status": "NOT_TESTED",
+      "fallback": "parent_continuation",
+      "trigger": "midgame animal/crop commitment posture",
+      "risk": [
+        "heavy_interaction",
+        "long_horizon_commitment"
+      ],
+      "low_power": false,
+      "decision": "single_module_screen_before_runtime_composition"
+    },
+    {
+      "module_id": "third_land_option",
+      "display_name": "third_land_option",
+      "layer": "production_commitment",
+      "status": "INCONCLUSIVE_LOW_POWER",
+      "fallback": "parent_continuation",
+      "trigger": "third-land timing option state",
+      "risk": [
+        "shop_rng_coupling",
+        "low_power"
+      ],
+      "low_power": true,
+      "decision": "single_module_screen_before_runtime_composition"
+    },
+    {
+      "module_id": "macro_mix",
+      "display_name": "macro_mix",
+      "layer": "self_research_selector",
+      "status": "INCONCLUSIVE_LOW_POWER",
+      "fallback": "parent_continuation",
+      "trigger": "registered macro posture selection states",
+      "risk": [
+        "low_power",
+        "legacy_parent_mismatch"
+      ],
+      "low_power": true,
+      "decision": "single_module_screen_before_runtime_composition"
+    },
+    {
+      "module_id": "market_priority",
+      "display_name": "market_priority",
+      "layer": "self_research_selector",
+      "status": "INCONCLUSIVE_LOW_POWER",
+      "fallback": "parent_continuation",
+      "trigger": "market priority posture selection states",
+      "risk": [
+        "low_power",
+        "market_collision"
+      ],
+      "low_power": true,
+      "decision": "single_module_screen_before_runtime_composition"
+    },
+    {
+      "module_id": "yarn_selector",
+      "display_name": "yarn selector",
+      "layer": "self_research_selector",
+      "status": "INCONCLUSIVE_LOW_POWER",
+      "fallback": "parent_continuation",
+      "trigger": "yarn-shop or yarn-production decision states",
+      "risk": [
+        "parent_already_has_v233x",
+        "low_power"
+      ],
+      "low_power": true,
+      "decision": "single_module_screen_before_runtime_composition"
+    },
+    {
+      "module_id": "jitter_residual",
+      "display_name": "jitter residual",
+      "layer": "self_research_selector",
+      "status": "INCONCLUSIVE_LOW_POWER",
+      "fallback": "parent_continuation",
+      "trigger": "registered residual selector states",
+      "risk": [
+        "noise_mining",
+        "low_power"
+      ],
+      "low_power": true,
+      "decision": "single_module_screen_before_runtime_composition"
+    }
+  ],
+  "excluded": [],
+  "release_rule": "Only a later generated candidate that passes single-module safety, combination ablation, strict paired gate, package audit, and submission guard may enter upload flow."
+}

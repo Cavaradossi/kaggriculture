@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "kind": "strategy_module_queue",
+  "captured_at": "2026-09-20T07:14:21.819548+00:00",
+  "source": "python tools/strategy_module_assembly.py queue",
+  "parent_id": "V50",
+  "modules": [
+    {
+      "module_id": "terminal_dominance_certificate",
+      "display_name": "terminal rescue / dominance certificate",
+      "layer": "safety_recovery",
+      "status": "STATIC_COMPATIBLE",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        0,
+        0,
+        "terminal_dominance_certificate"
+      ]
+    },
+    {
+      "module_id": "overflow_shedroom",
+      "display_name": "OVERFLOW / SHEDROOM safety layer",
+      "layer": "safety_recovery",
+      "status": "NOT_TESTED",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        0,
+        1,
+        "overflow_shedroom"
+      ]
+    },
+    {
+      "module_id": "h5_sale_race",
+      "display_name": "h5 sale race",
+      "layer": "safety_recovery",
+      "status": "INCONCLUSIVE_LOW_POWER",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": true,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        0,
+        2,
+        "h5_sale_race"
+      ]
+    },
+    {
+      "module_id": "weedlag",
+      "display_name": "weed-blocked replay lag recovery",
+      "layer": "safety_recovery",
+      "status": "PRESENT_IN_PARENT",
+      "queueable": false,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "already_present_in_parent",
+      "sort_key": [
+        0,
+        1000,
+        "weedlag"
+      ]
+    },
+    {
+      "module_id": "orderpri2",
+      "display_name": "ORDERPRI2 sale order priority",
+      "layer": "market_ordering",
+      "status": "NOT_TESTED",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        1,
+        10,
+        "orderpri2"
+      ]
+    },
+    {
+      "module_id": "front_run_bundle",
+      "display_name": "RACE / RACEPX / RACEGATE and wool front-run",
+      "layer": "market_ordering",
+      "status": "NOT_TESTED",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        1,
+        11,
+        "front_run_bundle"
+      ]
+    },
+    {
+      "module_id": "anti_wheat_shock",
+      "display_name": "anti 22-wheat shock",
+      "layer": "market_ordering",
+      "status": "NOT_TESTED",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        1,
+        12,
+        "anti_wheat_shock"
+      ]
+    },
+    {
+      "module_id": "zero_idle_wheat_microcycle",
+      "display_name": "zero-idle opening wheat micro-cycle",
+      "layer": "opening_funding",
+      "status": "NOT_TESTED",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        2,
+        20,
+        "zero_idle_wheat_microcycle"
+      ]
+    },
+    {
+      "module_id": "funded_opening",
+      "display_name": "funded atomic opening",
+      "layer": "opening_funding",
+      "status": "PRESENT_IN_PARENT",
+      "queueable": false,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "already_present_in_parent",
+      "sort_key": [
+        2,
+        1000,
+        "funded_opening"
+      ]
+    },
+    {
+      "module_id": "carrot2_herd2_cowswap",
+      "display_name": "CARROT2 / HERD2 / COWSWAP production commitment bundle",
+      "layer": "production_commitment",
+      "status": "NOT_TESTED",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        3,
+        30,
+        "carrot2_herd2_cowswap"
+      ]
+    },
+    {
+      "module_id": "third_land_option",
+      "display_name": "third_land_option",
+      "layer": "production_commitment",
+      "status": "INCONCLUSIVE_LOW_POWER",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": true,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        3,
+        31,
+        "third_land_option"
+      ]
+    },
+    {
+      "module_id": "day11_sheep_v233x",
+      "display_name": "day-11 sheep / v233x yarn commitment",
+      "layer": "production_commitment",
+      "status": "PRESENT_IN_PARENT",
+      "queueable": false,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "already_present_in_parent",
+      "sort_key": [
+        3,
+        1000,
+        "day11_sheep_v233x"
+      ]
+    },
+    {
+      "module_id": "macro_mix",
+      "display_name": "macro_mix",
+      "layer": "self_research_selector",
+      "status": "INCONCLUSIVE_LOW_POWER",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": true,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        4,
+        40,
+        "macro_mix"
+      ]
+    },
+    {
+      "module_id": "market_priority",
+      "display_name": "market_priority",
+      "layer": "self_research_selector",
+      "status": "INCONCLUSIVE_LOW_POWER",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": true,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        4,
+        41,
+        "market_priority"
+      ]
+    },
+    {
+      "module_id": "yarn_selector",
+      "display_name": "yarn selector",
+      "layer": "self_research_selector",
+      "status": "INCONCLUSIVE_LOW_POWER",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": true,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        4,
+        42,
+        "yarn_selector"
+      ]
+    },
+    {
+      "module_id": "jitter_residual",
+      "display_name": "jitter residual",
+      "layer": "self_research_selector",
+      "status": "INCONCLUSIVE_LOW_POWER",
+      "queueable": true,
+      "combo_pool_eligible": false,
+      "low_power": true,
+      "reason": "candidate_for_single_module_screen",
+      "sort_key": [
+        4,
+        43,
+        "jitter_residual"
+      ]
+    },
+    {
+      "module_id": "game_theory_order_selector",
+      "display_name": "game-theory order selector",
+      "layer": "method_asset",
+      "status": "BLOCKED_INTERFACE",
+      "queueable": false,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "blocked_or_regressed",
+      "sort_key": [
+        5,
+        1000,
+        "game_theory_order_selector"
+      ]
+    },
+    {
+      "module_id": "lightgbm_xgboost_selector",
+      "display_name": "LightGBM/XGBoost branch selector",
+      "layer": "method_asset",
+      "status": "BLOCKED_INTERFACE",
+      "queueable": false,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "blocked_or_regressed",
+      "sort_key": [
+        5,
+        1000,
+        "lightgbm_xgboost_selector"
+      ]
+    },
+    {
+      "module_id": "local_rl_parameter_ranker",
+      "display_name": "local RL / learner parameter ranker",
+      "layer": "method_asset",
+      "status": "BLOCKED_INTERFACE",
+      "queueable": false,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "blocked_or_regressed",
+      "sort_key": [
+        5,
+        1000,
+        "local_rl_parameter_ranker"
+      ]
+    },
+    {
+      "module_id": "method_suite_validator_selector",
+      "display_name": "method-suite validator / selector form",
+      "layer": "method_asset",
+      "status": "BLOCKED_INTERFACE",
+      "queueable": false,
+      "combo_pool_eligible": false,
+      "low_power": false,
+      "reason": "blocked_or_regressed",
+      "sort_key": [
+        5,
+        1000,
+        "method_suite_validator_selector"
+      ]
+    }
+  ]
+}
