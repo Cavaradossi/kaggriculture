@@ -1,0 +1,88 @@
+{
+ "schema_version": 1,
+ "kind": "paired_rollout_season_plan",
+ "card": "CARD-SEASON-PLAN-GENERATION-20260920",
+ "prereg": "src/agent/experiments/prereg/season_plan_generation_20260920.json",
+ "run_at_utc": "2026-09-20T10:27:08+00:00",
+ "band": "screen",
+ "seeds": [
+  500000,
+  500001
+ ],
+ "seats": "one cluster per seed, cluster cash is the mean of seat-0 and swapped-seat episodes",
+ "examiner": {
+  "row": "tschinkel-router",
+  "path": "tests/fixtures/submissions/tschinkel/main.py",
+  "sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+ },
+ "base_package_actions_sha256": "e5d39340ff8b57eb26f1d447ac5064c3a3c9e9b86ac6b8a6f63a22933c573784",
+ "statistics": "cluster is one seed; two seats of one season enter one cluster as a mean, not as two samples; one-sided bound at quantile 1.6449",
+ "crash_count": 0,
+ "crashes": [],
+ "pythonhashseed_observed_in_workers": [
+  "0"
+ ],
+ "reference": {
+  "largest_cluster_standard_deviation": 37183.2,
+  "clusters_needed_to_resolve_1000_cash_at_that_spread": 3741
+ },
+ "per_arm": {
+  "T1_service_crop_early_keepday1": {
+   "clusters": 2,
+   "mean_paired_cash_difference": -99222.5,
+   "cluster_standard_deviation": 37183.2,
+   "standard_error": 26292.5,
+   "one_sided_95_lower_bound": -142471.0,
+   "positive_on_clusters": 0,
+   "exactly_zero_on_clusters": 0,
+   "negative_on_clusters": 2,
+   "differences": [
+    -125515.0,
+    -72930.0
+   ]
+  },
+  "T2_mixed_herd_large_noanimalday1": {
+   "clusters": 2,
+   "mean_paired_cash_difference": -102144.0,
+   "cluster_standard_deviation": 35687.7,
+   "standard_error": 25235.0,
+   "one_sided_95_lower_bound": -143653.1,
+   "positive_on_clusters": 0,
+   "exactly_zero_on_clusters": 0,
+   "negative_on_clusters": 2,
+   "differences": [
+    -127379.0,
+    -76909.0
+   ]
+  },
+  "T3_fertilised_wheat_keepday1": {
+   "clusters": 2,
+   "mean_paired_cash_difference": -101446.0,
+   "cluster_standard_deviation": 35672.1,
+   "standard_error": 25224.0,
+   "one_sided_95_lower_bound": -142937.0,
+   "positive_on_clusters": 0,
+   "exactly_zero_on_clusters": 0,
+   "negative_on_clusters": 2,
+   "differences": [
+    -126670.0,
+    -76222.0
+   ]
+  },
+  "T4_balanced_mid_keepday1": {
+   "clusters": 2,
+   "mean_paired_cash_difference": -101307.0,
+   "cluster_standard_deviation": 35829.1,
+   "standard_error": 25335.0,
+   "one_sided_95_lower_bound": -142980.5,
+   "positive_on_clusters": 0,
+   "exactly_zero_on_clusters": 0,
+   "negative_on_clusters": 2,
+   "differences": [
+    -126642.0,
+    -75972.0
+   ]
+  }
+ },
+ "duplicate_payloads_held_out": {}
+}

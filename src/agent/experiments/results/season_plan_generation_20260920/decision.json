@@ -1,0 +1,68 @@
+{
+ "schema_version": 1,
+ "kind": "card_decision",
+ "card": "CARD-SEASON-PLAN-GENERATION-20260920",
+ "prereg": "src/agent/experiments/prereg/season_plan_generation_20260920.json",
+ "decided_at_utc": "2026-09-20T10:34:00+00:00",
+ "verdict": "DECIDED_NO_GENERATED_PLAN_SURVIVES_THE_SCREEN",
+ "stop_condition_fired": "continue/stop condition 3: no candidate survives the screen -> stop, no replication, report the screen table as the price of the generation channel",
+ "g0": {
+  "plans_compiled": 8,
+  "distinct_payloads": 4,
+  "rejected_infeasible_before_evaluation": [
+   "T2_mixed_herd_large_keepday1"
+  ],
+  "all_sound": false,
+  "census_work_share_range": [
+   0.075,
+   0.112
+  ],
+  "base_reference_work_share": 0.487
+ },
+ "determinism_probe": {
+  "two_processes_byte_identical": true,
+  "crashes": 0,
+  "artifact": "g1_determinism_a.json / g1_determinism_b.json"
+ },
+ "g1_screen": {
+  "band": "500000-500015 fresh per registry walk",
+  "examiner": "tschinkel-router sha e83be8fa52...",
+  "clusters": 16,
+  "seats": "both seats averaged into one cluster",
+  "crashes": 0,
+  "per_arm_mean_paired_cash_difference": {
+   "T1_service_crop_early_keepday1": -92363.9,
+   "T2_mixed_herd_large_noanimalday1": -95076.2,
+   "T3_fertilised_wheat_keepday1": -93782.0,
+   "T4_balanced_mid_keepday1": -93505.5
+  },
+  "per_arm_one_sided_lower_bound": {
+   "T1_service_crop_early_keepday1": -101597.0,
+   "T2_mixed_herd_large_noanimalday1": -103771.1,
+   "T3_fertilised_wheat_keepday1": -102269.9,
+   "T4_balanced_mid_keepday1": -102593.3
+  },
+  "positive_clusters": {
+   "T1_service_crop_early_keepday1": 0,
+   "T2_mixed_herd_large_noanimalday1": 0,
+   "T3_fertilised_wheat_keepday1": 0,
+   "T4_balanced_mid_keepday1": 0
+  },
+  "resolution_note": "effects near 93,000 cash: roughly 380 times the 246-cash resolution demonstrated by CARD-TAPE-VARIANT-ROLLOUT-SEARCH-20260919"
+ },
+ "g2_confirm_band_status": "500016-500047 opened zero episodes, preserved unopened per stop condition",
+ "mechanism_reading": [
+  "The refuted prediction is this card's own: at least one of four fixed template families, executed by the deadline-priority dispatcher, would shift paired cash positive. None came close.",
+  "The loss is concentrated in the execution layer, not provably in plan content: every generated crew spent 69 to 84 percent of its worker-turns idle while the base tape works 48.7 percent; planted tiles per season are a fraction of the base fleet.",
+  "Second consecutive failure mode named 'the plan lives in the ordering': compressing or regenerating choreography (CARD-WORKER-TASK-QUEUE, this card) collapses work volume; the shipped recording keeps it.",
+  "What this card does NOT price: planners that jointly schedule land expansion, cohorts and labour at base-tape volumes; the four registered families were deliberately small commitments."
+ ],
+ "reusable_assets": [
+  "tools/season_plan_generator.py (manifest-first compiler with fail-closed cash walk)",
+  "src/agent/experiments/season_plan_generation/{dispatch.py,plan_entry.py} (tested, deterministic, ~4 ms/turn executor shell)",
+  "tools/season_plan_record.py (self-record + replay-equivalence gate)",
+  "tools/season_plan_eval.py (seat-swap paired rollout driver over the registered bands)"
+ ],
+ "upload": "none; no candidate, no package, slots untouched",
+ "next_action_per_portfolio_rule": "two consecutive negative cards on the generation lane (worker-task-queue P1 stop, this screen) => the next portfolio decision must be PRODUCTION_CANDIDATE, STOP_AND_REPORT, or explicit operator approval for synthesis; the unopened 500016+ band and the priced executor remain the consumable assets."
+}
