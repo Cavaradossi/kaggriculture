@@ -1,0 +1,51 @@
+{
+ "card": "CARD-SHAPED-DAY-POTENTIAL-PPO-20260921",
+ "prereg": "src/agent/experiments/prereg/shaped_day_potential_ppo_20260921.json",
+ "decided_at_utc": "2026-09-20T23:55:00Z",
+ "verdict": "DECIDED_SHAPED_HORIZON_NO_GAIN",
+ "fired_stop_condition": "1. P1 after the full 150-update schedule is not strictly positive: the reward-horizon ablation is complete and the burned-net line closes at two horizons priced. Stop condition 2 additionally held: every checkpoint (max 603.4) stayed below the S0 BC baseline 1293.6 on the same band.",
+ "gates": {
+  "S0": "gradient check GRADIENTS_MATCH, 2-update smoke clean, BC baseline 1293.6 on 1069048-055 (instrument readings)",
+  "P1": "FAIL mean paired cash -102457.0, one-sided 95 LB -113355.2, 0/16 clusters positive, zero crashes both sides, candidate p99 5.4 ms (gate_p1.json)",
+  "P2_P3": "NOT RUN per stop condition 1; screen 1069256-271 and confirm 1069272-303 unconsumed"
+ },
+ "ablation_reading": {
+  "same_band_terminal_only_card_25_checkpoints": "not measured (card 25 used 1070048-055); across-checkpoint comparison is cross-band and only indicative",
+  "sampled_train_mean_cash_midrun": "card 25 at updates 19-28: 3-130; this card at updates 25-26: 220-920, at 77-96: 350-680 - shaped credit roughly tripled the stochastic policy cash",
+  "greedy_curve_card_25": [
+   154.2,
+   52.0,
+   52.1,
+   56.4,
+   64.9,
+   79.1,
+   97.6,
+   36.6,
+   279.2,
+   1019.8
+  ],
+  "greedy_curve_card_26": [
+   0.0,
+   51.2,
+   191.6,
+   173.6,
+   201.9,
+   248.6,
+   195.9,
+   217.4,
+   603.4,
+   456.0
+  ],
+  "reading": "denser credit accelerated mid-run greedy learning several-fold yet both horizons end two orders of magnitude under the shipped control; with the schedule doubled or not, the executor did not discover the multi-day production chain inside 19,200 combined episodes. The ablation answers the question it was registered for: reward placement improves the learning curve, it does not by itself supply the missing plan.",
+  "mechanism": "best checkpoint 135 verb behaviour follows card 25 pattern (production chain incomplete; farm collapses mid-season, see update-curve mean cash and diagnose if needed)"
+ },
+ "budget": {
+  "collection_episodes": 9600,
+  "evaluation_episodes": 208,
+  "wall_hours": 2.2,
+  "caps": "12000 / 4h - no overrun",
+  "crashes": 0
+ },
+ "scope": "closes research-order step 5 (reward ablation) for the burned-executor line at two horizons. The untested lever the data now points at is the observation content (task/mission intent absent per cards 9 and 21), not credit placement - and that lever is already priced closed as an online interface by the prior-card mechanism verdicts. No further card is marked PLAN_READY; the RL-lane portfolio holds at seven decided cards.",
+ "next_question": "portfolio-level, operator-owned: slot decision before 2026-09-25 and the merge/tag queue for four unmerged self-research branches (market-order-policy-layer, bc-ppo-tape-executor, ppo-executor-paired-gain, shaped-horizon-ppo)."
+}
