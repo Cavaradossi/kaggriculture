@@ -1,5 +1,47 @@
 # Kaggriculture Experiment History
 
+## 2026-09-20 - Special action: method families on the base tape closed as all-negative
+
+- **Scope / branch**: operator-authorized special action (outside the card
+  mechanism) / `special/win/method-suite`; results reported here, no research
+  card registered. Operator bar was "any improvement versus the base tape
+  counts"; none was obtained, which is the finding.
+- **Operations-research beam** (first real run of the MODELING 7.1 second
+  factory stage): 22 named macro arms over the day6-9 window, 24 dev seeds,
+  two live examiners, same-cell paired shifts, 37 live cells; zero arms
+  positive. Largest causal effect measured in the repository: delaying or
+  deleting the step-150 NE land purchase costs 50k-70k cash per season.
+  Machine-learning lane (numpy CART on paired shifts) collapses to the shipped
+  route and is certified byte-equal on 128 holdout cells; reinforcement-learning
+  lane (full-feedback batch policy gradient, behaviour-cloned warm start)
+  regresses on the two contexts it dared to move (-718 / -1,198, se ~730);
+  the hindsight per-bucket oracle also regresses (-1,378 / -1,799). Round two
+  widened training to 111 cells and coarsened contexts; every bucket-arm pair
+  stayed negative (best: wheat round-trip cut -58 to -68, se ~2).
+- **Random-neighbourhood probes**: 40 legal micro-moves per window. In
+  day6-9 none survives (30/40 are absorbed into behavioural no-ops by the
+  entry overlays and silent rejections). In day10-27 three arms replicate on
+  16 fresh confirm seeds (+2.3 / +6.9 / +12.0 pooled, 27 cells same sign),
+  overturning the stronger "locally optimal everywhere" claim into "expansion
+  window has zero residual; late scattered sell orders leave an economically
+  negligible +0.01% residual".
+- **Instrument lessons recorded**: an all-zero paired batch is a broken gauge
+  before it is a finding (first jitter batch shipped un-edited packages because
+  the generator lambda returned the editor instead of applying it); any state
+  bucketing must be proven non-empty under the shipped routing first (the
+  yarn bucket is structurally empty).
+- **Seeds consumed**: dev 35000-35103, holdouts 7301-7332 and 7401-7432.
+  Reserved bands untouched. Evidence: `src/agent/experiments/results/
+  method_suite_20260919/` (manifest, manifest_round2, packages, screen_summary,
+  beam_verdict, learning_models, learning_verdicts, round2_verdict,
+  jitter_verdict, jitter2_verdict, jitter2_confirm, decision).
+- **Reusable assets merged**: `tools/method_suite_arms.py` (fail-closed tape
+  window validator with named and windowed modes), `tools/method_suite_learn.py`
+  (selector compiler that keeps shipped routing outside named contexts),
+  `tools/method_suite_run.py` (paired batch driver with resume, heartbeat and
+  budget guard), `tools/method_suite_jitter.py`, `tools/method_suite_round2.py`,
+  and `tests/t0_contract/test_method_suite_tape_tooling.py`.
+
 ## 2026-09-18 - Stable top-50 high-quality replay census accepted as data
 
 - **Card / branch**: `CARD-STABLE-TOP50-HQ-REPLAY-CENSUS` /
