@@ -250,6 +250,7 @@ raw replay 只保存在 ignored `replay/reference/tschinkel-current/episodes/`�
 | `dariushafshar/rating-decay-near-the-medal-line-80-pts-day` | 评测 | 奖牌线附近衰减 |
 | `zhincez/replaying-someone-elses-tape-gets-you-88-percent` | 分析 | **站不住。** 把两份回放的现金恢复比例直接乘公开评级，既无转换模型也无胜负分布。不能当作复制策略的普遍上限，更不能关闭自研动作表 |
 | `zhincez/ten-ppo-runs-one-fake-win-zero-real-ones` | 分析 | PPO 失败叙事 |
+| `hesoponyo/pure-rl-agent-bc-ppo-self-play` | 方法资产 | **BC/PPO/self-play 烧录范式。** 捕获的提交源码包含压缩权重、纯 Python Transformer 推理、合法动作 mask、动作解码和 `PASS` fallback；训练曲线、对手池、最终增益及闭环强度未由该捕获单独证明。 |
 | `zhincez/the-market-half-is-worth-zero-on-its-own` | 分析 | 市场半边单独为 0 |
 | `rogerrogerroger3r/the-best-player-s-tape-is-not-the-best-tape` | 分析 | 只证明**特定移植实验**：同一 C++ 执行器、单一基准下 16 条高分带 14/16 为负。不能单独归因「原作者更动态」；执行器不兼容、起始状态和样本选择都未排除。不关闭自研盘方向 |
 | `rogerrogerroger3r/test-a-public-agent-before-you-spend-a-slot` | 评测短文 | 槽位前试公开包 |

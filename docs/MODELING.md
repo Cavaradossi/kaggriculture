@@ -994,6 +994,30 @@ LightGBM + XGBoost 树集成给 4 条后段 route 打分；只有预测增益超
 下一张自研 ML 卡应从同一形态出发：父包 continuation 永远作为候选，先离线生成少量完整余程，
 用官方引擎反事实 rollout 训练 ranking/student，再用未见 seed 和族外考官验证闭环 W/D/L。
 
+### D.3a 公开 BC/PPO 烧录范式：训练与提交分离
+
+来源：`hesoponyo/pure-rl-agent-bc-ppo-self-play`，本地捕获
+`.research/open_source/extracted_agents/hesoponyo__pure-rl-agent-bc-ppo-self-play/capture-dtvpo3qj/main.py`
+（捕获索引记录为 2026-09-15；该来源的单 seed intake smoke 曾超出预算，以下只描述源码形态，
+不把它写成闭环强度证明）。
+
+该提交展示了可烧录的学习策略：训练侧使用 `BC + PPO self-play`，提交侧不携带训练框架，
+而是把策略网络权重压缩后嵌入源码，并提供纯 Python 推理器。源码可见：
+
+- `lzma` + base85 权重载荷；
+- 纯 Python 的实体 token 编码、Transformer forward pass 和多头 categorical logits；
+- 分阶段合法动作 mask、动作解码和 market shadow；
+- 异常时返回 schema-valid 的 `PASS` fallback。
+
+因此，“使用 PPO”应拆成两个阶段：离线用行为克隆初始化策略，再用 PPO/self-play 更新；线上只执行
+固定权重的前向推理和确定性解码，不在线训练，也不依赖 `torch`、`gym` 或
+`stable-baselines`。这为本仓提供了明确的“训练模型 → 导出推理器/权重 → 烧录提交”的参考模板。
+
+证据边界仍需保留：捕获的 `main.py` 能证明提交形态和推理结构，不能单凭文件头证明训练曲线、
+self-play 对手池、最终 PPO 增益或线上排名因果。后续若采用，应登记为
+`BC_PPO_BAKED_POLICY` 方法资产，复核状态 schema、动作粒度、mask 完整性、权重哈希、单步延迟、
+fallback、未见 seed 闭环和导出前后的 logits 一致性。
+
 ### D.4 支配证书（dominance certificate）：把"敢改"建立在校验上
 
 来源：公开包 **Pipe-7 Wheat Microstructure**（`nathanjacob/kaggriculture-pipe-7-wheat-microstructure`，
