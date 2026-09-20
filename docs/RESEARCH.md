@@ -3234,3 +3234,15 @@ RL 线下一动作=按操作员目标单独注册端到端烧录网络审计（�
 预算：最坏 1,408 局 ≈ 35 分钟池墙钟（5.6–6 秒/局实测口径，×2 留量）。class `DIAGNOSTIC`、
 submission_capable=false、distance_to_upload=至少两张卡；不动槽位、不 restore、不上传；十九卡（生成线，
 band 950000）与本卡不同车道互不触碰。预注册：`src/agent/experiments/prereg/continuation_selector_ceiling_20260920.json`。
+
+## 第二十卡收口（2026-09-20 15:05Z，`DECIDED_IN_LIBRARY_SELECTOR_BELOW_FUNDING_LINE`，DIAGNOSTIC，RL 线首卡）
+
+`CARD-CONTINUATION-SELECTOR-CEILING-20260920`（分支 `exp/win/continuation-selector-ceiling`，prereg `e7b36b2` 先于任何候选局）。**按注册停止条件 2 收口：F1、F2 双负 ⇒ 在库跨带选择通道按其天花板卡定价关闭；本卡不读作"RL 关闭"。**
+
+**判定数字（全部注册口径）**：F1 世界条件事后天花板 train 段均值 **+6,393、单侧 95% 下界 +712 < +2,000**（频率条件 0.88 过但线要求全过）⇒ 停止条件 1 路径：confirm 开且只开注册给 F2 的部分；confirm 世界条件读数（+5,695/下界 **+2,888**、0.75）**只作观察**——"看过哪一段过线之后再认账"正是预注册禁止的动作。F2 诚实可学线（train 按商店对拟合→confirm 不改评估、逐座位键控）：**均值 −963、下界 −2,380、正簇 1/32**，为负。S3 第二考官抽查按注册（F2 过线才开）未开。
+
+**机制读法**：① 跨带异质性真实存在（后见均值约基带规模 90k 的 4%，argmax 大面积离开 base）；② 但它经不起诚实的键——按商店对拟合的选择器出带即负，**"哪盘带对哪家商店好"多数是逐世界的事后之明，不是商店对上的规律**；③ 生产路由器压倒一切固定单臂（13 臂均值全负），在库选择的双头蛋糕已经被映射吃掉；④ max-over-arms 统计重尾（16 簇 sd 13.8k ⇒ se 3.5k）：**F1 之负是关于本注册设计的分辨率陈述，不是"任何世界条件价值模型都过不了 +2,000"的测量证明**——更低方差估计器属新卡新注册，不得回本卡追样。
+
+**仪器与引擎收获（比判定更常驻）**：恒等对照逼出真引擎事实——**步 144 的"有序前两家商店"对同 seed 不跨座位不变**（seed 960033：seat0 (YARN,YARN)、seat1 (YARN,BAKERY)；商店抽取与整个对局进程耦合），商店对键必须逐座位；簇级恒等假破口经 28 局逐座位复核实属口径缺陷，修复后 train/confirm 全 96 格精确 0、零崩溃、两进程池逐字一致。工具 `tools/continuation_ceiling.py` 新增逐局账本（断点续跑、与一次跑完逐局等价）与 fail-closed 带生成。跑批中自修四处自家缺陷（两处序列化崩溃、一处字符串格式化、一处 24 worker OOM），实耗约 4,000 局对注册最坏 1,408——全部如实记入 decision.json 预算披露；门禁数值、seed、统计定义一次未动。**带消耗声明**：960000–960047 自本卡起为标签已消费段，可作未来价值回归的反事实标签（48 簇×13 臂×2 座位已落盘），不得充当任何候选的 fresh 闭环段。
+
+**组合下一步（RL 顺序内二选一，均需独立预注册）**：(a) 端到端可烧录策略网络审计卡——吞吐/动作空间/reward/可部署性四问静态审计，模板=已登记的 hesoponyo BC+PPO 烧录方法资产（MODELING D.3a）；(b) 用本卡落盘的反事实标签做**低方差价值回归**的重定价卡（GBDT/BC 消费 pair-vs-world 差值，统计量不再是 max）。上传线维持 STOP_AND_REPORT；latest-two 与槽位零动作；十九卡（生成线）不受本卡影响。证据：`src/agent/experiments/results/continuation_selector_ceiling_20260920/{s0_determinism,train_grid,confirm_grid,identity_recheck_seed_960033,decision}.json` 与逐局账本。

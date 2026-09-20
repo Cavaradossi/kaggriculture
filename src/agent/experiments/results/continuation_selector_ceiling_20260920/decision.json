@@ -1,0 +1,112 @@
+{
+ "schema_version": 1,
+ "kind": "card_decision",
+ "card": "CARD-CONTINUATION-SELECTOR-CEILING-20260920",
+ "prereg": "src/agent/experiments/prereg/continuation_selector_ceiling_20260920.json",
+ "decided_at_utc": "2026-09-20T15:05:00Z",
+ "verdict": "DECIDED_IN_LIBRARY_SELECTOR_BELOW_FUNDING_LINE",
+ "stop_condition_applied": "condition 2: F1 and F2 both fail after their registered runs",
+ "f1_world_conditional": {
+  "train": {
+   "crash_count": 0,
+   "identity_control_exact_zero": true,
+   "run_at_utc": "2026-09-20T14:42:06+00:00",
+   "oracle_mean": 6392.9,
+   "oracle_one_sided_95_lower": 711.8,
+   "share_clusters_oracle_left_base": 0.875,
+   "funding_line": "lower >= +2000 AND share >= 0.25",
+   "result": "FAIL: +712 < +2000 (share 0.88 passes; the line requires all criteria)"
+  },
+  "confirm_observation_only": {
+   "crash_count": 0,
+   "identity_control_exact_zero": true,
+   "run_at_utc": "2026-09-20T15:04:26+00:00",
+   "oracle_mean": 5694.6,
+   "oracle_one_sided_95_lower": 2887.7,
+   "share": 0.75,
+   "status": "OBSERVATION ONLY per registered stop-1 wording: +2888 >= +2000 on confirm cannot retroactively fund F1; a fund decision taken only after seeing which band cleared is exactly the post-hoc move the preregistration forbids"
+  }
+ },
+ "f2_pair_conditional_honest": {
+  "crash_count": 0,
+  "identity_control_exact_zero": true,
+  "run_at_utc": "2026-09-20T15:04:26+00:00",
+  "selector": "one best fixed arm per ordered shop pair fitted on train band 960000-960015, evaluated unchanged on confirm band 960016-960047, every cell keyed by that seat's own step-144 pair",
+  "mean_gain": -963.4,
+  "one_sided_95_lower": -2380.1,
+  "positive_clusters": "1/32",
+  "funding_line": "mean >= +1000",
+  "result": "FAIL: mean is negative"
+ },
+ "instrument_gates": {
+  "s0_determinism_two_pools": true,
+  "identity_control_per_seat": "train and confirm both exact-zero on every (seed, seat) cell after the per-seat fix; pre-fix cluster-level check exposed 1/32 broken rows on confirm",
+  "identity_recheck_seed_960033": "proved the break was not nondeterminism: seat0 pair (YARN_STORE,YARN_STORE)->plan12 replays base exactly; seat1 drew a different pair (YARN_STORE,BAKERY)->plan9, so a cluster average mixing two routing decisions cannot be identity-checked as one unit",
+  "engine_fact_recorded": "the ordered first-two-shops observation at step 144 is NOT seat-invariant for a fixed seed; shop draws are coupled to the whole play-out, so pair-keyed labels must be per seat",
+  "crash_count": 0,
+  "non_DONE_episodes": 0
+ },
+ "mechanism_reading": [
+  "cross-continuation heterogeneity genuinely exists: the hindsight oracle averages +6.4k (train) and +5.7k (confirm) cash, ~4 percent of the ~90k base scale, with the oracle leaving base on 14/16 and 24/32 clusters",
+  "but none of it survived an honest key: the pair-conditional selector fitted on train is negative out of band (-963), so which tape is best for a shop pair is mostly per-world hindsight, not pair-conditional law; at this option granularity the learnable signal from the routing observation is zero-or-worse",
+  "the max-over-arms oracle statistic is heavy-tailed (cluster sd 13.8k on 16 clusters -> se 3.5k): closing F1 is a resolution statement about this registered design, NOT a measurement proof that no world-conditional value model could clear +2000 with a cheaper-variance estimator; that alternative is a new card, not more seeds on this one",
+  "production router beats every single fixed arm by construction (all per-arm means negative), confirming the shipped shop-pair mapping already eats the pair-level cross-tape margin"
+ ],
+ "next_question_for_portfolio": [
+  "route 1 (selector over the in-library continuations) is priced closed at its ceiling card; the RL lane's registered next options per the operator goal are (a) the end-to-end baked policy-network audit card (throughput/action-space/reward/deployability four-question static audit, hesoponyo BC+PPO template as method asset) or (b) a distinct higher-power design that re-prices world-conditional selection with a variance-reduced value regression on the counterfactual labels this card already stores (48 clusters x 13 arms x 2 seats); either requires its own preregistration; the upload line keeps STOP_AND_REPORT and slots stay untouched"
+ ],
+ "bands_consumed": "960000-960015 and 960016-960047 are now LABEL-CONSUMED (registered in the prereg): usable as training labels for a future selector card, never as its fresh evaluation band",
+ "budget_disclosure": "registered worst case was ~1,408 episodes; actual spend ~4,000 because of four instrument defects of my own code found during the run: two JSON-serialisation crashes (tuple keys, list keys) that lost computed grids, a str-format crash in the refitted selector, and one MemoryError at 24 concurrent examiner processes. All fixes were wiring/semantics of the instrument, none touched funding lines, seeds, or statistics definition; every number in this decision comes from registered designs, and per-seat identity plus two-pool determinism hold on the final files",
+ "evidence_files": [
+  "confirm.log",
+  "confirm_episodes.jsonl",
+  "confirm_grid.json",
+  "confirm_rerun.log",
+  "identity_recheck_seed_960033.json",
+  "run.log",
+  "s0_determinism.json",
+  "seed_band_registry_walk.json",
+  "train_grid.json",
+  "train_oracle_winners.json",
+  "train_rerun.log",
+  "train_rerun2.log",
+  "train_rerun3.log"
+ ],
+ "grid_summaries": {
+  "train": {
+   "per_arm_gain_vs_base_top3": {
+    "plan0": {
+     "clusters": 16,
+     "mean": -1606.5,
+     "cluster_sd": 5033.3,
+     "standard_error": 1258.3,
+     "one_sided_95_lower": -3676.3
+    },
+    "plan2": {
+     "clusters": 16,
+     "mean": -1641.2,
+     "cluster_sd": 4985.9,
+     "standard_error": 1246.5,
+     "one_sided_95_lower": -3691.5
+    },
+    "plan10": {
+     "clusters": 16,
+     "mean": -5778.3,
+     "cluster_sd": 14145.6,
+     "standard_error": 3536.4,
+     "one_sided_95_lower": -11595.3
+    }
+   },
+   "oracle_winners": {
+    "plan2": 7,
+    "base": 2,
+    "plan10": 3,
+    "plan3": 2,
+    "plan12": 2
+   }
+  },
+  "confirm": {
+   "oracle_winners_share": 0.75
+  }
+ }
+}
