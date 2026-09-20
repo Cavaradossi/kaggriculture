@@ -88,5 +88,15 @@
     "src/agent/experiments/results/ppo_from_bc_executor_20260921/ (p0..p3 jsons, collection and evaluation ledgers excluding raw matrices and packages, decision.json)",
     "candidate package folder (kept out of Git like card 24) with parameter sha and behaviour fingerprint recorded in the report",
     "RESEARCH closing section whatever the outcome"
+  ],
+
+  "amendments": [
+    {
+      "at_utc": "2026-09-20T19:26:00Z",
+      "before_first_outcome_bearing_run": true,
+      "field": "gates.P0_pipeline_sanity",
+      "original_text_preserved": "BC snapshot replayed through the PPO runner on 2 checkpoint-band clusters lands within 2 percent of the card-24 T0 recorded cash for the same seeds (proves sampler/exporter parity; not an outcome gate)",
+      "correction": "The two halves of the original sentence contradicted: card 24's T0 consumed seeds 1070032-1070039 (band 1070032-1070047), never the checkpoint band 1070048-1070055, so no checkpoint-band cash exists to compare against. P0 now replays the 2 recorded T0 clusters (seeds 1070032, 1070033) against the king examiner through this card's greedy package path, still within 2 percent, same seeds same examiner. The checkpoint band stays untouched for its stated checkpoint-selection purpose. Reference copied verbatim into results/t0_reference_from_card24.json with its source sha."
+    }
   ]
 }
