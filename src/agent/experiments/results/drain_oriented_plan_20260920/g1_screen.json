@@ -1,0 +1,103 @@
+{
+ "schema_version": 1,
+ "kind": "paired_rollout_season_plan",
+ "card": "CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920",
+ "prereg": "src/agent/experiments/prereg/drain_oriented_plan_20260920.json",
+ "run_at_utc": "2026-09-20T13:20:23+00:00",
+ "band": "screen",
+ "band_base": 950000,
+ "seeds": [
+  950000,
+  950001,
+  950002,
+  950003,
+  950004,
+  950005,
+  950006,
+  950007,
+  950008,
+  950009,
+  950010,
+  950011,
+  950012,
+  950013,
+  950014,
+  950015
+ ],
+ "seats": "one cluster per seed, cluster cash is the mean of seat-0 and swapped-seat episodes",
+ "examiner": {
+  "row": "tschinkel-router",
+  "path": "tests/fixtures/submissions/tschinkel/main.py",
+  "sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+ },
+ "base_package_actions_sha256": "e5d39340ff8b57eb26f1d447ac5064c3a3c9e9b86ac6b8a6f63a22933c573784",
+ "statistics": "cluster is one seed; two seats of one season enter one cluster as a mean, not as two samples; one-sided bound at quantile 1.6449",
+ "crash_count": 0,
+ "crashes": [],
+ "pythonhashseed_observed_in_workers": [
+  "0"
+ ],
+ "reference": {
+  "largest_cluster_standard_deviation": 28057.4,
+  "clusters_needed_to_resolve_1000_cash_at_that_spread": 2130
+ },
+ "per_arm": {
+  "D2_egg_forward": {
+   "clusters": 16,
+   "mean_paired_cash_difference": -97334.3,
+   "cluster_standard_deviation": 28057.4,
+   "standard_error": 7014.3,
+   "one_sided_95_lower_bound": -108872.2,
+   "positive_on_clusters": 0,
+   "exactly_zero_on_clusters": 0,
+   "negative_on_clusters": 16,
+   "differences": [
+    -143923.0,
+    -111319.0,
+    -107308.0,
+    -117000.0,
+    -112112.0,
+    -48101.0,
+    -78016.0,
+    -70784.0,
+    -99503.0,
+    -58318.0,
+    -64584.0,
+    -121338.0,
+    -114346.5,
+    -104244.0,
+    -74475.0,
+    -131977.0
+   ]
+  },
+  "ECHO_base_plan0": {
+   "clusters": 16,
+   "mean_paired_cash_difference": 0.0,
+   "cluster_standard_deviation": 0.0,
+   "standard_error": 0.0,
+   "one_sided_95_lower_bound": 0.0,
+   "positive_on_clusters": 0,
+   "exactly_zero_on_clusters": 16,
+   "negative_on_clusters": 0,
+   "differences": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "duplicate_payloads_held_out": {}
+}

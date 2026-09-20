@@ -36,13 +36,18 @@ def digest(path):
         return hashlib.sha256(handle.read()).hexdigest()
 
 
+USE_CHAIN_ENTRY = False
+
+
 def record_plan(plan, seed, seat, examiner_path):
     from kaggle_environments import make
     from tools.isolated_file_agent import IsolatedFileAgent
     from src.agent.experiments.season_plan_generation import plan_entry
+    from src.agent.experiments.mission_chain_executor import chain_entry
     from main import ROUTE_STEP
 
-    policy = plan_entry.PlanPolicy(plan)
+    policy = (chain_entry.ChainPlanPolicy(plan) if USE_CHAIN_ENTRY
+            else plan_entry.PlanPolicy(plan))
     stats = {"exception_turns": [], "all_pass_steps": 0}
     raw_stream, submitted_stream = [], []
 
@@ -165,8 +170,11 @@ def main():
     parser.add_argument("--out-dir", required=True)
     parser.add_argument("--seeds", default="1,2,3", help="dev seeds only, never a registered band")
     parser.add_argument("--examiner", required=True)
+    parser.add_argument("--entry", choices=("frozen", "chain"), default="frozen")
     parser.add_argument("--plans", default="", help="comma separated plan_ids, default all feasible")
     args = parser.parse_args()
+    global USE_CHAIN_ENTRY
+    USE_CHAIN_ENTRY = args.entry == "chain"
 
     manifest = json.load(open(args.manifest, encoding="utf-8"))
     base_actions = os.path.join(ROOT, "actions.json")

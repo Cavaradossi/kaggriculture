@@ -1,0 +1,266 @@
+{
+ "schema_version": 1,
+ "kind": "season_plan_g0_record",
+ "card": "CARD-SEASON-PLAN-GENERATION-20260920",
+ "run_at_utc": "2026-09-20T13:15:22+00:00",
+ "examiner": {
+  "path": "tests/fixtures/submissions/tschinkel/main.py",
+  "sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+ },
+ "dev_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "plans": {
+  "D1_animal_centre": {
+   "status": "rejected_infeasible",
+   "cash_walk": {
+    "final_model_cash": 11536.9,
+    "worst_model_cash": -1440.8,
+    "worst_on_day": 12
+   }
+  },
+  "D2_egg_forward": {
+   "status": "sound",
+   "episodes": [
+    {
+     "seed": 1,
+     "cash": 747.0,
+     "done": [
+      "DONE",
+      "DONE"
+     ],
+     "shape_ok": true,
+     "default_plan0_world": true,
+     "shops_at_route_step": [
+      "BAKERY",
+      "PIZZA_SHOP"
+     ],
+     "all_pass_steps": 533,
+     "exception_turns": [],
+     "replay_equal": true,
+     "replay_cash": 747.0,
+     "sound": true
+    },
+    {
+     "seed": 2,
+     "cash": 674.0,
+     "done": [
+      "DONE",
+      "DONE"
+     ],
+     "shape_ok": true,
+     "default_plan0_world": true,
+     "shops_at_route_step": [
+      "ICE_CREAM_SHOP",
+      "BAKERY"
+     ],
+     "all_pass_steps": 533,
+     "exception_turns": [],
+     "replay_equal": true,
+     "replay_cash": 674.0,
+     "sound": true
+    },
+    {
+     "seed": 4,
+     "cash": 693.0,
+     "done": [
+      "DONE",
+      "DONE"
+     ],
+     "shape_ok": true,
+     "default_plan0_world": true,
+     "shops_at_route_step": [
+      "PIZZA_SHOP",
+      "PET_CAFE"
+     ],
+     "all_pass_steps": 533,
+     "exception_turns": [],
+     "replay_equal": true,
+     "replay_cash": 693.0,
+     "sound": true
+    },
+    {
+     "seed": 5,
+     "cash": 745.0,
+     "done": [
+      "DONE",
+      "DONE"
+     ],
+     "shape_ok": true,
+     "default_plan0_world": true,
+     "shops_at_route_step": [
+      "BRUNCH_SPOT",
+      "FARMERS_MARKET"
+     ],
+     "all_pass_steps": 533,
+     "exception_turns": [],
+     "replay_equal": true,
+     "replay_cash": 745.0,
+     "sound": true
+    },
+    {
+     "seed": 6,
+     "cash": 766.0,
+     "done": [
+      "DONE",
+      "DONE"
+     ],
+     "shape_ok": true,
+     "default_plan0_world": true,
+     "shops_at_route_step": [
+      "ICE_CREAM_SHOP",
+      "FARMERS_MARKET"
+     ],
+     "all_pass_steps": 533,
+     "exception_turns": [],
+     "replay_equal": true,
+     "replay_cash": 766.0,
+     "sound": true
+    },
+    {
+     "seed": 9,
+     "cash": 701.0,
+     "done": [
+      "DONE",
+      "DONE"
+     ],
+     "shape_ok": true,
+     "default_plan0_world": true,
+     "shops_at_route_step": [
+      "FARMERS_MARKET",
+      "PIZZA_SHOP"
+     ],
+     "all_pass_steps": 533,
+     "exception_turns": [],
+     "replay_equal": true,
+     "replay_cash": 701.0,
+     "sound": true
+    },
+    {
+     "seed": 10,
+     "cash": 560.0,
+     "done": [
+      "DONE",
+      "DONE"
+     ],
+     "shape_ok": true,
+     "default_plan0_world": true,
+     "shops_at_route_step": [
+      "BAKERY",
+      "ICE_CREAM_SHOP"
+     ],
+     "all_pass_steps": 533,
+     "exception_turns": [],
+     "replay_equal": true,
+     "replay_cash": 560.0,
+     "sound": true
+    },
+    {
+     "seed": 11,
+     "cash": 620.0,
+     "done": [
+      "DONE",
+      "DONE"
+     ],
+     "shape_ok": true,
+     "default_plan0_world": true,
+     "shops_at_route_step": [
+      "FARMERS_MARKET",
+      "FARMERS_MARKET"
+     ],
+     "all_pass_steps": 533,
+     "exception_turns": [],
+     "replay_equal": true,
+     "replay_cash": 620.0,
+     "sound": true
+    },
+    {
+     "seed": 12,
+     "cash": 620.0,
+     "done": [
+      "DONE",
+      "DONE"
+     ],
+     "shape_ok": true,
+     "default_plan0_world": true,
+     "shops_at_route_step": [
+      "ICE_CREAM_SHOP",
+      "BAKERY"
+     ],
+     "all_pass_steps": 533,
+     "exception_turns": [],
+     "replay_equal": true,
+     "replay_cash": 620.0,
+     "sound": true
+    }
+   ],
+   "skipped_out_of_support_worlds": [
+    {
+     "seed": 3,
+     "shops_at_route_step": [
+      "YARN_STORE",
+      "FARMERS_MARKET"
+     ]
+    },
+    {
+     "seed": 7,
+     "shops_at_route_step": [
+      "YARN_STORE",
+      "PIZZA_SHOP"
+     ]
+    },
+    {
+     "seed": 8,
+     "shops_at_route_step": [
+      "SMOOTHIE_SHOP",
+      "YARN_STORE"
+     ]
+    }
+   ],
+   "census": {
+    "worker_turns": 3832,
+    "work_share": 0.114,
+    "walk_share": 0.1568,
+    "idle_share": 0.7218,
+    "verbs": {
+     "PASS": 2766,
+     "PLANT": 37,
+     "WEST": 196,
+     "NORTH": 222,
+     "WATER": 185,
+     "EAST": 96,
+     "HARVEST": 100,
+     "SOUTH": 87,
+     "DROP": 15,
+     "DIG": 16,
+     "PICKUP": 13,
+     "FEED": 26,
+     "CARE": 36,
+     "COLLECT_FERTILIZER": 22,
+     "PLACE": 14,
+     "BUILD_COOP": 1
+    }
+   },
+   "tape_sha256": "bc62f92ecbdb4e01f569d50791b4b4e1f223e4c360e3cc513e436145dcea93bd"
+  },
+  "D3_timing_control": {
+   "status": "rejected_infeasible",
+   "cash_walk": {
+    "final_model_cash": 6791.1,
+    "worst_model_cash": -2696.2,
+    "worst_on_day": 12
+   }
+  }
+ }
+}

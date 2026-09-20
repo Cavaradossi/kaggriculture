@@ -1,0 +1,25 @@
+{
+ "schema_version": 1,
+ "kind": "card_decision",
+ "card": "CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920",
+ "decided_at_utc": "2026-09-20T13:22:00Z",
+ "verdict": "DECIDED_ANIMAL_CENTRE_PLAN_ALSO_LOSES_TO_BASE_REALISATION_ABSTRACTION_IS_DEAD",
+ "question_answered": "with obligations closed, unload-forced dispatch, the calibrated drain income line and animal-centre content (the one sink class the earlier cards never executed), does a compiled plan survive the paired screen?",
+ "gates": {
+  "compile": "D2_egg_forward feasible (worst 214@d11, model final 8,595); D1/D3 infeasible - the timing control D3 being the WORST (-2,696) again says placement timing is not the binding axis",
+  "livestock_realisation": "PASS on dev recording - for the FIRST time animal-chain verbs execute: PLACE 14, FEED 26, CARE 36, DROP 15, BUILD_COOP 1 (zero BUILD_PASTURE: cow/sheep builds never claimed against live state, so the flock ran coop-scale); cash realised 560-766 = 7-9 percent of the plan model",
+  "echo": "ECHO_base_plan0 exactly zero on 16/16 clusters",
+  "G1_screen": "D2 mean -97,334 se 7,014 lower -108,872, positive clusters 0/16, zero crashes on band 950000-950015 (dual-seat)"
+ },
+ "mechanism_conclusion": "six distinct content theories through the same compile-to-tape pipeline (14 templates, 15 joint-scale, 16 funding bridge, 17 dispatcher fix, 19 animal centre, plus the drain-calibrated income line) all land 90-100k below base with ZERO positive clusters out of ~96 fresh seed clusters. The failure is not any single component: it is the plan-to-tape abstraction itself - a schedule compiled offline cannot survive the engine's live micro-divergences (build claims, order fills at realised prices, animal placement) at base scale. Closing this abstraction class is final for the upload line.",
+ "stop_condition_consumed": "prereg stop condition 3: no G1 survivor, engine evidence, channel-wide final close; band 950016-950047 untouched",
+ "portfolio_state": "STOP_AND_REPORT maintained and now backed by complete attribution: no self-research candidate exists and no untried in-scope build lane remains that the evidence says could win. Remaining programme until 09-30 is observation of the two live OSS challengers' slots (not our own成果), the pending license/registry debts, and operator decisions.",
+ "reusable_assets": [
+  "tools/drain_plan_compiler.py (engine-exact yield + drain-cap income model - the first walk whose income line is calibrated)",
+  "recorder --entry chain wiring",
+  "animal-chain realisation census (dev)"
+ ],
+ "evidence": [
+  "src/agent/experiments/results/drain_oriented_plan_20260920/{seed_band_registry_walk.json,candidate_plan_manifest_drain.json,g0/g0_record.json,g1_screen.json,decision.json}"
+ ]
+}
