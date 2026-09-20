@@ -52,5 +52,12 @@
   "what_does_not_change": "P1 thresholds (work share >= 35 percent, zero illegal, zero exception fallback, seat-mean cash >= 45,000 on 4 dev seeds), two-iteration fix budget, bands 800000-800015/800016-800047, examiners, evaluator, echo protocol, cash-walk constants, stop conditions",
   "obligation_note": "the walk of card 16 already modelled income from harvests that require this upkeep, so an obligations-consistent budget is not a loosened model: it is the same model made internally consistent; if the corrected budget fails the walk instead, that is a new finding to report before any episode runs",
   "correction_to_card_16_reading": "card 16 wrote \"the binding constraint is the executor's realized throughput\"; this trace shows the dominant turn-level cause was the plan never ordering its own upkeep. Card 16's decision stands (no family survived the screen) but its mechanism sentence is corrected here and in its RESEARCH section when this card closes."
+ },
+ "pre_first_run_amendment_2": {
+  "amended_at_utc": "2026-09-20T11:47:00Z",
+  "why_before_any_candidate": "the same idle trace localised the claim step to 3.1 percent of turns: workers rarely lose funded work, so precomputed per-worker waypoint chains attack a 3-percent class while the 71-percent class is a budget-table that never closes its own upkeep obligations. Chains are demoted to the registered fix iterations; the first candidate is the obligations-consistent budget consumed by the frozen dispatch layer unchanged",
+  "implementation": "tools/mission_chain_compiler.py re-derives work_budget_by_day from the family schedule in engine semantics: every planted tile watered every day until its modelled harvest; harvest on the modelled maturity days; FEED/CARE/COLLECT one per animal per day while the flock lives; PLACE once per stocked animal; and the shed errands the dispatch layer actually performs (PICKUP/DROP legs) budgeted alongside the FEEDs that require them; the cash walk reruns on the corrected work volume before any episode, and a walk failure is reported as a compile-gate finding, not an engine result",
+  "what_this_card_tests": "whether a plan whose upkeep budget matches its own plantings has EVER been run in the engine: it has not, and card 16's channel closure (plans as generated) does not cover a system whose compile layer was demonstrably losing its own obligations",
+  "unchanged": "P1 thresholds, two fix iterations with chains as the named lever, bands, examiners, evaluator, echo protocol, walk constants, stop conditions"
  }
 }
