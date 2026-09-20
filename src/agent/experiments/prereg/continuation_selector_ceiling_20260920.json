@@ -1,0 +1,77 @@
+{
+ "schema_version": 1,
+ "kind": "preregistration",
+ "card": "CARD-CONTINUATION-SELECTOR-CEILING-20260920",
+ "registered_at_utc": "2026-09-20T13:45:00Z",
+ "lane": "RL-specialised self-research lane opened by the operator goal of 2026-09-20 (offline RL / deep RL / value learning / BC / self-play / baked policy networks). This card is its first registration and prices the lane's preferred route 1 (fixed parent continuation plus a small macro-option selector) before any learner is built.",
+ "class": "DIAGNOSTIC",
+ "submission_capable": false,
+ "distance_to_upload": "at least two cards: this ceiling -> a selector-baseline card (rule/random/GBDT-value/BC) that must itself pass the paired closed-loop gate -> release verification. Nothing on this card authorises packaging or upload.",
+ "problem_map_contracts": ["VALUE-01 (teacher-side counterfactual value of discrete continuations)", "TAPE-01 (named fork event, production continuation always among candidates)", "EVAL-01 (paired seed-cluster statistics)"],
+ "one_question": "At the step-144 routing event, how much terminal cash does a hindsight-optimal choice among the thirteen shipped continuations gain over the production shop-pair router, and how much of that is reachable by a selector that only sees what is observable at the decision point?",
+ "why_this_is_not_a_recycled_negative": "The six closed generation channels and card 13 priced: patch knobs, in-band option resequencing (hindsight ceiling +3,701 +/- 1,944 measured WITHIN one tape's recorded options), whole-tape transplant, per-step action lookup, verb-total compression, and single-factor purchase edits of plan 0. NONE of them measured the cross-tape quantity: choosing among the thirteen whole continuations per world at the named fork where production already chooses. The method-suite round killed window edits and its learners 'correctly learned not to move' because that option space was empty; cross-continuation is a different, unpriced option space. Per the measurement-power rule this card measures its own resolution before concluding anything.",
+ "rl_specification": {
+  "agent": "Our side is the shipped root entry point (main.py shop-router-0909) with one scalar override: the continuation index it commits to at step 144. The agent carries its existing DayState memory only; no new state is introduced.",
+  "environment": "kaggle-environments 1.32.7 pinned (kaggriculture.py sha bc8a5487...e653e), PYTHONHASHSEED=0, shared two-player market, examiner = frozen shelf row tschinkel-router (tests/fixtures/submissions/tschinkel/main.py), seeds from the registered fresh bands below.",
+  "observation_state": "What the entry sees at step 144: ordered unlocked_shops (the first two), own farm tiles/positions, private inventories and shed, public market prices. The oracle quantities defined below additionally use the unobservable-to-any-policy hindsight terminal cash; every such number is labelled ORACLE and is a ceiling, never an expectation.",
+  "action": "One discrete macro choice a in {0..12}: replay tape a over the window steps 144..647, after which the entry's own final-plan override switches every arm to tape 2's 648..718 suffix. Atomic actions below the macro are untouched tapes plus the five shipped observation-based repairs, identical across arms.",
+  "reward": "Own end-of-game money, the engine's terminal reward (pinned kaggriculture.py L963). No shaping, no intermediate reward is defined or used on this card. Game margin versus the examiner's final money is reported as a secondary W/D/L-consistent quantity, not optimised.",
+  "return_discount": "The decision is a one-step bandit at a named event: return = terminal cash, discount factor 1, no multi-step credit assignment on this card.",
+  "policy_value": "policy pi = deterministic map from an observable state to an arm (production router pi0 maps the ordered first-two-shop pair; pair-conditional and world-conditional selectors are defined under outcomes); value V(state, a) = terminal cash of arm a from that state, estimable only by rollout here.",
+  "transition_termination": "Engine transition; termination at step 718 with DONE/DONE required per episode.",
+  "exploration": "None needed: every arm is enumerated exhaustively per seed, which is exact counterfactual enumeration, not exploration.",
+  "learning_algorithm": "None runs on this card. The card is ceiling measurement; the selector-baseline card that follows will fit rule/random/GBDT/BC policies against these labels on a fresh band.",
+  "hyperparameters": "Not applicable (no training). Statistics use the registered one-sided 95 percent normal bound, z = 1.6449, cluster = seed, seats averaged within cluster.",
+  "evaluation_metrics": "world-conditional ORACLE gain (per-cluster max over arms minus base, seats averaged), pair-conditional honest gain (best fixed arm per shop pair fitted on the train band, evaluated unchanged on the confirm band), per-arm marginal means, identity and determinism controls exact-zero, crash count zero.",
+  "deployment_constraint_of_any_future_consumer": "A selector here can only ever be a lookup or a tiny scorer at step 144; it inherits the entry's actTimeout budget with p95 <= 0.25 s and keeps the schema-valid PASS fallback unchanged."
+ },
+ "parent_control_examiner": {
+  "parent_and_promotion_control": "Git entry point unchanged (the 13:03Z ruling that the Git entry is the only parent package stands for this lane too; online OSS slots are neither parent nor examiner).",
+  "base_arm": "the unmodified package, i.e. the production router's own choice per world; every gain is paired against it at the same seed and seat.",
+  "examiner_primary": "tschinkel-router shelf row; sha256 recorded in every run file",
+  "examiner_secondary": "king-buy30-sell25 shelf row, used only for a top-arm identity spot check on 8 seeds, to price examiner-dependence of the ceiling rather than assume it"
+ },
+ "unique_change": "the continuation index committed at step 144. Prefix steps 0..143 replay tape 0 in every arm (verified identical digest before registration), the 648 final-plan override is untouched, all five repairs, market ordering, hiring, land and liquidation behaviour are byte-identical.",
+ "option_set_facts_measured_before_registration": "13 tapes x 719 steps; plans 0,2..12 share prefix digest 6ec83eff9a79 with plan 0 over steps 0..143; plan 1 diverges at step 70 but is still a legal arm because arms only ever replay their tape from step 144; at step 648 every arm continues on tape 2 as production does.",
+ "arms": ["plan0", "plan1", "plan2", "plan3", "plan4", "plan5", "plan6", "plan7", "plan8", "plan9", "plan10", "plan11", "plan12", "base"],
+ "data_split": {
+  "train_band": "960000-960015 (16 seed clusters, dual seat; registry walk clean, file src/agent/experiments/results/continuation_selector_ceiling_20260920/seed_band_registry_walk.json). Ceiling statistics and pair-fitting use this band only.",
+  "confirm_band": "960016-960047 (32 seed clusters, dual seat). Opens only if the train band clears stop condition 1; the pair-conditional selector fitted on train is evaluated here unchanged. This is validation, not holdout tuning.",
+  "holdout_note": "Bands 500016-500047, 600000-600047, 700016-700047, 800000-800047 stay sealed as prior cards registered them. 950000-950047 belongs to the drain card and is not touched.",
+  "label_consumption_warning": "Both bands registered here become LABEL-CONSUMED: any future selector card that wants a fresh-seed closed loop must register a new band and may only use these labels for training, never as its fresh evaluation."
+ },
+ "stages": {
+  "S0_determinism": "base package on seeds 960000-960003 twice in independent spawn workers: byte-identical final cash per seed and seat. Fail => stop card, instrument verdict only.",
+  "S0b_identity": "for every seed, the arm equal to the router's shop-pair choice must differ from base by exactly 0 in-process AND across the two identical-content packages in different processes; a nonzero exposes packaging or nondeterminism, never a finding.",
+  "S1_train_grid": "14 packages x 16 seeds x 2 seats = 448 episodes, tschinkel examiner.",
+  "S2_confirm_grid": "14 x 32 x 2 = 896 episodes, opened only per stop condition 1; also recomputes the world-conditional ORACLE on confirm for stability.",
+  "S3_examiner_spot": "top-three arms by train ORACLE frequency plus base, 8 confirm-band seeds x 2 seats x 4 = 64 episodes against king-buy30-sell25; reports whether the winning arms keep their rank order."
+ },
+ "statistics_and_resolution": "Per cluster: mean over the two seats of (arm cash - base cash). Report mean, cluster sd, se, one-sided 95 lower bound. Stage 0b doubles as the resolution proof: paired identical-config differences must be exactly zero, so the only spread is world-to-world heterogeneity of continuation value, which is precisely what a selector could monetise.",
+ "funding_lines_frozen_now": {
+  "F1_channel_open_world_conditional": "train-band ORACLE gain mean one-sided 95 lower bound >= +2,000 AND confirm-band same statistic >= +2,000 AND the train ORACLE argmin-arm is not base on at least 25 percent of clusters (the ceiling must come from genuinely different tapes, not noise around always-base). Rationale: the median end-of-game margin in our own distribution is about 1,600 cash (MODELING), so a ceiling below one median margin cannot reorder wins; 2,000 is set above it and the design resolves far finer because identity differences are exact zero.",
+  "F2_pair_conditional_honest_lane": "selector fitted on train (one best fixed arm per observed ordered first-two-shop pair, defaulting to the router pair) evaluated on confirm with mean gain >= +1,000. If F1 fails but F2 passes, the lane still has an online-reachable, no-training-needed ceiling and the next card may register a value learner only for the remaining world-conditional gap.",
+  "both_fail": "the in-library cross-continuation channel is priced closed by ceiling evidence; the RL lane's next action is either the separately registered baked end-to-end policy audit (per operator goal, requiring its own throughput/action-space/reward/deployability audit first) or an operator call. This card must not be read as closing RL in general."
+ },
+ "stop_conditions": [
+  "0: S0 or S0b fails => DECIDED_INSTRUMENT_FAILURE, nothing else runs, fix or retire the instrument honestly.",
+  "1: S1 train-band world-conditional ORACLE lower bound < +2,000 => world-conditional funding fails on train; S2 still opens but ONLY to run the registered F2 pair-conditional fit-train-evaluate-confirm test (S3 runs only if F2 passes); the confirm-band world-conditional numbers are reported as observations and can never retroactively fund F1.",
+  "2: F1 and F2 both fail after their registered runs => DECIDED_IN_LIBRARY_SELECTOR_BELOW_FUNDING_LINE.",
+  "3: any crash or non-DONE episode => that episode is a result (cash 0, crash flag), the grid does not restart, and the verdict records it; a crash rate above 0 still fails the next card's gate, never this card's statistics silently."
+ ],
+ "budget": "about 5.6-6 s per episode measured on cards 13-19 with this exact harness; worst full spend (448+896+64 episodes) about 1,408 episodes ~= 35 minutes of pool wall-clock at 4 workers plus S0 ~= 2 minutes; compute/memory limits: 4 spawn workers, JSONL per episode appended as it finishes; wall-clock written as episodes x measured seconds x splits with 2x headroom.",
+ "deliverables": [
+  "src/agent/experiments/prereg/continuation_selector_ceiling_20260920.json (this file, before any candidate episode)",
+  "tools/continuation_ceiling.py (arm package generator + grid runner + oracle statistics)",
+  "src/agent/experiments/results/continuation_selector_ceiling_20260920/{s0_determinism.json, s0b identity in grid, s1_train.json, s2_confirm.json, s3_examiner_spot.json, pair_selector_train_to_confirm.json, decision.json}",
+  "RESEARCH.md registration and decision sections on this branch"
+ ],
+ "known_risks_written_down_now": [
+  "the thirteen tapes are homogeneous (ten of them are YARN-adjacent continuations), so the honest prior is a small cross-tape spread; if that is what comes back, the ceiling closes the channel cheaply and that is the service this card performs",
+  "ORACLE gains are optimistic by construction and are only ceilings; the honest learnable number is F2's fit-train-evaluate-confirm selector, and the next card must still clear a fresh-band closed loop",
+  "examiner dependence: S3 spot-checks rank stability against the second frozen examiner; a ceiling that flips sign there is reported as examiner-specific and cannot fund the lane",
+  "band consumption: these 48 clusters become label-consumed for training and are never a fresh evaluation band for a candidate",
+  "the inherited 224/257 lines still owe Apache attribution; unrelated to this card but still gating any upload"
+ ],
+ "slots_and_governance": "No slot action: latest-two untouched, current_incumbent_artifact_id stays null, no restore, no upload. The upload line keeps the STOP_AND_REPORT recorded by card 16; card 19 on band 950000 (generation lane, drain-oriented) is a different card and this branch never runs its bands."
+}

@@ -67,7 +67,6 @@ stage 2 = **32 个从未开过的簇 + 第二个异源考官**复验；**只认�
 ② "每天少雇 2 人"的循环删掉一个就 break，与"少雇 1 人"产出同一盘磁带（数字完全相同才被发现），
 已修正为按天删满 2 个、重跑为 −91,365。两处修正都发生在本卡任何数字被用于结论之前。
 
-
 ## 登记搜索卡（方法族轮第一张）：同一批活，换个顺序做，走路能省多少（2026-09-19 14:40Z，`CARD-JOB-ORDER-RESEQUENCING-20260919`）
 
 **操作员 14:20Z 裁决本轮试四类方法（运筹/搜索、博弈论、机器学习、强化学习），先跑能"生成新选项"的搜索卡，
@@ -1272,7 +1271,6 @@ Stage P→Stage S，promotion_control 至少为 ART-OSS-PIPE7-REPAIRED-ISOLATED=
 
 ---
 
-
 ### 诊断执行结果（2026-09-17）
 
 `tools/expansion_option_extraction.py` 执行完毕。输入审计：
@@ -1310,7 +1308,6 @@ Portfolio 必须转去其他相位差候选方向：
 `tools/expansion_option_extraction.py`、本 RESEARCH.md 更新、
 `src/agent/experiments/prereg/expansion_option_extraction.json` 一并
 提交为 `experiment(...)` 提交；不推送到 main，不改动共享主目录。
-
 
 ## 当前研究卡状态（2026-09-17，V46 deep tail refresh）
 
@@ -2032,7 +2029,6 @@ Source gate 在任何 seed/reset/action 前停止：manifest 第一项的 canoni
 变化。证据见
 `src/agent/experiments/results/pipe7_step1_signal_predictability/source_audit.json`。当前
 `STOP_AND_REPORT`，没有 `PLAN_READY`。
-
 
 ## 当前研究卡状态（2026-09-16，Pipe7 step-1 wheat netting）
 
@@ -3198,7 +3194,6 @@ class `PRODUCTION_CANDIDATE`、`submission_capable=true`、distance_to_upload = 
 
 `CARD-MISSION-CHAIN-EXECUTOR-20260920`（分支 `exp/win/mission-chain-executor`，prereg `0ba1209` + 三次首跑前修订 `207dd7e`/`c7c6638`/`57d42ff` → 实现与决定本提交）。三次修订全部先于任何候选局：空转归因把墙从"顺序载体"（领取失败仅 3.1%）移到预算表；规模对照显示家族计划只装了基带一成的工作量；绝对现金门换成模型相对门。**修复迭代 1（链式强制入库）过两门、败一门**：干活动词份额 12.3%→**46.1%**（基带上限 48.7%），随身滞留 10–18/日→0–2、仓内早期 14–16——"日终解散销毁袋中货"这个缺陷被实证修好；但 B4/B1/B5 三族 dev 引擎终款全部 **0**，收入事件每次只有 43–76 现金、约模型收入行的**二十分之一**。**机制结论（仪器修复后改读，见下段更正）**：派发层能交付出计划的工与货，交付出不了计划记的钱——walk 的"基础价×0.6"收入行在共享市场里根本不成立（MODELING 早有"No claim to simulate shared prices"的声明，本卡量出了它的代价）。**对十六卡机制句的公开更正**：其"约束在执行器实现吞吐"一句被替换——逐层归因后，70.9% 的回合是计划没给自己的 upkeep 下预算，剩余缺口是市场价格线；决定本身（无家族过筛）不变。注册段 800000–800047 一集未开原样封存。生成计划的三个失败类至此全部点名：预算失配（已修）、袋中货死（已修）、收入线未校准（开放，属 MARKET-01/ECON-01 价格路径标定，须独立预注册，**不**是第四张生成卡）。上传线维持 STOP_AND_REPORT；本分支无可上传物。可复用资产：`chain_dispatch.py`/`chain_entry.py`（强制入库执行层）、`mission_chain_trace.py`（逐回合空转归因+日终随身快照）、`mission_chain_income_probe.py`、结构化 seed walk。证据：`src/agent/experiments/results/mission_chain_executor_20260920/{idle_trace_dev.json,p1_chains_iter1.json,income_probe_b4.txt,income_probe_b1.txt,decision.json}`。
 
-
 **十七卡决定段的两处自我更正（2026-09-20 12:27Z，随 `p1_chains_iter1_remeasured.json`/`p1_chains_iter2.json` 入档）**：一、上节"46% 干活份额、终款 0"是**本卡自建仪器的方括号缺陷**（移动动词以裸字符串返回，引擎静默吃动作、归因器把 `'E'` 计成工作）——给资产补写的 t0 契约测试把它抓了出来；修复后四 dev seed 重测：**1761/3397/1829/3313，均值 2575**，对冻结派发（约 230）是**十一倍实现改善**，干活+走路 36%、budget-exhausted 类从 70.9% 降到 16.5%。二、迭代 2（补货强选 WHEAT）为**空效改动**（冻结 picker 本来就优先小麦），写后同轮撤回、额度记为已用。改读后的机制结论：执行层"墙"的说法死亡——墙由（已修的）预算表与袋中货规则、以及**计划内容授权不到工作量**（29% 空转是"没活了"）与**共享市场只付模型收入行约十分之一**组成。P1(c) 门 3166 不过（41%<50%），两次修复用尽，按停止条件收口：注册段 800000–800047 依旧一集未开；重开生成线需要带独立预注册的价格路径标定（MARKET-01），不是再写一个派发器。原决定文件未删，更正条款在其内。
 
 ## 第十八卡：卖出价格路径标定（2026-09-20 13:00Z，`DECIDED_INCOME_LINE_IS_DRAIN_AND_SHED_TIMING_NOT_THE_PRICE_CURVE`，DIAGNOSTIC）
@@ -3208,3 +3203,34 @@ class `PRODUCTION_CANDIDATE`、`submission_capable=true`、distance_to_upload = 
 ## 第十九卡收口（2026-09-20 13:22Z，`DECIDED_ANIMAL_CENTRE_PLAN_ALSO_LOSES_TO_BASE_REALISATION_ABSTRACTION_IS_DEAD`）
 
 `CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920`（分支 `exp/win/drain-oriented-plan`，prereg `d4fdf19` → 本收口）。基于十七、十八卡的组合算术：饮量界证明需求侧不封路，畜产是唯一未跑活的高值水槽。D2 蛋前置族过编译门（谷底 214，模型 8,595），**dev 录制里畜链动词史上第一次执行**（PLACE 14/FEED 26/CARE 36/DROP 15；但 BUILD_PASTURE 恒零——牛绵羊的牧场从未被活状态领取，畜群被挤成鹅舍规模）；实现现金仍只有模型的 7–9%。G1（950000–950015，双座位，ECHO 精确 0，零崩溃）：**−97,334、0/16 正簇**。连同十四～十八卡：**六种内容理论 + 修好的派发 + 标定过的收入线，在约 96 个全新 seed 簇上合计零个正簇**——死因不是任何单个组件，而是"离线日程→磁带"这个抽象本身：编译出的计划在引擎的逐回合微发散（建筑领取、按实价成交、动物放置）下撑不到基带规模。停止条件第 3 条触发，**计划编译类通道就此永久关闭**，确认上传线 STOP_AND_REPORT（此次带完整归因链）。确认段 950016–950047 一集未开。可复用：饮量封顶编译器（首个收入线经过标定的行走）、录制器 `--entry chain`、畜链实现普查。下一步只剩组合级：09-25 前槽位决断与挂账（sub/ tag、license），归操作者。
+
+## 登记第二十卡（RL 线首卡）：跨延续选择天花板——在库内"换一盘带"到底值多少钱（2026-09-20 13:45Z，`CARD-CONTINUATION-SELECTOR-CEILING-20260920`）
+
+**操作员 2026-09-20 目标开线**：RL 专项（离线 RL/价值学习/BC/自博弈/可烧录网络）自研研究线。其优先路线 1
+"固定 parent continuation + 少量候选宏动作的 policy/value selector"在建造任何学习器之前，必须先回答一个
+前置量问题：**十三盘在库延续之间、按世界事后最优选盘，相对生产路由器（步 144 前两家商店有序对查表）值多少
+终局现金**。这是唯一没被定价的选项空间：带内重排（后见上限 +3,701±1,944）测的是**一盘带内部**的选项；
+卡 13 测的是**单因子采购编辑**；方法族轮否掉的是**窗口编辑/beam/CART selector**——那个选项空间是空的，
+所以"学习不动"是它的正确读数，不是跨带选择的判决。
+
+**RL 定义（全量见预注册）**：一步决策（bandit 形状，γ=1）；agent=根入口 + 步 144 承诺的带号一个标量覆写；
+state=步 144 可见观测（有序前两家商店、己方农场/私有库存/公开价格）；action={0..12} 选一条延续回放
+144..647（648 起入口原生切终局带 2，各臂相同）；reward=己方终局现金（引擎 L963，无塑形）；
+policy=状态→带号的确定性映射（生产路由器是其中一个）；value 只能由 rollout 估计。**本卡不训练任何模型**——
+穷举枚举就是它的探索-利用答案；selector 基线（随机/规则/GBDT 价值/BC）在下一卡消费本卡标签。
+
+**仪器**：卡 13 的确定性配对 rollout 底座原样复用（`PYTHONHASHSEED=0`、spawn 池、考官 `IsolatedFileAgent`
+逐局重建、簇=seed、双座位取均值、单侧 95% z=1.6449）。注册前三项静态核验已做：13×719 形状、plan 0/2..12
+前缀在 0..143 逐字节同摘要（plan 1 在第 70 步分叉，但各臂只从 144 起回放自己的带，比较仍干净）、
+band 960000–960047 结构化遍历证空。**恒等对照是免费的正控**：路由器选到哪带，哪带臂与 base 同世界同动作，
+差必须精确 0——这同时是跨进程确定性与打包正确性的双重检查。
+
+**资助线（注册时定死）**：F1 世界条件事后天花板 train+confirm 两带单侧下界均 ≥ **+2,000** 且非 base 臂占
+argmax 簇 ≥25%（中位终局分差约 1,600，天花板小过一个中位分差就翻不动胜负序）；F2 诚实可学线=在 train 按
+商店对拟合"每对固定最优带"、confirm 不改评估，均值 ≥ **+1,000**。两线皆负 ⇒ 在库跨带通道按天花板证据关闭，
+RL 线下一动作=按操作员目标单独注册端到端烧录网络审计（先过吞吐/动作空间/reward/可部署性四问），本卡
+**不**读作"RL 关闭"。**标签消耗声明**：这两段共 48 簇自本卡起为标签已消费带，未来 selector 卡的 fresh
+闭环必须另开新段。考官 tschinkel-router，异源抽查 king-buy30-sell25 上 top-3 臂名次稳定性。
+预算：最坏 1,408 局 ≈ 35 分钟池墙钟（5.6–6 秒/局实测口径，×2 留量）。class `DIAGNOSTIC`、
+submission_capable=false、distance_to_upload=至少两张卡；不动槽位、不 restore、不上传；十九卡（生成线，
+band 950000）与本卡不同车道互不触碰。预注册：`src/agent/experiments/prereg/continuation_selector_ceiling_20260920.json`。
