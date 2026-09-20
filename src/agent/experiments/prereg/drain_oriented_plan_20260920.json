@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "kind": "preregistration",
+ "card": "CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920",
+ "registered_at_utc": "2026-09-20T13:10:00Z",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "compile gate -> livestock-realisation gate -> G0 self-record -> G1 16-cluster screen -> G2 confirm on the heterogeneous examiner -> G3 release verification",
+ "portfolio_synthesis_that_selected_this": "cards 14-16 priced the crop-scale content theory and closed; card 17 cleared the dispatcher (eleven-fold realisation once budgets and unloading are honest); card 18 plus the MODELING drain bound show the demand side is NOT the ceiling and that the high-value sinks are animal products (wool 30-714 at base 200, milk 120-570 at 160, eggs 156-408, strawberries 174-570 at 120) while the animal chain is the one executor piece never once realised in any of our plans (card 10: zero FEED/CARE; card 17: 26 feeds against a 120 budget). Engine production rates make the arithmetic: cared+fed sheep ~2 wool per 3 days (~127/day gross), cow ~1 milk/day (~156), goose ~2 eggs/day. A twelve-animal flock is inside every measured drain and is exactly the scale the base tape in fact runs (367 feeds a season). This card is the first attempt to BUILD that centre instead of bolting animals onto a crop schedule.",
+ "families_frozen_before_any_run": {
+  "D1_animal_centre": "gooses 2 + sheep 4 + cows 4 placed d2-d8 by pasture/coop builds d2/d5/d8; strawb 16 tiles from d3 (drain 174-570, base 120); wheat 24 tiles d0-d5 as feed ballast only; land d6 and d11; crew ramp 3 to cap 11",
+  "D2_egg_forward": "gooses 6 + sheep 4 + cows 2; no strawb; wheat 30 tiles; same land and crew",
+  "D3_timing_control": "D1 content with the whole herd moved from d2 to d8 - the same falsifier B4 was for the bridge card: if D3 matches D1, placement timing does not matter and the decision must say so"
+ },
+ "income_line_is_calibrated_not_assumed": "model income per day per item = min(warehouse stock after intake, measured town drain accrued to that day prorated linearly over the season totals of the MODELING bound) x the dump-curve mean for that block size from tools/sell_price_calibration.py; surplus never booked, shed cap 100 honoured, feed wheat consumed not sold; walk constants otherwise unchanged from cards 15-17",
+ "falsifiable_predictions": [
+  "compile gate: at least one family feasible under the calibrated line with worst daily cash >= 0",
+  "livestock-realisation gate (the hard one, before any screen): on dev seeds the recorded episode realises >0 FEED and CARE verbs, >0 PLACE, and end-of-season shed inflow of WOOL/MILK/EGG > 0 units - the animal chain has NEVER passed this in any prior card and this card stops if it does not",
+  "G1 screen: a survivor must beat base on the frozen paired gate; expectation stated honestly - the twelve-animal gross (~1.4k/day) minus crew and feed sits well below base's 90k-class orchestration, so the likely outcome is a close, and that outcome is still the measurement this card exists for"
+ ],
+ "unique_change": "the plan's centre of gravity (animal sinks) plus the calibrated income line; dispatcher is card 17 chain dispatch unchanged, tape/recorder/evaluator/band machinery frozen",
+ "data_split": "dev seeds 1-12 for gates; registered band 950000-950015 screen, 950016-950047 confirm (structured registry walk clean; 900000-900031 was caught as card 13's confirm band and abandoned before use)",
+ "examiners": "screen tschinkel-router shelf row; confirm king-buy30-sell25 shelf row; promotion control at G3 the Git-entry base package, preregistered direct H2H",
+ "budget": "compile + two fix iterations on dev episodes; evaluation at most 16 clusters x 3 arms x 2 seats screen (+32 clusters confirm only on a survivor); ~5 s/episode, 4 workers, under one hour of engine time",
+ "stop_conditions": [
+  "livestock-realisation gate fails after the two fix iterations: verdict DECIDED_ANIMAL_CHAIN_NOT_REALISABLE_BY_THIS_EXECUTOR - closes the drain-oriented direction on build evidence and the self-research upload line keeps STOP_AND_REPORT",
+  "all families infeasible at the compile gate: the calibrated line itself refutes animal-centre plans, report which cost or drain term binds",
+  "no G1 survivor: engine evidence, channel-wide final close",
+  "a survivor: G2 then G3; nothing skips, nothing retunes after results"
+ ],
+ "deliverables": [
+  "tools/drain_plan_compiler.py + candidate manifest",
+  "dev-gate evidence jsons",
+  "g0/g1 evaluation jsons",
+  "decision.json",
+  "RESEARCH registration and decision sections"
+ ]
+}
