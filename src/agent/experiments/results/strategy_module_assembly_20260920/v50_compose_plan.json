@@ -1,84 +1,13 @@
 {
   "schema_version": 1,
   "kind": "strategy_module_compose_plan",
-  "captured_at": "2026-09-20T07:14:21.832959+00:00",
+  "captured_at": "2026-09-20T07:45:54.685300+00:00",
   "source": "python tools/strategy_module_assembly.py compose-plan",
   "parent_id": "V50",
   "selection_mode": "queue",
   "not_upload_authorizing": true,
   "control": "parent_continuation",
   "ordered_steps": [
-    {
-      "module_id": "terminal_dominance_certificate",
-      "display_name": "terminal rescue / dominance certificate",
-      "layer": "safety_recovery",
-      "status": "STATIC_COMPATIBLE",
-      "fallback": "parent_continuation",
-      "trigger": "terminal step window with own shed/unit state recoverable by the narrow submodel",
-      "risk": [
-        "shared_market_not_modeled",
-        "trigger_rate_unmeasured"
-      ],
-      "low_power": false,
-      "decision": "single_module_screen_before_runtime_composition"
-    },
-    {
-      "module_id": "overflow_shedroom",
-      "display_name": "OVERFLOW / SHEDROOM safety layer",
-      "layer": "safety_recovery",
-      "status": "NOT_TESTED",
-      "fallback": "parent_continuation",
-      "trigger": "shed capacity or blocked transfer risk before parent action executes",
-      "risk": [
-        "early_sale_can_break_future_plan",
-        "wrapper_order"
-      ],
-      "low_power": false,
-      "decision": "single_module_screen_before_runtime_composition"
-    },
-    {
-      "module_id": "h5_sale_race",
-      "display_name": "h5 sale race",
-      "layer": "safety_recovery",
-      "status": "INCONCLUSIVE_LOW_POWER",
-      "fallback": "parent_continuation",
-      "trigger": "rare clone-gated same-turn sale race state",
-      "risk": [
-        "rare_trigger",
-        "small_effect",
-        "same_family_signal"
-      ],
-      "low_power": true,
-      "decision": "single_module_screen_before_runtime_composition"
-    },
-    {
-      "module_id": "orderpri2",
-      "display_name": "ORDERPRI2 sale order priority",
-      "layer": "market_ordering",
-      "status": "NOT_TESTED",
-      "fallback": "parent_continuation",
-      "trigger": "same-turn product sale list where order changes shared market fill or price path",
-      "risk": [
-        "market_slot_collision",
-        "shared_market_overfit"
-      ],
-      "low_power": false,
-      "decision": "single_module_screen_before_runtime_composition"
-    },
-    {
-      "module_id": "front_run_bundle",
-      "display_name": "RACE / RACEPX / RACEGATE and wool front-run",
-      "layer": "market_ordering",
-      "status": "NOT_TESTED",
-      "fallback": "parent_continuation",
-      "trigger": "visible or predicted opponent market pressure on target products",
-      "risk": [
-        "opponent_meta_overfit",
-        "false_front_run"
-      ],
-      "low_power": false,
-      "decision": "single_module_screen_before_runtime_composition"
-    },
     {
       "module_id": "anti_wheat_shock",
       "display_name": "anti 22-wheat shock",

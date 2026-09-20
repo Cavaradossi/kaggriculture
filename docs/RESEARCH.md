@@ -3117,6 +3117,7 @@ V50 上传包 `dist/oss-v50-early-yarn-20260920.tar.gz`：源码 SHA-256 `044a26
 当前可审计结论：
 
 - **本地最强父包**：V50（artifact `ART-OSS-V50-EARLY-YARN-20260920`）。这是本地父包选择，不是公开分数收敛判断。
-- **组合池**：尚无模块达到 `RUNTIME_SAFE` 或 `NONREGRESSION`，因此还没有比 V50 更强的装配包。
-- **下一步**：按 `python tools/strategy_module_assembly.py queue --parent V50` 输出的顺序做单模块安全筛选；小样本只淘汰明显坏模块，低功效未分辨保留为 `INCONCLUSIVE_LOW_POWER`。
+- **V50 静态能力审计**：`python tools/strategy_module_assembly.py audit-source --parent V50 ...` 发现 terminal dominance certificate、OVERFLOW/SHEDROOM day-end room guard、h5/EXP283 sale race、ORDERPRI2 sale-order frontload、front-run/race horizon、funded opening、day11 sheep/v233x 和 weedlag 均已在 V50 源码中有对应结构。它们改记为 `PRESENT_IN_PARENT`，不得重复装配。
+- **组合池**：尚无外部模块达到 `RUNTIME_SAFE` 或 `NONREGRESSION`，因此还没有比 V50 更强的装配包。
+- **下一步**：按更新后的 `python tools/strategy_module_assembly.py queue --parent V50` 输出做单模块安全筛选；当前真正还未测试的前排是 `anti_wheat_shock`、`zero_idle_wheat_microcycle`、`carrot2_herd2_cowswap`，以及若干低功效自研 selector。小样本只淘汰明显坏模块，低功效未分辨保留为 `INCONCLUSIVE_LOW_POWER`。
 - **上传边界**：`compose-plan` 产物必须保持 `not_upload_authorizing=true`。只有后续候选通过单模块安全、组合消融、严格 paired gate、release 套件和 submission guard，才可能进入上线流程。

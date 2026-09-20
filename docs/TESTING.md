@@ -326,12 +326,14 @@ python tools/strategy_module_assembly.py validate
 python tools/strategy_module_assembly.py matrix
 python tools/strategy_module_assembly.py queue --parent V50
 python tools/strategy_module_assembly.py compose-plan --parent V50
+python tools/strategy_module_assembly.py audit-source --parent V50 --source .research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v50-early-yarn-commit/capture-refresh/main.py
 pytest -q tests/t0_contract/test_strategy_module_assembly.py
 ```
 
 - `validate` 只校验 `replay_catalog/references/strategy-module-registry.json` 的 schema、来源和状态枚举。
 - `matrix` / `queue` 只分类兼容性；`INCONCLUSIVE_LOW_POWER` 不是拒绝结论。
 - `compose-plan` 必须输出 `not_upload_authorizing=true`，且已在父包中的模块不得重复装配。
+- `audit-source` 是静态源码审计，只能把模块标为父包已内置；不能证明该模块的独立因果价值。
 - 真正 release candidate 仍需单模块安全筛选、组合反向消融、严格 paired gate、package audit 和 submission guard。
 
 ## 9. 属性测试与有状态 Fuzz

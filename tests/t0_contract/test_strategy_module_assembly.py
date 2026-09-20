@@ -4,6 +4,7 @@ from pathlib import Path
 from tools.strategy_module_assembly import (
     DEFAULT_REGISTRY,
     COMBO_POOL_STATUSES,
+    audit_source,
     compatibility_matrix,
     compose_plan,
     queue_for_parent,
@@ -35,7 +36,9 @@ def test_v50_queue_excludes_modules_already_present_in_parent():
     assert by_id["funded_opening"]["queueable"] is False
     assert by_id["day11_sheep_v233x"]["status"] == "PRESENT_IN_PARENT"
     assert by_id["weedlag"]["queueable"] is False
-    assert by_id["terminal_dominance_certificate"]["queueable"] is True
+    assert by_id["terminal_dominance_certificate"]["status"] == "PRESENT_IN_PARENT"
+    assert by_id["terminal_dominance_certificate"]["queueable"] is False
+    assert by_id["anti_wheat_shock"]["queueable"] is True
 
 
 def test_matrix_uses_extensible_statuses_without_rewriting_old_tools():
@@ -44,7 +47,8 @@ def test_matrix_uses_extensible_statuses_without_rewriting_old_tools():
     assert matrix["kind"] == "strategy_module_compatibility_matrix"
     assert "INCONCLUSIVE_LOW_POWER" in matrix["statuses"]
     v50_cells = {row["module_id"]: row["cells"]["V50"] for row in matrix["rows"]}
-    assert v50_cells["h5_sale_race"] == "INCONCLUSIVE_LOW_POWER"
+    assert v50_cells["h5_sale_race"] == "PRESENT_IN_PARENT"
+    assert v50_cells["anti_wheat_shock"] == "NOT_TESTED"
     assert v50_cells["lightgbm_xgboost_selector"] == "BLOCKED_INTERFACE"
 
 
@@ -60,10 +64,10 @@ def test_compose_plan_is_ordered_and_not_upload_authorizing():
         ],
     )
     assert plan["not_upload_authorizing"] is True
-    assert [row["module_id"] for row in plan["ordered_steps"]] == [
+    assert [row["module_id"] for row in plan["ordered_steps"]] == ["zero_idle_wheat_microcycle"]
+    assert [row["module_id"] for row in plan["excluded"]] == [
         "terminal_dominance_certificate",
         "orderpri2",
-        "zero_idle_wheat_microcycle",
     ]
     assert all(row["fallback"] == "parent_continuation" for row in plan["ordered_steps"])
 
@@ -80,3 +84,16 @@ def test_strongest_summary_keeps_public_score_boundary_out_of_scope():
     summary = strongest_summary(document)
     assert summary["current_local_strongest"]["parent_id"] == "V50"
     assert "not a convergence claim" in summary["boundary"]
+
+
+def test_static_source_audit_detects_modules_already_in_v50():
+    document = load_registry()
+    v50 = ROOT / ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v50-early-yarn-commit/capture-refresh/main.py"
+    if not v50.is_file():
+        return
+    audit = audit_source(document, "V50", v50)
+    by_id = {row["module_id"]: row for row in audit["modules"]}
+    assert by_id["terminal_dominance_certificate"]["present_by_static_audit"] is True
+    assert by_id["overflow_shedroom"]["present_by_static_audit"] is True
+    assert by_id["h5_sale_race"]["present_by_static_audit"] is True
+    assert by_id["orderpri2"]["present_by_static_audit"] is True

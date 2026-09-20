@@ -84,11 +84,11 @@
       "action_surface": ["SELL", "PICKUP", "DROP"],
       "fallback": "parent_continuation",
       "risk": ["shared_market_not_modeled", "trigger_rate_unmeasured"],
-      "evidence": ["STATIC_CONFIRMED in oss-mechanism-inventory; same-family only in module_portability"],
+      "evidence": ["STATIC_CONFIRMED in oss-mechanism-inventory; same-family only in module_portability", "V50 static source audit found plan_terminal, dominates, and the explicit shared-price boundary"],
       "low_power": false,
-      "present_in_parent": [],
+      "present_in_parent": ["V50"],
       "compatibility": {
-        "V50": "STATIC_COMPATIBLE",
+        "V50": "PRESENT_IN_PARENT",
         "Pipe7": "PRESENT_IN_PARENT"
       }
     },
@@ -103,11 +103,11 @@
       "action_surface": ["SELL", "DROP", "PICKUP"],
       "fallback": "parent_continuation",
       "risk": ["early_sale_can_break_future_plan", "wrapper_order"],
-      "evidence": ["method harvest only; no independent V50 migration proof"],
+      "evidence": ["method harvest only; no independent V50 migration proof", "V50 static source audit found the day-end room guard via _PRE_ROOM_AGENT/_ROOM_STATS"],
       "low_power": false,
-      "present_in_parent": [],
+      "present_in_parent": ["V50"],
       "compatibility": {
-        "V50": "NOT_TESTED",
+        "V50": "PRESENT_IN_PARENT",
         "Peak": "PRESENT_IN_PARENT",
         "Counter": "PRESENT_IN_PARENT"
       }
@@ -123,11 +123,11 @@
       "action_surface": ["SELL"],
       "fallback": "parent_continuation",
       "risk": ["rare_trigger", "small_effect", "same_family_signal"],
-      "evidence": ["previously useful before later OSS replacement; not proven on V50"],
+      "evidence": ["previously useful before later OSS replacement", "V50 static source audit found EXP283 adaptive sale-race arm"],
       "low_power": true,
-      "present_in_parent": [],
+      "present_in_parent": ["V50"],
       "compatibility": {
-        "V50": "INCONCLUSIVE_LOW_POWER"
+        "V50": "PRESENT_IN_PARENT"
       }
     },
     {
@@ -141,11 +141,11 @@
       "action_surface": ["SELL"],
       "fallback": "parent_continuation",
       "risk": ["market_slot_collision", "shared_market_overfit"],
-      "evidence": ["method harvest only; no independent V50 migration proof"],
+      "evidence": ["method harvest only; no independent V50 migration proof", "V50 static source audit found _adv_frontload sale-order priority"],
       "low_power": false,
-      "present_in_parent": [],
+      "present_in_parent": ["V50"],
       "compatibility": {
-        "V50": "NOT_TESTED",
+        "V50": "PRESENT_IN_PARENT",
         "Peak": "PRESENT_IN_PARENT",
         "Counter": "PRESENT_IN_PARENT"
       }
@@ -161,11 +161,11 @@
       "action_surface": ["SELL"],
       "fallback": "parent_continuation",
       "risk": ["opponent_meta_overfit", "false_front_run"],
-      "evidence": ["method harvest only; no independent V50 migration proof"],
+      "evidence": ["method harvest only; no independent V50 migration proof", "V50 static source audit found front_run and RACE horizon layers"],
       "low_power": false,
-      "present_in_parent": [],
+      "present_in_parent": ["V50"],
       "compatibility": {
-        "V50": "NOT_TESTED",
+        "V50": "PRESENT_IN_PARENT",
         "Peak": "PRESENT_IN_PARENT",
         "Counter": "PRESENT_IN_PARENT"
       }

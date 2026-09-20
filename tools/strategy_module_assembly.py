@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import defaultdict, deque
 from datetime import datetime, timezone
@@ -60,6 +61,48 @@ MODULE_PRIORITY = {
     "market_priority": 41,
     "yarn_selector": 42,
     "jitter_residual": 43,
+}
+SOURCE_AUDIT_PATTERNS = {
+    "terminal_dominance_certificate": [
+        r"def\s+plan_terminal\s*\(",
+        r"def\s+dominates\s*\(",
+        r"No claim to simulate shared prices",
+    ],
+    "overflow_shedroom": [
+        r"_PRE_ROOM_AGENT",
+        r"_ROOM_STATS",
+        r"needed\s*=\s*sum\(view\.shed\.values\(\)\)\s*\+\s*carried\s*-\s*99",
+    ],
+    "h5_sale_race": [
+        r"EXP283 adaptive arm",
+        r"_RACE_PARENT",
+        r"race_lost_races",
+    ],
+    "orderpri2": [
+        r"def\s+_adv_frontload\s*\(",
+        r"sales first, then product purchases",
+        r"_ADV_FRONT",
+    ],
+    "front_run_bundle": [
+        r"def\s+_front_run\s*\(",
+        r"FRONT_RUN_ITEMS",
+        r"_RACE_HORIZON",
+    ],
+    "funded_opening": [
+        r"_R42_OPENING",
+        r"\['BUY_PRODUCT',\s*'WHEAT'",
+        r"\['SELL',\s*'WHEAT'",
+    ],
+    "day11_sheep_v233x": [
+        r"YARN_STORE",
+        r"BUY_ANIMAL','SHEEP'",
+        r"_R46_SHEEP_AGENT",
+    ],
+    "weedlag": [
+        r"weed",
+        r"DIG",
+        r"blocked",
+    ],
 }
 
 
@@ -348,6 +391,54 @@ def strongest_summary(document: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def audit_source(document: dict[str, Any], parent_id: str, source_path: Path) -> dict[str, Any]:
+    validate_registry(document)
+    if parent_id not in parent_ids(document):
+        raise ValueError(f"unknown parent_id: {parent_id}")
+    source = resolve_path(source_path)
+    text = source.read_text(encoding="utf-8", errors="replace")
+    modules = []
+    for module in document["modules"]:
+        patterns = SOURCE_AUDIT_PATTERNS.get(module["module_id"], [])
+        matches = []
+        for pattern in patterns:
+            found = re.search(pattern, text, flags=re.IGNORECASE | re.MULTILINE) is not None
+            matches.append({"pattern": pattern, "matched": found})
+        present = bool(patterns) and all(item["matched"] for item in matches)
+        current_status = _status_for(module, parent_id)
+        recommendation = (
+            "PRESENT_IN_PARENT"
+            if present and current_status != "PRESENT_IN_PARENT"
+            else current_status
+        )
+        modules.append(
+            {
+                "module_id": module["module_id"],
+                "display_name": module["display_name"],
+                "current_status": current_status,
+                "source_patterns": matches,
+                "present_by_static_audit": present,
+                "recommended_status": recommendation,
+            }
+        )
+    return {
+        "schema_version": 1,
+        "kind": "strategy_module_source_audit",
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "source": (
+            "python tools/strategy_module_assembly.py audit-source "
+            f"--parent {parent_id} --source {source.relative_to(ROOT).as_posix()}"
+        ),
+        "parent_id": parent_id,
+        "source_path": source.relative_to(ROOT).as_posix(),
+        "boundary": (
+            "Static source audit can mark a module as already present in a parent. "
+            "It cannot prove independent causal value or promotion readiness."
+        ),
+        "modules": modules,
+    }
+
+
 def write_or_print(document: dict[str, Any], output: Path | None) -> None:
     text = json.dumps(document, indent=2, ensure_ascii=False) + "\n"
     if output:
@@ -381,6 +472,11 @@ def main(argv: list[str] | None = None) -> int:
 
     strongest_parser = subparsers.add_parser("strongest")
     strongest_parser.add_argument("--output", type=Path)
+
+    audit_parser = subparsers.add_parser("audit-source")
+    audit_parser.add_argument("--parent", default="V50")
+    audit_parser.add_argument("--source", type=Path, required=True)
+    audit_parser.add_argument("--output", type=Path)
 
     args = parser.parse_args(argv)
     registry_path = resolve_path(args.registry)
@@ -416,6 +512,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "strongest":
         write_or_print(strongest_summary(document), args.output)
+        return 0
+    if args.command == "audit-source":
+        write_or_print(audit_source(document, args.parent, args.source), args.output)
         return 0
     raise AssertionError(args.command)
 
