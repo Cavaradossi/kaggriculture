@@ -1,0 +1,56 @@
+{
+ "schema_version": 1,
+ "kind": "card_decision",
+ "card": "CARD-BAKED-POLICY-AUDIT-20260920",
+ "prereg": "src/agent/experiments/prereg/baked_policy_audit_20260920.json",
+ "decided_at_utc": "2026-09-20T16:13:00Z",
+ "verdict": "DECIDED_BAKED_END_TO_END_ROUTE_INFEASIBLE_THIS_SEASON",
+ "stop_rule_applied": "any gate fails => route closed for the season with numbers; gates frozen in the preregistration before measurement",
+ "gates": {
+  "gate1_throughput_online": {
+   "pass": false,
+   "mean_ms_per_call": 602.65,
+   "p95_ms": 741.1077000001569,
+   "calls_measured": 900,
+   "all_six_episodes_hit_the_90s_inference_fuse": true,
+   "extrapolated_our_inference_seconds_per_season": 434.0,
+   "note": "measured with three concurrent episodes contending for cores - the most generous realistic setting; even 3x faster still fails the 200 ms p95 line by ~4x"
+  },
+  "gate2_action_space": {
+   "pass": true,
+   "citations": {
+    "unit_action_slots": 544,
+    "verb_list": 484,
+    "max_orders": 551,
+    "market_orders": 544,
+    "hands_limit": 99
+   },
+   "masked_cardinality": "14 unit verbs x <=12 units + 10 market orders with product/quantity arguments, all maskable from the observation alone"
+  },
+  "gate3_credit_assignment_budget": {
+   "pass": false,
+   "registered_minimum_episodes": 2000000,
+   "hours_needed_on_this_machine": 867.8,
+   "gate_line_hours": 40,
+   "note": "arithmetic from gate-1 measured cost; 720-step sparse terminal reward under shared-market coupling means smaller budgets cannot resolve anything above the repo-proven 246-cash identity floor"
+  },
+  "gate4_deployability": {
+   "pass": true,
+   "source_bytes": 775828,
+   "training_framework_imports": [],
+   "corrupt_observation_returns_schema_valid": true,
+   "caveat_recorded": "module-level 'import kagg_native' seen in the template; not a training framework so the registered criterion passes, but its resolution outside Kaggle notebooks is unverified here"
+  }
+ },
+ "mechanism_reading": [
+  "the public baked-policy shape IS deployable in form (gate 2/4): pure-Python forward, masked decode, fallback - the pattern the operator goal names as the reference paradigm is real",
+  "what kills it this season is arithmetic, not architecture: a policy that reasons per worker per turn spends ~0.6 s/turn pure-Python (vs the tape entry's <1 ms lookup), and a budget that can actually resolve the sparse duel costs ~870 core-hours x the season has ~10 remaining working days of machine time",
+  "combined lane record: in-library selection closed by ceiling (card 20) and learner (card 21); end-to-end atomic RL audited out here; teacher distillation remains shelved-not-falsified per the recorded disposition, but its hour-scale prerequisite was never re-priced this season"
+ ],
+ "next_question_for_portfolio": [
+  "no further deep-RL card is registrable this season under this card's own ruling; the RL lane hands back to operator-level decisions: the 09-25 final-evaluation slot judgement (V50/Countering/Peak Farm convergence), pushing main and the three missing sub/ tags, and the Apache attribution debt. The lane's reusable assets: counterfactual label bands (960000-960047), the ceiling/selector/audit tools, and the frozen four-gate instrument"
+ ],
+ "instrument_honesty": [
+  "first gate-1 attempt recorded zero calls because the tool passed two positional arguments to a one-argument agent (engine swallowed the TypeError each step); the 6-row artifact is retained as gate1_episodes_zero_call_typeerror_artifact.jsonl and the wrapper was fixed before any gate number was read; the 90-second fuse and the 3-worker parallelism were budget guards registered in spirit by the preregistration's own fail-fast language and did not move any gate line"
+ ]
+}

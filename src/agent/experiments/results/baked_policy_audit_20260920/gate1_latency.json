@@ -1,0 +1,99 @@
+{
+ "kind": "gate1_baked_forward_latency",
+ "card": "CARD-BAKED-POLICY-AUDIT-20260920",
+ "prereg": "src/agent/experiments/prereg/baked_policy_audit_20260920.json",
+ "template_sha256": "60161fe85f8e9200b5fb93ce208c90d03f5a041df9f199b3290daede44ab1d5d",
+ "examiner_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
+ "episodes": [
+  {
+   "seed": 11,
+   "seat": 0,
+   "wall_seconds": 95.6,
+   "our_inference_seconds": 90.8,
+   "our_cash": 1.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "budget_abort": true,
+   "error": ""
+  },
+  {
+   "seed": 11,
+   "seat": 1,
+   "wall_seconds": 95.6,
+   "our_inference_seconds": 90.7,
+   "our_cash": 1.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "budget_abort": true,
+   "error": ""
+  },
+  {
+   "seed": 12,
+   "seat": 0,
+   "wall_seconds": 95.0,
+   "our_inference_seconds": 90.2,
+   "our_cash": 2.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "budget_abort": true,
+   "error": ""
+  },
+  {
+   "seed": 12,
+   "seat": 1,
+   "wall_seconds": 95.0,
+   "our_inference_seconds": 90.3,
+   "our_cash": 759.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "budget_abort": true,
+   "error": ""
+  },
+  {
+   "seed": 13,
+   "seat": 0,
+   "wall_seconds": 94.8,
+   "our_inference_seconds": 90.0,
+   "our_cash": 23.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "budget_abort": true,
+   "error": ""
+  },
+  {
+   "seed": 13,
+   "seat": 1,
+   "wall_seconds": 95.1,
+   "our_inference_seconds": 90.4,
+   "our_cash": 1308.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "budget_abort": true,
+   "error": ""
+  }
+ ],
+ "our_calls_recorded": 900,
+ "per_call_ms": {
+  "mean": 602.65,
+  "p50": 619.0400999998928,
+  "p95": 741.1077000001569,
+  "p99": 757.065700000112,
+  "max": 823.9058999997724
+ },
+ "gate": "p95 <= 200 ms and our_inference_seconds per episode <= 30",
+ "run_at_utc": "2026-09-20T16:11:41+00:00",
+ "budget_aborts": 6,
+ "pass": false
+}

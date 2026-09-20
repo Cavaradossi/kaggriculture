@@ -1,0 +1,37 @@
+{
+ "kind": "gate2_atomic_action_space",
+ "card": "CARD-BAKED-POLICY-AUDIT-20260920",
+ "prereg": "src/agent/experiments/prereg/baked_policy_audit_20260920.json",
+ "engine_source": "D:\\project\\kaggriculture\\.venv\\Lib\\site-packages\\kaggle_environments\\envs\\kaggriculture\\kaggriculture.py",
+ "engine_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+ "citations": {
+  "unit_action_slots": {
+   "line": 544,
+   "text": "def _process_market(state, env):"
+  },
+  "verb_list": {
+   "line": 484,
+   "text": "if op == \"DIG\":"
+  },
+  "max_orders": {
+   "line": 551,
+   "text": "max_orders = max(1, int(get(env.configuration, \"maxMarketOrdersPerTurn\", 10)))"
+  },
+  "market_orders": {
+   "line": 544,
+   "text": "def _process_market(state, env):"
+  },
+  "hands_limit": {
+   "line": 99,
+   "text": "# n-th hire of the day -> cost = FARM_HAND_COST_MULT * fib(n), where"
+  }
+ },
+ "enumeration": {
+  "unit_verbs_named_in_engine_read": 14,
+  "units_per_side_max": 12,
+  "market_orders_per_turn_max": 10,
+  "masked_cardinality_note": "per unit: choose one verb, one target tile inside 10x10 minus blocked, market: product x quantity under caps; all computable from the observation the agent already receives",
+  "mask_computable_from_observation_only": true
+ },
+ "pass": true
+}

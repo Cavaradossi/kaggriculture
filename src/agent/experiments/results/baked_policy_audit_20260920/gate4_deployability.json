@@ -1,0 +1,37 @@
+{
+ "kind": "gate4_deployability_shape",
+ "card": "CARD-BAKED-POLICY-AUDIT-20260920",
+ "prereg": "src/agent/experiments/prereg/baked_policy_audit_20260920.json",
+ "source_bytes": 775828,
+ "payload_marker_seen": "b64",
+ "module_level_imports": [
+  "from a recorded action back to a label is unambiguous:",
+  "from operator import mul as _mul",
+  "import base64 as _b64",
+  "import hashlib",
+  "import json",
+  "import kagg_native",
+  "import lzma as _lzma",
+  "import math",
+  "import math as _math",
+  "import os",
+  "import os as _os",
+  "import random as _random",
+  "import struct as _struct",
+  "import sys as _sys",
+  "import time as _time"
+ ],
+ "training_framework_imports": [],
+ "corrupt_observation_probe": {
+  "returned": {
+   "farmer": [
+    "PASS"
+   ],
+   "hands": [],
+   "market": []
+  },
+  "schema_valid_shape": true
+ },
+ "gate": "no training-framework import at module load; corrupt observation returns (or must return) a schema-valid action",
+ "pass": true
+}

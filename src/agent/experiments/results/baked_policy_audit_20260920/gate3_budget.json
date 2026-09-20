@@ -1,0 +1,13 @@
+{
+ "kind": "gate3_training_wallclock_arithmetic",
+ "card": "CARD-BAKED-POLICY-AUDIT-20260920",
+ "prereg": "src/agent/experiments/prereg/baked_policy_audit_20260920.json",
+ "assumption": "self-play/ppo sample cost ~= one full two-agent episode per sample; tape-player floor 5.6 s/episode/core used when the baked forward is cheaper, otherwise measured",
+ "measured_episode_wall_seconds": 95.18,
+ "our_inference_share_seconds": 90.4,
+ "episodes_per_32_core_hour": 2304.8,
+ "registered_minimum_episodes": 2000000,
+ "hours_needed": 867.8,
+ "gate": "hours_needed <= 40 on this machine",
+ "pass": false
+}
