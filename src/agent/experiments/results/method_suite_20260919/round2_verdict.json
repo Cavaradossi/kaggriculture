@@ -1,0 +1,99 @@
+{
+ "captured_at": "2026-09-20T01:03:33.332545+00:00",
+ "kind": "round2_result",
+ "training_cells": 111,
+ "money_cuts": [
+  800.0,
+  1000.0
+ ],
+ "scenario_report": [
+  {
+   "context": "noyarn|low",
+   "arm": "herd-minus1",
+   "cells": 36,
+   "mean_shift": -2400.9,
+   "se": 341.2,
+   "eligible": false
+  },
+  {
+   "context": "noyarn|low",
+   "arm": "mix-split",
+   "cells": 36,
+   "mean_shift": -2933.8,
+   "se": 460.9,
+   "eligible": false
+  },
+  {
+   "context": "noyarn|low",
+   "arm": "mix-to-straw",
+   "cells": 36,
+   "mean_shift": -2984.2,
+   "se": 435.2,
+   "eligible": false
+  },
+  {
+   "context": "noyarn|low",
+   "arm": "wheat-down",
+   "cells": 36,
+   "mean_shift": -67.6,
+   "se": 2.6,
+   "eligible": false
+  },
+  {
+   "context": "noyarn|mid",
+   "arm": "herd-minus1",
+   "cells": 75,
+   "mean_shift": -1996.8,
+   "se": 208.2,
+   "eligible": false
+  },
+  {
+   "context": "noyarn|mid",
+   "arm": "mix-split",
+   "cells": 75,
+   "mean_shift": -2620.5,
+   "se": 400.9,
+   "eligible": false
+  },
+  {
+   "context": "noyarn|mid",
+   "arm": "mix-to-straw",
+   "cells": 75,
+   "mean_shift": -2284.5,
+   "se": 378.4,
+   "eligible": false
+  },
+  {
+   "context": "noyarn|mid",
+   "arm": "wheat-down",
+   "cells": 75,
+   "mean_shift": -58.1,
+   "se": 1.6,
+   "eligible": false
+  }
+ ],
+ "policy": {},
+ "assignment": {},
+ "holdout": {
+  "A": {
+   "seeds": 32,
+   "mean_shift": 0.0,
+   "sd": 0.0,
+   "standard_error": 0.0,
+   "positive_share": 0.0,
+   "crashes_or_errors": false,
+   "rng": "selector"
+  },
+  "B": {
+   "seeds": 32,
+   "mean_shift": 0.0,
+   "sd": 0.0,
+   "standard_error": 0.0,
+   "positive_share": 0.0,
+   "crashes_or_errors": false,
+   "rng": "selector"
+  }
+ },
+ "games_evaluated": 256,
+ "verdict": "NO_ELIGIBLE_SCENARIO_lane_closed_at_demonstrated_power"
+}

@@ -1,0 +1,100 @@
+{
+ "captured_at": "2026-09-19T16:53:31.065263+00:00",
+ "kind": "learning_lane_verdicts",
+ "source": "tools/method_suite_learn.py summarize",
+ "games": 640,
+ "verdicts": {
+  "selector_cart": {
+   "bands": {
+    "A": {
+     "seeds": 32,
+     "mean_shift": 0.0,
+     "sd": 0.0,
+     "standard_error": 0.0,
+     "positive_share": 0.0,
+     "crashes_or_errors": false,
+     "rng": "selector"
+    },
+    "B": {
+     "seeds": 32,
+     "mean_shift": 0.0,
+     "sd": 0.0,
+     "standard_error": 0.0,
+     "positive_share": 0.0,
+     "crashes_or_errors": false,
+     "rng": "selector"
+    }
+   },
+   "verdict": "EQUIVALENT_TO_CONTROL"
+  },
+  "selector_rl": {
+   "bands": {
+    "A": {
+     "seeds": 32,
+     "mean_shift": -1198.0,
+     "sd": 4230.2,
+     "standard_error": 747.8,
+     "positive_share": 0.0,
+     "crashes_or_errors": false,
+     "rng": "selector"
+    },
+    "B": {
+     "seeds": 32,
+     "mean_shift": -718.0,
+     "sd": 4061.4,
+     "standard_error": 718.0,
+     "positive_share": 0.0,
+     "crashes_or_errors": false,
+     "rng": "selector"
+    }
+   },
+   "verdict": "INCONCLUSIVE"
+  },
+  "selector_best": {
+   "bands": {
+    "A": {
+     "seeds": 32,
+     "mean_shift": 0.0,
+     "sd": 0.0,
+     "standard_error": 0.0,
+     "positive_share": 0.0,
+     "crashes_or_errors": false,
+     "rng": "selector"
+    },
+    "B": {
+     "seeds": 32,
+     "mean_shift": 0.0,
+     "sd": 0.0,
+     "standard_error": 0.0,
+     "positive_share": 0.0,
+     "crashes_or_errors": false,
+     "rng": "selector"
+    }
+   },
+   "verdict": "EQUIVALENT_TO_CONTROL"
+  },
+  "selector_oracle": {
+   "bands": {
+    "A": {
+     "seeds": 32,
+     "mean_shift": -1378.1,
+     "sd": 4514.2,
+     "standard_error": 798.0,
+     "positive_share": 0.0,
+     "crashes_or_errors": false,
+     "rng": "selector"
+    },
+    "B": {
+     "seeds": 32,
+     "mean_shift": -1799.5,
+     "sd": 5376.4,
+     "standard_error": 950.4,
+     "positive_share": 0.0,
+     "crashes_or_errors": false,
+     "rng": "selector"
+    }
+   },
+   "verdict": "REGRESSED"
+  }
+ }
+}
