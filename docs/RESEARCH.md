@@ -3122,3 +3122,35 @@ V50 上传包 `dist/oss-v50-early-yarn-20260920.tar.gz`：源码 SHA-256 `044a26
 - **anti wheat shock 归因收口**：对 Countering 与 V50 做 AST 归一化比较，`_r95_reserve`、`_r95_replenish`、`_r97_market_stock`、`_r97_delivery`、`_r97_budget`、`_r97_supply`、`_v9_carrot` 及其 V9 胡萝卜阈值完全一致。当前没有可独立接入 V50 的新增差异，因此将 `anti_wheat_shock` 标为 `BLOCKED_INTERFACE`：保留“现金保留/小麦冲击/胡萝卜与承诺层交互”的方法洞见，但不把整包标签包装成单模块，也不进入 H2H 或上传。证据见 `src/agent/experiments/results/strategy_module_assembly_20260920/anti_wheat_shock_interface_audit.json`。
 - **下一步**：按更新后的 `python tools/strategy_module_assembly.py queue --parent V50` 输出做单模块安全筛选；当前真正还未测试的前排从 `zero_idle_wheat_microcycle`、`carrot2_herd2_cowswap` 开始，随后是若干低功效自研 selector。小样本只淘汰明显坏模块，低功效未分辨保留为 `INCONCLUSIVE_LOW_POWER`。
 - **上传边界**：`compose-plan` 产物必须保持 `not_upload_authorizing=true`。只有后续候选通过单模块安全、组合消融、严格 paired gate、release 套件和 submission guard，才可能进入上线流程。
+
+## 组合判断与登记建造卡：整季计划生成（2026-09-20 09:35Z，`CARD-SEASON-PLAN-GENERATION-20260920`）
+
+**Portfolio（操作员目标 2026-09-20：只走自研线）**。最大瓶颈不是想法也不是评测，是**还没有一条能把自
+己的一季计划跑成可部署磁带的管线**：六条"在别人录音里拿增量"的生成通道已全部由量测定价为负或低于
+资助线（补丁旋钮、带内重排、整本移植、逐回合查表、动词总量压缩、单因子采购编辑 18/18 负），方法族轮
+又把窗口编辑、beam、学习 lane 在同一基带上判负；三张收口卡指向同一方向——**新增选项，自己造整季计划**。
+备选都不优先：模块装配线缝的是 OSS 机制，按目标定义不算本线成果；close-game 的买卖侧现金分解撞上已登记
+的记录边界，需要引擎反事实而不是新回放解析；槽位无需动作（见下观察）。可复用资产全部在本卡消费：
+确定性配对 rollout 底座（含 stage-0 双进程确定性门与恒等对照）、tape_factory 录回放与形状门禁、
+worker-task-queue 分支上有测试的派发层与其三处已录修复、census 量尺、seed 登记遍历。
+
+**线位观察（CLI 只读，2026-09-20T09:14Z）**：latest-two = {`56383801` V50 2384.3，`56380573` Countering
+2344.1}，均 COMPLETE、公开局收敛未确认（V50 距上传 2h28m）；Peak Farm `56380562` 2498.9 与 V49
+`56344682` 2465.4 在槽外；`numToday=3 numAllowedNow=2 numTotal=59`；`current_incumbent_artifact_id`
+仍为 null ⇒ restore 冻结，安全锚 = 在槽两包。不作轮换依据。冷启动审计登记的缺口（今日四笔上传无
+`sub/` tag；`56289850`/`56266203` catalog 的 raw 已轮出、audit 报 missing raw）记录在此，不阻塞本卡：
+它们影响的是旧包的可重建性与引用口径，本卡全部对照走 Git 入口与 git 跟踪夹具。
+
+**卡只回答一个问题**：由我们自己的生成器枚举、由我们自己的截止期优先执行器录成整季磁带的计划（至多
+八条，四个模板族 × 首日活动单保留/撤除），有没有任何一条在同 seed 确定性配对 rollout 里，簇级单侧
+95% 下界高于基带 plan 0 的终局现金，并且幸存者能在未开过的 32 簇、第二个异源考官上复验？预注册
+`src/agent/experiments/prereg/season_plan_generation_20260920.json`（09:35Z，先于任何录制与评测）；
+父包与 promotion control 是 Git 入口（13:03Z 裁定沿用）；线上进槽的 OSS 包不作考官不作父包。
+class `PRODUCTION_CANDIDATE`、`submission_capable=true`、distance_to_upload = 本卡内分阶段门
+（G0 执行可行性 → G1 16 新簇筛选 500000–500015 → G2 32 新簇异源复验 500016–500047 → G3 发布验证），
+任一门前失败即停卡并按数字定价。预算：G0 ≤90 分钟、G1 ≤40、G2 ≤90 分钟墙钟（并发 4，约 5.6–6 秒/局）。
+
+**写死的风险**：① 执行器可能重演任务队列卡的塌法（自有收入≈0），G0 的 census 让它便宜地暴露，那是对
+执行能力的发现，不是对计划内容的；② 对着固定考官优化可能搜出吃考官市场行为的带，异源考官复验是防这个；
+③ 自录磁带会在没录过的世界里回放，与 shipped 带同一性质、消费同一组修补壳，tape_ood 分层照记；
+④ 八选一的筛选乐观按惯例处理：筛选与复验并排报，只认复验；⑤ 继承行的 Apache 归属欠账不变，仍卡上传。
