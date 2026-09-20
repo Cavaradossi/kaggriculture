@@ -3183,3 +3183,7 @@ class `PRODUCTION_CANDIDATE`、`submission_capable=true`、distance_to_upload = 
 ### 决定：六个联合量级家族全部被注册的保守现金行走在编译门拒绝（2026-09-20 10:53Z，`DECIDED_NO_FEASIBLE_JOINT_PLAN_AT_THE_COMPILE_GATE`）
 
 见 `src/agent/experiments/results/season_plan_joint_scale_20260920/decision.json`：谷底全部落在第 5–11 天（畜群购置 + 首次买地超过彼时麦收返还），零引擎局、两个 seed 段原样保留。机制读法：基带跨过同一段谷靠的是**第 0 天就进行的买 13 麦/卖 13 麦市场周转**，注册的务农家族没有一个复制这座桥；自研整季计划的钱首先要在前十天挣到，这与"顺序/编排"无关（上一卡已定价）。**组合规则触发**：生成通道连续两负 ⇒ 上传线记 `STOP_AND_REPORT`；未经操作者批准 synthesis 不再自动登记第三张生成卡。本卡没有声称的事：不是"任何自研整季计划都不可行"，判负的恰是这六个家族在这一条保守行走下。
+
+## 登记建造卡第十六张：收入前置、承诺后置的资金桥整季计划（2026-09-20 10:58Z，`CARD-SEASON-PLAN-FUNDING-BRIDGE-20260920`）
+
+两张负卡把同一个瓶颈指了两次：十四卡在**承诺体量**（四臂全负），十五卡在**现金时点**（六族全被保守行走在第 5–11 天拒掉，畜群与买地先于麦收进账）。本卡只动这一个杠杆：小麦收入前置、畜群与地推迟到现金流允许，B4 控制臂（同日程、畜群回到第 0 天）检验"时点"故事而不是假设它，B6 回显臂要求精确零。管线在 main `c5bc97d` 冻结复用，只换家族与 seed 段（700000–700047，registry walk 证空；两段前任确认段原样封存）。预注册先于实现：`src/agent/experiments/prereg/season_plan_funding_bridge_20260920.json`。class `PRODUCTION_CANDIDATE`、`submission_capable=true`、distance_to_upload = 本卡内 G0→G1→G2→G3；**这是整季生成通道的第三次也是最后一次定价**——编译门、筛选或复验再负，上传线以引擎证据（而非只有模型证据）关闭生成通道并记 STOP_AND_REPORT。

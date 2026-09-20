@@ -1,0 +1,45 @@
+{
+  "card_id": "CARD-SEASON-PLAN-FUNDING-BRIDGE-20260920",
+  "registered_at_utc": "2026-09-20T10:58:00+00:00",
+  "title": "Front-load wheat income and defer animal and land commitments, then ask whether a generated whole-season plan passes its own funding walk and screens positive",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "Inside this card: G0 recording soundness plus echo, G1 sixteen-cluster screen, G2 thirty-two-cluster replication, G3 release verification and live slot check. Any negative closes the whole-season generation lane for good: this is the third and final pricing of that channel.",
+  "branch": "exp/win/season-plan-funding-bridge",
+  "worktree": "D:/project/Kaggriculture.season-plan-funding-bridge",
+  "inherits": "Pipeline frozen at main c5bc97d: executor shell, self-recorder with replay-equivalence gate, seat-swap paired evaluator, conservative cash walk (buy prices 1.3x, sale proceeds 0.6x). Only families and seed bands are new, as registered.",
+  "problem_map_contract": "ECON-01 + SCHED-01 + TAPE-01 + EVAL-01, unchanged from CARD-SEASON-PLAN-GENERATION-20260920.",
+  "why_this_question_now": "The two closed cards localise the same bottleneck: small commitments screen negative by volume (CARD-SEASON-PLAN-GENERATION-20260920, four arms zero of sixteen positive clusters), and base-scale commitments die on cash timing, with the conservative walk bottoming between days 5 and 11 while herd and land purchases land before wheat income (CARD-SEASON-PLAN-JOINT-SCALE-20260920, six of six rejected at the compile gate). The base tape's own day-zero structure - wheat first, its step-zero market block trading wheat, animals arriving through the first days - is the recorded evidence that commitments can be timed to income instead of front-loaded. This card changes exactly that lever.",
+  "research_question": "Do wheat-first schedules with deferred animal and land commitments pass the registered conservative cash walk, and does any of them shift paired final cash against the shipped plan 0 tape with a cluster-level one-sided ninety-five percent lower bound above zero on sixteen fresh clusters, replicated on thirty-two fresh clusters against a second examiner lineage?",
+  "falsifiable_prediction": "At least one registered family passes its funding walk AND screens with a positive cluster lower bound. Rejection looks like: all families walk-infeasible (third compile-gate price, closes the channel), or walk-feasible arms screen non-positive across sixteen clusters (closes the channel with engine evidence), or a screen survivor fails replication (selection optimism, closes with the gap number).",
+  "families_fixed_at_registration": {
+    "B1_wheat_first_late_herd": "wheat four tiles per day days 0 to 14 (fifty-six tiles), carrot two per day days 2 to 8 (fourteen), crew three on day 0 plus one per day capped nine, one pasture built day 4, COW 2 plus SHEEP 2 bought day 5, land day 9, fertiliser sold, sales from each crop's first harvest plus two days",
+    "B2_scale_up": "B1 with wheat six per day up to ninety tiles, crew cap eleven, second land day 14",
+    "B3_service_tail": "B1 plus tomato two per day days 6 to 16 (twenty-two tiles)",
+    "B4_control_day_zero_herd": "B1 schedule but the herd is bought on day 0: the registered control separating commitment timing from schedule shape; expected to fail the funding walk, and that expectation is checked, not assumed",
+    "B5_small_herd": "B1 with one cow and one sheep on day 5 only: feed-demand sensitivity inside the same schedule",
+    "B6_echo": "the shipped plan 0 tape spliced as a candidate arm; its paired difference must be exactly zero or the harness is broken"
+  },
+  "compiler_rule": "tools/season_plan_bridge.py reuses the joint compiler's standing-crop capacity, hire-cost and order-chunking rules with the dated commitments above; it imports every economic constant from the pinned engine and changes no walk parameter. The manifest with per-family diffs against the recorded base economy is written before any episode.",
+  "data_split": {"unit": "seed cluster, both seats averaged into one cluster value", "screen_band": "700000 to 700015", "confirm_band": "700016 to 700047", "registry_check": "structured walk over seed/cluster/band keys plus hyphen ranges shows the whole 700000 block absent; the 500016 to 500047 and 600000 to 600047 blocks stay sealed as preserved by their cards", "exclusions": "no validation self-play"},
+  "examiners": "G1 tschinkel-router (shelf row, sha e83be8fa52...); G2 adds king-buy30-sell25 (sha 708a5f03b5...); hash-verified fail-closed before the first episode, same as the two closed cards",
+  "metrics": {"primary": "paired final cash per cluster versus base, cluster mean and one-sided lower bound at 1.6449", "mechanism": "per arm the recording census (work, walk, idle shares; hires paid; seeds bought versus planted; worst-walk day) plus the base-comparison census instrument", "safety": "zero crash, zero illegal, shape guard, echo arm exactly zero, silent-PASS panel on any winner"},
+  "budgets": {"compile": "minutes, no episodes", "g0": "five plans times up to twelve dev-seed attempts plus echo, cap forty minutes", "g1": "six arms times sixteen clusters times two seat passes plus base, about three hundred eighty-four episodes, cap forty minutes at four workers", "g2": "at most three survivors times thirty-two clusters times two examiners, cap ninety minutes", "abort": "over wall clock stops and reports; no band is re-run to chase a result"},
+  "continue_conditions": ["families walk-feasible and G0 green, go to screen", "screen survivors, replicate on the fresh band and second examiner", "replicated winner, go to G3 release verification, then the upload decision against the live slot state"],
+  "stop_conditions": [
+    "All families walk-infeasible: close as DECIDED_NO_FUNDED_BRIDGE_PLAN_AT_THE_COMPILE_GATE, the third and final compile-gate price for whole-season generation, and the upload line records STOP_AND_REPORT",
+    "No arm survives G1: close with the screen table as the price, same closure statement, confirm band preserved",
+    "Survivor fails G2: report the selection-optimism gap, close the lane",
+    "Winner found but any release gate, license note or safety-slot check fails: keep the research, do not upload",
+    "Echo arm nonzero: instrument fault, fix before any number is used; if unfixed, stop"
+  ],
+  "deliverables": ["this preregistration before any episode", "bridge compiler plus manifest with diffs", "G0/G1/G2 artifacts and the decision file", "RESEARCH card section; MODELING only if the standing claim about the funding chain changes", "only with a replicated winner and a clean release: package, submission tag, ledger row"],
+  "known_risks": [
+    "the walk is a model, not the engine: a walk-feasible plan can still go bankrupt early in real play, which is exactly what G0 recording and G1 paired rollouts are for",
+    "the deferral may simply reproduce a smaller version of the card-fourteen failure, in which case the lane is closed with engine evidence instead of compile-gate evidence, which is a different and stronger price",
+    "commitment timing versus schedule shape is only separated by the B4 control arm; if B4 passes the walk the timing story is wrong and the decision must say so",
+    "inherited Apache attribution debt still gates any upload from this line",
+    "upload preconditions are checked live at that moment: a self-developed winner may still be barred if the safety slot or recoverability state fails"
+  ],
+  "status": "PLAN_READY_2026-09-20T10:58Z"
+}
