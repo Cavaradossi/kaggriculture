@@ -1,0 +1,55 @@
+{
+ "schema_version": 1,
+ "kind": "card_decision",
+ "card": "CARD-SEASON-PLAN-JOINT-SCALE-20260920",
+ "prereg": "src/agent/experiments/prereg/season_plan_joint_scale_20260920.json",
+ "decided_at_utc": "2026-09-20T10:53:00+00:00",
+ "verdict": "DECIDED_NO_FEASIBLE_JOINT_PLAN_AT_THE_COMPILE_GATE",
+ "stop_path": "the registered conservative cash walk (buy prices 1.3x base, sale proceeds 0.6x, income credited two days after the harvest event) rejected all six families before any episode ran; no candidate reached G0; screen and confirm bands 600000-600047 were opened for zero episodes and remain preserved",
+ "rejected": {
+  "J1_base_mirror_light": {
+   "final_model_cash": 6840.0,
+   "worst_model_cash": -4486.0,
+   "worst_on_day": 8
+  },
+  "J2_fertilised_grain": {
+   "final_model_cash": 3767.0,
+   "worst_model_cash": -2451.0,
+   "worst_on_day": 7
+  },
+  "J3_service_heavy": {
+   "final_model_cash": 4426.0,
+   "worst_model_cash": -4374.0,
+   "worst_on_day": 11
+  },
+  "J4_melon_late": {
+   "final_model_cash": 11026.0,
+   "worst_model_cash": -175.0,
+   "worst_on_day": 5
+  },
+  "J5_herd_heavy": {
+   "final_model_cash": 9482.0,
+   "worst_model_cash": -5422.0,
+   "worst_on_day": 11
+  },
+  "J6_half_crew": {
+   "final_model_cash": 11151.0,
+   "worst_model_cash": -1653.0,
+   "worst_on_day": 6
+  }
+ },
+ "engine_episodes": 0,
+ "mechanism_reading": [
+  "Every trough sits on days 5 to 11, when herd purchases (4 to 10 animals at engine costs 300/400/500) and the first land unlock (1000) commit more than wheat harvest income has returned by then.",
+  "The base tape crossed the same trough differently: its day-zero market block already trades wheat (BUY_PRODUCT WHEAT 13 plus SELL WHEAT 13 at step zero, recorded in the manifest economy) - a market-making bridge none of the registered farming families replicates.",
+  "The finding is where a self-developed whole-season plan must earn its keep first: the first ten days' cash chain, not the hiring or ordering choreography (already priced by the previous card)."
+ ],
+ "not_claimed": "This does not prove no self-generated season plan can be funded; it prices exactly the six registered families under one conservative walk, and it does not evaluate the executor at base volume (the gate stopped before the engine).",
+ "portfolio_rule_fired": "Two consecutive negative cards on the generation lane (small-scale screen loss, base-scale compile rejection) => the upload line records STOP_AND_REPORT; no further generation card is auto-registered; continuing requires operator-approved synthesis.",
+ "reusable_assets": [
+  "tools/season_plan_joint.py (joint compiler with standing-crop capacity and per-day cash walk)",
+  "the standing-crop capacity model and the day-zero funding observation, both consumable by any future card the operator approves",
+  "preserved bands: 500016-500047 (card 14 confirm), 600000-600047 (this card), all unopened"
+ ],
+ "upload": "none; slots untouched; the three observation challengers and V49 remain external observation only"
+}
