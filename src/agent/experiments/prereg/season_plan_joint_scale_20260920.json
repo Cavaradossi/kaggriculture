@@ -1,0 +1,43 @@
+{
+  "card_id": "CARD-SEASON-PLAN-JOINT-SCALE-20260920",
+  "registered_at_utc": "2026-09-20T10:47:00+00:00",
+  "title": "Compile base-scale joint schedules (land, cohorts, crew, sales planned together) and price them with the inherited deterministic paired rollout",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "Inside this card: G0 recording soundness, G1 sixteen-cluster screen, G2 thirty-two-cluster replication on a second examiner, G3 release verification. Negative at any gate closes the generation lane with STOP_AND_REPORT for the upload line.",
+  "branch": "exp/win/season-plan-joint-scale",
+  "worktree": "D:/project/Kaggriculture.season-plan-joint-scale",
+  "inherits": "The entire pipeline frozen at main 1381acb: season_plan_generator/compiler, the deadline-priority executor and its self-recording and replay-equivalence gates, and the seat-swap paired evaluator. Only the template families and the seed bands are new on this card; editing the executor's dispatch rules is outside its scope and would make two things differ at once.",
+  "problem_map_contract": "ECON-01 + SCHED-01 + TAPE-01 + EVAL-01 as registered on CARD-SEASON-PLAN-GENERATION-20260920, unchanged.",
+  "parent_base_ruling": "Git entry (root main.py + actions.json, actions sha256 978925b8f2e1...) is the only parent and promotion control. The online in-slot OSS packages are neither parents nor examiners.",
+  "why": "CARD-SEASON-PLAN-GENERATION-20260920 closed with every arm near minus ninety-three thousand and the census localising the failure to volume, not ordering: work share seven to eleven percent against the base tape's forty-nine, because the registered families committed a fraction of the base's land, cohorts and crew. Its decision named the unpriced space: planners that schedule land, cohorts and labour jointly at base-tape volumes. This card is exactly that named space, with one measured anchor per dimension from the base plan 0 economy now recorded in the manifest: seeds two hundred fifty-nine, plant actions two hundred thirty-nine, fertilise sixty-one, land days six and eleven, hires three to eleven per day.",
+  "research_question": "Do at most six base-scale joint schedules compiled by the inherited pipeline shift paired final cash against the shipped plan 0 tape with a cluster-level one-sided ninety-five percent lower bound above zero on sixteen fresh clusters, and does any survivor replicate on thirty-two fresh clusters against a second-lineage examiner?",
+  "hypothesis": "The base tape's advantage is joint volume and timing, so a jointly planned schedule at the same volumes can match or beat it; at least one of the six registered families will screen positive. If none does, the generation lane closes: the shortfall is not commitment volume but something the inherited executor cannot express, which is the STOP_AND_REPORT finding for the upload line.",
+  "families_fixed_at_registration": {
+    "J1_base_mirror_light": "wheat 48 carrot 14 strawberry 10 melon 6 tiles, plantings spread days 1 to 20 in two-tile cohorts, land days 6 and 11, hires 5 on day 0 plus one per day capped at 11, fertiliser kept, sales per product from first expected harvest",
+    "J2_fertilised_grain": "J1 plus fertilise every eligible wheat cohort from day 4",
+    "J3_service_heavy": "tomato 24 strawberry 16 wheat 60 carrot 10, same land and crew curves, no fertiliser use",
+    "J4_melon_late": "melon 12 wheat 80 carrot 20, land days 5 and 10, crew cap 10, sales window compressed after day 14",
+    "J5_herd_heavy": "cows 8 sheep 6 geese 4 bought days 0 to 12, wheat 120 tiles for feed and market, pasture builds ahead of each purchase, fertiliser kept, land days 6 and 11",
+    "J6_half_crew": "J1 schedule with the crew curve halved (hires max(1, ramp/2)) to price labour sensitivity inside the same joint plan"
+  },
+  "enumeration_rule": "tools/season_plan_joint.py compiles the six families with the inherited compiler (its per-quadrant tile cap raised to match the base fleet, cash walk and fail-closed rejection unchanged) and writes candidate_plan_manifest_joint.json with per-family diffs against the recorded base economy BEFORE any episode runs; the executor, recorder, evaluator and their gates are reused unchanged, including tape-hash payload dedupe and the echo arm: a copy of the shipped plan 0 spliced as a candidate must return an exactly zero paired difference.",
+  "gates": "G0 recording soundness (byte-equal replay, zero exceptions, DONE, default_plan0 worlds, echo arm exactly zero) then G1 screen on sixteen fresh clusters then G2 replication on thirty-two fresh clusters against tschinkel-router and king-buy30-sell25; only replication numbers count; G3 is the repository release verification and a live slot check.",
+  "data_split": {"unit": "seed cluster; two seats of one season are one cluster value", "screen_band": "600000 to 600015", "confirm_band": "600016 to 600047", "registry_check": "structured and prose walks show the whole 600000 block absent from prior use; walk artifact kept in the results directory", "exclusions": "no validation self-play; CARD-SEASON-PLAN-GENERATION bands 500000 to 500015 (used) and 500016 to 500047 (preserved unopened for that card) are not touched here"},
+  "metrics": {"primary": "paired final cash per cluster against base, cluster mean and one-sided lower bound at quantile 1.6449", "mechanism": "per arm the recording census (work, walk, idle shares, hires paid, seeds bought versus planted) so the loss or win is attributable beyond a number", "safety": "zero crash, zero illegal, shape guard, silent-PASS panel on any winner"},
+  "budgets": {"compile_and_g0": "six plans times at most twelve dev-seed attempts, cap forty minutes", "g1": "six arms plus base and echo times sixteen clusters times two seat passes, roughly three hundred eighty-four episodes, cap forty minutes at four workers", "g2": "at most three survivors times thirty-two clusters times two examiners, cap ninety minutes", "abort": "any stage over its wall clock stops and reports; no band may be re-run to chase a result"},
+  "stop_conditions": [
+    "G0 or echo arm fails: instrument fault, fix and report in-card before any number is used; if unfixed, stop",
+    "No arm survives G1: close the generation lane, record STOP_AND_REPORT for the upload line, preserve the confirm band unopened",
+    "Survivor fails G2: report screen versus replication gap, no package",
+    "Winner found but any release gate or safety-slot check fails: keep the research, do not upload"
+  ],
+  "deliverables": ["this preregistration before any episode", "joint compiler plus manifest with diffs", "G0/G1/G2 artifacts and the decision file", "RESEARCH card section; MODELING only if the standing claim about where the base tape's volume advantage sits changes"],
+  "known_risks": [
+    "Volume parity is not behaviour parity: the base recording's choreography may still out-execute any generated schedule; that outcome is the finding, not a failure to iterate around inside this card",
+    "Selection optimism across six arms is handled the same registered way: screen and replication side by side, only replication counts",
+    "The inherited executor's idle-time fallbacks may leave crews unproductive even at volume; the census makes that visible and the card must not silently retune the executor",
+    "License attribution debt on the inherited entry point still blocks any upload from this line"
+  ],
+  "status": "PLAN_READY_2026-09-20T10:47Z"
+}
