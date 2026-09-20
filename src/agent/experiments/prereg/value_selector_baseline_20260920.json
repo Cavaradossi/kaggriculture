@@ -1,0 +1,67 @@
+{
+ "schema_version": 1,
+ "kind": "preregistration",
+ "card": "CARD-VALUE-SELECTOR-BASELINE-20260920",
+ "registered_at_utc": "2026-09-20T15:20:00Z",
+ "lane": "RL specialised self-research lane, second card. Card 20 priced the ceiling of in-library selection: hindsight exists (+6.4k mean) but is heavy-tailed and shop-pair memory does not transfer. This card tests the remaining hypothesis of that channel directly: a VALUE LEARNER on richer step-144 state, trained on the counterfactual labels card 20 already stores, deciding per world which shipped continuation to run.",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "inside this card's registered gates: G0 learner sanity on train labels -> G1 fresh-band paired screen vs promotion control -> G2 confirmation band + heterogeneous examiner -> G3 release verification and submission guard. No gate is skipped; the upload-window safety review (latest-two, quota, operator goal policy for gated self-research candidates) runs at G3 as written in AGENTS.md.",
+ "problem_map_contracts": ["VALUE-01 (learner consumes engine counterfactual labels; production continuation always among arms)", "DISTILL-01 (student is a compiled table/tree, offline train online fixed inference)", "EVAL-01 (paired seed-cluster gate)", "POLICY-01 (module assembly: selector layer with router fallback)"],
+ "one_question": "Does a learner-trained per-world choice among the thirteen shipped continuations, keyed on the step-144 observable state (not just the shop pair), beat the production router on fresh seed bands with a positive paired one-sided lower bound, and does it hold on a second frozen examiner?",
+ "rl_specification": {
+  "agent": "Git entry shop-router-0909 plus one added decision layer: at step 144 a compiled selector (deterministic table or depth-2 tree walk) replaces the shop-pair dict lookup. All five observation-based repairs, hiring, land, market orders and liquidation are byte-identical to the parent.",
+  "environment": "kaggle-environments 1.32.7 pin, PYTHONHASHSEED=0, examiner tschinkel-router shelf row for train/screen/confirm and king-buy30-sell25 for the heterogeneous re-read; fresh bands 1010000-101015 screen and 1010016-101047 confirm (registry walk clean).",
+  "observation_state": "Step-144 observable fields exactly as tools/method_suite_learn.observe_features captures them (ordered first-two-shops, own money, unlocked shop list, nine market prices, plus this card's additions: crew count, shed totals per product, own tile-kind counts, seed inventory totals). Training labels join by (seed, seat) per card 20's engine fact that pairs are seat-specific.",
+  "action": "Discrete macro a in {0..12}: which shipped tape to replay over 144..647 (648 final-plan override untouched). Production router's own choice is always an admissible arm and is the fallback whenever the model's predicted differences are all <= 0.",
+  "reward": "Terminal own cash (engine L963). Training target per sample = arm terminal cash minus base terminal cash on the same (seed, seat) world from card 20 grids; no shaping.",
+  "return_discount": "One-step decision, gamma = 1.",
+  "policy_value": "value model V(state, a) estimates the paired terminal-cash difference; policy pi = argmax over arms of predicted difference, falling back to the router arm when nothing predicts positive. The router itself is the rule baseline; a uniform-random arm pick is the sanity baseline and must be clearly worse.",
+  "transition_termination": "Engine dynamics; termination step 718 DONE/DONE.",
+  "exploration": "None online. Exploration was performed exhaustively by card 20's full-arm grids; those logged counterfactual outcomes are the exploration data.",
+  "learning_algorithm": "Two registered learners: (1) CART depth-2 greedy regression on paired differences (tools/method_suite_learn.fit_tree pattern); (2) batch policy-gradient over the twelve non-fallback arms with behaviour-cloned warm start from the router (fit_policy_gradient pattern). Both pure stdlib, deterministic seeds, compiled to lookup/tree artifacts.",
+  "hyperparameters": "CART max depth 2, min 4 leaf samples, split on registered feature list; PG epochs 400, lr 0.4, softmax over 13 arms with router-clone warm start, full-feedback objective as in method_suite_learn. No post-result retuning: if the first fit fails G1, stop condition applies, not new hyperparameters.",
+  "evaluation_metrics": "primary: paired per-cluster cash difference vs promotion control (Git entry) on fresh bands, one-sided 95 normal lower bound (z=1.6449), cluster=seed, seats averaged per card-20 corrected semantics; secondary: predicted-vs-realised rank agreement on confirm band (diagnostic), fallback rate, crash/illegal count, per-turn p95 latency of the selector walk, model content hash and behaviour fingerprint.",
+  "deployment_constraints": "online: dict/tree walk only, no training library, no file/network, deterministic, schema-valid PASS fallback preserved from the parent entry; model serialized as a literal inside the candidate package with sha256 recorded."
+ },
+ "parent_control_and_prior_evidence": {
+  "parent_and_promotion_control": "Git entry point (unchanged ruling).",
+  "labels": "src/agent/experiments/results/continuation_selector_ceiling_20260920/{train_grid,confirm_grid}.json cash_by_arm_seed_seat (48 clusters x 13 arms x 2 seats, 96/96 identity cells exact zero)",
+  "features": "captured by replaying the base package only on the 96 (seed, seat) cells of bands 960000-960047 (96 episodes ~ 3 minutes), joined by (seed, seat); engine determinism makes the join exact, proven by the identity control",
+  "prior_negative": "card 20 F2 (pair-keyed selector: -963 on fresh band) and the per-step action-lookup card (plan not in the snapshot) are the honest low-prior evidence; this card's bet is that richer step-144 state carries world signal the pair alone does not; that bet is falsified cheaply and honestly by G1"
+ },
+ "unique_change": "the step-144 plan index and its deterministic input mapping; everything else byte-identical to the parent package.",
+ "data_split": {
+  "train": "bands 960000-960047 labels+features (already label-consumed by card 20, fitting permitted there)",
+  "screen": "1010000-101015 fresh, never opened by anything",
+  "confirm": "1010016-101047 fresh, sealed until the screen passes",
+  "leakage_guard": "feature capture replay uses base only; training never sees a screen/confirm cell; the compiled selector is frozen (hash logged) before any fresh episode runs"
+ },
+ "stages": {
+  "G0_learner_sanity": "fit both learners on train; report leaf counts, arm coverage, predicted-vs-realised agreement on a 50/50 split WITHIN train (diagnostic only); random and router baselines computed the same way; compiled artifact hashes written before evaluation opens.",
+  "G1_screen": "selector entry vs base entry, 16 clusters x 2 seats, tschinkel examiner = 64 episodes; acceptance: paired lower bound > 0, 0 crash, 0 illegal, fallback behaviour verified (cells where model abstains reproduce base byte-identically).",
+  "G2_confirm_and_second_examiner": "only on G1 pass: 32 fresh clusters vs tschinkel AND the same selector re-run 16 clusters vs king-buy30-sell25; acceptance: positive mean and lower bound > -1000 on confirm plus non-negative on second examiner mean.",
+  "G3_release": "full release set (pytest, boundary_scan, smoke720, print_build_id, package audit, submission guard, behavior fingerprint), then slot review under the operator goal's gated-upload policy."
+ },
+ "budget": "96 feature-capture + 64 screen + 64 confirm + 32 second-examiner episodes ~= 256 episodes ~= 10 minutes pool wall at 12 workers (15.4 s/episode measured, x2 headroom); learner fitting pure-Python milliseconds; total well inside one hour.",
+ "stop_conditions": [
+  "G0: a learner that picks the router arm on > 90 percent of train cells without internal split evidence of any positive region => DECIDED_LEARNER_CHOOSES_ROUTER_CLOSES_WORLD_CONDITIONAL_CHANNEL - the learner verdict card 20 explicitly could not render; in-library selection is then closed by ceiling AND learner evidence and the RL lane moves to the end-to-end baked-network four-question audit card (its own registration).",
+  "G1 lower bound <= 0 => close; no hyperparameter search after seeing G1; verdict records the numbers and the rank-agreement diagnostic.",
+  "G1 pass but G2 fail on either examiner => frozen-candidate overfit verdict, no re-fit, no second candidate.",
+  "any crash/illegal => episode counted as loss, candidate cannot pass G1 with nonzero crashes."
+ ],
+ "deliverables": [
+  "src/agent/experiments/prereg/value_selector_baseline_20260920.json (this file)",
+  "tools/value_selector_train.py (feature capture + label join + both learners + compiled selector package builder with model hash)",
+  "src/agent/experiments/results/value_selector_baseline_20260920/{g0_learner.json, features_train.json, g1_screen.json, g2_confirm.json, g2_second_examiner.json, decision.json}",
+  "RESEARCH registration and decision sections"
+ ],
+ "known_risks_written_down_now": [
+  "the honest prior is against success (F2 negative, action-lookup negative); the value of this card is that it converts a ceiling ambiguity into a learner verdict at ~256 episodes",
+  "labels are single-examiner worlds: a selector trained on tschinkel-paired differences may monetise examiner-specific structure; the second-examiner arm of G2 is the guard, and a candidate that flips sign there is closed, not retrained",
+  "band 1010000-101047 becomes evaluation-consumed by this card and may not be reused as fresh by any successor without a new band",
+  "inherited Apache attribution debt still gates any upload regardless of results",
+  "slots untouched now; G3 upload review must re-query latest-two and the 09-25 read-a-score window the same day"
+ ],
+ "slots_and_governance": "No slot action at registration. latest-two stays {56383801, 56380573}; current_incumbent_artifact_id stays null; restore stays frozen. Upload line keeps the card-16 STOP_AND_REPORT until a candidate clears every gate here."
+}
