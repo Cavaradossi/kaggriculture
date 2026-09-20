@@ -3078,3 +3078,13 @@ V43 late-economy 候选也因未发生注册的 day 18+ 动作变化而收口为
 
 当前状态仅在本文维护；实现合同在 BLUEPRINT；验收在 TESTING；上传事实在 SUBMISSIONS。
 每个外部观察必须带采集时间与来源。本次 CLI 成绩快照见 §1。
+
+## 当前研究卡状态（2026-09-20，OSS refresh vs V49）
+
+`CARD-OSS-20260920-V49-SCREEN` 已完成公开代码刷新、入库去重、方法收割与 V49 快速筛选，决策为 `DECIDED_NO_UPLOAD_NO_CANDIDATE_BEATS_V49`。本轮目录快照捕获于 `2026-09-20T03:35:57Z`，四个相对前一拍的新来源于 `2026-09-20T03:37:11Z`–`03:37:37Z` 拉取；完整捕获索引见 `replay_catalog/references/oss-captures-2026-09-20-latest.json`。引擎固定为 `kaggle-environments==1.32.7`。
+
+唯一两个可运行行为族各取 8 个独立 seed、双座位、0 crash，与 V49 解码源码 `7d577797...7058b960` 比较：`haideptry/the-2950-peak-farm` 为 `6W/0D/2L`，Wilson seed-cluster 95% 下界 `0.4093`；`haideptry/countering-the-big-3-meta` 为 `5W/0D/3L`，下界 `0.3057`。两者均为 `INCONCLUSIVE`，不是严格优胜者，因此不进入 release gate、不上传、不改变 production。Peak Farm notebook 的“2950+ / +1045”及 Countering 的“100-game audit”均保留为作者自述或静态来源观察，未当作本地闭环证据。
+
+`laveshjadon/kagriculture-winning-notebook` 与 Countering 解码后的 `main.py` SHA 和 seed-0 行为摘要完全相同，只保留一个行为族筛选；`destbreso/every-community-agent-one-arena` 没有可提取提交 agent，不能判弱，但登记为方法信号。其核心可迁移思想是：按实测行为族去重、双座位、共同商店世界、按遭遇频率加权，并明确小样本只是 harness smoke test，不是测量；完整矩阵和 C++ 加速引擎的具体数字仍未由本仓独立审计。
+
+方法收割不等于 promotion：Peak Farm 提供“消除开局空闲的小麦微循环 + day-11 羊群承诺 + 公共库存差分驱动的抢售”；Countering 提供“针对 22-wheat opening 的现金保留、羊毛抢跑和番茄/甜瓜分散”。这些方法可进入后续机制假设，但本轮结果不足以证明其独立因果价值，也没有 `PLAN_READY` 卡。机器可读决定见 `src/agent/experiments/results/oss_20260920_v49_screen/decision.json`。

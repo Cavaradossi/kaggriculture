@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "oss_v49_screen_decision",
+  "captured_at": "2026-09-20T03:37:48.659768+00:00",
+  "source": "python tools/kaggle_cli.py kernels list --competition kaggriculture --sort-by date; python tools/open_source_lineage_ingest.py; python tools/oss_reload_h2h.py",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "control": {
+    "label": "V49",
+    "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v49-funded-sale-timing-and-worker/capture-apkko_0_/main.py",
+    "sha256": "7d5777978465a2dd18b85fbef9d354d3cc9e008c279630e7655e5a517058b960"
+  },
+  "promotion_decision": "NO_UPLOAD_NO_CANDIDATE_BEATS_V49",
+  "candidates": [
+    {
+      "sources": ["haideptry/the-2950-peak-farm"],
+      "decoded_main_sha256": "125c113fe74dc4dc4954d7c4b548b8fa9ad99bcb812167725ee5ee1ec28fc8c3",
+      "h2h_result": "peak_n8_vs_v49.json",
+      "clusters": "6W/0D/2L",
+      "games": "12W/0D/4L",
+      "wilson_seed_cluster_95_low": 0.40927543031016894,
+      "crashes": 0,
+      "verdict": "INCONCLUSIVE",
+      "method_signal": ["zero-idle opening wheat micro-cycle on tile (2,4)", "day-11 sheep commitment for a fifth harvest", "rival-sale detection and sale front-running", "route replay plus reactive wrappers"],
+      "method_evidence_boundary": "Notebook self-reported +1045 cash and 2950+ claim; local V49 H2H is mixed and does not validate the claim."
+    },
+    {
+      "sources": ["haideptry/countering-the-big-3-meta", "laveshjadon/kagriculture-winning-notebook"],
+      "decoded_main_sha256": "bd5edbf3974b6c703239c85f3dcd4067cfe19ddb6610886edb5a11446161da0e",
+      "dedup": "countering and lavesh are identical by decoded main SHA and seed-0 behavior digest",
+      "h2h_result": "countering_n8_vs_v49.json",
+      "clusters": "5W/0D/3L",
+      "games": "10W/0D/6L",
+      "wilson_seed_cluster_95_low": 0.3057423946026273,
+      "crashes": 0,
+      "verdict": "INCONCLUSIVE",
+      "method_signal": ["anti-22-wheat-shock cash preservation", "wool front-running from public inventory deltas", "tomato/melon diversification", "counter-meta framing against cloned openings"],
+      "method_evidence_boundary": "Notebook claims a 100-game audit, but the captured notebook was not executed here; local 8-seed result is mixed."
+    }
+  ],
+  "deduped_out": ["destbreso/every-community-agent-one-arena has no uploadable agent extracted", "laveshjadon duplicate payload of haideptry/countering"],
+  "method_harvest_only": [
+    {
+      "source": "destbreso/every-community-agent-one-arena",
+      "status": "NO_AGENT_EXTRACTED_METHOD_SIGNAL",
+      "insight": "A diverse arena should deduplicate by measured behavior family, play both seats, use common worlds, and weight opponents by encounter frequency; a small sample is explicitly not a measurement.",
+      "additional": "The notebook describes a fast C++ engine, 62-opponent/64-world matrix, and 15,872-game example, but those claims remain source observations until independently audited."
+    },
+    {
+      "source": "haideptry/the-2950-peak-farm",
+      "status": "METHOD_SIGNAL_NOT_PROMOTED",
+      "insight": "The useful research unit is a high-frequency, mechanically justified microstructure change, not the number of wrapper layers; opening idle capacity and same-turn market order are explicit hypotheses."
+    }
+  ],
+  "limitations": ["Only 8 independent seeds were used per behavior family for this intake screen.", "The source captures have license_status=UNVERIFIED.", "No upload, production change, or public-score conclusion was made."]
+}

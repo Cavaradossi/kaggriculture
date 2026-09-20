@@ -3110,3 +3110,11 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
   `src/agent/experiments/results/v44_production_cashflow_head/decision.json`；
   `src/agent/experiments/results/v44_production_cashflow_head/train_summary.json`；
   `src/agent/experiments/results/v44_production_cashflow_head_chunk_5420_5423/`。
+
+## 2026-09-20 CARD-OSS-20260920-V49-SCREEN
+
+ - **范围**：从 2026-09-20 目录快照中识别 4 个新来源，完成拉取、源码解码、seed-0 探针、主源码/行为摘要去重，并对唯一两个可运行行为族与 V49 做 8-seed 双座位筛选。
+ - **去重**：`haideptry/countering-the-big-3-meta` 与 `laveshjadon/kagriculture-winning-notebook` 的解码 `main.py` SHA `bd5edbf3...6161da0e` 和 seed-0 行为摘要相同；只运行一次。`destbreso/every-community-agent-one-arena` 是 arena/数据分析 notebook，无可上传 agent。
+ - **结果**：Peak Farm `6W/0D/2L`、Countering 行为族 `5W/0D/3L`；均 0 crash，均为 `INCONCLUSIVE`，没有候选通过 V49 严格优胜门。本轮无上传、无 production 修改。
+ - **方法收割**：记录 zero-idle wheat micro-cycle、day-11 sheep commitment、公共库存差分抢售、反 22-wheat shock 现金策略、二级作物分散，以及按行为族去重和共同世界 arena 设计。`NO_UPLOAD` 不等于 `NO_INSIGHT`。
+ - **证据与边界**：捕获索引为 `replay_catalog/references/oss-captures-2026-09-20-latest.json`，决定为 `src/agent/experiments/results/oss_20260920_v49_screen/decision.json`；来源许可证仍 `UNVERIFIED`，notebook 自报结果未独立复现。
