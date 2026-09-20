@@ -1,0 +1,80 @@
+{
+ "card": "CARD-VALUE-SELECTOR-BASELINE-20260920",
+ "prereg": "src/agent/experiments/prereg/value_selector_baseline_20260920.json",
+ "samples": 96,
+ "cart": {
+  "gain": 981.3125,
+  "feature": "shops2",
+  "threshold": "SMOOTHIE_SHOP,PIZZA_SHOP",
+  "left": {
+   "gain": 13.953488372093034,
+   "feature": "shops2",
+   "threshold": "BAKERY,ICE_CREAM_SHOP",
+   "left": {
+    "leaf_arm": "plan2",
+    "value": 150.0,
+    "n": 8
+   },
+   "right": {
+    "leaf_arm": "router",
+    "value": -538.6,
+    "n": 78
+   }
+  },
+  "right": {
+   "leaf_arm": "plan12",
+   "value": 4762.0,
+   "n": 10
+  }
+ },
+ "table": {
+  "ICE_CREAM_SHOP,SMOOTHIE_SHOP|poor|light": "plan0",
+  "ICE_CREAM_SHOP,BRUNCH_SPOT|poor|light": "plan0",
+  "PIZZA_SHOP,BRUNCH_SPOT|poor|light": "plan0",
+  "BRUNCH_SPOT,PET_CAFE|poor|light": "plan0",
+  "BAKERY,FARMERS_MARKET|poor|light": "plan0",
+  "YARN_STORE,ICE_CREAM_SHOP|poor|light": "plan9",
+  "BRUNCH_SPOT,FARMERS_MARKET|poor|light": "plan0",
+  "SMOOTHIE_SHOP,FARMERS_MARKET|poor|light": "plan0",
+  "SMOOTHIE_SHOP,PIZZA_SHOP|poor|light": "plan0",
+  "BAKERY,ICE_CREAM_SHOP|poor|light": "plan0",
+  "ICE_CREAM_SHOP,PIZZA_SHOP|poor|light": "plan0",
+  "PIZZA_SHOP,PIZZA_SHOP|poor|light": "plan0",
+  "PIZZA_SHOP,BAKERY|poor|light": "plan0",
+  "PIZZA_SHOP,YARN_STORE|poor|light": "plan10",
+  "PET_CAFE,FARMERS_MARKET|poor|light": "plan0",
+  "FARMERS_MARKET,FARMERS_MARKET|poor|light": "plan0",
+  "BRUNCH_SPOT,PIZZA_SHOP|poor|light": "plan0",
+  "BRUNCH_SPOT,YARN_STORE|poor|light": "plan10",
+  "BRUNCH_SPOT,BRUNCH_SPOT|poor|light": "plan12",
+  "YARN_STORE,PET_CAFE|poor|light": "plan10",
+  "BAKERY,PET_CAFE|poor|light": "plan0",
+  "PET_CAFE,SMOOTHIE_SHOP|poor|light": "plan0",
+  "ICE_CREAM_SHOP,BAKERY|poor|light": "plan0",
+  "BAKERY,BRUNCH_SPOT|poor|light": "plan0",
+  "PIZZA_SHOP,FARMERS_MARKET|poor|light": "plan0",
+  "PET_CAFE,PIZZA_SHOP|poor|light": "plan0",
+  "FARMERS_MARKET,BAKERY|poor|light": "plan0",
+  "BRUNCH_SPOT,ICE_CREAM_SHOP|poor|light": "plan0",
+  "FARMERS_MARKET,BRUNCH_SPOT|poor|light": "plan0",
+  "YARN_STORE,YARN_STORE|poor|light": "plan12",
+  "YARN_STORE,BAKERY|poor|light": "plan12",
+  "BRUNCH_SPOT,SMOOTHIE_SHOP|poor|light": "plan0",
+  "PET_CAFE,BRUNCH_SPOT|poor|light": "plan0",
+  "PIZZA_SHOP,SMOOTHIE_SHOP|poor|light": "plan0",
+  "ICE_CREAM_SHOP,PET_CAFE|poor|light": "plan0"
+ },
+ "features": [
+  "shops2",
+  "money",
+  "crew",
+  "unlocked_count",
+  "shed_total",
+  "wheat_seed",
+  "strawberry_seed",
+  "weed_tiles",
+  "tilled_tiles",
+  "wheat_price",
+  "wool_price"
+ ]
+}

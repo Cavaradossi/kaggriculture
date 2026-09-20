@@ -1,0 +1,101 @@
+{
+ "schema_version": 1,
+ "kind": "card_decision",
+ "card": "CARD-VALUE-SELECTOR-BASELINE-20260920",
+ "prereg": "src/agent/experiments/prereg/value_selector_baseline_20260920.json",
+ "decided_at_utc": "2026-09-20T15:35:00Z",
+ "verdict": "DECIDED_VALUE_LEARNER_DOES_NOT_BEAT_ROUTER_ON_FRESH_BAND",
+ "stop_condition_applied": "condition 2: G1 one-sided lower bound <= 0; no hyperparameter search after seeing G1; confirm band 1010016-101047 stays sealed unopened",
+ "g0": {
+  "samples": 96,
+  "cart_root_split": "shops2",
+  "non_router_leaves": 2,
+  "abstain_is_byte_identical": "verified: 13/16 cart clusters and 14/16 table clusters differ exactly 0",
+  "model_hashes": {
+   "cart_sha256": "bde44edf52d59f8d51bdf0ac83e99e6c9a378645d458332240a5a5df6686dca4",
+   "table_sha256": "86ddfba2fb5d483718a4dd90a37c354da20c810bd46f9e7678eb5d51b6390694",
+   "parent_main_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5"
+  }
+ },
+ "g1_fresh_screen": {
+  "examiner_sha12": "e83be8fa5291",
+  "cart": {
+   "clusters": 16,
+   "mean": -2977.8,
+   "cluster_sd": 11625.8,
+   "standard_error": 2906.5,
+   "one_sided_95_lower": -7758.7,
+   "positive_clusters": 0,
+   "differences": [
+    0.0,
+    0.0,
+    -46563.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1082.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "crashes": 0
+  },
+  "table": {
+   "clusters": 16,
+   "mean": -2087.1,
+   "cluster_sd": 10607.2,
+   "standard_error": 2651.8,
+   "one_sided_95_lower": -6449.1,
+   "positive_clusters": 1,
+   "differences": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    7796.0,
+    0.0,
+    0.0,
+    0.0,
+    -41190.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "crashes": 0
+  },
+  "acceptance": "lower bound > 0",
+  "result": "FAIL for both learners (cart lower -7759 mean -2978; table lower -6449 mean -2087; 0 crashes)"
+ },
+ "mechanism_reading": [
+  "the selector machinery is proven clean: abstention reproduces the control to the coin on every non-deviating cell, so the difference is entirely the learner's four deviating decisions",
+  "the train-band leaves that promised +150 and +4762 generalise to net -13k on 4 fresh deviations: the world-conditional cross-tape advantage card 20 measured is NOT learnable from the step-144 observable state at this feature set and this granularity",
+  "combined with card 20 (pair memory negative out of band; heavy-tailed oracle) the in-library continuation-selection family is now closed by ceiling evidence AND learner evidence; the third independent negative (per-step action lookup, card 9) says the same thing from the imitation side",
+  "budget spent: 96 feature captures + 96 base + 2x32 selector episodes = 256 episodes, inside the registered ~10 minutes"
+ ],
+ "next_question_for_portfolio": [
+  "RL lane continues per operator goal at the separately registered end-to-end baked policy-network audit (throughput / action space / reward / deployability four-question static audit against the hesoponyo BC+PPO template, MODELING D.3a); no further in-library selector cards",
+  "bands: 960000-960047 label-consumed (cards 20/21), 1010000-101015 evaluation-consumed by this card, 1010016-101047 sealed unopened and reserved"
+ ],
+ "upload_line": "STOP_AND_REPORT unchanged; slots untouched; current_incumbent_artifact_id stays null",
+ "evidence_files": [
+  "base_screen.jsonl",
+  "capture.log",
+  "cart_screen.jsonl",
+  "features_train.json",
+  "g0_learner.json",
+  "g1_screen.json",
+  "g1_screen.log",
+  "seed_band_registry_walk.json",
+  "table_screen.jsonl"
+ ]
+}
