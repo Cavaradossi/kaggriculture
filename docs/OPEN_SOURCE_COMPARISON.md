@@ -12,6 +12,25 @@
 
 外部页面会变化，因此每次复查都新建一条带时间的记录，不覆盖旧结论。页面分数只记录为当时快照；结构结论只有在源码再次拉取、哈希变化检查和本地复现实验后才能升级。每次新 notebook 出现、源码 hash 改变、赛事引擎 pin 改变或当前研究卡切换时更新本文；单纯分数波动不触发生产改动。
 
+### 目录扫描纪律
+
+2026-09-20 复查发现一次流程缺陷：有限页 `dateRun` 快照和工具内置默认 `SOURCES`
+曾被误当作完整 Kaggle code 目录，导致 `ahmedberatozer/kaggriculture-v50-early-yarn-commit`
+漏入筛选。此类扫描结论不得再写成“全量”。
+
+规则：
+
+- “有没有新代码”必须先保存或引用完整目录快照。当前工具入口为
+  `python tools/audit_open_source.py --discover`，它用 Kaggle CLI
+  `kernels list --competition kaggriculture --sort-by dateRun --page-size 1000 --csv`
+  并强制 UTF-8 输出，避免 Windows 控制台编码截断。
+- `audit_open_source.py` 的内置 `SOURCES` 只是默认种子列表，不是 allowlist。
+  显式 `--source owner/slug` 可拉取新公开 kernel；不能因为来源不在旧列表中就跳过。
+- 若只检查了前 N 行、某个排序、某个作者、或失败的编码输出，结论只能写作“局部快照未见”，
+  不能写作“没有新代码”。
+- 补抓后仍须分开记录 promotion screen 和 method harvest：整包弱、重复、分析本或暂时不可提取，
+  都不能自动关闭方法价值。
+
 ### 机制账本（2026-09-15）
 
 结构化机制账本位于 `replay_catalog/references/oss-mechanism-inventory.json`

@@ -455,12 +455,33 @@
       "license_review": "UNVERIFIED",
       "evidence": "src/agent/experiments/results/oss_20260920_v49_screen/decision.json",
       "note": "Observation challenger uploaded by explicit operator override because the local 8-seed gate is low-power for small effects. Local screen vs V49 was 5W/0D/3L seed clusters, 10W/0D/6L games, 0 crash; this is not a strict promotion-gate pass. Decoded source and seed-0 behavior digest duplicate laveshjadon/kagriculture-winning-notebook. Uploaded as 56380573 on 2026-09-20T04:39:17.517000+00:00."
+    },
+    {
+      "artifact_id": "ART-OSS-V50-EARLY-YARN-20260920",
+      "submission_ids": [
+        "56383801"
+      ],
+      "canonical_sha256": "773795bf05d1a37f47f6b92c7434dbfd9136113cd1e086202eb14ed71efb26a2",
+      "canonical_sha256_v1": "22a9a0d1504c6ea541016091e3333b9073b0598104d1f4077a95111ef33f314b",
+      "canonical_sha256_v2": "1a815c7b88b889942b367f41b2cd8769c88fd186fd523e69c13dffc8fd6361d4",
+      "canonical_sha256_v3": "773795bf05d1a37f47f6b92c7434dbfd9136113cd1e086202eb14ed71efb26a2",
+      "package_sha256": "af7492a2c502e2df787fb483381379f5eaaa94ef203f3db6ff04acdf402a08e0",
+      "source_sha256": "044a26601be23816d397c51c22c4d86b938f8bac4b914f9bea1fbe38bac1e8a5",
+      "source": "dist/oss-v50-early-yarn-20260920.tar.gz",
+      "package_commit": null,
+      "behavior_fingerprint": "57d16ec01614538f5ddbfd0a2bf5b77c5694c898e0894a72be48b62202c1d908",
+      "source_tag": null,
+      "status": "PENDING",
+      "restore_eligible": false,
+      "license_review": "UNVERIFIED",
+      "evidence": "src/agent/experiments/results/oss_20260920_full_refresh/v50_vs_v49.json",
+      "note": "Isolated Ahmed V50 source reproduction. Local screen against V49 was 8W/0D/0L seed clusters, 16W/0D/0L games, 0 crash, Wilson lower 0.6756. Uploaded as 56383801 on 2026-09-20T06:46:54.087000+00:00. Package-level result does not prove v233x or weedlag independent causal value."
     }
   ],
   "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
   "anchor_submission_ids": [
-    "56380573",
-    "56380562"
+    "56383801",
+    "56380573"
   ],
-  "anchor_captured_at": "2026-09-20T04:39:17.517000+00:00"
+  "anchor_captured_at": "2026-09-20T06:46:54.087000+00:00"
 }

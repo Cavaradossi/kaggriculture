@@ -7,6 +7,7 @@
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
+| 2026-09-20 | `56383801` | `ART-OSS-V50-EARLY-YARN-20260920` | challenger | 本地 `dist/oss-v50-early-yarn-20260920.tar.gz` | 隔离 `ahmedberatozer/kaggriculture-v50-early-yarn-commit`；源码 SHA-256 `044a2660...ac1e8a5`；tar SHA-256 `af7492a2...402a08e0`；canonical v3 `773795bf...1efb26a2`；seed-0 PASS fingerprint `57d16ec0...02c1d908` | 上传 **2026-09-20T06:46:54.087000+00:00**；上传后状态 `PENDING`，latest-two `{56383801, 56380573}`，剩余 2。上传前对 V49 `56344682` 为 `8W/0D/0L` seed clusters、`16W/0D/0L` games、Wilson lower `0.6756`，0 crash；submission guard 放行，理由为 new challenger package and behavior fingerprint | `UPLOADED_WAITING_PUBLIC`；至少等到 **2026-09-20T08:46:54.087000+00:00** 且有足够公开局再判断；license UNVERIFIED；包级胜利不证明 `v233x` 或 `weedlag` 的独立因果价值 |
 | 2026-09-20 | `56380573` | `ART-OSS-COUNTERING-BIG3-20260920` | observation challenger | 本地 `dist/oss-countering-big3-20260920.tar.gz` | 隔离 `haideptry/countering-the-big-3-meta` / `laveshjadon/kagriculture-winning-notebook` 重复行为族；源码 SHA-256 `bd5edbf3...6161da0e`；canonical v3 `15ffe635...1889a6`；seed-0 PASS fingerprint `826d85f3...47f60fab` | 上传 **2026-09-20T04:39:17.517000+00:00**；上传后状态 `PENDING`，latest-two `{56380573, 56380562}`，剩余 3。上传前 8-seed 观测筛选对 V49 `56344682` 为 `5W/0D/3L` seed clusters、`10W/0D/6L` games、0 crash；该上传由操作者基于“本地门禁低功效、需看线上后效”明确授权，不是严格 promotion gate 通过 | `UPLOADED_WAITING_PUBLIC`；至少等到 **2026-09-20T06:39:17.517000+00:00** 且有足够公开局再判断；license UNVERIFIED；notebook 自报 100-game audit 未独立复现 |
 | 2026-09-20 | `56380562` | `ART-OSS-PEAK-FARM-20260920` | observation challenger | 本地 `dist/oss-peak-farm-20260920.tar.gz` | 隔离 `haideptry/the-2950-peak-farm`；源码 SHA-256 `125c113f...28fc8c3`；canonical v3 `7d45ce35...7b47b3b`；seed-0 PASS fingerprint `744cab3a...7ae87a5` | 上传 **2026-09-20T04:38:43.027000+00:00**；上传后状态 `PENDING`，latest-two `{56380562, 56344682}`，剩余 4。上传前 8-seed 观测筛选对 V49 `56344682` 为 `6W/0D/2L` seed clusters、`12W/0D/4L` games、0 crash；该上传由操作者基于“本地门禁低功效、需看线上后效”明确授权，不是严格 promotion gate 通过 | `UPLOADED_WAITING_PUBLIC`；至少等到 **2026-09-20T06:38:43.027000+00:00** 且有足够公开局再判断；license UNVERIFIED；notebook 自报 2950+ / +1045 未独立复现 |
 | 2026-09-17 | `56289850` | `ART-AHMED-V46-ISOLATED` | challenger | `sub/2026-09-17-ahmed-v46-isolated-56289850` | 隔离 Ahmed V46；源码 SHA-256 `735c3703...acedb6`；tar SHA-256 `51ebf80c...6f2d17`；canonical v3 `4ea7b773...15275`；seed-0 PASS fingerprint `2d397e9a...65c72d` | 上传 **2026-09-17T00:23:26.957000+00:00**；CLI 上传后状态 `PENDING`，latest-two `{56289850, 56280528}`，今日剩余 4。上传前 direct H2H 对 Pipe7 repaired `56280528` 为 `16W/0D/0L` seed clusters、`32W/0D/0L` games，Wilson lower `0.806`，0 crash。CLI **2026-09-17T05:03:18.897539+00:00**：V46 `2809.8`、Pipe7 `2675.5`，latest-two unchanged，额度 `numAllowedNow=4`；证据 `replay_catalog/references/submissions-2026-09-17T0503Z.json`。catalog `replay_catalog/submissions/56289850.json` 审计通过，当前窗口 79 public + 1 validation，public `62W/2D/15L`，win rate `0.7975`；新增败局 `109918367=-123`、`109920675=-588` 未超过已分析尾部 `109915729=-1208` | `COMPLETE_OBSERVED_CONTINUING` / `READY_FOR_REVIEW_NOT_CONVERGENCE`；license UNVERIFIED；包级结果不证明单个 V46 机制因果价值；早期 `1675.5` 与后续波动都不是收敛或失败证据；当前高于 Pipe7 的 publicScore 也不是最终强弱证明 |
@@ -327,10 +328,17 @@ Artifact ID / submission IDs / source commit
 ### ART-OSS-PEAK-FARM-20260920 / ART-OSS-COUNTERING-BIG3-20260920
 
 - **Submissions/source**：Peak Farm `56380562`；Countering Big 3 `56380573`；两者均由本地 `dist/` 单文件隔离包上传。
- - **上传原因**：操作者指出当前 8/16/24 seed 门禁低功效，可能无法检出小效应，且 V49 线上读数快速恶化；因此明确授权把 `6W/2L` 与 `5W/3L` 两个混合信号候选上传观察后效。
- - **本地证据边界**：Peak Farm 对 V49 为 `6W/0D/2L` seed clusters；Countering 为 `5W/0D/3L`；均 0 crash、未过严格 Wilson 门。该事实不得改写成“本地已证明打赢 V49”。
- - **上线状态**：两者上传后均为 `PENDING`，latest-two 已变为 `{56380573, 56380562}`。至少等 2 小时并取得足够公开局后再评价，不按 PENDING 或早期 publicScore 做轮换。
- - **方法信号**：Peak Farm 主张 zero-idle wheat micro-cycle 与 day-11 sheep commitment；Countering 主张反 22-wheat shock、羊毛抢跑和番茄/甜瓜分散。license 均 `UNVERIFIED`，作者自报结果未独立复现。
+- **上传原因**：操作者指出当前 8/16/24 seed 门禁低功效，可能无法检出小效应，且 V49 线上读数快速恶化；因此明确授权把 `6W/2L` 与 `5W/3L` 两个混合信号候选上传观察后效。
+- **本地证据边界**：Peak Farm 对 V49 为 `6W/0D/2L` seed clusters；Countering 为 `5W/0D/3L`；均 0 crash、未过严格 Wilson 门。该事实不得改写成“本地已证明打赢 V49”。
+- **上线状态**：两者上传后均为 `PENDING`，latest-two 已变为 `{56380573, 56380562}`。至少等 2 小时并取得足够公开局后再评价，不按 PENDING 或早期 publicScore 做轮换。
+- **方法信号**：Peak Farm 主张 zero-idle wheat micro-cycle 与 day-11 sheep commitment；Countering 主张反 22-wheat shock、羊毛抢跑和番茄/甜瓜分散。license 均 `UNVERIFIED`，作者自报结果未独立复现。
+
+### ART-OSS-V50-EARLY-YARN-20260920
+
+- **Submission/source**：V50 `56383801`；来源 `ahmedberatozer/kaggriculture-v50-early-yarn-commit`；本地 `dist/oss-v50-early-yarn-20260920.tar.gz`。
+- **本地门禁**：对 V49 `56344682` 为 `8W/0D/0L` seed clusters、`16W/0D/0L` games、0 crash，Wilson lower `0.6756`；固定 probe fingerprint `57d16ec0...02c1d908`；submission guard 放行。
+- **上线状态**：上传 **2026-09-20T06:46:54.087000+00:00** 后为 `PENDING`，latest-two `{56383801, 56380573}`，剩余 2。至少等 2 小时并取得足够公开局后再评价。
+- **证据边界**：这是 V50 整包相对 V49 的本地闭环胜利；`v233x` day-11 yarn/sheep commit 与 `weedlag` weed-blocked replay 仍未单独消融，不能写成独立因果已证。
 
 ### 其余历史 artifacts
 

@@ -3088,3 +3088,20 @@ V43 late-economy 候选也因未发生注册的 day 18+ 动作变化而收口为
 `laveshjadon/kagriculture-winning-notebook` 与 Countering 解码后的 `main.py` SHA 和 seed-0 行为摘要完全相同，只保留一个行为族筛选；`destbreso/every-community-agent-one-arena` 没有可提取提交 agent，不能判弱，但登记为方法信号。其核心可迁移思想是：按实测行为族去重、双座位、共同商店世界、按遭遇频率加权，并明确小样本只是 harness smoke test，不是测量；完整矩阵和 C++ 加速引擎的具体数字仍未由本仓独立审计。
 
 方法收割不等于 promotion：Peak Farm 提供“消除开局空闲的小麦微循环 + day-11 羊群承诺 + 公共库存差分驱动的抢售”；Countering 提供“针对 22-wheat opening 的现金保留、羊毛抢跑和番茄/甜瓜分散”。这些方法可进入后续机制假设，但本轮结果不足以证明其独立因果价值，也没有 `PLAN_READY` 卡。机器可读决定见 `src/agent/experiments/results/oss_20260920_v49_screen/decision.json`。
+
+### 2026-09-20 OSS full-directory repair and V50 upload
+
+操作者指出 `ahmedberatozer/kaggriculture-v50-early-yarn-commit` 已在 Kaggle code 页面存在但未进入本轮筛选。复查确认旧扫描把有限 `dateRun` 页和默认来源集误当完整目录：`tools/audit_open_source.py` 的默认 `SOURCES` 是种子列表，`kaggle kernels list` 又曾受页数和 Windows 控制台编码影响，不能证明“没有新代码”。已修为 `python tools/audit_open_source.py --discover`，使用 `--page-size 1000 --csv` 和 UTF-8 输出列出完整 competition directory；显式 `--source owner/slug` 不再被旧白名单阻断。今后任何“全量开源扫描”结论必须引用该完整目录快照或等价证据，不能引用有限页结果。
+
+修复后从完整目录中补抓一批漏网来源。直接可运行并完成 V49 快速闭环者：
+
+| 来源 | 本地筛选 vs V49 | 决策 |
+|---|---|---|
+| `ahmedberatozer/kaggriculture-v50-early-yarn-commit` | `8W/0D/0L` seed clusters；`16W/0D/0L` games；0 crash；Wilson lower `0.6756` | 上传 `56383801` |
+| `aurax7/kaggriculture-shop-router-reactive-v6` | `0W/0D/8L`；0 crash | 明确退化，不上传 |
+| `dmitriigluzdov/kaggriculture-a-smaller-market-shock` | `7W/0D/1L`；0 crash | `INCONCLUSIVE`，不上传 |
+| `guruprasaathas111/kaggriculture-master-engine-v4` | `7W/0D/1L`；0 crash | `INCONCLUSIVE`，不上传 |
+
+另有若干来源只登记方法或静态信号：`haideptry/demystifying-2900-meta-reflex-engine-and-bot` 可运行但 seed-0 与 Master Engine 类似，未优先扩筛；`alperen5252525/kaggriculture-market-rhythm-sale-policy`、`djamilabenchikh/graph-reinforcement-learning`、`haideptry/v46-vs-pipe-8-vs-jaxa-turn-1-microstructure-war`、`shiiin9/beat-v48-100-0-your-herd-is-decided-on-day-6` 等不是本轮直接上传候选，但保留方法收割入口。
+
+V50 上传包 `dist/oss-v50-early-yarn-20260920.tar.gz`：源码 SHA-256 `044a2660...ac1e8a5`，tar SHA-256 `af7492a2...402a08e0`，canonical v3 `773795bf...1efb26a2`，fixed probe fingerprint `57d16ec0...02c1d908`。`tools/submission_guard.py` 判定 `allowed=true`，理由为 new challenger package and behavior fingerprint。已于 **2026-09-20T06:46:54.087000+00:00** 上传为 `56383801`，状态 `PENDING`，latest-two `{56383801, 56380573}`，剩余 2 次提交。至少等到 **2026-09-20T08:46:54.087000+00:00** 且有足够公开局后再判断；V50 整包胜利不证明 `v233x` 或 `weedlag` 的独立因果价值。

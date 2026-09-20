@@ -6,9 +6,12 @@ The manifest is durable locally but is not part of a submission package.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
+import os
 import subprocess
+import io
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -131,10 +134,39 @@ def save_manifest(root: Path, records: list[dict]) -> Path:
     return manifest_path
 
 
+def discover_sources() -> list[str]:
+    """Return the full competition kernel listing instead of a fixed page."""
+    kaggle_exe = ROOT / ".venv" / "Scripts" / "kaggle.exe"
+    command = [
+        str(kaggle_exe if kaggle_exe.exists() else "kaggle"),
+        "kernels",
+        "list",
+        "--competition",
+        "kaggriculture",
+        "--sort-by",
+        "dateRun",
+        "--page-size",
+        "1000",
+        "--csv",
+    ]
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, env=env)
+    if result.returncode:
+        raise RuntimeError(result.stderr.decode("utf-8", "replace")[-4000:])
+    text = result.stdout.decode("utf-8", "replace")
+    return [row["ref"] for row in csv.DictReader(io.StringIO(text)) if row.get("ref")]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     parser.add_argument("--source", action="append", dest="sources")
+    parser.add_argument(
+        "--discover",
+        action="store_true",
+        help="List the complete competition kernel directory (up to 1000 rows); do not pull",
+    )
     parser.add_argument("--local", action="store_true", help="Inventory existing notebooks; no network or execution")
     parser.add_argument(
         "--validate",
@@ -144,6 +176,10 @@ def main() -> None:
         help="Fail closed if JSON lacks captured_at/source/kind",
     )
     args = parser.parse_args()
+    if args.discover:
+        for source in discover_sources():
+            print(source)
+        return
     if args.validate_paths:
         for path in args.validate_paths:
             payload = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -154,8 +190,8 @@ def main() -> None:
     root = args.root if args.root.is_absolute() else ROOT / args.root
     root.mkdir(parents=True, exist_ok=True)
     sources = tuple(args.sources or SOURCES)
-    if any(source not in SOURCES for source in sources):
-        parser.error("Unknown source; add the audited owner/slug to SOURCES first")
+    # Explicit sources may be newly published kernels.  SOURCES remains the
+    # default seed list, not an allowlist that can silently hide new work.
     records = [(inventory_local if args.local else pull)(source, root) for source in sources]
     manifest_path = save_manifest(root, records)
     for item in records:
