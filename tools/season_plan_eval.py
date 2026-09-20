@@ -109,6 +109,24 @@ def splice_packages(candidate_tapes: dict[str, str], package_root: str):
     return folders
 
 
+def dedupe_by_payload(tapes: dict, wanted: list):
+    """Arms whose tape bytes match a previous arm share one package; duplicates are reported.
+
+    Two template halves that compile to the same 719 steps are one candidate, not two: playing the
+    duplicate only spends the cluster budget and re-tests the identical payload.
+    """
+    representatives, duplicates = [], {}
+    seen = {}
+    for arm in wanted:
+        digest_value = digest(tapes[arm])
+        if digest_value in seen:
+            duplicates[arm] = seen[digest_value]
+            continue
+        seen[digest_value] = arm
+        representatives.append(arm)
+    return representatives, duplicates
+
+
 def run_pair(folders, arms, seeds, examiner_path, workers, swapped, log):
     runner = play_one_swapped if swapped else play_one
     jobs = [(folders[arm], seed, examiner_path) for arm in ["base"] + arms for seed in seeds]
@@ -177,12 +195,13 @@ def main():
     missing = [arm for arm in wanted if arm not in tapes]
     if missing:
         raise SystemExit("no recorded tape for arms: %s" % missing)
+    wanted, duplicate_arms = dedupe_by_payload(tapes, wanted)
     candidate_tapes = {"base": None}
     candidate_tapes.update({arm: tapes[arm] for arm in wanted})
     package_root = os.path.join(RESULTS, "packages", args.band)
     folders = splice_packages(candidate_tapes, package_root)
-    log("spliced %d arm packages, %d clusters, examiner %s sha %s"
-        % (len(folders), len(seeds), args.examiner, examiner_sha[:12]))
+    log("spliced %d arm packages (%d duplicate payloads held out), %d clusters, examiner %s sha %s"
+        % (len(folders), len(duplicate_arms), len(seeds), args.examiner, examiner_sha[:12]))
 
     primary = run_pair(folders, wanted, seeds, args.examiner, args.workers, swapped=False, log=log)
     swapped_results = [] if args.no_swap else run_pair(folders, wanted, seeds, args.examiner,
@@ -209,6 +228,7 @@ def main():
         "reference": {"largest_cluster_standard_deviation": spread,
                       "clusters_needed_to_resolve_1000_cash_at_that_spread": clusters_needed(1000, spread)},
         "per_arm": table,
+        "duplicate_payloads_held_out": duplicate_arms,
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as handle:
