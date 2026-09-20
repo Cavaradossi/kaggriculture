@@ -31,8 +31,6 @@ from tools.tape_variant_rollout import (ONE_SIDED_Z, clusters_needed, digest,
 CARD = "CARD-SEASON-PLAN-GENERATION-20260920"
 PREREG = "src/agent/experiments/prereg/season_plan_generation_20260920.json"
 RESULTS = os.path.join(ROOT, "src", "agent", "experiments", "results", "season_plan_generation_20260920")
-SCREEN_BAND = list(range(500000, 500016))
-CONFIRM_BAND = list(range(500016, 500048))
 SHELF_ROWS = {"tschinkel-router": ("tests/fixtures/submissions/tschinkel/main.py", "e83be8fa"),
               "king-buy30-sell25": ("tests/fixtures/opponents/king-buy30-sell25/main.py", "708a5f03")}
 
@@ -163,7 +161,13 @@ def merge_seats(primary, swapped):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tapes-dir", default=os.path.join(RESULTS, "tapes"),
+    parser.add_argument("--results-dir", default=RESULTS,
+                        help="card results directory; packages are written under it")
+    parser.add_argument("--band-base", type=int, default=500000,
+                        help="first registered screen seed; confirm band starts at base+16")
+    parser.add_argument("--card", default=CARD)
+    parser.add_argument("--prereg", default=PREREG)
+    parser.add_argument("--tapes-dir", default=None,
                         help="directory of <arm>.json recorded 719-step tapes; base needs no file")
     parser.add_argument("--arms", default="", help="comma separated arm ids, empty means every tape file")
     parser.add_argument("--band", choices=("screen", "confirm"), default="screen")
@@ -180,17 +184,20 @@ def main():
     def log(message):
         print(message, flush=True)
 
-    seeds = SCREEN_BAND if args.band == "screen" else CONFIRM_BAND
+    screen_band = list(range(args.band_base, args.band_base + 16))
+    confirm_band = list(range(args.band_base + 16, args.band_base + 48))
+    seeds = screen_band if args.band == "screen" else confirm_band
     if args.limit:
         seeds = seeds[:args.limit]
     examiner_row = registered_examiner_check(args.examiner)
     examiner_sha = digest(args.examiner)
 
+    tapes_dir = args.tapes_dir or os.path.join(args.results_dir, "tapes")
     tapes = {}
-    if os.path.isdir(args.tapes_dir):
-        for name in sorted(os.listdir(args.tapes_dir)):
+    if os.path.isdir(tapes_dir):
+        for name in sorted(os.listdir(tapes_dir)):
             if name.endswith(".json"):
-                tapes[name[:-5]] = os.path.join(args.tapes_dir, name)
+                tapes[name[:-5]] = os.path.join(tapes_dir, name)
     wanted = ([item.strip() for item in args.arms.split(",") if item.strip()] or list(tapes))
     missing = [arm for arm in wanted if arm not in tapes]
     if missing:
@@ -198,7 +205,7 @@ def main():
     wanted, duplicate_arms = dedupe_by_payload(tapes, wanted)
     candidate_tapes = {"base": None}
     candidate_tapes.update({arm: tapes[arm] for arm in wanted})
-    package_root = os.path.join(RESULTS, "packages", args.band)
+    package_root = os.path.join(args.results_dir, "packages", args.band)
     folders = splice_packages(candidate_tapes, package_root)
     log("spliced %d arm packages (%d duplicate payloads held out), %d clusters, examiner %s sha %s"
         % (len(folders), len(duplicate_arms), len(seeds), args.examiner, examiner_sha[:12]))
@@ -215,9 +222,9 @@ def main():
     crashes = [item for item in primary + swapped_results if item["crash"]]
     spread = max((row.get("cluster_standard_deviation", 0) for row in table.values()), default=0)
     payload = {
-        "schema_version": 1, "kind": "paired_rollout_season_plan", "card": CARD, "prereg": PREREG,
+        "schema_version": 1, "kind": "paired_rollout_season_plan", "card": args.card, "prereg": args.prereg,
         "run_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "band": args.band, "seeds": seeds,
+        "band": args.band, "band_base": args.band_base, "seeds": seeds,
         "seats": "one cluster per seed, cluster cash is the mean of seat-0 and swapped-seat episodes",
         "examiner": {"row": examiner_row, "path": args.examiner, "sha256": examiner_sha},
         "base_package_actions_sha256": digest(os.path.join(folders["base"], "actions.json")),

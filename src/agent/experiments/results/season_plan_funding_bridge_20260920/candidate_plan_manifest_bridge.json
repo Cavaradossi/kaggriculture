@@ -1,0 +1,7545 @@
+{
+ "schema_version": 1,
+ "kind": "candidate_plan_manifest",
+ "card": "CARD-SEASON-PLAN-FUNDING-BRIDGE-20260920",
+ "prereg": "src/agent/experiments/prereg/season_plan_funding_bridge_20260920.json",
+ "echo_arm": "the shipped plan 0 tape spliced as candidate ECHO_base_plan0; its paired difference must be exactly zero or the harness is broken",
+ "base_plan0_economy": {
+  "hires_by_day_first12": {
+   "0": 5,
+   "1": 3,
+   "2": 4,
+   "3": 5,
+   "4": 4,
+   "5": 4,
+   "6": 7,
+   "7": 7,
+   "8": 8,
+   "9": 8,
+   "10": 11,
+   "11": 10
+  },
+  "seeds_bought": {
+   "MELON": 12,
+   "WHEAT": 163,
+   "STRAWBERRY": 33,
+   "CARROT": 31
+  },
+  "buy_animal_orders": [
+   [
+    0,
+    "COW",
+    2
+   ],
+   [
+    0,
+    "SHEEP",
+    2
+   ],
+   [
+    2,
+    "COW",
+    1
+   ],
+   [
+    3,
+    "COW",
+    1
+   ],
+   [
+    6,
+    "COW",
+    2
+   ],
+   [
+    7,
+    "COW",
+    1
+   ],
+   [
+    7,
+    "COW",
+    1
+   ],
+   [
+    8,
+    "SHEEP",
+    2
+   ],
+   [
+    9,
+    "SHEEP",
+    1
+   ],
+   [
+    9,
+    "SHEEP",
+    1
+   ],
+   [
+    10,
+    "GOOSE",
+    2
+   ],
+   [
+    11,
+    "GOOSE",
+    1
+   ]
+  ],
+  "buy_land_days": [
+   6,
+   11
+  ],
+  "sell_order_count": 396
+ },
+ "plans": [
+  {
+   "plan_id": "B1_wheat_first_late_herd",
+   "family": "B1_wheat_first_late_herd",
+   "crops": {
+    "WHEAT": {
+     "tiles": 56,
+     "pace": 4,
+     "start": 0
+    },
+    "CARROT": {
+     "tiles": 14,
+     "pace": 2,
+     "start": 2
+    }
+   },
+   "crew": {
+    "day0": 3,
+    "ramp": 1,
+    "cap": 9
+   },
+   "herd": [
+    [
+     "COW",
+     5,
+     2
+    ],
+    [
+     "SHEEP",
+     5,
+     2
+    ]
+   ],
+   "land_days": [
+    9
+   ],
+   "fertiliser": "sell",
+   "orders_by_step": {
+    "0": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "24": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "48": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "72": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "96": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "120": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_ANIMAL",
+      "COW",
+      2
+     ],
+     [
+      "BUY_ANIMAL",
+      "SHEEP",
+      2
+     ]
+    ],
+    "121": [
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "144": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "145": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "168": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "169": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "192": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "193": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "216": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_LAND"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "217": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "240": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ]
+    ],
+    "241": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "264": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ]
+    ],
+    "265": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "288": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ]
+    ],
+    "289": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "312": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "336": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "360": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "384": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "408": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "432": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "456": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "480": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "504": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "528": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "552": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "576": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "600": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "624": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "648": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "672": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "696": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ]
+   },
+   "work_budget_by_day": {
+    "0": {
+     "PLANT": 4,
+     "WATER": 4,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 32
+    },
+    "1": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 40
+    },
+    "2": {
+     "PLANT": 6,
+     "WATER": 10,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 48
+    },
+    "3": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 56
+    },
+    "4": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 4,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 64
+    },
+    "5": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "6": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "7": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "8": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "9": {
+     "PLANT": 4,
+     "WATER": 10,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "10": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "11": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "12": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "13": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "14": {
+     "PLANT": 0,
+     "WATER": 4,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "15": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "16": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "17": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "18": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "19": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "20": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "21": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "22": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "23": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "24": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "25": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "26": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "27": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "28": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "29": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    }
+   },
+   "cash_walk": {
+    "final_model_cash": 3058.0,
+    "worst_model_cash": 1786.0,
+    "worst_on_day": 5
+   },
+   "feasible": true
+  },
+  {
+   "plan_id": "B2_scale_up",
+   "family": "B2_scale_up",
+   "crops": {
+    "WHEAT": {
+     "tiles": 90,
+     "pace": 6,
+     "start": 0
+    },
+    "CARROT": {
+     "tiles": 14,
+     "pace": 2,
+     "start": 2
+    }
+   },
+   "crew": {
+    "day0": 3,
+    "ramp": 1,
+    "cap": 11
+   },
+   "herd": [
+    [
+     "COW",
+     5,
+     2
+    ],
+    [
+     "SHEEP",
+     5,
+     2
+    ]
+   ],
+   "land_days": [
+    9,
+    14
+   ],
+   "fertiliser": "sell",
+   "orders_by_step": {
+    "0": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ]
+    ],
+    "24": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ]
+    ],
+    "48": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ]
+    ],
+    "72": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ]
+    ],
+    "96": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "120": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_ANIMAL",
+      "COW",
+      2
+     ],
+     [
+      "BUY_ANIMAL",
+      "SHEEP",
+      2
+     ]
+    ],
+    "121": [
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "144": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ]
+    ],
+    "145": [
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "168": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "169": [
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "192": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "193": [
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "216": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "217": [
+     [
+      "BUY_LAND"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "240": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "241": [
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "264": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "265": [
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "288": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "289": [
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "312": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "313": [
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "336": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "337": [
+     [
+      "BUY_LAND"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      6
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "360": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "361": [
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "384": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "385": [
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "408": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "409": [
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "432": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "433": [
+     [
+      "SELL",
+      "WHEAT",
+      36
+     ]
+    ],
+    "456": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "457": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "480": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "504": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "528": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "552": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "576": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "600": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "624": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "648": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "672": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "696": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ]
+   },
+   "work_budget_by_day": {
+    "0": {
+     "PLANT": 6,
+     "WATER": 6,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 32
+    },
+    "1": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 40
+    },
+    "2": {
+     "PLANT": 8,
+     "WATER": 14,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 48
+    },
+    "3": {
+     "PLANT": 8,
+     "WATER": 16,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 56
+    },
+    "4": {
+     "PLANT": 6,
+     "WATER": 14,
+     "HARVEST": 16,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 4,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 64
+    },
+    "5": {
+     "PLANT": 8,
+     "WATER": 14,
+     "HARVEST": 16,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "6": {
+     "PLANT": 8,
+     "WATER": 16,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 80
+    },
+    "7": {
+     "PLANT": 6,
+     "WATER": 14,
+     "HARVEST": 16,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "8": {
+     "PLANT": 8,
+     "WATER": 14,
+     "HARVEST": 16,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "9": {
+     "PLANT": 6,
+     "WATER": 14,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "10": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 16,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "11": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "12": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "13": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "14": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "15": {
+     "PLANT": 4,
+     "WATER": 10,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "16": {
+     "PLANT": 0,
+     "WATER": 4,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "17": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "18": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "19": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "20": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "21": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "22": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "23": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "24": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "25": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "26": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "27": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "28": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    },
+    "29": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 88
+    }
+   },
+   "cash_walk": {
+    "final_model_cash": 995.0,
+    "worst_model_cash": 995.0,
+    "worst_on_day": 29
+   },
+   "feasible": true
+  },
+  {
+   "plan_id": "B3_service_tail",
+   "family": "B3_service_tail",
+   "crops": {
+    "WHEAT": {
+     "tiles": 56,
+     "pace": 4,
+     "start": 0
+    },
+    "CARROT": {
+     "tiles": 14,
+     "pace": 2,
+     "start": 2
+    },
+    "TOMATO": {
+     "tiles": 22,
+     "pace": 2,
+     "start": 6
+    }
+   },
+   "crew": {
+    "day0": 3,
+    "ramp": 1,
+    "cap": 9
+   },
+   "herd": [
+    [
+     "COW",
+     5,
+     2
+    ],
+    [
+     "SHEEP",
+     5,
+     2
+    ]
+   ],
+   "land_days": [
+    9
+   ],
+   "fertiliser": "sell",
+   "orders_by_step": {
+    "0": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "24": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "48": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "72": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "96": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "120": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_ANIMAL",
+      "COW",
+      2
+     ],
+     [
+      "BUY_ANIMAL",
+      "SHEEP",
+      2
+     ]
+    ],
+    "121": [
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "144": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "TOMATO",
+      2
+     ]
+    ],
+    "145": [
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "168": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "TOMATO",
+      2
+     ]
+    ],
+    "169": [
+     [
+      "BUY_SEED",
+      "WHEAT",
+      2
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "192": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "TOMATO",
+      2
+     ]
+    ],
+    "193": [
+     [
+      "BUY_SEED",
+      "WHEAT",
+      2
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "216": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_LAND"
+     ],
+     [
+      "BUY_SEED",
+      "TOMATO",
+      2
+     ]
+    ],
+    "217": [
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "240": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "TOMATO",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "241": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "264": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "TOMATO",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "265": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      12
+     ]
+    ],
+    "288": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "TOMATO",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "289": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      12
+     ]
+    ],
+    "312": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "TOMATO",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "313": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "336": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "TOMATO",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "337": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "360": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "TOMATO",
+      2
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "384": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "TOMATO",
+      2
+     ],
+     [
+      "SELL",
+      "TOMATO",
+      8
+     ]
+    ],
+    "385": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "408": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "TOMATO",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "432": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "TOMATO",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "456": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "TOMATO",
+      8
+     ]
+    ],
+    "480": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "TOMATO",
+      8
+     ]
+    ],
+    "504": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "TOMATO",
+      8
+     ]
+    ],
+    "528": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "TOMATO",
+      8
+     ]
+    ],
+    "552": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "TOMATO",
+      8
+     ]
+    ],
+    "576": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "TOMATO",
+      8
+     ]
+    ],
+    "600": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "TOMATO",
+      8
+     ]
+    ],
+    "624": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "TOMATO",
+      8
+     ]
+    ],
+    "648": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "672": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "696": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ]
+   },
+   "work_budget_by_day": {
+    "0": {
+     "PLANT": 4,
+     "WATER": 4,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 32
+    },
+    "1": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 40
+    },
+    "2": {
+     "PLANT": 6,
+     "WATER": 10,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 48
+    },
+    "3": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 56
+    },
+    "4": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 4,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 64
+    },
+    "5": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "6": {
+     "PLANT": 8,
+     "WATER": 14,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "7": {
+     "PLANT": 6,
+     "WATER": 14,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "8": {
+     "PLANT": 6,
+     "WATER": 14,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "9": {
+     "PLANT": 6,
+     "WATER": 16,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "10": {
+     "PLANT": 6,
+     "WATER": 18,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "11": {
+     "PLANT": 6,
+     "WATER": 20,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "12": {
+     "PLANT": 6,
+     "WATER": 22,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "13": {
+     "PLANT": 6,
+     "WATER": 24,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "14": {
+     "PLANT": 6,
+     "WATER": 26,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "15": {
+     "PLANT": 2,
+     "WATER": 24,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "16": {
+     "PLANT": 2,
+     "WATER": 22,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "17": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 4,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "18": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 4,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "19": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 4,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "20": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 4,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "21": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 4,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "22": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 4,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "23": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 4,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "24": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 4,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "25": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "26": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "27": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "28": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "29": {
+     "PLANT": 0,
+     "WATER": 22,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    }
+   },
+   "cash_walk": {
+    "final_model_cash": 4796.0,
+    "worst_model_cash": 1370.0,
+    "worst_on_day": 9
+   },
+   "feasible": true
+  },
+  {
+   "plan_id": "B4_control_day_zero_herd",
+   "family": "B4_control_day_zero_herd",
+   "crops": {
+    "WHEAT": {
+     "tiles": 56,
+     "pace": 4,
+     "start": 0
+    },
+    "CARROT": {
+     "tiles": 14,
+     "pace": 2,
+     "start": 2
+    }
+   },
+   "crew": {
+    "day0": 3,
+    "ramp": 1,
+    "cap": 9
+   },
+   "herd": [
+    [
+     "COW",
+     0,
+     2
+    ],
+    [
+     "SHEEP",
+     0,
+     2
+    ]
+   ],
+   "land_days": [
+    9
+   ],
+   "fertiliser": "sell",
+   "orders_by_step": {
+    "0": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_ANIMAL",
+      "COW",
+      2
+     ],
+     [
+      "BUY_ANIMAL",
+      "SHEEP",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "BUY_PRODUCT",
+      "WHEAT",
+      10
+     ]
+    ],
+    "24": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ]
+    ],
+    "48": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "72": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ]
+    ],
+    "96": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "120": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "121": [
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "144": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "145": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "168": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "169": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "192": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "193": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "216": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_LAND"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "217": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "240": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ]
+    ],
+    "241": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "264": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ]
+    ],
+    "265": [
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "288": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ]
+    ],
+    "289": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "312": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ]
+    ],
+    "313": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "336": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "360": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "384": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "408": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "432": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "456": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ]
+    ],
+    "480": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "504": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ]
+    ],
+    "528": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "552": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ]
+    ],
+    "576": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "600": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ]
+    ],
+    "624": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "648": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ]
+    ],
+    "672": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "696": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "FERTILIZER",
+      4
+     ]
+    ]
+   },
+   "work_budget_by_day": {
+    "0": {
+     "PLANT": 4,
+     "WATER": 4,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 4,
+     "BUILD_COOP": 0,
+     "PLACE": 4,
+     "PICKUP": 32
+    },
+    "1": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 40
+    },
+    "2": {
+     "PLANT": 6,
+     "WATER": 10,
+     "HARVEST": 8,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 48
+    },
+    "3": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 8,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 56
+    },
+    "4": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 64
+    },
+    "5": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "6": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "7": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "8": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "9": {
+     "PLANT": 4,
+     "WATER": 10,
+     "HARVEST": 12,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "10": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 12,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "11": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 8,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "12": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 8,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "13": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 8,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "14": {
+     "PLANT": 0,
+     "WATER": 4,
+     "HARVEST": 8,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "15": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 8,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "16": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "17": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "18": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "19": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "20": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "21": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "22": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "23": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "24": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "25": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "26": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "27": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "28": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "29": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 4,
+     "CARE": 4,
+     "COLLECT_FERTILIZER": 4,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    }
+   },
+   "cash_walk": {
+    "final_model_cash": 6333.0,
+    "worst_model_cash": 279.0,
+    "worst_on_day": 0
+   },
+   "feasible": true
+  },
+  {
+   "plan_id": "B5_small_herd",
+   "family": "B5_small_herd",
+   "crops": {
+    "WHEAT": {
+     "tiles": 56,
+     "pace": 4,
+     "start": 0
+    },
+    "CARROT": {
+     "tiles": 14,
+     "pace": 2,
+     "start": 2
+    }
+   },
+   "crew": {
+    "day0": 3,
+    "ramp": 1,
+    "cap": 9
+   },
+   "herd": [
+    [
+     "COW",
+     5,
+     1
+    ],
+    [
+     "SHEEP",
+     5,
+     1
+    ]
+   ],
+   "land_days": [
+    9
+   ],
+   "fertiliser": "sell",
+   "orders_by_step": {
+    "0": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "24": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "48": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "72": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "96": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "120": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_ANIMAL",
+      "COW",
+      1
+     ],
+     [
+      "BUY_ANIMAL",
+      "SHEEP",
+      1
+     ]
+    ],
+    "121": [
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "144": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "145": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "168": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "169": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "192": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "CARROT",
+      2
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "193": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "216": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_LAND"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ]
+    ],
+    "217": [
+     [
+      "SELL",
+      "CARROT",
+      8
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "240": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ]
+    ],
+    "241": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "264": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ]
+    ],
+    "265": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "288": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "CARROT",
+      8
+     ]
+    ],
+    "289": [
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "312": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "BUY_SEED",
+      "WHEAT",
+      4
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "336": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "360": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "384": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "408": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "SELL",
+      "WHEAT",
+      24
+     ]
+    ],
+    "432": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "456": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "480": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "504": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "528": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "552": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "576": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "600": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "624": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "648": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "672": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ],
+    "696": [
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ],
+     [
+      "HIRE"
+     ]
+    ]
+   },
+   "work_budget_by_day": {
+    "0": {
+     "PLANT": 4,
+     "WATER": 4,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 32
+    },
+    "1": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 40
+    },
+    "2": {
+     "PLANT": 6,
+     "WATER": 10,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 48
+    },
+    "3": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 56
+    },
+    "4": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 2,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 64
+    },
+    "5": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "6": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "7": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "8": {
+     "PLANT": 6,
+     "WATER": 12,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "9": {
+     "PLANT": 4,
+     "WATER": 10,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "10": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 12,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "11": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "12": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "13": {
+     "PLANT": 4,
+     "WATER": 8,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "14": {
+     "PLANT": 0,
+     "WATER": 4,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "15": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 8,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "16": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "17": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "18": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "19": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "20": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "21": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "22": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "23": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "24": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "25": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "26": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "27": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "28": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    },
+    "29": {
+     "PLANT": 0,
+     "WATER": 0,
+     "HARVEST": 0,
+     "FEED": 0,
+     "CARE": 0,
+     "COLLECT_FERTILIZER": 0,
+     "FERTILIZE": 0,
+     "BUILD_PASTURE": 0,
+     "BUILD_COOP": 0,
+     "PLACE": 0,
+     "PICKUP": 72
+    }
+   },
+   "cash_walk": {
+    "final_model_cash": 4228.0,
+    "worst_model_cash": 2885.0,
+    "worst_on_day": 1
+   },
+   "feasible": true
+  }
+ ]
+}
