@@ -1,0 +1,31 @@
+{
+ "schema_version": 1,
+ "kind": "preregistration",
+ "card": "CARD-SELL-PRICE-PATH-CALIBRATION-20260920",
+ "registered_at_utc": "2026-09-20T12:58:00Z",
+ "class": "DIAGNOSTIC",
+ "submission_capable": false,
+ "distance_to_upload": "none: this card calibrates an instrument; it produces no candidate",
+ "problem_map_contracts": [
+  "MARKET-01",
+  "ECON-01",
+  "MECH-01"
+ ],
+ "open_question": "card 17 measured realised season income about a twentieth of the walk model's income line. Which mechanism is wrong: the per-unit price curve, the fillable quantity, or the sell timing?",
+ "method": "S1 deterministic source arithmetic: import the pinned engine module itself (no re-derivation) and evaluate market_price, the per-unit lockstep fill with per-unit repricing, the dump-curve floors, the round-trip identity, and the town consumption tick over a season. S2 episode cross-check reuses the two card-17 income probes already on main (orders placed versus money deltas).",
+ "honesty_note": "S1 was executed at 12:55Z, minutes before this file was committed. It is a deterministic evaluation of pinned source functions with zero degrees of freedom, declared here as UNREGISTERED_POSTHOC-for-the-run and REGISTERED before any further bearing run; no episode was played by this card at all.",
+ "falsifiable_predictions": [
+  "if the per-unit curve explains the gap, realised unit prices would sit near 0.6 of base at the plans' dump sizes; the source arithmetic already refutes that (WHEAT x24 mean 23.1 of base 25)",
+  "if fillable quantity and empty-shed abort explain it, then: a single order dumps at most ~60-500 units before the floor per product, the town drains only hundreds of units per product per season, and _commit_unit aborts the WHOLE remaining order when the shed is empty at that unit"
+ ],
+ "deliverables": [
+  "tools/sell_price_calibration.py (reusable income-line instrument for any future cash walk)",
+  "results/sell_price_calibration_20260920/source_math.json",
+  "decision.json",
+  "MODELING/RESEARCH sections with the corrected income-line rules"
+ ],
+ "stop_conditions": [
+  "no candidate, no bands, no uploads from this card; it either calibrates the line or reports that the line cannot be calibrated from source and episodes"
+ ],
+ "budget": "no new episodes; one deterministic tool run; minutes of wall clock"
+}

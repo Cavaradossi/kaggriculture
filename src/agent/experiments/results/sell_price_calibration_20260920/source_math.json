@@ -1,0 +1,536 @@
+{
+ "schema_version": 1,
+ "kind": "sell_price_path_calibration",
+ "card": "CARD-SELL-PRICE-PATH-CALIBRATION-20260920",
+ "engine_source": "D:\\project\\kaggriculture\\.venv\\Lib\\site-packages\\kaggle_environments\\envs\\kaggriculture\\kaggriculture.py",
+ "engine_constants": {
+  "MARKET_I0": 10000,
+  "PRICE_FLOOR": 1,
+  "TURNS_PER_DAY": 24,
+  "DAYS": 30
+ },
+ "market_params": {
+  "WHEAT": {
+   "base": 25,
+   "I0": 10000,
+   "T": 400,
+   "below_func": "sqrt",
+   "below_target": 0.8,
+   "above_func": "log",
+   "above_target": 0.2
+  },
+  "CARROT": {
+   "base": 35,
+   "I0": 10000,
+   "T": 450,
+   "below_func": "hinge",
+   "below_target": 1.0,
+   "above_func": "sqrt",
+   "above_target": 0.7
+  },
+  "TOMATO": {
+   "base": 60,
+   "I0": 10000,
+   "T": 200,
+   "below_func": "hinge",
+   "below_target": 0.4,
+   "above_func": "sqrt",
+   "above_target": 0.6
+  },
+  "STRAWBERRY": {
+   "base": 120,
+   "I0": 10000,
+   "T": 100,
+   "below_func": "sqrt",
+   "below_target": 0.7,
+   "above_func": "linear",
+   "above_target": 1.6
+  },
+  "MELON": {
+   "base": 250,
+   "I0": 10000,
+   "T": 300,
+   "below_func": "log",
+   "below_target": 0.2,
+   "above_func": "sq",
+   "above_target": 3.6
+  },
+  "EGG": {
+   "base": 50,
+   "I0": 10000,
+   "T": 332,
+   "below_func": "hinge",
+   "below_target": 0.4,
+   "above_func": "log",
+   "above_target": 0.2
+  },
+  "MILK": {
+   "base": 160,
+   "I0": 10000,
+   "T": 122,
+   "below_func": "sqrt",
+   "below_target": 0.6,
+   "above_func": "linear",
+   "above_target": 1.6
+  },
+  "WOOL": {
+   "base": 200,
+   "I0": 10000,
+   "T": 105,
+   "below_func": "log",
+   "below_target": 0.2,
+   "above_func": "sq",
+   "above_target": 3.2
+  },
+  "FERTILIZER": {
+   "base": 100,
+   "I0": 10000,
+   "T": 200,
+   "below_func": "linear",
+   "below_target": 0.4,
+   "above_func": "linear",
+   "above_target": 0.4
+  }
+ },
+ "dumps_from_I0": {
+  "WHEAT_x24": {
+   "item": "WHEAT",
+   "start_inventory": 10000,
+   "quantity": 24,
+   "units_filled": 24,
+   "proceeds": 555,
+   "mean_unit_price": 23.12,
+   "last_unit_price": 22,
+   "static_book_price": 25,
+   "walk_model_unit": 15.0
+  },
+  "WHEAT_x120": {
+   "item": "WHEAT",
+   "start_inventory": 10000,
+   "quantity": 120,
+   "units_filled": 120,
+   "proceeds": 2613,
+   "mean_unit_price": 21.77,
+   "last_unit_price": 21,
+   "static_book_price": 25,
+   "walk_model_unit": 15.0
+  },
+  "WHEAT_x600": {
+   "item": "WHEAT",
+   "start_inventory": 10000,
+   "quantity": 600,
+   "units_filled": 600,
+   "proceeds": 12313,
+   "mean_unit_price": 20.52,
+   "last_unit_price": 20,
+   "static_book_price": 25,
+   "walk_model_unit": 15.0
+  },
+  "WHEAT_x2400": {
+   "item": "WHEAT",
+   "start_inventory": 10000,
+   "quantity": 2400,
+   "units_filled": 2400,
+   "proceeds": 46643,
+   "mean_unit_price": 19.43,
+   "last_unit_price": 19,
+   "static_book_price": 25,
+   "walk_model_unit": 15.0
+  },
+  "CARROT_x24": {
+   "item": "CARROT",
+   "start_inventory": 10000,
+   "quantity": 24,
+   "units_filled": 24,
+   "proceeds": 753,
+   "mean_unit_price": 31.38,
+   "last_unit_price": 29,
+   "static_book_price": 35,
+   "walk_model_unit": 21.0
+  },
+  "CARROT_x120": {
+   "item": "CARROT",
+   "start_inventory": 10000,
+   "quantity": 120,
+   "units_filled": 120,
+   "proceeds": 3196,
+   "mean_unit_price": 26.63,
+   "last_unit_price": 22,
+   "static_book_price": 35,
+   "walk_model_unit": 21.0
+  },
+  "CARROT_x600": {
+   "item": "CARROT",
+   "start_inventory": 10000,
+   "quantity": 600,
+   "units_filled": 600,
+   "proceeds": 9700,
+   "mean_unit_price": 16.17,
+   "last_unit_price": 7,
+   "static_book_price": 35,
+   "walk_model_unit": 21.0
+  },
+  "CARROT_x2400": {
+   "item": "CARROT",
+   "start_inventory": 10000,
+   "quantity": 2400,
+   "units_filled": 842,
+   "proceeds": 10680,
+   "mean_unit_price": 12.68,
+   "last_unit_price": 2,
+   "static_book_price": 35,
+   "walk_model_unit": 21.0
+  },
+  "TOMATO_x24": {
+   "item": "TOMATO",
+   "start_inventory": 10000,
+   "quantity": 24,
+   "units_filled": 24,
+   "proceeds": 1247,
+   "mean_unit_price": 51.96,
+   "last_unit_price": 48,
+   "static_book_price": 60,
+   "walk_model_unit": 36.0
+  },
+  "TOMATO_x120": {
+   "item": "TOMATO",
+   "start_inventory": 10000,
+   "quantity": 120,
+   "units_filled": 120,
+   "proceeds": 4985,
+   "mean_unit_price": 41.54,
+   "last_unit_price": 32,
+   "static_book_price": 60,
+   "walk_model_unit": 36.0
+  },
+  "TOMATO_x600": {
+   "item": "TOMATO",
+   "start_inventory": 10000,
+   "quantity": 600,
+   "units_filled": 529,
+   "proceeds": 11128,
+   "mean_unit_price": 21.04,
+   "last_unit_price": 2,
+   "static_book_price": 60,
+   "walk_model_unit": 36.0
+  },
+  "TOMATO_x2400": {
+   "item": "TOMATO",
+   "start_inventory": 10000,
+   "quantity": 2400,
+   "units_filled": 529,
+   "proceeds": 11128,
+   "mean_unit_price": 21.04,
+   "last_unit_price": 2,
+   "static_book_price": 60,
+   "walk_model_unit": 36.0
+  },
+  "STRAWBERRY_x24": {
+   "item": "STRAWBERRY",
+   "start_inventory": 10000,
+   "quantity": 24,
+   "units_filled": 24,
+   "proceeds": 2350,
+   "mean_unit_price": 97.92,
+   "last_unit_price": 76,
+   "static_book_price": 120,
+   "walk_model_unit": 72.0
+  },
+  "STRAWBERRY_x120": {
+   "item": "STRAWBERRY",
+   "start_inventory": 10000,
+   "quantity": 120,
+   "units_filled": 62,
+   "proceeds": 3809,
+   "mean_unit_price": 61.44,
+   "last_unit_price": 3,
+   "static_book_price": 120,
+   "walk_model_unit": 72.0
+  },
+  "STRAWBERRY_x600": {
+   "item": "STRAWBERRY",
+   "start_inventory": 10000,
+   "quantity": 600,
+   "units_filled": 62,
+   "proceeds": 3809,
+   "mean_unit_price": 61.44,
+   "last_unit_price": 3,
+   "static_book_price": 120,
+   "walk_model_unit": 72.0
+  },
+  "STRAWBERRY_x2400": {
+   "item": "STRAWBERRY",
+   "start_inventory": 10000,
+   "quantity": 2400,
+   "units_filled": 62,
+   "proceeds": 3809,
+   "mean_unit_price": 61.44,
+   "last_unit_price": 3,
+   "static_book_price": 120,
+   "walk_model_unit": 72.0
+  },
+  "MELON_x24": {
+   "item": "MELON",
+   "start_inventory": 10000,
+   "quantity": 24,
+   "units_filled": 24,
+   "proceeds": 5958,
+   "mean_unit_price": 248.25,
+   "last_unit_price": 245,
+   "static_book_price": 250,
+   "walk_model_unit": 150.0
+  },
+  "MELON_x120": {
+   "item": "MELON",
+   "start_inventory": 10000,
+   "quantity": 120,
+   "units_filled": 120,
+   "proceeds": 24317,
+   "mean_unit_price": 202.64,
+   "last_unit_price": 108,
+   "static_book_price": 250,
+   "walk_model_unit": 150.0
+  },
+  "MELON_x600": {
+   "item": "MELON",
+   "start_inventory": 10000,
+   "quantity": 600,
+   "units_filled": 158,
+   "proceeds": 26485,
+   "mean_unit_price": 167.63,
+   "last_unit_price": 4,
+   "static_book_price": 250,
+   "walk_model_unit": 150.0
+  },
+  "MELON_x2400": {
+   "item": "MELON",
+   "start_inventory": 10000,
+   "quantity": 2400,
+   "units_filled": 158,
+   "proceeds": 26485,
+   "mean_unit_price": 167.63,
+   "last_unit_price": 4,
+   "static_book_price": 250,
+   "walk_model_unit": 150.0
+  },
+  "EGG_x24": {
+   "item": "EGG",
+   "start_inventory": 10000,
+   "quantity": 24,
+   "units_filled": 24,
+   "proceeds": 1107,
+   "mean_unit_price": 46.12,
+   "last_unit_price": 45,
+   "static_book_price": 50,
+   "walk_model_unit": 30.0
+  },
+  "EGG_x120": {
+   "item": "EGG",
+   "start_inventory": 10000,
+   "quantity": 120,
+   "units_filled": 120,
+   "proceeds": 5211,
+   "mean_unit_price": 43.42,
+   "last_unit_price": 42,
+   "static_book_price": 50,
+   "walk_model_unit": 30.0
+  },
+  "EGG_x600": {
+   "item": "EGG",
+   "start_inventory": 10000,
+   "quantity": 600,
+   "units_filled": 600,
+   "proceeds": 24404,
+   "mean_unit_price": 40.67,
+   "last_unit_price": 39,
+   "static_book_price": 50,
+   "walk_model_unit": 30.0
+  },
+  "EGG_x2400": {
+   "item": "EGG",
+   "start_inventory": 10000,
+   "quantity": 2400,
+   "units_filled": 2400,
+   "proceeds": 92021,
+   "mean_unit_price": 38.34,
+   "last_unit_price": 37,
+   "static_book_price": 50,
+   "walk_model_unit": 30.0
+  },
+  "MILK_x24": {
+   "item": "MILK",
+   "start_inventory": 10000,
+   "quantity": 24,
+   "units_filled": 24,
+   "proceeds": 3262,
+   "mean_unit_price": 135.92,
+   "last_unit_price": 112,
+   "static_book_price": 160,
+   "walk_model_unit": 96.0
+  },
+  "MILK_x120": {
+   "item": "MILK",
+   "start_inventory": 10000,
+   "quantity": 120,
+   "units_filled": 76,
+   "proceeds": 6181,
+   "mean_unit_price": 81.33,
+   "last_unit_price": 3,
+   "static_book_price": 160,
+   "walk_model_unit": 96.0
+  },
+  "MILK_x600": {
+   "item": "MILK",
+   "start_inventory": 10000,
+   "quantity": 600,
+   "units_filled": 76,
+   "proceeds": 6181,
+   "mean_unit_price": 81.33,
+   "last_unit_price": 3,
+   "static_book_price": 160,
+   "walk_model_unit": 96.0
+  },
+  "MILK_x2400": {
+   "item": "MILK",
+   "start_inventory": 10000,
+   "quantity": 2400,
+   "units_filled": 76,
+   "proceeds": 6181,
+   "mean_unit_price": 81.33,
+   "last_unit_price": 3,
+   "static_book_price": 160,
+   "walk_model_unit": 96.0
+  },
+  "WOOL_x24": {
+   "item": "WOOL",
+   "start_inventory": 10000,
+   "quantity": 24,
+   "units_filled": 24,
+   "proceeds": 4548,
+   "mean_unit_price": 189.5,
+   "last_unit_price": 169,
+   "static_book_price": 200,
+   "walk_model_unit": 120.0
+  },
+  "WOOL_x120": {
+   "item": "WOOL",
+   "start_inventory": 10000,
+   "quantity": 120,
+   "units_filled": 59,
+   "proceeds": 7928,
+   "mean_unit_price": 134.37,
+   "last_unit_price": 5,
+   "static_book_price": 200,
+   "walk_model_unit": 120.0
+  },
+  "WOOL_x600": {
+   "item": "WOOL",
+   "start_inventory": 10000,
+   "quantity": 600,
+   "units_filled": 59,
+   "proceeds": 7928,
+   "mean_unit_price": 134.37,
+   "last_unit_price": 5,
+   "static_book_price": 200,
+   "walk_model_unit": 120.0
+  },
+  "WOOL_x2400": {
+   "item": "WOOL",
+   "start_inventory": 10000,
+   "quantity": 2400,
+   "units_filled": 59,
+   "proceeds": 7928,
+   "mean_unit_price": 134.37,
+   "last_unit_price": 5,
+   "static_book_price": 200,
+   "walk_model_unit": 120.0
+  },
+  "FERTILIZER_x24": {
+   "item": "FERTILIZER",
+   "start_inventory": 10000,
+   "quantity": 24,
+   "units_filled": 24,
+   "proceeds": 2345,
+   "mean_unit_price": 97.71,
+   "last_unit_price": 95,
+   "static_book_price": 100,
+   "walk_model_unit": 60.0
+  },
+  "FERTILIZER_x120": {
+   "item": "FERTILIZER",
+   "start_inventory": 10000,
+   "quantity": 120,
+   "units_filled": 120,
+   "proceeds": 10572,
+   "mean_unit_price": 88.1,
+   "last_unit_price": 76,
+   "static_book_price": 100,
+   "walk_model_unit": 60.0
+  },
+  "FERTILIZER_x600": {
+   "item": "FERTILIZER",
+   "start_inventory": 10000,
+   "quantity": 600,
+   "units_filled": 493,
+   "proceeds": 25045,
+   "mean_unit_price": 50.8,
+   "last_unit_price": 2,
+   "static_book_price": 100,
+   "walk_model_unit": 60.0
+  },
+  "FERTILIZER_x2400": {
+   "item": "FERTILIZER",
+   "start_inventory": 10000,
+   "quantity": 2400,
+   "units_filled": 493,
+   "proceeds": 25045,
+   "mean_unit_price": 50.8,
+   "last_unit_price": 2,
+   "static_book_price": 100,
+   "walk_model_unit": 60.0
+  }
+ },
+ "round_trips": {
+  "WHEAT": {
+   "item": "WHEAT",
+   "quantity": 13,
+   "buy_cost": 357,
+   "sell_proceeds": 306,
+   "net": -51,
+   "reading": "a round trip against an unchanged market nets zero by construction (engine comment, market loop); it converts cash only when the town drinks between the legs"
+  },
+  "CARROT": {
+   "item": "CARROT",
+   "quantity": 13,
+   "buy_cost": 462,
+   "sell_proceeds": 421,
+   "net": -41,
+   "reading": "a round trip against an unchanged market nets zero by construction (engine comment, market loop); it converts cash only when the town drinks between the legs"
+  }
+ },
+ "town_drain_default_two_shops": {
+  "EGG": 212,
+  "WHEAT": 393,
+  "CARROT": 212,
+  "TOMATO": 212,
+  "STRAWBERRY": 212,
+  "MELON": 31,
+  "MILK": 31,
+  "WOOL": 31
+ },
+ "town_drain_late_seven_shops": {
+  "EGG": 393,
+  "WHEAT": 936,
+  "CARROT": 574,
+  "TOMATO": 393,
+  "STRAWBERRY": 755,
+  "MILK": 574,
+  "MELON": 31,
+  "WOOL": 31
+ },
+ "notes": [
+  "per-unit lockstep: a 24-unit block is 24 prices, not one",
+  "selling never lowers the next unit's price by more than the curve above I0, and I0 is 10000 units, so small farms sell near base price and large dumps stay near base too",
+  "the binding quantity is the town drain per day, not the price curve: production above the drain only decays in the shed"
+ ]
+}

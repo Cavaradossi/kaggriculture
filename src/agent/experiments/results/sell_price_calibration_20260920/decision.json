@@ -1,0 +1,11 @@
+{
+ "schema_version": 1,
+ "kind": "card_decision",
+ "card": "CARD-SELL-PRICE-PATH-CALIBRATION-20260920",
+ "decided_at_utc": "2026-09-20T13:00:00Z",
+ "verdict": "DECIDED_INCOME_LINE_IS_DRAIN_AND_SHED_TIMING_NOT_THE_PRICE_CURVE",
+ "answer": "the per-unit price curve costs little at our dump sizes (WHEAT x24 mean 23.1 of base 25; even x2400 stays 19.4); the twentieth-fold gap comes from quantity and timing: (1) a single order walks its own dump curve to the floor and fills only ~59-530 units for high-value products no matter the ordered size; (2) the town is the only renewable sink - over a season it drinks ~393 WHEAT in a two-shop world and ~936 in the late seven-shop set, with other products in the tens to hundreds; (3) _commit_unit ABORTS the whole remaining order the first time the shed lacks the item - and card 17's episode probes show SELL blocks placed with delta 0, i.e. died on an empty shed because produce was still in bags or decayed.",
+ "instrument_for_future_walks": "book income per crop as min(shed stock that has reached the shed before the sell step, remaining town drain capacity at that point of the season) x dump-curve mean at the chosen block size; sell in small frequent blocks, never one big order; never schedule a SELL the plan cannot cover from confirmed shed stock",
+ "consequence_for_the_closed_generation_channel": "the precondition named by card 17 is now MET as a measurement: a calibrated income line exists. What it bounds is unfavourable: with two shops open early, even perfect plans have a wheat ceiling near 8k season income and must earn the rest from late shops and animal products. A base-scale plan under this line still has to beat the base tape's realised 90k-class orchestration, which the closed channel never reached.",
+ "portfolio_state": "upload line unchanged: STOP_AND_REPORT. This card names no candidate and opens no band; the price line is now calibrated, so the next portfolio judgement (operator-level) is whether a drain-capped plan family is worth a fifth generation attempt or whether the remaining route is slot management to 09-30."
+}
