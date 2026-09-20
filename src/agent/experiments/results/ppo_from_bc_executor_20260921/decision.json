@@ -1,0 +1,38 @@
+{
+ "card": "CARD-PPO-FROM-BC-TAPE-EXECUTOR-20260921",
+ "prereg": "src/agent/experiments/prereg/ppo_from_bc_executor_20260921.json",
+ "decided_at_utc": "2026-09-20T21:35:00Z",
+ "verdict": "DECIDED_PPO_NO_GAIN_OVER_SHIPPED_WORKER_DECISIONS",
+ "fired_stop_condition": "1. P1 after the full 150-update run is not strictly positive: closes route 2 with a number; no fresh bands are spent.",
+ "gates": {
+  "P0": "PASS exact reproduction of the card-24 T0 cash (916.0 / 1706.5) through the PPO runner greedy path (see gate_p0.json; band text per the registered amendment)",
+  "P1": "FAIL mean paired cash -102423.1, one-sided 95 percent LB -113072.8, 0/16 clusters positive, 0/64 episodes crashed either side, candidate turn p99 4.96 ms (gate_p1.json)",
+  "P2_P3": "NOT RUN per stop condition 1; screen band 1070256-271 and confirm band 1070272-303 stay unconsumed and reserved"
+ },
+ "training_record": {
+  "episodes": "9,600 collection episodes (150 x 64), 0 crashes, 0 new candidate keys beyond the 41-key vocab",
+  "greedy_checkpoint_curve_on_band_1070048_55": {
+   "15": 154.2,
+   "30": 52.0,
+   "45": 52.1,
+   "60": 56.4,
+   "75": 64.9,
+   "90": 79.1,
+   "105": 97.6,
+   "120": 36.6,
+   "135": 279.2,
+   "150": 1019.8
+  },
+  "best_checkpoint": "ckpt_150, checkpoint-band mean cash 1,019.8 versus shipped control mean 103,363.0 on the paired P1 band",
+  "mechanism_reading": "the card-24 covariate-shift planting spam IS fixed by reward (PLANT 988 -> 162, teacher 239) but replaced by harvest spam (HARVEST 2,812 vs 476) and the farm still dies by day 14 (student daily cash 1/14/0/0 vs teacher 301/642/28449/87978 on seed 1070040). Reward removed the imitation pathology without discovering the production chain; the disclosed credit-assignment risk is exactly what materialised.",
+  "harness_note": "ckpt_015 first eval carried six MemoryError crashes from the 12-worker pool plus examiner children; the pool fix (map_episodes, commit b56b3b0) re-evaluated it cleanly to 154.2, so the curve above is crash-free."
+ },
+ "scope": "closes priority route 2 (BC-pretrain then PPO fine-tune) for this state/action/reward configuration at 9,600 episodes. The rising last-three-checkpoint trend (37 -> 279 -> 1,020) is recorded as an observation about scale, not as a gate exception: no budget extension and no fresh-band spend. Any continuation of the burned-net line must be a new preregistration naming what changes (reward horizon, episodes, or action scope).",
+ "next_question": "route 2 as registered is answered. The RL-lane portfolio question is now whether any remaining route (DQN/value residual over discrete candidates, card-level macro selector) has a live hypothesis that this wall of credit assignment does not already cover; portfolio review before any new card.",
+ "budget": {
+  "collection_episodes_cap_12000": 9600,
+  "evaluation_episodes_used": 236,
+  "wall_hours_cap_5": 2.3,
+  "overruns": "none"
+ }
+}
