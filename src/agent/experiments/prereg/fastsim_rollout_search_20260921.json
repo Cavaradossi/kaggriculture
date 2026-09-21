@@ -1,0 +1,59 @@
+{
+  "card_id": "CARD-FASTSIM-ROLLOUT-SEARCH-20260921",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "one gate ladder away: G0 equivalence, G1 fastsim validation, G2 real-engine 16-cluster screen, G3 32-cluster confirm + heterogeneous examiners, then the normal release chain (package audit, fail-closed guard, behavior fingerprint, latest-two safety check). Nothing here bypasses those.",
+  "question": "Under a bit-exact fast simulator (validated 18/18 traces against our pinned kaggle_environments 1.32.7 after the hinge-price patch), does evolutionary rollout search over FULL-SEASON action schedules - starting from the production base tape, mutating 1-6 market/hire/land/animal/fertilizer factors jointly - find candidates that beat the base on fresh, live-opponent real-engine paired gates? (Thirteen-card single-factor edits were all negative in a 18-point neighborhood; whether the base is a sharp local optimum under multi-factor joint edits at search scale has never been affordable to test.)",
+  "hypothesis_falsifiable": "H1: >=1 searched schedule achieves fastsim paired terminal-cash gain > +1% of base mean on >=75% of the 32 validation-band seeds AND mean > 2x the validation-band sd. H0 (accept stop): best frozen candidate fails this on validation, or fails G0 equivalence, or fails the real-engine G2 screen.",
+  "rl_spec": {
+    "agent": "searched schedule (fixed action stream, no online state) plus the search operator (mutation/crossover policy) that produced it; the search operator is the trained artifact this card releases at G1-freeze time",
+    "environment": "screening: vendored C++ fastsim (sim.hpp hinge-patched, g++ 10.3.0 -O2) with recorded open-loop opponent streams; authoritative gates: pinned Python kaggle_environments 1.32.7 with live agents",
+    "observation_state": "screening sees none (open-loop stream evaluation); gates use the engine's legal per-seat observations",
+    "action": "typed edits on the base emitted action stream: E1 seed-buy quantities per (product, day-window), E2 SELL threshold/quantity per (product, day-window), E3 HIRE count per day-window, E4 BUY_LAND add/remove per day-window, E5 animal BUY_ANIMAL/PICKUP day shifts, E6 fertilizer buy/collect quantities per day-window; each candidate = vector of 1-6 edits",
+    "reward": "terminal cash margin of candidate-stream vs recorded opponent-stream in fastsim, same seed; gate reward = paired margin vs LIVE examiner on the real engine",
+    "return_discount": "gamma = 1, single terminal reward, no shaping",
+    "policy_value_meaning": "policy = distribution over edit vectors (categorical per edit slot, temperature annealed); value not learned; selection statistic = mean paired margin over island seeds",
+    "transition_termination": "engine step semantics in fastsim; termination = step 719 or DONE",
+    "exploration": "mutation rate 0.3/edit, crossover of top-16 elites, islands of 4 seeds, temperature 1.0 -> 0.2 over 12 generations",
+    "learning_algorithm": "evolutionary (island) search with deterministic paired evaluation; no gradient",
+    "hyperparameters": "population 256, generations 12, edits-per-candidate 1-6, elites 16, islands 8, episode cap 1,000,000 fastsim episodes (~11 min single-core at measured 1,590 eps/s), PYTHONHASHSEED=0 on every command",
+    "evaluation_metrics_and_deploy_constraints": "deploy = replace/add a plan entry in the Git-entry tape library (the entry grammar already emits streams; no overlay changes); budget p99 per-turn emission time unchanged (tape lookup); package audit unchanged; online inference unchanged (no model shipped)"
+  },
+  "parent_and_controls": {
+    "parent_package": "Git entry at branch point 39e6268 (sole parent per operator ruling)",
+    "production_control": "base tape plan 0 (default_plan0 worlds)",
+    "identity_control": "zero-edit ECHO arm must score exactly 0.0 in fastsim AND on the real engine (established probe protocol)",
+    "heterogeneous_examiner": "tests/fixtures/submissions/tschinkel at G2; G3 adds pipe16 (827ddf29...) as second live examiner"
+  },
+  "single_change": "relative to card 13 (tape_variant_rollout): search scale + joint multi-factor edits + fastsim screening layer; the real-engine gates, identity probe protocol, support-world check, and paired statistics are unchanged",
+  "data_splits": {
+    "train_band_fastsim": "1200000-1200031 (32 seeds, plan0-support-verified)",
+    "validation_band_fastsim": "1200032-1200063 (32 fresh seeds; used ONLY after the selection policy is frozen; never inspected during search)",
+    "holdout_g2_real_engine": "1200200-1200215 (16 clusters x both seats, live tschinkel)",
+    "confirmation_g3_real_engine": "1200216-1200247 (32 clusters, two examiners)",
+    "band_walk": "registry walk 2026-09-21 05:09Z over src/agent/experiments/** + replay_catalog/** (keys + range strings): 1200000-1200300 clean"
+  },
+  "gates": {
+    "G0_equivalence": "5 random candidates + base + ECHO: fastsim trajectories must reproduce on the real engine at step-for-step money and market-inventory exactness for at least the sampled 3 seeds each, and the exported candidate stream must replay byte-identical through the entry splicer (tape_panel legality, zero crashes, DONE/DONE). Any mismatch stops the card as a TOOLING failure, not a strategy failure.",
+    "G1_fastsim_validation": "frozen search policy re-run seed-blind on validation band; pass = H1 above; fail => DECIDED_SEARCH_LOCAL_OPTIMUM_CONFIRMED (stop, no engine bands opened)",
+    "G2_real_engine_screen": "paired 16 clusters both seats vs live tschinkel: pass = mean margin one-sided 95% LB > 0 and >=12/16 positive clusters",
+    "G3_confirmation": "32 fresh clusters + pipe16 second examiner: pass = positive mean under BOTH examiners with LB > 0; only then is a release candidate built"
+  },
+  "stop_conditions": [
+    "0: G0 mismatch (tooling invalid) => stop, preserve evidence, no conclusions about content",
+    "1: G1 fail => stop and report; conclusion licensed only against the edit vocabulary",
+    "2: G2 fail => stop and report; the fastsim gain was an artifact of open-loop screening or unmodelled state",
+    "3: G3 fail => stop and report; do not re-bandage the vocabulary",
+    "4: episode cap or wall clock > 60 min in screening => stop search, freeze early, still validate"
+  ],
+  "deliverables": [
+    "tools/fastsim/ tracked vendored port + hinge patch + validate/bench with attribution header and notebook sha256 61b84df81f0e5348 (offline-only, never packaged)",
+    "tools/fastsim_search.py (typed-edit search driver, deterministic), tools/fastsim_gate.py (real-engine equivalence + gate harness reusing tape_variant_rollout play_one/paired_stats)",
+    "prereg/decision JSON under src/agent/experiments/results/fastsim_rollout_search_20260921/, band-walk artifact, per-gate summaries with identity probe",
+    "if G3 passes: candidate tape entry + full attribution of lineage (base tape OSS-derived stream, edits searched by our algorithm, simulator by nikital7 patched by us)"
+  ],
+  "lineage_and_license_note": "Base tape descends from the 0909 public-lineage package already frozen as our parent; the BEHAVIOR DELTA is produced by our own search under our own validator. The C++ port is a community offline tool (Kaggle kernel, attribution in provenance header); it never enters any submission, package, or online path. Final truth remains the pinned Python engine.",
+  "status": "PREREGISTERED_NOT_RUN",
+  "created_utc": "2026-09-21T05:10Z",
+  "branch": "exp/win/fastsim-rollout-search"
+}
