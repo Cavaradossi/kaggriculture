@@ -1,0 +1,59 @@
+{
+  "kind": "locked_quadrant_yield_ceiling",
+  "card_id": "CARD-LOCKED-QUADRANT-ASK-20260921",
+  "captured_at": "2026-09-21T21:30:39.335074+00:00",
+  "source": "python tools/quadrant_yield_ceiling.py --start-day 12",
+  "purchase_day": 12,
+  "realised_prices_used": {
+    "WHEAT": 39.8,
+    "CARROT": 78.4,
+    "MELON": 206.3,
+    "STRAWBERRY": 212.9
+  },
+  "per_crop": [
+    {
+      "crop": "WHEAT",
+      "units_per_tile": 12,
+      "cuts": 5,
+      "seeds_spent": 6,
+      "coins_per_tile_before_labour": 478.0,
+      "seed_cost_per_tile": 10,
+      "coins_per_tile_net_of_seed": 468.0,
+      "quadrant_ceiling_before_labour": 11700.0
+    },
+    {
+      "crop": "CARROT",
+      "units_per_tile": 11,
+      "cuts": 5,
+      "seeds_spent": 6,
+      "coins_per_tile_before_labour": 862.0,
+      "seed_cost_per_tile": 20,
+      "coins_per_tile_net_of_seed": 842.0,
+      "quadrant_ceiling_before_labour": 21050.0
+    },
+    {
+      "crop": "STRAWBERRY",
+      "units_per_tile": 4,
+      "cuts": 1,
+      "seeds_spent": 1,
+      "coins_per_tile_before_labour": 852.0,
+      "seed_cost_per_tile": 100,
+      "coins_per_tile_net_of_seed": 752.0,
+      "quadrant_ceiling_before_labour": 18800.0
+    },
+    {
+      "crop": "MELON",
+      "units_per_tile": 6,
+      "cuts": 1,
+      "seeds_spent": 2,
+      "coins_per_tile_before_labour": 1238.0,
+      "seed_cost_per_tile": 80,
+      "coins_per_tile_net_of_seed": 1158.0,
+      "quadrant_ceiling_before_labour": 28950.0
+    }
+  ],
+  "best_crop": "MELON",
+  "best_quadrant_ceiling": 28950.0,
+  "collateral_to_beat_from_g1a": 7992,
+  "note": "yields come from the engine's own PLANT/WATER/HARVEST and daily refresh code on a synthetic single-tile farm, so no arithmetic here can drift from the version; prices are the parent's realised per-unit coins, not catalogue values. Watering assumes one turn per tile per day and no walk, so this is a ceiling, not a plan."
+}

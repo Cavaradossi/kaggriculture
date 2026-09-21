@@ -1,0 +1,37 @@
+{
+  "kind": "decision",
+  "card_id": "CARD-LOCKED-QUADRANT-ASK-20260921",
+  "topic": "locked-quadrant-ask",
+  "decided_at_utc": "2026-09-21T21:58:00Z",
+  "verdict": "CLOSED_FOR_THE_TAPE_EDITING_ROUTE",
+  "decision": "stop. The channel is real and unpriced by any earlier card, but it cannot be reached by splicing rows into the shipped tape, and no candidate is booked from these readings. Production entry unchanged; no G0, no runtime gate, no release.",
+
+  "what_was_established": {
+    "the_tape_never_asks": "all 13 shipped tapes buy land at rows 150 and 265 and never again. 8 of 8 purchase calls across four seeds moved money, so nothing was refused - the plan simply stops at two of the three paid quadrants. The missing one costs 4,000 against seasons that end with 92,728 to 143,658.",
+    "the_ground_is_farmable": "four microtests pinned to the engine source hash: a locked tile refuses PLANT and consumes no seed while movement over it is allowed; the ladder is 1000, 2000, 4000 and a fourth buy is a silent no-op; and on ground only the third purchase unlocks, a unit plants, waters inside the window and harvests wheat into its knapsack.",
+    "the_ground_is_worth_something": "one unit on one tile for the rest of the season, driven by the engine's own calls and priced at the parent's realised per-unit coins, gives 468 to 1,158 coins per tile over 18 days, so 25 tiles bound the channel at 11,700 to 28,950 before labour and before pool feedback.",
+    "buying_it_unworked_costs_more_than_its_price": "one BUY_LAND spliced into row 300 of every tape - a row that holds a single order, so nothing was crowded - unlocked SE on all four seeds and moved terminal cash by -4,147, -4,216, -16,014, -7,590. Mean -7,992 against a 4,000 price."
+  },
+
+  "why_the_chain_cannot_be_spliced": {
+    "attempt": "one extra hand per day, a staircase walk of ten steps into the new quadrant, plant wheat, water in place, cut when the accrual window closes, then walk back with a DROP issued after every step so the carry lands the moment it is legal.",
+    "it_did_plant": "exactly one tile of SE was planted during the season on every seed, and the crew layout shows the extra hand in play with the plan's own hands unchanged, so the walk, the plant, the cut and the store all executed.",
+    "and_nothing_was_added": "not one product's filled-unit total changed on any seed. The wheat that came off the new tile did not become extra sold wheat; it joined a shed and a sale schedule the plan had already filled.",
+    "the_damage_is_in_the_price_path": "with identical unit counts, revenue moved +6,497 on seed 6296 and about -19,675 on seed 6298, while spending rose by exactly 5,930 on every seed (the land, the seeds and the hires). Cash closes on those two terms to the coin on all three seeds, which is the recorder's own identity check, not arithmetic. A one-tile edit therefore swings the season's revenue by tens of thousands through the shared pool - the same channel the previous card measured on animal produce, at an amplitude that dwarfs any local gain."
+  },
+
+  "what_this_closes_and_what_it_does_not": {
+    "closed": "growing this plan by editing its rows. A tape is indexed by position and time, so extra labour either lands on ground the plan already uses or perturbs the pool every sale is priced in; neither can be evaluated locally, and no local gain survives the second effect at this scale.",
+    "not_closed": "the quadrant itself. Getting its 11,700 to 28,950 needs a plan recorded with the third quadrant in it from the start - a re-recorded teacher season, not a splice - which is the tape factory's own lane. Nothing here shows that road pays; it only shows this road cannot."
+  },
+
+  "instrument_lessons_held_by_this_card": [
+    "a tile holding a dict is not a crop. Weeds are dicts too, and the guard that asked 'is anything standing in SE' passed a chain that had planted nothing. Ask for kind == PLANT.",
+    "'is anything standing at the end' is also the wrong question for a chain that harvests. Count tiles planted at any point in the season.",
+    "the tape's hands arrays omit trailing PASS entries, so array position is not hand index. Address the extra unit by the number of hands the engine really fielded at that step, read from a calibration run.",
+    "append every added market order last. Inserting an atomic order ahead of the plan's own changes its cash path, which is interference, not addition."
+  ],
+
+  "cost_so_far": "one registration, a census and its correction, a control arm, a ceiling tool with two wrong rules caught and recorded, four chain attempts, one mechanism probe, and no production change.",
+  "handoff": "Nothing to merge from this branch except the artifacts and tests; the durable lines belong in docs/MODELING.md section 8.5 and the portfolio question - re-record or stop buying land talk - belongs to the operator."
+}

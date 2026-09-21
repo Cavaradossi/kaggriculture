@@ -1,0 +1,88 @@
+{
+  "kind": "locked_quadrant_purchase_control",
+  "card_id": "CARD-LOCKED-QUADRANT-ASK-20260921",
+  "captured_at": "2026-09-21T21:24:22.226708+00:00",
+  "source": "python tools/quadrant_purchase_probe.py --opponent tests\\fixtures\\opponents\\king-buy30-sell25\\main.py --row 300 --seeds 6296 6297 6298 6299",
+  "splice_row": 300,
+  "tapes_spliced": 13,
+  "tapes_without_room": [],
+  "episodes": [
+    {
+      "seed": 6296,
+      "parent_cash": 103417.0,
+      "probe_cash": 99270.0,
+      "gain": -4147.0,
+      "parent_quadrants": [
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "probe_quadrants": [
+        "NE",
+        "NW",
+        "SE",
+        "SW"
+      ],
+      "parent_tiles_held": 18,
+      "probe_tiles_held": 19
+    },
+    {
+      "seed": 6297,
+      "parent_cash": 92728.0,
+      "probe_cash": 88512.0,
+      "gain": -4216.0,
+      "parent_quadrants": [
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "probe_quadrants": [
+        "NE",
+        "NW",
+        "SE",
+        "SW"
+      ],
+      "parent_tiles_held": 18,
+      "probe_tiles_held": 21
+    },
+    {
+      "seed": 6298,
+      "parent_cash": 100668.0,
+      "probe_cash": 84654.0,
+      "gain": -16014.0,
+      "parent_quadrants": [
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "probe_quadrants": [
+        "NE",
+        "NW",
+        "SE",
+        "SW"
+      ],
+      "parent_tiles_held": 18,
+      "probe_tiles_held": 22
+    },
+    {
+      "seed": 6299,
+      "parent_cash": 143658.0,
+      "probe_cash": 136068.0,
+      "gain": -7590.0,
+      "parent_quadrants": [
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "probe_quadrants": [
+        "NE",
+        "NW",
+        "SE",
+        "SW"
+      ],
+      "parent_tiles_held": 18,
+      "probe_tiles_held": 22
+    }
+  ],
+  "note": "control arm only: this buys the last quadrant and works no ground on it, so it prices the plumbing and the bare asset, not a candidate"
+}

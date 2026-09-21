@@ -1,0 +1,38 @@
+{
+  "kind": "g1c_chain_attempt",
+  "card_id": "CARD-LOCKED-QUADRANT-ASK-20260921",
+  "captured_at_utc": "2026-09-21T21:42:00Z",
+  "status": "G1C_NOT_BUILT_FIRST_CASH_READINGS_VOID",
+  "verdict": "the spliced chain planted nothing. The two cash figures printed before the guard was corrected are void and must not be read as a result about this channel.",
+
+  "void_readings": [{"attempt": 1, "seed": 6296, "gain": -2326},
+                    {"attempt": 2, "seed": 6296, "gain": -544},
+                    {"attempt": 2, "seed": 6298, "gain": -8458}],
+
+  "what_each_attempt_actually_did": {
+    "attempt_1": "one extra hand's script appended to the end of every hands array, plus HIRE inserted at index 0 of each day's first row. Result: added filled units were negative on every product (wheat -44, carrot -21, milk -8, egg -9). Two defects: appending blind put my verbs on one of the plan's own units, because the tape's arrays do not always list every hand; and inserting HIRE ahead of the row's own orders moved the plan's atomic orders, which this lane has already shown changes a cash path.",
+    "attempt_2": "fixed both - the extra hand addressed by the number of hands the engine really fielded at that step, every added order appended last. The tool reported crops standing in SE and gains of -544 and -8,458.",
+    "attempt_3": "the standing-crop guard asked whether a tile held a dict, and the engine writes weeds as dicts - so it had been counting 0 to 4 weed tiles. Asked for a planting by name instead, the same arm raises: nothing is standing on the new quadrant at the end. The chain never planted."
+  },
+
+  "why_a_blind_script_cannot_work_here": "the hand spawns on a shed-access tile, and by the day the purchase would land the plan itself holds 53 crops and 18 buildings on its 75 unlocked tiles with only about 4 empty. Every PLANT a stationary hand issues therefore falls on an occupied tile, which the engine refuses silently and without consuming the seed. Reaching free ground needs position-aware walking, which is the mission-chain machinery of SCHED-01, not a tape splice.",
+
+  "s0_sentence_corrected": {
+    "withdrawn": "S0's tiles_worked_per_quadrant said 25 of 25 in each unlocked quadrant. That counted any tile that ever held a dict, weeds included, so it measured 'not empty' rather than 'producing'.",
+    "measured_instead": "tools/tile_kind_census.py, same entry and opponent: day 5 - 19 crops, 75 empty; day 12 - 53 crops, 18 buildings, 4 weeds, 4 empty, 25 locked; day 20 - 58 crops and 17 buildings, nothing empty; day 29 - 21 crops and 36 empty. Weeds never exceed 4, so they were a guard bug, not a land problem.",
+    "what_still_follows": "at the moment the purchase would land the plan is within about four tiles of full occupancy on its unlocked ground, so the last quadrant really is the only free capacity left, and the ceilings in g1b still describe what that capacity is worth."
+  },
+
+  "what_survives_this_attempt": [
+    "the engine will farm the third quadrant once paid for - four microtests, pinned to the engine hash;",
+    "the shipped tapes never ask for it, on all 13, and nothing refuses them;",
+    "buying it and working none of it costs a mean of 7,992, which is the bar any chain must clear;",
+    "one worked tile over the remaining 18 days is worth 468 to 1,158 coins at the parent's own realised prices, so 25 tiles bound the channel at 11,700 to 28,950 before labour and before the price feedback the previous card measured."
+  ],
+
+  "next_step_if_any": "two honest roads and they are different cards. Either compile the chain with the scheduler lane's machinery - walk to a named empty tile, plant, water on a schedule, cut when the window closes, carry home - which is a build with real surface area, or close the land channel on the grounds that it is unreachable by tape editing and needs the planner that this session already measured as producing 2.1 times less cash than the tape.",
+
+  "cost_so_far": "one preregistration, one census and its correction, one control arm, one ceiling tool with two wrong rules caught and recorded, three arm attempts, and no production change.",
+
+  "discipline_note": "three instruments in this lane lied in one session by returning something plausible while doing nothing: the loader that silently kept the parent, the ceiling rule that harvested an immature crop, and this guard that counted weeds as crops. All three were caught by asking for a positive observable of the mechanism rather than an absence of error."
+}
