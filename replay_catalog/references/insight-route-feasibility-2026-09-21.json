@@ -16,7 +16,10 @@
   "external_evidence_by_category": {
     "open_source": {
       "path": "replay_catalog/references/insight-oss-2026-09-21.json",
-      "sha256": "e1242d3c20224d39db12b280da46fa596f4d285b3948ec445a73e99549ae3c2d",
+      "sha256": "934ac40a6fedca6f9f24b5216decc93f3b1f1c5c115006620f3b2c5a9628a001",
+      "original_sha256": "e1242d3c20224d39db12b280da46fa596f4d285b3948ec445a73e99549ae3c2d",
+      "amended_at": "2026-09-21T06:22:40.095527+00:00",
+      "amendment": "The referenced capture was edited on 2026-09-21 to drop licence fields and two licence sentences under an operator decision that licence review is out of scope. The pre-edit bytes are not recoverable: the capture had been hand-edited after build_evidence.py generated it, so a fresh regeneration does not reproduce the original hash. This pin therefore identifies the post-amendment bytes, not the bytes audited at 02:01Z; any conclusion that relied on hash-identity to the original capture must be re-stated against the amended file.",
       "captured_at": "2026-09-21T02:01:13.801504+00:00",
       "source": "python .research/insight-oss-20260921/build_evidence.py",
       "kind": "oss_static_method_harvest"
