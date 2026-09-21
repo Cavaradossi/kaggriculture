@@ -8,7 +8,23 @@
   "submission_capable": true,
   "distance_to_upload": "one built chain, one paired gate, one runtime gate and one package audit away; nothing is built yet",
   "registered_at_utc": "2026-09-21T21:15:00Z",
-  "status": "G1A_PLUMBING_PASSED_BAR_RAISED_BY_COLLATERAL",
+  "status": "G1B_FUNDING_GATE_PASSED_BUILD_SPECIFIED",
+
+  "g1b_funding_gate": {
+    "run_at_utc": "2026-09-21T21:30:00Z",
+    "file": "src/agent/experiments/results/locked_quadrant_ask_20260921/g1b_yield_ceiling.json",
+    "method": "one unit on one tile through the rest of the season, driven by the engine's own PLANT, WATER, DECAY, DAILY REFRESH, HARVEST and DROP calls on a synthetic farm, priced at the per-unit coins the shipped parent itself realised on seed 6296. Yields are therefore the engine's, not arithmetic; the first two versions of the cut rule were wrong in opposite directions (cutting every day, then waiting for a cap a one-time crop never reaches before it is uprooted) and are recorded as amendments.",
+    "per_tile_over_18_days": {"MELON": 1158, "CARROT": 842, "STRAWBERRY": 752, "WHEAT": 468},
+    "quadrant_ceiling_before_labour": {"MELON": 28950, "CARROT": 21050, "STRAWBERRY": 18800, "WHEAT": 11700},
+    "verdict": "the channel clears the G1a collateral by 1.5 to 3.6 times even before choosing a crop, so building is authorised by the numbers rather than by taste.",
+    "corrections_that_will_eat_into_it": [
+      "price: the ceiling prices roughly twice the melon the parent sold through a fixed-rate town drain, and the card before this one measured exactly how much extra supply costs the rest of the season, so the net must be re-priced with the extra units in the pool before it is claimed;",
+      "labour: 25 tiles watered for 18 days is about 450 unit-turns before cutting, carrying and walking, so two to four extra hands have to be hired and re-hired every day, and their turns are not free;",
+      "orders: the chain's market orders share the ten slots a turn with the plan's own."
+    ],
+    "what_g1c_must_build": "a compiled back-half chain over the new tiles: the purchase, daily hires, then per hand a walk-on, plant, water-each-day, cut-when-due, carry-to-shed and drop loop, spliced per tape at indices that follow the parent's own hand count for that day. The arm must refuse to report cash unless the season ends with crops actually standing in SE and with more filled units of some product than the parent, because both of those are the failure modes already recorded in this lane."
+  },
+
 
   "g1a_purchase_control": {
     "run_at_utc": "2026-09-21T21:24:00Z",
@@ -81,6 +97,16 @@
     "tools/locked_quadrant_census.py and its t0 contract test",
     "src/agent/experiments/results/locked_quadrant_ask_20260921/ with the census, the built chain and the paired readings",
     "a decision, and a MODELING.md line only if the durable mechanism changes"
+  ],
+  "amendments": [
+    {
+      "at_utc": "2026-09-21T21:29:00Z",
+      "what_changed": "the ceiling tool's cut rule",
+      "first_attempt": "harvest every day, which reported wheat at 1 unit per tile and made the engine print a warning about harvesting an immature strawberry",
+      "second_attempt": "harvest only at the cap, which reported wheat and carrot at zero because a one-time crop is uprooted before it ever reaches the cap",
+      "third": "cut when the accrual window closes for one-time crops and at the cap for regrowing ones, then replant, which is the rule the recorded numbers come from",
+      "why_this_matters": "all three versions printed plausible JSON. Only the known-answer check against the engine's own maturity warning and against the cap-vs-window arithmetic caught them, which is the same lesson this lane recorded twice already"
+    }
   ],
   "handoff_note": "The instrument lesson from the branch before this one applies directly: an overlay spliced into a copied entry must prove the loader reaches it, and a reading where the edit changed nothing is an instrument result, not a null. Both guards are already in tests/t0_contract on that branch and must be transplanted here before G1."
 }
