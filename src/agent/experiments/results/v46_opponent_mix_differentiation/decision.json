@@ -1,0 +1,42 @@
+{
+  "card_id": "CARD-V46-OPPONENT-MIX-DIFFERENTIATION",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED_REJECT_INSTRUMENTATION_NO_MIX_VARIATION",
+  "submission_capable": true,
+  "stage_reached": "instrumentation",
+  "uploaded": false,
+  "production_changed": false,
+  "decided_at_utc": "2026-09-17T15:30:00+00:00",
+  "evidence": "src/agent/experiments/results/v46_opponent_mix_differentiation/instrumentation.json",
+  "gate_results": {
+    "a_opponent_mix_non_constant": "FAIL",
+    "b_price_mix_association_consistent_sign": "UNRESOLVED_MEASURE_DEFECT",
+    "c_decision_point_admits_reconnectable_substitution": "FAIL"
+  },
+  "instrumentation_run": {
+    "v46_source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+    "seeds": "6340-6343",
+    "opponents": ["V45", "PIPE7", "KING"],
+    "seats": "both",
+    "games": 24,
+    "snapshots": 96,
+    "sales_records": 11300,
+    "crashes": 0,
+    "pythonhashseed": "0",
+    "wall_clock_seconds": 115.7
+  },
+  "finding_a": "At every candidate decision point (step 144/216/288/432 = day 6/9/12/18) the V46 chassis's own crop layout is a CONSTANT across all 24 games: MELON 12, STRAWBERRY 4->20->33, WHEAT 3->5->20->25, CARROT 0, TOMATO 0, with own_distinct=1 for every crop at every point. The opponent side is likewise essentially constant (opp_distinct=1 at steps 144 and 216; only STRAWBERRY and WHEAT take 2 distinct values at steps 288 and 432, and those two values come from the opponent chassis identity, not from within-opponent variation). V46 is a fixed tape for crop layout, not a decision function of seed or opponent.",
+  "finding_b": "The realised-unit-price measure built for this census is NOT trustworthy. Total recorded sell quantity per game reaches ~17,000 CARROT units while the chassis plants zero CARROT at every decision point, which means the recorded market orders include many orders that never executed. The nominal average prices are therefore contaminated by unfilled orders and cannot support a price/mix association claim. The apparent STRAWBERRY spread (47.9 to 213.8 at nearly equal recorded quantity) is an artefact of this defect until re-measured against actually-filled orders. Reported correlations are recorded but must not be cited: overall STRAWBERRY -0.222 and WHEAT -0.460 rest on only 2 distinct heaviness values, and the per-opponent signs are inconsistent (KING STRAWBERRY -0.760 versus n/a for V45 and PIPE7).",
+  "finding_c": "Because the parent's crop choice at those points is a tape constant, there is no choice to substitute. A 'swap to the complement' candidate cannot be constructed as a narrow guarded override of an existing decision; it would have to rewrite tape content, which this card explicitly forbids and which the expansion-option card already showed cannot be done as a verbatim window replacement.",
+  "decision_rule_applied": "instrumentation_gate = a AND b AND c. (a) fails and (c) fails, therefore the gate fails and Stage P is not entered, per the preregistered stop condition.",
+  "transferable_negative_knowledge": "All four measured top-tier chassis (V46, V45, PIPE7, KING) have crop layouts that are fixed with respect to seed and opponent at the day 6/9/12/18 decision points. Opponent-conditioned mix differentiation is therefore structurally unavailable on tape-style chassis: there is no observable within-opponent variation to condition on. Any future differentiation must change the tape content itself rather than select between existing parent choices.",
+  "portfolio_shift": "Do not continue opponent-conditioning. The untested dimension named by the previous synthesis remains crop mix, but it must be attacked as an UNCONDITIONAL tape-content variation (replace what is planted), not as a conditional selection. That is a different card with a different reconnect contract: PLANT changes alter downstream HARVEST, watering, fertilising and sale schedules that the parent tape also encodes, so the reconnect contract must be widened to cover the downstream consequences and the guard must be fail-closed to the parent action.",
+  "hard_prohibitions_still_in_force": [
+    "no upload",
+    "no change to production root main.py, actions.json or legacy params",
+    "no reuse of already-consumed seeds",
+    "no reinterpretation of the defective price measure as evidence",
+    "no claim that a mix-differentiation effect was measured"
+  ],
+  "next": "STOP_AND_REPORT_NO_PLAN_READY; a new card must be preregistered from the latest origin/main and must declare the crop-mix variation as an unconditional tape-content change with an explicit downstream reconnect contract."
+}

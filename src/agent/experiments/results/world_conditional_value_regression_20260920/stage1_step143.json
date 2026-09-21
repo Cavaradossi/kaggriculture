@@ -1,0 +1,195 @@
+{
+  "arms_modelled": [
+    "plan0",
+    "plan1",
+    "plan10",
+    "plan11",
+    "plan12",
+    "plan2",
+    "plan3",
+    "plan4",
+    "plan5",
+    "plan6",
+    "plan7",
+    "plan8",
+    "plan9"
+  ],
+  "card_id": "CARD-WORLD-CONDITIONAL-VALUE-REGRESSION-20260920",
+  "feature_keys": [
+    "inv_CARROT",
+    "inv_EGG",
+    "inv_FERTILIZER",
+    "inv_MELON",
+    "inv_MILK",
+    "inv_STRAWBERRY",
+    "inv_TOMATO",
+    "inv_WHEAT",
+    "inv_WOOL",
+    "opp_animal_COW",
+    "opp_animal_GOOSE",
+    "opp_animal_SHEEP",
+    "opp_crop_CARROT",
+    "opp_crop_MELON",
+    "opp_crop_STRAWBERRY",
+    "opp_crop_TOMATO",
+    "opp_crop_WHEAT",
+    "opp_empty",
+    "opp_hands",
+    "opp_money",
+    "opp_quadrants",
+    "opp_structures",
+    "opp_weeds",
+    "opp_yield_units",
+    "own_animal_COW",
+    "own_animal_GOOSE",
+    "own_animal_SHEEP",
+    "own_crop_CARROT",
+    "own_crop_MELON",
+    "own_crop_STRAWBERRY",
+    "own_crop_TOMATO",
+    "own_crop_WHEAT",
+    "own_empty",
+    "own_hands",
+    "own_money",
+    "own_quadrants",
+    "own_structures",
+    "own_weeds",
+    "own_yield_units",
+    "price_CARROT",
+    "price_EGG",
+    "price_FERTILIZER",
+    "price_MELON",
+    "price_MILK",
+    "price_STRAWBERRY",
+    "price_TOMATO",
+    "price_WHEAT",
+    "price_WOOL",
+    "shop_BAKERY",
+    "shop_BRUNCH_SPOT",
+    "shop_FARMERS_MARKET",
+    "shop_ICE_CREAM_SHOP",
+    "shop_PET_CAFE",
+    "shop_PIZZA_SHOP",
+    "shop_SMOOTHIE_SHOP",
+    "shop_YARN_STORE",
+    "shop_total"
+  ],
+  "feature_step": 143,
+  "funding_line": {
+    "mean_gain_required": 1000.0,
+    "positive_share_required": 0.25
+  },
+  "gate": "FAIL",
+  "identity": {
+    "checked": 96,
+    "gate": "PASS",
+    "matched": 96,
+    "mismatches": []
+  },
+  "in_band_fit_quality_reported_not_evidence": {
+    "plan0": {
+      "alpha": 0.01,
+      "n": 32,
+      "pearson_in_band": 0.9624676461579447
+    },
+    "plan1": {
+      "alpha": 100.0,
+      "n": 32,
+      "pearson_in_band": 0.3865996618951255
+    },
+    "plan10": {
+      "alpha": 10.0,
+      "n": 32,
+      "pearson_in_band": 0.6234536419207584
+    },
+    "plan11": {
+      "alpha": 10.0,
+      "n": 32,
+      "pearson_in_band": 0.4608545628295131
+    },
+    "plan12": {
+      "alpha": 0.1,
+      "n": 32,
+      "pearson_in_band": 0.7535581037216439
+    },
+    "plan2": {
+      "alpha": 0.01,
+      "n": 32,
+      "pearson_in_band": 0.9645840060585201
+    },
+    "plan3": {
+      "alpha": 10.0,
+      "n": 32,
+      "pearson_in_band": 0.4661134142735717
+    },
+    "plan4": {
+      "alpha": 100.0,
+      "n": 32,
+      "pearson_in_band": 0.3891253444086532
+    },
+    "plan5": {
+      "alpha": 100.0,
+      "n": 32,
+      "pearson_in_band": 0.39096542187563466
+    },
+    "plan6": {
+      "alpha": 10.0,
+      "n": 32,
+      "pearson_in_band": 0.4615453284168028
+    },
+    "plan7": {
+      "alpha": 10.0,
+      "n": 32,
+      "pearson_in_band": 0.4612209164303907
+    },
+    "plan8": {
+      "alpha": 10.0,
+      "n": 32,
+      "pearson_in_band": 0.46120931445032265
+    },
+    "plan9": {
+      "alpha": 10.0,
+      "n": 32,
+      "pearson_in_band": 0.5017644037322
+    }
+  },
+  "margin": 0.0,
+  "n_features": 57,
+  "reference_statistics": {
+    "note": "oracle_confirm should reproduce the ceiling card's about +5.7k and pair_selector_confirm its -963; agreement validates the join",
+    "oracle_confirm": {
+      "cluster_sd": 9806.433099814072,
+      "clusters": 32,
+      "mean": 6047.9375,
+      "one_sided_95_lower": 3196.2496647262305,
+      "positive_cluster_share": 0.75,
+      "standard_error": 1733.5488360326865
+    },
+    "oracle_train": {
+      "cluster_sd": 13815.132816197123,
+      "clusters": 16,
+      "mean": 6392.9375,
+      "one_sided_95_lower": 711.4641293389332,
+      "positive_cluster_share": 0.875,
+      "standard_error": 3453.783204049281
+    },
+    "pair_selector_confirm": {
+      "cluster_sd": 11993.983604290945,
+      "clusters": 5,
+      "mean": -6165.8,
+      "one_sided_95_lower": -14989.370315209911,
+      "positive_cluster_share": 0.2,
+      "standard_error": 5363.872532042498
+    }
+  },
+  "selector_out_of_band_confirm": {
+    "cluster_sd": 11204.13966059073,
+    "clusters": 32,
+    "mean": -5666.078125,
+    "one_sided_95_lower": -8924.215762773794,
+    "positive_cluster_share": 0.21875,
+    "standard_error": 1980.630782841212
+  },
+  "stage": "stage1_signal_gate",
+  "trigger_rate": 0.71875
+}
