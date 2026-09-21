@@ -1,0 +1,25 @@
+{
+  "kind": "terminal_exit_request_census",
+  "captured_at": "2026-09-21T07:40:02.676462+00:00",
+  "source": "python tools/terminal_exit_request_census.py --replay-dir replay\\submissions\\56401279\\episodes",
+  "episodes": 125,
+  "seat_audits": 250,
+  "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+  "short_units_per_seat_audit": {
+    "mean": 4467.11,
+    "median": 149.5,
+    "max": 30992,
+    "audits_with_at_least_one": 247
+  },
+  "follow_on_orders_dropped_per_audit": {
+    "mean": 49.23,
+    "max": 217,
+    "audits_affected": 247
+  },
+  "dropped_sellable_value_last_day_per_audit": {
+    "mean": 443.74,
+    "max": 5740,
+    "audits_affected": 218
+  },
+  "note": "short units are requested minus held, so they are a request-side measure, not a cash loss; the cash measure is the dropped value of orders that a failing request took down with it on the final day"
+}

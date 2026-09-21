@@ -7,8 +7,16 @@
   "status": "PLAN_READY",
   "registered_at_utc": "2026-09-21T06:41:41Z",
   "method_family": "operations research: exact finite-horizon dynamic program over the pinned per-unit market price path, exported as a lookup table. No reinforcement learning, no behavioural cloning, no online search.",
-  "problem_contracts": ["MARKET-01", "LEDGER-FEAS", "OPP-01", "POLICY-01", "EVAL-01"],
-  "depends_on_contracts": ["MECH-01"],
+  "problem_contracts": [
+    "MARKET-01",
+    "LEDGER-FEAS",
+    "OPP-01",
+    "POLICY-01",
+    "EVAL-01"
+  ],
+  "depends_on_contracts": [
+    "MECH-01"
+  ],
   "submission_capable": true,
   "distance_to_upload": "S1 build safety plus S2 screen plus S3 confirm against heterogeneous examiners, then package audit and submission guard. None of those are authorized by this registration alone.",
   "question": "Inside the terminal window (day 27 to 29, step 624 to 718), does solving the exit jointly over own shed capacity, cash prefix, order-slot ceiling, both sides' current inventory and orders, and remaining town appetite produce more final cash than the shipped greedy liquidate plus the tape's tail sell orders?",
@@ -67,7 +75,11 @@
   "gates_frozen_before_measurement": {
     "S0_channel_price_no_engine": {
       "data": "at least 120 terminal states from a fresh episode capture window that excludes every episode used by card 17",
-      "measures": ["own-side optimistic bound with opponent orders fixed at recorded values", "bound recomputed with opponent supply co-simulated at recorded rate", "decomposition of the bound into price realization versus inventory conversion, which is the attribution card 17 could not resolve"],
+      "measures": [
+        "own-side optimistic bound with opponent orders fixed at recorded values",
+        "bound recomputed with opponent supply co-simulated at recorded rate",
+        "decomposition of the bound into price realization versus inventory conversion, which is the attribution card 17 could not resolve"
+      ],
       "fund_construction_if": "mean own-side optimistic bound at least +300 coins per state AND at least 25 percent of states showing +150 or more",
       "stop_if": "mean bound below +100 coins per state gives DECIDED_TERMINAL_EXIT_BOUND_BELOW_FLOOR with no candidate and no engine band consumed",
       "power_output": "report the measured standard deviation of per-state bound and the cluster count needed to resolve +1,000 paired at one-sided 95 percent; thresholds are not raised or lowered afterwards"
@@ -126,5 +138,19 @@
     "opponent order timing cannot be aligned step-exactly from replays, so scenarios are built from per-day totals and the two robust variants rather than from a claimed exact order stream",
     "an identity-to-zero instrument is not a gate: S0's own-side bound must be reported with the fixed-opponent variant and the co-simulated variant side by side",
     "the raw replay source for own episodes is an observer cache that is not an independent permanent archive, so the S0 state set is written into the tracked results directory with its episode ids and hashes"
+  ],
+  "amendments": [
+    {
+      "amended_at_utc": "2026-09-21T07:40:24.831179+00:00",
+      "original_text_kept": true,
+      "what_changed": "S0 measures the channel two ways now. The original single measure was ceiling minus recorded revenue computed per item on the recorded path.",
+      "why": "that pairing was an instrument defect: recorded revenue counted goods harvested inside the window while the ceiling was allowed only the shed held at the window start, so the two sides were never the same units and the difference read as minus one hundred fifty-nine thousand coins per state, which is not a possible ceiling. The instrument was broken before the channel was judged.",
+      "replacement_measures": [
+        "S0a ceiling versus realised revenue over one physical pool, with arrivals during the window taken from the recorded shed series and generous by construction",
+        "S0b census of terminal sell requests the shed could not fill, and the value of the orders each failing request dropped behind it on the final day"
+      ],
+      "funding_lines_unchanged": "+300 mean and +150 in at least 30 states; the kill line below +100 mean also unchanged",
+      "first_reading": "S0b on 250 seat audits of the in-slot V53 package: median 149 short units, mean 4,467 with a long tail from thousand-unit fertilizer requests, mean dropped sellable value on the final day 444, max 5,740, affected in 218 of 250 audits. Descriptive of that package, not a paired causal effect."
+    }
   ]
 }

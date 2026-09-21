@@ -18,15 +18,35 @@ import subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def repository_roots():
+    """Yield this checkout's root, then the main checkout when this is a linked worktree.
+
+    Every ``.venv`` lives in the main checkout, so a worktree created by
+    ``git worktree add`` has no interpreter of its own to find the CLI in.
+    """
+    yield ROOT
+    try:
+        common = subprocess.run(
+            ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return
+    if common:
+        main_root = os.path.dirname(os.path.normpath(common))
+        if os.path.abspath(main_root) != os.path.abspath(ROOT):
+            yield main_root
+
+
 def kaggle_executable():
-    candidates = (
-        os.path.join(ROOT, ".venv", "Scripts", "kaggle.exe"),
-        os.path.join(ROOT, ".venv", "bin", "kaggle"),
-        os.path.join(os.path.dirname(ROOT), ".venv", "Scripts", "kaggle.exe"),
-    )
-    for path in candidates:
-        if os.path.isfile(path):
-            return path
+    for root in repository_roots():
+        for relative in (
+            os.path.join(".venv", "Scripts", "kaggle.exe"),
+            os.path.join(".venv", "bin", "kaggle"),
+        ):
+            path = os.path.join(root, relative)
+            if os.path.isfile(path):
+                return path
     found = shutil.which("kaggle")
     if not found:
         raise FileNotFoundError("kaggle CLI not found; install it in .venv or PATH")
