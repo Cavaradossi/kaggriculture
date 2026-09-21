@@ -1,0 +1,31 @@
+{
+ "stage": "g0_parity",
+ "card": "CARD-MARKET-ORDER-POLICY-LAYER-20260921",
+ "prereg": "src/agent/experiments/prereg/market_order_policy_layer_20260921.json",
+ "run_at_utc": "2026-09-20T17:07:21+00:00",
+ "examiner_sha256": "708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48",
+ "clusters": [
+  1050000,
+  1050001
+ ],
+ "seats": [
+  0,
+  1
+ ],
+ "identity_mismatches": [],
+ "crash_rows": [],
+ "act_p99_ms_control": {
+  "1050000|0": 0.095,
+  "1050000|1": 0.105,
+  "1050001|0": 0.055,
+  "1050001|1": 0.088
+ },
+ "act_p99_ms_overlay_empty": {
+  "1050000|0": 0.112,
+  "1050000|1": 0.134,
+  "1050001|0": 0.074,
+  "1050001|1": 0.124
+ },
+ "episodes_run": 8,
+ "verdict": "IDENTITY_PARITY"
+}

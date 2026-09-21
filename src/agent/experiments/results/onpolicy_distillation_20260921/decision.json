@@ -1,0 +1,26 @@
+{
+ "card": "CARD-ONPOLICY-DISTILLATION-20260921",
+ "prereg": "src/agent/experiments/prereg/onpolicy_distillation_20260921.json",
+ "decided_at_utc": "2026-09-21T00:09:00Z",
+ "verdict": "DECIDED_TEACHER_PLAN_NOT_IMITABLE_ON_STUDENT_STATES",
+ "fired_stop_condition": "1. A below 0.75 on both distributions: priority route 4 closes with its census number; no aggregation round, no closed-loop floor, no paired band was ever spent.",
+ "census": {
+  "funding_line": 0.75,
+  "bc_warm_start_mean_labelable_frac": 0.5268,
+  "bc_mean_cash": 1428.7,
+  "ppo_checkpoint_150_mean_labelable_frac": 0.5969,
+  "ppo_checkpoint_150_mean_cash": 799.8,
+  "crashes": 0,
+  "episodes": 32
+ },
+ "mechanism_reading": "the starvation histograms localize the failure exactly where route 4 needed it alive: on student-visited states the CARE/FEED/COLLECT/PLACE/FERTILIZE/DROP teacher verbs are 97-100 percent unlabelable (ppo checkpoint student: WATER too at 97 percent) because the student never arrives at the tiles and structures that make those verbs legal. The states where the tape plan still transfers are the states the student already copies; the plan-bearing tail is label-starved by construction. DAgger cannot teach what the teacher cannot say at the learner’s states, and any richer label source (the tapes mission queue as intent) is the plan-generation channel already priced closed by cards 13-19 and 9/21.",
+ "instrument_incident": "the first census run recorded labelability 0.0 / steps 0: tools/tape_executor_policy.choose_worker_action referenced WorkerState without importing it - invisible inside compiled packages (the inliner pastes the actions module) and silently swallowed in-process, where it had degraded the card-25/26 bc_mirror OPPONENT path to plain tape behaviour (candidate-side verdicts unaffected: the collector uses its own local import). Fixed in place with the import added, the broken first ledger preserved as census_episodes_invalid_broken_instrument.jsonl, and the same latent defect noted for the card-25/26 branches at merge time.",
+ "budget": {
+  "episodes_spent": 48,
+  "cap": 800,
+  "wall_minutes": 6,
+  "note": "two census runs (one invalid instrument) + probes; zero aggregation episodes spent"
+ },
+ "scope_of_closure": "priority route 4 (teacher rollout to lightweight student distillation), disposition shelved-not-falsified since the ML-line audit: now priced closed with the census its own premise required. The five priority routes of the goal are ALL closed with numbers on the RL lane; research-order steps 6-7 stay conditional on a model that passes gates.",
+ "next_question": "portfolio/operator level unchanged: merge-tag-push queue for five unmerged self-research branches, slot decision before 2026-09-25, V53 observed only."
+}

@@ -1,0 +1,82 @@
+{
+ "schema_version": 1,
+ "kind": "online_engine_semantics_probe",
+ "captured_at": "2026-09-18T17:00:51.241986+00:00",
+ "source": "kaggle competitions episodes 56289850 --csv; kaggle competitions replay 110502024 -p .research/online_check; then parsed episode-110502024-replay.json",
+ "episode_id": 110502024,
+ "submission_id": 56289850,
+ "online_module_version": "1.32.7",
+ "local_pinned_version": "1.32.7",
+ "local_engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+ "question": "does the live engine fill more than one market order per turn, as the pinned source does, or one per turn as an unverified note claims?",
+ "decisive_step": {
+  "step": 650,
+  "agent": 0,
+  "pickup_ops_all_wheat": [
+   [
+    "PICKUP",
+    "WHEAT"
+   ],
+   [
+    "PICKUP",
+    "WHEAT"
+   ],
+   [
+    "PICKUP",
+    "WHEAT"
+   ],
+   [
+    "PICKUP",
+    "WHEAT",
+    2
+   ],
+   [
+    "PICKUP",
+    "WHEAT"
+   ]
+  ],
+  "sell_orders": [
+   [
+    "SELL",
+    "MILK",
+    6
+   ],
+   [
+    "SELL",
+    "WOOL",
+    7
+   ],
+   [
+    "SELL",
+    "WHEAT",
+    6
+   ],
+   [
+    "SELL",
+    "FERTILIZER",
+    18
+   ],
+   [
+    "SELL",
+    "FERTILIZER",
+    1
+   ]
+  ],
+  "our_shed_decreased_for": [
+   "FERTILIZER",
+   "WHEAT",
+   "WOOL"
+  ],
+  "market_inventory_delta": {
+   "FERTILIZER": 2,
+   "WOOL": 3
+  }
+ },
+ "why_decisive": "no PICKUP touched WOOL or FERTILIZER that turn, and only a SELL adds market supply, so two distinct SELL orders must have executed in the same turn. Nine steps in this episode show two or more distinct products leaving one player's shed within a single turn.",
+ "conclusion": "the pinned local engine matches the live engine on market order semantics: several orders per turn execute, capped at maxMarketOrdersPerTurn. The note claiming one order per turn is rejected.",
+ "corollaries_for_our_design": [
+  "local simulation is version-consistent with online, so offline paired results are not invalidated by an engine skew",
+  "the ten-order slot cap and duplicate-SELL merging are genuine design surface; online agents routinely issue five to nine SELL orders in one turn"
+ ],
+ "related_memory_correction": "removed the unresolved-conflict flag from the engine ground truth memory and replaced it with this evidence"
+}

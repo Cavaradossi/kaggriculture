@@ -1,0 +1,40 @@
+{
+ "card_id": "CARD-HARVEST-TIMING-OVERLAY-20260921",
+ "registered_at_utc": "2026-09-21T03:30:00+00:00",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "not travelled: gates G0-P0-G2 below must pass, then full release verification (package audit, submission guard with fingerprint_v1, fail-closed limits) AND the operator's slot decision; the registry current_incumbent_artifact_id is still null, so the upload precondition is currently unmet and this card by itself authorizes no upload.",
+ "question": "Can a deterministic-lookup overlay that DELAYS the tape's own HARVEST verbs by one or two already-idle worker turns raise terminal cash against the production control on fresh seeds? Motivated by the measured pool-gap attribution (03:24Z): pipe16's entire +678..1609 edge over V53 sits in same-verb harvest timing, not workload.",
+ "why_not_already_priced": "Cards 13-19 edited offline tape content wholesale (dead at compile/realisation); card 23 priced the market-order EMISSION layer (trade timing, three times tens-of-cash); the 13-card single-factor grid covered purchase/hire/land/animal/fertiliser and NEVER harvest timing. The harvest slot swap on an in-place idle worker is the one online-emissible timing surface left unmeasured.",
+ "agent": "production entry (Git root main.py, source sha256 prefix 118f1ca60b4d1fdd) wrapped by a pure-function overlay that may replace a tape HARVEST with PASS and schedule the HARVEST re-emit on a later turn of the SAME worker under a position-invariance guard; overlay state is bounded counters only.",
+ "environment": "pinned kaggle_environments 1.32.7, engine kaggriculture, both seats run the control or candidate versus the fixed examiner, PYTHONHASHSEED=0 at launch.",
+ "examiner_and_control": "control = production entry with EMPTY table (must equal base byte-for-byte). Opponent in P0/G1/G2 screens = tests/fixtures/submissions/tschinkel/main.py (source-hash certified); G3 additionally reports an observation-only panel versus pipe16 (sha 827ddf2997fa442e) because the pool leader is the only examiner at the decision-relevant level.",
+ "observation_state_online": "current observation only: own farm tiles (kind, crop, yield_units, planted_day), worker positions from hand actions already visible in the action dict, day/step counters; no opponent private state, no future information, no hidden seed.",
+ "action_arms": "for each eligible harvest event identified by pattern (crop, day_quartile): arm in {harvest_now (tape action passes through), delay_1, delay_2}. Eligibility guard at emission: the SAME worker's next tape turn is PASS or a same-tile repeat (idle locally), the plant tile is unchanged in the fresh observation at re-emit, and at most one pending delayed harvest per worker; if any guard fails the overlay emits the tape action verbatim (fallback by construction).",
+ "reward_return_discount": "gamma = 1, return = terminal-cash difference versus the paired base run of the same seed and examiner; no shaping.",
+ "transition_termination": "engine steps; episode ends at step 718 or crash; a crash or non-DONE status on our seat is a gate failure, not a sample.",
+ "exploration": "none: every arm is a forced, executed counterfactual under engine determinism.",
+ "learning_algorithm": "deterministic coordinate ascent over pattern cells, arms ordered harvest_now < delay_1 < delay_2, two sweeps, start = all-now (identity); labels = paired engine rollouts on the G1 band only. Compiled artifact = literal table + router pass-through, same deployment shape as the market-order overlay.",
+ "hyperparameters": "delay depth cap 2 turns; pending queue 1 per worker; day quartiles 0-7/8-15/16-22/23-29; crops {WHEAT,CARROT,TOMATO,STRAWBERRY,MELON}; no other tunables.",
+ "bands_freshness": "1100000-1100071 verified unregistered by key-scan over prereg JSONs, results ledgers and RESEARCH.md at 03:28Z; P0 = 1100000-7, G1 fit = 1100008-23, G2 screen = 1100024-39, G3 confirm = 1100040-71. These are closed-loop bands; the .research observation panels (1081000-31, 1081100-15, 1081116-31, 1081032-35) are consumed bookkeeping and are NOT reusable as fresh gates.",
+ "gates": {
+  "G0_identity_feasibility": "empty table == base action stream byte-for-byte on 2 seeds; two processes byte-identical; emission p99 < 2 ms; delayed re-emit legality probe: zero uncaught exceptions, engine rejections counted, and the eligible-event census printed (crops x quartiles).",
+  "P0_ceiling": "fixed arm delay_1 for every eligible wheat event, 8 clusters x 2 seats paired vs base: if mean <= 0 OR eligible events < 8 per game, stop - the swap is not emittable without cascade or not positive, decide and archive.",
+  "G2_screen": "fitted table on 16 fresh clusters: mean >= +2000, one-sided 95% lower bound > 0, >= 11/16 positive clusters, zero crashes. This funding line equals the materiality bar used by the market-order card; anything below it cannot outrank the noise of in-slot score drift (~90-140 rating) and will not be uploaded.",
+  "G3_confirm": "32 fresh clusters vs tschinkel: mean > 0 AND LB > 0 required; plus the report-only pipe16-examiner panel; promotion requires a new preregistered release card, not this file."
+ },
+ "stop_conditions": [
+  "1: G0 byte-identity or legality fails: DECIDED_HARVEST_SWAP_NOT_EMITTABLE_ON_OUR_TAPE.",
+  "2: P0 non-positive or census < 8/game: DECIDED_HARVEST_TIMING_CEILING_BELOW_SCREEN - third independent confirmation of the timing-not-totals wall and the surface closes with numbers.",
+  "3: G2 fails: DECIDED_FITTED_HARVEST_TIMING_BELOW_FUNDING_LINE; G3 stays sealed.",
+  "4: budget ceiling 900 engine episodes (each ~6 s paired): hard stop with disclosure."
+ ],
+ "budget": "<= 900 engine episodes total across gates; workers sized to free memory (4-8) per standing operator note.",
+ "deliverables": "tools/harvest_timing_overlay.py (pure function, RERAISE test switch, fallback-by-construction), tools/harvest_timing_learn.py (resumable jsonl ledger at (table,seed,seat) grain), prereg + decision.json + per-gate JSONs under src/agent/experiments/, t0 tests for the eligibility guard, and an operator-menu line regardless of outcome.",
+ "portfolio_note": "After any decided card in this lane the next registered action must be a PRODUCTION_CANDIDATE, STOP_AND_REPORT, or operator-synthesized line; this card is the PRODUCTION_CANDIDATE slot for the harvest-timing surface only and does not reopen plan generation, executor policies, or selection among shipped tapes.",
+ "amendments": [
+  "A1 (2026-09-21T03:57Z, before any outcome-bearing P0/G1 run): the pinned engine's tile verbs carry NO coordinates - WATER/HARVEST/PLANT operate on the tile the worker STANDS on (kaggriculture.py: farmer_ops act via unit position; farm.farmer=[x,y], farm.hands=[[x,y],...], tiles[y][x]). The registered eligibility guard 'next tape turn is PASS or a same-tile repeat' is implemented engine-faithfully as: lookahead turns are PASS or a repeat HARVEST for that slot (the only non-moving verb compatible with the delayed action itself), position-invariance is checked on standing coordinates, and market orders are confirmed to live in a separate action['market'] channel and never in worker slots. Hypothesis, arms, gates, bands, and budget unchanged."
+ ],
+ "status": "DECIDED_HARVEST_TIMING_CEILING_BELOW_SCREEN",
+ "decision_ref": "src/agent/experiments/results/harvest_timing_overlay_20260921/decision.json"
+}

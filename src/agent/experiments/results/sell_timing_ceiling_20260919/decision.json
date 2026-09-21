@@ -1,0 +1,233 @@
+{
+ "schema_version": 1,
+ "kind": "oracle_ceiling_probe_decision",
+ "card": "CARD-ORACLE-CEILING-PROBE-20260919",
+ "captured_at": "2026-09-18T16:38:43.458138+00:00",
+ "source": "python tools/sell_timing_ceiling.py --parent .research/frozen_parents/pipe7_repaired_main.py --seeds 6340-6355 (terminal) and --seeds 6340-6345 --window <each> (sweep)",
+ "engine_pin": "kaggle-environments==1.32.7 source sha256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+ "frozen_parent": {
+  "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+  "submission_id": 56280528,
+  "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+ },
+ "examiners": [
+  {
+   "id": "tschinkel-router",
+   "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+  },
+  {
+   "id": "ahmed-v46",
+   "source_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6"
+  },
+  {
+   "id": "q32-buy32-hold5",
+   "source_sha256": "ac48ce97d2661654791710bfc5f2f3373a4e777a14bac365c92e2d5565262264"
+  }
+ ],
+ "seeds_consumed": {
+  "terminal_full_block": "6340-6355",
+  "window_sweep": "6340-6345 (same block, same card)"
+ },
+ "gates": {
+  "G1_validity": "PASS - 96/96 cells reached DONE/DONE with zero run failures",
+  "G3_eligibility": "PASS - 96/96 cells sold a positive volume inside the terminal window",
+  "G2_divergence": "NOT APPLICABLE - the amended instrument re-executes nothing, so the structural-divergence defect that killed the permutation design does not arise"
+ },
+ "terminal_window_measurement": {
+  "cells": 96,
+  "cells_done": 96,
+  "median_window_revenue_pct_of_parent": 14.59,
+  "median_timing_gain_bound_pct": 1.39,
+  "max_timing_gain_bound_pct": 2.92,
+  "share_of_cells_at_or_above_measurable_floor": 0.167
+ },
+ "window_ceiling_map": [
+  {
+   "window_steps": "144-288",
+   "window_days": "day 6-day 12",
+   "cells": 12,
+   "cells_done": 12,
+   "median_window_revenue_pct_of_parent": 8.92,
+   "median_timing_gain_bound_pct": 3.06,
+   "max_timing_gain_bound_pct": 4.31,
+   "cells_at_or_above_measurable_floor": 12,
+   "selling_cells": 12
+  },
+  {
+   "window_steps": "288-432",
+   "window_days": "day 12-day 18",
+   "cells": 12,
+   "cells_done": 12,
+   "median_window_revenue_pct_of_parent": 14.86,
+   "median_timing_gain_bound_pct": 6.02,
+   "max_timing_gain_bound_pct": 8.31,
+   "cells_at_or_above_measurable_floor": 12,
+   "selling_cells": 12
+  },
+  {
+   "window_steps": "432-576",
+   "window_days": "day 18-day 24",
+   "cells": 12,
+   "cells_done": 12,
+   "median_window_revenue_pct_of_parent": 24.68,
+   "median_timing_gain_bound_pct": 5.46,
+   "max_timing_gain_bound_pct": 15.59,
+   "cells_at_or_above_measurable_floor": 12,
+   "selling_cells": 12
+  },
+  {
+   "window_steps": "576-648",
+   "window_days": "day 24-day 27",
+   "cells": 12,
+   "cells_done": 12,
+   "median_window_revenue_pct_of_parent": 12.12,
+   "median_timing_gain_bound_pct": 3.13,
+   "max_timing_gain_bound_pct": 3.5,
+   "cells_at_or_above_measurable_floor": 8,
+   "selling_cells": 12
+  },
+  {
+   "window_steps": "648-718",
+   "window_days": "day 27-day 29",
+   "cells": 12,
+   "cells_done": 12,
+   "median_window_revenue_pct_of_parent": 15.09,
+   "median_timing_gain_bound_pct": 1.71,
+   "max_timing_gain_bound_pct": 2.2,
+   "cells_at_or_above_measurable_floor": 4,
+   "selling_cells": 12
+  }
+ ],
+ "why_the_bound_is_generous": [
+  "every unit in the window is priced at the window maximum, ignoring the price walk our own selling causes",
+  "order slots are unlimited, although the engine caps market orders per turn",
+  "the opponent is treated as unable to react, although it is live in the recorded episode that produced these volumes",
+  "volumes are held at the parent's realised values, so no extra production is credited"
+ ],
+ "decision": "DECIDED_CEILING_LIMITED_NOT_FUNDABLE",
+ "decision_rule_applied": "preregistration amendment 1: a class is not fundable when the timing bound sits below the 2 percent measurable floor on the large majority of cells. Terminal window: 16/96 cells (16.7 percent) reach the floor, below the 25 percent threshold, and the median generous bound is 1.39 percent.",
+ "consequence_for_the_terminal_card": "CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918 is recommended for withdrawal from PLAN_READY. Its own gain channel is sell timing inside day27+, its measured ceiling there is the lowest of any window studied, and a realistic single-worker single-swap capture is a sub-fraction of a 1.39 percent generous bound. Resolving such an effect needs roughly 296 or more seed clusters; the card preregisters 8, 8, 8 and 16.",
+ "what_this_does_not_close": [
+  "it does not show terminal behaviour is unimportant; it shows this class cannot be adjudicated with the available instrument",
+  "the shed-capacity axis stays open: shed totals do reach the cap of 100, and this instrument prices only sales, so a reorder that avoids capacity truncation is not covered",
+  "no claim about any other intervention class"
+ ],
+ "next_portfolia_action": "mid-season windows day12-24 carry median generous ceilings of 5.5-6.0 percent with 12/12 cells above the floor, versus 1.71 percent and 4/12 at the terminal end. Any funded production candidate should target that band, not day27+.",
+ "artifacts": {
+  "terminal": "src/agent/experiments/results/sell_timing_ceiling_20260919/timing_ceiling.json",
+  "sweep": "src/agent/experiments/results/sell_timing_ceiling_20260919/window_ceiling_map.json"
+ },
+ "followup_realisable_reschedule": {
+  "captured_at": "2026-09-18T16:52:00.002719+00:00",
+  "instrument": "tools/sell_reschedule_ceiling.py",
+  "question": "the generous bound priced every unit at the window maximum. What is a concrete, engine-executed reschedule actually worth?",
+  "families_tested": [
+   "collapse all window SELL volume onto one of 6 target steps",
+   "shift the whole window pattern by +/-6,12,24,48 steps"
+  ],
+  "validity_gate": "both-frozen replay reproduced the live episode cash exactly on 8/8 cells",
+  "cells": {
+   "288-432": {
+    "cells": 4,
+    "cells_done": 4,
+    "failed": 0,
+    "frozen_replay_exact": 4,
+    "median_best_gain_pct": 0.0,
+    "max_best_gain_pct": 0.0,
+    "median_worst_gain_pct": -33.89756295521049,
+    "cells_best_gain_at_or_above_measurable_floor": 0,
+    "share_at_or_above_measurable_floor": 0.0,
+    "median_schedules_tested": 14
+   },
+   "648-718": {
+    "cells": 4,
+    "cells_done": 4,
+    "failed": 0,
+    "frozen_replay_exact": 4,
+    "median_best_gain_pct": 0.0,
+    "max_best_gain_pct": 0.0,
+    "median_worst_gain_pct": -15.911850470863808,
+    "cells_best_gain_at_or_above_measurable_floor": 0,
+    "share_at_or_above_measurable_floor": 0.0,
+    "median_schedules_tested": 14
+   }
+  },
+  "result_by_window": {
+   "288-432": {
+    "cells": 4,
+    "cells_done": 4,
+    "failed": 0,
+    "frozen_replay_exact": 4,
+    "median_best_gain_pct": 0.0,
+    "max_best_gain_pct": 0.0,
+    "median_worst_gain_pct": -33.89756295521049,
+    "cells_best_gain_at_or_above_measurable_floor": 0,
+    "share_at_or_above_measurable_floor": 0.0,
+    "median_schedules_tested": 14
+   },
+   "648-718": {
+    "cells": 4,
+    "cells_done": 4,
+    "failed": 0,
+    "frozen_replay_exact": 4,
+    "median_best_gain_pct": 0.0,
+    "max_best_gain_pct": 0.0,
+    "median_worst_gain_pct": -15.911850470863808,
+    "cells_best_gain_at_or_above_measurable_floor": 0,
+    "share_at_or_above_measurable_floor": 0.0,
+    "median_schedules_tested": 14
+   }
+  },
+  "episodes_replayed": 120,
+  "finding": "not one of the 112 realisable schedules improved on the parent in any of the 8 cells; the coarse collapses cost up to -34 percent of cash. The parent's distributed drip pattern is therefore already a local optimum against monotone whole-window reschedules, and most of the generous 5.5-6.0 percent mid-window bound is our own price impact rather than available headroom.",
+  "consequence": "do not fund a sell-timing production candidate either. Both cheap axes probed here (terminal reorder, sell timing) are now closed by measurement, not by argument.",
+  "stated_generosity": "the opponent's recorded actions are frozen, so it cannot react; every other mechanic is enforced by the engine",
+  "what_remains_open": "the volume and mix axis, which this instrument holds fixed by construction. Reaching it needs generated alternatives to the parent schedule, i.e. the plan-generation capability that tape_factory Stage 0 does not provide."
+ },
+ "correction_1_attribution_defect": {
+  "recorded_at": "2026-09-18T17:11:39.127065+00:00",
+  "what_was_wrong": "the generous bound instruments attributed sales by differencing the shed between steps. The end-of-day inventory drop refills the shed in the same transition as a sale empties it, so most volume was invisible. The parent's realised revenue attributed this way totalled 5,224 against final cash 116,944, which is arithmetically impossible and is the check that caught it.",
+  "what_was_affected": "the window-by-window generous bound table and the terminal-window share of cells above the measurable floor. Both are superseded.",
+  "what_was_not_affected": "the executable reschedule result. It replays action streams through the engine and compares final cash, so it never depended on attribution: 112 schedules, zero improvements, collapses down to -34%.",
+  "replacement_instrument": "tools/realised_market_fills.py wraps the installed engine's own commit function and records every unit actually accepted, with its product and price. Product shares now sum to realised revenue, and the residual of about -10,000 is the money spent on land and hires, which the commit hook does not cover.",
+  "corrected_timing_headroom_pct_of_cash": {
+   "144-288": {
+    "mean_units": 204.0,
+    "mean_headroom": 7467.0,
+    "median_headroom_pct_of_cash": 6.834053874293316,
+    "max_headroom_pct_of_cash": 11.918986091171522
+   },
+   "288-432": {
+    "mean_units": 295.2,
+    "mean_headroom": 6164.5,
+    "median_headroom_pct_of_cash": 5.593845449664193,
+    "max_headroom_pct_of_cash": 13.536794331496319
+   },
+   "432-576": {
+    "mean_units": 382.8,
+    "mean_headroom": 9450.0,
+    "median_headroom_pct_of_cash": 12.12893067197703,
+    "max_headroom_pct_of_cash": 16.26396260793789
+   },
+   "576-648": {
+    "mean_units": 245.0,
+    "mean_headroom": 3579.2,
+    "median_headroom_pct_of_cash": 4.243659210546628,
+    "max_headroom_pct_of_cash": 6.346857332889924
+   },
+   "648-718": {
+    "mean_units": 397.8,
+    "mean_headroom": 2910.5,
+    "median_headroom_pct_of_cash": 3.3774327286170744,
+    "max_headroom_pct_of_cash": 3.7126229179209314
+   }
+  },
+  "revised_reading": {
+   "terminal_window": "generous headroom 3.38% median, above the 2% measurable floor. The earlier 1.39% figure was an artefact of the attribution defect, so the ceiling argument alone no longer closes the terminal reorder class.",
+   "mid_season_window_432_576": "12.13% median, 16.26% max. Largest pool found anywhere in the season.",
+   "combined_with_the_executable_result": "headroom exists but coarse whole-window reschedules capture none of it. That is a statement about the rule, not the opportunity: a schedule has to condition on price relative to current market inventory, which is a selector, not a knob."
+  },
+  "consequence_for_the_terminal_card": "the ceiling verdict is withdrawn as an artefact. What still stands against it is independent: its own certificate covers only quantities that measurement shows are already saturated, and its preregistered gates of 8, 8, 8 and 16 seed clusters cannot resolve anything below roughly 2%. It is not closed by this correction and must not be run on the strength of the old bound either.",
+  "next": "fund one production candidate aimed at the largest measured pool, day18-24 sell timing, and make its first gate an executable schedule that must clear the measurable floor before any promotion seed is read."
+ }
+}

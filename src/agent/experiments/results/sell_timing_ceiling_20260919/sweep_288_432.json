@@ -1,0 +1,910 @@
+{
+ "schema_version": 1,
+ "kind": "sell_timing_ceiling_bound",
+ "card": "CARD-ORACLE-CEILING-PROBE-20260919",
+ "captured_at": "2026-09-18T16:35:26.634454+00:00",
+ "source": "tools/sell_timing_ceiling.py --parent .research/frozen_parents/pipe7_repaired_main.py --parent-sha 5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0 --examiner tschinkel-router=tests/fixtures/submissions/tschinkel/main.py=e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e --seeds 6340-6345 --window 288-432 --workers 4 --out .research/window_sweep/288-432",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "parent": {
+  "path": "D:\\project\\Kaggriculture.oracle-ceiling-probe\\.research\\frozen_parents\\pipe7_repaired_main.py",
+  "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+ },
+ "examiners": [
+  {
+   "id": "tschinkel-router",
+   "path": "D:\\project\\Kaggriculture.oracle-ceiling-probe\\tests\\fixtures\\submissions\\tschinkel\\main.py",
+   "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+  }
+ ],
+ "window": {
+  "start_step": 288,
+  "end_step": 432
+ },
+ "measurable_gain_percent": 2.0,
+ "bound_is_generous_because": [
+  "every unit in the window is priced at the window maximum, ignoring the price walk our own selling causes",
+  "order slots are unlimited, although the engine caps market orders per turn",
+  "the opponent is treated as unable to react, although it is live in the recorded episode that produced these volumes",
+  "volumes are held at the parent's realised values, so no extra production is credited"
+ ],
+ "summary": {
+  "cells": 12,
+  "cells_done": 12,
+  "failed": 0,
+  "cells_selling_in_window": 12,
+  "median_window_revenue_pct_of_parent": 14.862087097853626,
+  "median_timing_gain_bound_pct": 6.021059826138961,
+  "max_timing_gain_bound_pct": 8.310140959487311,
+  "cells_with_bound_at_or_above_measurable_floor": 12,
+  "share_of_cells_at_or_above_measurable_floor": 1.0,
+  "median_gain_bound_cash": 5034.0,
+  "wall_seconds": 30.55303779998212,
+  "episodes": 12
+ },
+ "records": [
+  {
+   "seed": 6340,
+   "seat": 0,
+   "examiner": "main.py",
+   "status": "done",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "parent_cash": 93638.0,
+   "opponent_cash": 77777.0,
+   "realised_shops": [
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP"
+   ],
+   "window_units": 265,
+   "window_actual_revenue": 12417.0,
+   "window_oracle_revenue": 18055.0,
+   "timing_gain_bound": 5638.0,
+   "per_product": {
+    "FERTILIZER": {
+     "units": 77,
+     "actual": 4460.0,
+     "oracle": 5467.0,
+     "lowest_obtained": 45,
+     "best_in_window": 71
+    },
+    "WHEAT": {
+     "units": 122,
+     "actual": 5152.0,
+     "oracle": 5246.0,
+     "lowest_obtained": 42,
+     "best_in_window": 43
+    },
+    "MILK": {
+     "units": 33,
+     "actual": 1731.0,
+     "oracle": 3696.0,
+     "lowest_obtained": 19,
+     "best_in_window": 112
+    },
+    "WOOL": {
+     "units": 17,
+     "actual": 124.0,
+     "oracle": 2686.0,
+     "lowest_obtained": 5,
+     "best_in_window": 158
+    },
+    "EGG": {
+     "units": 16,
+     "actual": 950.0,
+     "oracle": 960.0,
+     "lowest_obtained": 58,
+     "best_in_window": 60
+    }
+   },
+   "timing_gain_bound_pct_of_parent": 6.021059826138961,
+   "window_revenue_pct_of_parent": 13.260642047032189,
+   "window_price_ratios": {
+    "FERTILIZER": 1.5777777777777777,
+    "WHEAT": 1.0238095238095237,
+    "MILK": 5.894736842105263,
+    "WOOL": 31.6,
+    "EGG": 1.0344827586206897
+   }
+  },
+  {
+   "seed": 6340,
+   "seat": 1,
+   "examiner": "main.py",
+   "status": "done",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "parent_cash": 93638.0,
+   "opponent_cash": 77777.0,
+   "realised_shops": [
+    "BRUNCH_SPOT",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "PIZZA_SHOP",
+    "ICE_CREAM_SHOP",
+    "SMOOTHIE_SHOP"
+   ],
+   "window_units": 265,
+   "window_actual_revenue": 12417.0,
+   "window_oracle_revenue": 18055.0,
+   "timing_gain_bound": 5638.0,
+   "per_product": {
+    "FERTILIZER": {
+     "units": 77,
+     "actual": 4460.0,
+     "oracle": 5467.0,
+     "lowest_obtained": 45,
+     "best_in_window": 71
+    },
+    "WHEAT": {
+     "units": 122,
+     "actual": 5152.0,
+     "oracle": 5246.0,
+     "lowest_obtained": 42,
+     "best_in_window": 43
+    },
+    "MILK": {
+     "units": 33,
+     "actual": 1731.0,
+     "oracle": 3696.0,
+     "lowest_obtained": 19,
+     "best_in_window": 112
+    },
+    "WOOL": {
+     "units": 17,
+     "actual": 124.0,
+     "oracle": 2686.0,
+     "lowest_obtained": 5,
+     "best_in_window": 158
+    },
+    "EGG": {
+     "units": 16,
+     "actual": 950.0,
+     "oracle": 960.0,
+     "lowest_obtained": 58,
+     "best_in_window": 60
+    }
+   },
+   "timing_gain_bound_pct_of_parent": 6.021059826138961,
+   "window_revenue_pct_of_parent": 13.260642047032189,
+   "window_price_ratios": {
+    "FERTILIZER": 1.5777777777777777,
+    "WHEAT": 1.0238095238095237,
+    "MILK": 5.894736842105263,
+    "WOOL": 31.6,
+    "EGG": 1.0344827586206897
+   }
+  },
+  {
+   "seed": 6341,
+   "seat": 0,
+   "examiner": "main.py",
+   "status": "done",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "parent_cash": 104595.0,
+   "opponent_cash": 97559.0,
+   "realised_shops": [
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "window_units": 257,
+   "window_actual_revenue": 15545.0,
+   "window_oracle_revenue": 18955.0,
+   "timing_gain_bound": 3410.0,
+   "per_product": {
+    "FERTILIZER": {
+     "units": 77,
+     "actual": 4460.0,
+     "oracle": 5467.0,
+     "lowest_obtained": 45,
+     "best_in_window": 71
+    },
+    "WHEAT": {
+     "units": 120,
+     "actual": 4848.0,
+     "oracle": 4920.0,
+     "lowest_obtained": 40,
+     "best_in_window": 41
+    },
+    "MILK": {
+     "units": 27,
+     "actual": 1590.0,
+     "oracle": 3861.0,
+     "lowest_obtained": 5,
+     "best_in_window": 143
+    },
+    "WOOL": {
+     "units": 17,
+     "actual": 3805.0,
+     "oracle": 3859.0,
+     "lowest_obtained": 223,
+     "best_in_window": 227
+    },
+    "EGG": {
+     "units": 16,
+     "actual": 842.0,
+     "oracle": 848.0,
+     "lowest_obtained": 52,
+     "best_in_window": 53
+    }
+   },
+   "timing_gain_bound_pct_of_parent": 3.260194081935083,
+   "window_revenue_pct_of_parent": 14.862087097853626,
+   "window_price_ratios": {
+    "FERTILIZER": 1.5777777777777777,
+    "WHEAT": 1.025,
+    "MILK": 28.6,
+    "WOOL": 1.0179372197309418,
+    "EGG": 1.0192307692307692
+   }
+  },
+  {
+   "seed": 6341,
+   "seat": 1,
+   "examiner": "main.py",
+   "status": "done",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "parent_cash": 104595.0,
+   "opponent_cash": 97559.0,
+   "realised_shops": [
+    "FARMERS_MARKET",
+    "SMOOTHIE_SHOP",
+    "YARN_STORE",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "BRUNCH_SPOT"
+   ],
+   "window_units": 257,
+   "window_actual_revenue": 15545.0,
+   "window_oracle_revenue": 18955.0,
+   "timing_gain_bound": 3410.0,
+   "per_product": {
+    "FERTILIZER": {
+     "units": 77,
+     "actual": 4460.0,
+     "oracle": 5467.0,
+     "lowest_obtained": 45,
+     "best_in_window": 71
+    },
+    "WHEAT": {
+     "units": 120,
+     "actual": 4848.0,
+     "oracle": 4920.0,
+     "lowest_obtained": 40,
+     "best_in_window": 41
+    },
+    "MILK": {
+     "units": 27,
+     "actual": 1590.0,
+     "oracle": 3861.0,
+     "lowest_obtained": 5,
+     "best_in_window": 143
+    },
+    "WOOL": {
+     "units": 17,
+     "actual": 3805.0,
+     "oracle": 3859.0,
+     "lowest_obtained": 223,
+     "best_in_window": 227
+    },
+    "EGG": {
+     "units": 16,
+     "actual": 842.0,
+     "oracle": 848.0,
+     "lowest_obtained": 52,
+     "best_in_window": 53
+    }
+   },
+   "timing_gain_bound_pct_of_parent": 3.260194081935083,
+   "window_revenue_pct_of_parent": 14.862087097853626,
+   "window_price_ratios": {
+    "FERTILIZER": 1.5777777777777777,
+    "WHEAT": 1.025,
+    "MILK": 28.6,
+    "WOOL": 1.0179372197309418,
+    "EGG": 1.0192307692307692
+   }
+  },
+  {
+   "seed": 6342,
+   "seat": 0,
+   "examiner": "main.py",
+   "status": "done",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "parent_cash": 132747.0,
+   "opponent_cash": 119949.0,
+   "realised_shops": [
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET"
+   ],
+   "window_units": 259,
+   "window_actual_revenue": 17842.0,
+   "window_oracle_revenue": 20844.0,
+   "timing_gain_bound": 3002.0,
+   "per_product": {
+    "FERTILIZER": {
+     "units": 77,
+     "actual": 4460.0,
+     "oracle": 5467.0,
+     "lowest_obtained": 45,
+     "best_in_window": 71
+    },
+    "WHEAT": {
+     "units": 122,
+     "actual": 4952.0,
+     "oracle": 5002.0,
+     "lowest_obtained": 40,
+     "best_in_window": 41
+    },
+    "MILK": {
+     "units": 33,
+     "actual": 7524.0,
+     "oracle": 7821.0,
+     "lowest_obtained": 223,
+     "best_in_window": 237
+    },
+    "WOOL": {
+     "units": 11,
+     "actual": 94.0,
+     "oracle": 1738.0,
+     "lowest_obtained": 5,
+     "best_in_window": 158
+    },
+    "EGG": {
+     "units": 16,
+     "actual": 812.0,
+     "oracle": 816.0,
+     "lowest_obtained": 50,
+     "best_in_window": 51
+    }
+   },
+   "timing_gain_bound_pct_of_parent": 2.261444703081802,
+   "window_revenue_pct_of_parent": 13.440605060754669,
+   "window_price_ratios": {
+    "FERTILIZER": 1.5777777777777777,
+    "WHEAT": 1.025,
+    "MILK": 1.062780269058296,
+    "WOOL": 31.6,
+    "EGG": 1.02
+   }
+  },
+  {
+   "seed": 6342,
+   "seat": 1,
+   "examiner": "main.py",
+   "status": "done",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "parent_cash": 132747.0,
+   "opponent_cash": 119949.0,
+   "realised_shops": [
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "BAKERY",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "FARMERS_MARKET"
+   ],
+   "window_units": 259,
+   "window_actual_revenue": 17842.0,
+   "window_oracle_revenue": 20844.0,
+   "timing_gain_bound": 3002.0,
+   "per_product": {
+    "FERTILIZER": {
+     "units": 77,
+     "actual": 4460.0,
+     "oracle": 5467.0,
+     "lowest_obtained": 45,
+     "best_in_window": 71
+    },
+    "WHEAT": {
+     "units": 122,
+     "actual": 4952.0,
+     "oracle": 5002.0,
+     "lowest_obtained": 40,
+     "best_in_window": 41
+    },
+    "MILK": {
+     "units": 33,
+     "actual": 7524.0,
+     "oracle": 7821.0,
+     "lowest_obtained": 223,
+     "best_in_window": 237
+    },
+    "WOOL": {
+     "units": 11,
+     "actual": 94.0,
+     "oracle": 1738.0,
+     "lowest_obtained": 5,
+     "best_in_window": 158
+    },
+    "EGG": {
+     "units": 16,
+     "actual": 812.0,
+     "oracle": 816.0,
+     "lowest_obtained": 50,
+     "best_in_window": 51
+    }
+   },
+   "timing_gain_bound_pct_of_parent": 2.261444703081802,
+   "window_revenue_pct_of_parent": 13.440605060754669,
+   "window_price_ratios": {
+    "FERTILIZER": 1.5777777777777777,
+    "WHEAT": 1.025,
+    "MILK": 1.062780269058296,
+    "WOOL": 31.6,
+    "EGG": 1.02
+   }
+  },
+  {
+   "seed": 6343,
+   "seat": 0,
+   "examiner": "main.py",
+   "status": "done",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "parent_cash": 68787.0,
+   "opponent_cash": 58462.0,
+   "realised_shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP"
+   ],
+   "window_units": 265,
+   "window_actual_revenue": 13919.0,
+   "window_oracle_revenue": 18953.0,
+   "timing_gain_bound": 5034.0,
+   "per_product": {
+    "FERTILIZER": {
+     "units": 77,
+     "actual": 4460.0,
+     "oracle": 5467.0,
+     "lowest_obtained": 45,
+     "best_in_window": 71
+    },
+    "WHEAT": {
+     "units": 122,
+     "actual": 4990.0,
+     "oracle": 5002.0,
+     "lowest_obtained": 40,
+     "best_in_window": 41
+    },
+    "MILK": {
+     "units": 33,
+     "actual": 3501.0,
+     "oracle": 4950.0,
+     "lowest_obtained": 82,
+     "best_in_window": 150
+    },
+    "WOOL": {
+     "units": 17,
+     "actual": 124.0,
+     "oracle": 2686.0,
+     "lowest_obtained": 5,
+     "best_in_window": 158
+    },
+    "EGG": {
+     "units": 16,
+     "actual": 844.0,
+     "oracle": 848.0,
+     "lowest_obtained": 52,
+     "best_in_window": 53
+    }
+   },
+   "timing_gain_bound_pct_of_parent": 7.318243272711413,
+   "window_revenue_pct_of_parent": 20.2349281114164,
+   "window_price_ratios": {
+    "FERTILIZER": 1.5777777777777777,
+    "WHEAT": 1.025,
+    "MILK": 1.829268292682927,
+    "WOOL": 31.6,
+    "EGG": 1.0192307692307692
+   }
+  },
+  {
+   "seed": 6343,
+   "seat": 1,
+   "examiner": "main.py",
+   "status": "done",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "parent_cash": 68787.0,
+   "opponent_cash": 58462.0,
+   "realised_shops": [
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "BRUNCH_SPOT",
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "BAKERY",
+    "BRUNCH_SPOT",
+    "SMOOTHIE_SHOP"
+   ],
+   "window_units": 265,
+   "window_actual_revenue": 13919.0,
+   "window_oracle_revenue": 18953.0,
+   "timing_gain_bound": 5034.0,
+   "per_product": {
+    "FERTILIZER": {
+     "units": 77,
+     "actual": 4460.0,
+     "oracle": 5467.0,
+     "lowest_obtained": 45,
+     "best_in_window": 71
+    },
+    "WHEAT": {
+     "units": 122,
+     "actual": 4990.0,
+     "oracle": 5002.0,
+     "lowest_obtained": 40,
+     "best_in_window": 41
+    },
+    "MILK": {
+     "units": 33,
+     "actual": 3501.0,
+     "oracle": 4950.0,
+     "lowest_obtained": 82,
+     "best_in_window": 150
+    },
+    "WOOL": {
+     "units": 17,
+     "actual": 124.0,
+     "oracle": 2686.0,
+     "lowest_obtained": 5,
+     "best_in_window": 158
+    },
+    "EGG": {
+     "units": 16,
+     "actual": 844.0,
+     "oracle": 848.0,
+     "lowest_obtained": 52,
+     "best_in_window": 53
+    }
+   },
+   "timing_gain_bound_pct_of_parent": 7.318243272711413,
+   "window_revenue_pct_of_parent": 20.2349281114164,
+   "window_price_ratios": {
+    "FERTILIZER": 1.5777777777777777,
+    "WHEAT": 1.025,
+    "MILK": 1.829268292682927,
+    "WOOL": 31.6,
+    "EGG": 1.0192307692307692
+   }
+  },
+  {
+   "seed": 6344,
+   "seat": 0,
+   "examiner": "main.py",
+   "status": "done",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "parent_cash": 66473.0,
+   "opponent_cash": 55108.0,
+   "realised_shops": [
+    "BAKERY",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PET_CAFE",
+    "BAKERY"
+   ],
+   "window_units": 262,
+   "window_actual_revenue": 11969.0,
+   "window_oracle_revenue": 17493.0,
+   "timing_gain_bound": 5524.0,
+   "per_product": {
+    "FERTILIZER": {
+     "units": 77,
+     "actual": 4460.0,
+     "oracle": 5467.0,
+     "lowest_obtained": 45,
+     "best_in_window": 71
+    },
+    "WHEAT": {
+     "units": 122,
+     "actual": 5152.0,
+     "oracle": 5246.0,
+     "lowest_obtained": 42,
+     "best_in_window": 43
+    },
+    "MILK": {
+     "units": 30,
+     "actual": 1293.0,
+     "oracle": 3150.0,
+     "lowest_obtained": 19,
+     "best_in_window": 105
+    },
+    "WOOL": {
+     "units": 17,
+     "actual": 124.0,
+     "oracle": 2686.0,
+     "lowest_obtained": 5,
+     "best_in_window": 158
+    },
+    "EGG": {
+     "units": 16,
+     "actual": 940.0,
+     "oracle": 944.0,
+     "lowest_obtained": 58,
+     "best_in_window": 59
+    }
+   },
+   "timing_gain_bound_pct_of_parent": 8.310140959487311,
+   "window_revenue_pct_of_parent": 18.005806868954313,
+   "window_price_ratios": {
+    "FERTILIZER": 1.5777777777777777,
+    "WHEAT": 1.0238095238095237,
+    "MILK": 5.526315789473684,
+    "WOOL": 31.6,
+    "EGG": 1.0172413793103448
+   }
+  },
+  {
+   "seed": 6344,
+   "seat": 1,
+   "examiner": "main.py",
+   "status": "done",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "parent_cash": 66473.0,
+   "opponent_cash": 55108.0,
+   "realised_shops": [
+    "BAKERY",
+    "BAKERY",
+    "ICE_CREAM_SHOP",
+    "PET_CAFE",
+    "ICE_CREAM_SHOP",
+    "YARN_STORE",
+    "PET_CAFE",
+    "BAKERY"
+   ],
+   "window_units": 262,
+   "window_actual_revenue": 11969.0,
+   "window_oracle_revenue": 17493.0,
+   "timing_gain_bound": 5524.0,
+   "per_product": {
+    "FERTILIZER": {
+     "units": 77,
+     "actual": 4460.0,
+     "oracle": 5467.0,
+     "lowest_obtained": 45,
+     "best_in_window": 71
+    },
+    "WHEAT": {
+     "units": 122,
+     "actual": 5152.0,
+     "oracle": 5246.0,
+     "lowest_obtained": 42,
+     "best_in_window": 43
+    },
+    "MILK": {
+     "units": 30,
+     "actual": 1293.0,
+     "oracle": 3150.0,
+     "lowest_obtained": 19,
+     "best_in_window": 105
+    },
+    "WOOL": {
+     "units": 17,
+     "actual": 124.0,
+     "oracle": 2686.0,
+     "lowest_obtained": 5,
+     "best_in_window": 158
+    },
+    "EGG": {
+     "units": 16,
+     "actual": 940.0,
+     "oracle": 944.0,
+     "lowest_obtained": 58,
+     "best_in_window": 59
+    }
+   },
+   "timing_gain_bound_pct_of_parent": 8.310140959487311,
+   "window_revenue_pct_of_parent": 18.005806868954313,
+   "window_price_ratios": {
+    "FERTILIZER": 1.5777777777777777,
+    "WHEAT": 1.0238095238095237,
+    "MILK": 5.526315789473684,
+    "WOOL": 31.6,
+    "EGG": 1.0172413793103448
+   }
+  },
+  {
+   "seed": 6345,
+   "seat": 0,
+   "examiner": "main.py",
+   "status": "done",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "parent_cash": 131936.0,
+   "opponent_cash": 110656.0,
+   "realised_shops": [
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "FARMERS_MARKET"
+   ],
+   "window_units": 259,
+   "window_actual_revenue": 17920.0,
+   "window_oracle_revenue": 20966.0,
+   "timing_gain_bound": 3046.0,
+   "per_product": {
+    "FERTILIZER": {
+     "units": 77,
+     "actual": 4460.0,
+     "oracle": 5467.0,
+     "lowest_obtained": 45,
+     "best_in_window": 71
+    },
+    "WHEAT": {
+     "units": 122,
+     "actual": 5054.0,
+     "oracle": 5124.0,
+     "lowest_obtained": 41,
+     "best_in_window": 42
+    },
+    "MILK": {
+     "units": 33,
+     "actual": 7524.0,
+     "oracle": 7821.0,
+     "lowest_obtained": 223,
+     "best_in_window": 237
+    },
+    "WOOL": {
+     "units": 11,
+     "actual": 94.0,
+     "oracle": 1738.0,
+     "lowest_obtained": 5,
+     "best_in_window": 158
+    },
+    "EGG": {
+     "units": 16,
+     "actual": 788.0,
+     "oracle": 816.0,
+     "lowest_obtained": 46,
+     "best_in_window": 51
+    }
+   },
+   "timing_gain_bound_pct_of_parent": 2.308695124909047,
+   "window_revenue_pct_of_parent": 13.582342954159593,
+   "window_price_ratios": {
+    "FERTILIZER": 1.5777777777777777,
+    "WHEAT": 1.024390243902439,
+    "MILK": 1.062780269058296,
+    "WOOL": 31.6,
+    "EGG": 1.108695652173913
+   }
+  },
+  {
+   "seed": 6345,
+   "seat": 1,
+   "examiner": "main.py",
+   "status": "done",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "parent_cash": 131936.0,
+   "opponent_cash": 110656.0,
+   "realised_shops": [
+    "PIZZA_SHOP",
+    "SMOOTHIE_SHOP",
+    "ICE_CREAM_SHOP",
+    "FARMERS_MARKET",
+    "PET_CAFE",
+    "PIZZA_SHOP",
+    "YARN_STORE",
+    "FARMERS_MARKET"
+   ],
+   "window_units": 259,
+   "window_actual_revenue": 17920.0,
+   "window_oracle_revenue": 20966.0,
+   "timing_gain_bound": 3046.0,
+   "per_product": {
+    "FERTILIZER": {
+     "units": 77,
+     "actual": 4460.0,
+     "oracle": 5467.0,
+     "lowest_obtained": 45,
+     "best_in_window": 71
+    },
+    "WHEAT": {
+     "units": 122,
+     "actual": 5054.0,
+     "oracle": 5124.0,
+     "lowest_obtained": 41,
+     "best_in_window": 42
+    },
+    "MILK": {
+     "units": 33,
+     "actual": 7524.0,
+     "oracle": 7821.0,
+     "lowest_obtained": 223,
+     "best_in_window": 237
+    },
+    "WOOL": {
+     "units": 11,
+     "actual": 94.0,
+     "oracle": 1738.0,
+     "lowest_obtained": 5,
+     "best_in_window": 158
+    },
+    "EGG": {
+     "units": 16,
+     "actual": 788.0,
+     "oracle": 816.0,
+     "lowest_obtained": 46,
+     "best_in_window": 51
+    }
+   },
+   "timing_gain_bound_pct_of_parent": 2.308695124909047,
+   "window_revenue_pct_of_parent": 13.582342954159593,
+   "window_price_ratios": {
+    "FERTILIZER": 1.5777777777777777,
+    "WHEAT": 1.024390243902439,
+    "MILK": 1.062780269058296,
+    "WOOL": 31.6,
+    "EGG": 1.108695652173913
+   }
+  }
+ ]
+}

@@ -1,0 +1,1108 @@
+{
+ "schema_version": 1,
+ "kind": "sell_reschedule_ceiling",
+ "card": "CARD-ORACLE-CEILING-PROBE-20260919",
+ "captured_at": "2026-09-18T16:52:00.002719+00:00",
+ "source": "tools/sell_reschedule_ceiling.py --parent .research/frozen_parents/pipe7_repaired_main.py --parent-sha 5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0 --examiner tests/fixtures/submissions/tschinkel/main.py --examiner-sha e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e --seeds 6340-6341 --windows 288-432;648-718 --targets-per-window 6 --workers 4 --out src/agent/experiments/results/sell_timing_ceiling_20260919",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "parent": {
+  "path": "D:\\project\\Kaggriculture.oracle-ceiling-probe\\.research\\frozen_parents\\pipe7_repaired_main.py",
+  "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0"
+ },
+ "examiner": {
+  "path": "D:\\project\\Kaggriculture.oracle-ceiling-probe\\tests\\fixtures\\submissions\\tschinkel\\main.py",
+  "source_sha256": "e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e"
+ },
+ "windows": [
+  "288-432",
+  "648-718"
+ ],
+ "targets_per_window": 6,
+ "wall_seconds": 210.2791537999874,
+ "episodes_replayed": 120,
+ "remaining_generosity": "the opponent's submitted actions are frozen, so it cannot adjust to the prices our reschedule moves; every other mechanic is enforced by the engine",
+ "by_window": {
+  "288-432": {
+   "cells": 4,
+   "cells_done": 4,
+   "failed": 0,
+   "frozen_replay_exact": 4,
+   "median_best_gain_pct": 0.0,
+   "max_best_gain_pct": 0.0,
+   "median_worst_gain_pct": -33.89756295521049,
+   "cells_best_gain_at_or_above_measurable_floor": 0,
+   "share_at_or_above_measurable_floor": 0.0,
+   "median_schedules_tested": 14
+  },
+  "648-718": {
+   "cells": 4,
+   "cells_done": 4,
+   "failed": 0,
+   "frozen_replay_exact": 4,
+   "median_best_gain_pct": 0.0,
+   "max_best_gain_pct": 0.0,
+   "median_worst_gain_pct": -15.911850470863808,
+   "cells_best_gain_at_or_above_measurable_floor": 0,
+   "share_at_or_above_measurable_floor": 0.0,
+   "median_schedules_tested": 14
+  }
+ },
+ "records": [
+  {
+   "seed": 6340,
+   "seat": 0,
+   "window": [
+    288,
+    432
+   ],
+   "status": "done",
+   "both_streams_frozen_match": true,
+   "parent_cash_live": 93638.0,
+   "parent_cash_frozen": 93638.0,
+   "opponent_cash_frozen": 77777.0,
+   "schedules_tested": 14,
+   "per_target": [
+    {
+     "family": "collapse",
+     "target": 288,
+     "cash": 68055.0,
+     "gain": -25583.0,
+     "gain_pct_of_parent": -27.32117302804417,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 317,
+     "cash": 67463.0,
+     "gain": -26175.0,
+     "gain_pct_of_parent": -27.95339498921378,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 346,
+     "cash": 73304.0,
+     "gain": -20334.0,
+     "gain_pct_of_parent": -21.715542835173753,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 374,
+     "cash": 86524.0,
+     "gain": -7114.0,
+     "gain_pct_of_parent": -7.5973429590550845,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 403,
+     "cash": 89253.0,
+     "gain": -4385.0,
+     "gain_pct_of_parent": -4.682927871163416,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 432,
+     "cash": 61897.0,
+     "gain": -31741.0,
+     "gain_pct_of_parent": -33.89756295521049,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -48,
+     "cash": 74109.0,
+     "gain": -19529.0,
+     "gain_pct_of_parent": -20.85584912108332,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -24,
+     "cash": 73304.0,
+     "gain": -20334.0,
+     "gain_pct_of_parent": -21.715542835173753,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -12,
+     "cash": 76555.0,
+     "gain": -17083.0,
+     "gain_pct_of_parent": -18.243661761250774,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -6,
+     "cash": 76642.0,
+     "gain": -16996.0,
+     "gain_pct_of_parent": -18.150750763578888,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 6,
+     "cash": 76417.0,
+     "gain": -17221.0,
+     "gain_pct_of_parent": -18.39103782652342,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 12,
+     "cash": 76362.0,
+     "gain": -17276.0,
+     "gain_pct_of_parent": -18.449774664132082,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 24,
+     "cash": 83755.0,
+     "gain": -9883.0,
+     "gain_pct_of_parent": -10.55447574702578,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 48,
+     "cash": 73674.0,
+     "gain": -19964.0,
+     "gain_pct_of_parent": -21.320404109442748,
+     "units_moved": 357
+    }
+   ],
+   "best_schedule": null,
+   "best_gain": 0.0,
+   "best_gain_pct_of_parent": 0.0,
+   "worst_gain_pct_of_parent": -33.89756295521049
+  },
+  {
+   "seed": 6340,
+   "seat": 1,
+   "window": [
+    288,
+    432
+   ],
+   "status": "done",
+   "both_streams_frozen_match": true,
+   "parent_cash_live": 93638.0,
+   "parent_cash_frozen": 93638.0,
+   "opponent_cash_frozen": 77777.0,
+   "schedules_tested": 14,
+   "per_target": [
+    {
+     "family": "collapse",
+     "target": 288,
+     "cash": 68055.0,
+     "gain": -25583.0,
+     "gain_pct_of_parent": -27.32117302804417,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 317,
+     "cash": 67463.0,
+     "gain": -26175.0,
+     "gain_pct_of_parent": -27.95339498921378,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 346,
+     "cash": 73304.0,
+     "gain": -20334.0,
+     "gain_pct_of_parent": -21.715542835173753,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 374,
+     "cash": 86524.0,
+     "gain": -7114.0,
+     "gain_pct_of_parent": -7.5973429590550845,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 403,
+     "cash": 89253.0,
+     "gain": -4385.0,
+     "gain_pct_of_parent": -4.682927871163416,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 432,
+     "cash": 61897.0,
+     "gain": -31741.0,
+     "gain_pct_of_parent": -33.89756295521049,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -48,
+     "cash": 74109.0,
+     "gain": -19529.0,
+     "gain_pct_of_parent": -20.85584912108332,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -24,
+     "cash": 73304.0,
+     "gain": -20334.0,
+     "gain_pct_of_parent": -21.715542835173753,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -12,
+     "cash": 76555.0,
+     "gain": -17083.0,
+     "gain_pct_of_parent": -18.243661761250774,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -6,
+     "cash": 76642.0,
+     "gain": -16996.0,
+     "gain_pct_of_parent": -18.150750763578888,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 6,
+     "cash": 76417.0,
+     "gain": -17221.0,
+     "gain_pct_of_parent": -18.39103782652342,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 12,
+     "cash": 76362.0,
+     "gain": -17276.0,
+     "gain_pct_of_parent": -18.449774664132082,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 24,
+     "cash": 83755.0,
+     "gain": -9883.0,
+     "gain_pct_of_parent": -10.55447574702578,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 48,
+     "cash": 73674.0,
+     "gain": -19964.0,
+     "gain_pct_of_parent": -21.320404109442748,
+     "units_moved": 357
+    }
+   ],
+   "best_schedule": null,
+   "best_gain": 0.0,
+   "best_gain_pct_of_parent": 0.0,
+   "worst_gain_pct_of_parent": -33.89756295521049
+  },
+  {
+   "seed": 6341,
+   "seat": 0,
+   "window": [
+    288,
+    432
+   ],
+   "status": "done",
+   "both_streams_frozen_match": true,
+   "parent_cash_live": 104595.0,
+   "parent_cash_frozen": 104595.0,
+   "opponent_cash_frozen": 97559.0,
+   "schedules_tested": 14,
+   "per_target": [
+    {
+     "family": "collapse",
+     "target": 288,
+     "cash": 73511.0,
+     "gain": -31084.0,
+     "gain_pct_of_parent": -29.71843778383288,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 317,
+     "cash": 68931.0,
+     "gain": -35664.0,
+     "gain_pct_of_parent": -34.09723218127061,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 346,
+     "cash": 85755.0,
+     "gain": -18840.0,
+     "gain_pct_of_parent": -18.012333285529902,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 374,
+     "cash": 100526.0,
+     "gain": -4069.0,
+     "gain_pct_of_parent": -3.890243319470338,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 403,
+     "cash": 100647.0,
+     "gain": -3948.0,
+     "gain_pct_of_parent": -3.7745590133371576,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 432,
+     "cash": 61353.0,
+     "gain": -43242.0,
+     "gain_pct_of_parent": -41.34232037860318,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -48,
+     "cash": 80572.0,
+     "gain": -24023.0,
+     "gain_pct_of_parent": -22.967637076342083,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -24,
+     "cash": 85755.0,
+     "gain": -18840.0,
+     "gain_pct_of_parent": -18.012333285529902,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -12,
+     "cash": 86134.0,
+     "gain": -18461.0,
+     "gain_pct_of_parent": -17.6499832687987,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -6,
+     "cash": 86178.0,
+     "gain": -18417.0,
+     "gain_pct_of_parent": -17.607916248386633,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 6,
+     "cash": 93438.0,
+     "gain": -11157.0,
+     "gain_pct_of_parent": -10.666857880395812,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 12,
+     "cash": 93487.0,
+     "gain": -11108.0,
+     "gain_pct_of_parent": -10.620010516755103,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 24,
+     "cash": 99031.0,
+     "gain": -5564.0,
+     "gain_pct_of_parent": -5.31956594483484,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 48,
+     "cash": 80115.0,
+     "gain": -24480.0,
+     "gain_pct_of_parent": -23.404560447440126,
+     "units_moved": 357
+    }
+   ],
+   "best_schedule": null,
+   "best_gain": 0.0,
+   "best_gain_pct_of_parent": 0.0,
+   "worst_gain_pct_of_parent": -41.34232037860318
+  },
+  {
+   "seed": 6341,
+   "seat": 1,
+   "window": [
+    288,
+    432
+   ],
+   "status": "done",
+   "both_streams_frozen_match": true,
+   "parent_cash_live": 104595.0,
+   "parent_cash_frozen": 104595.0,
+   "opponent_cash_frozen": 97559.0,
+   "schedules_tested": 14,
+   "per_target": [
+    {
+     "family": "collapse",
+     "target": 288,
+     "cash": 73511.0,
+     "gain": -31084.0,
+     "gain_pct_of_parent": -29.71843778383288,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 317,
+     "cash": 68931.0,
+     "gain": -35664.0,
+     "gain_pct_of_parent": -34.09723218127061,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 346,
+     "cash": 85755.0,
+     "gain": -18840.0,
+     "gain_pct_of_parent": -18.012333285529902,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 374,
+     "cash": 100526.0,
+     "gain": -4069.0,
+     "gain_pct_of_parent": -3.890243319470338,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 403,
+     "cash": 100647.0,
+     "gain": -3948.0,
+     "gain_pct_of_parent": -3.7745590133371576,
+     "units_moved": 357
+    },
+    {
+     "family": "collapse",
+     "target": 432,
+     "cash": 61353.0,
+     "gain": -43242.0,
+     "gain_pct_of_parent": -41.34232037860318,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -48,
+     "cash": 80572.0,
+     "gain": -24023.0,
+     "gain_pct_of_parent": -22.967637076342083,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -24,
+     "cash": 85755.0,
+     "gain": -18840.0,
+     "gain_pct_of_parent": -18.012333285529902,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -12,
+     "cash": 86134.0,
+     "gain": -18461.0,
+     "gain_pct_of_parent": -17.6499832687987,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": -6,
+     "cash": 86178.0,
+     "gain": -18417.0,
+     "gain_pct_of_parent": -17.607916248386633,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 6,
+     "cash": 93438.0,
+     "gain": -11157.0,
+     "gain_pct_of_parent": -10.666857880395812,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 12,
+     "cash": 93487.0,
+     "gain": -11108.0,
+     "gain_pct_of_parent": -10.620010516755103,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 24,
+     "cash": 99031.0,
+     "gain": -5564.0,
+     "gain_pct_of_parent": -5.31956594483484,
+     "units_moved": 357
+    },
+    {
+     "family": "shift",
+     "target": 48,
+     "cash": 80115.0,
+     "gain": -24480.0,
+     "gain_pct_of_parent": -23.404560447440126,
+     "units_moved": 357
+    }
+   ],
+   "best_schedule": null,
+   "best_gain": 0.0,
+   "best_gain_pct_of_parent": 0.0,
+   "worst_gain_pct_of_parent": -41.34232037860318
+  },
+  {
+   "seed": 6340,
+   "seat": 0,
+   "window": [
+    648,
+    718
+   ],
+   "status": "done",
+   "both_streams_frozen_match": true,
+   "parent_cash_live": 93638.0,
+   "parent_cash_frozen": 93638.0,
+   "opponent_cash_frozen": 77777.0,
+   "schedules_tested": 14,
+   "per_target": [
+    {
+     "family": "collapse",
+     "target": 648,
+     "cash": 71361.0,
+     "gain": -22277.0,
+     "gain_pct_of_parent": -23.790555116512525,
+     "units_moved": 84327
+    },
+    {
+     "family": "collapse",
+     "target": 662,
+     "cash": 75849.0,
+     "gain": -17789.0,
+     "gain_pct_of_parent": -18.997629167645613,
+     "units_moved": 84327
+    },
+    {
+     "family": "collapse",
+     "target": 676,
+     "cash": 76549.0,
+     "gain": -17089.0,
+     "gain_pct_of_parent": -18.25006941626263,
+     "units_moved": 84327
+    },
+    {
+     "family": "collapse",
+     "target": 690,
+     "cash": 79001.0,
+     "gain": -14637.0,
+     "gain_pct_of_parent": -15.631474401418227,
+     "units_moved": 84327
+    },
+    {
+     "family": "collapse",
+     "target": 704,
+     "cash": 79902.0,
+     "gain": -13736.0,
+     "gain_pct_of_parent": -14.669258207138128,
+     "units_moved": 84327
+    },
+    {
+     "family": "collapse",
+     "target": 718,
+     "cash": 80304.0,
+     "gain": -13334.0,
+     "gain_pct_of_parent": -14.2399453213439,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": -48,
+     "cash": 75698.0,
+     "gain": -17940.0,
+     "gain_pct_of_parent": -19.158888485443942,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": -24,
+     "cash": 77293.0,
+     "gain": -16345.0,
+     "gain_pct_of_parent": -17.45552019479271,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": -12,
+     "cash": 76716.0,
+     "gain": -16922.0,
+     "gain_pct_of_parent": -18.07172301843269,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": -6,
+     "cash": 76716.0,
+     "gain": -16922.0,
+     "gain_pct_of_parent": -18.07172301843269,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": 6,
+     "cash": 78767.0,
+     "gain": -14871.0,
+     "gain_pct_of_parent": -15.88137294688054,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": 12,
+     "cash": 79001.0,
+     "gain": -14637.0,
+     "gain_pct_of_parent": -15.631474401418227,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": 24,
+     "cash": 79528.0,
+     "gain": -14110.0,
+     "gain_pct_of_parent": -15.068668702877037,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": 48,
+     "cash": 80021.0,
+     "gain": -13617.0,
+     "gain_pct_of_parent": -14.54217304940302,
+     "units_moved": 84327
+    }
+   ],
+   "best_schedule": null,
+   "best_gain": 0.0,
+   "best_gain_pct_of_parent": 0.0,
+   "worst_gain_pct_of_parent": -23.790555116512525
+  },
+  {
+   "seed": 6340,
+   "seat": 1,
+   "window": [
+    648,
+    718
+   ],
+   "status": "done",
+   "both_streams_frozen_match": true,
+   "parent_cash_live": 93638.0,
+   "parent_cash_frozen": 93638.0,
+   "opponent_cash_frozen": 77777.0,
+   "schedules_tested": 14,
+   "per_target": [
+    {
+     "family": "collapse",
+     "target": 648,
+     "cash": 71361.0,
+     "gain": -22277.0,
+     "gain_pct_of_parent": -23.790555116512525,
+     "units_moved": 84327
+    },
+    {
+     "family": "collapse",
+     "target": 662,
+     "cash": 75849.0,
+     "gain": -17789.0,
+     "gain_pct_of_parent": -18.997629167645613,
+     "units_moved": 84327
+    },
+    {
+     "family": "collapse",
+     "target": 676,
+     "cash": 76549.0,
+     "gain": -17089.0,
+     "gain_pct_of_parent": -18.25006941626263,
+     "units_moved": 84327
+    },
+    {
+     "family": "collapse",
+     "target": 690,
+     "cash": 79001.0,
+     "gain": -14637.0,
+     "gain_pct_of_parent": -15.631474401418227,
+     "units_moved": 84327
+    },
+    {
+     "family": "collapse",
+     "target": 704,
+     "cash": 79902.0,
+     "gain": -13736.0,
+     "gain_pct_of_parent": -14.669258207138128,
+     "units_moved": 84327
+    },
+    {
+     "family": "collapse",
+     "target": 718,
+     "cash": 80304.0,
+     "gain": -13334.0,
+     "gain_pct_of_parent": -14.2399453213439,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": -48,
+     "cash": 75698.0,
+     "gain": -17940.0,
+     "gain_pct_of_parent": -19.158888485443942,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": -24,
+     "cash": 77293.0,
+     "gain": -16345.0,
+     "gain_pct_of_parent": -17.45552019479271,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": -12,
+     "cash": 76716.0,
+     "gain": -16922.0,
+     "gain_pct_of_parent": -18.07172301843269,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": -6,
+     "cash": 76716.0,
+     "gain": -16922.0,
+     "gain_pct_of_parent": -18.07172301843269,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": 6,
+     "cash": 78767.0,
+     "gain": -14871.0,
+     "gain_pct_of_parent": -15.88137294688054,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": 12,
+     "cash": 79001.0,
+     "gain": -14637.0,
+     "gain_pct_of_parent": -15.631474401418227,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": 24,
+     "cash": 79528.0,
+     "gain": -14110.0,
+     "gain_pct_of_parent": -15.068668702877037,
+     "units_moved": 84327
+    },
+    {
+     "family": "shift",
+     "target": 48,
+     "cash": 80021.0,
+     "gain": -13617.0,
+     "gain_pct_of_parent": -14.54217304940302,
+     "units_moved": 84327
+    }
+   ],
+   "best_schedule": null,
+   "best_gain": 0.0,
+   "best_gain_pct_of_parent": 0.0,
+   "worst_gain_pct_of_parent": -23.790555116512525
+  },
+  {
+   "seed": 6341,
+   "seat": 0,
+   "window": [
+    648,
+    718
+   ],
+   "status": "done",
+   "both_streams_frozen_match": true,
+   "parent_cash_live": 104595.0,
+   "parent_cash_frozen": 104595.0,
+   "opponent_cash_frozen": 97559.0,
+   "schedules_tested": 14,
+   "per_target": [
+    {
+     "family": "collapse",
+     "target": 648,
+     "cash": 87952.0,
+     "gain": -16643.0,
+     "gain_pct_of_parent": -15.911850470863808,
+     "units_moved": 84334
+    },
+    {
+     "family": "collapse",
+     "target": 662,
+     "cash": 90102.0,
+     "gain": -14493.0,
+     "gain_pct_of_parent": -13.856302882546967,
+     "units_moved": 84334
+    },
+    {
+     "family": "collapse",
+     "target": 676,
+     "cash": 90821.0,
+     "gain": -13774.0,
+     "gain_pct_of_parent": -13.168889526267986,
+     "units_moved": 84334
+    },
+    {
+     "family": "collapse",
+     "target": 690,
+     "cash": 91404.0,
+     "gain": -13191.0,
+     "gain_pct_of_parent": -12.611501505808118,
+     "units_moved": 84334
+    },
+    {
+     "family": "collapse",
+     "target": 704,
+     "cash": 92454.0,
+     "gain": -12141.0,
+     "gain_pct_of_parent": -11.607629427792915,
+     "units_moved": 84334
+    },
+    {
+     "family": "collapse",
+     "target": 718,
+     "cash": 93008.0,
+     "gain": -11587.0,
+     "gain_pct_of_parent": -11.077967398059181,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": -48,
+     "cash": 90238.0,
+     "gain": -14357.0,
+     "gain_pct_of_parent": -13.726277546727855,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": -24,
+     "cash": 91183.0,
+     "gain": -13412.0,
+     "gain_pct_of_parent": -12.822792676514174,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": -12,
+     "cash": 91072.0,
+     "gain": -13523.0,
+     "gain_pct_of_parent": -12.928916296190067,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": -6,
+     "cash": 91072.0,
+     "gain": -13523.0,
+     "gain_pct_of_parent": -12.928916296190067,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": 6,
+     "cash": 91713.0,
+     "gain": -12882.0,
+     "gain_pct_of_parent": -12.316076294277929,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": 12,
+     "cash": 91404.0,
+     "gain": -13191.0,
+     "gain_pct_of_parent": -12.611501505808118,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": 24,
+     "cash": 91950.0,
+     "gain": -12645.0,
+     "gain_pct_of_parent": -12.089488025240213,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": 48,
+     "cash": 92645.0,
+     "gain": -11950.0,
+     "gain_pct_of_parent": -11.425020316458722,
+     "units_moved": 84334
+    }
+   ],
+   "best_schedule": null,
+   "best_gain": 0.0,
+   "best_gain_pct_of_parent": 0.0,
+   "worst_gain_pct_of_parent": -15.911850470863808
+  },
+  {
+   "seed": 6341,
+   "seat": 1,
+   "window": [
+    648,
+    718
+   ],
+   "status": "done",
+   "both_streams_frozen_match": true,
+   "parent_cash_live": 104595.0,
+   "parent_cash_frozen": 104595.0,
+   "opponent_cash_frozen": 97559.0,
+   "schedules_tested": 14,
+   "per_target": [
+    {
+     "family": "collapse",
+     "target": 648,
+     "cash": 87952.0,
+     "gain": -16643.0,
+     "gain_pct_of_parent": -15.911850470863808,
+     "units_moved": 84334
+    },
+    {
+     "family": "collapse",
+     "target": 662,
+     "cash": 90102.0,
+     "gain": -14493.0,
+     "gain_pct_of_parent": -13.856302882546967,
+     "units_moved": 84334
+    },
+    {
+     "family": "collapse",
+     "target": 676,
+     "cash": 90821.0,
+     "gain": -13774.0,
+     "gain_pct_of_parent": -13.168889526267986,
+     "units_moved": 84334
+    },
+    {
+     "family": "collapse",
+     "target": 690,
+     "cash": 91404.0,
+     "gain": -13191.0,
+     "gain_pct_of_parent": -12.611501505808118,
+     "units_moved": 84334
+    },
+    {
+     "family": "collapse",
+     "target": 704,
+     "cash": 92454.0,
+     "gain": -12141.0,
+     "gain_pct_of_parent": -11.607629427792915,
+     "units_moved": 84334
+    },
+    {
+     "family": "collapse",
+     "target": 718,
+     "cash": 93008.0,
+     "gain": -11587.0,
+     "gain_pct_of_parent": -11.077967398059181,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": -48,
+     "cash": 90238.0,
+     "gain": -14357.0,
+     "gain_pct_of_parent": -13.726277546727855,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": -24,
+     "cash": 91183.0,
+     "gain": -13412.0,
+     "gain_pct_of_parent": -12.822792676514174,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": -12,
+     "cash": 91072.0,
+     "gain": -13523.0,
+     "gain_pct_of_parent": -12.928916296190067,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": -6,
+     "cash": 91072.0,
+     "gain": -13523.0,
+     "gain_pct_of_parent": -12.928916296190067,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": 6,
+     "cash": 91713.0,
+     "gain": -12882.0,
+     "gain_pct_of_parent": -12.316076294277929,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": 12,
+     "cash": 91404.0,
+     "gain": -13191.0,
+     "gain_pct_of_parent": -12.611501505808118,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": 24,
+     "cash": 91950.0,
+     "gain": -12645.0,
+     "gain_pct_of_parent": -12.089488025240213,
+     "units_moved": 84334
+    },
+    {
+     "family": "shift",
+     "target": 48,
+     "cash": 92645.0,
+     "gain": -11950.0,
+     "gain_pct_of_parent": -11.425020316458722,
+     "units_moved": 84334
+    }
+   ],
+   "best_schedule": null,
+   "best_gain": 0.0,
+   "best_gain_pct_of_parent": 0.0,
+   "worst_gain_pct_of_parent": -15.911850470863808
+  }
+ ]
+}

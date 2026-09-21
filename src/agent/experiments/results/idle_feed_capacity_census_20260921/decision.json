@@ -1,0 +1,69 @@
+{
+  "kind": "idle_feed_capacity_decision",
+  "card_id": "CARD-IDLE-FEED-CAPACITY-CENSUS-20260921",
+  "topic": "idle-feed-capacity-census",
+  "class": "PRODUCTION_CANDIDATE",
+  "decided_at_utc": "2026-09-21T16:10:00Z",
+  "verdict": "DECIDED_NO_FEED_SUPPLY_CHANNEL",
+  "stop_condition": "1, census below its funding line, so no candidate was written and no screen game was played",
+  "one_sentence": "The entry's capital really does sit idle for the whole back half of the season, but nothing it could buy is missing: its own feed and fertiliser verbs are supplied every time they fire, so idle cash is idle because the tape has no work plan to spend it on, not because any input ran out.",
+  "measurement": {
+    "design": "8 fresh seed clusters, band 1651000 to 1651007, both seat orders, 16 arms, entry against the adopted in-slot package file, single process, PYTHONHASHSEED=0",
+    "statuses": "16 of 16 arms DONE, no crashes, no illegal step",
+    "cash_identity": "16 of 16 arms satisfy the daily coin identity, carried over from the previous card's recorder",
+    "reproducibility": "the replay with the second commodity added returned identical rewards for all 16 arms",
+    "mean_margin_parent_minus_chassis_coins_per_cluster": -12780.1,
+    "note_on_the_margin": "this is a different fresh band from the previous card's -9,258 per cluster, so it is a replication of the gap's size, not a new estimate of it"
+  },
+  "reading_per_cluster_per_game": {
+    "wheat_pickup_attempt_units": 787.25,
+    "wheat_pickup_short_units": 0.75,
+    "wheat_pickup_short_units_purchasable": 0.75,
+    "wheat_value_bound_coins_at_40_each": 30.0,
+    "fertilizer_pickup_attempt_units": 100.75,
+    "fertilizer_pickup_short_units": 0.0,
+    "feed_succeeded": 733.25,
+    "feed_blocked_for_want_of_carried_wheat": 0.75,
+    "fertilize_succeeded": 122.0,
+    "fertilize_blocked_for_want_of_carried_fertilizer": 0.0,
+    "fertilize_wasted_on_an_already_fertilised_plant": 0.0,
+    "animals_lost_to_escape": 0.0,
+    "verbs_issued_to_a_unit_that_does_not_exist": 0.0,
+    "package_for_comparison": {
+      "feed_succeeded": 685.62,
+      "fertilize_succeeded": 239.25,
+      "fertilizer_pickup_attempt_units": 200.75,
+      "animals_lost_to_escape": 0.5,
+      "fertilize_wasted_on_an_already_fertilised_plant": 2.5
+    }
+  },
+  "funding_line": {
+    "registered": "at least 75 purchasable shed-short wheat units a game, credited at the conservative 40 coin bound, which is the same 3,000 reachable line the lane has used since card 35",
+    "measured": "0.75 units, worth at most 30 coins",
+    "result": "FAIL by a factor of a hundred on units and on value"
+  },
+  "idle_capital_confirmed_but_explained": {
+    "days": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+    "definition": "day minimum cash above 5,000 coins with that day's own market spending below 500 coins",
+    "reading": "eighteen consecutive days, the entire back half of the season. The entry is not cash constrained at any point after day 11",
+    "what_this_closes": "the hypothesis that a market order could convert idle cash into produce. Both buyable inputs are consumed successfully every time the tape asks for them, so there is no order to place that the tape could then use"
+  },
+  "why_the_package_fertilises_twice_as_much_without_this_being_reachable_here": "it applies 239.25 fertiliser a game against our 122.0 and picks up twice our fertiliser volume, while our own applications are never supply-blocked. The difference is how often the plan stands a unit on a plant and fires the verb, which is orchestration. That specific reachability question was already measured for this tape: the no-walking-cost fertilise headroom is 9.59 labour turns a game against a break-even of 41 (card CARD-CONDITIONAL-FERTILISER-TRIGGER-20260919, DECIDED_BELOW_BREAK_EVEN_FREE_COVER), and extending fertilisation to wheat lost 2,278 on paired play. This census is independent corroboration from the input side, not a reopening",
+  "consequences_for_this_branch": {
+    "no_candidate": "S1 was not built, so there is no rule, table, model or fallback to validate",
+    "S2_and_S3_bands": "1651008 to 1651023 stays unopened, and no confirmation band was reserved",
+    "upload": "nothing is authorized, and this round's constraint forbids pushing, merging, tagging and uploading anyway"
+  },
+  "instruments_left_behind": [
+    "tools/idle_feed_census.py, which classifies every wheat and fertiliser pickup and every feed and fertilise verb by why it succeeded or failed, with twelve contract tests",
+    "tools/market_cash_recorder.py, transplanted from the previous card, which re-checked its daily coin identity on all sixteen arms here",
+    "tools/mission_chain_seed_walk.py now reads digit runs as whole tokens, so a nine-digit episode seed no longer blocks a band; fixed in commit cf061e0 with three pinned cases"
+  ],
+  "what_this_lane_owes_the_next_selection": "three independent measurements now agree: the gap is production volume bought with walking, the entry has no input starvation and no cash constraint in the back half of the season, and every emission-side grammar available on a frozen tape has been priced at tens of coins. A capability that exceeds the public chassis therefore has to add or re-sequence work, which is the executor and plan-generation question the operator owns, not another probe of this grammar",
+  "evidence": {
+    "census": "src/agent/experiments/results/idle_feed_capacity_census_20260921/census.json",
+    "ledger": "src/agent/experiments/results/idle_feed_capacity_census_20260921/census_ledger.jsonl",
+    "seed_band_walk": "src/agent/experiments/results/idle_feed_capacity_census_20260921/seed_band_walk.json",
+    "preregistration_with_one_amendment": "src/agent/experiments/prereg/idle_feed_capacity_census_20260921.json"
+  }
+}
