@@ -64,8 +64,14 @@ def build_table(days=30):
 
 
 def wrap(entry_agent, variant):
-    """Return an agent that behaves identically and costs the shape of a real additive layer."""
+    """Return an agent that behaves identically and costs the shape of a real additive layer.
+
+    Anything a layer would prepare once, like its lookup table, is prepared here at build time and
+    not inside the timed call. A first version built the table on every turn, which inflated the
+    entry's own per-turn cost about twenty times and was caught by the profiling card.
+    """
     table = build_table()
+
     def timed(*args):
         action = entry_agent(*args)
         if variant == "none":
@@ -105,9 +111,10 @@ def timed_episode(seed, entry_path, opponent_path, variant, turns=TURNS):
     """Play one episode and return per-turn milliseconds, the action digest and the terminal cash."""
     from kaggle_environments import make
     entry, cold_start_ms = load_entry(entry_path)
-    wrapped = wrap(entry.agent, variant)
     durations = []
     actions = []
+
+    wrapped = wrap(entry.agent, variant)
 
     def instrumented(observation, configuration):
         started = time.perf_counter()

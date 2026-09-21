@@ -50,3 +50,23 @@ def test_the_fallback_cases_are_the_shapes_the_online_runner_could_hand_us():
     assert len(cases) == 4
     assert all(isinstance(case, dict) for case in cases)
     assert any("market" not in case for case in cases)
+
+
+def test_a_wrapper_prepares_its_layer_once_and_not_inside_the_timed_call(monkeypatch):
+    """A first version rebuilt the lookup table on every turn, inflating the measured entry cost.
+
+    The harness has to price the layer shape, not its own construction, so anything a real layer
+    would compile once must be built once here too.
+    """
+    from tools import decision_budget_measure as module
+
+    builds = []
+    monkeypatch.setattr(module, "build_table", lambda *args, **kwargs: builds.append(1) or {})
+
+    def underlying(observation, configuration):
+        return {"farmer": ["PASS"], "hands": [], "market": []}
+
+    wrapped = module.wrap(underlying, "table")
+    for _ in range(200):
+        assert wrapped({"day": 4}, {}) == underlying({"day": 4}, {})
+    assert len(builds) == 1
