@@ -227,6 +227,18 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 这条就是"更早买"必须活下来的余量，也是后面任何现金预测要对齐的标尺。
 证据：`results/production_chain_generation_20260921/g0_parent_cash_prefix.json`（含 seed 走查登记与磁带字节哈希口径说明：
 Windows 工作副本是 CRLF 的 `978925b8…`，提交内 blob 是 `17d503f2…`，比之前先看清比的是哪一份）。
+**G1 第一手测量（18:26Z）**：把关的那两样东西都不是现金模型。
+① `tools/method_suite_arms.py:535` 那句关于「BUY_LAND 早于父包、现金付不起」的规则**根本没触发**——
+它实现的是「窗口内首笔买地不得早于第 150 步、不得重复」这条顺序规则；对我画的 6 条重写，它报的全是包形状与槽位理由
+（「only tape 0 may change」「more than one BUY_LAND inside the window」）。
+② 真正写下「25 个候选里 20 个死于保守负现金检查」的是 `tools/expansion_option_extraction.py` 的成本模型。
+把它跑在**父包自己那条未改的磁带**上：它在**第 3 步**就报现金 −998,109、终局 **−250,159,857 金币**，
+而同一串动作在引擎里 30 天全程不为负、终局 84,958–113,954。原因不是算术保守，是**词表缺项**：
+`PLANT`（239 次）、`BUILD_PASTURE`（14）、`BUILD_COOP`（5）不在它的价目里，而它遇未知动词**记 999,999 金币**。
+**结论**：那 20 次否决不能当「买不起」的证据，被它关掉的那条路**从未被引擎定过价**；
+G1 下一步改用引擎作为唯一现金真源直接跑那 6 条重写。
+证据 `results/production_chain_generation_20260921/g1_checker_calibration_on_the_parent.json`。
+
 常驻仪器：`tools/cash_prefix_audit.py`（+ 4 条契约测试），移植 `tools/market_cash_recorder.py`（+ 2 条）。
 
 卡问的不是"联合编辑会不会正好"，而是**挡住联合编辑的那道检查本身对不对**：

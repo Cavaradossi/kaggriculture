@@ -119,6 +119,12 @@
       "what_changed": "the split rule now names which ledger wins, and adds a registry row as a deliverable",
       "measured_reason": "the central registry is stale by at least card 30's 64 seeds, which the walk sees and do_not_reuse does not. No threshold, band, metric or stop condition changed",
       "not_started_yet": "no episode has been played for this card, so this is a pre-run tightening, not a retrospective edit"
+    },
+    {
+      "amended_at_utc": "2026-09-21T18:27:00Z",
+      "what_changed": "the gate's target moved from whether the affordability check over-blocks to the discovery that it cannot price planting. Same episodes, same decision rule for what counts as feasible; the object under audit is not the instrument the preregistration text assumed",
+      "what_did_not_change": "no band, no threshold, no examiner, no stop condition. Stop condition 1 still reads on engine feasibility, now with the engine as the only oracle and no estimated checker in the loop",
+      "measured_before_amending": true
     }
   ],
   "progress": {
@@ -151,7 +157,17 @@
       "reading": "the reader agrees with the engine, so an affordability forecast built on it can be held to the same standard. The parent's own season never holds less than 25 coins, which is the headroom a chain edit has to live inside",
       "evidence": "src/agent/experiments/results/production_chain_generation_20260921/g0_parent_cash_prefix.json and g0_seed_walk.json"
     },
-    "g1_result": null,
+    "g1_result": {
+      "first_measurement": {
+        "played_at_utc": "2026-09-21T18:26:00Z",
+        "question_asked_of_the_engine": "does the checker that closed the archived route actually price the shipped schedule?",
+        "answer": "no. Walking the parent's own unchanged tape through it, it reports money going negative at step 3 and finishing at -250,159,857 coins, while the same stream on the engine is solvent on all 30 days and ends at 84,958 to 113,954. The cause is vocabulary: PLANT (239 times), BUILD_PASTURE (14) and BUILD_COOP (5) are not in its cost list and it charges 999,999 coins for an unknown verb",
+        "second_finding": "the arm validator's refusal is not a cash rule at all. On the drawn rewrites it said only tape 0 may change and more than one BUY_LAND inside the window; the earlier-BUY_LAND clause never triggered, so its comment about cash describes an intention the code does not implement",
+        "evidence": "src/agent/experiments/results/production_chain_generation_20260921/g1_checker_calibration_on_the_parent.json and g1_offline_draw_and_prohibition.json"
+      },
+      "reading": "the premise of this gate is inverted in a useful direction. It assumed a conservative affordability model might be over-blocking feasible chains. What is measured now is that the model was not conservative, it was blind: it cannot price planting, so every negative-money verdict it gave about a stream that plants, which any production chain does, was a statement about its own verb list. The recorded 20 of 25 rejections cannot be cited as affordability evidence, and the route it closed has never been priced by the engine",
+      "next_measurement_under_same_gate": "run the drawn rewrites on the engine itself, the only affordability oracle here, and report which finish the season without a negative day and how much they change terminal cash and unit volume"
+    },
     "note": "G0 is instrument acceptance on the unchanged parent. G1, the audit that decides whether the route continues, has not been run and is what the operator's decision is about."
   }
 }

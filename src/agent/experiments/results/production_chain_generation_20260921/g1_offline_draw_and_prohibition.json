@@ -1,0 +1,140 @@
+{
+  "kind": "affordability_audit_offline",
+  "card_id": "CARD-PRODUCTION-CHAIN-GENERATION-20260921",
+  "captured_at": "2026-09-21T18:25:12.685454+00:00",
+  "tapes": 13,
+  "land_steps_per_tape": [
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150
+  ],
+  "rewrites_drawn": 6,
+  "rows": [
+    {
+      "delta": 1,
+      "tapes_moved": 13,
+      "prohibition_rejections": [
+        "tape 1 changed but only tape 0 may change",
+        "tape 2 changed but only tape 0 may change",
+        "tape 3 changed but only tape 0 may change",
+        "tape 4 changed but only tape 0 may change",
+        "tape 5 changed but only tape 0 may change",
+        "tape 6 changed but only tape 0 may change",
+        "tape 7 changed but only tape 0 may change",
+        "tape 8 changed but only tape 0 may change",
+        "tape 9 changed but only tape 0 may change",
+        "tape 10 changed but only tape 0 may change",
+        "tape 11 changed but only tape 0 may change",
+        "tape 12 changed but only tape 0 may change",
+        "more than one BUY_LAND inside the window: [149, 265]"
+      ]
+    },
+    {
+      "delta": 2,
+      "tapes_moved": 13,
+      "prohibition_rejections": [
+        "tape 1 changed but only tape 0 may change",
+        "tape 2 changed but only tape 0 may change",
+        "tape 3 changed but only tape 0 may change",
+        "tape 4 changed but only tape 0 may change",
+        "tape 5 changed but only tape 0 may change",
+        "tape 6 changed but only tape 0 may change",
+        "tape 7 changed but only tape 0 may change",
+        "tape 8 changed but only tape 0 may change",
+        "tape 9 changed but only tape 0 may change",
+        "tape 10 changed but only tape 0 may change",
+        "tape 11 changed but only tape 0 may change",
+        "tape 12 changed but only tape 0 may change",
+        "more than one BUY_LAND inside the window: [148, 265]"
+      ]
+    },
+    {
+      "delta": 3,
+      "tapes_moved": 13,
+      "prohibition_rejections": [
+        "tape 1 changed but only tape 0 may change",
+        "tape 2 changed but only tape 0 may change",
+        "tape 3 changed but only tape 0 may change",
+        "tape 4 changed but only tape 0 may change",
+        "tape 5 changed but only tape 0 may change",
+        "tape 6 changed but only tape 0 may change",
+        "tape 7 changed but only tape 0 may change",
+        "tape 8 changed but only tape 0 may change",
+        "tape 9 changed but only tape 0 may change",
+        "tape 10 changed but only tape 0 may change",
+        "tape 11 changed but only tape 0 may change",
+        "tape 12 changed but only tape 0 may change",
+        "more than one BUY_LAND inside the window: [147, 265]"
+      ]
+    },
+    {
+      "delta": 4,
+      "tapes_moved": 13,
+      "prohibition_rejections": [
+        "tape 1 changed but only tape 0 may change",
+        "tape 2 changed but only tape 0 may change",
+        "tape 3 changed but only tape 0 may change",
+        "tape 4 changed but only tape 0 may change",
+        "tape 5 changed but only tape 0 may change",
+        "tape 6 changed but only tape 0 may change",
+        "tape 7 changed but only tape 0 may change",
+        "tape 8 changed but only tape 0 may change",
+        "tape 9 changed but only tape 0 may change",
+        "tape 10 changed but only tape 0 may change",
+        "tape 11 changed but only tape 0 may change",
+        "tape 12 changed but only tape 0 may change",
+        "more than one BUY_LAND inside the window: [146, 265]"
+      ]
+    },
+    {
+      "delta": 5,
+      "tapes_moved": 13,
+      "prohibition_rejections": [
+        "tape 1 changed but only tape 0 may change",
+        "tape 2 changed but only tape 0 may change",
+        "tape 3 changed but only tape 0 may change",
+        "tape 4 changed but only tape 0 may change",
+        "tape 5 changed but only tape 0 may change",
+        "tape 6 changed but only tape 0 may change",
+        "tape 7 changed but only tape 0 may change",
+        "tape 8 changed but only tape 0 may change",
+        "tape 9 changed but only tape 0 may change",
+        "tape 10 changed but only tape 0 may change",
+        "tape 11 changed but only tape 0 may change",
+        "tape 12 changed but only tape 0 may change",
+        "more than one BUY_LAND inside the window: [145, 265]"
+      ]
+    },
+    {
+      "delta": 6,
+      "tapes_moved": 13,
+      "prohibition_rejections": [
+        "tape 1 changed but only tape 0 may change",
+        "tape 2 changed but only tape 0 may change",
+        "tape 3 changed but only tape 0 may change",
+        "tape 4 changed but only tape 0 may change",
+        "tape 5 changed but only tape 0 may change",
+        "tape 6 changed but only tape 0 may change",
+        "tape 7 changed but only tape 0 may change",
+        "tape 8 changed but only tape 0 may change",
+        "tape 9 changed but only tape 0 may change",
+        "tape 10 changed but only tape 0 may change",
+        "tape 11 changed but only tape 0 may change",
+        "tape 12 changed but only tape 0 may change",
+        "more than one BUY_LAND inside the window: [144, 265]"
+      ]
+    }
+  ],
+  "prohibition_rule_under_test": "tools/method_suite_arms.py:535",
+  "what_the_prohibition_actually_said": "every rewrite was refused for package shape and slot reasons, 'only tape 0 may change' and 'more than one BUY_LAND inside the window', not for cash. The gate at tools/method_suite_arms.py:535 is an ordering rule about the first land buy in a fixed window; it is not an affordability model at all, which is why the real check lived in the archived extraction tool"
+}

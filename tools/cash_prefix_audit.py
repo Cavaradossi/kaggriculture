@@ -35,6 +35,11 @@ def money_at(step_row, seat):
     return float(step_row[seat]["observation"]["farms"][seat]["money"])
 
 
+def cash_series(steps, seat, turns_per_day=TURNS_PER_DAY):
+    """One cash reading per step for a seat, the shape the engine's own ledger can be compared to."""
+    return [money_at(row, seat) for row in steps]
+
+
 def daily_prefix(steps, seat, turns_per_day=TURNS_PER_DAY):
     """Start, low and end of one seat's cash for every day of the episode.
 
@@ -82,6 +87,7 @@ def audit_episode(entry_path, opponent_path, seat, seed, turns=DEFAULT_TURNS):
     return {"seed": seed, "seat": seat, "terminal_cash": terminal,
             "statuses": [steps[-1][0].status, steps[-1][1].status],
             "identity": summary["checks"],
+            "cash_series": cash_series(steps, seat),
             "entry_days": {str(day): value for day, value in sorted(days.items())},
             "first_unsolvent_day": first_unsolvent_step(days),
             "coin_rows": len(rows)}
