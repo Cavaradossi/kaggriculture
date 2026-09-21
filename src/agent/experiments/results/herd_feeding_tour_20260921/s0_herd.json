@@ -1,0 +1,1350 @@
+{
+  "kind": "herd_feeding_census",
+  "card_id": "CARD-HERD-FEEDING-TOUR-20260921",
+  "captured_at": "2026-09-21T22:08:13.689993+00:00",
+  "source": "python tools/herd_feeding_census.py --opponent tests\\fixtures\\opponents\\king-buy30-sell25\\main.py --seeds 6296 6299",
+  "engine_rule": "an animal unfed at two consecutive day rolls escapes and the structure stays empty (kaggriculture.py:805-836); output accrues only on fed days",
+  "episodes": [
+    {
+      "seed": 6296,
+      "animals_first_seen": {},
+      "peak_alive_per_species": {
+        "GOOSE": 3,
+        "COW": 8,
+        "SHEEP": 6
+      },
+      "animals_alive_on_the_last_day": {
+        "GOOSE": 3,
+        "COW": 8,
+        "SHEEP": 6
+      },
+      "empty_structures_on_the_last_day": {
+        "COOP": 1
+      },
+      "escape_events_by_species": {},
+      "total_escapes": 0,
+      "placement_events": 17,
+      "animal_steps_by_species": {
+        "COW": 4909,
+        "SHEEP": 3395,
+        "GOOSE": 1363
+      },
+      "fed_steps_by_species": {
+        "SHEEP": 1376,
+        "COW": 1938,
+        "GOOSE": 591
+      },
+      "feeding_share": {
+        "GOOSE": 0.434,
+        "COW": 0.395,
+        "SHEEP": 0.405
+      },
+      "feed_verbs_whole_season": 367,
+      "care_verbs_whole_season": 417,
+      "days": {
+        "0": {
+          "alive": {},
+          "feed_verbs": 2,
+          "care_verbs": 3,
+          "empty_structures": {}
+        },
+        "1": {
+          "alive": {
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW"
+          },
+          "feed_verbs": 4,
+          "care_verbs": 4,
+          "empty_structures": {
+            "PASTURE": 2
+          }
+        },
+        "2": {
+          "alive": {
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW"
+          },
+          "feed_verbs": 4,
+          "care_verbs": 5,
+          "empty_structures": {
+            "PASTURE": 1
+          }
+        },
+        "3": {
+          "alive": {
+            "4,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW"
+          },
+          "feed_verbs": 3,
+          "care_verbs": 6,
+          "empty_structures": {
+            "PASTURE": 1
+          }
+        },
+        "4": {
+          "alive": {
+            "4,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW"
+          },
+          "feed_verbs": 5,
+          "care_verbs": 6,
+          "empty_structures": {}
+        },
+        "5": {
+          "alive": {
+            "4,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW"
+          },
+          "feed_verbs": 6,
+          "care_verbs": 7,
+          "empty_structures": {}
+        },
+        "6": {
+          "alive": {
+            "4,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW"
+          },
+          "feed_verbs": 8,
+          "care_verbs": 8,
+          "empty_structures": {
+            "PASTURE": 5
+          }
+        },
+        "7": {
+          "alive": {
+            "4,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW"
+          },
+          "feed_verbs": 7,
+          "care_verbs": 11,
+          "empty_structures": {
+            "PASTURE": 3
+          }
+        },
+        "8": {
+          "alive": {
+            "4,2": "COW",
+            "5,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW"
+          },
+          "feed_verbs": 10,
+          "care_verbs": 13,
+          "empty_structures": {
+            "PASTURE": 1
+          }
+        },
+        "9": {
+          "alive": {
+            "4,2": "COW",
+            "5,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 14,
+          "care_verbs": 15,
+          "empty_structures": {}
+        },
+        "10": {
+          "alive": {
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 16,
+          "care_verbs": 16,
+          "empty_structures": {
+            "COOP": 2
+          }
+        },
+        "11": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 13,
+          "care_verbs": 19,
+          "empty_structures": {
+            "COOP": 1
+          }
+        },
+        "12": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {
+            "COOP": 1
+          }
+        },
+        "13": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 19,
+          "empty_structures": {
+            "COOP": 1
+          }
+        },
+        "14": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {
+            "COOP": 1
+          }
+        },
+        "15": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 22,
+          "empty_structures": {}
+        },
+        "16": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 18,
+          "empty_structures": {}
+        },
+        "17": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "18": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "19": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 20,
+          "empty_structures": {}
+        },
+        "20": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 19,
+          "empty_structures": {}
+        },
+        "21": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "22": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "23": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "24": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 13,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "25": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 15,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "26": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "27": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 16,
+          "empty_structures": {}
+        },
+        "28": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 9,
+          "care_verbs": 15,
+          "empty_structures": {
+            "COOP": 1
+          }
+        },
+        "29": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 0,
+          "care_verbs": 5,
+          "empty_structures": {
+            "COOP": 1
+          }
+        }
+      }
+    },
+    {
+      "seed": 6299,
+      "animals_first_seen": {},
+      "peak_alive_per_species": {
+        "GOOSE": 3,
+        "COW": 8,
+        "SHEEP": 6
+      },
+      "animals_alive_on_the_last_day": {
+        "GOOSE": 3,
+        "COW": 8,
+        "SHEEP": 6
+      },
+      "empty_structures_on_the_last_day": {
+        "COOP": 1
+      },
+      "escape_events_by_species": {},
+      "total_escapes": 0,
+      "placement_events": 17,
+      "animal_steps_by_species": {
+        "COW": 4909,
+        "SHEEP": 3395,
+        "GOOSE": 1363
+      },
+      "fed_steps_by_species": {
+        "SHEEP": 1376,
+        "COW": 1938,
+        "GOOSE": 591
+      },
+      "feeding_share": {
+        "GOOSE": 0.434,
+        "COW": 0.395,
+        "SHEEP": 0.405
+      },
+      "feed_verbs_whole_season": 367,
+      "care_verbs_whole_season": 417,
+      "days": {
+        "0": {
+          "alive": {},
+          "feed_verbs": 2,
+          "care_verbs": 3,
+          "empty_structures": {}
+        },
+        "1": {
+          "alive": {
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW"
+          },
+          "feed_verbs": 4,
+          "care_verbs": 4,
+          "empty_structures": {
+            "PASTURE": 2
+          }
+        },
+        "2": {
+          "alive": {
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW"
+          },
+          "feed_verbs": 4,
+          "care_verbs": 5,
+          "empty_structures": {
+            "PASTURE": 1
+          }
+        },
+        "3": {
+          "alive": {
+            "4,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW"
+          },
+          "feed_verbs": 3,
+          "care_verbs": 6,
+          "empty_structures": {
+            "PASTURE": 1
+          }
+        },
+        "4": {
+          "alive": {
+            "4,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW"
+          },
+          "feed_verbs": 5,
+          "care_verbs": 6,
+          "empty_structures": {}
+        },
+        "5": {
+          "alive": {
+            "4,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW"
+          },
+          "feed_verbs": 6,
+          "care_verbs": 7,
+          "empty_structures": {}
+        },
+        "6": {
+          "alive": {
+            "4,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW"
+          },
+          "feed_verbs": 8,
+          "care_verbs": 8,
+          "empty_structures": {
+            "PASTURE": 5
+          }
+        },
+        "7": {
+          "alive": {
+            "4,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW"
+          },
+          "feed_verbs": 7,
+          "care_verbs": 11,
+          "empty_structures": {
+            "PASTURE": 3
+          }
+        },
+        "8": {
+          "alive": {
+            "4,2": "COW",
+            "5,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW"
+          },
+          "feed_verbs": 10,
+          "care_verbs": 13,
+          "empty_structures": {
+            "PASTURE": 1
+          }
+        },
+        "9": {
+          "alive": {
+            "4,2": "COW",
+            "5,2": "COW",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 14,
+          "care_verbs": 15,
+          "empty_structures": {}
+        },
+        "10": {
+          "alive": {
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 16,
+          "care_verbs": 16,
+          "empty_structures": {
+            "COOP": 2
+          }
+        },
+        "11": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 13,
+          "care_verbs": 19,
+          "empty_structures": {
+            "COOP": 1
+          }
+        },
+        "12": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {
+            "COOP": 1
+          }
+        },
+        "13": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 19,
+          "empty_structures": {
+            "COOP": 1
+          }
+        },
+        "14": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {
+            "COOP": 1
+          }
+        },
+        "15": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 22,
+          "empty_structures": {}
+        },
+        "16": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 18,
+          "empty_structures": {}
+        },
+        "17": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "18": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "19": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 20,
+          "empty_structures": {}
+        },
+        "20": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 19,
+          "empty_structures": {}
+        },
+        "21": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "22": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "23": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "24": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 13,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "25": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 15,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "26": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 17,
+          "empty_structures": {}
+        },
+        "27": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 17,
+          "care_verbs": 16,
+          "empty_structures": {}
+        },
+        "28": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 9,
+          "care_verbs": 15,
+          "empty_structures": {
+            "COOP": 1
+          }
+        },
+        "29": {
+          "alive": {
+            "4,1": "GOOSE",
+            "3,2": "GOOSE",
+            "4,2": "COW",
+            "5,2": "COW",
+            "6,2": "SHEEP",
+            "2,3": "GOOSE",
+            "3,3": "SHEEP",
+            "4,3": "COW",
+            "5,3": "COW",
+            "6,3": "SHEEP",
+            "1,4": "SHEEP",
+            "2,4": "COW",
+            "3,4": "SHEEP",
+            "4,4": "COW",
+            "5,4": "COW",
+            "6,4": "COW",
+            "7,4": "SHEEP"
+          },
+          "feed_verbs": 0,
+          "care_verbs": 5,
+          "empty_structures": {
+            "COOP": 1
+          }
+        }
+      }
+    }
+  ],
+  "note": "reads the shipped parent's own seasons; no candidate involved. Consumed seeds, so exploratory."
+}
