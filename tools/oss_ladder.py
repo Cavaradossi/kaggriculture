@@ -31,17 +31,32 @@ SEEDS = list(range(1650400, 1650416))
 
 
 def resolve(name):
-    return str(ANCHORS[name]) if name in ANCHORS else str(PAYLOADS / f"{name}.py")
+    if name in ANCHORS:
+        return str(ANCHORS[name])
+    candidate = PAYLOADS / name
+    return str(candidate if candidate.is_dir() else PAYLOADS / f"{name}.py")
 
 
 def load(path, name):
+    """Import a payload, reproducing Kaggle's submission-root import context for multi-file packs."""
     import importlib.util
-    spec = importlib.util.spec_from_file_location(name, str(path))
+    target = Path(path)
+    if not target.is_absolute():
+        target = ROOT / path
+    added = None
+    if target.is_dir():
+        sys.path.insert(0, str(target))
+        added = str(target)
+        target = target / "main.py"
+    spec = importlib.util.spec_from_file_location(name, str(target))
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
-    spec.loader.exec_module(module)
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        if added is not None and added in sys.path:
+            sys.path.remove(added)
     return module
-
 
 def one(job):
     left, right, seed, seat = job
@@ -67,8 +82,10 @@ def one(job):
     finally:
         for name in names:
             sys.modules.pop(name, None)
-    if "cash" in row:
-        CACHE.mkdir(parents=True, exist_ok=True)
+    # Persist failures as well: an error row that never reaches disk makes a pair look
+    # like it was never played, which is how a whole tier ended up with no data.
+    CACHE.mkdir(parents=True, exist_ok=True)
+    if "cash" in row or row.get("error"):
         key.write_text(json.dumps(row), encoding="utf-8")
     return row
 
@@ -125,7 +142,7 @@ def main():
     args = ap.parse_args()
     dedupe = json.loads(DEDUPE.read_text(encoding="utf-8"))
     same_play = dedupe["identical_play_groups"]
-    all_payloads = sorted(p.stem for p in PAYLOADS.glob("*.py"))
+    all_payloads = sorted(p.stem for p in PAYLOADS.iterdir() if p.suffix == ".py" or p.is_dir())
     collapsed = {member for group in same_play for member in group}
     representatives = []
     for group in same_play:

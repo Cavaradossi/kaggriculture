@@ -1,5 +1,5 @@
 {
- "captured_at": "2026-09-21T12:34:23.766613+00:00",
+ "captured_at": "2026-09-21T16:18:58.640271+00:00",
  "source": "python tools/oss_reproduce_fingerprint.py --seats 1 --workers 5 (emit-only rerun)",
  "kind": "behavioural de-duplication of reproduced open-source agents",
  "method": "identical 720-step issued action stream in the same world (same seed, same opponent) proves identical play; an identical terminal cash pair with a different stream proves identical effect only. File sha256 is deliberately not used as the equivalence test.",
@@ -13,7 +13,8 @@
    "48eb7535e9f6",
    "9b6ca560acda",
    "d659d5813157",
-   "e8813b3720e1"
+   "e8813b3720e1",
+   "facb08455659"
   ],
   [
    "08afd8d9d5ef",
@@ -28,6 +29,11 @@
    "ce9b6b5caa98"
   ],
   [
+   "254eba4713f0",
+   "613245d98c50",
+   "a44235908334"
+  ],
+  [
    "72f9c0b2a850",
    "cd54eaf11241"
   ],
@@ -42,12 +48,6 @@
   [
    "ce5ea20e8067",
    "ed06b1fe758b"
-  ],
-  [
-   "254eba4713f0",
-   "613245d98c50",
-   "a44235908334",
-   "main"
   ]
  ],
  "identical_effect_groups": [
@@ -56,7 +56,8 @@
    "48eb7535e9f6",
    "9b6ca560acda",
    "d659d5813157",
-   "e8813b3720e1"
+   "e8813b3720e1",
+   "facb08455659"
   ],
   [
    "08afd8d9d5ef",
@@ -66,6 +67,12 @@
   [
    "17b8413e838d",
    "4f3ca95dd12d"
+  ],
+  [
+   "254eba4713f0",
+   "37128151d939",
+   "613245d98c50",
+   "a44235908334"
   ],
   [
    "3b1cb91feb45",
@@ -80,19 +87,13 @@
    "cb511b00bf3d"
   ],
   [
-   "8899270239d0",
-   "a52d4c4bf3f6"
-  ],
-  [
    "ce5ea20e8067",
    "ed06b1fe758b"
   ],
   [
-   "254eba4713f0",
-   "37128151d939",
-   "613245d98c50",
-   "a44235908334",
-   "main"
+   "8899270239d0",
+   "a52d4c4bf3f6",
+   "c81e91dda00d"
   ]
  ],
  "shared_embedded_blobs": {
@@ -105,6 +106,7 @@
    "254eba4713f0",
    "2d579f59a494",
    "37128151d939",
+   "379d57ead96a",
    "3a49727f9b57",
    "3a6f9948ab10",
    "3eff5d86576f",
@@ -119,6 +121,8 @@
    "a44235908334",
    "a52d4c4bf3f6",
    "ablate_no_open_no_sq",
+   "b8affce504f4",
+   "c81e91dda00d",
    "c983bad36ed7",
    "cd54eaf11241",
    "ce5ea20e8067",
@@ -127,7 +131,8 @@
    "eb6cc6b1751c",
    "ed06b1fe758b",
    "edea55ab3995",
-   "f7bace97fed3"
+   "f7bace97fed3",
+   "facb08455659"
   ],
   "54fe156ea720": [
    "0178d2945804",
@@ -135,6 +140,7 @@
    "17b8413e838d",
    "254eba4713f0",
    "37128151d939",
+   "379d57ead96a",
    "3a6f9948ab10",
    "48eb7535e9f6",
    "4f3ca95dd12d",
@@ -148,12 +154,15 @@
    "a44235908334",
    "a52d4c4bf3f6",
    "ablate_no_open_no_sq",
+   "b8affce504f4",
+   "c81e91dda00d",
    "cd54eaf11241",
    "d659d5813157",
    "e4dd123ef40a",
    "e8813b3720e1",
    "eb6cc6b1751c",
-   "edea55ab3995"
+   "edea55ab3995",
+   "facb08455659"
   ],
   "5df1c8469900": [
    "08afd8d9d5ef",
@@ -189,6 +198,7 @@
    "254eba4713f0",
    "2d579f59a494",
    "37128151d939",
+   "379d57ead96a",
    "3a49727f9b57",
    "3a6f9948ab10",
    "3eff5d86576f",
@@ -207,6 +217,8 @@
    "a44235908334",
    "a52d4c4bf3f6",
    "ablate_no_open_no_sq",
+   "b8affce504f4",
+   "c81e91dda00d",
    "c983bad36ed7",
    "cd54eaf11241",
    "ce5ea20e8067",
@@ -217,7 +229,8 @@
    "eb6cc6b1751c",
    "ed06b1fe758b",
    "edea55ab3995",
-   "f7bace97fed3"
+   "f7bace97fed3",
+   "facb08455659"
   ],
   "c51facaac9f0": [
    "3b1cb91feb45",
@@ -241,11 +254,14 @@
   "ff342367af67": [
    "254eba4713f0",
    "37128151d939",
+   "379d57ead96a",
    "613245d98c50",
    "77d1a9f56e46",
    "8899270239d0",
    "a44235908334",
-   "a52d4c4bf3f6"
+   "a52d4c4bf3f6",
+   "b8affce504f4",
+   "c81e91dda00d"
   ]
  },
  "embedded_blob_counts": {
@@ -260,7 +276,9 @@
   "17b8413e838d": 4,
   "254eba4713f0": 4,
   "2d579f59a494": 3,
+  "35b87db520d1": 0,
   "37128151d939": 4,
+  "379d57ead96a": 4,
   "3a49727f9b57": 3,
   "3a6f9948ab10": 3,
   "3b1cb91feb45": 1,
@@ -268,6 +286,7 @@
   "44eac6e5aa70": 3,
   "44ec8cf2d0f4": 0,
   "48eb7535e9f6": 4,
+  "4aa771451850": 0,
   "4f3ca95dd12d": 4,
   "51e95337f5b1": 12,
   "54612108800f": 1,
@@ -287,6 +306,9 @@
   "a52d4c4bf3f6": 4,
   "a5a9ac1cc6e7": 2,
   "ablate_no_open_no_sq": 3,
+  "b8affce504f4": 4,
+  "ba323a3bc886": 0,
+  "c81e91dda00d": 4,
   "c92d3346dee9": 1,
   "c983bad36ed7": 3,
   "cb511b00bf3d": 0,
@@ -301,10 +323,14 @@
   "e4dd123ef40a": 4,
   "e8813b3720e1": 4,
   "eb6cc6b1751c": 3,
+  "eb8aaea2f5d6": 8,
   "ed06b1fe758b": 3,
   "edea55ab3995": 3,
   "eff2b7d671e3": 0,
-  "f7bace97fed3": 3
+  "f7bace97fed3": 3,
+  "facb08455659": 3,
+  "18f07d13fe10": 0,
+  "69766103a5d9": 0
  },
  "seeds": [
   1650300,

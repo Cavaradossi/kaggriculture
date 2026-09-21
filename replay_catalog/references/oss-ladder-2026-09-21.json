@@ -1,5 +1,5 @@
 {
- "captured_at": "2026-09-21T13:52:36.998639+00:00",
+ "captured_at": "2026-09-21T16:30:11.831888+00:00",
  "source": "python tools/oss_ladder.py a / b / report",
  "kind": "pairwise strength ladder over reproduced agents",
  "seeds": [
@@ -215,6 +215,26 @@
   },
   {
    "vs": [
+    "254eba4713f0",
+    "pipe16"
+   ],
+   "mean_margin_left_minus_right": 0,
+   "clusters": 8,
+   "positive": 0,
+   "games": 16
+  },
+  {
+   "vs": [
+    "254eba4713f0",
+    "v53"
+   ],
+   "mean_margin_left_minus_right": 670,
+   "clusters": 8,
+   "positive": 7,
+   "games": 16
+  },
+  {
+   "vs": [
     "2d579f59a494",
     "pipe16"
    ],
@@ -259,6 +279,26 @@
     "v53"
    ],
    "mean_margin_left_minus_right": 670,
+   "clusters": 8,
+   "positive": 7,
+   "games": 16
+  },
+  {
+   "vs": [
+    "379d57ead96a",
+    "pipe16"
+   ],
+   "mean_margin_left_minus_right": 60,
+   "clusters": 8,
+   "positive": 8,
+   "games": 16
+  },
+  {
+   "vs": [
+    "379d57ead96a",
+    "v53"
+   ],
+   "mean_margin_left_minus_right": 733,
    "clusters": 8,
    "positive": 7,
    "games": 16
@@ -715,6 +755,66 @@
   },
   {
    "vs": [
+    "b8affce504f4",
+    "pipe16"
+   ],
+   "mean_margin_left_minus_right": 63,
+   "clusters": 8,
+   "positive": 8,
+   "games": 16
+  },
+  {
+   "vs": [
+    "b8affce504f4",
+    "v53"
+   ],
+   "mean_margin_left_minus_right": 704,
+   "clusters": 8,
+   "positive": 7,
+   "games": 16
+  },
+  {
+   "vs": [
+    "ba323a3bc886",
+    "pipe16"
+   ],
+   "mean_margin_left_minus_right": -180388,
+   "clusters": 8,
+   "positive": 0,
+   "games": 16
+  },
+  {
+   "vs": [
+    "ba323a3bc886",
+    "v53"
+   ],
+   "mean_margin_left_minus_right": -180256,
+   "clusters": 8,
+   "positive": 0,
+   "games": 16
+  },
+  {
+   "vs": [
+    "c81e91dda00d",
+    "pipe16"
+   ],
+   "mean_margin_left_minus_right": 30,
+   "clusters": 8,
+   "positive": 8,
+   "games": 16
+  },
+  {
+   "vs": [
+    "c81e91dda00d",
+    "v53"
+   ],
+   "mean_margin_left_minus_right": 700,
+   "clusters": 8,
+   "positive": 7,
+   "games": 16
+  },
+  {
+   "vs": [
     "c92d3346dee9",
     "pipe16"
    ],
@@ -895,6 +995,26 @@
   },
   {
    "vs": [
+    "eb8aaea2f5d6",
+    "pipe16"
+   ],
+   "mean_margin_left_minus_right": -36443,
+   "clusters": 8,
+   "positive": 0,
+   "games": 16
+  },
+  {
+   "vs": [
+    "eb8aaea2f5d6",
+    "v53"
+   ],
+   "mean_margin_left_minus_right": -36681,
+   "clusters": 8,
+   "positive": 0,
+   "games": 16
+  },
+  {
+   "vs": [
     "edea55ab3995",
     "pipe16"
    ],
@@ -945,21 +1065,25 @@
   }
  ],
  "bradley_terry": {
-  "3a6f9948ab10": 10.054718594679667,
-  "8899270239d0": 8.533582071689144,
-  "072bb2ca7332": 5.360321941309229,
-  "pipe16": 4.969472417387379,
-  "77d1a9f56e46": 4.606120134194672,
-  "37128151d939": 3.5187427007269085,
-  "v53": 1.9725014117838406,
-  "788aa0492805": 1.366741500330411,
-  "e4dd123ef40a": 0.9891798811512195,
-  "17b8413e838d": 0.6760442664398203,
-  "0178d2945804": 0.19051501606154245,
-  "72f9c0b2a850": 0.19051501606154245,
-  "76995191c6e6": 0.19051501606154245,
-  "8a0984af195c": 0.19051501606154245,
-  "ablate_no_open_no_sq": 0.19051501606154245,
+  "379d57ead96a": 11.736707587848217,
+  "b8affce504f4": 11.736707587848217,
+  "c81e91dda00d": 11.736707587848217,
+  "254eba4713f0": 3.6709257805496507,
+  "3a6f9948ab10": 2.3657798479733025,
+  "8899270239d0": 2.009173244052499,
+  "072bb2ca7332": 1.2650611877458724,
+  "77d1a9f56e46": 1.0881034794313174,
+  "pipe16": 1.051570025584502,
+  "37128151d939": 0.8448200767545223,
+  "v53": 0.5244179686499166,
+  "788aa0492805": 0.32993184148335464,
+  "e4dd123ef40a": 0.24014092844939536,
+  "17b8413e838d": 0.16502231304471607,
+  "0178d2945804": 0.04698610854726033,
+  "72f9c0b2a850": 0.04698610854726033,
+  "76995191c6e6": 0.04698610854726033,
+  "8a0984af195c": 0.04698610854726033,
+  "ablate_no_open_no_sq": 0.04698610854726033,
   "00249415a5f8": 0.0,
   "07e39f3d8500": 0.0,
   "08afd8d9d5ef": 0.0,
@@ -978,6 +1102,7 @@
   "7a0fda1d5203": 0.0,
   "83897dd5df6e": 0.0,
   "a5a9ac1cc6e7": 0.0,
+  "ba323a3bc886": 0.0,
   "c92d3346dee9": 0.0,
   "c983bad36ed7": 0.0,
   "ce5ea20e8067": 0.0,
@@ -986,6 +1111,7 @@
   "dd7147aaa732": 0.0,
   "e1c988dccf2c": 0.0,
   "eb6cc6b1751c": 0.0,
+  "eb8aaea2f5d6": 0.0,
   "edea55ab3995": 0.0,
   "f7bace97fed3": 0.0
  },

@@ -28,18 +28,38 @@ SEEDS = [1650300, 1650301]
 
 
 def load(path, name):
+    """Import a payload, reproducing Kaggle's submission-root import context for multi-file packs."""
     import importlib.util
-    spec = importlib.util.spec_from_file_location(name, str(path))
+    target = Path(path)
+    if not target.is_absolute():
+        target = ROOT / path
+    added = None
+    if target.is_dir():
+        sys.path.insert(0, str(target))
+        added = str(target)
+        target = target / "main.py"
+    spec = importlib.util.spec_from_file_location(name, str(target))
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
-    spec.loader.exec_module(module)
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        if added is not None and added in sys.path:
+            sys.path.remove(added)
     return module
+
+def package_text(path: Path):
+    """A payload is either one file or a submission directory; both need the same reading."""
+    if not path.is_dir():
+        return path.read_text(encoding="utf-8", errors="replace")
+    return chr(10).join(child.read_text(encoding="utf-8", errors="replace")
+                        for child in sorted(path.iterdir()) if child.suffix == ".py")
 
 
 def blobs(path: Path):
     """Hash every string literal longer than 4 kB: baked tapes, route tables, weights."""
     try:
-        tree = ast.parse(path.read_text(encoding="utf-8", errors="replace"))
+        tree = ast.parse(package_text(path))
     except SyntaxError:
         return []
     found = []
@@ -128,7 +148,7 @@ def main():
     if args.emit_only:
         emit(json.loads((OUT / args.out).read_text(encoding="utf-8")))
         return
-    files = sorted(PAYLOADS.glob("*.py"))
+    files = sorted([p for p in PAYLOADS.iterdir() if p.suffix == ".py" or p.is_dir()])
     jobs = [(str(p), "pipe16", seed, seat) for p in files for seed in SEEDS
             for seat in range(args.seats)]
     for name, path in REF.items():

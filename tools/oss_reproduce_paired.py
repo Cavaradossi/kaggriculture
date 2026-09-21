@@ -42,13 +42,25 @@ def play(ours, theirs, seed, seat):
 
 
 def load(path, name):
+    """Import a payload, reproducing Kaggle's submission-root import context for multi-file packs."""
     import importlib.util
-    spec = importlib.util.spec_from_file_location(name, str(path))
+    target = Path(path)
+    if not target.is_absolute():
+        target = ROOT / path
+    added = None
+    if target.is_dir():
+        sys.path.insert(0, str(target))
+        added = str(target)
+        target = target / "main.py"
+    spec = importlib.util.spec_from_file_location(name, str(target))
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
-    spec.loader.exec_module(module)
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        if added is not None and added in sys.path:
+            sys.path.remove(added)
     return module
-
 
 def worker(args):
     payload, seed, seat, examiner = args
