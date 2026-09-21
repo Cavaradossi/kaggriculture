@@ -26,7 +26,7 @@ if ROOT not in sys.path:
 from tools import tape_executor_ppo as ppo
 
 RESULTS_DIR = os.path.join(ROOT, "src", "agent", "experiments", "results",
-                           "ppo_from_bc_executor_20260921")
+                           "shaped_horizon_ppo_20260921")
 POLICY_ONLY = ("embed", "key_bias")
 
 
