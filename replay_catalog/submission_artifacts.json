@@ -423,7 +423,8 @@
       "status": "PENDING",
       "restore_eligible": false,
       "evidence": "src/agent/experiments/results/oss_20260920_v49_screen/decision.json",
-      "note": "Observation challenger uploaded by explicit operator override because the local 8-seed gate is low-power for small effects. Local screen vs V49 was 6W/0D/2L seed clusters, 12W/0D/4L games, 0 crash; this is not a strict promotion-gate pass. Uploaded as 56380562 on 2026-09-20T04:38:43.027000+00:00."
+      "note": "Observation challenger uploaded by explicit operator override because the local 8-seed gate is low-power for small effects. Local screen vs V49 was 6W/0D/2L seed clusters, 12W/0D/4L games, 0 crash; this is not a strict promotion-gate pass. Uploaded as 56380562 on 2026-09-20T04:38:43.027000+00:00.",
+      "fixture": "tests/fixtures/opponents/oss-peak-farm"
     },
     {
       "artifact_id": "ART-OSS-COUNTERING-BIG3-20260920",
@@ -442,7 +443,8 @@
       "status": "PENDING",
       "restore_eligible": false,
       "evidence": "src/agent/experiments/results/oss_20260920_v49_screen/decision.json",
-      "note": "Observation challenger uploaded by explicit operator override because the local 8-seed gate is low-power for small effects. Local screen vs V49 was 5W/0D/3L seed clusters, 10W/0D/6L games, 0 crash; this is not a strict promotion-gate pass. Decoded source and seed-0 behavior digest duplicate laveshjadon/kagriculture-winning-notebook. Uploaded as 56380573 on 2026-09-20T04:39:17.517000+00:00."
+      "note": "Observation challenger uploaded by explicit operator override because the local 8-seed gate is low-power for small effects. Local screen vs V49 was 5W/0D/3L seed clusters, 10W/0D/6L games, 0 crash; this is not a strict promotion-gate pass. Decoded source and seed-0 behavior digest duplicate laveshjadon/kagriculture-winning-notebook. Uploaded as 56380573 on 2026-09-20T04:39:17.517000+00:00.",
+      "fixture": "tests/fixtures/opponents/oss-countering-big3"
     },
     {
       "artifact_id": "ART-OSS-V50-EARLY-YARN-20260920",
@@ -462,7 +464,28 @@
       "status": "PENDING",
       "restore_eligible": false,
       "evidence": "src/agent/experiments/results/oss_20260920_full_refresh/v50_vs_v49.json",
-      "note": "Isolated Ahmed V50 source reproduction. Local screen against V49 was 8W/0D/0L seed clusters, 16W/0D/0L games, 0 crash, Wilson lower 0.6756. Uploaded as 56383801 on 2026-09-20T06:46:54.087000+00:00. Package-level result does not prove v233x or weedlag independent causal value."
+      "note": "Isolated Ahmed V50 source reproduction. Local screen against V49 was 8W/0D/0L seed clusters, 16W/0D/0L games, 0 crash, Wilson lower 0.6756. Uploaded as 56383801 on 2026-09-20T06:46:54.087000+00:00. Package-level result does not prove v233x or weedlag independent causal value.",
+      "fixture": "tests/fixtures/opponents/oss-v50-early-yarn"
+    },
+    {
+      "artifact_id": "ART-OSS-V53-OPENING-SIGNATURE-20260921",
+      "submission_ids": [
+        "56401279"
+      ],
+      "canonical_sha256": "690e61d5353bae3166c11494cbebe31d89390228fe7264d7ef49e6b21c1c3f5f",
+      "canonical_sha256_v1": "0ba30ee162d62bacb3ed74abec4055b51d1646f8aa96062630c0a0943eaf678b",
+      "canonical_sha256_v2": "96c16542c8ca11f0ea7da48c323b4be55573102d979eecde88e9f47bcdfeb387",
+      "canonical_sha256_v3": "690e61d5353bae3166c11494cbebe31d89390228fe7264d7ef49e6b21c1c3f5f",
+      "package_sha256": "a4ccafb698b3ce5dff747881d0b54b0cb9b13fd519d2825f53ff1bd8c473c399",
+      "source_sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+      "source": "dist/oss-v53-opening-signature-20260921.tar.gz",
+      "fixture": "tests/fixtures/opponents/oss-v53-opening-signature",
+      "source_tag": null,
+      "status": "COMPLETE_OBSERVED_CONTINUING",
+      "restore_eligible": false,
+      "behavior_fingerprint": "fingerprint_v1:60ae5b4bbd8b85ed:bea55e1dcdac850b",
+      "evidence": ".research/v53_registry_row_draft.json + .research/community_chassis_20260921/slot_ordering_panel.json",
+      "note": "In-slot latest-two member uploaded 2026-09-20T16:33:42Z as 56401279. Direct adoption of public notebook ahmedberatozer/kaggriculture-v53-opening-signature; not a self-research result. Frozen source now clone-reproducible via the fixture path; package_commit/source_tag remain for the operator ledger pass. restore_eligible stays false until the operator names this artifact id in a restore request."
     }
   ],
   "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
