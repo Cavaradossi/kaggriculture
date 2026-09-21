@@ -71,7 +71,9 @@
     "rule": "this file draws no band. Before the first engine episode, a 32-integer band is chosen as the lowest band at or above 1700000 whose walk reports clean against the registry as it stands at that moment, and the walk artifact is committed in the same commit as the first run. Discovery, validation and holdout are three disjoint bands drawn by that rule in that order, and the holdout stays closed until the validation numbers and the candidate list are frozen.",
     "replay_of_recorded_candidates": "G1 re-runs candidates that were already rejected in the archive. Those seeds are consumed and are labelled UNREGISTERED_POSTHOC_REPLAY of the old extraction, never unseen validation, and G2 and G3 bands may not include them.",
     "prohibition": "no band may re-enter as unseen data, and no card may swap examiner, threshold or split after results",
-    "drawn_for_this_card": "the twenty-four G1 rewrites are drawn on a discovery band, and their seeds may not re-enter as unseen data at G2 or G3. G1 is an audit of a check, not a candidate result, and no G1 number may be quoted as a gain"
+    "drawn_for_this_card": "the twenty-four G1 rewrites are drawn on a discovery band, and their seeds may not re-enter as unseen data at G2 or G3. G1 is an audit of a check, not a candidate result, and no G1 number may be quoted as a gain",
+    "authority": "the walk is the authority, not src/agent/experiments/prereg/seed_registry.json. Measured on this tree at 17:49Z with the channel-safe walker: the walk sees the 64 seeds of card 30's train and validation bands as used while the registry's do_not_reuse declares none of them, and the newly registered 6296-6327 block is the case where both agree. A band the registry does not know is not therefore free; a card that trusted the registry alone could re-play consumed seeds and call the result unseen validation",
+    "registry_row": "this card adds its own bands to do_not_reuse in the record commit, with the card id as the source field, so the central ledger stops drifting from what was played"
   },
   "metrics_primary": [
     "G1: over-rejection rate of the affordability check, being how many rewrites it rejects and how many of those the engine in fact affords to the terminal step, with the first negative day where any are not",
@@ -110,5 +112,13 @@
     "no re-litigating sale timing, order index placement, sale horizon, feed supply, the runtime reserve or the single-quantity edit vocabulary, all closed",
     "no push, merge, tag, upload or slot action, which this round's constraints forbid whatever the outcome"
   ],
-  "attribution_rule": "any gain is booked as open-source parent package plus self-built chain generation and search plus a verified increment, and not as an original strategy. A transplanted recording is not a result and reproducing a public package is not self-research."
+  "attribution_rule": "any gain is booked as open-source parent package plus self-built chain generation and search plus a verified increment, and not as an original strategy. A transplanted recording is not a result and reproducing a public package is not self-research.",
+  "preregistration_amendments": [
+    {
+      "amended_at_utc": "2026-09-21T17:49:00Z",
+      "what_changed": "the split rule now names which ledger wins, and adds a registry row as a deliverable",
+      "measured_reason": "the central registry is stale by at least card 30's 64 seeds, which the walk sees and do_not_reuse does not. No threshold, band, metric or stop condition changed",
+      "not_started_yet": "no episode has been played for this card, so this is a pre-run tightening, not a retrospective edit"
+    }
+  ]
 }
