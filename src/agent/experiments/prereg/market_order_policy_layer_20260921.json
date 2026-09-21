@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "card": "CARD-MARKET-ORDER-POLICY-LAYER-20260921",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "two gates (fresh-band screen G2, confirm band G3) plus the standard release verification",
+  "registered_at_utc": "2026-09-20T16:55:00Z",
+  "branch": "exp/win/market-order-policy-layer",
+  "problem_map_contracts": ["MARKET-01", "LEDGER-FEAS", "EVAL-01", "POLICY-01"],
+  "question": "Can an offline-learned policy over the shipped chassis's own market-order emission (sell quantities per context, order sequence under the abandon-at-zero rule, capped-slot selection) raise paired end-game cash against the shipped router on fresh seeds?",
+
+  "why_this_channel_is_open": [
+    "MODELING.md appendix D (2026-09-20 special action) registered the section 3.3-3.4 absorption and share intervals as a cheap shared-market transfer model and explicitly said: improve policies in batch on the interval model first, then correct with engine pairing. Registered, never consumed.",
+    "PROBLEM_MAP MARKET-01 boundary clause: the public high-score production envelope slices are Observe results and are NOT a falsification of the shared price path value; the contract stayed OPEN / PORTFOLIO_FROZEN.",
+    "Closed neighbours do not cover this surface: the Pipe7 chassis closures tested only monotone whole-window sell resequencing (delayed -0.096 percent, front-loaded -0.345 percent), i.e. schedule shifts of every order together. This card changes per-context quantities and per-step order composition, never tested.",
+    "Cards 13-19 edited tape CONTENT (what is bought, planted, hired); none learned a runtime policy over how the emitted SELL orders are sequenced, sized and truncated.",
+    "Card 18 engine fact (probe实拍, recorded): _commit_unit returns false when the shed lacks the item, and the lockstep loop then sets order_states[player] to None, discarding ALL remaining orders of that turn. The shipped chassis can and does trigger this via advance_sales projection error (observed SELL 24 with delta 0)."
+  ],
+
+  "new_or_modified_layer": "market-order compositor overlay in the shipped entry: a function compose_market_orders(orders, view, state, step, tape) inserted between advance_sales and the MAX_ORDERS truncation of the patched copy of root main.py. It consumes ONE compiled artifact: a quantity-arm table keyed by quantised context plus a sequence-rule id. Context not in the table plays the shipped emission byte-identically. Owner after the card: the entry market layer; the learner lives offline in tools/.",
+
+  "rl_problem_specification": {
+    "agent": "the compiled overlay (literal table + rule id, pure stdlib dict lookups) plus the unchanged shipped tape player; agent memory is the existing DayState, no new persistent state",
+    "environment": "pinned kaggle-environments 1.32.7 kaggriculture, 720 steps, opponent seat filled by a frozen examiner from the shelf, one registered seed per cluster, two seats per seed averaged within cluster",
+    "observation": "online-legal only: step/day/hour, the tape's planned market list for this step, projected own shed stock (existing function), observation.market.prices and observation.market.inventory (both public, verified in the pinned engine), current order count against MAX_ORDERS. BUY orders and worker actions are never touched.",
+    "action": "per emitted SELL order: quantity arm from {planned, shed_capped=min(planned, projected shed), half, hold}; plus one per-step sequence rule id from {shipped_order, value_desc, quantity_asc, in_stock_first}. Truncation to MAX_ORDERS keeps prefix under the chosen sequence.",
+    "reward": "terminal own money (engine semantics); the learning signal is the PAIRED difference against the shipped control at the same seed and examiner, so the cluster-level return is the paired margin delta",
+    "return_and_discount": "finite horizon, gamma = 1, no intermediate shaping; credit is assigned at the block level by re-running whole seasons with one block changed (full feedback over the arm menu, not sampled returns)",
+    "policy_value_model": "policy = context-to-arm table; value of an arm in a block = mean paired cash difference over training clusters with that arm applied and all other blocks frozen (coordinate quantities); the interval-transfer model of MODELING 3.3-3.4 only PROPOSES candidate arms, it never labels them",
+    "transition_termination": "engine step function; termination at DONE/718; overlay never alters worker actions so tape-to-state coupling is unchanged",
+    "exploration_exploitation": "the engine is deterministic for a fixed seed, so exploration is exhaustive over the registered arm menu on the training band, not stochastic; exploitation is the greedy coordinate table used at evaluation",
+    "learning_algorithm": "behaviour-clone warm start (all contexts play planned/shipped, byte-identical to control by construction), then deterministic coordinate ascent: one pass over 4 sequence-rule arms, then one pass per (product x day-quartile) block choosing the quantity arm by mean paired gain; ties keep the shipped arm",
+    "hyperparameters": {
+      "context_quantisation": "product (9) x day quartile (days 0-7, 8-15, 16-23, 24-29) x price-ratio bucket vs base price {low lt 0.8, mid, high gt 1.2} x market-inventory bucket {thirsty lt 5000, normal, saturated gt 9500}",
+      "quantity_arms_per_context": 4,
+      "sequence_rule_arms": 4,
+      "coordinate_sweeps": 2,
+      "min_clusters_per_block_decision": 8,
+      "fallback": "table miss plays shipped emission; any exception plays shipped emission; step 718 liquidation and all BUY orders are untouched by the overlay"
+    },
+    "evaluation_metrics_and_deployment_constraints": "p50/p95/p99 overlay time per turn must stay under 1 ms on top of the shipped player (dict lookups only); zero crashes and zero illegal actions; canonical package hash and fixed-probe behavior fingerprint differ from the control; model content hash, input schema (context key grammar) and action schema recorded in the compiled artifact"
+  },
+
+  "fixed_parent_and_controls": {
+    "parent": "Git shipped entry at main ancestor 39e6268 (shop-router-0909, 13 tapes, actions.json unchanged)",
+    "promotion_control": "the same entry with the overlay table EMPTY must be byte-identical to the shipped package (identity parity gate)",
+    "examiners": {
+      "training_and_screen": "tests/fixtures/opponents/king-buy30-sell25/main.py (frozen shelf row)",
+      "confirm": "tests/fixtures/submissions/tschinkel/main.py as the heterogeneous examiner, king family not used alone for confirmation"
+    }
+  },
+
+  "single_behaviour_change": "only the SELL order emission path; worker action sequences, BUY orders, plan routing, advance_sales rule and step-718 liquidation are untouched",
+
+  "data_splits_and_seed_bands": {
+    "train_label_band": "1050000-1050015 (label consumption; the trained table may cite these clusters)",
+    "screen_band": "1050016-1050031 (evaluation consumption; 16 fresh clusters, dual seat)",
+    "confirm_band": "1050032-1050063 (32 fresh clusters, dual seat, tschinkel examiner)",
+    "walk_evidence": "tools/mission_chain_seed_walk.py 1050000 1050100 returned band_clean true (1012 files scanned, 2026-09-20T16:50Z)"
+  },
+
+  "gates": {
+    "G0_parity_and_instrument": "empty table yields byte-identical actions at every step against the shipped package on 2 clusters x both seats; determinism probe: the full screen arm run twice in two fresh processes agrees verbatim; overlay latency p99 under 1 ms measured in the run",
+    "G1_learner_fit": "coordinate ascent runs on the train band only; report per-block mean paired gains and the resulting table size; no upload-grade conclusion from train band",
+    "G2_screen": "trained table vs shipped control, 16 fresh clusters dual seat, king examiner: mean paired cash difference >= +2000 AND one-sided 95 percent lower bound > 0 AND zero crash/illegal AND positive on at least 11 of 16 clusters",
+    "G3_confirm": "32 fresh clusters dual seat, tschinkel examiner: mean paired difference > 0 with one-sided 95 percent lower bound > 0; only confirmation can authorise packaging",
+    "release": "SUBMIT_CHECKLIST plus the four extra upload rules (prereg first, strict closed-loop gates, behavior identity under the same probe protocol, live latest-two and quota read); today's quota after the V53 upload is 1 remaining, upload day is a later day by design"
+  },
+
+  "budget": "episode cost measured at 5.6 s single core (tape player plus engine); label grid approx (4 sequence arms + 36 blocks x 3 quantity arms) x 8 clusters x 2 seats approx 1900 episodes; screen 64 clusters x 2 arms x 2 seats = 256; confirm 256; total hard cap 3000 engine episodes, wall clock cap 2.5 h at 8-12 spawn workers adapted to free memory; any overrun is disclosed in the decision file",
+
+  "stop_conditions": [
+    "1. G0 identity parity not achievable in place within three fix attempts: stop, label UNREGISTERED instrument failure, keep ledgers, no outcome numbers are produced at all",
+    "2. G2 fails either the +2000 mean line or the positive-lower-bound line: DECIDED, no G3, no packaging; this prices the market-order emission surface under this context grammar and closes the appendix D interface as consumed",
+    "3. G2 passes but G3 fails: DECIDED_NO_CONFIRMED_GAIN, report the screen/confirm divergence, no packaging",
+    "4. If the census shows the shipped emission aborts zero orders on every training cluster AND all four sequence rules and all quantity arms are exactly zero-difference, the context grammar is declared too coarse and the card stops with that census as the falsifier instead of silently reporting no gain"
+  ],
+
+  "known_negative_knowledge_this_card_must_not_relitigate": [
+    "monotone whole-window sell resequencing on Pipe7 chassis (both directions closed)",
+    "milk inventory hold and later-sell knob patches (closed)",
+    "OPP-01 tile-shift/wheat-hold consumer E6 ablation (closed on a different layer; this card conditions on market inventory, an unconditioned public channel)",
+    "plan-to-tape content generation cards 14-19 (this card generates NO new plan; it only re-emits the shipped tape's own sell orders)"
+  ],
+
+  "deliverables": [
+    "tools/market_order_layer_overlay.py (the patchable overlay, shared by evaluator and compiler)",
+    "tools/market_order_policy_learn.py (arm grid runner plus coordinate-ascent learner, resumable jsonl ledgers)",
+    "a compiled candidate package folder with policy table artifact and its content hash",
+    "src/agent/experiments/results/market_order_policy_layer_20260921/ (g0, train grid, screen, confirm, decision.json)",
+    "order-abandonment census (count of turns where a zero-inventory commit killed remaining orders) reported per arm, retained as part of the decision evidence"
+  ]
+}
