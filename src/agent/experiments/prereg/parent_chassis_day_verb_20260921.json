@@ -82,5 +82,28 @@
     "no tape editing and no season-plan generation, both priced closed by earlier cards",
     "no worker displacement, which card 31 measured as catastrophic",
     "no upload authorized by A0"
+  ],
+  "amendments": [
+    {
+      "id": "A0-instrument-correction-1",
+      "amended_at_utc": "2026-09-21T11:45:48Z",
+      "class": "instrument correction inside A0, not a new gate and not a new band",
+      "what_changed": "the per-day cash split is now taken from the engine itself through tools/market_cash_recorder.py, and the corrected run covers the full frozen band 1160000 to 1160015 instead of the 1160000 to 1160007 the first reading used",
+      "why_the_recorded_columns_cannot_answer_the_open_question": "A0 located the gap in days 26 to 29 but could not say whether the chassis earns it or the entry fails to spend it, because the request-side columns price a sell against the previous snapshot's published price and ignore both the unit-by-unit price path and every cost, so they can only bound the revenue side",
+      "why_the_obvious_offline_instrument_was_rejected": "a queue replay from the recording was written and measured before being discarded: over a full paired game it drifts on 169 of 718 steps, worst 5818 coins, because a turn's field verbs run before its market phase, so a sell can be filled by produce harvested in the same turn and the snapshot before the turn cannot see it. The instrument and its tests were removed rather than patched, since the missing quantity is not recoverable from a recording",
+      "what_makes_the_accepted_instrument_exact": "money moves in three engine functions only, _commit_unit, _do_hire and _do_buy_land, all reached only from _process_market, so watching those three attributes every coin to an order class with no arithmetic duplicated here. Its validity gate is the cash identity: the coins recorded for one farm in one day must equal that farm's observed change in cash over the same day, for both seats",
+      "instrument_reading_before_any_measurement": "one full paired game at seed 1160000 recorded 4840 coin movements and 177 refused orders and satisfied the identity on all 60 seat-days; the same game reproduces the rewards the first reading recorded, 104606 for the entry and 109221 for the package",
+      "defect_found_in_the_committed_instrument": "the tool as committed in the readings commit carried a leftover line that raised KeyError on any BUY_PRODUCT order, so that commit cannot reproduce the ledger committed beside it; the ledger came from the earlier instrument commit. The line is removed and the order branch now has a regression test",
+      "unchanged_by_this_amendment": "the reachable-component stop line of +3000 coins per cluster, the definition of reachable as the market channel or a verb on the tile a worker already stands on, the A2 band 1160016 to 1160031 which stays unopened, and the A3 reservation"
+    },
+    {
+      "id": "A0-instrument-correction-2",
+      "amended_at_utc": "2026-09-21T12:02:00Z",
+      "class": "instrument correction inside A0, same band and same seeds, not a new gate",
+      "what_changed": "each seat-day bucket now also keeps realized revenue, units sold and refused sells per product, and the band 1160000 to 1160015 was replayed with that instrument",
+      "why": "the first split reading put the terminal-window revenue gap at +7546 coins per cluster and showed it resolves into +4539 of extra goods against +3007 of better prices on the same goods, but only in aggregate. Those two components have opposite consequences for this card: extra goods is field work, which the verb balance says is mostly walking and therefore movement-bound and excluded by the reachability rule, while a same-product price difference is the market channel itself and is exactly what A1 would have to build. A single coins-per-unit figure cannot tell selling other products from selling the same products at a better moment, so the reading could not decide A1 and the per-product columns were added",
+      "what_is_reused": "the same 32 paired arms on the same 16 seeds and both seat orders; the recorded rewards, the daily cash identity and the refusal counts are checked to come out as in the first replay, so the added columns did not change what was played",
+      "unchanged_by_this_amendment": "the +3000 reachable line, the reachability definition, the A2 band 1160016 to 1160031 which stays unopened, and the A3 reservation"
+    }
   ]
 }

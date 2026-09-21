@@ -2,11 +2,12 @@
 
 The repository entry and the adopted public package are run against each other on the same
 seeds and both seats, and each game is decomposed into a per-day profile: cash, shed, land,
-hires, every unit verb by product, and every market order with the inventory it was quoted
-against. Differences are then split by whether reaching them needs only the market channel or
-a verb on the tile a worker already stands on, versus moving a worker somewhere else. That
-split matters because displacement was measured at -11 to -13 percent on this chassis, so a
-difference that can only be captured by walking a worker is recorded, not built.
+hires, every unit verb by product, every market order as submitted, and the coins the engine
+itself moved, split into sale revenue against spending on seed, goods, animals, hires and land.
+Differences are then split by whether reaching them needs only the market channel or a verb on
+the tile a worker already stands on, versus moving a worker somewhere else. That split matters
+because displacement was measured at -11 to -13 percent on this chassis, so a difference that can
+only be captured by walking a worker is recorded, not built.
 
 Writes one JSON line per (seed, seat, arm) so an interrupted run can resume, and never reads a
 partial file as a result.
@@ -29,6 +30,7 @@ if str(ROOT) not in sys.path:
 from kaggle_environments import make  # noqa: E402
 
 from tools.isolated_file_agent import IsolatedFileAgent  # noqa: E402
+from tools.market_cash_recorder import recording, cash_summary  # noqa: E402
 
 MOVEMENT_VERBS = {"NORTH", "SOUTH", "EAST", "WEST"}
 REQUIRES_DIFFERENT_TILE = {"PLANT", "BUILD_COOP", "BUILD_PASTURE", "PLACE", "DIG"}
@@ -99,11 +101,11 @@ def decompose(steps, seat):
                 item = str(order[1])
                 quantity = max(0, int(order[2] or 0))
                 market["buy_wheat"] += quantity
-                # Costs are not re-derived here. The engine quotes a buy at the post-buy
-                # inventory and can refuse on cash or capacity, so the exact split lives in
-                # tools/terminal_exit_replay.py, which is validated against real steps;
-                # duplicating that arithmetic in two places is how a silent drift starts.
-                market["cash_out_unresolved"] += quantity
+                # No cost is derived here. The engine quotes a buy at the post-buy inventory and
+                # can refuse on cash or capacity, and a turn's field verbs can fill a sell the
+                # previous snapshot could not see, so the coin-exact split comes from watching the
+                # engine itself in tools/market_cash_recorder.py. This column is only the request
+                # side; duplicating that arithmetic here is how a silent drift starts.
         final = steps[min(step, len(steps) - 1)][seat]["observation"]["farms"][seat]
         bucket["money_end"] = float(final["money"])
     return {day: _plain(bucket) for day, bucket in sorted(profile.items())}
@@ -127,18 +129,23 @@ def play_pair(seed, first_is_parent, parent_path, chassis_path):
     with IsolatedFileAgent(parent_path) as parent, IsolatedFileAgent(chassis_path) as chassis:
         agents = [parent, chassis] if first_is_parent else [chassis, parent]
         env = make("kaggriculture", configuration={"seed": seed})
-        env.run(agents)
+        with recording() as rows:
+            env.run(agents)
     steps = [ [{ "observation": state.observation, "action": state.action,
                 "status": state.status, "reward": state.reward} for state in step ]
               for step in env.steps ]
     parent_seat = 0 if first_is_parent else 1
+    split = cash_summary(rows, steps)
     return {
         "seed": seed, "parent_seat": parent_seat,
         "parent_reward": steps[-1][parent_seat]["reward"],
         "chassis_reward": steps[-1][1 - parent_seat]["reward"],
         "statuses": [steps[-1][parent_seat]["status"], steps[-1][1 - parent_seat]["status"]],
+        "cash_checks": split["checks"],
         "parent_profile": decompose(steps, parent_seat),
         "chassis_profile": decompose(steps, 1 - parent_seat),
+        "parent_cash": split["days"][str(parent_seat)],
+        "chassis_cash": split["days"][str(1 - parent_seat)],
     }
 
 

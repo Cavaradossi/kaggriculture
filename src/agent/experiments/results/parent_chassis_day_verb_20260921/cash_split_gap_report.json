@@ -1,0 +1,4309 @@
+{
+  "kind": "parent_chassis_gap_report",
+  "captured_at": "2026-09-21T12:01:39.851704+00:00",
+  "source": "python tools/parent_chassis_gap_report.py --ledger src\\agent\\experiments\\results\\parent_chassis_day_verb_20260921\\cash_split_ledger.jsonl",
+  "correction": "attribution.json computed its daily column with a formula that mixed the chassis end level with the parent own-day gain; that file stays for the audit trail and this report supersedes its daily reading",
+  "clusters": 16,
+  "instrument_checks": {
+    "arms": 32,
+    "arms_with_checks": 32,
+    "arms_daily_identity_ok": 32,
+    "seat_days_checked": 1920,
+    "coin_movements_recorded": 170101,
+    "orders_refused": 6070,
+    "statuses": [
+      "DONE"
+    ]
+  },
+  "per_cluster": [
+    {
+      "seed": 1160000,
+      "margin_parent_minus_chassis": -4615.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 381.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": 118.0,
+        "10": 1221.0,
+        "11": -486.0,
+        "12": 1116.0,
+        "13": -727.0,
+        "14": -8.0,
+        "15": -342.0,
+        "16": 472.0,
+        "17": 437.0,
+        "18": -646.0,
+        "19": 652.0,
+        "20": -42.0,
+        "21": -710.0,
+        "22": -116.0,
+        "23": 99.0,
+        "24": 9.0,
+        "25": 6.0,
+        "26": 4828.0,
+        "27": -3937.0,
+        "28": 4960.0,
+        "29": -2385.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 144.0,
+        "12": 1995.0,
+        "15": 918.0,
+        "20": 1791.0,
+        "25": 1079.0,
+        "29": 4545.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 18.0,
+        "movement": 108.0,
+        "needs_different_tile": 4.0,
+        "other": 56.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 10.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -11.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16916.0,
+        "EGG": -7986.0,
+        "FERTILIZER": -9995.0,
+        "MELON": -6000.0,
+        "MILK": -8010.0,
+        "STRAWBERRY": -5953.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16857.0,
+        "WOOL": -5996.0
+      },
+      "sell_quoted_value": {
+        "chassis": 69647.0,
+        "parent": 80664.0
+      },
+      "buy_wheat_units": {
+        "chassis": 252.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 258.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 129069.0,
+        "spend_product": -7223.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -3630.0,
+        "spend_land": -3000.0,
+        "units_sold": 1535.0,
+        "orders_refused": 122.0,
+        "spend_total": -27463.0,
+        "net": 101606.0,
+        "revenue_by_item": {
+          "CARROT": 4394.0,
+          "EGG": 4057.0,
+          "FERTILIZER": 14942.0,
+          "MELON": 14267.0,
+          "MILK": 15351.0,
+          "STRAWBERRY": 55429.0,
+          "WHEAT": 10645.0,
+          "WOOL": 9984.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 78.0,
+          "FERTILIZER": 342.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 304.0,
+          "WOOL": 161.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 11.0,
+          "FERTILIZER": 22.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 20.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 21103.0,
+        "spend_product": -24.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -750.0,
+        "spend_land": 0.0,
+        "units_sold": 417.0,
+        "orders_refused": 103.0,
+        "spend_total": -1124.0,
+        "net": 19979.0,
+        "revenue_by_item": {
+          "CARROT": 4394.0,
+          "EGG": 1394.0,
+          "FERTILIZER": 221.0,
+          "MILK": 316.0,
+          "STRAWBERRY": 10460.0,
+          "WHEAT": 3484.0,
+          "WOOL": 834.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 26.0,
+          "FERTILIZER": 53.0,
+          "MILK": 59.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 36.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 10.0,
+          "FERTILIZER": 18.0,
+          "MELON": 6.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 135331.0,
+        "spend_product": -7604.0,
+        "spend_seed": -6810.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -4596.0,
+        "spend_land": -3000.0,
+        "units_sold": 1619.0,
+        "orders_refused": 55.0,
+        "spend_total": -29110.0,
+        "net": 106221.0,
+        "revenue_by_item": {
+          "CARROT": 6756.0,
+          "EGG": 4406.0,
+          "FERTILIZER": 14540.0,
+          "MELON": 14267.0,
+          "MILK": 15426.0,
+          "STRAWBERRY": 54942.0,
+          "WHEAT": 14508.0,
+          "WOOL": 10486.0
+        },
+        "units_by_item": {
+          "CARROT": 131.0,
+          "EGG": 85.0,
+          "FERTILIZER": 336.0,
+          "MELON": 72.0,
+          "MILK": 197.0,
+          "STRAWBERRY": 247.0,
+          "WHEAT": 404.0,
+          "WOOL": 147.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 15.0,
+          "MILK": 12.0,
+          "STRAWBERRY": 12.0,
+          "WHEAT": 4.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 25314.0,
+        "spend_product": -113.0,
+        "spend_seed": -470.0,
+        "spend_animal": 0.0,
+        "spend_hire": -1216.0,
+        "spend_land": 0.0,
+        "units_sold": 483.0,
+        "orders_refused": 14.0,
+        "spend_total": -1799.0,
+        "net": 23515.0,
+        "revenue_by_item": {
+          "CARROT": 6756.0,
+          "EGG": 972.0,
+          "FERTILIZER": 156.0,
+          "MILK": 257.0,
+          "STRAWBERRY": 10408.0,
+          "WHEAT": 5598.0,
+          "WOOL": 1167.0
+        },
+        "units_by_item": {
+          "CARROT": 131.0,
+          "EGG": 18.0,
+          "FERTILIZER": 58.0,
+          "MILK": 35.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 167.0,
+          "WOOL": 27.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 6.0,
+          "MILK": 3.0,
+          "WHEAT": 1.0,
+          "WOOL": 1.0
+        }
+      }
+    },
+    {
+      "seed": 1160001,
+      "margin_parent_minus_chassis": -5341.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 583.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": 116.0,
+        "10": 1169.0,
+        "11": -615.0,
+        "12": 626.0,
+        "13": -125.0,
+        "14": -749.0,
+        "15": -274.0,
+        "16": 450.0,
+        "17": 99.0,
+        "18": 304.0,
+        "19": 368.0,
+        "20": 551.0,
+        "21": -491.0,
+        "22": -607.0,
+        "23": 615.0,
+        "24": -98.0,
+        "25": 135.0,
+        "26": 1172.0,
+        "27": 579.0,
+        "28": 2629.0,
+        "29": -1214.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 344.0,
+        "12": 1524.0,
+        "15": 376.0,
+        "20": 2148.0,
+        "25": 1702.0,
+        "29": 4868.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 21.0,
+        "movement": 92.0,
+        "needs_different_tile": 2.0,
+        "other": 51.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -1.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16952.0,
+        "EGG": -7926.0,
+        "FERTILIZER": -9996.0,
+        "MELON": -6000.0,
+        "MILK": -8009.0,
+        "STRAWBERRY": -5963.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16828.0,
+        "WOOL": -6026.0
+      },
+      "sell_quoted_value": {
+        "chassis": 54543.0,
+        "parent": 56806.0
+      },
+      "buy_wheat_units": {
+        "chassis": 243.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 257.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 46,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 95204.0,
+        "spend_product": -7379.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -3630.0,
+        "spend_land": -3000.0,
+        "units_sold": 1535.0,
+        "orders_refused": 122.0,
+        "spend_total": -27619.0,
+        "net": 67585.0,
+        "revenue_by_item": {
+          "CARROT": 2288.0,
+          "EGG": 4694.0,
+          "FERTILIZER": 15238.0,
+          "MELON": 14425.0,
+          "MILK": 17576.0,
+          "STRAWBERRY": 20789.0,
+          "WHEAT": 12411.0,
+          "WOOL": 7783.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 78.0,
+          "FERTILIZER": 342.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 304.0,
+          "WOOL": 161.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 11.0,
+          "FERTILIZER": 22.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 20.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 16502.0,
+        "spend_product": -27.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -750.0,
+        "spend_land": 0.0,
+        "units_sold": 416.0,
+        "orders_refused": 103.0,
+        "spend_total": -1127.0,
+        "net": 15375.0,
+        "revenue_by_item": {
+          "CARROT": 2288.0,
+          "EGG": 1609.0,
+          "FERTILIZER": 260.0,
+          "MILK": 5008.0,
+          "STRAWBERRY": 1665.0,
+          "WHEAT": 4723.0,
+          "WOOL": 949.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 26.0,
+          "FERTILIZER": 53.0,
+          "MILK": 58.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 36.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 10.0,
+          "FERTILIZER": 18.0,
+          "MELON": 6.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 101635.0,
+        "spend_product": -7902.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -6900.0,
+        "spend_hire": -4397.0,
+        "spend_land": -3000.0,
+        "units_sold": 1634.0,
+        "orders_refused": 55.0,
+        "spend_total": -28709.0,
+        "net": 72926.0,
+        "revenue_by_item": {
+          "CARROT": 2618.0,
+          "EGG": 9457.0,
+          "FERTILIZER": 14493.0,
+          "MELON": 14079.0,
+          "MILK": 14403.0,
+          "STRAWBERRY": 21233.0,
+          "WHEAT": 18146.0,
+          "WOOL": 7206.0
+        },
+        "units_by_item": {
+          "CARROT": 95.0,
+          "EGG": 158.0,
+          "FERTILIZER": 333.0,
+          "MELON": 72.0,
+          "MILK": 183.0,
+          "STRAWBERRY": 241.0,
+          "WHEAT": 436.0,
+          "WOOL": 116.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 1.0,
+          "FERTILIZER": 15.0,
+          "MILK": 16.0,
+          "STRAWBERRY": 10.0,
+          "WHEAT": 3.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 20382.0,
+        "spend_product": -90.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -928.0,
+        "spend_land": 0.0,
+        "units_sold": 491.0,
+        "orders_refused": 12.0,
+        "spend_total": -1368.0,
+        "net": 19014.0,
+        "revenue_by_item": {
+          "CARROT": 2618.0,
+          "EGG": 2417.0,
+          "FERTILIZER": 192.0,
+          "MILK": 4185.0,
+          "STRAWBERRY": 2093.0,
+          "WHEAT": 7690.0,
+          "WOOL": 1187.0
+        },
+        "units_by_item": {
+          "CARROT": 95.0,
+          "EGG": 39.0,
+          "FERTILIZER": 58.0,
+          "MILK": 45.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 181.0,
+          "WOOL": 26.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 1.0,
+          "FERTILIZER": 6.0,
+          "MILK": 3.0,
+          "WOOL": 1.0
+        }
+      }
+    },
+    {
+      "seed": 1160002,
+      "margin_parent_minus_chassis": -4556.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 383.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": 119.0,
+        "10": 1304.0,
+        "11": -390.0,
+        "12": 853.0,
+        "13": -468.0,
+        "14": -121.0,
+        "15": -238.0,
+        "16": 282.0,
+        "17": -74.0,
+        "18": 230.0,
+        "19": 103.0,
+        "20": 384.0,
+        "21": -965.0,
+        "22": 114.0,
+        "23": -120.0,
+        "24": 265.0,
+        "25": -189.0,
+        "26": 4881.0,
+        "27": -3216.0,
+        "28": 4967.0,
+        "29": -3169.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 147.0,
+        "12": 1914.0,
+        "15": 1087.0,
+        "20": 2012.0,
+        "25": 1117.0,
+        "29": 4580.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 11.0,
+        "movement": 99.0,
+        "needs_different_tile": 4.0,
+        "other": 51.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -1.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16951.0,
+        "EGG": -7988.0,
+        "FERTILIZER": -9994.0,
+        "MELON": -6000.0,
+        "MILK": -7978.0,
+        "STRAWBERRY": -5958.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16819.0,
+        "WOOL": -6020.0
+      },
+      "sell_quoted_value": {
+        "chassis": 70584.0,
+        "parent": 79340.0
+      },
+      "buy_wheat_units": {
+        "chassis": 247.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 257.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 127482.0,
+        "spend_product": -7270.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -3630.0,
+        "spend_land": -3000.0,
+        "units_sold": 1535.0,
+        "orders_refused": 122.0,
+        "spend_total": -27510.0,
+        "net": 99972.0,
+        "revenue_by_item": {
+          "CARROT": 3759.0,
+          "EGG": 4324.0,
+          "FERTILIZER": 15063.0,
+          "MELON": 14267.0,
+          "MILK": 14908.0,
+          "STRAWBERRY": 56205.0,
+          "WHEAT": 11425.0,
+          "WOOL": 7531.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 78.0,
+          "FERTILIZER": 342.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 304.0,
+          "WOOL": 161.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 11.0,
+          "FERTILIZER": 22.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 20.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 21378.0,
+        "spend_product": -26.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -750.0,
+        "spend_land": 0.0,
+        "units_sold": 416.0,
+        "orders_refused": 103.0,
+        "spend_total": -1126.0,
+        "net": 20252.0,
+        "revenue_by_item": {
+          "CARROT": 3759.0,
+          "EGG": 1465.0,
+          "FERTILIZER": 237.0,
+          "MILK": 638.0,
+          "STRAWBERRY": 10336.0,
+          "WHEAT": 4061.0,
+          "WOOL": 882.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 26.0,
+          "FERTILIZER": 53.0,
+          "MILK": 58.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 36.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 10.0,
+          "FERTILIZER": 18.0,
+          "MELON": 6.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 133395.0,
+        "spend_product": -7860.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -4397.0,
+        "spend_land": -3000.0,
+        "units_sold": 1628.0,
+        "orders_refused": 54.0,
+        "spend_total": -28867.0,
+        "net": 104528.0,
+        "revenue_by_item": {
+          "CARROT": 4339.0,
+          "EGG": 4718.0,
+          "FERTILIZER": 14688.0,
+          "MELON": 14267.0,
+          "MILK": 15832.0,
+          "STRAWBERRY": 55355.0,
+          "WHEAT": 16951.0,
+          "WOOL": 7245.0
+        },
+        "units_by_item": {
+          "CARROT": 97.0,
+          "EGG": 85.0,
+          "FERTILIZER": 339.0,
+          "MELON": 72.0,
+          "MILK": 229.0,
+          "STRAWBERRY": 245.0,
+          "WHEAT": 445.0,
+          "WOOL": 116.0
+        },
+        "refused_by_item": {
+          "EGG": 2.0,
+          "FERTILIZER": 14.0,
+          "MILK": 12.0,
+          "STRAWBERRY": 11.0,
+          "WHEAT": 3.0,
+          "WOOL": 12.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 25058.0,
+        "spend_product": -89.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -928.0,
+        "spend_land": 0.0,
+        "units_sold": 488.0,
+        "orders_refused": 13.0,
+        "spend_total": -1367.0,
+        "net": 23691.0,
+        "revenue_by_item": {
+          "CARROT": 4339.0,
+          "EGG": 1128.0,
+          "FERTILIZER": 173.0,
+          "MILK": 796.0,
+          "STRAWBERRY": 10348.0,
+          "WHEAT": 7150.0,
+          "WOOL": 1124.0
+        },
+        "units_by_item": {
+          "CARROT": 97.0,
+          "EGG": 20.0,
+          "FERTILIZER": 59.0,
+          "MILK": 45.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 194.0,
+          "WOOL": 26.0
+        },
+        "refused_by_item": {
+          "EGG": 2.0,
+          "FERTILIZER": 6.0,
+          "MILK": 3.0,
+          "WOOL": 2.0
+        }
+      }
+    },
+    {
+      "seed": 1160003,
+      "margin_parent_minus_chassis": -6097.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 380.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": 95.0,
+        "10": 850.0,
+        "11": -781.0,
+        "12": 1315.0,
+        "13": -943.0,
+        "14": 191.0,
+        "15": -1213.0,
+        "16": -6.0,
+        "17": 450.0,
+        "18": 2592.0,
+        "19": 992.0,
+        "20": 952.0,
+        "21": -736.0,
+        "22": -409.0,
+        "23": 474.0,
+        "24": 93.0,
+        "25": -449.0,
+        "26": 3456.0,
+        "27": -2014.0,
+        "28": 4859.0,
+        "29": -3693.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 120.0,
+        "12": 1504.0,
+        "15": -461.0,
+        "20": 4519.0,
+        "25": 3492.0,
+        "29": 6100.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 41.0,
+        "movement": 83.0,
+        "needs_different_tile": 4.0,
+        "other": 17.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -1.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16952.0,
+        "EGG": -8043.0,
+        "FERTILIZER": -9993.0,
+        "MELON": -6000.0,
+        "MILK": -7965.0,
+        "STRAWBERRY": -5947.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16868.0,
+        "WOOL": -5958.0
+      },
+      "sell_quoted_value": {
+        "chassis": 93442.0,
+        "parent": 104445.0
+      },
+      "buy_wheat_units": {
+        "chassis": 237.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 256.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 159010.0,
+        "spend_product": -7216.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -3630.0,
+        "spend_land": -3000.0,
+        "units_sold": 1535.0,
+        "orders_refused": 122.0,
+        "spend_total": -27456.0,
+        "net": 131554.0,
+        "revenue_by_item": {
+          "CARROT": 2986.0,
+          "EGG": 4211.0,
+          "FERTILIZER": 14899.0,
+          "MELON": 14267.0,
+          "MILK": 44636.0,
+          "STRAWBERRY": 45727.0,
+          "WHEAT": 11902.0,
+          "WOOL": 20382.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 78.0,
+          "FERTILIZER": 342.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 304.0,
+          "WOOL": 161.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 11.0,
+          "FERTILIZER": 22.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 20.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 24670.0,
+        "spend_product": -22.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -750.0,
+        "spend_land": 0.0,
+        "units_sold": 416.0,
+        "orders_refused": 103.0,
+        "spend_total": -1122.0,
+        "net": 23548.0,
+        "revenue_by_item": {
+          "CARROT": 2986.0,
+          "EGG": 1468.0,
+          "FERTILIZER": 181.0,
+          "MILK": 7274.0,
+          "STRAWBERRY": 7835.0,
+          "WHEAT": 4508.0,
+          "WOOL": 418.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 26.0,
+          "FERTILIZER": 53.0,
+          "MILK": 58.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 36.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 10.0,
+          "FERTILIZER": 18.0,
+          "MELON": 6.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 166716.0,
+        "spend_product": -7547.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7700.0,
+        "spend_hire": -4308.0,
+        "spend_land": -3000.0,
+        "units_sold": 1602.0,
+        "orders_refused": 54.0,
+        "spend_total": -29065.0,
+        "net": 137651.0,
+        "revenue_by_item": {
+          "CARROT": 3376.0,
+          "FERTILIZER": 14537.0,
+          "MELON": 14267.0,
+          "MILK": 45108.0,
+          "STRAWBERRY": 45551.0,
+          "WHEAT": 15557.0,
+          "WOOL": 28320.0
+        },
+        "units_by_item": {
+          "CARROT": 95.0,
+          "FERTILIZER": 341.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 247.0,
+          "WHEAT": 393.0,
+          "WOOL": 209.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 8.0,
+          "FERTILIZER": 12.0,
+          "MILK": 11.0,
+          "STRAWBERRY": 14.0,
+          "WHEAT": 3.0,
+          "WOOL": 5.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 27499.0,
+        "spend_product": -68.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -928.0,
+        "spend_land": 0.0,
+        "units_sold": 486.0,
+        "orders_refused": 13.0,
+        "spend_total": -1346.0,
+        "net": 26153.0,
+        "revenue_by_item": {
+          "CARROT": 3376.0,
+          "FERTILIZER": 150.0,
+          "MILK": 7325.0,
+          "STRAWBERRY": 7870.0,
+          "WHEAT": 7593.0,
+          "WOOL": 1185.0
+        },
+        "units_by_item": {
+          "CARROT": 95.0,
+          "FERTILIZER": 61.0,
+          "MILK": 56.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 187.0,
+          "WOOL": 40.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 3.0,
+          "FERTILIZER": 5.0,
+          "MILK": 3.0,
+          "WOOL": 1.0
+        }
+      }
+    },
+    {
+      "seed": 1160004,
+      "margin_parent_minus_chassis": -12290.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 29.0,
+        "7": -29.0,
+        "11": 2.0,
+        "12": -3542.0,
+        "13": -368.0,
+        "14": -1259.0,
+        "15": -2888.0,
+        "16": 1793.0,
+        "17": -1658.0,
+        "18": 8292.0,
+        "19": -198.0,
+        "20": -198.0,
+        "21": 4875.0,
+        "22": 349.0,
+        "23": -1611.0,
+        "24": 6444.0,
+        "25": -2347.0,
+        "26": 738.0,
+        "27": 2959.0,
+        "28": 1264.0,
+        "29": -347.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 19.0,
+        "9": -10.0,
+        "12": -3550.0,
+        "15": -8065.0,
+        "20": -34.0,
+        "25": 7676.0,
+        "29": 12290.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 323.0,
+        "movement": 177.0,
+        "needs_different_tile": 28.0,
+        "other": 38.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": 0.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16962.0,
+        "EGG": -8018.0,
+        "FERTILIZER": -9927.0,
+        "MELON": -6000.0,
+        "MILK": -8009.0,
+        "STRAWBERRY": -5954.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16845.0,
+        "WOOL": -5853.0
+      },
+      "sell_quoted_value": {
+        "chassis": 68387.0,
+        "parent": 71283.0
+      },
+      "buy_wheat_units": {
+        "chassis": 333.0,
+        "parent": 196.0
+      },
+      "hires_per_season": {
+        "chassis": 291.0,
+        "parent": 265.0
+      },
+      "shed_peak": {
+        "chassis": 28,
+        "parent": 33
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 105420.0,
+        "spend_product": -6574.0,
+        "spend_seed": -6470.0,
+        "spend_animal": -7900.0,
+        "spend_hire": -4850.0,
+        "spend_land": -3000.0,
+        "units_sold": 1485.0,
+        "orders_refused": 125.0,
+        "spend_total": -28794.0,
+        "net": 76626.0,
+        "revenue_by_item": {
+          "CARROT": 3789.0,
+          "FERTILIZER": 12688.0,
+          "MELON": 14267.0,
+          "MILK": 9738.0,
+          "STRAWBERRY": 3717.0,
+          "WHEAT": 12144.0,
+          "WOOL": 49077.0
+        },
+        "units_by_item": {
+          "CARROT": 75.0,
+          "FERTILIZER": 319.0,
+          "MELON": 72.0,
+          "MILK": 191.0,
+          "STRAWBERRY": 238.0,
+          "WHEAT": 312.0,
+          "WOOL": 278.0
+        },
+        "refused_by_item": {
+          "CARROT": 20.0,
+          "EGG": 13.0,
+          "FERTILIZER": 17.0,
+          "MELON": 6.0,
+          "MILK": 18.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 21.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 15693.0,
+        "spend_product": -1018.0,
+        "spend_seed": -360.0,
+        "spend_animal": 0.0,
+        "spend_hire": -839.0,
+        "spend_land": 0.0,
+        "units_sold": 420.0,
+        "orders_refused": 111.0,
+        "spend_total": -2217.0,
+        "net": 13476.0,
+        "revenue_by_item": {
+          "CARROT": 3789.0,
+          "FERTILIZER": 67.0,
+          "MILK": 3785.0,
+          "STRAWBERRY": 264.0,
+          "WHEAT": 5744.0,
+          "WOOL": 2044.0
+        },
+        "units_by_item": {
+          "CARROT": 75.0,
+          "FERTILIZER": 56.0,
+          "MILK": 52.0,
+          "STRAWBERRY": 36.0,
+          "WHEAT": 142.0,
+          "WOOL": 59.0
+        },
+        "refused_by_item": {
+          "CARROT": 20.0,
+          "EGG": 13.0,
+          "FERTILIZER": 16.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 7.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 133641.0,
+        "spend_product": -11125.0,
+        "spend_seed": -6470.0,
+        "spend_animal": -10900.0,
+        "spend_hire": -9230.0,
+        "spend_land": -7000.0,
+        "units_sold": 1741.0,
+        "orders_refused": 37.0,
+        "spend_total": -44725.0,
+        "net": 88916.0,
+        "revenue_by_item": {
+          "CARROT": 4074.0,
+          "FERTILIZER": 13603.0,
+          "MELON": 14267.0,
+          "MILK": 8774.0,
+          "STRAWBERRY": 4135.0,
+          "WHEAT": 16798.0,
+          "WOOL": 71990.0
+        },
+        "units_by_item": {
+          "CARROT": 81.0,
+          "FERTILIZER": 370.0,
+          "MELON": 72.0,
+          "MILK": 163.0,
+          "STRAWBERRY": 245.0,
+          "WHEAT": 426.0,
+          "WOOL": 384.0
+        },
+        "refused_by_item": {
+          "CARROT": 2.0,
+          "FERTILIZER": 9.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 4.0,
+          "WHEAT": 1.0,
+          "WOOL": 11.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 21826.0,
+        "spend_product": -1783.0,
+        "spend_seed": -360.0,
+        "spend_animal": 0.0,
+        "spend_hire": -1593.0,
+        "spend_land": 0.0,
+        "units_sold": 522.0,
+        "orders_refused": 12.0,
+        "spend_total": -3736.0,
+        "net": 18090.0,
+        "revenue_by_item": {
+          "CARROT": 4074.0,
+          "FERTILIZER": 77.0,
+          "MILK": 3003.0,
+          "STRAWBERRY": 311.0,
+          "WHEAT": 8496.0,
+          "WOOL": 5865.0
+        },
+        "units_by_item": {
+          "CARROT": 81.0,
+          "FERTILIZER": 63.0,
+          "MILK": 45.0,
+          "STRAWBERRY": 43.0,
+          "WHEAT": 209.0,
+          "WOOL": 81.0
+        },
+        "refused_by_item": {
+          "CARROT": 2.0,
+          "FERTILIZER": 6.0,
+          "MILK": 2.0,
+          "STRAWBERRY": 1.0,
+          "WOOL": 1.0
+        }
+      }
+    },
+    {
+      "seed": 1160005,
+      "margin_parent_minus_chassis": -5228.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 29.0,
+        "7": -29.0,
+        "12": 3813.0,
+        "13": -238.0,
+        "14": -954.0,
+        "15": -2604.0,
+        "16": 2495.0,
+        "17": -2309.0,
+        "18": 650.0,
+        "19": 380.0,
+        "20": 70.0,
+        "21": -54.0,
+        "22": 275.0,
+        "23": -1080.0,
+        "24": -36.0,
+        "25": 487.0,
+        "26": 448.0,
+        "27": 1289.0,
+        "28": 3415.0,
+        "29": -808.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 19.0,
+        "9": -10.0,
+        "12": 3803.0,
+        "15": 7.0,
+        "20": 1293.0,
+        "25": 885.0,
+        "29": 5229.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 21.0,
+        "movement": 120.0,
+        "needs_different_tile": -1.0,
+        "other": 28.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": 0.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16959.0,
+        "EGG": -8018.0,
+        "FERTILIZER": -9988.0,
+        "MELON": -6000.0,
+        "MILK": -8005.0,
+        "STRAWBERRY": -5977.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16817.0,
+        "WOOL": -5969.0
+      },
+      "sell_quoted_value": {
+        "chassis": 66256.0,
+        "parent": 65146.0
+      },
+      "buy_wheat_units": {
+        "chassis": 254.0,
+        "parent": 196.0
+      },
+      "hires_per_season": {
+        "chassis": 273.0,
+        "parent": 265.0
+      },
+      "shed_peak": {
+        "chassis": 28,
+        "parent": 33
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 106535.0,
+        "spend_product": -6853.0,
+        "spend_seed": -6470.0,
+        "spend_animal": -7900.0,
+        "spend_hire": -4850.0,
+        "spend_land": -3000.0,
+        "units_sold": 1485.0,
+        "orders_refused": 125.0,
+        "spend_total": -29073.0,
+        "net": 77462.0,
+        "revenue_by_item": {
+          "CARROT": 2925.0,
+          "FERTILIZER": 13547.0,
+          "MELON": 14267.0,
+          "MILK": 12806.0,
+          "STRAWBERRY": 19226.0,
+          "WHEAT": 12785.0,
+          "WOOL": 30979.0
+        },
+        "units_by_item": {
+          "CARROT": 75.0,
+          "FERTILIZER": 319.0,
+          "MELON": 72.0,
+          "MILK": 191.0,
+          "STRAWBERRY": 238.0,
+          "WHEAT": 312.0,
+          "WOOL": 278.0
+        },
+        "refused_by_item": {
+          "CARROT": 20.0,
+          "EGG": 13.0,
+          "FERTILIZER": 17.0,
+          "MELON": 6.0,
+          "MILK": 18.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 21.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 17923.0,
+        "spend_product": -1088.0,
+        "spend_seed": -360.0,
+        "spend_animal": 0.0,
+        "spend_hire": -839.0,
+        "spend_land": 0.0,
+        "units_sold": 420.0,
+        "orders_refused": 111.0,
+        "spend_total": -2287.0,
+        "net": 15636.0,
+        "revenue_by_item": {
+          "CARROT": 2925.0,
+          "FERTILIZER": 176.0,
+          "MILK": 6708.0,
+          "STRAWBERRY": 1518.0,
+          "WHEAT": 6127.0,
+          "WOOL": 469.0
+        },
+        "units_by_item": {
+          "CARROT": 75.0,
+          "FERTILIZER": 56.0,
+          "MILK": 52.0,
+          "STRAWBERRY": 36.0,
+          "WHEAT": 142.0,
+          "WOOL": 59.0
+        },
+        "refused_by_item": {
+          "CARROT": 20.0,
+          "EGG": 13.0,
+          "FERTILIZER": 16.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 7.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 113719.0,
+        "spend_product": -7623.0,
+        "spend_seed": -6470.0,
+        "spend_animal": -7900.0,
+        "spend_hire": -6036.0,
+        "spend_land": -3000.0,
+        "units_sold": 1597.0,
+        "orders_refused": 35.0,
+        "spend_total": -31029.0,
+        "net": 82690.0,
+        "revenue_by_item": {
+          "CARROT": 3386.0,
+          "FERTILIZER": 13267.0,
+          "MELON": 14267.0,
+          "MILK": 11912.0,
+          "STRAWBERRY": 20026.0,
+          "WHEAT": 19006.0,
+          "WOOL": 31855.0
+        },
+        "units_by_item": {
+          "CARROT": 88.0,
+          "FERTILIZER": 321.0,
+          "MELON": 72.0,
+          "MILK": 163.0,
+          "STRAWBERRY": 245.0,
+          "WHEAT": 455.0,
+          "WOOL": 253.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "FERTILIZER": 7.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 4.0,
+          "WOOL": 13.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 22692.0,
+        "spend_product": -1137.0,
+        "spend_seed": -360.0,
+        "spend_animal": 0.0,
+        "spend_hire": -1216.0,
+        "spend_land": 0.0,
+        "units_sold": 502.0,
+        "orders_refused": 10.0,
+        "spend_total": -2713.0,
+        "net": 19979.0,
+        "revenue_by_item": {
+          "CARROT": 3386.0,
+          "FERTILIZER": 178.0,
+          "MILK": 5772.0,
+          "STRAWBERRY": 2553.0,
+          "WHEAT": 9822.0,
+          "WOOL": 981.0
+        },
+        "units_by_item": {
+          "CARROT": 88.0,
+          "FERTILIZER": 61.0,
+          "MILK": 45.0,
+          "STRAWBERRY": 44.0,
+          "WHEAT": 226.0,
+          "WOOL": 38.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "FERTILIZER": 5.0,
+          "MILK": 1.0,
+          "WOOL": 3.0
+        }
+      }
+    },
+    {
+      "seed": 1160006,
+      "margin_parent_minus_chassis": -4712.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 285.0,
+        "7": -343.0,
+        "8": 563.0,
+        "9": 869.0,
+        "10": -638.0,
+        "11": -271.0,
+        "12": 2862.0,
+        "13": -1472.0,
+        "14": -2536.0,
+        "15": -1475.0,
+        "16": 3863.0,
+        "17": -1123.0,
+        "18": 2045.0,
+        "19": -955.0,
+        "20": 611.0,
+        "21": -509.0,
+        "22": 489.0,
+        "23": -785.0,
+        "24": 348.0,
+        "25": -1498.0,
+        "26": 17.0,
+        "27": 1252.0,
+        "28": 3756.0,
+        "29": -657.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 1394.0,
+        "12": 3347.0,
+        "15": -2136.0,
+        "20": 2305.0,
+        "25": 350.0,
+        "29": 4718.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 13.0,
+        "movement": 6.0,
+        "needs_different_tile": 4.0,
+        "other": 102.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": -3.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": 2.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -17961.0,
+        "EGG": -9070.0,
+        "FERTILIZER": -18007.0,
+        "MELON": -7000.0,
+        "MILK": -9066.0,
+        "STRAWBERRY": -12988.0,
+        "TOMATO": -7000.0,
+        "WHEAT": -23857.0,
+        "WOOL": -11357.0
+      },
+      "sell_quoted_value": {
+        "chassis": 66471.0,
+        "parent": 62406.0
+      },
+      "buy_wheat_units": {
+        "chassis": 240.0,
+        "parent": 166.0
+      },
+      "hires_per_season": {
+        "chassis": 271.0,
+        "parent": 265.0
+      },
+      "shed_peak": {
+        "chassis": 25,
+        "parent": 35
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 118025.0,
+        "spend_product": -5406.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7900.0,
+        "spend_hire": -4973.0,
+        "spend_land": -3000.0,
+        "units_sold": 1484.0,
+        "orders_refused": 243.0,
+        "spend_total": -27789.0,
+        "net": 90236.0,
+        "revenue_by_item": {
+          "CARROT": 3533.0,
+          "FERTILIZER": 14045.0,
+          "MELON": 14278.0,
+          "MILK": 28588.0,
+          "STRAWBERRY": 20488.0,
+          "WHEAT": 10645.0,
+          "WOOL": 26448.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "FERTILIZER": 337.0,
+          "MELON": 72.0,
+          "MILK": 191.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 279.0,
+          "WOOL": 272.0
+        },
+        "refused_by_item": {
+          "CARROT": 20.0,
+          "EGG": 24.0,
+          "FERTILIZER": 25.0,
+          "MELON": 7.0,
+          "MILK": 42.0,
+          "STRAWBERRY": 26.0,
+          "TOMATO": 7.0,
+          "WHEAT": 32.0,
+          "WOOL": 59.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 16779.0,
+        "spend_product": -14.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -839.0,
+        "spend_land": 0.0,
+        "units_sold": 401.0,
+        "orders_refused": 124.0,
+        "spend_total": -1203.0,
+        "net": 15576.0,
+        "revenue_by_item": {
+          "CARROT": 3533.0,
+          "FERTILIZER": 117.0,
+          "MILK": 5438.0,
+          "STRAWBERRY": 482.0,
+          "WHEAT": 4282.0,
+          "WOOL": 2927.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "FERTILIZER": 55.0,
+          "MILK": 41.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 62.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 14.0,
+          "FERTILIZER": 16.0,
+          "MELON": 6.0,
+          "MILK": 20.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 18.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 125436.0,
+        "spend_product": -7459.0,
+        "spend_seed": -6470.0,
+        "spend_animal": -7900.0,
+        "spend_hire": -5659.0,
+        "spend_land": -3000.0,
+        "units_sold": 1573.0,
+        "orders_refused": 38.0,
+        "spend_total": -30488.0,
+        "net": 94948.0,
+        "revenue_by_item": {
+          "CARROT": 3400.0,
+          "FERTILIZER": 13169.0,
+          "MELON": 14231.0,
+          "MILK": 28104.0,
+          "STRAWBERRY": 20726.0,
+          "WHEAT": 15902.0,
+          "WOOL": 29904.0
+        },
+        "units_by_item": {
+          "CARROT": 83.0,
+          "FERTILIZER": 321.0,
+          "MELON": 72.0,
+          "MILK": 191.0,
+          "STRAWBERRY": 245.0,
+          "WHEAT": 410.0,
+          "WOOL": 251.0
+        },
+        "refused_by_item": {
+          "CARROT": 2.0,
+          "FERTILIZER": 7.0,
+          "MILK": 11.0,
+          "STRAWBERRY": 4.0,
+          "WOOL": 14.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 22399.0,
+        "spend_product": -1029.0,
+        "spend_seed": -360.0,
+        "spend_animal": 0.0,
+        "spend_hire": -1072.0,
+        "spend_land": 0.0,
+        "units_sold": 498.0,
+        "orders_refused": 12.0,
+        "spend_total": -2461.0,
+        "net": 19938.0,
+        "revenue_by_item": {
+          "CARROT": 3400.0,
+          "FERTILIZER": 114.0,
+          "MILK": 6121.0,
+          "STRAWBERRY": 894.0,
+          "WHEAT": 8281.0,
+          "WOOL": 3589.0
+        },
+        "units_by_item": {
+          "CARROT": 83.0,
+          "FERTILIZER": 61.0,
+          "MILK": 45.0,
+          "STRAWBERRY": 44.0,
+          "WHEAT": 212.0,
+          "WOOL": 53.0
+        },
+        "refused_by_item": {
+          "CARROT": 2.0,
+          "FERTILIZER": 5.0,
+          "MILK": 2.0,
+          "WOOL": 3.0
+        }
+      }
+    },
+    {
+      "seed": 1160007,
+      "margin_parent_minus_chassis": -19886.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 285.0,
+        "7": -343.0,
+        "8": 563.0,
+        "9": 830.0,
+        "10": -638.0,
+        "11": -271.0,
+        "12": 2848.0,
+        "13": -1399.0,
+        "14": -2428.0,
+        "15": -1049.0,
+        "16": 3378.0,
+        "17": -1167.0,
+        "18": -3366.0,
+        "19": -743.0,
+        "20": 22.0,
+        "21": -551.0,
+        "22": 446.0,
+        "23": -846.0,
+        "24": -787.0,
+        "25": -46.0,
+        "26": 5975.0,
+        "27": 2256.0,
+        "28": 12421.0,
+        "29": 4694.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 1355.0,
+        "12": 3294.0,
+        "15": -1582.0,
+        "20": -3458.0,
+        "25": -5242.0,
+        "29": 20104.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 113.0,
+        "movement": 104.0,
+        "needs_different_tile": 24.0,
+        "other": 188.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": -3.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "TOMATO": 10.0,
+        "WHEAT": 2.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -17963.0,
+        "EGG": -9070.0,
+        "FERTILIZER": -18013.0,
+        "MELON": -7000.0,
+        "MILK": -9062.0,
+        "STRAWBERRY": -12988.0,
+        "TOMATO": -6920.0,
+        "WHEAT": -23858.0,
+        "WOOL": -11372.0
+      },
+      "sell_quoted_value": {
+        "chassis": 61130.0,
+        "parent": 58097.0
+      },
+      "buy_wheat_units": {
+        "chassis": 244.0,
+        "parent": 166.0
+      },
+      "hires_per_season": {
+        "chassis": 282.0,
+        "parent": 264.0
+      },
+      "shed_peak": {
+        "chassis": 25,
+        "parent": 35
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 107484.0,
+        "spend_product": -5405.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7900.0,
+        "spend_hire": -4939.0,
+        "spend_land": -3000.0,
+        "units_sold": 1484.0,
+        "orders_refused": 243.0,
+        "spend_total": -27754.0,
+        "net": 79730.0,
+        "revenue_by_item": {
+          "CARROT": 3890.0,
+          "FERTILIZER": 14026.0,
+          "MELON": 14278.0,
+          "MILK": 17486.0,
+          "STRAWBERRY": 18896.0,
+          "WHEAT": 11451.0,
+          "WOOL": 27457.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "FERTILIZER": 337.0,
+          "MELON": 72.0,
+          "MILK": 191.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 279.0,
+          "WOOL": 272.0
+        },
+        "refused_by_item": {
+          "CARROT": 20.0,
+          "EGG": 24.0,
+          "FERTILIZER": 25.0,
+          "MELON": 7.0,
+          "MILK": 42.0,
+          "STRAWBERRY": 26.0,
+          "TOMATO": 7.0,
+          "WHEAT": 32.0,
+          "WOOL": 59.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 14903.0,
+        "spend_product": -16.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -839.0,
+        "spend_land": 0.0,
+        "units_sold": 401.0,
+        "orders_refused": 124.0,
+        "spend_total": -1205.0,
+        "net": 13698.0,
+        "revenue_by_item": {
+          "CARROT": 3890.0,
+          "FERTILIZER": 137.0,
+          "MILK": 410.0,
+          "STRAWBERRY": 1395.0,
+          "WHEAT": 4856.0,
+          "WOOL": 4215.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "FERTILIZER": 55.0,
+          "MILK": 41.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 62.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 14.0,
+          "FERTILIZER": 16.0,
+          "MELON": 6.0,
+          "MILK": 20.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 18.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 137650.0,
+        "spend_product": -7599.0,
+        "spend_seed": -6970.0,
+        "spend_animal": -7900.0,
+        "spend_hire": -8565.0,
+        "spend_land": -7000.0,
+        "units_sold": 1625.0,
+        "orders_refused": 42.0,
+        "spend_total": -38034.0,
+        "net": 99616.0,
+        "revenue_by_item": {
+          "CARROT": 3624.0,
+          "FERTILIZER": 13156.0,
+          "MELON": 14231.0,
+          "MILK": 17196.0,
+          "STRAWBERRY": 18334.0,
+          "TOMATO": 24209.0,
+          "WHEAT": 17024.0,
+          "WOOL": 29876.0
+        },
+        "units_by_item": {
+          "CARROT": 80.0,
+          "FERTILIZER": 312.0,
+          "MELON": 72.0,
+          "MILK": 186.0,
+          "STRAWBERRY": 244.0,
+          "TOMATO": 80.0,
+          "WHEAT": 405.0,
+          "WOOL": 246.0
+        },
+        "refused_by_item": {
+          "CARROT": 2.0,
+          "FERTILIZER": 8.0,
+          "MILK": 12.0,
+          "STRAWBERRY": 4.0,
+          "WHEAT": 2.0,
+          "WOOL": 14.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 42735.0,
+        "spend_product": -1113.0,
+        "spend_seed": -360.0,
+        "spend_animal": 0.0,
+        "spend_hire": -2436.0,
+        "spend_land": 0.0,
+        "units_sold": 543.0,
+        "orders_refused": 15.0,
+        "spend_total": -3909.0,
+        "net": 38826.0,
+        "revenue_by_item": {
+          "CARROT": 3624.0,
+          "FERTILIZER": 118.0,
+          "MILK": 682.0,
+          "STRAWBERRY": 1546.0,
+          "TOMATO": 24209.0,
+          "WHEAT": 8997.0,
+          "WOOL": 3559.0
+        },
+        "units_by_item": {
+          "CARROT": 80.0,
+          "FERTILIZER": 52.0,
+          "MILK": 40.0,
+          "STRAWBERRY": 44.0,
+          "TOMATO": 80.0,
+          "WHEAT": 205.0,
+          "WOOL": 42.0
+        },
+        "refused_by_item": {
+          "CARROT": 2.0,
+          "FERTILIZER": 6.0,
+          "MILK": 2.0,
+          "WHEAT": 2.0,
+          "WOOL": 3.0
+        }
+      }
+    },
+    {
+      "seed": 1160008,
+      "margin_parent_minus_chassis": -7034.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 383.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": 94.0,
+        "10": 830.0,
+        "11": -708.0,
+        "12": 1116.0,
+        "13": -705.0,
+        "14": -20.0,
+        "15": -894.0,
+        "16": 123.0,
+        "17": 3020.0,
+        "18": 164.0,
+        "19": 356.0,
+        "20": 272.0,
+        "21": -132.0,
+        "22": -50.0,
+        "23": 1191.0,
+        "24": -77.0,
+        "25": -165.0,
+        "26": 240.0,
+        "27": 1059.0,
+        "28": 1670.0,
+        "29": -422.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 122.0,
+        "12": 1360.0,
+        "15": -259.0,
+        "20": 3676.0,
+        "25": 4443.0,
+        "29": 6990.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 28.0,
+        "movement": 93.0,
+        "needs_different_tile": 4.0,
+        "other": 40.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -1.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16952.0,
+        "EGG": -8047.0,
+        "FERTILIZER": -9993.0,
+        "MELON": -6000.0,
+        "MILK": -7984.0,
+        "STRAWBERRY": -5965.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16830.0,
+        "WOOL": -5935.0
+      },
+      "sell_quoted_value": {
+        "chassis": 57693.0,
+        "parent": 56761.0
+      },
+      "buy_wheat_units": {
+        "chassis": 244.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 257.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 97173.0,
+        "spend_product": -7337.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -3630.0,
+        "spend_land": -3000.0,
+        "units_sold": 1535.0,
+        "orders_refused": 122.0,
+        "spend_total": -27577.0,
+        "net": 69596.0,
+        "revenue_by_item": {
+          "CARROT": 3674.0,
+          "EGG": 4464.0,
+          "FERTILIZER": 15113.0,
+          "MELON": 14267.0,
+          "MILK": 20256.0,
+          "STRAWBERRY": 7030.0,
+          "WHEAT": 12155.0,
+          "WOOL": 20214.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 78.0,
+          "FERTILIZER": 342.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 304.0,
+          "WOOL": 161.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 11.0,
+          "FERTILIZER": 22.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 20.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 14026.0,
+        "spend_product": -25.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -750.0,
+        "spend_land": 0.0,
+        "units_sold": 416.0,
+        "orders_refused": 103.0,
+        "spend_total": -1125.0,
+        "net": 12901.0,
+        "revenue_by_item": {
+          "CARROT": 3674.0,
+          "EGG": 1550.0,
+          "FERTILIZER": 227.0,
+          "MILK": 3471.0,
+          "STRAWBERRY": 187.0,
+          "WHEAT": 4580.0,
+          "WOOL": 337.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 26.0,
+          "FERTILIZER": 53.0,
+          "MILK": 58.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 36.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 10.0,
+          "FERTILIZER": 18.0,
+          "MELON": 6.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 106242.0,
+        "spend_product": -8005.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7700.0,
+        "spend_hire": -4397.0,
+        "spend_land": -3000.0,
+        "units_sold": 1614.0,
+        "orders_refused": 55.0,
+        "spend_total": -29612.0,
+        "net": 76630.0,
+        "revenue_by_item": {
+          "CARROT": 4158.0,
+          "FERTILIZER": 14724.0,
+          "MELON": 14267.0,
+          "MILK": 20047.0,
+          "STRAWBERRY": 7848.0,
+          "WHEAT": 17339.0,
+          "WOOL": 27859.0
+        },
+        "units_by_item": {
+          "CARROT": 95.0,
+          "FERTILIZER": 341.0,
+          "MELON": 72.0,
+          "MILK": 218.0,
+          "STRAWBERRY": 247.0,
+          "WHEAT": 427.0,
+          "WOOL": 214.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 8.0,
+          "FERTILIZER": 12.0,
+          "MILK": 13.0,
+          "STRAWBERRY": 8.0,
+          "WHEAT": 4.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 16851.0,
+        "spend_product": -81.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -928.0,
+        "spend_land": 0.0,
+        "units_sold": 483.0,
+        "orders_refused": 13.0,
+        "spend_total": -1359.0,
+        "net": 15492.0,
+        "revenue_by_item": {
+          "CARROT": 4158.0,
+          "FERTILIZER": 169.0,
+          "MILK": 3385.0,
+          "STRAWBERRY": 523.0,
+          "WHEAT": 7545.0,
+          "WOOL": 1071.0
+        },
+        "units_by_item": {
+          "CARROT": 95.0,
+          "FERTILIZER": 60.0,
+          "MILK": 53.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 183.0,
+          "WOOL": 45.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 3.0,
+          "FERTILIZER": 5.0,
+          "MILK": 3.0,
+          "WOOL": 1.0
+        }
+      }
+    },
+    {
+      "seed": 1160009,
+      "margin_parent_minus_chassis": -25518.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 29.0,
+        "6": 382.0,
+        "7": -436.0,
+        "8": -60.0,
+        "9": 92.0,
+        "10": 980.0,
+        "11": -786.0,
+        "12": -6067.0,
+        "13": -969.0,
+        "14": 147.0,
+        "15": -1381.5,
+        "16": -197.0,
+        "17": 297.5,
+        "18": 11261.5,
+        "19": 1080.5,
+        "20": 763.5,
+        "21": 4098.5,
+        "22": 152.0,
+        "23": 1531.5,
+        "24": 4194.5,
+        "25": 1696.5,
+        "26": 2689.5,
+        "27": 3504.0,
+        "28": 5851.5,
+        "29": -3337.5
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 19.0,
+        "9": -3.0,
+        "12": -5876.0,
+        "15": -8080.0,
+        "20": 5126.0,
+        "25": 16800.0,
+        "29": 25507.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 352.0,
+        "movement": 180.0,
+        "needs_different_tile": 33.5,
+        "other": 56.5
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 8.5,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -10.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16933.5,
+        "EGG": -8039.0,
+        "FERTILIZER": -9933.0,
+        "MELON": -6000.0,
+        "MILK": -7957.0,
+        "STRAWBERRY": -5934.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16904.5,
+        "WOOL": -5846.5
+      },
+      "sell_quoted_value": {
+        "chassis": 100956.0,
+        "parent": 102445.0
+      },
+      "buy_wheat_units": {
+        "chassis": 331.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 278.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 157965.5,
+        "spend_product": -6847.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -3630.0,
+        "spend_land": -3000.0,
+        "units_sold": 1535.0,
+        "orders_refused": 122.0,
+        "spend_total": -27087.0,
+        "net": 130878.5,
+        "revenue_by_item": {
+          "CARROT": 3042.0,
+          "EGG": 3623.0,
+          "FERTILIZER": 13782.0,
+          "MELON": 14267.0,
+          "MILK": 35273.0,
+          "STRAWBERRY": 41600.0,
+          "WHEAT": 9559.5,
+          "WOOL": 36819.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 78.0,
+          "FERTILIZER": 342.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 304.0,
+          "WOOL": 161.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 11.0,
+          "FERTILIZER": 22.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 20.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 28690.0,
+        "spend_product": -12.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -750.0,
+        "spend_land": 0.0,
+        "units_sold": 416.0,
+        "orders_refused": 103.0,
+        "spend_total": -1112.0,
+        "net": 27578.0,
+        "revenue_by_item": {
+          "CARROT": 3042.0,
+          "EGG": 1139.0,
+          "FERTILIZER": 62.0,
+          "MILK": 6269.0,
+          "STRAWBERRY": 6974.0,
+          "WHEAT": 2843.0,
+          "WOOL": 8361.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 26.0,
+          "FERTILIZER": 53.0,
+          "MILK": 58.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 36.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 10.0,
+          "FERTILIZER": 18.0,
+          "MELON": 6.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 198575.5,
+        "spend_product": -10483.0,
+        "spend_seed": -6795.0,
+        "spend_animal": -10700.0,
+        "spend_hire": -7201.0,
+        "spend_land": -7000.0,
+        "units_sold": 1761.5,
+        "orders_refused": 53.0,
+        "spend_total": -42179.0,
+        "net": 156396.5,
+        "revenue_by_item": {
+          "CARROT": 3965.0,
+          "FERTILIZER": 15050.0,
+          "MELON": 14267.0,
+          "MILK": 35853.0,
+          "STRAWBERRY": 41700.5,
+          "WHEAT": 11135.0,
+          "WOOL": 76605.0
+        },
+        "units_by_item": {
+          "CARROT": 112.5,
+          "FERTILIZER": 399.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 251.0,
+          "WHEAT": 353.0,
+          "WOOL": 329.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 8.0,
+          "FERTILIZER": 9.0,
+          "MILK": 13.0,
+          "STRAWBERRY": 15.0,
+          "WHEAT": 3.5,
+          "WOOL": 3.5
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 38848.0,
+        "spend_product": -556.5,
+        "spend_seed": -635.0,
+        "spend_animal": 0.0,
+        "spend_hire": -1360.0,
+        "spend_land": 0.0,
+        "units_sold": 507.0,
+        "orders_refused": 10.5,
+        "spend_total": -2551.5,
+        "net": 36296.5,
+        "revenue_by_item": {
+          "CARROT": 3965.0,
+          "FERTILIZER": 78.0,
+          "MILK": 6195.0,
+          "STRAWBERRY": 6777.5,
+          "WHEAT": 4004.5,
+          "WOOL": 17828.0
+        },
+        "units_by_item": {
+          "CARROT": 112.5,
+          "FERTILIZER": 66.0,
+          "MILK": 56.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 149.5,
+          "WOOL": 76.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 3.0,
+          "MILK": 4.0,
+          "WOOL": 0.5
+        }
+      }
+    },
+    {
+      "seed": 1160010,
+      "margin_parent_minus_chassis": -8772.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 380.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": 218.0,
+        "10": 1250.0,
+        "11": -581.0,
+        "12": 1304.0,
+        "13": -917.0,
+        "14": 159.0,
+        "15": -584.0,
+        "16": 273.0,
+        "17": -73.0,
+        "18": 221.0,
+        "19": 1146.0,
+        "20": 546.0,
+        "21": -1235.0,
+        "22": 62.0,
+        "23": 1743.0,
+        "24": 5.0,
+        "25": 1055.0,
+        "26": 1287.0,
+        "27": -739.0,
+        "28": 4809.0,
+        "29": -1262.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 243.0,
+        "12": 2216.0,
+        "15": 874.0,
+        "20": 2987.0,
+        "25": 4617.0,
+        "29": 8712.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 30.0,
+        "movement": 108.0,
+        "needs_different_tile": 4.0,
+        "other": 44.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 9.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -10.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16920.0,
+        "EGG": -7986.0,
+        "FERTILIZER": -9994.0,
+        "MELON": -6000.0,
+        "MILK": -7944.0,
+        "STRAWBERRY": -5945.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16862.0,
+        "WOOL": -6036.0
+      },
+      "sell_quoted_value": {
+        "chassis": 79042.0,
+        "parent": 86242.0
+      },
+      "buy_wheat_units": {
+        "chassis": 252.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 258.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 139623.0,
+        "spend_product": -7222.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -3630.0,
+        "spend_land": -3000.0,
+        "units_sold": 1535.0,
+        "orders_refused": 122.0,
+        "spend_total": -27462.0,
+        "net": 112161.0,
+        "revenue_by_item": {
+          "CARROT": 4095.0,
+          "EGG": 3788.0,
+          "FERTILIZER": 14946.0,
+          "MELON": 14267.0,
+          "MILK": 51271.0,
+          "STRAWBERRY": 34657.0,
+          "WHEAT": 11135.0,
+          "WOOL": 5464.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 78.0,
+          "FERTILIZER": 342.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 304.0,
+          "WOOL": 161.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 11.0,
+          "FERTILIZER": 22.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 20.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 26285.0,
+        "spend_product": -24.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -750.0,
+        "spend_land": 0.0,
+        "units_sold": 416.0,
+        "orders_refused": 103.0,
+        "spend_total": -1124.0,
+        "net": 25161.0,
+        "revenue_by_item": {
+          "CARROT": 4095.0,
+          "EGG": 1186.0,
+          "FERTILIZER": 220.0,
+          "MILK": 13903.0,
+          "STRAWBERRY": 2923.0,
+          "WHEAT": 3910.0,
+          "WOOL": 48.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 26.0,
+          "FERTILIZER": 53.0,
+          "MILK": 58.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 36.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 10.0,
+          "FERTILIZER": 18.0,
+          "MELON": 6.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 149930.0,
+        "spend_product": -7601.0,
+        "spend_seed": -6800.0,
+        "spend_animal": -7000.0,
+        "spend_hire": -4596.0,
+        "spend_land": -3000.0,
+        "units_sold": 1622.0,
+        "orders_refused": 60.0,
+        "spend_total": -28997.0,
+        "net": 120933.0,
+        "revenue_by_item": {
+          "CARROT": 6068.0,
+          "EGG": 4295.0,
+          "FERTILIZER": 14532.0,
+          "MELON": 14267.0,
+          "MILK": 55065.0,
+          "STRAWBERRY": 35302.0,
+          "WHEAT": 14870.0,
+          "WOOL": 5531.0
+        },
+        "units_by_item": {
+          "CARROT": 127.0,
+          "EGG": 87.0,
+          "FERTILIZER": 338.0,
+          "MELON": 72.0,
+          "MILK": 266.0,
+          "STRAWBERRY": 245.0,
+          "WHEAT": 400.0,
+          "WOOL": 87.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 16.0,
+          "MILK": 11.0,
+          "STRAWBERRY": 15.0,
+          "WHEAT": 3.0,
+          "WOOL": 12.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 31285.0,
+        "spend_product": -113.0,
+        "spend_seed": -640.0,
+        "spend_animal": 0.0,
+        "spend_hire": -1216.0,
+        "spend_land": 0.0,
+        "units_sold": 499.0,
+        "orders_refused": 14.0,
+        "spend_total": -1969.0,
+        "net": 29316.0,
+        "revenue_by_item": {
+          "CARROT": 6068.0,
+          "EGG": 920.0,
+          "FERTILIZER": 159.0,
+          "MILK": 14810.0,
+          "STRAWBERRY": 3223.0,
+          "WHEAT": 6087.0,
+          "WOOL": 18.0
+        },
+        "units_by_item": {
+          "CARROT": 127.0,
+          "EGG": 20.0,
+          "FERTILIZER": 60.0,
+          "MILK": 62.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 169.0,
+          "WOOL": 14.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 6.0,
+          "MILK": 3.0,
+          "WOOL": 2.0
+        }
+      }
+    },
+    {
+      "seed": 1160011,
+      "margin_parent_minus_chassis": -4230.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 383.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": 116.0,
+        "10": 1240.0,
+        "11": -509.0,
+        "12": 1089.0,
+        "13": -639.0,
+        "14": -150.0,
+        "15": -230.0,
+        "16": 353.0,
+        "17": -72.0,
+        "18": 237.0,
+        "19": 69.0,
+        "20": 399.0,
+        "21": -796.0,
+        "22": 69.0,
+        "23": 324.0,
+        "24": -81.0,
+        "25": -15.0,
+        "26": 5084.0,
+        "27": -3862.0,
+        "28": 6043.0,
+        "29": -4464.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 144.0,
+        "12": 1964.0,
+        "15": 945.0,
+        "20": 1931.0,
+        "25": 1432.0,
+        "29": 4233.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 7.0,
+        "movement": 92.0,
+        "needs_different_tile": 4.0,
+        "other": 63.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -1.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16952.0,
+        "EGG": -7988.0,
+        "FERTILIZER": -9994.0,
+        "MELON": -6000.0,
+        "MILK": -7974.0,
+        "STRAWBERRY": -5958.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16816.0,
+        "WOOL": -6046.0
+      },
+      "sell_quoted_value": {
+        "chassis": 76420.0,
+        "parent": 84280.0
+      },
+      "buy_wheat_units": {
+        "chassis": 245.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 257.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 136893.0,
+        "spend_product": -7368.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -3630.0,
+        "spend_land": -3000.0,
+        "units_sold": 1535.0,
+        "orders_refused": 122.0,
+        "spend_total": -27608.0,
+        "net": 109285.0,
+        "revenue_by_item": {
+          "CARROT": 3461.0,
+          "EGG": 4318.0,
+          "FERTILIZER": 15129.0,
+          "MELON": 14267.0,
+          "MILK": 25212.0,
+          "STRAWBERRY": 56448.0,
+          "WHEAT": 12598.0,
+          "WOOL": 5460.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 78.0,
+          "FERTILIZER": 342.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 304.0,
+          "WOOL": 161.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 11.0,
+          "FERTILIZER": 22.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 20.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 29365.0,
+        "spend_product": -26.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -750.0,
+        "spend_land": 0.0,
+        "units_sold": 416.0,
+        "orders_refused": 103.0,
+        "spend_total": -1126.0,
+        "net": 28239.0,
+        "revenue_by_item": {
+          "CARROT": 3461.0,
+          "EGG": 1467.0,
+          "FERTILIZER": 240.0,
+          "MILK": 8165.0,
+          "STRAWBERRY": 11172.0,
+          "WHEAT": 4816.0,
+          "WOOL": 44.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 26.0,
+          "FERTILIZER": 53.0,
+          "MILK": 58.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 36.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 10.0,
+          "FERTILIZER": 18.0,
+          "MELON": 6.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 142562.0,
+        "spend_product": -8040.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -4397.0,
+        "spend_land": -3000.0,
+        "units_sold": 1617.0,
+        "orders_refused": 54.0,
+        "spend_total": -29047.0,
+        "net": 113515.0,
+        "revenue_by_item": {
+          "CARROT": 3921.0,
+          "EGG": 4759.0,
+          "FERTILIZER": 14727.0,
+          "MELON": 14267.0,
+          "MILK": 25037.0,
+          "STRAWBERRY": 55350.0,
+          "WHEAT": 18954.0,
+          "WOOL": 5547.0
+        },
+        "units_by_item": {
+          "CARROT": 95.0,
+          "EGG": 86.0,
+          "FERTILIZER": 338.0,
+          "MELON": 72.0,
+          "MILK": 234.0,
+          "STRAWBERRY": 245.0,
+          "WHEAT": 448.0,
+          "WOOL": 99.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 14.0,
+          "MILK": 11.0,
+          "STRAWBERRY": 11.0,
+          "WHEAT": 3.0,
+          "WOOL": 12.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 32400.0,
+        "spend_product": -85.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -928.0,
+        "spend_land": 0.0,
+        "units_sold": 480.0,
+        "orders_refused": 14.0,
+        "spend_total": -1363.0,
+        "net": 31037.0,
+        "revenue_by_item": {
+          "CARROT": 3921.0,
+          "EGG": 1180.0,
+          "FERTILIZER": 178.0,
+          "MILK": 7934.0,
+          "STRAWBERRY": 11069.0,
+          "WHEAT": 8094.0,
+          "WOOL": 24.0
+        },
+        "units_by_item": {
+          "CARROT": 95.0,
+          "EGG": 21.0,
+          "FERTILIZER": 58.0,
+          "MILK": 56.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 187.0,
+          "WOOL": 16.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 6.0,
+          "MILK": 3.0,
+          "WOOL": 2.0
+        }
+      }
+    },
+    {
+      "seed": 1160012,
+      "margin_parent_minus_chassis": -6774.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 29.0,
+        "6": 382.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": 115.0,
+        "10": 1279.0,
+        "11": -380.0,
+        "12": 853.0,
+        "13": -492.0,
+        "14": -101.0,
+        "15": -238.0,
+        "16": 284.0,
+        "17": -74.0,
+        "18": 268.0,
+        "19": 284.0,
+        "20": 201.0,
+        "21": -601.0,
+        "22": -3.0,
+        "23": 543.0,
+        "24": -99.0,
+        "25": 4.0,
+        "26": 1890.0,
+        "27": 948.0,
+        "28": 1172.0,
+        "29": 806.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 19.0,
+        "9": 141.0,
+        "12": 1893.0,
+        "15": 1062.0,
+        "20": 2025.0,
+        "25": 1869.0,
+        "29": 6685.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 1.5,
+        "movement": 96.0,
+        "needs_different_tile": 4.5,
+        "other": 63.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 22.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -23.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16876.0,
+        "EGG": -7989.0,
+        "FERTILIZER": -9993.0,
+        "MELON": -6000.0,
+        "MILK": -7983.0,
+        "STRAWBERRY": -5957.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16894.0,
+        "WOOL": -6049.0
+      },
+      "sell_quoted_value": {
+        "chassis": 47679.0,
+        "parent": 50411.0
+      },
+      "buy_wheat_units": {
+        "chassis": 247.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 257.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 91047.0,
+        "spend_product": -7029.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -3630.0,
+        "spend_land": -3000.0,
+        "units_sold": 1535.0,
+        "orders_refused": 122.0,
+        "spend_total": -27269.0,
+        "net": 63778.0,
+        "revenue_by_item": {
+          "CARROT": 5140.0,
+          "EGG": 4152.0,
+          "FERTILIZER": 14866.0,
+          "MELON": 14267.0,
+          "MILK": 15009.0,
+          "STRAWBERRY": 20884.0,
+          "WHEAT": 11273.0,
+          "WOOL": 5456.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 78.0,
+          "FERTILIZER": 342.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 304.0,
+          "WOOL": 161.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 11.0,
+          "FERTILIZER": 22.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 20.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 13331.0,
+        "spend_product": -22.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -750.0,
+        "spend_land": 0.0,
+        "units_sold": 416.0,
+        "orders_refused": 103.0,
+        "spend_total": -1122.0,
+        "net": 12209.0,
+        "revenue_by_item": {
+          "CARROT": 5140.0,
+          "EGG": 1400.0,
+          "FERTILIZER": 187.0,
+          "MILK": 735.0,
+          "STRAWBERRY": 1659.0,
+          "WHEAT": 4166.0,
+          "WOOL": 44.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 26.0,
+          "FERTILIZER": 53.0,
+          "MILK": 58.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 36.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 10.0,
+          "FERTILIZER": 18.0,
+          "MELON": 6.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 99368.0,
+        "spend_product": -7334.0,
+        "spend_seed": -6930.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -4452.0,
+        "spend_land": -3000.0,
+        "units_sold": 1606.0,
+        "orders_refused": 54.0,
+        "spend_total": -28816.0,
+        "net": 70552.0,
+        "revenue_by_item": {
+          "CARROT": 10509.0,
+          "EGG": 4523.0,
+          "FERTILIZER": 14518.0,
+          "MELON": 14267.0,
+          "MILK": 15445.0,
+          "STRAWBERRY": 20801.0,
+          "WHEAT": 13754.0,
+          "WOOL": 5551.0
+        },
+        "units_by_item": {
+          "CARROT": 171.0,
+          "EGG": 85.0,
+          "FERTILIZER": 340.0,
+          "MELON": 72.0,
+          "MILK": 227.0,
+          "STRAWBERRY": 247.0,
+          "WHEAT": 365.0,
+          "WOOL": 99.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 15.0,
+          "MILK": 11.0,
+          "STRAWBERRY": 10.0,
+          "WHEAT": 4.0,
+          "WOOL": 11.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 18904.0,
+        "spend_product": -104.0,
+        "spend_seed": -470.0,
+        "spend_animal": 0.0,
+        "spend_hire": -1216.0,
+        "spend_land": 0.0,
+        "units_sold": 486.0,
+        "orders_refused": 14.0,
+        "spend_total": -1790.0,
+        "net": 17114.0,
+        "revenue_by_item": {
+          "CARROT": 10509.0,
+          "EGG": 977.0,
+          "FERTILIZER": 146.0,
+          "MILK": 788.0,
+          "STRAWBERRY": 1584.0,
+          "WHEAT": 4876.0,
+          "WOOL": 24.0
+        },
+        "units_by_item": {
+          "CARROT": 171.0,
+          "EGG": 18.0,
+          "FERTILIZER": 62.0,
+          "MILK": 43.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 129.0,
+          "WOOL": 16.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 6.0,
+          "MILK": 3.0,
+          "WHEAT": 1.0,
+          "WOOL": 1.0
+        }
+      }
+    },
+    {
+      "seed": 1160013,
+      "margin_parent_minus_chassis": -15770.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 583.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": -1.0,
+        "10": 509.0,
+        "11": -264.0,
+        "12": 395.0,
+        "13": 151.0,
+        "14": 219.0,
+        "15": -588.0,
+        "16": 378.0,
+        "17": 2831.0,
+        "18": -4694.0,
+        "19": 1190.0,
+        "20": -16.0,
+        "21": 589.0,
+        "22": -135.0,
+        "23": 1518.0,
+        "24": -353.0,
+        "25": 638.0,
+        "26": 1810.0,
+        "27": 3209.0,
+        "28": 5515.0,
+        "29": 2132.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 227.0,
+        "12": 867.0,
+        "15": 649.0,
+        "20": 338.0,
+        "25": 2595.0,
+        "29": 15261.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 130.0,
+        "movement": 195.0,
+        "needs_different_tile": 20.0,
+        "other": 132.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 29.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "TOMATO": 10.0,
+        "WHEAT": -30.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16866.0,
+        "EGG": -8003.0,
+        "FERTILIZER": -10003.0,
+        "MELON": -6000.0,
+        "MILK": -8037.0,
+        "STRAWBERRY": -5961.0,
+        "TOMATO": -5921.0,
+        "WHEAT": -16922.0,
+        "WOOL": -5954.0
+      },
+      "sell_quoted_value": {
+        "chassis": 60931.0,
+        "parent": 54078.0
+      },
+      "buy_wheat_units": {
+        "chassis": 247.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 270.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 93082.0,
+        "spend_product": -7231.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -3630.0,
+        "spend_land": -3000.0,
+        "units_sold": 1535.0,
+        "orders_refused": 122.0,
+        "spend_total": -27471.0,
+        "net": 65611.0,
+        "revenue_by_item": {
+          "CARROT": 5516.0,
+          "EGG": 4033.0,
+          "FERTILIZER": 15013.0,
+          "MELON": 14267.0,
+          "MILK": 4746.0,
+          "STRAWBERRY": 17252.0,
+          "WHEAT": 11841.0,
+          "WOOL": 20414.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 78.0,
+          "FERTILIZER": 342.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 304.0,
+          "WOOL": 161.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 11.0,
+          "FERTILIZER": 22.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 20.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 12995.0,
+        "spend_product": -28.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -750.0,
+        "spend_land": 0.0,
+        "units_sold": 417.0,
+        "orders_refused": 103.0,
+        "spend_total": -1128.0,
+        "net": 11867.0,
+        "revenue_by_item": {
+          "CARROT": 5516.0,
+          "EGG": 1372.0,
+          "FERTILIZER": 243.0,
+          "MILK": 327.0,
+          "STRAWBERRY": 569.0,
+          "WHEAT": 4498.0,
+          "WOOL": 470.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 26.0,
+          "FERTILIZER": 53.0,
+          "MILK": 59.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 36.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 10.0,
+          "FERTILIZER": 18.0,
+          "MELON": 6.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 118324.0,
+        "spend_product": -7475.0,
+        "spend_seed": -7500.0,
+        "spend_animal": -7500.0,
+        "spend_hire": -7468.0,
+        "spend_land": -7000.0,
+        "units_sold": 1663.0,
+        "orders_refused": 62.0,
+        "spend_total": -36943.0,
+        "net": 81381.0,
+        "revenue_by_item": {
+          "CARROT": 11996.0,
+          "EGG": 3713.0,
+          "FERTILIZER": 14387.0,
+          "MELON": 14267.0,
+          "MILK": 4849.0,
+          "STRAWBERRY": 17986.0,
+          "TOMATO": 10213.0,
+          "WHEAT": 12995.0,
+          "WOOL": 27918.0
+        },
+        "units_by_item": {
+          "CARROT": 180.0,
+          "EGG": 72.0,
+          "FERTILIZER": 329.0,
+          "MELON": 72.0,
+          "MILK": 147.0,
+          "STRAWBERRY": 245.0,
+          "TOMATO": 79.0,
+          "WHEAT": 331.0,
+          "WOOL": 208.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 4.0,
+          "FERTILIZER": 12.0,
+          "MILK": 22.0,
+          "STRAWBERRY": 11.0,
+          "WHEAT": 7.0,
+          "WOOL": 5.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 28426.0,
+        "spend_product": -101.0,
+        "spend_seed": -470.0,
+        "spend_animal": 0.0,
+        "spend_hire": -2813.0,
+        "spend_land": 0.0,
+        "units_sold": 531.0,
+        "orders_refused": 18.0,
+        "spend_total": -3384.0,
+        "net": 25042.0,
+        "revenue_by_item": {
+          "CARROT": 10503.0,
+          "EGG": 952.0,
+          "FERTILIZER": 180.0,
+          "MILK": 305.0,
+          "STRAWBERRY": 864.0,
+          "TOMATO": 10213.0,
+          "WHEAT": 4342.0,
+          "WOOL": 1067.0
+        },
+        "units_by_item": {
+          "CARROT": 158.0,
+          "EGG": 18.0,
+          "FERTILIZER": 53.0,
+          "MILK": 30.0,
+          "STRAWBERRY": 47.0,
+          "TOMATO": 79.0,
+          "WHEAT": 107.0,
+          "WOOL": 39.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 6.0,
+          "MILK": 4.0,
+          "WHEAT": 4.0,
+          "WOOL": 1.0
+        }
+      }
+    },
+    {
+      "seed": 1160014,
+      "margin_parent_minus_chassis": -11627.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 583.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": -3.0,
+        "10": 400.0,
+        "11": 124.0,
+        "12": 404.0,
+        "13": 111.0,
+        "14": 693.0,
+        "15": 88.0,
+        "16": 963.0,
+        "17": 376.0,
+        "18": 563.0,
+        "19": 435.0,
+        "20": -32.0,
+        "21": -112.0,
+        "22": 567.0,
+        "23": 356.0,
+        "24": 359.0,
+        "25": 764.0,
+        "26": 703.0,
+        "27": 1069.0,
+        "28": 1885.0,
+        "29": 1109.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 225.0,
+        "12": 1153.0,
+        "15": 2045.0,
+        "20": 4350.0,
+        "25": 6284.0,
+        "29": 11050.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 26.0,
+        "movement": 131.0,
+        "needs_different_tile": 0.0,
+        "other": 49.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 3.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -4.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16935.0,
+        "EGG": -7921.0,
+        "FERTILIZER": -10009.0,
+        "MELON": -6000.0,
+        "MILK": -8037.0,
+        "STRAWBERRY": -5953.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -13588.0,
+        "WOOL": -6002.0
+      },
+      "sell_quoted_value": {
+        "chassis": 197153.0,
+        "parent": 50069.0
+      },
+      "buy_wheat_units": {
+        "chassis": 3548.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 259.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 58,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 89369.0,
+        "spend_product": -7336.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -3630.0,
+        "spend_land": -3000.0,
+        "units_sold": 1535.0,
+        "orders_refused": 122.0,
+        "spend_total": -27576.0,
+        "net": 61793.0,
+        "revenue_by_item": {
+          "CARROT": 4441.0,
+          "EGG": 4970.0,
+          "FERTILIZER": 14905.0,
+          "MELON": 14267.0,
+          "MILK": 4300.0,
+          "STRAWBERRY": 24943.0,
+          "WHEAT": 12265.0,
+          "WOOL": 9278.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 78.0,
+          "FERTILIZER": 342.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 304.0,
+          "WOOL": 161.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 11.0,
+          "FERTILIZER": 22.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 20.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 12465.0,
+        "spend_product": -25.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -750.0,
+        "spend_land": 0.0,
+        "units_sold": 417.0,
+        "orders_refused": 103.0,
+        "spend_total": -1125.0,
+        "net": 11340.0,
+        "revenue_by_item": {
+          "CARROT": 4441.0,
+          "EGG": 1772.0,
+          "FERTILIZER": 265.0,
+          "MILK": 61.0,
+          "STRAWBERRY": 451.0,
+          "WHEAT": 4593.0,
+          "WOOL": 882.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 26.0,
+          "FERTILIZER": 53.0,
+          "MILK": 59.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 36.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 10.0,
+          "FERTILIZER": 18.0,
+          "MELON": 6.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 244832.0,
+        "spend_product": -150107.0,
+        "spend_seed": -6720.0,
+        "spend_animal": -6900.0,
+        "spend_hire": -4685.0,
+        "spend_land": -3000.0,
+        "units_sold": 4883.0,
+        "orders_refused": 68.0,
+        "spend_total": -171412.0,
+        "net": 73420.0,
+        "revenue_by_item": {
+          "CARROT": 5775.0,
+          "EGG": 9832.0,
+          "FERTILIZER": 14344.0,
+          "MELON": 14267.0,
+          "MILK": 4369.0,
+          "STRAWBERRY": 26050.0,
+          "WHEAT": 161736.0,
+          "WOOL": 8459.0
+        },
+        "units_by_item": {
+          "CARROT": 110.0,
+          "EGG": 157.0,
+          "FERTILIZER": 327.0,
+          "MELON": 72.0,
+          "MILK": 147.0,
+          "STRAWBERRY": 247.0,
+          "WHEAT": 3694.0,
+          "WOOL": 129.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 14.0,
+          "MILK": 16.0,
+          "STRAWBERRY": 11.0,
+          "WOOL": 11.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 27801.0,
+        "spend_product": -9342.0,
+        "spend_seed": -560.0,
+        "spend_animal": 0.0,
+        "spend_hire": -1216.0,
+        "spend_land": 0.0,
+        "units_sold": 710.0,
+        "orders_refused": 13.0,
+        "spend_total": -11118.0,
+        "net": 16683.0,
+        "revenue_by_item": {
+          "CARROT": 5775.0,
+          "EGG": 2349.0,
+          "FERTILIZER": 183.0,
+          "MILK": 36.0,
+          "STRAWBERRY": 1042.0,
+          "WHEAT": 17292.0,
+          "WOOL": 1124.0
+        },
+        "units_by_item": {
+          "CARROT": 110.0,
+          "EGG": 34.0,
+          "FERTILIZER": 59.0,
+          "MILK": 30.0,
+          "STRAWBERRY": 45.0,
+          "WHEAT": 406.0,
+          "WOOL": 26.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 1.0,
+          "FERTILIZER": 6.0,
+          "MILK": 2.0,
+          "WOOL": 2.0
+        }
+      }
+    },
+    {
+      "seed": 1160015,
+      "margin_parent_minus_chassis": -5678.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 583.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": -3.0,
+        "10": 999.0,
+        "11": -135.0,
+        "12": 698.0,
+        "13": -273.0,
+        "14": -526.0,
+        "15": -40.0,
+        "16": 503.0,
+        "17": -6.0,
+        "18": 301.0,
+        "19": 383.0,
+        "20": -146.0,
+        "21": -371.0,
+        "22": 58.0,
+        "23": 364.0,
+        "24": -272.0,
+        "25": -129.0,
+        "26": 4120.0,
+        "27": -2540.0,
+        "28": 4274.0,
+        "29": -2235.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 225.0,
+        "12": 1787.0,
+        "15": 948.0,
+        "20": 1983.0,
+        "25": 1633.0,
+        "29": 5252.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 51.0,
+        "movement": 144.0,
+        "needs_different_tile": 0.0,
+        "other": 27.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -1.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16948.0,
+        "EGG": -7916.0,
+        "FERTILIZER": -10014.0,
+        "MELON": -6000.0,
+        "MILK": -7984.0,
+        "STRAWBERRY": -5948.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16435.0,
+        "WOOL": -6036.0
+      },
+      "sell_quoted_value": {
+        "chassis": 85877.0,
+        "parent": 73699.0
+      },
+      "buy_wheat_units": {
+        "chassis": 650.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 260.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      },
+      "parent_season": {
+        "sell_revenue": 120055.0,
+        "spend_product": -7371.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -7100.0,
+        "spend_hire": -3630.0,
+        "spend_land": -3000.0,
+        "units_sold": 1535.0,
+        "orders_refused": 122.0,
+        "spend_total": -27611.0,
+        "net": 92444.0,
+        "revenue_by_item": {
+          "CARROT": 4682.0,
+          "EGG": 3977.0,
+          "FERTILIZER": 15251.0,
+          "MELON": 14267.0,
+          "MILK": 14411.0,
+          "STRAWBERRY": 49091.0,
+          "WHEAT": 12863.0,
+          "WOOL": 5513.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 78.0,
+          "FERTILIZER": 342.0,
+          "MELON": 72.0,
+          "MILK": 245.0,
+          "STRAWBERRY": 249.0,
+          "WHEAT": 304.0,
+          "WOOL": 161.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 11.0,
+          "FERTILIZER": 22.0,
+          "MELON": 6.0,
+          "MILK": 14.0,
+          "STRAWBERRY": 10.0,
+          "TOMATO": 6.0,
+          "WHEAT": 20.0,
+          "WOOL": 13.0
+        }
+      },
+      "parent_window": {
+        "sell_revenue": 22290.0,
+        "spend_product": -33.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -750.0,
+        "spend_land": 0.0,
+        "units_sold": 416.0,
+        "orders_refused": 103.0,
+        "spend_total": -1133.0,
+        "net": 21157.0,
+        "revenue_by_item": {
+          "CARROT": 4682.0,
+          "EGG": 1310.0,
+          "FERTILIZER": 346.0,
+          "MILK": 2023.0,
+          "STRAWBERRY": 8878.0,
+          "WHEAT": 5007.0,
+          "WOOL": 44.0
+        },
+        "units_by_item": {
+          "CARROT": 84.0,
+          "EGG": 26.0,
+          "FERTILIZER": 53.0,
+          "MILK": 58.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 112.0,
+          "WOOL": 36.0
+        },
+        "refused_by_item": {
+          "CARROT": 19.0,
+          "EGG": 10.0,
+          "FERTILIZER": 18.0,
+          "MELON": 6.0,
+          "MILK": 10.0,
+          "STRAWBERRY": 6.0,
+          "TOMATO": 6.0,
+          "WHEAT": 19.0,
+          "WOOL": 9.0
+        }
+      },
+      "chassis_season": {
+        "sell_revenue": 144544.0,
+        "spend_product": -25183.0,
+        "spend_seed": -6510.0,
+        "spend_animal": -6900.0,
+        "spend_hire": -4829.0,
+        "spend_land": -3000.0,
+        "units_sold": 2013.0,
+        "orders_refused": 59.0,
+        "spend_total": -46422.0,
+        "net": 98122.0,
+        "revenue_by_item": {
+          "CARROT": 5434.0,
+          "EGG": 8183.0,
+          "FERTILIZER": 14380.0,
+          "MELON": 14267.0,
+          "MILK": 11254.0,
+          "STRAWBERRY": 48810.0,
+          "WHEAT": 36712.0,
+          "WOOL": 5504.0
+        },
+        "units_by_item": {
+          "CARROT": 98.0,
+          "EGG": 159.0,
+          "FERTILIZER": 324.0,
+          "MELON": 72.0,
+          "MILK": 180.0,
+          "STRAWBERRY": 247.0,
+          "WHEAT": 834.0,
+          "WOOL": 99.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 12.0,
+          "MILK": 20.0,
+          "STRAWBERRY": 9.0,
+          "WHEAT": 3.0,
+          "WOOL": 11.0
+        }
+      },
+      "chassis_window": {
+        "sell_revenue": 26722.0,
+        "spend_product": -98.0,
+        "spend_seed": -350.0,
+        "spend_animal": 0.0,
+        "spend_hire": -1072.0,
+        "spend_land": 0.0,
+        "units_sold": 491.0,
+        "orders_refused": 13.0,
+        "spend_total": -1520.0,
+        "net": 25202.0,
+        "revenue_by_item": {
+          "CARROT": 5434.0,
+          "EGG": 1788.0,
+          "FERTILIZER": 237.0,
+          "MILK": 1863.0,
+          "STRAWBERRY": 8789.0,
+          "WHEAT": 8587.0,
+          "WOOL": 24.0
+        },
+        "units_by_item": {
+          "CARROT": 98.0,
+          "EGG": 36.0,
+          "FERTILIZER": 58.0,
+          "MILK": 45.0,
+          "STRAWBERRY": 47.0,
+          "WHEAT": 191.0,
+          "WOOL": 16.0
+        },
+        "refused_by_item": {
+          "CARROT": 1.0,
+          "EGG": 2.0,
+          "FERTILIZER": 5.0,
+          "MILK": 3.0,
+          "WOOL": 2.0
+        }
+      }
+    }
+  ],
+  "terminal_window": {
+    "window_days": [
+      26,
+      27,
+      28,
+      29
+    ],
+    "clusters": [
+      {
+        "seed": 1160000,
+        "season_gap": 4615.0,
+        "terminal_window_gain": 3466.0,
+        "share": 0.751
+      },
+      {
+        "seed": 1160001,
+        "season_gap": 5341.0,
+        "terminal_window_gain": 3166.0,
+        "share": 0.593
+      },
+      {
+        "seed": 1160002,
+        "season_gap": 4556.0,
+        "terminal_window_gain": 3463.0,
+        "share": 0.76
+      },
+      {
+        "seed": 1160003,
+        "season_gap": 6097.0,
+        "terminal_window_gain": 2608.0,
+        "share": 0.428
+      },
+      {
+        "seed": 1160004,
+        "season_gap": 12290.0,
+        "terminal_window_gain": 4614.0,
+        "share": 0.375
+      },
+      {
+        "seed": 1160005,
+        "season_gap": 5228.0,
+        "terminal_window_gain": 4344.0,
+        "share": 0.831
+      },
+      {
+        "seed": 1160006,
+        "season_gap": 4712.0,
+        "terminal_window_gain": 4368.0,
+        "share": 0.927
+      },
+      {
+        "seed": 1160007,
+        "season_gap": 19886.0,
+        "terminal_window_gain": 25346.0,
+        "share": 1.275
+      },
+      {
+        "seed": 1160008,
+        "season_gap": 7034.0,
+        "terminal_window_gain": 2547.0,
+        "share": 0.362
+      },
+      {
+        "seed": 1160009,
+        "season_gap": 25518.0,
+        "terminal_window_gain": 8707.5,
+        "share": 0.341
+      },
+      {
+        "seed": 1160010,
+        "season_gap": 8772.0,
+        "terminal_window_gain": 4095.0,
+        "share": 0.467
+      },
+      {
+        "seed": 1160011,
+        "season_gap": 4230.0,
+        "terminal_window_gain": 2801.0,
+        "share": 0.662
+      },
+      {
+        "seed": 1160012,
+        "season_gap": 6774.0,
+        "terminal_window_gain": 4816.0,
+        "share": 0.711
+      },
+      {
+        "seed": 1160013,
+        "season_gap": 15770.0,
+        "terminal_window_gain": 12666.0,
+        "share": 0.803
+      },
+      {
+        "seed": 1160014,
+        "season_gap": 11627.0,
+        "terminal_window_gain": 4766.0,
+        "share": 0.41
+      },
+      {
+        "seed": 1160015,
+        "season_gap": 5678.0,
+        "terminal_window_gain": 3619.0,
+        "share": 0.637
+      }
+    ],
+    "median_window_gain_coins": 4344.0,
+    "clusters_where_window_carries_the_gap": 16,
+    "clusters_evaluated": 16
+  },
+  "revenue_against_spending": {
+    "season": {
+      "sell_revenue": 23654.0,
+      "spend_total": -14396.0,
+      "units_sold": 340.0,
+      "orders_refused": -85.3,
+      "clusters_selling_more_revenue": 16,
+      "clusters_spending_more": 16,
+      "coins_per_unit_sold": {
+        "parent": 76.91,
+        "chassis": 75.57
+      }
+    },
+    "window": {
+      "sell_revenue": 7546.5,
+      "spend_total": -1459.2,
+      "units_sold": 97.7,
+      "orders_refused": -93.5,
+      "clusters_selling_more_revenue": 16,
+      "clusters_spending_more": 16,
+      "coins_per_unit_sold": {
+        "parent": 46.47,
+        "chassis": 52.33
+      }
+    },
+    "identity": {
+      "components_coins_per_cluster": 9258.0,
+      "observed_season_gap_coins_per_cluster": 9258.0,
+      "unexplained_coins": 0.0,
+      "window_components_coins_per_cluster": 6087.3,
+      "window_gain_gap_coins_per_cluster": 5962.0
+    }
+  },
+  "volume_price_and_mix": {
+    "season": {
+      "scope": "season",
+      "per_item": {
+        "CARROT": {
+          "units_parent": 82.9,
+          "units_chassis": 108.7,
+          "coins_per_unit_parent": 46.47,
+          "coins_per_unit_chassis": 47.97,
+          "volume_effect": 1198.0,
+          "price_effect": 163.5
+        },
+        "EGG": {
+          "units_parent": 58.5,
+          "units_chassis": 60.9,
+          "coins_per_unit_parent": 54.07,
+          "coins_per_unit_chassis": 55.32,
+          "volume_effect": 128.4,
+          "price_effect": 76.3
+        },
+        "FERTILIZER": {
+          "units_parent": 338.5,
+          "units_chassis": 338.1,
+          "coins_per_unit_parent": 43.1,
+          "coins_per_unit_chassis": 42.17,
+          "volume_effect": -18.9,
+          "price_effect": -314.8
+        },
+        "MELON": {
+          "units_parent": 72.0,
+          "units_chassis": 72.0,
+          "coins_per_unit_parent": 198.31,
+          "coins_per_unit_chassis": 197.93,
+          "volume_effect": 0.0,
+          "price_effect": -27.5
+        },
+        "MILK": {
+          "units_parent": 231.5,
+          "units_chassis": 201.3,
+          "coins_per_unit_parent": 89.52,
+          "coins_per_unit_chassis": 102.04,
+          "volume_effect": -2702.3,
+          "price_effect": 2521.4
+        },
+        "STRAWBERRY": {
+          "units_parent": 247.6,
+          "units_chassis": 245.8,
+          "coins_per_unit_parent": 124.28,
+          "coins_per_unit_chassis": 125.64,
+          "volume_effect": -225.3,
+          "price_effect": 335.7
+        },
+        "TOMATO": {
+          "units_parent": 0.0,
+          "units_chassis": 9.9,
+          "coins_per_unit_parent": 0.0,
+          "coins_per_unit_chassis": 216.49,
+          "volume_effect": 0.0,
+          "price_effect": 2151.4
+        },
+        "WHEAT": {
+          "units_parent": 301.9,
+          "units_chassis": 639.1,
+          "coins_per_unit_parent": 38.74,
+          "coins_per_unit_chassis": 41.21,
+          "volume_effect": 13063.9,
+          "price_effect": 1579.2
+        },
+        "WOOL": {
+          "units_parent": 189.5,
+          "units_chassis": 186.6,
+          "coins_per_unit_parent": 95.07,
+          "coins_per_unit_chassis": 127.21,
+          "volume_effect": -273.3,
+          "price_effect": 5998.1
+        }
+      },
+      "revenue_gap_coins_per_cluster": 23654.0,
+      "volume_effect_coins_per_cluster": 11170.6,
+      "price_effect_coins_per_cluster": 12483.4,
+      "reconciliation": 0.0
+    },
+    "window": {
+      "scope": "window",
+      "per_item": {
+        "CARROT": {
+          "units_parent": 82.9,
+          "units_chassis": 107.3,
+          "coins_per_unit_parent": 46.47,
+          "coins_per_unit_chassis": 47.72,
+          "volume_effect": 1134.1,
+          "price_effect": 134.1
+        },
+        "EGG": {
+          "units_parent": 19.5,
+          "units_chassis": 14.0,
+          "coins_per_unit_parent": 54.91,
+          "coins_per_unit_chassis": 56.62,
+          "volume_effect": -302.0,
+          "price_effect": 23.9
+        },
+        "FERTILIZER": {
+          "units_parent": 53.6,
+          "units_chassis": 59.3,
+          "coins_per_unit_parent": 3.71,
+          "coins_per_unit_chassis": 2.62,
+          "volume_effect": 21.1,
+          "price_effect": -64.7
+        },
+        "MILK": {
+          "units_parent": 55.3,
+          "units_chassis": 45.7,
+          "coins_per_unit_parent": 72.92,
+          "coins_per_unit_chassis": 86.81,
+          "volume_effect": -701.8,
+          "price_effect": 634.7
+        },
+        "STRAWBERRY": {
+          "units_parent": 45.6,
+          "units_chassis": 46.1,
+          "coins_per_unit_parent": 91.46,
+          "coins_per_unit_chassis": 94.84,
+          "volume_effect": 40.0,
+          "price_effect": 155.4
+        },
+        "TOMATO": {
+          "units_parent": 0.0,
+          "units_chassis": 9.9,
+          "coins_per_unit_parent": 0.0,
+          "coins_per_unit_chassis": 216.49,
+          "volume_effect": 0.0,
+          "price_effect": 2151.4
+        },
+        "WHEAT": {
+          "units_parent": 115.8,
+          "units_chassis": 193.9,
+          "coins_per_unit_parent": 38.98,
+          "coins_per_unit_chassis": 40.11,
+          "volume_effect": 3046.8,
+          "price_effect": 219.2
+        },
+        "WOOL": {
+          "units_parent": 42.1,
+          "units_chassis": 36.3,
+          "coins_per_unit_parent": 34.08,
+          "coins_per_unit_chassis": 68.57,
+          "volume_effect": -198.1,
+          "price_effect": 1252.4
+        }
+      },
+      "revenue_gap_coins_per_cluster": 7546.5,
+      "volume_effect_coins_per_cluster": 3040.1,
+      "price_effect_coins_per_cluster": 4506.4,
+      "reconciliation": 0.0
+    }
+  },
+  "verdict": {
+    "funding_line_coins_per_cluster": 3000,
+    "mean_gap_coins_per_cluster": -9258.0,
+    "largest_gain_days_chassis_ahead": [
+      {
+        "day": 28,
+        "gain_gap": 4343.2
+      },
+      {
+        "day": 26,
+        "gain_gap": 2458.7
+      },
+      {
+        "day": 18,
+        "gain_gap": 1151.4
+      },
+      {
+        "day": 16,
+        "gain_gap": 962.9
+      },
+      {
+        "day": 29,
+        "gain_gap": -953.3
+      },
+      {
+        "day": 15,
+        "gain_gap": -871.9
+      },
+      {
+        "day": 10,
+        "gain_gap": 672.2
+      },
+      {
+        "day": 24,
+        "gain_gap": 619.7
+      }
+    ],
+    "verb_class_balance": {
+      "in_place": 74.2,
+      "movement": 114.2,
+      "needs_different_tile": 8.7,
+      "other": 62.8
+    },
+    "harvest_balance": {},
+    "sell_unit_balance": {
+      "CARROT": -17062.41,
+      "EGG": -8125.5,
+      "FERTILIZER": -10990.38,
+      "MELON": -6125.0,
+      "MILK": -8125.25,
+      "STRAWBERRY": -6834.31,
+      "TOMATO": -6115.06,
+      "WHEAT": -17500.03,
+      "WOOL": -6653.47
+    },
+    "extra_tile_bound_work_units_per_game": -8.7,
+    "reading": "the verb balance is a description of where the two programs differ, not a price tag. Only a difference that can be produced through the market channel or on a tile a worker already stands on counts toward the reachable line."
+  }
+}
