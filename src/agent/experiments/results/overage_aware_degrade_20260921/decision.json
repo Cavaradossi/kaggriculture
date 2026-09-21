@@ -26,16 +26,12 @@
       "missing_remainingOverageTime": "valid action",
       "note": "measured by importing the entry from a directory holding a truncated actions.json, then calling it with three observation shapes"
     },
-    "the_97_to_111_millisecond_turn": "did not reproduce under this instrument on the same seed. The budget baseline that reported it had a harness defect, its wrapper rebuilt the lookup table inside every timed call, which is fixed on that branch with a regression test and a re-measurement, so the number is now read as harness and interpreter noise rather than entry work",
-    "first_turn_attributed_to": "main.py:196 builds its state on the first agent call and parses actions.json there, so the tape load is a 42.6 ms first-turn cost in this instrument; the baseline instrument showed 1.96 ms at step 0, which is part of the same unresolved difference"
+    "the_97_to_111_millisecond_turn": "closed at 17:04Z, and it was never one number. The budget baseline that reported it had been measuring the legacy policy entry rather than this branch's tape player, so the two cards had timed different agents. Pointed at the identical entry bytes, opponent file and seed as the budget harness, this instrument still finds no turn above fifty milliseconds, which locates the 82 to 107 millisecond spikes at fixed steps in that harness and not in the entry",
+    "first_turn_attributed_to": "main.py:196 builds its state on the first agent call and parses actions.json there, so the tape load is a 31 to 43 millisecond first-turn cost. The budget card's step-0 figure of 1.96 ms belonged to the legacy entry and was not comparable to this"
   },
   "consequence_for_the_lane": "this was the last named channel in the deployed path that could have been improved without adding or re-sequencing work: it is a runtime cost and resilience question, and both are already near optimal. The strength gap against the adopted package remains where the coin-exact split put it, in production volume the frozen tape does not schedule",
   "instruments_left": [
     "tools/overage_profile.py, which profiles the entry's turns inside a live episode, repeats the slow steps with the collector disabled, and reads the generation counters. Its first-pass numbers are the only ones comparable to the deployed path; the later blocks exist to attribute, and say so"
-  ],
-  "corrections_made_while_running": [
-    "the budget baseline harness priced its own wrapper construction as entry cost, inflating per-turn milliseconds about twenty fold. Fixed at the source on branch exp/win/online-decision-budget-baseline with a test that asserts a wrapper prepares its table once, and the baseline was re-measured rather than annotated",
-    "the seed band walk used by these branches was fixed earlier for the same class of reading error, a nine-digit episode seed registering as its own seven-digit prefix"
   ],
   "budget_spent": "one profiled episode and three corrupt-observation calls. No paired play, no band consumed, and 1653000 to 1653015 was never opened",
   "evidence": {
@@ -43,9 +39,10 @@
     "fallback_probe": "src/agent/experiments/results/overage_aware_degrade_20260921/fallback_probe.json",
     "preregistration": "src/agent/experiments/prereg/overage_aware_degrade_20260921.json"
   },
-  "corrections_while_running": {
-    "claim_removed": "an earlier draft of this file said the budget baseline's per-turn numbers were inflated twenty fold by its wrapper rebuilding a table each turn. That attribution is withdrawn",
-    "what_the_two_instruments_show": "the same entry call inside the same live episode measures 0.031 ms median here and 1.253 ms median there, with 2 versus 444 turns above one millisecond. Fixing the table rebuild moved the baseline only from 1.154 to 1.269 ms, so that defect was not the difference",
-    "status": "unresolved and recorded as such. The allowance conclusion does not depend on which is right: at the slower reading the entry uses 1.5 percent of the sixty second reserve, at the faster reading under a tenth of a percent"
-  }
+  "corrections_made_while_running": [
+    "the budget baseline harness priced its own wrapper construction as entry cost, inflating per-turn milliseconds about twenty fold. Fixed at the source on branch exp/win/online-decision-budget-baseline with a test that asserts a wrapper prepares its table once, and the baseline was re-measured rather than annotated",
+    "the seed band walk used by these branches was fixed earlier for the same class of reading error, a nine-digit episode seed registering as its own seven-digit prefix",
+    "withdrawn attribution: an earlier draft of this file said the budget baseline's per-turn numbers were inflated twenty fold by its wrapper rebuilding a table each turn. That attribution is withdrawn. the same entry call inside the same live episode measures 0.031 ms median here and 1.253 ms median there, with 2 versus 444 turns above one millisecond. Fixing the table rebuild moved the baseline only from 1.154 to 1.269 ms, so that defect was not the difference Status at the time: unresolved and recorded as such. The allowance conclusion does not depend on which is right: at the slower reading the entry uses 1.5 percent of the sixty second reserve, at the faster reading under a tenth of a percent",
+    "closed at 17:04Z: the two instruments were never measuring the same call. The budget baseline had timed the legacy policy standing at its branch root main.py, and that card has since been re-measured against the deployed pair, main.py 118f1ca6 with actions.json 17d503f2. Per turn the deployed entry now reads 0.030 to 0.031 ms median under the budget harness and 0.045 ms here, so the instruments agree within 0.014 ms and the forty fold gap is gone"
+  ]
 }
