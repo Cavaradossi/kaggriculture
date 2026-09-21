@@ -4,7 +4,8 @@
   "branch": "exp/win/terminal-exit-conversion",
   "lane": "market",
   "class": "PRODUCTION_CANDIDATE",
-  "status": "PLAN_READY",
+  "status": "DECIDED",
+  "decided": "DECIDED_CLAMP_SYNTAX_LOSES_EIGHT_OF_EIGHT_AND_THE_LANE_CLOSES_ON_ITS_FROZEN_LINE; see src/agent/experiments/results/terminal_exit_conversion_20260921/decision.json",
   "registered_at_utc": "2026-09-21T06:41:41Z",
   "method_family": "operations research: exact finite-horizon dynamic program over the pinned per-unit market price path, exported as a lookup table. No reinforcement learning, no behavioural cloning, no online search.",
   "problem_contracts": [
@@ -150,7 +151,19 @@
         "S0b census of terminal sell requests the shed could not fill, and the value of the orders each failing request dropped behind it on the final day"
       ],
       "funding_lines_unchanged": "+300 mean and +150 in at least 30 states; the kill line below +100 mean also unchanged",
-      "first_reading": "S0b on 250 seat audits of the in-slot V53 package: median 149 short units, mean 4,467 with a long tail from thousand-unit fertilizer requests, mean dropped sellable value on the final day 444, max 5,740, affected in 218 of 250 audits. Descriptive of that package, not a paired causal effect."
+      "first_reading": "S0b on 250 seat audits of the in-slot V53 package: median 149 short units, mean 4,467 with a long tail from thousand-unit fertilizer requests, mean dropped sellable value on the final day 444, max 5,740, affected in 218 of 250 audits. Descriptive of that package, not a paired causal effect.",
+      "second_correction_utc": "2026-09-21T08:00Z",
+      "second_correction": "S0b's short-unit premise is itself wrong. A recording shows the shed before the step's field work, while the engine commits market orders after that step's unit actions, so goods harvested or dropped to the shed in the same turn are invisible to the reading. A sell of carrots the previous snapshot did not hold can therefore fill exactly. The 444 mean and 5,740 maximum are recorded as instrument output, not as a finding, and the file carries the same note.",
+      "S0c_replacement_funding_test": {
+        "mechanism": "clamp every terminal-window SELL to the goods our own shed reports at the moment we decide, keep the remainder and offer it again on a later turn, and leave non-sell orders untouched and in place",
+        "why_this_is_the_funding_test": "the recording cannot pin the pre-market shed without replaying the action phase, so the smallest honest measurement is a paired engine probe of the mechanism itself against its own parent",
+        "candidate_form": "one self-contained main.py that reads its tapes from its own folder with the layer inlined, which is also the shape a release would ship",
+        "probe_band": "1140908 to 1140915, 8 clusters, both seats, examiner tests/fixtures/opponents/king-buy30-sell25/main.py",
+        "plumbing_smoke_band": "1140900 to 1140900, consumed for harness validation only, one cluster, recorded and not read as a gate",
+        "frozen_rule": "fund S1 build if mean paired margin delta is at least +300 coins and at least 5 of 8 clusters are positive with zero crashes; below +100 mean closes the lane; anything between is INCONCLUSIVE_LOW_POWER and may not be reported as either a gain or a rejection",
+        "budget": "about 40 seconds per cluster per arm measured on the smoke run, so 8 clusters is under six minutes single process, which leaves the machine free for the other session",
+        "non_overlapping_with_other_session": "the other session's card 33 tested sell-order timing on two parent packages and reported saturation; this tests request clamping and carry-forward, a different syntax, and it must be read against that result rather than repeated"
+      }
     }
   ]
 }
