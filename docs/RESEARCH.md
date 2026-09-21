@@ -3628,3 +3628,24 @@ C2 配对改进（新带 1068080–095 对发布控制均值 >0）、P2/P3 与�
 廿五/廿六采集里 bc_mirror **对手**一路退化成纯磁带，候选侧判决不受影响，合并时两分支同缺一行
 已在 record 提交注明）。修复后坏台账存为 `census_episodes_invalid_broken_instrument.jsonl` 重跑。
 证据：`src/agent/experiments/results/onpolicy_distillation_20260921/`（census.json、两台账、decision.json）。
+
+
+## 收第二十九卡（RL 线第十卡，2026-09-21 04:10Z，`CARD-HARVEST-TIMING-OVERLAY-20260921`，DECIDED_HARVEST_TIMING_CEILING_BELOW_SCREEN）
+
+03:24Z 的池缺口归因（pipe16 对槽内 V53 的全部优势=同动词收割时点、零动词总量差）指向这张卡：
+在发射语法内把现役磁带的 HARVEST 延到同工人 1-2 个"确证空闲"回合再收（口径先例=廿三卡，
+在线发射的学习叠加层属本目标；离线磁带手术仍归操作者）。带 1100000-71；G0 全绿（空表逐字节恒等、
+两进程逐字一致、p99 0.027ms、零崩溃）。开闸前按 A1 修正案就地修两处仪器缺陷：钉版引擎的田块动词
+**无坐标、作用于脚下格**（站立几何），以及 `steps[i][seat].observation` **不是** agent 输入视野
+（座位 1 存档观测缺 step 字段）——census 一律改在回调侧快照。P0 双支皆负：固定 delay_1 小麦臂
+8 簇×双座位对 tschinkel，**逐簇精确 0.0**、清洁可换 ~2.2/局（门槛 8）、零崩溃，42/900 局。
+流差分归因（非事件计数器——那有个"每调用只留最后一事件"的失真，判决不依赖它）：换班**真的执行并落地**
+（收割晚一回合到同工人 PASS 上、tile 站着、无悬挂 pending、终局现金分毫不差）⇒ ±1 回合收割改时在
+现役磁带上经济惰性；"如何发射/何时收"族第五次证伪。池首 0.7-1.6k 溢价住在**哪块地/日内哪个刻**
+=计划内容；而跨日转拍的磁带编辑不可编译（日终解散把位置复位）——那是日程本身，即十四~十九
+实现抽象墙。G1-G3 带 1100008-71 一集未开。常驻资产：`tools/harvest_timing_overlay.py`、
+`tools/harvest_timing_learn.py`、18 条 t0 契约测试。证据：
+`src/agent/experiments/results/harvest_timing_overlay_20260921/`（g0/p0 摘要、台账、decision.json）。
+**组合状态（本卡后）**：RL 线十卡全收口；入口"磁带+overlay"语法内已无具名的未定价可发射面，
+下一动作三选一且需操作者指方向（merge 队列在 `.research/merge_queue_20260921.md`，09-25..27 为
+最后优质上传窗）。分支 `exp/win/harvest-timing-overlay`（prereg `e9036ae` → experiment `a0e0916`）待并。
