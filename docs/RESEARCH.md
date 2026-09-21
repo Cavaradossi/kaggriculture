@@ -285,3 +285,27 @@ Replay 存取：submission catalog / raw 必须保留 API 窗口内全部公开�
 - `SUBMISSIONS.md` 只记录实际上传与 artifact 复盘；没有可靠旧证据时标 `LEGACY_NO_REVIEW`，禁止补写故事。
 - 远端实验结果必须带 branch、commit 和 evidence path。只有选择性审计合入后，才可称为 `main` 资产。
 - 在线动作前重新查询 submission、latest-2 和额度；本文不缓存操作授权。
+
+## 7. 已决定卡登记：逐回合时限实测（四批计划 B3）
+
+`CARD-ONLINE-DECISION-BUDGET-BASELINE-20260921`（class `FOUNDATION`，`submission_capable=false`，
+`distance_to_upload=none`；分支 `exp/win/online-decision-budget-baseline`：experiment `1e2fe37` →
+fix `dfe22b1` → fix `cf6645c`）判 **`DECIDED_BASELINE_MEASURED_THE_RESERVE_NOT_THE_TURN_LIMIT_BINDS`**。
+
+- 部署入口（根 `main.py` `118f1ca6` + `actions.json` `17d503f2`，16 局四形状，动作摘要与终局现金逐位相同）：
+  逐回合 p50 **0.030–0.031 ms**、p99 0.108–0.136 ms、**零回合超 1 秒**；整局 act **0.141–0.258 秒**
+  ＝60 秒储备的 **0.24–0.43%**；冷导入 0.35–0.67 ms，5.1 MB 磁带在**首次调用内**解析 31–38 ms；
+  fallback 800/800 合法动作，p99 0.0095 ms，最坏一次 33.1 ms。
+- 供建造者使用的许可：每回合都要跑的叠加层可平均用 **20.7 ms**（"整局不超过储备的四分之一"），
+  **运行时门禁必须写均值 + 整局占比，p99 只当形状检查**；模型推理被排除的理由是均值与整局储备
+  （第22卡学生网络 602.7 ms/回合＝储备的 7 倍），不是 1 秒回合限。
+- 本卡首跑**给错误的对象定了价**：默认入口参数解析到分支根 `main.py`，而本支切自的那条集成线上该文件是
+  38 行 legacy 包装器（`from src.agent.policy import agent`，旁无 `actions.json`）。旧读数改名
+  `budget_legacy_policy_entry.json` 保留（p50 1.27 ms、整局 0.9 秒都是 legacy 规划器的性质）。
+  防护已就地加进 `tools/decision_budget_measure.py`：入口旁无磁带即拒测，报告同时记磁带哈希。
+- 未归因项：预算仪器在固定步 226/443 看到 82–107 ms 回合，而 `exp/win/overage-aware-degrade` 的仪器对
+  **同一份入口字节、同一对手、同一 seed** 无任何回合超 50 ms ⇒ 尖峰属仪器/解释器状态，不是入口成本。
+- 证据：`src/agent/experiments/results/online_decision_budget_baseline_20260921/`
+  （`budget_deployed_tape_entry.json`、`slow_turn_attribution.json`、`decision.json` 含两条更正）。
+- 下一问：不在本线。部署语法内可达通道已由第23/28/29/35/36/37/38卡与本卡双向定价，
+  余下强度差住在"磁带没有排进去的生产量"，那条线要新增或重排工作本身。
